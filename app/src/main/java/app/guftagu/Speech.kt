@@ -22,7 +22,7 @@ import java.util.Locale
 
 enum class Voice { LOADING, URDU, HINDI, NONE }
 
-/** Reads lines aloud with the phone's Urdu voice, or its Hindi one reading the Devanagari. */
+/** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better. */
 class Speaker(private val context: Context, private val preference: () -> String) {
     var voice by mutableStateOf(Voice.LOADING)
         private set
@@ -39,6 +39,8 @@ class Speaker(private val context: Context, private val preference: () -> String
     private var lesson: Line? = null
     private var next: (() -> Unit)? = null
     private var tts: TextToSpeech? = null
+    /** Voices that were claimed but failed to speak. */
+    private val broken = mutableSetOf<Voice>()
 
     init { connect() }
 
@@ -68,24 +70,27 @@ class Speaker(private val context: Context, private val preference: () -> String
             if (id.substringBefore(':').toInt() != batch) return@post
             playing = -1
             val told = lesson; val then = next; val content = last
-            val hindi = Locale("hi", "IN")
-            val t = tts
-            if (voice == Voice.URDU && t != null && t.isLanguageAvailable(hindi) >= TextToSpeech.LANG_AVAILABLE) {
-                t.setLanguage(hindi)
-                voice = Voice.HINDI
+            val before = voice
+            broken += voice
+            pick()
+            if (available) {
                 if (told != null) teach(told, then)
                 content?.let { (lines, slow) -> sayAll(lines, slow, after = told != null) }
-            } else { stop(); silent = true; then?.invoke() }
+            } else { voice = before; stop(); silent = true; then?.invoke() }
         }
     }
 
     fun choose() {
-        silent = false
+        silent = false; broken.clear()
+        pick()
+    }
+
+    private fun pick() {
         val t = tts ?: return
         fun has(vararg l: Locale) = l.firstOrNull { runCatching { t.isLanguageAvailable(it) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
-        val urdu = has(Locale("ur", "IN"), Locale("ur", "PK"))
-        val hindi = has(Locale("hi", "IN"))
-        val locale = if (preference() == "hi") hindi ?: urdu else urdu ?: hindi
+        val urdu = if (Voice.URDU in broken) null else has(Locale("ur", "IN"), Locale("ur", "PK"))
+        val hindi = if (Voice.HINDI in broken) null else has(Locale("hi", "IN"))
+        val locale = if (preference() == "ur") urdu ?: hindi else hindi ?: urdu
         val ok = locale != null && t.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
         voice = when { !ok -> Voice.NONE; locale == hindi -> Voice.HINDI; else -> Voice.URDU }
     }

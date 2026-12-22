@@ -1,5 +1,9 @@
 # Changes
 
+## 1.5.1
+
+- The app now speaks with your phone's Hindi voice when it has one, because it pronounces better, even Urdu words. You can go back to the Urdu voice in Settings.
+
 ## 1.5
 
 - The app is now a course: 13 units, each on one theme, that bring phrases, real recordings, a conversation, a story and speaking together. Today works through them in order, or you can pick any unit.

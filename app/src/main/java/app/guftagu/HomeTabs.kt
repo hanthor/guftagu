@@ -146,8 +146,8 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable private fun VoiceHelp(env: Env) {
     val context = LocalContext.current
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Text(tr(if (env.speaker.silent) "The Urdu voice isn't ready" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
-        Text(tr("Listening needs one. Install the Urdu (or Hindi) voice for Speech Services by Google, then come back. Until then, cards show text."), style = MaterialTheme.typography.bodyMedium)
+        Text(tr(if (env.speaker.silent) "The voice isn't ready" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
+        Text(tr("Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text."), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({
                 runCatching { context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) }
@@ -251,9 +251,10 @@ private fun next(store: Store, ids: List<String>): String =
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
             Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("auto" to "Urdu first", "hi" to "Hindi first").forEach { (v, l) -> FilterChip(s.settings.voice == v, { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
+                listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
             }
             Quiet(when (env.speaker.voice) { Voice.URDU -> "Using the phone's Urdu voice."; Voice.HINDI -> "Using the phone's Hindi voice."; Voice.LOADING -> "Looking for voices…"; Voice.NONE -> "No Urdu or Hindi voice installed." })
+            Quiet("The Hindi voice usually pronounces better, even Urdu words.")
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
         }
         Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
