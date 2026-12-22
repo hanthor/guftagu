@@ -27,6 +27,7 @@ You need Python 3 with numpy, and ffmpeg.
    Add `--unit health` to take only what one unit of the course needs.
    To see what an archive holds before harvesting, `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`, then `python3 tools/library/coverage.py <folder of packs> found.tsv`. [The content plan](docs/content-plan.md) explains how to choose.
    `--title` is the place the speakers are from. The app gives each place its own on/off switch, so don't mix places in one pack.
+   **Recordings filed as Hindi** work too (`v1_Hindi_train.tgz` to `v6`). They come with Devanagari, so the Urdu script is made instead: build its model once with `nastaliq.py build model.pickle <folder of packs> nastaliq.pickle`, then add `--nastaliq nastaliq.pickle`. Recordings where over 6% of the words have no known Urdu spelling are skipped, which leaves out formal Hindi and regional languages.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
