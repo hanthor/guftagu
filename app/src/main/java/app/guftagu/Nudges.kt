@@ -39,9 +39,10 @@ object Planner {
         slots(kind, n, date).map { date.atStartOfDay().plusMinutes(it.toLong()) }.filter { it > after }.minOrNull()
     }
 
-    /** Phones deliver alarms late when asleep or switched off. A nudge that missed its moment is dropped. */
+    /** Phones deliver alarms late when asleep or switched off. A nudge that missed its moment is dropped; the daily reminder holds until the evening. */
     fun timely(kind: Nudge, n: Nudges, slot: LocalDateTime, now: LocalDateTime) =
-        Duration.between(slot, now).toMinutes() in -1..120 && (kind == Nudge.PRACTICE || now.hour in n.from until n.to)
+        Duration.between(slot, now).toMinutes().let { late -> (now.hour in n.from until n.to).let { open ->
+            if (kind == Nudge.PRACTICE) late in -1..120 || late > 0 && open && now.toLocalDate() == slot.toLocalDate() else late in -1..120 && open } }
 
     /** Whether there is a reason to send it, given how practice is going. [ready] is the number of cards waiting. */
     fun wanted(kind: Nudge, store: Store, ready: Int): Boolean {

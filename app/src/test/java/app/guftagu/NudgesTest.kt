@@ -66,7 +66,8 @@ class NudgesTest {
     @Test fun lateOnesAreDropped() {
         val slot = monday.atTime(18, 0)
         assertTrue(Planner.timely(Nudge.PHRASE, usual, slot, slot.plusMinutes(40)))
-        assertFalse(Planner.timely(Nudge.PRACTICE, usual, slot, slot.plusHours(5)))
+        assertTrue("picked up in the evening", Planner.timely(Nudge.PRACTICE, usual, monday.atTime(12, 0), monday.atTime(20, 0)))
+        assertFalse(Planner.timely(Nudge.PRACTICE, usual, slot, slot.plusHours(5))); assertFalse(Planner.timely(Nudge.PRACTICE, usual, slot, slot.plusHours(18)))
         assertFalse("never in the quiet hours", Planner.timely(Nudge.STREAK, usual, monday.atTime(20, 30), monday.atTime(21, 5)))
     }
 
@@ -97,7 +98,7 @@ class NudgesTest {
 
     @Test fun oneAlarmForEachKindAndNoneWhenOff() {
         Reminder(app).schedule(); Reminder(app).schedule()
-        assertEquals(5, alarms.scheduledAlarms.size)
+        assertEquals(5, alarms.scheduledAlarms.size); alarms.scheduledAlarms.forEach { assertEquals("ten minutes at most", 600_000L, it.windowLengthMs) }
         set(Nudges(practice = 8 * 60)); Reminder(app).schedule(); assertEquals(1, alarms.scheduledAlarms.size)
         set(Nudges()); Reminder(app).schedule(); assertEquals(0, alarms.scheduledAlarms.size)
         // After a restart the phone has forgotten every alarm.
@@ -110,7 +111,7 @@ class NudgesTest {
         val alarm = Intent(shadowOf(alarms.scheduledAlarms.single().operation).savedIntent).putExtra("slot", now.withSecond(0).withNano(0).toString())
         ReminderReceiver().onReceive(app, alarm)
         assertNotNull(shown(Nudge.PRACTICE)); assertTrue(alarms.scheduledAlarms.single().triggerAtTime > System.currentTimeMillis())
-        shade.cancelAll(); ReminderReceiver().onReceive(app, alarm.putExtra("slot", now.minusHours(9).toString())); assertNull("too late", shown(Nudge.PRACTICE))
+        shade.cancelAll(); ReminderReceiver().onReceive(app, alarm.putExtra("slot", now.minusDays(1).toString())); assertNull("too late", shown(Nudge.PRACTICE))
     }
 
     @Test fun reminderOpensPracticeOrWaitsAnHour() {

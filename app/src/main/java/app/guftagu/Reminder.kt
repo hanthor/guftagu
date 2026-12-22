@@ -51,8 +51,9 @@ class Reminder(private val context: Context) {
         if (next == null) alarms.cancel(intent) else wake(next, intent)
     }
 
+    /** Within ten minutes of [at], or once the phone is next picked up. Without a window Android may take hours over it. */
     private fun wake(at: LocalDateTime, intent: PendingIntent) =
-        alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), intent)
+        alarms.setWindow(AlarmManager.RTC_WAKEUP, at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(), 10 * 60_000, intent)
 
     fun received(intent: Intent) {
         val path = intent.data?.schemeSpecificPart?.split("/")
