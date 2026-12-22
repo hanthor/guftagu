@@ -18,9 +18,11 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**Reading** has its own tab: a course in Devanagari and one in Nastaliq, letters to words to whole lines, with a chart of every letter.
+
 **Reminders** (Progress, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
 
-There is also spaced review of 156 phrases, branching conversations, timed speaking, short stories and a Nastaliq reading course.
+There is also spaced review of 156 phrases, branching conversations, timed speaking and short stories.
 
 ## Learn with an AI agent
 
@@ -56,10 +58,11 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 ## Layout
 
 - `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
+- `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
 - `tools/library/`: turns speech datasets into packs.
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
 - `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`, `LibraryScreen.kt`: installed packs. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Credits

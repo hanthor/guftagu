@@ -1,5 +1,13 @@
 # Changes
 
+## 1.5
+
+- A new Reading tab teaches you to read Devanagari and Nastaliq, a few letters at a time, through words you already know by ear.
+- 12 new lessons for Devanagari, from the first letters to half letters and street signs. The 11 Nastaliq lessons now also teach each letter's sound and the shapes it takes.
+- Hear a word and pick it out from look-alikes, practise the words you've missed, and look up any letter in a chart.
+- Read whole lines aloud, made only of letters you've met.
+- The Script section has moved here from the Library. Finished lessons still count.
+
 ## 1.4
 
 - Practise in your notifications: reveal a phrase card and mark it, or answer a line of conversation and see a good reply, without opening the app.

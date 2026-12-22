@@ -14,7 +14,7 @@ class CoreTest {
         content.dialogues.forEach { d -> need += listOf(d.title, d.sub); need += d.turns.map { it.goal } }
         content.stories.forEach { s -> need += listOf(s.title, s.sub); need += s.vocab.map { it.en }; s.questions.forEach { need += it.options } }
         content.clips.forEach { c -> need += listOf(c.title, c.sub) + c.roles + c.who.split(", ").filter { it.any(Char::isLetter) } + c.vocab.map { it.en }; c.questions.forEach { need += it.options } }
-        content.script.forEach { l -> need += l.title; need += l.letters.map { it.desc } }
+        content.lessons.values.flatten().forEach { l -> need += l.title; need += (l.letters.map { it.desc } + l.tip).filter { it.isNotEmpty() } }
         content.topics.forEach { need += it.helpers }
         need += content.phrases.keys
         need += listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun") + Grade.entries.map { it.label } + Nudge.entries.map { it.title }

@@ -26,7 +26,7 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
-@Composable private fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
+@Composable fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
 
 @Composable fun Welcome(env: Env) = Scaffold { pad ->
@@ -72,7 +72,8 @@ private fun next(store: Store, ids: List<String>): String =
     val talk = c.dialogues.find { "talk:${it.id}" == next(s, c.dialogues.map { d -> "talk:${d.id}" }) }!!
     val story = c.stories.find { "story:${it.id}" == next(s, c.stories.map { d -> "story:${d.id}" }) }!!
     val topic = next(s, c.topics.indices.map { "topic:$it" }).substringAfter(':').toInt()
-    val lesson = next(s, c.script.map { "script:${it.index}" }).substringAfter(':').toInt()
+    val lessons = c.lessons.getValue(Reading.today(c.lessons, s.finished, today))
+    val lesson = next(s, lessons.map { it.id }).let { id -> lessons.first { it.id == id } }
     // Shortest recordings first, so the ladder climbs by itself.
     val clip = Ladder.next(c.clips, env.packs.clips, s.finished, today)
     val odd = today % 2 == 1L
@@ -97,7 +98,7 @@ private fun next(store: Store, ids: List<String>): String =
         Step(tr("Real voices") + ": " + tr(clip.title), clock(clip.seconds) + " · " + tr(clip.sub), s.finished["clip:${clip.id}"] == today) { open("clip:${clip.id}") }
         if (odd) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
         else Step("Speak at length", env.gist(c.topics[topic].line), s.finished["topic:$topic"] == today) { open("topic:$topic") }
-        if (odd) Step(tr("Read the script") + ": " + tr(c.script[lesson].title), c.script[lesson].words.take(4).joinToString("  ") { it.hi }, s.finished["script:$lesson"] == today) { open("script:$lesson") }
+        if (odd) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }, s.finished[lesson.id] == today) { open(lesson.id) }
         else Step(tr("Listen and read") + ": " + tr(story.title), story.sub, s.finished["story:${story.id}"] == today) { open("story:${story.id}") }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -155,7 +156,7 @@ private fun next(store: Store, ids: List<String>): String =
     val section = env.section
     Column(modifier) {
         PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            listOf("Real voices", "Conversations", "Speaking", "Stories", "Script", "Phrases").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
+            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
         key(section) { Tab(Modifier) {
             when (section) {
@@ -174,12 +175,7 @@ private fun next(store: Store, ids: List<String>): String =
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
                 3 -> env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
-                4 -> {
-                    Quiet("You already know these words by ear. Learn to recognise them in Nastaliq, a few letters at a time.")
-                    if (s.scriptMisses.isNotEmpty()) Entry("Tricky words", null, tr("%d you have missed", s.scriptMisses.size), false) { open("script:-1") }
-                    env.content.script.forEach { l -> Entry("${l.index + 1}. ${tr(l.title)}", l.letters.joinToString(" ") { it.glyph }.ifEmpty { "چوک" }, l.words.take(3).joinToString(", ") { it.hi }, "script:${l.index}" in s.finished) { open("script:${l.index}") } }
-                }
-                5 -> env.content.decks.forEach { d ->
+                4 -> env.content.decks.forEach { d ->
                     val met = d.phrases.count { "${it.id}:L" in s.memory }
                     Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size) { open("deck:${d.id}") }
                 }

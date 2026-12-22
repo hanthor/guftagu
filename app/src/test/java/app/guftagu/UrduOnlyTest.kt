@@ -83,7 +83,7 @@ class UrduOnlyTest {
 
     @Test fun everyConversationAndStoryTitle() {
         tap("Library")
-        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Script", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
+        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
     }
 
     @Test fun conversation() {
@@ -97,7 +97,17 @@ class UrduOnlyTest {
     @Test fun storyAndScript() {
         tap("Library"); tap("Stories"); tapText(ur(app.content.stories[0].title)); look("story"); tapText(app.content.stories[0].lines[0].forSpeaker(false).hi); look("story-line")
         tap("Check my understanding"); look("story-questions"); back()
-        tap("Script"); tapText("1. " + ur(app.content.script[0].title)); look("letters"); tap("Start reading"); look("reading")
+    }
+
+    @Test fun reading() {
+        ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
+        for ((script, name) in listOf(Script.DEVANAGARI to "देवनागरी", Script.NASTALIQ to "نستعلیق")) {
+            val lessons = app.content.lessons.getValue(script)
+            tapText(name); look("reading-$script")
+            for (i in lessons.indices) { tapText("${i + 1}. " + ur(lessons[i].title)); look("lesson-$script-$i"); if (i == 7) { tap("Start reading"); look("task-$script") }; back() }
+            tap("All the letters"); tapText(lessons[0].letters[0].glyph); look("chart-$script"); back()
+            tap("Read whole lines"); tap("Check"); look("line-$script"); back()
+        }
     }
 
     @Test fun recording() {

@@ -1,0 +1,35 @@
+# Hanging from the line | Every letter carries a short a. At the end of a word it falls silent, so नमक is namak.
+क=k~ک | म=m~م | न=n~ن | र=r~ر | ल=l~ل | ा=aa~ا
+काम,کام,kaam | नाम,نام,naam | नमक,نمک,namak | कल,کل,kal | मन,من,man | कान,کان,kaan | कमाल,کمال,kamaal | कम,کم,kam | लाल,لال,laal | माल,مال,maal | नरम,نرم,naram | कमर,کمر,kamar
+# Vowels that stand alone | At the start of a word a vowel has a letter of its own. Elsewhere it is only a sign on the letter before it.
+अ=a~اَ | आ=aa~آ | ब=b~ب | स=s~س | ह=h~ہ
+अब,اب,ab | आम,آم,aam | आना,آنا,aana | असर,اثر,asar | बस,بس,bas | सब,سب,sab | हम,ہم,hum | बहार,بہار,bahaar | हाल,حال,haal | आसमान,آسمان,aasmaan | साहब,صاحب,saahab | सलाम,سلام,salaam
+# Short i, long ee | The sign for short i is written before its letter but read after it.
+ि=i~اِ | ी=ee~ی | इ=i~اِ | ई=ee~ی | त=t~ت | प=p~پ | द=d~د
+दिल,دل,dil | दिन,دن,din | पानी,پانی,paani | इमाम,امام,imaam | ईमान,ایمان,eemaan | किताब,کتاب,kitaab | मिलना,ملنا,milna | आदमी,آدمی,aadmi | कहानी,کہانی,kahaani | इतना,اتنا,itna | कई,کئی,kai | सितारा,ستارہ,sitaara
+# U and oo | These signs hang below their letter. On र they sit at its side: रु, रू.
+ु=u~اُ | ू=oo~و | उ=u~اُ | ऊ=oo~و | ग=g~گ | ज=j~ج | च=ch~چ
+गुलाब,گلاب,gulaab | चुप,چپ,chup | दूर,دور,door | उस,اس,us | ऊपर,اوپر,oopar | जादू,جادو,jaadoo | दुकान,دکان,dukaan | सुकून,سکون,sukoon | उदास,اداس,udaas | मालूम,معلوم,maaloom | आलू,آلو,aaloo | जुनून,جنون,junoon
+# E, ai, o and au | One stroke above the line is e, two are ai. Add an upright and they become o and au.
+े=e~ے | ै=ai~اَے | ो=o~او | ौ=au~اَو | ए=e~ے | ऐ=ai~اَے | ओ=o~او | औ=au~اَو
+मेला,میلا,mela | एक,ایک,ek | ऐनक,عینک,ainak | पैसा,پیسہ,paisa | लोग,لوگ,log | दोपहर,دوپہر,dopahar | ओस,اوس,os | औरत,عورت,aurat | मौसम,موسم,mausam | कौन,کون,kaun | बेगम,بیگم,begam | सोना,سونا,sona
+# Letters with breath | Each is a letter you know with a puff of air. Nastaliq writes the puff as ھ.
+ख=kh~کھ | घ=gh~گھ | थ=th~تھ | ध=dh~دھ | फ=ph~پھ | भ=bh~بھ | छ=chh~چھ | झ=jh~جھ
+घर,گھر,ghar | खाना,کھانا,khaana | हाथ,ہاتھ,haath | दूध,دودھ,doodh | भाई,بھائی,bhai | फिर,پھر,phir | छाता,چھاتا,chhaata | मुझे,مجھے,mujhe | आधा,آدھا,aadha | साथ,ساتھ,saath | देखना,دیکھنا,dekhna | कुछ,کچھ,kuchh
+# Tongue curled back | Touch the roof of the mouth with the tip of the tongue. A dot below ड or ढ turns it into a quick flap.
+ट=hard t~ٹ | ठ=hard th~ٹھ | ड=hard d~ڈ | ढ=hard dh~ڈھ | ड़=flapped r~ڑ | ढ़=flapped rh~ڑھ
+रोटी,روٹی,roti | मीठा,میٹھا,meetha | डर,ڈر,dar | बड़ा,بڑا,bada | पढ़ना,پڑھنا,padhna | लड़का,لڑکا,ladka | गाड़ी,گاڑی,gaadi | ठीक,ٹھیک,theek | ढोल,ڈھول,dhol | टोपी,ٹوپی,topi | उठना,اٹھنا,uthna | छोटा,چھوٹا,chhota
+# Sh, y, w and the nose | The moon sends the vowel through the nose. The dot does the same, or stands for n or m before another letter.
+श=sh~ش | य=y~ی | व=w~و | ं=n or m~ن، ں | ँ=vowel through the nose~ں
+शाम,شام,shaam | यहाँ,یہاں,yahaan | वहाँ,وہاں,wahaan | हाँ,ہاں,haan | नहीं,نہیں,nahin | शहर,شہر,shehar | चाय,چائے,chaay | दवा,دوا,dawa | यार,یار,yaar | हवा,ہوا,hawa | चाँद,چاند,chaand | हिंदी,ہندی,hindi
+# Dots for Urdu sounds | A dot below marks a sound from Persian or Arabic. Signs and newspapers often leave it out: जरूर for ज़रूर.
+क़=q~ق | ख़=rough kh~خ | ग़=gargled gh~غ | ज़=z~ز | फ़=f~ف
+क़लम,قلم,qalam | ख़त,خط,khat | बाग़,باغ,baagh | ज़रा,ذرا,zara | सफ़र,سفر,safar | ज़बान,زبان,zabaan | ख़ुशी,خوشی,khushi | शौक़,شوق,shauq | ग़म,غم,gham | आवाज़,آواز,aawaaz | ख़बर,خبر,khabar | ख़राब,خراب,kharaab
+# Half letters | When no vowel comes between two letters, the first is cut short and leans on the second.
+स्त=st~ست | क्य=ky~کی | च्छ=chchh~چھ | म्ह=mh~مھ | क़्त=qt~قت | ल्क=lk~لک | श्क=shk~شک
+दोस्त,دوست,dost | क्या,کیا,kya | अच्छा,اچھا,achchha | वक़्त,وقت,waqt | मुश्किल,مشکل,mushkil | रास्ता,راستہ,raasta | बिल्कुल,بالکل,bilkul | तुम्हारा,تمہارا,tumhaara | उम्मीद,امید,ummeed | इश्क़,عشق,ishq | ग़ुस्सा,غصہ,ghussa | ज़्यादा,زیادہ,zyaada
+# R in disguise | Before a letter, र flies above it: र्द. After one, it is a stroke below: प्र. The others come in words from Sanskrit and English.
+र्द=rd~رد | प्र=pr~پر | ट्र=hard tr~ٹر | ष=sh~ش | ण=n~ن | ज्ञ=gy~گی | क्ष=ksh~کش | ृ=ri~رِ | ॉ=aw~آ
+दर्द,درد,dard | उर्दू,اردو,urdu | शुक्रिया,شکریہ,shukriya | मिर्च,مرچ,mirch | प्रेम,پریم,prem | ट्रेन,ٹرین,tren | भाषा,بھاشا,bhaasha | कारण,کارن,kaaran | ज्ञान,گیان,gyaan | शिक्षा,شکشا,shiksha | कृपया,کرپیا,kripya | डॉक्टर,ڈاکٹر,daaktar
+# Reading the street | Names and signs you pass in Lucknow.
+हज़रतगंज,حضرت گنج,hazratganj | अमीनाबाद,امین آباد,ameenabad | चारबाग़,چار باغ,charbagh | गोमती नगर,گومتی نگر,gomti nagar | चिकनकारी,چکن کاری,chikankaari | बस अड्डा,بس اڈا,bas adda | टिकट घर,ٹکٹ گھر,tikat ghar | दवाख़ाना,دواخانہ,dawakhaana | पुलिस चौकी,پولیس چوکی,pulis chauki | शौचालय,شوچالیہ,shauchaalay | प्रवेश निषेध,پرویش نشیدھ,prawesh nishedh | खुला है,کھلا ہے,khula hai

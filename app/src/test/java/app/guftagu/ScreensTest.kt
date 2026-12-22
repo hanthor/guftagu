@@ -113,24 +113,49 @@ class ScreensTest {
         assertTrue("story:nawab" in app.store.finished)
     }
 
-    @Test fun script() {
-        tap("Library"); tap("Script"); shot("script-list"); tap("Breath and hamza"); shot("script-letters"); tap("Start reading"); shot("script-read")
-        val words = app.content.script[6].words
+    /** Answers a whole lesson as a learner who misses one word, and returns the number of tasks. */
+    private fun readThrough(lesson: ScriptLesson, name: String): Int {
+        val questions = listOf("Which sound is this?", "What does this say?", "Which one is this?", "Which one did you hear?")
         var n = 0
         var missed = false
-        while (has("What does this say?") || has("Which one is this?")) {
-            assertTrue(n++ < 30)
-            val read = has("What does this say?")
-            val w = words.first { ui.onAllNodes(hasText(if (read) it.ur else it.hi) and hasClickAction().not()).fetchSemanticsNodes().isNotEmpty() }
-            if (!read && !missed) {
+        val seen = mutableSetOf<String>()
+        while (true) {
+            val q = questions.firstOrNull { has(it) } ?: break
+            assertTrue(n++ < 50); if (seen.add(q)) shot("$name-${q.substringAfterLast(' ').dropLast(1)}")
+            fun face(text: String) = ui.onAllNodes(hasText(text) and hasClickAction().not()).fetchSemanticsNodes().isNotEmpty()
+            val answer = when (q) {
+                questions[0] -> lesson.letters.first { face(shown(it)) }.sound
+                questions[1] -> lesson.words.first { face(it.written(lesson.script)) }.ro
+                else -> lesson.words.first { face(it.ro) }.written(lesson.script)
+            }
+            if (q == questions[2] && !missed) {
                 missed = true
-                val wrong = ui.onAllNodes(hasClickAction() and hasText(w.ur).not() and hasText("Next").not() and hasContentDescription("Back").not()).onFirst()
-                wrong.performScrollTo().performClick(); ui.waitForIdle(); shot("script-wrong")
-            } else tap(if (read) w.hi else w.ur)
+                ui.onAllNodes(hasClickAction() and hasText(answer).not() and hasText("Next").not() and hasContentDescription("Back").not()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("$name-wrong")
+            } else ui.onAllNodes(hasText(answer) and hasClickAction()).onFirst().performScrollTo().performClick()
             tap("Next")
         }
-        assertEquals("18 tasks and one repeat", 19, n)
-        assertTrue(has("with 1 to look at again")); assertTrue("script:6" in app.store.finished); shot("script-end")
+        return n
+    }
+
+    @Test fun learnToReadNastaliq() {
+        tap("Reading"); tap("نستعلیق"); shot("read-nastaliq"); tap("Breath and hamza"); shot("read-nastaliq-letters"); tap("Start reading")
+        assertEquals("3 letters, 18 words and one repeat", 22, readThrough(app.content.lessons.getValue(Script.NASTALIQ)[6], "read-nastaliq"))
+        assertTrue(has("with 1 to look at again")); assertTrue("script:6" in app.store.finished); shot("read-nastaliq-end")
+        tap("Finish"); assertTrue(has("1 tricky words come first")); tap("Mixed practice"); assertTrue(has("What does this say?"))
+    }
+
+    @Test fun learnToReadDevanagari() {
+        tap("Reading"); tap("देवनागरी"); shot("read-devanagari"); tap("Short i, long ee"); shot("read-devanagari-letters"); tap("Start reading")
+        assertEquals("7 letters, 18 words and one repeat", 26, readThrough(app.content.lessons.getValue(Script.DEVANAGARI)[2], "read-devanagari"))
+        assertTrue("deva:2" in app.store.finished); tap("Finish")
+        tap("All the letters"); tap("ज़"); shot("read-chart")
+    }
+
+    @Test fun readWholeLines() {
+        ui.runOnUiThread { app.content.lessons.getValue(Script.DEVANAGARI).take(9).forEach { app.store.finish(it.id) } }
+        tap("Reading"); tap("देवनागरी"); assertTrue(has("Six lines made only of letters")); tap("Read whole lines"); shot("read-line")
+        repeat(6) { i -> tap("Check"); if (i == 5) shot("read-line-open"); tap(if (i == 2) "Not quite" else "I read it") }
+        assertTrue(has("You read 5 of 6 lines")); assertTrue("lines:deva" in app.store.finished)
     }
 
     @Test fun speakingAndProgress() {

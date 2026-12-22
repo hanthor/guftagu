@@ -22,7 +22,7 @@ class CoreTest {
         }
         content.decks.last().phrases.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
         assertEquals(12, content.topics.size)
-        assertEquals(11, content.script.size)
+        assertEquals(listOf(12, 11), Script.entries.map { content.lessons.getValue(it).size })
     }
 
     @Test fun everyLineHasEachScriptAndResolvesGender() {
@@ -58,15 +58,6 @@ class CoreTest {
             assertTrue(passes.map { it.size }.zipWithNext().all { (a, b) -> b < a })
         }
         assertEquals(listOf(6, 3, 1), buildUp(6).map { it.size })
-    }
-
-    @Test fun lettersAreTaughtBeforeTheyAreRead() {
-        val known = mutableSetOf(' ')
-        content.script.forEach { lesson ->
-            lesson.letters.forEach { known += it.glyph.toSet() }
-            lesson.words.forEach { w -> assertTrue(known.containsAll(w.ur.toSet()), "${w.ur} in ${lesson.title}") }
-            assertEquals(12, lesson.words.map { it.ur }.toSet().size, lesson.title)
-        }
     }
 
     @Test fun fsrsBehaves() {

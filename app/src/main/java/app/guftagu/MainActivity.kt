@@ -13,6 +13,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.WbSunny
@@ -72,7 +73,7 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(asked) {
                     val to = asked ?: return@LaunchedEffect
                     speaker.stop(); clips.stop()
-                    if (to == "progress") { env.tab = 2; route = "" } else route = to
+                    if (to == "progress") { env.tab = 3; route = "" } else route = to
                     asked = null
                 }
                 if (!app.store.settings.welcomed) Welcome(env)
@@ -88,7 +89,9 @@ class MainActivity : ComponentActivity() {
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                             "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                             "library" -> LibraryScreen(env) { route = it }
-                            "script" -> ScriptScreen(env, env.content.script.getOrNull(arg.toInt()))
+                            "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
+                            "letters" -> LettersScreen(env, Script.valueOf(arg))
+                            "lines" -> LinesScreen(env, Script.valueOf(arg))
                             "topic" -> TopicScreen(env, arg.toInt())
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
@@ -125,12 +128,12 @@ class MainActivity : ComponentActivity() {
 @Composable fun Home(env: Env, open: (String) -> Unit) {
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            listOf("Today" to Icons.Filled.WbSunny, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
+            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
                 NavigationBarItem(env.tab == i, { env.tab = i }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->
         val m = Modifier.padding(pad)
-        when (env.tab) { 0 -> Today(env, m, open); 1 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+        when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
     }
 }

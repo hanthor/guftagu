@@ -1,32 +1,32 @@
 # Boats and dots
-ا=alif: long aa, or carries a vowel | آ=alif madd: aa at the start | ب=be: b, one dot below | پ=pe: p, three dots below | ت=te: soft t, two dots above | ن=noon: n, one dot above, deeper bowl
-آپ,आप | بات,बात | باپ,बाप | آنا,आना | اپنا,अपना | بنا,बना | نانا,नाना | اب,अब | تب,तब | پتا,पता | بتانا,बताना | ناپ,नाप
+ا=a, aa~अ, आ=alif: long aa, or carries a vowel | آ=aa~आ=alif madd: aa at the start | ب=b~ब=be: b, one dot below | پ=p~प=pe: p, three dots below | ت=t~त=te: soft t, two dots above | ن=n~न=noon: n, one dot above, deeper bowl
+آپ,आप,aap | بات,बात,baat | باپ,बाप,baap | آنا,आना,aana | اپنا,अपना,apna | بنا,बना,bana | نانا,नाना,naana | اب,अब,ab | تب,तब,tab | پتا,पता,pata | بتانا,बताना,bataana | ناپ,नाप,naap
 # Ye and vao
-ی=chhoti ye: y or ee | ے=badi ye: e or ai, only at word end | و=vao: v, o, oo or au
-پانی,पानी | نواب,नवाब | تین,तीन | نیا,नया | پینا,पीना | بیوی,बीवी | نانی,नानी | بیان,बयान | توپ,तोप | یا,या | نے,ने | بے,बे
+ی=y, ee~य, ई=chhoti ye: y or ee | ے=e, ai~ए, ऐ=badi ye: e or ai, only at word end | و=w, o, oo~व, ओ, ऊ=vao: v, o, oo or au
+پانی,पानी,paani | نواب,नवाब,nawaab | تین,तीन,teen | نیا,नया,naya | پینا,पीना,peena | بیوی,बीवी,beevi | نانی,नानी,naani | بیان,बयान,bayaan | توپ,तोप,top | یا,या,ya | نے,ने,ne | بے,बे,be
 # Letters that never join left
-د=daal: soft d | ڈ=ddaal: hard d | ذ=zaal: z in Arabic words | ر=re: r | ڑ=rre: flapped r | ز=ze: z, the usual one
-دو,दो | درد,दर्द | دوا,दवा | زبان,ज़बान | ادب,अदब | آداب,आदाब | بازار,बाज़ार | ڈر,डर | بڑا,बड़ा | ذرا,ज़रा | دیر,देर | آواز,आवाज़
+د=d~द=daal: soft d | ڈ=hard d~ड=ddaal: hard d | ذ=z~ज़=zaal: z in Arabic words | ر=r~र=re: r | ڑ=flapped r~ड़=rre: flapped r | ز=z~ज़=ze: z, the usual one
+دو,दो,do | درد,दर्द,dard | دوا,दवा,dawa | زبان,ज़बान,zabaan | ادب,अदब,adab | آداب,आदाब,aadaab | بازار,बाज़ार,baazaar | ڈر,डर,dar | بڑا,बड़ा,bada | ذرا,ज़रा,zara | دیر,देर,der | آواز,आवाज़,aawaaz
 # He and the hidden n
-ہ=chhoti he: h, or a silent -a ending | ں=noon ghunna: nasalises the vowel
-ہاں,हाँ | یہاں,यहाँ | وہاں,वहाँ | نہیں,नहीं | ہوا,हवा | وہ,वह | یہ,यह | ہندی,हिंदी | تنہا,तनहा | پہاڑ,पहाड़ | دروازہ,दरवाज़ा | زندہ,ज़िंदा
+ہ=h~ह=chhoti he: h, or a silent -a ending | ں=n, in the nose~अँ=noon ghunna: nasalises the vowel
+ہاں,हाँ,haan | یہاں,यहाँ,yahaan | وہاں,वहाँ,wahaan | نہیں,नहीं,nahin | ہوا,हवा,hawa | وہ,वह,woh | یہ,यह,yeh | ہندی,हिंदी,hindi | تنہا,तनहा,tanha | پہاڑ,पहाड़,pahaad | دروازہ,दरवाज़ा,darwaaza | زندہ,ज़िंदा,zinda
 # Kaaf, gaaf, laam, meem
-ک=kaaf: k, one stroke | گ=gaaf: g, two strokes | ل=laam: l | م=meem: m
-کام,काम | نام,नाम | لوگ,लोग | مکان,मकान | گلی,गली | کباب,कबाब | دل,दिल | مہمان,मेहमान | کمال,कमाल | نمک,नमक | کیا,क्या | مگر,मगर
+ک=k~क=kaaf: k, one stroke | گ=g~ग=gaaf: g, two strokes | ل=l~ल=laam: l | م=m~म=meem: m
+کام,काम,kaam | نام,नाम,naam | لوگ,लोग,log | مکان,मकान,makaan | گلی,गली,gali | کباب,कबाब,kabaab | دل,दिल,dil | مہمان,मेहमान,mehmaan | کمال,कमाल,kamaal | نمک,नमक,namak | کیا,क्या,kya | مگر,मगर,magar
 # Teeth and hooks
-س=seen: s, three small teeth | ش=sheen: sh, seen with dots | ج=jeem: j, dot inside | چ=che: ch, three dots | ٹ=tte: hard t
-شام,शाम | شہر,शहर | سلام,सलाम | دوست,दोस्त | جگہ,जगह | جناب,जनाब | چاند,चाँद | روٹی,रोटी | چوک,चौक | بارش,बारिश | سچ,सच | مشکل,मुश्किल
+س=s~स=seen: s, three small teeth | ش=sh~श=sheen: sh, seen with dots | ج=j~ज=jeem: j, dot inside | چ=ch~च=che: ch, three dots | ٹ=hard t~ट=tte: hard t
+شام,शाम,shaam | شہر,शहर,shehar | سلام,सलाम,salaam | دوست,दोस्त,dost | جگہ,जगह,jagah | جناب,जनाब,janaab | چاند,चाँद,chaand | روٹی,रोटी,roti | چوک,चौक,chowk | بارش,बारिश,baarish | سچ,सच,sach | مشکل,मुश्किल,mushkil
 # Breath and hamza
-ھ=do-chashmi he: the h in bh, gh, kh | ئ=hamza on ye: joins two vowels | ؤ=hamza on vao: as in Lakhnau
-بھائی,भाई | گھر,घर | چائے,चाय | لکھنؤ,लखनऊ | کھانا,खाना | کچھ,कुछ | پھر,फिर | ہاتھ,हाथ | آئیے,आइए | اچھا,अच्छा | پڑھنا,पढ़ना | جاؤ,जाओ
+ھ=the h in bh~भ, घ=do-chashmi he: the h in bh, gh, kh | ئ=a joint, then i or e~इ, ए=hamza on ye: joins two vowels | ؤ=a joint, then o or u~ओ, उ=hamza on vao: as in Lakhnau
+بھائی,भाई,bhai | گھر,घर,ghar | چائے,चाय,chaay | لکھنؤ,लखनऊ,lakhnau | کھانا,खाना,khaana | کچھ,कुछ,kuchh | پھر,फिर,phir | ہاتھ,हाथ,haath | آئیے,आइए,aaiye | اچھا,अच्छा,achchha | پڑھنا,पढ़ना,padhna | جاؤ,जाओ,jaao
 # Sounds from Persian and Arabic
-خ=khe: rough kh | ح=badi he: h in Arabic words | ف=fe: f | ق=qaaf: q, deep in the throat | غ=ghain: gargled gh
-خوشی,ख़ुशी | حال,हाल | وقت,वक़्त | باغ,बाग़ | خدا,ख़ुदा | محبت,मोहब्बत | دفتر,दफ़्तर | خواب,ख़्वाब | شوق,शौक़ | تکلیف,तकलीफ़ | تشریف,तशरीफ़ | غم,ग़म
+خ=rough kh~ख़=khe: rough kh | ح=h~ह=badi he: h in Arabic words | ف=f~फ़=fe: f | ق=q~क़=qaaf: q, deep in the throat | غ=gargled gh~ग़=ghain: gargled gh
+خوشی,ख़ुशी,khushi | حال,हाल,haal | وقت,वक़्त,waqt | باغ,बाग़,baagh | خدا,ख़ुदा,khuda | محبت,मोहब्बत,mohabbat | دفتر,दफ़्तर,daftar | خواب,ख़्वाब,khwaab | شوق,शौक़,shauq | تکلیف,तकलीफ़,takleef | تشریف,तशरीफ़,tashreef | غم,ग़म,gham
 # Same sound, different letter
-ص=suaad: s | ض=zuaad: z | ط=toe: t | ظ=zoe: z | ع=ain: a catch or a lengthened vowel | ث=se: s
-صبح,सुबह | ضرور,ज़रूर | خط,ख़त | نظر,नज़र | علم,इल्म | عشق,इश्क़ | صاحب,साहब | معاف,माफ़ | غلط,ग़लत | طرح,तरह | ثواب,सवाब | لفظ,लफ़्ज़
+ص=s~स=suaad: s | ض=z~ज़=zuaad: z | ط=t~त=toe: t | ظ=z~ज़=zoe: z | ع=a, or a catch~अ=ain: a catch or a lengthened vowel | ث=s~स=se: s
+صبح,सुबह,subah | ضرور,ज़रूर,zaroor | خط,ख़त,khat | نظر,नज़र,nazar | علم,इल्म,ilm | عشق,इश्क़,ishq | صاحب,साहब,saahab | معاف,माफ़,maaf | غلط,ग़लत,ghalat | طرح,तरह,tarah | ثواب,सवाब,sawaab | لفظ,लफ़्ज़,lafz
 # Small marks that matter
-ً=do zabar: -an, making an adverb | ّ=tashdeed: doubles a consonant | ِ=zer: short i, or izafat -e- | ُ=pesh: short u
-فوراً,फ़ौरन | تقریباً,तक़रीबन | مثلاً,मसलन | ابّا,अब्बा | امّی,अम्मी | دلّی,दिल्ली | اِس,इस | اُس,उस | دلِ ناداں,दिल-ए-नादाँ | شبِ غم,शब-ए-ग़म | آبِ حیات,आब-ए-हयात | جانِ من,जान-ए-मन
+ً=-an~-अन=do zabar: -an, making an adverb | ّ=doubled~क्क, म्म=tashdeed: doubles a consonant | ِ=i, or -e-~इ, -ए-=zer: short i, or izafat -e- | ُ=u~उ=pesh: short u
+فوراً,फ़ौरन,fauran | تقریباً,तक़रीबन,taqreeban | مثلاً,मसलन,maslan | ابّا,अब्बा,abba | امّی,अम्मी,ammi | دلّی,दिल्ली,dilli | اِس,इस,is | اُس,उस,us | دلِ ناداں,दिल-ए-नादाँ,dil-e-naadaan | شبِ غم,शब-ए-ग़म,shab-e-gham | آبِ حیات,आब-ए-हयात,aab-e-hayaat | جانِ من,जान-ए-मन,jaan-e-man
 # Reading Lucknow
-حضرت گنج,हज़रतगंज | امین آباد,अमीनाबाद | قیصر باغ,क़ैसरबाग़ | چار باغ,चारबाग़ | رومی دروازہ,रूमी दरवाज़ा | بڑا امام باڑہ,बड़ा इमामबाड़ा | گومتی نگر,गोमती नगर | ٹنڈے کباب,टुंडे कबाब | چکن کاری,चिकनकारी | بھول بھلیاں,भूल-भुलैया | عالم باغ,आलमबाग़ | داخلہ ممنوع,दाख़िला ममनू
+حضرت گنج,हज़रतगंज,hazratganj | امین آباد,अमीनाबाद,ameenabad | قیصر باغ,क़ैसरबाग़,qaisarbagh | چار باغ,चारबाग़,charbagh | رومی دروازہ,रूमी दरवाज़ा,roomi darwaaza | بڑا امام باڑہ,बड़ा इमामबाड़ा,bada imaambaada | گومتی نگر,गोमती नगर,gomti nagar | ٹنڈے کباب,टुंडे कबाब,tunday kabaab | چکن کاری,चिकनकारी,chikankaari | بھول بھلیاں,भूल-भुलैया,bhool-bhulaiya | عالم باغ,आलमबाग़,aalambagh | داخلہ ممنوع,दाख़िला ममनू,daakhila mamnoo

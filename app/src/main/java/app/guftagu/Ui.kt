@@ -39,6 +39,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
+    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day()))
     val settings get() = store.settings
     fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
     /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */

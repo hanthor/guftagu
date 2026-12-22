@@ -26,9 +26,6 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
                 val ask: Line? = null, val file: String? = null)
 data class Topic(val line: Line, val helpers: List<String>)
-data class Letter(val glyph: String, val desc: String)
-data class ScriptWord(val ur: String, val hi: String)
-data class ScriptLesson(val index: Int, val title: String, val letters: List<Letter>, val words: List<ScriptWord>)
 
 class Content(read: (String) -> String) {
     val decks = blocks(read("phrases.txt")).map { (h, body) ->
@@ -66,9 +63,13 @@ class Content(read: (String) -> String) {
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
     }
-    val script = blocks(read("script.txt")).mapIndexed { i, (h, body) ->
-        val letters = if (body.size > 1) cells(body[0]).map { Letter(it.substringBefore('=').trim(), it.substringAfter('=')) } else emptyList()
-        ScriptLesson(i, h[0], letters, cells(body.last()).map { ScriptWord(it.substringBefore(','), it.substringAfter(',')) })
+    /** Lessons in reading each script. */
+    val lessons: Map<Script, List<ScriptLesson>> = mapOf(Script.DEVANAGARI to "devanagari.txt", Script.NASTALIQ to "script.txt").mapValues { (script, file) ->
+        blocks(read(file)).mapIndexed { i, (h, body) ->
+            val letters = if (body.size > 1) cells(body[0]).map { l -> l.split("=").let { Letter(it[0], it[1].substringBefore('~'), it[1].substringAfter('~'), it.getOrElse(2) { "" }) } } else emptyList()
+            ScriptLesson(script, i, h[0], h.getOrElse(1) { "" }, letters, cells(body.last()).map { w -> w.split(",").let { (a, b, ro) ->
+                if (script == Script.NASTALIQ) ScriptWord(a, b, ro) else ScriptWord(b, a, ro) } })
+        }
     }
 
     /** The model replies of each dialogue; they enter review once that dialogue has been played. */

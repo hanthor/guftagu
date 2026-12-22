@@ -261,7 +261,6 @@ Sounds from Persian and Arabic | فارسی اور عربی کی آوازیں | 
 Same sound, different letter | آواز ایک، حرف الگ | आवाज़ एक, हर्फ़ अलग
 Small marks that matter | چھوٹے مگر ضروری نشان | छोटे मगर ज़रूरी निशान
 Reading Lucknow | لکھنؤ کو پڑھنا | लखनऊ को पढ़ना
-Tricky words | مشکل لفظ | मुश्किल लफ़्ज़
 alif: long aa, or carries a vowel | الف: لمبا ’آ‘، یا کسی اور آواز کا سہارا | अलिफ़: लंबा ‘आ’, या किसी और आवाज़ का सहारा
 alif madd: aa at the start | الف مد: شروع میں ’آ‘ | अलिफ़ मद: शुरू में ‘आ’
 be: b, one dot below | بے: نیچے ایک نقطہ | बे (ब): नीचे एक नुक़्ता
@@ -560,7 +559,6 @@ Done for today. Rest is part of the method. | آج کا کام پورا ہوا۔
 Real voices | اصلی آوازیں | असली आवाज़ें
 Converse | بات چیت | बातचीत
 Speak at length | کھل کر بولیے | खुलकर बोलिए
-Read the script | لکھاوٹ پڑھیے | लिखावट पढ़िए
 Listen and read | سنیے اور پڑھیے | सुनिए और पढ़िए
 Want more? Everything is in the Library. | اور چاہیے؟ سب کچھ کتب خانے میں ہے۔ | और चाहिए? सब कुछ कुतुबख़ाने में है।
 Done | ہو گیا | हो गया
@@ -573,7 +571,6 @@ Check again | پھر دیکھیے | फिर देखिए
 Conversations | بات چیت | बातचीत
 Speaking | بولنا | बोलना
 Stories | کہانیاں | कहानियाँ
-Script | لکھاوٹ | लिखावट
 Phrases | جملے | जुमले
 People from Lucknow talking unscripted. Start short; each step is longer than the last. | لکھنؤ کے لوگ بے تکلف بات کر رہے ہیں۔ چھوٹی ریکارڈنگ سے شروع کیجیے، ہر قدم پہلے سے لمبا ہے۔ | लखनऊ के लोग बेतकल्लुफ़ बात कर रहे हैं। छोटी रिकॉर्डिंग से शुरू कीजिए, हर क़दम पहले से लंबा है।
 More recordings | اور ریکارڈنگ | और रिकॉर्डिंग
@@ -581,8 +578,6 @@ Add packs of recordings to the library | کتب خانے میں ریکارڈنگ
 %d recordings, %d minutes | %d ریکارڈنگ، %d منٹ | %d रिकॉर्डिंग, %d मिनट
 Step | قدم | क़दम
 Tell the same story three times, each time with less time. Fluency comes from the repetition. | ایک ہی بات تین بار سنائیے، ہر بار کم وقت میں۔ دہرانے سے روانی آتی ہے۔ | एक ही बात तीन बार सुनाइए, हर बार कम वक़्त में। दोहराने से रवानी आती है।
-You already know these words by ear. Learn to recognise them in Nastaliq, a few letters at a time. | یہ لفظ آپ سن کر پہچانتے ہیں۔ اب انہیں نستعلیق میں پہچانیے، تھوڑے تھوڑے حرف کر کے۔ | ये लफ़्ज़ आप सुनकर पहचानते हैं। अब इन्हें नस्तालीक़ में पहचानिए, थोड़े-थोड़े हर्फ़ करके।
-%d you have missed | %d جو چھوٹ گئے | %d जो छूट गए
 Met %d of %d | %d سے ملاقات ہوئی، کل %d | %d से मुलाक़ात हुई, कुल %d
 Backup saved. | نقل محفوظ ہو گئی۔ | नक़्ल महफ़ूज़ हो गई।
 Couldn't write that file. Try another folder. | فائل نہیں لکھی جا سکی۔ کوئی اور فولڈر آزمائیے۔ | फ़ाइल नहीं लिखी जा सकी। कोई और फ़ोल्डर आज़माइए।
@@ -700,9 +695,7 @@ Correct | صحیح | सही
 Not this one | یہ نہیں | यह नहीं
 Start reading | پڑھنا شروع کیجیے | पढ़ना शुरू कीजिए
 Seen in words | لفظوں میں یوں دکھتا ہے | लफ़्ज़ों में यूँ दिखता है
-Every word right first time | ہر لفظ پہلی بار میں صحیح | हर लफ़्ज़ पहली बार में सही
 Finished, with %d to look at again | پورا ہوا، %d پھر دیکھنے ہیں | पूरा हुआ, %d फिर देखने हैं
-They're waiting under Tricky words in the Library. | وہ کتب خانے میں مشکل لفظوں کے حصے میں ہیں۔ | वे कुतुबख़ाने में मुश्किल लफ़्ज़ों के हिस्से में हैं।
 What does this say? | یہ کیا لکھا ہے؟ | यह क्या लिखा है?
 Which one is this? | یہ کون سا ہے؟ | यह कौन सा है?
 I've finished | میں نے پورا کر لیا | मैंने पूरा कर लिया
@@ -890,3 +883,50 @@ Shall I remind you? | کیا آپ کو یاد دلایا جائے؟ | क्य�
 A daily nudge, phrase cards and lines to answer, right in your notifications. | روز کی یاددہانی، جملوں کے کارڈ اور جواب دینے کو باتیں، سیدھے آپ کی اطلاعوں میں۔ | रोज़ की याददिहानी, जुमलों के कार्ड और जवाब देने को बातें, सीधे आपकी इत्तिलाओं में।
 Choose reminders | یاددہانیاں چنیے | याददिहानियाँ चुनिए
 No, thank you | جی نہیں، شکریہ | जी नहीं, शुक्रिया
+# Learning to read
+Hanging from the line | لکیر سے لٹکے حرف | लकीर से लटके हर्फ़
+Vowels that stand alone | اکیلے کھڑے سُر | अकेले खड़े स्वर
+Short i, long ee | چھوٹی اِ، بڑی ای | छोटी इ, बड़ी ई
+U and oo | اُ اور اُو | उ और ऊ
+E, ai, o and au | اے، اَے، او، اَو | ए, ऐ, ओ, औ
+Letters with breath | سانس والے حرف | साँस वाले हर्फ़
+Tongue curled back | زبان موڑ کر | ज़बान मोड़कर
+Sh, y, w and the nose | ش، ی، و اور ناک کی آواز | श, य, व और नाक की आवाज़
+Dots for Urdu sounds | اردو آوازوں کے نقطے | उर्दू आवाज़ों के नुक़्ते
+Half letters | آدھے حرف | आधे हर्फ़
+R in disguise | بھیس بدلا ہوا ر | भेस बदला हुआ र
+Reading the street | سڑک پر پڑھنا | सड़क पर पढ़ना
+Every letter carries a short a. At the end of a word it falls silent, so नमक is namak. | ہر حرف کے ساتھ زبر کی آواز ہوتی ہے۔ لفظ کے آخر میں وہ چپ ہو جاتی ہے، جیسے नमक میں۔ | हर हर्फ़ के साथ छोटे अ की आवाज़ होती है। लफ़्ज़ के आख़िर में वह चुप हो जाती है, जैसे नमक में।
+At the start of a word a vowel has a letter of its own. Elsewhere it is only a sign on the letter before it. | لفظ کے شروع میں سُر کا اپنا حرف ہوتا ہے۔ باقی جگہ وہ پچھلے حرف پر بس ایک نشان ہے۔ | लफ़्ज़ के शुरू में स्वर का अपना हर्फ़ होता है। बाक़ी जगह वह पिछले हर्फ़ पर बस एक निशान है।
+The sign for short i is written before its letter but read after it. | چھوٹی اِ کا نشان حرف سے پہلے لکھا جاتا ہے، مگر بعد میں پڑھا جاتا ہے۔ | छोटी इ का निशान हर्फ़ से पहले लिखा जाता है, मगर बाद में पढ़ा जाता है।
+These signs hang below their letter. On र they sit at its side: रु, रू. | یہ نشان حرف کے نیچے لگتے ہیں۔ र کے ساتھ یہ پہلو میں آتے ہیں: रु، रू۔ | ये निशान हर्फ़ के नीचे लगते हैं। र के साथ ये पहलू में आते हैं: रु, रू।
+One stroke above the line is e, two are ai. Add an upright and they become o and au. | لکیر کے اوپر ایک ماترا اے ہے، دو اَے۔ ساتھ کھڑی لکیر ہو تو او اور اَو۔ | लकीर के ऊपर एक मात्रा ए है, दो ऐ। साथ खड़ी लकीर हो तो ओ और औ।
+Each is a letter you know with a puff of air. Nastaliq writes the puff as ھ. | یہ جانے پہچانے حرف ہیں، بس سانس کے ساتھ۔ نستعلیق میں یہ سانس ھ سے لکھی جاتی ہے۔ | ये जाने-पहचाने हर्फ़ हैं, बस साँस के साथ। नस्तालीक़ में यह साँस ھ से लिखी जाती है।
+Touch the roof of the mouth with the tip of the tongue. A dot below ड or ढ turns it into a quick flap. | زبان کی نوک تالو سے لگائیے۔ ड یا ढ کے نیچے نقطہ ہو تو زبان جھٹکے سے پلٹتی ہے۔ | ज़बान की नोक तालू से लगाइए। ड या ढ के नीचे नुक़्ता हो तो ज़बान झटके से पलटती है।
+The moon sends the vowel through the nose. The dot does the same, or stands for n or m before another letter. | چاند سے آواز ناک میں جاتی ہے۔ نقطہ بھی یہی کرتا ہے، یا کسی حرف سے پہلے ن یا م بن جاتا ہے۔ | चाँद से आवाज़ नाक में जाती है। बिंदी भी यही करती है, या किसी हर्फ़ से पहले न या म बन जाती है।
+A dot below marks a sound from Persian or Arabic. Signs and newspapers often leave it out: जरूर for ज़रूर. | نیچے کا نقطہ فارسی یا عربی کی آواز بتاتا ہے۔ بورڈ اور اخبار اکثر اسے چھوڑ دیتے ہیں: ज़रूर کی جگہ जरूर۔ | नीचे का नुक़्ता फ़ारसी या अरबी की आवाज़ बताता है। बोर्ड और अख़बार अक्सर इसे छोड़ देते हैं: ज़रूर की जगह जरूर।
+When no vowel comes between two letters, the first is cut short and leans on the second. | دو حرفوں کے بیچ کوئی سُر نہ ہو تو پہلا آدھا ہو کر دوسرے سے جڑ جاتا ہے۔ | दो हर्फ़ों के बीच कोई स्वर न हो तो पहला आधा होकर दूसरे से जुड़ जाता है।
+Before a letter, र flies above it: र्द. After one, it is a stroke below: प्र. The others come in words from Sanskrit and English. | حرف سے پہلے र اوپر چلا جاتا ہے: र्द۔ حرف کے بعد نیچے لکیر بن جاتا ہے: प्र۔ باقی حرف سنسکرت اور انگریزی کے لفظوں میں آتے ہیں۔ | हर्फ़ से पहले र ऊपर चला जाता है: र्द। हर्फ़ के बाद नीचे लकीर बन जाता है: प्र। बाक़ी हर्फ़ संस्कृत और अंग्रेज़ी के लफ़्ज़ों में आते हैं।
+Names and signs you pass in Lucknow. | لکھنؤ میں راہ چلتے ملنے والے نام اور بورڈ۔ | लखनऊ में राह चलते मिलने वाले नाम और बोर्ड।
+Reading | پڑھنا | पढ़ना
+Learn to read | پڑھنا سیکھیے | पढ़ना सीखिए
+You already know these words by ear. Learn to recognise them on the page, a few letters at a time. | یہ لفظ آپ سن کر پہچانتے ہیں۔ اب انہیں لکھا ہوا پہچانیے، تھوڑے تھوڑے حرف کر کے۔ | ये लफ़्ज़ आप सुनकर पहचानते हैं। अब इन्हें लिखा हुआ पहचानिए, थोड़े-थोड़े हर्फ़ करके।
+All the letters | سارے حرف | सारे हर्फ़
+Met %d of %d. Tap one to hear it in a word. | %d ملے، کل %d۔ کسی کو چھو کر لفظ میں سنیے۔ | %d मिले, कुल %d। किसी को छूकर लफ़्ज़ में सुनिए।
+Mixed practice | ملی جلی مشق | मिली-जुली मश्क़
+Words from the lessons you've finished | پورے کیے ہوئے سبقوں کے لفظ | पूरे किए हुए सबक़ों के लफ़्ज़
+%d tricky words come first | پہلے %d مشکل لفظ | पहले %d मुश्किल लफ़्ज़
+Read whole lines | پوری سطریں پڑھیے | पूरी सतरें पढ़िए
+Six lines made only of letters you've met | چھ سطریں، صرف انہی حرفوں کی جو آپ سیکھ چکے ہیں | छह सतरें, सिर्फ़ उन्हीं हर्फ़ों की जो आप सीख चुके हैं
+Six short lines. After more lessons they'll use only letters you've met. | چھ چھوٹی سطریں۔ کچھ اور سبق کے بعد ان میں صرف سیکھے ہوئے حرف ہوں گے۔ | छह छोटी सतरें। कुछ और सबक़ के बाद इनमें सिर्फ़ सीखे हुए हर्फ़ होंगे।
+Read it aloud, then check yourself. | بلند آواز سے پڑھیے، پھر خود جانچیے۔ | बुलंद आवाज़ से पढ़िए, फिर ख़ुद जाँचिए।
+Check | جانچیے | जाँचिए
+I read it | میں نے پڑھ لیا | मैंने पढ़ लिया
+Not quite | پورا نہیں | पूरा नहीं
+You read %d of %d lines | آپ نے %d سطریں پڑھیں، کل %d | आपने %d सतरें पढ़ीं, कुल %d
+Which sound is this? | یہ کون سی آواز ہے؟ | यह कौन सी आवाज़ है?
+Which one did you hear? | آپ نے کیا سنا؟ | आपने क्या सुना?
+Everything right first time | سب کچھ پہلی بار میں ٹھیک | सब कुछ पहली बार में ठीक
+Missed words come first in Mixed practice. | چھوٹے ہوئے لفظ ملی جلی مشق میں پہلے آئیں گے۔ | छूटे हुए लफ़्ज़ मिली-जुली मश्क़ में पहले आएँगे।
+At the start, in the middle, at the end | شروع میں، بیچ میں، آخر میں | शुरू में, बीच में, आख़िर में
+Alone, and after another letter | اکیلا، اور دوسرے حرف کے بعد | अकेला, और दूसरे हर्फ़ के बाद
