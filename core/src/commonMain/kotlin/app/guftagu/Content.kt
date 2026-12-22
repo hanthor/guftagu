@@ -79,7 +79,7 @@ class Content(read: (String) -> String) {
 
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life") }
+        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
     }
 
     /** What the teacher says at each moment: in full the first time, then one of the shorter ways after it. */
