@@ -1,8 +1,6 @@
 package app.guftagu
 
-import android.Manifest
 import android.content.Intent
-import android.os.Build
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -101,6 +99,14 @@ private fun next(store: Store, ids: List<String>): String =
         else Step("Speak at length", env.gist(c.topics[topic].line), s.finished["topic:$topic"] == today) { open("topic:$topic") }
         if (odd) Step(tr("Read the script") + ": " + tr(c.script[lesson].title), c.script[lesson].words.take(4).joinToString("  ") { it.hi }, s.finished["script:$lesson"] == today) { open("script:$lesson") }
         else Step(tr("Listen and read") + ": " + tr(story.title), story.sub, s.finished["story:${story.id}"] == today) { open("story:${story.id}") }
+        if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
+            Text(tr("A daily nudge, phrase cards and lines to answer, right in your notifications."), style = MaterialTheme.typography.bodyMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button({ open("nudges") }) { Text(tr("Choose reminders")) }
+                TextButton({ s.update { it.copy(nudges = it.nudges.copy(offered = true)) } }) { Text(tr("No, thank you")) }
+            }
+        }
         Quiet("Want more? Everything is in the Library.")
     }
 }
@@ -120,7 +126,7 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable private fun Week(s: Store) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
     for (d in s.day() - 6..s.day()) {
         val l = s.log(d)
-        val on = l.reviews > 0 || l.done.isNotEmpty()
+        val on = l.active
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(LocalDate.ofEpochDay(d).dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).let { tr(it) }, style = MaterialTheme.typography.labelMedium,
                 color = if (d == s.day()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -194,7 +200,7 @@ private fun next(store: Store, ids: List<String>): String =
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun ProgressTab(env: Env, modifier: Modifier) {
+@Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
     val context = LocalContext.current
     var message by remember { mutableStateOf<String?>(null) }
@@ -207,16 +213,13 @@ private fun next(store: Store, ids: List<String>): String =
         if (uri != null) runCatching { context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }
             .onSuccess { pending = it }.onFailure { message = "Couldn't open that file." }
     }
-    val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (!ok) message = "Notifications are off for Guftagu, so reminders won't appear. Allow them in the phone's app settings."
-    }
     Tab(modifier) {
         Text(tr("Progress"), style = MaterialTheme.typography.headlineMedium)
         val month = (s.day() - 29..s.day()).map { s.log(it) }
         val reviews = month.sumOf { it.reviews }
         Panel {
             Fact("Days in a row", "${s.streak()}")
-            Fact("Practised in the last 30 days", tr("%d days, %d min", month.count { it.reviews > 0 || it.done.isNotEmpty() }, month.sumOf { it.seconds } / 60))
+            Fact("Practised in the last 30 days", tr("%d days, %d min", month.count { it.active }, month.sumOf { it.seconds } / 60))
             Fact("Longest real recording finished", (env.content.clips + env.packs.clips).filter { "clip:${it.id}" in s.finished }.maxOfOrNull { it.seconds }?.let(::clock) ?: "None yet")
             Fact("Remembered at review", if (reviews == 0) "No reviews yet" else "${month.sumOf { it.passed } * 100 / reviews}%")
         }
@@ -241,15 +244,8 @@ private fun next(store: Store, ids: List<String>): String =
             }
             Quiet(when (env.speaker.voice) { Voice.URDU -> "Using the phone's Urdu voice."; Voice.HINDI -> "Using the phone's Hindi voice."; Voice.LOADING -> "Looking for voices…"; Voice.NONE -> "No Urdu or Hindi voice installed." })
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
-            Text(tr("Daily reminder"), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(-1 to "Off", 7 to "7 am", 12 to "Noon", 18 to "6 pm", 21 to "9 pm").forEach { (h, l) -> FilterChip(s.settings.reminderHour == h, {
-                    s.update { it.copy(reminderHour = h) }
-                    Reminder.schedule(context, h)
-                    if (h >= 0 && Build.VERSION.SDK_INT >= 33) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS)
-                }, { Text(tr(l)) }) }
-            }
         }
+        Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
             Quiet("Your progress lives only on this phone.")
@@ -274,7 +270,7 @@ private fun next(store: Store, ids: List<String>): String =
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ Reminder.schedule(context, s.settings.reminderHour); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },

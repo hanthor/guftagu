@@ -1,0 +1,151 @@
+# Epic: Guftagu on iPhone
+
+**Goal:** someone with an iPhone can do the same daily practice as on Android: recall, real recordings, conversations, speaking, stories and Nastaliq, in the Urdu-only mode if they like, with reminders they can practise from.
+
+**Status:** proposed. Facts about iOS were looked up in December 2026; sources are at the end.
+
+## Recommendation
+
+**Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
+
+| | iPhone app | PWA (web app on the Home Screen) |
+|---|---|---|
+| Timed reminders | Set on the phone, offline | Needs a push server that knows each person's times |
+| Mark a card from the notification | Yes, with action buttons | No. Safari doesn't support notification buttons |
+| Type a reply in the notification | Yes | No |
+| Recordings and packs offline | Yes | Yes. Safari plays our Ogg Opus files from 18.4 |
+| Speech checking | Through Apple's recogniser, in Hindi | Unreliable: reports of it failing in Home Screen apps, some as recent as iOS 26 and 27 |
+| Shared code | Content, scheduling and most screens | Content and scheduling; screens rewritten |
+| Getting it to people | TestFlight or App Store; paid Apple developer account | A link, free, works on every device |
+| Data safety | Normal app storage and backup | Browser storage, which the system may clear when space is short |
+
+**Choose the PWA instead if** paying Apple or passing App Review is a deal-breaker, or if reaching people on any device with one link matters more than reminders. Track B covers it.
+
+## Decisions needed first
+
+1. **iPhone app or PWA?** Recommended: iPhone app.
+2. **Who gets it?** Just you and friends (TestFlight), or everyone (App Store). TestFlight builds expire and need replacing regularly.
+3. **Oldest iPhone supported?** Recommended: iOS 18.4, the first whose Safari plays our recordings as they are. Story 0.2 finds out whether the same holds inside an app.
+
+## Milestone 0: Find the blockers (do this before anything else)
+
+**0.1 Speech on a real iPhone.** *Size S*
+- List the voices and recogniser languages an iPhone actually offers for `ur` and `hi`.
+- Apple lists dictation for Hindi but not Urdu, so expect to check speech against the Devanagari line, as Android already does when it falls back to Hindi.
+- **Done when** we know, for each script setting, what "Listen" and "Check me" can do, and what they say when they can't.
+
+**0.2 Our recordings on iPhone.** *Size S*
+- Play a built-in clip and a pack clip, seek to a segment, and play at 0.75 speed.
+- **Done when** all three work with the current files, or we have chosen a second format and `harvest.py` can produce it.
+
+**0.3 Nastaliq on iPhone.** *Size S*
+- Show the longest phrase, a couplet and a mixed line in the bundled Noto Nastaliq font, in both layout directions.
+- **Done when** nothing is clipped and line breaks match Android.
+
+**Stop here and decide again** if 0.2 or 0.3 fails.
+
+## Milestone 1: Share the code *(needed by both tracks)*
+
+**1.1 Move the core into a shared Kotlin module.** *Size M*
+- Moves: `Fsrs`, `Queue`, `Match`, `Content`, `Store`, `Words`, `Planner`, `Ladder`, `buildUp`, `heardLines`.
+- Replace what only exists on Java: `java.time`, `org.json`, `java.text.Normalizer`, `String.format`.
+- **Done when** the Android app behaves the same, its tests pass, and `CoreTest` also runs on the new target.
+
+**1.2 One backup format.** *Size S*
+- **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
+
+## Track A: iPhone app *(recommended)*
+
+### Milestone 2: Practice without reminders
+
+**A2.1 Project and builds.** *Size M*
+- Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
+- **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
+
+**A2.2 Screens.** *Size L*
+- As a learner, I can do every kind of practice I can on Android.
+- **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
+
+**A2.3 Listening, speaking, recording.** *Size M*
+- iPhone versions of `Speaker`, `ClipPlayer`, `Listener` and `VoiceNote`.
+- **Done when** sound respects the silent switch sensibly, stops for a phone call, and a refused microphone explains itself and blocks nothing else.
+
+**A2.4 Urdu only.** *Size S*
+- **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
+
+**A2.5 Recording packs.** *Size M*
+- **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
+
+### Milestone 3: Reminders worth having
+
+An iPhone doesn't run our code at the moment a timed notification appears. Android decides then whether a nudge is still wanted; on iPhone that has to be **worked out ahead and corrected** whenever the learner practises.
+
+**A3.1 Plan ahead.** *Size M*
+- Use `Planner` to set the coming days' notifications, within iOS's limit of 64 waiting at once.
+- Plan again when the app opens, when practice is done, when settings change, and when iOS allows a background refresh.
+- **Done when** practising cancels that day's reminder and streak word, days off and quiet hours hold, and someone who stops opening the app hears less and less.
+
+**A3.2 Phrase cards in the notification.** *Size M*
+- As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
+- **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
+
+**A3.3 A line to answer.** *Size M*
+- As a learner, I can type a reply in the notification and see a good answer.
+- **Done when** all three scripts are judged as on Android, and nothing I typed is stored or sent.
+
+**A3.4 Asking permission.** *Size S*
+- iOS asks only once, so ask after the first finished practice, and only when the learner chooses reminders.
+- **Done when** refusing leaves a clear way to turn them on later.
+
+### Milestone 4: Release
+
+**A4.1 Store page and review.** *Size M*
+- Icon, screenshots, privacy details, IndicVoices credit, and a clear note that nobody has listened to every pack recording.
+- **Done when** the app is available to the people chosen in decision 2.
+
+**A4.2 Try it with real learners.** *Size S*
+- **Done when** at least three people have used it for two weeks and their problems are fixed or written up.
+
+## Track B: PWA *(only if chosen instead)*
+
+**B1 Installable, offline app.** *Size L*: screens rebuilt for the web on the shared core. **Done when** a full session works in flight mode from the Home Screen.
+
+**B2 Recordings and packs offline.** *Size M*: **done when** a pack survives a restart, the app asks for lasting storage, and it nudges people to save backups.
+
+**B3 Reminders by push.** *Size L*: a small server that stores only a push address, times and days. **Done when** a reminder arrives and opens the right screen. Cards and replies happen in the app, not the notification.
+
+**B4 Voice without the recogniser.** *Size S*: **done when** recording yourself and comparing works, and speech checking appears only where it has been seen to work.
+
+## Not in this epic
+
+- Accounts or automatic sync between phones. Backups cover moving.
+- iPad layouts, Apple Watch, widgets and Siri. Good follow-ups.
+- New learning content, or changes to how practice works.
+- The agent server, which stays separate.
+
+## Risks
+
+| Risk | What we do |
+|---|---|
+| No good Urdu voice on iPhone | Read the Devanagari with the Hindi voice; lean on real recordings |
+| Notifications planned ahead go stale | Correct them on every practice; keep wording true whatever happens (no "12 to review" days in advance) |
+| Moving the core breaks Android | Milestone 1 ships as an ordinary Android release first |
+| App Review objects to downloaded packs | They are audio and text only, never code; keep built-in content useful alone |
+| The Urdu hasn't been reviewed by a native speaker | Get one to read it before a public release |
+
+## The epic is done when
+
+An iPhone learner can restore their Android backup, practise for a week in Urdu only, mark cards from notifications, and never need the Android app.
+
+## Sources
+
+- [Notification features by browser](https://github.com/mdn/browser-compat-data/blob/main/api/ServiceWorkerRegistration.json) (MDN): `actions` unsupported in Safari
+- [Web push for Home Screen web apps](https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers) (Apple)
+- [Typed replies in notifications](https://developer.apple.com/documentation/usernotifications/untextinputnotificationaction) (Apple)
+- [iOS features by language](https://www.apple.com/ios/feature-availability/) (Apple): dictation lists Hindi, not Urdu
+- [Opus in browsers](https://caniuse.com/opus): full support in Safari on iOS from 18.4
+- [Speech recognition in Home Screen apps](https://bugs.webkit.org/show_bug.cgi?id=225298) and [a recent report](https://bugs.webkit.org/show_bug.cgi?id=321436) (WebKit)
+- [Storage policy](https://webkit.org/blog/14403/updates-to-storage-policy/) (WebKit)
+- [Compose Multiplatform for iOS is stable](https://blog.jetbrains.com/kotlin/2025/05/compose-multiplatform-1-8-0-released-compose-multiplatform-for-ios-is-stable-and-production-ready/) (JetBrains)
+
+The limit of 64 waiting notifications, TestFlight expiry and the paid account are from general knowledge; confirm them in milestone 0.

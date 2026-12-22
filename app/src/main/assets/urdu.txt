@@ -611,10 +611,6 @@ Looking for voices… | آوازیں ڈھونڈ رہے ہیں… | आवाज�
 No Urdu or Hindi voice installed. | فون میں اردو یا ہندی آواز نہیں ہے۔ | फ़ोन में उर्दू या हिंदी आवाज़ नहीं है।
 Daily reminder | روز کی یاددہانی | रोज़ की याददिहानी
 Off | بند | बंद
-7 am | صبح سات | सुबह सात
-Noon | دوپہر بارہ | दोपहर बारह
-6 pm | شام چھ | शाम छह
-9 pm | رات نو | रात नौ
 Backup | نقل | नक़्ल
 Your progress lives only on this phone. | آپ کی ترقی صرف اسی فون میں ہے۔ | आपकी तरक़्क़ी सिर्फ़ इसी फ़ोन में है।
 Save backup | نقل محفوظ کیجیے | नक़्ल महफ़ूज़ कीजिए
@@ -846,3 +842,51 @@ aakhirkaar | آخرکار | आख़िरकार
 jab main chhota tha / chhoti thi | جب میں چھوٹا تھا / چھوٹی تھی | जब मैं छोटा था / छोटी थी
 hua karta tha | ہوا کرتا تھا | हुआ करता था
 yaad hai ki | یاد ہے کہ | याद है कि
+Reminders | یاددہانیاں | याददिहानियाँ
+On | چالو | चालू
+Keep the run going | سلسلہ جاری رہے | सिलसिला जारी रहे
+Phrase cards | جملوں کے کارڈ | जुमलों के कार्ड
+A line to answer | ایک بات کا جواب | एक बात का जवाब
+Weekly summary | ہفتے کا حال | हफ़्ते का हाल
+One phrase is enough to keep it going. | سلسلہ جاری رکھنے کے لیے ایک جملہ کافی ہے۔ | सिलसिला जारी रखने के लिए एक जुमला काफ़ी है।
+One phrase now | ایک جملہ ابھی | एक जुमला अभी
+Open | کھولیے | खोलिए
+Good to see you. Shall we start gently? | آپ کی یاد آئی۔ آہستہ آہستہ پھر شروع کریں؟ | आपकी याद आई। आहिस्ता-आहिस्ता फिर शुरू करें?
+%d days in a row. Ready for today? | %d دن سے سلسلہ جاری ہے۔ آج بھی ہو جائے؟ | %d दिन से सिलसिला जारी है। आज भी हो जाए?
+Time for a little guftagu | آئیے، کچھ گفتگو ہو جائے | आइए, कुछ गुफ़्तगू हो जाए
+In an hour | ایک گھنٹے بعد | एक घंटे बाद
+What does this mean? | اس کا کیا مطلب ہے؟ | इसका क्या मतलब है?
+It comes back tomorrow | یہ کل پھر آئے گا | यह कल फिर आएगा
+It comes back in %d days | یہ %d دن بعد پھر آئے گا | यह %d दिन बाद फिर आएगा
+%d more ready | %d اور تیار ہیں | %d और तैयार हैं
+Reply | جواب دیجیے | जवाब दीजिए
+Whole conversation | پوری بات چیت | पूरी बातचीत
+You | آپ | आप
+They say | وہ کہتے ہیں | वे कहते हैं
+A good answer | ایک اچھا جواب | एक अच्छा जवाब
+%d new phrases met | %d نئے جملے ملے | %d नए जुमले मिले
+Your week in Urdu | اردو میں آپ کا ہفتہ | उर्दू में आपका हफ़्ता
+Show me one now | ابھی ایک دکھائیے | अभी एक दिखाइए
+Open phone settings | فون کی سیٹنگ کھولیے | फ़ोन की सेटिंग खोलिए
+Turn on the usual set | عام یاددہانیاں چالو کیجیے | आम याददिहानियाँ चालू कीजिए
+What's waiting today, with a button to start and one to be asked again in an hour. | آج کیا کیا باقی ہے۔ وہیں سے شروع کیجیے، یا ایک گھنٹے بعد پھر پوچھا جائے۔ | आज क्या-क्या बाक़ी है। वहीं से शुरू कीजिए, या एक घंटे बाद फिर पूछा जाए।
+Cards you're due to review. See the meaning and mark them without opening the app. | جو جملے دہرانے ہیں۔ ایپ کھولے بغیر مطلب دیکھیے اور بتائیے کہ یاد تھا یا نہیں۔ | जो जुमले दोहराने हैं। ऐप खोले बग़ैर मतलब देखिए और बताइए कि याद था या नहीं।
+Someone says something to you once a day. Write back in the notification, then see a good answer. | دن میں ایک بار کوئی آپ سے کچھ کہتا ہے۔ وہیں جواب لکھیے، پھر ایک اچھا جواب دیکھیے۔ | दिन में एक बार कोई आपसे कुछ कहता है। वहीं जवाब लिखिए, फिर एक अच्छा जवाब देखिए।
+An evening word when a run of days is about to end. | سلسلہ ٹوٹنے کو ہو تو شام کو ایک بات۔ | सिलसिला टूटने को हो तो शाम को एक बात।
+How the week went, on Sunday evening. | ہفتہ کیسا گزرا، اتوار کی شام کو۔ | हफ़्ता कैसा गुज़रा, इतवार की शाम को।
+Time | وقت | वक़्त
+Times a day | دن میں کتنی بار | दिन में कितनी बार
+On these days | ان دنوں میں | इन दिनों में
+A day off doesn't break your run of days. | چھٹی کے دن سے سلسلہ نہیں ٹوٹتا۔ | छुट्टी के दिन से सिलसिला नहीं टूटता।
+Only between | صرف اس وقت میں | सिर्फ़ इस वक़्त में
+From | سے | से
+Until | تک | तक
+The daily reminder comes at its own time. | روز کی یاددہانی اپنے وقت پر آتی ہے۔ | रोज़ की याददिहानी अपने वक़्त पर आती है।
+At most %d a day. Fewer when you've already practised, and fewer still if you're away for a while. | دن میں زیادہ سے زیادہ %d۔ مشق ہو چکی ہو تو کم، اور کچھ دن نہ آئیں تو اور بھی کم۔ | दिन में ज़्यादा से ज़्यादा %d। मश्क़ हो चुकी हो तो कम, और कुछ दिन न आएँ तो और भी कम।
+Sounds and pop-ups | آواز اور جھلک | आवाज़ और झलक
+Less | کم | कम
+More | زیادہ | ज़्यादा
+Shall I remind you? | کیا آپ کو یاد دلایا جائے؟ | क्या आपको याद दिलाया जाए?
+A daily nudge, phrase cards and lines to answer, right in your notifications. | روز کی یاددہانی، جملوں کے کارڈ اور جواب دینے کو باتیں، سیدھے آپ کی اطلاعوں میں۔ | रोज़ की याददिहानी, जुमलों के कार्ड और जवाब देने को बातें, सीधे आपकी इत्तिलाओं में।
+Choose reminders | یاددہانیاں چنیے | याददिहानियाँ चुनिए
+No, thank you | جی نہیں، شکریہ | जी नहीं, शुक्रिया

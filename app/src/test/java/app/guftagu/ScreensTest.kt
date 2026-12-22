@@ -53,7 +53,7 @@ class ScreensTest {
         assertEquals("8 new cards plus one repeat", 9, n)
         shot("recall-end")
         assertEquals(8, app.store.memory.size)
-        tap("Back to today")
+        tap("Back to today"); assertTrue(has("Shall I remind you?")); tap("No, thank you"); assertFalse(has("Shall I remind you?"))
         assertTrue(has("Done for today")); assertTrue(has("1 day in a row"))
         shot("today-done")
     }
@@ -142,7 +142,10 @@ class ScreensTest {
         tap("Progress"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
         assertTrue(app.store.settings.feminine); assertTrue("one script stays on", app.store.settings.showUr)
         assertFalse(app.store.settings.showRo)
-        tap("7 am"); assertEquals(7, app.store.settings.reminderHour); shot("settings")
+        tap("Reminders"); shot("nudges-off"); tap("Turn on the usual set"); assertEquals(Nudges.ON, app.store.settings.nudges); shot("nudges")
+        ui.onAllNodesWithContentDescription("More")[0].performScrollTo().performClick(); assertEquals(18 * 60 + 30, app.store.settings.nudges.practice)
+        tap("Sun"); assertFalse(7 in app.store.settings.nudges.days); shot("nudges-end")
+        assertTrue(has("At most 5 a day"))
     }
 
     @Test @Config(qualifiers = "w360dp-h740dp-night-xhdpi", fontScale = 1.3f) fun darkLargeText() {

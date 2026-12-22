@@ -18,6 +18,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**Reminders** (Progress, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
+
 There is also spaced review of 156 phrases, branching conversations, timed speaking, short stories and a Nastaliq reading course.
 
 ## Learn with an AI agent

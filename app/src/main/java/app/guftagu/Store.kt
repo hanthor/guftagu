@@ -11,11 +11,13 @@ import java.time.LocalDate
 data class Settings(
     val showUr: Boolean = true, val showHi: Boolean = true, val showRo: Boolean = true,
     val feminine: Boolean = false, val newPerDay: Int = 8, val voice: String = "auto",
-    val reminderHour: Int = -1, val welcomed: Boolean = false, val urduOnly: Boolean = false,
+    val nudges: Nudges = Nudges(), val welcomed: Boolean = false, val urduOnly: Boolean = false,
 ) {
     val roman get() = showRo && !urduOnly
 }
-data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet())
+data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet()) {
+    val active get() = reviews > 0 || done.isNotEmpty()
+}
 
 /** All progress, held in memory and written as one JSON document through [persist]. */
 class Store(initial: String?, private val today: () -> Long = { LocalDate.now().toEpochDay() }, private val persist: (String) -> Unit) {
@@ -63,12 +65,12 @@ class Store(initial: String?, private val today: () -> Long = { LocalDate.now().
 
     fun playedDialogues() = finished.keys.filter { it.startsWith("talk:") }.map { it.removePrefix("talk:") }.toSet()
 
-    /** Consecutive practice days, counting back from today, or from yesterday if today hasn't started. */
+    /** Practice days in a row, counting back from today, or from yesterday if today hasn't started. Days off don't break it. */
     fun streak(): Int {
-        fun active(d: Long) = log(d).let { it.reviews > 0 || it.done.isNotEmpty() }
-        var d = if (active(today())) today() else today() - 1
+        fun off(d: Long) = LocalDate.ofEpochDay(d).dayOfWeek.value !in settings.nudges.days
+        var d = if (log().active) today() else today() - 1
         var n = 0
-        while (active(d)) { n++; d-- }
+        while (log(d).active || off(d)) { if (log(d).active) n++; d-- }
         return n
     }
 
@@ -81,7 +83,8 @@ class Store(initial: String?, private val today: () -> Long = { LocalDate.now().
         put("finished", JSONObject().also { o -> finished.forEach { (k, v) -> o.put(k, v) } })
         put("misses", JSONObject().also { o -> scriptMisses.forEach { (k, v) -> o.put(k, v) } })
         put("settings", settings.run { JSONObject().put("ur", showUr).put("hi", showHi).put("ro", showRo).put("f", feminine)
-            .put("new", newPerDay).put("voice", voice).put("hour", reminderHour).put("welcomed", welcomed).put("only", urduOnly) })
+            .put("new", newPerDay).put("voice", voice).put("hour", if (nudges.practice < 0) -1 else nudges.practice / 60).put("welcomed", welcomed).put("only", urduOnly).put("nudges", nudges.run { JSONObject().put("practice", practice)
+                .put("days", JSONArray(days.toList())).put("streak", streak).put("phrases", phrases).put("message", message).put("weekly", weekly).put("from", from).put("to", to).put("offered", offered) }) })
     }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
@@ -97,12 +100,19 @@ class Store(initial: String?, private val today: () -> Long = { LocalDate.now().
         val fin = o.getJSONObject("finished").let { f -> f.keys().asSequence().associateWith(f::getLong) }
         val mis = o.getJSONObject("misses").let { f -> f.keys().asSequence().associateWith(f::getInt) }
         val set = o.getJSONObject("settings").run { Settings(getBoolean("ur"), getBoolean("hi"), getBoolean("ro"), getBoolean("f"),
-            getInt("new"), getString("voice"), getInt("hour"), getBoolean("welcomed"), optBoolean("only")) }
+            getInt("new"), getString("voice"), nudges(optJSONObject("nudges"), getInt("hour")), getBoolean("welcomed"), optBoolean("only")) }
         memory.clear(); memory.putAll(mem)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
         settings = set
+    }
+
+    /** Up to version 1.3 there was only an hour for the daily reminder. */
+    private fun nudges(o: JSONObject?, hour: Int) = if (o == null) Nudges(practice = if (hour < 0) -1 else hour * 60) else o.run {
+        val on = getJSONArray("days").let { a -> (0 until a.length()).map(a::getInt).filter { it in 1..7 }.toSet() }
+        Nudges(getInt("practice").coerceIn(-1, 1439), on.ifEmpty { (1..7).toSet() }, getBoolean("streak"), getInt("phrases").coerceIn(0, 6), getBoolean("message"),
+            getBoolean("weekly"), getInt("from").coerceIn(5, 19), getInt("to").coerceIn(getInt("from").coerceIn(5, 19) + 4, 23), getBoolean("offered"))
     }
 
     private fun save() = persist(export())
