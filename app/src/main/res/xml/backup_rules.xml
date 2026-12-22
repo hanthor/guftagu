@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and later. A move to a new phone has no limit, so packs go along. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="packs/" />
+    </cloud-backup>
+</data-extraction-rules>

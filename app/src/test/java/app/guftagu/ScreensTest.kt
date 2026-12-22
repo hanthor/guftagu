@@ -93,12 +93,30 @@ class ScreensTest {
         tap("Show me the words"); assertTrue(has("qaabu rahe")); shot("clip-piece")
         tap("Next"); assertTrue(has("Part 2 of 2")); assertFalse(has("qaabu"))
         tap("I followed that"); assertTrue(has("The whole recording"))
-        tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); shot("clip-read")
+        tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); tap("Too hard"); shot("clip-read")
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
+        assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
         tap("Progress"); assertTrue(has("0:19"))
         tap("Library"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
         assertTrue(has("Fish-seller"))
+    }
+
+    @Test fun faultyRecordingIsHiddenAndBroughtBack() {
+        tap("Library"); tap("Mastering fear"); tap("Something's wrong"); shot("clip-fault"); tap("The sound is bad")
+        assertFalse(has("Mastering fear")); assertEquals(setOf("dar"), app.store.hidden)
+        tap("More recordings"); assertTrue(has("The sound is bad")); shot("library-hidden"); tap("Bring back"); assertTrue(app.store.heard.isEmpty())
+        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); assertTrue(has("Mastering fear"))
+    }
+
+    @Test fun sharingShowsEverythingFirst() {
+        tap("Progress"); assertFalse(has("Share how it's going"))
+        ui.runOnUiThread { app.store.rate("dar", Felt.EASY, 2, 2) }
+        tap("Share how it's going"); assertTrue(has("dar easy 2/2 -")); assertNull(org.robolectric.Shadows.shadowOf(app).nextStartedActivity); shot("share")
+        ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
+        val sent = org.robolectric.Shadows.shadowOf(app).nextStartedActivity.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
+        assertEquals(app.store.report(), sent.getStringExtra(android.content.Intent.EXTRA_TEXT))
+        tap("Privacy policy"); assertEquals(PRIVACY, org.robolectric.Shadows.shadowOf(app).nextStartedActivity.dataString)
     }
 
     @Test fun missingRecordingDoesNotTrapYou() {

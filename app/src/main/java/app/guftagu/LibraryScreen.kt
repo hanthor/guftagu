@@ -81,6 +81,18 @@ private val LENGTHS = listOf("Under 20 s" to 0f..20f, "20–45 s" to 20f..45f, "
                 Entry(c.title, null, listOfNotNull(clock(c.seconds), who(c), tr(c.sub), c.ask?.let { if (env.settings.showHi || !env.settings.showUr) it.hi else it.ur }).joinToString(" · "), "clip:${c.id}" in env.store.finished) { open("clip:${c.id}") }
             }
         }
+        val hidden = (env.content.clips + packs.clips).filter { it.id in env.store.hidden }
+        if (hidden.isNotEmpty()) item {
+            Panel {
+                Text(tr("Recordings you've hidden"), style = MaterialTheme.typography.titleMedium)
+                hidden.forEach { c ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) { Text(tr(c.title), style = MaterialTheme.typography.bodyLarge); Quiet(clock(c.seconds) + " · " + tr(FAULTS.toMap().getValue(env.store.heard.getValue(c.id).fault!!))) }
+                        TextButton({ env.store.flag(c.id, null) }) { Text(tr("Bring back")) }
+                    }
+                }
+            }
+        }
         item { Text(tr("Packs"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
         items(packs.installed, key = { "pack:${it.id}" }) { p -> Installed(env, p, !busy) { work { packs.remove(p.id); "Pack removed. Your progress is kept." } } }
         item {
