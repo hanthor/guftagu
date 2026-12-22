@@ -1,5 +1,9 @@
 # Changes
 
+## 1.6.1
+
+- Four video interviews in Out in the world, where people tell their own stories: growing up in Karachi, a teacher's journey, Urdu in Bollywood, and Shabana Azmi. Each has questions about the person's life.
+
 ## 1.6
 
 - Say how each recording felt: too easy, just right or too hard. With your first answers, that decides how long the next ones are.

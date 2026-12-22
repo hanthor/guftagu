@@ -26,7 +26,7 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
                 val ask: Line? = null, val file: String? = null)
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
-data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>) {
+data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
     fun questions(day: Long): List<Line> = List(4) { bank[((day * 4 + it) % bank.size).toInt()] }
 }
@@ -79,7 +79,7 @@ class Content(read: (String) -> String) {
 
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3])) }
+        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life") }
     }
 
     /** What the teacher says at each moment: in full the first time, then one of the shorter ways after it. */

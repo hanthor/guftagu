@@ -79,15 +79,15 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 ## Shows outside the app
 
-[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app only links to them, so their licence doesn't matter; nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. The app doesn't judge the answers.
+[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app only links to them, so their licence doesn't matter; nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
-## Video stories to look into
+## Video stories
 
-Found on 22 December 2026. Nobody has watched them yet.
+**We only link to these.** That settles the licence question, so nothing waits on permission. Nobody has watched them through yet.
 
-- **[Interviews from the University of Texas](https://hindi.la.utexas.edu/resources/interviews/):** people talking about their own lives in Hindi, such as a teacher's childhood and a woman's home town, Bhopal. That site puts its resources under CC BY 4.0, so clips could go in the app with credit. The university's [older site](https://hindiurduflagship.org/) has about twenty, some about Urdu, but shows an ordinary copyright line. **Ask the university first** ([draft email](drafts/university.md)) which licence covers the videos. Also check that each one plays: Vimeo's public listing showed only three of the twenty when asked by a script.
+- **[Interviews from the University of Texas](https://hindiurduflagship.org/):** four are in `shows.txt`, chosen for everyday speech over literary Hindi. Two open the university's own video files. The other two open pages whose videos are on Vimeo; Vimeo lists them, but wouldn't play them for our script, so try both on a phone. **Most of the others are gone:** their pages open, but say the video isn't available. Two more files work and aren't used: Susham Bedi (53 minutes, literary) and Prahlad Singh Tipanya (43 minutes, on Kabir). Putting clips inside the app would still need [the university's permission](drafts/university.md).
 - **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
 - **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
 
