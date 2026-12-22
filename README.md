@@ -12,13 +12,15 @@ Both install the same signed app, so you can switch between them and keep your p
 
 ## What's in it
 
+**The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
+
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
 
 **Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
-**Reading** has its own tab: a course in Devanagari and one in Nastaliq, letters to words to whole lines, with a chart of every letter.
+**Reading** has its own tab: a course in Devanagari and one in Nastaliq, letters to words to whole lines, with a chart of every letter. You write each new letter by hand, sound words out, spell what you hear, and reread lines for speed. Words come back on a spaced schedule.
 
 **Reminders** (Progress, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
 
@@ -58,6 +60,7 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 ## Layout
 
 - `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
+- `app/src/main/assets/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
 - `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.

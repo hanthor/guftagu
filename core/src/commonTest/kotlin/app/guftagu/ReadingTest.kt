@@ -49,6 +49,34 @@ class ReadingTest {
         for (n in 0..lessons.size) assertEquals(Reading.LINES, Reading.lines(phrases, script, Reading.met(lessons, lessons.take(n).associate { it.id to 1L }), Random(n)).toSet().size)
     }
 
+    @Test fun wordsComeApartAndGoBackTogether() = each { script, lessons ->
+        lessons.forEach { l -> l.words.forEach { w ->
+            val p = Reading.pieces(w.written(script)); assertEquals(w.written(script), p.joinToString("")); assertTrue(p.none { it.isBlank() })
+            repeat(5) { val t = Reading.tiles(w, lessons, l.index, Random(it)); assertEquals(p.size + 2, t.size); assertEquals(p.sorted(), t.sorted().toMutableList().also { x -> t.filter { it !in p }.forEach { o -> x.remove(o) } }) }
+        } }
+        val untaught = lessons.flatMap { it.words }.flatMap { Reading.soundOut(it, lessons) }.filter { it.second == null }.map { it.first }.toSet()
+        println("$script: pieces without a sound of their own $untaught")
+    }
+
+    @Test fun aLessonWritesReadsHearsAndSpells() = each { script, lessons ->
+        val old = lessons[0].words.take(4); val l = lessons[2]
+        val t = Reading.tasks(l.letters, l.words, old, Random(1)).groupBy { it.kind }
+        assertEquals(l.letters, t.getValue(ReadTask.Kind.WRITE).map { it.letter }); assertEquals(16, t.getValue(ReadTask.Kind.READ).size)
+        assertEquals(4, t.getValue(ReadTask.Kind.HEAR).size); assertEquals(4, t.getValue(ReadTask.Kind.SPELL).size)
+        assertTrue(t.getValue(ReadTask.Kind.HEAR).none { h -> t.getValue(ReadTask.Kind.SPELL).any { it.word == h.word } })
+    }
+
+    @Test fun readWordsComeBackFurtherAndFurtherApart() = each { script, lessons ->
+        var day = 100L; val s = Store(null, { day }) {}; val w = lessons[0].words[0]; val text = w.written(script)
+        s.scriptAnswer(text, true); assertTrue(Reading.due(lessons, s.memory, day).isEmpty())
+        val first = s.memory.getValue(Reading.key(w, script)); s.scriptAnswer(text, false); assertEquals(first, s.memory[Reading.key(w, script)], "only the first try of a day counts")
+        val gaps = (1..4).map { val due = s.memory.getValue(Reading.key(w, script)).due; val gap = due - day; day = due; assertEquals(listOf(w), Reading.due(lessons, s.memory, day)); s.scriptAnswer(text, true); gap }
+        assertEquals(gaps.sorted(), gaps); assertTrue(gaps.last() > gaps.first() * 3, "$gaps")
+        s.scriptAnswer(text, true); assertEquals(w, Reading.mixed(lessons, emptyMap(), emptyMap(), listOf(w)).first())
+        // Phrase practice takes no notice of them.
+        assertTrue(Queue.build(content, s.memory, emptySet(), 0, 0, day + 99).isEmpty()); assertEquals(0, s.memory.keys.count { it.endsWith(":L") })
+    }
+
     @Test fun missedWordsComeFirst() = each { script, lessons ->
         val hard = lessons[5].words[3]
         val mix = Reading.mixed(lessons, mapOf(lessons[0].id to 1L), mapOf(hard.written(script) to 2))

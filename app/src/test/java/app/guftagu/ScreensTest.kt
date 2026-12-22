@@ -2,6 +2,8 @@ package app.guftagu
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Assert.*
@@ -101,7 +103,7 @@ class ScreensTest {
 
     @Test fun missingRecordingDoesNotTrapYou() {
         ShadowMediaPlayer.setMediaInfoProvider { null }
-        tap("Real voices"); tap("Play"); assertTrue(has("didn't play")); tap("Answer the questions"); assertTrue(has("Mumbai"))
+        tap("Real voices"); tap("Play"); assertTrue(has("didn't play")); tap("Answer the questions"); assertTrue(has(app.content.clips.first { it.id == "order" }.questions[0].options[0]))
     }
 
     @Test fun story() {
@@ -119,6 +121,16 @@ class ScreensTest {
         var n = 0
         var missed = false
         val seen = mutableSetOf<String>()
+        // Each new letter is written first: over the model, then from memory.
+        fun draw() { ui.onNodeWithContentDescription("Writing area").performScrollTo().performTouchInput { swipe(percentOffset(.7f, .3f), percentOffset(.3f, .7f)) }; ui.waitForIdle() }
+        var written = 0
+        while (has("Trace it with your finger")) {
+            if (written == 0) { ui.onNodeWithText("Now from memory").assertIsNotEnabled(); draw(); shot("$name-trace") } else draw()
+            tap("Now from memory"); draw(); tap("Compare"); if (written++ == 0) shot("$name-compare")
+            tap("Next")
+            if (written == 2) tap("Skip writing")
+        }
+        assertEquals(2, written)
         while (true) {
             val q = questions.firstOrNull { has(it) } ?: break
             assertTrue(n++ < 50); if (seen.add(q)) shot("$name-${q.substringAfterLast(' ').dropLast(1)}")
@@ -134,19 +146,29 @@ class ScreensTest {
             } else ui.onAllNodes(hasText(answer) and hasClickAction()).onFirst().performScrollTo().performClick()
             tap("Next")
         }
+        repeat(4) { i ->
+            assertTrue(has("Spell the word"))
+            val w = lesson.words.first { ui.onAllNodes(hasText(it.ro)).fetchSemanticsNodes().isNotEmpty() }
+            Reading.pieces(w.written(lesson.script)).forEachIndexed { j, p ->
+                val tile = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
+                ui.onAllNodes(hasClickAction() and SemanticsMatcher("tile $tile") { it.config.getOrNull(SemanticsProperties.Text)?.any { t -> t.text == tile } == true }).onFirst().performScrollTo().performClick(); ui.waitForIdle()
+                if (i == 0 && j == 1) shot("$name-spell")
+            }
+            tap("Next")
+        }
         return n
     }
 
     @Test fun learnToReadNastaliq() {
         tap("Reading"); tap("نستعلیق"); shot("read-nastaliq"); tap("Breath and hamza"); shot("read-nastaliq-letters"); tap("Start reading")
-        assertEquals("3 letters, 18 words and one repeat", 22, readThrough(app.content.lessons.getValue(Script.NASTALIQ)[6], "read-nastaliq"))
+        assertEquals("3 letters, 16 words and one repeat", 20, readThrough(app.content.lessons.getValue(Script.NASTALIQ)[6], "read-nastaliq"))
         assertTrue(has("with 1 to look at again")); assertTrue("script:6" in app.store.finished); shot("read-nastaliq-end")
         tap("Finish"); assertTrue(has("1 tricky words come first")); tap("Mixed practice"); assertTrue(has("What does this say?"))
     }
 
     @Test fun learnToReadDevanagari() {
         tap("Reading"); tap("देवनागरी"); shot("read-devanagari"); tap("Short i, long ee"); shot("read-devanagari-letters"); tap("Start reading")
-        assertEquals("7 letters, 18 words and one repeat", 26, readThrough(app.content.lessons.getValue(Script.DEVANAGARI)[2], "read-devanagari"))
+        assertEquals("7 letters, 16 words and one repeat", 24, readThrough(app.content.lessons.getValue(Script.DEVANAGARI)[2], "read-devanagari"))
         assertTrue("deva:2" in app.store.finished); tap("Finish")
         tap("All the letters"); tap("ज़"); shot("read-chart")
     }
@@ -155,18 +177,38 @@ class ScreensTest {
         tap("Reading"); assertTrue(has("Leave both off if you're learning both.")); shot("reads-none")
         ui.onAllNodes(hasText("देवनागरी") and hasClickAction())[1].performClick(); ui.waitForIdle()
         assertTrue(app.store.settings.readsHi)
-        tap("Boats and dots"); assertTrue(has("बात")); assertFalse(has("baat")); shot("reads-devanagari-lesson"); tap("Start reading"); assertFalse(has("naana"))
+        tap("Boats and dots"); assertTrue(has("बात")); assertFalse(has("baat")); shot("reads-devanagari-lesson"); tap("Start reading"); tap("Skip writing"); assertFalse(has("naana"))
         ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
         tap("Progress"); assertTrue(has("You're learning Nastaliq. Lessons give the answers in Devanagari."))
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("reads-both")
         assertTrue(has("You read both")); tap("Today"); assertFalse(has("Learn to read"))
     }
 
+    @Test fun courseLeadsToday() {
+        assertTrue(has("Unit 1 of 13")); shot("today-course"); tap("Come in, sit down"); shot("unit"); assertTrue(has("An unexpected guest")); assertTrue(has("Calling a restaurant"))
+        tap("Phrases"); assertTrue(has("Please come in, have a seat.") || has("aaiye")); shot("unit-phrases")
+        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
+        tap("The whole course"); shot("course"); tap("What's cooking"); assertTrue(has("Add packs of recordings")); tap("Work on this unit")
+        assertEquals("food", app.store.settings.unit); assertTrue(has("Today takes its practice from here")); shot("unit-food")
+        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
+        assertTrue(has("Unit 5 of 13")); assertTrue(has("My mother's wood stove"));
+    }
+
+    @Test fun writingModelsFit() {
+        for ((script, name, n) in listOf(Triple(Script.NASTALIQ, "نستعلیق", 1), Triple(Script.NASTALIQ, "نستعلیق", 5), Triple(Script.DEVANAGARI, "देवनागरी", 3))) {
+            if (has("Aadaab")) tap("Reading"); tap(name); val l = app.content.lessons.getValue(script)[n]; tap("${n + 1}. ${l.title}"); tap("Start reading"); shot("model-$script-$n")
+            ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
+        }
+    }
+
     @Test fun readWholeLines() {
         ui.runOnUiThread { app.content.lessons.getValue(Script.DEVANAGARI).take(9).forEach { app.store.finish(it.id) } }
-        tap("Reading"); tap("देवनागरी"); assertTrue(has("Six lines made only of letters")); tap("Read whole lines"); shot("read-line")
-        repeat(6) { i -> tap("Check"); if (i == 5) shot("read-line-open"); tap(if (i == 2) "Not quite" else "I read it") }
-        assertTrue(has("You read 5 of 6 lines")); assertTrue("lines:deva" in app.store.finished)
+        tap("Reading"); tap("देवनागरी"); assertTrue(has("Four lines made only of letters")); tap("Read whole lines"); shot("read-line")
+        repeat(4) { i ->
+            tap("Check")
+            if (i == 2) tap("Next line") else { tap("Read it again"); tap("I've read it"); tap("Read it again"); tap("I've read it"); if (i == 3) shot("read-line-open"); tap("Next line") }
+        }
+        assertTrue(has("Lines read: 4")); assertTrue(has("First reading")); shot("read-lines-end"); assertTrue("lines:deva" in app.store.finished)
     }
 
     @Test fun speakingAndProgress() {

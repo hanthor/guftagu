@@ -28,6 +28,8 @@ data class Settings(
     val feminine: Boolean = false, val newPerDay: Int = 8, val voice: String = "auto",
     val nudges: Nudges = Nudges(), val welcomed: Boolean = false, val urduOnly: Boolean = false,
     val readsHi: Boolean = false, val readsUr: Boolean = false,
+    /** The unit of the course the learner chose to work on; blank follows the order. */
+    val unit: String = "",
 ) {
     val roman get() = showRo && !urduOnly
     /** Whether the learner already reads [s], rather than learning it. */
@@ -82,6 +84,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     }
 
     fun scriptAnswer(word: String, right: Boolean) {
+        // The first try each day decides when the word comes back.
+        val before = memory["$word:R"]
+        if (before == null || before.last < today()) memory["$word:R"] = Fsrs.review(before, if (right) Grade.GOOD else Grade.AGAIN, today())
         val n = (scriptMisses[word] ?: 0) + if (right) -1 else 2
         if (n <= 0) scriptMisses.remove(word) else scriptMisses[word] = n
         save()
@@ -109,7 +114,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
-            "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
+            "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
     ).toString()
 
@@ -125,7 +130,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,
-            get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false) }
+            get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false, get("unit")?.jsonPrimitive?.content ?: "") }
         memory.clear(); memory.putAll(mem)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)

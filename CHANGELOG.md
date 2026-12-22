@@ -2,10 +2,15 @@
 
 ## 1.5
 
+- The app is now a course: 13 units, each on one theme, that bring phrases, real recordings, a conversation, a story and speaking together. Today works through them in order, or you can pick any unit.
+- Recordings from packs join the unit they belong to by themselves.
 - A new Reading tab teaches you to read Devanagari and Nastaliq, a few letters at a time, through words you already know by ear.
 - 12 new lessons for Devanagari, from the first letters to half letters and street signs. The 11 Nastaliq lessons now also teach each letter's sound and the shapes it takes.
 - Hear a word and pick it out from look-alikes, practise the words you've missed, and look up any letter in a chart.
-- Read whole lines aloud, made only of letters you've met.
+- Write each new letter with your finger, first over a model and then from memory.
+- Hear a word and spell it piece by piece. If you miss a word, see it taken apart sound by sound.
+- Words you've read come back just before you'd forget them, mixed into later lessons.
+- Read whole lines aloud, made only of letters you've met. Each is read three times, with your times side by side.
 - Say which script you already read, and lessons in the other give their answers in it. Leave both off if you're learning both.
 - The Script section has moved here from the Library. Finished lessons still count.
 

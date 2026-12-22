@@ -20,7 +20,7 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day())) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit)) }
     }
     var answered by remember { mutableIntStateOf(0) }
     val card = queue.firstOrNull()

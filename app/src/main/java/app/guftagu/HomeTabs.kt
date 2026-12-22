@@ -69,13 +69,12 @@ private fun next(store: Store, ids: List<String>): String =
     val c = env.content
     val today = s.day()
     val log = s.log()
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, s.settings.newPerDay, today)
-    val talk = c.dialogues.find { "talk:${it.id}" == next(s, c.dialogues.map { d -> "talk:${d.id}" }) }!!
-    val story = c.stories.find { "story:${it.id}" == next(s, c.stories.map { d -> "story:${d.id}" }) }!!
-    val topic = next(s, c.topics.indices.map { "topic:$it" }).substringAfter(':').toInt()
+    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, s.settings.newPerDay, today, unit = s.settings.unit)
+    val plan = Course.plan(c, env.packs.clips, s)
+    val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
+    val story = c.stories.first { "story:${it.id}" == plan.story }
     val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
-    // Shortest recordings first, so the ladder climbs by itself.
-    val clip = Ladder.next(c.clips, env.packs.clips, s.finished, today)
+    val clip = plan.clip
     val odd = today % 2 == 1L
 
     Tab(modifier) {
@@ -89,6 +88,7 @@ private fun next(store: Store, ids: List<String>): String =
         }
         Week(s)
         if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
+        plan.unit?.let { UnitCard(env, it, open) }
         val newCount = queue.count { it.isNew }
         Step("Recall", when {
             queue.isEmpty() -> "Done for today. Rest is part of the method."
@@ -96,9 +96,12 @@ private fun next(store: Store, ids: List<String>): String =
             else -> tr("%d to review, %d new", queue.size - newCount, newCount)
         }, queue.isEmpty()) { open("review") }
         Step(tr("Real voices") + ": " + tr(clip.title), clock(clip.seconds) + " · " + tr(clip.sub), s.finished["clip:${clip.id}"] == today) { open("clip:${clip.id}") }
-        if (odd) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
-        else Step("Speak at length", env.gist(c.topics[topic].line), s.finished["topic:$topic"] == today) { open("topic:$topic") }
-        if (odd && lesson != null) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, s.finished[lesson.id] == today) { open(lesson.id) }
+        if (talk != null) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
+        else Step("Speak at length", env.gist(c.topics[plan.work.substringAfter(':').toInt()].line), s.finished[plan.work] == today) { open(plan.work) }
+        val again = if (odd && lesson != null) Reading.due(c.lessons.getValue(lesson.script), s.memory, today).size else 0
+        // Enough old words to reread come before anything new.
+        if (odd && lesson != null && again >= 10 && s.finished[lesson.id] != today) Step(tr("Learn to read") + ": " + tr("Mixed practice"), tr("%d words are due again", again), false) { open("${lesson.script.id}:-1") }
+        else if (odd && lesson != null) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, s.finished[lesson.id] == today) { open(lesson.id) }
         else Step(tr("Listen and read") + ": " + tr(story.title), story.sub, s.finished["story:${story.id}"] == today) { open("story:${story.id}") }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -108,6 +111,7 @@ private fun next(store: Store, ids: List<String>): String =
                 TextButton({ s.update { it.copy(nudges = it.nudges.copy(offered = true)) } }) { Text(tr("No, thank you")) }
             }
         }
+        Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
         Quiet("Want more? Everything is in the Library.")
     }
 }

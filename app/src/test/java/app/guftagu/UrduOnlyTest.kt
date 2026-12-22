@@ -107,12 +107,17 @@ class UrduOnlyTest {
         tapText("1. " + ur(app.content.lessons.getValue(Script.DEVANAGARI)[0].title)); look("reads-nastaliq-lesson")
     }
 
+    @Test fun course() {
+        tap("The whole course"); look("course")
+        app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back(); tap("The whole course") }
+    }
+
     @Test fun reading() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
         for ((script, name) in listOf(Script.DEVANAGARI to "देवनागरी", Script.NASTALIQ to "نستعلیق")) {
             val lessons = app.content.lessons.getValue(script)
             tapText(name); look("reading-$script")
-            for (i in lessons.indices) { tapText("${i + 1}. " + ur(lessons[i].title)); look("lesson-$script-$i"); if (i == 7) { tap("Start reading"); look("task-$script") }; back() }
+            for (i in lessons.indices) { tapText("${i + 1}. " + ur(lessons[i].title)); look("lesson-$script-$i"); if (i == 7) { tap("Start reading"); look("write-$script"); tap("Skip writing"); look("task-$script") }; back() }
             tap("All the letters"); tapText(lessons[0].letters[0].glyph); look("chart-$script"); back()
             tap("Read whole lines"); tap("Check"); look("line-$script"); back()
         }

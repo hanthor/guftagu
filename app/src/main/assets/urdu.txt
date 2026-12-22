@@ -916,13 +916,8 @@ Mixed practice | ملی جلی مشق | मिली-जुली मश्क�
 Words from the lessons you've finished | پورے کیے ہوئے سبقوں کے لفظ | पूरे किए हुए सबक़ों के लफ़्ज़
 %d tricky words come first | پہلے %d مشکل لفظ | पहले %d मुश्किल लफ़्ज़
 Read whole lines | پوری سطریں پڑھیے | पूरी सतरें पढ़िए
-Six lines made only of letters you've met | چھ سطریں، صرف انہی حرفوں کی جو آپ سیکھ چکے ہیں | छह सतरें, सिर्फ़ उन्हीं हर्फ़ों की जो आप सीख चुके हैं
-Six short lines. After more lessons they'll use only letters you've met. | چھ چھوٹی سطریں۔ کچھ اور سبق کے بعد ان میں صرف سیکھے ہوئے حرف ہوں گے۔ | छह छोटी सतरें। कुछ और सबक़ के बाद इनमें सिर्फ़ सीखे हुए हर्फ़ होंगे।
 Read it aloud, then check yourself. | بلند آواز سے پڑھیے، پھر خود جانچیے۔ | बुलंद आवाज़ से पढ़िए, फिर ख़ुद जाँचिए।
 Check | جانچیے | जाँचिए
-I read it | میں نے پڑھ لیا | मैंने पढ़ लिया
-Not quite | پورا نہیں | पूरा नहीं
-You read %d of %d lines | آپ نے %d سطریں پڑھیں، کل %d | आपने %d सतरें पढ़ीं, कुल %d
 Which sound is this? | یہ کون سی آواز ہے؟ | यह कौन सी आवाज़ है?
 Which one did you hear? | آپ نے کیا سنا؟ | आपने क्या सुना?
 Everything right first time | سب کچھ پہلی بار میں ٹھیک | सब कुछ पहली बार में ठीक
@@ -934,3 +929,64 @@ Leave both off if you're learning both. | دونوں سیکھ رہے ہیں تو
 You're learning Nastaliq. Lessons give the answers in Devanagari. | آپ نستعلیق سیکھ رہے ہیں۔ سبق میں جواب دیوناگری میں ہوں گے۔ | आप नस्तालीक़ सीख रहे हैं। सबक़ में जवाब देवनागरी में होंगे।
 You're learning Devanagari. Lessons give the answers in Nastaliq. | آپ دیوناگری سیکھ رہے ہیں۔ سبق میں جواب نستعلیق میں ہوں گے۔ | आप देवनागरी सीख रहे हैं। सबक़ में जवाब नस्तालीक़ में होंगे।
 You read both, so Today won't suggest reading lessons. | آپ دونوں پڑھ لیتے ہیں، اس لیے آج کے حصے میں پڑھنے کا سبق نہیں آئے گا۔ | आप दोनों पढ़ लेते हैं, इसलिए आज के हिस्से में पढ़ने का सबक़ नहीं आएगा।
+# The course
+Come in, sit down | آئیے، تشریف رکھیے | आइए, तशरीफ़ रखिए
+Receive a guest or be one, with all the courtesies | مہمان نوازی کے سارے آداب نبھانا | मेहमान-नवाज़ी के सारे आदाब निभाना
+And then what happened | پھر کیا ہوا | फिर क्या हुआ
+Tell a story that holds together, with its twists | قصہ ایسے سنانا کہ کڑی سے کڑی ملتی جائے | क़िस्सा ऐसे सुनाना कि कड़ी से कड़ी मिलती जाए
+Rivers, weather, seasons | ندیاں اور موسم | नदियाँ और मौसम
+Talk about nature, and worry about it politely | قدرت کی باتیں کرنا، اور اس کی فکر بھی | क़ुदरत की बातें करना, और उसकी फ़िक्र भी
+Out in the city | شہر کی سیر | शहर की सैर
+Get around Lucknow and describe what you see | لکھنؤ میں گھومنا اور جو دیکھا وہ بتانا | लखनऊ में घूमना और जो देखा वह बताना
+What's cooking | کھانا پینا | खाना-पीना
+Order, praise and explain food | کھانا منگوانا، تعریف کرنا اور ترکیب بتانا | खाना मँगवाना, तारीफ़ करना और तरकीब बताना
+In the bazaar | بازار میں | बाज़ार में
+Haggle, question quality and discuss what things are worth | مول تول کرنا اور چیز کی پرکھ کی بات کرنا | मोल-तोल करना और चीज़ की परख की बात करना
+How are you feeling? | طبیعت کیسی ہے؟ | तबीअत कैसी है?
+Explain what's wrong and comfort someone who is ill | تکلیف بتانا اور بیمار کی ہمت بڑھانا | तकलीफ़ बताना और बीमार की हिम्मत बढ़ाना
+House and home | گھر بار | घर-बार
+Get something fixed without losing your temper | غصہ کیے بغیر گھر کا کام کروانا | ग़ुस्सा किए बिना घर का काम करवाना
+Hearts and quarrels | روٹھنا منانا | रूठना-मनाना
+Say what you feel, apologise and make up | دل کی بات کہنا، معافی مانگنا اور منا لینا | दिल की बात कहना, माफ़ी माँगना और मना लेना
+With respect, I disagree | ادب سے اختلاف | अदब से इख़्तिलाफ़
+Argue a point and give way with grace | اپنی بات رکھنا اور خوبصورتی سے مان بھی لینا | अपनी बात रखना और ख़ूबसूरती से मान भी लेना
+A more beautiful Urdu | اور خوبصورت اردو | और ख़ूबसूरत उर्दू
+Lift a plain sentence into polished Urdu | سادہ جملے کو نکھار کر کہنا | सादा जुमले को निखारकर कहना
+Leaving, slowly | رخصت، آہستہ آہستہ | रुख़सत, आहिस्ता-आहिस्ता
+Take your leave, look back and quote a couplet | اجازت لینا، یادیں تازہ کرنا اور شعر سنانا | इजाज़त लेना, यादें ताज़ा करना और शेर सुनाना
+Whole conversations | پوری گفتگو | पूरी गुफ़्तगू
+Follow two people who aren't slowing down for you | دو لوگوں کی اصلی رفتار والی بات چیت سمجھنا | दो लोगों की असली रफ़्तार वाली बातचीत समझना
+Unit %d of %d | حصہ %d، کل %d | हिस्सा %d, कुल %d
+The whole course | پورا کورس | पूरा कोर्स
+Work through it in order, or open whatever you need. New recordings join the units by themselves. | ترتیب سے چلیے، یا جو چاہیں کھولیے۔ نئی ریکارڈنگیں خود اپنے حصے میں آ جاتی ہیں۔ | तरतीब से चलिए, या जो चाहें खोलिए। नई रिकॉर्डिंगें ख़ुद अपने हिस्से में आ जाती हैं।
+%d units, each on one theme | %d حصے، ہر ایک کا اپنا موضوع | %d हिस्से, हर एक का अपना मौज़ू
+Finished | مکمل | मुकम्मल
+Finished. Come back to it whenever you like. | مکمل۔ جب جی چاہے پھر آئیے۔ | मुकम्मल। जब जी चाहे फिर आइए।
+This is the unit you're working on. Today takes its practice from here. | ابھی آپ اسی حصے پر ہیں۔ آج کی مشق یہیں سے آتی ہے۔ | अभी आप इसी हिस्से पर हैं। आज की मश्क़ यहीं से आती है।
+Work on this unit | اسی حصے پر کام کیجیے | इसी हिस्से पर काम कीजिए
+%d heard of %d library recordings on this theme | اس موضوع پر %d سنیں، کل %d ریکارڈنگیں | इस मौज़ू पर %d सुनीं, कुल %d रिकॉर्डिंगें
+Four lines made only of letters you've met | چار سطریں، صرف سیکھے ہوئے حرفوں میں | चार सतरें, सिर्फ़ सीखे हुए हर्फ़ों में
+Four short lines. After more lessons they'll use only letters you've met. | چار چھوٹی سطریں۔ کچھ اور سبق کے بعد ان میں صرف سیکھے ہوئے حرف ہوں گے۔ | चार छोटी सतरें। कुछ और सबक़ के बाद इनमें सिर्फ़ सीखे हुए हर्फ़ होंगे।
+%d words are due again | %d لفظ پھر سے پڑھنے ہیں | %d लफ़्ज़ फिर से पढ़ने हैं
+Run the sounds together | آوازیں ملا کر پڑھیے | आवाज़ें मिलाकर पढ़िए
+Now from memory | اب یاد سے لکھیے | अब याद से लिखिए
+Compare | ملا کر دیکھیے | मिलाकर देखिए
+Write it again | پھر لکھیے | फिर लिखिए
+Skip writing | لکھنا رہنے دیجیے | लिखना रहने दीजिए
+Clear | مٹا دیجیے | मिटा दीजिए
+Trace it with your finger, saying its sound | آواز بولتے ہوئے انگلی سے اس کے اوپر لکھیے | आवाज़ बोलते हुए उँगली से इसके ऊपर लिखिए
+Write it from memory | یاد سے لکھیے | याद से लिखिए
+How close is it? | کتنا ملتا ہے؟ | कितना मिलता है?
+Write from right to left, and add the dots last. | دائیں سے بائیں لکھیے، نقطے آخر میں لگائیے۔ | दाएँ से बाएँ लिखिए, नुक़्ते आख़िर में लगाइए।
+Write from left to right, and draw the line on top last. | بائیں سے دائیں لکھیے، اوپر کی لکیر آخر میں کھینچیے۔ | बाएँ से दाएँ लिखिए, ऊपर की लकीर आख़िर में खींचिए।
+Spell the word | لفظ کے ہجے کیجیے | लफ़्ज़ के हिज्जे कीजिए
+Not that one yet. Listen for the next sound. | ابھی یہ نہیں۔ اگلی آواز پر دھیان دیجیے۔ | अभी यह नहीं। अगली आवाज़ पर ध्यान दीजिए।
+Lines read: %d | پڑھی ہوئی سطریں: %d | पढ़ी हुई सतरें: %d
+First reading %s, last reading %s | پہلی بار %s، آخری بار %s | पहली बार %s, आख़िरी बार %s
+Reading the same lines again is what makes reading quick. | وہی سطریں بار بار پڑھنے سے پڑھنا رواں ہوتا ہے۔ | वही सतरें बार-बार पढ़ने से पढ़ना रवाँ होता है।
+I've read it | پڑھ لیا | पढ़ लिया
+Read it again | پھر پڑھیے | फिर पढ़िए
+Next line | اگلی سطر | अगली सतर
+Once more, a little smoother. | ایک بار اور، ذرا روانی سے۔ | एक बार और, ज़रा रवानी से।
+Last time, the way you'd say it to a friend. | آخری بار، جیسے کسی دوست سے کہہ رہے ہوں۔ | आख़िरी बार, जैसे किसी दोस्त से कह रहे हों।
+Writing area | لکھنے کی جگہ | लिखने की जगह

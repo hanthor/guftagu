@@ -84,6 +84,7 @@ class CoreTest {
             q.forEachIndexed { i, c -> store.grade(c, if (i % 10 == 9) Grade.AGAIN else Grade.GOOD) }
             assertTrue(Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, 8, today)
                 .none { it.isNew }, "queue is empty after finishing it")
+            if (q.isEmpty()) store.finish("story:nawab")
             if (d % 7 == 0) content.dialogues.getOrNull(d / 7)?.let { store.finish("talk:${it.id}") }
             assertEquals(d + 1, store.streak())
             today++
@@ -97,7 +98,7 @@ class CoreTest {
         val store = Store(null, { 50L }) {}
         fun q() = Queue.build(content, store.memory, emptySet(), store.log().fresh, 8, 50)
         assertEquals(8, q().size)
-        assertEquals(8, q().map { it.phrase.deck }.toSet().size, "interleaved")
+        assertTrue(q().map { it.phrase.id }.all { it in content.course[0].phrases }, "course order")
         q().forEach { store.grade(it, Grade.AGAIN) }
         assertEquals(0, q().size)
     }

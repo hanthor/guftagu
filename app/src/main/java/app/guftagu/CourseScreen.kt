@@ -1,0 +1,58 @@
+package app.guftagu
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable private fun UnitProgress(env: Env, u: CourseUnit) = LinearProgressIndicator({ u.done(env.store.memory, env.store.finished).toFloat() / u.size() }, Modifier.fillMaxWidth().height(8.dp),
+    color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
+
+/** The unit being worked on, for Today. */
+@Composable fun UnitCard(env: Env, u: CourseUnit, open: (String) -> Unit) = Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("unit:${u.id}") }) {
+    Quiet(tr("Unit %d of %d", u.index + 1, env.content.course.size))
+    Text(tr(u.title), style = MaterialTheme.typography.titleLarge)
+    Text(tr(u.goal), style = MaterialTheme.typography.bodyMedium)
+    UnitProgress(env, u)
+}
+
+/** All the units, in order. Any of them can be opened. */
+@Composable fun CourseScreen(env: Env, open: (String) -> Unit) = Page("The whole course", env) {
+    val s = env.store
+    Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
+    val now = Course.current(env.content.course, s.settings.unit, s.memory, s.finished)
+    env.content.course.forEach { u ->
+        val left = u.size() - u.done(s.memory, s.finished)
+        Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
+            Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
+            Quiet(u.goal)
+            UnitProgress(env, u)
+            if (left == 0) Quiet("Finished")
+        }
+    }
+}
+
+@Composable fun UnitScreen(env: Env, u: CourseUnit, open: (String) -> Unit) = Page(u.title, env) {
+    val s = env.store; val c = env.content
+    fun done(key: String) = key in s.finished
+    Text(tr(u.goal), style = MaterialTheme.typography.bodyLarge)
+    UnitProgress(env, u)
+    val now = Course.current(c.course, s.settings.unit, s.memory, s.finished)
+    if (u.done(s.memory, s.finished) == u.size()) Quiet("Finished. Come back to it whenever you like.")
+    else if (u == now) Quiet("This is the unit you're working on. Today takes its practice from here.")
+    else Primary("Work on this unit") { s.update { it.copy(unit = u.id) } }
+
+    if (u.phrases.isNotEmpty()) Entry("Phrases", null, tr("Met %d of %d", u.met(s.memory), u.phrases.size), u.met(s.memory) == u.phrases.size) { open("phrases:${u.id}") }
+    c.dialogues.filter { it.id in u.talks }.forEach { d -> Entry(d.title, d.ur, d.sub, done("talk:${d.id}")) { open("talk:${d.id}") } }
+    u.speaking.forEach { i -> Entry(env.gist(env.you(c.topics[i].line)), null, tr("Speak at length"), done("topic:$i")) { open("topic:$i") } }
+    c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, d.ur, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
+
+    Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
+    c.clips.filter { it.id in u.clips }.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", done("clip:${d.id}")) { open("clip:${d.id}") } }
+    val more = u.recordings(env.packs.clips)
+    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.packs.clips, s.finished)
+    fresh.take(5).forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", false) { open("clip:${d.id}") } }
+    if (more.isNotEmpty()) Quiet(tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size))
+    else if (u.topics.isNotEmpty()) Entry("More recordings", null, tr("Add packs of recordings to the library"), false) { open("library") }
+}

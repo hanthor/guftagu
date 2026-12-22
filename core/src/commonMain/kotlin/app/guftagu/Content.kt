@@ -72,6 +72,13 @@ class Content(read: (String) -> String) {
         }
     }
 
+    /** The course: every phrase, conversation, story, speaking topic and built-in recording has its place in one unit. */
+    val course = blocks(read("course.txt")).mapIndexed { i, (h, body) ->
+        fun of(kind: String) = body.filter { it.startsWith("$kind:") }.map { it.substringAfter(':').trim() }
+        fun ids(kind: String) = of(kind).flatMap { it.split(" ") }
+        CourseUnit(i, h[0], h[1], h[2], ids("phrases"), ids("clips"), ids("talk"), ids("story"), ids("speak").map { it.toInt() }, of("topics").flatMap { t -> t.split(",").map { it.trim() } })
+    }
+
     /** The model replies of each dialogue; they enter review once that dialogue has been played. */
     val talkPhrases = dialogues.associate { d ->
         d.id to d.turns.mapIndexed { i, t -> Phrase("${d.id}$i", d.id, t.best.line) }

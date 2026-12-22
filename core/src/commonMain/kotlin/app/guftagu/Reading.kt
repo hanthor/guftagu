@@ -21,18 +21,46 @@ data class ScriptLesson(val script: Script, val index: Int, val title: String, v
     val id get() = "${script.id}:$index"
 }
 
-/** One thing to do in a lesson. LETTER and READ go from the page to the sound, HEAR from the sound to the page. */
-data class ReadTask(val kind: Kind, val letter: Letter? = null, val word: ScriptWord? = null) { enum class Kind { LETTER, READ, HEAR } }
+/** One thing to do in a lesson. WRITE is by hand; LETTER and READ go from the page to the sound; HEAR and SPELL from the sound to the page. */
+data class ReadTask(val kind: Kind, val letter: Letter? = null, val word: ScriptWord? = null) { enum class Kind { WRITE, LETTER, READ, HEAR, SPELL } }
 
 object Reading {
-    const val LINES = 6
+    const val LINES = 4
+    /** How often each whole line is read. */
+    const val ROUNDS = 3
     fun Letter.plain(roman: Boolean) = if (roman) sound else other
 
-    /** New letters first, then every word read, then half of them picked out by ear. */
-    fun tasks(letters: List<Letter>, words: List<ScriptWord>, random: Random = Random): List<ReadTask> =
-        letters.shuffled(random).map { ReadTask(ReadTask.Kind.LETTER, letter = it) } +
-            words.shuffled(random).map { ReadTask(ReadTask.Kind.READ, word = it) } +
-            words.shuffled(random).take(6).map { ReadTask(ReadTask.Kind.HEAR, word = it) }
+    /** New letters written and then recognised; every word read, with [old] ones from earlier lessons mixed in; then some picked out by ear and some spelt. */
+    fun tasks(letters: List<Letter>, words: List<ScriptWord>, old: List<ScriptWord> = emptyList(), random: Random = Random): List<ReadTask> =
+        letters.map { ReadTask(ReadTask.Kind.WRITE, letter = it) } +
+            letters.shuffled(random).map { ReadTask(ReadTask.Kind.LETTER, letter = it) } +
+            (words + old).shuffled(random).map { ReadTask(ReadTask.Kind.READ, word = it) } +
+            words.shuffled(random).let { w -> w.take(4).map { ReadTask(ReadTask.Kind.HEAR, word = it) } + w.drop(4).take(4).map { ReadTask(ReadTask.Kind.SPELL, word = it) } }
+
+    /** A written word in the pieces it's put together from: letters, with marks that can't be told apart from their letter kept on it, and vowel signs. */
+    fun pieces(text: String): List<String> = text.fold(mutableListOf()) { out, c ->
+        if (out.isNotEmpty() && (c == '\u093C' || c == '\u094D' || c == ' ' || c in '\u064B'..'\u0655' || c == '\u0670')) out[out.lastIndex] = out.last() + c else out += "$c"
+        out
+    }
+
+    /** The pieces of [word] and two that don't belong, taken from letters already met. */
+    fun tiles(word: ScriptWord, lessons: List<ScriptLesson>, upTo: Int, random: Random = Random): List<String> {
+        val mine = pieces(word.written(lessons[0].script))
+        val others = lessons.filter { it.index <= upTo }.flatMap { l -> l.words.flatMap { pieces(it.written(l.script)) } }.distinct().filter { it !in mine && ' ' !in it }
+        return (mine + others.shuffled(random).take(2)).shuffled(random)
+    }
+
+    /** Each piece of a word beside its letter, where the course has taught that letter. */
+    fun soundOut(word: ScriptWord, lessons: List<ScriptLesson>): List<Pair<String, Letter?>> {
+        val letters = lessons.flatMap { it.letters }
+        return pieces(word.written(lessons[0].script)).map { p -> p to (letters.find { it.glyph == p.trim() } ?: letters.find { it.glyph == p.trim().removeSuffix("\u094D") }) }
+    }
+
+    fun key(word: ScriptWord, script: Script) = "${word.written(script)}:R"
+    /** Words whose turn it is to be read again, the most nearly forgotten first. */
+    fun due(lessons: List<ScriptLesson>, memory: Map<String, Memory>, today: Long): List<ScriptWord> =
+        lessons.flatMap { l -> l.words.map { it to memory[key(it, l.script)] } }.filter { (_, m) -> m != null && m.due <= today && m.last < today }
+            .sortedBy { (_, m) -> Fsrs.recall(m!!, today) }.map { it.first }.distinct()
 
     /** [word] among three that look most like it and neither read nor sound the same. */
     fun lookAlikes(word: ScriptWord, script: Script, all: List<ScriptWord>, random: Random = Random): List<ScriptWord> {
@@ -46,10 +74,10 @@ object Reading {
     fun sounds(letter: Letter, all: List<Letter>, random: Random = Random): List<Letter> =
         (all.shuffled(random).filter { it.sound != letter.sound && it.other != letter.other }.distinctBy { it.sound }.distinctBy { it.other }.take(3) + letter).shuffled(random)
 
-    /** Missed words first, then words from finished lessons. */
-    fun mixed(lessons: List<ScriptLesson>, finished: Map<String, Long>, misses: Map<String, Int>, random: Random = Random): List<ScriptWord> {
+    /** Missed words first, then those [due] again, then others from finished lessons. */
+    fun mixed(lessons: List<ScriptLesson>, finished: Map<String, Long>, misses: Map<String, Int>, due: List<ScriptWord> = emptyList(), random: Random = Random): List<ScriptWord> {
         val hard = lessons.flatMap { it.words }.filter { it.written(lessons[0].script) in misses }.sortedByDescending { misses[it.written(lessons[0].script)] }
-        return (hard + lessons.filter { it.id in finished }.flatMap { it.words }.shuffled(random)).distinct().take(12)
+        return (hard.take(6) + due + hard + lessons.filter { it.id in finished }.flatMap { it.words }.shuffled(random)).distinct().take(12)
     }
 
     /** Every character the learner has met in finished lessons. */
