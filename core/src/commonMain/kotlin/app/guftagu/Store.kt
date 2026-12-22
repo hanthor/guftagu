@@ -1,0 +1,143 @@
+package app.guftagu
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.todayIn
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.boolean
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+
+data class Settings(
+    val showUr: Boolean = true, val showHi: Boolean = true, val showRo: Boolean = true,
+    val feminine: Boolean = false, val newPerDay: Int = 8, val voice: String = "auto",
+    val nudges: Nudges = Nudges(), val welcomed: Boolean = false, val urduOnly: Boolean = false,
+) {
+    val roman get() = showRo && !urduOnly
+}
+data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet()) {
+    val active get() = reviews > 0 || done.isNotEmpty()
+}
+
+@OptIn(ExperimentalTime::class)
+private fun deviceDay() = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
+
+/** All progress, held in memory and written as one JSON document through [persist]. */
+class Store(initial: String?, private val today: () -> Long = ::deviceDay, private val persist: (String) -> Unit) {
+    val memory = mutableStateMapOf<String, Memory>()
+    val days = mutableStateMapOf<Long, DayLog>()
+    /** Activity id ("talk:mehmaan", "story:khat", "script:3", "topic:2") to last epoch day it was finished. */
+    val finished = mutableStateMapOf<String, Long>()
+    val scriptMisses = mutableStateMapOf<String, Int>()
+    var settings by mutableStateOf(Settings())
+        private set
+
+    init { if (initial != null) runCatching { load(initial) } }
+
+    fun day() = today()
+    fun log(d: Long = today()) = days[d] ?: DayLog()
+
+    fun grade(card: Card, g: Grade) {
+        val before = memory[card.key]
+        memory[card.key] = Fsrs.review(before, g, today())
+        val l = log()
+        days[today()] = l.copy(reviews = l.reviews + 1, passed = l.passed + if (g != Grade.AGAIN) 1 else 0,
+            fresh = l.fresh + if (before == null && card.mode == Mode.LISTEN) 1 else 0)
+        save()
+    }
+
+    fun finish(id: String) {
+        finished[id] = today()
+        days[today()] = log().let { it.copy(done = it.done + id) }
+        save()
+    }
+
+    fun addTime(seconds: Int) {
+        if (seconds <= 0) return
+        days[today()] = log().let { it.copy(seconds = it.seconds + seconds) }
+        save()
+    }
+
+    fun scriptAnswer(word: String, right: Boolean) {
+        val n = (scriptMisses[word] ?: 0) + if (right) -1 else 2
+        if (n <= 0) scriptMisses.remove(word) else scriptMisses[word] = n
+        save()
+    }
+
+    fun update(f: (Settings) -> Settings) { settings = f(settings); save() }
+
+    fun playedDialogues() = finished.keys.filter { it.startsWith("talk:") }.map { it.removePrefix("talk:") }.toSet()
+
+    /** Practice days in a row, counting back from today, or from yesterday if today hasn't started. Days off don't break it. */
+    fun streak(): Int {
+        fun off(d: Long) = LocalDate.fromEpochDays(d).dayOfWeek.isoDayNumber !in settings.nudges.days
+        var d = if (log().active) today() else today() - 1
+        var n = 0
+        while (log(d).active || off(d)) { if (log(d).active) n++; d-- }
+        return n
+    }
+
+    fun export(): String = json(
+        "version" to 1,
+        "memory" to JsonObject(memory.mapValues { (_, m) -> array(listOf(m.stability, m.difficulty, m.last, m.due, m.reps, m.lapses)) }),
+        "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
+        "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
+        "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
+        "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
+            // Read by versions up to 1.3.
+            "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
+            "welcomed" to welcomed, "only" to urduOnly, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
+                "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
+    ).toString()
+
+    /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
+    fun restore(json: String) { load(json); save() }
+
+    private fun load(json: String) {
+        val o = Json.parseToJsonElement(json).jsonObject
+        val mem = o.at("memory").jsonObject.mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Memory(it[0].double, it[1].double, it[2].long, it[3].long, it[4].int, it[5].int) } }
+        val log = o.at("days").jsonObject.entries.associate { (k, v) -> k.toLong() to v.jsonObject.run {
+            DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet()) } }
+        val fin = o.at("finished").jsonObject.mapValues { it.value.jsonPrimitive.long }
+        val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
+        val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
+            nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false) }
+        memory.clear(); memory.putAll(mem)
+        days.clear(); days.putAll(log)
+        finished.clear(); finished.putAll(fin)
+        scriptMisses.clear(); scriptMisses.putAll(mis)
+        settings = set
+    }
+
+    /** Up to version 1.3 there was only an hour for the daily reminder. */
+    private fun nudges(o: JsonObject?, hour: Int) = if (o == null) Nudges(practice = if (hour < 0) -1 else hour * 60) else o.run {
+        val on = at("days").jsonArray.map { it.jsonPrimitive.int }.filter { it in 1..7 }.toSet()
+        val from = int("from").coerceIn(5, 19)
+        Nudges(int("practice").coerceIn(-1, 1439), on.ifEmpty { (1..7).toSet() }, flag("streak"), int("phrases").coerceIn(0, 6), flag("message"),
+            flag("weekly"), from, int("to").coerceIn(from + 4, 23), flag("offered"))
+    }
+
+    private fun save() = persist(export())
+}
+
+private fun value(v: Any): JsonElement = when (v) { is JsonElement -> v; is Number -> JsonPrimitive(v); is Boolean -> JsonPrimitive(v); else -> JsonPrimitive(v.toString()) }
+private fun array(l: Iterable<Any>) = JsonArray(l.map(::value))
+private fun json(vararg pairs: Pair<String, Any>) = JsonObject(pairs.associate { (k, v) -> k to value(v) })
+private fun JsonObject.at(key: String) = getValue(key)
+private fun JsonObject.int(key: String) = at(key).jsonPrimitive.int
+private fun JsonObject.flag(key: String) = at(key).jsonPrimitive.boolean

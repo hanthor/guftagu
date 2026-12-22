@@ -1,0 +1,33 @@
+plugins {
+    id("org.jetbrains.kotlin.multiplatform")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+/** Content and test files as Kotlin, because tests on an iPhone simulator can't read them from the project. */
+val testFiles by tasks.registering {
+    val from = files(rootProject.fileTree("app/src/main/assets") { include("*.txt") }, fileTree("src/commonTest/data"))
+    val out = layout.buildDirectory.dir("generated/testFiles")
+    inputs.files(from); outputs.dir(out)
+    doLast {
+        fun quote(s: String) = s.map { if (it.code in 32..126 && it !in "\"\\$") "$it" else "\\u%04x".format(it.code) }.joinToString("", "\"", "\"")
+        out.get().file("TestFiles.kt").asFile.writeText("package app.guftagu\n\nval testFiles: Map<String, String> = mapOf(\n" + from.files.sorted().joinToString(",\n") { f ->
+            // A constant may hold at most 64 KB.
+            "\"${f.name}\" to listOf(" + f.readText().chunked(8000).joinToString(",\n") { quote(it) } + ").joinToString(\"\")"
+        } + ")\n")
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+    jvm { compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+    iosArm64()
+    iosSimulatorArm64()
+    sourceSets {
+        commonMain.dependencies {
+            api("org.jetbrains.compose.runtime:runtime:1.9.1")
+            api("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+        }
+        commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
+    }
+}

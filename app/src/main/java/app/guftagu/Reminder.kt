@@ -21,6 +21,8 @@ import androidx.core.app.Person
 import androidx.core.app.RemoteInput
 import androidx.core.content.res.ResourcesCompat
 import java.time.LocalDateTime
+import kotlinx.datetime.toJavaLocalDateTime
+import kotlinx.datetime.toKotlinLocalDateTime
 import java.time.ZoneId
 
 /**
@@ -45,7 +47,7 @@ class Reminder(private val context: Context) {
     }
 
     private fun schedule(kind: Nudge, after: LocalDateTime) {
-        val next = Planner.next(kind, set.nudges, after)
+        val next = Planner.next(kind, set.nudges, after.toKotlinLocalDateTime())?.toJavaLocalDateTime()
         // One alarm per kind, so the address must not change with the time; that travels as an extra.
         val intent = tap("send/$kind") { it.putExtra(SLOT, next.toString()) }
         if (next == null) alarms.cancel(intent) else wake(next, intent)
@@ -64,7 +66,7 @@ class Reminder(private val context: Context) {
                 val kind = Nudge.valueOf(arg)
                 val now = LocalDateTime.now()
                 val slot = runCatching { LocalDateTime.parse(intent.getStringExtra(SLOT)) }.getOrDefault(now)
-                if (Planner.timely(kind, set.nudges, slot, now) && Planner.wanted(kind, store, cards().size)) show(kind)
+                if (Planner.timely(kind, set.nudges, slot.toKotlinLocalDateTime(), now.toKotlinLocalDateTime()) && Planner.wanted(kind, store, cards().size)) show(kind)
                 schedule(kind, maxOf(now, slot))
             }
             "later" -> { manager.cancel(Nudge.PRACTICE.id); wake(LocalDateTime.now().plusHours(1), tap("again")) }

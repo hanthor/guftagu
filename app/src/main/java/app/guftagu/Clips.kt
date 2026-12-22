@@ -59,32 +59,6 @@ class ClipPlayer(private val context: Context) {
     fun stop() { playing = false; player?.release(); player = null }
 }
 
-fun clock(seconds: Float) = Math.round(seconds).let { "%d:%02d".format(java.util.Locale.ENGLISH, it / 60, it % 60) }
-
-/**
- * The passes of the build-up: a clip in up to eight pieces, then pieces twice as long, and finally the whole.
- * Each pass is a list of segment ranges.
- */
-fun buildUp(segments: Int): List<List<IntRange>> {
-    val passes = mutableListOf<List<IntRange>>()
-    var size = (segments + 7) / 8
-    while ((segments + size - 1) / size > 2) {
-        passes += (0 until segments step size).map { it..minOf(it + size, segments) - 1 }
-        size *= 2
-    }
-    if (passes.isEmpty() && segments > 1) passes += (0 until segments).map { it..it }
-    passes += listOf(0..segments - 1)
-    return passes
-}
-
-/** Up to three questions: a line from [clip] first, then two of like length from other recordings. */
-fun heardLines(clip: Clip, others: List<Clip>): List<List<Line>> {
-    fun words(l: Line) = l.ur.split(" ").size
-    val mine = clip.segments.map { it.line }.filter { words(it) in 4..22 }.shuffled().take(3)
-    val pool = others.filter { it.id != clip.id && it.title != clip.title }.shuffled().take(60).flatMap { c -> c.segments.map { it.line } }.filter { words(it) in 4..22 }.toMutableList()
-    return mine.map { l -> listOf(l) + pool.sortedBy { kotlin.math.abs(words(it) - words(l)) }.take(2).also { pool.removeAll(it) } }
-}
-
 @Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", onEnd: () -> Unit = {}) {
     val p = env.clips
     LinearProgressIndicator({ ((p.position - from) / (to - from)).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp),
