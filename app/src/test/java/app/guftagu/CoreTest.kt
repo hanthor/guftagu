@@ -14,10 +14,11 @@ class CoreTest {
         content.dialogues.forEach { d -> need += listOf(d.title, d.sub); need += d.turns.map { it.goal } }
         content.stories.forEach { s -> need += listOf(s.title, s.sub); need += s.vocab.map { it.en }; s.questions.forEach { need += it.options } }
         content.clips.forEach { c -> need += listOf(c.title, c.sub) + c.roles + c.who.split(", ").filter { it.any(Char::isLetter) } + c.vocab.map { it.en }; c.questions.forEach { need += it.options } }
-        content.script.forEach { l -> need += l.title; need += l.letters.map { it.desc } }
+        content.lessons.values.flatten().forEach { l -> need += l.title; need += (l.letters.map { it.desc } + l.tip).filter { it.isNotEmpty() } }
         content.topics.forEach { need += it.helpers }
         need += content.phrases.keys
         need += listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun") + Grade.entries.map { it.label } + Nudge.entries.map { it.title }
+        need += Regex("-> \"([^\"]+)\"").findAll(File("src/main/java/app/guftagu/Ui.kt").readText().substringAfter("fun ReadsPicker").substringBefore("fun ScriptPicker")).map { it.groupValues[1] }.toList().also { assertEquals(4, it.size) }
         // Fixed texts in the code itself.
         val call = Regex("""(?:\btr|Quiet|Primary|Page|Step|Fact|Entry|PlayBar)\((?:if \([^"]*\) )?"((?:[^"\\$]|\\.)+)"(?:,|\)| else "((?:[^"\\$]|\\.)+)")""")
         listOf("src/main/java", "../core/src/commonMain").flatMap { File(it).walk() }.filter { it.extension == "kt" }.forEach { f -> call.findAll(f.readText()).forEach { m -> need += m.groupValues.drop(1).filter { it.isNotEmpty() }.map { it.replace("\\'", "'") } } }

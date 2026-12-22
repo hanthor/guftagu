@@ -70,8 +70,8 @@ class NudgesTest {
     @Test fun reminderOpensPracticeOrWaitsAnHour() {
         practised(1, 2); Reminder(app).show(Nudge.PRACTICE)
         val n = shown(Nudge.PRACTICE)!!
-        assertEquals("2 days in a row. Ready for today?", n.title); assertTrue(n.text(Notification.EXTRA_BIG_TEXT).contains("Real voices: Up the cliff, 0:07"))
-        n.press("Listen"); assertEquals("clip:pahaad", opened!!.getStringExtra(Reminder.ROUTE))
+        assertEquals("2 days in a row. Ready for today?", n.title); assertTrue(n.text(Notification.EXTRA_BIG_TEXT).contains("Real voices: Calling a restaurant, 0:08"))
+        n.press("Listen"); assertEquals("clip:order", opened!!.getStringExtra(Reminder.ROUTE))
         val before = alarms.scheduledAlarms.size
         n.press("In an hour"); assertNull(shown(Nudge.PRACTICE)); assertEquals(before + 1, alarms.scheduledAlarms.size)
         ReminderReceiver().onReceive(app, Intent(shadowOf(alarms.scheduledAlarms.last().operation).savedIntent)); assertNotNull(shown(Nudge.PRACTICE))

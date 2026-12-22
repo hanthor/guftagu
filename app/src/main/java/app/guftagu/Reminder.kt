@@ -33,7 +33,7 @@ class Reminder(private val context: Context) {
     private val app = context.applicationContext as GuftaguApp
     private val store = app.store
     private val set get() = store.settings
-    private val t get() = Tongue(app.words, set.urduOnly, set.showHi)
+    private val t get() = Tongue(app.words, set.urduOnly, set.appInHi)
     private fun tr(en: String, vararg args: Any) = t.say(en, *args)
     private val manager = context.getSystemService(NotificationManager::class.java)
     private val alarms = context.getSystemService(AlarmManager::class.java)
@@ -97,7 +97,7 @@ class Reminder(private val context: Context) {
     private fun practice() {
         val cards = cards()
         val fresh = cards.count { it.isNew }
-        val clip = Ladder.next(app.content.clips, app.packs.clips, store.finished, store.day())
+        val clip = Course.plan(app.content, app.packs.heard(store.settings), store).clip
         val streak = store.streak()
         val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
         val title = if (away >= 4) tr("Good to see you. Shall we start gently?") else if (streak >= 2) tr("%d days in a row. Ready for today?", streak) else tr("Time for a little guftagu")
@@ -109,7 +109,7 @@ class Reminder(private val context: Context) {
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }
 
-    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day())
+    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit)
     /** A card still waiting for an answer today; null once it was answered in the app. */
     private fun card(key: String) = cards().find { it.key == key }
 

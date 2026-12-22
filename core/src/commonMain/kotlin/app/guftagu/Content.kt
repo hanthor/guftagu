@@ -25,10 +25,12 @@ data class Segment(val start: Float, val end: Float, val speaker: Int, val line:
 data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
                 val ask: Line? = null, val file: String? = null)
+/** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
+data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>) {
+    /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
+    fun questions(day: Long): List<Line> = List(4) { bank[((day * 4 + it) % bank.size).toInt()] }
+}
 data class Topic(val line: Line, val helpers: List<String>)
-data class Letter(val glyph: String, val desc: String)
-data class ScriptWord(val ur: String, val hi: String)
-data class ScriptLesson(val index: Int, val title: String, val letters: List<Letter>, val words: List<ScriptWord>)
 
 class Content(read: (String) -> String) {
     val decks = blocks(read("phrases.txt")).map { (h, body) ->
@@ -66,9 +68,28 @@ class Content(read: (String) -> String) {
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
     }
-    val script = blocks(read("script.txt")).mapIndexed { i, (h, body) ->
-        val letters = if (body.size > 1) cells(body[0]).map { Letter(it.substringBefore('=').trim(), it.substringAfter('=')) } else emptyList()
-        ScriptLesson(i, h[0], letters, cells(body.last()).map { ScriptWord(it.substringBefore(','), it.substringAfter(',')) })
+    /** Lessons in reading each script. */
+    val lessons: Map<Script, List<ScriptLesson>> = mapOf(Script.DEVANAGARI to "devanagari.txt", Script.NASTALIQ to "script.txt").mapValues { (script, file) ->
+        blocks(read(file)).mapIndexed { i, (h, body) ->
+            val letters = if (body.size > 1) cells(body[0]).map { l -> l.split("=").let { Letter(it[0], it[1].substringBefore('~'), it[1].substringAfter('~'), it.getOrElse(2) { "" }) } } else emptyList()
+            ScriptLesson(script, i, h[0], h.getOrElse(1) { "" }, letters, cells(body.last()).map { w -> w.split(",").let { (a, b, ro) ->
+                if (script == Script.NASTALIQ) ScriptWord(a, b, ro) else ScriptWord(b, a, ro) } })
+        }
+    }
+
+    val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
+        val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
+        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3])) }
+    }
+
+    /** What the teacher says at each moment: in full the first time, then one of the shorter ways after it. */
+    val teacher: Map<String, List<Line>> = blocks(read("teacher.txt")).associate { (h, body) -> h[0] to body.map { line(cells(it)) } }
+
+    /** The course: every phrase, conversation, story, speaking topic and built-in recording has its place in one unit. */
+    val course = blocks(read("course.txt")).mapIndexed { i, (h, body) ->
+        fun of(kind: String) = body.filter { it.startsWith("$kind:") }.map { it.substringAfter(':').trim() }
+        fun ids(kind: String) = of(kind).flatMap { it.split(" ") }
+        CourseUnit(i, h[0], h[1], h[2], ids("phrases"), ids("clips"), ids("talk"), ids("story"), ids("speak").map { it.toInt() }, of("topics").flatMap { t -> t.split(",").map { it.trim() } }, ids("shows"))
     }
 
     /** The model replies of each dialogue; they enter review once that dialogue has been played. */

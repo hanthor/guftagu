@@ -11,6 +11,16 @@
    "sha256": "2613beb29564126844629ed13e8f64d406933eb3c6b7dc8a90b84913b5a8133f"
   },
   {
+   "id": "delhi-2",
+   "title": "Delhi",
+   "version": 2,
+   "clips": 60,
+   "minutes": 44,
+   "bytes": 9252836,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-2-v2.zip",
+   "sha256": "05ce82c5df5e2e75fa162dffda3c6ad2000a1f7805e06e4febd84ecb55dc828c"
+  },
+  {
    "id": "delhi",
    "title": "Delhi",
    "version": 2,
@@ -21,6 +31,36 @@
    "sha256": "803a3b2c736c344a60f726d84ba2659b79bb61e6a45e9e14dd40de3a3b138e03"
   },
   {
+   "id": "hyderabad",
+   "title": "Hyderabad",
+   "version": 2,
+   "clips": 92,
+   "minutes": 81,
+   "bytes": 17159212,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/hyderabad-v2.zip",
+   "sha256": "c43c08e04029c57cebe91665b2e1259dc1f2852ddebeda7777362e96682ea56f"
+  },
+  {
+   "id": "lucknow-2-1",
+   "title": "Lucknow",
+   "version": 2,
+   "clips": 283,
+   "minutes": 213,
+   "bytes": 45480579,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-2-1-v2.zip",
+   "sha256": "49895265843be4d175f6070f40f0a95f99f01b4793758d5d026e309a9d68cd15"
+  },
+  {
+   "id": "lucknow-2-2",
+   "title": "Lucknow",
+   "version": 2,
+   "clips": 43,
+   "minutes": 88,
+   "bytes": 18219728,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-2-2-v2.zip",
+   "sha256": "67ada3982d28c76d36b1b1fce4e6f57f778def13e4d35561d29f8fe5825f9f95"
+  },
+  {
    "id": "lucknow",
    "title": "Lucknow",
    "version": 2,
@@ -29,6 +69,26 @@
    "bytes": 2703886,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-v2.zip",
    "sha256": "e6b37e4ed34751882cb5bc69529c3719f40d5e9fcd4c2b1c4b60d26723fdcd9e"
+  },
+  {
+   "id": "uttar-pradesh-3-1",
+   "title": "Uttar Pradesh",
+   "version": 2,
+   "clips": 271,
+   "minutes": 217,
+   "bytes": 45678400,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-3-1-v2.zip",
+   "sha256": "162185fc76fd9a27fd52def73cdfc2b6635f5b9679e87a09565dd67c6d1b4e7b"
+  },
+  {
+   "id": "uttar-pradesh-3-2",
+   "title": "Uttar Pradesh",
+   "version": 2,
+   "clips": 5,
+   "minutes": 14,
+   "bytes": 2809023,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-3-2-v2.zip",
+   "sha256": "3fb1efe0af9722a39e2adae0519d69b259b39b514507303e95331dfb843a198b"
   },
   {
    "id": "uttar-pradesh-more",

@@ -92,6 +92,17 @@ class PacksTest {
         println("${zips.size} packs, ${packs.clips.size} recordings, ${(packs.clips.sumOf { it.seconds.toDouble() } / 3600)} hours")
     }
 
+    @Test fun placesCanBeTurnedOff() {
+        val p = Packs(tmp.newFolder())
+        p.install(pack().inputStream()); p.install(pack("hyd", title = "Hyderabad", clips = CLIPS.replace("# xa", "# ha").replace("# xb", "# hb"), sounds = "ha" to "hb").inputStream())
+        assertEquals(setOf("Lucknow", "Hyderabad"), p.places.toSet()); assertEquals(4, p.heard(Settings()).size)
+        val quiet = Settings(placesOff = setOf("Hyderabad"))
+        assertEquals(listOf("xa", "xb"), p.heard(quiet).map { it.id }); assertEquals("nothing is deleted", 4, p.clips.size)
+        // Kept in backups; an older backup without it hears everything.
+        var saved = ""; Store(null, { 1L }) { saved = it }.update { quiet }
+        assertEquals(setOf("Hyderabad"), Store(saved, { 1L }) {}.settings.placesOff)
+    }
+
     @Test fun questionsFromTheRecordingItself() {
         val clips = Content.clips(CLIPS); val others = Content { File("src/main/assets/$it").readText() }.clips
         val q = heardLines(clips[0], others)
@@ -108,10 +119,10 @@ class PacksTest {
 = 0.20 | 2.00 | A: ہیلو جی آپ کون بول رہے ہیں | A: हैलो जी आप कौन बोल रहे हैं | | 
 = 2.10 | 79.00 | B: جی میں دکان سے بول رہا ہوں | B: जी मैं दुकान से बोल रहा हूँ | | 
 """
-        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = ""): ByteArray {
+        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", sounds: Pair<String, String> = "xa" to "xb"): ByteArray {
             val out = ByteArrayOutputStream()
             ZipOutputStream(out).use { z ->
-                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"Lucknow","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"}""", "clips.txt" to clips, "xa.ogg" to "sound", "xb.ogg" to "sound")
+                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"$title","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"}""", "clips.txt" to clips, "${sounds.first}.ogg" to "sound", "${sounds.second}.ogg" to "sound")
                 if (extra != null) files[extra] = "x"
                 (files - drop).forEach { (n, t) -> z.putNextEntry(ZipEntry(n)); z.write(t.toByteArray()) }
             }

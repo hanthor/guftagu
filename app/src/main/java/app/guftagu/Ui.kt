@@ -39,10 +39,30 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
+    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     val settings get() = store.settings
+    /** Installed recordings, less the places turned off. */
+    val library get() = packs.heard(settings)
+    /** The teacher's latest instruction, to hear or read again. */
+    var told by mutableStateOf<Line?>(null)
+    private val said = mutableMapOf<String, Int>()
+    val teaching get() = settings.teacher && speaker.audible
+    fun heard(moment: String) = moment in said
+
+    /** Speaks the instruction for [moment], in full the first time and briefly from then on. [then] runs afterwards, or at once without a teacher. */
+    fun teach(moment: String, then: (() -> Unit)? = null) {
+        val ways = content.teacher.getValue(moment)
+        val n = said[moment] ?: 0
+        tell(you(if (n == 0 || ways.size == 1) ways[0] else ways[1 + (n - 1) % (ways.size - 1)])) { then?.invoke() }
+        if (teaching) said[moment] = n + 1
+    }
+    fun tell(line: Line, then: (() -> Unit)? = null) {
+        told = line
+        if (teaching) { clips.stop(); speaker.teach(line, then) } else then?.invoke()
+    }
     fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
     /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */
-    fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.showHi) l.hi else l.ur
+    fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.appInHi) l.hi else l.ur
     fun you(l: Line) = l.forSpeaker(store.settings.feminine)
 }
 
@@ -99,6 +119,23 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
 }
 
+/** Which scripts the learner reads already. Neither means learning both. */
+@Composable fun ReadsPicker(env: Env) = Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val s = env.settings
+    fun set(n: Settings) { env.store.update { n }; n.learning.singleOrNull()?.let { env.script = it } }
+    Text(tr("I can already read"), style = MaterialTheme.typography.titleMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(s.readsHi, { set(s.copy(readsHi = !s.readsHi)) }, { Text("देवनागरी") })
+        FilterChip(s.readsUr, { set(s.copy(readsUr = !s.readsUr)) }, { Urdu("نستعلیق", 15) })
+    }
+    Quiet(when (s.learning) {
+        listOf(Script.NASTALIQ) -> "You're learning Nastaliq. Lessons give the answers in Devanagari."
+        listOf(Script.DEVANAGARI) -> "You're learning Devanagari. Lessons give the answers in Nastaliq."
+        emptyList<Script>() -> "You read both, so Today won't suggest reading lessons."
+        else -> "Leave both off if you're learning both."
+    })
+}
+
 @Composable fun ScriptPicker(store: Store) {
     val s = store.settings
     // At least one script always stays on.
@@ -110,16 +147,33 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     }
 }
 
+/** The teacher speaks as this comes on screen, and again whenever [moment] changes. With [once], only the first time since the app was opened. */
+@Composable fun Teach(env: Env, moment: String, once: Boolean = false, then: (() -> Unit)? = null) {
+    // The voice takes a moment to load when the app opens.
+    if (env.speaker.voice != Voice.LOADING) LaunchedEffect(moment) { if (!once || !env.heard(moment)) env.teach(moment, then) }
+}
+
+@Composable fun TeacherSwitch(env: Env) = Row(verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.weight(1f)) {
+        Text(tr("A teacher who speaks"), style = MaterialTheme.typography.titleMedium)
+        Quiet("Instructions are spoken in everyday Urdu, whatever is on screen")
+    }
+    Switch(env.settings.teacher, { on -> env.speaker.stop(); env.store.update { it.copy(teacher = on) } }, Modifier.padding(start = 12.dp))
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
+    var words by remember(env.told) { mutableStateOf(false) }
     Scaffold(
         topBar = {
             Column {
                 TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
                     IconButton(env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
+                    actions = { env.told?.takeIf { env.teaching }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
                 if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
+                if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) { Scripts(t, env.settings, Modifier.padding(16.dp), big = false) } }
             }
         },
         bottomBar = { if (bottom != null) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },

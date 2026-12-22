@@ -20,12 +20,13 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day())) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit)) }
     }
     var answered by remember { mutableIntStateOf(0) }
     val card = queue.firstOrNull()
     val total = answered + queue.size
     if (card == null) {
+        Teach(env, if (answered == 0) "nothing" else "recalled")
         Page("Recall", env, bottom = { Primary("Back to today", onClick = env.back) }) {
             Text(tr(if (answered == 0) "Nothing is due" else "That's all for now"), style = MaterialTheme.typography.headlineMedium)
             Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
@@ -43,7 +44,10 @@ import kotlinx.coroutines.delay
         val only = s.settings.urduOnly
         val plain = LocalTongue.current.words.plain(card.phrase.id)?.let(env::you)
         val voice = env.speaker.audible
-        LaunchedEffect(open) { if (listen != open) env.speaker.say(line) }
+        LaunchedEffect(open) {
+            env.teach(if (open) { if (listen) "repeat" else "answer" } else if (!listen) "say" else if (card.isNew) "new" else "meaning")
+            if (listen || open) env.speaker.say(line, after = true)
+        }
         fun grade(g: Grade) {
             env.speaker.stop()
             s.grade(card, g)
@@ -110,6 +114,7 @@ import kotlinx.coroutines.delay
 
 @Composable private fun DialogueEnd(env: Env, d: Dialogue, ideal: Int, again: () -> Unit) {
     LaunchedEffect(Unit) { env.store.finish("talk:${d.id}") }
+    Teach(env, "scene-end")
     Page(d.title, env, 1f, bottom = {
         Primary("Finish", onClick = env.back)
         TextButton(again, Modifier.fillMaxWidth()) { Text(tr("Play it again")) }
@@ -129,10 +134,15 @@ import kotlinx.coroutines.delay
     var pick by remember { mutableStateOf<Reply?>(null) }
     var first by remember { mutableStateOf<Reply?>(null) }
     val options = remember { turn.replies.shuffled() }
-    LaunchedEffect(Unit) { env.speaker.say(env.you(turn.partner)) }
+    val words = LocalTongue.current.words
+    LaunchedEffect(Unit) {
+        if (at == 0) env.teach("scene")
+        // The partner speaks, and then the teacher says what to answer.
+        env.speaker.sayAll(listOfNotNull(env.you(turn.partner), words.plain(turn.goal).takeIf { env.teaching }), after = true)
+    }
     val ok = pick?.let { it.quality != '-' } == true
     Page(d.title, env, at / d.turns.size.toFloat(), bottom = {
-        if (!shown) Primary("I've said it. Show replies") { shown = true }
+        if (!shown) Primary("I've said it. Show replies") { shown = true; env.teach("choose") }
         else Primary(if (at == d.turns.lastIndex) "End the conversation" else "Continue", enabled = ok) { first?.let(onDone) }
     }) {
         if (at == 0) Quiet(d.sub)
@@ -151,7 +161,7 @@ import kotlinx.coroutines.delay
                     '+' -> MaterialTheme.colorScheme.secondaryContainer
                     '-' -> MaterialTheme.colorScheme.errorContainer
                     else -> MaterialTheme.colorScheme.surfaceContainer
-                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.speaker.say(line) })) {
+                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.teach(when (r.quality) { '+' -> "best"; '~' -> "fine"; else -> "clumsy" }); env.speaker.say(line, after = true) })) {
                     Scripts(line, s.settings, big = false, english = judged)
                     if (judged) {
                         Text(tr(when (r.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" }) + if (r == first) " (" + tr("your pick") + ")" else "", style = MaterialTheme.typography.labelLarge)
@@ -192,6 +202,11 @@ import kotlinx.coroutines.delay
     val options = remember { st.questions.map { it.options.shuffled() } }
     CountTime(s, stage, 400)
     val done = answers.size == st.questions.size
+    LaunchedEffect(stage) {
+        env.teach(listOf("story", "story-read", "questions")[stage])
+        if (stage < 2 && env.teaching) env.speaker.sayAll(st.lines, after = true)
+    }
+    if (stage == 2) LaunchedEffect(answers.size) { st.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(st.questions[it].line, after = true) } }
     Page(st.title, env, stage / 3f, bottom = {
         when (stage) {
             0 -> Primary("Now read it") { env.speaker.stop(); stage = 1 }
@@ -236,7 +251,7 @@ import kotlinx.coroutines.delay
     if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) }
 }
 
-@Composable fun Choice(picked: String?, option: String, right: String, urdu: Boolean = false, onPick: () -> Unit) {
+@Composable fun Choice(picked: String?, option: String, right: String, urdu: Boolean = false, large: Boolean = false, onPick: () -> Unit) {
     val color = when {
         picked == null -> MaterialTheme.colorScheme.surfaceContainer
         option == right -> MaterialTheme.colorScheme.secondaryContainer
@@ -245,81 +260,9 @@ import kotlinx.coroutines.delay
     }
     Surface(onPick, Modifier.fillMaxWidth().heightIn(min = 54.dp), enabled = picked == null, shape = RoundedCornerShape(14.dp), color = color) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { if (urdu) Urdu(option, 24, Modifier.fillMaxWidth()) else Text(tr(option), style = MaterialTheme.typography.bodyLarge) }
+            Box(Modifier.weight(1f)) { if (urdu) Urdu(option, 24, Modifier.fillMaxWidth()) else Text(tr(option), style = MaterialTheme.typography.bodyLarge.let { if (large) it.copy(fontSize = 24.sp, lineHeight = 34.sp) else it }) }
             if (picked != null && option == right) Icon(Icons.Filled.Check, tr("Correct"))
             else if (picked == option) Icon(Icons.Filled.Close, tr("Not this one"))
-        }
-    }
-}
-
-// ---------------------------------------------------------------- Script
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable fun ScriptScreen(env: Env, lesson: ScriptLesson?) {
-    val s = env.store
-    val all = remember { env.content.script.flatMap { it.words } }
-    val words = remember { (lesson?.words ?: all.filter { it.ur in s.scriptMisses }.sortedByDescending { s.scriptMisses[it.ur] }.take(12)).shuffled() }
-    // Each word is first read, then picked out from look-alikes.
-    val tasks = remember { mutableStateListOf<Pair<ScriptWord, Boolean>>().apply { words.forEach { add(it to true) }; words.shuffled().take(6).forEach { add(it to false) } } }
-    var quiz by remember { mutableStateOf(lesson == null || lesson.letters.isEmpty()) }
-    var count by remember { mutableIntStateOf(0) }
-    var wrong by remember { mutableIntStateOf(0) }
-    val title = lesson?.title ?: "Tricky words"
-    CountTime(s, count to quiz)
-    if (!quiz) {
-        Page(title, env, 0f, bottom = { Primary("Start reading") { quiz = true } }) {
-            lesson!!.letters.forEach { l ->
-                Panel { Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.width(72.dp), Alignment.Center) { Urdu(if (l.glyph in "ًِّ" || l.glyph == "ُ") "ـ${l.glyph}" else l.glyph, 34, color = MaterialTheme.colorScheme.primary) }
-                    Text(tr(l.desc).replaceFirstChar { it.uppercase() }, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                } }
-            }
-            Text(tr("Seen in words"), style = MaterialTheme.typography.titleMedium)
-            lesson.words.take(5).forEach { w -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(w.hi, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge); Urdu(w.ur, 26) } }
-        }
-        return
-    }
-    val task = tasks.firstOrNull()
-    if (task == null) {
-        LaunchedEffect(Unit) { if (lesson != null) s.finish("script:${lesson.index}") }
-        Page(title, env, 1f, bottom = { Primary("Finish", onClick = env.back) }) {
-            Text(if (wrong == 0) tr("Every word right first time") else tr("Finished, with %d to look at again", wrong), style = MaterialTheme.typography.titleLarge)
-            if (wrong > 0) Quiet("They're waiting under Tricky words in the Library.")
-            words.forEach { w -> Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { Text(w.hi, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge); Urdu(w.ur, 24) } }
-        }
-        return
-    }
-    key(count) {
-        val (word, read) = task
-        var picked by remember { mutableStateOf<String?>(null) }
-        fun face(w: ScriptWord) = if (read) w.hi else w.ur
-        val options = remember {
-            // Look-alikes: words sharing the most letters with this one.
-            val near = all.filter { it.ur != word.ur && it.hi != word.hi }.distinctBy { it.ur }.shuffled().sortedByDescending { o -> o.ur.toSet().intersect(word.ur.toSet()).size - kotlin.math.abs(o.ur.length - word.ur.length) }
-            (near.take(3) + word).shuffled()
-        }
-        val line = Line(word.ur, word.hi, "", "")
-        Page(title, env, count / (count + tasks.size).toFloat(), bottom = {
-            Primary("Next", enabled = picked != null) {
-                val right = picked == face(word)
-                tasks.removeAt(0)
-                if (!right) tasks.add(minOf(3, tasks.size), task)
-                count++
-            }
-        }) {
-            Panel {
-                Quiet(if (read) "What does this say?" else "Which one is this?")
-                if (read) Urdu(word.ur, 46, Modifier.fillMaxWidth(), align = TextAlign.Center)
-                else Text(word.hi, Modifier.fillMaxWidth().padding(vertical = 20.dp), fontSize = 38.sp, lineHeight = 50.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold)
-            }
-            options.forEach { o -> Choice(picked, face(o), face(word), urdu = !read) {
-                picked = face(o)
-                val right = o == word
-                if (!right) wrong++
-                s.scriptAnswer(word.ur, right)
-                env.speaker.say(line)
-            } }
         }
     }
 }
@@ -344,6 +287,10 @@ import kotlinx.coroutines.delay
         val end = System.currentTimeMillis() + left * 1000L
         while (left > 0) { delay(200); left = ((end - System.currentTimeMillis() + 999) / 1000).toInt().coerceAtLeast(0) }
         stop()
+    }
+    LaunchedEffect(round) {
+        env.teach(listOf("topic", "topic-2", "topic-3", "topic-end")[round])
+        if (round == 0 && env.teaching) env.speaker.say(env.you(t.line), after = true)
     }
     Page("Speak at length", env, round / 3f, bottom = {
         when {

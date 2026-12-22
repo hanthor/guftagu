@@ -64,11 +64,11 @@ class ClipPlayer(private val context: Context) {
     LinearProgressIndicator({ ((p.position - from) / (to - from)).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp),
         color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        FilledTonalButton({ if (p.playing) p.stop() else p.play(clip, from, to, onEnd = onEnd) }, Modifier.heightIn(min = 48.dp)) {
+        FilledTonalButton({ env.speaker.stop(); if (p.playing) p.stop() else p.play(clip, from, to, onEnd = onEnd) }, Modifier.heightIn(min = 48.dp)) {
             Icon(if (p.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp))
             Text(tr(if (p.playing) "Stop" else label))
         }
-        TextButton({ p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
+        TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
         Spacer(Modifier.weight(1f))
         Quiet(clock(to - from))
     }
@@ -105,13 +105,24 @@ class ClipPlayer(private val context: Context) {
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 
-    fun go(n: Int) { p.stop(); stage = n }
+    fun playPiece() { val r = passes[pass][piece]; p.play(clip, clip.segments[r.first].start, clip.segments[r.last].end) }
+    fun go(n: Int) { p.stop(); env.speaker.stop(); stage = n }
     fun nextPiece() {
         p.stop(); shown = false
         if (piece < passes[pass].lastIndex) piece++ else if (pass < passes.lastIndex) { pass++; piece = 0 } else { go(3); return }
-        val r = passes[pass][piece]
-        p.play(clip, clip.segments[r.first].start, clip.segments[r.last].end)
+        if (piece > 0) { env.speaker.stop(); playPiece() }
+        else env.teach(if (passes[pass].size == 1) "pieces-whole" else "pieces-longer", ::playPiece)
     }
+    // With a teacher the recording starts by itself, straight after the introduction.
+    LaunchedEffect(stage) {
+        when (stage) {
+            0 -> env.teach("clip") { if (env.teaching) p.play(clip) { heard = true } }
+            1 -> env.teach(if (clip.questions.isEmpty()) "clip-lines" else "questions")
+            2 -> env.teach(if (passes[0].size == 1) "pieces-whole" else "pieces") { if (env.teaching) playPiece() }
+            else -> env.teach("clip-read") { if (env.teaching) p.play(clip) }
+        }
+    }
+    if (stage == 1) LaunchedEffect(answers.size) { clip.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(clip.questions[it].line, after = true) } }
     val total = passes.sumOf { it.size }
     val at = passes.take(pass).sumOf { it.size } + piece
     val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; else -> 0.95f }
@@ -165,7 +176,7 @@ class ClipPlayer(private val context: Context) {
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet("The Devanagari here was made by machine and can be wrong in places.")
                 clip.segments.forEachIndexed { i, seg ->
-                    SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); p.play(clip, seg.start, seg.end) }
+                    SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
                 if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)
                 clip.vocab.forEach { WordCard(env, it) }

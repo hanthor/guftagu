@@ -26,10 +26,11 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import java.util.Locale
 
-@Composable private fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
+@Composable fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
 
 @Composable fun Welcome(env: Env) = Scaffold { pad ->
+    Teach(env, "welcome")
     Tab(Modifier.padding(pad)) {
         Urdu("گفتگو", 44, Modifier.fillMaxWidth().padding(end = 12.dp), MaterialTheme.colorScheme.primary)
         if (!env.settings.urduOnly) Text(tr("Guftagu"), style = MaterialTheme.typography.headlineMedium)
@@ -39,7 +40,9 @@ import java.util.Locale
             ScriptPicker(env.store)
             Quiet("Leave them all on to read them side by side. You can drop one as your reading improves.")
         }
+        Panel { ReadsPicker(env) }
         Panel { UrduOnlySwitch(env.store) }
+        Panel { TeacherSwitch(env) }
         Panel {
             Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium)
             GenderPicker(env.store)
@@ -68,14 +71,14 @@ private fun next(store: Store, ids: List<String>): String =
     val c = env.content
     val today = s.day()
     val log = s.log()
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, s.settings.newPerDay, today)
-    val talk = c.dialogues.find { "talk:${it.id}" == next(s, c.dialogues.map { d -> "talk:${d.id}" }) }!!
-    val story = c.stories.find { "story:${it.id}" == next(s, c.stories.map { d -> "story:${d.id}" }) }!!
-    val topic = next(s, c.topics.indices.map { "topic:$it" }).substringAfter(':').toInt()
-    val lesson = next(s, c.script.map { "script:${it.index}" }).substringAfter(':').toInt()
-    // Shortest recordings first, so the ladder climbs by itself.
-    val clip = Ladder.next(c.clips, env.packs.clips, s.finished, today)
+    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, s.settings.newPerDay, today, unit = s.settings.unit)
+    val plan = Course.plan(c, env.library, s)
+    val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
+    val story = c.stories.first { "story:${it.id}" == plan.story }
+    val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
+    val clip = plan.clip
     val odd = today % 2 == 1L
+    Teach(env, "today", once = true)
 
     Tab(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -88,6 +91,7 @@ private fun next(store: Store, ids: List<String>): String =
         }
         Week(s)
         if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
+        plan.unit?.let { UnitCard(env, it, open) }
         val newCount = queue.count { it.isNew }
         Step("Recall", when {
             queue.isEmpty() -> "Done for today. Rest is part of the method."
@@ -95,9 +99,12 @@ private fun next(store: Store, ids: List<String>): String =
             else -> tr("%d to review, %d new", queue.size - newCount, newCount)
         }, queue.isEmpty()) { open("review") }
         Step(tr("Real voices") + ": " + tr(clip.title), clock(clip.seconds) + " · " + tr(clip.sub), s.finished["clip:${clip.id}"] == today) { open("clip:${clip.id}") }
-        if (odd) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
-        else Step("Speak at length", env.gist(c.topics[topic].line), s.finished["topic:$topic"] == today) { open("topic:$topic") }
-        if (odd) Step(tr("Read the script") + ": " + tr(c.script[lesson].title), c.script[lesson].words.take(4).joinToString("  ") { it.hi }, s.finished["script:$lesson"] == today) { open("script:$lesson") }
+        if (talk != null) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
+        else Step("Speak at length", env.gist(c.topics[plan.work.substringAfter(':').toInt()].line), s.finished[plan.work] == today) { open(plan.work) }
+        val again = if (odd && lesson != null) Reading.due(c.lessons.getValue(lesson.script), s.memory, today).size else 0
+        // Enough old words to reread come before anything new.
+        if (odd && lesson != null && again >= 10 && s.finished[lesson.id] != today) Step(tr("Learn to read") + ": " + tr("Mixed practice"), tr("%d words are due again", again), false) { open("${lesson.script.id}:-1") }
+        else if (odd && lesson != null) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, s.finished[lesson.id] == today) { open(lesson.id) }
         else Step(tr("Listen and read") + ": " + tr(story.title), story.sub, s.finished["story:${story.id}"] == today) { open("story:${story.id}") }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -107,6 +114,7 @@ private fun next(store: Store, ids: List<String>): String =
                 TextButton({ s.update { it.copy(nudges = it.nudges.copy(offered = true)) } }) { Text(tr("No, thank you")) }
             }
         }
+        Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
         Quiet("Want more? Everything is in the Library.")
     }
 }
@@ -153,15 +161,16 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val section = env.section
+    Teach(env, "library", once = true)
     Column(modifier) {
         PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            listOf("Real voices", "Conversations", "Speaking", "Stories", "Script", "Phrases").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
+            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases", "Out in the world").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
         key(section) { Tab(Modifier) {
             when (section) {
                 0 -> {
                     Quiet("People from Lucknow talking unscripted. Start short; each step is longer than the last.")
-                    val more = env.packs.clips
+                    val more = env.library
                     Entry("More recordings", null, if (more.isEmpty()) tr("Add packs of recordings to the library") else tr("%d recordings, %d minutes", more.size, (more.sumOf { it.seconds.toDouble() } / 60).toInt()), false) { open("library") }
                     env.content.clips.groupBy { it.step }.forEach { (n, list) ->
                         Text(tr("Step") + " $n: " + tr(if (n == LAST_STEP) "a whole phone call" else STEPS[n - 1]), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
@@ -174,12 +183,11 @@ private fun next(store: Store, ids: List<String>): String =
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
                 3 -> env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
-                4 -> {
-                    Quiet("You already know these words by ear. Learn to recognise them in Nastaliq, a few letters at a time.")
-                    if (s.scriptMisses.isNotEmpty()) Entry("Tricky words", null, tr("%d you have missed", s.scriptMisses.size), false) { open("script:-1") }
-                    env.content.script.forEach { l -> Entry("${l.index + 1}. ${tr(l.title)}", l.letters.joinToString(" ") { it.glyph }.ifEmpty { "چوک" }, l.words.take(3).joinToString(", ") { it.hi }, "script:${l.index}" in s.finished) { open("script:${l.index}") } }
+                5 -> {
+                    Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+                    env.content.shows.forEach { w -> Entry(w.title, null, tr(w.sub), "show:${w.id}" in s.finished) { open("show:${w.id}") } }
                 }
-                5 -> env.content.decks.forEach { d ->
+                4 -> env.content.decks.forEach { d ->
                     val met = d.phrases.count { "${it.id}:L" in s.memory }
                     Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size) { open("deck:${d.id}") }
                 }
@@ -203,6 +211,7 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
     val context = LocalContext.current
+    Teach(env, "progress", once = true)
     var message by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -234,7 +243,9 @@ private fun next(store: Store, ids: List<String>): String =
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         Panel {
             UrduOnlySwitch(s)
+            TeacherSwitch(env)
             Text(tr("Show Urdu in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
+            ReadsPicker(env)
             Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)
             Text(tr("New phrases a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }

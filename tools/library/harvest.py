@@ -3,16 +3,17 @@
 
   harvest.py indicvoices <folder> --model m.pickle --pack lucknow --title Lucknow --state "Uttar Pradesh" --district Lucknow --out dist
   harvest.py retext <model.pickle> <pack.zip>...     harvest.py catalog <folder of packs> [<catalog.json> <base address>]
-  curl -s https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
+  harvest.py fetch <archive> | harvest.py survey found.tsv
+  harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
 
 With "-" the archive is read as a stream and only chosen recordings touch the disk, so size is no obstacle.
 To add a dataset, write a reader like indicvoices() that yields Recording objects. The rest is shared.
 """
-import argparse, collections, hashlib, io, json, os, re, subprocess, sys, tarfile, tempfile, wave, zipfile
+import argparse, collections, hashlib, http.client, io, json, os, re, subprocess, sys, tarfile, tempfile, time, urllib.request, wave, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import devanagari
+import coverage, devanagari
 
 FORMAT = 1
 MAX_BYTES = 45_000_000
@@ -38,8 +39,8 @@ def tidy(t):
     t = re.sub(r'\[[^\]]*\]|<[^>]*>', ' ', t)
     return re.sub(r'\s+', ' ', devanagari.clean(t)).strip(' ۔،')
 
-def indicvoices(src):
-    """Yields recordings from an unpacked folder or, for '-', a .tgz on standard input."""
+def indicvoices(src, sound=True):
+    """Yields recordings from an unpacked folder or, for '-', a .tgz on standard input. Without [sound] the recordings themselves are skipped."""
     def make(metas, wavs, name):
         d = metas[0]
         if d['scenario'] == 'Conversation': topic, roles = 'Phone call', ['First speaker', 'Second speaker']
@@ -79,11 +80,12 @@ def indicvoices(src):
             if ext == '.json': half.setdefault(name, {})['meta'] = json.load(tar.extractfile(m))
             else:
                 path = os.path.join(tmp, name + '.wav'); half.setdefault(name, {})['wav'] = path
-                with open(path, 'wb') as o: o.write(tar.extractfile(m).read())
+                if sound:
+                    with open(path, 'wb') as o: o.write(tar.extractfile(m).read())
             if len(half[name]) == 2:
                 h = half.pop(name); r = pair(name, h['meta'], h['wav'])
                 if r: yield r
-                elif h['meta']['scenario'] != 'Conversation': os.remove(h['wav'])
+                elif sound and h['meta']['scenario'] != 'Conversation': os.remove(h['wav'])
 
 def loudness(path):
     """(signal-to-noise estimate in dB, share of clipped samples)"""
@@ -94,7 +96,7 @@ def loudness(path):
     e = 20 * np.log10(np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)) + 1)
     return np.percentile(e, 85) - np.percentile(e, 8), float((np.abs(a) > 32700).mean())
 
-def good(r):
+def good(r, sound=True):
     words = ' '.join(s[3] for s in r.segments).split()
     if len(r.segments) < 2 or len(words) < 12: return 'too little speech'
     if SENSITIVE.search(' '.join(words)): return 'sensitive'
@@ -106,7 +108,7 @@ def good(r):
     if not 1.2 < len(words) / talk < 4.2: return 'odd pace'
     if any(e - s > 25 for s, e, _, _ in r.segments): return 'segment too long'
     if any(b[0] - a[1] > 8 for a, b in zip(r.segments, r.segments[1:])): return 'long gap'
-    for w in r.wavs:
+    for w in r.wavs if sound else []:
         snr, clip = loudness(w)
         if snr < 24 or clip > 0.0005: return 'noisy'
     return ''
@@ -142,7 +144,7 @@ def block(r, a, z, model):
         if s >= z - .2: continue
         tag = 'AB'[side] + ': ' if r.roles else ''
         hi, u = model.text(ur); unknown += u * (e - s)
-        lines.append(f'= {max(0, s - a - .1):.2f} | {min(e - a + .1, z - a):.2f} | {tag}{ur} | {tag}{hi} | | ')
+        lines.append(f'= {max(0, s - a - .1):.2f} | {min(e - a + .1, round(z - a, 1)):.2f} | {tag}{ur} | {tag}{hi} | | ')
     return ident, '\n'.join(lines), unknown / sum(e - s for s, e, _, _ in r.segments)
 
 def retext(paths, model):
@@ -175,22 +177,50 @@ def catalog(folder, out=None, base=''):
         packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest()})
     json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
+def fetch(url):
+    """Copies a download to standard output, carrying on from the same byte whenever the connection drops."""
+    at = 0; size = None; tries = 0
+    while size is None or at < size:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'Range': f'bytes={at}-'}), timeout=60) as r:
+                if r.status != 206: raise SystemExit('This server cannot resume a download.')
+                size = int(r.headers['Content-Range'].rsplit('/', 1)[1])
+                while b := r.read(1 << 20): sys.stdout.buffer.write(b); at += len(b); tries = 0
+        except BrokenPipeError: return
+        except (OSError, http.client.HTTPException) as e:
+            tries += 1; print(f'dropped at {at} of {size}: {e}', file=sys.stderr, flush=True)
+            if tries > 30: raise SystemExit('Gave up.')
+            time.sleep(min(2 * tries, 30))
+
+def survey(out):
+    """Reads only the transcripts of an archive on standard input and lists every recording fit to use, sound quality aside. One line each:
+    id, topic, state, district, seconds, who, sides, reason it was passed over (blank if fit)."""
+    with open(out, 'w', encoding='utf8') as f:
+        for r in indicvoices('-', False):
+            print(r.id, r.topic, r.state, r.district, round(r.seconds, 1), f'{r.gender}, {r.age}', len(r.wavs), good(r, False), sep='\t', file=f, flush=True)
+
 def main():
+    if sys.argv[1:2] == ['fetch']: return fetch(sys.argv[2])
+    if sys.argv[1:2] == ['survey']: return survey(sys.argv[2])
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
     if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])
     ap = argparse.ArgumentParser(); add = ap.add_argument
     add('dataset', choices=['indicvoices']); add('source'); add('--model', required=True); add('--pack', required=True); add('--title', required=True)
-    add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
+    add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--unit', action='append', help='only topics of this unit of the course; repeat for more'); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
     add('--skip', default='', help='file of recording ids to leave out, one per line')
     o = ap.parse_args(); model = devanagari.load(o.model); why = collections.Counter(); topics = collections.Counter(); chosen = []
+    want = {t for u in coverage.units() if u['id'] in o.unit for t in u['topics']} if o.unit else None
     skip = set(open(o.skip).read().split()) if o.skip else set()
     lengths = [14, 30, 0, 0, 30, 0]   # a ladder needs short rungs, so some recordings give only their opening
     for r in indicvoices(o.source):
         if len(chosen) >= o.limit: break
-        if o.state and r.state not in o.state or o.district and r.district not in o.district or r.district in o.not_district or r.id in skip:
+        if o.state and r.state not in o.state or o.district and r.district not in o.district or r.district in o.not_district or r.id in skip or want is not None and r.topic not in want:
             if o.source == '-': [os.remove(w) for w in r.wavs]
             continue
-        if topics[r.topic] >= o.per_topic: why['topic full'] += 1; continue
+        if topics[r.topic] >= o.per_topic:
+            why['topic full'] += 1
+            if o.source == '-': [os.remove(w) for w in r.wavs]
+            continue
         bad = good(r)
         if bad:
             why[bad] += 1

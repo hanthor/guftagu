@@ -30,7 +30,7 @@ class UrduOnlyTest {
     @Before fun turnOn() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
-        ui.onNode(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी")).performScrollTo().performClick()
+        ui.onAllNodes(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); tap("Start")
     }
@@ -83,7 +83,7 @@ class UrduOnlyTest {
 
     @Test fun everyConversationAndStoryTitle() {
         tap("Library")
-        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Script", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
+        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
     }
 
     @Test fun conversation() {
@@ -97,7 +97,39 @@ class UrduOnlyTest {
     @Test fun storyAndScript() {
         tap("Library"); tap("Stories"); tapText(ur(app.content.stories[0].title)); look("story"); tapText(app.content.stories[0].lines[0].forSpeaker(false).hi); look("story-line")
         tap("Check my understanding"); look("story-questions"); back()
-        tap("Script"); tapText("1. " + ur(app.content.script[0].title)); look("letters"); tap("Start reading"); look("reading")
+    }
+
+    /** Someone who reads only Nastaliq gets the app in it, and Devanagari lessons answered in it. */
+    @Test fun appSpeaksTheScriptYouRead() {
+        ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick(); assertTrue(shows("Leave both off if you're learning both."))
+        ui.onAllNodes(hasText("نستعلیق") and hasClickAction())[1].performScrollTo().performClick(); ui.waitForIdle()
+        devanagari = false; assertTrue(app.store.settings.readsUr); look("reads-nastaliq")
+        tapText("1. " + ur(app.content.lessons.getValue(Script.DEVANAGARI)[0].title)); look("reads-nastaliq-lesson")
+    }
+
+    @Test fun course() {
+        tap("The whole course"); look("course")
+        app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back(); tap("The whole course") }
+    }
+
+    @Test fun placeSwitch() {
+        tap("Library"); tap("More recordings")
+        val row = ui.onAllNodes(isToggleable()).filterToOne(hasText(app.words.find("Lucknow", devanagari)!!) and SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Switch))
+        row.performScrollTo(); look("places"); row.performClick(); ui.waitForIdle()
+        assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
+    }
+
+    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
+
+    @Test fun reading() {
+        ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
+        for ((script, name) in listOf(Script.DEVANAGARI to "देवनागरी", Script.NASTALIQ to "نستعلیق")) {
+            val lessons = app.content.lessons.getValue(script)
+            tapText(name); look("reading-$script")
+            for (i in lessons.indices) { tapText("${i + 1}. " + ur(lessons[i].title)); look("lesson-$script-$i"); if (i == 7) { tap("Start reading"); look("write-$script"); tap("Skip writing"); look("task-$script") }; back() }
+            tap("All the letters"); tapText(lessons[0].letters[0].glyph); look("chart-$script"); back()
+            tap("Read whole lines"); tap("Check"); look("line-$script"); back()
+        }
     }
 
     @Test fun recording() {
@@ -129,7 +161,7 @@ class UrduOnlyTest {
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")
         tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("Mastering fear"); look("clip-urdu"); back()
         tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
-        ui.onAllNodes(isToggleable() and !hasText("देवनागरी"))[0].performScrollTo().performClick()
+        ui.onAllNodes(isToggleable() and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())
     }
 
