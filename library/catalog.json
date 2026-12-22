@@ -73,12 +73,12 @@
   {
    "id": "lucknow-hindi",
    "title": "Lucknow",
-   "version": 1,
+   "version": 2,
    "clips": 50,
    "minutes": 128,
-   "bytes": 27209218,
-   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-hindi-v1.zip",
-   "sha256": "863df64df517fab35dca6a466d4f9abee5c2e7b8cb74dc798c6f987f5a7ca2cb"
+   "bytes": 27209203,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-hindi-v2.zip",
+   "sha256": "1a79512cdf4590639ba1f232996cba495218309f1c2c4b97299e05b1e532fdda"
   },
   {
    "id": "lucknow",
@@ -111,14 +111,24 @@
    "sha256": "3fb1efe0af9722a39e2adae0519d69b259b39b514507303e95331dfb843a198b"
   },
   {
-   "id": "uttar-pradesh-hindi",
+   "id": "uttar-pradesh-hindi-2",
    "title": "Uttar Pradesh",
    "version": 1,
+   "clips": 38,
+   "minutes": 75,
+   "bytes": 15888046,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-2-v1.zip",
+   "sha256": "8b76cc683e9be69cf567d8bfdf90f28ba88deff288fa21597913592727cb5c6e"
+  },
+  {
+   "id": "uttar-pradesh-hindi",
+   "title": "Uttar Pradesh",
+   "version": 2,
    "clips": 41,
    "minutes": 106,
-   "bytes": 21414911,
-   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-v1.zip",
-   "sha256": "15aea0a2f59088f91cfcf36e8711e2f260575039bf0f1b5d889b5e9719a4ed9d"
+   "bytes": 21414871,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-v2.zip",
+   "sha256": "c82af1a4783507e53dd22e8cee41f899b9153d8ef37364e5e64a8e0d3a39002f"
   },
   {
    "id": "uttar-pradesh-more",
