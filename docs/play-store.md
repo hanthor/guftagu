@@ -4,7 +4,7 @@ Requirements were read from Google's help pages on 22 December 2026. They change
 
 ## In short
 
-The app itself is close. The slow parts are Google's: verifying the account, and **a closed test with at least 12 people for 14 days in a row**, which [applies to personal accounts made after 13 November 2023](https://support.google.com/googleplay/android-developer/answer/14151465). An older personal account doesn't need it.
+The app itself is close. The slow parts are Google's: verifying the account, and **a closed test with at least 12 people for 14 days in a row**, which [applies to personal accounts made after 13 November 2023](https://support.google.com/googleplay/android-developer/answer/14151465). There is no account yet, so this applies to a personal one.
 
 ## Decide first
 
@@ -45,7 +45,11 @@ How the speech service counts in the Data safety form needs a careful reading of
 
 1. Try 1.5 on a real phone: teacher, downloads, notifications, a show link.
 2. Remove bad recordings and correct the Urdu. Add the "something's wrong" button from [the feedback plan](feedback-plan.md) first, so testers can help.
-3. Make the account and verify it.
+3. Make the account. This can start any time, and is worth starting early because it includes waiting for Google.
+   - You need a Google account, to be 18 or over, a card for the [one-time US$25 fee](https://support.google.com/googleplay/android-developer/answer/6112435), and possibly a government ID in your legal name. If the details don't match, Google doesn't refund the fee.
+   - Choose **personal** or **organisation** with care: it can't be changed later.
+   - Pick a developer name, which can differ from your legal name, and a separate email address for the public page.
+   - A personal account must also confirm it has a real Android phone, using the Play Console app.
 4. Build the bundle, privacy policy, store page and forms.
 5. Internal test with one or two people, then the closed test. Invite about 20, since anyone who leaves early doesn't count. Learners and Lucknow friends are ideal, and their reports are the first use of the feedback plan.
 6. Apply for production. Google says its review usually takes seven days or less.
