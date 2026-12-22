@@ -123,6 +123,7 @@ class UrduOnlyTest {
         tap("Library"); tap("Speaking"); tapText(app.content.topics[0].line.hi); look("topic"); back()
         tap("Phrases"); tap(app.content.decks[1].title); look("deck"); back()
         tap("Progress"); look("progress")
+        tap("Reminders"); look("nudges-off"); tap("Turn on the usual set"); look("nudges"); tap("Sun"); look("nudges-end"); back()
         ui.onAllNodesWithText(ur("Restore"), substring = true).onFirst().performScrollTo(); look("progress-end")
         // Without Devanagari the app itself switches to Urdu script.
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")

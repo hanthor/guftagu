@@ -2,6 +2,7 @@ package app.guftagu
 
 import android.Manifest
 import android.app.Application
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.AtomicFile
@@ -46,6 +47,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var listener: Listener
     private lateinit var voiceNote: VoiceNote
     private lateinit var clips: ClipPlayer
+    /** Where a tapped notification leads, until the screen has gone there. */
+    private var asked by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,6 +58,8 @@ class MainActivity : ComponentActivity() {
         listener = Listener(this)
         voiceNote = VoiceNote(this)
         clips = ClipPlayer(this)
+        if (savedInstanceState == null) follow(intent)
+        Reminder(this).schedule()
         setContent {
             val set = app.store.settings
             val urduScript = set.urduOnly && !set.showHi
@@ -64,6 +69,12 @@ class MainActivity : ComponentActivity() {
                 val env = remember {
                     Env(app.content, app.store, speaker, listener, voiceNote, clips, app.packs, ::withMic) { speaker.stop(); clips.stop(); route = "" }
                 }
+                LaunchedEffect(asked) {
+                    val to = asked ?: return@LaunchedEffect
+                    speaker.stop(); clips.stop()
+                    if (to == "progress") { env.tab = 2; route = "" } else route = to
+                    asked = null
+                }
                 if (!app.store.settings.welcomed) Welcome(env)
                 else if (route.isEmpty()) Home(env) { route = it }
                 else {
@@ -72,6 +83,7 @@ class MainActivity : ComponentActivity() {
                     key(route) {
                         when (route.substringBefore(':')) {
                             "review" -> ReviewScreen(env)
+                            "nudges" -> NudgeScreen(env)
                             "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                             "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
@@ -84,6 +96,16 @@ class MainActivity : ComponentActivity() {
                 }
             } }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); follow(intent) }
+
+    private fun follow(intent: Intent) {
+        Reminder(this).opened(intent.getIntExtra(Reminder.KIND, 0))
+        val to = intent.getStringExtra(Reminder.ROUTE) ?: return
+        val app = application as GuftaguApp
+        val known = when (to.substringBefore(':')) { "", "review", "progress", "clip" -> true; "talk" -> app.content.dialogues.any { "talk:${it.id}" == to }; else -> false }
+        if (known) asked = to
     }
 
     private fun withMic(action: () -> Unit) {
@@ -109,6 +131,6 @@ class MainActivity : ComponentActivity() {
         }
     }) { pad ->
         val m = Modifier.padding(pad)
-        when (env.tab) { 0 -> Today(env, m, open); 1 -> Library(env, m, open); else -> ProgressTab(env, m) }
+        when (env.tab) { 0 -> Today(env, m, open); 1 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
     }
 }
