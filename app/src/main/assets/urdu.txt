@@ -562,9 +562,9 @@ Listen and read | سنیے اور پڑھیے | सुनिए और पढ़�
 Want more? Everything is in the Library. | اور چاہیے؟ سب کچھ کتب خانے میں ہے۔ | और चाहिए? सब कुछ कुतुबख़ाने में है।
 Done | ہو گیا | हो गया
 To do | باقی ہے | बाक़ी है
-The Urdu voice isn't ready | اردو آواز ابھی تیار نہیں | उर्दू आवाज़ अभी तैयार नहीं
+The voice isn't ready | آواز ابھی تیار نہیں | आवाज़ अभी तैयार नहीं
 No Urdu or Hindi voice yet | ابھی اردو یا ہندی آواز نہیں ہے | अभी उर्दू या हिंदी आवाज़ नहीं है
-Listening needs one. Install the Urdu (or Hindi) voice for Speech Services by Google, then come back. Until then, cards show text. | سننے کے لیے آواز چاہیے۔ فون کی سیٹنگ میں گوگل کی اردو یا ہندی آواز ڈالیے اور واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए आवाज़ चाहिए। फ़ोन की सेटिंग में गूगल की उर्दू या हिंदी आवाज़ डालिए और वापस आइए। तब तक लिखा हुआ दिखाई देगा।
+Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text. | سننے کے لیے آواز چاہیے۔ فون کی سیٹنگ میں گوگل کی ہندی یا اردو آواز ڈالیے اور واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए आवाज़ चाहिए। फ़ोन की सेटिंग में गूगल की हिंदी या उर्दू आवाज़ डालिए और वापस आइए। तब तक लिखा हुआ दिखाई देगा।
 Install a voice | آواز ڈالیے | आवाज़ डालिए
 Check again | پھر دیکھیے | फिर देखिए
 Conversations | بات چیت | बातचीत
@@ -1023,3 +1023,4 @@ Hear my answer | میرا جواب سنیے | मेरा जवाब सु�
 Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گے؟ | कहाँ की उर्दू सुनना चाहेंगे?
 Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور اس فہرست میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और इस फ़ेहरिस्त में नहीं आएगा।
 %d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग
+The Hindi voice usually pronounces better, even Urdu words. | ہندی آواز کا تلفظ عموماً بہتر ہے، اردو لفظوں کا بھی۔ | हिंदी आवाज़ का तलफ़्फ़ुज़ उमूमन बेहतर है, उर्दू लफ़्ज़ों का भी।

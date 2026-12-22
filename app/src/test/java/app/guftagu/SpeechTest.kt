@@ -56,21 +56,22 @@ class SpeechTest {
         ui.waitForIdle()
     }
 
-    @Test fun urduVoiceHidesTextUntilAsked() {
+    @Test fun voiceHidesTextUntilAsked() {
         launch(Locale("ur", "PK"), Locale("hi", "IN"))
         assertFalse(has("No Urdu or Hindi voice"))
         tap("Recall")
         val first = app.content.phrases.getValue("t01").line
-        assertEquals(listOf(first.ur), spoken())
+        assertEquals("Hindi is preferred", listOf(first.hi), spoken())
         assertFalse("text stays hidden while listening", has(first.ro))
         tap("Show the text"); assertTrue(has(first.ro)); assertFalse(has(first.en))
         tap("Show meaning"); assertTrue(has(first.en))
     }
 
-    @Test fun hindiVoiceReadsDevanagari() {
-        launch(Locale("hi", "IN"))
+    @Test fun urduVoiceOnRequestOrWhenAlone() {
+        app.store.update { it.copy(voice = "ur") }
+        launch(Locale("ur", "PK"), Locale("hi", "IN"))
         tap("Recall")
-        assertEquals(app.content.phrases.getValue("t01").line.hi, spoken().last())
+        assertEquals(app.content.phrases.getValue("t01").line.ur, spoken().last())
     }
 
     @Test fun claimedButMissingVoiceFallsBackThenShowsText() {
@@ -84,7 +85,7 @@ class SpeechTest {
         }
         assertFalse(has(line.ro))
         scenario.onActivity { @Suppress("DEPRECATION") shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).utteranceProgressListener.onError("1:0") }; ui.waitForIdle()
-        assertEquals("Hindi voice takes over", line.hi, spoken().last()); assertFalse(has(line.ro))
+        assertEquals("Urdu voice takes over", line.ur, spoken().last()); assertFalse(has(line.ro))
         fail()
         assertTrue("text appears when nothing can speak", has(line.ro)); assertTrue(has("The voice didn't play"))
     }
