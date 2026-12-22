@@ -72,7 +72,7 @@ private fun next(store: Store, ids: List<String>): String =
     val today = s.day()
     val log = s.log()
     val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, s.settings.newPerDay, today, unit = s.settings.unit)
-    val plan = Course.plan(c, env.packs.clips, s)
+    val plan = Course.plan(c, env.library, s)
     val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
     val story = c.stories.first { "story:${it.id}" == plan.story }
     val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
@@ -170,7 +170,7 @@ private fun next(store: Store, ids: List<String>): String =
             when (section) {
                 0 -> {
                     Quiet("People from Lucknow talking unscripted. Start short; each step is longer than the last.")
-                    val more = env.packs.clips
+                    val more = env.library
                     Entry("More recordings", null, if (more.isEmpty()) tr("Add packs of recordings to the library") else tr("%d recordings, %d minutes", more.size, (more.sumOf { it.seconds.toDouble() } / 60).toInt()), false) { open("library") }
                     env.content.clips.groupBy { it.step }.forEach { (n, list) ->
                         Text(tr("Step") + " $n: " + tr(if (n == LAST_STEP) "a whole phone call" else STEPS[n - 1]), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)

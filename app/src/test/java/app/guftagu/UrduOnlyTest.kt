@@ -112,6 +112,13 @@ class UrduOnlyTest {
         app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back(); tap("The whole course") }
     }
 
+    @Test fun placeSwitch() {
+        tap("Library"); tap("More recordings")
+        val row = ui.onAllNodes(isToggleable()).filterToOne(hasText(app.words.find("Lucknow", devanagari)!!) and SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Switch))
+        row.performScrollTo(); look("places"); row.performClick(); ui.waitForIdle()
+        assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
+    }
+
     @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
 
     @Test fun reading() {

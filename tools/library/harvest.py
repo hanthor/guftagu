@@ -3,13 +3,13 @@
 
   harvest.py indicvoices <folder> --model m.pickle --pack lucknow --title Lucknow --state "Uttar Pradesh" --district Lucknow --out dist
   harvest.py retext <model.pickle> <pack.zip>...     harvest.py catalog <folder of packs> [<catalog.json> <base address>]
-  curl -s <archive> | harvest.py survey found.tsv
-  curl -s https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
+  harvest.py fetch <archive> | harvest.py survey found.tsv
+  harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
 
 With "-" the archive is read as a stream and only chosen recordings touch the disk, so size is no obstacle.
 To add a dataset, write a reader like indicvoices() that yields Recording objects. The rest is shared.
 """
-import argparse, collections, hashlib, io, json, os, re, subprocess, sys, tarfile, tempfile, wave, zipfile
+import argparse, collections, hashlib, http.client, io, json, os, re, subprocess, sys, tarfile, tempfile, time, urllib.request, wave, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -177,6 +177,21 @@ def catalog(folder, out=None, base=''):
         packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest()})
     json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
+def fetch(url):
+    """Copies a download to standard output, carrying on from the same byte whenever the connection drops."""
+    at = 0; size = None; tries = 0
+    while size is None or at < size:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'Range': f'bytes={at}-'}), timeout=60) as r:
+                if r.status != 206: raise SystemExit('This server cannot resume a download.')
+                size = int(r.headers['Content-Range'].rsplit('/', 1)[1])
+                while b := r.read(1 << 20): sys.stdout.buffer.write(b); at += len(b); tries = 0
+        except BrokenPipeError: return
+        except (OSError, http.client.HTTPException) as e:
+            tries += 1; print(f'dropped at {at} of {size}: {e}', file=sys.stderr, flush=True)
+            if tries > 30: raise SystemExit('Gave up.')
+            time.sleep(min(2 * tries, 30))
+
 def survey(out):
     """Reads only the transcripts of an archive on standard input and lists every recording fit to use, sound quality aside. One line each:
     id, topic, state, district, seconds, who, sides, reason it was passed over (blank if fit)."""
@@ -185,6 +200,7 @@ def survey(out):
             print(r.id, r.topic, r.state, r.district, round(r.seconds, 1), f'{r.gender}, {r.age}', len(r.wavs), good(r, False), sep='\t', file=f, flush=True)
 
 def main():
+    if sys.argv[1:2] == ['fetch']: return fetch(sys.argv[2])
     if sys.argv[1:2] == ['survey']: return survey(sys.argv[2])
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
     if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])

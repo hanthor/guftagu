@@ -14,6 +14,7 @@ talk: …                     from dialogues.txt
 story: chaay                from stories.txt
 speak: 2                    line in topics.txt, counting from 0
 topics: Cooking, Ordering food
+shows: …                    from shows.txt, optional
 ```
 
 `topics` does the growing. A recording in a pack joins the unit that claims its topic, with no app update. The unit offers its shortest checked recordings first, then library ones whose length suits how much you've already listened to.
@@ -39,16 +40,52 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-@@TABLE@@
+On 22 December 2026 the five published packs hold 363 recordings, 8.2 hours. The thinnest units:
+
+| Unit | Checked | Library | Found by survey |
+|---|---|---|---|
+| Come in, sit down | 1 | 0 | 0 |
+| Hearts and quarrels | 0 | 0 | 0 |
+| Leaving, slowly | 0 | 4 | 85 |
+| Rivers, weather, seasons | 2 | 10 | 109 |
+| How are you feeling? | 1 | 14 | 46 |
+| With respect, I disagree | 1 | 18 | 119 |
 
 ## Where more comes from
 
-@@SUPPLY@@
+Part of IndicVoices has been surveyed: archives `v1`, `v2`, `v4` and `v5`, not all to the end. They hold at least 2,257 more recordings that pass the filter on their transcripts, about 45 hours. Sound quality isn't judged until harvest, so fewer will survive. By far the largest archive, `v3` (61 GB), hasn't been surveyed.
+
+[LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
+
+## Places and their Urdu
+
+Every pack is titled with the place its speakers are from, and **Library → More recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title and a line in `urdu.txt`.
+
+| Place | Where it stands |
+|---|---|
+| Lucknow | A pack of 7 recordings. Archive `v1` has 339 that pass the filter on their transcripts, about 7 hours |
+| Delhi | A pack, with many more recordings surveyed |
+| Hyderabad | No pack yet. Archive `v2` has at least 331 that pass the filter on their transcripts, about 6 hours |
+| Mumbai | **No source yet.** The archives surveyed so far have Maharashtra speakers only from Nashik, which isn't Mumbai's speech, so they shouldn't carry its name. The biggest archive, `v3`, hasn't been surveyed |
+
+A place says where someone lives, not how they speak. IndicVoices speakers often answer formally, so a pack may hold little of what makes Hyderabadi or Bambaiya Hindi distinct. To teach a dialect properly each one also needs:
+
+1. A native speaker to listen and pick the recordings that really show it.
+2. Its own short list of words and forms beside their Lucknow equivalents.
+3. Checked recordings and one conversation in it.
+
+Lucknow stays the course's own voice. Other places are for listening, so nobody picks up a mixture by accident.
+
+## Shows outside the app
+
+[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app only links to them, so their licence doesn't matter; nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. The app doesn't judge the answers.
+
+To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
-2. **Survey an archive** without keeping it: `curl -s <archive> | python3 tools/library/harvest.py survey found.tsv`. Then `coverage.py packs found.tsv` shows what it could add to each unit.
+2. **Survey an archive** without keeping it: `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`. Then `coverage.py packs found.tsv` shows what it could add to each unit.
 3. **Harvest for those units:** `harvest.py indicvoices - … --unit nature --unit health`.
 4. **Listen to a sample.** Play ten from each new pack. Put the ids of bad ones in a `--skip` file and harvest again.
 5. **Publish** as in [LIBRARY.md](../LIBRARY.md#making-packs). Phones see the new packs without an app update.

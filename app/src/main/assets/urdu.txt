@@ -1019,3 +1019,7 @@ Question %d of %d | سوال %d، کل %d | सवाल %d, कुल %d
 Answer aloud, in two or three sentences. | دو تین جملوں میں زور سے جواب دیجیے۔ | दो-तीन जुमलों में ज़ोर से जवाब दीजिए।
 Record my answer | میرا جواب ریکارڈ کیجیے | मेरा जवाब रिकॉर्ड कीजिए
 Hear my answer | میرا جواب سنیے | मेरा जवाब सुनिए
+# Places
+Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گے؟ | कहाँ की उर्दू सुनना चाहेंगे?
+Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور اس فہرست میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और इस फ़ेहरिस्त में नहीं आएगा।
+%d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग

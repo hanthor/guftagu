@@ -52,8 +52,8 @@ import androidx.compose.ui.unit.dp
 
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
     c.clips.filter { it.id in u.clips }.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", done("clip:${d.id}")) { open("clip:${d.id}") } }
-    val more = u.recordings(env.packs.clips)
-    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.packs.clips, s.finished)
+    val more = u.recordings(env.library)
+    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.library, s.finished)
     fresh.take(5).forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", false) { open("clip:${d.id}") } }
     if (more.isNotEmpty()) Quiet(tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size))
     else if (u.topics.isNotEmpty()) Entry("More recordings", null, tr("Add packs of recordings to the library"), false) { open("library") }

@@ -8,7 +8,7 @@ Figures are from the sources linked, looked up in December 2026.
 
 | Source | What it holds | Licence | Verdict |
 |---|---|---|---|
-| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow and the rest of UP are well covered |
+| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** UP, Delhi, Hyderabad and Bihar are covered, Lucknow thinly, Mumbai not found yet |
 | [Project Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) (IISc, ARTPARK, Google) | About 31,000 hours of people describing pictures, 165 districts, about 2,100 hours transcribed ([paper](https://arxiv.org/html/2603.28714v3)) | CC BY 4.0 | **Best next step.** You must accept its terms on Hugging Face with your own account first |
 | [Common Voice](https://mozilladatacollective.com/datasets/cmu5x1w3400cyo107st8cgsoq) Urdu | About 295 hours, 80 validated; single sentences read aloud | CC0 | Good for short drills, not for listening practice |
 | FLEURS Urdu | Short read sentences | CC BY 4.0 | As above |
@@ -22,8 +22,11 @@ You need Python 3 with numpy, and ffmpeg.
 1. **Build the Devanagari model** (once). It uses [Wiktionary extracts](https://kaikki.org) for Hindi and Urdu, plus any Hindi text with one sentence per line, such as [OPUS](https://opus.nlpl.eu) or [Tatoeba](https://tatoeba.org).
    `python3 tools/library/devanagari.py build Hindi.jsonl Urdu.jsonl sentences*.txt app/src/main/assets/{voices,stories,phrases,urdu,topics,dialogues}.txt model.pickle`
 2. **Harvest.** An archive can be read as it downloads, so nothing big has to fit on disk:
-   `curl -s https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | python3 tools/library/harvest.py indicvoices - --model model.pickle --pack lucknow --title Lucknow --district Lucknow`
+   `python3 tools/library/harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | python3 tools/library/harvest.py indicvoices - --model model.pickle --pack lucknow --title Lucknow --district Lucknow`
    There are five archives, `v1` to `v5`. `--skip` takes a list of recording ids to leave out.
+   Add `--unit health` to take only what one unit of the course needs.
+   To see what an archive holds before harvesting, `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`, then `python3 tools/library/coverage.py <folder of packs> found.tsv`. [The content plan](docs/content-plan.md) explains how to choose.
+   `--title` is the place the speakers are from. The app gives each place its own on/off switch, so don't mix places in one pack.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`

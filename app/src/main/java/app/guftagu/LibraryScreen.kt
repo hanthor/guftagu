@@ -6,12 +6,15 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,15 +47,34 @@ private val LENGTHS = listOf("Under 20 s" to 0f..20f, "20–45 s" to 20f..45f, "
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) work { context.contentResolver.openInputStream(uri)!!.use { packs.install(it) }; "Pack added." }
     }
-    val all = packs.clips
-    val shown = remember(packs.installed, length, place, topic) {
+    val all = env.library
+    val on = packs.places.filter { it !in env.settings.placesOff }
+    val shown = remember(all, length, place, topic) {
         val home = packs.installed.flatMap { p -> p.clips.map { it.id to p.title } }.toMap()
         all.filter { (length < 0 || it.seconds in LENGTHS[length].second) && (place.isEmpty() || home[it.id] == place) && (topic.isEmpty() || it.title == topic) }.sortedBy { it.seconds }
     }
     Page("More recordings", env, list = {
+        if (packs.places.isNotEmpty()) item {
+            Panel {
+                Text(tr("Whose Urdu do you want to hear?"), style = MaterialTheme.typography.titleMedium)
+                Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list.")
+                packs.places.forEach { p ->
+                    Row(Modifier.fillMaxWidth().toggleable(p in on, role = Role.Switch) { yes ->
+                        if (!yes && place == p) place = ""
+                        env.store.update { it.copy(placesOff = if (yes) it.placesOff - p else it.placesOff + p) }
+                    }.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(tr(p), style = MaterialTheme.typography.bodyLarge)
+                            Quiet(tr("%d recordings", packs.installed.filter { it.title == p }.sumOf { it.clips.size }))
+                        }
+                        Switch(p in on, null)
+                    }
+                }
+            }
+        }
         if (all.isNotEmpty()) {
             item { Chips(LENGTHS.map { it.first }, LENGTHS.getOrNull(length)?.first ?: "") { length = LENGTHS.indexOfFirst { l -> l.first == it } } }
-            if (packs.installed.map { it.title }.distinct().size > 1) item { Chips(packs.installed.map { it.title }.distinct(), place) { place = it } }
+            if (on.size > 1) item { Chips(on, place) { place = it } }
             item { Chips(all.groupingBy { it.title }.eachCount().entries.sortedByDescending { it.value }.map { it.key }, topic) { topic = it } }
             item { Quiet(tr("%d recordings, shortest first", shown.size)) }
             items(shown, key = { it.id }) { c ->

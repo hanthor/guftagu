@@ -20,6 +20,10 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**A teacher** speaks the instructions in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Urdu or Hindi voice, and can be turned off in Settings. What it says is in `teacher.txt`.
+
+**Out in the world** are assignments for advanced learners: a link to a real podcast or drama, then questions about it to answer aloud. They're listed in `shows.txt`.
+
 **Reading** has its own tab: a course in Devanagari and one in Nastaliq, letters to words to whole lines, with a chart of every letter. You write each new letter by hand, sound words out, spell what you hear, and reread lines for speed. Words come back on a spaced schedule.
 
 **Reminders** (Progress, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
