@@ -265,7 +265,7 @@ const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.m
         Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
-            Quiet("Your progress lives only on this phone.")
+            Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ save.launch("guftagu-backup.json") }) { Text(tr("Save backup")) }
                 OutlinedButton({ open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text(tr("Restore")) }

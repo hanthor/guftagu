@@ -606,7 +606,7 @@ No Urdu or Hindi voice installed. | فون میں اردو یا ہندی آوا�
 Daily reminder | روز کی یاددہانی | रोज़ की याददिहानी
 Off | بند | बंद
 Backup | نقل | नक़्ल
-Your progress lives only on this phone. | آپ کی ترقی صرف اسی فون میں ہے۔ | आपकी तरक़्क़ी सिर्फ़ इसी फ़ोन में है।
+Your progress is kept on this phone, and in the phone's own backup if that's on. | آپ کی ترقی اسی فون میں رہتی ہے، اور فون کا اپنا بیک اپ چالو ہو تو اس میں بھی۔ | आपकी तरक़्क़ी इसी फ़ोन में रहती है, और फ़ोन का अपना बैकअप चालू हो तो उसमें भी।
 Save backup | نقل محفوظ کیجیے | नक़्ल महफ़ूज़ कीजिए
 Restore | واپس لائیے | वापस लाइए
 About the recordings | ریکارڈنگ کے بارے میں | रिकॉर्डिंग के बारे में

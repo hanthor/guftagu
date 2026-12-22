@@ -4,8 +4,10 @@ The app should notice what is too easy, too hard or simply bad, and use that to 
 
 ## What happens today
 
-- A recording is chosen by length alone: about 30 seconds at first, five more after each one finished.
-- The app keeps only the day a recording was finished. Answers to its questions, replays and skips are forgotten.
+From 1.6, the app keeps the tap at the end, first-try answers and reported faults for each recording. They set how long the next one is, bring a hard one back after ten days or more, and hide faulty ones. **Share how it's going** and `tools/library/reports.py` are there too.
+
+- Length is still the only measure of difficulty. Speed, new words and voices don't count yet.
+- Replays, skips and lines opened are forgotten.
 - Outside shows are always the same six, in the same order.
 
 ## What to notice
@@ -57,11 +59,11 @@ Automatic collection would need a server, a consent screen and a changed privacy
 
 ## Order of work
 
-1. **Record it.** Keep first-try answers, the tap and faults for each recording, in the store and backups. Hide faulty ones.
-2. **Use it.** Difficulty for every recording, a level for the learner, and the new choice in `Course.kt`, with tests that simulate a weak, a steady and a fast learner.
+1. **Record it (done in 1.6).** Keep first-try answers, the tap and faults for each recording, in the store and backups. Hide faulty ones.
+2. **Use it (length only, in 1.6).** Difficulty for every recording, a level for the learner, and the new choice in `Course.kt`, with tests that simulate a weak, a steady and a fast learner.
 3. **Show it.** "You found this hard three weeks ago" on Progress.
 4. **Shows by moment,** the first 12.
-5. **Share file** and the script that joins them.
+5. **Share file (done in 1.6)** and the script that joins them.
 
 Steps 1 and 2 go in `core`, so an iPhone app gets them too.
 

@@ -41,6 +41,15 @@ class ScreensTest {
         File("build/screens").apply { mkdirs() }.resolve("$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** A dialog is a window of its own, so [shot] misses it. */
+    private fun shotDialog(name: String) {
+        ui.waitForIdle()
+        val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last(); assertNotSame(ui.activity.window.decorView, v)
+        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        ui.runOnUiThread { v.draw(Canvas(b)) }
+        File("build/screens").apply { mkdirs() }.resolve("$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
     @Test fun recallSession() {
         shot("today")
         tap("Recall")
@@ -103,7 +112,7 @@ class ScreensTest {
     }
 
     @Test fun faultyRecordingIsHiddenAndBroughtBack() {
-        tap("Library"); tap("Mastering fear"); tap("Something's wrong"); shot("clip-fault"); tap("The sound is bad")
+        tap("Library"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
         assertFalse(has("Mastering fear")); assertEquals(setOf("dar"), app.store.hidden)
         tap("More recordings"); assertTrue(has("The sound is bad")); shot("library-hidden"); tap("Bring back"); assertTrue(app.store.heard.isEmpty())
         ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); assertTrue(has("Mastering fear"))
@@ -112,7 +121,7 @@ class ScreensTest {
     @Test fun sharingShowsEverythingFirst() {
         tap("Progress"); assertFalse(has("Share how it's going"))
         ui.runOnUiThread { app.store.rate("dar", Felt.EASY, 2, 2) }
-        tap("Share how it's going"); assertTrue(has("dar easy 2/2 -")); assertNull(org.robolectric.Shadows.shadowOf(app).nextStartedActivity); shot("share")
+        tap("Share how it's going"); assertTrue(has("dar easy 2/2 -")); assertNull(org.robolectric.Shadows.shadowOf(app).nextStartedActivity); shotDialog("share")
         ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
         val sent = org.robolectric.Shadows.shadowOf(app).nextStartedActivity.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
         assertEquals(app.store.report(), sent.getStringExtra(android.content.Intent.EXTRA_TEXT))
