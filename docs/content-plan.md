@@ -83,6 +83,14 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
+## Video stories to look into
+
+Found on 22 December 2026. Nobody has watched them yet.
+
+- **[Interviews from the University of Texas](https://hindi.la.utexas.edu/resources/interviews/):** people talking about their own lives in Hindi, such as a teacher's childhood and a woman's home town, Bhopal. That site puts its resources under CC BY 4.0, so clips could go in the app with credit. The university's [older site](https://hindiurduflagship.org/) has about twenty, some about Urdu, but shows an ordinary copyright line. **Ask the university first** which licence covers the videos. Also check that each one plays: Vimeo's public listing showed only three of the twenty when asked by a script.
+- **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
+- **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
+
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
@@ -96,7 +104,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 1. **Survey `v3`** and harvest what it adds, including any Mumbai speakers. No new code or permission is needed.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
-3. **Let listeners report a bad recording** from the app, kept on the phone and shared only if they choose. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
+3. **Let listeners report a bad recording** and rate how hard it was. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
 4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.
 5. **Record our own.** Open datasets have almost no arguments, apologies, gossip or poetry, and little from Lucknow. Friends there can fill exactly those gaps: two people, one situation from the unit, two or three minutes. This is the only source for Hearts and quarrels.
 
