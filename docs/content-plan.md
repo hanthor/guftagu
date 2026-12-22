@@ -83,6 +83,14 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
+## Video stories to look into
+
+Found on 22 December 2026. Nobody has watched them yet.
+
+- **[Interviews from the University of Texas](https://hindi.la.utexas.edu/resources/interviews/):** people talking about their own lives in Hindi, such as a teacher's childhood and a woman's home town, Bhopal. That site puts its resources under CC BY 4.0, so clips could go in the app with credit. The university's [older site](https://hindiurduflagship.org/) has about twenty, some about Urdu, but shows an ordinary copyright line. **Ask the university first** which licence covers the videos. Also check that each one plays: Vimeo's public listing showed only three of the twenty when asked by a script.
+- **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
+- **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
+
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
