@@ -48,6 +48,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 @Composable fun ReadingTab(env: Env, modifier: Modifier, open: (String) -> Unit) = Tab(modifier) {
     val s = env.store
     val script = env.script
+    Teach(env, "reading", once = true)
     val lessons = env.content.lessons.getValue(script)
     Text(tr("Learn to read"), style = MaterialTheme.typography.headlineMedium)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -117,8 +118,9 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     val title = lesson?.title ?: "Mixed practice"
     CountTime(s, count to started)
     if (!started) {
+        Teach(env, if (lesson!!.letters.isEmpty()) "words" else "letters")
         Page(title, env, 0f, bottom = { Primary("Start reading") { started = true } }) {
-            if (lesson!!.tip.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
+            if (lesson.tip.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
             lesson.letters.forEach { LetterPanel(env, it, lesson) }
             if (lesson.letters.isNotEmpty()) {
                 Text(tr("Run the sounds together"), style = MaterialTheme.typography.titleMedium)
@@ -131,6 +133,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     val task = tasks.firstOrNull()
     if (task == null) {
         LaunchedEffect(Unit) { if (lesson != null) s.finish(lesson.id) }
+        Teach(env, "lesson-end")
         Page(title, env, 1f, bottom = { Primary("Finish", onClick = env.back) }) {
             Text(if (wrong == 0) tr("Everything right first time") else tr("Finished, with %d to look at again", wrong), style = MaterialTheme.typography.titleLarge)
             if (wrong > 0) Quiet("Missed words come first in Mixed practice.")
@@ -154,7 +157,10 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
             else Reading.lookAlikes(task.word!!, script, all).map { if (task.kind == Kind.READ) it.plain(script, roman) else it.written(script) } }
         val right = when (task.kind) { Kind.LETTER -> task.letter!!.plain(roman); Kind.READ -> task.word!!.plain(script, roman); else -> task.word!!.written(script) }
         val ear = task.kind == Kind.HEAR && env.speaker.audible
-        LaunchedEffect(Unit) { if (ear) env.speaker.say(task.word!!.line) }
+        LaunchedEffect(Unit) {
+            env.teach(when { task.kind == Kind.LETTER -> "letter"; ear -> "hear"; else -> "read" }.let { if (task.kind == Kind.HEAR && !ear) "hear" else it })
+            if (ear) env.speaker.say(task.word!!.line, after = true)
+        }
         Page(title, env, count / (count + tasks.size).toFloat(), bottom = {
             Primary("Next", enabled = picked != null) {
                 tasks.removeAt(0)
@@ -174,7 +180,9 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
             options.forEach { o -> Choice(picked, o, right, urdu = if (task.kind == Kind.HEAR) script == Script.NASTALIQ else plainUr, large = task.kind == Kind.HEAR) {
                 picked = o
                 if (o != right) wrong++
-                task.word?.let { s.scriptAnswer(it.written(script), o == right); env.speaker.say(it.line) }
+                // Praise now and then; every slip gets a word of help.
+                if (o != right) env.teach("wrong") else if (count % 3 == 0) env.teach("right") else env.speaker.stop()
+                task.word?.let { s.scriptAnswer(it.written(script), o == right); env.speaker.say(it.line, after = true) }
             } }
             if (picked != null && picked != right) task.word?.let { Panel { SoundOut(it, lessons, script, roman) } }
         }
@@ -205,6 +213,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     /** 0 traces, 1 writes from memory, 2 compares. */
     var stage by remember { mutableIntStateOf(0) }
     val strokes = remember { mutableStateListOf<List<Offset>>() }
+    Teach(env, listOf("trace", "trace-memory", "trace-compare")[stage])
     Page(title, env, progress, bottom = {
         when (stage) {
             0 -> Primary("Now from memory", enabled = strokes.isNotEmpty()) { strokes.clear(); stage = 1 }
@@ -252,7 +261,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     var slips by remember { mutableIntStateOf(0) }
     var miss by remember { mutableIntStateOf(-1) }
     val done = used.size == pieces.size
-    LaunchedEffect(done) { env.speaker.say(w.line) }
+    LaunchedEffect(done) { if (!done) env.teach("spell") else if (slips == 0) env.teach("right"); env.speaker.say(w.line, after = true) }
     Page(title, env, progress, bottom = { Primary("Next", enabled = done) { next(slips == 0) } }) {
         Panel {
             Quiet("Spell the word")
@@ -286,6 +295,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     val roman = env.settings.romanFor(script)
     val lessons = env.content.lessons.getValue(script)
     var open by remember { mutableStateOf<Pair<Letter, ScriptLesson>?>(null) }
+    Teach(env, "chart")
     Page("All the letters", env, bottom = open?.let { (l, lesson) -> { LetterPanel(env, l, lesson) } }) {
         lessons.filter { it.letters.isNotEmpty() }.forEach { lesson ->
             val met = lesson.id in env.store.finished
@@ -318,7 +328,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     CountTime(s, at to round)
     val line = lines.getOrNull(at)
     if (line == null) {
-        LaunchedEffect(Unit) { s.finish("lines:${script.id}") }
+        LaunchedEffect(Unit) { s.finish("lines:${script.id}"); env.teach("lesson-end") }
         // Only lines read all the way through can be compared.
         val whole = lines.indices.filter { (it to Reading.ROUNDS) in times }
         Page("Read whole lines", env, 1f, bottom = { Primary("Finish", onClick = env.back) }) {
@@ -328,6 +338,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
         }
         return
     }
+    LaunchedEffect(at, round) { env.teach(listOf("line", "line-2", "line-3")[round - 1]) }
     Page("Read whole lines", env, (at + (round - 1f) / Reading.ROUNDS) / lines.size, bottom = {
         if (!checked) Primary(if (round == 1) "Check" else "I've read it") { times[at to round] = (System.nanoTime() - since) / 1e9f; checked = true; env.speaker.say(line) }
         else if (round < Reading.ROUNDS) { Primary("Read it again") { round++ }; TextButton({ at++ }, Modifier.fillMaxWidth()) { Text(tr("Next line")) } }

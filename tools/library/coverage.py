@@ -17,7 +17,7 @@ def head(l): return [c.strip() for c in l[1:].split('|')]
 def units():
     out = []
     for l in rows('course.txt'):
-        if l[0] == '#': i, title, _ = head(l); out.append({'id': i, 'title': title, 'phrases': [], 'clips': [], 'talk': [], 'story': [], 'speak': [], 'topics': []})
+        if l[0] == '#': i, title, _ = head(l); out.append({'id': i, 'title': title, 'phrases': [], 'clips': [], 'talk': [], 'story': [], 'speak': [], 'topics': [], 'shows': []})
         else:
             k, v = l.split(':', 1)
             out[-1][k] += [x.strip() for x in v.split(',')] if k == 'topics' else v.split()

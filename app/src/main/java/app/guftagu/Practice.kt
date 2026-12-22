@@ -26,6 +26,7 @@ import kotlinx.coroutines.delay
     val card = queue.firstOrNull()
     val total = answered + queue.size
     if (card == null) {
+        Teach(env, if (answered == 0) "nothing" else "recalled")
         Page("Recall", env, bottom = { Primary("Back to today", onClick = env.back) }) {
             Text(tr(if (answered == 0) "Nothing is due" else "That's all for now"), style = MaterialTheme.typography.headlineMedium)
             Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
@@ -43,7 +44,10 @@ import kotlinx.coroutines.delay
         val only = s.settings.urduOnly
         val plain = LocalTongue.current.words.plain(card.phrase.id)?.let(env::you)
         val voice = env.speaker.audible
-        LaunchedEffect(open) { if (listen != open) env.speaker.say(line) }
+        LaunchedEffect(open) {
+            env.teach(if (open) { if (listen) "repeat" else "answer" } else if (!listen) "say" else if (card.isNew) "new" else "meaning")
+            if (listen || open) env.speaker.say(line, after = true)
+        }
         fun grade(g: Grade) {
             env.speaker.stop()
             s.grade(card, g)
@@ -110,6 +114,7 @@ import kotlinx.coroutines.delay
 
 @Composable private fun DialogueEnd(env: Env, d: Dialogue, ideal: Int, again: () -> Unit) {
     LaunchedEffect(Unit) { env.store.finish("talk:${d.id}") }
+    Teach(env, "scene-end")
     Page(d.title, env, 1f, bottom = {
         Primary("Finish", onClick = env.back)
         TextButton(again, Modifier.fillMaxWidth()) { Text(tr("Play it again")) }
@@ -129,10 +134,15 @@ import kotlinx.coroutines.delay
     var pick by remember { mutableStateOf<Reply?>(null) }
     var first by remember { mutableStateOf<Reply?>(null) }
     val options = remember { turn.replies.shuffled() }
-    LaunchedEffect(Unit) { env.speaker.say(env.you(turn.partner)) }
+    val words = LocalTongue.current.words
+    LaunchedEffect(Unit) {
+        if (at == 0) env.teach("scene")
+        // The partner speaks, and then the teacher says what to answer.
+        env.speaker.sayAll(listOfNotNull(env.you(turn.partner), words.plain(turn.goal).takeIf { env.teaching }), after = true)
+    }
     val ok = pick?.let { it.quality != '-' } == true
     Page(d.title, env, at / d.turns.size.toFloat(), bottom = {
-        if (!shown) Primary("I've said it. Show replies") { shown = true }
+        if (!shown) Primary("I've said it. Show replies") { shown = true; env.teach("choose") }
         else Primary(if (at == d.turns.lastIndex) "End the conversation" else "Continue", enabled = ok) { first?.let(onDone) }
     }) {
         if (at == 0) Quiet(d.sub)
@@ -151,7 +161,7 @@ import kotlinx.coroutines.delay
                     '+' -> MaterialTheme.colorScheme.secondaryContainer
                     '-' -> MaterialTheme.colorScheme.errorContainer
                     else -> MaterialTheme.colorScheme.surfaceContainer
-                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.speaker.say(line) })) {
+                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.teach(when (r.quality) { '+' -> "best"; '~' -> "fine"; else -> "clumsy" }); env.speaker.say(line, after = true) })) {
                     Scripts(line, s.settings, big = false, english = judged)
                     if (judged) {
                         Text(tr(when (r.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" }) + if (r == first) " (" + tr("your pick") + ")" else "", style = MaterialTheme.typography.labelLarge)
@@ -192,6 +202,11 @@ import kotlinx.coroutines.delay
     val options = remember { st.questions.map { it.options.shuffled() } }
     CountTime(s, stage, 400)
     val done = answers.size == st.questions.size
+    LaunchedEffect(stage) {
+        env.teach(listOf("story", "story-read", "questions")[stage])
+        if (stage < 2 && env.teaching) env.speaker.sayAll(st.lines, after = true)
+    }
+    if (stage == 2) LaunchedEffect(answers.size) { st.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(st.questions[it].line, after = true) } }
     Page(st.title, env, stage / 3f, bottom = {
         when (stage) {
             0 -> Primary("Now read it") { env.speaker.stop(); stage = 1 }
@@ -272,6 +287,10 @@ import kotlinx.coroutines.delay
         val end = System.currentTimeMillis() + left * 1000L
         while (left > 0) { delay(200); left = ((end - System.currentTimeMillis() + 999) / 1000).toInt().coerceAtLeast(0) }
         stop()
+    }
+    LaunchedEffect(round) {
+        env.teach(listOf("topic", "topic-2", "topic-3", "topic-end")[round])
+        if (round == 0 && env.teaching) env.speaker.say(env.you(t.line), after = true)
     }
     Page("Speak at length", env, round / 3f, bottom = {
         when {

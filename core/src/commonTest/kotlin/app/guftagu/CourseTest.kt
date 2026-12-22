@@ -17,6 +17,8 @@ class CourseTest {
         assertEquals(all.sorted(), units.flatMap { it.steps }.sorted())
         units.flatMap { it.topics }.let { assertEquals(it.toSet().size, it.size) }
         assertEquals(units.size, units.map { it.id }.toSet().size)
+        assertEquals(content.shows.map { it.id }.sorted(), units.flatMap { it.shows }.sorted())
+        content.shows.forEach { w -> assertTrue(w.url.startsWith("https://")); for (d in 0L..5L) assertEquals(4, w.questions(d).toSet().size); assertNotEquals(w.questions(1), w.questions(2)) }
     }
 
     @Test fun unitsFollowInOrderUnlessChosen() {

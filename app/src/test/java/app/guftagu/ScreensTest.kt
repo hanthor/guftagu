@@ -201,6 +201,14 @@ class ScreensTest {
         }
     }
 
+    @Test fun assignmentOutside() {
+        tap("Library"); tap("Out in the world"); shot("shows"); tap("Urdu Bagh"); shot("show"); tap("Open it")
+        val sent = org.robolectric.Shadows.shadowOf(app).nextStartedActivity
+        assertEquals(android.content.Intent.ACTION_VIEW, sent.action); assertEquals(app.content.shows.first { it.id == "urdubagh" }.url, sent.dataString)
+        tap("I've listened"); assertTrue(has("Question 1 of 4")); shot("show-question"); repeat(4) { tap("Next") }
+        assertTrue(has("in one minute")); assertFalse("show:urdubagh" in app.store.finished); tap("Finish"); assertTrue("show:urdubagh" in app.store.finished)
+    }
+
     @Test fun readWholeLines() {
         ui.runOnUiThread { app.content.lessons.getValue(Script.DEVANAGARI).take(9).forEach { app.store.finish(it.id) } }
         tap("Reading"); tap("देवनागरी"); assertTrue(has("Four lines made only of letters")); tap("Read whole lines"); shot("read-line")

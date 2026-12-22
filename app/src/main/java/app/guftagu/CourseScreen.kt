@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 /** All the units, in order. Any of them can be opened. */
 @Composable fun CourseScreen(env: Env, open: (String) -> Unit) = Page("The whole course", env) {
     val s = env.store
+    Teach(env, "course", once = true)
     Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
     val now = Course.current(env.content.course, s.settings.unit, s.memory, s.finished)
     env.content.course.forEach { u ->
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 @Composable fun UnitScreen(env: Env, u: CourseUnit, open: (String) -> Unit) = Page(u.title, env) {
     val s = env.store; val c = env.content
     fun done(key: String) = key in s.finished
+    Teach(env, "unit")
     Text(tr(u.goal), style = MaterialTheme.typography.bodyLarge)
     UnitProgress(env, u)
     val now = Course.current(c.course, s.settings.unit, s.memory, s.finished)
@@ -55,4 +57,8 @@ import androidx.compose.ui.unit.dp
     fresh.take(5).forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", false) { open("clip:${d.id}") } }
     if (more.isNotEmpty()) Quiet(tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size))
     else if (u.topics.isNotEmpty()) Entry("More recordings", null, tr("Add packs of recordings to the library"), false) { open("library") }
+    c.shows.filter { it.id in u.shows }.forEach { w ->
+        Text(tr("Out in the world"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
+        Entry(w.title, null, tr(w.sub), done("show:${w.id}")) { open("show:${w.id}") }
+    }
 }

@@ -38,7 +38,7 @@ class SpeechTest {
         val service = ComponentName("speech", "speech.Service")
         shadowOf(app.packageManager).run { addServiceIfNotPresent(service); addIntentFilterForService(service, IntentFilter(RecognitionService.SERVICE_INTERFACE)) }
         shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO)
-        app.store.update { it.copy(welcomed = true) }
+        app.store.update { it.copy(welcomed = true, teacher = false) }
     }
     @After fun close() = scenario.close()
 

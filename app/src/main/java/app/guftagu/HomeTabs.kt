@@ -30,6 +30,7 @@ import java.util.Locale
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
 
 @Composable fun Welcome(env: Env) = Scaffold { pad ->
+    Teach(env, "welcome")
     Tab(Modifier.padding(pad)) {
         Urdu("گفتگو", 44, Modifier.fillMaxWidth().padding(end = 12.dp), MaterialTheme.colorScheme.primary)
         if (!env.settings.urduOnly) Text(tr("Guftagu"), style = MaterialTheme.typography.headlineMedium)
@@ -41,6 +42,7 @@ import java.util.Locale
         }
         Panel { ReadsPicker(env) }
         Panel { UrduOnlySwitch(env.store) }
+        Panel { TeacherSwitch(env) }
         Panel {
             Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium)
             GenderPicker(env.store)
@@ -76,6 +78,7 @@ private fun next(store: Store, ids: List<String>): String =
     val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
     val clip = plan.clip
     val odd = today % 2 == 1L
+    Teach(env, "today", once = true)
 
     Tab(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -158,9 +161,10 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val section = env.section
+    Teach(env, "library", once = true)
     Column(modifier) {
         PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
+            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases", "Out in the world").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
         key(section) { Tab(Modifier) {
             when (section) {
@@ -179,6 +183,10 @@ private fun next(store: Store, ids: List<String>): String =
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
                 3 -> env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
+                5 -> {
+                    Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+                    env.content.shows.forEach { w -> Entry(w.title, null, tr(w.sub), "show:${w.id}" in s.finished) { open("show:${w.id}") } }
+                }
                 4 -> env.content.decks.forEach { d ->
                     val met = d.phrases.count { "${it.id}:L" in s.memory }
                     Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size) { open("deck:${d.id}") }
@@ -203,6 +211,7 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
     val context = LocalContext.current
+    Teach(env, "progress", once = true)
     var message by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<String?>(null) }
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -234,6 +243,7 @@ private fun next(store: Store, ids: List<String>): String =
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         Panel {
             UrduOnlySwitch(s)
+            TeacherSwitch(env)
             Text(tr("Show Urdu in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             ReadsPicker(env)
             Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)

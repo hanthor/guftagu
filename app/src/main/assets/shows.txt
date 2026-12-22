@@ -1,0 +1,18 @@
+# storyjam | StoryJam | Short stories read aloud. A gentle place to start | story | https://podcasts.apple.com/us/podcast/id1513845846
+# urdunama | Urdunama | One Urdu word at a time, with the poetry it lives in | talk | https://podcasts.apple.com/us/podcast/urdunama/id1475336954
+# duniya | Duniya Jahan, BBC Hindi | One world question explained. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p05525mc
+# vivechana | Vivechana, BBC Hindi | A life or an event told in depth. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p0552909
+# urdubagh | Urdu Bagh | Families and friends remember Urdu writers. Long, and richly Urdu | talk | https://podcasts.apple.com/us/podcast/urdu-bagh/id1692939966
+# humtv | A drama on HUM TV | Pakistani family dramas. Fast talk, strong feelings | story | https://www.youtube.com/@HUMTV
+? story | یہ کہانی کس کے بارے میں ہے؟ | यह कहानी किसके बारे में है? | yeh kahaani kiske baare mein hai? | Who is this story about?
+? story | شروع میں کیا ہوا، اور پھر کیا بدلا؟ | शुरू में क्या हुआ, और फिर क्या बदला? | shuru mein kya hua, aur phir kya badla? | What happened at the start, and what changed then?
+? story | آپ کو کس کی بات صحیح لگی، اور کیوں؟ | आपको किसकी बात सही लगी, और क्यों? | aapko kiski baat sahi lagi, aur kyon? | Who did you think was right, and why?
+? story | کون سا جملہ یاد رہ گیا؟ اسی لہجے میں دہرائیے۔ | कौन सा जुमला याद रह गया? उसी लहजे में दोहराइए। | kaun sa jumla yaad reh gaya? usi lehje mein dohraaiye. | Which sentence stayed with you? Repeat it in the same tone.
+? story | آگے کیا ہونا چاہیے؟ | आगे क्या होना चाहिए? | aage kya hona chaahiye? | What should happen next?
+? story | ایسا آپ کے ساتھ ہوتا تو آپ کیا کرتے؟ | ऐसा आपके साथ होता तो आप क्या करते? | aisa aapke saath hota to aap kya karte? | If this had happened to you, what would you have done?
+? talk | بات کس بارے میں تھی؟ ایک جملے میں بتائیے۔ | बात किस बारे में थी? एक जुमले में बताइए। | baat kis baare mein thi? ek jumle mein bataaiye. | What was it about? Tell me in one sentence.
+? talk | سب سے نئی بات کیا سیکھی؟ | सबसे नई बात क्या सीखी? | sabse nayi baat kya seekhi? | What was the newest thing you learned?
+? talk | بولنے والے کی اپنی رائے کیا تھی؟ آپ کو کیسے پتا چلا؟ | बोलने वाले की अपनी राय क्या थी? आपको कैसे पता चला? | bolne waale ki apni raay kya thi? aapko kaise pata chala? | What was the speaker's own opinion? How could you tell?
+? talk | کیا آپ اس سے متفق ہیں؟ کیوں، یا کیوں نہیں؟ | क्या आप उससे मुत्तफ़िक़ हैं? क्यों, या क्यों नहीं? | kya aap usse muttafiq hain? kyon, ya kyon nahin? | Do you agree? Why, or why not?
+? talk | کون سا لفظ نیا لگا؟ اس سے اپنا ایک جملہ بنائیے۔ | कौन सा लफ़्ज़ नया लगा? उससे अपना एक जुमला बनाइए। | kaun sa lafz naya laga? usse apna ek jumla banaaiye. | Which word was new to you? Make a sentence of your own with it.
+? talk | اگر آپ کو ایک سوال پوچھنے کا موقع ملے تو کیا پوچھیں گے؟ | अगर आपको एक सवाल पूछने का मौक़ा मिले तो क्या पूछेंगे? | agar aapko ek sawaal poochhne ka mauqa mile to kya poochhenge? | If you could ask one question, what would it be?

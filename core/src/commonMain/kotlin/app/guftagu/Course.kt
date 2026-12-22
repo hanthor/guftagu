@@ -4,8 +4,8 @@ import kotlin.math.abs
 
 /** One theme of the course, with everything written for it. [topics] are the kinds of library recordings that belong to it, so new packs join by themselves. */
 data class CourseUnit(val index: Int, val id: String, val title: String, val goal: String, val phrases: List<String>, val clips: List<String>,
-                      val talks: List<String>, val stories: List<String>, val speaking: List<Int>, val topics: List<String>) {
-    /** What has to be done once, as keys of the learner's record. Library recordings are extra. */
+                      val talks: List<String>, val stories: List<String>, val speaking: List<Int>, val topics: List<String>, val shows: List<String> = emptyList()) {
+    /** What has to be done once, as keys of the learner's record. Library recordings and shows are extra. */
     val steps get() = clips.map { "clip:$it" } + talks.map { "talk:$it" } + stories.map { "story:$it" } + speaking.map { "topic:$it" }
     fun recordings(library: List<Clip>) = library.filter { it.title in topics }.sortedBy { it.seconds }
     fun met(memory: Map<String, Memory>) = phrases.count { "$it:L" in memory }

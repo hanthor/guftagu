@@ -88,6 +88,7 @@ class MainActivity : ComponentActivity() {
                             "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                             "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
+                            "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                             "course" -> CourseScreen(env) { route = it }
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }) { route = it }
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }

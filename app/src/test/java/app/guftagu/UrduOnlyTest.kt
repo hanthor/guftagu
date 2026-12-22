@@ -30,7 +30,7 @@ class UrduOnlyTest {
     @Before fun turnOn() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
-        ui.onNode(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق")).performScrollTo().performClick()
+        ui.onAllNodes(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); tap("Start")
     }
@@ -111,6 +111,8 @@ class UrduOnlyTest {
         tap("The whole course"); look("course")
         app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back(); tap("The whole course") }
     }
+
+    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
 
     @Test fun reading() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same

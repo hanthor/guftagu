@@ -11,6 +11,7 @@ talk: train
 story: barish
 speak: 10
 topics: Sport and games, Travel
+shows: storyjam
 # nature | Rivers, weather, seasons | Talk about nature, and worry about it politely
 phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20
 clips: machhli pani
@@ -47,24 +48,29 @@ phrases: f02 f03 f04 f05 f06 f07 f10 f15 f16 g02 m06 m10 m13 m16 m18
 talk: dost
 speak: 1
 speak: 11
+shows: humtv
 # opinion | With respect, I disagree | Argue a point and give way with grace
 phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19
 clips: shumal
 speak: 4
 speak: 8
 topics: General knowledge, Technology
+shows: duniya
 # language | A more beautiful Urdu | Lift a plain sentence into polished Urdu
 phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24
 story: zaban
 speak: 3
 speak: 6
 topics: The Urdu language, Books and learning, Music and film
+shows: urdunama
 # farewell | Leaving, slowly | Take your leave, look back and quote a couplet
 phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06
 talk: rukhsat
 story: khat
 speak: 7
 topics: Culture and history
+shows: urdubagh
 # calls | Whole conversations | Follow two people who aren't slowing down for you
 clips: mol
 topics: Phone call
+shows: vivechana

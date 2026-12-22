@@ -35,6 +35,9 @@ class Speaker(private val context: Context, private val preference: () -> String
     private val main = Handler(Looper.getMainLooper())
     private var batch = 0
     private var last: Pair<List<Line>, Boolean>? = null
+    /** The instruction being spoken, and what to do once it has been. */
+    private var lesson: Line? = null
+    private var next: (() -> Unit)? = null
     private var tts: TextToSpeech? = null
 
     init { connect() }
@@ -53,20 +56,26 @@ class Speaker(private val context: Context, private val preference: () -> String
 
     private fun step(id: String, f: (Int) -> Int) {
         val (b, i) = id.split(":").map { it.toInt() }
-        main.post { if (b == batch) playing = f(i) }
+        main.post {
+            if (b != batch) return@post
+            if (i >= 0) playing = f(i)
+            else if (f(i) != i) { lesson = null; next.also { next = null }?.invoke() }
+        }
     }
 
     private fun failed(id: String) {
         main.post {
             if (id.substringBefore(':').toInt() != batch) return@post
             playing = -1
+            val told = lesson; val then = next; val content = last
             val hindi = Locale("hi", "IN")
             val t = tts
             if (voice == Voice.URDU && t != null && t.isLanguageAvailable(hindi) >= TextToSpeech.LANG_AVAILABLE) {
                 t.setLanguage(hindi)
                 voice = Voice.HINDI
-                last?.let { (lines, slow) -> sayAll(lines, slow) }
-            } else { stop(); silent = true }
+                if (told != null) teach(told, then)
+                content?.let { (lines, slow) -> sayAll(lines, slow, after = told != null) }
+            } else { stop(); silent = true; then?.invoke() }
         }
     }
 
@@ -85,21 +94,32 @@ class Speaker(private val context: Context, private val preference: () -> String
     /** Safe to rely on sound alone, with the text hidden. */
     val audible get() = available && !silent
 
-    fun say(line: Line, slow: Boolean = false) = sayAll(listOf(line), slow)
+    /** With [after], waits for the teacher to finish; otherwise cuts in. */
+    fun say(line: Line, slow: Boolean = false, after: Boolean = false) = sayAll(listOf(line), slow, after)
 
-    fun sayAll(lines: List<Line>, slow: Boolean = false) {
+    /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in. */
+    fun teach(line: Line, then: (() -> Unit)? = null) {
+        val t = tts
+        if (t == null || !audible) { then?.invoke(); return }
+        batch++; playing = -1; last = null; lesson = line; next = then
+        t.setSpeechRate(0.95f)
+        t.speak(if (voice == Voice.HINDI) line.hi else line.ur, TextToSpeech.QUEUE_FLUSH, null, "$batch:-1")
+    }
+
+    fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false) {
         val t = tts ?: return
         if (!available) return
-        batch++
+        val wait = after && lesson != null
+        if (!wait) { batch++; lesson = null; next = null }
         last = lines to slow
         t.setSpeechRate(if (slow) 0.6f else 0.95f)
         lines.forEachIndexed { i, l ->
-            t.speak(if (voice == Voice.HINDI) l.hi else l.ur, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
+            t.speak(if (voice == Voice.HINDI) l.hi else l.ur, if (i == 0 && !wait) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
             if (lines.size > 1) t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "$batch:$i")
         }
     }
 
-    fun stop() { batch++; playing = -1; tts?.stop() }
+    fun stop() { batch++; playing = -1; lesson = null; next = null; tts?.stop() }
 }
 
 /** Speech recognition; tries Urdu, then Hindi if the phone's recogniser doesn't know Urdu. */
