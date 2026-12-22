@@ -125,6 +125,12 @@ class ScreensTest {
         ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
         val sent = org.robolectric.Shadows.shadowOf(app).nextStartedActivity.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
         assertEquals(app.store.report(), sent.getStringExtra(android.content.Intent.EXTRA_TEXT))
+        tap("Share how it's going"); tap("Send to the makers")
+        val page = org.robolectric.Shadows.shadowOf(app).nextStartedActivity.data!!
+        assertEquals("/hanthor/guftagu/issues/new", page.path); assertTrue(app.store.report() in page.getQueryParameter("body")!!)
+        ui.runOnUiThread { repeat(300) { app.store.rate("x%010d".format(it), Felt.RIGHT, 10, 10) }; app.store.flag("x0000000299", Fault.UNSUITABLE) }
+        assertTrue("GitHub refuses longer addresses", issue(app.store).length < 8000); assertTrue("x0000000299 right" in android.net.Uri.parse(issue(app.store)).getQueryParameter("body")!!)
+        tap("Share how it's going"); assertTrue(has("only the first 120")); ui.onNode(hasText("Cancel") and hasClickAction()).performClick()
         tap("Privacy policy"); assertEquals(PRIVACY, org.robolectric.Shadows.shadowOf(app).nextStartedActivity.dataString)
     }
 

@@ -13,8 +13,8 @@ android {
         applicationId = "app.guftagu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.6.3"
+        versionCode = 12
+        versionName = "1.6.4"
         // Where the app looks for packs to download (an https catalog.json); empty hides downloads.
         buildConfigField("String", "CATALOG", "\"${providers.gradleProperty("guftagu.catalog").orElse("").get()}\"")
     }

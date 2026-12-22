@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Joins the reports that learners shared from the app: python3 reports.py report1.txt report2.txt
 
+A .json file is a list of GitHub issues instead (see docs/feedback-plan.md). Each person's newest report there replaces their older ones.
+
 Prints the recordings reported as faulty, which can go in a file for harvest.py --skip, and how hard the others were.
 Ratings only rank recordings that at least --least people have rated; with fewer, they say more about the people."""
 import argparse
 import collections
+import json
 import re
 
 LINE = re.compile(r'([\w-]+) (easy|right|hard|-) (\d+)/(\d+) (sound|words|unsuitable|-)')
@@ -25,12 +28,26 @@ def read(texts):
     return all
 
 
+def issues(found):
+    """The newest report from each person."""
+    newest = {}
+    for i in sorted(found, key=lambda i: i['created_at']):
+        m = re.search(r'^guftagu-recordings 1$.*?(?=^```|\Z)', (i.get('body') or '').replace('\r', ''), re.S | re.M)
+        if m and 'pull_request' not in i:
+            newest[i['user']['login']] = m[0]
+    return list(newest.values())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('files', nargs='+')
     p.add_argument('--least', type=int, default=10)
     o = p.parse_args()
-    all = read(open(f, encoding='utf8').read() for f in o.files)
+    texts = []
+    for f in o.files:
+        t = open(f, encoding='utf8').read()
+        texts += issues(json.loads(t)) if f.endswith('.json') else [t]
+    all = read(texts)
     print('# Reported as faulty')
     for id, rows in sorted(all.items()):
         faults = collections.Counter(r[3] for r in rows if r[3] != '-')

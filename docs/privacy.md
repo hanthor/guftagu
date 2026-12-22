@@ -20,7 +20,7 @@ Your phone may include the app's progress and settings in its own backup, for ex
 
 ## What you can choose to share
 
-**Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, and any fault you reported. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. A backup file you save goes only where you put it.
+**Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, and any fault you reported. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. **Send to the makers** opens a new issue on GitHub with that text filled in. Nothing is sent until you submit it there. It is then public, under your GitHub name, and [GitHub's own policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. A backup file you save goes only where you put it.
 
 ## Permissions
 

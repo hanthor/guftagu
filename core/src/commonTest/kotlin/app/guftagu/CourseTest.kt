@@ -101,7 +101,8 @@ class CourseTest {
     @Test fun ratingsAreBackedUpAndShared() {
         val s = store(1); s.rate("x", Felt.HARD, 1, 3); s.flag("y", Fault.SOUND)
         val t = Store(s.export(), { 1L }) {}; assertEquals(s.heard.toMap(), t.heard.toMap()); assertEquals(setOf("y"), t.hidden)
-        assertEquals("guftagu-recordings 1\nx hard 1/3 -\ny - 0/0 sound", t.report())
+        assertEquals("guftagu-recordings 1\ny - 0/0 sound\nx hard 1/3 -", t.report())
+        assertEquals("guftagu-recordings 1\ny - 0/0 sound", t.report(1), "a short report keeps the faults")
         t.flag("y", null); assertEquals(setOf("x"), t.heard.keys.toSet())
         val old = Store(s.export().replace("\"heard\"", "\"unknown\""), { 1L }) {}; assertTrue(old.heard.isEmpty()); assertTrue(old.settings.showUr, "older backups still open")
     }
