@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recording</title>
+<style>
+:root{color-scheme:light dark;--ink:#1f3a4d;--on:#fff;--dim:#5d6870;--track:#e3dccd}
+@media(prefers-color-scheme:dark){:root{--ink:#a9d3e6;--on:#10222d;--dim:#a5afb5;--track:#3a444a}}
+body{margin:0;padding:16px;font:16px/1.4 system-ui,sans-serif;background:transparent;color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--on);cursor:pointer}
+button.quiet{background:transparent;color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--dim);outline-offset:2px}
+.track{height:6px;border-radius:3px;background:var(--track);margin:16px 0 8px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--ink)}
+small{color:var(--dim)}#time{margin-left:auto;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="row"><button id="play" disabled>▶ सुनिए</button><button id="slow" class="quiet" disabled>आहिस्ता</button><small id="time"></small></div>
+<div class="track"><i id="bar"></i></div><small id="note" role="status">…</small>
+<script>
+// Speaks the MCP Apps protocol with the host, plays one stretch of a recording, and reports when it has been heard to the end.
+const $=id=>document.getElementById(id),waiting=new Map();let next=1,audio=null,from=0,to=0,turn=null,told=false,loaded=null
+const post=m=>parent.postMessage({jsonrpc:'2.0',...m},'*')
+const ask=(method,params)=>new Promise((ok,no)=>{const id=next++;waiting.set(id,[ok,no]);post({id,method,params})})
+const size=()=>post({method:'ui/notifications/size-changed',params:{width:document.body.scrollWidth,height:document.documentElement.offsetHeight}})
+const say=t=>{$('note').textContent=t;size()}
+addEventListener('message',e=>{
+  if(e.source!==parent)return
+  const m=e.data;if(!m||m.jsonrpc!=='2.0')return
+  if(m.id!==undefined&&!m.method&&waiting.has(m.id)){const[ok,no]=waiting.get(m.id);waiting.delete(m.id);m.error?no(new Error(m.error.message)):ok(m.result)}
+  else if(m.method==='ui/notifications/tool-result')show(m.params)
+  else if(m.id!==undefined&&m.method)post({id:m.id,result:{}})
+})
+async function show(r){
+  let d=r.structuredContent;if(!d)try{d=JSON.parse(r.content[0].text)}catch{return}
+  if(d.error||!d.audio_uri){say('');return}
+  if(audio)audio.pause()
+  turn=d.turn_id;told='play'in d                       // only whole recordings count as listening
+  if('play'in d&&!d.play){$('play').disabled=$('slow').disabled=true;say('बात ख़त्म हुई।');return}
+  try{
+    if(loaded!==d.audio_uri){const c=(await ask('resources/read',{uri:d.audio_uri})).contents[0];audio=new Audio(`data:${c.mimeType||d.audio_mime};base64,${c.blob}`);loaded=d.audio_uri
+      audio.ontimeupdate=tick;audio.onended=stop;audio.onerror=()=>say('यह रिकॉर्डिंग नहीं चली।')}
+    from=(d.play?d.play.start_ms:0)/1000;to=(d.play?d.play.end_ms:d.duration_ms)/1000
+    $('play').disabled=$('slow').disabled=false;say(d.credit);clock(to-from)
+  }catch{say('यह रिकॉर्डिंग नहीं मिली।')}
+}
+const clock=s=>$('time').textContent=`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`
+function tick(){$('bar').style.width=Math.min(100,Math.max(0,(audio.currentTime-from)/(to-from)*100))+'%';if(!audio.paused&&audio.currentTime>=to)stop()}
+function stop(){audio.pause();$('play').textContent='▶ फिर सुनिए';if(!told){told=true;ask('tools/call',{name:'confirm_listen',arguments:{turn_id:turn}}).catch(()=>{told=false})}}
+function start(rate){if(!audio.paused&&rate===audio.playbackRate){audio.pause();$('play').textContent='▶ सुनिए';return}
+  if(audio.currentTime<from||audio.currentTime>=to-.05)audio.currentTime=from
+  audio.playbackRate=rate;audio.play().then(()=>$('play').textContent='⏸ रोकिए',()=>say('यह रिकॉर्डिंग नहीं चली।'))}
+$('play').onclick=()=>start(1);$('slow').onclick=()=>start(.75)
+ask('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'guftagu-player',version:'0.1.0'},appCapabilities:{}}).then(()=>{post({method:'ui/notifications/initialized',params:{}});size()})
+</script></body></html>

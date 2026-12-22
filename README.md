@@ -8,6 +8,8 @@ Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level.
 
 **More recordings** come as packs, added from a file or downloaded. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**Talking with an agent**: [agent/](agent/README.md) is an MCP server that lets an assistant discuss the recordings with you, or put you on one side of a real call.
+
 There is also spaced review of 156 phrases, branching conversations, timed speaking, short stories and a Nastaliq reading course.
 
 ## Build

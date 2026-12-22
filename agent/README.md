@@ -1,0 +1,35 @@
+# Talking with an agent about the recordings
+
+`hindustani-sla-mcp` is an MCP server that gives an agent Guftagu's recordings, phrases and role-play scenes. The agent does the talking; the server chooses recordings, keeps the text hidden until you have listened, and remembers which words were hard.
+
+- **Listen, then talk** (`start_listening_turn`, `confirm_listen`, `reveal_transcript`)
+- **Step into a real call** (`step_into_call`, `next_call_line`): the recording speaks one side, you answer as the other, then see what the real person said
+- **Role-play** (`list_tasks`, `evaluate_task_response`)
+- `get_pragmatic_breakdown`, `log_learner_interaction`, and prompts starting with `sla_`
+
+## Run it
+
+    python3 -m venv .venv && .venv/bin/pip install -r agent/requirements.txt
+    .venv/bin/python agent/server.py            # stdio
+    .venv/bin/python agent/server.py --http     # http://127.0.0.1:8765/mcp, stateless
+
+Desktop client configuration, with full paths:
+
+    {"mcpServers": {"hindustani": {"command": "/path/to/.venv/bin/python", "args": ["/path/to/agent/server.py"]}}}
+
+It loads every pack it finds in `dist/` (`GUFTAGU_PACKS` to change that) and keeps progress in `~/.guftagu/agent.db` (`GUFTAGU_AGENT_DB`). Clients that support MCP Apps show a player in the chat.
+
+**There is no login.** The http mode listens on this machine only. Add authentication before putting it anywhere others can reach.
+
+## Where it departs from the 0.1.0 spec
+
+- `confirm_listen` is new. The spec gates text on `listen_count` but had nothing to raise it. The player calls it when a recording has been heard to the end.
+- `step_into_call` and `next_call_line` are new.
+- `english_idiomatic` may be empty and `english_literal` always is. Only the 14 built-in recordings have checked English; for the rest the agent is told to give its own gloss and say so. Their roman and Devanagari are made by machine.
+- `register` and `cefr_band` on recordings are automatic guesses, not a teacher's judgement.
+- `communicative_goal_met` and `register_fit` can be `null`. The server only recognises wordings it knows; otherwise it asks the agent to judge, and accepts `agent_judged_goal_met`.
+- Lemmas are words with common endings trimmed, not true dictionary forms.
+- Audio is Ogg Opus, and most recordings run longer than 20 seconds.
+- The transcript resource opens once any learner on this server has unlocked that recording, so treat the server as single-user.
+
+Tests: `.venv/bin/python -m pytest agent` (needs pytest).

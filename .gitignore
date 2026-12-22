@@ -8,3 +8,6 @@ local.properties
 signing/
 __pycache__/
 dist/
+.venv/
+.pytest_cache/
+*.db
