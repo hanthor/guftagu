@@ -1,6 +1,7 @@
 package app.guftagu
 
 import android.content.Intent
+import android.net.Uri
 import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -209,6 +210,12 @@ private fun next(store: Store, ids: List<String>): String =
 }
 
 const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.md"
+/** A web address can only be so long, so a report on GitHub holds this many recordings. */
+const val ON_GITHUB = 120
+
+/** A new issue on GitHub with the report filled in. Nothing is sent until the person submits it there. */
+fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + Uri.encode("How the recordings went") +
+    "&body=" + Uri.encode("```\n${s.report(ON_GITHUB)}\n```\n\nAnything to add? For example, which words are wrong:\n")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
@@ -274,7 +281,7 @@ const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.m
         message?.let { Quiet(it) }
         if (s.heard.isNotEmpty()) Panel {
             Text(tr("Help improve the recordings"), style = MaterialTheme.typography.titleMedium)
-            Quiet("You can send someone how the recordings went for you. You'll see everything in it first.")
+            Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")
             OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
         }
         Panel {
@@ -297,10 +304,17 @@ const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.m
     if (report) AlertDialog({ report = false }, confirmButton = {
         TextButton({
             report = false
+            if (runCatching { links.openUri(issue(s)) }.isFailure) message = "Nothing on this phone could open that link."
+        }) { Text(tr("Send to the makers")) }
+        TextButton({
+            report = false
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.report()), null))
         }) { Text(tr("Share")) }
     }, dismissButton = { TextButton({ report = false }) { Text(tr("Cancel")) } }, title = { Text(tr("This is all it says")) }, text = {
-        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers and any fault. No name, voice or dates.")); Text(s.report(), style = MaterialTheme.typography.bodySmall) }
+        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers and any fault. No name, voice or dates."))
+            Text(tr("Send to the makers opens GitHub with this filled in. You need an account there, and anyone can see it with your GitHub name. It isn't sent until you submit it."), Modifier.padding(vertical = 12.dp))
+            if (s.heard.size > ON_GITHUB) Text(tr("GitHub gets only the first 120 lines, faults first. Share sends them all."), Modifier.padding(bottom = 12.dp))
+            Text(s.report(), style = MaterialTheme.typography.bodySmall) }
     })
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {

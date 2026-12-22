@@ -1,5 +1,9 @@
 # Changes
 
+## 1.6.4
+
+- Send to the makers: Progress, Share how it's going now opens a GitHub issue with your ratings and reported problems filled in. You see all of it first, and nothing is sent until you submit it.
+
 ## 1.6.3
 
 - 98 more recordings, about four hours, mostly from Lucknow, Hardoi, Sitapur and Ayodhya. They come from the Hindi archives, keeping only talk that sounds like everyday Hindustani. Find them in Library, More recordings, Find packs to download.

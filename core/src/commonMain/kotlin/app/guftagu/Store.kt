@@ -98,7 +98,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     }
 
     /** What the learner may choose to share: a line for each recording with its id, how it felt, first-try answers and fault. Nothing else. */
-    fun report() = (listOf("guftagu-recordings 1") + heard.entries.sortedBy { it.key }.map { (id, h) ->
+    /** One line for each recording, the faulty ones first, and at most [most] of them. */
+    fun report(most: Int = Int.MAX_VALUE) = (listOf("guftagu-recordings 1") + heard.entries.sortedWith(compareBy({ it.value.fault == null }, { it.key })).take(most).map { (id, h) ->
         "$id ${h.felt?.name?.lowercase() ?: "-"} ${h.right}/${h.asked} ${h.fault?.name?.lowercase() ?: "-"}" }).joinToString("\n")
 
     fun addTime(seconds: Int) {

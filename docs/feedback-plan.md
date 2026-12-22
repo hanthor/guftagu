@@ -50,8 +50,9 @@ Phrases already have this. Their spaced repetition learns from every answer, so 
 
 1. Everything above works on the phone alone, and is part of the normal backup file.
 2. Settings gets **Share how it's going**. It shows the exact text first, then opens the phone's share sheet. It holds recording ids, ratings, first-try scores and faults: no name, voice, dates or free text.
-3. A script in `tools/library` joins these files into a list: recordings to drop, recordings that are harder or easier than guessed, units that lose people.
-4. Packs then carry the corrected difficulty, and `--skip` drops the faulty ones.
+3. **Send to the makers (from 1.6.4)** opens a GitHub issue with the text filled in, up to 120 recordings, faults first. The person submits it themselves. It needs a GitHub account, so an email address should join it before the Play Store. Collect them with `gh api --paginate "repos/hanthor/guftagu/issues?state=all" > issues.json`, then `python3 tools/library/reports.py issues.json`.
+4. A script in `tools/library` joins these files into a list: recordings to drop, recordings that are harder or easier than guessed, units that lose people.
+5. Packs then carry the corrected difficulty, and `--skip` drops the faulty ones.
 
 With few learners the numbers mean little. Until about ten people have rated a recording, use reports only to find faults, not to rank.
 

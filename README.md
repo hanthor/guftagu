@@ -20,7 +20,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
-**A teacher** speaks the instructions in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one,, and can be turned off in Settings. What it says is in `teacher.txt`.
+**A teacher** speaks the instructions in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one, and can be turned off in Settings. What it says is in `teacher.txt`.
 
 **Out in the world** are assignments for advanced learners: a link to a real podcast or drama, then questions about it to answer aloud. They're listed in `shows.txt`.
 
