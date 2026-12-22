@@ -72,6 +72,10 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
 - `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`, `LibraryScreen.kt`: installed packs. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
+## Licence
+
+The code and the lessons written for Guftagu are under the [MIT licence](LICENSE): use them however you like, and keep the copyright notice. **It doesn't cover the recordings, their transcripts or the fonts**, which belong to others and keep the licences listed below.
+
 ## Credits
 
 - Recordings and transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
