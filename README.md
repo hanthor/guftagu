@@ -8,9 +8,18 @@ Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level.
 
 **More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
-**Talking with an agent**: [agent/](agent/README.md) is an MCP server that lets an assistant discuss the recordings with you, or put you on one side of a real call.
-
 There is also spaced review of 156 phrases, branching conversations, timed speaking, short stories and a Nastaliq reading course.
+
+## Learn with an AI agent
+
+[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene.
+
+1. Set up the server: [agent/README.md](agent/README.md#run-it).
+2. Open a chat and paste:
+
+   > Lead me through a 15-minute Hindustani session with the hindustani tools. My learner handle is `my-alias`. Speak Lucknow-style Hindustani with me, in Devanagari and Nastaliq. Start with one recording, talk with me about it, then put me in a short real call or a role-play. Finish by logging what was easy and hard.
+
+3. More prompts, how to steer a session and instructions for the agent: [agent/LEARNING.md](agent/LEARNING.md).
 
 ## Build
 

@@ -1,5 +1,7 @@
 # Talking with an agent about the recordings
 
+**Already set up? Go to [Learning with an agent](LEARNING.md)** for prompts to paste, how a session runs and instructions for the agent.
+
 `hindustani-sla-mcp` is an MCP server that gives an agent Guftagu's recordings, phrases and role-play scenes. The agent does the talking; the server chooses recordings, keeps the text hidden until you have listened, and remembers which words were hard.
 
 - **Listen, then talk** (`start_listening_turn`, `confirm_listen`, `reveal_transcript`)
@@ -9,9 +11,18 @@
 
 ## Run it
 
+    git clone --single-branch https://github.com/hanthor/guftagu && cd guftagu
     python3 -m venv .venv && .venv/bin/pip install -r agent/requirements.txt
     .venv/bin/python agent/server.py            # stdio
     .venv/bin/python agent/server.py --http     # http://127.0.0.1:8765/mcp, stateless
+
+For more than the 14 built-in recordings, put the packs in `dist/`:
+
+    mkdir -p dist && cd dist && for p in lucknow uttar-pradesh uttar-pradesh-more delhi bihar; do curl -fLO https://github.com/hanthor/guftagu/releases/download/library/$p-v2.zip; done; cd ..
+
+Claude Code (a terminal cannot show the player, so this suits role-play and phrase questions more than listening):
+
+    claude mcp add hindustani -- "$PWD/.venv/bin/python" "$PWD/agent/server.py"
 
 Desktop client configuration, with full paths:
 
