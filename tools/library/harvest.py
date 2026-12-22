@@ -171,7 +171,8 @@ def catalog(folder, out=None, base=''):
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
         b = open(os.path.join(folder, f), 'rb').read(); i = json.loads(zipfile.ZipFile(io.BytesIO(b)).read('pack.json'))
-        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + f, 'sha256': hashlib.sha256(b).hexdigest()})
+        name = f"{i['id']}-v{i['version']}.zip" if base else f   # a published name never changes its contents
+        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest()})
     json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
 def main():

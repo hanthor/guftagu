@@ -7,7 +7,7 @@
    "clips": 80,
    "minutes": 152,
    "bytes": 30908435,
-   "url": "https://github.com/hanthor/guftagu/releases/download/v1.3/bihar.zip",
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/bihar-v2.zip",
    "sha256": "2613beb29564126844629ed13e8f64d406933eb3c6b7dc8a90b84913b5a8133f"
   },
   {
@@ -17,7 +17,7 @@
    "clips": 159,
    "minutes": 157,
    "bytes": 32042051,
-   "url": "https://github.com/hanthor/guftagu/releases/download/v1.3/delhi.zip",
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-v2.zip",
    "sha256": "803a3b2c736c344a60f726d84ba2659b79bb61e6a45e9e14dd40de3a3b138e03"
   },
   {
@@ -27,7 +27,7 @@
    "clips": 7,
    "minutes": 14,
    "bytes": 2703886,
-   "url": "https://github.com/hanthor/guftagu/releases/download/v1.3/lucknow.zip",
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-v2.zip",
    "sha256": "e6b37e4ed34751882cb5bc69529c3719f40d5e9fcd4c2b1c4b60d26723fdcd9e"
   },
   {
@@ -37,7 +37,7 @@
    "clips": 19,
    "minutes": 33,
    "bytes": 6945774,
-   "url": "https://github.com/hanthor/guftagu/releases/download/v1.3/uttar-pradesh-more.zip",
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-more-v2.zip",
    "sha256": "c3435e589239d96ec5bf866fef51dd32c893c22a32e72560c517dccd85dabfc4"
   },
   {
@@ -47,7 +47,7 @@
    "clips": 98,
    "minutes": 133,
    "bytes": 26854081,
-   "url": "https://github.com/hanthor/guftagu/releases/download/v1.3/uttar-pradesh.zip",
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-v2.zip",
    "sha256": "81b817df62922c68b0b702aaf326d85fce403122ed915d3435ef420538348b81"
   }
  ]

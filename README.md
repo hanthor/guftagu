@@ -23,6 +23,14 @@ Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
 
 Android only installs an update over an existing app if both were signed with the same key. Put the key in `signing/guftagu.jks` and its details in `signing/key.properties` (`storePassword`, `keyAlias`, `keyPassword`). Git ignores that folder, so keep your own copy. Without it, release builds are signed with the local debug key and won't update an app signed with yours.
 
+## Releases
+
+Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has no release yet, GitHub Actions builds, signs and publishes it. To release: raise `versionName` and `versionCode`, add a section to `CHANGELOG.md`, and push.
+
+This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
+
+Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
+
 ## Layout
 
 - `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.

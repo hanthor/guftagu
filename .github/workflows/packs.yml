@@ -1,0 +1,36 @@
+name: Recording packs
+
+# Uploads the packs listed in library/catalog.json from the "packs" branch to the "library" release, where the app downloads them.
+on:
+  push:
+    branches: [main]
+    paths: [library/catalog.json, .github/workflows/packs.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: packs
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: { ref: packs, path: packs }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view library > /dev/null 2>&1; then
+            gh release create library --target "$GITHUB_SHA" --title "Recording packs" --notes-file library/NOTES.md --latest=false
+          fi
+          there=$(gh release view library --json assets --jq '.assets[].name')
+          jq -r '.packs[] | "\(.sha256) \(.url)"' library/catalog.json | while read -r sum url; do
+            name=${url##*/}
+            if grep -qxF "$name" <<< "$there"; then echo "$name is already published"; continue; fi
+            echo "$sum  packs/$name" | sha256sum --check
+            gh release upload library "packs/$name"
+          done

@@ -25,9 +25,9 @@ You need Python 3 with numpy, and ffmpeg.
    `curl -s https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | python3 tools/library/harvest.py indicvoices - --model model.pickle --pack lucknow --title Lucknow --district Lucknow`
    There are five archives, `v1` to `v5`. `--skip` takes a list of recording ids to leave out.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
-4. **Publish.** Attach the packs to a GitHub release, then point the catalogue at them and push it to `main`:
-   `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/<tag>/`
-   The app reads `library/catalog.json` from `main`, so new packs show up without an app update. Upload the packs before pushing the catalogue. Raise a pack's `version` (as `retext` does) for installed copies to be offered the new one, and never replace a published file: each download is checked against its SHA-256.
+4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
+   `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
+   GitHub Actions checks each file and adds it to the "Recording packs" release. The app reads the list from `main`, so new packs show up without an app update. Raise `version` in `pack.json` (as `retext` does) for people to be offered a corrected pack.
    To use another host, build with `-Pguftagu.catalog=https://…/catalog.json`. An empty value hides downloads.
 
 For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
