@@ -11,7 +11,6 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 import javax.net.ssl.HttpsURLConnection
-import kotlin.math.abs
 
 /** A set of recordings installed after the app: a folder with pack.json, clips.txt and one .ogg per clip. */
 data class Pack(val id: String, val title: String, val version: Int, val credit: String, val source: String, val licence: String, val licenceUrl: String,
@@ -116,17 +115,4 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
             return c.inputStream
         }
     }
-}
-
-/** Which recording to suggest next: the built-in ladder first, then library recordings that keep getting longer. */
-object Ladder {
-    fun next(builtIn: List<Clip>, library: List<Clip>, finished: Map<String, Long>, today: Long): Clip {
-        fun at(c: Clip) = finished["clip:${c.id}"]
-        (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
-        builtIn.firstOrNull { at(it) == null }?.let { return it }
-        val goal = goal(library.count { at(it) != null })
-        return library.filter { at(it) == null }.minByOrNull { abs(it.seconds - goal) } ?: (builtIn + library).minBy { at(it) ?: 0 }
-    }
-    /** Seconds: from half a minute, five more with each recording finished, up to five minutes. */
-    fun goal(done: Int) = minOf(30f + 5 * done, 300f)
 }

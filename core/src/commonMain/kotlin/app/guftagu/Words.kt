@@ -22,10 +22,16 @@ class Words(file: String) {
     fun plain(key: String): Line? = text[key]?.let { Line(it.first, it.second, "", "") }
 }
 
+/** Puts [args] where %s, %d and %02d stand, in order. */
+private fun fill(form: String, args: Array<out Any>): String {
+    var i = 0
+    return Regex("%(0(\\d))?[sd]").replace(form) { m -> args[i++].toString().padStart(m.groupValues[2].toIntOrNull() ?: 0, '0') }
+}
+
 class Tongue(val words: Words, val urduOnly: Boolean, val devanagari: Boolean) {
     fun say(en: String, vararg args: Any): String {
         val form = if (urduOnly) words.find(en, devanagari) ?: en else en
-        return if (args.isEmpty()) form else form.format(java.util.Locale.ENGLISH, *args)
+        return if (args.isEmpty()) form else fill(form, args)
     }
 }
 

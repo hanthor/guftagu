@@ -20,7 +20,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
-import java.time.LocalDate
 import java.time.LocalDateTime
 
 @RunWith(RobolectricTestRunner::class)
@@ -30,7 +29,6 @@ class NudgesTest {
     private val app get() = RuntimeEnvironment.getApplication() as GuftaguApp
     private val shade get() = app.getSystemService(NotificationManager::class.java)
     private val alarms get() = shadowOf(app.getSystemService(Context.ALARM_SERVICE) as AlarmManager)
-    private val monday = LocalDate.of(2026, 1, 5)
     private val usual = Nudges.ON
 
     @Before fun allow() { shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS); set(usual) }
@@ -50,51 +48,6 @@ class NudgesTest {
     }
     private var opened: Intent? = null
     private fun practised(vararg ago: Int) = ago.forEach { app.store.days[app.store.day() - it] = DayLog(reviews = 10, passed = 8, fresh = 3, seconds = 600) }
-
-    @Test fun slotsKeepToTheChosenHoursAndDays() {
-        for (n in listOf(usual, usual.copy(phrases = 6, from = 7, to = 11), usual.copy(practice = 23 * 60 + 30))) for (k in Nudge.entries - Nudge.PRACTICE) for (d in 0L..6L)
-            Planner.slots(k, n, monday.plusDays(d)).forEach { assertTrue("$k at $it", it in n.from * 60 until n.to * 60) }
-        assertEquals(listOf(12 * 60, 18 * 60), Planner.slots(Nudge.PHRASE, usual, monday))
-        assertTrue("no evening word right after the reminder", Planner.slots(Nudge.STREAK, usual.copy(practice = 20 * 60), monday).isEmpty())
-        val weekdays = usual.copy(days = (1..5).toSet())
-        assertEquals(monday.plusDays(7).atTime(18, 0), Planner.next(Nudge.PRACTICE, weekdays, monday.plusDays(4).atTime(18, 0)))
-        assertEquals(monday.plusDays(6).atTime(20, 0), Planner.next(Nudge.WEEKLY, weekdays, monday.atStartOfDay()))
-        Nudge.entries.forEach { assertNull(Planner.next(it, Nudges(), monday.atStartOfDay())) }
-        assertEquals(0, Planner.mostADay(Nudges())); assertEquals(5, Planner.mostADay(usual))
-    }
-
-    @Test fun lateOnesAreDropped() {
-        val slot = monday.atTime(18, 0)
-        assertTrue(Planner.timely(Nudge.PHRASE, usual, slot, slot.plusMinutes(40)))
-        assertTrue("picked up in the evening", Planner.timely(Nudge.PRACTICE, usual, monday.atTime(12, 0), monday.atTime(20, 0)))
-        assertFalse(Planner.timely(Nudge.PRACTICE, usual, slot, slot.plusHours(5))); assertFalse(Planner.timely(Nudge.PRACTICE, usual, slot, slot.plusHours(18)))
-        assertFalse("never in the quiet hours", Planner.timely(Nudge.STREAK, usual, monday.atTime(20, 30), monday.atTime(21, 5)))
-    }
-
-    @Test fun remindsLessOftenWhenAway() {
-        fun sent(ago: Int): Boolean { app.store.days.clear(); practised(ago); return Planner.wanted(Nudge.PRACTICE, app.store, 5) }
-        assertEquals(listOf(1, 2, 3, 6, 9, 12, 14, 21, 28), (1..30).filter(::sent))
-        practised(5); app.store.days.remove(app.store.day() - 30); app.store.days.keys.filter { it > app.store.day() - 5 }.forEach { app.store.days.remove(it) }
-        assertFalse(Planner.wanted(Nudge.PHRASE, app.store, 5)); assertFalse(Planner.wanted(Nudge.MESSAGE, app.store, 5))
-        app.store.days.clear(); practised(0, 1)
-        listOf(Nudge.PRACTICE, Nudge.STREAK).forEach { assertFalse("$it after practising", Planner.wanted(it, app.store, 5)) }
-        app.store.days.clear(); practised(1, 2); assertTrue(Planner.wanted(Nudge.STREAK, app.store, 5))
-    }
-
-    @Test fun daysOffKeepTheRun() {
-        var today = monday.toEpochDay()
-        val s = Store(null, { today }) {}
-        s.update { it.copy(nudges = usual.copy(days = (1..5).toSet())) }
-        listOf(3L, 4L, 5L).forEach { s.days[monday.toEpochDay() - it] = DayLog(reviews = 5) }   // Friday, Thursday, Wednesday
-        assertEquals(3, s.streak()); today += 1; assertEquals("Monday was missed", 0, s.streak())
-    }
-
-    @Test fun settingsSurviveBackupsOldAndNew() {
-        val n = usual.copy(practice = 7 * 60 + 30, days = setOf(1, 3), phrases = 4, from = 8, to = 20)
-        set(n); val copy = Store(null) {}; copy.restore(app.store.export()); assertEquals(n, copy.settings.nudges)
-        val old = org.json.JSONObject(app.store.export()).also { it.getJSONObject("settings").apply { remove("nudges"); put("hour", 21) } }.toString()
-        copy.restore(old); assertEquals(Nudges(practice = 21 * 60), copy.settings.nudges)
-    }
 
     @Test fun oneAlarmForEachKindAndNoneWhenOff() {
         Reminder(app).schedule(); Reminder(app).schedule()

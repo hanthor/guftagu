@@ -1,8 +1,12 @@
 package app.guftagu
 
-import java.time.Duration
-import java.time.LocalDate
-import java.time.LocalDateTime
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.atTime
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.plus
 
 /** What may turn up in the notification shade. */
 enum class Nudge { PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY }
@@ -16,12 +20,12 @@ data class Nudges(val practice: Int = -1, val days: Set<Int> = (1..7).toSet(), v
     companion object { val ON = Nudges(18 * 60, streak = true, phrases = 2, message = true, weekly = true, offered = true) }
 }
 
-/** Decides when each nudge is due and whether it is still worth sending. Knows nothing about Android. */
+/** Decides when each nudge is due and whether it is still worth sending. Knows nothing about the phone. */
 object Planner {
     /** The times of day, in minutes, at which [kind] may be sent on [date]. */
     fun slots(kind: Nudge, n: Nudges, date: LocalDate): List<Int> {
-        if (kind == Nudge.WEEKLY) return if (n.weekly && date.dayOfWeek.value == 7) listOf(n.to * 60 - 60) else emptyList()
-        if (date.dayOfWeek.value !in n.days) return emptyList()
+        if (kind == Nudge.WEEKLY) return if (n.weekly && date.dayOfWeek.isoDayNumber == 7) listOf(n.to * 60 - 60) else emptyList()
+        if (date.dayOfWeek.isoDayNumber !in n.days) return emptyList()
         val open = n.from * 60
         val span = n.to * 60 - open
         val evening = n.to * 60 - 30
@@ -34,15 +38,15 @@ object Planner {
         }
     }
 
-    fun next(kind: Nudge, n: Nudges, after: LocalDateTime): LocalDateTime? = (0L..7L).firstNotNullOfOrNull { d ->
-        val date = after.toLocalDate().plusDays(d)
-        slots(kind, n, date).map { date.atStartOfDay().plusMinutes(it.toLong()) }.filter { it > after }.minOrNull()
+    fun next(kind: Nudge, n: Nudges, after: LocalDateTime): LocalDateTime? = (0..7).firstNotNullOfOrNull { d ->
+        val date = after.date.plus(d, DateTimeUnit.DAY)
+        slots(kind, n, date).map { date.atTime(LocalTime(it / 60, it % 60)) }.filter { it > after }.minOrNull()
     }
 
     /** Phones deliver alarms late when asleep or switched off. A nudge that missed its moment is dropped; the daily reminder holds until the evening. */
     fun timely(kind: Nudge, n: Nudges, slot: LocalDateTime, now: LocalDateTime) =
-        Duration.between(slot, now).toMinutes().let { late -> (now.hour in n.from until n.to).let { open ->
-            if (kind == Nudge.PRACTICE) late in -1..120 || late > 0 && open && now.toLocalDate() == slot.toLocalDate() else late in -1..120 && open } }
+        ((now.date.toEpochDays() - slot.date.toEpochDays()) * 86_400 + now.time.toSecondOfDay() - slot.time.toSecondOfDay()).div(60).let { late -> (now.hour in n.from until n.to).let { open ->
+            if (kind == Nudge.PRACTICE) late in -1..120 || late > 0 && open && now.date == slot.date else late in -1..120 && open } }
 
     /** Whether there is a reason to send it, given how practice is going. [ready] is the number of cards waiting. */
     fun wanted(kind: Nudge, store: Store, ready: Int): Boolean {
@@ -59,5 +63,5 @@ object Planner {
     }
 
     /** The most that can arrive on one ordinary day. */
-    fun mostADay(n: Nudges) = (Nudge.entries - Nudge.WEEKLY).sumOf { k -> n.copy(days = (1..7).toSet()).let { slots(k, it, LocalDate.of(2026, 1, 5)).size } }
+    fun mostADay(n: Nudges) = (Nudge.entries - Nudge.WEEKLY).sumOf { k -> n.copy(days = (1..7).toSet()).let { slots(k, it, LocalDate(2026, 1, 5)).size } }
 }

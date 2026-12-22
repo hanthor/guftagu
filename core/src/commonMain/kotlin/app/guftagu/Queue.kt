@@ -72,9 +72,13 @@ object Match {
         return Result(heard, words)
     }
 
+    /** Letters that Unicode also spells as a plain letter and a mark, without the mark. */
+    private val PLAIN: Map<Char, Char> = listOf("آأؤإئۀۂۓ" to "ااواي\u06D5\u06C1\u06D2", "\u0929\u0931\u0934\u0958\u0959\u095A\u095B\u095C\u095D\u095E\u095F" to "नरळकखगजडढफय",
+        "àáâãäåçèéêëìíîïñòóôõöùúûüýÿāēīōūḍṭṇṛḥṣśṅṃġẓḳḵḫ" to "aaaaaaceeeeiiiinooooouuuuyyaeioudtnrhssnmgzkkh").flatMap { (from, to) -> from.toList().zip(to.toList()) }.toMap()
+
     private val SPLIT = Regex("[\\s\\-]+")
 
-    fun fold(s: String): String = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD)
+    fun fold(s: String): String = s.lowercase().map { PLAIN[it] ?: it }.joinToString("")
         .replace(Regex("[\\u064B-\\u0655\\u0670\\u093C]"), "")   // Urdu vowel marks, nuqta
         .replace('\u0901', '\u0902').replace('ي', 'ی').replace('ك', 'ک').replace('ى', 'ی')
         .replace("ھ", "ہ").replace('ه', 'ہ')

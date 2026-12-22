@@ -14,4 +14,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "guftagu"
-include(":app")
+include(":app", ":core")
