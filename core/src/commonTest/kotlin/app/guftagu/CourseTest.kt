@@ -65,4 +65,44 @@ class CourseTest {
     }
 
     @Test fun choiceIsBackedUp() { val s = store(1); s.update { it.copy(unit = "food") }; assertEquals("food", Store(s.export(), { 1L }) {}.settings.unit) }
+
+    @Test fun ratingsChangeTheLength() {
+        val l = (0 until 400).map { lib("r$it", "Health", 10f + it) }
+        val built = content.clips.associate { "clip:${it.id}" to 0L }
+        fun after(felt: Felt?, right: Int): Float {
+            val done = HashMap(built); val heard = HashMap<String, Heard>()
+            for (day in 100L until 110L) { val c = Course.clip(content, l, null, done, day, heard); assertTrue(c.id.startsWith("r")); done["clip:${c.id}"] = day; heard[c.id] = Heard(felt, right, 3) }
+            return Ladder.goal(l, done, heard)
+        }
+        assertEquals(80f, after(null, 3), "as before without a rating"); assertEquals(80f, after(Felt.RIGHT, 3))
+        assertEquals(230f, after(Felt.EASY, 3)); assertEquals(130f, after(Felt.EASY, 0), "answers disagree")
+        assertEquals(15f, after(Felt.HARD, 3)); assertEquals(15f, after(Felt.HARD, 0), "never shorter than this")
+        // Three hard ones early on only set the climb back; it goes on from there.
+        val done = (0 until 12).associate { "clip:r$it" to it.toLong() }
+        assertEquals(60f, Ladder.goal(l, done, listOf("r0", "r1", "r2").associateWith { Heard(Felt.HARD, 0, 3) }))
+    }
+
+    @Test fun hardOnesReturnAndFaultyOnesDont() {
+        val l = listOf(lib("a", "Health", 30f), lib("b", "Health", 40f), lib("c", "Health", 50f)); val s = store(30)
+        content.clips.forEach { s.finished["clip:${it.id}"] = 1L }
+        s.finished["clip:a"] = 15L; s.rate("a", Felt.HARD, 0, 3)
+        fun pick(day: Long) = Course.clip(content, l, null, s.past(), day, s.heard).id
+        assertEquals("a", pick(30)); assertTrue(pick(31) != "a", "not every day"); assertTrue(pick(24) != "a", "rests first")
+        s.rate("a", null, 3, 3); assertTrue(pick(30) != "a", "only until it's heard again")
+        s.rate("a", Felt.HARD, 0, 3); s.flag("a", Fault.SOUND); assertTrue(pick(30) != "a")
+        // A hidden recording neither returns nor holds up its unit, even one of the app's own.
+        val u = units.first { it.clips.isNotEmpty() }; val own = u.clips.first(); val s2 = store(9)
+        u.steps.forEach { s2.finished[it] = 1L }; u.phrases.forEach { s2.memory["$it:L"] = Fsrs.review(null, Grade.GOOD, 1) }; s2.finished.remove("clip:$own")
+        assertEquals(u.size() - 1, u.done(s2.memory, s2.past())); s2.flag(own, Fault.WORDS); assertEquals(u.size(), u.done(s2.memory, s2.past()))
+        content.clips.forEach { c -> if (c.id != own) s2.finished["clip:${c.id}"] = 2L }
+        assertTrue(Course.clip(content, emptyList(), null, s2.past(), 9, s2.heard).id != own)
+    }
+
+    @Test fun ratingsAreBackedUpAndShared() {
+        val s = store(1); s.rate("x", Felt.HARD, 1, 3); s.flag("y", Fault.SOUND)
+        val t = Store(s.export(), { 1L }) {}; assertEquals(s.heard.toMap(), t.heard.toMap()); assertEquals(setOf("y"), t.hidden)
+        assertEquals("guftagu-recordings 1\nx hard 1/3 -\ny - 0/0 sound", t.report())
+        t.flag("y", null); assertEquals(setOf("x"), t.heard.keys.toSet())
+        val old = Store(s.export().replace("\"heard\"", "\"unknown\""), { 1L }) {}; assertTrue(old.heard.isEmpty()); assertTrue(old.settings.showUr, "older backups still open")
+    }
 }

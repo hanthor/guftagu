@@ -3,17 +3,32 @@ package app.guftagu
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+/** How a recording felt to the learner. */
+enum class Felt { EASY, RIGHT, HARD }
+/** What can be wrong with a recording itself. */
+enum class Fault { SOUND, WORDS, UNSUITABLE }
+
+/** What the learner made of one recording: [right] of [asked] questions on the first try. A recording with a [fault] is hidden. */
+data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null) {
+    /** Seconds this adds to the next recordings' length, or takes off. The tap counts for less when the answers disagree with it. */
+    val shift get() = when (felt) { Felt.EASY -> if (right * 2 >= asked) 15 else 5; Felt.HARD -> if (right * 2 < asked) -20 else -10; else -> 0 }
+}
+
 /** Which recording to suggest next: the built-in ladder first, then library recordings that keep getting longer. */
 object Ladder {
-    fun next(builtIn: List<Clip>, library: List<Clip>, finished: Map<String, Long>, today: Long): Clip {
+    fun next(builtIn: List<Clip>, library: List<Clip>, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap()): Clip {
         fun at(c: Clip) = finished["clip:${c.id}"]
         (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
         builtIn.firstOrNull { at(it) == null }?.let { return it }
-        val goal = goal(library.count { at(it) != null })
+        val goal = goal(library, finished, heard)
         return library.filter { at(it) == null }.minByOrNull { abs(it.seconds - goal) } ?: (builtIn + library).minBy { at(it) ?: 0 }
     }
-    /** Seconds: from half a minute, five more with each recording finished, up to five minutes. */
-    fun goal(done: Int) = minOf(30f + 5 * done, 300f)
+    /** Seconds: from half a minute, five more with each library recording finished, faster or slower as the learner finds them easy or hard. */
+    fun goal(library: List<Clip>, finished: Map<String, Long>, heard: Map<String, Heard> = emptyMap()): Float {
+        val ids = library.map { it.id }.toSet()
+        return finished.entries.filter { it.key.startsWith("clip:") }.map { it.key.removePrefix("clip:") to it.value }.sortedWith(compareBy({ it.second }, { it.first }))
+            .fold(30f) { goal, (id, _) -> (goal + (if (id in ids) 5 else 0) + (heard[id]?.shift ?: 0)).coerceIn(15f, 300f) }
+    }
 }
 
 /**

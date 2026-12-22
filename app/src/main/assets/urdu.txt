@@ -606,7 +606,7 @@ No Urdu or Hindi voice installed. | فون میں اردو یا ہندی آوا�
 Daily reminder | روز کی یاددہانی | रोज़ की याददिहानी
 Off | بند | बंद
 Backup | نقل | नक़्ल
-Your progress lives only on this phone. | آپ کی ترقی صرف اسی فون میں ہے۔ | आपकी तरक़्क़ी सिर्फ़ इसी फ़ोन में है।
+Your progress is kept on this phone, and in the phone's own backup if that's on. | آپ کی ترقی اسی فون میں رہتی ہے، اور فون کا اپنا بیک اپ چالو ہو تو اس میں بھی۔ | आपकी तरक़्क़ी इसी फ़ोन में रहती है, और फ़ोन का अपना बैकअप चालू हो तो उसमें भी।
 Save backup | نقل محفوظ کیجیے | नक़्ल महफ़ूज़ कीजिए
 Restore | واپس لائیے | वापस लाइए
 About the recordings | ریکارڈنگ کے بارے میں | रिकॉर्डिंग के बारे में
@@ -1024,3 +1024,27 @@ Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گ�
 Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور اس فہرست میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और इस फ़ेहरिस्त में नहीं आएगा।
 %d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग
 The Hindi voice usually pronounces better, even Urdu words. | ہندی آواز کا تلفظ عموماً بہتر ہے، اردو لفظوں کا بھی۔ | हिंदी आवाज़ का तलफ़्फ़ुज़ उमूमन बेहतर है, उर्दू लफ़्ज़ों का भी।
+# Ratings
+How was it? | کیسا لگا؟ | कैसा लगा?
+Too easy | بہت آسان | बहुत आसान
+Just right | بالکل ٹھیک | बिलकुल ठीक
+Too hard | بہت مشکل | बहुत मुश्किल
+This one was hard last time. See how much more you catch now. | پچھلی بار یہ مشکل لگی تھی۔ دیکھیے، اب کتنا زیادہ سمجھ آتا ہے۔ | पिछली बार यह मुश्किल लगी थी। देखिए, अब कितना ज़्यादा समझ आता है।
+Something's wrong with this one | اس میں کچھ خرابی ہے | इसमें कुछ ख़राबी है
+What's wrong with it? | اس میں کیا خرابی ہے؟ | इसमें क्या ख़राबी है?
+It will be hidden on this phone. You can bring it back at the end of More recordings. | یہ اس فون پر چھپ جائے گی۔ مزید ریکارڈنگ کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। मज़ीद रिकॉर्डिंग के आख़िर से इसे वापस ला सकते हैं।
+The sound is bad | آواز خراب ہے | आवाज़ ख़राब है
+The words are wrong | لفظ غلط لکھے ہیں | लफ़्ज़ ग़लत लिखे हैं
+It isn't suitable | یہ مناسب نہیں ہے | यह मुनासिब नहीं है
+Recordings you've hidden | آپ کی چھپائی ہوئی ریکارڈنگ | आपकी छिपाई हुई रिकॉर्डिंग
+Bring back | واپس لائیے | वापस लाइए
+Cancel | رہنے دیجیے | रहने दीजिए
+Help improve the recordings | ریکارڈنگ بہتر بنانے میں مدد کیجیے | रिकॉर्डिंग बेहतर बनाने में मदद कीजिए
+You can send someone how the recordings went for you. You'll see everything in it first. | آپ کسی کو بھیج سکتے ہیں کہ ریکارڈنگ آپ کو کیسی لگیں۔ پہلے آپ خود سب کچھ دیکھ لیں گے۔ | आप किसी को भेज सकते हैं कि रिकॉर्डिंग आपको कैसी लगीं। पहले आप ख़ुद सब कुछ देख लेंगे।
+Share how it's going | اپنا تجربہ بھیجیے | अपना तजुर्बा भेजिए
+Share | بھیجیے | भेजिए
+This is all it says | اس میں بس یہی لکھا ہے | इसमें बस यही लिखा है
+Each recording's number, how it felt, your first answers and any fault. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب اور کوئی خرابی۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब और कोई ख़राबी। नाम, आवाज़ या तारीख़ नहीं।
+Privacy | رازداری | राज़दारी
+No account, no ads and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
+Privacy policy | رازداری کی پالیسی | राज़दारी की पॉलिसी

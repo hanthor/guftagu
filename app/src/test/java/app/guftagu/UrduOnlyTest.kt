@@ -137,7 +137,9 @@ class UrduOnlyTest {
         tap("Skip ahead"); tap("Answer the questions"); look("clip-questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }
         tap("Build it up"); tap("Show me the words"); look("clip-piece")
-        tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Finish")
+        tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Too hard"); tap("Finish")
+        tap("Mastering fear"); assertTrue(shows("This one was hard last time. See how much more you catch now.")); tap("Something's wrong with this one"); look("clip-fault"); tap("The words are wrong"); look("library-hidden")
+        ui.runOnUiThread { app.store.flag("dar", null) }
     }
 
     @Test fun libraryRecording() {
