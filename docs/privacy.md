@@ -15,7 +15,7 @@ Your phone may include the app's progress and settings in its own backup, for ex
 
 - **Speech check.** If you ask the app to check what you said, it uses your phone's speech recognition service. On many phones that is Google's. It may send your voice to that company to turn it into text, under that company's privacy policy. The app gets back only the text, uses it to compare your answer, and doesn't send it anywhere. You can practise without speech check.
 - **The spoken teacher** uses your phone's text-to-speech service to read the app's own sentences. Nothing you say is part of that.
-- **Downloading recordings** contacts GitHub, only when you ask for it. Like any website, GitHub sees your internet address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Downloading recordings** contacts GitHub. That happens when you open Get more recordings, while a download you started is unfinished, and, only if you turn on "Get new recordings by themselves", up to once a day on Wi-Fi. Like any website, GitHub sees your internet address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **Links to shows and other sites** open outside the app, where those sites' own policies apply.
 
 ## What you can choose to share
@@ -27,6 +27,7 @@ Your phone may include the app's progress and settings in its own backup, for ex
 - **Microphone:** to record you or check what you said, only when you tap to do so.
 - **Notifications:** for reminders, if you turn them on.
 - **Internet:** to download recordings.
+- **Network state:** to tell Wi-Fi from mobile data.
 - **Start after a restart:** so your reminders keep working.
 
 ## Deleting your data

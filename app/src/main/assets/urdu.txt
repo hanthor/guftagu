@@ -541,12 +541,6 @@ About myself I say | اپنے بارے میں کہتے ہیں | अपने ब
 Start | شروع کیجیے | शुरू कीजिए
 karta hoon | کرتا ہوں | करता हूँ
 karti hoon | کرتی ہوں | करती हूँ
-under 15 seconds | پندرہ سیکنڈ سے کم | पंद्रह सेकंड से कम
-up to 35 seconds | پینتیس سیکنڈ تک | पैंतीस सेकंड तक
-about a minute | کوئی ایک منٹ | कोई एक मिनट
-a minute and a half | ڈیڑھ منٹ | डेढ़ मिनट
-two minutes | دو منٹ | दो मिनट
-a whole phone call | فون پر پوری بات چیت | फ़ोन पर पूरी बातचीत
 Aadaab! | آداب! | आदाब!
 Fifteen minutes today is plenty. | آج پندرہ منٹ بھی بہت ہیں۔ | आज पंद्रह मिनट भी बहुत हैं।
 1 day in a row | لگاتار ایک دن | लगातार एक दिन
@@ -571,11 +565,6 @@ Conversations | بات چیت | बातचीत
 Speaking | بولنا | बोलना
 Stories | کہانیاں | कहानियाँ
 Phrases | جملے | जुमले
-People from Lucknow talking unscripted. Start short; each step is longer than the last. | لکھنؤ کے لوگ بے تکلف بات کر رہے ہیں۔ چھوٹی ریکارڈنگ سے شروع کیجیے، ہر قدم پہلے سے لمبا ہے۔ | लखनऊ के लोग बेतकल्लुफ़ बात कर रहे हैं। छोटी रिकॉर्डिंग से शुरू कीजिए, हर क़दम पहले से लंबा है।
-More recordings | اور ریکارڈنگ | और रिकॉर्डिंग
-Add packs of recordings to the library | کتب خانے میں ریکارڈنگ کے پیک ڈالیے | कुतुबख़ाने में रिकॉर्डिंग के पैक डालिए
-%d recordings, %d minutes | %d ریکارڈنگ، %d منٹ | %d रिकॉर्डिंग, %d मिनट
-Step | قدم | क़दम
 Tell the same story three times, each time with less time. Fluency comes from the repetition. | ایک ہی بات تین بار سنائیے، ہر بار کم وقت میں۔ دہرانے سے روانی آتی ہے۔ | एक ही बात तीन बार सुनाइए, हर बार कम वक़्त में। दोहराने से रवानी आती है।
 Met %d of %d | %d سے ملاقات ہوئی، کل %d | %d से मुलाक़ात हुई, कुल %d
 Backup saved. | نقل محفوظ ہو گئی۔ | नक़्ल महफ़ूज़ हो गई।
@@ -622,11 +611,44 @@ Under 20 s | بیس سیکنڈ سے کم | बीस सेकंड से क�
 45–90 s | پینتالیس سے نوے سیکنڈ | पैंतालीस से नब्बे सेकंड
 Over 90 s | نوے سیکنڈ سے زیادہ | नब्बे सेकंड से ज़्यादा
 That didn't work. Check the connection or the file, and try again. | کام نہیں بنا۔ انٹرنیٹ یا فائل دیکھ کر پھر کوشش کیجیے۔ | काम नहीं बना। इंटरनेट या फ़ाइल देखकर फिर कोशिश कीजिए।
+Get more recordings | اور ریکارڈنگ لیجیے | और रिकॉर्डिंग लीजिए
+%d more to download | %d اور آ سکتی ہیں | %d और आ सकती हैं
+Places and downloads | جگہیں اور ڈاؤن لوڈ | जगहें और डाउनलोड
+The download stopped partway. | ڈاؤن لوڈ بیچ میں رک گیا۔ | डाउनलोड बीच में रुक गया।
+Next for you | آپ کے لیے اگلی | आपके लिए अगली
+By theme | موضوع کے حساب سے | मौज़ू के हिसाब से
+Everything else | باقی سب | बाक़ी सब
+All recordings | ساری ریکارڈنگ | सारी रिकॉर्डिंग
+All recordings on this theme | اس موضوع کی ساری ریکارڈنگ | इस मौज़ू की सारी रिकॉर्डिंग
+%d heard | %d سن چکے | %d सुन चुके
+%d hours | %d گھنٹے | %d घंटे
+%d minutes | %d منٹ | %d मिनट
+1 minute | 1 منٹ | 1 मिनट
+1 recording | 1 ریکارڈنگ | 1 रिकॉर्डिंग
+Not heard yet | جو ابھی نہیں سنیں | जो अभी नहीं सुनीं
+Nothing here with these choices. | اس چناؤ میں کچھ نہیں ملا۔ | इस चुनाव में कुछ नहीं मिला।
+Real people from Lucknow, Delhi, Hyderabad and beyond, on themes like this one | لکھنؤ، دلی، حیدرآباد اور آس پاس کے لوگ، ایسے ہی موضوعات پر | लखनऊ, दिल्ली, हैदराबाद और आस-पास के लोग, ऐसे ही मौज़ूआत पर
+Downloading recordings | ریکارڈنگ آ رہی ہیں | रिकॉर्डिंग आ रही हैं
+%d to go | %d باقی ہیں | %d बाक़ी हैं
+Carry on practising. Each part joins your library as it arrives. If you leave the app, it continues when you come back. | آپ مشق کرتے رہیے۔ جو حصہ آتا جائے گا، کتب خانے میں جڑتا جائے گا۔ ایپ چھوڑ دیں تو واپس آنے پر باقی حصہ آئے گا۔ | आप मश्क़ करते रहिए। जो हिस्सा आता जाएगा, कुतुबख़ाने में जुड़ता जाएगा। ऐप छोड़ दें तो वापस आने पर बाक़ी हिस्सा आएगा।
+Leave the rest | باقی رہنے دیجیے | बाक़ी रहने दीजिए
+Real people, talking unscripted. Take everything at once, or choose places below. | عام لوگ، بے تکلف باتیں۔ سب ایک ساتھ لیجیے، یا نیچے سے جگہ چنیے۔ | आम लोग, बेतकल्लुफ़ बातें। सब एक साथ लीजिए, या नीचे से जगह चुनिए।
+Download everything | سب ڈاؤن لوڈ کیجیے | सब डाउनलोड कीजिए
+You have every recording there is so far. | اب تک کی ساری ریکارڈنگ آپ کے پاس ہیں۔ | अब तक की सारी रिकॉर्डिंग आपके पास हैं।
+You're on mobile data. | آپ موبائل ڈیٹا پر ہیں۔ | आप मोबाइल डेटा पर हैं।
+Recordings removed. Your progress is kept. | ریکارڈنگ ہٹا دیں۔ آپ کی ترقی محفوظ ہے۔ | रिकॉर्डिंग हटा दीं। आपकी तरक़्क़ी महफ़ूज़ है।
+Get new recordings by themselves | نئی ریکارڈنگ خود آ جائیں | नई रिकॉर्डिंग ख़ुद आ जाएँ
+Once a day at most, on Wi-Fi, for the places you already have | دن میں زیادہ سے زیادہ ایک بار، وائی فائی پر، ان جگہوں کی جو آپ لے چکے ہیں | दिन में ज़्यादा से ज़्यादा एक बार, वाई-फ़ाई पर, उन जगहों की जो आप ले चुके हैं
+Downloading… | آ رہی ہیں… | आ रही हैं…
+Waiting its turn | باری کا انتظار ہے | बारी का इंतज़ार है
+Get corrections | درست کی ہوئی لیجیے | दुरुस्त की हुई लीजिए
+Get the rest | باقی بھی لیجیے | बाक़ी भी लीजिए
+Hear many more people | اور بہت سے لوگوں کو سنیے | और बहुत से लोगों को सुनिए
+%d recordings of real people are ready to download, place by place. Today and the course will use them. | عام لوگوں کی %d ریکارڈنگ جگہ جگہ سے آ سکتی ہیں۔ آج کی مشق اور کورس میں بھی کام آئیں گی۔ | आम लोगों की %d रिकॉर्डिंग जगह-जगह से आ सकती हैं। आज की मश्क़ और कोर्स में भी काम आएँगी।
+Choose places | جگہیں چنیے | जगहें चुनिए
+Not now | ابھی نہیں | अभी नहीं
+Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور فہرستوں میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और फ़ेहरिस्तों में नहीं आएगा।
 Pack added. | پیک آ گیا۔ | पैक आ गया।
-%d recordings, shortest first | %d ریکارڈنگ، چھوٹی پہلے | %d रिकॉर्डिंग, छोटी पहले
-Packs | پیک | पैक
-Pack removed. Your progress is kept. | پیک ہٹا دیا۔ آپ کی ترقی محفوظ ہے۔ | पैक हटा दिया। आपकी तरक़्क़ी महफ़ूज़ है।
-Find packs to download | نئے پیک ڈھونڈیے | नए पैक ढूँढिए
 Nothing to download yet. | ابھی کوئی نیا پیک نہیں ہے۔ | अभी कोई नया पैक नहीं है।
 Add a pack from a file | فائل سے پیک ڈالیے | फ़ाइल से पैक डालिए
 %d MB | %d ایم بی | %d एमबी
@@ -1024,7 +1046,6 @@ Record my answer | میرا جواب ریکارڈ کیجیے | मेरा ज�
 Hear my answer | میرا جواب سنیے | मेरा जवाब सुनिए
 # Places
 Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گے؟ | कहाँ की उर्दू सुनना चाहेंगे?
-Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور اس فہرست میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और इस फ़ेहरिस्त में नहीं आएगा।
 %d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग
 The Hindi voice usually pronounces better, even Urdu words. | ہندی آواز کا تلفظ عموماً بہتر ہے، اردو لفظوں کا بھی۔ | हिंदी आवाज़ का तलफ़्फ़ुज़ उमूमन बेहतर है, उर्दू लफ़्ज़ों का भी।
 # Ratings

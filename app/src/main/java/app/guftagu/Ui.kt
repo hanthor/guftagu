@@ -34,7 +34,7 @@ val Nastaliq = FontFamily(Font(R.font.noto_nastaliq))
 val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold))
 
 /** Everything a screen needs, passed down once. */
-class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val packs: Packs,
+class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs,
           val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -28,7 +29,16 @@ import java.io.File
 class GuftaguApp : Application() {
     val content by lazy { Content { name -> assets.open(name).bufferedReader().use { it.readText() } } }
     val words by lazy { Words(assets.open("urdu.txt").bufferedReader().use { it.readText() }) }
-    val packs by lazy { Packs(File(filesDir, "packs")).also { p -> kotlin.concurrent.thread { p.load() } } }
+    /** How packs are fetched; tests put their own here. */
+    var fetch: (String) -> java.io.InputStream = Packs::https
+    val packs by lazy { Packs(File(filesDir, "packs")) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
+    private fun net() = getSystemService(android.net.ConnectivityManager::class.java)
+    val downloads by lazy {
+        val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()
+        Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known,
+            unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
+            .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
+    }
     val store by lazy {
         val file = AtomicFile(File(filesDir, "progress.json"))
         Store(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
@@ -66,22 +76,31 @@ class MainActivity : ComponentActivity() {
             val urduScript = set.urduOnly && !set.appInHi
             CompositionLocalProvider(LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
                 LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme {
-                var route by rememberSaveable { mutableStateOf("") }
+                // The pages open now, one on top of the other; none is the home tabs.
+                var trail by rememberSaveable { mutableStateOf("") }
+                val held = rememberSaveableStateHolder()
+                val route = trail.substringAfterLast('\n')
+                val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.packs, ::withMic) { speaker.stop(); clips.stop(); route = "" }
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, ::withMic) {
+                        speaker.stop(); clips.stop()
+                        // A page starts afresh next time; the one beneath is as it was left.
+                        held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
+                    }
                 }
                 LaunchedEffect(asked) {
                     val to = asked ?: return@LaunchedEffect
                     speaker.stop(); clips.stop()
-                    if (to == "progress") { env.tab = 3; route = "" } else route = to
+                    held.removeState(trail)
+                    if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
                 if (!app.store.settings.welcomed) Welcome(env)
-                else if (route.isEmpty()) Home(env) { route = it }
+                else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
                 else {
                     BackHandler { env.back() }
                     val arg = route.substringAfter(':', "")
-                    key(route) {
+                    held.SaveableStateProvider(trail) {
                         when (route.substringBefore(':')) {
                             "review" -> ReviewScreen(env)
                             "nudges" -> NudgeScreen(env)
@@ -89,10 +108,11 @@ class MainActivity : ComponentActivity() {
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                             "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                             "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
-                            "course" -> CourseScreen(env) { route = it }
-                            "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }) { route = it }
+                            "course" -> CourseScreen(env, go)
+                            "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
-                            "library" -> LibraryScreen(env) { route = it }
+                            "library" -> LibraryScreen(env, arg, go)
+                            "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
                             "lines" -> LinesScreen(env, Script.valueOf(arg))
@@ -118,6 +138,12 @@ class MainActivity : ComponentActivity() {
     private fun withMic(action: () -> Unit) {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) action()
         else { afterMic = action; askMic.launch(Manifest.permission.RECORD_AUDIO) }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val app = application as GuftaguApp
+        app.store.settings.let { app.downloads.wake(it.keepUp, it.placesOff) }
     }
 
     override fun onResume() {

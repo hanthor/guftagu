@@ -18,7 +18,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
-**More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+**More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves". See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
 **A teacher** speaks the instructions in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one, and can be turned off in Settings. What it says is in `teacher.txt`.
 
@@ -70,7 +70,7 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
 - `tools/library/`: turns speech datasets into packs.
 - `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
-- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`, `LibraryScreen.kt`: installed packs. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
+- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence
 

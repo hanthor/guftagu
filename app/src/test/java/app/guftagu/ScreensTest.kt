@@ -25,7 +25,7 @@ class ScreensTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val app get() = ui.activity.application as GuftaguApp
 
-    @Before fun pastWelcome() { shot("welcome"); tap("Start") }
+    @Before fun pastWelcome() { app.fetch = { throw java.io.IOException("offline") }; shot("welcome"); tap("Start") }
 
     private fun tap(text: String) {
         val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
@@ -33,6 +33,7 @@ class ScreensTest {
         node.performClick(); ui.waitForIdle()
     }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
         ui.waitForIdle()
         val v = ui.activity.window.decorView
@@ -92,7 +93,7 @@ class ScreensTest {
 
     @Test fun realVoiceFromShortToWhole() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        shot("today-voices"); tap("Library"); shot("voices"); tap("Mastering fear"); shot("clip-listen")
+        shot("today-voices"); tap("Library"); shot("voices"); tap("And then what happened"); shot("theme"); tap("Mastering fear"); shot("clip-listen")
         ui.onNode(hasText("Answer the questions") and hasClickAction()).assertIsNotEnabled()
         tap("Play"); assertTrue(has("Stop"))
         assertFalse("the text stays hidden", has("qaabu"))
@@ -105,17 +106,38 @@ class ScreensTest {
         tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); tap("Too hard"); shot("clip-read")
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
+        assertTrue("back to the theme, not the start", has("Climbing a mountain") || has("Not heard yet")); back()
         tap("Progress"); assertTrue(has("0:19"))
-        tap("Library"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
+        tap("Library"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
         assertTrue(has("Fish-seller"))
     }
 
     @Test fun faultyRecordingIsHiddenAndBroughtBack() {
-        tap("Library"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
+        tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
         assertFalse(has("Mastering fear")); assertEquals(setOf("dar"), app.store.hidden)
-        tap("More recordings"); assertTrue(has("The sound is bad")); shot("library-hidden"); tap("Bring back"); assertTrue(app.store.heard.isEmpty())
-        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); assertTrue(has("Mastering fear"))
+        back(); assertTrue(has("The sound is bad")); ui.onNodeWithText("Bring back").performScrollTo(); shot("library-hidden"); tap("Bring back"); assertTrue(app.store.heard.isEmpty())
+        tap("And then what happened"); assertTrue(has("Mastering fear"))
+    }
+
+    /** From an empty library to one tap, with practice going on while the packs arrive, and one place removed again. */
+    @Test fun downloadingPlaces() {
+        val hold = java.util.concurrent.CountDownLatch(1)
+        val zips = listOf("luck" to "Lucknow", "luck-2" to "Lucknow", "hyd" to "Hyderabad").mapIndexed { i, (id, place) -> "$id.zip" to (id to place to PacksTest.numbered(id, place, i)) }.toMap()
+        app.fetch = { url ->
+            if (url.endsWith("catalog.json")) PacksTest.catalog(zips.values.map { (p, z) -> Triple(p.first, p.second, z) }).byteInputStream()
+            else { if (!url.endsWith("/luck.zip")) hold.await(); zips.getValue(url.substringAfterLast('/')).second.inputStream() }
+        }
+        ui.waitUntil(5000) { app.downloads.left.isNotEmpty() }; ui.waitForIdle()
+        ui.onNodeWithText("Choose places").performScrollTo(); shot("today-more"); tap("Library"); shot("voices-empty"); tap("Get more recordings"); shot("places-built-in")
+        ui.waitUntil(5000) { app.downloads.left.size == 3 }; shot("places-empty")
+        tap("Download everything"); ui.waitUntil(5000) { app.packs.installed.size == 1 }; ui.waitForIdle()
+        assertTrue(has("4 to go")); shot("places-loading"); back(); assertTrue(has("Downloading recordings")); assertTrue("usable at once", has("What's cooking")); shot("voices-loading")
+        hold.countDown(); ui.waitUntil(5000) { !app.downloads.running }; ui.waitForIdle()
+        assertEquals(3, app.packs.installed.size); tap("Get more recordings"); assertTrue(has("You have every recording")); shot("places-full")
+        ui.onAllNodes(hasText("Remove") and hasClickAction())[1].performScrollTo().performClick(); tap("Tap again"); ui.waitUntil(5000) { app.packs.places == listOf("Lucknow") }
+        back(); tap("What's cooking"); assertTrue(has("Under 20 s")); shot("theme-full")
+        back(); tap("All recordings"); shot("library-all"); tap("Not heard yet"); tap("Under 20 s")
     }
 
     @Test fun sharingShowsEverythingFirst() {
@@ -220,10 +242,10 @@ class ScreensTest {
     @Test fun courseLeadsToday() {
         assertTrue(has("Unit 1 of 13")); shot("today-course"); tap("Come in, sit down"); shot("unit"); assertTrue(has("An unexpected guest")); assertTrue(has("Calling a restaurant"))
         tap("Phrases"); assertTrue(has("Please come in, have a seat.") || has("aaiye")); shot("unit-phrases")
-        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
-        tap("The whole course"); shot("course"); tap("What's cooking"); assertTrue(has("Add packs of recordings")); tap("Work on this unit")
+        back(); assertTrue("back to the unit", has("Calling a restaurant")); back()
+        tap("The whole course"); shot("course"); tap("What's cooking"); assertTrue(has("Get more recordings")); tap("Work on this unit")
         assertEquals("food", app.store.settings.unit); assertTrue(has("Today takes its practice from here")); shot("unit-food")
-        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
+        back(); back()
         assertTrue(has("Unit 5 of 13")); assertTrue(has("My mother's wood stove"));
     }
 

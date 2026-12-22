@@ -28,6 +28,7 @@ class UrduOnlyTest {
     private var devanagari = true
 
     @Before fun turnOn() {
+        app.fetch = { throw java.io.IOException("offline") }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
         ui.onAllNodes(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
@@ -109,14 +110,24 @@ class UrduOnlyTest {
 
     @Test fun course() {
         tap("The whole course"); look("course")
-        app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back(); tap("The whole course") }
+        app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back() }
     }
 
     @Test fun placeSwitch() {
-        tap("Library"); tap("More recordings")
+        tap("Library"); tap("Get more recordings"); look("places-top")
         val row = ui.onAllNodes(isToggleable()).filterToOne(hasText(app.words.find("Lucknow", devanagari)!!) and SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Switch))
         row.performScrollTo(); look("places"); row.performClick(); ui.waitForIdle()
         assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
+    }
+
+    /** Every state of the download page, with a queue that stops partway. */
+    @Test fun downloading() {
+        val a = PacksTest.numbered("bihar-x", "Bihar", 5); val b = PacksTest.numbered("delhi-x", "Delhi", 6)
+        var broken = true
+        app.fetch = { url -> when { url.endsWith("catalog.json") -> PacksTest.catalog(listOf(Triple("bihar-x", "Bihar", a), Triple("delhi-x", "Delhi", b))).byteInputStream(); broken -> throw java.io.IOException("cut"); else -> (if ("bihar" in url) a else b).inputStream() } }
+        tap("Library"); tap("Get more recordings"); ui.waitUntil(5000) { app.downloads.left.size == 2 }; look("places-offers")
+        tap("Download everything"); ui.waitUntil(5000) { !app.downloads.running }; look("places-stopped"); assertTrue(shows("The download stopped partway."))
+        broken = false; tap("Continue"); ui.waitUntil(5000) { app.packs.installed.size == 3 && !app.downloads.running }; look("places-done"); assertTrue(shows("You have every recording there is so far."))
     }
 
     @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Growing up in Karachi"); look("show-life"); back(); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
@@ -133,17 +144,17 @@ class UrduOnlyTest {
     }
 
     @Test fun recording() {
-        tap("Library"); tap("Mastering fear"); look("clip"); tap("Play"); look("clip-playing"); tap("Stop")
+        tap("Library"); tap("And then what happened"); look("theme"); tap("Mastering fear"); look("clip"); tap("Play"); look("clip-playing"); tap("Stop")
         tap("Skip ahead"); tap("Answer the questions"); look("clip-questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }
         tap("Build it up"); tap("Show me the words"); look("clip-piece")
         tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Too hard"); tap("Finish")
-        tap("Mastering fear"); assertTrue(shows("This one was hard last time. See how much more you catch now.")); tap("Something's wrong with this one"); look("clip-fault"); tap("The words are wrong"); look("library-hidden")
+        tap("Mastering fear"); assertTrue(shows("This one was hard last time. See how much more you catch now.")); tap("Something's wrong with this one"); look("clip-fault"); tap("The words are wrong"); back(); look("library-hidden")
         ui.runOnUiThread { app.store.flag("dar", null) }
     }
 
     @Test fun libraryRecording() {
-        tap("Library"); tap("More recordings"); look("more"); tap("Cooking"); look("more-cooking")
+        tap("Library"); tap("All recordings"); look("more"); back(); tap("What's cooking"); look("more-cooking"); tap("Not heard yet"); tap("Under 20 s"); look("more-chips")
         tapText("आपको क्या पकाना"); look("pack-clip")
         tap("Skip ahead"); tap("Answer the questions"); look("pack-questions"); assertTrue(shows("Which of these did you hear?"))
         app.packs.clips.first { it.title == "Cooking" }.segments.forEach { s -> runCatching { tapText(s.line.hi) } }
@@ -161,7 +172,7 @@ class UrduOnlyTest {
         ui.onAllNodesWithText(ur("Restore"), substring = true).onFirst().performScrollTo(); look("progress-end")
         // Without Devanagari the app itself switches to Urdu script.
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")
-        tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("Mastering fear"); look("clip-urdu"); back()
+        tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("And then what happened"); tap("Mastering fear"); look("clip-urdu"); back(); back()
         tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
         ui.onAllNodes(isToggleable() and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())

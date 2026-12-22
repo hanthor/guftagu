@@ -58,9 +58,6 @@ import java.util.Locale
     FilterChip(store.settings.feminine, { store.update { it.copy(feminine = true) } }, { Text(tr("karti hoon")) })
 }
 
-private val STEPS = listOf("under 15 seconds", "up to 35 seconds", "about a minute", "a minute and a half", "two minutes")
-private const val LAST_STEP = 6
-
 /** Who is talking: "Man · 18-30". The marks keep an age from turning round in right-to-left text. */
 @Composable fun who(c: Clip) = c.who.split(", ").map { if (it[0].isDigit()) "\u2066$it\u2069" else tr(it) }.joinToString(" · ")
 
@@ -114,6 +111,15 @@ private fun next(store: Store, ids: List<String>): String =
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button({ open("nudges") }) { Text(tr("Choose reminders")) }
                 TextButton({ s.update { it.copy(nudges = it.nudges.copy(offered = true)) } }) { Text(tr("No, thank you")) }
+            }
+        }
+        if (env.downloads.running) DownloadBar(env, open)
+        else if (env.packs.loaded && env.packs.installed.isEmpty() && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            Text(tr("Hear many more people"), style = MaterialTheme.typography.titleMedium)
+            Text(tr("%d recordings of real people are ready to download, place by place. Today and the course will use them.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button({ open("places") }) { Text(tr("Choose places")) }
+                TextButton({ s.update { it.copy(askedMore = true) } }) { Text(tr("Not now")) }
             }
         }
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
@@ -170,15 +176,7 @@ private fun next(store: Store, ids: List<String>): String =
         }
         key(section) { Tab(Modifier) {
             when (section) {
-                0 -> {
-                    Quiet("People from Lucknow talking unscripted. Start short; each step is longer than the last.")
-                    val more = env.library
-                    Entry("More recordings", null, if (more.isEmpty()) tr("Add packs of recordings to the library") else tr("%d recordings, %d minutes", more.size, (more.sumOf { it.seconds.toDouble() } / 60).toInt()), false) { open("library") }
-                    env.clipsBuiltIn.groupBy { it.step }.forEach { (n, list) ->
-                        Text(tr("Step") + " $n: " + tr(if (n == LAST_STEP) "a whole phone call" else STEPS[n - 1]), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-                        list.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", "clip:${d.id}" in s.finished) { open("clip:${d.id}") } }
-                    }
-                }
+                0 -> Voices(env, open)
                 1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
                 2 -> {
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
