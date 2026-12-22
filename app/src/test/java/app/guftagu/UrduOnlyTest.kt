@@ -119,7 +119,7 @@ class UrduOnlyTest {
         assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
     }
 
-    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
+    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Growing up in Karachi"); look("show-life"); back(); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
 
     @Test fun reading() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
@@ -137,7 +137,9 @@ class UrduOnlyTest {
         tap("Skip ahead"); tap("Answer the questions"); look("clip-questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }
         tap("Build it up"); tap("Show me the words"); look("clip-piece")
-        tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Finish")
+        tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Too hard"); tap("Finish")
+        tap("Mastering fear"); assertTrue(shows("This one was hard last time. See how much more you catch now.")); tap("Something's wrong with this one"); look("clip-fault"); tap("The words are wrong"); look("library-hidden")
+        ui.runOnUiThread { app.store.flag("dar", null) }
     }
 
     @Test fun libraryRecording() {

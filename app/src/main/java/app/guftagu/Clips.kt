@@ -83,7 +83,11 @@ class ClipPlayer(private val context: Context) {
     }
 }
 
+private val FELT = listOf(Felt.EASY to "Too easy", Felt.RIGHT to "Just right", Felt.HARD to "Too hard")
+val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words are wrong", Fault.UNSUITABLE to "It isn't suitable")
+
 /** Listen to a real person: whole and unseen, then questions, then piece by piece in growing lengths, then with the text. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun ClipScreen(env: Env, clip: Clip) {
     val s = env.store
     val p = env.clips
@@ -102,6 +106,9 @@ class ClipPlayer(private val context: Context) {
     var piece by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(false) }
     val opened = remember { mutableStateListOf<Int>() }
+    var felt by remember { mutableStateOf<Felt?>(null) }
+    var fault by remember { mutableStateOf(false) }
+    val last = remember { s.heard[clip.id]?.felt }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 
@@ -119,7 +126,7 @@ class ClipPlayer(private val context: Context) {
             0 -> env.teach("clip") { if (env.teaching) p.play(clip) { heard = true } }
             1 -> env.teach(if (clip.questions.isEmpty()) "clip-lines" else "questions")
             2 -> env.teach(if (passes[0].size == 1) "pieces-whole" else "pieces") { if (env.teaching) playPiece() }
-            else -> env.teach("clip-read") { if (env.teaching) p.play(clip) }
+            else -> env.teach("clip-read") { if (env.teaching) p.play(clip) { if (felt == null) env.teach("felt") } }
         }
     }
     if (stage == 1) LaunchedEffect(answers.size) { clip.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(clip.questions[it].line, after = true) } }
@@ -135,7 +142,11 @@ class ClipPlayer(private val context: Context) {
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
                 Primary(if (shown) "Next" else "I followed that") { nextPiece() }
             }
-            else -> Primary("Finish") { s.finish("clip:${clip.id}"); env.back() }
+            else -> {
+                Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
+                Primary("Finish") { s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size); s.finish("clip:${clip.id}"); env.back() }
+            }
         }
     }) {
         when (stage) {
@@ -143,10 +154,12 @@ class ClipPlayer(private val context: Context) {
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
                 Quiet("A real recording, not a script, so expect restarts and slips.")
+                if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true }
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
+                TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
             }
             1 -> {
                 PlayBar(env, clip, label = "Play again")
@@ -180,7 +193,14 @@ class ClipPlayer(private val context: Context) {
                 }
                 if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)
                 clip.vocab.forEach { WordCard(env, it) }
+                TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
             }
         }
     }
+    if (fault) AlertDialog({ fault = false }, confirmButton = {}, dismissButton = { TextButton({ fault = false }) { Text(tr("Cancel")) } }, title = { Text(tr("What's wrong with it?")) }, text = {
+        Column {
+            Text(tr("It will be hidden on this phone. You can bring it back at the end of More recordings."))
+            FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
+        }
+    })
 }

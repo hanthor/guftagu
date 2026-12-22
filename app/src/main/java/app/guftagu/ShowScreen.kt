@@ -47,8 +47,8 @@ import androidx.compose.ui.unit.dp
         when (stage) {
             0 -> {
                 Text(tr(show.sub), style = MaterialTheme.typography.titleMedium)
-                Text(tr("Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know."), style = MaterialTheme.typography.bodyLarge)
-                Quiet("It opens outside Guftagu, in your browser or another app. It isn't ours, and we haven't checked every episode.")
+                Text(tr(if (show.single) "Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know." else "Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know."), style = MaterialTheme.typography.bodyLarge)
+                Quiet(if (show.single) "It opens outside Guftagu, in your browser or another app. It isn't ours, and it may be taken down one day." else "It opens outside Guftagu, in your browser or another app. It isn't ours, and we haven't checked every episode.")
                 if (failed) Quiet("Nothing on this phone could open that link.")
             }
             last -> Text(tr("Tell the whole thing again in one minute"), style = MaterialTheme.typography.titleLarge)

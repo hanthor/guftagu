@@ -41,8 +41,10 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     var section by mutableIntStateOf(0)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     val settings get() = store.settings
-    /** Installed recordings, less the places turned off. */
-    val library get() = packs.heard(settings)
+    /** Installed recordings, less the places turned off and the ones reported as faulty. */
+    val library get() = packs.heard(settings, store.hidden)
+    /** The app's own recordings, less the ones reported as faulty. */
+    val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
     /** The teacher's latest instruction, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
     private val said = mutableMapOf<String, Int>()

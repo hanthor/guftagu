@@ -92,7 +92,10 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.14.3' }
-      - run: gradle assembleRelease
+      - run: gradle assembleRelease bundleRelease
+      # For uploading to Google Play by hand; phones can't install it.
+      - uses: actions/upload-artifact@v7
+        with: { name: "guftagu-${{ needs.test.outputs.version }}-play", path: app/build/outputs/bundle/release/app-release.aab }
       - name: Check the signature
         run: |
           # An APK signed with any other key could not update the app people already have.

@@ -58,6 +58,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Activity id ("talk:mehmaan", "story:khat", "script:3", "topic:2") to last epoch day it was finished. */
     val finished = mutableStateMapOf<String, Long>()
     val scriptMisses = mutableStateMapOf<String, Int>()
+    /** What the learner made of each recording, by its id. */
+    val heard = mutableStateMapOf<String, Heard>()
+    /** Recordings the learner reported as faulty, which are hidden. */
+    val hidden get() = heard.filterValues { it.fault != null }.keys
     var settings by mutableStateOf(Settings())
         private set
 
@@ -80,6 +84,22 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         days[today()] = log().let { it.copy(done = it.done + id) }
         save()
     }
+
+    /** [finished], with hidden recordings counted as done long from now: never offered again, and never holding up a unit. */
+    fun past(): Map<String, Long> = finished + hidden.associate { "clip:$it" to Long.MAX_VALUE }
+
+    /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
+    fun rate(id: String, felt: Felt?, right: Int, asked: Int) { heard[id] = Heard(felt, right, asked, heard[id]?.fault); save() }
+    /** Reports a recording as faulty, or with null brings it back. */
+    fun flag(id: String, fault: Fault?) {
+        val now = (heard[id] ?: Heard()).copy(fault = fault)
+        if (now == Heard()) heard.remove(id) else heard[id] = now
+        save()
+    }
+
+    /** What the learner may choose to share: a line for each recording with its id, how it felt, first-try answers and fault. Nothing else. */
+    fun report() = (listOf("guftagu-recordings 1") + heard.entries.sortedBy { it.key }.map { (id, h) ->
+        "$id ${h.felt?.name?.lowercase() ?: "-"} ${h.right}/${h.asked} ${h.fault?.name?.lowercase() ?: "-"}" }).joinToString("\n")
 
     fun addTime(seconds: Int) {
         if (seconds <= 0) return
@@ -115,6 +135,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
+        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: "")) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
@@ -132,6 +153,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet()) } }
         val fin = o.at("finished").jsonObject.mapValues { it.value.jsonPrimitive.long }
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
+        val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
+            Heard(Felt.entries.find { it.name == at("felt").jsonPrimitive.content }, int("right"), int("asked"), Fault.entries.find { it.name == at("fault").jsonPrimitive.content }) } }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,
             get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false, get("unit")?.jsonPrimitive?.content ?: "", get("teacher")?.jsonPrimitive?.boolean ?: true,
@@ -140,6 +163,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
+        heard.clear(); heard.putAll(his)
         settings = set
     }
 

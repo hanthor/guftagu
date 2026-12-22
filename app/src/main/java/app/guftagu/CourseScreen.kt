@@ -6,7 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-@Composable private fun UnitProgress(env: Env, u: CourseUnit) = LinearProgressIndicator({ u.done(env.store.memory, env.store.finished).toFloat() / u.size() }, Modifier.fillMaxWidth().height(8.dp),
+@Composable private fun UnitProgress(env: Env, u: CourseUnit) = LinearProgressIndicator({ u.done(env.store.memory, env.store.past()).toFloat() / u.size() }, Modifier.fillMaxWidth().height(8.dp),
     color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
 
 /** The unit being worked on, for Today. */
@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.dp
     val s = env.store
     Teach(env, "course", once = true)
     Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
-    val now = Course.current(env.content.course, s.settings.unit, s.memory, s.finished)
+    val now = Course.current(env.content.course, s.settings.unit, s.memory, s.past())
     env.content.course.forEach { u ->
-        val left = u.size() - u.done(s.memory, s.finished)
+        val left = u.size() - u.done(s.memory, s.past())
         Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
             Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
             Quiet(u.goal)
@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.dp
     Teach(env, "unit")
     Text(tr(u.goal), style = MaterialTheme.typography.bodyLarge)
     UnitProgress(env, u)
-    val now = Course.current(c.course, s.settings.unit, s.memory, s.finished)
-    if (u.done(s.memory, s.finished) == u.size()) Quiet("Finished. Come back to it whenever you like.")
+    val now = Course.current(c.course, s.settings.unit, s.memory, s.past())
+    if (u.done(s.memory, s.past()) == u.size()) Quiet("Finished. Come back to it whenever you like.")
     else if (u == now) Quiet("This is the unit you're working on. Today takes its practice from here.")
     else Primary("Work on this unit") { s.update { it.copy(unit = u.id) } }
 
@@ -51,9 +51,9 @@ import androidx.compose.ui.unit.dp
     c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, d.ur, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
 
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-    c.clips.filter { it.id in u.clips }.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", done("clip:${d.id}")) { open("clip:${d.id}") } }
+    env.clipsBuiltIn.filter { it.id in u.clips }.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", done("clip:${d.id}")) { open("clip:${d.id}") } }
     val more = u.recordings(env.library)
-    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.library, s.finished)
+    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.library, s.finished, s.heard)
     fresh.take(5).forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", false) { open("clip:${d.id}") } }
     if (more.isNotEmpty()) Quiet(tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size))
     else if (u.topics.isNotEmpty()) Entry("More recordings", null, tr("Add packs of recordings to the library"), false) { open("library") }

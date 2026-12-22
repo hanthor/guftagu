@@ -17,6 +17,7 @@ data class CourseUnit(val index: Int, val id: String, val title: String, val goa
 data class DayPlan(val unit: CourseUnit?, val clip: Clip, val work: String, val story: String)
 
 object Course {
+    const val REST = 10
     /** The unit being worked on: the learner's choice while it's unfinished, or else the first unfinished one. Null once all are done. */
     fun current(units: List<CourseUnit>, chosen: String, memory: Map<String, Memory>, finished: Map<String, Long>): CourseUnit? {
         val open = units.filter { it.done(memory, finished) < it.size() }
@@ -24,7 +25,7 @@ object Course {
     }
 
     fun plan(content: Content, library: List<Clip>, store: Store): DayPlan {
-        val done = store.finished; val today = store.day()
+        val done = store.past(); val today = store.day()
         val unit = current(content.course, store.settings.unit, store.memory, done)
         /** Today's own if already done; or else what the unit still needs. */
         fun pick(all: List<String>, inUnit: List<String>) = all.firstOrNull { done[it] == today } ?: inUnit.firstOrNull { it !in done }
@@ -38,24 +39,29 @@ object Course {
         fun of(kind: String) = unit?.steps.orEmpty().filter { it.startsWith("$kind:") }
         val turn = if (today % 2 == 1L) listOf(talks to of("talk"), topics to of("topic")) else listOf(topics to of("topic"), talks to of("talk"))
         val work = (talks + topics).firstOrNull { done[it] == today } ?: turn.firstNotNullOfOrNull { pick(it.first, it.second) } ?: again(turn[0].first)
-        return DayPlan(unit, clip(content, library, unit, done, today), work, pick(stories, of("story")) ?: again(stories))
+        return DayPlan(unit, clip(content, library, unit, done, today, store.heard), work, pick(stories, of("story")) ?: again(stories))
     }
 
-    /** The unit's own recordings from short to long, then library ones on its topics, then the ladder. Lengths climb throughout. */
-    fun clip(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long): Clip {
+    /**
+     * The unit's own recordings from short to long, then library ones on its topics, then the ladder. Lengths climb throughout.
+     * On every third day, one that was too hard comes back once it has rested for [REST] days.
+     */
+    fun clip(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap()): Clip {
         fun fresh(c: Clip) = "clip:${c.id}" !in finished
         (content.clips + library).firstOrNull { finished["clip:${it.id}"] == today }?.let { return it }
+        if (today % 3 == 0L) (content.clips + library).filter { c -> heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null } == true && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
+            .minByOrNull { finished.getValue("clip:${it.id}") }?.let { return it }
         if (unit != null) {
             content.clips.filter { it.id in unit.clips && fresh(it) }.minByOrNull { it.seconds }?.let { return it }
-            next(unit.recordings(library).filter(::fresh), library, finished).firstOrNull()?.let { return it }
-            next(library.filter(::fresh), library, finished).firstOrNull()?.let { return it }
+            next(unit.recordings(library).filter(::fresh), library, finished, heard).firstOrNull()?.let { return it }
+            next(library.filter(::fresh), library, finished, heard).firstOrNull()?.let { return it }
         }
-        return Ladder.next(content.clips, library, finished, today)
+        return Ladder.next(content.clips, library, finished, today, heard)
     }
 
     /** [from] ordered by how well the length suits the learner now. */
-    fun next(from: List<Clip>, library: List<Clip>, finished: Map<String, Long>): List<Clip> {
-        val goal = Ladder.goal(library.count { "clip:${it.id}" in finished })
+    fun next(from: List<Clip>, library: List<Clip>, finished: Map<String, Long>, heard: Map<String, Heard> = emptyMap()): List<Clip> {
+        val goal = Ladder.goal(library, finished, heard)
         return from.sortedBy { abs(it.seconds - goal) }
     }
 }

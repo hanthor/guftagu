@@ -1,5 +1,22 @@
 # Changes
 
+## 1.6.2
+
+- Six YouTube videos in Out in the world: a Lucknow storyteller, a nawab's memories, Old Delhi's last qalai-walas, a small home in Delhi, a Mumbai taxi driver, and Hyderabadis on themselves.
+
+## 1.6.1
+
+- Four video interviews in Out in the world, where people tell their own stories: growing up in Karachi, a teacher's journey, Urdu in Bollywood, and Shabana Azmi. Each has questions about the person's life.
+
+## 1.6
+
+- Say how each recording felt: too easy, just right or too hard. With your first answers, that decides how long the next ones are.
+- A recording that was too hard comes back after ten days or more, so you can hear how far you've come.
+- "Something's wrong with this one" hides a recording with bad sound or wrong words. You can bring it back at the end of More recordings.
+- Share how it's going, if you like, to help improve the library. You see everything it says first, and nothing is sent by itself.
+- The privacy policy is now in Settings.
+- Your phone's own backup now keeps your progress even with many recordings downloaded. Before, the packs could make it too big for Android to save.
+
 ## 1.5.1
 
 - The app now speaks with your phone's Hindi voice when it has one, because it pronounces better, even Urdu words. You can go back to the Urdu voice in Settings.

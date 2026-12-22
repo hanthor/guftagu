@@ -606,7 +606,7 @@ No Urdu or Hindi voice installed. | فون میں اردو یا ہندی آوا�
 Daily reminder | روز کی یاددہانی | रोज़ की याददिहानी
 Off | بند | बंद
 Backup | نقل | नक़्ल
-Your progress lives only on this phone. | آپ کی ترقی صرف اسی فون میں ہے۔ | आपकी तरक़्क़ी सिर्फ़ इसी फ़ोन में है।
+Your progress is kept on this phone, and in the phone's own backup if that's on. | آپ کی ترقی اسی فون میں رہتی ہے، اور فون کا اپنا بیک اپ چالو ہو تو اس میں بھی۔ | आपकी तरक़्क़ी इसी फ़ोन में रहती है, और फ़ोन का अपना बैकअप चालू हो तो उसमें भी।
 Save backup | نقل محفوظ کیجیے | नक़्ल महफ़ूज़ कीजिए
 Restore | واپس لائیے | वापस लाइए
 About the recordings | ریکارڈنگ کے بارے میں | रिकॉर्डिंग के बारे में
@@ -1024,3 +1024,51 @@ Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گ�
 Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and this list. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور اس فہرست میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और इस फ़ेहरिस्त में नहीं आएगा।
 %d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग
 The Hindi voice usually pronounces better, even Urdu words. | ہندی آواز کا تلفظ عموماً بہتر ہے، اردو لفظوں کا بھی۔ | हिंदी आवाज़ का तलफ़्फ़ुज़ उमूमन बेहतर है, उर्दू लफ़्ज़ों का भी।
+# Ratings
+How was it? | کیسا لگا؟ | कैसा लगा?
+Too easy | بہت آسان | बहुत आसान
+Just right | بالکل ٹھیک | बिलकुल ठीक
+Too hard | بہت مشکل | बहुत मुश्किल
+This one was hard last time. See how much more you catch now. | پچھلی بار یہ مشکل لگی تھی۔ دیکھیے، اب کتنا زیادہ سمجھ آتا ہے۔ | पिछली बार यह मुश्किल लगी थी। देखिए, अब कितना ज़्यादा समझ आता है।
+Something's wrong with this one | اس میں کچھ خرابی ہے | इसमें कुछ ख़राबी है
+What's wrong with it? | اس میں کیا خرابی ہے؟ | इसमें क्या ख़राबी है?
+It will be hidden on this phone. You can bring it back at the end of More recordings. | یہ اس فون پر چھپ جائے گی۔ مزید ریکارڈنگ کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। मज़ीद रिकॉर्डिंग के आख़िर से इसे वापस ला सकते हैं।
+The sound is bad | آواز خراب ہے | आवाज़ ख़राब है
+The words are wrong | لفظ غلط لکھے ہیں | लफ़्ज़ ग़लत लिखे हैं
+It isn't suitable | یہ مناسب نہیں ہے | यह मुनासिब नहीं है
+Recordings you've hidden | آپ کی چھپائی ہوئی ریکارڈنگ | आपकी छिपाई हुई रिकॉर्डिंग
+Bring back | واپس لائیے | वापस लाइए
+Cancel | رہنے دیجیے | रहने दीजिए
+Help improve the recordings | ریکارڈنگ بہتر بنانے میں مدد کیجیے | रिकॉर्डिंग बेहतर बनाने में मदद कीजिए
+You can send someone how the recordings went for you. You'll see everything in it first. | آپ کسی کو بھیج سکتے ہیں کہ ریکارڈنگ آپ کو کیسی لگیں۔ پہلے آپ خود سب کچھ دیکھ لیں گے۔ | आप किसी को भेज सकते हैं कि रिकॉर्डिंग आपको कैसी लगीं। पहले आप ख़ुद सब कुछ देख लेंगे।
+Share how it's going | اپنا تجربہ بھیجیے | अपना तजुर्बा भेजिए
+Share | بھیجیے | भेजिए
+This is all it says | اس میں بس یہی لکھا ہے | इसमें बस यही लिखा है
+Each recording's number, how it felt, your first answers and any fault. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب اور کوئی خرابی۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब और कोई ख़राबी। नाम, आवाज़ या तारीख़ नहीं।
+Privacy | رازداری | राज़दारी
+No account, no ads and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
+Privacy policy | رازداری کی پالیسی | राज़दारी की पॉलिसी
+# Interviews
+Growing up in Karachi | کراچی میں بچپن | कराची में बचपन
+A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | ایک طالبِ علم اپنے شہر، اسکول کے دنوں اور لوٹے جانے کا ایک مزے دار قصہ سناتے ہیں۔ ویڈیو، 16 منٹ | एक तालिब-ए-इल्म अपने शहर, स्कूल के दिनों और लूटे जाने का एक मज़ेदार क़िस्सा सुनाते हैं। वीडियो, 16 मिनट
+A teacher's journey | ایک استاد کا سفر | एक उस्ताद का सफ़र
+A Hindi teacher on his childhood, and on teaching in Russia. Video, 34 minutes, best on Wi-Fi | ہندی کے ایک استاد اپنے بچپن اور روس میں پڑھانے کی باتیں بتاتے ہیں۔ ویڈیو، 34 منٹ، وائی فائی پر بہتر | हिंदी के एक उस्ताद अपने बचपन और रूस में पढ़ाने की बातें बताते हैं। वीडियो, 34 मिनट, वाई-फ़ाई पर बेहतर
+Urdu, India and Bollywood | اردو، ہندوستان اور بالی وڈ | उर्दू, हिंदुस्तान और बॉलीवुड
+A film lyricist on Urdu in India today, with some English mixed in. Video, 29 minutes, best on Wi-Fi | ایک فلمی نغمہ نگار آج کے ہندوستان میں اردو پر، بیچ بیچ میں انگریزی بھی۔ ویڈیو، 29 منٹ، وائی فائی پر بہتر | एक फ़िल्मी नग़मा-निगार आज के हिंदुस्तान में उर्दू पर, बीच-बीच में अंग्रेज़ी भी। वीडियो, 29 मिनट, वाई-फ़ाई पर बेहतर
+A conversation with Shabana Azmi | شبانہ اعظمی سے گفتگو | शबाना आज़मी से गुफ़्तगू
+The actress talks with students, in Urdu and English. Video, 58 minutes | مشہور اداکارہ طلبہ سے اردو اور انگریزی میں بات کرتی ہیں۔ ویڈیو، 58 منٹ | मशहूर अदाकारा तलबा से उर्दू और अंग्रेज़ी में बात करती हैं। वीडियो, 58 मिनट
+Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know. | دس ایک منٹ دیکھیے، شروع سے یا جہاں چھوڑا تھا وہاں سے۔ غور کیجیے کہ کون بول رہا ہے، اپنے بارے میں کیا بتاتا ہے، اور کون سا ایک لفظ آپ کو نہیں آتا تھا۔ | दस-एक मिनट देखिए, शुरू से या जहाँ छोड़ा था वहाँ से। ग़ौर कीजिए कि कौन बोल रहा है, अपने बारे में क्या बताता है, और कौन सा एक लफ़्ज़ आपको नहीं आता था।
+It opens outside Guftagu, in your browser or another app. It isn't ours, and it may be taken down one day. | یہ گفتگو کے باہر، براؤزر یا کسی اور ایپ میں کھلے گا۔ یہ ہمارا نہیں ہے، اور کسی دن ہٹایا بھی جا سکتا ہے۔ | यह गुफ़्तगू के बाहर, ब्राउज़र या किसी और ऐप में खुलेगा। यह हमारा नहीं है, और किसी दिन हटाया भी जा सकता है।
+# Videos
+A tale from Lucknow | لکھنؤ کا ایک قصہ | लखनऊ का एक क़िस्सा
+A Lucknow storyteller tells a tale about greed. Video, 5 minutes | لکھنؤ کے ایک قصہ گو لالچ کی کہانی سناتے ہیں۔ ویڈیو، 5 منٹ | लखनऊ के एक क़िस्सागो लालच की कहानी सुनाते हैं। वीडियो, 5 मिनट
+A Mumbai taxi driver | ممبئی کے ایک ٹیکسی والے | मुंबई के एक टैक्सी वाले
+A driver talks about his work. Mumbai speech. Video, 3 minutes | ایک ڈرائیور اپنے کام کی باتیں بتاتے ہیں۔ ممبئی کی بولی۔ ویڈیو، 3 منٹ | एक ड्राइवर अपने काम की बातें बताते हैं। मुंबई की बोली। वीडियो, 3 मिनट
+What makes a Hyderabadi? | حیدرآبادی کسے کہتے ہیں؟ | हैदराबादी किसे कहते हैं?
+People in Hyderabad joke about themselves. Expect cheeky humour. Video, 5 minutes | حیدرآباد کے لوگ اپنے اوپر ہنستے ہیں۔ مذاق ذرا شوخ ہے۔ ویڈیو، 5 منٹ | हैदराबाद के लोग अपने ऊपर हँसते हैं। मज़ाक़ ज़रा शोख़ है। वीडियो, 5 मिनट
+Old Delhi's last qalai-walas | پرانی دلی کے آخری قلعی والے | पुरानी दिल्ली के आख़िरी क़लई वाले
+The men who still coat pots with tin. One of seven films on old trades. Video, 8 minutes | جو آج بھی برتنوں پر قلعی کرتے ہیں۔ پرانے پیشوں پر سات فلموں میں سے ایک۔ ویڈیو، 8 منٹ | जो आज भी बर्तनों पर क़लई करते हैं। पुराने पेशों पर सात फ़िल्मों में से एक। वीडियो, 8 मिनट
+Small home, big dreams | چھوٹا گھر، بڑے خواب | छोटा घर, बड़े ख़्वाब
+Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | جیوتی بی بی سی کو دہلی میں اپنا چھوٹا سا گھر دکھاتی ہیں۔ ویڈیو، 23 منٹ | ज्योति बीबीसी को दिल्ली में अपना छोटा सा घर दिखाती हैं। वीडियो, 23 मिनट
+A nawab remembers Lucknow | ایک نواب کی یادوں کا لکھنؤ | एक नवाब की यादों का लखनऊ
+Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | نواب ظفر میر عبداللہ شہر اور اس کے گزرے زمانے پر۔ ویڈیو، 24 منٹ | नवाब ज़फ़र मीर अब्दुल्लाह शहर और उसके गुज़रे ज़माने पर। वीडियो, 24 मिनट

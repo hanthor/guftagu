@@ -23,8 +23,8 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
     var installed by mutableStateOf<List<Pack>>(emptyList()); private set
     val clips get() = installed.flatMap { it.clips }
     val places get() = installed.map { it.title }.distinct()
-    /** Recordings from the places the learner wants to hear. */
-    fun heard(s: Settings) = installed.filter { it.title !in s.placesOff }.flatMap { it.clips }
+    /** Recordings from the places the learner wants to hear, less the [hidden] ones. */
+    fun heard(s: Settings, hidden: Set<String> = emptySet()) = installed.filter { it.title !in s.placesOff }.flatMap { it.clips }.filter { it.id !in hidden }
 
     /** At start-up: clears what an interrupted install or download left behind, then reads the packs. */
     @Synchronized fun load() {

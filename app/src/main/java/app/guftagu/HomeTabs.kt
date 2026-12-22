@@ -18,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
@@ -172,7 +173,7 @@ private fun next(store: Store, ids: List<String>): String =
                     Quiet("People from Lucknow talking unscripted. Start short; each step is longer than the last.")
                     val more = env.library
                     Entry("More recordings", null, if (more.isEmpty()) tr("Add packs of recordings to the library") else tr("%d recordings, %d minutes", more.size, (more.sumOf { it.seconds.toDouble() } / 60).toInt()), false) { open("library") }
-                    env.content.clips.groupBy { it.step }.forEach { (n, list) ->
+                    env.clipsBuiltIn.groupBy { it.step }.forEach { (n, list) ->
                         Text(tr("Step") + " $n: " + tr(if (n == LAST_STEP) "a whole phone call" else STEPS[n - 1]), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
                         list.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", "clip:${d.id}" in s.finished) { open("clip:${d.id}") } }
                     }
@@ -207,6 +208,8 @@ private fun next(store: Store, ids: List<String>): String =
     }
 }
 
+const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.md"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
@@ -214,6 +217,8 @@ private fun next(store: Store, ids: List<String>): String =
     Teach(env, "progress", once = true)
     var message by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<String?>(null) }
+    var report by remember { mutableStateOf(false) }
+    val links = LocalUriHandler.current
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) message = runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(s.export().encodeToByteArray()) } }
             .fold({ "Backup saved." }, { "Couldn't write that file. Try another folder." })
@@ -260,13 +265,23 @@ private fun next(store: Store, ids: List<String>): String =
         Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
-            Quiet("Your progress lives only on this phone.")
+            Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ save.launch("guftagu-backup.json") }) { Text(tr("Save backup")) }
                 OutlinedButton({ open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text(tr("Restore")) }
             }
         }
         message?.let { Quiet(it) }
+        if (s.heard.isNotEmpty()) Panel {
+            Text(tr("Help improve the recordings"), style = MaterialTheme.typography.titleMedium)
+            Quiet("You can send someone how the recordings went for you. You'll see everything in it first.")
+            OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
+        }
+        Panel {
+            Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
+            Quiet("No account, no ads and no tracking. The full policy opens in your browser.")
+            TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
+        }
         Panel {
             Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
             if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when Urdu only is off.")
@@ -279,6 +294,14 @@ private fun next(store: Store, ids: List<String>): String =
             }, style = MaterialTheme.typography.bodyMedium)
         }
     }
+    if (report) AlertDialog({ report = false }, confirmButton = {
+        TextButton({
+            report = false
+            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.report()), null))
+        }) { Text(tr("Share")) }
+    }, dismissButton = { TextButton({ report = false }) { Text(tr("Cancel")) } }, title = { Text(tr("This is all it says")) }, text = {
+        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers and any fault. No name, voice or dates.")); Text(s.report(), style = MaterialTheme.typography.bodySmall) }
+    })
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
