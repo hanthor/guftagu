@@ -119,7 +119,7 @@ class UrduOnlyTest {
         assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
     }
 
-    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
+    @Test fun show() { tap("Library"); tap("Out in the world"); look("shows"); tap("Growing up in Karachi"); look("show-life"); back(); tap("Urdunama"); look("show"); tap("I've listened. Ask me about it"); look("show-question"); repeat(4) { tap("Next") }; look("show-retell"); tap("Finish"); assertTrue("show:urdunama" in app.store.finished) }
 
     @Test fun reading() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
