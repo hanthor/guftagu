@@ -2,6 +2,16 @@
 
 Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level. Kotlin and Compose, Android 8+.
 
+## Install
+
+**With [Obtainium](https://obtainium.imranr.dev/), for automatic updates:** open **[Add Guftagu to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.guftagu%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fhanthor%2Fguftagu%22%2C%22author%22%3A%22hanthor%22%2C%22name%22%3A%22Guftagu%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5EGuftagu%20%5C%22%7D%22%2C%22overrideSource%22%3Anull%7D)** on your phone. Or add `https://github.com/hanthor/guftagu` in Obtainium yourself; the default settings work.
+
+**By hand:** download the APK from the [latest release](https://github.com/hanthor/guftagu/releases/latest).
+
+Both install the same signed app, so you can switch between them and keep your progress.
+
+## What's in it
+
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
 
 **Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
@@ -34,7 +44,7 @@ Android only installs an update over an existing app if both were signed with th
 
 ## Releases
 
-Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has no release yet, GitHub Actions builds, signs and publishes it. To release: raise `versionName` and `versionCode`, add a section to `CHANGELOG.md`, and push.
+Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has no release yet, GitHub Actions builds, signs and publishes it. To release: raise `versionName` and `versionCode` (the build stops if `versionCode` was forgotten), add a section to `CHANGELOG.md`, and push.
 
 This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
 

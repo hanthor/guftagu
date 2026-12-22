@@ -43,6 +43,14 @@ jobs:
           if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
             tags=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name')
             grep -qxF "v$version" <<< "$tags" || release=true
+            # Android and Obtainium can only install an update whose versionCode is higher.
+            last=$(grep -m1 '^v[0-9]' <<< "$tags" || true)
+            if $release && [ -n "$last" ]; then
+              code() { sed -n 's/.*versionCode = \([0-9]*\).*/\1/p'; }
+              new=$(code < app/build.gradle.kts)
+              old=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/build.gradle.kts?ref=$last" -H 'Accept: application/vnd.github.raw' | code)
+              if [ "$new" -le "$old" ]; then echo "::error::versionCode is $new, but $last already has $old. Raise it."; exit 1; fi
+            fi
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
