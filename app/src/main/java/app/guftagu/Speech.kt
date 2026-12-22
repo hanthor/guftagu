@@ -1,0 +1,205 @@
+package app.guftagu
+
+import android.content.Context
+import android.content.Intent
+import android.media.MediaPlayer
+import android.media.MediaRecorder
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import java.io.File
+import java.util.Locale
+
+enum class Voice { LOADING, URDU, HINDI, NONE }
+
+/** Reads lines aloud with the phone's Urdu voice, or its Hindi one reading the Devanagari. */
+class Speaker(private val context: Context, private val preference: () -> String) {
+    var voice by mutableStateOf(Voice.LOADING)
+        private set
+    /** Index in the list being read, or -1. */
+    var playing by mutableIntStateOf(-1)
+        private set
+    /** Engines can claim a voice that isn't downloaded and then fail to speak; true once every voice has failed. */
+    var silent by mutableStateOf(false)
+        private set
+    private val main = Handler(Looper.getMainLooper())
+    private var batch = 0
+    private var last: Pair<List<Line>, Boolean>? = null
+    private var tts: TextToSpeech? = null
+
+    init { connect() }
+
+    fun connect() {
+        tts?.shutdown()
+        voice = Voice.LOADING
+        tts = TextToSpeech(context) { status -> main.post { if (status == TextToSpeech.SUCCESS) choose() else voice = Voice.NONE } }
+        tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String) = step(id) { it }
+            override fun onAudioAvailable(id: String, audio: ByteArray) { main.post { silent = false } }
+            override fun onDone(id: String) = step(id) { -1 }
+            @Deprecated("Deprecated in Java") override fun onError(id: String) = failed(id)
+        })
+    }
+
+    private fun step(id: String, f: (Int) -> Int) {
+        val (b, i) = id.split(":").map { it.toInt() }
+        main.post { if (b == batch) playing = f(i) }
+    }
+
+    private fun failed(id: String) {
+        main.post {
+            if (id.substringBefore(':').toInt() != batch) return@post
+            playing = -1
+            val hindi = Locale("hi", "IN")
+            val t = tts
+            if (voice == Voice.URDU && t != null && t.isLanguageAvailable(hindi) >= TextToSpeech.LANG_AVAILABLE) {
+                t.setLanguage(hindi)
+                voice = Voice.HINDI
+                last?.let { (lines, slow) -> sayAll(lines, slow) }
+            } else { stop(); silent = true }
+        }
+    }
+
+    fun choose() {
+        silent = false
+        val t = tts ?: return
+        fun has(vararg l: Locale) = l.firstOrNull { runCatching { t.isLanguageAvailable(it) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
+        val urdu = has(Locale("ur", "IN"), Locale("ur", "PK"))
+        val hindi = has(Locale("hi", "IN"))
+        val locale = if (preference() == "hi") hindi ?: urdu else urdu ?: hindi
+        val ok = locale != null && t.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
+        voice = when { !ok -> Voice.NONE; locale == hindi -> Voice.HINDI; else -> Voice.URDU }
+    }
+
+    val available get() = voice == Voice.URDU || voice == Voice.HINDI
+    /** Safe to rely on sound alone, with the text hidden. */
+    val audible get() = available && !silent
+
+    fun say(line: Line, slow: Boolean = false) = sayAll(listOf(line), slow)
+
+    fun sayAll(lines: List<Line>, slow: Boolean = false) {
+        val t = tts ?: return
+        if (!available) return
+        batch++
+        last = lines to slow
+        t.setSpeechRate(if (slow) 0.6f else 0.95f)
+        lines.forEachIndexed { i, l ->
+            t.speak(if (voice == Voice.HINDI) l.hi else l.ur, if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
+            if (lines.size > 1) t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "$batch:$i")
+        }
+    }
+
+    fun stop() { batch++; playing = -1; tts?.stop() }
+}
+
+/** Speech recognition; tries Urdu, then Hindi if the phone's recogniser doesn't know Urdu. */
+class Listener(private val context: Context) {
+    val available = SpeechRecognizer.isRecognitionAvailable(context)
+    var listening by mutableStateOf(false)
+        private set
+    var problem by mutableStateOf<String?>(null)
+    private var recognizer: SpeechRecognizer? = null
+    private var urduFails = false
+
+    fun start(onHeard: (String) -> Unit) = start(if (urduFails) "hi-IN" else "ur-IN", onHeard)
+
+    private fun start(language: String, onHeard: (String) -> Unit) {
+        cancel()
+        problem = null
+        listening = true
+        recognizer = SpeechRecognizer.createSpeechRecognizer(context).apply {
+            setRecognitionListener(object : RecognitionListener {
+                override fun onResults(b: Bundle) {
+                    listening = false
+                    b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.takeIf { it.isNotBlank() }?.let(onHeard)
+                        ?: run { problem = "Didn't catch that. Try once more." }
+                }
+                override fun onError(e: Int) {
+                    listening = false
+                    // 12 and 13: language not supported / not downloaded.
+                    if ((e == 12 || e == 13 || e == SpeechRecognizer.ERROR_CLIENT) && language == "ur-IN") { urduFails = true; start("hi-IN", onHeard); return }
+                    problem = when (e) {
+                        SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Speech check needs a connection. Say it aloud anyway, then reveal."
+                        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "The microphone isn't allowed. Turn it on in the phone's app settings."
+                        SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "Didn't catch that. Try once more."
+                        else -> "Speech check isn't working right now. Say it aloud anyway, then reveal."
+                    }
+                }
+                override fun onReadyForSpeech(p: Bundle?) {}
+                override fun onBeginningOfSpeech() {}
+                override fun onRmsChanged(v: Float) {}
+                override fun onBufferReceived(b: ByteArray?) {}
+                override fun onEndOfSpeech() {}
+                override fun onPartialResults(b: Bundle?) {}
+                override fun onEvent(t: Int, b: Bundle?) {}
+            })
+            startListening(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+                .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName))
+        }
+    }
+
+    fun stop() { recognizer?.stopListening() }
+    fun cancel() { listening = false; recognizer?.destroy(); recognizer = null }
+}
+
+/** Records the learner's own voice to the cache and plays it back. Nothing leaves the phone. */
+class VoiceNote(private val context: Context) {
+    var recording by mutableStateOf(false)
+        private set
+    var playing by mutableStateOf<String?>(null)
+        private set
+    private var recorder: MediaRecorder? = null
+    private var player: MediaPlayer? = null
+
+    private fun file(name: String) = File(context.cacheDir, "$name.m4a")
+
+    fun record(name: String): Boolean {
+        stop()
+        @Suppress("DEPRECATION")
+        val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else MediaRecorder()
+        return runCatching {
+            r.setAudioSource(MediaRecorder.AudioSource.MIC)
+            r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            r.setAudioSamplingRate(44100)
+            r.setAudioEncodingBitRate(96000)
+            r.setOutputFile(file(name).path)
+            r.prepare(); r.start()
+            recorder = r; recording = true
+        }.onFailure { r.release() }.isSuccess
+    }
+
+    /** Returns false if nothing usable was recorded. */
+    fun stopRecording(): Boolean {
+        val r = recorder ?: return false
+        recorder = null; recording = false
+        val ok = runCatching { r.stop() }.isSuccess
+        r.release()
+        return ok
+    }
+
+    fun play(name: String) {
+        stop()
+        val p = MediaPlayer()
+        runCatching {
+            p.setDataSource(file(name).path)
+            p.setOnCompletionListener { stop() }
+            p.prepare(); p.start()
+            player = p; playing = name
+        }.onFailure { p.release() }
+    }
+
+    fun stop() { stopRecording(); player?.release(); player = null; playing = null }
+}

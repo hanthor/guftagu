@@ -1,0 +1,202 @@
+package app.guftagu
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+val Nastaliq = FontFamily(Font(R.font.noto_nastaliq))
+val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold))
+
+/** Everything a screen needs, passed down once. */
+class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val packs: Packs,
+          val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
+    /** Where the learner is in the home tabs, kept while a practice screen is open. */
+    var tab by mutableIntStateOf(0)
+    var section by mutableIntStateOf(0)
+    val settings get() = store.settings
+    fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
+    /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */
+    fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.showHi) l.hi else l.ur
+    fun you(l: Line) = l.forSpeaker(store.settings.feminine)
+}
+
+@Composable fun GuftaguTheme(content: @Composable () -> Unit) {
+    val dark = isSystemInDarkTheme()
+    val colors = if (dark) darkColorScheme(
+        primary = Color(0xFFE9B44C), onPrimary = Color(0xFF2B1D00), primaryContainer = Color(0xFF26404F), onPrimaryContainer = Color(0xFFE4EEF3),
+        secondary = Color(0xFF8FC1B5), secondaryContainer = Color(0xFF223B37), onSecondaryContainer = Color(0xFFD5EBE5),
+        background = Color(0xFF12191E), onBackground = Color(0xFFEDE8DD), surface = Color(0xFF12191E), onSurface = Color(0xFFEDE8DD),
+        surfaceContainer = Color(0xFF1B252C), surfaceContainerLow = Color(0xFF1B252C), surfaceContainerHigh = Color(0xFF22303A), surfaceContainerHighest = Color(0xFF263640),
+        surfaceVariant = Color(0xFF263640), onSurfaceVariant = Color(0xFFB4BFC4), outline = Color(0xFF6C7B83), outlineVariant = Color(0xFF33444E),
+        error = Color(0xFFF0A08C), errorContainer = Color(0xFF4F2A22), onErrorContainer = Color(0xFFFADCD3))
+    else lightColorScheme(
+        primary = Color(0xFF1F3A4D), onPrimary = Color.White, primaryContainer = Color(0xFFDCE7ED), onPrimaryContainer = Color(0xFF14293A),
+        secondary = Color(0xFF2F6B5E), secondaryContainer = Color(0xFFD9EAE4), onSecondaryContainer = Color(0xFF123B32),
+        background = Color(0xFFFAF6EE), onBackground = Color(0xFF22282C), surface = Color(0xFFFAF6EE), onSurface = Color(0xFF22282C),
+        surfaceContainer = Color(0xFFF1EBDF), surfaceContainerLow = Color.White, surfaceContainerHigh = Color(0xFFECE5D7), surfaceContainerHighest = Color(0xFFE6DECE),
+        surfaceVariant = Color(0xFFECE5D7), onSurfaceVariant = Color(0xFF586269), outline = Color(0xFF7F888D), outlineVariant = Color(0xFFDCD4C5),
+        error = Color(0xFFA63D2A), errorContainer = Color(0xFFF8DDD5), onErrorContainer = Color(0xFF5C1A0E))
+    val base = Typography()
+    fun TextStyle.m() = copy(fontFamily = Mukta)
+    MaterialTheme(colors, typography = Typography(
+        headlineMedium = base.headlineMedium.m().copy(fontWeight = FontWeight.Bold), titleLarge = base.titleLarge.m().copy(fontWeight = FontWeight.Bold),
+        titleMedium = base.titleMedium.m().copy(fontWeight = FontWeight.Bold, fontSize = 17.sp), bodyLarge = base.bodyLarge.m().copy(fontSize = 17.sp),
+        bodyMedium = base.bodyMedium.m().copy(fontSize = 15.sp), bodySmall = base.bodySmall.m().copy(fontSize = 13.sp),
+        labelLarge = base.labelLarge.m().copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), labelMedium = base.labelMedium.m(), labelSmall = base.labelSmall.m()),
+        content = content)
+}
+
+/** Nastaliq slopes steeply and needs far more line height than Latin text. */
+@Composable fun Urdu(text: String, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) =
+    Text(text, modifier, color = color, style = TextStyle(fontFamily = Nastaliq, fontSize = size.sp, lineHeight = (size * 2.15).sp,
+        textDirection = TextDirection.Rtl, textAlign = align, color = LocalContentColor.current))
+
+/** A line in whichever scripts the learner has switched on. */
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        // Library recordings have no roman; never leave a line blank for that.
+        val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
+        if (settings.showUr) Urdu(line.ur, if (big) 25 else 19, Modifier.fillMaxWidth())
+        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(line.hi, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
+        if (settings.roman && line.ro.isNotEmpty()) Text(line.ro, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Turns English and roman off everywhere, or back on. */
+@Composable fun UrduOnlySwitch(store: Store) = Row(verticalAlignment = Alignment.CenterVertically) {
+    val on = store.settings.urduOnly
+    Column(Modifier.weight(1f)) {
+        Text(tr("Urdu only"), style = MaterialTheme.typography.titleMedium)
+        Quiet("No English and no roman letters anywhere")
+    }
+    Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
+}
+
+@Composable fun ScriptPicker(store: Store) {
+    val s = store.settings
+    // At least one script always stays on.
+    fun set(n: Settings) { if (n.showUr || n.showHi || n.roman) store.update { n } }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(s.showUr, { set(s.copy(showUr = !s.showUr)) }, { Text(tr("Urdu")) })
+        FilterChip(s.showHi, { set(s.copy(showHi = !s.showHi)) }, { Text("देवनागरी") })
+        if (!s.urduOnly) FilterChip(s.showRo, { set(s.copy(showRo = !s.showRo)) }, { Text(tr("Roman")) })
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+    val scroll = rememberScrollState()
+    Scaffold(
+        topBar = {
+            Column {
+                TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
+                    IconButton(env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
+                if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
+            }
+        },
+        bottomBar = { if (bottom != null) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
+    ) { pad ->
+        if (list != null) LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
+        else Column(Modifier.padding(pad).fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
+    }
+}
+
+@Composable fun Panel(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.surfaceContainerLow, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    val inner: @Composable () -> Unit = { Column(Modifier.padding(16.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content) }
+    if (onClick == null) Surface(modifier.fillMaxWidth(), shape, color, border = border, content = inner)
+    else Surface(onClick, modifier.fillMaxWidth(), shape = shape, color = color, border = border, content = inner)
+}
+
+@Composable fun Primary(text: String, icon: ImageVector? = null, enabled: Boolean = true, onClick: () -> Unit) =
+    Button(onClick, Modifier.fillMaxWidth().heightIn(min = 54.dp), enabled = enabled, shape = RoundedCornerShape(16.dp)) {
+        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
+        Text(tr(text))
+    }
+
+/** Small print. Like [Primary] and [Page], it puts fixed texts into Urdu by itself. */
+@Composable fun Quiet(text: String) = Text(tr(text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+@Composable fun Listen(env: Env, line: Line) {
+    if (!env.speaker.available) return
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        FilledTonalButton({ env.speaker.say(line) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Listen")) }
+        TextButton({ env.speaker.say(line, slow = true) }) { Text(tr("Slowly")) }
+    }
+    if (env.speaker.silent) Quiet("The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab.")
+}
+
+/** Say it, then either have the phone check the words or hear yourself back. */
+@Composable fun SayIt(env: Env, target: Line, showTarget: Boolean) {
+    var result by remember(target) { mutableStateOf<Match.Result?>(null) }
+    var recorded by remember(target) { mutableStateOf(false) }
+    val l = env.listener
+    val v = env.voiceNote
+    DisposableEffect(target) { onDispose { l.cancel(); v.stop() } }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (l.available) OutlinedButton({
+                if (l.listening) l.stop() else env.withMic { env.speaker.stop(); v.stop(); l.start { heard -> result = Match.compare(heard, target) } }
+            }) {
+                Icon(if (l.listening) Icons.Filled.Stop else Icons.Filled.Mic, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp))
+                Text(tr(if (l.listening) "Listening…" else "Check me"))
+            }
+            OutlinedButton({
+                if (v.recording) recorded = v.stopRecording() else env.withMic { env.speaker.stop(); l.cancel(); recorded = false; v.record("say") }
+            }) {
+                Icon(if (v.recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord, null, Modifier.size(20.dp)); Spacer(Modifier.width(6.dp))
+                Text(tr(if (v.recording) "Stop" else "Record"))
+            }
+            if (recorded) IconButton({ v.play("say") }) { Icon(Icons.Filled.PlayArrow, tr("Play my recording")) }
+        }
+        l.problem?.let { Quiet(it) }
+        result?.let { r ->
+            if (!showTarget) Quiet(tr("Heard: %s", r.heard)) else {
+                val good = MaterialTheme.colorScheme.secondary
+                val bad = MaterialTheme.colorScheme.error
+                Text(buildAnnotatedString { r.words.forEach { (w, ok) ->
+                    withStyle(SpanStyle(color = if (ok) good else bad, fontWeight = if (ok) FontWeight.Normal else FontWeight.Bold)) { append(w) }; append(" ") } },
+                    fontFamily = if (r.words.any { it.first.any { c -> c in '\u0600'..'\u06FF' } }) Nastaliq else Mukta, fontSize = 18.sp, lineHeight = 38.sp)
+                Quiet(tr("Heard: %s", r.heard))
+                Quiet(tr("%d of %d words matched. A different wording can still be right.", r.words.count { it.second }, r.words.size))
+            }
+        }
+    }
+}
+
+/** Adds the time spent on a screen to today's total, ignoring long idle stretches. */
+@Composable fun CountTime(store: Store, key: Any?, cap: Int = 120) {
+    DisposableEffect(key) {
+        val start = System.currentTimeMillis()
+        onDispose { store.addTime(((System.currentTimeMillis() - start) / 1000).toInt().coerceAtMost(cap)) }
+    }
+}

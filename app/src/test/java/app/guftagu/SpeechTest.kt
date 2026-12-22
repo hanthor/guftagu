@@ -1,0 +1,122 @@
+package app.guftagu
+
+import android.Manifest
+import android.app.Application
+import android.content.ComponentName
+import android.content.IntentFilter
+import android.os.Bundle
+import android.speech.RecognitionService
+import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSpeechRecognizer
+import org.robolectric.shadows.ShadowTextToSpeech
+import java.util.Locale
+
+/** The audio-first paths, against simulated Android voice and recogniser services. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w400dp-h860dp-xhdpi")
+class SpeechTest {
+    @get:Rule val ui = createEmptyComposeRule()
+    private lateinit var scenario: ActivityScenario<MainActivity>
+    private val app = ApplicationProvider.getApplicationContext<Application>() as GuftaguApp
+
+    @Before fun services() {
+        ShadowTextToSpeech.reset()
+        val service = ComponentName("speech", "speech.Service")
+        shadowOf(app.packageManager).run { addServiceIfNotPresent(service); addIntentFilterForService(service, IntentFilter(RecognitionService.SERVICE_INTERFACE)) }
+        shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO)
+        app.store.update { it.copy(welcomed = true) }
+    }
+    @After fun close() = scenario.close()
+
+    private fun launch(vararg voices: Locale) {
+        voices.forEach { ShadowTextToSpeech.addLanguageAvailability(it) }
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+        scenario.onActivity { shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).onInitListener.onInit(TextToSpeech.SUCCESS) }
+        ui.waitForIdle()
+    }
+    private fun spoken() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).spokenTextList
+    private fun has(t: String) = ui.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun tap(t: String) { val n = ui.onAllNodes(hasText(t, substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    private fun hear(text: String) {
+        scenario.onActivity { shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(text)) }) }
+        ui.waitForIdle()
+    }
+
+    @Test fun urduVoiceHidesTextUntilAsked() {
+        launch(Locale("ur", "PK"), Locale("hi", "IN"))
+        assertFalse(has("No Urdu or Hindi voice"))
+        tap("Recall")
+        val first = app.content.phrases.getValue("t01").line
+        assertEquals(listOf(first.ur), spoken())
+        assertFalse("text stays hidden while listening", has(first.ro))
+        tap("Show the text"); assertTrue(has(first.ro)); assertFalse(has(first.en))
+        tap("Show meaning"); assertTrue(has(first.en))
+    }
+
+    @Test fun hindiVoiceReadsDevanagari() {
+        launch(Locale("hi", "IN"))
+        tap("Recall")
+        assertEquals(app.content.phrases.getValue("t01").line.hi, spoken().last())
+    }
+
+    @Test fun claimedButMissingVoiceFallsBackThenShowsText() {
+        launch(Locale("ur", "PK"), Locale("hi", "IN"))
+        tap("Recall")
+        val line = app.content.phrases.getValue("t01").line
+        fun fail() {
+            // Utterances are numbered by batch; only the latest one counts.
+            scenario.onActivity { (1..20).forEach { b -> @Suppress("DEPRECATION") shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).utteranceProgressListener.onError("$b:0") } }
+            ui.waitForIdle()
+        }
+        assertFalse(has(line.ro))
+        scenario.onActivity { @Suppress("DEPRECATION") shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).utteranceProgressListener.onError("1:0") }; ui.waitForIdle()
+        assertEquals("Hindi voice takes over", line.hi, spoken().last()); assertFalse(has(line.ro))
+        fail()
+        assertTrue("text appears when nothing can speak", has(line.ro)); assertTrue(has("The voice didn't play"))
+    }
+
+    @Test fun noVoiceExplainsWhatToDo() { launch(); assertTrue(has("No Urdu or Hindi voice yet")); tap("Recall"); assertTrue(has("tashreef")) }
+
+    @Test fun recogniserChecksWords() {
+        launch(Locale("ur", "PK"))
+        tap("Recall"); tap("Show meaning"); tap("Check me")
+        assertTrue(has("Listening"))
+        hear("آئیے تشریف رکھیے"); assertTrue(has("3 of 3 words matched"))
+        tap("Check me"); hear("आइए बैठिए"); assertTrue(has("1 of 3 words matched"))
+    }
+
+    @Test fun recogniserFallsBackToHindiAndExplainsFailure() {
+        launch(Locale("ur", "PK"))
+        tap("Recall"); tap("Show meaning"); tap("Check me")
+        val urdu = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        assertEquals("ur-IN", shadowOf(urdu).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE"))
+        scenario.onActivity { shadowOf(urdu).triggerOnError(12) }; ui.waitForIdle()
+        val hindi = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        assertEquals("hi-IN", shadowOf(hindi).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE"))
+        scenario.onActivity { shadowOf(hindi).triggerOnError(SpeechRecognizer.ERROR_NETWORK) }; ui.waitForIdle()
+        assertTrue(has("needs a connection"))
+    }
+
+    @Test fun storyIsHeardBeforeItIsRead() {
+        launch(Locale("ur", "PK"))
+        tap("Library"); tap("Stories"); tap("The first rain")
+        val lines = app.content.stories[1].lines
+        assertFalse(has(lines[0].ro))
+        tap("Play the story"); assertEquals(lines.map { it.ur }, spoken())
+        tap("Now read it"); assertTrue(has(lines[0].ro))
+    }
+}

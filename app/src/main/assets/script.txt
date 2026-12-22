@@ -1,0 +1,32 @@
+# Boats and dots
+ا=alif: long aa, or carries a vowel | آ=alif madd: aa at the start | ب=be: b, one dot below | پ=pe: p, three dots below | ت=te: soft t, two dots above | ن=noon: n, one dot above, deeper bowl
+آپ,आप | بات,बात | باپ,बाप | آنا,आना | اپنا,अपना | بنا,बना | نانا,नाना | اب,अब | تب,तब | پتا,पता | بتانا,बताना | ناپ,नाप
+# Ye and vao
+ی=chhoti ye: y or ee | ے=badi ye: e or ai, only at word end | و=vao: v, o, oo or au
+پانی,पानी | نواب,नवाब | تین,तीन | نیا,नया | پینا,पीना | بیوی,बीवी | نانی,नानी | بیان,बयान | توپ,तोप | یا,या | نے,ने | بے,बे
+# Letters that never join left
+د=daal: soft d | ڈ=ddaal: hard d | ذ=zaal: z in Arabic words | ر=re: r | ڑ=rre: flapped r | ز=ze: z, the usual one
+دو,दो | درد,दर्द | دوا,दवा | زبان,ज़बान | ادب,अदब | آداب,आदाब | بازار,बाज़ार | ڈر,डर | بڑا,बड़ा | ذرا,ज़रा | دیر,देर | آواز,आवाज़
+# He and the hidden n
+ہ=chhoti he: h, or a silent -a ending | ں=noon ghunna: nasalises the vowel
+ہاں,हाँ | یہاں,यहाँ | وہاں,वहाँ | نہیں,नहीं | ہوا,हवा | وہ,वह | یہ,यह | ہندی,हिंदी | تنہا,तनहा | پہاڑ,पहाड़ | دروازہ,दरवाज़ा | زندہ,ज़िंदा
+# Kaaf, gaaf, laam, meem
+ک=kaaf: k, one stroke | گ=gaaf: g, two strokes | ل=laam: l | م=meem: m
+کام,काम | نام,नाम | لوگ,लोग | مکان,मकान | گلی,गली | کباب,कबाब | دل,दिल | مہمان,मेहमान | کمال,कमाल | نمک,नमक | کیا,क्या | مگر,मगर
+# Teeth and hooks
+س=seen: s, three small teeth | ش=sheen: sh, seen with dots | ج=jeem: j, dot inside | چ=che: ch, three dots | ٹ=tte: hard t
+شام,शाम | شہر,शहर | سلام,सलाम | دوست,दोस्त | جگہ,जगह | جناب,जनाब | چاند,चाँद | روٹی,रोटी | چوک,चौक | بارش,बारिश | سچ,सच | مشکل,मुश्किल
+# Breath and hamza
+ھ=do-chashmi he: the h in bh, gh, kh | ئ=hamza on ye: joins two vowels | ؤ=hamza on vao: as in Lakhnau
+بھائی,भाई | گھر,घर | چائے,चाय | لکھنؤ,लखनऊ | کھانا,खाना | کچھ,कुछ | پھر,फिर | ہاتھ,हाथ | آئیے,आइए | اچھا,अच्छा | پڑھنا,पढ़ना | جاؤ,जाओ
+# Sounds from Persian and Arabic
+خ=khe: rough kh | ح=badi he: h in Arabic words | ف=fe: f | ق=qaaf: q, deep in the throat | غ=ghain: gargled gh
+خوشی,ख़ुशी | حال,हाल | وقت,वक़्त | باغ,बाग़ | خدا,ख़ुदा | محبت,मोहब्बत | دفتر,दफ़्तर | خواب,ख़्वाब | شوق,शौक़ | تکلیف,तकलीफ़ | تشریف,तशरीफ़ | غم,ग़म
+# Same sound, different letter
+ص=suaad: s | ض=zuaad: z | ط=toe: t | ظ=zoe: z | ع=ain: a catch or a lengthened vowel | ث=se: s
+صبح,सुबह | ضرور,ज़रूर | خط,ख़त | نظر,नज़र | علم,इल्म | عشق,इश्क़ | صاحب,साहब | معاف,माफ़ | غلط,ग़लत | طرح,तरह | ثواب,सवाब | لفظ,लफ़्ज़
+# Small marks that matter
+ً=do zabar: -an, making an adverb | ّ=tashdeed: doubles a consonant | ِ=zer: short i, or izafat -e- | ُ=pesh: short u
+فوراً,फ़ौरन | تقریباً,तक़रीबन | مثلاً,मसलन | ابّا,अब्बा | امّی,अम्मी | دلّی,दिल्ली | اِس,इस | اُس,उस | دلِ ناداں,दिल-ए-नादाँ | شبِ غم,शब-ए-ग़म | آبِ حیات,आब-ए-हयात | جانِ من,जान-ए-मन
+# Reading Lucknow
+حضرت گنج,हज़रतगंज | امین آباد,अमीनाबाद | قیصر باغ,क़ैसरबाग़ | چار باغ,चारबाग़ | رومی دروازہ,रूमी दरवाज़ा | بڑا امام باڑہ,बड़ा इमामबाड़ा | گومتی نگر,गोमती नगर | ٹنڈے کباب,टुंडे कबाब | چکن کاری,चिकनकारी | بھول بھلیاں,भूल-भुलैया | عالم باغ,आलमबाग़ | داخلہ ممنوع,दाख़िला ममनू

@@ -1,0 +1,136 @@
+package app.guftagu
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowMediaPlayer
+import java.io.File
+import android.graphics.Bitmap
+import android.graphics.Canvas
+
+/** Goes through the whole app in Urdu-only mode and fails on the first Latin letter shown or read out. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w400dp-h860dp-xhdpi")
+class UrduOnlyTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private val app get() = ui.activity.application as GuftaguApp
+    private var devanagari = true
+
+    @Before fun turnOn() {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
+        app.packs.install(PacksTest.pack().inputStream())
+        ui.onNode(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी")).performScrollTo().performClick()
+        assertTrue(app.store.settings.urduOnly)
+        look("welcome"); tap("Start")
+    }
+
+    /** Checks everything on screen, drawn or spoken, and saves a picture. */
+    private fun look(name: String) {
+        ui.waitForIdle()
+        ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
+            val said = n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() +
+                listOfNotNull(n.config.getOrNull(SemanticsProperties.StateDescription), n.config.getOrNull(SemanticsActions.OnClick)?.label)
+            said.forEach { assertFalse("$name shows \"$it\"", LATIN.containsMatchIn(it)); assertFalse("$name: markup in $it", it.contains('{') || it.contains("null")) }
+        }
+        val v = ui.activity.window.decorView
+        val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        ui.runOnUiThread { v.draw(Canvas(b)) }
+        File("build/screens").apply { mkdirs() }.resolve("only-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+    private fun ur(en: String) = app.words.find(en, devanagari) ?: error("No Urdu for $en")
+    private fun tapText(text: String) {
+        val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
+        runCatching { node.performScrollTo() }
+        node.performClick(); ui.waitForIdle()
+    }
+    private fun tap(en: String) = tapText(ur(en))
+    private fun shows(en: String) = ui.onAllNodesWithText(ur(en), substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
+
+    @Test fun todayAndRecall() {
+        look("today"); tap("Recall")
+        var n = 0
+        while (shows("Show meaning")) {
+            look("listen"); tap("Show meaning"); look("listen-open"); assertTrue(shows("In simpler words"))
+            tap("Good"); assertTrue(++n < 20)
+        }
+        look("recall-end")
+    }
+
+    @Test fun speakingCard() {
+        // Meet a phrase, then come back the next day, when its speaking card opens.
+        val p = app.content.phrases.keys.first()
+        ui.runOnUiThread {
+            app.store.memory["$p:L"] = Fsrs.review(null, Grade.GOOD, app.store.day() - 1)
+        }
+        ui.waitForIdle(); tap("Recall")
+        var n = 0
+        while (!shows("Say this more beautifully") && shows("Show meaning")) { tap("Show meaning"); tap("Good"); assertTrue(++n < 30) }
+        assertTrue("a speaking card turned up", shows("Say this more beautifully"))
+        look("speak"); tap("Give me a hint"); look("speak-hint"); tap("Show the Urdu"); look("speak-open")
+    }
+
+    @Test fun everyConversationAndStoryTitle() {
+        tap("Library")
+        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Script", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
+    }
+
+    @Test fun conversation() {
+        tap("Library"); tap("Conversations"); tap("An unexpected guest"); look("talk")
+        tap("I've said it. Show replies"); look("talk-replies")
+        val best = app.content.dialogues[0].turns[0].replies
+        for (r in best.reversed()) if (!shows("Compare them all")) tapText(r.line.forSpeaker(false).hi)
+        look("talk-compare"); tap("Continue"); look("talk-next")
+    }
+
+    @Test fun storyAndScript() {
+        tap("Library"); tap("Stories"); tapText(ur(app.content.stories[0].title)); look("story"); tapText(app.content.stories[0].lines[0].forSpeaker(false).hi); look("story-line")
+        tap("Check my understanding"); look("story-questions"); back()
+        tap("Script"); tapText("1. " + ur(app.content.script[0].title)); look("letters"); tap("Start reading"); look("reading")
+    }
+
+    @Test fun recording() {
+        tap("Library"); tap("Mastering fear"); look("clip"); tap("Play"); look("clip-playing"); tap("Stop")
+        tap("Skip ahead"); tap("Answer the questions"); look("clip-questions")
+        app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }
+        tap("Build it up"); tap("Show me the words"); look("clip-piece")
+        tap("Next"); tap("I followed that"); tap("I followed that"); look("clip-read"); tap("Finish")
+    }
+
+    @Test fun libraryRecording() {
+        tap("Library"); tap("More recordings"); look("more"); tap("Cooking"); look("more-cooking")
+        tapText("आपको क्या पकाना"); look("pack-clip")
+        tap("Skip ahead"); tap("Answer the questions"); look("pack-questions"); assertTrue(shows("Which of these did you hear?"))
+        app.packs.clips.first { it.title == "Cooking" }.segments.forEach { s -> runCatching { tapText(s.line.hi) } }
+        tap("Build it up"); tap("Show me the words"); look("pack-piece")
+        while (shows("Next") || shows("I followed that")) if (shows("I followed that")) tap("I followed that") else tap("Next")
+        look("pack-read"); tap("Finish")
+        assertTrue(app.packs.clips.any { "clip:${it.id}" in app.store.finished })
+    }
+
+    @Test fun speakingAndProgress() {
+        tap("Library"); tap("Speaking"); tapText(app.content.topics[0].line.hi); look("topic"); back()
+        tap("Phrases"); tap(app.content.decks[1].title); look("deck"); back()
+        tap("Progress"); look("progress")
+        ui.onAllNodesWithText(ur("Restore"), substring = true).onFirst().performScrollTo(); look("progress-end")
+        // Without Devanagari the app itself switches to Urdu script.
+        tapText("देवनागरी"); devanagari = false; look("progress-urdu")
+        tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("Mastering fear"); look("clip-urdu"); back()
+        tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
+        ui.onAllNodes(isToggleable() and !hasText("देवनागरी"))[0].performScrollTo().performClick()
+        assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    private companion object { val LATIN = Regex("[A-Za-z\\u00C0-\\u024F]") }
+}

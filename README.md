@@ -1,1 +1,36 @@
-# guftagu
+# Guftagu (گفتگو)
+
+Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level. Kotlin and Compose, Android 8+.
+
+**Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
+
+**Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
+
+**More recordings** come as packs, added from a file or downloaded. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+
+There is also spaced review of 156 phrases, branching conversations, timed speaking, short stories and a Nastaliq reading course.
+
+## Build
+
+Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
+
+    gradle assembleRelease      # app/build/outputs/apk/release
+    gradle testDebugUnitTest    # screenshots land in app/build/screens
+
+### Signing
+
+Android only installs an update over an existing app if both were signed with the same key. Put the key in `signing/guftagu.jks` and its details in `signing/key.properties` (`storePassword`, `keyAlias`, `keyPassword`). Git ignores that folder, so keep your own copy. Without it, release builds are signed with the local debug key and won't update an app signed with yours.
+
+## Layout
+
+- `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
+- `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
+- `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
+- `tools/library/`: turns speech datasets into packs.
+- `Clips.kt`: recordings. `Packs.kt`, `LibraryScreen.kt`: installed packs. `Words.kt`: Urdu-only mode. `Fsrs.kt`, `Queue.kt`: spaced repetition. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
+
+## Credits
+
+- Recordings and Urdu transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
+- Fonts: Noto Nastaliq Urdu and Mukta, SIL Open Font License (see `licenses/`).
+- Pack Devanagari is generated with help from [Wiktionary](https://www.wiktionary.org) (via [kaikki.org](https://kaikki.org)), [OPUS](https://opus.nlpl.eu) and [Tatoeba](https://tatoeba.org). None of that data is included here.

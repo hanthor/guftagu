@@ -1,0 +1,101 @@
+package app.guftagu
+
+/** One utterance in all three scripts plus English. Text may hold {masculine/feminine} forms. */
+data class Line(val ur: String, val hi: String, val ro: String, val en: String, val note: String = "") {
+    fun forSpeaker(feminine: Boolean) = Line(pick(ur, feminine), pick(hi, feminine), pick(ro, feminine), en, note)
+    private fun pick(s: String, f: Boolean) =
+        GENDERED.replace(s) { it.groupValues[if (f) 2 else 1] }
+    private companion object { val GENDERED = Regex("\\{([^/}]*)/([^}]*)\\}") }
+}
+
+data class Phrase(val id: String, val deck: String, val line: Line)
+data class Deck(val id: String, val title: String, val ur: String, val sub: String, val phrases: List<Phrase>)
+data class Reply(val quality: Char, val line: Line)
+data class Turn(val partner: Line, val goal: String, val replies: List<Reply>) {
+    val best get() = replies.first { it.quality == '+' }
+}
+data class Dialogue(val id: String, val title: String, val ur: String, val sub: String, val turns: List<Turn>)
+/** The first option is always the right one; the UI shuffles. */
+data class Question(val line: Line, val options: List<String>)
+data class Story(val id: String, val title: String, val ur: String, val sub: String,
+                 val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>)
+/** A stretch of a recording, in seconds. [speaker] indexes [Clip.roles] and is -1 when only one person talks. */
+data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line)
+/** A recording of a real person. [step] is its rung on the ladder from short to long. */
+data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
+                val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
+                val ask: Line? = null, val file: String? = null)
+data class Topic(val line: Line, val helpers: List<String>)
+data class Letter(val glyph: String, val desc: String)
+data class ScriptWord(val ur: String, val hi: String)
+data class ScriptLesson(val index: Int, val title: String, val letters: List<Letter>, val words: List<ScriptWord>)
+
+class Content(read: (String) -> String) {
+    val decks = blocks(read("phrases.txt")).map { (h, body) ->
+        Deck(h[0], h[1], h[2], h[3], body.map { l ->
+            val p = cells(l)
+            val whole = line(p.drop(1))
+            // Couplets are set as two half-lines, broken at the comma.
+            Phrase(p[0], h[0], if (h[0] != "poetry") whole else whole.copy(
+                ur = whole.ur.replace("، ", "\n"), hi = whole.hi.replace(", ", "\n"), ro = whole.ro.replace(", ", "\n")))
+        })
+    }
+    val dialogues = blocks(read("dialogues.txt")).map { (h, body) ->
+        val turns = mutableListOf<Turn>()
+        var partner: Line? = null
+        var goal = ""
+        var replies = mutableListOf<Reply>()
+        fun flush() { partner?.let { turns += Turn(it, goal, replies) }; replies = mutableListOf() }
+        body.forEach { l ->
+            val rest = l.drop(1).trim()
+            when (l[0]) {
+                '>' -> { flush(); partner = line(cells(rest)) }
+                '?' -> goal = rest
+                else -> replies += Reply(l[0], line(cells(rest)))
+            }
+        }
+        flush()
+        Dialogue(h[0], h[1], h[2], h[3], turns)
+    }
+    val stories = blocks(read("stories.txt")).map { (h, body) ->
+        fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
+        Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line))
+    }
+    val clips = clips(read("voices.txt"))
+    val topics = read("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
+        val p = cells(l)
+        Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
+    }
+    val script = blocks(read("script.txt")).mapIndexed { i, (h, body) ->
+        val letters = if (body.size > 1) cells(body[0]).map { Letter(it.substringBefore('=').trim(), it.substringAfter('=')) } else emptyList()
+        ScriptLesson(i, h[0], letters, cells(body.last()).map { ScriptWord(it.substringBefore(','), it.substringAfter(',')) })
+    }
+
+    /** The model replies of each dialogue; they enter review once that dialogue has been played. */
+    val talkPhrases = dialogues.associate { d ->
+        d.id to d.turns.mapIndexed { i, t -> Phrase("${d.id}$i", d.id, t.best.line) }
+    }
+    val phrases: Map<String, Phrase> =
+        (decks.flatMap { it.phrases } + talkPhrases.values.flatten()).associateBy { it.id }
+
+    companion object {
+        /** Recordings, built in or from a pack. "@" is the question the speaker was asked; packs have no English, roman or quiz. */
+        fun clips(text: String) = blocks(text).map { (h, body) ->
+            fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
+            val roles = h.drop(6)
+            Clip(h[0], h[1].toInt(), h[2], h[3], h[4], h[5].toFloat(), roles, of('=').map { p ->
+                // On a call every text cell starts with "A: " or "B: ".
+                val speaker = if (roles.isEmpty()) -1 else p[2][0] - 'A'
+                Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }))
+            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], "", "") })
+        }
+
+        private fun cells(l: String) = l.split("|").map { it.trim() }
+        private fun line(p: List<String>) = Line(p[0], p[1], p[2], p[3], p.getOrElse(4) { "" })
+        private fun blocks(text: String): List<Pair<List<String>, List<String>>> =
+            text.lines().filter { it.isNotBlank() }.fold(mutableListOf<Pair<List<String>, MutableList<String>>>()) { acc, l ->
+                if (l.startsWith("#")) acc += cells(l.drop(1)) to mutableListOf() else acc.last().second += l
+                acc
+            }
+    }
+}

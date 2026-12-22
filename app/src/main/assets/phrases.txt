@@ -1,0 +1,165 @@
+# tehzeeb | Tehzeeb & takalluf | تہذیب | The courtesies Lucknow runs on
+t01 | آئیے، تشریف رکھیے۔ | आइए, तशरीफ़ रखिए। | aaiye, tashreef rakhiye. | Please come in, have a seat. | tashreef rakhna = sit, tashreef laana = come, tashreef le jaana = leave. Only ever said of others, never of yourself.
+t02 | آپ کا اسمِ شریف؟ | आपका इस्म-ए-शरीफ़? | aapka ism-e-shareef? | May I know your good name? | The -e- is izafat, linking noun to adjective: 'noble name'.
+t03 | پہلے آپ! | पहले आप! | pehle aap! | After you! | The Lucknow cliché, and still genuinely said at doorways.
+t04 | زحمت تو ہوگی، لیکن ذرا دروازہ کھول دیجیے۔ | ज़हमत तो होगी, लेकिन ज़रा दरवाज़ा खोल दीजिए। | zehmat to hogi, lekin zara darwaaza khol deejiye. | Sorry to trouble you, but could you open the door? | zehmat (trouble) + zara softens any request.
+t05 | اس میں زحمت کی کیا بات ہے؟ | इसमें ज़हमत की क्या बात है? | ismein zehmat ki kya baat hai? | It's no trouble at all. | Literally 'what is there of trouble in this?'
+t06 | کچھ نوش فرمائیے گا؟ | कुछ नोश फ़रमाइएगा? | kuchh nosh farmaaiyega? | Would you care for something to eat or drink? | farmaana replaces karna or kehna for a respected person.
+t07 | جی، ابھی تو کھا کر آ رہے ہیں، پھر کبھی سہی۔ | जी, अभी तो खाकर आ रहे हैं, फिर कभी सही। | ji, abhi to khaakar aa rahe hain, phir kabhi sahi. | Thank you, I've only just eaten; some other time. | In Lucknow many people say hum for 'I', with plural verbs.
+t08 | آپ نے یاد فرمایا تھا؟ | आपने याद फ़रमाया था? | aapne yaad farmaaya tha? | You had asked for me? | yaad farmaana = 'to remember', a polite way to say 'to summon'.
+t09 | کبھی ہمارے غریب خانے پر بھی تشریف لائیے۔ | कभी हमारे ग़रीबख़ाने पर भी तशरीफ़ लाइए। | kabhi hamaare ghareebkhaane par bhi tashreef laaiye. | Do come by our place sometime. | Your own home is a ghareeb-khaana (poor house); theirs is a daulat-khaana.
+t10 | آپ کا دولت خانہ کہاں ہے؟ | आपका दौलतख़ाना कहाँ है? | aapka daulatkhaana kahaan hai? | Where do you live? | 'House of wealth'. Very formal; now often half-playful.
+t11 | آپ کی عنایت ہے، ورنہ ہم کس قابل ہیں۔ | आपकी इनायत है, वरना हम किस क़ाबिल हैं। | aapki inaayat hai, warna hum kis qaabil hain. | You're too kind; I hardly deserve it. | The expected reply to praise: deflect it.
+t12 | ہمیں شرمندہ نہ کیجیے۔ | हमें शर्मिंदा न कीजिए। | humein sharminda na keejiye. | Please, you're embarrassing me. | For lavish thanks, praise or an unneeded gift.
+t13 | گستاخی معاف ہو، تو ایک بات عرض کروں؟ | गुस्ताख़ी माफ़ हो, तो एक बात अर्ज़ करूँ? | gustaakhi maaf ho, to ek baat arz karoon? | Forgive my boldness, may I say something? | arz karna = 'to say' about yourself; farmaana = 'to say' about others.
+t14 | ارشاد فرمائیے، ہم سن رہے ہیں۔ | इरशाद फ़रमाइए, हम सुन रहे हैं। | irshaad farmaaiye, hum sun rahe hain. | Please go on, I'm listening. | irshaad! is also what listeners call out before a couplet.
+t15 | آپ سے مل کر بے حد خوشی ہوئی۔ | आपसे मिलकर बेहद ख़ुशी हुई। | aapse milkar behad khushi hui. | I was so pleased to meet you. | be-had = without limit.
+t16 | اب اجازت دیجیے، کافی دیر ہو گئی ہے۔ | अब इजाज़त दीजिए, काफ़ी देर हो गई है। | ab ijaazat deejiye, kaafi der ho gayi hai. | I should be going now, it's got quite late. | You don't announce that you're leaving; you ask permission.
+t17 | اتنی جلدی کیا ہے؟ ایک پیالی چائے اور ہو جائے۔ | इतनी जल्दी क्या है? एक प्याली चाय और हो जाए। | itni jaldi kya hai? ek pyaali chaay aur ho jaaye. | What's the hurry? Let's have one more cup of tea. | ho jaaye = 'let there be'; a warm way to propose something.
+t18 | گھر میں سب خیریت سے ہیں؟ | घर में सब ख़ैरियत से हैं? | ghar mein sab khairiyat se hain? | Is everyone well at home? |
+t19 | آپ کی دعا ہے۔ | आपकी दुआ है। | aapki dua hai. | All well, thanks to your prayers. | The standard gracious answer to 'how are you?'
+t20 | تکلف نہ کیجیے، اپنا ہی گھر سمجھیے۔ | तकल्लुफ़ न कीजिए, अपना ही घर समझिए। | takalluf na keejiye, apna hi ghar samajhiye. | Don't stand on ceremony; treat it as your own home. | takalluf = the elaborate formality itself.
+t21 | معاف کیجیے گا، میں آپ کی بات کاٹ {رہا/رہی} ہوں۔ | माफ़ कीजिएगा, मैं आपकी बात काट {रहा/रही} हूँ। | maaf keejiyega, main aapki baat kaat {raha/rahi} hoon. | Forgive me for interrupting you. | baat kaatna = to cut off someone's talk.
+t22 | بڑے دنوں بعد آپ کا دیدار ہوا! | बड़े दिनों बाद आपका दीदार हुआ! | bade dinon baad aapka deedaar hua! | What a sight for sore eyes, after so long! | deedaar is a poetic 'sight' of someone longed for.
+# connect | Connectors & flow | روانی | Sound fluent by linking ideas
+c01 | حالانکہ وہ تھکا ہوا تھا، پھر بھی چلا آیا۔ | हालाँकि वह थका हुआ था, फिर भी चला आया। | haalaanki woh thaka hua tha, phir bhi chala aaya. | Although he was tired, he came anyway. | haalaanki … phir bhi work as a pair.
+c02 | میں نے منع نہیں کیا، بلکہ میں تو خوش {تھا/تھی}۔ | मैंने मना नहीं किया, बल्कि मैं तो ख़ुश {था/थी}। | maine mana nahin kiya, balki main to khush {tha/thi}. | I didn't refuse; on the contrary, I was glad. | balki corrects what came before: 'but rather'.
+c03 | بہرحال، جو ہونا تھا، سو ہو گیا۔ | बहरहाल, जो होना था, सो हो गया। | baharhaal, jo hona tha, so ho gaya. | Anyway, what had to happen has happened. | baharhaal closes a digression.
+c04 | خیر، چھوڑیے، کوئی اور بات کرتے ہیں۔ | ख़ैर, छोड़िए, कोई और बात करते हैं। | khair, chhodiye, koi aur baat karte hain. | Anyway, never mind, let's talk about something else. | khair is the softest way to change the subject.
+c05 | مکان اچھا ہے، البتہ کرایہ ذرا زیادہ ہے۔ | मकान अच्छा है, अलबत्ता किराया ज़रा ज़्यादा है। | makaan achchha hai, albatta kiraaya zara zyaada hai. | The house is good; the rent, though, is a bit high. | albatta adds one reservation.
+c06 | بارش ہو رہی تھی، چنانچہ ہم وہیں رک گئے۔ | बारिश हो रही थी, चुनाँचे हम वहीं रुक गए। | baarish ho rahi thi, chunaanche hum waheen ruk gaye. | It was raining, so we stayed right there. | chunaanche = consequently; a step up from isliye.
+c07 | وہ ایسے بات کرتا ہے گویا سب کچھ جانتا ہو۔ | वह ऐसे बात करता है गोया सब कुछ जानता हो। | woh aise baat karta hai goya sab kuchh jaanta ho. | He talks as though he knows everything. | goya takes the subjunctive: jaanta ho.
+c08 | یعنی آپ کہنا چاہتے ہیں کہ غلطی ہماری ہے؟ | यानी आप कहना चाहते हैं कि ग़लती हमारी है? | yaani aap kehna chaahte hain ki ghalti hamaari hai? | So you mean to say it's our fault? |
+c09 | جہاں تک میرا سوال ہے، مجھے کوئی اعتراض نہیں۔ | जहाँ तक मेरा सवाल है, मुझे कोई एतराज़ नहीं। | jahaan tak mera sawaal hai, mujhe koi etraaz nahin. | As far as I'm concerned, I have no objection. |
+c10 | ایک تو گرمی، اوپر سے بجلی بھی چلی گئی۔ | एक तो गर्मी, ऊपर से बिजली भी चली गई। | ek to garmi, oopar se bijli bhi chali gayi. | It was hot enough, and on top of that the power went. | ek to … oopar se = the grammar of complaining.
+c11 | چاہے کچھ بھی ہو، ہم ضرور آئیں گے۔ | चाहे कुछ भी हो, हम ज़रूर आएँगे। | chaahe kuchh bhi ho, hum zaroor aaenge. | Whatever happens, we'll definitely come. |
+c12 | نہ صرف کھانا لذیذ تھا، بلکہ ماحول بھی خوب تھا۔ | न सिर्फ़ खाना लज़ीज़ था, बल्कि माहौल भी ख़ूब था। | na sirf khaana lazeez tha, balki maahaul bhi khoob tha. | Not only was the food delicious, the atmosphere was great too. |
+c13 | دراصل بات یہ ہے کہ مجھے وقت ہی نہیں ملا۔ | दरअसल बात यह है कि मुझे वक़्त ही नहीं मिला। | darasal baat yeh hai ki mujhe waqt hi nahin mila. | The thing is, I just didn't get the time. | A useful runway while you build the rest of the sentence.
+c14 | جیسے ہی میں باہر {نکلا/نکلی}، بارش شروع ہو گئی۔ | जैसे ही मैं बाहर {निकला/निकली}, बारिश शुरू हो गई। | jaise hi main baahar {nikla/nikli}, baarish shuru ho gayi. | The moment I stepped out, it started raining. |
+c15 | جب تک آپ نہیں آئیں گے، کھانا شروع نہیں ہوگا۔ | जब तक आप नहीं आएँगे, खाना शुरू नहीं होगा। | jab tak aap nahin aaenge, khaana shuru nahin hoga. | The meal won't start until you come. | 'Until' needs nahin in the jab tak clause.
+c16 | اس کے باوجود انھوں نے کوشش جاری رکھی۔ | इसके बावजूद उन्होंने कोशिश जारी रखी। | iske baavajood unhonne koshish jaari rakhi. | In spite of that, they kept on trying. |
+c17 | ہو سکتا ہے کہ وہ راستہ بھول گئے ہوں۔ | हो सकता है कि वह रास्ता भूल गए हों। | ho sakta hai ki woh raasta bhool gaye hon. | It may be that they've lost their way. | ho sakta hai ki + subjunctive.
+c18 | مثال کے طور پر، یہاں کے کباب ہی لے لیجیے۔ | मिसाल के तौर पर, यहाँ के कबाब ही ले लीजिए। | misaal ke taur par, yahaan ke kabaab hi le leejiye. | Take the kebabs here, for example. |
+c19 | بات دراصل اتنی سی تھی، لیکن بڑھتی چلی گئی۔ | बात दरअसल इतनी सी थी, लेकिन बढ़ती चली गई। | baat darasal itni si thi, lekin badhti chali gayi. | It was really such a small thing, but it kept growing. | -ti chali gayi = kept on and on.
+c20 | مختصر یہ کہ ہم گھر دیر سے پہنچے۔ | मुख़्तसर यह कि हम घर देर से पहुँचे। | mukhtasar yeh ki hum ghar der se pahunche. | In short, we got home late. |
+# grammar | Trickier structures | قواعد | Where intermediate speakers plateau
+g01 | اگر آپ بتا دیتے تو میں اسٹیشن آ {جاتا/جاتی}۔ | अगर आप बता देते तो मैं स्टेशन आ {जाता/जाती}। | agar aap bata dete to main station aa {jaata/jaati}. | If you had told me, I would have come to the station. | Unreal condition: imperfect participle in both halves, no tha.
+g02 | کاش ہم کچھ دن اور رک پاتے۔ | काश हम कुछ दिन और रुक पाते। | kaash hum kuchh din aur ruk paate. | If only we could have stayed a few more days. | kaash + imperfect = regret.
+g03 | مجھے پہلے ہی پوچھ لینا چاہیے تھا۔ | मुझे पहले ही पूछ लेना चाहिए था। | mujhe pehle hi poochh lena chaahiye tha. | I should have asked beforehand. | chaahiye tha = should have (but didn't).
+g04 | اتنی مرچ مجھ سے نہیں کھائی جاتی۔ | इतनी मिर्च मुझसे नहीं खाई जाती। | itni mirch mujhse nahin khaayi jaati. | I just can't eat this much chilli. | Passive + se + nahin = inability, not refusal.
+g05 | میں نے درزی سے کرتا سلوایا۔ | मैंने दर्ज़ी से कुर्ता सिलवाया। | maine darzi se kurta silvaaya. | I had a kurta stitched by the tailor. | silna → seena → silvaana: the -vaa- causative means 'get it done'.
+g06 | ذرا بچے کو دوا پلا دیجیے۔ | ज़रा बच्चे को दवा पिला दीजिए। | zara bachche ko dawa pila deejiye. | Please give the child the medicine. | peena → pilaana: 'to make drink'.
+g07 | غصے میں میں کیا کیا کہہ {بیٹھا/بیٹھی}۔ | ग़ुस्से में मैं क्या-क्या कह {बैठा/बैठी}। | ghusse mein main kya-kya keh {baitha/baithi}. | The things I went and said in anger! | verb + baithna = did it rashly, and regret it.
+g08 | وہ یہ خبر سنتے ہی رو پڑی۔ | वह यह ख़बर सुनते ही रो पड़ी। | woh yeh khabar sunte hi ro padi. | She burst into tears the moment she heard the news. | -te hi = as soon as; ro padna = burst out crying.
+g09 | آپ کے آنے تک میں سب پکا {چکا ہوں گا/چکی ہوں گی}۔ | आपके आने तक मैं सब पका {चुका हूँगा/चुकी हूँगी}। | aapke aane tak main sab paka {chuka hoonga/chuki hoongi}. | By the time you come I'll have finished cooking everything. | chukna = already completed.
+g10 | یہاں رہتے رہتے زبان آ ہی جاتی ہے۔ | यहाँ रहते-रहते ज़बान आ ही जाती है। | yahaan rehte-rehte zabaan aa hi jaati hai. | Just by living here, the language does come to you. | Repeated participle = gradually, in the course of.
+g11 | جو کتاب آپ نے دی تھی، وہ میں نے پڑھ لی۔ | जो किताब आपने दी थी, वह मैंने पढ़ ली। | jo kitaab aapne di thi, woh maine padh li. | I've read the book you gave me. | Relative clause first, then woh picks it up.
+g12 | جتنا سوچو گے، اتنا ہی الجھو گے۔ | जितना सोचोगे, उतना ही उलझोगे। | jitna sochoge, utna hi uljhoge. | The more you think, the more tangled you'll get. |
+g13 | مجھے لکھنؤ میں رہے ہوئے ڈھائی سال ہو گئے تھے۔ | मुझे लखनऊ में रहे हुए ढाई साल हो गए थे। | mujhe Lucknow mein rahe hue dhaai saal ho gaye the. | I had been living in Lucknow for two and a half years. | dhaai = 2½; derh = 1½; saarhe teen = 3½.
+g14 | میں آپ کو فون کرنے ہی {والا تھا/والی تھی}۔ | मैं आपको फ़ोन करने ही {वाला था/वाली थी}। | main aapko phone karne hi {waala tha/waali thi}. | I was just about to call you. | -ne waala = about to.
+g15 | ہمیں کل صبح سویرے نکلنا پڑے گا۔ | हमें कल सुबह सवेरे निकलना पड़ेगा। | humein kal subah savere nikalna padega. | We'll have to leave early tomorrow morning. | padna = no choice; hai = planned; chaahiye = ought to.
+g16 | اس نے مجھے بولنے ہی نہیں دیا۔ | उसने मुझे बोलने ही नहीं दिया। | usne mujhe bolne hi nahin diya. | He simply didn't let me speak. | oblique infinitive + dena = allow.
+g17 | وہ گاتے گاتے اچانک رک گیا۔ | वह गाते-गाते अचानक रुक गया। | woh gaate-gaate achaanak ruk gaya. | He suddenly stopped mid-song. |
+g18 | یہ کام مجھ سے انجانے میں ہو گیا۔ | यह काम मुझसे अनजाने में हो गया। | yeh kaam mujhse anjaane mein ho gaya. | I did this unintentionally. | X mujhse ho gaya: 'it happened through me', avoiding blame.
+g19 | مجھے ڈر ہے کہ کہیں دیر نہ ہو جائے۔ | मुझे डर है कि कहीं देर न हो जाए। | mujhe dar hai ki kaheen der na ho jaaye. | I'm afraid we might be late. | kaheen … na + subjunctive = 'lest'.
+g20 | بیٹھے بیٹھے پاؤں سو گیا۔ | बैठे-बैठे पाँव सो गया। | baithe-baithe paanv so gaya. | My foot fell asleep from sitting so long. |
+g21 | آپ جو کہیں گے، وہی ہوگا۔ | आप जो कहेंगे, वही होगा। | aap jo kahenge, wahi hoga. | Whatever you say, that's what will be done. | wahi = woh + hi: 'that very thing'.
+g22 | وہ بیمار لگ رہے تھے، شاید سوئے نہ ہوں۔ | वह बीमार लग रहे थे, शायद सोए न हों। | woh beemaar lag rahe the, shaayad soye na hon. | He looked unwell; perhaps he hadn't slept. | shaayad pulls the subjunctive.
+g23 | ہم نے سوچا کیوں نہ آپ سے مل لیا جائے۔ | हमने सोचा क्यों न आपसे मिल लिया जाए। | humne socha kyon na aapse mil liya jaaye. | We thought, why not drop in and see you. | Impersonal passive: polite and typically Lucknow.
+g24 | بولنا تو آتا ہے، مگر لکھنا نہیں آتا۔ | बोलना तो आता है, मगर लिखना नहीं आता। | bolna to aata hai, magar likhna nahin aata. | Speaking I can do, but not writing. | mujhe X aana = to know how to.
+g25 | آپ کو کس نے بتایا کہ دکان بند ہے؟ | आपको किसने बताया कि दुकान बंद है? | aapko kisne bataaya ki dukaan band hai? | Who told you the shop is closed? | No tense-shift after ki: Urdu keeps the original 'is'.
+g26 | دیکھتے ہی دیکھتے سارا شہر بدل گیا۔ | देखते ही देखते सारा शहर बदल गया। | dekhte hi dekhte saara shehar badal gaya. | Before our very eyes the whole city changed. |
+# idioms | Muhavare | محاورے | Idioms people really use
+m01 | میری تو آنکھیں کھلی کی کھلی رہ گئیں۔ | मेरी तो आँखें खुली की खुली रह गईं। | meri to aankhen khuli ki khuli reh gayeen. | I was wide-eyed with astonishment. | X ka X reh jaana = left stuck in that state.
+m02 | اس نے میری ناک میں دم کر رکھا ہے۔ | उसने मेरी नाक में दम कर रखा है। | usne meri naak mein dam kar rakha hai. | He's driving me up the wall. |
+m03 | اب پچھتائے کیا ہوت، جب چڑیاں چگ گئیں کھیت۔ | अब पछताए क्या होत, जब चिड़ियाँ चुग गईं खेत। | ab pachhtaaye kya hot, jab chidiyaan chug gayeen khet. | No use crying over spilt milk. | 'Why repent once the birds have eaten the field?' hot is an old dialect form.
+m04 | دور کے ڈھول سہانے ہوتے ہیں۔ | दूर के ढोल सुहाने होते हैं। | door ke dhol suhaane hote hain. | The grass is always greener on the other side. | 'Distant drums sound sweet.'
+m05 | اونٹ کے منہ میں زیرہ! | ऊँट के मुँह में ज़ीरा! | oont ke munh mein zeera! | A drop in the ocean! | 'A cumin seed in a camel's mouth'; good for small portions.
+m06 | آپ تو عید کا چاند ہو گئے! | आप तो ईद का चाँद हो गए! | aap to Eid ka chaand ho gaye! | We never see you these days! | As rare as the Eid moon.
+m07 | باتوں باتوں میں وقت کا پتا ہی نہیں چلا۔ | बातों-बातों में वक़्त का पता ही नहीं चला। | baaton-baaton mein waqt ka pata hi nahin chala. | We got talking and lost all track of time. |
+m08 | دال میں کچھ کالا ہے۔ | दाल में कुछ काला है। | daal mein kuchh kaala hai. | Something's fishy. |
+m09 | وہ بات کو گول کر گیا۔ | वह बात को गोल कर गया। | woh baat ko gol kar gaya. | He dodged the question. |
+m10 | میرا دل باغ باغ ہو گیا۔ | मेरा दिल बाग़-बाग़ हो गया। | mera dil baagh-baagh ho gaya. | My heart was filled with joy. | 'My heart became garden upon garden.'
+m11 | ہاتھ کنگن کو آرسی کیا! | हाथ कंगन को आरसी क्या! | haath kangan ko aarsi kya! | The proof is right in front of you! | Often continued: padhe likhe ko faarsi kya.
+m12 | اس کی باتوں میں مت آنا۔ | उसकी बातों में मत आना। | uski baaton mein mat aana. | Don't be taken in by what he says. |
+m13 | میں اپنا سا منہ لے کر رہ {گیا/گئی}۔ | मैं अपना सा मुँह लेकर रह {गया/गई}। | main apna sa munh lekar reh {gaya/gayi}. | I was left looking foolish. |
+m14 | آم کے آم، گٹھلیوں کے دام۔ | आम के आम, गुठलियों के दाम। | aam ke aam, guthliyon ke daam. | You win both ways. | 'Mangoes as mangoes, and money for the stones.'
+m15 | سر منڈاتے ہی اولے پڑے۔ | सिर मुँडाते ही ओले पड़े। | sir mundaate hi ole pade. | Trouble struck right at the start. | 'No sooner was the head shaved than it hailed.'
+m16 | اس کا غصہ ناک پر رہتا ہے۔ | उसका ग़ुस्सा नाक पर रहता है। | uska ghussa naak par rehta hai. | He has a very short temper. |
+m17 | تم تو بال کی کھال نکالتے ہو۔ | तुम तो बाल की खाल निकालते हो। | tum to baal ki khaal nikaalte ho. | You're splitting hairs. |
+m18 | میری بات اس کے گلے نہیں اتری۔ | मेरी बात उसके गले नहीं उतरी। | meri baat uske gale nahin utri. | He couldn't swallow what I said. |
+m19 | چھوٹا منہ بڑی بات۔ | छोटा मुँह बड़ी बात। | chhota munh badi baat. | It's not my place to say this. | Say it first, humbly, before giving an opinion to an elder.
+m20 | آہستہ آہستہ گاڑی پٹری پر آ جائے گی۔ | आहिस्ता-आहिस्ता गाड़ी पटरी पर आ जाएगी। | aahista-aahista gaadi patri par aa jaayegi. | Slowly things will get back on track. |
+# opinion | Opinions & debate | رائے | Agree, disagree, hedge, persuade
+o01 | میری ناقص رائے میں یہ فیصلہ جلد بازی ہے۔ | मेरी नाक़िस राय में यह फ़ैसला जल्दबाज़ी है। | meri naaqis raaye mein yeh faisla jaldbaazi hai. | In my humble opinion this decision is hasty. | naaqis = 'defective': courteous self-deprecation.
+o02 | آپ کی بات سر آنکھوں پر، لیکن ایک پہلو اور ہے۔ | आपकी बात सर आँखों पर, लेकिन एक पहलू और है। | aapki baat sar aankhon par, lekin ek pehlu aur hai. | I fully respect what you say, but there's another side. | The model way to disagree with an elder.
+o03 | میں اس بات سے پوری طرح متفق نہیں ہوں۔ | मैं इस बात से पूरी तरह मुत्तफ़िक़ नहीं हूँ। | main is baat se poori tarah muttafiq nahin hoon. | I don't entirely agree with this. | muttafiq (Urdu) = sehmat (Hindi).
+o04 | سوال یہ ہے کہ ذمہ دار کون ہے؟ | सवाल यह है कि ज़िम्मेदार कौन है? | sawaal yeh hai ki zimmedaar kaun hai? | The question is, who is responsible? |
+o05 | اس مسئلے کا کوئی آسان حل نہیں ہے۔ | इस मसले का कोई आसान हल नहीं है। | is masle ka koi aasaan hal nahin hai. | There is no easy solution to this problem. | mas'ala → oblique mas'ale.
+o06 | مہنگائی نے عام آدمی کی کمر توڑ دی ہے۔ | महँगाई ने आम आदमी की कमर तोड़ दी है। | mehngaai ne aam aadmi ki kamar tod di hai. | Rising prices have broken the common man's back. |
+o07 | ہر سکے کے دو رخ ہوتے ہیں۔ | हर सिक्के के दो रुख़ होते हैं। | har sikke ke do rukh hote hain. | There are two sides to every coin. |
+o08 | اخبار والے تو بات کا بتنگڑ بنا دیتے ہیں۔ | अख़बार वाले तो बात का बतंगड़ बना देते हैं। | akhbaar waale to baat ka batangad bana dete hain. | The papers blow everything out of proportion. |
+o09 | تعلیم کے بغیر ترقی ممکن نہیں۔ | तालीम के बग़ैर तरक़्क़ी मुमकिन नहीं। | taaleem ke baghair taraqqi mumkin nahin. | Without education, progress isn't possible. |
+o10 | آپ بجا فرما رہے ہیں۔ | आप बजा फ़रमा रहे हैं। | aap baja farma rahe hain. | You're quite right. | baja = apt. Warmer than sahi for an elder.
+o11 | میں سمجھ {سکتا/سکتی} ہوں کہ آپ ایسا کیوں سوچتے ہیں۔ | मैं समझ {सकता/सकती} हूँ कि आप ऐसा क्यों सोचते हैं। | main samajh {sakta/sakti} hoon ki aap aisa kyon sochte hain. | I can understand why you think that way. |
+o12 | اس کا اثر آنے والی نسلوں پر پڑے گا۔ | इसका असर आने वाली नस्लों पर पड़ेगा। | iska asar aane waali naslon par padega. | This will affect the coming generations. | asar padna = to have an effect on.
+o13 | سچ پوچھیے تو مجھے یقین نہیں آتا۔ | सच पूछिए तो मुझे यक़ीन नहीं आता। | sach poochhiye to mujhe yaqeen nahin aata. | To be honest, I can't believe it. |
+o14 | زمانہ بدل گیا ہے، مگر قدریں وہی ہیں۔ | ज़माना बदल गया है, मगर क़द्रें वही हैं। | zamaana badal gaya hai, magar qadren wahi hain. | Times have changed, but the values are the same. |
+o15 | شہر پھیل رہا ہے، لیکن سہولتیں نہیں بڑھیں۔ | शहर फैल रहा है, लेकिन सहूलतें नहीं बढ़ीं। | shehar phail raha hai, lekin sahoolaten nahin badheen. | The city is spreading, but amenities haven't kept up. |
+o16 | مان لیجیے کہ آپ صحیح ہیں، تب بھی کیا بدلے گا؟ | मान लीजिए कि आप सही हैं, तब भी क्या बदलेगा? | maan leejiye ki aap sahi hain, tab bhi kya badlega? | Suppose you're right; even then, what will change? |
+# feelings | Feelings & people | جذبات | Say what you actually feel
+f01 | لکھنؤ کی بہت یاد آتی ہے۔ | लखनऊ की बहुत याद आती है। | Lucknow ki bahut yaad aati hai. | I miss Lucknow a lot. | The thing missed takes ki; the memory 'comes' to you.
+f02 | آج نہ جانے کیوں دل اداس ہے۔ | आज न जाने क्यों दिल उदास है। | aaj na jaane kyon dil udaas hai. | I don't know why, but my heart is heavy today. |
+f03 | مجھے اس بات کا بہت افسوس ہے۔ | मुझे इस बात का बहुत अफ़सोस है। | mujhe is baat ka bahut afsos hai. | I'm very sorry about this. | Sympathy or regret. For an apology use maafi chaahta hoon.
+f04 | انھیں منانے میں پورا دن لگ گیا۔ | उन्हें मनाने में पूरा दिन लग गया। | unhein manaane mein poora din lag gaya. | It took all day to win them round. | roothna = to sulk; manaana = to coax someone out of it.
+f05 | مجھے آپ پر پورا بھروسا ہے۔ | मुझे आप पर पूरा भरोसा है। | mujhe aap par poora bharosa hai. | I have complete faith in you. |
+f06 | یہ سن کر مجھے سکون ملا۔ | यह सुनकर मुझे सुकून मिला। | yeh sunkar mujhe sukoon mila. | Hearing this gave me peace. |
+f07 | اس کی بات میرے دل کو لگ گئی۔ | उसकी बात मेरे दिल को लग गई। | uski baat mere dil ko lag gayi. | What he said cut me to the heart. |
+f08 | میرا آج کہیں جانے کا جی نہیں چاہ رہا۔ | मेरा आज कहीं जाने का जी नहीं चाह रहा। | mera aaj kaheen jaane ka ji nahin chaah raha. | I don't feel like going anywhere today. | ji chaahna = to feel like.
+f09 | آپ ناحق پریشان ہو رہے ہیں۔ | आप नाहक़ परेशान हो रहे हैं। | aap naahaq pareshaan ho rahe hain. | You're worrying for nothing. | na-haq = without just cause.
+f10 | غصہ تھوک دیجیے، بات ختم کیجیے۔ | ग़ुस्सा थूक दीजिए, बात ख़त्म कीजिए। | ghussa thook deejiye, baat khatm keejiye. | Let go of your anger and let the matter rest. |
+f11 | حوصلہ رکھیے، سب ٹھیک ہو جائے گا۔ | हौसला रखिए, सब ठीक हो जाएगा। | hausla rakhiye, sab theek ho jaayega. | Keep your spirits up, everything will be all right. |
+f12 | اللہ انھیں جنت نصیب کرے۔ | अल्लाह उन्हें जन्नत नसीब करे। | Allah unhein jannat naseeb kare. | May God grant them paradise. | Condolence among Muslims. Among Hindus: Bhagwan unki aatma ko shaanti de.
+f13 | مبارک ہو! منہ میٹھا کروائیے۔ | मुबारक हो! मुँह मीठा करवाइए। | mubaarak ho! munh meetha karvaaiye. | Congratulations! Now treat us to sweets. |
+f14 | بچپن کی یادیں تازہ ہو گئیں۔ | बचपन की यादें ताज़ा हो गईं। | bachpan ki yaaden taaza ho gayeen. | It brought back memories of childhood. |
+f15 | ان دونوں کی آپس میں نہیں بنتی۔ | उन दोनों की आपस में नहीं बनती। | un donon ki aapas mein nahin banti. | Those two don't get along. | X ki Y se banna = to get along.
+f16 | مجھے تم سے یہ امید نہیں تھی۔ | मुझे तुमसे यह उम्मीद नहीं थी। | mujhe tumse yeh ummeed nahin thi. | I didn't expect this from you. |
+# shehar | City life | شہر | Autos, bazaars, kebabs, repairs
+s01 | بھائی صاحب، چوک چلیں گے؟ کتنا لیں گے؟ | भाई साहब, चौक चलेंगे? कितना लेंगे? | bhai saahab, Chowk chalenge? kitna lenge? | Brother, will you go to Chowk? How much will you charge? | Drivers too get aap in Lucknow.
+s02 | ذرا مناسب دام لگائیے، ہم تو پرانے گاہک ہیں۔ | ज़रा मुनासिब दाम लगाइए, हम तो पुराने गाहक हैं। | zara munaasib daam lagaaiye, hum to puraane gaahak hain. | Give us a fair price, we're old customers. |
+s03 | یہ ہاتھ کی کڑھائی ہے یا مشین کی؟ | यह हाथ की कढ़ाई है या मशीन की? | yeh haath ki kadhaai hai ya machine ki? | Is this embroidery by hand or by machine? | The question to ask for chikan work.
+s04 | کباب تو منہ میں رکھتے ہی گھل گئے۔ | कबाब तो मुँह में रखते ही घुल गए। | kabaab to munh mein rakhte hi ghul gaye. | The kebabs melted the moment they touched my tongue. | Said of galawat ke kabaab.
+s05 | نل سے پانی ٹپک رہا ہے، کسی کو بھیج دیجیے۔ | नल से पानी टपक रहा है, किसी को भेज दीजिए। | nal se paani tapak raha hai, kisi ko bhej deejiye. | The tap is dripping; please send someone. |
+s06 | آگے سے داہنے مڑ کر سیدھے چلے جائیے۔ | आगे से दाहिने मुड़कर सीधे चले जाइए। | aage se daahine mudkar seedhe chale jaaiye. | Turn right up ahead and go straight. | Lucknow says daahine as often as daayen.
+s07 | آج راستے میں بہت جام ملا۔ | आज रास्ते में बहुत जाम मिला। | aaj raaste mein bahut jaam mila. | There was a lot of traffic on the way today. |
+s08 | گرمی کے مارے برا حال ہے۔ | गर्मी के मारे बुरा हाल है। | garmi ke maare bura haal hai. | I'm in a terrible state from the heat. | ke maare = because of (something unpleasant).
+s09 | اس کا کپڑا دھونے پر سکڑے گا تو نہیں؟ | इसका कपड़ा धोने पर सिकुड़ेगा तो नहीं? | iska kapda dhone par sikudega to nahin? | This fabric won't shrink in the wash, will it? | … to nahin? seeks reassurance.
+s10 | شام ہوتے ہی حضرت گنج میں رونق ہو جاتی ہے۔ | शाम होते ही हज़रतगंज में रौनक़ हो जाती है। | shaam hote hi Hazratganj mein raunaq ho jaati hai. | As evening falls, Hazratganj comes alive. | Strolling there is 'ganjing'.
+s11 | دو پلیٹ بریانی بندھوا دیجیے، گھر لے جانی ہے۔ | दो प्लेट बिरयानी बँधवा दीजिए, घर ले जानी है। | do plate biryaani bandhva deejiye, ghar le jaani hai. | Please pack two plates of biryani, we're taking it home. | jaani agrees with biryaani (feminine).
+s12 | ڈاکٹر صاحب، دو دن سے بخار اتر نہیں رہا۔ | डॉक्टर साहब, दो दिन से बुख़ार उतर नहीं रहा। | doctor saahab, do din se bukhaar utar nahin raha. | Doctor, the fever hasn't gone down for two days. | Fever 'climbs' (chadhna) and 'comes down' (utarna).
+s13 | کرائے میں بجلی پانی شامل ہے یا الگ سے دینا ہوگا؟ | किराए में बिजली-पानी शामिल है या अलग से देना होगा? | kiraaye mein bijli-paani shaamil hai ya alag se dena hoga? | Are power and water included in the rent, or paid separately? |
+s14 | سردیوں میں نمش ضرور کھائیے گا۔ | सर्दियों में निमिश ज़रूर खाइएगा। | sardiyon mein nimish zaroor khaaiyega. | Do be sure to eat nimish in winter. | Nimish (or makkhan malai): saffron milk foam sold on winter mornings.
+s15 | کھلے پیسے نہیں ہیں، آن لائن لے لیں گے؟ | खुले पैसे नहीं हैं, ऑनलाइन ले लेंगे? | khule paise nahin hain, online le lenge? | I don't have change; will you take it online? |
+s16 | یہ گلی آگے سے بند تو نہیں ہے؟ | यह गली आगे से बंद तो नहीं है? | yeh gali aage se band to nahin hai? | This lane isn't a dead end, is it? |
+# register | Urdu ↔ Hindi register | لہجہ | The same idea, in the more Urdu way
+r01 | میں آپ کا منتظر {رہوں گا/رہوں گی}۔ | मैं आपका मुंतज़िर {रहूँगा/रहूँगी}। | main aapka muntazir {rahoonga/rahoongi}. | I'll be waiting for you. | Hindi: prateeksha karna. Everyday: intezaar karna.
+r02 | آپ کی مدد کا بے حد شکریہ۔ | आपकी मदद का बेहद शुक्रिया। | aapki madad ka behad shukriya. | Thank you so much for your help. | Hindi: sahaayata, dhanyavaad.
+r03 | مجھے آپ سے ایک ضروری گزارش کرنی ہے۔ | मुझे आपसे एक ज़रूरी गुज़ारिश करनी है। | mujhe aapse ek zaroori guzaarish karni hai. | I have an important request to make of you. | Hindi: aavashyak nivedan.
+r04 | یہ ہماری مشترکہ تہذیب کی علامت ہے۔ | यह हमारी मुश्तरका तहज़ीब की अलामत है। | yeh hamaari mushtarka tehzeeb ki alaamat hai. | This is a symbol of our shared culture. | Hindi: saajhi sanskriti ka prateek. Cf. Ganga-Jamuni tehzeeb.
+r05 | آپ کی غیر موجودگی میں ایک صاحب آئے تھے۔ | आपकी ग़ैर-मौजूदगी में एक साहब आए थे। | aapki ghair-maujoodgi mein ek saahab aaye the. | A gentleman came while you were away. | ghair- is the Urdu 'non-'. Hindi: anupasthiti.
+r06 | انھوں نے ہماری دعوت قبول کر لی۔ | उन्होंने हमारी दावत क़ुबूल कर ली। | unhonne hamaari daavat qubool kar li. | They accepted our invitation. | Hindi: nimantran sweekaar karna.
+r07 | اس لفظ کا صحیح تلفظ کیا ہے؟ | इस लफ़्ज़ का सही तलफ़्फ़ुज़ क्या है? | is lafz ka sahi talaffuz kya hai? | What is the correct pronunciation of this word? | Hindi: shabd, uchchaaran.
+r08 | یہ واقعہ تقریباً سو سال پرانا ہے۔ | यह वाक़िआ तक़रीबन सौ साल पुराना है। | yeh waaqia taqreeban sau saal puraana hai. | This event is about a hundred years old. | -an marks adverbs: taqreeban, fauran, yaqeenan. Hindi: ghatna, lagbhag.
+r09 | اگر آپ مناسب سمجھیں تو کل ملاقات کر لیں۔ | अगर आप मुनासिब समझें तो कल मुलाक़ात कर लें। | agar aap munaasib samjhen to kal mulaaqaat kar len. | If you think it suitable, let's meet tomorrow. | Hindi: uchit, bhent.
+r10 | موسم خوشگوار ہے، چہل قدمی کے لیے چلیں؟ | मौसम ख़ुशगवार है, चहलक़दमी के लिए चलें? | mausam khushgawaar hai, chahalqadmi ke liye chalen? | The weather is lovely; shall we go for a stroll? | chahal-qadmi = 'forty steps'.
+r11 | میں اس موضوع پر زیادہ معلومات نہیں {رکھتا/رکھتی}۔ | मैं इस मौज़ू पर ज़्यादा मालूमात नहीं {रखता/रखती}। | main is mauzu par zyaada maaloomaat nahin {rakhta/rakhti}. | I don't know much about this subject. | Hindi: vishay, jaankaari. maaloomaat is an Arabic plural.
+r12 | براہِ کرم خاموشی اختیار کیجیے۔ | बराह-ए-करम ख़ामोशी इख़्तियार कीजिए। | baraah-e-karam khaamoshi ikhtiyaar keejiye. | Kindly maintain silence. | Hindi: kripya shaanti banaaye rakhen.
+r13 | ہمیں اپنے بزرگوں کا احترام کرنا چاہیے۔ | हमें अपने बुज़ुर्गों का एहतराम करना चाहिए। | humein apne buzurgon ka ehtaraam karna chaahiye. | We should respect our elders. | Everyday: izzat. Hindi: sammaan, aadar.
+r14 | آپ کی صحت کیسی ہے؟ اب طبیعت بحال ہے؟ | आपकी सेहत कैसी है? अब तबीअत बहाल है? | aapki sehat kaisi hai? ab tabiat bahaal hai? | How is your health? Are you recovered now? | Hindi: swaasthya. tabiat is feminine.
+# poetry | Sher-o-shayari | شاعری | Couplets worth knowing by heart
+p01 | ابتدائے عشق ہے روتا ہے کیا، آگے آگے دیکھیے ہوتا ہے کیا | इब्तिदा-ए-इश्क़ है रोता है क्या, आगे-आगे देखिए होता है क्या | ibtida-e-ishq hai rota hai kya, aage-aage dekhiye hota hai kya | It is only love's beginning, why do you weep? Wait and see what happens further on. | Traditionally attributed to Mir Taqi Mir, who spent his last decades in Lucknow. Quoted whenever someone complains too early.
+p02 | پتا پتا بوٹا بوٹا حال ہمارا جانے ہے، جانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے | पत्ता-पत्ता बूटा-बूटा हाल हमारा जाने है, जाने न जाने गुल ही न जाने बाग़ तो सारा जाने है | patta-patta boota-boota haal hamaara jaane hai, jaane na jaane gul hi na jaane baagh to saara jaane hai | Every leaf, every shrub knows my state; if only the rose does not know, the whole garden does. | Mir. jaane hai is the old form of jaanta hai.
+p03 | ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے، بہت نکلے مرے ارمان لیکن پھر بھی کم نکلے | हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले, बहुत निकले मिरे अरमान लेकिन फिर भी कम निकले | hazaaron khwaahishen aisi ki har khwaahish pe dam nikle, bahut nikle mire armaan lekin phir bhi kam nikle | Thousands of desires, each worth dying for; many of my longings were fulfilled, and still too few. | Ghalib. The khw- in khwaahish is pronounced khaa-.
+p04 | ہم کو معلوم ہے جنت کی حقیقت لیکن، دل کے خوش رکھنے کو غالب یہ خیال اچھا ہے | हमको मालूम है जन्नत की हक़ीक़त लेकिन, दिल के ख़ुश रखने को ग़ालिब यह ख़याल अच्छा है | humko maaloom hai jannat ki haqeeqat lekin, dil ke khush rakhne ko Ghalib yeh khayaal achchha hai | I know the truth about paradise, but to keep the heart happy, Ghalib, it is a nice idea. | Ghalib. Quoted wryly about any comforting fiction.
+p05 | سن تو سہی جہاں میں ہے تیرا فسانہ کیا، کہتی ہے تجھ کو خلقِ خدا غائبانہ کیا | सुन तो सही जहाँ में है तेरा फ़साना क्या, कहती है तुझको ख़ल्क़-ए-ख़ुदा ग़ायबाना क्या | sun to sahi jahaan mein hai tera fasaana kya, kehti hai tujhko khalq-e-khuda ghaayabaana kya | Just listen to what your story is out in the world, what God's people say of you in your absence. | Khwaja Haidar Ali Aatish, a master of the Lucknow school.
+p06 | عشق نے غالب نکما کر دیا، ورنہ ہم بھی آدمی تھے کام کے | इश्क़ ने ग़ालिब निकम्मा कर दिया, वरना हम भी आदमी थे काम के | ishq ne Ghalib nikamma kar diya, warna hum bhi aadmi the kaam ke | Love has made me useless, Ghalib; otherwise I too was a man of some worth. | Ghalib. Good for laughing at yourself.

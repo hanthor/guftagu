@@ -1,0 +1,89 @@
+package app.guftagu
+
+import kotlin.random.Random
+
+/** LISTEN: hear Urdu, get the meaning. SPEAK: see English, say the Urdu. */
+enum class Mode(val tag: String) { LISTEN("L"), SPEAK("P") }
+data class Card(val phrase: Phrase, val mode: Mode, val isNew: Boolean) { val key get() = "${phrase.id}:${mode.tag}" }
+
+object Queue {
+    const val MAX_REVIEWS = 40
+
+    /**
+     * Today's cards. Meaning comes before production: the SPEAK card of a phrase opens a day or more after its
+     * LISTEN card was first passed. New phrases are drawn from all decks in turn so topics stay interleaved.
+     */
+    fun build(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, introducedToday: Int,
+              newPerDay: Int, today: Long, random: Random = Random(today)): List<Card> {
+        val due = memory.filter { it.value.due <= today }.entries
+            .sortedBy { Fsrs.recall(it.value, today) }
+            .mapNotNull { (k, _) ->
+                val p = content.phrases[k.substringBefore(':')] ?: return@mapNotNull null
+                Card(p, Mode.entries.first { it.tag == k.substringAfter(':') }, false)
+            }
+        val opened = memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
+            val p = content.phrases[k.substringBefore(':')] ?: return@mapNotNull null
+            Card(p, Mode.SPEAK, false).takeIf { it.key !in memory }
+        }
+        // Never show both sides of one phrase on the same day: one gives away the other.
+        val reviews = (due + opened).distinctBy { it.phrase.id }
+            .filter { c -> Mode.entries.none { m -> m != c.mode && memory["${c.phrase.id}:${m.tag}"]?.last == today } }
+            .take(MAX_REVIEWS).shuffled(random)
+        val fresh = newPhrases(content, memory, playedDialogues).take((newPerDay - introducedToday).coerceAtLeast(0))
+            .map { Card(it, Mode.LISTEN, true) }
+        return weave(reviews, fresh)
+    }
+
+    fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>): List<Phrase> {
+        fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory }
+        val talk = unseen(playedDialogues.flatMap { content.talkPhrases[it].orEmpty() })
+        val lists = content.decks.map { unseen(it.phrases) }
+        val rest = (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
+        // At most a couple of dialogue lines a day, so the decks keep moving too.
+        return talk.take(2) + rest + talk.drop(2)
+    }
+
+    private fun weave(a: List<Card>, b: List<Card>): List<Card> {
+        if (b.isEmpty()) return a
+        val gap = a.size / b.size
+        val it = a.iterator()
+        return buildList {
+            b.forEach { n -> repeat(gap) { _ -> if (it.hasNext()) add(it.next()) }; add(n) }
+            it.forEach { add(it) }
+        }
+    }
+}
+
+/** Compares what the recogniser heard with the model answer, word by word and forgiving of spelling. */
+object Match {
+    data class Result(val heard: String, val words: List<Pair<String, Boolean>>) {
+        val score get() = if (words.isEmpty()) 0f else words.count { it.second }.toFloat() / words.size
+    }
+
+    fun compare(heard: String, line: Line): Result {
+        val target = if (heard.any { it in '\u0900'..'\u097F' }) line.hi else if (heard.any { it in '\u0600'..'\u06FF' }) line.ur else line.ro
+        val pool = heard.split(SPLIT).map(::fold).filter { it.isNotEmpty() }.toMutableList()
+        val words = target.split(SPLIT).filter { it.isNotBlank() && fold(it).isNotEmpty() }.map { word ->
+            val f = fold(word)
+            val hit = pool.withIndex().maxByOrNull { similarity(f, it.value) }?.takeIf { similarity(f, it.value) >= 0.7 }
+            if (hit != null) pool.removeAt(hit.index)
+            word to (hit != null)
+        }
+        return Result(heard, words)
+    }
+
+    private val SPLIT = Regex("[\\s\\-]+")
+
+    fun fold(s: String): String = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD)
+        .replace(Regex("[\\u064B-\\u0655\\u0670\\u093C]"), "")   // Urdu vowel marks, nuqta
+        .replace('\u0901', '\u0902').replace('ي', 'ی').replace('ك', 'ک').replace('ى', 'ی')
+        .replace("ھ", "ہ").replace('ه', 'ہ')
+        .filter { it.isLetterOrDigit() || it in '\u0900'..'\u0963' }
+
+    private fun similarity(a: String, b: String): Double {
+        val m = Array(a.length + 1) { i -> IntArray(b.length + 1) { j -> if (i == 0) j else if (j == 0) i else 0 } }
+        for (i in 1..a.length) for (j in 1..b.length)
+            m[i][j] = minOf(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+        return 1.0 - m[a.length][b.length].toDouble() / maxOf(a.length, b.length, 1)
+    }
+}
