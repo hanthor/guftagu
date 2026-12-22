@@ -1,5 +1,9 @@
 # Changes
 
+## 1.6.3
+
+- 98 more recordings, about four hours, mostly from Lucknow, Hardoi, Sitapur and Ayodhya. They come from the Hindi archives, keeping only talk that sounds like everyday Hindustani. Find them in Library, More recordings, Find packs to download.
+
 ## 1.6.2
 
 - Six YouTube videos in Out in the world: a Lucknow storyteller, a nawab's memories, Old Delhi's last qalai-walas, a small home in Delhi, a Mumbai taxi driver, and Hyderabadis on themselves.

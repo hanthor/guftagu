@@ -74,6 +74,6 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 
 ## Credits
 
-- Recordings and Urdu transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
+- Recordings and transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
 - Fonts: Noto Nastaliq Urdu and Mukta, SIL Open Font License (see `licenses/`).
 - Pack Devanagari is generated with help from [Wiktionary](https://www.wiktionary.org) (via [kaikki.org](https://kaikki.org)), [OPUS](https://opus.nlpl.eu) and [Tatoeba](https://tatoeba.org). None of that data is included here.

@@ -64,6 +64,7 @@ def indicvoices(src, sound=True):
             seg = sorted((x['start'], x['end'], i, NASTALIQ.text(h)[0], h) for i, m in enumerate(metas) for x in m['normalized'] for h in [tidy_hindi(x['text'])])
             # Speech full of words Urdu doesn't know is formal Hindi or a regional language, not everyday Hindustani.
             if NASTALIQ.text(' '.join(s[4] for s in seg))[1] > 0.06: return None
+            if topic == 'The Urdu language': return None   # here they talk about Hindi
             p = ''
         else: seg = sorted((x['start'], x['end'], i, tidy(x['text']), '') for i, m in enumerate(metas) for x in m['verbatim'])
         return Recording(name, wavs, d['audio_raw_duration'], [s for s in seg if s[3]], topic, p if re.search('[\u0600-\u06ff]', p) and len(p) < 170 else '',
@@ -244,7 +245,10 @@ def main():
             if o.source == '-': [os.remove(w) for w in r.wavs]
             continue
         cut = lengths[len(chosen) % 6]
-        if cut and len(r.wavs) == 1: r = excerpt(r, cut)
+        if cut and len(r.wavs) == 1:
+            short = excerpt(r, cut)
+            # Some speakers pause after a word or two; an opening like that isn't worth hearing alone.
+            if short.segments[-1][1] - short.segments[0][0] >= 6 and sum(len(s[3].split()) for s in short.segments) >= 10: r = short
         topics[r.topic] += 1; chosen.append(r)
     work = tempfile.mkdtemp()
     def one(r):
