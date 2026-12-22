@@ -58,8 +58,8 @@ import java.util.Locale
 private val STEPS = listOf("under 15 seconds", "up to 35 seconds", "about a minute", "a minute and a half", "two minutes")
 private const val LAST_STEP = 6
 
-/** Who is talking: "Man, 18-30". */
-@Composable fun who(c: Clip) = c.who.split(", ").map { tr(it) }.joinToString(", ")
+/** Who is talking: "Man · 18-30". The marks keep an age from turning round in right-to-left text. */
+@Composable fun who(c: Clip) = c.who.split(", ").map { if (it[0].isDigit()) "\u2066$it\u2069" else tr(it) }.joinToString(" · ")
 
 /** Least recently finished first; never-finished ones come first, in book order. */
 private fun next(store: Store, ids: List<String>): String =
