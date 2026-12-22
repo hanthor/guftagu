@@ -6,7 +6,7 @@ Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level.
 
 **Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
-**More recordings** come as packs, added from a file or downloaded. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+**More recordings** come as packs. In the app, open Library, More recordings, Find packs to download, or add one from a file. The app goes online for packs only when you ask it to. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
 **Talking with an agent**: [agent/](agent/README.md) is an MCP server that lets an assistant discuss the recordings with you, or put you on one side of a real call.
 

@@ -54,6 +54,15 @@ class PacksTest {
         assertTrue(runCatching { spoilt.download(offer) }.isFailure); assertTrue(spoilt.installed.isEmpty())
     }
 
+    /** Downloads the published packs with the app's own code. Slow and online, so only on request: GUFTAGU_LIVE=1 gradle testDebugUnitTest --tests "*published*" */
+    @Test fun publishedPacksDownload() {
+        org.junit.Assume.assumeTrue(System.getenv("GUFTAGU_LIVE") != null)
+        val packs = Packs(tmp.newFolder())
+        val offers = packs.offers(BuildConfig.CATALOG)
+        assertTrue(offers.isNotEmpty())
+        offers.forEach { o -> assertEquals(o.id, o.clips, packs.download(o).clips.size); println("downloaded ${o.id}, ${o.bytes} bytes") }
+    }
+
     @Test fun plainHttpIsRefused() { assertTrue(runCatching { Packs(tmp.newFolder()).offers("http://example.org/catalog.json") }.exceptionOrNull() is IOException) }
 
     /** With 300 library recordings the suggested length keeps rising after the built-in ones are done. */

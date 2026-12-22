@@ -2,7 +2,7 @@
 """Turns a speech dataset into Guftagu packs: picks good recordings, trims and compresses them, and writes one zip per pack.
 
   harvest.py indicvoices <folder> --model m.pickle --pack lucknow --title Lucknow --state "Uttar Pradesh" --district Lucknow --out dist
-  harvest.py retext <model.pickle> <pack.zip>...     harvest.py catalog <folder of packs>
+  harvest.py retext <model.pickle> <pack.zip>...     harvest.py catalog <folder of packs> [<catalog.json> <base address>]
   curl -s https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
 
 With "-" the archive is read as a stream and only chosen recordings touch the disk, so size is no obstacle.
@@ -165,18 +165,18 @@ def retext(paths, model):
             for n, b in files.items(): z.writestr(n, b)
         os.replace(path + '.new', path); print(path, 'version', info['version'])
 
-def catalog(folder):
-    """Writes catalog.json, the list the app downloads, beside the packs it describes."""
+def catalog(folder, out=None, base=''):
+    """Writes catalog.json, the list the app downloads. [base] is the address the packs are served from; empty means beside the list."""
     packs = []
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
         b = open(os.path.join(folder, f), 'rb').read(); i = json.loads(zipfile.ZipFile(io.BytesIO(b)).read('pack.json'))
-        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': f, 'sha256': hashlib.sha256(b).hexdigest()})
-    json.dump({'packs': packs}, open(os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
+        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + f, 'sha256': hashlib.sha256(b).hexdigest()})
+    json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
 def main():
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
-    if sys.argv[1:2] == ['catalog']: return catalog(sys.argv[2])
+    if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])
     ap = argparse.ArgumentParser(); add = ap.add_argument
     add('dataset', choices=['indicvoices']); add('source'); add('--model', required=True); add('--pack', required=True); add('--title', required=True)
     add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
