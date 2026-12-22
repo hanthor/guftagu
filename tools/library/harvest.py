@@ -41,7 +41,7 @@ def tidy(t):
 
 def tidy_hindi(t):
     # Fillers and noises are tagged, and English words follow in brackets.
-    t = re.sub(r'\[[^\]]*\]|<[^>]*>', ' ', t)
+    t = re.sub(r'\[[^\]]*\]|<[^>]*>|\([^)]*\)|[A-Za-z<>]+', ' ', t)
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', re.sub('[\u200b-\u200f]', '', t))).strip(' ।,')
 
 NASTALIQ = None   # set by --nastaliq; needed only for recordings filed as Hindi

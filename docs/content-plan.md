@@ -40,15 +40,15 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-On 22 December 2026 the 14 packs hold 1,215 recordings, 23.1 hours. The thinnest units:
+On 22 December 2026 the 15 packs hold 1,253 recordings, 24.3 hours. The thinnest units:
 
 | Unit | Checked | Library | Left in the archives, before the sound check |
 |---|---|---|---|
 | Come in, sit down | 1 | 0 | 0 |
 | Hearts and quarrels | 0 | 0 | 0 |
-| How are you feeling? | 1 | 32 | 58 |
+| How are you feeling? | 1 | 33 | 58 |
 | Leaving, slowly | 0 | 42 | 88 |
-| With respect, I disagree | 1 | 72 | 136 |
+| With respect, I disagree | 1 | 80 | 136 |
 
 The first two can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Every other unit now has over 30 library recordings, so checked recordings are the next gap.
 
@@ -56,7 +56,7 @@ The first two can't be filled from the datasets we know: nobody in them receives
 
 Part of IndicVoices has been surveyed: archives `v1`, `v2`, `v4` and `v5`, not all to the end. Beyond the packs they hold about 2,800 recordings that pass the filter on their transcripts, 56 hours. Many of those will fail on noise, which is only judged at harvest. By far the largest archive, `v3` (61 GB), hasn't been surveyed.
 
-**The Hindi archives** hold everyday Hindustani too, filed as Hindi. The first three packs from them (ids ending in `-hindi`) came from part of `v5`: of about 700 unscripted recordings from Lucknow, Hardoi, Sitapur, Ayodhya and New Delhi, 98 were used. The filter drops formal Hindi, by the share of words Urdu doesn't know. Hindi `v1` to `v4` haven't been harvested.
+**The Hindi archives** hold everyday Hindustani too, filed as Hindi. The packs with `-hindi` in their id came from `v5` and `v6`, keeping people from Lucknow, Hardoi, Sitapur, Ayodhya and New Delhi: 136 recordings passed. Both archives are now used up for those places; they also hold many people from Azamgarh, Mau, Pratapgarh, Bihar, Madhya Pradesh and Rajasthan. The filter drops formal Hindi, by the share of words Urdu doesn't know. Hindi `v1` to `v4` haven't been harvested.
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
 
@@ -66,7 +66,7 @@ Every pack is titled with the place its speakers are from, and **Library → Mor
 
 | Place | Where it stands |
 |---|---|
-| Lucknow | 383 recordings, 7.4 hours |
+| Lucknow | 384 recordings, 7.4 hours |
 | Delhi | 226 recordings, 3.5 hours |
 | Hyderabad | 92 recordings, 1.4 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
 | Mumbai | **No source yet.** The archives surveyed so far have Maharashtra speakers only from Nashik, which isn't Mumbai's speech, so they shouldn't carry its name. The biggest archive, `v3`, hasn't been surveyed |
