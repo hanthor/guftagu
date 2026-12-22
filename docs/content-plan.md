@@ -96,7 +96,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 1. **Survey `v3`** and harvest what it adds, including any Mumbai speakers. No new code or permission is needed.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
-3. **Let listeners report a bad recording** from the app, kept on the phone and shared only if they choose. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
+3. **Let listeners report a bad recording** and rate how hard it was. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
 4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.
 5. **Record our own.** Open datasets have almost no arguments, apologies, gossip or poetry, and little from Lucknow. Friends there can fill exactly those gaps: two people, one situation from the unit, two or three minutes. This is the only source for Hearts and quarrels.
 
