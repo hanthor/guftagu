@@ -40,20 +40,21 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-On 22 December 2026 the five published packs hold 363 recordings, 8.2 hours. The thinnest units:
+On 22 December 2026 the 11 packs hold 1,117 recordings, 19.1 hours. The thinnest units:
 
-| Unit | Checked | Library | Found by survey |
+| Unit | Checked | Library | Left in the archives, before the sound check |
 |---|---|---|---|
 | Come in, sit down | 1 | 0 | 0 |
 | Hearts and quarrels | 0 | 0 | 0 |
-| Leaving, slowly | 0 | 4 | 85 |
-| Rivers, weather, seasons | 2 | 10 | 109 |
-| How are you feeling? | 1 | 14 | 46 |
-| With respect, I disagree | 1 | 18 | 119 |
+| How are you feeling? | 1 | 32 | 58 |
+| Leaving, slowly | 0 | 42 | 88 |
+| With respect, I disagree | 1 | 54 | 136 |
+
+The first two can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Every other unit now has over 30 library recordings, so checked recordings are the next gap.
 
 ## Where more comes from
 
-Part of IndicVoices has been surveyed: archives `v1`, `v2`, `v4` and `v5`, not all to the end. They hold at least 2,257 more recordings that pass the filter on their transcripts, about 45 hours. Sound quality isn't judged until harvest, so fewer will survive. By far the largest archive, `v3` (61 GB), hasn't been surveyed.
+Part of IndicVoices has been surveyed: archives `v1`, `v2`, `v4` and `v5`, not all to the end. Beyond the packs they hold about 2,800 recordings that pass the filter on their transcripts, 56 hours. Many of those will fail on noise, which is only judged at harvest. By far the largest archive, `v3` (61 GB), hasn't been surveyed.
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
 
@@ -63,9 +64,9 @@ Every pack is titled with the place its speakers are from, and **Library → Mor
 
 | Place | Where it stands |
 |---|---|
-| Lucknow | A pack of 7 recordings. Archive `v1` has 339 that pass the filter on their transcripts, about 7 hours |
-| Delhi | A pack, with many more recordings surveyed |
-| Hyderabad | No pack yet. Archive `v2` has at least 331 that pass the filter on their transcripts, about 6 hours |
+| Lucknow | 333 recordings, 5.3 hours |
+| Delhi | 219 recordings, 3.4 hours |
+| Hyderabad | 92 recordings, 1.4 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
 | Mumbai | **No source yet.** The archives surveyed so far have Maharashtra speakers only from Nashik, which isn't Mumbai's speech, so they shouldn't carry its name. The biggest archive, `v3`, hasn't been surveyed |
 
 A place says where someone lives, not how they speak. IndicVoices speakers often answer formally, so a pack may hold little of what makes Hyderabadi or Bambaiya Hindi distinct. To teach a dialect properly each one also needs:
@@ -93,7 +94,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 ## Order of work
 
-1. **Fill the thin units from IndicVoices.** No new code or permission is needed.
+1. **Survey `v3`** and harvest what it adds, including any Mumbai speakers. No new code or permission is needed.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
 3. **Let listeners report a bad recording** from the app, kept on the phone and shared only if they choose. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
 4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.

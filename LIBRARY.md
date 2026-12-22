@@ -8,7 +8,7 @@ Figures are from the sources linked, looked up in December 2026.
 
 | Source | What it holds | Licence | Verdict |
 |---|---|---|---|
-| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** UP, Delhi, Hyderabad and Bihar are covered, Lucknow thinly, Mumbai not found yet |
+| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow, the rest of UP, Delhi, Hyderabad and Bihar are covered; no Mumbai speakers found yet |
 | [Project Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) (IISc, ARTPARK, Google) | About 31,000 hours of people describing pictures, 165 districts, about 2,100 hours transcribed ([paper](https://arxiv.org/html/2603.28714v3)) | CC BY 4.0 | **Best next step.** You must accept its terms on Hugging Face with your own account first |
 | [Common Voice](https://mozilladatacollective.com/datasets/cmu5x1w3400cyo107st8cgsoq) Urdu | About 295 hours, 80 validated; single sentences read aloud | CC0 | Good for short drills, not for listening practice |
 | FLEURS Urdu | Short read sentences | CC BY 4.0 | As above |

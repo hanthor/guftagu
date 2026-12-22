@@ -144,7 +144,7 @@ def block(r, a, z, model):
         if s >= z - .2: continue
         tag = 'AB'[side] + ': ' if r.roles else ''
         hi, u = model.text(ur); unknown += u * (e - s)
-        lines.append(f'= {max(0, s - a - .1):.2f} | {min(e - a + .1, z - a):.2f} | {tag}{ur} | {tag}{hi} | | ')
+        lines.append(f'= {max(0, s - a - .1):.2f} | {min(e - a + .1, round(z - a, 1)):.2f} | {tag}{ur} | {tag}{hi} | | ')
     return ident, '\n'.join(lines), unknown / sum(e - s for s, e, _, _ in r.segments)
 
 def retext(paths, model):

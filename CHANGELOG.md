@@ -5,6 +5,7 @@
 - The app is now a course: 13 units, each on one theme, that bring phrases, real recordings, a conversation, a story and speaking together. Today works through them in order, or you can pick any unit.
 - A teacher speaks the instructions in everyday Urdu and plays each phrase, story and recording for you, even with English on screen. Tap the teacher at the top to hear and read it again, or turn it off in Settings. It uses your phone's own voice.
 - Out in the world: assignments for advanced learners. Listen to a podcast or drama elsewhere, then come back and answer questions about it aloud.
+- Three times as many recordings to download: 1,117 in all, with 333 from Lucknow and the first from Hyderabad.
 - Choose whose Urdu you hear: turn each place's recordings on or off in the library.
 - Recordings from packs join the unit they belong to by themselves.
 - A new Reading tab teaches you to read Devanagari and Nastaliq, a few letters at a time, through words you already know by ear.
