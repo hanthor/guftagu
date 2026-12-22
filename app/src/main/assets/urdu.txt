@@ -506,7 +506,6 @@ Nothing | کچھ نہیں | कुछ नहीं
 To come to the shop | دکان پر آئے گی | दुकान पर आएगी
 To buy a kilo of crabs | ایک کلو کریبس لے گی | एक किलो क्रैब्स लेगी
 To try another seller | کسی اور سے پوچھے گی | किसी और से पूछेगी
-
 # app
 Play | سنیے | सुनिए
 Stop | روکیے | रोकिए
@@ -930,3 +929,8 @@ Everything right first time | سب کچھ پہلی بار میں ٹھیک | स�
 Missed words come first in Mixed practice. | چھوٹے ہوئے لفظ ملی جلی مشق میں پہلے آئیں گے۔ | छूटे हुए लफ़्ज़ मिली-जुली मश्क़ में पहले आएँगे।
 At the start, in the middle, at the end | شروع میں، بیچ میں، آخر میں | शुरू में, बीच में, आख़िर में
 Alone, and after another letter | اکیلا، اور دوسرے حرف کے بعد | अकेला, और दूसरे हर्फ़ के बाद
+I can already read | مجھے پڑھنا آتا ہے | मुझे पढ़ना आता है
+Leave both off if you're learning both. | دونوں سیکھ رہے ہیں تو دونوں خالی چھوڑ دیجیے۔ | दोनों सीख रहे हैं तो दोनों ख़ाली छोड़ दीजिए।
+You're learning Nastaliq. Lessons give the answers in Devanagari. | آپ نستعلیق سیکھ رہے ہیں۔ سبق میں جواب دیوناگری میں ہوں گے۔ | आप नस्तालीक़ सीख रहे हैं। सबक़ में जवाब देवनागरी में होंगे।
+You're learning Devanagari. Lessons give the answers in Nastaliq. | آپ دیوناگری سیکھ رہے ہیں۔ سبق میں جواب نستعلیق میں ہوں گے۔ | आप देवनागरी सीख रहे हैं। सबक़ में जवाब नस्तालीक़ में होंगे।
+You read both, so Today won't suggest reading lessons. | آپ دونوں پڑھ لیتے ہیں، اس لیے آج کے حصے میں پڑھنے کا سبق نہیں آئے گا۔ | आप दोनों पढ़ लेते हैं, इसलिए आज के हिस्से में पढ़ने का सबक़ नहीं आएगा।

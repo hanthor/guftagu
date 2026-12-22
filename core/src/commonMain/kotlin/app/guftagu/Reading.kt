@@ -68,9 +68,10 @@ object Reading {
         return pool.shuffled(random).take(LINES).sortedBy { it.text(script).length }
     }
 
-    /** The script to suggest today: whichever has been started, or both in turn. */
-    fun today(all: Map<Script, List<ScriptLesson>>, finished: Map<String, Long>, day: Long): Script {
-        val begun = Script.entries.filter { s -> all.getValue(s).any { it.id in finished } }.ifEmpty { Script.entries }
+    /** The script to suggest today: of those being learnt, whichever has been started, or both in turn. Null if there's none to learn. */
+    fun today(all: Map<Script, List<ScriptLesson>>, finished: Map<String, Long>, day: Long, learning: List<Script> = Script.entries): Script? {
+        val begun = learning.filter { s -> all.getValue(s).any { it.id in finished } }.ifEmpty { learning }
+        if (begun.isEmpty()) return null
         return begun[(day / 2 % begun.size).toInt()]
     }
 

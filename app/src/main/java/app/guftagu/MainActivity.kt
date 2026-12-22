@@ -63,8 +63,8 @@ class MainActivity : ComponentActivity() {
         Reminder(this).schedule()
         setContent {
             val set = app.store.settings
-            val urduScript = set.urduOnly && !set.showHi
-            CompositionLocalProvider(LocalTongue provides Tongue(app.words, set.urduOnly, set.showHi),
+            val urduScript = set.urduOnly && !set.appInHi
+            CompositionLocalProvider(LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
                 LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme {
                 var route by rememberSaveable { mutableStateOf("") }
                 val env = remember {

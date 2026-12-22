@@ -151,6 +151,17 @@ class ScreensTest {
         tap("All the letters"); tap("ज़"); shot("read-chart")
     }
 
+    @Test fun answersComeInTheScriptYouRead() {
+        tap("Reading"); assertTrue(has("Leave both off if you're learning both.")); shot("reads-none")
+        ui.onAllNodes(hasText("देवनागरी") and hasClickAction())[1].performClick(); ui.waitForIdle()
+        assertTrue(app.store.settings.readsHi)
+        tap("Boats and dots"); assertTrue(has("बात")); assertFalse(has("baat")); shot("reads-devanagari-lesson"); tap("Start reading"); assertFalse(has("naana"))
+        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
+        tap("Progress"); assertTrue(has("You're learning Nastaliq. Lessons give the answers in Devanagari."))
+        ui.onAllNodes(hasText("نستعلیق") and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("reads-both")
+        assertTrue(has("You read both")); tap("Today"); assertFalse(has("Learn to read"))
+    }
+
     @Test fun readWholeLines() {
         ui.runOnUiThread { app.content.lessons.getValue(Script.DEVANAGARI).take(9).forEach { app.store.finish(it.id) } }
         tap("Reading"); tap("देवनागरी"); assertTrue(has("Six lines made only of letters")); tap("Read whole lines"); shot("read-line")

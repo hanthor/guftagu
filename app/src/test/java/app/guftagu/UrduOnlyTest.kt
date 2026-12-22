@@ -30,7 +30,7 @@ class UrduOnlyTest {
     @Before fun turnOn() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
-        ui.onNode(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी")).performScrollTo().performClick()
+        ui.onNode(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق")).performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); tap("Start")
     }
@@ -99,6 +99,14 @@ class UrduOnlyTest {
         tap("Check my understanding"); look("story-questions"); back()
     }
 
+    /** Someone who reads only Nastaliq gets the app in it, and Devanagari lessons answered in it. */
+    @Test fun appSpeaksTheScriptYouRead() {
+        ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick(); assertTrue(shows("Leave both off if you're learning both."))
+        ui.onAllNodes(hasText("نستعلیق") and hasClickAction())[1].performScrollTo().performClick(); ui.waitForIdle()
+        devanagari = false; assertTrue(app.store.settings.readsUr); look("reads-nastaliq")
+        tapText("1. " + ur(app.content.lessons.getValue(Script.DEVANAGARI)[0].title)); look("reads-nastaliq-lesson")
+    }
+
     @Test fun reading() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick()   // exactly: Today has a card that starts the same
         for ((script, name) in listOf(Script.DEVANAGARI to "देवनागरी", Script.NASTALIQ to "نستعلیق")) {
@@ -139,7 +147,7 @@ class UrduOnlyTest {
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")
         tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("Mastering fear"); look("clip-urdu"); back()
         tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
-        ui.onAllNodes(isToggleable() and !hasText("देवनागरी"))[0].performScrollTo().performClick()
+        ui.onAllNodes(isToggleable() and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())
     }
 

@@ -6,6 +6,7 @@
 - 12 new lessons for Devanagari, from the first letters to half letters and street signs. The 11 Nastaliq lessons now also teach each letter's sound and the shapes it takes.
 - Hear a word and pick it out from look-alikes, practise the words you've missed, and look up any letter in a chart.
 - Read whole lines aloud, made only of letters you've met.
+- Say which script you already read, and lessons in the other give their answers in it. Leave both off if you're learning both.
 - The Script section has moved here from the Library. Finished lessons still count.
 
 ## 1.4

@@ -39,11 +39,11 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
-    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day()))
+    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     val settings get() = store.settings
     fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
     /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */
-    fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.showHi) l.hi else l.ur
+    fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.appInHi) l.hi else l.ur
     fun you(l: Line) = l.forSpeaker(store.settings.feminine)
 }
 
@@ -98,6 +98,23 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
         Quiet("No English and no roman letters anywhere")
     }
     Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
+}
+
+/** Which scripts the learner reads already. Neither means learning both. */
+@Composable fun ReadsPicker(env: Env) = Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    val s = env.settings
+    fun set(n: Settings) { env.store.update { n }; n.learning.singleOrNull()?.let { env.script = it } }
+    Text(tr("I can already read"), style = MaterialTheme.typography.titleMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(s.readsHi, { set(s.copy(readsHi = !s.readsHi)) }, { Text("देवनागरी") })
+        FilterChip(s.readsUr, { set(s.copy(readsUr = !s.readsUr)) }, { Urdu("نستعلیق", 15) })
+    }
+    Quiet(when (s.learning) {
+        listOf(Script.NASTALIQ) -> "You're learning Nastaliq. Lessons give the answers in Devanagari."
+        listOf(Script.DEVANAGARI) -> "You're learning Devanagari. Lessons give the answers in Nastaliq."
+        emptyList<Script>() -> "You read both, so Today won't suggest reading lessons."
+        else -> "Leave both off if you're learning both."
+    })
 }
 
 @Composable fun ScriptPicker(store: Store) {

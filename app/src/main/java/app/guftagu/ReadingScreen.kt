@@ -10,8 +10,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.guftagu.Reading.plain
@@ -23,7 +27,9 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 /** Text in the script being learnt. */
 @Composable private fun Written(text: String, script: Script, size: Int, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) =
     if (script == Script.NASTALIQ) Urdu(text, size, modifier, color, align)
-    else Text(text, modifier, color, fontFamily = Mukta, fontWeight = FontWeight.Bold, fontSize = (size * 0.9f).sp, lineHeight = (size * 1.4f).sp, textAlign = align)
+    // Left to right even when the app runs right to left, or a row that opens with a sign is shuffled.
+    else Text(text, modifier, color, style = TextStyle(fontFamily = Mukta, fontWeight = FontWeight.Bold, fontSize = (size * 0.9f).sp, lineHeight = (size * 1.4f).sp, textDirection = TextDirection.Ltr,
+        textAlign = if (align == TextAlign.Start && LocalLayoutDirection.current == LayoutDirection.Rtl) TextAlign.Right else align))
 
 /** What it says, in letters the learner already reads. */
 @Composable private fun Plain(text: String, nastaliq: Boolean, modifier: Modifier = Modifier) =
@@ -40,6 +46,8 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
             if (x == Script.NASTALIQ) Urdu("نستعلیق", 17) else Text("देवनागरी", fontFamily = Mukta, fontSize = 17.sp) } }
     }
     Quiet("You already know these words by ear. Learn to recognise them on the page, a few letters at a time.")
+    // Until it has been answered, or a lesson shows there's no need. Afterwards it's in Settings.
+    if (env.settings.learning.size == 2 && env.content.lessons.values.flatten().none { it.id in s.finished }) Panel(color = MaterialTheme.colorScheme.primaryContainer) { ReadsPicker(env) }
     key(script) {
         val letters = lessons.flatMap { l -> l.letters.map { it to (l.id in s.finished) } }
         Entry("All the letters", null, tr("Met %d of %d. Tap one to hear it in a word.", letters.count { it.second }, letters.size), false) { open("letters:$script") }
@@ -60,7 +68,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 /** A letter, its sound, the shapes it takes and a word it lives in. A tap says the word. */
 @Composable private fun LetterPanel(env: Env, l: Letter, lesson: ScriptLesson) {
     val script = lesson.script
-    val roman = !env.settings.urduOnly
+    val roman = env.settings.romanFor(script)
     val word = lesson.words.firstOrNull { l.glyph in it.written(script) }
     Panel(onClick = { word?.let { env.speaker.say(it.line) } }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -84,7 +92,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 /** A lesson, or with index -1 a mix of missed words and words from finished lessons. */
 @Composable fun LessonScreen(env: Env, script: Script, index: Int) {
     val s = env.store
-    val roman = !env.settings.urduOnly
+    val roman = env.settings.romanFor(script)
     // Whether the answers are in Nastaliq: only when that's the script the learner already reads.
     val plainUr = !roman && script == Script.DEVANAGARI
     val lessons = env.content.lessons.getValue(script)
@@ -155,7 +163,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun LettersScreen(env: Env, script: Script) {
-    val roman = !env.settings.urduOnly
+    val roman = env.settings.romanFor(script)
     val lessons = env.content.lessons.getValue(script)
     var open by remember { mutableStateOf<Pair<Letter, ScriptLesson>?>(null) }
     Page("All the letters", env, bottom = open?.let { (l, lesson) -> { LetterPanel(env, l, lesson) } }) {
@@ -200,7 +208,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
         Panel { Written(if (script == Script.NASTALIQ) line.ur else line.hi, script, 32, Modifier.fillMaxWidth()) }
         if (checked) {
             Listen(env, line)
-            Panel { Scripts(line, Settings(showUr = script == Script.DEVANAGARI, showHi = script == Script.NASTALIQ, urduOnly = env.settings.urduOnly)) }
+            Panel { Scripts(line, Settings(showUr = script == Script.DEVANAGARI && !env.settings.romanFor(script), showHi = script == Script.NASTALIQ && !env.settings.romanFor(script), urduOnly = env.settings.urduOnly)) }
         }
     }
 }

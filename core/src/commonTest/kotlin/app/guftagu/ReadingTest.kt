@@ -56,6 +56,16 @@ class ReadingTest {
         assertTrue(Reading.mixed(lessons, emptyMap(), emptyMap()).isEmpty())
     }
 
+    @Test fun whatYouReadDecidesWhatYouLearn() {
+        val hi = Settings(readsHi = true); val ur = Settings(readsUr = true); val both = Settings(readsHi = true, readsUr = true)
+        assertEquals(Script.entries.toList(), Settings().learning); assertEquals(listOf(Script.NASTALIQ), hi.learning); assertTrue(both.learning.isEmpty())
+        assertTrue(Settings().romanFor(Script.NASTALIQ)); assertFalse(hi.romanFor(Script.NASTALIQ)); assertTrue(hi.romanFor(Script.DEVANAGARI)); assertFalse(Settings(urduOnly = true).romanFor(Script.NASTALIQ))
+        assertFalse(ur.appInHi); assertTrue(hi.appInHi && both.appInHi && Settings().appInHi); assertFalse(hi.copy(showHi = false).appInHi)
+        val done = mapOf("deva:0" to 1L)
+        for (day in 0L..3L) { assertEquals(Script.NASTALIQ, Reading.today(content.lessons, done, day, hi.learning)); assertNull(Reading.today(content.lessons, done, day, both.learning)) }
+        val s = Store(null, { 1L }) {}; s.update { ur }; assertEquals(ur, Store(s.export(), { 1L }) {}.settings)
+    }
+
     @Test fun suggestsTheScriptYouHaveStarted() {
         assertEquals(Script.entries.toSet(), (0L..3L).map { Reading.today(content.lessons, emptyMap(), it) }.toSet())
         for (day in 0L..3L) { assertEquals(Script.NASTALIQ, Reading.today(content.lessons, mapOf("script:3" to 1L), day)); assertEquals(Script.DEVANAGARI, Reading.today(content.lessons, mapOf("deva:0" to 1L), day)) }

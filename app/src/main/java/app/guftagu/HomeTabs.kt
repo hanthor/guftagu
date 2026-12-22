@@ -39,6 +39,7 @@ import java.util.Locale
             ScriptPicker(env.store)
             Quiet("Leave them all on to read them side by side. You can drop one as your reading improves.")
         }
+        Panel { ReadsPicker(env) }
         Panel { UrduOnlySwitch(env.store) }
         Panel {
             Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium)
@@ -72,8 +73,7 @@ private fun next(store: Store, ids: List<String>): String =
     val talk = c.dialogues.find { "talk:${it.id}" == next(s, c.dialogues.map { d -> "talk:${d.id}" }) }!!
     val story = c.stories.find { "story:${it.id}" == next(s, c.stories.map { d -> "story:${d.id}" }) }!!
     val topic = next(s, c.topics.indices.map { "topic:$it" }).substringAfter(':').toInt()
-    val lessons = c.lessons.getValue(Reading.today(c.lessons, s.finished, today))
-    val lesson = next(s, lessons.map { it.id }).let { id -> lessons.first { it.id == id } }
+    val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
     // Shortest recordings first, so the ladder climbs by itself.
     val clip = Ladder.next(c.clips, env.packs.clips, s.finished, today)
     val odd = today % 2 == 1L
@@ -98,7 +98,7 @@ private fun next(store: Store, ids: List<String>): String =
         Step(tr("Real voices") + ": " + tr(clip.title), clock(clip.seconds) + " · " + tr(clip.sub), s.finished["clip:${clip.id}"] == today) { open("clip:${clip.id}") }
         if (odd) Step(tr("Converse") + ": " + tr(talk.title), talk.sub, s.finished["talk:${talk.id}"] == today) { open("talk:${talk.id}") }
         else Step("Speak at length", env.gist(c.topics[topic].line), s.finished["topic:$topic"] == today) { open("topic:$topic") }
-        if (odd) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }, s.finished[lesson.id] == today) { open(lesson.id) }
+        if (odd && lesson != null) Step(tr("Learn to read") + ": " + tr(lesson.title), lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, s.finished[lesson.id] == today) { open(lesson.id) }
         else Step(tr("Listen and read") + ": " + tr(story.title), story.sub, s.finished["story:${story.id}"] == today) { open("story:${story.id}") }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -231,6 +231,7 @@ private fun next(store: Store, ids: List<String>): String =
         Panel {
             UrduOnlySwitch(s)
             Text(tr("Show Urdu in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
+            ReadsPicker(env)
             Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)
             Text(tr("New phrases a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
