@@ -1,5 +1,9 @@
 # Changes
 
+## 1.6.2
+
+- Six YouTube videos in Out in the world: a Lucknow storyteller, a nawab's memories, Old Delhi's last qalai-walas, a small home in Delhi, a Mumbai taxi driver, and Hyderabadis on themselves.
+
 ## 1.6.1
 
 - Four video interviews in Out in the world, where people tell their own stories: growing up in Karachi, a teacher's journey, Urdu in Bollywood, and Shabana Azmi. Each has questions about the person's life.

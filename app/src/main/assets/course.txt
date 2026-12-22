@@ -11,7 +11,7 @@ talk: train
 story: barish
 speak: 10
 topics: Sport and games, Travel
-shows: storyjam teacher
+shows: storyjam teacher qissa
 # nature | Rivers, weather, seasons | Talk about nature, and worry about it politely
 phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20
 clips: machhli pani
@@ -22,7 +22,7 @@ clips: cinema
 story: bhool
 speak: 5
 topics: Booking a cab, My district
-shows: karachi
+shows: karachi taxi
 # food | What's cooking | Order, praise and explain food
 phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13
 clips: chulha khana salan
@@ -34,6 +34,7 @@ phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06
 clips: dastkari
 talk: bazaar
 topics: Things people bought, Art and craft
+shows: qalai
 # health | How are you feeling? | Explain what's wrong and comfort someone who is ill
 phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13
 clips: sehat
@@ -44,12 +45,13 @@ phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05
 talk: makaan
 speak: 9
 topics: Daily life, Work
+shows: jyoti
 # friends | Hearts and quarrels | Say what you feel, apologise and make up
 phrases: f02 f03 f04 f05 f06 f07 f10 f15 f16 g02 m06 m10 m13 m16 m18
 talk: dost
 speak: 1
 speak: 11
-shows: humtv
+shows: humtv hyderabadi
 # opinion | With respect, I disagree | Argue a point and give way with grace
 phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19
 clips: shumal
@@ -70,7 +72,7 @@ talk: rukhsat
 story: khat
 speak: 7
 topics: Culture and history
-shows: urdubagh
+shows: urdubagh nawab
 # calls | Whole conversations | Follow two people who aren't slowing down for you
 clips: mol
 topics: Phone call

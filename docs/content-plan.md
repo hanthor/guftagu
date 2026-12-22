@@ -88,6 +88,12 @@ To add a show, use its official page, check the link opens, and say honestly how
 **We only link to these.** That settles the licence question, so nothing waits on permission. Nobody has watched them through yet.
 
 - **[Interviews from the University of Texas](https://hindiurduflagship.org/):** four are in `shows.txt`, chosen for everyday speech over literary Hindi. Two open the university's own video files. The other two open pages whose videos are on Vimeo; Vimeo lists them, but wouldn't play them for our script, so try both on a phone. **Most of the others are gone:** their pages open, but say the video isn't available. Two more files work and aren't used: Susham Bedi (53 minutes, literary) and Prahlad Singh Tipanya (43 minutes, on Kabir). Putting clips inside the app would still need [the university's permission](drafts/university.md).
+- **YouTube is the best source.** It has what the open datasets lack, Mumbai and Hyderabad speech above all. Six are in `shows.txt`, picked by title, maker and length: nobody has watched them yet. More to try:
+  - The rest of [Dying Stories of Purani Dilli](https://www.youtube.com/watch?v=gwJFy8Qvy4c) (Hindustan Times): seven films of 7 to 9 minutes with Old Delhi craftspeople.
+  - More [Qissagoi](https://www.youtube.com/watch?v=f0DXUN4El8I) with Himanshu Bajpai (The Lallantop), 4 to 5 minutes each.
+  - [Small Spaces, Big Dreams](https://www.youtube.com/watch?v=8rc1QFXCkuY) (BBC Hindi), 21 to 25 minutes each.
+  - [The Slow Interview](https://www.youtube.com/watch?v=8Jnb9xfjocA) with Neelesh Misra: unhurried, but over an hour each.
+- **archive.org was thin.** Its Lucknow results are mostly newsreels, lectures and films, not people talking. Uploads there often don't say who owns them, so check before linking.
 - **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
 - **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
 
