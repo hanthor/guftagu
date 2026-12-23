@@ -1,4 +1,4 @@
-Recordings for Guftagu. In the app, open Library, More recordings, Find packs to download. You don't need to download these files yourself.
+Recordings for Guftagu. In the app, open Library, Get more recordings. You don't need to download these files yourself.
 
 They were chosen by automatic filters and nobody has listened to all of them. Their Devanagari, or in the packs made from the Hindi archives their Urdu script, was made by machine and is wrong in places.
 

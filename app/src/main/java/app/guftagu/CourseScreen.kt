@@ -51,12 +51,12 @@ import androidx.compose.ui.unit.dp
     c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, d.ur, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
 
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-    env.clipsBuiltIn.filter { it.id in u.clips }.forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", done("clip:${d.id}")) { open("clip:${d.id}") } }
+    env.clipsBuiltIn.filter { it.id in u.clips }.forEach { Voice(env, it, open) }
     val more = u.recordings(env.library)
     val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.library, s.finished, s.heard)
-    fresh.take(5).forEach { d -> Entry(d.title, null, "${clock(d.seconds)} · ${who(d)} · ${tr(d.sub)}", false) { open("clip:${d.id}") } }
-    if (more.isNotEmpty()) Quiet(tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size))
-    else if (u.topics.isNotEmpty()) Entry("More recordings", null, tr("Add packs of recordings to the library"), false) { open("library") }
+    fresh.take(3).forEach { Voice(env, it, open) }
+    if (more.isNotEmpty()) Entry("All recordings on this theme", null, tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size), false) { open("library:${u.id}") }
+    else if (u.topics.isNotEmpty()) Entry("Get more recordings", null, tr("Real people from Lucknow, Delhi, Hyderabad and beyond, on themes like this one"), false) { open("places") }
     c.shows.filter { it.id in u.shows }.forEach { w ->
         Text(tr("Out in the world"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
         Entry(w.title, null, tr(w.sub), done("show:${w.id}")) { open("show:${w.id}") }

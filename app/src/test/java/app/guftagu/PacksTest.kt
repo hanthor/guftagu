@@ -110,6 +110,51 @@ class PacksTest {
         q.forEach { o -> assertEquals(3, o.toSet().size); assertTrue(o[0] in clips[0].segments.map { it.line }); assertTrue(o.drop(1).none { it in clips[0].segments.map { s -> s.line } }) }
     }
 
+    private val made = listOf(Triple("a", "Lucknow", numbered("a", "Lucknow", 1)), Triple("b", "Lucknow", numbered("b", "Lucknow", 2)), Triple("c", "Delhi", numbered("c", "Delhi", 3)), Triple("d", "Delhi", numbered("d", "Delhi", 4)))
+    /** A queue that runs at once, on made-up packs; [bad] ones can't be fetched. */
+    private inner class Rig(val dir: File = tmp.newFolder(), val file: File = File(tmp.newFolder(), "q.json"), val bad: MutableSet<String> = mutableSetOf(), val wifi: Boolean = true, var time: Long = 1_000_000_000, offered: List<Triple<String, String, ByteArray>> = made, bundled: String? = null) {
+        val asked = ArrayList<String>()
+        val packs = Packs(dir) { url -> val n = url.substringAfterLast('/').removeSuffix(".zip"); asked += n
+            if (n in bad) throw IOException("cut"); if (n == "catalog.json") catalog(offered).byteInputStream() else offered.first { it.first == n }.third.inputStream() }
+        val d = Downloads(packs, "https://example.org/catalog.json", file, bundled, { wifi }, now = { time }) { it() }
+        init { packs.load(); d.load() }
+        val here get() = packs.installed.map { it.id }
+    }
+
+    @Test fun oneBadPackDoesntStopTheRest() {
+        val r = Rig(bad = mutableSetOf("b")); r.d.look(); assertEquals(listOf("Lucknow", "Delhi"), r.d.places.map { it.title })
+        r.d.get(r.d.left)
+        assertEquals(listOf("a", "c", "d"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running); assertNotNull(r.d.problem); assertTrue(r.d.progress in 0.7f..0.8f)
+        r.bad.clear(); r.d.go(); assertEquals(4, r.here.size); assertTrue(r.d.wanted.isEmpty()); assertNull(r.d.problem); assertTrue(r.d.places.all { it.left.isEmpty() && r.d.progress(it) == 1f })
+    }
+
+    @Test fun aLostConnectionIsRememberedAndContinuedOnWifi() {
+        val r = Rig(bad = mutableSetOf("a", "b", "c", "d")); r.d.look(); r.d.get(r.d.left)
+        assertEquals("gives up after two", 3, r.asked.size); assertEquals(4, r.d.wanted.size)
+        val mobile = Rig(r.dir, r.file, wifi = false); assertEquals(4, mobile.d.wanted.size); mobile.d.wake(true, emptySet()); assertTrue("not on mobile data", mobile.asked.isEmpty())
+        val wifi = Rig(r.dir, r.file); wifi.d.wake(false, emptySet()); assertEquals(4, wifi.here.size)
+        val offline = Rig(r.dir, r.file, bad = mutableSetOf("catalog.json")); offline.d.look(); assertEquals("known from before", 4, offline.d.offers.size); assertNotNull(offline.d.problem)
+    }
+
+    @Test fun keepingUpFollowsThePlacesYouHave() {
+        val r = Rig(); r.d.look(); r.d.get(r.d.offers.filter { it.id == "a" || it.id == "c" }); assertEquals(listOf("a", "c"), r.here)
+        fun later(on: Boolean, off: Set<String>, days: Int) = Rig(r.dir, r.file, time = 1_000_000_000L + days * 86_400_000L).also { it.d.wake(on, off) }
+        assertTrue("off unless asked for", later(false, emptySet(), 1).asked.isEmpty()); assertTrue("once a day", later(true, emptySet(), 0).asked.isEmpty())
+        assertEquals(listOf("a", "b", "c"), later(true, setOf("Delhi"), 2).here)
+        // A corrected version replaces the old one, and shows as such.
+        val fixed = Rig(r.dir, r.file, offered = made.dropLast(1).map { if (it.first == "a") Triple("a", "Lucknow", numbered("a", "Lucknow", 1, 2)) else it }); fixed.d.look()
+        assertTrue(fixed.d.places[0].onlyUpdates); fixed.d.get(fixed.d.places[0].left); assertEquals(2, fixed.packs.installed.first { it.id == "a" }.version)
+        fixed.packs.remove(listOf("a", "b")); assertEquals(listOf("c"), fixed.here)
+    }
+
+    @Test fun stoppingKeepsWhatArrived() {
+        lateinit var d: Downloads
+        val packs = Packs(tmp.newFolder()) { url -> if (url.endsWith(".json")) catalog(made).byteInputStream() else { val n = url.substringAfterLast('/').removeSuffix(".zip"); if (n == "b") d.stop(d.queued); made.first { it.first == n }.third.inputStream() } }
+        d = Downloads(packs, "https://example.org/catalog.json", File(tmp.newFolder(), "q"), catalog(made.take(1)), background = { it() }).also { it.load() }
+        assertEquals("known without going online", 1, d.left.size); d.look(); d.get(d.left)
+        assertEquals(listOf("a"), packs.installed.map { it.id }); assertTrue(d.wanted.isEmpty()); assertFalse(d.running); assertNull(d.problem)
+    }
+
     companion object {
         private const val CLIPS = """# xa | 1 | Cooking | Lucknow | Woman, 18-30 | 12.0
 @ آپ کو کیا پکانا پسند ہے؟ | आपको क्या पकाना पसंद है?
@@ -119,6 +164,11 @@ class PacksTest {
 = 0.20 | 2.00 | A: ہیلو جی آپ کون بول رہے ہیں | A: हैलो जी आप कौन बोल रहे हैं | | 
 = 2.10 | 79.00 | B: جی میں دکان سے بول رہا ہوں | B: जी मैं दुकान से बोल रहा हूँ | | 
 """
+        /** A pack whose two recordings have ids of their own. */
+        fun numbered(id: String, title: String, n: Int, version: Int = 1) = pack(id, version, title = title, clips = CLIPS.replace("# xa", "# n${n}a").replace("# xb", "# n${n}b"), sounds = "n${n}a" to "n${n}b")
+        fun catalog(packs: List<Triple<String, String, ByteArray>>) = """{"packs":[${packs.joinToString { (id, title, zip) ->
+            val v = Regex("\"version\":(\\d+)").find(java.util.zip.ZipInputStream(zip.inputStream()).run { nextEntry; readBytes().decodeToString() })!!.groupValues[1]
+            """{"id":"$id","title":"$title","version":$v,"clips":2,"minutes":2,"bytes":${zip.size},"url":"$id.zip","sha256":"${MessageDigest.getInstance("SHA-256").digest(zip).joinToString("") { b -> "%02x".format(b) }}"}""" }}]}"""
         fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", sounds: Pair<String, String> = "xa" to "xb"): ByteArray {
             val out = ByteArrayOutputStream()
             ZipOutputStream(out).use { z ->

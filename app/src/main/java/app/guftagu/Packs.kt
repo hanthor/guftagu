@@ -20,6 +20,7 @@ data class Offer(val id: String, val title: String, val version: Int, val clips:
 
 /** The recordings library. File and network calls block, so call them off the main thread. */
 class Packs(private val dir: File, private val open: (String) -> InputStream = ::https) {
+    var loaded by mutableStateOf(false); private set
     var installed by mutableStateOf<List<Pack>>(emptyList()); private set
     val clips get() = installed.flatMap { it.clips }
     val places get() = installed.map { it.title }.distinct()
@@ -28,8 +29,10 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
 
     /** At start-up: clears what an interrupted install or download left behind, then reads the packs. */
     @Synchronized fun load() {
+        if (loaded) return
         dir.listFiles().orEmpty().filter { it.name.startsWith(".") }.forEach { it.deleteRecursively() }
         refresh()
+        loaded = true
     }
 
     private fun refresh() {
@@ -75,10 +78,13 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
         } finally { fresh.deleteRecursively() }
     }
 
-    @Synchronized fun remove(id: String) { File(dir, id).takeIf { ID.matches(id) }?.deleteRecursively(); refresh() }
+    fun remove(id: String) = remove(listOf(id))
+    @Synchronized fun remove(ids: List<String>) { ids.filter { ID.matches(it) }.forEach { File(dir, it).deleteRecursively() }; refresh() }
 
-    fun offers(catalog: String): List<Offer> {
-        val list = JSONObject(open(catalog).use { it.readBytes().decodeToString() }).getJSONArray("packs")
+    fun catalog(url: String) = open(url).use { it.readBytes().decodeToString() }
+    /** The packs listed in a catalogue; [text] is its content, fetched if not given. */
+    fun offers(catalog: String, text: String = catalog(catalog)): List<Offer> {
+        val list = JSONObject(text).getJSONArray("packs")
         return (0 until list.length()).map { list.getJSONObject(it) }.map {
             Offer(it.getString("id"), it.getString("title"), it.getInt("version"), it.getInt("clips"), it.getInt("minutes"), it.getLong("bytes"),
                 // Packs may sit beside the catalogue.
@@ -88,6 +94,8 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
 
     fun download(o: Offer, progress: (Float) -> Unit = {}): Pack {
         dir.mkdirs()
+        // The zip and what comes out of it are both on the phone for a moment.
+        if (dir.usableSpace < o.bytes * 2) throw IOException("There isn't room for this pack.")
         val file = File(dir, ".download-${System.nanoTime()}")
         try {
             val sum = MessageDigest.getInstance("SHA-256")
@@ -111,7 +119,7 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
         private val NAME = Regex("pack\\.json|clips\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
         private val ID = Regex("[a-z0-9][a-z0-9-]{0,63}")
 
-        private fun https(url: String): InputStream {
+        fun https(url: String): InputStream {
             val c = URL(url).openConnection() as? HttpsURLConnection ?: throw IOException("Only secure downloads are allowed.")
             c.connectTimeout = 15_000; c.readTimeout = 30_000
             if (c.responseCode != 200) throw IOException("The library can't be reached right now.")

@@ -1,5 +1,14 @@
 # Changes
 
+## 1.7
+
+- Real voices is now arranged by theme, with the app's own recordings and the downloaded ones together. It opens with three picks for you, and shows how many you've heard in each theme.
+- Lists are grouped by length. You can narrow them by length, by place, or to what you haven't heard yet, and downloaded recordings show the question being answered.
+- One page for downloading, in Library, Get more recordings: take everything with one tap, or choose places. Several places can wait in line, and you can practise while they arrive.
+- A download that's cut short continues by itself on Wi-Fi when you come back, or when you tap Continue.
+- If you like, new recordings from the places you have can arrive by themselves, once a day at most and only on Wi-Fi. This is off until you turn it on.
+- Going back now returns you to the list you came from, at the same spot.
+
 ## 1.6.4
 
 - Send to the makers: Progress, Share how it's going now opens a GitHub issue with your ratings and reported problems filled in. You see all of it first, and nothing is sent until you submit it.

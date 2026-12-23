@@ -13,8 +13,8 @@ android {
         applicationId = "app.guftagu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.6.4"
+        versionCode = 13
+        versionName = "1.7"
         // Where the app looks for packs to download (an https catalog.json); empty hides downloads.
         buildConfigField("String", "CATALOG", "\"${providers.gradleProperty("guftagu.catalog").orElse("").get()}\"")
     }
@@ -40,10 +40,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true; buildConfig = true }
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/catalog"))
     testOptions.unitTests.isIncludeAndroidResources = true
     testOptions.unitTests.all { it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2"); it.maxHeapSize = "2g"; it.maxParallelForks = 2; it.testLogging { events("failed"); exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL; showStandardStreams = true } }
 }
 kotlin { jvmToolchain(21); compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+
+// The catalogue of packs goes in the app too, so that it can say what there is to download before going online.
+val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/catalog.json")); into(layout.buildDirectory.dir("generated/catalog")) }
+tasks.named("preBuild") { dependsOn(catalog) }
 
 dependencies {
     implementation(project(":core"))
