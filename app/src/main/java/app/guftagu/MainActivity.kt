@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
         if (ok) afterMic?.invoke() else listener.problem = "The microphone isn't allowed. Turn it on in the phone's app settings."
         afterMic = null
     }
-    private lateinit var speaker: Speaker
+    internal lateinit var speaker: Speaker
     private lateinit var listener: Listener
     private lateinit var voiceNote: VoiceNote
     private lateinit var clips: ClipPlayer
@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val set = app.store.settings
             val urduScript = set.urduOnly && !set.appInHi
-            CompositionLocalProvider(LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
+            CompositionLocalProvider(LocalSpeaker provides speaker, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
                 LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme {
                 // The pages open now, one on top of the other; none is the home tabs.
                 var trail by rememberSaveable { mutableStateOf("") }

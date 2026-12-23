@@ -1,8 +1,8 @@
 package app.guftagu
 
-/** One utterance in all three scripts plus English. Text may hold {masculine/feminine} forms. */
-data class Line(val ur: String, val hi: String, val ro: String, val en: String, val note: String = "") {
-    fun forSpeaker(feminine: Boolean) = Line(pick(ur, feminine), pick(hi, feminine), pick(ro, feminine), en, note)
+/** One utterance in all three scripts plus English. Text may hold {masculine/feminine} forms. [man] says whether a man or a woman speaks it, where that matters. */
+data class Line(val ur: String, val hi: String, val ro: String, val en: String, val note: String = "", val man: Boolean? = null) {
+    fun forSpeaker(feminine: Boolean) = Line(pick(ur, feminine), pick(hi, feminine), pick(ro, feminine), en, note, man)
     private fun pick(s: String, f: Boolean) =
         GENDERED.replace(s) { it.groupValues[if (f) 2 else 1] }
     private companion object { val GENDERED = Regex("\\{([^/}]*)/([^}]*)\\}") }
@@ -14,7 +14,7 @@ data class Reply(val quality: Char, val line: Line)
 data class Turn(val partner: Line, val goal: String, val replies: List<Reply>) {
     val best get() = replies.first { it.quality == '+' }
 }
-data class Dialogue(val id: String, val title: String, val ur: String, val sub: String, val turns: List<Turn>)
+data class Dialogue(val id: String, val title: String, val ur: String, val sub: String, /** Whether the other person is a man. */ val man: Boolean, val turns: List<Turn>)
 /** The first option is always the right one; the UI shuffles. */
 data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
@@ -45,19 +45,20 @@ class Content(read: (String) -> String) {
     val dialogues = blocks(read("dialogues.txt")).map { (h, body) ->
         val turns = mutableListOf<Turn>()
         var partner: Line? = null
+        val man = when (h[4]) { "man" -> true; "woman" -> false; else -> error("${h[0]}: man or woman?") }
         var goal = ""
         var replies = mutableListOf<Reply>()
         fun flush() { partner?.let { turns += Turn(it, goal, replies) }; replies = mutableListOf() }
         body.forEach { l ->
             val rest = l.drop(1).trim()
             when (l[0]) {
-                '>' -> { flush(); partner = line(cells(rest)) }
+                '>' -> { flush(); partner = line(cells(rest)).copy(man = man) }
                 '?' -> goal = rest
                 else -> replies += Reply(l[0], line(cells(rest)))
             }
         }
         flush()
-        Dialogue(h[0], h[1], h[2], h[3], turns)
+        Dialogue(h[0], h[1], h[2], h[3], man, turns)
     }
     val stories = blocks(read("stories.txt")).map { (h, body) ->
         fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
@@ -82,8 +83,8 @@ class Content(read: (String) -> String) {
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
     }
 
-    /** What the teacher says at each moment: in full the first time, then one of the shorter ways after it. */
-    val teacher: Map<String, List<Line>> = blocks(read("teacher.txt")).associate { (h, body) -> h[0] to body.map { line(cells(it)) } }
+    /** What the teacher says at each moment. */
+    val teacher: Map<String, Line> = blocks(read("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
 
     /** The course: every phrase, conversation, story, speaking topic and built-in recording has its place in one unit. */
     val course = blocks(read("course.txt")).mapIndexed { i, (h, body) ->

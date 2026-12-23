@@ -36,7 +36,22 @@ class CoreTest {
         assertEquals("rahi", Line("", "", "{raha/rahi}", "").forSpeaker(true).ro)
     }
 
-    /** Urdu-only mode has a text for everything the app can show. */
+    @Test fun followsTheVoiceAcrossScripts() {
+        fun at(a: String, b: String, word: String) = Follow.range(a, b, a.indexOf(word))?.let(b::substring)
+        val hi = "आपका इस्म-ए-शरीफ़?"; val ur = "آپ کا اسمِ شریف؟"
+        assertEquals("آپ کا", at(hi, ur, "आपका")); assertEquals("اسمِ شریف؟", at(hi, ur, "इस्म")); assertEquals("आपका", at(ur, hi, "کا"))
+        val lines = (content.phrases.values.map { it.line } + content.stories.flatMap { it.lines } + content.dialogues.flatMap { d -> d.turns.flatMap { t -> t.replies.map { it.line } + t.partner } }).map { it.forSpeaker(false) }
+        var missed = 0; var all = 0
+        lines.forEach { l -> for (b in listOf(l.ur, l.ro)) { val m = Follow.match(l.hi, b); all += m.size; missed += m.count { it.isEmpty() }
+            assertTrue(m.filterNot { it.isEmpty() }.zipWithNext().all { (x, y) -> x.first <= y.first && x.last <= y.last }, l.en) } }
+        assertTrue(missed * 50 < all, "$missed of $all words unmatched")
+        // Where the scripts divide words alike, each word should answer to its own twin.
+        val alike = lines.filter { l -> l.hi.split(Regex("\\s+")).size == l.ur.split(Regex("\\s+")).size }
+        val off = alike.sumOf { l -> Follow.match(l.hi, l.ur).withIndex().count { (i, r) -> i !in r } }
+        println("FOLLOW missed $missed of $all, off $off of ${alike.sumOf { it.hi.split(" ").size }}")
+        assertTrue(off * 25 < alike.sumOf { it.hi.split(" ").size }, "$off off")
+    }
+
     @Test fun recordingsClimbAndTimingsFit() {
         assertEquals(14, content.clips.size)
         assertEquals(content.clips.map { it.seconds }.sorted(), content.clips.map { it.seconds }, "each is at least as long as the last")

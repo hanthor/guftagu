@@ -48,7 +48,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
 @Composable fun ReadingTab(env: Env, modifier: Modifier, open: (String) -> Unit) = Tab(modifier) {
     val s = env.store
     val script = env.script
-    Teach(env, "reading", once = true)
+    Teach(env, "reading")
     val lessons = env.content.lessons.getValue(script)
     Text(tr("Learn to read"), style = MaterialTheme.typography.headlineMedium)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -180,8 +180,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
             options.forEach { o -> Choice(picked, o, right, urdu = if (task.kind == Kind.HEAR) script == Script.NASTALIQ else plainUr, large = task.kind == Kind.HEAR) {
                 picked = o
                 if (o != right) wrong++
-                // Praise now and then; every slip gets a word of help.
-                if (o != right) env.teach("wrong") else if (count % 3 == 0) env.teach("right") else env.speaker.stop()
+                env.speaker.stop()
                 task.word?.let { s.scriptAnswer(it.written(script), o == right); env.speaker.say(it.line, after = true) }
             } }
             if (picked != null && picked != right) task.word?.let { Panel { SoundOut(it, lessons, script, roman) } }
@@ -261,7 +260,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     var slips by remember { mutableIntStateOf(0) }
     var miss by remember { mutableIntStateOf(-1) }
     val done = used.size == pieces.size
-    LaunchedEffect(done) { if (!done) env.teach("spell") else if (slips == 0) env.teach("right"); env.speaker.say(w.line, after = true) }
+    LaunchedEffect(done) { if (!done) env.teach("spell"); env.speaker.say(w.line, after = true) }
     Page(title, env, progress, bottom = { Primary("Next", enabled = done) { next(slips == 0) } }) {
         Panel {
             Quiet("Spell the word")

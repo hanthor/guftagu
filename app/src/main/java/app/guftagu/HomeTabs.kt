@@ -77,7 +77,7 @@ private fun next(store: Store, ids: List<String>): String =
     val lesson = Reading.today(c.lessons, s.finished, today, s.settings.learning)?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
     val clip = plan.clip
     val odd = today % 2 == 1L
-    Teach(env, "today", once = true)
+    Teach(env, "today")
 
     Tab(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -169,7 +169,7 @@ private fun next(store: Store, ids: List<String>): String =
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val section = env.section
-    Teach(env, "library", once = true)
+    Teach(env, "library")
     Column(modifier) {
         PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
             listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases", "Out in the world").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
@@ -219,7 +219,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
     val context = LocalContext.current
-    Teach(env, "progress", once = true)
+    Teach(env, "progress")
     var message by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<String?>(null) }
     var report by remember { mutableStateOf(false) }

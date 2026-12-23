@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -45,28 +46,31 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     val library get() = packs.heard(settings, store.hidden)
     /** The app's own recordings, less the ones reported as faulty. */
     val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
-    /** The teacher's latest instruction, to hear or read again. */
+    /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
-    private val said = mutableMapOf<String, Int>()
     val teaching get() = settings.teacher && speaker.audible
-    fun heard(moment: String) = moment in said
 
-    /** Speaks the instruction for [moment], in full the first time and briefly from then on. [then] runs afterwards, or at once without a teacher. */
+    /** Keeps the instruction for [moment] to hand. It is spoken only where it introduces a kind of practice, and then only once ever. [then] runs afterwards, or at once in silence. */
     fun teach(moment: String, then: (() -> Unit)? = null) {
-        val ways = content.teacher.getValue(moment)
-        val n = said[moment] ?: 0
-        tell(you(if (n == 0 || ways.size == 1) ways[0] else ways[1 + (n - 1) % (ways.size - 1)])) { then?.invoke() }
-        if (teaching) said[moment] = n + 1
-    }
-    fun tell(line: Line, then: (() -> Unit)? = null) {
+        val line = you(content.teacher.getValue(moment))
         told = line
-        if (teaching) { clips.stop(); speaker.teach(line, then) } else then?.invoke()
+        if (teaching && moment in INTRODUCTIONS && moment !in settings.taught) {
+            store.update { it.copy(taught = it.taught + moment) }
+            clips.stop(); speaker.teach(line, then)
+        } else then?.invoke()
     }
     fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
     /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */
     fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.appInHi) l.hi else l.ur
     fun you(l: Line) = l.forSpeaker(store.settings.feminine)
+    /** The learner's own words, in the voice of a man or a woman to match them. */
+    fun mine(l: Line) = you(l).copy(man = !settings.feminine)
 }
+
+/** The instructions that are spoken: one for each kind of practice, not one for each screen. */
+private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show")
+/** The voice, so that any line on screen can show the word being spoken. */
+val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
 
 @Composable fun GuftaguTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -95,18 +99,22 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 }
 
 /** Nastaliq slopes steeply and needs far more line height than Latin text. */
-@Composable fun Urdu(text: String, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) =
+@Composable fun Urdu(text: String, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) = Urdu(AnnotatedString(text), size, modifier, color, align)
+@Composable fun Urdu(text: AnnotatedString, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) =
     Text(text, modifier, color = color, style = TextStyle(fontFamily = Nastaliq, fontSize = size.sp, lineHeight = (size * 2.15).sp,
         textDirection = TextDirection.Rtl, textAlign = align, color = LocalContentColor.current))
 
 /** A line in whichever scripts the learner has switched on. */
 @Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true) {
+    val at = LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
+    val glow = SpanStyle(background = Color(0x80E9B44C))
+    fun lit(s: String) = buildAnnotatedString { append(s); at?.let { Follow.range(it.text, s, it.char) }?.let { addStyle(glow, it.first, it.last + 1) } }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.
         val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
-        if (settings.showUr) Urdu(line.ur, if (big) 25 else 19, Modifier.fillMaxWidth())
-        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(line.hi, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
-        if (settings.roman && line.ro.isNotEmpty()) Text(line.ro, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (settings.showUr) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth())
+        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
+        if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
     }
 }
@@ -149,16 +157,16 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     }
 }
 
-/** The teacher speaks as this comes on screen, and again whenever [moment] changes. With [once], only the first time since the app was opened. */
-@Composable fun Teach(env: Env, moment: String, once: Boolean = false, then: (() -> Unit)? = null) {
+/** Gives the instruction as this comes on screen, and again whenever [moment] changes. */
+@Composable fun Teach(env: Env, moment: String, then: (() -> Unit)? = null) {
     // The voice takes a moment to load when the app opens.
-    if (env.speaker.voice != Voice.LOADING) LaunchedEffect(moment) { if (!once || !env.heard(moment)) env.teach(moment, then) }
+    if (env.speaker.voice != Voice.LOADING) LaunchedEffect(moment) { env.teach(moment, then) }
 }
 
 @Composable fun TeacherSwitch(env: Env) = Row(verticalAlignment = Alignment.CenterVertically) {
     Column(Modifier.weight(1f)) {
         Text(tr("A teacher who speaks"), style = MaterialTheme.typography.titleMedium)
-        Quiet("Instructions are spoken in everyday Urdu, whatever is on screen")
+        Quiet("Introduces each kind of practice once, in everyday Urdu, and starts recordings for you")
     }
     Switch(env.settings.teacher, { on -> env.speaker.stop(); env.store.update { it.copy(teacher = on) } }, Modifier.padding(start = 12.dp))
 }
@@ -175,7 +183,13 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
                     actions = { env.told?.takeIf { env.teaching }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
                 if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
-                if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) { Scripts(t, env.settings, Modifier.padding(16.dp), big = false) } }
+                if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) {
+                    Column(Modifier.padding(16.dp)) {
+                        Scripts(t, env.settings, big = false)
+                        TextButton({ words = false; env.speaker.stop(); env.store.update { it.copy(teacher = false) } }, contentPadding = PaddingValues(0.dp)) { Text(tr("Turn the teacher off")) }
+                        Quiet("You can turn it back on in Progress.")
+                    }
+                } }
             }
         },
         bottomBar = { if (bottom != null) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },

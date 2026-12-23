@@ -39,7 +39,8 @@ import kotlinx.coroutines.delay
         var open by remember { mutableStateOf(false) }
         var text by remember { mutableStateOf(false) }
         var hint by remember { mutableStateOf(false) }
-        val line = env.you(card.phrase.line)
+        // Forms such as raha or rahi need a voice to match.
+        val line = card.phrase.line.let { if ('{' in it.ur) env.mine(it) else env.you(it) }
         val listen = card.mode == Mode.LISTEN
         val only = s.settings.urduOnly
         val plain = LocalTongue.current.words.plain(card.phrase.id)?.let(env::you)
@@ -121,7 +122,7 @@ import kotlinx.coroutines.delay
     }) {
         Text(tr("%d of %d replies in full Lucknow style", ideal, d.turns.size), style = MaterialTheme.typography.titleLarge)
         Quiet("The best replies will turn up in Recall, so they're there when you need them.")
-        if (env.speaker.available) FilledTonalButton({ env.speaker.sayAll(d.turns.flatMap { listOf(env.you(it.partner), env.you(it.best.line)) }) }) { Text(tr("Hear the whole conversation")) }
+        if (env.speaker.available) FilledTonalButton({ env.speaker.sayAll(d.turns.flatMap { listOf(env.you(it.partner), env.mine(it.best.line)) }) }) { Text(tr("Hear the whole conversation")) }
         d.turns.forEach { t -> Bubble(env, t.partner, false); Bubble(env, t.best.line, true) }
     }
 }
@@ -134,11 +135,9 @@ import kotlinx.coroutines.delay
     var pick by remember { mutableStateOf<Reply?>(null) }
     var first by remember { mutableStateOf<Reply?>(null) }
     val options = remember { turn.replies.shuffled() }
-    val words = LocalTongue.current.words
     LaunchedEffect(Unit) {
         if (at == 0) env.teach("scene")
-        // The partner speaks, and then the teacher says what to answer.
-        env.speaker.sayAll(listOfNotNull(env.you(turn.partner), words.plain(turn.goal).takeIf { env.teaching }), after = true)
+        env.speaker.say(env.you(turn.partner), after = true)
     }
     val ok = pick?.let { it.quality != '-' } == true
     Page(d.title, env, at / d.turns.size.toFloat(), bottom = {
@@ -150,18 +149,18 @@ import kotlinx.coroutines.delay
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Your turn"), style = MaterialTheme.typography.titleMedium)
             Text(tr(turn.goal), style = MaterialTheme.typography.bodyLarge)
-            if (!shown) { Quiet("Say your own reply aloud first. Then compare."); SayIt(env, env.you(turn.best.line), false) }
+            if (!shown) { Quiet("Say your own reply aloud first. Then compare."); SayIt(env, env.mine(turn.best.line), false) }
         }
         if (shown) {
             Text(tr(if (pick == null) "Which is the best thing to say?" else if (ok) "Compare them all" else "Try another"), style = MaterialTheme.typography.titleMedium)
             options.forEach { r ->
-                val line = env.you(r.line)
+                val line = env.mine(r.line)
                 val judged = pick == r || ok
                 Panel(color = if (!judged) MaterialTheme.colorScheme.surfaceContainerLow else when (r.quality) {
                     '+' -> MaterialTheme.colorScheme.secondaryContainer
                     '-' -> MaterialTheme.colorScheme.errorContainer
                     else -> MaterialTheme.colorScheme.surfaceContainer
-                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.teach(when (r.quality) { '+' -> "best"; '~' -> "fine"; else -> "clumsy" }); env.speaker.say(line, after = true) })) {
+                }, onClick = if (ok) null else ({ pick = r; if (first == null) first = r; env.speaker.say(line, after = true) })) {
                     Scripts(line, s.settings, big = false, english = judged)
                     if (judged) {
                         Text(tr(when (r.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" }) + if (r == first) " (" + tr("your pick") + ")" else "", style = MaterialTheme.typography.labelLarge)
@@ -176,7 +175,7 @@ import kotlinx.coroutines.delay
 }
 
 @Composable private fun Bubble(env: Env, raw: Line, mine: Boolean, startHidden: Boolean = false) {
-    val line = env.you(raw)
+    val line = if (mine) env.mine(raw) else env.you(raw)
     var hidden by remember { mutableStateOf(startHidden) }
     var english by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
@@ -328,7 +327,7 @@ import kotlinx.coroutines.delay
     ScriptPicker(env.store)
     val tongue = LocalTongue.current
     deck.phrases.forEach { p ->
-        val line = env.you(p.line)
+        val line = if ('{' in p.line.ur) env.mine(p.line) else env.you(p.line)
         Panel {
             Scripts(line, env.store.settings, big = false)
             if (env.settings.urduOnly) tongue.words.plain(p.id)?.let { Quiet("In simpler words"); Scripts(env.you(it), env.settings, big = false) }

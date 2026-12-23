@@ -1017,7 +1017,9 @@ Last time, the way you'd say it to a friend. | آخری بار، جیسے کسی
 Writing area | لکھنے کی جگہ | लिखने की जगह
 # The teacher
 A teacher who speaks | بولنے والے استاد | बोलने वाले उस्ताद
-Instructions are spoken in everyday Urdu, whatever is on screen | ہدایتیں روزمرہ کی اردو میں سنائی دیں گی، سکرین پر جو بھی لکھا ہو | हिदायतें रोज़मर्रा की उर्दू में सुनाई देंगी, स्क्रीन पर जो भी लिखा हो
+Introduces each kind of practice once, in everyday Urdu, and starts recordings for you | ہر طرح کی مشق کے بارے میں ایک بار آسان اردو میں بتائیں گے، اور ریکارڈنگ خود چلا دیں گے | हर तरह की मश्क़ के बारे में एक बार आसान उर्दू में बताएँगे, और रिकॉर्डिंग ख़ुद चला देंगे
+Turn the teacher off | استاد کو چپ کرائیے | उस्ताद को चुप कराइए
+You can turn it back on in Progress. | آپ انہیں «ترقی» میں پھر سے بلا سکتے ہیں۔ | आप उन्हें “तरक़्क़ी” में फिर से बुला सकते हैं।
 What did the teacher say? | استاد نے کیا کہا؟ | उस्ताद ने क्या कहा?
 # Out in the world
 Out in the world | باہر کی دنیا | बाहर की दुनिया
