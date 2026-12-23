@@ -21,6 +21,15 @@ import java.io.File
 import java.util.Locale
 
 enum class Voice { LOADING, URDU, HINDI, NONE }
+/** The voice is at character [char] of [text], which is [line] in one of its scripts. */
+data class Spot(val line: Line, val text: String, val char: Int)
+
+/** Whether a voice is a man's, going by its name; Android itself doesn't say. The four named are Google's Hindi ones. Null when unknown. */
+fun manly(name: String): Boolean? = name.lowercase().let { n -> when {
+    "female" in n || "hi-in-x-hia" in n || "hi-in-x-hic" in n -> false
+    "male" in n || "hi-in-x-hid" in n || "hi-in-x-hie" in n -> true
+    else -> null
+} }
 
 /** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better. */
 class Speaker(private val context: Context, private val preference: () -> String) {
@@ -28,6 +37,9 @@ class Speaker(private val context: Context, private val preference: () -> String
         private set
     /** Index in the list being read, or -1. */
     var playing by mutableIntStateOf(-1)
+        private set
+    /** The word being spoken, where the engine says. */
+    var at by mutableStateOf<Spot?>(null)
         private set
     /** Engines can claim a voice that isn't downloaded and then fail to speak; true once every voice has failed. */
     var silent by mutableStateOf(false)
@@ -41,6 +53,10 @@ class Speaker(private val context: Context, private val preference: () -> String
     private var tts: TextToSpeech? = null
     /** Voices that were claimed but failed to speak. */
     private val broken = mutableSetOf<Voice>()
+    /** Men's and women's voices that failed to speak, and those in use now. */
+    private val lost = mutableSetOf<String>()
+    private val cast = mutableSetOf<String>()
+    private var locale: Locale? = null
 
     init { connect() }
 
@@ -52,6 +68,10 @@ class Speaker(private val context: Context, private val preference: () -> String
             override fun onStart(id: String) = step(id) { it }
             override fun onAudioAvailable(id: String, audio: ByteArray) { main.post { silent = false } }
             override fun onDone(id: String) = step(id) { -1 }
+            override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) {
+                val (b, i) = id.split(":").map { it.toInt() }
+                main.post { if (b == batch) (if (i < 0) lesson else last?.first?.getOrNull(i))?.let { at = Spot(it, face(it), start) } }
+            }
             @Deprecated("Deprecated in Java") override fun onError(id: String) = failed(id)
         })
     }
@@ -60,6 +80,7 @@ class Speaker(private val context: Context, private val preference: () -> String
         val (b, i) = id.split(":").map { it.toInt() }
         main.post {
             if (b != batch) return@post
+            at = null
             if (i >= 0) playing = f(i)
             else if (f(i) != i) { lesson = null; next.also { next = null }?.invoke() }
         }
@@ -68,11 +89,11 @@ class Speaker(private val context: Context, private val preference: () -> String
     private fun failed(id: String) {
         main.post {
             if (id.substringBefore(':').toInt() != batch) return@post
-            playing = -1
+            playing = -1; at = null
             val told = lesson; val then = next; val content = last
             val before = voice
-            broken += voice
-            pick()
+            // A man's or woman's voice may not be downloaded; the usual one still may.
+            if (cast.isNotEmpty()) { lost += cast; cast.clear() } else { broken += voice; pick() }
             if (available) {
                 if (told != null) teach(told, then)
                 content?.let { (lines, slow) -> sayAll(lines, slow, after = told != null) }
@@ -81,7 +102,7 @@ class Speaker(private val context: Context, private val preference: () -> String
     }
 
     fun choose() {
-        silent = false; broken.clear()
+        silent = false; broken.clear(); lost.clear()
         pick()
     }
 
@@ -90,9 +111,25 @@ class Speaker(private val context: Context, private val preference: () -> String
         fun has(vararg l: Locale) = l.firstOrNull { runCatching { t.isLanguageAvailable(it) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
         val urdu = if (Voice.URDU in broken) null else has(Locale("ur", "IN"), Locale("ur", "PK"))
         val hindi = if (Voice.HINDI in broken) null else has(Locale("hi", "IN"))
-        val locale = if (preference() == "ur") urdu ?: hindi else hindi ?: urdu
-        val ok = locale != null && t.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
+        locale = if (preference() == "ur") urdu ?: hindi else hindi ?: urdu
+        val ok = locale != null && t.setLanguage(locale!!) >= TextToSpeech.LANG_AVAILABLE
         voice = when { !ok -> Voice.NONE; locale == hindi -> Voice.HINDI; else -> Voice.URDU }
+    }
+
+    private fun face(l: Line) = if (voice == Voice.HINDI) l.hi else l.ur
+
+    /** Sets the voice for the next line. Without a man's or woman's voice of its own, the phone's usual one is made deeper or higher. */
+    private fun cast(t: TextToSpeech, man: Boolean?) {
+        val l = locale ?: return
+        t.setLanguage(l); t.setPitch(1f)
+        if (man == null) return
+        val usual = runCatching { t.voice?.name }.getOrNull()?.let(::manly) ?: false
+        if (usual == man) return
+        val other = runCatching { t.voices }.getOrNull().orEmpty()
+            .filter { runCatching { it.locale.isO3Language == l.isO3Language }.getOrDefault(false) && manly(it.name) == man && it.name !in lost && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
+            .minWithOrNull(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
+        if (other != null && t.setVoice(other) == TextToSpeech.SUCCESS) cast += other.name
+        else { t.setLanguage(l); t.setPitch(if (man) 0.75f else 1.25f) }
     }
 
     val available get() = voice == Voice.URDU || voice == Voice.HINDI
@@ -106,25 +143,27 @@ class Speaker(private val context: Context, private val preference: () -> String
     fun teach(line: Line, then: (() -> Unit)? = null) {
         val t = tts
         if (t == null || !audible) { then?.invoke(); return }
-        batch++; playing = -1; last = null; lesson = line; next = then
+        batch++; playing = -1; at = null; last = null; lesson = line; next = then
+        cast.clear(); cast(t, null)
         t.setSpeechRate(0.95f)
-        t.speak(if (voice == Voice.HINDI) line.hi else line.ur, TextToSpeech.QUEUE_FLUSH, null, "$batch:-1")
+        t.speak(face(line), TextToSpeech.QUEUE_FLUSH, null, "$batch:-1")
     }
 
     fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false) {
         val t = tts ?: return
         if (!available) return
         val wait = after && lesson != null
-        if (!wait) { batch++; lesson = null; next = null }
+        if (!wait) { batch++; lesson = null; next = null; at = null; cast.clear() }
         last = lines to slow
         t.setSpeechRate(if (slow) 0.6f else 0.95f)
         lines.forEachIndexed { i, l ->
-            t.speak(if (voice == Voice.HINDI) l.hi else l.ur, if (i == 0 && !wait) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
+            cast(t, l.man)
+            t.speak(face(l), if (i == 0 && !wait) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
             if (lines.size > 1) t.playSilentUtterance(350, TextToSpeech.QUEUE_ADD, "$batch:$i")
         }
     }
 
-    fun stop() { batch++; playing = -1; lesson = null; next = null; tts?.stop() }
+    fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
 }
 
 /** Speech recognition; tries Urdu, then Hindi if the phone's recogniser doesn't know Urdu. */

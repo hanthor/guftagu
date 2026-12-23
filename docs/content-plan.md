@@ -99,6 +99,23 @@ To add a show, use its official page, check the link opens, and say honestly how
 - **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
 - **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
 
+## More sources, and more languages
+
+**We have used a small part of IndicVoices.** The packs hold 24 hours. The Urdu archive `v3` (61 GB) and the Hindi archives `v1` to `v4` haven't been harvested, and need no permission or new code. That comes before any new source. After it, Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
+
+**Other Indian languages are realistic,** because IndicVoices covers 22 of them in the same format under the same licence. What each part would take:
+
+| Part | Work |
+|---|---|
+| Recordings, downloads, reviews, difficulty | Little. They hardly depend on the language |
+| Scripts | More. Every line has fixed places for Urdu, Devanagari and roman. That becomes a list of scripts for each language |
+| Course, phrases, conversations, stories, instructions | Most of it. About 1,900 lines, written afresh by someone who speaks the language, not translated |
+| Phone voices, men's and women's | Check for each language |
+
+**Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
+
+**Marking each word in real recordings** needs a time for every word, which the archives don't give: they time whole lines. A speech model can work them out, once, on a computer. Try it on ten recordings, check by ear, and then publish the times beside the packs.
+
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.

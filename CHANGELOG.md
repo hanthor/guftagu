@@ -1,5 +1,11 @@
 # Changes
 
+## 1.7.1
+
+- In conversations, men now speak with a man's voice and women with a woman's, and your own replies match how you speak of yourself. If your phone has no suitable voice, its usual one is made deeper or higher.
+- The teacher introduces each kind of practice once and is then quiet. Tap the teacher at the top to hear or read an instruction again, or to turn the teacher off.
+- Each word is highlighted as the phone's voice reads it, in every script on screen. Real recordings still show the line being spoken, not the word.
+
 ## 1.7
 
 - Real voices is now arranged by theme, with the app's own recordings and the downloaded ones together. It opens with three picks for you, and shows how many you've heard in each theme.

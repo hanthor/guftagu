@@ -1,0 +1,48 @@
+package app.guftagu
+
+/** Finds the word being spoken in a line's other scripts, which divide words differently: आपका is آپ کا. */
+object Follow {
+    private val GROUPS = listOf("kqकخقکخ", "gगغگ", "cचछچ", "jzजझجذزضظ", "tटठतथتطٹ", "dडढदधدڈڑ", "nनणंँنں", "pfपफپف", "bबभب", "mमم", "rरر", "lलل", "sशषसسشصث")
+    private val CLASS = GROUPS.flatMapIndexed { i, g -> g.map { it to 'a' + i } }.toMap()
+    private val WORD = Regex("\\S+")
+    /** A word's consonants, alike in every script. */
+    private fun bones(w: String) = w.lowercase().mapNotNull { CLASS[it] }.joinToString("")
+    private fun words(s: String) = WORD.findAll(s).toList()
+
+    private fun apart(a: String, b: String): Int {
+        var row = IntArray(b.length + 1) { it }
+        for (i in a.indices) { val next = IntArray(b.length + 1); next[0] = i + 1
+            for (j in b.indices) next[j + 1] = minOf(next[j] + 1, row[j + 1] + 1, row[j] + if (a[i] == b[j]) 0 else 1)
+            row = next }
+        return row[b.length]
+    }
+
+    /** For each word of [a], the words of [b] that say the same thing. Up to three words may answer to one. */
+    fun match(a: String, b: String): List<IntRange> {
+        val x = words(a).map { bones(it.value) }; val y = words(b).map { bones(it.value) }
+        if (x.isEmpty() || y.isEmpty()) return x.map { IntRange.EMPTY }
+        val steps = listOf(1 to 1, 1 to 2, 2 to 1, 1 to 3, 3 to 1, 1 to 0, 0 to 1)
+        val cost = Array(x.size + 1) { FloatArray(y.size + 1) { Float.MAX_VALUE } }
+        val from = Array(x.size + 1) { IntArray(y.size + 1) }
+        cost[0][0] = 0f
+        for (i in 0..x.size) for (j in 0..y.size) steps.forEachIndexed { k, (p, q) ->
+            if (i >= p && j >= q && cost[i - p][j - q] < Float.MAX_VALUE) {
+                val c = cost[i - p][j - q] + apart(x.subList(i - p, i).joinToString(""), y.subList(j - q, j).joinToString("")) + if (p == 0 || q == 0) 2f else 0.4f * (p + q - 2)
+                if (c < cost[i][j]) { cost[i][j] = c; from[i][j] = k }
+            }
+        }
+        val out = MutableList(x.size) { IntRange.EMPTY }
+        var i = x.size; var j = y.size
+        while (i > 0 || j > 0) { val (p, q) = steps[from[i][j]]; for (n in i - p until i) out[n] = j - q until j; i -= p; j -= q }
+        return out
+    }
+
+    /** The part of [shown] to mark while the voice reading [spoken] is at character [at]. */
+    fun range(spoken: String, shown: String, at: Int): IntRange? {
+        val i = words(spoken).indexOfLast { it.range.first <= at }
+        if (i < 0) return null
+        if (spoken == shown) return words(shown)[i].range
+        val r = match(spoken, shown)[i]
+        return if (r.isEmpty()) null else words(shown).let { it[r.first].range.first..it[r.last].range.last }
+    }
+}

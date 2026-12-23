@@ -1,4 +1,4 @@
-# mehmaan | An unexpected guest | مہمان | An elderly neighbour, Rizvi sahab, drops by at teatime.
+# mehmaan | An unexpected guest | مہمان | An elderly neighbour, Rizvi sahab, drops by at teatime. | man
 > السلام علیکم! معاف کیجیے گا، بغیر بتائے چلا آیا۔ | अस्सलाम अलैकुम! माफ़ कीजिएगा, बग़ैर बताए चला आया। | assalaam alaikum! maaf keejiyega, baghair bataaye chala aaya. | Greetings! Forgive me, I've come without letting you know.
 ? Welcome him in and wave away the apology.
 + وعلیکم السلام! ارے، یہ آپ ہی کا گھر ہے، تشریف لائیے۔ | वअलैकुम अस्सलाम! अरे, यह आप ही का घर है, तशरीफ़ लाइए। | waalaikum assalaam! are, yeh aap hi ka ghar hai, tashreef laaiye. | Greetings! Why, this is your own home, please come in. | Returns the greeting, dissolves the apology, and uses tashreef. Ideal.
@@ -19,7 +19,7 @@
 + یہ تو آپ کی ذرہ نوازی ہے، ابھی بہت کچھ سیکھنا باقی ہے۔ | यह तो आपकी ज़र्रा-नवाज़ी है, अभी बहुत कुछ सीखना बाक़ी है। | yeh to aapki zarra-nawaazi hai, abhi bahut kuchh seekhna baaqi hai. | You're too kind; I still have a great deal to learn. | zarra-nawaazi: 'cherishing a mere speck'. A beautiful deflection.
 ~ شکریہ، میں کوشش کر {رہا/رہی} ہوں۔ | शुक्रिया, मैं कोशिश कर {रहा/रही} हूँ। | shukriya, main koshish kar {raha/rahi} hoon. | Thank you, I'm trying. | Modest and natural. A touch plain for this conversation.
 - ہاں، میری اردو کافی اچھی ہے۔ | हाँ, मेरी उर्दू काफ़ी अच्छी है। | haan, meri Urdu kaafi achchhi hai. | Yes, my Urdu is quite good. | Agreeing with praise comes across as boastful.
-# bazaar | Buying a chikan kurta | بازار | A shop in Chowk. You like a kurta, but not the price.
+# bazaar | Buying a chikan kurta | بازار | A shop in Chowk. You like a kurta, but not the price. | man
 > آئیے جناب، کیا دکھاؤں؟ ہمارے یہاں اصلی چکن کا کام ملے گا۔ | आइए जनाब, क्या दिखाऊँ? हमारे यहाँ असली चिकन का काम मिलेगा। | aaiye janaab, kya dikhaaoon? hamaare yahaan asli chikan ka kaam milega. | Welcome, what shall I show you? We have genuine chikan work.
 ? Ask for a light cotton kurta, hand-embroidered.
 + کوئی ہلکا سوتی کرتا دکھائیے، جس پر ہاتھ کا کام ہو۔ | कोई हल्का सूती कुर्ता दिखाइए, जिस पर हाथ का काम हो। | koi halka sooti kurta dikhaaiye, jis par haath ka kaam ho. | Show me a light cotton kurta, one with handwork on it. | jis par … ho (subjunctive) describes something you haven't found yet. Precisely right.
@@ -40,7 +40,7 @@
 + منظور ہے۔ ذرا اچھی طرح پیک کروا دیجیے، تحفے میں دینا ہے۔ | मंज़ूर है। ज़रा अच्छी तरह पैक करवा दीजिए, तोहफ़े में देना है। | manzoor hai. zara achchhi tarah pack karva deejiye, tohfe mein dena hai. | Agreed. Please have it packed nicely, it's to be a gift. | manzoor hai closes a deal neatly, and karva deejiye is the causative: have it done.
 ~ ٹھیک ہے، اسے پیک کر دیجیے۔ | ठीक है, इसे पैक कर दीजिए। | theek hai, ise pack kar deejiye. | OK, please pack it. | Simple and polite.
 - ہاں، دے دو۔ | हाँ, दे दो। | haan, de do. | Yeah, give it. | After such a gracious compromise, stay with aap: de deejiye.
-# doctor | At the doctor's | طبیعت | You've had a fever and need to explain it properly.
+# doctor | At the doctor's | طبیعت | You've had a fever and need to explain it properly. | woman
 > جی، بتائیے، کیا تکلیف ہے؟ | जी, बताइए, क्या तकलीफ़ है? | ji, bataaiye, kya takleef hai? | Yes, tell me, what's the trouble?
 ? Say you've had a fever for three days and your body aches.
 + تین دن سے بخار چڑھا ہوا ہے اور پورا بدن ٹوٹ رہا ہے۔ | तीन दिन से बुख़ार चढ़ा हुआ है और पूरा बदन टूट रहा है। | teen din se bukhaar chadha hua hai aur poora badan toot raha hai. | I've been running a fever for three days and my whole body aches. | badan tootna, 'the body is breaking', is the idiom for aching with fever.
@@ -56,7 +56,7 @@
 + اگر دو دن میں بخار نہ اترا تو کیا دوبارہ دکھانا ہوگا؟ | अगर दो दिन में बुख़ार न उतरा तो क्या दोबारा दिखाना होगा? | agar do din mein bukhaar na utra to kya dobaara dikhaana hoga? | If the fever hasn't come down in two days, should I come back? | agar + past form for a future condition, and dikhaana = to be seen by a doctor.
 ~ اگر بخار نہیں اترے گا تو میں کیا کروں؟ | अगर बुख़ार नहीं उतरेगा तो मैं क्या करूँ? | agar bukhaar nahin utrega to main kya karoon? | If the fever doesn't come down, what should I do? | Good. na utre or na utra is more idiomatic after agar.
 - بخار نہیں جاتا تو؟ | बुख़ार नहीं जाता तो? | bukhaar nahin jaata to? | Fever doesn't go, then? | Understandable, but it leaves the doctor to finish your question.
-# train | A chat on the train | سفر | Lucknow Mail. The passenger opposite is curious about you.
+# train | A chat on the train | سفر | Lucknow Mail. The passenger opposite is curious about you. | woman
 > آپ کہاں تک جا رہے ہیں؟ | आप कहाँ तक जा रहे हैं? | aap kahaan tak ja rahe hain? | How far are you travelling?
 ? Say you're going to Delhi, and return the question.
 + جی، دلّی تک۔ اور آپ کا کہاں تک کا سفر ہے؟ | जी, दिल्ली तक। और आपका कहाँ तक का सफ़र है? | ji, Dilli tak. aur aapka kahaan tak ka safar hai? | To Delhi. And how far is your journey? | Short answer, gracious return. kahaan tak ka safar is lovely Urdu.
@@ -77,7 +77,7 @@
 + ارے، آپ نے خواہ مخواہ زحمت کی۔ لائیے، ایک تو ضرور {چکھوں گا/چکھوں گی}۔ | अरे, आपने ख़्वाह-मख़्वाह ज़हमत की। लाइए, एक तो ज़रूर {चखूँगा/चखूँगी}। | are, aapne khwaah-makhwaah zehmat ki. laaiye, ek to zaroor {chakhoonga/chakhoongi}. | Oh, you shouldn't have troubled. Well then, I'll certainly taste one. | A small protest, then a warm yes. khwaah-makhwaah = needlessly.
 ~ بہت شکریہ، خوشبو تو کمال کی ہے! | बहुत शुक्रिया, ख़ुशबू तो कमाल की है! | bahut shukriya, khushboo to kamaal ki hai! | Thank you so much, they smell amazing! | Praise for the food is always welcome.
 - نہیں، مجھے نہیں چاہیے۔ | नहीं, मुझे नहीं चाहिए। | nahin, mujhe nahin chaahiye. | No, I don't want any. | Too flat. To decline: shukriya, abhi khaana khaaya hai.
-# makaan | Landlord & the leaking tap | مکان مالک | The tap has leaked for a week. You've already asked once.
+# makaan | Landlord & the leaking tap | مکان مالک | The tap has leaked for a week. You've already asked once. | man
 > جی ہاں، فرمائیے، سب ٹھیک ٹھاک؟ | जी हाँ, फ़रमाइए, सब ठीक-ठाक? | ji haan, farmaaiye, sab theek-thaak? | Yes, do tell me, is everything all right?
 ? Raise the problem: the kitchen tap has been dripping for a week.
 + آپ کو پھر زحمت دے {رہا/رہی} ہوں، باورچی خانے کا نل ہفتے بھر سے ٹپک رہا ہے۔ | आपको फिर ज़हमत दे {रहा/रही} हूँ, बावर्चीख़ाने का नल हफ़्ते भर से टपक रहा है। | aapko phir zehmat de {raha/rahi} hoon, baawarcheekhaane ka nal hafte bhar se tapak raha hai. | I'm troubling you again; the kitchen tap has been dripping for a whole week. | phir quietly reminds him that you've asked before. Very diplomatic.
@@ -93,7 +93,7 @@
 + اگر کل ہی ہو جائے تو بڑی مہربانی ہوگی، پانی بہت ضائع ہو رہا ہے۔ | अगर कल ही हो जाए तो बड़ी मेहरबानी होगी, पानी बहुत ज़ाया हो रहा है। | agar kal hi ho jaaye to badi mehrbaani hogi, paani bahut zaaya ho raha hai. | It would be a great kindness if it were done tomorrow; so much water is going to waste. | Subjunctive ho jaaye + mehrbaani hogi + a reason that isn't about you. Hard to refuse.
 ~ کل نہیں ہو سکتا؟ پانی برباد ہو رہا ہے۔ | कल नहीं हो सकता? पानी बर्बाद हो रहा है। | kal nahin ho sakta? paani barbaad ho raha hai. | Can't it be tomorrow? Water is being wasted. | Reasonable and polite enough.
 - نہیں چلے گا۔ کل کرو۔ | नहीं चलेगा। कल करो। | nahin chalega. kal karo. | Won't do. Do it tomorrow. | An order in tum-form, to a landlord calling you aap.
-# dost | A friend is upset | روٹھنا | Your close friend Sana is hurt that you forgot her birthday. You use tum with each other.
+# dost | A friend is upset | روٹھنا | Your close friend Sana is hurt that you forgot her birthday. You use tum with each other. | woman
 > رہنے دو، تمھیں تو اب ہم یاد بھی نہیں آتے۔ | रहने दो, तुम्हें तो अब हम याद भी नहीं आते। | rehne do, tumhein to ab hum yaad bhi nahin aate. | Leave it, you don't even think of me any more.
 ? Apologise sincerely. You made a real mistake.
 + مجھ سے بہت بڑی بھول ہو گئی، سچ میں شرمندہ ہوں۔ | मुझसे बहुत बड़ी भूल हो गई, सच में शर्मिंदा हूँ। | mujhse bahut badi bhool ho gayi, sach mein sharminda hoon. | I made a terrible mistake, I'm truly ashamed. | mujhse bhool ho gayi owns the slip without making excuses.
@@ -109,7 +109,7 @@
 + آج شام میری طرف سے دعوت، پہلے کباب، پھر قلفی۔ اب غصہ تھوک بھی دو! | आज शाम मेरी तरफ़ से दावत, पहले कबाब, फिर क़ुल्फ़ी। अब ग़ुस्सा थूक भी दो! | aaj shaam meri taraf se daavat, pehle kabaab, phir qulfi. ab ghussa thook bhi do! | This evening's my treat: kebabs first, then kulfi. Now do let go of that anger! | bhi do is playful pleading. This is manaana, the art of winning someone round.
 ~ چلو، آج شام کہیں باہر کھاتے ہیں، میں {کھلاؤں گا/کھلاؤں گی}۔ | चलो, आज शाम कहीं बाहर खाते हैं, मैं {खिलाऊँगा/खिलाऊँगी}। | chalo, aaj shaam kaheen baahar khaate hain, main {khilaaoonga/khilaaoongi}. | Come on, let's eat out tonight, I'll treat you. | khilaana (to feed, to treat) is the causative you want.
 - کچھ نہیں، بس معافی مانگ لی نا۔ | कुछ नहीं, बस माफ़ी माँग ली ना। | kuchh nahin, bas maafi maang li na. | Nothing, I've apologised, haven't I? | She was softening. You've undone it.
-# rukhsat | Leaving a dinner party | رخصت | It's late. Leaving takes at least three rounds.
+# rukhsat | Leaving a dinner party | رخصت | It's late. Leaving takes at least three rounds. | man
 > ارے، آپ اٹھ کیوں گئے؟ ابھی تو محفل جمی ہے! | अरे, आप उठ क्यों गए? अभी तो महफ़िल जमी है! | are, aap uth kyon gaye? abhi to mehfil jami hai! | Oh, why have you got up? The evening has only just warmed up!
 ? Ask leave to go; you must start early tomorrow.
 + جی تو نہیں چاہ رہا، لیکن اب اجازت دیجیے، صبح جلدی نکلنا ہے۔ | जी तो नहीं चाह रहा, लेकिन अब इजाज़त दीजिए, सुबह जल्दी निकलना है। | ji to nahin chaah raha, lekin ab ijaazat deejiye, subah jaldi nikalna hai. | I don't feel like leaving, but please allow me; I have to set off early. | Reluctance first, then ijaazat, then the reason. Textbook.

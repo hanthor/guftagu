@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 /** All the units, in order. Any of them can be opened. */
 @Composable fun CourseScreen(env: Env, open: (String) -> Unit) = Page("The whole course", env) {
     val s = env.store
-    Teach(env, "course", once = true)
+    Teach(env, "course")
     Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
     val now = Course.current(env.content.course, s.settings.unit, s.memory, s.past())
     env.content.course.forEach { u ->
