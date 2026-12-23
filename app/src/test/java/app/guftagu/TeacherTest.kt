@@ -62,7 +62,7 @@ class TeacherTest {
         launch(); said(); tap("Library"); tap("Stories"); said(); tap("The first rain")
         val st = app.content.stories[1]; assertEquals(listOf(way("story")) + st.lines.map { it.ur }, said())
         tap("Now read it"); tap("Check my understanding"); assertEquals(listOf(way("questions"), st.questions[0].line.ur), said().takeLast(2)); back()
-        tap("Reading"); tap("Hanging from the line"); assertEquals(way("letters"), said().last())
+        tap("Reading"); tap("देवनागरी"); tap("Hanging from the line"); assertEquals(way("letters"), said().last())
         tap("Start reading"); assertEquals(way("trace"), said().last()); tap("Skip writing"); assertEquals(way("letter"), said().last())
     }
 
