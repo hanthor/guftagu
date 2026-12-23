@@ -1,5 +1,9 @@
 package app.guftagu
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
@@ -20,11 +24,16 @@ class ClipPlayer(private val context: Context) {
     var playing by mutableStateOf(false); private set
     var position by mutableFloatStateOf(0f); private set
     var failed by mutableStateOf(false); private set
+    /** The recording and starting point last played, for screens with several players. */
+    private var what by mutableStateOf("" to 0f)
+    fun on(clip: Clip) = what.first == clip.id
+    fun on(clip: Clip, from: Float) = what == clip.id to from
     private var player: MediaPlayer? = null
     private val main = Handler(Looper.getMainLooper())
 
     fun play(clip: Clip, from: Float = 0f, to: Float = clip.seconds, slow: Boolean = false, onEnd: () -> Unit = {}) {
         stop()
+        what = clip.id to from
         failed = false
         position = from
         val p = MediaPlayer()
@@ -59,20 +68,24 @@ class ClipPlayer(private val context: Context) {
     fun stop() { playing = false; player?.release(); player = null }
 }
 
-@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", onEnd: () -> Unit = {}) {
+/** [alone] is false where a screen has several: each then minds only its own part. */
+@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
     val p = env.clips
-    LinearProgressIndicator({ ((p.position - from) / (to - from)).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp),
+    val mine = if (alone) p.on(clip) else p.on(clip, from)
+    val playing = mine && p.playing
+    LinearProgressIndicator({ if (mine) ((p.position - from) / (to - from)).coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth().height(8.dp),
         color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        FilledTonalButton({ env.speaker.stop(); if (p.playing) p.stop() else p.play(clip, from, to, onEnd = onEnd) }, Modifier.heightIn(min = 48.dp)) {
-            Icon(if (p.playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp))
-            Text(tr(if (p.playing) "Stop" else label))
+    // With large text the time goes to a line of its own.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        FilledTonalButton({ env.speaker.stop(); if (playing) p.stop() else p.play(clip, from, to, onEnd = onEnd) }, Modifier.heightIn(min = 48.dp)) {
+            Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp))
+            Text(tr(if (playing) "Stop" else label))
         }
         TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
         Spacer(Modifier.weight(1f))
-        Quiet(clock(to - from))
+        Text(clock(to - from), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
     }
-    if (p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
+    if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
 }
 
 @Composable private fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
@@ -97,7 +110,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
     val answers = remember { mutableStateMapOf<Int, String>() }
     val hindi = remember { !(s.settings.showUr && !s.settings.showHi) }
     // Library lines carry no punctuation, so it would give the answer away.
-    fun face(l: Line) = (if (hindi) l.hi else l.ur).replace(Regex("[،۔؟!,।?.]"), "")
+    val roman = remember { s.settings.roman && s.settings.learning.size == 2 }
+    fun face(l: Line) = (if (roman) l.ro else if (hindi) l.hi else l.ur).replace(Regex("[،۔؟!,।?.]"), "")
     // Library recordings have no written questions, so the learner picks out lines they heard.
     val lines = remember { if (clip.questions.isEmpty()) heardLines(clip, env.packs.clips + env.content.clips) else emptyList() }
     val questions = clip.questions.map { it.options } + lines.map { l -> l.map(::face) }
@@ -136,7 +150,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
 
     Page(clip.title, env, progress, bottom = {
         when (stage) {
-            0 -> Primary("Answer the questions", enabled = heard || p.failed) { go(1) }
+            // A few recordings have no line of a fair length to ask about.
+            0 -> Primary(if (questions.isEmpty()) "Build it up" else "Answer the questions", enabled = heard || p.failed) { go(if (questions.isEmpty()) 2 else 1) }
             1 -> Primary("Build it up", enabled = answers.size == questions.size) { go(2) }
             2 -> {
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
@@ -168,7 +183,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                         val written = clip.questions.getOrNull(i)
                         if (written != null) Scripts(written.line, s.settings, big = false, english = true)
                         else Text(tr("Which of these did you hear?"), style = MaterialTheme.typography.titleMedium)
-                        options[i].forEach { o -> Choice(answers[i], o, q[0], urdu = written == null && !hindi) { answers[i] = o } }
+                        options[i].forEach { o -> Choice(answers[i], o, q[0], urdu = written == null && !hindi && !roman) { answers[i] = o } }
                     }
                 }
             }
@@ -187,7 +202,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                 ScriptPicker(s)
                 PlayBar(env, clip, label = "Read along")
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
-                if (clip.file != null) Quiet("The Devanagari here was made by machine and can be wrong in places.")
+                if (clip.file != null) Quiet(if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
+                Quiet("Press and hold any word to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
@@ -203,4 +219,50 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
             FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
         }
     })
+}
+
+/** Real people saying one word, a few lines at a time, each to be heard. */
+@Composable fun WordDialog(env: Env, word: Line) {
+    val c = env.content
+    val s = env.store
+    var from by remember(word) { mutableIntStateOf(0) }
+    val found by produceState<List<Example>?>(null, word) {
+        val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(c, env.library, s)
+        value = withContext(Dispatchers.Default) { Examples.find(word.ur, clips, c.common, aim.words) }
+    }
+    fun close() { env.speaker.stop(); env.clips.stop(); env.word = null }
+    val all = found
+    AlertDialog(::close, title = { Column { Scripts(word, s.settings); if (env.speaker.available) Listen(env, word) } },
+        confirmButton = { TextButton(::close) { Text(tr("Close")) } },
+        dismissButton = { if (all != null && all.size > 3) TextButton({ env.clips.stop(); from = if (from + 3 < all.size) from + 3 else 0 }) { Text(tr("Other examples")) } },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                when {
+                    all == null -> Quiet("One moment…")
+                    all.isEmpty() -> Quiet(if (env.library.isEmpty()) "Nobody says this in the recordings on your phone. Download more in the Library to hear more words." else "Nobody says this in the recordings on your phone.")
+                    else -> {
+                        Quiet(if (all.size == 1) "Real people saying it, in one recording" else tr("Real people saying it, in %d recordings", all.size))
+                        all.drop(from).take(3).forEach { (clip, seg) -> key(clip.id, seg.start) {
+                            Panel {
+                                Scripts(seg.line, s.settings, big = false, mark = Examples.spot(seg.line.ur, word.ur))
+                                PlayBar(env, clip, seg.start, seg.end, alone = false)
+                                Quiet(who(clip))
+                            }
+                        } }
+                    }
+                }
+            }
+        })
+}
+
+/** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */
+@Composable fun RealPeople(env: Env, line: Line) {
+    val clips = env.clipsBuiltIn + env.library
+    val word by produceState<Line?>(null, line.ur) {
+        value = withContext(Dispatchers.Default) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
+    }
+    val set = env.settings
+    word?.let { w -> TextButton({ env.speaker.stop(); env.word = w }) {
+        Text(tr("Hear “%s” from real people", if (set.showUr && !set.showHi && !set.roman) w.ur else if (set.roman) w.ro else w.hi))
+    } }
 }

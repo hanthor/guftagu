@@ -66,6 +66,8 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
+**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. The rest is still a plan.
+
 ### 1. Weed out poor recordings
 
 "Something's wrong" is too general. Replace it with reasons that can be acted on: **sounds read out**, **too slow or too clear**, **bad sound**, **words don't match**, **cut off**, **not suitable**. After some recordings, ask **one** question, about something the listener can actually judge:

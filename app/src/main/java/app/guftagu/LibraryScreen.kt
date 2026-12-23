@@ -77,7 +77,7 @@ private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } 
             Icon(Icons.Filled.Download, null)
         }
     }
-    val next = (listOf(Course.plan(env.content, env.library, s).clip) + Course.next(all.filter { !heard(it) }, env.library, s.finished, s.heard)).filter { !heard(it) }.distinctBy { it.id }.take(3)
+    val next = (listOf(Course.plan(env.content, env.library, s).clip) + Course.next(all.filter { !heard(it) }, Ladder.aim(env.content, env.library, s))).filter { !heard(it) }.distinctBy { it.id }.take(3)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open) }
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
@@ -181,7 +181,7 @@ private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } 
             if (d.metered && (left.isNotEmpty())) Text(tr("You're on mobile data."), style = MaterialTheme.typography.bodyMedium)
             d.problem?.let { Text(tr(it), style = MaterialTheme.typography.bodyMedium) }
         }
-        Text(tr("Whose Urdu do you want to hear?"), style = MaterialTheme.typography.titleLarge)
+        Text(tr("Whose voices do you want to hear?"), style = MaterialTheme.typography.titleLarge)
         Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists.")
         d.places.forEach { p -> key(p.title) { PlaceCard(env, p) { work { packs.remove(p.have.map { it.id }); "Recordings removed. Your progress is kept." } } } }
         if (online) Panel {
@@ -230,7 +230,7 @@ private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } 
 @Composable private fun Credits(env: Env) = Panel {
     val links = LocalUriHandler.current
     Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
-    if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when Urdu only is off.")
+    if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
     else env.packs.installed.groupBy { listOf(it.credit, it.source, it.licence, it.licenceUrl) }.values.forEach { same ->
         val p = same[0]
         Quiet("${same.map { it.title }.distinct().joinToString(", ")}: ${p.credit}, ${p.licence}. ${same.map { it.changes }.distinct().joinToString(" ")}")

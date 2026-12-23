@@ -31,9 +31,12 @@ class UrduOnlyTest {
         app.fetch = { throw java.io.IOException("offline") }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
-        ui.onAllNodes(isToggleable() and !hasText("Urdu") and !hasText("Roman") and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
+        fun press(x: String) { ui.onAllNodes(hasText(x, substring = true) and hasClickAction()).onFirst().performClick(); ui.waitForIdle() }
+        press("Comfortable"); repeat(4) { press("Next") }
+        ui.onAllNodes(isToggleable())[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
-        look("welcome"); tap("Start")
+        look("welcome"); repeat(4) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); look("welcome-${3 - it}") }
+        repeat(4) { tap("Next") }; tap("Start")
     }
 
     /** Checks everything on screen, drawn or spoken, and saves a picture. */
@@ -79,7 +82,7 @@ class UrduOnlyTest {
         var n = 0
         while (!shows("Say this more beautifully") && shows("Show meaning")) { tap("Show meaning"); tap("Good"); assertTrue(++n < 30) }
         assertTrue("a speaking card turned up", shows("Say this more beautifully"))
-        look("speak"); tap("Give me a hint"); look("speak-hint"); tap("Show the Urdu"); look("speak-open")
+        look("speak"); tap("Give me a hint"); look("speak-hint"); tap("Show the answer"); look("speak-open")
     }
 
     @Test fun everyConversationAndStoryTitle() {

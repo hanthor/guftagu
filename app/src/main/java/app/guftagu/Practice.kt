@@ -20,7 +20,7 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit)) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level)) }
     }
     var answered by remember { mutableIntStateOf(0) }
     val card = queue.firstOrNull()
@@ -58,7 +58,7 @@ import kotlinx.coroutines.delay
             answered++
         }
         Page(if (card.isNew) "New phrase" else "Recall", env, if (total == 0) 0f else answered / total.toFloat(), bottom = {
-            if (!open) Primary(if (listen) "Show meaning" else "Show the Urdu") { open = true }
+            if (!open) Primary(if (listen) "Show meaning" else "Show the answer") { open = true }
             else {
                 Quiet(if (listen) "Did you understand it?" else "Could you say it, or something as good?")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -81,16 +81,17 @@ import kotlinx.coroutines.delay
                     Listen(env, line)
                     if (open || text || !voice) Scripts(line, s.settings, english = open)
                     if (open && only && plain != null) { Quiet("In simpler words"); Scripts(plain, s.settings, big = false) }
-                    else TextButton({ text = true }) { Text(tr("Show the text")) }
+                    else if (!open && !text && voice) TextButton({ text = true }) { Text(tr("Show the text")) }
                 } else {
                     if (only && plain != null) { Quiet("Say this more beautifully"); Scripts(plain, s.settings) }
-                    else { Quiet("Say this aloud in Urdu"); Text(line.en, style = MaterialTheme.typography.titleLarge) }
+                    else { Quiet("Say this aloud"); Text(line.en, style = MaterialTheme.typography.titleLarge) }
                     if (open) { Scripts(line, s.settings, english = false); Listen(env, line) }
                     else if (hint) Quiet(tr("Starts: %s …", (if (!only) line.ro else if (s.settings.showHi) line.hi else line.ur).split(" ").take(2).joinToString(" ")))
                     else TextButton({ hint = true }) { Text(tr("Give me a hint")) }
                 }
             }
             if (open && !only && line.note.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Text(line.note, style = MaterialTheme.typography.bodyMedium) }
+            if (open) RealPeople(env, line)
             if (!listen || open) {
                 if (open && listen) Quiet(if (voice) "Now say it yourself, in time with the voice" else "Now say it yourself")
                 SayIt(env, line, open)

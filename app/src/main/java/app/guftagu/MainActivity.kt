@@ -39,9 +39,11 @@ class GuftaguApp : Application() {
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
             .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
     }
+    /** The date, as days since 1970; tests put their own here to live through many. */
+    var today: () -> Long = ::deviceDay
     val store by lazy {
         val file = AtomicFile(File(filesDir, "progress.json"))
-        Store(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
+        Store(runCatching { file.readFully().decodeToString() }.getOrNull(), { today() }) { json ->
             val out = file.startWrite()
             try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) }
         }
@@ -95,7 +97,9 @@ class MainActivity : ComponentActivity() {
                     if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
-                if (!app.store.settings.welcomed) Welcome(env)
+                env.word?.let { WordDialog(env, it) }
+                CompositionLocalProvider(LocalAsk provides { w -> speaker.stop(); clips.stop(); env.word = w }) {
+                if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
                 else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
                 else {
                     BackHandler { env.back() }
@@ -103,6 +107,8 @@ class MainActivity : ComponentActivity() {
                     held.SaveableStateProvider(trail) {
                         when (route.substringBefore(':')) {
                             "review" -> ReviewScreen(env)
+                            "day" -> DayScreen(env, go)
+                            "about" -> Welcome(env, first = false, done = env.back)
                             "nudges" -> NudgeScreen(env)
                             "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
@@ -120,6 +126,7 @@ class MainActivity : ComponentActivity() {
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
                     }
+                }
                 }
             } }
         }

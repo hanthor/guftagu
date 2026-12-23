@@ -1,0 +1,193 @@
+package app.guftagu
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.os.Looper
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.ShadowTextToSpeech
+import java.io.File
+import java.util.Locale
+
+/**
+ * Whole days of practice, done from first opening to "That's today's practice" through the app's own buttons, with the published recordings and a voice.
+ * What each learner sees and hears is written to build/walk. Only on request: GUFTAGU_PACKS=folder of pack zips, once LearnerTest has unpacked them.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w400dp-h860dp-xhdpi")
+class WalkTest {
+    init { ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(Locale("hi", "IN")); ShadowTextToSpeech.addLanguageAvailability(Locale("ur", "PK")) }
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+    private val app get() = ui.activity.application as GuftaguApp
+    private val log = StringBuilder(); private var who = ""; private var n = 0; private var day = 20400L
+    private var spoken = 0
+
+    @Before fun packs() {
+        val zips = System.getenv("GUFTAGU_PACKS"); assumeTrue(zips != null)
+        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
+        val to = File(app.filesDir, "packs"); to.deleteRecursively(); java.nio.file.Files.createSymbolicLink(to.toPath(), File(zips!!, "installed").toPath())
+        app.packs.load(); app.packs.remove(emptyList()); assertTrue(app.packs.clips.size > 1000)
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(400_000, 0) }
+        voice()
+    }
+    private fun voice() { ui.runOnUiThread { shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).onInitListener.onInit(android.speech.tts.TextToSpeech.SUCCESS) }; ui.waitForIdle() }
+
+    private fun all(m: SemanticsMatcher) = ui.onAllNodes(m, useUnmergedTree = false)
+    private fun has(t: String) = all(hasText(t, substring = true)).fetchSemanticsNodes().isNotEmpty()
+    private fun button(t: String) = hasText(t, substring = true) and hasClickAction()
+    private fun can(t: String) = all(button(t) and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+    private fun tap(t: String) { val x = all(button(t) and isEnabled()).onFirst(); runCatching { x.performScrollTo() }; x.performClick(); ui.waitForIdle(); log.append("    > $t\n") }
+    private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); log.append("    > (back)\n") }
+    /** Writes down every text on the screen, and what the voice was asked to say. */
+    private fun look(name: String, picture: Boolean = false) {
+        ui.waitForIdle()
+        val texts = mutableListOf<String>()
+        fun walk(x: androidx.compose.ui.semantics.SemanticsNode) { x.config.getOrNull(SemanticsProperties.Text)?.let { t -> texts += t.joinToString(" / ") { it.text } + if (x.config.contains(SemanticsProperties.Disabled)) " (off)" else "" }
+            x.config.getOrNull(SemanticsProperties.ContentDescription)?.let { texts += "[${it.joinToString()}]" }; x.children.forEach(::walk) }
+        ui.onAllNodes(isRoot()).fetchSemanticsNodes().forEach(::walk)
+        val said = ShadowTextToSpeech.getLastTextToSpeechInstance()?.let { shadowOf(it).spokenTextList }.orEmpty()
+        log.append("\n--- $name\n").append(texts.joinToString(" | ")).append('\n')
+        if (said.size > spoken) { log.append("  voice: ${said.drop(spoken).joinToString(" ‖ ")}\n"); spoken = said.size }
+        if (picture) { val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last(); val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
+            File("build/walk").apply { mkdirs() }.resolve("$who-${"%02d".format(++n)}-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 90, it) } }
+        File("build/walk").apply { mkdirs() }.resolve("$who.txt").writeText(log.toString())
+    }
+
+    /** Presses and holds the middle of a word in the first text holding it. */
+    private fun hold(word: String) {
+        val x = all(hasText(word, substring = true)).fetchSemanticsNodes().let { ui.onAllNodes(hasText(word, substring = true), useUnmergedTree = true).onFirst() }
+        runCatching { x.performScrollTo() }
+        val got = mutableListOf<TextLayoutResult>(); x.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(got)
+        val i = got[0].layoutInput.text.text.indexOf(word); val box = got[0].getBoundingBox(i + word.length / 2)
+        x.performTouchInput { longClick(box.center) }; ui.waitForIdle(); log.append("    > (hold $word)\n")
+    }
+
+    private fun recall(t: (String) -> String) {
+        var i = 0
+        while (can(t("Show meaning")) || can(t("Show the answer"))) { assertTrue("recall never ends", i < 60)
+            if (i < 3) look("recall-front", i == 0); tap(if (can(t("Show meaning"))) t("Show meaning") else t("Show the answer")); Thread.sleep(if (i < 3) 400 else 0); if (i < 3) look("recall-back", i == 0)
+            tap(t(if (i % 5 == 4) "Again" else "Good")); i++ }
+        look("recall-end"); tap(t("Back to today"))
+    }
+    /** Reads as someone who knows the words by ear and gets one in six wrong. */
+    private fun lesson(t: (String) -> String) {
+        look("lesson-start", true); if (can(t("Start reading"))) tap(t("Start reading")); if (can(t("Skip writing"))) { look("lesson-write", true); tap(t("Skip writing")) }
+        val lessons = Script.entries.flatMap { app.content.lessons.getValue(it) }
+        val asks = listOf("Which sound is this?", "What does this say?", "Which one is this?", "Which one did you hear?").map(t)
+        fun press(m: SemanticsMatcher) { val x = all(m and hasClickAction() and isEnabled()).onFirst(); runCatching { x.performScrollTo() }; x.performClick(); ui.waitForIdle() }
+        fun texts(m: SemanticsMatcher) = all(m).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { x -> x.text } }
+        fun said() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).lastSpokenText
+        var i = 0; val asked = mutableSetOf<String>()
+        while (!can(t("Finish"))) { assertTrue("lesson never ends", i++ < 120)
+            val shown = texts(hasClickAction().not()); val options = texts(hasClickAction() and isEnabled())
+            fun ScriptWord.here() = ro in shown || hi in shown || ur in shown
+            if (has(t("Spell the word"))) { if (asked.add("spell")) look("lesson-spell", true)
+                val pieces = lessons.flatMap { l -> l.words.filter { it.here() }.map { Reading.pieces(it.written(l.script)).map(String::trim) } }.first { p -> options.map { it.removePrefix("◌") }.containsAll(p) }
+                pieces.forEach { p -> press(SemanticsMatcher("tile") { x -> x.config.getOrNull(SemanticsProperties.Text)?.any { it.text.removePrefix("◌") == p } == true }) }
+            } else {
+                val kind = asks.first { it in shown }; if (asked.add(kind)) look("lesson-choice-${asked.size}", true)
+                val right = lessons.flatMap { l -> l.letters.filter { shown(it) in shown }.flatMap { listOf(it.sound, it.other) } + l.words.filter { w -> w.here() || kind == asks[3] && (w.hi == said() || w.ur == said()) }.flatMap { listOf(it.ro, it.hi, it.ur) } }.filter { it in options }
+                assertTrue("no right answer on offer: $shown $options", right.isNotEmpty())
+                val wrong = options.first { o -> o !in right && lessons.any { l -> l.words.any { w -> o == w.ro || o == w.hi || o == w.ur } || l.letters.any { o == it.sound || o == it.other } } }
+                press(hasTextExactly(if (i % 6 == 5) wrong else right[0])); if (i == 5) look("lesson-wrong", true) }
+            tap(t("Next")) }
+        look("lesson-end", true); tap(t("Finish"))
+    }
+    private fun recording(t: (String) -> String) {
+        look("clip-listen", true); val id = app.packs.clips.find { has(it.title) && has(t(it.sub)) }; log.append("    (words on the phone: ${id?.id})\n")
+        if (can(t("Skip ahead"))) tap(t("Skip ahead")); val none = can(t("Build it up")); if (!none) { tap(t("Answer the questions")); assertFalse("an empty page of questions", can(t("Build it up"))); look("clip-questions", true) }
+        val opts = app.packs.clips + app.content.clips
+        var k = 0
+        while (!none && !can(t("Build it up"))) { assertTrue("questions never end", k < 30); val c = all(hasClickAction() and isEnabled() and hasContentDescription(t("Back")).not() and hasText(t("Play again")).not() and hasText(t("Slower")).not()); val x = c[minOf(k, c.fetchSemanticsNodes().size - 1)]
+            runCatching { x.performScrollTo() }; x.performClick(); ui.waitForIdle(); k++ }
+        look("clip-answered"); tap(t("Build it up")); look("clip-piece", true)
+        var i = 0
+        while (can(t("I followed that"))) { assertTrue(i++ < 40); if (i == 2) { tap(t("Show me the words")); look("clip-words", true); tap(t("Next")) } else tap(t("I followed that")) }
+        look("clip-read", true); tap(t("Just right")); 
+    }
+    private fun talk(t: (String) -> String) {
+        var i = 0
+        while (!can(t("Finish"))) { assertTrue(i++ < 20); look("talk-turn", i == 1); tap(t("I've said it. Show replies")); look("talk-replies", i == 1)
+            var k = 0; while (!can(t("Continue")) && !can(t("End the conversation"))) { assertTrue(k < 9)
+                val c = all(hasClickAction() and isEnabled() and hasContentDescription(t("Back")).not()); val texts = c.fetchSemanticsNodes()
+                val replies = app.content.dialogues.flatMap { it.turns }.flatMap { it.replies }.map { it.line.forSpeaker(app.store.settings.feminine) }
+                val hit = texts.indices.filter { j -> texts[j].config.getOrNull(SemanticsProperties.Text)?.any { x -> replies.any { r -> x.text == r.ur || x.text == r.hi || x.text == r.ro } } == true }
+                val x = c[hit[k % hit.size]]; runCatching { x.performScrollTo() }; x.performClick(); ui.waitForIdle(); k++ }
+            if (i == 1) look("talk-judged", true); tap(if (can(t("Continue"))) t("Continue") else t("End the conversation")) }
+        look("talk-end", true); tap(t("Finish"))
+    }
+    private fun story(t: (String) -> String) {
+        look("story-listen", true); if (can(t("Now read it"))) tap(t("Now read it")); look("story-read", true); tap(t("Check my understanding")); look("story-questions")
+        var k = 0; while (!can(t("Finish"))) { assertTrue(k < 30); val c = all(hasClickAction() and isEnabled() and hasContentDescription(t("Back")).not()); c[minOf(k, c.fetchSemanticsNodes().size - 1)].let { runCatching { it.performScrollTo() }; it.performClick() }; ui.waitForIdle(); k++ }
+        tap(t("Finish"))
+    }
+    private fun topic(t: (String) -> String) {
+        look("topic", true); shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+        repeat(3) { r -> tap(t("Start round %d").replace("%d", "${r + 1}")); tap(t("I've finished")); if (r == 0) look("topic-2") }; look("topic-end", true); tap(t("Finish"))
+    }
+
+    private fun aDay(t: (String) -> String, extra: () -> Unit = {}) {
+        log.append("\n======== day ${day - 20399}\n"); look("today", true)
+        val start = if (can(t("Start today's practice"))) t("Start today's practice") else t("Carry on: %d left").substringBefore("%d")
+        tap(start)
+        var i = 0
+        while (true) { assertTrue("the day never ends", i++ < 9)
+            if (can(t("Continue")) || can(t("Begin"))) { look("day-between", i == 2); if (can(t("Finish"))) break; tap(if (can(t("Continue"))) t("Continue") else t("Begin")) }
+            if (has(t("That's today's practice.")) && can(t("Finish"))) break
+            when {
+                has(t("Your turn")) -> talk(t)
+                can(t("Show meaning")) || can(t("Show the answer")) -> recall(t)
+                can(t("Start reading")) || has(t("Mixed practice")) -> lesson(t)
+                can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")) }
+                can(t("Now read it")) || can(t("Check my understanding")) -> story(t)
+                can(t("Start round %d").substringBefore("%d")) -> topic(t)
+                else -> { look("lost", true); fail("Nothing to do here") }
+            } }
+        look("day-end", true); tap(t("Finish")); look("today-after", true)
+        val s = app.store; assertTrue(has(t("That's today's practice.")))
+        log.append("\n  record: ${s.finished.filterValues { it == day }.keys}, ${s.log().reviews} cards, ${s.log().seconds}s\n"); day++
+        // The next morning: the app is opened afresh.
+        ui.activityRule.scenario.recreate(); voice(); spoken = 0
+    }
+
+    @Test fun gettingByLeaningHindi() { who = "hindi"
+        look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("Start")
+        aDay({ it }) {
+            val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
+            val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); Thread.sleep(800); look("word", true)
+            if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop")).fetchSemanticsNodes().size); tap("Stop") }
+            if (can("Other examples")) { tap("Other examples"); look("word-more") }
+            tap("Close"); assertTrue("back at the recording", has("How was it?"))
+        }
+        repeat(3) { aDay({ it }) }
+    }
+    @Test fun justStartingNoReading() { who = "beginner"
+        tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("Start"); repeat(3) { aDay({ it }) } }
+    @Test fun comfortableNoEnglish() { who = "urdu"
+        tap("Comfortable"); tap("Next"); tap("Next"); tap("More Urdu"); tap("Next"); tap("History and language"); tap("Next")
+        ui.onAllNodes(isToggleable())[0].performScrollTo().performClick(); ui.waitForIdle()
+        val t = { k: String -> app.words.find(k, app.store.settings.appInHi) ?: k }
+        tap(t("Start")); repeat(2) { aDay(t) } }
+    /** A small phone in the dark, with the text made large. */
+    @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
+        look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
+        aDay({ it }) { val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
+            hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); tap("Close") }
+    }
+}

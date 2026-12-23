@@ -25,7 +25,10 @@ class ScreensTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val app get() = ui.activity.application as GuftaguApp
 
-    @Before fun pastWelcome() { app.fetch = { throw java.io.IOException("offline") }; shot("welcome"); tap("Start") }
+    @Before fun pastWelcome() { app.fetch = { throw java.io.IOException("offline") }; shot("welcome")
+        ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled()
+        tap("Comfortable"); for (i in 1..4) { tap("Next"); shot("welcome-$i") }
+        tap("Start") }
 
     private fun tap(text: String) {
         val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
@@ -246,7 +249,7 @@ class ScreensTest {
         tap("The whole course"); shot("course"); tap("What's cooking"); assertTrue(has("Get more recordings")); tap("Work on this unit")
         assertEquals("food", app.store.settings.unit); assertTrue(has("Today takes its practice from here")); shot("unit-food")
         back(); back()
-        assertTrue(has("Unit 5 of 13")); assertTrue(has("My mother's wood stove"));
+        assertTrue(has("Unit 5 of 13"))
     }
 
     @Test fun writingModelsFit() {
@@ -291,5 +294,33 @@ class ScreensTest {
 
     @Test @Config(qualifiers = "w360dp-h740dp-night-xhdpi", fontScale = 1.3f) fun darkLargeText() {
         shot("dark-today"); tap("Recall"); tap("Show meaning"); shot("dark-recall")
+    }
+
+    /** Someone who had the app before the questions existed: asked once on Today, and nothing they had chosen is lost. */
+    @Test fun questionsForPeopleWhoHaveTheApp() {
+        ui.runOnUiThread { app.store.update { it.copy(level = 0, newPerDay = 12, placesOff = setOf("Hyderabad")) }; app.store.finish("story:nawab") }; ui.waitForIdle()
+        assertTrue(has("Make it yours")); tap("Answer them"); assertFalse("no skipping out of it here", has("Skip the questions")); tap("Just starting"); assertTrue(has("beginners' course")); tap("Next")
+        tap("Not now"); tap("Next"); tap("More Hindi"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games") and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
+        val s = app.store.settings; assertEquals(1, s.level); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
+        assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
+        assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("आदाब")); shot("today-hindi")
+        tap("Progress"); tap("Level, reading and interests"); assertTrue(has("How well do you speak now?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script"))
+    }
+
+    /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
+    @Test fun aDayWithInterruptions() {
+        tap("Start today's practice"); assertTrue(has("New phrase")); tap("Show meaning"); tap("Good"); back()
+        assertTrue("back between tasks", has("0 of 5 done")); shot("day"); tap("Not this one today"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
+        ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue("still past recall after turning the phone", has("Lesson 1")); tap("Begin"); assertTrue(has("Start reading")); back()
+        repeat(4) { tap("Not this one today") }; assertTrue(has("Finish")); assertFalse("nothing was done", app.store.finished.isNotEmpty())
+    }
+
+    @Test fun holdingAWordOutsideRecordings() {
+        tap("Library"); tap("Stories"); tap("The train and")
+        val x = ui.onAllNodes(hasText("do nawaab", substring = true), useUnmergedTree = true).onFirst(); val out = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        x.performScrollTo(); x.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(out)
+        val text = out[0].layoutInput.text.text; val at = out[0].getBoundingBox(text.indexOf("station") + 3).center
+        x.performTouchInput { longClick(at) }; ui.waitForIdle(); ui.waitUntil(5000) { has("on your phone") || has("Real people saying it") }; shotDialog("word-none"); assertTrue(has("station")); assertFalse("a hold isn't a tap", has("Two nawabs were standing"))
+        tap("Close"); assertFalse(has("Close")); tap("do nawaab"); assertTrue(has("Two nawabs were standing"))
     }
 }

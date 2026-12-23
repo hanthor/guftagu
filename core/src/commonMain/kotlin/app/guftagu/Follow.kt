@@ -37,6 +37,16 @@ object Follow {
         return out
     }
 
+    /** The words of [line] at [part] of its Urdu, in every script it has, without the punctuation around them. */
+    fun cut(line: Line, part: IntRange): Line {
+        fun other(s: String): String {
+            val ranges = words(line.ur).filter { it.range.first in part }.mapNotNull { if (s.isEmpty()) null else range(line.ur, s, it.range.first) }
+            return if (ranges.isEmpty()) "" else s.substring(ranges.minOf { it.first }, ranges.maxOf { it.last } + 1)
+        }
+        fun bare(s: String) = s.trim { it in " ،۔؟!,।?.;:\"'“”‘’«»…" }
+        return Line(bare(line.ur.substring(part)), bare(other(line.hi)), bare(other(line.ro)), "")
+    }
+
     /** The part of [shown] to mark while the voice reading [spoken] is at character [at]. */
     fun range(spoken: String, shown: String, at: Int): IntRange? {
         val i = words(spoken).indexOfLast { it.range.first <= at }

@@ -30,7 +30,7 @@ icon = f'{STYLE}<svg width="512" height="512" viewBox="18 18 72 72">{logo}</svg>
 banner = f'''{STYLE}<div style="width:1024px;height:500px;display:flex;align-items:center;gap:30px;padding:0 70px">
 <svg width="300" height="300" viewBox="26 22 58 62">{logo}</svg>
 <div><div style="font:120px/1.9 N;direction:rtl;text-align:left;color:#E9B44C">گفتگو</div>
-<div style="font:700 44px/1.25 M">Follow real people,<br>speaking real Urdu</div></div></div>'''
+<div style="font:700 44px/1.25 M">Follow real people,<br>speaking real zabaan</div></div></div>'''
 
 
 def main():

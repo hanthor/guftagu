@@ -103,6 +103,12 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 **We have used a small part of IndicVoices.** The packs hold 24 hours. The Urdu archive `v3` (61 GB) and the Hindi archives `v1` to `v4` haven't been harvested, and need no permission or new code. That comes before any new source. After it, Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
 
+**NCERT textbooks and activities can't be imported.** The books forbid republication without written permission, and [DIKSHA](https://diksha.gov.in/about-us/), the government's site for them, puts textbooks under CC BY-NC-ND and most other material under CC BY-NC-SA. We take nothing non-commercial. Single videos on DIKSHA carry their own licence, and many in Hindi and Urdu say CC BY 4.0, so they could be used one at a time. A search found about 51,000 Hindi and 4,800 Urdu videos. They are mostly teachers explaining a lesson, which is not the talk we are short of, and nobody has listened to a sample yet. [NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
+
+**StoryWeaver is the better find for beginners.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu, some without words. They suit beginners' stories, and "tell me what's happening in this picture". Check the licence line in each book.
+
+**Other public videos:** link to them, as we do with shows. Being free to watch doesn't make a video free to copy.
+
 **Other Indian languages are realistic,** because IndicVoices covers 22 of them in the same format under the same licence. What each part would take:
 
 | Part | Work |

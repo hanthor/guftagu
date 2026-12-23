@@ -14,7 +14,7 @@ object Queue {
      * LISTEN card was first passed. New phrases follow the course, starting from [unit] if the learner chose one, with its decks interleaved.
      */
     fun build(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, introducedToday: Int,
-              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = ""): List<Card> {
+              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0): List<Card> {
         val due = memory.filter { it.value.due <= today }.entries
             .sortedBy { Fsrs.recall(it.value, today) }
             .mapNotNull { (k, _) ->
@@ -29,15 +29,17 @@ object Queue {
         val reviews = (due + opened).distinctBy { it.phrase.id }
             .filter { c -> Mode.entries.none { m -> m != c.mode && memory["${c.phrase.id}:${m.tag}"]?.last == today } }
             .take(MAX_REVIEWS).shuffled(random)
-        val fresh = newPhrases(content, memory, playedDialogues, unit).take((newPerDay - introducedToday).coerceAtLeast(0))
+        val fresh = newPhrases(content, memory, playedDialogues, unit, level).take((newPerDay - introducedToday).coerceAtLeast(0))
             .map { Card(it, Mode.LISTEN, true) }
         return weave(reviews, fresh)
     }
 
-    fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, unit: String = ""): List<Phrase> {
+    /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. */
+    fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, unit: String = "", level: Int = 0): List<Phrase> {
         fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory }
         val talk = unseen(playedDialogues.flatMap { content.talkPhrases[it].orEmpty() })
         val rest = content.course.sortedBy { it.id != unit }.flatMap { u ->
+            if (level in 1..2) return@flatMap unseen(u.phrases.mapNotNull { content.phrases[it] }).sortedBy { p -> Content.words(p.line.forSpeaker(false).ur).maxOfOrNull { content.common[it] ?: content.common.size } ?: 0 }
             val lists = unseen(u.phrases.mapNotNull { content.phrases[it] }).groupBy { it.deck }.values
             (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
         }

@@ -533,8 +533,8 @@ Read along | ساتھ ساتھ پڑھیے | साथ-साथ पढ़िए
 Tap a line to hear it again. | کسی لائن کو چھو کر پھر سنیے۔ | किसी लाइन को छूकर फिर सुनिए।
 The Devanagari here was made by machine and can be wrong in places. | یہاں کی دیوناگری مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
 Words to keep | یاد رکھنے کے لفظ | याद रखने के लफ़्ज़
-Conversation practice for someone who already speaks: Lucknow Urdu, with its courtesies, idioms and harder grammar. | جو اردو بول لیتے ہیں ان کے لیے مشق: لکھنؤ کی زبان، اس کے آداب، محاورے اور باریکیاں۔ | जो उर्दू बोल लेते हैं उनके लिए मश्क़: लखनऊ की ज़बान, उसके आदाब, मुहावरे और बारीकियाँ।
-Show Urdu in | اردو کس لکھاوٹ میں دیکھیں | उर्दू किस लिखावट में देखें
+Zabaan as people really speak it, in Lucknow and beyond: Hindi and Urdu alike, with recordings of real people. | زبان ویسی، جیسی لوگ سچ مچ بولتے ہیں، لکھنؤ میں اور آس پاس بھی: ہندی بھی، اردو بھی، اصلی لوگوں کی آواز میں۔ | ज़बान वैसी, जैसी लोग सचमुच बोलते हैं, लखनऊ में और आस-पास भी: हिंदी भी, उर्दू भी, असली लोगों की आवाज़ में।
+Show the words in | اردو کس لکھاوٹ میں دیکھیں | उर्दू किस लिखावट में देखें
 Leave them all on to read them side by side. You can drop one as your reading improves. | سب ساتھ ساتھ رہنے دیجیے۔ پڑھنا آسان ہو جائے تو ایک ہٹا دیجیے۔ | सब साथ-साथ रहने दीजिए। पढ़ना आसान हो जाए तो एक हटा दीजिए।
 When I speak about myself, I say | اپنے بارے میں بولتے وقت کہتے ہیں | अपने बारे में बोलते वक़्त कहते हैं
 About myself I say | اپنے بارے میں کہتے ہیں | अपने बारे में कहते हैं
@@ -599,7 +599,7 @@ Your progress is kept on this phone, and in the phone's own backup if that's on.
 Save backup | نقل محفوظ کیجیے | नक़्ल महफ़ूज़ कीजिए
 Restore | واپس لائیے | वापस लाइए
 About the recordings | ریکارڈنگ کے بارے میں | रिकॉर्डिंग के बारे में
-Credits and licences appear here in English when Urdu only is off. | ریکارڈنگ کس نے بنائی اور اجازت نامہ کیا ہے، یہ انگریزی میں ہے۔ دیکھنے کے لیے صرف اردو بند کیجیے۔ | रिकॉर्डिंग किसने बनाई और इजाज़तनामा क्या है, यह अंग्रेज़ी में है। देखने के लिए सिर्फ़ उर्दू बंद कीजिए।
+Credits and licences appear here in English when No English is off. | ریکارڈنگ کس نے بنائی اور اجازت نامہ کیا ہے، یہ انگریزی میں ہے۔ دیکھنے کے لیے «انگریزی کے بغیر» بند کیجیے۔ | रिकॉर्डिंग किसने बनाई और इजाज़तनामा क्या है, यह अंग्रेज़ी में है। देखने के लिए “अंग्रेज़ी के बग़ैर” बंद कीजिए।
 Backup restored. | نقل واپس آ گئی۔ | नक़्ल वापस आ गई।
 That file isn't a Guftagu backup. Nothing was changed. | وہ فائل اس ایپ کی نقل نہیں ہے۔ کچھ نہیں بدلا۔ | वह फ़ाइल इस ऐप की नक़्ल नहीं है। कुछ नहीं बदला।
 Replace | بدل دیجیے | बदल दीजिए
@@ -674,7 +674,7 @@ Cards come back just before you'd forget them. Try a conversation or a story mea
 You answered %d cards. What you found hard returns tomorrow; the rest is spaced further out. | آپ نے %d جواب دیے۔ جو مشکل لگا وہ کل لوٹے گا، باقی کچھ دن بعد۔ | आपने %d जवाब दिए। जो मुश्किल लगा वह कल लौटेगा, बाक़ी कुछ दिन बाद।
 New phrase | نیا جملہ | नया जुमला
 Show meaning | مطلب دکھائیے | मतलब दिखाइए
-Show the Urdu | جواب دکھائیے | जवाब दिखाइए
+Show the answer | جواب دکھائیے | जवाब दिखाइए
 Did you understand it? | سمجھ میں آیا؟ | समझ में आया?
 Could you say it, or something as good? | کیا آپ یہ، یا ایسی ہی کوئی بات، کہہ پائے؟ | क्या आप यह, या ऐसी ही कोई बात, कह पाए?
 soon | ابھی | अभी
@@ -733,7 +733,7 @@ Listen | سنیے | सुनिए
 Didn't catch that. Try once more. | سنائی نہیں دیا۔ ایک بار اور کہیے۔ | सुनाई नहीं दिया। एक बार और कहिए।
 Speech check needs a connection. Say it aloud anyway, then reveal. | بولی پرکھنے کے لیے انٹرنیٹ چاہیے۔ پھر بھی بلند آواز سے کہیے، پھر جواب دیکھیے۔ | बोली परखने के लिए इंटरनेट चाहिए। फिर भी बुलंद आवाज़ से कहिए, फिर जवाब देखिए।
 Speech check isn't working right now. Say it aloud anyway, then reveal. | بولی پرکھنے کا کام ابھی نہیں چل رہا۔ پھر بھی بلند آواز سے کہیے، پھر جواب دیکھیے۔ | बोली परखने का काम अभी नहीं चल रहा। फिर भी बुलंद आवाज़ से कहिए, फिर जवाब देखिए।
-Urdu only | صرف اردو | सिर्फ़ उर्दू
+No English | انگریزی کے بغیر | अंग्रेज़ी के बग़ैर
 No English and no roman letters anywhere | کہیں انگریزی نہیں، رومن بھی نہیں | कहीं अंग्रेज़ी नहीं, रोमन भी नहीं
 Urdu | اردو | اردو
 Back | واپس | वापस
@@ -882,7 +882,7 @@ You | آپ | आप
 They say | وہ کہتے ہیں | वे कहते हैं
 A good answer | ایک اچھا جواب | एक अच्छा जवाब
 %d new phrases met | %d نئے جملے ملے | %d नए जुमले मिले
-Your week in Urdu | اردو میں آپ کا ہفتہ | उर्दू में आपका हफ़्ता
+Your week of practice | مشق کا ہفتہ | मश्क़ का हफ़्ता
 Show me one now | ابھی ایک دکھائیے | अभी एक दिखाइए
 Open phone settings | فون کی سیٹنگ کھولیے | फ़ोन की सेटिंग खोलिए
 Turn on the usual set | عام یاددہانیاں چالو کیجیے | आम याददिहानियाँ चालू कीजिए
@@ -1017,7 +1017,7 @@ Last time, the way you'd say it to a friend. | آخری بار، جیسے کسی
 Writing area | لکھنے کی جگہ | लिखने की जगह
 # The teacher
 A teacher who speaks | بولنے والے استاد | बोलने वाले उस्ताद
-Introduces each kind of practice once, in everyday Urdu, and starts recordings for you | ہر طرح کی مشق کے بارے میں ایک بار آسان اردو میں بتائیں گے، اور ریکارڈنگ خود چلا دیں گے | हर तरह की मश्क़ के बारे में एक बार आसान उर्दू में बताएँगे, और रिकॉर्डिंग ख़ुद चला देंगे
+Introduces each kind of practice once, in everyday words, and starts recordings for you | ہر طرح کی مشق کے بارے میں ایک بار آسان زبان میں بتائیں گے، اور ریکارڈنگ خود چلا دیں گے | हर तरह की मश्क़ के बारे में एक बार आसान ज़बान में बताएँगे, और रिकॉर्डिंग ख़ुद चला देंगे
 Turn the teacher off | استاد کو چپ کرائیے | उस्ताद को चुप कराइए
 You can turn it back on in Progress. | آپ انہیں «ترقی» میں پھر سے بلا سکتے ہیں۔ | आप उन्हें “तरक़्क़ी” में फिर से बुला सकते हैं।
 What did the teacher say? | استاد نے کیا کہا؟ | उस्ताद ने क्या कहा?
@@ -1047,7 +1047,7 @@ Answer aloud, in two or three sentences. | دو تین جملوں میں زور 
 Record my answer | میرا جواب ریکارڈ کیجیے | मेरा जवाब रिकॉर्ड कीजिए
 Hear my answer | میرا جواب سنیے | मेरा जवाब सुनिए
 # Places
-Whose Urdu do you want to hear? | کہاں کی اردو سننا چاہیں گے؟ | कहाँ की उर्दू सुनना चाहेंगे?
+Whose voices do you want to hear? | کہاں کے لوگوں کو سننا چاہیں گے؟ | कहाँ के लोगों को सुनना चाहेंगे?
 %d recordings | %d ریکارڈنگ | %d रिकॉर्डिंग
 The Hindi voice usually pronounces better, even Urdu words. | ہندی آواز کا تلفظ عموماً بہتر ہے، اردو لفظوں کا بھی۔ | हिंदी आवाज़ का तलफ़्फ़ुज़ उमूमन बेहतर है, उर्दू लफ़्ज़ों का भी।
 # Ratings
@@ -1101,3 +1101,72 @@ Small home, big dreams | چھوٹا گھر، بڑے خواب | छोटा घ�
 Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | جیوتی بی بی سی کو دہلی میں اپنا چھوٹا سا گھر دکھاتی ہیں۔ ویڈیو، 23 منٹ | ज्योति बीबीसी को दिल्ली में अपना छोटा सा घर दिखाती हैं। वीडियो, 23 मिनट
 A nawab remembers Lucknow | ایک نواب کی یادوں کا لکھنؤ | एक नवाब की यादों का लखनऊ
 Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | نواب ظفر میر عبداللہ شہر اور اس کے گزرے زمانے پر۔ ویڈیو، 24 منٹ | नवाब ज़फ़र मीर अब्दुल्लाह शहर और उसके गुज़रे ज़माने पर। वीडियो, 24 मिनट
+# Questions at the start, and the guided day
+Skip the questions | سوال چھوڑ دیجیے | सवाल छोड़ दीजिए
+How well do you speak now? | ابھی آپ کتنا بول لیتے ہیں؟ | अभी आप कितना बोल लेते हैं?
+Just starting | ابھی شروعات ہے | अभी शुरुआत है
+I know some words and greetings | کچھ لفظ اور سلام دعا آتی ہے | कुछ लफ़्ज़ और सलाम-दुआ आती है
+Getting by | کام چل جاتا ہے | काम चल जाता है
+I manage simple, everyday talk | روز کی سیدھی سادی بات کر لیتے ہیں | रोज़ की सीधी-सादी बात कर लेते हैं
+Comfortable | آرام سے بول لیتے ہیں | आराम से बोल लेते हैं
+I can talk about most things, with gaps | زیادہ تر باتیں کر لیتے ہیں، کہیں کہیں اٹکتے ہیں | ज़्यादातर बातें कर लेते हैं, कहीं-कहीं अटकते हैं
+Very comfortable | بہت آرام سے | बहुत आराम से
+I follow fast talk, films and jokes | تیز بات، فلمیں اور مذاق بھی سمجھ لیتے ہیں | तेज़ बात, फ़िल्में और मज़ाक़ भी समझ लेते हैं
+A first guess is enough. The app adjusts as you go. | موٹا اندازہ کافی ہے۔ آگے چل کر ایپ خود کو آپ کے حساب سے ڈھال لے گی۔ | मोटा अंदाज़ा काफ़ी है। आगे चलकर ऐप ख़ुद को आपके हिसाब से ढाल लेगी।
+Guftagu is made for people who can already say a little. You can start here, but take a beginners' course alongside it. | گفتگو ان کے لیے ہے جو تھوڑا بہت بول لیتے ہیں۔ آپ یہاں سے شروع کر سکتے ہیں، مگر ساتھ میں شروعاتی کورس بھی کیجیے۔ | गुफ़्तगू उनके लिए है जो थोड़ा-बहुत बोल लेते हैं। आप यहाँ से शुरू कर सकते हैं, मगर साथ में शुरुआती कोर्स भी कीजिए।
+Can you read these? | کیا آپ یہ پڑھ لیتے ہیں؟ | क्या आप ये पढ़ लेते हैं?
+Would you like to learn to read? | کیا پڑھنا سیکھنا چاہیں گے؟ | क्या पढ़ना सीखना चाहेंगे?
+Yes, a little each day | جی ہاں، روز تھوڑا تھوڑا | जी हाँ, रोज़ थोड़ा-थोड़ा
+Five minutes, a few letters at a time | پانچ منٹ، ہر بار دو چار حرف | पाँच मिनट, हर बार दो-चार हर्फ़
+Just listening and speaking | صرف سننا اور بولنا | सिर्फ़ सुनना और बोलना
+Which way would you like to lean? | کس طرف زیادہ جھکنا چاہیں گے؟ | किस तरफ़ ज़्यादा झुकना चाहेंगे?
+Everyday speech is mostly the same. The difference is in some of the words, and in the writing. | روز کی بول چال تقریباً ایک ہی ہے۔ فرق کچھ لفظوں کا ہے، اور لکھاوٹ کا۔ | रोज़ की बोलचाल तक़रीबन एक ही है। फ़र्क़ कुछ लफ़्ज़ों का है, और लिखावट का।
+More Urdu | زیادہ اردو | ज़्यादा उर्दू
+Its words, and Nastaliq first | اس کے لفظ، اور پہلے نستعلیق | उसके लफ़्ज़, और पहले नस्तालीक़
+Both | دونوں | दोनों
+Whatever people really say | جو لوگ سچ مچ بولتے ہیں | जो लोग सचमुच बोलते हैं
+More Hindi | زیادہ ہندی | ज़्यादा हिंदी
+Its words, and Devanagari first | اس کے لفظ، اور پہلے دیوناگری | उसके लफ़्ज़, और पहले देवनागरी
+What do you like to talk about? | آپ کو کن چیزوں پر بات کرنا پسند ہے؟ | आपको किन चीज़ों पर बात करना पसंद है?
+Choose up to three, or none. | تین تک چنیے، یا رہنے دیجیے۔ | तीन तक चुनिए, या रहने दीजिए।
+Food | کھانا پینا | खाना-पीना
+Home and shopping | گھر اور خریداری | घर और ख़रीदारी
+Work and study | کام اور پڑھائی | काम और पढ़ाई
+Music, film and art | موسیقی، فلم اور فن | मौसीक़ी, फ़िल्म और फ़न
+Travel and places | سفر اور جگہیں | सफ़र और जगहें
+History and language | تاریخ اور زبان | तारीख़ और ज़बान
+Other subjects still come up, so that you hear a bit of everything. | دوسری باتیں بھی آتی رہیں گی، تاکہ تھوڑا تھوڑا سب کچھ سنیں۔ | दूसरी बातें भी आती रहेंगी, ताकि थोड़ा-थोड़ा सब कुछ सुनें।
+Last things | آخری باتیں | आख़िरी बातें
+You can change all of this in Progress. | یہ سب «ترقی» میں بدل سکتے ہیں۔ | यह सब “तरक़्क़ी” में बदल सकते हैं।
+Level, reading and interests | آپ کی سطح، پڑھائی اور پسند | आपकी सतह, पढ़ाई और पसंद
+Change your answers from the start | شروع کے جواب بدلیے | शुरू के जवाब बदलिए
+Make it yours | اسے اپنا بنائیے | इसे अपना बनाइए
+Five quick questions about your level, your reading and your interests, and Today will suit you better. | آپ کی سطح، پڑھائی اور پسند پر پانچ چھوٹے سوال، پھر آج کی مشق آپ کے حساب سے ہوگی۔ | आपकी सतह, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज की मश्क़ आपके हिसाब से होगी।
+Answer them | جواب دیجیے | जवाब दीजिए
+Start today's practice | آج کی مشق شروع کیجیے | आज की मश्क़ शुरू कीजिए
+Carry on: %d left | آگے چلیے: %d باقی | आगे चलिए: %d बाक़ी
+That's today's practice. | آج کی مشق پوری ہوئی۔ | आज की मश्क़ पूरी हुई।
+Come back tomorrow, or carry on with anything in the Library. | کل پھر آئیے، یا لائبریری میں جو جی چاہے وہ کیجیے۔ | कल फिर आइए, या लाइब्रेरी में जो जी चाहे वह कीजिए।
+%d of %d done | %d ہو گئے، کل %d میں سے | %d हो गए, कुल %d में से
+Begin | شروع کیجیے | शुरू कीजिए
+Not this one today | آج یہ نہیں | आज यह नहीं
+After that | اس کے بعد | इसके बाद
+Urdu script | نستعلیق | नस्तालीक़
+Hindi script | دیوناگری | देवनागरी
+Lesson %d | سبق %d | सबक़ %d
+Phrases come back just before you'd forget them. | جملے بھولنے سے ذرا پہلے لوٹ آتے ہیں۔ | जुमले भूलने से ज़रा पहले लौट आते हैं।
+Words you already know by ear, a few letters at a time. No reading needed to start. | جو لفظ کانوں کو یاد ہیں، انہیں پہچاننا، ہر بار دو چار حرف۔ شروع کرنے کے لیے پڑھنا آنا ضروری نہیں۔ | जो लफ़्ज़ कानों को याद हैं, उन्हें पहचानना, हर बार दो-चार हर्फ़। शुरू करने के लिए पढ़ना आना ज़रूरी नहीं।
+Someone really talking, chosen for your level. | کوئی سچ مچ بات کر رہا ہے، آپ کی سطح کے حساب سے۔ | कोई सचमुच बात कर रहा है, आपकी सतह के हिसाब से।
+Answer aloud before you look. That's what makes it stick. | دیکھنے سے پہلے زور سے جواب دیجیے۔ اسی سے بات یاد رہتی ہے۔ | देखने से पहले ज़ोर से जवाब दीजिए। इसी से बात याद रहती है।
+The same story three times, so that it comes more easily. | ایک ہی بات تین بار، تاکہ زبان کھل جائے۔ | एक ही बात तीन बार, ताकि ज़बान खुल जाए।
+Listen first, and then see how it's written. | پہلے سنیے، پھر دیکھیے کہ کیسے لکھا جاتا ہے۔ | पहले सुनिए, फिर देखिए कि कैसे लिखा जाता है।
+# A word in real talk
+Press and hold any word to hear other people say it. | کسی بھی لفظ کو دبائے رکھیے، تو اور لوگوں سے بھی سن سکیں گے۔ | किसी भी लफ़्ज़ को दबाए रखिए, तो और लोगों से भी सुन सकेंगे।
+Real people saying it, in one recording | اصلی لوگ یہ لفظ یوں بولتے ہیں، ایک ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, एक रिकॉर्डिंग में
+Real people saying it, in %d recordings | اصلی لوگ یہ لفظ یوں بولتے ہیں، %d ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, %d रिकॉर्डिंग में
+Other examples | اور مثالیں | और मिसालें
+Nobody says this in the recordings on your phone. | آپ کے فون کی ریکارڈنگ میں یہ لفظ کوئی نہیں بولتا۔ | आपके फ़ोन की रिकॉर्डिंग में यह लफ़्ज़ कोई नहीं बोलता।
+Nobody says this in the recordings on your phone. Download more in the Library to hear more words. | آپ کے فون کی ریکارڈنگ میں یہ لفظ کوئی نہیں بولتا۔ لائبریری سے اور ریکارڈنگ لے لیجیے، تو زیادہ لفظ سن سکیں گے۔ | आपके फ़ोन की रिकॉर्डिंग में यह लफ़्ज़ कोई नहीं बोलता। लाइब्रेरी से और रिकॉर्डिंग ले लीजिए, तो ज़्यादा लफ़्ज़ सुन सकेंगे।
+Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
+Close | بند کیجیے | बंद कीजिए
+The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।

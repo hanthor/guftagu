@@ -120,10 +120,10 @@ class Reminder(private val context: Context) {
         val meaning = plain?.let(::one) ?: if (set.urduOnly) one(line) else line.en
         val b = if (open) base(Nudge.PHRASE, meaning, small(line))
             else if (listen) base(Nudge.PHRASE, tr("What does this mean?"), small(line))
-            else base(Nudge.PHRASE, if (set.urduOnly) tr("Say this more beautifully") else tr("Say this aloud in Urdu"), meaning)
+            else base(Nudge.PHRASE, if (set.urduOnly) tr("Say this more beautifully") else tr("Say this aloud"), meaning)
         if ((open || listen) && set.showUr) b.setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture(line.ur)).setSummaryText(small(line)).setContentDescription(line.ur))
         else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) face(line) else meaning))
-        if (!open) b.addAction(0, tr(if (listen) "Show meaning" else "Show the Urdu"), tap("reveal/${card.key}"))
+        if (!open) b.addAction(0, tr(if (listen) "Show meaning" else "Show the answer"), tap("reveal/${card.key}"))
         else listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).forEach { b.addAction(0, tr(it.label), tap("grade/${card.key}/$it")) }
         post(Nudge.PHRASE, b)
     }
@@ -173,7 +173,7 @@ class Reminder(private val context: Context) {
         val reviews = week.sumOf { it.reviews }
         val lines = listOfNotNull(tr("%d days, %d min", week.count { it.active }, week.sumOf { it.seconds } / 60), tr("%d new phrases met", week.sumOf { it.fresh }),
             if (reviews > 0) tr("Remembered at review") + ": ${week.sumOf { it.passed } * 100 / reviews}%" else null)
-        post(Nudge.WEEKLY, base(Nudge.WEEKLY, tr("Your week in Urdu"), lines[0], "progress")
+        post(Nudge.WEEKLY, base(Nudge.WEEKLY, tr("Your week of practice"), lines[0], "progress")
             .setStyle(NotificationCompat.InboxStyle().also { s -> lines.forEach(s::addLine) }))
     }
 

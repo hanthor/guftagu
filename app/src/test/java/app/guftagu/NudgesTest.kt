@@ -101,9 +101,9 @@ class NudgesTest {
         val p = app.content.phrases.values.first(); app.store.memory["${p.id}:L"] = Fsrs.review(null, Grade.GOOD, app.store.day() - 1)
         app.store.update { it.copy(newPerDay = 0) }
         assertTrue(Reminder(app).show(Nudge.PHRASE)); val front = shown(Nudge.PHRASE)!!
-        assertEquals("Say this aloud in Urdu", front.title); assertEquals(p.line.en, front.text(Notification.EXTRA_TEXT)); assertNull(front.extras.get(Notification.EXTRA_PICTURE))
+        assertEquals("Say this aloud", front.title); assertEquals(p.line.en, front.text(Notification.EXTRA_TEXT)); assertNull(front.extras.get(Notification.EXTRA_PICTURE))
         assertFalse(front.extras.keySet().any { front.extras.get(it).toString().contains(p.line.hi) })
-        front.press("Show the Urdu"); shown(Nudge.PHRASE)!!.press("Again")
+        front.press("Show the answer"); shown(Nudge.PHRASE)!!.press("Again")
         assertFalse("nothing left", Reminder(app).show(Nudge.PHRASE))
     }
 

@@ -1,6 +1,9 @@
 package app.guftagu
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,7 +21,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -46,6 +53,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     val library get() = packs.heard(settings, store.hidden)
     /** The app's own recordings, less the ones reported as faulty. */
     val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
+    /** A word the learner wants to hear real people say, cut from the line it stood in. */
+    var word by mutableStateOf<Line?>(null)
     /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
     val teaching get() = settings.teacher && speaker.audible
@@ -71,6 +80,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
+/** What pressing and holding a word does. It is given the word in each script. */
+val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
 
 @Composable fun GuftaguTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -100,21 +111,37 @@ val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
 
 /** Nastaliq slopes steeply and needs far more line height than Latin text. */
 @Composable fun Urdu(text: String, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) = Urdu(AnnotatedString(text), size, modifier, color, align)
-@Composable fun Urdu(text: AnnotatedString, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) =
-    Text(text, modifier, color = color, style = TextStyle(fontFamily = Nastaliq, fontSize = size.sp, lineHeight = (size * 2.15).sp,
+@Composable fun Urdu(text: AnnotatedString, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start, onLayout: (TextLayoutResult) -> Unit = {}) =
+    Text(text, modifier, color = color, onTextLayout = onLayout, style = TextStyle(fontFamily = Nastaliq, fontSize = size.sp, lineHeight = (size * 2.15).sp,
         textDirection = TextDirection.Rtl, textAlign = align, color = LocalContentColor.current))
 
-/** A line in whichever scripts the learner has switched on. */
-@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true) {
+/** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in. */
+@Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?): Modifier {
+    val ask = LocalAsk.current ?: return this
+    val touch = LocalHapticFeedback.current
+    return pointerInput(line, shown) {
+        awaitEachGesture {
+            val held = awaitLongPressOrCancellation(awaitFirstDown(requireUnconsumed = false).id) ?: return@awaitEachGesture
+            val at = layout()?.getOffsetForPosition(held.position) ?: return@awaitEachGesture
+            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Follow.cut(line, it)) }
+            do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
+        }
+    }
+}
+
+/** A line in whichever scripts the learner has switched on, with [mark], where a word stands in its Urdu, picked out. */
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
     val at = LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
     val glow = SpanStyle(background = Color(0x80E9B44C))
-    fun lit(s: String) = buildAnnotatedString { append(s); at?.let { Follow.range(it.text, s, it.char) }?.let { addStyle(glow, it.first, it.last + 1) } }
+    fun lit(s: String) = buildAnnotatedString { append(s); at?.let { Follow.range(it.text, s, it.char) }?.let { addStyle(glow, it.first, it.last + 1) }
+        if (at == null && mark != null) Follow.range(line.ur, s, mark.first)?.let { addStyle(glow, it.first, it.last + 1) } }
+    var ur by remember { mutableStateOf<TextLayoutResult?>(null) }; var hi by remember { mutableStateOf<TextLayoutResult?>(null) }; var ro by remember { mutableStateOf<TextLayoutResult?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.
         val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
-        if (settings.showUr) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth())
-        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
-        if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (settings.showUr) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it }
+        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi) { hi }, onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
+        if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), Modifier.asks(line, line.ro) { ro }, onTextLayout = { ro = it }, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
     }
 }
@@ -123,7 +150,7 @@ val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
 @Composable fun UrduOnlySwitch(store: Store) = Row(verticalAlignment = Alignment.CenterVertically) {
     val on = store.settings.urduOnly
     Column(Modifier.weight(1f)) {
-        Text(tr("Urdu only"), style = MaterialTheme.typography.titleMedium)
+        Text(tr("No English"), style = MaterialTheme.typography.titleMedium)
         Quiet("No English and no roman letters anywhere")
     }
     Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
@@ -166,7 +193,7 @@ val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
 @Composable fun TeacherSwitch(env: Env) = Row(verticalAlignment = Alignment.CenterVertically) {
     Column(Modifier.weight(1f)) {
         Text(tr("A teacher who speaks"), style = MaterialTheme.typography.titleMedium)
-        Quiet("Introduces each kind of practice once, in everyday Urdu, and starts recordings for you")
+        Quiet("Introduces each kind of practice once, in everyday words, and starts recordings for you")
     }
     Switch(env.settings.teacher, { on -> env.speaker.stop(); env.store.update { it.copy(teacher = on) } }, Modifier.padding(start = 12.dp))
 }

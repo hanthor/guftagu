@@ -1,6 +1,6 @@
 # Guftagu (گفتگو)
 
-Offline Android app for keeping up spoken Lucknow Urdu at an intermediate level. Kotlin and Compose, Android 8+.
+Offline Android app for zabaan as people really speak it, in Lucknow and beyond: everyday Hindi and Urdu, for people who can already say a little. Kotlin and Compose, Android 8+.
 
 ## Install
 
@@ -12,11 +12,15 @@ Both install the same signed app, so you can switch between them and keep your p
 
 ## What's in it
 
+**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level.
+
 **The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
 
-**Urdu only** (on the welcome screen and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
+**No English** (in the questions at the start and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
+
+**Any word, from real people:** press and hold a word in a phrase, story or recording to hear it in what other people say, with the text.
 
 **More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves". See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
@@ -32,7 +36,7 @@ There is also spaced review of 156 phrases, branching conversations, timed speak
 
 ## Learn with an AI agent
 
-[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene.
+[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene. [Which assistants work](agent/README.md#which-assistants-work).
 
 1. Set up the server: [agent/README.md](agent/README.md#run-it).
 2. Open a chat and paste:
