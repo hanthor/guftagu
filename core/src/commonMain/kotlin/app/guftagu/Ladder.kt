@@ -33,7 +33,7 @@ object Ladder {
         (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
         // If none suits, short ones first.
         builtIn.filter { at(it) == null }.let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds + 20f * it.need(aim.common) / aim.words } }?.let { return it }
-        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0 }
+        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0L }
     }
     /** The aim for this learner today. The level they gave is where it starts; how recordings go moves it. Every eighth day reaches further. */
     fun aim(content: Content, library: List<Clip>, store: Store): Aim {
