@@ -104,6 +104,7 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - **Done when** the app is available to the people chosen in decision 2.
 
 **A4.2 Try it with real learners.** *Size S*
+- [The plan for the trial](learner-trial.md): who, what they do, and how problems are collected.
 - **Done when** at least three people have used it for two weeks and their problems are fixed or written up.
 
 ## Track B: PWA *(only if chosen instead)*
