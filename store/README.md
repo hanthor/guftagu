@@ -1,6 +1,6 @@
 # Google Play files
 
-Everything to paste or upload in Play Console. See [the plan](../docs/play-store.md) for the order of steps.
+Everything to paste or upload in Play Console. See [the plan](../docs/play-store.md) for the order of steps. The App Store text is in [app-store](app-store/README.md).
 
 | Play Console field | File |
 |---|---|

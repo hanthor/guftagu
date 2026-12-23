@@ -17,7 +17,34 @@ enum class Nudge { PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY }
  */
 data class Nudges(val practice: Int = -1, val days: Set<Int> = (1..7).toSet(), val streak: Boolean = false, val phrases: Int = 0,
                   val message: Boolean = false, val weekly: Boolean = false, val from: Int = 9, val to: Int = 21, val offered: Boolean = false) {
+    /** Whether any kind is on. */
+    val any get() = practice >= 0 || streak || phrases > 0 || message || weekly
     companion object { val ON = Nudges(18 * 60, streak = true, phrases = 2, message = true, weekly = true, offered = true) }
+}
+
+/** What the phone says about notifications from the app. */
+enum class Allowed { UNASKED, GRANTED, REFUSED }
+
+/** What to do about the phone's permission for notifications. An iPhone shows its question only once, so it has to come at a good moment. */
+enum class NotifyAsk {
+    /** Show the phone's question. */
+    NOW,
+    /** Too early: the learner hasn't practised yet, or hasn't chosen any reminders. */
+    WAIT,
+    /** Notifications are allowed. */
+    NOTHING,
+    /** The phone won't ask again, so show how to turn notifications on in its settings. */
+    TURN_ON_LATER;
+
+    companion object {
+        /** Call it when a practice ends and when reminders are changed. */
+        fun of(store: Store, allowed: Allowed) = when (allowed) {
+            Allowed.GRANTED -> NOTHING
+            Allowed.REFUSED -> TURN_ON_LATER
+            // A day can also be logged for time spent looking around, which isn't practice.
+            Allowed.UNASKED -> if (store.settings.nudges.any && store.days.values.any { it.active }) NOW else WAIT
+        }
+    }
 }
 
 /** Decides when each nudge is due and whether it is still worth sending. Knows nothing about the phone. */
