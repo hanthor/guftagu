@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 22 December 2026
+Last changed: 23 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
@@ -21,6 +21,14 @@ Your phone may include the app's progress and settings in its own backup, for ex
 ## What you can choose to share
 
 **Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, and any fault you reported. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. **Send to the makers** opens a new issue on GitHub with that text filled in. Nothing is sent until you submit it there. It is then public, under your GitHub name, and [GitHub's own policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. A backup file you save goes only where you put it.
+
+## Practising with an AI assistant
+
+This is separate from the app and optional. You add our practice server to an assistant such as Claude or ChatGPT yourself.
+
+- **On your own computer,** the server keeps the alias you choose and what you found hard in a file on that computer.
+- **The server for phones** isn't open to the public yet. It is built to have no account and to keep nothing about you. When the assistant checks a reply or looks up a phrase, the words are compared and forgotten. An internet address, usually the assistant company's, is used for a minute to limit overuse. It would run on Cloudflare, which handles addresses as any host does.
+- **What you say to the assistant** goes to the company that makes it, under that company's policy.
 
 ## Permissions
 

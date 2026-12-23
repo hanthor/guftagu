@@ -1171,3 +1171,5 @@ Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | अ�
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
 New letters: | نئے حرف: | नए हर्फ़:
+The Urdu script here was made by machine and can be wrong in places. | یہاں کی اردو لکھائی مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की उर्दू लिखाई मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+The Urdu script and roman here were made by machine and can be wrong in places. | یہاں کی اردو لکھائی اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की उर्दू लिखाई और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।

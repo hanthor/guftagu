@@ -15,6 +15,15 @@ class PacksTest {
     @get:Rule val tmp = TemporaryFolder()
     private fun names(d: File) = d.list().orEmpty().toSet()
 
+    /** Which script a person wrote decides which one the learner is told to doubt. */
+    @Test fun hindiRecordingsSayWhichScriptIsMachineMade() {
+        for ((id, made) in listOf("a" to "Urdu script", "b" to "Devanagari")) {
+            val packs = Packs(tmp.newFolder()) { throw java.io.IOException() }
+            packs.install(pack(id = id, more = ""","changes":"Shortened. $made made by machine."""").inputStream())
+            assertTrue(packs.clips.isNotEmpty() && packs.clips.all { it.fromHindi == (id == "a") })
+        }
+    }
+
     @Test fun installReplaceReloadRemove() {
         val dir = tmp.newFolder(); val packs = Packs(dir)
         packs.install(pack().inputStream())
@@ -169,10 +178,10 @@ class PacksTest {
         fun catalog(packs: List<Triple<String, String, ByteArray>>) = """{"packs":[${packs.joinToString { (id, title, zip) ->
             val v = Regex("\"version\":(\\d+)").find(java.util.zip.ZipInputStream(zip.inputStream()).run { nextEntry; readBytes().decodeToString() })!!.groupValues[1]
             """{"id":"$id","title":"$title","version":$v,"clips":2,"minutes":2,"bytes":${zip.size},"url":"$id.zip","sha256":"${MessageDigest.getInstance("SHA-256").digest(zip).joinToString("") { b -> "%02x".format(b) }}"}""" }}]}"""
-        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", sounds: Pair<String, String> = "xa" to "xb"): ByteArray {
+        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", more: String = "", sounds: Pair<String, String> = "xa" to "xb"): ByteArray {
             val out = ByteArrayOutputStream()
             ZipOutputStream(out).use { z ->
-                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"$title","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"}""", "clips.txt" to clips, "${sounds.first}.ogg" to "sound", "${sounds.second}.ogg" to "sound")
+                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"$title","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"$more}""", "clips.txt" to clips, "${sounds.first}.ogg" to "sound", "${sounds.second}.ogg" to "sound")
                 if (extra != null) files[extra] = "x"
                 (files - drop).forEach { (n, t) -> z.putNextEntry(ZipEntry(n)); z.write(t.toByteArray()) }
             }
