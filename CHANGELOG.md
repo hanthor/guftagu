@@ -1,5 +1,9 @@
 # Changes
 
+## 1.8.2
+
+- Fixed a crash on Today and in the Library for anyone who had finished one recording and reported another.
+
 ## 1.8.1
 
 - Reading lessons are listed with whole words, joined the way they are really written, and the new letters underneath. The first Hindi lesson now says how letters join along the top line.
