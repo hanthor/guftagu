@@ -97,7 +97,7 @@ class Reminder(private val context: Context) {
     }
 
     private fun practice() {
-        val cards = cards()
+        val cards = all()
         val fresh = cards.count { it.isNew }
         val clip = Course.plan(app.content, app.packs.heard(store.settings, store.away), store).clip
         val streak = store.streak()
@@ -111,7 +111,9 @@ class Reminder(private val context: Context) {
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }
 
-    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit)
+    private fun all() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, kept = store.kept)
+    /** Phrases only: a kept word needs its line heard, which a notification can't do. */
+    private fun cards() = all().filter { it.mode != Mode.WORD }
     /** A card still waiting for an answer today; null once it was answered in the app. */
     private fun card(key: String) = cards().find { it.key == key }
 

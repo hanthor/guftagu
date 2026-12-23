@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
                     if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
-                env.word?.let { WordDialog(env, it) }
+                env.word?.let { WordDialog(env, it) { env.word = null; env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
                 CompositionLocalProvider(LocalAsk provides { w -> speaker.stop(); clips.stop(); env.word = w }) {
                 if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
                 else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
@@ -122,13 +122,17 @@ class MainActivity : ComponentActivity() {
                             "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                             "course" -> CourseScreen(env, go)
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
+                            "word" -> WordScreen(env, arg)
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                             "library" -> LibraryScreen(env, arg, go)
                             "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
                             "lines" -> LinesScreen(env, Script.valueOf(arg))
-                            "topic" -> TopicScreen(env, arg.toInt())
+                            "topic" -> TopicScreen(env, arg.toInt(), go)
+                            "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
+                            "told" -> ToldScreen(env, arg.toInt(), go)
+                            "tellings" -> TellingsScreen(env, go)
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
                     }

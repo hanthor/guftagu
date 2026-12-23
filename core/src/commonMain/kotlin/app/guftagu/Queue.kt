@@ -2,8 +2,8 @@ package app.guftagu
 
 import kotlin.random.Random
 
-/** LISTEN: hear Urdu, get the meaning. SPEAK: see English, say the Urdu. */
-enum class Mode(val tag: String) { LISTEN("L"), SPEAK("P") }
+/** LISTEN: hear Urdu, get the meaning. SPEAK: see English, say the Urdu. WORD: a word the learner kept. */
+enum class Mode(val tag: String) { LISTEN("L"), SPEAK("P"), WORD("W") }
 data class Card(val phrase: Phrase, val mode: Mode, val isNew: Boolean) { val key get() = "${phrase.id}:${mode.tag}" }
 
 object Queue {
@@ -12,13 +12,14 @@ object Queue {
     /**
      * Today's cards. Meaning comes before production: the SPEAK card of a phrase opens a day or more after its
      * LISTEN card was first passed. New phrases follow the course, starting from [unit] if the learner chose one, with its decks interleaved.
+     * Words in [kept] come back from the day after, and share the day's new cards: up to three in four, so that the course still moves.
      */
     fun build(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, introducedToday: Int,
-              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0): List<Card> {
+              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0, kept: Map<String, Kept> = emptyMap()): List<Card> {
         val due = memory.filter { it.value.due <= today }.entries
             .sortedBy { Fsrs.recall(it.value, today) }
             .mapNotNull { (k, _) ->
-                val p = content.phrases[k.substringBefore(':')] ?: return@mapNotNull null
+                val p = k.substringBefore(':').let { content.phrases[it] ?: kept[it]?.phrase } ?: return@mapNotNull null
                 Card(p, Mode.entries.first { it.tag == k.substringAfter(':') }, false)
             }
         val opened = memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
@@ -29,9 +30,10 @@ object Queue {
         val reviews = (due + opened).distinctBy { it.phrase.id }
             .filter { c -> Mode.entries.none { m -> m != c.mode && memory["${c.phrase.id}:${m.tag}"]?.last == today } }
             .take(MAX_REVIEWS).shuffled(random)
-        val fresh = newPhrases(content, memory, playedDialogues, unit, level).take((newPerDay - introducedToday).coerceAtLeast(0))
-            .map { Card(it, Mode.LISTEN, true) }
-        return weave(reviews, fresh)
+        val room = (newPerDay - introducedToday).coerceAtLeast(0)
+        val phrases = newPhrases(content, memory, playedDialogues, unit, level).take(room)
+        val words = kept.values.filter { it.card !in memory && it.day < today }.sortedWith(compareBy({ it.day }, { it.id })).take(maxOf((room * 3 + 3) / 4, room - phrases.size))
+        return weave(reviews, words.map { Card(it.phrase, Mode.WORD, true) } + phrases.take(room - words.size).map { Card(it, Mode.LISTEN, true) })
     }
 
     /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. */

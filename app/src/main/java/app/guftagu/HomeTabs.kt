@@ -104,8 +104,6 @@ import java.util.Locale
     } } }
 }
 
-private val LEVELS = listOf("Just starting" to "I know some words and greetings", "Getting by" to "I manage simple, everyday talk",
-    "Comfortable" to "I can talk about most things, with gaps", "Very comfortable" to "I follow fast talk, films and jokes")
 private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq first"), Triple("", "Both", "Whatever people really say"), Triple("hi", "More Hindi", "Its words, and Devanagari first"))
 
 @Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
@@ -138,7 +136,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     val today = s.day()
     val log = s.log()
     val set = s.settings
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level)
+    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level, kept = s.kept)
     val plan = Course.plan(c, env.library, s)
     val out = mutableListOf<Task>()
     val new = queue.count { it.isNew }
@@ -230,6 +228,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
+        TellAgain(env, open)
         plan.unit?.let { UnitCard(env, it, open) }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -292,19 +291,26 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     }
 }
 
+/** The learner's own words, in the Library. */
+const val MINE = 6
+/** The parts of the Library, in the order shown. The learner's own words stand second, where they can be seen without scrolling the row. */
+private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conversations", 2 to "Speaking", 3 to "Stories", 4 to "Phrases", 5 to "Out in the world")
+
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val section = env.section
     Teach(env, "library")
     Column(modifier) {
-        PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases", "Out in the world").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
+        PrimaryScrollableTabRow(SECTIONS.indexOfFirst { it.first == section }, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
+            SECTIONS.forEach { (i, t) -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
         key(section) { Tab(Modifier) {
             when (section) {
                 0 -> Voices(env, open)
+                MINE -> MyWords(env, open)
                 1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
                 2 -> {
+                    TellCard(env, open)
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
@@ -366,6 +372,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Fact("Days in a row", "${s.streak()}")
             Fact("Practised in the last 30 days", tr("%d days, %d min", month.count { it.active }, month.sumOf { it.seconds } / 60))
             Fact("Longest real recording finished", (env.content.clips + env.packs.clips).filter { "clip:${it.id}" in s.finished }.maxOfOrNull { it.seconds }?.let(::clock) ?: "None yet")
+            if (s.kept.isNotEmpty()) Fact("Words kept", "${s.kept.size}")
             Fact("Remembered at review", if (reviews == 0) "No reviews yet" else "${month.sumOf { it.passed } * 100 / reviews}%")
         }
         Panel {
@@ -384,7 +391,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             ReadsPicker(env)
             Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)
-            Text(tr("New phrases a day"), style = MaterialTheme.typography.titleMedium)
+            Text(tr("New phrases and words a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
             Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -445,7 +452,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },

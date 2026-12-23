@@ -66,7 +66,7 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
-**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. The rest is still a plan.
+**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, and 7. What remains is still a plan.
 
 ### 1. Weed out poor recordings
 
@@ -97,6 +97,10 @@ That beats "natural or not?" or "good or bad?", which mix up the voice, the soun
 - **Next day:** hear the line again and recall the word before you see it. After that, it comes in a different line from another speaker.
 - **Own sentence:** once you know a word, say or write one about your own life. That sentence becomes the cue on the card.
 - Keep new words to about eight a day, shared with the phrases.
+
+**As built.** A word is kept by pressing and holding it, since a tap already plays the line. The page is in the Library, next to Real voices, because that's where people look for things they've saved; Progress is for figures and settings. Kept words take up to three in four of the day's new cards, so the course still moves. "Known" means recalled on a later day than the last time, and only then is a sentence asked for. It returns the next day with the word left out, and after the answer someone else says the word too.
+
+**What's thin:** the app has its own meaning only for the words in its lists, about 60. For others it can show the English of the whole line (built-in recordings, phrases), or a phrase with the same word. For most words from downloaded recordings it has nothing, and says so. The Wiktionary data above would fix that.
 
 ### 3. A level that becomes yours
 
@@ -157,6 +161,8 @@ Every recording already has one of 19 themes, taken from the question the speake
 Without an assistant the app can count words, pauses and repeats, but can't judge grammar. Two cautions. Phone speech recognition may quietly tidy up mistakes, so you check the text first. And assistants tend to [over-correct](https://arxiv.org/pdf/2402.15930). I found no test of them on Urdu learners, so the report asks them to say when they're unsure. The text goes to that company, so the app shows it all before you share it.
 
 The [agent server](../agent/README.md) can use the same instructions.
+
+**As built.** It's at the top of Speaking in the Library, and the first round of any speaking topic can be kept and treated the same way. Android gives no dependable way to turn a finished recording into text, so the phone writes down a second telling, a sentence at a time, and the learner puts back any mistakes it tidied away. Typing works too. The report says which was used. Its instructions haven't been tried on assistants with real learners' speech.
 
 ### 8. The library
 
