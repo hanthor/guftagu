@@ -72,7 +72,7 @@ class Reminder(private val context: Context) {
             "later" -> { manager.cancel(Nudge.PRACTICE.id); wake(LocalDateTime.now().plusHours(1), tap("again")) }
             "again" -> if (Planner.wanted(Nudge.PRACTICE, store, cards().size)) show(Nudge.PRACTICE)
             "card" -> { manager.cancel(Nudge.STREAK.id); if (!show(Nudge.PHRASE)) manager.cancel(Nudge.PHRASE.id) }
-            "reveal" -> card(arg)?.let { phrase(it, true) } ?: manager.cancel(Nudge.PHRASE.id)
+            "reveal" -> PhraseCards.find(app.content, store, arg)?.let { phrase(it, true) } ?: manager.cancel(Nudge.PHRASE.id)
             "grade" -> grade(arg, Grade.valueOf(path[2]))
             "reply" -> answer(arg, path[2].toInt(), RemoteInput.getResultsFromIntent(intent)?.getCharSequence(REPLY)?.toString().orEmpty().trim())
         }
@@ -109,9 +109,7 @@ class Reminder(private val context: Context) {
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }
 
-    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit)
-    /** A card still waiting for an answer today; null once it was answered in the app. */
-    private fun card(key: String) = cards().find { it.key == key }
+    private fun cards() = PhraseCards.waiting(app.content, store)
 
     private fun phrase(card: Card, open: Boolean) {
         val line = card.phrase.line.forSpeaker(set.feminine)
@@ -129,9 +127,7 @@ class Reminder(private val context: Context) {
     }
 
     private fun grade(key: String, g: Grade) {
-        val card = card(key)
-        if (card == null) { manager.cancel(Nudge.PHRASE.id); return }
-        store.grade(card, g)
+        if (PhraseCards.mark(app.content, store, key, g) == null) { manager.cancel(Nudge.PHRASE.id); return }
         manager.cancel(Nudge.STREAK.id)
         val days = store.memory.getValue(key).due - store.day()
         val left = cards().size

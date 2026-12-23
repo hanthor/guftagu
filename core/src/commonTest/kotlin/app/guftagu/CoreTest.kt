@@ -118,6 +118,27 @@ class CoreTest {
         assertEquals(0, q().size)
     }
 
+    @Test fun aMarkFromANotificationCountsOnce() {
+        var today = 50L
+        val store = Store(null, { today }) {}
+        val (first, second) = PhraseCards.waiting(content, store)
+        assertEquals(first, PhraseCards.mark(content, store, first.key, Grade.GOOD))
+        assertEquals(1, store.log().reviews); assertTrue(first.key in store.memory)
+        fun refused(key: String) {
+            val before = store.export()
+            assertNull(PhraseCards.find(content, store, key))
+            assertNull(PhraseCards.mark(content, store, key, Grade.AGAIN))
+            assertEquals(before, store.export(), "nothing is counted")
+        }
+        refused(first.key)
+        store.grade(second, Grade.GOOD)   // answered in the app while its notification waits
+        refused(second.key)
+        refused("nonsense:L")
+        today = store.memory.getValue(first.key).due
+        assertNotNull(PhraseCards.mark(content, store, first.key, Grade.HARD), "due again, so it counts again")
+        refused(first.key)
+    }
+
     @Test fun backupRoundTripsAndBadBackupIsHarmless() {
         val a = Store(null, { 5L }) {}
         a.grade(Card(content.phrases.getValue("t01"), Mode.LISTEN, true), Grade.GOOD)

@@ -47,6 +47,19 @@ enum class NotifyAsk {
     }
 }
 
+/** Recall cards practised in a notification, which may still be showing after the card was answered elsewhere. */
+object PhraseCards {
+    /** The cards waiting for an answer today. */
+    fun waiting(content: Content, store: Store) = store.settings.let { set ->
+        Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit) }
+
+    /** A card still waiting for an answer today; null once it was answered, here or in the app. */
+    fun find(content: Content, store: Store, key: String): Card? = waiting(content, store).find { it.key == key }
+
+    /** Counts a mark, but only while the card still waits for one. Null, with nothing changed, if it doesn't. */
+    fun mark(content: Content, store: Store, key: String, g: Grade): Card? = find(content, store, key)?.also { store.grade(it, g) }
+}
+
 /** Decides when each nudge is due and whether it is still worth sending. Knows nothing about the phone. */
 object Planner {
     /** The times of day, in minutes, at which [kind] may be sent on [date]. */
