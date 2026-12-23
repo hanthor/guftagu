@@ -33,13 +33,13 @@ object Ladder {
         (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
         // If none suits, short ones first.
         builtIn.filter { at(it) == null }.let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds + 20f * it.need(aim.common) / aim.words } }?.let { return it }
-        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0 }
+        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0L }
     }
     /** The aim for this learner today. The level they gave is where it starts; how recordings go moves it. Every eighth day reaches further. */
     fun aim(content: Content, library: List<Clip>, store: Store): Aim {
         val s = store.settings; val i = (if (s.level in 1..4) s.level else 3) - 1
         val clips = (content.clips + library).associateBy { it.id }
-        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0 }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
+        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
         return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (store.day() % 8 == 7L) 1.4f else 1f).toInt(), content.common, s.lean)
     }
     private val START_WORDS = floatArrayOf(800f, 1500f, 2600f, 5000f)

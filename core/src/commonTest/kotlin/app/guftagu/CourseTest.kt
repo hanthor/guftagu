@@ -96,6 +96,13 @@ class CourseTest {
         val last = live(3, 20) { if (it.need(content.common) > 900) Felt.HARD else Felt.RIGHT }.takeLast(6); assertTrue(last.count { it.need(content.common) > 900 } <= 2, last.map { it.id }.toString())
     }
 
+    /** One finished and another reported before its end: these once had dates of two kinds and couldn't be put in order. */
+    @Test fun oneFinishedAndAnotherReported() {
+        val s = Store(null, { 20446L }) {}; val (a, b) = content.clips
+        s.finish("clip:${a.id}"); s.heard[a.id] = Heard(Felt.RIGHT); s.heard[b.id] = Heard(fault = Fault.SOUND)
+        assertTrue(Ladder.aim(content, emptyList(), s).seconds > 0); Course.plan(content, emptyList(), s)
+    }
+
     /** On the first day nothing has been downloaded, and the app has only its own fourteen. */
     @Test fun aFirstDayWithoutDownloads() {
         for (level in 0..4) { var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = level) }
