@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 22 December 2026
+Last changed: 23 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
@@ -33,6 +33,16 @@ Your phone may include the app's progress and settings in its own backup, for ex
 ## Deleting your data
 
 Clear the app's storage in your phone's settings, or uninstall the app. Backups made by your phone or saved by you have to be deleted where they are kept.
+
+## On iPhone
+
+The iPhone app isn't out yet. This is how it is planned to work, and this page will be corrected if that changes. Everything above applies too, with these differences:
+
+- **Speech check uses Apple's speech recognition.** It may send your voice to Apple to turn it into text, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The app gets back only the text. iOS asks for your permission first, and you can practise without it.
+- **Reminders use Apple's notifications.** The app sets them on your phone, and no server of ours is involved. If you mark a card or type a reply in a notification, the app handles it on your phone. Marks are saved with your progress; what you type is neither stored nor sent.
+- **Backup:** your iPhone may include the app's progress and settings in its own backup, for example to iCloud.
+- **Permissions:** iOS asks about the microphone, speech recognition and notifications. You can change your answers in the phone's settings.
+- **Deleting your data:** delete the app. Backups have to be deleted where they are kept.
 
 ## Children
 
