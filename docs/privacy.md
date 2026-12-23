@@ -1,21 +1,23 @@
 # Guftagu privacy policy
 
-Last changed: 22 December 2026
+Last changed: 23 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
 ## What stays on your phone
 
 - **Your progress and settings:** what you've practised, when, and your answers and ratings.
-- **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Recordings are kept in the app's temporary storage. The app never uploads them.
+- **The words you keep,** with the meanings and sentences you write for them.
+- **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Most are kept in the app's temporary storage, where the next one replaces them. A sentence you record for one of your words is kept until you change it or remove the word. The app never uploads any of them, and leaves them out of the phone's backup and of the backup file you can save.
 
-Your phone may include the app's progress and settings in its own backup, for example to your Google account. You control that in the phone's settings.
+Your phone may include the app's progress, settings and what you've written in its own backup, for example to your Google account. You control that in the phone's settings.
 
 ## What other companies may receive
 
 - **Speech check.** If you ask the app to check what you said, it uses your phone's speech recognition service. On many phones that is Google's. It may send your voice to that company to turn it into text, under that company's privacy policy. The app gets back only the text, uses it to compare your answer, and doesn't send it anywhere. You can practise without speech check.
 - **The spoken teacher** uses your phone's text-to-speech service to read the app's own sentences. Nothing you say is part of that.
 - **Downloading recordings** contacts GitHub. That happens when you open Get more recordings, while a download you started is unfinished, and, only if you turn on "Get new recordings by themselves", up to once a day on Wi-Fi. Like any website, GitHub sees your internet address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Looking up a word** opens it in a dictionary or translation app you choose, or on Wiktionary. That happens only when you tap it, and only that word is passed on.
 - **Links to shows and other sites** open outside the app, where those sites' own policies apply.
 
 ## What you can choose to share

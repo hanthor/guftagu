@@ -69,7 +69,7 @@ class ClipPlayer(private val context: Context) {
 }
 
 /** [alone] is false where a screen has several: each then minds only its own part. */
-@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
+@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
     val p = env.clips
     val mine = if (alone) p.on(clip) else p.on(clip, from)
     val playing = mine && p.playing
@@ -92,7 +92,7 @@ class ClipPlayer(private val context: Context) {
     val now = env.clips.playing && env.clips.position in seg.start..seg.end
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
-        Scripts(seg.line, env.store.settings, big = false, english = english)
+        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) { Scripts(seg.line, env.store.settings, big = false, english = english) }
     }
 }
 
@@ -203,7 +203,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                 PlayBar(env, clip, label = "Read along")
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet(if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
-                Quiet("Press and hold any word to hear other people say it.")
+                Quiet("Press and hold any word to keep it, or to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
@@ -222,7 +222,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
 }
 
 /** Real people saying one word, a few lines at a time, each to be heard. */
-@Composable fun WordDialog(env: Env, word: Line) {
+@Composable fun WordDialog(env: Env, asked: Asked, seeAll: () -> Unit) {
+    val word = asked.word
     val c = env.content
     val s = env.store
     var from by remember(word) { mutableIntStateOf(0) }
@@ -237,6 +238,9 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
         dismissButton = { if (all != null && all.size > 3) TextButton({ env.clips.stop(); from = if (from + 3 < all.size) from + 3 else 0 }) { Text(tr("Other examples")) } },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                KeepButton(env, asked, seeAll)
+                MeaningSteps(env, word, asked.line)
+                HorizontalDivider()
                 when {
                     all == null -> Quiet("One moment…")
                     all.isEmpty() -> Quiet(if (env.library.isEmpty()) "Nobody says this in the recordings on your phone. Download more in the Library to hear more words." else "Nobody says this in the recordings on your phone.")
@@ -251,6 +255,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                         } }
                     }
                 }
+                HorizontalDivider()
+                LookUp(env, word)
             }
         })
 }
@@ -262,7 +268,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
         value = withContext(Dispatchers.Default) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
     }
     val set = env.settings
-    word?.let { w -> TextButton({ env.speaker.stop(); env.word = w }) {
+    word?.let { w -> TextButton({ env.speaker.stop(); env.word = Asked(w, line) }) {
         Text(tr("Hear “%s” from real people", if (set.showUr && !set.showHi && !set.roman) w.ur else if (set.roman) w.ro else w.hi))
     } }
 }

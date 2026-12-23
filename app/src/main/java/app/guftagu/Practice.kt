@@ -20,9 +20,13 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level)) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level, kept = s.kept)) }
     }
     var answered by remember { mutableIntStateOf(0) }
+    /** A word now known well enough for a sentence of the learner's own. */
+    var ready by remember { mutableStateOf<String?>(null) }
+    val asks = ready?.let { s.kept[it] }
+    if (asks != null) { OwnSentence(env, asks) { ready = null }; return }
     val card = queue.firstOrNull()
     val total = answered + queue.size
     if (card == null) {
@@ -35,6 +39,23 @@ import kotlinx.coroutines.delay
         return
     }
     CountTime(s, answered)
+    val grade = { g: Grade ->
+        env.speaker.stop(); env.clips.stop()
+        val k = s.kept[card.phrase.id]
+        if (k != null && k.own == null && Kept.ready(s.memory[card.key], g, s.day())) ready = k.id
+        s.grade(card, g)
+        queue.removeAt(0)
+        // A miss comes round again within the session until it sticks.
+        if (g == Grade.AGAIN) queue.add(minOf(4, queue.size), card.copy(isNew = false))
+        answered++
+        Unit
+    }
+    if (card.mode == Mode.WORD) {
+        val k = s.kept[card.phrase.id]
+        // It may have been removed since the session began.
+        key(card.key, answered) { if (k != null) WordRecall(env, k, card, answered / total.toFloat(), grade) else LaunchedEffect(Unit) { queue.removeAt(0) } }
+        return
+    }
     key(card.key, answered) {
         var open by remember { mutableStateOf(false) }
         var text by remember { mutableStateOf(false) }
@@ -49,30 +70,11 @@ import kotlinx.coroutines.delay
             env.teach(if (open) { if (listen) "repeat" else "answer" } else if (!listen) "say" else if (card.isNew) "new" else "meaning")
             if (listen || open) env.speaker.say(line, after = true)
         }
-        fun grade(g: Grade) {
-            env.speaker.stop()
-            s.grade(card, g)
-            queue.removeAt(0)
-            // A miss comes round again within the session until it sticks.
-            if (g == Grade.AGAIN) queue.add(minOf(4, queue.size), card.copy(isNew = false))
-            answered++
-        }
         Page(if (card.isNew) "New phrase" else "Recall", env, if (total == 0) 0f else answered / total.toFloat(), bottom = {
             if (!open) Primary(if (listen) "Show meaning" else "Show the answer") { open = true }
             else {
                 Quiet(if (listen) "Did you understand it?" else "Could you say it, or something as good?")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Grade.entries.forEach { g ->
-                        val days = Fsrs.review(s.memory[card.key], g, s.day()).due - s.day()
-                        val strong = g == Grade.GOOD
-                        Button({ grade(g) }, Modifier.weight(1f).heightIn(min = 60.dp), contentPadding = PaddingValues(2.dp), shape = RoundedCornerShape(14.dp),
-                            colors = if (strong) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(tr(g.label)); Text(if (g == Grade.AGAIN) tr("soon") else if (days < 60) tr("%dd", days) else tr("%dmo", days / 30), style = MaterialTheme.typography.labelSmall)
-                            }
-                        }
-                    }
-                }
+                Grades(env, card, grade)
             }
         }) {
             Panel {
@@ -97,6 +99,21 @@ import kotlinx.coroutines.delay
                 SayIt(env, line, open)
             }
             if (open) ScriptPicker(s)
+        }
+    }
+}
+
+/** How well a card was remembered, each with when it would come back. */
+@Composable fun Grades(env: Env, card: Card, grade: (Grade) -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val s = env.store
+    Grade.entries.forEach { g ->
+        val days = Fsrs.review(s.memory[card.key], g, s.day()).due - s.day()
+        val strong = g == Grade.GOOD
+        Button({ grade(g) }, Modifier.weight(1f).heightIn(min = 60.dp), contentPadding = PaddingValues(2.dp), shape = RoundedCornerShape(14.dp),
+            colors = if (strong) ButtonDefaults.buttonColors() else ButtonDefaults.filledTonalButtonColors()) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(tr(g.label)); Text(if (g == Grade.AGAIN) tr("soon") else if (days < 60) tr("%dd", days) else tr("%dmo", days / 30), style = MaterialTheme.typography.labelSmall)
+            }
         }
     }
 }
@@ -249,6 +266,8 @@ import kotlinx.coroutines.delay
 @Composable fun WordCard(env: Env, v: Line) = Panel {
     Scripts(v, env.settings, big = false)
     if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) }
+    val kept = Kept.id(v) in env.store.kept
+    TextButton({ env.store.keep(Kept(v, v, env.store.day())) }, enabled = !kept, contentPadding = PaddingValues(0.dp)) { Text(tr(if (kept) "Kept in My words." else "Keep this word")) }
 }
 
 @Composable fun Choice(picked: String?, option: String, right: String, urdu: Boolean = false, large: Boolean = false, onPick: () -> Unit) {

@@ -54,7 +54,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     /** The app's own recordings, less the ones reported as faulty. */
     val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
     /** A word the learner wants to hear real people say, cut from the line it stood in. */
-    var word by mutableStateOf<Line?>(null)
+    var word by mutableStateOf<Asked?>(null)
     /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
     val teaching get() = settings.teacher && speaker.audible
@@ -77,11 +77,15 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 }
 
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
-private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show")
+private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
-/** What pressing and holding a word does. It is given the word in each script. */
-val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
+/** A word in each script, the line it was cut from, and the recording, if it was said in one. */
+class Asked(val word: Line, val line: Line, val from: Example? = null)
+/** What pressing and holding a word does. */
+val LocalAsk = staticCompositionLocalOf<((Asked) -> Unit)?> { null }
+/** The part of a recording whose text this is. */
+val LocalSaid = compositionLocalOf<Example?> { null }
 
 @Composable fun GuftaguTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -118,12 +122,13 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
 /** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in. */
 @Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?): Modifier {
     val ask = LocalAsk.current ?: return this
+    val said = LocalSaid.current
     val touch = LocalHapticFeedback.current
     return pointerInput(line, shown) {
         awaitEachGesture {
             val held = awaitLongPressOrCancellation(awaitFirstDown(requireUnconsumed = false).id) ?: return@awaitEachGesture
             val at = layout()?.getOffsetForPosition(held.position) ?: return@awaitEachGesture
-            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Follow.cut(line, it)) }
+            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Asked(Follow.cut(line, it), line, said)) }
             do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
         }
     }

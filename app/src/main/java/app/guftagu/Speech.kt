@@ -218,7 +218,7 @@ class Listener(private val context: Context) {
     fun cancel() { listening = false; recognizer?.destroy(); recognizer = null }
 }
 
-/** Records the learner's own voice to the cache and plays it back. Nothing leaves the phone. */
+/** Records the learner's own voice to the cache and plays it back. A recording to be kept moves to a folder that phone backups leave out, under a name with a slash. Nothing leaves the phone. */
 class VoiceNote(private val context: Context) {
     var recording by mutableStateOf(false)
         private set
@@ -227,7 +227,20 @@ class VoiceNote(private val context: Context) {
     private var recorder: MediaRecorder? = null
     private var player: MediaPlayer? = null
 
-    private fun file(name: String) = File(context.cacheDir, "$name.m4a")
+    /** The last recording that couldn't be played. */
+    var failed by mutableStateOf<String?>(null)
+        private set
+
+    private fun file(name: String) = File(if ('/' in name) File(context.noBackupFilesDir, "mine") else context.cacheDir, "$name.m4a")
+    fun has(name: String) = file(name).length() > 0
+    /** Keeps the recording [from] as [to], in place of any before it. False if there was nothing to keep. */
+    fun keep(from: String, to: String): Boolean {
+        stop()
+        return has(from) && runCatching { file(to).parentFile!!.mkdirs(); file(from).copyTo(file(to), overwrite = true); file(from).delete() }.isSuccess
+    }
+    /** Deletes every kept recording except [names], once a backup has replaced what they belonged to. */
+    fun tidy(names: Set<String>) { stop(); val keep = names.map(::file).toSet(); File(context.noBackupFilesDir, "mine").walk().filter { it.isFile && it !in keep }.toList().forEach { it.delete() } }
+    fun delete(name: String) { stop(); file(name).delete() }
 
     fun record(name: String): Boolean {
         stop()
@@ -255,14 +268,14 @@ class VoiceNote(private val context: Context) {
     }
 
     fun play(name: String) {
-        stop()
+        stop(); failed = null
         val p = MediaPlayer()
         runCatching {
             p.setDataSource(file(name).path)
             p.setOnCompletionListener { stop() }
             p.prepare(); p.start()
             player = p; playing = name
-        }.onFailure { p.release() }
+        }.onFailure { p.release(); failed = name }
     }
 
     fun stop() { stopRecording(); player?.release(); player = null; playing = null }

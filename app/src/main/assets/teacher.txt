@@ -94,3 +94,7 @@
 اچھا، تو بتائیے۔ | अच्छा, तो बताइए। | achchha, to bataaiye. | All right, tell me.
 # show-retell
 اب پوری بات ایک منٹ میں سنائیے، جیسے کسی دوست کو بتا رہے ہوں جس نے یہ نہیں سنا۔ | अब पूरी बात एक मिनट में सुनाइए, जैसे किसी दोस्त को बता रहे हों जिसने यह नहीं सुना। | ab poori baat ek minute mein sunaaiye, jaise kisi dost ko bata rahe hon jisne yeh nahin suna. | Now tell me the whole thing in a minute, as if to a friend who hasn't heard it.
+# word
+یہ لفظ آپ نے خود رکھا تھا۔ پہلے جملہ سنیے، اور سوچیے کہ یہاں اس کا کیا مطلب ہے۔ | यह लफ़्ज़ आपने ख़ुद रखा था। पहले जुमला सुनिए, और सोचिए कि यहाँ इसका क्या मतलब है। | yeh lafz aapne khud rakha tha. pehle jumla suniye, aur sochiye ki yahaan iska kya matlab hai. | You kept this word yourself. Listen to the line first, and think what it means here.
+# own
+اب یہ لفظ آپ کو آتا ہے۔ اس سے اپنی زندگی کی کوئی بات کہیے، یا لکھ دیجیے۔ | अब यह लफ़्ज़ आपको आता है। इससे अपनी ज़िंदगी की कोई बात कहिए, या लिख दीजिए। | ab yeh lafz aapko aata hai. isse apni zindagi ki koi baat kahiye, ya likh deejiye. | You know this word now. Say something about your own life with it, or write it down.

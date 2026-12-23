@@ -584,7 +584,7 @@ Understand for good | پکی طرح سمجھتے ہیں | पक्की तर
 Can say for good | پکی طرح بول سکتے ہیں | पक्की तरह बोल सकते हैं
 “For good” means you're likely to still know it three weeks from now. | پکی طرح کا مطلب ہے کہ تین ہفتے بعد بھی یاد رہنے کی امید ہے۔ | पक्की तरह का मतलब है कि तीन हफ़्ते बाद भी याद रहने की उम्मीद है।
 Settings | سیٹنگ | सेटिंग
-New phrases a day | روز کے نئے جملے | रोज़ के नए जुमले
+New phrases and words a day | روز کے نئے جملے اور لفظ | रोज़ के नए जुमले और लफ़्ज़
 Voice | آواز | आवाज़
 Urdu first | پہلے اردو | पहले उर्दू
 Hindi first | پہلے ہندی | पहले हिंदी
@@ -1161,7 +1161,6 @@ Answer aloud before you look. That's what makes it stick. | دیکھنے سے پ
 The same story three times, so that it comes more easily. | ایک ہی بات تین بار، تاکہ زبان کھل جائے۔ | एक ही बात तीन बार, ताकि ज़बान खुल जाए।
 Listen first, and then see how it's written. | پہلے سنیے، پھر دیکھیے کہ کیسے لکھا جاتا ہے۔ | पहले सुनिए, फिर देखिए कि कैसे लिखा जाता है।
 # A word in real talk
-Press and hold any word to hear other people say it. | کسی بھی لفظ کو دبائے رکھیے، تو اور لوگوں سے بھی سن سکیں گے۔ | किसी भी लफ़्ज़ को दबाए रखिए, तो और लोगों से भी सुन सकेंगे।
 Real people saying it, in one recording | اصلی لوگ یہ لفظ یوں بولتے ہیں، ایک ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, एक रिकॉर्डिंग में
 Real people saying it, in %d recordings | اصلی لوگ یہ لفظ یوں بولتے ہیں، %d ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, %d रिकॉर्डिंग में
 Other examples | اور مثالیں | और मिसालें
@@ -1170,3 +1169,68 @@ Nobody says this in the recordings on your phone. Download more in the Library t
 Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+# My words
+Press and hold any word to keep it, or to hear other people say it. | کوئی لفظ دبائے رکھیے: اسے یاد کے لیے رکھ لیجیے، یا سنیے کہ دوسرے لوگ اسے کیسے بولتے ہیں۔ | कोई लफ़्ज़ दबाए रखिए: उसे याद के लिए रख लीजिए, या सुनिए कि दूसरे लोग उसे कैसे बोलते हैं।
+My words | میرے لفظ | मेरे लफ़्ज़
+Words kept | رکھے ہوئے لفظ | रखे हुए लफ़्ज़
+Keep this word | یہ لفظ رکھ لیجیے | यह लफ़्ज़ रख लीजिए
+Kept in My words. | یہ لفظ «میرے لفظ» میں رکھا ہے۔ | यह लफ़्ज़ “मेरे लफ़्ज़” में रखा है।
+See my words | میرے لفظ دیکھیے | मेरे लफ़्ज़ देखिए
+No words yet | ابھی کوئی لفظ نہیں | अभी कोई लफ़्ज़ नहीं
+Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا جملے میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या जुमले में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
+%d words you kept. They come back in Recall, a few a day. | آپ کے رکھے ہوئے لفظ: %d۔ روز کچھ لفظ «یاد کیجیے» میں واپس آتے ہیں۔ | आपके रखे हुए लफ़्ज़: %d। रोज़ कुछ लफ़्ज़ “याद कीजिए” में वापस आते हैं।
+The word you kept. It comes back in Recall. | آپ کا رکھا ہوا لفظ۔ یہ «یاد کیجیے» میں واپس آتا ہے۔ | आपका रखा हुआ लफ़्ज़। यह “याद कीजिए” में वापस आता है।
+Comes back tomorrow | کل پھر آئے گا | कल फिर आएगा
+Comes back in %d days | %d دن بعد پھر آئے گا | %d दिन बाद फिर आएगा
+Ready in Recall | آج دہرانے کے لیے تیار ہے | आज दोहराने के लिए तैयार है
+Waiting for its turn in Recall | اپنی باری کا انتظار کر رہا ہے | अपनी बारी का इंतज़ार कर रहा है
+Waiting: new cards are turned off in Progress | ابھی رکا ہے: ترقی کے صفحے میں روز کے نئے لفظ صفر ہیں | अभी रुका है: तरक़्क़ी के सफ़हे में रोज़ के नए लफ़्ज़ सिफ़र हैं
+A word you kept | آپ کا رکھا ہوا لفظ | आपका रखा हुआ लफ़्ज़
+Where you met it | یہ لفظ کہاں ملا تھا | यह लफ़्ज़ कहाँ मिला था
+What it means | اس کا مطلب | इसका मतलब
+You wrote | آپ نے لکھا تھا | आपने लिखा था
+The whole line, in simpler words | پوری بات آسان لفظوں میں | पूरी बात आसान लफ़्ज़ों में
+Show it in simple words | آسان لفظوں میں دکھائیے | आसान लफ़्ज़ों में दिखाइए
+Show the English | انگریزی میں دکھائیے | अंग्रेज़ी में दिखाइए
+Guess from the line first. Then check. | پہلے جملے سے اندازہ لگائیے۔ پھر دیکھیے۔ | पहले जुमले से अंदाज़ा लगाइए। फिर देखिए।
+The app has no meaning for this word on its own. This may help: | ایپ کے پاس اکیلے اس لفظ کا مطلب نہیں ہے۔ شاید اس سے مدد ملے: | ऐप के पास अकेले इस लफ़्ज़ का मतलब नहीं है। शायद इससे मदद मिले:
+The app has no meaning for this word yet. Guess from the line, or look it up. | ایپ کے پاس ابھی اس لفظ کا مطلب نہیں ہے۔ جملے سے اندازہ لگائیے، یا کہیں اور دیکھ لیجیے۔ | ऐप के पास अभी इस लफ़्ज़ का मतलब नहीं है। जुमले से अंदाज़ा लगाइए, या कहीं और देख लीजिए।
+It's part of | یہ اس کا حصہ ہے | यह इसका हिस्सा है
+The whole line means | پوری بات کا مطلب | पूरी बात का मतलब
+The line you met it in means | جس جملے میں یہ ملا تھا، اس کا مطلب | जिस जुमले में यह मिला था, उसका मतलब
+The line you met it in, in simpler words | جس جملے میں یہ ملا تھا، آسان لفظوں میں | जिस जुमले में यह मिला था, आसान लफ़्ज़ों में
+The same word in a phrase | یہی لفظ ایک جملے میں | यही लफ़्ज़ एक जुमले में
+Look it up | کہیں اور دیکھیے | कहीं और देखिए
+In another app | کسی اور ایپ میں | किसी और ऐप में
+On Wiktionary | وکشنری پر | विक्षनरी पर
+This opens outside Guftagu and passes on this one word. | یہ گفتگو سے باہر کھلے گا، اور صرف یہی ایک لفظ وہاں جائے گا۔ | यह गुफ़्तगू से बाहर खुलेगा, और सिर्फ़ यही एक लफ़्ज़ वहाँ जाएगा।
+Write a meaning myself | مطلب خود لکھیے | मतलब ख़ुद लिखिए
+Change my meaning | لکھا ہوا مطلب بدلیے | लिखा हुआ मतलब बदलिए
+What it means, in any language | اس کا مطلب، کسی بھی زبان میں | इसका मतलब, किसी भी ज़बान में
+Save it | محفوظ کیجیے | महफ़ूज़ कीजिए
+Show the word | لفظ دکھائیے | लफ़्ज़ दिखाइए
+Did you remember it? | یاد آیا؟ | याद आया?
+Did you know what it means? | مطلب یاد تھا؟ | मतलब याद था?
+Your own sentence. Which word is missing? | آپ کا اپنا جملہ۔ کون سا لفظ غائب ہے؟ | आपका अपना जुमला। कौन सा लफ़्ज़ ग़ायब है?
+Your own sentence | آپ کا اپنا جملہ | आपका अपना जुमला
+Hear my sentence | میرا جملہ سنیے | मेरा जुमला सुनिए
+Listen to the line you met it in. What does it mean there? | وہ جملہ سنیے جس میں یہ لفظ ملا تھا۔ وہاں اس کا کیا مطلب ہے؟ | वह जुमला सुनिए जिसमें यह लफ़्ज़ मिला था। वहाँ इसका क्या मतलब है?
+Now someone else says it. What does it mean? | اب کوئی اور یہی لفظ بول رہا ہے۔ اس کا کیا مطلب ہے؟ | अब कोई और यही लफ़्ज़ बोल रहा है। इसका क्या मतलब है?
+Listen once more. What does it mean? | ایک بار پھر سنیے۔ اس کا کیا مطلب ہے؟ | एक बार फिर सुनिए। इसका क्या मतलब है?
+What does it mean? | اس کا کیا مطلب ہے؟ | इसका क्या मतलब है?
+And someone else saying it | اور کسی دوسرے کی زبان سے | और किसी दूसरे की ज़बान से
+This recording isn't on the phone any more. | یہ ریکارڈنگ اب فون میں نہیں ہے۔ | यह रिकॉर्डिंग अब फ़ोन में नहीं है।
+Keep my sentence | میرا جملہ رکھ لیجیے | मेरा जुमला रख लीजिए
+Use this word to say something true about your own life. | اس لفظ سے اپنی زندگی کی کوئی سچی بات کہیے۔ | इस लफ़्ज़ से अपनी ज़िंदगी की कोई सच्ची बात कहिए।
+Something you did this week, someone you know, or something you like. It comes back tomorrow in place of the line. | اس ہفتے کی کوئی بات، کوئی جاننے والا، یا کوئی پسند کی چیز۔ کل پہلے جملے کی جگہ آپ کا جملہ آئے گا۔ | इस हफ़्ते की कोई बात, कोई जानने वाला, या कोई पसंद की चीज़। कल पहले जुमले की जगह आपका जुमला आएगा।
+Write it, in any script | لکھیے، کسی بھی لکھاوٹ میں | लिखिए, किसी भी लिखावट में
+Or say it | یا بول دیجیے | या बोल दीजिए
+Say it again | پھر سے بولیے | फिर से बोलिए
+Leave out the recording | ریکارڈنگ ہٹا دیجیے | रिकॉर्डिंग हटा दीजिए
+Your recording stays on this phone. | آپ کی ریکارڈنگ اسی فون میں رہتی ہے۔ | आपकी रिकॉर्डिंग इसी फ़ोन में रहती है।
+Once you know a word, using it about your own life helps it stay. | لفظ یاد ہو جائے تو اسے اپنی بات میں استعمال کیجیے، پھر وہ نہیں بھولتا۔ | लफ़्ज़ याद हो जाए तो उसे अपनी बात में इस्तेमाल कीजिए, फिर वह नहीं भूलता।
+Make a sentence | جملہ بنائیے | जुमला बनाइए
+Change it | بدلیے | बदलिए
+Remove this word | یہ لفظ ہٹا دیجیے | यह लफ़्ज़ हटा दीजिए
+Remove this word? | یہ لفظ ہٹا دیں؟ | यह लफ़्ज़ हटा दें?
+Your meaning, your sentence and its recording go too. | آپ کا لکھا مطلب، آپ کا جملہ اور اس کی ریکارڈنگ بھی ہٹ جائے گی۔ | आपका लिखा मतलब, आपका जुमला और उसकी रिकॉर्डिंग भी हट जाएगी।
