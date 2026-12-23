@@ -69,7 +69,11 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
         lessons.forEach { l -> Panel(onClick = { open(l.id) }) { Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("${l.index + 1}. ${tr(l.title)}", style = MaterialTheme.typography.titleMedium)
-                Written(l.letters.joinToString("  ") { shown(it) }.ifEmpty { l.words[0].written(script) }, script, 20, color = MaterialTheme.colorScheme.primary)
+                // Whole words first, since letters on their own don't show how they join.
+                Written(l.sample(), script, 24, color = MaterialTheme.colorScheme.primary)
+                if (l.letters.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Quiet("New letters:"); Written(l.letters.joinToString("  ") { shown(it) }, script, 16, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             if (l.id in s.finished) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
         } } }
