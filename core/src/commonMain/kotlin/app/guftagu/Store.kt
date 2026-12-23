@@ -135,10 +135,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     fun playedDialogues() = finished.keys.filter { it.startsWith("talk:") }.map { it.removePrefix("talk:") }.toSet()
 
-    /** Practice days in a row, counting back from today, or from yesterday if today hasn't started. Days off don't break it. */
-    fun streak(): Int {
+    /** Practice days in a row, counting back from [day], or from the day before if nothing was practised on it. Days off don't break it. */
+    fun streak(day: Long = today()): Int {
         fun off(d: Long) = LocalDate.fromEpochDays(d).dayOfWeek.isoDayNumber !in settings.nudges.days
-        var d = if (log().active) today() else today() - 1
+        var d = if (log(day).active) day else day - 1
         var n = 0
         while (log(d).active || off(d)) { if (log(d).active) n++; d-- }
         return n
