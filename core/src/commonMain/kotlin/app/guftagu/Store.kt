@@ -77,6 +77,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val heard = mutableStateMapOf<String, Heard>()
     /** Words the learner kept, by [Kept.id]. */
     val kept = mutableStateMapOf<String, Kept>()
+    /** What the learner has recorded about their days, by [Telling.id]. */
+    val told = mutableStateMapOf<Int, Telling>()
     /** Recordings the learner reported as faulty, which are hidden. */
     val hidden get() = heard.filterValues { it.fault != null }.keys
     var settings by mutableStateOf(Settings())
@@ -110,8 +112,13 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         save()
     }
 
+    /** Adds a telling, or replaces the one with its id. */
+    fun tell(t: Telling) { told[t.id] = t; save() }
+    /** Forgets a telling. One that repeated it stands alone from then on. */
+    fun untell(id: Int) { told.remove(id); told.values.filter { it.first == id }.forEach { told[it.id] = it.copy(first = 0, rest = true) }; save() }
+
     /** The names of the learner's own recordings that something still refers to. */
-    fun recordings(): Set<String> = kept.values.filter { it.own?.voice == true }.map { it.file }.toSet()
+    fun recordings(): Set<String> = (kept.values.filter { it.own?.voice == true }.map { it.file } + told.values.map { it.file }).toSet()
 
     fun finish(id: String) {
         finished[id] = today()
@@ -173,6 +180,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: "")) }),
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
+        "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
+            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
@@ -195,6 +204,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val kep = o["kept"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             Kept(line(at("word")), line(at("line")), at("day").jsonPrimitive.long, at("clip").jsonPrimitive.content, at("at").jsonPrimitive.float, at("meaning").jsonPrimitive.content,
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
+        val tol = o["told"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
+            Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
+                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest")) } }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,
             get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false, get("unit")?.jsonPrimitive?.content ?: "", get("teacher")?.jsonPrimitive?.boolean ?: true,
@@ -209,6 +221,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         scriptMisses.clear(); scriptMisses.putAll(mis)
         heard.clear(); heard.putAll(his)
         kept.clear(); kept.putAll(kep)
+        told.clear(); told.putAll(tol.associateBy { it.id })
         settings = set
     }
 

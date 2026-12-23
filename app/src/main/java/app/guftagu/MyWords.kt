@@ -12,10 +12,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** For fields the learner writes in: the text runs the way its own script does. */
+@Composable fun freeText() = LocalTextStyle.current.copy(textDirection = TextDirection.Content, fontSize = 18.sp, lineHeight = 30.sp)
 
 /** What the learner wrote, in whichever script they chose. */
 @Composable fun Written(text: String, modifier: Modifier = Modifier) =
@@ -161,7 +165,7 @@ private fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.i
     var text by rememberSaveable(k.id, k.meaning) { mutableStateOf(k.meaning) }
     if (!edit) OutlinedButton({ edit = true }) { Text(tr(if (k.meaning.isEmpty()) "Write a meaning myself" else "Change my meaning")) }
     else {
-        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text(tr("What it means, in any language")) })
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("What it means, in any language")) })
         Button({ env.store.mean(k.id, text); edit = false }) { Text(tr("Save it")) }
     }
 }
@@ -196,7 +200,7 @@ private fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.i
         Panel { Scripts(k.word, env.settings, english = false); Listen(env, k.word); if (k.meaning.isNotEmpty()) Written(k.meaning) }
         Text(tr("Use this word to say something true about your own life."), style = MaterialTheme.typography.titleMedium)
         Quiet("Something you did this week, someone you know, or something you like. It comes back tomorrow in place of the line.")
-        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text(tr("Write it, in any script")) }, minLines = 2)
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("Write it, in any script")) }, minLines = 2)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({ if (v.recording) fresh = v.stopRecording() else env.withMic { env.speaker.stop(); fresh = false; v.record(OWN) } }) {
                 Icon(if (v.recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp))

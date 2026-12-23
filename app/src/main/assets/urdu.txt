@@ -1234,3 +1234,73 @@ Change it | بدلیے | बदलिए
 Remove this word | یہ لفظ ہٹا دیجیے | यह लफ़्ज़ हटा दीजिए
 Remove this word? | یہ لفظ ہٹا دیں؟ | यह लफ़्ज़ हटा दें?
 Your meaning, your sentence and its recording go too. | آپ کا لکھا مطلب، آپ کا جملہ اور اس کی ریکارڈنگ بھی ہٹ جائے گی۔ | आपका लिखा मतलब, आपका जुमला और उसकी रिकॉर्डिंग भी हट जाएगी।
+# Tell me about your day
+Tell me about your day | اپنے دن کا حال سنائیے | अपने दिन का हाल सुनाइए
+Talk for a minute or two, listen back, and get help from any AI assistant if you like. | ایک دو منٹ بولیے، پھر خود کو سنیے، اور چاہیں تو کسی اے آئی مددگار سے مدد لیجیے۔ | एक-दो मिनट बोलिए, फिर ख़ुद को सुनिए, और चाहें तो किसी एआई मददगार से मदद लीजिए।
+Start talking | بولنا شروع کیجیے | बोलना शुरू कीजिए
+Recordings of you | آپ کی ریکارڈنگ | आपकी रिकॉर्डिंग
+Say it again? | پھر سے سنائیں گے؟ | फिर से सुनाएँगे?
+You talked about this last time. Tell it once more, and then hear both. | پچھلی بار آپ نے یہ سنایا تھا۔ ایک بار پھر سنائیے، پھر دونوں کو سنیے۔ | पिछली बार आपने यह सुनाया था। एक बार फिर सुनाइए, फिर दोनों को सुनिए।
+Tell it again | پھر سے سنائیے | फिर से सुनाइए
+Nothing was recorded. Try again, and check that no other app is using the microphone. | کچھ ریکارڈ نہیں ہوا۔ پھر کوشش کیجیے، اور دیکھ لیجیے کہ کوئی اور ایپ مائیک استعمال نہ کر رہی ہو۔ | कुछ रिकॉर्ड नहीं हुआ। फिर कोशिश कीजिए, और देख लीजिए कि कोई और ऐप माइक इस्तेमाल न कर रही हो।
+Last time you talked for %s. Tell it again, as if to someone new. | پچھلی بار آپ %s بولے تھے۔ پھر سے سنائیے، جیسے کسی نئے آدمی کو سنا رہے ہوں۔ | पिछली बार आप %s बोले थे। फिर से सुनाइए, जैसे किसी नए आदमी को सुना रहे हों।
+A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on. | ایک دو منٹ کافی ہیں۔ کوئی لفظ نہ آئے تو بات کسی اور طرح کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | एक-दो मिनट काफ़ी हैं। कोई लफ़्ज़ न आए तो बात किसी और तरह कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।
+Your words, if they fit | آپ کے لفظ، اگر کہیں آ سکیں | आपके लफ़्ज़, अगर कहीं आ सकें
+The recording stays on this phone until you delete it. | ریکارڈنگ اسی فون میں رہے گی، جب تک آپ اسے نہ مٹائیں۔ | रिकॉर्डिंग इसी फ़ोन में रहेगी, जब तक आप उसे न मिटाएँ।
+subah-subah | صبح صبح | सुबह-सुबह
+uske baad | اس کے بعد | उसके बाद
+itne mein | اتنے میں | इतने में
+mazedaar baat yeh thi ki | مزے دار بات یہ تھی کہ | मज़ेदार बात यह थी कि
+Listen back | خود کو سنیے | ख़ुद को सुनिए
+Write down what I said | میں نے جو کہا، اسے لکھیے | मैंने जो कहा, उसे लिखिए
+The first time | پہلی بار | पहली बार
+This time | اس بار | इस बार
+What you said | آپ نے کیا کہا | आपने क्या कहा
+Tap one of these as you hear it. | سنتے ہوئے جہاں ایسا ہو، وہاں ان میں سے ایک کو چھوئیے۔ | सुनते हुए जहाँ ऐसा हो, वहाँ इनमें से एक को छुइए।
+I got stuck | یہاں اٹکنا ہوا | यहाँ अटकना हुआ
+I used English | یہاں انگریزی آ گئی | यहाँ अंग्रेज़ी आ गई
+Listen for what came more easily this time, and for one thing you'd still say better. | سنیے کہ اس بار کیا آسانی سے آیا، اور کون سی ایک بات اور اچھی طرح کہی جا سکتی ہے۔ | सुनिए कि इस बार क्या आसानी से आया, और कौन सी एक बात और अच्छी तरह कही जा सकती है।
+When you said it again | جب پھر سے سنایا | जब फिर से सुनाया
+Tomorrow you can tell it again from the Today page, and hear both. | کل «آج» کے صفحے پر یہی بات پھر سنانے کا موقع ملے گا، پھر دونوں کو سن سکیں گے۔ | कल “आज” के सफ़हे पर यही बात फिर सुनाने का मौक़ा मिलेगा, फिर दोनों को सुन सकेंगे।
+Tell it again to hear both. | پھر سے سنائیے، تو دونوں کو سن سکیں گے۔ | फिर से सुनाइए, तो दोनों को सुन सकेंगे।
+Delete this recording | یہ ریکارڈنگ مٹا دیجیے | यह रिकॉर्डिंग मिटा दीजिए
+Delete this recording? | یہ ریکارڈنگ مٹا دیں؟ | यह रिकॉर्डिंग मिटा दें?
+What you wrote down for it goes too. | اس کے ساتھ لکھی ہوئی بات بھی مٹ جائے گی۔ | इसके साथ लिखी हुई बात भी मिट जाएगी।
+Delete | مٹائیے | मिटाइए
+Make a report | رپورٹ بنائیے | रिपोर्ट बनाइए
+Finish without a report | رپورٹ کے بغیر ختم کیجیے | रिपोर्ट के बग़ैर ख़त्म कीजिए
+Write it the way you said it, mistakes and all, in any script. | جیسے کہا تھا ویسے ہی لکھیے، غلطیوں کے ساتھ، کسی بھی لکھاوٹ میں۔ | जैसे कहा था वैसे ही लिखिए, ग़लतियों के साथ, किसी भी लिखावट में।
+What I said | میں نے کیا کہا | मैंने क्या कहा
+Say a sentence, and the phone writes it | ایک جملہ بولیے، فون لکھ دے گا | एक जुमला बोलिए, फ़ोन लिख देगा
+The phone didn't catch that. Try again, or type it. | فون کو سمجھ نہیں آیا۔ پھر بولیے، یا خود لکھ دیجیے۔ | फ़ोन को समझ नहीं आया। फिर बोलिए, या ख़ुद लिख दीजिए।
+It can't listen to the recording, so say it again a sentence at a time. It may tidy up your mistakes: put them back. The phone's speech service may send your voice to the company that makes it. | فون ریکارڈنگ سے نہیں لکھ سکتا، اس لیے ایک ایک جملہ پھر بولیے۔ وہ آپ کی غلطیاں ٹھیک کر دے تو انہیں ویسا ہی کر دیجیے۔ آواز پہچاننے والی سروس آپ کی آواز اپنی کمپنی کو بھیج سکتی ہے۔ | फ़ोन रिकॉर्डिंग से नहीं लिख सकता, इसलिए एक-एक जुमला फिर बोलिए। वह आपकी ग़लतियाँ ठीक कर दे तो उन्हें वैसा ही कर दीजिए। आवाज़ पहचानने वाली सर्विस आपकी आवाज़ अपनी कंपनी को भेज सकती है।
+Your report | آپ کی رپورٹ | आपकी रिपोर्ट
+Copied. Paste it into the assistant you use. | نقل ہو گئی۔ اب اپنے مددگار میں چپکا دیجیے۔ | नक़ल हो गई। अब अपने मददगार में चिपका दीजिए।
+Nothing on this phone could take it. Copy it instead. | اس فون میں کوئی ایپ اسے نہیں لے سکی۔ اس کی نقل کر لیجیے۔ | इस फ़ोन में कोई ऐप इसे नहीं ले सकी। इसकी नक़ल कर लीजिए।
+Copy | نقل کیجیے | नक़ल कीजिए
+This is all of it. Give it to any AI assistant you like. | پوری رپورٹ یہی ہے۔ جس اے آئی مددگار کو چاہیں، دے دیجیے۔ | पूरी रिपोर्ट यही है। जिस एआई मददगार को चाहें, दे दीजिए।
+Nothing has been sent. Whoever you give it to can read it, so go back and take out anything private first. Your voice isn't in it. Assistants make mistakes too, so don't take every correction as right. | ابھی کچھ نہیں بھیجا گیا۔ جسے دیں گے وہ اسے پڑھ سکے گا، اس لیے نجی باتیں پہلے واپس جا کر ہٹا دیجیے۔ اس میں آپ کی آواز نہیں ہے۔ مددگار سے بھی غلطی ہوتی ہے، اس لیے اس کی ہر بات صحیح مت مانیے۔ | अभी कुछ नहीं भेजा गया। जिसे देंगे वह इसे पढ़ सकेगा, इसलिए निजी बातें पहले वापस जाकर हटा दीजिए। इसमें आपकी आवाज़ नहीं है। मददगार से भी ग़लती होती है, इसलिए उसकी हर बात सही मत मानिए।
+Nothing here yet. | ابھی یہاں کچھ نہیں۔ | अभी यहाँ कुछ नहीं।
+They stay on this phone until you delete them, and phone backups leave them out. | یہ اسی فون میں رہتی ہیں جب تک آپ نہ مٹائیں، اور فون کے بیک اپ میں نہیں جاتیں۔ | ये इसी फ़ोन में रहती हैं जब तक आप न मिटाएँ, और फ़ोन के बैकअप में नहीं जातीं।
+told again | پھر سے سنایا | फिर से सुनाया
+%d days ago | %d دن پہلے | %d दिन पहले
+Keep round 1 and look closer | پہلی بار والی رکھیے اور غور سے سنیے | पहली बार वाली रखिए और ग़ौर से सुनिए
+I'm learning to speak everyday Hindi and Urdu. Please help me say this better. | میں روزمرہ کی ہندی اردو بولنا سیکھ {رہا/رہی} ہوں۔ یہ بات اور اچھی طرح کہنے میں میری مدد کیجیے۔ | मैं रोज़मर्रा की हिंदी-उर्दू बोलना सीख {रहा/रही} हूँ। यह बात और अच्छी तरह कहने में मेरी मदद कीजिए।
+What I was asked: | مجھ سے پوچھا گیا: | मुझसे पूछा गया:
+What I said: | میں نے کہا: | मैंने कहा:
+My phone's speech recognition wrote some of this down and I checked it, so a few mistakes may be the phone's. | اس میں سے کچھ میرے فون نے آواز سن کر لکھا اور میں نے اسے دیکھ لیا، اس لیے کچھ غلطیاں فون کی ہو سکتی ہیں۔ | इसमें से कुछ मेरे फ़ोन ने आवाज़ सुनकर लिखा और मैंने उसे देख लिया, इसलिए कुछ ग़लतियाँ फ़ोन की हो सकती हैं।
+I wrote this down myself from my recording. | یہ میں نے اپنی ریکارڈنگ سے خود لکھا ہے۔ | यह मैंने अपनी रिकॉर्डिंग से ख़ुद लिखा है।
+Listening back, places where I got stuck: %d. Places where I used English: %d. | ریکارڈنگ سننے پر پتا چلا کہ اٹکنا %d بار ہوا اور انگریزی %d بار آئی۔ | रिकॉर्डिंग सुनने पर पता चला कि अटकना %d बार हुआ और अंग्रेज़ी %d बार आई।
+My level: | میری سطح: | मेरा स्तर:
+Words I'm learning: | یہ لفظ میں سیکھ {رہا/رہی} ہوں: | ये लफ़्ज़ मैं सीख {रहा/रही} हूँ:
+How to answer me: | جواب اس طرح دیجیے: | जवाब इस तरह दीजिए:
+Answer in simple, everyday Urdu. | آسان، روزمرہ کی اردو میں جواب دیجیے۔ | आसान, रोज़मर्रा की उर्दू में जवाब दीजिए।
+Answer in simple, everyday Hindi. | آسان، روزمرہ کی ہندی میں جواب دیجیے۔ | आसान, रोज़मर्रा की हिंदी में जवाब दीजिए।
+Answer in simple, everyday language, with the words that Hindi and Urdu share. | آسان، روزمرہ کی زبان میں جواب دیجیے، ان لفظوں میں جو ہندی اور اردو دونوں میں ہیں۔ | आसान, रोज़मर्रा की ज़बान में जवाब दीजिए, उन लफ़्ज़ों में जो हिंदी और उर्दू दोनों में हैं।
+Write in Urdu script. | اردو لکھاوٹ میں لکھیے۔ | उर्दू लिखावट में लिखिए।
+Write in Devanagari. | دیوناگری میں لکھیے۔ | देवनागरी में लिखिए।
+Choose at most three points, the ones that matter most for being understood. Leave out the rest. | زیادہ سے زیادہ تین باتیں چنیے، جو بات سمجھانے کے لیے سب سے ضروری ہوں۔ باقی چھوڑ دیجیے۔ | ज़्यादा से ज़्यादा तीन बातें चुनिए, जो बात समझाने के लिए सबसे ज़रूरी हों। बाक़ी छोड़ दीजिए।
+For each one, give me only a hint first, and let me try to fix it. Show me the right way after I've tried. | ہر بات پر پہلے صرف اشارہ دیجیے، اور مجھے خود ٹھیک کرنے دیجیے۔ صحیح طریقہ میری کوشش کے بعد بتائیے۔ | हर बात पर पहले सिर्फ़ इशारा दीजिए, और मुझे ख़ुद ठीक करने दीजिए। सही तरीक़ा मेरी कोशिश के बाद बताइए।
+If you aren't sure that something is wrong, say so. | اگر یقین نہ ہو کہ کوئی بات غلط ہے، تو صاف کہہ دیجیے۔ | अगर यक़ीन न हो कि कोई बात ग़लत है, तो साफ़ कह दीजिए।
+Don't turn everyday or local speech into bookish language. If people really say it that way, it's right. | روزمرہ کی یا علاقے کی بولی کو کتابی زبان مت بنائیے۔ لوگ سچ مچ ایسے بولتے ہیں تو وہ صحیح ہے۔ | रोज़मर्रा की या इलाक़े की बोली को किताबी ज़बान मत बनाइए। लोग सचमुच ऐसे बोलते हैं तो वह सही है।
+If one of the words I'm learning would have fitted, tell me where. | جو لفظ میں سیکھ {رہا/رہی} ہوں، ان میں سے کوئی کہیں ٹھیک بیٹھتا ہو تو بتائیے کہاں۔ | जो लफ़्ज़ मैं सीख {रहा/रही} हूँ, उनमें से कोई कहीं ठीक बैठता हो तो बताइए कहाँ।

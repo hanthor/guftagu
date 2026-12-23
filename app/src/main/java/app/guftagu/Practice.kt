@@ -289,7 +289,7 @@ import kotlinx.coroutines.delay
 // ---------------------------------------------------------------- Speaking at length (4/3/2, shortened)
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun TopicScreen(env: Env, index: Int) {
+@Composable fun TopicScreen(env: Env, index: Int, open: (String) -> Unit) {
     val s = env.store
     val t = env.content.topics[index]
     val rounds = listOf(120, 90, 60)
@@ -299,8 +299,10 @@ import kotlinx.coroutines.delay
     val recorded = remember { mutableStateListOf<Int>() }
     val v = env.voiceNote
     CountTime(s, round, 300)
+    StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
-    fun stop() { running = false; if (v.stopRecording()) recorded += round; round++; if (round < 3) left = rounds[round] }
+    var first by remember { mutableFloatStateOf(0f) }
+    fun stop() { if (round == 0) first = (rounds[0] - left).toFloat().coerceAtLeast(1f); running = false; if (v.stopRecording()) recorded += round; round++; if (round < 3) left = rounds[round] }
     LaunchedEffect(running) {
         if (!running) return@LaunchedEffect
         val end = System.currentTimeMillis() + left * 1000L
@@ -332,6 +334,11 @@ import kotlinx.coroutines.delay
         } else {
             Text(tr("Hear the difference"), style = MaterialTheme.typography.titleLarge)
             Quiet(if (recorded.isEmpty()) "Nothing was recorded this time." else "Compare the first round with the last. Listen for hesitations, and for one phrase you'd say better.")
+            // The first round is the longest. Kept only if the learner asks, since rounds are otherwise recorded over.
+            if (0 in recorded && v.has("round0")) OutlinedButton({
+                val id = (s.told.keys.maxOrNull() ?: 0) + 1; val t = Telling(id, s.day(), first, index)
+                if (v.keep("round0", t.file, copy = true)) { s.tell(t); s.finish("topic:$index"); env.back(); open("told:$id") }
+            }, Modifier.fillMaxWidth()) { Text(tr("Keep round 1 and look closer")) }
         }
         if (!running) recorded.forEach { r ->
             OutlinedButton({ if (v.playing == "round$r") v.stop() else v.play("round$r") }, Modifier.fillMaxWidth()) {

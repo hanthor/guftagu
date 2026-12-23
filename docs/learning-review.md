@@ -66,7 +66,7 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
-**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2. What remains is still a plan.
+**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, and 7. What remains is still a plan.
 
 ### 1. Weed out poor recordings
 
@@ -159,6 +159,8 @@ Every recording already has one of 19 themes, taken from the question the speake
 Without an assistant the app can count words, pauses and repeats, but can't judge grammar. Two cautions. Phone speech recognition may quietly tidy up mistakes, so you check the text first. And assistants tend to [over-correct](https://arxiv.org/pdf/2402.15930). I found no test of them on Urdu learners, so the report asks them to say when they're unsure. The text goes to that company, so the app shows it all before you share it.
 
 The [agent server](../agent/README.md) can use the same instructions.
+
+**As built.** It's at the top of Speaking in the Library, and the first round of any speaking topic can be kept and treated the same way. Android gives no dependable way to turn a finished recording into text, so the phone writes down a second telling, a sentence at a time, and the learner puts back any mistakes it tidied away. Typing works too. The report says which was used. Its instructions haven't been tried on assistants with real learners' speech.
 
 ### 8. The library
 

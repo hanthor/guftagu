@@ -123,7 +123,10 @@ class MainActivity : ComponentActivity() {
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
                             "lines" -> LinesScreen(env, Script.valueOf(arg))
-                            "topic" -> TopicScreen(env, arg.toInt())
+                            "topic" -> TopicScreen(env, arg.toInt(), go)
+                            "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
+                            "told" -> ToldScreen(env, arg.toInt(), go)
+                            "tellings" -> TellingsScreen(env, go)
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
                     }

@@ -80,8 +80,13 @@ class WalkTest {
 
     private fun recall(t: (String) -> String) {
         var i = 0
-        while (can(t("Show meaning")) || can(t("Show the answer"))) { assertTrue("recall never ends", i < 60)
-            if (i < 3) look("recall-front", i == 0); tap(if (can(t("Show meaning"))) t("Show meaning") else t("Show the answer")); Thread.sleep(if (i < 3) 400 else 0); if (i < 3) look("recall-back", i == 0)
+        val opens = listOf("Show meaning", "Show the answer", "Show the word").map(t)
+        while (opens.any(::can) || has(t("Your own sentence")) && can(t("Not now"))) {
+            // A word kept on an earlier day.
+            if (opens.none(::can)) { look("own-sentence", true); val f = ui.onNode(hasSetTextAction()); f.performScrollTo(); f.performTextInput("ek din " + app.store.kept.values.first { has(it.word.ro) }.word.ro + " aaya"); tap(t("Keep my sentence")); continue }
+            if (has(t("A word you kept"))) { Thread.sleep(1500); look("kept-word", true); tap(opens.first(::can)); look("kept-word-open", true); tap(t("Good")); i++; continue }
+            assertTrue("recall never ends", i < 60)
+            if (i < 3) look("recall-front", i == 0); tap(opens.first(::can)); Thread.sleep(if (i < 3) 400 else 0); if (i < 3) look("recall-back", i == 0)
             tap(t(if (i % 5 == 4) "Again" else "Good")); i++ }
         look("recall-end"); tap(t("Back to today"))
     }
@@ -173,9 +178,10 @@ class WalkTest {
             val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); Thread.sleep(800); look("word", true)
             if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop")).fetchSemanticsNodes().size); tap("Stop") }
             if (can("Other examples")) { tap("Other examples"); look("word-more") }
+            ui.onNode(button("Keep this word") and hasAnyAncestor(isDialog())).performScrollTo().performClick(); ui.waitForIdle(); look("word-kept", true)
             tap("Close"); assertTrue("back at the recording", has("How was it?"))
         }
-        repeat(3) { aDay({ it }) }
+        repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
     @Test fun justStartingNoReading() { who = "beginner"
         tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("Start"); repeat(3) { aDay({ it }) } }

@@ -233,10 +233,11 @@ class VoiceNote(private val context: Context) {
 
     private fun file(name: String) = File(if ('/' in name) File(context.noBackupFilesDir, "mine") else context.cacheDir, "$name.m4a")
     fun has(name: String) = file(name).length() > 0
-    /** Keeps the recording [from] as [to], in place of any before it. False if there was nothing to keep. */
-    fun keep(from: String, to: String): Boolean {
+    fun path(name: String): String = file(name).path
+    /** Keeps the recording [from] as [to], in place of any before it. With [copy] the first stays too. False if there was nothing to keep. */
+    fun keep(from: String, to: String, copy: Boolean = false): Boolean {
         stop()
-        return has(from) && runCatching { file(to).parentFile!!.mkdirs(); file(from).copyTo(file(to), overwrite = true); file(from).delete() }.isSuccess
+        return has(from) && runCatching { file(to).parentFile!!.mkdirs(); file(from).copyTo(file(to), overwrite = true); if (!copy) file(from).delete() }.isSuccess
     }
     /** Deletes every kept recording except [names], once a backup has replaced what they belonged to. */
     fun tidy(names: Set<String>) { stop(); val keep = names.map(::file).toSet(); File(context.noBackupFilesDir, "mine").walk().filter { it.isFile && it !in keep }.toList().forEach { it.delete() } }

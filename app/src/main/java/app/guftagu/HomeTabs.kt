@@ -104,8 +104,6 @@ import java.util.Locale
     } } }
 }
 
-private val LEVELS = listOf("Just starting" to "I know some words and greetings", "Getting by" to "I manage simple, everyday talk",
-    "Comfortable" to "I can talk about most things, with gaps", "Very comfortable" to "I follow fast talk, films and jokes")
 private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq first"), Triple("", "Both", "Whatever people really say"), Triple("hi", "More Hindi", "Its words, and Devanagari first"))
 
 @Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
@@ -230,6 +228,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
+        TellAgain(env, open)
         plan.unit?.let { UnitCard(env, it, open) }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -311,6 +310,7 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
                 MINE -> MyWords(env, open)
                 1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
                 2 -> {
+                    TellCard(env, open)
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
