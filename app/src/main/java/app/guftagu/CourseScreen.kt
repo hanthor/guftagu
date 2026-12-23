@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
     val s = env.store
     Teach(env, "course")
     Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
-    val now = Course.current(env.content.course, s.settings.unit, s.memory, s.past())
+    val now = Course.now(env.content, env.library, s)
     env.content.course.forEach { u ->
         val left = u.size() - u.done(s.memory, s.past())
         Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
     Teach(env, "unit")
     Text(tr(u.goal), style = MaterialTheme.typography.bodyLarge)
     UnitProgress(env, u)
-    val now = Course.current(c.course, s.settings.unit, s.memory, s.past())
+    val now = Course.now(c, env.library, s)
     if (u.done(s.memory, s.past()) == u.size()) Quiet("Finished. Come back to it whenever you like.")
     else if (u == now) Quiet("This is the unit you're working on. Today takes its practice from here.")
     else Primary("Work on this unit") { s.update { it.copy(unit = u.id) } }
@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.dp
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
     env.clipsBuiltIn.filter { it.id in u.clips }.forEach { Voice(env, it, open) }
     val more = u.recordings(env.library)
-    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, env.library, s.finished, s.heard)
+    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, Ladder.aim(c, env.library, s))
     fresh.take(3).forEach { Voice(env, it, open) }
     if (more.isNotEmpty()) Entry("All recordings on this theme", null, tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size), false) { open("library:${u.id}") }
     else if (u.topics.isNotEmpty()) Entry("Get more recordings", null, tr("Real people from Lucknow, Delhi, Hyderabad and beyond, on themes like this one"), false) { open("places") }

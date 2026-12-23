@@ -1,5 +1,16 @@
 # Changes
 
+## 1.8
+
+- **A few questions at the start:** how well you speak, what you can read, whether to lean towards Hindi or Urdu, and what you like to talk about. If you already have the app, Today asks you once, and you can change your answers under Progress.
+- **One button for the day.** Start today's practice leads through recall, a reading lesson, a real recording, a conversation and a story, says what each is for, and lets you leave one out.
+- **Learning to read is part of the day,** with the script, the lesson and its letters named. You can turn it off.
+- **Recordings suit your level.** The app now goes by how rare a recording's words are as well as its length, starts from the level you give, and adjusts to what you find easy or hard. When nothing new suits you, one you've heard comes back after a rest.
+- **Press and hold any word** to hear other people say it, in recordings on your phone. Phrase cards offer this too.
+- **Hindi and Urdu alike.** The app calls it zabaan, and shows the script you lean to. "Urdu only" is now "No English".
+- Downloaded recordings now have roman letters too, so you can follow them before you can read.
+- Fixed: about one downloaded recording in six opened an empty page of questions.
+
 ## 1.7.1
 
 - In conversations, men now speak with a man's voice and women with a woman's, and your own replies match how you speak of yourself. If your phone has no suitable voice, its usual one is made deeper or higher.

@@ -72,7 +72,7 @@ class PacksTest {
         val library = (0 until 300).map { one.copy(id = "l$it", seconds = 8f + (it * 37 % 300)) }
         val done = HashMap<String, Long>(); val seen = ArrayList<Clip>()
         for (day in 0L until 80) { val c = Ladder.next(built, library, done, day); assertEquals(c, Ladder.next(built, library, done + ("clip:${c.id}" to day), day)); done["clip:${c.id}"] = day; seen += c }
-        assertEquals(80, seen.map { it.id }.toSet().size); assertEquals(built.map { it.id }, seen.take(built.size).map { it.id })
+        assertEquals(80, seen.map { it.id }.toSet().size); assertEquals("the app's own first", built.map { it.id }.toSet(), seen.take(built.size).map { it.id }.toSet())
         val lib = seen.drop(built.size).map { it.seconds }.chunked(11).filter { it.size == 11 }.map { it.average() }
         assertEquals("average length rises", lib.sorted(), lib); assertTrue(lib.last() > 200)
         assertNotNull(Ladder.next(built, emptyList(), built.associate { "clip:${it.id}" to 1L }, 99))

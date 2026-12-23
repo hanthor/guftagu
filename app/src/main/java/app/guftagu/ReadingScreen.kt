@@ -132,7 +132,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     }
     val task = tasks.firstOrNull()
     if (task == null) {
-        LaunchedEffect(Unit) { if (lesson != null) s.finish(lesson.id) }
+        LaunchedEffect(Unit) { s.finish(lesson?.id ?: "${script.id}:-1") }
         Teach(env, "lesson-end")
         Page(title, env, 1f, bottom = { Primary("Finish", onClick = env.back) }) {
             Text(if (wrong == 0) tr("Everything right first time") else tr("Finished, with %d to look at again", wrong), style = MaterialTheme.typography.titleLarge)

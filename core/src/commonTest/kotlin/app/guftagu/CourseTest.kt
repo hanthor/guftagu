@@ -8,7 +8,7 @@ class CourseTest {
     private fun store(day: Long, done: Map<String, Long> = emptyMap(), memory: List<String> = emptyList()) = Store(null, { day }) {}.also { s ->
         done.forEach { (k, v) -> s.finished[k] = v }; memory.forEach { s.memory["$it:L"] = Memory(3.0, 5.0, day - 1, day + 5, 1, 0) }
     }
-    private fun lib(id: String, title: String, seconds: Float) = content.clips[0].copy(id = id, title = title, seconds = seconds)
+    private fun lib(id: String, title: String, seconds: Float) = content.clips.first { it.id == "khana" }.copy(id = id, title = title, seconds = seconds)
 
     /** Anything new must be given a place, and nothing may be in two. */
     @Test fun everythingHasOnePlace() {
@@ -45,20 +45,20 @@ class CourseTest {
         while (day < 200) {
             val p = Course.plan(content, library, s); val u = p.unit ?: break
             if (seen.lastOrNull() != u.id) seen += u.id
-            assertNull(s.finished["clip:${p.clip.id}"], "a new recording on day $day"); heard += p.clip.id
+            assertTrue(s.finished["clip:${p.clip.id}"]?.let { day - it >= Course.REST } ?: true, "nothing again without a rest, on day $day"); heard += p.clip.id
             Queue.newPhrases(content, s.memory, emptySet(), s.settings.unit).take(8).forEach { s.memory["${it.id}:L"] = Memory(3.0, 5.0, day, day + 5, 1, 0) }
             for (k in listOf("clip:${p.clip.id}", p.work, p.story)) { s.finished[k] = day; val now = Course.plan(content, library, s); assertTrue(k in listOf("clip:${now.clip.id}", now.work, now.story), "$k stays ticked on day $day") }
             day++
         }
-        assertEquals(units.map { it.id }, seen); assertTrue(day in 15..60, "took $day days")
+        assertEquals(units.map { it.id }.sorted(), seen.sorted()); assertEquals(units.map { it.id } - "calls", seen - "calls"); assertTrue(day in 15..60, "took $day days")
         assertTrue(heard.any { it.startsWith("x") }, "library recordings come up too")
-        assertTrue(content.clips.all { it.id in heard })
+        val c = content.clips.associateBy { it.id }; assertTrue(heard.mapNotNull { c[it] }.toSet().size >= 7, "and the app's own that suit")
     }
 
     @Test fun libraryRecordingsJoinByTopic() {
-        val food = units.first { it.id == "food" }; val l = listOf(lib("a", "Cooking", 90f), lib("b", "Health", 30f), lib("c", "Ordering food", 32f))
+        val food = units.first { it.id == "food" }; val l = listOf(lib("a", "Cooking", 55f), lib("b", "Health", 30f), lib("c", "Ordering food", 32f))
         assertEquals(listOf("c", "a"), food.recordings(l).map { it.id })
-        val done = food.clips.associate { "clip:$it" to 1L }
+        val done = content.clips.associate { "clip:${it.id}" to 1L }
         assertEquals("c", Course.clip(content, l, food, done, 9).id)
         assertEquals("a", Course.clip(content, l, food, done + ("clip:c" to 2L), 9).id)
         assertEquals("b", Course.clip(content, l, food, done + mapOf("clip:c" to 2L, "clip:a" to 3L), 9).id, "another theme rather than a repeat")
@@ -79,7 +79,55 @@ class CourseTest {
         assertEquals(15f, after(Felt.HARD, 3)); assertEquals(15f, after(Felt.HARD, 0), "never shorter than this")
         // Three hard ones early on only set the climb back; it goes on from there.
         val done = (0 until 12).associate { "clip:r$it" to it.toLong() }
-        assertEquals(60f, Ladder.goal(l, done, listOf("r0", "r1", "r2").associateWith { Heard(Felt.HARD, 0, 3) }))
+        val after = Ladder.goal(l, done, listOf("r0", "r1", "r2").associateWith { Heard(Felt.HARD, 0, 3) }); assertTrue(after in 25f..45f, "gently: $after")
+    }
+
+    /** Someone who says they're just starting isn't given what someone very comfortable is, and use corrects a wrong guess. */
+    @Test fun theLevelDecidesAndUseCorrectsIt() {
+        val common = content.common.keys.toList()
+        // Recordings of twenty words, half of them among the commonest and half from further and further down the list.
+        fun clip(rank: Int, seconds: Float, n: Int) = content.clips[0].let { c -> c.copy(id = "w$rank-$n", title = "Health", seconds = seconds, segments = listOf(c.segments[0].copy(line = Line((common.drop(10).take(10) + common.drop(rank).take(10)).joinToString(" "), "", "", "")))) }
+        val library = listOf(300, 700, 1200, 2000, 3500, 5500).flatMap { r -> listOf(8f, 15f, 30f, 60f, 120f).flatMap { s -> (0..3).map { clip(r, s + it, (s * 10).toInt() + it) } } }
+        fun live(level: Int, days: Int, felt: (Clip) -> Felt): List<Clip> { var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = level) }
+            return List(days) { val c = Course.plan(content, library, s).clip; s.rate(c.id, felt(c), 3, 3); s.finish("clip:${c.id}"); day++; c } }
+        val new = live(1, 7) { Felt.RIGHT }; assertTrue(new.all { it.need(common.withIndex().associate { (i, w) -> w to i }) < 1300 && it.seconds < 40 }, new.map { it.id }.toString())
+        assertTrue(live(4, 7) { Felt.RIGHT }.last().seconds > 50)
+        // They said comfortable, but only the easiest go well.
+        val last = live(3, 20) { if (it.need(content.common) > 900) Felt.HARD else Felt.RIGHT }.takeLast(6); assertTrue(last.count { it.need(content.common) > 900 } <= 2, last.map { it.id }.toString())
+    }
+
+    /** On the first day nothing has been downloaded, and the app has only its own fourteen. */
+    @Test fun aFirstDayWithoutDownloads() {
+        for (level in 0..4) { var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = level) }
+            val first = List(3) { Course.plan(content, emptyList(), s).also { p -> s.finish("clip:${p.clip.id}"); day++ } }
+            assertTrue(first[0].clip.seconds < 20 && first[0].work.startsWith("talk:"), "level $level: ${first[0]}"); assertTrue(first.all { it.clip.seconds < 40 }, "level $level: ${first.map { it.clip.id }}"); println("level $level: ${first.map { it.clip.id + " " + it.clip.seconds }}") }
+    }
+
+    @Test fun interestsAndLeanShowUp() {
+        val lib = listOf("Cooking", "Health", "Technology").flatMap { t -> (0..9).map { lib("${t.take(2)}$it", t, 30f + it) } } + (0..9).map { lib("h$it", "Health", 30f + it).copy(file = "/packs/lucknow-hindi/h$it.ogg") }
+        var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = 4, interests = setOf("Food"), lean = "hi") }; content.clips.forEach { s.finished["clip:${it.id}"] = 0L }
+        val picks = List(8) { Course.plan(content, lib, s).clip.also { s.finish("clip:${it.id}"); day++ } }
+        assertTrue(picks.count { it.title == "Cooking" } >= 3, picks.map { it.id }.toString()); assertTrue(picks.any { it.id.startsWith("h") })
+        assertEquals(listOf(Script.DEVANAGARI), Course.scripts(content, s)); s.update { it.copy(noReading = true) }; assertTrue(Course.scripts(content, s).isEmpty())
+        assertEquals(s.settings, Store(s.export(), { day }) {}.settings, "answers are backed up")
+    }
+
+    /** A beginner is never offered speaking at length, so it can't hold up their course. */
+    @Test fun beginnersGetThroughToo() {
+        var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = 1) }; val seen = mutableSetOf<String>()
+        while (day < 200) { val p = Course.plan(content, emptyList(), s); seen += (p.unit ?: break).id; assertTrue(p.work.startsWith("talk:")); p.unit!!.phrases.filter { "$it:L" !in s.memory }.take(4).forEach { s.memory["$it:L"] = Memory(3.0, 5.0, day, day + 5, 1, 0) }
+            listOf("clip:${p.clip.id}", p.work, p.story).forEach(s::finish); day++ }
+        assertTrue(seen.size >= units.size - 1, "all but the long phone calls: $seen"); assertTrue(day < 199, "took $day days")
+    }
+
+    @Test fun findsAWordInRealTalk() {
+        val c = content.clips; val word = "کبھی کبھی"
+        val found = Examples.find(word, c, content.common, 3000); assertEquals(found.map { it.clip.id }.toSet().size, found.size, "one line from each recording")
+        c.forEach { x -> x.segments.forEach { seg -> val key = Examples.key(seg.line, c, content.common) ?: return@forEach
+            val hits = Examples.find(key, c, content.common, 3000); assertTrue(hits.isNotEmpty(), key)
+            hits.forEach { h -> val at = Examples.spot(h.segment.line.ur, key)!!; assertEquals(Content.words(key), Content.words(h.segment.line.ur.substring(at)), "whole words only") }
+            val cut = Follow.cut(seg.line, Examples.spot(seg.line.ur, key)!!); assertTrue(cut.hi.isNotEmpty() && cut.ro.isNotEmpty(), "$key in ${seg.line}") } }
+        assertNull(Examples.spot("یہ کام اچھا ہے", "کا"), "not inside another word")
     }
 
     @Test fun hardOnesReturnAndFaultyOnesDont() {

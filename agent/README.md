@@ -9,6 +9,24 @@
 - **Role-play** (`list_tasks`, `evaluate_task_response`)
 - `get_pragmatic_breakdown`, `log_learner_interaction`, and prompts starting with `sla_`
 
+## Which assistants work
+
+Checked on 23 December 2026 by reading, mostly guides by third parties. **We have not yet held a session in any of these,** so tell us what you find. The server runs on your own computer. Assistants that only accept a public web address can't reach it, and we don't host one.
+
+| Assistant | With this server | Without it |
+|---|---|---|
+| **Claude Desktop** | Yes: it runs local servers. The one to try first | Text and voice |
+| **Claude Code** | Yes, but a terminal can't show the player, so role-play and phrases only | Text |
+| **Claude on the web and phone** | Not yet: needs a public address. [Custom connectors](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) work there | [Voice includes Hindi](https://support.claude.com/en/articles/11101966-use-voice-mode); Urdu isn't listed |
+| **Claude Duet** | Not yet: it shares your Claude account's connected apps, so the same limit should apply | Text and voice |
+| **ChatGPT** | Web and phone: not yet, needs a public address and, depending on the guide, a paid plan. The desktop app is said to run local servers | Text and voice |
+| **Gemini app** | Reports conflict. Gemini CLI runs local servers | Text and voice |
+| **Meta Muse** | Reports conflict, and a public address is needed in any case | Voice languages not stated for the app |
+
+**How good is their Urdu?** In [UrduMMLU](https://arxiv.org/html/2606.07167v1), a 2026 test of knowledge in Urdu, a Gemini model came first with about 90%, and no other passed 85%. That measures knowledge. We found no test of conversation, or of correcting a learner's grammar, in either Hindi or Urdu.
+
+**To test one,** paste "Let the agent lead" from [LEARNING.md](LEARNING.md) and note: did it keep to everyday Hindustani, wait for you, hide the text until you'd listened, and correct real mistakes without inventing any?
+
 ## Run it
 
     git clone --single-branch https://github.com/hanthor/guftagu && cd guftagu

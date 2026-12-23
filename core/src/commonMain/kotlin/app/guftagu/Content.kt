@@ -24,7 +24,14 @@ data class Segment(val start: Float, val end: Float, val speaker: Int, val line:
 /** A recording of a real person. [step] is its rung on the ladder from short to long. */
 data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
-                val ask: Line? = null, val file: String? = null)
+                val ask: Line? = null, val file: String? = null) {
+    private var needed = 0
+    /** How many of the commonest words someone must know to catch 95% of this recording. Rarer words than those in [common] count as its size. */
+    fun need(common: Map<String, Int>): Int {
+        if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[((it.size * 95 + 99) / 100 - 1)] + 1 }
+        return needed
+    }
+}
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
 data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
@@ -78,6 +85,9 @@ class Content(read: (String) -> String) {
         }
     }
 
+    /** The commonest words in the recordings, each with its place, the commonest being 0. */
+    val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
@@ -101,15 +111,18 @@ class Content(read: (String) -> String) {
         (decks.flatMap { it.phrases } + talkPhrases.values.flatten()).associateBy { it.id }
 
     companion object {
-        /** Recordings, built in or from a pack. "@" is the question the speaker was asked; packs have no English, roman or quiz. */
+        private val MARKS = Regex("[\u064b-\u0655\u0670\u0640]"); private val WORD = Regex("[\u0600-\u06ff]+"); private val STOPS = Regex("[۔،؟]")
+        /** The words of a line of Urdu, spelled one way, as in common.txt. */
+        fun words(ur: String) = WORD.findAll(ur.replace(MARKS, "").replace(STOPS, " ").replace('ي', 'ی').replace('ك', 'ک').replace('ۂ', 'ہ').replace('ۓ', 'ے')).map { it.value }.toList()
+        /** Recordings, built in or from a pack. "@" is the question the speaker was asked; packs have no English or quiz, and their roman is made here by rule. */
         fun clips(text: String) = blocks(text).map { (h, body) ->
             fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
             val roles = h.drop(6)
             Clip(h[0], h[1].toInt(), h[2], h[3], h[4], h[5].toFloat(), roles, of('=').map { p ->
                 // On a call every text cell starts with "A: " or "B: ".
                 val speaker = if (roles.isEmpty()) -1 else p[2][0] - 'A'
-                Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }))
-            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], "", "") })
+                Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }).let { if (it.ro.isEmpty()) it.copy(ro = Roman.of(it.hi)) else it })
+            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
         }
 
         private fun cells(l: String) = l.split("|").map { it.trim() }

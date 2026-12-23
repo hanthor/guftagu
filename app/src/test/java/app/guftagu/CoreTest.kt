@@ -23,7 +23,7 @@ class CoreTest {
         val call = Regex("""(?:\btr|Quiet|Primary|Page|Step|Fact|Entry|PlayBar)\((?:if \([^"]*\) )?"((?:[^"\\$]|\\.)+)"(?:,|\)| else "((?:[^"\\$]|\\.)+)")""")
         listOf("src/main/java", "../core/src/commonMain").flatMap { File(it).walk() }.filter { it.extension == "kt" }.forEach { f -> call.findAll(f.readText()).forEach { m -> need += m.groupValues.drop(1).filter { it.isNotEmpty() }.map { it.replace("\\'", "'") } } }
         // Shown only while English is on.
-        val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud in Urdu", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
+        val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
         assertEquals("missing from urdu.txt", emptyList<String>(), need.filter { it !in words && it !in englishOnly })
         // And none of it holds Latin letters or stray markup.
         File("src/main/assets/urdu.txt").readLines().filter { '|' in it }.forEach { l ->
