@@ -1,5 +1,9 @@
 # Changes
 
+## 1.8.1
+
+- Reading lessons are listed with whole words, joined the way they are really written, and the new letters underneath. The first Hindi lesson now says how letters join along the top line.
+
 ## 1.8
 
 - **A few questions at the start:** how well you speak, what you can read, whether to lean towards Hindi or Urdu, and what you like to talk about. If you already have the app, Today asks you once, and you can change your answers under Progress.

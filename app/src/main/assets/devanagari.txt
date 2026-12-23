@@ -1,4 +1,4 @@
-# Hanging from the line | Every letter carries a short a. At the end of a word it falls silent, so नमक is namak.
+# Hanging from the line | Letters hang from a line. In a word their lines join into one: न म क becomes नमक. Every letter carries a short a, but the last one is silent, so नमक is namak.
 क=k~ک | म=m~م | न=n~ن | र=r~ر | ल=l~ل | ा=aa~ا
 काम,کام,kaam | नाम,نام,naam | नमक,نمک,namak | कल,کل,kal | मन,من,man | कान,کان,kaan | कमाल,کمال,kamaal | कम,کم,kam | लाल,لال,laal | माल,مال,maal | नरम,نرم,naram | कमर,کمر,kamar
 # Vowels that stand alone | At the start of a word a vowel has a letter of its own. Elsewhere it is only a sign on the letter before it.

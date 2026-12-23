@@ -42,7 +42,7 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
     private fun read(folder: File): Pack {
         val o = JSONObject(File(folder, "pack.json").readText())
         if (o.getInt("format") > FORMAT) throw IOException("This pack needs a newer version of the app.")
-        val clips = Content.clips(File(folder, "clips.txt").readText()).map { it.copy(file = File(folder, "${it.id}.ogg").path) }
+        val clips = Content.clips(File(folder, "clips.txt").readText()).map { it.copy(file = File(folder, "${it.id}.ogg").path, fromHindi = "Urdu script made by machine" in o.optString("changes")) }
         if (clips.isEmpty() || clips.any { !File(it.file!!).exists() }) throw IOException("This pack is damaged.")
         return Pack(o.getString("id"), o.getString("title"), o.getInt("version"), o.getString("credit"), o.getString("source"), o.getString("licence"),
             o.optString("licenceUrl"), o.optString("changes"), clips)

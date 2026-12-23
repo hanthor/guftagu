@@ -213,7 +213,8 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
                 ScriptPicker(s)
                 PlayBar(env, clip, label = "Read along") { plays++ }
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
-                if (clip.file != null) Quiet(if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
+                if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
+                    else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
                 Quiet("Press and hold any word to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }

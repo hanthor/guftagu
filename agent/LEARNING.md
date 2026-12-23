@@ -28,6 +28,14 @@ Connect the server, open a new chat and paste one of these. Clients that support
 
 Use the same handle every time, so the agent knows which words you find hard. Make it an alias, not your name or email.
 
+## On your phone
+
+Once [the phone server](remote/README.md) is deployed, the same prompts work in assistants that can add it. Three things differ:
+
+- **You don't need a handle,** and nothing about you is saved. At the end, ask for your progress note, keep it, and paste it at the start of the next session.
+- **If no player appears, ask for the link.** It opens a page with a play button. Listen, then go back and say what you caught.
+- **In voice mode,** ask for the link before you start, since voice may not show it.
+
 ## What a good session looks like
 
 1. **Listen first (3-5 min).** Play the recording once or twice with no text. Say what you caught, in Hindustani, however roughly.
@@ -68,6 +76,6 @@ The server sends a short version of these by itself. If your assistant drifts, p
 
 ## Good to know
 
-- **Hearing the recordings needs a client that supports MCP Apps**, which shows a player in the chat. Without one, the agent can't play sound: role-play and phrase questions still work, and the phone app covers listening.
+- **Hearing the recordings needs a client that supports MCP Apps**, which shows a player in the chat, or the phone server, which also gives a link. Otherwise role-play and phrase questions still work, and the phone app covers listening.
 - Progress stays in one file on your computer (`~/.guftagu/agent.db`), but whatever you write in the chat goes to your AI provider as usual. The server and the phone app don't share progress.
 - The agent can be wrong about usage. The 14 built-in recordings and the phrase bank are more carefully prepared than the packs, but no native speaker has reviewed them yet.
