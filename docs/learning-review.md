@@ -126,7 +126,24 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 
 These choices decide *whose* voices come up. The level decides how hard they are. Twenty-four hours is about five months at ten minutes a day, so there is room for both.
 
-### 6. Tell me about your day
+### 6. What you want to talk about
+
+Every recording already has one of 19 themes, taken from the question the speaker was asked. That covers cooking, travel or health, but not faith, office talk or relationships. A quick count of telling words shows how many recordings are really about each (at least three such words, two of them different):
+
+| Interest | Mention it at all | Really about it |
+|---|---|---|
+| Family | 207 | 25 (62 minutes) |
+| Faith and festivals | 137 | 22 (34 minutes) |
+| Work | 86 | 11 (26 minutes) |
+| Health | 63 | 24 (43 minutes) |
+| Love and marriage | 58 | 2 (5 minutes) |
+
+- **Tagging is easy.** Word lists suggest several tags for each recording, a person checks them, and listeners can vote on them. The word lists are crude: "love" is also said of food, and film titles count.
+- **Finding enough is the hard part.** There isn't a week of listening on romance or office life. Those need new material: shows to link to, written conversations, and more archives. Until then the app should say what it has and not promise a path.
+- **Faith needs a person's check** before it's offered, as the [content plan](content-plan.md) already says. Offer it as something to learn about, for anyone, and don't guess it from other answers.
+- **Pick up to three interests, or none.** They tilt the choice, and about a third of recordings still come from elsewhere, so nobody is boxed in. The choices stay on the phone.
+
+### 7. Tell me about your day
 
 1. Talk for a minute or two about your day, in Urdu.
 2. Listen back. Mark where you got stuck or used English. This alone will miss most mistakes.
@@ -137,7 +154,7 @@ Without an assistant the app can count words, pauses and repeats, but can't judg
 
 The [agent server](../agent/README.md) can use the same instructions.
 
-### 7. The library
+### 8. The library
 
 Version 1.7 is easier to use, with themes and one page for downloads. Filled with all the recordings, it still has problems:
 
@@ -154,7 +171,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 |---|---|
 | 1. Better reasons, the reading-aloud check, opt-in votes | Small, and the figures start building up |
 | 2. Tap a word and My words | The biggest gap, and it feeds the levels |
-| 3. Levels, the gentle start, the speech around you, and better picks | Needs the word counts from 2 |
+| 3. Levels, the gentle start, the speech around you, interests, and better picks | Needs the word counts from 2 |
 | 4. Library titles and sets | Needs the levels |
 | 5. Tell me about your day | Stands alone, and could come sooner |
 
