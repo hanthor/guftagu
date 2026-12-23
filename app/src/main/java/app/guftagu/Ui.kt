@@ -100,7 +100,8 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
         surfaceVariant = Color(0xFFECE5D7), onSurfaceVariant = Color(0xFF586269), outline = Color(0xFF7F888D), outlineVariant = Color(0xFFDCD4C5),
         error = Color(0xFFA63D2A), errorContainer = Color(0xFFF8DDD5), onErrorContainer = Color(0xFF5C1A0E))
     val base = Typography()
-    fun TextStyle.m() = copy(fontFamily = Mukta)
+    // No extra space between letters: it would break the line that joins a Hindi word.
+    fun TextStyle.m() = copy(fontFamily = Mukta, letterSpacing = 0.sp)
     MaterialTheme(colors, typography = Typography(
         headlineMedium = base.headlineMedium.m().copy(fontWeight = FontWeight.Bold), titleLarge = base.titleLarge.m().copy(fontWeight = FontWeight.Bold),
         titleMedium = base.titleMedium.m().copy(fontWeight = FontWeight.Bold, fontSize = 17.sp), bodyLarge = base.bodyLarge.m().copy(fontSize = 17.sp),

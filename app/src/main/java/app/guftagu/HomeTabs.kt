@@ -155,7 +155,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         val why = "Words you already know by ear, a few letters at a time. No reading needed to start."
         // Enough old words to reread come before anything new.
         out += if (mixedNow || again >= 10 && s.finished[lesson.id] != today) Task(mixed, "Learn to read", name, if (mixedNow) "Mixed practice" else tr("%d words are due again", again), why, mixedNow)
-            else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
+            else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
     }
     val clip = plan.clip
     out += Task("clip:${clip.id}", "Real voices", clip.title, clock(clip.seconds) + " · " + tr(clip.sub), "Someone really talking, chosen for your level.", s.finished["clip:${clip.id}"] == today)
