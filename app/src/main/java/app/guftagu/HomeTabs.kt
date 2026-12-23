@@ -409,6 +409,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")
             OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
         }
+        VotesPanel(env)
         Panel {
             Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
             Quiet("No account, no ads and no tracking. The full policy opens in your browser.")
@@ -436,7 +437,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.report()), null))
         }) { Text(tr("Share")) }
     }, dismissButton = { TextButton({ report = false }) { Text(tr("Cancel")) } }, title = { Text(tr("This is all it says")) }, text = {
-        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers and any fault. No name, voice or dates."))
+        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers, any fault, and how they sounded if you said. No name, voice or dates."))
             Text(tr("Send to the makers opens GitHub with this filled in. You need an account there, and anyone can see it with your GitHub name. It isn't sent until you submit it."), Modifier.padding(vertical = 12.dp))
             if (s.heard.size > ON_GITHUB) Text(tr("GitHub gets only the first 120 lines, faults first. Share sends them all."), Modifier.padding(bottom = 12.dp))
             Text(s.report(), style = MaterialTheme.typography.bodySmall) }

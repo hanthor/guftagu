@@ -58,6 +58,8 @@
 آخر میں، پڑھتے ہوئے سنیے۔ کسی سطر کو چھوئیے تو وہ پھر سنائی دے گی۔ | आख़िर में, पढ़ते हुए सुनिए। किसी सतर को छुइए तो वह फिर सुनाई देगी। | aakhir mein, padhte hue suniye. kisi satar ko chhuiye to woh phir sunaai degi. | Last, listen while you read. Touch any line to hear it again.
 # felt
 کیسا لگا؟ آسان تھا، ٹھیک تھا، یا مشکل؟ | कैसा लगा? आसान था, ठीक था, या मुश्किल? | kaisa laga? aasaan tha, theek tha, ya mushkil? | How was it? Easy, all right, or hard?
+# sounded
+بولنے والا کیسا لگا؟ باتیں کر رہا تھا، یا پڑھ کر سنا رہا تھا؟ | बोलने वाला कैसा लगा? बातें कर रहा था, या पढ़कर सुना रहा था? | bolne waala kaisa laga? baatein kar raha tha, ya padh kar suna raha tha? | How did the speaker sound? Just talking, or reading it out?
 # reading
 آئیے، پڑھنا سیکھتے ہیں۔ یہ لفظ آپ بولتے تو ہیں، اب انہیں لکھا ہوا پہچانیے۔ | आइए, पढ़ना सीखते हैं। ये लफ़्ज़ आप बोलते तो हैं, अब इन्हें लिखा हुआ पहचानिए। | aaiye, padhna seekhte hain. ye lafz aap bolte to hain, ab inhein likha hua pehchaaniye. | Come, let's learn to read. You already say these words, now recognise them in writing.
 # letters

@@ -76,6 +76,12 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val heard = mutableStateMapOf<String, Heard>()
     /** Recordings the learner reported as faulty, which are hidden. */
     val hidden get() = heard.filterValues { it.fault != null }.keys
+    /** What other listeners said, for someone taking part in the votes; see [Votes]. It isn't part of the record. */
+    var crowd by mutableStateOf(Crowd())
+    /** Recordings not to offer: the learner's own [hidden] ones, and those set aside after other listeners' reports. */
+    val away get() = hidden + crowd.hidden
+    /** Told the id of each recording the learner has just answered something about. */
+    var answered: (String) -> Unit = {}
     var settings by mutableStateOf(Settings())
         private set
 
@@ -99,22 +105,23 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         save()
     }
 
-    /** [finished], with hidden recordings counted as done long from now: never offered again, and never holding up a unit. */
-    fun past(): Map<String, Long> = finished + hidden.associate { "clip:$it" to Long.MAX_VALUE }
+    /** [finished], with recordings that are [away] counted as done long from now: never offered again, and never holding up a unit. */
+    fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE }
 
     /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
-    fun rate(id: String, felt: Felt?, right: Int, asked: Int) { heard[id] = Heard(felt, right, asked, heard[id]?.fault); save() }
+    fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays); save(); answered(id) }
+    /** How the speaker sounded to the learner. */
+    fun rate(id: String, sounded: Sounded) { heard[id] = (heard[id] ?: Heard()).copy(sounded = sounded); save(); answered(id) }
     /** Reports a recording as faulty, or with null brings it back. */
     fun flag(id: String, fault: Fault?) {
         val now = (heard[id] ?: Heard()).copy(fault = fault)
         if (now == Heard()) heard.remove(id) else heard[id] = now
-        save()
+        save(); answered(id)
     }
 
-    /** What the learner may choose to share: a line for each recording with its id, how it felt, first-try answers and fault. Nothing else. */
-    /** One line for each recording, the faulty ones first, and at most [most] of them. */
+    /** What the learner may choose to share: a line for each recording with its id, how it felt, first-try answers, fault and, if they said, how it sounded. Nothing else. The faulty ones come first, and there are at most [most]. */
     fun report(most: Int = Int.MAX_VALUE) = (listOf("guftagu-recordings 1") + heard.entries.sortedWith(compareBy({ it.value.fault == null }, { it.key })).take(most).map { (id, h) ->
-        "$id ${h.felt?.name?.lowercase() ?: "-"} ${h.right}/${h.asked} ${h.fault?.name?.lowercase() ?: "-"}" }).joinToString("\n")
+        "$id ${h.felt?.name?.lowercase() ?: "-"} ${h.right}/${h.asked} ${h.fault?.name?.lowercase() ?: "-"}${h.sounded?.let { " " + it.name.lowercase() } ?: ""}" }).joinToString("\n")
 
     fun addTime(seconds: Int) {
         if (seconds <= 0) return
@@ -150,7 +157,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
-        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: "")) }),
+        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
@@ -169,7 +176,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val fin = o.at("finished").jsonObject.mapValues { it.value.jsonPrimitive.long }
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
         val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
-            Heard(Felt.entries.find { it.name == at("felt").jsonPrimitive.content }, int("right"), int("asked"), Fault.entries.find { it.name == at("fault").jsonPrimitive.content }) } }
+            Heard(Felt.entries.find { it.name == at("felt").jsonPrimitive.content }, int("right"), int("asked"), Fault.entries.find { it.name == at("fault").jsonPrimitive.content },
+                Sounded.entries.find { it.name == get("sounded")?.jsonPrimitive?.content }, get("plays")?.jsonPrimitive?.int ?: 0) } }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,
             get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false, get("unit")?.jsonPrimitive?.content ?: "", get("teacher")?.jsonPrimitive?.boolean ?: true,

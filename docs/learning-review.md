@@ -70,6 +70,8 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ### 1. Weed out poor recordings
 
+**Built,** except the second question. Votes wait for the service to be [put online](../votes/README.md). The machine check now lists 56 recordings, and nobody has listened to check them. It only moves them later.
+
 "Something's wrong" is too general. Replace it with reasons that can be acted on: **sounds read out**, **too slow or too clear**, **bad sound**, **words don't match**, **cut off**, **not suitable**. After some recordings, ask **one** question, about something the listener can actually judge:
 
 > **How did they sound?** Just talking · A bit stiff · Reading aloud

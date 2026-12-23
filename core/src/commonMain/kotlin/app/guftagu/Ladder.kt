@@ -6,21 +6,21 @@ import kotlin.math.roundToInt
 /** How a recording felt to the learner. */
 enum class Felt { EASY, RIGHT, HARD }
 /** What can be wrong with a recording itself. */
-enum class Fault { SOUND, WORDS, UNSUITABLE }
+enum class Fault { READ, SLOW, SOUND, WORDS, CUT, UNSUITABLE }
 
-/** What the learner made of one recording: [right] of [asked] questions on the first try. A recording with a [fault] is hidden. */
-data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null) {
+/** What the learner made of one recording: [right] of [asked] questions on the first try, after hearing all of it [plays] times. A recording with a [fault] is hidden. */
+data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null, val sounded: Sounded? = null, val plays: Int = 0) {
     /** Seconds this adds to the next recordings' length, or takes off. The tap counts for less when the answers disagree with it. */
     val shift get() = when (felt) { Felt.EASY -> if (right * 2 >= asked) 15 else 5; Felt.HARD -> if (right * 2 < asked) -20 else -10; else -> 0 }
 }
 
-/** What suits one learner: a length in seconds, and how many of the commonest words they are taken to know. */
-data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "") {
+/** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
+data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", val sink: (String) -> Float = { 0f }) {
     /** How far [c] is from suiting them, in seconds. Rare words put it off most; leaning to Urdu or Hindi only a little. A word or two alone is hardly listening. */
     fun miss(c: Clip): Float {
         val over = if (common.isEmpty()) 0f else c.need(common).toFloat() / words - 1
         val hindi = c.file?.contains("-hindi") == true
-        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + if (c.seconds < 5) 40 else 0
+        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + (if (c.seconds < 5) 40 else 0) + sink(c.id)
     }
     /** Whether they'd manage [c]: few words beyond them, and not far longer than they're used to. */
     fun suits(c: Clip) = (common.isEmpty() || c.need(common) <= words * 1.1f) && c.seconds in 5f..maxOf(20f, seconds * 2)
@@ -39,8 +39,8 @@ object Ladder {
     fun aim(content: Content, library: List<Clip>, store: Store): Aim {
         val s = store.settings; val i = (if (s.level in 1..4) s.level else 3) - 1
         val clips = (content.clips + library).associateBy { it.id }
-        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0 }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
-        return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (store.day() % 8 == 7L) 1.4f else 1f).toInt(), content.common, s.lean)
+        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
+        return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (store.day() % 8 == 7L) 1.4f else 1f).toInt(), content.common, s.lean, Quality.sink(store, content.doubts))
     }
     private val START_WORDS = floatArrayOf(800f, 1500f, 2600f, 5000f)
     private val START_SECONDS = floatArrayOf(10f, 18f, 30f, 60f)

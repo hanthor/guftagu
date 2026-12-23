@@ -42,17 +42,17 @@ val Nastaliq = FontFamily(Font(R.font.noto_nastaliq))
 val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold))
 
 /** Everything a screen needs, passed down once. */
-class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs,
+class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs, val post: Post,
           val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     val settings get() = store.settings
-    /** Installed recordings, less the places turned off and the ones reported as faulty. */
-    val library get() = packs.heard(settings, store.hidden)
+    /** Installed recordings, less the places turned off and the ones reported as faulty, here or by enough other listeners. */
+    val library get() = packs.heard(settings, store.away)
     /** The app's own recordings, less the ones reported as faulty. */
-    val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
+    val clipsBuiltIn get() = store.away.let { h -> content.clips.filter { it.id !in h } }
     /** A word the learner wants to hear real people say, cut from the line it stood in. */
     var word by mutableStateOf<Line?>(null)
     /** The instruction for this screen, to hear or read again. */

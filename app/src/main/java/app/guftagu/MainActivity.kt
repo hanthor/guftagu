@@ -39,6 +39,12 @@ class GuftaguApp : Application() {
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
             .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
     }
+    /** Where votes on recordings go; tests put their own here before anything asks. */
+    var votesAt = VOTES
+    val post by lazy {
+        val file = File(noBackupFilesDir, "votes.json")
+        Post(Votes(runCatching { file.readText() }.getOrNull()) { json -> runCatching { AtomicFile(file).run { val o = startWrite(); try { o.write(json.encodeToByteArray()); finishWrite(o) } catch (e: Exception) { failWrite(o) } } } }, store) { votesAt }
+    }
     /** The date, as days since 1970; tests put their own here to live through many. */
     var today: () -> Long = ::deviceDay
     val store by lazy {
@@ -84,7 +90,7 @@ class MainActivity : ComponentActivity() {
                 val route = trail.substringAfterLast('\n')
                 val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, ::withMic) {
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, ::withMic) {
                         speaker.stop(); clips.stop()
                         // A page starts afresh next time; the one beneath is as it was left.
                         held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
@@ -151,6 +157,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         val app = application as GuftaguApp
         app.store.settings.let { app.downloads.wake(it.keepUp, it.placesOff) }
+        app.post.go()
     }
 
     override fun onResume() {

@@ -88,6 +88,9 @@ class Content(read: (String) -> String) {
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
+    /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
+    val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
+
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }

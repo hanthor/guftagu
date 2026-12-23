@@ -72,7 +72,7 @@ object Course {
              aim: Aim = Aim(Ladder.goal(library, finished, heard)), interests: Set<String> = emptySet()): Clip {
         fun fresh(c: Clip) = "clip:${c.id}" !in finished
         (content.clips + library).firstOrNull { finished["clip:${it.id}"] == today }?.let { return it }
-        if (today % 3 == 0L) (content.clips + library).filter { c -> heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null } == true && aim.suits(c) && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
+        if (today % 3 == 0L) (content.clips + library).filter { c -> heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null && it.sounded != Sounded.READ } == true && aim.suits(c) && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
             .minByOrNull { finished.getValue("clip:${it.id}") }?.let { return it }
         val met = content.course.filter { unit == null || it.index <= unit.index }.flatMap { it.clips }
         content.clips.filter { it.id in met && fresh(it) && aim.suits(it) }.minByOrNull { it.seconds + if (it.id in unit?.clips.orEmpty()) 0 else 1000 }?.let { return it }
@@ -81,7 +81,7 @@ object Course {
         if (unit != null) next(unit.recordings(library).filter { fresh(it) && aim.suits(it) }, aim).firstOrNull()?.let { return it }
         next(library.filter { fresh(it) && aim.suits(it) }, aim).firstOrNull()?.let { return it }
         // Better one that suits them again, after a rest, than a new one that doesn't.
-        (content.clips + library).filter { aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minByOrNull { finished.getValue("clip:${it.id}") }?.let { return it }
+        (content.clips + library).filter { aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minWithOrNull(compareBy({ heard[it.id]?.sounded == Sounded.READ }, { finished.getValue("clip:${it.id}") }))?.let { return it }
         next(library.filter(::fresh), aim).firstOrNull()?.let { return it }
         return Ladder.next(content.clips, library, finished, today, heard, aim)
     }

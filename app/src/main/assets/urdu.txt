@@ -1058,9 +1058,8 @@ Too hard | بہت مشکل | बहुत मुश्किल
 This one was hard last time. See how much more you catch now. | پچھلی بار یہ مشکل لگی تھی۔ دیکھیے، اب کتنا زیادہ سمجھ آتا ہے۔ | पिछली बार यह मुश्किल लगी थी। देखिए, अब कितना ज़्यादा समझ आता है।
 Something's wrong with this one | اس میں کچھ خرابی ہے | इसमें कुछ ख़राबी है
 What's wrong with it? | اس میں کیا خرابی ہے؟ | इसमें क्या ख़राबी है?
-It will be hidden on this phone. You can bring it back at the end of More recordings. | یہ اس فون پر چھپ جائے گی۔ مزید ریکارڈنگ کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। मज़ीद रिकॉर्डिंग के आख़िर से इसे वापस ला सकते हैं।
+It will be hidden on this phone. You can bring it back at the end of the Library's first page. | یہ اس فون پر چھپ جائے گی۔ کتب خانے کے پہلے صفحے کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। कुतुबख़ाने के पहले सफ़हे के आख़िर से इसे वापस ला सकते हैं।
 The sound is bad | آواز خراب ہے | आवाज़ ख़राब है
-The words are wrong | لفظ غلط لکھے ہیں | लफ़्ज़ ग़लत लिखे हैं
 It isn't suitable | یہ مناسب نہیں ہے | यह मुनासिब नहीं है
 Recordings you've hidden | آپ کی چھپائی ہوئی ریکارڈنگ | आपकी छिपाई हुई रिकॉर्डिंग
 Bring back | واپس لائیے | वापस लाइए
@@ -1073,7 +1072,6 @@ Send to the makers | بنانے والوں کو بھیجیے | बनाने �
 Send to the makers opens GitHub with this filled in. You need an account there, and anyone can see it with your GitHub name. It isn't sent until you submit it. | بنانے والوں کو بھیجنے کے لیے گِٹ ہب کھلے گا، جہاں یہ سب پہلے سے لکھا ہوگا۔ وہاں آپ کا اکاؤنٹ ہونا چاہیے، اور اسے کوئی بھی آپ کے گِٹ ہب والے نام کے ساتھ دیکھ سکتا ہے۔ جب تک آپ وہاں خود نہ بھیجیں، کچھ نہیں جاتا۔ | बनाने वालों को भेजने के लिए गिटहब खुलेगा, जहाँ यह सब पहले से लिखा होगा। वहाँ आपका अकाउंट होना चाहिए, और इसे कोई भी आपके गिटहब वाले नाम के साथ देख सकता है। जब तक आप वहाँ ख़ुद न भेजें, कुछ नहीं जाता।
 GitHub gets only the first 120 lines, faults first. Share sends them all. | گِٹ ہب پر صرف پہلی 120 سطریں جاتی ہیں، خرابیاں سب سے پہلے۔ ”بھیجیے“ سے سب جاتی ہیں۔ | गिटहब पर सिर्फ़ पहली 120 सतरें जाती हैं, ख़राबियाँ सबसे पहले। “भेजिए” से सब जाती हैं।
 This is all it says | اس میں بس یہی لکھا ہے | इसमें बस यही लिखा है
-Each recording's number, how it felt, your first answers and any fault. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب اور کوئی خرابی۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब और कोई ख़राबी। नाम, आवाज़ या तारीख़ नहीं।
 Privacy | رازداری | राज़दारी
 No account, no ads and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
 Privacy policy | رازداری کی پالیسی | राज़दारी की पॉलिसी
@@ -1170,3 +1168,34 @@ Nobody says this in the recordings on your phone. Download more in the Library t
 Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+# Poor recordings and votes
+It sounds read out | لگتا ہے پڑھ کر سنایا جا رہا ہے | लगता है पढ़कर सुनाया जा रहा है
+Too slow or too clear | بہت آہستہ یا بہت صاف صاف | बहुत आहिस्ता या बहुत साफ़-साफ़
+The words don't match | لکھے ہوئے لفظ میل نہیں کھاتے | लिखे हुए लफ़्ज़ मेल नहीं खाते
+It's cut off | بیچ میں کٹ گئی ہے | बीच में कट गई है
+How did they sound? | بولنے والا کیسا لگا؟ | बोलने वाला कैसा लगा?
+Think of the voice, not of how hard it was. It helps the app choose better recordings for you. | صرف بولنے کا انداز دیکھیے، مشکل آسان نہیں۔ اس سے آپ کے لیے بہتر ریکارڈنگ چنی جائے گی۔ | सिर्फ़ बोलने का अंदाज़ देखिए, मुश्किल-आसान नहीं। इससे आपके लिए बेहतर रिकॉर्डिंग चुनी जाएगी।
+Just talking | بس باتیں کر رہے تھے | बस बातें कर रहे थे
+A bit stiff | تھوڑا بناوٹی سا | थोड़ा बनावटी सा
+Reading aloud | پڑھ کر سنا رہے تھے | पढ़कर सुना रहे थे
+Skip this | رہنے دیجیے | रहने दीजिए
+Each recording's number, how it felt, your first answers, any fault, and how they sounded if you said. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب، کوئی خرابی، اور آپ نے بتایا ہو تو بولنے کا انداز۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब, कोई ख़राबी, और आपने बताया हो तो बोलने का अंदाज़। नाम, आवाज़ या तारीख़ नहीं।
+Vote on the recordings | ریکارڈنگ پر اپنی رائے دیجیے | रिकॉर्डिंग पर अपनी राय दीजिए
+Your answers are sent as you practise, and the ones people like come first. | آپ مشق کرتے ہیں تو آپ کے جواب چلے جاتے ہیں، اور جو ریکارڈنگ لوگوں کو اچھی لگیں وہ پہلے آتی ہیں۔ | आप मश्क़ करते हैं तो आपके जवाब चले जाते हैं, और जो रिकॉर्डिंग लोगों को अच्छी लगें वे पहले आती हैं।
+Sends your answers about each recording, so that everyone gets better ones. You'll see what is sent before it starts. | ہر ریکارڈنگ کے بارے میں آپ کے جواب بھیجتا ہے، تاکہ سب کو بہتر ریکارڈنگ ملے۔ پہلے آپ کو دکھایا جائے گا کہ کیا کیا جاتا ہے۔ | हर रिकॉर्डिंग के बारे में आपके जवाब भेजता है, ताकि सबको बेहतर रिकॉर्डिंग मिले। पहले आपको दिखाया जाएगा कि क्या-क्या जाता है।
+One recording is set aside, because listeners found something wrong with it. | ایک ریکارڈنگ الگ رکھی ہے، کیونکہ سننے والوں کو اس میں خرابی لگی۔ | एक रिकॉर्डिंग अलग रखी है, क्योंकि सुनने वालों को उसमें ख़राबी लगी।
+%d recordings are set aside, because listeners found something wrong with them. | %d ریکارڈنگ الگ رکھی ہیں، کیونکہ سننے والوں کو ان میں خرابی لگی۔ | %d रिकॉर्डिंग अलग रखी हैं, क्योंकि सुनने वालों को उनमें ख़राबी लगी।
+Delete what I sent | میرا بھیجا ہوا مٹا دیجیے | मेरा भेजा हुआ मिटा दीजिए
+Tap again to delete and stop | مٹانے اور بند کرنے کے لیے پھر دبائیے | मिटाने और बंद करने के लिए फिर दबाइए
+What you sent will be deleted as soon as the phone can reach the service. | انٹرنیٹ ملتے ہی آپ کا بھیجا ہوا مٹا دیا جائے گا۔ | इंटरनेट मिलते ही आपका भेजा हुआ मिटा दिया जाएगा।
+What you sent has been deleted. | آپ کا بھیجا ہوا مٹا دیا گیا ہے۔ | आपका भेजा हुआ मिटा दिया गया है।
+Send your answers? | آپ کے جواب بھیجیں؟ | आपके जवाब भेजें?
+Yes, send them | جی ہاں، بھیجیے | जी हाँ, भेजिए
+From now on, for each recording you hear, the app will send: | اب سے، آپ جو ریکارڈنگ سنیں گے، اس کے بارے میں یہ باتیں بھیجی جائیں گی: | अब से, आप जो रिकॉर्डिंग सुनेंगे, उसके बारे में ये बातें भेजी जाएँगी:
+The recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it | ریکارڈنگ کا نمبر، اور آپ نے کیا بتایا: کتنی مشکل تھی، بولنے والا کیسا لگا، اور کوئی خرابی | रिकॉर्डिंग का नंबर, और आपने क्या बताया: कितनी मुश्किल थी, बोलने वाला कैसा लगा, और कोई ख़राबी
+How many first answers were right, whether you finished, and how often you played it | پہلی بار میں کتنے جواب ٹھیک تھے، ریکارڈنگ پوری کی یا نہیں، اور کتنی بار سنی | पहली बार में कितने जवाब ठीक थे, रिकॉर्डिंग पूरी की या नहीं, और कितनी बार सुनी
+The level you gave at the start, from 1 to 4 | شروع میں بتائی ہوئی آپ کی سطح، 1 سے 4 تک | शुरू में बताई हुई आपकी सतह, 1 से 4 तक
+A random number made for this phone, so that each vote counts once and can be deleted | اس فون کے لیے یوں ہی بنا ہوا ایک نمبر، تاکہ ہر رائے ایک ہی بار گنی جائے اور مٹائی بھی جا سکے | इस फ़ोन के लिए यूँ ही बना हुआ एक नंबर, ताकि हर राय एक ही बार गिनी जाए और मिटाई भी जा सके
+Never your voice, your sentences, your name or your other practice. | آپ کی آواز، آپ کے جملے، آپ کا نام یا باقی مشق کبھی نہیں۔ | आपकी आवाज़, आपके जुमले, आपका नाम या बाक़ी मश्क़ कभी नहीं।
+It goes to a small service of ours, kept at Cloudflare. They see your internet address, as any website does. We don't store it. Once a day the app also fetches what others said. | یہ ہماری ایک چھوٹی سی سروس کو جاتا ہے، جو کلاؤڈ فلیئر پر ہے۔ ہر ویب سائٹ کی طرح انہیں آپ کا انٹرنیٹ پتا دکھتا ہے۔ ہم اسے محفوظ نہیں کرتے۔ دن میں ایک بار ایپ یہ بھی لے آتی ہے کہ اوروں نے کیا کہا۔ | यह हमारी एक छोटी सी सर्विस को जाता है, जो क्लाउडफ़्लेयर पर है। हर वेबसाइट की तरह उन्हें आपका इंटरनेट पता दिखता है। हम उसे महफ़ूज़ नहीं करते। दिन में एक बार ऐप यह भी ले आती है कि औरों ने क्या कहा।
+You can stop, or delete what you sent, whenever you like. | آپ جب چاہیں اسے بند کر سکتے ہیں، یا بھیجا ہوا مٹا سکتے ہیں۔ | आप जब चाहें इसे बंद कर सकते हैं, या भेजा हुआ मिटा सकते हैं।

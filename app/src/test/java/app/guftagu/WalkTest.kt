@@ -154,7 +154,7 @@ class WalkTest {
                 has(t("Your turn")) -> talk(t)
                 can(t("Show meaning")) || can(t("Show the answer")) -> recall(t)
                 can(t("Start reading")) || has(t("Mixed practice")) -> lesson(t)
-                can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")) }
+                can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")); if (can(t("Skip this"))) { look("sounded"); tap(t("Skip this")) } }
                 can(t("Now read it")) || can(t("Check my understanding")) -> story(t)
                 can(t("Start round %d").substringBefore("%d")) -> topic(t)
                 else -> { look("lost", true); fail("Nothing to do here") }

@@ -31,6 +31,8 @@ import java.time.ZoneId
  */
 class Reminder(private val context: Context) {
     private val app = context.applicationContext as GuftaguApp
+    // What other listeners said is only known once this has been read.
+    init { app.post }
     private val store = app.store
     private val set get() = store.settings
     private val t get() = Tongue(app.words, set.urduOnly, set.appInHi)
@@ -97,7 +99,7 @@ class Reminder(private val context: Context) {
     private fun practice() {
         val cards = cards()
         val fresh = cards.count { it.isNew }
-        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.hidden), store).clip
+        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.away), store).clip
         val streak = store.streak()
         val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
         val title = if (away >= 4) tr("Good to see you. Shall we start gently?") else if (streak >= 2) tr("%d days in a row. Ready for today?", streak) else tr("Time for a little guftagu")

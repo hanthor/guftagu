@@ -32,12 +32,14 @@ The last two aren't Google's rules, but strangers will judge the app by them.
 
 ## What the privacy policy must say truthfully
 
-- No account, no ads, no analytics, and nothing sent to us.
+- No account, no ads, no analytics. Nothing is sent to us unless someone turns on votes on the recordings, which are off at first.
 - Your spoken answers are recorded only to play back to you.
 - **Checking what you said uses the phone's speech service.** On most phones that is Google's, and it may send the sound to Google.
 - **Progress may be in your phone's own backup,** because the app allows Android backup.
 - Downloading packs contacts GitHub, which sees your internet address, as any website does.
 - Outside shows open other companies' sites.
+
+**Once votes are switched on** (`VOTES` in `Post.kt` has an address), the app does collect data, by choice. The Data safety answers must change before that version is uploaded: both sets are in [store/README.md](../store/README.md).
 
 How the speech service counts in the Data safety form needs a careful reading of Google's definitions when it's filled in.
 
