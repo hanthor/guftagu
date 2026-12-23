@@ -1,5 +1,9 @@
 # Changes
 
+## 1.9.1
+
+- **Vote on the recordings,** if you like. Turn it on under Progress, and what you say about each recording helps choose better ones for everyone. It's off until you say yes, it never sends your voice or your name, and you can delete what you sent.
+
 ## 1.9
 
 - **My words.** Press and hold a word, then tap Keep this word. From the next day it comes back in Recall, first in the line where you met it, later in someone else's. You can write your own meaning, look it up elsewhere, and then make a sentence of your own with it. Find your words in the Library.
