@@ -7,6 +7,7 @@
 - **Better reasons when a recording is wrong,** such as "It sounds read out" or "It's cut off". Now and then the app asks how the speaker sounded, and offers fewer recordings that sound read aloud.
 - Recordings from the Hindi archives now say correctly that their Urdu script, not their Devanagari, was made by machine.
 - The screen stays on while you record.
+- Fixed a rare crash at the moment a download finished or stopped.
 
 ## 1.8.2
 
