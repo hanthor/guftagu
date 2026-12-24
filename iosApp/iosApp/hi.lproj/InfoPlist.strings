@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "गुफ़्तगू";
+"NSMicrophoneUsageDescription" = "यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।";
+"NSSpeechRecognitionUsageDescription" = "आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।";
