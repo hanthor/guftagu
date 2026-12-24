@@ -1,0 +1,17 @@
+{
+  "name": "guftagu-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler@4.177.0 deploy"
+  },
+  "dependencies": {
+    "@js-joda/core": "3.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

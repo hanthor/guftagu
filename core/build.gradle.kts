@@ -20,6 +20,11 @@ val testFiles by tasks.registering {
 kotlin {
     jvmToolchain(21)
     jvm { compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+    js { // for web/
+        useEsModules()
+        nodejs { testTask { useMocha { timeout = "60s" } } }
+        binaries.executable()
+    }
     iosArm64()
     iosSimulatorArm64()
     sourceSets {

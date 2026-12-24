@@ -1,0 +1,381 @@
+// The screens. What to offer, what suits the learner and what words mean is decided by the app's own code, compiled from ../core.
+import { h, icon } from './dom.js'
+import * as sound from './player.js'
+import * as off from './offline.js'
+
+const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
+const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
+let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
+const here = () => location.pathname
+const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
+const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5) }
+
+// ---- Words on screen. Every text is a key of urdu.txt; tr() marks those shown and k() those shown later.
+const k = en => en
+// The two questions come before the shared code has loaded, so their Urdu and Hindi are built in.
+const first = { app: 'en', level: 0, hi: false, ur: false }
+function tr(en, ...args) {
+  if (web) return web.say(en, args)
+  const form = first.app === 'en' ? en : EARLY[en]?.[first.app === 'hi' ? 1 : 0] ?? en
+  return form.replace(/%[sd]/g, () => args.shift())
+}
+const app = () => web ? web.settings().app : first.app
+const quiet = (en, ...a) => h('p', { class: 'quiet' }, tr(en, ...a))
+const FIT = { EASY: k('Easy for you'), RIGHT: k('Your level'), STRETCH: k('A stretch'), HARD: k('Hard for now') }
+const WHY = { PLACE: k('Someone from %s, the place you chose.'), INTEREST: k("It's about something you like: %s."), UNIT: k("It goes with the unit you're on."), LEVEL: k('Its length and its words suit your level.'), STRETCH: k("It's a little harder than usual, on purpose."),
+  AGAIN: k("It was too hard last time, and you've had a rest from it."), REST: k("You've heard the ones that suit your level, so here is an earlier one again."), NEAREST: k('Nothing new suits your level exactly. This comes closest.') }
+const why = d => tr(WHY[d.why], d.why === 'PLACE' ? d.place : d.interest)
+const mb = bytes => tr('%s MB', bytes < 1e6 ? (Math.max(bytes, 1e5) / 1e6).toFixed(1) : Math.round(bytes / 1e6))
+const count = n => n === 1 ? tr('1 recording') : tr('%d recordings', n)
+let saying
+function said(text) { const e = document.getElementById('said'); e.textContent = text; e.classList.remove('hide'); clearTimeout(saying); saying = setTimeout(() => e.classList.add('hide'), 5000) }
+
+// ---- Pieces of a page.
+const button = (label, on, cls = '', pic) => h('button', { type: 'button', class: cls, onclick: on }, pic && icon(pic), label)
+const link = (label, to, cls = '', pic) => h('a', { class: 'button ' + cls, href: to }, pic && icon(pic), label)
+const out = (label, to) => h('a', { href: to, target: '_blank', rel: 'noopener noreferrer' }, label)
+const chip = (label, on, act, lang) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: act, lang }, label)
+/** Puts a page on screen. [bottom] stays in reach of the thumb. */
+function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
+  view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
+  const a = app(), ur = a === 'ur'; Object.assign(document.documentElement, { lang: a, dir: ur ? 'rtl' : 'ltr' })
+  document.title = title === 'Guftagu' ? title : `${title} · ${a === 'en' ? 'Guftagu' : a === 'hi' ? 'गुफ़्तगू' : 'گفتگو'}`
+  const top = heading === false ? h('header', {}) : h('header', { class: 'top' }, h('div', { class: back ? '' : 'home' }, back && h('a', { class: 'button icon', href: back, 'aria-label': tr('Back'), onclick: e => { if (history.state?.inside) { e.preventDefault(); e.stopPropagation(); history.back() } } }, icon('back')),
+    back ? h('h1', { tabindex: -1 }, title) : heading, tools), progress != null && h('progress', { max: 100, value: progress, 'aria-label': tr('Progress') }))
+  root.replaceChildren(top, h('main', { class: 'page' }, body), bottom ? h('div', { class: 'bottom' }, h('div', {}, bottom)) : '')
+}
+/** Tells people who listen to the page where they are now. */
+const focus = () => root.querySelector('h1')?.focus({ preventScroll: true })
+const LANG = { ur: 'ur', hi: 'hi', ro: 'hi-Latn' }
+/** A line in the scripts the learner has on. [mark] picks out a word in each; [split] makes every word one that can be asked about. */
+function scripts(line, { big, en = true, mark, split } = {}) {
+  const s = web.settings(), box = h('div', { class: big ? 't big' : 't' })
+  const on = ['ur', 'hi', 'ro'].filter(x => s[x] && line[x]); if (!on.length) on.push(line.hi ? 'hi' : 'ur')
+  for (const x of on) {
+    const text = line[x], at = mark?.[x]
+    const parts = split ? [...text.matchAll(/\S+|\s+/g)].map(m => /\S/.test(m[0]) ? h('span', { class: 'w', 'data-s': x, 'data-at': m.index }, m[0]) : m[0])
+      : at ? [text.slice(0, at[0]), h('mark', {}, text.slice(at[0], at[1])), text.slice(at[1])] : text
+    box.append(h('p', { lang: LANG[x], dir: x === 'ur' ? 'rtl' : 'ltr' }, parts))
+  }
+  if (en && !s.only && line.en) box.append(h('p', { class: 'en', lang: 'en', dir: 'ltr' }, line.en))
+  return box
+}
+/** The button that plays, one that plays slower, and how far it has got. */
+function bar(id, from, to, { label = k('Play'), whole = false, onEnd, signal = coming.signal } = {}) {
+  const text = h('span', {}), pic = h('span', { class: 'row' }), problem = h('p', { class: 'quiet hide', role: 'alert' }), far = h('progress', { max: 1, value: 0, 'aria-hidden': 'true' })
+  const mine = () => sound.now.id === id && sound.now.from === from && sound.now.to === to, go = slow => sound.play(id, from, to, { slow, whole, onEnd })
+  const main = h('button', { type: 'button', class: 'tonal', onclick: () => mine() && ['playing', 'loading'].includes(sound.now.state) ? sound.stop() : go(false) }, pic, text)
+  let was
+  sound.watch(p => {
+    const state = mine() ? p.state : 'still'; far.value = mine() ? (p.at - from) / (to - from) : 0
+    if (state === was) return; was = state
+    pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
+    problem.classList.toggle('hide', state !== 'failed'); if (state === 'failed') problem.textContent = !sound.playable ? tr(CANT) : navigator.onLine ? tr("This recording didn't play. Check the connection and try again.") : tr("You're offline, and this one isn't kept in this browser.")
+  }, signal)
+  const secs = Math.round(to - from)
+  return h('div', { class: 'play' }, far, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true)), h('time', {}, `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`)), problem)
+}
+const CANT = k("This browser can't play the recordings. On an iPhone or iPad, update to iOS 18.4 or later. Anywhere else, use a current version of Chrome, Firefox or Edge.")
+const cant = () => !sound.playable && h('div', { class: 'panel soft', role: 'alert' }, h('p', {}, tr(CANT)))
+/** One recording in a list. */
+function row(r, found) {
+  const gone = !navigator.onLine && !off.kept.has(r.id)
+  return h('li', {}, h('a', { class: 'card', href: gone ? null : `/r/${r.id}`, 'aria-disabled': gone }, h('b', {}, r.name), h('span', { class: 'quiet' }, [r.time, r.who, r.place].join(' · ')),
+    h('span', { class: 'fit' }, [tr(FIT[r.fit]), r.done && tr('Heard'), off.kept.has(r.id) && tr('Kept offline'), gone && tr('Needs the internet')].filter(Boolean).join(' · ')), found && scripts(found, { en: false })))
+}
+const list = rows => h('ul', { class: 'list' }, rows.map(r => row(r)))
+
+// ---- The two questions.
+function welcome(step = 0) {
+  const turn = at => { if (web) web.reads(first.hi, first.ur, first.app !== 'en'); tongues().then(() => welcome(at)) }, say = a => { Object.assign(first, { app: a, hi: a === 'hi', ur: a === 'ur' }); turn(0) }
+  const mark = h('p', { class: 'mark', 'aria-hidden': 'true' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
+  if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
+    mark, h('p', {}, tr('Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account.')), cant(), h('h1', { tabindex: -1 }, tr('How well do you speak now?')),
+    LEVELS.map(([name, sub], i) => h('button', { type: 'button', class: 'pick', onclick: () => { first.level = i + 1; welcome(1); scrollTo(0, 0); focus() } }, tr(name), h('span', {}, tr(sub)))))
+  else {
+    const only = first.app !== 'en', none = !first.hi && !first.ur
+    const flip = x => { first[x] = !first[x]; if (only) { if (!first.hi && !first.ur) first[x] = true; first.app = first.hi ? 'hi' : 'ur' } turn(1) }
+    const reads = (x, text, name) => h('label', { class: 'tick card' }, h('input', { type: 'checkbox', checked: first[x], onchange: () => flip(x) }), h('span', {}, h('b', { lang: x, class: 'try' }, text), h('br'), h('span', { class: 'quiet' }, name)))
+    page({ title: 'Guftagu', heading: false, bottom: button(tr('Start listening'), start, 'main', 'play') },
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'icon', 'aria-label': tr('Back'), onclick: () => { welcome(0); focus() } }, icon('back')), h('h1', { tabindex: -1, class: 'grow' }, tr('Can you read these?'))),
+      reads('hi', 'आप कैसे हैं?', tr('Hindi letters')), reads('ur', 'آپ کیسے ہیں؟', tr('Urdu letters')),
+      !only && none && h('p', {}, 'Neither? Then you’ll see the words in English letters: ', h('b', { lang: 'hi-Latn' }, 'aap kaise hain?')),
+      !none && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: only, onchange: e => { first.app = e.target.checked ? first.hi ? 'hi' : 'ur' : 'en'; turn(1) } }), h('span', {}, h('b', {}, tr('No English')), h('br'), h('span', { class: 'quiet' }, tr('No English and no roman letters anywhere')))))
+  }
+  async function start(e) {
+    e.currentTarget.disabled = true
+    try { await loaded } catch { return broken() }
+    web.level(first.level); web.reads(first.hi, first.ur, first.app !== 'en'); web.welcomed(); await tongues()
+    go(`/r/${web.next().today.id}`, true)
+  }
+}
+/** Has the Urdu and Hindi for the app's texts ready, if they're needed now. */
+async function tongues() { if (!web || words || app() === 'en') return; web.tongues(await reading(A.urdu)); words = true }
+function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("Guftagu couldn't load.")), h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => location.reload(), 'main')) }
+
+// ---- Home.
+function home() {
+  const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
+  const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': 'Guftagu' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
+  const pick = t.done ? rows[0] : t
+  page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
+    heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
+    !online ? offlineHome() : [
+      pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
+      offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
+    h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
+    h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, conversations, stories, reading lessons and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    credits())
+}
+function offlineHome() {
+  const rows = [...off.kept].filter(i => web.has(i)).map(i => web.row(i)).sort((a, b) => a.done - b.done || a.seconds - b.seconds)
+  return [h('div', { class: 'panel soft' }, h('p', {}, rows.length ? tr("You're offline. These are the recordings you kept.") : tr("You're offline, and no recordings are kept here yet. When you're back online, open a theme and keep a few."))), list(rows)]
+}
+/** How to put the page on the Home Screen, once someone has heard a recording. */
+function offers() {
+  if (installed() || !web.heard() || store.get('guftagu-asked')) return null
+  if (!install && !apple) return null
+  const box = h('section', { class: 'panel' }, h('h3', {}, tr('Keep Guftagu on your Home Screen')), install ? quiet('It opens like an app, and works offline with the recordings you keep.') : quiet('Tap Share in Safari, then Add to Home Screen. Safari may clear your progress if you stay away for a week; from the Home Screen it stays.'),
+    h('div', { class: 'row' }, install && button(tr('Add it'), async () => { const p = install; install = null; await p.prompt(); box.remove() }, 'tonal'), button(tr('Not now'), () => { store.set('guftagu-asked', '1'); box.remove() })))
+  return box
+}
+const credits = () => h('details', { class: 'quiet' }, h('summary', {}, tr('About the recordings')), h('div', { lang: 'en', dir: 'ltr' }, h('p', {}, 'Recordings and transcripts: ', out('IndicVoices', 'https://huggingface.co/datasets/ai4bharat/IndicVoices'), ' by AI4Bharat, ', out('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
+  '. Changes: shortened, cleaned of noise and compressed; transcripts lightly corrected in places; Devanagari or Urdu script, roman, titles and some English added, mostly by machine.'), h('p', {}, 'Fonts: Mukta and Noto Nastaliq Urdu, SIL Open Font License.'),
+  h('p', {}, out('Source code and privacy', 'https://github.com/hanthor/guftagu'))))
+
+// ---- Themes, lists and the search.
+function theme(id) {
+  const t = web.theme(id); if (!t) return lost()
+  page({ title: t.title }, t.set.length === 0 ? quiet("You've heard them all. Any of them is worth a second listen.") : t.set.length === 1 ? quiet('One to start with.') : quiet('%d to start with, the easiest first.', t.set.length), list(t.set),
+    keeper(t.set), t.count > t.set.length && link(`${tr('All of them')} · ${count(t.count)}`, `/all?theme=${id}`, 'edge'))
+}
+/** Keeps [rows] for use offline, or lets them go. */
+function keeper(rows, one = false) {
+  if (!off.can || !rows.length) return null
+  const box = h('div', { class: 'play' }), ids = rows.map(r => r.id)
+  const show = (far, problem) => {
+    const left = rows.filter(r => !off.kept.has(r.id)), size = left.reduce((n, r) => n + r.bytes, 0)
+    box.replaceChildren(...far != null ? [h('progress', { max: 1, value: far, 'aria-label': tr('Downloading…') }), quiet('Downloading…')] : left.length === 0 ? [h('div', { class: 'row' }, h('span', { class: 'grow' }, one ? tr('Kept offline') : tr('All of these are kept offline')), button(tr('Remove'), async () => { await off.drop(ids); show() }))]
+      : [button(`${one ? tr('Keep for offline') : left.length === 1 ? tr('Keep 1 for offline') : tr('Keep these %d for offline', left.length)} · ${mb(size)}`, async () => {
+        show(0)
+        // Searching and hearing other people say a word need the text of all recordings, so it comes along the first time.
+        try { await off.controlled(); ask({ ping: true }).catch(() => {}); await off.keep(ids, i => web.row(i).own, x => show(x)); show(); said(tr('Kept. They play without the internet.')) }
+        catch (e) { show(null, e.name === 'QuotaExceededError' ? k("There isn't enough room in this browser.") : k('The download stopped partway. Try again to get the rest.')) }
+      }, 'edge', 'down')], ...problem ? [h('p', { role: 'alert' }, tr(problem))] : [])
+  }
+  show(); return box
+}
+function all() {
+  const q = new URLSearchParams(location.search), id = q.get('theme') || '', a = web.all(id), rows = new Map(a.rows.map(r => [r.id, r])), box = h('div', { class: 'play' })
+  let fresh = false, turn = 0, wait
+  const input = h('input', { type: 'search', value: q.get('q') || '', 'aria-label': tr('Search by word or title'), placeholder: tr('Search by word or title'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', oninput: () => { clearTimeout(wait); wait = setTimeout(look, 250) } })
+  const some = h('div', { class: 'row' })
+  function draw(found) {
+    const show = found.filter(([r]) => !fresh || !r.done); let n = 0; const ul = h('ul', { class: 'list' }), more = button(tr('Show more'), () => add(), 'edge')
+    function add() { ul.append(...show.slice(n, n += 50).map(([r, l]) => row(r, l))); more.classList.toggle('hide', n >= show.length) }
+    add(); box.replaceChildren(show.length ? h('p', { role: 'status' }, count(show.length)) : quiet(input.value.trim() ? 'Nothing found. Try another spelling, or fewer letters.' : 'Nothing here with these choices.'), ul, more)
+    if (!input.value.trim() && id) box.append(keeper(show.map(x => x[0])) || '')
+  }
+  async function look() {
+    const mine = ++turn, want = input.value.trim(); history.replaceState(history.state, '', here() + '?' + new URLSearchParams({ ...id && { theme: id }, ...want && { q: want } }))
+    some.replaceChildren(chip(tr('Not heard yet'), fresh, () => { fresh = !fresh; look() }))
+    if (!want) return draw(a.rows.map(r => [r]))
+    box.replaceChildren(quiet('One moment…'))
+    try { const got = await ask({ find: [id, want] }); if (mine === turn) draw(got.filter(f => rows.has(f.id)).map(f => [rows.get(f.id), f.line])) } catch { if (mine === turn) box.replaceChildren(quiet('Searching needs the internet the first time.')) }
+  }
+  page({ title: a.title, back: id ? `/theme/${id}` : '/' }, input, some, box); look()
+}
+/** Asks the finder, which reads the text of every recording beside the page. */
+function ask(q) {
+  if (!finder) {
+    const w = new Worker(A.finder, { type: 'module' }), open = new Map(); let n = 0
+    const put = m => new Promise((ok, no) => { open.set(++n, [ok, no]); w.postMessage({ ...m, n }) })
+    const fail = () => { finder = null; w.terminate(); open.forEach(([, no]) => no(new Error('finder'))) }
+    w.onmessage = ({ data: d }) => { const [ok, no] = open.get(d.n); open.delete(d.n); if (d.failed) { no(new Error(d.failed)); fail() } else ok(d.got) }; w.onerror = fail
+    finder = put; put({ files: Object.fromEntries(['content', 'index', 'titles', 'all'].map(x => [x, new URL(A[x], location).href])), saved: web.export() }).catch(() => {})
+  }
+  return finder(q)
+}
+
+// ---- One recording: listen, answer, say how it was, read along.
+async function recording(id) {
+  if (!web.has(id)) return lost()
+  if (!web.ready(id)) { const mine = here(); try { web.text(id, await reading(`/t/${id}.txt`)) } catch { return page({ title: web.row(id).name }, h('p', {}, navigator.onLine ? tr('Check the connection and try again.') : tr("You're offline, and this one isn't kept in this browser.")), button(tr('Try again'), () => recording(id), 'main')) } if (mine !== here()) return }
+  const c = web.open(id), r = c.row, secs = r.seconds, answers = []; let heard = false, plays = 0, since = Date.now()
+  if (sound.playable) sound.ready(id).catch(() => {})
+  const time = () => { web.time(Math.min(400, Math.round((Date.now() - since) / 1000))); since = Date.now() }
+  const tools = h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { const url = location.origin + `/r/${id}`; try { if (navigator.share) await navigator.share({ title: r.name, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
+  const to = f => { sound.stop(); time(); f(); scrollTo(0, 0); focus() }
+
+  function listen() {
+    const next = button(c.questions.length ? tr('Answer the questions') : tr('How was it?'), () => to(c.questions.length ? () => question(0) : felt), 'main'), skip = button(tr('Skip ahead'), () => done()), player = bar(id, 0, secs, { whole: true, onEnd: () => { plays++; done() } })
+    // One thing to do at a time: play it, and then go on.
+    const done = () => { heard = true; player.classList.remove('lead'); skip.replaceWith(next) }, wait = !heard && sound.playable; if (wait) player.classList.add('lead')
+    page({ title: r.name, progress: 5, tools, bottom: wait ? skip : next }, cant(), h('p', {}, h('b', {}, r.place), ' · ', r.who), c.why ? h('p', { class: 'quiet' }, tr('Why this one?'), ' ', why(c)) : null, c.hardBefore && quiet('This one was hard last time. See how much more you catch now.'),
+      c.ask && h('div', { class: 'panel' }, quiet('The question they were asked'), scripts(c.ask)), player,
+      h('p', {}, tr('Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?')), quiet('A real recording, not a script, so expect restarts and slips.'),
+      r.done && button(tr('Go to the text'), () => to(read), 'edge'), keeper([r], true))
+  }
+  function question(i) {
+    const q = c.questions[i], last = i === c.questions.length - 1, next = button(last ? tr('How was it?') : tr('Next'), () => to(last ? felt : () => question(i + 1)), 'main'), verdict = h('p', { role: 'status' }); next.disabled = true
+    const lang = q.script ? { lang: LANG[q.script], dir: q.script === 'ur' ? 'rtl' : 'ltr' } : {}
+    const choices = q.options.map(o => h('button', { type: 'button', class: 'choice', ...lang, onclick: e => {
+      if (answers[i] != null) return; answers[i] = o; next.disabled = false
+      for (const b of choices) { const right = b.value === q.right; if (right || b === e.currentTarget) { b.classList.add(right ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, right ? '✓' : '✗')) } b.setAttribute('aria-disabled', 'true') }
+      verdict.textContent = o === q.right ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick. Listen again for it.')
+    } }, o)); choices.forEach((b, n) => { b.value = q.options[n] })
+    page({ title: r.name, progress: 15 + 45 * i / c.questions.length, tools, bottom: next }, c.questions.length > 1 && quiet('Question %d of %d', i + 1, c.questions.length), q.line ? h('h2', { class: 'panel' }, scripts(q.line)) : h('h2', {}, tr('Which of these did you hear?')), h('div', { class: 'list' }, choices), verdict, bar(id, 0, secs, { whole: true, label: k('Play again'), onEnd: () => plays++ }))
+  }
+  function felt() {
+    const save = f => { web.finish(id, f, c.questions.filter((q, i) => answers[i] === q.right).length, c.questions.length, plays); to(read) }
+    page({ title: r.name, progress: 65, tools }, h('h2', {}, tr('How was it?')), [['EASY', k('Too easy')], ['RIGHT', k('Just right')], ['HARD', k('Too hard')]].map(([f, l]) => button(tr(l), () => save(f), 'edge')), quiet('The next ones get easier or harder to match.'), button(tr('Skip this'), () => save(null)))
+  }
+  function read() {
+    let open = -1, english = !web.settings().only; const s = web.settings(), hasEnglish = c.lines.some(l => l.line.en), lines = h('div', { class: 'lines' })
+    const boxes = () => [...lines.children]
+    function hear(i) { sound.play(id, c.lines[i].start, c.lines[i].end); choose(i) }
+    /** Opens line [i]: its words can then be tapped one by one. */
+    function choose(i) { open = i; boxes().forEach((b, n) => { b.classList.toggle('open', n === i); b.querySelectorAll('.w').forEach(w => { if (n === i) { w.setAttribute('role', 'button'); w.tabIndex = 0 } else { w.removeAttribute('role'); w.removeAttribute('tabindex') } }) }) }
+    function word(w, i) { sound.stop(); const l = c.lines[i].line, got = web.word(l, w.dataset.s, +w.dataset.at); if (got) sheet(got, l, id) }
+    function draw() {
+      lines.replaceChildren(...c.lines.map((l, i) => h('div', { class: 'say', 'data-i': i }, h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); hear(i) } }, icon('play')),
+        h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open)
+    }
+    // A short tap plays the line, and in the open line asks about a word. Holding any word asks about it straight away.
+    let hold, held = false, from
+    const at = e => { const w = e.target.closest?.('.w'), b = e.target.closest?.('.say'); return [w, b && +b.dataset.i] }
+    const on = (n, f) => lines.addEventListener(n, f)
+    on('click', e => { if (held) { held = false; return } const [w, i] = at(e); if (i == null || Number.isNaN(i)) return; if (w && i === open) word(w, i); else hear(i) })
+    on('keydown', e => { const [w, i] = at(e); if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); word(w, i) } })
+    on('pointerdown', e => { held = false; from = [e.clientX, e.clientY]; const [w, i] = at(e); clearTimeout(hold); if (w && e.button === 0) hold = setTimeout(() => { held = true; navigator.vibrate?.(15); word(w, i) }, 450) })
+    on('pointermove', e => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 10) clearTimeout(hold) })
+    for (const n of ['pointerup', 'pointercancel']) on(n, () => clearTimeout(hold))
+    on('contextmenu', e => { const [w, i] = at(e); if (w) { e.preventDefault(); if (e.pointerType === 'mouse' || e.button === 2 && !held && !matchMedia('(pointer: coarse)').matches) word(w, i) } })
+    const chips = h('div', { class: 'row', role: 'group', 'aria-label': tr('Show the words in') })
+    function pickers() { const s = web.settings(), set = x => () => { web.show(x, !web.settings()[x]); pickers(); draw() }
+      chips.replaceChildren(chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), ...s.only ? [] : [chip(tr('Roman'), s.ro, set('ro')), ...hasEnglish ? [chip('English', english, () => { english = !english; pickers(); draw() }, 'en')] : []]) }
+    const onward = button(tr('Next recording'), () => { sound.stop(); time(); if (!web.settings().welcomed) return go('/'); const n = web.next(), more = n.today.done ? n.ahead[0] : n.today; const kept = navigator.onLine ? null : [...off.kept].find(i => i !== id && web.has(i) && !web.row(i).done); go(navigator.onLine ? more && more.id !== id ? `/r/${more.id}` : '/' : kept ? `/r/${kept}` : '/') }, 'main', 'next')
+    page({ title: r.name, progress: 100, tools, bottom: onward }, chips, bar(id, 0, secs, { whole: true, label: k('Read along'), onEnd: () => plays++ }),
+      quiet('Tap a line to hear it again. Then tap one of its words, or press and hold any word, to hear other people say it.'),
+      lines,
+      !r.own && quiet(c.fromHindi ? s.only ? 'The Urdu script here was made by machine and can be wrong in places.' : 'The Urdu script and roman here were made by machine and can be wrong in places.' : s.only ? 'The Devanagari here was made by machine and can be wrong in places.' : 'The Devanagari and roman here were made by machine and can be wrong in places.'),
+      c.vocab.length > 0 && [h('h2', {}, tr('Words to keep')), c.vocab.map(v => h('div', { class: 'panel' }, scripts(v.line), web.settings().only && v.simple && scripts(v.simple)))], keeper([r], true))
+    pickers(); draw()
+    let lit = -1
+    sound.watch(p => {
+      const i = p.id === id && p.state === 'playing' ? c.lines.findLastIndex?.(l => p.at >= l.start - 0.05) ?? -1 : -1; if (i === lit) return; lit = i
+      boxes().forEach((b, n) => { b.classList.toggle('now', n === i); if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
+      if (i >= 0 && p.whole) { const b = boxes()[i], q = b.getBoundingClientRect(); if (q.top < 100 || q.bottom > innerHeight - 110) b.scrollIntoView({ block: q.height > innerHeight / 2 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+    }, view.signal)
+  }
+  leave = time; listen()
+}
+
+// ---- A word, as other people say it.
+function sheet(w, line, from) {
+  document.getElementById('word')?.remove()
+  let shown = new AbortController()
+  const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), close = () => d.close()
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { sound.stop(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), meaning(w, line), h('h2', {}, tr('Real people saying it')), box),
+    h('div', { class: 'foot' }, other, button(tr('Close'), close)))
+  document.body.append(d); d.showModal(); d.scrollTop = 0
+  ask({ word: w.ur, known: web.known() }).then(found => {
+    // First someone else, and offline only what can be played.
+    const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
+    const show = () => {
+      sound.stop(); shown.abort(); shown = new AbortController(); box.replaceChildren(...l.length === 0 ? [quiet('Nobody says this in the recordings you can hear now.')] : [h('p', { class: 'quiet' }, count(l.length)),
+        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id); return h('div', { class: 'panel' }, scripts(e.line, { mark: e }), bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
+    }
+    if (l.length > 3) other.append(button(tr('Other examples'), () => { at = at + 3 < l.length ? at + 3 : 0; show(); d.scrollTop = 0 }))
+    show()
+  }).catch(() => box.replaceChildren(quiet('Hearing other people say it needs the internet the first time.')))
+}
+/** What is known about a word's meaning, from the app's own texts. A dictionary's entry belongs at the top of this: see "Words" in README.md. */
+function meaning(w, line) {
+  const m = web.meaning(w, line), only = web.settings().only, out = []
+  if (only) { if (m.simple) out.push(quiet('In simpler words'), scripts(m.simple)); else if (m.plainLine) out.push(quiet('The whole line, in simpler words'), scripts(m.plainLine)) }
+  else {
+    if (m.english) out.push(h('p', { lang: 'en' }, h('b', {}, m.english)))
+    else if (m.part) out.push(quiet("It's part of"), scripts(m.part))
+    else if (m.phrase) out.push(quiet('The same word in a phrase'), scripts(m.phrase))
+    if (m.lineEnglish) out.push(quiet('The whole line means'), h('p', { lang: 'en' }, m.lineEnglish))
+  }
+  return out.length ? h('div', { class: 'panel' }, out) : quiet('There is no meaning for this word here yet. Guess it from the lines below.')
+}
+
+// ---- Settings, offline and backups.
+function you() {
+  const s = web.settings(), again = () => { const y = scrollY; you(); scrollTo(0, y) }
+  const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', 'aria-label': tr('Restore'), onchange: async () => { const f = file.files[0]; file.value = ''; if (f) sure(await f.text()) } })
+  function sure(json) {
+    const d = h('dialog', { 'aria-label': tr('Replace progress?'), onclose: () => d.remove() }, h('div', {}, h('h2', {}, tr('Replace progress?')), h('p', {}, tr('Everything in this browser will be replaced by the backup.')),
+      h('div', { class: 'row' }, button(tr('Replace'), async () => { d.close(); try { web.restore(json); web.welcomed(); await tongues(); again(); said(tr('Backup restored.')) } catch { said(tr("That file isn't a Guftagu backup. Nothing was changed.")) } }, 'tonal'), button(tr('Keep current'), () => d.close()))))
+    document.body.append(d); d.showModal()
+  }
+  async function save() {
+    const f = new File([web.export()], 'guftagu-backup.json', { type: 'application/json' })
+    // An iPhone's Home Screen apps can't download, but can hand a file on.
+    if (apple && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {})
+    const url = URL.createObjectURL(f); h('a', { href: url, download: f.name }).click(); setTimeout(() => URL.revokeObjectURL(url), 1e4)
+  }
+  const kept = [...off.kept].filter(i => web.has(i)), size = kept.reduce((n, i) => n + web.row(i).bytes, 0), set = x => () => { web.show(x, !web.settings()[x]); again() }
+  page({ title: tr('Settings') },
+    h('section', { class: 'panel' }, h('h3', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Show the words in')), h('div', { class: 'row' }, chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), !s.only && chip(tr('Roman'), s.ro, set('ro'))),
+      h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.only, onchange: async e => { web.only(e.target.checked); await tongues().catch(() => {}); again() } }), h('span', {}, h('b', {}, tr('No English')), h('br'), h('span', { class: 'quiet' }, tr('No English and no roman letters anywhere'))))),
+    off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
+      h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge')), file),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits()))
+}
+const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('The link may be old, or the recording may have been taken out.')), link(tr('Go to the start'), '/', 'main'))
+
+// ---- Getting about.
+let leave = null   // what to do on the way out of a recording
+addEventListener('pagehide', () => leave?.())
+function route() {
+  sound.stop(); const p = here().replace(/\/$/, '') || '/', arg = p.split('/')[2]
+  leave?.(); leave = null
+  if (p === '/') { const s = web.settings(); if (s.welcomed) home(); else { Object.assign(first, { app: s.app, hi: s.readsHi, ur: s.readsUr }); welcome() } }
+  else if (p.startsWith('/r/')) return recording(arg)
+  else if (p.startsWith('/theme/')) theme(arg)
+  else if (p === '/all') all()
+  else if (p === '/you') you()
+  else lost()
+}
+const places = new Map()   // how far down each page was, for coming back to it
+async function go(to, instead = false) {
+  places.set(history.state?.n ?? 0, scrollY); const n = (history.state?.n ?? 0) + (instead ? 0 : 1)
+  history[instead ? 'replaceState' : 'pushState']({ n, inside: n > 0 }, '', to); await route(); scrollTo(0, 0); focus()
+}
+addEventListener('popstate', async () => { await route(); scrollTo(0, places.get(history.state?.n ?? 0) || 0) })
+addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return
+  e.preventDefault(); go(a.pathname + a.search)
+})
+for (const n of ['online', 'offline']) addEventListener(n, () => { if (web && !document.querySelector('dialog') && here() === '/' && web.settings().welcomed) home() })
+addEventListener('storage', e => { if (e.key === SAVED && e.newValue && web) { try { web.restore(e.newValue) } catch { } } })   // practice in another tab
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e })
+history.scrollRestoration = 'manual'
+
+const saved = store.get(SAVED), loaded = (async () => {
+  const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
+  let full = false
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } })
+  if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
+  await tongues()
+})()
+if (!saved) { const l = (navigator.language || '').slice(0, 2); if (l === 'hi' || l === 'ur') { first.app = l; first[l] = true } }
+if (!saved && here() === '/') { welcome(); loaded.catch(() => {}) }
+else loaded.then(route, e => { console.error(e); broken() })
+loaded.then(() => {
+  // Once the page is up: simpler wordings for meanings, and the pages themselves for offline use.
+  const later = window.requestIdleCallback || (f => setTimeout(f, 1500))
+  later(() => { if (!words) reading(A.urdu).then(t => { web.tongues(t); words = true }).catch(() => {}) })
+  if (!('serviceWorker' in navigator)) return
+  let touched = false; addEventListener('pointerdown', () => { touched = true }, { once: true })
+  navigator.serviceWorker.register('/sw.js').then(r => { if (r.waiting && navigator.serviceWorker.controller) { navigator.serviceWorker.addEventListener('controllerchange', () => { if (!touched) location.reload() }); r.waiting.postMessage('go') } }).catch(() => {})
+}, () => {})
