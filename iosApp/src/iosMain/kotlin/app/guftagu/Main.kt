@@ -22,7 +22,7 @@ import platform.darwin.dispatch_get_global_queue
 fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
         Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
-            Env(content, store, speaker, listener, voiceNote, clips, NoDownloadsYet(packs), packs, post, IPhone(packs), dictionary, listener::withMic, back)
+            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs), dictionary, listener::withMic, back)
         }
     }
 }
@@ -42,17 +42,27 @@ private object App {
     val listener = Listener()
     val voiceNote = VoiceNote()
     val clips = ClipPlayer()
+    private val network = Network()
+    /** One queue for as long as the app lives. */
+    val downloads = phoneDownloads(packs, CATALOG, runCatching { text("catalog.json") }.getOrNull(), runCatching { text("titles.txt") }.getOrNull(),
+        unmetered = { network.now.unmetered }, mobile = { network.now.mobile })
 
     init {
-        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); runCatching { packs.label(text("titles.txt")) } }
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); downloads.load() }
         on(UIApplicationDidEnterBackgroundNotification) { speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
         on(UIApplicationWillEnterForegroundNotification) {
             // A voice may have been installed while we were away.
             if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()
             post.go()
+            wake()
         }
         post.go()
+        // Not before the phone has said what the connection is: until then nothing is fetched.
+        network.start(::wake)
     }
+
+    /** Continues an unfinished download, and looks for new recordings if the learner asked for that. */
+    private fun wake() = store.settings.let { downloads.wake(it.keepUp, it.placesOff) }
 
     private fun on(news: String?, run: () -> Unit) { NSNotificationCenter.defaultCenter.addObserverForName(news, null, NSOperationQueue.mainQueue) { run() } }
 }
