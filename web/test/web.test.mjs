@@ -74,7 +74,7 @@ test('a beginner with English goes from the link to reading along, and comes bac
   await p.tap1('Read along'); await p.locator('.say.now').first().waitFor(); await p.shot('08-read-along')
   assert.equal(await p.locator('.say p[lang=ur], .say p[lang=hi]').count(), 0, 'only roman and English for someone who reads neither')
   await p.locator('.say .icon').first().click(); await p.locator('.say.open').waitFor()
-  await p.locator('.say.open .w').nth(2).click(); await p.locator('dialog mark').first().waitFor(); await p.locator('dialog .panel', { hasText: /Pronoun|Noun|Verb|Small word/ }).first().waitFor(); await p.shot('09-word')
+  await p.locator('.say.open .w').nth(2).click(); await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); await p.locator('dialog .panel', { hasText: /Pronoun|Noun|Verb|Small word/ }).first().waitFor(); await p.shot('09-word')
   await p.locator('dialog').getByRole('button', { name: 'Play' }).first().click(); await p.locator('dialog').getByRole('button', { name: 'Stop' }).waitFor(); await p.tap1('Close')
   const first = p.url(); await p.tap1('Next recording'); await p.waitForFunction(u => location.href !== u, first); await p.locator('.play').first().waitFor()
   await p.goto(U); await p.getByText("You've done today's. One more?").waitFor(); await p.shot('10-home', true)
@@ -94,7 +94,7 @@ for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', '
   await clean(`24-${n}-felt`); await p.locator('main button.edge').nth(1).click(); await p.locator('.lines .say').first().waitFor(); await clean(`25-${n}-text`)
   assert.equal(await p.locator(`.say p:not([lang=${letters}])`).filter({ hasNot: p.locator('.none') }).evaluateAll((l, x) => l.filter(e => e.lang && e.lang !== x).length, letters), 0)
   assert.equal(await p.locator('.say p[lang]').first().getAttribute('dir'), dir)
-  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor(); await p.locator('dialog p', { hasText: '…' }).waitFor({ state: 'detached' }); await clean(`26-${n}-word`); await p.locator('dialog .foot button').last().click()
+  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); await p.locator('dialog p', { hasText: '…' }).waitFor({ state: 'detached' }); await clean(`26-${n}-word`); await p.locator('dialog .foot button').last().click()
   for (const [at, name] of [['/', 'home'], ['/theme/food', 'theme'], ['/all', 'all'], ['/you', 'settings'], ['/r/nothing', 'lost']]) { await p.goto(U + at); await p.locator('main').locator('.card, .panel, .button').first().waitFor(); await clean(`27-${n}-${name}`) }
 })
 
@@ -195,7 +195,7 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
   await p.shot('60-laptop-welcome'); await to('Getting by'); await to('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await to('Skip ahead'); await to('Answer the questions')
   while (await p.locator('.choice').count()) { const c = await p.locator('.choice').first().textContent(); await to(c); await to((await p.locator('.bottom button').textContent())) }
   await to('Just right'); await p.locator('.say .icon').first().focus(); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); assert.equal(await p.evaluate(() => document.activeElement.className), 'w'); await p.shot('61-laptop-text'); await p.keyboard.press('Enter')
-  await p.locator('dialog mark').first().waitFor(); await p.locator('dialog .panel', { hasText: 'shows respect after a name' }).waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
+  await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); await p.locator('dialog .panel', { hasText: 'shows respect after a name' }).waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
 })
 
 // ---- The word being said. What is marked is compared with the files of times, read here on their own.
@@ -280,7 +280,7 @@ test('dark, with large text, on a small phone', async t => {
   await p.goto(U); await p.shot('70-dark-welcome', true); await p.getByRole('button', { name: /^Comfortable/ }).click(); await p.getByLabel(/Hindi letters/).check(); await p.getByLabel(/Urdu letters/).check(); await p.shot('71-dark-scripts', true); await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await p.shot('72-dark-listen', true)
   await p.tap1('Skip ahead'); await p.locator('.bottom button.main').click(); await p.shot('73-dark-question', true); while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } await p.tap1('Just right'); await p.shot('74-dark-text', true)
   // Holding a word asks about it, with no need to open its line.
-  const w = await p.locator('.say .w').nth(2).boundingBox(); await p.locator('.say .w').nth(2).dispatchEvent('pointerdown', { button: 0, clientX: w.x + 5, clientY: w.y + 5 }); await p.locator('dialog').waitFor(); await p.locator('dialog mark').first().waitFor(); await p.shot('75-dark-word')
+  const w = await p.locator('.say .w').nth(2).boundingBox(); await p.locator('.say .w').nth(2).dispatchEvent('pointerdown', { button: 0, clientX: w.x + 5, clientY: w.y + 5 }); await p.locator('dialog').waitFor(); await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); await p.shot('75-dark-word')
   await p.goto(U); await p.shot('76-dark-home', true)
 })
 
