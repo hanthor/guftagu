@@ -59,7 +59,7 @@ private val PARTS = listOf(
         when (part) {
             "do" -> {
                 Text(tr("Listen, and do it."), style = MaterialTheme.typography.titleLarge)
-                Heard(env, first!!, shown) { shown = true }
+                Heard(env, first!!, shown)
             }
             "say" -> {
                 val x = m.steps[at]; val mine = env.mine(x.doing)
@@ -70,7 +70,7 @@ private val PARTS = listOf(
             }
             else -> {
                 val x = m.slips[at]
-                Heard(env, first!!, shown) { shown = true }
+                Heard(env, first!!, shown)
                 Text(tr("Put him right. He's younger than you, so call him tum."), style = MaterialTheme.typography.titleLarge)
                 SayIt(env, x.right, shown)
                 if (shown) Answer(env, env.mine(x.right))
@@ -80,7 +80,7 @@ private val PARTS = listOf(
 }
 
 /** Something said to the learner, in writing only once they ask. */
-@Composable private fun Heard(env: Env, l: Line, all: Boolean, show: () -> Unit) {
+@Composable private fun Heard(env: Env, l: Line, all: Boolean) {
     var read by rememberSaveable(l.ro) { mutableStateOf(false) }
     Panel {
         if (read || all || !env.speaker.audible) Scripts(l, env.settings) else TextButton({ read = true }) { Text(tr("Show the text")) }
