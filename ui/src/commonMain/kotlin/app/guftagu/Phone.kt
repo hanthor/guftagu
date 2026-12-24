@@ -24,19 +24,14 @@ interface Phone {
     fun copy(text: String)
     /** What opens [word] in another app on the phone, or null if none would take it. */
     fun lookUp(word: String): (() -> Unit)?
-    /** Leads to where voices are installed. */
+    /** How to get a voice on this phone, as a text from urdu.txt. */
+    val voiceHelp: String get() = "Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text."
+    /** What the button that calls [installVoice] says, as a text from urdu.txt. */
+    val voiceButton: String get() = "Install a voice"
+    /** Leads to where voices are installed, or as near to it as the phone allows. */
     fun installVoice()
     /** Sets the reminders anew, after a backup has replaced the settings. */
     fun remind()
-}
-
-/** Sending votes on recordings, as the screens see it. */
-interface Posting {
-    val votes: Votes
-    val open: Boolean
-    fun yes()
-    fun no()
-    fun forget()
 }
 
 /** The app's typefaces, which each phone keeps in its own way. */

@@ -66,6 +66,8 @@ class IPhone(private val packs: Packs) : Phone {
     override fun copy(text: String) { UIPasteboard.generalPasteboard.string = text }
     /** An iPhone has no way to ask which apps know a word. */
     override fun lookUp(word: String): (() -> Unit)? = null
+    override val voiceHelp get() = Prompts.VOICE
+    override val voiceButton get() = Prompts.SETTINGS
     /** Voices are added in the phone's settings. An app may only open its own page there. */
     override fun installVoice() {
         NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null) }

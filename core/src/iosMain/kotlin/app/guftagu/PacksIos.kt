@@ -26,8 +26,8 @@ fun phonePacks(times: (String) -> String? = { null }) = Packs(outOfBackup("packs
 fun phoneDownloads(packs: Packs, catalog: String, bundled: String?, titles: String?, unmetered: () -> Boolean, mobile: () -> Boolean) =
     Downloads(packs, catalog, outOfBackup("downloads") / "downloads.json", bundled, unmetered, mobile, titles = titles)
 
-/** The app's own folder [name]. What is in it can be downloaded again, so it stays out of the phone's backup, as on Android. */
-private fun outOfBackup(name: String): Path {
+/** The app's own folder [name], for what stays out of the phone's backup, as on Android: what can be downloaded again, and the votes. */
+internal fun outOfBackup(name: String): Path {
     val support = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String
     val dir = support.toPath() / name
     FileSystem.SYSTEM.createDirectories(dir)

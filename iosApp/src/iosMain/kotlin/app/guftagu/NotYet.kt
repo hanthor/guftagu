@@ -21,12 +21,3 @@ class NoDownloadsYet(private val packs: Packs) : Downloading {
     override fun go() {}
     override fun said(e: Throwable) = Packs.said(e)
 }
-
-/** Stands in until the iPhone can send votes. */
-object NoVotesYet : Posting {
-    override val votes = Votes(null) {}
-    override val open = false
-    override fun yes() {}
-    override fun no() {}
-    override fun forget() {}
-}

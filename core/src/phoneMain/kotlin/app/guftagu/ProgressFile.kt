@@ -20,8 +20,14 @@ fun storeIn(file: Path, today: () -> Long = ::deviceDay): Store {
             fs.atomicMove(file, generateSequence(1) { it + 1 }.map { folder / "$name-unread-$it.json" }.first { !fs.exists(it) })
             spoilt = false
         }
-        val fresh = folder / "${file.name}.new"
-        fs.write(fresh) { writeUtf8(json) }
-        fs.atomicMove(fresh, file)
+        replace(file, json)
     } }.also { spoilt = if (text == null) fs.exists(file) else it.unread }
+}
+
+/** Writes [text] to [file]. If that is cut short, what was there stays whole. */
+internal fun replace(file: Path, text: String) {
+    val fs = FileSystem.SYSTEM
+    val fresh = file.parent!! / "${file.name}.new"
+    fs.write(fresh) { writeUtf8(text) }
+    fs.atomicMove(fresh, file)
 }

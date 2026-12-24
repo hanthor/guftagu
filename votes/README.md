@@ -38,7 +38,7 @@ You need Node 22 and a free Cloudflare account. All of this is typed in this fol
    ```
 7. In the Cloudflare dashboard, open the Worker's settings and check that invocation logs and traces are off.
 8. Before a version of the app with votes goes out, check [the privacy policy](../docs/privacy.md) and the [Play Store answers](../store/README.md).
-9. Put the address in `VOTES` at the top of `app/src/main/java/app/guftagu/Post.kt`, and release.
+9. Put the address in `VOTES` at the top of `core/src/phoneMain/kotlin/app/guftagu/Posting.kt`, which both phones use, and release.
 
 **After publishing new packs,** run `python3 known.py <folder of all packs>`, commit `known.sql`, and load it as in step 4. Until then, votes on new recordings are ignored.
 

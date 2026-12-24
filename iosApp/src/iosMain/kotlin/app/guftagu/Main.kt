@@ -22,7 +22,7 @@ import platform.darwin.dispatch_get_global_queue
 fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
         Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
-            Env(content, store, speaker, listener, voiceNote, clips, NoDownloadsYet(packs), packs, NoVotesYet, IPhone(packs), dictionary, listener::withMic, back)
+            Env(content, store, speaker, listener, voiceNote, clips, NoDownloadsYet(packs), packs, post, IPhone(packs), dictionary, listener::withMic, back)
         }
     }
 }
@@ -35,6 +35,8 @@ private object App {
     val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
     /** The phone's own backup takes this along. */
     val store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json")
+    /** Votes on recordings. Nothing is sent until the learner says yes. */
+    val post = phonePost(store)
     val packs = phonePacks { id -> runCatching { text("assets/times/$id.txt") }.getOrNull() }
     val speaker = Speaker { store.settings.voice }
     val listener = Listener()
@@ -44,8 +46,12 @@ private object App {
     init {
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); runCatching { packs.label(text("titles.txt")) } }
         on(UIApplicationDidEnterBackgroundNotification) { speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
-        // A voice may have been installed while we were away.
-        on(UIApplicationWillEnterForegroundNotification) { if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect() }
+        on(UIApplicationWillEnterForegroundNotification) {
+            // A voice may have been installed while we were away.
+            if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()
+            post.go()
+        }
+        post.go()
     }
 
     private fun on(news: String?, run: () -> Unit) { NSNotificationCenter.defaultCenter.addObserverForName(news, null, NSOperationQueue.mainQueue) { run() } }

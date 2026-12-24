@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontFamily
@@ -30,6 +32,7 @@ class SharedScreensTest {
     private val font = { name: String -> app.resolve("res/font/$name.ttf") }
     private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
     private val content = Content { app.resolve("assets/$it").readText() }
+    private val words = Words(app.resolve("assets/urdu.txt").readText())
     private val phone = FakePhone()
     private val store = Store(null, { 20810 }) {}.apply { update { it.copy(level = 2, welcomed = true) } }
     private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
@@ -38,8 +41,8 @@ class SharedScreensTest {
     private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
         lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }, { it() }) { left++ }
 
-    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, screen: @Composable () -> Unit) = setContent {
-        CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides Tongue(Words(app.resolve("assets/urdu.txt").readText()), false, false)) {
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), screen: @Composable () -> Unit) = setContent {
+        CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
             GuftaguTheme(fonts, dark) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { Surface(color = MaterialTheme.colorScheme.background) { screen() } } }
         }
     }
@@ -47,7 +50,7 @@ class SharedScreensTest {
 
     /** Goes over one screen in both themes with text half as large again. [last] stands at its end and must be reachable, inside the screen's width. */
     private fun holdsUp(name: String, last: String, screen: @Composable () -> Unit) = listOf(false, true).forEach { dark -> runComposeUiTest {
-        show(dark, 1.5f, screen)
+        show(dark, 1.5f, screen = screen)
         val picture = onNodeWithTag("screen").captureToImage()
         ImageIO.write(picture.toAwtImage(), "png", File("build/screens/$name-${if (dark) "dark" else "light"}.png").apply { parentFile.mkdirs() })
         val corner = picture.toPixelMap()[2, 2]
@@ -93,6 +96,29 @@ class SharedScreensTest {
         tap("Restore"); tap("Replace"); onNodeWithText("Backup restored.").assertExists()
         assertEquals(8, store.settings.newPerDay); assertEquals(1, phone.reminded)
         phone.file = null; tap("Restore"); onNodeWithText("Couldn't open that file.").assertExists()
+    }
+
+    /** Every text on Today and Progress, where the help with voices stands. */
+    private fun shown(tongue: Tongue): List<String> = listOf<@Composable () -> Unit>({ Today(env, Modifier) {} }, { ProgressTab(env, Modifier) {} }).flatMap { screen ->
+        var texts = emptyList<String>()
+        runComposeUiTest {
+            show(tongue = tongue, screen = screen)
+            texts = onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
+            assertEquals(1, texts.count { it == tongue.say(phone.voiceHelp) }, "the help on one of the screens"); assertTrue(tongue.say(phone.voiceButton) in texts); assertTrue(tongue.say("Check again") in texts)
+        }
+        texts
+    }
+    @Test fun `help with voices is in the phone's own words`() {
+        phone.voiceHelp = Prompts.VOICE; phone.voiceButton = Prompts.SETTINGS
+        val google = listOf("Google", "گوگل", "गूगल")
+        for (tongue in listOf(Tongue(words, false, false), Tongue(words, true, false), Tongue(words, true, true))) {
+            val texts = shown(tongue)
+            assertTrue(texts.none { t -> google.any { it in t } }, "$texts"); assertFalse(tongue.say("Install a voice") in texts)
+            if (tongue.urduOnly) assertTrue(texts.none { it == Prompts.VOICE || it == Prompts.SETTINGS }, "English in Urdu only")
+        }
+    }
+    @Test fun `help with voices stays as it was on Android`() {
+        assertTrue("Speech Services by Google" in phone.voiceHelp); assertTrue("Install a voice" in shown(Tongue(words, false, false)))
     }
 
     @Test fun `a report's text survives being put in a web address`() {
@@ -144,6 +170,7 @@ internal class FakePhone : Phone {
     override fun share(text: String) = true
     override fun copy(text: String) {}
     override fun lookUp(word: String) = null
+    override var voiceHelp = super.voiceHelp; override var voiceButton = super.voiceButton
     override fun installVoice() {}
     override fun remind() { reminded++ }
 }

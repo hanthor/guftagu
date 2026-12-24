@@ -15,6 +15,14 @@ class UrduTextTest {
         }
     }
 
+    @Test fun iPhoneVoiceHelpHasBothScripts() {
+        val words = Words(file)
+        for (en in listOf(Prompts.VOICE, Prompts.SETTINGS)) {
+            assertTrue(words.find(en, devanagari = false).orEmpty().any { it in '\u0621'..'\u06d3' }, "no Urdu script: $en")
+            assertTrue(words.find(en, devanagari = true).orEmpty().any { it in '\u0900'..'\u097f' }, "no Devanagari: $en")
+        }
+    }
+
     @Test fun noLatinLetterInEitherScript() {
         val latin = Regex("[A-Za-z\\u00C0-\\u024F]")
         val lines = file.lines().filter { it.isNotBlank() && !it.startsWith("#") }

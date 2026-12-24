@@ -20,6 +20,7 @@ class CoreTest {
         need += content.phrases.keys
         need += listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun") + Grade.entries.map { it.label } + Nudge.entries.map { it.title }
         need += Regex("-> \"([^\"]+)\"").findAll(File("../ui/src/commonMain/kotlin/app/guftagu/Ui.kt").readText().substringAfter("fun ReadsPicker").substringBefore("fun ScriptPicker")).map { it.groupValues[1] }.toList().also { assertEquals(4, it.size) }
+        need += Regex("val voice(?:Help|Button): String get\\(\\) = \"([^\"]+)\"").findAll(File("../ui/src/commonMain/kotlin/app/guftagu/Phone.kt").readText()).map { it.groupValues[1] }.toList().also { assertEquals(2, it.size) }
         // Fixed texts in the code itself.
         val call = Regex("""(?:\btr|Quiet|Primary|Page|Step|Fact|Entry|PlayBar)\((?:if \([^"]*\) )?"((?:[^"\\$]|\\.)+)"(?:,|\)| else "((?:[^"\\$]|\\.)+)")""")
         listOf("src/main/java", "../core/src/commonMain", "../ui/src/commonMain").flatMap { File(it).walk() }.filter { it.extension == "kt" }.forEach { f -> call.findAll(f.readText()).forEach { m -> need += m.groupValues.drop(1).filter { it.isNotEmpty() }.map { it.replace("\\'", "'") } } }
