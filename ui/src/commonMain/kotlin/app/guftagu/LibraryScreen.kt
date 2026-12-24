@@ -130,6 +130,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val next = Course.ahead(Course.plan(env.content, env.library, s).clip, all, aim, s)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim) }
+    if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     (env.content.course.map { it.id to it.title } + (Course.OTHER to "Everything else")).forEach { (id, title) ->
         val list = about(env, id)

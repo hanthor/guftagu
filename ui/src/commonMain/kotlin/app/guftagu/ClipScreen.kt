@@ -38,7 +38,7 @@ const val LEAD = 0.1f
     if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
 }
 
-@Composable private fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+@Composable fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val now by remember(seg) { derivedStateOf { env.clips.playing && env.clips.position in seg.start..seg.end } }
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }

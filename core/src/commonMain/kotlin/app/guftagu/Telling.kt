@@ -5,10 +5,10 @@ enum class Slip(val label: String) { STUCK("I got stuck"), ENGLISH("I used Engli
 data class Mark(val at: Float, val slip: Slip)
 
 /**
- * A minute or two of the learner talking, recorded and kept until they delete it. [topic] is the number of a speaking topic, or -1 for their day.
+ * A minute or two of the learner talking, recorded and kept until they delete it. [topic] is the number of a speaking topic, or -1 for their day or for a question others answered, whose id is [round].
  * [text] is what they said, written down; [byPhone] when the phone's speech recognition helped. [first] is the telling this one repeats, or 0. [rest] when they'd rather not say it again.
  */
-data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: Int = -1, val marks: List<Mark> = emptyList(), val text: String = "", val byPhone: Boolean = false, val first: Int = 0, val rest: Boolean = false) {
+data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: Int = -1, val marks: List<Mark> = emptyList(), val text: String = "", val byPhone: Boolean = false, val first: Int = 0, val rest: Boolean = false, val round: String = "") {
     /** The name under which the recording is stored. */
     val file get() = "day/$id"
     fun count(s: Slip) = marks.count { it.slip == s }

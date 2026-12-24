@@ -96,7 +96,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
 }
 
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
-private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
+private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell", "round")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaking?> { null }
 /** The recordings' player, for the same. */

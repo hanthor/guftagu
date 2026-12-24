@@ -223,6 +223,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
         TellAgain(env, open)
+        remember(env.library, s.finished.toMap()) { Rounds.today(Rounds.all(c, env.library, env.aim), s) }?.let { if (it.key in s.finished) null else it }?.let { RoundCard(env, it, open) }
         plan.unit?.let { UnitCard(env, it, open) }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)

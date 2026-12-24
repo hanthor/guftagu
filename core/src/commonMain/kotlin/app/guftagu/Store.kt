@@ -194,7 +194,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
-            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })) }),
+            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) } }),
         "looked" to array(looked),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
@@ -221,7 +221,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
         val tol = o["told"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
             Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
-                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest")) } }
+                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "") } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,

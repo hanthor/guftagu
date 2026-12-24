@@ -106,6 +106,9 @@ class Content(read: (String) -> String) {
         }
     }
 
+    /** Questions that several people answer, for [Rounds]. */
+    val prompts = blocks(read("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
+
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 

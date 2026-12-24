@@ -137,6 +137,8 @@ class MainActivity : ComponentActivity() {
                             "topic" -> TopicScreen(env, arg.toInt(), go)
                             "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
                             "told" -> ToldScreen(env, arg.toInt(), go)
+                            "round" -> RoundScreen(env, arg, go)
+                            "rounds" -> RoundsScreen(env, go)
                             "tellings" -> TellingsScreen(env, go)
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }

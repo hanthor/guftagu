@@ -1509,3 +1509,38 @@ This browser isn't saving your progress. Private windows don't. | یہ براؤ�
 # Why the iPhone app asks for a permission (Prompts.kt)
 Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked. | یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔ | यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।
 Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।
+# Rounds
+I got the gist | مطلب سمجھ میں آ گیا | मतलब समझ में आ गया
+I got a little | تھوڑا سا سمجھ میں آیا | थोड़ा सा समझ में आया
+I got lost | سمجھ میں نہیں آیا | समझ में नहीं आया
+Much the same as before | تقریباً وہی بات | तक़रीबन वही बात
+Something different | کچھ الگ بات | कुछ अलग बात
+One question, several voices | ایک سوال، کئی آوازیں | एक सवाल, कई आवाज़ें
+%d people answer it, and then you do. | %d لوگ جواب دیتے ہیں، پھر آپ کی باری۔ | %d लोग जवाब देते हैं, फिर आपकी बारी।
+About %d min | تقریباً %d منٹ | तक़रीबन %d मिनट
+Listen to them | ان کی سنیے | इनकी सुनिए
+Several people answer the same question. The words come round again, so each one is easier than the last. Then you answer it yourself. | کئی لوگ ایک ہی سوال کا جواب دیتے ہیں۔ لفظ بار بار آتے ہیں، اس لیے ہر جواب پچھلے سے آسان لگتا ہے۔ پھر آپ خود جواب دیجیے۔ | कई लोग एक ही सवाल का जवाब देते हैं। लफ़्ज़ बार-बार आते हैं, इसलिए हर जवाब पिछले से आसान लगता है। फिर आप ख़ुद जवाब दीजिए।
+There aren't enough answers at your level on this phone yet. More recordings will bring some. | ابھی اس فون پر آپ کے لائق کافی جواب نہیں ہیں۔ اور ریکارڈنگ لینے سے مل جائیں گے۔ | अभी इस फ़ोन पर आपके लायक़ काफ़ी जवाब नहीं हैं। और रिकॉर्डिंग लेने से मिल जाएँगे।
+%d voices | %d آوازیں | %d आवाज़ें
+These recordings aren't on the phone any more. | یہ ریکارڈنگ اب فون پر نہیں ہیں۔ | ये रिकॉर्डिंग अब फ़ोन पर नहीं हैं।
+Listen to the first | پہلا جواب سنیے | पहला जवाब सुनिए
+Next voice | اگلی آواز | अगली आवाज़
+That's everyone | سب کی سن لی | सबकी सुन ली
+Answer it yourself | اب آپ جواب دیجیے | अब आप जवाब दीजिए
+%d people answer this. Listen for what each of them says, and don't worry about every word. | %d لوگ اس کا جواب دیتے ہیں۔ دھیان دیجیے کہ ہر ایک کیا کہتا ہے، اور ہر لفظ کی فکر نہ کیجیے۔ | %d लोग इसका जवाब देते हैं। ध्यान दीजिए कि हर एक क्या कहता है, और हर लफ़्ज़ की फ़िक्र न कीजिए।
+They were asked it in more formal words. The answers are real, so expect restarts and slips. | ان سے یہ سوال زیادہ رسمی لفظوں میں پوچھا گیا تھا۔ جواب اصلی ہیں، اس لیے کہیں کہیں لوگ اٹکیں گے۔ | उनसे यह सवाल ज़्यादा रस्मी लफ़्ज़ों में पूछा गया था। जवाब असली हैं, इसलिए कहीं-कहीं लोग अटकेंगे।
+Voice %d of %d | آواز %d، کل %d | आवाज़ %d, कुल %d
+What did you catch? | آپ کیا سمجھے؟ | आप क्या समझे?
+Beside the others, what did they say? | باقی لوگوں کے مقابلے میں انہوں نے کیا کہا؟ | बाक़ी लोगों के मुक़ाबले में इन्होंने क्या कहा?
+Play it once more, slower if you like. Then look at the words. | ایک بار اور سنیے، چاہیں تو آہستہ۔ پھر لفظ دیکھیے۔ | एक बार और सुनिए, चाहें तो आहिस्ता। फिर लफ़्ज़ देखिए।
+What would you say? | آپ کیا کہیں گے؟ | आप क्या कहेंगे?
+Words more than one of them used | لفظ جو ایک سے زیادہ لوگوں نے کہے | लफ़्ज़ जो एक से ज़्यादा लोगों ने कहे
+Hold a word to see what it means or to keep it. Use one or two of them if they fit. | مطلب دیکھنے یا رکھنے کے لیے لفظ کو دبائے رکھیے۔ موقع ہو تو ایک دو لفظ آپ بھی کہیے۔ | मतलब देखने या रखने के लिए लफ़्ज़ को दबाए रखिए। मौक़ा हो तो एक-दो लफ़्ज़ आप भी कहिए।
+Hear one again | کسی کو پھر سنیے | किसी को फिर सुनिए
+Hear how different people answer it, then answer it yourself | سنیے کہ الگ الگ لوگ کیا جواب دیتے ہیں، پھر خود جواب دیجیے | सुनिए कि अलग-अलग लोग क्या जवाब देते हैं, फिर ख़ुद जवाब दीजिए
+Now you | اب آپ | अब आप
+Words the others used | لفظ جو اوروں نے کہے | लफ़्ज़ जो औरों ने कहे
+hamaare yahaan to | ہمارے یہاں تو | हमारे यहाँ तो
+mere khayaal se | میرے خیال سے | मेरे ख़याल से
+ek baar yeh hua ki | ایک بار یہ ہوا کہ | एक बार यह हुआ कि
+zyaada tar | زیادہ تر | ज़्यादातर

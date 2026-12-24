@@ -30,6 +30,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves", or to send votes if you turn those on. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today every other day, and the Library lists every question your downloads can answer.
+
 **Poor recordings** can be hidden with a reason. Now and then the app asks whether someone was just talking or reading aloud, and offers fewer that sound read. If you turn on **Vote on the recordings** under Progress, your answers also help choose recordings for everyone. It is off until you say yes; [the privacy policy](docs/privacy.md) lists what is sent.
 **The library** opens each theme with about ten recordings that suit you, the easiest first. Each has a short title, says how hard it is for you and names a new word or two. All the others are one tap further, with a search by word or title in any script.
 
