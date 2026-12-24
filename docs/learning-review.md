@@ -100,7 +100,9 @@ That beats "natural or not?" or "good or bad?", which mix up the voice, the soun
 
 **As built.** A word is kept by pressing and holding it, since a tap already plays the line. The page is in the Library, next to Real voices, because that's where people look for things they've saved; Progress is for figures and settings. Kept words take up to three in four of the day's new cards, so the course still moves. "Known" means recalled on a later day than the last time, and only then is a sentence asked for. It returns the next day with the word left out, and after the answer someone else says the word too.
 
-**What's thin:** the app has its own meaning only for the words in its lists, about 60. For others it can show the English of the whole line (built-in recordings, phrases), or a phrase with the same word. For most words from downloaded recordings it has nothing, and says so. The Wiktionary data above would fix that.
+**The dictionary, as built.** About 11,900 headwords from Wiktionary, with their forms, in a file of their own under CC BY-SA 4.0. Of the words people say in the recordings, 96 in 100 now have a meaning. Nearly all of the 1,000 words said most do, 90% of the next thousand, and just over half of the rarest. What's missing is mostly English words said in Urdu, names and single letters. A word's page follows the steps above, with real people's sentences first and English last. "Also said" gives the Hindi or Urdu twin without saying that either is better.
+
+**How good is it?** Samples of 50 frequent words, read by eye by the assistant that built it and not by a speaker, had 0 to 3 wrong words or meanings each, so expect about 3 in 100. The usual causes are a word misheard in the transcript and two words spelled alike. About 140 entries, mostly English loans such as *delivery*, are the app's own, marked as unchecked on their page. A teacher should read those first.
 
 ### 3. A level that becomes yours
 

@@ -29,7 +29,7 @@ class DictionaryTest {
         }
         // Our own entries stay few, and everything rude in English carries a label.
         assertTrue(book.heads.count { it.ours } < 160)
-        val rude = Regex("\\b(fuck|cunt|whore|slut|bastard|arse|shit|faggot|nigger)", RegexOption.IGNORE_CASE)
+        val rude = Regex("\\b(fuck|cunt|whore|slut|bastard|arse|shit|faggot|nigger)\\b", RegexOption.IGNORE_CASE)
         assertEquals(emptyList(), book.heads.filter { h -> h.parts.any { p -> p.senses.any { rude.containsMatchIn(it.text) && !it.rude } } }.map { it.id })
     }
 
@@ -51,6 +51,12 @@ class DictionaryTest {
         assertNotNull(book.search("water").first().gloss); assertNull(book.search("paani").first().gloss)
         // A rude word is found by itself, not by its English.
         assertTrue(book.search("bastard").none { it.gloss != null })
+    }
+
+    @Test fun formsAreShownOnce() {
+        val f = find("خوشی", "ख़ुशी")!!; val shown = f.part.shown(f.head.line)
+        assertTrue("ख़ुशियां" in shown && "खुशियां" !in shown && "खुशी" !in shown, "$shown")
+        assertTrue(book.heads.none { h -> h.parts.any { p -> p.shown(h.line).size > 6 } })
     }
 
     @Test fun synonymsAreOtherWords() {

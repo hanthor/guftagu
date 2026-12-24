@@ -105,7 +105,7 @@ def gender(e, senses):
     return 'mf' if len(got) == 2 else next(iter(got), '')
 
 # Glosses that only point at another entry: "nuqtaless form of ख़ुश (xuś)", "synonym of अगर (agar, “if”)", "plural of ادب (adab);: greetings".
-POINTS = re.compile(r'^(?:an? )?(?P<how>[\w /-]*?(?:form|spelling|synonym|inflection|plural|singular|genitive|imperative|indicative|variant|emphatic|ellipsis|participle|stem|hyperforeignism)[\w /-]*) of (?P<to>[\u0600-\u06ff\u0900-\u097f\u064b-\u0670 -]+?)\s*(?:\((?P<said>[^)]*)\))?(?P<rest>\s*[;:,-].*)?$')
+POINTS = re.compile(r'^(?:an? )?(?P<how>[\w /-]*?(?:form|spelling|synonym|inflection|plural|singular|genitive|imperative|indicative|variant|emphatic|ellipsis|participle|stem|hyperforeignism)[\w /-]*) of (?P<to>[\u0600-\u06ff\u0900-\u097f\u064b-\u0670 -]+?)\s*(?:\((?P<said>[^)]*)\))?(?P<rest>\s*[;:,].*|\s+-\s.*)?$')
 GRAMMAR = re.compile(r'\b(stem|singular|plural|participle|infinitive|indicative|imperative|subjunctive|oblique|vocative|perfective|perfect|conjunctive|genitive|masculine|feminine|person)\b')
 def pointed(gloss):
     """(kind, headword, meaning given on the spot) if a gloss only points elsewhere."""
@@ -159,6 +159,11 @@ def read(path, lang):
                 if k: x.forms.add((own, k, ro[i].strip() if i < len(ro) else ''))
         if x.kind == 'suf' and not x.senses: continue
         out.append(x)
+    # Wiktionary has the forms of ख़ुशी only at the name Khushi: they are those of the noun "happiness" too.
+    word = lambda x: ((x.hi if lang == 'Hindi' else x.ur) or [''])[0]
+    tables = {word(x): x for x in out if x.kind == 'name' and x.table}
+    for x in out:
+        if x.kind == 'n' and not x.table and word(x) in tables: x.forms |= tables[word(x)].forms
     return out
 
 # ---- Entries: one spelling of a word, with everything it can be.
@@ -360,8 +365,9 @@ def pick(best, entries, chosen):
         for h in e.hi: by[hi_key(h)].append(e)
     found = {}
     for f, (h, kind, *word) in want.items():
-        found[f] = next((e, p) for e in by[hi_key(h)] for p in e.parts.values() if p.kind == kind and (not word or any(word[0] in s[0] for s in p.senses)))
+        found[f] = next((e, p) for e in by[hi_key(h)] for p in e.parts.values() if p.kind == kind and (not word or any(re.search(rf'\b{word[0]}\b', s[0]) for s in p.senses)))
         e, p = found[f]
+        if word: p.senses.sort(key=lambda s: not re.search(rf'\b{word[0]}\b', s[0]))   # the meaning that was chosen goes first
         for g, _ in ((g, 0) for s, g, _ in p.forms if s == 'hi' and g == f): break
         else: p.forms.add(('hi', f, ''))
     return found
@@ -377,7 +383,7 @@ def app_roman(hi, ro):
     r = r.replace('ch', 'CHH').replace('c', 'ch').replace('CHH', 'chh')
     for a, b in (('s\u0301', 'sh'), ('s\u030c', 'sh'), ('z\u030c', 'zh'), ('s\u0323', 'sh'), ('g\u0307', 'gh'), ('x', 'kh'), ('r\u0323', 'd'), ('r\u0325', 'ri'), ('r\u0301', 'ri'), ('a\u0304', 'aa'), ('i\u0304', 'ee'), ('u\u0304', 'oo')): r = r.replace(a, b)
     r = re.sub('[^a-z -]', '', r.lower()).replace('ie', 'iye')
-    r = re.sub('ee$', 'i', re.sub('aa$', 'a', r)) if len(r) > 2 else r
+    r = re.sub('[a-z]{3,}', lambda m: re.sub('ee$', 'i', re.sub('aa$', 'a', m[0])), r)
     return '' if r == by_ear(hi) else r
 
 SHOWN = 5   # meanings kept for one part of speech
@@ -401,7 +407,7 @@ def write(entries, best, every, chosen, out):
     # What a learner may look for: everything heard, and other words with both spellings that aren't only names, rarities or numerals.
     def wanted(e):
         if not e.ur and e.weight <= 0 or not hi_key(e.head('hi')) or re.search('[०-९]', e.head('hi')): return False
-        if getattr(e, 'ours', False) or e.weight > .5: return True
+        if getattr(e, 'ours', False) or e.weight > .5 or any(e is x for x, _ in picked.values()): return True
         good = [p for p in e.list if p.kind not in ('name', 'suf') and any(label(s) not in ('old', 'rare', 'vulgar', 'slur', 'insult') for s in p.senses)]
         return bool(good) and len(e.head('hi').split()) <= 3
     keep = sorted((e for e in entries if wanted(e)), key=lambda e: (-round(e.weight, 1), hi_key(e.head('hi'))))
@@ -441,7 +447,7 @@ def write(entries, best, every, chosen, out):
         o.write(HEADER)
         for e in keep:
             H = e.head('hi'); U = written.get(H) or e.head('ur') or SURE.get(H) or next((u for (u, h), _ in every.most_common() if h == hi_key(H) and ' ' not in u and bones(u) == bones(h)), '') or by_rule(H)
-            ro = next((r for r in (app_roman(H, e.ro.get(l, '')) for l in ('Hindi', 'Urdu')) if r), '') if 'Hindi' not in e.ro else app_roman(H, e.ro['Hindi'])
+            ro = next((r for r in (app_roman(H, e.ro.get(l, '')) for l in ('Hindi', 'Urdu')) if r), '') if 'Hindi' not in e.ro else app_roman(H, e.ro['Hindi'][:-1] if e.ro['Hindi'].endswith('a') and e.ro['Hindi'][:-1] == e.ro.get('Urdu', '').strip('’‘ʿ') else e.ro['Hindi'])
             parts = []
             for p in e.list:
                 heard = lambda s, k: e.weight > .5 and not re.search('(वाल[ाीे]ं?|इयो|इयेगा|येगा|एंग|ीं|ो)$|(یو|ییگا)$', k) or (s, k) in used
@@ -450,7 +456,7 @@ def write(entries, best, every, chosen, out):
                 name = ('*' if getattr(e, 'ours', False) else '') + p.kind + (' ' + p.gender if p.gender else '')
                 parts.append('#'.join([name] + [(f'[{label(s)}]' if label(s) else '') + tidy(s[0]) for s in order(p.senses)]) + '~' + ' '.join(hi) + '~' + ' '.join(ur))
             like = sorted(e.like, key=lambda x: at[x])[:6]; near = [x for x in known(e.near, e) if x not in like][:6]
-            o.write('\t'.join([U, unicodedata.normalize('NFC', H).lstrip('-'), ro, '|'.join(parts), ','.join(x.head('hi') for x in like), ','.join(x.head('hi') for x in near)]) + '\n')
+            o.write('\t'.join([U.replace('ي', 'ی').replace('ك', 'ک'), unicodedata.normalize('NFC', H).lstrip('-'), ro, '|'.join(parts), ','.join(x.head('hi') for x in like), ','.join(x.head('hi') for x in near)]) + '\n')
     return keep
 def build(hindi, urdu, folder, out):
     said, every = corpus(folder); chosen = choices()

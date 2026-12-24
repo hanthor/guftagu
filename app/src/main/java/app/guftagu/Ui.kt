@@ -43,7 +43,7 @@ val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bo
 
 /** Everything a screen needs, passed down once. */
 class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs, val post: Post,
-          val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
+          val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
@@ -53,8 +53,11 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     val library get() = packs.heard(settings, store.away)
     /** The app's own recordings, less the ones reported as faulty. */
     val clipsBuiltIn get() = store.away.let { h -> content.clips.filter { it.id !in h } }
-    /** A word the learner wants to hear real people say, cut from the line it stood in. */
-    var word by mutableStateOf<Asked?>(null)
+    /** The words the learner has opened, one from the page of another. The last is on screen. */
+    val asked = mutableStateListOf<Asked>()
+    fun ask(a: Asked) { speaker.stop(); clips.stop(); asked += a }
+    /** Leaves the word on screen for the one before it, if any. */
+    fun answered() { speaker.stop(); clips.stop(); asked.removeLastOrNull() }
     /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
     val teaching get() = settings.teacher && speaker.audible
@@ -80,8 +83,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
-/** A word in each script, the line it was cut from, and the recording, if it was said in one. */
-class Asked(val word: Line, val line: Line, val from: Example? = null)
+/** A word in each script, the line it was cut from, and the recording, if it was said in one. [found] is its entry, where that's already known, and [steps] what of it is open. */
+class Asked(val word: Line, val line: Line, val from: Example? = null, val found: Found? = null, val steps: Steps = Steps())
 /** What pressing and holding a word does. */
 val LocalAsk = staticCompositionLocalOf<((Asked) -> Unit)?> { null }
 /** The part of a recording whose text this is. */
@@ -205,15 +208,15 @@ val LocalSaid = compositionLocalOf<Example?> { null }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, back: (() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
     Scaffold(
         topBar = {
             Column {
                 TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
-                    IconButton(env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
-                    actions = { env.told?.takeIf { env.teaching }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
+                    IconButton(back ?: env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
+                    actions = { env.told?.takeIf { env.teaching && back == null }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
                 if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
                 if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) {

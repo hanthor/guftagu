@@ -30,7 +30,7 @@ pick | दी | देना v
 pick | दिए | देना v
 pick | लिया | लेना v
 pick | ली | लेना v
-pick | सर | सर n
+pick | सर | सर n sir
 pick | बोल | बोलना v
 pick | सकता | सकना v
 pick | सकती | सकना v
@@ -98,7 +98,6 @@ pick | लगे | लगना v
 pick | बना | बनाना v
 pick | दौरान | दौरान adv
 pick | ख़ूब | ख़ूब adj
-pick | आम | आम adj
 pick | अच्छा | अच्छा adj
 pick | मेल | मेल n
 pick | किस | कौन pron
@@ -121,20 +120,22 @@ pick | ये | ये pron
 pick | यह | यह pron
 pick | उन | वह pron
 pick | उस | वह pron
+pick | उसकी | उसका pron
+pick | उनकी | उनका pron
 pick | इन | यह pron
 pick | इस | यह pron
 pick | उन्हें | वह pron
 pick | इन्हें | यह pron
 pick | इसको | यह pron
-pick | इसके | यह pron
-pick | इसकी | यह pron
-pick | इसका | यह pron
+pick | इसके | इसका pron
+pick | इसकी | इसका pron
+pick | इसका | इसका pron
 pick | इसे | यह pron
 pick | इससे | यह pron
 pick | इसमें | यह pron
-pick | इनका | यह pron
-pick | इनके | यह pron
-pick | इनकी | यह pron
+pick | इनका | इनका pron
+pick | इनके | इनका pron
+pick | इनकी | इनका pron
 pick | इनको | यह pron
 pick | इनसे | यह pron
 pick | इनमें | यह pron
@@ -167,6 +168,7 @@ form | السلام | अस्सलाम | सलाम अलैकुम
 form | علیکم | अलैकुम | सलाम अलैकुम
 form | وعلیکم | वअलैकुम,वालेकुम | वालेकुम अस्सलाम
 form | انشاء,ان شاء | इंशा,इंशाअल्लाह | इंशाल्लाह
+form | ماشاء,ما شاء,ماشاءاللہ | माशा,माशाअल्लाह | माशाल्लाह
 
 spell | اسٹیشن | स्टेशन
 spell | بات چیت | बातचीत
@@ -356,3 +358,5 @@ form | روپیے,روپے | रुपए,रुपये | रुपया
 form | چیت | चीत | बातचीत
 form | جوکہ,جو کہ | जोकि | जो
 drop | लोल | n
+pick | भी | भी adv
+drop | व्यजन | n

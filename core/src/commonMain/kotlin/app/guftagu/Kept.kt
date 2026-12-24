@@ -40,8 +40,8 @@ enum class Cue { LINE, ELSEWHERE, OWN }
 
 /**
  * What the app can say about a word, from its own texts and the dictionary. [simple] and [english] are for the word itself; [part] is an entry in a word list that it belongs to;
- * [phrase] is one of the app's phrases that uses it; [plainLine] and [lineEnglish] are for the whole line it came from. [found] is its entry in the dictionary, and [also] are commoner
- * words that mean the same.
+ * [phrase] is one of the app's phrases that uses it; [plainLine] and [lineEnglish] are for the whole line it came from. [found] is its entry in the dictionary, and [also] are
+ * words that mean the same, commoner ones if there are any.
  */
 data class Meaning(val simple: Line? = null, val english: String = "", val part: Line? = null, val phrase: Phrase? = null, val plainLine: Line? = null, val lineEnglish: String = "",
                    val found: Found? = null, val also: List<Headword> = emptyList()) {
@@ -72,7 +72,7 @@ object Meanings {
         val phrase = if (!rare) null else content.phrases.values.filter { it != from && holds(it.line.forSpeaker(feminine)) }
             .minByOrNull { (if (explains(it.line.note, ro)) 0 else 1000) + it.line.ur.length }
         return Meaning(own?.let { words.plain(it.en) }, own?.en ?: "", if (own != null || !rare) null else lists.filter(::holds).minByOrNull { it.ur.length },
-            phrase?.let { it.copy(line = it.line.forSpeaker(feminine)) }, from?.let { words.plain(it.id) }?.forSpeaker(feminine), if (own?.ur == line.ur) "" else line.en.ifEmpty { from?.line?.en ?: "" }, found, found?.let { dictionary.simpler(it.head) }.orEmpty())
+            phrase?.let { it.copy(line = it.line.forSpeaker(feminine)) }, from?.let { words.plain(it.id) }?.forSpeaker(feminine), if (own?.ur == line.ur) "" else line.en.ifEmpty { from?.line?.en ?: "" }, found, found?.let { dictionary.simpler(it.head).ifEmpty { dictionary.same(it.head).take(3) } }.orEmpty())
     }
 
     /** Whether a [note] on a phrase speaks of the word spelled [ro]. */

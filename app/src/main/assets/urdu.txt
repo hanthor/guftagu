@@ -1336,3 +1336,43 @@ For each one, give me only a hint first, and let me try to fix it. Show me the r
 If you aren't sure that something is wrong, say so. | اگر یقین نہ ہو کہ کوئی بات غلط ہے، تو صاف کہہ دیجیے۔ | अगर यक़ीन न हो कि कोई बात ग़लत है, तो साफ़ कह दीजिए।
 Don't turn everyday or local speech into bookish language. If people really say it that way, it's right. | روزمرہ کی یا علاقے کی بولی کو کتابی زبان مت بنائیے۔ لوگ سچ مچ ایسے بولتے ہیں تو وہ صحیح ہے۔ | रोज़मर्रा की या इलाक़े की बोली को किताबी ज़बान मत बनाइए। लोग सचमुच ऐसे बोलते हैं तो वह सही है।
 If one of the words I'm learning would have fitted, tell me where. | جو لفظ میں سیکھ {رہا/رہی} ہوں، ان میں سے کوئی کہیں ٹھیک بیٹھتا ہو تو بتائیے کہاں۔ | जो लफ़्ज़ मैं सीख {रहा/रही} हूँ, उनमें से कोई कहीं ठीक बैठता हो तो बताइए कहाँ।
+
+# The dictionary
+Look up a word | لفظ ڈھونڈیے | लफ़्ज़ ढूँढिए
+In any script, or in English | کسی بھی لکھاوٹ میں، یا انگریزی میں | किसी भी लिखावट में, या अंग्रेज़ी में
+Clear the list | یہ فہرست مٹائیے | यह सूची मिटाइए
+Looked up lately | حال میں ڈھونڈے ہوئے لفظ | हाल में ढूँढे हुए लफ़्ज़
+Spell it the way it sounds. You can also press and hold any word in the app. | جیسا سنائی دے، ویسا ہی لکھ دیجیے۔ ایپ میں کسی بھی لفظ کو دبا کر بھی رکھ سکتے ہیں۔ | जैसा सुनाई दे, वैसा ही लिख दीजिए। ऐप में किसी भी लफ़्ज़ को दबाकर भी रख सकते हैं।
+Nothing found. Try another spelling, or only the start of the word. | کچھ نہیں ملا۔ کسی اور طرح لکھ کر دیکھیے، یا لفظ کا صرف پہلا حصہ لکھیے۔ | कुछ नहीं मिला। किसी और तरह लिखकर देखिए, या लफ़्ज़ का सिर्फ़ पहला हिस्सा लिखिए।
+A word | ایک لفظ | एक लफ़्ज़
+It's a form of this word: | یہ اسی لفظ کی ایک شکل ہے: | यह इसी लफ़्ज़ की एक शक्ल है:
+This word is rude. Know it, but don't say it. | یہ گندا لفظ ہے۔ جان لیجیے، مگر بولیے مت۔ | यह गंदा लफ़्ज़ है। जान लीजिए, मगर बोलिए मत।
+This word has a rude meaning too. | اس لفظ کا ایک گندا مطلب بھی ہے۔ | इस लफ़्ज़ का एक गंदा मतलब भी है।
+Also said | یوں بھی کہتے ہیں | यूँ भी कहते हैं
+Real people saying it | سچ مچ کے لوگوں سے سنیے | सचमुच के लोगों से सुनिए
+In the app's phrases and stories | ایپ کے جملوں اور کہانیوں میں | ऐप के जुमलों और कहानियों में
+Its other forms | اس کی اور شکلیں | इसकी और शक्लें
+Words near it | اس سے ملتے جلتے لفظ | इससे मिलते-जुलते लफ़्ज़
+More about this word | اس لفظ کے بارے میں اور | इस लफ़्ज़ के बारे में और
+More meanings | اور مطلب | और मतलब
+Guess from the lines here. The app has no other word for it. | یہاں کے جملوں سے اندازہ لگائیے۔ ایپ میں اس کے لیے کوئی اور لفظ نہیں ہے۔ | यहाँ के जुमलों से अंदाज़ा लगाइए। ऐप में इसके लिए कोई और लफ़्ज़ नहीं है।
+Show another word for it | اس کے لیے کوئی اور لفظ دکھائیے | इसके लिए कोई और लफ़्ज़ दिखाइए
+This entry was written for the app and nobody has checked it yet. | یہ مطلب ایپ کے لیے لکھا گیا ہے اور ابھی کسی نے جانچا نہیں۔ | यह मतलब ऐप के लिए लिखा गया है और अभी किसी ने जाँचा नहीं।
+The meanings come from Wiktionary. | مطلب وکشنری سے لیے گئے ہیں۔ | मतलब विक्शनरी से लिए गए हैं।
+Noun | اسم | संज्ञा
+Noun, masculine | اسم، مذکر | संज्ञा, पुल्लिंग
+Noun, feminine | اسم، مؤنث | संज्ञा, स्त्रीलिंग
+Noun, masculine or feminine | اسم، مذکر یا مؤنث | संज्ञा, पुल्लिंग या स्त्रीलिंग
+Verb | فعل | क्रिया
+Adjective | صفت | विशेषण
+Adverb | متعلق فعل | क्रिया-विशेषण
+Pronoun | ضمیر | सर्वनाम
+Comes after a noun | اسم کے بعد آتا ہے | संज्ञा के बाद आता है
+Joining word | جوڑنے والا لفظ | जोड़ने वाला लफ़्ज़
+Number | گنتی | गिनती
+Exclamation | پکارنے یا چونکنے کا لفظ | पुकारने या चौंकने का लफ़्ज़
+Name | نام | नाम
+Set phrase | بندھا ہوا فقرہ | बँधा हुआ फ़िक़रा
+Word ending | لفظ کے آخر میں لگتا ہے | लफ़्ज़ के आख़िर में लगता है
+English word | انگریزی کا لفظ | अंग्रेज़ी का लफ़्ज़
+Small word | چھوٹا سا لفظ | छोटा-सा लफ़्ज़
