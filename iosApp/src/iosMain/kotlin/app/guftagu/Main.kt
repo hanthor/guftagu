@@ -17,9 +17,10 @@ import platform.UIKit.UIViewController
 @OptIn(ExperimentalTime::class)
 fun mainViewController(): UIViewController {
     val content = Content { bundled("assets/$it").decodeToString() }
-    val nastaliq = FontFamily(Font("noto_nastaliq", bundled("noto_nastaliq.ttf")))
+    // The phone has a good Devanagari typeface of its own; Nastaliq needs ours.
+    val fonts = Fonts(FontFamily(Font("noto_nastaliq", bundled("noto_nastaliq.ttf"))), FontFamily.Default)
     val day = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
-    return ComposeUIViewController { App(content, day, nastaliq) }
+    return ComposeUIViewController { App(content, day, fonts) }
 }
 
 /** A file Xcode copied into the app from the Android project. */

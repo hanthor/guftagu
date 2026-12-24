@@ -19,10 +19,10 @@ class CoreTest {
         need += Slip.entries.map { it.label } + LEVELS.flatMap { it.toList() }
         need += content.phrases.keys
         need += listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun") + Grade.entries.map { it.label } + Nudge.entries.map { it.title }
-        need += Regex("-> \"([^\"]+)\"").findAll(File("src/main/java/app/guftagu/Ui.kt").readText().substringAfter("fun ReadsPicker").substringBefore("fun ScriptPicker")).map { it.groupValues[1] }.toList().also { assertEquals(4, it.size) }
+        need += Regex("-> \"([^\"]+)\"").findAll(File("../ui/src/commonMain/kotlin/app/guftagu/Ui.kt").readText().substringAfter("fun ReadsPicker").substringBefore("fun ScriptPicker")).map { it.groupValues[1] }.toList().also { assertEquals(4, it.size) }
         // Fixed texts in the code itself.
         val call = Regex("""(?:\btr|Quiet|Primary|Page|Step|Fact|Entry|PlayBar)\((?:if \([^"]*\) )?"((?:[^"\\$]|\\.)+)"(?:,|\)| else "((?:[^"\\$]|\\.)+)")""")
-        listOf("src/main/java", "../core/src/commonMain").flatMap { File(it).walk() }.filter { it.extension == "kt" }.forEach { f -> call.findAll(f.readText()).forEach { m -> need += m.groupValues.drop(1).filter { it.isNotEmpty() }.map { it.replace("\\'", "'") } } }
+        listOf("src/main/java", "../core/src/commonMain", "../ui/src/commonMain").flatMap { File(it).walk() }.filter { it.extension == "kt" }.forEach { f -> call.findAll(f.readText()).forEach { m -> need += m.groupValues.drop(1).filter { it.isNotEmpty() }.map { it.replace("\\'", "'") } } }
         // Shown only while English is on.
         val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
         assertEquals("missing from urdu.txt", emptyList<String>(), need.filter { it !in words && it !in englishOnly })

@@ -4,20 +4,20 @@ import androidx.compose.runtime.*
 import platform.Foundation.NSBundle
 
 /** Plays all or part of a recording, bundled in the folder "voices" or from a pack. Times are in seconds. */
-class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) {
-    var playing by mutableStateOf(false); private set
-    var position by mutableFloatStateOf(0f); private set
-    var failed by mutableStateOf(false); private set
+class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) : Playing {
+    override var playing by mutableStateOf(false); private set
+    override var position by mutableFloatStateOf(0f); private set
+    override var failed by mutableStateOf(false); private set
     /** The recording and starting point last played, for screens with several players. */
     private var what by mutableStateOf("" to 0f)
-    fun on(clip: Clip) = what.first == clip.id
-    fun on(clip: Clip, from: Float) = what == clip.id to from
+    override fun on(clip: Clip) = what.first == clip.id
+    override fun on(clip: Clip, from: Float) = what == clip.id to from
     private var player: Tape? = null
 
     init { turns.join(stop = ::stop) }
 
     /** Does nothing while the learner records themselves. */
-    fun play(clip: Clip, from: Float = 0f, to: Float = clip.seconds, slow: Boolean = false, onEnd: () -> Unit = {}) {
+    override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) {
         if (turns.recording) return
         stop()
         what = clip.id to from
@@ -40,5 +40,5 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
         if (turns.play() && tape.start()) { playing = true; watch() } else { stop(); failed = true }
     }
 
-    fun stop() { playing = false; player?.stop(); player = null }
+    override fun stop() { playing = false; player?.stop(); player = null }
 }

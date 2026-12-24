@@ -113,7 +113,7 @@ class TeacherTest {
     /** Every moment used in the code has its words, and nothing is left over. */
     @Test fun everyMomentHasWords() {
         launch()
-        val code = File("src/main/java/app/guftagu").listFiles()!!.joinToString("\n") { it.readText() }
+        val code = listOf("src/main/java/app/guftagu", "../ui/src/commonMain/kotlin/app/guftagu").flatMap { File(it).listFiles()!!.toList() }.joinToString("\n") { it.readText() }
         val used = app.content.teacher.keys.filter { "\"$it\"" in code }
         assertEquals(app.content.teacher.keys.toList(), used)
         app.content.teacher.values.forEach { l -> assertTrue(l.ur, l.ur.any { it in 'ا'..'ے' } && l.hi.any { it in 'ऀ'..'ॿ' } && l.ro.isNotBlank() && l.en.isNotBlank()) }

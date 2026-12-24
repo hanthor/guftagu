@@ -1,5 +1,6 @@
 package app.guftagu
 
+import kotlin.time.TimeSource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -326,7 +327,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     var at by remember { mutableIntStateOf(0) }
     var round by remember(at) { mutableIntStateOf(1) }
     var checked by remember(at, round) { mutableStateOf(false) }
-    val since = remember(at, round) { System.nanoTime() }
+    val since = remember(at, round) { TimeSource.Monotonic.markNow() }
     val times = remember { mutableStateMapOf<Pair<Int, Int>, Float>() }
     CountTime(s, at to round)
     val line = lines.getOrNull(at)
@@ -343,7 +344,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
     }
     LaunchedEffect(at, round) { env.teach(listOf("line", "line-2", "line-3")[round - 1]) }
     Page("Read whole lines", env, (at + (round - 1f) / Reading.ROUNDS) / lines.size, bottom = {
-        if (!checked) Primary(if (round == 1) "Check" else "I've read it") { times[at to round] = (System.nanoTime() - since) / 1e9f; checked = true; env.speaker.say(line) }
+        if (!checked) Primary(if (round == 1) "Check" else "I've read it") { times[at to round] = since.elapsedNow().inWholeMilliseconds / 1000f; checked = true; env.speaker.say(line) }
         else if (round < Reading.ROUNDS) { Primary("Read it again") { round++ }; TextButton({ at++ }, Modifier.fillMaxWidth()) { Text(tr("Next line")) } }
         else Primary("Next line") { at++ }
     }) {

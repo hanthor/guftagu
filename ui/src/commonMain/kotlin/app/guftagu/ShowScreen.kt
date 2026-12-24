@@ -1,7 +1,5 @@
 package app.guftagu
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Mic
@@ -11,13 +9,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 
 /** A podcast or programme outside the app: listen there, come back, answer the teacher's questions aloud and retell it. */
 @Composable fun ShowScreen(env: Env, show: Show) {
     val s = env.store
-    val context = LocalContext.current
+    val links = LocalUriHandler.current
     val asked = remember { show.questions(s.day()) }
     // Kept if Android closes the app while the learner is away listening.
     var stage by rememberSaveable { mutableIntStateOf(0) }
@@ -37,7 +35,7 @@ import androidx.compose.ui.unit.dp
     Page(show.title, env, stage / (last + 1f), bottom = {
         when (stage) {
             0 -> {
-                Primary("Open it") { env.speaker.stop(); failed = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(show.url))) }.isFailure }
+                Primary("Open it") { env.speaker.stop(); failed = runCatching { links.openUri(show.url) }.isFailure }
                 OutlinedButton({ go(1) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("I've listened. Ask me about it")) }
             }
             last -> Primary("Finish") { s.finish("show:${show.id}"); env.back() }
