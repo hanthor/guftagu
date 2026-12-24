@@ -141,7 +141,7 @@ class Dictionary(file: String) {
             if (s.isNotEmpty()) {
                 sounds[s[0]]?.forEach { rank -> val k = keys[rank]; val h = heads[rank]
                     when {
-                        k.sound == s -> add(rank, if (h.line.ro == en) -1.0 else 0.0, { Found(h, 0) })
+                        k.sound == s -> add(rank, if (h.line.ro == en && rank < 2 * EVERYDAY) -1.0 else 0.0, { Found(h, 0) })
                         o == k.open -> add(rank, 0.9, { Found(h, 0) })
                         s.length > 1 && k.sound.startsWith(s) -> add(rank, 3.0, { Found(h, 0) })
                         b.length > 2 && k.bones == b -> add(rank, 3.0, { Found(h, 0) })
@@ -156,7 +156,8 @@ class Dictionary(file: String) {
                         val ps = keys[rank].glosses[n++]
                         val x = ps.indexOf(en)
                         val old = if (sense.label == "old" || sense.label == "rare") 2 else 0
-                        if (x >= 0) add(rank, 0.2 + order + x * 0.5 + old, { Found(h, i) }, sense.text)
+                        // A word that English has borrowed, such as chai, is surely the one meant.
+                        if (x >= 0) add(rank, (if (b.isNotEmpty() && keys[rank].bones == b) -2.0 else 0.2) + order + x * 0.5 + old, { Found(h, i) }, sense.text)
                         else if (ps.any { en in it && word.containsMatchIn(it) }) add(rank, (if (en.length < 3) 5.0 else 3.5) + order + old, { Found(h, i) }, sense.text)
                     } }
                 }

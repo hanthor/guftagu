@@ -20,7 +20,13 @@ class SearchTest {
     @Test fun titlesThenWholeWordsThenStarts() {
         val s = search("starts" to listOf(line("شہریار آئے", "शहरयार आए")), "whole" to listOf(line("شہر بڑا ہے", "शहर बड़ा है")), "शहर" to listOf(line("اچھا", "अच्छा")))
         assertEquals(listOf("शहर", "whole", "starts"), s.ids("शहर")); assertEquals(-1, s.find("शहर")[0].at)
+        assertEquals(0, Search(listOf(Doc("a", listOf("Rain", "बारिश"), listOf(rain)))).find("baarish").single().at, "a title, with the line to hear it in")
     }
+    @Test fun whatWasMeantBeforeWhatSoundsLikeIt() {
+        val s = search("sari" to listOf(line("ساڑی لال ہے", "साड़ी लाल है")), "wedding" to listOf(line("ایک ساڑی", "एक साड़ी"), line("شادی کل ہے", "शादी कल है")))
+        s.find("shaadi", listOf(Forms(setOf("شادی"), setOf("शादी")))).let { f -> assertEquals(listOf("wedding", "sari"), f.map { it.doc.id }); assertEquals(1, f[0].at); assertEquals("شادی", f[0].line!!.ur.substring(f[0].mark!!)) }
+    }
+    @Test fun aShortWholeWordIsNotAStart() { val s = search("tea" to listOf(line("چائے لو", "चाय लो")), "face" to listOf(line("چہرہ", "चेहरा"))); assertEquals(listOf("tea"), s.ids("chai")); assertEquals(listOf("face"), s.ids("chehr")) }
     @Test fun theBestLineIsShownAndTheWordMarked() {
         val s = search("a" to listOf(line("شہریار آئے", "शहरयार आए"), rain, line("یہ شہر ہے", "यह शहर है")))
         val hit = s.find("शहर").single(); assertEquals(2, hit.at); assertEquals("شہر", hit.line!!.ur.substring(hit.mark!!))

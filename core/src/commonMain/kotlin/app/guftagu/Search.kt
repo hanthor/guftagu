@@ -3,7 +3,7 @@ package app.guftagu
 /** Something that can be found by its title or by a line in it: a recording, or a part of the app, by its route. */
 class Doc(val id: String, val titles: List<String>, val lines: List<Line>, val clip: Clip? = null)
 
-/** Something found. [at] is the line that has the words, or -1 if the title has them. [near] says that nothing was spelled quite as asked. */
+/** Something found. [at] is the line to hear the words in, or -1 if only the title has them. [near] says that nothing was spelled quite as asked. */
 class Finding(val doc: Doc, val at: Int, val near: Boolean, private val spot: (Line) -> IntRange?) {
     val line get() = doc.lines.getOrNull(at)
     /** The recording found, for a search through recordings. */
@@ -43,45 +43,49 @@ class Search(val docs: List<Doc>) {
     }
 
     /**
-     * What has all the words of [query] in its title or in one line, the last of them perhaps unfinished. Titles come first, then lines that have the words whole and side by side.
-     * Last come lines with a word in one of the forms in [also], for a query that was in English. A blank query finds everything.
+     * What has all the words of [query] in its title or in one line, the last of them perhaps unfinished. Those with the words in the title come first, then those that have them whole and
+     * side by side; and each comes with the line to hear them in, if there is one. [also] has the words that are likeliest meant, in every form: what has none of them comes after what does.
+     * It also finds what an English query doesn't. A blank query finds everything.
      */
     fun find(query: String, also: List<Forms> = emptyList()): List<Finding> {
         if (query.isBlank()) return docs.map { Finding(it, -1, false) { null } }
-        val asked = asked(query)
-        val out = if (asked.isEmpty()) arrayOfNulls(docs.size) else lines(asked.map { k -> range(k).map { it to if (words[it] == k) 2 else 1 } }, asked)
-        for (f in also) for (u in meet(f)) offer(out, u, 30) { f.spot(it) }
-        if (out.all { it == null } && asked.isNotEmpty()) return some(lines(asked.map { k -> range(k).map { it to 2 }.ifEmpty { close(k).map { it to 1 } } }, asked, near = true))
-        return some(out)
+        val asked = asked(query); val best = Best()
+        if (asked.isNotEmpty()) look(asked.map { k -> range(k).map { it to if (words[it] == k) 2 else 1 } }, asked, best)
+        for (f in also) for (u in meet(f)) best.meant(u, f)
+        if (best.none && asked.isNotEmpty()) look(asked.map { k -> range(k).map { it to 2 }.ifEmpty { close(k).map { it to 1 } } }, asked, best, near = true)
+        return best.all(also.isNotEmpty())
     }
-    private class Best(val score: Int, val said: Finding)
-    private fun some(out: Array<Best?>) = out.filterNotNull().sortedBy { it.score }.map { it.said }
-    private fun offer(out: Array<Best?>, unit: Int, score: Int, near: Boolean = false, spot: (Line) -> IntRange?) {
-        val d = doc[unit]; if (score < (out[d]?.score ?: Int.MAX_VALUE)) out[d] = Best(score, Finding(docs[d], line[unit], near, spot))
+    /** The best title and line of each thing found. */
+    private inner class Best {
+        private val title = IntArray(docs.size) { NONE }; private val score = IntArray(docs.size) { NONE }; private val at = IntArray(docs.size) { -1 }
+        private val spots = arrayOfNulls<(Line) -> IntRange?>(docs.size); private val meant = BooleanArray(docs.size); private var near = false
+        var none = true; private set
+        fun offer(unit: Int, n: Int, near: Boolean, spot: (Line) -> IntRange?) { val d = doc[unit]; none = false; this.near = near
+            if (line[unit] < 0) title[d] = minOf(title[d], n) else if (n < score[d]) { score[d] = n; at[d] = line[unit]; spots[d] = spot } }
+        /** A line with a word that was meant is better than any that only sounds like it. */
+        fun meant(unit: Int, f: Forms) { val d = doc[unit]; none = false; val here = at[d] == line[unit]
+            if (!meant[d] || here && score[d] < 0) { meant[d] = true; if (!here || spots[d] == null) spots[d] = { f.spot(it) }; at[d] = line[unit]; score[d] = -1 } }
+        fun all(ask: Boolean) = docs.indices.filter { title[it] < NONE || score[it] < NONE }
+            .sortedBy { d -> (if (ask && !meant[d]) 200 else 0) + (if (title[d] < NONE) title[d] else 100 + score[d]) }.map { d -> Finding(docs[d], at[d], near, spots[d] ?: { null }) }
     }
 
     /** The first word at or after [k]. */
     private fun from(k: String): Int { var a = 0; var b = words.size; while (a < b) { val m = (a + b) / 2; if (words[m] < k) a = m + 1 else b = m }; return a }
     private fun range(k: String): List<Int> { val a = from(k); var b = a; while (b < words.size && words[b].startsWith(k)) b++; return (a until b).toList() }
 
-    /** The best line of each thing for [asked], where [hits] has the words that answer to each part of it: 2 for the word itself and 1 for its start. */
-    private fun lines(hits: List<List<Pair<Int, Int>>>, asked: List<String>, near: Boolean = false): Array<Best?> {
-        val out = arrayOfNulls<Best>(docs.size)
-        if (hits.any { it.isEmpty() }) return out
+    /** Offers [best] every title and line for [asked], where [hits] has the words that answer to each part of it: 2 for the word itself and 1 for its start. */
+    private fun look(hits: List<List<Pair<Int, Int>>>, asked: List<String>, best: Best, near: Boolean = false) {
+        if (hits.any { it.isEmpty() }) return
         val sum = IntArray(doc.size); val had = IntArray(doc.size)
         hits.forEachIndexed { i, list ->
-            // A word before the last is finished, so it counts as a start only where nothing has it whole.
-            val whole = if (i < hits.lastIndex) list.filter { it.second == 2 }.ifEmpty { list } else list
+            // A word before the last is finished, so it counts as a start only where nothing has it whole. So is a very short one that is a word already: a great many begin with those letters.
+            val whole = if (i < hits.lastIndex || asked[i].length <= if (asked[i][0] < 'z') SHORT else 2) list.filter { it.second == 2 }.ifEmpty { list } else list
             val here = IntArray(doc.size)
             for ((w, n) in whole) for (u in places[w]) if (here[u] < n) here[u] = n
             for (u in here.indices) if (here[u] > 0 && had[u] == i) { had[u] = i + 1; sum[u] += 2 - here[u] }
         }
         val spot = { l: Line -> spot(l, asked, if (near) hits.map { h -> h.map { words[it.first] } } else null) }
-        for (u in had.indices) if (had[u] == hits.size) {
-            val apart = if (hits.size > 1 && !together(u, hits)) 5 else 0
-            offer(out, u, sum[u] + apart + if (line[u] < 0) 0 else 10, near, spot)
-        }
-        return out
+        for (u in had.indices) if (had[u] == hits.size) best.offer(u, sum[u] + if (hits.size > 1 && !together(u, hits)) 5 else 0, near, spot)
     }
     /** Whether the words stand side by side, all but the last of them whole. */
     private fun together(unit: Int, hits: List<List<Pair<Int, Int>>>): Boolean {
@@ -100,6 +104,7 @@ class Search(val docs: List<Doc>) {
     private fun close(k: String): List<Int> = if (k.length < 4) emptyList() else words.indices.filter { words[it].length in k.length - 1..k.length + 1 && words[it][0] == k[0] && slip(words[it], k) }
 
     companion object {
+        private const val NONE = 1000; private const val SHORT = 3
         /** Through [clips], each found as a [Finding.clip]. */
         fun clips(clips: List<Clip>) = Search(clips.map { c -> Doc("clip:${c.id}", listOfNotNull(c.title, c.sub, c.name?.en, c.name?.ur, c.name?.hi, c.name?.ro), c.segments.map { it.line }, c) })
         /** Through the app's own conversations, stories, phrases, topics and shows. */

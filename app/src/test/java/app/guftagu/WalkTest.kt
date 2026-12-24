@@ -186,7 +186,7 @@ class WalkTest {
             leaveWord(); assertTrue("back at the recording", has("How was it?"))
         }
         // Between days a word comes to mind: looked up by its sound, read, heard, and found again in the list.
-        tap("Library"); look("library", true); tap("Look up a word"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
+        tap("Library"); look("library", true); tap("Search words, voices and stories"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
         all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(has("weather")); tap("Show the English"); assertTrue(has("weather")); tap("Play"); tap("Stop"); leaveWord()
         ui.onNode(hasSetTextAction()).performTextClearance(); waitFor("Looked up lately"); look("search-lately", true); back(); tap("Today")
         repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })

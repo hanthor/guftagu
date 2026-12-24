@@ -1465,6 +1465,16 @@ Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا�
 
 # The dictionary
 Look up a word | لفظ ڈھونڈیے | लफ़्ज़ ढूँढिए
+Search words, voices and stories | لفظ، آوازیں اور کہانیاں ڈھونڈیے | लफ़्ज़, आवाज़ें और कहानियाँ ढूँढिए
+Search | تلاش | तलाश
+Everything | سب کچھ | सब कुछ
+Words | الفاظ | अल्फ़ाज़
+Stories and talks | کہانیاں اور باتیں | कहानियाँ और बातें
+See all %d | سب دیکھیے: %d | सब देखिए: %d
+Searched lately | حال میں ڈھونڈا ہوا | हाल में ढूँढा हुआ
+Hear how people say | سنیے لوگ کیسے کہتے ہیں | सुनिए लोग कैसे कहते हैं
+Looking through the recordings… | ریکارڈنگ میں ڈھونڈ رہے ہیں… | रिकॉर्डिंग में ढूँढ रहे हैं…
+Nothing is spelled quite like that. These come close. | بالکل ایسا کچھ نہیں ملا۔ یہ ملتے جلتے ہیں۔ | बिल्कुल ऐसा कुछ नहीं मिला। ये मिलते-जुलते हैं।
 In any script, or in English | کسی بھی لکھاوٹ میں، یا انگریزی میں | किसी भी लिखावट में, या अंग्रेज़ी में
 Clear the list | یہ فہرست مٹائیے | यह सूची मिटाइए
 Looked up lately | حال میں ڈھونڈے ہوئے لفظ | हाल में ढूँढे हुए लफ़्ज़

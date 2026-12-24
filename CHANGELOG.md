@@ -1,5 +1,13 @@
 # Changes
 
+## 1.22
+
+- **One search for everything, as you type.** At the top of the Library, type a word in any script, spelled however you like, or in English. It finds what the word means, the people who say it, and the stories, talks and phrases that have it.
+- **Hear the word straight from the results.** Each recording comes with the line where the word is said, marked, and a button that plays it. Ask for "rain" and you hear people say *baarish*.
+- Several words at once work now: "bahut achha" used to find nothing. A slip of the finger is forgiven too.
+- It's much faster. All the recordings are read once instead of at every search, and after that each letter takes a few thousandths of a second on our computer.
+- Before you type, there are words to try, your last searches, and the words you looked up.
+
 ## 1.21
 
 - **152 more phone calls** to download, 3.8 hours, from Bihar, Uttar Pradesh, Madhya Pradesh, Rajasthan, Hyderabad, Delhi, Lucknow and Maharashtra. Two people sort out something everyday: haggling over tomatoes, a tailor who is late, a car that won't start, a child with a fever, a hotel room with no AC and no tea.
