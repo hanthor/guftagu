@@ -304,6 +304,7 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
     val section = env.section
     Teach(env, "library")
     Column(modifier) {
+        LookUpBar { open("look") }
         PrimaryScrollableTabRow(SECTIONS.indexOfFirst { it.first == section }, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
             SECTIONS.forEach { (i, t) -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
@@ -435,6 +436,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
                 withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
                 append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.")
             }, style = MaterialTheme.typography.bodyMedium)
+            if (!env.settings.urduOnly) FromWiktionary()
         }
     }
     if (report) AlertDialog({ report = false }, confirmButton = {

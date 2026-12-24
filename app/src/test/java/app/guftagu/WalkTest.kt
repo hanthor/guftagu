@@ -78,6 +78,9 @@ class WalkTest {
         x.performTouchInput { longClick(box.center) }; ui.waitForIdle(); log.append("    > (hold $word)\n")
     }
 
+    private fun waitFor(t: String) { ui.waitUntil(30_000) { has(t) && !has("One moment…") } }
+    private fun leaveWord() { ui.onNode(hasContentDescription("Back") and hasAnyAncestor(isDialog())).performClick(); ui.waitForIdle(); log.append("    > (leave the word)\n") }
+
     private fun recall(t: (String) -> String) {
         var i = 0
         val opens = listOf("Show meaning", "Show the answer", "Show the word").map(t)
@@ -175,12 +178,17 @@ class WalkTest {
         look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("Start")
         aDay({ it }) {
             val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
-            val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); Thread.sleep(800); look("word", true)
-            if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop")).fetchSemanticsNodes().size); tap("Stop") }
+            val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); waitFor("What it means"); look("word", true)
+            if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().size); tap("Stop") }
             if (can("Other examples")) { tap("Other examples"); look("word-more") }
-            ui.onNode(button("Keep this word") and hasAnyAncestor(isDialog())).performScrollTo().performClick(); ui.waitForIdle(); look("word-kept", true)
-            tap("Close"); assertTrue("back at the recording", has("How was it?"))
+            tap("Show the English"); look("word-english", true)
+            ui.onNode(button("Keep this word") and hasAnyAncestor(isDialog())).performClick(); ui.waitForIdle(); look("word-kept", true)
+            leaveWord(); assertTrue("back at the recording", has("How was it?"))
         }
+        // Between days a word comes to mind: looked up by its sound, read, heard, and found again in the list.
+        tap("Library"); look("library", true); tap("Look up a word"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
+        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(has("weather")); tap("Show the English"); assertTrue(has("weather")); tap("Play"); tap("Stop"); leaveWord()
+        ui.onNode(hasSetTextAction()).performTextClearance(); waitFor("Looked up lately"); look("search-lately", true); back(); tap("Today")
         repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
     @Test fun justStartingNoReading() { who = "beginner"
@@ -200,6 +208,6 @@ class WalkTest {
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
         look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
         aDay({ it }) { val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
-            hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); tap("Close") }
+            hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); leaveWord() }
     }
 }

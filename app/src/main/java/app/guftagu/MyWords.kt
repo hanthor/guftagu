@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextDirection
@@ -26,37 +27,40 @@ import kotlinx.coroutines.withContext
     if (text.any { it in '\u0600'..'\u06FF' }) Urdu(text, 22, modifier.fillMaxWidth()) else Text(text, modifier, style = MaterialTheme.typography.titleMedium, fontFamily = Mukta, lineHeight = 28.sp)
 
 @Composable private fun meaning(env: Env, word: Line, line: Line): Meaning {
-    val words = LocalTongue.current.words
-    return remember(word, line) { Meanings.of(word, line, env.content, words, env.settings.feminine) }
+    val words = LocalTongue.current.words; val book = env.book()
+    return remember(word, line, book) { Meanings.of(word, line, env.content, words, env.settings.feminine, book) }
 }
 
 /** What the app knows about a word. Simple words come first and English after, but the learner can go straight to either. [all] shows everything at once. [here] is whether [line] is the one on the screen. */
-@Composable fun MeaningSteps(env: Env, word: Line, line: Line, all: Boolean = false, here: Boolean = true) {
+@Composable fun MeaningSteps(env: Env, word: Line, line: Line, all: Boolean = false, here: Boolean = true, steps: Steps = remember(word) { Steps(all, all) }) {
     val m = meaning(env, word, line)
     val only = env.settings.urduOnly
     val mine = env.store.kept[Kept.id(word)]
-    var simple by remember(word) { mutableStateOf(all) }
-    var english by remember(word) { mutableStateOf(all) }
-    val hasEnglish = !only && (m.english.isNotEmpty() || m.part != null || m.phrase != null || m.lineEnglish.isNotEmpty())
+    val simple = steps.simple; val english = steps.english
+    val hasEnglish = !only && (m.english.isNotEmpty() || m.found != null || m.part != null || m.phrase != null || m.lineEnglish.isNotEmpty())
     val hasMine = mine != null && mine.meaning.isNotEmpty()
     if (hasMine) { Quiet("You wrote"); Written(mine!!.meaning) }
     if (simple) {
         m.simple?.let { Quiet("In simpler words"); Scripts(it, env.settings, big = false) }
+        if (m.also.isNotEmpty()) { Quiet("Also said"); Others(env, m.also) }
         m.plainLine?.let { Quiet(if (here) "The whole line, in simpler words" else "The line you met it in, in simpler words"); Scripts(it, env.settings, big = false) }
     }
     if (english && hasEnglish) {
         if (m.english.isNotEmpty()) Text(m.english, style = MaterialTheme.typography.titleMedium)
-        else if (!hasMine) Quiet("The app has no meaning for this word on its own. This may help:")
+        m.found?.let { f -> Senses(f, first = m.english.isEmpty()) }
+        if (m.found == null && m.english.isEmpty() && !hasMine) Quiet("The app has no meaning for this word on its own. This may help:")
         m.part?.let { Quiet("It's part of"); Scripts(it, env.settings, big = false) }
         if (m.lineEnglish.isNotEmpty()) { Quiet(if (here) "The whole line means" else "The line you met it in means"); Text(m.lineEnglish, style = MaterialTheme.typography.bodyLarge) }
-        if (m.english.isEmpty()) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
+        if (!m.exact) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
     }
-    if (!m.hint && !hasEnglish && !hasMine) Quiet("The app has no meaning for this word yet. Guess from the line, or look it up.")
-    if (!simple && m.hint || !english && hasEnglish) {
-        Quiet("Guess from the line first. Then check.")
+    if (!m.hint && !hasEnglish && !hasMine) Quiet(if (env.book() == null) "One moment…" else if (m.found != null) "Guess from the lines here. The app has no other word for it." else "The app has no meaning for this word yet. Guess from the line, or look it up.")
+    // With the English open, another word for it is no longer a hint.
+    val more = !simple && (m.simple != null || m.plainLine != null || m.also.isNotEmpty() && !english)
+    if (more || !english && hasEnglish) {
+        if (!simple && !english && line.ur != word.ur) Quiet("Guess from the line first. Then check.")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!simple && m.hint) OutlinedButton({ simple = true }) { Text(tr("Show it in simple words")) }
-            if (!english && hasEnglish) OutlinedButton({ english = true }) { Text(tr("Show the English")) }
+            if (more) OutlinedButton({ steps.simple = true }) { Text(tr(if (m.simple != null || m.plainLine != null) "Show it in simple words" else "Show another word for it")) }
+            if (!english && hasEnglish) OutlinedButton({ steps.english = true }) { Text(tr("Show the English")) }
         }
     }
 }
@@ -81,9 +85,9 @@ import kotlinx.coroutines.withContext
 }
 
 /** The line a word stood in, or one like it from someone else, to be heard. The text waits until asked for. */
-@Composable private fun Heard(env: Env, word: Line, line: Line, from: Example?, text: Boolean) {
+@Composable fun Heard(env: Env, word: Line, line: Line, from: Example?, text: Boolean, mark: IntRange? = Examples.spot(line.ur, word.ur)) {
     if (from != null) { PlayBar(env, from.clip, from.segment.start, from.segment.end, alone = false); Quiet(who(from.clip)) } else Listen(env, line)
-    if (text) Scripts(line, env.settings, big = false, english = false, mark = Examples.spot(line.ur, word.ur))
+    if (text) CompositionLocalProvider(LocalSaid provides from) { Scripts(line, env.settings, big = false, english = false, mark = mark) }
 }
 
 /** Someone else saying a kept word; the second value is false while still looking. */
@@ -146,9 +150,9 @@ private fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.i
             } else if (!open && gap == null) Quiet("What does it mean?")
             if (!open) {
                 if (gap != null) { // The meaning is the hint, since the word is what's wanted.
-                    if (hint) { if (k.meaning.isNotEmpty()) Written(k.meaning) else if (m.simple != null) Scripts(m.simple!!, s.settings, big = false) else if (!s.settings.urduOnly && m.english.isNotEmpty()) Text(m.english) else Quiet(tr("Starts: %s …", (if (s.settings.roman) k.word.ro else if (s.settings.showHi) k.word.hi else k.word.ur).take(2))) }
+                    if (hint) { if (k.meaning.isNotEmpty()) Written(k.meaning) else if (m.simple != null) Scripts(m.simple!!, s.settings, big = false) else if (m.also.isNotEmpty()) Others(env, m.also) else if (!s.settings.urduOnly && m.short.isNotEmpty()) Text(m.short) else Quiet(tr("Starts: %s …", (if (s.settings.roman) k.word.ro else if (s.settings.showHi) k.word.hi else k.word.ur).take(2))) }
                     else TextButton({ hint = true }) { Text(tr("Give me a hint")) }
-                } else if (hint) { m.simple?.let { Scripts(it, s.settings, big = false) }; m.plainLine?.let { Scripts(it, s.settings, big = false) } }
+                } else if (hint) { m.simple?.let { Scripts(it, s.settings, big = false) }; if (m.also.isNotEmpty()) Others(env, m.also); m.plainLine?.let { Scripts(it, s.settings, big = false) } }
                 else if (m.hint) TextButton({ hint = true }) { Text(tr("Give me a hint")) }
             }
         }
@@ -238,7 +242,7 @@ private const val OWN = "own"
         all.forEach { k -> Panel(onClick = { open("word:${k.id}") }) {
             Scripts(k.word, env.settings, big = false, english = false)
             val m = meaning(env, k.word, k.line)
-            if (k.meaning.isNotEmpty()) Written(k.meaning) else if (!env.settings.urduOnly && m.english.isNotEmpty()) Text(m.english, style = MaterialTheme.typography.bodyMedium)
+            if (k.meaning.isNotEmpty()) Written(k.meaning) else if (!env.settings.urduOnly && m.short.isNotEmpty()) Text(m.short, style = MaterialTheme.typography.bodyMedium)
             Quiet(back(env, k))
         } }
     }
@@ -256,7 +260,7 @@ private const val OWN = "own"
     Page("A word you kept", env) {
         Panel { Scripts(k.word, s.settings, english = false); Listen(env, k.word); Quiet(back(env, k)) }
         if (Content.words(k.line.ur) != Content.words(k.word.ur)) Panel { Text(tr("Where you met it"), style = MaterialTheme.typography.titleMedium); Heard(env, k.word, k.line, env.source(k), true) }
-        Panel { Text(tr("What it means"), style = MaterialTheme.typography.titleMedium); MeaningSteps(env, k.word, k.line); MyMeaning(env, k) }
+        Panel { Text(tr("What it means"), style = MaterialTheme.typography.titleMedium); MeaningSteps(env, k.word, k.line); MyMeaning(env, k); TextButton({ env.ask(Asked(k.word, k.line, env.source(k))) }, contentPadding = PaddingValues(0.dp)) { Text(tr("More about this word")) } }
         Panel { LookUp(env, k.word) }
         Panel {
             Text(tr("Your own sentence"), style = MaterialTheme.typography.titleMedium)
@@ -272,12 +276,16 @@ private const val OWN = "own"
 }
 
 /** Keeps a word asked about, or says that it's kept. */
-@Composable fun KeepButton(env: Env, a: Asked, seeAll: (() -> Unit)? = null) {
-    val id = Kept.id(a.word)
+@Composable fun KeepButton(env: Env, a: Asked, head: Headword? = null, seeAll: (() -> Unit)? = null) {
+    // One kept in another form counts as kept.
+    val book = env.book(); val same = remember(head, book, env.store.kept.size) { if (head == null) null else env.store.kept.values.find { book?.find(it.word)?.head == head }?.id }
+    val id = Kept.id(a.word).let { if (it in env.store.kept) it else same ?: it }
     if (id.length <= 2) return
     if (id !in env.store.kept) Primary("Keep this word") { env.store.keep(Kept(a.word, a.line, env.store.day(), a.from?.clip?.id ?: "", a.from?.segment?.start ?: 0f)) }
     else {
-        Text(tr("Kept in My words."), style = MaterialTheme.typography.titleMedium); Quiet(back(env, env.store.kept.getValue(id)))
-        if (seeAll != null) TextButton(seeAll) { Text(tr("See my words")) }
+        FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
+            Column { Text(tr("Kept in My words."), style = MaterialTheme.typography.titleMedium); Quiet(back(env, env.store.kept.getValue(id))) }
+            if (seeAll != null) TextButton(seeAll) { Text(tr("See my words")) }
+        }
     }
 }
