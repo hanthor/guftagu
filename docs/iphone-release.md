@@ -59,7 +59,7 @@ Apple reports a missing reason by email after the upload, as `ITMS-91053: Missin
           APP_STORE_KEY: ${{ secrets.APP_STORE_KEY }}
 ```
 
-- **Xcode:** since April 2026 Apple [accepts only uploads](https://developer.apple.com/news/upcoming-requirements/?id=02032026a) made with Xcode 26 or later. The `iphone` job still uses 16.4, and the app hasn't been built with 26 yet. Kotlin 2.2.20, which the project uses, [is listed](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html) for Xcode 16.4, and 2.2.21 for 26.0, so Kotlin may need raising first.
+- **Xcode:** since April 2026 Apple [accepts only uploads](https://developer.apple.com/news/upcoming-requirements/?id=02032026a) made with Xcode 26 or later. The `iphone` job still uses 16.4, and the app hasn't been built with 26 yet. Kotlin 2.2.21, which the project uses, [is listed](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html) for Xcode 26.0, but the job above selects 26.3, so if that build fails, Kotlin may still need raising.
 - **If the job fails,** run that job again from the same run. The next push won't send the build, because the version will already have its Android release.
 
 The workflow doesn't run `:iosApp:jvmTest` yet either. It tests the iPhone app's screen and permission reasons. To add it, change the Gradle line in the `test` job to:
