@@ -1,0 +1,131 @@
+package app.guftagu
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.*
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.platform.Font
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.test.*
+import okio.Path.Companion.toOkioPath
+
+/** Going from page to page, as both phones do it. Pictures land in build/screens. */
+@OptIn(ExperimentalTestApi::class)
+class NavigationTest {
+    private val app = File(System.getProperty("app"))
+    private val font = { name: String -> app.resolve("res/font/$name.ttf") }
+    private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
+    private val content = Content { app.resolve("assets/$it").readText() }
+    private val store = Store(null, { 20810 }) {}
+    private val words = Words(app.resolve("assets/urdu.txt").readText())
+    private val dictionary = lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }
+    private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
+    private var asked by mutableStateOf<String?>(null)
+    private lateinit var env: Env
+
+    private fun welcomed() = store.update { it.copy(level = 2, welcomed = true) }
+
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, nudges: (@Composable (Env) -> Unit)? = null) = setContent {
+        CompositionLocalProvider(LocalDensity provides Density(1f, scale)) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) {
+            Practice(words, fonts, asked, { asked = null }, nudges, dark) { back ->
+                Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, FakePhone(), dictionary, { it() }, back).also { env = it }
+            }
+        } }
+    }
+    private fun ComposeUiTest.has(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+    private fun ComposeUiTest.back() { onNodeWithContentDescription("Back").performClick(); waitForIdle() }
+    /** One of the four at the bottom, which are the last on the page with their names. */
+    private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle() }
+
+    @Test fun `someone new is welcomed and then comes home`() = runComposeUiTest {
+        show()
+        assertTrue(has("How well do you speak now?")); assertFalse(has("Aadaab!"))
+        tap("Comfortable"); repeat(4) { tap("Next") }; tap("Start")
+        assertTrue(store.settings.welcomed); assertTrue(has("Aadaab!"))
+    }
+
+    @Test fun `each tab opens`() = runComposeUiTest {
+        welcomed(); show(); assertTrue(has("Aadaab!"))
+        tab("Reading"); assertEquals(1, env.tab); assertTrue(has("All the letters"))
+        tab("Library"); assertEquals(2, env.tab); assertTrue(has("By theme"))
+        tab("Progress"); assertEquals(3, env.tab); assertTrue(has("Days in a row"))
+        tab("Today"); assertEquals(0, env.tab); assertTrue(has("Aadaab!"))
+    }
+
+    /** Opens a page from where [from] leads and goes back, which must lead to the same place. */
+    private fun visit(there: String, here: String, from: ComposeUiTest.() -> Unit) = runComposeUiTest {
+        welcomed(); show(); from()
+        assertTrue(has(there), "\"$there\" isn't on the page"); assertFalse(has(here), "\"$here\" is still there")
+        back(); assertTrue(has(here), "back didn't lead to \"$here\"")
+    }
+
+    @Test fun `recall and back`() = visit("Show meaning", "Aadaab!") { tap("Recall") }
+    @Test fun `a conversation and back`() = visit("Show replies", content.dialogues[1].title) { tab("Library"); tap("Conversations"); tap(content.dialogues[0].title) }
+    @Test fun `a story and back`() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
+    @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
+    @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
+    @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
+    @Test fun `a page of the Library and back`() = visit("Look up a word", "By theme") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
+    @Test fun `the questions from Progress and back`() = visit("How well do you speak now?", "Days in a row") { tab("Progress"); tap("Level, reading, place and interests") }
+
+    @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
+        welcomed(); show()
+        tap("Start today's practice"); assertTrue(has("Show meaning"))
+        back(); assertTrue(has("Recall")); tap("Not this one today"); assertFalse(has("Recall"))
+        tap("Begin"); assertFalse(has("Not this one today"))
+        back(); assertTrue(has("Not this one today")); assertFalse(has("Recall"), "it forgot what was passed over")
+        back(); assertTrue(has("Aadaab!"))
+        tap("Start today's practice"); back(); assertTrue(has("Recall"), "a page opened again starts afresh")
+    }
+
+    @Test fun `a pack can be added from a file where nothing can be downloaded`() = visit("Add a pack from a file", "By theme") {
+        tab("Library"); tap("Get more recordings"); assertFalse(has("Whose voices do you want to hear?"))
+    }
+
+    @Test fun `a page asked for from outside opens on its own`() = runComposeUiTest {
+        welcomed(); show(); tab("Library")
+        asked = "talk:${content.dialogues[0].id}"; waitForIdle()
+        assertTrue(has("Show replies")); assertNull(asked)
+        asked = "progress"; waitForIdle(); assertTrue(has("Days in a row")); assertEquals(3, env.tab)
+        asked = ""; waitForIdle(); assertTrue(has("Days in a row"))
+    }
+
+    @Test fun `reminders are offered only where there are any`() {
+        val page: @Composable (Env) -> Unit = { Text("The reminders") }
+        welcomed(); store.finish("story:khat")
+        for (some in listOf(false, true)) runComposeUiTest {
+            show(nudges = if (some) page else null)
+            assertEquals(some, has("Shall I remind you?")); assertEquals(some, has("Choose reminders"))
+            tab("Progress"); assertEquals(some, has("Reminders"))
+            if (some) { tap("Reminders"); assertTrue(has("The reminders")) }
+        }
+    }
+
+    @Test fun `it holds up with large text, light and dark`() = listOf(false, true).forEach { dark -> runComposeUiTest {
+        welcomed(); show(dark, 1.5f)
+        listOf("Today", "Reading", "Library", "Progress").forEach { name ->
+            tab(name)
+            val picture = onNodeWithTag("screen").captureToImage()
+            ImageIO.write(picture.toAwtImage(), "png", File("build/screens/home-${name.lowercase()}-${if (dark) "dark" else "light"}.png").apply { parentFile.mkdirs() })
+            val corner = picture.toPixelMap()[2, 2]
+            assertEquals(dark, corner.red + corner.green + corner.blue < 1f, "the background of $name")
+            val screen = onNodeWithTag("screen").getBoundsInRoot()
+            listOf("Today", "Reading", "Library", "Progress").forEach { other ->
+                val at = onAllNodes(hasText(other) and hasClickAction()).onLast().assertIsDisplayed().getUnclippedBoundsInRoot()
+                assertTrue(at.left >= screen.left && at.right <= screen.right && at.bottom <= screen.bottom, "\"$other\" runs off the screen: $at")
+            }
+        }
+    } }
+}

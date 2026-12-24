@@ -94,7 +94,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     var settings by mutableStateOf(Settings())
         private set
 
-    init { if (initial != null) runCatching { load(initial) } }
+    /** Whether there was progress from before that couldn't be read, so that this began empty. */
+    val unread = initial != null && runCatching { load(initial) }.isFailure
 
     fun day() = today()
     fun log(d: Long = today()) = days[d] ?: DayLog()

@@ -1,0 +1,103 @@
+package app.guftagu
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Insights
+import androidx.compose.material.icons.filled.LocalLibrary
+import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+
+/**
+ * The whole app: the questions at the start, the home tabs and every page opened from them. [make] is called once, with what goes back a page.
+ * [asked] is a page to open from outside, as from a tapped notification, until [arrived] is called. [nudges] is the phone's page for reminders;
+ * without one, nothing in the app mentions them.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable fun Practice(words: Words, fonts: Fonts, asked: String?, arrived: () -> Unit, nudges: (@Composable (Env) -> Unit)?, dark: Boolean = isSystemInDarkTheme(), make: (back: () -> Unit) -> Env) {
+    // The pages open now, one on top of the other; none is the home tabs.
+    var trail by rememberSaveable { mutableStateOf("") }
+    val held = rememberSaveableStateHolder()
+    val route = trail.substringAfterLast('\n')
+    val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
+    val env = remember {
+        lateinit var env: Env
+        env = make {
+            env.speaker.stop(); env.clips.stop()
+            // A page starts afresh next time; the one beneath is as it was left.
+            held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
+        }
+        env.reminders = nudges != null
+        env
+    }
+    val set = env.settings
+    val urduScript = set.urduOnly && !set.appInHi
+    CompositionLocalProvider(LocalSpeaker provides env.speaker, LocalClips provides env.clips, LocalTongue provides Tongue(words, set.urduOnly, set.appInHi),
+        LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr, LocalAsk provides env::ask) { GuftaguTheme(fonts, dark) {
+        LaunchedEffect(asked) {
+            val to = asked ?: return@LaunchedEffect
+            env.asked.clear()
+            env.speaker.stop(); env.clips.stop()
+            held.removeState(trail)
+            if (to == "progress") { env.tab = 3; trail = "" } else trail = to
+            arrived()
+        }
+        env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
+        if (!set.welcomed) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
+        else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
+        else {
+            BackHandler { env.back() }
+            val arg = route.substringAfter(':', "")
+            held.SaveableStateProvider(trail) {
+                when (route.substringBefore(':')) {
+                    "review" -> ReviewScreen(env)
+                    "day" -> DayScreen(env, go)
+                    "about" -> Welcome(env, first = false, done = env.back)
+                    "nudges" -> nudges?.invoke(env)
+                    "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
+                    "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
+                    "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
+                    "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
+                    "course" -> CourseScreen(env, go)
+                    "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
+                    "word" -> WordScreen(env, arg)
+                    "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
+                    "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
+                    "all" -> LibraryScreen(env, arg, go)
+                    "look" -> LookUpScreen(env)
+                    "places" -> PlacesScreen(env)
+                    "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
+                    "letters" -> LettersScreen(env, Script.valueOf(arg))
+                    "lines" -> LinesScreen(env, Script.valueOf(arg))
+                    "topic" -> TopicScreen(env, arg.toInt(), go)
+                    "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
+                    "told" -> ToldScreen(env, arg.toInt(), go)
+                    "tellings" -> TellingsScreen(env, go)
+                    "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
+                }
+            }
+        }
+    } }
+}
+
+@Composable fun Home(env: Env, open: (String) -> Unit) {
+    Scaffold(bottomBar = {
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
+                NavigationBarItem(env.tab == i, { env.tab = i }, { Icon(icon, null) }, label = { Text(tr(label)) })
+            }
+        }
+    }) { pad ->
+        val m = Modifier.padding(pad)
+        when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+    }
+}

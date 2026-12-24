@@ -53,4 +53,15 @@ class IPhonePromptsTest {
         val resources = project.substringAfter("isa = PBXResourcesBuildPhase;").substringBefore("};")
         assertTrue("not in the Resources phase", "InfoPlist.strings in Resources" in resources)
     }
+
+    /** What Main.kt reads from the app bundle beside the folder of content. */
+    @Test fun xcodeCopiesTheFontsAndTitles() {
+        val project = File(ios, "../iosApp.xcodeproj/project.pbxproj").readText()
+        val resources = project.substringAfter("isa = PBXResourcesBuildPhase;").substringBefore("};")
+        listOf("noto_nastaliq.ttf", "mukta.ttf", "mukta_bold.ttf", "titles.txt").forEach { name ->
+            assertTrue("$name isn't in the Resources phase", "/* $name in Resources */" in resources)
+            val path = Regex("name = ${Regex.escape(name)}; path = ([^;]+);").find(project)?.groupValues?.get(1)
+            assertTrue("$name: nothing at $path", path != null && File(ios, "../$path").isFile)
+        }
+    }
 }

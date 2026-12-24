@@ -16,13 +16,13 @@ import okio.Timeout
 import platform.Foundation.*
 import platform.darwin.NSObject
 
-/** The library on an iPhone. Packs can be downloaded again, so they stay out of the phone's backup, as on Android. */
-fun phonePacks(): Packs {
+/** The library on an iPhone. Packs can be downloaded again, so they stay out of the phone's backup, as on Android. [times] are the word times that came with the app. */
+fun phonePacks(times: (String) -> String? = { null }): Packs {
     val support = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String
     val dir = support.toPath() / "packs"
     FileSystem.SYSTEM.createDirectories(dir)
     NSURL.fileURLWithPath(dir.toString()).setResourceValue(true, NSURLIsExcludedFromBackupKey, null)
-    return Packs(dir, open = ::https)
+    return Packs(dir, times, ::https)
 }
 
 /** Adds a pack picked in Files. The phone lets the app read [file] only between start and stop. */

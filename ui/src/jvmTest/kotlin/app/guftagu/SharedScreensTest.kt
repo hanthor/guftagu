@@ -103,7 +103,7 @@ class SharedScreensTest {
     @Test fun `the days of the week`() = assertEquals(listOf("Thu", "Sun", "Mon"), listOf(0L, 3L, 4L).map(::weekday))
 }
 
-private class FakePhone : Phone {
+internal class FakePhone : Phone {
     var file: String? = null; var name = ""; var reminded = 0
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit = { name = it; file = text(); done(true) }
     @Composable override fun opener(done: (String?) -> Unit): () -> Unit = { done(file) }
@@ -115,7 +115,7 @@ private class FakePhone : Phone {
     override fun installVoice() {}
     override fun remind() { reminded++ }
 }
-private object Mute : Speaking {
+internal object Mute : Speaking {
     override val voice = Voice.NONE; override val playing = -1; override val at = null; override val silent = false; override val available = false; override val audible = false
     override fun connect() {}
     override fun choose() {}
@@ -124,13 +124,13 @@ private object Mute : Speaking {
     override fun teach(line: Line, then: (() -> Unit)?) { then?.invoke() }
     override fun stop() {}
 }
-private object Deaf : Listening {
+internal object Deaf : Listening {
     override val available = false; override val listening = false; override val problem = null
     override fun start(onHeard: (String) -> Unit) {}
     override fun stop() {}
     override fun cancel() {}
 }
-private object NoTape : Recording {
+internal object NoTape : Recording {
     override val recording = false; override val playing = null; override val failed = null
     override fun has(name: String) = false
     override fun path(name: String) = name
@@ -142,14 +142,14 @@ private object NoTape : Recording {
     override fun play(name: String) {}
     override fun stop() {}
 }
-private object NoClips : Playing {
+internal object NoClips : Playing {
     override val playing = false; override val position = 0f; override val failed = false
     override fun on(clip: Clip) = false
     override fun on(clip: Clip, from: Float) = false
     override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) {}
     override fun stop() {}
 }
-private object NoDownloads : Downloading {
+internal object NoDownloads : Downloading {
     override val online = false; override val running = false; override val wanted = emptyList<String>(); override val current = null; override val problem = null; override val metered = false
     override val places = emptyList<Place>(); override val left = emptyList<Offer>(); override val towns = emptyList<Pair<String, Int>>(); override val queued = emptyList<Offer>(); override val progress = 0f
     override fun progress(p: Place) = 0f
@@ -160,7 +160,7 @@ private object NoDownloads : Downloading {
     override fun go() {}
     override fun said(e: Throwable) = ""
 }
-private object NoPost : Posting {
+internal object NoPost : Posting {
     override val votes = Votes(null) {}; override val open = false
     override fun yes() {}
     override fun no() {}

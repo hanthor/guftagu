@@ -7,23 +7,10 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.AtomicFile
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Insights
-import androidx.compose.material.icons.filled.LocalLibrary
-import androidx.compose.material.icons.filled.WbSunny
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import java.io.File
 
 class GuftaguApp : Application() {
@@ -82,68 +69,9 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) follow(intent)
         Reminder(this).schedule()
         setContent {
-            val set = app.store.settings
-            val urduScript = set.urduOnly && !set.appInHi
-            CompositionLocalProvider(LocalSpeaker provides speaker, LocalClips provides clips, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
-                LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme(FONTS) {
-                // The pages open now, one on top of the other; none is the home tabs.
-                var trail by rememberSaveable { mutableStateOf("") }
-                val held = rememberSaveableStateHolder()
-                val route = trail.substringAfterLast('\n')
-                val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
-                val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, AndroidPhone(this, app.packs), app.dictionary, ::withMic) {
-                        speaker.stop(); clips.stop()
-                        // A page starts afresh next time; the one beneath is as it was left.
-                        held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
-                    }.also { this@MainActivity.env = it }
-                }
-                LaunchedEffect(asked) {
-                    val to = asked ?: return@LaunchedEffect
-                    env.asked.clear()
-                    speaker.stop(); clips.stop()
-                    held.removeState(trail)
-                    if (to == "progress") { env.tab = 3; trail = "" } else trail = to
-                    asked = null
-                }
-                CompositionLocalProvider(LocalAsk provides env::ask) {
-                env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
-                if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
-                else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
-                else {
-                    BackHandler { env.back() }
-                    val arg = route.substringAfter(':', "")
-                    held.SaveableStateProvider(trail) {
-                        when (route.substringBefore(':')) {
-                            "review" -> ReviewScreen(env)
-                            "day" -> DayScreen(env, go)
-                            "about" -> Welcome(env, first = false, done = env.back)
-                            "nudges" -> NudgeScreen(env)
-                            "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
-                            "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
-                            "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
-                            "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
-                            "course" -> CourseScreen(env, go)
-                            "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
-                            "word" -> WordScreen(env, arg)
-                            "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
-                            "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
-                            "all" -> LibraryScreen(env, arg, go)
-                            "look" -> LookUpScreen(env)
-                            "places" -> PlacesScreen(env)
-                            "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
-                            "letters" -> LettersScreen(env, Script.valueOf(arg))
-                            "lines" -> LinesScreen(env, Script.valueOf(arg))
-                            "topic" -> TopicScreen(env, arg.toInt(), go)
-                            "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
-                            "told" -> ToldScreen(env, arg.toInt(), go)
-                            "tellings" -> TellingsScreen(env, go)
-                            "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
-                        }
-                    }
-                }
-                }
-            } }
+            Practice(app.words, FONTS, asked, { asked = null }, { NudgeScreen(it) }) { back ->
+                Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, AndroidPhone(this, app.packs), app.dictionary, ::withMic, back).also { env = it }
+            }
         }
     }
 
@@ -176,17 +104,4 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() { super.onStop(); speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
-}
-
-@Composable fun Home(env: Env, open: (String) -> Unit) {
-    Scaffold(bottomBar = {
-        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
-                NavigationBarItem(env.tab == i, { env.tab = i }, { Icon(icon, null) }, label = { Text(tr(label)) })
-            }
-        }
-    }) { pad ->
-        val m = Modifier.padding(pad)
-        when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
-    }
 }

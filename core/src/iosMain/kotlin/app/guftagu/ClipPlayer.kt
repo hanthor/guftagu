@@ -3,7 +3,7 @@ package app.guftagu
 import androidx.compose.runtime.*
 import platform.Foundation.NSBundle
 
-/** Plays all or part of a recording, bundled in the folder "voices" or from a pack. Times are in seconds. */
+/** Plays all or part of a recording, bundled in the folder "assets/voices" or from a pack. Times are in seconds. */
 class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) : Playing {
     override var playing by mutableStateOf(false); private set
     override var position by mutableFloatStateOf(0f); private set
@@ -25,7 +25,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
         position = from
         var p: Tape? = null
         fun end() { if (player === p) { stop(); position = to; onEnd() } }
-        p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "voices"))?.let {
+        p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "assets/voices"))?.let {
             gear.player(it, from, slow) { ok -> if (ok) end() else if (player === p) { stop(); failed = true } }
         }
         val tape = p

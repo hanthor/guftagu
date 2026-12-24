@@ -11,12 +11,18 @@
 		A10000000000000000000012 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* assets */; };
 		A10000000000000000000013 /* noto_nastaliq.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* noto_nastaliq.ttf */; };
 		A10000000000000000000014 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* InfoPlist.strings */; };
+		A10000000000000000000015 /* mukta.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* mukta.ttf */; };
+		A10000000000000000000016 /* mukta_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* mukta_bold.ttf */; };
+		A10000000000000000000017 /* titles.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* titles.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* PhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000002 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = ../app/src/main/assets; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000003 /* noto_nastaliq.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_nastaliq.ttf; path = ../app/src/main/res/font/noto_nastaliq.ttf; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000009 /* mukta.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta.ttf; path = ../app/src/main/res/font/mukta.ttf; sourceTree = SOURCE_ROOT; };
+		A1000000000000000000000A /* mukta_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta_bold.ttf; path = ../app/src/main/res/font/mukta_bold.ttf; sourceTree = SOURCE_ROOT; };
+		A1000000000000000000000B /* titles.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = titles.txt; path = ../library/titles.txt; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Guftagu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Guftagu.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -59,6 +65,9 @@
 			children = (
 				A10000000000000000000002 /* assets */,
 				A10000000000000000000003 /* noto_nastaliq.ttf */,
+				A10000000000000000000009 /* mukta.ttf */,
+				A1000000000000000000000A /* mukta_bold.ttf */,
+				A1000000000000000000000B /* titles.txt */,
 			);
 			name = "Shared with Android";
 			sourceTree = "<group>";
@@ -128,6 +137,9 @@
 			files = (
 				A10000000000000000000012 /* assets in Resources */,
 				A10000000000000000000013 /* noto_nastaliq.ttf in Resources */,
+				A10000000000000000000015 /* mukta.ttf in Resources */,
+				A10000000000000000000016 /* mukta_bold.ttf in Resources */,
+				A10000000000000000000017 /* titles.txt in Resources */,
 				A10000000000000000000014 /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

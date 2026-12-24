@@ -116,12 +116,12 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val all = about(env, "")
     fun heard(c: Clip) = "clip:${c.id}" in s.finished
     if (d.running) DownloadBar(env, open)
-    else if (d.online || env.packs.installed.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("places") }) {
+    else Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("places") }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr("Get more recordings"), style = MaterialTheme.typography.titleMedium)
                 val left = d.left.sumOf { it.clips }
-                Quiet(if (d.wanted.isNotEmpty()) "The download stopped partway." else if (left > 0) tr("%d more to download", left) else "Places and downloads")
+                Quiet(if (d.wanted.isNotEmpty()) "The download stopped partway." else if (left > 0) tr("%d more to download", left) else if (!d.online && env.packs.installed.isEmpty()) "Add a pack from a file" else "Places and downloads")
             }
             Icon(Icons.Filled.Download, null)
         }
@@ -259,8 +259,10 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
             if (d.metered && (left.isNotEmpty())) Text(tr("You're on mobile data."), style = MaterialTheme.typography.bodyMedium)
             d.problem?.let { Text(tr(it), style = MaterialTheme.typography.bodyMedium) }
         }
-        Text(tr("Whose voices do you want to hear?"), style = MaterialTheme.typography.titleLarge)
-        Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists.")
+        if (d.places.isNotEmpty()) {
+            Text(tr("Whose voices do you want to hear?"), style = MaterialTheme.typography.titleLarge)
+            Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists.")
+        }
         d.places.forEach { p -> key(p.title) { PlaceCard(env, p) { work { packs.remove(p.have.map { it.id }); "Recordings removed. Your progress is kept." } } } }
         if (online) Panel {
             Row(Modifier.fillMaxWidth().toggleable(env.settings.keepUp, role = Role.Switch) { on -> env.store.update { it.copy(keepUp = on) } }, verticalAlignment = Alignment.CenterVertically) {

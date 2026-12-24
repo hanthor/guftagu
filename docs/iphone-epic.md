@@ -74,6 +74,7 @@
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
+- **In the app now:** the shared screens, with progress saved on the phone. **Still to do:** the download queue (A2.5), votes, help with voices that speaks of the iPhone's own settings, and trying the back swipe, file pickers, microphone, sound, large text and dark mode on an iPhone.
 
 **A2.3 Listening, speaking, recording.** *Size M*
 - iPhone versions of `Speaker`, `ClipPlayer`, `Listener` and `VoiceNote`.
