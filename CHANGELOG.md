@@ -6,6 +6,7 @@
 - **Hear the word straight from the results.** Each recording comes with the line where the word is said, marked, and a button that plays it. Ask for "rain" and you hear people say *baarish*.
 - Several words at once work now: "bahut achha" used to find nothing. A slip of the finger is forgiven too.
 - It's much faster. All the recordings are read once instead of at every search, and after that each letter takes a few thousandths of a second on our computer.
+- **In the web version, each word is marked as it's said**, as on the phones, in reading along and in the examples of a word. Its search finds the same things faster.
 - Before you type, there are words to try, your last searches, and the words you looked up.
 
 ## 1.21
