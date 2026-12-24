@@ -1369,3 +1369,6 @@ All of them | سب کی سب | सब की सब
 with a search | تلاش کے ساتھ | तलाश के साथ
 Search by word or title | لفظ یا نام سے ڈھونڈیے | लफ़्ज़ या नाम से ढूँढिए
 Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا۔ ہجے بدل کر دیکھیے، یا کم حرف لکھیے۔ | कुछ नहीं मिला। हिज्जे बदल कर देखिए, या कम हर्फ़ लिखिए।
+# Why the iPhone app asks for a permission (Prompts.kt)
+Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked. | یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔ | यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।
+Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।
