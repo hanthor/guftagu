@@ -100,10 +100,42 @@ class SharedScreensTest {
         assertEquals(text, java.net.URLDecoder.decode(encoded(text), "UTF-8")); assertEquals("%0A%20-_.~", encoded("\n -_.~"))
     }
 
+    /** YouTube asks for at least 200 by 200, 16 to 9 where there's room, and nothing in front of it. */
+    @Test fun `the player keeps its size and stays clear`() {
+        for ((wide, tall) in listOf(320 to 500, 360 to 640, 800 to 360, 1000 to 800)) runDesktopComposeUiTest(wide, tall) {
+            phone.answer = "\"1,1,3,60,0\""
+            setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(Words(app.resolve("assets/urdu.txt").readText()), false, false)) { GuftaguTheme(fonts, false) { ShowScreen(env, content.shows.first { it.video != null }) } } }
+            onNodeWithTag("player").assertDoesNotExist(); tap("Watch it here. YouTube will see your visit")
+            val at = onNodeWithTag("player").getUnclippedBoundsInRoot(); val w = (at.right - at.left).value; val h = (at.bottom - at.top).value
+            assertTrue(w >= 200 && h >= 200 && w <= wide && at.bottom.value <= tall, "$wide by $tall: $at"); if (wide != 320) assertEquals(16 / 9f, w / h, 0.05f)
+            if (wide == 1000) assertTrue(w >= 480 && h >= 270, "$at")
+            // The page scrolls under it, not over it.
+            onNodeWithText("one day", substring = true).performScrollTo(); assertEquals(at, onNodeWithTag("player").getUnclippedBoundsInRoot()); val text = onNodeWithText("one day", substring = true).getBoundsInRoot(); assertTrue(text.top >= at.bottom || text.left >= at.right, "$wide by $tall"); assertTrue(text.bottom.value <= tall)
+            ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File("build/screens/player-$wide.png").apply { parentFile.mkdirs() })
+        }
+    }
+
+    @Test fun `questions by people who watched it are asked beside the player`() = runComposeUiTest {
+        val sample = Quiz.read("# s | https://youtu.be/abcDEF123_- | 0:05 | 0:12 | Finish | a test\n? یہ کیا ہے؟ | यह क्या है? | yeh kya hai? | What is this?\n+ مثال | मिसाल | misaal | An example\n- کہانی | कहानी | kahaani | A story\n")
+        phone.answer = "\"1,2,3,60,0\""; val w = Watching("abcDEF123_-"); val other = Watching("00000000000")
+        show { Page("Finish", env, top = { Player(env, w) }) { Quizzes(env, w, sample); Quizzes(env, other, sample) } }
+        onNodeWithText("Questions about", substring = true).assertExists(); waitUntil { phone.calls.isNotEmpty() }; tap("Play just this clip"); assertEquals("play(5.0,12.0)", phone.calls.last())
+        tap("A story"); onNodeWithContentDescription("Not this one").assertExists(); assertTrue("quiz:s" in store.finished)
+    }
+
+    @Test fun `a phone without a player still opens videos outside`() = runComposeUiTest {
+        phone.plays = false; show { ShowScreen(env, content.shows.first { it.video != null }) }
+        onNodeWithText("on this phone yet", substring = true).assertExists(); onNodeWithText("Watch it here", substring = true).assertDoesNotExist(); onNodeWithText("Open it on YouTube instead").assertExists()
+    }
+    @Test fun `the video page holds up small, with large text, light and dark`() = holdsUp("video", "one day") { ShowScreen(env, content.shows.first { it.video != null }) }
+
     @Test fun `the days of the week`() = assertEquals(listOf("Thu", "Sun", "Mon"), listOf(0L, 3L, 4L).map(::weekday))
 }
 
 private class FakePhone : Phone {
+    /** The player's answer, and what it was told to do. */
+    var answer = "\"0,-1,0,0,0\""; val calls = mutableListOf<String>(); override var plays = true
+    @Composable override fun Player(w: Watching, page: String, modifier: Modifier) { Box(modifier); LaunchedEffect(w) { w.run = { call, back -> if (call == YouTube.ASK) back(answer) else calls += call }; w.look() } }
     var file: String? = null; var name = ""; var reminded = 0
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit = { name = it; file = text(); done(true) }
     @Composable override fun opener(done: (String?) -> Unit): () -> Unit = { done(file) }

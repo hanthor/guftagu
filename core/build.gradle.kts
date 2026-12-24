@@ -12,7 +12,7 @@ val testFiles by tasks.registering {
         fun quote(s: String) = s.map { if (it.code in 32..126 && it !in "\"\\$") "$it" else "\\u%04x".format(it.code) }.joinToString("", "\"", "\"")
         out.get().file("TestFiles.kt").asFile.writeText("package app.guftagu\n\nval testFiles: Map<String, String> = mapOf(\n" + from.files.sorted().joinToString(",\n") { f ->
             // A constant may hold at most 64 KB.
-            "\"${f.name}\" to listOf(" + f.readText().chunked(8000).joinToString(",\n") { quote(it) } + ").joinToString(\"\")"
+            "\"${f.name}\" to listOf<String>(" + f.readText().chunked(8000).joinToString(",\n") { quote(it) } + ").joinToString(\"\")"
         } + ")\n")
     }
 }

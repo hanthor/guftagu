@@ -21,7 +21,7 @@ class BackupTest {
     private fun assertSame(a: Store, b: Store) {
         assertEquals(a.memory.toMap(), b.memory.toMap()); assertEquals(a.days.toMap(), b.days.toMap()); assertEquals(a.settings, b.settings)
         assertEquals(a.finished.toMap(), b.finished.toMap()); assertEquals(a.scriptMisses.toMap(), b.scriptMisses.toMap()); assertEquals(a.heard.toMap(), b.heard.toMap())
-        assertEquals(a.kept.toMap(), b.kept.toMap()); assertEquals(a.told.toMap(), b.told.toMap()); assertEquals(a.looked, b.looked)
+        assertEquals(a.kept.toMap(), b.kept.toMap()); assertEquals(a.told.toMap(), b.told.toMap()); assertEquals(a.looked, b.looked); assertEquals(a.scenes.toMap(), b.scenes.toMap())
         assertEquals(a.streak(), b.streak())
     }
 
@@ -39,7 +39,7 @@ class BackupTest {
 
     @Test fun missingOptionalFieldsStillLoad() {
         val whole = phone(text)
-        for (key in listOf("version", "heard", "kept", "told", "looked")) phone(JsonObject(file - key).toString()).let {
+        for (key in listOf("version", "heard", "kept", "told", "looked", "scenes")) phone(JsonObject(file - key).toString()).let {
             assertEquals(whole.memory.toMap(), it.memory.toMap(), key); assertEquals(whole.days.toMap(), it.days.toMap(), key); assertEquals(whole.settings, it.settings, key) }
         val set = file.getValue("settings").jsonObject
         fun settings(o: Map<String, JsonElement>) = phone(JsonObject(file + ("settings" to JsonObject(o))).toString()).settings

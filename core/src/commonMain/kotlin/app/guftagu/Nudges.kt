@@ -51,10 +51,10 @@ enum class NotifyAsk {
 object PhraseCards {
     /** Everything waiting in Recall today, just as the app would show it. */
     fun all(content: Content, store: Store) = store.settings.let { set ->
-        Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept) }
+        Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept, scenes = store.scenes) }
 
-    /** The phrases waiting for an answer today. Not the words they kept: those need their line heard, which a notification can't do. */
-    fun waiting(content: Content, store: Store) = all(content, store).filter { it.mode != Mode.WORD }
+    /** The phrases waiting for an answer today. Not the words and clips they kept: those need their line heard, which a notification can't do. */
+    fun waiting(content: Content, store: Store) = all(content, store).filter { it.mode != Mode.WORD && it.mode != Mode.SCENE }
 
     /** A card still waiting for an answer today; null once it was answered, here or in the app. */
     fun find(content: Content, store: Store, key: String): Card? = waiting(content, store).find { it.key == key }
