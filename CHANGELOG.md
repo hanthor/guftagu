@@ -8,6 +8,12 @@
 - All three are in the Library under Speaking. If the recordings a set needs aren't on your phone, the app offers the downloads that bring them.
 - With large text, the recording button no longer gets squeezed.
 
+## 1.17
+
+- **15 longer stories,** from a haircut nobody has time for to a tailor's son who meets Emperor Akbar. They have 19 to 82 lines each, with English for every line, questions, and words to keep. The easiest come first.
+- They're in the Library under Stories, and Today offers one when your unit's own story is done, unless you're just starting.
+- The stories are by Pratham Books' writers, under CC BY 4.0. Each one names who wrote and translated it. We made the Urdu script from the Hindi, and no native speaker has checked it yet, so tell us where it's wrong.
+
 ## 1.16
 
 - **Three stories from your life.** Tell a childhood story, a journey, and about someone who changed your life. Today asks for each again every three months, and you hear the first time beside the latest.

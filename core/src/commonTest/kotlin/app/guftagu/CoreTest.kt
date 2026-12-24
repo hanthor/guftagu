@@ -17,7 +17,12 @@ class CoreTest {
                 assertTrue(t.replies.all { it.line.note.isNotBlank() })
             }
         }
-        content.stories.forEach { s ->
+        assertEquals(6, content.stories.size); assertTrue(content.stories.all { it.credit == null })
+        assertEquals(15, content.tales.size); assertEquals(content.allStories.size, content.allStories.map { it.id }.toSet().size)
+        content.tales.forEach { s -> s.credit!!.run { assertTrue(author.isNotBlank() && url.startsWith("https://storyweaver.org.in/stories/"), s.id) } }
+        content.tales.map { it.load(content.common) }.let { assertEquals(it.sorted(), it, "the easiest first") }
+        content.allStories.forEach { s ->
+            assertEquals(6, s.questions.flatMap { it.options }.toSet().size, s.id)
             assertTrue(s.questions.size == 2 && s.questions.all { it.options.size == 3 } && s.vocab.size == 3 && s.lines.size >= 6)
         }
         content.decks.last().phrases.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
@@ -26,7 +31,7 @@ class CoreTest {
     }
 
     @Test fun everyLineHasEachScriptAndResolvesGender() {
-        val lines = content.phrases.values.map { it.line } + content.stories.flatMap { s -> s.lines + s.vocab + s.questions.map { it.line } } +
+        val lines = content.phrases.values.map { it.line } + content.allStories.flatMap { s -> s.lines + s.vocab + s.questions.map { it.line } } +
             content.topics.map { it.line } + content.clips.flatMap { c -> c.segments.map { it.line } + c.vocab + c.questions.map { it.line } } + content.dialogues.flatMap { d -> d.turns.flatMap { t -> t.replies.map { it.line } + t.partner } }
         lines.forEach { l ->
             for (f in listOf(true, false)) l.forSpeaker(f).run {
@@ -40,7 +45,7 @@ class CoreTest {
         fun at(a: String, b: String, word: String) = Follow.range(a, b, a.indexOf(word))?.let(b::substring)
         val hi = "आपका इस्म-ए-शरीफ़?"; val ur = "آپ کا اسمِ شریف؟"
         assertEquals("آپ کا", at(hi, ur, "आपका")); assertEquals("اسمِ شریف؟", at(hi, ur, "इस्म")); assertEquals("आपका", at(ur, hi, "کا"))
-        val lines = (content.phrases.values.map { it.line } + content.stories.flatMap { it.lines } + content.dialogues.flatMap { d -> d.turns.flatMap { t -> t.replies.map { it.line } + t.partner } }).map { it.forSpeaker(false) }
+        val lines = (content.phrases.values.map { it.line } + content.allStories.flatMap { it.lines } + content.dialogues.flatMap { d -> d.turns.flatMap { t -> t.replies.map { it.line } + t.partner } }).map { it.forSpeaker(false) }
         var missed = 0; var all = 0
         lines.forEach { l -> for (b in listOf(l.ur, l.ro)) { val m = Follow.match(l.hi, b); all += m.size; missed += m.count { it.isEmpty() }
             assertTrue(m.filterNot { it.isEmpty() }.zipWithNext().all { (x, y) -> x.first <= y.first && x.last <= y.last }, l.en) } }

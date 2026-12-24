@@ -103,6 +103,11 @@ class UrduOnlyTest {
         tap("Check my understanding"); look("story-questions"); back()
     }
 
+    @Test fun longerStory() {
+        val t = app.content.tales.last()
+        tap("Library"); tap("Stories"); ui.onNodeWithText(ur(t.title)).performScrollTo(); look("tales"); tapText(ur(t.title)); look("tale"); if (shows("Now read it")) tap("Now read it"); look("tale-read"); ui.onNodeWithText(ur("A story from Pratham Books. See the original and who made it")).performScrollTo(); look("tale-credit"); tap("Check my understanding"); look("tale-questions"); back()
+    }
+
     /** Someone who reads only Nastaliq gets the app in it, and Devanagari lessons answered in it. */
     @Test fun appSpeaksTheScriptYouRead() {
         ui.onNode(hasText(ur("Reading")) and hasClickAction()).performClick(); assertTrue(shows("Leave both off if you're learning both."))

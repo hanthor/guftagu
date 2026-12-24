@@ -53,7 +53,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Reminders** (Progress, Reminders) let you practise in the notification itself: reveal and mark a phrase card, or write back to a line of conversation. They keep to your days and hours, stop once you've practised, and ease off if you're away. All of it is worked out on the phone; nothing is sent anywhere.
 
-There is also spaced review of 156 phrases, branching conversations, timed speaking and short stories.
+There is also spaced review of 156 phrases, branching conversations, timed speaking and short stories, and 15 longer stories from Pratham Books, the easiest first.
 
 ## Learn with an AI agent
 
@@ -100,6 +100,7 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 ## Layout
 
 - `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
+- `app/src/main/assets/tales.txt`: the longer stories, with who made each.
 - `app/src/main/assets/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
 - `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
@@ -116,11 +117,12 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 
 ## Licence
 
-The code and the lessons written for Guftagu are under the [MIT licence](LICENSE): use them however you like, and keep the copyright notice. **It doesn't cover the recordings, their transcripts, the dictionary or the fonts**, which belong to others and keep the licences listed below.
+The code and the lessons written for Guftagu are under the [MIT licence](LICENSE): use them however you like, and keep the copyright notice. **It doesn't cover the recordings, their transcripts, the longer stories (`tales.txt`), the dictionary or the fonts**, which belong to others and keep the licences listed below.
 
 ## Credits
 
 - Recordings and transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
+- Longer stories: 15 books from [Pratham Books' StoryWeaver](https://storyweaver.org.in), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), by way of [global-asp/pb-source](https://github.com/global-asp/pb-source). [Who wrote and translated each](docs/story-credits.md). Changes: Urdu script made from the Hindi, roman, questions and word lists added, some words made simpler, text cut into lines, quizzes, fact pages and a few remarks left out, English fitted to the Hindi.
 - Dictionary: adapted from [Wiktionary](https://en.wiktionary.org) by its contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), taken from the extracts at [kaikki.org](https://kaikki.org/dictionary/) made with Wiktextract (Tatu Ylonen, LREC 2022). The file `app/src/main/assets/dictionary/words.tsv` is under the same licence, not MIT: if you share a changed version of it, keep that licence and the credit. [What was changed](app/src/main/assets/dictionary/LICENSE.txt). Its few entries marked `*` are Guftagu's own and unchecked.
 - Proverbs: from [Urdu Maxims, Proverbs, & Wise Idioms](https://urdu.la.utexas.edu/wp-content/uploads/sites/10/2022/12/Proverbs-Maxims-UT-Urdu-OER.pdf) by Gregory M. Bruce, University of Texas at Austin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Six are used, some in another common wording; the moments, translations and explanations are ours.
 - Fonts: Noto Nastaliq Urdu and Mukta, SIL Open Font License (see `licenses/`).
