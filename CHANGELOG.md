@@ -2,6 +2,9 @@
 
 ## 1.13
 
+- **One question, several voices.** Three to five people answer the same everyday question. Say how each compares with the others, see the words they shared, then record your own answer. It comes up on Today every other day, and the Library lists them all.
+- **What stopped you?** When you open the words of a piece, say whether it was a new word, the speed or the meaning. Those places come back once, with advice, and Progress shows what stops you most.
+- **Fewer recordings that are too long.** The app now remembers how long was too long for you, instead of trying again a few days later.
 - **Watch YouTube videos in the app and keep clips from them.** Mark where a sentence starts and stops, play just that, and add a question or a note of your own. It then comes back in Recall.
 - This works with the videos under Out in the world, and with any YouTube link you paste.
 - **Nothing loads from YouTube until you tap.** From then on YouTube and Google see your visit, and may show ads. The [privacy policy](docs/privacy.md) says more, and you can still open videos outside the app.
