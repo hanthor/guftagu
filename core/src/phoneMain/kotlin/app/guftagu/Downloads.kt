@@ -4,18 +4,69 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import org.json.JSONArray
-import org.json.JSONObject
-import java.io.File
-import kotlin.concurrent.thread
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.longOrNull
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import okio.FileSystem
+import okio.Path
+import okio.Path.Companion.toPath
+import okio.SYSTEM
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+
+/** The queue of packs being downloaded, as the screens see it. */
+interface Downloading {
+    /** Whether there is anywhere to download from. */
+    val online: Boolean
+    val running: Boolean
+    /** Ids of the packs asked for and not yet here. */
+    val wanted: List<String>
+    val current: Offer?
+    /** What went wrong last, as a text from urdu.txt. */
+    val problem: String?
+    /** Whether a download now would use mobile data. */
+    val metered: Boolean
+    val places: List<Place>
+    val left: List<Offer>
+    /** The places with enough recordings to choose from, the fullest first. */
+    val towns: List<Pair<String, Int>>
+    val queued: List<Offer>
+    /** How far the whole queue has come. */
+    val progress: Float
+    fun progress(p: Place): Float
+    /** The packs with anyone from [place] in them. */
+    fun from(place: String): List<Offer>
+    fun look()
+    fun get(list: List<Offer>)
+    fun stop(list: List<Offer>)
+    fun go()
+    /** What to tell the learner about [e], as a text from urdu.txt. */
+    fun said(e: Throwable): String
+}
+
+/** Everything from one place: what is on the phone, and what is still to get, corrected versions included. */
+data class Place(val title: String, val have: List<Pack>, val offers: List<Offer>, val left: List<Offer>) {
+    val clips get() = have.sumOf { it.clips.size }
+    /** Whether all that is left is newer versions of packs already here. */
+    val onlyUpdates get() = left.isNotEmpty() && left.all { o -> have.any { it.id == o.id } }
+}
 
 /**
  * The queue of packs being downloaded. It belongs to the app rather than a screen, so practice can go on meanwhile. What is still wanted
  * is kept in [file], so a queue cut short can be continued later. [bundled] is the catalogue the app was built with and [titles] the recordings' titles, for use before going online.
  */
-class Downloads(private val packs: Packs, private val catalog: String, private val file: File, private val bundled: String? = null,
-                private val unmetered: () -> Boolean = { true }, private val mobile: () -> Boolean = { false }, private val now: () -> Long = System::currentTimeMillis,
-                private val titles: String? = null, private val background: (() -> Unit) -> Unit = { thread(block = it) }) : Downloading {
+@OptIn(ExperimentalTime::class)
+class Downloads(private val packs: Packs, private val catalog: String, private val file: Path, private val bundled: String? = null,
+                private val unmetered: () -> Boolean = { true }, private val mobile: () -> Boolean = { false }, private val now: () -> Long = { Clock.System.now().toEpochMilliseconds() },
+                private val titles: String? = null, private val background: (() -> Unit) -> Unit = ::inBackground) : Downloading {
+    private val fs = FileSystem.SYSTEM
+    private val lock = lock()
     override val online get() = catalog.isNotEmpty()
     var offers by mutableStateOf<List<Offer>>(emptyList()); private set
     /** Ids of the packs asked for and not yet here. */
@@ -58,31 +109,33 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     private fun has(o: Offer) = packs.installed.any { it.id == o.id && it.version >= o.version }
 
     /** Reads what was known last time. Call it once the packs are loaded, off the main thread. */
-    @Synchronized fun load() {
-        if (loaded) return
-        loaded = true
-        listOfNotNull(titles, runCatching { named.readText() }.getOrNull()).forEach(packs::label)
-        val saved = runCatching { JSONObject(file.readText()) }.getOrNull()
-        val known = listOfNotNull(bundled, saved?.optString("catalog")).flatMap { runCatching { packs.offers(catalog, it) }.getOrDefault(emptyList()) }
+    fun load() = lock.hold { if (!loaded) { loaded = true; read() } }
+
+    private fun read() {
+        listOfNotNull(titles, runCatching { fs.read(named) { readUtf8() } }.getOrNull()).forEach(packs::label)
+        val saved = runCatching { Json.parseToJsonElement(fs.read(file) { readUtf8() }).jsonObject }.getOrNull()
+        text = (saved?.get("catalog") as? JsonPrimitive)?.contentOrNull
+        val known = listOfNotNull(bundled, text).flatMap { runCatching { packs.offers(catalog, it) }.getOrDefault(emptyList()) }
         offers = known.groupBy { it.id }.map { (_, v) -> v.maxBy { it.version } }
-        checkedAt = saved?.optLong("checked") ?: 0
-        val list = saved?.optJSONArray("wanted") ?: JSONArray()
-        wanted = (0 until list.length()).map { list.getString(it) }.filter { id -> left.any { it.id == id } }
+        checkedAt = (saved?.get("checked") as? JsonPrimitive)?.longOrNull ?: 0
+        wanted = (saved?.get("wanted") as? JsonArray).orEmpty().mapNotNull { (it as? JsonPrimitive)?.contentOrNull }.filter { id -> left.any { it.id == id } }
         batch = queued.sumOf { it.bytes }
-        text = saved?.optString("catalog")
     }
 
     private var text: String? = null
-    private val named = File(file.path + ".titles")
-    private fun save() { runCatching { file.writeText(JSONObject().put("checked", checkedAt).put("catalog", text ?: "").put("wanted", JSONArray(wanted)).toString()) } }
+    private val named = "$file.titles".toPath()
+    private fun save() { runCatching {
+        val o = buildJsonObject { put("checked", checkedAt); put("catalog", text ?: ""); putJsonArray("wanted") { wanted.forEach { add(JsonPrimitive(it)) } } }
+        fs.write(file) { writeUtf8(o.toString()) }
+    } }
 
     private fun check() {
         checking = true
         try {
             val t = packs.catalog(catalog); val o = packs.offers(catalog, t)
-            synchronized(this) { text = t; offers = o; checkedAt = now(); live = true; save() }
+            lock.hold { text = t; offers = o; checkedAt = now(); live = true; save() }
             // Better names are nice to have; nothing waits for them.
-            runCatching { packs.titles(catalog, t)?.takeIf { it.version > packs.labels.version }?.let { val new = packs.fetch(it); if (packs.label(new)) named.writeText(new) } }
+            runCatching { packs.titles(catalog, t)?.takeIf { it.version > packs.labels.version }?.let { val new = packs.fetch(it); if (packs.label(new)) fs.write(named) { writeUtf8(new) } } }
         } finally { checking = false }
     }
 
@@ -93,7 +146,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     override fun get(list: List<Offer>) {
-        synchronized(this) {
+        lock.hold {
             val fresh = list.filter { it.id !in wanted && !has(it) }
             if (wanted.isEmpty()) batch = 0
             batch += fresh.sumOf { it.bytes }
@@ -104,7 +157,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     /** Leaves the rest of [list] undownloaded. What has already arrived stays. */
-    @Synchronized override fun stop(list: List<Offer>) {
+    override fun stop(list: List<Offer>) = lock.hold {
         val gone = list.filter { it.id in wanted }
         batch -= gone.sumOf { it.bytes }; wanted = wanted - gone.map { it.id }.toSet()
         if (wanted.isEmpty()) problem = null
@@ -113,16 +166,16 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
 
     /** Works through the queue; also picks it up again after a failure. */
     override fun go() {
-        synchronized(this) { if (running || wanted.isEmpty()) return; running = true; problem = null }
-        background { work() }
+        val start = lock.hold { (!running && wanted.isNotEmpty()).also { if (it) { running = true; problem = null } } }
+        if (start) background { work() }
     }
 
     private fun work() {
-        if (!live) try { check() } catch (e: Exception) { synchronized(this) { problem = said(e); running = false }; return }
+        if (!live) try { check() } catch (e: Exception) { lock.hold { problem = said(e); running = false }; return }
         val tried = mutableSetOf<String>()
         var missed = 0
         while (true) {
-            val o = synchronized(this) {
+            val o = lock.hold {
                 wanted = wanted.filter { id -> left.any { it.id == id } }
                 save()
                 // Two failures in a row mean the connection is gone, not that a pack is bad.

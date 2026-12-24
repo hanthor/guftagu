@@ -14,15 +14,25 @@ import okio.SYSTEM
 import okio.Source
 import okio.Timeout
 import platform.Foundation.*
+import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
 import platform.darwin.NSObject
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_global_queue
 
-/** The library on an iPhone. Packs can be downloaded again, so they stay out of the phone's backup, as on Android. [times] are the word times that came with the app. */
-fun phonePacks(times: (String) -> String? = { null }): Packs {
+/** The library on an iPhone. [times] are the word times that came with the app. */
+fun phonePacks(times: (String) -> String? = { null }) = Packs(outOfBackup("packs"), times, ::https)
+
+/** The download queue on an iPhone. [catalog] is the catalogue's address; [bundled] and [titles] are the copies the app was built with. [unmetered] and [mobile] say what a download now would use. */
+fun phoneDownloads(packs: Packs, catalog: String, bundled: String?, titles: String?, unmetered: () -> Boolean, mobile: () -> Boolean) =
+    Downloads(packs, catalog, outOfBackup("downloads") / "downloads.json", bundled, unmetered, mobile, titles = titles)
+
+/** The app's own folder [name]. What is in it can be downloaded again, so it stays out of the phone's backup, as on Android. */
+private fun outOfBackup(name: String): Path {
     val support = NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String
-    val dir = support.toPath() / "packs"
+    val dir = support.toPath() / name
     FileSystem.SYSTEM.createDirectories(dir)
     NSURL.fileURLWithPath(dir.toString()).setResourceValue(true, NSURLIsExcludedFromBackupKey, null)
-    return Packs(dir, times, ::https)
+    return dir
 }
 
 /** Adds a pack picked in Files. The phone lets the app read [file] only between start and stop. */
@@ -99,6 +109,7 @@ internal actual fun lock() = object : Lock {
     private val l = NSRecursiveLock()
     override fun <T> hold(job: () -> T): T { l.lock(); try { return job() } finally { l.unlock() } }
 }
+internal actual fun inBackground(job: () -> Unit) = dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u), job)
 internal actual fun freeSpace(dir: Path) =
     // Kotlin may hand an Apple number over as one of its own.
     when (val n = NSFileManager.defaultManager.attributesOfFileSystemForPath(dir.toString(), null)?.get(NSFileSystemFreeSize)) {

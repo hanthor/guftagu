@@ -1,0 +1,86 @@
+package app.guftagu
+
+import okio.Buffer
+import okio.FileSystem
+import okio.IOException
+import okio.Path
+import okio.SYSTEM
+import kotlin.random.Random
+import kotlin.test.*
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
+
+/** The download queue as both phones use it. */
+class DownloadsTest {
+    private val fs = FileSystem.SYSTEM
+    private val top = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "guftagu-queue-${Random.nextLong().toULong()}"
+    private val file = top / "q.json"
+    private val made = listOf("a", "b", "c", "d").associateWith { testPack(id = it) }
+    private val list = """{"packs":[${made.entries.joinToString { (id, zip) ->
+        """{"id":"$id","title":"Lucknow","version":1,"clips":2,"minutes":1,"bytes":${zip.size},"url":"$id.zip","sha256":"${Buffer().write(zip).sha256().hex()}"}""" }}]}"""
+
+    @BeforeTest fun start() = fs.createDirectories(top)
+    @AfterTest fun tidy() = fs.deleteRecursively(top)
+
+    /** A queue that runs at once; [bad] files can't be fetched, and [fetching] hears of each that is asked for. */
+    private inner class Rig(vararg bad: String, wifi: Boolean = true, bundled: String? = null, dir: Path = top / "packs", background: (() -> Unit) -> Unit = { it() }, fetching: Rig.(String) -> Unit = {}) {
+        val bad = bad.toMutableSet()
+        val asked = mutableListOf<String>()
+        val packs = Packs(dir) { url ->
+            val n = url.substringAfterLast('/').removeSuffix(".zip"); asked += n; fetching(n)
+            if (n in this.bad) throw IOException("cut")
+            if (n == "catalog.json") Buffer().writeUtf8(list) else Buffer().write(made.getValue(n))
+        }
+        val d = Downloads(packs, "https://example.org/catalog.json", file, bundled, { wifi }, background = background)
+        val here get() = packs.installed.map { it.id }
+        init { packs.load(); d.load() }
+    }
+
+    @Test fun oneBadPackDoesntStopTheRest() {
+        val r = Rig("b"); r.d.look(); r.d.get(r.d.left)
+        assertEquals(listOf("a", "c", "d"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running); assertEquals(Packs.FAILED, r.d.problem)
+        r.bad.clear(); r.d.go()
+        assertEquals(4, r.here.size); assertTrue(r.d.wanted.isEmpty()); assertNull(r.d.problem); assertEquals(1f, r.d.progress(r.d.places.single()))
+    }
+
+    @Test fun aQueueCutShortIsContinuedLater() {
+        val cut = Rig("b", "c", "d"); cut.d.look(); cut.d.get(cut.d.left)
+        assertEquals(listOf("catalog.json", "a", "b", "c"), cut.asked, "gives up after two"); assertEquals(listOf("b", "c", "d"), cut.d.wanted)
+        val mobile = Rig(wifi = false); assertEquals(listOf("b", "c", "d"), mobile.d.wanted)
+        mobile.d.wake(true, emptySet()); assertTrue(mobile.asked.isEmpty(), "not on mobile data"); assertFalse(mobile.d.running)
+        val wifi = Rig(); wifi.d.wake(false, emptySet())
+        assertEquals(listOf("a", "b", "c", "d"), wifi.here); assertFalse("a" in wifi.asked, "already here"); assertTrue(wifi.d.wanted.isEmpty())
+        assertTrue(Rig().d.wanted.isEmpty())
+    }
+
+    @Test fun stoppingKeepsWhatArrived() {
+        val r = Rig { if (it == "b") d.stop(d.queued) }; r.d.look(); r.d.get(r.d.left)
+        assertEquals(listOf("a"), r.here); assertTrue(r.d.wanted.isEmpty()); assertFalse(r.d.running); assertNull(r.d.problem)
+        assertTrue(Rig().d.wanted.isEmpty())
+    }
+
+    /** As Android's org.json wrote it up to version 1.11, slashes and all. */
+    @Test fun aQueueSavedByAnOlderVersionStillLoads() {
+        val old = list.replace("\"url\":\"", "\"url\":\"https://example.org/").replace("\"", "\\\"").replace("/", "\\/")
+        fs.write(file) { writeUtf8("""{"checked":1700000000000,"catalog":"$old","wanted":["b","gone","d"]}""") }
+        fs.write(top / "q.json.titles") { writeUtf8("# version 7\nxa | food | Rice at home | نام | नाम\n") }
+        val r = Rig(); assertEquals(4, r.d.offers.size); assertEquals("https://example.org/a.zip", r.d.offers[0].url)
+        assertEquals(listOf("b", "d"), r.d.wanted); assertEquals(7, r.packs.labels.version)
+        r.d.go(); assertEquals(listOf("b", "d"), r.here)
+    }
+
+    @Test fun anUnreadableQueueIsEmpty() {
+        for (text in listOf(null, "", "{\"wanted\":[\"a\"", "[]", "{}", """{"checked":"x","catalog":[],"wanted":"a"}""", """{"checked":null,"catalog":null,"wanted":[null,{}]}""")) {
+            if (text != null) fs.write(file) { writeUtf8(text) }
+            val r = Rig(bundled = list); assertTrue(r.d.wanted.isEmpty(), text); assertEquals(4, r.d.offers.size, text)
+        }
+    }
+
+    /** With each phone's own threads. */
+    @Test fun theQueueRunsInTheBackground() {
+        val r = Rig(bundled = list, background = ::inBackground); r.d.get(r.d.left)
+        val start = TimeSource.Monotonic.markNow()
+        while (r.d.running && start.elapsedNow() < 20.seconds) { /* wait */ }
+        assertFalse(r.d.running); assertEquals(4, r.here.size); assertNull(r.d.problem)
+    }
+}
