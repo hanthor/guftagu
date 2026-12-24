@@ -203,7 +203,9 @@ class WalkTest {
         var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
         assertTrue("$there of four days", there in 1..3)
         tap("Library"); look("voices", true); tap("What's cooking"); look("theme", true); tap("All of them"); look("all", true)
-        ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("“") }; look("search", true) }
+        ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("Tea") || has("tea") }; look("search", true)
+        // Those with tea in the title come first, then those where someone says it, with the line.
+        all(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst().performScrollToNode(hasText("“", substring = true)); look("search-lines", true) }
     /** A small phone in the dark, with the text made large. */
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
         look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
