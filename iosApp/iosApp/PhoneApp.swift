@@ -10,6 +10,11 @@ struct PhoneApp: App {
 
 /// The shared Compose screens.
 private struct Screens: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UIViewController { MainKt.mainViewController() }
-    func updateUIViewController(_ controller: UIViewController, context: Context) {}
+    @Environment(\.colorScheme) private var scheme
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        MainKt.setDark(on: scheme == .dark)
+        return MainKt.mainViewController()
+    }
+    func updateUIViewController(_ controller: UIViewController, context: Context) { MainKt.setDark(on: scheme == .dark) }
 }

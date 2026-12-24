@@ -70,8 +70,11 @@ tasks.register<Exec>("iosUiTest") {
     doLast {
         val exit = executionResult.get().exitValue
         if (exit == 0) return@doLast
-        // With -quiet the log names the tests that failed but not why.
-        runCatching { println(xcrun("xcresulttool", "get", "test-results", "summary", "--path", results.path)) }
-        throw GradleException("The app's UI tests failed: xcodebuild exited with $exit")
+        // With -quiet the log names the tests that failed but not why. Said last, so that the end of a long log has it.
+        val why = runCatching {
+            val summary = groovy.json.JsonSlurper().parseText(xcrun("xcresulttool", "get", "test-results", "summary", "--path", results.path)) as Map<*, *>
+            (summary["testFailures"] as List<*>).map { it as Map<*, *> }.joinToString("") { "\n${it["testName"]}: ${it["failureText"]}" }
+        }.getOrElse { "\nThe reasons couldn't be read: ${it.message}" }
+        throw GradleException("The app's UI tests failed: xcodebuild exited with $exit$why")
     }
 }

@@ -96,7 +96,7 @@ final class AppUITests: XCTestCase {
 
         XCUIDevice.shared.appearance = .dark
         open()
-        try waitForBackground("the background isn't dark") { $0 < 0.3 }
+        try waitForBackground("the background isn't dark, with the simulator's appearance at \(XCUIDevice.shared.appearance.rawValue) (2 is dark)") { $0 < 0.3 }
     }
 
     /// Looks until the background is as it should be: the elements can be there while the app is still opening.
