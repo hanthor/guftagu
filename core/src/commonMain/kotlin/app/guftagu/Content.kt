@@ -31,7 +31,8 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
-    private var needed = 0
+    /** [need], once worked out. The web version is told it, before it has the text. */
+    internal var needed = 0
     /** How many of the commonest words someone must know to catch 95% of this recording. Rarer words than those in [common] count as its size. */
     fun need(common: Map<String, Int>): Int {
         if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[((it.size * 95 + 99) / 100 - 1)] + 1 }
