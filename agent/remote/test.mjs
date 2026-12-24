@@ -12,6 +12,8 @@ const textOf = id => JSON.parse(readFileSync(new URL(`public/text/${id}.json`, h
 const words = s => s.split(/\s+/).length
 const wait = ms => new Promise(r => setTimeout(r, ms))
 let dev, c
+/** The tests make more calls than one address may in a minute. On this machine each 400 come from a new address; a server online sees the real one. */
+let calls = 0; const often = (url, o = {}) => { const headers = new Headers(o.headers); if (!process.env.GUFTAGU_URL) headers.set('CF-Connecting-IP', `192.0.2.${1 + Math.floor(calls++ / 400) % 250}`); return fetch(url, { ...o, headers }) }
 
 const call = async (name, args = {}) => { const r = await c.callTool({ name, arguments: args }); return { ...(r.structuredContent ?? { text: r.content[0].text }), bad: !!r.isError } }
 /** Nothing that gives the wording away. Very short lines ("haan") can occur anywhere. */
@@ -24,7 +26,7 @@ before(async () => {
     let log = ''; dev.stdout.on('data', d => log += d); dev.stderr.on('data', d => log += d)
     for (let i = 0; ; i++) { try { if ((await fetch(BASE)).ok) break } catch {} if (i > 240 || dev.exitCode !== null) throw new Error('It did not start:\n' + log); await wait(500) }
   }
-  c = new Client({ name: 'test', version: '1' }); await c.connect(new StreamableHTTPClientTransport(new URL(BASE + '/mcp')))
+  c = new Client({ name: 'test', version: '1' }); await c.connect(new StreamableHTTPClientTransport(new URL(BASE + '/mcp'), { fetch: often }))
 })
 after(async () => { await c?.close(); if (dev?.exitCode === null) process.kill(-dev.pid) })
 
@@ -124,7 +126,7 @@ test('what an app sees when it connects', async () => {
 })
 
 test('older and newer apps both connect', async () => {
-  const post = (body, headers = {}) => fetch(BASE + '/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers }, body: JSON.stringify(body) })
+  const post = (body, headers = {}) => often(BASE + '/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', ...headers }, body: JSON.stringify(body) })
   for (const v of ['2025-03-26', '2025-06-18', '2025-11-25']) { const r = await post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: v, capabilities: {}, clientInfo: { name: 'old', version: '1' } } }); assert.equal(r.status, 200); const t = await r.text(); assert(t.includes(`"protocolVersion":"${v}"`), t) }
   const r = await post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'list_tasks', arguments: {} } }, { 'MCP-Protocol-Version': '2025-06-18' }); assert.match(await r.text(), /mehmaan/, 'no session is needed')
 })
@@ -140,7 +142,7 @@ test('files: byte ranges for iPhones, and the text is never served', async () =>
 })
 
 test('limits on size and speed', async () => {
-  const big = await fetch(BASE + '/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', pad: 'x'.repeat(40_000) }) }); assert.equal(big.status, 413)
+  const big = await often(BASE + '/mcp', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', pad: 'x'.repeat(40_000) }) }); assert.equal(big.status, 413)
   assert((await call('evaluate_task_response', { task_id: 'mehmaan', user_utterance: 'x'.repeat(601) })).bad)
   let last; for (let i = 0; i < 400 && last !== 429; i++) last = (await fetch(BASE + '/listen/order')).status; assert.equal(last, 429)   // keep this test last: it uses up the minute
 })

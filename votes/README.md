@@ -40,7 +40,7 @@ You need Node 22 and a free Cloudflare account. All of this is typed in this fol
 8. Before a version of the app with votes goes out, check [the privacy policy](../docs/privacy.md) and the [Play Store answers](../store/README.md).
 9. Put the address in `VOTES` at the top of `core/src/phoneMain/kotlin/app/guftagu/Posting.kt`, which both phones use, and release.
 
-**After publishing new packs,** run `python3 known.py <folder of all packs>`, commit `known.sql`, and load it as in step 4. Until then, votes on new recordings are ignored.
+**After that it updates itself.** When something here changes on `main`, Cloudflare runs `cloudflare.sh`: it tests, loads both files and deploys. For new packs, run `python3 known.py <folder of all packs>` and commit `known.sql` with them. Until it is loaded, votes on new recordings are ignored.
 
 **To stop everything:** `npx wrangler delete`. Phones keep working and try again now and then. The database stays until `npx wrangler d1 delete guftagu-votes`.
 
