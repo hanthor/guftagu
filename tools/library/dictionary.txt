@@ -6,9 +6,12 @@
 # loan | Urdu,… | Devanagari,… | English      an English word said in Hindi and Urdu. The app says that nobody has checked these.
 # gap  | Urdu | Devanagari | part of speech | meaning      a common word Wiktionary has no entry for. Written for Guftagu, not from Wiktionary, and unchecked: the app says so.
 # not  | Urdu or Devanagari,… | headword     spellings the extract gives this headword by mistake (*: every headword, but for their own).
+# mean | headword | part of speech | meaning; meaning [| only]    plain words for the small words of grammar, whose entries read like a grammar book (only: in place of the whole entry).
 # drop | headword | part of speech [word]     an entry that would only mislead (with a word: only the one that has it among its meanings).
 
 pick | हैं | होना v
+pick | जैसे | जैसे adv
+pick | किसको | कौन pron
 pick | है | होना v
 pick | कर | करना v
 pick | की | का post
@@ -400,3 +403,59 @@ not  | ندی,ندیوں,ندیاں | लेखनी
 not  | کھایی | ख़ाना
 not  | جما | ज़माना
 not  | हफ़्ते | दस्ताना
+
+mean | मैं | pron | I | only
+mean | हम | pron | we; I (casual) | only
+mean | तू | pron | you (to those very close, children or God; rude to others) | only
+mean | तुम | pron | you (to friends and equals; the verb is plural) | only
+mean | आप | pron | you (polite; the verb is plural)
+mean | यह | pron | this; he, she, it (nearby) | only
+mean | वह | pron | that; he, she, it | only
+mean | वो | pron | that, those; he, she, it; they | only
+mean | ये | pron | this, these; he, she, it (nearby); they (nearby) | only
+mean | वे | pron | they; those; he, she (respectfully) | only
+mean | इस | pron | this (before ko, mein and the like) | only
+mean | उस | pron | that (before ko, mein and the like) | only
+mean | इसका | pron | his, her, its; of this | only
+mean | मेरा | pron | my, mine | only
+mean | हमारा | pron | our, ours; my (casual) | only
+mean | तेरा | pron | your, yours (to those very close; rude to others) | only
+mean | अपना | pron | one's own: my own, your own, their own and so on | only
+mean | ख़ुद | pron | oneself: myself, yourself, themselves and so on
+mean | जो | pron | who, which, that; whoever, whatever | only
+mean | कुछ | pron | something; some, a few; a little | only
+mean | कोई | pron | someone, anyone; some, any, a; about (with a number) | only
+mean | सब | pron | all; everyone; everything | only
+mean | का | post | of; 's (ram ka ghar: Ram's house) | only
+mean | को | post | to; on, at (a day or a time); marks whom or what something is done to
+mean | से | post | from; with, by; since; than
+mean | ने | post | marks who did it, in the past (us ne kaha: he said) | only
+mean | पर | post | on; at
+mean | ही | part | only, just; stresses the word before it
+mean | भी | adv | also, too; even | only
+mean | तो | part | then, so; as for (stresses the word before it) | only
+mean | क्या | pron | what; at the start of a question: is it so that…? | only
+mean | नहीं | part | no; not | only
+mean | मत | part | don't
+mean | न | part | not, don't; at the end: isn't it?, right?; neither, nor (said twice) | only
+mean | ना | part | at the end: isn't it?, right?, please; not | only
+mean | जी | part | yes; shows respect after a name; pardon?
+mean | कि | conj | that; or; when suddenly | only
+mean | या | conj | or
+mean | साथ | adv | together; with (ke saath)
+mean | सा | post | like, -ish; rather
+mean | वाला | adj | the one with, the one that; about to (after a verb); seller, person who does something | only
+mean | चाहिए | v | is needed, is wanted; should, ought to
+mean | सकना | v | can, to be able to
+mean | चुकना | v | after another verb: to have already done; to be used up; to be paid off
+mean | जाना | v | to go; after another verb: completely, or passive (kiya jaana: to be done)
+mean | लेना | v | to take; to buy, get; after another verb: for one's own benefit
+mean | देना | v | to give; to let, allow; after another verb: for someone else, or completely
+mean | होना | v | to be; to become; to happen; to exist
+mean | लगना | v | to seem, feel; to be attached; to take (time), cost; to begin (after a verb); to be hit
+mean | पड़ना | v | to fall; to have to (after a verb); to lie; to happen to be
+mean | बहुत | adv | very; a lot
+mean | यहाँ | adv | here; at the home of (ke yahaan)
+mean | वहाँ | adv | there
+mean | कहाँ | adv | where
+mean | कैसे | adv | how
