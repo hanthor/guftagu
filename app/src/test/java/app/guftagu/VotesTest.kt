@@ -52,10 +52,10 @@ class VotesTest {
         ui.runOnUiThread { app.store.finished.remove("clip:dar"); app.store.heard.clear() }; two()
         hear(); assertTrue(has("How did they sound?")); assertFalse("a question of its own", has("How was it?")); shot("sounded")
         assertEquals("kept already, whatever happens here", Felt.RIGHT, app.store.heard["dar"]!!.felt); assertTrue("clip:dar" in app.store.finished)
-        tap("Reading aloud"); assertEquals(Heard(Felt.RIGHT, 1, 2, null, Sounded.READ), app.store.heard["dar"]); assertTrue("back to the theme", has("Not heard yet")); assertTrue(app.store.hidden.isEmpty())
+        tap("Reading aloud"); assertEquals(Heard(Felt.RIGHT, 1, 2, null, Sounded.READ), app.store.heard["dar"]); assertTrue("back to the theme", has("to start with")); assertTrue(app.store.hidden.isEmpty())
         back(); hear(); assertFalse("never twice", has("How did they sound?"))
     }
-    @Test fun theQuestionCanBeSkipped() { two(); hear(); tap("Skip this"); assertNull(app.store.heard["dar"]!!.sounded); assertTrue(has("Not heard yet")) }
+    @Test fun theQuestionCanBeSkipped() { two(); hear(); tap("Skip this"); assertNull(app.store.heard["dar"]!!.sounded); assertTrue(has("to start with")) }
 
     @Test fun everyReasonCanBeGiven() {
         tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shot("faults")
