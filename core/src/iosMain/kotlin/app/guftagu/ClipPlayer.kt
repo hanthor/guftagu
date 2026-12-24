@@ -1,0 +1,44 @@
+package app.guftagu
+
+import androidx.compose.runtime.*
+import platform.Foundation.NSBundle
+
+/** Plays all or part of a recording, bundled in the folder "voices" or from a pack. Times are in seconds. */
+class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) {
+    var playing by mutableStateOf(false); private set
+    var position by mutableFloatStateOf(0f); private set
+    var failed by mutableStateOf(false); private set
+    /** The recording and starting point last played, for screens with several players. */
+    private var what by mutableStateOf("" to 0f)
+    fun on(clip: Clip) = what.first == clip.id
+    fun on(clip: Clip, from: Float) = what == clip.id to from
+    private var player: Tape? = null
+
+    init { turns.join(stop = ::stop) }
+
+    /** Does nothing while the learner records themselves. */
+    fun play(clip: Clip, from: Float = 0f, to: Float = clip.seconds, slow: Boolean = false, onEnd: () -> Unit = {}) {
+        if (turns.recording) return
+        stop()
+        what = clip.id to from
+        failed = false
+        position = from
+        var p: Tape? = null
+        fun end() { if (player === p) { stop(); position = to; onEnd() } }
+        p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "voices"))?.let {
+            gear.player(it, from, slow) { ok -> if (ok) end() else if (player === p) { stop(); failed = true } }
+        }
+        val tape = p
+        if (tape == null) { failed = true; return }
+        fun watch() {
+            if (player !== tape) return
+            // At its very end a recording goes back to the start; the player says so then.
+            if (tape.running) position = tape.at.toFloat()
+            if (position >= to) end() else later(50, ::watch)
+        }
+        player = tape
+        if (turns.play() && tape.start()) { playing = true; watch() } else { stop(); failed = true }
+    }
+
+    fun stop() { playing = false; player?.stop(); player = null }
+}
