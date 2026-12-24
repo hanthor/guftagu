@@ -3,6 +3,7 @@
 ## 1.9.1
 
 - **Vote on the recordings,** if you like. Turn it on under Progress, and what you say about each recording helps choose better ones for everyone. It's off until you say yes, it never sends your voice or your name, and you can delete what you sent.
+- **Practise with an AI assistant on your phone.** The server for it is online, with no sign-in. See [how to add it](agent/README.md#which-assistants-work).
 
 ## 1.9
 

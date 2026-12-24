@@ -1,6 +1,6 @@
 # Guftagu for phones: the remote server
 
-The same recordings, phrases and role-plays as [the server for your own computer](../README.md), at a public address, so that assistants on a phone can use them. **It isn't deployed yet.** The steps are below.
+The same recordings, phrases and role-plays as [the server for your own computer](../README.md), at a public address, so that assistants on a phone can use them. It is online at https://guftagu.trogdor30001.workers.dev. Cloudflare builds it again from this repository when its files, the pack list or the app's content change on `main`; the steps below are for doing it by hand.
 
 ## What it is
 
@@ -48,8 +48,6 @@ You need a Cloudflare account. The free plan is enough to start.
 6. **Later deploys:** `python3 build.py ../../dist && npm run deploy`. The key stays.
 
 It prints the address, like `https://guftagu.<your-name>.workers.dev`. Open it, press play on `/listen/mol`, then add `…/mcp` to an assistant. That address shows your Cloudflare subdomain to everyone. To use your own domain, add `domains: ["talk.example.com"]` to `cloudflare.config.ts` **before** telling anyone: people have to add the connector again if it changes.
-
-**Before opening it to the public,** update [the privacy policy](../../docs/privacy.md): it covers the phone app only.
 
 **To turn it off:** `npx cf workers delete guftagu`.
 

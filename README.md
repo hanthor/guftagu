@@ -42,7 +42,7 @@ There is also spaced review of 156 phrases, branching conversations, timed speak
 
 ## Learn with an AI agent
 
-[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene. [Which assistants work](agent/README.md#which-assistants-work).
+[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene. On a phone, add `https://guftagu.trogdor30001.workers.dev/mcp` to the assistant as a custom connector, with no sign-in. [Which assistants work](agent/README.md#which-assistants-work).
 
 1. Set up the server: [agent/README.md](agent/README.md#run-it).
 2. Open a chat and paste:
