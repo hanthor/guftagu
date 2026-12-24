@@ -12,7 +12,7 @@ How it was taken: from the Hindi and Urdu extracts at https://kaikki.org/diction
 Wiktextract. Tatu Ylonen: Wiktextract: Wiktionary as Machine-Readable Structured Data, LREC 2022, pp. 1317-1325.
 
 What Guftagu changed: joined the Hindi and Urdu entries of a word, kept at most five meanings for each part of speech, shortened long ones, put the
-labels in plain words, gathered forms under their headwords, worked out some Urdu spellings from the Devanagari, wrote the roman the app's way, and put
+labels in plain words, reworded about 55 small words such as pronouns and postpositions, gathered forms under their headwords, worked out some Urdu spellings from the Devanagari, wrote the roman the app's way, and put
 the words said most in the app's recordings first. Entries marked * were added by Guftagu, aren't from Wiktionary, and haven't been checked by a teacher.
 They are under the same licence.
 

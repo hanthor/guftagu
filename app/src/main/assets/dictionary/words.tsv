@@ -3,91 +3,90 @@
 # Changed: Hindi and Urdu entries joined, meanings shortened and limited to five, labels put in plain words, forms gathered under headwords, order by how often a word is said in Guftagu's recordings. Entries marked * are Guftagu's own and unchecked.
 # Made by tools/library/dictionary.py. Columns, by tab: Urdu, Devanagari, roman if it isn't by rule, parts, words with the same meaning, related words (the last two in Devanagari).
 # A part: part of speech and gender # [label]meaning # … ~ its other forms in Devanagari ~ in Urdu. Parts are set apart by |. A form with ! belongs first to this word.
-ہونا	होना		v#to be (used to indicate that the subject and object are the same)#to be, become (to have or gain the quality of)#to exist#to be born#to occur, happen, take place~!है !हैं हो !हूं !था होता होती !थे !थी होते हुआ होगा हुए हुई होगी होने थीं होनी हों होंगे होंगी होकर होके होतीं हुईं होइए होगे हौ होएं हूंगा हूंगी होएगी होऊंगा होए होओ होऊं हुव़ा हूजिए होएगा होओगी होओगे होऊंगी होएंगी होएंगे~ہے ہیں ہو ہوں تھا ہوتا ہوتی تھے تھی ہوتے ہوا ہویے ہویی ہونے تھیں ہونی ہوتیں ہوییں ہوییے ہوو ہوے ہووں ہوکر ہویں ہوجیے ہونیں	वजूद,हस्ती	अंगारा होना,खड़ा होना,ग़ायब होना,मालूम होना
-کا	का		part#marks the genitive case: of, belonging to#part of, from#made of, consisting of#worth, useful#forms compound postpositions~के की~کے کی|post#marks the genitive case: -'s, of, belonging to#part of, originating from#made of, consisting of#worth, useful#[casual]marks the prospective case~!के !की केर~کے|pron#[local]what~~	को,के लिए	
+ہونا	होना		v#to be#to become#to happen#to exist~!है !हैं हो !हूं !था होता होती !थे !थी होते हुआ होगा हुए हुई होगी होने थीं होनी हों होंगे होंगी होकर होके होतीं हुईं होइए होगे हौ होएं हूंगा हूंगी होएगी होऊंगा होए होओ होऊं हुव़ा हूजिए होएगा होओगी होओगे होऊंगी होएंगी होएंगे~ہے ہیں ہو ہوں تھا ہوتا ہوتی تھے تھی ہوتے ہوا ہویے ہویی ہونے تھیں ہونی ہوتیں ہوییں ہوییے ہوو ہوے ہووں ہوکر ہویں ہوجیے ہونیں	बरतना,घटना	अंगारा होना,खड़ा होना,ग़ायब होना,मालूम होना
+کیا	क्या		pron#what#at the start of a question: is it so that…?~के की का !क्या किस किन किसने किसकी किसको किसमें किनकी किसके केर किसे किनका किनके किनतक किनपर किनपे किनसा किनसे किसका किसतक किसपर किसपे किससा किससे किनमें किन्हें किनहोंने किन्होंने~کے کی کس کن کسے کنھیں		
 ہیں	हैं		v#(we, they) are~~		
 اور	और		conj#and#more, moreover~~|adv#more~~|n m#other~औरों~اورو اوروں|adj#other, different~~	ज़्यादा	
 کرنا	करना		v#to do, to perform, to execute#to work, to engage in a profession#to render or convert from one state to another#to move, shift, or place#to apply~की !कर करते !किया करने करता करती करें करनी करेंगे करके किए कीजिए करे करो करिए करूं करेगा करूंगा कीजिएगा करूंगी करेंगी करेगी करिएगा कीं करतीं करोगे करकर करोगी~کی کر کیا کرتے کرنے کریں کرتا کرتی کرنی کیے کیجیے کرے کروں کرو کریے کیں کرتیں کرنیں کرکر		कराना,करवाना
 میں	में		post#in, inside of#within#into#during#for the price of~मे~	माह	में से
-تو	तो		conj#then (in that case; at that time)#so~~|part#a topic marking emphatic particle; at least; right?~~|intj#well, so#so#really, actually#just, at least#moreover, furthermore~~	फिर	
-سے	से		post#indicates association or mutual dealing; comitative case: by; with; to#indicates a sense of removal or going; ablative case: from: indicates exiting or separation#indicates a sense of removal or going; ablative case: from: indicates source, cause, reason#indicates a sense of removal or going; ablative case: from: indicates origin, beginning#indicates a sense of removal or going; ablative case: from: comparative postposition: than~~	अज़	
-جانا	जाना		v#to go, leave, depart#to go to, extend#[casual]to be lost#helping verb: marks the passive voice#helping verb: marks the impersonal passive voice~जाता जाते जाती !गया जा जाएगा !गए जाए !गई जाएगी जाने जाएंगे जाएं जाइए जाओ जाएंगी जायेंगे गईं जाया जाऊं जाऊंगा जानी जाकर जाओगे जाऊंगी जाके जाई जाओगी जायेगा जायेंगी जायेगी~جایے جاتا جاتے جاتی گیا جا گیے گیی جاییں جانے جاییے جاو جاوں گییں جایا جانی جایی جانیں جاکر جاتیں		
-بھی	भी		adv#also, too~!भी~|part#even~~	नीज़	
-بہت	बहुत		adv#very~बहोत बोहत बोहोत~|adj#many#much#too much#enough, sufficient~बहोत बोहत बोहोत~بہوت بوہت	ज़्यादा,कई,ख़ूब,निहायत,अनेक,भरपूर	बहुत-सारा
-آپ	आप		pron#ye, you (formal, polite and grammatically plural)#[bookish]third-person subjective or objective personal pronoun, exclusively used for the Islamic prophet Muhammad: he#[old]self~आपको आपके आपका आपकी आपने आपसे आपमें आपतक आपपर आपपे आपसा~	ख़ुद	तुम,तू,तो,में,हम,तुझ
-جو	जो		pron#the relative pronoun: who; whoever#the relative pronoun: whichever#the relative pronoun: whatever~!जो जिससे जिसमें जिस जिसकी जिसके जिसको जिसे जिसका जिनके जिनको जिनमें जिनसे जिनकी जिन्हें जिनका जिन्हों जिन जोकि जिसने जिसपे जिनतक जिनपर जिनपे जिनसा जिसतक जिसपर जिससा जिन्होंने~جس جن جسے جنہیں جنہوں جوکہ جنھوں|conj#if~!ज़ो !जिओ !जू~|n mf#the relative pronoun: who; whoever#the relative pronoun: whichever#the relative pronoun: whatever~~جس جن جسے جنہیں		
-میں	मैं		pron#I (the first person personal singular pronoun)#first-person singular subjective personal pronoun: I~मुझे मैंने मेरे मेरी मेरा मुझको मुझसे मुझ मुझमें मिरा मुझतक मुझपर मुझपे मुझसा~مجھے میرا مجھ	हम	में,तो,तुझ,तुम,आप,यह
-لینا	लेना		v#to take#to buy, get#to take on#an element of compound verbs: indicates completion#an element of compound verbs: indicates self-benefaction~लिए ले लेते लीजिए लेंगे !लिया लें लेता लेने लो लेती लेनी !ली लीजियेगा लूं लेंगी लूंगा लेकर लूंगी लेगा लेके लियो लोगी लोगे लेगी~لیے لے لیجیے لیتے لیں لیا لیتا لو لینے لیتی لینی لی لیکر لےکر لیتیں لینیں	बिसाहना	
-ہم	हम		pron#we: first-person plural personal pronoun, plural of मैं (ma͠i)#[casual]I: first-person personal singular personal pronoun~हमारे हमें हमको हमारी हमने हमारा हमसे हममें हमतक हमपर हमपे हमसा~ہمیں ہمارا|det#The speakers/writers, or the speaker/writer and at least one other person; we, us#The speaker/writer; I, me~~ہمیں ہمارا|adv#equally#together#mutually#[rare]also, as well, likewise~~|conj#[rare]whether, either~~	मैं	हमाहमी,में,तो,तुझ,तुम,आप
-کیا	क्या		pron#what?#such, what, how#used after a noun or तो to indicate something being not as great~का !क्या किस किन किसने किसकी किसको किसमें किनकी किसके किसे किनका किनके किनतक किनपर किनपे किनसा किनसे किसका किसतक किसपर किसपे किससा किससे किनमें किन्हें किनहोंने किन्होंने~کس کن کسے کنھیں|part#initial interrogative particle~के की केर~کے کی	कोई	
+تو	तो		part#then, so#as for (stresses the word before it)~~	फिर	
+سے	से		post#from#with, by#since#than~~	अज़	
+جانا	जाना		v#to go#after another verb: completely, or passive (kiya jaana: to be done)~जाता जाते जाती !गया जा जाएगा !गए जाए !गई जाएगी जाने जाएंगे जाएं जाइए जाओ जाएंगी जायेंगे गईं जाया जाऊं जाऊंगा जानी जाकर जाओगे जाऊंगी जाके जाई जाओगी जायेगा जायेंगी जायेगी~جایے جاتا جاتے جاتی گیا جا گیے گیی جاییں جانے جاییے جاو جاوں گییں جایا جانی جایی جانیں جاکر جاتیں		
+بھی	भी		adv#also, too#even~!भी~	नीज़	
+بہت	बहुत		adv#very#a lot~बहोत बोहत बोहोत~|adj#many#much#too much#enough, sufficient~बहोत बोहत बोहोत~بہوت بوہت	ज़्यादा,कई,ख़ूब,निहायत,अनेक,भरपूर	बहुत-सारा
+آپ	आप		pron#you (polite; the verb is plural)~आपको आपके आपका आपकी आपने आपसे आपमें आपतक आपपर आपपे आपसा~	ख़ुद	तुम,तू,तो,में,हम,तुझ
+جو	जो		pron#who, which, that#whoever, whatever~!जो जिससे जिसमें जिस जिसकी जिसके जिसको जिसे जिसका जिनके जिनको जिनमें जिनसे जिनकी जिन्हें जिनका जिन्हों जिन जोकि जिसने जिसपे जिनतक जिनपर जिनपे जिनसा जिसतक जिसपर जिससा जिन्होंने~جس جن جسے جنہیں جنہوں جوکہ جنھوں	कि	
+میں	मैं		pron#I~मुझे मैंने मेरे मेरी मेरा मुझको मुझसे मुझ मुझमें मिरा मुझतक मुझपर मुझपे मुझसा~مجھے میرا مجھ	हम	में,तो,तुझ,तुम,आप,यह
+لینا	लेना		v#to take#to buy, get#after another verb: for one's own benefit~लिए ले लेते लीजिए लेंगे !लिया लें लेता लेने लो लेती लेनी !ली लीजियेगा लूं लेंगी लूंगा लेकर लूंगी लेगा लेके लियो लोगी लोगे लेगी~لیے لے لیجیے لیتے لیں لیا لیتا لو لینے لیتی لینی لی لیکر لےکر لیتیں لینیں	बिसाहना	
+ہم	हम		pron#we#I (casual)~हमारे हमें हमको हमारी हमने हमारा हमसे हममें हमतक हमपर हमपे हमसा~ہمیں ہمارا	मैं	हमाहमी,में,तो,तुझ,तुम,आप
 رہنا	रहना		v#to stay, remain#to live (in a place), to reside#to let alone, leave#an aspectual auxiliary, marking the continuous aspect; to keep on#to be (...-ing)~!रहा रहे !रही रहता रहते रहती रहेगा रह रहें रहने रहेंगे रहिए रहेगी रहेंगी रहीं रहूं रहूंगा रहूंगी रहो रहियो रहकर रहके रहनी रहोगी रहोगे~رہے رہا رہی رہتا رہتے رہتی رہیں رہ رہنے رہیے رہوں رہو رہیو رہنی رہکر رہتیں رہنیں	छोड़ना,बसना	
 اچھا	अच्छा		adj#good, nice, fine#delicious, tasty#acceptable, all right, great#meritorious~!अच्छा अच्छी अच्छे बेहतर आछा~اچھی اچھے بہتر|adv#well~आछा~|intj#oh! (often with stress on the final syllable)#ok#well!#aha#really?~आछा~	ख़ूब,ख़ुश,भला,उत्तम,चोखा,स्वादिष्ट	
-کہ	कि		conj#that~के~|part#or~~|pron#[old]that~~	या	
-جی	जी		part#the honorific particle, usually appended to names (of any gender) and titles#an expression of assent; yes, true, very well#an expression of enquiry; yes?, who is it?~~|n m#heart, mind (in the figurative, not anatomical, sense)~जियों~جیو جیوں	हाँ,दिल,मन,आरे,चित्त	जी हाँ,जी-हुज़ूर
-نہیں	नहीं		part#no, not (negative response to a yes-no question)#no, not (used for negation of statements in the indicative and contrafactual moods)#[casual]don't~नईं नही नइ नी नहि नहिं नहिन~نییں|adv#no, not, nay (indicative negation)~नही~	न,ना,मत	
-وہ	वह		pron#that#he, she, it; that one (distal third person singular personal pronoun)~वे उसके उसको उनके उनको उसमें !उस इसको उनकी !उन्हें उसकी !उन उनका उसे उनसे उससे उसका उन्हों उनमें उसने इनको उसपे उन्होंने इन्हें उसपर उनतक उनपर उनपे उनसा उसतक उससा~اس ان اسے انہیں انہوں انھوں انھیں وے	सो	
-یہ	यह		pron#this one; he; she; it (proximal third person singular personal pronoun)~!यह !इस !इसमें इसके उसको !इससे !इन इसका उनको !इसको उन्हें इसकी !इसे !इनमें इन्होंने !इनको !इनसे !इन्हें इनका इनकी इनके इसने इनसा इसतक इसपर इसपे इससा इससी इन्हों~اس ان اسے انہیں انھیں|det#this~इस इसमें ए इससे इन इसका इसको इसे इनमें इन्होंने इनको इनसे इन्हें इनका इसने इनतक इनपर इनपे इनसा इसतक इसपर इसपे इससा~		
-کو	को		post#marks the accusative case in certain contexts, i.e. the Theme of an action#marks the accusative case in certain contexts…#marks the dative case, i.e. the Recipient of something: marks the endpoint of physical transfer#marks the dative case, i.e. the Recipient of something: marks the affected party to a more abstract transfer…#marks the dative case, i.e. the Recipient of something: marks the Experiencer when applied to a dative subject~कू~	का,के लिए	
+کہ	कि		conj#that#or#when suddenly~के~	जो,या	
+جی	जी		part#yes#shows respect after a name#pardon?~~|n m#heart, mind (in the figurative, not anatomical, sense)~जियों~جیو جیوں	हाँ,दिल,मन,आरे,चित्त	जी हाँ,जी-हुज़ूर
+نہیں	नहीं		part#no#not~नईं नही नइ नी नहि नहिं नहिन~نییں	न,ना,मत	
+وہ	वह		pron#that#he, she, it~वे उसके उसको उनके उनको उसमें !उस इसको उनकी !उन्हें उसकी !उन उनका उसे उनसे उससे उसका उन्हों उनमें उसने इनको उसपे उन्होंने इन्हें उसपर उनतक उनपर उनपे उनसा उसतक उससा~اس ان اسے انہیں انہوں انھوں انھیں وے	सो	
+یہ	यह		pron#this#he, she, it (nearby)~!यह !इस !इसमें इसके ए उसको !इससे !इन इसका उनको !इसको उन्हें इसकी !इसे !इनमें इन्होंने !इनको !इनसे !इन्हें इनका इनकी इनके इसने इनतक इनपर इनपे इनसा इसतक इसपर इसपे इससा इससी इन्हों~اس ان اسے انہیں انھیں		
+کا	का		post#of#'s (ram ka ghar: Ram's house)~!के !की !का केर~کے کی		
+کو	को		post#to#on, at (a day or a time)#marks whom or what something is done to~कू~	के लिए	
 لوگ	लोग		n m#people#folk; family#class, caste#man, husband~!लोग लोगों लोगो~لوگوں لوگو|part#marks the plural number~~	ख़ानदान,जनता,अवाम,लोक,जन,अवामुन्नास	
 آنا	आना		v#to come, approach, draw near; to arrive, reach (a place or a point)#to come, approach, draw near; to arrive, reach (a place or a point): to come back, return (after having gone)#to appear, turn up, show up, come into view; to be published, feature (in a paper, a list)#to be received, be delivered, come in (of a letter, goods, news, money)#to come to be placed, be caught, fall (under or into something)~आ आता आते !आई आती !आया !आए आने आइए आएगा आएं !आकर आओगे आके आओ आएगी आऊंगा आऊंगी आऊं आईं आनी आओगी आयेंगे आतीं आयेगी आयेंगी~آ آتا آتے آتی آیی آییں آیا آیے آنے آییے آوں آو آکر آنی آتیں آنیں|n m#coming, arrival~आने आनों~	पधारना	आ जाना,आ टपकना,आना-जाना,सामने आना
 ایک	एक		num#one; 1#one~इक~اک|adj#sole, only#united~~	इक्का	
-دینا	देना		v#to give, grant, award#to lay (eggs), give birth to#to orate, deliver#to pay#to allow, let~दो दे दीजिए !दिया देते देंगे दें दीजिएगा !दी !दिए देती देता दूंगा देने दूं दूंगी देनी देगा देंगी देगी देकर देके दोगी दोगे~دو دیجیے دیں دے دیا دیتے دی دیے دیتی دیتا دینے دینی دیکر دےکر دیتیں دینیں		देन
-پر	पर		post#on#at#Additional meanings as a compound postposition~!पर~|conj#but, however#nevertheless#still#yet~~|n m#feather; wing#quill~परों~پرو پروں|adj#distant, far, remote#longest#ancient#opposite~~	पे,लेकिन,मगर,पंख	
-ہی	ही		part#an emphatic particle~~		कभी
-ہمارا	हमारा		pron#our#first-person plural possessive pronoun: ours; plural of میرا (merā)~!हमारे हमारी !हमारा~ہمارے ہماری|det#first-person plural possessive determiner: our; plural of میرا (merā)#[bookish]first-person singular possessive determiner: my~~ہمارے ہماری		मेरा,तेरा,तुम्हारा,आपका,इसका,उनका
-اپنا	अपना		pron#reflexive pronoun: oneself~अपने अपनी आपूण~اپنے اپنی		
+دینا	देना		v#to give#to let, allow#after another verb: for someone else, or completely~दो दे दीजिए !दिया देते देंगे दें दीजिएगा !दी !दिए देती देता दूंगा देने दूं दूंगी देनी देगा देंगी देगी देकर देके दोगी दोगे~دو دیجیے دیں دے دیا دیتے دی دیے دیتی دیتا دینے دینی دیکر دےکر دیتیں دینیں		देन
+پر	पर		post#on#at~!पर~|conj#but, however#nevertheless#still#yet~~|n m#feather; wing#quill~परों~پرو پروں|adj#distant, far, remote#longest#ancient#opposite~~	पे,लेकिन,मगर,पंख	
+ہی	ही		part#only, just#stresses the word before it~~		कभी
+ہمارا	हमारा		pron#our, ours#my (casual)~!हमारे हमारी !हमारा~ہمارے ہماری		मेरा,तेरा,तुम्हारा,आपका,इसका,उनका
+اپنا	अपना		pron#one's own: my own, your own, their own and so on~अपने अपनी आपूण~اپنے اپنی		
 بنانا	बनाना		v#to make, create, produce#to cause to be, make#to turn into, form~!बना बनाने बनाते बनाया बनाई बनाती बनाए बनानी बनाएं बनाओ बनाता बनाकर बनाइए बनाऊं बनाओगे बनाके बनाओगी बनाऊंगा बनाऊंगी बनायेगी बनायेंगी बनायेंगे~بنا بنانے بناتے بنایا بنایی بناتی بنایے بنانی بناییں بناو بناتا بناییے بناوں بناکر بناتیں بنانیں		बनाए रखना
-کوئی	कोई		det#some, certain, any (particularized)#some, certain, any (particularized): no, not any#around~किसी~کسی|pron#anybody, somebody#such, what#any#someone, someone~किसी~کسی|adj#some#certain~किसी~کسی	क्या,अमुक	कुछ,कई,कोई बात नहीं,हर कोई
+کوئی	कोई		pron#someone, anyone#some, any, a#about (with a number)~किसी~کسی	अमुक	कुछ,कई,कोई बात नहीं,हर कोई
 دیکھنا	देखना		v#to see, to look, to watch#to perceive with eyes, to observe, to notice#to look for, to search for, to seek#to see to, to attend to, to guard, to watch over, to look after#to examine, to inspect, to scrutinize, to investigate; to visit (as a patient, a place, etc.)~देख देखने देखा देखते देखिए देखें देखो देखे देखकर देखती देखता देखी देखेंगे देखेगा देखूं देखनी देखूंगी देखेंगी देखके देखेगी देखोगी देखोगे देखूंगा~دیکھ دیکھنے دیکھا دیکھتے دیکھیے دیکھیں دیکھو دیکھے دیکھتی دیکھتا دیکھی دیکھوں دیکھنی دیکھنیں دیکھکر دیکھتیں	पेखना	
 زیادہ	ज़्यादा		adv#much, a lot#too much~ज्यादा~|adj#more, very many#too many~ज़ादा ज्यादा जादा~زادہ	और,बहुत,अधिक,अत्यंत,ख़ैले	ज़्यादातर
 ٹھیک	ठीक		adj#right, correct, accurate, appropriate, proper#good, okay, fine#immediate; very close, direct, or adjacent~!ठीक~|adv#exactly#precisely#rightly#well~~	सही,दुरुस्त,उचित,वाजिब	ठीक-ठाक
-میرا	मेरा		pron#my, mine~मेरे मेरी !मेरा मिरा~میرے میری مرا|det#first-person singular possessive determiner: my~~میرے میری ہمارا مرا		तेरा,हमारा,तुम्हारा,आपका,इसका,उनका
-لگنا	लगना		v#to seem, appear#to be perceived#to be hit, shoved#to affix, apply#to pass, take, elapse (of time)~लगता !लगा लग लगती !लगे लगेगा लगते !लगी लगेंगे लगने लगेगी लगीं लगूं लगूंगा लगेंगी लगकर लगके लगनी लगिए लगें लगोगी लगोगे लगिएगा लगूंगी~لگتا لگا لگ لگے لگتی لگتے لگی لگیں لگنے لگوں لگو لگنی لگکر لگیے لگتیں لگنیں	पड़ना	
+میرا	मेरा		pron#my, mine~मेरे मेरी !मेरा मिरा~میرے میری ہمارا مرا		तेरा,हमारा,तुम्हारा,आपका,इसका,उनका
+لگنا	लगना		v#to seem, feel#to be attached#to take (time), cost#to begin (after a verb)#to be hit~लगता !लगा लग लगती !लगे लगेगा लगते !लगी लगेंगे लगने लगेगी लगीं लगूं लगूंगा लगेंगी लगकर लगके लगनी लगिए लगें लगोगी लगोगे लगिएगा लगूंगी~لگتا لگا لگ لگے لگتی لگتے لگی لگیں لگنے لگوں لگو لگنی لگکر لگیے لگتیں لگنیں		
 آپ کا	आपका		pron#your~!आपके !आपका आपकी~		
 ہاں	हाँ		part#yes~हं~|n m#a yes~हाएं हाओं~ہاوں ہاییں	जी,आरे,बले	जी हाँ
-چاہیے	चाहिए		v#should, ought to~!चाहिए चाहिएं~چاہییں		
-کچھ	कुछ		pron#something (inanimate singular)#something (inanimate singular): nothing, not anything#a little, a bit#something~~|det#some, much, a bit of (with uncountable nouns)#some, much, a bit of (with uncountable nouns): not much#a few, some (not particularized)#a few, some (not particularized): few, not many#[casual]some~~|adv#somewhat, a bit, a little#some~~|adj#some~~		कोई,कई,कुछ-कुछ
-اس	इस		pron#this, him, her, it (near reference)~~|det#this~~ان		उस,इसी
+چاہیے	चाहिए		v#is needed, is wanted#should, ought to~!चाहिए चाहिएं~چاہییں		
+کچھ	कुछ		pron#something#some, a few#a little~~		कोई,कई,कुछ-कुछ
+جیسا	जैसा		det#of such a sort as~जैसे जैसी~جیسے جیسی|post#like, similar to~जैसे जैसी~|conj#as~~|adv#so, just as~~	की तरह	
+اس	इस		pron#this (before ko, mein and the like)~~ان		उस,इसी
 چیز	चीज़		n f#thing, object, item#cheez~चीज़ें चीज़ों चीज चीजों चीजें~چیزیں چیزوں چیزو|n m#cheese~चीज़ों~چیزوں چیزو	शै,वस्तु,जिंस,बस्त	
-سب	सब		pron#all; everyone, everybody~सबसे सबको सबका सबमें सबतक सबने सबपर सबपे सबसा~|det#all#every~सभी~سبھی|adj#of all~~	सारा,जुमला,सर्व	
+سب	सब		pron#all#everyone#everything~सबसे सभी सबको सबका सबमें सबतक सबने सबपर सबपे सबसा~سبھی	सारा,जुमला,सर्व	
 ملنا	मिलना		v#to meet, encounter; have a meeting#to be found#to be mixed, blended, combined#to receive, get, obtain; be given#to match, seem alike; resemble~!मिल मिलता मिलती मिलेगा मिला मिलेगी मिले मिलते मिली मिलेंगे मिलकर मिलेंगी मिलने मिलें मिलिए मिलनी मिलके मिलूं मिलोगी मिलोगे मिलूंगा मिलूंगी~مل ملے ملتا ملتی ملا ملیں ملتے ملی ملنے ملیے ملنی ملو ملوں ملکر ملتیں ملنیں		
-سکنا	सकना		v#to be able#can~सकते !सकता !सकती !सके !सकें सकेंगे सक सका सकेगा सकी सकेगी सककर सकके सकनी सकने सकिए सकूं सकोगी सकोगे सकूंगा सकूंगी सकेंगी~سکتے سکتا سکتی سکے سکیں سکوں سک سکا سکی سکتیں سکو سکنی سکنے سککر سکیے سکنیں		
+سکنا	सकना		v#can, to be able to~सकते !सकता !सकती !सके !सकें सकेंगे सक सका सकेगा सकी सकेगी सककर सकके सकनी सकने सकिए सकूं सकोगी सकोगे सकूंगा सकूंगी सकेंगी~سکتے سکتا سکتی سکے سکیں سکوں سک سکا سکی سکتیں سکو سکنی سکنے سککر سکیے سکنیں		
 بات	बात		n f#talk#word, utterance#matter, affair#thing#point~बातें बातों~باتیں باتوں باتو	मसला,सिलसिला,बोल,मामला,बातचीत,मुद्दा	बात करना
 ایسا	ऐसा		det#of this sort; of this kind~ऐसे ऐसी~ایسے ایسی|post#like this, like so; such a~~|n m#such a thing~ऐसे ऐसों~		ऐसी तैसी,ऐसी तैसी करना,ऐसे
 سارا	सारा		det#whole, entire#all~!सारे सारी~سارے ساری	सब,जुमला,सर्व	
-اس کا	इसका		pron#his, her, its~!इसके !इसका उनका !इसकी इनका~|det#(proximal) his, its, Early Modern English his~उनका इनका~		
+اس کا	इसका		pron#his, her, its#of this~!इसके !इसका उनका !इसकी इनका~		
 بتانا	बताना		v#to tell, explain#to indicate, show~बता बताइए बताया बताएं बताते बताए बताती बताई बताओ बताता बताने बताऊं बताऊंगी बताकर बताके बतानी बताओगी बताओगे बताऊंगा बतायेगी बतायेंगी बतायेंगे~بتا بتاییے بتایا بتاییں بتایے بتاتے بتاتی بتایی بتاو بتاتا بتانے بتاوں بتانی بتاکر بتاتیں بتانیں	बोलना,बतलाना	
 یا	या		conj#or~~|intj#O (vocative particle)#oh!~~	कि,वा	
 پھر	फिर		adv#then, afterwards; so#again~~	तो	
-یہاں	यहाँ		adv#here~~	इधर	वहाँ,उधर,कहाँ,जहाँ
+یہاں	यहाँ		adv#here#at the home of (ke yahaan)~~	इधर	वहाँ,उधर,कहाँ,जहाँ
 کھانا	खाना		n m#food, meal#cooked rice~खाने खानों~کھانے کھانوں کھانو|v#to eat, consume (food)#to consume, use up, waste (time, resources, effort)#to devour, ruin, eat away#to obtain (money, profit, etc.) (usually by dishonest means); to embezzle, take a bribe#to receive (often of a blow, punishment, or physical harm)~खाने खाते खा खाया खाता !खाई खाए खाएं खाती खाकर खाइए खाओ खाऊं खाके खानी खाओगी खाओगे खाऊंगा खाऊंगी खायेगी खायेंगी खायेंगे~کھانے کھاتے کھا کھایا کھاییں کھاتا کھایی کھایے کھاتی کھانی کھاییے کھاو کھاوں کھاکر کھاتیں کھانیں	ख़ुराक,भोजन,निगलना,आहार,अन्न,खाद्य	
 پہ	पे		post#on top of, on#at#on~पै~پے	पर	
 چلنا	चलना		v#to go, to move: to walk, stroll#to go, to move: to come#to go, to move: to leave, depart, set out#to go, to move: to be moved or played (in games)#to go, to move: to follow rules, sect, ideology~चल चलिए !चला चले चलता चलो चली चलती चलने चलते चलेगा चलें चलेगी चलेंगे चलतीं चलकर चलके चलनी चलूं चलोगी चलोगे चलूंगा चलूंगी चलेंगी~چل چلیے چلے چلا چلتا چلو چلی چلتی چلنے چلتے چلیں چلتیں چلنی چلوں چلکر چلنیں		
 اگر	अगर		conj#if~~|n m#agarwood~अगरों~اگرو اگروں	यदि	अगरबत्ती
-جیسے	जैसे		adv#like, as; in the manner~~	की भाँति	
 گھر	घर		n m#house, home; dwelling#den#nest#place, abode~घरों घरो~گھروں گھرو	मकान,हाउस,वास,मंज़िल,घराना,आलय	
 جب	जब		adv#when (relative)~~		जभी,जबकि
-وہاں	वहाँ		adv#there (only in the sense of an abstract noun of place. Hindi does not have a word equivalent to the English…~वा वां~وا وہان	उधर	
+وہاں	वहाँ		adv#there~वा वां~وا وہان	उधर	
 لیکن	लेकिन		conj#but, however#except~~	पर,मगर,आरे	
 پہلے	पहले		adv#previously, earlier, before#first, firstly~~	क़ब्ल	
 بچہ	बच्चा		n m#child#young (of an animal)#baby boy (of any creature)#[image]the result, creation~बच्चे बच्चों बच्ची बच्चियां बच्चियों बच्चो~بچے بچوں بچی بچیاں بچیوں بچو|adj#[image]stupid; kid#[image]unaware, inexperienced~~بچے بچی	बाल,लड़का,बालक,शिशु	
 کام	काम		n m#work, task, labour#job, employment#function, purpose, usage, use#lust, sexual passion, desire#the god of love~कामों~کاموں کامو	इस्तेमाल,कार,रोज़गार,मक़सद,प्रयोग,धंधा	कामयाब,कामयाबी
-ساتھ	साथ		adv#together~~|n m#side (figuratively, the region near someone)~साथों~ساتھو ساتھوں		के साथ,साथी
+ساتھ	साथ		adv#together#with (ke saath)~~|n m#side (figuratively, the region near someone)~साथों~ساتھو ساتھوں		के साथ,साथी
 اب	अब		adv#now#after all~~|n m#father~~	अबर	अब तक,अब-तब,अब भी,अब से,अभी,कब
 ان کا	उनका		pron#their~!उनके !उनकी !उनका~|det#(distal) their~~		मेरा,हमारा,तेरा,तुम्हारा,आपका,इसका
-پڑنا	पड़ना		v#to fall, to fall down, to drop#to fall, hit or strike#to lie#to be strewn about#to be laid, spread out~पड़ता पड़ेगा !पड़ती पड़ पड़ा पड़े पड़ेगी पड़ी पड़ते पड़ेंगे पड़ने पड़ीं पड़ेंगी पड़कर पड़के पड़नी पड़िए पड़ूं पड़ें पड़ोगी पड़ोगे पड़ूंगा पड़ूंगी~پڑتا پڑے پڑتی پڑ پڑا پڑی پڑتے پڑیں پڑنے پڑو پڑنی پڑوں پڑکر پڑیے پڑتیں پڑنیں	लगना,गिरना	
+پڑنا	पड़ना		v#to fall#to have to (after a verb)#to lie#to happen to be~पड़ता पड़ेगा !पड़ती पड़ पड़ा पड़े पड़ेगी पड़ी पड़ते पड़ेंगे पड़ने पड़ीं पड़ेंगी पड़कर पड़के पड़नी पड़िए पड़ूं पड़ें पड़ोगी पड़ोगे पड़ूंगा पड़ूंगी~پڑتا پڑے پڑتی پڑ پڑا پڑی پڑتے پڑیں پڑنے پڑو پڑنی پڑوں پڑکر پڑیے پڑتیں پڑنیں	गिरना	
 رکھنا	रखना		v#to keep, to have#to put~रखते !रख रखा रखने रखता रखें रखती रखी रखे रखिए रखिएगा रखनी रखेगा रखो रखूंगा रखोगे रखेंगे रखकर रखूं रक्ख रखके रक्खा रक्खी रक्खे रखेगी रखोगी रक्खकर रक्खके रक्खता रक्खती रक्खते रक्खना रक्खनी रक्खने रक्खिए रक्खूं रक्खें रखूंगी रखेंगी रक्खेगा रक्खेगी रक्खोगी रक्खोगे रक्खूंगा रक्खूंगी रक्खेंगी रक्खेंगे~رکھتے رکھ رکھا رکھنے رکھیے رکھتا رکھیں رکھتی رکھی رکھے رکھنی رکھو رکھوں رکھکر رکھتیں رکھنیں		
-والا	वाला		adj#doer (of a verb)#possess a feature (of a noun)~वाले वाली वालों~والے والی والوں|n#one (as in 'that one' or 'this one'; not the number)#one who does~वाली वालियां वालियों~		
+والا	वाला		adj#the one with, the one that#about to (after a verb)#seller, person who does something~वाले वाली वालों वालियां वालियों~والے والی والوں		
 دو	दो		num#two (2)~!दो !दू~		
 تک	तक		post#till#until#for (a period of time)#up to#even~~	ता,तलक	
 طرح	तरह		n f#type, kind#method, manner, mode#condition~तरहें तरहों~طرحو طرحوں طرحیں	तरीक़ा,प्रकार,क़िस्म,हाल,अंदाज़,हालत	की तरह
 کم	कम		det#few (small number)~~|adv#less (in lower degree; to smaller extent)#little (not much)~~|adj#less (in lower degree; to smaller extent)#little (not much)~कमतर~کمتر	थोड़ा,ऊन,ऊना,अल्प	कम से कम,कमतर,कमतरीन
-کون	कौन		pron#who?~!किस !किन !किसने !क़िस !किसकी !किसको !किसमें !किनकी !किसके किसे किनका किनके किनतक किनपर किनपे किनसा किनसे किसका किसतक किसपर किसपे किससा किससे किनमें किन्हें किनहोंने~کس کن کسے کنھیں		
-نہ	न		conj#neither, nor~~|part#not, do not; prohibitive particle (cf. मत (mat))#isn't it?~ना~نا|adv#[casual]not~~	नहीं,ना,मत	
+نہ	न		part#not, don't#at the end: isn't it?, right?#neither, nor (said twice)~ना~نا	नहीं,ना,मत	
 پاس	पास		adv#near, nearby~~|n m#nearby~पासों~پاسو پاسوں	क़रीब,नज़दीक,समीप	के पास,आस-पास
 بڑا	बड़ा		adj#big, large, huge#massive, heavy#grown up, adult#important#capitalized, majuscule; long (of Hindi vowels)~बड़ी बड़े~بڑی بڑے	भारी,कलाँ,महान	बड़ा दिन
 بولنا	बोलना		v#to speak, say#to tell, say to~!बोल बोलिए बोलते बोले बोलने बोला बोली बोलता बोलती बोलें बोलो बोलूंगा बोलेंगे बोलियो बोलेगा बोलकर बोलके बोलनी बोलूं बोलेगी बोलोगी बोलोगे बोलूंगी बोलेंगी~بول بولیے بولتے بولے بولنے بولا بولی بولتا بولیں بولتی بولو بولوں بولیو بولنی بولکر بولتیں بولنیں	बताना,कहना,फ़रमाना	
-نا	ना		part#not#not; don't; do not (subjunctive negation)#why not; doesn't (rhetorical)#final emphatic particle~!ना~ناں|n mf#no~~ناو ناں ناوں ناییں	नहीं,न,मत	ना करना
+نا	ना		part#at the end: isn't it?, right?, please#not~!ना~ناو ناں ناوں ناییں	नहीं,न	ना करना
 وغیرہ	वग़ैरह		adv#et cetera, and so forth~~|phrase#et cetera, and so forth~!वगैरह~	इत्यादि	
 مطلب	मतलब		n m#meaning#purpose, motive#concern#topic (ie. subject, matter)~मतलबों~متلب مطلبو مطلبوں	यानी,मक़सद,अर्थ,उद्देश्य	
 کتنا	कितना		det#how much#how many#such, how~कितने कितनी कितक कितिक~کتنے کتنی کتک	कै	
@@ -101,8 +100,8 @@
 کافی	काफ़ी		adv#quite~काफी~|n f#coffee~काफी काफियां काफियों~کوفی|adj#enough, sufficient~~	क़हवा	बिल्कुल
 پانی	पानी		n m#water#rain, monsoon#lustre, brightness (of a gem, or blade)#[image]tear, sweat#[image]alcohol~पानियों~پانیوں	वाटर,जल,आब,नीर	
 ہر	हर		det#each#every~~	एक-एक	
-جیسا	जैसा		det#of such a sort as~जैसे जैसी !जेसे~جیسے جیسی|post#like, similar to~जैसे जैसी~|conj#as~~|adv#so, just as~~	की तरह	
 اس کا	उसका		pron#his, her, its~!उसके !उसकी उनका !उसका इनका~|det#(distal) his, its, Early Modern English his~उनका इनका~		मेरा,हमारा,तेरा,तुम्हारा,आपका,इसका
+کیسا	कैसा		det#what type of, what kind of~कैसे कैसी कैसन~کیسے کیسی کیسن		
 گیا	गया		n m#Gaya (a city in Bihar, India)~~|v#went, left~~		
 کیونکہ	क्योंकि		conj#because~क्यूंकी क्यूंकि~کیونکی		
 اتنا	इतना		det#this much#so much~इतनी इतने~اتنی اتنے|adv#as much as~~|adj#this much#so much~~اتنی اتنے		
@@ -112,27 +111,27 @@
 ابھی	अभी		adv#right now#just now~~		
 آج	आज		adv#today~~|n m#today~~	अद्य	
 پانا	पाना		v#to get, receive#to obtain#to win, attain, achieve#to find, come upon, meet#to perceive, experience~पानी पाते पाता पाए पा पाती पाया !पाई पाऊंगा पाएं पाने पाऊंगी पाओगे पातीं पायेगा पायेंगे पाओ पाइए पाऊं पाकर पाके पाओगी पायेगी पायेंगी~پانی پایے پاتے پاتا پا پاتی پایا پاییں پاوں پایی پانے پاو پاتیں پاکر پانیں پاییے	प्राप्त करना,हासिल करना	
-وہ	वो		pron#that#those#he, she, it#they~वह वे उसको उनको इसको उन्हें उनका उसे उसका उसने इनको उन्होंने इन्हें~اسے انہیں انھیں وے|det#that, those (distal demonstrative determiner)~वह उनका उसका~اس ان اسے انھیں		वह,वे,में,हम,तो,तुझ
-نے	ने		post#marker of the ergative case with perfective-aspect transitive verbs~~|adv#no~~		इन्होंने
+وہ	वो		pron#that, those#he, she, it#they~वह वे उसको उनको इसको उन्हें उनका उसे उसका उसने इनको उन्होंने इन्हें~اس ان اسے انہیں انھیں وے		वह,वे,में,हम,तो,तुझ
+نے	ने		post#marks who did it, in the past (us ne kaha: he said)~~		इन्होंने
 کہیں	कहीं		adv#somewhere, anywhere~~		कहीं और,कहीं नहीं,कहीं भी,जहाँ कहीं,हर कहीं
 الگ	अलग		adj#separate, distinct, detached, independent#different~!अलग~|adv#separately#apart~~	मुख़्तलिफ़,अलहदा,अलग अलग,जुदा,निराला,न्यारा	
 دوسرا	दूसरा		adj#other, another#second~दूसरे दूसरी~دوسرے دوسری|n m#copy, duplicate#alternative, replacement#doosra~दूसरे दूसरों दूसरो~دوسرے دوسروں دوسرو	आन,दीगर,सानी,दुवम,अन्य	
 روپیہ	रुपया		n m#rupee#[casual]a foreign currency of some kind#silver; gold: wrought silver#silver; gold: silver coin#[image]wealth, money~रुपए रुपयों रूपए रुपीए रूपया रुपीया रूपयों रुपीयों~روپے روپیے روپیوں روپیا		
 وقت	वक़्त		n m#time#opportunity, chance#era, duration#turn#[image]adversity, distress~वख़्त औक़ात वक्त वक़्तों वकत वखत वक़त वक्तों औक़ातें औक़ातों~وخت اوقات وقتوں وقتو	टाइम,समय,ज़माना,मौसम,मौक़ा,रोज़	
 سینا	सीना		v#to sew, stitch, mend~सी सिया सियोगी सिए सिएं सीइए सीकर सीके सीता सीती सीते सीनी सीने सियूं सियेगी सियोगे सियूंगा सियूंगी सियेंगी सियेंगे~سی سیتی سیں سیتا سیتے سینی سینے سیکر سیتیں سینیں سیییے		
+یہ	ये		pron#this, these#he, she, it (nearby)#they (nearby)~यह उसको इन इसका उनको इसको उन्हें इसे इनमें इन्होंने इनको इनसे इन्हें इनका इसने इनतक इनपर इनपे इनसा~اس ان اسے انہیں انھیں		यह,वे,में,हम,तो,तुझ
 ٹائم	टाइम		n m#time~टैम टाइमों~ٹیم ٹیمو ٹایمو ٹیموں ٹایموں	वक़्त	
 کہنا	कहना		v#to say#to speak#to tell~कहीं कहते कह !कहा कहिए कहता !कही कहने कहेंगे !कहे कहती कहेगा कहें कहूं कहूंगी कहकर कहनी कहके कहेगी कहोगी कहोगे कहूंगा कहेंगी~کہ کہیں کہتے کہا کہیے کہے کہتا کہی کہنے کہتی کہوں کہو کہنی کہکر کہتیں کہنیں|n m#utterance, remark#order, command~कहने कहनों~	बोलना,फ़रमाना	
-یہ	ये		part#ezāfe (called iẓāfat in Hindustani contexts)~~|pron#these (direct case)#he, she (direct case, honorific)#they (near reference, direct case)#this; he, she, it (near reference, direct case, colloquial for यह)~यह उसको इन इसका उनको इसको उन्हें इसे इनमें इन्होंने इनको इनसे इन्हें इनका इसने इनतक इनपर इनपे इनसा~اسے انہیں انھیں|det#this, these (proximal demonstrative determiner)~यह इसका इनका~اس ان اسے انہیں		यह,वे,में,हम,तो,तुझ
 بننا	बनना		v#to become#to be made#to be made, built#to be earned, made as profit#to pretend, feign; to act~बना बन बनता बनती !बने !बनी बनते बनने बनकर बनेगा बनेगी बनो बनीं बनूं बनेंगे बनके बननी बनिए बनें बनोगी बनोगे बनूंगा बनूंगी बनेंगी~بنا بن بنتا بنے بنتی بنتے بنی بننے بنو بنیں بننی بنوں بنکر بنیے بنتیں بننیں		
 وجہ	वजह		n f#reason, cause#face, visage, countenance, aspect#presence, appearance, shape, semblance#means of subsistence; wages, salary; money~वजहें वजहों~وجوہات وجہیں وجوہ وجہو وجہوں	कारण	बेवजह,बिला वजह,इस वजा से
 استعمال	इस्तेमाल		n m#use, utilization~इस्तेमालों~استعمالو استعمالوں	काम,प्रयोग,उपयोग,व्यवहार	इस्तेमाल करना
 اسی	इसी		pron#only this, just this~~		
 جگہ	जगह		n f#place, site#space, room, space#vacancy (e.g. for a job)#post#station~जगहों जगहें जागा~جگہوں جگہیں جاگہ جگہو	स्थान,थल	जगह-जगह
-کیسا	कैसा		det#what type of, what kind of~कैसे कैसी कैसन~کیسے کیسی کیسن		
 پڑھنا	पढ़ना		v#to read#to study, learn#to recite; to read out (an announcement, a poem)#to decipher; understand#pray; worship (ie. salat)~पढ़ने पढ़ पढ़ते !पढ़ा पढ़ता पढ़े पढ़ी पढ़ें पढ़ो पढ़ेंगे पढ़नी पढ़कर पढ़िए पढ़ती पढ़ेगा पढ़ूंगा पढ़के पढ़ूं पढ़ेगी पढ़ोगी पढ़ोगे पढ़ूंगी पढ़ेंगी~پڑھنے پڑھ پڑھتے پڑھا پڑھتا پڑھے پڑھیں پڑھی پڑھو پڑھنی پڑھیے پڑھتی پڑھوں پڑھکر پڑھتیں پڑھنیں پڑھنیوالی	सीखना,बाँचना	
 لگانا	लगाना		v#to put, spread, apply, affix#to add#to slap, strike#to place; install; setup (physical item)#to deploy, post, appoint~लगा लगाते लगाया लगाएं लगाए लगाकर लगाई लगाइए लगाने लगाता लगाती लगानी लगाओ लगाऊं लगाके लगाओगी लगाओगे लगाऊंगा लगाऊंगी लगायेगी लगायेंगी लगायेंगे~لگا لگاتے لگایا لگاییں لگاییے لگایے لگانے لگایی لگاو لگاتا لگاتی لگانی لگای لگاے لگاوں لگاکر لگایں لگاتیں لگانیں	मखाना	
 سیکھنا	सीखना		v#to learn~!सीख सीखा सीखने सीखी सीखते सीखे सीखें सीखेंगे सीखता सीखनी सीखेगा सीखो सीखकर सीखती सीखूं सीखूंगी सीखेंगी सीखके सीखिए सीखेगी सीखोगी सीखोगे सीखूंगा~سیکھ سیکھا سیکھنے سیکھی سیکھتے سیکھے سیکھیں سیکھتا سیکھنی سیکھوں سیکھو سیکھتی سیکھکر سیکھیے سیکھتیں سیکھنیں	पढ़ना	सीख
 کبھی	कभी		adv#sometimes, once in a while#ever#sometimes~~	हरगिज़,कदापि	कभी कभी,कभी भी
+کون	कौन		pron#who?~!किस किन किसने किसकी !किसको किसमें किनकी किसके किसे किनका किनके किनतक किनपर किनपे किनसा किनसे किसका किसतक किसपर किसपे किससा किससे किनमें किन्हें किनहोंने~کس کن کسے کنھیں		
 اردو	उर्दू		name#Urdu (language)#the Hindustani language as spoken in Delhi#[old]Rekhta (the Hindustani language)~!उर्दू~|n f#camp~उर्दुओ उर्दुएं उर्दुओं~|adj#Urdu (language)~~		
 زبان	ज़बान		n f#tongue#language#vernacular (ie. dialect)#the manner of speaking#word (i.e. a promise)~ज़बानें ज़ुबान ज़बानों जबां जबान ज़बां जुबान जबानें जबानों ज़ुबां जुबानें जुबानों ज़ुबानें ज़ुबानों~زبانیں زبانوں زباں زبانو	भाषा,बोली,लहजा,जीभ,भाखा,रसना	मादरी ज़बान,ज़बानी
 سب سے	सबसे		adv#most (superlative form of adjectives)~!सबसे~		
@@ -163,11 +162,11 @@
 بھائی	भाई		n m#brother#[casual]used to refer to any male person#[casual]dude, friend, bro~भैया भाइयों भाइयव भैयाओ भाइयवं भैयाओं~بھیا بھاییوں بھیاو بھیاوں	भैया,यार,बंधु,भ्राता	
 کلو	किलो		n m#kilogram~किलों~کلوں		
 بارہ	बारा		n m#subject, matter#time, turn#regard, respect~!बारे !बारों~بارے باروں بارو		
-سا	सा		post#like, as#resembling, alike#-ish, -esque~से !सी~|part#like, as#resembling, alike#-ish, -esque~~|n m#the first note of the Indian solfege – षड्ज (ṣaḍj)~~		
+سا	सा		post#like, -ish#rather~से !सी~|part#like, as#resembling, alike#-ish, -esque~~|n m#the first note of the Indian solfege – षड्ज (ṣaḍj)~~		
 ہزار	हज़ार		num#a thousand~हजार~ہزاروں ہزارو|n m#a thousand~हज़ारों~ہزاروں ہزارو	सहस,सहस्र	
 اوکے	ओके		*loan#okay~~		
 زندگی	ज़िंदगी		n f#life (as in the state of being alive)#lifetime~ज़िंदगियों जिंदगी जिंदगियां जिंदगियों ज़िंदगियां~زندگیوں زندگیاں	उम्र,जीवन,हयात,जान	
-اس	उस		pron#that, him, her, it~~|det#that~~ان		इस,उसी,में,हम,तो,तुझ
+اس	उस		pron#that (before ko, mein and the like)~~ان		इस,उसी,में,हम,तो,तुझ
 اسکول	स्कूल		n m#school~इस्कूल स्कूलों इस्कूलों~اسکولوں سکول اسکولو	मद्रसा,विद्यालय,मदरसा,दबिस्तान,दर्सगाह,मकतब	
 اس کو	इसको		pron#to him, her, it~उनको इसे इनको~		
 بس	बस		adv#merely, only~~|n m#power, control, ability~बसें बसों~بسوں بسیں بسو|n f#bus~बसें बसों~بسوں بسیں بسو|adj#enough; ample~~|intj#enough~~	सिर्फ़,केवल,शक्ति,महज़,फ़क़त,मक़दूर	
@@ -214,7 +213,7 @@
 شروع	शुरू		n m#beginning#commencement#onset~शुरु शुरुओ शुरुओं~	शुरुआत,आग़ाज़,इब्तिदा,आरंभ	शुरू करना
 حساب	हिसाब		n m#account#calculation; arithmetic#bill (a list of items needed to paid for)#viewpoint, perspective~हिसाबों~حسابو حسابوں	लेखा,गिनती	बेहिसाब
 عام	आम		adj#common, ordinary#innocent#general#universal~आमों आम्म~	मामूली,साधारण	आम तौर पर
-کہاں	कहाँ		adv#where#not the case, not even, not at all~~	किधर	जहाँ,यहाँ,वहाँ
+کہاں	कहाँ		adv#where~~	किधर	जहाँ,यहाँ,वहाँ
 اس کی	उसकी	us ki	pron#her~~		
 ضروری	ज़रूरी		adj#necessary#important~जरूरी ज़ुरूरी~	अहम,आवश्यक,लाज़मी,लाज़िम,अवश्य	ज़रूर,ज़रूरत
 بک	बुक		n f#book~बुकें बुकों~بکو بکوں بکیں	किताब,पुस्तक,पोथी	
@@ -231,7 +230,7 @@
 فایدہ	फ़ायदा		n m#benefit, advantage#profit, increase#improvement#gain#use~फ़ायदे फायदा फायदे फ़ाइदा फ़ाइदे फायदों फ़ाइदों फ़ायदों~فایدے فایدو فایدوں	लाभ,वृद्धि	
 علاوہ	अलावा		adv#moreover, furthermore~इलावा~		
 کرانا	कराना		v#to cause to do, to make one do~!क़रा करा कराने कराते कराई करानी कराया कराएं कराती कराइए करायेंगे कराए कराओ कराऊं कराकर कराके कराता कराओगी कराओगे कराऊंगा कराऊंगी करायेगी करायेंगी~کرا کرانے کراتے کرانی کرایا کرایے کرایی کراییں کراتی کراییے کراو کراتا کراوں کراکر کراتیں کرانیں		
-جتنا	जितना		conj#as much as~~|v#to be won, conquered~जितनी जितने जित जिता जिती जिते जितकर जितके जितता जितती जितते जितिए जितूं जितें जितेगा जितेगी जितोगी जितोगे जितूंगा जितूंगी जितेंगी जितेंगे~جتنی جتنے جتا جتی جت جتو جتے جتتا جتتی جتتے جتوں جتکر جتیں جتیے جتتیں جتنیں|det#however much, as~~|adv#as much~जितनी जितने~		
+جتنا	जितना		conj#as much as~~|v#to be won, conquered~जितनी जितने जित जिता जिती जिते जितकर जितके जितता जितती जितते जितिए जितूं जितें जितेगा जितेगी जितोगी जितोगे जितूंगा जितूंगी जितेंगी जितेंगे~جتنی جتنے جتا جتی جت جتو جتے جتتا جتتی جتتے جتوں جتکر جتیں جتیے جتتیں جتنیں|adv#as much~जितनी जितने~|det#however much, as~~		
 تب	तब		adv#then, afterwards#at that time, back then~~	तत्कालीन	तभी
 بڑھنا	बढ़ना		v#to increase (in amount or intensity)#to grow, become larger (in size)#to rise (e.g. price, temperature)#to develop, advance, progress#to flourish, thrive~बढ़ बढ़ती बढ़ा बढ़ता बढ़ते बढ़ी बढ़े बढ़ेगा बढ़ने बढ़ीं बढ़ो बढ़कर बढ़ें बढ़के बढ़नी बढ़िए बढ़ूं बढ़ेगी बढ़ोगी बढ़ोगे बढ़ूंगा बढ़ूंगी बढ़ेंगी बढ़ेंगे~بڑھ بڑھیا بڑھتی بڑھا بڑھتا بڑھے بڑھتے بڑھی بڑھیں بڑھنے بڑھو بڑھنی بڑھوں بڑھکر بڑھیی بڑھیے بڑھتیں بڑھنیں بڑھییں بڑھییے	चढ़ना,उभरना,उत्थान	
 بریانی	बिरयानी		n f#biryani (dish of spiced rice)~बिरयानियों बिरियानी बिर्यानी बिरयानियां~بریانیوں بریانیاں		
@@ -239,10 +238,10 @@
 صرف	सिर्फ़		adv#only, just#solely, exclusively~सिर्फ सिरफ सिरफ़~|adj#only#pure, unmixed, unadulterated~सिर्फ सिरफ सिरफ़~	बस,ख़ाली,केवल,महज़,मात्र,फ़क़त	
 فوٹو	फ़ोटो		n m#photo~फ़ोटों~فوٹوں	चित्र	
 ہاتھ	हाथ		n m#hand#claw (of an animal)#[image]source of help#[image]force (power; strength, of a nation for instance)#[image]intervention~हाथों हाथो~ہاتھوں ہاتھو	कर,दस्त,पंजा,हस्त,बाँह,यद	हाथा,हाथी,हथेली,हथियार,हथौड़ा,हाथ जोड़ना
-لانا	लाना		v#to bring~!ला लाते लाने लाइए लाया लाए !लाई लाकर लाओ लाएं लाके लाता लाती लानीं लाईं लाऊं लानी लाओगी लाओगे लाऊंगा लाऊंगी लायेगी लायेंगी लायेंगे~لا لاتے لانے لاییے لایا لایی لاییں لاکر لایے لاو لاتا لاتی لانی لاوں لاتیں لانیں	ले आना	
 ارے	अरे		intj#hey, oh, arrey (used chiefly in calling to or addressing inferiors)~~	ओए	अबे
 آسانی	आसानी		n f#ease, simpleness, convenience#ease, simpleness, convenience: an instance of above; an easy thing~आसानियां आसानियों~آسانیاں آسانیوں		
 مدد	मदद		n f#help, assistance, aid, relief#supply, aid#reinforcement~इमदाद मददें मददों~مددو مددوں مددیں	सहायता,राहत,आसरा,इमदाद,नुसरत	
+لانا	लाना		v#to bring~!ला लाते लाने लाइए लाया लाए !लाई लाकर लाओ लाएं लाके लाता लाती लानीं लाईं लाऊं लानी लाओगी लाओगे लाऊंगा लाऊंगी लायेगी लायेंगी लायेंगे~لا لاتے لانے لاییے لایا لایی لاییں لاکر لایے لاو لاتا لاتی لانی لاوں لاتیں لانیں	ले आना	
 یو	यू		*loan#you~~		
 شہر	शहर		n m#city#town~शहरों~شہروں شہرو	नगर,पुर	शहरी,शहरियत
 سکتا	सकता		adj#dazed, unnerved, swooned~~		
@@ -250,8 +249,8 @@
 گھنٹہ	घंटा		n m#hour#clock#bell, gong#period (division of school day)#[vulgar]penis~घंटे घंटों~گھنٹے گھنٹوں گھنٹا گھنٹو		
 ٹیکنالوجی	टेक्नॉलोजी		*loan#technology~टेक्नोलॉजी टेक्नोलोजी~ٹیکلانوجی ٹکنالوجی		
 جس میں	जिसमें		pron#in which~!जिसमें~		
-شکریہ	शुक्रिया		n m#a thanks, thank you#gratitude~शुक्रियाओ शुक्रियाओं~شکریہو شکریہوں|intj#thanks, thank you~~	धन्यवाद,थैंक्स,जज़ाक अललाह	
 اسے	उसे		pron#[polite]to him, her, it~उन्हें !उसे इन्हें~انہیں انھیں	उसको	
+شکریہ	शुक्रिया		n m#a thanks, thank you#gratitude~शुक्रियाओ शुक्रियाओं~شکریہو شکریہوں|intj#thanks, thank you~~	धन्यवाद,थैंक्स,जज़ाक अललाह	
 خراب	ख़राब		adj#spoiled, ruined#bad, evil#rotten#out of order, broken#volatile~खराब~	बुरा,चौपट	
 سامان	सामान		n m#luggage, baggage#goods, chattels#equipment, apparatus#provisions, material#[casual]belongings, things, stuff~सामानों~سامانو سامانوں	सामग्री,साज़	
 دکھانا	दिखाना		v#to show~दिखाई दिखा दिखाते दिखाने दिखाया दिखाए दिखाता दिखाती दिखाइए दिखाऊं दिखाएं दिखाओ दिखाऊंगा दिखाकर दिखाके दिखानी दिखाओगी दिखाओगे दिखाऊंगी दिखायेगी दिखायेंगी दिखायेंगे~دکھایی دکھا دکھاتے دکھانے دکھایا دکھایے دکھاتا دکھاتی دکھاوں دکھاییں دکھاییے دکھاو دکھانی دکھاکر دکھاتیں دکھانیں	दर्शाना	
@@ -261,8 +260,7 @@
 دھیرے	धीरे		adv#slowly, sluggishly#mildly, gently; without making a sound#gradually~~	आहिस्ता,धीमे	धीरे धीरे
 سبزی	सब्ज़ी		n f#vegetable#A prepared vegetable dish#verdure~सब्ज़ियां सब्ज़ियों सब्ज़ियो~سبزیاں سبزیوں سبزیو	तरकारी,साग,शाक,तर्कारी,भाजी,वनस्पति	सब्ज़
 سمئے	समय		adv#at the time that, when (after the imperfective participle ते)~समे~سمے سمعے|n m#time#hours#period#date~समयों~سمیےو سمیےوں	वक़्त,काल,रोज़,दफ़ा,अवधि,अरसा	
-ویسے	वैसे		conj#by the way, incidentally~~|adv#like that, in that manner~~	त्यों	
-خود	ख़ुद		pron#reflexive pronoun: oneself~खुद~	आप	
+خود	ख़ुद		pron#oneself: myself, yourself, themselves and so on~खुद~	आप	
 او	इव		part#[bookish]thus#as#almost#like~~|post#as#like~~|adv#thus#as#almost~~		
 لاین	लाइन		n f#line#line, queue#path, way~लाइनें लाइनों~لاینیں لاینوں لاینو	रास्ता,क़तार,पथ,मार्ग,रेखा	
 دوڑنا	दौड़ना		v#to run~दौड़ दौड़ने दौड़ते दौड़ता दौड़ेंगे दौड़ेगा दौड़कर दौड़ती दौड़ें दौड़ा दौड़ी दौड़े दौड़के दौड़नी दौड़िए दौड़ूं दौड़ेगी दौड़ोगी दौड़ोगे दौड़ूंगा दौड़ूंगी दौड़ेंगी~دوڑ دوڑنے دوڑتے دوڑتا دوڑیں دوڑے دوڑتی دوڑا دوڑو دوڑی دورنا دوڑنی دوڑوں دوڑکر دوڑیے ڈوڑنا دوڑتیں دوڑنیں دوڑھنا	भागना,धाना	दौड़
@@ -270,12 +268,13 @@
 آن	आन		adj#other, second~~|n f#self-respect, dignity#manner, custom#vow, promise~आनें आनों~آنو آنوں آنیں	दूसरा,रस्म,रिवाज,रीति,वादा	
 اسی	उसी		pron#only that, just that~~		
 ضلع	ज़िला		n m#district~ज़िले जिले ज़िलों जिला जिलों जिल्ला ज़िल्ला~ضلعے ضلعوں ضلعو		
+ویسے	वैसे		conj#by the way, incidentally~~|adv#like that, in that manner~~	त्यों	
 کمپنی	कंपनी	kampni	n f#company, firm~कंपनियां कंपनियों~کمپنیاں کمپنیوں		
 کلر	कलर		*loan#colour~~		
 حاصل	हासिल		adj#obtained, acquired; achieved#conclusion, result~~	प्राप्त,अर्जन,लब्ध	हासिल करना
 کب	कब		adv#when (interrogative)~~		कभी
 ڈلیوری	डिलीवरी		*loan#delivery~डिलिवरी~ڈیلیوری		
-تم	तुम		pron#you, ye (mid-level formality and grammatically plural)~तुमको तुम्हें तुमने तुम्हारी तुमसे तुम्हारे तुम्हारा तुझको तुमतक तुमपर तुमपे तुमसा तुममें~تمہیں تمھیں تمھارا تمہارا|det#The individual or group spoken or written to; you, ye, Early Modern English ye~~تمھیں تمھارا		आप,तू,तो,में,हम,तुझ
+تم	तुम		pron#you (to friends and equals; the verb is plural)~तुमको तुम्हें तुमने तुम्हारी तुमसे तुम्हारे तुम्हारा तुझको तुमतक तुमपर तुमपे तुमसा तुममें~تمہیں تمھیں تمھارا تمہارا		आप,तू,तो,में,हम,तुझ
 تیراکی	तैराकी		n f#swimming~तैराकियां तैराकियों~تیراکیاں تیراکیوں		
 مشین	मशीन		n f#machine (electrical device)~मशीनें मसीन मशीनों~مشینیں مسین مشینوں مشینو|n m#machine~~		
 پڑھائی	पढ़ाई		n f#study, learning#reading#education~पढ़ाइयां पढ़ाइयों~پڑھاییاں پڑھاییوں	तालीम,शिक्षा,पाठ,विद्या	
@@ -295,7 +294,6 @@
 تھینک	थैंक		*loan#thank~~		
 مزہ	मज़ा		n m#joy, pleasure#relish, enjoyment~मज़े मज़ों~مزے مزو مزوں	लुत्फ़,ज़ौ्क़,लज़्ज़त	मज़ेदार
 تمام	तमाम		adj#whole, full, total, entire#completed, done#all#every~~	पूरा,ख़त्म,जुमला,समाप्त	
-کیسے	कैसे		adv#how (manner)~~		
 تیار	तैयार		adj#ready, prepared~~	मुहैया	तैयारी
 سات	सात		num#seven~~		
 پرانا	पुराना		adj#old (not of biological age)#ancient#long-standing, old~पुराने पुरानी पुरान~پرانے پرانی	क़दीम,पुरातन,प्राचीन,मुअम्मर	
@@ -332,10 +330,10 @@
 اکثر	अक्सर		adv#often, usually, frequently~~	आम तौर पर	
 چاول	चावल		n m#rice~चानोल चावलों चांवल~چانول چاولوں چاولو|n f#rice~~چاولوں چاولو چاولیں		भात,अन्न,दाना
 نظر	नज़र		n f#sight, vision, glance, look#supervision, watch#evil eye#opinion, perspective~नज़रों नजर नजरें नजरों नज़रें~نظروں نظرو نظریں	आँख,निगाह,दीद,दीठ,दृष्टि	
-اسے	इसे		pron#[polite]to him, her, it~इसको उन्हें इन्हें~انہیں انھیں		
 ڈاکٹر	डॉक्टर		n m#doctor#physician~डॉक्टरों डाक्टर डा डॉ डॉों डाक्टरों~ڈاکٹروں ڈاکٹرو	हकीम,तबीब,बैद,वैद्य	
 پینٹنگ	पेंटिंग		*loan#painting~~		
 موسم	मौसम		n m#season#weather#appropriate time, opportune time#climate~मौसमों मौसिम मवासिम~موسموں مواسم موسمو	वक़्त,ऋतु,रुत,समाँ	
+اسے	इसे		pron#[polite]to him, her, it~इसको उन्हें इन्हें~انہیں انھیں		
 نئی	नई		n f#[rare]river~नइयां नइयों~نییاں نییوں		
 گیس	गैस		n f#a gas#buildup of gas in the body~गैसें गैसों~گیسو گیسوں گیسیں|n m#gas, petrol#fart~~	पेट्रोल	
 تجربہ	तजुर्बा		n m#experience#experiment~तजुर्बे तजुरबा तजरीबात तजुर्बों~تجربات تجربے تجربو تجربوں	अनुभव,प्रयोग	
@@ -355,8 +353,8 @@
 سویدھا	सुविधा		n f#convenience, comfort, ease#facility, accommodation~सुविधाएं सुविधाओ सुविधाओं~سویدھاییں سویدھاو سویدھاوں		
 ہوا	हवा		n f#air, wind, breeze#atmosphere#whiff~हवाएं हवाओं हवाओ~ہواییں ہواوں ہواو	पवन,बलदेव,अनल,अनिल,वायु	झोंका,हवाई,हवाई अड्डा,हवाई जहाज़,हवादार,हवाबाज़
 سامنے	सामने		adv#opposite; in front, facing#in comparison to~!सामने साम्हने~سامھنے		आमने-सामने
-ذرا	ज़रा		det#a little, a small amount of~जरा~|adv#a little, slightly, just#kindly, would you?, please; used to make a polite request~जरा~ذرہ|adj#little, small, a bit#insignificant, trivial#tiny, teeny#minuscule#petit~~ذرہ		
 خوبصورت	ख़ूबसूरत		adj#beautiful~खबसूरत~	सुंदर,हसीन	
+ذرا	ज़रा		det#a little, a small amount of~जरा~|adv#a little, slightly, just#kindly, would you?, please; used to make a polite request~जरा~ذرہ|adj#little, small, a bit#insignificant, trivial#tiny, teeny#minuscule#petit~~ذرہ		
 پندرہ	पंद्रह		num#fifteen~पंदरह पंद्रा~		
 بیماری	बीमारी		n f#illness, disease~बीमारियों बीमारियां बिमारी बिमारियां बिमारियों~بیماریوں بیماریاں	मरज़,रोग	
 بہترین	बेहतरीन	behtareen	adj#best~~		बेहतर
@@ -394,8 +392,8 @@
 کھیل	खेल		n m#game, sport; fun#match, sporting event#scheme, plan#[image]an easy task~!खेल खेलों~کھیلوں کھیلو	गेम,वर्ज़िश,चाल,बाज़ीचा,लाब	
 ماننا	मानना		v#to accept, agree#to acknowledge#to suppose, imagine#to respect, accept one's authority#to believe~मान माना मानी !मानते माने मानता मानने मानकर मानो मानती मानिए मानेगा मानेंगी मानेंगे मानके माननी मानूं मानें मानेगी मानोगी मानोगे मानूंगा मानूंगी~مان مانا مانتے مانی مانتا ماننے مانو مانیں مانتی مانیے مانے ماننی مانوں مانکر مانیا مانیی مانتیں ماننیں مانییں مانییے		
 ایپ	ऐप		n m#app~~		
-پھول	फूल		n m#flower#blossom~फूलों~پھولوں پھولو	कुसुम,पुष्प,पुहुप,सुमन	
 اے	ए		part#vocative particle: O!~!ए हे~ہے		
+پھول	फूल		n m#flower#blossom~फूलों~پھولوں پھولو	कुसुम,पुष्प,पुहुप,सुमन	
 ریسٹورنٹ	रेस्टोरेंट		*loan#restaurant~रीसटोरनट~ریسٹورینٹ		
 دوا	दवा		n f#medicine, treatment#cure~दवाएं दवाओं दवाओ~دواییں دواوں دواو	इलाज,दवाई,औषध	
 منٹ	मिनट		n m#minute~मिनटों~منٹوں منٹو	दक़ीक़ा	
@@ -447,8 +445,8 @@
 بلکہ	बल्कि		adv#rather, but#moreover~~بالکہ		
 مگر	मगर		conj#but, however#unless#perhaps#possibly~~|n m#crocodile#alligator~मगरों~مگرو مگروں	पर,लेकिन,आरे,घड़ियाल,शेर आबी	अगर,मगरमच्छ
 شادی	शादी		n f#marriage, wedding~शादियों शादियां~شادیوں شادیاں	ब्याह,विवाह,मंगल,निकाह	शाद,शादी शुदा
+چکنا	चुकना		v#after another verb: to have already done#to be used up#to be paid off~!चुका चुकी चुके चुक चुककर चुकके चुकता चुकती चुकते चुकनी चुकने चुकिए चुकूं चुकें चुकेगा चुकेगी चुकोगी चुकोगे चुकूंगा चुकूंगी चुकेंगी चुकेंगे~چکا چکی چکے چکنی چکنے چک چکو چکتا چکتی چکتے چکوں چککر چکیں چکیے چکتیں چکنیں		
 بھرنا	भरना		v#to fill, make full#to load a gun#to pour#to cram in, insert#to complete, live out (one's life)~!भर भरे भरा भरने भरता भरते भरो भरती भरनी भरें भरेगा भरी भरकर भरके भरिए भरूं भरेगी भरोगी भरोगे भरूंगा भरूंगी भरेंगी भरेंगे~بھر بھرتی بھرے بھرا بھرنے بھرتا بھرتے بھرو بھرنی بھریں بھری بھروں بھرکر بھریے بھرتیں بھرنیں|n m#the act of filling#a debt#daily expenses#a bribe#the vessel that receives the juice pressed out of the sugar cane~भरने भरनों~	डालना,क़र्ज़,भरवाना,घूस	
-چکنا	चुकना		v#to be settled#to be paid off, repaid (e.g. a debt)#indicates past completion~!चुका चुकी चुके चुक चुककर चुकके चुकता चुकती चुकते चुकनी चुकने चुकिए चुकूं चुकें चुकेगा चुकेगी चुकोगी चुकोगे चुकूंगा चुकूंगी चुकेंगी चुकेंगे~چکا چکی چکے چکنی چکنے چک چکو چکتا چکتی چکتے چکوں چککر چکیں چکیے چکتیں چکنیں		
 ٹریول	ट्रैवल		*loan#travel~~		
 پکوان	पकवान		n m#any cooked or prepared food; cooking#any food cooked in ghee~पकवानों~پکوانوں پکوانو		
 میڈم	मैडम		n f#madam, madame~मैडमें मैडमों~میڈمو میڈموں میڈمیں		
@@ -537,7 +535,7 @@
 آلو	आलू		n m#potato#plum; prune#[slang]having a fat body, plump, clumsy#[old]elephant foot yam~आलु आलुओ आलुओं~آلوو آلووں	बटाटा	कंद,आलू बुख़ारा
 نگر	नगर		n m#town, city#borough#an urban area~नगरों~نگرو نگروں	शहर,पुर	
 بی	बी		n f#wife~बियां बियों~بیاں بیوں	बीवी	
-مت	मत		part#not, do not; prohibitive particle#don't (imperative negation)~~|n m#opinion, belief, view#vote#religion, creed~मतों~متو متوں	नहीं,न,ना,राय	मतदाता
+مت	मत		part#don't~~|n m#opinion, belief, view#vote#religion, creed~मतों~متو متوں	नहीं,न,राय	मतदाता
 متاثر	मुतअस्सिर		*adj#affected; impressed~मतसर~		
 سرکار	सरकार		n f#government#the government of a nation#sarkar#[old]sir, mister~सरकारें सरकारों~سرکاروں سرکاریں سرکارو	हुकूमत,गोर्मंट,शासन,ख़्वाजा,विलायत	
 سہولت	सुहूलत		n f#facility (ie. something provided)#ease, convenience~सहूलत~سہولتیں سہولتو سہولتوں		
@@ -585,7 +583,6 @@
 ہلکا	हल्का		adj#light, weightless#mild, lenient#faint, slight#weak#silent, quiet~हल्की हल्के हलकी हलका हलके हलुका~ہلکی ہلکے|adv#quietly, softly#slightly, mildly#weakly~हलका हलुका~		
 دانہ	दाना		n m#grain (collectively)#seed#small dot, point#corn#food~दाने दानों~دانے دانوں دانو		धान,धान्य
 سمجھانا	समझाना		v#to explain, convince~!समझा समझाइए समझाने समझाया समझाते समझाएं समझानी समझाई समझाए समझाओ समझाऊं समझाकर समझाके समझाता समझाती समझाओगी समझाओगे समझाऊंगा समझाऊंगी समझायेगी समझायेंगी समझायेंगे~سمجھا سمجھاییے سمجھانے سمجھایا سمجھاتے سمجھاییں سمجھانی سمجھاو سمجھاتا سمجھاتی سمجھاوں سمجھاکر سمجھایی سمجھایے سمجھاتیں سمجھانیں	बतलाना	
-دی	दी		n f#elder sister~~	बहन,दीदी,जीजी	
 ادا	अदा		n f#performing, carrying out; manner#beauty; elegance; grace#coquetry, posture, blandishment~अदाओ अदाएं अदाओं~اداو اداوں اداییں|adj#accomplished, fulfilled, paid, performed, carried out~~		अदाएगी,अदाकार
 امی	अम्मी		n f#mommy, mother~अम्मियां अम्मियों~امیاں امیوں	माँ,माता,अम्मा,अंबा	
 کمپیوٹر	कंप्यूटर		n m#computer (device)~कंप्यूटरों~کمپیوٹرو کمپیوٹروں	हासिब	
@@ -601,6 +598,7 @@
 مور	मोर		n m#peacock~मयूर मोरों~میور مورو موروں	मयूर,ताऊस	
 سوشل	सोशल		*loan#social~~شوشل		
 منانا	मनाना		v#to convince#to celebrate#to triumph#to pacify~मनाते मना मनाए मनाने मनाई मनाया मनानी मनाओ मनाइए मनाऊं मनाएं मनाकर मनाके मनाता मनाती मनाओगी मनाओगे मनाऊंगा मनाऊंगी मनायेगी मनायेंगी मनायेंगे~مناتے منایے منانے منایی منایا منانی منا مناو مناتا مناتی مناوں مناکر مناتیں منانیں مناییں مناییے		
+دی	दी		n f#elder sister~~	बहन,दीदी,जीजी	
 پہنچا	पहुँचा		n m#forearm#wrist~पहुंचे पहुंचो पहुंचों~	कलाई	
 عمل	अमल		n m#action, operation, effect#process~अमलों~عملو عملوں		
 اصل	असल	asl	n f#foundation, basis#reality, actuality#bottom#origin, source#element~उसूल~اصول|adj#real, genuine#fundamental, basic#radical#original, genuine#pure, real~~	हक़ीक़त,असली,बुनियाद,जड़,असलियत,मूल	असल में,असलन,उसूल,असील,दरअसल
@@ -742,6 +740,8 @@
 سوال	सवाल		n m#question~सवालो सवालात सवालों सवालो्ं सवालातों~سوالو سوالات سوالوں	प्रश्न	
 علم	इल्म		n m#knowledge, learning#literature#science~उलूम इल्मों~علوم علموں علمو	साइन्स,दानिश,ज्ञान	
 بھاگنا	भागना		v#to flee; run away; escape#to run#to elope~भाग भागने भागते भागी भागो भागा भागता भागती भागे भागकर भागके भागनी भागिए भागूं भागें भागेगा भागेगी भागोगी भागोगे भागूंगा भागूंगी भागेंगी भागेंगे~بھاگ بھاگنے بھاگتے بھاگو بھاگی بھاگوں بھاگا بھاگتا بھاگتی بھاگے بھاگنی بھاگکر بھاگیں بھاگیے بھاگتیں بھاگنیں	निकलना,दौड़ना,बचना,धाना	
+لا	ला		part#not~~		
+ویسا	वैसा		det#like that, of that sort~वैसे वैसी~ویسے ویسی		वैसे
 کھولنا	खोलना		v#to open#to untie, unfasten, let loose#to reveal, expose#to turn on (a device)#to end, break (event)~खोल खोला खोली खोले खोलते खोलने खोलकर खोलता खोलिए ख़ोल खोलके खोलती खोलनी खोलूं खोलें खोलेगा खोलेगी खोलोगी खोलोगे खोलूंगा खोलूंगी खोलेंगी खोलेंगे~کھول کھولا کھولی کھولے کھولتے کھولنے کھولتا کھولیے کھولو کھولتی کھولنی کھولوں کھولکر کھولیں کھولتیں کھولنیں		
 گذرنا	गुज़रना		v#to pass, go by#to die~!गुज़र गुज़रा गुज़रे गुज़रती गुज़रते गुज़रता गुज़री गुज़रकर गुज़रके गुज़रनी गुज़रने गुज़रिए गुज़रूं गुज़रें गुज़रेगा गुज़रेगी गुज़रोगी गुज़रोगे गुज़रूंगा गुज़रूंगी गुज़रेंगी गुज़रेंगे~گذر گذرا گذرو گذری گذرے گذرتا گذرتی گذرتے گذرنی گذرنے گذروں گذرکر گذریں گذریے گذرتیں گذرنیں	मरना,बीतना	गुज़ारना,गुज़र जाना
 آفس	ऑफ़िस		n m#office, working place~आफिस आफ़िस आफिसों ऑफ़िसों~آفسو آفسوں	दफ़्तर	
@@ -818,7 +818,6 @@
 یار	यार		n m#buddy, friend, pal, companion#[casual]bro, dude#paramour, lover#[bookish]beloved~यारों~یارو یاروں	भाई,दोस्त	
 ساٹھ	साठ		num#sixty~~		
 سیون	सेवन		n m#serving, service#consumption#devotion (to)#[image]living constantly in a particular place#implicit reliance (on), following, taking (for example, a course of medicine)~सेवनों~سیونو سیونوں	खपत,भोग,उपभोग	
-لا	ला		part#not~~		
 مرنا	मरना		v#to die, to perish#to fade, to wither, to dry up,#to cease, to extinguish, to vanish, to be settled or subdued#to be absorbed or soaked up (as of a liquid)#to subside, to diminish (sensations or emotions)~मर मरे मरा मरते मरी मुआ मरकर मरके मरता मरती मरनी मरने मरिए मरूं मरें मरेगा मरेगी मरोगी मरोगे मरूंगा मरूंगी मरेंगी मरेंगे~مر مرے مرا مرتے مرو مری مرتا مرتی مرنی مرنے مروں مرکر مریں مریے مرتیں مرنیں	गुज़रना	मारना,मरवाना
 پہچاننا	पहचानना		v#to recognize, to distinguish; to identify#to discriminate~पहचान पहचानते पहचाना पहचाने पहचानिए पहचानता पहचानने पहचानी पहचानकर पहचानके पहचानती पहचाननी पहचानूं पहचानें पहचानेगा पहचानेगी पहचानोगी पहचानोगे पहचानूंगा पहचानूंगी पहचानेंगी पहचानेंगे~پہچان پہچانتے پہچانا پہچانے پہچانیے پہچانتا پہچاننے پہچانو پہچانی پہچانتی پہچاننی پہچانوں پہچانکر پہچانیں پہچانتیں پہچاننیں		पहचान
 روکنا	रोकना		v#to stop, halt, block#to restrain, prevent, hinder~रोक रोकने रोका रोकी रोकते रोकनी रोकिए रोकेगा रोके रोककर रोकके रोकता रोकती रोकूं रोकें रोकेगी रोकोगी रोकोगे रोकूंगा रोकूंगी रोकेंगी रोकेंगे~روک روکنے روکا روکی روکے روکتے روکنی روکیے روکو روکتا روکتی روکوں روککر روکیں روکتیں روکنیں	थामना,अटकना	रोक
@@ -842,7 +841,6 @@
 روزمرہ	रोज़मर्रा		adv#daily, every day~~|n m#everyday habits~रोज़मर्रे रोज़मर्रों~روزمرو روزمرے روزمروں	रोज़,रोज़ाना	
 ثقافتی	सक़ाफ़ती	saqaafati	adj#cultural~~		
 پھرنا	फिरना		v#to wander, sightsee#to turn#to stray, deviate#[casual]to be seeing an individual (ie. in a relationship)~फिर फिरने फिरें फिरा फिरी फिरे फिरकर फिरके फिरता फिरती फिरते फिरनी फिरिए फिरूं फिरेगा फिरेगी फिरोगी फिरोगे फिरूंगा फिरूंगी फिरेंगी फिरेंगे~پھر پھرتی پھرنے پھرے پھریں پھرا پھرو پھری پھرتا پھرتے پھرنی پھروں پھرکر پھریے پھرتیں پھرنیں	घूमना,चरना,हिलना-डुलना	फिर
-ویسا	वैसा		det#like that, of that sort~वैसे वैसी~ویسے ویسی		वैसे
 ادھر	उधर		adv#there#thither#over there#that way#yonder~तिधर~ادر تدھر اودھر تیدھر	वहाँ	इधर-उधर,यहाँ
 انٹرنیٹ	इंटरनेट		n m#the Internet#internet~~|n f#the Internet~~		
 انڈیا	इंडिया		name#India (a country in South Asia)#[casual]Hindustan; India (a country in South Asia)~~	भारत,हिंदुस्तान,हिंद	
@@ -1006,6 +1004,7 @@
 نہر	नहर		n f#canal~नहरों नहरें~نہروں نہرو نہریں		
 ناول	नाविल		n m#novel~~ناولو ناولوں		
 پہاڑ	पहाड़		n m#mountain~पहाड़ों~پہاڑوں پہاڑو	पहाड़ी,नग,कोह,जबल,पर्वत,शैल	
+پہنچ	पहुँच		n f#arrival#acknowledgment (of arrival, of a letter, goods)#access#reach, scope (of intelligence or knowledge), capacity, capability#scope (of a work)~पहुंचो पहुंचें पहुंचों~پہنچیں پہنچو پہنچوں		
 پاپا	पापा		n m#dad, daddy~पापाओ पापाओं~پاپاو پاپاوں	अब्बा,बाप	
 پیٹ	पेट		n m#belly, stomach#[image]womb~पेटों~پیٹو پیٹوں	उदर,गर्भ,तोंद,मेदा,शिकम	
 پرایس	प्राइस		*loan#price~~		
@@ -1027,7 +1026,6 @@
 حالت	हालत		n f#state, condition~हालात हालतें हालतों~حالات حالتو حالتوں حالتیں	तरह,करवट	हाल
 گلا	गला		n m#neck; throat#voice#collar~गले गलों~گلے گلو گلہ گلوں|adj#melted, dissolved#softened, tender (by boiling)#cooked#rotten~गली~گلی	गर्दन,गुलो	गलमुच्छा
 جنسے	जिनसे		pron#from whom, from which~!जिनसे~		
-پہنچ	पहुँच		n f#arrival#acknowledgment (of arrival, of a letter, goods)#access#reach, scope (of intelligence or knowledge), capacity, capability#scope (of a work)~पहुंचो पहुंचें पहुंचों~پہنچیں پہنچو پہنچوں		
 لکھائی	लिखाई		n f#writing (act of)#writing, script#font~!लिखाई लिखाइयां लिखाइयों~لکھاییاں لکھاییوں	लिखावट	
 جنتا	जनता		n f#the public, masses#common folk#group, crowd~जनताओ जनताएं जनताओं~جنتاو جنتاوں جنتاییں	लोग,भीड़,अवाम,लोक,जन,प्रजा	
 میل	मेल		n m#union, joining, coming together#concord, agreement#mixture~!मेल मेलों~میلوں میلو|n f#mail#email~मेलों मेलें~میلوں میلو میلیں	डाक,संगम	तालमेल
@@ -1199,6 +1197,7 @@
 چھوٹ	छूट		n f#escape, deliverance, letting go#freedom, impunity#discount, exemption; concession#separation; divorce#omission, excision~छूटें छूटों~چھوٹوں چھوٹو چھوٹیں		
 ہنسنا	हँसना	hansna	v#to laugh, chuckle#to smile#to laugh (with पर (par) ‘at’), to make fun of or joke about#[image]to be or appear cheerful or pleasant~हंस हंसी हंसते हंसता हंसा हंसे हंसकर हंसके हंसती हंसनी हंसने हंसिए हंसूं हंसें हंसेगा हंसेगी हंसोगी हंसोगे हंसूंगा हंसूंगी हंसेंगी हंसेंगे~ہنس ہنسی ہنستے ہنستا ہنسا ہنسو ہنسے ہنستی ہنسنی ہنسنے ہنسوں ہنسکر ہنسیں ہنسیے ہنستیں ہنسنیں	मुस्कुराना	हँसी
 چیر	चीर		n m#a strip of material#a rag, tatter#clothing~चीरों~چیرو چیروں|n f#splitting, tearing, cutting#a split, tear~चीरें चीरों~چیرو چیروں چیریں	कपड़ा,पहनावा,अंबर,परिधान,वस्त्र	
+ان کا	इनका		pron#their~!इनका !इनकी !इनके~|det#(proximal) their~~		
 تلنا	तलना		v#to fry~तल तली तले तला तलने तलकर तलके तलता तलती तलते तलनी तलिए तलूं तलें तलेगा तलेगी तलोगी तलोगे तलूंगा तलूंगी तलेंगी तलेंगे~تل تلی تلے تلا تلنے تلو تلتا تلتی تلتے تلنی تلوں تلکر تلیں تلیے تلتیں تلنیں		
 بھاگ	भाग		n m#piece, part, share#luck, good fortune#division#rent, revenue~!भाग भागो भागों~بھاگو بھاگوں	हिस्सा,तक़सीम,टुकड़ा,भागी,पुरज़ा,बख़रा	
 بھیگنا	भीगना		v#to be moistened, wet#to be washed~भीग भीजिए भीगी भीगती भीगो भीगता भीज भीगा भीगे भीजा भीजी भीजे भीगकर भीगके भीगते भीगनी भीगने भीगिए भीगूं भीगें भीजकर भीजके भीजता भीजती भीजते भीजना भीजनी भीजने भीजूं भीजें भींगना भींजना भीगेगा भीगेगी भीगोगी भीगोगे भीजेगा भीजेगी भीजोगी भीजोगे भीगूंगा भीगूंगी भीगेंगी भीगेंगे भीजूंगा भीजूंगी भीजेंगी भीजेंगे~بھیجنا بھیگ بھیگی بھیگتی بھیگو بھیگتا بھیگا بھیگے بھیگتے بھیگنی بھیگنے بھیگوں بھیگکر بھیگیں بھیگیے بھیگتیں بھیگنیں	धुलना	
@@ -1267,10 +1266,9 @@
 سیارہ	सैयारा		n m#planet~सैयारों सैयारे सय्यारा~سیاروں سیارے سیارو	नज्म	
 حیدر	हैदर		n m#[rare]lion~हैदरों~حیدرو حیدروں	शेर,सिंह	
 رکشہ	रिक्शा		n m#rickshaw (two-wheeled carriage)~रिक्शे रिक्षा रिक्शों~رکشے رکشا رکشو رکشوں		ऑटो रिक्शा
-ان کا	इनका		pron#their~!इनका !इनकी !इनके~|det#(proximal) their~~		
 ڈال	डाल		n f#branch, bough~डालें डालो डालों~ڈالیں ڈالو ڈالوں	शाखा	
-ٹوٹ	टूट		n f#breaking (act)#piece, fragment (formed as a result of breaking)#breach, schism, division~टूटें टूटों~ٹوٹو ٹوٹوں ٹوٹیں	शिकस्त	
 ان کو	इनको		pron#to these (people); to him/her (honorific)~इन्हें~		
+ٹوٹ	टूट		n f#breaking (act)#piece, fragment (formed as a result of breaking)#breach, schism, division~टूटें टूटों~ٹوٹو ٹوٹوں ٹوٹیں	शिकस्त	
 جیتنا	जीतना		v#to win, conquer~जीती जीत जीतने जीते जीता जीतकर जीतके जीतता जीतती जीतते जीतनी जीतिए जीतूं जीतें जीतेगा जीतेगी जीतोगी जीतोगे जीतूंगा जीतूंगी जीतेंगी जीतेंगे~جیت جیتی جیتنے جیتتی جیتے جیتا جیتو جیتتا جیتتے جیتنی جیتوں جیتکر جیتیں جیتیے جیتتیں جیتنیں		
 خان	ख़ान		n m#khan~ख़ानों खानों खान खानें ख़ानें~خانوں خانو خانان خانیں خوانین		ख़ानियत
 اخبار	अख़बार		n m#newspaper#gazette, journal~!अख़बार अख़बारों अखबार अखबारों~اخباروں اخبارو	रोज़नामा,समाचारपत्र	ख़बर,अख़बारी,अख़बारी थड़ा
@@ -1331,7 +1329,6 @@
 اسٹیڈیم	स्टेडियम		n m#stadium~स्टेडियमों~اسٹیڈیمو اسٹیڈیموں		
 حادثہ	हादसा		n m#accident~हादसे हादसों हादिसे हादिसात हादिसों~حادثے حادثو حادثات حادثوں	दुर्घटना,सानिहा	
 حوصلہ	हौसला		n m#courage, bravery, patience#morale, confidence, willpower, strength of spirit~हौसले हौसलों हौंसला~حوصلے حوصلوں حوصلو حونصلہ	हिम्मत,साहस	
-ناو	नाव		n f#boat~!नाऊ नावों नावें~ناووں ناوو ناویں	कश्ती,बोट,डोंगा,नौका,बेड़ा	नावक,नाविक
 پیاری	प्यारी		adj#beloved, dear, lovely~!प्यारी~		
 بہنا	बहना		v#to flow#to drift#to float~बह बहता बहती बहते बहा बही बहे बहकर बहके बहनी बहने बहिए बहूं बहें बहेगा बहेगी बहोगी बहोगे बहूंगा बहूंगी बहेंगी बहेंगे~بہ بہتا بہنیں بہو بہتی بہتے بہا بہی بہے بہنی بہنے بہوں بہکر بہیں بہیے بہتیں		निबाह,निबाहना,निभाना,बही,बोझ,बोझिल
 راجا	राजा		n m#king, monarch, sovereign, ruler#king#lord#master#governor~राज राजाओं राजाओ राजों~راج راجاوں راجاو	राय,बादशाह,शाह,सिकंदर,शासक	
@@ -1380,6 +1377,7 @@
 نوازنا	नवाज़ना		v#to patronise, favour, show kindness#to give, bestow~नवाज़ी नवाज़ नवाज़ा नवाज़े नवाज़कर नवाज़के नवाज़ता नवाज़ती नवाज़ते नवाज़नी नवाज़ने नवाज़िए नवाज़ूं नवाज़ें नवाज़ेगा नवाज़ेगी नवाज़ोगी नवाज़ोगे नवाज़ूंगा नवाज़ूंगी नवाज़ेंगी नवाज़ेंगे~نوازی نواز نوازا نوازو نوازے نواجنا نوازتا نوازتی نوازتے نوازنی نوازنے نوازوں نوازکر نوازیں نوازیے نوازتیں نوازنیں	बख़्शना	
 نانی	नानी		n f#maternal grandmother~नानियां नानियों~نانیاں نانیوں		दादी
 ناراض	नाराज़		adj#displeased, disappointed; annoyed; angry; cross~~	ग़ुस्सा,ख़फ़ा,नाख़ुश	
+ناو	नाव		n f#boat~नावों नावें~ناووں ناوو ناویں	कश्ती,बोट,डोंगा,नौका,बेड़ा	नावक,नाविक
 نگار	निगार		n m#sweetheart#writer#painting, portrait, picture~~	तस्वीर	
 پڑوسی	पड़ोसी		n m#neighbour~पड़ोसियों~پڑوسیوں	हमसाया	
 پتا	पत्ता		n m#leaf#leaflet#playing card; card#paddle~पत्ते पत्तों~پتہ پتے پتوں پتو پتاو پتاوں	पत्ती,पान,पत्र,पर्ण,ताश,बर्ग	कढ़ी पत्ता
@@ -1552,10 +1550,10 @@
 جنگل	जंगल		n m#forest, woods~जंगलों~جنگلوں جنگلو	बियाबान	जंगली
 سم	सिम		*loan#SIM card~~		
 چمک	चमक		n f#brightness, radiance, luminosity#glow, shine#glitter, sparkle#sudden pain#glare~चमकें चमकों~چمکو چمکوں چمکیں	दुरफ़श,प्रकाश	चमकदार,चमकीला
-بولی	बोली		n f#dialect, local speech#[casual]language~बोलियों बोलियो बोलियां~بولیوں بولیو بولیاں	ज़बान,भाषा,गिरा,तक़रीर,भाखा	
 کھائی	खाई		n f#ditch, moat#trench~खाइयां खाइयों~کھاییاں کھاییوں		
 پھولنا	फूलना		v#to blossom, bloom, flower#to swell#[image]to prosper, do well~फूल फूलती फूले फूला फूली फूलकर फूलके फूलता फूलते फूलनी फूलने फूलिए फूलूं फूलें फूलेगा फूलेगी फूलोगी फूलोगे फूलूंगा फूलूंगी फूलेंगी फूलेंगे~پھول پھولوں پھولتی پھولے پھولا پھولو پھولی پھولتا پھولتے پھولنی پھولنے پھولکر پھولیں پھولیے پھولتیں پھولنیں	बसना,सूजना	
 باعث	बास		n f#a foul smell, a stench#perfume, fragrance~~	वास,बू,बदबू,गंध,दुर्गंध,महक	बासमती
+بولی	बोली		n f#dialect, local speech#[casual]language~बोलियों बोलियो बोलियां~بولیوں بولیو بولیاں	ज़बान,भाषा,गिरा,तक़रीर,भाखा	
 قسم	क़सम		n f#oath, swearing~कसम क़िस्में कसमें कसमों क़समें क़समों क़िस्मों~قسمیں قسمو قسموں	शपथ,सौंह,सौगंद	
 جلنا	जुलना		v#to meet#to match, agree~जुल जुली जुलता जुलती जुला जुले जुलकर जुलके जुलते जुलनी जुलने जुलिए जुलूं जुलें जुलेगा जुलेगी जुलोगी जुलोगे जुलूंगा जुलूंगी जुलेंगी जुलेंगे~		
 ڈالی	डाली		n f#a branch, bough, twig#a basket of fruit, flowers, or sweets presented as a gift or offering~डालियां डालियों~ڈالیاں ڈالیوں	टहनी,भेंट,शाख़,शाखा	
@@ -1678,10 +1676,11 @@
 جولائی	जुलाई		n f#July (the seventh month of the Gregorian calendar, following June and preceding August)~!जुल जूलाई जुलाइयां जुलाइयों जूलाइयां जूलाइयों~جولاییاں جولاییوں		
 کور	कूर		adj#blind#cruel#harsh#vile#inauspicious~क्रूर कोर~کرور		
 گل	गुल		n m#raw or unrefined sugar, molasses, jaggery#the glans penis#the clitoris#flower#rose~गुलों~گلو گلوں	पुष्प	गुलदान,गुलदस्ता
+بن	बन		n m#forest~बनो बनों~بنو بنوں		
 اتارنا	उतारना		v#to take down, remove#to unload#to cause to alight, dismount#to cause to come down#to swallow~!उतार उतारने उतारा उतारी उतारे उतारकर उतारके उतारता उतारती उतारते उतारनी उतारिए उतारूं उतारें उतारेगा उतारेगी उतारोगी उतारोगे उतारूंगा उतारूंगी उतारेंगी उतारेंगे~اتار اتارنے اتارا اتارو اتاری اتارے اتارتا اتارتی اتارتے اتارنی اتاروں اتارکر اتاریں اتاریے اتارتیں اتارنیں		
+کر	कर		n m#hand; arm#tax~करो करों~کروں کرو	कार,हाथ,टैक्स,दस्त,पंजा,हस्त	
 گنا	गुनना		v#to ponder, consider, contemplate#to multiply~गुन गुना गुनी गुने गुनकर गुनके गुनता गुनती गुनते गुननी गुनने गुनिए गुनूं गुनें गुनेगा गुनेगी गुनोगी गुनोगे गुनूंगा गुनूंगी गुनेंगी गुनेंगे~گیے گا گے گی گ گو گتی گنے گتا گتے گنی گوں گکر گیں گتیں گنیں		
 جھولنا	झूलना		v#to swing~झूले झूलते झूला झूलती झूल झूली झूलकर झूलके झूलता झूलनी झूलने झूलिए झूलूं झूलें झूलेगा झूलेगी झूलोगी झूलोगे झूलूंगा झूलूंगी झूलेंगी झूलेंगे~جھولے جھولتے جھولا جھولتی جھول جھولو جھولی جھولتا جھولنی جھولنے جھولوں جھولکر جھولیں جھولیے جھولتیں جھولنیں		
-بن	बन		n m#forest~बनो बनों~بنو بنوں		
 اذان	अज़ान		n f#the adhan~अजान अज़ानों~اذانو اذانوں	बाँग	
 ادرک	अदरक		n f#ginger~अदरकें अदरकों~ادرکو ادرکوں ادرکیں	आदा	
 انار	अनार		n m#pomegranate~अनारों~انارو اناروں	दाड़िम	
@@ -1697,7 +1696,6 @@
 کچا	कच्चा		adj#raw; uncooked#unripe#unready#crude#rough~कच्चे कच्ची कांचा~کچے کچی	हरा,सब्ज़,अख़्ज़र,ख़ाम	
 کپ	कप		n f#cup, glass~~	पैमाना,गिलास,कासा,चषक	
 کمل	कमल		n m#Nelumbo nucifera; lotus#lily~कमलों~کملو کملوں	पद्म	
-کر	कर		n m#hand; arm#tax~करो करों~کروں کرو	कार,हाथ,टैक्स,दस्त,पंजा,हस्त	
 قبول	क़बूल		n m#acceptance, assent#accord, agreement#compliance~क़ुबूल कबूल कबूलों क़बूलों क़ुबूलों~قبولو قبولوں	तस्लीम	क़बूल करना
 کامیابی	कामयाबी		n f#success, luck, good fortune~कामयाबियां कामयाबियों~کامیابیاں کامیابیوں		
 کرسی	कुरसी		n f#chair#throne#base of a pillar#plinth, pedestal#genealogy~कुर्सी कुर्सियां कुरसियां कुरसियों कुर्सियों~کرسیاں کرسیوں	आसंद,औरंग,तख़्त	
@@ -1743,7 +1741,7 @@
 فلمی	फ़िल्मी		adj#movie, film~फिल्मी~|n f#filmi~फिल्मी फिल्मियां फिल्मियों फ़िल्मियां फ़िल्मियों~فلمیاں فلمیوں		
 بڑ	बड़		n m#banyan tree, Ficus benghalensis~बड़ों~بڑوں بڑو	वट	
 بدن	बदन		n m#body~बदनों~بدنو بدنوں	शरीर,तन,देह	
-برتنا	बरतना		v#to use, employ#to be used, employed#[rare]to take place, happen, occur~बरतने बरतते बरतनी बरत बरता बरती बरते बरतकर बरतके बरतता बरतती बरतिए बरतूं बरतें बरतेगा बरतेगी बरतोगी बरतोगे बरतूंगा बरतूंगी बरतेंगी बरतेंगे~برتنے برتتے برتنی برت برتا برتو برتی برتے برتتا برتتی برتوں برتکر برتیں برتیے برتتیں برتنیں		बर्तन,बर्ताव
+برتنا	बरतना		v#to use, employ#to be used, employed#[rare]to take place, happen, occur~बरतने बरतते बरतनी बरत बरता बरती बरते बरतकर बरतके बरतता बरतती बरतिए बरतूं बरतें बरतेगा बरतेगी बरतोगी बरतोगे बरतूंगा बरतूंगी बरतेंगी बरतेंगे~برتنے برتتے برتنی برت برتا برتو برتی برتے برتتا برتتی برتوں برتکر برتیں برتیے برتتیں برتنیں	होना	बर्तन,बर्ताव
 برقی	बर्क़ी		adj#electric, electrical, electronic~~		बर्क़ी डाक पता,बर्क़ी ख़ाना
 باری	बारी		n f#turn, chance, try~बारियां बारियों~باریاں باریوں	वक़्त,दाँव,पारी	
 بیوی	बीवी		n f#wife~बीवियों बीवियव बीवियवं बीवियां बियोियां~بیویوں بیویاں	औरत,बी,बेगम,अहलिया,पत्नी,स्त्री	
@@ -1796,9 +1794,9 @@
 حسن	हुस्न		n m#[bookish]beauty, allure#[bookish]goodness, good quality~हुस्नों~حسنو حسنوں	ख़ूबसूरती,सुंदरता,सौंदर्य,गुण	
 جلانا	जलाना		v#to burn#to set fire to, kindle#to inflame, excite#to light, turn on a light~जलाया !जला जलाते जलाने जलाई जलाए जलाओ जलाइए जलाऊं जलाएं जलाकर जलाके जलाता जलाती जलानी जलाओगी जलाओगे जलाऊंगा जलाऊंगी जलायेगी जलायेंगी जलायेंगे~جلایا جلا جلاتے جلانے جلاو جلاتا جلاتی جلانی جلاوں جلاکر جلایی جلایے جلاتیں جلانیں جلاییں جلاییے	तापना,सुलगाना	
 تا	ता		post#[rare]until~~|conj#[rare]whilst#[rare]while~~|adv#[rare]to#[rare]until#[rare]as far as~~	तक	ताकि
+کرنا	करुणा		n f#compassion, pity, kindness, mercy~कर किया करुणाओ करुणाएं करुणाओं~کر کیا کرناو کرناوں کرناییں		
 جگنا	जगना		v#to wake up#to be awake~जगें जगे जग जगा जगी जगकर जगके जगता जगती जगते जगनी जगने जगिए जगूं जगेगा जगेगी जगोगी जगोगे जगूंगा जगूंगी जगेंगी जगेंगे~جگے جگ جگا جگو جگی جگتا جگتی جگتے جگنی جگنے جگوں جگکر جگیں جگیے جگتیں جگنیں	जागना	
 بسنا	बसना		v#to live in, inhabit, occupy#to settle down, prosper~बस बसने बसें बसा बसी बसे बसकर बसके बसता बसती बसते बसनी बसिए बसूं बसेगा बसेगी बसोगी बसोगे बसूंगा बसूंगी बसेंगी बसेंगे~بس بسنے بسوں بسیں بسا بسی بسو بسے بستا بستی بستے بسنی بسکر بسیے بستیں بسنیں|n m#cloth used as covering; a wrapper#a cloth sack~बसने बसन बसनों~	रहना,फूलना	
-کرنا	करुणा		n f#compassion, pity, kindness, mercy~कर किया करुणाओ करुणाएं करुणाओं~کر کیا کرناو کرناوں کرناییں		
 ڈھونڈنا	ढूँढ़ना	dhoondhna	v#seek, search for, look for; to find#to explore; to investigate#to find out; to figure out#to discover~ढूंढना ढूंढ़कर ढूंढ़े ढूंढ़ते ढूंढ ढूंढ़ ढूंढ़ा ढूंढ़ी ढूंढ़के ढूंढ़ता ढूंढ़ती ढूंढ़नी ढूंढ़ने ढूंढ़िए ढूंढ़ूं ढूंढ़ें ढूंढ़ेगा ढूंढ़ेगी ढूंढ़ोगी ढूंढ़ोगे ढूंढ़ूंगा ढूंढ़ूंगी ढूंढ़ेंगी ढूंढ़ेंगे~ڈھونڈنے ڈھونڈ ڈھونڈا ڈھونڈو ڈھونڈی ڈھونڈے ڈھونڈتا ڈھونڈتی ڈھونڈتے ڈھونڈنی ڈھونڈوں ڈھونڈکر ڈھونڈیں ڈھونڈیے ڈھونڈتیں ڈھونڈنیں ڈھونڑھنا	खोजना,खखोड़ना	
 پکڑانا	पकड़ाना		v#to cause to be caught, seized#to deliver (with को (ko) ‘to’), to hand over (to)~!पकड़ा पकड़ाओ पकड़ाई पकड़ाए पकड़ाइए पकड़ाऊं पकड़ाएं पकड़ाकर पकड़ाके पकड़ाता पकड़ाती पकड़ाते पकड़ानी पकड़ाने पकड़ाया पकड़ाओगी पकड़ाओगे पकड़ाऊंगा पकड़ाऊंगी पकड़ायेगी पकड़ायेंगी पकड़ायेंगे~پکڑا پکڑاو پکڑاتا پکڑاتی پکڑاتے پکڑانی پکڑانے پکڑاوں پکڑاکر پکڑایا پکڑایی پکڑایے پکڑاتیں پکڑانیں پکڑاییں پکڑاییے		
 بھیجا	भेजा		n m#brain#brain, mind; thought process~भेजो भेजे भेजों~	सिर,दिमाग़,ज़ेहन,मग़ज़,मस्तिष्क	
@@ -1806,10 +1804,10 @@
 باغیچہ	बाग़ीचा		n m#small garden#front yard~बगीचों बाग़ीचे बगीचे बगीचा बग़ीचा बाग़ीचों~باغیچے بغیچہ باغیچو باغیچوں	बाड़ी	बाग़
 منع	मना		adj#forbidden, prohibited#denial~~	इनकार,मम्नू	
 چاٹ	चाट		n f#chaat~चाटें चाटों~چاٹو چاٹوں چاٹیں		
+چارہ	चारा		n m#remedy, means, solution~चारों चारे~چاروں چارو چارے		
 چال	चाल		n f#walk, style of movement#behaviour#trick, game, scheme~चालें चालों~چالو چالوں چالیں	रेट,खेल,रफ़्तार,हरकत,व्यवहार	
 بھولنا	भूलना		v#to forget#to neglect~!भूल भूलेंगे भूला भूली भूले भूलकर भूलके भूलता भूलती भूलते भूलनी भूलने भूलिए भूलूं भूलें भूलेगा भूलेगी भूलोगी भूलोगे भूलूंगा भूलूंगी भूलेंगी~بھول بھولیں بھولیے بھولا بھولو بھولی بھولے بھولتا بھولتی بھولتے بھولنی بھولنے بھولوں بھولکر بھولیا بھولیی بھولتیں بھولنیں بھولییں بھولییے	बिसरना	भुलक्कड़,भूल,भूलभुलैया
 سحر	सहर		n m#dawn, daybreak~सहरों~سحرو سحروں|n f#dawn, daybreak~~	सुबह,उषा,सवेरा	सहरी
-چارہ	चारा		n m#remedy, means, solution~चारों चारे~چاروں چارو چارے		
 چھوٹنا	छूटना		v#to be released, discharged#to be missed, left behind#to be given up; to be dismissed, fired~छूट छूटी छूटते छूटा छूटे छूटकर छूटके छूटता छूटती छूटनी छूटने छूटिए छूटूं छूटें छूटेगा छूटेगी छूटोगी छूटोगे छूटूंगा छूटूंगी छूटेंगी छूटेंगे~چھوٹے چھوٹی چھوٹا چھوٹ چھوٹتے چھوٹوں چھوٹو چھوٹتا چھوٹتی چھوٹنی چھوٹنے چھوٹکر چھوٹیں چھوٹیے چھوٹتیں چھوٹنیں		छुट्टा,छुट्टी,छूट
 پھینک	फेंक		n f#throwing (act)#a throw~फेंकें फेंकों~پھینکیں پھینکو پھینکوں		
 معنی	मानी		n f#meaning#intent~माने मायने मअनी मअनियां मअनियों मानियां मानियों~معنے معنیاں معنیوں	अर्थ	
@@ -1851,7 +1849,7 @@
 گیلا	गीला		adj#wet#moist, damp~गीले गीली गिल्ला~گلی گلے گلا گیلے گیلی	नम,भीगा,तर	
 گرو	गुरु		n m#guru, teacher, sage#Jupiter#[slang]a smartass~गुरू गुरुओ गुरुओं~گروو گرووں|adj#heavy~~	भारी,अध्यापक,आचार्य	
 گو	गो		n m#cow; ox~गों~گوں	गाय	
-گھٹنا	घटना		v#to decrease, to decline, to dwindle#to be lost, reduced, lowered#to happen, to take place, to occur~घट घटेगा घटा घटी घटे घटकर घटके घटता घटती घटते घटनी घटने घटिए घटूं घटें घटेगी घटोगी घटोगे घटूंगा घटूंगी घटेंगी घटेंगे~گھٹنے گھٹ گھٹے گھٹا گھٹو گھٹی گھٹتا گھٹتی گھٹتے گھٹنی گھٹوں گھٹکر گھٹیں گھٹیے گھٹتیں گھٹنیں|n f#event, occurrence#incident#accident~घटनाओ घटनाएं घटनाओं~گھٹناو گھٹناوں گھٹناییں|n m#incident, occurrence~~	वाक़िया,वारदात,वारिद	दुर्घटना
+گھٹنا	घटना		v#to decrease, to decline, to dwindle#to be lost, reduced, lowered#to happen, to take place, to occur~घट घटेगा घटा घटी घटे घटकर घटके घटता घटती घटते घटनी घटने घटिए घटूं घटें घटेगी घटोगी घटोगे घटूंगा घटूंगी घटेंगी घटेंगे~گھٹنے گھٹ گھٹے گھٹا گھٹو گھٹی گھٹتا گھٹتی گھٹتے گھٹنی گھٹوں گھٹکر گھٹیں گھٹیے گھٹتیں گھٹنیں|n f#event, occurrence#incident#accident~घटनाओ घटनाएं घटनाओं~گھٹناو گھٹناوں گھٹناییں|n m#incident, occurrence~~	होना,वाक़िया,वारदात,वारिद	दुर्घटना
 گھمانا	घुमाना		v#to roll (to cause to revolve)#to spin (to cause to rotate)#to tour (to show a tourist a place)~घुमाते घुमाने घुमायेंगे घुमा घुमाई घुमाए घुमाओ घुमाइए घुमाऊं घुमाएं घुमाकर घुमाके घुमाता घुमाती घुमानी घुमाया घुमाओगी घुमाओगे घुमाऊंगा घुमाऊंगी घुमायेगी घुमायेंगी~		
 چٹان	चट्टान		n f#rock, crag, cliff; rock formation#reef~चट्टानें चट्टानों~چٹانیں چٹانو چٹانوں	कंकड़	
 چاندنی	चाँदनी	chaandni	n f#moonlight#canopy, covering for a roof~चांदनियां चांदनियों~چاندنیاں چاندنیوں		
@@ -2065,7 +2063,7 @@
 ٹھیکا	ठेका		n m#contract#a theka#an alcohol shop~ठेके ठेकों~		ठेकेदार
 ڈنڈا	डंडा		n m#stick, staff#[old]bat~डंडे डंडों~ڈنڈے ڈنڈو ڈنڈوں	लकड़ी,छड़ी,डाँड़,दंड	
 تکنیکی	तकनीकी		adj#technical~~		
-تنہا	तनहा		adv#alone#only~~|adj#alone, solitary, isolated#single, individual#lonely~~		तनहाई
+تنہا	तनहा		adj#alone, solitary, isolated#single, individual#lonely~~|adv#alone#only~~		तनहाई
 تفصیل	तफ़्सील		n f#detail; particular#explanation; commentary (ie. an analysis)#separation; distinguish; division~तफ़्सीलात तफ़्सीलें तफ़्सीलों~تفصیلو تفصیلات تفصیلوں تفصیلیں		
 تمرین	तमरीन		n f#practice, exercise~~	मश्क़	
 ترمیم	तरमीम		n f#repair, rectification#amendment, modification~~ترمیمو ترمیموں ترمیمیں		तरमीमी
@@ -2075,7 +2073,7 @@
 تعجب	ताज्जुब		n m#surprise, astonishment, wonder, amazement, admiration~ताज्जुबों~تعجبو تعجبوں	अचंभा,अचरज,आश्चर्य,हैरत,हैरानगी	
 تنکا	तिनका		n m#straw (dried stalks of a grain)~तिनके तिनकों~		
 تیر	तीर		n m#shore#bank#margin#brink#edge~तीरों~تیرو تیروں|n f#Tir, fourth solar month of the Persian calendar#Mercury (planet)~~	बाण	
-تو	तू		pron#you, thou (informal, grammatically singular)~तेरा तुझको तुझ तुझे तूने तेरी तेरे तुझतक तुझपर तुझपे तुझसा तुझसे तुझमें~تیرا تجھ تجھے		आप,तुम,में,हम,तो,तुझ
+تو	तू		pron#you (to those very close, children or God; rude to others)~तेरा तुझको तुझ तुझे तूने तेरी तेरे तुझतक तुझपर तुझपे तुझसा तुझसे तुझमें~تیرا تجھ تجھے		आप,तुम,में,हम,तो,तुझ
 تیلگو	तेलुगु		name#Telugu (language)~~		
 تھانہ	थाना		n m#police station~थाने थानों~تھانے تھانا تھانو تھانوں		
 دخل	दख़ल		n m#entrance, access#intrusion, meddling, interference#reach, extent#influence, power~दख़लों~دخلو دخلوں		
@@ -2230,13 +2228,13 @@
 ہند	हिंद		name#Indo, Indo-#[old]India (a country in South Asia)#[old]the Indian subcontinent, India (a region of South Asia…~~	भारत,इंडिया,हिंदुस्तान,बर्र-ए-सग़ीर	हिंदी
 حکم	हुक्म		n m#order, instruction#spade#verdict, judgement~अहकाम हुक्मों~احکام حکمو حکموں	आज्ञा	
 انتظامات	इंतज़ामात		n m#arrangements, preparations~इंतज़ाम !इंतज़ामात इंतज़ामों इंतिज़ामात इंतज़ामातों~انتظاماتو انتظاماتوں		
-چاروں	चारों		det#all four, around~!चारों~		
-جینا	जीना		v#to live~जी जीती जीते जियेंगे जिए जिएं जिया जीइए जीकर जीके जीता जीनी जीने जियूं जियेगी जियोगी जियोगे जियूंगा जियूंगी जियेंगी~جی جیو جیتی جیں جیتے جینے جیتا جینی جیکر جییا جییی جییے جیتیں جینیں جیییں جیییے		
 وا	वा		adj#[bookish]open~!वा~|conj#[rare]or~~	या,बाज़	
+چاروں	चारों		det#all four, around~!चारों~		
 تل	तल		n m#bottom#level (also धरातल (dharātal))#storey, floor (of a building)~तलों~تلو تلوں	सतह,मंज़िल,तला	
 تھکا	थका		adj#tired#exhausted#weary#forworn#cachectic~!थका थकी थके~تھکی تھکے	माँदा	
 روک	रोक		n f#stop; stopping, halt#barrier, obstacle#ban, prohibition~रोकें रोकों~روکو روکوں روکیں		
 گذر	गुज़र		n m#passage, existence#the passage of life, time~गुज़रों~گذرو گذروں		
+جینا	जीना		v#to live~जी जीती जीते जियेंगे जिए जिएं जिया जीइए जीकर जीके जीता जीनी जीने जियूं जियेगी जियोगी जियोगे जियूंगा जियूंगी जियेंगी~جی جیو جیتی جیں جیتے جینے جیتا جینی جیکر جییا جییی جییے جیتیں جینیں جیییں جیییے		
 جوتنا	जोतना		v#to plough, furrow#to yoke (an animal)~जोत जोता जोती जोते जोतकर जोतके जोतता जोतती जोतते जोतनी जोतने जोतिए जोतूं जोतें जोतेगा जोतेगी जोतोगी जोतोगे जोतूंगा जोतूंगी जोतेंगी जोतेंगे~جوتے جوتا جوتوں جوت جوتو جوتی جوتتا جوتتی جوتتے جوتنی جوتنے جوتکر جوتیں جوتیے جوتتیں جوتنیں		
 ڈراما	ड्रामा		n m#drama, play~ड्रामे ड्रामों~	नाटक	
 دوڑ	दौड़		n f#running; fast movement#race#run, sprint#[image]competition, contest#assault, raid, attack~दौड़ें दौड़ों~دوڑیں دوڑو دوڑوں		
@@ -2382,7 +2380,7 @@
 تحریک	तहरीक		n f#motion, movement#movement (ie. an organisation with a specific objective)#a scheme, project#motion (ie. a proposal)~~تحریکوں تحریکو تحریکیں		
 تازگی	ताज़गी		n f#freshness, revival, refreshment#novelty#greenness, good condition (as of vegetables), tenderness~ताज़गियां ताज़गियों~تازگیاں تازگیوں		
 تاریک	तारीक		adj#dark~~	अँधेरा	तारीकी
-تیرا	तेरा		pron#your, yours#[bookish]second-person singular possessive pronoun, intimate or very polite: thine~!तेरा तिरी तेरी तेरे~تیری تیرے|det#[bookish]second-person singular possessive determiner, intimate or very polite: thy#[vulgar]second-person singular possessive determiner: your, thy; Early Modern English thy~~تمہارا تیری تیرے		मेरा,हमारा,तुम्हारा,आपका,इसका,उनका
+تیرا	तेरा		pron#your, yours (to those very close; rude to others)~!तेरा तिरी तेरी तेरे~تمہارا تیری تیرے		मेरा,हमारा,तुम्हारा,आपका,इसका,उनका
 تھار	थार		name#Thar (a desert in India and Pakistan)~~		
 دایاں	दायाँ		adj#right (side)~दाएं दाईं दायीं~داییں	दाहिना	दाएँ
 دبئی	दुबई		name#Dubai (an emirate of the United Arab Emirates)#Dubai (the capital city of Dubai emirate, United Arab Emirates)#the United Arab Emirates~दूबई~دوبیی		
@@ -2506,7 +2504,7 @@
 لیک	लीक		n f#[old]line, track, path, rut#[old]established practice, custom, usage~लीकें लीकों~لیکو لیکوں لیکیں	लकीर	
 لیب	लैब		n f#lab, laboratory~लैबो लैबें लैबों~لیبو لیبوں لیبیں		
 لونگ	लौंग		n f#clove (spice)~लौंगों~لونگو لونگوں		
-وجود	वजूद		n m#existence~वुजूद वजूदों~وجودو وجودوں	होना,हस्ती	मौजूद,के बावजूद
+وجود	वजूद		n m#existence~वुजूद वजूदों~وجودو وجودوں	हस्ती	मौजूद,के बावजूद
 وبا	वबा		n f#epidemic, contagion#plague, pestilence, pest#cholera#affliction, evil~~وباییں وباو وباوں	हैज़ा,ताऊन	
 واسطہ	वास्ता		n m#something intermediate or between#connection, business, concern, dealings#motive, reason, occasion#a medium; an instrument#a mediator; middle-man; agent; broker~वास्ते वास्तों~واسطے واسطو واسطوں		
 واہ	वाह		n m#carrier, bearer~वाहों~واہو واہوں|intj#wow, whoa~~	आफ़रीन,वाह-वाह	
@@ -2574,6 +2572,7 @@
 کیرل	केरल		name#A state on the Malabar Coast of India, inhabited by the Malayali people~~کیرلا		
 کھاتا	खाता		n m#account (such as a bank account, etc.)#ledger#registry#tab#[image]department~खाते खातों खातो्ं~کھاتے کھاتو کھاتہ کھاتوں	खतौनी	
 ستار	सितार		n f#sitar#zither~सितारों सितारो सितारें~ستاروں ستارو ستاریں		
+جیسے	जैसे		adv#like, as; in the manner~!जैसे~	की भाँति	
 اٹک	अटक		n f#obstacle, stoppage#doubt#entanglement~अटकें अटकों~اٹکو اٹکوں اٹکیں		
 گذارہ	गुज़ारा		n m#walking over#the journey of life; peaceful existence~!गुज़ारा~		
 گزارہ	गुज़ारा		n m#living, subsistence~~		
@@ -2751,6 +2750,7 @@
 چھیڑنا	छेड़ना		v#to adjust, to tinker, to disturb#to tune (an instrument)#to begin, to instigate (a war, a quarrel), to stir up, to raise (a matter)#to strike up (music)#to stir up, to provoke~छेड़ी छेड़ छेड़ा छेड़े छेड़कर छेड़के छेड़ता छेड़ती छेड़ते छेड़नी छेड़ने छेड़िए छेड़ूं छेड़ें छेड़ेगा छेड़ेगी छेड़ोगी छेड़ोगे छेड़ूंगा छेड़ूंगी छेड़ेंगी छेड़ेंगे~چھیڑی چھیڑ چھیڑا چھیڑو چھیڑے چھیڑتا چھیڑتی چھیڑتے چھیڑنی چھیڑنے چھیڑوں چھیڑکر چھیڑیں چھیڑیے چھیڑتیں چھیڑنیں		छेड़
 جنگلی	जंगली	jangli	n mf#savage; rude person~जंगलियां जंगलियों~جنگلیاں جنگلیوں|adj#jungle#wild, uncivilized#natural, undomesticated, untamed~~		
 جماعت	जमात		n f#community, assembly#year-group, class#jamaat#congregation: congregational worship (salat)#political party~जमाअत जमाआत जमातें जमातों जमाअतें जमाअतों~جماعات جماعتو جماعتوں جماعتیں		
+ذرا	जरा		n f#infirmity#senility#decrepitude~!जरा जराओ जराएं जराओं~ذراو ذراوں ذراییں		
 جلن	जलन		n f#burning feeling#jealousy~~	ईर्ष्या,चुरस,दहन	
 جلپان	जलपान		n m#[bookish]a light meal or snack~जलपानों~جلپانو جلپانوں		
 جلدبازی	जल्दबाज़ी	jaldbaazi	n f#hurry, haste~जल्दबाज़ियां जल्दबाज़ियों~	जल्दी	
@@ -3112,7 +3112,6 @@
 اتار	उतार		n m#descent#decline#decrease#decay#landing place~उतारों~اتارو اتاروں	घाटा	उतरना
 الٹی	उल्टी		n f#vomit~!उल्टी उल्टियां उलटी उलटियां उलटियों उल्टियं उल्टियों~الٹیاں الٹیوں	ओक,क़ै	उल्टी करना
 گھوم	घूम		n f#revolution, rotation#spinning, revolving#drowsiness, sleepiness~घूमें घूमों~گھومیں گھوموں گھومو		
-ذرا	जरा		n f#infirmity#senility#decrepitude~!जरा जराओ जराएं जराओं~ذراو ذراوں ذراییں		
 جھولا	झूला		n m#swing#any ride as in fair#hammock#cradle#Jhulan Purnima (festival)~झूले !झूला झूलों~جھولے جھولو جھولوں	हिंडोला	
 ٹیکنا	टेकना		v#to support, bear, prop up#to prostrate (oneself), to bow, to kneel~टेक टेका टेकी टेके टेककर टेकके टेकता टेकती टेकते टेकनी टेकने टेकिए टेकूं टेकें टेकेगा टेकेगी टेकोगी टेकोगे टेकूंगा टेकूंगी टेकेंगी टेकेंगे~ٹیک ٹیکے ٹیکا ٹیکو ٹیکی ٹیکتا ٹیکتی ٹیکتے ٹیکنی ٹیکنے ٹیکوں ٹیککر ٹیکیں ٹیکیے ٹیکتیں ٹیکنیں		टेक
 ڈھیلا	ढीला		adj#loose#relaxed, calm~ढीले ढीली~ڈھیلے ڈھیلی		ढील,ढीलना,ढीला-ढाला,ढीलापन
@@ -3157,8 +3156,6 @@
 گھول	घोल		n m#mixture, mix (in which something is dissolved)#solution~!घोल घोलों~گھولو گھولوں		
 چھاپ	छाप		n f#stamp, marking, impression#stamp; mould~!छाप छापें छापों~چھاپو چھاپوں چھاپیں	मुहर,छापा	छापना
 جاگنا	जागना		v#to wake up#to be awake#to be alert, vigilant#to be on the ascendent~जाग जागा जागी जागे जागकर जागके जागता जागती जागते जागनी जागने जागिए जागूं जागें जागेगा जागेगी जागोगी जागोगे जागूंगा जागूंगी जागेंगी जागेंगे~جاگ جاگا جاگو جاگی جاگے جاگتا جاگتی جاگتے جاگنی جاگنے جاگوں جاگکر جاگیں جاگیے جاگتیں جاگنیں	जगना,उत्थान	
-جن	जिन		n m#a chief saint of the Jains; a Tirthankara~जिन्नात~جنات		
-جن	जिन्न		n m#genie#jinn, djinn#demon~जिन जिन्नात जिन्नों~جنو جنات جنوں		देव,आसेब
 ڈلنا	डलना		v#to be thrown down#to be poured#to be put, placed, or laid; to be imposed#to be laid down (arms)#to be put on (clothing)~डली डल डला डले डलकर डलके डलता डलती डलते डलनी डलने डलिए डलूं डलें डलेगा डलेगी डलोगी डलोगे डलूंगा डलूंगी डलेंगी डलेंगे~ڈلے ڈلی ڈل ڈلا ڈلو ڈلتا ڈلتی ڈلتے ڈلنی ڈلنے ڈلوں ڈلکر ڈلیں ڈلیے ڈلتیں ڈلنیں		
 بوجھنا	बूझना		v#[local]to understand; to consider, think~बूझ बूझने बूझा बूझी बूझे बूझकर बूझके बूझता बूझती बूझते बूझनी बूझिए बूझूं बूझें बूझेगा बूझेगी बूझोगी बूझोगे बूझूंगा बूझूंगी बूझेंगी बूझेंगे~بوجھ بوجھنے بوجھا بوجھو بوجھی بوجھے بوجھتا بوجھتی بوجھتے بوجھنی بوجھوں بوجھکر بوجھیں بوجھیے بوجھتیں بوجھنیں	समझना	जानबूझकर,बूझ
 موہنا	मोहना		v#to charm, beguile, enchant, woo~मोह मोहनी मोहा मोही मोहे मोहकर मोहके मोहता मोहती मोहते मोहने मोहिए मोहूं मोहें मोहेगा मोहेगी मोहोगी मोहोगे मोहूंगा मोहूंगी मोहेंगी मोहेंगे~موہ موہنی موہا موہو موہی موہے موہتا موہتی موہتے موہنے موہوں موہکر موہیں موہیے موہتیں موہنیں		
@@ -4241,7 +4238,7 @@
 حلیم	हलीम		n m#haleem (a stew-like dish traditionally consisting of wheat, mutton, spices, and other ingredients…~हलीमों~حلیمو حلیموں		
 حویلی	हवेली		n f#mansion, haveli#manor house#small palace or fort~हवेलियां हवेलियों~حویلیاں حویلیوں		
 ہست	हस्त		n m#hand~हस्तों~	हाथ,कर,दस्त,पंजा,बाँह	
-ہستی	हस्ती		n f#personality, important person, celebrity#existence, being~हस्तियां हस्तियों~ہستیاں ہستیوں|n m#elephant~हस्तियों~ہستیوں	होना,करी,वजूद,हाथी,गज,पील	
+ہستی	हस्ती		n f#personality, important person, celebrity#existence, being~हस्तियां हस्तियों~ہستیاں ہستیوں|n m#elephant~हस्तियों~ہستیوں	करी,वजूद,हाथी,गज,पील,फ़ील	
 حاجت	हाजत		n m#necessity, need, requirement#want; wish#needful or requisite thing~~|n f#a want, need, necessity, exigency, requirement#a wish, hope#call of nature, needing to use the lavatory~~		
 ہجری	हिजरी		adv#AH (Anno Hegirae)~~ھ|adj#(relational) Hijra~~		
 ہدایت	हिदायत		n f#[rare]guidance#[rare]instruction#[rare]the truth#[rare]the right path~हिदायात हिदायतें हिदायतों~ہدایات ہدایتو ہدایتوں ہدایتیں	मार्गदर्शन	
@@ -4261,7 +4258,7 @@
 معنے	माने		adv#that is, that is to say~!माने~	यानी	
 مٹانا	मिटाना		v#erase#delete#expunge#rub#efface~!मिटा मिटाई मिटाए मिटाओ मिटाइए मिटाऊं मिटाएं मिटाकर मिटाके मिटाता मिटाती मिटाते मिटानी मिटाने मिटाया मिटाओगी मिटाओगे मिटाऊंगा मिटाऊंगी मिटायेगी मिटायेंगी मिटायेंगे~مٹا مٹاو مٹای مٹاے مٹاتا مٹاتی مٹاتے مٹانی مٹانے مٹاوں مٹاکر مٹایا مٹایں مٹایی مٹایے مٹاتیں مٹانیں مٹاییں مٹاییے|n m#erasure#deletion~~		
 ریسٹورینٹ	रेस्टोरेंट		n m#restaurant~~		
-ایسے	ऐसे		adv#like this; in this manner~~		
+کیسے	कैसे		adv#how~~		
 خرید	ख़रीद		n f#buying, purchase#purchase (something bought)~खरीद ख़रीदें ख़रीदों~خریدو خریدوں خریدیں		
 گود	गोद		n f#lap#adoption#inner portion#bosom#embrace~गोदें गोदों~گودو گودوں گودیں	गोदी	
 جٹ	जुट		n m#a pair~जुटों~جٹو جٹوں		
@@ -4274,6 +4271,8 @@
 ہوتا	होता		n m#hotr~होताओ होताओं~ہوتاو ہوتاوں		
 کھینچ	खींच		n f#pulling, extending, tugging, drawing~खींचें खींचों~کھینچو کھینچوں کھینچیں	खिंचाव	
 جمانا	जमाना		v#to fix, lay in place#to freeze#to establish#to deposit (money)#[casual]to hit~जमा जमाने जमाई जमाए जमाओ जमाइए जमाऊं जमाएं जमाकर जमाके जमाता जमाती जमाते जमानी जमाया जमाओगी जमाओगे जमाऊंगा जमाऊंगी जमायेगी जमायेंगी जमायेंगे~جمانے جما جماو جماتا جماتی جماتے جمانی جماوں جماکر جمایا جمایی جمایے جماتیں جمانیں جماییں جماییے		
+جن	जिन		n m#a chief saint of the Jains; a Tirthankara~जिन्नात~جنات		
+جن	जिन्न		n m#genie#jinn, djinn#demon~जिन जिन्नात जिन्नों~جنو جنات جنوں		देव,आसेब
 پکڑ	पकड़		n f#the act of grasping, holding#grip, hold, grasp (such as in wrestling)#understanding~पकड़ें पकड़ों~پکڑو پکڑوں پکڑیں	समझ	
 بجائے	बजाए		adv#instead, alternatively~!बजाए~		
 منی	मणि		n f#jewel, gem~मणियां मणियों~منیاں|n m#jewel, gem~~	उपल,जौहर,रतन	
@@ -4317,6 +4316,7 @@
 مرانا	मराना		v#to cause to be struck~मरा~مرا		
 سرنا	सरना		v#to move ahead, proceed, to go ahead smoothly (a task, etc)#to be accomplished#to be passed, or lived (time, life)#to be finished~सर~سر سری سرے سریو		
 ساجنا	साजना		n m#lover~~|v#to prepare, to make ready, to decorate or adorn~~		
+ایسے	ऐसे		adv#like this; in this manner~~		
 گھسنا	घुसना		v#to enter, get in#to be thrust, forced in; to pierce#to intrude, enter forcibly, barge in, break in, infiltrate#[image]to meddle, interfere~घुस~گھس	घुसड़ना	घुस,घुसवाना
 چمکنا	चमकना		v#to shine#to glow~चमक~چمک	दिपना	
 چاہ	चाह		n f#wish, desire~चाहें चाहो~چاہوں چاہیں چاہو	आस,ख़्वाहिश,इच्छा,चाहत,आशा,अरमान	
@@ -6258,7 +6258,7 @@
 کے بھیتر	के भीतर		post#inside of, within; included in~~		
 کے مدنظر	के मद्देनज़र		post#in view of, in light of~~		
 کے مطابق	के मुताबिक़		post#according to~~		
-کے لئے	के लिए		post#for#marks purpose: for, to, in order to#indicates cost or exchange of items with monetary worth: for#indicates occasion or setting for an event#marks the complement of a control verb or adjective~!लिए~	का,को,की ख़ातिर	
+کے لئے	के लिए		post#for#marks purpose: for, to, in order to#indicates cost or exchange of items with monetary worth: for#indicates occasion or setting for an event#marks the complement of a control verb or adjective~!लिए~	को,की ख़ातिर	
 کے سنگ	के संग		post#together, with~~		
 کے سمیپ	के समीप		post#near~~	के पास	
 کے ساتھ	के साथ		post#with~~		
@@ -8127,7 +8127,7 @@
 تھکانا	थुकाना		v#to cause to spit#to cause (oneself) to be dishonoured, shamed, or disgraced~~تھکا		
 تھوتھن	थूथन		n m#snout~~		
 تھیلا	थैला		n m#bag, sack#wallet (also थैली (thailī))~~	बैग,बोरा,पन्नी,झोला,झोली	
-تھوڑا تھوڑا	थोड़ा-थोड़ा		det#a little (a small amount of)~~|adv#a little (to a small extent or degree)~~	कुछ-कुछ	
+تھوڑا تھوڑا	थोड़ा-थोड़ा		adv#a little (to a small extent or degree)~~|det#a little (a small amount of)~~	कुछ-कुछ	
 تھوتھا	थोथा		n m#vitriol~~|adj#hollow, empty; worm-eaten#blunt, dull#insubstantial, pointless, nonsensical~~	ख़ाली,कुंद,खोखला,छूछा	
 تھوپنا	थोपना		v#to impose, force on (figurative and literal)~~		
 تھوبڑا	थोबड़ा		n m#muzzle, snout#[slang]face, mug~~		
@@ -10943,7 +10943,7 @@
 وقوع	वुक़ू		n m#occurrence, event (in the moment)#befalling#tragedy, incident~~		
 وجودیات	वुजूदियात		n f#ontology~~		
 وردھی	वृद्धि		n f#increase, growth, augmentation#lengthening#gain, profit#vṛddhi~~	फ़ायदा,इज़ाफ़ा,बरकत,बढ़ोतरी	
-وے	वे		pron#they, those, he (honorific), she (honorific)~~		इन
+وے	वे		pron#they#those#he, she (respectfully)~~		इन
 ویتن	वेतन		n m#wage, salary~~	दिहाड़ी,तनख़्वाह,पगार	
 ویب کیم	वेबकॅम	vebkem	n m#webcam~~		
 ویلا	वेल्ला		n m#[slang]idler, couch potato; someone who does nothing with their time~~		
