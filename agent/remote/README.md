@@ -1,6 +1,6 @@
 # Guftagu for phones: the remote server
 
-The same recordings, phrases and role-plays as [the server for your own computer](../README.md), at a public address, so that assistants on a phone can use them. It is online at https://guftagu.trogdor30001.workers.dev. Cloudflare builds it again from this repository when its files, the pack list or the app's content change on `main`; the steps below are for doing it by hand.
+The same recordings, phrases and role-plays as [the server for your own computer](../README.md), at a public address, so that assistants on a phone can use them. It is online at https://guftagu.trogdor30001.workers.dev. Cloudflare builds, tests and puts it up again with `cloudflare.sh` when its files, the pack list or the app's content change on `main`; the steps below are for doing it by hand.
 
 ## What it is
 
@@ -39,7 +39,7 @@ To use it by hand, put `TURN_KEY=any-long-text-for-testing` in `.dev.vars`, then
 You need a Cloudflare account. The free plan is enough to start.
 
 1. **Get every pack** into `dist/` at the top of the repository:
-   `mkdir -p ../../dist && python3 -c "import json;[print(p['url']) for p in json.load(open('../../library/catalog.json'))['packs']]" | (cd ../../dist && xargs -n1 curl -fLO)`
+   `node ../../web/packs.mjs ../../dist`
 2. **Build and test:** `npm ci && python3 build.py ../../dist && npm test`
 3. **Sign in:** `npx cf auth login`
 4. **Check without sending anything:** `npm run check`
