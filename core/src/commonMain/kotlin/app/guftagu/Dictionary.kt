@@ -41,8 +41,8 @@ data class Found(val head: Headword, val at: Int) {
     val parts get() = listOf(part) + (head.parts - part)
 }
 
-/** A search result. [gloss] is the English meaning that was asked for, if it was found by that. */
-data class Hit(val found: Found, val gloss: String?)
+/** A search result. [gloss] is the English meaning that was asked for, if it was found by that. [sure] says that it's the very word typed, and not only one that begins or sounds like it. */
+data class Hit(val found: Found, val gloss: String?, val sure: Boolean = true)
 
 /** The dictionary: assets/dictionary/words.tsv, made from Wiktionary by tools/library/dictionary.py, which finds words in the same way. */
 class Dictionary(file: String) {
@@ -99,13 +99,23 @@ class Dictionary(file: String) {
     /** Every spelling of [f]'s word, to look for it in what people say. */
     fun forms(f: Found): Forms = f.part.let { p -> Forms((p.ur + urKey(f.head.line.ur)).toSet(), (p.hi + hiKey(f.head.line.hi)).toSet()) }
 
-    // ---- Search.
-    private class Key(val sound: String, val bones: String, val forms: Set<String>, val glosses: List<List<String>>)
-    /** Made at the first search in Latin letters. */
-    private val keys by lazy { heads.map { h ->
-        val s = fold(h.line.ro)
-        Key(s, bones(s), h.parts.flatMap { it.hi }.mapTo(HashSet()) { fold(Roman.of(it)) }, h.parts.flatMap { p -> p.senses.map { g -> if (g.rude) emptyList() else pieces(g.text) } })
-    } }
+    // ---- Search. Everything that can be worked out beforehand is, so that each letter typed only looks things up.
+    private class Key(val sound: String, val bones: String, val glosses: List<List<String>>) { val open = open(sound) }
+    /** Spellings in order, each with its codes, or a headword's rank. */
+    private class Sorted(all: List<Pair<String, Int>>) {
+        private val list = all.sortedBy { it.first }
+        fun from(k: String): Sequence<Pair<String, Int>> { var a = 0; var b = list.size; while (a < b) { val m = (a + b) / 2; if (list[m].first < k) a = m + 1 else b = m }
+            return generateSequence(a) { it + 1 }.takeWhile { it < list.size && list[it].first.startsWith(k) }.map { list[it] } }
+    }
+    private val keys by lazy { heads.map { h -> val s = fold(h.line.ro); Key(s, bones(s), h.parts.flatMap { p -> p.senses.map { g -> if (g.rude) emptyList() else pieces(g.text) } }) } }
+    private val sounds by lazy { heads.indices.groupBy { keys[it].sound.firstOrNull() } }
+    private val said by lazy { HashMap<String, MutableList<Int>>().also { m -> heads.forEach { h -> h.parts.flatMap { it.hi }.mapTo(HashSet()) { fold(Roman.of(it)) }.forEach { m.getOrPut(it) { mutableListOf() } += h.rank } } } }
+    /** The words of the English meanings. */
+    private val english by lazy { Sorted(heads.flatMap { h -> keys[h.rank].glosses.flatMapTo(HashSet()) { ps -> ps.flatMap { LATIN.findAll(it).map { w -> w.value } } }.map { it to h.rank } }) }
+    private val urHeads by lazy { Sorted(heads.map { urKey(it.line.ur) to it.rank }) }; private val hiHeads by lazy { Sorted(heads.map { hiKey(it.line.hi).replace("़", "") to it.rank }) }
+    private val urForms by lazy { Sorted(ur.flatMap { (w, c) -> c.map { w to it } }) }; private val hiForms by lazy { Sorted(hi.flatMap { (w, c) -> c.map { w to it } }) }
+    /** Works out beforehand what the first search needs, which takes a moment. */
+    fun ready() { search("ab"); search("اب"); search("अब") }
 
     /** Words for what the learner typed so far, in either script, in roman however they spell it, or in English. The likeliest first. */
     fun search(typed: String, most: Int = 30): List<Hit> {
@@ -114,45 +124,55 @@ class Dictionary(file: String) {
         val out = HashMap<Int, Pair<Double, Hit>>()
         fun add(rank: Int, score: Double, found: () -> Found, gloss: String? = null) {
             val s = score + ln(rank + 2.0) / 3
-            if ((out[rank]?.first ?: Double.MAX_VALUE) > s) out[rank] = s to Hit(found(), gloss)
+            if ((out[rank]?.first ?: Double.MAX_VALUE) > s) out[rank] = s to Hit(found(), gloss, score < 3)
         }
-        val inUr = q.any { it in '\u0600'..'\u06FF' }; val inHi = q.any { it in '\u0900'..'\u097F' }
+        val inUr = q.any(::isUrdu); val inHi = q.any(::isHindi)
         if (inUr || inHi) {
             val k = if (inUr) urKey(q) else hiKey(q)
             if (k.isEmpty()) return emptyList()
             // One entry for each headword, at the part of speech the spelling belongs to.
             (if (inUr) ur[k]?.asList().orEmpty() else hindi(k)).sortedWith(compareBy({ it % 2 }, { it })).forEach { c -> if (c / 32 !in out) add(c / 32, if (c % 2 == 0) -3.0 else 0.0, { at(c) }) }
             val b = k.replace("़", "")
-            for (h in heads) { val w = if (inUr) urKey(h.line.ur) else hiKey(h.line.hi).replace("़", "")
-                if (w.startsWith(b)) add(h.rank, if (w == b) 0.0 else 3.0, { Found(h, 0) }) }
+            (if (inUr) urHeads else hiHeads).from(b).forEach { (w, r) -> add(r, if (w == b) 0.0 else 3.0, { Found(heads[r], 0) }) }
             // Forms that the first letters lead to, once few headwords do.
-            if (out.size < 8 && k.length > 2) for ((w, codes) in if (inUr) ur else hi) if (w.startsWith(k)) codes.forEach { add(it / 32, 5.0, { at(it) }) }
+            if (out.size < 8 && k.length > 2) (if (inUr) urForms else hiForms).from(k).forEach { (_, c) -> add(c / 32, 5.0, { at(c) }) }
         } else {
             val s = fold(q); val o = open(s); val b = bones(s); val en = q.lowercase().removePrefix("to ").trim()
-            val word = Regex("\\b" + Regex.escape(en) + if (en.length < 3) "\\b" else "")
-            keys.forEachIndexed { rank, k ->
-                val h = heads[rank]
-                if (s.isNotEmpty()) when {
-                    k.sound == s -> add(rank, if (h.line.ro == en) -1.0 else 0.0, { Found(h, 0) })
-                    s in k.forms -> add(rank, 0.7, { Found(h, h.parts.indexOfFirst { p -> p.hi.any { fold(Roman.of(it)) == s } }.coerceAtLeast(0)) })
-                    o == open(k.sound) -> add(rank, 0.9, { Found(h, 0) })
-                    s.length > 1 && k.sound.startsWith(s) -> add(rank, 3.0, { Found(h, 0) })
-                    b.length > 2 && k.bones == b && k.sound[0] == s[0] -> add(rank, 3.0, { Found(h, 0) })
-                }
-                if (en.length > 1) {
-                    var n = 0
+            if (s.isNotEmpty()) {
+                sounds[s[0]]?.forEach { rank -> val k = keys[rank]; val h = heads[rank]
+                    when {
+                        k.sound == s -> add(rank, if (h.line.ro == en && rank < 2 * EVERYDAY) -1.0 else 0.0, { Found(h, 0) })
+                        o == k.open -> add(rank, 0.9, { Found(h, 0) })
+                        s.length > 1 && k.sound.startsWith(s) -> add(rank, 3.0, { Found(h, 0) })
+                        b.length > 2 && k.bones == b -> add(rank, 3.0, { Found(h, 0) })
+                    } }
+                said[s]?.forEach { rank -> val h = heads[rank]; add(rank, 0.7, { Found(h, h.parts.indexOfFirst { p -> p.hi.any { fold(Roman.of(it)) == s } }.coerceAtLeast(0)) }) }
+            }
+            if (en.length > 1) LATIN.find(en)?.value?.let { first ->
+                val word = Regex("\\b" + Regex.escape(en) + if (en.length < 3) "\\b" else "")
+                english.from(first).mapTo(HashSet()) { it.second }.forEach { rank -> val h = heads[rank]; var n = 0
                     h.parts.forEachIndexed { i, p -> p.senses.forEachIndexed { j, sense ->
                         val order = j * 0.7 + i * 0.7
-                        val ps = k.glosses[n++]
+                        val ps = keys[rank].glosses[n++]
                         val x = ps.indexOf(en)
                         val old = if (sense.label == "old" || sense.label == "rare") 2 else 0
-                        if (x >= 0) add(rank, 0.2 + order + x * 0.5 + old, { Found(h, i) }, sense.text)
+                        // A word that English has borrowed, such as chai, is surely the one meant.
+                        if (x >= 0) add(rank, (if (b.isNotEmpty() && keys[rank].bones == b) -2.0 else 0.2) + order + x * 0.5 + old, { Found(h, i) }, sense.text)
                         else if (ps.any { en in it && word.containsMatchIn(it) }) add(rank, (if (en.length < 3) 5.0 else 3.5) + order + old, { Found(h, i) }, sense.text)
                     } }
                 }
             }
         }
-        return out.values.sortedBy { it.first }.take(most).map { it.second }
+        return out.entries.sortedWith(compareBy({ it.value.first }, { it.key })).take(most).map { it.value.second }
+    }
+
+    /** Words one slip of the finger away from [typed], for when [search] finds nothing. */
+    fun close(typed: String): List<Hit> {
+        val q = typed.trim(); val inUr = q.any(::isUrdu); val inHi = q.any(::isHindi)
+        val k = if (inUr) urKey(q) else if (inHi) hiKey(q).replace("़", "") else fold(q)
+        if (k.length < if (inUr || inHi) 3 else 4) return emptyList()
+        return heads.filter { h -> val w = if (inUr) urKey(h.line.ur) else if (inHi) hiKey(h.line.hi).replace("़", "") else keys[h.rank].sound
+            w.length in k.length - 1..k.length + 1 && Search.slip(w, k) }.take(5).map { Hit(Found(it, 0), null, false) }
     }
 
     companion object {
@@ -161,6 +181,9 @@ class Dictionary(file: String) {
         const val EVERYDAY = 1500
         private val MARKS = Regex("[\u064b-\u0670]"); private val OTHER_UR = Regex("[^\u0621-\u06d3 ]"); private val OTHER_HI = Regex("[^\u0900-\u0963 ]")
         private val UR = "يىكهةۂۀۓئؤأإ".toList().zip("ییکہہہہےیواا".toList()).toMap()
+        private val LATIN = Regex("[a-z0-9_]+")
+        private fun isUrdu(c: Char) = c in '\u0600'..'\u06FF'
+        private fun isHindi(c: Char) = c in '\u0900'..'\u097F'
         private val HALF = Regex("[ङञणनम]्(?=[कखगघचछजझटठडढतथदधपफबभ])")
         private val BUILT = "\u0958\u0959\u095A\u095B\u095C\u095D\u095E\u095F\u0929\u0931\u0934".toList().zip("कखगजडढफयनरळ".toList()).toMap()
 
@@ -194,7 +217,7 @@ class Dictionary(file: String) {
 }
 
 /** A word's spellings in both scripts, as [Dictionary.urKey] and [Dictionary.hiKey] write them. */
-class Forms(private val ur: Set<String>, private val hi: Set<String> = emptySet()) {
+class Forms(internal val ur: Set<String>, internal val hi: Set<String> = emptySet()) {
     /** Only [word] as it stands, for one the dictionary doesn't have. */
     constructor(word: Line) : this(setOf(Dictionary.urKey(word.ur)))
     /** Where in [line]'s Urdu the word is said. Its Devanagari must have the word too, since many words are spelled alike in one script. */

@@ -21,6 +21,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `kept` | | Kept word's id to `word`, `line`, `day`, `clip`, `at` (seconds), `meaning` and `own`: `{text, voice, day}`, or `{}` if there is no sentence. `word` and `line` are `[Urdu, Hindi, roman, English]` |
 | `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, `marks`, a list of `{at, slip}`, and optionally `round`, the id of the question it answers, and `fixes`, a list of what the learner wants to say better, from 1.15 |
 | `looked` | | Ids of words looked up, the latest first |
+| `sought` | | The last few searches, the latest first, from 1.22. Absent when there are none |
 | `scenes` | | List of clips kept from YouTube, from 1.13: `video` (YouTube's 11-letter id), `from` and `to` (seconds), `title`, `day`, `ask` and `note` (the learner's own words, or blank). One without a real id is left out |
 | `talks` | | List of talks with real people, from 1.16: `id`, `day`, `ask` (the id of the question), `fresh` and `next` (the learner's own words, or blank). Absent when there are none |
 | `settings` | yes | See below |

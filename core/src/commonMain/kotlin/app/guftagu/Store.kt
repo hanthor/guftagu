@@ -87,6 +87,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val told = mutableStateMapOf<Int, Telling>()
     /** Words looked up lately, by [Headword.id], the latest first. */
     var looked by mutableStateOf(emptyList<String>()); private set
+    /** The last few searches that found something, the latest first. */
+    var sought by mutableStateOf(emptyList<String>()); private set
     /** Recordings the learner reported as faulty, which are hidden. */
     val hidden get() = heard.filterValues { it.fault != null }.keys
     /** What other listeners said, for someone taking part in the votes; see [Votes]. It isn't part of the record. */
@@ -121,7 +123,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun easy(id: String) = finished["easy:$id"]
     fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
-    fun forgetLooked() { looked = emptyList(); save() }
+    /** What was searched for, once it led somewhere. */
+    fun seek(words: String) { val w = words.trim(); if (w.isNotEmpty() && sought.firstOrNull() != w) { sought = (listOf(w) + (sought - w)).take(8); save() } }
+    fun forgetLooked() { looked = emptyList(); sought = emptyList(); save() }
     fun mean(id: String, meaning: String) { kept[id]?.let { kept[id] = it.copy(meaning = meaning.trim()); save() } }
     /** The learner's own sentence for a word, which brings the word back tomorrow. With neither text nor voice it goes. */
     fun own(id: String, text: String, voice: Boolean) {
@@ -219,7 +223,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
-    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.toString()
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -261,7 +265,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         heard.clear(); heard.putAll(his)
         kept.clear(); kept.putAll(kep)
         told.clear(); told.putAll(tol.associateBy { it.id })
-        looked = loo
+        looked = loo; sought = o["sought"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         scenes.clear(); scenes.putAll(sce.associateBy { it.id })
         talks.clear(); talks.putAll(tal.associateBy { it.id })
         settings = set

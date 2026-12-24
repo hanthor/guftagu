@@ -39,7 +39,7 @@ private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", 
 /** One recording in a list: its title, who speaks, and whether it suits the learner, with a new word or two. [found] is the line a search turned up. */
 @Composable fun Voice(env: Env, c: Clip, open: (String) -> Unit, aim: Aim = env.aim, found: Line? = null, /** Whether to show what it's about, where the list mixes themes. */ pictured: Boolean = false) = Panel(onClick = { open("clip:${c.id}") }) {
     val s = env.settings
-    fun face(l: Line) = if (s.roman && s.learning.size == 2) l.ro else if (s.showHi || s.urduOnly && s.appInHi) l.hi else l.ur
+    fun face(l: Line) = env.short(l)
     val new = remember(c.id, aim.words) { aim.news(c) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (pictured) Thumb(env, "theme:" + Course.theme(env.content, c))
@@ -181,12 +181,12 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     fun from(c: Clip) = home[c.id] ?: "Lucknow"
     val finished = env.store.finished.keys.toSet()
     val aim = remember(library, finished) { env.aim }
-    // Nothing is read through until somebody searches.
+    // Nothing is read through until somebody searches. It's all read once, whichever theme is open.
     val asked = query.isNotBlank()
-    val search by produceState<Search?>(null, all, asked) { if (asked && value == null || !asked) value = if (asked) withContext(slowly) { Search(all) } else null }
-    val found by produceState<List<Pair<Clip, Line?>>?>(null, search, query) { value = search?.let { withContext(slowly) { it.find(query) } } }
-    val lines = if (asked) found?.associate { it.first.id to it.second } else null
-    val shown = remember(all, found, asked, length, place, fresh, finished) { (if (asked) found.orEmpty().map { it.first } else all).filter { (length < 0 || band(it) == length) && (place.isEmpty() || from(it) == place) && (!fresh || "clip:${it.id}" !in finished) } }
+    val every = remember(library, built) { built + library }; val search = env.finding(every, asked)
+    val found by produceState<List<Finding>?>(null, search, all, query) { value = if (query.isBlank()) null else search?.let { withContext(slowly) { val here = all.mapTo(HashSet()) { it.id }; it.find(query).filter { f -> f.clip.id in here } } } }
+    val lines = if (asked) found?.associate { it.clip.id to it.line } else null
+    val shown = remember(all, found, asked, length, place, fresh, finished) { (if (asked) found.orEmpty().map { it.clip } else all).filter { (length < 0 || band(it) == length) && (place.isEmpty() || from(it) == place) && (!fresh || "clip:${it.id}" !in finished) } }
     // Settled here with [shown]: the list below reads state late, and would say "nothing found" for a moment when results arrive.
     val looking = asked && found == null
     val places = remember(all) { all.map(::from).distinct() }

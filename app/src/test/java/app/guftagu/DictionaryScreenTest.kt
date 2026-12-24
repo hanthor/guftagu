@@ -64,13 +64,13 @@ class DictionaryScreenTest {
     }
 
     @Test fun searchReadKeep() {
-        tap("Library"); shot("library"); tap("Look up a word"); assertTrue(has("Spell it the way it sounds")); shot("search-empty")
+        tap("Library"); shot("library"); tap("Search words, voices and stories"); assertTrue(has("Spell it the way it sounds")); shot("search-empty")
         type("khushii"); assertTrue(has("khushi")); shot("search-roman"); assertFalse("the English waits", has("happiness"))
         tap("khushi"); assertTrue(has("Show the English") && !has("happiness")); shot("page")
         tap("Show the English"); assertTrue(has("happiness") || has("joy")); assertTrue(has("Also said")); shot("page-english")
         if (packs != null) at("In the app's phrases and stories", "page-lines"); at("Its other forms", "page-forms"); at("Look it up", "page-end"); assertTrue(has("CC BY-SA 4.0"))
         tap("Keep this word"); assertTrue(has("Kept in My words.")); val k = app.store.kept.values.single(); assertEquals("ख़ुशी", k.word.hi); assertTrue("kept with a line to come back in", Content.words(k.line.ur).size > 2); shot("page-kept")
-        up(); assertTrue(has("Look up a word")); type("خوشیاں"); shot("search-urdu"); assertTrue(has("ख़ुशी") || has("khushi")); type("किताबें"); assertTrue(has("kitaab")); shot("search-hindi")
+        up(); assertTrue(has("Everything")); type("خوشیاں"); shot("search-urdu"); assertTrue(has("ख़ुशी") || has("khushi")); type("किताबें"); assertTrue(has("kitaab")); shot("search-hindi")
         type("water"); assertTrue("asked for in English, answered in English", has("water")); shot("search-english"); tap("paani"); assertTrue(has("1. water") && !has("Show the English")); up()
         type("zzzqqx"); assertTrue(has("Nothing found")); type(""); assertTrue(has("Looked up lately")); assertTrue(has("paani") && has("khushi")); shot("search-recent"); tap("Clear the list"); assertFalse(has("Looked up lately"))
     }
@@ -94,13 +94,13 @@ class DictionaryScreenTest {
     }
 
     @Test fun nothingInEnglish() {
-        noEnglish(); tap("Library"); shot("only-library"); tap("Look up a word"); shot("only-search"); type("ख़ुशी"); shot("only-results"); tap("ख़ुशी"); shot("only-page"); tap(if (has("Show another word for it")) "Show another word for it" else "Show it in simple words"); shot("only-simple"); at("Look it up", "only-end"); up()
+        noEnglish(); tap("Library"); shot("only-library"); tap("Search words, voices and stories"); shot("only-search"); type("ख़ुशी"); shot("only-results"); tap("ख़ुशी"); shot("only-page"); tap(if (has("Show another word for it")) "Show another word for it" else "Show it in simple words"); shot("only-simple"); at("Look it up", "only-end"); up()
         type("घंटा"); tap("घंटा"); assertTrue(has("This word has a rude meaning too.")); shot("only-rude"); up()
         set { it.copy(showHi = false) }; type("کتاب"); shot("only-urdu-results"); tap("کتاب"); shot("only-urdu-page")
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {
-        tap("Library"); shot("small-library"); tap("Look up a word"); type("zindagi"); shot("small-search"); tap("zindagi"); shot("small-page"); tap("Show the English"); shot("small-english"); if (packs != null) at("Real people saying it", "small-people"); at("Look it up", "small-end"); tap("Keep this word"); shot("small-kept")
+        tap("Library"); shot("small-library"); tap("Search words, voices and stories"); type("zindagi"); shot("small-search"); tap("zindagi"); shot("small-page"); tap("Show the English"); shot("small-english"); if (packs != null) at("Real people saying it", "small-people"); at("Look it up", "small-end"); tap("Keep this word"); shot("small-kept")
     }
 
     /** Hard cases, to be looked at. */
