@@ -25,4 +25,7 @@ tasks.named<Test>("jvmTest") {
     val app = rootProject.file("app/src/main")
     inputs.dir(app.resolve("assets")); inputs.dir(app.resolve("res/font"))
     systemProperty("app", app.path)
+    val plist = file("iosApp/Info.plist")
+    inputs.file(plist)
+    systemProperty("plist", plist.path)
 }

@@ -79,6 +79,8 @@ Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has n
 
 This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
 
+The iPhone app isn't sent anywhere yet. [Sending it to TestFlight](docs/iphone-release.md) says what is ready and what is still needed.
+
 Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 
 ## Layout
