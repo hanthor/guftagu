@@ -55,10 +55,11 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
         val o = Json.parseToJsonElement(fs.read(folder / "pack.json") { readUtf8() }).jsonObject
         fun text(key: String) = o.getValue(key).jsonPrimitive.content
         if (o.getValue("format").jsonPrimitive.int > FORMAT) throw IOException("This pack needs a newer version of the app.")
-        val clips = Content.clips(fs.read(folder / "clips.txt") { readUtf8() }).map { it.copy(file = (folder / "${it.id}.ogg").toString()) }
+        val changes = o["changes"]?.jsonPrimitive?.content ?: ""
+        val clips = Content.clips(fs.read(folder / "clips.txt") { readUtf8() }).map { it.copy(file = (folder / "${it.id}.ogg").toString(), fromHindi = "Urdu script made by machine" in changes) }
         if (clips.isEmpty() || clips.any { !fs.exists(folder / "${it.id}.ogg") }) throw IOException("This pack is damaged.")
         return Pack(text("id"), text("title"), o.getValue("version").jsonPrimitive.int, text("credit"), text("source"), text("licence"),
-            o["licenceUrl"]?.jsonPrimitive?.content ?: "", o["changes"]?.jsonPrimitive?.content ?: "", clips)
+            o["licenceUrl"]?.jsonPrimitive?.content ?: "", changes, clips)
     }
 
     private fun temporary(what: String) = dir / ".$what-${Random.nextLong().toULong()}"

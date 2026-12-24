@@ -24,7 +24,9 @@ data class Segment(val start: Float, val end: Float, val speaker: Int, val line:
 /** A recording of a real person. [step] is its rung on the ladder from short to long. */
 data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
-                val ask: Line? = null, val file: String? = null) {
+                val ask: Line? = null, val file: String? = null,
+                /** Written down in Devanagari by a person, with the Urdu script made by machine. In other downloads it is the other way round. */
+                val fromHindi: Boolean = false) {
     private var needed = 0
     /** How many of the commonest words someone must know to catch 95% of this recording. Rarer words than those in [common] count as its size. */
     fun need(common: Map<String, Int>): Int {
@@ -87,6 +89,9 @@ class Content(read: (String) -> String) {
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+
+    /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
+    val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
 
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }

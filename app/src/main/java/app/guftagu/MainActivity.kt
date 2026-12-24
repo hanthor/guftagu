@@ -39,6 +39,12 @@ class GuftaguApp : Application() {
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
             .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
     }
+    /** Where votes on recordings go; tests put their own here before anything asks. */
+    var votesAt = VOTES
+    val post by lazy {
+        val file = File(noBackupFilesDir, "votes.json")
+        Post(Votes(runCatching { file.readText() }.getOrNull()) { json -> runCatching { AtomicFile(file).run { val o = startWrite(); try { o.write(json.encodeToByteArray()); finishWrite(o) } catch (e: Exception) { failWrite(o) } } } }, store) { votesAt }
+    }
     /** The date, as days since 1970; tests put their own here to live through many. */
     var today: () -> Long = ::deviceDay
     val store by lazy {
@@ -84,7 +90,7 @@ class MainActivity : ComponentActivity() {
                 val route = trail.substringAfterLast('\n')
                 val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, ::withMic) {
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, ::withMic) {
                         speaker.stop(); clips.stop()
                         // A page starts afresh next time; the one beneath is as it was left.
                         held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
@@ -97,7 +103,7 @@ class MainActivity : ComponentActivity() {
                     if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
-                env.word?.let { WordDialog(env, it) }
+                env.word?.let { WordDialog(env, it) { env.word = null; env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
                 CompositionLocalProvider(LocalAsk provides { w -> speaker.stop(); clips.stop(); env.word = w }) {
                 if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
                 else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
@@ -116,13 +122,17 @@ class MainActivity : ComponentActivity() {
                             "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                             "course" -> CourseScreen(env, go)
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
+                            "word" -> WordScreen(env, arg)
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                             "library" -> LibraryScreen(env, arg, go)
                             "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
                             "lines" -> LinesScreen(env, Script.valueOf(arg))
-                            "topic" -> TopicScreen(env, arg.toInt())
+                            "topic" -> TopicScreen(env, arg.toInt(), go)
+                            "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
+                            "told" -> ToldScreen(env, arg.toInt(), go)
+                            "tellings" -> TellingsScreen(env, go)
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
                     }
@@ -151,6 +161,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         val app = application as GuftaguApp
         app.store.settings.let { app.downloads.wake(it.keepUp, it.placesOff) }
+        app.post.go()
     }
 
     override fun onResume() {

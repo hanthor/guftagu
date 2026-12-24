@@ -42,6 +42,14 @@ class PacksTest {
 
     @Test fun compressedPacksInstallToo() = assertEquals(2, packs().add(testPack(squeeze = true)).clips.size)
 
+    /** Which script a person wrote decides which one the learner is told to doubt. */
+    @Test fun hindiRecordingsSayWhichScriptIsMachineMade() {
+        for ((made, hindi) in listOf("Urdu script" to true, "Devanagari" to false)) {
+            val pack = packs().add(testPack(more = ""","changes":"Shortened. $made made by machine.""""))
+            assertTrue(pack.clips.isNotEmpty() && pack.clips.all { it.fromHindi == hindi }, made)
+        }
+    }
+
     @Test fun badPacksChangeNothing() {
         val p = packs().apply { add(testPack()) }
         val good = testPack(version = 2)
@@ -86,8 +94,8 @@ private const val CLIPS = """# xa | 1 | Cooking | Lucknow | Woman, 18-30 | 12.0
 """
 
 /** A small pack, built by hand because there is no zip writer on an iPhone. */
-fun testPack(id: String = "test", version: Int = 1, format: Int = 1, extra: String? = null, drop: String = "", squeeze: Boolean = false): ByteArray {
-    val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"Lucknow","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"}""",
+fun testPack(id: String = "test", version: Int = 1, format: Int = 1, extra: String? = null, drop: String = "", more: String = "", squeeze: Boolean = false): ByteArray {
+    val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"Lucknow","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"$more}""",
         "clips.txt" to CLIPS, "xa.ogg" to "sound xa", "xb.ogg" to "sound xb")
     if (extra != null) files[extra] = "x"
     val out = Buffer(); val index = Buffer()

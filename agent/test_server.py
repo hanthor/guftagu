@@ -91,3 +91,12 @@ def test_listing_prompts_and_phrases():
         for n, a in (('sla_listen_and_notice', {'topic': 'cooking'}), ('sla_task_roleplay', {'task_id': 'bazaar'}), ('sla_real_call', {}), ('sla_script_bridge', {'clip_id': 'dar'}), ('sla_shadowing_drill', {'clip_id': 'dar', 'segment_seq': '0'})): assert (await c.get_prompt(n, a)).messages
         assert (await c.call_tool('start_listening_turn', {'learner_handle': 'a@b.com'})).is_error, 'an email is not a handle'
     run(f)
+
+def test_the_script_a_person_wrote_is_the_one_trusted():
+    assert 'trust the Nastaliq' in server.machine({'from_hindi': 0}) and 'roman and Devanagari were made by machine' in server.machine({'from_hindi': 0})
+    assert 'trust the Devanagari' in server.machine({'from_hindi': 1}) and 'roman and Urdu script were made by machine' in server.machine({'from_hindi': 1})
+
+def test_an_older_database_still_opens(tmp_path):
+    path = str(tmp_path / 'old.db'); db = corpus.connect(path); db.execute('ALTER TABLE clips DROP COLUMN from_hindi'); db.commit(); db.close()
+    corpus.load(path, server.PACKS); db = corpus.connect(path)
+    assert db.execute('SELECT COUNT(*) FROM clips').fetchone()[0] > 10

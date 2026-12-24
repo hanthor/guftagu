@@ -7,7 +7,7 @@ The app should notice what is too easy, too hard or simply bad, and use that to 
 From 1.6, the app keeps the tap at the end, first-try answers and reported faults for each recording. They set how long the next one is, bring a hard one back after ten days or more, and hide faulty ones. **Share how it's going** and `tools/library/reports.py` are there too.
 
 - Length is still the only measure of difficulty. Speed, new words and voices don't count yet.
-- Replays, skips and lines opened are forgotten.
+- Skips and lines opened are forgotten. Plays are counted, but only used in votes.
 - Outside shows are always the same six, in the same order.
 
 ## What to notice
@@ -16,10 +16,11 @@ From 1.6, the app keeps the tap at the end, first-try answers and reported fault
 |---|---|---|
 | "Too easy / Just right / Too hard", one tap at the end | How it felt | High |
 | Questions right on the first try | Whether it was understood | High, though three questions is a small test |
+| "How did they sound?", after about one recording in four | Whether it's real talk. Never difficulty | High from fluent speakers, unknown from learners |
 | Left before the end, twice | Too hard, dull or badly recorded | Medium; it doesn't say which |
 | Lines opened to read, "Slower" used | Which lines were hard | Medium |
 | Played again | Hard, or liked | Low alone. Never lowers a recording's place by itself |
-| "Something's wrong with this one": bad sound, wrong words, not suitable | A fault, not a difficulty | High; hides it at once on this phone |
+| "Something's wrong with this one": read out, too slow or clear, bad sound, words don't match, cut off, not suitable | A fault, not a difficulty | High; hides it at once on this phone |
 
 The tap is optional and never blocks "Finish". The teacher asks it aloud: "kaisa laga?"
 
@@ -46,7 +47,7 @@ Phrases already have this. Their spaced repetition learns from every answer, so 
 
 ## Improving the library for everyone
 
-**The app has no server and no accounts, and this plan keeps it that way.**
+**The app has no accounts, and works fully without a server.**
 
 1. Everything above works on the phone alone, and is part of the normal backup file.
 2. Settings gets **Share how it's going**. It shows the exact text first, then opens the phone's share sheet. It holds recording ids, ratings, first-try scores and faults: no name, voice, dates or free text.
@@ -56,7 +57,13 @@ Phrases already have this. Their spaced repetition learns from every answer, so 
 
 With few learners the numbers mean little. Until about ten people have rated a recording, use reports only to find faults, not to rank.
 
-Automatic collection would need a server, a consent screen and a changed privacy policy. It isn't worth it before there are many learners.
+**Votes** (built, not switched on) do the same without GitHub, for people who say yes. [votes/README.md](../votes/README.md) covers the service, how to put it online and how it can be cheated. In the app:
+
+- Three phones giving the same reason set a recording aside until the owner has listened.
+- With votes on, recordings three or more people called "just talking" come first. After two weeks of practice, one day in five goes to a recording nobody has judged.
+- Without votes, only your own answers and the check below count.
+
+**The check by machine.** `tools/library/readaloud.py` looks for recordings that are slow, with hardly any fillers or restarts and many written-language words. It lists 56 of the 847 it can judge. They come later in the order and are asked about more often, but are never hidden. **Nobody has listened to them to see whether it is right.**
 
 ## Order of work
 
@@ -65,6 +72,7 @@ Automatic collection would need a server, a consent screen and a changed privacy
 3. **Show it.** "You found this hard three weeks ago" on Progress.
 4. **Shows by moment,** the first 12.
 5. **Share file (done in 1.6)** and the script that joins them.
+6. **Poor recordings:** reasons, how they sounded, and the machine check (done). Votes (built, waiting to be put online).
 
 Steps 1 and 2 go in `core`, so an iPhone app gets them too.
 

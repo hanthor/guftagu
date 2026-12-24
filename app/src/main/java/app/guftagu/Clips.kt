@@ -69,7 +69,7 @@ class ClipPlayer(private val context: Context) {
 }
 
 /** [alone] is false where a screen has several: each then minds only its own part. */
-@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
+@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
     val p = env.clips
     val mine = if (alone) p.on(clip) else p.on(clip, from)
     val playing = mine && p.playing
@@ -92,12 +92,13 @@ class ClipPlayer(private val context: Context) {
     val now = env.clips.playing && env.clips.position in seg.start..seg.end
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
-        Scripts(seg.line, env.store.settings, big = false, english = english)
+        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) { Scripts(seg.line, env.store.settings, big = false, english = english) }
     }
 }
 
 private val FELT = listOf(Felt.EASY to "Too easy", Felt.RIGHT to "Just right", Felt.HARD to "Too hard")
-val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words are wrong", Fault.UNSUITABLE to "It isn't suitable")
+val FAULTS = listOf(Fault.READ to "It sounds read out", Fault.SLOW to "Too slow or too clear", Fault.SOUND to "The sound is bad", Fault.WORDS to "The words don't match", Fault.CUT to "It's cut off", Fault.UNSUITABLE to "It isn't suitable")
+private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to "A bit stiff", Sounded.READ to "Reading aloud")
 
 /** Listen to a real person: whole and unseen, then questions, then piece by piece in growing lengths, then with the text. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -122,6 +123,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
     val opened = remember { mutableStateListOf<Int>() }
     var felt by remember { mutableStateOf<Felt?>(null) }
     var fault by remember { mutableStateOf(false) }
+    var plays by remember { mutableIntStateOf(0) }
+    val ask = remember { Quality.ask(s, clip.id, env.content.doubts) }
     val last = remember { s.heard[clip.id]?.felt }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
@@ -137,16 +140,17 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
     // With a teacher the recording starts by itself, straight after the introduction.
     LaunchedEffect(stage) {
         when (stage) {
-            0 -> env.teach("clip") { if (env.teaching) p.play(clip) { heard = true } }
+            0 -> env.teach("clip") { if (env.teaching) p.play(clip) { heard = true; plays++ } }
             1 -> env.teach(if (clip.questions.isEmpty()) "clip-lines" else "questions")
             2 -> env.teach(if (passes[0].size == 1) "pieces-whole" else "pieces") { if (env.teaching) playPiece() }
-            else -> env.teach("clip-read") { if (env.teaching) p.play(clip) { if (felt == null) env.teach("felt") } }
+            4 -> env.teach("sounded")
+            else -> env.teach("clip-read") { if (env.teaching) p.play(clip) { plays++; if (felt == null) env.teach("felt") } }
         }
     }
     if (stage == 1) LaunchedEffect(answers.size) { clip.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(clip.questions[it].line, after = true) } }
     val total = passes.sumOf { it.size }
     val at = passes.take(pass).sumOf { it.size } + piece
-    val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; else -> 0.95f }
+    val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; 4 -> 1f; else -> 0.95f }
 
     Page(clip.title, env, progress, bottom = {
         when (stage) {
@@ -157,10 +161,12 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
                 Primary(if (shown) "Next" else "I followed that") { nextPiece() }
             }
+            // Optional, so leaving is as easy as answering.
+            4 -> TextButton(env.back, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Skip this")) }
             else -> {
                 Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
-                Primary("Finish") { s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size); s.finish("clip:${clip.id}"); env.back() }
+                Primary("Finish") { s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays); if (ask) go(4) else env.back() }
             }
         }
     }) {
@@ -171,13 +177,13 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                 Quiet("A real recording, not a script, so expect restarts and slips.")
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
-                PlayBar(env, clip) { heard = true }
+                PlayBar(env, clip) { heard = true; plays++ }
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
             }
             1 -> {
-                PlayBar(env, clip, label = "Play again")
+                PlayBar(env, clip, label = "Play again") { plays++ }
                 questions.forEachIndexed { i, q ->
                     Panel {
                         val written = clip.questions.getOrNull(i)
@@ -198,12 +204,18 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                 PlayBar(env, clip, clip.segments[r.first].start, clip.segments[r.last].end)
                 if (shown) { ScriptPicker(s); r.forEach { SegmentText(env, clip, clip.segments[it], english = true) } }
             }
+            4 -> {
+                Text(tr("How did they sound?"), style = MaterialTheme.typography.headlineSmall)
+                Quiet("Think of the voice, not of how hard it was. It helps the app choose better recordings for you.")
+                SOUNDED.forEach { (v, l) -> OutlinedButton({ s.rate(clip.id, v); env.back() }, Modifier.fillMaxWidth().heightIn(min = 56.dp)) { Text(tr(l)) } }
+            }
             else -> {
                 ScriptPicker(s)
-                PlayBar(env, clip, label = "Read along")
+                PlayBar(env, clip, label = "Read along") { plays++ }
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
-                if (clip.file != null) Quiet(if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
-                Quiet("Press and hold any word to hear other people say it.")
+                if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
+                    else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
+                Quiet("Press and hold any word to keep it, or to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
@@ -214,15 +226,16 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
         }
     }
     if (fault) AlertDialog({ fault = false }, confirmButton = {}, dismissButton = { TextButton({ fault = false }) { Text(tr("Cancel")) } }, title = { Text(tr("What's wrong with it?")) }, text = {
-        Column {
-            Text(tr("It will be hidden on this phone. You can bring it back at the end of More recordings."))
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Text(tr("It will be hidden on this phone. You can bring it back at the end of the Library's first page."))
             FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
         }
     })
 }
 
 /** Real people saying one word, a few lines at a time, each to be heard. */
-@Composable fun WordDialog(env: Env, word: Line) {
+@Composable fun WordDialog(env: Env, asked: Asked, seeAll: () -> Unit) {
+    val word = asked.word
     val c = env.content
     val s = env.store
     var from by remember(word) { mutableIntStateOf(0) }
@@ -237,6 +250,9 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
         dismissButton = { if (all != null && all.size > 3) TextButton({ env.clips.stop(); from = if (from + 3 < all.size) from + 3 else 0 }) { Text(tr("Other examples")) } },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                KeepButton(env, asked, seeAll)
+                MeaningSteps(env, word, asked.line)
+                HorizontalDivider()
                 when {
                     all == null -> Quiet("One moment…")
                     all.isEmpty() -> Quiet(if (env.library.isEmpty()) "Nobody says this in the recordings on your phone. Download more in the Library to hear more words." else "Nobody says this in the recordings on your phone.")
@@ -251,6 +267,8 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                         } }
                     }
                 }
+                HorizontalDivider()
+                LookUp(env, word)
             }
         })
 }
@@ -262,7 +280,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
         value = withContext(Dispatchers.Default) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
     }
     val set = env.settings
-    word?.let { w -> TextButton({ env.speaker.stop(); env.word = w }) {
+    word?.let { w -> TextButton({ env.speaker.stop(); env.word = Asked(w, line) }) {
         Text(tr("Hear “%s” from real people", if (set.showUr && !set.showHi && !set.roman) w.ur else if (set.roman) w.ro else w.hi))
     } }
 }
