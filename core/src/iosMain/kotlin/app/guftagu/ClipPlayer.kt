@@ -14,6 +14,8 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
     override fun on(clip: Clip) = what.first == clip.id
     override fun on(clip: Clip, from: Float) = what == clip.id to from
     private var player: Tape? = null
+    /** Whether a recording is to go on with the phone locked, as on the listening shelf. */
+    var carried: (Clip) -> Boolean = { false }
 
     init { turns.join(stop = ::stop) }
 
@@ -38,7 +40,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
             if (position >= to) end() else later(50, ::watch)
         }
         player = tape
-        if (turns.play() && tape.start()) { playing = true; watch() } else { stop(); failed = true }
+        if (turns.play(carried(clip)) && tape.start()) { playing = true; watch() } else { stop(); failed = true }
     }
 
     override fun stop() { playing = false; player?.stop(); player = null }

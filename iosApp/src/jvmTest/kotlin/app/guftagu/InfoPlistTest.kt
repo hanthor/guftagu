@@ -15,6 +15,9 @@ class InfoPlistTest {
         .let { nodes -> (0 until nodes.length).map(nodes::item).filterIsInstance<Element>() }
         .chunked(2).associate { (key, value) -> key.textContent to value.textContent }
 
+    /** Without this, iOS stops the listening shelf when the phone is locked. */
+    @Test fun `the app may play sound in the background`() = assertEquals("audio", info["UIBackgroundModes"]?.trim())
+
     @Test fun `iOS gives the same reasons for each permission as the shared code`() =
         assertEquals(Prompts.reasons, info.filterKeys { it.endsWith("UsageDescription") })
 }

@@ -41,6 +41,10 @@ class Hush {
 interface Session {
     /** Before playing. False if the phone won't allow sound now, as in a call. */
     fun play(): Boolean
+    /** Before playing what is to go on with the phone locked. */
+    fun carry(): Boolean = play()
+    /** Once nothing is to go on with the phone locked any more: back to how [play] has it, and the sound back to other apps. */
+    fun leave() {}
     /** Before using the microphone. While it is open nothing can play. */
     fun record(): Boolean
     /** Gives the sound back to other apps. This cuts off anything still playing. */
@@ -58,23 +62,31 @@ class Turns(private val phone: Session) {
     /** Who has the microphone. */
     private var mic: User? = null
 
+    /** Whether the sound was last asked for to go on with the phone locked. */
+    private var locked = false
+
     /** For things that live as long as the app. [records] is for one whose use of the microphone is to be kept. */
     fun join(records: Boolean = false, stop: () -> Unit) = User(records, stop).also { users += it }
 
     /** Whether a recording is being made, so that nothing may play. */
     val recording get() = mic?.records == true
 
-    /** Before playing. False if nothing may play now. */
-    fun play(): Boolean {
+    /** Before playing. False if nothing may play now. With [carried], what is played goes on with the phone locked. */
+    fun play(carried: Boolean = false): Boolean {
         if (recording) return false
         mic?.let { it.stop(); done(it) }
-        return phone.play()
+        locked = carried
+        return if (carried) phone.carry() else phone.play()
     }
+
+    /** Nothing is to go on with the phone locked any more. Does nothing if something else has had the sound since. */
+    fun leave() { if (locked) { locked = false; phone.leave() } }
 
     /** Opens the microphone for [user]. If that works, they must say when they are [done]. */
     fun record(user: User): Boolean {
         users.filter { it !== user }.forEach { it.stop() }
         mic = user
+        locked = false
         return phone.record().also { if (!it) done(user) }
     }
 

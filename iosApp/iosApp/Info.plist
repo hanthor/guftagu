@@ -12,6 +12,11 @@
 	<string>Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this.</string>
+	<!-- So that the listening shelf plays on when the phone is locked. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<!-- The phone's settings always offer a language for Guftagu. -->
 	<key>UIPrefersShowingLanguageSettings</key>
 	<true/>
