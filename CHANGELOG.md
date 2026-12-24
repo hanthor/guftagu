@@ -1,5 +1,15 @@
 # Changes
 
+## 1.10
+
+- **Every recording has a title of its own,** in English, Urdu script and Hindi script, instead of only a topic.
+- **Themes open with about ten recordings,** the easiest for you first. Each shows how it suits you and a new word or two. The rest are one tap further.
+- **Search** the recordings by word or title, in any script.
+- **Choose a place to hear most,** such as Ayodhya or Lucknow. You'll still hear others. Change it under Progress.
+- **"Why this one?"** says in a sentence why the app chose a recording.
+- New interests: Family, and Love and marriage.
+- Recordings on faith, politics, caste or law can be found but are never suggested until a person has checked them.
+
 ## 1.9.1
 
 - **Vote on the recordings,** if you like. Turn it on under Progress, and what you say about each recording helps choose better ones for everyone. It's off until you say yes, it never sends your voice or your name, and you can delete what you sent.

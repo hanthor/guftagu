@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
+import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
@@ -55,6 +56,55 @@ class PlannerTest {
         store.days.clear(); practised(0, 1)
         listOf(Nudge.PRACTICE, Nudge.STREAK).forEach { assertFalse(Planner.wanted(it, store, 5), "$it after practising") }
         store.days.clear(); practised(1, 2); assertTrue(Planner.wanted(Nudge.STREAK, store, 5))
+    }
+
+    /** The days from now, 0 for today, on which [kind] is planned. */
+    private fun List<Planner.Planned>.daysOf(kind: Nudge, from: LocalDate = monday) = filter { it.kind == kind }.map { (it.at.date.toEpochDays() - from.toEpochDays()).toInt() }.distinct()
+    /** A learner on [monday], who practised on the days given as days [ago]. */
+    private fun learner(n: Nudges, vararg ago: Int) = Store(null, { monday.toEpochDays() }) {}.also { s ->
+        s.update { it.copy(nudges = n) }; ago.forEach { s.days[s.day() - it] = DayLog(reviews = 10) }
+    }
+
+    @Test fun aheadIsInOrderAndWithinTheLimit() {
+        val busy = usual.copy(phrases = 6)
+        val s = learner(busy, 0, 1)
+        val now = monday.atTime(12, 0)
+        val all = Planner.ahead(s, now, { 5 }, limit = 1000)
+        val plan = Planner.ahead(s, now, { 5 })
+        assertEquals(64, plan.size); assertEquals(all.take(64), plan, "the soonest are kept")
+        assertEquals(plan.sortedBy { it.at }, plan); assertTrue(plan.all { it.at > now })
+        assertEquals(all.take(3), Planner.ahead(s, now, { 5 }, limit = 3))
+        assertTrue(Planner.ahead(learner(Nudges(), 0), now, { 5 }).isEmpty(), "nothing when all are off")
+    }
+
+    @Test fun aheadLeavesOutTodayOncePractised() {
+        val morning = monday.atTime(8, 0)
+        val before = Planner.ahead(learner(usual, 1, 2), morning, { 5 })
+        assertEquals(0, before.daysOf(Nudge.PRACTICE).first()); assertEquals(listOf(0), before.daysOf(Nudge.STREAK), "the run is over by tomorrow")
+        // Nothing is left to practise today, but tomorrow there is.
+        val after = Planner.ahead(learner(usual, 0, 1, 2), morning, { if (it == monday) 0 else 5 })
+        assertEquals(1, after.daysOf(Nudge.PRACTICE).first()); assertEquals(listOf(1), after.daysOf(Nudge.STREAK))
+    }
+
+    @Test fun aheadKeepsToDaysAndQuietHours() {
+        val n = usual.copy(practice = 16 * 60, days = setOf(1, 3, 4), from = 10, to = 19)
+        val plan = Planner.ahead(learner(n, 0, 4, 5), monday.atTime(0, 0), { 5 })
+        assertEquals(Nudge.entries.toSet(), plan.map { it.kind }.toSet())
+        for ((kind, at) in plan) {
+            if (kind != Nudge.WEEKLY) assertTrue(at.date.dayOfWeek.isoDayNumber in n.days, "$kind on $at")
+            if (kind != Nudge.PRACTICE) assertTrue(at.hour in 10 until 19, "$kind at $at")
+        }
+        assertEquals(listOf(2), plan.daysOf(Nudge.STREAK), "a day off keeps the run")
+    }
+
+    @Test fun aheadThinsOutForSomeoneWhoStaysAway() {
+        val plan = Planner.ahead(learner(usual, 0), monday.atTime(21, 0), { 5 })
+        assertEquals(listOf(1, 2, 3, 6, 9, 12, 14, 21, 28), plan.daysOf(Nudge.PRACTICE).filter { it <= 30 })
+        assertEquals(listOf(1, 2, 3), plan.daysOf(Nudge.PHRASE)); assertEquals(listOf(1, 2, 3), plan.daysOf(Nudge.MESSAGE))
+        assertEquals(listOf(6), plan.daysOf(Nudge.WEEKLY), "no look back on a week without practice")
+        val never = Planner.ahead(learner(usual), monday.atTime(21, 0), { 5 })
+        assertEquals(listOf(1, 2, 3, 6, 9), never.daysOf(Nudge.PRACTICE).take(5), "counted from today for someone who never practised")
+        assertTrue(Planner.ahead(learner(usual, 0), monday.atTime(21, 0), { 0 }).none { it.kind == Nudge.PRACTICE || it.kind == Nudge.PHRASE }, "no cards, no reminder")
     }
 
     @Test fun daysOffKeepTheRun() {
