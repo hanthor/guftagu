@@ -11,9 +11,12 @@ import collections, io, json, os, re, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wordtimes
 
-GROUPS = [g.split() for g in ('सर सिर', 'में मैं', 'क्या किया', 'मैम मीम मेम', 'कॉल काल', 'लूडो लौड़ो', 'स्विगी सोएगी', 'कितने कुत्ते', 'इस उस', 'इसमें उसमें', 'इसका उसका', 'इसके उसके', 'इसकी उसकी', 'इन उन', 'और ओर', 'दो दू', 'है हे', 'बड़े बड़ै', 'पुर पूर', 'मिले मैले', 'सौ सो', 'दिन दीन', 'पीते पिते', 'पुरी पूरी')]
+# Only pairs where the ear agreed with people nearly always. It can't tell सौ from सो, or मैम from मेम.
+GROUPS = [g.split() for g in ('सर सिर', 'में मैं', 'क्या किया', 'इस उस', 'इसमें उसमें', 'इसका उसका', 'इसके उसके', 'इसकी उसकी', 'इन उन', 'कितने कुत्ते')]
 OTHERS = {w: [o for o in g if o != w] for g in GROUPS for w in g}
-SURE = 3.0      # how many times e the likelier spelling must be, before a word is changed
+SURE = 3.0      # how much greater the log chance of the twin must be before a word is changed
+WARY = {'मैं': 6.0}   # it hears में for a hurried मैं a little too readily
+def sure(word, more): return more > WARY.get(word, SURE)
 
 def lines(text):
     """(id, line number, start, end, Devanagari words, tag) for each line of clips.txt."""
@@ -64,13 +67,13 @@ def test(folder, packs):
     seen = collections.defaultdict(list)
     for p, i, n, k, w, o, more in judged(folder, packs): seen[w].append((more, o))
     for w, v in sorted(seen.items(), key=lambda x: -len(x[1])):
-        wrong = collections.Counter(o for m, o in v if m > SURE)
+        wrong = collections.Counter(o for m, o in v if sure(w, m))
         print(f'{w}: {len(v)} written, kept {1 - sum(wrong.values()) / len(v):.1%}, surely heard {sum(m < -SURE for m, _ in v) / len(v):.0%}', dict(wrong), flush=True)
 
 def find(folder, out, packs):
     with open(out, 'w', encoding='utf8') as f:
         for p, i, n, k, w, o, more in judged(folder, packs):
-            if more > SURE: print(i, n, k, w, o, f'{more:.1f}', sep='\t', file=f, flush=True)
+            if sure(w, more): print(i, n, k, w, o, f'{more:.1f}', sep='\t', file=f, flush=True)
 
 def apply(fixes, packs):
     want = collections.defaultdict(dict)
