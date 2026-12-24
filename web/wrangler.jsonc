@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+  "name": "guftagu-web",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Plain files and no code, so requests are free and unlimited. /r/order serves r/order.html, and an address that isn't there gets 404.html.
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  // Cloudflare's log of each request, and its traces, would keep internet addresses. Leave both off: docs/privacy.md promises it.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

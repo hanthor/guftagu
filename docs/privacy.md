@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 23 December 2026
+Last changed: 24 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
@@ -37,6 +37,14 @@ Your phone may include the app's progress, settings and what you've written in i
 It never sends your voice, your sentences, your name or your other practice. Votes go over an encrypted connection to a small service run by the app's makers at Cloudflare. We store the day of each vote, and a scrambled form of the random number. Cloudflare sees your internet address, as any website's host does, and uses it to block floods of requests. We don't store it. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). While voting is on, the app also fetches everyone's totals once a day. Totals are public and only cover recordings that at least three phones voted on. The list of recordings set aside is public too.
 
 Turn the switch off to stop. **Delete what I sent** stops it and deletes your votes from the service, as soon as the phone is online. Cloudflare keeps recovery copies of the database for up to 30 more days. Otherwise votes are kept for as long as the service runs. The random number isn't in any backup, so if you uninstall the app or clear its storage, we can no longer tell which votes were yours. Delete them first.
+
+## The web version
+
+Guftagu also has a small web version. It has no account, no cookies and no tracking, and asks no other site for anything.
+
+- **Your progress and settings** stay in your browser. So do recordings you keep for offline. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
+- **The page and its recordings** come from Cloudflare, which sees your internet address and which files you ask for, as any website's host does. We have its request logs turned off and see neither. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Sharing a recording** passes on its address and title only. Links to other sites open there, under those sites' own policies.
 
 ## Practising with an AI assistant
 

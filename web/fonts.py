@@ -12,7 +12,7 @@ texts = glob.glob(f'{APP}/assets/*.txt') + [f'{HERE}/../library/titles.txt', f'{
 used = {ord(c) for f in texts for c in open(f, encoding='utf8').read()}
 arabic = {c for c in used if 0x600 <= c <= 0x6ff} | {ord(c) for c in 'ءآأؤئابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھۂۃیےۓ۔،؛؟۰۱۲۳۴۵۶۷۸۹ًٌٍَُِّْٰٓٔ'}
 latin = set(range(0x20, 0x7f)) | {ord(c) for c in ' ·–—‘’“”„…«»×°éèāīūñṭḍṛṇśṣ≈→←✓'} | {c for c in used if 0xa0 <= c < 0x250 or 0x2000 <= c < 0x2070}
-deva = set(range(0x900, 0x970)) | {0x25cc, 0x200c, 0x200d}
+deva = set(range(0x900, 0x980)) | {0x25cc, 0x200c, 0x200d}
 marks = {0x20, 0x200c, 0x200d, 0x200e, 0x200f, 0x25cc, 0x2066, 0x2069, 0xa0} | set(map(ord, '.,:!()«»“”‘’…0123456789-–?/"\''))
 
 def cut(source, name, chars):

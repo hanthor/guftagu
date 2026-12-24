@@ -10,6 +10,8 @@ Offline Android app for zabaan as people really speak it, in Lucknow and beyond:
 
 Both install the same signed app, so you can switch between them and keep your progress.
 
+**On an iPhone or a laptop:** a small [web version](web/README.md) is being built. It isn't online yet.
+
 ## What's in it
 
 **The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level, and a sentence says why today's recording was chosen.
@@ -59,6 +61,7 @@ Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
     gradle assembleRelease      # app/build/outputs/apk/release
     gradle testDebugUnitTest    # screenshots land in app/build/screens
     gradle :core:jvmTest        # the shared code
+    gradle :core:jsNodeTest     # the same tests in JavaScript, for web/
 
 ### Signing
 
@@ -82,7 +85,8 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `tools/library/`: turns speech datasets into packs. `readaloud.py` lists recordings that look read aloud, for `app/src/main/assets/doubts.txt`.
 - `library/`: the list of packs the app downloads, and `titles.txt`, the titles and tags of the recordings in them.
 - `votes/`: the optional voting service, a Cloudflare Worker. See [its README](votes/README.md).
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` and `Course.kt` pick recordings, `Labels.kt` holds their titles and tags and the search, `Quality.kt` moves poor ones back, `Votes.kt` decides what may be sent, `Reading.kt` runs the reading lessons, `Packs.kt` downloads, checks and keeps recording packs, `Words.kt` is Urdu-only mode, `Kept.kt` holds the learner's own words and finds their meanings, `Telling.kt` holds what they say about their day and writes the report. `PacksIos.kt` holds the iPhone's side of packs: its downloads and files from the Files app. The tests also run on an iPhone simulator.
+- `web/`: the small web version. See [its README](web/README.md).
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` and `Course.kt` pick recordings, `Labels.kt` holds their titles and tags and the search, `Quality.kt` moves poor ones back, `Votes.kt` decides what may be sent, `Reading.kt` runs the reading lessons, `Packs.kt` downloads, checks and keeps recording packs, `Words.kt` is Urdu-only mode, `Kept.kt` holds the learner's own words and finds their meanings, `Telling.kt` holds what they say about their day and writes the report. `PacksIos.kt` holds the iPhone's side of packs: its downloads and files from the Files app. The tests also run on an iPhone simulator and in JavaScript. What only phones can do is in `phoneMain`, and `Web.kt` in `jsMain` is what the web version sees.
 - `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: Android's files and connections for the shared packs. `Downloads.kt`: the download queue. `Post.kt`: sends votes. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `MyWords.kt`: kept words. `TellScreen.kt`: telling about your day. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence

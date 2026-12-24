@@ -9,7 +9,7 @@ import { serve } from '../serve.mjs'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const TOP = join(import.meta.dirname, '../..'), PUBLIC = join(import.meta.dirname, '../public'), SHOTS = process.env.SHOTS
-const packs = readdirSync(join(PUBLIC, 't')).length > 50
+const packs = readdirSync(join(PUBLIC, 't')).length > 1000
 if (process.env.PACKS) assert.ok(packs, 'the packs are in the build')
 if (SHOTS) mkdirSync(SHOTS, { recursive: true })
 let server, U, browser

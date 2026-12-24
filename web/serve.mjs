@@ -16,7 +16,7 @@ export function serve(port = 0) {
     if (f === '/_headers' || !existsSync(join(OUT, f))) { f = '/404.html'; code = 404 }
     let body = await readFile(join(OUT, f)); const h = { 'Content-Type': TYPE[extname(f)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=0, must-revalidate' }
     for (const [at, set] of rules) if (at.endsWith('*') ? p.startsWith(at.slice(0, -1)) : p === at) for (const [k, v] of set) h[k] = v
-    if (/text|json|javascript|svg/.test(h['Content-Type']) && /\bbr\b/.test(q.headers['accept-encoding'] || '')) { if (!squeezed.has(f)) squeezed.set(f, brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } })); body = squeezed.get(f); h['Content-Encoding'] = 'br' }
+    if (p !== '/sw.js' && /text|json|javascript|svg/.test(h['Content-Type']) && /\bbr\b/.test(q.headers['accept-encoding'] || '')) { if (!squeezed.has(f)) squeezed.set(f, brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } })); body = squeezed.get(f); h['Content-Encoding'] = 'br' }
     h['Content-Length'] = body.length; r.writeHead(code, h); r.end(body)
   })
   return new Promise(ok => s.listen(port, '127.0.0.1', () => ok(s)))

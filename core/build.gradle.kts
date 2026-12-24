@@ -27,13 +27,16 @@ kotlin {
     }
     iosArm64()
     iosSimulatorArm64()
+    // What both phones share but a browser can't do, such as unpacking downloads, goes in phoneMain.
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate { common { group("phone") { withJvm(); group("ios") { withIos() } } } }
     sourceSets {
         commonMain.dependencies {
             api("org.jetbrains.compose.runtime:runtime:1.9.1")
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
-            api("com.squareup.okio:okio:3.16.4")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
+        named("phoneMain") { dependencies { api("com.squareup.okio:okio:3.16.4") } }
         commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
     }
 }

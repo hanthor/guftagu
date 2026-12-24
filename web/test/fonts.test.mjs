@@ -10,8 +10,10 @@ const text = readdirSync(made).filter(f => /^(all|urdu|content|titles)-/.test(f)
 
 test('words look the same in the cut-down fonts', async t => {
   const b = await chromium.launch(), p = await b.newPage(); t.after(() => b.close())
-  for (const [cut, whole, letters] of [['nastaliq', 'noto_nastaliq', /[\u0600-\u06ff]/], ['mukta-deva', 'mukta', /[\u0900-\u097f]/], ['mukta-bold-deva', 'mukta_bold', /[\u0900-\u097f]/], ['mukta-latin', 'mukta', /[A-Za-z]/], ['mukta-bold-latin', 'mukta_bold', /[A-Za-z]/]]) {
-    const words = [...new Set(text.split(/[\s|{}\/]+/))].filter(w => letters.test(w) && ![...w].some(c => letters.source.includes('A-Z') ? c > '\u024f' : /[A-Za-z]/.test(c) || !letters.test(c) && c > '\u024f'))
+  // Marks such as commas come from the same font in Urdu, but from the Latin half of Mukta in Hindi.
+  const urdu = /[\u0600-\u06ff][\u0600-\u06ff\u200c.,:!()«»“”‘’0-9-]*/g, hindi = /[\u0900-\u097f\u200c\u200d]+/g, latin = /[\x21-\x7a\u00c0-\u024f]+/g
+  for (const [cut, whole, letters] of [['nastaliq', 'noto_nastaliq', urdu], ['mukta-deva', 'mukta', hindi], ['mukta-bold-deva', 'mukta_bold', hindi], ['mukta-latin', 'mukta', latin], ['mukta-bold-latin', 'mukta_bold', latin]]) {
+    const words = [...new Set(text.match(letters))]
     const wrong = await p.evaluate(async ([a, b, words]) => {
       for (const [n, u] of [['cut', a], ['whole', b]]) document.fonts.add(await new FontFace(n, `url(${u})`).load())
       const c = new OffscreenCanvas(400, 90), g = c.getContext('2d', { willReadFrequently: true }), wrong = []

@@ -68,6 +68,28 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  # The web version, gone through in Chromium with the app's own recordings and one small pack, and the shared code in JavaScript. A release doesn't wait for it.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+        with: { gradle-version: '8.14.3' }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: gradle :core:jsNodeTest :core:compileProductionExecutableKotlinJs
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: web
+      - run: node packs.mjs ../dist lucknow && node build.mjs --few && npm test
+        working-directory: web
+        env: { SHOTS: shots }
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: web-screens, path: web/shots }
+
   # The shared code, on an iPhone simulator.
   iphone:
     runs-on: macos-15
