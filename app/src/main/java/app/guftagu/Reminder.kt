@@ -122,7 +122,7 @@ class Reminder(private val context: Context) {
             else if (listen) base(Nudge.PHRASE, tr("What does this mean?"), small(line))
             else base(Nudge.PHRASE, if (set.urduOnly) tr("Say this more beautifully") else tr("Say this aloud"), meaning)
         if ((open || listen) && set.showUr) b.setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture(line.ur)).setSummaryText(small(line)).setContentDescription(line.ur))
-        else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) face(line) else meaning))
+        else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) set.face(line) else meaning))
         if (!open) b.addAction(0, tr(if (listen) "Show meaning" else "Show the answer"), tap("reveal/${card.key}"))
         else listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).forEach { b.addAction(0, tr(it.label), tap("grade/${card.key}/$it")) }
         post(Nudge.PHRASE, b)
@@ -142,30 +142,26 @@ class Reminder(private val context: Context) {
 
     /** One line of a conversation, to be answered from the notification. */
     private fun message() {
-        val all = app.content.dialogues.flatMap { d -> d.turns.indices.map { d to it } }
-        val (d, i) = all[(store.day() * 37 % all.size).toInt()]
-        val goal = tr(d.turns[i].goal)
-        val reply = NotificationCompat.Action.Builder(0, tr("Reply"), tap("reply/${d.id}/$i", PendingIntent.FLAG_MUTABLE))
+        val a = Asked.on(store.day(), app.content)
+        val d = a.dialogue
+        val goal = tr(a.turn.goal)
+        val reply = NotificationCompat.Action.Builder(0, tr("Reply"), tap("reply/${d.id}/${a.index}", PendingIntent.FLAG_MUTABLE))
             .addRemoteInput(RemoteInput.Builder(REPLY).setLabel(goal).build()).setAllowGeneratedReplies(false).build()
-        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), goal, "talk:${d.id}").setSubText(goal).setStyle(chat(d, i)).addAction(reply)
+        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), goal, "talk:${d.id}").setSubText(goal).setStyle(chat(a)).addAction(reply)
             .addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:${d.id}")))
     }
 
-    private fun chat(d: Dialogue, i: Int) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(d.title)).setGroupConversation(true)
-        .addMessage(face(d.turns[i].partner.forSpeaker(set.feminine)), System.currentTimeMillis(), Person.Builder().setName(tr("They say")).build())
+    private fun chat(a: Asked) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(a.dialogue.title)).setGroupConversation(true)
+        .addMessage(set.face(a.turn.partner.forSpeaker(set.feminine)), System.currentTimeMillis(), Person.Builder().setName(tr("They say")).build())
 
     private fun answer(id: String, i: Int, said: String) {
-        val d = app.content.dialogues.find { it.id == id } ?: return
-        val turn = d.turns[i]
-        if (said.isEmpty()) { message(); return }
-        // Only a wording close to one of the three known replies can be judged. Otherwise show a good one to compare with.
-        val (near, score) = turn.replies.map { it to Match.compare(said, it.line.forSpeaker(set.feminine)).score }.maxBy { it.second }
-        val verdict = if (score < 0.6f) null else tr(when (near.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" })
-        val best = turn.best.line.forSpeaker(set.feminine)
+        val a = Asked.find(app.content, id, i) ?: return
+        val judged = a.judge(said, set)
+        if (judged == null) { message(); return }
         val now = System.currentTimeMillis()
-        val style = chat(d, i).addMessage(said, now, null as Person?)
-            .addMessage(listOfNotNull(verdict, face(best), best.note.takeIf { it.isNotEmpty() && !set.urduOnly }).joinToString("\n"), now, Person.Builder().setName(tr("A good answer")).build())
-        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), one(best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
+        val style = chat(a).addMessage(said, now, null as Person?)
+            .addMessage(judged.text(t, set), now, Person.Builder().setName(tr("A good answer")).build())
+        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(a.dialogue.title), one(judged.best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
     }
 
     private fun weekly() {
@@ -207,8 +203,6 @@ class Reminder(private val context: Context) {
         .setData(Uri.fromParts("guftagu", "open/$kind/$route", null)).putExtra(ROUTE, route).putExtra(KIND, kind.id)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-    /** The line in every script the learner reads, one per row. */
-    private fun face(l: Line) = listOfNotNull(l.ur.takeIf { set.showUr }, l.hi.takeIf { set.showHi }, l.ro.takeIf { set.roman && it.isNotEmpty() }).ifEmpty { listOf(l.hi) }.joinToString("\n")
     private fun one(l: Line) = (if (set.showHi) l.hi else if (set.showUr || l.ro.isEmpty()) l.ur else l.ro).replace("\n", " ")
     /** Beside the Nastaliq picture: the scripts the picture doesn't show. */
     private fun small(l: Line) = listOfNotNull(l.hi.takeIf { set.showHi }, l.ro.takeIf { set.roman && it.isNotEmpty() }).ifEmpty { listOf(one(l)) }.joinToString(" · ").replace("\n", " ")

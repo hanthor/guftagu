@@ -92,3 +92,37 @@ object Planner {
     /** The most that can arrive on one ordinary day. */
     fun mostADay(n: Nudges) = (Nudge.entries - Nudge.WEEKLY).sumOf { k -> n.copy(days = (1..7).toSet()).let { slots(k, it, LocalDate(2026, 1, 5)).size } }
 }
+
+/** One line of a conversation, sent as a notification and answered in it. Both phones judge the reply here. */
+data class Asked(val dialogue: Dialogue, val index: Int) {
+    val turn get() = dialogue.turns[index]
+
+    /**
+     * What to say to the reply [said], or null if nothing was typed. Only a wording close to one of the three known replies
+     * can be judged; any other gets a good answer to compare with. What was typed isn't in the result, stored or sent.
+     */
+    fun judge(said: String, set: Settings): Judged? {
+        if (said.isBlank()) return null
+        val (near, score) = turn.replies.map { it to Match.compare(said.trim(), it.line.forSpeaker(set.feminine)).score }.maxBy { it.second }
+        val verdict = if (score < 0.6f) null else when (near.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" }
+        return Judged(verdict, turn.best.line.forSpeaker(set.feminine))
+    }
+
+    companion object {
+        /** The line for [day]. */
+        fun on(day: Long, content: Content): Asked {
+            val all = content.dialogues.flatMap { d -> d.turns.indices.map { Asked(d, it) } }
+            return all[(day * 37 % all.size).toInt()]
+        }
+        /** The line a notification was about; null if the app no longer has it. */
+        fun find(content: Content, id: String, index: Int) = content.dialogues.find { it.id == id }?.takeIf { index in it.turns.indices }?.let { Asked(it, index) }
+    }
+}
+
+/** What the learner sees after replying. [verdict] is in English, for [Tongue], and null when the wording isn't known. */
+data class Judged(val verdict: String?, val best: Line) {
+    fun text(t: Tongue, set: Settings) = listOfNotNull(verdict?.let { t.say(it) }, set.face(best), best.note.takeIf { it.isNotEmpty() && !set.urduOnly }).joinToString("\n")
+}
+
+/** The line in every script the learner reads, one per row. */
+fun Settings.face(l: Line) = listOfNotNull(l.ur.takeIf { showUr }, l.hi.takeIf { showHi }, l.ro.takeIf { roman && it.isNotEmpty() }).ifEmpty { listOf(l.hi) }.joinToString("\n")
