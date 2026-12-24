@@ -39,23 +39,29 @@ data class Kept(val word: Line, val line: Line, val day: Long, val clip: String 
 enum class Cue { LINE, ELSEWHERE, OWN }
 
 /**
- * What the app can say about a word, all of it from its own texts. [simple] and [english] are for the word itself; [part] is an entry in a word list that it belongs to;
- * [phrase] is one of the app's phrases that uses it; [plainLine] and [lineEnglish] are for the whole line it came from.
+ * What the app can say about a word, from its own texts and the dictionary. [simple] and [english] are for the word itself; [part] is an entry in a word list that it belongs to;
+ * [phrase] is one of the app's phrases that uses it; [plainLine] and [lineEnglish] are for the whole line it came from. [found] is its entry in the dictionary, and [also] are commoner
+ * words that mean the same.
  */
-data class Meaning(val simple: Line? = null, val english: String = "", val part: Line? = null, val phrase: Phrase? = null, val plainLine: Line? = null, val lineEnglish: String = "") {
-    val hint get() = simple != null || plainLine != null
+data class Meaning(val simple: Line? = null, val english: String = "", val part: Line? = null, val phrase: Phrase? = null, val plainLine: Line? = null, val lineEnglish: String = "",
+                   val found: Found? = null, val also: List<Headword> = emptyList()) {
+    val hint get() = simple != null || plainLine != null || also.isNotEmpty()
     /** Whether there is a meaning for the word itself, not only something near it. */
-    val exact get() = simple != null || english.isNotEmpty()
+    val exact get() = simple != null || english.isNotEmpty() || found != null
+    /** Its meaning in a few English words, for lists. */
+    val short get() = english.ifEmpty { found?.part?.senses?.take(2)?.joinToString("; ") { it.text } ?: "" }
 }
 
 object Meanings {
     /** Words everyone knows are in too many phrases for one to say anything about them. */
     private const val EVERYDAY = 300
 
-    fun of(word: Line, line: Line, content: Content, words: Words, feminine: Boolean = false): Meaning {
+    fun of(word: Line, line: Line, content: Content, words: Words, feminine: Boolean = false, dictionary: Dictionary? = null): Meaning {
         val want = Content.words(word.ur)
         if (want.isEmpty()) return Meaning()
-        val rare = want.any { (content.common[it] ?: EVERYDAY) >= EVERYDAY }
+        val found = dictionary?.find(word)
+        // Where there's an entry, nothing that only comes near the word is needed.
+        val rare = found == null && want.any { (content.common[it] ?: EVERYDAY) >= EVERYDAY }
         fun holds(l: Line) = Content.words(l.ur).windowed(want.size).any { it == want }
         val lists = content.stories.flatMap { it.vocab } + content.clips.flatMap { it.vocab }
         val own = lists.find { Content.words(it.ur) == want }
@@ -66,7 +72,7 @@ object Meanings {
         val phrase = if (!rare) null else content.phrases.values.filter { it != from && holds(it.line.forSpeaker(feminine)) }
             .minByOrNull { (if (explains(it.line.note, ro)) 0 else 1000) + it.line.ur.length }
         return Meaning(own?.let { words.plain(it.en) }, own?.en ?: "", if (own != null || !rare) null else lists.filter(::holds).minByOrNull { it.ur.length },
-            phrase?.let { it.copy(line = it.line.forSpeaker(feminine)) }, from?.let { words.plain(it.id) }?.forSpeaker(feminine), if (own?.ur == line.ur) "" else line.en.ifEmpty { from?.line?.en ?: "" })
+            phrase?.let { it.copy(line = it.line.forSpeaker(feminine)) }, from?.let { words.plain(it.id) }?.forSpeaker(feminine), if (own?.ur == line.ur) "" else line.en.ifEmpty { from?.line?.en ?: "" }, found, found?.let { dictionary.simpler(it.head) }.orEmpty())
     }
 
     /** Whether a [note] on a phrase speaks of the word spelled [ro]. */
