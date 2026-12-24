@@ -12,8 +12,7 @@ kotlin {
     listOf(iosArm64(), iosSimulatorArm64()).forEach { it.binaries.framework { baseName = "GuftaguApp"; isStatic = true } }
     sourceSets {
         commonMain.dependencies {
-            implementation(project(":core"))
-            implementation(compose.foundation)
+            implementation(project(":ui"))
         }
         jvmTest.dependencies {
             implementation(kotlin("test-junit"))

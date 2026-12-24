@@ -29,7 +29,6 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -37,12 +36,27 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
 
-val Nastaliq = FontFamily(Font(R.font.noto_nastaliq))
-val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold))
+private val LocalFonts = staticCompositionLocalOf<Fonts> { error("No fonts") }
+val Nastaliq: FontFamily @Composable @ReadOnlyComposable get() = LocalFonts.current.nastaliq
+val Mukta: FontFamily @Composable @ReadOnlyComposable get() = LocalFonts.current.mukta
+
+@OptIn(ExperimentalTime::class) internal fun now() = Clock.System.now().toEpochMilliseconds()
+/** "Mon" to "Sun", for a day counted from 1970. */
+internal fun weekday(day: Long) = WEEK[LocalDate.fromEpochDays(day).dayOfWeek.isoDayNumber - 1]
+private val WEEK = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+/** [text] as it can stand in a web address. */
+internal fun encoded(text: String) = text.encodeToByteArray().joinToString("") { b ->
+    val c = b.toInt() and 0xFF
+    if (c.toChar().let { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it in "_-!.~'()*" }) "${c.toChar()}" else "%" + c.toString(16).uppercase().padStart(2, '0')
+}
 
 /** Everything a screen needs, passed down once. */
-class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs, val post: Post,
+class Env(val content: Content, val store: Store, val speaker: Speaking, val listener: Listening, val voiceNote: Recording, val clips: Playing, val downloads: Downloading, val packs: Packs, val post: Posting, val phone: Phone,
           val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
@@ -84,9 +98,9 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
 private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
 /** The voice, so that any line on screen can show the word being spoken. */
-val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
+val LocalSpeaker = staticCompositionLocalOf<Speaking?> { null }
 /** The recordings' player, for the same. */
-val LocalClips = staticCompositionLocalOf<ClipPlayer?> { null }
+val LocalClips = staticCompositionLocalOf<Playing?> { null }
 /** A word in each script, the line it was cut from, and the recording, if it was said in one. [found] is its entry, where that's already known, and [steps] what of it is open. */
 class Asked(val word: Line, val line: Line, val from: Example? = null, val found: Found? = null, val steps: Steps = Steps())
 /** What pressing and holding a word does. */
@@ -94,8 +108,7 @@ val LocalAsk = staticCompositionLocalOf<((Asked) -> Unit)?> { null }
 /** The part of a recording whose text this is. */
 val LocalSaid = compositionLocalOf<Example?> { null }
 
-@Composable fun GuftaguTheme(content: @Composable () -> Unit) {
-    val dark = isSystemInDarkTheme()
+@Composable fun GuftaguTheme(fonts: Fonts, dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (dark) darkColorScheme(
         primary = Color(0xFFE9B44C), onPrimary = Color(0xFF2B1D00), primaryContainer = Color(0xFF26404F), onPrimaryContainer = Color(0xFFE4EEF3),
         secondary = Color(0xFF8FC1B5), secondaryContainer = Color(0xFF223B37), onSecondaryContainer = Color(0xFFD5EBE5),
@@ -112,13 +125,12 @@ val LocalSaid = compositionLocalOf<Example?> { null }
         error = Color(0xFFA63D2A), errorContainer = Color(0xFFF8DDD5), onErrorContainer = Color(0xFF5C1A0E))
     val base = Typography()
     // No extra space between letters: it would break the line that joins a Hindi word.
-    fun TextStyle.m() = copy(fontFamily = Mukta, letterSpacing = 0.sp)
+    fun TextStyle.m() = copy(fontFamily = fonts.mukta, letterSpacing = 0.sp)
     MaterialTheme(colors, typography = Typography(
         headlineMedium = base.headlineMedium.m().copy(fontWeight = FontWeight.Bold), titleLarge = base.titleLarge.m().copy(fontWeight = FontWeight.Bold),
         titleMedium = base.titleMedium.m().copy(fontWeight = FontWeight.Bold, fontSize = 17.sp), bodyLarge = base.bodyLarge.m().copy(fontSize = 17.sp),
         bodyMedium = base.bodyMedium.m().copy(fontSize = 15.sp), bodySmall = base.bodySmall.m().copy(fontSize = 13.sp),
-        labelLarge = base.labelLarge.m().copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), labelMedium = base.labelMedium.m(), labelSmall = base.labelSmall.m()),
-        content = content)
+        labelLarge = base.labelLarge.m().copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), labelMedium = base.labelMedium.m(), labelSmall = base.labelSmall.m())) { CompositionLocalProvider(LocalFonts provides fonts, content = content) }
 }
 
 /** Nastaliq slopes steeply and needs far more line height than Latin text. */
@@ -312,7 +324,7 @@ val LocalSaid = compositionLocalOf<Example?> { null }
 /** Adds the time spent on a screen to today's total, ignoring long idle stretches. */
 @Composable fun CountTime(store: Store, key: Any?, cap: Int = 120) {
     DisposableEffect(key) {
-        val start = System.currentTimeMillis()
-        onDispose { store.addTime(((System.currentTimeMillis() - start) / 1000).toInt().coerceAtMost(cap)) }
+        val start = now()
+        onDispose { store.addTime(((now() - start) / 1000).toInt().coerceAtMost(cap)) }
     }
 }

@@ -1,7 +1,7 @@
 package app.guftagu
 
-import android.content.Intent
-import android.net.Uri
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FiberManualRecord
@@ -12,7 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,19 +67,18 @@ import kotlinx.coroutines.withContext
 
 /** Opens the word in something else on the phone, or on a website. Only ever by a tap, and only the word goes. */
 @Composable fun LookUp(env: Env, word: Line) {
-    val context = LocalContext.current
+    val links = LocalUriHandler.current
     val set = env.settings
     val text = if (set.showUr && !(set.lean == "hi" && set.showHi) || word.hi.isEmpty()) word.ur else word.hi
-    val ask = remember(text) { Intent(Intent.ACTION_PROCESS_TEXT).setType("text/plain").putExtra(Intent.EXTRA_PROCESS_TEXT, text).putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, true) }
-    val apps = remember(text) { context.packageManager.queryIntentActivities(ask, 0).isNotEmpty() }
+    val app = remember(text) { env.phone.lookUp(text) }
     var failed by remember { mutableStateOf(false) }
     // With No English on, the dictionary is in Hindi or Urdu too.
-    val page = "https://" + (if (!set.urduOnly) "en" else if (text == word.ur) "ur" else "hi") + ".wiktionary.org/wiki/" + Uri.encode(text)
-    fun go(i: Intent) { env.speaker.stop(); env.clips.stop(); failed = runCatching { context.startActivity(i) }.isFailure }
+    val page = "https://" + (if (!set.urduOnly) "en" else if (text == word.ur) "ur" else "hi") + ".wiktionary.org/wiki/" + encoded(text)
+    fun go(open: () -> Unit) { env.speaker.stop(); env.clips.stop(); failed = runCatching(open).isFailure }
     Text(tr("Look it up"), style = MaterialTheme.typography.titleMedium)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (apps) OutlinedButton({ go(Intent.createChooser(ask, null)) }) { Text(tr("In another app")) }
-        OutlinedButton({ go(Intent(Intent.ACTION_VIEW, Uri.parse(page))) }) { Text(tr("On Wiktionary")) }
+        if (app != null) OutlinedButton({ go(app) }) { Text(tr("In another app")) }
+        OutlinedButton({ go { links.openUri(page) } }) { Text(tr("On Wiktionary")) }
     }
     Quiet(if (failed) "Nothing on this phone could open that link." else "This opens outside Guftagu and passes on this one word.")
 }
@@ -251,13 +250,14 @@ private const val OWN = "own"
 }
 
 /** One kept word: where it came from, what it means, and the learner's sentence. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable fun WordScreen(env: Env, id: String) {
     val s = env.store
     val k = s.kept[id]
     if (k == null) { LaunchedEffect(Unit) { env.back() }; return }
     var making by rememberSaveable { mutableStateOf(false) }
     var sure by remember { mutableStateOf(false) }
-    if (making) { androidx.activity.compose.BackHandler { making = false }; OwnSentence(env, k) { making = false }; return }
+    if (making) { BackHandler { making = false }; OwnSentence(env, k) { making = false }; return }
     DisposableEffect(Unit) { onDispose { env.clips.stop(); env.voiceNote.stop() } }
     Page("A word you kept", env) {
         Panel { Scripts(k.word, s.settings, english = false); Listen(env, k.word); Quiet(back(env, k)) }

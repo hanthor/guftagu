@@ -13,7 +13,7 @@ import argparse, collections, hashlib, http.client, io, json, os, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coverage, devanagari, nastaliq, titles
+import caf, coverage, devanagari, nastaliq, titles
 
 FORMAT = 1
 MAX_BYTES = 45_000_000
@@ -226,6 +226,7 @@ def main():
     add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--unit', action='append', help='only topics of this unit of the course; repeat for more'); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
     add('--nastaliq', help='model from nastaliq.py, for recordings filed as Hindi')
     add('--skip', default='', help='file of recording ids to leave out, one per line')
+    add('--format', choices=['ogg', 'caf'], default='ogg', help='container for the Opus sound; the apps read only ogg so far')
     o = ap.parse_args(); model = devanagari.load(o.model); why = collections.Counter(); topics = collections.Counter(); chosen = []
     if o.nastaliq: globals()['NASTALIQ'] = nastaliq.load(o.nastaliq)
     want = {t for u in coverage.units() if u['id'] in o.unit for t in u['topics']} if o.unit else None
@@ -254,7 +255,12 @@ def main():
     work = tempfile.mkdtemp()
     def one(r):
         ident = 'x' + hashlib.sha1(r.id.encode()).hexdigest()[:10]; f = f'{work}/{ident}.ogg'
-        a, z = encode(r, f); return r, a, z, f
+        a, z = encode(r, f)
+        if o.format == 'caf':
+            with open(f, 'rb') as i: b = caf.from_ogg(i.read())
+            f = f'{work}/{ident}.caf'
+            with open(f, 'wb') as i: i.write(b)
+        return r, a, z, f
     with ThreadPoolExecutor(os.cpu_count()) as ex: done = list(ex.map(one, chosen))
     clips = []
     for r, a, z, f in done:
@@ -274,7 +280,7 @@ def main():
                 'changes': 'Shortened, cleaned of noise and compressed. ' + ('Urdu script' if o.nastaliq else 'Devanagari') + ' made by machine.'}
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as zf:
             zf.writestr('pack.json', json.dumps(info, ensure_ascii=False, indent=1)); zf.writestr('clips.txt', '\n'.join(c[2] for c in part) + '\n')
-            for c in part: zf.write(c[3], f'{c[1]}.ogg')
+            for c in part: zf.write(c[3], f'{c[1]}.{o.format}')
         print(path, info['clips'], 'clips', info['minutes'], 'min', os.path.getsize(path) // 1000, 'KB')
     print('topics', dict(topics)); print('passed over', dict(why))
 

@@ -1,9 +1,7 @@
 package app.guftagu
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Intent
-import androidx.activity.compose.BackHandler
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -17,25 +15,17 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
-import java.time.LocalDate
-import java.time.format.TextStyle
-import java.util.Locale
-
-/** Keeps the screen lit while the learner talks: if it went dark, the recording would stop. */
-@Composable fun StayAwake(on: Boolean) { val v = LocalView.current; DisposableEffect(on) { v.keepScreenOn = on; onDispose { v.keepScreenOn = false } } }
 
 private fun Env.about(t: Telling?) = you((content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable private fun whenSaid(env: Env, t: Telling): String {
     val ago = env.store.day() - t.day
-    val day = if (ago == 0L) tr("Today") else if (ago < 7) tr(LocalDate.ofEpochDay(t.day).dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH)) else tr("%d days ago", ago)
+    val day = if (ago == 0L) tr("Today") else if (ago < 7) tr(weekday(t.day)) else tr("%d days ago", ago)
     return day + " · " + clock(t.seconds)
 }
 /** The learner's recording as a clip, so that the same player can play it. */
@@ -81,11 +71,11 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     var failed by remember { mutableStateOf(false) }
     val running = since > 0
     CountTime(s, running, 300)
-    StayAwake(running)
+    env.phone.StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
     LaunchedEffect(Unit) { env.teach("tell"); if (env.teaching) env.speaker.say(line, after = true) }
     fun stop() {
-        val long = (System.currentTimeMillis() - since) / 1000f; since = 0
+        val long = (now() - since) / 1000f; since = 0
         v.stopRecording()
         val id = (s.told.keys.maxOrNull() ?: 0) + 1
         val t = Telling(id, s.day(), long.coerceIn(1f, Telling.MOST.toFloat()), again?.topic ?: -1, first = again?.let { if (it.first > 0) it.first else it.id } ?: 0)
@@ -93,10 +83,10 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
         s.tell(t); s.finish("tell"); env.back(); open("told:$id")
     }
     // Another app may take over the screen, which ends the recording but doesn't lose it.
-    if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((System.currentTimeMillis() - since) / 1000).toInt() }; stop() }
+    if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
     Page(if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
         if (running) Primary("I've finished", Icons.Filled.Stop) { stop() }
-        else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = System.currentTimeMillis() } } }
+        else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = now() } } }
     }) {
         // While they talk, the clock stays in sight on a small screen.
         if (!running) Panel { Scripts(line, s.settings); Listen(env, line) }
@@ -121,6 +111,7 @@ private const val TELL = "tell"
 }
 
 /** One telling: hear it and mark it, write it down, and make a report. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable fun ToldScreen(env: Env, id: Int, open: (String) -> Unit) {
     val s = env.store
     val t = s.told[id]
@@ -198,7 +189,6 @@ private const val TELL = "tell"
 }
 
 @Composable private fun ReportPage(env: Env, t: Telling) {
-    val context = LocalContext.current
     val tongue = LocalTongue.current
     val s = env.store
     val report = Report.of(t, env.about(t), s.settings, s.kept.values) { en, args -> tongue.say(en, *args) }
@@ -207,8 +197,8 @@ private const val TELL = "tell"
     Page("Your report", env, 1f, bottom = {
         if (copied) Quiet("Copied. Paste it into the assistant you use.")
         if (failed) Quiet("Nothing on this phone could take it. Copy it instead.")
-        Primary("Share") { failed = runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, report), null)) }.isFailure }
-        OutlinedButton({ context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Guftagu", report)); copied = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Copy")) }
+        Primary("Share") { failed = !env.phone.share(report) }
+        OutlinedButton({ env.phone.copy(report); copied = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Copy")) }
         TextButton(env.back, Modifier.fillMaxWidth()) { Text(tr("Finish")) }
     }) {
         Text(tr("This is all of it. Give it to any AI assistant you like."), style = MaterialTheme.typography.titleMedium)

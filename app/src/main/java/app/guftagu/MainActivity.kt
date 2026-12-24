@@ -85,14 +85,14 @@ class MainActivity : ComponentActivity() {
             val set = app.store.settings
             val urduScript = set.urduOnly && !set.appInHi
             CompositionLocalProvider(LocalSpeaker provides speaker, LocalClips provides clips, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
-                LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme {
+                LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme(FONTS) {
                 // The pages open now, one on top of the other; none is the home tabs.
                 var trail by rememberSaveable { mutableStateOf("") }
                 val held = rememberSaveableStateHolder()
                 val route = trail.substringAfterLast('\n')
                 val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, app.dictionary, ::withMic) {
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, AndroidPhone(this, app.packs), app.dictionary, ::withMic) {
                         speaker.stop(); clips.stop()
                         // A page starts afresh next time; the one beneath is as it was left.
                         held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
