@@ -10,6 +10,7 @@
 		A10000000000000000000011 /* PhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* PhoneApp.swift */; };
 		A10000000000000000000012 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* assets */; };
 		A10000000000000000000013 /* noto_nastaliq.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* noto_nastaliq.ttf */; };
+		A10000000000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -18,6 +19,7 @@
 		A10000000000000000000003 /* noto_nastaliq.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_nastaliq.ttf; path = ../app/src/main/res/font/noto_nastaliq.ttf; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Guftagu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Guftagu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -45,6 +47,7 @@
 			children = (
 				A10000000000000000000001 /* PhoneApp.swift */,
 				A10000000000000000000004 /* Info.plist */,
+				A10000000000000000000006 /* Assets.xcassets */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -121,6 +124,7 @@
 			files = (
 				A10000000000000000000012 /* assets in Resources */,
 				A10000000000000000000013 /* noto_nastaliq.ttf in Resources */,
+				A10000000000000000000014 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +182,7 @@
 		A10000000000000000000063 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -204,6 +209,7 @@
 		A10000000000000000000064 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
