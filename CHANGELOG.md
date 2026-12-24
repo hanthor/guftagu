@@ -1,5 +1,45 @@
 # Changes
 
+## 1.11
+
+- **A dictionary.** Look up any of about 11,900 words from the top of the Library, in Urdu script, Hindi script, roman however you spell it, or English. It works without a connection.
+- **Every word has a page.** It starts with real people saying the word in whole sentences, then lines from the stories and phrases. Hold a word anywhere to open it.
+- **Meaning in steps:** guess from a sentence, then see a similar word, then the English. The English is always one tap away.
+- Words you keep now use the dictionary's meanings in Recall.
+- Meanings come from Wiktionary, under its own licence (CC BY-SA 4.0). About 150 common words it lacks were added by the app's makers, and their pages say that nobody has checked them yet.
+
+## 1.10
+
+- **Every recording has a title of its own,** in English, Urdu script and Hindi script, instead of only a topic.
+- **Themes open with about ten recordings,** the easiest for you first. Each shows how it suits you and a new word or two. The rest are one tap further.
+- **Search** the recordings by word or title, in any script.
+- **Choose a place to hear most,** such as Ayodhya or Lucknow. You'll still hear others. Change it under Progress.
+- **"Why this one?"** says in a sentence why the app chose a recording.
+- New interests: Family, and Love and marriage.
+- Recordings on faith, politics, caste or law can be found but are never suggested until a person has checked them.
+
+## 1.9.1
+
+- **Vote on the recordings,** if you like. Turn it on under Progress, and what you say about each recording helps choose better ones for everyone. It's off until you say yes, it never sends your voice or your name, and you can delete what you sent.
+- **Practise with an AI assistant on your phone.** The server for it is online, with no sign-in. See [how to add it](agent/README.md#which-assistants-work).
+
+## 1.9
+
+- **My words.** Press and hold a word, then tap Keep this word. From the next day it comes back in Recall, first in the line where you met it, later in someone else's. You can write your own meaning, look it up elsewhere, and then make a sentence of your own with it. Find your words in the Library.
+- **Tell me about your day,** in Library, Speaking. Talk for a minute or two, listen back, mark where you got stuck, and write it down. If you like, make a report to give to any AI assistant. The app sends nothing itself. The next day you can tell it again and hear both.
+- **Better reasons when a recording is wrong,** such as "It sounds read out" or "It's cut off". Now and then the app asks how the speaker sounded, and offers fewer recordings that sound read aloud.
+- Recordings from the Hindi archives now say correctly that their Urdu script, not their Devanagari, was made by machine.
+- The screen stays on while you record.
+- Fixed a rare crash at the moment a download finished or stopped.
+
+## 1.8.2
+
+- Fixed a crash on Today and in the Library for anyone who had finished one recording and reported another.
+
+## 1.8.1
+
+- Reading lessons are listed with whole words, joined the way they are really written, and the new letters underneath. The first Hindi lesson now says how letters join along the top line.
+
 ## 1.8
 
 - **A few questions at the start:** how well you speak, what you can read, whether to lean towards Hindi or Urdu, and what you like to talk about. If you already have the app, Today asks you once, and you can change your answers under Progress.

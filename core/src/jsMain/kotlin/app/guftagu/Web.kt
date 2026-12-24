@@ -1,0 +1,151 @@
+@file:OptIn(ExperimentalJsExport::class)
+package app.guftagu
+
+import kotlin.js.json
+
+private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en)
+private fun <T> List<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
+private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
+
+/**
+ * What the web version (web/) sees of the shared code: plain values in and out, and no rules of its own.
+ * [read] gives a content file by name. [index] lists the packs' recordings without their text, one a line, as [lines] makes it; the text of each comes with [text] or [texts] once it's wanted.
+ */
+@JsExport
+class Web(read: (String) -> String, index: String, labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
+    private val content = Content(read)
+    private val store = Store(saved, { today().toLong() }, persist)
+    private var words = Words("")
+    private val named = Labels(labels)
+    /** Every recording by its id, the app's own first. Those from packs have no lines until their text is here. */
+    private val clips = LinkedHashMap<String, Clip>()
+    private val pack = HashMap<String, String>(); private val bytes = HashMap<String, Int>(); private val own = content.clips.map { it.id }.toSet()
+    private val searches = HashMap<String, Search>()
+
+    init {
+        content.clips.forEach { clips[it.id] = it }
+        var at = ""; var title = ""; var hindi = false
+        index.lineSequence().filter { it.isNotBlank() }.forEach { l ->
+            val p = l.substring(1).split("|").map { it.trim() }
+            when (l[0]) {
+                '%' -> { at = p[0]; title = p[1]; hindi = p[2] == "hindi" }
+                '=' -> bytes[p[0]] = p[1].toInt()
+                else -> { val c = Clip(p[0], 0, p[3], p[4], p[5], p[6].toFloat(), p.drop(7), emptyList(), emptyList(), emptyList(), file = "$at/${p[0]}.ogg", fromHindi = hindi)
+                    clips[p[0]] = named.on(c).also { it.needed = p[1].toInt() }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
+            }
+        }
+    }
+
+    // ---- What the learner has chosen, and the words on screen.
+    private val set get() = store.settings
+    private val tongue get() = Tongue(words, set.urduOnly, set.appInHi)
+    /** Takes in urdu.txt, which only No English and meanings need. */
+    fun tongues(file: String) { words = Words(file) }
+    fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
+    fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed,
+        "app" to if (!urduOnly) "en" else if (appInHi) "hi" else "ur") }
+    /** [level] from 1 to 4. */
+    fun level(level: Int) = store.update { it.copy(level = level) }
+    /** What the learner reads is what they're shown; with neither script, roman. */
+    fun reads(hi: Boolean, ur: Boolean, only: Boolean) = store.update { it.copy(readsHi = hi, readsUr = ur, showUr = ur, showHi = hi || only && !ur, showRo = !hi && !ur, urduOnly = only) }
+    /** Shows a script or hides it. At least one stays. */
+    fun show(script: String, on: Boolean) { val n = when (script) { "ur" -> set.copy(showUr = on); "hi" -> set.copy(showHi = on); else -> set.copy(showRo = on) }; if (n.showUr || n.showHi || n.roman) store.update { n } }
+    /** No English and no roman anywhere. */
+    fun only(on: Boolean) = store.update { it.copy(urduOnly = on, showHi = it.showHi || on && !it.showUr, showRo = it.showRo || !on && !it.showUr && !it.showHi) }
+    fun welcomed() = store.update { it.copy(welcomed = true) }
+
+    // ---- Progress.
+    fun export() = store.export()
+    /** Replaces everything with a backup, the Android app's or this one's. Throws if it can't be read. */
+    fun restore(json: String) = store.restore(json)
+    fun streak() = store.streak()
+    fun heard() = store.finished.keys.count { it.startsWith("clip:") }
+    fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { store.finish("clip:$id"); store.rate(id, Felt.entries.find { it.name == felt }, right, asked, plays) }
+    fun time(seconds: Int) = store.addTime(seconds)
+
+    // ---- Recordings.
+    private val away get() = store.away
+    private val built get() = content.clips.filter { it.id !in away }
+    /** As in the app: not from places turned off, reported as faulty, or too short. */
+    private val library get() = clips.values.filter { it.id !in own && pack[it.id] !in set.placesOff && it.id !in away && it.seconds >= Content.SHORT }
+    private val aim get() = Ladder.aim(content, library, store, reach = false)
+    /** The first one is always the app's own, as it is on a phone, because those have questions and English. Someone who learns here only never gets through a unit, so the course's order counts only for a learner who came with a backup. */
+    private fun today() = Course.recording(content, if (heard() == 0) emptyList() else library, store, if (store.memory.isEmpty() && set.unit.isEmpty()) null else Course.now(content, library, store))
+    private fun who(c: Clip) = c.who.split(", ").joinToString(" · ") { if (it[0].isDigit()) "\u2066$it\u2069" else tongue.say(it) }
+    private fun row(c: Clip, aim: Aim): dynamic = json("id" to c.id, "name" to tongue.name(c), "who" to who(c), "place" to tongue.say(c.sub), "time" to clock(c.seconds), "seconds" to c.seconds,
+        "fit" to aim.fit(c).name, "done" to ("clip:${c.id}" in store.finished), "bytes" to (bytes[c.id] ?: 0), "own" to (c.id in own))
+
+    /** Today's recording, why it was chosen, and what to go on with after it. */
+    fun next(): dynamic { val p = today(); val a = aim; val all = Course.about(content, built, library, "")
+        return json("today" to row(p.clip, a), "why" to p.why.name, "interest" to tongue.say(p.interest), "place" to tongue.say(Places.shown(set.place)), "ahead" to Course.ahead(p.clip, all, a, store).data { row(it, a) }) }
+    private fun about(theme: String) = Course.about(content, built, library, theme)
+    private fun title(theme: String) = if (theme.isEmpty()) "All recordings" else content.course.find { it.id == theme }?.title ?: "Everything else"
+    fun themes(): Array<Any?> = (content.course.map { it.id } + Course.OTHER).map { it to about(it) }.filter { it.second.isNotEmpty() }
+        .data { (id, l) -> json("id" to id, "title" to tongue.say(title(id)), "count" to l.size, "heard" to l.count { "clip:${it.id}" in store.finished }) }
+    /** A theme with the few to start with, or null if there's no such theme. */
+    fun theme(id: String): dynamic { val l = about(id); if (l.isEmpty() || id != Course.OTHER && content.course.none { it.id == id }) return null; val a = aim
+        return json("title" to tongue.say(title(id)), "count" to l.size, "set" to Course.set(l, a, store.finished, store.day()).data { row(it, a) }) }
+    /** Every recording on [theme], or on any if it's blank, the shortest first. */
+    fun all(theme: String): dynamic { val a = aim; return json("title" to tongue.say(title(theme)), "rows" to about(theme).data { row(it, a) }) }
+    fun has(id: String) = id in clips
+    fun row(id: String): dynamic = clips[id]?.let { row(it, aim) }
+
+    /** Takes in a recording's text, which may be followed by others to draw wrong answers from. */
+    fun text(id: String, text: String) { others[id] = Content.clips(text).also { take(it.take(1)) }.drop(1) }
+    fun ready(id: String) = clips[id]?.segments?.isNotEmpty() == true
+    private val others = HashMap<String, List<Clip>>()
+    /** Takes in the text of many. */
+    fun texts(text: String) = take(Content.clips(text))
+    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi)); searches.clear() } }
+
+    /** A recording to practise with. Its questions come in order, their answers shuffled. */
+    fun open(id: String): dynamic {
+        val c = clips.getValue(id); val s = set
+        // As in the app: library lines carry no punctuation, so it would give the answer away.
+        val roman = s.roman && !s.showHi && !s.showUr; val hindi = s.showHi
+        fun face(l: Line) = (if (roman) l.ro else if (hindi) l.hi else l.ur).replace(Regex("[،۔؟!,।?.]"), "")
+        val lines = if (c.questions.isEmpty()) heardLines(c, others[id].orEmpty() + content.clips.filter { others[id].isNullOrEmpty() }) else emptyList()
+        val asked = c.questions.map { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) } +
+            lines.map { l -> l.map(::face).let { o -> json("line" to null, "right" to o[0], "options" to o.shuffled().toTypedArray(), "script" to if (roman) "ro" else if (hindi) "hi" else "ur") } }
+        val why = if (heard() == 0 || "clip:$id" in store.finished) null else today().takeIf { it.clip.id == id }
+        return json("row" to row(c, aim), "ask" to c.ask?.data(), "why" to why?.why?.name, "interest" to tongue.say(why?.interest ?: ""), "place" to tongue.say(Places.shown(set.place)), "hardBefore" to (store.heard[id]?.felt == Felt.HARD),
+            "questions" to asked.toTypedArray(), "fromHindi" to c.fromHindi, "lines" to c.segments.data { json("start" to it.start, "end" to it.end, "role" to c.roles.getOrNull(it.speaker)?.let { r -> tongue.say(r) }, "line" to it.line.data()) },
+            "vocab" to c.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) })
+    }
+
+    // ---- Words.
+    /** The word at character [at] of [line] as shown in [script], in every script, or null. */
+    fun word(line: dynamic, script: String, at: Int): dynamic { val l = line(line); val shown = when (script) { "ur" -> l.ur; "hi" -> l.hi; else -> l.ro }
+        return Follow.range(shown, l.ur, at)?.let { Follow.cut(l, it) }?.takeIf { Content.words(it.ur).isNotEmpty() }?.data() }
+    /** The dictionary, once its file is here. */
+    private var book: Dictionary? = null
+    fun book(file: String) { book = Dictionary(file) }
+    /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
+    fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
+        return json("head" to if (Dictionary.hiKey(w.hi).ifEmpty { w.ur } != Dictionary.hiKey(f.head.line.hi)) f.head.line.data() else null, "ours" to f.head.ours, "rude" to f.part.senses.all { it.rude },
+            "parts" to f.parts.take(2).data { p -> json("kind" to p.called, "senses" to p.senses.take(if (p === f.part) 3 else 1).data { it.shown }) },
+            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().take(3).data { it.line.data() }) }
+    /** What the app's own texts say about a word. */
+    fun meaning(word: dynamic, line: dynamic): dynamic = Meanings.of(line(word), line(line), content, words).run {
+        json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }
+    /** How many of the commonest words the learner is taken to know, for [examples]. */
+    fun known() = aim.words
+    /** Lines in which people say [word], in Urdu script, with where it stands in each script. */
+    fun examples(word: String, known: Int): Array<Any?> = Examples.find(word, built + library, content.common, known).data { (c, s) ->
+        val at = Examples.spot(s.line.ur, word)
+        fun mark(shown: String) = at?.let { Follow.range(s.line.ur, shown, it.first) }?.let { arrayOf(it.first, it.last + 1) }
+        json("row" to row(c, aim), "start" to s.start, "end" to s.end, "line" to s.line.data(), "ur" to mark(s.line.ur), "hi" to mark(s.line.hi), "ro" to mark(s.line.ro)) }
+    /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
+    fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search(about(theme)) }.find(query).data { (c, l) -> json("id" to c.id, "line" to l?.data()) }
+}
+
+/** For building the web version: a pack's clips.txt as lines for [Web]'s index, given the size of each recording's file. */
+@JsExport
+fun lines(clips: String, common: String, bytes: (String) -> Int): Array<String> {
+    val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") }.toTypedArray()
+}
+
+/** The levels a learner can choose from, with what each can do. */
+@JsExport
+fun levels(): Array<Array<String>> = LEVELS.map { arrayOf(it.first, it.second) }.toTypedArray()

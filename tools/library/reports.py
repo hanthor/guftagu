@@ -10,11 +10,11 @@ import collections
 import json
 import re
 
-LINE = re.compile(r'([\w-]+) (easy|right|hard|-) (\d+)/(\d+) (sound|words|unsuitable|-)')
+LINE = re.compile(r'([\w-]+) (easy|right|hard|-) (\d+)/(\d+) (read|slow|sound|words|cut|unsuitable|-)(?: (talking|stiff|read))?')
 
 
 def read(texts):
-    """Recording id to a list of (felt, right, asked, fault). Raises ValueError on anything that isn't a report."""
+    """Recording id to a list of (felt, right, asked, fault, sounded). The last is None if they didn't say, as in older reports. Raises ValueError on anything that isn't a report."""
     all = collections.defaultdict(list)
     for t in texts:
         first, *lines = t.strip().splitlines()
@@ -24,7 +24,7 @@ def read(texts):
             m = LINE.fullmatch(l.strip())
             if not m:
                 raise ValueError('unreadable line: ' + l[:60])
-            all[m[1]].append((m[2], int(m[3]), int(m[4]), m[5]))
+            all[m[1]].append((m[2], int(m[3]), int(m[4]), m[5], m[6]))
     return all
 
 
@@ -53,6 +53,11 @@ def main():
         faults = collections.Counter(r[3] for r in rows if r[3] != '-')
         if faults:
             print(id, ', '.join(f'{k} x{n}' for k, n in faults.most_common()))
+    print('# How they sounded, most read out first')
+    voices = {id: collections.Counter(r[4] for r in rows if r[4]) for id, rows in all.items()}
+    for id, n in sorted(voices.items(), key=lambda v: (-(v[1]['read'] + v[1]['stiff'] / 2) / max(v[1].total(), 1), v[0])):
+        if n:
+            print(id, ', '.join(f'{k} x{c}' for k, c in n.most_common()))
     print(f'# Hardest first, rated by at least {o.least}')
     ranked = []
     for id, rows in all.items():

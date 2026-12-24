@@ -18,6 +18,8 @@ data class ScriptWord(val ur: String, val hi: String, val ro: String) {
     val line get() = Line(ur, hi, ro, "")
 }
 data class ScriptLesson(val script: Script, val index: Int, val title: String, val tip: String, val letters: List<Letter>, val words: List<ScriptWord>) {
+    /** Three of its words, joined as they are really written. */
+    fun sample() = words.take(3).joinToString("   ") { it.written(script) }
     val id get() = "${script.id}:$index"
 }
 

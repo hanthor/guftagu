@@ -78,10 +78,18 @@ class WalkTest {
         x.performTouchInput { longClick(box.center) }; ui.waitForIdle(); log.append("    > (hold $word)\n")
     }
 
+    private fun waitFor(t: String) { ui.waitUntil(30_000) { has(t) && !has("One moment…") } }
+    private fun leaveWord() { ui.onNode(hasContentDescription("Back") and hasAnyAncestor(isDialog())).performClick(); ui.waitForIdle(); log.append("    > (leave the word)\n") }
+
     private fun recall(t: (String) -> String) {
         var i = 0
-        while (can(t("Show meaning")) || can(t("Show the answer"))) { assertTrue("recall never ends", i < 60)
-            if (i < 3) look("recall-front", i == 0); tap(if (can(t("Show meaning"))) t("Show meaning") else t("Show the answer")); Thread.sleep(if (i < 3) 400 else 0); if (i < 3) look("recall-back", i == 0)
+        val opens = listOf("Show meaning", "Show the answer", "Show the word").map(t)
+        while (opens.any(::can) || has(t("Your own sentence")) && can(t("Not now"))) {
+            // A word kept on an earlier day.
+            if (opens.none(::can)) { look("own-sentence", true); val f = ui.onNode(hasSetTextAction()); f.performScrollTo(); f.performTextInput("ek din " + app.store.kept.values.first { has(it.word.ro) }.word.ro + " aaya"); tap(t("Keep my sentence")); continue }
+            if (has(t("A word you kept"))) { Thread.sleep(1500); look("kept-word", true); tap(opens.first(::can)); look("kept-word-open", true); tap(t("Good")); i++; continue }
+            assertTrue("recall never ends", i < 60)
+            if (i < 3) look("recall-front", i == 0); tap(opens.first(::can)); Thread.sleep(if (i < 3) 400 else 0); if (i < 3) look("recall-back", i == 0)
             tap(t(if (i % 5 == 4) "Again" else "Good")); i++ }
         look("recall-end"); tap(t("Back to today"))
     }
@@ -110,7 +118,7 @@ class WalkTest {
         look("lesson-end", true); tap(t("Finish"))
     }
     private fun recording(t: (String) -> String) {
-        look("clip-listen", true); val id = app.packs.clips.find { has(it.title) && has(t(it.sub)) }; log.append("    (words on the phone: ${id?.id})\n")
+        look("clip-listen", true); val id = app.packs.clips.find { c -> has(c.name?.let { if (!app.store.settings.urduOnly) it.en else if (app.store.settings.appInHi) it.hi else it.ur } ?: c.title) && has(t(c.sub)) }; log.append("    (words on the phone: ${id?.id})\n")
         if (can(t("Skip ahead"))) tap(t("Skip ahead")); val none = can(t("Build it up")); if (!none) { tap(t("Answer the questions")); assertFalse("an empty page of questions", can(t("Build it up"))); look("clip-questions", true) }
         val opts = app.packs.clips + app.content.clips
         var k = 0
@@ -154,7 +162,7 @@ class WalkTest {
                 has(t("Your turn")) -> talk(t)
                 can(t("Show meaning")) || can(t("Show the answer")) -> recall(t)
                 can(t("Start reading")) || has(t("Mixed practice")) -> lesson(t)
-                can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")) }
+                can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")); if (can(t("Skip this"))) { look("sounded"); tap(t("Skip this")) } }
                 can(t("Now read it")) || can(t("Check my understanding")) -> story(t)
                 can(t("Start round %d").substringBefore("%d")) -> topic(t)
                 else -> { look("lost", true); fail("Nothing to do here") }
@@ -170,12 +178,18 @@ class WalkTest {
         look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("Start")
         aDay({ it }) {
             val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
-            val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); Thread.sleep(800); look("word", true)
-            if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop")).fetchSemanticsNodes().size); tap("Stop") }
+            val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); waitFor("What it means"); look("word", true)
+            if (can("Play")) { tap("Play"); look("word-playing", true); assertEquals("only one player plays", 1, all(button("Stop") and hasAnyAncestor(isDialog())).fetchSemanticsNodes().size); tap("Stop") }
             if (can("Other examples")) { tap("Other examples"); look("word-more") }
-            tap("Close"); assertTrue("back at the recording", has("How was it?"))
+            tap("Show the English"); look("word-english", true)
+            ui.onNode(button("Keep this word") and hasAnyAncestor(isDialog())).performClick(); ui.waitForIdle(); look("word-kept", true)
+            leaveWord(); assertTrue("back at the recording", has("How was it?"))
         }
-        repeat(3) { aDay({ it }) }
+        // Between days a word comes to mind: looked up by its sound, read, heard, and found again in the list.
+        tap("Library"); look("library", true); tap("Look up a word"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
+        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(has("weather")); tap("Show the English"); assertTrue(has("weather")); tap("Play"); tap("Stop"); leaveWord()
+        ui.onNode(hasSetTextAction()).performTextClearance(); waitFor("Looked up lately"); look("search-lately", true); back(); tap("Today")
+        repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
     @Test fun justStartingNoReading() { who = "beginner"
         tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("Start"); repeat(3) { aDay({ it }) } }
@@ -184,10 +198,16 @@ class WalkTest {
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick(); ui.waitForIdle()
         val t = { k: String -> app.words.find(k, app.store.settings.appInHi) ?: k }
         tap(t("Start")); repeat(2) { aDay(t) } }
+    @Test fun gettingByInAyodhya() { who = "ayodhya"
+        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("Start")
+        var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
+        assertTrue("$there of four days", there in 1..3)
+        tap("Library"); look("voices", true); tap("What's cooking"); look("theme", true); tap("All of them"); look("all", true)
+        ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("“") }; look("search", true) }
     /** A small phone in the dark, with the text made large. */
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
         look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
         aDay({ it }) { val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
-            hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); tap("Close") }
+            hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); leaveWord() }
     }
 }

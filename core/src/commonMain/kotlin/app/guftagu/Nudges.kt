@@ -17,7 +17,50 @@ enum class Nudge { PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY }
  */
 data class Nudges(val practice: Int = -1, val days: Set<Int> = (1..7).toSet(), val streak: Boolean = false, val phrases: Int = 0,
                   val message: Boolean = false, val weekly: Boolean = false, val from: Int = 9, val to: Int = 21, val offered: Boolean = false) {
+    /** Whether any kind is on. */
+    val any get() = practice >= 0 || streak || phrases > 0 || message || weekly
     companion object { val ON = Nudges(18 * 60, streak = true, phrases = 2, message = true, weekly = true, offered = true) }
+}
+
+/** What the phone says about notifications from the app. */
+enum class Allowed { UNASKED, GRANTED, REFUSED }
+
+/** What to do about the phone's permission for notifications. An iPhone shows its question only once, so it has to come at a good moment. */
+enum class NotifyAsk {
+    /** Show the phone's question. */
+    NOW,
+    /** Too early: the learner hasn't practised yet, or hasn't chosen any reminders. */
+    WAIT,
+    /** Notifications are allowed. */
+    NOTHING,
+    /** The phone won't ask again, so show how to turn notifications on in its settings. */
+    TURN_ON_LATER;
+
+    companion object {
+        /** Call it when a practice ends and when reminders are changed. */
+        fun of(store: Store, allowed: Allowed) = when (allowed) {
+            Allowed.GRANTED -> NOTHING
+            Allowed.REFUSED -> TURN_ON_LATER
+            // A day can also be logged for time spent looking around, which isn't practice.
+            Allowed.UNASKED -> if (store.settings.nudges.any && store.days.values.any { it.active }) NOW else WAIT
+        }
+    }
+}
+
+/** Recall cards practised in a notification, which may still be showing after the card was answered elsewhere. */
+object PhraseCards {
+    /** Everything waiting in Recall today, just as the app would show it. */
+    fun all(content: Content, store: Store) = store.settings.let { set ->
+        Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept) }
+
+    /** The phrases waiting for an answer today. Not the words they kept: those need their line heard, which a notification can't do. */
+    fun waiting(content: Content, store: Store) = all(content, store).filter { it.mode != Mode.WORD }
+
+    /** A card still waiting for an answer today; null once it was answered, here or in the app. */
+    fun find(content: Content, store: Store, key: String): Card? = waiting(content, store).find { it.key == key }
+
+    /** Counts a mark, but only while the card still waits for one. Null, with nothing changed, if it doesn't. */
+    fun mark(content: Content, store: Store, key: String, g: Grade): Card? = find(content, store, key)?.also { store.grade(it, g) }
 }
 
 /** Decides when each nudge is due and whether it is still worth sending. Knows nothing about the phone. */
@@ -48,20 +91,74 @@ object Planner {
         ((now.date.toEpochDays() - slot.date.toEpochDays()) * 86_400 + now.time.toSecondOfDay() - slot.time.toSecondOfDay()).div(60).let { late -> (now.hour in n.from until n.to).let { open ->
             if (kind == Nudge.PRACTICE) late in -1..120 || late > 0 && open && now.date == slot.date else late in -1..120 && open } }
 
-    /** Whether there is a reason to send it, given how practice is going. [ready] is the number of cards waiting. */
-    fun wanted(kind: Nudge, store: Store, ready: Int): Boolean {
-        val log = store.log()
-        val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
+    /**
+     * Whether there is a reason to send it on [day], given how practice is going. [ready] is the number of cards waiting that day.
+     * For a day to come this assumes no practice until then; someone who never practised is away from today.
+     */
+    fun wanted(kind: Nudge, store: Store, ready: Int, day: Long = store.day()): Boolean {
+        val log = store.log(day)
+        val away = day - (store.days.filterValues { it.active }.keys.maxOrNull() ?: store.day())
         return when (kind) {
             // After a few days away it asks less and less often instead of nagging.
             Nudge.PRACTICE -> log.done.isEmpty() && log.reviews < 5 && ready > 0 && (away < 4 || away % (if (away < 14) 3 else 7) == 0L)
-            Nudge.STREAK -> !log.active && store.streak() >= 2
+            Nudge.STREAK -> !log.active && store.streak(day) >= 2
             Nudge.PHRASE -> ready > 0 && away < 4
             Nudge.MESSAGE -> away < 4
-            Nudge.WEEKLY -> (store.day() - 6..store.day()).any { store.log(it).active }
+            Nudge.WEEKLY -> (day - 6..day).any { store.log(it).active }
         }
+    }
+
+    /** A nudge to be sent [at] a time on the learner's clock. */
+    data class Planned(val kind: Nudge, val at: LocalDateTime)
+
+    /**
+     * The nudges to come after [now], soonest first, for a phone that has to be told in advance. An iPhone keeps at most 64 waiting.
+     * It assumes no practice from now on, so make a new plan to replace this one whenever the learner practises, changes settings or opens the app.
+     * [ready] is the number of cards that will be waiting on a date: none may be left today and some tomorrow.
+     */
+    fun ahead(store: Store, now: LocalDateTime, ready: (LocalDate) -> Int, limit: Int = 64): List<Planned> {
+        val n = store.settings.nudges
+        return (0..365).asSequence().map { now.date.plus(it, DateTimeUnit.DAY) }.flatMap { date ->
+            val cards by lazy { ready(date) }
+            Nudge.entries.flatMap { kind -> slots(kind, n, date).map { Planned(kind, date.atTime(it / 60, it % 60)) } }
+                .filter { it.at > now && wanted(it.kind, store, cards, date.toEpochDays()) }.sortedBy { it.at }
+        }.take(limit).toList()
     }
 
     /** The most that can arrive on one ordinary day. */
     fun mostADay(n: Nudges) = (Nudge.entries - Nudge.WEEKLY).sumOf { k -> n.copy(days = (1..7).toSet()).let { slots(k, it, LocalDate(2026, 1, 5)).size } }
 }
+
+/** One line of a conversation, sent as a notification and answered in it. Both phones judge the reply here. */
+data class AskedLine(val dialogue: Dialogue, val index: Int) {
+    val turn get() = dialogue.turns[index]
+
+    /**
+     * What to say to the reply [said], or null if nothing was typed. Only a wording close to one of the three known replies
+     * can be judged; any other gets a good answer to compare with. What was typed isn't in the result, stored or sent.
+     */
+    fun judge(said: String, set: Settings): Judged? {
+        if (said.isBlank()) return null
+        val (near, score) = turn.replies.map { it to Match.compare(said.trim(), it.line.forSpeaker(set.feminine)).score }.maxBy { it.second }
+        val verdict = if (score < 0.6f) null else when (near.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" }
+        return Judged(verdict, turn.best.line.forSpeaker(set.feminine))
+    }
+
+    companion object {
+        /** The line for [day]. */
+        fun on(day: Long, content: Content): AskedLine {
+            val all = content.dialogues.flatMap { d -> d.turns.indices.map { AskedLine(d, it) } }
+            return all[(day * 37 % all.size).toInt()]
+        }
+        /** The line a notification was about; null if the app no longer has it. */
+        fun find(content: Content, id: String, index: Int) = content.dialogues.find { it.id == id }?.takeIf { index in it.turns.indices }?.let { AskedLine(it, index) }
+    }
+}
+
+/** What the learner sees after replying. [verdict] is in English, for [Tongue], and null when the wording isn't known. */
+data class Judged(val verdict: String?, val best: Line) {
+    fun text(t: Tongue, set: Settings) = listOfNotNull(verdict?.let { t.say(it) }, set.face(best), best.note.takeIf { it.isNotEmpty() && !set.urduOnly }).joinToString("\n")
+}
+
+/** The line in every script the learner reads, one per row. */
+fun Settings.face(l: Line) = listOfNotNull(l.ur.takeIf { showUr }, l.hi.takeIf { showHi }, l.ro.takeIf { roman && it.isNotEmpty() }).ifEmpty { listOf(l.hi) }.joinToString("\n")

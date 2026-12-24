@@ -27,15 +27,40 @@ You need Python 3 with numpy, and ffmpeg.
    Add `--unit health` to take only what one unit of the course needs.
    To see what an archive holds before harvesting, `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`, then `python3 tools/library/coverage.py <folder of packs> found.tsv`. [The content plan](docs/content-plan.md) explains how to choose.
    `--title` is the place the speakers are from. The app gives each place its own on/off switch, so don't mix places in one pack.
+   `--format caf` packs the same sound as CAF instead of Ogg, in case the iPhone app needs it. Don't publish such a pack yet: the apps accept only `.ogg`. [Why it's there](docs/iphone-recordings.md).
    **Recordings filed as Hindi** work too (`v1_Hindi_train.tgz` to `v6`). They come with Devanagari, so the Urdu script is made instead: build its model once with `nastaliq.py build model.pickle <folder of packs> nastaliq.pickle`, then add `--nastaliq nastaliq.pickle`. Recordings where over 6% of the words have no known Urdu spelling are skipped, which leaves out formal Hindi and regional languages.
    **For a whole archive,** `harvest.py collect` keeps everything worth choosing from in one pass, and `choose.py` then makes the packs: easy stretches for beginners, thin units and calls first, no one speaker too often, and nothing that seems to name a private person. [The content plan](docs/content-plan.md#the-routine-for-each-round) has the commands. `python3 -m pytest tools/library` checks its rules.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
    GitHub Actions checks each file and adds it to the "Recording packs" release. The app reads the list from `main`, so new packs show up without an app update. Raise `version` in `pack.json` (as `retext` does) for people to be offered a corrected pack.
+   Then list the ones that look read aloud, so the app offers them later: `python3 tools/library/readaloud.py <folder of all packs> --out app/src/main/assets/doubts.txt`. If votes are online, [tell the service](votes/README.md) about the new recordings too.
    To use another host, build with `-Pguftagu.catalog=https://…/catalog.json`. An empty value hides downloads.
 
+5. **Title them.** Write a title and tags for each new recording, as below. Without them a recording goes by its topic, and is tagged by it.
+
 For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
+
+## Titles and tags
+
+A published pack never changes, so titles are kept apart from the packs, in [`library/titles.txt`](library/titles.txt), one line for each recording:
+
+`id | tags | English | Urdu | Devanagari`
+
+The file ships inside the app and also sits beside `catalog.json` on `main`. When the app checks for new recordings and finds a higher version there, it fetches the file and checks it against the checksum in `catalog.json`. So better titles reach everyone without new packs or an app update.
+
+To add or correct some:
+
+1. `python3 tools/library/titles.py show <folder of packs>` prints the recordings that have no title yet, with their words. Read each one and write its line.
+   - **A title** is two to six words saying what this recording is about, in everyday language. If the transcript is unclear, keep it general. Never use a private person's name, number or address.
+   - **Tags** can be several: `food home shopping family love work study health music film art travel city history language nature farming animals sport technology people faith politics caste law`. The interests in `Course.kt` are made of them.
+   - **Faith, politics, caste and law get a `!`** (`faith!`). Such a recording is listed and can be searched for, but never picked or suggested. [These are waiting](docs/recordings-to-check.md). Once a person has listened and is happy with it, they remove the `!`.
+2. Raise the number in the first line of `titles.txt`.
+3. `python3 tools/library/titles.py check <folder of packs>` finds missing and badly formed lines.
+4. `python3 tools/library/titles.py stamp library/catalog.json` writes the new version and checksum into the list, and `titles.py waiting <folder of packs> docs/recordings-to-check.md` renews the list of those to check.
+5. Push `titles.txt` and `catalog.json` to `main` together. The `catalog` step above stamps the list too.
+
+`catalog.json` also says how many recordings each pack has `from` each district, so that the app can offer a place before anything from it is downloaded.
 
 ## What gets left out
 

@@ -31,6 +31,8 @@ import java.time.ZoneId
  */
 class Reminder(private val context: Context) {
     private val app = context.applicationContext as GuftaguApp
+    // What other listeners said is only known once this has been read.
+    init { app.post }
     private val store = app.store
     private val set get() = store.settings
     private val t get() = Tongue(app.words, set.urduOnly, set.appInHi)
@@ -72,7 +74,7 @@ class Reminder(private val context: Context) {
             "later" -> { manager.cancel(Nudge.PRACTICE.id); wake(LocalDateTime.now().plusHours(1), tap("again")) }
             "again" -> if (Planner.wanted(Nudge.PRACTICE, store, cards().size)) show(Nudge.PRACTICE)
             "card" -> { manager.cancel(Nudge.STREAK.id); if (!show(Nudge.PHRASE)) manager.cancel(Nudge.PHRASE.id) }
-            "reveal" -> card(arg)?.let { phrase(it, true) } ?: manager.cancel(Nudge.PHRASE.id)
+            "reveal" -> PhraseCards.find(app.content, store, arg)?.let { phrase(it, true) } ?: manager.cancel(Nudge.PHRASE.id)
             "grade" -> grade(arg, Grade.valueOf(path[2]))
             "reply" -> answer(arg, path[2].toInt(), RemoteInput.getResultsFromIntent(intent)?.getCharSequence(REPLY)?.toString().orEmpty().trim())
         }
@@ -95,23 +97,22 @@ class Reminder(private val context: Context) {
     }
 
     private fun practice() {
-        val cards = cards()
+        val cards = all()
         val fresh = cards.count { it.isNew }
-        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.hidden), store).clip
+        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.away), store).clip
         val streak = store.streak()
         val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
         val title = if (away >= 4) tr("Good to see you. Shall we start gently?") else if (streak >= 2) tr("%d days in a row. Ready for today?", streak) else tr("Time for a little guftagu")
         val recall = tr("%d to review, %d new", cards.size - fresh, fresh)
         val b = base(Nudge.PRACTICE, title, recall, if (cards.isEmpty()) "" else "review")
             .setStyle(NotificationCompat.BigTextStyle().bigText(listOf(tr("Recall") + ": " + recall,
-                tr("Real voices") + ": " + tr(clip.title) + ", " + clock(clip.seconds), tr("Fifteen minutes today is plenty.")).joinToString("\n")))
+                tr("Real voices") + ": " + t.name(clip) + ", " + clock(clip.seconds), tr("Fifteen minutes today is plenty.")).joinToString("\n")))
         if (cards.isNotEmpty()) b.addAction(0, tr("Recall"), open(Nudge.PRACTICE, "review"))
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }
 
-    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit)
-    /** A card still waiting for an answer today; null once it was answered in the app. */
-    private fun card(key: String) = cards().find { it.key == key }
+    private fun all() = PhraseCards.all(app.content, store)
+    private fun cards() = PhraseCards.waiting(app.content, store)
 
     private fun phrase(card: Card, open: Boolean) {
         val line = card.phrase.line.forSpeaker(set.feminine)
@@ -122,16 +123,14 @@ class Reminder(private val context: Context) {
             else if (listen) base(Nudge.PHRASE, tr("What does this mean?"), small(line))
             else base(Nudge.PHRASE, if (set.urduOnly) tr("Say this more beautifully") else tr("Say this aloud"), meaning)
         if ((open || listen) && set.showUr) b.setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture(line.ur)).setSummaryText(small(line)).setContentDescription(line.ur))
-        else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) face(line) else meaning))
+        else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) set.face(line) else meaning))
         if (!open) b.addAction(0, tr(if (listen) "Show meaning" else "Show the answer"), tap("reveal/${card.key}"))
         else listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).forEach { b.addAction(0, tr(it.label), tap("grade/${card.key}/$it")) }
         post(Nudge.PHRASE, b)
     }
 
     private fun grade(key: String, g: Grade) {
-        val card = card(key)
-        if (card == null) { manager.cancel(Nudge.PHRASE.id); return }
-        store.grade(card, g)
+        if (PhraseCards.mark(app.content, store, key, g) == null) { manager.cancel(Nudge.PHRASE.id); return }
         manager.cancel(Nudge.STREAK.id)
         val days = store.memory.getValue(key).due - store.day()
         val left = cards().size
@@ -142,30 +141,26 @@ class Reminder(private val context: Context) {
 
     /** One line of a conversation, to be answered from the notification. */
     private fun message() {
-        val all = app.content.dialogues.flatMap { d -> d.turns.indices.map { d to it } }
-        val (d, i) = all[(store.day() * 37 % all.size).toInt()]
-        val goal = tr(d.turns[i].goal)
-        val reply = NotificationCompat.Action.Builder(0, tr("Reply"), tap("reply/${d.id}/$i", PendingIntent.FLAG_MUTABLE))
+        val a = AskedLine.on(store.day(), app.content)
+        val d = a.dialogue
+        val goal = tr(a.turn.goal)
+        val reply = NotificationCompat.Action.Builder(0, tr("Reply"), tap("reply/${d.id}/${a.index}", PendingIntent.FLAG_MUTABLE))
             .addRemoteInput(RemoteInput.Builder(REPLY).setLabel(goal).build()).setAllowGeneratedReplies(false).build()
-        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), goal, "talk:${d.id}").setSubText(goal).setStyle(chat(d, i)).addAction(reply)
+        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), goal, "talk:${d.id}").setSubText(goal).setStyle(chat(a)).addAction(reply)
             .addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:${d.id}")))
     }
 
-    private fun chat(d: Dialogue, i: Int) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(d.title)).setGroupConversation(true)
-        .addMessage(face(d.turns[i].partner.forSpeaker(set.feminine)), System.currentTimeMillis(), Person.Builder().setName(tr("They say")).build())
+    private fun chat(a: AskedLine) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(a.dialogue.title)).setGroupConversation(true)
+        .addMessage(set.face(a.turn.partner.forSpeaker(set.feminine)), System.currentTimeMillis(), Person.Builder().setName(tr("They say")).build())
 
     private fun answer(id: String, i: Int, said: String) {
-        val d = app.content.dialogues.find { it.id == id } ?: return
-        val turn = d.turns[i]
-        if (said.isEmpty()) { message(); return }
-        // Only a wording close to one of the three known replies can be judged. Otherwise show a good one to compare with.
-        val (near, score) = turn.replies.map { it to Match.compare(said, it.line.forSpeaker(set.feminine)).score }.maxBy { it.second }
-        val verdict = if (score < 0.6f) null else tr(when (near.quality) { '+' -> "Lucknow style"; '~' -> "Natural"; else -> "Misses the mark" })
-        val best = turn.best.line.forSpeaker(set.feminine)
+        val a = AskedLine.find(app.content, id, i) ?: return
+        val judged = a.judge(said, set)
+        if (judged == null) { message(); return }
         val now = System.currentTimeMillis()
-        val style = chat(d, i).addMessage(said, now, null as Person?)
-            .addMessage(listOfNotNull(verdict, face(best), best.note.takeIf { it.isNotEmpty() && !set.urduOnly }).joinToString("\n"), now, Person.Builder().setName(tr("A good answer")).build())
-        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(d.title), one(best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
+        val style = chat(a).addMessage(said, now, null as Person?)
+            .addMessage(judged.text(t, set), now, Person.Builder().setName(tr("A good answer")).build())
+        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(a.dialogue.title), one(judged.best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
     }
 
     private fun weekly() {
@@ -207,8 +202,6 @@ class Reminder(private val context: Context) {
         .setData(Uri.fromParts("guftagu", "open/$kind/$route", null)).putExtra(ROUTE, route).putExtra(KIND, kind.id)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
-    /** The line in every script the learner reads, one per row. */
-    private fun face(l: Line) = listOfNotNull(l.ur.takeIf { set.showUr }, l.hi.takeIf { set.showHi }, l.ro.takeIf { set.roman && it.isNotEmpty() }).ifEmpty { listOf(l.hi) }.joinToString("\n")
     private fun one(l: Line) = (if (set.showHi) l.hi else if (set.showUr || l.ro.isEmpty()) l.ur else l.ro).replace("\n", " ")
     /** Beside the Nastaliq picture: the scripts the picture doesn't show. */
     private fun small(l: Line) = listOfNotNull(l.hi.takeIf { set.showHi }, l.ro.takeIf { set.roman && it.isNotEmpty() }).ifEmpty { listOf(one(l)) }.joinToString(" · ").replace("\n", " ")

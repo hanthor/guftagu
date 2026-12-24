@@ -66,9 +66,13 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
-**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. The rest is still a plan.
+**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, and 7. What remains is still a plan.
+
+**Built after 1.8:** the library (8), the place to hear most (the rest of 5), and tags with several themes to a recording (6). What was built is noted under each.
 
 ### 1. Weed out poor recordings
+
+**Built,** except the second question. Votes wait for the service to be [put online](../votes/README.md). The machine check now lists 56 recordings, and nobody has listened to check them. It only moves them later.
 
 "Something's wrong" is too general. Replace it with reasons that can be acted on: **sounds read out**, **too slow or too clear**, **bad sound**, **words don't match**, **cut off**, **not suitable**. After some recordings, ask **one** question, about something the listener can actually judge:
 
@@ -95,6 +99,12 @@ That beats "natural or not?" or "good or bad?", which mix up the voice, the soun
 - **Next day:** hear the line again and recall the word before you see it. After that, it comes in a different line from another speaker.
 - **Own sentence:** once you know a word, say or write one about your own life. That sentence becomes the cue on the card.
 - Keep new words to about eight a day, shared with the phrases.
+
+**As built.** A word is kept by pressing and holding it, since a tap already plays the line. The page is in the Library, next to Real voices, because that's where people look for things they've saved; Progress is for figures and settings. Kept words take up to three in four of the day's new cards, so the course still moves. "Known" means recalled on a later day than the last time, and only then is a sentence asked for. It returns the next day with the word left out, and after the answer someone else says the word too.
+
+**The dictionary, as built.** About 11,900 headwords from Wiktionary, with their forms, in a file of their own under CC BY-SA 4.0. Of the words people say in the recordings, 96 in 100 now have a meaning. Nearly all of the 1,000 words said most do, 90% of the next thousand, and just over half of the rarest. What's missing is mostly English words said in Urdu, names and single letters. A word's page follows the steps above, with real people's sentences first and English last. "Also said" gives the Hindi or Urdu twin without saying that either is better.
+
+**How good is it?** Samples of 50 frequent words, read by eye by the assistant that built it and not by a speaker, had 0 to 3 wrong words or meanings each, so expect about 3 in 100. The usual causes are a word misheard in the transcript and two words spelled alike. About 140 entries, mostly English loans such as *delivery*, are the app's own, marked as unchecked on their page. A teacher should read those first.
 
 ### 3. A level that becomes yours
 
@@ -126,6 +136,8 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 
 **The Hindi side is thin.** Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
 
+**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. Two days in four then bring someone from there, if one suits your level, and the other two go elsewhere. In the two-month simulation this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 come from there.
+
 These choices decide *whose* voices come up. The level decides how hard they are. Twenty-four hours is about five months at ten minutes a day, so there is room for both.
 
 ### 6. What you want to talk about
@@ -145,6 +157,26 @@ Every recording already has one of 19 themes, taken from the question the speake
 - **Faith needs a person's check** before it's offered, as the [content plan](content-plan.md) already says. Offer it as something to learn about, for anyone, and don't guess it from other answers.
 - **Pick up to three interests, or none.** They tilt the choice, and about a third of recordings still come from elsewhere, so nobody is boxed in. The choices stay on the phone.
 
+**Built:** each downloaded recording has tags read from its own text, in `library/titles.txt`, and the interests follow the tags instead of the question asked. How many recordings each interest can offer:
+
+| Interest | Can be offered | Waiting for a check |
+|---|---|---|
+| Travel and places | 292 (300 minutes) | 26 |
+| Work and study | 226 (286 minutes) | 25 |
+| Home and shopping | 222 (326 minutes) | 5 |
+| Food | 207 (267 minutes) | 2 |
+| Nature and farming | 175 (209 minutes) | 9 |
+| Technology | 129 (174 minutes) | 4 |
+| Music, film and art | 122 (139 minutes) | 9 |
+| Health | 112 (128 minutes) | 3 |
+| Family | 107 (162 minutes) | 10 |
+| History and language | 90 (80 minutes) | 16 |
+| Sport and games | 89 (112 minutes) | 1 |
+| Love and marriage | 20 (36 minutes) | 2 |
+| Faith and festivals | none | 64 |
+
+An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but Today and the opening sets never offer them until a person has checked them: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
+
 ### 7. Tell me about your day
 
 1. Talk for a minute or two about your day, in Urdu.
@@ -155,6 +187,8 @@ Every recording already has one of 19 themes, taken from the question the speake
 Without an assistant the app can count words, pauses and repeats, but can't judge grammar. Two cautions. Phone speech recognition may quietly tidy up mistakes, so you check the text first. And assistants tend to [over-correct](https://arxiv.org/pdf/2402.15930). I found no test of them on Urdu learners, so the report asks them to say when they're unsure. The text goes to that company, so the app shows it all before you share it.
 
 The [agent server](../agent/README.md) can use the same instructions.
+
+**As built.** It's at the top of Speaking in the Library, and the first round of any speaking topic can be kept and treated the same way. Android gives no dependable way to turn a finished recording into text, so the phone writes down a second telling, a sentence at a time, and the learner puts back any mistakes it tidied away. Typing works too. The report says which was used. Its instructions haven't been tried on assistants with real learners' speech.
 
 ### 8. The library
 
@@ -167,6 +201,14 @@ Version 1.7 is easier to use, with themes and one page for downloads. Filled wit
 
 Fix: give each recording a short title of its own, show its level *for you* and one or two of its new words, and open each theme with a set of about ten in order.
 
+**Built:**
+
+- Every downloaded recording has a title of two to six words in English, Urdu and Devanagari, written from its transcript. Longer ones were titled from their opening and a sample of the rest, and nobody has listened to them for this, so a title may miss a turn later on. [LIBRARY.md](../LIBRARY.md#titles-and-tags) says how to correct one.
+- A theme opens with about ten that suit you, the easiest first, with no title twice. "All of them" has the rest, with a search by word or title in any script.
+- Each row says "Easy for you", "Your level", "A stretch" or "Hard for now", and names one or two words likely to be new.
+- Those under five seconds are gone from lists and picks.
+- Today says in one sentence why it chose its recording.
+
 ## Order
 
 | | Why here |
@@ -174,7 +216,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 | 1. Better reasons, the reading-aloud check, opt-in votes | Small, and the figures start building up |
 | 2. Tap a word and My words | The biggest gap, and it feeds the levels |
 | 3. Levels, the gentle start, the speech around you, interests, and better picks | Needs the word counts from 2 |
-| 4. Library titles and sets | Needs the levels |
+| 4. Library titles and sets (built) | Needs the levels |
 | 5. Tell me about your day | Stands alone, and could come sooner |
 
 ## How we'd know it works

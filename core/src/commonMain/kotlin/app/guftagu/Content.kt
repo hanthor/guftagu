@@ -24,8 +24,15 @@ data class Segment(val start: Float, val end: Float, val speaker: Int, val line:
 /** A recording of a real person. [step] is its rung on the ladder from short to long. */
 data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
-                val ask: Line? = null, val file: String? = null) {
-    private var needed = 0
+                val ask: Line? = null, val file: String? = null,
+                /** Written down in Devanagari by a person, with the Urdu script made by machine. In other downloads it is the other way round. */
+                val fromHindi: Boolean = false,
+                /** A short title of its own, for a downloaded recording; [title] is then only its topic. */ val name: Line? = null, val tags: Set<String> = emptySet(),
+                /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false) {
+    /** What it's about, as tags. */
+    val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
+    /** [need], once worked out. The web version is told it, before it has the text. */
+    internal var needed = 0
     /** How many of the commonest words someone must know to catch 95% of this recording. Rarer words than those in [common] count as its size. */
     fun need(common: Map<String, Int>): Int {
         if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[((it.size * 95 + 99) / 100 - 1)] + 1 }
@@ -88,6 +95,9 @@ class Content(read: (String) -> String) {
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
+    /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
+    val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
+
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
@@ -111,6 +121,8 @@ class Content(read: (String) -> String) {
         (decks.flatMap { it.phrases } + talkPhrases.values.flatten()).associateBy { it.id }
 
     companion object {
+        /** Recordings shorter than this many seconds teach nothing and aren't listed. */
+        const val SHORT = 5f
         private val MARKS = Regex("[\u064b-\u0655\u0670\u0640]"); private val WORD = Regex("[\u0600-\u06ff]+"); private val STOPS = Regex("[۔،؟]")
         /** The words of a line of Urdu, spelled one way, as in common.txt. */
         fun words(ur: String) = WORD.findAll(ur.replace(MARKS, "").replace(STOPS, " ").replace('ي', 'ی').replace('ك', 'ک').replace('ۂ', 'ہ').replace('ۓ', 'ے')).map { it.value }.toList()

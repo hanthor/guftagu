@@ -13,8 +13,8 @@ android {
         applicationId = "app.guftagu"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.8"
+        versionCode = 21
+        versionName = "1.11"
         // Where the app looks for packs to download (an https catalog.json); empty hides downloads.
         buildConfigField("String", "CATALOG", "\"${providers.gradleProperty("guftagu.catalog").orElse("").get()}\"")
     }
@@ -46,12 +46,12 @@ android {
 }
 kotlin { jvmToolchain(21); compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
-// The catalogue of packs goes in the app too, so that it can say what there is to download before going online.
-val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/catalog.json")); into(layout.buildDirectory.dir("generated/catalog")) }
+// The catalogue of packs and the recordings' titles go in the app too, so that it can say what there is to download before going online.
+val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/catalog.json"), rootProject.file("library/titles.txt")); into(layout.buildDirectory.dir("generated/catalog")) }
 tasks.named("preBuild") { dependsOn(catalog) }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(platform("androidx.compose:compose-bom:2025.10.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")

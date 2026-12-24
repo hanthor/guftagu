@@ -6,25 +6,38 @@ import kotlin.math.roundToInt
 /** How a recording felt to the learner. */
 enum class Felt { EASY, RIGHT, HARD }
 /** What can be wrong with a recording itself. */
-enum class Fault { SOUND, WORDS, UNSUITABLE }
+enum class Fault { READ, SLOW, SOUND, WORDS, CUT, UNSUITABLE }
 
-/** What the learner made of one recording: [right] of [asked] questions on the first try. A recording with a [fault] is hidden. */
-data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null) {
+/** What the learner made of one recording: [right] of [asked] questions on the first try, after hearing all of it [plays] times. A recording with a [fault] is hidden. */
+data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null, val sounded: Sounded? = null, val plays: Int = 0) {
     /** Seconds this adds to the next recordings' length, or takes off. The tap counts for less when the answers disagree with it. */
     val shift get() = when (felt) { Felt.EASY -> if (right * 2 >= asked) 15 else 5; Felt.HARD -> if (right * 2 < asked) -20 else -10; else -> 0 }
 }
 
-/** What suits one learner: a length in seconds, and how many of the commonest words they are taken to know. */
-data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "") {
+/** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
+data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", val sink: (String) -> Float = { 0f }) {
     /** How far [c] is from suiting them, in seconds. Rare words put it off most; leaning to Urdu or Hindi only a little. A word or two alone is hardly listening. */
     fun miss(c: Clip): Float {
         val over = if (common.isEmpty()) 0f else c.need(common).toFloat() / words - 1
         val hindi = c.file?.contains("-hindi") == true
-        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + if (c.seconds < 5) 40 else 0
+        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + (if (c.seconds < 5) 40 else 0) + sink(c.id)
     }
     /** Whether they'd manage [c]: few words beyond them, and not far longer than they're used to. */
-    fun suits(c: Clip) = (common.isEmpty() || c.need(common) <= words * 1.1f) && c.seconds in 5f..maxOf(20f, seconds * 2)
+    fun suits(c: Clip) = (common.isEmpty() || c.need(common) <= words * 1.1f) && c.seconds in Content.SHORT..maxOf(20f, seconds * 2)
+    fun near(c: Clip) = place.isNotEmpty() && Places.of(c.sub) == place
+    /** How [c] would feel to them now. */
+    fun fit(c: Clip): Fit { val need = c.need(common)
+        return if (suits(c)) (if (need < words * 0.5f && c.seconds <= seconds) Fit.EASY else Fit.RIGHT) else if (need > words * 1.6f || c.seconds > maxOf(40f, seconds * 4)) Fit.HARD else Fit.STRETCH }
+    /** The beginnings of the words they're taken to know. */
+    private val known by lazy { common.filter { it.value < words * 0.9f }.keys.flatMap { w -> (3..w.length).map(w::take) }.toSet() }
+    /** Up to [most] words of [c] likely to be new to them: said more than once if possible, and the commonest first, since those are the most use. Another form of a word they know isn't new, and words outside [common] may be slips of the transcript. */
+    fun news(c: Clip, most: Int = 2): List<Line> {
+        val said = c.segments.flatMap { s -> Content.words(s.line.ur).map { it to s.line } }.filter { (w, _) -> w.length > 2 && (common[w] ?: -1) >= words * 0.9f && (w.length < 5 || w.dropLast(2) !in known) }.groupBy({ it.first }, { it.second })
+        return said.entries.sortedWith(compareBy({ it.value.size < 2 }, { common.getValue(it.key) })).take(most).mapNotNull { (w, l) -> Examples.spot(l[0].ur, w)?.let { Follow.cut(l[0], it) } }
+    }
 }
+/** How hard a recording is for one learner. */
+enum class Fit { EASY, RIGHT, STRETCH, HARD }
 
 /** Which recording to suggest next: the built-in ladder first, then library recordings that keep getting longer. */
 object Ladder {
@@ -33,15 +46,16 @@ object Ladder {
         (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
         // If none suits, short ones first.
         builtIn.filter { at(it) == null }.let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds + 20f * it.need(aim.common) / aim.words } }?.let { return it }
-        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0 }
+        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0L }
     }
-    /** The aim for this learner today. The level they gave is where it starts; how recordings go moves it. Every eighth day reaches further. */
-    fun aim(content: Content, library: List<Clip>, store: Store): Aim {
+    /** The aim for this learner today. The level they gave is where it starts; how recordings go moves it. Every eighth day reaches further, unless [reach] is off. */
+    fun aim(content: Content, library: List<Clip>, store: Store, reach: Boolean = true): Aim {
         val s = store.settings; val i = (if (s.level in 1..4) s.level else 3) - 1
         val clips = (content.clips + library).associateBy { it.id }
-        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0 }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
-        return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (store.day() % 8 == 7L) 1.4f else 1f).toInt(), content.common, s.lean)
+        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
+        return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, Quality.sink(store, content.doubts))
     }
+    const val REACH = 1.4f
     private val START_WORDS = floatArrayOf(800f, 1500f, 2600f, 5000f)
     private val START_SECONDS = floatArrayOf(10f, 18f, 30f, 60f)
     /** How many common words the learner knows, thought to be [w] until they found [c] easy or hard. One that needs few words and was still hard says most, unless it was long. */
@@ -54,12 +68,12 @@ object Ladder {
             null -> w
         }.coerceIn(700f, 8000f)
     }
-    /** Seconds: from [start], five more with each library recording finished, or less while they're under half a minute, faster or slower as the learner finds them easy or hard. For five recordings after a hard one the climb is gentle. */
+    /** Seconds: from [start], five more with each library recording finished, or less while they're under half a minute, faster or slower as the learner finds them easy or hard. For five recordings after a hard one the climb is gentle, even if some are easy. */
     fun goal(library: List<Clip>, finished: Map<String, Long>, heard: Map<String, Heard> = emptyMap(), start: Float = 30f): Float {
         val ids = library.map { it.id }.toSet(); var gentle = 0
         return finished.entries.filter { it.key.startsWith("clip:") }.map { it.key.removePrefix("clip:") to it.value }.sortedWith(compareBy({ it.second }, { it.first })).fold(start) { goal, (id, _) ->
             val h = heard[id]; val more = if (id in ids) minOf(5f, goal / 6) else 0f
-            val next = goal + (if (gentle > 0) minOf(more, 1f) else more) + (h?.shift ?: 0)
+            val next = goal + (if (gentle > 0) minOf(more, 1f) else more) + (h?.shift ?: 0).let { if (gentle > 0) minOf(it, 5) else it }
             gentle = if (h?.felt == Felt.HARD) 5 else maxOf(0, gentle - 1)
             next.coerceIn(minOf(15f, start), 300f)
         }

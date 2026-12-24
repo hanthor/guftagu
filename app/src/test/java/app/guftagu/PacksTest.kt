@@ -15,6 +15,15 @@ class PacksTest {
     @get:Rule val tmp = TemporaryFolder()
     private fun names(d: File) = d.list().orEmpty().toSet()
 
+    /** Which script a person wrote decides which one the learner is told to doubt. */
+    @Test fun hindiRecordingsSayWhichScriptIsMachineMade() {
+        for ((id, made) in listOf("a" to "Urdu script", "b" to "Devanagari")) {
+            val packs = Packs(tmp.newFolder()) { throw java.io.IOException() }
+            packs.install(pack(id = id, more = ""","changes":"Shortened. $made made by machine."""").inputStream())
+            assertTrue(packs.clips.isNotEmpty() && packs.clips.all { it.fromHindi == (id == "a") })
+        }
+    }
+
     @Test fun installReplaceReloadRemove() {
         val dir = tmp.newFolder(); val packs = Packs(dir)
         packs.install(pack().inputStream())
@@ -155,8 +164,44 @@ class PacksTest {
         assertEquals(listOf("a"), packs.installed.map { it.id }); assertTrue(d.wanted.isEmpty()); assertFalse(d.running); assertNull(d.problem)
     }
 
+    /** Names come with the app, better ones with the list of packs, and a damaged or older file changes nothing. */
+    @Test fun titlesArriveBesideTheList() {
+        fun names(v: Int, n: String) = "# version $v\nn1a | food | $n | نام | नाम\nn3b | law! | A rule | اصول | नियम\n"
+        val dir = tmp.newFolder(); val file = File(tmp.newFolder(), "q"); var there = names(2, "Rice at home"); var listed = there; var fetched = 0
+        fun phone(withApp: String?) = Packs(dir) { u -> if (u.endsWith("catalog.json")) catalog(made, titles = listed).byteInputStream() else if (u.endsWith("titles.txt")) { fetched++; there.byteInputStream() } else made.first { u.endsWith("/${it.first}.zip") }.third.inputStream() }
+            .let { p -> p.load(); p to Downloads(p, "https://example.org/catalog.json", file, titles = withApp, background = { it() }).also { it.load() } }
+        val (p, d) = phone(names(1, "Rice")); d.look(); d.get(d.left)
+        fun name(p: Packs) = p.clips.first { it.id == "n1a" }.name?.en
+        assertEquals("Rice at home", name(p)); assertTrue(p.clips.first { it.id == "n3b" }.held); assertNull(p.clips.first { it.id == "n2a" }.name); assertEquals(1, fetched)
+        val (again, _) = phone(names(1, "Rice")); assertEquals("kept for the next start, offline too", "Rice at home", name(again))
+        val (newer, d3) = phone(names(3, "Biryani")); assertEquals("a newer app wins", "Biryani", name(newer)); d3.look(); assertEquals("nothing older is fetched", 1, fetched); assertEquals("Biryani", name(newer))
+        listed = names(4, "Good"); there = names(4, "Tampered"); val (safe, d4) = phone(null); d4.look(); assertEquals("not what the list promised", "Rice at home", name(safe)); assertNull("and nobody is bothered with it", d4.problem)
+    }
+
+    @Test fun aPlaceIsKnownBeforeItsPackIsHere() {
+        val zip = numbered("a", "Lucknow", 1); val offers = catalog(listOf(Triple("a", "Uttar Pradesh", zip), Triple("b", "Delhi", zip), Triple("c", "Delhi", zip), Triple("d", "Bihar", zip)), mapOf("a" to "Ayodhya", "b" to "Central Delhi", "c" to "New Delhi"), 20)
+        val d = Downloads(Packs(tmp.newFolder()), "https://example.org/catalog.json", File(tmp.newFolder(), "q"), offers, background = { it() }).also { it.load() }
+        assertEquals("a pack from an older list has no places", listOf("Delhi" to 40, "Ayodhya" to 20), d.towns); assertEquals(listOf("b", "c"), d.from("Delhi").map { it.id }); assertTrue(d.from("Mau").isEmpty())
+    }
+
+    /** The titles the app is built with: whole, short, in the right scripts, and careful. */
+    @Test fun titlesAreInOrder() {
+        val text = File("../library/titles.txt").readText(); val l = Labels(text); val rows = text.lines().filter { it.isNotBlank() && it[0] != '#' }
+        assertTrue(l.version > 0); assertEquals("every line can be read, and none is there twice", rows.size, l.all.size)
+        val known = Labels.TOPICS.values.flatten().toSet() + Course.INTERESTS.values.flatten() + Labels.SENSITIVE + "people"
+        l.all.forEach { (id, t) -> assertTrue("$id ${t.name.en}", t.name.en.split(" ").size in 2..6); assertFalse("$id ${t.name.ur}", Regex("[A-Za-z\\u0900-\\u097f]").containsMatchIn(t.name.ur)); assertFalse("$id ${t.name.hi}", Regex("[A-Za-z\\u0600-\\u06ff]").containsMatchIn(t.name.hi)); assertTrue("$id ${t.tags - known}", known.containsAll(t.tags)) }
+        assertEquals("no two alike", l.all.size, l.all.values.map { it.name.en.lowercase() }.toSet().size)
+        val list = org.json.JSONObject(File("../library/catalog.json").readText()); val said = list.getJSONObject("titles")
+        assertEquals("run titles.py stamp", l.version, said.getInt("version")); assertEquals("run titles.py stamp", MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }, said.getString("sha256"))
+        val packs = list.getJSONArray("packs"); val words = Words(File("src/main/assets/urdu.txt").readText())
+        for (i in 0 until packs.length()) packs.getJSONObject(i).let { p -> val f = p.getJSONObject("from"); assertEquals(p.getString("id"), p.getInt("clips"), f.keys().asSequence().sumOf { f.getInt(it) }) }
+        val d = Downloads(Packs(tmp.newFolder()), "https://example.org/catalog.json", File(tmp.newFolder(), "q"), list.toString(), background = { it() }).also { it.load() }
+        println(d.towns); assertTrue(d.towns.size > 5); d.towns.forEach { (p, _) -> assertTrue("no Urdu for $p", Places.shown(p) in words) }
+        Course.INTERESTS.keys.forEach { println("$it: ${l.count(it)}") }
+    }
+
     companion object {
-        private const val CLIPS = """# xa | 1 | Cooking | Lucknow | Woman, 18-30 | 12.0
+        const val CLIPS = """# xa | 1 | Cooking | Lucknow | Woman, 18-30 | 12.0
 @ آپ کو کیا پکانا پسند ہے؟ | आपको क्या पकाना पसंद है?
 = 0.25 | 6.00 | مجھے بریانی پکانا بہت پسند ہے | मुझे बिरयानी पकाना बहुत पसंद है | | 
 = 6.10 | 11.80 | سب سے پہلے پیاز کو اچھی طرح بھونتی ہوں | सबसे पहले प्याज़ को अच्छी तरह भूनती हूँ | | 
@@ -166,13 +211,16 @@ class PacksTest {
 """
         /** A pack whose two recordings have ids of their own. */
         fun numbered(id: String, title: String, n: Int, version: Int = 1) = pack(id, version, title = title, clips = CLIPS.replace("# xa", "# n${n}a").replace("# xb", "# n${n}b"), sounds = "n${n}a" to "n${n}b")
-        fun catalog(packs: List<Triple<String, String, ByteArray>>) = """{"packs":[${packs.joinToString { (id, title, zip) ->
+        /** [from] says where each pack's recordings are from; [titles] is the file of titles beside the catalogue. */
+        fun catalog(packs: List<Triple<String, String, ByteArray>>, from: Map<String, String> = emptyMap(), clips: Int = 2, titles: String? = null) = """{"packs":[${packs.joinToString { (id, title, zip) ->
             val v = Regex("\"version\":(\\d+)").find(java.util.zip.ZipInputStream(zip.inputStream()).run { nextEntry; readBytes().decodeToString() })!!.groupValues[1]
-            """{"id":"$id","title":"$title","version":$v,"clips":2,"minutes":2,"bytes":${zip.size},"url":"$id.zip","sha256":"${MessageDigest.getInstance("SHA-256").digest(zip).joinToString("") { b -> "%02x".format(b) }}"}""" }}]}"""
-        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", sounds: Pair<String, String> = "xa" to "xb"): ByteArray {
+            """{"id":"$id","title":"$title","version":$v,"clips":$clips,${from[id]?.let { "\"from\":{\"$it\":$clips}," }.orEmpty()}"minutes":2,"bytes":${zip.size},"url":"$id.zip","sha256":"${sum(zip)}"}""" }}]${titles?.let { ""","titles":{"version":${Labels(it).version},"url":"titles.txt","sha256":"${sum(it.toByteArray())}"}""" }.orEmpty()}}"""
+        private fun sum(b: ByteArray) = MessageDigest.getInstance("SHA-256").digest(b).joinToString("") { "%02x".format(it) }
+        fun pack(id: String = "test", version: Int = 1, format: Int = 1, clips: String = CLIPS, extra: String? = null, drop: String = "", title: String = "Lucknow", more: String = "", sounds: Pair<String, String> = "xa" to "xb", all: List<String> = sounds.toList()): ByteArray {
             val out = ByteArrayOutputStream()
             ZipOutputStream(out).use { z ->
-                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"$title","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"}""", "clips.txt" to clips, "${sounds.first}.ogg" to "sound", "${sounds.second}.ogg" to "sound")
+                val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"$title","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"$more}""", "clips.txt" to clips)
+                all.forEach { files["$it.ogg"] = "sound" }
                 if (extra != null) files[extra] = "x"
                 (files - drop).forEach { (n, t) -> z.putNextEntry(ZipEntry(n)); z.write(t.toByteArray()) }
             }

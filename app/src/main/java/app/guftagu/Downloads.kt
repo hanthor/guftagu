@@ -10,37 +10,31 @@ import java.io.File
 import java.io.IOException
 import kotlin.concurrent.thread
 
-/** Everything from one place: what is on the phone, and what is still to get, corrected versions included. */
-data class Place(val title: String, val have: List<Pack>, val offers: List<Offer>, val left: List<Offer>) {
-    val clips get() = have.sumOf { it.clips.size }
-    /** Whether all that is left is newer versions of packs already here. */
-    val onlyUpdates get() = left.isNotEmpty() && left.all { o -> have.any { it.id == o.id } }
-}
-
 /**
  * The queue of packs being downloaded. It belongs to the app rather than a screen, so practice can go on meanwhile. What is still wanted
- * is kept in [file], so a queue cut short can be continued later. [bundled] is the catalogue the app was built with, for use before going online.
+ * is kept in [file], so a queue cut short can be continued later. [bundled] is the catalogue the app was built with and [titles] the recordings' titles, for use before going online.
  */
 class Downloads(private val packs: Packs, private val catalog: String, private val file: File, private val bundled: String? = null,
                 private val unmetered: () -> Boolean = { true }, private val mobile: () -> Boolean = { false }, private val now: () -> Long = System::currentTimeMillis,
-                private val background: (() -> Unit) -> Unit = { thread(block = it) }) {
+                private val titles: String? = null, private val background: (() -> Unit) -> Unit = { thread(block = it) }) : Downloading {
+    override val online get() = catalog.isNotEmpty()
     var offers by mutableStateOf<List<Offer>>(emptyList()); private set
     /** Ids of the packs asked for and not yet here. */
-    var wanted by mutableStateOf<List<String>>(emptyList()); private set
-    var running by mutableStateOf(false); private set
+    override var wanted by mutableStateOf<List<String>>(emptyList()); private set
+    override var running by mutableStateOf(false); private set
     var checking by mutableStateOf(false); private set
-    var current by mutableStateOf<Offer?>(null); private set
+    override var current by mutableStateOf<Offer?>(null); private set
     var part by mutableFloatStateOf(0f); private set
     /** What went wrong last, as a text from urdu.txt. */
-    var problem by mutableStateOf<String?>(null); private set
+    override var problem by mutableStateOf<String?>(null); private set
     private var batch by mutableStateOf(0L)
     private var checkedAt = 0L
     private var live = false
     private var loaded = false
     /** Whether a download now would use mobile data. */
-    val metered get() = mobile()
+    override val metered get() = mobile()
 
-    val places: List<Place> get() {
+    override val places: List<Place> get() {
         val here = packs.installed
         return (offers.map { it.title } + here.map { it.title }).distinct().map { t ->
             val of = offers.filter { it.title == t }
@@ -48,13 +42,19 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
         // Lucknow leads; it's what the app teaches.
         }.sortedWith(compareBy({ it.title != "Lucknow" }, { p -> -maxOf(p.offers.sumOf { it.clips }, p.clips) }))
     }
-    val left get() = offers.filter { !has(it) }
-    val queued get() = offers.filter { it.id in wanted }
+    override val left get() = offers.filter { !has(it) }
+    /** The places with enough recordings to choose from, the fullest first. */
+    override val towns: List<Pair<String, Int>> get() = (offers.filter { it.from.isNotEmpty() }.flatMap { it.from.entries.map { e -> e.key to e.value } } + packs.installed.filter { p -> offers.none { it.id == p.id && it.from.isNotEmpty() } }.flatMap { p -> p.clips.map { Places.of(it.sub) to 1 } })
+        .groupBy({ it.first }, { it.second }).mapValues { it.value.sum() }.filter { it.value >= Places.FEW }.toList().sortedByDescending { it.second }
+    /** The packs with anyone from [place] in them. */
+    override fun from(place: String) = offers.filter { place in it.from }
+    override val queued get() = offers.filter { it.id in wanted }
     /** How far the whole queue has come. */
-    val progress get() = if (batch <= 0) 0f else (1f - (queued.sumOf { it.bytes } - part * (current?.bytes ?: 0)) / batch).coerceIn(0f, 1f)
-    fun progress(p: Place): Float {
+    override val progress get() = if (batch <= 0) 0f else (1f - (queued.sumOf { it.bytes } - part * (current?.bytes ?: 0)) / batch).coerceIn(0f, 1f)
+    override fun progress(p: Place): Float {
         val total = p.offers.sumOf { it.bytes }.coerceAtLeast(1)
-        return (1f - (p.left.sumOf { it.bytes } - if (current in p.left) part * current!!.bytes else 0f) / total).coerceIn(0f, 1f)
+        val now = current   // Read once: the download changes it on another thread.
+        return (1f - (p.left.sumOf { it.bytes } - if (now != null && now in p.left) part * now.bytes else 0f) / total).coerceIn(0f, 1f)
     }
     private fun has(o: Offer) = packs.installed.any { it.id == o.id && it.version >= o.version }
 
@@ -62,6 +62,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     @Synchronized fun load() {
         if (loaded) return
         loaded = true
+        listOfNotNull(titles, runCatching { named.readText() }.getOrNull()).forEach(packs::label)
         val saved = runCatching { JSONObject(file.readText()) }.getOrNull()
         val known = listOfNotNull(bundled, saved?.optString("catalog")).flatMap { runCatching { packs.offers(catalog, it) }.getOrDefault(emptyList()) }
         offers = known.groupBy { it.id }.map { (_, v) -> v.maxBy { it.version } }
@@ -73,6 +74,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     private var text: String? = null
+    private val named = File(file.path + ".titles")
     private fun save() { runCatching { file.writeText(JSONObject().put("checked", checkedAt).put("catalog", text ?: "").put("wanted", JSONArray(wanted)).toString()) } }
 
     private fun check() {
@@ -80,16 +82,18 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
         try {
             val t = packs.catalog(catalog); val o = packs.offers(catalog, t)
             synchronized(this) { text = t; offers = o; checkedAt = now(); live = true; save() }
+            // Better names are nice to have; nothing waits for them.
+            runCatching { packs.titles(catalog, t)?.takeIf { it.version > packs.labels.version }?.let { val new = packs.fetch(it); if (packs.label(new)) named.writeText(new) } }
         } finally { checking = false }
     }
 
     /** Looks for new recordings, when the learner opens the page about them. */
-    fun look() {
+    override fun look() {
         if (checking || running || live && now() - checkedAt < 600_000) return
         background { problem = try { load(); check(); null } catch (e: Exception) { said(e).let { if (it == FAILED) "The library can't be reached right now." else it } } }
     }
 
-    fun get(list: List<Offer>) {
+    override fun get(list: List<Offer>) {
         synchronized(this) {
             val fresh = list.filter { it.id !in wanted && !has(it) }
             if (wanted.isEmpty()) batch = 0
@@ -101,7 +105,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     /** Leaves the rest of [list] undownloaded. What has already arrived stays. */
-    @Synchronized fun stop(list: List<Offer>) {
+    @Synchronized override fun stop(list: List<Offer>) {
         val gone = list.filter { it.id in wanted }
         batch -= gone.sumOf { it.bytes }; wanted = wanted - gone.map { it.id }.toSet()
         if (wanted.isEmpty()) problem = null
@@ -109,7 +113,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     /** Works through the queue; also picks it up again after a failure. */
-    fun go() {
+    override fun go() {
         synchronized(this) { if (running || wanted.isEmpty()) return; running = true; problem = null }
         background { work() }
     }
@@ -149,6 +153,8 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
             }
         }
     }
+
+    override fun said(e: Throwable) = Downloads.said(e)
 
     private class Stopped : RuntimeException()
 

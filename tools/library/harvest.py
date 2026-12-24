@@ -13,7 +13,7 @@ import argparse, collections, hashlib, http.client, io, json, os, re, shutil, su
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coverage, devanagari, nastaliq
+import caf, coverage, devanagari, nastaliq, titles
 
 FORMAT = 1
 MAX_BYTES = 45_000_000
@@ -205,13 +205,14 @@ def retext(paths, model):
 
 def catalog(folder, out=None, base=''):
     """Writes catalog.json, the list the app downloads. [base] is the address the packs are served from; empty means beside the list."""
-    packs = []
+    packs = []; out = out or os.path.join(folder, 'catalog.json')
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
-        b = open(os.path.join(folder, f), 'rb').read(); i = json.loads(zipfile.ZipFile(io.BytesIO(b)).read('pack.json'))
+        b = open(os.path.join(folder, f), 'rb').read(); z = zipfile.ZipFile(io.BytesIO(b)); i = json.loads(z.read('pack.json'))
+        places = collections.Counter(l.split('|')[3].strip() for l in z.read('clips.txt').decode('utf8').splitlines() if l.startswith('#'))
         name = f"{i['id']}-v{i['version']}.zip" if base else f   # a published name never changes its contents
-        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest()})
-    json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
+        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest(), 'from': dict(places.most_common())})
+    json.dump({'packs': packs} | titles.entry(out), open(out, 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
 def fetch(url, at_once=4, chunk=32 << 20):
     """Copies a download to standard output in order, a few parts at a time, asking again for any part that drops."""
@@ -305,7 +306,7 @@ def write(clips, pack, title, nastaliq_made, out):
                 'changes': 'Shortened, cleaned of noise and compressed. ' + ('Urdu script' if nastaliq_made else 'Devanagari') + ' made by machine.'}
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as zf:
             zf.writestr('pack.json', json.dumps(info, ensure_ascii=False, indent=1)); zf.writestr('clips.txt', '\n'.join(c[2] for c in part) + '\n')
-            for c in part: zf.write(c[3], f'{c[1]}.ogg')
+            for c in part: zf.write(c[3], c[1] + os.path.splitext(c[3])[1])
         print(path, info['clips'], 'clips', info['minutes'], 'min', os.path.getsize(path) // 1000, 'KB')
 
 def main():
@@ -321,6 +322,7 @@ def main():
     add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--unit', action='append', help='only topics of this unit of the course; repeat for more'); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
     add('--nastaliq', help='model from nastaliq.py, for recordings filed as Hindi')
     add('--skip', default='', help='file of recording ids to leave out, one per line')
+    add('--format', choices=['ogg', 'caf'], default='ogg', help='container for the Opus sound; the apps read only ogg so far')
     o = ap.parse_args(); model = devanagari.load(o.model); why = collections.Counter(); topics = collections.Counter(); chosen = []
     if o.nastaliq: globals()['NASTALIQ'] = nastaliq.load(o.nastaliq)
     want = {t for u in coverage.units() if u['id'] in o.unit for t in u['topics']} if o.unit else None
@@ -349,7 +351,12 @@ def main():
     work = tempfile.mkdtemp()
     def one(r):
         ident = 'x' + hashlib.sha1(r.id.encode()).hexdigest()[:10]; f = f'{work}/{ident}.ogg'
-        a, z = encode(r, f); return r, a, z, f
+        a, z = encode(r, f)
+        if o.format == 'caf':
+            with open(f, 'rb') as i: b = caf.from_ogg(i.read())
+            f = f'{work}/{ident}.caf'
+            with open(f, 'wb') as i: i.write(b)
+        return r, a, z, f
     with ThreadPoolExecutor(os.cpu_count()) as ex: done = list(ex.map(one, chosen))
     clips = []
     for r, a, z, f in done:
