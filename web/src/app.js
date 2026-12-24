@@ -200,7 +200,7 @@ function all() {
   page({ title: a.title, back: id ? `/theme/${id}` : '/' }, input, some, box); look()
 }
 /** Asks the finder, which reads the text of every recording beside the page. */
-const ask = q => { finding(); return finder(q) }
+function ask(q) { finding(); return finder(q) }
 /** Starts the finder. It takes a few seconds the first time, so tapping the search box does it already. */
 function finding() {
   if (finder) return
@@ -307,7 +307,7 @@ function sheet(w, line, from) {
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
     const show = () => {
       sound.stop(); shown.abort(); shown = new AbortController(); box.replaceChildren(...l.length === 0 ? [quiet('Nobody says this in the recordings you can hear now.')] : [h('p', { class: 'quiet' }, count(l.length)),
-        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id), text = scripts(e.line, { mark: e, split: true }); spoken(text, e, shown.signal); return h('div', { class: 'panel' }, text, bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
+        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id), text = scripts(e.line, { mark: web.marks(e.line, w.ur), split: true }); spoken(text, e, shown.signal); return h('div', { class: 'panel' }, text, bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
     }
     if (l.length > 3) other.append(button(tr('Other examples'), () => { at = at + 3 < l.length ? at + 3 : 0; show(); d.scrollTop = 0 }))
     show()

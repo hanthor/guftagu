@@ -6,10 +6,12 @@ import kotlin.math.abs
 object Follow {
     private val GROUPS = listOf("kqकخقکخ", "gगغگ", "cचछچ", "jzजझجذزضظ", "tटठतथتطٹ", "dडढदधدڈڑ", "nनणंँنں", "pfपफپف", "bबभب", "mमم", "rरر", "lलل", "sशषसسشصث")
     private val CLASS = GROUPS.flatMapIndexed { i, g -> g.map { it to 'a' + i } }.toMap()
-    private val WORD = Regex("\\S+")
     /** A word's consonants, alike in every script. */
     private fun bones(w: String) = w.lowercase().mapNotNull { CLASS[it] }.joinToString("")
-    private fun words(s: String) = WORD.findAll(s).toList()
+    /** Where the words of [s] are, between the spaces. */
+    internal fun words(s: String): List<IntRange> { val out = ArrayList<IntRange>(); var from = -1
+        for (i in 0..s.length) if (i == s.length || s[i] == ' ' || s[i] in '\t'..'\r') { if (from >= 0) out += from until i; from = -1 } else if (from < 0) from = i
+        return out }
 
     private fun apart(a: String, b: String): Int {
         var row = IntArray(b.length + 1) { it }
@@ -21,7 +23,7 @@ object Follow {
 
     /** For each word of [a], the words of [b] that say the same thing. Up to three words may answer to one. */
     fun match(a: String, b: String): List<IntRange> {
-        val x = words(a).map { bones(it.value) }; val y = words(b).map { bones(it.value) }
+        val x = words(a).map { bones(a.substring(it)) }; val y = words(b).map { bones(b.substring(it)) }
         if (x.isEmpty() || y.isEmpty()) return x.map { IntRange.EMPTY }
         val steps = listOf(1 to 1, 1 to 2, 2 to 1, 1 to 3, 3 to 1, 1 to 0, 0 to 1)
         val cost = Array(x.size + 1) { FloatArray(y.size + 1) { Float.MAX_VALUE } }
@@ -44,7 +46,7 @@ object Follow {
     /** The words of [line] at [part] of its Urdu, in every script it has, without the punctuation around them. */
     fun cut(line: Line, part: IntRange): Line {
         fun other(s: String): String {
-            val ranges = words(line.ur).filter { it.range.first in part }.mapNotNull { if (s.isEmpty()) null else range(line.ur, s, it.range.first) }
+            val ranges = words(line.ur).filter { it.first in part }.mapNotNull { if (s.isEmpty()) null else range(line.ur, s, it.first) }
             return if (ranges.isEmpty()) "" else s.substring(ranges.minOf { it.first }, ranges.maxOf { it.last } + 1)
         }
         fun bare(s: String) = s.trim { it in " ،۔؟!,।?.;:\"'“”‘’«»…" }
@@ -59,7 +61,7 @@ object Follow {
     /** For each word of [spoken], the part of [shown] that says it. Slow for long lines, so keep it while a line is being read. */
     fun map(spoken: String, shown: String): List<IntRange?> {
         val w = words(shown)
-        return if (spoken == shown) w.map { it.range } else match(spoken, shown).map { r -> if (r.isEmpty()) null else w[r.first].range.first..w[r.last].range.last }
+        return if (spoken == shown) w else match(spoken, shown).map { r -> if (r.isEmpty()) null else w[r.first].first..w[r.last].last }
     }
-    fun pick(spoken: String, map: List<IntRange?>, at: Int): IntRange? = map.getOrNull(words(spoken).indexOfLast { it.range.first <= at })
+    fun pick(spoken: String, map: List<IntRange?>, at: Int): IntRange? = map.getOrNull(words(spoken).indexOfLast { it.first <= at })
 }
