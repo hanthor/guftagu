@@ -562,7 +562,7 @@ spell | بے چینی | बेचैनी
 spell | اسمارٹ فون | स्मार्टफ़ोन
 spell | کی بورڈ | कीबोर्ड
 spell | پیلی بھیت | पीलीभीत
-spell | پرتیک | प्रत्येक
+spell | پرتییک | प्रत्येक
 spell | کارروائی | कार्रवाई
 spell | اسٹرابیری | स्टराबीरी
 spell | رینو | रेणु
@@ -751,6 +751,7 @@ loan | میڈیم | मीडियम | medium
 loan | وارنٹی | वारंटी | warranty
 loan | گارنٹی | गारंटी | guarantee
 loan | بلیک | ब्लैक | black
+loan | بلیو | ब्लू | blue
 loan | بٹ | बट | but
 loan | کیئر | केयर | care
 loan | ویج | वेज | vegetarian (food)
