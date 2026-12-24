@@ -49,7 +49,7 @@ class KeptTest {
         assertTrue(Meanings.explains(Meanings.of(Line("تشریف", "तशरीफ़", "tashreef", ""), line, content, words).phrase!!.line.note, "tashreef"))
         assertEquals(Meaning(), Meanings.of(Line("قسطنطنیہ", "", "", ""), Line("قسطنطنیہ", "", "", ""), content, words))
         assertNull(Meanings.of(Line("ہے", "है", "hai", ""), line, content, words).phrase, "too common to explain anything")
-        content.stories.flatMap { it.vocab }.forEach { assertTrue(Meanings.of(it, it, content, words).exact, it.ro) }
+        content.allStories.flatMap { it.vocab }.forEach { assertTrue(Meanings.of(it, it, content, words).exact, it.ro) }
     }
 
     @Test fun laterItIsSomeoneElse() {
