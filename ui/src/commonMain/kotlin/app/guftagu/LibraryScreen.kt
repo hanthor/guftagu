@@ -27,19 +27,8 @@ import kotlinx.coroutines.withContext
 
 private val LENGTHS = listOf("Under 20 s" to 0f..20f, "20–45 s" to 20f..45f, "45–90 s" to 45f..90f, "Over 90 s" to 90f..1e6f)
 private fun band(c: Clip) = LENGTHS.indexOfFirst { c.seconds < it.second.endInclusive }
-/** The theme for recordings that no unit of the course covers. */
-private const val OTHER = "other"
-
-/** A theme's recordings, or all of them if [theme] is blank: the app's own and the downloaded ones together. */
-private fun about(env: Env, theme: String): List<Clip> {
-    val course = env.content.course
-    val unit = course.find { it.id == theme }
-    return when {
-        theme.isEmpty() -> env.clipsBuiltIn + env.library
-        unit != null -> env.clipsBuiltIn.filter { it.id in unit.clips } + unit.recordings(env.library)
-        else -> { val known = course.flatMap { it.topics }.toSet(); env.library.filter { it.title !in known } }
-    }.sortedBy { it.seconds }
-}
+/** A theme's recordings, or all of them if [theme] is blank. */
+private fun about(env: Env, theme: String) = Course.about(env.content, env.clipsBuiltIn, env.library, theme)
 
 @Composable private fun count(clips: Int) = if (clips == 1) tr("1 recording") else tr("%d recordings", clips)
 @Composable private fun amount(clips: Int, minutes: Int) = count(clips) + " · " + if (minutes == 1) tr("1 minute") else if (minutes < 120) tr("%d minutes", minutes) else tr("%d hours", minutes / 60)
@@ -138,11 +127,11 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         }
     }
     val aim = remember(env.library, s.finished.toMap()) { env.aim }
-    val next = (listOf(Course.plan(env.content, env.library, s).clip) + Course.set(all, aim, s.past(), s.day(), 3)).filter { !heard(it) }.distinctBy { it.id }.take(3)
+    val next = Course.ahead(Course.plan(env.content, env.library, s).clip, all, aim, s)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim) }
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-    (env.content.course.map { it.id to it.title } + (OTHER to "Everything else")).forEach { (id, title) ->
+    (env.content.course.map { it.id to it.title } + (Course.OTHER to "Everything else")).forEach { (id, title) ->
         val list = about(env, id)
         if (list.isNotEmpty()) Entry(title, null, count(list.size) + list.count(::heard).let { if (it == 0) "" else " · " + tr("%d heard", it) }, list.all(::heard)) { open("library:$id") }
     }

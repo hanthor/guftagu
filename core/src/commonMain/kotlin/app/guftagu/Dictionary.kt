@@ -3,10 +3,21 @@ package app.guftagu
 import kotlin.math.ln
 
 /** One meaning, in English. [label] says if it is rude, old, bookish and so on, or is empty. */
-data class Sense(val text: String, val label: String) { val rude get() = label in Dictionary.RUDE }
+data class Sense(val text: String, val label: String) {
+    val rude get() = label in Dictionary.RUDE
+    /** With its label, as shown. */
+    val shown get() = text + (NAMES[label]?.let { " ($it)" } ?: "")
+    private companion object { val NAMES = mapOf("vulgar" to "vulgar", "slur" to "a slur", "insult" to "an insult", "old" to "old", "rare" to "rare", "slang" to "slang", "bookish" to "bookish", "casual" to "casual", "local" to "in some places", "image" to "not literally", "polite" to "polite") }
+}
 
 /** What a word is as one part of speech. [kind] is Wiktionary's, shortened; [gender] is m, f, mf or empty. [hi] and [ur] are its other forms, the ones met most first. */
 class Part(val kind: String, val gender: String, val senses: List<Sense>, val hi: List<String>, val ur: List<String>) {
+    /** The part of speech in plain words. */
+    val called get() = when (kind) {
+        "n" -> when (gender) { "m" -> "Noun, masculine"; "f" -> "Noun, feminine"; "mf" -> "Noun, masculine or feminine"; else -> "Noun" }
+        "v" -> "Verb"; "adj" -> "Adjective"; "adv" -> "Adverb"; "pron" -> "Pronoun"; "post" -> "Comes after a noun"; "conj" -> "Joining word"; "num" -> "Number"
+        "intj" -> "Exclamation"; "name" -> "Name"; "phrase" -> "Set phrase"; "suf" -> "Word ending"; "loan" -> "English word"; else -> "Small word"
+    }
     /** Up to six other forms in Devanagari, leaving out spellings that only lack a dot. */
     fun shown(head: Line): List<String> {
         val best = LinkedHashMap<String, String>(); val own = Dictionary.hiKey(head.hi).replace("़", "")

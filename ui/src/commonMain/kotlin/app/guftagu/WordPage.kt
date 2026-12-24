@@ -28,12 +28,7 @@ import kotlinx.coroutines.withContext
 class Steps(simple: Boolean = false, english: Boolean = false) { var simple by mutableStateOf(simple); var english by mutableStateOf(english) }
 
 /** A part of speech in plain words. */
-@Composable fun kind(p: Part) = when (p.kind) {
-    "n" -> tr(when (p.gender) { "m" -> "Noun, masculine"; "f" -> "Noun, feminine"; "mf" -> "Noun, masculine or feminine"; else -> "Noun" })
-    "v" -> tr("Verb"); "adj" -> tr("Adjective"); "adv" -> tr("Adverb"); "pron" -> tr("Pronoun"); "post" -> tr("Comes after a noun"); "conj" -> tr("Joining word"); "num" -> tr("Number")
-    "intj" -> tr("Exclamation"); "name" -> tr("Name"); "phrase" -> tr("Set phrase"); "suf" -> tr("Word ending"); "loan" -> tr("English word"); else -> tr("Small word")
-}
-private val LABELS = mapOf("vulgar" to "vulgar", "slur" to "a slur", "insult" to "an insult", "old" to "old", "rare" to "rare", "slang" to "slang", "bookish" to "bookish", "casual" to "casual", "local" to "in some places", "image" to "not literally", "polite" to "polite")
+@Composable fun kind(p: Part) = tr(p.called)
 
 /** The meanings in English: the main ones, unless something better has been said [first], and the rest at a tap. */
 @Composable fun Senses(f: Found, first: Boolean = true) {
@@ -42,7 +37,7 @@ private val LABELS = mapOf("vulgar" to "vulgar", "slur" to "a slur", "insult" to
     parts.forEachIndexed { i, p ->
         if (f.parts.size > 1) Text(kind(p), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
         p.senses.take(if (all) 9 else if (i == 0) 3 else 1).forEachIndexed { n, s ->
-            Text((if (p.senses.size > 1) "${n + 1}. " else "") + s.text + (LABELS[s.label]?.let { " ($it)" } ?: ""), style = if (i == 0 && n == 0) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge)
+            Text((if (p.senses.size > 1) "${n + 1}. " else "") + s.shown, style = if (i == 0 && n == 0) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge)
         }
     }
     if (!all && (!first || f.parts.size > 2 || f.parts[0].senses.size > 3 || (f.parts.getOrNull(1)?.senses?.size ?: 0) > 1)) TextButton({ all = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("More meanings")) }

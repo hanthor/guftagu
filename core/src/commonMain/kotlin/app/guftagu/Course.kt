@@ -66,11 +66,33 @@ object Course {
         val level = store.settings.level; val start = done.values.none { it < today }
         val turn = if (level == 1) listOf(talks to of("talk")) else if (today % 2 == 1L || start || level == 2 && today % 4 != 0L) listOf(talks to of("talk"), topics to of("topic")) else listOf(topics to of("topic"), talks to of("talk"))
         val work = (talks + topics).firstOrNull { done[it] == today } ?: turn.firstNotNullOfOrNull { pick(it.first, it.second) } ?: again(turn[0].first)
+        val got = recording(content, library, store, unit)
+        return DayPlan(unit, got.clip, work, pick(stories, of("story")) ?: again(stories), got)
+    }
+
+    /** Today's recording for [store]'s learner, and why it was chosen. Without a [unit] the app's own come in order of length. */
+    fun recording(content: Content, library: List<Clip>, store: Store, unit: CourseUnit?): Pick {
         val aim = Ladder.aim(content, library, store)
-        val got = Course.pick(content, library, unit, done, today, store.heard, aim, store.settings.interests)
+        val got = pick(content, library, unit, store.past(), store.day(), store.heard, aim, store.settings.interests)
         // On a day that reaches further, say so rather than call it their level.
         val hard = !Ladder.aim(content, library, store, reach = false).suits(got.clip)
-        return DayPlan(unit, got.clip, work, pick(stories, of("story")) ?: again(stories), if (hard && aim.suits(got.clip) && got.why in listOf(Why.UNIT, Why.LEVEL)) got.copy(why = Why.STRETCH) else got)
+        return if (hard && aim.suits(got.clip) && got.why in listOf(Why.UNIT, Why.LEVEL)) got.copy(why = Why.STRETCH) else got
+    }
+
+    /** Up to three to go on with, new to the learner: [first], today's, and then the best of [all]. */
+    fun ahead(first: Clip, all: List<Clip>, aim: Aim, store: Store): List<Clip> =
+        (listOf(first) + set(all, aim, store.past(), store.day(), 3)).filter { "clip:${it.id}" !in store.finished }.distinctBy { it.id }.take(3)
+
+    /** The theme for recordings that no unit covers. */
+    const val OTHER = "other"
+    /** A theme's recordings, or all of them if [theme] is blank: the app's own, [built], and the downloaded ones together. */
+    fun about(content: Content, built: List<Clip>, library: List<Clip>, theme: String): List<Clip> {
+        val unit = content.course.find { it.id == theme }
+        return when {
+            theme.isEmpty() -> built + library
+            unit != null -> built.filter { it.id in unit.clips } + unit.recordings(library)
+            else -> { val known = content.course.flatMap { it.topics }.toSet(); library.filter { it.title !in known } }
+        }.sortedBy { it.seconds }
     }
 
     /**
