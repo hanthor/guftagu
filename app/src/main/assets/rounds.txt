@@ -1,0 +1,183 @@
+# guests
+= مہمان آئیں تو آپ ان کی خاطر کیسے {کرتے/کرتی} ہیں؟ | मेहमान आएँ तो आप उनकी ख़ातिर कैसे {करते/करती} हैं? | mehmaan aayein to aap unki khaatir kaise {karte/karti} hain? | How do you look after guests who come to your home?
+@ آپ اپنے مہمانوں کی ضیافت کیسے کرتے ہیں؟ آپ لوگوں کے لیے کون سی چیزیں پکانا پسند کرتے ہیں؟
+# dishes
+= آپ برتن کیسے {دھوتے/دھوتی} ہیں؟ چکنائی کیسے چھڑاتے ہیں؟ | आप बर्तन कैसे {धोते/धोती} हैं? चिकनाई कैसे छुड़ाते हैं? | aap bartan kaise {dhote/dhoti} hain? chiknaai kaise chhudaate hain? | How do you wash the dishes? How do you get the grease off?
+@ برتن دھونے کے عمل کی وضاحت کریں؟ آپ تیل والے برتن صاف کرنے کے لیے کیا استعمال کرتے ہیں؟
+# laundry
+= آپ کپڑے کیسے {دھوتے/دھوتی} اور {سکھاتے/سکھاتی} ہیں؟ | आप कपड़े कैसे {धोते/धोती} और {सुखाते/सुखाती} हैं? | aap kapde kaise {dhote/dhoti} aur {sukhaate/sukhaati} hain? | How do you wash and dry your clothes?
+@ آپ کپڑے دھونے کے لیے کیا کرتے ہیں اور آپ انھیں مختلف حالات میں کیسے خشک کرتے ہیں؟ آپ کس طرح اس بات کو یقینی بناتے ہیں کہ آپ بہت زیادہ پانی ضائع نہ کریں؟
+# water
+= دن بھر میں آپ کو پانی کس کس کام کے لیے چاہیے؟ | दिन भर में आपको पानी किस-किस काम के लिए चाहिए? | din bhar mein aapko paani kis kis kaam ke liye chaahiye? | What do you need water for in the course of a day?
+@ وہ کون سی مختلف چیزیں ہیں جن کے لیے آپ کو دن بھر پانی کی ضرورت پڑتی ہے؟
+# gas
+= گیس کے سلنڈر پر کھانا پکاتے وقت کیا احتیاط کرنی چاہیے؟ | गैस के सिलिंडर पर खाना पकाते वक़्त क्या एहतियात करनी चाहिए? | gas ke cylinder par khaana pakaate waqt kya ehtiyaat karni chaahiye? | What should you be careful about when you cook on a gas cylinder?
+@ کیا آپ ہمیں گھر میں کھانا پکانے کے لیے ایل پی جی سلنڈر کا استعمال کرتے وقت اختیار کی جانے والی حفاظتی احتیاطی تدابیر کے بارے میں بتا سکتے ہیں؟
+# birds
+= آپ کے یہاں کون سے پرندے نظر آتے ہیں؟ آپ کو کون سا پسند ہے؟ | आपके यहाँ कौन से परिंदे नज़र आते हैं? आपको कौन सा पसंद है? | aapke yahaan kaun se parinde nazar aate hain? aapko kaun sa pasand hai? | Which birds do you see where you live? Which do you like?
+@ اس علاقے میں اکثر دیکھے جانے والے پرندے کون سے ہیں؟ آپ کی پسندیدہ قسم کا پرندہ کون سا ہے اور کیوں؟
+# nearby
+= آپ آس پاس کے قصبوں یا گاؤں میں کب اور کس کام سے {جاتے/جاتی} ہیں؟ | आप आस-पास के क़स्बों या गाँवों में कब और किस काम से {जाते/जाती} हैं? | aap aas-paas ke qasbon ya gaanvon mein kab aur kis kaam se {jaate/jaati} hain? | When do you go to the towns or villages nearby, and what for?
+@ آپ آس پاس کے قصبوں / دیہاتوں میں کتنی بار جاتے ہیں اور کن مقاصد کے لیے جاتے ہیں؟
+# hills
+= کبھی پہاڑ پر چڑھے ہیں؟ وہ سفر کیسا رہا؟ | कभी पहाड़ पर चढ़े हैं? वह सफ़र कैसा रहा? | kabhi pahaad par chadhe hain? woh safar kaisa raha? | Have you ever climbed a mountain? How was the trip?
+@ کیا آپ چڑھنے کے ایک یادگار سفر یا ایڈونچر کی وضاحت کر سکتے ہیں جس پر آپ گئے ہیں؟ آپ نے وہاں کیا سیکھا؟ کیا آپ اپنے کسی خوف پر قابو پا چکے ہیں؟
+# bestplace
+= آپ کا اب تک کا سب سے خوبصورت پیدل سفر کون سا رہا؟ | आपका अब तक का सबसे ख़ूबसूरत पैदल सफ़र कौन सा रहा? | aapka ab tak ka sabse khoobsoorat paidal safar kaun sa raha? | What is the most beautiful walk or hike you've been on?
+@ آپ کی اب تک کی سب سے خوبصورت ہائیک کون سی رہی ہے؟ ہمیں اپنے تجربے کے بارے میں بتائیں۔ کیا آپ کو کوئی خاص غروب آفتاب / طلوع آفتاب یاد ہے؟
+# walking
+= پیدل گھومنے کے لیے آپ کو کون سی جگہ سب سے اچھی لگتی ہے؟ | पैदल घूमने के लिए आपको कौन सी जगह सबसे अच्छी लगती है? | paidal ghoomne ke liye aapko kaun si jagah sabse achchhi lagti hai? | Where do you like walking most?
+@ پیدل سفر کرنے کے لیے آپ کا پسندیدہ خطہ کون سا ہے (مثلا، پہاڑ، جنگل، ساحل)؟ آپ کو برفیلے پہاڑوں/گھنے جنگل/پہاڑوں پر غروب آفتاب کے بارے میں کیا پسند ہے؟
+# petrol
+= پٹرول مہنگا ہونے سے آپ کے آنے جانے پر کیا فرق پڑا؟ | पेट्रोल महँगा होने से आपके आने-जाने पर क्या फ़र्क़ पड़ा? | petrol mehnga hone se aapke aane-jaane par kya farq pada? | What difference has dearer petrol made to how you get about?
+@ کیا پٹرول کی بڑھتی ہوئی قیمت نے آپ کےلیے بائیکنگ کو متاثر کیا ہے؟ کیا آپ کے خیال میں ایندھن کا زیادہ استعمال ماحول کے لیے نقصان دہ ہے؟
+# ready
+= کھانا پکانے سے پہلے آپ کیا کیا تیار کر کے {رکھتے/رکھتی} ہیں؟ | खाना पकाने से पहले आप क्या-क्या तैयार करके {रखते/रखती} हैं? | khaana pakaane se pehle aap kya kya taiyaar karke {rakhte/rakhti} hain? | What do you get ready before you start to cook?
+@ کھانا پکانا شروع کرنے سے پہلے آپ کون سے اجزاء تیار رکھتے ہیں ( کٹی ہوئی سبزیاں، مصالحہ وغیرہ)
+# visitors
+= باہر سے آئے لوگوں سے بات کرنا آپ کو کیسا لگتا ہے؟ | बाहर से आए लोगों से बात करना आपको कैसा लगता है? | baahar se aaye logon se baat karna aapko kaisa lagta hai? | How do you like talking to travellers from elsewhere?
+@ کیا آپ سیاحوں کے ساتھ بات چیت کرنا پسند کرتے ہیں؟ کیا آپ محسوس کرتے ہیں کہ ان تعاملات کے ساتھ آپ کے علم میں اضافہ ہوتا ہے؟
+# drawing
+= جو ابھی ڈرائنگ شروع کر رہا ہے، اسے آپ کیا مشورہ دیں گے؟ | जो अभी ड्रॉइंग शुरू कर रहा है, उसे आप क्या मशवरा देंगे? | jo abhi drawing shuru kar raha hai, use aap kya mashwara denge? | What advice would you give someone who's just starting to draw?
+@ آپ کسی ایسے شخص کے لیے کیا مشورہ دیں گے جو ابھی ڈرائنگ کی شروعات کر رہا ہے اور اپنی صلاحیتوں کو بہتر بنانا چاہتا ہے؟
+# ingredient
+= آپ کے کھانے میں کون سی چیز سب سے زیادہ پڑتی ہے؟ | आपके खाने में कौन सी चीज़ सबसे ज़्यादा पड़ती है? | aapke khaane mein kaun si cheez sabse zyaada padti hai? | Which ingredient goes into your cooking most?
+@ ایسا کون سا نفیس جز ہے جو آپ نے کسی ترکیب میں سب سے زیادہ استعمال کیا ہے؟
+# longtrip
+= بائک سے لمبے سفر پر جانا ہو تو کیا تیاری کرنی چاہیے؟ ساتھ کیا رکھنا چاہیے؟ | बाइक से लंबे सफ़र पर जाना हो तो क्या तैयारी करनी चाहिए? साथ क्या रखना चाहिए? | bike se lambe safar par jaana ho to kya taiyaari karni chaahiye? saath kya rakhna chaahiye? | How should you get ready for a long trip by motorbike? What should you take?
+@ آپ ایک طویل بائیکنگ ٹرپ یا ٹور کی تیاری کیسے کرتے ہیں؟ کچھ چیزیں کیا ہیں جو آپ اپنے ساتھ لے جاتے ہیں؟
+# apps
+= آپ فون پر سب سے زیادہ کیا استعمال {کرتے/کرتی} ہیں؟ اسمارٹ فون کے فائدے اور نقصان کیا ہیں؟ | आप फ़ोन पर सबसे ज़्यादा क्या इस्तेमाल {करते/करती} हैं? स्मार्टफ़ोन के फ़ायदे और नुक़सान क्या हैं? | aap phone par sabse zyaada kya istemaal {karte/karti} hain? smartphone ke faayde aur nuqsaan kya hain? | What do you use most on your phone? What's good and bad about smartphones?
+@ ان دنوں سب سے زیادہ استعمال ہونے والی ایپس کون سی ہیں؟ اسمارٹ فونز کے کچھ فوائد اور نقصانات کیا ہیں جو آپ نے نوٹ کیے ہیں؟
+# matters
+= زندگی میں آپ کے لیے سب سے ضروری چیز کیا ہے؟ | ज़िंदगी में आपके लिए सबसे ज़रूरी चीज़ क्या है? | zindagi mein aapke liye sabse zaroori cheez kya hai? | What matters most to you in life?
+@ آپ زندگی میں سب سے زیادہ کس چیز کو اہمیت دیتے ہیں؟
+# baby
+= بچہ پیدا ہونے کے بعد پہلے سال میں کون کون سی رسمیں ہوتی ہیں؟ | बच्चा पैदा होने के बाद पहले साल में कौन-कौन सी रस्में होती हैं? | bachcha paida hone ke baad pehle saal mein kaun kaun si rasmein hoti hain? | What customs are there in a baby's first year?
+@ نوزائیدہ بچے کے لیے اس کے پہلے سال کے دوران کیا مختلف رسومات ادا کی جاتی ہیں؟
+# aliens
+= کیا آپ کو لگتا ہے کہ کسی اور دنیا میں بھی لوگ رہتے ہیں؟ | क्या आपको लगता है कि किसी और दुनिया में भी लोग रहते हैं? | kya aapko lagta hai ki kisi aur duniya mein bhi log rehte hain? | Do you think there's life on other worlds?
+@ کیا آپ کو لگتا ہے کہ دوسرے سیاروں پر بیرونی زندگی ہے؟ کیوں؟ کچھ دل چسپ نظریات کیا ہیں جو آپ نے اس کے بارے میں جانے ہیں؟
+# handmade
+= کیا آپ نے کبھی کسی کو اپنے ہاتھ کی بنی چیز تحفے میں دی ہے؟ | क्या आपने कभी किसी को अपने हाथ की बनी चीज़ तोहफ़े में दी है? | kya aapne kabhi kisi ko apne haath ki bani cheez tohfe mein di hai? | Have you ever given someone something you made by hand?
+@ کیا آپ نے کسی کو پینٹنگ یا ہاتھ سے بنا کارڈ گفٹ کیا ہے؟ اگر ہاں تو مزید بتائیں۔ ہاتھ سے بنی چیزوں کی زیادہ جذباتی قدر کیوں ہوتی ہے؟
+# drinks
+= آپ گھر میں پینے کے لیے کیا کیا {بناتے/بناتی} ہیں؟ | आप घर में पीने के लिए क्या-क्या {बनाते/बनाती} हैं? | aap ghar mein peene ke liye kya kya {banaate/banaati} hain? | What do you make to drink at home?
+@ آپ گھر میں کون سے مختلف مشروبات بناتے ہیں؟
+# videogames
+= آپ نے کون سے ویڈیو گیم کھیلے ہیں؟ ان میں کیا مزہ آتا ہے؟ | आपने कौन से वीडियो गेम खेले हैं? उनमें क्या मज़ा आता है? | aapne kaun se video game khele hain? unmein kya maza aata hai? | Which video games have you played? What's fun about them?
+@ کیا آپ ویڈیو گیمز سے واقف ہیں؟ کچھ ویڈیو گیمز کیا ہیں جو آپ نے کھیلے ہیں؟ آپ انھیں کیوں پسند کرتے ہیں؟
+# utensils
+= آپ کے باورچی خانے میں کون کون سے برتن ہیں؟ کون سا کس کام آتا ہے؟ | आपके बावर्ची-ख़ाने में कौन-कौन से बर्तन हैं? कौन सा किस काम आता है? | aapke baawarchi-khaane mein kaun kaun se bartan hain? kaun sa kis kaam aata hai? | What pots and utensils are in your kitchen? What is each one for?
+@ کیا آپ اپنے باورچی خانے میں موجود مختلف برتنوں کی وضاحت کرسکتے ہیں اور ان میں سے ہر ایک کس کے لیے استعمال ہوتا ہے؟
+# sayings
+= روز کی بات چیت میں لوگ کون سے محاورے بولتے ہیں؟ | रोज़ की बातचीत में लोग कौन से मुहावरे बोलते हैं? | roz ki baat-cheet mein log kaun se muhaavre bolte hain? | Which sayings do people use in everyday talk?
+@ اردو زبان میں کچھ عام جملے اور محاورے کون سے ہیں جو روزمرہ کی گفتگو میں استعمال ہوتے ہیں؟
+# changing
+= وقت کے ساتھ بولی کیسے بدل جاتی ہے؟ آپ نے کیا بدلتے دیکھا ہے؟ | वक़्त के साथ बोली कैसे बदल जाती है? आपने क्या बदलते देखा है? | waqt ke saath boli kaise badal jaati hai? aapne kya badalte dekha hai? | How does the way people speak change over time? What have you seen change?
+@ وقت کے ساتھ زبان کیسے بدل جاتی ہے، اور آپ نے کن تبدیلیوں کو دیکھا ہے؟
+# elsewhere
+= کبھی ایسی جگہ گئے ہیں جہاں کی زبان بالکل الگ ہو؟ کام کیسے چلایا؟ | कभी ऐसी जगह गए हैं जहाँ की ज़बान बिल्कुल अलग हो? काम कैसे चलाया? | kabhi aisi jagah gaye hain jahaan ki zabaan bilkul alag ho? kaam kaise chalaaya? | Have you been somewhere with a completely different language? How did you manage?
+@ کیا آپ نے کبھی کسی ایسی جگہ کا سفر کیا ہے جس کی زبان اور ثقافت بالکل مختلف ہو؟ اگر ایسا ہے تو، آپ نے بات چیت اور موافقت کیسے کی؟
+# kitchen
+= آپ کے باورچی خانے میں بجلی کی کون سی چیزیں ہیں؟ پہلے کام کیسے ہوتا تھا؟ | आपके बावर्ची-ख़ाने में बिजली की कौन सी चीज़ें हैं? पहले काम कैसे होता था? | aapke baawarchi-khaane mein bijli ki kaun si cheezein hain? pehle kaam kaise hota tha? | What electrical things are in your kitchen? How was it done before?
+@ آپ کے باورچی خانے میں بجلی کے آلات کیا ہیں؟ یہ تجربہ پرانے دنوں سے کیسے مختلف ہے جب اس طرح کے آلات قابل استعمال نہیں تھے؟ (مکسر، گرائنڈر، گیس سلنڈر، اوون)؟
+# dreambike
+= آپ کی پسند کی بائک یا گاڑی کون سی ہے؟ | आपकी पसंद की बाइक या गाड़ी कौन सी है? | aapki pasand ki bike ya gaadi kaun si hai? | Which motorbike or car would you love to have?
+@ آپ کی پسندیدہ بائکیں کون سی ہیں؟ آپ کے پاس کون سی ہے اور آپ کی ڈریم بائیک کون سی ہے؟ بائیک کے سفر کے لیے کون سی بائک آرام دہ ہیں؟
+# companion
+= آپ کس کے ساتھ سفر کرنا {چاہیں گے/چاہیں گی}؟ کیوں؟ | आप किसके साथ सफ़र करना {चाहेंगे/चाहेंगी}? क्यों? | aap kiske saath safar karna {chaahenge/chaahengi}? kyon? | Who would you like to travel with? Why?
+@ آپ کس کے ساتھ سفر کرنا چاہیں گے؟ کیوں؟
+# business
+= آپ کے علاقے میں کون سا نیا کام یا دکان چل سکتی ہے؟ کیوں؟ | आपके इलाक़े में कौन सा नया काम या दुकान चल सकती है? क्यों? | aapke ilaaqe mein kaun sa naya kaam ya dukaan chal sakti hai? kyon? | What new business could do well in your area? Why?
+@ آپ کے علاقے میں کون سے نئے کاروبار شروع کیے جا سکتے ہیں اور کیوں؟ اگر آپ کوئی کاروبار شروع کرنا چاہتے ہیں، تو وہ کیا ہوگا؟ کیوں؟
+# poem
+= کیا آپ نے کبھی کسی کے لیے کچھ لکھا ہے؟ ان کو کیسا لگا؟ | क्या आपने कभी किसी के लिए कुछ लिखा है? उनको कैसा लगा? | kya aapne kabhi kisi ke liye kuchh likha hai? unko kaisa laga? | Have you ever written something for someone? How did they like it?
+@ کیا آپ نے تحفے کے طور پر کسی کے لیے کوئی نثر/شاعری لکھی ہے؟ انہیں یہ کیسا لگا؟
+# learning
+= آپ نے یہ زبان کیسے سیکھی؟ کیسا تجربہ رہا؟ | आपने यह ज़बान कैसे सीखी? कैसा तजुर्बा रहा? | aapne yeh zabaan kaise seekhi? kaisa tajurba raha? | How did you learn this language? How has it been?
+@ آپ نے اردو کیسے سیکھی، اور زبان کے ساتھ آپ کا تجربہ کیا رہا ہے؟
+# easyhard
+= کون سا کھانا بنانا آسان ہے اور کون سا مشکل؟ | कौन सा खाना बनाना आसान है और कौन सा मुश्किल? | kaun sa khaana banaana aasaan hai aur kaun sa mushkil? | Which dish is easy to make, and which is hard?
+@ مختلف کھانوں کو پکانے کے اپنے تجربے کو بیان کریں؟ کون سا کھانا پکانا آسان یا مشکل ہے؟
+# recipe
+= آپ کی سب سے پسند کی ڈش کون سی ہے؟ اس میں ایسی کیا بات ہے؟ | आपकी सबसे पसंद की डिश कौन सी है? उसमें ऐसी क्या बात है? | aapki sabse pasand ki dish kaun si hai? usmein aisi kya baat hai? | What's your all-time favourite recipe? What's so good about it?
+@ آپ کی ہر وقت کی پسندیدہ ترکیب کیا ہے، اور آپ اسے اتنا کیوں پسند کرتے ہیں؟
+# firstdish
+= آپ نے پہلی بار خود کیا بنایا تھا؟ کس کے کہنے پر؟ | आपने पहली बार ख़ुद क्या बनाया था? किसके कहने पर? | aapne pehli baar khud kya banaaya tha? kiske kehne par? | What did you first cook by yourself? Who or what got you to do it?
+@ کیا آپ نے کبھی شروع سے کوئی ڈش بنائی ہے، اور اگر ایسا ہے، تو آپ کو ایسا کرنے کے لیے کس چیز نے متاثر کیا؟
+# photos
+= فوٹو کھینچنے میں آپ کو کیا اچھا لگتا ہے؟ | फ़ोटो खींचने में आपको क्या अच्छा लगता है? | photo kheenchne mein aapko kya achchha lagta hai? | What do you enjoy about taking photos?
+@ ایک شوق کے طور پر فوٹو گرافی جاری رکھنے کے لیے آپ کی کیا تحریک ہے؟
+# grocer
+= محلے کی پرچون کی دکان پر کیا کیا ملتا ہے؟ مول بھاؤ ہوتا ہے؟ | मोहल्ले की परचून की दुकान पर क्या-क्या मिलता है? मोल-भाव होता है? | mohalle ki parchoon ki dukaan par kya kya milta hai? mol-bhaav hota hai? | What can you buy at the local grocer's? Do people bargain?
+@ کیا آپ اپنے گاؤں میں پنساری کی دکانوں کے بارے میں بتا سکتے ہیں؟ وہاں کیا چیزیں دستیاب ہیں؟ کیا آپ سودے بازی کرتے ہیں یا بعد میں ادائیگی کرتے ہیں؟
+# cook
+= کیا آپ نے کبھی کھانا پکانے کو پیشہ بنانے کا سوچا؟ گھر والوں نے کیا کہا؟ | क्या आपने कभी खाना पकाने को पेशा बनाने का सोचा? घर वालों ने क्या कहा? | kya aapne kabhi khaana pakaane ko pesha banaane ka socha? ghar waalon ne kya kaha? | Have you ever thought of cooking for a living? What did your family say?
+@ کیا آپ نے کبھی کھانا پکانے کے شوق کو پیشہ بنانے کے بارے میں سوچا اور آپ کے خاندان کا پہلا ردعمل کیا تھا؟
+# trick
+= کھانا اور مزیدار بنانے کے لیے آپ کیا {کرتے/کرتی} ہیں؟ | खाना और मज़ेदार बनाने के लिए आप क्या {करते/करती} हैं? | khaana aur mazedaar banaane ke liye aap kya {karte/karti} hain? | What do you do to make your food tastier?
+@ کیا آپ کے پاس کوئی خاص تکنیک یا ترکیب ہے جو آپ اپنے پکوان کو مزید لذیذ بنانے کے لیے استعمال کرتے ہیں؟
+# sport
+= کھیل کود سے زندگی میں کیا فرق پڑتا ہے؟ | खेल-कूद से ज़िंदगी में क्या फ़र्क़ पड़ता है? | khel-kood se zindagi mein kya farq padta hai? | What difference does playing sport make to people's lives?
+@ کس طرح سے کھیل لوگوں کی زندگی میں زندگی کے مجموعی معیار پر مثبت اثر ڈال سکتے ہیں؟
+# series
+= آپ کی پسند کی کتاب کون سی ہے؟ کتنی بار پڑھی ہے؟ | आपकी पसंद की किताब कौन सी है? कितनी बार पढ़ी है? | aapki pasand ki kitaab kaun si hai? kitni baar padhi hai? | What's your favourite book? How many times have you read it?
+@ کیا آپ کی کوئی پسندیدہ کتاب سیریز ہے؟ اگر ہے تو کون سی ہے اور آپ اس سے اتنا لطف کیوں لیتے ہیں؟ آپ نے یہ کتابیں کتنی بار پڑھی ہیں؟
+# elders
+= بزرگوں کو فون اور کمپیوٹر چلانے میں کیا مشکل ہوتی ہے؟ | बुज़ुर्गों को फ़ोन और कंप्यूटर चलाने में क्या मुश्किल होती है? | buzurgon ko phone aur computer chalaane mein kya mushkil hoti hai? | What do older people find hard about phones and computers?
+@ ٹیکنالوجی کا استعمال کرتے ہوئے بزرگ شہریوں کو کن چیلنجوں کا سامنا ہے؟ یہ کس طرح زیادہ قابل عمل ہونا چاہیے؟
+# knee
+= گھٹنے میں درد ہو تو آپ کے یہاں کیا گھریلو علاج کرتے ہیں؟ | घुटने में दर्द हो तो आपके यहाँ क्या घरेलू इलाज करते हैं? | ghutne mein dard ho to aapke yahaan kya gharelu ilaaj karte hain? | What home remedies do people use for a sore knee?
+@ گھٹنے کے درد کے علاج کے لیے آپ کے گاؤں میں مقبول کچھ گھریلو علاج کیا ہیں؟
+# favwords
+= آپ کی پسند کے لفظ یا جملے کون سے ہیں؟ کیوں؟ | आपकी पसंद के लफ़्ज़ या जुमले कौन से हैं? क्यों? | aapki pasand ke lafz ya jumle kaun se hain? kyon? | Which words or phrases do you like best? Why?
+@ آپ کے پسندیدہ اردو الفاظ یا جملے کون سے ہیں اور کیوں؟ کیا آپ اردو کے مقامی بولنے والے ہونے پر فخر محسوس کرتے ہیں اور کیوں؟
+# begancooking
+= آپ نے کھانا پکانا کب اور کیسے شروع کیا؟ | आपने खाना पकाना कब और कैसे शुरू किया? | aapne khaana pakaana kab aur kaise shuru kiya? | When and how did you start cooking?
+@ آپ نے کھانا پکانا کب اور کیسے شروع کیا اور اپنے پہلی بار کھانا پکانے کا تجربہ بیان کریں؟
+# meals
+= آپ دوپہر اور رات کے کھانے میں کیا {بناتے/بناتی} ہیں؟ | आप दोपहर और रात के खाने में क्या {बनाते/बनाती} हैं? | aap dopahar aur raat ke khaane mein kya {banaate/banaati} hain? | What do you usually make for lunch and dinner?
+@ آپ عام طور پر دوپہر اور رات کے کھانے میں کیا پکاتے ہیں؟
+# favfood
+= آپ کو کیا کھانا سب سے زیادہ پسند ہے؟ کہاں کا؟ | आपको क्या खाना सबसे ज़्यादा पसंद है? कहाँ का? | aapko kya khaana sabse zyaada pasand hai? kahaan ka? | What's your favourite food? Where do you like to eat it?
+@ آپ کا پسندیدہ کھانا کون سا ہے، اور آپ اسے کہاں کھانا پسند کرتے ہیں؟
+# photostory
+= اپنی کھینچی ہوئی کسی تصویر کا قصہ سنائیے۔ | अपनी खींची हुई किसी तस्वीर का क़िस्सा सुनाइए। | apni kheenchi hui kisi tasveer ka qissa sunaaiye. | Tell the story behind a photo you took.
+@ اپنی لی گئی پسندیدہ تصاویر میں سے ایک کے بارے میں بیان کریں۔ اس کے پیچھے کی کہانی بتائیں
+# kidsgames
+= آج کل بچے کون سے کھیل کھیلتے ہیں؟ | आजकल बच्चे कौन से खेल खेलते हैं? | aajkal bachche kaun se khel khelte hain? | What games do children play these days?
+@ ان دنوں بچے کون سے نئے کھیل کھیلتے ہیں؟
+# power
+= آپ کے یہاں بجلی کتنی آتی ہے؟ چلی جائے تو کیا ہوتا ہے؟ | आपके यहाँ बिजली कितनी आती है? चली जाए तो क्या होता है? | aapke yahaan bijli kitni aati hai? chali jaaye to kya hota hai? | How much of the day do you have electricity? What happens when it goes?
+@ آپ کے پاس کتنے گھنٹے بجلی آتی ہے؟ بجلی کی کٹوتی کی وجہ سے مختلف موسموں میں آپ کی زندگی کیسے متاثر ہوتی ہے؟
+# beliefs
+= آپ کے یہاں لوگ کن ٹوٹکوں یا وہموں کو مانتے ہیں؟ | आपके यहाँ लोग किन टोटकों या वहमों को मानते हैं? | aapke yahaan log kin totkon ya wehmon ko maante hain? | What superstitions do people hold where you live?
+@ ہمیں کچھ توہمات کے بارے میں بتائیں جن پر آپ یا آپ کے علاقے کے لوگ پختہ یقین رکھتے ہیں؟
+# bookcry
+= کبھی کسی کتاب نے آپ کو رلایا ہے؟ | कभी किसी किताब ने आपको रुलाया है? | kabhi kisi kitaab ne aapko rulaaya hai? | Has a book ever made you cry?
+@ کیا آپ نے کبھی ایسی کتاب پڑھی ہے جس نے آپ کو رلا دیا؟ وہ کون سی کتاب تھی اور اس کتاب کے بارے میں ایسا کیا تھا جس نے آپ کو جذباتی کر دیا؟
+# family
+= کبھی پورے خاندان یا دوستوں کے ساتھ سفر کیا ہے؟ کیسا رہا؟ | कभी पूरे ख़ानदान या दोस्तों के साथ सफ़र किया है? कैसा रहा? | kabhi poore khaandaan ya doston ke saath safar kiya hai? kaisa raha? | Have you travelled with a big group of family or friends? How was it?
+@ کیا آپ نے کبھی دوستوں یا خاندان کے ایک بڑے گروپ کے ساتھ سفر کیا ہے اور، اگر ایسا ہے تو، وہ تجربہ کیسا تھا؟
+# womenswork
+= کیا کھانا پکانا صرف عورتوں کا کام ہے؟ | क्या खाना पकाना सिर्फ़ औरतों का काम है? | kya khaana pakaana sirf auraton ka kaam hai? | Is cooking only women's work?
+@ کیا آپ کو لگتا ہے کہ کھانا پکانا صرف خواتین کا کام ہے؟ کیا آپ کے خاندان کے مرد کھانا پکاتے ہیں؟
+# chai
+= آپ گھر میں چائے کیسے {بناتے/بناتی} ہیں؟ | आप घर में चाय कैसे {बनाते/बनाती} हैं? | aap ghar mein chaay kaise {banaate/banaati} hain? | How do you make tea at home?
+@ بھارت میں ہر شخص چائے پسند کرتا ہے۔ آپ گھر میں چائے کیسے بناتے ہیں؟
+# happy
+= آپ کو کس بات سے خوشی ملتی ہے؟ | आपको किस बात से ख़ुशी मिलती है? | aapko kis baat se khushi milti hai? | What makes you happy?
+@ آپ کو کون سی چیز خوش کرتی ہے؟
+# rain
+= آپ کے یہاں برسات کیسی ہوتی ہے؟ زندگی پر کیا اثر پڑتا ہے؟ | आपके यहाँ बरसात कैसी होती है? ज़िंदगी पर क्या असर पड़ता है? | aapke yahaan barsaat kaisi hoti hai? zindagi par kya asar padta hai? | What's the rainy season like where you live? How does it change life?
+@ مون سون کے موسم اور اپنے علاقے میں بارش کی مقدار کے بارے میں مختصرا بیان کریں؟ یہ آپ کی زندگی کو کیسے متاثر کرتا ہے؟
+# childtrip
+= بچپن کے کسی سفر کی یاد سنائیے۔ | बचपन के किसी सफ़र की याद सुनाइए। | bachpan ke kisi safar ki yaad sunaaiye. | Tell us about a journey you remember from childhood.
+@ بچپن میں سفر کی کسی یاد کا اشتراک کریں۔ آپ بچپن میں عام طور پر کہاں سفر کرتے تھے؟
+# oldgames
+= آپ کے یہاں کون سے پرانے کھیل کھیلے جاتے ہیں؟ کیسے کھیلتے ہیں؟ | आपके यहाँ कौन से पुराने खेल खेले जाते हैं? कैसे खेलते हैं? | aapke yahaan kaun se puraane khel khele jaate hain? kaise khelte hain? | What traditional games are played where you live? How do you play them?
+@ آپ کے علاقے میں روایتی کھیل کیا ہیں اور آپ اسے کیسے کھیلتے ہیں؟
+# festival
+= تہواروں پر آپ کے یہاں کیا پکتا ہے؟ | त्योहारों पर आपके यहाँ क्या पकता है? | tyohaaron par aapke yahaan kya pakta hai? | What do you cook for festivals?
+@ تہواروں پر آپ کون سی چیزیں پکاتے ہیں؟

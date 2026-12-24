@@ -17,13 +17,14 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `days` | yes | Day, as a string, to what was done on it: `r` reviews, `p` of them passed, `n` new cards, `s` seconds, `d` ids of the activities finished |
 | `finished` | yes | Activity id, such as `talk:mehmaan`, to the day it was last finished |
 | `misses` | yes | Word in a reading lesson to how much it still needs practice |
-| `heard` | | Recording id to `felt`, `right`, `asked`, `fault`, and optionally `sounded` and `plays` |
+| `heard` | | Recording id to `felt`, `right`, `asked`, `fault`, and optionally `sounded`, `plays` and `stops` (how often a new word, the speed or the meaning stopped them: `WORD`, `FAST`, `MEANING`) |
 | `kept` | | Kept word's id to `word`, `line`, `day`, `clip`, `at` (seconds), `meaning` and `own`: `{text, voice, day}`, or `{}` if there is no sentence. `word` and `line` are `[Urdu, Hindi, roman, English]` |
-| `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, and `marks`, a list of `{at, slip}` |
+| `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, `marks`, a list of `{at, slip}`, and optionally `round`, the id of the question it answers |
 | `looked` | | Ids of words looked up, the latest first |
+| `scenes` | | List of clips kept from YouTube, from 1.13: `video` (YouTube's 11-letter id), `from` and `to` (seconds), `title`, `day`, `ask` and `note` (the learner's own words, or blank). One without a real id is left out |
 | `settings` | yes | See below |
 
-A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:R` reading. `felt`, `fault`, `sounded` and `slip` are the names of the enum values in the code, so those names must not change. Except for `slip`, blank means none.
+A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:V` clip from a video, `:R` reading. `felt`, `fault`, `sounded` and `slip` are the names of the enum values in the code, so those names must not change. Except for `slip`, blank means none.
 
 ### Settings
 

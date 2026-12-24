@@ -8,7 +8,7 @@ Figures are from the sources linked, looked up in December 2026.
 
 | Source | What it holds | Licence | Verdict |
 |---|---|---|---|
-| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow, the rest of UP, Delhi, Hyderabad and Bihar are covered; no Mumbai speakers found yet |
+| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow, the rest of UP, Delhi, Hyderabad and Bihar are covered; Hindi archives add Madhya Pradesh and Rajasthan; no Mumbai speakers in any archive read so far |
 | [Project Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) (IISc, ARTPARK, Google) | About 31,000 hours of people describing pictures, 165 districts, about 2,100 hours transcribed ([paper](https://arxiv.org/html/2603.28714v3)) | CC BY 4.0 | **Best next step.** You must accept its terms on Hugging Face with your own account first |
 | [Common Voice](https://mozilladatacollective.com/datasets/cmu5x1w3400cyo107st8cgsoq) Urdu | About 295 hours, 80 validated; single sentences read aloud | CC0 | Good for short drills, not for listening practice |
 | FLEURS Urdu | Short read sentences | CC BY 4.0 | As above |
@@ -29,6 +29,7 @@ You need Python 3 with numpy, and ffmpeg.
    `--title` is the place the speakers are from. The app gives each place its own on/off switch, so don't mix places in one pack.
    `--format caf` packs the same sound as CAF instead of Ogg, in case the iPhone app needs it. Don't publish such a pack yet: the apps accept only `.ogg`. [Why it's there](docs/iphone-recordings.md).
    **Recordings filed as Hindi** work too (`v1_Hindi_train.tgz` to `v6`). They come with Devanagari, so the Urdu script is made instead: build its model once with `nastaliq.py build model.pickle <folder of packs> nastaliq.pickle`, then add `--nastaliq nastaliq.pickle`. Recordings where over 6% of the words have no known Urdu spelling are skipped, which leaves out formal Hindi and regional languages.
+   **For a whole archive,** `harvest.py collect` keeps everything worth choosing from in one pass, and `choose.py` then makes the packs: easy stretches for beginners, thin units and calls first, no one speaker too often, and nothing that seems to name a private person. [The content plan](docs/content-plan.md#the-routine-for-each-round) has the commands. `python3 -m pytest tools/library` checks its rules.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
@@ -82,7 +83,26 @@ A line keeps no word times, and lights up whole as before, if:
 
 ## What gets left out
 
-Read-aloud items, noisy or clipped sound, long silences, recordings that spell out numbers, bank and ID services, and anything touching religion, law, government, news or a list of sensitive words. The filter is automatic: **nobody has listened to every pack recording**.
+Read-aloud items, noisy or clipped sound, long silences, recordings that spell out numbers, bank and ID services, and anything touching religion, law, government, news or a list of sensitive words. `choose.py` also leaves out full names, phone numbers, addresses, and answers that sound read or learnt. The filter is automatic: **nobody has listened to every pack recording**.
+
+## Questions about a video
+
+Questions about a stretch of a YouTube video go in `app/src/main/assets/video-questions.txt`, which is empty until someone has written some. **Only write about what you watched yourself,** to the end of the stretch and with the sound on. Don't work from a title, a description, captions or a machine's summary.
+
+    # id | link | start | end | title | who watched it, and when
+    ? question in Urdu script | Devanagari | roman | English
+    + the right answer, in the same four
+    - a wrong one
+    - another wrong one
+
+- **Id:** short, and never used before. Progress is saved under it.
+- **Link:** a video that is also in `shows.txt`, or people will only find the questions by pasting its link.
+- **Start and end:** minutes and seconds, such as `1:05` or `1:05.5`. Take them from the player, and play the clip once more to check them.
+- **Title:** in English, with a line for it in `urdu.txt`. The learner sees it with the questions, after the video opens.
+- **Who watched it:** a public name and a date. It stays in the file and isn't shown.
+- **Answers:** one right and at least one wrong. The app shuffles them. The answer has to be in what's said in the clip, not only in the picture.
+
+Never copy what's said word for word beyond the few words a question needs. `gradle :core:jvmTest` reads the file and says which entry is wrong, if one is. The web version doesn't show these questions yet.
 
 ## Pack format
 

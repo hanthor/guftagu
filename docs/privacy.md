@@ -2,13 +2,14 @@
 
 Last changed: 24 December 2026
 
-Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
+Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
 ## What stays on your phone
 
 - **Your progress and settings:** what you've practised, when, and your answers and ratings.
 - **The words you keep,** with the meanings and sentences you write for them.
 - **The words you looked up lately,** up to 30, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
+- **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved.
 - **What you write down about your day,** and where you marked that you got stuck.
 - **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Most are kept in the app's temporary storage, where the next one replaces them. Two kinds are kept for longer: a sentence you record for one of your words, until you change it or remove the word, and what you record under **Tell me about your day** (or keep from a speaking topic), until you delete it. The app never uploads any of them, and leaves them out of the phone's backup and of the backup file you can save.
 
@@ -20,6 +21,7 @@ Your phone may include the app's progress, settings and what you've written in i
 - **The spoken teacher** uses your phone's text-to-speech service to read the app's own sentences. Nothing you say is part of that.
 - **Downloading recordings** contacts GitHub. That happens when you open Get more recordings, while a download you started is unfinished, and, only if you turn on "Get new recordings by themselves", up to once a day on Wi-Fi. Like any website, GitHub sees your internet address. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - **Looking up a word outside the app** opens it in a dictionary or translation app you choose, or on Wiktionary. That happens only when you tap it, and only that word is passed on.
+- **YouTube videos.** The app can play videos from YouTube in YouTube's own player. It uses YouTube API Services for that. Nothing is loaded from YouTube until you tap a button that says YouTube will see your visit. From then on YouTube, which belongs to Google, receives your internet address, details of your phone's browser, that you're using this app, and what you watch. It may use cookies and show ads. We use its player with less tracking (youtube-nocookie.com), and the app deletes the player's cookies when you leave the video. We receive nothing from YouTube about you, and your clips and notes aren't sent to it. By playing a video you agree to [YouTube's terms](https://www.youtube.com/t/terms), and [Google's privacy policy](https://policies.google.com/privacy) applies. You can use the rest of the app without ever playing one.
 - **Links to shows and other sites** open outside the app, where those sites' own policies apply.
 
 ## What you can choose to share
@@ -41,10 +43,11 @@ Turn the switch off to stop. **Delete what I sent** stops it and deletes your vo
 
 ## The web version
 
-Guftagu also has a small web version. It has no account, no cookies and no tracking, and asks no other site for anything.
+Guftagu also has a small web version. It has no account, no cookies of its own and no tracking, and asks no other site for anything unless you choose to play a YouTube video.
 
-- **Your progress and settings** stay in your browser. So do recordings you keep for offline. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
+- **Your progress and settings** stay in your browser. So do recordings you keep for offline, and the clips you keep from YouTube videos with what you wrote about them. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
 - **The page and its recordings** come from Cloudflare, which sees your internet address and which files you ask for, as any website's host does. We have its request logs turned off and see neither. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **YouTube videos** work as in the app, described above: the web version uses YouTube API Services, nothing is loaded from YouTube until you tap a button that says so, and then YouTube receives your internet address, details of your browser, the address of our site and what you watch. The player comes from youtube-nocookie.com, and YouTube's code runs only inside its own frame, where it can't read your progress. It may keep things in your browser, such as cookies, which you can delete in the browser's settings. [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy) apply.
 - **Sharing a recording** passes on its address and title only. Links to other sites open there, under those sites' own policies.
 
 ## Practising with an AI assistant
@@ -59,13 +62,13 @@ This is separate from the app and optional. You add our practice server to an as
 
 - **Microphone:** to record you or check what you said, only when you tap to do so.
 - **Notifications:** for reminders, if you turn them on.
-- **Internet:** to download recordings, and to send votes if you turn them on.
+- **Internet:** to download recordings, to play a YouTube video when you tap to, and to send votes if you turn them on.
 - **Network state:** to tell Wi-Fi from mobile data.
 - **Start after a restart:** so your reminders keep working.
 
 ## Deleting your data
 
-You can delete each recording of your day, and each word with its sentence, in the app. If you turned on votes, tap **Delete what I sent** first. To delete everything on the phone, clear the app's storage in your phone's settings, or uninstall the app. Backups made by your phone or saved by you have to be deleted where they are kept.
+You can delete each recording of your day, each word with its sentence, and each clip from a video, in the app. If you turned on votes, tap **Delete what I sent** first. To delete everything on the phone, clear the app's storage in your phone's settings, or uninstall the app. Backups made by your phone or saved by you have to be deleted where they are kept.
 
 ## On iPhone
 
@@ -73,6 +76,7 @@ The iPhone app isn't out yet. This is how it is planned to work, and this page w
 
 - **Speech check uses Apple's speech recognition.** It may send your voice to Apple to turn it into text, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The app gets back only the text. iOS asks for your permission first, and you can practise without it.
 - **Reminders use Apple's notifications.** The app sets them on your phone, and no server of ours is involved. If you mark a card or type a reply in a notification, the app handles it on your phone. Marks are saved with your progress; what you type is neither stored nor sent.
+- **YouTube videos** open outside the app for now, so nothing from YouTube loads inside it.
 - **Backup:** your iPhone may include the app's progress and settings in its own backup, for example to iCloud.
 - **Permissions:** iOS asks about the microphone, speech recognition and notifications. You can change your answers in the phone's settings.
 - **Deleting your data:** delete the app. Backups have to be deleted where they are kept.

@@ -18,11 +18,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** The dictionary, or null while it is still being read, which happens the first time something asks. */
-@Composable fun Env.book(): Dictionary? = produceState(if (dictionary.isInitialized()) dictionary.value else null) { value = withContext(Dispatchers.Default) { dictionary.value } }.value
+@Composable fun Env.book(): Dictionary? = produceState(if (dictionary.isInitialized()) dictionary.value else null) { value = withContext(slowly) { dictionary.value } }.value
 
 /** What of a word's meaning the learner has opened. */
 class Steps(simple: Boolean = false, english: Boolean = false) { var simple by mutableStateOf(simple); var english by mutableStateOf(english) }
@@ -64,7 +63,7 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     LaunchedEffect(found) { found?.let { s.look(it.head.id) } }
     val people by produceState<List<Example>?>(null, book) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s)
-        if (book != null) value = withContext(Dispatchers.Default) { Examples.of(forms, word, clips, env.content.common, aim.words) }
+        if (book != null) value = withContext(slowly) { Examples.of(forms, word, clips, env.content.common, aim.words) }
     }
     val own = remember(forms) { if (book == null) emptyList() else Examples.own(forms, env.content, s.settings.feminine) }
     // The line to guess from: the one it was met in, or else the first that a real person says.
@@ -142,7 +141,7 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
 @Composable fun LookUpScreen(env: Env) {
     var q by rememberSaveable { mutableStateOf("") }
     val book = env.book(); val s = env.store
-    val hits by produceState<Pair<String, List<Hit>>?>(null, q, book) { if (book != null) value = withContext(Dispatchers.Default) { q to book.search(q) } }
+    val hits by produceState<Pair<String, List<Hit>>?>(null, q, book) { if (book != null) value = withContext(slowly) { q to book.search(q) } }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { if (q.isEmpty()) runCatching { focus.requestFocus() } }
     Page("Look up a word", env) {

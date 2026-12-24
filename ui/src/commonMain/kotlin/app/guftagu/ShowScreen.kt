@@ -21,6 +21,9 @@ import androidx.compose.ui.unit.dp
     var stage by rememberSaveable { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
     val v = env.voiceNote
+    // Nothing of the video is loaded until the learner asks for it.
+    val video = show.video
+    var w by remember { mutableStateOf<Watching?>(null) }
     DisposableEffect(Unit) { onDispose { v.stop() } }
     CountTime(s, stage, 300)
     LaunchedEffect(stage) {
@@ -30,12 +33,12 @@ import androidx.compose.ui.unit.dp
             else -> env.teach("show-retell")
         }
     }
-    fun go(n: Int) { v.stop(); env.speaker.stop(); stage = n }
+    fun go(n: Int) { v.stop(); env.speaker.stop(); w = null; stage = n }
     val last = asked.size + 1
-    Page(show.title, env, stage / (last + 1f), bottom = {
+    Page(show.title, env, stage / (last + 1f), top = w?.let { { Player(env, it) } }, bottom = {
         when (stage) {
             0 -> {
-                Primary("Open it") { env.speaker.stop(); failed = runCatching { links.openUri(show.url) }.isFailure }
+                if (video == null) Primary("Open it") { env.speaker.stop(); failed = runCatching { links.openUri(show.url) }.isFailure }
                 OutlinedButton({ go(1) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("I've listened. Ask me about it")) }
             }
             last -> Primary("Finish") { s.finish("show:${show.id}"); env.back() }
@@ -44,9 +47,11 @@ import androidx.compose.ui.unit.dp
     }) {
         when (stage) {
             0 -> {
-                Text(tr(show.sub), style = MaterialTheme.typography.titleMedium)
+                if (w == null) Text(tr(show.sub), style = MaterialTheme.typography.titleMedium)
+                if (video != null) Offer(env, video, 0f, w) { w = Watching(video) }
+                w?.takeIf { it.problem == null }?.let { Quizzes(env, it); Marking(env, it, show.title) }
                 Text(tr(if (show.single) "Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know." else "Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know."), style = MaterialTheme.typography.bodyLarge)
-                Quiet(if (show.single) "It opens outside Guftagu, in your browser or another app. It isn't ours, and it may be taken down one day." else "It opens outside Guftagu, in your browser or another app. It isn't ours, and we haven't checked every episode.")
+                Quiet(if (video != null) "The video isn't ours, nobody here has checked it, and it may be taken down one day." else if (show.single) "It opens outside Guftagu, in your browser or another app. It isn't ours, and it may be taken down one day." else "It opens outside Guftagu, in your browser or another app. It isn't ours, and we haven't checked every episode.")
                 if (failed) Quiet("Nothing on this phone could open that link.")
             }
             last -> Text(tr("Tell the whole thing again in one minute"), style = MaterialTheme.typography.titleLarge)

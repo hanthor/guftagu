@@ -2,6 +2,7 @@
 import { h, icon } from './dom.js'
 import * as sound from './player.js'
 import * as off from './offline.js'
+import { watch } from './tube.js'
 
 const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
@@ -127,6 +128,7 @@ function home() {
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
+    online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
     h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, conversations, stories, reading lessons and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
@@ -316,6 +318,63 @@ function meaning(w, line, e, coming) {
 }
 
 // ---- Settings, offline and backups.
+// ---- Videos on YouTube, and the clips a learner keeps from them.
+const span = c => h('b', { dir: 'ltr' }, `${web.clock(c.from)} – ${web.clock(c.to)}`), own = text => text && h('p', { dir: 'auto' }, text)
+function videos() {
+  const q = new URLSearchParams(location.search), one = web.video('https://youtu.be/' + q.get('v'))
+  if (one) return video(one.id, Math.min(Math.max(parseInt(q.get('t')) || 0, 0), 99999))
+  const wrong = h('p', { class: 'quiet hide', role: 'alert' }, tr("That isn't a link to one video on YouTube.")), text = h('input', { type: 'text', inputmode: 'url', dir: 'ltr', autocomplete: 'off', oninput: () => wrong.classList.add('hide') })
+  const scenes = web.scenes('')
+  page({ title: tr('Clips from YouTube') }, h('h2', {}, tr('Learn from any video on YouTube')), quiet('Paste a link. Then keep the sentences you like.'),
+    h('form', { class: 'panel', onsubmit: e => { e.preventDefault(); const l = web.video(text.value); if (l) go(`/videos?v=${l.id}&t=${l.at}`); else wrong.classList.remove('hide') } }, h('label', {}, tr('Link to a video'), text), wrong, h('button', { class: 'main' }, tr('Go to this video'))),
+    scenes.length > 0 && [h('h2', {}, tr('Your clips')), h('ul', { class: 'list' }, scenes.map(c => h('li', {}, h('a', { class: 'card', href: `/videos?v=${c.video}&t=${Math.floor(c.from)}` }, h('b', {}, c.title), span(c), own(c.ask || c.note)))))],
+    h('ul', { class: 'list' }, web.shows().map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub))))))
+}
+/** One video. Nothing of it is asked for until the learner taps the button that says who will see it. */
+function video(id, at) {
+  const show = web.shows().find(v => v.video === id), signal = coming.signal, box = h('div', { class: 'tube hide' }), offer = h('section', { class: 'panel' }), rest = h('div', { class: 'part' })
+  const outside = () => h('a', { href: web.outside(id, at), target: '_blank', rel: 'noopener noreferrer', onclick: () => p?.rest() }, tr('Open it on YouTube instead'))
+  let p = null, from = null, to = null, shown = 0, done = false, name = web.scenes(id)[0]?.named || '', ask = '', note = '', visit = null
+  signal.addEventListener('abort', () => visit?.abort())
+  function start() {
+    visit?.abort(); visit = new AbortController(); shown = 0; box.classList.remove('hide')
+    offer.replaceChildren(quiet('One moment…'), outside())
+    p = watch(box, id, at, app() === 'en' ? '' : app(), tell, visit.signal); draw(); box.scrollIntoView({ block: 'nearest' })
+  }
+  function tell(x) {
+    if (x.problem && !shown) {
+      shown = x.problem; visit.abort(); p = null; box.classList.add('hide'); rest.replaceChildren()
+      return offer.replaceChildren(h('p', { role: 'alert' }, h('b', {}, web.problem(x.problem))), x.problem !== 100 && button(tr('Try again'), start, 'edge') || '', outside())
+    }
+    if (x.ready && offer.childElementCount > 1) { offer.replaceChildren(outside()); draw() }
+    first.disabled = !x.ready; last.disabled = !x.ready || from == null || x.at - from < 1
+  }
+  const first = button(tr('Start here'), () => { from = p.at; to = null; done = false; draw() }, 'edge'), last = button(tr('Stop here'), () => { to = p.at; p.rest(); draw() }, 'edge'), box2 = h('div', { class: 'part' })
+  const shift = (label, get, by) => h('div', { class: 'row' }, h('span', { class: 'grow' }, label, ' ', h('bdi', {}, web.clock(get))), button('−', () => by(-1), 'tonal'), button('+', () => by(1), 'tonal'))
+  const moved = (row, label) => { const [less, more] = row.querySelectorAll('button'); less.setAttribute('aria-label', tr('%s, one second earlier', label)); more.setAttribute('aria-label', tr('%s, one second later', label)); return row }
+  const field = (label, value, on, tag = 'input') => { const e = h(tag, { dir: 'auto', ...tag === 'input' ? { type: 'text' } : { rows: 2 }, oninput: () => on(e.value) }); e.value = value; return h('label', {}, label, e) }
+  function draw() {
+    const mine = web.scenes(id), ends = [tr('The start'), tr('The end')]
+    box2.replaceChildren(...[from == null && quiet('When you hear something worth learning, mark where it starts and where it stops. One or two sentences is best.'), from != null && to == null && h('p', { class: 'quiet', role: 'status' }, tr('Starts at %s. Now let it play, and tap Stop here.', web.clock(from))),
+      ...from != null && to != null ? [moved(shift(ends[0], from, d => { from = Math.min(Math.max(from + d, 0), to - 1); draw() }), ends[0]), moved(shift(ends[1], to, d => { to = Math.min(Math.max(to + d, from + 1), Math.max(p.length, to)); draw() }), ends[1]),
+        button(tr('Play just this clip'), () => p.play(from, to), 'edge', 'play'), !show && field(tr('A name for this video, if you like'), name, x => name = x),
+        field(tr('A question to ask yourself later, if you like'), ask, x => ask = x), field(tr('What was said, in your own words, if you like'), note, x => note = x, 'textarea'),
+        button(tr('Keep this clip'), () => { web.keep(id, from, to, show ? show.key : name, ask, note); from = to = null; ask = note = ''; done = true; draw() }, 'main')] : [],
+      done && h('p', { class: 'quiet', role: 'status' }, tr('Kept in this browser. For reviews that come back on the right day, take it to the Android app with a backup.'))].filter(Boolean))
+    const ready = !!p?.ready; if (from == null || to != null) last.disabled = true
+    rest.replaceChildren(...[ready && h('section', { class: 'panel' }, h('h3', {}, tr('Keep a clip')), h('div', { class: 'row' }, first, last), box2),
+      mine.length > 0 && h('h2', {}, tr('Your clips from this video')), ...mine.map(c => {
+        const e = h('section', { class: 'panel' }, span(c), own(c.ask), own(c.note)), usual = h('div', { class: 'row' }, ready && button(tr('Play just this clip'), () => p.play(c.from, c.to), 'edge', 'play'),
+          button(tr('Remove this clip'), () => usual.replaceWith(h('div', { class: 'part' }, h('p', {}, h('b', {}, tr('Remove this clip?')), ' ', tr('What you wrote about it goes too. The video stays on YouTube.')), h('div', { class: 'row' }, button(tr('Remove'), () => { web.drop(c.id); draw() }, 'danger edge'), button(tr('Cancel'), draw))))))
+        e.append(usual); return e })].filter(Boolean))
+  }
+  offer.append(button(tr('Watch it here. YouTube will see your visit'), start, 'main', 'play'), quiet('Nothing comes from YouTube until you tap. Then its own player opens here, and YouTube and Google learn your internet address and what you watch. They may show ads.'), outside(),
+    quiet("Guftagu uses YouTube API Services. By playing a video you agree to YouTube's terms."), h('div', { class: 'row' }, out(tr("YouTube's terms"), web.terms), out(tr("Google's privacy policy"), web.google)))
+  first.disabled = last.disabled = true; draw()
+  page({ title: show?.title || web.scenes(id)[0]?.title || tr('A video from YouTube'), back: '/videos' }, show && h('p', {}, show.sub), offer, rest, quiet("The video isn't ours, nobody here has checked it, and it may be taken down one day."))
+  root.querySelector('.top').after(box)
+}
+
 function you() {
   const s = web.settings(), again = () => { const y = scrollY; you(); scrollTo(0, y) }
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', 'aria-label': tr('Restore'), onchange: async () => { const f = file.files[0]; file.value = ''; if (f) sure(await f.text()) } })
@@ -338,7 +397,7 @@ function you() {
     off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
       h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge')), file),
-    h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits()))
+    h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), quiet('Only a YouTube video you choose to play comes from someone else.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits()))
 }
 const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('The link may be old, or the recording may have been taken out.')), link(tr('Go to the start'), '/', 'main'))
 
@@ -353,6 +412,7 @@ function route() {
   else if (p.startsWith('/theme/')) theme(arg)
   else if (p === '/all') all()
   else if (p === '/you') you()
+  else if (p === '/videos') videos()
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it

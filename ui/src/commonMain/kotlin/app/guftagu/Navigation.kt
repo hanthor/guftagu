@@ -67,6 +67,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                     "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                     "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
+                    "videos" -> VideosScreen(env, go)
+                    "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
+                    "scene" -> SceneScreen(env, arg)
                     "course" -> CourseScreen(env, go)
                     "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                     "word" -> WordScreen(env, arg)
@@ -81,6 +84,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "topic" -> TopicScreen(env, arg.toInt(), go)
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
+                    "round" -> RoundScreen(env, arg, go)
+                    "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
