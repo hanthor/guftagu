@@ -1,5 +1,11 @@
 # Changes
 
+## 1.15
+
+- **Words that shrink away.** Up to ten of your kept words go round and round, each in a line somebody really said. Take a word out once you catch it at once, and go on until the track is empty. It's in the Library under My words, once you've kept three.
+- You hear the line you met the word in. If that wasn't a recording, you hear someone else say it. Words nobody says in the recordings on your phone are left out.
+- A word you take out still comes back in Recall, and you can put it back on the track.
+
 ## 1.14
 
 - **Your listening shelf.** Recordings you've finished play one after another, with nothing to tap: recent ones often, older ones now and then. Ones you found hard are left out. Choose 10, 20 or 40 minutes.

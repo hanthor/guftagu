@@ -99,7 +99,7 @@ import kotlinx.coroutines.withContext
     }
     return found
 }
-private fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.id !in store.hidden })
+internal fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.id !in store.hidden })
 
 /** A kept word in Recall. */
 @Composable fun WordRecall(env: Env, k: Kept, card: Card, progress: Float, grade: (Grade) -> Unit) {
@@ -240,6 +240,7 @@ private const val OWN = "own"
         Quiet("Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.")
     } else {
         Quiet(if (all.size == 1) "The word you kept. It comes back in Recall." else tr("%d words you kept. They come back in Recall, a few a day.", all.size))
+        TrackEntry(env, open)
         all.forEach { k -> Panel(onClick = { open("word:${k.id}") }) {
             Scripts(k.word, env.settings, big = false, english = false)
             val m = meaning(env, k.word, k.line)

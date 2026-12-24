@@ -114,7 +114,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Keeps a word. One already kept stays as it is. */
     fun keep(k: Kept) { if (k.id.length > 2 && k.id !in kept) { kept[k.id] = k; save() } }
     /** Forgets a word and how well it was known. */
-    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); save() }
+    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); save() }
+    /** The day the learner called a kept word easy on their track, if they have; see [Track]. */
+    fun easy(id: String) = finished["easy:$id"]
+    fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
     fun forgetLooked() { looked = emptyList(); save() }
     fun mean(id: String, meaning: String) { kept[id]?.let { kept[id] = it.copy(meaning = meaning.trim()); save() } }
