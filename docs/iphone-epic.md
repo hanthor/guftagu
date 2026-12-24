@@ -75,7 +75,7 @@
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
-- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, and YouTube's player, with clips marked and kept from it. The shared screens, large text and dark mode are tested on a simulator on every push. **Still to do:** the download queue (A2.5), and trying in the running app the back swipe from the edge, the video player, the phone's own text size and dark setting, file pickers, share sheet, microphone and sound.
+- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, YouTube's player, with clips marked and kept from it, and downloading recording packs (A2.5). The shared screens, large text and dark mode are tested on a simulator on every push. **Still to do:** an automated run of the real app for the back swipe from the edge and the phone's own text size and dark setting, then the checks that need real sound, microphone, playback, file pickers and share sheet. A real download hasn't been tried on an iPhone or a simulator.
 - **Decided:** outside the app, a word opens only in Wiktionary. iOS has no equivalent of Android's list of apps that take a word.
 
 **A2.3 Listening, speaking, recording.** *Size M*
@@ -90,6 +90,7 @@
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
+- **In the app now:** the download queue Android uses, from the same catalogue, with a copy of the catalogue in the app. It starts by itself only on a connection that is neither expensive nor in Low Data Mode. It uses such a connection only for what the learner asked for while on one, and otherwise begins no new pack there; this is so on Android too. A download cut off by leaving the app continues when the learner comes back. If the phone closed the app meanwhile, or it had already stopped, it continues by itself only on Wi-Fi or the like, and otherwise waits for Continue. Packs can be added from Files and removed. **A real download hasn't been tried on an iPhone or a simulator.**
 
 ### Milestone 3: Reminders worth having
 

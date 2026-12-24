@@ -54,6 +54,6 @@ tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedB
 // IPhoneFilesTest compares what the iPhone app reads with what Xcode puts in it.
 tasks.named<Test>("jvmTest") {
     inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font"),
-        rootProject.files("library/titles.txt", "iosApp/iosApp.xcodeproj/project.pbxproj", "iosApp/src/iosMain/kotlin/app/guftagu/Main.kt", "core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt"))
+        rootProject.files("library/titles.txt", "library/catalog.json", "iosApp/iosApp.xcodeproj/project.pbxproj", "iosApp/src/iosMain/kotlin/app/guftagu/Main.kt", "core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }

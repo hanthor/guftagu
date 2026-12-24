@@ -26,12 +26,13 @@ class DownloadsTest {
     private inner class Rig(vararg bad: String, wifi: Boolean = true, bundled: String? = null, dir: Path = top / "packs", background: (() -> Unit) -> Unit = { it() }, fetching: Rig.(String) -> Unit = {}) {
         val bad = bad.toMutableSet()
         val asked = mutableListOf<String>()
+        var onMobile = !wifi
         val packs = Packs(dir) { url ->
             val n = url.substringAfterLast('/').removeSuffix(".zip"); asked += n; fetching(n)
             if (n in this.bad) throw IOException("cut")
             if (n == "catalog.json") Buffer().writeUtf8(list) else Buffer().write(made.getValue(n))
         }
-        val d = Downloads(packs, "https://example.org/catalog.json", file, bundled, { wifi }, background = background)
+        val d = Downloads(packs, "https://example.org/catalog.json", file, bundled, { !onMobile }, { onMobile }, background = background)
         val here get() = packs.installed.map { it.id }
         init { packs.load(); d.load() }
     }
@@ -74,6 +75,94 @@ class DownloadsTest {
             if (text != null) fs.write(file) { writeUtf8(text) }
             val r = Rig(bundled = list); assertTrue(r.d.wanted.isEmpty(), text); assertEquals(4, r.d.offers.size, text)
         }
+    }
+
+    /** The phone cuts the connection of an app that was left, and the worker hears of it only after the app is back. */
+    @Test fun comingBackDuringADownloadTriesItAgain() {
+        for (cut in listOf("a", "catalog.json")) {
+            var once = false
+            val r = Rig(bundled = list, dir = top / cut) { if (it == cut) if (!once) { once = true; bad += it; d.wake(false, emptySet()) } else bad -= it }
+            r.d.get(r.d.left.take(1))
+            assertEquals(2, r.asked.count { it == cut }, cut); assertEquals(listOf("a"), r.here, cut)
+            assertTrue(r.d.wanted.isEmpty(), cut); assertFalse(r.d.running, cut); assertNull(r.d.problem, cut)
+        }
+    }
+
+    @Test fun comingBackContinuesWhatWasAskedForOnMobileData() {
+        var once = false
+        val r = Rig(wifi = false, bundled = list) { if (it == "a") if (!once) { once = true; bad += it; d.wake(false, emptySet()) } else bad -= it }
+        r.d.get(r.d.left.take(1))
+        assertEquals(listOf("a"), r.here); assertFalse(r.d.running)
+    }
+
+    @Test fun comingBackTriesAgainOnlyOnceAndOnlyOnWifi() {
+        val r = Rig("a", bundled = list) { if (it == "a" && asked.count { n -> n == "a" } == 1) d.wake(false, emptySet()) }
+        r.d.get(r.d.left.take(1))
+        assertEquals(2, r.asked.count { it == "a" }); assertFalse(r.d.running); assertEquals(Packs.FAILED, r.d.problem)
+        val away = Rig("a", bundled = list, dir = top / "away") { if (it == "a") { onMobile = true; d.wake(false, emptySet()) } }
+        away.d.go()
+        assertEquals(listOf("catalog.json", "a"), away.asked); assertFalse(away.d.running)
+    }
+
+    /** Saves a queue of all four packs with nothing fetched. */
+    private fun cutShort() = Rig("a", "b", "c", "d").run { d.look(); d.get(d.left) }
+
+    @Test fun aQueueThatContinuesByItselfStopsAtMobileData() {
+        cutShort()
+        val r = Rig { if (it == "a") onMobile = true }; r.d.wake(false, emptySet())
+        assertEquals(listOf("a"), r.here); assertEquals(listOf("b", "c", "d"), r.d.wanted); assertFalse(r.d.running); assertNull(r.d.problem)
+        r.d.go(); assertEquals(4, r.here.size, "asked for on mobile data")
+    }
+
+    @Test fun newRecordingsFetchedByThemselvesStopAtMobileData() {
+        Rig().run { d.look(); d.get(d.left.take(1)) }
+        fs.delete(file)
+        val r = Rig { if (it == "b") onMobile = true }; r.d.wake(true, emptySet())
+        assertEquals(listOf("a", "b"), r.here); assertEquals(listOf("c", "d"), r.d.wanted); assertFalse(r.d.running)
+    }
+
+    @Test fun onlyWhatWasAskedForOnMobileDataUsesIt() {
+        val wifi = Rig(bundled = list) { if (it == "a") onMobile = true }; wifi.d.get(wifi.d.left)
+        assertEquals(listOf("a"), wifi.here, "the learner saw no warning"); assertEquals(3, wifi.d.wanted.size); assertFalse(wifi.d.running)
+        val mobile = Rig(wifi = false, bundled = list, dir = top / "mobile"); mobile.d.get(mobile.d.left)
+        assertEquals(4, mobile.here.size)
+    }
+
+    @Test fun askingOnMobileDataDuringARunAllowsIt() {
+        cutShort()
+        val r = Rig { if (it == "a") { onMobile = true; d.go() } }; r.d.wake(false, emptySet())
+        assertEquals(4, r.here.size)
+    }
+
+    @Test fun askingForOnePackOnMobileDataLeavesTheRestHeld() {
+        cutShort()
+        val r = Rig(wifi = false); r.d.stop(r.d.queued.filter { it.id == "c" })
+        r.d.get(r.d.left.filter { it.id == "c" })
+        assertEquals(listOf("c"), r.here); assertEquals(listOf("a", "b", "d"), r.d.wanted); assertFalse(r.d.running); assertNull(r.d.problem)
+        r.d.go(); assertEquals(4, r.here.size, "Continue asks for all of them")
+    }
+
+    @Test fun askingForOnePackDuringARunLeavesTheRestHeld() {
+        val r = Rig(bundled = list) { if (it == "a") { onMobile = true; d.get(d.left.filter { o -> o.id == "c" }) } }
+        r.d.get(r.d.left.filter { it.id != "c" })
+        assertEquals(listOf("a", "c"), r.here); assertEquals(listOf("b", "d"), r.d.wanted); assertFalse(r.d.running); assertNull(r.d.problem)
+    }
+
+    @Test fun aFailureAskedForOnMobileDataIsToldAndOnlyItIsTriedAgain() {
+        cutShort()
+        var once = false
+        val r = Rig(wifi = false) { if (it == "c" && !once) { once = true; d.wake(false, emptySet()) }; if (it == "c") bad += it }
+        r.d.stop(r.d.queued.filter { it.id == "c" }); r.d.get(r.d.left.filter { it.id == "c" })
+        assertEquals(listOf("catalog.json", "c", "c"), r.asked); assertFalse(r.d.running); assertEquals(Packs.FAILED, r.d.problem)
+    }
+
+    /** What was stopped has to be asked for again. */
+    @Test fun stoppingAPackTakesBackItsUseOfMobileData() {
+        val r = Rig(wifi = false, bundled = list) {
+            if (it == "a") { val b = d.left.filter { o -> o.id == "b" }; d.stop(b); onMobile = false; d.get(b); onMobile = true }
+        }
+        r.d.get(r.d.left.take(2))
+        assertEquals(listOf("a"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running)
     }
 
     /** With each phone's own threads. */

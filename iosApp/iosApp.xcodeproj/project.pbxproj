@@ -14,6 +14,7 @@
 		A10000000000000000000018 /* mukta.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* mukta.ttf */; };
 		A10000000000000000000019 /* mukta_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* mukta_bold.ttf */; };
 		A10000000000000000000017 /* titles.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* titles.txt */; };
+		A1000000000000000000001A /* catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000D /* catalog.json */; };
 		A10000000000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* Assets.xcassets */; };
 		A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -25,6 +26,7 @@
 		A1000000000000000000000C /* mukta.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta.ttf; path = ../app/src/main/res/font/mukta.ttf; sourceTree = SOURCE_ROOT; };
 		A1000000000000000000000A /* mukta_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta_bold.ttf; path = ../app/src/main/res/font/mukta_bold.ttf; sourceTree = SOURCE_ROOT; };
 		A1000000000000000000000B /* titles.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = titles.txt; path = ../library/titles.txt; sourceTree = SOURCE_ROOT; };
+		A1000000000000000000000D /* catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = catalog.json; path = ../library/catalog.json; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Guftagu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Guftagu.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -74,6 +76,7 @@
 				A1000000000000000000000C /* mukta.ttf */,
 				A1000000000000000000000A /* mukta_bold.ttf */,
 				A1000000000000000000000B /* titles.txt */,
+				A1000000000000000000000D /* catalog.json */,
 			);
 			name = "Shared with Android";
 			sourceTree = "<group>";
@@ -146,6 +149,7 @@
 				A10000000000000000000018 /* mukta.ttf in Resources */,
 				A10000000000000000000019 /* mukta_bold.ttf in Resources */,
 				A10000000000000000000017 /* titles.txt in Resources */,
+				A1000000000000000000001A /* catalog.json in Resources */,
 				A10000000000000000000014 /* InfoPlist.strings in Resources */,
 				A10000000000000000000015 /* Assets.xcassets in Resources */,
 				A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */,

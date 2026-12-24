@@ -81,6 +81,10 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     private var checkedAt = 0L
     private var live = false
     private var loaded = false
+    /** Ids of the packs the learner asked for while on mobile data, having been told so. Only these may use it, and only until this run ends. */
+    private val allowed = mutableSetOf<String>()
+    /** Whether the app came to the front during this run. */
+    private var cameBack = false
     /** Whether a download now would use mobile data. */
     override val metered get() = mobile()
 
@@ -145,7 +149,9 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
         background { problem = try { load(); check(); null } catch (e: Exception) { said(e).let { if (it == Packs.FAILED) "The library can't be reached right now." else it } } }
     }
 
-    override fun get(list: List<Offer>) {
+    override fun get(list: List<Offer>) { add(list); start(if (mobile()) list.map { it.id } else emptyList()) }
+
+    private fun add(list: List<Offer>) {
         lock.hold {
             val fresh = list.filter { it.id !in wanted && !has(it) }
             if (wanted.isEmpty()) batch = 0
@@ -153,38 +159,59 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
             wanted = wanted + fresh.map { it.id }
             save()
         }
-        go()
     }
 
     /** Leaves the rest of [list] undownloaded. What has already arrived stays. */
     override fun stop(list: List<Offer>) = lock.hold {
         val gone = list.filter { it.id in wanted }
-        batch -= gone.sumOf { it.bytes }; wanted = wanted - gone.map { it.id }.toSet()
+        val ids = gone.map { it.id }.toSet()
+        batch -= gone.sumOf { it.bytes }; wanted = wanted - ids; allowed -= ids
         if (wanted.isEmpty()) problem = null
         save()
     }
 
-    /** Works through the queue; also picks it up again after a failure. */
-    override fun go() {
-        val start = lock.hold { (!running && wanted.isNotEmpty()).also { if (it) { running = true; problem = null } } }
+    /** Works through the queue; also picks it up again after a failure. This is the learner asking for all of it, so on mobile data all of it may use that. */
+    override fun go() = start(if (mobile()) wanted else emptyList())
+
+    /** [asked] are the packs the learner has just asked for on mobile data. */
+    private fun start(asked: List<String>) {
+        val start = lock.hold {
+            if (!running) allowed.clear()
+            allowed += asked
+            (!running && wanted.isNotEmpty()).also { if (it) { running = true; problem = null; cameBack = false } }
+        }
         if (start) background { work() }
     }
 
     private fun work() {
-        if (!live) try { check() } catch (e: Exception) { lock.hold { problem = said(e); running = false }; return }
         val tried = mutableSetOf<String>()
         var missed = 0
+        // Ends the run, or starts it over: a phone may cut the connection of an app that was left, and this may hear of it only
+        // after the app is back. Call it holding the lock.
+        fun over(): Boolean {
+            val again = cameBack && wanted.isNotEmpty() && (unmetered() || wanted.any { it in allowed })
+            cameBack = false
+            if (again) { tried.clear(); missed = 0; problem = null } else running = false
+            return !again
+        }
         while (true) {
+            if (!live) try { check() } catch (e: Exception) { if (lock.hold { problem = said(e); over() }) return else continue }
+            var done = false
             val o = lock.hold {
                 wanted = wanted.filter { id -> left.any { it.id == id } }
                 save()
+                allowed.retainAll(wanted.toSet())
+                // Mobile data is only for what the learner asked for while on it.
+                val onMobile = mobile()
                 // Two failures in a row mean the connection is gone, not that a pack is bad.
-                val id = if (missed < 2) wanted.firstOrNull { it !in tried } else null
+                val id = if (missed < 2) wanted.firstOrNull { it !in tried && (!onMobile || it in allowed) } else null
                 part = 0f
                 current = left.find { it.id == id }
-                if (id == null) { running = false; if (wanted.isEmpty()) problem = null }
+                if (current == null) { if (wanted.isEmpty() || onMobile && allowed.isEmpty()) problem = null; done = over() }
                 current
-            } ?: return
+            }
+            if (done) return
+            if (o == null) continue
             tried += o.id
             try { packs.download(o) { if (o.id !in wanted) throw Stopped(); part = it.coerceAtMost(1f) }; missed = 0 }
             catch (e: Stopped) { tried -= o.id }
@@ -192,16 +219,21 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
         }
     }
 
-    /** When the app comes to the front: continues a queue cut short and, with [keepUp], looks once a day for more from places the learner has. Only on Wi-Fi or the like. */
+    /**
+     * When the app comes to the front: continues a queue cut short and, with [keepUp], looks once a day for more from places the learner has. Only on Wi-Fi or the like,
+     * and what it starts goes no further on mobile data. If the queue is still running, it goes through it once more should anything be left, on Wi-Fi or
+     * if the learner asked for it on mobile data.
+     */
     fun wake(keepUp: Boolean, off: Set<String>) {
-        if (running || catalog.isEmpty()) return
+        if (catalog.isEmpty() || lock.hold { running.also { if (it) cameBack = true } }) return
         background {
             packs.load(); load()
             if (!unmetered()) return@background
-            if (wanted.isNotEmpty()) go()
+            if (wanted.isNotEmpty()) start(emptyList())
             else if (keepUp && now() - checkedAt > 20 * 3_600_000L) runCatching {
                 check()
-                get(places.filter { it.have.isNotEmpty() && it.title !in off }.flatMap { it.left })
+                add(places.filter { it.have.isNotEmpty() && it.title !in off }.flatMap { it.left })
+                start(emptyList())
             }
         }
     }

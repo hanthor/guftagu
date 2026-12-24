@@ -76,6 +76,23 @@ class SharedScreensTest {
         }
     }
 
+    @Test fun `every button that downloads on mobile data says so`() = runComposeUiTest {
+        val offer = Offer("a", "Lucknow", 1, 2, 1, 1000, "a.zip", "", mapOf("Lucknow" to 2))
+        var wanted by mutableStateOf(emptyList<String>())
+        val mobile = object : Downloading by NoDownloads {
+            override val metered = true
+            override val wanted get() = wanted
+            override fun from(place: String) = listOf(offer)
+        }
+        store.update { it.copy(place = "Lucknow") }
+        val on = Env(content, store, Mute, Deaf, NoTape, NoClips, mobile, packs, NoPost, phone, env.dictionary, { it() }) {}
+        show { PlaceOffer(on) }
+        onNodeWithText("You're on mobile data.").assertIsDisplayed()
+        wanted = listOf("a")
+        onNodeWithText("Continue").assertIsDisplayed()
+        onNodeWithText("You're on mobile data.").assertIsDisplayed()
+    }
+
     @Test fun `the Library leads to each kind of practice`() = runComposeUiTest {
         show { Library(env, Modifier) { opened += it } }
         tap("Conversations"); tap(content.dialogues[0].title)
