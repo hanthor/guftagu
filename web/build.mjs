@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, copyFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { inflateRawSync } from 'node:zlib'
+import { gzipSync, inflateRawSync } from 'node:zlib'
 import { build } from 'esbuild'
 
 const HERE = import.meta.dirname, TOP = join(HERE, '..'), OUT = join(HERE, 'public'), ASSETS = join(TOP, 'app/src/main/assets')
@@ -79,7 +79,7 @@ const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questi
 const EARLY = Object.fromEntries([...said(early), ...levels().flat()].filter(k => word.has(k)).map(k => [k, word.get(k)]))
 const files = ['core', 'content', 'index', 'titles', 'urdu', 'all']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), WORDS: String(gzipSync(readFileSync(join(OUT, A.all))).length) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))

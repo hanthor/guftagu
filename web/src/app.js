@@ -21,13 +21,13 @@ function tr(en, ...args) {
   const form = first.app === 'en' ? en : EARLY[en]?.[first.app === 'hi' ? 1 : 0] ?? en
   return form.replace(/%[sd]/g, () => args.shift())
 }
-const app = () => web ? web.settings().app : first.app
+const NAME = { en: 'Guftagu', hi: 'गुफ़्तगू', ur: 'گفتگو' }, app = () => web ? web.settings().app : first.app
 const quiet = (en, ...a) => h('p', { class: 'quiet' }, tr(en, ...a))
 const FIT = { EASY: k('Easy for you'), RIGHT: k('Your level'), STRETCH: k('A stretch'), HARD: k('Hard for now') }
 const WHY = { PLACE: k('Someone from %s, the place you chose.'), INTEREST: k("It's about something you like: %s."), UNIT: k("It goes with the unit you're on."), LEVEL: k('Its length and its words suit your level.'), STRETCH: k("It's a little harder than usual, on purpose."),
   AGAIN: k("It was too hard last time, and you've had a rest from it."), REST: k("You've heard the ones that suit your level, so here is an earlier one again."), NEAREST: k('Nothing new suits your level exactly. This comes closest.') }
 const why = d => tr(WHY[d.why], d.why === 'PLACE' ? d.place : d.interest)
-const mb = bytes => tr('%s MB', bytes < 1e6 ? (Math.max(bytes, 1e5) / 1e6).toFixed(1) : Math.round(bytes / 1e6))
+const mb = bytes => tr('%s MB', bytes < 1e6 ? (Math.max(bytes, 1e5) / 1e6).toFixed(1) : Math.round(bytes / 1e6)).replaceAll(' ', '\u00a0')
 const count = n => n === 1 ? tr('1 recording') : tr('%d recordings', n)
 let saying
 function said(text) { const e = document.getElementById('said'); e.textContent = text; e.classList.remove('hide'); clearTimeout(saying); saying = setTimeout(() => e.classList.add('hide'), 5000) }
@@ -41,7 +41,7 @@ const chip = (label, on, act, lang) => h('button', { type: 'button', class: 'chi
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
   const a = app(), ur = a === 'ur'; Object.assign(document.documentElement, { lang: a, dir: ur ? 'rtl' : 'ltr' })
-  document.title = title === 'Guftagu' ? title : `${title} · ${a === 'en' ? 'Guftagu' : a === 'hi' ? 'गुफ़्तगू' : 'گفتگو'}`
+  document.title = title === 'Guftagu' ? title : `${title} · ${NAME[a]}`
   const top = heading === false ? h('header', {}) : h('header', { class: 'top' }, h('div', { class: back ? '' : 'home' }, back && h('a', { class: 'button icon', href: back, 'aria-label': tr('Back'), onclick: e => { if (history.state?.inside) { e.preventDefault(); e.stopPropagation(); history.back() } } }, icon('back')),
     back ? h('h1', { tabindex: -1 }, title) : heading, tools), progress != null && h('progress', { max: 100, value: progress, 'aria-label': tr('Progress') }))
   root.replaceChildren(top, h('main', { class: 'page' }, body), bottom ? h('div', { class: 'bottom' }, h('div', {}, bottom)) : '')
@@ -97,7 +97,7 @@ function welcome(step = 0) {
   else {
     const only = first.app !== 'en', none = !first.hi && !first.ur
     const flip = x => { first[x] = !first[x]; if (only) { if (!first.hi && !first.ur) first[x] = true; first.app = first.hi ? 'hi' : 'ur' } turn(1) }
-    const reads = (x, text, name) => h('label', { class: 'tick card' }, h('input', { type: 'checkbox', checked: first[x], onchange: () => flip(x) }), h('span', {}, h('b', { lang: x, class: 'try' }, text), h('br'), h('span', { class: 'quiet' }, name)))
+    const reads = (x, text, name) => h('label', { class: 'tick card' }, h('input', { type: 'checkbox', checked: first[x], onchange: () => flip(x) }), h('span', {}, h('b', { lang: x, dir: x === 'ur' ? 'rtl' : 'ltr', class: 'try' }, text), h('br'), h('span', { class: 'quiet' }, name)))
     page({ title: 'Guftagu', heading: false, bottom: button(tr('Start listening'), start, 'main', 'play') },
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'icon', 'aria-label': tr('Back'), onclick: () => { welcome(0); focus() } }, icon('back')), h('h1', { tabindex: -1, class: 'grow' }, tr('Can you read these?'))),
       reads('hi', 'आप कैसे हैं?', tr('Hindi letters')), reads('ur', 'آپ کیسے ہیں؟', tr('Urdu letters')),
@@ -118,7 +118,7 @@ function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("G
 // ---- Home.
 function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
-  const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': 'Guftagu' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
+  const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
   const pick = t.done ? rows[0] : t
   page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
@@ -152,17 +152,16 @@ function theme(id) {
   page({ title: t.title }, t.set.length === 0 ? quiet("You've heard them all. Any of them is worth a second listen.") : t.set.length === 1 ? quiet('One to start with.') : quiet('%d to start with, the easiest first.', t.set.length), list(t.set),
     keeper(t.set), t.count > t.set.length && link(`${tr('All of them')} · ${count(t.count)}`, `/all?theme=${id}`, 'edge'))
 }
-/** Keeps [rows] for use offline, or lets them go. */
+/** Keeps [rows] for use offline, or lets them go. Searching and hearing other people say a word need the text of all recordings, so it comes along the first time. */
 function keeper(rows, one = false) {
   if (!off.can || !rows.length) return null
   const box = h('div', { class: 'play' }), ids = rows.map(r => r.id)
   const show = (far, problem) => {
-    const left = rows.filter(r => !off.kept.has(r.id)), size = left.reduce((n, r) => n + r.bytes, 0)
+    const left = rows.filter(r => !off.kept.has(r.id)), size = left.reduce((n, r) => n + r.bytes, off.words ? 0 : WORDS)
     box.replaceChildren(...far != null ? [h('progress', { max: 1, value: far, 'aria-label': tr('Downloading…') }), quiet('Downloading…')] : left.length === 0 ? [h('div', { class: 'row' }, h('span', { class: 'grow' }, one ? tr('Kept offline') : tr('All of these are kept offline')), button(tr('Remove'), async () => { await off.drop(ids); show() }))]
       : [button(`${one ? tr('Keep for offline') : left.length === 1 ? tr('Keep 1 for offline') : tr('Keep these %d for offline', left.length)} · ${mb(size)}`, async () => {
         show(0)
-        // Searching and hearing other people say a word need the text of all recordings, so it comes along the first time.
-        try { await off.controlled(); ask({ ping: true }).catch(() => {}); await off.keep(ids, i => web.row(i).own, x => show(x)); show(); said(tr('Kept. They play without the internet.')) }
+        try { await off.keep(ids, i => web.row(i).own, x => show(x), A.all); show(); said(tr('Kept. They play without the internet.')) }
         catch (e) { show(null, e.name === 'QuotaExceededError' ? k("There isn't enough room in this browser.") : k('The download stopped partway. Try again to get the rest.')) }
       }, 'edge', 'down')], ...problem ? [h('p', { role: 'alert' }, tr(problem))] : [])
   }

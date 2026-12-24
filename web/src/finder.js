@@ -7,10 +7,10 @@ async function start(files, saved) {
   web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all)
 }
 let started
-onmessage = async ({ data: { n, files, saved, find, word, known, ping } }) => {
+onmessage = async ({ data: { n, files, saved, find, word, known } }) => {
   try {
     if (files) { started = start(files, saved); await started; return postMessage({ n, got: true }) }
     await started
-    postMessage({ n, got: ping ? true : find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known).map(e => ({ ...e, id: e.row.id, row: null })) })
+    postMessage({ n, got: find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known).map(e => ({ ...e, id: e.row.id, row: null })) })
   } catch (e) { postMessage({ n, failed: String(e) }) }
 }
