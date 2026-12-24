@@ -75,18 +75,38 @@ object Planner {
         ((now.date.toEpochDays() - slot.date.toEpochDays()) * 86_400 + now.time.toSecondOfDay() - slot.time.toSecondOfDay()).div(60).let { late -> (now.hour in n.from until n.to).let { open ->
             if (kind == Nudge.PRACTICE) late in -1..120 || late > 0 && open && now.date == slot.date else late in -1..120 && open } }
 
-    /** Whether there is a reason to send it, given how practice is going. [ready] is the number of cards waiting. */
-    fun wanted(kind: Nudge, store: Store, ready: Int): Boolean {
-        val log = store.log()
-        val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
+    /**
+     * Whether there is a reason to send it on [day], given how practice is going. [ready] is the number of cards waiting that day.
+     * For a day to come this assumes no practice until then; someone who never practised is away from today.
+     */
+    fun wanted(kind: Nudge, store: Store, ready: Int, day: Long = store.day()): Boolean {
+        val log = store.log(day)
+        val away = day - (store.days.filterValues { it.active }.keys.maxOrNull() ?: store.day())
         return when (kind) {
             // After a few days away it asks less and less often instead of nagging.
             Nudge.PRACTICE -> log.done.isEmpty() && log.reviews < 5 && ready > 0 && (away < 4 || away % (if (away < 14) 3 else 7) == 0L)
-            Nudge.STREAK -> !log.active && store.streak() >= 2
+            Nudge.STREAK -> !log.active && store.streak(day) >= 2
             Nudge.PHRASE -> ready > 0 && away < 4
             Nudge.MESSAGE -> away < 4
-            Nudge.WEEKLY -> (store.day() - 6..store.day()).any { store.log(it).active }
+            Nudge.WEEKLY -> (day - 6..day).any { store.log(it).active }
         }
+    }
+
+    /** A nudge to be sent [at] a time on the learner's clock. */
+    data class Planned(val kind: Nudge, val at: LocalDateTime)
+
+    /**
+     * The nudges to come after [now], soonest first, for a phone that has to be told in advance. An iPhone keeps at most 64 waiting.
+     * It assumes no practice from now on, so make a new plan to replace this one whenever the learner practises, changes settings or opens the app.
+     * [ready] is the number of cards that will be waiting on a date: none may be left today and some tomorrow.
+     */
+    fun ahead(store: Store, now: LocalDateTime, ready: (LocalDate) -> Int, limit: Int = 64): List<Planned> {
+        val n = store.settings.nudges
+        return (0..365).asSequence().map { now.date.plus(it, DateTimeUnit.DAY) }.flatMap { date ->
+            val cards by lazy { ready(date) }
+            Nudge.entries.flatMap { kind -> slots(kind, n, date).map { Planned(kind, date.atTime(it / 60, it % 60)) } }
+                .filter { it.at > now && wanted(it.kind, store, cards, date.toEpochDays()) }.sortedBy { it.at }
+        }.take(limit).toList()
     }
 
     /** The most that can arrive on one ordinary day. */
