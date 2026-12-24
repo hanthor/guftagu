@@ -15,8 +15,11 @@ import wordtimes
 GROUPS = [g.split() for g in ('सर सिर', 'में मैं', 'क्या किया', 'इस उस', 'इसमें उसमें', 'इसका उसका', 'इसके उसके', 'इसकी उसकी', 'इन उन', 'कितने कुत्ते')]
 OTHERS = {w: [o for o in g if o != w] for g in GROUPS for w in g}
 SURE = 3.0      # how much greater the log chance of the twin must be before a word is changed
-WARY = {'मैं': 6.0}   # it hears में for a hurried मैं a little too readily
-def sure(word, more): return more > WARY.get(word, SURE)
+# Reading 200 changes in their sentences showed where it is too eager, so these need more: a hurried मैं or क्या, and में after these words.
+WARY = {'मैं': 8.0, 'क्या': 8.0, 'किया': 8.0, 'सर': 99.0}
+AFTER = {('बाद', 'में'), ('टाइम', 'में')}
+
+def sure(words, k, more): return more > max(WARY.get(words[k], SURE), 6 if (words[k - 1] if k else '', words[k]) in AFTER else 0)
 
 def lines(text):
     """(id, line number, start, end, Devanagari words, tag) for each line of clips.txt."""
@@ -44,7 +47,7 @@ class Ear:
         return (-t.nn.functional.ctc_loss(t.from_numpy(lp)[:, None].expand(-1, len(want), -1), t.tensor(sum(want, [])), t.tensor([len(lp)] * len(want)), t.tensor(size), blank=self.m.blank, reduction='none')).tolist()
 
 def judged(folder, packs):
-    """For each word with a twin: (pack, id, line, place, word, likeliest twin, how much likelier the twin is)."""
+    """For each word with a twin: (pack, id, line, place, the line's words, likeliest twin, how much likelier the twin is)."""
     import numpy as np
     ear = Ear(folder)
     for p in packs:
@@ -61,19 +64,19 @@ def judged(folder, packs):
                 got = ear.chance(ear.m.hear(s), [words] + [words[:k] + [o] + words[k + 1:] for k, o in tries])
                 for k in at:
                     best, o = max((c, o) for (j, o), c in zip(tries, got[1:]) if j == k)
-                    if got[0] > -1e8: yield p, i, n, k, words[k], o, best - got[0]
+                    if got[0] > -1e8: yield p, i, n, k, words, o, best - got[0]
 
 def test(folder, packs):
     seen = collections.defaultdict(list)
-    for p, i, n, k, w, o, more in judged(folder, packs): seen[w].append((more, o))
+    for p, i, n, k, words, o, more in judged(folder, packs): seen[words[k]].append((more, o, sure(words, k, more)))
     for w, v in sorted(seen.items(), key=lambda x: -len(x[1])):
-        wrong = collections.Counter(o for m, o in v if sure(w, m))
-        print(f'{w}: {len(v)} written, kept {1 - sum(wrong.values()) / len(v):.1%}, surely heard {sum(m < -SURE for m, _ in v) / len(v):.0%}', dict(wrong), flush=True)
+        wrong = collections.Counter(o for m, o, yes in v if yes)
+        print(f'{w}: {len(v)} written, kept {1 - sum(wrong.values()) / len(v):.1%}, surely heard {sum(x[0] < -SURE for x in v) / len(v):.0%}', dict(wrong), flush=True)
 
 def find(folder, out, packs):
     with open(out, 'w', encoding='utf8') as f:
-        for p, i, n, k, w, o, more in judged(folder, packs):
-            if sure(w, more): print(i, n, k, w, o, f'{more:.1f}', sep='\t', file=f, flush=True)
+        for p, i, n, k, words, o, more in judged(folder, packs):
+            if sure(words, k, more): print(i, n, k, words[k], o, f'{more:.1f}', sep='\t', file=f, flush=True)
 
 def apply(fixes, packs):
     want = collections.defaultdict(dict)
