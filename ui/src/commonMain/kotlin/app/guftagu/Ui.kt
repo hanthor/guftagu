@@ -8,6 +8,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -64,6 +66,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     val shelf = ShelfRun(clips, store::addTime)
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
+    val finder = Finder()
     /** The part of the Library that is open, or null for its front page. */
     var part by mutableStateOf<String?>(null)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
@@ -168,12 +171,14 @@ val LocalSaid = compositionLocalOf<Example?> { null }
     // Redraws only when the word changes, not at every tick of the clock.
     val clips = LocalClips.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
     val said by remember(clips, from) { derivedStateOf { if (clips != null && from != null) clips.said(from.clip, from.segment) else null } }
-    val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur } ?: mark?.let { Spot(line, line.ur, it.first) }
+    val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
     val glow = SpanStyle(background = Color(0x80E9B44C))
     @Composable fun lit(s: String): AnnotatedString {
-        if (at == null) return AnnotatedString(s)
-        val map = remember(at.text, s) { Follow.map(at.text, s) }
-        return buildAnnotatedString { append(s); Follow.pick(at.text, map, at.char)?.let { addStyle(glow, it.first, it.last + 1) } }
+        if (at == null && mark == null) return AnnotatedString(s)
+        val text = at?.text ?: line.ur; val map = remember(text, s) { Follow.map(text, s) }
+        // The word being said, or else every word of what is marked.
+        val spots = if (at != null) listOf(at.char) else mark!!.filter { it < text.length && !text[it].isWhitespace() && (it == mark.first || text[it - 1].isWhitespace()) }
+        return buildAnnotatedString { append(s); spots.mapNotNull { Follow.pick(text, map, it) }.distinct().forEach { addStyle(glow, it.first, it.last + 1) } }
     }
     var ur by remember { mutableStateOf<TextLayoutResult?>(null) }; var hi by remember { mutableStateOf<TextLayoutResult?>(null) }; var ro by remember { mutableStateOf<TextLayoutResult?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -239,12 +244,12 @@ val LocalSaid = compositionLocalOf<Example?> { null }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, at: LazyListState = rememberLazyListState(), back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
     // Moved from one place to the other when the phone is turned, not made again.
     val pinned = remember { movableContentOf<(@Composable () -> Unit)?> { it?.invoke() } }
-    val sideways = top != null && sideways()
+    val sideways = top != null && list == null && sideways()
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Scaffold(
         topBar = {
@@ -267,7 +272,7 @@ val LocalSaid = compositionLocalOf<Example?> { null }
         // While the learner types under something pinned, every bit of height counts.
         bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
     ) { pad ->
-        if (list != null) LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
+        if (list != null) LazyColumn(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
         else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
             Box(Modifier.weight(1.1f)) { pinned(top) }
             Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }

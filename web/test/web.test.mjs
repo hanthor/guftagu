@@ -193,6 +193,83 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
   await p.locator('dialog mark').first().waitFor(); await p.locator('dialog .panel', { hasText: 'shows respect after a name' }).waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
 })
 
+// ---- The word being said. What is marked is compared with the files of times, read here on their own.
+const ASSETS = join(TOP, 'app/src/main/assets'), voices = readFileSync(join(ASSETS, 'voices.txt'), 'utf8')
+/** The lines of a recording from [text], each with when its Devanagari words are said, or null if only the line is timed. */
+function timed(id, text, times) {
+  const block = (t, start) => t.split(/^(?=#)/m).find(b => start(b.slice(1).split('\n')[0]))?.split('\n').slice(1) || [], rows = block(times, h => h === id)
+  return block(text, h => h.split('|')[0].trim() === id).filter(l => l[0] === '=').map((l, i) => {
+    const [from, to, , hi] = l.slice(1).split('|').map(x => x.trim()), words = hi.replace(/^[A-Z]: /, '').split(/\s+/); let at = +from; const said = []
+    for (const c of rows[i] || '') { at += (c.charCodeAt(0) - 48) * .02; if (c !== '~') said.push(at) }
+    return { from: +from, to: +to, words, said: said.length ? said : null }
+  })
+}
+const own = id => timed(id, voices, readFileSync(join(ASSETS, 'times.txt'), 'utf8'))
+/** Keeps hold of the page's sound, so that a test can move it, and of each word marked with the time it was. */
+const listen = p => p.addInitScript(() => {
+  const Sound = window.Audio; window.Audio = function (...a) { return window.sounding = new Sound(...a) }
+  window.marks = lang => [...document.querySelectorAll(`.say.now p[lang=${lang}] .said`)].map(w => w.textContent).join(' ')
+  window.seen = (secs, lang = 'hi') => new Promise(ok => { const l = [], end = performance.now() + secs * 1000; const look = () => { l.push([sounding.currentTime, marks(lang), document.querySelectorAll('.say.now').length]); performance.now() < end ? requestAnimationFrame(look) : ok(l) }; look() })
+})
+/** Goes to the text of a recording, with every script on. */
+async function text(p, id) {
+  await p.goto(U + '/r/' + id); await p.tap1('Skip ahead'); await through(p); await p.locator('.say').first().waitFor()
+  for (const x of ['देवनागरी', 'نستعلیق', 'Roman']) { const b = p.locator('.chip', { hasText: x }); if (await b.getAttribute('aria-pressed') === 'false') await b.click() }
+}
+/** Each word was marked while it was being said, give or take a tenth of a second, and none outside. */
+function right(lines, seen) {
+  const at = t => { const l = lines.findLast(l => t >= l.from && t <= l.to), i = l?.said?.findLastIndex(s => s <= t) ?? -1; return i < 0 ? '' : l.words[i] }
+  const wrong = seen.filter(([t, w]) => ![t - .1, t - .05, t, t + .05, t + .1].some(x => at(x) === w))
+  assert.ok(seen.length > 5, `${seen.length} looks`); assert.deepEqual(wrong, [])
+}
+
+test('the word being said is marked in every script, also after a jump, slowly and once more', async t => {
+  const p = await person(t), lines = own('khana'); await listen(p); await text(p, 'khana')
+  await p.evaluate(() => { window.changes = 0; new MutationObserver(l => { changes += l.length }).observe(document.querySelector('.lines'), { attributes: true, childList: true, characterData: true, subtree: true }) })
+  await p.tap1('Read along'); await p.locator('.say.now .said').first().waitFor()
+  const seen = await p.evaluate(() => seen(4)); right(lines, seen); const words = new Set(seen.map(x => x[1])).size; assert.ok(words > 4, `${words} words`)
+  // The page is touched only when the word changes, in each of three scripts, and not at every look.
+  const changes = await p.evaluate(() => changes); assert.ok(changes < words * 12 + 30, `${changes} changes for ${words} words`)
+  for (const x of ['ur', 'hi-Latn']) assert.ok((await p.evaluate(x => seen(1.5, x), x)).filter(m => m[1]).length > 5, x)
+  assert.equal(await p.locator('.lines[aria-live], .lines [aria-live], .lines [role=status]').count(), 0, 'nothing reads the words out one by one')
+  // To a word further on, and back again.
+  const far = lines.findLast(l => l.said?.length > 6); assert.ok(far !== lines[0])
+  for (const l of [far, lines[0]]) { await p.evaluate(at => { sounding.currentTime = at }, l.said[2] + .02); await p.waitForFunction(w => marks('hi') === w, l.words[2], { polling: 'raf' }); right(lines, await p.evaluate(() => seen(.6))) }
+  // Turning a script off and on in the middle keeps the mark.
+  await p.locator('.chip', { hasText: 'Roman' }).click(); await p.locator('.say.now p[lang=hi] .said').first().waitFor(); right(lines, await p.evaluate(() => seen(.4)))
+  // Stopped by the learner or by a phone call, nothing is being said.
+  await p.evaluate(() => sounding.pause()); await p.locator('.said').first().waitFor({ state: 'detached' }); assert.equal(await p.locator('.say.now').count(), 0); await p.locator('.chip', { hasText: 'Roman' }).click()
+  await p.tap1('Slower'); await p.locator('.said').first().waitFor(); assert.equal(await p.evaluate(() => sounding.playbackRate), .75); right(lines, await p.evaluate(() => seen(2.5))); await p.shot('80-word'); await p.tap1('Stop')
+  // One line, twice.
+  const n = lines.indexOf(far); for (const _ of [1, 2]) { await p.locator('.say .icon').nth(n).click(); await p.waitForFunction(w => marks('hi') === w, far.words[1], { polling: 'raf' }); right(lines, await p.evaluate(() => seen(.5)))
+    // It shows in every script, in the open line too, whose Urdu words have a line of their own under them.
+    const look = await p.locator('.say.open .said').evaluateAll(l => l.map(e => [e.dataset.s, getComputedStyle(e).backgroundColor])); assert.deepEqual([...new Set(look.map(x => x[0]))].sort(), ['hi', 'ro', 'ur']); assert.ok(look.every(x => x[1].startsWith('rgba(233, 180, 76')), JSON.stringify(look)) }
+  await p.locator('.say.now').waitFor({ state: 'detached' }); assert.equal(await p.locator('.said').count(), 0)
+})
+
+test('a line whose words have no times lights up whole', async t => {
+  const id = [...voices.matchAll(/^# (\w+) \|/gm)].map(m => m[1]).find(i => own(i).some(l => !l.said) && own(i).some(l => l.said)), lines = own(id), n = lines.findIndex(l => !l.said)
+  const p = await person(t); await listen(p); await text(p, id); await p.locator('.say .icon').nth(n).click(); await p.locator('.say').nth(n).and(p.locator('.now')).waitFor()
+  assert.ok((await p.evaluate(() => seen(1))).every(m => !m[1])); assert.equal(await p.locator('.say').nth(n).locator('.said').count(), 0)
+})
+
+test('the word is marked where other people say it, too', async t => {
+  const p = await person(t); await listen(p); await text(p, 'order'); await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor()
+  await p.locator('dialog').getByRole('button', { name: 'Play', exact: true }).first().click(); await p.locator('dialog .said').first().waitFor(); await p.shot('81-word-of-others')
+  await p.tap1('Stop'); await p.locator('dialog .said').first().waitFor({ state: 'detached' }); assert.ok(await p.locator('dialog mark').count(), 'and the word asked about is marked again')
+})
+
+test("a downloaded recording's word times come with its text, are kept with it and go with it", { skip: !readdirSync(join(PUBLIC, 't')).length }, async t => {
+  const files = readdirSync(join(ASSETS, 'times')), at = readdirSync(join(PUBLIC, 't')).map(f => [f.slice(0, -4), readFileSync(join(PUBLIC, 't', f), 'utf8')])
+  const [id, , lines] = at.map(([id, text]) => { const own = text.split('\n#')[0]; return own.includes('\n~') ? [id, own, timed(id, own, `#${id}\n` + own.split('\n').filter(l => l[0] === '~').map(l => l.slice(1)).join('\n'))] : null }).find(x => x && x[2].length < 12 && x[2][0].said?.length > 8 && x[2][0].to - x[2][0].from > 4)
+  assert.ok(files.some(f => readFileSync(join(ASSETS, 'times', f), 'utf8').includes(`#${id}\n`)))
+  const p = await person(t), c = p.context(); await listen(p); await begin(p); await p.goto(U + '/r/' + id); await p.waitForFunction(() => navigator.serviceWorker.controller)
+  await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await c.setOffline(true)
+  await text(p, id); await p.locator('.say .icon').first().click(); await p.locator('.say.now .said').first().waitFor(); right(lines, await p.evaluate(() => seen(2))); await p.shot('82-word-offline')
+  await c.setOffline(false); await p.goto(U + '/you'); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
+  assert.deepEqual(await p.evaluate(async () => (await (await caches.open('kept')).keys()).map(r => r.url)), [])
+})
+
 test('dark, with large text, on a small phone', async t => {
   const p = await person(t, { ...SMALL, colorScheme: 'dark', reducedMotion: 'reduce' }); await p.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%' }))
   await p.goto(U); await p.shot('70-dark-welcome', true); await p.getByRole('button', { name: /^Comfortable/ }).click(); await p.getByLabel(/Hindi letters/).check(); await p.getByLabel(/Urdu letters/).check(); await p.shot('71-dark-scripts', true); await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await p.shot('72-dark-listen', true)

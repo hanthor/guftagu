@@ -38,21 +38,3 @@ object Places {
     /** Few people know this district by its own name. */
     fun shown(place: String) = if (place == "Gautam Buddha Nagar") "Noida (Gautam Buddha Nagar)" else place
 }
-
-/** Finds recordings by a word, in whichever script it's typed. Reading all of [clips] takes a moment, so make one and keep it. */
-class Search(private val clips: List<Clip>) {
-    private class Entry(val clip: Clip, val name: String, val lines: List<Pair<Line, String>>)
-    private val entries = clips.map { c -> Entry(c, bare(listOfNotNull(c.title, c.sub, c.name?.en, c.name?.ur, c.name?.hi, c.name?.ro)), c.segments.map { it.line to bare(listOf(it.line.ur, it.line.hi, it.line.ro)) }) }
-    /** Those whose title or words hold [query] at the start of a word, titles first, each with the line it was found in, if it wasn't the title. */
-    fun find(query: String): List<Pair<Clip, Line?>> {
-        val want = bare(listOf(query)); if (want.isBlank()) return clips.map { it to null }
-        val (named, rest) = entries.partition { want in it.name }
-        return named.map { it.clip to null } + rest.mapNotNull { e -> e.lines.firstOrNull { want in it.second }?.let { e.clip to it.first } }
-    }
-    private companion object {
-        val TWICE = Regex("([a-z])\\1+"); val GLIDE = Regex("ay(?![aeiou])"); val OTHER = Regex("[^\\p{L}\\p{M}\\p{Nd}]+")   // Not \p{N}: iPhones don't know it.
-        /** Roman spelling varies from person to person (shaadi, shadi; chaay, chai), so only the bones of it are compared. */
-        fun bare(all: List<String>) = all.joinToString("") { s -> " " + Content.words(s).joinToString(" ").ifEmpty { s.lowercase().replace("\u093C", "").replace('ँ', 'ं')
-            .replace("w", "v").replace("q", "k").replace("ee", "i").replace("oo", "u").replace("ph", "f").replace(TWICE, "$1").replace(GLIDE, "ai").replace(OTHER, " ").trim() } }
-    }
-}

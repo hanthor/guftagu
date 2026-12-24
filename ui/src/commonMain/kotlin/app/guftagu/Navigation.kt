@@ -77,7 +77,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                     "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
                     "all" -> LibraryScreen(env, arg, go)
-                    "look" -> LookUpScreen(env)
+                    "look" -> FindScreen(env, go)
                     "places" -> PlacesScreen(env)
                     "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                     "letters" -> LettersScreen(env, Script.valueOf(arg))

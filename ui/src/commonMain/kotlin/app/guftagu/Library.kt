@@ -58,7 +58,7 @@ private val ROOMS = listOf(
 
 @Composable private fun Front(env: Env, modifier: Modifier, open: (String) -> Unit) {
     Column(modifier) {
-        LookUpBar { open("look") }
+        SearchBar { open("look") }
         Tab(Modifier) {
             if (env.downloads.running) DownloadBar(env, open)
             val all = about(env, "")

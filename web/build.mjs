@@ -23,7 +23,7 @@ function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).sli
 const bundle = async (entry, define = {}) => (await build({ ...typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }, bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari15'], legalComments: 'none', define, nodePaths: [join(HERE, 'node_modules')], logLevel: 'error',
   plugins: [{ name: 'core', setup: b => b.onResolve({ filter: /^core$/ }, () => ({ path: A.core, external: true })) }] })).outputFiles[0].contents
 put('core', 'js', await bundle(CORE))
-const { lines, levels, Web } = await import(join(OUT, A.core))
+const { lines, levels, beats, Web } = await import(join(OUT, A.core))
 
 // ---- The packs: their recordings' sound, their text one by one and all together, and an index with neither.
 /** The files in a zip. */
@@ -40,7 +40,7 @@ function unzip(b) {
 const common = asset('common.txt'), titles = readFileSync(join(TOP, 'library/titles.txt'), 'utf8')
 // One list for both servers of recordings to leave out, for example because a speaker asked.
 const outFile = join(TOP, 'agent/remote/leave-out.txt'), leave = new Set(existsSync(outFile) ? readFileSync(outFile, 'utf8').split('\n').map(l => l.split('#')[0].trim()).filter(Boolean) : [])
-const own = [...asset('voices.txt').matchAll(/^# (\w+) \|/gm)].map(m => m[1]), index = [], texts = new Map(), topics = new Map()
+const own = [...asset('voices.txt').matchAll(/^# (\w+) \|/gm)].map(m => m[1]), index = [], texts = new Map(), spoken = new Map(), topics = new Map()
 index.push(...own.map(i => { copyFileSync(join(ASSETS, `voices/${i}.ogg`), join(OUT, `audio/${i}.ogg`)); return `=${i}|${readFileSync(join(ASSETS, `voices/${i}.ogg`)).length}` }))
 for (const p of JSON.parse(readFileSync(join(TOP, 'library/catalog.json'))).packs) {
   const file = join(PACKS, decodeURIComponent(new URL(p.url).pathname.split('/').pop()))
@@ -48,24 +48,25 @@ for (const p of JSON.parse(readFileSync(join(TOP, 'library/catalog.json'))).pack
   const zip = readFileSync(file); if (sha(zip) !== p.sha256) die(`${file} isn't the published pack.`)
   const files = unzip(zip), about = JSON.parse(files['pack.json']()), text = files['clips.txt']().toString('utf8')
   index.push(`%${p.id}|${p.title}|${about.changes?.includes('Urdu script made by machine') ? 'hindi' : 'urdu'}`)
+  const timed = join(ASSETS, `times/${p.id}.txt`), times = existsSync(timed) ? beats(readFileSync(timed, 'utf8')) : {}
   const blocks = new Map(text.split(/^(?=#)/m).filter(b => b.trim()).map(b => [b.slice(1).split('|')[0].trim(), b.trimEnd() + '\n']))
   for (const l of lines(text, common, i => files[`${i}.ogg`]().length)) {
     const id = l.slice(1).split('|')[0]; if (!/^\w{1,40}$/.test(id)) die(`Bad id: ${id}`); if (leave.has(id)) continue
-    index.push(l); texts.set(id, blocks.get(id)); topics.set(id, l.split('|')[3]); writeFileSync(join(OUT, `audio/${id}.ogg`), files[`${id}.ogg`]())
+    index.push(l); texts.set(id, blocks.get(id)); spoken.set(id, times[id] || ''); topics.set(id, l.split('|')[3]); writeFileSync(join(OUT, `audio/${id}.ogg`), files[`${id}.ogg`]())
   }
 }
-// After each recording's text come a few short others on other topics, for the wrong answers to "Which of these did you hear?".
+// After each recording's text come its word times, so that they are fetched, kept and removed with it, and a few short others on other topics, for the wrong answers to "Which of these did you hear?".
 const held = new Set(titles.split('\n').filter(l => l.split('|')[1]?.includes('!')).map(l => l.split('|')[0].trim()))
 const pool = [...texts].filter(([i, t]) => !held.has(i) && t.length < 5000 && t.split('\n').filter(l => l[0] === '=').length >= 4).map(([i]) => i)
 for (const [id, t] of texts) {
   let n = parseInt(sha(id).slice(0, 8), 16); const others = []
   for (let k = 0; k < pool.length && others.length < 3; k++, n += 7) { const o = pool[n % pool.length]; if (topics.get(o) !== topics.get(id) && !others.includes(o)) others.push(o) }
-  writeFileSync(join(OUT, `t/${id}.txt`), t + others.map(o => texts.get(o)).join(''))
+  writeFileSync(join(OUT, `t/${id}.txt`), t + spoken.get(id) + others.map(o => texts.get(o)).join(''))
 }
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times'].map(f => [f + '.txt', asset(f + '.txt')]))
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv'))
 
 // ---- Styles, fonts and scripts.

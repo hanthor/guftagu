@@ -106,8 +106,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun has(id: String) = id in clips
     fun row(id: String): dynamic = clips[id]?.let { row(it, aim) }
 
-    /** Takes in a recording's text, which may be followed by others to draw wrong answers from. */
-    fun text(id: String, text: String) { others[id] = Content.clips(text).also { take(it.take(1)) }.drop(1) }
+    /** Takes in a recording's text with its word times, as [beats] makes them, which may be followed by others to draw wrong answers from. */
+    fun text(id: String, text: String) { val times = "#$id\n" + text.lineSequence().filter { it.startsWith("~") }.joinToString("\n") { it.drop(1) }
+        others[id] = Content.clips(text).also { take(Times.add(it.take(1), times)) }.drop(1) }
     fun ready(id: String) = clips[id]?.segments?.isNotEmpty() == true
     private val others = HashMap<String, List<Clip>>()
     /** Takes in the text of many. */
@@ -130,6 +131,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
 
     // ---- Words.
+    /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
+    fun words(id: String, n: Int): Array<Any?> {
+        val s = clips[id]?.segments?.getOrNull(n) ?: return emptyArray(); val said = Times.read(s.beats).map { s.start + it }; if (said.isEmpty()) return emptyArray()
+        val (ur, hi, ro) = listOf(s.line.ur, s.line.hi, s.line.ro).map { Follow.map(s.line.hi, it) }
+        fun mark(l: List<IntRange?>, i: Int) = l.getOrNull(i)?.let { arrayOf(it.first, it.last + 1) }
+        return said.indices.toList().data { i -> json("from" to said[i], "to" to minOf(said.getOrElse(i + 1) { s.end }, s.end), "ur" to mark(ur, i), "hi" to mark(hi, i), "ro" to mark(ro, i)) }
+    }
     /** The word at character [at] of [line] as shown in [script], in every script, or null. */
     fun word(line: dynamic, script: String, at: Int): dynamic { val l = line(line); val shown = when (script) { "ur" -> l.ur; "hi" -> l.hi; else -> l.ro }
         return Follow.range(shown, l.ur, at)?.let { Follow.cut(l, it) }?.takeIf { Content.words(it.ur).isNotEmpty() }?.data() }
@@ -146,13 +154,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }
     /** How many of the commonest words the learner is taken to know, for [examples]. */
     fun known() = aim.words
-    /** Lines in which people say [word], in Urdu script, with where it stands in each script. */
+    /** Lines in which people say [word], in Urdu script, with where it stands in each script. [words] takes their "n". */
     fun examples(word: String, known: Int): Array<Any?> = Examples.find(word, built + library, content.common, known).data { (c, s) ->
         val at = Examples.spot(s.line.ur, word)
         fun mark(shown: String) = at?.let { Follow.range(s.line.ur, shown, it.first) }?.let { arrayOf(it.first, it.last + 1) }
-        json("row" to row(c, aim), "start" to s.start, "end" to s.end, "line" to s.line.data(), "ur" to mark(s.line.ur), "hi" to mark(s.line.hi), "ro" to mark(s.line.ro)) }
+        json("row" to row(c, aim), "n" to c.segments.indexOf(s), "start" to s.start, "end" to s.end, "line" to s.line.data(), "ur" to mark(s.line.ur), "hi" to mark(s.line.hi), "ro" to mark(s.line.ro)) }
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
-    fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search(about(theme)) }.find(query).data { (c, l) -> json("id" to c.id, "line" to l?.data()) }
+    fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 }
 
 /** For building the web version: a pack's clips.txt as lines for [Web]'s index, given the size of each recording's file. */
@@ -161,6 +169,10 @@ fun lines(clips: String, common: String, bytes: (String) -> Int): Array<String> 
     val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
     return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") }.toTypedArray()
 }
+
+/** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */
+@JsExport
+fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) -> id to rows.joinToString("") { "~$it\n" } }.toTypedArray())
 
 /** The levels a learner can choose from, with what each can do. */
 @JsExport
