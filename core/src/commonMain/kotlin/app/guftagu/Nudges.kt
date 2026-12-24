@@ -63,6 +63,52 @@ object PhraseCards {
     fun mark(content: Content, store: Store, key: String, g: Grade): Card? = find(content, store, key)?.also { store.grade(it, g) }
 }
 
+/**
+ * What a phrase card says in a notification, before and after its answer is revealed. Both phones show this; each draws it its own way.
+ * [text] is one short line. [expanded] is for a notification opened up without a picture.
+ * [urdu] is the line to draw in Nastaliq, null when there should be no picture.
+ */
+data class PhraseNote(val key: String, val title: String, val text: String, val expanded: String, val urdu: String?, val buttons: List<Button>) {
+    /** Goes with the picture: the scripts it doesn't show. */
+    val caption get() = text.takeIf { urdu != null }
+
+    /** A button gives the card a [grade], for [PhraseCards.mark], or reveals the answer if that is null. */
+    data class Button(val label: String, val grade: Grade?)
+
+    companion object {
+        fun of(card: Card, set: Settings, t: Tongue, revealed: Boolean): PhraseNote {
+            val line = card.phrase.line.forSpeaker(set.feminine)
+            val plain = if (set.urduOnly) t.words.plain(card.phrase.id)?.forSpeaker(set.feminine) else null
+            val meaning = plain?.let(set::one) ?: if (set.urduOnly) set.one(line) else line.en
+            val listen = card.mode == Mode.LISTEN
+            // A speaking card asks for the line, so nothing of it may show until then.
+            val shown = revealed || listen
+            return PhraseNote(card.key,
+                title = if (revealed) meaning else t.say(if (listen) "What does this mean?" else if (set.urduOnly) "Say this more beautifully" else "Say this aloud"),
+                text = if (shown) set.small(line) else meaning,
+                expanded = if (shown) set.face(line) else meaning,
+                urdu = line.ur.takeIf { shown && set.showUr },
+                buttons = if (revealed) listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).map { Button(t.say(it.label), it) }
+                    else listOf(Button(t.say(if (listen) "Show meaning" else "Show the answer"), null)))
+        }
+    }
+}
+
+/** What a notification says once its card is marked. [next] is the label of the button for another card, null when none are left. */
+data class MarkedNote(val title: String, val text: String, val next: String?) {
+    companion object {
+        /** For the card [key], just counted by [PhraseCards.mark]. */
+        fun of(content: Content, store: Store, key: String, t: Tongue) =
+            of(store.memory.getValue(key).due - store.day(), PhraseCards.waiting(content, store).size, t)
+
+        /** The card comes back in [days], and [left] more are waiting today. */
+        fun of(days: Long, left: Int, t: Tongue) = MarkedNote(
+            if (days <= 1) t.say("It comes back tomorrow") else t.say("It comes back in %d days", days),
+            if (left == 0) t.say("That's all for now") else t.say("%d more ready", left),
+            if (left > 0) t.say("Next") else null)
+    }
+}
+
 /** Decides when each nudge is due and whether it is still worth sending. Knows nothing about the phone. */
 object Planner {
     /** The times of day, in minutes, at which [kind] may be sent on [date]. */
@@ -163,3 +209,9 @@ data class Judged(val verdict: String?, val best: Line) {
 
 /** The line in every script the learner reads, one per row. */
 fun Settings.face(l: Line) = listOfNotNull(l.ur.takeIf { showUr }, l.hi.takeIf { showHi }, l.ro.takeIf { roman && it.isNotEmpty() }).ifEmpty { listOf(l.hi) }.joinToString("\n")
+
+/** The line in one script, on one row. */
+fun Settings.one(l: Line) = (if (showHi) l.hi else if (showUr || l.ro.isEmpty()) l.ur else l.ro).replace("\n", " ")
+
+/** Beside the Nastaliq picture: the scripts the picture doesn't show. */
+fun Settings.small(l: Line) = listOfNotNull(l.hi.takeIf { showHi }, l.ro.takeIf { roman && it.isNotEmpty() }).ifEmpty { listOf(one(l)) }.joinToString(" · ").replace("\n", " ")

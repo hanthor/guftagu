@@ -14,10 +14,13 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** [alone] is false where a screen has several: each then minds only its own part. */
-@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
+/** How long before a word to start, so that its first sound isn't cut off. */
+const val LEAD = 0.1f
+
+/** [alone] is false where a screen has several: each then minds only its own part. [word] is a moment inside it that can be started from. */
+@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, onEnd: () -> Unit = {}) {
     val p = env.clips
-    val mine = if (alone) p.on(clip) else p.on(clip, from)
+    val mine = if (alone) p.on(clip) else p.on(clip, from) || word != null && p.on(clip, word)
     val playing = mine && p.playing
     LinearProgressIndicator({ if (mine) ((p.position - from) / (to - from)).coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth().height(8.dp),
         color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
@@ -28,6 +31,7 @@ import kotlinx.coroutines.withContext
             Text(tr(if (playing) "Stop" else label))
         }
         TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
+        if (word != null) TextButton({ env.speaker.stop(); p.play(clip, word, to, onEnd = onEnd) }) { Text(tr("From the word")) }
         Spacer(Modifier.weight(1f))
         Text(clock(to - from), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
     }
@@ -35,7 +39,7 @@ import kotlinx.coroutines.withContext
 }
 
 @Composable private fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val now = env.clips.playing && env.clips.position in seg.start..seg.end
+    val now by remember(seg) { derivedStateOf { env.clips.playing && env.clips.position in seg.start..seg.end } }
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
         CompositionLocalProvider(LocalSaid provides Example(clip, seg)) { Scripts(seg.line, env.store.settings, big = false, english = english) }

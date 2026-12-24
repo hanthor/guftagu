@@ -20,7 +20,21 @@ data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
                  val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>)
 /** A stretch of a recording, in seconds. [speaker] indexes [Clip.roles] and is -1 when only one person talks. */
-data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line)
+data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line, /** When each word is said, packed by [Times]; empty where only the whole line is timed. */ val beats: String = "") {
+    /** Where in the line's Devanagari the word being said at [time] begins, or null if that isn't known or the first hasn't come yet. */
+    fun wordAt(time: Float): Int? {
+        if (beats.isEmpty() || time !in start..end) return null
+        val i = Times.read(beats).indexOfLast { start + it <= time }
+        return if (i < 0) null else WORD.findAll(line.hi).elementAtOrNull(i)?.range?.first
+    }
+    /** When the word at [part] of the Urdu is said. */
+    fun whenSaid(part: IntRange): Float? {
+        if (beats.isEmpty()) return null
+        val said = Follow.range(line.ur, line.hi, part.first) ?: return null
+        return Times.read(beats).getOrNull(WORD.findAll(line.hi).indexOfFirst { it.range.first == said.first })?.let { start + it }
+    }
+    private companion object { val WORD = Regex("\\S+") }
+}
 /** A recording of a real person. [step] is its rung on the ladder from short to long. */
 data class Clip(val id: String, val step: Int, val title: String, val sub: String, val who: String, val seconds: Float, val roles: List<String>,
                 val segments: List<Segment>, val questions: List<Question>, val vocab: List<Line>,
@@ -78,7 +92,7 @@ class Content(read: (String) -> String) {
         fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
         Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line))
     }
-    val clips = clips(read("voices.txt"))
+    val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = read("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })

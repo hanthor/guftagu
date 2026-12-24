@@ -85,7 +85,9 @@ import kotlinx.coroutines.withContext
 
 /** The line a word stood in, or one like it from someone else, to be heard. The text waits until asked for. */
 @Composable fun Heard(env: Env, word: Line, line: Line, from: Example?, text: Boolean, mark: IntRange? = Examples.spot(line.ur, word.ur)) {
-    if (from != null) { PlayBar(env, from.clip, from.segment.start, from.segment.end, alone = false); Quiet(who(from.clip)) } else Listen(env, line)
+    // A line can be long, so it can be heard from the word itself, unless that's how it starts.
+    val then = remember(from, mark) { mark?.let { from?.segment?.whenSaid(it) }?.minus(LEAD)?.takeIf { it > from!!.segment.start + 0.5f } }
+    if (from != null) { PlayBar(env, from.clip, from.segment.start, from.segment.end, alone = false, word = then); Quiet(who(from.clip)) } else Listen(env, line)
     if (text) CompositionLocalProvider(LocalSaid provides from) { Scripts(line, env.settings, big = false, english = false, mark = mark) }
 }
 

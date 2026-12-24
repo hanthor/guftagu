@@ -21,9 +21,9 @@ class PacksIosTest {
     @AfterTest fun tidy() = fs.deleteRecursively(top)
 
     @Test fun aPackPickedInFilesIsAddedAndKept() {
-        put(testPack()); val packs = Packs(top / "packs", ::https)
+        put(testPack()); val packs = Packs(top / "packs", open = ::https)
         assertEquals("test", packs.install(url).id); assertTrue(fs.exists(file), "the learner's own file stays")
-        assertEquals(2, Packs(top / "packs", ::https).apply { load() }.clips.size)
+        assertEquals(2, Packs(top / "packs", open = ::https).apply { load() }.clips.size)
         put("hello".encodeToByteArray()); assertFailsWith<IOException> { packs.install(url) }; assertEquals(1, packs.installed.size)
     }
 

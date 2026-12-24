@@ -1166,6 +1166,9 @@ Nobody says this in the recordings on your phone. Download more in the Library t
 Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+
+# Words in real recordings
+From the word | اسی لفظ سے | इसी लफ़्ज़ से
 # Poor recordings and votes
 It sounds read out | لگتا ہے پڑھ کر سنایا جا رہا ہے | लगता है पढ़कर सुनाया जा रहा है
 Too slow or too clear | بہت آہستہ یا بہت صاف صاف | बहुत आहिस्ता या बहुत साफ़-साफ़

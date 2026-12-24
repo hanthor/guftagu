@@ -115,27 +115,21 @@ class Reminder(private val context: Context) {
     private fun cards() = PhraseCards.waiting(app.content, store)
 
     private fun phrase(card: Card, open: Boolean) {
-        val line = card.phrase.line.forSpeaker(set.feminine)
-        val plain = if (set.urduOnly) app.words.plain(card.phrase.id)?.forSpeaker(set.feminine) else null
-        val listen = card.mode == Mode.LISTEN
-        val meaning = plain?.let(::one) ?: if (set.urduOnly) one(line) else line.en
-        val b = if (open) base(Nudge.PHRASE, meaning, small(line))
-            else if (listen) base(Nudge.PHRASE, tr("What does this mean?"), small(line))
-            else base(Nudge.PHRASE, if (set.urduOnly) tr("Say this more beautifully") else tr("Say this aloud"), meaning)
-        if ((open || listen) && set.showUr) b.setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture(line.ur)).setSummaryText(small(line)).setContentDescription(line.ur))
-        else b.setStyle(NotificationCompat.BigTextStyle().bigText(if (open || listen) set.face(line) else meaning))
-        if (!open) b.addAction(0, tr(if (listen) "Show meaning" else "Show the answer"), tap("reveal/${card.key}"))
-        else listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).forEach { b.addAction(0, tr(it.label), tap("grade/${card.key}/$it")) }
+        val n = PhraseNote.of(card, set, t, open)
+        val b = base(Nudge.PHRASE, n.title, n.text)
+        val line = n.urdu
+        if (line != null) b.setStyle(NotificationCompat.BigPictureStyle().bigPicture(picture(line)).setSummaryText(n.caption).setContentDescription(line))
+        else b.setStyle(NotificationCompat.BigTextStyle().bigText(n.expanded))
+        n.buttons.forEach { b.addAction(0, it.label, tap(it.grade?.let { g -> "grade/${n.key}/$g" } ?: "reveal/${n.key}")) }
         post(Nudge.PHRASE, b)
     }
 
     private fun grade(key: String, g: Grade) {
         if (PhraseCards.mark(app.content, store, key, g) == null) { manager.cancel(Nudge.PHRASE.id); return }
         manager.cancel(Nudge.STREAK.id)
-        val days = store.memory.getValue(key).due - store.day()
-        val left = cards().size
-        val b = base(Nudge.PHRASE, if (days <= 1) tr("It comes back tomorrow") else tr("It comes back in %d days", days), if (left == 0) tr("That's all for now") else tr("%d more ready", left)).setTimeoutAfter(10 * 60_000)
-        if (left > 0) b.addAction(0, tr("Next"), tap("card"))
+        val n = MarkedNote.of(app.content, store, key, t)
+        val b = base(Nudge.PHRASE, n.title, n.text).setTimeoutAfter(10 * 60_000)
+        n.next?.let { b.addAction(0, it, tap("card")) }
         post(Nudge.PHRASE, b)
     }
 
@@ -160,7 +154,7 @@ class Reminder(private val context: Context) {
         val now = System.currentTimeMillis()
         val style = chat(a).addMessage(said, now, null as Person?)
             .addMessage(judged.text(t, set), now, Person.Builder().setName(tr("A good answer")).build())
-        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(a.dialogue.title), one(judged.best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
+        post(Nudge.MESSAGE, base(Nudge.MESSAGE, tr(a.dialogue.title), set.one(judged.best), "talk:$id").setStyle(style).addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:$id")))
     }
 
     private fun weekly() {
@@ -201,10 +195,6 @@ class Reminder(private val context: Context) {
     private fun open(kind: Nudge, route: String) = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java)
         .setData(Uri.fromParts("guftagu", "open/$kind/$route", null)).putExtra(ROUTE, route).putExtra(KIND, kind.id)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-
-    private fun one(l: Line) = (if (set.showHi) l.hi else if (set.showUr || l.ro.isEmpty()) l.ur else l.ro).replace("\n", " ")
-    /** Beside the Nastaliq picture: the scripts the picture doesn't show. */
-    private fun small(l: Line) = listOfNotNull(l.hi.takeIf { set.showHi }, l.ro.takeIf { set.roman && it.isNotEmpty() }).ifEmpty { listOf(one(l)) }.joinToString(" · ").replace("\n", " ")
 
     /** The phone's own notification text is rarely in Nastaliq, so the line is drawn in the app's typeface. */
     fun picture(text: String): Bitmap {
