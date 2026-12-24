@@ -28,17 +28,17 @@ fun manly(name: String): Boolean? = name.lowercase().let { n -> when {
 } }
 
 /** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better. */
-class Speaker(private val context: Context, private val preference: () -> String) {
-    var voice by mutableStateOf(Voice.LOADING)
+class Speaker(private val context: Context, private val preference: () -> String) : Speaking {
+    override var voice by mutableStateOf(Voice.LOADING)
         private set
     /** Index in the list being read, or -1. */
-    var playing by mutableIntStateOf(-1)
+    override var playing by mutableIntStateOf(-1)
         private set
     /** The word being spoken, where the engine says. */
-    var at by mutableStateOf<Spot?>(null)
+    override var at by mutableStateOf<Spot?>(null)
         private set
     /** Engines can claim a voice that isn't downloaded and then fail to speak; true once every voice has failed. */
-    var silent by mutableStateOf(false)
+    override var silent by mutableStateOf(false)
         private set
     private val main = Handler(Looper.getMainLooper())
     private var batch = 0
@@ -56,7 +56,7 @@ class Speaker(private val context: Context, private val preference: () -> String
 
     init { connect() }
 
-    fun connect() {
+    override fun connect() {
         tts?.shutdown()
         voice = Voice.LOADING
         tts = TextToSpeech(context) { status -> main.post { if (status == TextToSpeech.SUCCESS) choose() else voice = Voice.NONE } }
@@ -97,7 +97,7 @@ class Speaker(private val context: Context, private val preference: () -> String
         }
     }
 
-    fun choose() {
+    override fun choose() {
         silent = false; broken.clear(); lost.clear()
         pick()
     }
@@ -128,15 +128,15 @@ class Speaker(private val context: Context, private val preference: () -> String
         else { t.setLanguage(l); t.setPitch(if (man) 0.75f else 1.25f) }
     }
 
-    val available get() = voice == Voice.URDU || voice == Voice.HINDI
+    override val available get() = voice == Voice.URDU || voice == Voice.HINDI
     /** Safe to rely on sound alone, with the text hidden. */
-    val audible get() = available && !silent
+    override val audible get() = available && !silent
 
     /** With [after], waits for the teacher to finish; otherwise cuts in. */
-    fun say(line: Line, slow: Boolean = false, after: Boolean = false) = sayAll(listOf(line), slow, after)
+    override fun say(line: Line, slow: Boolean, after: Boolean) = sayAll(listOf(line), slow, after)
 
     /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in. */
-    fun teach(line: Line, then: (() -> Unit)? = null) {
+    override fun teach(line: Line, then: (() -> Unit)?) {
         val t = tts
         if (t == null || !audible) { then?.invoke(); return }
         batch++; playing = -1; at = null; last = null; lesson = line; next = then
@@ -145,7 +145,7 @@ class Speaker(private val context: Context, private val preference: () -> String
         t.speak(face(line), TextToSpeech.QUEUE_FLUSH, null, "$batch:-1")
     }
 
-    fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false) {
+    override fun sayAll(lines: List<Line>, slow: Boolean, after: Boolean) {
         val t = tts ?: return
         if (!available) return
         val wait = after && lesson != null
@@ -159,19 +159,19 @@ class Speaker(private val context: Context, private val preference: () -> String
         }
     }
 
-    fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
+    override fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
 }
 
 /** Speech recognition; tries Urdu, then Hindi if the phone's recogniser doesn't know Urdu. */
-class Listener(private val context: Context) {
-    val available = SpeechRecognizer.isRecognitionAvailable(context)
-    var listening by mutableStateOf(false)
+class Listener(private val context: Context) : Listening {
+    override val available = SpeechRecognizer.isRecognitionAvailable(context)
+    override var listening by mutableStateOf(false)
         private set
-    var problem by mutableStateOf<String?>(null)
+    override var problem by mutableStateOf<String?>(null)
     private var recognizer: SpeechRecognizer? = null
     private var urduFails = false
 
-    fun start(onHeard: (String) -> Unit) = start(if (urduFails) "hi-IN" else "ur-IN", onHeard)
+    override fun start(onHeard: (String) -> Unit) = start(if (urduFails) "hi-IN" else "ur-IN", onHeard)
 
     private fun start(language: String, onHeard: (String) -> Unit) {
         cancel()
@@ -210,36 +210,36 @@ class Listener(private val context: Context) {
         }
     }
 
-    fun stop() { recognizer?.stopListening() }
-    fun cancel() { listening = false; recognizer?.destroy(); recognizer = null }
+    override fun stop() { recognizer?.stopListening() }
+    override fun cancel() { listening = false; recognizer?.destroy(); recognizer = null }
 }
 
 /** Records the learner's own voice to the cache and plays it back. A recording to be kept moves to a folder that phone backups leave out, under a name with a slash. Nothing leaves the phone. */
-class VoiceNote(private val context: Context) {
-    var recording by mutableStateOf(false)
+class VoiceNote(private val context: Context) : Recording {
+    override var recording by mutableStateOf(false)
         private set
-    var playing by mutableStateOf<String?>(null)
+    override var playing by mutableStateOf<String?>(null)
         private set
     private var recorder: MediaRecorder? = null
     private var player: MediaPlayer? = null
 
     /** The last recording that couldn't be played. */
-    var failed by mutableStateOf<String?>(null)
+    override var failed by mutableStateOf<String?>(null)
         private set
 
     private fun file(name: String) = File(if ('/' in name) File(context.noBackupFilesDir, "mine") else context.cacheDir, "$name.m4a")
-    fun has(name: String) = file(name).length() > 0
-    fun path(name: String): String = file(name).path
+    override fun has(name: String) = file(name).length() > 0
+    override fun path(name: String): String = file(name).path
     /** Keeps the recording [from] as [to], in place of any before it. With [copy] the first stays too. False if there was nothing to keep. */
-    fun keep(from: String, to: String, copy: Boolean = false): Boolean {
+    override fun keep(from: String, to: String, copy: Boolean): Boolean {
         stop()
         return has(from) && runCatching { file(to).parentFile!!.mkdirs(); file(from).copyTo(file(to), overwrite = true); if (!copy) file(from).delete() }.isSuccess
     }
     /** Deletes every kept recording except [names], once a backup has replaced what they belonged to. */
-    fun tidy(names: Set<String>) { stop(); val keep = names.map(::file).toSet(); File(context.noBackupFilesDir, "mine").walk().filter { it.isFile && it !in keep }.toList().forEach { it.delete() } }
-    fun delete(name: String) { stop(); file(name).delete() }
+    override fun tidy(names: Set<String>) { stop(); val keep = names.map(::file).toSet(); File(context.noBackupFilesDir, "mine").walk().filter { it.isFile && it !in keep }.toList().forEach { it.delete() } }
+    override fun delete(name: String) { stop(); file(name).delete() }
 
-    fun record(name: String): Boolean {
+    override fun record(name: String): Boolean {
         stop()
         @Suppress("DEPRECATION")
         val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else MediaRecorder()
@@ -256,7 +256,7 @@ class VoiceNote(private val context: Context) {
     }
 
     /** Returns false if nothing usable was recorded. */
-    fun stopRecording(): Boolean {
+    override fun stopRecording(): Boolean {
         val r = recorder ?: return false
         recorder = null; recording = false
         val ok = runCatching { r.stop() }.isSuccess
@@ -264,7 +264,7 @@ class VoiceNote(private val context: Context) {
         return ok
     }
 
-    fun play(name: String) {
+    override fun play(name: String) {
         stop(); failed = null
         val p = MediaPlayer()
         runCatching {
@@ -275,5 +275,5 @@ class VoiceNote(private val context: Context) {
         }.onFailure { p.release(); failed = name }
     }
 
-    fun stop() { stopRecording(); player?.release(); player = null; playing = null }
+    override fun stop() { stopRecording(); player?.release(); player = null; playing = null }
 }

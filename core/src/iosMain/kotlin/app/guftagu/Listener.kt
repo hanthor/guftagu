@@ -4,12 +4,12 @@ import androidx.compose.runtime.*
 import platform.Foundation.*
 
 /** Speech recognition by Apple, in Urdu, or in Hindi where it doesn't know Urdu. */
-class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) {
+class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) : Listening {
     private val language by lazy { hearing(gear.languages) }
-    val available get() = language != null
-    var listening by mutableStateOf(false)
+    override val available get() = language != null
+    override var listening by mutableStateOf(false)
         private set
-    var problem by mutableStateOf<String?>(null)
+    override var problem by mutableStateOf<String?>(null)
     /** Which attempt this is; answers to an earlier one are ignored. */
     private var turn = 0
     private var ears: Ears? = null
@@ -20,7 +20,7 @@ class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear 
     /** Runs [then] if the microphone is allowed, asking if need be. Otherwise only says why not, in [problem]. */
     fun withMic(then: () -> Unit) = allowed.microphone { ok -> if (ok) then() else problem = Trouble.MICROPHONE }
 
-    fun start(onHeard: (String) -> Unit) {
+    override fun start(onHeard: (String) -> Unit) {
         cancel()
         problem = null
         listening = true
@@ -64,10 +64,10 @@ class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear 
     }
 
     /** Stops listening; what was heard still comes. */
-    fun stop() {
+    override fun stop() {
         val e = ears ?: return cancel()
         if (closed) return
         closed = true; e.close(); turns.done(me)
     }
-    fun cancel() { turn++; listening = false; closed = false; ears?.cancel(); ears = null; turns.done(me) }
+    override fun cancel() { turn++; listening = false; closed = false; ears?.cancel(); ears = null; turns.done(me) }
 }

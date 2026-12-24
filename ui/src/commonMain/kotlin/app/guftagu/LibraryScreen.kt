@@ -1,7 +1,5 @@
 package app.guftagu
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -18,7 +16,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,7 +116,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val all = about(env, "")
     fun heard(c: Clip) = "clip:${c.id}" in s.finished
     if (d.running) DownloadBar(env, open)
-    else if (BuildConfig.CATALOG.isNotEmpty() || env.packs.installed.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("places") }) {
+    else if (d.online || env.packs.installed.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("places") }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(tr("Get more recordings"), style = MaterialTheme.typography.titleMedium)
@@ -227,21 +224,18 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
 @Composable fun PlacesScreen(env: Env) {
     val packs = env.packs; val d = env.downloads
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     var message by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     fun work(job: () -> String?) {
         if (busy) return
         busy = true; message = null
         scope.launch {
-            message = withContext(Dispatchers.IO) { try { job() } catch (e: Exception) { Downloads.said(e) } }
+            message = withContext(Dispatchers.Default) { try { job() } catch (e: Exception) { d.said(e) } }
             busy = false
         }
     }
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) work { context.contentResolver.openInputStream(uri)!!.use { packs.install(it) }; "Pack added." }
-    }
-    val online = BuildConfig.CATALOG.isNotEmpty()
+    val pick = env.phone.packer { install -> work { install(); "Pack added." } }
+    val online = d.online
     LaunchedEffect(Unit) { if (online) d.look() }
     Page("Get more recordings", env) {
         val left = d.left
@@ -277,7 +271,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
                 Switch(env.settings.keepUp, null, Modifier.padding(start = 12.dp))
             }
         }
-        OutlinedButton({ pick.launch(arrayOf("application/zip", "application/octet-stream")) }, Modifier.fillMaxWidth(), enabled = !busy) { Text(tr("Add a pack from a file")) }
+        OutlinedButton({ pick() }, Modifier.fillMaxWidth(), enabled = !busy) { Text(tr("Add a pack from a file")) }
         message?.let { Quiet(it) }
         if (packs.installed.isNotEmpty()) Credits(env)
     }

@@ -51,7 +51,7 @@ val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/c
 tasks.named("preBuild") { dependsOn(catalog) }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":ui"))
     implementation(platform("androidx.compose:compose-bom:2025.10.00"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")

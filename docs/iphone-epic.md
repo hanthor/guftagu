@@ -39,6 +39,7 @@
 **0.2 Our recordings on iPhone.** *Size S*
 - Play a built-in clip and a pack clip, seek to a segment, and play at 0.75 speed.
 - **Done when** all three work with the current files, or we have chosen a second format and `harvest.py` can produce it.
+- **Chosen:** CAF, still holding Opus, if the current files fail on a real iPhone. [The decision and what is left to check](iphone-recordings.md).
 
 **0.3 Nastaliq on iPhone.** *Size S*
 - Show the longest phrase, a couplet and a mixed line in the bundled Noto Nastaliq font, in both layout directions.
