@@ -2,11 +2,11 @@
 
 **Goal:** someone with an iPhone can do the same daily practice as on Android: recall, real recordings, conversations, speaking, stories and Nastaliq, in the Urdu-only mode if they like, with reminders they can practise from.
 
-**Status:** proposed. Facts about iOS were looked up in December 2026; sources are at the end.
+**Status:** under way. The iPhone app has the practice screens, but isn't out yet. Stories that have been started say below what is left. Facts about iOS were looked up in December 2026; sources are at the end.
 
 ## Recommendation
 
-*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is still planned, for the reasons below.*
+*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is being built too, for the reasons below.*
 
 **Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
 
@@ -85,7 +85,7 @@
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
 - **Permission messages follow iOS, not Guftagu.** iOS shows them in the language [it has chosen for the app](https://developer.apple.com/library/archive/qa/qa1828/_index.html): the first of the phone's preferred languages that the app supports, or the one picked for Guftagu in the phone's settings. It reads them from that language's [`InfoPlist.strings`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/AboutInformationPropertyListFiles.html). It knows nothing of Guftagu's Urdu-only or script setting, so someone with an English phone would see an English message in Urdu-only mode.
 - **Recommended:** ship `en`, `ur` and `hi` (Devanagari) versions, made from `Prompts.kt` and `urdu.txt`. Just before iOS asks, show the same reason on our own screen, in the script the learner chose. Set [`UIPrefersShowingLanguageSettings`](https://developer.apple.com/videos/play/wwdc2024/10185/) so that the phone's settings always offer a language for Guftagu, and when Urdu only is turned on, offer a button that opens them. Don't try to change the app's iOS language from inside the app.
-- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do once the practice screens are shared (A2.2, #10):** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
+- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do:** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
