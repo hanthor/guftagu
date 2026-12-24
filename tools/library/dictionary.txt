@@ -459,3 +459,310 @@ mean | यहाँ | adv | here; at the home of (ke yahaan)
 mean | वहाँ | adv | there
 mean | कहाँ | adv | where
 mean | कैसे | adv | how
+
+# Found by looking up every word of the app's stories, chai, real lines and rounds. First, which word a spelling usually is there and in the recordings.
+pick | खाने | खाना n
+pick | गाना | गाना n
+pick | भाग | भाग n
+pick | खोज | खोज n
+pick | फ़िल्मी | फ़िल्मी adj
+pick | लौटा | लौटना v
+pick | छुपा | छुपना v
+pick | छिपा | छिपना v
+pick | कूट | कूटना v
+pick | चर | चरना v
+pick | घूर | घूरना v
+pick | दौड़ाई | दौड़ाना v
+pick | कच | कच n sound
+pick | सिंह | सिंह n lion
+pick | किसने | कौन pron
+pick | किससे | कौन pron
+pick | किसका | कौन pron
+pick | किसकी | कौन pron
+pick | किसके | कौन pron
+pick | किसे | कौन pron
+pick | किसमें | कौन pron
+pick | किसपर | कौन pron
+pick | किन | कौन pron
+pick | वाह | वाह intj
+pick | टूटी | टूटना v
+pick | पकड़ा | पकड़ना v
+pick | घुस | घुसना v
+pick | चीर | चीरना v
+pick | जुट | जुटना v
+pick | उचक | उचकना v
+pick | सेक | सेंकना v
+pick | ठेले | ठेला n
+pick | छाते | छाता n
+pick | गहने | गहना n jewellery
+pick | चारा | चारा n fodder
+pick | पेटी | पेटी n box
+pick | धारियों | धारी n stripe
+pick | गोल | गोल adj
+pick | ग़ायब | ग़ायब adj
+pick | गुलाबी | गुलाबी adj pink
+pick | नारंगी | नारंगी adj
+pick | धानी | धानी adj
+pick | शाही | शाही adj
+pick | ईरानी | ईरानी adj
+pick | करारे | करारा adj crisp
+pick | झक | झक adj
+pick | जून | जून n June
+pick | गुल | गुल n flower
+pick | मंज़ूर | मंज़ूर adj accepted
+pick | हालिया | हालिया adj
+pick | जुमला | जुमला n sentence
+pick | चिड़ियां | चिड़िया n bird
+pick | चिड़ियों | चिड़िया n bird
+pick | संस्कृत | संस्कृत name
+pick | राय | राय n opinion
+
+form | پکوڑا,پکوڑے,پکوڑوں | पकौड़ा,पकौड़े,पकौड़ों | पकोड़ा
+form | غالیچہ,غالیچے | ग़लीचा,ग़लीचे | ग़ालीचा
+form | چچا | चचा | चाचा
+form | کینچوا,کینچوے,کینچووں | केंचुए,केंचुओं | केंचुआ
+form | بھلیاں | भुलैया | भूलभुलैया
+form | آمدید | आमदीद | ख़ुशआमदीद
+form | مدتوں,مدتیں | मुद्दतों,मुद्दतें | मुद्दत
+form | پییں | पिएंगे,पिएंगी,पिएं | पीना
+form | منگاتی,منگاتے,منگاتا,منگایا,منگایی | मंगाती,मंगाते,मंगाता,मंगाया,मंगाई | मँगवाना
+form | انھی,انہی | उन्हीं | वही
+form | ہوت | होत | होना
+form | مرے | मिरे,मिरी,मिरा | मेरा
+form | کٹی | कुटी,कुटा,कुटे | कूटना
+form | امی جان | अम्मीजान,अम्मी जान | अम्मी
+form | میسج | मैसेज | मेसेज
+form | سرگرمیاں,سرگرمیوں | सरगर्मियां,सरगर्मियों | सरगर्मी
+form | نقصانات | नक़सानात,नुक़सानात | नुक़सान
+form | کواب | कवाब | कबाब
+form | گوش | गोश | गोश्त
+form | کنٹل,کنٹلوں | कुंटल | क्विंटल
+form | الحال | अलहाल | फ़िलहाल
+form | شاء | शा | इंशाल्लाह
+
+form | دستکاریاں,دستکاریوں | दस्तकारियां,दस्तकारियों | दस्तकारी
+form | آمنے | आमने | आमने-सामने
+form | گیری | गीरी,गैरी,माहीगीरी | माही गेरी
+form | سیاحوں | सय्याह,सय्याहों | सै्याह
+form | مخواہ | मख़्वाह,ख़्वाह-मख़्वाह | ख़ामख़ा
+form | الحمد | अलहमद | अलहमदुलिल्लाह
+
+# How headwords are written in Urdu that Wiktionary gives only in Devanagari, where the spelling by rule is wrong.
+spell | ریکارڈ | रिकॉर्ड
+spell | سنگھ | सिंह
+spell | لٹی | लिट्टी
+spell | کٹی | कुट्टी
+spell | پلا | पिल्ला
+spell | انجلی | अंजलि
+spell | پرستھتی | परिस्थिति
+spell | مدھیہ | मध्य
+spell | مکھیہ منتری | मुख्यमंत्री
+spell | صحت مند | सेहतमंद
+spell | بے چینی | बेचैनी
+spell | اسمارٹ فون | स्मार्टफ़ोन
+spell | کی بورڈ | कीबोर्ड
+spell | پیلی بھیت | पीलीभीत
+spell | پرتیک | प्रत्येक
+spell | کارروائی | कार्रवाई
+spell | اسٹرابیری | स्टराबीरी
+spell | رینو | रेणु
+spell | اپلبدھی | उपलब्धि
+spell | انوج | अनुज
+spell | دھن راشی | धनराशि
+spell | بھرانتی | भ्रांति
+spell | شکشت | शिक्षित
+spell | سویم | स्वयं
+spell | بھرمن | भ्रमण
+spell | لون | लवण
+spell | رسائنک | रसायनिक
+spell | سمبندھت | संबंधित
+
+# Verbs Wiktionary has no entry for. Their forms are worked out from the word ending in نا and ना.
+gap | بگاڑنا | बिगाड़ना | v | to spoil, ruin
+gap | لدنا | लदना | v | to be loaded, to be laden
+gap | دبکنا | दुबकना | v | to crouch, huddle, hide away
+gap | دہاڑنا | दहाड़ना | v | to roar
+gap | پھاندنا | फाँदना | v | to leap over, jump across
+gap | دکھلانا | दिखलाना | v | to show (another way to say dikhaana)
+gap | سکھلانا | सिखलाना | v | to teach (another way to say sikhaana)
+gap | بھنبھنانا | भुनभुनाना | v | to mutter, grumble
+gap | بندھنا | बँधना | v | to be tied, be fastened
+gap | بندھوانا | बँधवाना | v | to have something tied up or packed
+gap | تنکنا | तुनकना | v | to take offence, get huffy
+gap | منڈانا | मुंडाना | v | to have shaved off
+
+gap | منڈرانا | मंडराना | v | to hover, circle round
+pick | मंडरा | मंडराना v hover
+
+# Other words.
+gap | آنچ | आँच | n f | flame, heat of a fire (dheemi aanch: low heat)
+gap | سہی | सही | part | then, at least (phir kabhi sahi: some other time, then)
+gap | رسائی | रसाई | n f | access, reach
+gap | سطر | सतर | n f | line of writing
+gap | خلق | ख़ल्क़ | n f | people, the world (in poetry)
+gap | جمنی | जमुनी | adj | in ganga-jamuni: of blended Hindu and Muslim ways
+gap | کٹی | कट्टी | n f | among children: falling out, no longer being friends (katti hona)
+gap | چنٹ | चुन्नट | n f | pleat, fold
+gap | چھٹکو | छुटकू | adj | tiny (in fun)
+gap | چوڑی دار | चूड़ीदार | adj | of trousers: tight, gathered in folds at the ankle
+gap | کوٹ نما | कोटनुमा | adj | shaped like a coat
+gap | جہاں پناہ | जहाँपनाह | n m | Your Majesty (refuge of the world)
+gap | باندھنی | बाँधनी | n f | tie-dyed cloth
+gap | دھم | धम | intj | thud (the sound of a fall)
+gap | آہا | अहा | intj | ah!, how lovely
+gap | مو | मू | intj | moo (the sound of a cow)
+gap | بھلا | भला | part | in a question: well, pray, I ask you (bhala kyon: why on earth)
+gap | اپما | उपमा | n m | upma, a soft savoury dish of semolina
+gap | گڑہل | गुड़हल | n m | hibiscus
+gap | سٹی | सिट्टी,पिट्टी | n f | in sitti-pitti gum hona: to be struck dumb with fear
+gap | بندکی,بندکیاں,بندکیوں | बुंदकी,बुंदकियाँ,बुंदकियों | n f | small spot, dot
+gap | بھاری بھرکم,بھرکم | भारी-भरकम,भरकम | adj | huge, heavy
+gap | ٹنٹناہٹ | टनटनाहट | n f | ringing, clanging
+gap | رعبیلا,رعبیلے,رعبیلی | रोबीला,रोबीले,रोबीली,रौबीला,रौबीले,रौबीली | adj | imposing, commanding
+gap | شوخ | शोख़ | adj | bright (of colours); playful, cheeky
+gap | پھلواری | फुलवारी | n f | flower garden
+gap | جوتی,جوتیاں,جوتیوں | जूती,जूतियाँ,जूतियों | n f | shoe, slipper
+gap | چورس | चौरस | adj | square; flat, level
+gap | پوٹلی,پوٹلیاں | पोटली,पोटलियाँ | n f | small bundle tied up in cloth
+gap | جھکاجھک | झकाझक | adj | spotless, gleaming
+gap | پتیلی,پتیلیاں | पतीली,पतीलियाँ | n f | small cooking pot, saucepan
+gap | چمچم | चमचम | adv | brightly, with a glitter
+gap | چڑچڑا,چڑچڑے,چڑچڑی | चिड़चिड़ा,चिड़चिड़े,चिड़चिड़ी | adj | irritable, grumpy
+gap | واہیات | वाहियात | adj | nonsensical, worthless
+gap | ٹوٹکا,ٹوٹکے,ٹوٹکوں | टोटका,टोटके,टोटकों | n m | home remedy; charm, spell
+gap | گٹرگوں | गुटरगूँ | n f | cooing of pigeons
+gap | کباڑی | कबाड़ी | n m | scrap dealer, someone who buys old things
+gap | گپی | गप्पी | adj | talkative, given to gossip and tall stories
+gap | نخریلا,نخریلے,نخریلی | नख़रीला,नख़रीले,नख़रीली | adj | fussy, full of airs
+gap | رنگ برنگا,برنگا,برنگے,برنگی | रंग-बिरंगा,बिरंगा,बिरंगे,बिरंगी | adj | many-coloured, colourful
+gap | تمھی,تمہی | तुम्हीं | pron | you yourself, only you
+gap | خاصا,خاصے,خاصی | ख़ासा,ख़ासे,ख़ासी | adj | quite, fairly; considerable
+gap | ساکت | साकित | adj | still, motionless
+gap | قحط | क़हत | n m | famine
+gap | ناواقف | नावाक़िफ़ | adj | unaware, unfamiliar
+gap | چنانچہ | चुनांचे | conj | so, therefore
+gap | متفق | मुत्तफ़िक़ | adj | agreed, of the same opinion
+gap | بتنگڑ | बतंगड़ | n m | in baat ka batangad banaana: to make a mountain out of a molehill
+gap | ناحق | नाहक़ | adv | unjustly; for nothing
+gap | نمش | निमिश | n | a light winter sweet of milk foam, known in Lucknow
+gap | چہل قدمی | चहलक़दमी | n f | stroll, walk
+gap | غائبانہ | ग़ायबाना | adv | in someone's absence, without having met
+gap | براہ کرم,براہ | बराह-ए-करम,बराह-ए,बराह | phrase | please, kindly
+gap | نفیس | नफ़ीस | adj | fine, exquisite
+gap | خواستگار | ख़्वास्तगार | n m | someone who asks or seeks; suitor
+gap | شامی | शामी | adj | in shaami kabaab: a soft patty of minced meat and lentils; Syrian
+gap | ہمم | हम्म | intj | hmm
+gap | رہن | रहन | n m | in rahan-sahan: way of living
+gap | ریہو,روہو | रेहू,रोहू | n f | rohu, a river fish
+gap | فکرمند,فکر مند | फ़िक्रमंद | adj | worried, concerned
+gap | منتقل | मुंतक़िल | adj | moved, transferred
+gap | موازنہ | मुवाज़ना | n m | comparison
+gap | حامل | हामिल | adj | having, bearing (ahmiyat ka haamil: important)
+gap | شمالی | शुमाली | adj | northern
+gap | مواد | मवाद | n m | material, content; pus
+gap | دیہی | देही | adj | rural
+gap | تشہیر | तशहीर | n f | publicity
+gap | آلات | आलात | n m | tools, instruments
+gap | تحریری | तहरीरी | adj | written
+gap | شعبہ,شعبے,شعبوں | शोबा,शोबे,शोबों | n m | department, field
+gap | طلبا | तलबा | n m | students
+gap | شیشم | शीशम | n f | Indian rosewood
+gap | ٹھو | ठो | part | after a number: pieces of, of them (eastern: do tho)
+
+pick | भला | भला part
+pick | आंच | आँच n flame
+pick | उपमा | उपमा n upma
+pick | मू | मू intj
+
+loan | میم | मैम,मेम | ma'am, madam
+pick | मैम | मैम loan
+loan | مس | मिस | miss
+loan | ڈرائی | ड्राई | dry
+loan | میرو | मैरो | marrow
+loan | میگنیفائنگ | मैग्निफ़ाइंग | magnifying (glass)
+loan | ٹارچ | टॉर्च | torch
+loan | فراک | फ़्रॉक | frock
+loan | نوڈل | नूडल | noodle
+loan | چپس | चिप्स | chips, crisps
+loan | سویٹر | स्वेटर | sweater
+loan | پیپر | पेपर | paper, newspaper; exam
+loan | آرکیٹیکٹ | आर्किटेक्ट | architect
+loan | اوورکوٹ | ओवरकोट | overcoat
+loan | لیتھ | लेथ | lathe
+loan | ہینڈل | हैंडल | handle
+loan | ولو | विलो | willow
+loan | تھریڈنگ | थ्रेडिंग | threading (of eyebrows)
+loan | فیشیل | फ़ेशियल | facial
+loan | کلیئر | क्लियर | clear
+loan | سرجری | सर्जरी | surgery
+loan | ڈنر | डिनर | dinner
+loan | شوروم | शोरूम | showroom
+loan | ایڈوانس | एडवांस,एडभांस | advance
+loan | ویٹ | वेट | wait; weight
+loan | سیٹر | सीटर | seater
+loan | بکیٹ | बकेट | bucket
+loan | بینیفٹ | बेनेफ़िट | benefit
+loan | سلنڈر,سیلنڈر | सिलिंडर,सिलेंडर,सीलनडर | cylinder
+loan | کریبس | क्रैब्स | crabs
+loan | پرونس | प्रॉन्स | prawns
+loan | لوبسٹر | लॉब्स्टर | lobster
+loan | ناولٹی | नॉवेल्टी | novelty
+loan | ایڈ | ऐड | add; ad
+loan | فور | फ़ोर | four
+loan | ٹو | टू | two; to
+loan | فائیو | फ़ाइव | five
+loan | سکس | सिक्स | six
+loan | ٹرائی | ट्राई | try
+loan | ایڈونچر | एडवेंचर | adventure
+loan | ہال | हॉल | hall
+loan | سینڈ | सेंड | send
+loan | ٹائی | टाई | tie
+loan | انوالو | इन्वॉल्व | involve
+loan | چیلنجز | चैलेंजेज़ | challenges
+loan | میکنگ | मेकिंग | making
+loan | فروٹ | फ़्रूट | fruit
+loan | اسپائسی | स्पाइसी | spicy
+loan | بون | बोन | bone
+loan | پیک | पैक | pack
+loan | پلمبر | प्लंबर | plumber
+loan | وائرل | वायरल | viral
+loan | بائے | बाय | bye; by
+loan | سوٹ | सूट | suit
+loan | یس | यस,येस | yes
+loan | پلس | प्लस | plus
+loan | چارجر | चार्जर | charger
+loan | چارجنگ | चार्जिंग | charging
+loan | فیمس | फ़ेमस | famous
+loan | لائٹ | लाइट | light
+loan | ڈسپلے | डिस्प्ले | display
+loan | نیو | न्यू | new
+loan | بیسٹ | बेस्ट | best
+loan | فاسٹ | फ़ास्ट | fast
+loan | فل | फ़ुल | full
+loan | ایریا | एरिया | area
+loan | ایکسٹرا | एक्स्ट्रा | extra
+loan | ہائی | हाई | high
+loan | مارننگ | मॉर्निंग | morning
+loan | ڈاؤن | डाउन | down
+loan | بیک | बैक | back
+loan | اپ | अप | up
+loan | برانڈ | ब्रांड | brand
+loan | میڈیم | मीडियम | medium
+loan | وارنٹی | वारंटी | warranty
+loan | گارنٹی | गारंटी | guarantee
+loan | بلیک | ब्लैक | black
+loan | بٹ | बट | but
+loan | کیئر | केयर | care
+loan | ویج | वेज | vegetarian (food)
+loan | میک | मेक | make (make-up)
+loan | واشنگ | वाशिंग | washing
+loan | فرائی | फ़्राई | fry, fried
+loan | وزٹ | विज़िट | visit
+loan | سیریل | सीरियल | serial, series
+
+# Names in the stories that are spelled like forms of other words in Urdu: راجو isn't a form of راج.
+not  | راجو,چینو,ٹلو,بلو,مونو,تتی,انو,رچا | *
+
+# गुल is a flower; Wiktionary's other word is raw sugar and, unlabelled, parts of the body.
+mean | गुल | n | flower; rose
+drop | आँच | n sparkling
