@@ -26,11 +26,9 @@ class CoreTest {
         // Shown only while English is on.
         val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
         assertEquals("missing from urdu.txt", emptyList<String>(), need.filter { it !in words && it !in englishOnly })
-        // And none of it holds Latin letters or stray markup.
+        // And none of it holds stray markup. UrduTextTest in core looks for Latin letters.
         File("src/main/assets/urdu.txt").readLines().filter { '|' in it }.forEach { l ->
             val (key, ur, hi) = l.split("|").map { it.trim() }
-            val bare = { t: String -> t.replace(Regex("%[ds]"), "") }
-            assertFalse(l, Regex("[A-Za-z]").containsMatchIn(bare(ur) + bare(hi)))
             assertEquals(l, ur.count { it == '{' }, hi.count { it == '{' })
             assertTrue(l, ur.any { it in '\u0621'..'\u06d3' }); assertTrue(l, key == "Urdu" || hi.any { it in '\u0900'..'\u097f' })
             listOf(ur, hi).forEach { t -> assertEquals(l, Regex("%[ds]").findAll(key).map { it.value }.toList(), Regex("%[ds]").findAll(t).map { it.value }.toList()) }
