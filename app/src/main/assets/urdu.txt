@@ -1465,7 +1465,7 @@ Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا�
 
 # The dictionary
 Look up a word | لفظ ڈھونڈیے | लफ़्ज़ ढूँढिए
-Search words, voices and stories | لفظ، آوازیں اور کہانیاں ڈھونڈیے | लफ़्ज़, आवाज़ें और कहानियाँ ढूँढिए
+Search words, voices and stories | کوئی لفظ، آواز یا کہانی ڈھونڈیے | कोई लफ़्ज़, आवाज़ या कहानी ढूँढिए
 Search | تلاش | तलाश
 Everything | سب کچھ | सब कुछ
 Words | الفاظ | अल्फ़ाज़
