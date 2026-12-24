@@ -18,7 +18,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -62,7 +61,7 @@ private val LABELS = mapOf("vulgar" to "vulgar", "slur" to "a slur", "insult" to
 }
 
 /** All about one word, over whatever the learner was doing: guess it from a line, check what it means, and hear real people say it. */
-@Composable fun WordPage(env: Env, asked: Asked, seeAll: () -> Unit) { val way = LocalLayoutDirection.current; Dialog(env::answered, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) { CompositionLocalProvider(LocalLayoutDirection provides way) { key(asked) {
+@Composable fun WordPage(env: Env, asked: Asked, seeAll: () -> Unit) { val way = LocalLayoutDirection.current; Dialog(env::answered, wholeScreen()) { CompositionLocalProvider(LocalLayoutDirection provides way) { key(asked) {
     val s = env.store; val word = asked.word; val steps = asked.steps
     val book = env.book()
     val found = remember(book) { asked.found ?: book?.find(word) }

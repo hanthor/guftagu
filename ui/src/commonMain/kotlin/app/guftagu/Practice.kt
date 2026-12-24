@@ -299,14 +299,14 @@ import kotlinx.coroutines.delay
     val recorded = remember { mutableStateListOf<Int>() }
     val v = env.voiceNote
     CountTime(s, round, 300)
-    StayAwake(running)
+    env.phone.StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
     var first by remember { mutableFloatStateOf(0f) }
     fun stop() { if (round == 0) first = (rounds[0] - left).toFloat().coerceAtLeast(1f); running = false; if (v.stopRecording()) recorded += round; round++; if (round < 3) left = rounds[round] }
     LaunchedEffect(running) {
         if (!running) return@LaunchedEffect
-        val end = System.currentTimeMillis() + left * 1000L
-        while (left > 0) { delay(200); left = ((end - System.currentTimeMillis() + 999) / 1000).toInt().coerceAtLeast(0) }
+        val end = now() + left * 1000L
+        while (left > 0) { delay(200); left = ((end - now() + 999) / 1000).toInt().coerceAtLeast(0) }
         stop()
     }
     LaunchedEffect(round) {
@@ -322,7 +322,7 @@ import kotlinx.coroutines.delay
     }) {
         Panel { Scripts(env.you(t.line), s.settings); if (!running) Listen(env, env.you(t.line)) }
         if (round < 3) {
-            Text(tr("%d:%02d").format(left / 60, left % 60), Modifier.fillMaxWidth(), fontSize = 64.sp, lineHeight = 72.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, fontFamily = Mukta,
+            Text(tr("%d:%02d", left / 60, left % 60), Modifier.fillMaxWidth(), fontSize = 64.sp, lineHeight = 72.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, fontFamily = Mukta,
                 color = if (running) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline)
             Quiet(when (round) { 0 -> "Round 1. Think for a moment, then talk until the clock runs out. Don't stop to fix mistakes."
                 1 -> "Round 2. The same story in less time. Notice what comes more easily."

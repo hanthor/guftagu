@@ -10,10 +10,10 @@ import kotlin.test.Test
 class AppTest {
     private val app = File(System.getProperty("app"))
     private val content = Content { app.resolve("assets/$it").readText() }
-    private val nastaliq = FontFamily(Font(app.resolve("res/font/noto_nastaliq.ttf")))
+    private val fonts = Fonts(FontFamily(Font(app.resolve("res/font/noto_nastaliq.ttf"))), FontFamily.Default)
 
     private fun shows(day: Long, phrase: Phrase) = runComposeUiTest {
-        setContent { App(content, day, nastaliq) }
+        setContent { App(content, day, fonts) }
         phrase.line.forSpeaker(false).run { listOf(ur, hi, ro, en) }.forEach { onNodeWithText(it).assertIsDisplayed() }
     }
 

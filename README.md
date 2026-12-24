@@ -59,6 +59,7 @@ Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
     gradle assembleRelease      # app/build/outputs/apk/release
     gradle testDebugUnitTest    # screenshots land in app/build/screens
     gradle :core:jvmTest        # the shared code
+    gradle :ui:jvmTest          # the shared screens; screenshots land in ui/build/screens
     gradle :iosApp:jvmTest      # the iPhone app's screen, on any computer
 
 The iPhone app is only a first screen so far. It needs a Mac with Xcode 16.3 or later, and `gradle` from Homebrew or on the `PATH`. Open `iosApp/iosApp.xcodeproj`, or run:
@@ -89,8 +90,9 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `library/`: the list of packs the app downloads, and `titles.txt`, the titles and tags of the recordings in them.
 - `votes/`: the optional voting service, a Cloudflare Worker. See [its README](votes/README.md).
 - `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` and `Course.kt` pick recordings, `Labels.kt` holds their titles and tags and the search, `Quality.kt` moves poor ones back, `Votes.kt` decides what may be sent, `Reading.kt` runs the reading lessons, `Packs.kt` downloads, checks and keeps recording packs, `Words.kt` is Urdu-only mode, `Kept.kt` holds the learner's own words and finds their meanings, `Dictionary.kt` finds and searches words in the dictionary, `Telling.kt` holds what they say about their day and writes the report. `Sound.kt` chooses voices, explains failures and decides who may play or listen at a time for the iPhone, whose own `Speaker`, `Listener`, `VoiceNote` and `ClipPlayer` are in `src/iosMain`. `PacksIos.kt` holds the iPhone's side of packs: its downloads and files from the Files app. The tests also run on an iPhone simulator.
+- `ui/`: the screens, in Compose Multiplatform, shared in the same way. `Practice.kt`, `HomeTabs.kt`, `ReadingScreen.kt`, `ClipScreen.kt`, `CourseScreen.kt`, `ShowScreen.kt`: practice and the home tabs. `LibraryScreen.kt`: themes, lists and the download page. `MyWords.kt`: kept words. `WordPage.kt`: a word's page and the search. `TellScreen.kt`: telling about your day. `VotesPanel.kt`: voting. They reach the phone only through the interfaces in `Phone.kt` and in `Devices.kt` in `core/`.
 - `iosApp/`: the start of the iPhone app, in Compose Multiplatform. `App.kt` is its screen, `Main.kt` reads the content from the app bundle, and the Xcode project copies that content and the Nastaliq font from `app/`.
-- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: Android's files and connections for the shared packs. `Downloads.kt`: the download queue. `Post.kt`: sends votes. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `MyWords.kt`: kept words. `Dictionary.kt`: a word's page and the search. `TellScreen.kt`: telling about your day. `Practice.kt`, `HomeTabs.kt`: the other screens.
+- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: Android's files and connections for the shared packs. `Downloads.kt`: the download queue. `Post.kt`: sends votes. `AndroidPhone.kt`: file pickers, sharing and the phone's settings. `MainActivity.kt`: which screen is open. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder.
 
 ## Licence
 

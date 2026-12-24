@@ -1,0 +1,66 @@
+package app.guftagu
+
+/** Reading lines aloud. What the screens need of a phone's voice; each phone has its own `Speaker`. */
+interface Speaking {
+    val voice: Voice
+    /** Index in the list being read, or -1. */
+    val playing: Int
+    /** The word being spoken, where the phone says. */
+    val at: Spot?
+    /** True once the phone has claimed a voice and then failed to speak. */
+    val silent: Boolean
+    val available: Boolean
+    /** Safe to rely on sound alone, with the text hidden. */
+    val audible: Boolean
+    fun connect()
+    fun choose()
+    /** With [after], waits for the teacher to finish; otherwise cuts in. */
+    fun say(line: Line, slow: Boolean = false, after: Boolean = false)
+    fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false)
+    /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in. */
+    fun teach(line: Line, then: (() -> Unit)? = null)
+    fun stop()
+}
+
+/** Speech recognition. */
+interface Listening {
+    val available: Boolean
+    val listening: Boolean
+    val problem: String?
+    fun start(onHeard: (String) -> Unit)
+    /** Stops listening; what was heard still comes. */
+    fun stop()
+    fun cancel()
+}
+
+/** Recording the learner's own voice and playing it back. A recording to be kept has a name with a slash. */
+interface Recording {
+    val recording: Boolean
+    val playing: String?
+    /** The last recording that couldn't be played. */
+    val failed: String?
+    fun has(name: String): Boolean
+    fun path(name: String): String
+    /** Keeps the recording [from] as [to], in place of any before it. With [copy] the first stays too. False if there was nothing to keep. */
+    fun keep(from: String, to: String, copy: Boolean = false): Boolean
+    /** Deletes every kept recording except [names], once a backup has replaced what they belonged to. */
+    fun tidy(names: Set<String>)
+    fun delete(name: String)
+    fun record(name: String): Boolean
+    /** Returns false if nothing usable was recorded. */
+    fun stopRecording(): Boolean
+    fun play(name: String)
+    fun stop()
+}
+
+/** Playing all or part of a real recording. Times are in seconds. */
+interface Playing {
+    val playing: Boolean
+    val position: Float
+    val failed: Boolean
+    fun on(clip: Clip): Boolean
+    /** Whether [clip] was last played from [from], for screens with several players. */
+    fun on(clip: Clip, from: Float): Boolean
+    fun play(clip: Clip, from: Float = 0f, to: Float = clip.seconds, slow: Boolean = false, onEnd: () -> Unit = {})
+    fun stop()
+}

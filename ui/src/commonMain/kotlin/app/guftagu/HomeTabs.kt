@@ -1,10 +1,6 @@
 package app.guftagu
 
-import android.content.Intent
-import android.net.Uri
-import android.speech.tts.TextToSpeech
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -18,7 +14,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.activity.compose.BackHandler
+import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -27,21 +23,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
-import java.time.format.TextStyle
-import java.util.Locale
 
 @Composable fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
 
 /** A few questions, one to a page, that set the starting level and what Today offers. Nothing here is a test, and all of it can be changed later. */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable fun Welcome(env: Env, first: Boolean = true, done: () -> Unit) {
     val s = env.store
     val set = s.settings
@@ -272,7 +264,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         val l = s.log(d)
         val on = l.active
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(LocalDate.ofEpochDay(d).dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH).let { tr(it) }, style = MaterialTheme.typography.labelMedium,
+            Text(tr(weekday(d)), style = MaterialTheme.typography.labelMedium,
                 color = if (d == s.day()) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
             Box(Modifier.size(width = 36.dp, height = 8.dp).background(if (on) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape))
         }
@@ -280,15 +272,11 @@ private class Task(val route: String, val kind: String, val name: String?, val s
 }
 
 @Composable private fun VoiceHelp(env: Env) {
-    val context = LocalContext.current
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
         Text(tr(if (env.speaker.silent) "The voice isn't ready" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
         Text(tr("Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text."), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({
-                runCatching { context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) }
-                    .onFailure { runCatching { context.startActivity(Intent("com.android.settings.TTS_SETTINGS")) } }
-            }) { Text(tr("Install a voice")) }
+            Button({ env.phone.installVoice() }) { Text(tr("Install a voice")) }
             TextButton({ env.speaker.connect() }) { Text(tr("Check again")) }
         }
     }
@@ -348,26 +336,19 @@ const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.m
 const val ON_GITHUB = 120
 
 /** A new issue on GitHub with the report filled in. Nothing is sent until the person submits it there. */
-fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + Uri.encode("How the recordings went") +
-    "&body=" + Uri.encode("```\n${s.report(ON_GITHUB)}\n```\n\nAnything to add? For example, which words are wrong:\n")
+fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + encoded("How the recordings went") +
+    "&body=" + encoded("```\n${s.report(ON_GITHUB)}\n```\n\nAnything to add? For example, which words are wrong:\n")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
-    val context = LocalContext.current
     Teach(env, "progress")
     var message by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<String?>(null) }
     var report by remember { mutableStateOf(false) }
     val links = LocalUriHandler.current
-    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        if (uri != null) message = runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(s.export().encodeToByteArray()) } }
-            .fold({ "Backup saved." }, { "Couldn't write that file. Try another folder." })
-    }
-    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) runCatching { context.contentResolver.openInputStream(uri)!!.use { it.readBytes().decodeToString() } }
-            .onSuccess { pending = it }.onFailure { message = "Couldn't open that file." }
-    }
+    val save = env.phone.saver(s::export) { ok -> message = if (ok) "Backup saved." else "Couldn't write that file. Try another folder." }
+    val open = env.phone.opener { json -> if (json != null) pending = json else message = "Couldn't open that file." }
     Tab(modifier) {
         Text(tr("Progress"), style = MaterialTheme.typography.headlineMedium)
         val month = (s.day() - 29..s.day()).map { s.log(it) }
@@ -410,8 +391,8 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
             Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton({ save.launch("guftagu-backup.json") }) { Text(tr("Save backup")) }
-                OutlinedButton({ open.launch(arrayOf("application/json", "application/octet-stream", "text/plain")) }) { Text(tr("Restore")) }
+                OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
+                OutlinedButton({ open() }) { Text(tr("Restore")) }
             }
         }
         message?.let { Quiet(it) }
@@ -446,7 +427,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
         }) { Text(tr("Send to the makers")) }
         TextButton({
             report = false
-            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.report()), null))
+            env.phone.share(s.report())
         }) { Text(tr("Share")) }
     }, dismissButton = { TextButton({ report = false }) { Text(tr("Cancel")) } }, title = { Text(tr("This is all it says")) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers, any fault, and how they sounded if you said. No name, voice or dates."))
@@ -457,7 +438,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },
@@ -465,8 +446,10 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
     }
 }
 
-@Composable private fun Fact(label: String, value: String) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    Text(tr(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium); Text(tr(value), style = MaterialTheme.typography.titleMedium)
+/** With large text the value goes to a line of its own, so that the label isn't squeezed until its words break. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable private fun Fact(label: String, value: String) = FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+    Text(tr(label), Modifier.padding(end = 12.dp), style = MaterialTheme.typography.bodyMedium); Text(tr(value), style = MaterialTheme.typography.titleMedium)
 }
 
 @Composable private fun Bar(label: String, n: Int, total: Int) = Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

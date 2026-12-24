@@ -1,0 +1,168 @@
+package app.guftagu
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.*
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.platform.Font
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.test.*
+import okio.Path.Companion.toOkioPath
+
+/** The screens without Android: Progress, the Library and Recall, small, with large text, in the light and in the dark. Pictures land in build/screens. */
+@OptIn(ExperimentalTestApi::class)
+class SharedScreensTest {
+    private val app = File(System.getProperty("app"))
+    private val font = { name: String -> app.resolve("res/font/$name.ttf") }
+    private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
+    private val content = Content { app.resolve("assets/$it").readText() }
+    private val phone = FakePhone()
+    private val store = Store(null, { 20810 }) {}.apply { update { it.copy(level = 2, welcomed = true) } }
+    private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
+    private var left = 0
+    private val opened = mutableListOf<String>()
+    private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
+        lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }, { it() }) { left++ }
+
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, screen: @Composable () -> Unit) = setContent {
+        CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides Tongue(Words(app.resolve("assets/urdu.txt").readText()), false, false)) {
+            GuftaguTheme(fonts, dark) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { Surface(color = MaterialTheme.colorScheme.background) { screen() } } }
+        }
+    }
+    private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+
+    /** Goes over one screen in both themes with text half as large again. [last] stands at its end and must be reachable, inside the screen's width. */
+    private fun holdsUp(name: String, last: String, screen: @Composable () -> Unit) = listOf(false, true).forEach { dark -> runComposeUiTest {
+        show(dark, 1.5f, screen)
+        val picture = onNodeWithTag("screen").captureToImage()
+        ImageIO.write(picture.toAwtImage(), "png", File("build/screens/$name-${if (dark) "dark" else "light"}.png").apply { parentFile.mkdirs() })
+        val corner = picture.toPixelMap()[2, 2]
+        assertEquals(dark, corner.red + corner.green + corner.blue < 1f, "the $name screen's background")
+        val end = onAllNodesWithText(last, substring = true).onLast()
+        runCatching { end.performScrollTo() }
+        end.assertIsDisplayed()
+        val screenAt = onNodeWithTag("screen").getBoundsInRoot(); val at = end.getUnclippedBoundsInRoot()
+        assertTrue(at.left >= screenAt.left && at.right <= screenAt.right, "\"$last\" runs off the $name screen: $at")
+    } }
+
+    @Test fun `Progress holds up small, with large text, light and dark`() = holdsUp("progress", "Meanings from") { ProgressTab(env, Modifier) {} }
+    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "All recordings") { Library(env, Modifier) {} }
+    @Test fun `Recall holds up small, with large text, light and dark`() = holdsUp("recall", "Show meaning") { ReviewScreen(env) }
+
+    @Test fun `large text on Progress never breaks inside a word`() = runComposeUiTest {
+        show(scale = 1.5f) { ProgressTab(env, Modifier) {} }
+        listOf("Practised in the last 30 days", "Longest real recording finished", "Remembered at review").forEach { label ->
+            val out = mutableListOf<TextLayoutResult>()
+            onNodeWithText(label).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(out)
+            val ends = (0 until out[0].lineCount - 1).map { label[out[0].getLineEnd(it) - 1] }
+            assertTrue(ends.all { it == ' ' }, "\"$label\" breaks after $ends")
+        }
+    }
+
+    @Test fun `the Library leads to each kind of practice`() = runComposeUiTest {
+        show { Library(env, Modifier) { opened += it } }
+        tap("Conversations"); tap(content.dialogues[0].title)
+        tap("Stories"); tap(content.stories[0].title)
+        assertEquals(listOf("talk:${content.dialogues[0].id}", "story:${content.stories[0].id}"), opened)
+    }
+
+    @Test fun `a card is answered and remembered`() = runComposeUiTest {
+        show { ReviewScreen(env) }
+        tap("Show meaning"); tap("Good")
+        assertEquals(1, store.memory.size); assertEquals(1, store.log().reviews)
+    }
+
+    @Test fun `a backup is saved and restored through the phone`() = runComposeUiTest {
+        show { ProgressTab(env, Modifier) {} }
+        tap("Save backup"); onNodeWithText("Backup saved.").assertExists(); assertEquals("guftagu-backup.json", phone.name)
+        store.update { it.copy(newPerDay = 20) }
+        tap("Restore"); tap("Replace"); onNodeWithText("Backup restored.").assertExists()
+        assertEquals(8, store.settings.newPerDay); assertEquals(1, phone.reminded)
+        phone.file = null; tap("Restore"); onNodeWithText("Couldn't open that file.").assertExists()
+    }
+
+    @Test fun `a report's text survives being put in a web address`() {
+        val text = "a b\nनमस्ते + سلام & 100%"
+        assertEquals(text, java.net.URLDecoder.decode(encoded(text), "UTF-8")); assertEquals("%0A%20-_.~", encoded("\n -_.~"))
+    }
+
+    @Test fun `the days of the week`() = assertEquals(listOf("Thu", "Sun", "Mon"), listOf(0L, 3L, 4L).map(::weekday))
+}
+
+private class FakePhone : Phone {
+    var file: String? = null; var name = ""; var reminded = 0
+    @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit = { name = it; file = text(); done(true) }
+    @Composable override fun opener(done: (String?) -> Unit): () -> Unit = { done(file) }
+    @Composable override fun packer(picked: (install: () -> Unit) -> Unit): () -> Unit = {}
+    @Composable override fun StayAwake(on: Boolean) {}
+    override fun share(text: String) = true
+    override fun copy(text: String) {}
+    override fun lookUp(word: String) = null
+    override fun installVoice() {}
+    override fun remind() { reminded++ }
+}
+private object Mute : Speaking {
+    override val voice = Voice.NONE; override val playing = -1; override val at = null; override val silent = false; override val available = false; override val audible = false
+    override fun connect() {}
+    override fun choose() {}
+    override fun say(line: Line, slow: Boolean, after: Boolean) {}
+    override fun sayAll(lines: List<Line>, slow: Boolean, after: Boolean) {}
+    override fun teach(line: Line, then: (() -> Unit)?) { then?.invoke() }
+    override fun stop() {}
+}
+private object Deaf : Listening {
+    override val available = false; override val listening = false; override val problem = null
+    override fun start(onHeard: (String) -> Unit) {}
+    override fun stop() {}
+    override fun cancel() {}
+}
+private object NoTape : Recording {
+    override val recording = false; override val playing = null; override val failed = null
+    override fun has(name: String) = false
+    override fun path(name: String) = name
+    override fun keep(from: String, to: String, copy: Boolean) = false
+    override fun tidy(names: Set<String>) {}
+    override fun delete(name: String) {}
+    override fun record(name: String) = false
+    override fun stopRecording() = false
+    override fun play(name: String) {}
+    override fun stop() {}
+}
+private object NoClips : Playing {
+    override val playing = false; override val position = 0f; override val failed = false
+    override fun on(clip: Clip) = false
+    override fun on(clip: Clip, from: Float) = false
+    override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) {}
+    override fun stop() {}
+}
+private object NoDownloads : Downloading {
+    override val online = false; override val running = false; override val wanted = emptyList<String>(); override val current = null; override val problem = null; override val metered = false
+    override val places = emptyList<Place>(); override val left = emptyList<Offer>(); override val towns = emptyList<Pair<String, Int>>(); override val queued = emptyList<Offer>(); override val progress = 0f
+    override fun progress(p: Place) = 0f
+    override fun from(place: String) = emptyList<Offer>()
+    override fun look() {}
+    override fun get(list: List<Offer>) {}
+    override fun stop(list: List<Offer>) {}
+    override fun go() {}
+    override fun said(e: Throwable) = ""
+}
+private object NoPost : Posting {
+    override val votes = Votes(null) {}; override val open = false
+    override fun yes() {}
+    override fun no() {}
+    override fun forget() {}
+}
