@@ -437,6 +437,11 @@ const saved = store.get(SAVED), loaded = (async () => {
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()
+// The page arrives saying "One moment…" in English. Those who chose No English shouldn't read that while the rest loads.
+if (saved) try {
+  const s = JSON.parse(saved).settings, ur = !s.hi || !s.readsHi && s.readsUr
+  if (s.only) { document.documentElement.lang = ur ? 'ur' : 'hi'; document.getElementById('app').replaceChildren(h('main', { class: 'page', dir: ur ? 'rtl' : 'ltr' }, h('p', { class: 'mark' }, ur ? NAME.ur : NAME.hi), h('p', { class: 'quiet' }, ur ? 'ایک لمحہ…' : 'एक लम्हा…'))) }
+} catch {}
 if (!saved) { const l = (navigator.language || '').slice(0, 2); if (l === 'hi' || l === 'ur') { first.app = l; first[l] = true } }
 if (!saved && here() === '/') { welcome(); loaded.catch(() => {}) }
 else loaded.then(route, e => { console.error(e); broken() })
