@@ -22,6 +22,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, `marks`, a list of `{at, slip}`, and optionally `round`, the id of the question it answers, and `fixes`, a list of what the learner wants to say better, from 1.15 |
 | `looked` | | Ids of words looked up, the latest first |
 | `scenes` | | List of clips kept from YouTube, from 1.13: `video` (YouTube's 11-letter id), `from` and `to` (seconds), `title`, `day`, `ask` and `note` (the learner's own words, or blank). One without a real id is left out |
+| `talks` | | List of talks with real people, from 1.16: `id`, `day`, `ask` (the id of the question), `fresh` and `next` (the learner's own words, or blank). Absent when there are none |
 | `settings` | yes | See below |
 
 A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:V` clip from a video, `:R` reading. `felt`, `fault`, `sounded` and `slip` are the names of the enum values in the code, so those names must not change. Except for `slip`, blank means none.

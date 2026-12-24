@@ -16,7 +16,7 @@ A plan, in order. It comes from reading Greg Thomson's guides to all six phases 
 ## With your own voice
 
 5. **Say it again, with one fix between.** *Built.* Tell it, mend one or two things, tell it again, and hear the first and last side by side. In [a small study](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf) of 36 students, correction between rounds helped fluency and accuracy, on new topics too. The clock stays optional: [70 students](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf) did as well with growing time as with shrinking time.
-6. **Three stories, every three months.** The same three stories from your life, the old telling beside the new one. The most honest sign of progress we found, with no score.
+6. **Three stories, every three months.** *Built.* The same three stories from your life, the old telling beside the new one. The most honest sign of progress we found, with no score.
 
 ## With an AI partner
 
@@ -26,7 +26,7 @@ An assistant sees text and never sound, so it can't judge an accent, and its ide
 
 ## With a real person
 
-7. **Ask someone about their life.** A card for a call to an old friend or a relative: one opening question ("take me through an ordinary day"), then ask only about what they mention. Afterwards note what was new and what to ask next ([phase 4](https://growingparticipatorapproach.wordpress.com/phase-4-the-big-middle-phase/)). This is the heart of the approach, and nothing else on this page replaces it. Always ask before recording.
+7. **Ask someone about their life.** *Built.* A card for a call to an old friend or a relative: one opening question ("take me through an ordinary day"), then ask only about what they mention. Afterwards note what was new and what to ask next ([phase 4](https://growingparticipatorapproach.wordpress.com/phase-4-the-big-middle-phase/)). This is the heart of the approach, and nothing else on this page replaces it. Always ask before recording.
 
 ## Later, or small
 

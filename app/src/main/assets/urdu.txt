@@ -1668,3 +1668,29 @@ Pick a place where you got stuck or used English, and write how you'd say it now
 Now tell it all again. You'll see this while you talk. | اب سب کچھ دوبارہ سنائیے۔ بولتے وقت یہ سامنے رہے گا۔ | अब सब कुछ दोबारा सुनाइए। बोलते वक़्त यह सामने रहेगा।
 How I'd say it now | اب میں یوں کہوں | अब मैं यूँ कहूँ
 One more, if you like | چاہیں تو ایک اور | चाहें तो एक और
+Three stories from your life | آپ کی زندگی کے تین قصے | आपकी ज़िंदगी के तीन क़िस्से
+Tell each one now, and again every three months. Then hear the first time beside the latest. No score, just you. | ہر قصہ ابھی سنائیے، اور پھر ہر تین مہینے بعد۔ پھر پہلی بار اور اس بار، دونوں سنیے۔ کوئی نمبر نہیں، بس آپ کی آواز۔ | हर क़िस्सा अभी सुनाइए, और फिर हर तीन महीने बाद। फिर पहली बार और इस बार, दोनों सुनिए। कोई नंबर नहीं, बस आपकी आवाज़।
+Not told yet | ابھی نہیں سنایا | अभी नहीं सुनाया
+Time to tell it again | پھر سے سنانے کا وقت آ گیا | फिर से सुनाने का वक़्त आ गया
+Tell it again in %d days | %d دن بعد پھر سنائیے | %d दिन बाद फिर सुनाइए
+The recordings stay on this phone, and phone backups leave them out. If you change phones, they don't come along. | ریکارڈنگ اسی فون پر رہتی ہیں، بیک اپ میں نہیں جاتیں۔ فون بدلیں گے تو یہ ساتھ نہیں آئیں گی۔ | रिकॉर्डिंग इसी फ़ोन पर रहती हैं, बैकअप में नहीं जातीं। फ़ोन बदलेंगे तो ये साथ नहीं आएँगी।
+Three months on | تین مہینے بعد | तीन महीने बाद
+You've told this story before. Tell it again, then hear how you told it then. | یہ قصہ آپ پہلے سنا چکے ہیں۔ پھر سے سنائیے، اور سنیے کہ تب کیسے سنایا تھا۔ | यह क़िस्सा आप पहले सुना चुके हैं। फिर से सुनाइए, और सुनिए कि तब कैसे सुनाया था।
+Told now and every three months, to hear how far you've come | ابھی اور پھر ہر تین مہینے بعد، تاکہ سن سکیں کتنا فرق آیا | अभी और फिर हर तीन महीने बाद, ताकि सुन सकें कितना फ़र्क़ आया
+In three months you can tell it again, and hear both. | تین مہینے بعد پھر سنائیے، اور دونوں سنیے۔ | तीन महीने बाद फिर सुनाइए, और दोनों सुनिए।
+Ask someone about their life | کسی سے ان کی زندگی کا حال پوچھیے | किसी से उनकी ज़िंदगी का हाल पूछिए
+Questions for a call to a friend or a relative | دوست یا رشتے دار کو فون کرنے کے لیے سوال | दोस्त या रिश्तेदार को फ़ोन करने के लिए सवाल
+Call an old friend, a neighbour or a relative. Ask one question, then ask only about what they mention. You're there to listen. | کسی پرانے دوست، پڑوسی یا رشتے دار کو فون کیجیے۔ ایک سوال پوچھیے، پھر بس اسی بات پر پوچھیے جو وہ بتائیں۔ آپ کا کام سننا ہے۔ | किसी पुराने दोस्त, पड़ोसी या रिश्तेदार को फ़ोन कीजिए। एक सवाल पूछिए, फिर बस उसी बात पर पूछिए जो वे बताएँ। आपका काम सुनना है।
+You wanted to ask next | اگلی بار یہ پوچھنا تھا | अगली बार यह पूछना था
+Pick a question | ایک سوال چنیے | एक सवाल चुनिए
+What you learned | آپ نے کیا جانا | आपने क्या जाना
+To ask next | اگلی بار پوچھنا ہے | अगली बार पूछना है
+I've talked to them | بات ہو گئی | बात हो गई
+Then ask about what they said | پھر ان کی بات پر پوچھیے | फिर उनकी बात पर पूछिए
+Pick up a word they used and ask about it. If you miss something, say so: it shows that you care. | ان کا کوئی لفظ پکڑیے اور اسی پر پوچھیے۔ کچھ سمجھ نہ آئے تو کہہ دیجیے، انہیں اچھا لگے گا کہ آپ دھیان دے رہے ہیں۔ | उनका कोई लफ़्ज़ पकड़िए और उसी पर पूछिए। कुछ समझ न आए तो कह दीजिए, उन्हें अच्छा लगेगा कि आप ध्यान दे रहे हैं।
+Ask before you record anyone. | کسی کو ریکارڈ کرنے سے پہلے ان سے پوچھ لیجیے۔ | किसी को रिकॉर्ड करने से पहले उनसे पूछ लीजिए।
+What was new to you? | آپ کے لیے نئی بات کیا تھی؟ | आपके लिए नई बात क्या थी?
+Something you didn't know, or a new word | جو پہلے نہیں معلوم تھا، یا کوئی نیا لفظ | जो पहले नहीं मालूम था, या कोई नया लफ़्ज़
+What will you ask next time? | اگلی بار کیا پوچھیں گے؟ | अगली बार क्या पूछेंगे?
+Something they mentioned and you'd like to hear more of | ان کی کوئی بات جس پر اور سننا ہو | उनकी कोई बात जिस पर और सुनना हो
+This stays with your progress on this phone and in your backups. Leave out names and anything private. | یہ آپ کی باقی مشق کے ساتھ اسی فون پر اور بیک اپ میں رہتا ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह आपकी बाक़ी मश्क़ के साथ इसी फ़ोन पर और बैकअप में रहता है। नाम और निजी बातें मत लिखिए।

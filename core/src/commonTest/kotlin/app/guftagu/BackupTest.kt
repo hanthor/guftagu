@@ -21,7 +21,7 @@ class BackupTest {
     private fun assertSame(a: Store, b: Store) {
         assertEquals(a.memory.toMap(), b.memory.toMap()); assertEquals(a.days.toMap(), b.days.toMap()); assertEquals(a.settings, b.settings)
         assertEquals(a.finished.toMap(), b.finished.toMap()); assertEquals(a.scriptMisses.toMap(), b.scriptMisses.toMap()); assertEquals(a.heard.toMap(), b.heard.toMap())
-        assertEquals(a.kept.toMap(), b.kept.toMap()); assertEquals(a.told.toMap(), b.told.toMap()); assertEquals(a.looked, b.looked); assertEquals(a.scenes.toMap(), b.scenes.toMap())
+        assertEquals(a.kept.toMap(), b.kept.toMap()); assertEquals(a.told.toMap(), b.told.toMap()); assertEquals(a.looked, b.looked); assertEquals(a.scenes.toMap(), b.scenes.toMap()); assertEquals(a.talks.toMap(), b.talks.toMap())
         assertEquals(a.streak(), b.streak())
     }
 
