@@ -3,6 +3,7 @@ import { McpServer, ResourceTemplate } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { byId, callTopics, choose, judge, lookUp, readNote, realReply, rights, stretch, tasks, topics, writeNote } from './talk.js'
 import { now, open, seal } from './turn.js'
+import activities from '../../activities.json'
 import PLAYER from './player.html?raw'
 
 export const PLAYER_URI = 'ui://guftagu/player.html'
@@ -151,5 +152,7 @@ export function server(env, origin) {
   prompt('sla_listen_and_notice', 'Listen, then talk', { topic: z.string().max(80) }, a => `Run one listening turn about "${a.topic}": let me listen and tell you the gist in Hindustani; then show the text without English and point out one thing; English only if I need it; then talk with me about the topic and finish with a progress note.`)
   prompt('sla_real_call', 'Join a real phone call', { topic: z.string().max(80).optional() }, a => `Put me in a real phone call${a.topic ? ` about ${a.topic}` : ''}. I answer aloud or in writing after each stretch; you react, then show how the real speaker put it, and go on. Afterwards let us talk about the call.`)
   prompt('sla_task_roleplay', 'Play a scene', { scene: z.string().max(80).optional() }, a => `Play a scene with me${a.scene ? `: ${a.scene}` : '. Offer me two or three'}. Stay in character, check each of my replies with evaluate_task_response, and use English only after two simpler tries fail.`)
+  for (const a of activities) prompt(a.name, a.title, { [a.takes]: z.string().max(200).optional().describe(a.describe) },
+    given => (given[a.takes] ? a.open.replace(`{${a.takes}}`, () => given[a.takes]) : a.open_without) + ' ' + a.text)
   return mcp
 }

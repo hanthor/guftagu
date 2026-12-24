@@ -114,7 +114,13 @@ test('what an app sees when it connects', async () => {
   const [player] = (await c.readResource({ uri: 'ui://guftagu/player.html' })).contents; assert.equal(player.mimeType, 'text/html;profile=mcp-app'); assert.deepEqual(player._meta.ui.csp.resourceDomains, [BASE])
   const [clip] = (await c.readResource({ uri: 'hindiurdu://dialogues/order/audio' })).contents; assert.equal(Buffer.from(clip.blob, 'base64').subarray(0, 4).toString(), 'OggS')
   await assert.rejects(c.readResource({ uri: 'hindiurdu://dialogues/order/transcript' }))
-  assert.equal((await c.listPrompts()).prompts.length, 3); assert((await c.getPrompt({ name: 'sla_real_call', arguments: {} })).messages.length)
+  const extra = JSON.parse(readFileSync(new URL('../activities.json', here)))
+  assert.equal((await c.listPrompts()).prompts.length, 3 + extra.length)
+  for (const x of extra) {
+    const say = async a => (await c.getPrompt({ name: x.name, arguments: a })).messages[0].content.text
+    assert((await say({})).startsWith(x.open_without)); const t = await say({ [x.takes]: 'chai $&' }); assert(t.includes('chai $&') && t.endsWith(x.text) && !t.includes(`{${x.takes}}`))
+  }
+  assert((await c.getPrompt({ name: 'sla_real_call', arguments: {} })).messages.length)
 })
 
 test('older and newer apps both connect', async () => {
