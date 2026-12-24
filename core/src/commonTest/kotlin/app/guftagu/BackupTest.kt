@@ -3,7 +3,7 @@ package app.guftagu
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
-/** The backup format in docs/backup-format.md. These tests run on the JVM and on an iPhone simulator, with the same file, so each phone reads what the other writes. */
+/** The backup format in docs/backup-format.md. These tests run the shared code on the JVM, in JavaScript and on an iPhone simulator, with the same file. They don't cover the iPhone app, which can't save or restore a backup yet. */
 class BackupTest {
     private val text = testFiles.getValue("backup-1.11.json")
     private val file = Json.parseToJsonElement(text).jsonObject
@@ -25,7 +25,7 @@ class BackupTest {
         assertEquals(a.streak(), b.streak())
     }
 
-    @Test fun movingBetweenPhonesChangesNothing() {
+    @Test fun restoringAnExportChangesNothing() {
         val first = phone(text)
         assertEquals(Memory(4.546029441066126, 5.108058534895454, 20444, 20449, 2, 0), first.memory["mehmaan0:P"])
         assertEquals(Nudges(1110, setOf(1, 2, 3, 6), true, 3, true, true, 8, 22, true), first.settings.nudges)

@@ -1,8 +1,10 @@
 # Backup format
 
-Moving to another phone, Android or iPhone, means saving a backup on one and restoring it on the other. There is one format for both, and one piece of code that reads and writes it: `export()` and `restore()` in [`Store.kt`](../core/src/commonMain/kotlin/app/guftagu/Store.kt). The app's own progress file has the same form.
+A backup is how someone moves to another phone: they save it on one and restore it on the other. There is one format, and one piece of shared code that reads and writes it: `export()` and `restore()` in [`Store.kt`](../core/src/commonMain/kotlin/app/guftagu/Store.kt). The Android app and the [web version](../web/README.md) save and restore backups with it, and keep their own progress in the same form.
 
-[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks it on the JVM and on an iPhone simulator. `SharedTest` checks a real one from version 1.4.
+**The iPhone app can't save or restore a backup yet.** It doesn't keep any progress either. What is left to do is under [story 1.2 of the epic](iphone-epic.md#milestone-1-share-the-code-needed-by-both-tracks).
+
+[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM, in JavaScript and on an iPhone simulator. That isn't a test of moving between two apps. `SharedTest` checks a real one from version 1.4.
 
 ## Version 1
 
