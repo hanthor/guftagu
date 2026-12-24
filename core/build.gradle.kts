@@ -48,6 +48,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
     environment("SIMCTL_CHILD_NASTALIQ", font.path)
 }
 
+// So that the check on every push, which runs this on a simulator, tests the shared screens there too.
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(":ui:iosSimulatorArm64Test") }
+
 // IPhoneFilesTest compares what the iPhone app reads with what Xcode puts in it.
 tasks.named<Test>("jvmTest") {
     inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font"),
