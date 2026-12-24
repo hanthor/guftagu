@@ -109,6 +109,11 @@ test('themes, and searching in any script', async t => {
   }
   if (packs) for (const q in got) assert.ok(parseInt(got[q]) > 20, `${q}: ${got[q]}`)
   assert.equal(got['पानी'], got['پانی'])
+  // Tapping the search box is enough to fetch the text. After that the list goes from one result to the next without "One moment…" between them.
+  await p.goto(U + '/all'); const text = p.waitForResponse(r => /\/a\/all-/.test(r.url())); await p.getByRole('searchbox').click(); await text
+  await p.getByRole('searchbox').fill('paani'); await p.waitForFunction(n => document.querySelector('[role=status]')?.textContent === n, got.paani)
+  await p.evaluate(() => { window.blinks = 0; new MutationObserver(() => { if (!document.querySelector('main [role=status]')) window.blinks++ }).observe(document.querySelector('main'), { childList: true, subtree: true }) })
+  await p.getByRole('searchbox').fill('ghar'); await p.waitForFunction(n => { const now = document.querySelector('[role=status]')?.textContent; return now && now !== n }, got.paani); assert.equal(await p.evaluate(() => window.blinks), 0)
   // By title, and back to the same list afterwards.
   await p.getByRole('searchbox').fill('restaurant'); await p.getByText('Calling a restaurant').first().waitFor(); await p.getByText('Calling a restaurant').first().click(); await p.waitForURL('**/r/order')
   await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/all?q=restaurant'); await p.getByText('Calling a restaurant').first().waitFor()
