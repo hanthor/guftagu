@@ -22,7 +22,7 @@ fun phonePacks(): Packs {
     val dir = support.toPath() / "packs"
     FileSystem.SYSTEM.createDirectories(dir)
     NSURL.fileURLWithPath(dir.toString()).setResourceValue(true, NSURLIsExcludedFromBackupKey, null)
-    return Packs(dir, ::https)
+    return Packs(dir, open = ::https)
 }
 
 /** Adds a pack picked in Files. The phone lets the app read [file] only between start and stop. */

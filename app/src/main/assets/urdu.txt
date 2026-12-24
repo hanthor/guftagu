@@ -1200,6 +1200,9 @@ Samastipur | سمستی پور | समस्तीपुर
 Begusarai | بیگوسرائے | बेगूसराय
 Vaishali | ویشالی | वैशाली
 Madhepura | مدھے پورہ | मधेपुरा
+
+# Words in real recordings
+From the word | اسی لفظ سے | इसी लफ़्ज़ से
 # Poor recordings and votes
 It sounds read out | لگتا ہے پڑھ کر سنایا جا رہا ہے | लगता है पढ़कर सुनाया जा रहा है
 Too slow or too clear | بہت آہستہ یا بہت صاف صاف | बहुत आहिस्ता या बहुत साफ़-साफ़
