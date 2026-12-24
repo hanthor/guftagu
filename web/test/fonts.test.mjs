@@ -9,7 +9,8 @@ const HERE = join(import.meta.dirname, '..'), url = f => `data:font/ttf;base64,$
 const text = readdirSync(made).filter(f => /^(all|urdu|content|titles)-/.test(f)).map(f => readFileSync(join(made, f), 'utf8')).join('\n').replaceAll('\\n', ' ')
 
 test('words look the same in the cut-down fonts', async t => {
-  const b = await chromium.launch(), p = await b.newPage(); t.after(() => b.close())
+  // Some Linux machines fit letters to the pixels by hints that the cut-down fonts leave out. iPhones and Macs ignore them.
+  const b = await chromium.launch({ args: ['--font-render-hinting=none'] }), p = await b.newPage(); t.after(() => b.close())
   // Marks such as commas come from the same font in Urdu, but from the Latin half of Mukta in Hindi.
   const urdu = /[\u0600-\u06ff][\u0600-\u06ff\u200c.,:!()«»“”‘’0-9-]*/g, hindi = /[\u0900-\u097f\u200c\u200d]+/g, latin = /[\x21-\x7a\u00c0-\u024f]+/g
   for (const [cut, whole, letters] of [['nastaliq', 'noto_nastaliq', urdu], ['mukta-deva', 'mukta', hindi], ['mukta-bold-deva', 'mukta_bold', hindi], ['mukta-latin', 'mukta', latin], ['mukta-bold-latin', 'mukta_bold', latin]]) {
