@@ -77,7 +77,7 @@ class NavigationTest {
     @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
     @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
     @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
-    @Test fun `a page of the Library and back`() = visit("Search words, voices and stories", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
+    @Test fun `a page of the Library and back`() = visit("In any script, or in English", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
     @Test fun `the questions from Progress and back`() = visit("How well do you speak now?", "Days in a row") { tab("Progress"); tap("Level, reading, place and interests") }
 
     @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
