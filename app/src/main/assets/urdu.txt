@@ -1694,6 +1694,36 @@ Something you didn't know, or a new word | جو پہلے نہیں معلوم ت�
 What will you ask next time? | اگلی بار کیا پوچھیں گے؟ | अगली बार क्या पूछेंगे?
 Something they mentioned and you'd like to hear more of | ان کی کوئی بات جس پر اور سننا ہو | उनकी कोई बात जिस पर और सुनना हो
 This stays with your progress on this phone and in your backups. Leave out names and anything private. | یہ آپ کی باقی مشق کے ساتھ اسی فون پر اور بیک اپ میں رہتا ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह आपकी बाक़ी मश्क़ के साथ इसी फ़ोन पर और बैकअप में रहता है। नाम और निजी बातें मत लिखिए।
+Keep the talk going | بات چلتی رہے | बात चलती रहे
+Ten real lines | دس اصلی جملے | दस असली जुमले
+A proverb for the moment | موقعے کی کہاوت | मौक़े की कहावत
+Short phrases from real phone calls, for when you'd otherwise fall silent | اصلی فون کالوں کے چھوٹے جملے، ان موقعوں کے لیے جب بات رک جاتی ہے | असली फ़ोन कॉलों के छोटे जुमले, उन मौक़ों के लिए जब बात रुक जाती है
+Hear one form in lines people really said, then tell something with it | لوگوں کے کہے ہوئے جملوں میں ایک ہی بات سنیے، پھر اسی سے اپنا قصہ سنائیے | लोगों के कहे हुए जुमलों में एक ही बात सुनिए, फिर उसी से अपना क़िस्सा सुनाइए
+Six moments, and what people say in them | چھ موقعے، اور ان پر لوگ کیا کہتے ہیں | छह मौक़े, और उन पर लोग क्या कहते हैं
+These lines come from recordings that aren't all on your phone yet. | یہ جملے جن ریکارڈنگ کے ہیں، وہ سب ابھی آپ کے فون میں نہیں ہیں۔ | ये जुमले जिन रिकॉर्डिंग के हैं, वे सब अभी आपके फ़ोन में नहीं हैं।
+%d lines | %d جملے | %d जुमले
+What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own. | سلام کا جواب دینا ہو، بات آگے بڑھانی ہو یا نرمی سے ٹالنا ہو: لوگ فون پر سچ مچ یہ کہتے ہیں۔ پہلے سنیے، پھر اپنے لفظوں میں کہیے۔ | सलाम का जवाब देना हो, बात आगे बढ़ानी हो या नरमी से टालना हो: लोग फ़ोन पर सचमुच यह कहते हैं। पहले सुनिए, फिर अपने लफ़्ज़ों में कहिए।
+Up to ten people use the same form, each in their own way. Hear them all, notice what they share, then tell something that needs it. | کئی لوگ ایک ہی طرح کا جملہ بولتے ہیں، ہر ایک اپنے انداز میں۔ سب کو سنیے، پہچانیے کہ ان میں کیا ایک جیسا ہے، پھر ویسے ہی جملوں سے کچھ سنائیے۔ | कई लोग एक ही तरह का जुमला बोलते हैं, हर एक अपने अंदाज़ में। सबको सुनिए, पहचानिए कि उनमें क्या एक जैसा है, फिर वैसे ही जुमलों से कुछ सुनाइए।
+You'll hear what was said just before, and then the phrase. | پہلے اس سے ٹھیک پہلے کی بات سنائی دے گی، پھر وہ جملہ۔ | पहले उससे ठीक पहले की बात सुनाई देगी, फिर वह जुमला।
+Just the next one | صرف اگلا حصہ | सिर्फ़ अगला हिस्सा
+Just the phrase | صرف وہ جملہ | सिर्फ़ वह जुमला
+Say it the way they did | انہی کی طرح کہیے | उन्हीं की तरह कहिए
+Now somebody says this to you. What do you say? | اب کوئی آپ سے یہ کہتا ہے۔ آپ کیا کہیں گے؟ | अब कोई आपसे यह कहता है। आप क्या कहेंगे?
+Use one of the phrases, or your own way of putting it. Then hear yourself back. | ان میں سے کوئی جملہ لیجیے، یا اپنے انداز میں کہیے۔ پھر اپنی آواز سنیے۔ | इनमें से कोई जुमला लीजिए, या अपने अंदाज़ में कहिए। फिर अपनी आवाज़ सुनिए।
+What they said | انہوں نے کیا کہا | उन्होंने क्या कहा
+Tell it yourself | اب آپ سنائیے | अब आप सुनाइए
+Show me what they share | دکھائیے کیا ایک جیسا ہے | दिखाइए क्या एक जैसा है
+Go on | آگے سنیے | आगे सुनिए
+Play them all | سب سنیے | सब सुनिए
+Every line has one thing in common. Listen for it. | ہر جملے میں ایک بات ایک جیسی ہے۔ سن کر پہچانیے۔ | हर जुमले में एक बात एक जैसी है। सुनकर पहचानिए।
+What did they all do? Say it to yourself, then look. | سب نے کیا ایک جیسا کہا؟ پہلے خود سوچیے، پھر دیکھیے۔ | सबने क्या एक जैसा कहा? पहले ख़ुद सोचिए, फिर देखिए।
+Each line appears once you've heard it. | ہر جملہ سننے کے بعد لکھا ہوا آئے گا۔ | हर जुमला सुनने के बाद लिखा हुआ आएगा।
+Line %d of %d | جملہ نمبر %d، کل %d | जुमला नंबर %d, कुल %d
+What do people say? | لوگ کیا کہتے ہیں؟ | लोग क्या कहते हैं?
+Another moment | کوئی اور موقع | कोई और मौक़ा
+Do you know a proverb that fits? Say it, or say what you'd say. | اس موقعے کی کوئی کہاوت یاد ہے؟ کہیے، یا جو آپ کہتے وہی کہیے۔ | इस मौक़े की कोई कहावत याद है? कहिए, या जो आप कहते वही कहिए।
+When did this happen to you? Tell it in two or three sentences, and end with the proverb. | آپ کے ساتھ ایسا کب ہوا؟ دو تین جملوں میں سنائیے، اور آخر میں یہی کہاوت کہیے۔ | आपके साथ ऐसा कब हुआ? दो-तीन जुमलों में सुनाइए, और आख़िर में यही कहावत कहिए।
+The proverbs come from Gregory M. Bruce's list at the University of Texas (CC BY 4.0). The moments and explanations are ours. | کہاوتیں ٹیکساس یونیورسٹی کے گریگری ایم بروس کی فہرست سے لی گئی ہیں (سی سی بائی 4.0)۔ موقعے اور مطلب ہمارے لکھے ہوئے ہیں۔ | कहावतें टेक्सास यूनिवर्सिटी के ग्रेगरी एम ब्रूस की फ़ेहरिस्त से ली गई हैं (सी सी बाई 4.0)। मौक़े और मतलब हमारे लिखे हुए हैं।
 Annual haircut day | سالانہ بال کٹائی | सालाना बाल-कटाई
 Nobody has time to cut his long hair | اس کے لمبے بال کاٹنے کا وقت کسی کے پاس نہیں | उसके लंबे बाल काटने का वक़्त किसी के पास नहीं
 He had no time | اس کے پاس وقت نہیں تھا | उसके पास वक़्त नहीं था
