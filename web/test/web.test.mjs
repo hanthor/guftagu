@@ -1,0 +1,182 @@
+// Goes through the web version as learners would, in Chromium. Build it first: node build.mjs <packs>, or node build.mjs --few.
+// SHOTS=folder keeps a picture of every screen. PACKS=1 insists that the packs' recordings are there too.
+import { test, before, after } from 'node:test'
+import assert from 'node:assert/strict'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { createRequire } from 'node:module'
+import { serve } from '../serve.mjs'
+
+const { chromium } = createRequire(import.meta.url)('playwright')
+const TOP = join(import.meta.dirname, '../..'), PUBLIC = join(import.meta.dirname, '../public'), SHOTS = process.env.SHOTS
+const packs = readdirSync(join(PUBLIC, 't')).length > 1000
+if (process.env.PACKS) assert.ok(packs, 'the packs are in the build')
+if (SHOTS) mkdirSync(SHOTS, { recursive: true })
+let server, U, browser
+before(async () => { server = await serve(0); U = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch() })
+after(async () => { await browser.close(); server.close(); server.closeAllConnections() })
+
+const IPHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-GB' }
+const SMALL = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-IN' }
+const LAPTOP = { viewport: { width: 1280, height: 800 }, locale: 'en-US' }
+
+/** A browser of someone's own. Any error on the page, and any request to anywhere else, fails the test. */
+async function person(t, how = IPHONE) {
+  const c = await browser.newContext(how), p = await c.newPage(), wrong = []
+  p.setDefaultTimeout(15000)
+  c.on('request', r => { if (!r.url().startsWith(U) && !/^(blob|data):/.test(r.url())) wrong.push('asked ' + r.url()) })
+  p.on('pageerror', e => wrong.push(e.stack)); p.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 404/.test(m.text())) wrong.push(m.text()) })
+  t.after(async () => { const cookies = await c.cookies(); await c.close(); assert.deepEqual(wrong, []); assert.deepEqual(cookies, []) })
+  p.shot = async (name, full = false) => { await fits(p, name); if (SHOTS) await p.screenshot({ path: join(SHOTS, name + '.png'), fullPage: full }) }
+  p.tap1 = name => p.getByRole('button', { name, exact: true }).click()
+  return p
+}
+/** Nothing sticks out sideways. */
+async function fits(p, name) { const [w, inner] = await p.evaluate(() => [document.scrollingElement.scrollWidth, innerWidth]); assert.ok(w <= inner, `${name} is ${w} wide on a screen of ${inner}`) }
+const latin = p => p.evaluate(() => [...document.querySelectorAll('#app *, dialog *')].filter(e => e.checkVisibility() && !e.closest('details > div')).flatMap(e => [...[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data), e.getAttribute('aria-label') || '', e.placeholder || '']).filter(x => /[A-Za-z]/.test(x)))
+const day = (p, n) => p.clock.setFixedTime(new Date(Date.UTC(2026, 11, 1 + n, 9)))
+
+/** Answers whatever is asked, and says how it was. */
+async function through(p, felt = 'Just right') {
+  await p.locator('.bottom button.main').click()
+  while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); await p.locator('.bottom button').click() }
+  await p.tap1(felt)
+}
+async function begin(p, level = /^Just starting/, tick = []) {
+  await p.goto(U); await p.getByRole('button', { name: level }).click()
+  for (const x of tick) await p.getByLabel(x).check()
+  await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
+}
+
+test('a beginner with English goes from the link to reading along, and comes back the next day', async t => {
+  const p = await person(t); await day(p, 0)
+  await p.goto(U); await p.shot('01-welcome'); await p.getByRole('button', { name: /^Just starting/ }).click(); await p.shot('02-scripts')
+  await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await p.shot('03-listen')
+  assert.equal(await p.locator('.lines').count(), 0, 'no text before listening'); assert.equal(await p.getByRole('button', { name: 'Answer the questions' }).count(), 0)
+  // It really plays to its end, and only then come the questions.
+  await p.clock.resume?.(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor(); await p.shot('04-playing')
+  await p.getByRole('button', { name: 'Answer the questions' }).waitFor({ timeout: 40000 }); await p.tap1('Answer the questions')
+  await p.locator('.choice').first().click(); await p.shot('05-question'); await p.locator('.bottom button').click()
+  while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }
+  await p.shot('06-felt'); await p.tap1('Just right'); await p.shot('07-text')
+  await p.tap1('Read along'); await p.locator('.say.now').first().waitFor(); await p.shot('08-read-along')
+  assert.equal(await p.locator('.say p[lang=ur], .say p[lang=hi]').count(), 0, 'only roman and English for someone who reads neither')
+  await p.locator('.say .icon').first().click(); await p.locator('.say.open').waitFor()
+  await p.locator('.say.open .w').nth(2).click(); await p.locator('dialog mark').first().waitFor(); await p.shot('09-word')
+  await p.locator('dialog').getByRole('button', { name: 'Play' }).first().click(); await p.locator('dialog').getByRole('button', { name: 'Stop' }).waitFor(); await p.tap1('Close')
+  const first = p.url(); await p.tap1('Next recording'); await p.waitForFunction(u => location.href !== u, first); await p.locator('.play').first().waitFor()
+  await p.goto(U); await p.getByText("You've done today's. One more?").waitFor(); await p.shot('10-home', true)
+  await day(p, 1); await p.goto(U); await p.getByText("Today's recording").waitFor(); await p.getByText('1 heard · 1 day in a row').waitFor(); await p.shot('11-next-day')
+  assert.notEqual(new URL(await p.getByRole('link', { name: 'Listen', exact: true }).evaluate(a => a.href)).pathname, new URL(first).pathname, 'something new')
+})
+
+for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', 'ltr', 'hi', 1], ['Urdu', 'اردو', 'rtl', 'ur', 2]]) test(`someone who reads only ${who} never meets a Latin letter`, async t => {
+  const p = await person(t, SMALL), n = who.toLowerCase(), clean = async name => { assert.deepEqual(await latin(p), [], name); await p.shot(name, true) }
+  await p.goto(U); await p.tap1(app); assert.equal(await p.evaluate(() => document.documentElement.dir), dir)
+  // The first screen alone names all three languages.
+  assert.deepEqual((await latin(p)).filter(x => !/^English$|^Language/.test(x)), []); await p.shot(`20-${n}-welcome`)
+  await p.locator('.pick').nth(level).click(); await clean(`21-${n}-scripts`); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await clean(`22-${n}-listen`)
+  await p.locator('.bottom button').click(); await p.locator('.bottom button.main').click()
+  if (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await clean(`23-${n}-question`); await p.locator('.bottom button').click() }
+  while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }
+  await clean(`24-${n}-felt`); await p.locator('main button.edge').nth(1).click(); await p.locator('.lines .say').first().waitFor(); await clean(`25-${n}-text`)
+  assert.equal(await p.locator(`.say p:not([lang=${letters}])`).filter({ hasNot: p.locator('.none') }).evaluateAll((l, x) => l.filter(e => e.lang && e.lang !== x).length, letters), 0)
+  assert.equal(await p.locator('.say p[lang]').first().getAttribute('dir'), dir)
+  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor(); await clean(`26-${n}-word`); await p.locator('dialog .foot button').last().click()
+  for (const [at, name] of [['/', 'home'], ['/theme/food', 'theme'], ['/all', 'all'], ['/you', 'settings'], ['/r/nothing', 'lost']]) { await p.goto(U + at); await p.locator('main').locator('.card, .panel, .button').first().waitFor(); await clean(`27-${n}-${name}`) }
+})
+
+test('themes, and searching in any script', async t => {
+  const p = await person(t); await begin(p); await p.goto(U); await p.locator('a[href^="/theme/"]').first().waitFor()
+  await p.locator('a[href="/theme/food"]').click(); await p.locator('main li').first().waitFor(); await p.shot('30-theme', true)
+  if (packs) { assert.equal(await p.locator('main li').count(), 10); await p.getByRole('link', { name: /^All of them/ }).click(); await p.locator('main li').nth(10).waitFor(); await p.shot('31-all-of-theme') }
+  const got = {}
+  for (const q of ['paani', 'पानी', 'پانی']) {
+    await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.locator('main li .t, main .quiet:has-text("Nothing found")').first().waitFor()
+    got[q] = await p.locator('[role=status]').first().textContent(); if (q === 'paani') await p.shot('32-search')
+  }
+  if (packs) for (const q in got) assert.ok(parseInt(got[q]) > 20, `${q}: ${got[q]}`)
+  assert.equal(got['पानी'], got['پانی'])
+  // By title, and back to the same list afterwards.
+  await p.getByRole('searchbox').fill('restaurant'); await p.getByText('Calling a restaurant').first().waitFor(); await p.getByText('Calling a restaurant').first().click(); await p.waitForURL('**/r/order')
+  await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/all?q=restaurant'); await p.getByText('Calling a restaurant').first().waitFor()
+})
+
+test('a shared link opens its recording for someone new', async t => {
+  const p = await person(t); await p.goto(U + '/r/order'); await p.locator('h1', { hasText: 'Calling a restaurant' }).waitFor(); await p.shot('33-shared-link')
+  const page = await (await fetch(U + '/r/order')).text()
+  assert.match(page, /<title>Calling a restaurant · Guftagu<\/title>/); assert.match(page, /og:title" content="Calling a restaurant/); assert.match(page, /og:image" content="https:\/\/[^"]+\/a\/preview.png"/); assert.match(page, /og:url" content="https:\/\/[^"]+\/r\/order"/)
+  await p.tap1('Skip ahead'); await through(p); await p.tap1('Next recording'); await p.getByRole('button', { name: /^Just starting/ }).waitFor()
+  assert.equal((await fetch(U + '/r/nothing')).status, 404)
+})
+
+test('what is kept plays without the internet', async t => {
+  const p = await person(t), c = p.context(); await begin(p); const id = p.url().split('/').pop()
+  await p.waitForFunction(() => navigator.serviceWorker.controller); await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await p.shot('40-kept')
+  await c.setOffline(true); await p.goto(U); await p.getByText("You're offline. These are the recordings you kept.").waitFor(); await p.shot('41-offline-home', true)
+  await p.locator(`a[href="/r/${id}"]`).first().click(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor(); await p.tap1('Skip ahead'); await through(p)
+  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark, dialog .quiet:has-text("Nobody")').first().waitFor(); await p.tap1('Close')
+  await p.goto(U + '/all?q=paani'); await p.locator('main li').first().waitFor()
+  const other = id === 'dar' ? 'order' : 'dar'
+  await p.goto(U + '/r/' + other); await p.tap1('Play'); await p.getByText("You're offline, and this one isn't kept in this browser.").waitFor(); await p.shot('42-offline-not-kept')
+  await c.setOffline(false); await p.goto(U + '/you'); await p.getByText(/^1 recording · /).waitFor(); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
+})
+
+test('a whole theme can be kept', { skip: !packs }, async t => {
+  const p = await person(t); await begin(p); await p.goto(U + '/theme/nature'); const b = p.getByRole('button', { name: /^Keep these \d+ for offline · \d/ }); await b.waitFor(); await b.click()
+  await p.getByText('All of these are kept offline').waitFor(); await p.shot('43-theme-kept', true); await p.context().setOffline(true); await p.goto(U + '/theme/nature')
+  await p.locator('main li a').first().click(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor()
+})
+
+test("the Android app's backup goes in and comes out whole", async t => {
+  const p = await person(t); const android = join(TOP, 'core/src/commonTest/data/backup-1.10.json'); await begin(p); await p.goto(U + '/you'); await p.getByText('Backup', { exact: true }).waitFor(); await p.shot('50-settings', true)
+  const put = async f => { await p.locator('input[type=file]').setInputFiles(f); await p.shot('51-replace'); await p.tap1('Replace') }
+  const take = async () => { const [d] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')]); assert.equal(d.suggestedFilename(), 'guftagu-backup.json'); return readFileSync(await d.path(), 'utf8') }
+  const mine = await take(); await put({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') }); await p.getByText("That file isn't a Guftagu backup. Nothing was changed.").waitFor(); assert.deepEqual(JSON.parse(await take()), JSON.parse(mine))
+  await put(android); await p.getByText('Backup restored.').waitFor(); const back = await take()
+  assert.deepEqual(JSON.parse(back), JSON.parse(readFileSync(android, 'utf8')))
+  // Its very text is what core's SharedTest loads, on the phones' side.
+  if (process.env.WRITE) writeFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), back)
+  assert.equal(back, readFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), 'utf8'), 'WRITE=1 writes it anew')
+  await p.goto(U); await p.getByText('4 heard').waitFor(); await p.shot('52-home-after-backup')
+})
+test('it can be used with a keyboard alone, on a laptop', async t => {
+  const p = await person(t, LAPTOP); await p.goto(U); const on = () => p.evaluate(() => document.activeElement.textContent)
+  const to = async (text, key = 'Enter') => { for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); if ((await on()).startsWith(text)) return p.keyboard.press(key) } assert.fail(`no way to ${text} by Tab`) }
+  await p.shot('60-laptop-welcome'); await to('Getting by'); await to('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await to('Skip ahead'); await to('Answer the questions')
+  while (await p.locator('.choice').count()) { const c = await p.locator('.choice').first().textContent(); await to(c); await to((await p.locator('.bottom button').textContent())) }
+  await to('Just right'); await p.locator('.say .icon').first().focus(); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); assert.equal(await p.evaluate(() => document.activeElement.className), 'w'); await p.shot('61-laptop-text'); await p.keyboard.press('Enter')
+  await p.locator('dialog mark').first().waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
+})
+
+test('dark, with large text, on a small phone', async t => {
+  const p = await person(t, { ...SMALL, colorScheme: 'dark', reducedMotion: 'reduce' }); await p.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%' }))
+  await p.goto(U); await p.shot('70-dark-welcome', true); await p.getByRole('button', { name: /^Comfortable/ }).click(); await p.getByLabel(/Hindi letters/).check(); await p.getByLabel(/Urdu letters/).check(); await p.shot('71-dark-scripts', true); await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await p.shot('72-dark-listen', true)
+  await p.tap1('Skip ahead'); await p.locator('.bottom button.main').click(); await p.shot('73-dark-question', true); while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } await p.tap1('Just right'); await p.shot('74-dark-text', true)
+  // Holding a word asks about it, with no need to open its line.
+  const w = await p.locator('.say .w').nth(2).boundingBox(); await p.locator('.say .w').nth(2).dispatchEvent('pointerdown', { button: 0, clientX: w.x + 5, clientY: w.y + 5 }); await p.locator('dialog').waitFor(); await p.locator('dialog mark').first().waitFor(); await p.shot('75-dark-word')
+  await p.goto(U); await p.shot('76-dark-home', true)
+})
+
+test('the ones marked "!" are never suggested', async t => {
+  const p = await person(t); await begin(p); const held = readFileSync(join(TOP, 'library/titles.txt'), 'utf8').split('\n').filter(l => l[0] !== '#' && l.split('|')[1]?.includes('!')).map(l => l.split('|')[0].trim()); assert.ok(held.length > 0)
+  const seen = await p.evaluate(async core => {
+    const { Web } = await import(core), get = async x => (await fetch(document.querySelector(`link[href*="/a/${x}-"]`).href)).text(), content = JSON.parse(await get('content')), index = await get('index'), titles = await get('titles'), seen = []
+    for (let level = 1; level <= 4; level++) { let day = 20000; const w = new Web(n => content[n] || '', index, titles, null, () => day, () => {}); w.level(level); w.reads(false, false, false); w.welcomed()
+      for (let i = 0; i < 60; i++) { const n = w.next(); seen.push(n.today.id, ...n.ahead.map(r => r.id)); w.finish(n.today.id, 'RIGHT', 1, 1, 1); if (i % 2) day++ }
+      for (const x of w.themes()) seen.push(...w.theme(x.id).set.map(r => r.id)) }
+    return [...new Set(seen)]
+  }, (await p.locator('link[rel=modulepreload]').first().getAttribute('href')))
+  assert.ok(seen.length > (packs ? 150 : 5)); assert.deepEqual(seen.filter(i => held.includes(i)), [])
+})
+
+test('the first visit is small, and quick on a slow phone line', async t => {
+  const p = await person(t, { ...IPHONE, serviceWorkers: 'block' }), cdp = await p.context().newCDPSession(p); let bytes = 0, sound = 0; const parts = []
+  const kinds = new Map(); await cdp.send('Network.enable'); cdp.on('Network.responseReceived', e => kinds.set(e.requestId, e.response.url)); cdp.on('Network.loadingFinished', e => { const u = kinds.get(e.requestId) || ''; if (u.includes('/audio/')) sound += e.encodedDataLength; else if (u.startsWith(U)) { bytes += e.encodedDataLength; parts.push([u.slice(U.length), Math.round(e.encodedDataLength / 1e3)]) } })
+  // The same slow 4G and slow processor as Lighthouse's phone test.
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+  const start = Date.now(); await p.goto(U, { waitUntil: 'commit' }); await p.getByRole('button', { name: /^Just starting/ }).click(); const asked = Date.now() - start; await p.tap1('Start listening'); await p.getByRole('button', { name: 'Play', exact: true }).waitFor(); const ready = Date.now() - start
+  const toHear = Date.now(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor(); const heard = Date.now() - toHear; await p.waitForTimeout(3000)
+  t.diagnostic(`${Math.round(bytes / 1e3)} KB without sound, ${Math.round(sound / 1e3)} KB of sound; first question after ${asked} ms, first recording open after ${ready} ms, playing ${heard} ms after Play`); t.diagnostic(parts.map(x => x.join(' ')).join(', '))
+  assert.ok(bytes < 1e6, `${bytes} bytes`); assert.ok(asked < 6000, `${asked} ms`)
+})

@@ -6,6 +6,8 @@
 
 ## Recommendation
 
+*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is still planned, for the reasons below.*
+
 **Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
 
 | | iPhone app | PWA (web app on the Home Screen) |
@@ -108,6 +110,8 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - **Done when** at least three people have used it for two weeks and their problems are fixed or written up.
 
 ## Track B: PWA *(only if chosen instead)*
+
+*A small first version is in [web/](../web/README.md): listening, reading along, words, themes, search, offline and backups, on the shared core. Not yet tried in Safari or on a real iPhone.*
 
 **B1 Installable, offline app.** *Size L*: screens rebuilt for the web on the shared core. **Done when** a full session works in flight mode from the Home Screen.
 
