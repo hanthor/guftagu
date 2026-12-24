@@ -53,6 +53,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
     val library get() = packs.heard(settings, store.hidden)
     /** The app's own recordings, less the ones reported as faulty. */
     val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
+    /** What suits the learner now, for judging a list; working it out takes a moment, so do it once for each. */
+    val aim get() = Ladder.aim(content, library, store, reach = false)
     /** A word the learner wants to hear real people say, cut from the line it stood in. */
     var word by mutableStateOf<Line?>(null)
     /** The instruction for this screen, to hear or read again. */

@@ -68,6 +68,8 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 **Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. The rest is still a plan.
 
+**Built after 1.8:** the library (8), the place to hear most (the rest of 5), and tags with several themes to a recording (6). What was built is noted under each.
+
 ### 1. Weed out poor recordings
 
 "Something's wrong" is too general. Replace it with reasons that can be acted on: **sounds read out**, **too slow or too clear**, **bad sound**, **words don't match**, **cut off**, **not suitable**. After some recordings, ask **one** question, about something the listener can actually judge:
@@ -126,6 +128,8 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 
 **The Hindi side is thin.** Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
 
+**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. Two days in four then bring someone from there, if one suits your level, and the other two go elsewhere. In the two-month simulation this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 come from there.
+
 These choices decide *whose* voices come up. The level decides how hard they are. Twenty-four hours is about five months at ten minutes a day, so there is room for both.
 
 ### 6. What you want to talk about
@@ -144,6 +148,26 @@ Every recording already has one of 19 themes, taken from the question the speake
 - **Finding enough is the hard part.** There isn't a week of listening on romance or office life. Those need new material: shows to link to, written conversations, and more archives. Until then the app should say what it has and not promise a path.
 - **Faith needs a person's check** before it's offered, as the [content plan](content-plan.md) already says. Offer it as something to learn about, for anyone, and don't guess it from other answers.
 - **Pick up to three interests, or none.** They tilt the choice, and about a third of recordings still come from elsewhere, so nobody is boxed in. The choices stay on the phone.
+
+**Built:** each downloaded recording has tags read from its own text, in `library/titles.txt`, and the interests follow the tags instead of the question asked. How many recordings each interest can offer:
+
+| Interest | Can be offered | Waiting for a check |
+|---|---|---|
+| Travel and places | 292 (300 minutes) | 26 |
+| Work and study | 226 (286 minutes) | 25 |
+| Home and shopping | 222 (326 minutes) | 5 |
+| Food | 207 (267 minutes) | 2 |
+| Nature and farming | 175 (209 minutes) | 9 |
+| Technology | 129 (174 minutes) | 4 |
+| Music, film and art | 122 (139 minutes) | 9 |
+| Health | 112 (128 minutes) | 3 |
+| Family | 107 (162 minutes) | 10 |
+| History and language | 90 (80 minutes) | 16 |
+| Sport and games | 89 (112 minutes) | 1 |
+| Love and marriage | 20 (36 minutes) | 2 |
+| Faith and festivals | none | 64 |
+
+An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but Today and the opening sets never offer them until a person has checked them: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
 
 ### 7. Tell me about your day
 
@@ -167,6 +191,14 @@ Version 1.7 is easier to use, with themes and one page for downloads. Filled wit
 
 Fix: give each recording a short title of its own, show its level *for you* and one or two of its new words, and open each theme with a set of about ten in order.
 
+**Built:**
+
+- Every downloaded recording has a title of two to six words in English, Urdu and Devanagari, written from its transcript. Longer ones were titled from their opening and a sample of the rest, and nobody has listened to them for this, so a title may miss a turn later on. [LIBRARY.md](../LIBRARY.md#titles-and-tags) says how to correct one.
+- A theme opens with about ten that suit you, the easiest first, with no title twice. "All of them" has the rest, with a search by word or title in any script.
+- Each row says "Easy for you", "Your level", "A stretch" or "Hard for now", and names one or two words likely to be new.
+- Those under five seconds are gone from lists and picks.
+- Today says in one sentence why it chose its recording.
+
 ## Order
 
 | | Why here |
@@ -174,7 +206,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 | 1. Better reasons, the reading-aloud check, opt-in votes | Small, and the figures start building up |
 | 2. Tap a word and My words | The biggest gap, and it feeds the levels |
 | 3. Levels, the gentle start, the speech around you, interests, and better picks | Needs the word counts from 2 |
-| 4. Library titles and sets | Needs the levels |
+| 4. Library titles and sets (built) | Needs the levels |
 | 5. Tell me about your day | Stands alone, and could come sooner |
 
 ## How we'd know it works

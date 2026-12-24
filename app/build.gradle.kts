@@ -46,8 +46,8 @@ android {
 }
 kotlin { jvmToolchain(21); compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
-// The catalogue of packs goes in the app too, so that it can say what there is to download before going online.
-val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/catalog.json")); into(layout.buildDirectory.dir("generated/catalog")) }
+// The catalogue of packs and the recordings' titles go in the app too, so that it can say what there is to download before going online.
+val catalog by tasks.registering(Copy::class) { from(rootProject.file("library/catalog.json"), rootProject.file("library/titles.txt")); into(layout.buildDirectory.dir("generated/catalog")) }
 tasks.named("preBuild") { dependsOn(catalog) }
 
 dependencies {

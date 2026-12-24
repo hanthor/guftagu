@@ -16,16 +16,21 @@ import javax.net.ssl.HttpsURLConnection
 data class Pack(val id: String, val title: String, val version: Int, val credit: String, val source: String, val licence: String, val licenceUrl: String,
                 val changes: String, val clips: List<Clip>)
 /** A pack that can be downloaded. */
-data class Offer(val id: String, val title: String, val version: Int, val clips: Int, val minutes: Int, val bytes: Long, val url: String, val sha256: String)
+data class Offer(val id: String, val title: String, val version: Int, val clips: Int, val minutes: Int, val bytes: Long, val url: String, val sha256: String,
+                 /** How many recordings it has from each place, as in [Places]. */ val from: Map<String, Int> = emptyMap())
+/** The current file of titles and tags. */
+data class Titles(val version: Int, val url: String, val sha256: String)
 
 /** The recordings library. File and network calls block, so call them off the main thread. */
 class Packs(private val dir: File, private val open: (String) -> InputStream = ::https) {
     var loaded by mutableStateOf(false); private set
     var installed by mutableStateOf<List<Pack>>(emptyList()); private set
+    /** Titles and tags, laid over the recordings as they're read. */
+    var labels by mutableStateOf(Labels()); private set
     val clips get() = installed.flatMap { it.clips }
     val places get() = installed.map { it.title }.distinct()
-    /** Recordings from the places the learner wants to hear, less the [hidden] ones. */
-    fun heard(s: Settings, hidden: Set<String> = emptySet()) = installed.filter { it.title !in s.placesOff }.flatMap { it.clips }.filter { it.id !in hidden }
+    /** Recordings from the places the learner wants to hear, less the [hidden] ones and those too short to be worth a listen. */
+    fun heard(s: Settings, hidden: Set<String> = emptySet()) = installed.filter { it.title !in s.placesOff }.flatMap { it.clips }.filter { it.id !in hidden && it.seconds >= Content.SHORT }
 
     /** At start-up: clears what an interrupted install or download left behind, then reads the packs. */
     @Synchronized fun load() {
@@ -35,6 +40,14 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
         loaded = true
     }
 
+    /** Takes [text] as the titles and tags if it's newer than what is here. */
+    @Synchronized fun label(text: String): Boolean {
+        val new = Labels(text)
+        if (new.all.isEmpty() || new.version <= labels.version) return false
+        labels = new; installed = installed.map { p -> p.copy(clips = p.clips.map(new::on)) }
+        return true
+    }
+
     private fun refresh() {
         installed = dir.listFiles().orEmpty().filter { !it.name.startsWith(".") }.sorted().mapNotNull { runCatching { read(it) }.getOrNull() }
     }
@@ -42,7 +55,7 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
     private fun read(folder: File): Pack {
         val o = JSONObject(File(folder, "pack.json").readText())
         if (o.getInt("format") > FORMAT) throw IOException("This pack needs a newer version of the app.")
-        val clips = Content.clips(File(folder, "clips.txt").readText()).map { it.copy(file = File(folder, "${it.id}.ogg").path) }
+        val clips = Content.clips(File(folder, "clips.txt").readText()).map { labels.on(it.copy(file = File(folder, "${it.id}.ogg").path)) }
         if (clips.isEmpty() || clips.any { !File(it.file!!).exists() }) throw IOException("This pack is damaged.")
         return Pack(o.getString("id"), o.getString("title"), o.getInt("version"), o.getString("credit"), o.getString("source"), o.getString("licence"),
             o.optString("licenceUrl"), o.optString("changes"), clips)
@@ -88,9 +101,19 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
         return (0 until list.length()).map { list.getJSONObject(it) }.map {
             Offer(it.getString("id"), it.getString("title"), it.getInt("version"), it.getInt("clips"), it.getInt("minutes"), it.getLong("bytes"),
                 // Packs may sit beside the catalogue.
-                URL(URL(catalog), it.getString("url")).toString(), it.getString("sha256"))
+                URL(URL(catalog), it.getString("url")).toString(), it.getString("sha256"),
+                it.optJSONObject("from")?.let { f -> f.keys().asSequence().toList().groupBy(Places::of) { k -> f.getInt(k) }.mapValues { (_, n) -> n.sum() } }.orEmpty())
         }
     }
+
+    /** Where a catalogue says its titles are; null in one from before there were any. */
+    fun titles(catalog: String, text: String): Titles? = JSONObject(text).optJSONObject("titles")?.let { Titles(it.getInt("version"), URL(URL(catalog), it.getString("url")).toString(), it.getString("sha256")) }
+    fun fetch(t: Titles): String {
+        val b = open(t.url).use { it.readBytes() }
+        if (sum(MessageDigest.getInstance("SHA-256").digest(b)) != t.sha256) throw IOException("The download was damaged. Try again.")
+        return b.decodeToString()
+    }
+    private fun sum(b: ByteArray) = b.joinToString("") { "%02x".format(it) }
 
     fun download(o: Offer, progress: (Float) -> Unit = {}): Pack {
         dir.mkdirs()
@@ -108,7 +131,7 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
                     out.write(buffer, 0, n); sum.update(buffer, 0, n); progress(done.toFloat() / o.bytes)
                 }
             } }
-            if (sum.digest().joinToString("") { "%02x".format(it) } != o.sha256) throw IOException("The download was damaged. Try again.")
+            if (sum(sum.digest()) != o.sha256) throw IOException("The download was damaged. Try again.")
             return file.inputStream().use(::install)
         } finally { file.delete() }
     }

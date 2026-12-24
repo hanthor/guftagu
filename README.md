@@ -12,7 +12,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 ## What's in it
 
-**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level.
+**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level, and a sentence says why today's recording was chosen.
 
 **The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
@@ -21,6 +21,8 @@ Both install the same signed app, so you can switch between them and keep your p
 **No English** (in the questions at the start and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
 **Any word, from real people:** press and hold a word in a phrase, story or recording to hear it in what other people say, with the text.
+
+**The library** opens each theme with about ten recordings that suit you, the easiest first. Each has a short title, says how hard it is for you and names a new word or two. All the others are one tap further, with a search by word or title in any script.
 
 **More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves". See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
@@ -73,7 +75,8 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
 - `tools/library/`: turns speech datasets into packs.
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
+- `library/`: the list of packs the app downloads, and `titles.txt`, the titles and tags of the recordings in them.
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` and `Course.kt` pick recordings, `Labels.kt` holds their titles and tags and the search, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
 - `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence

@@ -157,8 +157,10 @@ class UrduOnlyTest {
     }
 
     @Test fun libraryRecording() {
-        tap("Library"); tap("All recordings"); look("more"); back(); tap("What's cooking"); look("more-cooking"); tap("Not heard yet"); tap("Under 20 s"); look("more-chips")
-        tapText("आपको क्या पकाना"); look("pack-clip")
+        ui.runOnUiThread { app.packs.label("# version 99\nxa | food | How I make biryani | میری بریانی | मेरी बिरयानी\nxb | shopping | A call from the shop | دکان سے فون | दुकान से फ़ोन\n") }; ui.waitForIdle()
+        tap("Library"); look("voices"); tap("What's cooking"); look("more-cooking"); back(); tap("All recordings"); look("more"); tap("Not heard yet"); tap("Under 20 s"); look("more-chips")
+        ui.onNode(hasSetTextAction()).performTextInput("बिरयानी"); ui.waitUntil(5000) { assertFalse("never says so while there are some", shows("Nothing found. Try another spelling, or fewer letters.")); shows("1 recording") }; look("search")
+        tapText("मेरी बिरयानी"); look("pack-clip")
         tap("Skip ahead"); tap("Answer the questions"); look("pack-questions"); assertTrue(shows("Which of these did you hear?"))
         app.packs.clips.first { it.title == "Cooking" }.segments.forEach { s -> runCatching { tapText(s.line.hi) } }
         tap("Build it up"); tap("Show me the words"); look("pack-piece")

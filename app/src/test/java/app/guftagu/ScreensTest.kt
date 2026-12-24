@@ -109,7 +109,7 @@ class ScreensTest {
         tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); tap("Too hard"); shot("clip-read")
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
-        assertTrue("back to the theme, not the start", has("Climbing a mountain") || has("Not heard yet")); back()
+        assertTrue("back to the theme, not the start", has("to start with")); back()
         tap("Progress"); assertTrue(has("0:19"))
         tap("Library"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
@@ -139,7 +139,7 @@ class ScreensTest {
         hold.countDown(); ui.waitUntil(5000) { !app.downloads.running }; ui.waitForIdle()
         assertEquals(3, app.packs.installed.size); tap("Get more recordings"); assertTrue(has("You have every recording")); shot("places-full")
         ui.onAllNodes(hasText("Remove") and hasClickAction())[1].performScrollTo().performClick(); tap("Tap again"); ui.waitUntil(5000) { app.packs.places == listOf("Lucknow") }
-        back(); tap("What's cooking"); assertTrue(has("Under 20 s")); shot("theme-full")
+        back(); tap("What's cooking"); assertTrue(has("to start with")); assertFalse("a short theme is all there at once", has("All of them")); shot("theme-full")
         back(); tap("All recordings"); shot("library-all"); tap("Not heard yet"); tap("Under 20 s")
     }
 
@@ -304,15 +304,15 @@ class ScreensTest {
         val s = app.store.settings; assertEquals(1, s.level); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
         assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
         assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("आदाब")); shot("today-hindi")
-        tap("Progress"); tap("Level, reading and interests"); assertTrue(has("How well do you speak now?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script"))
+        tap("Progress"); tap("Level, reading, place and interests"); assertTrue(has("How well do you speak now?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script"))
     }
 
     /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
     @Test fun aDayWithInterruptions() {
         tap("Start today's practice"); assertTrue(has("New phrase")); tap("Show meaning"); tap("Good"); back()
-        assertTrue("back between tasks", has("0 of 5 done")); shot("day"); tap("Not this one today"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
+        assertTrue("back between tasks; some days have four", has("0 of 5 done") || has("0 of 4 done")); shot("day"); tap("Not this one today"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue("still past recall after turning the phone", has("Lesson 1")); tap("Begin"); assertTrue(has("Start reading")); back()
-        repeat(4) { tap("Not this one today") }; assertTrue(has("Finish")); assertFalse("nothing was done", app.store.finished.isNotEmpty())
+        while (has("Not this one today")) tap("Not this one today"); assertTrue(has("Finish")); assertFalse("nothing was done", app.store.finished.isNotEmpty())
     }
 
     @Test fun holdingAWordOutsideRecordings() {
@@ -322,5 +322,49 @@ class ScreensTest {
         val text = out[0].layoutInput.text.text; val at = out[0].getBoundingBox(text.indexOf("station") + 3).center
         x.performTouchInput { longClick(at) }; ui.waitForIdle(); ui.waitUntil(5000) { has("on your phone") || has("Real people saying it") }; shotDialog("word-none"); assertTrue(has("station")); assertFalse("a hold isn't a tap", has("Two nawabs were standing"))
         tap("Close"); assertFalse(has("Close")); tap("do nawaab"); assertTrue(has("Two nawabs were standing"))
+    }
+
+    private val named = "# version 9\n" + (0..23).joinToString("") { "p${it}a | ${if (it == 3) "faith!, " else ""}food | Rice, way ${it + 1} | چاول ${"ا".repeat(it + 1)} | चावल ${"अ".repeat(it + 1)}\np${it}b | work | Shop call ${it + 1} | دکان ${"ا".repeat(it + 1)} | दुकान ${"अ".repeat(it + 1)}\n" }
+    /** Two packs, with a catalogue that says where their recordings are from and has titles beside it. */
+    private fun offerPlaces() {
+        fun many(ids: IntRange, place: String) = ids.joinToString("") { n -> PacksTest.CLIPS.replace("# xa", "# p${n}a").replace("# xb", "# p${n}b").replace("| Lucknow |", "| $place |").replace("| Mau |", "| $place |").replace("12.0", "${8 + n}.0").replace("80.0", "${60 + n}.0") }
+        val zips = listOf(Triple("up", "Uttar Pradesh", PacksTest.pack("up", title = "Uttar Pradesh", clips = many(0..11, "Ayodhya"), all = (0..11).flatMap { listOf("p${it}a", "p${it}b") })), Triple("luck", "Lucknow", PacksTest.pack("luck", clips = many(12..23, "Lucknow"), all = (12..23).flatMap { listOf("p${it}a", "p${it}b") })))
+        val catalog = PacksTest.catalog(zips, mapOf("up" to "Ayodhya", "luck" to "Lucknow"), 24, named)
+        app.fetch = { url -> when { url.endsWith("catalog.json") -> catalog.byteInputStream(); url.endsWith("titles.txt") -> named.byteInputStream(); else -> zips.first { url.endsWith("/${it.first}.zip") }.third.inputStream() } }
+        ui.runOnUiThread { app.downloads.look() }; ui.waitUntil(5000) { !app.downloads.checking && app.downloads.left.map { it.id }.containsAll(listOf("up", "luck")) && app.packs.labels.version == 9 }; ui.waitForIdle()
+    }
+
+    /** Someone picks Ayodhya, gets its recordings, and then hears it more than other places but not only. */
+    @Test fun choosingAPlaceBeforeItsRecordingsAreHere() {
+        offerPlaces(); tap("Progress"); tap("Level, reading, place and interests"); tap("Next"); tap("Next")
+        assertTrue(has("Which place do you want to hear most?")); tap("Ayodhya"); assertEquals("Ayodhya", app.store.settings.place)
+        assertTrue(has("not on your phone yet")); ui.onNode(hasText("Download", substring = true) and hasClickAction()).performScrollTo(); shot("place-pick"); back()
+        back(); back(); tap("Today"); assertTrue(has("Voices from Ayodhya"))
+        shot("today-place"); tap("Not now"); assertFalse(has("Voices from Ayodhya"))
+        tap("Progress"); tap("Level, reading, place and interests"); tap("Next"); tap("Next"); tap("Download"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
+        assertFalse(has("not on your phone yet")); assertEquals(listOf("up"), app.packs.installed.map { it.id }); shot("place-here"); repeat(3) { back() }
+        // The next days: one from Ayodhya, and why.
+        ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
+        val p = Course.plan(app.content, app.packs.clips, app.store); assertEquals(Why.PLACE, p.why.why); assertEquals("Ayodhya", p.clip.sub)
+        ui.activityRule.scenario.recreate(); ui.waitForIdle(); tap("Today"); ui.onNodeWithText(p.clip.name!!.en, substring = true).performScrollTo(); shot("today-why")
+        tap("Start today's practice"); back(); while (!has("Why this one?")) tap("Not this one today"); assertTrue(has("Someone from Ayodhya, the place you chose.")); shot("day-why")
+        tap("Begin"); assertTrue(has("Someone from Ayodhya, the place you chose.")); assertTrue(has(p.clip.name!!.en)); shot("clip-why")
+    }
+
+    /** A theme opens with ten; the rest, with a search, is one tap further, and each row helps to choose. */
+    @Test fun findingARecording() {
+        offerPlaces(); ui.runOnUiThread { app.downloads.get(app.downloads.left) }; ui.waitUntil(5000) { app.packs.installed.size == 2 && !app.downloads.running }; ui.waitForIdle()
+        tap("Library"); tap("What's cooking"); assertTrue(has("10 to start with")); assertFalse("waits for a check", has("Rice, way 4")); shot("theme-ten")
+        tap("All of them"); shot("theme-all"); ui.onNode(hasSetTextAction()).performTextInput("way 4"); ui.waitUntil(5000) { has("1 recording") }; assertTrue("but can be found", has("Rice, way 4")); shot("search-title")
+        ui.onNode(hasSetTextAction()).performTextReplacement("biryani"); ui.waitUntil(5000) { has("“") }; shot("search-word")
+        ui.onNode(hasSetTextAction()).performTextReplacement("qwerty"); ui.waitUntil(5000) { has("Nothing found") }; shot("search-none")
+        ui.onNodeWithContentDescription("Clear").performClick(); ui.waitForIdle(); assertTrue(has("Under 20 s"))
+        back(); back(); shot("voices-full"); assertFalse("no list calls a recording by its kind alone", ui.onAllNodesWithText("Phone call").fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /** An interest with little to offer says so, and one with nothing isn't offered. */
+    @Test fun thinInterestsSaySo() {
+        tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; assertFalse("held back until they're checked", has("Faith and festivals")); tap("Love and marriage")
+        assertTrue(has("Love and marriage: only")); shot("interest-thin"); tap("Food"); assertFalse(has("Food: only"))
     }
 }

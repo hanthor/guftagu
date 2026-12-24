@@ -8,7 +8,16 @@
    "minutes": 152,
    "bytes": 30908435,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/bihar-v2.zip",
-   "sha256": "2613beb29564126844629ed13e8f64d406933eb3c6b7dc8a90b84913b5a8133f"
+   "sha256": "2613beb29564126844629ed13e8f64d406933eb3c6b7dc8a90b84913b5a8133f",
+   "from": {
+    "Purnia": 26,
+    "Darbhanga": 22,
+    "Saharsa": 11,
+    "Supaul": 7,
+    "Khagaria": 6,
+    "Gaya": 5,
+    "Araria": 3
+   }
   },
   {
    "id": "delhi-2",
@@ -18,7 +27,11 @@
    "minutes": 44,
    "bytes": 9252836,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-2-v2.zip",
-   "sha256": "05ce82c5df5e2e75fa162dffda3c6ad2000a1f7805e06e4febd84ecb55dc828c"
+   "sha256": "05ce82c5df5e2e75fa162dffda3c6ad2000a1f7805e06e4febd84ecb55dc828c",
+   "from": {
+    "Central Delhi": 33,
+    "South Delhi": 27
+   }
   },
   {
    "id": "delhi-hindi",
@@ -28,7 +41,10 @@
    "minutes": 5,
    "bytes": 1115376,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-hindi-v1.zip",
-   "sha256": "262d19d873f5d4fc85a601933a52b91a59a8bf2dc1c334df4e4ef90fafe07159"
+   "sha256": "262d19d873f5d4fc85a601933a52b91a59a8bf2dc1c334df4e4ef90fafe07159",
+   "from": {
+    "New Delhi": 7
+   }
   },
   {
    "id": "delhi",
@@ -38,7 +54,15 @@
    "minutes": 157,
    "bytes": 32042051,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-v2.zip",
-   "sha256": "803a3b2c736c344a60f726d84ba2659b79bb61e6a45e9e14dd40de3a3b138e03"
+   "sha256": "803a3b2c736c344a60f726d84ba2659b79bb61e6a45e9e14dd40de3a3b138e03",
+   "from": {
+    "Central Delhi": 122,
+    "South Delhi": 19,
+    "New Delhi": 9,
+    "North East Delhi": 5,
+    "East Delhi": 3,
+    "North West Delhi": 1
+   }
   },
   {
    "id": "hyderabad",
@@ -48,7 +72,10 @@
    "minutes": 81,
    "bytes": 17159212,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/hyderabad-v2.zip",
-   "sha256": "c43c08e04029c57cebe91665b2e1259dc1f2852ddebeda7777362e96682ea56f"
+   "sha256": "c43c08e04029c57cebe91665b2e1259dc1f2852ddebeda7777362e96682ea56f",
+   "from": {
+    "Hyderabad": 92
+   }
   },
   {
    "id": "lucknow-2-1",
@@ -58,7 +85,10 @@
    "minutes": 213,
    "bytes": 45480579,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-2-1-v2.zip",
-   "sha256": "49895265843be4d175f6070f40f0a95f99f01b4793758d5d026e309a9d68cd15"
+   "sha256": "49895265843be4d175f6070f40f0a95f99f01b4793758d5d026e309a9d68cd15",
+   "from": {
+    "Lucknow": 283
+   }
   },
   {
    "id": "lucknow-2-2",
@@ -68,7 +98,10 @@
    "minutes": 88,
    "bytes": 18219728,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-2-2-v2.zip",
-   "sha256": "67ada3982d28c76d36b1b1fce4e6f57f778def13e4d35561d29f8fe5825f9f95"
+   "sha256": "67ada3982d28c76d36b1b1fce4e6f57f778def13e4d35561d29f8fe5825f9f95",
+   "from": {
+    "Lucknow": 43
+   }
   },
   {
    "id": "lucknow-hindi",
@@ -78,7 +111,10 @@
    "minutes": 128,
    "bytes": 27209203,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-hindi-v2.zip",
-   "sha256": "1a79512cdf4590639ba1f232996cba495218309f1c2c4b97299e05b1e532fdda"
+   "sha256": "1a79512cdf4590639ba1f232996cba495218309f1c2c4b97299e05b1e532fdda",
+   "from": {
+    "Lucknow": 50
+   }
   },
   {
    "id": "lucknow",
@@ -88,7 +124,10 @@
    "minutes": 14,
    "bytes": 2703886,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-v2.zip",
-   "sha256": "e6b37e4ed34751882cb5bc69529c3719f40d5e9fcd4c2b1c4b60d26723fdcd9e"
+   "sha256": "e6b37e4ed34751882cb5bc69529c3719f40d5e9fcd4c2b1c4b60d26723fdcd9e",
+   "from": {
+    "Lucknow": 7
+   }
   },
   {
    "id": "uttar-pradesh-3-1",
@@ -98,7 +137,13 @@
    "minutes": 217,
    "bytes": 45678400,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-3-1-v2.zip",
-   "sha256": "162185fc76fd9a27fd52def73cdfc2b6635f5b9679e87a09565dd67c6d1b4e7b"
+   "sha256": "162185fc76fd9a27fd52def73cdfc2b6635f5b9679e87a09565dd67c6d1b4e7b",
+   "from": {
+    "Gautam Buddha Nagar": 117,
+    "Aligarh": 104,
+    "Shahjahanpur": 42,
+    "Mau": 8
+   }
   },
   {
    "id": "uttar-pradesh-3-2",
@@ -108,7 +153,11 @@
    "minutes": 14,
    "bytes": 2809023,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-3-2-v2.zip",
-   "sha256": "3fb1efe0af9722a39e2adae0519d69b259b39b514507303e95331dfb843a198b"
+   "sha256": "3fb1efe0af9722a39e2adae0519d69b259b39b514507303e95331dfb843a198b",
+   "from": {
+    "Aligarh": 3,
+    "Gautam Buddha Nagar": 2
+   }
   },
   {
    "id": "uttar-pradesh-hindi-2",
@@ -118,7 +167,13 @@
    "minutes": 75,
    "bytes": 15888046,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-2-v1.zip",
-   "sha256": "8b76cc683e9be69cf567d8bfdf90f28ba88deff288fa21597913592727cb5c6e"
+   "sha256": "8b76cc683e9be69cf567d8bfdf90f28ba88deff288fa21597913592727cb5c6e",
+   "from": {
+    "Ayodhya": 31,
+    "Sitapur": 3,
+    "Hardoi": 3,
+    "Lucknow": 1
+   }
   },
   {
    "id": "uttar-pradesh-hindi",
@@ -128,7 +183,12 @@
    "minutes": 106,
    "bytes": 21414871,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-v2.zip",
-   "sha256": "c82af1a4783507e53dd22e8cee41f899b9153d8ef37364e5e64a8e0d3a39002f"
+   "sha256": "c82af1a4783507e53dd22e8cee41f899b9153d8ef37364e5e64a8e0d3a39002f",
+   "from": {
+    "Hardoi": 29,
+    "Sitapur": 7,
+    "Ayodhya": 5
+   }
   },
   {
    "id": "uttar-pradesh-more",
@@ -138,7 +198,11 @@
    "minutes": 33,
    "bytes": 6945774,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-more-v2.zip",
-   "sha256": "c3435e589239d96ec5bf866fef51dd32c893c22a32e72560c517dccd85dabfc4"
+   "sha256": "c3435e589239d96ec5bf866fef51dd32c893c22a32e72560c517dccd85dabfc4",
+   "from": {
+    "Muzaffarnagar": 14,
+    "Saharanpur": 5
+   }
   },
   {
    "id": "uttar-pradesh",
@@ -148,7 +212,25 @@
    "minutes": 133,
    "bytes": 26854081,
    "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-v2.zip",
-   "sha256": "81b817df62922c68b0b702aaf326d85fce403122ed915d3435ef420538348b81"
+   "sha256": "81b817df62922c68b0b702aaf326d85fce403122ed915d3435ef420538348b81",
+   "from": {
+    "Saharanpur": 24,
+    "Mau": 17,
+    "Gautam Buddha Nagar": 15,
+    "Aligarh": 11,
+    "Muzaffarnagar": 10,
+    "Shahjahanpur": 8,
+    "Ghaziabad": 5,
+    "Rampur": 3,
+    "Siddharthnagar": 2,
+    "Balrampur": 2,
+    "Azamgarh": 1
+   }
   }
- ]
+ ],
+ "titles": {
+  "version": 1,
+  "url": "titles.txt",
+  "sha256": "e07139c56c52ee437f028a95e05fa6f44a3a2f83cda387745ac368f4344bad46"
+ }
 }

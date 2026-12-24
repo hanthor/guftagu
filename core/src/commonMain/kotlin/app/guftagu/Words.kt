@@ -33,9 +33,12 @@ class Tongue(val words: Words, val urduOnly: Boolean, val devanagari: Boolean) {
         val form = if (urduOnly) words.find(en, devanagari) ?: en else en
         return if (args.isEmpty()) form else fill(form, args)
     }
+    /** What to call a recording: its own short title, or else its topic. */
+    fun name(c: Clip) = c.name?.let { if (!urduOnly) it.en else if (devanagari) it.hi else it.ur } ?: say(c.title)
 }
 
 val LocalTongue = staticCompositionLocalOf<Tongue> { error("No tongue") }
 
+@Composable @ReadOnlyComposable fun called(c: Clip) = LocalTongue.current.name(c)
 /** This text in the language the learner has chosen for the app. [en] is also the key in urdu.txt. */
 @Composable @ReadOnlyComposable fun tr(en: String, vararg args: Any) = LocalTongue.current.say(en, *args)

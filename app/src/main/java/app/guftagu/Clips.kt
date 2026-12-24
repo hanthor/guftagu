@@ -123,6 +123,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
     var felt by remember { mutableStateOf<Felt?>(null) }
     var fault by remember { mutableStateOf(false) }
     val last = remember { s.heard[clip.id]?.felt }
+    val why = remember { if ("clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 
@@ -148,7 +149,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
     val at = passes.take(pass).sumOf { it.size } + piece
     val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; else -> 0.95f }
 
-    Page(clip.title, env, progress, bottom = {
+    Page(called(clip), env, progress, bottom = {
         when (stage) {
             // A few recordings have no line of a fair length to ask about.
             0 -> Primary(if (questions.isEmpty()) "Build it up" else "Answer the questions", enabled = heard || p.failed) { go(if (questions.isEmpty()) 2 else 1) }
@@ -168,6 +169,7 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
             0 -> {
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
+                why?.let { Quiet(tr("Why this one?") + " " + reason(env, it)) }
                 Quiet("A real recording, not a script, so expect restarts and slips.")
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
