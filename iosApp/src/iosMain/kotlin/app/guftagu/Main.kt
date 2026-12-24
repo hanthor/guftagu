@@ -2,7 +2,6 @@
 
 package app.guftagu
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
@@ -19,14 +18,10 @@ import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
 
-/** Whether the phone is set to dark. SwiftUI says so, and says again when it changes: the screens alone stayed light on a dark simulator. */
-private val dark = mutableStateOf(false)
-fun setDark(on: Boolean) { dark.value = on }
-
 /** The whole app, for Swift to put on screen. */
 fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
-        Practice(words, fonts, asked = null, arrived = {}, nudges = null, dark = dark.value) { back ->
+        Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
             Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf), dictionary, listener::withMic, back)
         }
     }

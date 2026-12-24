@@ -41,6 +41,11 @@ final class AppUITests: XCTestCase {
         matching("label == %@", name).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY } ?? element(name)
     }
 
+    /// A finger on the middle of it. `isHittable` won't do: Compose also offers the words inside a button as an element of their own, which counts as covered.
+    private func tapCentre(_ element: XCUIElement) {
+        element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    }
+
     /// Opens Recall from Today, scrolling to it if it is further down.
     private func openRecall() {
         let recall = matching("label BEGINSWITH %@", "Recall").firstMatch
@@ -73,17 +78,19 @@ final class AppUITests: XCTestCase {
         open(textSize: "UICTContentSizeCategoryAccessibilityL")
         XCTAssertGreaterThan(element("Aadaab!").frame.height, usual * 1.2, "the text is no larger")
         let screen = app.windows.firstMatch.frame
-        for name in tabs {
+        // Today last, to go on from there.
+        for name in tabs.dropFirst() + tabs.prefix(1) {
             let it = tab(name)
             wait(for: it)
             XCTAssertTrue(screen.contains(it.frame), "\(name) runs off the screen: \(it.frame)")
-            XCTAssertTrue(it.isHittable, "\(name) can't be tapped")
+            tapCentre(it)
+            let chosen = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND selected == true", name)).firstMatch
+            XCTAssertTrue(chosen.waitForExistence(timeout: 10), "\(name) can't be tapped")
         }
         openRecall()
         let show = element("Show meaning")
         XCTAssertTrue(screen.contains(show.frame), "Show meaning runs off the screen: \(show.frame)")
-        XCTAssertTrue(show.isHittable, "Show meaning can't be tapped")
-        show.tap()
+        tapCentre(show)
         // The button says when the card comes back too: "Good", then "4d" on a line of its own.
         wait(for: matching("label BEGINSWITH %@", "Good").firstMatch)
     }
