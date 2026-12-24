@@ -1,5 +1,12 @@
 # Changes
 
+## 1.12
+
+- **Words light up as they're spoken** in real recordings, in Urdu script, Hindi script and roman, at both speeds. No new download is needed.
+- Where the app isn't sure of the timing, mostly in phone calls, the whole line lights up as before.
+- **"From the word"** starts an example just before the word you looked up.
+- The timings were made by machine, and nobody has checked them by ear yet. Tell us if they run early or late.
+
 ## 1.11
 
 - **A dictionary.** Look up any of about 11,900 words from the top of the Library, in Urdu script, Hindi script, roman however you spell it, or English. It works without a connection.

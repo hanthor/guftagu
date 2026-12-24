@@ -30,7 +30,7 @@ data class Offer(val id: String, val title: String, val version: Int, val clips:
 data class Titles(val version: Int, val url: String, val sha256: String)
 
 /** The recordings library in [dir]; [open] fetches an address. File and network calls block, so call them off the main thread. */
-class Packs(private val dir: Path, private val open: (String) -> Source) {
+class Packs(private val dir: Path, /** The word times that came with the app for a pack, by its id. */ private val times: (String) -> String? = { null }, private val open: (String) -> Source) {
     private val fs = FileSystem.SYSTEM
     private val lock = lock()
     var loaded by mutableStateOf(false); private set
@@ -69,8 +69,10 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
         val changes = o["changes"]?.jsonPrimitive?.content ?: ""
         val clips = Content.clips(fs.read(folder / "clips.txt") { readUtf8() }).map { labels.on(it.copy(file = (folder / "${it.id}.ogg").toString(), fromHindi = "Urdu script made by machine" in changes)) }
         if (clips.isEmpty() || clips.any { !fs.exists(folder / "${it.id}.ogg") }) throw IOException("This pack is damaged.")
+        val own = folder / "times.txt"
+        val timed = Times.add(clips, if (fs.exists(own)) fs.read(own) { readUtf8() } else times(text("id")))
         return Pack(text("id"), text("title"), o.getValue("version").jsonPrimitive.int, text("credit"), text("source"), text("licence"),
-            o["licenceUrl"]?.jsonPrimitive?.content ?: "", changes, clips)
+            o["licenceUrl"]?.jsonPrimitive?.content ?: "", changes, timed)
     }
 
     private fun temporary(what: String) = dir / ".$what-${Random.nextLong().toULong()}"
@@ -163,7 +165,7 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
     companion object {
         const val FORMAT = 1
         private const val MAX_BYTES = 500_000_000L
-        private val NAME = Regex("pack\\.json|clips\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
+        private val NAME = Regex("pack\\.json|clips\\.txt|times\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
         private val ID = Regex("[a-z0-9][a-z0-9-]{0,63}")
     }
 }

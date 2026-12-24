@@ -32,7 +32,7 @@ class GuftaguApp : Application() {
     val words by lazy { Words(assets.open("urdu.txt").bufferedReader().use { it.readText() }) }
     /** How packs are fetched; tests put their own here. */
     var fetch: (String) -> java.io.InputStream = ::https
-    val packs by lazy { Packs(File(filesDir, "packs")) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
+    val packs by lazy { Packs(File(filesDir, "packs"), { id -> runCatching { assets.open("times/$id.txt").bufferedReader().use { it.readText() } }.getOrNull() }) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
     private fun net() = getSystemService(android.net.ConnectivityManager::class.java)
     val downloads by lazy {
         val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()
@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val set = app.store.settings
             val urduScript = set.urduOnly && !set.appInHi
-            CompositionLocalProvider(LocalSpeaker provides speaker, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
+            CompositionLocalProvider(LocalSpeaker provides speaker, LocalClips provides clips, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
                 LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme(FONTS) {
                 // The pages open now, one on top of the other; none is the home tabs.
                 var trail by rememberSaveable { mutableStateOf("") }

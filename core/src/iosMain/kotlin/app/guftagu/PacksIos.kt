@@ -20,7 +20,7 @@ import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
 
 /** The library on an iPhone. */
-fun phonePacks() = Packs(outOfBackup("packs"), ::https)
+fun phonePacks() = Packs(outOfBackup("packs"), open = ::https)
 
 /** The download queue on an iPhone. [catalog] is the catalogue's address; [bundled] and [titles] are the copies the app was built with. [unmetered] and [mobile] say what a download now would use. */
 fun phoneDownloads(packs: Packs, catalog: String, bundled: String?, titles: String?, unmetered: () -> Boolean, mobile: () -> Boolean) =

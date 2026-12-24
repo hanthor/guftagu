@@ -21,7 +21,7 @@ class PacksTest {
     private val top = FileSystem.SYSTEM_TEMPORARY_DIRECTORY / "guftagu-packs-${Random.nextLong().toULong()}"
     private val dir = top / "packs"
     private fun offline(url: String): Nothing = throw IOException(url)
-    private fun packs(at: Path = dir) = Packs(at, ::offline)
+    private fun packs(at: Path = dir) = Packs(at, open = ::offline)
     private fun Packs.add(zip: ByteArray) = install(Buffer().write(zip))
     private fun names() = fs.list(dir).map { it.name }
 
@@ -71,7 +71,7 @@ class PacksTest {
     @Test fun downloadsAreCheckedAgainstTheCatalogue() {
         val zip = testPack(); val url = "https://example.org/lib/catalog.json"
         val list = """{"packs":[{"id":"test","title":"Lucknow","version":1,"clips":2,"minutes":1,"bytes":${zip.size},"url":"test.zip","sha256":"${Buffer().write(zip).sha256().hex()}"}]}"""
-        fun served(b: ByteArray) = Packs(dir, { u -> when (u) { url -> Buffer().writeUtf8(list); "https://example.org/lib/test.zip" -> Buffer().write(b); else -> offline(u) } })
+        fun served(b: ByteArray) = Packs(dir, open = { u -> when (u) { url -> Buffer().writeUtf8(list); "https://example.org/lib/test.zip" -> Buffer().write(b); else -> offline(u) } })
         // The altered file is itself a sound pack, so only the sum can tell.
         val altered = served(testPack(version = 2)); val offer = altered.offers(url).single()
         assertEquals("The download was damaged. Try again.", assertFailsWith<IOException> { altered.download(offer) }.message)

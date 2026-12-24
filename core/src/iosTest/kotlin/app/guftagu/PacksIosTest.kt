@@ -21,9 +21,9 @@ class PacksIosTest {
     @AfterTest fun tidy() = fs.deleteRecursively(top)
 
     @Test fun aPackPickedInFilesIsAddedAndKept() {
-        put(testPack()); val packs = Packs(top / "packs", ::https)
+        put(testPack()); val packs = Packs(top / "packs", open = ::https)
         assertEquals("test", packs.install(url).id); assertTrue(fs.exists(file), "the learner's own file stays")
-        assertEquals(2, Packs(top / "packs", ::https).apply { load() }.clips.size)
+        assertEquals(2, Packs(top / "packs", open = ::https).apply { load() }.clips.size)
         put("hello".encodeToByteArray()); assertFailsWith<IOException> { packs.install(url) }; assertEquals(1, packs.installed.size)
     }
 
@@ -48,7 +48,7 @@ class PacksIosTest {
     @Test fun theQueueHasAPlaceOnThePhone() {
         // An address that is refused at once, so what is asked for stays wanted.
         val list = """{"packs":[{"id":"a","title":"A","version":1,"clips":1,"minutes":1,"bytes":1,"url":"a.zip","sha256":""}]}"""
-        fun queue() = phoneDownloads(Packs(top / "packs", ::https), "http://example.org/catalog.json", list, null, { false }, { true }).apply { load() }
+        fun queue() = phoneDownloads(Packs(top / "packs", open = ::https), "http://example.org/catalog.json", list, null, { false }, { true }).apply { load() }
         val d = queue(); assertTrue(d.metered)
         d.get(d.left); assertEquals(listOf("a"), queue().wanted)
         d.stop(d.queued); assertTrue(queue().wanted.isEmpty())

@@ -5,5 +5,15 @@
 	<!-- Compose refuses to start without this. -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>CFBundleDisplayName</key>
+	<string>Guftagu</string>
+	<!-- The same as in Prompts.kt. The ur and hi versions are in InfoPlist.strings. -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this.</string>
+	<!-- The phone's settings always offer a language for Guftagu. -->
+	<key>UIPrefersShowingLanguageSettings</key>
+	<true/>
 </dict>
 </plist>

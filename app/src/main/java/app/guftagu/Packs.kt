@@ -10,7 +10,7 @@ import javax.net.ssl.HttpsURLConnection
 import kotlin.concurrent.thread
 
 /** The shared recordings library, with Android's files and connections. */
-fun Packs(dir: File, open: (String) -> InputStream = ::https) = Packs(dir.toOkioPath()) { url: String -> open(url).source() }
+fun Packs(dir: File, times: (String) -> String? = { null }, open: (String) -> InputStream = ::https) = Packs(dir.toOkioPath(), times) { url: String -> open(url).source() }
 fun Packs.install(zip: InputStream) = install(zip.source())
 
 /** The shared download queue, kept in an Android [file]. */
