@@ -220,7 +220,7 @@ fun help(s: Stop) = when (s) {
 /** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */
 @Composable fun RealPeople(env: Env, line: Line) {
     val clips = env.clipsBuiltIn + env.library
-    val word by produceState<Line?>(null, line.ur) {
+    val word by produceState<Line?>(null, line.ur, env.packs.loaded) {
         value = withContext(slowly) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
     }
     val set = env.settings

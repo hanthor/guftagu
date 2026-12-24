@@ -34,6 +34,7 @@ class SpeechTest {
     private val app = ApplicationProvider.getApplicationContext<Application>() as GuftaguApp
 
     @Before fun services() {
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined   // otherwise the test clock redraws on whichever thread finished the work
         ShadowTextToSpeech.reset()
         val service = ComponentName("speech", "speech.Service")
         shadowOf(app.packageManager).run { addServiceIfNotPresent(service); addIntentFilterForService(service, IntentFilter(RecognitionService.SERVICE_INTERFACE)) }

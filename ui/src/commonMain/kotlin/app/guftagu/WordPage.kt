@@ -61,7 +61,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val found = remember(book) { asked.found ?: book?.find(word) }
     val forms = remember(found) { found?.let { book?.forms(it) } ?: Forms(word) }
     LaunchedEffect(found) { found?.let { s.look(it.head.id) } }
-    val people by produceState<List<Example>?>(null, book) {
+    // Asked again once the downloaded recordings are in, for a word opened as soon as the app starts.
+    val people by produceState<List<Example>?>(null, book, env.packs.loaded) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s)
         if (book != null) value = withContext(slowly) { Examples.of(forms, word, clips, env.content.common, aim.words) }
     }

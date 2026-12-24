@@ -28,7 +28,7 @@ class TeacherTest {
     private val t get() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
     private fun way(m: String) = app.content.teacher.getValue(m).ur
 
-    @Before fun voice() { ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(Locale("ur", "PK")); app.store.update { it.copy(welcomed = true) } }
+    @Before fun voice() { slowly = kotlinx.coroutines.Dispatchers.Unconfined; ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(Locale("ur", "PK")); app.store.update { it.copy(welcomed = true) } }
     @After fun close() = scenario.close()
     private fun launch() {
         scenario = ActivityScenario.launch(MainActivity::class.java)
