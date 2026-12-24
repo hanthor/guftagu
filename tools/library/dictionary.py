@@ -7,7 +7,7 @@
   dictionary.py sample <out.tsv> <folder of packs> 50  random words from the recordings, to read by eye
 
 The two .jsonl files are the extracts at https://kaikki.org/dictionary/Hindi/ and /Urdu/ (made with wiktextract from the English Wiktionary, CC BY-SA 4.0).
-Nothing here writes a meaning: every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
+Apart from the small words of grammar, which dictionary.txt puts plainly, every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
 to which in the other, which form belongs to which headword, and the order. The folder of packs holds the published packs unpacked, or their zips; it says which words matter.
 """
 import collections, glob, json, os, random, re, sys, unicodedata, zipfile
@@ -192,6 +192,8 @@ def tidy(text):
     text = re.sub(r'\s+', ' ', text.replace('#', '').replace('|', '/').replace('[', '(').replace(']', ')').replace('\t', ' ')).strip(' .:;')
     text = re.sub(r'^marks a recipient or beneficiary: for\b.*', 'for', text)
     text = re.sub(r'^\(?(an? )?auxiliary verb\)?: ', 'helping verb: ', text)
+    text = re.sub(r'^ye, (?=you)|(?<=^you), ye\b', '', text).replace('mid-level formality and grammatically plural', 'to friends and equals; the verb is plural').replace('formal, polite and grammatically plural', 'polite; the verb is plural')
+    text = re.sub(r'^third-person subjective or objective personal pronoun, exclusively used for the Islamic prophet Muhammad: he$', 'he, of the Prophet Muhammad', text)
     if len(text) > 110:   # cut at the last comma or bracket that leaves a whole thought
         cut = max(text[:110].rfind(c) for c in (', ', '; ', ' (')); text = text[:cut if cut > 30 else 107].rstrip(' ,;') + '…'
     return text
@@ -281,6 +283,11 @@ def add_ours(entries, heads, chosen):
             kind, _, word = kind.partition(' ')
             if h in e.hi: e.parts = {k: p for k, p in e.parts.items() if p.kind != kind or word and not any(word in t[0] for t in p.senses)}
     entries[:] = [e for e in entries if e.parts]
+    for h, kind, meanings, *only in chosen['mean']:
+        got = [(e, k, p) for e in entries if h in e.hi for k, p in e.parts.items() if p.kind == kind]
+        if not got: print('nothing to reword', h, kind); continue
+        e, key, p = got[0]; p.senses = [(m.strip(), frozenset(), '', ()) for m in re.split(r';(?![^(]*\))', meanings)]
+        for k in [k for k, q in e.parts.items() if q is not p and (only or q.kind == kind)]: p.forms |= e.parts.pop(k).forms
     for words, of in chosen['not']:   # headings of Wiktionary's tables that its extract takes for forms, and forms of other words
         bad = {f(w) for w in words.split(',') for f in (ur_key, hi_key)} - {''}
         for e in entries:
