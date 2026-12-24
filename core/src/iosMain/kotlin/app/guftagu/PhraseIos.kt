@@ -1,0 +1,93 @@
+package app.guftagu
+
+import platform.UserNotifications.*
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_main_queue
+
+/** A phrase card, revealed and marked in its notification without opening the app. It says what [PhraseNote] and [MarkedNote] say on Android. */
+object PhraseNotice {
+    /** The categories. An iPhone ties buttons to one of these, so each step of a card has its own. */
+    const val LISTEN = "phrase-listen"
+    const val SPEAK = "phrase-speak"
+    const val REVEALED = "phrase-revealed"
+    /** A marked card, while others are waiting. */
+    const val MARKED = "phrase-marked"
+    /** The buttons, besides one [action] for each mark. */
+    const val REVEAL = "reveal"
+    const val NEXT = "next"
+    /** The card's key, in the notification's userInfo. Nothing else goes there, least of all the answer. */
+    const val CARD = "card"
+
+    private val steps = setOf(LISTEN, SPEAK, REVEALED, MARKED)
+
+    /** The button that gives a card the mark [g]. */
+    fun action(g: Grade) = "grade-${g.name.lowercase()}"
+
+    /** The buttons for every step, in the learner's language. */
+    fun categories(t: Tongue): List<UNNotificationCategory> = listOf(
+        category(LISTEN, PhraseNote.buttons(Mode.LISTEN, t, false).map(::button)),
+        category(SPEAK, PhraseNote.buttons(Mode.SPEAK, t, false).map(::button)),
+        category(REVEALED, marks(t).map(::button)),
+        category(MARKED, listOf(button(NEXT, MarkedNote.next(t)))))
+
+    fun card(card: Card, set: Settings, t: Tongue, revealed: Boolean): UNMutableNotificationContent {
+        val n = PhraseNote.of(card, set, t, revealed)
+        return UNMutableNotificationContent().apply {
+            setTitle(n.title)
+            // The picture of [PhraseNote.urdu] in Nastaliq will be attached here, with its caption as the body. Until then the phone's own typeface shows the line.
+            setBody(n.expanded)
+            setCategoryIdentifier(if (revealed) REVEALED else if (card.mode == Mode.LISTEN) LISTEN else SPEAK)
+            setUserInfo(place(n.key))
+        }
+    }
+
+    /**
+     * What to show after the button [action] on a card. Null, with nothing changed in [store], if the card was already answered, here or in the app,
+     * or if the card or the button isn't known.
+     */
+    fun next(userInfo: Map<Any?, *>, action: String, content: Content, store: Store, t: Tongue): UNMutableNotificationContent? {
+        val key = userInfo[CARD] as? String ?: return null
+        if (action == REVEAL) return PhraseCards.find(content, store, key)?.let { card(it, store.settings, t, true) }
+        // Next is on a card already marked, which no longer waits, so it is only looked up among the phrases.
+        if (action == NEXT) return if (known(content, key)) PhraseCards.waiting(content, store).firstOrNull()?.let { card(it, store.settings, t, false) } else null
+        val grade = marks(t).firstNotNullOfOrNull { b -> b.grade?.takeIf { action(it) == action } } ?: return null
+        PhraseCards.mark(content, store, key, grade) ?: return null
+        val n = MarkedNote.of(content, store, key, t)
+        return UNMutableNotificationContent().apply {
+            setTitle(n.title)
+            setBody(n.text)
+            if (n.next != null) setCategoryIdentifier(MARKED)
+            setUserInfo(place(key))
+        }
+    }
+
+    /**
+     * For the app's notification delegate: puts the next step in the card's place, or takes the card away if it is out of date.
+     * Other notifications, taps and dismissals are left to the app. Always calls [done], the phone's completion handler, once.
+     */
+    fun answered(response: UNNotificationResponse, content: Content, store: Store, t: Tongue, done: () -> Unit) {
+        val asked = response.notification.request
+        val action = response.actionIdentifier
+        // Taps go first: a notification without buttons may have no category at all.
+        if (action == UNNotificationDefaultActionIdentifier || action == UNNotificationDismissActionIdentifier || asked.content.categoryIdentifier !in steps) { done(); return }
+        val center = UNUserNotificationCenter.currentNotificationCenter()
+        val next = next(asked.content.userInfo, action, content, store, t)
+        if (next == null) {
+            center.removeDeliveredNotificationsWithIdentifiers(listOf(asked.identifier))
+            done(); return
+        }
+        center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier(asked.identifier, next, null)) {
+            // This arrives on another thread, but the phone wants its handler called on the main one.
+            dispatch_async(dispatch_get_main_queue()) { done() }
+        }
+    }
+
+    private fun marks(t: Tongue) = PhraseNote.buttons(Mode.LISTEN, t, true)
+    private fun known(content: Content, key: String) = content.phrases[key.substringBefore(':')]?.let { p -> Mode.entries.any { Card(p, it, false).key == key } } ?: false
+    private fun place(key: String) = mapOf<Any?, Any?>(CARD to key)
+    private fun button(b: PhraseNote.Button) = button(b.grade?.let(::action) ?: REVEAL, b.label)
+    /** None of them opens the app. */
+    private fun button(id: String, label: String) = UNNotificationAction.actionWithIdentifier(id, label, UNNotificationActionOptionNone)
+    private fun category(id: String, buttons: List<UNNotificationAction>) =
+        UNNotificationCategory.categoryWithIdentifier(id, buttons, emptyList<Any>(), UNNotificationCategoryOptionNone)
+}

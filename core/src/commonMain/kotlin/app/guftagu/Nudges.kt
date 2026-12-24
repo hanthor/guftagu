@@ -88,9 +88,12 @@ data class PhraseNote(val key: String, val title: String, val text: String, val 
                 text = if (shown) set.small(line) else meaning,
                 expanded = if (shown) set.face(line) else meaning,
                 urdu = line.ur.takeIf { shown && set.showUr },
-                buttons = if (revealed) listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).map { Button(t.say(it.label), it) }
-                    else listOf(Button(t.say(if (listen) "Show meaning" else "Show the answer"), null)))
+                buttons = buttons(card.mode, t, revealed))
         }
+
+        /** The buttons depend on nothing else, because an iPhone has to know them before there is a card. */
+        fun buttons(mode: Mode, t: Tongue, revealed: Boolean) = if (revealed) listOf(Grade.AGAIN, Grade.HARD, Grade.GOOD).map { Button(t.say(it.label), it) }
+            else listOf(Button(t.say(if (mode == Mode.LISTEN) "Show meaning" else "Show the answer"), null))
     }
 }
 
@@ -105,7 +108,10 @@ data class MarkedNote(val title: String, val text: String, val next: String?) {
         fun of(days: Long, left: Int, t: Tongue) = MarkedNote(
             if (days <= 1) t.say("It comes back tomorrow") else t.say("It comes back in %d days", days),
             if (left == 0) t.say("That's all for now") else t.say("%d more ready", left),
-            if (left > 0) t.say("Next") else null)
+            if (left > 0) next(t) else null)
+
+        /** The label of the button for another card. */
+        fun next(t: Tongue) = t.say("Next")
     }
 }
 
