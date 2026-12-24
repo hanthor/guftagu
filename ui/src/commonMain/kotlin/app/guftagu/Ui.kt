@@ -99,6 +99,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
 private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaking?> { null }
+/** The recordings' player, for the same. */
+val LocalClips = staticCompositionLocalOf<Playing?> { null }
 /** A word in each script, the line it was cut from, and the recording, if it was said in one. [found] is its entry, where that's already known, and [steps] what of it is open. */
 class Asked(val word: Line, val line: Line, val from: Example? = null, val found: Found? = null, val steps: Steps = Steps())
 /** What pressing and holding a word does. */
@@ -152,12 +154,18 @@ val LocalSaid = compositionLocalOf<Example?> { null }
     }
 }
 
-/** A line in whichever scripts the learner has switched on, with [mark], where a word stands in its Urdu, picked out. */
+/** A line in whichever scripts the learner has switched on, with the word being spoken picked out, in the recording it comes from or by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
 @Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
-    val at = LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
+    // Redraws only when the word changes, not at every tick of the clock.
+    val clips = LocalClips.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
+    val said by remember(clips, from) { derivedStateOf { if (clips != null && from != null) clips.said(from.clip, from.segment) else null } }
+    val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur } ?: mark?.let { Spot(line, line.ur, it.first) }
     val glow = SpanStyle(background = Color(0x80E9B44C))
-    fun lit(s: String) = buildAnnotatedString { append(s); at?.let { Follow.range(it.text, s, it.char) }?.let { addStyle(glow, it.first, it.last + 1) }
-        if (at == null && mark != null) Follow.range(line.ur, s, mark.first)?.let { addStyle(glow, it.first, it.last + 1) } }
+    @Composable fun lit(s: String): AnnotatedString {
+        if (at == null) return AnnotatedString(s)
+        val map = remember(at.text, s) { Follow.map(at.text, s) }
+        return buildAnnotatedString { append(s); Follow.pick(at.text, map, at.char)?.let { addStyle(glow, it.first, it.last + 1) } }
+    }
     var ur by remember { mutableStateOf<TextLayoutResult?>(null) }; var hi by remember { mutableStateOf<TextLayoutResult?>(null) }; var ro by remember { mutableStateOf<TextLayoutResult?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.

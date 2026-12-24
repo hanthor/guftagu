@@ -31,7 +31,7 @@ class ClipPlayer(private val context: Context) : Playing {
             override fun run() {
                 if (player !== p) return
                 position = p.currentPosition / 1000f
-                if (position >= to) end() else main.postDelayed(this, 50)
+                if (position >= to) end() else main.postDelayed(this, 30) // Short words last a tenth of a second.
             }
         }
         runCatching {
