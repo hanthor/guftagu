@@ -176,6 +176,14 @@ test("a video that can't be played here says so, in Urdu too, on a small phone",
   await p.locator('.list a').first().click(); await p.locator('.panel .main').click(); await p.locator('[role=alert] b').waitFor(); await p.shot('65-no-video', true); assert.deepEqual(await latin(p), [])
   assert.equal(await p.locator('iframe').count(), 0); assert.match(await p.locator('.panel a').first().getAttribute('href'), /^https:\/\/www\.youtube\.com\/watch\?v=/)
 })
+test('no English shows while a page loads, for those who chose none', async t => {
+  const p = await person(t); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en')
+  // The core comes only when let go, as on a slow connection. Nothing may answer in its place.
+  await p.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k) })
+  let go; const held = new Promise(r => { go = r }); await p.context().route(/\/a\/core-/, async r => { await held; await r.continue() })
+  await p.goto(U + '/videos', { waitUntil: 'commit' }); await p.waitForFunction(() => document.documentElement.lang !== 'en'); assert.deepEqual(await latin(p), []); assert.equal(await p.locator('.list a').count(), 0); await p.shot('66-one-moment')
+  go(); await p.locator('.list a').first().waitFor(); assert.deepEqual(await latin(p), [])
+})
 test('it can be used with a keyboard alone, on a laptop', async t => {
   const p = await person(t, LAPTOP); await p.goto(U); const on = () => p.evaluate(() => document.activeElement.textContent)
   const to = async (text, key = 'Enter') => { for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); if ((await on()).startsWith(text)) return p.keyboard.press(key) } assert.fail(`no way to ${text} by Tab`) }
