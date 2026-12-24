@@ -26,7 +26,7 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w400dp-h860dp-xhdpi")
 class DictionaryScreenTest {
     /** The dispatcher brings background work back to the main thread, as a phone does. Without it a frame may be drawn on whichever thread has just finished. */
-    @get:Rule val ui = createAndroidComposeRule<MainActivity>(kotlinx.coroutines.test.StandardTestDispatcher())
+    @OptIn(androidx.compose.ui.test.ExperimentalTestApi::class) @get:Rule val ui = createAndroidComposeRule<MainActivity>(kotlinx.coroutines.test.StandardTestDispatcher())
     private val app get() = ui.activity.application as GuftaguApp
     private var t: (String) -> String = { it }
     private val packs = System.getenv("GUFTAGU_PACKS")
