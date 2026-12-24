@@ -1,5 +1,13 @@
 # Changes
 
+## 1.18
+
+- **Keep the talk going.** Short phrases from real phone calls: after the greeting, go on, didn't catch that, one minute, a soft no, winding up. Hear each with what was said just before, say it the same way, and then answer somebody in your own words.
+- **Ten real lines.** Up to ten lines share one form: *ne*, *chaahiye* and *padega*, *sakna*, *kar deejiye*, *karte the*, *agar … to*. Hear them all, notice what they have in common, then tell something that needs it.
+- **A proverb for the moment.** Six moments and what people say in them.
+- All three are in the Library under Speaking. If the recordings a set needs aren't on your phone, the app offers the downloads that bring them.
+- With large text, the recording button no longer gets squeezed.
+
 ## 1.16
 
 - **Three stories from your life.** Tell a childhood story, a journey, and about someone who changed your life. Today asks for each again every three months, and you hear the first time beside the latest.

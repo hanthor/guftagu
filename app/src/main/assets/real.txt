@@ -1,0 +1,159 @@
+# talk | greet
+> سلام کے بعد | सलाम के बाद | salaam ke baad | After the greeting
+* پہلے جواب دیتے ہیں، پھر فوراً پوچھتے ہیں۔ | पहले जवाब देते हैं, फिर फ़ौरन पूछते हैं। | pehle jawaab dete hain, phir fauran poochhte hain. | They answer first, then ask straight back.
+? اور سنائیے، گھر میں سب کیسے ہیں؟ | और सुनाइए, घर में सब कैसे हैं? | aur sunaaiye, ghar mein sab kaise hain? | So, how is everyone at home?
+= xf1c1f868e9 | 19.16 | 21.06 | uttar-pradesh-hindi | اور بچے؟ سب ٹھیک ٹھاک؟ | और बच्चे? सब ठीक-ठाक? | aur bachche? sab theek-thaak? | And the children? All well?
+< 13.69 | 16.35 | اچھے ہیں، سب بڑھیا ہے۔ | अच्छे हैं, सब बढ़िया है। | achhe hain, sab badhiya hai. | We're fine, all's well.
+= xc287cc6bd5 | 3.65 | 6.21 | delhi | آ خیریت سے ہیں، اپنا سنائیے۔ | आ ख़ैरियत से हैं, अपना सुनाइए। | aa khairiyat se hain, apna sunaaiye. | Er, all's well here. Tell me about yourself.
+< 1.61 | 3.25 | اور سب؟ | और सब? | aur sab? | And everything else?
+= xf1c1f868e9 | 30.23 | 33.83 | uttar-pradesh-hindi | سب ٹھیک ٹھاک ہے۔ اور کیسے یاد کیا؟ | सब ठीक-ठाक है। और कैसे याद किया? | sab theek-thaak hai. aur kaise yaad kiya? | All's well. So what made you think of me?
+# talk | on
+> بات آگے بڑھانا | बात आगे बढ़ाना | baat aage badhaana | Go on
+* اور بتائیے کا مطلب ہے کہ میں سن رہا ہوں، آگے کہیے۔ | और बताइए का मतलब है कि मैं सुन रहा हूँ, आगे कहिए। | aur bataaiye ka matlab hai ki main sun raha hoon, aage kahiye. | "aur bataaiye" says I'm listening, go on. In a shop it asks what else you need.
+? کل تو بڑی عجیب بات ہوئی، کیا بتاؤں! | कल तो बड़ी अजीब बात हुई, क्या बताऊँ! | kal to badi ajeeb baat hui, kya bataaoon! | The strangest thing happened yesterday, you won't believe it!
+= xeaf518e351 | 5.76 | 9.63 | uttar-pradesh-hindi-easy-4 | میں گھر پر ہوں، اور بتائیے۔ | मैं घर पर हूँ, और बताइए। | main ghar par hoon, aur bataaiye. | I'm at home. Go on, tell me more.
+< 1.26 | 6.13 | نمستے، اور کہاں ہیں آپ؟ | नमस्ते, और कहाँ हैं आप? | namaste, aur kahaan hain aap? | Hello, so where are you?
+= x0406f8c13c | 34.81 | 37.01 | delhi | ہاں، مل جائے گا۔ اور بتائیے۔ | हाँ, मिल जाएगा। और बताइए। | haan, mil jaayega. aur bataaiye. | Yes, we have it. What else?
+= xd27c2b0ba5 | 17.95 | 19.33 | uttar-pradesh-3-2 | اوکے، اور کچھ؟ | ओके, और कुछ? | okay, aur kuchh? | Okay, anything else?
+< 14.75 | 17.51 | ہاں، تھریڈنگ بھی اور فیشیل بھی کروانا تھا۔ | हाँ, थ्रेडिंग भी और फ़ेशियल भी करवाना था। | haan, threading bhi aur facial bhi karwaana tha. | Yes, I wanted threading and a facial too.
+= xdc0d6ff6c7 | 41.43 | 42.66 | uttar-pradesh | اور کیا پرابلم ہے؟ | और क्या प्रॉब्लम है? | aur kya problem hai? | What else is the matter?
+# talk | again
+> سنائی نہیں دیا | सुनाई नहीं दिया | sunaai nahin diya | Didn't catch that
+* یہ نہیں کہتے کہ آپ صاف نہیں بولے۔ قصور آواز کا ہے۔ | यह नहीं कहते कि आप साफ़ नहीं बोले। क़ुसूर आवाज़ का है। | yeh nahin kehte ki aap saaf nahin bole. qusoor aawaaz ka hai. | They don't say you spoke badly. They put it down to the sound.
+? میں اسٹیشن کے پاس والی ہیلو؟ ہیلو؟ | मैं स्टेशन के पास वाली हैलो? हैलो? | main station ke paas waali hello? hello? | I'm by the station, near the... hello? hello?
+= xd95290785d | 40.38 | 42.18 | uttar-pradesh | صاف آواز نہیں آ رہی آپ کی۔ | साफ़ आवाज़ नहीं आ रही आपकी। | saaf aawaaz nahin aa rahi aapki. | I can't hear you clearly.
+= x7c68c878bd | 18.44 | 20.62 | delhi | ہاں سر، آواز کلیئر نہیں آ رہی تھی آپ کی۔ | हाँ सर, आवाज़ क्लियर नहीं आ रही थी आपकी। | haan sir, aawaaz clear nahin aa rahi thi aapki. | Yes sir, your voice wasn't coming through clearly.
+= x9199e8fd05 | 177.34 | 178.17 | bihar | کیا بولے؟ | क्या बोले? | kya bole? | What did you say? (said this way in the east)
+# talk | wait
+> ذرا رکیے | ज़रा रुकिए | zara rukiye | One minute
+* وقت مانگتے ہیں، اور یہ بھی بتا دیتے ہیں کہ اس بیچ کیا کریں گے۔ | वक़्त माँगते हैं, और यह भी बता देते हैं कि इस बीच क्या करेंगे। | waqt maangte hain, aur yeh bhi bata dete hain ki is beech kya karenge. | They ask for time, and often say what they'll do meanwhile.
+? آپ کے پاس ان کا نیا پتہ ہے کیا؟ | आपके पास उनका नया पता है क्या? | aapke paas unka naya pata hai kya? | Do you have their new address?
+= x7561e0000e | 84.54 | 85.38 | uttar-pradesh-3-1 | ایک منٹ۔ | एक मिनट। | ek minute. | One minute.
+< 80.89 | 82.98 | تین بجے سے تھوڑا پہلے بلا لیجیے نا۔ | तीन बजे से थोड़ा पहले बुला लीजिए ना। | teen baje se thoda pehle bula leejiye na. | Do call me in a little before three.
+= x0406f8c13c | 29.17 | 30.56 | delhi | ایک سیکنڈ رکیے۔ | एक सेकंड रुकिए। | ek second rukiye. | Wait a second.
+= x7561e0000e | 74.36 | 77.03 | uttar-pradesh-3-1 | ٹھیک ہے، میں بات کر دیکھتی ہوں پھر۔ | ठीक है, मैं बात कर देखती हूँ फिर। | theek hai, main baat kar dekhti hoon phir. | All right, I'll have a word and see, then. (a woman speaking)
+< 70.43 | 72.51 | میم، کر لیجیے نا۔ | मैम, कर लीजिए ना। | ma'am, kar leejiye na. | Please do it, ma'am.
+= xe0bad9d41d | 93.9 | 95.75 | bihar | ٹھیک ہے، دیکھ کے بتائیں گے۔ | ठीक है, देख के बताएँगे। | theek hai, dekh ke bataayenge. | All right, we'll look and let you know.
+# talk | no
+> نرمی سے نہ کہنا | नरमी से ना कहना | narmi se na kehna | A soft no
+* میں نہیں کروں گا کے بجائے نہیں ہو پائے گا، جیسے بات کسی کے بس میں نہ ہو۔ | मैं नहीं करूँगा के बजाय नहीं हो पाएगा, जैसे बात किसी के बस में न हो। | main nahin karoonga ke bajaay nahin ho paayega, jaise baat kisi ke bas mein na ho. | Not "I won't" but "nahin ho paayega", it won't be possible, as if it's in nobody's hands.
+? آج شام کو ہمارے یہاں آ جائیے نا! | आज शाम को हमारे यहाँ आ जाइए ना! | aaj shaam ko hamaare yahaan aa jaaiye na! | Do come over to ours this evening!
+= x83a47f7520 | 80.98 | 82.5 | lucknow | شام میں نہیں ہو پائے گا۔ | शाम में नहीं हो पाएगा। | shaam mein nahin ho paayega. | It won't be possible in the evening.
+< 74.46 | 79.52 | نہیں، آج کر دیجیے، کسی بھی ٹائم آ جائیں، شام میں آ جائیں، کر دیجیے۔ | नहीं, आज कर दीजिए, किसी भी टाइम आ जाएँ, शाम में आ जाएँ, कर दीजिए। | nahin, aaj kar deejiye, kisi bhi time aa jaayen, shaam mein aa jaayen, kar deejiye. | No, please do it today. Come at any time, come in the evening, please.
+= x82c7c15d17 | 28.09 | 29.79 | uttar-pradesh-3-1 | ابھی اتنا جلدی نہیں ہو پائے گا۔ | अभी इतना जल्दी नहीं हो पाएगा। | abhi itna jaldi nahin ho paayega. | It can't be done that soon.
+= x34319373ea | 92.08 | 93.85 | lucknow | ڈیڑھ سو روپے میں بھی نہیں ہو پائے گا۔ | डेढ़ सौ रुपए में भी नहीं हो पाएगा। | dedh sau rupaye mein bhi nahin ho paayega. | It won't be possible for a hundred and fifty either.
+< 89.65 | 91.26 | ارے، چلیے، ڈیڑھ سو روپے۔ | अरे, चलिए, डेढ़ सौ रुपए। | are, chaliye, dedh sau rupaye. | Oh come on, a hundred and fifty rupees.
+= xf8339f763a | 103.83 | 105.44 | lucknow-2-2 | اتنا کم نہیں ہو پائے گا۔ | इतना कम नहीं हो पाएगा। | itna kam nahin ho paayega. | It can't go that low.
+# talk | end
+> بات ختم کرنا | बात ख़त्म करना | baat khatm karna | Winding up
+* ٹھیک ہے سے بات سمیٹتے ہیں، پھر شکریہ یا اگلی بار کا ذکر۔ | ठीक है से बात समेटते हैं, फिर शुक्रिया या अगली बार का ज़िक्र। | theek hai se baat sametate hain, phir shukriya ya agli baar ka zikr. | "theek hai" gathers it up, then come thanks or a word about next time.
+? چلیے، آپ سے بات کر کے اچھا لگا۔ | चलिए, आपसे बात करके अच्छा लगा। | chaliye, aapse baat karke achha laga. | Well, it was good talking to you.
+= xce2faeb525 | 146.27 | 148.45 | lucknow-2-2 | ٹھیک ہے، شکریہ فون کرنے کا۔ | ठीक है, शुक्रिया फ़ोन करने का। | theek hai, shukriya phone karne ka. | All right, thanks for calling.
+= xed09487d93 | 138.48 | 140.67 | delhi | ٹھیک ہے، اب بعد میں بات کرتا ہوں۔ | ठीक है, अब बाद में बात करता हूँ। | theek hai, ab baad mein baat karta hoon. | All right, I'll talk to you later. (a man speaking)
+= xc1846150b7 | 139.93 | 142.8 | uttar-pradesh | ٹھیک ہے بھائی، مجھے انتظار رہے گا۔ | ठीक है भाई, मुझे इंतज़ार रहेगा। | theek hai bhai, mujhe intezaar rahega. | All right, brother, I'll be waiting.
+# form | ne
+> نے | ने | ne | What somebody did: ne
+* کرنے والے کے ساتھ نے آتا ہے، اور فعل اس چیز کے حساب سے بدلتا ہے: ٹیکسی بک کی، نمبر دیا۔ | करने वाले के साथ ने आता है, और फ़ेल उस चीज़ के हिसाब से बदलता है: टैक्सी बुक की, नंबर दिया। | karne waale ke saath ne aata hai, aur fel us cheez ke hisaab se badalta hai: taxi book ki, number diya. | When somebody did something to something, the doer takes "ne". The verb then matches the thing, not the doer: taxi book ki, number diya.
+? حال ہی میں آپ نے کیا خریدا یا بنایا؟ اس کا پورا قصہ سنائیے۔ | हाल ही में आपने क्या ख़रीदा या बनाया? उसका पूरा क़िस्सा सुनाइए। | haal hi mein aapne kya khareeda ya banaaya? uska poora qissa sunaaiye. | What did you buy or make lately? Tell the whole story of it.
+= x18c3aaad34 | 10.61 | 13.56 | lucknow-2-1 | سر، میں [نے] کل آپ کے یہاں سے ایک ٹیکسی بک کی تھی۔ | सर, मैंने कल आपके यहाँ से एक टैक्सी बुक की थी। | sir, maine kal aapke yahaan se ek taxi book ki thi. | Sir, I booked a taxi with you yesterday.
+= x0c364c4c3b | 5.26 | 8.29 | uttar-pradesh-easy-4 | میں [نے] ابھی کچھ دیر پہلے اولا بک کیا تھا۔ | मैंने अभी कुछ देर पहले ओला बुक किया था। | maine abhi kuchh der pehle Ola book kiya tha. | I booked an Ola a little while ago.
+= xfad5d3e3d9 | 14.05 | 17.77 | uttar-pradesh-more | میں [نے] پچھلے ہفتے اپنے بھائی کی سرجری کرائی تھی۔ | मैंने पिछले हफ़्ते अपने भाई की सर्जरी कराई थी। | maine pichhle hafte apne bhai ki surgery karaai thi. | Last week I had my brother's operation done.
+= xa0b5db3611 | 5.92 | 10.21 | uttar-pradesh-3-1 | جی سر، میرے ایک دوست [نے] آپ کا نمبر دیا تھا۔ | जी सर, मेरे एक दोस्त ने आपका नंबर दिया था। | ji sir, mere ek dost ne aapka number diya tha. | Yes sir, a friend of mine gave me your number.
+= xdc0d6ff6c7 | 11.77 | 13.95 | uttar-pradesh | اچھا، ڈنر میں آپ [نے] کیا کھایا تھا؟ | अच्छा, डिनर में आपने क्या खाया था? | achha, dinner mein aapne kya khaaya tha? | I see. What did you eat for dinner?
+= xcb94b63a0a | 0.25 | 2.72 | lucknow-2-1 | کیا آپ [نے] اسکول کالج میں ڈرائنگ سیکھی ہے؟ | क्या आपने स्कूल कॉलेज में ड्रॉइंग सीखी है? | kya aapne school college mein drawing seekhi hai? | Did you learn drawing at school or college?
+= x0468270c9c | 5.45 | 7.71 | delhi-easy-4 | اچھا، آپ [نے] ہمارے یہاں سے کمپیوٹر لیا تھا؟ | अच्छा, आपने हमारे यहाँ से कंप्यूटर लिया था? | achha, aapne hamaare yahaan se computer liya tha? | I see, you got the computer from us?
+= xd3f8e262c3 | 0.25 | 4.64 | uttar-pradesh-3-1 | جی، ہم [نے] کئی سارے یادگار سفر کیے ہیں۔ | जी, हमने कई सारे यादगार सफ़र किए हैं। | ji, humne kai saare yaadgaar safar kiye hain. | Yes, we've made many memorable journeys.
+= xebdd8a9ce2 | 11.29 | 14.24 | lucknow-2-1 | سر، تو ایکچولی میں [نے] پیمنٹ بھی کر دیا تھا۔ | सर, तो एक्चुअली मैंने पेमेंट भी कर दिया था। | sir, to actually maine payment bhi kar diya tha. | Sir, actually I'd made the payment too.
+= x2be8b16a15 | 79.93 | 84.42 | bihar | اس دوڑ کے مقابلے میں تقریباً پندرہ بچوں [نے] حصہ لیا تھا۔ | इस दौड़ के मुक़ाबले में तक़रीबन पंद्रह बच्चों ने हिस्सा लिया था। | is daud ke muqaable mein taqreeban pandrah bachchon ne hissa liya tha. | About fifteen children took part in this race.
+# form | need
+> چاہیے، پڑے گا | चाहिए, पड़ेगा | chaahiye, padega | What you should or have to do
+* چاہیے: ایسا کرنا اچھا ہے۔ پڑے گا، پڑتا ہے: اس کے بغیر کام نہیں چلتا۔ دونوں میں کرنے والے کے ساتھ کو آتا ہے۔ | चाहिए: ऐसा करना अच्छा है। पड़ेगा, पड़ता है: उसके बग़ैर काम नहीं चलता। दोनों में करने वाले के साथ को आता है। | chaahiye: aisa karna achha hai. padega, padta hai: uske baghair kaam nahin chalta. donon mein karne waale ke saath ko aata hai. | "chaahiye" is what's right to do. "padega" and "padta hai" are what can't be avoided. In both, the doer takes "ko": aapko, humko.
+? کوئی پہلی بار آپ کے شہر میں رہنے آ رہا ہے۔ اسے بتائیے کہ کیا کرنا چاہیے اور کیا کرنا پڑے گا۔ | कोई पहली बार आपके शहर में रहने आ रहा है। उसे बताइए कि क्या करना चाहिए और क्या करना पड़ेगा। | koi pehli baar aapke shehr mein rehne aa raha hai. use bataaiye ki kya karna chaahiye aur kya karna padega. | Someone is coming to live in your city for the first time. Tell them what they should do, and what they'll have to do.
+= x39b0720c81 | 26.83 | 30.26 | uttar-pradesh | اچھا، تو شوروم آنا [پڑے] گا۔ | अच्छा, तो शोरूम आना पड़ेगा। | achha, to showroom aana padega. | I see, then you'll have to come to the showroom.
+= xbbab2ff7dd | 32.99 | 35.27 | lucknow-2-2 | تو سر، آپ گاڑی لائیں گے یا ہم کو آنا [پڑے] گا؟ | तो सर, आप गाड़ी लाएँगे या हमको आना पड़ेगा? | to sir, aap gaadi laayenge ya humko aana padega? | So sir, will you bring the car, or will we have to come?
+= x7bd8aae98c | 111.8 | 113.79 | delhi | تو کئی چیزوں کا دھیان رکھنا [پڑتا] ہے۔ | तो कई चीज़ों का ध्यान रखना पड़ता है। | to kai cheezon ka dhyaan rakhna padta hai. | So you have to look out for many things.
+= x7d1b298fbe | 22.28 | 25.64 | bihar | اور بچوں کو گیس سے دور رکھنا [چاہیے]۔ | और बच्चों को गैस से दूर रखना चाहिए। | aur bachchon ko gas se door rakhna chaahiye. | And children should be kept away from the gas.
+= xf959d7249d | 11.25 | 15.28 | delhi-easy-4 | سر، اتنا وقت لگا ہے آرڈر میں، اب تک تو آ جانا [چاہیے] تھا۔ | सर, इतना वक़्त लगा है ऑर्डर में, अब तक तो आ जाना चाहिए था। | sir, itna waqt laga hai order mein, ab tak to aa jaana chaahiye tha. | Sir, the order has taken so long, it should have come by now.
+= xd7df846487 | 32.79 | 36.78 | lucknow-2-1 | ہر ایک کو کچھ نہ کچھ اس کے بارے میں سوچنا [چاہیے]۔ | हर एक को कुछ न कुछ इसके बारे में सोचना चाहिए। | har ek ko kuchh na kuchh iske baare mein sochna chaahiye. | Everybody should give this some thought.
+= x4563c7ed2c | 30.88 | 35.84 | uttar-pradesh-3-1 | ایک، کم سے کم چھ مہینے پہلے اس کی تیاری شروع کر دینی [چاہیے]۔ | एक, कम से कम छह महीने पहले उसकी तैयारी शुरू कर देनी चाहिए। | ek, kam se kam chhah maheene pehle uski taiyaari shuru kar deni chaahiye. | One should start preparing for it at least six months before.
+= xa9541efcbe | 5.29 | 7.86 | delhi-easy-4 | ٹھیک ہے، آپ کو پہلے ایڈوانس پے کرنا [پڑے] گا۔ | ठीक है, आपको पहले एडवांस पे करना पड़ेगा। | theek hai, aapko pehle advance pay karna padega. | All right, you'll have to pay in advance first.
+= x82c7c15d17 | 61.11 | 63.11 | uttar-pradesh-3-1 | دو تین دن تو ویٹ کرنا [پڑے] گا آپ کو۔ | दो तीन दिन तो वेट करना पड़ेगा आपको। | do teen din to wait karna padega aapko. | You'll have to wait two or three days at least.
+# form | can
+> سکنا | सकना | sakna | What you can do, and asking if you may
+* سکنا کے ساتھ فعل سادہ رہتا ہے، صرف سکنا بدلتا ہے: آ سکتی ہیں، مل سکتا ہوں۔ | सकना के साथ फ़ेल सादा रहता है, सिर्फ़ सकना बदलता है: आ सकती हैं, मिल सकता हूँ। | sakna ke saath fel saada rehta hai, sirf sakna badalta hai: aa sakti hain, mil sakta hoon. | The verb before "sakna" stays bare, and only "sakna" changes: aa sakti hain, mil sakta hoon.
+? ایک دوست گھر بدل رہا ہے اور آپ کے پاس وقت کم ہے۔ اسے بتائیے کہ آپ کیا کر {سکتے/سکتی} ہیں اور کیا نہیں۔ | एक दोस्त घर बदल रहा है और आपके पास वक़्त कम है। उसे बताइए कि आप क्या कर {सकते/सकती} हैं और क्या नहीं। | ek dost ghar badal raha hai aur aapke paas waqt kam hai. use bataaiye ki aap kya kar {sakte/sakti} hain aur kya nahin. | A friend is moving house and you're short of time. Tell him what you can do and what you can't.
+= x7561e0000e | 78.35 | 80.29 | uttar-pradesh-3-1 | آپ کل تین بجے آ [سکتی] ہیں۔ | आप कल तीन बजे आ सकती हैं। | aap kal teen baje aa sakti hain. | You can come at three tomorrow. (to a woman)
+= xd9341e7a9c | 6.74 | 9.02 | madhya-pradesh-hindi-easy-4 | تو آپ کب آ [سکتی] ہیں؟ | तो आप कब आ सकती हैं? | to aap kab aa sakti hain? | So when can you come? (to a woman)
+= xe8d82ed2de | 9.28 | 12.13 | uttar-pradesh-hindi-easy-4 | اچھا اچھا، سر، کیا میں آپ کا نام جان [سکتا] ہوں؟ | अच्छा-अच्छा, सर, क्या मैं आपका नाम जान सकता हूँ? | achha-achha, sir, kya main aapka naam jaan sakta hoon? | I see, I see. Sir, may I know your name?
+= x6021e82a60 | 10.52 | 12.79 | uttar-pradesh-hindi | کیا میری ایک مدد کر [سکتی] ہیں آپ؟ | क्या मेरी एक मदद कर सकती हैं आप? | kya meri ek madad kar sakti hain aap? | Could you do me a favour? (to a woman)
+= xef60f2c62d | 98.01 | 102.04 | uttar-pradesh-3-1 | اچھا، تو کیا میں آپ کے کلینک پر آ کر آپ سے مل [سکتی] ہوں؟ | अच्छा, तो क्या मैं आपके क्लीनिक पर आ कर आपसे मिल सकती हूँ? | achha, to kya main aapke clinic par aa kar aapse mil sakti hoon? | I see. Then may I come to your clinic and see you? (a woman speaking)
+= xc49eb26941 | 60.96 | 63.43 | uttar-pradesh | مجھے سات سیٹر کار مل [سکتی] ہے؟ | मुझे सात सीटर कार मिल सकती है? | mujhe saat seater car mil sakti hai? | Can I get a seven-seater car?
+= xa1f0aeb973 | 3.8 | 5.79 | uttar-pradesh-hindi-easy-4 | ابھی آ [سکتے] ہیں تو ابھی آ جائیے۔ | अभी आ सकते हैं तो अभी आ जाइए। | abhi aa sakte hain to abhi aa jaaiye. | If you can come now, then come now.
+= xf8339f763a | 67.93 | 72.51 | lucknow-2-2 | اس کی ریٹ ہی اتنی چلتی ہے، اس میں کم نہیں کر [سکتے] ہیں۔ | इसकी रेट ही इतनी चलती है, इसमें कम नहीं कर सकते हैं। | iski rate hi itni chalti hai, ismein kam nahin kar sakte hain. | That's simply the going rate. We can't bring it down.
+= x2482fc5aef | 45.08 | 51.01 | lucknow-2-2 | اور اب آدھا گھنٹہ بچا ہے، میری ٹرین چھوٹ [سکتی] ہے اب۔ | और अब आधा घंटा बचा है, मेरी ट्रेन छूट सकती है अब। | aur ab aadha ghanta bacha hai, meri train chhoot sakti hai ab. | And now there's half an hour left. I could miss my train now.
+= xc61d056d8a | 7.35 | 12.24 | delhi | جی بتائیے، میں آپ کی کیا مدد کر [سکتی] ہوں؟ | जी बताइए, मैं आपकी क्या मदद कर सकती हूँ? | ji bataaiye, main aapki kya madad kar sakti hoon? | Yes, tell me, how can I help you? (a woman speaking)
+# form | do
+> کر دیجیے | कर दीजिए | kar deejiye | Doing it for someone
+* فعل کے بعد دینا لگے تو کام کسی دوسرے کے لیے ہوتا ہے: بتا دیجیے، کر دیں گے۔ درخواست بھی نرم ہو جاتی ہے۔ | फ़ेल के बाद देना लगे तो काम किसी दूसरे के लिए होता है: बता दीजिए, कर देंगे। दरख़्वास्त भी नरम हो जाती है। | fel ke baad dena lage to kaam kisi doosre ke liye hota hai: bata deejiye, kar denge. darkhwaast bhi narm ho jaati hai. | "dena" after another verb makes it something done for somebody: bata deejiye, kar denge. It softens a request too.
+? آپ کچھ دن کے لیے باہر جا {رہے/رہی} ہیں۔ پڑوسی کو بتائیے کہ آپ کے پیچھے کیا کیا کر دیں۔ | आप कुछ दिन के लिए बाहर जा {रहे/रही} हैं। पड़ोसी को बताइए कि आपके पीछे क्या-क्या कर दें। | aap kuchh din ke liye baahar ja {rahe/rahi} hain. padosi ko bataaiye ki aapke peechhe kya-kya kar dein. | You're going away for a few days. Tell a neighbour what to do for you while you're gone.
+= xeacf381ef4 | 4.09 | 6.66 | madhya-pradesh-hindi-easy-4 | کل آپ مجھے بتا [دیجیے]، مجھے کتنے بجے آنا ہے کل۔ | कल आप मुझे बता दीजिए, मुझे कितने बजे आना है कल। | kal aap mujhe bata deejiye, mujhe kitne baje aana hai kal. | Let me know tomorrow what time I'm to come.
+= xe0bad9d41d | 125.43 | 129.73 | bihar | نہیں میم، تھوڑا جلدی بتا [دیجیے] نا، مجھے ضرورت ہے کپڑے کی۔ | नहीं मैम, थोड़ा जल्दी बता दीजिए ना, मुझे ज़रूरत है कपड़े की। | nahin ma'am, thoda jaldi bata deejiye na, mujhe zaroorat hai kapde ki. | No ma'am, please let me know a bit sooner. I need the clothes.
+= x5b57605bd9 | 61.11 | 64.34 | uttar-pradesh-hindi | کچھ ریٹ کم کر [دیجیے]۔ | कुछ रेट कम कर दीजिए। | kuchh rate kam kar deejiye. | Please bring the price down a little.
+= xbb4e559243 | 25.6 | 28.92 | uttar-pradesh-hindi | ہاں، آپ ریٹ بتا [دیجیے]، کتنے کے پڑیں گے۔ | हाँ, आप रेट बता दीजिए, कितने के पड़ेंगे। | haan, aap rate bata deejiye, kitne ke padenge. | Yes, tell me the rate, what they'll come to.
+= x33ddf0bb7c | 9.94 | 12.9 | madhya-pradesh-hindi-easy-4 | ابھی ہم آپ کو بک کر کے میسج کر [دیں] گے۔ | अभी हम आपको बुक करके मैसेज कर देंगे। | abhi hum aapko book karke message kar denge. | We'll book it for you now and send you a message.
+= x65720cf0cb | 5.15 | 9.2 | delhi-easy-4 | جی، آپ میرا آرڈر بک کر [دیجیے]، بہت مہربانی ہوگی۔ | जी, आप मेरा ऑर्डर बुक कर दीजिए, बहुत मेहरबानी होगी। | ji, aap mera order book kar deejiye, bahut meherbaani hogi. | Yes, please book my order. It would be very kind of you.
+= xdd83890e02 | 158.26 | 163.52 | delhi | اوکے، اوکے سر، تھینک یو، میں آپ کو دو دن پہلے بتا [دوں] گا۔ | ओके, ओके सर, थैंक यू, मैं आपको दो दिन पहले बता दूँगा। | okay, okay sir, thank you, main aapko do din pehle bata doonga. | Okay, okay sir, thank you. I'll let you know two days before.
+= x484778d32e | 21.7 | 24.59 | uttar-pradesh-hindi | جو آپ بتائیں گی، ہم پینٹ کر [دیں] گے آ کر۔ | जो आप बताएँगी, हम पेंट कर देंगे आ कर। | jo aap bataayengi, hum paint kar denge aa kar. | Whatever you tell us, we'll come and paint it for you. (to a woman)
+= x458cf7e397 | 210.47 | 213.42 | uttar-pradesh-more | ہاں ہاں، چلتے رہیے، میں بتا [دوں] گا آپ کو۔ | हाँ हाँ, चलते रहिए, मैं बता दूँगा आपको। | haan haan, chalte rahiye, main bata doonga aapko. | Yes yes, keep going, I'll tell you.
+# form | used
+> کرتے تھے | करते थे | karte the | How things used to be
+* لکھتے تھے، نہاتے تھے: جو بات بار بار ہوا کرتی تھی۔ جایا کرتے تھے میں عادت اور صاف ہو جاتی ہے۔ | लिखते थे, नहाते थे: जो बात बार-बार हुआ करती थी। जाया करते थे में आदत और साफ़ हो जाती है। | likhte the, nahaate the: jo baat baar-baar hua karti thi. jaaya karte the mein aadat aur saaf ho jaati hai. | likhte the, nahaate the: what happened again and again. "jaaya karte the" makes the habit plainer still.
+? جب آپ چھوٹے تھے تو گرمی کی چھٹیوں میں کیا کیا ہوتا تھا؟ | जब आप छोटे थे तो गर्मी की छुट्टियों में क्या-क्या होता था? | jab aap chhote the to garmi ki chhuttiyon mein kya-kya hota tha? | When you were little, what used to happen in the summer holidays?
+= x078126f903 | 26.2 | 28.67 | uttar-pradesh-hindi | کسی زمانے میں خط لکھتے [تھے] ہم لوگ۔ | किसी ज़माने में ख़त लिखते थे हम लोग। | kisi zamaane mein khat likhte the hum log. | There was a time when we used to write letters.
+= x72d84412ff | 202.42 | 204.32 | lucknow-hindi | ہم لوگوں کو بہت اچھا لگتا [تھا]۔ | हम लोगों को बहुत अच्छा लगता था। | hum logon ko bahut achha lagta tha. | We used to like it very much.
+= x23bb10433e | 23.82 | 26.1 | uttar-pradesh-hindi | ہم کو رنگ بھرنے میں بہت دقت ہوتی [تھی]۔ | हमको रंग भरने में बहुत दिक़्क़त होती थी। | humko rang bharne mein bahut diqqat hoti thi. | I used to have a lot of trouble colouring in.
+= xb027b6bb5f | 0.25 | 4.45 | uttar-pradesh-easy-4 | جی، پہلے کے زمانے میں لوگ سفر کرتے [تھے]۔ | जी, पहले के ज़माने में लोग सफ़र करते थे। | ji, pehle ke zamaane mein log safar karte the. | Yes, in earlier times people used to travel.
+= x5ef754e634 | 16.64 | 18.37 | bihar | ندی میں جایا کرتے [تھے]۔ | नदी में जाया करते थे। | nadi mein jaaya karte the. | We used to go in the river.
+= xbe7a2aa323 | 63.05 | 67.56 | lucknow-hindi | اور دور دور تک پھیل کے نہاتے [تھے]، تیرتے تھے۔ | और दूर दूर तक फैल के नहाते थे, तैरते थे। | aur door door tak phail ke nahaate the, tairte the. | And we'd spread far and wide, bathing and swimming.
+= x37e10b8757 | 33.95 | 40.07 | uttar-pradesh-hindi-2 | چاچا جی مجھے سکھاتے [تھے]، ایسا کرو، ایسا کرو، ایسا ہاتھ مارو، ایسا۔ | चाचा जी मुझे सिखाते थे, ऐसा करो, ऐसा करो, ऐसा हाथ मारो, ऐसा। | chaacha ji mujhe sikhaate the, aisa karo, aisa karo, aisa haath maaro, aisa. | My uncle used to teach me: do this, do this, move your arms like this, this way.
+= x3379de3deb | 4.18 | 9.46 | delhi-easy-4 | سلائی مشین پہلے ہاتھ سے ہوا کرتی [تھی]، ہاتھ سے چلا کرتی تھی۔ | सिलाई मशीन पहले हाथ से हुआ करती थी, हाथ से चला करती थी। | silaai machine pehle haath se hua karti thi, haath se chala karti thi. | Sewing machines used to be by hand, they used to be worked by hand.
+= xd81fab96cf | 16.95 | 20.39 | lucknow-2-1 | وہ پہلے کافی مشہور زبان ہوا کرتی [تھی] لوگوں کی۔ | वह पहले काफ़ी मशहूर ज़बान हुआ करती थी लोगों की। | woh pehle kaafi mashhoor zabaan hua karti thi logon ki. | It used to be quite a well-known language among people.
+= x0b3f483c8b | 5.05 | 7.33 | uttar-pradesh-hindi-2 | ان کے ساتھ پڑھتے [تھے] آرام سے۔ | उनके साथ पढ़ते थे आराम से। | unke saath padhte the aaraam se. | We used to study with them, at our ease.
+# form | if
+> اگر، تو | अगर, तो | agar, to | If and when
+* اگر یا جب سے شروع کرتے ہیں، اور تو سے جواب دیتے ہیں۔ اگر مل جاتا تو اچھا ہوتا: یہ وہ بات ہے جو ہوئی نہیں۔ | अगर या जब से शुरू करते हैं, और तो से जवाब देते हैं। अगर मिल जाता तो अच्छा होता: यह वह बात है जो हुई नहीं। | agar ya jab se shuru karte hain, aur to se jawaab dete hain. agar mil jaata to achha hota: yeh woh baat hai jo hui nahin. | "agar" or "jab" opens it, and "to" answers. "agar mil jaata to achha hota" is about something that didn't happen.
+? اگر کل اچانک آپ کو چھٹی مل جائے تو آپ کیا کیا کریں {گے/گی}؟ اور اگر بارش ہو گئی تو؟ | अगर कल अचानक आपको छुट्टी मिल जाए तो आप क्या-क्या {करेंगे/करेंगी}? और अगर बारिश हो गई तो? | agar kal achaanak aapko chhutti mil jaaye to aap kya-kya {karenge/karengi}? aur agar baarish ho gayi to? | If you suddenly got tomorrow off, what would you do? And if it rained?
+= x40ed79b5b8 | 7.26 | 9.92 | delhi-easy-4 | [اگر] آپ آرڈر کریں گے تو آپ کو دس دن لگیں گے۔ | अगर आप ऑर्डर करेंगे तो आपको दस दिन लगेंगे। | agar aap order karenge to aapko das din lagenge. | If you order it, it'll take you ten days.
+= xd7c1f07251 | 0.25 | 5.31 | bihar-easy-4 | ہاں، [اگر] لینا چاہیں تو آپ ہم سے رابطہ کر سکتے ہیں۔ | हाँ, अगर लेना चाहें तो आप हमसे राब्ता कर सकते हैं। | haan, agar lena chaahen to aap humse raabta kar sakte hain. | Yes, if you'd like to take it, you can get in touch with us.
+= xaae6ab06ce | 4.67 | 8.29 | rajasthan-hindi-easy-4 | اور آگے بھی [جب] ضرورت ہو تو ہمیں موقع ضرور دینا۔ | और आगे भी जब ज़रूरत हो तो हमें मौक़ा ज़रूर देना। | aur aage bhi jab zaroorat ho to humein mauqa zaroor dena. | And in future too, whenever you need something, do give us the chance.
+= x95f9ace89a | 2.54 | 5.94 | uttar-pradesh-hindi-easy-4 | آپ کو [جب] سلوانا ہوگا تو پھر آپ ہمیں بتائیے گا، ہاں بھیا۔ | आपको जब सिलवाना होगा तो फिर आप हमें बताइएगा, हाँ भैया। | aapko jab silwaana hoga to phir aap humein bataaiyega, haan bhaiya. | When you want it stitched, then do tell us, yes, brother.
+= x6af9975a76 | 6.11 | 11.07 | bihar-easy-4 | مجھے زیادہ ضروری تھا، [اگر] مل جاتا تو زیادہ اچھا ہوتا سر۔ | मुझे ज़्यादा ज़रूरी था, अगर मिल जाता तो ज़्यादा अच्छा होता सर। | mujhe zyaada zaroori tha, agar mil jaata to zyaada achha hota sir. | It was more urgent for me. If I'd got it, it would have been better, sir.
+= x420a1cef2b | 122.17 | 125.41 | uttar-pradesh-hindi | اور آپ [اگر] بکیٹ لیں گی تو اس میں آپ کا زیادہ بینیفٹ رہتا ہے۔ | और आप अगर बकेट लेंगी तो उसमें आपका ज़्यादा बेनेफ़िट रहता है। | aur aap agar bucket lengi to usmein aapka zyaada benefit rehta hai. | And if you take the bucket, you do better out of it. (to a woman)
+= x83a47f7520 | 49.5 | 53.41 | lucknow | نہیں میم، نہیں ہوتا ہے، [اگر] آپ کو کرانا ہو تو آپ کرا لیجیے۔ | नहीं मैम, नहीं होता है, अगर आपको कराना हो तो आप करा लीजिए। | nahin ma'am, nahin hota hai, agar aapko karaana ho to aap kara leejiye. | No ma'am, it can't be done. If you want it done, then have it done.
+= xde93531b9f | 89.22 | 92.94 | lucknow-2-2 | جی جی جی، [اگر] پچیس سو میں آپ لے چلیں تو ٹھیک ہے۔ | जी जी जी, अगर पच्चीस सौ में आप ले चलें तो ठीक है। | ji ji ji, agar pachchees sau mein aap le chalen to theek hai. | Yes, yes, if you'll take us for two and a half thousand, then fine.
+= x6407705bce | 95.67 | 100.07 | delhi | اور [اگر] آپ آن لائن منگاتی ہیں تو ڈیلیوری چارجز الگ لگتے ہیں۔ | और अगर आप ऑनलाइन मँगाती हैं तो डिलीवरी चार्जेज़ अलग लगते हैं। | aur agar aap online mangaati hain to delivery charges alag lagte hain. | And if you order online, there are delivery charges on top. (to a woman)
+= x0810d1686a | 57.75 | 62.43 | hyderabad | [اگر] آپ مجھے ساری سہولتیں بتا دیں گے تو میں آپ کی ٹیکسی بک کر لوں گی۔ | अगर आप मुझे सारी सहूलतें बता देंगे तो मैं आपकी टैक्सी बुक कर लूँगी। | agar aap mujhe saari sahoolaten bata denge to main aapki taxi book kar loongi. | If you tell me everything that's included, I'll book your taxi. (a woman speaking)
+# say | river
+> آپ نے کسی کی مدد کی، اور اس نے شکریہ تک نہیں کہا۔ | आपने किसी की मदद की, और उसने शुक्रिया तक नहीं कहा। | aapne kisi ki madad ki, aur usne shukriya tak nahin kaha. | You helped someone, and they didn't even say thank you.
+= نیکی کر، دریا میں ڈال۔ | नेकी कर, दरिया में डाल। | neki kar, dariya mein daal. | Do good and throw it in the river.
+* نیکی کر کے بھول جائیے، بدلے کی امید مت رکھیے۔ | नेकी करके भूल जाइए, बदले की उम्मीद मत रखिए। | neki karke bhool jaaiye, badle ki ummeed mat rakhiye. | Do your good turn and forget it. Expect nothing back.
+# say | shop
+> ہوٹل بڑا شاندار تھا، مگر کھانے میں کوئی مزہ نہیں تھا۔ | होटल बड़ा शानदार था, मगर खाने में कोई मज़ा नहीं था। | hotel bada shaandaar tha, magar khaane mein koi maza nahin tha. | The restaurant was very grand, but the food had no taste.
+= اونچی دکان، پھیکا پکوان۔ | ऊँची दुकान, फीका पकवान। | oonchi dukaan, pheeka pakwaan. | A grand shop, and bland food.
+* نام بڑا ہو اور چیز معمولی نکلے۔ | नाम बड़ा हो और चीज़ मामूली निकले। | naam bada ho aur cheez maamooli nikle. | The name is big, and the thing itself is nothing much.
+# say | cumin
+> دس مہمان آئے ہیں، اور گھر میں صرف دو سموسے ہیں۔ | दस मेहमान आए हैं, और घर में सिर्फ़ दो समोसे हैं। | das mehmaan aaye hain, aur ghar mein sirf do samose hain. | Ten guests have come, and there are only two samosas in the house.
+= اونٹ کے منہ میں زیرہ۔ | ऊँट के मुँह में ज़ीरा। | oont ke munh mein zeera. | A cumin seed in a camel's mouth.
+* ضرورت بہت بڑی ہو اور چیز ذرا سی۔ | ज़रूरत बहुत बड़ी हो और चीज़ ज़रा सी। | zaroorat bahut badi ho aur cheez zara si. | The need is huge, and what there is for it is tiny.
+# say | thunder
+> وہ ہر ہفتے نوکری چھوڑنے کی دھمکی دیتے ہیں، پھر کام پر آ جاتے ہیں۔ | वह हर हफ़्ते नौकरी छोड़ने की धमकी देते हैं, फिर काम पर आ जाते हैं। | woh har hafte naukri chhodne ki dhamki dete hain, phir kaam par aa jaate hain. | Every week they threaten to quit, and then they turn up for work.
+= جو گرجتے ہیں، وہ برستے نہیں۔ | जो गरजते हैं, वो बरसते नहीं। | jo garajte hain, wo baraste nahin. | Clouds that thunder don't rain.
+* جو بہت شور کرتے ہیں، وہ اکثر کچھ کرتے نہیں۔ | जो बहुत शोर करते हैं, वे अक्सर कुछ करते नहीं। | jo bahut shor karte hain, ve aksar kuchh karte nahin. | People who make a lot of noise often do nothing.
+# say | daal
+> دکاندار آدھے دام پر نیا فون دے رہا ہے، مگر رسید نہیں دیتا۔ | दुकानदार आधे दाम पर नया फ़ोन दे रहा है, मगर रसीद नहीं देता। | dukaandaar aadhe daam par naya phone de raha hai, magar raseed nahin deta. | A shopkeeper offers a new phone at half price, but won't give a receipt.
+= دال میں کچھ کالا ہے۔ | दाल में कुछ काला है। | daal mein kuchh kaala hai. | There's something black in the lentils.
+* کوئی بات چھپائی جا رہی ہے۔ | कोई बात छुपाई जा रही है। | koi baat chhupaai ja rahi hai. | Something is being hidden here.
+# say | yard
+> میں اچھا گا لیتا، مگر یہ مائک ہی خراب ہے۔ | मैं अच्छा गा लेता, मगर यह माइक ही ख़राब है। | main achha ga leta, magar yeh mic hi kharaab hai. | I'd have sung well, but this microphone is no good.
+= ناچ نہ جانے، آنگن ٹیڑھا۔ | नाच न जाने, आँगन टेढ़ा। | naach na jaane, aangan tedha. | Can't dance, so the courtyard is crooked.
+* کام خود نہ آئے اور قصور کسی اور چیز کا بتائیں۔ | काम ख़ुद न आए और क़ुसूर किसी और चीज़ का बताएँ। | kaam khud na aaye aur qusoor kisi aur cheez ka bataayen. | Someone can't do a thing, and blames something else for it.

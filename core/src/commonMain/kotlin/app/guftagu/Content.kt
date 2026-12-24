@@ -111,6 +111,9 @@ class Content(read: (String) -> String) {
     /** Questions that several people answer, for [Rounds]. */
     val prompts = blocks(read("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
 
+    /** Lines picked by hand from the recordings, to practise with. */
+    val real = Real(read("real.txt"))
+
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
@@ -159,9 +162,9 @@ class Content(read: (String) -> String) {
             }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
         }
 
-        private fun cells(l: String) = l.split("|").map { it.trim() }
-        private fun line(p: List<String>) = Line(p[0], p[1], p[2], p[3], p.getOrElse(4) { "" })
-        private fun blocks(text: String): List<Pair<List<String>, List<String>>> =
+        internal fun cells(l: String) = l.split("|").map { it.trim() }
+        internal fun line(p: List<String>) = Line(p[0], p[1], p[2], p[3], p.getOrElse(4) { "" })
+        internal fun blocks(text: String): List<Pair<List<String>, List<String>>> =
             text.lines().filter { it.isNotBlank() }.fold(mutableListOf<Pair<List<String>, MutableList<String>>>()) { acc, l ->
                 if (l.startsWith("#")) acc += cells(l.drop(1)) to mutableListOf() else acc.last().second += l
                 acc

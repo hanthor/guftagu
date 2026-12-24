@@ -90,6 +90,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
+                    "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
+                    "forms" -> FormsScreen(env, go)
+                    "form" -> FormScreen(env, arg, go)
+                    "sayings" -> SayingsScreen(env)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)

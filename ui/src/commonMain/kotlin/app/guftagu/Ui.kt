@@ -304,6 +304,7 @@ val LocalSaid = compositionLocalOf<Example?> { null }
 }
 
 /** Say it, then either have the phone check the words or hear yourself back. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun SayIt(env: Env, target: Line, showTarget: Boolean) {
     var result by remember(target) { mutableStateOf<Match.Result?>(null) }
     var recorded by remember(target) { mutableStateOf(false) }
@@ -311,7 +312,8 @@ val LocalSaid = compositionLocalOf<Example?> { null }
     val v = env.voiceNote
     DisposableEffect(target) { onDispose { l.cancel(); v.stop() } }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // With large text the second button goes to a line of its own.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (l.available) OutlinedButton({
                 if (l.listening) l.stop() else env.withMic { env.speaker.stop(); v.stop(); l.start { heard -> result = Match.compare(heard, target) } }
             }) {
