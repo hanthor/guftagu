@@ -1,23 +1,25 @@
 # Recordings waiting for a check
 
-100 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
+132 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
 
 **To check one:** listen to all of it in the app (search for its title). If it is fair, kind and suitable for a learner of any background, remove the `!` after its tag in [`library/titles.txt`](../library/titles.txt), raise the version in the first line, and run `python3 tools/library/titles.py stamp library/catalog.json`. If it isn't, leave the `!` there.
 
 This list is made by `titles.py waiting`. Don't edit it by hand.
 
-## Caste (3)
+## Caste (4)
 
 | Title | Topic | Place | Length | Number |
 |---|---|---|---|---|
 | Videos that spread hate | Technology | Darbhanga | 3:07 | xa99701f537 |
 | Getting along in Hyderabad | My district | Hyderabad | 0:27 | x29bd6e65e2 |
 | Scholarships for poorer students | Books and learning | Aligarh | 0:53 | x35e7af286c |
+| Summer heat without a fan | My district | Prayagraj | 2:55 | xc01b6d97dc |
 
-## Faith (68)
+## Faith (94)
 
 | Title | Topic | Place | Length | Number |
 |---|---|---|---|---|
+| Eid clothes from the in-laws | Culture and history | Purnia | 1:15 | x81afb8a0ee |
 | Maize and fox nuts of Bihar | Work | Purnia | 1:40 | x4459941575 |
 | A clean house, a calm mind | Daily life | Purnia | 1:44 | x2d198e9e62 |
 | Teach your children Urdu | The Urdu language | Darbhanga | 2:49 | x29d7824e14 |
@@ -28,6 +30,8 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | What religious customs mean to us | Culture and history | South Delhi | 0:26 | xfd5ded48ba |
 | Mosques with hot water and coolers | Technology | South Delhi | 1:15 | xa2c511ead6 |
 | Ramadan and Eid in Delhi | My district | Central Delhi | 1:46 | x1b3178c25a |
+| Eid and helping the poor | My district | South Delhi | 0:21 | x9442beecf3 |
+| Going house to house on Holi | Music and film | Central Delhi | 0:53 | x1df4c3201e |
 | I love Allah the most | Daily life | Central Delhi | 0:10 | x10f202dbd2 |
 | Paper, thread and wood crafts | Art and craft | Central Delhi | 0:20 | x606e06a6c3 |
 | Delhi's festivals and their food | My district | Central Delhi | 0:26 | xd2e40f2ab2 |
@@ -38,6 +42,8 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | The book that made me cry | Books and learning | Central Delhi | 0:41 | x674c3ae17b |
 | The history of Christmas | Culture and history | Central Delhi | 1:04 | xfd20e7c694 |
 | Neighbours water my plants | Nature and farming | South Delhi | 1:15 | xbdc4cdd7be |
+| When we say inshallah | The Urdu language | Hyderabad | 0:27 | x9a536e0efb |
+| Their sweets, our sheer khurma | My district | Hyderabad | 1:06 | x44e42e56c3 |
 | People who fought and traded | Culture and history | Hyderabad | 0:10 | xb6bb64d10a |
 | Seven days after the birth | Daily life | Hyderabad | 0:11 | xc4cf44faee |
 | Eid clothes for the children | Things people bought | Hyderabad | 0:12 | x151ca1e081 |
@@ -58,7 +64,13 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | From Mecca to Medina | Culture and history | Lucknow | 1:31 | x033352d47f |
 | Will I be home for Diwali? | Booking a cab | Lucknow | 1:37 | x967aa9ae46 |
 | Buying my school books | Phone call | Lucknow | 2:12 | x7f9c5bafdc |
+| The Arabic book I never read | Books and learning | Lucknow | 0:32 | xabc2ceeb12 |
+| The pigeon that carried water | Nature and farming | Lucknow | 1:44 | xd70c4f347b |
+| We don't dance in our community | Music and film | Nashik | 0:21 | xea0d6498bc |
+| Wedding drums are wasted money | Culture and history | Nashik | 1:44 | x784502cf3b |
 | My faith comes first | Daily life | Nashik | 0:13 | x02163b419f |
+| Cow dung water on the doorstep | Culture and history | Karauli | 0:15 | x34ae40f102 |
+| Gujiya and bhajans before Holi | Culture and history | Jaipur | 0:53 | xbfcb91d227 |
 | Water, needed everywhere | Daily life | Aligarh | 0:07 | x2b1d0bce27 |
 | Navratri, Rakhi and Christmas | Culture and history | Aligarh | 0:28 | xc8bbb1568d |
 | Holi and the Gangaur fair | Culture and history | Gautam Buddha Nagar | 0:30 | xc00f6de6aa |
@@ -67,6 +79,14 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | Festivals that bring people together | Music and film | Gautam Buddha Nagar | 1:03 | xc88ca9458c |
 | Girls who now go to university | Culture and history | Aligarh | 1:19 | x2230f8e4b6 |
 | Teach Urdu to children first | The Urdu language | Mau | 1:28 | xca46824f31 |
+| Urdu for faith and manners | The Urdu language | Ghaziabad | 0:27 | xa3c3758f59 |
+| Nobody to guide the children | My district | Mau | 0:31 | x24908f5eb7 |
+| Kheer at each other's houses | Music and film | Gautam Buddha Nagar | 0:36 | xdb4cb459fc |
+| Muharram and Dussehra in Shahjahanpur | My district | Shahjahanpur | 0:44 | x4ceb5e7ce7 |
+| Exhibitions, a fair and cricket matches | My district | Shahjahanpur | 0:47 | xc56573873b |
+| Diwali gifts for friends and family | My district | Gautam Buddha Nagar | 0:50 | x287eef125c |
+| The Eid fair in Ghaziabad | My district | Ghaziabad | 1:00 | x2d1d947b10 |
+| Old dances at the Kumbh fair | Culture and history | Ghaziabad | 1:31 | xbb46ca9573 |
 | A favourite book, Talim-ul-Islam | Books and learning | Ghaziabad | 0:12 | x72f2cca116 |
 | Water is a gift from God | Daily life | Ghaziabad | 0:14 | x7cc42f6f19 |
 | Drums and devotional songs | Music and film | Ayodhya | 0:18 | x6fb7cd00f2 |
@@ -77,6 +97,13 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | Songs for every season | Music and film | Ayodhya | 3:21 | x90887b208c |
 | Singing on stage without fear | Music and film | Ayodhya | 4:21 | xfd1b4fc155 |
 | Getting ready to sing | Music and film | Ayodhya | 4:46 | x28a76209da |
+| Why cow dung at the doorstep | Culture and history | Sonbhadra | 0:18 | xea581e7d93 |
+| Tell children why we have Holi | Culture and history | Varanasi | 1:12 | x21cc30c767 |
+| I was Radha, she was Kanha | Music and film | Prayagraj | 1:20 | xa5c57bfc4b |
+| Meera's songs on the radio | Music and film | Sonbhadra | 0:36 | x6bd721e710 |
+| Uncle gives the groom water | Culture and history | Sonbhadra | 0:38 | x0f5a0f7d2f |
+| I only like bhajans | Music and film | Prayagraj | 0:57 | x9e53b032a3 |
+| Thousands come for folk songs | Music and film | Ghazipur | 1:49 | x8658d92147 |
 | Pictures at festival time | Art and craft | Hardoi | 0:12 | x1a3ceee9ed |
 | Days in Haridwar and Rishikesh | Travel | Hardoi | 3:58 | xe8f0e2c76c |
 | Travel agents in Muzaffarnagar | Travel | Muzaffarnagar | 2:48 | x7b80e2ea88 |
@@ -87,7 +114,7 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | From Eid to Diwali and Holi | My district | Gautam Buddha Nagar | 1:00 | x9d69a16582 |
 | How each faith welcomes a baby | Daily life | Balrampur | 2:22 | xb6ebbfbe85 |
 
-## Law (12)
+## Law (13)
 
 | Title | Topic | Place | Length | Number |
 |---|---|---|---|---|
@@ -101,17 +128,20 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | We sat on the school floor | Technology | Lucknow | 4:35 | xbe66fe5587 |
 | Clothes and jewellery for the bride | Daily life | Aligarh | 1:20 | x18fd300440 |
 | Too much meat, now I'm ill | Phone call | Aligarh | 2:21 | x2d88d97514 |
+| Calling dowry a gift is wrong | General knowledge | Ghaziabad | 1:36 | xcd890b0f17 |
 | What meat do you serve? | Phone call | Gautam Buddha Nagar | 1:55 | x05e6a03df8 |
 | Wedding gifts and dowry | Daily life | Muzaffarnagar | 4:11 | x2c730d4a3f |
 
-## Politics (21)
+## Politics (25)
 
 | Title | Topic | Place | Length | Number |
 |---|---|---|---|---|
+| Bribes, and mothers who suffer | Health | Purnia | 1:10 | x5a5b86d558 |
 | Gandhi and the freedom struggle | Culture and history | Saharsa | 0:19 | x1d33f18512 |
 | Talking about local leaders | Phone call | Supaul | 2:31 | x144299be97 |
 | Videos that spread hate | Technology | Darbhanga | 3:07 | xa99701f537 |
 | Those who fought for freedom | General knowledge | Central Delhi | 0:15 | x267cf23498 |
+| The traders' union sorts it out | Work | Central Delhi | 0:34 | x1822dbc53b |
 | A phone I crossed town for | Things people bought | New Delhi | 1:24 | x936483c470 |
 | Living in peace together | General knowledge | Central Delhi | 0:18 | xc49f6b1b66 |
 | Water comes once a day | My district | Central Delhi | 0:43 | xfe0ea8922b |
@@ -122,6 +152,8 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | Leaders of Uttar Pradesh | Culture and history | Lucknow | 1:13 | x55bdc17bb6 |
 | Petrol costs too much now | Sport and games | Lucknow | 1:22 | x9e822f994c |
 | Is tax fair? | Travel | Lucknow | 2:28 | x14ce7831aa |
+| Our hospital used to stink | Health | Gwalior | 1:04 | x38a87df722 |
+| We had to buy the injections | Health | Jodhpur | 1:10 | x29191691f6 |
 | New roads and hospitals in Noida | My district | Gautam Buddha Nagar | 1:17 | xb7ca2d13cc |
 | What has been built in Noida | My district | Gautam Buddha Nagar | 1:20 | xb5ef0bf167 |
 | How Gautam Buddha Nagar began | My district | Gautam Buddha Nagar | 1:46 | xd87f5d0117 |

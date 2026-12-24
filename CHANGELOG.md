@@ -1,5 +1,11 @@
 # Changes
 
+## 1.23
+
+- **432 more recordings** to download, about 7.5 hours, from people in Uttar Pradesh, Delhi, Lucknow, Bihar, Hyderabad, Rajasthan, Madhya Pradesh and Maharashtra, talking about work, health, music and films, technology, history and the places they live. An AI assistant read the text of 720 and kept these. Nobody has listened to them all, so tell us about a bad one.
+- **The dictionary knows the words of the stories.** Nearly every word in the app's stories, conversations, phrases and exercises now opens a meaning, apart from people's names. About 170 of the new meanings are our own and marked as unchecked, because Wiktionary has none.
+- Names in the stories no longer open the meaning of some other word that is spelled alike.
+
 ## 1.22
 
 - **One search for everything, as you type.** At the top of the Library, type a word in any script, spelled however you like, or in English. It finds what the word means, the people who say it, and the stories, talks and phrases that have it.

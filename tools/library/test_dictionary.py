@@ -54,4 +54,30 @@ def test_rude_meanings_are_labelled():
 
 def test_own_entries_are_few_and_marked():
     own = [r for r in BOOK.rows if r[3][0][0][0] == '*']
-    assert 0 < len(own) < 200
+    assert 0 < len(own) < 340
+
+
+def test_the_apps_own_texts_are_covered(tmp_path):
+    """Whoever taps a word in a story should find it. What is left in the longer stories is names."""
+    texts = d.texts(str(tmp_path))
+    assert set(texts) == set(d.OWN)
+    for name, words in texts.items():
+        found = sum(n for w, n in words.items() if BOOK.find(*w)) / sum(words.values())
+        assert found >= (.97 if name == 'tales' else .99), (name, found, [w for w in words if not BOOK.find(*w)])
+
+
+def test_words_of_the_stories_mean_what_they_mean_there():
+    for u, h, head, english in (('ٹھیلے', 'ठेले', 'ठेला', 'cart'), ('چھاتے', 'छाते', 'छाता', 'umbrella'), ('چارہ', 'चारा', 'चारा', 'fodder'), ('غائب', 'ग़ायब', 'ग़ायब', 'gone'), ('گلابی', 'गुलाबी', 'गुलाबी', 'pink'),
+                                ('شاہی', 'शाही', 'शाही', 'royal'), ('ٹوٹی', 'टूटी', 'टूटना', 'break'), ('چڑیاں', 'चिड़ियाँ', 'चिड़िया', 'bird'), ('رائے', 'राय', 'राय', 'opinion'), ('کس نے', 'किसने', 'कौन', 'who')):
+        got = meaning(u, h); assert got[0] == head and english in got[1], (h, got)
+
+
+def test_headwords_are_written_with_their_hamza():
+    heads = {r[1]: r[0] for r in BOOK.rows}
+    assert heads['ड्राइवर'] == 'ڈرائیور' and heads['लाइन'] == 'لائن'
+
+
+def test_a_verb_of_our_own_has_its_forms():
+    ur, hi = d.conjugate('منڈرانا', 'मंडराना')
+    assert 'मंडराता' in hi and 'मंडराए' in hi and 'منڈراتا' in ur
+    assert meaning('منڈراتے', 'मंडराते')[0] == 'मंडराना'

@@ -187,7 +187,9 @@ class WalkTest {
         }
         // Between days a word comes to mind: looked up by its sound, read, heard, and found again in the list.
         tap("Library"); look("library", true); tap("Search words, voices and stories"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
-        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(has("weather")); tap("Show the English"); assertTrue(has("weather")); tap("Play"); tap("Stop"); leaveWord()
+        // On the word's own page: the search behind it may list a recording about the weather.
+        fun meant() = all(hasText("weather", substring = true) and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isNotEmpty()
+        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(meant()); tap("Show the English"); assertTrue(meant()); tap("Play"); tap("Stop"); leaveWord()
         ui.onNode(hasSetTextAction()).performTextClearance(); waitFor("Looked up lately"); look("search-lately", true); back(); tap("Today")
         repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
