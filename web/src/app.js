@@ -50,19 +50,28 @@ function page({ title, back = '/', progress = null, tools, bottom, heading }, ..
 /** Tells people who listen to the page where they are now. */
 const focus = () => root.querySelector('h1')?.focus({ preventScroll: true })
 const LANG = { ur: 'ur', hi: 'hi', ro: 'hi-Latn' }
-/** A line in the scripts the learner has on. [mark] picks out a word in each; [split] makes every word one that can be asked about. */
+/** A line in the scripts the learner has on. [mark] picks out a word in each; [split] sets every word apart, to be asked about or marked as it's said. */
 function scripts(line, { big, en = true, mark, split } = {}) {
   const s = web.settings(), box = h('div', { class: big ? 't big' : 't' })
   const on = ['ur', 'hi', 'ro'].filter(x => s[x] && line[x]); if (!on.length) on.push(line.hi ? 'hi' : 'ur')
   for (const x of on) {
     const text = line[x], at = mark?.[x]
-    const parts = split ? [...text.matchAll(/\S+|\s+/g)].map(m => /\S/.test(m[0]) ? h('span', { class: 'w', 'data-s': x, 'data-at': m.index }, m[0]) : m[0])
-      : at ? [text.slice(0, at[0]), h('mark', {}, text.slice(at[0], at[1])), text.slice(at[1])] : text
-    box.append(h('p', { lang: LANG[x], dir: x === 'ur' ? 'rtl' : 'ltr' }, parts))
+    const part = (from, to) => split ? [...text.slice(from, to).matchAll(/\S+|\s+/g)].map(m => /\S/.test(m[0]) ? h('span', { class: 'w', 'data-s': x, 'data-at': from + m.index }, m[0]) : m[0]) : text.slice(from, to)
+    box.append(h('p', { lang: LANG[x], dir: x === 'ur' ? 'rtl' : 'ltr' }, at ? [part(0, at[0]), h('mark', {}, part(at[0], at[1])), part(at[1])] : part(0)))
   }
   if (en && !s.only && line.en) box.append(h('p', { class: 'en', lang: 'en', dir: 'ltr' }, line.en))
   return box
 }
+/** Marks the word being said in [box], which holds a line that is [split], given [words] with their times. Returns what to call with the time now, or with nothing once it's over. */
+function follow(box, words) {
+  let was
+  return at => {
+    const now = words.find(w => at >= w.from && at < w.to); if (now === was) return; was = now
+    for (const e of box.querySelectorAll('.w')) { const part = now?.[e.dataset.s], i = +e.dataset.at; e.classList.toggle('said', !!part && i >= part[0] && i < part[1]) }
+  }
+}
+/** Has a recording's text here, with its word times. */
+async function fetched(id) { if (!web.ready(id)) web.text(id, await reading(`/t/${id}.txt`)) }
 /** The button that plays, one that plays slower, and how far it has got. */
 function bar(id, from, to, { label = k('Play'), whole = false, onEnd, signal = coming.signal } = {}) {
   const text = h('span', {}), pic = h('span', { class: 'row' }), problem = h('p', { class: 'quiet hide', role: 'alert' }), far = h('progress', { max: 1, value: 0, 'aria-hidden': 'true' })
@@ -205,7 +214,7 @@ function ask(q) {
 // ---- One recording: listen, answer, say how it was, read along.
 async function recording(id) {
   if (!web.has(id)) return lost()
-  if (!web.ready(id)) { const mine = here(); try { web.text(id, await reading(`/t/${id}.txt`)) } catch { return page({ title: web.row(id).name }, h('p', {}, navigator.onLine ? tr('Check the connection and try again.') : tr("You're offline, and this one isn't kept in this browser.")), button(tr('Try again'), () => recording(id), 'main')) } if (mine !== here()) return }
+  if (!web.ready(id)) { const mine = here(); try { await fetched(id) } catch { return page({ title: web.row(id).name }, h('p', {}, navigator.onLine ? tr('Check the connection and try again.') : tr("You're offline, and this one isn't kept in this browser.")), button(tr('Try again'), () => recording(id), 'main')) } if (mine !== here()) return }
   const c = web.open(id), r = c.row, secs = r.seconds, answers = []; let heard = false, plays = 0, since = Date.now()
   if (sound.playable) sound.ready(id).catch(() => {})
   const time = () => { web.time(Math.min(400, Math.round((Date.now() - since) / 1000))); since = Date.now() }
@@ -236,15 +245,16 @@ async function recording(id) {
     page({ title: r.name, progress: 65, tools }, h('h2', {}, tr('How was it?')), [['EASY', k('Too easy')], ['RIGHT', k('Just right')], ['HARD', k('Too hard')]].map(([f, l]) => button(tr(l), () => save(f), 'edge')), quiet('The next ones get easier or harder to match.'), button(tr('Skip this'), () => save(null)))
   }
   function read() {
-    let open = -1, english = !web.settings().only; const s = web.settings(), hasEnglish = c.lines.some(l => l.line.en), lines = h('div', { class: 'lines' })
+    const lit = new Map(), times = []   // the lines being said, each with what marks its words, and the times of those said so far
+    let open = -1, last = -1, english = !web.settings().only; const s = web.settings(), hasEnglish = c.lines.some(l => l.line.en), lines = h('div', { class: 'lines' })
     const boxes = () => [...lines.children]
     function hear(i) { sound.play(id, c.lines[i].start, c.lines[i].end); choose(i) }
     /** Opens line [i]: its words can then be tapped one by one. */
     function choose(i) { open = i; boxes().forEach((b, n) => { b.classList.toggle('open', n === i); b.querySelectorAll('.w').forEach(w => { if (n === i) { w.setAttribute('role', 'button'); w.tabIndex = 0 } else { w.removeAttribute('role'); w.removeAttribute('tabindex') } }) }) }
     function word(w, i) { sound.stop(); const l = c.lines[i].line, got = web.word(l, w.dataset.s, +w.dataset.at); if (got) sheet(got, l, id) }
     function draw() {
-      lines.replaceChildren(...c.lines.map((l, i) => h('div', { class: 'say', 'data-i': i }, h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); hear(i) } }, icon('play')),
-        h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open)
+      lit.clear(); lines.replaceChildren(...c.lines.map((l, i) => h('div', { class: 'say', 'data-i': i }, h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); hear(i) } }, icon('play')),
+        h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open); lines.children[last]?.setAttribute('aria-current', 'true')
     }
     // A short tap plays the line, and in the open line asks about a word. Holding any word asks about it straight away.
     let hold, held = false, from
@@ -266,10 +276,17 @@ async function recording(id) {
       !r.own && quiet(c.fromHindi ? s.only ? 'The Urdu script here was made by machine and can be wrong in places.' : 'The Urdu script and roman here were made by machine and can be wrong in places.' : s.only ? 'The Devanagari here was made by machine and can be wrong in places.' : 'The Devanagari and roman here were made by machine and can be wrong in places.'),
       c.vocab.length > 0 && [h('h2', {}, tr('Words to keep')), c.vocab.map(v => h('div', { class: 'panel' }, scripts(v.line), web.settings().only && v.simple && scripts(v.simple)))], keeper([r], true))
     pickers(); draw()
-    let lit = -1
     sound.watch(p => {
-      const i = p.id === id && p.state === 'playing' ? c.lines.findLastIndex?.(l => p.at >= l.start - 0.05) ?? -1 : -1; if (i === lit) return; lit = i
-      boxes().forEach((b, n) => { b.classList.toggle('now', n === i); if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
+      const i = p.id === id && p.state === 'playing' ? c.lines.findLastIndex?.(l => p.at >= l.start - 0.05) ?? -1 : -1
+      // People talk over each other on the phone, so a line that began earlier may still be going on.
+      c.lines.forEach((l, n) => {
+        const now = n === i || n < i && p.at < l.end
+        if (now && !lit.has(n)) { const b = lines.children[n]; b.classList.add('now'); lit.set(n, follow(b, times[n] ??= web.words(id, n))) }
+        if (!now && lit.has(n)) { lit.get(n)(); lit.delete(n); lines.children[n].classList.remove('now') }
+        lit.get(n)?.(p.at)
+      })
+      if (i === last) return; last = i
+      boxes().forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
       if (i >= 0 && p.whole) { const b = boxes()[i], q = b.getBoundingClientRect(); if (q.top < 100 || q.bottom > innerHeight - 110) b.scrollIntoView({ block: q.height > innerHeight / 2 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
     }, view.signal)
   }
@@ -290,11 +307,20 @@ function sheet(w, line, from) {
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
     const show = () => {
       sound.stop(); shown.abort(); shown = new AbortController(); box.replaceChildren(...l.length === 0 ? [quiet('Nobody says this in the recordings you can hear now.')] : [h('p', { class: 'quiet' }, count(l.length)),
-        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id); return h('div', { class: 'panel' }, scripts(e.line, { mark: e }), bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
+        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id), text = scripts(e.line, { mark: e, split: true }); spoken(text, e, shown.signal); return h('div', { class: 'panel' }, text, bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
     }
     if (l.length > 3) other.append(button(tr('Other examples'), () => { at = at + 3 < l.length ? at + 3 : 0; show(); d.scrollTop = 0 }))
     show()
   }).catch(() => box.replaceChildren(quiet('Hearing other people say it needs the internet the first time.')))
+}
+/** Marks each word in [box] as it's said in the example [e]. Its times come once it's played. */
+function spoken(box, e, signal) {
+  let mark = null
+  sound.watch(p => {
+    const now = p.id === e.id && p.from === e.start && p.to === e.end
+    if (now && p.state === 'loading' && !mark) { mark = () => {}; fetched(e.id).then(() => { mark = follow(box, web.words(e.id, e.n)) }, () => { mark = null }) }
+    mark?.(now && p.state === 'playing' ? p.at : undefined)
+  }, signal)
 }
 /** What is known about a word's meaning: its entry [e] in the dictionary, once that's here, and what the app's own texts say. While the dictionary is [coming], nothing is said to be missing. */
 function meaning(w, line, e, coming) {

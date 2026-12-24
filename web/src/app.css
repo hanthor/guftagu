@@ -65,7 +65,7 @@ html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .say .role { color: var(--second); font-weight: 700; font-size: .9375rem; }
 .t { display: flex; flex-direction: column; gap: .25rem; } .t [lang=ur] { font-size: 1.25rem; text-align: right; } .t [lang=hi] { font-size: 1.125rem; line-height: 1.55; } .t [lang=hi-Latn] { opacity: .85; font-size: 1rem; } .t .en { font-weight: 700; font-size: 1rem; }
 .t.big [lang=ur] { font-size: 1.75rem; } .t.big [lang=hi], .t.big [lang=hi-Latn] { font-size: 1.5rem; font-weight: 700; opacity: 1; }
-mark { background: var(--glow); color: inherit; border-radius: 6px; }
+mark, .w.said, .say.open [lang=ur] .w.said { background-color: var(--glow); color: inherit; border-radius: 6px; } .t:has(.said) mark { background-color: transparent; }
 .tube { position: sticky; top: 0; z-index: 3; background: #000; } .top:has(+ .tube:not(.hide)) { position: static; }
 .tube iframe { display: block; border: 0; margin: 0 auto; height: max(200px, min(56.25vw, 45vh)); width: min(100%, max(200px, min(56.25vw, 45vh)) * 16 / 9); }
 @media (max-height: 30rem) { .tube { position: static; } .tube iframe { height: max(200px, min(56.25vw, 80vh)); width: min(100%, max(200px, min(56.25vw, 80vh)) * 16 / 9); } }
@@ -81,4 +81,4 @@ dialog > div { display: flex; flex-direction: column; gap: .875rem; padding: 1.2
 :focus-visible { outline: 3px solid var(--second); outline-offset: 2px; }
 @media (hover: hover) { .card:hover, .pick:hover, .say:hover, .choice:enabled:hover { border-color: var(--second); } }
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
-@media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } }
+@media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
