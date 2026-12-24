@@ -55,6 +55,8 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
 data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
+    /** Its video, if it is one on YouTube. */
+    val video get() = YouTube.read(url)?.video
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
     fun questions(day: Long): List<Line> = List(4) { bank[((day * 4 + it) % bank.size).toInt()] }
 }
@@ -106,6 +108,9 @@ class Content(read: (String) -> String) {
         }
     }
 
+    /** Questions that several people answer, for [Rounds]. */
+    val prompts = blocks(read("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
+
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
@@ -116,6 +121,9 @@ class Content(read: (String) -> String) {
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
     }
+
+    /** Questions about clips of videos, by people who watched them. There may be none. */
+    val quizzes = Quiz.read(read("video-questions.txt"))
 
     /** What the teacher says at each moment. */
     val teacher: Map<String, Line> = blocks(read("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }

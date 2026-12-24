@@ -19,7 +19,7 @@ Everything to paste or upload in Play Console. See [the plan](../docs/play-store
 
 Check each against the wording on the form. The account owner is answerable for them.
 
-- **Category:** Education. **Ads:** no. **In-app purchases:** no. **Sign-in needed for review:** no.
+- **Category:** Education. **Ads:** none of ours, but YouTube's player may show its own: read the form's wording first. **In-app purchases:** no. **Sign-in needed for review:** no.
 - **Target age:** 18 and over.
 - **Data safety:**
   - **Votes are in the app from 1.9.1,** off until the learner says yes. Without them the makers collect nothing, and progress stays on the phone.

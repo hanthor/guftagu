@@ -24,7 +24,7 @@ class LearnerTest {
             Who("getting by, wants Ayodhya", 2, 1500, Settings(level = 2, place = "Ayodhya")), Who("comfortable, wants Ayodhya and food", 3, 2800, Settings(level = 3, place = "Ayodhya", interests = setOf("Food"))),
             Who("very comfortable", 4, 6000, Settings(level = 4)), Who("says comfortable, really a beginner", 3, 900, Settings(level = 3)), Who("skipped", 0, 2500, Settings()))) {
             // One run says little by itself, since a single recording changes all that follow; so begin on eight different days and write out the first.
-            val runs = mutableListOf<Int>()
+            val runs = mutableListOf<Int>(); val causes = mutableMapOf<String, Int>(); val chosen = mutableMapOf<Why, Int>(); var easy = 0; val lengths = mutableListOf<Int>()
             for (start in 0 until 8) {
             var day = 20000L + start; val s = Store(null, { day }) {}; s.update { set }
             if (start == 0) out.append("\n== $name\n"); var hard = 0; var run = 0; var worst = 0; var repeats = 0; val places = mutableMapOf<String, Int>(); val whys = mutableMapOf<Why, Int>()
@@ -35,7 +35,8 @@ class LearnerTest {
                 // A second listen is easier than the first, and they learn a little every day.
                 val able = knows * (1 + d / 120f) * if (again) 1.4f else 1f
                 val felt = if (need > able * 1.3 || c.seconds > able / 25f) Felt.HARD else if (need < able * 0.5) Felt.EASY else Felt.RIGHT
-                if (felt == Felt.HARD) { hard++; run++; worst = maxOf(worst, run) } else run = 0
+                chosen.merge(p.why.why, 1, Int::plus); if (felt == Felt.EASY) easy++; if (d == 59) lengths += c.seconds.toInt()
+                if (felt == Felt.HARD) { causes.merge("${p.why.why} ${if (need > able * 1.3) "words" else "length"}", 1, Int::plus); hard++; run++; worst = maxOf(worst, run) } else run = 0
                 if (start == 0 && (d < 14 || d % 6 == 0)) out.append("%2d %-26s %4.0fs need %4d (aim %3.0fs %4d) %s %-5s work %-14s unit %s\n".format(d + 1, (c.name?.en ?: c.title).take(26), c.seconds, need, aim.seconds, aim.words, if (c.file == null) "own  " else if (c.file!!.contains("-hindi")) "hindi" else "urdu ", felt, p.work, p.unit?.id))
                 s.rate(c.id, felt, 1, 1); s.finish("clip:${c.id}"); s.finish(p.work); s.finish(p.story)
                 Queue.build(content, s.memory, s.playedDialogues(), 0, s.settings.newPerDay, day, unit = "").forEach { s.grade(it, Grade.GOOD) }
@@ -44,6 +45,7 @@ class LearnerTest {
             runs += hard; if (start == 0) out.append("hard $hard of 60, longest run $worst, heard again $repeats, places ${places.entries.sortedByDescending { it.value }.take(4)}, why $whys\n")
             }
             out.append("hard over eight starts: ${runs.average()} of 60, from ${runs.min()} to ${runs.max()}\n")
+            out.append("  hard, by why it was chosen and what made it so: ${causes.entries.sortedByDescending { it.value }}, chosen $chosen, too easy ${easy / 8f} of 60, last lengths $lengths\n")
         }
         File("build/learners.txt").writeText(out.toString())
     }

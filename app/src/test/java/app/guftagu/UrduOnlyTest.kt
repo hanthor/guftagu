@@ -28,7 +28,7 @@ class UrduOnlyTest {
     private var devanagari = true
 
     @Before fun turnOn() {
-        app.fetch = { throw java.io.IOException("offline") }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
         fun press(x: String) { ui.onAllNodes(hasText(x, substring = true) and hasClickAction()).onFirst().performClick(); ui.waitForIdle() }

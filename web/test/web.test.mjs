@@ -24,12 +24,24 @@ const LAPTOP = { viewport: { width: 1280, height: 800 }, locale: 'en-US' }
 async function person(t, how = IPHONE) {
   const c = await browser.newContext(how), p = await c.newPage(), wrong = []
   p.setDefaultTimeout(15000)
-  c.on('request', r => { if (!r.url().startsWith(U) && !/^(blob|data):/.test(r.url())) wrong.push('asked ' + r.url()) })
+  c.on('request', r => { if (!r.url().startsWith(U) && !(p.tube && r.url().startsWith(TUBE)) && !/^(blob|data):/.test(r.url())) wrong.push('asked ' + r.url()) })
   p.on('pageerror', e => wrong.push(e.stack)); p.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 404/.test(m.text())) wrong.push(m.text()) })
   t.after(async () => { const cookies = await c.cookies(); await c.close(); assert.deepEqual(wrong, []); assert.deepEqual(cookies, []) })
   p.shot = async (name, full = false) => { await fits(p, name); if (SHOTS) await p.screenshot({ path: join(SHOTS, name + '.png'), fullPage: full }) }
   p.tap1 = name => p.getByRole('button', { name, exact: true }).click()
   return p
+}
+/** Stands in for YouTube's player: it answers the same messages, says who asked for it, and plays nothing. [wrong] is a problem it reports instead. */
+const TUBE = 'https://www.youtube-nocookie.com/embed/'
+async function tube(p, wrong = 0) {
+  p.tube = []
+  await p.context().route(TUBE + '**', async r => { p.tube.push([r.request().url(), await r.request().headerValue('referer')]); await r.fulfill({ contentType: 'text/html', body: `<body style="background:#333;color:#fff">player<script>
+    let t = +new URLSearchParams(location.search).get('start'), on = 0; const tell = (event, info) => parent.postMessage(JSON.stringify({ event, info, id: 1 }), '*')
+    addEventListener('message', e => { const m = JSON.parse(e.data)
+      if (m.event === 'listening') ${wrong} ? tell('onError', ${wrong}) : (tell('onReady', null), tell('initialDelivery', { duration: 100, currentTime: t, playerState: -1 }))
+      if (m.func === 'seekTo') t = m.args[0]; if (m.func === 'playVideo') on = 1; if (m.func === 'pauseVideo') on = 0
+      if (m.event === 'command') tell('infoDelivery', { currentTime: t, playerState: on ? 1 : 2 }) })
+    setInterval(() => { if (on) tell('infoDelivery', { currentTime: t += .1 }) }, 100)</script>` }) })
 }
 /** Nothing sticks out sideways. */
 async function fits(p, name) { const [w, inner] = await p.evaluate(() => [document.scrollingElement.scrollWidth, innerWidth]); assert.ok(w <= inner, `${name} is ${w} wide on a screen of ${inner}`) }
@@ -134,12 +146,35 @@ test("the Android app's backup goes in and comes out whole", async t => {
   const take = async () => { const [d] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')]); assert.equal(d.suggestedFilename(), 'guftagu-backup.json'); return readFileSync(await d.path(), 'utf8') }
   const mine = await take(); await put({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') }); await p.getByText("That file isn't a Guftagu backup. Nothing was changed.").waitFor(); assert.deepEqual(JSON.parse(await take()), JSON.parse(mine))
   await put(android); await p.getByText('Backup restored.').waitFor(); const back = await take()
-  // Words looked up came later than this backup, so none are added.
-  assert.deepEqual(JSON.parse(back), { looked: [], ...JSON.parse(readFileSync(android, 'utf8')) })
+  // Words looked up and clips from videos came later than this backup, so none are added.
+  assert.deepEqual(JSON.parse(back), { looked: [], scenes: [], ...JSON.parse(readFileSync(android, 'utf8')) })
   // Its very text is what core's SharedTest loads, on the phones' side.
   if (process.env.WRITE) writeFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), back)
   assert.equal(back, readFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), 'utf8'), 'WRITE=1 writes it anew')
   await p.goto(U); await p.getByText('4 heard').waitFor(); await p.shot('52-home-after-backup')
+})
+test('a clip from a video is marked, kept, played and removed', async t => {
+  const p = await person(t); await tube(p); await begin(p); await p.goto(U); await p.getByText('Clips from YouTube').click()
+  await p.getByLabel('Link to a video').fill('https://example.com/x'); await p.tap1('Go to this video'); await p.getByText("That isn't a link to one video on YouTube.").waitFor(); await p.shot('60-videos', true)
+  await p.getByLabel('Link to a video').fill('https://youtu.be/abcdefghijk?t=40'); await p.tap1('Go to this video'); await p.getByText('Nothing comes from YouTube until you tap.').waitFor(); await p.shot('61-video', true)
+  assert.deepEqual(p.tube, [], 'nothing is asked of YouTube before the tap')
+  await p.tap1('Watch it here. YouTube will see your visit'); await p.getByRole('button', { name: 'Start here' }).and(p.locator(':enabled')).click()
+  assert.equal(p.tube.length, 1); assert.match(p.tube[0][0], /\/embed\/abcdefghijk\?.*start=40/); assert.equal(p.tube[0][1], U + '/')
+  const size = await p.locator('.tube iframe').boundingBox(); assert.ok(size.width >= 356 && size.height >= 200 && Math.abs(size.width / size.height - 16 / 9) < .1, JSON.stringify(size))
+  await p.getByRole('button', { name: 'Stop here' }).and(p.locator(':enabled')).click(); await p.tap1('The end, one second later'); await p.tap1('Play just this clip')
+  await p.getByLabel('A name for this video').fill('Tea <b>shop</b>'); await p.getByLabel('What was said').fill('वे चाय बेचते हैं।'); await p.shot('62-marked', true)
+  // The player stays in sight and clear while the page scrolls.
+  await p.evaluate(() => scrollTo(0, 9999)); const on = await p.locator('.tube iframe').evaluate(f => { const b = f.getBoundingClientRect(); return [[.1, .1], [.5, .5], [.9, .95]].every(([x, y]) => document.elementFromPoint(b.x + b.width * x, b.y + b.height * y) === f) }); assert.ok(on)
+  await p.tap1('Keep this clip'); await p.getByText('Kept in this browser.').waitFor(); await p.getByText('वे चाय बेचते हैं।').waitFor(); await p.shot('63-kept', true)
+  await p.goto(U + '/videos'); await p.getByText('Tea <b>shop</b>').click(); await p.getByText('वे चाय बेचते हैं।').waitFor()
+  const [c] = await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).scenes); assert.equal(c.video, 'abcdefghijk'); assert.ok(c.from >= 40 && c.to - c.from >= 1.9)
+  await p.tap1('Remove this clip'); await p.tap1('Remove'); assert.equal(await p.getByText('वे चाय बेचते हैं।').count(), 0)
+  assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).scenes), [])
+})
+test("a video that can't be played here says so, in Urdu too, on a small phone", async t => {
+  const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
+  await p.locator('.list a').first().click(); await p.locator('.panel .main').click(); await p.locator('[role=alert] b').waitFor(); await p.shot('65-no-video', true); assert.deepEqual(await latin(p), [])
+  assert.equal(await p.locator('iframe').count(), 0); assert.match(await p.locator('.panel a').first().getAttribute('href'), /^https:\/\/www\.youtube\.com\/watch\?v=/)
 })
 test('it can be used with a keyboard alone, on a laptop', async t => {
   const p = await person(t, LAPTOP); await p.goto(U); const on = () => p.evaluate(() => document.activeElement.textContent)

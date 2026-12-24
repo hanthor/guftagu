@@ -65,7 +65,7 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows'].map(f => [f + '.txt', asset(f + '.txt')]))
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv'))
 
 // ---- Styles, fonts and scripts.
@@ -94,7 +94,7 @@ function page(file, path, title, about, heading = title) {
   writeFileSync(join(OUT, file), shell.replace('{preload}', preload).replace(/\{(\w+)\}/g, (_, k) => html(v[k])))
 }
 page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'Guftagu')
-page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('you.html', '/you', 'Settings · Guftagu', ABOUT)
+page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Settings · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
 const ids = [...own, ...texts.keys()]
 for (const id of ids) { const r = web.row(id), who = r.who.replace(/[\u2066\u2069]/g, ''); page(`r/${id}.html`, `/r/${id}`, `${r.name} · Guftagu`, `${r.own ? r.place : `${who}, ${r.place}`} (${r.time}). Listen to a real person, answer a question or two, then read along in Urdu, Hindi or English letters.`, r.name) }

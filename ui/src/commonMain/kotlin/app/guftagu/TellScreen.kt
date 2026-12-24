@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-private fun Env.about(t: Telling?) = you((content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
+private fun Env.about(t: Telling?) = you(content.prompts.find { it.id == t?.round }?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable private fun whenSaid(env: Env, t: Telling): String {
     val ago = env.store.day() - t.day
@@ -59,12 +59,12 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     }
 }
 
-/** Talking against no clock but one's own. [again] is an earlier telling to repeat. */
+/** Talking against no clock but one's own. [again] is an earlier telling to repeat, and [round] a question to answer that others have, with the [words] they used. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun TellScreen(env: Env, again: Telling?, open: (String) -> Unit) {
+@Composable fun TellScreen(env: Env, again: Telling?, open: (String) -> Unit, round: Prompt? = env.content.prompts.find { it.id == again?.round }, words: List<Line> = emptyList()) {
     val s = env.store
     val v = env.voiceNote
-    val topic = env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
+    val topic = round?.let { Topic(it.line, ANSWER) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
     val line = env.you(topic.line)
     var since by remember { mutableLongStateOf(0L) }
     var seconds by remember { mutableIntStateOf(0) }
@@ -73,18 +73,18 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     CountTime(s, running, 300)
     env.phone.StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
-    LaunchedEffect(Unit) { env.teach("tell"); if (env.teaching) env.speaker.say(line, after = true) }
+    LaunchedEffect(Unit) { if (round == null) env.teach("tell"); if (env.teaching) env.speaker.say(line, after = true) }
     fun stop() {
         val long = (now() - since) / 1000f; since = 0
         v.stopRecording()
         val id = (s.told.keys.maxOrNull() ?: 0) + 1
-        val t = Telling(id, s.day(), long.coerceIn(1f, Telling.MOST.toFloat()), again?.topic ?: -1, first = again?.let { if (it.first > 0) it.first else it.id } ?: 0)
+        val t = Telling(id, s.day(), long.coerceIn(1f, Telling.MOST.toFloat()), again?.topic ?: -1, first = again?.let { if (it.first > 0) it.first else it.id } ?: 0, round = round?.id ?: "")
         if (!v.keep(TELL, t.file)) { failed = true; return }
         s.tell(t); s.finish("tell"); env.back(); open("told:$id")
     }
     // Another app may take over the screen, which ends the recording but doesn't lose it.
     if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
-    Page(if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
+    Page(if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
         if (running) Primary("I've finished", Icons.Filled.Stop) { stop() }
         else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = now() } } }
     }) {
@@ -95,13 +95,18 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
         Quiet(if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
-        val words = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)
-        if (words.isNotEmpty()) { Text(tr("Your words, if they fit"), style = MaterialTheme.typography.titleMedium); Chips(words.map { w -> w.word.run { if (s.settings.roman) ro.ifEmpty { hi } else if (s.settings.appInHi) hi else ur } }) }
+        if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
+        val mine = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)
+        if (mine.isNotEmpty()) { Text(tr("Your words, if they fit"), style = MaterialTheme.typography.titleMedium); Chips(mine.map { env.face(it.word) }) }
         Text(tr("Useful along the way"), style = MaterialTheme.typography.titleMedium)
         Chips(topic.helpers.map { tr(it) })
         Quiet("The recording stays on this phone until you delete it.")
     }
 }
+/** Ways into an answer. */
+private val ANSWER = listOf("hamaare yahaan to", "mere khayaal se", "ek baar yeh hua ki", "zyaada tar")
+/** A word as the learner reads it. */
+private fun Env.face(w: Line) = if (settings.roman) w.ro.ifEmpty { w.hi } else if (settings.appInHi) w.hi else w.ur
 /** Where talk is recorded until it's kept. */
 private const val TELL = "tell"
 

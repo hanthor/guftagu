@@ -1,6 +1,7 @@
 package app.guftagu
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.window.DialogProperties
 
@@ -14,6 +15,10 @@ interface Phone {
     @Composable fun packer(picked: (install: () -> Unit) -> Unit): () -> Unit
     /** Keeps the screen lit while [on]. */
     @Composable fun StayAwake(on: Boolean)
+    /** Whether this phone has a [Player]. Without one, videos only open outside the app. */
+    val plays: Boolean get() = false
+    /** Shows [page], which holds YouTube's own player, in the phone's browser view: gives [w] what runs a call in it, and has it [Watching.follow] the player. Links in it open outside. */
+    @Composable fun Player(w: Watching, page: String, modifier: Modifier) {}
     /** Offers [text] to other apps. False if nothing could take it. */
     fun share(text: String): Boolean
     fun copy(text: String)

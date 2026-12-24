@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -130,6 +129,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val next = Course.ahead(Course.plan(env.content, env.library, s).clip, all, aim, s)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim) }
+    if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     (env.content.course.map { it.id to it.title } + (Course.OTHER to "Everything else")).forEach { (id, title) ->
         val list = about(env, id)
@@ -178,8 +178,8 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val aim = remember(library, finished) { env.aim }
     // Nothing is read through until somebody searches.
     val asked = query.isNotBlank()
-    val search by produceState<Search?>(null, all, asked) { if (asked && value == null || !asked) value = if (asked) withContext(Dispatchers.Default) { Search(all) } else null }
-    val found by produceState<List<Pair<Clip, Line?>>?>(null, search, query) { value = search?.let { withContext(Dispatchers.Default) { it.find(query) } } }
+    val search by produceState<Search?>(null, all, asked) { if (asked && value == null || !asked) value = if (asked) withContext(slowly) { Search(all) } else null }
+    val found by produceState<List<Pair<Clip, Line?>>?>(null, search, query) { value = search?.let { withContext(slowly) { it.find(query) } } }
     val lines = if (asked) found?.associate { it.first.id to it.second } else null
     val shown = remember(all, found, asked, length, place, fresh, finished) { (if (asked) found.orEmpty().map { it.first } else all).filter { (length < 0 || band(it) == length) && (place.isEmpty() || from(it) == place) && (!fresh || "clip:${it.id}" !in finished) } }
     // Settled here with [shown]: the list below reads state late, and would say "nothing found" for a moment when results arrive.
@@ -230,7 +230,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         if (busy) return
         busy = true; message = null
         scope.launch {
-            message = withContext(Dispatchers.Default) { try { job() } catch (e: Exception) { d.said(e) } }
+            message = withContext(slowly) { try { job() } catch (e: Exception) { d.said(e) } }
             busy = false
         }
     }

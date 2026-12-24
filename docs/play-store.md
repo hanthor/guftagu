@@ -37,7 +37,7 @@ The last two aren't Google's rules, but strangers will judge the app by them.
 - **Checking what you said uses the phone's speech service.** On most phones that is Google's, and it may send the sound to Google.
 - **Progress may be in your phone's own backup,** because the app allows Android backup.
 - Downloading packs contacts GitHub, which sees your internet address, as any website does.
-- Outside shows open other companies' sites.
+- Outside shows open other companies' sites. YouTube videos can also play inside the app, in YouTube's own player and only after a tap: YouTube then sees the person's address and what they watch, and may show ads. Think of this when answering the Data safety questions and "Does your app contain ads?".
 
 **Once votes are switched on** (`VOTES` in `Post.kt` has an address), the app does collect data, by choice. The Data safety answers must change before that version is uploaded: both sets are in [store/README.md](../store/README.md).
 

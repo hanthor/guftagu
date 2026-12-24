@@ -29,7 +29,7 @@ class VotesTest {
     private var summary = """{"format":1,"hidden":["dar"],"said":{}}"""
 
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.post.send = { url, body -> asked += url to body; code to if (url.endsWith("summary")) summary else "{}" }
         tap("Comfortable"); repeat(4) { tap("Next") }; tap("Start")
     }

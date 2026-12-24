@@ -122,4 +122,15 @@ class PlannerTest {
         val old = JsonObject(o + ("settings" to JsonObject(o.getValue("settings").jsonObject - "nudges" + ("hour" to JsonPrimitive(21))))).toString()
         copy.restore(old); assertEquals(Nudges(practice = 21 * 60), copy.settings.nudges)
     }
+
+    @Test fun whatWasTooLongIsRemembered() {
+        fun clip(seconds: Float) = Clip("c", 0, "", "", "", seconds, emptyList(), emptyList(), emptyList(), emptyList())
+        val none = Float.MAX_VALUE
+        assertEquals(none, Ladder.limit(none, Felt.RIGHT, clip(40f), true)); assertEquals(none, Ladder.limit(none, Felt.HARD, clip(40f), false), "its words may have been the trouble")
+        val top = Ladder.limit(none, Felt.HARD, clip(60f), true); assertEquals(54f, top, 0.01f)
+        assertEquals(top, Ladder.limit(top, Felt.HARD, clip(90f), true)); assertEquals(top, Ladder.limit(top, null, clip(30f), true))
+        assertTrue(Ladder.limit(top, Felt.RIGHT, clip(20f), true) in top + 0.1f..top + 2f); assertTrue(Ladder.limit(top, Felt.RIGHT, clip(80f), true) > 80f)
+        assertEquals(20f, Ladder.limit(none, Felt.HARD, clip(9f), true))
+        assertFalse(Aim(50f, most = 51f).suits(clip(60f))); assertTrue(Aim(50f).suits(clip(60f)))
+    }
 }

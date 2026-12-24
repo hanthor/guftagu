@@ -31,7 +31,7 @@ class DictionaryScreenTest {
     private val packs = System.getenv("GUFTAGU_PACKS")
 
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { 20500L }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { 20500L }
         if (packs != null) { val to = File(app.filesDir, "packs"); to.deleteRecursively(); java.nio.file.Files.createSymbolicLink(to.toPath(), File(packs, "installed").toPath()); app.packs.load(); app.packs.remove(emptyList()) }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(400_000, 0) }
         ui.runOnUiThread { app.store.update { it.copy(welcomed = true, level = 3) } }; ui.waitForIdle()

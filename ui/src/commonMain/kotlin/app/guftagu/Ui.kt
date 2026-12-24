@@ -23,7 +23,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.SpanStyle
@@ -95,8 +97,10 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     fun mine(l: Line) = you(l).copy(man = !settings.feminine)
 }
 
+/** Where searches and the like run, away from the screen. Screen tests run them at once, because their clock may draw on whichever thread has just finished. */
+var slowly: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.Default
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
-private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
+private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell", "round")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaking?> { null }
 /** The recordings' player, for the same. */
@@ -230,9 +234,13 @@ val LocalSaid = compositionLocalOf<Example?> { null }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, back: (() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
+    // Moved from one place to the other when the phone is turned, not made again.
+    val pinned = remember { movableContentOf<(@Composable () -> Unit)?> { it?.invoke() } }
+    val sideways = top != null && sideways()
+    val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Scaffold(
         topBar = {
             Column {
@@ -248,14 +256,22 @@ val LocalSaid = compositionLocalOf<Example?> { null }
                         Quiet("You can turn it back on in Progress.")
                     }
                 } }
+                if (!sideways) pinned(top)
             }
         },
-        bottomBar = { if (bottom != null) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
+        // While the learner types under something pinned, every bit of height counts.
+        bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
     ) { pad ->
         if (list != null) LazyColumn(Modifier.padding(pad).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
-        else Column(Modifier.padding(pad).fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
+        else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
+            Box(Modifier.weight(1.1f)) { pinned(top) }
+            Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }
+        } else Column(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
     }
 }
+
+/** Whether the window is wide but too low for anything to be pinned above the page. */
+@Composable fun sideways() = LocalWindowInfo.current.containerSize.let { it.width > it.height && it.height < with(LocalDensity.current) { 600.dp.toPx() } }
 
 @Composable fun Panel(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.surfaceContainerLow, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(18.dp)

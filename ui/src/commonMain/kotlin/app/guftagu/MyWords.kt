@@ -16,7 +16,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** For fields the learner writes in: the text runs the way its own script does. */
@@ -24,7 +23,7 @@ import kotlinx.coroutines.withContext
 
 /** What the learner wrote, in whichever script they chose. */
 @Composable fun Written(text: String, modifier: Modifier = Modifier) =
-    if (text.any { it in '\u0600'..'\u06FF' }) Urdu(text, 22, modifier.fillMaxWidth()) else Text(text, modifier, style = MaterialTheme.typography.titleMedium, fontFamily = Mukta, lineHeight = 28.sp)
+    if (text.any { it in '\u0600'..'\u06FF' }) Urdu(text, 22, modifier.fillMaxWidth()) else Text(text, modifier, style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content), fontFamily = Mukta, lineHeight = 28.sp)
 
 @Composable private fun meaning(env: Env, word: Line, line: Line): Meaning {
     val words = LocalTongue.current.words; val book = env.book()
@@ -96,7 +95,7 @@ import kotlinx.coroutines.withContext
     val turn = (env.store.memory[k.card]?.reps ?: 1) - 1
     val found by produceState<Pair<Example?, Boolean>>(null to false, k.id) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, env.store)
-        value = withContext(Dispatchers.Default) { Examples.elsewhere(k, clips, env.content.common, aim.words, turn) } to true
+        value = withContext(slowly) { Examples.elsewhere(k, clips, env.content.common, aim.words, turn) } to true
     }
     return found
 }
@@ -221,10 +220,11 @@ private fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.i
 private const val OWN = "own"
 
 /** When a kept word comes back. */
-@Composable private fun back(env: Env, k: Kept): String {
-    val m = env.store.memory[k.card]; val today = env.store.day()
+@Composable private fun back(env: Env, k: Kept) = back(env, k.card, k.day)
+@Composable internal fun back(env: Env, card: String, day: Long): String {
+    val m = env.store.memory[card]; val today = env.store.day()
     return when {
-        m == null && k.day >= today -> tr("Comes back tomorrow")
+        m == null && day >= today -> tr("Comes back tomorrow")
         m == null -> tr(if (env.settings.newPerDay == 0) "Waiting: new cards are turned off in Progress" else "Waiting for its turn in Recall")
         m.due <= today -> tr("Ready in Recall")
         m.due == today + 1 -> tr("Comes back tomorrow")
