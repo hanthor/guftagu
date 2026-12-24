@@ -54,7 +54,8 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     val progress get() = if (batch <= 0) 0f else (1f - (queued.sumOf { it.bytes } - part * (current?.bytes ?: 0)) / batch).coerceIn(0f, 1f)
     fun progress(p: Place): Float {
         val total = p.offers.sumOf { it.bytes }.coerceAtLeast(1)
-        return (1f - (p.left.sumOf { it.bytes } - if (current in p.left) part * current!!.bytes else 0f) / total).coerceIn(0f, 1f)
+        val now = current   // Read once: the download changes it on another thread.
+        return (1f - (p.left.sumOf { it.bytes } - if (now != null && now in p.left) part * now.bytes else 0f) / total).coerceIn(0f, 1f)
     }
     private fun has(o: Offer) = packs.installed.any { it.id == o.id && it.version >= o.version }
 
