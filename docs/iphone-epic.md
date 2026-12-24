@@ -75,7 +75,7 @@
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
-- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, and YouTube's player, with clips marked and kept from it. **Still to do:** the download queue (A2.5), and trying the video player, back swipe, file pickers, share sheet, microphone, sound, large text and dark mode on an iPhone.
+- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, and YouTube's player, with clips marked and kept from it. The shared screens, large text and dark mode are tested on a simulator on every push. **Still to do:** the download queue (A2.5), and trying in the running app the back swipe from the edge, the video player, the phone's own text size and dark setting, file pickers, share sheet, microphone and sound.
 - **Decided:** outside the app, a word opens only in Wiktionary. iOS has no equivalent of Android's list of apps that take a word.
 
 **A2.3 Listening, speaking, recording.** *Size M*
