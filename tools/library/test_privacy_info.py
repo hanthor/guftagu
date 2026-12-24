@@ -19,15 +19,20 @@ def test_it_gives_a_reason_for_each_api_the_app_uses():
     ]
 
 
-def test_it_declares_the_optional_votes_and_nothing_else():
+def test_it_declares_the_optional_votes_and_what_youtubes_player_collects():
     # Keep these like the suggested answers in store/app-store/README.md.
     info = plistlib.loads((IOS / 'iosApp/PrivacyInfo.xcprivacy').read_bytes())
     assert info['NSPrivacyCollectedDataTypes'] == [{
         'NSPrivacyCollectedDataType': f'NSPrivacyCollectedDataType{kind}',
         'NSPrivacyCollectedDataTypeLinked': True,
         'NSPrivacyCollectedDataTypeTracking': False,
-        'NSPrivacyCollectedDataTypePurposes': ['NSPrivacyCollectedDataTypePurposeAppFunctionality', 'NSPrivacyCollectedDataTypePurposeAnalytics'],
-    } for kind in ('OtherUserContent', 'ProductInteraction', 'DeviceID')]
+        'NSPrivacyCollectedDataTypePurposes': [f'NSPrivacyCollectedDataTypePurpose{purpose}' for purpose in purposes],
+    } for kind, purposes in (
+        ('OtherUserContent', ['AppFunctionality', 'Analytics']),
+        ('ProductInteraction', ['AppFunctionality', 'Analytics', 'ThirdPartyAdvertising']),
+        ('DeviceID', ['AppFunctionality', 'Analytics', 'ThirdPartyAdvertising']),
+        ('CoarseLocation', ['AppFunctionality', 'Analytics', 'ThirdPartyAdvertising']),
+    )]
 
 
 def test_xcode_puts_it_in_the_app():

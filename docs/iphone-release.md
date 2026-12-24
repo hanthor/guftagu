@@ -10,7 +10,7 @@ The app opens the same practice screens as Android and keeps its progress on the
 
 ## What Apple checks after the upload
 
-Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. It also lists the data the optional votes collect. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect other data.
+Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. It also lists the data that the optional votes and YouTube's player collect. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect other data.
 
 Apple reports a missing reason by email after the upload, as `ITMS-91053: Missing API declaration`. **So a green job doesn't prove that Apple accepted the build.** Look for the build in TestFlight, and for an email to the account's owner.
 
@@ -31,6 +31,7 @@ Apple reports a missing reason by email after the upload, as `ITMS-91053: Missin
 
 6. Add the job below to the workflow.
 7. Answer Apple's export compliance question about encryption yourself, in App Store Connect, when a build asks for it. The project leaves `ITSAppUsesNonExemptEncryption` unset on purpose, because the answer is yours to give.
+8. Before submitting to the App Store, confirm or change the drafted App Privacy answers, including the one on tracking, and the age rating. They are in [the App Store files](../store/app-store/README.md).
 
 ## The job for the workflow
 
