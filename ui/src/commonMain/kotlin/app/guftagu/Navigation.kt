@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     "shelf" -> ShelfScreen(env)
+                    "track" -> TrackScreen(env)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)

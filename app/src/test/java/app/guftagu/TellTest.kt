@@ -92,6 +92,18 @@ class TellTest {
         assertFalse(file(1).exists()); assertTrue(file(2).exists()); assertEquals(setOf(2), app.store.told.keys.toSet()); assertTrue("back at the list", has("Recordings of you"))
     }
 
+    @Test fun oneFixBetween() {
+        tap("Library"); tap("Speaking"); tap("Start talking"); speak("one"); assertTrue(has("Say one thing better")); ui.onNode(hasText("Save it") and hasClickAction()).assertIsNotEnabled(); assertFalse("not without a fix on the same day", has("Tell it again"))
+        tap("Look up a word"); back(); assertTrue(has("Listen back"))
+        fun write(x: String) { ui.onNode(hasSetTextAction()).performScrollTo().performTextInput(x); tap("Save it") }
+        write("main pahuncha hi tha"); assertEquals(listOf("main pahuncha hi tha"), app.store.told.getValue(1).fixes); shot("mend-one"); write("मसरूफ़ था"); assertTrue("two is enough", ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty()); shot("mend")
+        tap("Tell it again"); assertTrue(has("This time, say it like this")); shot("mend-again"); tap("Start talking"); assertTrue("in sight while talking", has("pahuncha")); File(app.cacheDir, "tell.m4a").writeText("two"); shot("mend-talking"); tap("I've finished")
+        assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("What you meant to say better")); assertTrue(has("The first time")); assertEquals(2, ui.onAllNodes(hasText("Play") and hasClickAction()).fetchSemanticsNodes().size); shot("mend-both")
+        // A third time still sits beside the first.
+        write("bas"); tap("Tell it again"); assertTrue(has("bas")); assertFalse(has("pahuncha")); speak("three"); assertEquals(1, app.store.told.getValue(3).first); back(); back(); back()
+        tap("Today"); assertFalse(has("Say it again?")); day++; scenario.recreate(); ui.waitForIdle(); assertTrue("worth telling again tomorrow", has("Say it again?")); tap("Tell it again"); assertTrue(has("bas"))
+    }
+
     @Test fun whenItDoesNotGoSmoothly() {
         tap("Library"); tap("Speaking"); tap("Start talking"); tap("Start talking"); tap("I've finished"); assertTrue(has("Nothing was recorded")); assertTrue(app.store.told.isEmpty()); shot("nothing")
         // A call comes in while talking: what was said is kept.

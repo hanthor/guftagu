@@ -1638,3 +1638,33 @@ Heard yesterday | کل سنی | कल सुनी
 Heard %d days ago | %d دن پہلے سنی | %d दिन पहले सुनी
 %d of %d | نمبر %d، کل %d | नंबर %d, कुल %d
 %d min | %d منٹ | %d मिनट
+Words that shrink away | گھٹتے لفظ | घटते लफ़्ज़
+Every word is easy now | اب ہر لفظ آسان ہے | अब हर लफ़्ज़ आसान है
+Hear them in real lines, and take out each one as it gets easy | اصلی باتوں میں سنیے، اور جو آسان لگے اسے نکالتے جائیے | असली बातों में सुनिए, और जो आसान लगे उसे निकालते जाइए
+More of my words | میرے اور لفظ | मेरे और लफ़्ज़
+Easy now, take it out | اب آسان ہے، نکال دیجیے | अब आसान है, निकाल दीजिए
+Nobody says the words left in the recordings on this phone. More recordings may bring some. | جو لفظ بچے ہیں، وہ اس فون کی ریکارڈنگ میں کوئی نہیں بولتا۔ شاید اور ریکارڈنگ میں مل جائیں۔ | जो लफ़्ज़ बचे हैं, वे इस फ़ोन की रिकॉर्डिंग में कोई नहीं बोलता। शायद और रिकॉर्डिंग में मिल जाएँ।
+You've called every word easy. | آپ نے ہر لفظ کو آسان کہہ دیا۔ | आपने हर लफ़्ज़ को आसान कह दिया।
+Keep more words as you listen and read, or go through these again. | سنتے پڑھتے اور لفظ رکھتے جائیے، یا انہی کو پھر سے سنیے۔ | सुनते-पढ़ते और लफ़्ज़ रखते जाइए, या इन्हीं को फिर से सुनिए।
+Put them all back | سب واپس رکھ دیجیے | सब वापस रख दीजिए
+The track is empty! | سب لفظ نکل گئے! | सब लफ़्ज़ निकल गए!
+You understood each of these in real talk. They still come back in Recall. | یہ سب آپ نے اصلی بات چیت میں سمجھ لیے۔ لیکن «یاد کیجیے» میں پھر بھی آئیں گے۔ | ये सब आपने असली बातचीत में समझ लिए। लेकिन “याद कीजिए” में फिर भी आएँगे।
+One word you kept, in a line somebody really said. | آپ کا رکھا ہوا ایک لفظ، کسی کی اصلی بات میں۔ | आपका रखा हुआ एक लफ़्ज़, किसी की असली बात में।
+%d words you kept, each in a line somebody really said. | آپ کے رکھے ہوئے %d لفظ، ہر ایک کسی کی اصلی بات میں۔ | आपके रखे हुए %d लफ़्ज़, हर एक किसी की असली बात में।
+They go round and round. When you catch a word and know it at once, take it out. Go on until none are left, today or another day. | یہ گھوم گھوم کر آتے رہیں گے۔ جو لفظ سنتے ہی سمجھ میں آ جائے، اسے نکال دیجیے۔ آج یا کسی اور دن، جب تک ایک بھی نہ بچے۔ | ये घूम-घूम कर आते रहेंगे। जो लफ़्ज़ सुनते ही समझ में आ जाए, उसे निकाल दीजिए। आज या किसी और दिन, जब तक एक भी न बचे।
+The last one | آخری لفظ | आख़िरी लफ़्ज़
+%d words left | %d لفظ باقی | %d लफ़्ज़ बाक़ी
+This recording can't be played. | یہ ریکارڈنگ چل نہیں رہی۔ | यह रिकॉर्डिंग चल नहीं रही।
+Which of your words is in this line? | اس بات میں آپ کا کون سا لفظ ہے؟ | इस बात में आपका कौन सा लफ़्ज़ है?
+Hear it again | پھر سے سنیے | फिर से सुनिए
+Taken out | نکالے ہوئے لفظ | निकाले हुए लफ़्ज़
+Put it back | واپس رکھیے | वापस रखिए
+What I'd like to say better, as I would say it: | جو میں بہتر کہنا {چاہتا/چاہتی} ہوں، اپنے لفظوں میں: | जो मैं बेहतर कहना {चाहता/चाहती} हूँ, अपने लफ़्ज़ों में:
+This time, say it like this | اس بار یوں کہیے | इस बार यूँ कहिए
+What you meant to say better | جو آپ بہتر کہنا {چاہتے تھے/چاہتی تھیں} | जो आप बेहतर कहना {चाहते थे/चाहती थीं}
+Listen for it below, the first time and this time. | نیچے سنیے، پہلی بار کیسے کہا اور اس بار کیسے۔ | नीचे सुनिए, पहली बार कैसे कहा और इस बार कैसे।
+Say one thing better | ایک بات اور اچھی طرح کہیے | एक बात और अच्छी तरह कहिए
+Pick a place where you got stuck or used English, and write how you'd say it now. One or two is enough. Then tell it all again. | جہاں آپ اٹکے یا انگریزی بولی، وہ جگہ چنیے اور لکھیے کہ اب کیسے کہیں گے۔ ایک دو کافی ہیں۔ پھر سب کچھ دوبارہ سنائیے۔ | जहाँ आप अटके या अंग्रेज़ी बोली, वह जगह चुनिए और लिखिए कि अब कैसे कहेंगे। एक-दो काफ़ी हैं। फिर सब कुछ दोबारा सुनाइए।
+Now tell it all again. You'll see this while you talk. | اب سب کچھ دوبارہ سنائیے۔ بولتے وقت یہ سامنے رہے گا۔ | अब सब कुछ दोबारा सुनाइए। बोलते वक़्त यह सामने रहेगा।
+How I'd say it now | اب میں یوں کہوں | अब मैं यूँ कहूँ
+One more, if you like | چاہیں تو ایک اور | चाहें तो एक और
