@@ -134,6 +134,37 @@ class DownloadsTest {
         assertEquals(4, r.here.size)
     }
 
+    @Test fun askingForOnePackOnMobileDataLeavesTheRestHeld() {
+        cutShort()
+        val r = Rig(wifi = false); r.d.stop(r.d.queued.filter { it.id == "c" })
+        r.d.get(r.d.left.filter { it.id == "c" })
+        assertEquals(listOf("c"), r.here); assertEquals(listOf("a", "b", "d"), r.d.wanted); assertFalse(r.d.running); assertNull(r.d.problem)
+        r.d.go(); assertEquals(4, r.here.size, "Continue asks for all of them")
+    }
+
+    @Test fun askingForOnePackDuringARunLeavesTheRestHeld() {
+        val r = Rig(bundled = list) { if (it == "a") { onMobile = true; d.get(d.left.filter { o -> o.id == "c" }) } }
+        r.d.get(r.d.left.filter { it.id != "c" })
+        assertEquals(listOf("a", "c"), r.here); assertEquals(listOf("b", "d"), r.d.wanted); assertFalse(r.d.running); assertNull(r.d.problem)
+    }
+
+    @Test fun aFailureAskedForOnMobileDataIsToldAndOnlyItIsTriedAgain() {
+        cutShort()
+        var once = false
+        val r = Rig(wifi = false) { if (it == "c" && !once) { once = true; d.wake(false, emptySet()) }; if (it == "c") bad += it }
+        r.d.stop(r.d.queued.filter { it.id == "c" }); r.d.get(r.d.left.filter { it.id == "c" })
+        assertEquals(listOf("catalog.json", "c", "c"), r.asked); assertFalse(r.d.running); assertEquals(Packs.FAILED, r.d.problem)
+    }
+
+    /** What was stopped has to be asked for again. */
+    @Test fun stoppingAPackTakesBackItsUseOfMobileData() {
+        val r = Rig(wifi = false, bundled = list) {
+            if (it == "a") { val b = d.left.filter { o -> o.id == "b" }; d.stop(b); onMobile = false; d.get(b); onMobile = true }
+        }
+        r.d.get(r.d.left.take(2))
+        assertEquals(listOf("a"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running)
+    }
+
     /** With each phone's own threads. */
     @Test fun theQueueRunsInTheBackground() {
         val r = Rig(bundled = list, background = ::inBackground); r.d.get(r.d.left)

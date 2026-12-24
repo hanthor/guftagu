@@ -1,5 +1,9 @@
 package app.guftagu
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
 /** Where the list of packs is. The same as `guftagu.catalog` in gradle.properties, which Android is built with. */
 const val CATALOG = "https://raw.githubusercontent.com/hanthor/guftagu/main/library/catalog.json"
 
@@ -14,4 +18,9 @@ class Connection(connected: Boolean, expensive: Boolean, constrained: Boolean) {
         /** Also what is known before the phone has said anything. */
         val NONE = Connection(connected = false, expensive = false, constrained = false)
     }
+}
+
+/** The connection as last heard of. A screen that has read it is drawn again when it changes. */
+class Followed {
+    var now by mutableStateOf(Connection.NONE)
 }
