@@ -34,7 +34,7 @@ private object Files {
     val noPacks = NSTemporaryDirectory().toPath() / "guftagu-no-packs"
 }
 
-/** The shared screens on an iPhone, as NavigationTest goes through them on the JVM. The Back button is pressed; the swipe from the edge needs the app itself. */
+/** The shared screens on an iPhone, as NavigationTest goes through them on the JVM. The Back button is pressed; iosApp/iosAppUITests swipes from the edge in the app itself. */
 @OptIn(ExperimentalTestApi::class)
 class PracticeIosTest {
     private val content = Files.content
