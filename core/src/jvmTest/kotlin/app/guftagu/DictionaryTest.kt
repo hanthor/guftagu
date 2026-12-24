@@ -55,7 +55,7 @@ class DictionaryTest {
 
     @Test fun formsAreShownOnce() {
         val f = find("خوشی", "ख़ुशी")!!; val shown = f.part.shown(f.head.line)
-        assertTrue("ख़ुशियां" in shown && "खुशियां" !in shown && "खुशी" !in shown, "$shown")
+        assertTrue("ख़ुशियां" in shown && "खुशियां" !in shown && "खुशी" !in shown && "ख़ोशियां" !in shown, "$shown")
         assertTrue(book.heads.none { h -> h.parts.any { p -> p.shown(h.line).size > 6 } })
     }
 

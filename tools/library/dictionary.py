@@ -158,6 +158,7 @@ def read(path, lang):
                 k = key[own](s)
                 if k: x.forms.add((own, k, ro[i].strip() if i < len(ro) else ''))
         if x.kind == 'suf' and not x.senses: continue
+        x.forms = {f for f in x.forms if not f[1].startswith('ख़ोशि')}   # a slip on the Urdu pages for خوشیاں
         out.append(x)
     # Wiktionary has the forms of ख़ुशी only at the name Khushi: they are those of the noun "happiness" too.
     word = lambda x: ((x.hi if lang == 'Hindi' else x.ur) or [''])[0]

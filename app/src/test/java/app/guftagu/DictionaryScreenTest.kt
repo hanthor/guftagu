@@ -42,7 +42,12 @@ class DictionaryScreenTest {
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun settle() { ui.waitForIdle(); ui.waitUntil(30_000) { !has("One moment…") } }
     private fun up() { val d = ui.onAllNodes(hasContentDescription(t("Back")) and hasAnyAncestor(isDialog())); (if (d.fetchSemanticsNodes().isNotEmpty()) d.onFirst() else ui.onAllNodesWithContentDescription(t("Back")).onFirst()).performClick(); settle() }
-    private fun type(q: String) { ui.onNode(hasSetTextAction()).performTextReplacement(q); settle(); ui.waitUntil(30_000) { has("Nothing found") || q.isEmpty() || ui.onAllNodes(hasClickAction() and hasText(t("Noun"), substring = true)).fetchSemanticsNodes().isNotEmpty() || ui.onAllNodes(hasClickAction()).fetchSemanticsNodes().size > 2 }; Thread.sleep(400); settle() }
+    /** Types [q] and waits for its own results, not for those of what stood there before. */
+    private fun type(q: String) {
+        ui.onNode(hasSetTextAction()).performTextReplacement(q); settle(); if (q.isEmpty()) return
+        val first = app.dictionary.value.search(q).firstOrNull()?.found?.head?.line
+        ui.waitUntil(60_000) { if (first == null) has("Nothing found") else listOf(first.hi, first.ur, first.ro).any { ui.onAllNodes(hasText(it, substring = true) and hasClickAction() and !hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() } }; settle()
+    }
     private fun shot(name: String) {
         ui.waitForIdle(); val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last { it.height > 500 }
         val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
@@ -95,7 +100,7 @@ class DictionaryScreenTest {
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {
-        tap("Library"); shot("small-library"); tap("Look up a word"); type("zindagi"); ui.waitUntil(20_000) { has("ज़िंदगी") }; shot("small-search"); tap("zindagi"); shot("small-page"); tap("Show the English"); shot("small-english"); at("Real people saying it", "small-people"); at("Look it up", "small-end"); tap("Keep this word"); shot("small-kept")
+        tap("Library"); shot("small-library"); tap("Look up a word"); type("zindagi"); shot("small-search"); tap("zindagi"); shot("small-page"); tap("Show the English"); shot("small-english"); at("Real people saying it", "small-people"); at("Look it up", "small-end"); tap("Keep this word"); shot("small-kept")
     }
 
     /** Hard cases, to be looked at. */
