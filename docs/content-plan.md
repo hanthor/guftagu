@@ -40,23 +40,59 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-On 22 December 2026 the 15 packs hold 1,253 recordings, 24.3 hours. The thinnest units:
+On 24 December 2026 there are 43 packs: 15 published ones, and 28 built in the second round that wait to be published. **Nobody has listened to the new ones.**
 
-| Unit | Checked | Library | Left in the archives, before the sound check |
+| | Published | New | Together |
+|---|---|---|---|
+| Recordings | 1,253 | 3,291 | 4,544 |
+| Hours | 24.3 | 43.4 | 67.7 |
+| Need 900 words or fewer, and last 5 to 30 seconds | 21 | 1,033 | 1,054 |
+| Two people talking | 136 | 498 | 634 |
+| Filed as Hindi | 136 | 1,351 | 1,487 |
+| of those, leaning to Hindi words | 0 | 227 | 227 |
+| Size | 304 MB | 547 MB | 850 MB |
+
+Library recordings in each unit:
+
+| Unit | Checked | Library before | With the new packs |
 |---|---|---|---|
 | Come in, sit down | 1 | 0 | 0 |
+| And then what happened | 3 | 167 | 558 |
+| Rivers, weather, seasons | 2 | 108 | 279 |
+| Out in the city | 1 | 139 | 548 |
+| What's cooking | 3 | 140 | 536 |
+| In the bazaar | 1 | 161 | 635 |
+| How are you feeling? | 1 | 33 | 232 |
+| House and home | 0 | 95 | 609 |
 | Hearts and quarrels | 0 | 0 | 0 |
-| How are you feeling? | 1 | 33 | 58 |
-| Leaving, slowly | 0 | 42 | 88 |
-| With respect, I disagree | 1 | 80 | 136 |
+| With respect, I disagree | 1 | 80 | 218 |
+| A more beautiful Urdu | 0 | 152 | 591 |
+| Leaving, slowly | 0 | 42 | 153 |
+| Whole conversations | 1 | 136 | 185 |
 
-The first two can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Every other unit now has over 30 library recordings, so checked recordings are the next gap.
+Hearts and quarrels, and Come in, sit down, can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Checked recordings are the next gap everywhere else.
 
 ## Where more comes from
 
-Part of IndicVoices has been surveyed: archives `v1`, `v2`, `v4` and `v5`, not all to the end. Beyond the packs they hold about 2,800 recordings that pass the filter on their transcripts, 56 hours. Many of those will fail on noise, which is only judged at harvest. By far the largest archive, `v3` (61 GB), hasn't been surveyed.
+Each archive below was read to its end on 23 and 24 December 2026, without keeping it. "Kept" passed the filters on words and sound.
 
-**The Hindi archives** hold everyday Hindustani too, filed as Hindi. The packs with `-hindi` in their id came from `v5` and `v6`, keeping people from Lucknow, Hardoi, Sitapur, Ayodhya and New Delhi: 136 recordings passed. Both archives are now used up for those places; they also hold many people from Azamgarh, Mau, Pratapgarh, Bihar, Madhya Pradesh and Rajasthan. The filter drops formal Hindi, by the share of words Urdu doesn't know. Hindi `v1` to `v4` haven't been harvested.
+| Archive | Size | Unscripted | Kept | Who is in it |
+|---|---|---|---|---|
+| Urdu `v3` | 61 GB | 11,693, 210 hours | 3,252, 75 hours | Delhi, Hyderabad, western and eastern UP, Purnia and Saharsa, Nashik, 226 from Lucknow |
+| Hindi `v1` | 14 GB | 4,072, 62 hours | 1,004, 21 hours | Jaipur, Jodhpur, Karauli, Sonbhadra |
+| Hindi `v2` | 18 GB | 4,480, 71 hours | 994, 20 hours | Bhopal, Jodhpur, Sonbhadra, Mirzapur |
+| Hindi `v3` | 55 GB | 8,952, 221 hours | 2,596, 79 hours | Jabalpur, Ujjain, Betul, Gwalior, Prayagraj, Jaunpur, Varanasi |
+| Hindi `v4` | 42 GB | 4,812, 181 hours | 1,416, 58 hours | Hoshangabad, Ghazipur, Chandauli, Begusarai, Samastipur, 54 from Lucknow |
+
+A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hindi archives nearly three hours.
+
+**What these five don't have:** nobody from Mumbai, and nobody from Ayodhya or Sitapur. Balrampur and Pratapgarh are the only other Awadh districts with more than a few people. The published packs from Hindi `v5` and `v6` already use those archives' people from Lucknow, Hardoi, Sitapur, Ayodhya and New Delhi.
+
+**What is still there:** archives `v1`, `v2`, `v4` and `v5` in Urdu hold about 2,800 recordings beyond the packs that pass on their transcripts, 56 hours; many will fail on noise, and those four archives weren't all read to the end. Of what we kept this time, about a sixth of the hours went into packs. The rest was mostly passed over by the stricter word and privacy checks, or because its topic, place or speaker already had enough.
+
+**Calls are the best find.** The dataset notes the two parts people were given, such as customer and tailor, or doctor and patient. `choose.py` puts each call in the unit it's about: plumbers and tailors in House and home, shops in the bazaar, doctors under health, job interviews under work. Calls about police, politics, law, loans and insurance are left out.
+
+**Thin interests stay thin.** Really about work, by the telling words in [the learning review](learning-review.md): 24 new ones. Love and marriage: 24. Religion wasn't harvested, because it needs a person's check.
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
 
@@ -66,10 +102,13 @@ Every pack is titled with the place its speakers are from, and **Library → Mor
 
 | Place | Where it stands |
 |---|---|
-| Lucknow | 384 recordings, 7.4 hours |
-| Delhi | 226 recordings, 3.5 hours |
-| Hyderabad | 92 recordings, 1.4 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
-| Mumbai | **No source yet.** The archives surveyed so far have Maharashtra speakers only from Nashik, which isn't Mumbai's speech, so they shouldn't carry its name. The biggest archive, `v3`, hasn't been surveyed |
+| Lucknow | 384 recordings, 7.4 hours, and 68 new ones, 0.9 hours |
+| Delhi | 226 recordings, 3.5 hours, and 606 new ones, 7.2 hours |
+| Hyderabad | 92 recordings, 1.3 hours, and 220 new ones, 2.7 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
+| Mumbai | **No source yet.** Nobody from Mumbai turned up in any archive read so far; four older Urdu ones weren't all read to the end. The only Maharashtra speakers are from Nashik, which isn't Mumbai's speech, so their packs say Maharashtra |
+| Maharashtra, Madhya Pradesh, Rajasthan | New: 129, 318 and 249 recordings. The last two are filed as Hindi |
+
+**Hindi or Urdu:** the app knows a Hindi pack by `-hindi` in its id. The new `-hindi-formal` packs hold speech with plenty of Hindi words (samay, vyavsaay, parivaar), for people who hear that around them. `-easy` packs hold only short stretches in very common words.
 
 A place says where someone lives, not how they speak. IndicVoices speakers often answer formally, so a pack may hold little of what makes Hyderabadi or Bambaiya Hindi distinct. To teach a dialect properly each one also needs:
 
@@ -101,7 +140,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 ## More sources, and more languages
 
-**We have used a small part of IndicVoices.** The packs hold 24 hours. The Urdu archive `v3` (61 GB) and the Hindi archives `v1` to `v4` haven't been harvested, and need no permission or new code. That comes before any new source. After it, Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
+**IndicVoices has given most of what it can** for these places. The next source is Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
 
 **NCERT textbooks and activities can't be imported.** The books forbid republication without written permission, and [DIKSHA](https://diksha.gov.in/about-us/), the government's site for them, puts textbooks under CC BY-NC-ND and most other material under CC BY-NC-SA. We take nothing non-commercial. Single videos on DIKSHA carry their own licence, and many in Hindi and Urdu say CC BY 4.0, so they could be used one at a time. A search found about 51,000 Hindi and 4,800 Urdu videos. They are mostly teachers explaining a lesson, which is not the talk we are short of, and nobody has listened to a sample yet. [NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
 
@@ -125,15 +164,15 @@ To add a show, use its official page, check the link opens, and say honestly how
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
-2. **Survey an archive** without keeping it: `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`. Then `coverage.py packs found.tsv` shows what it could add to each unit.
-3. **Harvest for those units:** `harvest.py indicvoices - … --unit nature --unit health`.
-4. **Listen to a sample.** Play ten from each new pack. Put the ids of bad ones in a `--skip` file and harvest again.
+2. **Collect from an archive** in one pass: `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py collect <folder> [<nastaliq model> <most of one kind>]`. It keeps the sound of whatever passes, a few gigabytes at most, and lists the rest.
+3. **Choose:** `python3 tools/library/choose.py <published packs> <folder>... --model … --round 5 --list picks.tsv`, read the list, then run it again with `--out dist`. `coverage.py` on the result shows what each unit gained.
+4. **Listen to a sample.** Play ten from each new pack. Put the ids of bad ones in a `--skip` file and choose again.
 5. **Publish** as in [LIBRARY.md](../LIBRARY.md#making-packs). Phones see the new packs without an app update.
 6. **Promote a few.** Take the best two or three into `voices.src.txt` with questions, vocabulary and English.
 
 ## Order of work
 
-1. **Survey `v3`** and harvest what it adds, including any Mumbai speakers. No new code or permission is needed.
+1. **Listen to the new packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the new Urdu recordings, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
 3. **Let listeners report a bad recording** and rate how hard it was. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
 4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.

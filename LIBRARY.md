@@ -8,7 +8,7 @@ Figures are from the sources linked, looked up in December 2026.
 
 | Source | What it holds | Licence | Verdict |
 |---|---|---|---|
-| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow, the rest of UP, Delhi, Hyderabad and Bihar are covered; no Mumbai speakers found yet |
+| [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) (AI4Bharat), Urdu | Unscripted answers and two-sided phone calls, transcribed, tagged by district. About 128 GB of Urdu archives, freely downloadable | CC BY 4.0 | **In use.** Lucknow, the rest of UP, Delhi, Hyderabad and Bihar are covered; Hindi archives add Madhya Pradesh and Rajasthan; no Mumbai speakers in any archive read so far |
 | [Project Vaani](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) (IISc, ARTPARK, Google) | About 31,000 hours of people describing pictures, 165 districts, about 2,100 hours transcribed ([paper](https://arxiv.org/html/2603.28714v3)) | CC BY 4.0 | **Best next step.** You must accept its terms on Hugging Face with your own account first |
 | [Common Voice](https://mozilladatacollective.com/datasets/cmu5x1w3400cyo107st8cgsoq) Urdu | About 295 hours, 80 validated; single sentences read aloud | CC0 | Good for short drills, not for listening practice |
 | FLEURS Urdu | Short read sentences | CC BY 4.0 | As above |
@@ -28,6 +28,7 @@ You need Python 3 with numpy, and ffmpeg.
    To see what an archive holds before harvesting, `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py survey found.tsv`, then `python3 tools/library/coverage.py <folder of packs> found.tsv`. [The content plan](docs/content-plan.md) explains how to choose.
    `--title` is the place the speakers are from. The app gives each place its own on/off switch, so don't mix places in one pack.
    **Recordings filed as Hindi** work too (`v1_Hindi_train.tgz` to `v6`). They come with Devanagari, so the Urdu script is made instead: build its model once with `nastaliq.py build model.pickle <folder of packs> nastaliq.pickle`, then add `--nastaliq nastaliq.pickle`. Recordings where over 6% of the words have no known Urdu spelling are skipped, which leaves out formal Hindi and regional languages.
+   **For a whole archive,** `harvest.py collect` keeps everything worth choosing from in one pass, and `choose.py` then makes the packs: easy stretches for beginners, thin units and calls first, no one speaker too often, and nothing that seems to name a private person. [The content plan](docs/content-plan.md#the-routine-for-each-round) has the commands. `python3 -m pytest tools/library` checks its rules.
 3. **Correct words.** Add wrong spellings to `tools/library/spellings.txt`, then `harvest.py retext model.pickle dist/*.zip`.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
@@ -38,7 +39,7 @@ For another dataset, write a reader like `indicvoices()` in `harvest.py`; the re
 
 ## What gets left out
 
-Read-aloud items, noisy or clipped sound, long silences, recordings that spell out numbers, bank and ID services, and anything touching religion, law, government, news or a list of sensitive words. The filter is automatic: **nobody has listened to every pack recording**.
+Read-aloud items, noisy or clipped sound, long silences, recordings that spell out numbers, bank and ID services, and anything touching religion, law, government, news or a list of sensitive words. `choose.py` also leaves out full names, phone numbers, addresses, and answers that sound read or learnt. The filter is automatic: **nobody has listened to every pack recording**.
 
 ## Pack format
 

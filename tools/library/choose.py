@@ -8,14 +8,15 @@ It prefers, in this order: short stretches in very common words, the units and i
 errands, and then variety of topic and speaker. Packs are named <place>-<round>, with -easy for the first kind and -hindi for
 recordings filed as Hindi; -hindi-formal ones lean to Hindi vocabulary. The app tells a Hindi pack by "-hindi" in its id.
 """
-import argparse, collections, concurrent.futures, glob, hashlib, json, os, re, sys, tempfile, zipfile
+import argparse, collections, concurrent.futures, glob, hashlib, json, os, re, subprocess, sys, tempfile, zipfile
+import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import coverage, devanagari, harvest, nastaliq
 
 EASY = 900                                             # an easy recording needs no more of the commonest words than this
 AWADH = {'Ayodhya','Hardoi','Sitapur','Barabanki','Ambedkar Nagar','Sultanpur','Amethi','Raebareli','Rae Bareli','Unnao','Lakhimpur Kheri','Kheri','Gonda','Bahraich','Shravasti','Balrampur','Pratapgarh','Kanpur Nagar','Kanpur'}
 PLACES = ('Lucknow', 'Delhi', 'Hyderabad', 'Uttar Pradesh', 'Bihar')   # already have packs
-SPEECH = {'Uttar Pradesh': 750, 'Bihar': 200, 'Bihar Hindi': 80, 'Madhya Pradesh Hindi': 220, 'Uttar Pradesh Hindi': 600}          # most new recordings from a wide area, on each side; cities take all that's good
+SPEECH = {'Uttar Pradesh': 750, 'Bihar': 200, 'Bihar Hindi': 80, 'Madhya Pradesh Hindi': 320, 'Rajasthan Hindi': 250, 'Uttar Pradesh Hindi': 700}          # most new recordings from a wide area, on each side; cities take all that's good
 
 # What a call is about, from the parts the two people were given. The rest stay "Phone call".
 ERRANDS = [('Health', 'doctor|patient|nurse|dentist|medical shop|optom|yoga instr|healthcare'),
@@ -26,7 +27,7 @@ ERRANDS = [('Health', 'doctor|patient|nurse|dentist|medical shop|optom|yoga inst
            ('Nature and farming', 'farm|agri|dairy|paddy|nursery'), ('Things people bought', 'customer|shopper|buyer|wholesel|seller')]
 # Law, police, religion, politics and money services want a person's judgement, on a call as elsewhere.
 UNFIT_CALL = re.compile('police|minist|misnist|public rep|advocate|insurance|bank|loan|government|wine|village|villager|ngo|massage|reporter|exchange|serviceman|psycholog|counsel', re.I)
-UNFIT = re.compile(r'\b(سرکار|سرکاری|حکومت|وزیر|منتری|ووٹ|ووٹر|الیکشن|چناؤ|پارٹیاں|سیاست|سیاسی|عدالت|پولیس|تھانے|مقدمہ|جیل|قانون|دہشت|فساد|دنگا|دنگے|جنگ|بم|لڑائی|مذہب|مذہبی|دھرم|دھارمک|اسلام|مسلم|مسلمان|عیسائی|سکھوں|ہندو|ہندوؤں|قرآن|حدیث|نماز|نبی|رسول|پیغمبر|مسجد|مدرسہ|مدرسے|مندر|مندروں|پوجا|بھگوان|شیو|کرشن|گنگا جی|ذات|طلاق|کینسر|ایڈز|مر گئے|مر گیا|مر گئی|موت|لاش|خون|جنسی|سیکس|عصمت|شراب|دارو|نشہ|نشے|سگریٹ|جوا|بیڑی|گٹکا|جہیز|دھرنا|بیف|بڑے کا گوشت|آدھار|اکاؤنٹ|بینک|لون)\b')
+UNFIT = re.compile(r'\b(سرکار|سرکاری|حکومت|وزیر|منتری|ووٹ|ووٹر|الیکشن|چناؤ|پارٹیاں|سیاست|سیاسی|عدالت|پولیس|تھانے|مقدمہ|جیل|قانون|دہشت|فساد|دنگا|دنگے|جنگ|بم|لڑائی|مذہب|مذہبی|دھرم|دھارمک|اسلام|مسلم|مسلمان|عیسائی|سکھوں|ہندو|ہندوؤں|قرآن|حدیث|نماز|نبی|رسول|پیغمبر|مسجد|مدرسہ|مدرسے|مندر|مندروں|پوجا|بھگوان|شیو|کرشن|گنگا جی|ذات|طلاق|کینسر|ایڈز|مر گئے|مر گیا|مر گئی|موت|لاش|خون|جنسی|سیکس|عصمت|شراب|دارو|نشہ|نشے|سگریٹ|جوا|بیڑی|گٹکا|جہیز|دھرنا|بیف|بڑے کا گوشت|آدھار|اکاؤنٹ|بینک|لون|حضرت|کلمہ|درگاہ|مزار|چرچ|ظالموں|ایم ایل اے|ایم پی|پردھان)\b')
 ADDRESS = re.compile(r'(مکان|گلی|ہاؤس|فلیٹ|پلاٹ|بلڈنگ|روم|وارڈ|گھر|موبائل|فون|کانٹیکٹ|رول) نمبر|نمبر (ہے|میرا|نوٹ|لکھ)|پن کوڈ|ای میل|ڈاٹ کام|\d{5,}')
 DIGITS = harvest.NUMBERS | set('دس گیارہ بارہ تیرہ چودہ پندرہ سولہ سترہ اٹھارہ انیس بیس اکیس بائیس تئیس چوبیس پچیس تیس چالیس پچاس ساٹھ ستر اسی نوے نائن ایٹ سیون سکس فائیو فور تھری ٹو ون'.split())
 SURNAMES = set('خان شرما ورما سنگھ یادو کمار کماری دیوی گپتا مشرا تیواری تواری پانڈے پانڈیہ شکلا دوبے چوبے ترپاٹھی چودھری چوہدری انصاری صدیقی قریشی شیخ سید علی احمد حسین عالم خاتون بیگم رضا حیدر فاطمہ پٹیل پاٹل جوشی سکسینہ سریواستو شریواستو اگروال جین راٹھور چوہان ٹھاکر موریہ کشواہا پرساد جھا سنہا بانو پروین محمد مرزا بیگ ملک نقوی رضوی زیدی عثمانی فاروقی ہاشمی عباسی میینا مینا'.split())
@@ -85,7 +86,8 @@ def easy(r):
             part = S[i:j+1]; text = [w for x in part for w in words(x[3])]
             if long < 6 or len(text) < 14 or j == i and len(text) < 18 or not text or text[-1] in HANGS: continue
             if j + 1 < len(S) and S[j+1][0] - S[j][1] < .3: continue
-            if r.roles and len({x[2] for x in part}) < 2 or len(set(text)) < len(text) * .45: continue
+            if r.roles and len({x[2] for x in part}) < 2 or len(set(text)) < len(text) * .5: continue
+            if not r.roles and sum(text[k:k+2] in (text[k+1:k+3], text[k+2:k+4], text[k+3:k+5]) for k in range(len(text) - 3)) > 1: continue   # stumbling
             if sum(max(0, b[0] - a[1]) for a, b in zip(part, part[1:])) > long * .35: continue
             n = need(part)
             # The start of a recording makes most sense on its own, and 12 to 25 seconds is worth more than 6.
@@ -108,12 +110,21 @@ def about(r):
     w = [x for s in r.segments for x in words(s[3])]
     return [k for k, v in INTEREST.items() if sum(x in v for x in w) >= 3 and len({x for x in w if x in v}) > 1]
 
+def sound(path, long, lines):
+    """What's wrong with a finished recording, judged without listening: its length, or lines of text over silence. Transcripts are sometimes timed past the end of the sound."""
+    a = np.frombuffer(subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', path, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout, np.int16).astype(float)
+    if abs(len(a) / 8000 - long) > .3 or long < 5: return 'length'
+    level = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1) if len(x) else 0
+    return 'lines without sound' if sum(level(a[int(s * 8000):int(e * 8000)]) < level(a) - 22 for s, e in lines) > .2 * len(lines) else ''
+
 def main():
     ap = argparse.ArgumentParser(); add = ap.add_argument
-    add('packs'); add('folders', nargs='+'); add('--model', required=True); add('--nastaliq'); add('--out', default='dist'); add('--list'); add('--round', default='3')
+    add('packs'); add('folders', nargs='+'); add('--model', required=True); add('--nastaliq'); add('--out', default='dist'); add('--list'); add('--round', default='4', help='goes in the pack names; must be new, as published packs never change')
     add('--skip', default=''); add('--minutes', type=int, default=1500, help='most new minutes, easy ones aside')
     o = ap.parse_args(); model = devanagari.load(o.model); why = collections.Counter()
     if o.nastaliq: harvest.NASTALIQ = nastaliq.load(o.nastaliq)
+    old = {json.loads(zipfile.ZipFile(z).read('pack.json'))['id'] for z in glob.glob(o.packs + '/*.zip')}
+    if any(re.search(rf'-{o.round}(-\d+)?$', x) for x in old): sys.exit(f'Packs of round {o.round} are published already; choose another --round.')
     seen = {i for i, _, _ in coverage.held(o.packs)} | set(open(o.skip).read().split() if o.skip else [])
     pool = []
     for folder in o.folders:
@@ -129,7 +140,8 @@ def main():
                 if UNFIT_CALL.search(parts): why['a subject for a person to judge'] += 1; continue
                 r = r._replace(topic=next((t for t, w in ERRANDS if re.search(w, parts)), 'Phone call'))
             if recited(r, ' '.join(x['text'] for m in f['metas'] for x in m['verbatim'])): why['likely read or learnt'] += 1; continue
-            r = harvest.solid(r); short = easy(r); kind = 'easy' if short else ''
+            # Hindi from Bihar often follows the grammar of its own languages: worth hearing, but not to begin with.
+            r = harvest.solid(r); short = easy(r) if not (hindi and r.state == 'Bihar') else None; kind = 'easy' if short else ''
             if short: r = short
             else:
                 bad = harvest.good(r, False)
@@ -137,6 +149,7 @@ def main():
                 i = int(ident[1:5], 16) % 5
                 r = harvest.excerpt(r, (40, 75, 110, 150, 180)[i])
                 if r.segments[-1][1] - r.segments[0][0] < 12: why['too short to follow'] += 1; continue
+                if r.segments[-1][1] - r.segments[0][0] > 240: why['no pause to stop at'] += 1; continue
                 if not fit(r.segments): why['private or sensitive'] += 1; continue
             formal = 0
             if hindi: formal = harvest.NASTALIQ.text(' '.join(s[4] for s in r.segments))[1]
@@ -163,7 +176,7 @@ def main():
     pool.sort(key=lambda c: (-c['base'], c['id']))
     for c in pool:
         r = c['r']; side = 'hindi' if c['hindi'] else 'urdu'; key = (c['title'], side, c['kind'], r.topic)
-        cap = 25 if c['kind'] == 'easy' else 30 if c['kind'] == 'formal' else 35
+        cap = (14 if c['hindi'] else 25) if c['kind'] == 'easy' else 30 if c['kind'] == 'formal' else 35
         if any(speakers[w] >= (30 if c['title'] in ('Lucknow', 'Mumbai') or r.district in AWADH else 12 if c['title'] in ('Hyderabad', 'Delhi') else 8) for w in c['who'] if w): why['speaker full'] += 1; continue
         if like[key] >= cap: why['topic full'] += 1; continue
         if places[c['title'], side] >= SPEECH.get(c['title'] + (' Hindi' if c['hindi'] else ''), 150 if c['title'] not in ('Lucknow', 'Delhi', 'Hyderabad', 'Mumbai') else 9999): why['place full'] += 1; continue
@@ -183,6 +196,8 @@ def main():
     groups = collections.defaultdict(list)
     for c in picked:
         ident, text, unknown = harvest.block(c['r'], *c['cut'], model)
+        bad = sound(c['file'], c['cut'][1] - c['cut'][0], [tuple(map(float, re.findall(r'[\d.]+', l)[:2])) for l in text.split('\n') if l[0] == '='])
+        if bad: print('left out', ident, bad); continue
         name = c['title'].lower().replace(' ', '-') + ('-hindi' if c['hindi'] else '') + ('-' + c['kind'] if c['kind'] else '') + '-' + o.round
         groups[name, c['title'], c['hindi']].append((c['cut'][1] - c['cut'][0], ident, text, c['file']))
     for (name, place, hindi), clips in sorted(groups.items()): harvest.write(clips, name, place, hindi, o.out)

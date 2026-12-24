@@ -1170,3 +1170,37 @@ Nobody says this in the recordings on your phone. Download more in the Library t
 Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+# Places of the December 2026 harvest: districts and states of new recordings
+Rajasthan | راجستھان | राजस्थान
+Madhya Pradesh | مدھیہ پردیش | मध्य प्रदेश
+Ballia | بلیا | बलिया
+Muzaffarpur | مظفرپور | मुज़फ़्फ़रपुर
+Sonbhadra | سون بھدر | सोनभद्र
+Ghazipur | غازی پور | ग़ाज़ीपुर
+Chandauli | چندولی | चंदौली
+Jaunpur | جونپور | जौनपुर
+Varanasi | وارانسی | वाराणसी
+Prayagraj | پریاگ راج | प्रयागराज
+Bhadohi | بھدوہی | भदोही
+Pratapgarh | پرتاپ گڑھ | प्रतापगढ़
+Jaipur | جے پور | जयपुर
+Jodhpur | جودھپور | जोधपुर
+Karauli | کرولی | करौली
+Bharatpur | بھرت پور | भरतपुर
+Nagaur | ناگور | नागौर
+Bhopal | بھوپال | भोपाल
+Gwalior | گوالیار | ग्वालियर
+Jabalpur | جبل پور | जबलपुर
+Ujjain | اجین | उज्जैन
+Betul | بیتول | बैतूल
+Balaghat | بالا گھاٹ | बालाघाट
+Hoshangabad | ہوشنگ آباد | होशंगाबाद
+Seoni | سیونی | सिवनी
+Chhindwara | چھندواڑہ | छिंदवाड़ा
+Harda | ہردا | हरदा
+Katni | کٹنی | कटनी
+Narsinghpur | نرسنگھ پور | नरसिंहपुर
+Samastipur | سمستی پور | समस्तीपुर
+Begusarai | بیگوسرائے | बेगूसराय
+Vaishali | ویشالی | वैशाली
+Madhepura | مدھے پورہ | मधेपुरा
