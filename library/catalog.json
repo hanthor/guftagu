@@ -229,8 +229,8 @@
   }
  ],
  "titles": {
-  "version": 1,
+  "version": 2,
   "url": "titles.txt",
-  "sha256": "e07139c56c52ee437f028a95e05fa6f44a3a2f83cda387745ac368f4344bad46"
+  "sha256": "d6bf1b06c04e8c3e1b55c73e733d86fc849f124042a702d772748c7bacc61b73"
  }
 }

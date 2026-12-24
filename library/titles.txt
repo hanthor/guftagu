@@ -1404,7 +1404,7 @@ x7efd5cd5bb | health | Doctors, medicines and workers | ڈاکٹر، دوائی�
 xadc7ca66bd | travel,city | It takes fifty minutes now | اب پچاس منٹ لگیں گے | अब पचास मिनट लगेंगे
 x0459c5b317 | language | People drifting away from Urdu | اردو سے دور ہوتے لوگ | उर्दू से दूर होते लोग
 xfa92c6289a | food | Calling customer care | کسٹمر کیئر کو فون | कस्टमर केयर को फ़ोन
-xa09aefdc81 | food,health,family | Healthy food for my family | گھر والوں کے لیے اچھا کھانا | घर वालों के लिए अच्छा खाना
+xa09aefdc81 | food,health,family | Rotis for my family | اپنے گھر والوں کے لیے روٹی | अपने घर वालों के लिए रोटी
 x6ac00da95e | shopping | Think of it as your shop | آپ کی اپنی دکان ہے | आपकी अपनी दुकान है
 x2f6fcc771d | sport | Sport helps village people | گاؤں میں کھیل کے فائدے | गाँव में खेल के फ़ायदे
 x5586a449fa | travel | Two hundred fifty for the ride | جانے کے ڈھائی سو روپے | जाने के ढाई सौ रुपए
@@ -1478,7 +1478,7 @@ x4d1fd8408e | shopping | Hard to find in the market | جو مارکیٹ میں �
 x70b9777640 | food | Food for ten people | دس لوگوں کا کھانا | दस लोगों का खाना
 x97a2d62c19 | travel | A car from Delhi to Jaipur | دلی سے جے پور کی گاڑی | दिल्ली से जयपुर की गाड़ी
 x597707d5f4 | travel,family | Manali with the family | خاندان کے ساتھ منالی | ख़ानदान के साथ मनाली
-xf5847aa6f4 | home | We need water all day | دن بھر پانی کی ضرورت | दिन भर पानी की ज़रूरत
+xf5847aa6f4 | home | Water to bathe, cook and drink | نہانے، پکانے اور پینے کا پانی | नहाने, पकाने और पीने का पानी
 x2297ffbe43 | study,people | Teachers helping poor children | بچوں کی مدد کرنے والے ٹیچر | बच्चों की मदद करने वाले टीचर
 xf92296ee43 | sport | Scared of water and swimming | پانی اور تیرنے کا ڈر | पानी और तैरने का डर
 x70ee29bbb7 | sport,technology | Ludo is my favourite game | میرا پسندیدہ کھیل لوڈو | मेरा पसंदीदा खेल लूडो
@@ -1718,7 +1718,7 @@ xad0834c341 | family,sport | Play with children, not phones | بچوں کو مو
 x1b33ea43de | family,technology | Give children more of your time | بچوں کو زیادہ وقت دیجیے | बच्चों को ज़्यादा वक़्त दीजिए
 x5c0519c762 | study | I've read so many books | میں نے بہت کتابیں پڑھیں | मैंने बहुत किताबें पढ़ीं
 x833b9bd2ae | study | Helping the weaker children | کمزور بچوں پر زیادہ دھیان | कमज़ोर बच्चों पर ज़्यादा ध्यान
-xd640e2fd66 | art,shopping | Wedding photos and video | شادی کی فوٹو اور ویڈیو | शादी की फोटो और वीडियो
+xd640e2fd66 | art,shopping | A drone at the wedding | شادی میں ڈرون بھی ہوگا | शादी में ड्रोन भी होगा
 x5a04bad698 | study | Class times and fees | کلاس کا وقت اور فیس | क्लास का वक़्त और फ़ीस
 x3a035ba1e9 | travel | Paying for car and driver | گاڑی اور ڈرائیور کا خرچ | गाड़ी और ड्राइवर का ख़र्च
 x7ac310673e | shopping | Don't cancel, we'll come | پارسل آنے میں دیر | पार्सल आने में देर
@@ -2006,7 +2006,7 @@ x5547cf3314 | travel, technology | Can I pay you by phone? | فون سے ٹیک�
 x0404e7cb6b | shopping, work | Just five or ten minutes | بس پانچ دس منٹ لگیں گے | बस पाँच दस मिनट लगेंगे
 x7ad7fc285a | travel | Car from Aligarh to Delhi | علی گڑھ سے دہلی کی کار | अलीगढ़ से दिल्ली की कार
 x7cc42f6f19 | nature, faith! | Water is a gift from God | پانی اللہ کی دی ہوئی چیز | पानी अल्लाह की दी हुई चीज़
-xaa55fe2ad8 | home | We need water all day | دن بھر پانی کی ضرورت | दिन भर पानी की ज़रूरत
+xaa55fe2ad8 | home | Water is first for drinking | پانی سب سے پہلے پینے کے لیے | पानी सबसे पहले पीने के लिए
 x70d2953281 | sport, people | Childhood cricket with friends | بچپن میں دوستوں کے ساتھ کرکٹ | बचपन में दोस्तों के साथ क्रिकेट
 xbe10d1d58b | travel, family | The cost of a family trip | فیملی کے ساتھ سفر کا خرچ | फ़ैमिली के साथ सफ़र का ख़र्च
 x959e83ec5a | shopping | What are your shop's hours? | دکان کب تک کھلی رہتی ہے؟ | दुकान कब तक खुली रहती है?
@@ -2059,7 +2059,7 @@ x1e75ced362 | technology | Smartphones, good and bad | اسمارٹ فون کے 
 x457aed1dc4 | travel | Send the car to my house | گاڑی گھر کے سامنے بھیجیے | गाड़ी घर के सामने भेजिए
 xb9e801094b | food, travel | Ordering food on the train | ٹرین میں کھانے کا آرڈر | ट्रेन में खाने का ऑर्डर
 x6e0d2de420 | art, work | Sewing, embroidery and clay pots | سلائی، کڑھائی اور مٹی کے برتن | सिलाई, कढ़ाई और मिट्टी के बर्तन
-x329e0be3f5 | family | What makes me happy | ہمیں خوشی کب ہوتی ہے | हमें ख़ुशी कब होती है
+x329e0be3f5 | family | Happy when the children pass | بچے پاس ہوں تو خوشی | बच्चे पास हों तो ख़ुशी
 x835c3627da | shopping | Good quality and a discount | اچھی کوالٹی اور ڈسکاؤنٹ | अच्छी क्वालिटी और डिस्काउंट
 xbb55fe543b | music | Breath control in singing | گانے میں سانس کا خیال | गाने में साँस का ख़याल
 x6c01d668f7 | home, food | The pots in our kitchen | باورچی خانے کے برتن | बावर्चीख़ाने के बर्तन
@@ -2140,7 +2140,7 @@ x2c2e36b089 | health | Doctors who don't come daily | ڈاکٹر روز نہیں
 x6017b1faa9 | travel | Coming on the twenty-fifth | پچیس تاریخ کو آنا ہے | पच्चीस तारीख़ को आना है
 xb437e49b41 | travel | Come at seven, day after tomorrow | پرسوں سات بجے آ جائیے | परसों सात बजे आ जाइए
 xc468d29549 | people | They will move ahead | وہ آگے بڑھ جائیں گے | वो आगे बढ़ जाएँगे
-x27a325cdc0 | shopping, food | The price of fish | مچھلی کا دام | मछली का दाम
+x27a325cdc0 | shopping, food | Fish is cheaper at my place | ہمارے یہاں مچھلی سستی ہے | हमारे यहाँ मछली सस्ती है
 x42ec125e26 | health | Take medicine, you'll be fine | دوا لو، ٹھیک ہو جاؤ گے | दवा लो, ठीक हो जाओगे
 xa4d925ad98 | food | I can cook everything | میں سب کھانا بنا لیتی ہوں | मैं सब खाना बना लेती हूँ
 xb885992a14 | shopping, farming | I'm a farmer too, charge less | ہم بھی کسان ہیں، کم کیجیے | हम भी किसान हैं, कम कीजिए
@@ -2148,7 +2148,7 @@ x7921bf8e41 | study, work | Learning skills at school | اسکول سے ہی ک�
 x15b68d1284 | home, work | The work is still going on | کام ابھی چالو ہے | काम अभी चालू है
 x1501bfd8ab | sport | Playing together and winning | مل کر کھیلنا اور جیتنا | मिलकर खेलना और जीतना
 x54acde8d7e | sport | Playing cricket all day | دن بھر کرکٹ | दिन भर क्रिकेट
-xbde85ef91e | shopping, food | Which vegetables do you have? | کون کون سی سبزی ہے؟ | कौन-कौन सी सब्ज़ी है?
+xbde85ef91e | shopping, food | Only pointed gourd just now | ابھی صرف پرول ہے | अभी सिर्फ़ परवल है
 x6ab65eb1f5 | food, family | Many guests at our home | گھر پر بہت مہمان آئے ہیں | घर पर बहुत मेहमान आए हैं
 x796b76c665 | nature, city | No water in the river now | اب ندی میں پانی نہیں آتا | अब नदी में पानी नहीं आता
 x09be34c147 | health | Exercise and yoga | ورزش اور یوگا | वर्ज़िश और योगा
@@ -2237,7 +2237,7 @@ x6a56170e15 | travel, city | Bad roads and late vehicles | خراب روڈ او�
 xc7fb716a3d | travel | A car at eight a.m. | صبح آٹھ بجے کی گاڑی | सुबह आठ बजे की गाड़ी
 x78bb76e63a | sport, technology, health | Children and mobile games | بچے اور موبائل کے گیم | बच्चे और मोबाइल के गेम
 x50b5ad4cd1 | people, technology | People don't meet any more | لوگ اب کم ملتے ہیں | लोग अब कम मिलते हैं
-x2ecf41cd17 | travel, food | You're asking too much | آپ بہت مہنگا بتا رہے ہیں | आप बहुत महँगा बता रहे हैं
+x2ecf41cd17 | travel, food | A little off the food | کھانے پینے میں تھوڑا کم | खाने-पीने में थोड़ा कम
 x87c782341d | study | Please help me get one | کسی سے دلوا دیجیے | किसी से दिलवा दीजिए
 x3e4c78543e | nature, home | Flowers in the courtyard | آنگن میں پھول لگانا | आँगन में फूल लगाना
 x20e894b5de | study, technology | Online classes on the phone | فون پر آن لائن کلاس | फ़ोन पर ऑनलाइन क्लास

@@ -15,7 +15,7 @@ data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0,
 }
 
 /** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
-data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", val sink: (String) -> Float = { 0f }) {
+data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", /** Seconds beyond which recordings have been too long for them, as in [Ladder.limit]. */ val most: Float = Float.MAX_VALUE, val sink: (String) -> Float = { 0f }) {
     /** How far [c] is from suiting them, in seconds. Rare words put it off most; leaning to Urdu or Hindi only a little. A word or two alone is hardly listening. */
     fun miss(c: Clip): Float {
         val over = if (common.isEmpty()) 0f else c.need(common).toFloat() / words - 1
@@ -23,7 +23,7 @@ data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: M
         return abs(c.seconds - seconds) + (if (over > 0) 150 * over else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + (if (c.seconds < 5) 40 else 0) + sink(c.id)
     }
     /** Whether they'd manage [c]: few words beyond them, and not far longer than they're used to. */
-    fun suits(c: Clip) = (common.isEmpty() || c.need(common) <= words * 1.1f) && c.seconds in Content.SHORT..maxOf(20f, seconds * 2)
+    fun suits(c: Clip) = (common.isEmpty() || c.need(common) <= words * 1.1f) && c.seconds in Content.SHORT..maxOf(10f, minOf(maxOf(20f, seconds * 2), most))
     fun near(c: Clip) = place.isNotEmpty() && Places.of(c.sub) == place
     /** How [c] would feel to them now. */
     fun fit(c: Clip): Fit { val need = c.need(common)
@@ -52,10 +52,17 @@ object Ladder {
     fun aim(content: Content, library: List<Clip>, store: Store, reach: Boolean = true): Aim {
         val s = store.settings; val i = (if (s.level in 1..4) s.level else 3) - 1
         val clips = (content.clips + library).associateBy { it.id }
-        val words = store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).fold(START_WORDS[i]) { w, (id, h) -> guess(w, h.felt, clips[id], content.common) }
-        return Aim(goal(library, store.finished, store.heard, START_SECONDS[i]), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, Quality.sink(store, content.doubts))
+        var words = START_WORDS[i]; var top = Float.MAX_VALUE
+        store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).forEach { (id, h) -> clips[id]?.let { c -> top = limit(top, h.felt, c, c.need(content.common) <= words); words = guess(words, h.felt, c, content.common) } }
+        return Aim(minOf(goal(library, store.finished, store.heard, START_SECONDS[i]), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, Quality.sink(store, content.doubts))
     }
-    const val REACH = 1.4f
+    /** The length that was too long, thought to be [top] until now. Only a hard one whose words they [knew] says so, and nothing under 20 seconds is too long; each recording since that wasn't hard moves it on a little, and one as long moves it past. */
+    internal fun limit(top: Float, felt: Felt?, c: Clip, knew: Boolean): Float = when (felt) {
+        Felt.HARD -> if (knew) minOf(top, maxOf(20f, c.seconds * 0.9f)) else top
+        Felt.EASY, Felt.RIGHT -> if (top == Float.MAX_VALUE) top else maxOf(top * (if (felt == Felt.EASY) 1.03f else 1.01f), c.seconds * 1.1f)
+        null -> top
+    }
+    const val REACH = 1.25f
     private val START_WORDS = floatArrayOf(800f, 1500f, 2600f, 5000f)
     private val START_SECONDS = floatArrayOf(10f, 18f, 30f, 60f)
     /** How many common words the learner knows, thought to be [w] until they found [c] easy or hard. One that needs few words and was still hard says most, unless it was long. */

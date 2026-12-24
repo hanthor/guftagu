@@ -46,7 +46,7 @@ class Ear:
         size = [len(i) for i in want]
         return (-t.nn.functional.ctc_loss(t.from_numpy(lp)[:, None].expand(-1, len(want), -1), t.tensor(sum(want, [])), t.tensor([len(lp)] * len(want)), t.tensor(size), blank=self.m.blank, reduction='none')).tolist()
 
-def judged(folder, packs):
+def judged(folder, packs, done=()):
     """For each word with a twin: (pack, id, line, place, the line's words, likeliest twin, how much likelier the twin is)."""
     import numpy as np
     ear = Ear(folder)
@@ -54,7 +54,7 @@ def judged(folder, packs):
         z = zipfile.ZipFile(p); by = collections.defaultdict(list)
         for i, n, a, b, words in lines(z.read('clips.txt').decode('utf8')):
             at = [k for k, w in enumerate(words) if w in OTHERS]
-            if at: by[i].append((n, a, b, words, at))
+            if at and i not in done: by[i].append((n, a, b, words, at))
         for i, todo in by.items():
             x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '-', '-ar', '16000', '-ac', '1', '-f', 'f32le', '-'], input=z.read(i + '.ogg'), capture_output=True, check=True).stdout, np.float32)
             for n, a, b, words, at in todo:
@@ -74,9 +74,14 @@ def test(folder, packs):
         print(f'{w}: {len(v)} written, kept {1 - sum(wrong.values()) / len(v):.1%}, surely heard {sum(x[0] < -SURE for x in v) / len(v):.0%}', dict(wrong), flush=True)
 
 def find(folder, out, packs):
-    with open(out, 'w', encoding='utf8') as f:
-        for p, i, n, k, words, o, more in judged(folder, packs):
+    """Carries on where it stopped: the numbers in <fixes.tsv>.done have been listened to."""
+    done = set(open(out + '.done').read().split()) if os.path.exists(out + '.done') else set(); last = None
+    with open(out, 'a', encoding='utf8') as f, open(out + '.done', 'a') as d:
+        for p, i, n, k, words, o, more in judged(folder, packs, done):
+            if last and i != last: print(last, file=d, flush=True)
+            last = i
             if sure(words, k, more): print(i, n, k, words[k], o, f'{more:.1f}', sep='\t', file=f, flush=True)
+        if last: print(last, file=d)
 
 def apply(fixes, packs):
     want = collections.defaultdict(dict)
