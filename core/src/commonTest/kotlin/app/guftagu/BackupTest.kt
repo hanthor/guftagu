@@ -3,7 +3,7 @@ package app.guftagu
 import kotlinx.serialization.json.*
 import kotlin.test.*
 
-/** The backup format in docs/backup-format.md. These tests run the shared code on the JVM, in JavaScript and on an iPhone simulator, with the same file. They don't cover the iPhone app, which can't save or restore a backup yet. */
+/** The backup format in docs/backup-format.md. These tests run the shared code on the JVM, in JavaScript and on an iPhone simulator, with the same file. They don't cover the iPhone app's own buttons and file pickers for it. */
 class BackupTest {
     private val text = testFiles.getValue("backup-1.11.json")
     private val file = Json.parseToJsonElement(text).jsonObject

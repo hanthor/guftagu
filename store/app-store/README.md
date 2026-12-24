@@ -1,6 +1,6 @@
 # App Store files
 
-A draft of the text to paste into App Store Connect, made before there is an iPhone app. **Before submitting, compare every sentence with the finished app** and remove what it doesn't do. See [the epic](../../docs/iphone-epic.md), story A4.1.
+A draft of the text to paste into App Store Connect, made before the iPhone app was finished. **Before submitting, compare every sentence with the finished app** and remove what it doesn't do. See [the epic](../../docs/iphone-epic.md), story A4.1.
 
 | App Store Connect field | File |
 |---|---|

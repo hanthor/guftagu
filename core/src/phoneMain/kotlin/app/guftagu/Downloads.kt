@@ -14,7 +14,6 @@ import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import okio.FileSystem
-import okio.IOException
 import okio.Path
 import okio.Path.Companion.toPath
 import okio.SYSTEM
@@ -143,7 +142,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     /** Looks for new recordings, when the learner opens the page about them. */
     override fun look() {
         if (checking || running || live && now() - checkedAt < 600_000) return
-        background { problem = try { load(); check(); null } catch (e: Exception) { said(e).let { if (it == FAILED) "The library can't be reached right now." else it } } }
+        background { problem = try { load(); check(); null } catch (e: Exception) { said(e).let { if (it == Packs.FAILED) "The library can't be reached right now." else it } } }
     }
 
     override fun get(list: List<Offer>) {
@@ -207,15 +206,7 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
         }
     }
 
-    override fun said(e: Throwable) = Downloads.said(e)
+    override fun said(e: Throwable) = Packs.said(e)
 
     private class Stopped : RuntimeException()
-
-    companion object {
-        const val FAILED = "That didn't work. Check the connection or the file, and try again."
-        /** What [Packs] says when it refuses something; all of it is in urdu.txt. */
-        private val SAID = setOf("This pack needs a newer version of the app.", "This pack is damaged.", "This isn't a Guftagu pack.", "This pack is too big.", "There isn't room for this pack.",
-            "The download was damaged. Try again.", "Only secure downloads are allowed.", "The library can't be reached right now.")
-        fun said(e: Throwable) = e.message?.takeIf { e is IOException && it in SAID } ?: FAILED
-    }
 }

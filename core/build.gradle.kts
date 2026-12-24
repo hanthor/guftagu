@@ -47,3 +47,10 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
     inputs.file(font).withPathSensitivity(PathSensitivity.NONE)
     environment("SIMCTL_CHILD_NASTALIQ", font.path)
 }
+
+// IPhoneFilesTest compares what the iPhone app reads with what Xcode puts in it.
+tasks.named<Test>("jvmTest") {
+    inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font"),
+        rootProject.files("library/titles.txt", "iosApp/iosApp.xcodeproj/project.pbxproj", "iosApp/src/iosMain/kotlin/app/guftagu/Main.kt", "core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}

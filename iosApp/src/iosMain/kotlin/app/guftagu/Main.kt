@@ -1,27 +1,57 @@
+@file:OptIn(ExperimentalForeignApi::class)
+
 package app.guftagu
 
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.window.ComposeUIViewController
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.todayIn
+import kotlinx.cinterop.ExperimentalForeignApi
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.SYSTEM
-import platform.Foundation.NSBundle
+import platform.Foundation.*
+import platform.UIKit.UIApplicationDidEnterBackgroundNotification
+import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UIKit.UIViewController
+import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_global_queue
 
 /** The whole app, for Swift to put on screen. */
-@OptIn(ExperimentalTime::class)
-fun mainViewController(): UIViewController {
-    val content = Content { bundled("assets/$it").decodeToString() }
-    // The phone has a good Devanagari typeface of its own; Nastaliq needs ours.
-    val fonts = Fonts(FontFamily(Font("noto_nastaliq", bundled("noto_nastaliq.ttf"))), FontFamily.Default)
-    val day = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
-    return ComposeUIViewController { App(content, day, fonts) }
+fun mainViewController(): UIViewController = App.run {
+    ComposeUIViewController {
+        Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
+            Env(content, store, speaker, listener, voiceNote, clips, NoDownloadsYet(packs), packs, NoVotesYet, IPhone(packs), dictionary, listener::withMic, back)
+        }
+    }
 }
 
-/** A file Xcode copied into the app from the Android project. */
+/** What lives as long as the app, however often its screens are made. */
+private object App {
+    val content = Content { text("assets/$it") }
+    val words by lazy { Words(text("assets/urdu.txt")) }
+    val dictionary = lazy { Dictionary(text("assets/dictionary/words.tsv")) }
+    val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
+    /** The phone's own backup takes this along. */
+    val store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json")
+    val packs = phonePacks { id -> runCatching { text("assets/times/$id.txt") }.getOrNull() }
+    val speaker = Speaker { store.settings.voice }
+    val listener = Listener()
+    val voiceNote = VoiceNote()
+    val clips = ClipPlayer()
+
+    init {
+        dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); runCatching { packs.label(text("titles.txt")) } }
+        on(UIApplicationDidEnterBackgroundNotification) { speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
+        // A voice may have been installed while we were away.
+        on(UIApplicationWillEnterForegroundNotification) { if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect() }
+    }
+
+    private fun on(news: String?, run: () -> Unit) { NSNotificationCenter.defaultCenter.addObserverForName(news, null, NSOperationQueue.mainQueue) { run() } }
+}
+
+/** A file Xcode copied into the app from the rest of the project. */
 private fun bundled(name: String) = FileSystem.SYSTEM.read(NSBundle.mainBundle.resourcePath!!.toPath() / name) { readByteArray() }
+private fun text(name: String) = bundled(name).decodeToString()
+private fun font(name: String, weight: FontWeight = FontWeight.Normal) = Font(name, bundled("$name.ttf"), weight)

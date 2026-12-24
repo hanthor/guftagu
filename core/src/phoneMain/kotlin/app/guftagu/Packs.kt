@@ -166,6 +166,12 @@ class Packs(private val dir: Path, /** The word times that came with the app for
         const val FORMAT = 1
         private const val MAX_BYTES = 500_000_000L
         private val NAME = Regex("pack\\.json|clips\\.txt|times\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
+        const val FAILED = "That didn't work. Check the connection or the file, and try again."
+        /** What this class says when it refuses something; all of it is in urdu.txt. */
+        private val SAID = setOf("This pack needs a newer version of the app.", "This pack is damaged.", "This isn't a Guftagu pack.", "This pack is too big.", "There isn't room for this pack.",
+            "The download was damaged. Try again.", "Only secure downloads are allowed.", "The library can't be reached right now.")
+        /** What to tell the learner about [e], as a text from urdu.txt. */
+        fun said(e: Throwable) = e.message?.takeIf { e is IOException && it in SAID } ?: FAILED
         private val ID = Regex("[a-z0-9][a-z0-9-]{0,63}")
     }
 }

@@ -4,7 +4,9 @@
 
 **Nothing has been uploaded yet, and signing hasn't been tried.** Both need the Apple account below. Until then the script says that TestFlight is not set up and stops.
 
-The app is only a first screen so far. A build is for checking that sending one works, not for learners.
+The app opens the same practice screens as Android and keeps its progress on the phone. It can't yet download recordings, play YouTube videos or mark clips from them, send votes or remind the learner. Packs can be added from a file, and videos open outside the app.
+
+**Builds aren't for learners yet,** because of what is missing and because the edge swipe, file pickers, share sheet, microphone and sound haven't been tried on an iPhone. For now a build is for trying those, and for checking that sending one works.
 
 ## What Apple checks after the upload
 
@@ -62,7 +64,7 @@ Apple reports a missing reason by email after the upload, as `ITMS-91053: Missin
 - **Xcode:** since April 2026 Apple [accepts only uploads](https://developer.apple.com/news/upcoming-requirements/?id=02032026a) made with Xcode 26 or later. The `iphone` job still uses 16.4, and the app hasn't been built with 26 yet. Kotlin 2.2.21, which the project uses, [is listed](https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html) for Xcode 26.0, but the job above selects 26.3, so if that build fails, Kotlin may still need raising.
 - **If the job fails,** run that job again from the same run. The next push won't send the build, because the version will already have its Android release.
 
-The workflow doesn't run `:iosApp:jvmTest` yet either. It tests the iPhone app's screen and permission reasons. To add it, change the Gradle line in the `test` job to:
+The workflow doesn't run `:iosApp:jvmTest` yet either. It tests the iPhone app's permission reasons. To add it, change the Gradle line in the `test` job to:
 
 ```yaml
       - run: gradle :core:jvmTest :ui:jvmTest :iosApp:jvmTest testDebugUnitTest

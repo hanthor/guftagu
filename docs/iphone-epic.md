@@ -2,11 +2,11 @@
 
 **Goal:** someone with an iPhone can do the same daily practice as on Android: recall, real recordings, conversations, speaking, stories and Nastaliq, in the Urdu-only mode if they like, with reminders they can practise from.
 
-**Status:** proposed. Facts about iOS were looked up in December 2026; sources are at the end.
+**Status:** under way. The iPhone app has the practice screens, but isn't out yet. Stories that have been started say below what is left. Facts about iOS were looked up in December 2026; sources are at the end.
 
 ## Recommendation
 
-*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is still planned, for the reasons below.*
+*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is being built too, for the reasons below.*
 
 **Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
 
@@ -57,9 +57,9 @@
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
 - **Done so far:** [the format](backup-format.md) is written down and tested in the shared code.
-- **Still to do,** once the iPhone app has the screens for it (A2.2):
-  - It keeps its progress in a `Store` saved on the phone.
-  - It restores a backup made on Android, and saves one that Android restores.
+- **In the iPhone app now:** it keeps its progress in a `Store` saved on the phone, and has the buttons to save and restore a backup.
+- **Still to do:**
+  - Saving and restoring are tried on an iPhone, with its file pickers.
   - After a restore it sets its reminders again (A3.1), as Android does.
   - A move is checked in both directions between the two apps.
 
@@ -75,6 +75,7 @@
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
+- **In the app now:** the shared screens, with progress saved on the phone. **Still to do:** the download queue (A2.5), playing YouTube videos in the app and marking clips from them (`Phone.plays` is false, so they only open outside it), votes, opening a word in another app (only Wiktionary so far), help with voices that speaks of the iPhone's own settings, and trying the back swipe, file pickers, microphone, sound, large text and dark mode on an iPhone.
 
 **A2.3 Listening, speaking, recording.** *Size M*
 - iPhone versions of `Speaker`, `ClipPlayer`, `Listener` and `VoiceNote`.
@@ -84,7 +85,7 @@
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
 - **Permission messages follow iOS, not Guftagu.** iOS shows them in the language [it has chosen for the app](https://developer.apple.com/library/archive/qa/qa1828/_index.html): the first of the phone's preferred languages that the app supports, or the one picked for Guftagu in the phone's settings. It reads them from that language's [`InfoPlist.strings`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/AboutInformationPropertyListFiles.html). It knows nothing of Guftagu's Urdu-only or script setting, so someone with an English phone would see an English message in Urdu-only mode.
 - **Recommended:** ship `en`, `ur` and `hi` (Devanagari) versions, made from `Prompts.kt` and `urdu.txt`. Just before iOS asks, show the same reason on our own screen, in the script the learner chose. Set [`UIPrefersShowingLanguageSettings`](https://developer.apple.com/videos/play/wwdc2024/10185/) so that the phone's settings always offer a language for Guftagu, and when Urdu only is turned on, offer a button that opens them. Don't try to change the app's iOS language from inside the app.
-- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do once the practice screens are shared (A2.2, #10):** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
+- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do:** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
@@ -102,7 +103,7 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
-- **Still to do,** once the iPhone app keeps a saved `Store` and plans its notifications (A2.2, A3.1):
+- **Still to do,** once the iPhone app plans its notifications (A3.1):
   - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures.
   - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
   - Try it all in the running app.

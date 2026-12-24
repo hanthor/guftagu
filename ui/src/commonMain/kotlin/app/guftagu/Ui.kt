@@ -64,6 +64,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
+    /** Whether the phone has a page for reminders; see [Practice]. */
+    var reminders = false
     val settings get() = store.settings
     /** Installed recordings, less the places turned off and the ones reported as faulty, here or by enough other listeners. */
     val library get() = packs.heard(settings, store.away)

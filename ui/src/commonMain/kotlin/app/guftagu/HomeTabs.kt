@@ -225,7 +225,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         TellAgain(env, open)
         remember(env.library, s.finished.toMap()) { Rounds.today(Rounds.all(c, env.library, env.aim), s) }?.let { if (it.key in s.finished) null else it }?.let { RoundCard(env, it, open) }
         plan.unit?.let { UnitCard(env, it, open) }
-        if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
             Text(tr("A daily nudge, phrase cards and lines to answer, right in your notifications."), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -399,7 +399,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Quiet("The Hindi voice usually pronounces better, even Urdu words.")
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
         }
-        Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
+        if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
             Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")

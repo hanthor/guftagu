@@ -38,7 +38,7 @@ class DownloadsTest {
 
     @Test fun oneBadPackDoesntStopTheRest() {
         val r = Rig("b"); r.d.look(); r.d.get(r.d.left)
-        assertEquals(listOf("a", "c", "d"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running); assertEquals(Downloads.FAILED, r.d.problem)
+        assertEquals(listOf("a", "c", "d"), r.here); assertEquals(listOf("b"), r.d.wanted); assertFalse(r.d.running); assertEquals(Packs.FAILED, r.d.problem)
         r.bad.clear(); r.d.go()
         assertEquals(4, r.here.size); assertTrue(r.d.wanted.isEmpty()); assertNull(r.d.problem); assertEquals(1f, r.d.progress(r.d.places.single()))
     }
