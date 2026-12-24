@@ -16,6 +16,9 @@ internal fun later(ms: Long, run: () -> Unit) = dispatch_after(dispatch_time(DIS
 internal object PhoneSession : Session {
     /** The silent switch then silences the app, as it does a game. */
     override fun play() = use(AVAudioSessionCategorySoloAmbient)
+    /** Only this goes on with the phone locked, and it pays no heed to the silent switch. Also needs UIBackgroundModes in Info.plist. */
+    override fun carry() = use(AVAudioSessionCategoryPlayback)
+    override fun leave() { rest(); AVAudioSession.sharedInstance().setCategory(AVAudioSessionCategorySoloAmbient, null) }
     /** Playing under this would ignore the silent switch, so [play] always sets its own. */
     override fun record() = use(AVAudioSessionCategoryRecord)
     override fun rest() { AVAudioSession.sharedInstance().setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null) }

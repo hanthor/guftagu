@@ -28,8 +28,8 @@ import platform.UniformTypeIdentifiers.UTTypePlainText
 import platform.UniformTypeIdentifiers.UTTypeZIP
 import platform.darwin.NSObject
 
-/** The iPhone's file pickers, browser view for videos, share sheet and settings, for the shared screens. */
-class IPhone(private val packs: Packs) : Phone {
+/** The iPhone's file pickers, browser view for videos, share sheet, lock screen and settings, for the shared screens. */
+class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
     private val fs = FileSystem.SYSTEM
     /** iOS doesn't keep its delegates. */
     private var picking: Picking? = null
@@ -71,6 +71,9 @@ class IPhone(private val packs: Packs) : Phone {
         UIApplication.sharedApplication.idleTimerDisabled = on
         onDispose { UIApplication.sharedApplication.idleTimerDisabled = false }
     }
+
+    override val carries get() = true
+    override fun carry(run: ShelfRun) = shelf.carry(run)
 
     override val plays get() = true
     /** Made only once the learner has tapped to watch, and gone with the player. */

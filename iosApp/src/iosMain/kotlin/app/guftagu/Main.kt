@@ -22,7 +22,7 @@ import platform.darwin.dispatch_get_global_queue
 fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
         Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
-            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs), dictionary, listener::withMic, back)
+            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf), dictionary, listener::withMic, back)
         }
     }
 }
@@ -42,6 +42,8 @@ private object App {
     val listener = Listener()
     val voiceNote = VoiceNote()
     val clips = ClipPlayer()
+    /** Keeps the listening shelf playing when the phone is locked. */
+    val shelf = Carrier(PhoneOutside(), phoneTurns) { store.settings.let { Tongue(words, it.urduOnly, it.appInHi) } }.also { clips.carried = it::carries }
     private val network = Network()
     /** One queue for as long as the app lives. */
     val downloads = phoneDownloads(packs, CATALOG, runCatching { text("catalog.json") }.getOrNull(), runCatching { text("titles.txt") }.getOrNull(),
@@ -49,7 +51,7 @@ private object App {
 
     init {
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); downloads.load() }
-        on(UIApplicationDidEnterBackgroundNotification) { speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
+        on(UIApplicationDidEnterBackgroundNotification) { shelf.leftApp({ speaker.stop(); listener.cancel(); voiceNote.stop() }, clips::stop) }
         on(UIApplicationWillEnterForegroundNotification) {
             // A voice may have been installed while we were away.
             if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()

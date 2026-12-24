@@ -55,8 +55,13 @@ class ShelfRun(private val player: Playing, private val heard: (Int) -> Unit) {
         if (over) { over = false; at = 0; from = 0f; return play() }
         on = true; began = from
         player.play(c, from) { from = c.seconds; go(at + 1) }
-        // A recording that can't be played is passed over.
-        if (player.failed) { from = 0f; began = 0f; if (at < list.lastIndex) { at++; play() } else end() } else changed()
+        when {
+            // The phone won't allow sound now: it waits here, to be carried on later.
+            player.refused -> { on = false; player.stop(); changed() }
+            // A recording that can't be played is passed over.
+            player.failed -> { from = 0f; began = 0f; if (at < list.lastIndex) { at++; play() } else end() }
+            else -> changed()
+        }
     }
 
     fun pause() { if (on) { halt(); changed() } }

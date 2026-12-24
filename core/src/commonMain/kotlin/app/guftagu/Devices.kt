@@ -60,6 +60,8 @@ interface Playing {
     val failed: Boolean
     /** Called when a recording gives out after it has started; [failed] is then set too. */
     var onFail: () -> Unit get() = {}; set(_) {}
+    /** Whether the last [play] did nothing because the phone won't allow sound now, as in a call. The recording itself may be fine. */
+    val refused: Boolean get() = false
     fun on(clip: Clip): Boolean
     /** Whether [clip] was last played from [from], for screens with several players. */
     fun on(clip: Clip, from: Float): Boolean
