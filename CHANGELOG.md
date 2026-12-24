@@ -1,6 +1,6 @@
 # Changes
 
-## 1.18
+## 1.17
 
 - **15 longer stories,** from a haircut nobody has time for to a tailor's son who meets Emperor Akbar. They have 19 to 82 lines each, with English for every line, questions, and words to keep. The easiest come first.
 - They're in the Library under Stories, and Today offers one when your unit's own story is done, unless you're just starting.

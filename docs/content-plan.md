@@ -147,7 +147,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 - **The printed textbooks** carry a notice that forbids reuse without written permission.
 - **Recordings of the same lessons** are on [DIKSHA](https://diksha.gov.in/about-us/), the government's site for school material. A search found 574 from the Urdu and Hindi textbooks: 428 marked CC BY-SA 4.0, one CC BY 4.0, 129 CC BY-NC-SA and 16 CC BY-NC-ND. They include Premchand's Gilli Danda and Manto's Naya Qanoon, about half an hour each. They start with an introduction to the book and end with its exercises.
 
-The maker is asking NCERT whether the licence on the recordings holds.
+The maker plans to ask NCERT whether the licence on the recordings holds.
 
 **We don't link to DIKSHA either.** Eleven page addresses, six of them such lessons, were tried in December 2026 in a browser without an account. Each asked to sign in or went to the front page, and none played.
 
