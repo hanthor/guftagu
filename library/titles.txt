@@ -1,4 +1,4 @@
-# version 2
+# version 3
 # id | tags | English | Urdu | Devanagari. A tag ending in "!" waits for a person's check. See LIBRARY.md.
 x7845c15a58 | work | A word about business | کاروبار کی بات | कारोबार की बात
 x7a955326a0 | art | We didn't know many artists | کلاکاروں کا زیادہ پتہ نہیں تھا | कलाकारों का ज़्यादा पता नहीं था
@@ -1580,14 +1580,12 @@ xf1630c067a | health,family | Our whole family does yoga | گھر میں سب ک
 x06ff55d0f4 | health | Meditation takes slow practice | دھیرے دھیرے دھیان لگانا | धीरे धीरे ध्यान लगाना
 x395a2c3059 | travel,food | Food costs for three days | تین دن کے کھانے کا خرچ | तीन दिन के खाने का ख़र्च
 x7751d18506 | food | Now I've learned to cook | اب کھانا بنانا سیکھ گئی | अब खाना बनाना सीख गई
-xaece06e529 | art | A photo I really like | میری پسند کی فوٹو | मेरी पसंद की फोटो
 x356a30c09e | food | Cooking for two hundred people | دو سو لوگوں کا کھانا | दो सौ लोगों का खाना
 x86bb457d14 | technology | The most used apps today | آج کل کے مشہور ایپ | आजकल के मशहूर ऐप
 x8f17723a42 | travel | A call to the travel office | ٹریول آفس کو فون | ट्रैवल ऑफ़िस को फ़ोन
 x323c79efee | study,people | Do no harm to anyone | کسی کے ساتھ برا نہ کرنا | किसी के साथ बुरा न करना
 x6ea413491e | travel | You'll find everything there | وہاں ہر چیز ملتی ہے | वहाँ हर चीज़ मिलती है
 x2841a22877 | sport,people | What we've heard of PT Usha | پی ٹی اوشا کے بارے میں | पी टी ऊषा के बारे में
-x6e80614d39 | health | A phone call to the doctor | ڈاکٹر سے فون پر بات | डॉक्टर से फ़ोन पर बात
 xfc64ded35b | art,technology | Learning to draw on a phone | موبائل سے ڈرائنگ سیکھنا | मोबाइल से ड्रॉइंग सीखना
 x49d9bf2ec2 | work | We'll know once we see it | دیکھنے کے بعد پتا چلے گا | देखने के बाद पता चलेगा
 xddc6d4ec3f | farming | Land, water and keeping clean | زمین، پانی اور صفائی | ज़मीन, पानी और सफ़ाई
@@ -1628,7 +1626,6 @@ x2a73b4a1ed | art,work | When my sewing went wrong | سلائی کا کام خر
 x67c216cfbc | home | What time shall we come? | ہم کس ٹائم پر آئیں؟ | हम किस टाइम पर आएँ?
 xb085ca70ba | sport | The harm of too much time | زیادہ وقت دینے کا نقصان | ज़्यादा वक़्त देने का नुक़सान
 x59a5854bd8 | food | Just send the mango juice | صرف آم کا جوس | सिर्फ़ आम का जूस
-x1d2cd5c5ca | food | Shall I repeat the address? | پتا دوبارہ بتا دوں؟ | पता दोबारा बता दूँ?
 x8356df291d | home | Call me before you come | آنے سے پہلے کال کر لینا | आने से पहले कॉल कर लेना
 x27b3e5b0f7 | shopping | When and where can we meet? | ہم کب اور کہاں ملیں؟ | हम कब और कहाँ मिलें?
 xe70b1730f6 | shopping | Should I tell the budget now? | بجٹ ابھی بتانا ہے؟ | बजट अभी बताना है?
@@ -1654,7 +1651,6 @@ x560f49b9ef | shopping | Can it be under a hundred? | سو روپے سے کچھ 
 xd9341e7a9c | home,work | Coming to see the problem | گھر آ کر پرابلم دیکھنا | घर आ कर प्रॉब्लम देखना
 x2c66887d0f | food | Ordering from a restaurant | ریسٹورنٹ سے کھانا منگوانا | रेस्टोरेंट से खाना मँगवाना
 xec45c307ed | study,art | Practice makes you better | بار بار کرنے سے سیکھنا | बार बार करने से सीखना
-xc1762e152f | sport | It's great fun | بہت مزہ آتا ہے | बहुत मज़ा आता है
 x65648db2d4 | shopping,work | Ten kurtas in four days | چار دن میں دس کرتے | चार दिन में दस कुर्ते
 x1aefe794f0 | travel | A booking for two days | دو دن کی بکنگ | दो दिन की बुकिंग
 x64ecbf83ce | food | Ready by four o'clock | شام چار بجے تک تیار | शाम चार बजे तक तैयार
@@ -1733,8 +1729,6 @@ x431bb57a7b | shopping | Orders come to your door | گھر بیٹھے سامان
 xda42f926c3 | people | Thank you for your help | آپ کی مدد کا شکریہ | आपकी मदद का शुक्रिया
 x0dfd843c7c | food | You said half an hour | آرڈر کا وقت آدھا گھنٹہ تھا | ऑर्डर का वक़्त आधा घंटा था
 xd8afdf4ddc | travel | My papers and money inside | اس میں کاغذ اور پیسے ہیں | इसमें काग़ज़ और पैसे हैं
-x7b6613728f | food | We'll all like it, order it | سب کو پسند آئے گی | सबको पसंद आएगी
-xed4cf7b948 | food | All paid, thank you | سب ٹھیک ہے، بہت شکریہ | सब ठीक है, बहुत शुक्रिया
 x805fc2f632 | food | Pulao and chicken chilli | پلاؤ اور چکن چلی | पुलाव और चिकन चिली
 xe0c1f01755 | technology | Phone calls on a watch | گھڑی میں فون کال | घड़ी में फ़ोन कॉल
 x05dfdb9c85 | travel | The driver didn't come this morning | ڈرائیور صبح سے نہیں آیا | ड्राइवर सुबह से नहीं आया
@@ -1958,7 +1952,6 @@ xa4ef194809 | travel | Send a car at eight | صبح آٹھ بجے گاڑی بھ�
 x69de714e98 | travel | Calling the taxi agency | ٹیکسی ایجنسی سے بات | टैक्सी एजेंसी से बात
 xa1aa870e0e | shopping | Isn't this a bit much? | کچھ زیادہ نہیں ہے یہ؟ | कुछ ज़्यादा नहीं है यह?
 x3c01adc9ad | shopping | Don't worry, we'll charge less | ہم پیسے کم کر دیں گے | हम पैसे कम कर देंगे
-x461c15b83e | people | Can you hear me now? | میری آواز آ رہی ہے؟ | मेरी आवाज़ आ रही है?
 x133f9b526d | food, shopping | The price of the biryani | بریانی کا کیا ریٹ ہے؟ | बिरयानी का क्या रेट है?
 x0c0c30fe96 | language | Urdu is a lovely language | اردو بہت اچھی زبان ہے | उर्दू बहुत अच्छी ज़बान है
 x3b057a80fe | city | Clean water and better roads | صاف پانی اور اچھی سڑکیں | साफ़ पानी और अच्छी सड़कें
@@ -1992,7 +1985,6 @@ x16315cc113 | food | Call when you get there | وہاں پہنچ کر کال ک�
 x9e9bdd5b4e | shopping, work | It'll take over two hours | دو گھنٹے تو لگ جائیں گے | दो घंटे तो लग जाएँगे
 xb552b59ed2 | food, people | Food for visiting friends | مہمانوں کے لیے کھانا | मेहमानों के लिए खाना
 x020eb14f91 | food | Nobody makes biryani like me | میرے ہاتھ کی بریانی | मेरे हाथ की बिरयानी
-x0d1e237a93 | nature, home | Who looks after the plants? | پودوں کی دیکھ بھال کون کرے؟ | पौधों की देखभाल कौन करे?
 x0bf9871237 | travel | The car we booked never came | بک کی ہوئی گاڑی نہیں آئی | बुक की हुई गाड़ी नहीं आई
 x196d231703 | travel, family | Fare for four people | چار لوگوں کا کتنا چارج؟ | चार लोगों का कितना चार्ज?
 x1812363859 | health | Did you walk after eating? | کھانے کے بعد واک کی تھی؟ | खाने के बाद वॉक की थी?
@@ -2076,7 +2068,6 @@ x7750f07f0a | technology, shopping | Ordering things by mobile | موبائل س
 x1e7037eb6a | sport | Keep playing cricket | کرکٹ کھیلتے رہیے | क्रिकेट खेलते रहिए
 x2971aa7668 | home, work | They'll come after three | تین بجے کے بعد آئیں گے | तीन बजे के बाद आएँगे
 xbf8a6f33d3 | farming, work | We live by farming | کھیتی سے ہی سب کچھ | खेती से ही सब कुछ
-x2f50510eba | people | Every trouble goes away | ہر پریشانی دور ہو جاتی ہے | हर परेशानी दूर हो जाती है
 x3acedee858 | health | Stomach pain since last night | کل رات سے پیٹ میں درد | कल रात से पेट में दर्द
 x59e68eba7e | food | Food for two people | دو لوگوں کے لیے کھانا | दो लोगों के लिए खाना
 xa6a4816728 | shopping | You'll get a lower rate | آپ کو کم ریٹ ملے گا | आपको कम रेट मिलेगा
@@ -2095,13 +2086,11 @@ xe5e2a12269 | family, work | Working together, home and outside | گھر اور 
 x38036ed5bf | travel | Ten rupees a kilometre | دس روپے کلومیٹر | दस रुपये किलोमीटर
 x20efd89c78 | travel | How long to get there? | پہنچنے میں کتنا وقت لگے گا؟ | पहुँचने में कितना वक़्त लगेगा?
 x5c685cc658 | health | Medicine for gas | گیس کی دوا | गैस की दवा
-x4ea56add2c | people | Many people like them | بہت لوگ انہیں پسند کرتے ہیں | बहुत लोग उन्हें पसंद करते हैं
 xab2690b453 | sport | Thousands of people come | کئی ہزار لوگ آتے ہیں | कई हज़ार लोग आते हैं
 x19d692fd9c | travel | I want to go to Kanpur | مجھے کانپور جانا ہے | मुझे कानपुर जाना है
 x26cf1b4cfc | sport, nature | Swimming far in the water | پانی میں دور تک تیرنا | पानी में दूर तक तैरना
 x007f554f1f | sport | The fun of cricket | کرکٹ کھیلنے کا مزہ | क्रिकेट खेलने का मज़ा
 xf4e4f5d25a | city | Our village near Allahabad | ہمارا گاؤں اور شہر الہ آباد | हमारा गाँव और शहर इलाहाबाद
-xcb8ab1fdb3 | work | Getting work done on time | صحیح وقت پر کام | सही वक़्त पर काम
 x3418a4f862 | shopping, art | Design stitching costs extra | ڈیزائن کی سلائی کا الگ پیسہ | डिज़ाइन की सिलाई का अलग पैसा
 x9a32ea106e | shopping, food | Do you sell milk here? | آپ کے یہاں دودھ ملتا ہے؟ | आपके यहाँ दूध मिलता है?
 x8207b3875d | food | Meals of the morning and evening | صبح شام کا کھانا | सुबह शाम का खाना
@@ -2113,7 +2102,6 @@ x739aa11ddb | shopping | Three hundred isn't too much | تین سو زیادہ �
 xf351d8e5ba | city, home | House rent in the city | شہر میں گھر کا کرایہ | शहर में घर का किराया
 xd2d3d95985 | study, history | People used to study less | پہلے لوگ کم پڑھتے تھے | पहले लोग कम पढ़ते थे
 x4ffb9f2fa1 | food | Two thousand coffees for a wedding | شادی کے لیے دو ہزار کافی | शादी के लिए दो हज़ार कॉफ़ी
-x5aa36e4a7d | travel | All right, let's go | ٹھیک ہے، چلتے ہیں | ठीक है, चलते हैं
 x95f9ace89a | shopping, art | Getting clothes stitched | کپڑے سلوانے کی بات | कपड़े सिलवाने की बात
 x7306369bef | shopping, travel | A car on finance | فائنانس پر کار | फ़ाइनेंस पर कार
 x72b6537032 | shopping | The price of the front one | آگے والے کا دام | आगे वाले का दाम
@@ -2139,13 +2127,11 @@ x24b5ec2587 | study | Back at school in two days | دو دن میں اسکول �
 x2c2e36b089 | health | Doctors who don't come daily | ڈاکٹر روز نہیں آتے | डॉक्टर रोज़ नहीं आते
 x6017b1faa9 | travel | Coming on the twenty-fifth | پچیس تاریخ کو آنا ہے | पच्चीस तारीख़ को आना है
 xb437e49b41 | travel | Come at seven, day after tomorrow | پرسوں سات بجے آ جائیے | परसों सात बजे आ जाइए
-xc468d29549 | people | They will move ahead | وہ آگے بڑھ جائیں گے | वो आगे बढ़ जाएँगे
 x27a325cdc0 | shopping, food | Fish is cheaper at my place | ہمارے یہاں مچھلی سستی ہے | हमारे यहाँ मछली सस्ती है
 x42ec125e26 | health | Take medicine, you'll be fine | دوا لو، ٹھیک ہو جاؤ گے | दवा लो, ठीक हो जाओगे
 xa4d925ad98 | food | I can cook everything | میں سب کھانا بنا لیتی ہوں | मैं सब खाना बना लेती हूँ
 xb885992a14 | shopping, farming | I'm a farmer too, charge less | ہم بھی کسان ہیں، کم کیجیے | हम भी किसान हैं, कम कीजिए
 x7921bf8e41 | study, work | Learning skills at school | اسکول سے ہی کام سیکھنا | स्कूल से ही काम सीखना
-x15b68d1284 | home, work | The work is still going on | کام ابھی چالو ہے | काम अभी चालू है
 x1501bfd8ab | sport | Playing together and winning | مل کر کھیلنا اور جیتنا | मिलकर खेलना और जीतना
 x54acde8d7e | sport | Playing cricket all day | دن بھر کرکٹ | दिन भर क्रिकेट
 xbde85ef91e | shopping, food | Only pointed gourd just now | ابھی صرف پرول ہے | अभी सिर्फ़ परवल है
@@ -2207,7 +2193,6 @@ x2bc73df426 | shopping | Please lower the price a bit | کچھ تو کم کر د
 xa4e490ebea | family | We must go to a wedding | شادی میں جانا ضروری ہے | शादी में जाना ज़रूरी है
 x2515d5d505 | food, technology | Learning to cook from YouTube | یوٹیوب سے کھانا سیکھنا | यूट्यूब से खाना सीखना
 x2595c4d7f7 | technology | We watch everything on mobile | موبائل میں سب دیکھ لیتے ہیں | मोबाइल में सब देख लेते हैं
-xd6cee52183 | work, home | I can do all the work | سارا کام کر لیتے ہیں | सारा काम कर लेते हैं
 xba7412e50d | sport | Loved games since childhood | بچپن سے کھیل کا شوق | बचपन से खेल का शौक़
 x1daa2abf8f | shopping | Bargaining over a sari | ساڑی کا مول بھاؤ | साड़ी का मोल-भाव
 xa991148b1f | city | Fewer facilities in our village | گاؤں میں سہولتیں کم ہیں | गाँव में सहूलतें कम हैं

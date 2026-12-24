@@ -206,11 +206,13 @@ def retext(paths, model):
 def catalog(folder, out=None, base=''):
     """Writes catalog.json, the list the app downloads. [base] is the address the packs are served from; empty means beside the list."""
     packs = []; out = out or os.path.join(folder, 'catalog.json')
+    listed = {p['url']: p['sha256'] for p in json.load(open(out))['packs']} if base and os.path.exists(out) else {}
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
         b = open(os.path.join(folder, f), 'rb').read(); z = zipfile.ZipFile(io.BytesIO(b)); i = json.loads(z.read('pack.json'))
         places = collections.Counter(l.split('|')[3].strip() for l in z.read('clips.txt').decode('utf8').splitlines() if l.startswith('#'))
         name = f"{i['id']}-v{i['version']}.zip" if base else f   # a published name never changes its contents
+        if listed.get(base + name, hashlib.sha256(b).hexdigest()) != hashlib.sha256(b).hexdigest(): sys.exit(f'{name} is listed already with other contents: raise its version')
         packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest(), 'from': dict(places.most_common())})
     json.dump({'packs': packs} | titles.entry(out), open(out, 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
