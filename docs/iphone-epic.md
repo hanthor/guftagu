@@ -56,6 +56,12 @@
 
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
+- **Done so far:** [the format](backup-format.md) is written down and tested in the shared code.
+- **Still to do,** once the iPhone app has the screens for it (A2.2):
+  - It keeps its progress in a `Store` saved on the phone.
+  - It restores a backup made on Android, and saves one that Android restores.
+  - After a restore it sets its reminders again (A3.1), as Android does.
+  - A move is checked in both directions between the two apps.
 
 ## Track A: iPhone app *(recommended)*
 
