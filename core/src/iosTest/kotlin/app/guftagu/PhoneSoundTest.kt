@@ -13,6 +13,44 @@ private class Answers(private val mic: Boolean, private val speech: Boolean) : M
     override fun speech(answer: (Boolean) -> Unit) = answer(speech)
 }
 
+/** A phone without sound, which the simulator may not have: everything here starts, and goes on until it is stopped. */
+private class Mute : Gear, Session {
+    val log = mutableListOf<String>()
+    override fun play() = log.add("play")
+    override fun record() = log.add("record")
+    override fun rest() { log += "rest" }
+
+    class Tape : app.guftagu.Tape {
+        override var running = false
+        override val at = 1.0
+        override fun start(): Boolean { running = true; return true }
+        override fun stop() { running = false }
+    }
+    class Ears : app.guftagu.Ears {
+        var open = false
+        lateinit var news: (String?, Boolean, NSError?) -> Unit
+        override fun open(news: (text: String?, over: Boolean, error: NSError?) -> Unit): String? { open = true; this.news = news; return null }
+        override fun close() { open = false }
+        override fun cancel() { open = false }
+    }
+    /** The last of each that was asked for. */
+    lateinit var tape: Tape
+    lateinit var ears: Ears
+    override val languages = listOf("ur-IN")
+    override fun player(path: String, from: Float, slow: Boolean, end: (Boolean) -> Unit) = Tape().also { tape = it }
+    override fun recorder(path: String) = Tape().also { tape = it }
+    override fun ears(language: String) = Ears().also { ears = it }
+}
+
+/** Starts a line at once, without a sound, and goes on until it is stopped. */
+private class MuteVoice : AVSpeechSynthesizer() {
+    var loud = false
+    override fun speakUtterance(utterance: AVSpeechUtterance) { loud = true; delegate?.speechSynthesizer(this, didStartSpeechUtterance = utterance) }
+    override fun stopSpeakingAtBoundary(boundary: AVSpeechBoundary): Boolean { loud = false; return true }
+}
+
+private fun post(type: ULong) = NSNotificationCenter.defaultCenter.postNotificationName(AVAudioSessionInterruptionNotification, null, mapOf<Any?, Any?>(AVAudioSessionInterruptionTypeKey to NSNumber(unsignedLong = type)))
+
 class PhoneSoundTest {
     private val folder = NSTemporaryDirectory() + "sound-" + NSUUID().UUIDString
     private fun notes(mic: Boolean) = VoiceNote(Answers(mic, true), "$folder/cache", "$folder/mine")
@@ -47,12 +85,84 @@ class PhoneSoundTest {
         assertTrue(asked)
     }
 
-    @Test fun aPhoneCallStopsTheSound() {
-        var stopped = 0
-        Audio.onCall { stopped++ }
-        fun post(type: ULong) = NSNotificationCenter.defaultCenter.postNotificationName(AVAudioSessionInterruptionNotification, null, mapOf<Any?, Any?>(AVAudioSessionInterruptionTypeKey to NSNumber(unsignedLong = type)))
-        post(AVAudioSessionInterruptionTypeEnded); assertEquals(0, stopped)
-        post(AVAudioSessionInterruptionTypeBegan); assertEquals(1, stopped)
+    // One app's worth of sound, on a phone that has none.
+    private val phone = Mute()
+    private val turns = Turns(phone).heedCalls()
+    private val voice = MuteVoice()
+    private val speaker = Speaker({ listOf(PhoneVoice("lekha", "hi-IN", man = false, quality = 1)) }, voice, turns) { "hi" }
+    private val clips = ClipPlayer(phone, turns)
+    private val listener = Listener(Answers(mic = true, speech = true), phone, turns)
+    private val note = VoiceNote(Answers(mic = true, speech = true), "$folder/cache", "$folder/mine", phone, turns)
+    private val line = Line("سلام", "सलाम", "salaam", "hello")
+    private val clip = Clip("a", 1, "", "", "", 30f, emptyList(), emptyList(), emptyList(), emptyList(), file = "a.ogg")
+    /** News from the voice comes by way of the main thread's queue. */
+    private fun settle() = NSRunLoop.mainRunLoop.runUntilDate(NSDate.dateWithTimeIntervalSinceNow(0.1))
+
+    /** An ended interruption stops nothing, and one that begins does. */
+    private fun call(active: () -> Boolean) {
+        assertTrue(active(), "started")
+        post(AVAudioSessionInterruptionTypeEnded); assertTrue(active(), "goes on")
+        post(AVAudioSessionInterruptionTypeBegan); assertFalse(active(), "stopped by the call")
+    }
+
+    @Test fun aCallStopsTheReadingVoice() {
+        speaker.say(line); settle()
+        call { speaker.playing == 0 }
+        assertFalse(voice.loud)
+    }
+    @Test fun aCallStopsARecordingThatPlays() { clips.play(clip); call { clips.playing }; assertFalse(phone.tape.running) }
+    @Test fun aCallStopsTheLearnersOwnRecording() { note.play("say"); call { note.playing == "say" }; assertFalse(phone.tape.running) }
+    @Test fun aCallStopsRecording() { assertTrue(note.record("say")); call { note.recording }; assertFalse(phone.tape.running); assertFalse(turns.recording) }
+    @Test fun aCallStopsListening() { listener.start { fail("Nothing was heard") }; call { listener.listening }; assertFalse(phone.ears.open); assertNull(listener.problem) }
+
+    @Test fun nothingPlaysOverARecording() {
+        assertTrue(note.record("say")); val tape = phone.tape
+        speaker.say(line); settle(); clips.play(clip)
+        var told = false
+        speaker.teach(line) { told = true }
+        assertTrue(told, "a lesson doesn't wait for what can't be said")
+        assertFalse(voice.loud); assertFalse(speaker.silent); assertFalse(clips.playing); assertFalse(clips.failed)
+        assertTrue(note.recording); assertTrue(tape.running)
+        assertEquals(listOf("record"), phone.log)
+        assertTrue(note.stopRecording())
+        speaker.say(line); assertTrue(voice.loud)
+    }
+
+    @Test fun playingEndsListening() {
+        val ways = listOf<() -> Unit>({ speaker.say(line) }, { clips.play(clip) }, { note.play("say") })
+        for (play in ways) {
+            listener.start { fail("Nothing was heard") }; assertTrue(listener.listening)
+            play()
+            assertFalse(listener.listening); assertFalse(phone.ears.open)
+            // The microphone was let go before playing, not after, which would cut the sound off.
+            assertEquals(listOf("record", "rest", "play"), phone.log.takeLast(3))
+            listener.cancel(); assertEquals("play", phone.log.last())
+        }
+    }
+
+    @Test fun openingTheMicrophoneStopsWhatPlays() {
+        val ways = listOf<() -> Unit>({ listener.start { fail("Nothing was heard") } }, { assertTrue(note.record("say")) })
+        for (open in ways) {
+            speaker.say(line); settle(); clips.play(clip); val tape = phone.tape
+            assertEquals(0, speaker.playing); assertTrue(clips.playing)
+            open()
+            assertEquals(-1, speaker.playing); assertFalse(voice.loud); assertFalse(clips.playing); assertFalse(tape.running)
+            listener.cancel(); note.stop()
+            note.play("say"); assertEquals("say", note.playing)
+            open(); assertNull(note.playing)
+            listener.cancel(); note.stop()
+        }
+    }
+
+    @Test fun whatWasHeardStillComesWhilePlaying() {
+        var heard = ""
+        listener.start { heard = it }
+        phone.ears.news("सलाम", false, null); listener.stop()
+        assertFalse(phone.ears.open); assertEquals("rest", phone.log.last())
+        clips.play(clip); assertTrue(listener.listening)
+        phone.ears.news("सलाम जी", true, null)
+        assertEquals("सलाम जी", heard); assertFalse(listener.listening)
+        assertTrue(clips.playing); assertEquals("play", phone.log.last())
     }
 
     @Test fun recordingsAreKeptReplacedAndTidied() {

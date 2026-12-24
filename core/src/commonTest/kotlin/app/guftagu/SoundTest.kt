@@ -62,4 +62,52 @@ class SoundTest {
             for (devanagari in listOf(true, false)) assertFalse(assertNotNull(words.find(t, devanagari), t).any { it in 'a'..'z' || it in 'A'..'Z' })
         }
     }
+
+    /** Writes down what the phone is told, in place of its sound. */
+    private class Told(var allows: Boolean = true) : Session {
+        val log = mutableListOf<String>()
+        override fun play(): Boolean { log += "play"; return allows }
+        override fun record(): Boolean { log += "record"; return allows }
+        override fun rest() { log += "rest" }
+    }
+
+    @Test fun openingTheMicrophoneStopsWhatPlays() {
+        val phone = Told(); val turns = Turns(phone)
+        repeat(2) { n -> turns.join { phone.log += "stop $n" } }
+        val mic = turns.join { fail("It isn't stopped by itself") }
+        assertTrue(turns.play()); assertTrue(turns.record(mic))
+        assertEquals(listOf("play", "stop 0", "stop 1", "record"), phone.log)
+    }
+
+    @Test fun playingEndsListeningFirst() {
+        val phone = Told(); val turns = Turns(phone)
+        lateinit var ear: Turns.User
+        ear = turns.join { phone.log += "stop"; turns.done(ear) }
+        turns.record(ear); assertFalse(turns.recording)
+        assertTrue(turns.play())
+        assertEquals(listOf("record", "stop", "rest", "play"), phone.log)
+        // Whoever has lost the microphone no longer ends anyone's sound.
+        turns.done(ear); assertEquals("play", phone.log.last())
+    }
+
+    @Test fun nothingPlaysOverARecording() {
+        val phone = Told(); val turns = Turns(phone)
+        val tape = turns.join(records = true) { fail("The recording goes on") }
+        turns.record(tape); assertTrue(turns.recording)
+        assertFalse(turns.play()); assertEquals(listOf("record"), phone.log)
+        turns.done(tape); assertFalse(turns.recording); assertTrue(turns.play())
+        assertEquals(listOf("record", "rest", "play"), phone.log)
+    }
+
+    @Test fun aMicrophoneThatDoesNotOpenIsLetGo() {
+        val phone = Told(allows = false); val turns = Turns(phone)
+        assertFalse(turns.record(turns.join(records = true) {})); assertFalse(turns.recording)
+        assertEquals(listOf("record", "rest"), phone.log)
+    }
+
+    @Test fun aCallStopsEveryone() {
+        val stopped = mutableListOf<Int>(); val turns = Turns(Told())
+        repeat(3) { n -> turns.join { stopped += n } }
+        turns.stopAll(); assertEquals(listOf(0, 1, 2), stopped)
+    }
 }

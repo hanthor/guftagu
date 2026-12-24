@@ -8,8 +8,20 @@ import platform.AVFAudio.*
 import platform.Foundation.NSRange
 import platform.darwin.NSObject
 
+/** The voices on this phone, in any language. */
+private fun phoneVoices() = AVSpeechSynthesisVoice.speechVoices().filterIsInstance<AVSpeechSynthesisVoice>().map { v ->
+    PhoneVoice(v.identifier, v.language, when (v.gender) {
+        AVSpeechSynthesisVoiceGender.AVSpeechSynthesisVoiceGenderMale -> true
+        AVSpeechSynthesisVoiceGender.AVSpeechSynthesisVoiceGenderFemale -> false
+        else -> null
+    }, v.quality.toInt())
+}
+
 /** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. */
-class Speaker(private val preference: () -> String) {
+class Speaker(
+    private val voices: () -> List<PhoneVoice> = ::phoneVoices, private val synthesizer: AVSpeechSynthesizer = AVSpeechSynthesizer(), private val turns: Turns = phoneTurns,
+    private val preference: () -> String,
+) {
     var voice by mutableStateOf(Voice.LOADING)
         private set
     /** Index in the list being read, or -1. */
@@ -18,7 +30,7 @@ class Speaker(private val preference: () -> String) {
     /** The word being spoken. */
     var at by mutableStateOf<Spot?>(null)
         private set
-    /** True once the phone has refused to let the voice sound, until [connect]. */
+    /** True once the phone has refused to let the voice sound, until it does or [connect] is called. */
     var silent by mutableStateOf(false)
         private set
     private var cast = Cast(emptyList(), false)
@@ -45,21 +57,13 @@ class Speaker(private val preference: () -> String) {
         }
     }
     // It speaks under the app's own sound settings, so the silent switch holds for it too.
-    private val synthesizer = AVSpeechSynthesizer().also { it.delegate = news }
-
-    init { connect(); Audio.onCall(::stop) }
+    init { synthesizer.delegate = news; connect(); turns.join(stop = ::stop) }
 
     /** Looks again at which voices there are, as after a visit to the phone's settings. */
     fun connect() = choose()
     fun choose() {
         silent = false
-        cast = Cast(AVSpeechSynthesisVoice.speechVoices().filterIsInstance<AVSpeechSynthesisVoice>().map { v ->
-            PhoneVoice(v.identifier, v.language, when (v.gender) {
-                AVSpeechSynthesisVoiceGender.AVSpeechSynthesisVoiceGenderMale -> true
-                AVSpeechSynthesisVoiceGender.AVSpeechSynthesisVoiceGenderFemale -> false
-                else -> null
-            }, v.quality.toInt())
-        }, urduFirst = preference() == "ur")
+        cast = Cast(voices(), urduFirst = preference() == "ur")
         voice = cast.voice
     }
 
@@ -74,12 +78,12 @@ class Speaker(private val preference: () -> String) {
     /** Safe to rely on sound alone, with the text hidden. Whether the silent switch is on, iOS doesn't tell. */
     val audible get() = available && !silent
 
-    /** With [after], waits for the teacher to finish; otherwise cuts in. */
+    /** With [after], waits for the teacher to finish; otherwise cuts in. Like the rest, does nothing while the learner records themselves. */
     fun say(line: Line, slow: Boolean = false, after: Boolean = false) = sayAll(listOf(line), slow, after)
 
-    /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in. */
+    /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in, or at once if it can't be said. */
     fun teach(line: Line, then: (() -> Unit)? = null) {
-        if (!audible) { then?.invoke(); return }
+        if (!audible || turns.recording) { then?.invoke(); return }
         stop()
         if (!sound()) { then?.invoke(); return }
         lesson = line; next = then
@@ -87,13 +91,13 @@ class Speaker(private val preference: () -> String) {
     }
 
     fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false) {
-        if (!available) return
+        if (!available || turns.recording) return
         if (!after || lesson == null) stop()
         if (!sound()) return
         lines.forEachIndexed { i, l -> speak(l, i, l.man, slow, pause = lines.size > 1) }
     }
 
-    private fun sound() = Audio.play().also { silent = !it }
+    private fun sound() = turns.play().also { silent = !it }
 
     private fun speak(line: Line, index: Int, man: Boolean?, slow: Boolean, pause: Boolean) {
         val (who, pitch) = cast.of(man) ?: return

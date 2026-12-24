@@ -4,8 +4,6 @@ package app.guftagu
 
 import androidx.compose.runtime.*
 import kotlinx.cinterop.ExperimentalForeignApi
-import platform.AVFAudio.*
-import platform.CoreAudioTypes.kAudioFormatMPEG4AAC
 import platform.Foundation.*
 
 private fun folder(kind: NSSearchPathDirectory) = NSSearchPathForDirectoriesInDomains(kind, NSUserDomainMask, true).first() as String
@@ -14,7 +12,10 @@ private fun folder(kind: NSSearchPathDirectory) = NSSearchPathForDirectoriesInDo
  * Records the learner's own voice to the [cache] and plays it back. A recording to be kept moves to the folder [mine], which phone backups leave out, under a name with a slash.
  * Nothing leaves the phone. Ask through [Listener.withMic] first, which explains a refusal; recording without leave only fails.
  */
-class VoiceNote(private val allowed: MicLeave = AskPhone, private val cache: String = folder(NSCachesDirectory), private val mine: String = folder(NSApplicationSupportDirectory) + "/mine") {
+class VoiceNote(
+    private val allowed: MicLeave = AskPhone, private val cache: String = folder(NSCachesDirectory), private val mine: String = folder(NSApplicationSupportDirectory) + "/mine",
+    private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns,
+) {
     var recording by mutableStateOf(false)
         private set
     var playing by mutableStateOf<String?>(null)
@@ -22,13 +23,12 @@ class VoiceNote(private val allowed: MicLeave = AskPhone, private val cache: Str
     /** The last recording that couldn't be played. */
     var failed by mutableStateOf<String?>(null)
         private set
-    private var recorder: AVAudioRecorder? = null
-    private var player: AVAudioPlayer? = null
-    private var played: Played? = null
+    private var recorder: Tape? = null
+    private var player: Tape? = null
     private val files = NSFileManager.defaultManager
 
     // What was said before the call is kept.
-    init { Audio.onCall(::stop) }
+    private val me = turns.join(records = true, stop = ::stop)
 
     fun path(name: String) = "${if ('/' in name) mine else cache}/$name.m4a"
     private fun data(name: String) = NSData.dataWithContentsOfFile(path(name))?.takeIf { it.length > 0u }
@@ -57,9 +57,9 @@ class VoiceNote(private val allowed: MicLeave = AskPhone, private val cache: Str
         stop()
         if (!allowed.canRecord) return false
         makeFolder(path(name).substringBeforeLast('/'))
-        val settings = mapOf<Any?, Any?>(AVFormatIDKey to kAudioFormatMPEG4AAC, AVSampleRateKey to 44100.0, AVNumberOfChannelsKey to 1, AVEncoderBitRateKey to 96000)
-        val r = runCatching { AVAudioRecorder(NSURL.fileURLWithPath(path(name)), settings, null) }.getOrNull() ?: return false
-        if (!Audio.record() || !r.record()) { r.stop(); Audio.rest(); return false }
+        val r = gear.recorder(path(name)) ?: return false
+        if (!turns.record(me)) return false
+        if (!r.start()) { r.stop(); turns.done(me); return false }
         recorder = r; recording = true
         return true
     }
@@ -68,20 +68,18 @@ class VoiceNote(private val allowed: MicLeave = AskPhone, private val cache: Str
     fun stopRecording(): Boolean {
         val r = recorder ?: return false
         recorder = null; recording = false
-        val ok = r.currentTime > 0
+        val ok = r.at > 0
         r.stop()
-        Audio.rest()
+        turns.done(me)
         return ok
     }
 
     fun play(name: String) {
         stop(); failed = null
-        val p = player(path(name))
-        if (p == null) { failed = name; return }
-        played = Played { ok -> if (player === p) { stop(); if (!ok) failed = name } }
-        p.delegate = played
-        if (Audio.play() && p.play()) { player = p; playing = name } else { played = null; failed = name }
+        var p: Tape? = null
+        p = gear.player(path(name)) { ok -> if (player === p) { stop(); if (!ok) failed = name } }
+        if (p != null && turns.play() && p.start()) { player = p; playing = name } else failed = name
     }
 
-    fun stop() { stopRecording(); player?.stop(); player = null; played = null; playing = null }
+    fun stop() { stopRecording(); player?.stop(); player = null; playing = null }
 }

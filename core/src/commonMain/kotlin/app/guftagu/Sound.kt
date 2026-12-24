@@ -37,6 +37,54 @@ class Hush {
     }
 }
 
+/** What the phone lets an app do with its sound. Each is for the whole app, not for one player. */
+interface Session {
+    /** Before playing. False if the phone won't allow sound now, as in a call. */
+    fun play(): Boolean
+    /** Before using the microphone. While it is open nothing can play. */
+    fun record(): Boolean
+    /** Gives the sound back to other apps. This cuts off anything still playing. */
+    fun rest()
+}
+
+/**
+ * Shares the phone's one [Session] among everything in the app that plays or listens.
+ * Opening the microphone stops what plays. Playing ends listening, which can be done again, but never a recording, which can't: until that stops, nothing plays.
+ */
+class Turns(private val phone: Session) {
+    /** Someone who plays or listens. [stop] leaves them silent and is harmless when they already are. */
+    class User internal constructor(internal val records: Boolean, internal val stop: () -> Unit)
+    private val users = mutableListOf<User>()
+    /** Who has the microphone. */
+    private var mic: User? = null
+
+    /** For things that live as long as the app. [records] is for one whose use of the microphone is to be kept. */
+    fun join(records: Boolean = false, stop: () -> Unit) = User(records, stop).also { users += it }
+
+    /** Whether a recording is being made, so that nothing may play. */
+    val recording get() = mic?.records == true
+
+    /** Before playing. False if nothing may play now. */
+    fun play(): Boolean {
+        if (recording) return false
+        mic?.let { it.stop(); done(it) }
+        return phone.play()
+    }
+
+    /** Opens the microphone for [user]. If that works, they must say when they are [done]. */
+    fun record(user: User): Boolean {
+        users.filter { it !== user }.forEach { it.stop() }
+        mic = user
+        return phone.record().also { if (!it) done(user) }
+    }
+
+    /** [user] has closed the microphone. Does nothing if it wasn't theirs, since something else may be playing by now. */
+    fun done(user: User) { if (mic === user) { mic = null; phone.rest() } }
+
+    /** For a call, an alarm or Siri. Nothing starts again by itself afterwards. */
+    fun stopAll() = users.forEach { it.stop() }
+}
+
 /** What to tell the learner when listening fails. Each is also a key in urdu.txt. */
 object Trouble {
     const val MICROPHONE = "The microphone isn't allowed. Turn it on in the phone's app settings."
