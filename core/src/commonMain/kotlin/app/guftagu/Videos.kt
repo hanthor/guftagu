@@ -60,6 +60,8 @@ setInterval(function(){if(!ready||!end)return;var t=p.getCurrentTime();if(t>=end
     const val ASK = "tell()"
     const val REST = "rest()"
     const val GO = "go()"
+    /** What the page would answer to [ASK] if the player broke, for a phone whose browser view is gone. */
+    const val FAILED = "0,-1,0,0,5"
     /** Plays from [from] and stops at [to]. */
     fun play(from: Float, to: Float) = "play(${plain(from)},${plain(to)})"
 

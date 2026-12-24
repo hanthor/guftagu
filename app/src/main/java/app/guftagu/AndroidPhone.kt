@@ -31,9 +31,6 @@ import androidx.lifecycle.LifecycleEventObserver
 
 val FONTS = Fonts(FontFamily(Font(R.font.noto_nastaliq)), FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold)))
 
-/** What the page would say if the player broke. */
-private const val FAILED = "0,-1,0,0,5"
-
 /** Android's file pickers, share sheet and settings, for the shared screens. [context] is the activity they open from. */
 class AndroidPhone(private val context: Context, private val packs: Packs) : Phone {
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit {
@@ -79,13 +76,13 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
                         if (request.url.scheme == "https") runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
                         return true
                     }
-                    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { w.run = { _, answer -> answer(FAILED) }; return true }
+                    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { w.run = { _, answer -> answer(YouTube.FAILED) }; return true }
                 }
                 loadDataWithBaseURL(YouTube.APP, page, "text/html", "utf-8", null)
             }
         }.getOrNull() }
         // A phone may have no browser view, or be updating it.
-        if (made == null) { LaunchedEffect(page) { w.run = { _, answer -> answer(FAILED) } }; return }
+        if (made == null) { LaunchedEffect(page) { w.run = { _, answer -> answer(YouTube.FAILED) } }; return }
         AndroidView({ made }, modifier)
         DisposableEffect(made) {
             w.run = { call, answer -> made.evaluateJavascript(call, answer) }

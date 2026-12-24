@@ -1,4 +1,4 @@
-Guftagu helps people who know some Urdu or Hindi to follow natural speech. There is no account, so no sign-in is needed. There are no ads and no purchases.
+Guftagu helps people who know some Urdu or Hindi to follow natural speech. There is no account, so no sign-in is needed. There are no ads of our own and no purchases.
 
 TRYING IT
 The built-in phrases, recordings, conversations and stories work without a connection. More recordings: Library, then Get more recordings.
@@ -18,3 +18,6 @@ Refusing any of these leaves the rest of the app working.
 
 LINKS
 Links to shows open outside the app, on their makers' own sites.
+
+YOUTUBE VIDEOS
+The app can play a YouTube video in YouTube's own player. Nothing loads from YouTube until the learner taps a button that says YouTube will see the visit. YouTube may show ads.

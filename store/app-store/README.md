@@ -25,11 +25,12 @@ Check each against [Apple's definitions](https://developer.apple.com/app-store/a
 - **Progress, settings and typed replies:** stay on the phone, or in the owner's own backup.
 - **Audio data:** the app never uploads recordings. Speech check uses Apple's speech recognition, which may send the sound to Apple. Apple says you aren't responsible for disclosing data that Apple collects. If the finished app uses any other speech service, this answer must change.
 - **Notifications:** set on the phone through Apple's notifications, with no push server and no push address.
+- **YouTube videos:** YouTube's own player can load inside the app, only after a tap on a button that says YouTube will see the visit. YouTube and Google then get the phone's internet address and what is watched, and may show ads. The makers receive none of it. The account owner has to weigh whether this changes the answers on data collected by partners and on tracking. `PrivacyInfo.xcprivacy` doesn't mention it yet.
 - **Downloads:** GitHub sees the phone's internet address, as for any website. The makers don't receive it.
 - **Share how it's going:** the learner sees the text, then sends it themselves outside the app.
 
 ## Still to do
 
 - Screenshots in Apple's sizes, drawn from the iPhone app. The icon is in the app already.
-- Age rating. Say honestly that the recordings are unscripted talk by adults and haven't all been listened to.
+- Age rating. Say honestly that the recordings are unscripted talk by adults and haven't all been listened to. Weigh too that YouTube's player can play any video the learner pastes a link to, and may show ads.
 - The Apple developer account, the choice between TestFlight and the App Store, and the submission. Only the owner can do these.

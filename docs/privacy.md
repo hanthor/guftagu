@@ -77,7 +77,7 @@ The iPhone app isn't out yet. This is how it is planned to work, and this page w
 - **Speech check uses Apple's speech recognition.** It may send your voice to Apple to turn it into text, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The app gets back only the text. iOS asks for your permission first, and you can practise without it.
 - **Reminders use Apple's notifications.** The app sets them on your phone, and no server of ours is involved. If you mark a card or type a reply in a notification, the app handles it on your phone. Marks are saved with your progress; what you type is neither stored nor sent.
 - **Votes on recordings** work as described above: off unless you turn them on, and sent straight to the same service. The random number is kept in a file of its own that stays out of the phone's backup.
-- **YouTube videos** open outside the app for now, so nothing from YouTube loads inside it.
+- **YouTube videos** work as described above: nothing is loaded from YouTube until you tap a button that says YouTube will see your visit. What the player stores, such as cookies, is kept apart from your other browsing and cleared when you leave the video.
 - **Backup:** your iPhone may include the app's progress and settings in its own backup, for example to iCloud.
 - **Permissions:** iOS asks about the microphone, speech recognition and notifications. You can change your answers in the phone's settings.
 - **Deleting your data:** if you turned on votes, tap **Delete what I sent** first, and wait until the app says it has been deleted. Then delete the app. Backups have to be deleted where they are kept.
