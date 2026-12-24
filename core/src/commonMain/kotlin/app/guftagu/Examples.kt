@@ -18,6 +18,16 @@ object Examples {
         }.sortedBy { it.second }.map { it.first }
     }
 
+    /** Someone saying a kept word elsewhere than where it was met, and if possible a different sort of speaker. [turn] moves on to another each time. */
+    fun elsewhere(kept: Kept, clips: List<Clip>, common: Map<String, Int>, known: Int, turn: Int): Example? {
+        val from = clips.find { it.id == kept.clip }
+        val all = find(kept.word.ur, clips.filter { it.id != kept.clip }, common, known).take(8).sortedBy { from != null && it.clip.who == from.who && it.clip.sub == from.sub }.take(5)
+        return all.getOrNull(turn % maxOf(1, all.size))
+    }
+
+    /** The line of the recording a kept word came from, if it is still on the phone. */
+    fun source(kept: Kept, clip: Clip?): Example? = clip?.takeIf { it.id == kept.clip }?.let { c -> c.segments.find { it.start == kept.at }?.let { Example(c, it) } }
+
     /** Where in [ur] the word is said, whole words only. */
     fun spot(ur: String, word: String): IntRange? {
         val want = Content.words(word)

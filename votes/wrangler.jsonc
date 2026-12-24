@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "guftagu-votes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    // The id is printed by `npx wrangler d1 create guftagu-votes`. It isn't a secret.
+    { "binding": "DB", "database_name": "guftagu-votes", "database_id": "76affe46-5712-4e16-ac5d-5fef695b40cd" }
+  ],
+  // Requests a minute from one network, counted by Cloudflare in each of its locations. Any two numbers not used elsewhere in the account.
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "7301", "simple": { "limit": 20, "period": 60 } },
+    { "name": "READS", "namespace_id": "7302", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Cloudflare's log of each request, and its traces, would keep internet addresses. Leave both off: docs/privacy.md promises it. Only the Worker's own messages are kept.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

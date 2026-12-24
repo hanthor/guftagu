@@ -1,5 +1,14 @@
 # Changes
 
+## 1.9
+
+- **My words.** Press and hold a word, then tap Keep this word. From the next day it comes back in Recall, first in the line where you met it, later in someone else's. You can write your own meaning, look it up elsewhere, and then make a sentence of your own with it. Find your words in the Library.
+- **Tell me about your day,** in Library, Speaking. Talk for a minute or two, listen back, mark where you got stuck, and write it down. If you like, make a report to give to any AI assistant. The app sends nothing itself. The next day you can tell it again and hear both.
+- **Better reasons when a recording is wrong,** such as "It sounds read out" or "It's cut off". Now and then the app asks how the speaker sounded, and offers fewer recordings that sound read aloud.
+- Recordings from the Hindi archives now say correctly that their Urdu script, not their Devanagari, was made by machine.
+- The screen stays on while you record.
+- Fixed a rare crash at the moment a download finished or stopped.
+
 ## 1.8.2
 
 - Fixed a crash on Today and in the Library for anyone who had finished one recording and reported another.

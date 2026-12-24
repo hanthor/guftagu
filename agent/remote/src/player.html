@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>सुनिए</title>
+<style>
+:root{color-scheme:light dark;--ink:#1f3a4d;--on:#fff;--dim:#5d6870;--track:#e3dccd}
+@media(prefers-color-scheme:dark){:root{--ink:#a9d3e6;--on:#10222d;--dim:#a5afb5;--track:#3a444a}}
+body{margin:0;padding:16px;font:16px/1.4 system-ui,sans-serif;background:transparent;color:var(--ink)}
+.page{max-width:26rem;margin:12vh auto 0}
+.row{display:flex;gap:12px;align-items:center}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--ink);background:var(--ink);color:var(--on);cursor:pointer}
+button.quiet{background:transparent;color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid var(--dim);outline-offset:2px}
+.track{height:6px;border-radius:3px;background:var(--track);margin:16px 0 8px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--ink)}
+small{display:block;color:var(--dim)}#time{margin-left:auto;font-variant-numeric:tabular-nums}a{color:inherit}
+</style></head><body>
+<div class="row"><button id="play" disabled>▶ सुनिए</button><button id="slow" class="quiet" disabled>आहिस्ता</button><small id="time"></small></div>
+<div class="track"><i id="bar"></i></div><small id="note" role="status">…</small><small id="credit"></small>
+<script>
+// Plays one stretch of a recording. Inside an assistant it speaks the MCP Apps protocol; opened as a page it plays CLIP.
+const CLIP=null
+const $=id=>document.getElementById(id),waiting=new Map(),audio=new Audio();let next=1,from=0,to=0,clip=null,told=false,spare=false,wanted=null
+audio.preload='metadata'
+const post=m=>parent.postMessage({jsonrpc:'2.0',...m},'*')
+const ask=(method,params)=>new Promise((ok,no)=>{const id=next++;waiting.set(id,[ok,no]);post({id,method,params})})
+const size=()=>{if(!CLIP)post({method:'ui/notifications/size-changed',params:{width:document.body.scrollWidth,height:document.documentElement.offsetHeight}})}
+const say=t=>{$('note').textContent=t;size()}
+const enable=on=>{$('play').disabled=$('slow').disabled=!on}
+if(!CLIP)addEventListener('message',e=>{
+  if(e.source!==parent)return
+  const m=e.data;if(!m||m.jsonrpc!=='2.0')return
+  if(m.id!==undefined&&!m.method&&waiting.has(m.id)){const[ok,no]=waiting.get(m.id);waiting.delete(m.id);m.error?no(new Error(m.error.message)):ok(m.result)}
+  else if(m.method==='ui/notifications/tool-result')show(m.params)
+  else if(m.id!==undefined&&m.method)post({id:m.id,result:{}})
+})
+function show(r){
+  let d=r.structuredContent;if(!d)try{d=JSON.parse(r.content[0].text)}catch{return}
+  audio.pause()
+  if(d.error||!d.audio_url){enable(false);say('');return}
+  if('play'in d&&!d.play){enable(false);say('बात ख़त्म हुई।');return}
+  load(d)
+}
+function load(d){
+  clip=d;told=spare=false;wanted=null;from=(d.play?d.play.start_ms:0)/1000;to=(d.play?d.play.end_ms:d.duration_ms)/1000
+  audio.src=d.audio_url;enable(true);say('');clock(to-from);credit(d.rights)
+}
+function credit(r){
+  const c=$('credit');c.textContent=r.credit+', '
+  if(CLIP){const a=document.createElement('a');a.href=r.licence_url;a.textContent=r.licence;c.append(a,'. '+r.changes)}else c.append(r.licence)
+  size()
+}
+audio.ontimeupdate=()=>{$('bar').style.width=Math.min(100,Math.max(0,(audio.currentTime-from)/(to-from)*100))+'%';if(!audio.paused&&audio.currentTime>=to)stop()}
+audio.onended=()=>stop()
+audio.onerror=async()=>{
+  // This app may not let us load from our own address: ask the assistant for the sound instead, once.
+  if(CLIP||spare||!clip){enable(false);say('यह रिकॉर्डिंग इस फ़ोन पर नहीं चली।');return}
+  spare=true;const mine=clip
+  try{const c=(await ask('resources/read',{uri:clip.audio_uri})).contents[0];if(mine!==clip)return;audio.src=`data:${c.mimeType||'audio/ogg'};base64,${c.blob}`;if(wanted)start(wanted)}catch{enable(false);say('यह रिकॉर्डिंग नहीं मिली।')}
+}
+const clock=s=>$('time').textContent=`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`
+function stop(){
+  audio.pause();wanted=null;$('play').textContent='▶ फिर सुनिए'
+  if(CLIP){say('अब वापस जाकर बताइए, क्या सुना?');return}
+  if(!told){told=true;ask('ui/update-model-context',{content:[{type:'text',text:`The learner has now played this ${clip.play?'stretch':'recording'} to the end (turn_id ${clip.turn_id}).`}]}).catch(()=>{})}
+}
+async function start(rate){
+  if(!audio.paused&&rate===audio.playbackRate){audio.pause();wanted=null;$('play').textContent='▶ सुनिए';return}
+  wanted=rate
+  try{
+    if(audio.currentTime<from||audio.currentTime>=to-.05)audio.currentTime=from
+    audio.defaultPlaybackRate=audio.playbackRate=rate;await audio.play();$('play').textContent='⏸ रोकिए';say('')
+  }catch(e){if(!audio.error&&e.name!=='AbortError'){$('play').textContent='▶ सुनिए';say('दोबारा दबाइए।')}}
+}
+$('play').onclick=()=>start(1);$('slow').onclick=()=>start(.75)
+if(CLIP){document.body.className='page';load(CLIP)}
+else ask('ui/initialize',{protocolVersion:'2026-01-26',appInfo:{name:'guftagu-player',version:'0.1.0'},appCapabilities:{}}).then(()=>{post({method:'ui/notifications/initialized',params:{}});size()})
+</script></body></html>

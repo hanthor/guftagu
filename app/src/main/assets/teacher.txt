@@ -58,6 +58,8 @@
 آخر میں، پڑھتے ہوئے سنیے۔ کسی سطر کو چھوئیے تو وہ پھر سنائی دے گی۔ | आख़िर में, पढ़ते हुए सुनिए। किसी सतर को छुइए तो वह फिर सुनाई देगी। | aakhir mein, padhte hue suniye. kisi satar ko chhuiye to woh phir sunaai degi. | Last, listen while you read. Touch any line to hear it again.
 # felt
 کیسا لگا؟ آسان تھا، ٹھیک تھا، یا مشکل؟ | कैसा लगा? आसान था, ठीक था, या मुश्किल? | kaisa laga? aasaan tha, theek tha, ya mushkil? | How was it? Easy, all right, or hard?
+# sounded
+بولنے والا کیسا لگا؟ باتیں کر رہا تھا، یا پڑھ کر سنا رہا تھا؟ | बोलने वाला कैसा लगा? बातें कर रहा था, या पढ़कर सुना रहा था? | bolne waala kaisa laga? baatein kar raha tha, ya padh kar suna raha tha? | How did the speaker sound? Just talking, or reading it out?
 # reading
 آئیے، پڑھنا سیکھتے ہیں۔ یہ لفظ آپ بولتے تو ہیں، اب انہیں لکھا ہوا پہچانیے۔ | आइए, पढ़ना सीखते हैं। ये लफ़्ज़ आप बोलते तो हैं, अब इन्हें लिखा हुआ पहचानिए। | aaiye, padhna seekhte hain. ye lafz aap bolte to hain, ab inhein likha hua pehchaaniye. | Come, let's learn to read. You already say these words, now recognise them in writing.
 # letters
@@ -94,3 +96,9 @@
 اچھا، تو بتائیے۔ | अच्छा, तो बताइए। | achchha, to bataaiye. | All right, tell me.
 # show-retell
 اب پوری بات ایک منٹ میں سنائیے، جیسے کسی دوست کو بتا رہے ہوں جس نے یہ نہیں سنا۔ | अब पूरी बात एक मिनट में सुनाइए, जैसे किसी दोस्त को बता रहे हों जिसने यह नहीं सुना। | ab poori baat ek minute mein sunaaiye, jaise kisi dost ko bata rahe hon jisne yeh nahin suna. | Now tell me the whole thing in a minute, as if to a friend who hasn't heard it.
+# word
+یہ لفظ آپ نے خود رکھا تھا۔ پہلے جملہ سنیے، اور سوچیے کہ یہاں اس کا کیا مطلب ہے۔ | यह लफ़्ज़ आपने ख़ुद रखा था। पहले जुमला सुनिए, और सोचिए कि यहाँ इसका क्या मतलब है। | yeh lafz aapne khud rakha tha. pehle jumla suniye, aur sochiye ki yahaan iska kya matlab hai. | You kept this word yourself. Listen to the line first, and think what it means here.
+# own
+اب یہ لفظ آپ کو آتا ہے۔ اس سے اپنی زندگی کی کوئی بات کہیے، یا لکھ دیجیے۔ | अब यह लफ़्ज़ आपको आता है। इससे अपनी ज़िंदगी की कोई बात कहिए, या लिख दीजिए। | ab yeh lafz aapko aata hai. isse apni zindagi ki koi baat kahiye, ya likh deejiye. | You know this word now. Say something about your own life with it, or write it down.
+# tell
+اپنے دن کے بارے میں ایک دو منٹ بولیے، جیسے گھر آ کر کسی کو بتاتے ہیں۔ پھر ہم اسے ساتھ سنیں گے۔ | अपने दिन के बारे में एक-दो मिनट बोलिए, जैसे घर आकर किसी को बताते हैं। फिर हम उसे साथ सुनेंगे। | apne din ke baare mein ek-do minute boliye, jaise ghar aakar kisi ko bataate hain. phir hum use saath sunenge. | Talk about your day for a minute or two, as you'd tell someone when you get home. Then we'll listen to it together.

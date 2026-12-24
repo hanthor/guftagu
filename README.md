@@ -22,7 +22,13 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Any word, from real people:** press and hold a word in a phrase, story or recording to hear it in what other people say, with the text.
 
+**My words** (second in the Library) holds the words you keep from there. From the next day they come back in Recall, first in the line where you met them and later in someone else's. You guess, and then check: in simpler words, then in English. The app has a meaning of its own only for words in its lists and phrases; for others it says so, and you can write one or open the word in a dictionary app or on Wiktionary. Once you know a word, you make a sentence with it about your own life, and that brings it back from then on. Words share the day's new cards with the phrases, and take up to three in four of them.
+
+**Tell me about your day** (Library, Speaking): talk for a minute or two, listen back, and mark where you got stuck or used English. Then write down what you said, or say it again a sentence at a time and let the phone's speech recogniser write it, and correct that. **Make a report** turns it into a text for any AI assistant, with your level, the words you're learning, and how to answer: at most three points, a hint before each correction. You see all of it and copy or share it yourself; the app sends nothing. The next day Today offers to let you tell it again and hear both. The first round of any speaking topic can be kept in the same way.
+
 **More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves". See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+
+**Poor recordings** can be hidden with a reason. Now and then the app asks whether someone was just talking or reading aloud, and offers fewer that sound read.
 
 **A teacher** introduces each kind of practice once, in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one. Tap it at the top to hear an instruction again or turn it off. What it says is in `teacher.txt`. In conversations men and women have voices to match, set at the end of each heading in `dialogues.txt`, and each word is highlighted as it is read.
 
@@ -72,9 +78,10 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
-- `tools/library/`: turns speech datasets into packs.
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
-- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
+- `tools/library/`: turns speech datasets into packs. `readaloud.py` lists recordings that look read aloud, for `app/src/main/assets/doubts.txt`.
+- `votes/`: the optional voting service, a Cloudflare Worker. Not online yet; see [its README](votes/README.md).
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Quality.kt` moves poor ones back, `Votes.kt` decides what may be sent, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode, `Kept.kt` holds the learner's own words and finds their meanings, `Telling.kt` holds what they say about their day and writes the report. Its tests also run on an iPhone simulator.
+- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `Post.kt`: sends votes. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `MyWords.kt`: kept words. `TellScreen.kt`: telling about your day. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence
 
