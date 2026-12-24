@@ -405,7 +405,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         VotesPanel(env)
         Panel {
             Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
-            Quiet("No account, no ads and no tracking. The full policy opens in your browser.")
+            Quiet("No account, no ads of our own and no tracking. The full policy opens in your browser.")
             TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
         }
         Panel {

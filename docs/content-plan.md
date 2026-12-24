@@ -81,13 +81,13 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 ## Shows outside the app
 
-[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app only links to them, so their licence doesn't matter; nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
+[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app links to them, or plays them in YouTube's own player, so nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
 ## Video stories
 
-**We only link to these.** That settles the licence question, so nothing waits on permission. Nobody has watched them through yet.
+**We only link to these, or play them in YouTube's own player.** Nothing is copied: no video, sound, captions or transcript. That settles the licence question, so nothing waits on permission. Nobody has watched them through yet.
 
 - **[Interviews from the University of Texas](https://hindiurduflagship.org/):** four are in `shows.txt`, chosen for everyday speech over literary Hindi. Two open the university's own video files. The other two open pages whose videos are on Vimeo; Vimeo lists them, but wouldn't play them for our script, so try both on a phone. **Most of the others are gone:** their pages open, but say the video isn't available. Two more files work and aren't used: Susham Bedi (53 minutes, literary) and Prahlad Singh Tipanya (43 minutes, on Kabir). Putting clips inside the app would still need [the university's permission](drafts/university.md).
 - **YouTube is the best source.** It has what the open datasets lack, Mumbai and Hyderabad speech above all. Six are in `shows.txt`, picked by title, maker and length: nobody has watched them yet. More to try:
@@ -107,7 +107,7 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 **StoryWeaver is the better find for beginners.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu, some without words. They suit beginners' stories, and "tell me what's happening in this picture". Check the licence line in each book.
 
-**Other public videos:** link to them, as we do with shows. Being free to watch doesn't make a video free to copy.
+**Other public videos:** link to them, as we do with shows. Those on YouTube can also be watched in the app. Being free to watch doesn't make a video free to copy.
 
 **Other Indian languages are realistic,** because IndicVoices covers 22 of them in the same format under the same licence. What each part would take:
 

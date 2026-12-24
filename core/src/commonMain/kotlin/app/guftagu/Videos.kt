@@ -2,6 +2,9 @@ package app.guftagu
 
 import kotlin.math.roundToInt
 
+/** The title of a kept clip whose video the learner gave no name. */
+const val UNNAMED = "A video from YouTube"
+
 /** Videos on YouTube, shown only in YouTube's own player. The app never fetches a video, its sound, its captions or anything about it. */
 object YouTube {
     const val TERMS = "https://www.youtube.com/t/terms"
@@ -112,7 +115,7 @@ data class Quiz(val id: String, val video: String, val from: Float, val to: Floa
         /** Reads the file, and says which entry is wrong if one is. */
         fun read(text: String): List<Quiz> {
             val out = mutableListOf<Quiz>()
-            text.split(Regex("(?m)^(?=#)")).filter { it.isNotBlank() }.forEach { block ->
+            text.split(Regex("\n(?=#)")).filter { it.isNotBlank() }.forEach { block ->
                 val rows = block.lines().filter { it.isNotBlank() }
                 val h = cells(rows[0]); val id = h[0]
                 require(rows[0][0] == '#' && h.size == 6 && h.all { it.isNotEmpty() }) { "$id: id | link | start | end | title | who watched it" }

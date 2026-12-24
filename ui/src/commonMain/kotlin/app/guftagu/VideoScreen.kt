@@ -76,7 +76,7 @@ class Watching(val video: String, val from: Float = 0f, val to: Float? = null) {
     val problem = w?.problem
     if (w != null && problem == null) { if (!w.told.ready) Quiet("One moment…"); Outside(); if (failed) Quiet("Nothing on this phone could open that link."); return }
     Panel {
-        if (problem != null) { Text(tr(problem), style = MaterialTheme.typography.titleMedium); if (w.told.problem !in listOf(100, 101, 150)) OutlinedButton(start) { Text(tr("Try again")) } }
+        if (problem != null) { Text(tr(problem), style = MaterialTheme.typography.titleMedium); if (w.told.problem != 100) OutlinedButton(start) { Text(tr("Try again")) } }
         else if (!env.phone.plays) Quiet("Videos can't be played inside the app on this phone yet.")
         else {
             Primary(if (clip) "Play the clip. YouTube will see your visit" else "Watch it here. YouTube will see your visit", Icons.Filled.PlayArrow, onClick = start)
@@ -96,9 +96,6 @@ class Watching(val video: String, val from: Float = 0f, val to: Float? = null) {
 
 /** From when to when, always read from left to right. */
 private fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)}\u2069"
-/** Kept under this name when the learner gives none. */
-const val UNNAMED = "A video from YouTube"
-
 /** Marking a clip while watching, playing just that, and keeping it. [title] is null for the learner's own video, which they may name. */
 @Composable fun Marking(env: Env, w: Watching, title: String?) {
     val s = env.store

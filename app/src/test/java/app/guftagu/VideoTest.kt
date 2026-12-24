@@ -113,7 +113,7 @@ class VideoTest {
     @Test fun whenItDoesNotWork() {
         tap("Library"); tap("Out in the world"); tap("A tale from Lucknow"); tap("Watch it here"); player("0,-1,0,0,-1")
         assertTrue(has("YouTube didn't answer.")); assertTrue("a broken player isn't left there", players().isEmpty()); shot("offline")
-        tap("Try again"); player("1,-1,0,0,150"); assertTrue(has("YouTube won't play this video here.")); assertFalse(has("Try again")); assertFalse(has("Start here")); shot("refused")
+        tap("Try again"); player("1,-1,0,0,150"); assertTrue(has("YouTube won't play this video here.")); tap("Try again"); player("1,-1,0,0,100"); assertTrue(has("YouTube won't play this video here.")); assertFalse(has("Try again")); assertFalse(has("Start here")); shot("refused")
         tap("Open it on YouTube instead"); shadowOf(app).nextStartedActivity.let { assertEquals(Intent.ACTION_VIEW, it.action); assertEquals("https://www.youtube.com/watch?v=6tOKy90Udv0", it.dataString) }
         assertTrue("the questions are still there", has("Ask me about it"))
     }
