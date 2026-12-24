@@ -26,6 +26,7 @@ kotlin {
         commonMain.dependencies {
             api("org.jetbrains.compose.runtime:runtime:1.9.1")
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
+            api("com.squareup.okio:okio:3.16.4")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
         commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
