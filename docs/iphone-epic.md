@@ -57,9 +57,9 @@
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
 - **Done so far:** [the format](backup-format.md) is written down and tested in the shared code.
-- **Still to do,** once the iPhone app has the screens for it (A2.2):
-  - It keeps its progress in a `Store` saved on the phone.
-  - It restores a backup made on Android, and saves one that Android restores.
+- **In the iPhone app now:** it keeps its progress in a `Store` saved on the phone, and has the buttons to save and restore a backup.
+- **Still to do:**
+  - Saving and restoring are tried on an iPhone, with its file pickers.
   - After a restore it sets its reminders again (A3.1), as Android does.
   - A move is checked in both directions between the two apps.
 
@@ -75,7 +75,7 @@
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
-- **In the app now:** the shared screens, with progress saved on the phone. **Still to do:** the download queue (A2.5), votes, help with voices that speaks of the iPhone's own settings, and trying the back swipe, file pickers, microphone, sound, large text and dark mode on an iPhone.
+- **In the app now:** the shared screens, with progress saved on the phone. **Still to do:** the download queue (A2.5), playing YouTube videos in the app and marking clips from them (`Phone.plays` is false, so they only open outside it), votes, opening a word in another app (only Wiktionary so far), help with voices that speaks of the iPhone's own settings, and trying the back swipe, file pickers, microphone, sound, large text and dark mode on an iPhone.
 
 **A2.3 Listening, speaking, recording.** *Size M*
 - iPhone versions of `Speaker`, `ClipPlayer`, `Listener` and `VoiceNote`.
@@ -103,7 +103,7 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`).
-- **Still to do,** once the iPhone app keeps a saved `Store` and plans its notifications (A2.2, A3.1):
+- **Still to do,** once the iPhone app plans its notifications (A3.1):
   - Register the buttons with iOS, and again when the app's language changes.
   - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`.
   - Schedule the card, with its picture.

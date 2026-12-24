@@ -72,7 +72,7 @@ Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
     gradle :iosApp:jvmTest      # the iPhone app's permission reasons, on any computer
     gradle :iosApp:compileKotlinIosSimulatorArm64  # whether the iPhone app compiles, on any computer
 
-The iPhone app opens the same practice screens as Android and keeps its progress on the phone. It can't yet download recordings, send votes or remind you; packs can be added from a file. It needs a Mac with Xcode 16.3 or later, and `gradle` from Homebrew or on the `PATH`. Open `iosApp/iosApp.xcodeproj`, or run:
+The iPhone app opens the same practice screens as Android and keeps its progress on the phone. It can't yet download recordings, play YouTube videos or mark clips from them, send votes or remind you. Packs can be added from a file, and videos open outside the app. It needs a Mac with Xcode 16.3 or later, and `gradle` from Homebrew or on the `PATH`. Open `iosApp/iosApp.xcodeproj`, or run:
 
     xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' build
 
