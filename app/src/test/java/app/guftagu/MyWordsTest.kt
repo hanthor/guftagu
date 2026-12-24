@@ -100,7 +100,7 @@ class MyWordsTest {
         val i = Intent(Intent.ACTION_PROCESS_TEXT).setType("text/plain")
         @Suppress("DEPRECATION") shadowOf(app.packageManager).addResolveInfoForIntent(i, android.content.pm.ResolveInfo().apply { activityInfo = android.content.pm.ActivityInfo().apply { packageName = "dictionary"; name = "Look" } })
         val k = Kept(Line("قسطنطنیہ", "क़ुस्तुनतुनिया", "qustuntuniya", ""), Line("یہ قسطنطنیہ ہے۔", "यह क़ुस्तुनतुनिया है।", "yeh qustuntuniya hai.", ""), day)
-        ui.runOnUiThread { app.store.keep(k) }; day++; tap("Library"); tap("Real voices"); tap("Today"); recallToWord()
+        ui.runOnUiThread { app.store.keep(k) }; day++; tap("Library"); tap("Real voices"); back(); tap("Today"); recallToWord()
         assertTrue("no voice, so the text is there", has("yeh qustuntuniya hai")); tap("Show meaning"); assertTrue(has("The app has no meaning for this word yet")); shot("unknown"); tap("Good"); finishRecall()
         tap("Library"); tap("My words"); tap("qustuntuniya"); shot("unknown-page"); tap("In another app")
         val sent = shadowOf(app).nextStartedActivity; assertEquals(Intent.ACTION_CHOOSER, sent.action); @Suppress("DEPRECATION") val inner = sent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
@@ -109,7 +109,7 @@ class MyWordsTest {
 
     @Test fun wordListsAndPackGone() {
         tap("Library"); tap("Stories"); tap("The train and"); tap("Check my understanding"); back(); tap("The train and"); tap("Keep this word"); assertEquals(1, app.store.kept.size); assertTrue(has("Kept in My words."))
-        back(); tap("My words"); shot("from-list"); assertTrue("its meaning shows", has(app.content.stories[0].vocab[0].en) || has(app.content.stories.first { it.title.startsWith("The train and") }.vocab[0].en))
+        back(); back(); tap("My words"); shot("from-list"); assertTrue("its meaning shows", has(app.content.stories[0].vocab[0].en) || has(app.content.stories.first { it.title.startsWith("The train and") }.vocab[0].en))
         // The recording it came from has since been removed.
         ui.runOnUiThread { app.store.keep(Kept(Line("زندگی", "ज़िंदगी", "zindagi", ""), Line("زندگی اچھی ہے", "ज़िंदगी अच्छी है", "zindagi achhi hai", ""), day, "gone", 3f)) }; day++
         ui.waitForIdle(); tap("zindagi"); assertTrue(has("zindagi achhi hai")); assertFalse(has("Play"))
@@ -117,12 +117,12 @@ class MyWordsTest {
 
     @Test fun nothingInEnglish() {
         ui.runOnUiThread { app.store.update { it.copy(urduOnly = true) } }; t = { k -> app.words.find(k, app.store.settings.appInHi) ?: k }
-        tap("Library"); tap("My words"); shot("only-empty"); tap("Phrases"); ui.waitForIdle(); tap(app.content.decks[0].title); hold("तशरीफ़"); shot("only-dialog"); tap("Keep this word"); tap("Show it in simple words"); shot("only-dialog-kept"); tap("See my words"); shot("only-list"); tap("तशरीफ़"); shot("only-page")
-        tap("On Wiktionary"); assertTrue(shadowOf(app).nextStartedActivity.dataString!!.startsWith("https://ur.wiktionary.org/")); tap("Make a sentence"); shot("only-own"); back(); assertTrue("back at the word", has("Where you met it")); tap("Remove this word"); shot("only-remove"); tap("Cancel"); back(); back()
+        tap("Library"); tap("My words"); shot("only-empty"); back(); tap("Phrases"); ui.waitForIdle(); tap(app.content.decks[0].title); hold("तशरीफ़"); shot("only-dialog"); tap("Keep this word"); tap("Show it in simple words"); shot("only-dialog-kept"); tap("See my words"); shot("only-list"); tap("तशरीफ़"); shot("only-page")
+        tap("On Wiktionary"); assertTrue(shadowOf(app).nextStartedActivity.dataString!!.startsWith("https://ur.wiktionary.org/")); tap("Make a sentence"); shot("only-own"); back(); assertTrue("back at the word", has("Where you met it")); tap("Remove this word"); shot("only-remove"); tap("Cancel"); back(); back(); back()
         day++; tap("Today"); recallToWord(); shot("only-recall"); tap("Show meaning"); shot("only-recall-open"); tap("Good")
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {
-        val l = app.content.phrases.getValue("t01").line; ui.runOnUiThread { app.store.keep(Kept(Line("تشریف", "तशरीफ़", "tashreef", ""), l, day)) }; day++; tap("Library"); tap("My words"); shot("small-list"); tap("tashreef"); shot("small-page"); back(); tap("Today"); recallToWord(); shot("small-recall"); tap("Show meaning"); shot("small-recall-open")
+        val l = app.content.phrases.getValue("t01").line; ui.runOnUiThread { app.store.keep(Kept(Line("تشریف", "तशरीफ़", "tashreef", ""), l, day)) }; day++; tap("Library"); tap("My words"); shot("small-list"); tap("tashreef"); shot("small-page"); back(); back(); tap("Today"); recallToWord(); shot("small-recall"); tap("Show meaning"); shot("small-recall-open")
     }
 }

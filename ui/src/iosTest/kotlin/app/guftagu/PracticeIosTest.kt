@@ -71,7 +71,7 @@ class PracticeIosTest {
 
     @Test fun eachTabOpens() = runComposeUiTest {
         welcomed(); show(); assertTrue(has("Aadaab!"))
-        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "By theme", "Progress" to "Days in a row", "Today" to "Aadaab!")) {
+        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Progress" to "Days in a row", "Today" to "Aadaab!")) {
             tab(name); assertEquals(tabs.indexOf(name), env.tab); assertTrue(has(there), "\"$there\" isn't on $name")
         }
     }

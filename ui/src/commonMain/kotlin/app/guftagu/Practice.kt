@@ -242,6 +242,7 @@ import kotlinx.coroutines.delay
     }) {
         when (stage) {
             0 -> {
+                Banner(env, "story:${st.id}")
                 Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
@@ -282,7 +283,7 @@ import kotlinx.coroutines.delay
     append("By ${c.author}. "); if (c.hindi.isNotEmpty() && c.hindi != c.author) append("Hindi by ${c.hindi}. "); if (c.english.isNotEmpty() && c.english != c.author) append("English by ${c.english}. ")
     append("Published by Pratham Books on "); withLink(LinkAnnotation.Url(c.url)) { append("StoryWeaver") }
     append(" under "); withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
-    append(". Changed for this app: the Urdu script was made from the Hindi and roman added, some words were made simpler, and the English was fitted to the Hindi. ${c.changed}".trim())
+    append(". Changed for this app: the Urdu script was made from the Hindi and roman added, some words were made simpler, and the English was fitted to the Hindi. ${c.changed}".trim()); if (c.cover.isNotEmpty()) append(" Cover picture by ${c.cover}, made smaller.")
 }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** A word to keep, with its meaning in English or, in Urdu-only mode, in simpler Urdu. A tap opens its page. */

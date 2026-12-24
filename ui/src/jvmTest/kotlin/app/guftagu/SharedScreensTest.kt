@@ -63,7 +63,9 @@ class SharedScreensTest {
     } }
 
     @Test fun `Progress holds up small, with large text, light and dark`() = holdsUp("progress", "Meanings from") { ProgressTab(env, Modifier) {} }
-    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "All recordings") { Library(env, Modifier) {} }
+    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "Next for you") { Library(env, Modifier) {} }
+    @Test fun `themes hold up small, with large text, light and dark`() = holdsUp("themes", "All recordings") { PartScreen(env, "voices", {}) {} }
+    @Test fun `stories hold up small, with large text, light and dark`() = holdsUp("stories", content.tales.last().title) { PartScreen(env, "stories", {}) {} }
     @Test fun `Recall holds up small, with large text, light and dark`() = holdsUp("recall", "Show meaning") { ReviewScreen(env) }
 
     @Test fun `large text on Progress never breaks inside a word`() = runComposeUiTest {
@@ -95,9 +97,15 @@ class SharedScreensTest {
 
     @Test fun `the Library leads to each kind of practice`() = runComposeUiTest {
         show { Library(env, Modifier) { opened += it } }
-        tap("Conversations"); tap(content.dialogues[0].title)
-        tap("Stories"); tap(content.stories[0].title)
-        assertEquals(listOf("talk:${content.dialogues[0].id}", "story:${content.stories[0].id}"), opened)
+        val rooms = listOf("Real voices", "Conversations", "Stories", "Speaking", "Phrases", "My words", "Out in the world").map { tap(it); env.part.also { env.part = null; waitForIdle() } }
+        assertEquals(7, rooms.filterNotNull().distinct().size)
+    }
+
+    @Test fun `each part of the Library leads to its practice`() {
+        for ((part, title, to) in listOf(Triple("talks", content.dialogues[0].title, "talk:${content.dialogues[0].id}"), Triple("stories", content.stories[0].title, "story:${content.stories[0].id}"),
+            Triple("phrases", content.decks[0].title, "deck:${content.decks[0].id}"), Triple("speaking", "Make chai", "chai"), Triple("world", content.shows[0].title, "show:${content.shows[0].id}"))) runComposeUiTest {
+            opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened)
+        }
     }
 
     @Test fun `a longer story names who made it, in every mode`() {

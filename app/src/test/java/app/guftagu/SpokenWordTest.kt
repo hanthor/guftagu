@@ -55,7 +55,7 @@ class SpokenWordTest {
         .firstNotNullOfOrNull { t -> t.spanStyles.firstOrNull { it.item.background != Color.Unspecified }?.let { t.text.substring(it.start, it.end) } }
     private fun marked(l: Line) = listOf(lit(l.ur), lit(l.hi), lit(l.ro))
     private fun readAlong(theme: String, title: String, clip: Clip) {
-        tap("Library"); tap(theme); tap(title); tap("Skip ahead"); tap("Answer the questions"); clip.questions.forEach { tap(it.options[0]) }; tap("Build it up")
+        tap("Library"); tap("Real voices"); tap(theme); tap(title); tap("Skip ahead"); tap("Answer the questions"); clip.questions.forEach { tap(it.options[0]) }; tap("Build it up")
         while (has("I followed that")) tap("I followed that")
     }
 

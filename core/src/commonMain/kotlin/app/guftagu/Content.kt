@@ -23,7 +23,7 @@ data class Story(val id: String, val title: String, val ur: String, val sub: Str
     fun load(common: Map<String, Int>) = lines.flatMap { Content.words(it.ur) }.let { all -> all.size + 4 * all.toSet().count { (common[it] ?: common.size) >= 2000 } }
 }
 /** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual. */
-data class Credit(val author: String, val hindi: String, val english: String, val url: String, val changed: String)
+data class Credit(val author: String, val hindi: String, val english: String, val url: String, val changed: String, /** Who drew the cover. */ val cover: String = "")
 /** A stretch of a recording, in seconds. [speaker] indexes [Clip.roles] and is -1 when only one person talks. */
 data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line, /** When each word is said, packed by [Times]; empty where only the whole line is timed. */ val beats: String = "") {
     /** Where in the line's Devanagari the word being said at [time] begins, or null if that isn't known or the first hasn't come yet. */
@@ -119,6 +119,8 @@ class Content(read: (String) -> String) {
 
     /** How to make chai, to do, say and teach. Read when it is opened: the web version comes without it. */
     val make by lazy { Make(read("make.txt")) }
+    /** The Library's drawings. */
+    val art by lazy { Art(read("art.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
@@ -174,7 +176,7 @@ class Content(read: (String) -> String) {
 
         private fun stories(text: String) = blocks(text).map { (h, body) ->
             fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
-            Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Credit(it[0], it[1], it[2], it[3], it[4]) })
+            Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Credit(it[0], it[1], it[2], it[3], it[4], it.getOrElse(5) { "" }) })
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

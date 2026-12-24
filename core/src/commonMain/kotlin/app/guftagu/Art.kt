@@ -1,0 +1,30 @@
+package app.guftagu
+
+/** A filled path, or a line of [width] along it if that isn't 0. */
+data class ArtShape(val color: Long, val width: Float, val path: String)
+/** A drawing 120 wide and 80 high, on [back]. */
+data class ArtPicture(val back: Long, val shapes: List<ArtShape>)
+
+/** The app's own drawings by name, from art.txt, which tools/art/draw.py writes. */
+class Art(text: String) {
+    val pictures: Map<String, ArtPicture> = Content.blocks(text).associate { (h, body) ->
+        h[0] to ArtPicture(color(h[1]), body.map { l -> l.split(' ', limit = 3).let { (c, w, d) -> ArtShape(color(c), w.toFloat(), d) } })
+    }
+
+    companion object {
+        const val WIDTH = 120f; const val HEIGHT = 80f
+        private fun color(hex: String) = 0xFF000000 or hex.toLong(16)
+
+        /** Which drawing stands for what in the Library, as "kind:id". Themes have drawings of their own names. */
+        private val FOR = mapOf(
+            "talk:mehmaan" to "welcome", "talk:bazaar" to "bazaar", "talk:doctor" to "health", "talk:train" to "farewell", "talk:makaan" to "home", "talk:dost" to "friends", "talk:rukhsat" to "leaving",
+            "story:nawab" to "farewell", "story:barish" to "rain", "story:chaay" to "chai", "story:bhool" to "city", "story:khat" to "letter", "story:zaban" to "language",
+            "deck:tehzeeb" to "welcome", "deck:connect" to "talks", "deck:grammar" to "words", "deck:idioms" to "phrases", "deck:opinion" to "opinion", "deck:feelings" to "friends", "deck:shehar" to "taxi", "deck:register" to "language", "deck:poetry" to "poetry",
+            "show:storyjam" to "stories", "show:qissa" to "city", "show:taxi" to "taxi", "show:hyderabadi" to "talks", "show:qalai" to "chai", "show:jyoti" to "home", "show:nawab" to "welcome", "show:urdunama" to "poetry", "show:duniya" to "voices", "show:vivechana" to "speaking",
+            "show:urdubagh" to "letter", "show:humtv" to "friends", "show:karachi" to "other", "show:teacher" to "words", "show:lyricist" to "language", "show:shabana" to "opinion",
+            "topic:0" to "home", "topic:1" to "friends", "topic:2" to "food", "topic:3" to "language", "topic:4" to "nature", "topic:5" to "city", "topic:6" to "stories", "topic:7" to "welcome", "topic:8" to "calls", "topic:9" to "talks", "topic:10" to "farewell", "topic:11" to "other",
+        )
+        /** The drawing for [item], such as "talk:doctor" or "theme:food". Something new gets the kites until it has one. */
+        fun of(item: String) = if (item.startsWith("theme:")) item.substringAfter(':') else FOR[item] ?: Course.OTHER
+    }
+}

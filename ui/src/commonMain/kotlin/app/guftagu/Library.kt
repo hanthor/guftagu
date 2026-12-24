@@ -1,0 +1,201 @@
+package app.guftagu
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.withContext
+import kotlin.math.max
+
+/** The learner's own words, as a part of the Library. */
+const val MINE = "words"
+/** A part of the Library: its drawing has the same name as its [id]. */
+private class Room(val id: String, val title: String, val sub: String)
+/** The first stands across the whole page. */
+private val ROOMS = listOf(
+    Room("voices", "Real voices", ""), Room("talks", "Conversations", "You take one side"), Room("stories", "Stories", "To hear and to read"), Room("speaking", "Speaking", "Tell it in your own words"),
+    Room("phrases", "Phrases", "Ready to use, by subject"), Room(MINE, "My words", ""), Room("world", "Out in the world", "Shows and videos"),
+)
+
+/** The way in to everything there is, all in sight at once, or the part of it that is open. */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
+    Teach(env, "library")
+    // The front page keeps its place while a part is open.
+    val held = rememberSaveableStateHolder()
+    held.SaveableStateProvider(env.part ?: "") {
+        env.part?.let { id ->
+            val leave = { env.part = null; held.removeState(id) }
+            BackHandler { leave() }
+            Box(modifier) { PartScreen(env, id, open, leave) }
+        } ?: Front(env, modifier, open)
+    }
+}
+
+@Composable private fun Front(env: Env, modifier: Modifier, open: (String) -> Unit) {
+    Column(modifier) {
+        LookUpBar { open("look") }
+        Tab(Modifier) {
+            if (env.downloads.running) DownloadBar(env, open)
+            val all = about(env, "")
+            val wide = ROOMS[0]
+            Wide(env, wide.id, wide.title, count(all.size), false) { env.part = wide.id }
+            Tiles(ROOMS.drop(1)) { p, m ->
+                Tile(env, p.id, p.title, null, if (p.id != MINE) tr(p.sub) else if (env.store.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", env.store.kept.size), false, m, 1.75f) { env.part = p.id }
+            }
+            val aim = remember(env.library, env.store.finished.toMap()) { env.aim }
+            Course.ahead(Course.plan(env.content, env.library, env.store).clip, all, aim, env.store).firstOrNull()?.let {
+                Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+                Voice(env, it, open, aim, pictured = true)
+            }
+        }
+    }
+}
+
+/** One part of the Library, by its id. */
+@Composable fun PartScreen(env: Env, id: String, open: (String) -> Unit, back: () -> Unit) = Page(ROOMS.first { it.id == id }.title, env, back = back) {
+    val s = env.store
+    when (id) {
+        "voices" -> Voices(env, open)
+        MINE -> MyWords(env, open)
+        "talks" -> Tiles(env.content.dialogues) { d, m -> "talk:${d.id}".let { Tile(env, Art.of(it), d.title, d.ur, tr(d.sub), it in s.finished, m) { open(it) } } }
+        "speaking" -> {
+            TellCard(env, open)
+            Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
+            Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
+            RealEntries(env, open)
+            MakeEntry(env, open)
+            Text(tr("Things to talk about"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
+            env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished, Pic(env, Art.of("topic:$i"))) { open("topic:$i") } }
+        }
+        "stories" -> {
+            @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
+            shelf(env.content.stories) { tr(it.sub) }
+            Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
+            shelf(env.content.tales) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+        }
+        "phrases" -> Tiles(env.content.decks) { d, m ->
+            val met = d.phrases.count { "${it.id}:L" in s.memory }
+            Tile(env, Art.of("deck:${d.id}"), d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size, m) { open("deck:${d.id}") }
+        }
+        "world" -> {
+            Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+            Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
+            env.content.shows.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
+        }
+    }
+}
+
+/** A picture to stand beside a line of text. */
+class Pic(val env: Env, val name: String)
+
+@Composable fun Entry(title: String, ur: String?, sub: String, done: Boolean, pic: Pic? = null, onClick: () -> Unit) = Panel(onClick = onClick) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        pic?.let { Thumb(it.env, it.name) }
+        Column(Modifier.weight(1f)) {
+            Text(tr(title), style = MaterialTheme.typography.titleMedium)
+            if (sub.isNotEmpty()) Quiet(sub)
+        }
+        if (ur != null) Urdu(ur, 19, Modifier.padding(start = 12.dp), MaterialTheme.colorScheme.primary)
+        if (done) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
+    }
+}
+
+/** Lays [items] out side by side, as many as there is room for: two on a phone, and one if the text is very large. */
+@Composable fun <T> Tiles(items: List<T>, tile: @Composable (T, Modifier) -> Unit) {
+    val scale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val across = (maxWidth / (145.dp * scale)).toInt().coerceIn(1, 5)
+        CompositionLocalProvider(LocalAlone provides (across == 1)) { Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            items.chunked(across).forEach { row ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { tile(it, Modifier.weight(1f).fillMaxHeight()) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        } }
+    }
+}
+/** Whether a tile has the whole width, so that its picture stands beside its title. */
+private val LocalAlone = compositionLocalOf { false }
+
+@Composable private fun Framed(modifier: Modifier, onClick: () -> Unit, content: @Composable () -> Unit) =
+    Surface(onClick, modifier, shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLow, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), content = content)
+
+/** A picture with its title under it. */
+@Composable fun Tile(env: Env, picture: String, title: String, ur: String?, sub: String, done: Boolean, modifier: Modifier = Modifier, shape: Float = 1.5f, onClick: () -> Unit) = if (LocalAlone.current) Wide(env, picture, title, sub, done, onClick) else Framed(modifier, onClick) {
+    Column {
+        Box {
+            Picture(env, picture, Modifier.fillMaxWidth().aspectRatio(if (covered(env, picture)) 1f else shape))
+            if (done) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.align(Alignment.TopEnd).padding(8.dp).background(MaterialTheme.colorScheme.surfaceContainerLow, CircleShape).padding(2.dp).size(22.dp), MaterialTheme.colorScheme.secondary)
+        }
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(tr(title), style = MaterialTheme.typography.titleMedium)
+            if (ur != null && !env.settings.urduOnly) Urdu(ur, 17, color = MaterialTheme.colorScheme.primary)
+            if (sub.isNotEmpty()) Quiet(sub)
+        }
+    }
+}
+
+/** A tile as wide as the page, with its title beside the picture. */
+@Composable private fun Wide(env: Env, picture: String, title: String, sub: String, done: Boolean, onClick: () -> Unit) = Framed(Modifier.fillMaxWidth(), onClick) {
+    val alone = LocalAlone.current
+    Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+        Picture(env, picture, Modifier.weight(if (alone) 0.55f else 0.75f).fillMaxHeight().heightIn(min = 104.dp))
+        Column(Modifier.weight(1f).padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(tr(title), style = if (alone) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge); if (sub.isNotEmpty()) Quiet(sub)
+            if (done) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(top = 4.dp).size(22.dp), MaterialTheme.colorScheme.secondary)
+        }
+    }
+}
+
+@Composable fun Thumb(env: Env, picture: String) = Picture(env, picture, Modifier.padding(end = 14.dp).size(if (LocalDensity.current.fontScale < 1.3f) 72.dp else 52.dp, 54.dp).clip(RoundedCornerShape(10.dp)))
+/** What a page is about, across its top. */
+@Composable fun Banner(env: Env, picture: String) = Picture(env, picture, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(if (covered(env, picture)) 1.4f else 1.65f).clip(RoundedCornerShape(18.dp)))
+
+private fun cover(picture: String) = "covers/${picture.substringAfter(':')}.jpg"
+/** Whether [picture] is a story that came with a cover. */
+private fun covered(env: Env, picture: String) = picture.startsWith("story:") && env.content.tales.any { it.id == picture.substringAfter(':') }
+
+/** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */
+@Composable fun Picture(env: Env, picture: String, modifier: Modifier) {
+    if (covered(env, picture)) {
+        val image by produceState<ImageBitmap?>(null, picture) { value = withContext(slowly) { env.phone.image(cover(picture)) } }
+        Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) } }
+        return
+    }
+    val art = remember(picture) { env.content.art.pictures.let { it[if (':' in picture) Art.of(picture) else picture] ?: it.getValue(Course.OTHER) } }
+    val shapes = remember(art) { art.shapes.map { it to PathParser().parsePathString(it.path).toPath() } }
+    Canvas(modifier.clip(RoundedCornerShape(0.dp)).background(Color(art.back))) {
+        val by = max(size.width / Art.WIDTH, size.height / Art.HEIGHT)
+        withTransform({ translate((size.width - Art.WIDTH * by) / 2, (size.height - Art.HEIGHT * by) / 2); scale(by, by, Offset.Zero) }) {
+            shapes.forEach { (s, path) -> if (s.width == 0f) drawPath(path, Color(s.color)) else drawPath(path, Color(s.color), style = Stroke(s.width, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
+        }
+    }
+}

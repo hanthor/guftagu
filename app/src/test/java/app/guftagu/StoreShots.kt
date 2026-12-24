@@ -52,10 +52,10 @@ class StoreShots {
 
     @Test fun pictures() {
         shot(1, "today")
-        tap("Library"); tap("And then what happened"); tap("Mastering fear"); shot(2, "listen")
+        tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); shot(2, "listen")
         tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); shot(3, "questions"); tap("Trees")
-        tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); shot(4, "read"); back(); back()
-        tap("Conversations"); tap("An unexpected guest"); tap("Show replies"); shot(5, "talk"); back()
+        tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); shot(4, "read"); back(); back(); back()
+        tap("Conversations"); tap("An unexpected guest"); tap("Show replies"); shot(5, "talk"); back(); back()
         tap("Reading"); shot(6, "reading"); tap("Today")
         tap("The whole course"); shot(7, "course")
     }
