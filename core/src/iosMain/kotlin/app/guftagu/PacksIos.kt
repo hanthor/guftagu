@@ -42,7 +42,7 @@ fun https(url: String): Source {
 internal fun fetch(url: NSURL): Source {
     val arriving = Arriving()
     val setup = NSURLSessionConfiguration.ephemeralSessionConfiguration.apply { timeoutIntervalForRequest = 30.0 }
-    val session = NSURLSession.sessionWithConfiguration(setup, Listener(arriving), null)
+    val session = NSURLSession.sessionWithConfiguration(setup, Arrivals(arriving), null)
     session.dataTaskWithURL(url).resume()
     // Lets the session go once its one task is over.
     session.finishTasksAndInvalidate()
@@ -82,7 +82,7 @@ private class Arriving : Source {
     fun ended(well: Boolean) = own { if (!well) failed = true; over = true }
 }
 
-private class Listener(private val to: Arriving) : NSObject(), NSURLSessionDataDelegateProtocol {
+private class Arrivals(private val to: Arriving) : NSObject(), NSURLSessionDataDelegateProtocol {
     override fun URLSession(session: NSURLSession, dataTask: NSURLSessionDataTask, didReceiveResponse: NSURLResponse, completionHandler: (NSURLSessionResponseDisposition) -> Unit) {
         val fine = didReceiveResponse !is NSHTTPURLResponse || didReceiveResponse.statusCode == 200L
         to.answered(fine)

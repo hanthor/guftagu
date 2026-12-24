@@ -79,6 +79,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:iosSimulatorArm64Test
+      # The app itself: builds, opens and leaves a picture of its first screen.
+      - run: xcodebuild -quiet -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' -derivedDataPath out ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Open it
+        timeout-minutes: 10
+        run: |
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
+          xcrun simctl install "$phone" out/Build/Products/Debug-iphonesimulator/*.app
+          xcrun simctl launch "$phone" app.guftagu
+          sleep 15
+          xcrun simctl io "$phone" screenshot iphone.png
+          # It is still running, so it didn't crash.
+          xcrun simctl spawn "$phone" launchctl list | grep app.guftagu
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: iphone-screen, path: iphone.png, if-no-files-found: ignore }
 
   release:
     needs: test

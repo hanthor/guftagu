@@ -664,6 +664,7 @@ The library can't be reached right now. | ابھی کتب خانے تک نہیں
 Tap again to remove | ہٹانے کے لیے پھر چھوئیے | हटाने के लिए फिर छुइए
 Remove | ہٹائیے | हटाइए
 The microphone isn't allowed. Turn it on in the phone's app settings. | مائک کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | माइक की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
+Speech check isn't allowed. Turn it on in the phone's app settings. | بولی پرکھنے کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | बोली परखने की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
 One moment… | ایک لمحہ… | एक लम्हा…
 Today | آج | आज
 Library | کتب خانہ | कुतुबख़ाना
@@ -1409,3 +1410,6 @@ Set phrase | بندھا ہوا فقرہ | बँधा हुआ फ़िक़
 Word ending | لفظ کے آخر میں لگتا ہے | लफ़्ज़ के आख़िर में लगता है
 English word | انگریزی کا لفظ | अंग्रेज़ी का लफ़्ज़
 Small word | چھوٹا سا لفظ | छोटा-सा लफ़्ज़
+# Why the iPhone app asks for a permission (Prompts.kt)
+Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked. | یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔ | यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।
+Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।

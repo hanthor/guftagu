@@ -20,10 +20,6 @@ import androidx.compose.runtime.setValue
 import java.io.File
 import java.util.Locale
 
-enum class Voice { LOADING, URDU, HINDI, NONE }
-/** The voice is at character [char] of [text], which is [line] in one of its scripts. */
-data class Spot(val line: Line, val text: String, val char: Int)
-
 /** Whether a voice is a man's, going by its name; Android itself doesn't say. The four named are Google's Hindi ones. Null when unknown. */
 fun manly(name: String): Boolean? = name.lowercase().let { n -> when {
     "female" in n || "hi-in-x-hia" in n || "hi-in-x-hic" in n -> false
