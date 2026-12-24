@@ -70,6 +70,7 @@
 **A2.1 Project and builds.** *Size M*
 - Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
 - **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
+- **Still to do:** the Apple account, its secrets and the workflow job. [What is ready, and the steps](iphone-release.md).
 
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
@@ -83,6 +84,7 @@
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
 - **Permission messages follow iOS, not Guftagu.** iOS shows them in the language [it has chosen for the app](https://developer.apple.com/library/archive/qa/qa1828/_index.html): the first of the phone's preferred languages that the app supports, or the one picked for Guftagu in the phone's settings. It reads them from that language's [`InfoPlist.strings`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/AboutInformationPropertyListFiles.html). It knows nothing of Guftagu's Urdu-only or script setting, so someone with an English phone would see an English message in Urdu-only mode.
 - **Recommended:** ship `en`, `ur` and `hi` (Devanagari) versions, made from `Prompts.kt` and `urdu.txt`. Just before iOS asks, show the same reason on our own screen, in the script the learner chose. Set [`UIPrefersShowingLanguageSettings`](https://developer.apple.com/videos/play/wwdc2024/10185/) so that the phone's settings always offer a language for Guftagu, and when Urdu only is turned on, offer a button that opens them. Don't try to change the app's iOS language from inside the app.
+- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do once the practice screens are shared (A2.2, #10):** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.

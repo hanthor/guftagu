@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "گفتگو";
+"NSMicrophoneUsageDescription" = "یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔";
+"NSSpeechRecognitionUsageDescription" = "آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔";
