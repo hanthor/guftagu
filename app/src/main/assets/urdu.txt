@@ -664,6 +664,7 @@ The library can't be reached right now. | ابھی کتب خانے تک نہیں
 Tap again to remove | ہٹانے کے لیے پھر چھوئیے | हटाने के लिए फिर छुइए
 Remove | ہٹائیے | हटाइए
 The microphone isn't allowed. Turn it on in the phone's app settings. | مائک کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | माइक की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
+Speech check isn't allowed. Turn it on in the phone's app settings. | بولی پرکھنے کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | बोली परखने की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
 One moment… | ایک لمحہ… | एक लम्हा…
 Today | آج | आज
 Library | کتب خانہ | कुतुबख़ाना
