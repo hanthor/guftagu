@@ -4,12 +4,22 @@ package app.guftagu
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.UIKitInteropInteractionMode
+import androidx.compose.ui.viewinterop.UIKitInteropProperties
+import androidx.compose.ui.viewinterop.UIKitView
 import kotlinx.cinterop.ExperimentalForeignApi
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.SYSTEM
+import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSURL
 import platform.UIKit.*
@@ -18,7 +28,7 @@ import platform.UniformTypeIdentifiers.UTTypePlainText
 import platform.UniformTypeIdentifiers.UTTypeZIP
 import platform.darwin.NSObject
 
-/** The iPhone's file pickers, share sheet and settings, for the shared screens. */
+/** The iPhone's file pickers, browser view for videos, share sheet and settings, for the shared screens. */
 class IPhone(private val packs: Packs) : Phone {
     private val fs = FileSystem.SYSTEM
     /** iOS doesn't keep its delegates. */
@@ -60,6 +70,22 @@ class IPhone(private val packs: Packs) : Phone {
     @Composable override fun StayAwake(on: Boolean) = DisposableEffect(on) {
         UIApplication.sharedApplication.idleTimerDisabled = on
         onDispose { UIApplication.sharedApplication.idleTimerDisabled = false }
+    }
+
+    override val plays get() = true
+    /** Made only once the learner has tapped to watch, and gone with the player. */
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Composable override fun Player(w: Watching, page: String, modifier: Modifier) {
+        LaunchedEffect(w) { w.follow() }
+        val made = remember(page) { VideoPage(page) }
+        // Touches and VoiceOver go straight to YouTube's own buttons.
+        key(made) { UIKitView({ made.view }, modifier, properties = UIKitInteropProperties(interactionMode = UIKitInteropInteractionMode.NonCooperative, isNativeAccessibilityEnabled = true)) }
+        DisposableEffect(made) {
+            w.run = made::run
+            // Nothing plays on while the learner is elsewhere.
+            val watch = NSNotificationCenter.defaultCenter.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { made.rest() }
+            onDispose { NSNotificationCenter.defaultCenter.removeObserver(watch); w.run = null; made.close() }
+        }
     }
 
     override fun share(text: String) = show(UIActivityViewController(activityItems = listOf(text), applicationActivities = null))

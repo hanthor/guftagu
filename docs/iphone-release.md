@@ -4,9 +4,9 @@
 
 **Nothing has been uploaded yet, and signing hasn't been tried.** Both need the Apple account below. Until then the script says that TestFlight is not set up and stops.
 
-The app opens the same practice screens as Android and keeps its progress on the phone. It has the optional votes, off until the learner says yes. It can't yet download recordings, play YouTube videos or mark clips from them, or remind the learner. Packs can be added from a file, and videos open outside the app.
+The app opens the same practice screens as Android and keeps its progress on the phone. It has the optional votes, off until the learner says yes. It plays YouTube videos in YouTube's own player, only after a tap, and keeps clips from them. It can't yet download recordings or remind the learner. Packs can be added from a file.
 
-**Builds aren't for learners yet,** because of what is missing and because the edge swipe, file pickers, share sheet, microphone and sound haven't been tried on an iPhone. For now a build is for trying those, and for checking that sending one works.
+**Builds aren't for learners yet,** because of what is missing and because the video player, edge swipe, file pickers, share sheet, microphone and sound haven't been tried on an iPhone. For now a build is for trying those, and for checking that sending one works.
 
 ## What Apple checks after the upload
 

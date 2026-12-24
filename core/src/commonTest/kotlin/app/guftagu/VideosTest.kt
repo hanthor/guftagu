@@ -31,6 +31,11 @@ class VideosTest {
         for (n in listOf(-1, 2, 5, 100, 101, 150, 153)) assertTrue(YouTube.problem(n)!! in words, "$n")
     }
 
+    @Test fun aBrokenPlayerSaysSo() {
+        val told = YouTube.told(YouTube.FAILED)!!; assertFalse(told.ready); assertFalse(told.playing)
+        assertTrue(YouTube.problem(told.problem)!! in Words(testFiles.getValue("urdu.txt")))
+    }
+
     @Test fun aKeptClipComesBackLikeAKeptWord() {
         val s = store(); fun q() = Queue.build(content, s.memory, emptySet(), s.log().fresh, 8, day, kept = s.kept, scenes = s.scenes)
         val c = Scene(v, 12.34f, 19f, " A film ", day, " kaun? ", " woh ghar gaya "); s.keep(c)
