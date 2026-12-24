@@ -31,10 +31,22 @@ kotlin {
             // Android's back button and gesture, and the iPhone's swipe from the edge.
             implementation("org.jetbrains.compose.ui:ui-backhandler:1.9.1")
         }
-        jvmTest.dependencies {
-            implementation(kotlin("test-junit"))
-            implementation(compose.desktop.uiTestJUnit4)
-            implementation(compose.desktop.currentOs)
+        // In commonTest they would also run as Android unit tests.
+        jvmTest {
+            kotlin.srcDir("src/fakes/kotlin")
+            dependencies {
+                implementation(kotlin("test-junit"))
+                implementation(compose.desktop.uiTestJUnit4)
+                implementation(compose.desktop.currentOs)
+            }
+        }
+        iosTest {
+            kotlin.srcDir("src/fakes/kotlin")
+            dependencies {
+                implementation(kotlin("test"))
+                @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+                implementation(compose.uiTest)
+            }
         }
     }
 }
@@ -42,6 +54,12 @@ tasks.named<Test>("jvmTest") {
     val app = rootProject.file("app/src/main")
     inputs.dir(app.resolve("assets")); inputs.dir(app.resolve("res/font"))
     systemProperty("app", app.path)
+}
+// Where the content and the typefaces are. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {
+    val app = rootProject.file("app/src/main")
+    inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font")).withPathSensitivity(PathSensitivity.RELATIVE)
+    environment("SIMCTL_CHILD_APP", app.path)
 }
 // So that the checks on every push, which run testDebugUnitTest, run these too.
 tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn("jvmTest") }
