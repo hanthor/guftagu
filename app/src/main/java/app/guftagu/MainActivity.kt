@@ -28,6 +28,7 @@ import java.io.File
 
 class GuftaguApp : Application() {
     val content by lazy { Content { name -> assets.open(name).bufferedReader().use { it.readText() } } }
+    val dictionary = lazy { Dictionary(assets.open("dictionary/words.tsv").bufferedReader().use { it.readText() }) }
     val words by lazy { Words(assets.open("urdu.txt").bufferedReader().use { it.readText() }) }
     /** How packs are fetched; tests put their own here. */
     var fetch: (String) -> java.io.InputStream = ::https
@@ -66,6 +67,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var listener: Listener
     private lateinit var voiceNote: VoiceNote
     private lateinit var clips: ClipPlayer
+    internal lateinit var env: Env
     /** Where a tapped notification leads, until the screen has gone there. */
     private var asked by mutableStateOf<String?>(null)
 
@@ -90,21 +92,22 @@ class MainActivity : ComponentActivity() {
                 val route = trail.substringAfterLast('\n')
                 val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, ::withMic) {
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, app.dictionary, ::withMic) {
                         speaker.stop(); clips.stop()
                         // A page starts afresh next time; the one beneath is as it was left.
                         held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
-                    }
+                    }.also { this@MainActivity.env = it }
                 }
                 LaunchedEffect(asked) {
                     val to = asked ?: return@LaunchedEffect
+                    env.asked.clear()
                     speaker.stop(); clips.stop()
                     held.removeState(trail)
                     if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
-                env.word?.let { WordDialog(env, it) { env.word = null; env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
-                CompositionLocalProvider(LocalAsk provides { w -> speaker.stop(); clips.stop(); env.word = w }) {
+                CompositionLocalProvider(LocalAsk provides env::ask) {
+                env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
                 if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
                 else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
                 else {
@@ -126,6 +129,7 @@ class MainActivity : ComponentActivity() {
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                             "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
                             "all" -> LibraryScreen(env, arg, go)
+                            "look" -> LookUpScreen(env)
                             "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))

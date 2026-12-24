@@ -36,7 +36,7 @@ internal fun unzip(zip: FileHandle, each: (name: String, content: BufferedSource
             if (flags and 1 != 0) throw broken()
             // The file's own header repeats the name, with a length of extras that may differ.
             val skip = zip.source(at).buffer().use { h -> if (h.readIntLe() != 0x04034b50) throw broken(); h.skip(22); 30 + h.length() + h.length() }
-            val raw = Part(zip.source(at + skip), packed)
+            val raw = Slice(zip.source(at + skip), packed)
             val sum = Summed(when (method) { 0 -> raw; 8 -> InflaterSource(raw, Inflater(true)); else -> throw broken() })
             sum.buffer().use { content -> each(name, content); while (!content.exhausted()) content.skip(content.buffer.size) }
             if (sum.value != crc || raw.left != 0L) throw broken()
@@ -50,7 +50,7 @@ private fun BufferedSource.number() = readIntLe().toLong() and 0xffffffffL
 private fun BufferedSource.length() = (readShortLe().toInt() and 0xffff).toLong()
 
 /** The next [left] bytes of a file. */
-private class Part(from: Source, var left: Long) : ForwardingSource(from) {
+private class Slice(from: Source, var left: Long) : ForwardingSource(from) {
     override fun read(sink: Buffer, byteCount: Long): Long {
         if (left == 0L) return -1
         val n = super.read(sink, minOf(byteCount, left)); if (n < 0) throw broken()

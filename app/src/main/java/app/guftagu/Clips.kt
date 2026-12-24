@@ -235,46 +235,6 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
     })
 }
 
-/** Real people saying one word, a few lines at a time, each to be heard. */
-@Composable fun WordDialog(env: Env, asked: Asked, seeAll: () -> Unit) {
-    val word = asked.word
-    val c = env.content
-    val s = env.store
-    var from by remember(word) { mutableIntStateOf(0) }
-    val found by produceState<List<Example>?>(null, word) {
-        val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(c, env.library, s)
-        value = withContext(Dispatchers.Default) { Examples.find(word.ur, clips, c.common, aim.words) }
-    }
-    fun close() { env.speaker.stop(); env.clips.stop(); env.word = null }
-    val all = found
-    AlertDialog(::close, title = { Column { Scripts(word, s.settings); if (env.speaker.available) Listen(env, word) } },
-        confirmButton = { TextButton(::close) { Text(tr("Close")) } },
-        dismissButton = { if (all != null && all.size > 3) TextButton({ env.clips.stop(); from = if (from + 3 < all.size) from + 3 else 0 }) { Text(tr("Other examples")) } },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                KeepButton(env, asked, seeAll)
-                MeaningSteps(env, word, asked.line)
-                HorizontalDivider()
-                when {
-                    all == null -> Quiet("One moment…")
-                    all.isEmpty() -> Quiet(if (env.library.isEmpty()) "Nobody says this in the recordings on your phone. Download more in the Library to hear more words." else "Nobody says this in the recordings on your phone.")
-                    else -> {
-                        Quiet(if (all.size == 1) "Real people saying it, in one recording" else tr("Real people saying it, in %d recordings", all.size))
-                        all.drop(from).take(3).forEach { (clip, seg) -> key(clip.id, seg.start) {
-                            Panel {
-                                Scripts(seg.line, s.settings, big = false, mark = Examples.spot(seg.line.ur, word.ur))
-                                PlayBar(env, clip, seg.start, seg.end, alone = false)
-                                Quiet(who(clip))
-                            }
-                        } }
-                    }
-                }
-                HorizontalDivider()
-                LookUp(env, word)
-            }
-        })
-}
-
 /** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */
 @Composable fun RealPeople(env: Env, line: Line) {
     val clips = env.clipsBuiltIn + env.library
@@ -282,7 +242,7 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
         value = withContext(Dispatchers.Default) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
     }
     val set = env.settings
-    word?.let { w -> TextButton({ env.speaker.stop(); env.word = Asked(w, line) }) {
+    word?.let { w -> TextButton({ env.ask(Asked(w, line)) }) {
         Text(tr("Hear “%s” from real people", if (set.showUr && !set.showHi && !set.roman) w.ur else if (set.roman) w.ro else w.hi))
     } }
 }

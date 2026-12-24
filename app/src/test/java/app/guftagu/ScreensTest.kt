@@ -322,7 +322,7 @@ class ScreensTest {
         x.performScrollTo(); x.fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action!!(out)
         val text = out[0].layoutInput.text.text; val at = out[0].getBoundingBox(text.indexOf("station") + 3).center
         x.performTouchInput { longClick(at) }; ui.waitForIdle(); ui.waitUntil(5000) { has("on your phone") || has("Real people saying it") }; shotDialog("word-none"); assertTrue(has("station")); assertFalse("a hold isn't a tap", has("Two nawabs were standing"))
-        tap("Close"); assertFalse(has("Close")); tap("do nawaab"); assertTrue(has("Two nawabs were standing"))
+        ui.runOnUiThread { ui.activity.env.answered() }; ui.waitForIdle(); assertFalse(has("What it means")); tap("do nawaab"); assertTrue(has("Two nawabs were standing"))
     }
 
     private val named = "# version 9\n" + (0..23).joinToString("") { "p${it}a | ${if (it == 3) "faith!, " else ""}food | Rice, way ${it + 1} | چاول ${"ا".repeat(it + 1)} | चावल ${"अ".repeat(it + 1)}\np${it}b | work | Shop call ${it + 1} | دکان ${"ا".repeat(it + 1)} | दुकान ${"अ".repeat(it + 1)}\n" }
