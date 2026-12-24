@@ -43,10 +43,15 @@ tasks.register<Exec>("iosUiTest") {
     timeout.set(Duration.ofMinutes(20))
     val derived = layout.buildDirectory.dir("ui-tests").get().asFile
     val xcodeProject = file("iosApp.xcodeproj")
+    val results = derived.resolve("tests.xcresult")
+    fun xcrun(vararg args: String) = ProcessBuilder("xcrun", *args).redirectError(ProcessBuilder.Redirect.INHERIT).start().let { p ->
+        p.inputStream.bufferedReader().readText().also { check(p.waitFor() == 0) { "xcrun ${args.joinToString(" ")} failed" } }
+    }
+    // Failed below instead, after saying why.
+    isIgnoreExitValue = true
     doFirst {
-        fun xcrun(vararg args: String) = ProcessBuilder("xcrun", *args).redirectError(ProcessBuilder.Redirect.INHERIT).start().let { p ->
-            p.inputStream.bufferedReader().readText().also { check(p.waitFor() == 0) { "xcrun ${args.joinToString(" ")} failed" } }
-        }
+        // xcodebuild won't write over the last run's.
+        results.deleteRecursively()
         fun version(v: String) = v.trim().split('.', '-').let { it[0].toInt() * 100 + (it.getOrNull(1)?.toInt() ?: 0) }
         // Xcode can't test on a simulator newer than its own SDK, and the app needs 18.4.
         val sdk = version(xcrun("--sdk", "iphonesimulator", "--show-sdk-version"))
@@ -57,9 +62,16 @@ tasks.register<Exec>("iosUiTest") {
             if (v in 1804..sdk) v to iPhone["udid"] as String else null
         }.maxByOrNull { it.first }?.second ?: error("No iPhone simulator with iOS 18.4 or later that this Xcode can test on")
         commandLine("xcodebuild", "-quiet", "-project", xcodeProject.path, "-scheme", "iosApp", "-destination", "id=$phone",
-            "-derivedDataPath", derived.path, "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES", "-default-test-execution-time-allowance", "180",
+            "-derivedDataPath", derived.path, "-resultBundlePath", results.path, "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES", "-default-test-execution-time-allowance", "180",
             "ARCHS=arm64", "CODE_SIGNING_ALLOWED=NO", "test")
     }
     // Replaced above, once the simulator is known.
     commandLine("xcodebuild")
+    doLast {
+        val exit = executionResult.get().exitValue
+        if (exit == 0) return@doLast
+        // With -quiet the log names the tests that failed but not why.
+        runCatching { println(xcrun("xcresulttool", "get", "test-results", "summary", "--path", results.path)) }
+        throw GradleException("The app's UI tests failed: xcodebuild exited with $exit")
+    }
 }

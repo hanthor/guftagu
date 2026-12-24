@@ -44,8 +44,12 @@ final class AppUITests: XCTestCase {
     /// Opens Recall from Today, scrolling to it if it is further down.
     private func openRecall() {
         let recall = matching("label BEGINSWITH %@", "Recall").firstMatch
-        for _ in 0..<6 where !(recall.exists && recall.isHittable) { app.swipeUp() }
-        XCTAssertTrue(recall.exists && recall.isHittable, "Recall can't be tapped on Today")
+        let bottom = tab("Today").frame.minY
+        func reachable() -> Bool { recall.exists && recall.isHittable && recall.frame.midY < bottom }
+        // Slow drags that stop where they end: with large text a fling can carry Recall past the top.
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)), to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+        for _ in 0..<20 where !reachable() { from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2) }
+        XCTAssertTrue(reachable(), "Recall can't be tapped on Today")
         recall.tap()
         wait(for: element("Show meaning"))
     }
@@ -80,27 +84,35 @@ final class AppUITests: XCTestCase {
         XCTAssertTrue(screen.contains(show.frame), "Show meaning runs off the screen: \(show.frame)")
         XCTAssertTrue(show.isHittable, "Show meaning can't be tapped")
         show.tap()
-        wait(for: element("Good"))
+        // The button says when the card comes back too: "Good", then "4d" on a line of its own.
+        wait(for: matching("label BEGINSWITH %@", "Good").firstMatch)
     }
 
     func testTheAppIsDarkWhenThePhoneIs() throws {
         XCUIDevice.shared.appearance = .light
         open()
-        for light in try edgeBrightness() { XCTAssertGreaterThan(light, 0.7, "the background isn't light to begin with") }
+        try waitForBackground("the background isn't light to begin with") { $0 > 0.7 }
         app.terminate()
 
         XCUIDevice.shared.appearance = .dark
         open()
-        for light in try edgeBrightness() { XCTAssertLessThan(light, 0.3, "the background isn't dark") }
+        try waitForBackground("the background isn't dark") { $0 < 0.3 }
+    }
+
+    /// Looks until the background is as it should be: the elements can be there while the app is still opening.
+    private func waitForBackground(_ otherwise: String, file: StaticString = #filePath, line: UInt = #line, _ fits: (CGFloat) -> Bool) throws {
+        let until = Date().addingTimeInterval(15)
+        var seen = try edgeBrightness()
+        while !seen.allSatisfy(fits) && Date() < until { seen = try edgeBrightness() }
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        XCTAssertTrue(seen.allSatisfy(fits), "\(otherwise): brightness \(seen)", file: file, line: line)
     }
 
     /// How bright the screen is in the margin left of the page, where only the background shows. From 0 to 1.
     private func edgeBrightness() throws -> [CGFloat] {
-        let picture = app.screenshot()
-        let attachment = XCTAttachment(screenshot: picture)
-        attachment.lifetime = .keepAlways
-        add(attachment)
-        let image = try XCTUnwrap(picture.image.cgImage)
+        let image = try XCTUnwrap(app.screenshot().image.cgImage)
         return try [0.3, 0.5, 0.7].map { (down: CGFloat) -> CGFloat in
             let at = CGRect(x: 4, y: Int(CGFloat(image.height) * down), width: 1, height: 1)
             let dot = try XCTUnwrap(image.cropping(to: at))
