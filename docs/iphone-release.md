@@ -6,6 +6,12 @@
 
 The app is only a first screen so far. A build is for checking that sending one works, not for learners.
 
+## What Apple checks after the upload
+
+Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect data, such as votes.
+
+Apple reports a missing reason by email after the upload, as `ITMS-91053: Missing API declaration`. **So a green job doesn't prove that Apple accepted the build.** Look for the build in TestFlight, and for an email to the account's owner.
+
 ## What the owner has to do
 
 1. Join the [Apple Developer Program](https://developer.apple.com/programs/enroll/). It is paid, yearly.
@@ -59,7 +65,7 @@ The app is only a first screen so far. A build is for checking that sending one 
 The workflow doesn't run `:iosApp:jvmTest` yet either. It tests the iPhone app's screen and permission reasons. To add it, change the Gradle line in the `test` job to:
 
 ```yaml
-      - run: gradle :core:jvmTest :iosApp:jvmTest testDebugUnitTest
+      - run: gradle :core:jvmTest :ui:jvmTest :iosApp:jvmTest testDebugUnitTest
 ```
 
 ## Trying it

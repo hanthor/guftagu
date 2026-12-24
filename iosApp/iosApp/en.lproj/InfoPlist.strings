@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Guftagu";
+"NSMicrophoneUsageDescription" = "Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked.";
+"NSSpeechRecognitionUsageDescription" = "Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this.";

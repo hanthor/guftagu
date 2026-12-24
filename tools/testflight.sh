@@ -72,4 +72,4 @@ xcodebuild archive -quiet -project "$root/iosApp/iosApp.xcodeproj" -scheme iosAp
 echo "Sending it to TestFlight"
 xcodebuild -exportArchive -quiet -archivePath "$work/Guftagu.xcarchive" -exportPath "$work/export" \
   -exportOptionsPlist "$work/ExportOptions.plist" "${signing[@]}"
-echo "Sent version $version, build $build. Apple checks it before it appears in TestFlight."
+echo "Sent version $version, build $build. Apple checks it now, and says so only by email if it refuses it."

@@ -10,7 +10,9 @@
 		A10000000000000000000011 /* PhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000001 /* PhoneApp.swift */; };
 		A10000000000000000000012 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* assets */; };
 		A10000000000000000000013 /* noto_nastaliq.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* noto_nastaliq.ttf */; };
-		A10000000000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* Assets.xcassets */; };
+		A10000000000000000000014 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* InfoPlist.strings */; };
+		A10000000000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* Assets.xcassets */; };
+		A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -19,7 +21,11 @@
 		A10000000000000000000003 /* noto_nastaliq.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_nastaliq.ttf; path = ../app/src/main/res/font/noto_nastaliq.ttf; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000005 /* Guftagu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Guftagu.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A10000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A10000000000000000000007 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A10000000000000000000008 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,7 +53,9 @@
 			children = (
 				A10000000000000000000001 /* PhoneApp.swift */,
 				A10000000000000000000004 /* Info.plist */,
-				A10000000000000000000006 /* Assets.xcassets */,
+				A10000000000000000000035 /* InfoPlist.strings */,
+				A10000000000000000000009 /* Assets.xcassets */,
+				A10000000000000000000010 /* PrivacyInfo.xcprivacy */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -106,6 +114,8 @@
 			knownRegions = (
 				en,
 				Base,
+				ur,
+				hi,
 			);
 			mainGroup = A10000000000000000000031;
 			productRefGroup = A10000000000000000000034 /* Products */;
@@ -124,7 +134,9 @@
 			files = (
 				A10000000000000000000012 /* assets in Resources */,
 				A10000000000000000000013 /* noto_nastaliq.ttf in Resources */,
-				A10000000000000000000014 /* Assets.xcassets in Resources */,
+				A10000000000000000000014 /* InfoPlist.strings in Resources */,
+				A10000000000000000000015 /* Assets.xcassets in Resources */,
+				A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -158,6 +170,19 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		A10000000000000000000035 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A10000000000000000000006 /* en */,
+				A10000000000000000000007 /* ur */,
+				A10000000000000000000008 /* hi */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		A10000000000000000000061 /* Debug */ = {

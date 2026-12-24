@@ -61,6 +61,8 @@ interface Playing {
     fun on(clip: Clip): Boolean
     /** Whether [clip] was last played from [from], for screens with several players. */
     fun on(clip: Clip, from: Float): Boolean
+    /** The word of [seg] being said now, if its words are timed. */
+    fun said(clip: Clip, seg: Segment): Spot? = if (playing && on(clip)) seg.wordAt(position)?.let { Spot(seg.line, seg.line.hi, it) } else null
     fun play(clip: Clip, from: Float = 0f, to: Float = clip.seconds, slow: Boolean = false, onEnd: () -> Unit = {})
     fun stop()
 }

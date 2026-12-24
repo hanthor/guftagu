@@ -9,7 +9,7 @@ import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
 /** The shared recordings library, with Android's files and connections. */
-fun Packs(dir: File, open: (String) -> InputStream = ::https) = Packs(dir.toOkioPath()) { url: String -> open(url).source() }
+fun Packs(dir: File, times: (String) -> String? = { null }, open: (String) -> InputStream = ::https) = Packs(dir.toOkioPath(), times) { url: String -> open(url).source() }
 fun Packs.install(zip: InputStream) = install(zip.source())
 
 fun https(url: String): InputStream {

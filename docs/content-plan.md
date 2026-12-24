@@ -120,7 +120,30 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 **Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
 
-**Marking each word in real recordings** needs a time for every word, which the archives don't give: they time whole lines. A speech model can work them out, once, on a computer. Try it on ten recordings, check by ear, and then publish the times beside the packs.
+## Marking each word
+
+The archives time whole lines, not words, so a speech model worked out when each word is said, once, on a computer. **Nobody has checked the result by ear.** Everything below was measured by machine. [LIBRARY.md](../LIBRARY.md#how-word-times-are-made-and-when-theyre-not-trusted) says how it's done.
+
+On 24 December 2026 it was run over all 1,253 published recordings and the 14 built-in ones, 215,662 words:
+
+| | Words that are marked | The rest light up as whole lines |
+|---|---|---|
+| All | 87% | 13% |
+| One person talking | 95% | 5% |
+| Phone calls | 62% | 38% |
+
+By pack it runs from 72% (Lucknow's calls) to 97%.
+
+How far to trust it:
+
+- **Speech made by computer, where the true times are known:** 99% of 1,101 words were within a tenth of a second, and all within two tenths. It is much cleaner than real speech, so this is the best case.
+- **The wrong text on purpose:** all 123 lines were refused. With five wrong words put into a good line, 28% of lines still got through, but the right words stayed in place.
+- **A second, smaller model** on 45 recordings: 94% of trusted words within 0.3 seconds with one speaker, 84% on calls. Where they disagree, ours almost always starts on sound and the smaller one in silence.
+- **Where it's weakest:** calls, English words and numbers, people talking over each other, and unclear endings. Within trusted lines about one word in nine wasn't recognised by itself and is only held in place by its neighbours, so its mark can be early or late.
+
+**Check it by ear next:** listen to ten recordings, three of them calls, and watch the mark. If it's often wrong, raise the limits in `doubt()` in `wordtimes.py` and run `pack` again, which takes seconds. The slow part, about four hours, needn't be repeated if `found.jsonl` is kept.
+
+New packs need their word times made too. Until then their lines light up whole.
 
 ## The routine for each round
 
