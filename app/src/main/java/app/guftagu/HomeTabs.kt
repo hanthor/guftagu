@@ -83,14 +83,16 @@ import java.util.Locale
                 Text(tr("Which way would you like to lean?"), style = MaterialTheme.typography.headlineSmall)
                 Quiet("Everyday speech is mostly the same. The difference is in some of the words, and in the writing.")
                 LEANS.forEach { (k, name, sub) -> Pick(set.lean == k, name, sub) { answer { it.copy(lean = k, showUr = k != "hi" || it.readsUr, showHi = k != "ur" || it.readsHi || !it.readsUr) } } }
+                PlacePicker(env)
             }
             3 -> {
                 Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.headlineSmall)
                 Quiet("Choose up to three, or none.")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Course.INTERESTS.keys.forEach { k -> val on = k in set.interests
+                    Course.INTERESTS.keys.filter { it in set.interests || env.packs.labels.count(it) > 0 }.forEach { k -> val on = k in set.interests
                         FilterChip(on, { answer { it.copy(interests = if (on) it.interests - k else it.interests + k) } }, { Text(tr(k), Modifier.padding(vertical = 10.dp)) }, enabled = on || set.interests.size < 3) }
                 }
+                Course.INTERESTS.keys.filter { it in set.interests }.forEach { k -> val n = env.packs.labels.count(k); if (n < Course.THIN) Text(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n), style = MaterialTheme.typography.bodyMedium) }
                 Quiet("Other subjects still come up, so that you hear a bit of everything.")
             }
             else -> {
@@ -156,7 +158,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
     }
     val clip = plan.clip
-    out += Task("clip:${clip.id}", "Real voices", clip.title, clock(clip.seconds) + " · " + tr(clip.sub), "Someone really talking, chosen for your level.", s.finished["clip:${clip.id}"] == today)
+    out += Task("clip:${clip.id}", "Real voices", called(clip), clock(clip.seconds) + " · " + tr(clip.sub), tr("Why this one?") + " " + reason(env, plan.why), s.finished["clip:${clip.id}"] == today)
     val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
     if (talk != null) out += Task("talk:${talk.id}", "Converse", talk.title, talk.sub, "Answer aloud before you look. That's what makes it stick.", s.finished["talk:${talk.id}"] == today)
     // Two minutes of talk alone is no place to begin.
@@ -239,6 +241,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             }
         }
         if (env.downloads.running) DownloadBar(env, open)
+        else if (env.packs.loaded && missing(env).isNotEmpty() && !s.settings.askedMore) PlaceOffer(env) { s.update { it.copy(askedMore = true) } }
         else if (env.packs.loaded && env.packs.installed.isEmpty() && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Hear many more people"), style = MaterialTheme.typography.titleMedium)
             Text(tr("%d recordings of real people are ready to download, place by place. Today and the course will use them.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
@@ -384,7 +387,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Quiet("“For good” means you're likely to still know it three weeks from now.")
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
-        Entry("Level, reading and interests", null, tr("Change your answers from the start"), false) { route("about") }
+        Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         Panel {
             UrduOnlySwitch(s)
             TeacherSwitch(env)

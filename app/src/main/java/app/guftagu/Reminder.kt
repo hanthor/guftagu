@@ -106,7 +106,7 @@ class Reminder(private val context: Context) {
         val recall = tr("%d to review, %d new", cards.size - fresh, fresh)
         val b = base(Nudge.PRACTICE, title, recall, if (cards.isEmpty()) "" else "review")
             .setStyle(NotificationCompat.BigTextStyle().bigText(listOf(tr("Recall") + ": " + recall,
-                tr("Real voices") + ": " + tr(clip.title) + ", " + clock(clip.seconds), tr("Fifteen minutes today is plenty.")).joinToString("\n")))
+                tr("Real voices") + ": " + t.name(clip) + ", " + clock(clip.seconds), tr("Fifteen minutes today is plenty.")).joinToString("\n")))
         if (cards.isNotEmpty()) b.addAction(0, tr("Recall"), open(Nudge.PRACTICE, "review"))
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }

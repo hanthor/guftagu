@@ -1136,7 +1136,6 @@ History and language | تاریخ اور زبان | तारीख़ और �
 Other subjects still come up, so that you hear a bit of everything. | دوسری باتیں بھی آتی رہیں گی، تاکہ تھوڑا تھوڑا سب کچھ سنیں۔ | दूसरी बातें भी आती रहेंगी, ताकि थोड़ा-थोड़ा सब कुछ सुनें।
 Last things | آخری باتیں | आख़िरी बातें
 You can change all of this in Progress. | یہ سب «ترقی» میں بدل سکتے ہیں۔ | यह सब “तरक़्क़ी” में बदल सकते हैं।
-Level, reading and interests | آپ کی سطح، پڑھائی اور پسند | आपकी सतह, पढ़ाई और पसंद
 Change your answers from the start | شروع کے جواب بدلیے | शुरू के जवाब बदलिए
 Make it yours | اسے اپنا بنائیے | इसे अपना बनाइए
 Five quick questions about your level, your reading and your interests, and Today will suit you better. | آپ کی سطح، پڑھائی اور پسند پر پانچ چھوٹے سوال، پھر آج کی مشق آپ کے حساب سے ہوگی۔ | आपकी सतह, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज की मश्क़ आपके हिसाब से होगी।
@@ -1154,7 +1153,6 @@ Hindi script | دیوناگری | देवनागरी
 Lesson %d | سبق %d | सबक़ %d
 Phrases come back just before you'd forget them. | جملے بھولنے سے ذرا پہلے لوٹ آتے ہیں۔ | जुमले भूलने से ज़रा पहले लौट आते हैं।
 Words you already know by ear, a few letters at a time. No reading needed to start. | جو لفظ کانوں کو یاد ہیں، انہیں پہچاننا، ہر بار دو چار حرف۔ شروع کرنے کے لیے پڑھنا آنا ضروری نہیں۔ | जो लफ़्ज़ कानों को याद हैं, उन्हें पहचानना, हर बार दो-चार हर्फ़। शुरू करने के लिए पढ़ना आना ज़रूरी नहीं।
-Someone really talking, chosen for your level. | کوئی سچ مچ بات کر رہا ہے، آپ کی سطح کے حساب سے۔ | कोई सचमुच बात कर रहा है, आपकी सतह के हिसाब से।
 Answer aloud before you look. That's what makes it stick. | دیکھنے سے پہلے زور سے جواب دیجیے۔ اسی سے بات یاد رہتی ہے۔ | देखने से पहले ज़ोर से जवाब दीजिए। इसी से बात याद रहती है।
 The same story three times, so that it comes more easily. | ایک ہی بات تین بار، تاکہ زبان کھل جائے۔ | एक ही बात तीन बार, ताकि ज़बान खुल जाए।
 Listen first, and then see how it's written. | پہلے سنیے، پھر دیکھیے کہ کیسے لکھا جاتا ہے۔ | पहले सुनिए, फिर देखिए कि कैसे लिखा जाता है।
@@ -1336,3 +1334,38 @@ For each one, give me only a hint first, and let me try to fix it. Show me the r
 If you aren't sure that something is wrong, say so. | اگر یقین نہ ہو کہ کوئی بات غلط ہے، تو صاف کہہ دیجیے۔ | अगर यक़ीन न हो कि कोई बात ग़लत है, तो साफ़ कह दीजिए।
 Don't turn everyday or local speech into bookish language. If people really say it that way, it's right. | روزمرہ کی یا علاقے کی بولی کو کتابی زبان مت بنائیے۔ لوگ سچ مچ ایسے بولتے ہیں تو وہ صحیح ہے۔ | रोज़मर्रा की या इलाक़े की बोली को किताबी ज़बान मत बनाइए। लोग सचमुच ऐसे बोलते हैं तो वह सही है।
 If one of the words I'm learning would have fitted, tell me where. | جو لفظ میں سیکھ {رہا/رہی} ہوں، ان میں سے کوئی کہیں ٹھیک بیٹھتا ہو تو بتائیے کہاں۔ | जो लफ़्ज़ मैं सीख {रहा/रही} हूँ, उनमें से कोई कहीं ठीक बैठता हो तो बताइए कहाँ।
+# The library: titles, order, search and place
+Family | گھر والے | घर वाले
+Love and marriage | محبت اور شادی | मोहब्बत और शादी
+Faith and festivals | مذہب اور تہوار | मज़हब और त्योहार
+%s: only %d recordings so far, so you'll soon have heard them. | %s: ابھی صرف %d ریکارڈنگ ہیں، جلد ہی سب سن لیں گے۔ | %s: अभी सिर्फ़ %d रिकॉर्डिंग हैं, जल्द ही सब सुन लेंगे।
+Which place do you want to hear most? | کہاں کے لوگوں کو سب سے زیادہ سننا چاہیں گے؟ | कहाँ के लोगों को सबसे ज़्यादा सुनना चाहेंगे?
+You'll hear more from there, but other places too. The numbers are how many recordings there are. | وہاں کے لوگ زیادہ آئیں گے، مگر اور جگہوں کے بھی۔ نمبر بتاتے ہیں کہ کتنی ریکارڈنگ ہیں۔ | वहाँ के लोग ज़्यादा आएँगे, मगर और जगहों के भी। नंबर बताते हैं कि कितनी रिकॉर्डिंग हैं।
+Anywhere | کہیں کے بھی | कहीं के भी
+Noida (Gautam Buddha Nagar) | نوئیڈا (گوتم بدھ نگر) | नोएडा (गौतम बुद्ध नगर)
+Voices from %s | %s کی آوازیں | %s की आवाज़ें
+%d recordings, not on your phone yet. | %d ریکارڈنگ، جو ابھی آپ کے فون میں نہیں۔ | %d रिकॉर्डिंग, जो अभी आपके फ़ोन में नहीं।
+They come together with %d from other places nearby. | ان کے ساتھ آس پاس کی %d اور بھی آئیں گی۔ | इनके साथ आस-पास की %d और भी आएँगी।
+You can carry on meanwhile. | تب تک آپ آگے بڑھ سکتے ہیں۔ | तब तक आप आगे बढ़ सकते हैं।
+Level, reading, place and interests | آپ کی سطح، پڑھائی، جگہ اور پسند | आपकी सतह, पढ़ाई, जगह और पसंद
+Why this one? | یہی کیوں؟ | यही क्यों?
+Someone from %s, the place you chose. | آپ کی چنی ہوئی جگہ سے کوئی بول رہا ہے: %s۔ | आपकी चुनी हुई जगह से कोई बोल रहा है: %s।
+It's about something you like: %s. | یہ آپ کی پسند کی بات ہے: %s۔ | यह आपकी पसंद की बात है: %s।
+It goes with the unit you're on. | یہ اسی حصے کی بات ہے جو آپ کر رہے ہیں۔ | यह उसी हिस्से की बात है जो आप कर रहे हैं।
+Its length and its words suit your level. | اس کی لمبائی اور لفظ آپ کی سطح کے ہیں۔ | इसकी लंबाई और लफ़्ज़ आपकी सतह के हैं।
+It's a little harder than usual, on purpose. | یہ جان بوجھ کر ذرا مشکل رکھی ہے۔ | यह जान-बूझकर ज़रा मुश्किल रखी है।
+It was too hard last time, and you've had a rest from it. | پچھلی بار مشکل لگی تھی، اب کچھ دن بعد پھر سنیے۔ | पिछली बार मुश्किल लगी थी, अब कुछ दिन बाद फिर सुनिए।
+You've heard the ones that suit your level, so here is an earlier one again. | آپ کی سطح کی سب سن چکے ہیں، اس لیے ایک پرانی پھر سے۔ | आपकी सतह की सब सुन चुके हैं, इसलिए एक पुरानी फिर से।
+Nothing new suits your level exactly. This comes closest. | آپ کی سطح کی کوئی نئی نہیں بچی۔ یہ سب سے قریب ہے۔ | आपकी सतह की कोई नई नहीं बची। यह सबसे क़रीब है।
+Easy for you | آپ کے لیے آسان | आपके लिए आसान
+Your level | آپ کی سطح کی | आपकी सतह की
+A stretch | ذرا مشکل | ज़रा मुश्किल
+Hard for now | ابھی مشکل | अभी मुश्किल
+New: %s | نئے لفظ: %s | नए लफ़्ज़: %s
+%d to start with, the easiest first. | شروع کے لیے %d، سب سے آسان پہلے۔ | शुरू के लिए %d, सबसे आसान पहले।
+One to start with. | شروع کے لیے ایک۔ | शुरू के लिए एक।
+You've heard them all. Any of them is worth a second listen. | آپ سب سن چکے ہیں۔ کوئی بھی دوبارہ سنیے، فائدہ ہوگا۔ | आप सब सुन चुके हैं। कोई भी दोबारा सुनिए, फ़ायदा होगा।
+All of them | سب کی سب | सब की सब
+with a search | تلاش کے ساتھ | तलाश के साथ
+Search by word or title | لفظ یا نام سے ڈھونڈیے | लफ़्ज़ या नाम से ढूँढिए
+Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا۔ ہجے بدل کر دیکھیے، یا کم حرف لکھیے۔ | कुछ नहीं मिला। हिज्जे बदल कर देखिए, या कम हर्फ़ लिखिए।

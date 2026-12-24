@@ -115,7 +115,7 @@ class WalkTest {
         look("lesson-end", true); tap(t("Finish"))
     }
     private fun recording(t: (String) -> String) {
-        look("clip-listen", true); val id = app.packs.clips.find { has(it.title) && has(t(it.sub)) }; log.append("    (words on the phone: ${id?.id})\n")
+        look("clip-listen", true); val id = app.packs.clips.find { c -> has(c.name?.let { if (!app.store.settings.urduOnly) it.en else if (app.store.settings.appInHi) it.hi else it.ur } ?: c.title) && has(t(c.sub)) }; log.append("    (words on the phone: ${id?.id})\n")
         if (can(t("Skip ahead"))) tap(t("Skip ahead")); val none = can(t("Build it up")); if (!none) { tap(t("Answer the questions")); assertFalse("an empty page of questions", can(t("Build it up"))); look("clip-questions", true) }
         val opts = app.packs.clips + app.content.clips
         var k = 0
@@ -190,6 +190,12 @@ class WalkTest {
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick(); ui.waitForIdle()
         val t = { k: String -> app.words.find(k, app.store.settings.appInHi) ?: k }
         tap(t("Start")); repeat(2) { aDay(t) } }
+    @Test fun gettingByInAyodhya() { who = "ayodhya"
+        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("Start")
+        var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
+        assertTrue("$there of four days", there in 1..3)
+        tap("Library"); look("voices", true); tap("What's cooking"); look("theme", true); tap("All of them"); look("all", true)
+        ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("“") }; look("search", true) }
     /** A small phone in the dark, with the text made large. */
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
         look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")

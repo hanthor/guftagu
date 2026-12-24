@@ -13,7 +13,7 @@ import argparse, collections, hashlib, http.client, io, json, os, re, subprocess
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import coverage, devanagari, nastaliq
+import coverage, devanagari, nastaliq, titles
 
 FORMAT = 1
 MAX_BYTES = 45_000_000
@@ -185,13 +185,14 @@ def retext(paths, model):
 
 def catalog(folder, out=None, base=''):
     """Writes catalog.json, the list the app downloads. [base] is the address the packs are served from; empty means beside the list."""
-    packs = []
+    packs = []; out = out or os.path.join(folder, 'catalog.json')
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
-        b = open(os.path.join(folder, f), 'rb').read(); i = json.loads(zipfile.ZipFile(io.BytesIO(b)).read('pack.json'))
+        b = open(os.path.join(folder, f), 'rb').read(); z = zipfile.ZipFile(io.BytesIO(b)); i = json.loads(z.read('pack.json'))
+        places = collections.Counter(l.split('|')[3].strip() for l in z.read('clips.txt').decode('utf8').splitlines() if l.startswith('#'))
         name = f"{i['id']}-v{i['version']}.zip" if base else f   # a published name never changes its contents
-        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest()})
-    json.dump({'packs': packs}, open(out or os.path.join(folder, 'catalog.json'), 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
+        packs.append({k: i[k] for k in ('id', 'title', 'version', 'clips', 'minutes')} | {'bytes': len(b), 'url': base + name, 'sha256': hashlib.sha256(b).hexdigest(), 'from': dict(places.most_common())})
+    json.dump({'packs': packs} | titles.entry(out), open(out, 'w'), ensure_ascii=False, indent=1); print(len(packs), 'packs listed')
 
 def fetch(url):
     """Copies a download to standard output, carrying on from the same byte whenever the connection drops."""
