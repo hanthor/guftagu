@@ -309,6 +309,7 @@ class ScreensTest {
 
     /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
     @Test fun aDayWithInterruptions() {
+        app.today = { 20810L } // An even day has all five tasks; an odd one leaves the story out.
         tap("Start today's practice"); assertTrue(has("New phrase")); tap("Show meaning"); tap("Good"); back()
         assertTrue("back between tasks", has("0 of 5 done")); shot("day"); tap("Not this one today"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue("still past recall after turning the phone", has("Lesson 1")); tap("Begin"); assertTrue(has("Start reading")); back()
