@@ -8,6 +8,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
     override var playing by mutableStateOf(false); private set
     override var position by mutableFloatStateOf(0f); private set
     override var failed by mutableStateOf(false); private set
+    override var onFail: () -> Unit = {}
     /** The recording and starting point last played, for screens with several players. */
     private var what by mutableStateOf("" to 0f)
     override fun on(clip: Clip) = what.first == clip.id
@@ -26,7 +27,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
         var p: Tape? = null
         fun end() { if (player === p) { stop(); position = to; onEnd() } }
         p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "assets/voices"))?.let {
-            gear.player(it, from, slow) { ok -> if (ok) end() else if (player === p) { stop(); failed = true } }
+            gear.player(it, from, slow) { ok -> if (ok) end() else if (player === p) { stop(); failed = true; onFail() } }
         }
         val tape = p
         if (tape == null) { failed = true; return }

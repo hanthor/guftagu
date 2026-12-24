@@ -64,6 +64,7 @@ This is separate from the app and optional. You add our practice server to an as
 - **Notifications:** for reminders, if you turn them on.
 - **Internet:** to download recordings, to play a YouTube video when you tap to, and to send votes if you turn them on.
 - **Network state:** to tell Wi-Fi from mobile data.
+- **Play in the background and stay awake:** so your listening shelf goes on when you lock the phone.
 - **Start after a restart:** so your reminders keep working.
 
 ## Deleting your data

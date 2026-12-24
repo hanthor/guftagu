@@ -57,6 +57,12 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
     /** If the screen went dark, a recording would stop. */
     @Composable override fun StayAwake(on: Boolean) { val v = LocalView.current; DisposableEffect(on) { v.keepScreenOn = on; onDispose { v.keepScreenOn = false } } }
 
+    override val carries get() = true
+    override fun carry(run: ShelfRun) {
+        (context.applicationContext as GuftaguApp).shelf = run
+        // Without it the shelf still plays, but only while the app is open.
+        runCatching { context.startForegroundService(Intent(context, ShelfService::class.java)) }
+    }
     override val plays get() = true
     /** Only for YouTube's player, and gone with it. The page can't call the app or read the phone's files, and what the player stored is cleared. */
     @SuppressLint("SetJavaScriptEnabled")

@@ -1,5 +1,12 @@
 # Changes
 
+## 1.14
+
+- **Your listening shelf.** Recordings you've finished play one after another, with nothing to tap: recent ones often, older ones now and then. Ones you found hard are left out. Choose 10, 20 or 40 minutes.
+- **It plays on when you lock the phone,** with pause and skip on the lock screen. It pauses for calls, and when your headphones come out.
+- It's in the Library under Real voices once you've finished three recordings, and on Today after the day's practice.
+- Android shows two new permissions for this: to play in the background and to keep the phone from sleeping while it plays.
+
 ## 1.13.1
 
 - **1,010 short, easy recordings,** most of them for people just starting or getting by. They come from Uttar Pradesh, Delhi, Hyderabad, Bihar and Maharashtra, and for the first time from Madhya Pradesh and Rajasthan. Get them from the Library: 47 MB in all.

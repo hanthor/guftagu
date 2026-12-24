@@ -60,6 +60,8 @@ internal fun encoded(text: String) = text.encodeToByteArray().joinToString("") {
 /** Everything a screen needs, passed down once. */
 class Env(val content: Content, val store: Store, val speaker: Speaking, val listener: Listening, val voiceNote: Recording, val clips: Playing, val downloads: Downloading, val packs: Packs, val post: Posting, val phone: Phone,
           val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
+    /** The mix playing on the listening shelf, if any. */
+    val shelf = ShelfRun(clips, store::addTime)
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)

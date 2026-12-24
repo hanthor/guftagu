@@ -15,6 +15,10 @@ interface Phone {
     @Composable fun packer(picked: (install: () -> Unit) -> Unit): () -> Unit
     /** Keeps the screen lit while [on]. */
     @Composable fun StayAwake(on: Boolean)
+    /** Whether the listening shelf plays on when the phone is locked. */
+    val carries: Boolean get() = false
+    /** Keeps [run] going outside the app, with the phone's own controls, until it stops. */
+    fun carry(run: ShelfRun) {}
     /** Whether this phone has a [Player]. Without one, videos only open outside the app. */
     val plays: Boolean get() = false
     /** Shows [page], which holds YouTube's own player, in the phone's browser view: gives [w] what runs a call in it, and has it [Watching.follow] the player. Links in it open outside. */
