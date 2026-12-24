@@ -1,0 +1,1255 @@
+# version 1
+# id | tags | English | Urdu | Devanagari. A tag ending in "!" waits for a person's check. See LIBRARY.md.
+x7845c15a58 | work | A word about business | کاروبار کی بات | कारोबार की बात
+x7a955326a0 | art | We didn't know many artists | کلاکاروں کا زیادہ پتہ نہیں تھا | कलाकारों का ज़्यादा पता नहीं था
+x437d86bed8 | art, shopping | Ready-made or hand-sewn clothes | ریڈی میڈ یا ہاتھ سے سلے کپڑے | रेडीमेड या हाथ से सिले कपड़े
+x8b1d8c6c58 | art | Drawing since school days | پڑھائی کے دنوں سے چتر بنانا | पढ़ाई के दिनों से चित्र बनाना
+x208018ba39 | art | Finding time to draw | ڈرائنگ کے لیے وقت نکالنا | ड्रॉइंग के लिए वक़्त निकालना
+x1a3ceee9ed | art, faith! | Pictures at festival time | تیوہاروں پر چتر | त्योहारों पर चित्र
+xf3e3989e7d | art, study | First read, then draw | پہلے کتاب پڑھیے، پھر چتر بنائیے | पहले किताब पढ़िए, फिर चित्र बनाइए
+x17e3d55ac7 | art, travel | The yearly fair near Barabanki | بارہ بنکی کا سالانہ مہوتسو | बाराबंकी का सालाना महोत्सव
+x5f298835ad | home | Keep the room clean | کمرہ صاف رکھیے | कमरा साफ़ रखिए
+xcb94b63a0a | art, study | Drawing lessons at school | سکول میں ڈرائنگ سیکھی | स्कूल में ड्रॉइंग सीखी
+x3a7e47c805 | art | Drawing from the heart | دل سے ڈرائنگ بنانا | दिल से ड्रॉइंग बनाना
+x863f4fcd01 | art | Choosing colours for sewing | سلائی کے لیے رنگ چننا | सिलाई के लिए रंग चुनना
+xb43c802cf7 | family, art | A photo from my childhood | بچپن کی پرانی تصویر | बचपन की पुरानी तस्वीर
+x0933eda4b1 | art, family | I loved painting as a child | بچپن میں پینٹنگ کا شوق | बचपन में पेंटिंग का शौक़
+xc5a531f1c2 | art | How to look good in photos | فوٹو میں اچھا دکھنے کا طریقہ | फ़ोटो में अच्छा दिखने का तरीक़ा
+x9e6a69d0bb | art, shopping | The art shops near us | آس پاس آرٹ کی دکانیں | आस-पास आर्ट की दुकानें
+x073ca7cb6b | art | I'd like to see an exhibition | نمائش دیکھنے کی خواہش | नुमाइश देखने की ख़्वाहिश
+x986cde0522 | film | Dressing like the film stars | فلمی ستاروں جیسے کپڑے | फ़िल्मी सितारों जैसे कपड़े
+xc851e5a7be | art, shopping | Drawing scenery and ordering colours | سینری بنانا، رنگ منگوانا | सीनरी बनाना, रंग मँगवाना
+xa484847276 | art, shopping | Why hand-made clothes last longer | ہاتھ کے بنے کپڑے کیوں ٹکتے ہیں | हाथ के बने कपड़े क्यों टिकते हैं
+x3c606de4e1 | art, study | The art gallery at Aligarh university | علی گڑھ یونیورسٹی کی آرٹ گیلری | अलीगढ़ यूनिवर्सिटी की आर्ट गैलरी
+x3a6937ab55 | art, work | Earning a living from craft | دستکاری سے روزی کمانا | दस्तकारी से रोज़ी कमाना
+xf7df1b83f2 | art, city | Art shows around Lucknow | لکھنؤ کی نمائشیں | लखनऊ की नुमाइशें
+x3e6d654c0b | art, work | Our local photographer | ہمارا فوٹوگرافر | हमारा फ़ोटोग्राफ़र
+xe777648384 | art, shopping | Banarasi saris and handmade cloth | بنارسی ساڑی اور ہاتھ کے کپڑے | बनारसी साड़ी और हाथ के कपड़े
+xdedeca7c38 | art, work | Drawing birds on saris | ساڑیوں پر چڑیاں اور پھول بنانا | साड़ियों पर चिड़ियाँ और फूल बनाना
+x34aa20bd30 | art, study | The teacher's prize for my painting | پینٹنگ پر ماسٹر جی کا انعام | पेंटिंग पर मास्टर जी का इनाम
+xbd13362ddf | art, work | Lotus, parrots and sari borders | کمل، طوطے اور ساڑی کے کنارے | कमल, तोते और साड़ी के किनारे
+x23bb10433e | art | Learning to draw a straight line | سیدھی لائن کھینچنا سیکھا | सीधी लाइन खींचना सीखा
+x9083e74c18 | art | Drawing before we had phones | جب فون نہیں تھے تب کی ڈرائنگ | जब फ़ोन नहीं थे तब की ड्रॉइंग
+x94fc299986 | family, home, study | Mud houses and poor schooldays | مٹی کے گھر اور غریبی کی پڑھائی | मिट्टी के घर और ग़रीबी की पढ़ाई
+x30897c1653 | art | The picture that looked alive | وہ چتر جو زندہ لگتا تھا | वह चित्र जो ज़िंदा लगता था
+x1ed75fa1a8 | art | Small pictures take patience | چھوٹے چتر میں محنت لگتی ہے | छोटे चित्र में मेहनत लगती है
+x3db7efed50 | art, shopping | Art supplies from the market | آرٹ کا سامان بازار سے | आर्ट का सामान बाज़ार से
+xeed3545801 | art, shopping | Many ways to buy art supplies | آرٹ کا سامان خریدنے کے طریقے | आर्ट का सामान ख़रीदने के तरीक़े
+x6244475c2e | art, technology | Touching up my photos | اپنی تصویریں ایڈٹ کرنا | अपनी तस्वीरें एडिट करना
+x0e126851ad | art | Glitter and watercolour | گلیٹر اور واٹر کلر | ग्लिटर और वॉटर कलर
+xcec52e6c0b | art, city | Painting the Charminar | چار مینار کی پینٹنگ | चारमीनार की पेंटिंग
+x5245c2ee5f | art, work | Making a business of chikan work | چکن کے کام کا کاروبار | चिकन के काम का कारोबार
+x9aabe99762 | art, family | A love of photos from home | گھر سے ملا فوٹو کا شوق | घर से मिला फ़ोटो का शौक़
+x59d5d2fff1 | family | My family never stops me | گھر والے کبھی نہیں روکتے | घर वाले कभी नहीं रोकते
+xfec379e1ca | art, nature | What I choose to draw | میں کیا بناتی ہوں | मैं क्या बनाती हूँ
+x528e78f722 | art | Find a good drawing teacher | ڈرائنگ کا اچھا استاد پکڑیے | ड्रॉइंग का अच्छा उस्ताद पकड़िए
+x266918d9de | art, technology | Advice on learning digital drawing | ڈیجیٹل ڈرائنگ سیکھنے کا مشورہ | डिजिटल ड्रॉइंग सीखने का मशवरा
+xcb395b5ed3 | art | Begin with small things | چھوٹی چیزوں سے شروع کیجیے | छोटी चीज़ों से शुरू कीजिए
+x9910e59c20 | art, work | Sewing a difficult dress | ایک مشکل ڈریس سینا | एक मुश्किल ड्रेस सीना
+x257cc46473 | art | Every painting teaches something | ہر پینٹنگ میں ایک سبق | हर पेंटिंग में एक सबक़
+x9042b043fb | art, work | Government help for craftspeople | کاریگروں کے لیے سرکاری مدد | कारीगरों के लिए सरकारी मदद
+x137ea4f346 | art | People and animals on camera | کیمرے سے انسان اور جانور | कैमरे से इंसान और जानवर
+x0db15ffe34 | art, work | The future of our handicrafts | ہماری دستکاری کا کل | हमारी दस्तकारी का कल
+xb92a94bb82 | art, technology | From film rolls to phone cameras | نیگیٹو سے موبائل کیمرے تک | नेगेटिव से मोबाइल कैमरे तक
+xe396b2049e | art | From the mind onto paper | دماغ سے کاغذ تک | दिमाग़ से काग़ज़ तक
+xada4a94116 | art | People are hardest to draw | انسان بنانا سب سے مشکل | इंसान बनाना सबसे मुश्किल
+x23944f64da | art, city | Uttar Pradesh's art shows | اتر پردیش کی آرٹ نمائشیں | उत्तर प्रदेश की आर्ट नुमाइशें
+x69fefe00c7 | art, history | Crafts since Mughal times | مغل زمانے سے چلتی کاریگری | मुग़ल ज़माने से चलती कारीगरी
+x8eb9d78422 | art, technology | My first selfie | میری پہلی سیلفی | मेरी पहली सेल्फ़ी
+xdad0aba3e7 | family, art | A family photo in Grandma's village | نانی کے گاؤں کی فیملی فوٹو | नानी के गाँव की फ़ैमिली फ़ोटो
+xf045d00713 | art, technology | Painting on the computer | کمپیوٹر پر پینٹنگ | कंप्यूटर पर पेंटिंग
+xc29688f219 | city, history | Showing a visitor around Lucknow | مہمان کو لکھنؤ دکھانا | मेहमान को लखनऊ दिखाना
+x154a8b71ae | art | Walls and bicycles are hard | دیوار اور سائیکل بنانا مشکل ہے | दीवार और साइकिल बनाना मुश्किल है
+xf2427253da | art, technology | A photo every day | روز ایک تصویر | रोज़ एक तस्वीर
+x43e6ae2886 | art, study | Studying photography | فوٹوگرافی کی پڑھائی | फ़ोटोग्राफ़ी की पढ़ाई
+x0612881794 | art, nature | Taking photos in the village orchard | گاؤں کے باغ میں فوٹو کھینچنا | गाँव के बाग़ में फ़ोटो खींचना
+xba79965e58 | art, shopping | Needles, thread and sewing machines | سوئی، دھاگا اور سلائی مشین | सुई, धागा और सिलाई मशीन
+x2233a7f46b | art, study | When should children start drawing? | بچے ڈرائنگ کب شروع کریں؟ | बच्चे ड्रॉइंग कब शुरू करें?
+x6f6d431ac4 | people | Keep laughing, hurt no one | ہنستے رہیے، دل نہ دکھائیے | हँसते रहिए, दिल न दुखाइए
+xf80c409293 | art, city | Who helps artists in Hyderabad | حیدرآباد میں فنکاروں کی مدد | हैदराबाद में फ़नकारों की मदद
+x14ac1b3672 | art, history | Artists who keep our culture | تہذیب بچانے والے فنکار | तहज़ीब बचाने वाले फ़नकार
+x644755f27f | technology | The apps I use every day | روز کی ایپس | रोज़ की ऐप्स
+x0ad71efc78 | art, technology | A photo account I follow | فوٹو والا ایک اکاؤنٹ | फ़ोटो वाला एक अकाउंट
+xbad1bbc04e | art, technology | Learning photography from channels | چینل دیکھ کر فوٹوگرافی سیکھنا | चैनल देखकर फ़ोटोग्राफ़ी सीखना
+xc692209400 | art | A beginner's mistakes in drawing | ڈرائنگ میں شروع کی غلطیاں | ड्रॉइंग में शुरू की ग़लतियाँ
+x0c9e6d1368 | travel, technology | Posting my travel photos | گھومنے کی تصویریں ڈالنا | घूमने की तस्वीरें डालना
+x6931cd031e | technology, people | Staying in touch through pictures | تصویروں سے جڑے رہنا | तस्वीरों से जुड़े रहना
+x7484f4115e | art, technology | Making reels with my camera | کیمرے سے ریل بنانا | कैमरे से रील बनाना
+x4523a7b326 | shopping, family, law! | Buying things for a wedding | شادی کا سامان خریدنا | शादी का सामान ख़रीदना
+x248035192f | travel, people | Photos with friends in Nepal | نیپال میں دوستوں کے ساتھ فوٹو | नेपाल में दोस्तों के साथ फ़ोटो
+x606e06a6c3 | art, faith! | Paper, thread and wood crafts | کاغذ، دھاگے اور لکڑی کی چیزیں | काग़ज़, धागे और लकड़ी की चीज़ें
+x9f2eaa31dd | art, work, love | Becoming a wedding photographer | شادیوں کا فوٹوگرافر بننا | शादियों का फ़ोटोग्राफ़र बनना
+xa561cef423 | study, language | Arabic, English and good teaching | عربی، انگریزی اور اچھی تعلیم | अरबी, अंग्रेज़ी और अच्छी तालीम
+x0b1978fe8e | art | Taking pictures in bright sun | تیز دھوپ میں فوٹو لینا | तेज़ धूप में फ़ोटो लेना
+x7a918e147f | art, nature | Photos in the rain | بارش میں فوٹو | बारिश में फ़ोटो
+x17e8403a94 | art, study | A card in my school book | ڈرائنگ بک میں ایک کارڈ | ड्रॉइंग बुक में एक कार्ड
+xd1eafb40a7 | art, study | Drawing in the school garden | سکول کے باغ میں ڈرائنگ | स्कूल के बाग़ में ड्रॉइंग
+xe665b4535d | art, history | Painting old Delhi's Red Fort | پرانی دلی کے لال قلعے کی تصویر | पुरानी दिल्ली के लाल क़िले की तस्वीर
+xfbffb89d4f | art, family | Handmade cards for Mum and Grandma | امی اور نانی کے لیے کارڈ | अम्मी और नानी के लिए कार्ड
+xd4b8f77a64 | art, people | A birthday card for my friend | دوست کی سالگرہ کا کارڈ | दोस्त की सालगिरह का कार्ड
+x872bc4f35a | art, people | The love in a handmade gift | ہاتھ سے بنے تحفے کا پیار | हाथ से बने तोहफ़े का प्यार
+x088896e43a | art | Pencil sketching is easier | پنسل سے سکیچ بنانا آسان ہے | पेंसिल से स्केच बनाना आसान है
+xbfe8f2e980 | art, work | You need a certificate for work | کام کے لیے سرٹیفکیٹ ضروری | काम के लिए सर्टिफ़िकेट ज़रूरी
+x1c5d1f23c1 | art | My painting in the newspaper | اخبار میں میری پینٹنگ | अख़बार में मेरी पेंटिंग
+x9818cb8d14 | art, city | Lucknow's chikan kurtas | لکھنؤ کے چکن کے کرتے | लखनऊ के चिकन के कुर्ते
+xbdc67d5e1f | art | Entering photo contests | فوٹو کے مقابلے | फ़ोटो के मुक़ाबले
+xb5971e9cba | art, technology | My photos on YouTube | یوٹیوب پر میری تصویریں | यूट्यूब पर मेरी तस्वीरें
+xc149fd40f9 | travel | Hello, is that Ola? | ہیلو، اولا سے؟ | हैलो, ओला से?
+x9f82ebf267 | travel | Hello, is that the travel agency? | ہیلو، ٹریول ایجنسی؟ | हैलो, ट्रैवल एजेंसी?
+x0b6377ed61 | travel | Calling a taxi agency | ٹیکسی ایجنسی کو فون | टैक्सी एजेंसी को फ़ोन
+x08000d2c57 | travel | A taxi from Aligarh to Kashmir | علی گڑھ سے کشمیر کی ٹیکسی | अलीगढ़ से कश्मीर की टैक्सी
+xa0b5db3611 | travel | A friend gave me your number | دوست نے نمبر دیا | दोस्त ने नंबर दिया
+x35a97fbcf0 | travel | Five people, Hyderabad to Bangalore | پانچ لوگ، حیدرآباد سے بنگلور | पाँच लोग, हैदराबाद से बेंगलुरु
+xfc60da4e17 | travel | The car I booked last Friday | پچھلے جمعے کی گاڑی | पिछले जुमे की गाड़ी
+x96a5beaaaf | travel | I need to book your taxi | آپ کی ٹیکسی بک کرنی ہے | आपकी टैक्सी बुक करनी है
+xb572042bfa | travel | The auto hasn't come yet | آٹو ابھی تک نہیں آیا | ऑटो अभी तक नहीं आया
+xdd64963f36 | travel | The car was dirty inside | گاڑی اندر سے گندی تھی | गाड़ी अंदर से गंदी थी
+xebdd8a9ce2 | travel | I'd already paid for the cab | پیسے دے چکا تھا | पैसे दे चुका था
+xbe273d4079 | travel | Come to Shaheen Bagh instead | شاہین باغ آ جائیے | शाहीन बाग़ आ जाइए
+x947bd24acb | travel | The same car, now to Agra | اسی گاڑی سے آگرہ | उसी गाड़ी से आगरा
+x730450a837 | travel | What sort of drivers are these? | کیسے ڈرائیور رکھے ہیں؟ | कैसे ड्राइवर रखे हैं?
+xbad5ec05cd | travel | About the car we agreed on | جو گاڑی طے ہوئی تھی | जो गाड़ी तय हुई थी
+x15357858f3 | travel | A ride to the railway station | ریلوے سٹیشن جانا تھا | रेलवे स्टेशन जाना था
+x1801274861 | travel | About last time's driver | پچھلی بار کے ڈرائیور کی بات | पिछली बार के ड्राइवर की बात
+xaf56ac9c94 | travel, family | Taking the family to the Imambara | گھر والوں کو امام باڑہ دکھانا | घर वालों को इमामबाड़ा दिखाना
+x7127ee77d5 | travel | About yesterday's driver to Lucknow | کل کے ڈرائیور کی بات | कल के ड्राइवर की बात
+x09974a7f26 | travel | Ten minutes waiting for my ride | دس منٹ سے انتظار | दस मिनट से इंतज़ार
+xee89b23847 | travel, family | Bringing my parents to Dehradun | امی ابو کو دہرادون لانا | अम्मी अब्बू को देहरादून लाना
+xd14143732c | travel | Pull up by the pillar | پلر کے پاس روک دیجیے | पिलर के पास रोक दीजिए
+x27aef50278 | travel | Meet me by the mosque | مسجد کے پاس آئیے | मस्जिद के पास आइए
+xa9e0f5a121 | travel | The taxi was due at ten | ٹیکسی دس بجے آنی تھی | टैक्सी दस बजे आनी थी
+x893caa9a33 | travel | To the station, day after tomorrow | پرسوں صبح سٹیشن جانا ہے | परसों सुबह स्टेशन जाना है
+xa9ee4fef1f | travel | Any taxis near Shaheed Park? | شہید پارک کے پاس ٹیکسی ملے گی؟ | शहीद पार्क के पास टैक्सी मिलेगी?
+xb3a6e6d0bf | travel | Driver, where have you got to? | ڈرائیور صاحب، کہاں پہنچے؟ | ड्राइवर साहब, कहाँ पहुँचे?
+xf33f5da365 | travel | My flight is at seven | صبح سات بجے کی فلائٹ ہے | सुबह सात बजे की फ़्लाइट है
+x77c6b27ac8 | travel | I'm waiting at the medical store | میڈیکل سٹور پر کھڑا ہوں | मेडिकल स्टोर पर खड़ा हूँ
+xb99ed5d271 | travel | Please come to a different address | پتہ بدل گیا ہے | पता बदल गया है
+xf87d77df77 | travel | Three o'clock to the airport | تین بجے ایئرپورٹ جانا تھا | तीन बजे एयरपोर्ट जाना था
+x972c885973 | travel | I can't track my car | گاڑی کہاں پہنچی، پتہ نہیں چلتا | गाड़ी कहाँ पहुँची, पता नहीं चलता
+xb8fa690120 | travel | Roadworks on the way to Bareilly | بریلی کے راستے میں کام چل رہا ہے | बरेली के रास्ते में काम चल रहा है
+xacaf66ccd1 | travel | You drove past me, brother | بھیا، آپ آگے نکل گئے | भैया, आप आगे निकल गए
+xbe8376b453 | travel | Can I pay in cash? | نقد دے سکتا ہوں؟ | नक़द दे सकता हूँ?
+x682123f475 | travel, health | Please put your mask on | ماسک لگا لیجیے | मास्क लगा लीजिए
+xcc825c9dfe | travel | Is the boss there? | مالک سے بات کرائیے | मालिक से बात कराइए
+x45bb7160b2 | travel, family | The taxi that stood next door | پاس میں جو ٹیکسی کھڑی رہتی تھی | पास में जो टैक्सी खड़ी रहती थी
+x44d8c90e1a | travel | Can I pay by phone? | فون سے پیسے دے سکتا ہوں؟ | फ़ोन से पैसे दे सकता हूँ?
+xde5a6ec726 | travel | From Laxmi Nagar to Shahdara | لکشمی نگر سے شاہدرہ | लक्ष्मी नगर से शाहदरा
+x6a5cab74fc | travel, health | The new driver keeps it clean | نیا ڈرائیور صفائی رکھتا ہے | नया ड्राइवर सफ़ाई रखता है
+x030bc4b76d | travel | Waiting half an hour, Chandni Chowk | چاندنی چوک پر آدھے گھنٹے کا انتظار | चाँदनी चौक पर आधे घंटे का इंतज़ार
+x95714f25ec | travel | Pick me up at Chowk instead | ڈالی گنج نہیں، چوک سے لیجیے | डालीगंज नहीं, चौक से लीजिए
+xd9a7f3cc88 | travel, family | Meeting Dad's flight | پاپا کی فلائٹ لینے جانا ہے | पापा की फ़्लाइट लेने जाना है
+xd0f93c329f | travel | I've no cash for the fare | کرایہ دینے کو نقد نہیں ہے | किराया देने को नक़द नहीं है
+x5d1661d618 | travel | Change for two hundred and fifty | ڈھائی سو کے چھٹے | ढाई सौ के छुट्टे
+x2352b4ea51 | travel | Too late, please cancel the taxi | دیر ہو گئی، ٹیکسی کینسل کر دیں | देर हो गई, टैक्सी कैंसिल कर दें
+x3f8c0feba5 | travel, shopping | The market first, then Secunderabad | پہلے بازار، پھر سکندرآباد | पहले बाज़ार, फिर सिकंदराबाद
+xd7fa35e55f | travel | Under the Jamia metro station | جامعہ میٹرو کے نیچے | जामिया मेट्रो के नीचे
+x6a71627a12 | travel | The driver wants more money | ڈرائیور زیادہ پیسے مانگ رہا ہے | ड्राइवर ज़्यादा पैसे माँग रहा है
+xc704b58640 | travel | The same good driver again, please | وہی اچھا ڈرائیور پھر چاہیے | वही अच्छा ड्राइवर फिर चाहिए
+x125e344df9 | travel | Catching the Chandigarh train | چنڈی گڑھ کی ٹرین پکڑنی ہے | चंडीगढ़ की ट्रेन पकड़नी है
+x1f9aee4793 | travel | No driver came, so refund me | ڈرائیور نہیں آیا، پیسے لوٹائیے | ड्राइवर नहीं आया, पैसे लौटाइए
+xf2196e5f0b | travel | Stuck in traffic, how much longer? | ٹریفک میں پھنسے، کتنی دیر؟ | ट्रैफ़िक में फँसे, कितनी देर?
+x7028502c75 | travel | Airport auto at five | پانچ بجے ایئرپورٹ کا آٹو | पाँच बजे एयरपोर्ट का ऑटो
+xd33fe6e798 | travel, work | Late for my meeting | میٹنگ کے لیے دیر ہو گئی | मीटिंग के लिए देर हो गई
+x6bd6b713b7 | travel | Overcharged on the way to Bareilly | بریلی کے راستے زیادہ پیسے مانگے | बरेली के रास्ते ज़्यादा पैसे माँगे
+x986449effa | travel | Traffic jam near the station | سٹیشن کے راستے میں جام | स्टेशन के रास्ते में जाम
+xe2673e4151 | travel | The dangerous driver | خطرناک ڈرائیور | ख़तरनाक ड्राइवर
+x0b268c7d2d | travel, family | A family trip to Agra | پورے گھر کے ساتھ آگرہ | पूरे घर के साथ आगरा
+x0810d1686a | travel | A small taxi to Gulbarga | گلبرگہ کے لیے چھوٹی ٹیکسی | गुलबर्गा के लिए छोटी टैक्सी
+x972e295fc2 | travel | Hurt my foot, please come nearer | پیر میں چوٹ ہے، یہیں آ جائیے | पैर में चोट है, यहीं आ जाइए
+x7dce2e6a7e | travel | I need an airport car | ایئرپورٹ کے لیے گاڑی ڈھونڈ دیجیے | एयरपोर्ट के लिए गाड़ी ढूँढ दीजिए
+x73f8944a2b | travel | The awful rented motorbike | کرائے کی خراب بائیک | किराए की ख़राब बाइक
+xaba8d2ff8d | travel, family | Late for the in-laws' party | سسرال پہنچنے میں دیر | ससुराल पहुँचने में देर
+xeae9589a9d | travel | A cheaper fare to Patna? | پٹنہ جانا ہے، کرایہ کم کیجیے | पटना जाना है, किराया कम कीजिए
+x5149176728 | travel | Which cars can I hire? | کون کون سی گاڑی ملے گی؟ | कौन-कौन सी गाड़ी मिलेगी?
+x28f7cc5a7e | travel | Change from the juice shop | جوس کی دکان سے چھٹے لے لوں گا | जूस की दुकान से छुट्टे ले लूँगा
+x18c3aaad34 | travel | The seven o'clock taxi never came | سات بجے والی ٹیکسی نہیں آئی | सात बजे वाली टैक्सी नहीं आई
+x3aa4ab31b9 | travel | Finding each other at Jama Masjid | جامع مسجد پر ایک دوسرے کو ڈھونڈنا | जामा मस्जिद पर एक-दूसरे को ढूँढना
+xebaf9ba3a2 | travel | The cab broke down halfway | راستے میں گاڑی خراب ہو گئی | रास्ते में गाड़ी ख़राब हो गई
+xe5cc0fc901 | travel, people | Thank you, kind driver | شکریہ، اچھے ڈرائیور | शुक्रिया, अच्छे ड्राइवर
+x967aa9ae46 | travel, family, faith! | Will I be home for Diwali? | دیوالی تک گھر پہنچ پاؤں گا؟ | दिवाली तक घर पहुँच पाऊँगा?
+xde93531b9f | travel, family | Taking the children to Agra | بچوں کو آگرہ گھمانا | बच्चों को आगरा घुमाना
+x2482fc5aef | travel | I'm going to miss my train | میری ٹرین چھوٹ جائے گی | मेरी ट्रेन छूट जाएगी
+x458cf7e397 | travel, work | Stuck before my interview | انٹرویو ہے اور جام میں پھنسے ہیں | इंटरव्यू है और जाम में फँसे हैं
+x8ce96971b6 | travel, shopping | From Okhla to Sadar Bazaar | اوکھلا سے صدر بازار | ओखला से सदर बाज़ार
+x14dd9c5f07 | travel | Four of us to the airport | چار لوگ، ایئرپورٹ تک | चार लोग, एयरपोर्ट तक
+x633f343e36 | study, faith!, politics! | A religious book I read | ایک دینی کتاب جو پڑھی | एक दीनी किताब जो पढ़ी
+xea8b9b8043 | study | A book in ninety minutes | ڈیڑھ گھنٹے میں ایک کتاب | डेढ़ घंटे में एक किताब
+x8b2e649779 | study | Writing starts with love for it | لکھنے کے لیے شوق چاہیے | लिखने के लिए शौक़ चाहिए
+x8b5b63bf92 | study | Love writing, and ideas come | شوق ہو تو خیال آتے ہیں | शौक़ हो तो ख़याल आते हैं
+x52b89d8549 | study | Making up my characters | اپنے کردار بنانا | अपने किरदार बनाना
+x3add36f351 | study, language | Ghazals, stories and novels | غزل، افسانہ اور ناول | ग़ज़ल, अफ़साना और नॉवल
+x13799ab612 | study | Free lunch at village schools | گاؤں کے سکول میں کھانا اور کتابیں | गाँव के स्कूल में खाना और किताबें
+x972a14ec8b | study, city | Private and government schools | پرائیویٹ اور سرکاری سکول | प्राइवेट और सरकारी स्कूल
+xe85a52f0ce | study | Where my ideas come from | لکھنے کے خیال کہاں سے آتے ہیں | लिखने के ख़याल कहाँ से आते हैं
+x2385f4b155 | study | The book that fell open | الماری سے نکلی ایک کتاب | अलमारी से निकली एक किताब
+x852571907a | study, language | A little book for learning Urdu | اردو سکھانے والی کتاب | उर्दू सिखाने वाली किताब
+x8813f37dbf | study, faith! | Reading the Quran's meaning | قرآن کا ترجمہ پڑھنا | क़ुरआन का तर्जुमा पढ़ना
+x6e9da93c0d | study, family | Why some children miss school | بچے سکول کیوں نہیں آ پاتے | बच्चे स्कूल क्यों नहीं आ पाते
+x567dd2d72e | study | How I build a character | کردار کیسے بنتا ہے | किरदार कैसे बनता है
+xd7fa836562 | family, study | A good education for my brothers | بھائیوں کی اچھی پڑھائی | भाइयों की अच्छी पढ़ाई
+xd553b2e8fc | family, study | My brother should be a doctor | بھائی کو ڈاکٹر بنانا ہے | भाई को डॉक्टर बनाना है
+x9df1ab4642 | study | A big question about writing | لکھنے پر ایک بڑا سوال | लिखने पर एक बड़ा सवाल
+x620f00167b | study | First collect your thoughts | پہلے خیال جمع کیجیے | पहले ख़याल जमा कीजिए
+xacebb1f0c7 | study | Read your own work again | اپنا لکھا دوبارہ پڑھیے | अपना लिखा दोबारा पढ़िए
+xe8bb32cf46 | study | Why I read the newspaper | اخبار کیوں پڑھتے ہیں | अख़बार क्यों पढ़ते हैं
+x075ab551e6 | study | I write on many subjects | الگ الگ باتوں پر لکھنا | अलग-अलग बातों पर लिखना
+x5db21b1a5e | study, history, faith! | The history book I'd write | میں تاریخ کی کتاب لکھوں گا | मैं तारीख़ की किताब लिखूँगा
+x81a1e0a54c | study, city | Good schools in Shahjahanpur | شاہجہاں پور کے اچھے سکول | शाहजहाँपुर के अच्छे स्कूल
+x4fc4ce11ee | study | Schools are changing | تعلیم بدل رہی ہے | तालीम बदल रही है
+x29e3d5cfc1 | study, technology | Learning on the phone | فون پر پڑھائی | फ़ोन पर पढ़ाई
+x873e875ad0 | study | Private schools cost a lot | پرائیویٹ پڑھائی مہنگی ہے | प्राइवेट पढ़ाई महँगी है
+x143ab79cf3 | study | Coaching centres and online classes | کوچنگ اور آن لائن کلاس | कोचिंग और ऑनलाइन क्लास
+x35e7af286c | study, caste! | Scholarships for poorer students | غریب بچوں کے لیے وظیفے | ग़रीब बच्चों के लिए वज़ीफ़े
+xc587524a29 | study | Getting into college | کالج میں داخلہ | कॉलेज में दाख़िला
+xb3f1f7ffa2 | study, travel | Going abroad to study | پڑھنے کے لیے باہر جانا | पढ़ने के लिए बाहर जाना
+xc2dba16c6c | study | What schools should teach most | سکول میں سب سے ضروری سبق | स्कूल में सबसे ज़रूरी सबक़
+x31f7895c7f | study | Extra lessons after school | سکول کے بعد ٹیوشن | स्कूल के बाद ट्यूशन
+xba52cd3680 | study, language | The subjects we learn at school | سکول میں کیا کیا پڑھاتے ہیں | स्कूल में क्या-क्या पढ़ाते हैं
+x1908673e62 | study | Teachers who never lose their temper | جو استاد غصہ نہیں کرتے | जो उस्ताद ग़ुस्सा नहीं करते
+x5299b1e9c2 | study, work | Teaching jobs in Delhi | دلی میں پڑھانے کا کام | दिल्ली में पढ़ाने का काम
+xa4aa0140b2 | study, technology | Teaching children on a screen | سکرین پر بچوں کو پڑھانا | स्क्रीन पर बच्चों को पढ़ाना
+x4b5f32e9e6 | study, city | City schools and village schools | شہر اور گاؤں کے سکول | शहर और गाँव के स्कूल
+xa588f7068e | study, city | Colleges in Shahjahanpur | شاہجہاں پور کے کالج | शाहजहाँपुर के कॉलेज
+xc0d7f30959 | study | Why study philosophy? | فلسفہ کیوں پڑھیں؟ | फ़लसफ़ा क्यों पढ़ें?
+x94143e8086 | study, city | All you can study at Aligarh | علی گڑھ میں کیا کیا پڑھ سکتے ہیں | अलीगढ़ में क्या-क्या पढ़ सकते हैं
+xa28518a6cd | study | Good handwriting lifts my spirits | اچھی لکھائی سے حوصلہ | अच्छी लिखाई से हौसला
+x2095665e6f | study | I need quiet to write | لکھنے کے لیے سکون چاہیے | लिखने के लिए सुकून चाहिए
+x7bfbbe280d | study | Writing can change people | لکھنے سے سوچ بدلتی ہے | लिखने से सोच बदलती है
+xe7d11534b0 | study | Who helps schools do better | پڑھائی کون بہتر کرتا ہے | पढ़ाई कौन बेहतर करता है
+xd08fb86f4f | study | Magazines, blogs and newspapers | میگزین، بلاگ اور اخبار | मैगज़ीन, ब्लॉग और अख़बार
+x444b38bb34 | study, language | The animal tales of Kalila | کلیلہ دمنہ کی کہانیاں | कलीला दिमना की कहानियाँ
+x8ab0735277 | study | What a student loan is for | پڑھائی کا قرض | पढ़ाई का क़र्ज़
+x0e60b425fe | study, people | My friend's student loan | دوست نے پڑھائی کے لیے قرض لیا | दोस्त ने पढ़ाई के लिए क़र्ज़ लिया
+xd4574c8c1f | study | The joy of pen and paper | قلم اور کاغذ کا مزا | क़लम और काग़ज़ का मज़ा
+x44beeebc15 | study, language | No poet, but I love poetry | شاعر نہیں، شاعری پسند ہے | शायर नहीं, शायरी पसंद है
+x7624a8a619 | study, people | Stories and a ghazal for friends | دوستوں کے لیے لکھی غزل | दोस्तों के लिए लिखी ग़ज़ल
+x674c3ae17b | study, law!, faith! | The book that made me cry | کتاب جس نے رلا دیا | किताब जिसने रुला दिया
+x6cd5333beb | study | An educated person keeps time | پڑھا لکھا آدمی وقت کا پابند | पढ़ा-लिखा आदमी वक़्त का पाबंद
+x9b58f5c087 | study, language | The history of the ghazal | غزل کی کہانی والی کتاب | ग़ज़ल की कहानी वाली किताब
+xb1b9fd9001 | study, faith! | Learning the Quran by heart | قرآن یاد کرنا | क़ुरआन याद करना
+xfb8d48c45c | study | A first reading book for children | بچوں کو پڑھنا سکھانے والی کتاب | बच्चों को पढ़ना सिखाने वाली किताब
+xf67a847537 | study, faith! | My school's huge library | ہمارے سکول کی بڑی لائبریری | हमारे स्कूल की बड़ी लाइब्रेरी
+x6e1d95a91a | study, language | The Urdu writers I admire | اردو کے پسندیدہ لکھنے والے | उर्दू के पसंदीदा लिखने वाले
+xb7d7ad790c | study, language | The writers who shaped me | جن سے لکھنا سیکھا | जिनसे लिखना सीखा
+x8279837ce4 | study, faith! | A rare book from Delhi | دلی سے منگوائی نایاب کتاب | दिल्ली से मँगवाई नायाब किताब
+xcfe308c37a | study | Books I'm crazy about | جن کتابوں کا دیوانہ ہوں | जिन किताबों का दीवाना हूँ
+x1c22235580 | study | I write to write better | لکھنا سدھارنے کے لیے لکھنا | लिखना सुधारने के लिए लिखना
+xb05ef9385d | food, home | First, a warm welcome | پہلے خوش آمدید | पहले ख़ुश-आमदीद
+x46968d0b36 | food, home | Something special for guests | مہمانوں کے لیے خاص کھانا | मेहमानों के लिए ख़ास खाना
+xff5fcaf960 | food, home, family | Guests, stories and biryani | مہمان، قصے اور بریانی | मेहमान, क़िस्से और बिरयानी
+x69b7ee633f | food, family | I like the kitchen to myself | باورچی خانے میں اکیلی اچھی | बावर्चीख़ाने में अकेली अच्छी
+x2208ad3eba | food, family | Company distracts me when cooking | کھانا بناتے وقت باتیں نہیں | खाना बनाते वक़्त बातें नहीं
+x385457d8ff | food, family | Three sisters share the cooking | بہنوں میں بٹا کھانے کا کام | बहनों में बँटा खाने का काम
+x0c91e53fd3 | food, family, home | Who cooks what at home | گھر میں کون کیا پکاتا ہے | घर में कौन क्या पकाता है
+x183160cdec | food | The breakfast we eat | ہمارا ناشتہ | हमारा नाश्ता
+x6d7b494dac | food, family | Mum's bathua bread for breakfast | امی کے بتھوے کے پراٹھے | अम्मी के बथुए के पराँठे
+x2445ea5db5 | food | Rice at noon, bread at night | دوپہر کو چاول، رات کو روٹی | दोपहर को चावल, रात को रोटी
+x067bfb6ba9 | food | Lentils by day, meat by night | دوپہر دال چاول، رات کو گوشت | दोपहर दाल-चावल, रात को गोश्त
+x48bcaebfbc | food | Cooking fish is hard work | مچھلی پکانا آسان نہیں | मछली पकाना आसान नहीं
+x849c0d152f | food, home | I learned to cook at home | پکانا گھر میں سیکھا | पकाना घर में सीखा
+xd852c4cde4 | food | When I began to cook | کھانا بنانا کب شروع کیا | खाना बनाना कब शुरू किया
+x4263f3b3ea | food, family | Cooking while Dad was in hospital | ابو ہسپتال میں، کھانا میں نے بنایا | अब्बू हस्पताल में, खाना मैंने बनाया
+x78099ac263 | food, family | The first bread I made | میری بنائی پہلی روٹی | मेरी बनाई पहली रोटी
+xac45ad681a | food | Clean kitchen, home-style food | صفائی سے بنا گھر کا کھانا | सफ़ाई से बना घर का खाना
+xaff942f9f4 | food | Baking pizza without an oven | بغیر اوون کے پیزا | बग़ैर ओवन के पीज़ा
+x34fed8dedc | food, technology | I learn cooking from YouTube | یوٹیوب سے کھانا بنانا | यूट्यूब से खाना बनाना
+x388ff3cf9c | food | Why I love karahi chicken | چکن کڑاہی کیوں پسند ہے | चिकन कड़ाही क्यों पसंद है
+xbca4fc746d | food, city | Lucknow's food and spices | لکھنؤ کا کھانا اور مسالے | लखनऊ का खाना और मसाले
+xf1721964a2 | food | Lassi, lemonade and juice | لسی، شکنجی اور جوس | लस्सी, शिकंजी और जूस
+xa5d119e273 | food, family | Banana shake for the children | بچوں کے لیے بنانا شیک | बच्चों के लिए बनाना शेक
+xb7b75f6acd | food | Rooh Afza and almond milk | روح افزا اور بادام کا شربت | रूह अफ़ज़ा और बादाम का शरबत
+xc5c6be30d6 | food, health | Carrot, beetroot and spinach juice | گاجر، چقندر اور پالک کا جوس | गाजर, चुक़ंदर और पालक का जूस
+x7dc011699b | food | Garam masala in every dish | ہر سالن میں گرم مسالا | हर सालन में गरम मसाला
+x350b11e181 | food | How I make tea for five | پانچ لوگوں کی چائے | पाँच लोगों की चाय
+xa25e096d2c | food | Cooking for a crowd | بہت سے لوگوں کا کھانا بنانا | बहुत से लोगों का खाना बनाना
+x9972a42505 | food, family | The fun of cooking first time | پہلی بار پکانے کا مزا | पहली बार पकाने का मज़ा
+x7e24efc6d9 | food, technology | Don't trust every YouTube recipe | یوٹیوب کی ہر ترکیب ٹھیک نہیں | यूट्यूब की हर तरकीब ठीक नहीं
+x781bb9ee1c | food | Ten-minute meals for busy days | دس منٹ میں بننے والا کھانا | दस मिनट में बनने वाला खाना
+xbb560d0f70 | food, home | The bread that came out hard | روٹی جو سخت بن گئی | रोटी जो सख़्त बन गई
+xef1d31c6bd | food, home | New dishes during lockdown | لاک ڈاؤن میں نئے پکوان | लॉकडाउन में नए पकवान
+xd14f5ff73f | food, people | A friend and the egg pakoras | سہیلی اور انڈے کے پکوڑے | सहेली और अंडे के पकौड़े
+x56e9888fb5 | sport | I've always wanted to skate | سکیٹنگ کرنے کا شوق | स्केटिंग करने का शौक़
+x6ca0051289 | food | Spicy food and gulab jamun | مسالے دار کھانا اور گلاب جامن | मसालेदार खाना और गुलाब जामुन
+xfb2b85b0c3 | food | Chole bhature and paneer | چھولے بھٹورے اور پنیر | छोले भटूरे और पनीर
+xdf2bc865d8 | food, health | Healthy food for my family | گھر والوں کے لیے صحت کا کھانا | घर वालों के लिए सेहत का खाना
+x722ff2e045 | food | Pots, pans and pressure cookers | بھگونا، کڑاہی اور ککر | भगोना, कड़ाही और कुकर
+xedcc2a5013 | food | Before you start cooking | پکانے سے پہلے کی تیاری | पकाने से पहले की तैयारी
+x24e79d46de | food | Get everything ready first | پہلے سب کچھ تیار رکھیے | पहले सब कुछ तैयार रखिए
+x7a215c1f84 | food, family | I learned a little by watching | دیکھ دیکھ کر تھوڑا سیکھا | देख-देखकर थोड़ा सीखा
+xb7872e984d | food, family | My mother's biryani and korma | امی کی بریانی اور قورمہ | अम्मी की बिरयानी और क़ोरमा
+x3041289927 | food, family | Children learn cooking early here | یہاں بچے جلدی پکانا سیکھتے ہیں | यहाँ बच्चे जल्दी पकाना सीखते हैं
+xaa0996bb46 | food | Biryani is worth the wait | بریانی میں محنت بھی، مزا بھی | बिरयानी में मेहनत भी, मज़ा भी
+x42c93bcefd | food | My rice turned to mush | میرے چاول گل گئے | मेरे चावल गल गए
+xb1d573e4a8 | food, health | Why cook in clay pots? | مٹی کے برتن کے فائدے | मिट्टी के बर्तन के फ़ायदे
+x0ede64f35e | food, family | Chicken the way Dad likes it | ابو کی پسند کا چکن | अब्बू की पसंद का चिकन
+x4c0c85212a | food, family | My pasta, made from scratch | میرا بنایا پاستا | मेरा बनाया पास्ता
+x4f4bcd0bf2 | food, family | Hungry, with nobody to cook | بھوک لگی اور کوئی پکانے والا نہیں | भूख लगी और कोई पकाने वाला नहीं
+xcc7f2e1dac | food, family | Cooking for twenty-five guests | پچیس مہمانوں کا کھانا | पच्चीस मेहमानों का खाना
+x08a12fc324 | food | Too busy to mix cuisines | نیا کھانا آزمانے کی فرصت نہیں | नया खाना आज़माने की फ़ुर्सत नहीं
+x67fe2c39d1 | food, work | My plan for a kebab shop | کباب کی دکان کا خیال | कबाब की दुकान का ख़याल
+x008ad1c2fc | food, work, family | The chaat shop they refused | چاٹ کی دکان، اور گھر والے خفا | चाट की दुकान, और घर वाले ख़फ़ा
+xa6c2ecc1bf | food, people | Hotel cooks are mostly men | ہوٹلوں میں مرد ہی پکاتے ہیں | होटलों में मर्द ही पकाते हैं
+xb126418fa3 | food, people | Is cooking only for women? | کیا پکانا صرف عورتوں کا کام ہے؟ | क्या पकाना सिर्फ़ औरतों का काम है?
+xbafc2701a7 | food | Mughlai chicken and nargisi kofta | مغلئی چکن اور نرگسی کوفتے | मुग़लई चिकन और नरगिसी कोफ़्ते
+xd0f4064fbe | food, health | Junk food makes me ill | باہر کے کھانے سے طبیعت خراب | बाहर के खाने से तबीयत ख़राब
+x2b0ff7e479 | food | Cook with your whole heart | دل سے پکائیے | दिल से पकाइए
+xfcb5d182c3 | food | Tricks for a tastier curry | سالن مزے دار بنانے کے گر | सालन मज़ेदार बनाने के गुर
+x9c877444ce | food, family | A recipe from Grandfather's time | دادا کے وقت کی ترکیب | दादा के वक़्त की तरकीब
+x4b4dc477d8 | food | My secret spice mix | میرا خفیہ مسالا | मेरा ख़ुफ़िया मसाला
+x1264fdb658 | food, people | The spice mix friends ask about | مسالا جس کا سب پوچھتے ہیں | मसाला जिसका सब पूछते हैं
+x57aab5ffd4 | food, home | A pressure cooker for rice | ککر میں چاول | कुकर में चावल
+xe0bb67feec | food, faith! | What we cook for Eid | عید پر کیا پکتا ہے | ईद पर क्या पकता है
+x41edf881c4 | food, city | A winter dish from Mau | مئو کا سردیوں کا پکوان | मऊ का सर्दियों का पकवान
+x452e88c452 | food, technology | Chicken tikka biryani, learned online | یوٹیوب سے چکن ٹکا بریانی | यूट्यूब से चिकन टिक्का बिरयानी
+x6615878a34 | food, technology | Chicken changezi from a cooking channel | چینل دیکھ کر چکن چنگیزی | चैनल देखकर चिकन चंगेज़ी
+x1d33f18512 | history, politics! | Gandhi and the freedom struggle | گاندھی جی اور آزادی | गाँधी जी और आज़ादी
+xe27d1ea948 | city, faith! | The fair at Deva | دیوا کا میلہ | देवा का मेला
+x4f84c3afb3 | language | Urdu is what we speak here | یہاں سب سے زیادہ اردو | यहाँ सबसे ज़्यादा उर्दू
+x839d14f9bd | history, people | Customs keep changing | رواج بدلتے رہتے ہیں | रिवाज बदलते रहते हैं
+xfd5ded48ba | faith!, people | What religious customs mean to us | مذہبی رسموں کی اہمیت | मज़हबी रस्मों की अहमियत
+x51c3935434 | food, city | Old Delhi's nahari and biryani | پرانی دلی کی نہاری اور بریانی | पुरानी दिल्ली की निहारी और बिरयानी
+x1d20292f4c | health | Period pain and home remedies | ماہواری کی تکلیف اور گھریلو علاج | माहवारी की तकलीफ़ और घरेलू इलाज
+x2bcfe1e4d0 | health | Looking after women's health | عورتوں کی صحت کا خیال | औरतों की सेहत का ख़याल
+xb25a96bd27 | art, work | Carved beds and handmade jewellery | نقاشی والے پلنگ اور زیور | नक़्क़ाशी वाले पलंग और ज़ेवर
+x3ca7d54054 | city, history | Golconda, Charminar and the palaces | گولکنڈہ، چار مینار اور محل | गोलकुंडा, चारमीनार और महल
+x49755ef4d8 | study, language | Education earns respect | تعلیم سے عزت ملتی ہے | तालीम से इज़्ज़त मिलती है
+xbeb0056f2f | history, family | Our grandfathers' ways are fading | دادا پردادا کے طور طریقے | दादा-परदादा के तौर-तरीक़े
+x2230f8e4b6 | family, study, faith! | Girls who now go to university | لڑکیاں اب یونیورسٹی جاتی ہیں | लड़कियाँ अब यूनिवर्सिटी जाती हैं
+x3752140a98 | work, farming | Family trades and farming | پشتوں سے چلتے کام اور کھیتی | पुश्तों से चलते काम और खेती
+x5b9122474b | family, food, love | Feasts for weddings and babies | شادی اور بچے کی خوشی میں دعوت | शादी और बच्चे की ख़ुशी में दावत
+xc8bbb1568d | faith! | Navratri, Rakhi and Christmas | نوراتری، راکھی اور کرسمس | नवरात्रि, राखी और क्रिसमस
+xc00f6de6aa | history, faith! | Holi and the Gangaur fair | ہولی اور گنگور میلہ | होली और गणगौर मेला
+x04aebf0180 | city, art | Lucknow's manners, music and chikan | لکھنؤ کی تہذیب، موسیقی اور چکن | लखनऊ की तहज़ीब, मौसीक़ी और चिकन
+x7244e74699 | city, history | The Taj Mahal, built for love | تاج محل، پیار کی نشانی | ताजमहल, प्यार की निशानी
+xef0beb9e4f | nature, farming | Rivers, open air and hard work | ندیاں، کھلی ہوا اور محنت | नदियाँ, खुली हवा और मेहनत
+x55bdc17bb6 | politics! | Leaders of Uttar Pradesh | اتر پردیش کے لیڈر | उत्तर प्रदेश के लीडर
+xd6e3094804 | nature | What the land around Mau gives | مئو کی زمین سے کیا ملتا ہے | मऊ की ज़मीन से क्या मिलता है
+xbaad4b6644 | people | People who still live poor | آج بھی بہت غریبی ہے | आज भी बहुत ग़रीबी है
+x994231b97c | politics! | Promises not kept | وعدے جو پورے نہ ہوئے | वादे जो पूरे न हुए
+xb4677b7dd2 | family, home | Things passed down in the family | گھر کی پرانی چیزیں | घर की पुरानी चीज़ें
+x56270f247f | farming, technology | Mangoes, chillies and new machines | آم، مرچ اور نئی مشینیں | आम, मिर्च और नई मशीनें
+x01be17ff2e | shopping, people | How clothes are changing | کپڑوں کا ڈھنگ بدل رہا ہے | कपड़ों का ढंग बदल रहा है
+x8889258610 | history, politics! | Famous names of Telangana | تلنگانہ کے مشہور نام | तेलंगाना के मशहूर नाम
+x266fde6fc9 | family | Husband and wife, sharing the work | میاں بیوی میں کام کا بٹوارا | मियाँ-बीवी में काम का बँटवारा
+xfd20e7c694 | faith!, history | The history of Christmas | کرسمس کی تاریخ | क्रिसमस की तारीख़
+x763bd0acaa | history, people | How life changed in twenty years | بیس سال میں زندگی کیسے بدلی | बीस साल में ज़िंदगी कैसे बदली
+x01af444ccd | family, city | Swings at the monsoon fair | ساون کے میلے میں جھولے اور گڑیا | सावन के मेले में झूले और गुड़िया
+xd070bef56d | nature, history | Earthquakes, floods and dry years | زلزلے، سیلاب اور سوکھا | ज़लज़ले, सैलाब और सूखा
+x6dd957135e | study, city | Schools and colleges in Telangana | تلنگانہ کے سکول اور کالج | तेलंगाना के स्कूल और कॉलेज
+xe4efccaba0 | history | Great kings of the past | گزرے زمانے کے بادشاہ | गुज़रे ज़माने के बादशाह
+xee222d7da8 | history, city | Begum Hazrat Mahal of Lucknow | لکھنؤ کی بیگم حضرت محل | लखनऊ की बेगम हज़रत महल
+x8e1bd5fc40 | art, home | Women who sew beautiful bedspreads | چادریں سینے والی عورتیں | चादरें सीने वाली औरतें
+xe697e58a97 | food | Coconut chicken | ناریل والا چکن | नारियल वाला चिकन
+xfe4be0a91c | food | What goes into our biryani | ہماری بریانی میں کیا پڑتا ہے | हमारी बिरयानी में क्या पड़ता है
+xb6bb64d10a | history, faith! | People who fought and traded | لڑنے والے اور تجارت کرنے والے | लड़ने वाले और तिजारत करने वाले
+x033352d47f | history, faith! | From Mecca to Medina | مکے سے مدینے تک | मक्के से मदीने तक
+xbefc2de1db | faith! | Paying attention while praying | دھیان سے نماز پڑھنا | ध्यान से नमाज़ पढ़ना
+x7e9de89702 | home, family, health | A clean home for the baby | چھوٹے بچے کے لیے صاف گھر | छोटे बच्चे के लिए साफ़ घर
+xc3e07675ac | travel | A nail in the bus seat | بس کی سیٹ میں کیل | बस की सीट में कील
+x0ed3be08a1 | home | No power, no mixer | بجلی گئی تو مکسر بند | बिजली गई तो मिक्सर बंद
+x6be69eea8a | family, travel | Visiting relatives near Banaras | بنارس کے پاس رشتے داروں سے ملنا | बनारस के पास रिश्तेदारों से मिलना
+xb5014fcd52 | travel, nature | Village evenings at sunset | گاؤں میں شام کا سورج | गाँव में शाम का सूरज
+xacda332ec0 | family, travel | Holidays in our village | چھٹیوں میں اپنا گاؤں | छुट्टियों में अपना गाँव
+x7d5f035071 | nature, faith! | A morning walk after prayers | نماز کے بعد صبح کی سیر | नमाज़ के बाद सुबह की सैर
+x5675212966 | home | Washing clothes by hand | ہاتھ سے کپڑے دھونا | हाथ से कपड़े धोना
+x58db0d88dd | home | Half a bucket is enough | کپڑوں کے لیے آدھی بالٹی کافی | कपड़ों के लिए आधी बाल्टी काफ़ी
+x6222751bb2 | home | Drying clothes under the fan | پنکھے کے نیچے کپڑے سکھانا | पंखे के नीचे कपड़े सुखाना
+xaae5dafd92 | home | Getting a stain out | کپڑوں سے داغ نکالنا | कपड़ों से दाग़ निकालना
+x2f4201fd9d | home | Afraid of the gas cylinder | گیس سلنڈر سے ڈر | गैस सिलिंडर से डर
+x8a274cdfbd | home | Mixer, juicer, oven and kettle | مکسر، جوسر اور اوون | मिक्सर, जूसर और ओवन
+x2bb54cea5b | home | Summer power cuts | گرمیوں میں بجلی جانا | गर्मियों में बिजली जाना
+x4264a2fd74 | people | Quarrels in the village | گاؤں کے لڑائی جھگڑے | गाँव के लड़ाई-झगड़े
+x418d2bd0fa | city, nature | My green village stays dry | ہرا بھرا گاؤں، پکی نالیاں | हरा-भरा गाँव, पक्की नालियाँ
+xad450572a8 | health, family, faith! | Keeping children well | بچوں کو بیماری سے بچانا | बच्चों को बीमारी से बचाना
+xd93d1c7ca0 | family, health | Caring for a newborn | نئے بچے کی دیکھ بھال | नए बच्चे की देखभाल
+x4e33d1c9dc | home, city | Everyone can keep the street clean | گلی سب مل کر صاف رکھیں | गली सब मिलकर साफ़ रखें
+x2d198e9e62 | home, health, faith! | A clean house, a calm mind | صاف گھر، پرسکون دماغ | साफ़ घर, पुरसुकून दिमाग़
+xe1de7c6e98 | animals | A calf born one cold night | سردی کی رات میں گائے کا بچہ | सर्दी की रात में गाय का बच्चा
+xaff203e6b6 | health, home | Multani mitti and aloe vera | ملتانی مٹی اور ایلو ویرا | मुल्तानी मिट्टी और एलोवेरा
+x98ad9e5ebe | home | Keeping mice and cockroaches out | چوہے اور کاکروچ بھگانا | चूहे और कॉकरोच भगाना
+xdf1b1d6927 | home | My own dishes | اپنے برتن | अपने बर्तन
+x300eedb358 | home | Soap, ash and greasy pots | صابن، راکھ اور چکنے برتن | साबुन, राख और चिकने बर्तन
+x57d449908d | love, family | Little gifts for the bride | دلہن کے لیے چھوٹے تحفے | दुल्हन के लिए छोटे तोहफ़े
+x18fd300440 | love, family, law! | Clothes and jewellery for the bride | دلہن کے کپڑے اور زیور | दुल्हन के कपड़े और ज़ेवर
+x2c730d4a3f | love, family, law! | Wedding gifts and dowry | شادی کے تحفے اور جہیز | शादी के तोहफ़े और दहेज़
+xf36d61bf21 | love, home | Enough water for a wedding | شادی میں پانی کا انتظام | शादी में पानी का इंतज़ाम
+x7912103f7f | love, home | Water bottles for the wedding guests | شادی کے مہمانوں کا پانی | शादी के मेहमानों का पानी
+xc4cf44faee | family, faith! | Seven days after the birth | بچے کے سات دن بعد | बच्चे के सात दिन बाद
+x09dafd508e | family, health | A baby's first steps and vaccinations | بچے کے پہلے قدم اور ٹیکے | बच्चे के पहले क़दम और टीके
+x7bd8aae98c | family, health | A baby's first year | بچے کا پہلا سال | बच्चे का पहला साल
+xb6ebbfbe85 | family, faith! | How each faith welcomes a baby | بچے کی پیدائش کی رسمیں | बच्चे की पैदाइश की रस्में
+xbc3ae86a10 | health, food | Chickpeas in milk to gain weight | وزن بڑھانے کو دودھ میں چنے | वज़न बढ़ाने को दूध में चने
+xbaad30f7ed | health | Milk, exercise and putting on weight | دودھ، ورزش اور وزن بڑھانا | दूध, वर्ज़िश और वज़न बढ़ाना
+x5c90e5b0e6 | health | Lemon and honey to lose weight | وزن گھٹانے کو لیموں اور شہد | वज़न घटाने को नींबू और शहद
+x8ef6852858 | health, home | Lose weight with housework and running | گھر کا کام، دوڑ اور کم وزن | घर का काम, दौड़ और कम वज़न
+x2b1d0bce27 | nature, faith! | Water, needed everywhere | پانی ہر جگہ چاہیے | पानी हर जगह चाहिए
+x74995ae1f2 | home | Everything starts with water | ہر کام پانی سے شروع | हर काम पानी से शुरू
+x57dae97ea0 | home, nature | We need water all day | دن بھر پانی چاہیے | दिन भर पानी चाहिए
+x6ed5ba9816 | health | We live on water | پانی ہے تو زندگی ہے | पानी है तो ज़िंदगी है
+x1972d799e2 | health, home | Boil and strain your water | پانی ابال کر چھانیے | पानी उबालकर छानिए
+xb7a9619dca | health, home | Keep mosquitoes away | مچھروں سے بچاؤ | मच्छरों से बचाव
+xedb16e41da | technology, home | A motor makes the well easy | کنویں پر بجلی کی موٹر | कुएँ पर बिजली की मोटर
+xdf844766e3 | home, history | When we drew water in buckets | جب کنویں سے بالٹی بھرتے تھے | जब कुएँ से बाल्टी भरते थे
+x1c3a0a6f61 | technology, farming | Choosing a pump for the well | کنویں کے لیے پمپ چننا | कुएँ के लिए पंप चुनना
+x458659b78d | health | How dangerous can allergies get? | الرجی کتنی خطرناک ہے؟ | एलर्जी कितनी ख़तरनाक है?
+x1830f6ce4b | health, food | When food makes you itch | کچھ کھانے سے کھجلی | कुछ खाने से खुजली
+x64f01edf28 | home | So many pots in my kitchen | باورچی خانے کے بہت سے برتن | बावर्चीख़ाने के बहुत से बर्तन
+x4a4f087c5d | home | Plates and bowls | پلیٹ اور کٹورا | प्लेट और कटोरा
+x48ca84162a | home, food | A pot for every job | ہر کام کا الگ برتن | हर काम का अलग बर्तन
+x06ba973b15 | shopping | The village shop has everything | گاؤں کی دکان میں سب کچھ | गाँव की दुकान में सब कुछ
+x1bd6cb40bc | shopping | What I buy at the grocer's | پنساری سے کیا خریدتا ہوں | पंसारी से क्या ख़रीदता हूँ
+x981baa5df7 | shopping | No bargaining at this shop | راشن کی دکان اور دام | राशन की दुकान और दाम
+x5ef754e634 | home, history | From ponds and wells to pumps | تالاب، کنویں سے نل تک | तालाब, कुएँ से नल तक
+x6dad41cbd8 | home | Cool water from the hand pump | سرکاری نل کا ٹھنڈا پانی | सरकारी नल का ठंडा पानी
+xf31e3d5fe2 | home, health | Tank water or tap water? | ٹنکی کا پانی یا نل کا؟ | टंकी का पानी या नल का?
+xfd38aca19e | home, health | If we had tap water | اگر نل کا پانی ہوتا | अगर नल का पानी होता
+x394662f2ff | home | We cook on gas here | یہاں گیس پر پکاتے ہیں | यहाँ गैस पर पकाते हैं
+xf9f496395c | home | I'm careful with gas | میں گیس احتیاط سے چلاتا ہوں | मैं गैस एहतियात से चलाता हूँ
+x8125f6c587 | home | Gas needs care | گیس میں احتیاط ضروری | गैस में एहतियात ज़रूरी
+x50f7295002 | home | Open the windows before cooking | پکاتے وقت کھڑکی کھولیے | पकाते वक़्त खिड़की खोलिए
+x5461403e18 | home | Check the gas for leaks | گیس لیک تو نہیں؟ | गैस लीक तो नहीं?
+x7d1b298fbe | home | If the cylinder catches fire | سلنڈر میں آگ لگ جائے تو | सिलिंडर में आग लग जाए तो
+x5c86653630 | health, home | Treating a bee sting | شہد کی مکھی کاٹ لے تو | शहद की मक्खी काट ले तो
+x7aa09e2fa8 | health | Home remedies in our village | گاؤں کے گھریلو علاج | गाँव के घरेलू इलाज
+x0a8ca7d491 | health | Leaves and herbs for sore knees | گھٹنے کے درد کی جڑی بوٹی | घुटने के दर्द की जड़ी-बूटी
+xfc5da58b8c | health | Mustard oil for aching knees | گھٹنوں پر سرسوں کا تیل | घुटनों पर सरसों का तेल
+x839307e83e | people, faith! | Sweets left at the crossroads | چوراہے پر رکھی مٹھائی | चौराहे पर रखी मिठाई
+xef4054fb55 | people | Black cats, sneezes and bad luck | بلی کا راستہ کاٹنا اور چھینک | बिल्ली का रास्ता काटना और छींक
+xc0063a3847 | technology | Phones used to be simple | پہلے فون سادے ہوتے تھے | पहले फ़ोन सादे होते थे
+x0ec3cf2441 | work | People who buy shares | شیئر بازار میں پیسہ لگانا | शेयर बाज़ार में पैसा लगाना
+x8f4b4bbbc3 | technology, travel | Train tickets on my phone | فون پر ریل کا ٹکٹ | फ़ोन पर रेल का टिकट
+x267cf23498 | history, politics! | Those who fought for freedom | آزادی کے لیے لڑنے والے | आज़ादी के लिए लड़ने वाले
+xc49f6b1b66 | people, city, politics! | Living in peace together | مل جل کر امن سے رہنا | मिल-जुलकर अमन से रहना
+xb961781e72 | shopping, city | Lucknow's wholesale market | لکھنؤ کی تھوک مارکیٹ | लखनऊ की थोक मार्केट
+x95cc1f7aa5 | nature, history | From mud houses to brick ones | مٹی کے گھر سے پکے گھر | मिट्टी के घर से पक्के घर
+x0c9b4aafa3 | people | A woman travelling at night | رات کو عورت کا اکیلے نکلنا | रात को औरत का अकेले निकलना
+x66e7f5625d | health, city | Aligarh's good, cheap hospital | علی گڑھ کا اچھا، سستا ہسپتال | अलीगढ़ का अच्छा, सस्ता हस्पताल
+x5050e14589 | technology, work | Short videos and booking a ride | چھوٹی ویڈیو اور آن لائن سواری | छोटी वीडियो और ऑनलाइन सवारी
+xaeaf479a4d | health, technology | Hospitals are better than before | ہسپتال پہلے سے بہتر ہیں | हस्पताल पहले से बेहतर हैं
+x0993da11a8 | technology, history | From letters to video calls | خط سے ویڈیو کال تک | ख़त से वीडियो कॉल तक
+xf3094fec47 | shopping, city | Where to shop in Delhi | دلی میں کہاں سے خریدیں | दिल्ली में कहाँ से ख़रीदें
+xbb527c70bd | shopping, work | Vegetable markets and their prices | سبزی منڈی اور دام | सब्ज़ी मंडी और दाम
+xf468f0fb4b | technology, history | How phones and computers changed life | فون اور کمپیوٹر نے کیا بدلا | फ़ोन और कंप्यूटर ने क्या बदला
+x319790ee0c | people, politics! | Can you trust the TV news? | ٹی وی کی خبر پر بھروسا؟ | टीवी की ख़बर पर भरोसा?
+x49a913435b | work, study | Why young people have no jobs | جوان بے روزگار کیوں ہیں | जवान बेरोज़गार क्यों हैं
+x89616812f4 | work, study | So many young people without work | بہت سے جوانوں کو کام نہیں | बहुत से जवानों को काम नहीं
+x223e0b99a2 | study | What I think of schooling here | یہاں کی پڑھائی پر رائے | यहाँ की पढ़ाई पर राय
+xbf6e9d5cb7 | travel, city | Places I'd love to see | جو جگہیں دیکھنا چاہتی ہوں | जो जगहें देखना चाहती हूँ
+xca9b7e3c6c | health | Health care under government schemes | سرکاری سکیم میں علاج | सरकारी स्कीम में इलाज
+x0ba4167f43 | health, city | A clinic with no medicines | دوا خانہ جہاں دوا نہیں | दवाख़ाना जहाँ दवा नहीं
+xfad5d3e3d9 | health, work | Did my brother's insurance come through? | بھائی کی سرجری کا بیمہ | भाई की सर्जरी का बीमा
+xd3fce3ef4d | health | Exercise keeps you fit | ورزش سے تندرستی | वर्ज़िश से तंदुरुस्ती
+xecc83268c3 | health | Private hospitals charge too much | پرائیویٹ ہسپتال بہت مہنگے | प्राइवेट हस्पताल बहुत महँगे
+x6c0272cda7 | health, home | Turmeric brew for a cold | زکام میں ہلدی کا کاڑھا | ज़ुकाम में हल्दी का काढ़ा
+xc48c676255 | health, technology | X-rays, scans and sugar tests | ایکسرے، سکین اور شوگر ٹیسٹ | एक्सरे, स्कैन और शुगर टेस्ट
+xce0b45f51c | health | When the poor need a hospital | غریب آدمی اور مہنگا علاج | ग़रीब आदमी और महँगा इलाज
+xd89e3cbe8b | health, city | Delhi's big government hospitals | دلی کے بڑے سرکاری ہسپتال | दिल्ली के बड़े सरकारी हस्पताल
+xf03f2d4dff | health | Fire! Send an ambulance | آگ لگی ہے، ایمبولینس بھیجیے | आग लगी है, एंबुलेंस भेजिए
+x43da06b733 | health | Getting treatment to poor people | غریبوں تک علاج کیسے پہنچے | ग़रीबों तक इलाज कैसे पहुँचे
+x6be7029a17 | health, family | Tension, tea and family worries | ٹینشن، چائے اور گھر کی فکر | टेंशन, चाय और घर की फ़िक्र
+x8cb912d2f8 | health | Who pays for health care? | علاج کا خرچ کون دے؟ | इलाज का ख़र्च कौन दे?
+x198444cba9 | health | Making health care easier to reach | علاج سب تک پہنچانا | इलाज सब तक पहुँचाना
+x3aec6b4a4a | health, city | People come to Delhi for treatment | علاج کے لیے دلی آتے ہیں | इलाज के लिए दिल्ली आते हैं
+x622d2f9ea7 | health, city | Delhi's hospitals in the early days | دلی کے پرانے ہسپتال | दिल्ली के पुराने हस्पताल
+x2cd7df838e | health, city | What government hospitals still lack | سرکاری ہسپتالوں میں کیا کمی ہے | सरकारी हस्पतालों में क्या कमी है
+x1e0f699774 | health | Illness in city and village | شہر اور گاؤں کی بیماریاں | शहर और गाँव की बीमारियाँ
+x09526183e9 | health | What every hospital should have | ہسپتال میں کیا کیا ہو | हस्पताल में क्या-क्या हो
+x8857bce932 | health | Long queues at government hospitals | سرکاری ہسپتال کی لمبی لائن | सरकारी हस्पताल की लंबी लाइन
+xe25e5bd6fe | health | Shut in during Covid | کووڈ میں گھروں میں بند | कोविड में घरों में बंद
+xd215815f7b | health, home | Fear and clean hands during Covid | کووڈ کا ڈر اور صفائی | कोविड का डर और सफ़ाई
+xf8cf05ef86 | health, food | Dried fruit and milk for strength | طاقت کے لیے میوے اور دودھ | ताक़त के लिए मेवे और दूध
+xb10b00c50f | health, technology | A computer answers about yoga | یوگا پر کمپیوٹر کا جواب | योगा पर कंप्यूटर का जवाब
+x285fab7f4b | health, sport | My morning breathing exercise | صبح سانس کی ورزش | सुबह साँस की वर्ज़िश
+x24b9f99247 | health | Old machines and long waits | پرانی مشینیں، لمبا انتظار | पुरानी मशीनें, लंबा इंतज़ार
+x0c411a0170 | health | Dirty wards and unpayable bills | گندے ہسپتال، بھاری فیس | गंदे हस्पताल, भारी फ़ीस
+x232d70c471 | health, nature | Tulsi, neem and mint at home | گھر میں تلسی، نیم اور پودینہ | घर में तुलसी, नीम और पुदीना
+x35361c4685 | health, nature | Medicine from the garden | گھر کے پودوں سے دوا | घर के पौधों से दवा
+x7238a7938a | health | Some medicines are cheap, some aren't | کہیں دوا سستی، کہیں مہنگی | कहीं दवा सस्ती, कहीं महँगी
+x2171a2d965 | health, study | Teaching people about illness | بیماری کی جانکاری دینا | बीमारी की जानकारी देना
+x5fe5d6fc04 | health | Getting admitted to hospital | ہسپتال میں داخل ہونا | हस्पताल में दाख़िल होना
+xadc37fc198 | health, sport | Before I start my yoga | یوگا سے پہلے کی تیاری | योगा से पहले की तैयारी
+xbea04fe243 | music, people | Dancers in our community | ہمارے یہاں کے ناچنے والے | हमारे यहाँ के नाचने वाले
+x5c5baf06f0 | music, love | I'm asked to sing at weddings | شادیوں میں گانے بلاتے ہیں | शादियों में गाने बुलाते हैं
+x6fb7cd00f2 | music, faith! | Drums and devotional songs | ڈھول، مجیرا اور دیوی گیت | ढोल, मजीरा और देवी गीत
+x045e8515ef | music | When we get to sing | گانے کا موقع کب ملتا ہے | गाने का मौक़ा कब मिलता है
+xb2b8a6462e | sport | Games girls and boys play | لڑکیوں اور لڑکوں کے کھیل | लड़कियों और लड़कों के खेल
+xbfdb06c421 | sport, animals | A bullock cart race | بیل گاڑیوں کی دوڑ | बैलगाड़ियों की दौड़
+xe0b4ec3772 | music, faith! | Come and dance with us | آئیے، ساتھ گائیں ناچیں | आइए, साथ गाएँ-नाचें
+x721906c976 | music, film | Old songs and new Bhojpuri ones | پرانے گانے اور نئے بھوجپوری | पुराने गाने और नए भोजपुरी
+x7dddeaf99e | music, faith! | A grandmother taught me the tabla | دادی نے طبلہ سکھایا | दादी ने तबला सिखाया
+x90887b208c | music, faith! | Songs for every season | ہر موسم کے گیت | हर मौसम के गीत
+xfd1b4fc155 | music, faith! | Singing on stage without fear | سٹیج پر گانا اور گھبراہٹ | स्टेज पर गाना और घबराहट
+x28a76209da | music, faith! | Getting ready to sing | گانے سے پہلے کی تیاری | गाने से पहले की तैयारी
+xcadd3bbcaa | music, technology | Learning to sing takes practice | گانا سیکھنے کی محنت | गाना सीखने की मेहनत
+xbcafee7b36 | food, travel | Stuffed parathas at a roadside stop | ڈھابے کے گرم پراٹھے | ढाबे के गरम पराँठे
+x8584b46e1c | music | Deep breaths for a better voice | لمبی سانس اور اچھی آواز | लंबी साँस और अच्छी आवाज़
+x3ee706193f | music, study | I was ten when I sang | دس سال کی عمر میں گایا | दस साल की उम्र में गाया
+xe2de84073a | music, faith! | The songs of praise I hum | نعت جو گنگناتی ہوں | नात जो गुनगुनाती हूँ
+x230652db70 | music | Old songs of Lata and Rafi | لتا اور رفیع کے گانے | लता और रफ़ी के गाने
+x0387787714 | film, people | If I met Shah Rukh Khan | شاہ رخ خان سے ملوں تو | शाहरुख़ ख़ान से मिलूँ तो
+x698b24ca3f | film, people | Two film stars I'd meet | دو فلمی ستارے | दो फ़िल्मी सितारे
+x2b7394515d | music, study | I loved to sing at school | سکول میں گانے کا شوق | स्कूल में गाने का शौक़
+x151b951479 | film, city | Our old cinemas are gone | ہمارے پرانے سنیما گھر | हमारे पुराने सिनेमाघर
+xa43f98bc99 | sport, people | Cricket with friends after school | سکول کے بعد کرکٹ | स्कूल के बाद क्रिकेट
+xa67fecccd7 | sport, health | Hockey, football and badminton | ہاکی، فٹ بال اور بیڈمنٹن | हॉकी, फ़ुटबॉल और बैडमिंटन
+xd3766ffaee | sport, people | From playing cricket to watching it | پہلے کھیلتے تھے، اب دیکھتے ہیں | पहले खेलते थे, अब देखते हैं
+x2ee8dbbfbd | music | Today's songs aren't for me | آج کل کے گانے | आजकल के गाने
+x8fbc903d1d | art, city | Art galleries in Lucknow and Banaras | لکھنؤ اور بنارس کی نمائش | लखनऊ और बनारस की नुमाइश
+xaf9930ef07 | work | When a problem needs help | مشکل میں مدد ڈھونڈنا | मुश्किल में मदद ढूँढना
+xbb7d4cc0f7 | travel, nature | City parks and village fields | شہر کے پارک، گاؤں کے کھیت | शहर के पार्क, गाँव के खेत
+xc88ca9458c | faith!, people | Festivals that bring people together | تہوار جو سب کو ملاتے ہیں | त्योहार जो सबको मिलाते हैं
+x2b463825d9 | sport | A famous kabaddi team | مشہور کبڈی ٹیم | मशहूर कबड्डी टीम
+xdad285080b | sport | What children do for fun | بچوں کے کھیل | बच्चों के खेल
+xcd5b0214bc | city | People who keep Hyderabad clean | حیدرآباد کو صاف رکھنے والے | हैदराबाद को साफ़ रखने वाले
+x9a4eb52a83 | city, nature | A Delhi garden for everyone | دلی کا ایک باغ | दिल्ली का एक बाग़
+xd003a895e4 | film | TV shows that make me laugh | ہنسانے والے ٹی وی شو | हँसाने वाले टीवी शो
+x2cdc5b1be1 | music, family | It began with my mother's lullaby | ماں کی لوری سے گٹار تک | माँ की लोरी से गिटार तक
+xf0a1599027 | music | The songs I've written | میرے لکھے ہوئے گانے | मेरे लिखे हुए गाने
+x34b9ee299b | music | I play the guitar | میں گٹار بجاتا ہوں | मैं गिटार बजाता हूँ
+x73f12a12c0 | people | Women help build society | معاشرے میں عورتوں کا ہاتھ | समाज में औरतों का हाथ
+xfbcdf09d3e | music | I love dancing, never taught it | ناچنا پسند ہے، سکھایا کبھی نہیں | नाचना पसंद है, सिखाया कभी नहीं
+x4d4eec1de8 | music, people | Young people join the old dances | نئے لڑکے اور پرانا ناچ | नए लड़के और पुराना नाच
+x41738dd88b | music, city | Village songs, pop and hip hop | گاؤں کے گانے اور ہپ ہاپ | गाँव के गाने और हिप-हॉप
+x1604b19a85 | art | Sewing is my favourite art | سلائی میرا شوق ہے | सिलाई मेरा शौक़ है
+xb5557458f0 | film, study | The school show | سکول کا جلسہ | स्कूल का जलसा
+x3177743644 | sport, family | The pool at every party | ہر دعوت میں سوئمنگ پول | हर दावत में स्विमिंग पूल
+x441bd5cab8 | music, family | My grandfather taught me to sing | نانا نے گانا سکھایا | नाना ने गाना सिखाया
+xf243a9cda4 | music | Singers forget their lines too | گانے والے بھی بول بھولتے ہیں | गाने वाले भी बोल भूलते हैं
+x54cc2a35f1 | city, work | Many trades in Shahjahanpur | شاہجہاں پور کے کام دھندے | शाहजहाँपुर के काम-धंधे
+x6b799ceff1 | city, travel | Traffic in Delhi's narrow lanes | دلی کی پتلی گلیوں میں ٹریفک | दिल्ली की पतली गलियों में ट्रैफ़िक
+xccc2b04bf8 | city, people | People here give you a lift | یہاں لوگ لفٹ دے دیتے ہیں | यहाँ लोग लिफ़्ट दे देते हैं
+xed96bd6b7e | city, health | Mau's hospitals during Covid | کووڈ میں مئو کے ہسپتال | कोविड में मऊ के हस्पताल
+x4f0fe68026 | city, study | Everyone should go to school | تعلیم سب کے لیے | तालीम सबके लिए
+x850a02a582 | city, travel | Beautiful places in Old Delhi | پرانی دلی کی خوبصورت جگہیں | पुरानी दिल्ली की ख़ूबसूरत जगहें
+x3e074840a6 | city, food | Lucknow's own dishes | لکھنؤ کے خاص پکوان | लखनऊ के ख़ास पकवान
+x06768db9e1 | city, study | Schools in Hyderabad | حیدرآباد کے سکول | हैदराबाद के स्कूल
+x730908d58a | city, study | Students come to Lucknow from afar | دور سے لکھنؤ پڑھنے آتے ہیں | दूर से लखनऊ पढ़ने आते हैं
+x5e3477e7b5 | city, nature | When Delhi floods | جب دلی میں پانی بھر جائے | जब दिल्ली में पानी भर जाए
+xb04e767473 | city, history | Golconda Fort and Salar Jung Museum | گولکنڈہ قلعہ اور میوزیم | गोलकुंडा क़िला और म्यूज़ियम
+x29bd6e65e2 | city, people, caste! | Getting along in Hyderabad | حیدرآباد میں میل جول | हैदराबाद में मेल-जोल
+x5d2a13df4b | city, history | Getting to Charminar and Golconda | چار مینار اور گولکنڈہ جانا | चारमीनार और गोलकुंडा जाना
+x3a020539d4 | city, work | Old Delhi's shoes, bangles and glasses | پرانی دلی کے جوتے اور چوڑیاں | पुरानी दिल्ली के जूते और चूड़ियाँ
+xfd060f304f | city, technology | Hyderabad's metro, malls and flyovers | حیدرآباد کی میٹرو اور مال | हैदराबाद की मेट्रो और मॉल
+xfe0ea8922b | city, politics! | Water comes once a day | پانی دن میں ایک بار آتا ہے | पानी दिन में एक बार आता है
+x93b37c8eab | city, travel | A walk around Aligarh's campus | علی گڑھ یونیورسٹی کی سیر | अलीगढ़ यूनिवर्सिटी की सैर
+x77030f2d2f | city, work | Carpets, fruit and fish of Shahjahanpur | شاہجہاں پور کے قالین اور پھل | शाहजहाँपुर के क़ालीन और फल
+xcb47102112 | city, nature | Rain and mud in Delhi | دلی کی بارش اور کیچڑ | दिल्ली की बारिश और कीचड़
+x4200ec2f54 | city, farming | What grows around Noida | ہمارے یہاں کی فصلیں | हमारे यहाँ की फ़सलें
+x79c9032b65 | city, nature | Winter has come to Lucknow | لکھنؤ میں سردی آ گئی | लखनऊ में सर्दी आ गई
+x45ff541582 | art, history | Clay pots made by hand | ہاتھ کے بنے مٹی کے مٹکے | हाथ के बने मिट्टी के मटके
+x2c4c0a3fa7 | city, work, study | Study, and jobs will follow | پڑھیں گے تو نوکری ملے گی | पढ़ेंगे तो नौकरी मिलेगी
+xaa5df32db6 | city, faith! | Waiting eagerly for Eid | عید کا بے صبری سے انتظار | ईद का बेसब्री से इंतज़ार
+xb1df490e39 | city, travel, faith! | Sights to see in Ghaziabad | غازی آباد میں کیا دیکھیں | ग़ाज़ियाबाद में क्या देखें
+x9d69a16582 | city, faith! | From Eid to Diwali and Holi | عید، دیوالی اور ہولی | ईद, दिवाली और होली
+x5afedf2bd2 | city, travel | Rickshaws, bikes and buses in Aligarh | علی گڑھ کے رکشے اور بسیں | अलीगढ़ के रिक्शे और बसें
+x5b5c1987ac | city, study | Delhi's schools, colleges and careers | دلی میں پڑھائی اور نوکری | दिल्ली में पढ़ाई और नौकरी
+x7c888a38d7 | city, home | Renting or buying in Lucknow | لکھنؤ میں مکان لینا | लखनऊ में मकान लेना
+xd9f64144a8 | city, people, law! | Making streets safe for women | عورتوں کے لیے محفوظ گلیاں | औरतों के लिए महफ़ूज़ गलियाँ
+xbb89181062 | city, study | Coaching classes near home | گھر کے پاس کوچنگ | घर के पास कोचिंग
+x176fc92e42 | city, travel | The metro makes life easy | میٹرو سے آسانی | मेट्रो से आसानी
+x1802171d4e | city, history | Delhi's old monuments | دلی کی پرانی عمارتیں | दिल्ली की पुरानी इमारतें
+x8d92ecb51d | city, health | Getting seen at a Lucknow hospital | لکھنؤ کے ہسپتال میں لمبی لائن | लखनऊ के हस्पताल में लंबी लाइन
+xb7ca2d13cc | city, politics! | New roads and hospitals in Noida | نوئیڈا کی نئی سڑکیں اور ہسپتال | नोएडा की नई सड़कें और हस्पताल
+x28e768a6a6 | city, health | Cheap and costly treatment in Lucknow | لکھنؤ میں سستا اور مہنگا علاج | लखनऊ में सस्ता और महँगा इलाज
+xb5ef0bf167 | city, politics! | What has been built in Noida | نوئیڈا میں کیا کیا بنا | नोएडा में क्या-क्या बना
+x2c4f776bae | city, food | Batla House biryani, step by step | بٹلہ ہاؤس کی بریانی | बटला हाउस की बिरयानी
+xe54792b772 | city, nature | Green bin, blue bin | ہرا ڈبا، نیلا ڈبا | हरा डिब्बा, नीला डिब्बा
+xb032232c1e | city, people | Help for the poor in Hyderabad | حیدرآباد میں غریبوں کی مدد | हैदराबाद में ग़रीबों की मदद
+x1e7fad653f | city, history | Lucknow, from orchards to flats | لکھنؤ، باغوں سے اونچے مکان تک | लखनऊ, बाग़ों से ऊँचे मकान तक
+x1b3178c25a | city, faith! | Ramadan and Eid in Delhi | دلی میں رمضان اور عید | दिल्ली में रमज़ान और ईद
+x11f9467ee1 | city, history, family | Grandmother's story of Old Delhi | دادی سے سنی دلی کی کہانی | दादी से सुनी दिल्ली की कहानी
+x4e56f7b908 | city, farming, food | Three kinds of Hyderabad rice | حیدرآباد کے تین چاول | हैदराबाद के तीन चावल
+x02e879f509 | city, art | Handicrafts passed down the family | پشتوں سے چلتی دستکاری | पुश्तों से चलती दस्तकारी
+xcf5a64cfe5 | city, nature | Lucknow's dirty river and rubbish | لکھنؤ کی گندی ندی اور کوڑا | लखनऊ की गंदी नदी और कूड़ा
+x4f51acd29b | city, food | Hyderabad's biryani and kebabs | حیدرآباد کی بریانی اور کباب | हैदराबाद की बिरयानी और कबाब
+x0475ba812d | city, people | What women face in Delhi | دلی میں عورتوں کی مشکلیں | दिल्ली में औरतों की मुश्किलें
+xd5e9d4d3aa | city, people, law! | Women who proved themselves | عورتوں نے خود کو ثابت کیا | औरतों ने ख़ुद को साबित किया
+xa0b77b15f4 | city, study, work | Which subject should I choose? | کون سا مضمون لوں؟ | कौन सा विषय लूँ?
+x670bebdb34 | city, work | Factories and workers in Hyderabad | حیدرآباد کی فیکٹریاں اور مزدور | हैदराबाद की फ़ैक्ट्रियाँ और मज़दूर
+xd2e40f2ab2 | city, faith! | Delhi's festivals and their food | دلی کے تہوار اور پکوان | दिल्ली के त्योहार और पकवान
+x3a347d692c | city, history, faith! | How Jama Masjid was built | جامع مسجد کیسے بنی | जामा मस्जिद कैसे बनी
+x883d250d97 | city, work, farming | Fields and orchards of Shahjahanpur | شاہجہاں پور کے کھیت اور باغ | शाहजहाँपुर के खेत और बाग़
+xac9a90beae | city, history | Aligarh is an old city | علی گڑھ پرانا شہر ہے | अलीगढ़ पुराना शहर है
+xf1506bb81a | city, work | Lucknow's chikan factories | لکھنؤ کی چکن فیکٹریاں | लखनऊ की चिकन फ़ैक्ट्रियाँ
+x247d86c136 | city, travel, faith! | A day out in Lucknow | لکھنؤ میں گھومنا پھرنا | लखनऊ में घूमना-फिरना
+x53da134c2d | city, nature | Lucknow's weather, month by month | لکھنؤ کا موسم، مہینہ مہینہ | लखनऊ का मौसम, महीना-महीना
+xa0941257ce | city, history | Lucknow, from kings to the metro | لکھنؤ، راجاؤں سے میٹرو تک | लखनऊ, राजाओं से मेट्रो तक
+x3d5adf9c91 | city, travel | Wider roads and cheap rides | چوڑی سڑکیں، سستی سواری | चौड़ी सड़कें, सस्ती सवारी
+xd87f5d0117 | city, history, politics! | How Gautam Buddha Nagar began | گوتم بدھ نگر کیسے بنا | गौतम बुद्ध नगर कैसे बना
+x134c3a252a | nature | Fish I saw as a child | بچپن میں دیکھی مچھلی | बचपन में देखी मछली
+xfae590a533 | nature | Three-cornered fishing boats | مچھلی پکڑنے کی ناؤ | मछली पकड़ने की नाव
+x942ec410da | nature, home | A sparrow's nest at home | گھر میں گوریا کا گھونسلا | घर में गौरैया का घोंसला
+x02704facc3 | nature, study | Learning about the stars | ستاروں کے بارے میں پڑھنا | तारों के बारे में पढ़ना
+x045834496b | nature | Casting nets in the river | ندی میں جال ڈالنا | नदी में जाल डालना
+x43cf615da2 | nature | Small fish and big fish | چھوٹی مچھلی، بڑی مچھلی | छोटी मछली, बड़ी मछली
+x076a74323f | nature, people | Catching fish with my friends | سہیلیوں کے ساتھ مچھلی پکڑنا | सहेलियों के साथ मछली पकड़ना
+x40a22d7e51 | nature, farming | Keeping the fish pond clean | مچھلی کا تالاب صاف رکھنا | मछली का तालाब साफ़ रखना
+x4eac485396 | nature, animals | Water for the birds | چڑیوں کے لیے پانی | चिड़ियों के लिए पानी
+x4bc8fcaac3 | nature | Rain while we're fishing | مچھلی پکڑتے وقت بارش | मछली पकड़ते वक़्त बारिश
+xf69fb8f57a | farming, study | Young people don't want to farm | پڑھے لکھے کھیتی نہیں چاہتے | पढ़े-लिखे खेती नहीं चाहते
+x0a6f66879a | farming | Fish farming is growing fast | مچھلی پالنا بڑھ رہا ہے | मछली पालना बढ़ रहा है
+x710023bc35 | nature, health | Medicine from fish oil | مچھلی کے تیل کی دوا | मछली के तेल की दवा
+x1b90cfe72b | nature, animals | Birds in winter and in rain | سردی اور بارش میں چڑیاں | सर्दी और बारिश में चिड़ियाँ
+xe10790ff7e | nature, health | Fish oil for a sore spot | چوٹ پر مچھلی کا تیل | चोट पर मछली का तेल
+x6683c09e13 | nature, food | Rohu, the big fish we like | بڑی روہو مچھلی | बड़ी रोहू मछली
+x47c3563edf | nature | Nets, hooks and a boat | جال، کانٹے اور ناؤ | जाल, काँटे और नाव
+x0704d25e07 | nature, animals | Vultures in the forest | جنگل میں گِدھ | जंगल में गिद्ध
+x706c891fcc | nature | The earth gives us everything | سب کچھ زمین سے ملتا ہے | सब कुछ धरती से मिलता है
+x172e76de74 | people, travel | People need a little adventure | زندگی میں تھوڑا رومانچ | ज़िंदगी में थोड़ा रोमांच
+x078126f903 | animals, nature | Birds that weren't afraid of us | چڑیاں جو بھاگتی نہیں تھیں | चिड़ियाँ जो भागती नहीं थीं
+xc90db9a0fd | animals, nature | Filming peacocks at the zoo | چڑیا گھر میں مور کی ویڈیو | चिड़ियाघर में मोर की वीडियो
+xd7df846487 | farming, food | No farming, no food | کھیتی نہیں تو کھانا نہیں | खेती नहीं तो खाना नहीं
+xb218e50649 | animals, nature | Sparrows here, parrots at the zoo | گھر کی گوریا، چڑیا گھر کے پنچھی | घर की गौरैया, चिड़ियाघर के पंछी
+x34991583ac | animals, nature | Photos of colourful birds | رنگ برنگی چڑیوں کی فوٹو | रंग-बिरंगी चिड़ियों की फ़ोटो
+x0414dea636 | nature, work | Fishing in our village pond | گاؤں کے تالاب میں مچھلی | गाँव के तालाब में मछली
+x0a6e643244 | animals | Looking after animals and birds | جانور پالنے کا شوق | जानवर पालने का शौक़
+x64f1a5844b | farming, work | Help for fish farmers | مچھلی پالنے والوں کی مدد | मछली पालने वालों की मदद
+xb1e5102ac5 | animals, people | He built homes for birds | چڑیوں کے گھر بنانے والا | चिड़ियों के घर बनाने वाला
+x44fc9ab192 | nature, work, food | Selling our catch for vegetables | مچھلی بیچ کر سبزی لانا | मछली बेचकर सब्ज़ी लाना
+x1c6978590d | animals, nature | The cuckoo sings in February | فروری میں کوئل کی کوک | फ़रवरी में कोयल की कूक
+x5e6d026218 | work, nature | What each fish sells for | کون سی مچھلی کتنے کی | कौन सी मछली कितने की
+x57aee9e404 | animals, family | Childhood trips to the zoo | بچپن میں چڑیا گھر کی سیر | बचपन में चिड़ियाघर की सैर
+x59ac22e101 | nature, study | Two birds after school | سکول کے بعد دو چڑیاں | स्कूल के बाद दो चिड़ियाँ
+xfc8197a7f2 | animals, nature | Caged in town, free in villages | شہر میں پنجرہ، گاؤں میں پیڑ | शहर में पिंजरा, गाँव में पेड़
+x140da0cf0a | farming, work | How we farm fish | ہم مچھلی کیسے پالتے ہیں | हम मछली कैसे पालते हैं
+x6275dfbe6e | farming, work | Raising rohu takes four months | چار مہینے میں روہو تیار | चार महीने में रोहू तैयार
+x0057444729 | animals, nature | Hiding to watch a peacock dance | چھپ کر مور کا ناچ دیکھنا | छिपकर मोर का नाच देखना
+x3ea61d7bb0 | animals, nature | I've watched birds since childhood | بچپن سے چڑیاں دیکھتا ہوں | बचपन से चिड़ियाँ देखता हूँ
+x43d0dc1e77 | animals, nature | Cranes on the lake | جھیل پر سارس | झील पर सारस
+x9f11388502 | animals, farming | Peacocks in the mango groves | باغوں میں ناچتے مور | बाग़ों में नाचते मोर
+xe7514b43ef | nature, family | My family helps with the plants | پودوں پر گھر والوں کی رائے | पौधों पर घर वालों की राय
+x9df4e0ca4c | nature, technology | Google or Grandma's advice? | گوگل یا نانی کا مشورہ؟ | गूगल या नानी का मशवरा?
+x4d2f6da988 | nature, home | Lemons and flowers in my courtyard | آنگن میں لیموں اور پھول | आँगन में नींबू और फूल
+xcf62c660d1 | farming | Insects and rain in the crops | فصل میں کیڑے اور بارش | फ़सल में कीड़े और बारिश
+x2b81ec846e | nature | Earth is my favourite planet | میرا پسندیدہ سیارہ زمین | मेरा पसंदीदा ग्रह धरती
+x6499cc7338 | nature | Only the Earth has trees | پیڑ پودے صرف زمین پر | पेड़-पौधे सिर्फ़ धरती पर
+xef37aa97c7 | nature, home | A guava tree at home | گھر میں امرود کا پیڑ | घर में अमरूद का पेड़
+x8666546b26 | nature, home | Growing vegetables and flowers | سبزیاں اور پھول اگانا | सब्ज़ियाँ और फूल उगाना
+xc45117866f | nature, food | Grow your own tomatoes | گھر کے ٹماٹر اور لیموں | घर के टमाटर और नींबू
+x25b627f53d | farming, technology | Machines would help our farmers | کسانوں کے لیے مشینیں | किसानों के लिए मशीनें
+x103c968d68 | nature | Names of fish I like | میری پسند کی مچھلیاں | मेरी पसंद की मछलियाँ
+xfb68e8e6f9 | animals, nature | Take binoculars to see birds | دوربین سے چڑیاں دیکھنا | दूरबीन से चिड़ियाँ देखना
+x926de5bd2e | nature, home | Water the flowers every morning | صبح پھولوں کو پانی دینا | सुबह फूलों को पानी देना
+x4644352c42 | farming, work | Farm work helps everyone | کھیتی سے سب کا بھلا | खेती से सबका भला
+x16f0c0c42a | nature, study | What the stars can teach | ستاروں سے کیا سیکھیں | तारों से क्या सीखें
+x3419f1c9cb | animals, faith! | Two crows and an old story | دو کوے اور پرانا قصہ | दो कौवे और पुराना क़िस्सा
+xcffbe7e637 | nature, love | Roses, lotus and jasmine | گلاب، کمل اور موتیا | गुलाब, कमल और मोतिया
+x9febdf3823 | farming | Dry years and small harvests | سوکھا اور کم فصل | सूखा और कम फ़सल
+x2bb18709e3 | farming, animals | Wheat, maize, rice and buffaloes | گیہوں، مکئی، چاول اور بھینس | गेहूँ, मक्का, चावल और भैंस
+x4054064680 | nature, technology | Seeing the stars through a camera | کیمرے سے ستارے دیکھنا | कैमरे से तारे देखना
+xae7b91e0c9 | animals, city | The pigeons of Old Delhi | پرانی دلی کے کبوتر | पुरानी दिल्ली के कबूतर
+xfecfa75978 | animals, nature | Why I love pigeons and parrots | کبوتر اور توتے کیوں پسند ہیں | कबूतर और तोते क्यों पसंद हैं
+xa5c7bdf9c1 | animals, nature | Birdsong in the morning | صبح چڑیوں کی میٹھی آواز | सुबह चिड़ियों की मीठी आवाज़
+xac2bf81db9 | farming | Farmers can't reach the market | کسان اور منڈی کی مشکل | किसान और मंडी की मुश्किल
+x884b0a4828 | nature, people | Fruit from our garden, for neighbours | باغ کے پھل محلے میں بانٹنا | बाग़ के फल मोहल्ले में बाँटना
+xc58bca42bf | work, nature | No fishing in the rainy months | برسات میں مچھلی کا کام بند | बरसात में मछली का काम बंद
+xfdcbded762 | nature, family | Mum taught me to plant | امی سے پودے لگانا سیکھا | अम्मी से पौधे लगाना सीखा
+x660887bcb8 | work, nature | Fishing is work and play | مچھلی پکڑنا کام بھی، کھیل بھی | मछली पकड़ना काम भी, खेल भी
+x864b372725 | work, nature | Fishermen must know how to swim | مچھیرے کو تیرنا آنا چاہیے | मछुआरे को तैरना आना चाहिए
+x31cec28eb0 | nature, farming | Clean air in our village | گاؤں کی صاف ہوا | गाँव की साफ़ हवा
+x3c49e66868 | farming | When rain ruins the crop | جب بارش فصل خراب کر دے | जब बारिश फ़सल ख़राब कर दे
+x27d4f7aeec | nature | My mango orchard after rain | بارش کے بعد آم کا باغ | बारिश के बाद आम का बाग़
+xd3fa98aeaa | farming, history | From ox plough to tractor | بیل سے ٹریکٹر تک | बैल से ट्रैक्टर तक
+x536fda33ed | nature, study | Dark matter and dark energy | اندھیرے کائنات کا راز | अँधेरे ब्रह्मांड का राज़
+xbdc4cdd7be | nature, people, faith! | Neighbours water my plants | پڑوسی پودوں کو پانی دیتے ہیں | पड़ोसी पौधों को पानी देते हैं
+x01807f0368 | farming, family | Farming to feed a family | کھیتی سے گھر چلانا | खेती से घर चलाना
+x7cb36e0523 | nature, city | City lights hide the stars | شہر کی روشنی میں ستارے نہیں | शहर की रोशनी में तारे नहीं
+x44e51b7a30 | nature | Too much light at night | رات کو بہت زیادہ روشنی | रात को बहुत ज़्यादा रोशनी
+x62b4139a57 | nature | Every star has a story | ہر ستارے کی کہانی | हर तारे की कहानी
+xd7bc57c635 | nature, family | Stars above, then a fire | چھت، ستارے اور آگ کی رات | छत, तारे और आग की रात
+x0b189e0b08 | nature, study | New discoveries in space | آسمان کی نئی دریافت | आसमान की नई खोज
+xe50f9b0b25 | farming, animals | Potatoes, peas and chicken farms | آلو، مٹر اور مرغی فارم | आलू, मटर और मुर्ग़ी फ़ार्म
+x8021f4b4d0 | nature | I worry about fishing | مچھلی کے کام کی فکر | मछली के काम की फ़िक्र
+x2ed5dc0d23 | nature, work | Storms and dirty water hurt fishermen | طوفان، گندا پانی اور مچھیرے | तूफ़ान, गंदा पानी और मछुआरे
+x4324d4cbd4 | nature, work | First, getting ready to fish | مچھلی پکڑنے سے پہلے | मछली पकड़ने से पहले
+x88f0878b54 | nature, work | Check the boat, then cast nets | پہلے کشتی دیکھو، پھر جال ڈالو | पहले कश्ती देखो, फिर जाल डालो
+x54ae93acd8 | nature, travel | Watching fishing boats rock | ڈگمگاتی کشتیاں | डगमगाती कश्तियाँ
+x00e5d1d140 | nature | Red soil keeps plants green | پودوں کے لیے لال مٹی | पौधों के लिए लाल मिट्टी
+x405642b45f | nature | Nobody knows how big space is | کائنات کتنی بڑی ہے | ब्रह्मांड कितना बड़ा है
+xab74396738 | nature, people | Stars in different cultures | الگ الگ لوگوں کے ستارے | अलग-अलग लोगों के तारे
+x515ac18d81 | nature | Eclipses, lightning and falling stars | گرہن، بجلی اور ٹوٹا تارا | ग्रहण, बिजली और टूटा तारा
+x44ab27fb55 | nature | Wishing on a shooting star | ٹوٹتے تارے سے دعا | टूटते तारे से दुआ
+x622868f3c5 | animals, art | Photographing birds in flight | اڑتی چڑیوں کی فوٹو | उड़ती चिड़ियों की फ़ोटो
+x0f30174709 | nature, family | The day of the eclipse | سورج گرہن کا دن | सूरज ग्रहण का दिन
+xc2071ff880 | nature | No aliens so far | کوئی ایلین نہیں دیکھا | कोई एलियन नहीं देखा
+x1efed57693 | nature | Could we live on the moon? | کیا چاند پر رہ سکیں گے؟ | क्या चाँद पर रह सकेंगे?
+xabce4c2c10 | animals, city | Birds at Lucknow's old zoo | لکھنؤ کا پرانا چڑیا گھر | लखनऊ का पुराना चिड़ियाघर
+x44c54b9f3d | people, nature | Children who dreamed of space | بچپن سے چاند کا خواب | बचपन से चाँद का ख़्वाब
+x62f3d4d407 | nature | Living on another world | دوسری دنیا پر جینا | दूसरी दुनिया पर जीना
+x193051a731 | nature | Life needs air and water | زندگی کو ہوا پانی چاہیے | ज़िंदगी को हवा-पानी चाहिए
+x71946037cf | nature, faith! | Is anyone out there? | کیا وہاں کوئی رہتا ہے؟ | क्या वहाँ कोई रहता है?
+xb4a1ef4604 | love, city | City grooms, village grooms | شہر کا لڑکا یا گاؤں کا؟ | शहर का लड़का या गाँव का?
+x6b73199b38 | love, city | Finding a partner in the city | شہر میں جیون ساتھی ڈھونڈنا | शहर में जीवनसाथी ढूँढना
+xf24a75ad4c | nature | Maybe there's life out there | شاید وہاں بھی زندگی ہے | शायद वहाँ भी ज़िंदगी है
+xb780e2e9bd | animals, people | Let caged birds go free | پنجرے کے پنچھی چھوڑ دو | पिंजरे के पंछी छोड़ दो
+x77d652383d | animals, home | Grain and water on my roof | چھت پر دانہ پانی | छत पर दाना-पानी
+x3300abdf88 | nature | Sirius, my favourite star | میرا پسندیدہ چمکتا ستارہ | मेरा पसंदीदा चमकता तारा
+x213a8c8aa9 | food | Hello, sir | ہیلو سر جی | हेलो सर जी
+xa4e970511c | food | Hello, where have you got to? | ہیلو بھائی، کہاں پہنچے؟ | हेलो भाई, कहाँ पहुँचे?
+xd15e5d1f82 | food | I ordered half an hour ago | آدھا گھنٹہ پہلے منگوایا تھا | आधा घंटा पहले मँगवाया था
+x5bef125bc0 | food | Pizza and garlic bread | پیزا اور گارلک بریڈ | पीज़ा और गार्लिक ब्रेड
+xd534fefc88 | food, city | Is that kebab place any good? | وہ کباب والی دکان کیسی ہے؟ | वह कबाब वाली दुकान कैसी है?
+x21e80068aa | food | A call about my order | میرے آرڈر کی بات | मेरे ऑर्डर की बात
+x8be80f20f7 | food | You sent the wrong chicken | چکن فرائی غلط آ گیا | चिकन फ़्राई ग़लत आ गया
+x1a797e1c60 | food | I'm starving, what have you got? | زور کی بھوک لگی ہے | ज़ोर की भूख लगी है
+xa8cc6269f4 | food | Come quickly, I'm hungry | جلدی آئیے، بھوک لگی ہے | जल्दी आइए, भूख लगी है
+xb9b6fba9b8 | food | Chicken korma and karahi paneer | چکن قورمہ اور کڑاہی پنیر | चिकन क़ोरमा और कड़ाही पनीर
+xf5a9dcd580 | food | I've just placed an order | ابھی آرڈر کیا ہے | अभी ऑर्डर किया है
+x9fff67f864 | food | Your delivery was very late | کھانا بہت دیر سے آیا | खाना बहुत देर से आया
+xf0c355daef | food | Less salt in the nahari, please | نہاری میں نمک کم | निहारी में नमक कम
+xeaffc2ae15 | food | I've heard your biryani is good | سنا ہے بریانی اچھی ہے | सुना है बिरयानी अच्छी है
+x5472fc84df | food | An hour late, nobody answers | گھنٹہ ہو گیا، فون نہیں اٹھاتے | घंटा हो गया, फ़ोन नहीं उठाते
+xa421edfde4 | food, work | A flask of tea for tonight | رات کے کام کے لیے چائے | रात के काम के लिए चाय
+xe6e747550e | food | You forgot the dessert | میٹھا تو بھیجا ہی نہیں | मीठा तो भेजा ही नहीं
+x9b31ade3bc | food, people | How's the food at that hotel? | اس ہوٹل کا کھانا کیسا ہے؟ | उस होटल का खाना कैसा है?
+x4547cc3201 | food, technology | The app's auto-pay is off | ایپ میں آٹو پے بند | ऐप में ऑटो-पे बंद
+xf485ff81bf | food | Please add a few more dishes | کچھ اور بھی بڑھا لیجیے | कुछ और भी बढ़ा लीजिए
+xa8b0ad8cca | food | Do you deliver kebabs and biryani? | کباب بریانی گھر بھیجتے ہیں؟ | कबाब-बिरयानी घर भेजते हैं?
+x52c7276f19 | food | About my big lunch order | دوپہر کے بڑے آرڈر کی بات | दोपहर के बड़े ऑर्डर की बात
+x4fe88371c3 | food, technology | Can I pay cash instead? | نقد پیسے کیسے دوں؟ | नक़द पैसे कैसे दूँ?
+x37affddf6c | food | My first order from you | آپ سے پہلی بار منگوا رہی ہوں | आपसे पहली बार मँगवा रही हूँ
+x2b9b76aa57 | food | Biryani, korma and sweets, but late | بریانی اور قورمہ، دیر ہو گئی | बिरयानी और क़ोरमा, देर हो गई
+xeca4c5ab84 | food | The packing was ruined | پیکنگ خراب تھی | पैकिंग ख़राब थी
+x803b4e5572 | food, travel | Is my address right? | میرا پتہ ٹھیک ہے نا؟ | मेरा पता ठीक है न?
+xf052ba692b | food | Can I change my order? | آرڈر بدلوانا ہے | ऑर्डर बदलवाना है
+xce6d7e491f | food, family | Guests have suddenly turned up | اچانک مہمان آ گئے | अचानक मेहमान आ गए
+x007cd798e5 | food | A kilo of biryani, delivered | ایک کلو بریانی گھر بھیج دیں | एक किलो बिरयानी घर भेज दें
+x36576d0904 | food | Karahi paneer, quickly please | کڑاہی پنیر، ذرا جلدی | कड़ाही पनीर, ज़रा जल्दी
+x22d6440dbb | food | Thank you for a good meal | کھانا بہت اچھا تھا | खाना बहुत अच्छा था
+x8e5673d0d3 | food, family | Eight guests, no time to cook | آٹھ مہمان، کھانا باہر سے | आठ मेहमान, खाना बाहर से
+xef33321235 | food | Nothing to eat at home, hurry | گھر میں کھانا نہیں، جلدی کریں | घर में खाना नहीं, जल्दी करें
+x1f63561d51 | food | Moradabadi biryani for lunch | دوپہر کی مرادآبادی بریانی | दोपहर की मुरादाबादी बिरयानी
+x30596e0823 | food, people | Your delivery man was rude | ڈلیوری والا بدتمیز تھا | डिलीवरी वाला बदतमीज़ था
+x8160ccb2d7 | food | Always on time, always tasty | کھانا وقت پر اور مزے دار | खाना वक़्त पर और मज़ेदार
+x2170a02a22 | food | Naan, two paneers and a lollipop | نان، پنیر اور چکن لالی پاپ | नान, पनीर और चिकन लॉलीपॉप
+xb235fe456a | shopping | The tin was broken, refund me | ڈبا ٹوٹا ہوا نکلا | डिब्बा टूटा हुआ निकला
+xaa27e86c9b | food | Where are you with my paneer? | مٹر پنیر لے کر کہاں ہیں؟ | मटर पनीर लेकर कहाँ हैं?
+x0d14fb4e52 | food, study | Biryani sent to a student hostel | ہوسٹل میں بریانی منگوانا | हॉस्टल में बिरयानी मँगवाना
+xa401647c6f | food, family | Biryani for a birthday party | سالگرہ کے لیے بریانی | सालगिरह के लिए बिरयानी
+x81efe8739f | food | Do you have buttermilk today? | چھاچھ ہے آپ کے پاس؟ | छाछ है आपके पास?
+x3a6875f3eb | food, technology | Cash only? Then cancel it | صرف نقد؟ تو کینسل کیجیے | सिर्फ़ नक़द? तो कैंसिल कीजिए
+xcf063ebb8d | food | Twenty more minutes for my pizza? | پیزا میں بیس منٹ اور؟ | पीज़ा में बीस मिनट और?
+x6ed6e620c3 | food, people | A table for my friends | دوستوں کے لیے میز چاہیے | दोस्तों के लिए मेज़ चाहिए
+x4cbd12ad08 | food | Has my nahari left yet? | میری نہاری نکلی یا نہیں؟ | मेरी निहारी निकली या नहीं?
+xd96f9ab496 | food | I got someone else's food | کسی اور کا کھانا آ گیا | किसी और का खाना आ गया
+xbe3af572f6 | food | I gave you the wrong address | غلط پتہ لکھ دیا تھا | ग़लत पता लिख दिया था
+x4ee6d30be7 | food | Fifty minutes, and still no food | پچاس منٹ ہو گئے، کھانا کہاں؟ | पचास मिनट हो गए, खाना कहाँ?
+xe6797c4540 | food, shopping | Sweets by the kilo | گلاب جامن اور رس ملائی | गुलाब जामुन और रसमलाई
+x0e3ac6519c | food, family | Add some sweets for my guests | مہمانوں کے لیے مٹھائی بھی | मेहमानों के लिए मिठाई भी
+x70e8c0b67e | food | Please keep it hot | کھانا ٹھنڈا نہ ہو جائے | खाना ठंडा न हो जाए
+x9e0c501aa4 | food, family | Birthday food for fifty | سالگرہ پر پچاس لوگوں کا کھانا | सालगिरह पर पचास लोगों का खाना
+xd5b37712c7 | food | This food smells bad | کھانے سے بدبو آ رہی ہے | खाने से बदबू आ रही है
+x29592754f6 | food, people | Less salt, and gulab jamun please | نمک کم اور گلاب جامن | नमक कम और गुलाब जामुन
+xc3ddecc98b | food | Don't send it, we've changed plans | مت بھیجیے، پلان بدل گیا | मत भेजिए, प्लान बदल गया
+xb7cea4993d | food, family | Pack it well, guests are coming | پیکنگ اچھی کیجیے، پارٹی ہے | पैकिंग अच्छी कीजिए, पार्टी है
+xcf7aed2121 | food, family | My guests are waiting to eat | مہمان کھانے کے انتظار میں | मेहमान खाने के इंतज़ार में
+xa3cdaab30d | food | Wrong biryani, and it's cold | غلط بریانی، وہ بھی ٹھنڈی | ग़लत बिरयानी, वह भी ठंडी
+x086838e905 | food, family | A small party at home | گھر پر چھوٹی سی پارٹی | घर पर छोटी सी पार्टी
+x2292740d01 | food, work | Three o'clock and still no lunch | تین بج گئے، کھانا نہیں کھایا | तीन बज गए, खाना नहीं खाया
+xad162ce78b | food | Lunch still hasn't come by sunset | دوپہر کا کھانا شام تک نہیں | दोपहर का खाना शाम तक नहीं
+xda2176578d | food | Can I have a receipt? | رسید چاہیے | रसीद चाहिए
+xd490af9885 | food, family | When do you close tonight? | آپ کتنے بجے بند کرتے ہیں؟ | आप कितने बजे बंद करते हैं?
+x4bd41e629e | food, family | Guests gone, then food came | مہمان چلے گئے، تب کھانا آیا | मेहमान चले गए, तब खाना आया
+xf9b8c87475 | food | Last time you got lost | پچھلی بار بہت دیر لگائی تھی | पिछली बार बहुत देर लगाई थी
+x905aecad52 | food, technology | Cancel it and return my money | آرڈر کینسل، پیسے واپس | ऑर्डर कैंसिल, पैसे वापस
+xe069439731 | food, people | Party food for forty friends | چالیس دوستوں کی پارٹی | चालीस दोस्तों की पार्टी
+x0b301ed0b9 | food, people | Is there an offer on tables? | میز پہلے سے لینے پر چھوٹ؟ | मेज़ पहले से लेने पर छूट?
+x86bb0ae728 | food, people | Booking a table for five | پانچ لوگوں کے لیے میز | पाँच लोगों के लिए मेज़
+x77e98b0841 | food, family | What's on the menu today? | آج مینیو میں کیا ہے؟ | आज मेन्यू में क्या है?
+x1523b4c3e5 | shopping | Has the new stock come? | نیا مال آیا؟ | नया माल आया?
+x39b0720c81 | shopping, travel | Buying a new motorbike | نئی موٹر سائیکل لینی ہے | नई मोटरसाइकिल लेनी है
+xaafa6f5fef | work | Which friend wanted his tax done? | ٹیکس کا کام کس کا تھا؟ | टैक्स का काम किसका था?
+x8d82e5a69f | work | A car loan from the bank | بینک سے گاڑی کا لون | बैंक से गाड़ी का लोन
+xccd63de5d1 | food, shopping | Fish, ready after prayers | نماز کے بعد مچھلی تیار | नमाज़ के बाद मछली तैयार
+x93834b30c8 | food, shopping | Chole and rice for tonight | چھولے چاول چاہیے | छोले-चावल चाहिए
+x81148ad35c | study, language | Looking for books on Faiz | فیض پر کتابیں ڈھونڈنا | फ़ैज़ पर किताबें ढूँढना
+x61b0861b38 | travel, politics! | A car for Ladakh | لداخ گھومنے کے لیے گاڑی | लद्दाख़ घूमने के लिए गाड़ी
+x0d4e5d9ff2 | study, family | Time off school for a wedding | شادی کے لیے سکول سے چھٹی | शादी के लिए स्कूल से छुट्टी
+x48563ecf5c | food, shopping | Fresh vegetables, sent to my door | تازہ سبزی گھر بھیج دیجیے | ताज़ा सब्ज़ी घर भेज दीजिए
+x05e6a03df8 | food, law! | What meat do you serve? | آج کھانے میں کیا کیا ہے؟ | आज खाने में क्या-क्या है?
+xbdfddb17f3 | study, family, travel | Four days off for a trip | بچوں کو چار دن کی چھٹی | बच्चों को चार दिन की छुट्टी
+x95b71492ed | work, health | Two days off without telling me | دو دن سے کام پر کیوں نہیں؟ | दो दिन से काम पर क्यों नहीं?
+x5fced0924e | food, family | A table for a family lunch | کزن کے ساتھ کھانے کی میز | कज़िन के साथ खाने की मेज़
+x30b3dd2db6 | health | Doctor, I have a fever | ڈاکٹر صاحب، بخار ہے | डॉक्टर साहब, बुख़ार है
+x666fb1a446 | shopping | Buying shoes over the phone | فون پر جوتے لینا | फ़ोन पर जूते लेना
+x7561e0000e | shopping | Bridal make-up is too expensive | دلہن کا میک اپ مہنگا ہے | दुल्हन का मेकअप महँगा है
+x83a47f7520 | shopping | What do make-up and facials cost? | میک اپ اور فیشیل کتنے کا؟ | मेकअप और फ़ेशियल कितने का?
+x82c7c15d17 | home | When will my gas cylinder come? | گیس سلنڈر کب آئے گا؟ | गैस सिलिंडर कब आएगा?
+xb0748efaef | food, shopping | Which fish do you have? | کون کون سی مچھلی ہے؟ | कौन-कौन सी मछली है?
+x4885e39c15 | food | Five kilos of biryani to order | پانچ کلو بریانی بنوانی ہے | पाँच किलो बिरयानी बनवानी है
+xbc1c52a058 | health, work | A doctor calls about medicines | دواؤں کی کمی کی بات | दवाओं की कमी की बात
+x439da67657 | travel, people | A car for seven friends | سات دوستوں کے لیے گاڑی | सात दोस्तों के लिए गाड़ी
+xbbab2ff7dd | travel, work | Car service and new brakes | گاڑی کی سروس اور بریک | गाड़ी की सर्विस और ब्रेक
+xab66d0f69a | food, shopping | Today's price for carrots and tomatoes | گاجر ٹماٹر آج کتنے کے؟ | गाजर-टमाटर आज कितने के?
+xf8339f763a | shopping, nature | Flowers at gold prices | پھول یا سونا؟ | फूल या सोना?
+x0df096aa30 | people, law! | My phone was stolen | میرا موبائل چوری ہو گیا | मेरा मोबाइल चोरी हो गया
+xc0933530cb | study | Exams are close, let's plan | امتحان قریب ہیں، کیا کریں؟ | इम्तिहान क़रीब हैं, क्या करें?
+xb3d6d8a4af | love, work | Wedding photos and video | شادی کی فوٹو اور ویڈیو | शादी की फ़ोटो और वीडियो
+x0e48763488 | food, shopping | Cauliflower costs too much today | گوبھی آج بہت مہنگی | गोभी आज बहुत महँगी
+xb2bfcd4072 | food, shopping | Fish, prawns and crabs, delivered | مچھلی اور جھینگے گھر پر | मछली और झींगे घर पर
+xa3670727dc | travel | Seven people to the Taj Mahal | سات لوگ، تاج محل کی سیر | सात लोग, ताजमहल की सैर
+xc79c51c2ae | health | The medicine isn't helping | دوا سے آرام نہیں آیا | दवा से आराम नहीं आया
+xedfd6e54d7 | study, family | I need my school certificate | سکول سے سرٹیفکیٹ چاہیے | स्कूल से सर्टिफ़िकेट चाहिए
+x5909b0b051 | study, family | We're moving, I must change schools | ہم شہر بدل رہے ہیں | हम शहर बदल रहे हैं
+x7f9c5bafdc | study, shopping, faith! | Buying my school books | درسی کتابیں خریدنی ہیں | स्कूल की किताबें ख़रीदनी हैं
+x09757e0c9e | food, shopping | There are insects in the rice | چاول میں کیڑے نکلے | चावल में कीड़े निकले
+xc287cc6bd5 | family, food | Planning my grandson's birthday | پوتے کی سالگرہ کا انتظام | पोते की सालगिरह का इंतज़ाम
+x34319373ea | food, love, shopping | Fifty kilos of wedding chicken | شادی کے لیے پچاس کلو چکن | शादी के लिए पचास किलो चिकन
+x6969939673 | shopping, nature | A bouquet of jasmine | چنبیلی کا گلدستہ | चमेली का गुलदस्ता
+x97ffc4d585 | work | My loan was refused | لون نہیں مل پایا | लोन नहीं मिल पाया
+x65e00e1b51 | food, shopping | Chocolate ice cream, please | چاکلیٹ آئس کریم چاہیے | चॉकलेट आइसक्रीम चाहिए
+x93ec6d806d | food | Tell me the whole menu | پورا مینیو بتا دیجیے | पूरा मेन्यू बता दीजिए
+x631aff853d | study, family | Please help me leave school quickly | سکول کے کاغذ جلدی چاہیے | स्कूल के काग़ज़ जल्दी चाहिए
+x33b1863534 | shopping, study | Where's my child's school uniform? | بچے کی یونیفارم کب ملے گی؟ | बच्चे की यूनिफ़ॉर्म कब मिलेगी?
+x4c3394eca0 | food | Is your biryani really that good? | کیا بریانی سچ میں اچھی ہے؟ | क्या बिरयानी सच में अच्छी है?
+x29ad9f67e9 | shopping, travel | A blue two-wheeler, delivered | نیلی گاڑی، گھر تک | नीली गाड़ी, घर तक
+x903477365c | travel | The cheapest room you have | سب سے سستا کمرہ | सबसे सस्ता कमरा
+x92b7bf513b | food, shopping | Fruit packed and sent home | پھل پیک کر کے بھیج دیں | फल पैक करके भेज दें
+x1003504a2b | study | Not allowed in the exam | امتحان میں بیٹھنے نہیں دے رہے | इम्तिहान में बैठने नहीं दे रहे
+xd95290785d | food, shopping | Two kilos of mangoes, please | دو کلو آم دیجیے | दो किलो आम दीजिए
+x2d88d97514 | health, law! | Too much meat, now I'm ill | گوشت کھا کر پیٹ خراب | गोश्त खाकर पेट ख़राब
+xef60f2c62d | health, study | My eyes hurt from studying | پڑھ پڑھ کر آنکھوں میں درد | पढ़-पढ़कर आँखों में दर्द
+xed09487d93 | study | A teacher praises a good student | استاد کی شاباش | उस्ताद की शाबाश
+xd7b78be8b4 | travel | A car to the bird lake | جھیل گھومنے کے لیے گاڑی | झील घूमने के लिए गाड़ी
+xc1846150b7 | shopping, technology | Which phone should I buy? | کون سا موبائل لوں؟ | कौन सा मोबाइल लूँ?
+xb6a320f8dd | health, food | What can I eat with diabetes? | شوگر ہے، کیا کھاؤں؟ | शुगर है, क्या खाऊँ?
+x7c68c878bd | city, home | Fifty yards of land in Delhi | دلی میں پچاس گز زمین | दिल्ली में पचास गज़ ज़मीन
+x76b62217fc | food, shopping | Do you deliver meat and fish? | گوشت مچھلی گھر بھیجتے ہیں؟ | गोश्त-मछली घर भेजते हैं?
+x7f51b7c56e | shopping, technology | A phone with a good camera | اچھے کیمرے والا موبائل | अच्छे कैमरे वाला मोबाइल
+x86348ca9cd | shopping, study | Pens, scissors and paper | پین، قینچی اور کاغذ | पेन, क़ैंची और काग़ज़
+x5ef3bc5f24 | shopping, work | A price for a welding machine | ویلڈنگ مشین کتنے کی؟ | वेल्डिंग मशीन कितने की?
+xc4d16b1ef3 | home, shopping, work | Wood for a double bed | پلنگ کے لیے شیشم کی لکڑی | पलंग के लिए शीशम की लकड़ी
+x3f36e46e9a | food | Is there any malai kofta left? | ملائی کوفتہ ملے گا؟ | मलाई कोफ़्ता मिलेगा?
+x330b2401e3 | home, family | We've run out of gas | گھر میں گیس ختم | घर में गैस ख़त्म
+xc49eb26941 | travel, city | Hiring a car for Agra | آگرہ کے لیے کرائے کی گاڑی | आगरा के लिए किराए की गाड़ी
+xf85fd9dcb1 | shopping, love | New jewellery for a bride | دلہن کے لیے نیا زیور | दुल्हन के लिए नया ज़ेवर
+xf9f39d702e | health | My eyes hurt when I read | پڑھتے وقت آنکھ میں درد | पढ़ते वक़्त आँख में दर्द
+x144299be97 | politics! | Talking about local leaders | اپنے ضلعے کے لیڈر | अपने ज़िले के लीडर
+xd27c2b0ba5 | shopping | Make-up like the film stars | فلمی ستاروں جیسا میک اپ | फ़िल्मी सितारों जैसा मेकअप
+x8c0a078b67 | love, shopping | Flowers for the henna night | مہندی کے لیے پھول | मेहंदी के लिए फूल
+x525ba49da8 | work, travel | You left my car dirty | گاڑی ٹھیک سے نہیں دھوئی | गाड़ी ठीक से नहीं धोई
+x0d008e13b5 | food, shopping | A kilo of okra | ایک کلو بھنڈی دیجیے | एक किलो भिंडी दीजिए
+x087b06e69f | shopping | How long does a facial take? | فیشیل میں کتنا وقت؟ | फ़ेशियल में कितना वक़्त?
+xc93ed62c66 | food, shopping | Fresh fish for a family party | دعوت کے لیے تازہ مچھلی | दावत के लिए ताज़ा मछली
+xdc0d6ff6c7 | health, food | Stomach ache after dinner | رات کے کھانے سے پیٹ درد | रात के खाने से पेट दर्द
+xa2fdf840ed | travel | Kashmir or Shimla for the holidays? | چھٹی میں کشمیر یا شملہ؟ | छुट्टी में कश्मीर या शिमला?
+xce2faeb525 | shopping | Heels, or flat sandals? | ہیل والی سینڈل یا سادی؟ | हील वाली सैंडल या सादी?
+xc7457103a2 | home, work | A live wire at home | گھر میں کرنٹ لگ رہا ہے | घर में करंट लग रहा है
+x1b5a87c1da | health | You'll need glasses | چشمہ لگانا پڑے گا | चश्मा लगाना पड़ेगा
+x6407705bce | food, shopping | How fresh is your milk? | دودھ کتنا تازہ ہے؟ | दूध कितना ताज़ा है?
+x20148081c7 | shopping | The price of make-up | میک اپ کے پیسے | मेकअप के पैसे
+x36c1cbcf3b | home, work | Having a wardrobe made | لکڑی کی الماری بنوانی ہے | लकड़ी की अलमारी बनवानी है
+xe0bad9d41d | home | Three shirts are missing | دھوبی سے تین کپڑے غائب | धोबी से तीन कपड़े ग़ायब
+x6c66574731 | study, family | My old school, my certificate | پرانا سکول، ضروری کاغذ | पुराना स्कूल, ज़रूरी काग़ज़
+xf84e72fae5 | food, shopping | That fish costs too much | یہ مچھلی مہنگی ہے | यह मछली महँगी है
+x6b406aadef | home, city | Buying land in Saharanpur | سہارن پور میں زمین لینی ہے | सहारनपुर में ज़मीन लेनी है
+xb4ae5c728f | shopping, family | Jeans for my husband | میاں کے لیے جینز | मियाँ के लिए जींस
+xc61d056d8a | home, shopping | A strong bed and wardrobe | مضبوط پلنگ اور الماری | मज़बूत पलंग और अलमारी
+x8a9787da55 | shopping | Bargaining for sandals | سینڈل کا بھاؤ تاؤ | सैंडल का भाव-ताव
+x8db793e620 | food, shopping | Mangoes too dear? Try another shop | آم مہنگے ہیں | आम महँगे हैं
+x0406f8c13c | health, shopping | At the chemist's | دوا کی دکان پر | दवा की दुकान पर
+x2e4fc6b997 | food, shopping | A shop from Grandfather's time | دادا کے زمانے کی دکان | दादा के ज़माने की दुकान
+x9c0584501f | shopping, study | Notebooks by the dozen | درجن بھر کاپیاں | दर्जन भर कॉपियाँ
+xe272275336 | work, technology | Someone to build my website | ویب سائٹ بنوانی ہے | वेबसाइट बनवानी है
+x0c6cd1dcfd | food, shopping | Fish at a fair price | مچھلی کا ٹھیک دام | मछली का ठीक दाम
+x47360689bc | food, shopping | What's your best fish? | سب سے اچھی مچھلی کون سی؟ | सबसे अच्छी मछली कौन सी?
+xffc85c4248 | shopping, love | Gold bangles made to order | سونے کی چوڑیاں بنوانی ہیں | सोने की चूड़ियाँ बनवानी हैं
+x32b3c7693d | study, shopping | Books, copies and covers | کتابیں، کاپیاں اور کور | किताबें, कॉपियाँ और कवर
+xba26bf64e6 | food | Lunch for five people | پانچ لوگوں کا کھانا | पाँच लोगों का खाना
+x0606c853b2 | food, shopping | The famous sweet shop | مٹھائی کی مشہور دکان | मिठाई की मशहूर दुकान
+x06182e95ed | food, shopping | Fish for a party | پارٹی کے لیے مچھلی | पार्टी के लिए मछली
+xbe5fe23e8d | travel, people | Which car suits seven? | سات لوگوں کی گاڑی کون سی؟ | सात लोगों की गाड़ी कौन सी?
+x71f9df842e | study, travel, family | Skipping school to see tigers | شیر دیکھنے کے لیے چھٹی | शेर देखने के लिए छुट्टी
+xd3d1cb7d18 | travel, work | Please wash my muddy car | گاڑی گندی ہے، دھو دیجیے | गाड़ी गंदी है, धो दीजिए
+xf28bdc7b78 | food, family | A birthday cake with no eggs | بغیر انڈے کا کیک | बिना अंडे का केक
+x11af50d0cb | health, sport | When do yoga classes start? | یوگا کلاس کب سے؟ | योगा क्लास कब से?
+xb6804e6241 | home, love | Teak furniture for the wedding | شادی کے فرنیچر کی لکڑی | शादी के फ़र्नीचर की लकड़ी
+x20e1dcc238 | food, shopping | No stale fish, please | باسی مچھلی مت دینا | बासी मछली मत देना
+xc5a0966a5e | food, family | Sweets for the birthday guests | سالگرہ کی مٹھائی اور سموسے | बर्थडे की मिठाई और समोसे
+x34c09f9ec4 | shopping, technology | Choosing between two phones | دو موبائل، کون سا اچھا؟ | दो मोबाइल, कौन सा अच्छा?
+x8b640fac60 | home, city | A room to rent | کرائے کا کمرہ چاہیے | किराए का कमरा चाहिए
+xf1c1f868e9 | food, people | What's cooking at your hotel? | ہوٹل میں کیا کیا ملتا ہے | होटल में क्या-क्या मिलता है
+x5bdb07a89b | food, shopping | Lentils, oil and sugar cost more | دال تیل سب مہنگا | दाल-तेल सब महँगा
+x66ec56254c | farming, shopping | Pumps and tractors for the farm | کھیت کا سامان چاہیے | खेत का सामान चाहिए
+x2905dd5a2b | shopping, family | Children's clothes, wholesale | بچوں کے کپڑے تھوک میں | बच्चों के कपड़े थोक में
+xdd83890e02 | travel, city | A tour of Delhi's palaces | دلی گھومنے کا پلان | दिल्ली घूमने का प्लान
+x69e4b9eb47 | travel, people, politics! | School's out, where shall we go? | چھٹیاں ہیں، کہاں چلیں؟ | छुट्टियाँ हैं, कहाँ चलें?
+xbb4e559243 | food, shopping | Two crates of bananas | دو پیٹی کیلے | दो पेटी केले
+x3cd382f428 | travel | Bus or train to Haridwar? | ہریدوار، بس یا ٹرین؟ | हरिद्वार, बस या ट्रेन?
+x63e75273fc | sport, people | On the phone to a cricketer | کرکٹ کھلاڑی سے فون پر | क्रिकेट खिलाड़ी से फ़ोन पर
+x5b57605bd9 | food, shopping | Ten litres of milk a day | روز کا دودھ کتنے کا؟ | रोज़ का दूध कितने का?
+xb9d6a50ada | work | I'm looking for a job | مجھے نوکری چاہیے | मुझे नौकरी चाहिए
+xe09ab9f642 | home, city | No water for days | کئی دن سے پانی نہیں آیا | कई दिन से पानी नहीं आया
+x6021e82a60 | music, family | I've always dreamed of dancing | ناچ سیکھنے کا پرانا خواب | नाच सीखने का पुराना सपना
+x57ac2ed6ef | travel, people | A minibus after the exams | امتحان کے بعد گھومنے جانا | इम्तिहान के बाद घूमने जाना
+x9199e8fd05 | city, work | Land for a college | کالج کے لیے زمین چاہیے | कॉलेज के लिए ज़मीन चाहिए
+x14df59bdf3 | home, shopping | A bed and sofa, ready when? | پلنگ اور صوفہ کب ملے گا؟ | पलंग और सोफ़ा कब मिलेगा?
+x24bbc0d2ca | study, faith! | When is the library open? | لائبریری کب کھلتی ہے؟ | लाइब्रेरी कब खुलती है?
+xfe47dd2935 | home, work | Wiring a five-floor house | پانچ منزل میں بجلی کا کام | पाँच मंज़िल में बिजली का काम
+xc553ae44d8 | home, city | Land to build a house | گھر بنانے کی زمین | घर बनाने की ज़मीन
+x420a1cef2b | food, love, shopping | Fruit baskets for an engagement | منگنی کے لیے پھلوں کی ٹوکری | सगाई के लिए फलों की टोकरी
+x26dd88a23f | food, people | This tea is terrible! | یہ کیسی چائے ہے! | यह कैसी चाय है!
+x57ea60d19e | shopping | A shirt and trousers for work | دفتر کے لیے شرٹ پینٹ | दफ़्तर के लिए शर्ट-पैंट
+x484778d32e | home, love | Painting the house for a wedding | شادی سے پہلے گھر کا رنگ | शादी से पहले घर का रंग
+x3196a43f53 | shopping, love, nature | Daisies for the wedding | شادی کے لیے سفید پھول | शादी के लिए सफ़ेद फूल
+x8becaa3076 | sport, health | Running is good for you | دوڑنے کے فائدے | दौड़ने के फ़ायदे
+xed3e0e162f | sport, health | The time I broke my arm | جب میرا ہاتھ ٹوٹا | जब मेरा हाथ टूटा
+x83b9d975c6 | travel | A bike that seats three | آرام دہ موٹر سائیکل | आरामदेह मोटरसाइकिल
+xe677bda015 | sport, people | Swimming in the pond with friends | سہیلی کے ساتھ تالاب میں | सहेली के साथ तालाब में
+x6a197b558c | sport, study | The race at my middle school | سکول کی دوڑ | स्कूल की दौड़
+x6887025c4e | sport | Running takes courage | دوڑنے کے لیے ہمت چاہیے | दौड़ने के लिए हिम्मत चाहिए
+x3503513b50 | sport, nature | I like swimming in the river | ندی میں تیرنا پسند ہے | नदी में तैरना पसंद है
+x56e86dfb6d | sport | Getting ready for a swimming race | تیرنے کے مقابلے کی تیاری | तैरने के मुक़ाबले की तैयारी
+x8ca4a37a7b | sport, family | How to become a player | کھلاڑی کیسے بنیں | खिलाड़ी कैसे बनें
+xac5a35ae8e | sport, people | The day our team won | جس دن ہماری ٹیم جیتی | जिस दिन हमारी टीम जीती
+xd593670827 | sport, nature | Swimming in the Kosi river | کوسی ندی میں تیرنا | कोसी नदी में तैरना
+x8dc509aa3f | sport, people | Winning the three-legged race | تین ٹانگ کی دوڑ جیتی | तीन टाँग की दौड़ जीती
+x64e2a0f76e | sport | Keep running when you're tired | دوڑتے وقت ہمت نہ ہارو | दौड़ते वक़्त हिम्मत न हारो
+x0d51645b2b | sport, health | Run early, eat well | صبح دوڑو، اچھا کھاؤ | सुबह दौड़ो, अच्छा खाओ
+x3703d3756c | sport, family | My uncle taught me to swim | چاچا نے تیرنا سکھایا | चाचा ने तैरना सिखाया
+x733fa3bf71 | sport, family | My father taught me to swim | پتا جی نے تیرنا سکھایا | पिताजी ने तैरना सिखाया
+x37e10b8757 | sport, family | Getting over my fear of water | پانی کا ڈر کیسے گیا | पानी का डर कैसे गया
+xbe7a2aa323 | sport | Finding things underwater | پانی کے نیچے ڈھونڈنا | पानी के नीचे ढूँढना
+x72d84412ff | sport, family, nature | Don't go into deep water | گہرے پانی میں مت جانا | गहरे पानी में मत जाना
+xa27c726cd6 | sport, family | How we learned as children | بچپن میں تیرنا کیسے سیکھا | बचपन में तैरना कैसे सीखा
+x8b9944a235 | health, food | What I eat through the day | دن بھر کیا کھاتا ہوں | दिन भर क्या खाता हूँ
+xcc0b6f73a8 | travel | Looking after my motorbike | موٹر سائیکل کا خیال رکھنا | मोटरसाइकिल का ख़याल रखना
+xa9041afcc5 | health, city | I climb the metro stairs | میٹرو کی سیڑھیاں چڑھتا ہوں | मेट्रो की सीढ़ियाँ चढ़ता हूँ
+x0dbe56a933 | travel | First, a helmet | سب سے پہلے ہیلمٹ | सबसे पहले हेलमेट
+x3ccd0164b9 | travel | Check the bike before you go | جانے سے پہلے بائیک دیکھنا | जाने से पहले बाइक देखना
+x9d426b79c8 | travel | What a long ride needs | لمبے سفر کا سامان | लंबे सफ़र का सामान
+xe070fa5a11 | travel | Packing for a bike trip | بائیک کے سفر کی تیاری | बाइक के सफ़र की तैयारी
+xbc2c522959 | sport, study | Time for swimming and school | پڑھائی بھی، تیرنا بھی | पढ़ाई भी, तैरना भी
+xe811dba33a | sport, nature | Swimming saves lives in floods | باڑھ میں تیرنا جان بچائے | बाढ़ में तैरना जान बचाए
+xd25fd642f3 | sport | How to run a better race | دوڑ میں آگے کیسے بڑھیں | दौड़ में आगे कैसे बढ़ें
+x7d3f7a99e9 | sport, health | Eleven kilometres without noticing | گیارہ کلومیٹر دوڑ گیا | ग्यारह किलोमीटर दौड़ गया
+x8b6a2d9c71 | sport | I love playing cricket | کرکٹ کھیلنا بہت پسند | क्रिकेट खेलना बहुत पसंद
+xebd56d2932 | sport, people | My favourite cricketer, Siraj | میرے پسندیدہ کھلاڑی سراج | मेरे पसंदीदा खिलाड़ी सिराज
+x8b3c0bbef3 | sport | Tips for new swimmers | تیرنا سیکھنے والوں کے لیے | तैरना सीखने वालों के लिए
+x46aeb69f6b | sport | Two sports I watch | دو کھیل جو دیکھتا ہوں | दो खेल जो देखता हूँ
+xe25e0e57a2 | travel | A bike with style | سٹائل والی بائیک | स्टाइल वाली बाइक
+x5402c2d91c | technology, sport | The future of video games | ویڈیو گیم کا آگے کیا؟ | वीडियो गेम का आगे क्या?
+x9e567c503c | sport, history | From street cricket to big grounds | گلی کرکٹ سے میدان تک | गली क्रिकेट से मैदान तक
+xed2a05ffe9 | technology, sport | Phones instead of playing outside | کھیل چھوڑ کر موبائل | खेल छोड़कर मोबाइल
+xbe139be533 | sport, city | Hyderabad's grounds and players | حیدرآباد کے میدان اور کھلاڑی | हैदराबाद के मैदान और खिलाड़ी
+xdb9fb8012b | sport | Our children play cricket | ہمارے بچوں کی کرکٹ | हमारे बच्चों की क्रिकेट
+xab6e6f28e8 | sport, technology | Kites then, phones now | پہلے پتنگ، اب فون | पहले पतंग, अब फ़ोन
+x2d5cb22729 | sport, city | Big games held in Delhi | دلی میں ہوئے بڑے کھیل | दिल्ली में हुए बड़े खेल
+x05de52b999 | travel, people | My first ride on a motorbike | پہلی بار بائیک چلائی | पहली बार बाइक चलाई
+x45d7f26e2a | travel, nature | Twelve hours by bike to Nainital | بائیک سے نینی تال | बाइक से नैनीताल
+x371dfb110a | sport, food | What I eat for swimming | تیرنے سے پہلے کیا کھائیں | तैरने से पहले क्या खाएँ
+xe59565fd0c | sport, city | Delhi's sports stadiums | دلی کے سٹیڈیم | दिल्ली के स्टेडियम
+x8aa8799ae0 | sport, people | Village games after school | سکول کے بعد گاؤں کے کھیل | स्कूल के बाद गाँव के खेल
+x64b376414a | sport | Games people play in villages | گاؤں کے اپنے کھیل | गाँव के अपने खेल
+xec02f956f1 | sport, people | What martial arts taught me | مارشل آرٹ سے کیا سیکھا | मार्शल आर्ट से क्या सीखा
+xd36cf4467f | sport, health | Swimming for a calm mind | تیرنے سے سکون | तैरने से सुकून
+x966bbf2878 | sport, health | Longer breath, stronger body | لمبی سانس، تندرست جسم | लंबी साँस, तंदुरुस्त जिस्म
+xc8a93db011 | sport, health | Learning to hold your breath | سانس روکنا سیکھنا | साँस रोकना सीखना
+x4793cc4d74 | sport, health | Be fit first, then swim | پہلے صحت، پھر تیرنا | पहले सेहत, फिर तैरना
+x0abe95e206 | sport, health | Why running does you good | دوڑنا کیوں اچھا ہے | दौड़ना क्यों अच्छा है
+xe5d781ba66 | sport | Children play, grown-ups are busy | بچے کھیلتے ہیں، بڑے مصروف | बच्चे खेलते हैं, बड़े मसरूफ़
+xb9d7de96fa | sport, nature | Slippery rocks and fast water | پھسلن اور تیز بہاؤ | फिसलन और तेज़ बहाव
+x33e503425f | sport, nature | Bathing safely in ponds and rivers | ندی میں سنبھل کر نہائیے | नदी में सँभलकर नहाइए
+x2e76b4f1ad | sport, nature | Keeping swimmers safe | تیرنے والوں کی حفاظت | तैरने वालों की हिफ़ाज़त
+x60fba2078e | sport, health | Games keep the mind healthy | کھیل سے دماغ تازہ | खेल से दिमाग़ ताज़ा
+x1b73de413b | sport, health | Children who play outside | باہر کھیلنے والے بچے | बाहर खेलने वाले बच्चे
+xbc2692f89a | sport, people | Kabaddi and football bring friends | کبڈی، فٹ بال اور دوستی | कबड्डी, फ़ुटबॉल और दोस्ती
+x14c06af265 | technology, sport | The games I like to play | میرے پسندیدہ گیم | मेरे पसंदीदा गेम
+x3dc4f7708f | sport, people | Women winning at cricket | کرکٹ میں عورتوں کی جیت | क्रिकेट में औरतों की जीत
+x7f9d629f19 | sport, people | Let women play too | عورتوں کو بھی کھیلنے دو | औरतों को भी खेलने दो
+xc81b0788b4 | sport | Losing teaches you something | ہار سے سیکھنا | हार से सीखना
+xe20613377d | sport, health | I like to run early | صبح دوڑنا اچھا لگتا ہے | सुबह दौड़ना अच्छा लगता है
+x6a89ef197b | health | A walk after dinner | کھانے کے بعد ٹہلنا | खाने के बाद टहलना
+xc12776f444 | technology, sport | I've tried virtual reality games | ورچوئل گیم کھیلے ہیں | वर्चुअल गेम खेले हैं
+x6209cc38d3 | sport, health | Getting hurt playing football | فٹ بال میں چوٹ | फ़ुटबॉल में चोट
+xea09a1a81d | sport, study | A long race at college | کالج کی لمبی دوڑ | कॉलेज की लंबी दौड़
+x4563c7ed2c | sport, study, health | Our teacher taught us to run | استاد نے دوڑنا سکھایا | उस्ताद ने दौड़ना सिखाया
+xa958af7a7c | sport, health | Start slow, choose good shoes | دھیرے شروع، اچھے جوتے | धीरे शुरू, अच्छे जूते
+x545b9d6d0a | sport | Climbing on ice and sand | برف اور ریت پر چڑھنا | बर्फ़ और रेत पर चढ़ना
+xc23bd0d2c6 | health, sport | Exercise is good for the body | ورزش جسم کے لیے اچھی | वर्ज़िश जिस्म के लिए अच्छी
+x8b6752c762 | health, sport | All kinds of exercise | ہر طرح کی ورزش | हर तरह की वर्ज़िश
+x2167f9833c | sport, study, health | I ran every race at school | سکول کی ہر دوڑ میں | स्कूल की हर दौड़ में
+xa89685914a | technology | I only watch others play | گیم کھیلتا نہیں، دیکھتا ہوں | गेम खेलता नहीं, देखता हूँ
+xd9264c7a51 | technology | Super Mario after school | سکول کے بعد سپر ماریو | स्कूल के बाद सुपर मारियो
+x99d99196e2 | sport, travel | Climbing a stony hill in Rajasthan | راجستھان کا پتھریلا پہاڑ | राजस्थान का पथरीला पहाड़
+xd3f8e262c3 | travel, people | Trips I'll always remember | یادگار سفر | यादगार सफ़र
+x50ea7942cc | health, nature | Hurt by strong water | پانی کی تیز چوٹ | पानी की तेज़ चोट
+x99e258f8c1 | travel, sport | Climbing hills in Shimla | شملہ کی پہاڑیاں چڑھنا | शिमला की पहाड़ियाँ चढ़ना
+x2be8b16a15 | sport, study | I ran and won first prize | دوڑ میں پہلا انعام | दौड़ में पहला इनाम
+x3580fe9d48 | technology, people | People who play games together | مل کر گیم کھیلنے والے | मिलकर गेम खेलने वाले
+xb577e63126 | technology, people | What I learned from gaming friends | گیم والوں سے کیا سیکھا | गेम वालों से क्या सीखा
+xe0f23b75b0 | travel, nature | Children playing at a waterfall | جھرنے پر کھیلتے بچے | झरने पर खेलते बच्चे
+xa65c340069 | travel, nature | Mountains we've climbed | جن پہاڑوں پر چڑھے | जिन पहाड़ों पर चढ़े
+x797cfd1db4 | travel, nature | By chance in the Shimla hills | شملہ کے خوبصورت پہاڑ | शिमला के ख़ूबसूरत पहाड़
+x846587a58d | travel, sport | Up a mountain, afraid at first | چڑھائی، پہلے ڈر لگا | चढ़ाई, पहले डर लगा
+x4c83007a99 | travel, family | Dark stairs in an old building | پرانی عمارت کی اندھیری سیڑھیاں | पुरानी इमारत की अँधेरी सीढ़ियाँ
+x744b0d6b02 | technology, family | Children glued to their phones | موبائل میں کھوئے بچے | मोबाइल में खोए बच्चे
+x165260256e | sport, nature | I like to climb high | اونچائی پر چڑھنا پسند ہے | ऊँचाई पर चढ़ना पसंद है
+xa67fd4a1b4 | sport, study | Students who run every morning | صبح دوڑنے والے طالب علم | सुबह दौड़ने वाले छात्र
+xf4c7b725ba | sport, people | Great women in Indian sport | کھیل میں مشہور عورتیں | खेल में मशहूर औरतें
+x9e822f994c | travel, nature, politics! | Petrol costs too much now | پٹرول بہت مہنگا ہو گیا | पेट्रोल बहुत महँगा हो गया
+xa594723155 | travel, nature | Petrol, smoke and dirty air | پٹرول، دھواں اور گندی ہوا | पेट्रोल, धुआँ और गंदी हवा
+xdda040080c | sport, health | Playing kabaddi in the mud | مٹی میں کبڈی | मिट्टी में कबड्डी
+x4009db4f5b | travel, nature | A monsoon ride with college friends | برسات میں دوستوں کا سفر | बरसात में दोस्तों का सफ़र
+x23576e2cd3 | technology, history | Life is better today | آج کا زمانہ اچھا ہے | आज का ज़माना अच्छा है
+xf2d99b76b9 | technology, history | Before we had mobiles | جب موبائل نہیں تھے | जब मोबाइल नहीं थे
+x319f90ab9c | technology, shopping | Showing our goods online | سوشل میڈیا پر گھر کا سامان | सोशल मीडिया पर घर का सामान
+x13605b30da | technology | Which phone network is good? | کون سا نیٹ ورک اچھا؟ | कौन सा नेटवर्क अच्छा?
+x49c811d246 | technology, study | Studying by phone in lockdown | لاک ڈاؤن میں موبائل سے پڑھائی | लॉकडाउन में मोबाइल से पढ़ाई
+x643a9cea85 | technology, history | From post office to phone | ڈاک خانے سے فون تک | डाकख़ाने से फ़ोन तक
+x47afcfbb4c | technology | Apps, and food from the government | ایپ اور سرکاری راشن | ऐप और सरकारी राशन
+x1ded25665d | technology, travel | Tickets without leaving home | گھر بیٹھے ٹکٹ | घर बैठे टिकट
+x0b3f483c8b | study, people | My good classmates | میرے اچھے ساتھی | मेरे अच्छे साथी
+x736105f860 | technology, study | Science in daily life | روز کی زندگی میں سائنس | रोज़ की ज़िंदगी में साइंस
+x8071ed812c | study, work | What will our children do next? | بچے آگے کیا کریں گے؟ | बच्चे आगे क्या करेंगे?
+xc6e9c11b1b | technology, home | TVs, fridges and coolers | ٹی وی، فریج اور کولر | टीवी, फ़्रिज और कूलर
+xa25997095b | study, family | Every child must study | ہر بچہ پڑھے | हर बच्चा पढ़े
+xc72f7dd158 | technology, family, food | Video calls to my children | بچوں سے ویڈیو کال | बच्चों से वीडियो कॉल
+xa99701f537 | technology, people, faith!, politics!, caste! | Videos that spread hate | نفرت پھیلانے والی ویڈیو | नफ़रत फैलाने वाली वीडियो
+x27508646e9 | technology, shopping | Everything comes to the house | گھر بیٹھے سب مل جاتا ہے | घर बैठे सब मिल जाता है
+x765d28133d | technology, history | When news came by letter | جب خبر چٹھی سے آتی تھی | जब ख़बर चिट्ठी से आती थी
+x4121ab1c9a | farming, health | Dung is better than chemicals | کھیت میں گوبر کی کھاد | खेत में गोबर की खाद
+x004cf646a2 | health, technology | Doctors now have computers | اب ڈاکٹر کے پاس کمپیوٹر | अब डॉक्टर के पास कंप्यूटर
+x82926f6eca | nature, technology | Plant trees, save water | پیڑ لگاؤ، پانی بچاؤ | पेड़ लगाओ, पानी बचाओ
+xbe66fe5587 | study, history, law! | We sat on the school floor | جب سکول میں زمین پر بیٹھتے تھے | जब स्कूल में ज़मीन पर बैठते थे
+x8a8559fe06 | technology, family, study | Big phones make life easier | بڑے فون سے آسانی | बड़े फ़ोन से आसानी
+x4e892b7291 | technology, farming | Ration cards and land papers online | فون پر راشن اور کھیت کے کاغذ | फ़ोन पर राशन और खेत के काग़ज़
+x5481ec5c1c | study, music | Singing, dancing and prizes at school | سکول کے دن گانے اور انعام | स्कूल में गाने और इनाम
+xc53d798d7e | technology, home | Machines that help at home | گھر کا کام کرنے والی مشینیں | घर का काम करने वाली मशीनें
+x70ab7c4975 | technology, home, food | From smoky stove to gas | دھوئیں کے چولہے سے گیس تک | धुएँ के चूल्हे से गैस तक
+x39d9b7cc2e | technology, family, food | Dosa and pizza from YouTube | یوٹیوب سے ڈوسا اور پیزا | यूट्यूब से डोसा और पीज़ा
+x65a7720f4f | technology, food | I film my own cooking | اپنے کھانے کی ویڈیو بنانا | अपने खाने की वीडियो बनाना
+x2147289765 | technology, home | The machines in my house | میرے گھر کی مشینیں | मेरे घर की मशीनें
+xb95ad0b2ef | technology, history | My first little phone | میرا پہلا چھوٹا فون | मेरा पहला छोटा फ़ोन
+xaf5671af17 | technology, nature, study | Science for the young | جوانوں کے لیے سائنس | जवानों के लिए साइंस
+x26e74a6524 | work, sport, faith! | Teaching, cricket and writing | پڑھانا، کرکٹ اور لکھنا | पढ़ाना, क्रिकेट और लिखना
+x3f4fe96a21 | technology | Keeping safe online | انٹرنیٹ پر حفاظت | इंटरनेट पर हिफ़ाज़त
+x034091795e | technology, nature | A rocket to the moon | چاند تک جانے کی کوشش | चाँद तक जाने की कोशिश
+x2c1f1aad4f | technology, people | Talking to strangers far away | دور کے لوگوں سے بات | दूर के लोगों से बात
+xa3e7963dfd | technology, people | Making friends online | آن لائن دوستی | ऑनलाइन दोस्ती
+x7441ef218f | technology, nature | Cars that don't make smoke | بغیر دھوئیں کی گاڑی | बिना धुएँ की गाड़ी
+x7aa5f1e165 | technology | Can inventions change the world? | کیا نئی چیزیں دنیا بدلیں گی؟ | क्या नई चीज़ें दुनिया बदलेंगी?
+x24a74e126f | city, study | Exam classes by the Yamuna | جمنا کنارے امتحان کی تیاری | यमुना किनारे इम्तिहान की तैयारी
+x77637497ba | technology | Recharging my phone each month | ہر مہینے فون کا ریچارج | हर महीने फ़ोन का रीचार्ज
+x6e1fb54953 | technology, city | The village has no signal | گاؤں میں نیٹ نہیں چلتا | गाँव में नेट नहीं चलता
+x18b9c7b0f9 | technology | When my laptop goes wrong | جب لیپ ٹاپ خراب ہو جائے | जब लैपटॉप ख़राब हो जाए
+x45cdb3197a | technology, study | Studying free on YouTube | یوٹیوب پر مفت پڑھائی | यूट्यूब पर मुफ़्त पढ़ाई
+x0918381088 | technology, health | A doctor inside the phone | فون پر ڈاکٹر سے بات | फ़ोन पर डॉक्टर से बात
+x057e7816ff | technology, health | Too much screen makes children ill | زیادہ موبائل سے بیماری | ज़्यादा मोबाइल से बीमारी
+xe459fab93a | technology, study | Phone lessons during Covid | کووڈ میں فون پر پڑھائی | कोविड में फ़ोन पर पढ़ाई
+x564321b6bf | technology | New gadgets I like | نئی چیزوں میں دلچسپی | नई चीज़ों में दिलचस्पी
+xb5b1f3e3a5 | technology, travel | The phone shows the way | فون راستہ بتاتا ہے | फ़ोन रास्ता बताता है
+x8b303914c8 | technology, art | How computers help artists | فن کار اور کمپیوٹر | कलाकार और कंप्यूटर
+x81fdfe79c6 | technology, study | Zoom classes in lockdown | لاک ڈاؤن میں زوم کلاس | लॉकडाउन में ज़ूम क्लास
+x277250d075 | technology, work | Friends who earn from videos | ویڈیو سے پیسے کمانے والے دوست | वीडियो से पैसे कमाने वाले दोस्त
+x39cc164c7e | technology, shopping, family | No more trips to the market | اب بازار جانا نہیں پڑتا | अब बाज़ार जाना नहीं पड़ता
+xd63e230b19 | technology, work | Everything is done by phone | اب ہر کام فون سے | अब हर काम फ़ोन से
+x26841c8ac6 | technology, people | Older people and new phones | بزرگ اور نئے فون | बुज़ुर्ग और नए फ़ोन
+x5f0697c360 | technology, people | When the money won't go through | پیسہ بھیجتے وقت نیٹ بند | पैसा भेजते वक़्त नेट बंद
+xfc4e67b316 | technology, family | Phones can harm children | بچے اور موبائل کا نقصان | बच्चे और मोबाइल का नुक़सान
+xf7f856ce05 | technology, shopping | Paying by phone | فون سے پیسے بھیجنا | फ़ोन से पैसे भेजना
+xab64541d3f | technology, language | From Arabic to Urdu by app | ایپ سے عربی کا ترجمہ | ऐप से अरबी का तर्जुमा
+x7e603a4b75 | study, city | Village students in the city | گاؤں کے بچے شہر میں پڑھیں | गाँव के बच्चे शहर में पढ़ें
+xa2c511ead6 | technology, faith! | Mosques with hot water and coolers | مسجد میں مائیک اور کولر | मस्जिद में माइक और कूलर
+xd81fab96cf | language | Urdu used to be more popular | اردو پہلے زیادہ مشہور تھی | उर्दू पहले ज़्यादा मशहूर थी
+x3dc24dfef4 | language, study | Where I first learned Urdu | میں نے اردو کہاں سیکھی | मैंने उर्दू कहाँ सीखी
+xd771109688 | language, study | Urdu at university | یونیورسٹی میں اردو | यूनिवर्सिटी में उर्दू
+x2c3d1447cc | language, people | Urdu teaches good manners | اردو تمیز سکھاتی ہے | उर्दू तमीज़ सिखाती है
+xcb23c07440 | language, study | Children learn Urdu quickly | بچے اردو جلدی سیکھتے ہیں | बच्चे उर्दू जल्दी सीखते हैं
+xaf864726d1 | language, history | What Urdu took from other languages | اردو میں کتنی زبانیں | उर्दू में कितनी ज़बानें
+xaefd65bb27 | language, city | Aligarh is known for Urdu | علی گڑھ اور اردو | अलीगढ़ और उर्दू
+x414506d151 | language | Urdu fills the air with scent | اردو کی خوشبو | उर्दू की ख़ुशबू
+xa6f0af52fd | language | An easy way to explain things | اردو میں سمجھانا آسان | उर्दू में समझाना आसान
+x6246c9879e | language | My favourite Urdu words | میرے پسندیدہ لفظ | मेरे पसंदीदा लफ़्ज़
+x1fd3f6522f | language, people | My favourite word means "help" | میرا پسندیدہ لفظ: مدد | मेरा पसंदीदा लफ़्ज़: मदद
+x29d7824e14 | language, study, faith! | Teach your children Urdu | بچوں کو اردو سکھائیے | बच्चों को उर्दू सिखाइए
+xcb4c04d6e8 | language | The language we speak most | سب سے زیادہ بولی جانے والی | सबसे ज़्यादा बोली जाने वाली
+x605ce1211c | language, people | People who speak politely | تہذیب سے بات کرنا | तहज़ीब से बात करना
+x68fdbc100c | language, city | Flowers fall when you speak | باتوں سے پھول جھڑتے ہیں | बातों से फूल झड़ते हैं
+x6fb6a24170 | language | How Urdu differs from local speech | اردو اور علاقے کی بولی | उर्दू और इलाक़े की बोली
+x1f431d5f21 | language, city | Lucknow says "after you" | لکھنؤ کا پہلے آپ | लखनऊ का पहले आप
+xaf72220fce | language | The beauty of Urdu words | اردو لفظوں کی خوبصورتی | उर्दू लफ़्ज़ों की ख़ूबसूरती
+x5473897692 | language, faith! | Cats, mice and Urdu sayings | سو چوہے کھانے والی بلی | सौ चूहे खाने वाली बिल्ली
+x1840628c03 | language | What Urdu sayings really mean | محاوروں کا مطلب | मुहावरों का मतलब
+xe8c0896547 | language | Urdu, our mother tongue | اردو ہماری مادری زبان | उर्दू हमारी मादरी ज़बान
+xe92168e841 | language, history | Urdu, old and new | پرانی اردو، نئی اردو | पुरानी उर्दू, नई उर्दू
+xe6edaec0ed | language | What is special about Urdu | اردو کی خاص باتیں | उर्दू की ख़ास बातें
+x37974bfaad | language, study, faith! | Urdu mixed with Hindi and English | اردو میں ہندی انگریزی | उर्दू में हिंदी-अंग्रेज़ी
+xa27abd6370 | language | Why everyone likes Urdu | اردو سب کو اچھی لگتی ہے | उर्दू सबको अच्छी लगती है
+x757cb57dac | language, history | What people get wrong about Urdu | اردو کے بارے میں غلط باتیں | उर्दू के बारे में ग़लत बातें
+xf5bcb98249 | language, people | How Urdu shaped us | اردو نے ہمیں سنوارا | उर्दू ने हमें सँवारा
+xca9d945fcd | language | A simple, straight language | سیدھی سادی زبان | सीधी-सादी ज़बान
+x16659bb2ab | language, film | Urdu TV channels | اردو کے ٹی وی چینل | उर्दू के टीवी चैनल
+x50dc7504bc | language, film | Urdu on TV and in print | ٹی وی اور اخبار میں اردو | टीवी और अख़बार में उर्दू
+xd53f687ef6 | language, film | Hearing the news in Urdu | اردو میں خبریں سننا | उर्दू में ख़बरें सुनना
+xdabc1ad20a | language | Every age has new words | ہر زمانے کے نئے لفظ | हर ज़माने के नए लफ़्ज़
+x9b2ddced74 | language | English words slip into Urdu | اردو میں انگریزی کے لفظ | उर्दू में अंग्रेज़ी के लफ़्ज़
+xdd689cf673 | language, people | People choose their language | اپنی پسند کی زبان بولنا | अपनी पसंद की ज़बान बोलना
+xd3354b80c8 | language, people | We talk like those around us | جیسے لوگ، ویسی زبان | जैसे लोग, वैसी ज़बान
+xe2f4e758ce | language, history | When English came along | جب انگریزی آئی | जब अंग्रेज़ी आई
+xd1c7864559 | language, technology | Urdu on the internet | انٹرنیٹ پر اردو | इंटरनेट पर उर्दू
+x4461d4f0fb | language, study, faith! | A poet for ordinary people | عام لوگوں کا شاعر | आम लोगों का शायर
+xc3a35c70d2 | language, study | Turning Arabic into Urdu | عربی سے اردو بنانا | अरबी से उर्दू बनाना
+xca46824f31 | language, study, faith! | Teach Urdu to children first | پہلے بچوں کو اردو | पहले बच्चों को उर्दू
+xb583dce784 | study, people | Think before you believe the news | خبر سنو، پھر سوچو | ख़बर सुनो, फिर सोचो
+xbc83290c9a | language | A saying about a donkey | گدھے والا محاورہ | गधे वाला मुहावरा
+xfd47708b64 | language | Two sayings I like | میرے پسندیدہ محاورے | मेरे पसंदीदा मुहावरे
+x658d4e7a6d | shopping | A very short hello | بس ایک ہیلو | बस एक हेलो
+x9ea2c7e553 | shopping, home | A washing machine, just bought | نئی کپڑے دھونے کی مشین | नई कपड़े धोने की मशीन
+x8f5e5a627e | shopping | Something new I bought | ایک نئی چیز لی | एक नई चीज़ ली
+x704cff6a4d | shopping | The size of my bangles | چوڑیوں کا سائز | चूड़ियों का साइज़
+x9357b08e1d | shopping, home | I ordered a heater | ہیٹر منگوایا تھا | हीटर मँगवाया था
+xfc80d55531 | shopping, home | My fan stopped working | پنکھا خراب ہو گیا | पंखा ख़राब हो गया
+xa071d8459c | shopping | A little bottle of perfume | عطر کی شیشی | इत्र की शीशी
+x1305787f05 | shopping, technology | A phone from the shop | دکان سے لیا فون | दुकान से लिया फ़ोन
+x7bbbebd9bc | shopping, study, family | Good books for my children | بچوں کے لیے اچھی کتابیں | बच्चों के लिए अच्छी किताबें
+x5deb421e86 | shopping, technology | My phone arrived safely | فون ٹھیک سے پہنچ گیا | फ़ोन ठीक से पहुँच गया
+x151ca1e081 | shopping, family, faith! | Eid clothes for the children | بچوں کے عید کے کپڑے | बच्चों के ईद के कपड़े
+xefb14d1faa | shopping, people | Everybody liked what I bought | جو لائی، سب کو پسند آیا | जो लाई, सबको पसंद आया
+xfc7853ed0e | shopping, technology | Two months with a bad phone | نیا فون اچھا نہیں نکلا | नया फ़ोन अच्छा नहीं निकला
+x8bc060bc2a | shopping | Earrings in a hurry | جلدی میں جھمکے خریدے | जल्दी में झुमके ख़रीदे
+x82ab17aca0 | shopping, home | This cooler is no good | یہ کولر اچھا نہیں | यह कूलर अच्छा नहीं
+x609ab44e3a | shopping, technology | I saw some headphones online | آن لائن ہیڈفون دیکھے | ऑनलाइन हेडफ़ोन देखे
+x4a4795c00f | shopping, family | Clothes for my two boys | دو بیٹوں کے کپڑے | दो बेटों के कपड़े
+x78ffb7c82c | shopping | I love perfume | خوشبو کا شوق | ख़ुशबू का शौक़
+xe280229961 | shopping, family | Looking for bangles with Mum | امی سے کہا، چوڑیاں چاہیے | अम्मी से कहा, चूड़ियाँ चाहिए
+x9d5c811417 | shopping, technology | Heavy, useless headphones | بھاری اور بیکار ہیڈفون | भारी और बेकार हेडफ़ोन
+x956c2e5f23 | shopping, technology | The battery won't last | بیٹری جلدی ختم | बैटरी जल्दी ख़त्म
+x2ef55ef206 | shopping, family | An expensive skirt | مہنگی سکرٹ | महँगी स्कर्ट
+x03b243f009 | shopping, home | My AC cools well | اے سی اچھا ٹھنڈا کرتا ہے | एसी अच्छा ठंडा करता है
+x92adcbf51a | shopping, technology | A phone that looked nice | فون دیکھنے میں اچھا لگا | फ़ोन देखने में अच्छा लगा
+x9a55de6e84 | shopping | A warm jacket for winter | سردی کے لیے جیکٹ | सर्दी के लिए जैकेट
+x9ae41cc357 | shopping, technology | Five stars for this phone | اس فون کو پانچ ستارے | इस फ़ोन को पाँच स्टार
+xa7c79b7faf | shopping, technology | Headphones that hurt my ears | ہیڈفون سے کانوں میں درد | हेडफ़ोन से कानों में दर्द
+x5862ab5e89 | shopping | A bangle that won't break | مضبوط کنگن | मज़बूत कंगन
+x037f349d4b | shopping, home | No more wringing clothes | اب کپڑے نچوڑنے نہیں پڑتے | अब कपड़े निचोड़ने नहीं पड़ते
+x7bf6cb5a66 | study, shopping | Everyone needs a pen | قلم سب کے کام کی چیز | क़लम सबके काम की चीज़
+xeab46c9dd0 | work, technology | A machine for breaking walls | دیوار توڑنے والی مشین | दीवार तोड़ने वाली मशीन
+xa631886184 | shopping, home | Friends praised it, I don't | دوستوں کی پسند، میری پریشانی | दोस्तों की पसंद, मेरी परेशानी
+x5afc8c2fe5 | shopping, love | Red bangles, just like the picture | لال چوڑیاں، بالکل تصویر جیسی | लाल चूड़ियाँ, बिल्कुल तस्वीर जैसी
+xeede9c7ef1 | shopping | A gold ring lost its shine | انگوٹھی کی چمک چلی گئی | अँगूठी की चमक चली गई
+x3f6409bfbb | shopping, people | The neighbours love my ring | سب کو میری انگوٹھی پسند | सबको मेरी अँगूठी पसंद
+x1813c3cdba | shopping, love | A bridal dress from an app | آن لائن دلہن کا لہنگا | ऑनलाइन दुल्हन का लहँगा
+x472693f205 | shopping, technology | A light, good-looking phone | ہلکا اور خوبصورت فون | हल्का और ख़ूबसूरत फ़ोन
+x781f8ba143 | study, shopping | My first Harry Potter book | میری پہلی ہیری پوٹر کتاب | मेरी पहली हैरी पॉटर किताब
+xbc524c6f08 | shopping, technology | This phone is useless | یہ فون بیکار نکلا | यह फ़ोन बेकार निकला
+x5a6aa10a45 | shopping, technology | Bad speakers, bad packing | سپیکر خراب، پیکنگ خراب | स्पीकर ख़राब, पैकिंग ख़राब
+xa5f53312b1 | shopping, technology, study | A laptop for teaching online | پڑھانے کے لیے لیپ ٹاپ | पढ़ाने के लिए लैपटॉप
+x95cfcb9ee3 | work | Hammer or drill? | ہتھوڑا یا ڈرل؟ | हथौड़ा या ड्रिल?
+x2b5d810233 | shopping | Broken lipstick, late delivery | ٹوٹی لپ سٹک واپس لیجیے | टूटी लिपस्टिक वापस लीजिए
+xd972a69886 | shopping, home | Four chairs, cheap and strong | چار کرسیاں، سستی اور مضبوط | चार कुर्सियाँ, सस्ती और मज़बूत
+x151a4c4255 | shopping, technology | Please change these headphones | ہیڈفون بدل دیجیے | हेडफ़ोन बदल दीजिए
+xeb8d8cafdf | shopping, technology | Five thousand rupees wasted | پانچ ہزار روپے ضائع | पाँच हज़ार रुपये बर्बाद
+x52ef52db8e | shopping, technology | A clear camera and good sound | صاف کیمرہ، اچھی آواز | साफ़ कैमरा, अच्छी आवाज़
+x56ebc3844f | shopping, home | The washing machine's dryer broke | مشین کا ڈرائر خراب | मशीन का ड्रायर ख़राब
+x1deaed2c98 | shopping | The bag that fell apart | بیگ جو جلدی ٹوٹ گیا | बैग जो जल्दी टूट गया
+x10d215dedc | shopping, technology | I'm happy with my new phone | نئے فون سے خوش ہوں | नए फ़ोन से ख़ुश हूँ
+xdf5d0d32b9 | shopping, technology | A slim phone, great photos | پتلا فون، اچھی فوٹو | पतला फ़ोन, अच्छी फ़ोटो
+xb02252898e | shopping, home | My automatic washing machine disappoints | مشین سے کپڑے گیلے نکلتے ہیں | मशीन से कपड़े गीले निकलते हैं
+xcc8a04c699 | shopping, study | My friends want this bag too | دوستوں کو بھی یہی بیگ چاہیے | दोस्तों को भी यही बैग चाहिए
+x5245327eb2 | shopping, sport | Shoes that tore the first day | جوتا راستے میں پھٹ گیا | जूता रास्ते में फट गया
+xbc0a77217a | shopping | The best shoes I've had | بہت اچھے جوتے ملے | बहुत अच्छे जूते मिले
+x3d9cfed95c | shopping | A handbag with a broken zip | پرس کی چین خراب | पर्स की चेन ख़राब
+x4edfcd259a | shopping, home, work | Bad luck with a drill | ڈرل مشین اور قسمت | ड्रिल मशीन और क़िस्मत
+xec4e19d376 | shopping, study | A school bag for rainy days | بارش میں نہ بھیگنے والا بیگ | बारिश में न भीगने वाला बैग
+xabad1e5f0b | shopping, home | Cooking on gas is easier | گیس سے کام آسان | गैस से काम आसान
+x7a206e86e4 | shopping, technology | Seven good things about my phone | فون کی سات خوبیاں | फ़ोन की सात ख़ूबियाँ
+x0f64b84d17 | shopping, technology, work | A Diwali bargain on a laptop | دیوالی پر سستا لیپ ٹاپ | दिवाली पर सस्ता लैपटॉप
+x936483c470 | shopping, technology, politics! | A phone I crossed town for | فون جس کے لیے دور گیا | फ़ोन जिसके लिए दूर गया
+x215a2b26d0 | shopping, technology | My laptop survived a fall | گر کر بھی چلا لیپ ٹاپ | गिरकर भी चला लैपटॉप
+x246063572d | shopping, home, food | Cooking eggs and noodles without gas | بغیر گیس کا چولہا | बिना गैस का चूल्हा
+xae3aa9d090 | study, language | What makes a good novel | ناول لکھنے کا ہنر | नॉवल लिखने का हुनर
+x6b2f522307 | technology, home | Good and bad sides of TV | ٹی وی کے فائدے اور نقصان | टीवी के फ़ायदे और नुक़सान
+x5387368e27 | technology, work | My printer keeps letting me down | کمپیوٹر اور پرنٹر کی پریشانی | कंप्यूटर और प्रिंटर की परेशानी
+x299571b5da | travel, city | Getting about in Aligarh | علی گڑھ کے ہوٹل اور ٹرینیں | अलीगढ़ के होटल और ट्रेनें
+xa5d2fbb66f | sport, city | Cricket makes our area known | ہمارے علاقے کا کرکٹ | हमारे इलाक़े का क्रिकेट
+x0bedcaeaef | travel, language | Where I didn't know the language | جہاں زبان الگ تھی | जहाँ ज़बान अलग थी
+x1d8f6d9be1 | food, city | Haleem biryani from the stalls | ہمارے یہاں کی حلیم بریانی | हमारे यहाँ की हलीम बिरयानी
+x8b65ec1235 | travel, city | Why I like auto-rickshaws | آٹو رکشہ کیوں پسند ہے | ऑटो रिक्शा क्यों पसंद है
+x089e49d932 | travel, nature, faith! | Walking up to a hill shrine | پیدل پہاڑ کی چڑھائی | पैदल पहाड़ की चढ़ाई
+x14ce7831aa | work, politics! | Is tax fair? | ٹیکس صحیح یا غلط؟ | टैक्स सही या ग़लत?
+x74b2a32cb2 | work, family, politics! | Prices rise, and tax too | مہنگائی، ٹیکس اور گھر کا خرچ | महँगाई, टैक्स और घर का ख़र्च
+x981a33c3ec | work, travel, faith! | An electrician on the road | بجلی والے کا سفر | बिजली वाले का सफ़र
+xe8f0e2c76c | travel, faith! | Days in Haridwar and Rishikesh | ہریدوار اور رشیکیش کی سیر | हरिद्वार और ऋषिकेश की सैर
+x73ac608b9a | travel | Plan before you travel | سفر سے پہلے پلان | सफ़र से पहले प्लान
+x0811938be3 | travel, shopping | A visit to a famous mall | مشہور مال کی سیر | मशहूर मॉल की सैर
+xee188560c1 | travel, nature | Winter is best for travel | سردیوں کا سفر | सर्दियों का सफ़र
+x1df6d59cc1 | travel, nature | Snow, tea and winter trips | برف، چائے اور سردی کی سیر | बर्फ़, चाय और सर्दी की सैर
+x7a54c64181 | travel, people | Good friends, good advice | دوستوں کے ساتھ سفر | दोस्तों के साथ सफ़र
+x309775d507 | travel, people | Time flies when friends travel | دوستوں میں وقت جلدی کٹتا ہے | दोस्तों में वक़्त जल्दी कटता है
+x04165abe6b | nature, family | Dark at four in the afternoon | دوپہر میں اندھیرا چھا گیا | दोपहर में अँधेरा छा गया
+xcebaf4f0b9 | nature, health | Walking at sunrise and sunset | سورج نکلتے وقت کی سیر | सूरज निकलते वक़्त की सैर
+xc87e15fd16 | travel, nature, people | Sunset from a Kashmir mountain | کشمیر کے پہاڑ سے ڈوبتا سورج | कश्मीर के पहाड़ से डूबता सूरज
+x528c9a24d9 | city, food, art | Lucknow's kebabs and embroidered kurtas | لکھنؤ کے کباب اور کرتے | लखनऊ के कबाब और कुर्ते
+xe3c18e4724 | city, study, travel | Inside Aligarh University | علی گڑھ یونیورسٹی کے اندر | अलीगढ़ यूनिवर्सिटी के अंदर
+x82f8ae1aac | travel, nature | From Lucknow to Shimla and Kashmir | لکھنؤ سے شملہ اور کشمیر | लखनऊ से शिमला और कश्मीर
+xfdac341a80 | travel, sport | A hook and rope for climbing | چڑھنے کی رسی اور کانٹا | चढ़ने की रस्सी और काँटा
+xe71b933aca | travel, city | Lucknow's maze and its zoo | لکھنؤ کی بھول بھلیاں | लखनऊ की भूल-भुलैया
+xc9cc0cd56a | travel | Uttar Pradesh is a big place | اتر پردیش بہت بڑا ہے | उत्तर प्रदेश बहुत बड़ा है
+xafb9eb168c | travel, city, faith! | Traffic around Jama Masjid | جامع مسجد کے پاس جام | जामा मस्जिद के पास जाम
+x5281500b06 | travel | Crowded trains and bad roads | بھری ٹرین اور خراب سڑک | भरी ट्रेन और ख़राब सड़क
+x5304ed568c | travel, city | Aligarh for five hundred rupees | پانچ سو میں پورا علی گڑھ | पाँच सौ में पूरा अलीगढ़
+xc0bad5b57c | travel, city, shopping | A good day in Old Delhi | پرانی دلی میں ایک دن | पुरानी दिल्ली में एक दिन
+x85f0a554b7 | travel, city, history | Delhi's seven gates | دلی کے سات دروازے | दिल्ली के सात दरवाज़े
+x7c6ad78a0f | travel, city | Roads in town and village | شہر اور گاؤں کی سڑکیں | शहर और गाँव की सड़कें
+x9988c72c51 | travel | Is travel cheap in India? | کیا یہاں سفر سستا ہے؟ | क्या यहाँ सफ़र सस्ता है?
+xfb8d5c0800 | travel, art | My camera broke on a trip | سفر میں کیمرہ ٹوٹ گیا | सफ़र में कैमरा टूट गया
+xdfb6e1fec3 | travel | Visitors come from far away | دور دور سے آنے والے | दूर-दूर से आने वाले
+x4c32dc58ff | travel | Hotels for every budget | ہر دام کے ہوٹل | हर दाम के होटल
+x06bb928b8f | travel, city, nature, faith! | When to visit Aligarh | علی گڑھ کب جائیں؟ | अलीगढ़ कब जाएँ?
+xc951ceb9c5 | travel | Faster travel, easier life | تیز سفر، آسان زندگی | तेज़ सफ़र, आसान ज़िंदगी
+x847638024e | travel, history | From bullock carts to aeroplanes | بیل گاڑی سے ہوائی جہاز تک | बैलगाड़ी से हवाई जहाज़ तक
+xc88637107c | travel, city, nature | Walking among green trees | ہرے پیڑوں میں ٹہلنا | हरे पेड़ों में टहलना
+x6975264d22 | travel, nature | The smell of forest flowers | جنگل کے پھولوں کی خوشبو | जंगल के फूलों की ख़ुशबू
+xff25ff49d9 | travel, nature | By a river, near a mountain | دریا کنارے، پہاڑ کے پاس | नदी किनारे, पहाड़ के पास
+x098cca884a | travel, animals, city | Tigers and peacocks at the zoo | چڑیا گھر کے شیر اور مور | चिड़ियाघर के शेर और मोर
+x64000760e0 | travel, health | Covid stopped the tourists | کووڈ میں سیر بند | कोविड में सैर बंद
+x77252741ef | travel, health | How Covid changed travel | کووڈ سے سفر کیسے بدلا | कोविड से सफ़र कैसे बदला
+x9c04fe8857 | health, people | Keeping apart during Covid | کووڈ میں دور دور رہنا | कोविड में दूर-दूर रहना
+x7b80e2ea88 | travel, faith! | Travel agents in Muzaffarnagar | مظفر نگر کے ٹریول ایجنٹ | मुज़फ़्फ़रनगर के ट्रैवल एजेंट
+x43831449ef | travel, work | What a travel agent does | ٹریول ایجنٹ کیا کرتے ہیں | ट्रैवल एजेंट क्या करते हैं
+x8b35e812e0 | travel, city | I love going to Agra | آگرہ جانا بہت پسند ہے | आगरा जाना बहुत पसंद है
+x6314d4176b | travel, people | Meeting travellers in Delhi | دلی میں مسافروں سے باتیں | दिल्ली में मुसाफ़िरों से बातें
+x79f527a56a | travel, people, work | My shop near the Taj Mahal | تاج محل کے پاس دکان | ताजमहल के पास दुकान
+xf22f4fae3d | travel, people, language | New words from foreign visitors | باہر کے لوگوں سے نئے لفظ | बाहर के लोगों से नए लफ़्ज़
+x74a075f954 | travel, people | When the customs are new | جب رسم رواج نئے ہوں | जब रीति-रिवाज नए हों
+x7242f9664f | travel, people, study | Talking to students from abroad | باہر سے آئے لوگوں سے ملنا | बाहर से आए लोगों से मिलना
+x73f15301a3 | travel, people | Travelling to help others | دوسروں کی مدد کے لیے سفر | दूसरों की मदद के लिए सफ़र
+xfdbf5bd0a3 | travel, family, study | Rushing to Delhi for my brother | بھائی کے لیے دلی بھاگنا | भाई के लिए दिल्ली भागना
+x16675ee8c1 | travel, nature | Kashmir's ice and lakes | کشمیر کی برف اور تالاب | कश्मीर की बर्फ़ और तालाब
+x1f1f6bc41d | travel, food | What I ate in Kerala | کیرالہ کا کھانا | केरल का खाना
+x0b24383745 | travel, food | If I travelled just to eat | اگر صرف کھانے کے لیے سفر | अगर सिर्फ़ खाने के लिए सफ़र
+xaa7857ccd4 | travel, people, family | Trips with friends and family | دوستوں اور گھر والوں کا سفر | दोस्तों और घर वालों का सफ़र
+xbbf55ad12d | travel | I've travelled many times | کئی بار سفر کیا | कई बार सफ़र किया
+x052ea3eb8d | travel, nature, health | A holiday without the internet | انٹرنیٹ کے بغیر چھٹی | इंटरनेट के बिना छुट्टी
+x662f7b9d03 | travel, nature | Quiet days in a small village | چھوٹے گاؤں کا سکون | छोटे गाँव का सुकून
+x2db18a7811 | travel, language | If I didn't know the language | اگر زبان نہ آتی ہو | अगर ज़बान न आती हो
+x903aa33305 | travel, language | Travelling where speech differs | نئی زبان والی جگہ | नई ज़बान वाली जगह
+xfb1d1408b6 | travel, language | Trying to talk in Gujarat | گجرات میں بات سمجھنا | गुजरात में बात समझना
+x623f15548c | travel | Walking to the fair | پیدل میلے کی طرف | पैदल मेले की तरफ़
+x4f1a2d31c0 | travel, family, animals | Children, monkeys and giraffes | بچے، بندر اور زرافہ | बच्चे, बंदर और ज़िराफ़
+x3a51365016 | travel | Dirty toilets at the station | سٹیشن کی گندگی | स्टेशन की गंदगी
+x0edcb5b00f | work | Ways to tell more people | لوگوں تک بات پہنچانا | लोगों तक बात पहुँचाना
+x79dd7fec93 | work, people | Sit with people and talk | لوگوں سے ملو، بات کرو | लोगों से मिलो, बात करो
+x0335277661 | work, technology | Millions see it in minutes | منٹوں میں لاکھوں تک | मिनटों में लाखों तक
+x22499ba4ce | work, technology, law! | Good and bad of social media | سوشل میڈیا کا اچھا برا | सोशल मीडिया का अच्छा-बुरा
+xa6424295cb | work | Posters on walls and taxis | دیوار اور ٹیکسی پر اشتہار | दीवार और टैक्सी पर इश्तिहार
+x20f0f6151a | work, technology | Faster than any letter | خط سے بھی تیز خبر | ख़त से भी तेज़ ख़बर
+x4459941575 | work, farming, faith! | Maize and fox nuts of Bihar | بہار کی مکئی اور مکھانا | बिहार का मक्का और मखाना
+xacd5c88ae5 | work, farming | Selling my crops at market | منڈی میں فصل بیچنا | मंडी में फ़सल बेचना
+x548d929ede | work, art | Making a living by craft | دستکاری کا کام | दस्तकारी का काम
+xe98d4f234a | work, nature | What Bihar's land gives | بہار کی زمین سے کیا ملتا ہے | बिहार की ज़मीन से क्या मिलता है
+x3e8f1e2a6e | work, animals | Warm clothes from sheep's wool | بھیڑ کے بالوں سے گرم کپڑے | भेड़ के बालों से गर्म कपड़े
+x75a2924785 | work, art | Working clay, iron and brass | مٹی، لوہے اور پیتل کا کام | मिट्टी, लोहे और पीतल का काम
+x97db9f2255 | work, food | A restaurant or a jewellery shop? | ریسٹورنٹ کھولوں یا زیور کی دکان؟ | रेस्टोरेंट खोलूँ या ज़ेवर की दुकान?
+x59c4c14503 | work, farming | Farm work in my village | گاؤں میں کھیتی کا کام | गाँव में खेती का काम
+x279d9c10a0 | work, farming | Farmers who start a business | کسان بھی کاروبار کرنے لگے | किसान भी कारोबार करने लगे
+x6cf4238c74 | work, city | Where to find jobs in UP | اتر پردیش میں نوکری کہاں | उत्तर प्रदेश में नौकरी कहाँ
+x9fbf735129 | work, politics! | How business has grown here | یہاں کاروبار کیسے بڑھا | यहाँ कारोबार कैसे बढ़ा
+xd6bf0c9f28 | work | Many kinds of business | طرح طرح کے کاروبار | तरह-तरह के कारोबार
+x20fba1c9c2 | work, law! | Following the rules in business | کاروبار کے اصول ماننا | कारोबार के नियम मानना
+x489b84caee | work, city | Jobs and shops in Delhi | دلی کے کاروبار اور نوکری | दिल्ली के कारोबार और नौकरी
+x7b4160c07c | work, people | Women who earn together | مل کر کمانے والی عورتیں | मिलकर कमाने वाली औरतें
+xb72c012e66 | work, farming | No money to start a shop | گاؤں میں کاروبار مشکل | गाँव में कारोबार मुश्किल
+x2bf01c48c1 | work, film | A TV show about business | کاروبار والا ٹی وی شو | कारोबार वाला टीवी शो
+x6f576c28c0 | work, faith! | Money first, then a business | پہلے پیسہ، پھر کاروبار | पहले पैसा, फिर कारोबार

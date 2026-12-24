@@ -49,6 +49,8 @@ data class Settings(
     val interests: Set<String> = emptySet(),
     /** Whether Today leaves out reading lessons, though there's a script the learner can't read. */
     val noReading: Boolean = false,
+    /** The place whose voices the learner wants to hear most, as in [Places]; blank for anywhere. */
+    val place: String = "",
 ) {
     val roman get() = showRo && !urduOnly
     /** Whether the learner already reads [s], rather than learning it. */
@@ -169,10 +171,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     fun playedDialogues() = finished.keys.filter { it.startsWith("talk:") }.map { it.removePrefix("talk:") }.toSet()
 
-    /** Practice days in a row, counting back from today, or from yesterday if today hasn't started. Days off don't break it. */
-    fun streak(): Int {
+    /** Practice days in a row, counting back from [day], or from the day before if nothing was practised on it. Days off don't break it. */
+    fun streak(day: Long = today()): Int {
         fun off(d: Long) = LocalDate.fromEpochDays(d).dayOfWeek.isoDayNumber !in settings.nudges.days
-        var d = if (log().active) today() else today() - 1
+        var d = if (log(day).active) day else day - 1
         var n = 0
         while (log(d).active || off(d)) { if (log(d).active) n++; d-- }
         return n
@@ -192,7 +194,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
-            "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
+            "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
     ).toString()
 
@@ -222,7 +224,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("placesOff")?.jsonArray?.map { it.jsonPrimitive.content }?.toSet() ?: emptySet(),
             get("keepUp")?.jsonPrimitive?.boolean ?: false, get("askedMore")?.jsonPrimitive?.boolean ?: false,
             get("level")?.jsonPrimitive?.int ?: 0, get("lean")?.jsonPrimitive?.content ?: "", get("interests")?.jsonArray?.map { it.jsonPrimitive.content }?.toSet() ?: emptySet(),
-            get("noReading")?.jsonPrimitive?.boolean ?: false) }
+            get("noReading")?.jsonPrimitive?.boolean ?: false, get("place")?.jsonPrimitive?.content ?: "") }
         memory.clear(); memory.putAll(mem)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)

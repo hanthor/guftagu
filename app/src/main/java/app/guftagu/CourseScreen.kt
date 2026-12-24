@@ -51,10 +51,11 @@ import androidx.compose.ui.unit.dp
     c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, d.ur, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
 
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-    env.clipsBuiltIn.filter { it.id in u.clips }.forEach { Voice(env, it, open) }
+    val aim = env.aim
+    env.clipsBuiltIn.filter { it.id in u.clips }.forEach { Voice(env, it, open, aim) }
     val more = u.recordings(env.library)
-    val fresh = Course.next(more.filter { !done("clip:${it.id}") }, Ladder.aim(c, env.library, s))
-    fresh.take(3).forEach { Voice(env, it, open) }
+    val fresh = more.filter { !done("clip:${it.id}") }
+    Course.set(fresh, aim, s.past(), s.day(), 3).forEach { Voice(env, it, open, aim) }
     if (more.isNotEmpty()) Entry("All recordings on this theme", null, tr("%d heard of %d library recordings on this theme", more.size - fresh.size, more.size), false) { open("library:${u.id}") }
     else if (u.topics.isNotEmpty()) Entry("Get more recordings", null, tr("Real people from Lucknow, Delhi, Hyderabad and beyond, on themes like this one"), false) { open("places") }
     c.shows.filter { it.id in u.shows }.forEach { w ->

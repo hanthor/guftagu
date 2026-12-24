@@ -35,7 +35,7 @@ class GuftaguApp : Application() {
     private fun net() = getSystemService(android.net.ConnectivityManager::class.java)
     val downloads by lazy {
         val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()
-        Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known,
+        Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known, titles = runCatching { assets.open("titles.txt").bufferedReader().use { it.readText() } }.getOrNull(),
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
             .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
     }
@@ -124,7 +124,8 @@ class MainActivity : ComponentActivity() {
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                             "word" -> WordScreen(env, arg)
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
-                            "library" -> LibraryScreen(env, arg, go)
+                            "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
+                            "all" -> LibraryScreen(env, arg, go)
                             "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
