@@ -30,6 +30,6 @@ Check each against [Apple's definitions](https://developer.apple.com/app-store/a
 
 ## Still to do
 
-- Icon and screenshots in Apple's sizes, drawn from the iPhone app.
+- Screenshots in Apple's sizes, drawn from the iPhone app. The icon is in the app already.
 - Age rating. Say honestly that the recordings are unscripted talk by adults and haven't all been listened to.
 - The Apple developer account, the choice between TestFlight and the App Store, and the submission. Only the owner can do these.

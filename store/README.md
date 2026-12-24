@@ -13,7 +13,7 @@ Everything to paste or upload in Play Console. See [the plan](../docs/play-store
 | Privacy policy | https://github.com/hanthor/guftagu/blob/main/docs/privacy.md |
 | App bundle | Actions → the App run for that version → Artifacts → `guftagu-<version>-play`. Kept for 90 days |
 
-`python3 store/make.py` draws the pictures again, using the app's own screens.
+`python3 store/make.py` draws the pictures again, using the app's own screens. It also draws the iPhone app's icon.
 
 ## Suggested answers to the forms
 

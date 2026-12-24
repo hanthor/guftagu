@@ -70,6 +70,7 @@
 **A2.1 Project and builds.** *Size M*
 - Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
 - **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
+- **Still to do:** the Apple account, its secrets and the workflow job. [What is ready, and the steps](iphone-release.md).
 
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.

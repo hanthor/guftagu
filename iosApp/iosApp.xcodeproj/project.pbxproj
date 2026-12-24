@@ -11,16 +11,18 @@
 		A10000000000000000000012 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000002 /* assets */; };
 		A10000000000000000000013 /* noto_nastaliq.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* noto_nastaliq.ttf */; };
 		A10000000000000000000014 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000035 /* InfoPlist.strings */; };
-		A10000000000000000000015 /* mukta.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* mukta.ttf */; };
-		A10000000000000000000016 /* mukta_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* mukta_bold.ttf */; };
+		A10000000000000000000018 /* mukta.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* mukta.ttf */; };
+		A10000000000000000000019 /* mukta_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* mukta_bold.ttf */; };
 		A10000000000000000000017 /* titles.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000B /* titles.txt */; };
+		A10000000000000000000015 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000009 /* Assets.xcassets */; };
+		A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A10000000000000000000001 /* PhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000002 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = ../app/src/main/assets; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000003 /* noto_nastaliq.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = noto_nastaliq.ttf; path = ../app/src/main/res/font/noto_nastaliq.ttf; sourceTree = SOURCE_ROOT; };
-		A10000000000000000000009 /* mukta.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta.ttf; path = ../app/src/main/res/font/mukta.ttf; sourceTree = SOURCE_ROOT; };
+		A1000000000000000000000C /* mukta.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta.ttf; path = ../app/src/main/res/font/mukta.ttf; sourceTree = SOURCE_ROOT; };
 		A1000000000000000000000A /* mukta_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = mukta_bold.ttf; path = ../app/src/main/res/font/mukta_bold.ttf; sourceTree = SOURCE_ROOT; };
 		A1000000000000000000000B /* titles.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = titles.txt; path = ../library/titles.txt; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -28,6 +30,8 @@
 		A10000000000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A10000000000000000000007 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A10000000000000000000008 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000010 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,6 +60,8 @@
 				A10000000000000000000001 /* PhoneApp.swift */,
 				A10000000000000000000004 /* Info.plist */,
 				A10000000000000000000035 /* InfoPlist.strings */,
+				A10000000000000000000009 /* Assets.xcassets */,
+				A10000000000000000000010 /* PrivacyInfo.xcprivacy */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -65,7 +71,7 @@
 			children = (
 				A10000000000000000000002 /* assets */,
 				A10000000000000000000003 /* noto_nastaliq.ttf */,
-				A10000000000000000000009 /* mukta.ttf */,
+				A1000000000000000000000C /* mukta.ttf */,
 				A1000000000000000000000A /* mukta_bold.ttf */,
 				A1000000000000000000000B /* titles.txt */,
 			);
@@ -137,10 +143,12 @@
 			files = (
 				A10000000000000000000012 /* assets in Resources */,
 				A10000000000000000000013 /* noto_nastaliq.ttf in Resources */,
-				A10000000000000000000015 /* mukta.ttf in Resources */,
-				A10000000000000000000016 /* mukta_bold.ttf in Resources */,
+				A10000000000000000000018 /* mukta.ttf in Resources */,
+				A10000000000000000000019 /* mukta_bold.ttf in Resources */,
 				A10000000000000000000017 /* titles.txt in Resources */,
 				A10000000000000000000014 /* InfoPlist.strings in Resources */,
+				A10000000000000000000015 /* Assets.xcassets in Resources */,
+				A10000000000000000000016 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,6 +219,7 @@
 		A10000000000000000000063 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -237,6 +246,7 @@
 		A10000000000000000000064 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
