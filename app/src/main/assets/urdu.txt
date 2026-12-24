@@ -1617,3 +1617,24 @@ What stops you in recordings | ریکارڈنگ میں آپ کہاں اٹکتے 
 Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back. | زیادہ تر نئے لفظوں پر۔ ہر ریکارڈنگ سے ایک دو لفظ رکھیے، اور اپنی پسند کے موضوع کی ریکارڈنگ سنیے، جہاں وہی لفظ پھر آتے ہیں۔ | ज़्यादातर नए लफ़्ज़ों पर। हर रिकॉर्डिंग से एक-दो लफ़्ज़ रखिए, और अपनी पसंद के मौज़ू की रिकॉर्डिंग सुनिए, जहाँ वही लफ़्ज़ फिर आते हैं।
 Mostly speed. Short recordings heard several times help more than new ones. | زیادہ تر رفتار پر۔ نئی ریکارڈنگ سے زیادہ فائدہ چھوٹی ریکارڈنگ کئی بار سننے سے ہوتا ہے۔ | ज़्यादातर रफ़्तार पर। नई रिकॉर्डिंग से ज़्यादा फ़ायदा छोटी रिकॉर्डिंग कई बार सुनने से होता है।
 Mostly the meaning. Several voices on one question helps, because each answer explains the others. | زیادہ تر مطلب پر۔ ایک سوال پر کئی آوازیں سنیے، کیونکہ ہر جواب باقی جوابوں کو سمجھاتا ہے۔ | ज़्यादातर मतलब पर। एक सवाल पर कई आवाज़ें सुनिए, क्योंकि हर जवाब बाक़ी जवाबों को समझाता है।
+Your listening shelf | آپ کی سنی ہوئی باتیں | आपकी सुनी हुई बातें
+What you've already worked through, one after another | جو آپ سن چکے ہیں، ایک کے بعد ایک | जो आप सुन चुके हैं, एक के बाद एक
+Nothing is here yet. Finish a few recordings first. | یہاں ابھی کچھ نہیں۔ پہلے کچھ ریکارڈنگ پوری سن لیجیے۔ | यहाँ अभी कुछ नहीं। पहले कुछ रिकॉर्डिंग पूरी सुन लीजिए।
+Play them again | پھر سے سنیے | फिर से सुनिए
+Pause | ذرا روکیے | ज़रा रोकिए
+Carry on | آگے چلائیے | आगे चलाइए
+Skip | اگلی والی | अगली वाली
+Go back | پچھلی والی | पिछली वाली
+That's the whole mix. | سب پورا ہو گیا۔ | सब पूरा हो गया।
+These are yours already, so just listen. Walk, cook or rest, and let the words come round again. | یہ سب آپ پہلے سن چکے ہیں، بس سنتے جائیے۔ ٹہلیے، کھانا پکائیے یا آرام کیجیے، لفظ خود لوٹ کر آئیں گے۔ | यह सब आप पहले सुन चुके हैं, बस सुनते जाइए। टहलिए, खाना पकाइए या आराम कीजिए, लफ़्ज़ ख़ुद लौट कर आएँगे।
+You can lock the phone and it plays on. Going back to another page stops it. | فون لاک کر دیجیے، تب بھی چلتا رہے گا۔ دوسرے صفحے پر جانے سے رک جائے گا۔ | फ़ोन लॉक कर दीजिए, तब भी चलता रहेगा। दूसरे पन्ने पर जाने से रुक जाएगा।
+Keep this page open while you listen. | سنتے وقت یہ صفحہ کھلا رکھیے۔ | सुनते वक़्त यह पन्ना खुला रखिए।
+How long? | کتنی دیر؟ | कितनी देर?
+In this mix | اس بار کیا کیا ہے | इस बार क्या क्या है
+Another mix | کچھ اور ملا کر | कुछ और मिला कर
+Your shelf is still short. It grows with each recording you finish. | ابھی یہاں تھوڑی سی چیزیں ہیں۔ ہر ریکارڈنگ پوری کرنے پر بڑھتی جائیں گی۔ | अभी यहाँ थोड़ी सी चीज़ें हैं। हर रिकॉर्डिंग पूरी करने पर बढ़ती जाएँगी।
+Heard today | آج سنی | आज सुनी
+Heard yesterday | کل سنی | कल सुनी
+Heard %d days ago | %d دن پہلے سنی | %d दिन पहले सुनी
+%d of %d | نمبر %d، کل %d | नंबर %d, कुल %d
+%d min | %d منٹ | %d मिनट

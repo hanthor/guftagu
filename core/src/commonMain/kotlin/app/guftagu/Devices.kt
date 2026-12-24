@@ -58,6 +58,8 @@ interface Playing {
     val playing: Boolean
     val position: Float
     val failed: Boolean
+    /** Called when a recording gives out after it has started; [failed] is then set too. */
+    var onFail: () -> Unit
     fun on(clip: Clip): Boolean
     /** Whether [clip] was last played from [from], for screens with several players. */
     fun on(clip: Clip, from: Float): Boolean

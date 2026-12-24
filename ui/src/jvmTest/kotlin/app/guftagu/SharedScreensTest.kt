@@ -202,6 +202,7 @@ internal object NoTape : Recording {
     override fun stop() {}
 }
 internal object NoClips : Playing {
+    override var onFail: () -> Unit = {}
     override val playing = false; override val position = 0f; override val failed = false
     override fun on(clip: Clip) = false
     override fun on(clip: Clip, from: Float) = false

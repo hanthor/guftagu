@@ -243,6 +243,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
                 TextButton({ s.update { it.copy(askedMore = true) } }) { Text(tr("Not now")) }
             }
         }
+        if (left.isEmpty()) ShelfEntry(env, open)
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
         Quiet("Want more? Everything is in the Library.")
     }
