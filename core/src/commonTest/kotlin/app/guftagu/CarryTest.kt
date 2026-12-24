@@ -4,9 +4,11 @@ import kotlin.test.*
 
 class CarryTest {
     private val log = mutableListOf<String>()
+    /** Whether the phone allows sound now. It doesn't during a call, say. */
+    private var allowed = true
     private val turns = Turns(object : Session {
-        override fun play() = log.add("quiet")
-        override fun carry() = log.add("locked")
+        override fun play() = log.add("quiet") && allowed
+        override fun carry() = log.add("locked") && allowed
         override fun leave() { log += "leave" }
         override fun record() = log.add("record")
         override fun rest() { log += "rest" }
@@ -27,11 +29,11 @@ class CarryTest {
 
     /** Asks for the sound as ClipPlayer does. */
     private inner class Player : Playing {
-        override var playing = false; override var position = 0f; override var failed = false; override var onFail: () -> Unit = {}
+        override var playing = false; override var position = 0f; override var failed = false; override var onFail: () -> Unit = {}; override var refused = false
         var what = ""; var end: () -> Unit = {}
         override fun on(clip: Clip) = clip.id == what
         override fun on(clip: Clip, from: Float) = on(clip)
-        override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { stop(); what = clip.id; position = from; end = onEnd; playing = turns.play(carrier.carries(clip)) }
+        override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { stop(); what = clip.id; position = from; end = onEnd; refused = !turns.play(carrier.carries(clip)); playing = !refused; failed = refused }
         override fun stop() { playing = false }
     }
     private val player = Player()
@@ -97,6 +99,36 @@ class CarryTest {
         hear(Signal.CALL); hear(Signal.CALL_OVER_CARRY_ON); assertFalse(run.on, "it was paused already")
         hear(Signal.PLAY); hear(Signal.CALL); hear(Signal.PAUSE); hear(Signal.CALL_OVER_CARRY_ON); assertFalse(run.on, "the learner paused it meanwhile")
         hear(Signal.PLAY); hear(Signal.CALL); hear(Signal.UNPLUGGED); hear(Signal.CALL_OVER_CARRY_ON); assertFalse(run.on)
+    }
+
+    /** The shelf is paused at [title], [at] seconds in, and still looked after. */
+    private fun waits(title: String, at: Float) {
+        assertFalse(run.on); assertFalse(run.over); assertNotNull(screen.hear, "nothing listens")
+        assertEquals(Showing(title, "Your listening shelf", 60f, at, false), screen.shown)
+    }
+
+    @Test fun aPhoneThatWontAllowSoundAfterACallLeavesTheShelfWaiting() {
+        start(); player.position = 20f; hear(Signal.CALL)
+        allowed = false; hear(Signal.CALL_OVER_CARRY_ON); waits("a en", 18f)
+        allowed = true; hear(Signal.PLAY); assertTrue(run.on); assertEquals("a" to 18f, player.what to player.position)
+    }
+
+    @Test fun aPhoneThatWontAllowSoundToALockScreenButtonLeavesTheShelfWaiting() {
+        start(); player.position = 20f; hear(Signal.PAUSE); allowed = false
+        hear(Signal.PLAY); waits("a en", 18f)
+        hear(Signal.TOGGLE); waits("a en", 18f)
+        hear(Signal.NEXT); waits("b en", 0f)
+        hear(Signal.BACK); waits("a en", 0f)
+        allowed = true; hear(Signal.TOGGLE); assertTrue(run.on)
+    }
+
+    @Test fun aPhoneThatWontAllowTheNextRecordingLeavesTheShelfWaiting() {
+        start(); allowed = false; player.playing = false; player.end(); waits("b en", 0f)
+    }
+
+    @Test fun aShelfStartedWhileThePhoneWontAllowSoundWaitsAtTheFirst() {
+        allowed = false; start(); waits("a en", 0f)
+        allowed = true; hear(Signal.PLAY); assertTrue(run.on); assertEquals("a", player.what)
     }
 
     @Test fun leavingTheAppStopsAllButAShelfThatIsOn() {

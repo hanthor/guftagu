@@ -9,6 +9,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
     override var position by mutableFloatStateOf(0f); private set
     override var failed by mutableStateOf(false); private set
     override var onFail: () -> Unit = {}
+    override var refused = false; private set
     /** The recording and starting point last played, for screens with several players. */
     private var what by mutableStateOf("" to 0f)
     override fun on(clip: Clip) = what.first == clip.id
@@ -21,7 +22,8 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
 
     /** Does nothing while the learner records themselves. */
     override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) {
-        if (turns.recording) return
+        refused = turns.recording
+        if (refused) return
         stop()
         what = clip.id to from
         failed = false
@@ -40,7 +42,8 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
             if (position >= to) end() else later(50, ::watch)
         }
         player = tape
-        if (turns.play(carried(clip)) && tape.start()) { playing = true; watch() } else { stop(); failed = true }
+        refused = !turns.play(carried(clip))
+        if (!refused && tape.start()) { playing = true; watch() } else { stop(); failed = true }
     }
 
     override fun stop() { playing = false; player?.stop(); player = null }

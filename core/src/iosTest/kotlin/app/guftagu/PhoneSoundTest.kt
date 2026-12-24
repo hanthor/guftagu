@@ -16,7 +16,10 @@ private class Answers(private val mic: Boolean, private val speech: Boolean) : M
 /** A phone without sound, which the simulator may not have: everything here starts, and goes on until it is stopped. */
 private class Mute : Gear, Session {
     val log = mutableListOf<String>()
-    override fun play() = log.add("play")
+    /** Whether the phone allows sound now. */
+    var allowed = true
+    override fun play() = log.add("play") && allowed
+    override fun carry() = log.add("carry") && allowed
     override fun record() = log.add("record")
     override fun rest() { log += "rest" }
 
@@ -175,6 +178,21 @@ class PhoneSoundTest {
         v.tidy(setOf("words/2"))
         assertFalse(v.has("tell/1")); assertTrue(v.has("words/2"))
         v.delete("words/2"); assertFalse(v.has("words/2"))
+    }
+
+    @Test fun onlyACarriedRecordingAsksToPlayOnWithTheLockedPhone() {
+        clips.play(clip); assertEquals("play", phone.log.last())
+        clips.carried = { it == clip }
+        clips.play(clip); assertEquals("carry", phone.log.last()); assertFalse(clips.refused)
+    }
+
+    @Test fun aPhoneThatWontAllowSoundIsToldApartFromABadRecording() {
+        phone.allowed = false
+        clips.play(clip); assertTrue(clips.refused); assertTrue(clips.failed); assertFalse(clips.playing)
+        phone.allowed = true
+        clips.play(clip); assertFalse(clips.refused); assertFalse(clips.failed); assertTrue(clips.playing)
+        assertTrue(note.record("say"))
+        clips.play(clip); assertTrue(clips.refused); assertFalse(clips.failed)
     }
 
     @Test fun aMissingRecordingSaysSo() {
