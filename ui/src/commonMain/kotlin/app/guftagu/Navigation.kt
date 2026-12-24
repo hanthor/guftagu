@@ -86,6 +86,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     "shelf" -> ShelfScreen(env)
                     "track" -> TrackScreen(env)
+                    "stories3" -> LifeScreen(env, go)
+                    "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
+                    "asking" -> AskingScreen(env, go)
+                    "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)

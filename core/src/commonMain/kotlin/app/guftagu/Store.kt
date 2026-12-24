@@ -81,6 +81,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val kept = mutableStateMapOf<String, Kept>()
     /** Clips the learner kept from videos on YouTube, by [Scene.id]. */
     val scenes = mutableStateMapOf<String, Scene>()
+    /** Talks with real people, as noted afterwards, by [Talk.id]. */
+    val talks = mutableStateMapOf<Int, Talk>()
     /** What the learner has recorded about their days, by [Telling.id]. */
     val told = mutableStateMapOf<Int, Telling>()
     /** Words looked up lately, by [Headword.id], the latest first. */
@@ -130,6 +132,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         save()
     }
 
+    fun talked(t: Talk) { talks[t.id] = t; save() }
+    fun untalked(id: Int) { if (talks.remove(id) != null) save() }
     /** Keeps a clip, or changes the learner's words about one. */
     fun keep(c: Scene) { if (c.valid) { scenes[c.id] = c.copy(title = c.title.trim(), day = scenes[c.id]?.day ?: c.day, ask = c.ask.trim(), note = c.note.trim()); save() } }
     /** Forgets a clip and how well it was known. */
@@ -215,7 +219,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
-    ).toString()
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -238,6 +242,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
                 at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "", get("fixes")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()) } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
+        val tal = o["talks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Talk(int("id"), at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("fresh").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
         // The id goes into a web page, so nothing but a real one may pass.
         val sce = o["scenes"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
             Scene(at("video").jsonPrimitive.content, at("from").jsonPrimitive.float, at("to").jsonPrimitive.float, at("title").jsonPrimitive.content, at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("note").jsonPrimitive.content) } }.filter { it.valid }
@@ -258,6 +263,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         told.clear(); told.putAll(tol.associateBy { it.id })
         looked = loo
         scenes.clear(); scenes.putAll(sce.associateBy { it.id })
+        talks.clear(); talks.putAll(tal.associateBy { it.id })
         settings = set
     }
 

@@ -28,7 +28,7 @@ data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: In
 
         /** What to offer to say again today: the latest told in the past week on an earlier day, if it hasn't been repeated on a later day or put aside. */
         fun again(all: Collection<Telling>, today: Long): Telling? =
-            all.filter { t -> t.first == 0 && !t.rest && t.day in today - 7..today - 1 && all.none { it.first == t.id && it.day > t.day } }.maxByOrNull { it.id }
+            all.filter { t -> t.first == 0 && !t.rest && !Life.holds(t) && t.day in today - 7..today - 1 && all.none { it.first == t.id && it.day > t.day } }.maxByOrNull { it.id }
     }
 }
 

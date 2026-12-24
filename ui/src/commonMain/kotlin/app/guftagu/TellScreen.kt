@@ -21,7 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-private fun Env.about(t: Telling?) = you(content.prompts.find { it.id == t?.round }?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
+private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id }
+private fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable private fun whenSaid(env: Env, t: Telling): String {
     val ago = env.store.day() - t.day
@@ -61,7 +62,7 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
 
 /** Talking against no clock but one's own. [again] is an earlier telling to repeat, and [round] a question to answer that others have, with the [words] they used. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun TellScreen(env: Env, again: Telling?, open: (String) -> Unit, round: Prompt? = env.content.prompts.find { it.id == again?.round }, words: List<Line> = emptyList()) {
+@Composable fun TellScreen(env: Env, again: Telling?, open: (String) -> Unit, round: Prompt? = env.asked(again?.round), words: List<Line> = emptyList()) {
     val s = env.store
     val v = env.voiceNote
     val topic = round?.let { Topic(it.line, ANSWER) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
@@ -85,7 +86,7 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     }
     // Another app may take over the screen, which ends the recording but doesn't lose it.
     if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
-    Page(if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
+    Page(if (round in Life.STORIES) "Three stories from your life" else if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
         if (running) Primary("I've finished", Icons.Filled.Stop) { stop() }
         else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = now() } } }
     }) {
@@ -172,9 +173,9 @@ private const val TELL = "tell"
         }
         if (first != null) Quiet("Listen for what came more easily this time, and for one thing you'd still say better.")
         if (later != null) Panel { Text(tr("When you said it again"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, later)); Mine(env, later) }
-        else if (first == null && t.fixes.isEmpty()) Quiet(if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
+        else if (first == null && t.fixes.isEmpty()) Quiet(if (Life.holds(t)) "In three months you can tell it again, and hear both." else if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
         if (latest) Mend(env, t, open)
-        if (latest && t.day < s.day() && t.fixes.isEmpty()) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
+        if (latest && t.day < s.day() && t.fixes.isEmpty() && !Life.holds(t)) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
         TextButton({ sure = true }) { Text(tr("Delete this recording")) }
     }
     if (sure) AlertDialog({ sure = false }, title = { Text(tr("Delete this recording?")) }, text = { Text(tr("What you wrote down for it goes too.")) },

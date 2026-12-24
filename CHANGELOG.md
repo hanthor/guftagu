@@ -1,5 +1,11 @@
 # Changes
 
+## 1.16
+
+- **Three stories from your life.** Tell a childhood story, a journey, and about someone who changed your life. Today asks for each again every three months, and you hear the first time beside the latest.
+- **Ask someone about their life.** Seven opening questions for a call to a friend or a relative, with ways to go on asking about what they mention. Afterwards, note what was new and what to ask next time.
+- Both are in the Library under Speaking. Your recordings stay on the phone. What you note about a talk is part of your progress, and goes into its backups.
+
 ## 1.15
 
 - **Words that shrink away.** Up to ten of your kept words go round and round, each in a line somebody really said. Take a word out once you catch it at once, and go on until the track is empty. It's in the Library under My words, once you've kept three.

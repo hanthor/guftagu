@@ -223,6 +223,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
         TellAgain(env, open)
+        LifeCard(env, open)
         remember(env.library, s.finished.toMap()) { Rounds.today(Rounds.all(c, env.library, env.aim), s) }?.let { if (it.key in s.finished) null else it }?.let { RoundCard(env, it, open) }
         plan.unit?.let { UnitCard(env, it, open) }
         if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
@@ -305,6 +306,8 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
                 1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
                 2 -> {
                     TellCard(env, open)
+                    Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false) { open("stories3") }
+                    Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
