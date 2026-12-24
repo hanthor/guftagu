@@ -369,6 +369,17 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Bar("Can say for good", strong(Mode.SPEAK), total)
             Quiet("“For good” means you're likely to still know it three weeks from now.")
         }
+        s.stops().takeIf { it.isNotEmpty() }?.let { l ->
+            Panel {
+                Text(tr("What stops you in recordings"), style = MaterialTheme.typography.titleMedium)
+                l.forEach { (v, n) -> Bar(STOPS.first { it.first == v }.second, n, l.sumOf { it.second }) }
+                Quiet(when (l[0].first) {
+                    Stop.WORD -> "Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back."
+                    Stop.FAST -> "Mostly speed. Short recordings heard several times help more than new ones."
+                    Stop.MEANING -> "Mostly the meaning. Several voices on one question helps, because each answer explains the others."
+                })
+            }
+        }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         Panel {

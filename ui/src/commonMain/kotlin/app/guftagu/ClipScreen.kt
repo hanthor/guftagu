@@ -50,6 +50,14 @@ private val FELT = listOf(Felt.EASY to "Too easy", Felt.RIGHT to "Just right", F
 val FAULTS = listOf(Fault.READ to "It sounds read out", Fault.SLOW to "Too slow or too clear", Fault.SOUND to "The sound is bad", Fault.WORDS to "The words don't match", Fault.CUT to "It's cut off", Fault.UNSUITABLE to "It isn't suitable")
 private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to "A bit stiff", Sounded.READ to "Reading aloud")
 
+/** What stopped the learner, and what to do about it when the place comes back. */
+val STOPS = listOf(Stop.WORD to "A new word", Stop.FAST to "It went too fast", Stop.MEANING to "I'm not sure what they meant")
+fun help(s: Stop) = when (s) {
+    Stop.WORD -> "Listen for the new word in its line. Then look at the words, and hold it to see what it means or to keep it."
+    Stop.FAST -> "Play it slower once, then at full speed. Words run together in real talk, and you often know every one of them."
+    Stop.MEANING -> "Hear it together with what came just before. That often settles who or what they mean."
+}
+
 /** Listen to a real person: whole and unseen, then questions, then piece by piece in growing lengths, then with the text. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun ClipScreen(env: Env, clip: Clip) {
@@ -70,6 +78,10 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
     var pass by remember { mutableIntStateOf(0) }
     var piece by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(false) }
+    // Places in the first pass that stopped them, by piece. They come back once, before the longer pieces.
+    val stuck = remember { mutableStateMapOf<Int, Stop>() }
+    var spot by remember { mutableIntStateOf(0) }
+    val spots = stuck.keys.sorted()
     val opened = remember { mutableStateListOf<Int>() }
     var felt by remember { mutableStateOf<Felt?>(null) }
     var fault by remember { mutableStateOf(false) }
@@ -84,6 +96,8 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
     fun go(n: Int) { p.stop(); env.speaker.stop(); stage = n }
     fun nextPiece() {
         p.stop(); shown = false
+        if (stage == 2 && pass == 0 && piece == passes[0].lastIndex && stuck.isNotEmpty()) { spot = 0; go(5); return }
+        if (stage == 5) stage = 2
         if (piece < passes[pass].lastIndex) piece++ else if (pass < passes.lastIndex) { pass++; piece = 0 } else { go(3); return }
         if (piece > 0) { env.speaker.stop(); playPiece() }
         else env.teach(if (passes[pass].size == 1) "pieces-whole" else "pieces-longer", ::playPiece)
@@ -93,15 +107,16 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
         when (stage) {
             0 -> env.teach("clip") { if (env.teaching) p.play(clip) { heard = true; plays++ } }
             1 -> env.teach(if (clip.questions.isEmpty()) "clip-lines" else "questions")
-            2 -> env.teach(if (passes[0].size == 1) "pieces-whole" else "pieces") { if (env.teaching) playPiece() }
+            2 -> if (pass == 0) env.teach(if (passes[0].size == 1) "pieces-whole" else "pieces") { if (env.teaching) playPiece() }
             4 -> env.teach("sounded")
+            5 -> env.teach("stuck")
             else -> env.teach("clip-read") { if (env.teaching) p.play(clip) { plays++; if (felt == null) env.teach("felt") } }
         }
     }
     if (stage == 1) LaunchedEffect(answers.size) { clip.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(clip.questions[it].line, after = true) } }
     val total = passes.sumOf { it.size }
     val at = passes.take(pass).sumOf { it.size } + piece
-    val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; 4 -> 1f; else -> 0.95f }
+    val progress = when (stage) { 0 -> 0f; 1 -> 0.15f; 2 -> 0.3f + 0.6f * at / total; 4 -> 1f; 5 -> 0.3f + 0.6f * passes[0].size / total; else -> 0.95f }
 
     Page(called(clip), env, progress, bottom = {
         when (stage) {
@@ -112,12 +127,16 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
                 Primary(if (shown) "Next" else "I followed that") { nextPiece() }
             }
+            5 -> {
+                if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
+                Primary(if (spot < spots.lastIndex) "Next place" else "On to longer pieces") { p.stop(); shown = false; if (spot < spots.lastIndex) spot++ else nextPiece() }
+            }
             // Optional, so leaving is as easy as answering.
             4 -> TextButton(env.back, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Skip this")) }
             else -> {
                 Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
-                Primary("Finish") { s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays); if (ask) go(4) else env.back() }
+                Primary("Finish") { s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount()); if (ask) go(4) else env.back() }
             }
         }
     }) {
@@ -154,7 +173,21 @@ private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to
                     else -> "Longer pieces now. Hold the thread from start to end."
                 })
                 PlayBar(env, clip, clip.segments[r.first].start, clip.segments[r.last].end)
+                if (shown && pass == 0 && passes.size > 1) {
+                    Text(tr("What stopped you?"), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { STOPS.forEach { (v, l) -> FilterChip(stuck[piece] == v, { if (stuck[piece] == v) stuck.remove(piece) else stuck[piece] = v }, { Text(tr(l)) }) } }
+                    Quiet("If you say, this place comes back once more before the longer pieces.")
+                }
                 if (shown) { ScriptPicker(s); r.forEach { SegmentText(env, clip, clip.segments[it], english = true) } }
+            }
+            5 -> {
+                val r = passes[0][spots[spot]]; val stop = stuck.getValue(spots[spot])
+                val first = if (stop == Stop.MEANING) maxOf(0, r.first - 1) else r.first; val from = clip.segments[first].start
+                Text(tr("Where you got stuck: %d of %d", spot + 1, spots.size), style = MaterialTheme.typography.titleLarge)
+                Quiet(STOPS.first { it.first == stop }.second)
+                Text(tr(help(stop)), style = MaterialTheme.typography.bodyLarge)
+                key(spot) { PlayBar(env, clip, from, clip.segments[r.last].end) }
+                if (shown) { ScriptPicker(s); (first..r.last).forEach { SegmentText(env, clip, clip.segments[it], english = true) } }
             }
             4 -> {
                 Text(tr("How did they sound?"), style = MaterialTheme.typography.headlineSmall)

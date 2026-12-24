@@ -5,11 +5,13 @@ import kotlin.math.roundToInt
 
 /** How a recording felt to the learner. */
 enum class Felt { EASY, RIGHT, HARD }
+/** What made the learner lose the thread somewhere: a new word, the speed, or not seeing what the speaker meant. */
+enum class Stop { WORD, FAST, MEANING }
 /** What can be wrong with a recording itself. */
 enum class Fault { READ, SLOW, SOUND, WORDS, CUT, UNSUITABLE }
 
-/** What the learner made of one recording: [right] of [asked] questions on the first try, after hearing all of it [plays] times. A recording with a [fault] is hidden. */
-data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null, val sounded: Sounded? = null, val plays: Int = 0) {
+/** What the learner made of one recording: [right] of [asked] questions on the first try, after hearing all of it [plays] times. A recording with a [fault] is hidden. [stops] counts what stopped them in it. */
+data class Heard(val felt: Felt? = null, val right: Int = 0, val asked: Int = 0, val fault: Fault? = null, val sounded: Sounded? = null, val plays: Int = 0, val stops: Map<Stop, Int> = emptyMap()) {
     /** Seconds this adds to the next recordings' length, or takes off. The tap counts for less when the answers disagree with it. */
     val shift get() = when (felt) { Felt.EASY -> if (right * 2 >= asked) 15 else 5; Felt.HARD -> if (right * 2 < asked) -20 else -10; else -> 0 }
 }

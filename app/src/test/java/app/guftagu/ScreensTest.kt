@@ -116,6 +116,20 @@ class ScreensTest {
         assertTrue(has("Fish-seller"))
     }
 
+    @Test fun placesThatStoppedThemComeBackOnce() {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
+        tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); tap("Trees"); tap("Build it up")
+        assertFalse("only once the words are asked for", has("What stopped you?")); tap("Show me the words"); tap("A new word"); tap("It went too fast"); shot("stuck-ask")
+        tap("Next"); tap("Show me the words"); tap("I'm not sure what they meant"); tap("Next")
+        assertTrue(has("Where you got stuck: 1 of 2")); assertTrue(has("Play it slower once")); assertFalse("hidden again", has("qaabu rahe")); shot("stuck-fast")
+        tap("Next place"); assertTrue(has("2 of 2")); assertTrue(has("what came just before")); tap("Show me the words"); assertTrue("the line before as well", has("qaabu rahe") && has("qaabu pa chuka")); shot("stuck-meaning"); tap("On to longer pieces")
+        assertTrue(has("The whole recording")); tap("I followed that"); tap("Finish")
+        val want = mapOf(Stop.FAST to 1, Stop.MEANING to 1); assertEquals(want, app.store.heard.getValue("dar").stops); assertEquals(want, Store(app.store.export()) {}.heard.getValue("dar").stops)
+        back(); tap("Progress"); assertFalse("too little to tell", has("What stops you"))
+        app.store.rate("x", Felt.HARD, 1, 2, 1, mapOf(Stop.FAST to 4)); assertEquals(listOf(Stop.FAST to 5, Stop.MEANING to 1), app.store.stops())
+        ui.waitForIdle(); ui.onNodeWithText("What stops you in recordings").performScrollTo(); assertTrue(has("Mostly speed")); shot("stuck-progress")
+    }
+
     @Test fun faultyRecordingIsHiddenAndBroughtBack() {
         tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
         assertFalse(has("Mastering fear")); assertEquals(setOf("dar"), app.store.hidden)

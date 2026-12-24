@@ -17,7 +17,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `days` | yes | Day, as a string, to what was done on it: `r` reviews, `p` of them passed, `n` new cards, `s` seconds, `d` ids of the activities finished |
 | `finished` | yes | Activity id, such as `talk:mehmaan`, to the day it was last finished |
 | `misses` | yes | Word in a reading lesson to how much it still needs practice |
-| `heard` | | Recording id to `felt`, `right`, `asked`, `fault`, and optionally `sounded` and `plays` |
+| `heard` | | Recording id to `felt`, `right`, `asked`, `fault`, and optionally `sounded`, `plays` and `stops` (how often a new word, the speed or the meaning stopped them: `WORD`, `FAST`, `MEANING`) |
 | `kept` | | Kept word's id to `word`, `line`, `day`, `clip`, `at` (seconds), `meaning` and `own`: `{text, voice, day}`, or `{}` if there is no sentence. `word` and `line` are `[Urdu, Hindi, roman, English]` |
 | `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, `marks`, a list of `{at, slip}`, and optionally `round`, the id of the question it answers |
 | `looked` | | Ids of words looked up, the latest first |

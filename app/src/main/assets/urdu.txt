@@ -1544,3 +1544,19 @@ hamaare yahaan to | ہمارے یہاں تو | हमारे यहाँ त�
 mere khayaal se | میرے خیال سے | मेरे ख़याल से
 ek baar yeh hua ki | ایک بار یہ ہوا کہ | एक बार यह हुआ कि
 zyaada tar | زیادہ تر | ज़्यादातर
+# What stopped them
+What stopped you? | آپ کہاں اٹکے؟ | आप कहाँ अटके?
+A new word | نیا لفظ | नया लफ़्ज़
+It went too fast | بہت تیز تھا | बहुत तेज़ था
+I'm not sure what they meant | بات صاف نہیں ہوئی | बात साफ़ नहीं हुई
+If you say, this place comes back once more before the longer pieces. | بتا دیں تو یہ جگہ لمبے حصوں سے پہلے ایک بار پھر آئے گی۔ | बता दें तो यह जगह लंबे हिस्सों से पहले एक बार फिर आएगी।
+Where you got stuck: %d of %d | جہاں آپ اٹکے: %d، کل %d | जहाँ आप अटके: %d, कुल %d
+Next place | اگلی جگہ | अगली जगह
+On to longer pieces | اب لمبے حصے | अब लंबे हिस्से
+Listen for the new word in its line. Then look at the words, and hold it to see what it means or to keep it. | نئے لفظ کو جملے میں سنیے۔ پھر لکھا ہوا دیکھیے، اور مطلب دیکھنے یا رکھنے کے لیے لفظ کو دبائے رکھیے۔ | नए लफ़्ज़ को जुमले में सुनिए। फिर लिखा हुआ देखिए, और मतलब देखने या रखने के लिए लफ़्ज़ को दबाए रखिए।
+Play it slower once, then at full speed. Words run together in real talk, and you often know every one of them. | ایک بار آہستہ سنیے، پھر پوری رفتار سے۔ اصلی بات چیت میں لفظ آپس میں مل جاتے ہیں، اور اکثر آپ کو سب آتے ہیں۔ | एक बार आहिस्ता सुनिए, फिर पूरी रफ़्तार से। असली बातचीत में लफ़्ज़ आपस में मिल जाते हैं, और अक्सर आपको सब आते हैं।
+Hear it together with what came just before. That often settles who or what they mean. | اسے پہلے والی بات کے ساتھ سنیے۔ اکثر اسی سے پتا چلتا ہے کہ کس کی یا کس چیز کی بات ہے۔ | इसे पहले वाली बात के साथ सुनिए। अक्सर इसी से पता चलता है कि किसकी या किस चीज़ की बात है।
+What stops you in recordings | ریکارڈنگ میں آپ کہاں اٹکتے ہیں | रिकॉर्डिंग में आप कहाँ अटकते हैं
+Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back. | زیادہ تر نئے لفظوں پر۔ ہر ریکارڈنگ سے ایک دو لفظ رکھیے، اور اپنی پسند کے موضوع کی ریکارڈنگ سنیے، جہاں وہی لفظ پھر آتے ہیں۔ | ज़्यादातर नए लफ़्ज़ों पर। हर रिकॉर्डिंग से एक-दो लफ़्ज़ रखिए, और अपनी पसंद के मौज़ू की रिकॉर्डिंग सुनिए, जहाँ वही लफ़्ज़ फिर आते हैं।
+Mostly speed. Short recordings heard several times help more than new ones. | زیادہ تر رفتار پر۔ نئی ریکارڈنگ سے زیادہ فائدہ چھوٹی ریکارڈنگ کئی بار سننے سے ہوتا ہے۔ | ज़्यादातर रफ़्तार पर। नई रिकॉर्डिंग से ज़्यादा फ़ायदा छोटी रिकॉर्डिंग कई बार सुनने से होता है।
+Mostly the meaning. Several voices on one question helps, because each answer explains the others. | زیادہ تر مطلب پر۔ ایک سوال پر کئی آوازیں سنیے، کیونکہ ہر جواب باقی جوابوں کو سمجھاتا ہے۔ | ज़्यादातर मतलब पर। एक सवाल पर कई आवाज़ें सुनिए, क्योंकि हर जवाब बाक़ी जवाबों को समझाता है।

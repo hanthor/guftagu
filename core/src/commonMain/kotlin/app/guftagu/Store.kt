@@ -142,7 +142,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE }
 
     /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
-    fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays); save(); answered(id) }
+    fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0, stops: Map<Stop, Int> = emptyMap()) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays, stops); save(); answered(id) }
+    /** What has stopped the learner in recordings, the commonest first. Empty until there is enough to tell. */
+    fun stops(): List<Pair<Stop, Int>> = Stop.entries.map { s -> s to heard.values.sumOf { it.stops[s] ?: 0 } }.filter { it.second > 0 }.sortedByDescending { it.second }.takeIf { l -> l.sumOf { it.second } >= 5 }.orEmpty()
     /** How the speaker sounded to the learner. */
     fun rate(id: String, sounded: Sounded) { heard[id] = (heard[id] ?: Heard()).copy(sounded = sounded); save(); answered(id) }
     /** Reports a recording as faulty, or with null brings it back. */
@@ -190,7 +192,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
-        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays) }),
+        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays).let { if (h.stops.isEmpty()) it else JsonObject(it + ("stops" to JsonObject(h.stops.entries.associate { (k, n) -> k.name to JsonPrimitive(n) }))) } }),
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
@@ -215,7 +217,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
         val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             Heard(Felt.entries.find { it.name == at("felt").jsonPrimitive.content }, int("right"), int("asked"), Fault.entries.find { it.name == at("fault").jsonPrimitive.content },
-                Sounded.entries.find { it.name == get("sounded")?.jsonPrimitive?.content }, get("plays")?.jsonPrimitive?.int ?: 0) } }
+                Sounded.entries.find { it.name == get("sounded")?.jsonPrimitive?.content }, get("plays")?.jsonPrimitive?.int ?: 0,
+                get("stops")?.jsonObject.orEmpty().mapNotNull { (k, n) -> Stop.entries.find { it.name == k }?.to(n.jsonPrimitive.int) }.toMap()) } }
         val kep = o["kept"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             Kept(line(at("word")), line(at("line")), at("day").jsonPrimitive.long, at("clip").jsonPrimitive.content, at("at").jsonPrimitive.float, at("meaning").jsonPrimitive.content,
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
