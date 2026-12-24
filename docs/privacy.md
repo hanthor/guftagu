@@ -39,6 +39,14 @@ It never sends your voice, your sentences, your name or your other practice. Vot
 
 Turn the switch off to stop. **Delete what I sent** stops it and deletes your votes from the service, as soon as the phone is online. Cloudflare keeps recovery copies of the database for up to 30 more days. Otherwise votes are kept for as long as the service runs. The random number isn't in any backup, so if you uninstall the app or clear its storage, we can no longer tell which votes were yours. Delete them first.
 
+## The web version
+
+Guftagu also has a small web version. It has no account, no cookies and no tracking, and asks no other site for anything.
+
+- **Your progress and settings** stay in your browser. So do recordings you keep for offline. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
+- **The page and its recordings** come from Cloudflare, which sees your internet address and which files you ask for, as any website's host does. We have its request logs turned off and see neither. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Sharing a recording** passes on its address and title only. Links to other sites open there, under those sites' own policies.
+
 ## Practising with an AI assistant
 
 This is separate from the app and optional. You add our practice server to an assistant such as Claude or ChatGPT yourself.
