@@ -37,12 +37,12 @@ SENSITIVE = re.compile('آدھار|او ٹی پی|پین کارڈ|اکاؤنٹ �
 DANGLING = set('اور کہ کے کی کا کو سے میں نے پر جو تو لیکن یا اگر جب بہت ایک ہم وہ یہ اس ان'.split())
 
 def tidy(t):
-    t = re.sub(r'\[[^\]]*\]|<[^>]*>', ' ', t)
+    t = re.sub(r'\[[^\]]*\]|<[^>]*>|[<>\[\]{}|]', ' ', t)
     return re.sub(r'\s+', ' ', devanagari.clean(t)).strip(' ۔،')
 
 def tidy_hindi(t):
     # Fillers and noises are tagged, and English words follow in brackets.
-    t = re.sub(r'\[[^\]]*\]|<[^>]*>|\([^)]*\)|[A-Za-z<>]+', ' ', t)
+    t = re.sub(r'\[[^\]]*\]|<[^>]*>|\([^)]*\)|[A-Za-z<>\[\]{}()|]+', ' ', t)
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', re.sub('[\u200b-\u200f]', '', t))).strip(' ।,')
 
 NASTALIQ = None   # set by --nastaliq; needed only for recordings filed as Hindi
@@ -313,7 +313,7 @@ def main():
     if sys.argv[1:2] == ['survey']: return survey(sys.argv[2])
     if sys.argv[1:2] == ['collect']:
         if len(sys.argv) > 3: globals()['NASTALIQ'] = nastaliq.load(sys.argv[3])
-        return collect(sys.argv[2])
+        return collect(sys.argv[2], crowd=int(sys.argv[4]) if len(sys.argv) > 4 else 40)
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
     if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])
     ap = argparse.ArgumentParser(); add = ap.add_argument
