@@ -39,6 +39,8 @@ Greg Thomson's programme has six phases and about 1,500 hours ([his overview](ht
 | **[Record yourself for feedback](https://growingparticipation.com/4-deep-personal-relationships)** (phase 4) | Your idea of describing your day, exactly |
 | **"Massaging" native speech** (phase 5): working out what stopped you understanding | Replay the line, mark what you missed, say why: new word, too fast, or grammar |
 
+[Learning from people](learning-from-people.md) has the full plan, with its relatives.
+
 It uses recall and context more than drilling. The app can do both: cards for the words you choose, and meetings in speech for all of them.
 
 ## How the app measures up
