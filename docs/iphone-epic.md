@@ -90,7 +90,7 @@
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
-- **In the app now:** the download queue Android uses, from the same catalogue, with a copy of the catalogue in the app. It starts or continues by itself only on a connection that is neither expensive nor in Low Data Mode. Downloads stop when the app is left and continue when the learner comes back. Packs can be added from Files and removed. **A real download hasn't been tried on an iPhone or a simulator.**
+- **In the app now:** the download queue Android uses, from the same catalogue, with a copy of the catalogue in the app. It starts by itself only on a connection that is neither expensive nor in Low Data Mode. It uses such a connection only for what the learner asked for while on one, and otherwise begins no new pack there; this is so on Android too. A download cut off by leaving the app continues when the learner comes back. If the phone closed the app meanwhile, or it had already stopped, it continues by itself only on Wi-Fi or the like, and otherwise waits for Continue. Packs can be added from Files and removed. **A real download hasn't been tried on an iPhone or a simulator.**
 
 ### Milestone 3: Reminders worth having
 

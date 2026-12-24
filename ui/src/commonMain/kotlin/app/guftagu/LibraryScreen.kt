@@ -72,7 +72,10 @@ private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", 
         if (left.any { it.id in d.wanted }) {
             Text(tr(if (d.running) "Downloading recordings" else "The download stopped partway."), style = MaterialTheme.typography.titleMedium)
             if (d.running) { LinearProgressIndicator({ d.progress }, Modifier.fillMaxWidth(), drawStopIndicator = {}); Text(tr("You can carry on meanwhile."), style = MaterialTheme.typography.bodyMedium) }
-            else FilledTonalButton({ d.go() }) { Text(tr("Continue")) }
+            else {
+                if (d.metered) Text(tr("You're on mobile data."), style = MaterialTheme.typography.bodyMedium)
+                FilledTonalButton({ d.go() }) { Text(tr("Continue")) }
+            }
         } else {
             val n = left.sumOf { it.from.getValue(place) }; val all = left.sumOf { it.clips }
             Text(tr("Voices from %s", tr(Places.shown(place))), style = MaterialTheme.typography.titleMedium)
