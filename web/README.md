@@ -30,7 +30,9 @@ Needs JDK 21, Gradle and Node 22. In the main folder, then here:
 
 ## Put it online
 
-You need a free Cloudflare account.
+It is at https://guftagu-web.trogdor30001.workers.dev. Cloudflare builds it again with `cloudflare.sh` whenever `main` changes in something it uses, so there is nothing to do after a new version of the app or new packs. People get the new version the next time they open the page, and keep their progress and recordings.
+
+To put up a copy of your own by hand, you need a free Cloudflare account.
 
 1. `node packs.mjs ../dist` and then `node build.mjs --site https://guftagu-web.<your name>.workers.dev`. The address goes into the previews of shared links. The build stops if a pack is missing.
 2. `PACKS=1 npm test`
@@ -39,9 +41,7 @@ You need a free Cloudflare account.
 5. Open the address on a phone. Listen to a recording, keep one, turn on flight mode and open it again.
 6. In the Cloudflare dashboard, check that logs and traces are off for this Worker. [The privacy policy](../docs/privacy.md#the-web-version) promises it.
 
-**After a new version of the app or new packs,** do steps 1, 2 and 4 again. People get the new version the next time they open the page, and keep their progress and recordings.
-
-**To take a recording out,** add its id to `../agent/remote/leave-out.txt` and do the same. It also goes from the browsers of those who kept it, the next time they are online.
+**To take a recording out,** add its id to `../agent/remote/leave-out.txt`. It also goes from the browsers of those who kept it, the next time they are online.
 
 **To stop it:** `npx wrangler@4.177.0 delete`.
 
