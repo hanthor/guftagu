@@ -15,7 +15,8 @@ class CoreTest {
         content.stories.forEach { s -> need += listOf(s.title, s.sub); need += s.vocab.map { it.en }; s.questions.forEach { need += it.options } }
         content.clips.forEach { c -> need += listOf(c.title, c.sub) + c.roles + c.who.split(", ").filter { it.any(Char::isLetter) } + c.vocab.map { it.en }; c.questions.forEach { need += it.options } }
         content.lessons.values.flatten().forEach { l -> need += l.title; need += (l.letters.map { it.desc } + l.tip).filter { it.isNotEmpty() } }
-        content.topics.forEach { need += it.helpers }
+        (content.topics + Telling.DAY).forEach { need += it.helpers }
+        need += Slip.entries.map { it.label } + LEVELS.flatMap { it.toList() }
         need += content.phrases.keys
         need += listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun") + Grade.entries.map { it.label } + Nudge.entries.map { it.title }
         need += Regex("-> \"([^\"]+)\"").findAll(File("src/main/java/app/guftagu/Ui.kt").readText().substringAfter("fun ReadsPicker").substringBefore("fun ScriptPicker")).map { it.groupValues[1] }.toList().also { assertEquals(4, it.size) }
@@ -25,11 +26,9 @@ class CoreTest {
         // Shown only while English is on.
         val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
         assertEquals("missing from urdu.txt", emptyList<String>(), need.filter { it !in words && it !in englishOnly })
-        // And none of it holds Latin letters or stray markup.
+        // And none of it holds stray markup. UrduTextTest in core looks for Latin letters.
         File("src/main/assets/urdu.txt").readLines().filter { '|' in it }.forEach { l ->
             val (key, ur, hi) = l.split("|").map { it.trim() }
-            val bare = { t: String -> t.replace(Regex("%[ds]"), "") }
-            assertFalse(l, Regex("[A-Za-z]").containsMatchIn(bare(ur) + bare(hi)))
             assertEquals(l, ur.count { it == '{' }, hi.count { it == '{' })
             assertTrue(l, ur.any { it in '\u0621'..'\u06d3' }); assertTrue(l, key == "Urdu" || hi.any { it in '\u0900'..'\u097f' })
             listOf(ur, hi).forEach { t -> assertEquals(l, Regex("%[ds]").findAll(key).map { it.value }.toList(), Regex("%[ds]").findAll(t).map { it.value }.toList()) }

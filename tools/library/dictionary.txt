@@ -1,0 +1,461 @@
+# Choices for dictionary.py that Wiktionary leaves open. Lines are "kind | …"; Devanagari unless it says Urdu.
+#
+# pick | form | headword [part of speech]    which word a spelling usually is, where several share it. This is about how often, not about meaning.
+# form | Urdu,… | Devanagari,… | headword     a spelling or form Wiktionary doesn't list, and the headword it belongs to.
+# spell | Urdu | Devanagari                  how a headword is usually written, where Wiktionary's Urdu is a rarer way.
+# loan | Urdu,… | Devanagari,… | English      an English word said in Hindi and Urdu. The app says that nobody has checked these.
+# gap  | Urdu | Devanagari | part of speech | meaning      a common word Wiktionary has no entry for. Written for Guftagu, not from Wiktionary, and unchecked: the app says so.
+# not  | Urdu or Devanagari,… | headword     spellings the extract gives this headword by mistake (*: every headword, but for their own).
+# mean | headword | part of speech | meaning; meaning [| only]    plain words for the small words of grammar, whose entries read like a grammar book (only: in place of the whole entry).
+# drop | headword | part of speech [word]     an entry that would only mislead (with a word: only the one that has it among its meanings).
+
+pick | हैं | होना v
+pick | जैसे | जैसे adv
+pick | किसको | कौन pron
+pick | है | होना v
+pick | कर | करना v
+pick | की | का post
+pick | के | का post
+pick | जो | जो pron
+pick | लोग | लोग n
+pick | ठीक | ठीक adj
+pick | क्या | क्या pron
+pick | मिल | मिलना v
+pick | पर | पर post
+pick | सिर | सिर n
+pick | गया | जाना v
+pick | गई | जाना v
+pick | गए | जाना v
+pick | किया | करना v
+pick | थोड़ा | थोड़ा adj
+pick | उर्दू | उर्दू name
+pick | दिया | देना v
+pick | दी | देना v
+pick | दिए | देना v
+pick | लिया | लेना v
+pick | ली | लेना v
+pick | सर | सर n sir
+pick | बोल | बोलना v
+pick | सकता | सकना v
+pick | सकती | सकना v
+pick | सुबह | सुबह n
+pick | खेल | खेल n
+pick | गाने | गाना n
+pick | आया | आना v
+pick | आई | आना v
+pick | आए | आना v
+pick | पूरी | पूरा adj
+pick | पूरे | पूरा adj
+pick | समझ | समझना v
+pick | अहम | अहम adj
+pick | नई | नया adj
+pick | नए | नया adj
+pick | निकल | निकलना v
+pick | तर | तर adj
+pick | पड़ती | पड़ना v
+pick | पहुंच | पहुँचना v
+pick | पहुंचा | पहुँचना v
+pick | सोच | सोचना v
+pick | बंद | बंद adj
+pick | चला | चलना v
+pick | मुश्किल | मुश्किल adj
+pick | अली | अली name
+pick | सो | सो adv
+pick | चुका | चुकना v
+pick | भर | भरना v
+pick | दिखाई | दिखाई n
+pick | बदल | बदलना v
+pick | बराबर | बराबर adj
+pick | पेश | पेश adj
+pick | कहा | कहना v
+pick | कही | कहना v
+pick | कहे | कहना v
+pick | ला | लाना v
+pick | लाल | लाल adj
+pick | बजे | बजे adv
+pick | पढ़ा | पढ़ना v
+pick | ग़रीब | ग़रीब adj
+pick | क़रीब | क़रीब adv
+pick | माही | माही n fish
+pick | अरबी | अरबी name
+pick | खुला | खुला adj
+pick | सुना | सुनना v
+pick | पैन | पेन n
+pick | दराज़ | दराज़ adj
+pick | भूल | भूलना v
+pick | गूगल | गूगल name
+pick | उठा | उठना v
+pick | बचा | बचना v
+pick | पूछ | पूछना v
+pick | पाई | पाना v
+pick | हिंदी | हिंदी name
+pick | जमा | जमा adj
+pick | चीनी | चीनी n sugar
+pick | लिखाई | लिखाई n
+pick | ग़लत | ग़लत adj
+pick | ख़ाली | ख़ाली adj
+pick | शुक्र | शुक्र n gratitude
+pick | अंग्रेज़ी | अंग्रेज़ी name
+pick | लगा | लगना v
+pick | लगी | लगना v
+pick | लगे | लगना v
+pick | बना | बनाना v
+pick | दौरान | दौरान adv
+pick | ख़ूब | ख़ूब adj
+pick | अच्छा | अच्छा adj
+pick | मेल | मेल n
+pick | किस | कौन pron
+pick | चाहिए | चाहिए v
+pick | सीख | सीखना v
+pick | रख | रखना v
+pick | सारे | सारा det
+pick | सोने | सोना v
+pick | डाली | डालना v
+pick | सके | सकना v
+pick | सकें | सकना v
+pick | रही | रहना v
+pick | रहा | रहना v
+pick | बनी | बनना v
+pick | बने | बनना v
+pick | मानते | मानना v
+pick | अलग | अलग adj
+pick | पसंद | पसंद n
+pick | ये | ये pron
+pick | यह | यह pron
+pick | उन | वह pron
+pick | उस | वह pron
+pick | उसकी | उसका pron
+pick | उनकी | उनका pron
+pick | इन | यह pron
+pick | इस | यह pron
+pick | उन्हें | वह pron
+pick | इन्हें | यह pron
+pick | इसको | यह pron
+pick | इसके | इसका pron
+pick | इसकी | इसका pron
+pick | इसका | इसका pron
+pick | इसे | यह pron
+pick | इससे | यह pron
+pick | इसमें | यह pron
+pick | इनका | इनका pron
+pick | इनके | इनका pron
+pick | इनकी | इनका pron
+pick | इनको | यह pron
+pick | इनसे | यह pron
+pick | इनमें | यह pron
+
+form | والے,والا | वाले | वाला
+form | والی | वाली | वाला
+form | والوں | वालों | वाला
+form | سبھی | सभी | सब
+form | انہوں,انھوں | उन्हों,उन्होंने | वह
+form | انہوں نے,انھوں نے | इन्होंने,इन्हों | यह
+form | جنہوں,جنھوں | जिन्हों,जिन्होंने | जो
+form | چاہییں | चाहिएं | चाहिए
+form | نییں | नईं,नइ | नहीं
+form | زادہ | ज़ादा,जादा | ज़्यादा
+form | چانول | चानोल,चाँवल | चावल
+form | وخت | वख़्त,वखत | वक़्त
+form | کیونکی | क्यूंकी,क्यूँकि | क्योंकि
+form | سمے,سمعے | समे | समय
+form | مسین | मसीन | मशीन
+form | کوشس | कोशिस | कोशिश
+form | شکلیں | शक्लें | शक्ल
+form | پکشیاں | पक्षियां,पक्षियों | पक्षी
+form | منگا | मंगा,मँगा | मँगवाना
+form | منگانا | मंगाना,मँगाना | मँगवाना
+form | ادارے | अदारे,इदारे | इदारा
+form | ٹھاک | ठाक | ठीक-ठाक
+form | کبھار | कभार | कभी कभी
+form | طریخہ,طریخے | तरीख़ा,तरीख़े | तरीक़ा
+form | السلام | अस्सलाम | सलाम अलैकुम
+form | علیکم | अलैकुम | सलाम अलैकुम
+form | وعلیکم | वअलैकुम,वालेकुम | वालेकुम अस्सलाम
+form | انشاء,ان شاء | इंशा,इंशाअल्लाह | इंशाल्लाह
+form | ماشاء,ما شاء,ماشاءاللہ | माशा,माशाअल्लाह | माशाल्लाह
+
+spell | اسٹیشن | स्टेशन
+spell | بات چیت | बातचीत
+spell | اسکول | स्कूल
+
+loan | اوکے | ओके | okay
+loan | آرڈر,آڈر,اوڈر | ऑर्डर,ओड्र,आर्डर | order
+loan | یو | यू | you
+loan | کلر | कलर | colour
+loan | چکن | चिकन | chicken
+loan | تھینک | थैंक | thank
+loan | ٹیکنالوجی,ٹیکلانوجی,ٹکنالوجی | टेक्नॉलोजी,टेक्नोलॉजी,टेक्नोलोजी | technology
+loan | پینٹنگ | पेंटिंग | painting
+loan | یوز | यूज़ | use
+loan | ڈلیوری,ڈیلیوری | डिलीवरी,डिलिवरी | delivery
+loan | ڈسکاونٹ | डिस्काउंट | discount
+loan | کوالٹی | क्वालिटी | quality
+loan | کسٹمر | कस्टमर | customer
+loan | ایڈریس | एड्रेस | address
+loan | ڈراییور | ड्राइवर | driver
+loan | آرٹ | आर्ट | art
+loan | ٹریول | ट्रैवल | travel
+loan | ڈراینگ | ड्राइंग,ड्रॉइंग | drawing
+loan | اویلیبل | अवेलेबल,ओईलीबल | available
+loan | ٹاپ | टॉप | top
+loan | پرایز | प्राइज़ | prize
+loan | ڈیزاین | डिज़ाइन,डिजाइन | design
+loan | مٹن | मटन | mutton
+loan | فریش | फ़्रेश,फ्रेश | fresh
+loan | چارج | चार्ज | charge
+loan | فیملی | फ़ैमिली,फैमिली | family
+loan | پیمنٹ,پیمینٹ | पेमेंट | payment
+loan | ویب | वेब | web
+loan | کمیونٹی | कम्यूनिटी | community
+loan | سایڈ | साइड | side
+loan | سایٹ | साइट | site
+loan | بکنگ | बुकिंग | booking
+loan | ٹایپ | टाइप | type
+loan | گفٹ | गिफ़्ट | gift
+loan | یوگا | योगा | yoga
+loan | چینج | चेंज | change
+loan | ٹرانسفر | ट्रांसफ़र | transfer
+loan | ہیلتھ | हेल्थ | health
+loan | گیٹ | गेट | gate
+loan | گیمس,گیمز | गेम्स | games
+loan | چینل | चैनल | channel
+loan | پرابلم | प्रॉब्लम | problem
+loan | پرسینٹ | पर्सेंट | percent
+loan | ایجنٹس | एजेंट्स | agents
+loan | سوشل,شوشل | सोशल | social
+loan | پینٹ | पेंट | paint
+loan | ٹایمنگ | टाइमिंग | timing
+loan | ریڈی | रेडी | ready
+loan | ڈش | डिश | dish
+loan | ٹیسٹ | टेस्ट | test
+loan | کلینک | क्लीनिक | clinic
+loan | فری | फ़्री,फ्री | free
+loan | چارجز,چارجیز | चार्जेज़ | charges
+loan | آفر | ऑफ़र | offer
+loan | شاپنگ | शॉपिंग | shopping
+loan | پروڈکٹ | प्रोडक्ट | product
+loan | پرنٹر | प्रिंटर | printer
+loan | لوکیشن | लोकेशन | location
+loan | بیڈ | बेड | bed
+loan | پراییویٹ | प्राइवेट | private
+loan | شوز | शोज़ | shows
+loan | کولڈ | कोल्ड | cold
+loan | ایکچولی | एक्चुअली | actually
+loan | شرٹ | शर्ट | shirt
+loan | فوٹوگرافی | फ़ोटोग्राफ़ी,फ़ोटोग्राफी,फोटोग्राफी | photography
+loan | اکاونٹ | अकाउंट | account
+loan | رینج | रेंज | range
+loan | ہاسپٹل,ہاسپیٹل | हॉस्पिटल,हॉस्पीटल,हास्पीटल | hospital
+loan | پرایس | प्राइस | price
+loan | اسمارٹ | स्मार्ट | smart
+loan | کیب | कैब | cab
+loan | فوڈ | फ़ूड | food
+loan | کلک | क्लिक | click
+loan | باڈی | बॉडी | body
+loan | ٹور | टूर | tour
+loan | انجوایے | एंजॉय | enjoy
+loan | سینڈل | सैंडल | sandal
+loan | کینسل | कैंसिल | cancel
+loan | کورس | कोर्स | course
+loan | کورسیز | कोर्सेज़ | courses
+loan | پیکنگ | पैकिंग | packing
+loan | بریک | ब्रेक | break
+loan | ڈانس | डांस,डान्स | dance
+loan | انسٹاگرام | इंस्टाग्राम | Instagram
+loan | آیٹم | आइटम | item
+loan | ریسٹورنٹ,ریسٹورینٹ | रेस्टोरेंट,रीसटोरनट | restaurant
+loan | ہیلپ | हेल्प | help
+loan | لنچ | लंच,लिंच | lunch
+loan | ڈلیور | डिलीवर | deliver
+loan | پریکٹس | प्रैक्टिस | practice
+loan | ٹوٹل | टोटल | total
+loan | الیکٹرانک | इलेक्ट्रॉनिक | electronic
+loan | چیلنج | चैलेंज | challenge
+loan | پرووایڈ | प्रोवाइड | provide
+loan | جاب | जॉब | job
+loan | کوکر | कूकर | cooker
+loan | فوٹوز | फ़ोटोज़ | photos
+loan | انشورنس | इंश्योरेंस,अनशोरनस | insurance
+loan | میڈیسن | मेडिसिन | medicine
+loan | پارکنگ | पार्किंग | parking
+loan | ارجنٹ,ارجینٹ | अर्जेंट,अरजनट,अरजीनट | urgent
+loan | گیمنگ | गेमिंग | gaming
+loan | بزنس | बिज़नस,बिज़नेस | business
+loan | نارمل | नॉर्मल | normal
+loan | میوزیم | म्यूज़ियम | museum
+loan | سرٹیفکیٹ | सर्टिफ़िकेट | certificate
+loan | ماڈل | मॉडल | model
+loan | سپلایی | सप्लाई | supply
+loan | ٹریفک,ٹرافک | ट्रैफ़िक,ट्राफ़िक | traffic
+loan | فنکشن | फ़ंक्शन | function
+loan | کلچر | कल्चर | culture
+loan | فیس بک | फ़ेसबुक | Facebook
+loan | میٹنگ | मीटिंग | meeting
+loan | لوکل | लोकल | local
+
+gap | معلومات | मालूमात | n f | information
+gap | تعلیمی | तालीमी | adj | educational
+gap | قدرتی | क़ुदरती | adj | natural
+gap | متاثر | मुतअस्सिर,मतसर | adj | affected; impressed
+gap | دستیاب | दस्तयाब | adj | available
+gap | مفید | मुफ़ीद | adj | useful
+gap | تبدیلی | तबदीली,तब्दीली | n f | change
+gap | وسایل | वसाइल | n m | resources, means
+gap | روایتی | रिवायती,रवाईती | adj | traditional
+gap | روایات | रिवायात | n f | traditions
+gap | ضروریات | ज़रूरियात | n f | needs
+gap | سہولیات | सहूलियात | n f | facilities, conveniences
+gap | سہولیت | सहूलियत | n f | convenience, facility
+gap | اقدامات | इक़दामात | n m | steps, measures taken
+gap | مجموعی | मजमूई | adj | overall, total
+gap | سیاحتی | सियाहती | adj | to do with tourism
+gap | بہتری | बेहतरी | n f | improvement
+gap | فواید | फ़वाइद | n m | benefits
+gap | تیزی | तेज़ी | n f | speed, sharpness
+gap | اخراجات | अख़राजात | n m | expenses
+gap | سماجی | समाजी | adj | social
+gap | سواری | सवारी | n f | ride; passenger
+gap | منفی | मनफ़ी | adj | negative
+gap | مثبت | मुसबत | adj | positive
+gap | تعمیر | तामीर | n f | building, construction
+gap | تاخیر | ताख़ीर | n f | delay
+gap | قورمہ | क़ोरमा | n m | korma, a rich meat stew
+
+pick | हूं | होना v
+pick | था | होना v
+pick | थे | होना v
+pick | थी | होना v
+drop | में | n
+drop | आम | adj raw
+drop | की | post
+drop | के | post
+drop | फ़ेसबुक | name
+pick | सी | सा post
+pick | लिखा | लिखना v
+pick | लिखी | लिखना v
+pick | लाई | लाना v
+pick | भेजा | भेजना v
+pick | टूट | टूटना v
+pick | खेला | खेलना v
+pick | गुज़र | गुज़रना v
+pick | आकर | आना v
+pick | गिरा | गिरना v
+pick | गलती | ग़लती n
+pick | उतार | उतारना v
+pick | सूखे | सूखा adj
+pick | समझें | समझना v
+pick | फट | फटना v
+pick | राज | राज n
+pick | ए | ए part
+pick | लैस | लैस adj
+pick | खाई | खाना v
+pick | क़रा | कराना v
+drop | बे- | n
+drop | बे | n
+drop | चीत | n
+drop | ओ | pron
+drop | इस्टेशन | n
+drop | रुपए | n
+drop | हैं | intj
+form | اسٹیشن | इस्टेशन | स्टेशन
+form | روپیے,روپے | रुपए,रुपये | रुपया
+form | چیت | चीत | बातचीत
+form | جوکہ,جو کہ | जोकि | जो
+drop | लोल | n
+pick | भी | भी adv
+drop | व्यजन | n
+
+# Found by reading the 800 words said most, as the app shows them: the everyday meaning goes first.
+pick | लिए | के लिए post
+pick | बारे | बारा n subject
+pick | पैसा | पैसा n money
+pick | चिड़िया | चिड़िया n bird
+pick | ताली | ताली n clapping
+pick | उपलब्ध | उपलब्ध adj available
+pick | बग़ल | बग़ल n aside
+pick | छानना | छानना v strain
+pick | ख़ास | ख़ास adj special
+pick | दारू | दारू n alcohol
+drop | दारु | n timber
+drop | लाहिक़ | n
+drop | डील | n bulk
+drop | हमल | name
+drop | मशहूर | adj reputed
+drop | कहलाना | v urge
+drop | नुमायान | n visible
+loan | رسیو | रिसीव | receive
+loan | کیش | कैश | cash
+loan | سم | सिम | SIM card
+loan | ڈیل | डील | deal
+gap  | حمل | हमल | n m | pregnancy
+gap  | مشہور | मशहूर | adj | famous, well known
+gap  | کہلانا,کہلاتا,کہلاتے,کہلاتی,کہلایا,کہلایی | कहलाना,कहलाता,कहलाते,कहलाती,कहलाया,कहलाई,कहलाए | v | to be called, to be known as
+gap  | نمایاں | नुमायाँ | adj | clear, obvious; prominent
+
+not  | ओ,अख़बारात,मुज़क्कर,او,اخبارات,مذکر | *
+not  | बेहतर,بہتر | इच्छा
+not  | کھیلنیوالی | होना
+not  | کر | खेलना
+not  | میں,تو,آپ,ہم,وہ,یہ,تم | पूना
+not  | یہ | बाँधना
+not  | یہ | लहराना
+not  | ندی,ندیوں,ندیاں | लेखनी
+not  | کھایی | ख़ाना
+not  | جما | ज़माना
+not  | हफ़्ते | दस्ताना
+
+mean | मैं | pron | I | only
+mean | हम | pron | we; I (casual) | only
+mean | तू | pron | you (to those very close, children or God; rude to others) | only
+mean | तुम | pron | you (to friends and equals; the verb is plural) | only
+mean | आप | pron | you (polite; the verb is plural)
+mean | यह | pron | this; he, she, it (nearby) | only
+mean | वह | pron | that; he, she, it | only
+mean | वो | pron | that, those; he, she, it; they | only
+mean | ये | pron | this, these; he, she, it (nearby); they (nearby) | only
+mean | वे | pron | they; those; he, she (respectfully) | only
+mean | इस | pron | this (before ko, mein and the like) | only
+mean | उस | pron | that (before ko, mein and the like) | only
+mean | इसका | pron | his, her, its; of this | only
+mean | मेरा | pron | my, mine | only
+mean | हमारा | pron | our, ours; my (casual) | only
+mean | तेरा | pron | your, yours (to those very close; rude to others) | only
+mean | अपना | pron | one's own: my own, your own, their own and so on | only
+mean | ख़ुद | pron | oneself: myself, yourself, themselves and so on
+mean | जो | pron | who, which, that; whoever, whatever | only
+mean | कुछ | pron | something; some, a few; a little | only
+mean | कोई | pron | someone, anyone; some, any, a; about (with a number) | only
+mean | सब | pron | all; everyone; everything | only
+mean | का | post | of; 's (ram ka ghar: Ram's house) | only
+mean | को | post | to; on, at (a day or a time); marks whom or what something is done to
+mean | से | post | from; with, by; since; than
+mean | ने | post | marks who did it, in the past (us ne kaha: he said) | only
+mean | पर | post | on; at
+mean | ही | part | only, just; stresses the word before it
+mean | भी | adv | also, too; even | only
+mean | तो | part | then, so; as for (stresses the word before it) | only
+mean | क्या | pron | what; at the start of a question: is it so that…? | only
+mean | नहीं | part | no; not | only
+mean | मत | part | don't
+mean | न | part | not, don't; at the end: isn't it?, right?; neither, nor (said twice) | only
+mean | ना | part | at the end: isn't it?, right?, please; not | only
+mean | जी | part | yes; shows respect after a name; pardon?
+mean | कि | conj | that; or; when suddenly | only
+mean | या | conj | or
+mean | साथ | adv | together; with (ke saath)
+mean | सा | post | like, -ish; rather
+mean | वाला | adj | the one with, the one that; about to (after a verb); seller, person who does something | only
+mean | चाहिए | v | is needed, is wanted; should, ought to
+mean | सकना | v | can, to be able to
+mean | चुकना | v | after another verb: to have already done; to be used up; to be paid off
+mean | जाना | v | to go; after another verb: completely, or passive (kiya jaana: to be done)
+mean | लेना | v | to take; to buy, get; after another verb: for one's own benefit
+mean | देना | v | to give; to let, allow; after another verb: for someone else, or completely
+mean | होना | v | to be; to become; to happen; to exist
+mean | लगना | v | to seem, feel; to be attached; to take (time), cost; to begin (after a verb); to be hit
+mean | पड़ना | v | to fall; to have to (after a verb); to lie; to happen to be
+mean | बहुत | adv | very; a lot
+mean | यहाँ | adv | here; at the home of (ke yahaan)
+mean | वहाँ | adv | there
+mean | कहाँ | adv | where
+mean | कैसे | adv | how

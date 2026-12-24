@@ -10,9 +10,11 @@ Offline Android app for zabaan as people really speak it, in Lucknow and beyond:
 
 Both install the same signed app, so you can switch between them and keep your progress.
 
+**On an iPhone or a laptop:** a small [web version](web/README.md) is being built. It isn't online yet.
+
 ## What's in it
 
-**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level.
+**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level, and a sentence says why today's recording was chosen.
 
 **The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
@@ -20,9 +22,16 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **No English** (in the questions at the start and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
-**Any word, from real people:** press and hold a word in a phrase, story or recording to hear it in what other people say, with the text.
+**The dictionary** has about 12,000 words and needs no connection. Look one up from the top of the Library, in Urdu script, in Devanagari, in roman however you spell it, or in English; forms such as *jaaenge* lead to their word. Or press and hold a word in a phrase, story or recording. Its page has the sound, what kind of word it is, real people saying it in whole sentences, lines from the stories and phrases, other words for it, and its forms. The meaning comes in steps: guess from a sentence, then another Urdu or Hindi word for it, then English, and you can go straight to the English. The meanings come from Wiktionary.
 
-**More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves". See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+**My words** (second in the Library) holds the words you keep from there. From the next day they come back in Recall, first in the line where you met them and later in someone else's. You guess, and then check: in simpler words, then in English. Meanings come from the app's own lists and the dictionary. For a word in neither the app says so, and you can write one or open the word in a dictionary app or on Wiktionary. Once you know a word, you make a sentence with it about your own life, and that brings it back from then on. Words share the day's new cards with the phrases, and take up to three in four of them.
+
+**Tell me about your day** (Library, Speaking): talk for a minute or two, listen back, and mark where you got stuck or used English. Then write down what you said, or say it again a sentence at a time and let the phone's speech recogniser write it, and correct that. **Make a report** turns it into a text for any AI assistant, with your level, the words you're learning, and how to answer: at most three points, a hint before each correction. You see all of it and copy or share it yourself; the app sends nothing. The next day Today offers to let you tell it again and hear both. The first round of any speaking topic can be kept in the same way.
+
+**More recordings** come as packs. In the app, open Library, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves", or to send votes if you turn those on. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
+
+**Poor recordings** can be hidden with a reason. Now and then the app asks whether someone was just talking or reading aloud, and offers fewer that sound read. If you turn on **Vote on the recordings** under Progress, your answers also help choose recordings for everyone. It is off until you say yes; [the privacy policy](docs/privacy.md) lists what is sent.
+**The library** opens each theme with about ten recordings that suit you, the easiest first. Each has a short title, says how hard it is for you and names a new word or two. All the others are one tap further, with a search by word or title in any script.
 
 **A teacher** introduces each kind of practice once, in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one. Tap it at the top to hear an instruction again or turn it off. What it says is in `teacher.txt`. In conversations men and women have voices to match, set at the end of each heading in `dialogues.txt`, and each word is highlighted as it is read.
 
@@ -36,7 +45,7 @@ There is also spaced review of 156 phrases, branching conversations, timed speak
 
 ## Learn with an AI agent
 
-[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene. [Which assistants work](agent/README.md#which-assistants-work).
+[agent/](agent/README.md) is an MCP server that lets an assistant such as Claude lead your practice with the same recordings: listen and discuss, take one side of a real phone call, or play a scene. On a phone, add `https://guftagu.trogdor30001.workers.dev/mcp` to the assistant as a custom connector, with no sign-in. [Which assistants work](agent/README.md#which-assistants-work).
 
 1. Set up the server: [agent/README.md](agent/README.md#run-it).
 2. Open a chat and paste:
@@ -52,6 +61,12 @@ Needs JDK 21, the Android SDK (API 36) and Gradle 8.14.
     gradle assembleRelease      # app/build/outputs/apk/release
     gradle testDebugUnitTest    # screenshots land in app/build/screens
     gradle :core:jvmTest        # the shared code
+    gradle :core:jsNodeTest     # the same tests in JavaScript, for web/
+    gradle :iosApp:jvmTest      # the iPhone app's screen, on any computer
+
+The iPhone app is only a first screen so far. It needs a Mac with Xcode 16.3 or later, and `gradle` from Homebrew or on the `PATH`. Open `iosApp/iosApp.xcodeproj`, or run:
+
+    xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' build
 
 ### Signing
 
@@ -72,16 +87,22 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
-- `tools/library/`: turns speech datasets into packs.
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
-- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
+- `tools/library/`: turns speech datasets into packs. `readaloud.py` lists recordings that look read aloud, for `app/src/main/assets/doubts.txt`.
+- `app/src/main/assets/dictionary/words.tsv`: the dictionary, under its own licence. It is generated: `python3 tools/library/dictionary.py` explains how. Correct it in `tools/library/dictionary.txt`, which holds the choices made by hand, and build again.
+- `library/`: the list of packs the app downloads, and `titles.txt`, the titles and tags of the recordings in them.
+- `votes/`: the optional voting service, a Cloudflare Worker. See [its README](votes/README.md).
+- `web/`: the small web version. See [its README](web/README.md).
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` and `Course.kt` pick recordings, `Labels.kt` holds their titles and tags and the search, `Quality.kt` moves poor ones back, `Votes.kt` decides what may be sent, `Reading.kt` runs the reading lessons, `Packs.kt` downloads, checks and keeps recording packs, `Words.kt` is Urdu-only mode, `Kept.kt` holds the learner's own words and finds their meanings, `Dictionary.kt` finds and searches words in the dictionary, `Telling.kt` holds what they say about their day and writes the report. `Sound.kt` chooses voices, explains failures and decides who may play or listen at a time for the iPhone, whose own `Speaker`, `Listener`, `VoiceNote` and `ClipPlayer` are in `src/iosMain`. `PacksIos.kt` holds the iPhone's side of packs: its downloads and files from the Files app. The tests also run on an iPhone simulator and in JavaScript. What only phones can do is in `phoneMain`, and `Web.kt` in `jsMain` is what the web version sees.
+- `iosApp/`: the start of the iPhone app, in Compose Multiplatform. `App.kt` is its screen, `Main.kt` reads the content from the app bundle, and the Xcode project copies that content and the Nastaliq font from `app/`.
+- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: Android's files and connections for the shared packs. `Downloads.kt`: the download queue. `Post.kt`: sends votes. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `MyWords.kt`: kept words. `Dictionary.kt`: a word's page and the search. `TellScreen.kt`: telling about your day. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence
 
-The code and the lessons written for Guftagu are under the [MIT licence](LICENSE): use them however you like, and keep the copyright notice. **It doesn't cover the recordings, their transcripts or the fonts**, which belong to others and keep the licences listed below.
+The code and the lessons written for Guftagu are under the [MIT licence](LICENSE): use them however you like, and keep the copyright notice. **It doesn't cover the recordings, their transcripts, the dictionary or the fonts**, which belong to others and keep the licences listed below.
 
 ## Credits
 
 - Recordings and transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
+- Dictionary: adapted from [Wiktionary](https://en.wiktionary.org) by its contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), taken from the extracts at [kaikki.org](https://kaikki.org/dictionary/) made with Wiktextract (Tatu Ylonen, LREC 2022). The file `app/src/main/assets/dictionary/words.tsv` is under the same licence, not MIT: if you share a changed version of it, keep that licence and the credit. [What was changed](app/src/main/assets/dictionary/LICENSE.txt). Its few entries marked `*` are Guftagu's own and unchecked.
 - Fonts: Noto Nastaliq Urdu and Mukta, SIL Open Font License (see `licenses/`).
-- Pack Devanagari is generated with help from [Wiktionary](https://www.wiktionary.org) (via [kaikki.org](https://kaikki.org)), [OPUS](https://opus.nlpl.eu) and [Tatoeba](https://tatoeba.org). None of that data is included here.
+- Pack Devanagari is generated with help from [Wiktionary](https://www.wiktionary.org) (via [kaikki.org](https://kaikki.org)), [OPUS](https://opus.nlpl.eu) and [Tatoeba](https://tatoeba.org). None of that data is included in the packs.

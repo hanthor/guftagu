@@ -29,7 +29,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:jvmTest testDebugUnitTest
-      - run: pip install -q -r agent/requirements.txt pytest && python -m pytest -q agent
+      - run: pip install -q -r agent/requirements.txt pytest && python -m pytest -q agent tools/library
       - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: test-reports, path: "*/build/reports/tests" }
@@ -55,6 +55,41 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
 
+  # The voting service, in Cloudflare's own runtime. A release doesn't wait for it, since the app works without it.
+  votes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run: { working-directory: votes }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+
+  # The web version, gone through in Chromium with the app's own recordings and one small pack, and the shared code in JavaScript. A release doesn't wait for it.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+        with: { gradle-version: '8.14.3' }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: gradle :core:jsNodeTest :core:compileProductionExecutableKotlinJs
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: web
+      - run: node packs.mjs ../dist lucknow && node build.mjs --few && npm test
+        working-directory: web
+        env: { SHOTS: shots }
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with: { name: web-screens, path: web/shots }
+
   # The shared code, on an iPhone simulator.
   iphone:
     runs-on: macos-15
@@ -66,6 +101,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:iosSimulatorArm64Test
+      # The app itself: builds, opens and leaves a picture of its first screen.
+      - run: xcodebuild -quiet -project iosApp/iosApp.xcodeproj -scheme iosApp -destination 'generic/platform=iOS Simulator' -derivedDataPath out ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Open it
+        timeout-minutes: 10
+        run: |
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone"
+          xcrun simctl install "$phone" out/Build/Products/Debug-iphonesimulator/*.app
+          xcrun simctl launch "$phone" app.guftagu
+          sleep 15
+          xcrun simctl io "$phone" screenshot iphone.png
+          # It is still running, so it didn't crash.
+          xcrun simctl spawn "$phone" launchctl list | grep app.guftagu
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: iphone-screen, path: iphone.png, if-no-files-found: ignore }
 
   release:
     needs: test

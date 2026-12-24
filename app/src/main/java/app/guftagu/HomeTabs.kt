@@ -83,14 +83,16 @@ import java.util.Locale
                 Text(tr("Which way would you like to lean?"), style = MaterialTheme.typography.headlineSmall)
                 Quiet("Everyday speech is mostly the same. The difference is in some of the words, and in the writing.")
                 LEANS.forEach { (k, name, sub) -> Pick(set.lean == k, name, sub) { answer { it.copy(lean = k, showUr = k != "hi" || it.readsUr, showHi = k != "ur" || it.readsHi || !it.readsUr) } } }
+                PlacePicker(env)
             }
             3 -> {
                 Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.headlineSmall)
                 Quiet("Choose up to three, or none.")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Course.INTERESTS.keys.forEach { k -> val on = k in set.interests
+                    Course.INTERESTS.keys.filter { it in set.interests || env.packs.labels.count(it) > 0 }.forEach { k -> val on = k in set.interests
                         FilterChip(on, { answer { it.copy(interests = if (on) it.interests - k else it.interests + k) } }, { Text(tr(k), Modifier.padding(vertical = 10.dp)) }, enabled = on || set.interests.size < 3) }
                 }
+                Course.INTERESTS.keys.filter { it in set.interests }.forEach { k -> val n = env.packs.labels.count(k); if (n < Course.THIN) Text(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n), style = MaterialTheme.typography.bodyMedium) }
                 Quiet("Other subjects still come up, so that you hear a bit of everything.")
             }
             else -> {
@@ -104,8 +106,6 @@ import java.util.Locale
     } } }
 }
 
-private val LEVELS = listOf("Just starting" to "I know some words and greetings", "Getting by" to "I manage simple, everyday talk",
-    "Comfortable" to "I can talk about most things, with gaps", "Very comfortable" to "I follow fast talk, films and jokes")
 private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq first"), Triple("", "Both", "Whatever people really say"), Triple("hi", "More Hindi", "Its words, and Devanagari first"))
 
 @Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
@@ -138,7 +138,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     val today = s.day()
     val log = s.log()
     val set = s.settings
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level)
+    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level, kept = s.kept)
     val plan = Course.plan(c, env.library, s)
     val out = mutableListOf<Task>()
     val new = queue.count { it.isNew }
@@ -155,10 +155,10 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         val why = "Words you already know by ear, a few letters at a time. No reading needed to start."
         // Enough old words to reread come before anything new.
         out += if (mixedNow || again >= 10 && s.finished[lesson.id] != today) Task(mixed, "Learn to read", name, if (mixedNow) "Mixed practice" else tr("%d words are due again", again), why, mixedNow)
-            else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.letters.joinToString("  ") { shown(it) }.ifEmpty { lesson.words.take(3).joinToString("  ") { it.written(lesson.script) } }.let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
+            else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
     }
     val clip = plan.clip
-    out += Task("clip:${clip.id}", "Real voices", clip.title, clock(clip.seconds) + " · " + tr(clip.sub), "Someone really talking, chosen for your level.", s.finished["clip:${clip.id}"] == today)
+    out += Task("clip:${clip.id}", "Real voices", called(clip), clock(clip.seconds) + " · " + tr(clip.sub), tr("Why this one?") + " " + reason(env, plan.why), s.finished["clip:${clip.id}"] == today)
     val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
     if (talk != null) out += Task("talk:${talk.id}", "Converse", talk.title, talk.sub, "Answer aloud before you look. That's what makes it stick.", s.finished["talk:${talk.id}"] == today)
     // Two minutes of talk alone is no place to begin.
@@ -230,6 +230,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
+        TellAgain(env, open)
         plan.unit?.let { UnitCard(env, it, open) }
         if (!s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
@@ -240,6 +241,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
             }
         }
         if (env.downloads.running) DownloadBar(env, open)
+        else if (env.packs.loaded && missing(env).isNotEmpty() && !s.settings.askedMore) PlaceOffer(env) { s.update { it.copy(askedMore = true) } }
         else if (env.packs.loaded && env.packs.installed.isEmpty() && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Hear many more people"), style = MaterialTheme.typography.titleMedium)
             Text(tr("%d recordings of real people are ready to download, place by place. Today and the course will use them.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
@@ -292,19 +294,27 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     }
 }
 
+/** The learner's own words, in the Library. */
+const val MINE = 6
+/** The parts of the Library, in the order shown. The learner's own words stand second, where they can be seen without scrolling the row. */
+private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conversations", 2 to "Speaking", 3 to "Stories", 4 to "Phrases", 5 to "Out in the world")
+
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val section = env.section
     Teach(env, "library")
     Column(modifier) {
-        PrimaryScrollableTabRow(section, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases", "Out in the world").forEachIndexed { i, t -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
+        LookUpBar { open("look") }
+        PrimaryScrollableTabRow(SECTIONS.indexOfFirst { it.first == section }, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
+            SECTIONS.forEach { (i, t) -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
         }
         key(section) { Tab(Modifier) {
             when (section) {
                 0 -> Voices(env, open)
+                MINE -> MyWords(env, open)
                 1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
                 2 -> {
+                    TellCard(env, open)
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
@@ -366,6 +376,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Fact("Days in a row", "${s.streak()}")
             Fact("Practised in the last 30 days", tr("%d days, %d min", month.count { it.active }, month.sumOf { it.seconds } / 60))
             Fact("Longest real recording finished", (env.content.clips + env.packs.clips).filter { "clip:${it.id}" in s.finished }.maxOfOrNull { it.seconds }?.let(::clock) ?: "None yet")
+            if (s.kept.isNotEmpty()) Fact("Words kept", "${s.kept.size}")
             Fact("Remembered at review", if (reviews == 0) "No reviews yet" else "${month.sumOf { it.passed } * 100 / reviews}%")
         }
         Panel {
@@ -377,14 +388,14 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Quiet("“For good” means you're likely to still know it three weeks from now.")
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
-        Entry("Level, reading and interests", null, tr("Change your answers from the start"), false) { route("about") }
+        Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         Panel {
             UrduOnlySwitch(s)
             TeacherSwitch(env)
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             ReadsPicker(env)
             Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)
-            Text(tr("New phrases a day"), style = MaterialTheme.typography.titleMedium)
+            Text(tr("New phrases and words a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
             Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -409,6 +420,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")
             OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
         }
+        VotesPanel(env)
         Panel {
             Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
             Quiet("No account, no ads and no tracking. The full policy opens in your browser.")
@@ -424,6 +436,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
                 withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
                 append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.")
             }, style = MaterialTheme.typography.bodyMedium)
+            if (!env.settings.urduOnly) FromWiktionary()
         }
     }
     if (report) AlertDialog({ report = false }, confirmButton = {
@@ -436,7 +449,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, s.report()), null))
         }) { Text(tr("Share")) }
     }, dismissButton = { TextButton({ report = false }) { Text(tr("Cancel")) } }, title = { Text(tr("This is all it says")) }, text = {
-        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers and any fault. No name, voice or dates."))
+        Column(Modifier.verticalScroll(rememberScrollState())) { Text(tr("Each recording's number, how it felt, your first answers, any fault, and how they sounded if you said. No name, voice or dates."))
             Text(tr("Send to the makers opens GitHub with this filled in. You need an account there, and anyone can see it with your GitHub name. It isn't sent until you submit it."), Modifier.padding(vertical = 12.dp))
             if (s.heard.size > ON_GITHUB) Text(tr("GitHub gets only the first 120 lines, faults first. Share sends them all."), Modifier.padding(bottom = 12.dp))
             Text(s.report(), style = MaterialTheme.typography.bodySmall) }
@@ -444,7 +457,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + U
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
-                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.restore(json) }.fold({ Reminder(context).schedule(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },

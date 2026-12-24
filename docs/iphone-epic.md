@@ -6,6 +6,8 @@
 
 ## Recommendation
 
+*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is still planned, for the reasons below.*
+
 **Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
 
 | | iPhone app | PWA (web app on the Home Screen) |
@@ -72,6 +74,8 @@
 
 **A2.4 Urdu only.** *Size S*
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
+- **Permission messages follow iOS, not Guftagu.** iOS shows them in the language [it has chosen for the app](https://developer.apple.com/library/archive/qa/qa1828/_index.html): the first of the phone's preferred languages that the app supports, or the one picked for Guftagu in the phone's settings. It reads them from that language's [`InfoPlist.strings`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/AboutInformationPropertyListFiles.html). It knows nothing of Guftagu's Urdu-only or script setting, so someone with an English phone would see an English message in Urdu-only mode.
+- **Recommended:** ship `en`, `ur` and `hi` (Devanagari) versions, made from `Prompts.kt` and `urdu.txt`. Just before iOS asks, show the same reason on our own screen, in the script the learner chose. Set [`UIPrefersShowingLanguageSettings`](https://developer.apple.com/videos/play/wwdc2024/10185/) so that the phone's settings always offer a language for Guftagu, and when Urdu only is turned on, offer a button that opens them. Don't try to change the app's iOS language from inside the app.
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
@@ -104,9 +108,12 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - **Done when** the app is available to the people chosen in decision 2.
 
 **A4.2 Try it with real learners.** *Size S*
+- [The plan for the trial](learner-trial.md): who, what they do, and how problems are collected.
 - **Done when** at least three people have used it for two weeks and their problems are fixed or written up.
 
 ## Track B: PWA *(only if chosen instead)*
+
+*A small first version is in [web/](../web/README.md): listening, reading along, words, themes, search, offline and backups, on the shared core. Not yet tried in Safari or on a real iPhone.*
 
 **B1 Installable, offline app.** *Size L*: screens rebuilt for the web on the shared core. **Done when** a full session works in flight mode from the Home Screen.
 

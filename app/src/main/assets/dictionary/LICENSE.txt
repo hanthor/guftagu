@@ -1,0 +1,19 @@
+words.tsv, the dictionary in Guftagu
+
+Licence: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+This file is separate from Guftagu's code, which is under the MIT licence. You may copy, share and adapt it, also commercially, if you credit
+Wiktionary's contributors, link to the licence, say what you changed, and share your version under the same licence.
+
+Who wrote it: the contributors to the English Wiktionary, https://en.wiktionary.org. The page of each word there, for example
+https://en.wiktionary.org/wiki/किताब#Hindi, names its writers under "View history".
+How it was taken: from the Hindi and Urdu extracts at https://kaikki.org/dictionary/ of 30 October 2026 (Wiktionary as of 1 October 2026), made with
+Wiktextract. Tatu Ylonen: Wiktextract: Wiktionary as Machine-Readable Structured Data, LREC 2022, pp. 1317-1325.
+
+What Guftagu changed: joined the Hindi and Urdu entries of a word, kept at most five meanings for each part of speech, shortened long ones, put the
+labels in plain words, reworded about 55 small words such as pronouns and postpositions, gathered forms under their headwords, worked out some Urdu spellings from the Devanagari, wrote the roman the app's way, and put
+the words said most in the app's recordings first. Entries marked * were added by Guftagu, aren't from Wiktionary, and haven't been checked by a teacher.
+They are under the same licence.
+
+No warranty: the file is offered as it is.

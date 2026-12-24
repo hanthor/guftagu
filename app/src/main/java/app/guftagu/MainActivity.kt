@@ -28,16 +28,23 @@ import java.io.File
 
 class GuftaguApp : Application() {
     val content by lazy { Content { name -> assets.open(name).bufferedReader().use { it.readText() } } }
+    val dictionary = lazy { Dictionary(assets.open("dictionary/words.tsv").bufferedReader().use { it.readText() }) }
     val words by lazy { Words(assets.open("urdu.txt").bufferedReader().use { it.readText() }) }
     /** How packs are fetched; tests put their own here. */
-    var fetch: (String) -> java.io.InputStream = Packs::https
+    var fetch: (String) -> java.io.InputStream = ::https
     val packs by lazy { Packs(File(filesDir, "packs"), { id -> runCatching { assets.open("times/$id.txt").bufferedReader().use { it.readText() } }.getOrNull() }) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
     private fun net() = getSystemService(android.net.ConnectivityManager::class.java)
     val downloads by lazy {
         val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()
-        Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known,
+        Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known, titles = runCatching { assets.open("titles.txt").bufferedReader().use { it.readText() } }.getOrNull(),
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
             .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
+    }
+    /** Where votes on recordings go; tests put their own here before anything asks. */
+    var votesAt = VOTES
+    val post by lazy {
+        val file = File(noBackupFilesDir, "votes.json")
+        Post(Votes(runCatching { file.readText() }.getOrNull()) { json -> runCatching { AtomicFile(file).run { val o = startWrite(); try { o.write(json.encodeToByteArray()); finishWrite(o) } catch (e: Exception) { failWrite(o) } } } }, store) { votesAt }
     }
     /** The date, as days since 1970; tests put their own here to live through many. */
     var today: () -> Long = ::deviceDay
@@ -60,6 +67,7 @@ class MainActivity : ComponentActivity() {
     private lateinit var listener: Listener
     private lateinit var voiceNote: VoiceNote
     private lateinit var clips: ClipPlayer
+    internal lateinit var env: Env
     /** Where a tapped notification leads, until the screen has gone there. */
     private var asked by mutableStateOf<String?>(null)
 
@@ -76,7 +84,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val set = app.store.settings
             val urduScript = set.urduOnly && !set.appInHi
-            CompositionLocalProvider(LocalSpeaker provides speaker, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
+            CompositionLocalProvider(LocalSpeaker provides speaker, LocalClips provides clips, LocalTongue provides Tongue(app.words, set.urduOnly, set.appInHi),
                 LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr) { GuftaguTheme {
                 // The pages open now, one on top of the other; none is the home tabs.
                 var trail by rememberSaveable { mutableStateOf("") }
@@ -84,21 +92,22 @@ class MainActivity : ComponentActivity() {
                 val route = trail.substringAfterLast('\n')
                 val go = { to: String -> trail = if (trail.isEmpty()) to else "$trail\n$to" }
                 val env = remember {
-                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, ::withMic) {
+                    Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, app.dictionary, ::withMic) {
                         speaker.stop(); clips.stop()
                         // A page starts afresh next time; the one beneath is as it was left.
                         held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
-                    }
+                    }.also { this@MainActivity.env = it }
                 }
                 LaunchedEffect(asked) {
                     val to = asked ?: return@LaunchedEffect
+                    env.asked.clear()
                     speaker.stop(); clips.stop()
                     held.removeState(trail)
                     if (to == "progress") { env.tab = 3; trail = "" } else trail = to
                     asked = null
                 }
-                env.word?.let { WordDialog(env, it) }
-                CompositionLocalProvider(LocalAsk provides { w -> speaker.stop(); clips.stop(); env.word = w }) {
+                CompositionLocalProvider(LocalAsk provides env::ask) {
+                env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
                 if (!app.store.settings.welcomed) Welcome(env) { app.store.update { it.copy(welcomed = true) } }
                 else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
                 else {
@@ -116,13 +125,19 @@ class MainActivity : ComponentActivity() {
                             "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                             "course" -> CourseScreen(env, go)
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
+                            "word" -> WordScreen(env, arg)
                             "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
-                            "library" -> LibraryScreen(env, arg, go)
+                            "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
+                            "all" -> LibraryScreen(env, arg, go)
+                            "look" -> LookUpScreen(env)
                             "places" -> PlacesScreen(env)
                             "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                             "letters" -> LettersScreen(env, Script.valueOf(arg))
                             "lines" -> LinesScreen(env, Script.valueOf(arg))
-                            "topic" -> TopicScreen(env, arg.toInt())
+                            "topic" -> TopicScreen(env, arg.toInt(), go)
+                            "tell" -> TellScreen(env, app.store.told[arg.toIntOrNull()], go)
+                            "told" -> ToldScreen(env, arg.toInt(), go)
+                            "tellings" -> TellingsScreen(env, go)
                             "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                         }
                     }
@@ -151,6 +166,7 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         val app = application as GuftaguApp
         app.store.settings.let { app.downloads.wake(it.keepUp, it.placesOff) }
+        app.post.go()
     }
 
     override fun onResume() {

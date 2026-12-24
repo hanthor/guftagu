@@ -584,7 +584,7 @@ Understand for good | پکی طرح سمجھتے ہیں | पक्की तर
 Can say for good | پکی طرح بول سکتے ہیں | पक्की तरह बोल सकते हैं
 “For good” means you're likely to still know it three weeks from now. | پکی طرح کا مطلب ہے کہ تین ہفتے بعد بھی یاد رہنے کی امید ہے۔ | पक्की तरह का मतलब है कि तीन हफ़्ते बाद भी याद रहने की उम्मीद है।
 Settings | سیٹنگ | सेटिंग
-New phrases a day | روز کے نئے جملے | रोज़ के नए जुमले
+New phrases and words a day | روز کے نئے جملے اور لفظ | रोज़ के नए जुमले और लफ़्ज़
 Voice | آواز | आवाज़
 Urdu first | پہلے اردو | पहले उर्दू
 Hindi first | پہلے ہندی | पहले हिंदी
@@ -664,6 +664,7 @@ The library can't be reached right now. | ابھی کتب خانے تک نہیں
 Tap again to remove | ہٹانے کے لیے پھر چھوئیے | हटाने के लिए फिर छुइए
 Remove | ہٹائیے | हटाइए
 The microphone isn't allowed. Turn it on in the phone's app settings. | مائک کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | माइक की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
+Speech check isn't allowed. Turn it on in the phone's app settings. | بولی پرکھنے کی اجازت نہیں ہے۔ فون کی سیٹنگ میں اجازت دیجیے۔ | बोली परखने की इजाज़त नहीं है। फ़ोन की सेटिंग में इजाज़त दीजिए।
 One moment… | ایک لمحہ… | एक लम्हा…
 Today | آج | आज
 Library | کتب خانہ | कुतुबख़ाना
@@ -920,7 +921,7 @@ Dots for Urdu sounds | اردو آوازوں کے نقطے | उर्दू आ
 Half letters | آدھے حرف | आधे हर्फ़
 R in disguise | بھیس بدلا ہوا ر | भेस बदला हुआ र
 Reading the street | سڑک پر پڑھنا | सड़क पर पढ़ना
-Every letter carries a short a. At the end of a word it falls silent, so नमक is namak. | ہر حرف کے ساتھ زبر کی آواز ہوتی ہے۔ لفظ کے آخر میں وہ چپ ہو جاتی ہے، جیسے नमक میں۔ | हर हर्फ़ के साथ छोटे अ की आवाज़ होती है। लफ़्ज़ के आख़िर में वह चुप हो जाती है, जैसे नमक में।
+Letters hang from a line. In a word their lines join into one: न म क becomes नमक. Every letter carries a short a, but the last one is silent, so नमक is namak. | حرف ایک لکیر سے لٹکتے ہیں۔ لفظ میں ان کی لکیریں مل کر ایک ہو جاتی ہیں: न म क مل کر नमक بنتا ہے۔ ہر حرف کے ساتھ زبر کی آواز ہوتی ہے، مگر آخری حرف چپ رہتا ہے۔ | हर्फ़ एक लकीर से लटकते हैं। लफ़्ज़ में उनकी लकीरें मिलकर एक हो जाती हैं: न म क मिलकर नमक बनता है। हर हर्फ़ के साथ छोटे अ की आवाज़ होती है, मगर आख़िरी हर्फ़ चुप रहता है।
 At the start of a word a vowel has a letter of its own. Elsewhere it is only a sign on the letter before it. | لفظ کے شروع میں سُر کا اپنا حرف ہوتا ہے۔ باقی جگہ وہ پچھلے حرف پر بس ایک نشان ہے۔ | लफ़्ज़ के शुरू में स्वर का अपना हर्फ़ होता है। बाक़ी जगह वह पिछले हर्फ़ पर बस एक निशान है।
 The sign for short i is written before its letter but read after it. | چھوٹی اِ کا نشان حرف سے پہلے لکھا جاتا ہے، مگر بعد میں پڑھا جاتا ہے۔ | छोटी इ का निशान हर्फ़ से पहले लिखा जाता है, मगर बाद में पढ़ा जाता है।
 These signs hang below their letter. On र they sit at its side: रु, रू. | یہ نشان حرف کے نیچے لگتے ہیں۔ र کے ساتھ یہ پہلو میں آتے ہیں: रु، रू۔ | ये निशान हर्फ़ के नीचे लगते हैं। र के साथ ये पहलू में आते हैं: रु, रू।
@@ -1058,9 +1059,8 @@ Too hard | بہت مشکل | बहुत मुश्किल
 This one was hard last time. See how much more you catch now. | پچھلی بار یہ مشکل لگی تھی۔ دیکھیے، اب کتنا زیادہ سمجھ آتا ہے۔ | पिछली बार यह मुश्किल लगी थी। देखिए, अब कितना ज़्यादा समझ आता है।
 Something's wrong with this one | اس میں کچھ خرابی ہے | इसमें कुछ ख़राबी है
 What's wrong with it? | اس میں کیا خرابی ہے؟ | इसमें क्या ख़राबी है?
-It will be hidden on this phone. You can bring it back at the end of More recordings. | یہ اس فون پر چھپ جائے گی۔ مزید ریکارڈنگ کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। मज़ीद रिकॉर्डिंग के आख़िर से इसे वापस ला सकते हैं।
+It will be hidden on this phone. You can bring it back at the end of the Library's first page. | یہ اس فون پر چھپ جائے گی۔ کتب خانے کے پہلے صفحے کے آخر سے اسے واپس لا سکتے ہیں۔ | यह इस फ़ोन पर छिप जाएगी। कुतुबख़ाने के पहले सफ़हे के आख़िर से इसे वापस ला सकते हैं।
 The sound is bad | آواز خراب ہے | आवाज़ ख़राब है
-The words are wrong | لفظ غلط لکھے ہیں | लफ़्ज़ ग़लत लिखे हैं
 It isn't suitable | یہ مناسب نہیں ہے | यह मुनासिब नहीं है
 Recordings you've hidden | آپ کی چھپائی ہوئی ریکارڈنگ | आपकी छिपाई हुई रिकॉर्डिंग
 Bring back | واپس لائیے | वापस लाइए
@@ -1073,7 +1073,6 @@ Send to the makers | بنانے والوں کو بھیجیے | बनाने �
 Send to the makers opens GitHub with this filled in. You need an account there, and anyone can see it with your GitHub name. It isn't sent until you submit it. | بنانے والوں کو بھیجنے کے لیے گِٹ ہب کھلے گا، جہاں یہ سب پہلے سے لکھا ہوگا۔ وہاں آپ کا اکاؤنٹ ہونا چاہیے، اور اسے کوئی بھی آپ کے گِٹ ہب والے نام کے ساتھ دیکھ سکتا ہے۔ جب تک آپ وہاں خود نہ بھیجیں، کچھ نہیں جاتا۔ | बनाने वालों को भेजने के लिए गिटहब खुलेगा, जहाँ यह सब पहले से लिखा होगा। वहाँ आपका अकाउंट होना चाहिए, और इसे कोई भी आपके गिटहब वाले नाम के साथ देख सकता है। जब तक आप वहाँ ख़ुद न भेजें, कुछ नहीं जाता।
 GitHub gets only the first 120 lines, faults first. Share sends them all. | گِٹ ہب پر صرف پہلی 120 سطریں جاتی ہیں، خرابیاں سب سے پہلے۔ ”بھیجیے“ سے سب جاتی ہیں۔ | गिटहब पर सिर्फ़ पहली 120 सतरें जाती हैं, ख़राबियाँ सबसे पहले। “भेजिए” से सब जाती हैं।
 This is all it says | اس میں بس یہی لکھا ہے | इसमें बस यही लिखा है
-Each recording's number, how it felt, your first answers and any fault. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب اور کوئی خرابی۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब और कोई ख़राबी। नाम, आवाज़ या तारीख़ नहीं।
 Privacy | رازداری | राज़दारी
 No account, no ads and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
 Privacy policy | رازداری کی پالیسی | राज़दारी की पॉलिसी
@@ -1138,7 +1137,6 @@ History and language | تاریخ اور زبان | तारीख़ और �
 Other subjects still come up, so that you hear a bit of everything. | دوسری باتیں بھی آتی رہیں گی، تاکہ تھوڑا تھوڑا سب کچھ سنیں۔ | दूसरी बातें भी आती रहेंगी, ताकि थोड़ा-थोड़ा सब कुछ सुनें।
 Last things | آخری باتیں | आख़िरी बातें
 You can change all of this in Progress. | یہ سب «ترقی» میں بدل سکتے ہیں۔ | यह सब “तरक़्क़ी” में बदल सकते हैं।
-Level, reading and interests | آپ کی سطح، پڑھائی اور پسند | आपकी सतह, पढ़ाई और पसंद
 Change your answers from the start | شروع کے جواب بدلیے | शुरू के जवाब बदलिए
 Make it yours | اسے اپنا بنائیے | इसे अपना बनाइए
 Five quick questions about your level, your reading and your interests, and Today will suit you better. | آپ کی سطح، پڑھائی اور پسند پر پانچ چھوٹے سوال، پھر آج کی مشق آپ کے حساب سے ہوگی۔ | आपकी सतह, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज की मश्क़ आपके हिसाब से होगी।
@@ -1156,12 +1154,10 @@ Hindi script | دیوناگری | देवनागरी
 Lesson %d | سبق %d | सबक़ %d
 Phrases come back just before you'd forget them. | جملے بھولنے سے ذرا پہلے لوٹ آتے ہیں۔ | जुमले भूलने से ज़रा पहले लौट आते हैं।
 Words you already know by ear, a few letters at a time. No reading needed to start. | جو لفظ کانوں کو یاد ہیں، انہیں پہچاننا، ہر بار دو چار حرف۔ شروع کرنے کے لیے پڑھنا آنا ضروری نہیں۔ | जो लफ़्ज़ कानों को याद हैं, उन्हें पहचानना, हर बार दो-चार हर्फ़। शुरू करने के लिए पढ़ना आना ज़रूरी नहीं।
-Someone really talking, chosen for your level. | کوئی سچ مچ بات کر رہا ہے، آپ کی سطح کے حساب سے۔ | कोई सचमुच बात कर रहा है, आपकी सतह के हिसाब से।
 Answer aloud before you look. That's what makes it stick. | دیکھنے سے پہلے زور سے جواب دیجیے۔ اسی سے بات یاد رہتی ہے۔ | देखने से पहले ज़ोर से जवाब दीजिए। इसी से बात याद रहती है।
 The same story three times, so that it comes more easily. | ایک ہی بات تین بار، تاکہ زبان کھل جائے۔ | एक ही बात तीन बार, ताकि ज़बान खुल जाए।
 Listen first, and then see how it's written. | پہلے سنیے، پھر دیکھیے کہ کیسے لکھا جاتا ہے۔ | पहले सुनिए, फिर देखिए कि कैसे लिखा जाता है।
 # A word in real talk
-Press and hold any word to hear other people say it. | کسی بھی لفظ کو دبائے رکھیے، تو اور لوگوں سے بھی سن سکیں گے۔ | किसी भी लफ़्ज़ को दबाए रखिए, तो और लोगों से भी सुन सकेंगे।
 Real people saying it, in one recording | اصلی لوگ یہ لفظ یوں بولتے ہیں، ایک ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, एक रिकॉर्डिंग में
 Real people saying it, in %d recordings | اصلی لوگ یہ لفظ یوں بولتے ہیں، %d ریکارڈنگ میں | असली लोग यह लफ़्ज़ यूँ बोलते हैं, %d रिकॉर्डिंग में
 Other examples | اور مثالیں | और मिसालें
@@ -1173,3 +1169,309 @@ The Devanagari and roman here were made by machine and can be wrong in places. |
 
 # Words in real recordings
 From the word | اسی لفظ سے | इसी लफ़्ज़ से
+# Poor recordings and votes
+It sounds read out | لگتا ہے پڑھ کر سنایا جا رہا ہے | लगता है पढ़कर सुनाया जा रहा है
+Too slow or too clear | بہت آہستہ یا بہت صاف صاف | बहुत आहिस्ता या बहुत साफ़-साफ़
+The words don't match | لکھے ہوئے لفظ میل نہیں کھاتے | लिखे हुए लफ़्ज़ मेल नहीं खाते
+It's cut off | بیچ میں کٹ گئی ہے | बीच में कट गई है
+How did they sound? | بولنے والا کیسا لگا؟ | बोलने वाला कैसा लगा?
+Think of the voice, not of how hard it was. It helps the app choose better recordings for you. | صرف بولنے کا انداز دیکھیے، مشکل آسان نہیں۔ اس سے آپ کے لیے بہتر ریکارڈنگ چنی جائے گی۔ | सिर्फ़ बोलने का अंदाज़ देखिए, मुश्किल-आसान नहीं। इससे आपके लिए बेहतर रिकॉर्डिंग चुनी जाएगी।
+Just talking | بس باتیں کر رہے تھے | बस बातें कर रहे थे
+A bit stiff | تھوڑا بناوٹی سا | थोड़ा बनावटी सा
+Reading aloud | پڑھ کر سنا رہے تھے | पढ़कर सुना रहे थे
+Skip this | رہنے دیجیے | रहने दीजिए
+Each recording's number, how it felt, your first answers, any fault, and how they sounded if you said. No name, voice or dates. | ہر ریکارڈنگ کا نمبر، وہ کیسی لگی، آپ کے پہلے جواب، کوئی خرابی، اور آپ نے بتایا ہو تو بولنے کا انداز۔ نام، آواز یا تاریخ نہیں۔ | हर रिकॉर्डिंग का नंबर, वह कैसी लगी, आपके पहले जवाब, कोई ख़राबी, और आपने बताया हो तो बोलने का अंदाज़। नाम, आवाज़ या तारीख़ नहीं।
+Vote on the recordings | ریکارڈنگ پر اپنی رائے دیجیے | रिकॉर्डिंग पर अपनी राय दीजिए
+Your answers are sent as you practise, and the ones people like come first. | آپ مشق کرتے ہیں تو آپ کے جواب چلے جاتے ہیں، اور جو ریکارڈنگ لوگوں کو اچھی لگیں وہ پہلے آتی ہیں۔ | आप मश्क़ करते हैं तो आपके जवाब चले जाते हैं, और जो रिकॉर्डिंग लोगों को अच्छी लगें वे पहले आती हैं।
+Sends your answers about each recording, so that everyone gets better ones. You'll see what is sent before it starts. | ہر ریکارڈنگ کے بارے میں آپ کے جواب بھیجتا ہے، تاکہ سب کو بہتر ریکارڈنگ ملے۔ پہلے آپ کو دکھایا جائے گا کہ کیا کیا جاتا ہے۔ | हर रिकॉर्डिंग के बारे में आपके जवाब भेजता है, ताकि सबको बेहतर रिकॉर्डिंग मिले। पहले आपको दिखाया जाएगा कि क्या-क्या जाता है।
+One recording is set aside, because listeners found something wrong with it. | ایک ریکارڈنگ الگ رکھی ہے، کیونکہ سننے والوں کو اس میں خرابی لگی۔ | एक रिकॉर्डिंग अलग रखी है, क्योंकि सुनने वालों को उसमें ख़राबी लगी।
+%d recordings are set aside, because listeners found something wrong with them. | %d ریکارڈنگ الگ رکھی ہیں، کیونکہ سننے والوں کو ان میں خرابی لگی۔ | %d रिकॉर्डिंग अलग रखी हैं, क्योंकि सुनने वालों को उनमें ख़राबी लगी।
+Delete what I sent | میرا بھیجا ہوا مٹا دیجیے | मेरा भेजा हुआ मिटा दीजिए
+Tap again to delete and stop | مٹانے اور بند کرنے کے لیے پھر دبائیے | मिटाने और बंद करने के लिए फिर दबाइए
+What you sent will be deleted as soon as the phone can reach the service. | انٹرنیٹ ملتے ہی آپ کا بھیجا ہوا مٹا دیا جائے گا۔ | इंटरनेट मिलते ही आपका भेजा हुआ मिटा दिया जाएगा।
+What you sent has been deleted. | آپ کا بھیجا ہوا مٹا دیا گیا ہے۔ | आपका भेजा हुआ मिटा दिया गया है।
+Send your answers? | آپ کے جواب بھیجیں؟ | आपके जवाब भेजें?
+Yes, send them | جی ہاں، بھیجیے | जी हाँ, भेजिए
+From now on, for each recording you hear, the app will send: | اب سے، آپ جو ریکارڈنگ سنیں گے، اس کے بارے میں یہ باتیں بھیجی جائیں گی: | अब से, आप जो रिकॉर्डिंग सुनेंगे, उसके बारे में ये बातें भेजी जाएँगी:
+The recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it | ریکارڈنگ کا نمبر، اور آپ نے کیا بتایا: کتنی مشکل تھی، بولنے والا کیسا لگا، اور کوئی خرابی | रिकॉर्डिंग का नंबर, और आपने क्या बताया: कितनी मुश्किल थी, बोलने वाला कैसा लगा, और कोई ख़राबी
+How many first answers were right, whether you finished, and how often you played it | پہلی بار میں کتنے جواب ٹھیک تھے، ریکارڈنگ پوری کی یا نہیں، اور کتنی بار سنی | पहली बार में कितने जवाब ठीक थे, रिकॉर्डिंग पूरी की या नहीं, और कितनी बार सुनी
+The level you gave at the start, from 1 to 4 | شروع میں بتائی ہوئی آپ کی سطح، 1 سے 4 تک | शुरू में बताई हुई आपकी सतह, 1 से 4 तक
+A random number made for this phone, so that each vote counts once and can be deleted | اس فون کے لیے یوں ہی بنا ہوا ایک نمبر، تاکہ ہر رائے ایک ہی بار گنی جائے اور مٹائی بھی جا سکے | इस फ़ोन के लिए यूँ ही बना हुआ एक नंबर, ताकि हर राय एक ही बार गिनी जाए और मिटाई भी जा सके
+Never your voice, your sentences, your name or your other practice. | آپ کی آواز، آپ کے جملے، آپ کا نام یا باقی مشق کبھی نہیں۔ | आपकी आवाज़, आपके जुमले, आपका नाम या बाक़ी मश्क़ कभी नहीं।
+It goes to a small service of ours, kept at Cloudflare. They see your internet address, as any website does. We don't store it. Once a day the app also fetches what others said. | یہ ہماری ایک چھوٹی سی سروس کو جاتا ہے، جو کلاؤڈ فلیئر پر ہے۔ ہر ویب سائٹ کی طرح انہیں آپ کا انٹرنیٹ پتا دکھتا ہے۔ ہم اسے محفوظ نہیں کرتے۔ دن میں ایک بار ایپ یہ بھی لے آتی ہے کہ اوروں نے کیا کہا۔ | यह हमारी एक छोटी सी सर्विस को जाता है, जो क्लाउडफ़्लेयर पर है। हर वेबसाइट की तरह उन्हें आपका इंटरनेट पता दिखता है। हम उसे महफ़ूज़ नहीं करते। दिन में एक बार ऐप यह भी ले आती है कि औरों ने क्या कहा।
+You can stop, or delete what you sent, whenever you like. | آپ جب چاہیں اسے بند کر سکتے ہیں، یا بھیجا ہوا مٹا سکتے ہیں۔ | आप जब चाहें इसे बंद कर सकते हैं, या भेजा हुआ मिटा सकते हैं।
+New letters: | نئے حرف: | नए हर्फ़:
+The Urdu script here was made by machine and can be wrong in places. | یہاں کی اردو لکھائی مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की उर्दू लिखाई मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+The Urdu script and roman here were made by machine and can be wrong in places. | یہاں کی اردو لکھائی اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की उर्दू लिखाई और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+# My words
+Press and hold any word to keep it, or to hear other people say it. | کوئی لفظ دبائے رکھیے: اسے یاد کے لیے رکھ لیجیے، یا سنیے کہ دوسرے لوگ اسے کیسے بولتے ہیں۔ | कोई लफ़्ज़ दबाए रखिए: उसे याद के लिए रख लीजिए, या सुनिए कि दूसरे लोग उसे कैसे बोलते हैं।
+My words | میرے لفظ | मेरे लफ़्ज़
+Words kept | رکھے ہوئے لفظ | रखे हुए लफ़्ज़
+Keep this word | یہ لفظ رکھ لیجیے | यह लफ़्ज़ रख लीजिए
+Kept in My words. | یہ لفظ «میرے لفظ» میں رکھا ہے۔ | यह लफ़्ज़ “मेरे लफ़्ज़” में रखा है।
+See my words | میرے لفظ دیکھیے | मेरे लफ़्ज़ देखिए
+No words yet | ابھی کوئی لفظ نہیں | अभी कोई लफ़्ज़ नहीं
+Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا جملے میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या जुमले में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
+%d words you kept. They come back in Recall, a few a day. | آپ کے رکھے ہوئے لفظ: %d۔ روز کچھ لفظ «یاد کیجیے» میں واپس آتے ہیں۔ | आपके रखे हुए लफ़्ज़: %d। रोज़ कुछ लफ़्ज़ “याद कीजिए” में वापस आते हैं।
+The word you kept. It comes back in Recall. | آپ کا رکھا ہوا لفظ۔ یہ «یاد کیجیے» میں واپس آتا ہے۔ | आपका रखा हुआ लफ़्ज़। यह “याद कीजिए” में वापस आता है।
+Comes back tomorrow | کل پھر آئے گا | कल फिर आएगा
+Comes back in %d days | %d دن بعد پھر آئے گا | %d दिन बाद फिर आएगा
+Ready in Recall | آج دہرانے کے لیے تیار ہے | आज दोहराने के लिए तैयार है
+Waiting for its turn in Recall | اپنی باری کا انتظار کر رہا ہے | अपनी बारी का इंतज़ार कर रहा है
+Waiting: new cards are turned off in Progress | ابھی رکا ہے: ترقی کے صفحے میں روز کے نئے لفظ صفر ہیں | अभी रुका है: तरक़्क़ी के सफ़हे में रोज़ के नए लफ़्ज़ सिफ़र हैं
+A word you kept | آپ کا رکھا ہوا لفظ | आपका रखा हुआ लफ़्ज़
+Where you met it | یہ لفظ کہاں ملا تھا | यह लफ़्ज़ कहाँ मिला था
+What it means | اس کا مطلب | इसका मतलब
+You wrote | آپ نے لکھا تھا | आपने लिखा था
+The whole line, in simpler words | پوری بات آسان لفظوں میں | पूरी बात आसान लफ़्ज़ों में
+Show it in simple words | آسان لفظوں میں دکھائیے | आसान लफ़्ज़ों में दिखाइए
+Show the English | انگریزی میں دکھائیے | अंग्रेज़ी में दिखाइए
+Guess from the line first. Then check. | پہلے جملے سے اندازہ لگائیے۔ پھر دیکھیے۔ | पहले जुमले से अंदाज़ा लगाइए। फिर देखिए।
+The app has no meaning for this word on its own. This may help: | ایپ کے پاس اکیلے اس لفظ کا مطلب نہیں ہے۔ شاید اس سے مدد ملے: | ऐप के पास अकेले इस लफ़्ज़ का मतलब नहीं है। शायद इससे मदद मिले:
+The app has no meaning for this word yet. Guess from the line, or look it up. | ایپ کے پاس ابھی اس لفظ کا مطلب نہیں ہے۔ جملے سے اندازہ لگائیے، یا کہیں اور دیکھ لیجیے۔ | ऐप के पास अभी इस लफ़्ज़ का मतलब नहीं है। जुमले से अंदाज़ा लगाइए, या कहीं और देख लीजिए।
+It's part of | یہ اس کا حصہ ہے | यह इसका हिस्सा है
+The whole line means | پوری بات کا مطلب | पूरी बात का मतलब
+The line you met it in means | جس جملے میں یہ ملا تھا، اس کا مطلب | जिस जुमले में यह मिला था, उसका मतलब
+The line you met it in, in simpler words | جس جملے میں یہ ملا تھا، آسان لفظوں میں | जिस जुमले में यह मिला था, आसान लफ़्ज़ों में
+The same word in a phrase | یہی لفظ ایک جملے میں | यही लफ़्ज़ एक जुमले में
+Look it up | کہیں اور دیکھیے | कहीं और देखिए
+In another app | کسی اور ایپ میں | किसी और ऐप में
+On Wiktionary | وکشنری پر | विक्षनरी पर
+This opens outside Guftagu and passes on this one word. | یہ گفتگو سے باہر کھلے گا، اور صرف یہی ایک لفظ وہاں جائے گا۔ | यह गुफ़्तगू से बाहर खुलेगा, और सिर्फ़ यही एक लफ़्ज़ वहाँ जाएगा।
+Write a meaning myself | مطلب خود لکھیے | मतलब ख़ुद लिखिए
+Change my meaning | لکھا ہوا مطلب بدلیے | लिखा हुआ मतलब बदलिए
+What it means, in any language | اس کا مطلب، کسی بھی زبان میں | इसका मतलब, किसी भी ज़बान में
+Save it | محفوظ کیجیے | महफ़ूज़ कीजिए
+Show the word | لفظ دکھائیے | लफ़्ज़ दिखाइए
+Did you remember it? | یاد آیا؟ | याद आया?
+Did you know what it means? | مطلب یاد تھا؟ | मतलब याद था?
+Your own sentence. Which word is missing? | آپ کا اپنا جملہ۔ کون سا لفظ غائب ہے؟ | आपका अपना जुमला। कौन सा लफ़्ज़ ग़ायब है?
+Your own sentence | آپ کا اپنا جملہ | आपका अपना जुमला
+Hear my sentence | میرا جملہ سنیے | मेरा जुमला सुनिए
+Listen to the line you met it in. What does it mean there? | وہ جملہ سنیے جس میں یہ لفظ ملا تھا۔ وہاں اس کا کیا مطلب ہے؟ | वह जुमला सुनिए जिसमें यह लफ़्ज़ मिला था। वहाँ इसका क्या मतलब है?
+Now someone else says it. What does it mean? | اب کوئی اور یہی لفظ بول رہا ہے۔ اس کا کیا مطلب ہے؟ | अब कोई और यही लफ़्ज़ बोल रहा है। इसका क्या मतलब है?
+Listen once more. What does it mean? | ایک بار پھر سنیے۔ اس کا کیا مطلب ہے؟ | एक बार फिर सुनिए। इसका क्या मतलब है?
+What does it mean? | اس کا کیا مطلب ہے؟ | इसका क्या मतलब है?
+And someone else saying it | اور کسی دوسرے کی زبان سے | और किसी दूसरे की ज़बान से
+This recording isn't on the phone any more. | یہ ریکارڈنگ اب فون میں نہیں ہے۔ | यह रिकॉर्डिंग अब फ़ोन में नहीं है।
+Keep my sentence | میرا جملہ رکھ لیجیے | मेरा जुमला रख लीजिए
+Use this word to say something true about your own life. | اس لفظ سے اپنی زندگی کی کوئی سچی بات کہیے۔ | इस लफ़्ज़ से अपनी ज़िंदगी की कोई सच्ची बात कहिए।
+Something you did this week, someone you know, or something you like. It comes back tomorrow in place of the line. | اس ہفتے کی کوئی بات، کوئی جاننے والا، یا کوئی پسند کی چیز۔ کل پہلے جملے کی جگہ آپ کا جملہ آئے گا۔ | इस हफ़्ते की कोई बात, कोई जानने वाला, या कोई पसंद की चीज़। कल पहले जुमले की जगह आपका जुमला आएगा।
+Write it, in any script | لکھیے، کسی بھی لکھاوٹ میں | लिखिए, किसी भी लिखावट में
+Or say it | یا بول دیجیے | या बोल दीजिए
+Say it again | پھر سے بولیے | फिर से बोलिए
+Leave out the recording | ریکارڈنگ ہٹا دیجیے | रिकॉर्डिंग हटा दीजिए
+Your recording stays on this phone. | آپ کی ریکارڈنگ اسی فون میں رہتی ہے۔ | आपकी रिकॉर्डिंग इसी फ़ोन में रहती है।
+Once you know a word, using it about your own life helps it stay. | لفظ یاد ہو جائے تو اسے اپنی بات میں استعمال کیجیے، پھر وہ نہیں بھولتا۔ | लफ़्ज़ याद हो जाए तो उसे अपनी बात में इस्तेमाल कीजिए, फिर वह नहीं भूलता।
+Make a sentence | جملہ بنائیے | जुमला बनाइए
+Change it | بدلیے | बदलिए
+Remove this word | یہ لفظ ہٹا دیجیے | यह लफ़्ज़ हटा दीजिए
+Remove this word? | یہ لفظ ہٹا دیں؟ | यह लफ़्ज़ हटा दें?
+Your meaning, your sentence and its recording go too. | آپ کا لکھا مطلب، آپ کا جملہ اور اس کی ریکارڈنگ بھی ہٹ جائے گی۔ | आपका लिखा मतलब, आपका जुमला और उसकी रिकॉर्डिंग भी हट जाएगी।
+# Tell me about your day
+Tell me about your day | اپنے دن کا حال سنائیے | अपने दिन का हाल सुनाइए
+Talk for a minute or two, listen back, and get help from any AI assistant if you like. | ایک دو منٹ بولیے، پھر خود کو سنیے، اور چاہیں تو کسی اے آئی مددگار سے مدد لیجیے۔ | एक-दो मिनट बोलिए, फिर ख़ुद को सुनिए, और चाहें तो किसी एआई मददगार से मदद लीजिए।
+Start talking | بولنا شروع کیجیے | बोलना शुरू कीजिए
+Recordings of you | آپ کی ریکارڈنگ | आपकी रिकॉर्डिंग
+Say it again? | پھر سے سنائیں گے؟ | फिर से सुनाएँगे?
+You talked about this last time. Tell it once more, and then hear both. | پچھلی بار آپ نے یہ سنایا تھا۔ ایک بار پھر سنائیے، پھر دونوں کو سنیے۔ | पिछली बार आपने यह सुनाया था। एक बार फिर सुनाइए, फिर दोनों को सुनिए।
+Tell it again | پھر سے سنائیے | फिर से सुनाइए
+Nothing was recorded. Try again, and check that no other app is using the microphone. | کچھ ریکارڈ نہیں ہوا۔ پھر کوشش کیجیے، اور دیکھ لیجیے کہ کوئی اور ایپ مائیک استعمال نہ کر رہی ہو۔ | कुछ रिकॉर्ड नहीं हुआ। फिर कोशिश कीजिए, और देख लीजिए कि कोई और ऐप माइक इस्तेमाल न कर रही हो।
+Last time you talked for %s. Tell it again, as if to someone new. | پچھلی بار آپ %s بولے تھے۔ پھر سے سنائیے، جیسے کسی نئے آدمی کو سنا رہے ہوں۔ | पिछली बार आप %s बोले थे। फिर से सुनाइए, जैसे किसी नए आदमी को सुना रहे हों।
+A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on. | ایک دو منٹ کافی ہیں۔ کوئی لفظ نہ آئے تو بات کسی اور طرح کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | एक-दो मिनट काफ़ी हैं। कोई लफ़्ज़ न आए तो बात किसी और तरह कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।
+Your words, if they fit | آپ کے لفظ، اگر کہیں آ سکیں | आपके लफ़्ज़, अगर कहीं आ सकें
+The recording stays on this phone until you delete it. | ریکارڈنگ اسی فون میں رہے گی، جب تک آپ اسے نہ مٹائیں۔ | रिकॉर्डिंग इसी फ़ोन में रहेगी, जब तक आप उसे न मिटाएँ।
+subah-subah | صبح صبح | सुबह-सुबह
+uske baad | اس کے بعد | उसके बाद
+itne mein | اتنے میں | इतने में
+mazedaar baat yeh thi ki | مزے دار بات یہ تھی کہ | मज़ेदार बात यह थी कि
+Listen back | خود کو سنیے | ख़ुद को सुनिए
+Write down what I said | میں نے جو کہا، اسے لکھیے | मैंने जो कहा, उसे लिखिए
+The first time | پہلی بار | पहली बार
+This time | اس بار | इस बार
+What you said | آپ نے کیا کہا | आपने क्या कहा
+Tap one of these as you hear it. | سنتے ہوئے جہاں ایسا ہو، وہاں ان میں سے ایک کو چھوئیے۔ | सुनते हुए जहाँ ऐसा हो, वहाँ इनमें से एक को छुइए।
+I got stuck | یہاں اٹکنا ہوا | यहाँ अटकना हुआ
+I used English | یہاں انگریزی آ گئی | यहाँ अंग्रेज़ी आ गई
+Listen for what came more easily this time, and for one thing you'd still say better. | سنیے کہ اس بار کیا آسانی سے آیا، اور کون سی ایک بات اور اچھی طرح کہی جا سکتی ہے۔ | सुनिए कि इस बार क्या आसानी से आया, और कौन सी एक बात और अच्छी तरह कही जा सकती है।
+When you said it again | جب پھر سے سنایا | जब फिर से सुनाया
+Tomorrow you can tell it again from the Today page, and hear both. | کل «آج» کے صفحے پر یہی بات پھر سنانے کا موقع ملے گا، پھر دونوں کو سن سکیں گے۔ | कल “आज” के सफ़हे पर यही बात फिर सुनाने का मौक़ा मिलेगा, फिर दोनों को सुन सकेंगे।
+Tell it again to hear both. | پھر سے سنائیے، تو دونوں کو سن سکیں گے۔ | फिर से सुनाइए, तो दोनों को सुन सकेंगे।
+Delete this recording | یہ ریکارڈنگ مٹا دیجیے | यह रिकॉर्डिंग मिटा दीजिए
+Delete this recording? | یہ ریکارڈنگ مٹا دیں؟ | यह रिकॉर्डिंग मिटा दें?
+What you wrote down for it goes too. | اس کے ساتھ لکھی ہوئی بات بھی مٹ جائے گی۔ | इसके साथ लिखी हुई बात भी मिट जाएगी।
+Delete | مٹائیے | मिटाइए
+Make a report | رپورٹ بنائیے | रिपोर्ट बनाइए
+Finish without a report | رپورٹ کے بغیر ختم کیجیے | रिपोर्ट के बग़ैर ख़त्म कीजिए
+Write it the way you said it, mistakes and all, in any script. | جیسے کہا تھا ویسے ہی لکھیے، غلطیوں کے ساتھ، کسی بھی لکھاوٹ میں۔ | जैसे कहा था वैसे ही लिखिए, ग़लतियों के साथ, किसी भी लिखावट में।
+What I said | میں نے کیا کہا | मैंने क्या कहा
+Say a sentence, and the phone writes it | ایک جملہ بولیے، فون لکھ دے گا | एक जुमला बोलिए, फ़ोन लिख देगा
+The phone didn't catch that. Try again, or type it. | فون کو سمجھ نہیں آیا۔ پھر بولیے، یا خود لکھ دیجیے۔ | फ़ोन को समझ नहीं आया। फिर बोलिए, या ख़ुद लिख दीजिए।
+It can't listen to the recording, so say it again a sentence at a time. It may tidy up your mistakes: put them back. The phone's speech service may send your voice to the company that makes it. | فون ریکارڈنگ سے نہیں لکھ سکتا، اس لیے ایک ایک جملہ پھر بولیے۔ وہ آپ کی غلطیاں ٹھیک کر دے تو انہیں ویسا ہی کر دیجیے۔ آواز پہچاننے والی سروس آپ کی آواز اپنی کمپنی کو بھیج سکتی ہے۔ | फ़ोन रिकॉर्डिंग से नहीं लिख सकता, इसलिए एक-एक जुमला फिर बोलिए। वह आपकी ग़लतियाँ ठीक कर दे तो उन्हें वैसा ही कर दीजिए। आवाज़ पहचानने वाली सर्विस आपकी आवाज़ अपनी कंपनी को भेज सकती है।
+Your report | آپ کی رپورٹ | आपकी रिपोर्ट
+Copied. Paste it into the assistant you use. | نقل ہو گئی۔ اب اپنے مددگار میں چپکا دیجیے۔ | नक़ल हो गई। अब अपने मददगार में चिपका दीजिए।
+Nothing on this phone could take it. Copy it instead. | اس فون میں کوئی ایپ اسے نہیں لے سکی۔ اس کی نقل کر لیجیے۔ | इस फ़ोन में कोई ऐप इसे नहीं ले सकी। इसकी नक़ल कर लीजिए।
+Copy | نقل کیجیے | नक़ल कीजिए
+This is all of it. Give it to any AI assistant you like. | پوری رپورٹ یہی ہے۔ جس اے آئی مددگار کو چاہیں، دے دیجیے۔ | पूरी रिपोर्ट यही है। जिस एआई मददगार को चाहें, दे दीजिए।
+Nothing has been sent. Whoever you give it to can read it, so go back and take out anything private first. Your voice isn't in it. Assistants make mistakes too, so don't take every correction as right. | ابھی کچھ نہیں بھیجا گیا۔ جسے دیں گے وہ اسے پڑھ سکے گا، اس لیے نجی باتیں پہلے واپس جا کر ہٹا دیجیے۔ اس میں آپ کی آواز نہیں ہے۔ مددگار سے بھی غلطی ہوتی ہے، اس لیے اس کی ہر بات صحیح مت مانیے۔ | अभी कुछ नहीं भेजा गया। जिसे देंगे वह इसे पढ़ सकेगा, इसलिए निजी बातें पहले वापस जाकर हटा दीजिए। इसमें आपकी आवाज़ नहीं है। मददगार से भी ग़लती होती है, इसलिए उसकी हर बात सही मत मानिए।
+Nothing here yet. | ابھی یہاں کچھ نہیں۔ | अभी यहाँ कुछ नहीं।
+They stay on this phone until you delete them, and phone backups leave them out. | یہ اسی فون میں رہتی ہیں جب تک آپ نہ مٹائیں، اور فون کے بیک اپ میں نہیں جاتیں۔ | ये इसी फ़ोन में रहती हैं जब तक आप न मिटाएँ, और फ़ोन के बैकअप में नहीं जातीं।
+told again | پھر سے سنایا | फिर से सुनाया
+%d days ago | %d دن پہلے | %d दिन पहले
+Keep round 1 and look closer | پہلی بار والی رکھیے اور غور سے سنیے | पहली बार वाली रखिए और ग़ौर से सुनिए
+I'm learning to speak everyday Hindi and Urdu. Please help me say this better. | میں روزمرہ کی ہندی اردو بولنا سیکھ {رہا/رہی} ہوں۔ یہ بات اور اچھی طرح کہنے میں میری مدد کیجیے۔ | मैं रोज़मर्रा की हिंदी-उर्दू बोलना सीख {रहा/रही} हूँ। यह बात और अच्छी तरह कहने में मेरी मदद कीजिए।
+What I was asked: | مجھ سے پوچھا گیا: | मुझसे पूछा गया:
+What I said: | میں نے کہا: | मैंने कहा:
+My phone's speech recognition wrote some of this down and I checked it, so a few mistakes may be the phone's. | اس میں سے کچھ میرے فون نے آواز سن کر لکھا اور میں نے اسے دیکھ لیا، اس لیے کچھ غلطیاں فون کی ہو سکتی ہیں۔ | इसमें से कुछ मेरे फ़ोन ने आवाज़ सुनकर लिखा और मैंने उसे देख लिया, इसलिए कुछ ग़लतियाँ फ़ोन की हो सकती हैं।
+I wrote this down myself from my recording. | یہ میں نے اپنی ریکارڈنگ سے خود لکھا ہے۔ | यह मैंने अपनी रिकॉर्डिंग से ख़ुद लिखा है।
+Listening back, places where I got stuck: %d. Places where I used English: %d. | ریکارڈنگ سننے پر پتا چلا کہ اٹکنا %d بار ہوا اور انگریزی %d بار آئی۔ | रिकॉर्डिंग सुनने पर पता चला कि अटकना %d बार हुआ और अंग्रेज़ी %d बार आई।
+My level: | میری سطح: | मेरा स्तर:
+Words I'm learning: | یہ لفظ میں سیکھ {رہا/رہی} ہوں: | ये लफ़्ज़ मैं सीख {रहा/रही} हूँ:
+How to answer me: | جواب اس طرح دیجیے: | जवाब इस तरह दीजिए:
+Answer in simple, everyday Urdu. | آسان، روزمرہ کی اردو میں جواب دیجیے۔ | आसान, रोज़मर्रा की उर्दू में जवाब दीजिए।
+Answer in simple, everyday Hindi. | آسان، روزمرہ کی ہندی میں جواب دیجیے۔ | आसान, रोज़मर्रा की हिंदी में जवाब दीजिए।
+Answer in simple, everyday language, with the words that Hindi and Urdu share. | آسان، روزمرہ کی زبان میں جواب دیجیے، ان لفظوں میں جو ہندی اور اردو دونوں میں ہیں۔ | आसान, रोज़मर्रा की ज़बान में जवाब दीजिए, उन लफ़्ज़ों में जो हिंदी और उर्दू दोनों में हैं।
+Write in Urdu script. | اردو لکھاوٹ میں لکھیے۔ | उर्दू लिखावट में लिखिए।
+Write in Devanagari. | دیوناگری میں لکھیے۔ | देवनागरी में लिखिए।
+Choose at most three points, the ones that matter most for being understood. Leave out the rest. | زیادہ سے زیادہ تین باتیں چنیے، جو بات سمجھانے کے لیے سب سے ضروری ہوں۔ باقی چھوڑ دیجیے۔ | ज़्यादा से ज़्यादा तीन बातें चुनिए, जो बात समझाने के लिए सबसे ज़रूरी हों। बाक़ी छोड़ दीजिए।
+For each one, give me only a hint first, and let me try to fix it. Show me the right way after I've tried. | ہر بات پر پہلے صرف اشارہ دیجیے، اور مجھے خود ٹھیک کرنے دیجیے۔ صحیح طریقہ میری کوشش کے بعد بتائیے۔ | हर बात पर पहले सिर्फ़ इशारा दीजिए, और मुझे ख़ुद ठीक करने दीजिए। सही तरीक़ा मेरी कोशिश के बाद बताइए।
+If you aren't sure that something is wrong, say so. | اگر یقین نہ ہو کہ کوئی بات غلط ہے، تو صاف کہہ دیجیے۔ | अगर यक़ीन न हो कि कोई बात ग़लत है, तो साफ़ कह दीजिए।
+Don't turn everyday or local speech into bookish language. If people really say it that way, it's right. | روزمرہ کی یا علاقے کی بولی کو کتابی زبان مت بنائیے۔ لوگ سچ مچ ایسے بولتے ہیں تو وہ صحیح ہے۔ | रोज़मर्रा की या इलाक़े की बोली को किताबी ज़बान मत बनाइए। लोग सचमुच ऐसे बोलते हैं तो वह सही है।
+If one of the words I'm learning would have fitted, tell me where. | جو لفظ میں سیکھ {رہا/رہی} ہوں، ان میں سے کوئی کہیں ٹھیک بیٹھتا ہو تو بتائیے کہاں۔ | जो लफ़्ज़ मैं सीख {रहा/रही} हूँ, उनमें से कोई कहीं ठीक बैठता हो तो बताइए कहाँ।
+# The library: titles, order, search and place
+Family | گھر والے | घर वाले
+Love and marriage | محبت اور شادی | मोहब्बत और शादी
+Faith and festivals | مذہب اور تہوار | मज़हब और त्योहार
+%s: only %d recordings so far, so you'll soon have heard them. | %s: ابھی صرف %d ریکارڈنگ ہیں، جلد ہی سب سن لیں گے۔ | %s: अभी सिर्फ़ %d रिकॉर्डिंग हैं, जल्द ही सब सुन लेंगे।
+Which place do you want to hear most? | کہاں کے لوگوں کو سب سے زیادہ سننا چاہیں گے؟ | कहाँ के लोगों को सबसे ज़्यादा सुनना चाहेंगे?
+You'll hear more from there, but other places too. The numbers are how many recordings there are. | وہاں کے لوگ زیادہ آئیں گے، مگر اور جگہوں کے بھی۔ نمبر بتاتے ہیں کہ کتنی ریکارڈنگ ہیں۔ | वहाँ के लोग ज़्यादा आएँगे, मगर और जगहों के भी। नंबर बताते हैं कि कितनी रिकॉर्डिंग हैं।
+Anywhere | کہیں کے بھی | कहीं के भी
+Noida (Gautam Buddha Nagar) | نوئیڈا (گوتم بدھ نگر) | नोएडा (गौतम बुद्ध नगर)
+Voices from %s | %s کی آوازیں | %s की आवाज़ें
+%d recordings, not on your phone yet. | %d ریکارڈنگ، جو ابھی آپ کے فون میں نہیں۔ | %d रिकॉर्डिंग, जो अभी आपके फ़ोन में नहीं।
+They come together with %d from other places nearby. | ان کے ساتھ آس پاس کی %d اور بھی آئیں گی۔ | इनके साथ आस-पास की %d और भी आएँगी।
+You can carry on meanwhile. | تب تک آپ آگے بڑھ سکتے ہیں۔ | तब तक आप आगे बढ़ सकते हैं।
+Level, reading, place and interests | آپ کی سطح، پڑھائی، جگہ اور پسند | आपकी सतह, पढ़ाई, जगह और पसंद
+Why this one? | یہی کیوں؟ | यही क्यों?
+Someone from %s, the place you chose. | آپ کی چنی ہوئی جگہ سے کوئی بول رہا ہے: %s۔ | आपकी चुनी हुई जगह से कोई बोल रहा है: %s।
+It's about something you like: %s. | یہ آپ کی پسند کی بات ہے: %s۔ | यह आपकी पसंद की बात है: %s।
+It goes with the unit you're on. | یہ اسی حصے کی بات ہے جو آپ کر رہے ہیں۔ | यह उसी हिस्से की बात है जो आप कर रहे हैं।
+Its length and its words suit your level. | اس کی لمبائی اور لفظ آپ کی سطح کے ہیں۔ | इसकी लंबाई और लफ़्ज़ आपकी सतह के हैं।
+It's a little harder than usual, on purpose. | یہ جان بوجھ کر ذرا مشکل رکھی ہے۔ | यह जान-बूझकर ज़रा मुश्किल रखी है।
+It was too hard last time, and you've had a rest from it. | پچھلی بار مشکل لگی تھی، اب کچھ دن بعد پھر سنیے۔ | पिछली बार मुश्किल लगी थी, अब कुछ दिन बाद फिर सुनिए।
+You've heard the ones that suit your level, so here is an earlier one again. | آپ کی سطح کی سب سن چکے ہیں، اس لیے ایک پرانی پھر سے۔ | आपकी सतह की सब सुन चुके हैं, इसलिए एक पुरानी फिर से।
+Nothing new suits your level exactly. This comes closest. | آپ کی سطح کی کوئی نئی نہیں بچی۔ یہ سب سے قریب ہے۔ | आपकी सतह की कोई नई नहीं बची। यह सबसे क़रीब है।
+Easy for you | آپ کے لیے آسان | आपके लिए आसान
+Your level | آپ کی سطح کی | आपकी सतह की
+A stretch | ذرا مشکل | ज़रा मुश्किल
+Hard for now | ابھی مشکل | अभी मुश्किल
+New: %s | نئے لفظ: %s | नए लफ़्ज़: %s
+%d to start with, the easiest first. | شروع کے لیے %d، سب سے آسان پہلے۔ | शुरू के लिए %d, सबसे आसान पहले।
+One to start with. | شروع کے لیے ایک۔ | शुरू के लिए एक।
+You've heard them all. Any of them is worth a second listen. | آپ سب سن چکے ہیں۔ کوئی بھی دوبارہ سنیے، فائدہ ہوگا۔ | आप सब सुन चुके हैं। कोई भी दोबारा सुनिए, फ़ायदा होगा।
+All of them | سب کی سب | सब की सब
+with a search | تلاش کے ساتھ | तलाश के साथ
+Search by word or title | لفظ یا نام سے ڈھونڈیے | लफ़्ज़ या नाम से ढूँढिए
+Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا۔ ہجے بدل کر دیکھیے، یا کم حرف لکھیے۔ | कुछ नहीं मिला। हिज्जे बदल कर देखिए, या कम हर्फ़ लिखिए।
+
+# The dictionary
+Look up a word | لفظ ڈھونڈیے | लफ़्ज़ ढूँढिए
+In any script, or in English | کسی بھی لکھاوٹ میں، یا انگریزی میں | किसी भी लिखावट में, या अंग्रेज़ी में
+Clear the list | یہ فہرست مٹائیے | यह सूची मिटाइए
+Looked up lately | حال میں ڈھونڈے ہوئے لفظ | हाल में ढूँढे हुए लफ़्ज़
+Spell it the way it sounds. You can also press and hold any word in the app. | جیسا سنائی دے، ویسا ہی لکھ دیجیے۔ ایپ میں کسی بھی لفظ کو دبا کر بھی رکھ سکتے ہیں۔ | जैसा सुनाई दे, वैसा ही लिख दीजिए। ऐप में किसी भी लफ़्ज़ को दबाकर भी रख सकते हैं।
+Nothing found. Try another spelling, or only the start of the word. | کچھ نہیں ملا۔ کسی اور طرح لکھ کر دیکھیے، یا لفظ کا صرف پہلا حصہ لکھیے۔ | कुछ नहीं मिला। किसी और तरह लिखकर देखिए, या लफ़्ज़ का सिर्फ़ पहला हिस्सा लिखिए।
+A word | ایک لفظ | एक लफ़्ज़
+It's a form of this word: | یہ اسی لفظ کی ایک شکل ہے: | यह इसी लफ़्ज़ की एक शक्ल है:
+This word is rude. Know it, but don't say it. | یہ گندا لفظ ہے۔ جان لیجیے، مگر بولیے مت۔ | यह गंदा लफ़्ज़ है। जान लीजिए, मगर बोलिए मत।
+This word has a rude meaning too. | اس لفظ کا ایک گندا مطلب بھی ہے۔ | इस लफ़्ज़ का एक गंदा मतलब भी है।
+Also said | یوں بھی کہتے ہیں | यूँ भी कहते हैं
+Real people saying it | سچ مچ کے لوگوں سے سنیے | सचमुच के लोगों से सुनिए
+In the app's phrases and stories | ایپ کے جملوں اور کہانیوں میں | ऐप के जुमलों और कहानियों में
+Its other forms | اس کی اور شکلیں | इसकी और शक्लें
+Words near it | اس سے ملتے جلتے لفظ | इससे मिलते-जुलते लफ़्ज़
+More about this word | اس لفظ کے بارے میں اور | इस लफ़्ज़ के बारे में और
+More meanings | اور مطلب | और मतलब
+Guess from the lines here. The app has no other word for it. | یہاں کے جملوں سے اندازہ لگائیے۔ ایپ میں اس کے لیے کوئی اور لفظ نہیں ہے۔ | यहाँ के जुमलों से अंदाज़ा लगाइए। ऐप में इसके लिए कोई और लफ़्ज़ नहीं है।
+Show another word for it | اس کے لیے کوئی اور لفظ دکھائیے | इसके लिए कोई और लफ़्ज़ दिखाइए
+This entry was written for the app and nobody has checked it yet. | یہ مطلب ایپ کے لیے لکھا گیا ہے اور ابھی کسی نے جانچا نہیں۔ | यह मतलब ऐप के लिए लिखा गया है और अभी किसी ने जाँचा नहीं।
+The meanings come from Wiktionary. | مطلب وکشنری سے لیے گئے ہیں۔ | मतलब विक्शनरी से लिए गए हैं।
+Noun | اسم | संज्ञा
+Noun, masculine | اسم، مذکر | संज्ञा, पुल्लिंग
+Noun, feminine | اسم، مؤنث | संज्ञा, स्त्रीलिंग
+Noun, masculine or feminine | اسم، مذکر یا مؤنث | संज्ञा, पुल्लिंग या स्त्रीलिंग
+Verb | فعل | क्रिया
+Adjective | صفت | विशेषण
+Adverb | متعلق فعل | क्रिया-विशेषण
+Pronoun | ضمیر | सर्वनाम
+Comes after a noun | اسم کے بعد آتا ہے | संज्ञा के बाद आता है
+Joining word | جوڑنے والا لفظ | जोड़ने वाला लफ़्ज़
+Number | گنتی | गिनती
+Exclamation | پکارنے یا چونکنے کا لفظ | पुकारने या चौंकने का लफ़्ज़
+Name | نام | नाम
+Set phrase | بندھا ہوا فقرہ | बँधा हुआ फ़िक़रा
+Word ending | لفظ کے آخر میں لگتا ہے | लफ़्ज़ के आख़िर में लगता है
+English word | انگریزی کا لفظ | अंग्रेज़ी का लफ़्ज़
+Small word | چھوٹا سا لفظ | छोटा-सा लफ़्ज़
+# The web version, web/
+%s MB | %s ایم بی | %s एमबी
+This recording didn't play. Check the connection and try again. | یہ ریکارڈنگ نہیں چلی۔ انٹرنیٹ دیکھ کر پھر کوشش کیجیے۔ | यह रिकॉर्डिंग नहीं चली। इंटरनेट देखकर फिर कोशिश कीजिए।
+You're offline, and this one isn't kept in this browser. | ابھی انٹرنیٹ نہیں ہے، اور یہ ریکارڈنگ یہاں رکھی ہوئی نہیں ہے۔ | अभी इंटरनेट नहीं है, और यह रिकॉर्डिंग यहाँ रखी हुई नहीं है।
+This browser can't play the recordings. On an iPhone or iPad, update to iOS 18.4 or later. Anywhere else, use a current version of Chrome, Firefox or Edge. | یہ براؤزر ریکارڈنگ نہیں چلا سکتا۔ آئی فون یا آئی پیڈ ہو تو اسے آئی او ایس 18.4 یا اس سے نئے پر اپ ڈیٹ کیجیے۔ کچھ اور ہو تو کروم، فائر فاکس یا ایج کا نیا ورژن لیجیے۔ | यह ब्राउज़र रिकॉर्डिंग नहीं चला सकता। आईफ़ोन या आईपैड हो तो उसे आईओएस 18.4 या उससे नए पर अपडेट कीजिए। कुछ और हो तो क्रोम, फ़ायरफ़ॉक्स या एज का नया वर्ज़न लीजिए।
+Heard | سن چکے | सुन चुके
+Kept offline | انٹرنیٹ کے بغیر چلے گی | बिना इंटरनेट चलेगी
+Needs the internet | انٹرنیٹ چاہیے | इंटरनेट चाहिए
+Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account. | عام لوگوں کو روزمرہ کی زبان بولتے سنیے، اور ہر دن تھوڑا اور سمجھیے۔ مفت، اور کوئی اکاؤنٹ نہیں۔ | आम लोगों को रोज़मर्रा की ज़बान बोलते सुनिए, और हर दिन थोड़ा और समझिए। मुफ़्त, और कोई अकाउंट नहीं।
+Start listening | سننا شروع کیجیے | सुनना शुरू कीजिए
+Hindi letters | ہندی کے حرف | हिन्दी के अक्षर
+Urdu letters | اردو کے حرف | उर्दू के अक्षर
+Guftagu couldn't load. | گفتگو نہیں کھل سکی۔ | गुफ़्तगू नहीं खुल सकी।
+Check the connection and try again. | انٹرنیٹ دیکھ کر پھر کوشش کیجیے۔ | इंटरनेट देखकर फिर कोशिश कीजिए।
+Try again | پھر کوشش کیجیے | फिर कोशिश कीजिए
+You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
+Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
+There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
+Phrases that come back just before you forget them, conversations, stories, reading lessons and reminders. You can take your progress along with a backup. | جملے جو بھولنے سے ذرا پہلے لوٹ آتے ہیں، بات چیت، کہانیاں، پڑھنے کے سبق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | जुमले जो भूलने से ज़रा पहले लौट आते हैं, बातचीत, कहानियाँ, पढ़ने के सबक़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
+You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
+You're offline, and no recordings are kept here yet. When you're back online, open a theme and keep a few. | ابھی انٹرنیٹ نہیں ہے، اور یہاں کوئی ریکارڈنگ رکھی ہوئی نہیں ہے۔ انٹرنیٹ آنے پر کوئی موضوع کھولیے اور کچھ رکھ لیجیے۔ | अभी इंटरनेट नहीं है, और यहाँ कोई रिकॉर्डिंग रखी हुई नहीं है। इंटरनेट आने पर कोई मौज़ू खोलिए और कुछ रख लीजिए।
+Keep Guftagu on your Home Screen | گفتگو کو ہوم اسکرین پر رکھ لیجیے | गुफ़्तगू को होम स्क्रीन पर रख लीजिए
+It opens like an app, and works offline with the recordings you keep. | یہ ایپ کی طرح کھلے گی، اور رکھی ہوئی ریکارڈنگ انٹرنیٹ کے بغیر بھی چلیں گی۔ | यह ऐप की तरह खुलेगी, और रखी हुई रिकॉर्डिंग बिना इंटरनेट भी चलेंगी।
+Tap Share in Safari, then Add to Home Screen. Safari may clear your progress if you stay away for a week; from the Home Screen it stays. | سفاری میں شیئر دبائیے، پھر ہوم اسکرین پر جوڑنا چنیے۔ ہفتہ بھر نہ آئیں تو سفاری آپ کی ترقی مٹا سکتا ہے؛ ہوم اسکرین سے کھولیں تو وہ رہتی ہے۔ | सफ़ारी में शेयर दबाइए, फिर होम स्क्रीन पर जोड़ना चुनिए। हफ़्ते भर न आएँ तो सफ़ारी आपकी तरक़्क़ी मिटा सकता है; होम स्क्रीन से खोलें तो वह रहती है।
+Add it | جوڑیے | जोड़िए
+All of these are kept offline | یہ سب انٹرنیٹ کے بغیر چلیں گی | ये सब बिना इंटरनेट चलेंगी
+Keep for offline | بغیر انٹرنیٹ سننے کے لیے رکھیے | बिना इंटरनेट सुनने के लिए रखिए
+Keep 1 for offline | بغیر انٹرنیٹ سننے کے لیے 1 رکھیے | बिना इंटरनेट सुनने के लिए 1 रखिए
+Keep these %d for offline | بغیر انٹرنیٹ سننے کے لیے یہ %d رکھیے | बिना इंटरनेट सुनने के लिए ये %d रखिए
+Kept. They play without the internet. | رکھ لیں۔ اب یہ انٹرنیٹ کے بغیر چلیں گی۔ | रख लीं। अब ये बिना इंटरनेट चलेंगी।
+There isn't enough room in this browser. | اس براؤزر میں جگہ کم ہے۔ | इस ब्राउज़र में जगह कम है।
+The download stopped partway. Try again to get the rest. | ڈاؤن لوڈ بیچ میں رک گیا۔ باقی کے لیے پھر کوشش کیجیے۔ | डाउनलोड बीच में रुक गया। बाक़ी के लिए फिर कोशिश कीजिए।
+Show more | اور دکھائیے | और दिखाइए
+Searching needs the internet the first time. | پہلی بار ڈھونڈنے کے لیے انٹرنیٹ چاہیے۔ | पहली बार ढूँढने के लिए इंटरनेट चाहिए।
+Link copied. | لنک کاپی ہو گیا۔ | लिंक कॉपी हो गया।
+Go to the text | سیدھے لکھائی پر جائیے | सीधे लिखाई पर जाइए
+Yes, that's it. | جی، یہی ہے۔ | जी, यही है।
+Not quite. The right one has a tick. Listen again for it. | یہ نہیں تھا۔ صحیح جواب پر نشان ہے۔ ایک بار پھر سنیے۔ | यह नहीं था। सही जवाब पर निशान है। एक बार फिर सुनिए।
+The next ones get easier or harder to match. | اگلی ریکارڈنگ اسی حساب سے آسان یا مشکل ہوں گی۔ | अगली रिकॉर्डिंग इसी हिसाब से आसान या मुश्किल होंगी।
+Play line %d | سطر %d سنیے | लाइन %d सुनिए
+Next recording | اگلی ریکارڈنگ | अगली रिकॉर्डिंग
+Tap a line to hear it again. Then tap one of its words, or press and hold any word, to hear other people say it. | کوئی سطر پھر سننے کے لیے اسے چھوئیے۔ پھر اس کا کوئی لفظ چھوئیے، یا کسی بھی لفظ کو دبائے رکھیے، اور سنیے کہ اور لوگ اسے کیسے بولتے ہیں۔ | कोई लाइन फिर सुनने के लिए उसे छुइए। फिर उसका कोई लफ़्ज़ छुइए, या किसी भी लफ़्ज़ को दबाए रखिए, और सुनिए कि और लोग उसे कैसे बोलते हैं।
+Real people saying it | اور لوگ اسے یوں بولتے ہیں | और लोग इसे यूँ बोलते हैं
+Nobody says this in the recordings you can hear now. | جو ریکارڈنگ ابھی چل سکتی ہیں، ان میں کوئی یہ لفظ نہیں بولتا۔ | जो रिकॉर्डिंग अभी चल सकती हैं, उनमें कोई यह लफ़्ज़ नहीं बोलता।
+Hearing other people say it needs the internet the first time. | اور لوگوں سے سننے کے لیے پہلی بار انٹرنیٹ چاہیے۔ | और लोगों से सुनने के लिए पहली बार इंटरनेट चाहिए।
+There is no meaning for this word here yet. Guess it from the lines below. | اس لفظ کا مطلب ابھی یہاں نہیں ہے۔ نیچے کی سطروں سے اندازہ لگائیے۔ | इस लफ़्ज़ का मतलब अभी यहाँ नहीं है। नीचे की लाइनों से अंदाज़ा लगाइए।
+Everything in this browser will be replaced by the backup. | اس براؤزر میں جو کچھ ہے، اس کی جگہ نقل آ جائے گی۔ | इस ब्राउज़र में जो कुछ है, उसकी जगह नक़्ल आ जाएगी।
+Without the internet | انٹرنیٹ کے بغیر | बिना इंटरनेट
+They play without the internet. | یہ انٹرنیٹ کے بغیر چلتی ہیں۔ | ये बिना इंटरनेट चलती हैं।
+Remove them all | سب ہٹا دیجیے | सब हटा दीजिए
+Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet. | کسی ریکارڈنگ یا پورے موضوع کو اس کے صفحے کے آخر میں بنے بٹن سے رکھ لیجیے۔ پھر وہ انٹرنیٹ کے بغیر چلے گا۔ | किसी रिकॉर्डिंग या पूरे मौज़ू को उसके पन्ने के आख़िर में बने बटन से रख लीजिए। फिर वह बिना इंटरनेट चलेगा।
+Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round. | آپ کی ترقی صرف اسی براؤزر میں رہتی ہے، اور اس کا ڈیٹا مٹانے سے مٹ جاتی ہے۔ یہی فائل اینڈرائڈ ایپ میں بھی کھلتی ہے، اور وہاں کی یہاں۔ | आपकी तरक़्क़ी सिर्फ़ इसी ब्राउज़र में रहती है, और इसका डेटा मिटाने से मिट जाती है। यही फ़ाइल एंड्रॉइड ऐप में भी खुलती है, और वहाँ की यहाँ।
+Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen. | ہفتہ بھر نہ آئیں تو سفاری آپ کی ترقی مٹا سکتا ہے۔ اسے بچانے کے لیے گفتگو کو ہوم اسکرین پر رکھیے: شیئر دبائیے، پھر ہوم اسکرین پر جوڑنا چنیے۔ | हफ़्ते भर न आएँ तो सफ़ारी आपकी तरक़्क़ी मिटा सकता है। उसे बचाने के लिए गुफ़्तगू को होम स्क्रीन पर रखिए: शेयर दबाइए, फिर होम स्क्रीन पर जोड़ना चुनिए।
+No account, no cookies and no tracking. | نہ اکاؤنٹ، نہ کوکیز، نہ کوئی نگرانی۔ | न अकाउंट, न कुकीज़, न कोई निगरानी।
+This page isn't here | یہ صفحہ یہاں نہیں ہے | यह पन्ना यहाँ नहीं है
+The link may be old, or the recording may have been taken out. | شاید لنک پرانا ہے، یا ریکارڈنگ ہٹا دی گئی ہے۔ | शायद लिंक पुराना है, या रिकॉर्डिंग हटा दी गई है।
+Go to the start | شروع پر جائیے | शुरू पर जाइए
+This browser isn't saving your progress. Private windows don't. | یہ براؤزر آپ کی ترقی نہیں رکھ رہا۔ پرائیویٹ ونڈو میں ایسا ہی ہوتا ہے۔ | यह ब्राउज़र आपकी तरक़्क़ी नहीं रख रहा। प्राइवेट विंडो में ऐसा ही होता है।
+# Why the iPhone app asks for a permission (Prompts.kt)
+Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked. | یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔ | यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।
+Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।

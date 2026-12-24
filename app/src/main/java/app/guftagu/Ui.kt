@@ -42,19 +42,24 @@ val Nastaliq = FontFamily(Font(R.font.noto_nastaliq))
 val Mukta = FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold))
 
 /** Everything a screen needs, passed down once. */
-class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs,
-          val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
+class Env(val content: Content, val store: Store, val speaker: Speaker, val listener: Listener, val voiceNote: VoiceNote, val clips: ClipPlayer, val downloads: Downloads, val packs: Packs, val post: Post,
+          val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     var section by mutableIntStateOf(0)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     val settings get() = store.settings
-    /** Installed recordings, less the places turned off and the ones reported as faulty. */
-    val library get() = packs.heard(settings, store.hidden)
+    /** Installed recordings, less the places turned off and the ones reported as faulty, here or by enough other listeners. */
+    val library get() = packs.heard(settings, store.away)
     /** The app's own recordings, less the ones reported as faulty. */
-    val clipsBuiltIn get() = store.hidden.let { h -> content.clips.filter { it.id !in h } }
-    /** A word the learner wants to hear real people say, cut from the line it stood in. */
-    var word by mutableStateOf<Line?>(null)
+    val clipsBuiltIn get() = store.away.let { h -> content.clips.filter { it.id !in h } }
+    /** What suits the learner now, for judging a list; working it out takes a moment, so do it once for each. */
+    val aim get() = Ladder.aim(content, library, store, reach = false)
+    /** The words the learner has opened, one from the page of another. The last is on screen. */
+    val asked = mutableStateListOf<Asked>()
+    fun ask(a: Asked) { speaker.stop(); clips.stop(); asked += a }
+    /** Leaves the word on screen for the one before it, if any. */
+    fun answered() { speaker.stop(); clips.stop(); asked.removeLastOrNull() }
     /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
     val teaching get() = settings.teacher && speaker.audible
@@ -77,11 +82,17 @@ class Env(val content: Content, val store: Store, val speaker: Speaker, val list
 }
 
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
-private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show")
+private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell")
 /** The voice, so that any line on screen can show the word being spoken. */
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
-/** What pressing and holding a word does. It is given the word in each script. */
-val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
+/** The recordings' player, for the same. */
+val LocalClips = staticCompositionLocalOf<ClipPlayer?> { null }
+/** A word in each script, the line it was cut from, and the recording, if it was said in one. [found] is its entry, where that's already known, and [steps] what of it is open. */
+class Asked(val word: Line, val line: Line, val from: Example? = null, val found: Found? = null, val steps: Steps = Steps())
+/** What pressing and holding a word does. */
+val LocalAsk = staticCompositionLocalOf<((Asked) -> Unit)?> { null }
+/** The part of a recording whose text this is. */
+val LocalSaid = compositionLocalOf<Example?> { null }
 
 @Composable fun GuftaguTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -100,7 +111,8 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
         surfaceVariant = Color(0xFFECE5D7), onSurfaceVariant = Color(0xFF586269), outline = Color(0xFF7F888D), outlineVariant = Color(0xFFDCD4C5),
         error = Color(0xFFA63D2A), errorContainer = Color(0xFFF8DDD5), onErrorContainer = Color(0xFF5C1A0E))
     val base = Typography()
-    fun TextStyle.m() = copy(fontFamily = Mukta)
+    // No extra space between letters: it would break the line that joins a Hindi word.
+    fun TextStyle.m() = copy(fontFamily = Mukta, letterSpacing = 0.sp)
     MaterialTheme(colors, typography = Typography(
         headlineMedium = base.headlineMedium.m().copy(fontWeight = FontWeight.Bold), titleLarge = base.titleLarge.m().copy(fontWeight = FontWeight.Bold),
         titleMedium = base.titleMedium.m().copy(fontWeight = FontWeight.Bold, fontSize = 17.sp), bodyLarge = base.bodyLarge.m().copy(fontSize = 17.sp),
@@ -118,19 +130,23 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
 /** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in. */
 @Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?): Modifier {
     val ask = LocalAsk.current ?: return this
+    val said = LocalSaid.current
     val touch = LocalHapticFeedback.current
     return pointerInput(line, shown) {
         awaitEachGesture {
             val held = awaitLongPressOrCancellation(awaitFirstDown(requireUnconsumed = false).id) ?: return@awaitEachGesture
             val at = layout()?.getOffsetForPosition(held.position) ?: return@awaitEachGesture
-            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Follow.cut(line, it)) }
+            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Asked(Follow.cut(line, it), line, said)) }
             do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
         }
     }
 }
 
-/** A line in whichever scripts the learner has switched on, with the word being spoken picked out: [said] in a recording, or else by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
-@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null, said: Spot? = null) {
+/** A line in whichever scripts the learner has switched on, with the word being spoken picked out, in the recording it comes from or by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
+    // Redraws only when the word changes, not at every tick of the clock.
+    val clips = LocalClips.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
+    val said by remember(clips, from) { derivedStateOf { if (clips != null && from != null) clips.said(from.clip, from.segment) else null } }
     val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur } ?: mark?.let { Spot(line, line.ur, it.first) }
     val glow = SpanStyle(background = Color(0x80E9B44C))
     @Composable fun lit(s: String): AnnotatedString {
@@ -202,15 +218,15 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, back: (() -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
     Scaffold(
         topBar = {
             Column {
                 TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
-                    IconButton(env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
-                    actions = { env.told?.takeIf { env.teaching }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
+                    IconButton(back ?: env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
+                    actions = { env.told?.takeIf { env.teaching && back == null }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
                 if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
                 if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) {

@@ -1,0 +1,25 @@
+-- Running this again is safe: it never touches what is there.
+
+-- The recordings that can be voted on, from known.sql. [built] ones come with the app, were checked by hand, and are never hidden by votes.
+CREATE TABLE IF NOT EXISTS recordings (id TEXT PRIMARY KEY, built INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;
+
+-- What the owner decided after listening. It beats any number of votes. 'keep' never hides a recording, 'hide' always does.
+CREATE TABLE IF NOT EXISTS checked (recording TEXT PRIMARY KEY, verdict TEXT NOT NULL CHECK (verdict IN ('keep', 'hide'))) WITHOUT ROWID;
+
+-- One row for each phone taking part. [id] is a hash of the phone's random number, which itself is never stored. Days count from 1970.
+CREATE TABLE IF NOT EXISTS phones (id TEXT PRIMARY KEY, first INTEGER NOT NULL, day INTEGER NOT NULL, count INTEGER NOT NULL) WITHOUT ROWID;
+
+-- One current vote for each phone and recording.
+CREATE TABLE IF NOT EXISTS votes (
+  phone TEXT NOT NULL, recording TEXT NOT NULL,
+  felt TEXT, sounded TEXT, fault TEXT,
+  right INTEGER NOT NULL, asked INTEGER NOT NULL, done INTEGER NOT NULL, plays INTEGER NOT NULL, level INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  PRIMARY KEY (phone, recording)
+) WITHOUT ROWID;
+
+-- How much came in each day, for the daily limits.
+CREATE TABLE IF NOT EXISTS days (day INTEGER PRIMARY KEY, phones INTEGER NOT NULL, votes INTEGER NOT NULL);
+
+-- The public summary, worked out at most once an hour.
+CREATE TABLE IF NOT EXISTS summary (one INTEGER PRIMARY KEY CHECK (one = 1), hour INTEGER NOT NULL, body TEXT NOT NULL);

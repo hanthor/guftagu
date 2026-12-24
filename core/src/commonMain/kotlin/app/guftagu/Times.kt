@@ -21,7 +21,7 @@ object Times {
         text.trimEnd('\n').lines().forEach { l -> if (l.startsWith("#")) { rows = mutableListOf(); put(l.drop(1), rows) } else rows += l }
     }
 
-    /** [clips] with their words timed. A line whose words have since changed in number keeps only its own times. */
+    /** [clips] with their words timed. A line that has more or fewer words now than when it was timed goes without. */
     fun add(clips: List<Clip>, text: String?): List<Clip> {
         if (text == null) return clips
         val all = parse(text)

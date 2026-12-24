@@ -1,0 +1,20 @@
+Guftagu helps people who know some Urdu or Hindi to follow natural speech. There is no account, so no sign-in is needed. There are no ads and no purchases.
+
+TRYING IT
+The built-in phrases, recordings, conversations and stories work without a connection. More recordings: Library, then Get more recordings.
+
+DOWNLOADED RECORDINGS
+Packs come from this project's GitHub releases. They hold only audio and text, never code. Each is checked against a known SHA-256 sum before it is used.
+
+The recordings and transcripts come from IndicVoices by AI4Bharat, whose CC BY 4.0 licence allows this use with credit: https://huggingface.co/datasets/ai4bharat/IndicVoices. The credit is in the app under Progress, About the recordings.
+
+They are unscripted talk by adults. Software chose the packs, leaving out sensitive subjects such as religion, law and government as far as it could tell. Nobody has listened to every pack recording. Anyone can hide a recording and report it with "Something's wrong with this one".
+
+PERMISSIONS
+Microphone: only when the learner taps to record or to check an answer. Recordings of the learner are for playing back and the app never uploads them.
+Speech recognition: only when the learner asks the app to check what they said. It uses Apple's speech recognition.
+Notifications: optional practice reminders, set on the phone. There is no push server.
+Refusing any of these leaves the rest of the app working.
+
+LINKS
+Links to shows open outside the app, on their makers' own sites.
