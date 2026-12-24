@@ -1,5 +1,12 @@
 # Changes
 
+## 1.13.1
+
+- **1,010 short, easy recordings,** most of them for people just starting or getting by. They come from Uttar Pradesh, Delhi, Hyderabad, Bihar and Maharashtra, and for the first time from Madhya Pradesh and Rajasthan. Get them from the Library: 47 MB in all.
+- **1,880 Hindi script spellings corrected** in the longer recordings, such as सर where it said सिर. The Library offers these as updates.
+- Words light up in the new recordings too.
+- The corrections were chosen by a speech model, and people read only a sample. Tell us where a word is still wrong.
+
 ## 1.13
 
 - **One question, several voices.** Three to five people answer the same everyday question. Say how each compares with the others, see the words they shared, then record your own answer. It comes up on Today every other day, and the Library lists them all.

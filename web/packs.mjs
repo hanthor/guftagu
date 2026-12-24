@@ -1,4 +1,4 @@
-// Fetches the published packs of recordings for build.mjs, 303 MB in all, and checks each against ../library/catalog.json.
+// Fetches the published packs of recordings for build.mjs, 349 MB in all, and checks each against ../library/catalog.json.
 //   node packs.mjs <folder> [ids of packs; all of them if none are named]
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'

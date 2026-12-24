@@ -1,6 +1,6 @@
 # Recordings waiting for a check
 
-96 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
+100 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
 
 **To check one:** listen to all of it in the app (search for its title). If it is fair, kind and suitable for a learner of any background, remove the `!` after its tag in [`library/titles.txt`](../library/titles.txt), raise the version in the first line, and run `python3 tools/library/titles.py stamp library/catalog.json`. If it isn't, leave the `!` there.
 
@@ -14,7 +14,7 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | Getting along in Hyderabad | My district | Hyderabad | 0:27 | x29bd6e65e2 |
 | Scholarships for poorer students | Books and learning | Aligarh | 0:53 | x35e7af286c |
 
-## Faith (64)
+## Faith (68)
 
 | Title | Topic | Place | Length | Number |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | What religious customs mean to us | Culture and history | South Delhi | 0:26 | xfd5ded48ba |
 | Mosques with hot water and coolers | Technology | South Delhi | 1:15 | xa2c511ead6 |
 | Ramadan and Eid in Delhi | My district | Central Delhi | 1:46 | x1b3178c25a |
+| I love Allah the most | Daily life | Central Delhi | 0:10 | x10f202dbd2 |
 | Paper, thread and wood crafts | Art and craft | Central Delhi | 0:20 | x606e06a6c3 |
 | Delhi's festivals and their food | My district | Central Delhi | 0:26 | xd2e40f2ab2 |
 | How Jama Masjid was built | My district | Central Delhi | 0:29 | x3a347d692c |
@@ -57,6 +58,7 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | From Mecca to Medina | Culture and history | Lucknow | 1:31 | x033352d47f |
 | Will I be home for Diwali? | Booking a cab | Lucknow | 1:37 | x967aa9ae46 |
 | Buying my school books | Phone call | Lucknow | 2:12 | x7f9c5bafdc |
+| My faith comes first | Daily life | Nashik | 0:13 | x02163b419f |
 | Water, needed everywhere | Daily life | Aligarh | 0:07 | x2b1d0bce27 |
 | Navratri, Rakhi and Christmas | Culture and history | Aligarh | 0:28 | xc8bbb1568d |
 | Holi and the Gangaur fair | Culture and history | Gautam Buddha Nagar | 0:30 | xc00f6de6aa |
@@ -65,6 +67,8 @@ This list is made by `titles.py waiting`. Don't edit it by hand.
 | Festivals that bring people together | Music and film | Gautam Buddha Nagar | 1:03 | xc88ca9458c |
 | Girls who now go to university | Culture and history | Aligarh | 1:19 | x2230f8e4b6 |
 | Teach Urdu to children first | The Urdu language | Mau | 1:28 | xca46824f31 |
+| A favourite book, Talim-ul-Islam | Books and learning | Ghaziabad | 0:12 | x72f2cca116 |
+| Water is a gift from God | Daily life | Ghaziabad | 0:14 | x7cc42f6f19 |
 | Drums and devotional songs | Music and film | Ayodhya | 0:18 | x6fb7cd00f2 |
 | Come and dance with us | Music and film | Ayodhya | 1:40 | xe0b4ec3772 |
 | Walking up to a hill shrine | Travel | Ayodhya | 2:10 | x089e49d932 |

@@ -104,7 +104,7 @@ test('themes, and searching in any script', async t => {
   if (packs) { assert.equal(await p.locator('main li').count(), 10); await p.getByRole('link', { name: /^All of them/ }).click(); await p.locator('main li').nth(10).waitFor(); await p.shot('31-all-of-theme') }
   const got = {}
   for (const q of ['paani', 'पानी', 'پانی']) {
-    await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.locator('main li .t, main .quiet:has-text("Nothing found")').first().waitFor()
+    await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); const all = await p.locator('[role=status]').first().textContent(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.waitForFunction(all => { const n = document.querySelector('[role=status]')?.textContent; return n && n !== all }, all); await p.locator('main li').first().waitFor()
     got[q] = await p.locator('[role=status]').first().textContent(); if (q === 'paani') await p.shot('32-search')
   }
   if (packs) for (const q in got) assert.ok(parseInt(got[q]) > 20, `${q}: ${got[q]}`)
@@ -172,7 +172,7 @@ test('a clip from a video is marked, kept, played and removed', async t => {
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).scenes), [])
 })
 test("a video that can't be played here says so, in Urdu too, on a small phone", async t => {
-  const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
+  const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.locator('.list a').first().waitFor(); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
   await p.locator('.list a').first().click(); await p.locator('.panel .main').click(); await p.locator('[role=alert] b').waitFor(); await p.shot('65-no-video', true); assert.deepEqual(await latin(p), [])
   assert.equal(await p.locator('iframe').count(), 0); assert.match(await p.locator('.panel a').first().getAttribute('href'), /^https:\/\/www\.youtube\.com\/watch\?v=/)
 })
