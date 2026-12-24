@@ -1,5 +1,11 @@
 # Changes
 
+## 1.21
+
+- **152 more phone calls** to download, 3.8 hours, from Bihar, Uttar Pradesh, Madhya Pradesh, Rajasthan, Hyderabad, Delhi, Lucknow and Maharashtra. Two people sort out something everyday: haggling over tomatoes, a tailor who is late, a car that won't start, a child with a fever, a hotel room with no AC and no tea.
+- The people were given parts to play, such as customer and shopkeeper, and made up the rest themselves. An AI assistant read the text of every call, and 14 were left out for doubtful medical advice, stiff or broken speech, or saying next to nothing. Nobody has listened to them all, so tell us about a bad one.
+- To get them, open Library, Real voices, Get more recordings.
+
 ## 1.20
 
 - **The Library has pictures, and everything in it is in sight at once.** It opens on one page with a picture for each part, in place of the row of seven tabs. Each part has its own page, with a way back.

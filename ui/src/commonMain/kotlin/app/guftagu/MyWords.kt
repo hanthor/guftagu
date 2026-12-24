@@ -93,7 +93,7 @@ import kotlinx.coroutines.withContext
 /** Someone else saying a kept word; the second value is false while still looking. */
 @Composable private fun elsewhere(env: Env, k: Kept): Pair<Example?, Boolean> {
     val turn = (env.store.memory[k.card]?.reps ?: 1) - 1
-    val found by produceState<Pair<Example?, Boolean>>(null to false, k.id) {
+    val found by produceState<Pair<Example?, Boolean>>(null to false, k.id, env.packs.loaded) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, env.store)
         value = withContext(slowly) { Examples.elsewhere(k, clips, env.content.common, aim.words, turn) } to true
     }
