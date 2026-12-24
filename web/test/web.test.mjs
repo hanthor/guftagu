@@ -82,7 +82,7 @@ for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', '
   await clean(`24-${n}-felt`); await p.locator('main button.edge').nth(1).click(); await p.locator('.lines .say').first().waitFor(); await clean(`25-${n}-text`)
   assert.equal(await p.locator(`.say p:not([lang=${letters}])`).filter({ hasNot: p.locator('.none') }).evaluateAll((l, x) => l.filter(e => e.lang && e.lang !== x).length, letters), 0)
   assert.equal(await p.locator('.say p[lang]').first().getAttribute('dir'), dir)
-  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor(); await clean(`26-${n}-word`); await p.locator('dialog .foot button').last().click()
+  await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark').first().waitFor(); await p.locator('dialog p', { hasText: '…' }).waitFor({ state: 'detached' }); await clean(`26-${n}-word`); await p.locator('dialog .foot button').last().click()
   for (const [at, name] of [['/', 'home'], ['/theme/food', 'theme'], ['/all', 'all'], ['/you', 'settings'], ['/r/nothing', 'lost']]) { await p.goto(U + at); await p.locator('main').locator('.card, .panel, .button').first().waitFor(); await clean(`27-${n}-${name}`) }
 })
 
@@ -147,7 +147,7 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
   await p.shot('60-laptop-welcome'); await to('Getting by'); await to('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await to('Skip ahead'); await to('Answer the questions')
   while (await p.locator('.choice').count()) { const c = await p.locator('.choice').first().textContent(); await to(c); await to((await p.locator('.bottom button').textContent())) }
   await to('Just right'); await p.locator('.say .icon').first().focus(); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); assert.equal(await p.evaluate(() => document.activeElement.className), 'w'); await p.shot('61-laptop-text'); await p.keyboard.press('Enter')
-  await p.locator('dialog mark').first().waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
+  await p.locator('dialog mark').first().waitFor(); await p.locator('dialog .panel', { hasText: 'shows respect after a name' }).waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
 })
 
 test('dark, with large text, on a small phone', async t => {
