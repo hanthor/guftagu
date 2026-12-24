@@ -1,0 +1,35 @@
+name: Deployed
+
+# Cloudflare puts the web version, the assistant server and the votes service online whenever main changes. When that fails, people silently keep
+# the old one, so this opens an issue, which GitHub sends to the owner. The next one that works closes it.
+on:
+  check_run:
+    types: [completed]
+
+permissions:
+  issues: write
+
+jobs:
+  tell:
+    if: >-
+      startsWith(github.event.check_run.name, 'Workers Builds: ') && github.event.check_run.check_suite.head_branch == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: deployed-${{ github.event.check_run.name }}
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ github.event.check_run.name }}
+          RESULT: ${{ github.event.check_run.conclusion }}
+          LINK: ${{ github.event.check_run.details_url }}
+          COMMIT: ${{ github.event.check_run.head_sha }}
+        run: |
+          title="Not updated online: ${NAME#Workers Builds: }"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          case "$RESULT" in
+            success) if [ -n "$open" ]; then gh issue close "$open" --comment "It worked again at $COMMIT."; fi ;;
+            failure | timed_out)
+              text="Cloudflare could not put $COMMIT online, so people still get the version before it. What went wrong: $LINK"
+              if [ -n "$open" ]; then gh issue comment "$open" --body "$text"; else gh issue create --title "$title" --body "$text"; fi ;;
+          esac

@@ -97,6 +97,15 @@ Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has n
 
 This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
 
+**Everything else goes online by itself too** when `main` changes:
+
+| What | How |
+|---|---|
+| New recordings | GitHub Actions (`packs.yml`) takes the packs that `library/catalog.json` lists from the `packs` branch and publishes them |
+| [Web version](web/README.md), [assistant server](agent/remote/README.md), [votes service](votes/README.md) | Cloudflare runs the `cloudflare.sh` in each folder, when something it uses has changed |
+
+If Cloudflare can't put one online, people keep the version before it, and `deployed.yml` opens an issue here. It closes the issue once that works again.
+
 The iPhone app isn't sent anywhere yet. [Sending it to TestFlight](docs/iphone-release.md) says what is ready and what is still needed.
 
 Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
