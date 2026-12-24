@@ -123,6 +123,9 @@ class MainActivity : ComponentActivity() {
                             "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
                             "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                             "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
+                            "videos" -> VideosScreen(env, go)
+                            "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
+                            "scene" -> SceneScreen(env, arg)
                             "course" -> CourseScreen(env, go)
                             "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                             "word" -> WordScreen(env, arg)

@@ -1,5 +1,12 @@
 # Changes
 
+## 1.13
+
+- **Watch YouTube videos in the app and keep clips from them.** Mark where a sentence starts and stops, play just that, and add a question or a note of your own. It then comes back in Recall.
+- This works with the videos under Out in the world, and with any YouTube link you paste.
+- **Nothing loads from YouTube until you tap.** From then on YouTube and Google see your visit, and may show ads. The [privacy policy](docs/privacy.md) says more, and you can still open videos outside the app.
+- The web version has clips too, without the reviews.
+
 ## 1.12
 
 - **Words light up as they're spoken** in real recordings, in Urdu script, Hindi script and roman, at both speeds. No new download is needed.

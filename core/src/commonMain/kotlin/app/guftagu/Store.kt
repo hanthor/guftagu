@@ -79,6 +79,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val heard = mutableStateMapOf<String, Heard>()
     /** Words the learner kept, by [Kept.id]. */
     val kept = mutableStateMapOf<String, Kept>()
+    /** Clips the learner kept from videos on YouTube, by [Scene.id]. */
+    val scenes = mutableStateMapOf<String, Scene>()
     /** What the learner has recorded about their days, by [Telling.id]. */
     val told = mutableStateMapOf<Int, Telling>()
     /** Words looked up lately, by [Headword.id], the latest first. */
@@ -123,6 +125,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         if (some) memory[k.card]?.let { memory[k.card] = it.copy(due = minOf(it.due, today() + 1).coerceAtLeast(it.last + 1)) }
         save()
     }
+
+    /** Keeps a clip, or changes the learner's words about one. */
+    fun keep(c: Scene) { if (c.valid) { scenes[c.id] = c.copy(title = c.title.trim(), day = scenes[c.id]?.day ?: c.day, ask = c.ask.trim(), note = c.note.trim()); save() } }
+    /** Forgets a clip and how well it was known. */
+    fun dropScene(id: String) { val c = scenes.remove(id) ?: return; memory.remove(c.card); save() }
 
     /** Adds a telling, or replaces the one with its id. */
     fun tell(t: Telling) { told[t.id] = t; save() }
@@ -198,6 +205,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
             "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) } }),
         "looked" to array(looked),
+        "scenes" to JsonArray(scenes.values.sortedWith(compareBy({ it.day }, { it.id })).map { json("video" to it.video, "from" to it.from, "to" to it.to, "title" to it.title, "day" to it.day, "ask" to it.ask, "note" to it.note) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
@@ -226,6 +234,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
                 at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "") } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
+        // The id goes into a web page, so nothing but a real one may pass.
+        val sce = o["scenes"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
+            Scene(at("video").jsonPrimitive.content, at("from").jsonPrimitive.float, at("to").jsonPrimitive.float, at("title").jsonPrimitive.content, at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("note").jsonPrimitive.content) } }.filter { it.valid }
         val set = o.at("settings").jsonObject.run { Settings(flag("ur"), flag("hi"), flag("ro"), flag("f"), int("new"), at("voice").jsonPrimitive.content,
             nudges(get("nudges")?.jsonObject, int("hour")), flag("welcomed"), get("only")?.jsonPrimitive?.boolean ?: false,
             get("readsHi")?.jsonPrimitive?.boolean ?: false, get("readsUr")?.jsonPrimitive?.boolean ?: false, get("unit")?.jsonPrimitive?.content ?: "", get("teacher")?.jsonPrimitive?.boolean ?: true,
@@ -242,6 +253,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         kept.clear(); kept.putAll(kep)
         told.clear(); told.putAll(tol.associateBy { it.id })
         looked = loo
+        scenes.clear(); scenes.putAll(sce.associateBy { it.id })
         settings = set
     }
 

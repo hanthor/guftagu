@@ -130,7 +130,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     val today = s.day()
     val log = s.log()
     val set = s.settings
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level, kept = s.kept)
+    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level, kept = s.kept, scenes = s.scenes)
     val plan = Course.plan(c, env.library, s)
     val out = mutableListOf<Task>()
     val new = queue.count { it.isNew }
@@ -310,6 +310,7 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
                 3 -> env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
                 5 -> {
                     Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+                    Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false) { open("videos") }
                     env.content.shows.forEach { w -> Entry(w.title, null, tr(w.sub), "show:${w.id}" in s.finished) { open("show:${w.id}") } }
                 }
                 4 -> env.content.decks.forEach { d ->
@@ -416,7 +417,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         VotesPanel(env)
         Panel {
             Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
-            Quiet("No account, no ads and no tracking. The full policy opens in your browser.")
+            Quiet("No account, no ads of our own and no tracking. The full policy opens in your browser.")
             TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
         }
         Panel {

@@ -85,6 +85,25 @@ A line keeps no word times, and lights up whole as before, if:
 
 Read-aloud items, noisy or clipped sound, long silences, recordings that spell out numbers, bank and ID services, and anything touching religion, law, government, news or a list of sensitive words. `choose.py` also leaves out full names, phone numbers, addresses, and answers that sound read or learnt. The filter is automatic: **nobody has listened to every pack recording**.
 
+## Questions about a video
+
+Questions about a stretch of a YouTube video go in `app/src/main/assets/video-questions.txt`, which is empty until someone has written some. **Only write about what you watched yourself,** to the end of the stretch and with the sound on. Don't work from a title, a description, captions or a machine's summary.
+
+    # id | link | start | end | title | who watched it, and when
+    ? question in Urdu script | Devanagari | roman | English
+    + the right answer, in the same four
+    - a wrong one
+    - another wrong one
+
+- **Id:** short, and never used before. Progress is saved under it.
+- **Link:** a video that is also in `shows.txt`, or people will only find the questions by pasting its link.
+- **Start and end:** minutes and seconds, such as `1:05` or `1:05.5`. Take them from the player, and play the clip once more to check them.
+- **Title:** in English, with a line for it in `urdu.txt`. The learner sees it with the questions, after the video opens.
+- **Who watched it:** a public name and a date. It stays in the file and isn't shown.
+- **Answers:** one right and at least one wrong. The app shuffles them. The answer has to be in what's said in the clip, not only in the picture.
+
+Never copy what's said word for word beyond the few words a question needs. `gradle :core:jvmTest` reads the file and says which entry is wrong, if one is. The web version doesn't show these questions yet.
+
 ## Pack format
 
 `<id>.zip`, stored flat:

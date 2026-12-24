@@ -2,7 +2,7 @@
 
 A small version of Guftagu that opens from a link on any phone or laptop, with nothing to install. People can also add it to their Home Screen and use it offline. It is a first try for newcomers, and something for iPhones until there is [an iPhone app](../docs/iphone-epic.md).
 
-**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along line by line, any word in other people's sentences, themes, search in any script, keeping recordings for offline, and backups in the Android app's format. **It leaves out** reminders, recall, reading lessons, conversations, stories, speech checking and votes. One card on the first page says so, with a link to the Android app.
+**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along line by line, any word in other people's sentences, themes, search in any script, keeping recordings for offline, clips kept from YouTube videos, and backups in the Android app's format. **It leaves out** reminders, recall, reading lessons, conversations, stories, speech checking and votes. One card on the first page says so, with a link to the Android app.
 
 ## How it's made
 
@@ -10,9 +10,9 @@ A small version of Guftagu that opens from a link on any phone or laptop, with n
 - **The pages are plain.** `src/` is HTML, CSS and a few scripts, with no framework. `app.js` has the screens, `player.js` the sound, `offline.js` and `sw.js` offline use, and `finder.js` searches all the recordings' text beside the page.
 - **Every text on screen** is a line in `app/src/main/assets/urdu.txt`, as in the app. The build stops if one is missing.
 - **Fonts** are cut down from the app's by `fonts.py`. A test draws every word with both and compares them.
-- **Nothing comes from anywhere else,** and `src/_headers` doesn't let the page ask. No cookies, no analytics.
+- **Only one thing comes from anywhere else:** a YouTube video that someone taps to play. `tube.js` puts YouTube's player in a frame from youtube-nocookie.com, the only outside address `src/_headers` allows. None of YouTube's code runs in our page. The two send each other the messages that YouTube's own script uses, which YouTube doesn't document, so if the buttons for clips ever stop working, look there first. The page itself has no cookies and no analytics.
 
-**Where the sound comes from.** The recordings are uploaded with the page, rather than played from the server that AI assistants use, so the page contacts no other address, works offline and never runs into that server's limit of requests a minute. Cloudflare serves plain files free and without limit, so it costs only a second 303 MB upload, and only files that changed are sent again.
+**Where the sound comes from.** The recordings are uploaded with the page, rather than played from the server that AI assistants use, so the page contacts no other address for them, works offline and never runs into that server's limit of requests a minute. Cloudflare serves plain files free and without limit, so it costs only a second 303 MB upload, and only files that changed are sent again.
 
 **Older iPhones.** Safari plays these recordings (Ogg Opus) from iOS 18.4. A second copy that older ones can play would add about 354 MB, so they get a message that says what to do instead.
 

@@ -1,20 +1,38 @@
 package app.guftagu
 
+import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.speech.tts.TextToSpeech
+import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 
 val FONTS = Fonts(FontFamily(Font(R.font.noto_nastaliq)), FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold)))
+
+/** What the page would say if the player broke. */
+private const val FAILED = "0,-1,0,0,5"
 
 /** Android's file pickers, share sheet and settings, for the shared screens. [context] is the activity they open from. */
 class AndroidPhone(private val context: Context, private val packs: Packs) : Phone {
@@ -41,6 +59,47 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
 
     /** If the screen went dark, a recording would stop. */
     @Composable override fun StayAwake(on: Boolean) { val v = LocalView.current; DisposableEffect(on) { v.keepScreenOn = on; onDispose { v.keepScreenOn = false } } }
+
+    override val plays get() = true
+    /** Only for YouTube's player, and gone with it. The page can't call the app or read the phone's files, and what the player stored is cleared. */
+    @SuppressLint("SetJavaScriptEnabled")
+    @Composable override fun Player(w: Watching, page: String, modifier: Modifier) {
+        LaunchedEffect(w) { w.follow() }
+        val made = remember(page) { runCatching {
+            WebView(context).apply {
+                settings.run {
+                    javaScriptEnabled = true; allowFileAccess = false; allowContentAccess = false; setGeolocationEnabled(false)
+                    // The learner's tap was on the app's own button.
+                    mediaPlaybackRequiresUserGesture = false
+                }
+                setBackgroundColor(Color.BLACK)
+                webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                        if (!request.isForMainFrame) return false
+                        if (request.url.scheme == "https") runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, request.url)) }
+                        return true
+                    }
+                    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean { w.run = { _, answer -> answer(FAILED) }; return true }
+                }
+                loadDataWithBaseURL(YouTube.APP, page, "text/html", "utf-8", null)
+            }
+        }.getOrNull() }
+        // A phone may have no browser view, or be updating it.
+        if (made == null) { LaunchedEffect(page) { w.run = { _, answer -> answer(FAILED) } }; return }
+        AndroidView({ made }, modifier)
+        DisposableEffect(made) {
+            w.run = { call, answer -> made.evaluateJavascript(call, answer) }
+            val life = (context as? ComponentActivity)?.lifecycle
+            // Nothing plays on while the learner is elsewhere.
+            val watch = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) { made.evaluateJavascript(YouTube.REST, null); made.onPause() } else if (e == Lifecycle.Event.ON_START) made.onResume() }
+            life?.addObserver(watch)
+            onDispose {
+                life?.removeObserver(watch); w.run = null
+                (made.parent as? ViewGroup)?.removeView(made); made.destroy()
+                CookieManager.getInstance().removeAllCookies(null)
+            }
+        }
+    }
 
     override fun share(text: String) = runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)) }.isSuccess
     override fun copy(text: String) = context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Guftagu", text))

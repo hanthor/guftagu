@@ -1022,6 +1022,61 @@ Introduces each kind of practice once, in everyday words, and starts recordings 
 Turn the teacher off | استاد کو چپ کرائیے | उस्ताद को चुप कराइए
 You can turn it back on in Progress. | آپ انہیں «ترقی» میں پھر سے بلا سکتے ہیں۔ | आप उन्हें “तरक़्क़ी” में फिर से बुला सकते हैं।
 What did the teacher say? | استاد نے کیا کہا؟ | उस्ताद ने क्या कहा?
+# Videos and clips from YouTube (VideoScreen.kt)
+YouTube didn't answer. Check the connection, then try again. | یوٹیوب سے جواب نہیں آیا۔ انٹرنیٹ دیکھ لیجیے، پھر کوشش کیجیے۔ | यूट्यूब से जवाब नहीं आया। इंटरनेट देख लीजिए, फिर कोशिश कीजिए।
+YouTube won't play this video here. It may have been taken down, or its owner may not allow it in other apps. | یوٹیوب یہ ویڈیو یہاں نہیں چلا رہا۔ شاید یہ ہٹا دی گئی ہے، یا بنانے والے نے اسے دوسری ایپ میں چلانے کی اجازت نہیں دی۔ | यूट्यूब यह वीडियो यहाँ नहीं चला रहा। शायद यह हटा दी गई है, या बनाने वाले ने इसे दूसरी ऐप में चलाने की इजाज़त नहीं दी।
+YouTube couldn't play this video here. | یوٹیوب یہ ویڈیو یہاں نہیں چلا سکا۔ | यूट्यूब यह वीडियो यहाँ नहीं चला सका।
+Open it on YouTube instead | یوٹیوب پر ہی کھولیے | यूट्यूब पर ही खोलिए
+Videos can't be played inside the app on this phone yet. | اس فون پر ویڈیو ابھی ایپ کے اندر نہیں چل سکتی۔ | इस फ़ोन पर वीडियो अभी ऐप के अंदर नहीं चल सकती।
+Watch it here. YouTube will see your visit | یہیں دیکھیے۔ یوٹیوب کو پتا چلے گا | यहीं देखिए। यूट्यूब को पता चलेगा
+Play the clip. YouTube will see your visit | یہ حصہ چلائیے۔ یوٹیوب کو پتا چلے گا | यह हिस्सा चलाइए। यूट्यूब को पता चलेगा
+Nothing comes from YouTube until you tap. Then its own player opens here, and YouTube and Google learn your internet address and what you watch. They may show ads. | جب تک آپ نہ دبائیں، یوٹیوب سے کچھ نہیں آتا۔ دبانے پر اس کا اپنا پلیئر یہاں کھلتا ہے، اور یوٹیوب اور گوگل کو آپ کا انٹرنیٹ کا پتا اور یہ معلوم ہو جاتا ہے کہ آپ کیا دیکھ رہے ہیں۔ وہ اشتہار بھی دکھا سکتے ہیں۔ | जब तक आप न दबाएँ, यूट्यूब से कुछ नहीं आता। दबाने पर उसका अपना प्लेयर यहाँ खुलता है, और यूट्यूब और गूगल को आपका इंटरनेट का पता और यह मालूम हो जाता है कि आप क्या देख रहे हैं। वे इश्तिहार भी दिखा सकते हैं।
+Guftagu uses YouTube API Services. By playing a video you agree to YouTube's terms. | یہ ایپ یوٹیوب کی اے پی آئی سروس استعمال کرتی ہے۔ ویڈیو چلانے کا مطلب ہے کہ آپ یوٹیوب کی شرطیں مانتے ہیں۔ | यह ऐप यूट्यूब की एपीआई सर्विस इस्तेमाल करती है। वीडियो चलाने का मतलब है कि आप यूट्यूब की शर्तें मानते हैं।
+YouTube's terms | یوٹیوب کی شرطیں | यूट्यूब की शर्तें
+Google's privacy policy | گوگل کی پرائیویسی پالیسی | गूगल की प्राइवेसी पॉलिसी
+A video from YouTube | یوٹیوب کی ایک ویڈیو | यूट्यूब की एक वीडियो
+Keep a clip | ایک حصہ رکھ لیجیے | एक हिस्सा रख लीजिए
+When you hear something worth learning, mark where it starts and where it stops. One or two sentences is best. | جب کوئی سیکھنے لائق بات سنیں تو بتائیے کہ وہ کہاں سے شروع ہوتی ہے اور کہاں ختم۔ ایک دو جملے سب سے اچھے رہتے ہیں۔ | जब कोई सीखने लायक़ बात सुनें तो बताइए कि वह कहाँ से शुरू होती है और कहाँ ख़त्म। एक-दो जुमले सबसे अच्छे रहते हैं।
+Start here | یہاں سے شروع | यहाँ से शुरू
+Stop here | یہاں ختم | यहाँ ख़त्म
+Starts at %s. Now let it play, and tap Stop here. | %s سے شروع۔ اب چلنے دیجیے، اور بات پوری ہونے پر «یہاں ختم» دبائیے۔ | %s से शुरू। अब चलने दीजिए, और बात पूरी होने पर “यहाँ ख़त्म” दबाइए।
+The start | شروع | शुरू
+The end | آخر | आख़िर
+%s, one second earlier | %s، ایک سیکنڈ پہلے | %s, एक सेकंड पहले
+%s, one second later | %s، ایک سیکنڈ بعد | %s, एक सेकंड बाद
+Play just this clip | بس یہ حصہ چلائیے | बस यह हिस्सा चलाइए
+A name for this video, if you like | چاہیں تو اس ویڈیو کا کوئی نام رکھیے | चाहें तो इस वीडियो का कोई नाम रखिए
+A question to ask yourself later, if you like | چاہیں تو اپنے لیے ایک سوال لکھیے | चाहें तो अपने लिए एक सवाल लिखिए
+What was said, in your own words, if you like | چاہیں تو لکھیے کہ کیا کہا گیا، اپنے لفظوں میں | चाहें तो लिखिए कि क्या कहा गया, अपने लफ़्ज़ों में
+Keep this clip | یہ حصہ رکھ لیجیے | यह हिस्सा रख लीजिए
+Kept. It comes back in Recall from tomorrow. | رکھ لیا۔ کل سے یہ «یاد کیجیے» میں آئے گا۔ | रख लिया। कल से यह “याद कीजिए” में आएगा।
+Kept. New cards are turned off in Progress, so it waits there until you turn them on. | رکھ لیا۔ نئے کارڈ بند ہیں، اس لیے یہ آپ کے انھیں چالو کرنے تک انتظار کرے گا۔ | रख लिया। नए कार्ड बंद हैं, इसलिए यह आपके उन्हें चालू करने तक इंतज़ार करेगा।
+Your clips from this video | اس ویڈیو سے آپ کے رکھے ہوئے حصے | इस वीडियो से आपके रखे हुए हिस्से
+Questions about %s | %s کے بارے میں سوال | %s के बारे में सवाल
+Clips from YouTube | یوٹیوب کے حصے | यूट्यूब के हिस्से
+Learn from any video on YouTube | یوٹیوب کی کسی بھی ویڈیو سے سیکھیے | यूट्यूब की किसी भी वीडियो से सीखिए
+Paste a link. Then keep the sentences you like, and they come back in Recall. | لنک یہاں ڈالیے۔ پھر جو جملے پسند آئیں، رکھ لیجیے۔ وہ «یاد کیجیے» میں واپس آئیں گے۔ | लिंक यहाँ डालिए। फिर जो जुमले पसंद आएँ, रख लीजिए। वे “याद कीजिए” में वापस आएँगे।
+Paste a link. Then keep the sentences you like. | لنک یہاں ڈالیے۔ پھر جو جملے پسند آئیں، رکھ لیجیے۔ | लिंक यहाँ डालिए। फिर जो जुमले पसंद आएँ, रख लीजिए।
+Kept in this browser. For reviews that come back on the right day, take it to the Android app with a backup. | اس براؤزر میں رکھ لیا۔ وقت پر دہرائی کے لیے اسے بیک اپ کے ذریعے اینڈرائڈ ایپ میں لے جائیے۔ | इस ब्राउज़र में रख लिया। वक़्त पर दोहराई के लिए इसे बैकअप के ज़रिए एंड्रॉइड ऐप में ले जाइए।
+Only a YouTube video you choose to play comes from someone else. | کسی اور کے پاس سے صرف یوٹیوب کی وہ ویڈیو آتی ہے جو آپ خود چلائیں۔ | किसी और के पास से सिर्फ़ यूट्यूब की वह वीडियो आती है जो आप ख़ुद चलाएँ।
+Link to a video | ویڈیو کا لنک | वीडियो का लिंक
+That isn't a link to one video on YouTube. | یہ یوٹیوب کی کسی ایک ویڈیو کا لنک نہیں ہے۔ | यह यूट्यूब की किसी एक वीडियो का लिंक नहीं है।
+Go to this video | اس ویڈیو پر جائیے | इस वीडियो पर जाइए
+Your clips | آپ کے رکھے ہوئے حصے | आपके रखे हुए हिस्से
+Keep sentences from any video, and practise them | کسی بھی ویڈیو سے جملے رکھیے، اور ان کی مشق کیجیے | किसी भी वीडियो से जुमले रखिए, और उनकी मश्क़ कीजिए
+Clips kept: %d | رکھے ہوئے حصے: %d | रखे हुए हिस्से: %d
+Remove this clip | یہ حصہ ہٹا دیجیے | यह हिस्सा हटा दीजिए
+Remove this clip? | یہ حصہ ہٹا دیں؟ | यह हिस्सा हटा दें?
+What you wrote about it goes too. The video stays on YouTube. | جو آپ نے اس کے بارے میں لکھا، وہ بھی چلا جائے گا۔ ویڈیو یوٹیوب پر رہے گی۔ | जो आपने इसके बारे में लिखा, वह भी चला जाएगा। वीडियो यूट्यूब पर रहेगी।
+A clip you kept | آپ کا رکھا ہوا حصہ | आपका रखा हुआ हिस्सा
+I've said what it was | میں نے بتا دیا | मैंने बता दिया
+Show my note | میرا لکھا دکھائیے | मेरा लिखा दिखाइए
+Leave it for another day | اسے کسی اور دن کے لیے چھوڑیے | इसे किसी और दिन के लिए छोड़िए
+You asked yourself | آپ کا اپنا سوال | आपका अपना सवाल
+Play it, then say aloud what was said, in your own words. | سنیے، پھر اپنے لفظوں میں بول کر بتائیے کہ کیا کہا گیا۔ | सुनिए, फिर अपने लफ़्ज़ों में बोलकर बताइए कि क्या कहा गया।
+Play it, then answer aloud. | سنیے، پھر بول کر جواب دیجیے۔ | सुनिए, फिर बोलकर जवाब दीजिए।
+You wrote no note for this one. Was it clear this time? | اس کے بارے میں آپ نے کچھ نہیں لکھا تھا۔ اس بار بات سمجھ میں آئی؟ | इसके बारे में आपने कुछ नहीं लिखा था। इस बार बात समझ में आई?
+The video isn't ours, nobody here has checked it, and it may be taken down one day. | یہ ویڈیو ہماری نہیں ہے، ہم میں سے کسی نے اسے جانچا نہیں، اور کسی دن یہ ہٹ بھی سکتی ہے۔ | यह वीडियो हमारी नहीं है, हममें से किसी ने इसे जाँचा नहीं, और किसी दिन यह हट भी सकती है।
 # Out in the world
 Out in the world | باہر کی دنیا | बाहर की दुनिया
 Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it. | جب جی چاہے، یہ کام کیجیے۔ باہر کوئی اصلی پروگرام سنیے، پھر واپس آ کر سوالوں کے جواب دیجیے۔ | जब जी चाहे, यह काम कीजिए। बाहर कोई असली प्रोग्राम सुनिए, फिर वापस आकर सवालों के जवाब दीजिए।
@@ -1074,7 +1129,7 @@ Send to the makers opens GitHub with this filled in. You need an account there, 
 GitHub gets only the first 120 lines, faults first. Share sends them all. | گِٹ ہب پر صرف پہلی 120 سطریں جاتی ہیں، خرابیاں سب سے پہلے۔ ”بھیجیے“ سے سب جاتی ہیں۔ | गिटहब पर सिर्फ़ पहली 120 सतरें जाती हैं, ख़राबियाँ सबसे पहले। “भेजिए” से सब जाती हैं।
 This is all it says | اس میں بس یہی لکھا ہے | इसमें बस यही लिखा है
 Privacy | رازداری | राज़दारी
-No account, no ads and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
+No account, no ads of our own and no tracking. The full policy opens in your browser. | نہ اکاؤنٹ، نہ ہمارا کوئی اشتہار، نہ نگرانی۔ پوری پالیسی براؤزر میں کھلے گی۔ | न अकाउंट, न हमारा कोई इश्तिहार, न निगरानी। पूरी पॉलिसी ब्राउज़र में खुलेगी।
 Privacy policy | رازداری کی پالیسی | राज़दारी की पॉलिसी
 # Interviews
 Growing up in Karachi | کراچی میں بچپن | कराची में बचपन
