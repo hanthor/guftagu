@@ -18,7 +18,9 @@ object PhraseNotice {
     /** The card's key, in the notification's userInfo. Nothing else goes there, least of all the answer. */
     const val CARD = "card"
 
-    private val steps = setOf(LISTEN, SPEAK, REVEALED, MARKED)
+    /** The steps at which a card still has to be marked. */
+    internal val unanswered = setOf(LISTEN, SPEAK, REVEALED)
+    private val steps = unanswered + MARKED
 
     /** The button that gives a card the mark [g]. */
     fun action(g: Grade) = "grade-${g.name.lowercase()}"
@@ -88,6 +90,12 @@ object PhraseNotice {
             // This arrives on another thread, but the phone wants its handler called on the main one.
             dispatch_async(dispatch_get_main_queue()) { done() }
         }
+    }
+
+    /** The category and the card's key of a notification, each null if it has none. iOS leaves out what was never set, though its headers promise it. */
+    internal fun read(n: UNNotificationContent): Pair<String?, String?> {
+        val (category, info) = listOf<Any?>(n.categoryIdentifier, n.userInfo)
+        return category as? String to (info as? Map<*, *>)?.get(CARD) as? String
     }
 
     private fun marks(t: Tongue) = PhraseNote.buttons(Mode.LISTEN, t, true)
