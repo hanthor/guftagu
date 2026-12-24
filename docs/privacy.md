@@ -43,7 +43,7 @@ Turn the switch off to stop. **Delete what I sent** stops it and deletes your vo
 This is separate from the app and optional. You add our practice server to an assistant such as Claude or ChatGPT yourself.
 
 - **On your own computer,** the server keeps the alias you choose and what you found hard in a file on that computer.
-- **The server for phones** isn't open to the public yet. It is built to have no account and to keep nothing about you. When the assistant checks a reply or looks up a phrase, the words are compared and forgotten. An internet address, usually the assistant company's, is used for a minute to limit overuse. It would run on Cloudflare, which handles addresses as any host does.
+- **The server for phones** is open to anyone. It has no account and keeps nothing about you. When the assistant checks a reply or looks up a phrase, the words are compared and forgotten. An internet address, usually the assistant company's, is used for a minute to limit overuse. It runs on Cloudflare, which handles addresses as any host does.
 - **What you say to the assistant** goes to the company that makes it, under that company's policy.
 
 ## Permissions

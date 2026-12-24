@@ -14,7 +14,7 @@
 Checked on 23 December 2026, by reading. **We have not yet held a session in any of these,** so tell us what you find. There are two servers:
 
 - **Home:** this folder, on your own computer. For desktop apps.
-- **Phone:** [`remote/`](remote/README.md), at a public address, with no login. **It is built and tested but not deployed yet,** so the phone columns say what should work once it is.
+- **Phone:** [`remote/`](remote/README.md), at `https://guftagu.trogdor30001.workers.dev/mcp`, with no login. **It is online, but nobody has tried it from a real assistant yet,** so the phone columns say what should work.
 
 Marks: **M** the maker says so. **3** someone else says so, unconfirmed. **?** we found nothing.
 
@@ -34,7 +34,7 @@ Every recording also comes with a link to a page with a play button, for voice a
 
 ### Try it yourself
 
-For each assistant, about ten minutes, once the phone server is deployed. Use its address, ending in `/mcp`, with no sign-in.
+For each assistant, about ten minutes, on the phone server. Its address is `https://guftagu.trogdor30001.workers.dev/mcp`, with no sign-in.
 
 1. **Add it.** Open the assistant **on the web**:
    - **Claude:** Connectors, Add, Add custom connector, then "No sign-in". Duet uses the same one.

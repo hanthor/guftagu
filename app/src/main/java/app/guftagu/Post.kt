@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection
 import kotlin.concurrent.thread
 
 /** The address of the voting service (see votes/README.md), such as "https://votes.example.com". While it's empty the app never mentions votes and contacts nobody. */
-const val VOTES = ""
+const val VOTES = "https://guftagu-votes.trogdor30001.workers.dev"
 
 /** Runs the errands of [votes] in the background, one after another. Everything but the network itself is on the main thread. */
 class Post(val votes: Votes, private val store: Store, private val at: () -> String) {
