@@ -117,6 +117,9 @@ class Content(read: (String) -> String) {
     /** Lines picked by hand from the recordings, to practise with. */
     val real = Real(read("real.txt"))
 
+    /** How to make chai, to do, say and teach. Read when it is opened: the web version comes without it. */
+    val make by lazy { Make(read("make.txt")) }
+
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 

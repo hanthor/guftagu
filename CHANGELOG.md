@@ -1,5 +1,9 @@
 # Changes
 
+## 1.19
+
+- **Make chai.** In the Library under Speaking. First you're told what to do, step by step, and you do it, in the kitchen or in the air. Then you do it again and say what you're doing. Then a younger cousin makes it, gets it wrong, and you put him right.
+
 ## 1.18
 
 - **Keep the talk going.** Short phrases from real phone calls: after the greeting, go on, didn't catch that, one minute, a soft no, winding up. Hear each with what was said just before, say it the same way, and then answer somebody in your own words.

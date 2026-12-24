@@ -94,6 +94,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "forms" -> FormsScreen(env, go)
                     "form" -> FormScreen(env, arg, go)
                     "sayings" -> SayingsScreen(env)
+                    "chai" -> if (arg.isEmpty()) MakeScreen(env, go) else MakePart(env, arg)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
