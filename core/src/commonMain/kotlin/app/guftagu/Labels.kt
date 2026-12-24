@@ -50,7 +50,7 @@ class Search(private val clips: List<Clip>) {
         return named.map { it.clip to null } + rest.mapNotNull { e -> e.lines.firstOrNull { want in it.second }?.let { e.clip to it.first } }
     }
     private companion object {
-        val TWICE = Regex("([a-z])\\1+"); val GLIDE = Regex("ay(?![aeiou])"); val OTHER = Regex("[^\\p{L}\\p{M}\\p{N}]+")
+        val TWICE = Regex("([a-z])\\1+"); val GLIDE = Regex("ay(?![aeiou])"); val OTHER = Regex("[^\\p{L}\\p{M}\\p{Nd}]+")   // Not \p{N}: iPhones don't know it.
         /** Roman spelling varies from person to person (shaadi, shadi; chaay, chai), so only the bones of it are compared. */
         fun bare(all: List<String>) = all.joinToString("") { s -> " " + Content.words(s).joinToString(" ").ifEmpty { s.lowercase().replace("\u093C", "").replace('ँ', 'ं')
             .replace("w", "v").replace("q", "k").replace("ee", "i").replace("oo", "u").replace("ph", "f").replace(TWICE, "$1").replace(GLIDE, "ai").replace(OTHER, " ").trim() } }
