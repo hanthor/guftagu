@@ -101,11 +101,10 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 **A3.2 Phrase cards in the notification.** *Size M*
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
-- **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`).
+- **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
 - **Still to do,** once the iPhone app keeps a saved `Store` and plans its notifications (A2.2, A3.1):
-  - Register the buttons with iOS, and again when the app's language changes.
-  - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`.
-  - Schedule the card, with its picture.
+  - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures.
+  - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
   - Try it all in the running app.
 
 **A3.3 A line to answer.** *Size M*

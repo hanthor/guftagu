@@ -10,8 +10,7 @@ import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import platform.Foundation.*
-import platform.UserNotifications.UNCalendarNotificationTrigger
-import platform.UserNotifications.UNNotificationRequest
+import platform.UserNotifications.*
 import kotlin.test.*
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
@@ -21,16 +20,27 @@ class RemindersIosTest {
     private class Pretend : NoticeCentre {
         val waiting = linkedMapOf<String, UNNotificationRequest>()
         val delivered = mutableSetOf<String>()
+        /** What the phrase cards among [delivered] show. */
+        val cards = mutableMapOf<String, UNNotificationContent>()
+        /** Every set of buttons there has been, the newest last. */
+        val buttons = mutableListOf<List<UNNotificationCategory>>()
+        private var ready = false
+        override fun register(categories: List<UNNotificationCategory>) { buttons += categories; ready = true }
         override fun clearWaiting() = waiting.clear()
-        override fun add(request: UNNotificationRequest) { waiting[request.identifier] = request }
-        override fun clearDelivered(outdated: (id: String) -> Boolean) { delivered.removeAll(outdated) }
+        override fun add(request: UNNotificationRequest) { assertTrue(ready, "buttons come first"); waiting[request.identifier] = request }
+        override fun clearDelivered(outdated: (id: String, category: String?, card: String?) -> Boolean) {
+            ready = false
+            delivered.removeAll { id -> val (category, card) = cards[id]?.let(PhraseNotice::read) ?: (null to null); outdated(id, category, card) }
+        }
+        fun show(id: String, content: UNNotificationContent) { delivered += id; cards[id] = content }
     }
 
     private val content = Content { testFiles.getValue(it) }
     private val words = Words(testFiles.getValue("urdu.txt"))
     private val monday = LocalDate(2026, 1, 5)
     private val morning = monday.atTime(8, 0)
-    private val store = Store(null, { monday.toEpochDays() }) {}.also { s ->
+    private var today = monday.toEpochDays()
+    private val store = Store(null, { today }) {}.also { s ->
         s.update { it.copy(nudges = Nudges.ON) }; for (ago in 1..2) s.days[s.day() - ago] = DayLog(reviews = 10)
     }
     private val centre = Pretend()
@@ -58,6 +68,76 @@ class RemindersIosTest {
         assertEquals(plan().map { it.id }, centre.waiting.keys.toList())
         assertFalse(practice in centre.waiting || streak in centre.waiting)
         assertEquals(setOf(weekly), centre.delivered)
+    }
+
+    private val t get() = store.settings.let { Tongue(words, it.urduOnly, it.appInHi) }
+    private val phrase = Notices.id(Nudge.PHRASE, monday)
+    private val yesterday = Notices.id(Nudge.PHRASE, monday.minus(1, DateTimeUnit.DAY))
+    private fun waiting() = PhraseCards.waiting(content, store)
+    private fun content(c: Card, revealed: Boolean = false) = PhraseNotice.card(c, store.settings, t, revealed)
+    /** Marks a card in its notification, which then says what comes next. */
+    private fun mark(id: String): UNMutableNotificationContent? =
+        PhraseNotice.next(centre.cards.getValue(id).userInfo, PhraseNotice.action(Grade.GOOD), content, store, t)?.also { centre.show(id, it) }
+
+    @Test fun aPlannedCardHasItsButtonsKeyAndPicture() {
+        store.update { it.copy(newPerDay = 0, nudges = Nudges.ON.copy(phrases = 4)) }
+        store.memory["t01:P"] = Memory(5.0, 5.0, today - 1, today); store.memory["t02:L"] = Memory(5.0, 5.0, today - 1, today)
+        val drawn = mutableListOf<String>()
+        Reminders(content, store, words, { calendar(NSCalendarIdentifierGregorian) }, { drawn += it; null }) { centre }.replan(morning)
+        val cards = plan().mapNotNull { it.card }
+        assertEquals(setOf(Mode.LISTEN, Mode.SPEAK), cards.map { it.mode }.toSet())
+        for (n in plan()) assertEquals(n.card?.let { (if (it.mode == Mode.LISTEN) PhraseNotice.LISTEN else PhraseNotice.SPEAK) to it.key },
+            PhraseNotice.read(centre.waiting.getValue(n.id).content).takeIf { (category, card) -> !category.isNullOrEmpty() || card != null }?.let { (category, card) -> category to card }, n.id)
+        assertEquals(cards.filter { it.mode == Mode.LISTEN }.map { it.phrase.line.forSpeaker(false).ur }, drawn, "a speaking card's line may not show")
+    }
+
+    @Test fun theButtonsAreSetEveryTimeInTheAppsLanguage() {
+        fun List<UNNotificationCategory>.labels() = associate { c -> c.identifier to c.actions.map { (it as UNNotificationAction).title } }
+        reminders.replan(morning); reminders.replan(morning)
+        store.update { it.copy(urduOnly = true, readsUr = true) }; reminders.replan(morning)
+        store.update { it.copy(nudges = Nudges()) }; reminders.replan(morning)
+        val (first, second, urdu, off) = centre.buttons.map { it.labels() }
+        assertEquals(setOf(PhraseNotice.LISTEN, PhraseNotice.SPEAK, PhraseNotice.REVEALED, PhraseNotice.MARKED, LineNotice.CATEGORY), first.keys)
+        assertEquals(first, second); assertNotEquals(first, urdu); assertEquals(urdu, off, "also with no reminders on")
+        assertEquals((PhraseNotice.categories(t) + LineNotice.category(t)).labels(), urdu)
+        assertEquals(4, centre.buttons.size)
+    }
+
+    @Test fun aCardAnsweredInTheAppIsTakenAway() {
+        val (answered, other) = waiting()
+        for (revealed in listOf(false, true)) {
+            centre.show(phrase, content(answered, revealed)); centre.show(yesterday, content(other, revealed))
+            reminders.replan(morning)
+            if (!revealed) { assertEquals(setOf(phrase, yesterday), centre.delivered, "both still wait"); store.grade(answered, Grade.GOOD); reminders.replan(morning) }
+            assertEquals(setOf(yesterday), centre.delivered)
+        }
+    }
+
+    @Test fun aCardJustMarkedStaysForTheDay() {
+        val (first, second) = waiting()
+        centre.show(phrase, content(first, true)); centre.show(yesterday, content(second, true))
+        assertNotNull(mark(phrase)); assertNotNull(mark(yesterday)); reminders.replan(morning)
+        assertEquals(setOf(phrase, yesterday), centre.delivered, "the learner is still reading when it comes back")
+        today++; reminders.replan(monday.plus(1, DateTimeUnit.DAY).atTime(8, 0))
+        assertTrue(centre.delivered.isEmpty())
+    }
+
+    @Test fun theLastCardMarkedStaysThoughItHasNoButtons() {
+        store.update { it.copy(newPerDay = 1) }
+        centre.show(phrase, content(waiting().single(), true)); val marked = assertNotNull(mark(phrase))
+        assertNotEquals(PhraseNotice.MARKED, PhraseNotice.read(marked).first)
+        reminders.replan(morning); assertEquals(setOf(phrase), centre.delivered)
+    }
+
+    @Test fun aMarkCountsOnceAndTheCardIsNotSentAgainToday() {
+        fun todays() = plan().filter { it.at.date == monday }.mapNotNull { it.card?.key }
+        val key = todays().first()
+        centre.show(phrase, content(waiting().first { it.key == key }, true))
+        assertNotNull(mark(phrase)); val memory = store.memory[key]
+        assertNull(mark(phrase)); assertEquals(1, store.log().reviews); assertEquals(memory, store.memory[key])
+        reminders.replan(morning)
+        val sent = centre.waiting.filterKeys { it.startsWith("PHRASE/$monday/") }.values.map { PhraseNotice.read(it.content).second }
+        assertEquals(2, sent.size); assertFalse(key in sent)
     }
 
     @Test fun noticesOfEarlierDaysAreTakenAway() {
