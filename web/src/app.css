@@ -9,7 +9,7 @@
   --back: #faf6ee; --text: #22282c; --card: #fff; --track: #e6dece; --quiet: #586269; --line: #dcd4c5; --edge: #7f888d; --error: #a63d2a; --error-soft: #f8ddd5; --on-error-soft: #5c1a0e; --glow: #e9b44c80; }
 @media (prefers-color-scheme: dark) { :root {
   --primary: #e9b44c; --on-primary: #2b1d00; --primary-soft: #26404f; --on-primary-soft: #e4eef3; --second: #8fc1b5; --second-soft: #223b37; --on-second-soft: #d5ebe5;
-  --back: #12191e; --text: #ede8dd; --card: #1b252c; --track: #263640; --quiet: #b4bfc4; --line: #33444e; --edge: #6c7b83; --error: #f0a08c; --error-soft: #4f2a22; --on-error-soft: #fadcd3; } }
+  --back: #12191e; --text: #ede8dd; --card: #1b252c; --track: #263640; --quiet: #b4bfc4; --line: #33444e; --edge: #6c7b83; --error: #f0a08c; --error-soft: #4f2a22; --on-error-soft: #fadcd3; --glow: #e9b44c66; --on-glow: #fff; } }
 * { box-sizing: border-box; }
 /* Only for iPhones on their side. In Chrome this would switch off the phone's own text size. */
 @supports (-webkit-touch-callout: none) { html { -webkit-text-size-adjust: 100%; } }
@@ -65,7 +65,9 @@ html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .say .role { color: var(--second); font-weight: 700; font-size: .9375rem; }
 .t { display: flex; flex-direction: column; gap: .25rem; } .t [lang=ur] { font-size: 1.25rem; text-align: right; } .t [lang=hi] { font-size: 1.125rem; line-height: 1.55; } .t [lang=hi-Latn] { opacity: .85; font-size: 1rem; } .t .en { font-weight: 700; font-size: 1rem; }
 .t.big [lang=ur] { font-size: 1.75rem; } .t.big [lang=hi], .t.big [lang=hi-Latn] { font-size: 1.5rem; font-weight: 700; opacity: 1; }
-mark, .w.said, .say.open [lang=ur] .w.said { background-color: var(--glow); color: inherit; border-radius: 6px; } .t:has(.said) mark { background-color: transparent; }
+mark, .w.said, .say.open [lang=ur] .w.said { background-color: var(--glow); color: var(--on-glow, inherit); border-radius: 6px; } .t:has(.said) mark { background-color: transparent; }
+/* Nastaliq reaches into the line below, so the mark lies under the words around it. */
+.t p { isolation: isolate; } .w.said { position: relative; z-index: -1; }
 .tube { position: sticky; top: 0; z-index: 3; background: #000; } .top:has(+ .tube:not(.hide)) { position: static; }
 .tube iframe { display: block; border: 0; margin: 0 auto; height: max(200px, min(56.25vw, 45vh)); width: min(100%, max(200px, min(56.25vw, 45vh)) * 16 / 9); }
 @media (max-height: 30rem) { .tube { position: static; } .tube iframe { height: max(200px, min(56.25vw, 80vh)); width: min(100%, max(200px, min(56.25vw, 80vh)) * 16 / 9); } }

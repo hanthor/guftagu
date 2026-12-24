@@ -224,7 +224,7 @@ function right(lines, seen) {
 }
 
 test('the word being said is marked in every script, also after a jump, slowly and once more', async t => {
-  const p = await person(t), lines = own('order'); await listen(p); await text(p, 'order'); assert.ok(lines[0].said.length > 5)
+  const p = await person(t), lines = own('khana'); await listen(p); await text(p, 'khana')
   await p.evaluate(() => { window.changes = 0; new MutationObserver(l => { changes += l.length }).observe(document.querySelector('.lines'), { attributes: true, childList: true, characterData: true, subtree: true }) })
   await p.tap1('Read along'); await p.locator('.say.now .said').first().waitFor()
   const seen = await p.evaluate(() => seen(4)); right(lines, seen); const words = new Set(seen.map(x => x[1])).size; assert.ok(words > 4, `${words} words`)
@@ -233,7 +233,7 @@ test('the word being said is marked in every script, also after a jump, slowly a
   for (const x of ['ur', 'hi-Latn']) assert.ok((await p.evaluate(x => seen(1.5, x), x)).filter(m => m[1]).length > 5, x)
   assert.equal(await p.locator('.lines[aria-live], .lines [aria-live], .lines [role=status]').count(), 0, 'nothing reads the words out one by one')
   // To a word further on, and back again.
-  const far = lines.findLast(l => l.said?.length > 6)
+  const far = lines.findLast(l => l.said?.length > 6); assert.ok(far !== lines[0])
   for (const l of [far, lines[0]]) { await p.evaluate(at => { sounding.currentTime = at }, l.said[2] + .02); await p.waitForFunction(w => marks('hi') === w, l.words[2], { polling: 'raf' }); right(lines, await p.evaluate(() => seen(.6))) }
   // Turning a script off and on in the middle keeps the mark.
   await p.locator('.chip', { hasText: 'Roman' }).click(); await p.locator('.say.now p[lang=hi] .said').first().waitFor(); right(lines, await p.evaluate(() => seen(.4)))
