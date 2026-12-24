@@ -1,0 +1,61 @@
+# Backup format
+
+A backup is how someone moves to another phone: they save it on one and restore it on the other. There is one format, and one piece of shared code that reads and writes it: `export()` and `restore()` in [`Store.kt`](../core/src/commonMain/kotlin/app/guftagu/Store.kt). The Android app and the [web version](../web/README.md) save and restore backups with it, and keep their own progress in the same form.
+
+**The iPhone app can't save or restore a backup yet.** It doesn't keep any progress either. What is left to do is under [story 1.2 of the epic](iphone-epic.md#milestone-1-share-the-code-needed-by-both-tracks).
+
+[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM, in JavaScript and on an iPhone simulator. That isn't a test of moving between two apps. `SharedTest` checks a real one from version 1.4.
+
+## Version 1
+
+A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day** is a whole number: days since 1 January 1970, by the phone's own calendar.
+
+| Field | Needed | Holds |
+|---|---|---|
+| `version` | | `1`. Written, but not read yet |
+| `memory` | yes | Card key to `[stability, difficulty, last, due, reps, lapses]`. `last` and `due` are days |
+| `days` | yes | Day, as a string, to what was done on it: `r` reviews, `p` of them passed, `n` new cards, `s` seconds, `d` ids of the activities finished |
+| `finished` | yes | Activity id, such as `talk:mehmaan`, to the day it was last finished |
+| `misses` | yes | Word in a reading lesson to how much it still needs practice |
+| `heard` | | Recording id to `felt`, `right`, `asked`, `fault`, and optionally `sounded` and `plays` |
+| `kept` | | Kept word's id to `word`, `line`, `day`, `clip`, `at` (seconds), `meaning` and `own`: `{text, voice, day}`, or `{}` if there is no sentence. `word` and `line` are `[Urdu, Hindi, roman, English]` |
+| `told` | | List of tellings: `id`, `day`, `seconds`, `topic`, `text`, `phone`, `first`, `rest`, and `marks`, a list of `{at, slip}` |
+| `looked` | | Ids of words looked up, the latest first |
+| `settings` | yes | See below |
+
+A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:R` reading. `felt`, `fault`, `sounded` and `slip` are the names of the enum values in the code, so those names must not change. Except for `slip`, blank means none.
+
+### Settings
+
+Needed: `ur`, `hi`, `ro` (scripts shown), `f` (feminine forms), `new` (new cards a day), `voice`, `hour` (see below), `welcomed`.
+
+Optional: `only` (Urdu only), `readsHi`, `readsUr`, `unit`, `teacher`, `taught`, `placesOff`, `keepUp`, `askedMore`, `level`, `lean`, `interests`, `noReading`, `place`, `nudges`. One that is missing gets its default from `Settings`.
+
+`nudges` holds the reminders. If it is there, all of these must be:
+
+| Field | Holds |
+|---|---|
+| `practice` | Minutes after midnight of the daily reminder, or -1 for none |
+| `days` | Practice days, from 1 (Monday) to 7. None is read as all seven |
+| `streak`, `message`, `weekly` | Whether each of these is on |
+| `phrases` | Cards a day in notifications, 0 to 6 |
+| `from`, `to` | Hours between which anything but the daily reminder may come. `from` is 5 to 19, and `to` is at least 4 later and at most 23 |
+| `offered` | Whether the app has offered reminders |
+
+`hour` is the hour of the daily reminder, or -1, for versions up to 1.3. It is only read when `nudges` is missing.
+
+## What must survive a move
+
+- **Card dates** are `last` and `due` in `memory`. Stability and difficulty decide the dates after that.
+- **Reminders** are `settings.nudges`. The phone's own schedule isn't in the backup, so an app must schedule them again after a restore. The new phone also has to be allowed to show notifications.
+- **The streak** isn't stored. It is counted from `days`, where a day counts if `r` is above 0 or `d` isn't empty, and from `settings.nudges.days`, since days off don't break it.
+
+Left out: the learner's voice recordings, downloaded packs, and the random number used for votes.
+
+## Changing it
+
+- Add fields, with a default for backups that lack them. Older versions of the app pass over fields they don't know, and drop them when they next save.
+- Don't rename, remove or give a new meaning to a field, and don't add one that must be there. No released app checks `version`, so a higher number wouldn't stop it from misreading the file.
+- Add the field here and to the example.
+
+A file that can't be read, or lacks a needed field, is refused and the progress on the phone stays as it was.
