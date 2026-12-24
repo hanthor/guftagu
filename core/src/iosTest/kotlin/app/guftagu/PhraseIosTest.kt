@@ -146,4 +146,44 @@ class PhraseIosTest {
             assertFalse(latin.containsMatchIn(n.title + n.body), "${n.title} ${n.body}")
         }
     }
+
+    /** Stands in for the picture maker: writes down the lines it is given, and makes no picture. */
+    private class Asked : (String) -> UNNotificationAttachment? {
+        val lines = mutableListOf<String>()
+        override fun invoke(line: String): UNNotificationAttachment? { lines += line; return null }
+    }
+
+    @Test fun aPictureIsMadeOnlyOfALineThatMayShow() {
+        for (s in listOf(Settings(), Settings(feminine = true), Settings(showUr = false)) + urduOnly) for (p in content.phrases.values)
+            for (mode in listOf(Mode.LISTEN, Mode.SPEAK)) for (revealed in listOf(false, true)) {
+                val asked = Asked()
+                val n = PhraseNotice.card(Card(p, mode, false), s, tongue(s), revealed, asked)
+                val shows = s.showUr && (revealed || mode == Mode.LISTEN)
+                assertEquals(if (shows) listOf(p.line.forSpeaker(s.feminine).ur) else emptyList(), asked.lines, "${p.id} $mode $revealed")
+                // No picture came of it, so the text has to say everything.
+                assertEquals(card(Card(p, mode, false), s, revealed).shown(), n.shown())
+            }
+    }
+
+    /** With a stand-in for the attachment, because a real one may need an app around it. */
+    @Test fun theTextGivesWayToThePicture() {
+        for (s in listOf(Settings(), Settings(showUr = false)) + urduOnly) for (p in content.phrases.values) for (revealed in listOf(false, true)) for (mode in listOf(Mode.LISTEN, Mode.SPEAK)) {
+            val note = PhraseNote.of(Card(p, mode, false), s, tongue(s), revealed)
+            assertEquals(note.expanded to null, PhraseNotice.illustrated<String>(note) { null })
+            assertEquals(if (note.urdu == null) note.expanded to null else note.caption to "picture of ${note.urdu}", PhraseNotice.illustrated(note) { "picture of $it" })
+        }
+    }
+
+    @Test fun everyStepHasThePictureOfItsOwnCard() {
+        fun ur(c: Card, s: Store) = c.phrase.line.forSpeaker(s.settings.feminine).ur
+        val (s, c) = speaking(); val asked = Asked()
+        PhraseNotice.next(info(c.key), PhraseNotice.REVEAL, content, s, tongue(s.settings), asked)
+        assertEquals(listOf(ur(c, s)), asked.lines)
+
+        val two = store(2); val (first, second) = PhraseCards.waiting(content, two); val after = Asked()
+        PhraseNotice.next(info(first.key), good, content, two, tongue(two.settings), after)
+        assertEquals(emptyList(), after.lines, "A marked card shows no line")
+        PhraseNotice.next(info(first.key), PhraseNotice.NEXT, content, two, tongue(two.settings), after)
+        assertEquals(listOf(ur(second, two)), after.lines)
+    }
 }
