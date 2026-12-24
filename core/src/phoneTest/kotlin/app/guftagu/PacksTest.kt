@@ -5,9 +5,11 @@ import okio.ByteString.Companion.encodeUtf8
 import okio.Deflater
 import okio.DeflaterSink
 import okio.FileSystem
+import okio.ForwardingSource
 import okio.IOException
 import okio.Path
 import okio.SYSTEM
+import okio.Source
 import okio.buffer
 import okio.use
 import kotlin.random.Random
@@ -77,6 +79,27 @@ class PacksTest {
         var last = 0f; val good = served(zip)
         assertEquals(2, good.download(offer) { last = it }.clips.size); assertEquals(1f, last); assertEquals(listOf("test"), names())
         assertFailsWith<IOException> { good.download(offer.copy(bytes = Long.MAX_VALUE / 4)) }
+    }
+
+    /** [zip], during whose first read the app gets round to starting up. */
+    private fun starting(zip: ByteArray, load: () -> Unit): Source = object : ForwardingSource(Buffer().write(zip)) {
+        private var begun = false
+        override fun read(sink: Buffer, byteCount: Long): Long { if (!begun) { begun = true; load() }; return super.read(sink, byteCount) }
+    }
+
+    @Test fun startingUpLeavesAPackBeingAddedAlone() {
+        fs.createDirectories(dir); fs.write(dir / ".file-1") { writeUtf8("cut short") }
+        val p = packs(); assertFalse(p.loaded)
+        assertEquals("test", p.install(starting(testPack()) { p.load() }).id)
+        assertEquals(listOf("test"), p.installed.map { it.id }); assertEquals(listOf("test"), names(), "leftovers are cleared")
+    }
+
+    @Test fun startingUpLeavesADownloadAlone() {
+        fs.createDirectories(dir); fs.write(dir / ".download-1") { writeUtf8("cut short") }
+        val zip = testPack(); lateinit var p: Packs
+        p = Packs(dir) { starting(zip) { p.load() } }; assertFalse(p.loaded)
+        assertEquals("test", p.download(Offer("test", "Lucknow", 1, 2, 1, zip.size.toLong(), "", Buffer().write(zip).sha256().hex())).id)
+        assertEquals(listOf("test"), p.installed.map { it.id }); assertEquals(listOf("test"), names(), "leftovers are cleared")
     }
 
     @Test fun addressesInTheCatalogue() {

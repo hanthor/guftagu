@@ -25,43 +25,6 @@ interface Phone {
     fun remind()
 }
 
-/** The queue of packs being downloaded, as the screens see it. */
-interface Downloading {
-    /** Whether there is anywhere to download from. */
-    val online: Boolean
-    val running: Boolean
-    /** Ids of the packs asked for and not yet here. */
-    val wanted: List<String>
-    val current: Offer?
-    /** What went wrong last, as a text from urdu.txt. */
-    val problem: String?
-    /** Whether a download now would use mobile data. */
-    val metered: Boolean
-    val places: List<Place>
-    val left: List<Offer>
-    /** The places with enough recordings to choose from, the fullest first. */
-    val towns: List<Pair<String, Int>>
-    val queued: List<Offer>
-    /** How far the whole queue has come. */
-    val progress: Float
-    fun progress(p: Place): Float
-    /** The packs with anyone from [place] in them. */
-    fun from(place: String): List<Offer>
-    fun look()
-    fun get(list: List<Offer>)
-    fun stop(list: List<Offer>)
-    fun go()
-    /** What to tell the learner about [e], as a text from urdu.txt. */
-    fun said(e: Throwable): String
-}
-
-/** Everything from one place: what is on the phone, and what is still to get, corrected versions included. */
-data class Place(val title: String, val have: List<Pack>, val offers: List<Offer>, val left: List<Offer>) {
-    val clips get() = have.sumOf { it.clips.size }
-    /** Whether all that is left is newer versions of packs already here. */
-    val onlyUpdates get() = left.isNotEmpty() && left.all { o -> have.any { it.id == o.id } }
-}
-
 /** Sending votes on recordings, as the screens see it. */
 interface Posting {
     val votes: Votes

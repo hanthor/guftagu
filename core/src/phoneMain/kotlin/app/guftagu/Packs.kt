@@ -77,6 +77,7 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
 
     /** Adds a pack from a file the learner chose. */
     fun install(zip: Source): Pack {
+        load()   // It clears temporary files, so it mustn't run for the first time once ours is there.
         fs.createDirectories(dir)
         val file = temporary("file")
         try { copy(zip, file) {}; return unpack(file) } finally { clear(file) }
@@ -146,6 +147,7 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
     }
 
     fun download(o: Offer, progress: (Float) -> Unit = {}): Pack {
+        load()   // As in install.
         fs.createDirectories(dir)
         // The zip and what comes out of it are both on the phone for a moment.
         if (freeSpace(dir) < o.bytes * 2) throw IOException("There isn't room for this pack.")
@@ -169,6 +171,8 @@ class Packs(private val dir: Path, private val open: (String) -> Source) {
 internal interface Lock { fun <T> hold(job: () -> T): T }
 /** Lets one thread at a time through; the same thread may enter again. */
 internal expect fun lock(): Lock
+/** Runs [job] on another thread. */
+internal expect fun inBackground(job: () -> Unit)
 /** Bytes free where [dir] is. */
 internal expect fun freeSpace(dir: Path): Long
 /** [link] as found in the file at [base]. */
