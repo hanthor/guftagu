@@ -4,13 +4,13 @@
 
 **Nothing has been uploaded yet, and signing hasn't been tried.** Both need the Apple account below. Until then the script says that TestFlight is not set up and stops.
 
-The app opens the same practice screens as Android and keeps its progress on the phone. It can't yet download recordings, play YouTube videos or mark clips from them, send votes or remind the learner. Packs can be added from a file, and videos open outside the app.
+The app opens the same practice screens as Android and keeps its progress on the phone. It has the optional votes, off until the learner says yes. It can't yet download recordings, play YouTube videos or mark clips from them, or remind the learner. Packs can be added from a file, and videos open outside the app.
 
 **Builds aren't for learners yet,** because of what is missing and because the edge swipe, file pickers, share sheet, microphone and sound haven't been tried on an iPhone. For now a build is for trying those, and for checking that sending one works.
 
 ## What Apple checks after the upload
 
-Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect data, such as votes.
+Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. It also lists the data the optional votes collect. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect other data.
 
 Apple reports a missing reason by email after the upload, as `ITMS-91053: Missing API declaration`. **So a green job doesn't prove that Apple accepted the build.** Look for the build in TestFlight, and for an email to the account's owner.
 

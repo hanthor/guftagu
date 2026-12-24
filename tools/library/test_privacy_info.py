@@ -10,13 +10,24 @@ def test_it_gives_a_reason_for_each_api_the_app_uses():
     # Apple refuses a manifest with keys it doesn't know.
     assert info.keys() == {'NSPrivacyTracking', 'NSPrivacyTrackingDomains', 'NSPrivacyCollectedDataTypes', 'NSPrivacyAccessedAPITypes'}
     assert info['NSPrivacyTracking'] is False
-    assert info['NSPrivacyTrackingDomains'] == info['NSPrivacyCollectedDataTypes'] == []
+    assert info['NSPrivacyTrackingDomains'] == []
     assert all(a.keys() == {'NSPrivacyAccessedAPIType', 'NSPrivacyAccessedAPITypeReasons'} for a in info['NSPrivacyAccessedAPITypes'])
     assert [(a['NSPrivacyAccessedAPIType'], a['NSPrivacyAccessedAPITypeReasons']) for a in info['NSPrivacyAccessedAPITypes']] == [
         ('NSPrivacyAccessedAPICategoryFileTimestamp', ['C617.1']),
         ('NSPrivacyAccessedAPICategorySystemBootTime', ['35F9.1']),
         ('NSPrivacyAccessedAPICategoryDiskSpace', ['E174.1']),
     ]
+
+
+def test_it_declares_the_optional_votes_and_nothing_else():
+    # Keep these like the suggested answers in store/app-store/README.md.
+    info = plistlib.loads((IOS / 'iosApp/PrivacyInfo.xcprivacy').read_bytes())
+    assert info['NSPrivacyCollectedDataTypes'] == [{
+        'NSPrivacyCollectedDataType': f'NSPrivacyCollectedDataType{kind}',
+        'NSPrivacyCollectedDataTypeLinked': True,
+        'NSPrivacyCollectedDataTypeTracking': False,
+        'NSPrivacyCollectedDataTypePurposes': ['NSPrivacyCollectedDataTypePurposeAppFunctionality', 'NSPrivacyCollectedDataTypePurposeAnalytics'],
+    } for kind in ('OtherUserContent', 'ProductInteraction', 'DeviceID')]
 
 
 def test_xcode_puts_it_in_the_app():

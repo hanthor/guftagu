@@ -275,9 +275,9 @@ private class Task(val route: String, val kind: String, val name: String?, val s
 @Composable private fun VoiceHelp(env: Env) {
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
         Text(tr(if (env.speaker.silent) "The voice isn't ready" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
-        Text(tr("Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text."), style = MaterialTheme.typography.bodyMedium)
+        Text(tr(env.phone.voiceHelp), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ env.phone.installVoice() }) { Text(tr("Install a voice")) }
+            Button({ env.phone.installVoice() }) { Text(tr(env.phone.voiceButton)) }
             TextButton({ env.speaker.connect() }) { Text(tr("Check again")) }
         }
     }

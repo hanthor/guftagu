@@ -1564,6 +1564,8 @@ This browser isn't saving your progress. Private windows don't. | یہ براؤ�
 # Why the iPhone app asks for a permission (Prompts.kt)
 Guftagu listens only when you tap a button, so that you can hear yourself or have your words checked. | یہ ایپ تبھی سنتی ہے جب آپ بٹن دبائیں، تاکہ آپ خود کو سن سکیں یا آپ کی بات جانچی جا سکے۔ | यह ऐप तभी सुनती है जब आप बटन दबाएँ, ताकि आप ख़ुद को सुन सकें या आपकी बात जाँची जा सके।
 Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।
+# Voices on the iPhone (Prompts.kt)
+Listening needs a Hindi or Urdu voice. To add a Hindi one, go to the phone's Settings, then Accessibility, then the page for having text read aloud, then Voices. Then come back. Until then, cards show text. | سننے کے لیے ہندی یا اردو آواز چاہیے۔ ہندی آواز ڈالنے کے لیے فون کی سیٹنگ میں ایکسیسبلٹی کھولیے، پھر لکھا ہوا پڑھ کر سنانے والا صفحہ، پھر آوازیں۔ اس کے بعد واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए हिंदी या उर्दू आवाज़ चाहिए। हिंदी आवाज़ डालने के लिए फ़ोन की सेटिंग में ऐक्सेसिबिलिटी खोलिए, फिर लिखा हुआ पढ़कर सुनाने वाला सफ़हा, फिर आवाज़ें। इसके बाद वापस आइए। तब तक लिखा हुआ दिखाई देगा।
 # Rounds
 I got the gist | مطلب سمجھ میں آ گیا | मतलब समझ में आ गया
 I got a little | تھوڑا سا سمجھ میں آیا | थोड़ा सा समझ में आया

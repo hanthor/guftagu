@@ -20,7 +20,7 @@ Apple [doesn't allow other phone platforms to be named](https://developer.apple.
 
 Check each against [Apple's definitions](https://developer.apple.com/app-store/app-privacy-details/). The account owner is answerable for them.
 
-- **Do you or your partners collect data from this app?** If the iPhone app has the optional votes, yes: see the Android answers in [the Play files](../README.md). Without them no, so the label reads *Data Not Collected*. Apple counts data as collected when it leaves the phone and the makers or their partners can keep it longer than the request needs.
+- **Do you or your partners collect data from this app?** Yes. The iPhone app has the optional votes, so the label can't be *Data Not Collected*, even though they are off until the learner says yes. The Android answers in [the Play files](../README.md) say what is sent and why. `iosApp/iosApp/PrivacyInfo.xcprivacy` declares the same as other user content, product interaction and device ID, linked to the learner because the random number ties one phone's votes together. Keep the two alike. Apple counts data as collected when it leaves the phone and the makers or their partners can keep it longer than the request needs.
 - **Tracking:** no.
 - **Progress, settings and typed replies:** stay on the phone, or in the owner's own backup.
 - **Audio data:** the app never uploads recordings. Speech check uses Apple's speech recognition, which may send the sound to Apple. Apple says you aren't responsible for disclosing data that Apple collects. If the finished app uses any other speech service, this answer must change.
