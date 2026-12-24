@@ -100,6 +100,16 @@ class SharedScreensTest {
         assertEquals(listOf("talk:${content.dialogues[0].id}", "story:${content.stories[0].id}"), opened)
     }
 
+    @Test fun `a longer story names who made it, in every mode`() {
+        val t = content.tales.first { it.credit!!.english.isNotEmpty() && it.credit!!.english != it.credit!!.author }; val c = t.credit!!
+        runComposeUiTest {
+            show { StoryScreen(env, t) }
+            onNodeWithText("By ${c.author}. Hindi by ${c.hindi}. English by ${c.english}. Published by Pratham Books on StoryWeaver under CC BY 4.0.", substring = true).assertExists()
+        }
+        store.update { it.copy(urduOnly = true) }
+        runComposeUiTest { show { StoryScreen(env, t) }; onNodeWithText("A story from Pratham Books. See the original and who made it").assertExists(); onNodeWithText(c.author, substring = true).assertDoesNotExist() }
+    }
+
     @Test fun `a card is answered and remembered`() = runComposeUiTest {
         show { ReviewScreen(env) }
         tap("Show meaning"); tap("Good")

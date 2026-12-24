@@ -64,7 +64,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "about" -> Welcome(env, first = false, done = env.back)
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
-                    "story" -> StoryScreen(env, env.content.stories.first { it.id == arg })
+                    "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
                     "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                     "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                     "videos" -> VideosScreen(env, go)
@@ -90,6 +90,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
+                    "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
+                    "forms" -> FormsScreen(env, go)
+                    "form" -> FormScreen(env, arg, go)
+                    "sayings" -> SayingsScreen(env)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)

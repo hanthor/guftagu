@@ -61,13 +61,15 @@ object Course {
             return oldest?.takeIf { today - done.getValue(it) >= 3 } ?: ahead.firstOrNull { it in all } ?: oldest!!
         }
         val talks = content.dialogues.map { "talk:${it.id}" }; val topics = content.topics.indices.map { "topic:$it" }; val stories = content.stories.map { "story:${it.id}" }
+        // Beginners stay with the app's own short ones.
+        val tales = if (store.settings.level == 1) emptyList() else content.tales.map { "story:${it.id}" }
         fun of(kind: String) = unit?.steps.orEmpty().filter { it.startsWith("$kind:") }
         // Two minutes of talk alone is no place for a beginner, nor for anyone's first day; those getting by have it now and then.
         val level = store.settings.level; val start = done.values.none { it < today }
         val turn = if (level == 1) listOf(talks to of("talk")) else if (today % 2 == 1L || start || level == 2 && today % 4 != 0L) listOf(talks to of("talk"), topics to of("topic")) else listOf(topics to of("topic"), talks to of("talk"))
         val work = (talks + topics).firstOrNull { done[it] == today } ?: turn.firstNotNullOfOrNull { pick(it.first, it.second) } ?: again(turn[0].first)
         val got = recording(content, library, store, unit)
-        return DayPlan(unit, got.clip, work, pick(stories, of("story")) ?: again(stories), got)
+        return DayPlan(unit, got.clip, work, pick(stories + tales, of("story") + tales) ?: again(stories + tales), got)
     }
 
     /** Today's recording for [store]'s learner, and why it was chosen. Without a [unit] the app's own come in order of length. */

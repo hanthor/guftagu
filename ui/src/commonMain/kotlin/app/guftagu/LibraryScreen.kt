@@ -31,7 +31,7 @@ private fun about(env: Env, theme: String) = Course.about(env.content, env.clips
 
 @Composable private fun count(clips: Int) = if (clips == 1) tr("1 recording") else tr("%d recordings", clips)
 @Composable private fun amount(clips: Int, minutes: Int) = count(clips) + " · " + if (minutes == 1) tr("1 minute") else if (minutes < 120) tr("%d minutes", minutes) else tr("%d hours", minutes / 60)
-@Composable private fun size(list: List<Offer>) = tr("%d MB", (list.sumOf { it.bytes } / 1_000_000).toInt().coerceAtLeast(1))
+@Composable internal fun size(list: List<Offer>) = tr("%d MB", (list.sumOf { it.bytes } / 1_000_000).toInt().coerceAtLeast(1))
 private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } / 60).toInt()
 
 private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", Fit.STRETCH to "A stretch", Fit.HARD to "Hard for now")

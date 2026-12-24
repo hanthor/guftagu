@@ -39,7 +39,7 @@ object Examples {
 
     /** Lines of the app's own phrases, conversations and stories that have the word, the shortest first. */
     fun own(forms: Forms, content: Content, feminine: Boolean): List<Line> =
-        (content.phrases.values.map { it.line } + content.dialogues.flatMap { d -> d.turns.flatMap { listOf(it.partner, it.best.line) } } + content.stories.flatMap { it.lines })
+        (content.phrases.values.map { it.line } + content.dialogues.flatMap { d -> d.turns.flatMap { listOf(it.partner, it.best.line) } } + content.allStories.flatMap { it.lines })
             .map { it.forSpeaker(feminine) }.filter { it.ur.trim().contains(' ') && forms.spot(it) != null }.distinctBy { Content.words(it.ur) }.sortedBy { it.ur.length }
 
     /** Someone saying a kept word elsewhere than where it was met, and if possible a different sort of speaker. [turn] moves on to another each time. */

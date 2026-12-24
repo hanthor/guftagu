@@ -18,7 +18,12 @@ data class Dialogue(val id: String, val title: String, val ur: String, val sub: 
 /** The first option is always the right one; the UI shuffles. */
 data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
-                 val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>)
+                 val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>, /** Whose story it is, or null for the app's own. */ val credit: Credit? = null) {
+    /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
+    fun load(common: Map<String, Int>) = lines.flatMap { Content.words(it.ur) }.let { all -> all.size + 4 * all.toSet().count { (common[it] ?: common.size) >= 2000 } }
+}
+/** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual. */
+data class Credit(val author: String, val hindi: String, val english: String, val url: String, val changed: String)
 /** A stretch of a recording, in seconds. [speaker] indexes [Clip.roles] and is -1 when only one person talks. */
 data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line, /** When each word is said, packed by [Times]; empty where only the whole line is timed. */ val beats: String = "") {
     /** Where in the line's Devanagari the word being said at [time] begins, or null if that isn't known or the first hasn't come yet. */
@@ -90,10 +95,8 @@ class Content(read: (String) -> String) {
         flush()
         Dialogue(h[0], h[1], h[2], h[3], man, turns)
     }
-    val stories = blocks(read("stories.txt")).map { (h, body) ->
-        fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
-        Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line))
-    }
+    /** The app's own stories. Each has its place in the course. */
+    val stories = stories(read("stories.txt"))
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = read("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
@@ -111,8 +114,15 @@ class Content(read: (String) -> String) {
     /** Questions that several people answer, for [Rounds]. */
     val prompts = blocks(read("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
 
+    /** Lines picked by hand from the recordings, to practise with. */
+    val real = Real(read("real.txt"))
+
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+
+    /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
+    val tales = stories(read("tales.txt")).sortedBy { it.load(common) }
+    val allStories get() = stories + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
     val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
@@ -159,9 +169,14 @@ class Content(read: (String) -> String) {
             }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
         }
 
-        private fun cells(l: String) = l.split("|").map { it.trim() }
-        private fun line(p: List<String>) = Line(p[0], p[1], p[2], p[3], p.getOrElse(4) { "" })
-        private fun blocks(text: String): List<Pair<List<String>, List<String>>> =
+        private fun stories(text: String) = blocks(text).map { (h, body) ->
+            fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
+            Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Credit(it[0], it[1], it[2], it[3], it[4]) })
+        }
+
+        internal fun cells(l: String) = l.split("|").map { it.trim() }
+        internal fun line(p: List<String>) = Line(p[0], p[1], p[2], p[3], p.getOrElse(4) { "" })
+        internal fun blocks(text: String): List<Pair<List<String>, List<String>>> =
             text.lines().filter { it.isNotBlank() }.fold(mutableListOf<Pair<List<String>, MutableList<String>>>()) { acc, l ->
                 if (l.startsWith("#")) acc += cells(l.drop(1)) to mutableListOf() else acc.last().second += l
                 acc

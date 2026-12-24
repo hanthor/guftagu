@@ -155,7 +155,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     if (talk != null) out += Task("talk:${talk.id}", "Converse", talk.title, talk.sub, "Answer aloud before you look. That's what makes it stick.", s.finished["talk:${talk.id}"] == today)
     // Two minutes of talk alone is no place to begin.
     else if (set.level != 1) out += Task(plan.work, "Speak at length", null, env.gist(c.topics[plan.work.substringAfter(':').toInt()].line), "The same story three times, so that it comes more easily.", s.finished[plan.work] == today)
-    val story = c.stories.first { "story:${it.id}" == plan.story }
+    val story = c.allStories.first { "story:${it.id}" == plan.story }
     val told = s.finished["story:${story.id}"] == today
     if (lesson == null || today % 2 == 0L || talk == null && set.level == 1 || told) out += Task("story:${story.id}", "Listen and read", story.title, story.sub, "Listen first, and then see how it's written.", told)
     return plan to out
@@ -308,10 +308,16 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
                     TellCard(env, open)
                     Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false) { open("stories3") }
                     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
+                    RealEntries(open)
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }
-                3 -> env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
+                3 -> {
+                    env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
+                    Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
+                    Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
+                    env.content.tales.forEach { d -> Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Sentences: %d", d.lines.size), "story:${d.id}" in s.finished) { open("story:${d.id}") } }
+                }
                 5 -> {
                     Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
                     Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false) { open("videos") }
@@ -432,7 +438,9 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 withLink(LinkAnnotation.Url("https://huggingface.co/datasets/ai4bharat/IndicVoices")) { append("IndicVoices by AI4Bharat") }
                 append(", used under ")
                 withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
-                append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.")
+                append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.\n\nThe longer stories are from ")
+                withLink(LinkAnnotation.Url("https://storyweaver.org.in")) { append("Pratham Books' StoryWeaver") }
+                append(", under the same licence. Each one names its writer and translators, and says what was changed.")
             }, style = MaterialTheme.typography.bodyMedium)
             if (!env.settings.urduOnly) FromWiktionary()
         }

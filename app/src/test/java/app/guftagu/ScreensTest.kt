@@ -187,6 +187,16 @@ class ScreensTest {
         assertTrue("story:nawab" in app.store.finished)
     }
 
+    @Test fun longerStories() = tale("")
+    @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun longerStoriesInHindiLarge() { ui.runOnUiThread { app.store.update { it.copy(showUr = false, showRo = false) } }; tale("-large") }
+    private fun tale(as_: String) {
+        val t = app.content.tales.first()
+        tap("Library"); tap("Stories"); assertTrue(has("Longer stories, the easiest first")); ui.onAllNodesWithText(app.content.tales[1].title).onFirst().performScrollTo(); shot("tales$as_")
+        tap(t.title); shot("tale$as_"); if (has("Now read it")) tap("Now read it"); tap(t.lines[0].hi); assertTrue(has(t.lines[0].en)); shot("tale-read$as_")
+        ui.onNodeWithText("Published by Pratham Books on StoryWeaver", substring = true).performScrollTo(); shot("tale-credit$as_")
+        tap("Check my understanding"); shot("tale-questions$as_"); t.questions.forEach { tap(it.options[0]) }; tap("Finish"); assertTrue("story:${t.id}" in app.store.finished)
+    }
+
     /** Answers a whole lesson as a learner who misses one word, and returns the number of tasks. */
     private fun readThrough(lesson: ScriptLesson, name: String): Int {
         val questions = listOf("Which sound is this?", "What does this say?", "Which one is this?", "Which one did you hear?")
