@@ -1,5 +1,13 @@
 # Changes
 
+## 1.11
+
+- **A dictionary.** Look up any of about 11,900 words from the top of the Library, in Urdu script, Hindi script, roman however you spell it, or English. It works without a connection.
+- **Every word has a page.** It starts with real people saying the word in whole sentences, then lines from the stories and phrases. Hold a word anywhere to open it.
+- **Meaning in steps:** guess from a sentence, then see a similar word, then the English. The English is always one tap away.
+- Words you keep now use the dictionary's meanings in Recall.
+- Meanings come from Wiktionary, under its own licence (CC BY-SA 4.0). About 150 common words it lacks were added by the app's makers, and their pages say that nobody has checked them yet.
+
 ## 1.10
 
 - **Every recording has a title of its own,** in English, Urdu script and Hindi script, instead of only a topic.

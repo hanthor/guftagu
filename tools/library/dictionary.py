@@ -376,6 +376,7 @@ def pick(best, entries, chosen):
         if not found[f]: sys.exit(f'no such word for "pick | {f} | {h} {kind} {word}"; there is ' + str([(p.kind, [s[0] for s in p.senses]) for e in by[hi_key(h)] for p in e.parts.values()]))
         e, p = found[f]
         if word: p.senses.sort(key=lambda s: not re.search(rf'\b{word}\b', s[0]))   # the meaning that was chosen goes first
+        if word: t, tags, *rest = p.senses[0]; p.senses[0] = (t, frozenset(tags) - {'figuratively'}, *rest)   # everyday, so not worth calling an image
         for g, _ in ((g, 0) for s, g, _ in p.forms if s == 'hi' and g == f): break
         else: p.forms.add(('hi', f, ''))
     return found
