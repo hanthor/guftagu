@@ -5,6 +5,8 @@
 - **Words that shrink away.** Up to ten of your kept words go round and round, each in a line somebody really said. Take a word out once you catch it at once, and go on until the track is empty. It's in the Library under My words, once you've kept three.
 - You hear the line you met the word in. If that wasn't a recording, you hear someone else say it. Words nobody says in the recordings on your phone are left out.
 - A word you take out still comes back in Recall, and you can put it back on the track.
+- **Say one thing better, then tell it again.** After you listen back to yourself, write one or two things as you'd say them now. They stay in sight while you tell it again, the same day if you like. Then hear the first time and this time together.
+- What you want to say better also goes into the report for an assistant, if you make one.
 
 ## 1.14
 

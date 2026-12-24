@@ -15,7 +15,7 @@ A plan, in order. It comes from reading Greg Thomson's guides to all six phases 
 
 ## With your own voice
 
-5. **Say it again, with one fix between.** Tell it, mend one or two things, tell it again, and hear the first and last side by side. In [a small study](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf) of 36 students, correction between rounds helped fluency and accuracy, on new topics too. The clock stays optional: [70 students](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf) did as well with growing time as with shrinking time.
+5. **Say it again, with one fix between.** *Built.* Tell it, mend one or two things, tell it again, and hear the first and last side by side. In [a small study](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf) of 36 students, correction between rounds helped fluency and accuracy, on new topics too. The clock stays optional: [70 students](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf) did as well with growing time as with shrinking time.
 6. **Three stories, every three months.** The same three stories from your life, the old telling beside the new one. The most honest sign of progress we found, with no score.
 
 ## With an AI partner

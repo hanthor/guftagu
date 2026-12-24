@@ -1659,3 +1659,12 @@ Which of your words is in this line? | اس بات میں آپ کا کون سا 
 Hear it again | پھر سے سنیے | फिर से सुनिए
 Taken out | نکالے ہوئے لفظ | निकाले हुए लफ़्ज़
 Put it back | واپس رکھیے | वापस रखिए
+What I'd like to say better, as I would say it: | جو میں بہتر کہنا {چاہتا/چاہتی} ہوں، اپنے لفظوں میں: | जो मैं बेहतर कहना {चाहता/चाहती} हूँ, अपने लफ़्ज़ों में:
+This time, say it like this | اس بار یوں کہیے | इस बार यूँ कहिए
+What you meant to say better | جو آپ بہتر کہنا {چاہتے تھے/چاہتی تھیں} | जो आप बेहतर कहना {चाहते थे/चाहती थीं}
+Listen for it below, the first time and this time. | نیچے سنیے، پہلی بار کیسے کہا اور اس بار کیسے۔ | नीचे सुनिए, पहली बार कैसे कहा और इस बार कैसे।
+Say one thing better | ایک بات اور اچھی طرح کہیے | एक बात और अच्छी तरह कहिए
+Pick a place where you got stuck or used English, and write how you'd say it now. One or two is enough. Then tell it all again. | جہاں آپ اٹکے یا انگریزی بولی، وہ جگہ چنیے اور لکھیے کہ اب کیسے کہیں گے۔ ایک دو کافی ہیں۔ پھر سب کچھ دوبارہ سنائیے۔ | जहाँ आप अटके या अंग्रेज़ी बोली, वह जगह चुनिए और लिखिए कि अब कैसे कहेंगे। एक-दो काफ़ी हैं। फिर सब कुछ दोबारा सुनाइए।
+Now tell it all again. You'll see this while you talk. | اب سب کچھ دوبارہ سنائیے۔ بولتے وقت یہ سامنے رہے گا۔ | अब सब कुछ दोबारा सुनाइए। बोलते वक़्त यह सामने रहेगा।
+How I'd say it now | اب میں یوں کہوں | अब मैं यूँ कहूँ
+One more, if you like | چاہیں تو ایک اور | चाहें तो एक और
