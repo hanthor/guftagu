@@ -65,15 +65,15 @@ private val PARTS = listOf(
                 val x = m.steps[at]; val mine = env.mine(x.doing)
                 Panel { Scripts(x.cue, s.settings) }
                 Text(tr("Do this, and say that you're doing it."), style = MaterialTheme.typography.titleLarge)
-                SayIt(env, mine, shown)
                 if (shown) Answer(env, mine)
+                SayIt(env, mine, shown)
             }
             else -> {
                 val x = m.slips[at]
                 Heard(env, first!!, shown)
                 Text(tr("Put him right. He's younger than you, so call him tum."), style = MaterialTheme.typography.titleLarge)
-                SayIt(env, x.right, shown)
                 if (shown) Answer(env, env.mine(x.right))
+                SayIt(env, x.right, shown)
             }
         }
     }

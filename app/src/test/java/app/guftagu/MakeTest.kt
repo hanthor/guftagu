@@ -19,6 +19,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.ShadowTextToSpeech
 import java.io.File
 
 /** Making chai, as a learner does it: told, telling, and teaching. */
@@ -57,7 +58,6 @@ class MakeTest {
 
     @Test fun doingIt() {
         open(); chai(); assertTrue(has(m.needs.en)); shot("start"); tap("Do it as you're told")
-        if (app.speaker.audible) { assertFalse("heard before read", has(m.steps[0].told.en)); tap("Show the text") }
         assertTrue(has(m.steps[0].told.en)); shot("do")
         repeat(8) { assertTrue(has("${it + 1} of 8")); assertFalse("chai:do" in app.store.finished); tap("What's next?") }
         assertTrue(has("The tea is ready.")); assertTrue("chai:do" in app.store.finished); shot("do-end"); tap("Done"); assertTrue(has("You'll need"))
@@ -74,6 +74,18 @@ class MakeTest {
     @Test fun teachingIt() {
         open(); chai(); tap("Teach somebody"); m.slips.forEach { x -> assertFalse(has(x.right.en)); tap("Show me one way"); assertTrue(has(x.wrong.en)); assertTrue(has(x.right.en)); if (x == m.slips[3]) shot("teach-shown"); tap("Next") }
         assertTrue(has("The tea is saved.")); assertTrue(has("aap na hote to")); shot("teach-end"); assertTrue("chai:teach" in app.store.finished)
+    }
+
+    private val said get() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).spokenTextList.joinToString(" ")
+
+    /** With a voice on the phone each step and slip is heard first, and read only when asked for. */
+    @Test fun heardBeforeRead() {
+        ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("ur", "PK")); open()
+        scenario.onActivity { shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).onInitListener.onInit(android.speech.tts.TextToSpeech.SUCCESS) }; ui.waitForIdle()
+        chai(); tap("Do it as you're told"); assertTrue(said, "چولہے" in said); assertFalse(has(m.steps[0].told.en)); shot("hidden"); tap("Show the text"); assertTrue(has(m.steps[0].told.en))
+        tap("What's next?"); assertTrue(said, "کوٹ لیجیے" in said); assertFalse("hidden again", has(m.steps[1].told.en)); back()
+        tap("Teach somebody"); assertTrue(said, "دودھ چڑھا دوں" in said); assertFalse(has(m.slips[0].wrong.en)); shot("teach-hidden")
+        repeat(6) { tap("Show me one way"); tap("Next") }; assertTrue(said, "نمک ڈال دیتا" in said); assertFalse("no braces aloud", "{" in said)
     }
 
     /** Turning the phone, or coming back to the app, keeps the place. */
