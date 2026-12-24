@@ -49,12 +49,12 @@ enum class NotifyAsk {
 
 /** Recall cards practised in a notification, which may still be showing after the card was answered elsewhere. */
 object PhraseCards {
-    /** Everything waiting in Recall today, just as the app would show it. */
-    fun all(content: Content, store: Store) = store.settings.let { set ->
-        Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept) }
+    /** Everything waiting in Recall on [day], just as the app would show it. A day to come assumes no practice until then. */
+    fun all(content: Content, store: Store, day: Long = store.day()) = store.settings.let { set ->
+        Queue.build(content, store.memory, store.playedDialogues(), store.log(day).fresh, set.newPerDay, day, unit = set.unit, level = set.level, kept = store.kept) }
 
-    /** The phrases waiting for an answer today. Not the words they kept: those need their line heard, which a notification can't do. */
-    fun waiting(content: Content, store: Store) = all(content, store).filter { it.mode != Mode.WORD }
+    /** The phrases waiting for an answer on [day]. Not the words they kept: those need their line heard, which a notification can't do. */
+    fun waiting(content: Content, store: Store, day: Long = store.day()) = all(content, store, day).filter { it.mode != Mode.WORD }
 
     /** A card still waiting for an answer today; null once it was answered, here or in the app. */
     fun find(content: Content, store: Store, key: String): Card? = waiting(content, store).find { it.key == key }
@@ -161,12 +161,13 @@ object Planner {
      * The nudges to come after [now], soonest first, for a phone that has to be told in advance. An iPhone keeps at most 64 waiting.
      * It assumes no practice from now on, so make a new plan to replace this one whenever the learner practises, changes settings or opens the app.
      * [ready] is the number of cards that will be waiting on a date: none may be left today and some tomorrow.
+     * Only [kinds] are planned; others take none of the places.
      */
-    fun ahead(store: Store, now: LocalDateTime, ready: (LocalDate) -> Int, limit: Int = 64): List<Planned> {
+    fun ahead(store: Store, now: LocalDateTime, ready: (LocalDate) -> Int, limit: Int = 64, kinds: Set<Nudge> = Nudge.entries.toSet()): List<Planned> {
         val n = store.settings.nudges
         return (0..365).asSequence().map { now.date.plus(it, DateTimeUnit.DAY) }.flatMap { date ->
             val cards by lazy { ready(date) }
-            Nudge.entries.flatMap { kind -> slots(kind, n, date).map { Planned(kind, date.atTime(it / 60, it % 60)) } }
+            kinds.flatMap { kind -> slots(kind, n, date).map { Planned(kind, date.atTime(it / 60, it % 60)) } }
                 .filter { it.at > now && wanted(it.kind, store, cards, date.toEpochDays()) }.sortedBy { it.at }
         }.take(limit).toList()
     }
