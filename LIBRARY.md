@@ -34,7 +34,26 @@ You need Python 3 with numpy, and ffmpeg.
    GitHub Actions checks each file and adds it to the "Recording packs" release. The app reads the list from `main`, so new packs show up without an app update. Raise `version` in `pack.json` (as `retext` does) for people to be offered a corrected pack.
    To use another host, build with `-Pguftagu.catalog=https://…/catalog.json`. An empty value hides downloads.
 
+5. **Time the words** (optional). Without this, a line lights up as a whole while it plays. With it, each word does.
+   Unpack the packs into folders, fetch the model named at the top of `wordtimes.py`, then:
+   `python3 tools/library/wordtimes.py align <model> found.jsonl app/src/main/assets <folder of each pack>…` (about 4 hours for 24 hours of sound on two busy cores; it carries on where it stopped)
+   `python3 tools/library/wordtimes.py pack found.jsonl app/src/main/assets app/src/main/assets <folder of each pack>…`
+   This writes `times.txt` for the built-in recordings and `times/<pack id>.txt` for each pack. They ship inside the app, so packs already published, and already on phones, gain word times without being downloaded again. A line is left out if the number of its words has changed since, so `retext` does no harm; run `pack` again if it did.
+
 For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
+
+### How word times are made, and when they're not trusted
+
+A Hindi speech model ([hindi_large_wav2vec2](https://huggingface.co/Harveenchadha/hindi_large_wav2vec2), Apache 2.0) hears how likely each letter is at each fiftieth of a second. Lining our Devanagari up with that gives each word a time. Urdu recordings work as well as Hindi ones, because every line has Devanagari. The model and its software are only needed on the computer that makes the files.
+
+A line keeps no word times, and lights up whole as before, if:
+
+- fewer than 60% of its words were recognised (a score of at least 0.5),
+- a stretch of over 1.5 seconds holds two or more unrecognised words and no recognised one,
+- there is over 1.5 seconds of loud sound between two words, which suggests the text has left something out, or
+- unrecognised words fall in silence.
+
+**Nobody has checked the times by ear.** [The content plan](docs/content-plan.md#marking-each-word) has the figures.
 
 ## What gets left out
 
@@ -51,5 +70,6 @@ Read-aloud items, noisy or clipped sound, long silences, recordings that spell o
   - `= start | end | Urdu | Devanagari | roman | English`; the last two may be blank. On calls each text starts with `A: ` or `B: `
   - optional `?` questions and `*` vocabulary, as in `app/src/main/assets/voices.txt`
 - `<clip id>.ogg`: Opus, mono
+- `times.txt`: when each word is said (optional, and only from the version of the app that has word times; older ones refuse a pack with a file they don't know)
 
 With no written questions, the app asks which lines the learner heard. Lengths climb by themselves: about half a minute first, five seconds more after each recording finished.

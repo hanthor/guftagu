@@ -28,6 +28,8 @@ class ClipPlayer(private val context: Context) {
     private var what by mutableStateOf("" to 0f)
     fun on(clip: Clip) = what.first == clip.id
     fun on(clip: Clip, from: Float) = what == clip.id to from
+    /** The word of [seg] being said now, if its words are timed. */
+    fun said(clip: Clip, seg: Segment): Spot? = if (playing && on(clip)) seg.wordAt(position)?.let { Spot(seg.line, seg.line.hi, it) } else null
     private var player: MediaPlayer? = null
     private val main = Handler(Looper.getMainLooper())
 
@@ -43,7 +45,7 @@ class ClipPlayer(private val context: Context) {
             override fun run() {
                 if (player !== p) return
                 position = p.currentPosition / 1000f
-                if (position >= to) end() else main.postDelayed(this, 50)
+                if (position >= to) end() else main.postDelayed(this, 30) // Short words last a tenth of a second.
             }
         }
         runCatching {
@@ -68,10 +70,13 @@ class ClipPlayer(private val context: Context) {
     fun stop() { playing = false; player?.release(); player = null }
 }
 
-/** [alone] is false where a screen has several: each then minds only its own part. */
-@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, onEnd: () -> Unit = {}) {
+/** How long before a word to start, so that its first sound isn't cut off. */
+private const val LEAD = 0.1f
+
+/** [alone] is false where a screen has several: each then minds only its own part. [word] is a moment inside it that can be started from. */
+@Composable private fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, onEnd: () -> Unit = {}) {
     val p = env.clips
-    val mine = if (alone) p.on(clip) else p.on(clip, from)
+    val mine = if (alone) p.on(clip) else p.on(clip, from) || word != null && p.on(clip, word)
     val playing = mine && p.playing
     LinearProgressIndicator({ if (mine) ((p.position - from) / (to - from)).coerceIn(0f, 1f) else 0f }, Modifier.fillMaxWidth().height(8.dp),
         color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
@@ -82,17 +87,21 @@ class ClipPlayer(private val context: Context) {
             Text(tr(if (playing) "Stop" else label))
         }
         TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
+        if (word != null) TextButton({ env.speaker.stop(); p.play(clip, word, to, onEnd = onEnd) }) { Text(tr("From the word")) }
         Spacer(Modifier.weight(1f))
         Text(clock(to - from), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
     }
     if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
 }
 
+/** Redraws only when the word changes, not at every tick of the clock. */
+@Composable private fun said(env: Env, clip: Clip, seg: Segment) = remember(clip, seg) { derivedStateOf { env.clips.said(clip, seg) } }.value
+
 @Composable private fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    val now = env.clips.playing && env.clips.position in seg.start..seg.end
+    val now by remember(seg) { derivedStateOf { env.clips.playing && env.clips.position in seg.start..seg.end } }
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
-        Scripts(seg.line, env.store.settings, big = false, english = english)
+        Scripts(seg.line, env.store.settings, big = false, english = english, said = said(env, clip, seg))
     }
 }
 
@@ -244,8 +253,10 @@ val FAULTS = listOf(Fault.SOUND to "The sound is bad", Fault.WORDS to "The words
                         Quiet(if (all.size == 1) "Real people saying it, in one recording" else tr("Real people saying it, in %d recordings", all.size))
                         all.drop(from).take(3).forEach { (clip, seg) -> key(clip.id, seg.start) {
                             Panel {
-                                Scripts(seg.line, s.settings, big = false, mark = Examples.spot(seg.line.ur, word.ur))
-                                PlayBar(env, clip, seg.start, seg.end, alone = false)
+                                val spot = remember(seg, word) { Examples.spot(seg.line.ur, word.ur) }
+                                val then = remember(seg, spot) { spot?.let(seg::whenSaid)?.minus(LEAD)?.takeIf { it > seg.start + 0.5f } }
+                                Scripts(seg.line, s.settings, big = false, mark = spot, said = said(env, clip, seg))
+                                PlayBar(env, clip, seg.start, seg.end, alone = false, word = then)
                                 Quiet(who(clip))
                             }
                         } }

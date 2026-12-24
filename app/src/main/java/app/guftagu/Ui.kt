@@ -129,12 +129,15 @@ val LocalAsk = staticCompositionLocalOf<((Line) -> Unit)?> { null }
     }
 }
 
-/** A line in whichever scripts the learner has switched on, with [mark], where a word stands in its Urdu, picked out. */
-@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
-    val at = LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
+/** A line in whichever scripts the learner has switched on, with the word being spoken picked out: [said] in a recording, or else by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null, said: Spot? = null) {
+    val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur } ?: mark?.let { Spot(line, line.ur, it.first) }
     val glow = SpanStyle(background = Color(0x80E9B44C))
-    fun lit(s: String) = buildAnnotatedString { append(s); at?.let { Follow.range(it.text, s, it.char) }?.let { addStyle(glow, it.first, it.last + 1) }
-        if (at == null && mark != null) Follow.range(line.ur, s, mark.first)?.let { addStyle(glow, it.first, it.last + 1) } }
+    @Composable fun lit(s: String): AnnotatedString {
+        if (at == null) return AnnotatedString(s)
+        val map = remember(at.text, s) { Follow.map(at.text, s) }
+        return buildAnnotatedString { append(s); Follow.pick(at.text, map, at.char)?.let { addStyle(glow, it.first, it.last + 1) } }
+    }
     var ur by remember { mutableStateOf<TextLayoutResult?>(null) }; var hi by remember { mutableStateOf<TextLayoutResult?>(null) }; var ro by remember { mutableStateOf<TextLayoutResult?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.

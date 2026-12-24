@@ -19,7 +19,7 @@ data class Pack(val id: String, val title: String, val version: Int, val credit:
 data class Offer(val id: String, val title: String, val version: Int, val clips: Int, val minutes: Int, val bytes: Long, val url: String, val sha256: String)
 
 /** The recordings library. File and network calls block, so call them off the main thread. */
-class Packs(private val dir: File, private val open: (String) -> InputStream = ::https) {
+class Packs(private val dir: File, /** The word times that came with the app for a pack, by its id. */ private val times: (String) -> String? = { null }, private val open: (String) -> InputStream = ::https) {
     var loaded by mutableStateOf(false); private set
     var installed by mutableStateOf<List<Pack>>(emptyList()); private set
     val clips get() = installed.flatMap { it.clips }
@@ -44,8 +44,10 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
         if (o.getInt("format") > FORMAT) throw IOException("This pack needs a newer version of the app.")
         val clips = Content.clips(File(folder, "clips.txt").readText()).map { it.copy(file = File(folder, "${it.id}.ogg").path) }
         if (clips.isEmpty() || clips.any { !File(it.file!!).exists() }) throw IOException("This pack is damaged.")
+        val own = File(folder, "times.txt")
+        val timed = Times.add(clips, if (own.exists()) own.readText() else times(o.getString("id")))
         return Pack(o.getString("id"), o.getString("title"), o.getInt("version"), o.getString("credit"), o.getString("source"), o.getString("licence"),
-            o.optString("licenceUrl"), o.optString("changes"), clips)
+            o.optString("licenceUrl"), o.optString("changes"), timed)
     }
 
     /** Unpacks a pack beside the others and swaps it in only once it has proved readable. */
@@ -116,7 +118,7 @@ class Packs(private val dir: File, private val open: (String) -> InputStream = :
     companion object {
         const val FORMAT = 1
         private const val MAX_BYTES = 500_000_000L
-        private val NAME = Regex("pack\\.json|clips\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
+        private val NAME = Regex("pack\\.json|clips\\.txt|times\\.txt|[A-Za-z0-9_-]{1,64}\\.ogg")
         private val ID = Regex("[a-z0-9][a-z0-9-]{0,63}")
 
         fun https(url: String): InputStream {

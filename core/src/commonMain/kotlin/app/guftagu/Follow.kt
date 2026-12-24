@@ -1,5 +1,7 @@
 package app.guftagu
 
+import kotlin.math.abs
+
 /** Finds the word being spoken in a line's other scripts, which divide words differently: आपका is آپ کا. */
 object Follow {
     private val GROUPS = listOf("kqकخقکخ", "gगغگ", "cचछچ", "jzजझجذزضظ", "tटठतथتطٹ", "dडढदधدڈڑ", "nनणंँنں", "pfपफپف", "bबभب", "mमم", "rरر", "lलل", "sशषसسشصث")
@@ -25,7 +27,9 @@ object Follow {
         val cost = Array(x.size + 1) { FloatArray(y.size + 1) { Float.MAX_VALUE } }
         val from = Array(x.size + 1) { IntArray(y.size + 1) }
         cost[0][0] = 0f
-        for (i in 0..x.size) for (j in 0..y.size) steps.forEachIndexed { k, (p, q) ->
+        // The two run side by side, so only words at about the same place are compared.
+        val near = 10 + abs(x.size - y.size)
+        for (i in 0..x.size) for (j in maxOf(0, i * y.size / x.size - near)..minOf(y.size, i * y.size / x.size + near)) steps.forEachIndexed { k, (p, q) ->
             if (i >= p && j >= q && cost[i - p][j - q] < Float.MAX_VALUE) {
                 val c = cost[i - p][j - q] + apart(x.subList(i - p, i).joinToString(""), y.subList(j - q, j).joinToString("")) + if (p == 0 || q == 0) 2f else 0.4f * (p + q - 2)
                 if (c < cost[i][j]) { cost[i][j] = c; from[i][j] = k }
@@ -49,10 +53,13 @@ object Follow {
 
     /** The part of [shown] to mark while the voice reading [spoken] is at character [at]. */
     fun range(spoken: String, shown: String, at: Int): IntRange? {
-        val i = words(spoken).indexOfLast { it.range.first <= at }
-        if (i < 0) return null
-        if (spoken == shown) return words(shown)[i].range
-        val r = match(spoken, shown)[i]
-        return if (r.isEmpty()) null else words(shown).let { it[r.first].range.first..it[r.last].range.last }
+        return pick(spoken, map(spoken, shown), at)
     }
+
+    /** For each word of [spoken], the part of [shown] that says it. Slow for long lines, so keep it while a line is being read. */
+    fun map(spoken: String, shown: String): List<IntRange?> {
+        val w = words(shown)
+        return if (spoken == shown) w.map { it.range } else match(spoken, shown).map { r -> if (r.isEmpty()) null else w[r.first].range.first..w[r.last].range.last }
+    }
+    fun pick(spoken: String, map: List<IntRange?>, at: Int): IntRange? = map.getOrNull(words(spoken).indexOfLast { it.range.first <= at })
 }

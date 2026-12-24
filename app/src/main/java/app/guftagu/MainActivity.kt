@@ -31,7 +31,7 @@ class GuftaguApp : Application() {
     val words by lazy { Words(assets.open("urdu.txt").bufferedReader().use { it.readText() }) }
     /** How packs are fetched; tests put their own here. */
     var fetch: (String) -> java.io.InputStream = Packs::https
-    val packs by lazy { Packs(File(filesDir, "packs")) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
+    val packs by lazy { Packs(File(filesDir, "packs"), { id -> runCatching { assets.open("times/$id.txt").bufferedReader().use { it.readText() } }.getOrNull() }) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
     private fun net() = getSystemService(android.net.ConnectivityManager::class.java)
     val downloads by lazy {
         val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()

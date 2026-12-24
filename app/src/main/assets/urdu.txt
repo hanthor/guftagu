@@ -1170,3 +1170,6 @@ Nobody says this in the recordings on your phone. Download more in the Library t
 Hear “%s” from real people | اصلی لوگوں سے «%s» سنیے | असली लोगों से “%s” सुनिए
 Close | بند کیجیے | बंद कीजिए
 The Devanagari and roman here were made by machine and can be wrong in places. | یہاں کی دیوناگری اور رومن مشین نے لکھی ہے، کہیں کہیں غلط ہو سکتی ہے۔ | यहाँ की देवनागरी और रोमन मशीन ने लिखी है, कहीं-कहीं ग़लत हो सकती है।
+
+# Words in real recordings
+From the word | اسی لفظ سے | इसी लफ़्ज़ से
