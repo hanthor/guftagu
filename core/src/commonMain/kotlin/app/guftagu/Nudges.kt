@@ -94,7 +94,7 @@ object Planner {
 }
 
 /** One line of a conversation, sent as a notification and answered in it. Both phones judge the reply here. */
-data class Asked(val dialogue: Dialogue, val index: Int) {
+data class AskedLine(val dialogue: Dialogue, val index: Int) {
     val turn get() = dialogue.turns[index]
 
     /**
@@ -110,12 +110,12 @@ data class Asked(val dialogue: Dialogue, val index: Int) {
 
     companion object {
         /** The line for [day]. */
-        fun on(day: Long, content: Content): Asked {
-            val all = content.dialogues.flatMap { d -> d.turns.indices.map { Asked(d, it) } }
+        fun on(day: Long, content: Content): AskedLine {
+            val all = content.dialogues.flatMap { d -> d.turns.indices.map { AskedLine(d, it) } }
             return all[(day * 37 % all.size).toInt()]
         }
         /** The line a notification was about; null if the app no longer has it. */
-        fun find(content: Content, id: String, index: Int) = content.dialogues.find { it.id == id }?.takeIf { index in it.turns.indices }?.let { Asked(it, index) }
+        fun find(content: Content, id: String, index: Int) = content.dialogues.find { it.id == id }?.takeIf { index in it.turns.indices }?.let { AskedLine(it, index) }
     }
 }
 

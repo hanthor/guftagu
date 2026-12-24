@@ -5,7 +5,7 @@ import kotlin.test.*
 /** A line to answer in a notification, on either phone. */
 class AskedTest {
     private val content = Content { testFiles.getValue(it) }
-    private val asked = content.dialogues.flatMap { d -> d.turns.indices.map { Asked(d, it) } }
+    private val asked = content.dialogues.flatMap { d -> d.turns.indices.map { AskedLine(d, it) } }
     private val quality = mapOf('+' to "Lucknow style", '~' to "Natural", '-' to "Misses the mark")
     private val english = Tongue(Words(testFiles.getValue("urdu.txt")), urduOnly = false, devanagari = false)
     private fun Line.scripts() = listOf(ur, hi, ro)
@@ -42,8 +42,8 @@ class AskedTest {
     }
 
     @Test fun aLineIsFoundAgainFromItsNotification() {
-        for (day in 20446L..20460L) Asked.on(day, content).let { assertEquals(it, Asked.find(content, it.dialogue.id, it.index)) }
-        assertNotEquals(Asked.on(20446L, content), Asked.on(20447L, content))
-        assertNull(Asked.find(content, "gone", 0)); assertNull(Asked.find(content, asked[0].dialogue.id, 99))
+        for (day in 20446L..20460L) AskedLine.on(day, content).let { assertEquals(it, AskedLine.find(content, it.dialogue.id, it.index)) }
+        assertNotEquals(AskedLine.on(20446L, content), AskedLine.on(20447L, content))
+        assertNull(AskedLine.find(content, "gone", 0)); assertNull(AskedLine.find(content, asked[0].dialogue.id, 99))
     }
 }

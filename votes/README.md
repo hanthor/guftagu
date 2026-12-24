@@ -1,0 +1,79 @@
+# Votes on the recordings
+
+A small Cloudflare Worker and one D1 database. Phones whose owner said yes send what they thought of each recording. Everyone who takes part gets back the totals, and a list of recordings to set aside.
+
+**The app doesn't need it.** Until the address is filled in, the app never mentions votes. If the service is down, the app carries on and tries again later.
+
+## What it keeps
+
+| | |
+|---|---|
+| For each vote | Recording, how hard, how they sounded, what was wrong, first answers right and asked, finished or not, plays (up to 9), level from 1 to 4, day |
+| For each phone | A hash of its random number, the day it first voted, its last day, and that day's count |
+| Never | Internet addresses, times, names, phone models, free text |
+
+- A phone has one vote for each recording. A new one replaces the old one.
+- Cloudflare sees the internet address, as any host does. The Worker passes it to Cloudflare's rate limiter and doesn't store or log it. `wrangler.jsonc` turns off request logs and traces, which would record it. **Leave them off:** the privacy policy promises it.
+- Deleting is immediate. Cloudflare can restore the database to any minute of the last 7 days (30 on a paid plan), so a deleted vote can be recovered by the account's owner for that long.
+
+## Put it online
+
+You need Node 22 and a free Cloudflare account. All of this is typed in this folder.
+
+1. `npm ci && npm test`
+2. `npx wrangler login`
+3. `npx wrangler d1 create guftagu-votes`. If it offers to change the settings file, say no. Copy the id it prints into `database_id` in `wrangler.jsonc`. It isn't a secret.
+4. Fill the database:
+   ```
+   npx wrangler d1 execute guftagu-votes --remote --file=schema.sql
+   npx wrangler d1 execute guftagu-votes --remote --file=known.sql
+   ```
+5. `npx wrangler deploy`. It prints the address, like `https://guftagu-votes.<your name>.workers.dev`.
+6. Try it. The answers should be `{"format":1,"hidden":[],"said":{}}`, `{"saved":1}` and `{"deleted":true}`:
+   ```
+   A=https://guftagu-votes.<your name>.workers.dev; P=$(openssl rand -hex 16); J='content-type: application/json'
+   curl $A/summary
+   curl -H "$J" $A/votes -d "{\"phone\":\"$P\",\"votes\":[{\"id\":\"dar\",\"right\":1,\"asked\":2,\"done\":true,\"plays\":1,\"level\":3}]}"
+   curl -H "$J" $A/delete -d "{\"phone\":\"$P\"}"
+   ```
+7. In the Cloudflare dashboard, open the Worker's settings and check that invocation logs and traces are off.
+8. Before a version of the app with votes goes out, check [the privacy policy](../docs/privacy.md) and the [Play Store answers](../store/README.md).
+9. Put the address in `VOTES` at the top of `app/src/main/java/app/guftagu/Post.kt`, and release.
+
+**After publishing new packs,** run `python3 known.py <folder of all packs>`, commit `known.sql`, and load it as in step 4. Until then, votes on new recordings are ignored.
+
+**To stop everything:** `npx wrangler delete`. Phones keep working and try again now and then. The database stays until `npx wrangler d1 delete guftagu-votes`.
+
+## Checking what people reported
+
+Run these with `npx wrangler d1 execute guftagu-votes --remote --command "…"`.
+
+- **What is reported most:** `SELECT recording, fault, COUNT(*) AS n FROM votes WHERE fault IS NOT NULL GROUP BY recording, fault HAVING n > 1 ORDER BY n DESC LIMIT 50`
+- **It was fine,** and votes can't hide it again: `INSERT OR REPLACE INTO checked VALUES ('x123', 'keep')`
+- **It really is bad,** hide it whatever the votes say: `INSERT OR REPLACE INTO checked VALUES ('x123', 'hide')`. Then drop it from the next pack with `--skip`.
+- **Undo either:** `DELETE FROM checked WHERE recording = 'x123'`
+
+The totals are worked out again once an hour, and phones fetch them at most once a day. To see a change at once: `DELETE FROM summary`.
+
+There is no admin page, so there is no password to steal.
+
+## Can someone cheat?
+
+**Yes.** There are no accounts, so nobody can prove that three votes are three people. The random number is made by the phone, and anyone can make up more. What the service does is make cheating slow, small and easy to undo:
+
+- **Slow.** About 20 requests a minute from one network, 500 votes a day from one phone, 200 new phones a day in all, and a new phone's faults don't count until the next day.
+- **Small.** Votes can set aside at most one recording in 50 (25 of 1,267). The 14 that come with the app are never hidden by votes. Sound ratings only change the order. The app also ignores a list of more than 100.
+- **Easy to undo.** `keep` beats any number of votes. Nothing is deleted from packs or phones. To remove a burst, find its day with `SELECT first, COUNT(*) FROM phones GROUP BY first ORDER BY 2 DESC LIMIT 10`, then `DELETE FROM votes WHERE phone IN (SELECT id FROM phones WHERE first = <day>)`. That removes honest newcomers from that day too.
+
+**What is left:**
+
+- Three made-up phones and a day's wait can set aside a recording, and 25 in all, until the owner says `keep`.
+- One person could use up the 200 new phones or the 20,000 votes a day. Honest votes then wait on the phone until the next day.
+- Enough requests would use up the free plan's daily allowance. The service then stops until midnight UTC and costs nothing. On a paid plan it could cost money, so set a billing alert.
+- Cloudflare's limiter is approximate and counts separately in each of its locations.
+
+Proof that a vote comes from the real app would need Google Play's checks, which would shut out people who install from GitHub.
+
+## Limits to know
+
+The free plan allows 5 million rows read and 100,000 written a day. Working out the totals reads every vote up to 24 times a day, so look again at that at around 100,000 votes.

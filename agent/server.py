@@ -21,7 +21,9 @@ PLAYER = 'ui://guftagu/player.html'
 Register = Literal['lakhnawi_polite', 'street_hindustani', 'formal_urdu', 'formal_hindi']
 Handle = Annotated[str, Field(pattern=r'^[A-Za-z0-9_-]{3,64}$', description='An opaque alias for the learner, never a real name or email.')]
 BANDS = ['A1', 'A2', 'B1', 'B2']
-MACHINE = 'This recording has no checked English, and its roman and Devanagari were made by machine. Give your own gloss, say it is yours, and trust the Nastaliq where they differ.'
+def machine(clip):
+    made, right = ('Urdu script', 'Devanagari') if clip['from_hindi'] else ('Devanagari', 'Nastaliq')
+    return f'This recording has no checked English, and its roman and {made} were made by machine. Give your own gloss, say it is yours, and trust the {right} where they differ.'
 
 apps = Apps()
 
@@ -106,7 +108,7 @@ def reveal_transcript(turn_id: str, scripts: list[Literal['roman', 'devanagari',
         column = {'roman': 'spoken_roman', 'devanagari': 'devanagari', 'nastaliq': 'nastaliq'}
         rows = [{'seq': s['seq'], 'start_ms': s['start_ms'], 'end_ms': s['end_ms'], 'speaker': s['speaker'], **{column[k]: s[column[k]] for k in scripts}, **({'english_idiomatic': s['english_idiomatic']} if include_english else {})} for s in segs]
         do = ['Point to one or two things worth noticing, then return to conversation.', 'Log the words they knew and struggled with.']
-        if not clip['text_checked']: do.append(MACHINE)
+        if not clip['text_checked']: do.append(machine(clip))
         return result({'turn_id': turn_id, 'text_checked': bool(clip['text_checked']), 'segments': rows, 'cultural_notes': [n for s in segs for n in json.loads(s['cultural_notes_json'])] if include_english else [],
                        'agent_guidance': guide(stage, do, ['Do not translate line by line unless asked.'] + ([] if include_english else ['Do not give English yet.']), 'log_learner_interaction')})
 
@@ -141,7 +143,7 @@ def call_step(db, turn_id, said):
     play = None if over else {'start_ms': segs[start]['start_ms'], 'end_ms': max(s['end_ms'] for s in segs[start:i])}
     return result({'turn_id': turn_id, **card(clip), 'learner_is': mine, 'play': play, 'finished': over or i >= len(segs), 'real_reply': real, 'agent_only_heard': [line(s) for s in segs[start:i]],
         'agent_guidance': guide('call', ['The recording has just spoken to the learner. Let them answer in their own words.', 'React to their meaning. Then, if useful, show real_reply as one natural way it was said, not the right answer.', 'Use agent_only_heard to help if they are stuck: rephrase it more simply in Hindustani first.']
-            + ([MACHINE] if not clip['text_checked'] else []), ['Do not show agent_only_heard before they have tried.', 'Do not speak the recording\'s lines yourself.'], 'log_learner_interaction' if over else 'next_call_line')})
+            + ([machine(clip)] if not clip['text_checked'] else []), ['Do not show agent_only_heard before they have tried.', 'Do not speak the recording\'s lines yourself.'], 'log_learner_interaction' if over else 'next_call_line')})
 
 def roles_of(segs):
     out = []

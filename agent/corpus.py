@@ -6,7 +6,7 @@ ASSETS = os.path.join(ROOT, 'app/src/main/assets')
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS clips (clip_id TEXT PRIMARY KEY, register TEXT NOT NULL, region TEXT NOT NULL, cefr_band TEXT NOT NULL, topic_tags_json TEXT NOT NULL,
   audio_uri TEXT NOT NULL, audio_mime TEXT NOT NULL, duration_ms INTEGER NOT NULL, gist_hint TEXT NOT NULL, created_at TEXT NOT NULL,
-  place TEXT NOT NULL, speakers INTEGER NOT NULL, tags_checked INTEGER NOT NULL, text_checked INTEGER NOT NULL, audio_file TEXT NOT NULL, audio_member TEXT, credit TEXT NOT NULL, licence TEXT NOT NULL);
+  place TEXT NOT NULL, speakers INTEGER NOT NULL, tags_checked INTEGER NOT NULL, text_checked INTEGER NOT NULL, audio_file TEXT NOT NULL, audio_member TEXT, credit TEXT NOT NULL, licence TEXT NOT NULL, from_hindi INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS clip_segments (clip_id TEXT NOT NULL REFERENCES clips(clip_id), seq INTEGER NOT NULL, start_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL, speaker TEXT NOT NULL,
   spoken_roman TEXT NOT NULL, devanagari TEXT NOT NULL, nastaliq TEXT NOT NULL, english_idiomatic TEXT, english_literal TEXT, lemmas_json TEXT NOT NULL, cultural_notes_json TEXT NOT NULL, PRIMARY KEY (clip_id, seq));
 CREATE TABLE IF NOT EXISTS tasks (task_id TEXT PRIMARY KEY, title TEXT NOT NULL, register TEXT NOT NULL, cefr_band TEXT NOT NULL, scenario_brief TEXT NOT NULL, success_criteria TEXT NOT NULL,
@@ -75,7 +75,7 @@ def cells(l): return [x.strip() for x in l.split('|')]
 def read(name): return open(os.path.join(ASSETS, name), encoding='utf8').read()
 def unmark(t): return re.sub(r'\{([^/}]*)/[^}]*\}', r'\1', t)
 
-def add_clips(db, text, where, checked, credit, licence):
+def add_clips(db, text, where, checked, credit, licence, from_hindi=False):
     for block in re.split(r'(?m)^# ', text)[1:]:
         L = block.strip().split('\n'); h = cells(L[0]); ident, seconds = h[0], float(h[5]); roles = h[6:]
         asked = next((cells(l[1:]) for l in L if l[0] == '@'), None)
@@ -93,8 +93,8 @@ def add_clips(db, text, where, checked, credit, licence):
         band = 'A2' if hard < 2.6 else 'B1' if hard < 4.4 else 'B2'
         place = 'Lucknow' if checked else h[3]
         hint = h[3] if checked else f'{h[2]}: ' + ('two people talking' if roles else 'one person talking') + f', from {place}.' + (f' They were asked: {asked[1]} ({roman(asked[1])})' if asked else '')
-        db.execute('INSERT OR REPLACE INTO clips VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (ident, guess_register(hi, seconds / 60), region(place), band, json.dumps([h[2]]), f'hindiurdu://dialogues/{ident}/audio',
-            'audio/ogg', round(seconds * 1000), hint, now(), place, 2 if roles else 1, 0, int(checked), where, None if checked else ident + '.ogg', credit, licence))
+        db.execute('INSERT OR REPLACE INTO clips VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (ident, guess_register(hi, seconds / 60), region(place), band, json.dumps([h[2]]), f'hindiurdu://dialogues/{ident}/audio',
+            'audio/ogg', round(seconds * 1000), hint, now(), place, 2 if roles else 1, 0, int(checked), where, None if checked else ident + '.ogg', credit, licence, int(from_hindi)))
         for i, (a, z, who, ro, d, u, en) in enumerate(segs):
             culture = [{'term': n[2], 'note': n[3], 'register_alt': None} for n in notes if n[0].split()[0] in u]
             db.execute('INSERT OR REPLACE INTO clip_segments VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (ident, i, round(a * 1000), round(z * 1000), who, ro, d, u, en, None, json.dumps(lemmas(d), ensure_ascii=False), json.dumps(culture, ensure_ascii=False)))
@@ -125,6 +125,8 @@ def add_talks(db):
 
 def connect(path):
     db = sqlite3.connect(path, timeout=10); db.row_factory = sqlite3.Row; db.execute('PRAGMA journal_mode=WAL'); db.executescript(SCHEMA)
+    # Databases made before this column existed keep their learners; the recordings are read in again.
+    if not any(r['name'] == 'from_hindi' for r in db.execute('PRAGMA table_info(clips)')): db.execute('ALTER TABLE clips ADD COLUMN from_hindi INTEGER NOT NULL DEFAULT 0')
     return db
 
 def load(path, packs):
@@ -139,7 +141,7 @@ def load(path, packs):
             for t in ('clip_segments', 'clips', 'tasks', 'phrases', 'loaded'): db.execute(f'DELETE FROM {t}')
             add_clips(db, read('voices.txt'), os.path.join(ASSETS, 'voices'), True, 'IndicVoices by AI4Bharat', 'CC BY 4.0')
             for f in files:
-                with zipfile.ZipFile(f) as z: info = json.loads(z.read('pack.json')); add_clips(db, z.read('clips.txt').decode(), f, False, info['credit'], info['licence'])
+                with zipfile.ZipFile(f) as z: info = json.loads(z.read('pack.json')); add_clips(db, z.read('clips.txt').decode(), f, False, info['credit'], info['licence'], 'Urdu script made by machine' in info.get('changes', ''))
             add_talks(db); db.execute('INSERT INTO loaded VALUES (?)', (stamp,))
     db.close()
 

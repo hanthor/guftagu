@@ -29,7 +29,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:jvmTest testDebugUnitTest
-      - run: pip install -q -r agent/requirements.txt pytest && python -m pytest -q agent
+      - run: pip install -q -r agent/requirements.txt pytest && python -m pytest -q agent tools/library
       - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: test-reports, path: "*/build/reports/tests" }
@@ -54,6 +54,19 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
+
+  # The voting service, in Cloudflare's own runtime. A release doesn't wait for it, since the app works without it.
+  votes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run: { working-directory: votes }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
 
   # The shared code, on an iPhone simulator.
   iphone:

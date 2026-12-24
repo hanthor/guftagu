@@ -31,6 +31,8 @@ import java.time.ZoneId
  */
 class Reminder(private val context: Context) {
     private val app = context.applicationContext as GuftaguApp
+    // What other listeners said is only known once this has been read.
+    init { app.post }
     private val store = app.store
     private val set get() = store.settings
     private val t get() = Tongue(app.words, set.urduOnly, set.appInHi)
@@ -95,9 +97,9 @@ class Reminder(private val context: Context) {
     }
 
     private fun practice() {
-        val cards = cards()
+        val cards = all()
         val fresh = cards.count { it.isNew }
-        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.hidden), store).clip
+        val clip = Course.plan(app.content, app.packs.heard(store.settings, store.away), store).clip
         val streak = store.streak()
         val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { store.day() - it } ?: 0
         val title = if (away >= 4) tr("Good to see you. Shall we start gently?") else if (streak >= 2) tr("%d days in a row. Ready for today?", streak) else tr("Time for a little guftagu")
@@ -109,7 +111,9 @@ class Reminder(private val context: Context) {
         post(Nudge.PRACTICE, b.addAction(0, tr("Listen"), open(Nudge.PRACTICE, "clip:${clip.id}")).addAction(0, tr("In an hour"), tap("later")))
     }
 
-    private fun cards() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit)
+    private fun all() = Queue.build(app.content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, kept = store.kept)
+    /** Phrases only: a kept word needs its line heard, which a notification can't do. */
+    private fun cards() = all().filter { it.mode != Mode.WORD }
     /** A card still waiting for an answer today; null once it was answered in the app. */
     private fun card(key: String) = cards().find { it.key == key }
 
@@ -142,7 +146,7 @@ class Reminder(private val context: Context) {
 
     /** One line of a conversation, to be answered from the notification. */
     private fun message() {
-        val a = Asked.on(store.day(), app.content)
+        val a = AskedLine.on(store.day(), app.content)
         val d = a.dialogue
         val goal = tr(a.turn.goal)
         val reply = NotificationCompat.Action.Builder(0, tr("Reply"), tap("reply/${d.id}/${a.index}", PendingIntent.FLAG_MUTABLE))
@@ -151,11 +155,11 @@ class Reminder(private val context: Context) {
             .addAction(0, tr("Whole conversation"), open(Nudge.MESSAGE, "talk:${d.id}")))
     }
 
-    private fun chat(a: Asked) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(a.dialogue.title)).setGroupConversation(true)
+    private fun chat(a: AskedLine) = NotificationCompat.MessagingStyle(Person.Builder().setName(tr("You")).build()).setConversationTitle(tr(a.dialogue.title)).setGroupConversation(true)
         .addMessage(set.face(a.turn.partner.forSpeaker(set.feminine)), System.currentTimeMillis(), Person.Builder().setName(tr("They say")).build())
 
     private fun answer(id: String, i: Int, said: String) {
-        val a = Asked.find(app.content, id, i) ?: return
+        val a = AskedLine.find(app.content, id, i) ?: return
         val judged = a.judge(said, set)
         if (judged == null) { message(); return }
         val now = System.currentTimeMillis()
