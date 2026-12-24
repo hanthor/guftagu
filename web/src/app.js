@@ -144,6 +144,7 @@ function offers() {
 }
 const credits = () => h('details', { class: 'quiet' }, h('summary', {}, tr('About the recordings')), h('div', { lang: 'en', dir: 'ltr' }, h('p', {}, 'Recordings and transcripts: ', out('IndicVoices', 'https://huggingface.co/datasets/ai4bharat/IndicVoices'), ' by AI4Bharat, ', out('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
   '. Changes: shortened, cleaned of noise and compressed; transcripts lightly corrected in places; Devanagari or Urdu script, roman, titles and some English added, mostly by machine.'), h('p', {}, 'Fonts: Mukta and Noto Nastaliq Urdu, SIL Open Font License.'),
+  h('p', {}, 'Dictionary: adapted from ', out('Wiktionary', 'https://en.wiktionary.org'), ' by its contributors, ', out('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), '. Changes: Hindi and Urdu entries joined, meanings shortened.'),
   h('p', {}, out('Source code and privacy', 'https://github.com/hanthor/guftagu'))))
 
 // ---- Themes, lists and the search.
@@ -161,7 +162,7 @@ function keeper(rows, one = false) {
     box.replaceChildren(...far != null ? [h('progress', { max: 1, value: far, 'aria-label': tr('Downloading…') }), quiet('Downloading…')] : left.length === 0 ? [h('div', { class: 'row' }, h('span', { class: 'grow' }, one ? tr('Kept offline') : tr('All of these are kept offline')), button(tr('Remove'), async () => { await off.drop(ids); show() }))]
       : [button(`${one ? tr('Keep for offline') : left.length === 1 ? tr('Keep 1 for offline') : tr('Keep these %d for offline', left.length)} · ${mb(size)}`, async () => {
         show(0)
-        try { await off.keep(ids, i => web.row(i).own, x => show(x), A.all); show(); said(tr('Kept. They play without the internet.')) }
+        try { await off.keep(ids, i => web.row(i).own, x => show(x), [A.all, A.dict]); show(); said(tr('Kept. They play without the internet.')) }
         catch (e) { show(null, e.name === 'QuotaExceededError' ? k("There isn't enough room in this browser.") : k('The download stopped partway. Try again to get the rest.')) }
       }, 'edge', 'down')], ...problem ? [h('p', { role: 'alert' }, tr(problem))] : [])
   }
@@ -277,10 +278,11 @@ async function recording(id) {
 function sheet(w, line, from) {
   document.getElementById('word')?.remove()
   let shown = new AbortController()
-  const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), close = () => d.close()
-  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { sound.stop(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), meaning(w, line), h('h2', {}, tr('Real people saying it')), box),
+  const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line)), close = () => d.close()
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { sound.stop(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), about, h('h2', {}, tr('Real people saying it')), box),
     h('div', { class: 'foot' }, other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
+  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).then(e => { if (e) about.replaceChildren(meaning(w, line, e)) }).catch(() => {})
   ask({ word: w.ur, known: web.known() }).then(found => {
     // First someone else, and offline only what can be played.
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
@@ -292,16 +294,24 @@ function sheet(w, line, from) {
     show()
   }).catch(() => box.replaceChildren(quiet('Hearing other people say it needs the internet the first time.')))
 }
-/** What is known about a word's meaning, from the app's own texts. A dictionary's entry belongs at the top of this: see "Words" in README.md. */
-function meaning(w, line) {
+/** What is known about a word's meaning: its entry [e] in the dictionary, once that's here, and what the app's own texts say. */
+function meaning(w, line, e) {
   const m = web.meaning(w, line), only = web.settings().only, out = []
+  if (e) {
+    out.push(quiet(e.parts[0].kind)); if (e.head) out.push(quiet("It's a form of this word:"), scripts(e.head, { en: false }))
+    if (e.rude) out.push(quiet("This word is rude. Know it, but don't say it."))
+  }
   if (only) { if (m.simple) out.push(quiet('In simpler words'), scripts(m.simple)); else if (m.plainLine) out.push(quiet('The whole line, in simpler words'), scripts(m.plainLine)) }
   else {
     if (m.english) out.push(h('p', { lang: 'en' }, h('b', {}, m.english)))
+    if (e) e.parts.forEach((p, i) => { if (i) out.push(quiet(p.kind)); out.push(p.senses.length > 1 ? h('ol', { lang: 'en' }, p.senses.map(s => h('li', {}, s))) : h('p', { lang: 'en' }, p.senses[0])) })
+    else if (m.english) {}
     else if (m.part) out.push(quiet("It's part of"), scripts(m.part))
     else if (m.phrase) out.push(quiet('The same word in a phrase'), scripts(m.phrase))
     if (m.lineEnglish) out.push(quiet('The whole line means'), h('p', { lang: 'en' }, m.lineEnglish))
   }
+  if (e?.same.length) out.push(quiet('Also said'), e.same.map(l => scripts(l, { en: false })))
+  if (e?.ours) out.push(quiet('This entry was written for the app and nobody has checked it yet.'))
   return out.length ? h('div', { class: 'panel' }, out) : quiet('There is no meaning for this word here yet. Guess it from the lines below.')
 }
 

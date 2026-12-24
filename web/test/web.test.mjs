@@ -62,7 +62,7 @@ test('a beginner with English goes from the link to reading along, and comes bac
   await p.tap1('Read along'); await p.locator('.say.now').first().waitFor(); await p.shot('08-read-along')
   assert.equal(await p.locator('.say p[lang=ur], .say p[lang=hi]').count(), 0, 'only roman and English for someone who reads neither')
   await p.locator('.say .icon').first().click(); await p.locator('.say.open').waitFor()
-  await p.locator('.say.open .w').nth(2).click(); await p.locator('dialog mark').first().waitFor(); await p.shot('09-word')
+  await p.locator('.say.open .w').nth(2).click(); await p.locator('dialog mark').first().waitFor(); await p.locator('dialog .panel', { hasText: /Pronoun|Noun|Verb|Small word/ }).first().waitFor(); await p.shot('09-word')
   await p.locator('dialog').getByRole('button', { name: 'Play' }).first().click(); await p.locator('dialog').getByRole('button', { name: 'Stop' }).waitFor(); await p.tap1('Close')
   const first = p.url(); await p.tap1('Next recording'); await p.waitForFunction(u => location.href !== u, first); await p.locator('.play').first().waitFor()
   await p.goto(U); await p.getByText("You've done today's. One more?").waitFor(); await p.shot('10-home', true)
@@ -134,7 +134,8 @@ test("the Android app's backup goes in and comes out whole", async t => {
   const take = async () => { const [d] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')]); assert.equal(d.suggestedFilename(), 'guftagu-backup.json'); return readFileSync(await d.path(), 'utf8') }
   const mine = await take(); await put({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') }); await p.getByText("That file isn't a Guftagu backup. Nothing was changed.").waitFor(); assert.deepEqual(JSON.parse(await take()), JSON.parse(mine))
   await put(android); await p.getByText('Backup restored.').waitFor(); const back = await take()
-  assert.deepEqual(JSON.parse(back), JSON.parse(readFileSync(android, 'utf8')))
+  // Words looked up came later than this backup, so none are added.
+  assert.deepEqual(JSON.parse(back), { looked: [], ...JSON.parse(readFileSync(android, 'utf8')) })
   // Its very text is what core's SharedTest loads, on the phones' side.
   if (process.env.WRITE) writeFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), back)
   assert.equal(back, readFileSync(join(TOP, 'core/src/commonTest/data/backup-web.json'), 'utf8'), 'WRITE=1 writes it anew')

@@ -66,7 +66,7 @@ put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
 const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course'].map(f => [f + '.txt', asset(f + '.txt')]))
-put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt'))
+put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv'))
 
 // ---- Styles, fonts and scripts.
 let css = src('app.css')
@@ -77,13 +77,13 @@ const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') &
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
 const EARLY = Object.fromEntries([...said(early), ...levels().flat()].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'all']
+const files = ['core', 'content', 'index', 'titles', 'urdu', 'all', 'dict']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), WORDS: String(gzipSync(readFileSync(join(OUT, A.all))).length) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
-const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all').map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
+const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all' && k !== 'dict').map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
 
 // ---- One page for each address, all alike but for what a shared link shows.
 const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}), shell = src('index.html')
@@ -100,7 +100,7 @@ const ids = [...own, ...texts.keys()]
 for (const id of ids) { const r = web.row(id), who = r.who.replace(/[\u2066\u2069]/g, ''); page(`r/${id}.html`, `/r/${id}`, `${r.name} · Guftagu`, `${r.own ? r.place : `${who}, ${r.place}`} (${r.time}). Listen to a real person, answer a question or two, then read along in Urdu, Hindi or English letters.`, r.name) }
 
 // ---- The service worker's version changes whenever anything it keeps does.
-const FILES = { first: firstFiles, all: A.all }, version = sha(JSON.stringify(FILES) + readFileSync(join(OUT, 'index.html')) + src('sw.js')).slice(0, 10)
+const FILES = { first: firstFiles, all: A.all, dict: A.dict }, version = sha(JSON.stringify(FILES) + readFileSync(join(OUT, 'index.html')) + src('sw.js')).slice(0, 10)
 writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES: JSON.stringify(FILES), VERSION: JSON.stringify(version) }))
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 

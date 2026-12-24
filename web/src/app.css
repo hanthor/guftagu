@@ -41,6 +41,7 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .home .mark { flex: 1; font-size: 1.5rem; justify-content: flex-start; gap: 1rem; padding-top: .5rem; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .grow { flex: 1; min-width: 0; }
 .panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.panel ol { margin: 0; padding-inline-start: 1.4rem; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }
 .card .fit { color: var(--second); font-size: .9375rem; } .card[aria-disabled=true] { opacity: .55; }

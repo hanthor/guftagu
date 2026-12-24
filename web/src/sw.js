@@ -3,8 +3,8 @@ const SHELL = 'shell-' + VERSION
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(SHELL), before = (await caches.keys()).filter(k => k.startsWith('shell-') && k !== SHELL)
   await c.addAll(['/', ...FILES.first].map(u => new Request(u, { cache: u === '/' ? 'reload' : 'default' })))
-  // Someone who has searched before, or kept recordings, gets the new text of them all too.
-  for (const k of before) for (const r of await (await caches.open(k)).keys()) if (r.url.includes('/a/all-')) await c.add(FILES.all).catch(() => {})
+  // Someone who has searched before, or kept recordings, gets the new text of them all too, and the dictionary.
+  for (const k of before) for (const r of await (await caches.open(k)).keys()) for (const f of ['all', 'dict']) if (r.url.includes(`/a/${f}-`)) await c.add(FILES[f]).catch(() => {})
 })()))
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k.startsWith('shell-') && k !== SHELL) await caches.delete(k)

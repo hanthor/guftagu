@@ -117,7 +117,15 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** The word at character [at] of [line] as shown in [script], in every script, or null. */
     fun word(line: dynamic, script: String, at: Int): dynamic { val l = line(line); val shown = when (script) { "ur" -> l.ur; "hi" -> l.hi; else -> l.ro }
         return Follow.range(shown, l.ur, at)?.let { Follow.cut(l, it) }?.takeIf { Content.words(it.ur).isNotEmpty() }?.data() }
-    /** What the app's own texts say about a word. The full dictionary will join in here: see "Words" in web/README.md. */
+    /** The dictionary, once its file is here. */
+    private var book: Dictionary? = null
+    fun book(file: String) { book = Dictionary(file) }
+    /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
+    fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
+        return json("head" to if (Dictionary.hiKey(w.hi).ifEmpty { w.ur } != Dictionary.hiKey(f.head.line.hi)) f.head.line.data() else null, "ours" to f.head.ours, "rude" to f.part.senses.all { it.rude },
+            "parts" to f.parts.take(2).data { p -> json("kind" to p.called, "senses" to p.senses.take(if (p === f.part) 3 else 1).data { it.shown }) },
+            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().take(3).data { it.line.data() }) }
+    /** What the app's own texts say about a word. */
     fun meaning(word: dynamic, line: dynamic): dynamic = Meanings.of(line(word), line(line), content, words).run {
         json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }
     /** How many of the commonest words the learner is taken to know, for [examples]. */

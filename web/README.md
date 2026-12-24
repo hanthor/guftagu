@@ -47,9 +47,4 @@ You need a free Cloudflare account.
 
 ## Words
 
-A word's sheet shows what the app's own texts say about it. The full dictionary belongs there too, and its place is ready:
-
-1. `Web.meaning` in `Web.kt` calls `Meanings.of`. Give that a `Dictionary`, and pass on what it finds.
-2. `meaning()` in `src/app.js` draws the result. Put the entry at the top.
-
-Fetch `words.tsv` (1.6 MB) only when someone first opens a word, best in `finder.js`, which already waits for the text of all recordings then. Add its credit and licence (Wiktionary, CC BY-SA 4.0) to `credits()` in `app.js`.
+A word's sheet shows its entry in the app's dictionary and what the app's own texts say about it. `finder.js` fetches the dictionary the first time someone opens a word, and it comes along with the first recording kept for offline. `Web.entry` in `Web.kt` picks what to show, and `meaning()` in `src/app.js` draws it.
