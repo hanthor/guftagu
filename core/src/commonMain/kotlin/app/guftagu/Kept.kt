@@ -63,7 +63,7 @@ object Meanings {
         // Where there's an entry, nothing that only comes near the word is needed.
         val rare = found == null && want.any { (content.common[it] ?: EVERYDAY) >= EVERYDAY }
         fun holds(l: Line) = Content.words(l.ur).windowed(want.size).any { it == want }
-        val lists = content.stories.flatMap { it.vocab } + content.clips.flatMap { it.vocab }
+        val lists = content.allStories.flatMap { it.vocab } + content.clips.flatMap { it.vocab }
         val own = lists.find { Content.words(it.ur) == want }
         fun same(p: Phrase) = Content.words(p.line.forSpeaker(false).ur) == Content.words(line.ur) || Content.words(p.line.forSpeaker(true).ur) == Content.words(line.ur)
         val from = content.phrases.values.find(::same)

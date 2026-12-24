@@ -9,6 +9,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -243,6 +247,7 @@ import kotlinx.coroutines.delay
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
                 OutlinedButton({ env.speaker.sayAll(st.lines, slow = true) }, Modifier.fillMaxWidth()) { Text(tr("Play slowly")) }
                 Quiet(if (env.speaker.silent) "The voice didn't play. It may still be downloading. You can read the story instead." else if (env.speaker.playing >= 0) tr("Sentence %d of %d", env.speaker.playing + 1, st.lines.size) else st.sub)
+                st.credit?.let { StoryCredit(env, it) }
             }
             1 -> {
                 ScriptPicker(s)
@@ -256,6 +261,7 @@ import kotlinx.coroutines.delay
                 }
                 Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)
                 st.vocab.forEach { WordCard(env, it) }
+                st.credit?.let { StoryCredit(env, it) }
             }
             else -> st.questions.forEachIndexed { i, q ->
                 Panel {
@@ -266,6 +272,18 @@ import kotlinx.coroutines.delay
         }
     }
 }
+
+/** The credit a story's licence asks for, with a link to the original. */
+@Composable private fun StoryCredit(env: Env, c: Credit) = if (env.settings.urduOnly) {
+    val links = LocalUriHandler.current; var failed by remember { mutableStateOf(false) }
+    TextButton({ failed = runCatching { links.openUri(c.url) }.isFailure }, shape = RoundedCornerShape(4.dp), contentPadding = PaddingValues(0.dp)) { Text(tr("A story from Pratham Books. See the original and who made it")) }
+    if (failed) Quiet("Nothing on this phone could open that link.") else Unit
+} else Text(buildAnnotatedString {
+    append("By ${c.author}. "); if (c.hindi.isNotEmpty() && c.hindi != c.author) append("Hindi by ${c.hindi}. "); if (c.english.isNotEmpty() && c.english != c.author) append("English by ${c.english}. ")
+    append("Published by Pratham Books on "); withLink(LinkAnnotation.Url(c.url)) { append("StoryWeaver") }
+    append(" under "); withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
+    append(". Changed for this app: the Urdu script was made from the Hindi and roman added, some words were made simpler, and the English was fitted to the Hindi. ${c.changed}".trim())
+}, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** A word to keep, with its meaning in English or, in Urdu-only mode, in simpler Urdu. A tap opens its page. */
 @Composable fun WordCard(env: Env, v: Line) = Panel(onClick = { env.ask(Asked(v, v)) }) {

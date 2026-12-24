@@ -38,6 +38,16 @@ class CourseTest {
         assertEquals(156, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
     }
 
+    /** With a unit's own story done, the longer ones come, the easiest first, but not for beginners. */
+    @Test fun longerStoriesFollow() {
+        val first = units.first(); val own = first.steps.filter { it.startsWith("story:") }.associateWith { 1L }
+        for (level in 0..3) { val s = store(10, own); s.update { it.copy(level = level) }
+            val got = Course.plan(content, emptyList(), s).story
+            if (level == 1) assertTrue(content.stories.any { "story:${it.id}" == got }, got) else assertEquals("story:${content.tales[0].id}", got)
+            s.finish(got); assertEquals(got, Course.plan(content, emptyList(), s).story, "the same all day") }
+        val all = store(10, content.allStories.associate { "story:${it.id}" to 1L }); assertTrue(Course.plan(content, emptyList(), all).story in all.finished)
+    }
+
     /** Practising each day's plan must reach the end, with the plan steady through the day. */
     @Test fun aLearnerGetsThroughIt() {
         val library = units.flatMap { it.topics }.flatMapIndexed { i, t -> (1..3).map { lib("x$i-$it", t, 20f * it + i) } }

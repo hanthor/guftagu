@@ -12,7 +12,7 @@ class CoreTest {
         val need = LinkedHashSet<String>()
         content.decks.forEach { need += listOf(it.title, it.sub) }
         content.dialogues.forEach { d -> need += listOf(d.title, d.sub); need += d.turns.map { it.goal } }
-        content.stories.forEach { s -> need += listOf(s.title, s.sub); need += s.vocab.map { it.en }; s.questions.forEach { need += it.options } }
+        content.allStories.forEach { s -> need += listOf(s.title, s.sub); need += s.vocab.map { it.en }; s.questions.forEach { need += it.options } }
         content.clips.forEach { c -> need += listOf(c.title, c.sub) + c.roles + c.who.split(", ").filter { it.any(Char::isLetter) } + c.vocab.map { it.en }; c.questions.forEach { need += it.options } }
         content.lessons.values.flatten().forEach { l -> need += l.title; need += (l.letters.map { it.desc } + l.tip).filter { it.isNotEmpty() } }
         (content.topics + Telling.DAY).forEach { need += it.helpers }

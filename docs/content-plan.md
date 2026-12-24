@@ -11,7 +11,7 @@ The aim is a library big enough that you never run out of real people to listen 
 phrases: t07 g04 …          ids from phrases.txt
 clips: chulha khana salan   checked recordings from voices.txt
 talk: …                     from dialogues.txt
-story: chaay                from stories.txt
+story: chaay                from stories.txt; the longer ones in tales.txt need no place
 speak: 2                    line in topics.txt, counting from 0
 topics: Cooking, Ordering food
 shows: …                    from shows.txt, optional
@@ -142,9 +142,27 @@ To add a show, use its official page, check the link opens, and say honestly how
 
 **IndicVoices has given most of what it can** for these places. The next source is Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
 
-**NCERT textbooks and activities can't be imported.** The books forbid republication without written permission, and [DIKSHA](https://diksha.gov.in/about-us/), the government's site for them, puts textbooks under CC BY-NC-ND and most other material under CC BY-NC-SA. We take nothing non-commercial. Single videos on DIKSHA carry their own licence, and many in Hindi and Urdu say CC BY 4.0, so they could be used one at a time. A search found about 51,000 Hindi and 4,800 Urdu videos. They are mostly teachers explaining a lesson, which is not the talk we are short of, and nobody has listened to a sample yet. [NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
+**NCERT: nothing is copied until it confirms that we may.** Two of its statements don't fit together:
 
-**StoryWeaver is the better find for beginners.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu, some without words. They suit beginners' stories, and "tell me what's happening in this picture". Check the licence line in each book.
+- **The printed textbooks** carry a notice that forbids reuse without written permission.
+- **Recordings of the same lessons** are on [DIKSHA](https://diksha.gov.in/about-us/), the government's site for school material. A search found 574 from the Urdu and Hindi textbooks: 428 marked CC BY-SA 4.0, one CC BY 4.0, 129 CC BY-NC-SA and 16 CC BY-NC-ND. They include Premchand's Gilli Danda and Manto's Naya Qanoon, about half an hour each. They start with an introduction to the book and end with its exercises.
+
+The maker is asking NCERT whether the licence on the recordings holds.
+
+**We don't link to DIKSHA either.** Eleven page addresses, six of them such lessons, were tried in December 2026 in a browser without an account. Each asked to sign in or went to the front page, and none played.
+
+**Other videos on DIKSHA** carry their own licences too. A search found about 31,850 in Hindi and 2,990 in Urdu under CC BY or CC BY-SA, and about 12,500 and 600 more under non-commercial licences. Parts of twelve were played, about 70 seconds each: mostly teachers explaining a lesson.
+
+[NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
+
+**StoryWeaver gave the app 15 stories.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu. What we found:
+
+- **Reading or saving the text there needs an account.** The search is open. We didn't go round the sign-in.
+- **Some of it is open elsewhere.** [global-asp/pb-source](https://github.com/global-asp/pb-source) on GitHub has the text of 146 Hindi stories, 137 of them also in English, and none in Urdu. Ours come from there.
+- **So the Urdu script is our own,** made from the Hindi and then read line by line. No native speaker has checked it, nor the changes to the Hindi. Ask one.
+- **The Hindi was changed a little:** slips corrected, some formal words made everyday ones, long passages split into lines, quizzes and fact pages left out. Remarks on people's looks are gone from two stories. One boy's name was changed because it reads badly in Urdu script. The English is the published version, fitted to the Hindi.
+- They are in `tales.txt`. A line that starts with `@` holds the writer, who put it into Hindi, who put it into English, the address and any special change. The app shows all of that with the story.
+- **Next:** the Urdu books on the site itself, if someone signs in with their own account and checks each licence line.
 
 **Other public videos:** link to them, as we do with shows. Those on YouTube can also be watched in the app. Being free to watch doesn't make a video free to copy.
 
@@ -203,7 +221,11 @@ New packs need their word times made too. Until then their lines light up whole.
 
 ## Rules for anything new
 
-- **Licence:** CC BY, CC0 or public domain, stated by the source itself. Not non-commercial, and not "found on YouTube".
+- **Licence:** CC BY, CC0 or public domain, stated by the source itself, and not "found on YouTube". CC BY-SA too, if what we make from it stays under that licence.
+- **Non-commercial material** (CC BY-NC, CC BY-NC-SA) may be used from December 2026, because the maker says the app is non-commercial. None is in it yet. The conditions:
+  - It is marked with its licence and kept in packs of its own, never mixed into the app or other packs.
+  - Nothing marked ND (no derivatives) is used if we would change it, and cutting or adding a script is a change.
+  - It must come out if the app ever charges, carries ads or is otherwise used to earn money.
 - **Consent for our own recordings:** keep each speaker's written consent, the licence they agreed to, their city and dialect. Store consent forms outside this repository, and no names in packs.
 - **Synthetic voices** never go in unless marked `source: "tts_draft"`, and never count as real voices.
 - **No sensitive topics by machine.** Religion, politics, law and news need a person's judgement.
