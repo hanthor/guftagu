@@ -73,8 +73,8 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
 - `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
 - `tools/library/`: turns speech datasets into packs.
-- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Words.kt` is Urdu-only mode. Its tests also run on an iPhone simulator.
-- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: installed packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
+- `core/`: everything that doesn't depend on the phone, shared with the planned [iPhone app](docs/iphone-epic.md). `Content.kt` reads the teaching content, `Fsrs.kt` and `Queue.kt` do spaced repetition, `Store.kt` holds progress and backups, `Nudges.kt` plans reminders, `Ladder.kt` picks recordings, `Reading.kt` runs the reading lessons, `Packs.kt` downloads, checks and keeps recording packs, `Words.kt` is Urdu-only mode. `PacksIos.kt` holds the iPhone's side of packs: its downloads and files from the Files app. The tests also run on an iPhone simulator.
+- `app/`: the Android app. `Clips.kt`: recordings. `Packs.kt`: Android's files and connections for the shared packs. `Downloads.kt`: the download queue. `LibraryScreen.kt`: themes, lists and the download page. `Reminder.kt`, `NudgeScreen.kt`: notifications. `Speech.kt`: voice, recogniser, recorder. `Practice.kt`, `HomeTabs.kt`: the other screens.
 
 ## Licence
 
