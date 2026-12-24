@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import androidx.compose.runtime.*
 
 /** Plays all or part of a bundled recording. Times are in seconds. */
@@ -12,6 +13,7 @@ class ClipPlayer(private val context: Context) : Playing {
     override var playing by mutableStateOf(false); private set
     override var position by mutableFloatStateOf(0f); private set
     override var failed by mutableStateOf(false); private set
+    override var onFail: () -> Unit = {}
     /** The recording and starting point last played, for screens with several players. */
     private var what by mutableStateOf("" to 0f)
     override fun on(clip: Clip) = what.first == clip.id
@@ -38,7 +40,9 @@ class ClipPlayer(private val context: Context) : Playing {
             p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             if (clip.file != null) p.setDataSource(clip.file)
             else context.assets.openFd("voices/${clip.id}.ogg").use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
-            p.setOnErrorListener { _, _, _ -> if (player === p) { stop(); failed = true }; true }
+            // A locked phone may otherwise fall asleep in the middle of the listening shelf.
+            p.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
+            p.setOnErrorListener { _, _, _ -> if (player === p) { stop(); failed = true; onFail() }; true }
             p.setOnCompletionListener { end() }
             p.setOnSeekCompleteListener {
                 if (player === p) {

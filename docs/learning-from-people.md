@@ -10,12 +10,12 @@ A plan, in order. It comes from reading Greg Thomson's guides to all six phases 
 
 1. **Same question, several voices, then you.** *Built.* Three to five people answer one question, one after another, then it's put to you and you record your answer. *Why first:* [38 intermediate learners](https://www.culi.chula.ac.th/Images/asset/pasaa_journal/file-2-23-9jdhtg698061.pdf) who listened this way beat a control group, even on topics they hadn't practised, and few apps have the recordings for it. *Ours:* at least 39 questions in the library are answered by three or more different people. With everything already collected but not yet published, at least 224 are. (Recordings don't say who is speaking, so only answers that differ in place, gender or age were counted.)
 2. **What stopped you?** *Built.* Go through a recording a phrase at a time with the text hidden. Tap where you got lost and say why: a new word, too fast, or not sure what they meant. Only those places come back, then you hear it whole again ([massaging](https://growingparticipatorapproach.wordpress.com/massaging-texts/), phase 5).
-3. **Your listening shelf.** Recordings you've worked through play one after another, hands free: recent ones often, older ones now and then. It should feel easy.
-4. **Words that shrink away.** Your kept words, each in the real line it came from. Say one is easy and it leaves, until the track is empty.
+3. **Your listening shelf.** *Built.* Recordings you've worked through play one after another, hands free: recent ones often, older ones now and then. It should feel easy.
+4. **Words that shrink away.** *Built.* Your kept words, each in the real line it came from. Say one is easy and it leaves, until the track is empty.
 
 ## With your own voice
 
-5. **Say it again, with one fix between.** Tell it, mend one or two things, tell it again, and hear the first and last side by side. In [a small study](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf) of 36 students, correction between rounds helped fluency and accuracy, on new topics too. The clock stays optional: [70 students](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf) did as well with growing time as with shrinking time.
+5. **Say it again, with one fix between.** *Built.* Tell it, mend one or two things, tell it again, and hear the first and last side by side. In [a small study](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf) of 36 students, correction between rounds helped fluency and accuracy, on new topics too. The clock stays optional: [70 students](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf) did as well with growing time as with shrinking time.
 6. **Three stories, every three months.** The same three stories from your life, the old telling beside the new one. The most honest sign of progress we found, with no score.
 
 ## With an AI partner

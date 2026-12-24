@@ -33,6 +33,8 @@ class GuftaguApp : Application() {
         val file = File(noBackupFilesDir, "votes.json")
         Post(Votes(runCatching { file.readText() }.getOrNull()) { json -> runCatching { AtomicFile(file).run { val o = startWrite(); try { o.write(json.encodeToByteArray()); finishWrite(o) } catch (e: Exception) { failWrite(o) } } } }, store) { votesAt }
     }
+    /** What plays on the listening shelf, for [ShelfService]. */
+    var shelf: ShelfRun? = null
     /** The date, as days since 1970; tests put their own here to live through many. */
     var today: () -> Long = ::deviceDay
     val store by lazy {
@@ -103,5 +105,5 @@ class MainActivity : ComponentActivity() {
         if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()
     }
 
-    override fun onStop() { super.onStop(); speaker.stop(); listener.cancel(); voiceNote.stop(); clips.stop() }
+    override fun onStop() { super.onStop(); speaker.stop(); listener.cancel(); voiceNote.stop(); if (!::env.isInitialized || !env.shelf.on) clips.stop() }
 }

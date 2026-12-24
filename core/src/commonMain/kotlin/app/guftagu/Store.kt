@@ -114,7 +114,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Keeps a word. One already kept stays as it is. */
     fun keep(k: Kept) { if (k.id.length > 2 && k.id !in kept) { kept[k.id] = k; save() } }
     /** Forgets a word and how well it was known. */
-    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); save() }
+    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); save() }
+    /** The day the learner called a kept word easy on their track, if they have; see [Track]. */
+    fun easy(id: String) = finished["easy:$id"]
+    fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
     fun forgetLooked() { looked = emptyList(); save() }
     fun mean(id: String, meaning: String) { kept[id]?.let { kept[id] = it.copy(meaning = meaning.trim()); save() } }
@@ -204,7 +207,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
-            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) } }),
+            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) }.let { if (t.fixes.isEmpty()) it else JsonObject(it + ("fixes" to array(t.fixes))) } }),
         "looked" to array(looked),
         "scenes" to JsonArray(scenes.values.sortedWith(compareBy({ it.day }, { it.id })).map { json("video" to it.video, "from" to it.from, "to" to it.to, "title" to it.title, "day" to it.day, "ask" to it.ask, "note" to it.note) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
@@ -233,7 +236,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
         val tol = o["told"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
             Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
-                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "") } }
+                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "", get("fixes")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()) } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         // The id goes into a web page, so nothing but a real one may pass.
         val sce = o["scenes"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {

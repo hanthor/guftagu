@@ -70,6 +70,7 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     var seconds by remember { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
     val running = since > 0
+    val fixes = remember { again?.let { Telling.toMend(s.told.values, it) }.orEmpty() }
     CountTime(s, running, 300)
     env.phone.StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
@@ -95,6 +96,7 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
         Quiet(if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
+        if (fixes.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr("This time, say it like this"), style = MaterialTheme.typography.titleMedium); fixes.forEach { Written(it) } }
         if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
         val mine = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)
         if (mine.isNotEmpty()) { Text(tr("Your words, if they fit"), style = MaterialTheme.typography.titleMedium); Chips(mine.map { env.face(it.word) }) }
@@ -145,8 +147,15 @@ private const val TELL = "tell"
     var sure by remember { mutableStateOf(false) }
     val first = s.told[t.first]
     val later = s.told.values.filter { it.first == t.id }.maxByOrNull { it.id }
-    Page("Listen back", env, 0.33f, bottom = { Primary("Write down what I said", onClick = next) }) {
+    val latest = Telling.chain(s.told.values, t).last().id == t.id
+    val meant = Telling.toMend(s.told.values, t, before = true)
+    fun again() { p.stop(); open("tell:${t.id}") }
+    Page("Listen back", env, 0.33f, bottom = {
+        if (latest && t.fixes.isNotEmpty()) { Primary("Tell it again", Icons.Filled.Mic) { again() }; TextButton(next, Modifier.fillMaxWidth()) { Text(tr("Write down what I said")) } }
+        else Primary("Write down what I said", onClick = next)
+    }) {
         Text(env.gist(env.about(t)), style = MaterialTheme.typography.titleMedium)
+        if (meant.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr("What you meant to say better"), style = MaterialTheme.typography.titleMedium); meant.forEach { Written(it) }; Quiet("Listen for it below, the first time and this time.") }
         if (first != null) Panel { Text(tr("The first time"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, first)); Mine(env, first) }
         Panel {
             Text(tr(if (first != null) "This time" else "What you said"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, t)); Mine(env, t)
@@ -163,13 +172,33 @@ private const val TELL = "tell"
         }
         if (first != null) Quiet("Listen for what came more easily this time, and for one thing you'd still say better.")
         if (later != null) Panel { Text(tr("When you said it again"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, later)); Mine(env, later) }
-        else if (first == null) Quiet(if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
-        if (t.day < s.day() && later == null) OutlinedButton({ p.stop(); open("tell:${t.id}") }) { Text(tr("Tell it again")) }
+        else if (first == null && t.fixes.isEmpty()) Quiet(if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
+        if (latest) Mend(env, t, open)
+        if (latest && t.day < s.day() && t.fixes.isEmpty()) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
         TextButton({ sure = true }) { Text(tr("Delete this recording")) }
     }
     if (sure) AlertDialog({ sure = false }, title = { Text(tr("Delete this recording?")) }, text = { Text(tr("What you wrote down for it goes too.")) },
         confirmButton = { TextButton({ sure = false; p.stop(); env.voiceNote.delete(t.file); s.untell(t.id) }) { Text(tr("Delete")) } },
         dismissButton = { TextButton({ sure = false }) { Text(tr("Cancel")) } })
+}
+
+/** One or two things to say better, between one telling and the next. */
+@Composable private fun Mend(env: Env, t: Telling, open: (String) -> Unit) = Panel {
+    var text by rememberSaveable(t.id) { mutableStateOf("") }
+    val s = env.store
+    Text(tr("Say one thing better"), style = MaterialTheme.typography.titleMedium)
+    Quiet(if (t.fixes.isEmpty()) "Pick a place where you got stuck or used English, and write how you'd say it now. One or two is enough. Then tell it all again." else "Now tell it all again. You'll see this while you talk.")
+    t.fixes.forEach { f -> Row(verticalAlignment = Alignment.CenterVertically) {
+        Written(f, Modifier.weight(1f))
+        IconButton({ s.tell(t.copy(fixes = t.fixes - f)) }) { Icon(Icons.Filled.Close, tr("Remove")) }
+    } }
+    if (t.fixes.size < Telling.FIXES) {
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr(if (t.fixes.isEmpty()) "How I'd say it now" else "One more, if you like")) })
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ s.tell(t.copy(fixes = (t.fixes + text.trim()).distinct())); text = "" }, enabled = text.isNotBlank()) { Text(tr("Save it")) }
+            TextButton({ env.clips.stop(); open("look") }) { Text(tr("Look up a word")) }
+        }
+    }
 }
 
 @Composable private fun WriteIt(env: Env, t: Telling, text: String, change: (String) -> Unit, heard: (String) -> Unit, next: () -> Unit) {

@@ -20,7 +20,7 @@ The app itself is close. The slow parts are Google's: verifying the account, and
 |---|---|
 | Targets Android 16 (API 36), [needed since 31 August 2026](https://support.google.com/googleplay/android-developer/answer/11926878) | Ready |
 | App bundle (`.aab`) instead of an APK | Ready. Each release run keeps one, from 1.6 on; [where to find it](../store/README.md) |
-| Few permissions: internet, microphone, notifications, start after a restart | Ready. The microphone is asked for only when used |
+| Few permissions: internet, microphone, notifications, playing in the background, start after a restart | Ready. The microphone is asked for only when used. Google also asks in the Play Console why the app plays in the background: it is for the listening shelf, sound the person starts and can pause from the lock screen |
 | Privacy policy at a public address, [needed even if nothing is collected](https://support.google.com/googleplay/android-developer/answer/10787469) | [Written](privacy.md). It can be read by anyone once 1.6 is merged |
 | Data safety form | [Suggested answers](../store/README.md) are ready; the owner decides |
 | Store page: icon, wide banner, screenshots, short and full description | [Ready](../store/README.md) |

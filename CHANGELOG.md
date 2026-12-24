@@ -1,5 +1,20 @@
 # Changes
 
+## 1.15
+
+- **Words that shrink away.** Up to ten of your kept words go round and round, each in a line somebody really said. Take a word out once you catch it at once, and go on until the track is empty. It's in the Library under My words, once you've kept three.
+- You hear the line you met the word in. If that wasn't a recording, you hear someone else say it. Words nobody says in the recordings on your phone are left out.
+- A word you take out still comes back in Recall, and you can put it back on the track.
+- **Say one thing better, then tell it again.** After you listen back to yourself, write one or two things as you'd say them now. They stay in sight while you tell it again, the same day if you like. Then hear the first time and this time together.
+- What you want to say better also goes into the report for an assistant, if you make one.
+
+## 1.14
+
+- **Your listening shelf.** Recordings you've finished play one after another, with nothing to tap: recent ones often, older ones now and then. Ones you found hard are left out. Choose 10, 20 or 40 minutes.
+- **It plays on when you lock the phone,** with pause and skip on the lock screen. It pauses for calls, and when your headphones come out.
+- It's in the Library under Real voices once you've finished three recordings, and on Today after the day's practice.
+- Android shows two new permissions for this: to play in the background and to keep the phone from sleeping while it plays.
+
 ## 1.13.1
 
 - **1,010 short, easy recordings,** most of them for people just starting or getting by. They come from Uttar Pradesh, Delhi, Hyderabad, Bihar and Maharashtra, and for the first time from Madhya Pradesh and Rajasthan. Get them from the Library: 47 MB in all.
