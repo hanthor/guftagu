@@ -42,6 +42,8 @@ See what's missing at any time:
 
 On 24 December 2026 there are 43 packs: 15 published ones, and 28 built in the second round that wait to be published. **Nobody has listened to the new ones.**
 
+**Since then:** the 1,010 easy recordings went out in 1.13.1, and 152 of the new calls in 1.21, in packs whose names end in `-calls-5`. An AI assistant read those calls first. It dropped 14 and corrected wrong words in 25, such as `عام` for `آم` in three calls about mangoes. About 2,115 longer recordings of one person talking are still unpublished, unread and without titles. The table below is from before any of this.
+
 | | Published | New | Together |
 |---|---|---|---|
 | Recordings | 1,253 | 3,291 | 4,544 |

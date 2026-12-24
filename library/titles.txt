@@ -1,4 +1,4 @@
-# version 3
+# version 4
 # id | tags | English | Urdu | Devanagari. A tag ending in "!" waits for a person's check. See LIBRARY.md.
 x7845c15a58 | work | A word about business | کاروبار کی بات | कारोबार की बात
 x7a955326a0 | art | We didn't know many artists | کلاکاروں کا زیادہ پتہ نہیں تھا | कलाकारों का ज़्यादा पता नहीं था
@@ -2263,3 +2263,155 @@ x790eba7798 | shopping | Buying something at every market trip | بازار گئ
 xb6e779c0fb | travel, technology | I've arrived, can I pay online? | پہنچ گئی، پیسے آن لائن دوں؟ | पहुँच गई, पैसे ऑनलाइन दूँ?
 x9505cb7a3d | art | New designs in sewing and knitting | سلائی بنائی کے نئے ڈیزائن | सिलाई बुनाई के नए डिज़ाइन
 xe6812a0a81 | shopping, family | A hundred rupees for a haircut | سو روپے میں بال کٹوانا | सौ रुपये में बाल कटवाना
+x06a9f5fd8e | travel | Places to see in Seemanchal | سیمانچل میں گھومنے کی جگہیں | सीमांचल में घूमने की जगहें
+xdc2e0bb159 | shopping, technology | Android or iPhone, which one? | اینڈرائڈ لیں یا آئی فون | एंड्रॉइड लें या आईफ़ोन
+x8e4b6e0aa0 | shopping, technology | A cheap phone with good battery | سستا فون اور اچھی بیٹری | सस्ता फ़ोन और अच्छी बैटरी
+x6f1f50320a | travel, history | A trip to Jalalgarh fort | جلال گڑھ قلعے کی سیر | जलालगढ़ क़िले की सैर
+xedd291e95d | health | Doctor says sleep eight hours | ڈاکٹر بولے آٹھ گھنٹے سوئیے | डॉक्टर बोले आठ घंटे सोइए
+x3261d8c9b5 | home, shopping | Buying a plot in Purnia | پورنیہ میں زمین خریدنی ہے | पूर्णिया में ज़मीन ख़रीदनी है
+xcc28fe355e | shopping | Sandals and a discount | سینڈل پر کتنی چھوٹ ملے گی | सैंडल पर कितनी छूट मिलेगी
+xf891a3042c | shopping, food | Very expensive fruit from London | لندن کی دکان کے مہنگے پھل | लंदन की दुकान के महँगे फल
+xc0d3796178 | health | Fever after getting wet in rain | بارش میں بھیگنے کے بعد بخار | बारिश में भीगने के बाद बुख़ार
+xf86619b1f5 | health, food | What to eat with diabetes | شوگر کی بیماری میں کیا کھائیں | शुगर की बीमारी में क्या खाएँ
+x820f7d92e5 | farming | Maize here, vegetables there | ادھر مکئی ادھر سبزی کی کھیتی | इधर मकई उधर सब्ज़ी की खेती
+x3e6cd1ba51 | shopping, food | Mango, guava and lychee today | آج آم امرود اور لیچی ہے | आज आम अमरूद और लीची है
+x6e3723ed0c | home, shopping | A two-room house for sale | دو کمرے کا گھر بکاؤ ہے | दो कमरे का घर बिकाऊ है
+xc571874501 | farming, shopping | Ordering twenty-five mango trees | آم کے پچیس پیڑ چاہیے | आम के पच्चीस पेड़ चाहिए
+x14faeb15cd | study, language | Poems and jokes at the library | لائبریری میں کویتا اور چٹکلے | लाइब्रेरी में कविता और चुटकुले
+x3c143e52ff | food | A plate of mutton | ہوٹل میں مٹن کی پلیٹ | होटल में मटन की प्लेट
+xf8b23ab3da | food, people | Morning tea and biscuits | صبح کی چائے اور بسکٹ | सुबह की चाय और बिस्कुट
+xb172033a5e | shopping, food | Which rice is best for pulao? | پلاؤ کے لیے سب سے اچھا چاول | पुलाव के लिए सबसे अच्छा चावल
+x9a0ced95b9 | shopping, food | Haggling over potatoes and tomatoes | آلو ٹماٹر کا مول بھاؤ | आलू टमाटर का मोल भाव
+x6802ff060d | sport | Cricket practice in Madhepura | مدھے پورہ میں کرکٹ کی پریکٹس | मधेपुरा में क्रिकेट की प्रैक्टिस
+x4c6e2fa616 | shopping, food | Malda mangoes at seventy a kilo | مالدہ آم ستر روپے کلو | मालदा आम सत्तर रुपये किलो
+xcbada4ef08 | technology, shopping | Broken phone, repair keeps getting delayed | موبائل گر کر خراب ہو گیا | मोबाइल गिर कर ख़राब हो गया
+xc0908b6c74 | shopping, technology | Phone prices by company | کون سا موبائل کتنے کا | कौन सा मोबाइल कितने का
+x3300ef20b6 | animals, travel | What tigers and birds eat | باگھ اور چڑیا کیا کھاتے ہیں | बाघ और चिड़िया क्या खाते हैं
+x8e5e2033da | shopping, family | Jewellery for a daughter's wedding | لڑکی کی شادی کے زیور | लड़की की शादी के ज़ेवर
+xae8e8d9259 | health | Stomach pain and a check-up | پیٹ میں درد اور جانچ | पेट में दर्द और जाँच
+x8d3cbaf93a | shopping, work | Shirt and trousers stitched fast | درزی سے جلدی سلائی کرانی ہے | दर्ज़ी से जल्दी सिलाई करानी है
+x577db9445d | city, travel | Both stuck in a traffic jam | دونوں ٹریفک جام میں پھنسے ہیں | दोनों ट्रैफ़िक जाम में फँसे हैं
+x3bf8948343 | farming | Cow-dung manure for vegetables | سبزی میں گوبر کی کھاد | सब्ज़ी में गोबर की खाद
+x692501f431 | food | Chilli chicken for a thousand rupees | ایک ہزار کی چکن چلی | एक हज़ार की चिकन चिल्ली
+xad5997b9eb | travel | One day to see Begusarai | ایک دن میں بیگوسرائے گھومنا | एक दिन में बेगूसराय घूमना
+x4fd02216f0 | shopping, family | Red and green bicycles for children | بچوں کی لال اور ہری سائیکل | बच्चों की लाल और हरी साइकिल
+xa4cdf2baa6 | travel, people | Reaching Ahilya Sthan from abroad | باہر سے اہلیا استھان کیسے پہنچیں | बाहर से अहिल्या स्थान कैसे पहुँचें
+xfe915a231d | food, shopping | Prices of samosas, sweets and meals | سموسے مٹھائی اور کھانے کے دام | समोसे मिठाई और खाने के दाम
+xb0e3336176 | shopping, food | Only one kilo of vegetables | بس ایک کلو سبزی چاہیے | बस एक किलो सब्ज़ी चाहिए
+xc1f0da2171 | shopping, food | Two kilos of live rohu fish | دو کلو زندہ روہو مچھلی | दो किलो ज़िंदा रोहू मछली
+xeb4eaa6410 | shopping | The new slippers broke so soon | نئی چپل اتنی جلدی ٹوٹ گئی | नई चप्पल इतनी जल्दी टूट गई
+x35789daad2 | travel, home | Five clean rooms for tomorrow | کل کے لیے پانچ صاف کمرے | कल के लिए पाँच साफ़ कमरे
+xfb98f7c19f | shopping, food | Three kinds of rice sent home | تین طرح کا چاول گھر بھجوانا | तीन तरह का चावल घर भिजवाना
+xaeb47fabdf | farming, work | A trader asks a farmer's rates | کسان سے آلو گیہوں کا ریٹ | किसान से आलू गेहूँ का रेट
+x45d1e25a07 | farming, nature | Water and electricity for the fields | کھیتوں تک پانی اور بجلی | खेतों तक पानी और बिजली
+xa7e2fdfbef | film | New films and serials coming | نئی فلمیں اور سیریل | नई फ़िल्में और सीरियल
+xd75ddcc797 | food | Mutton plate prices at a hotel | ہوٹل میں مٹن کے دام | होटल में मटन के दाम
+x121aac3689 | health | Bringing a patient to hospital | مریض کو ہسپتال لانا ہے | मरीज़ को हस्पताल लाना है
+x1454eb8e48 | food, travel | What to eat in Bihar | بہار میں کیا کھائیں | बिहार में क्या खाएँ
+xf577693c55 | shopping, technology | Cheap or expensive Samsung phone | سستا یا مہنگا سیمسنگ فون | सस्ता या महँगा सैमसंग फ़ोन
+xf23ee5a269 | shopping, food | Choosing rice for a wedding | شادی کے لیے چاول | शादी के लिए चावल
+x9857de7c4a | study | Borrowing a library book | لائبریری سے کتاب لینی ہے | लाइब्रेरी से किताब लेनी है
+x2c231516dc | shopping, technology | Redmi, Poco or iPhone | ریڈمی، پوکو یا آئی فون | रेडमी, पोको या आईफ़ोन
+x84a2b2d957 | shopping | Bargaining over leather slippers | چمڑے کی چپل کا مول بھاؤ | चमड़े की चप्पल का मोल भाव
+x2426d95af6 | home, work | Getting a broken bed repaired | ٹوٹے پلنگ کی مرمت | टूटे पलंग की मरम्मत
+x2881f2f468 | work, study | Photocopies and exam papers | فوٹو کاپی اور امتحان کے پیپر | फ़ोटो कॉपी और इम्तिहान के पेपर
+x5fa4d47bf5 | study | Two friends compare their colleges | تمہارا کالج کیسا ہے | तुम्हारा कॉलेज कैसा है
+xcf86ca3226 | shopping, technology | The iPhone is out of stock | آئی فون ابھی نہیں ہے | आईफ़ोन अभी नहीं है
+x82f5651ccd | shopping, study | Buying a geometry box | جیومیٹری باکس چاہیے | ज्योमेट्री बॉक्स चाहिए
+x146f757def | shopping, home | Samsung or Havells cooler | کون سی کمپنی کا کولر لیں | कौन सी कंपनी का कूलर लें
+xb0c0784740 | shopping, home | Cooler with a plastic body | پلاسٹک باڈی والا کولر | प्लास्टिक बॉडी वाला कूलर
+x8fb30b0071 | study, family | Father asks principal about son | بیٹا پڑھنے میں کیسا ہے | बेटा पढ़ने में कैसा है
+xc07f8c5f7e | travel, family | Seven-seater for a temple trip | مندر گھومنے کے لیے گاڑی | मंदिर घूमने के लिए गाड़ी
+x67fa1d0ed0 | technology, work | The car won't start | گاڑی اسٹارٹ نہیں ہو رہی | गाड़ी स्टार्ट नहीं हो रही
+x4083f1c22e | shopping, technology | Oppo, Vivo or OnePlus | اوپو، ویوو یا ون پلس | ओप्पो, वीवो या वन प्लस
+x0514f55302 | shopping, technology | Buying a phone on instalments | قسطوں پر فون لینا ہے | क़िस्तों पर फ़ोन लेना है
+xa979a455a3 | health | Back pain and feeling uneasy | کمر میں درد اور گھبراہٹ | कमर में दर्द और घबराहट
+x33f8ea6ff2 | health | Tablets instead of an injection | انجکشن نہیں، صرف گولیاں | इंजेक्शन नहीं, सिर्फ़ गोलियाँ
+xd30a3749f7 | study, music | School will support his singing | بچہ بہت اچھا گاتا ہے | बच्चा बहुत अच्छा गाता है
+x84901da189 | food | How to make vada and idli | وڑا اور اڈلی کیسے بنائیں | वड़ा और इडली कैसे बनाएँ
+x3e326a3318 | shopping, technology | Phone battery, charger and warranty | فون کی بیٹری اور وارنٹی | फ़ोन की बैटरी और वारंटी
+xe4eaa7ed92 | work | Welder looking for a job | ویلڈر کو کام چاہیے | वेल्डर को काम चाहिए
+x72049dbd32 | travel, city | Planning a Hyderabad tour | حیدرآباد گھومنے کا پلان | हैदराबाद घूमने का प्लान
+x18b3e1f883 | work, technology | New computers for the office | آفس کے لیے نئے کمپیوٹر | ऑफ़िस के लिए नए कंप्यूटर
+xe1d299bc43 | study, family | Children's exams are coming up | بچوں کے امتحان آنے والے ہیں | बच्चों के इम्तिहान आने वाले हैं
+xedda51ac01 | study, work | How many children passed | کتنے بچے پاس ہوئے | कितने बच्चे पास हुए
+x9b0a86a7c6 | shopping, food | Free delivery on fresh vegetables | سبزی کی فری ڈلیوری | सब्ज़ी की फ़्री डिलीवरी
+xeeb3bf2eb3 | food | Samosas and bhajiya, please | سموسہ اور بھجیا لے آؤ | समोसा और भजिया ले आओ
+xa8fcf67092 | shopping, home | Choosing a five-seater sofa | فائیو سیٹر صوفہ چاہیے | फ़ाइव सीटर सोफ़ा चाहिए
+x587af18c3a | food | Home delivery of palak puri | پالک پوری گھر منگوانی ہے | पालक पूरी घर मँगवानी है
+x1cd9ed11d5 | shopping | Looking for a green churidar | ہرا چوڑی دار دیکھنا | हरा चूड़ीदार देखना
+xc72499657d | food, shopping | Ordering vegetables for a wedding | شادی کے لیے سبزیوں کا آرڈر | शादी के लिए सब्ज़ियों का ऑर्डर
+xe09ed558a6 | health | Fever and a blood test | بخار اور خون کی جانچ | बुख़ार और ख़ून की जाँच
+x2c7395c28c | health, food | Eating greens for diabetes | شوگر میں ہری سبزیاں کھانا | शुगर में हरी सब्ज़ियाँ खाना
+xe6366e904a | home, work | Wiring for a new house | نئے گھر کی وائرنگ | नए घर की वायरिंग
+x9e629dfce3 | health | Headaches that won't go away | سر کا درد جاتا ہی نہیں | सिर का दर्द जाता ही नहीं
+xce1a58ee71 | travel, family | Hiring a car to Ujjain | اجین جانے کے لیے گاڑی | उज्जैन जाने के लिए गाड़ी
+xa99d78acf1 | animals | Getting a German Shepherd | جرمن شیفرڈ کتا لینا ہے | जर्मन शेफ़र्ड कुत्ता लेना है
+xb2808f8737 | travel | Locked out of the hotel room | ہوٹل کے کمرے میں چابی رہ گئی | होटल के कमरे में चाबी रह गई
+xb44c1ead40 | study, family | Asking for a leaving certificate | کالج سے ٹی سی مانگنا | कॉलेज से टी सी माँगना
+xa141963e11 | shopping, home | Getting an AC for the heat | گرمی میں اے سی لگوانا | गर्मी में ए सी लगवाना
+xfa10f8321d | work, travel | Strange noises from the car | گاڑی سے عجیب آوازیں | गाड़ी से अजीब आवाज़ें
+x4692248ee9 | technology, shopping | Phone battery and fast charging | فون کی بیٹری اور فاسٹ چارجنگ | फ़ोन की बैटरी और फ़ास्ट चार्जिंग
+xf44f71c670 | work, shopping | Why the sari blouse is late | ساڑی کے بلاؤز میں دیر کیوں | साड़ी के ब्लाउज़ में देर क्यों
+x5a1b1dcb83 | travel | Fifteen people going to Ratlam | پندرہ لوگوں کا رتلام کا سفر | पंद्रह लोगों का रतलाम का सफ़र
+x16476e2d8d | farming, shopping | Buying land for a farmhouse | فارم ہاؤس کے لیے زمین | फ़ार्म हाउस के लिए ज़मीन
+xfe4c323243 | work | Balloons and flowers for a party | پارٹی کے لیے غبارے اور پھول | पार्टी के लिए ग़ुब्बारे और फूल
+xdcc0b52a21 | shopping, home | Choosing a double-door fridge | ڈبل ڈور فرج پسند کرنا | डबल डोर फ़्रिज पसंद करना
+x57b9edb7a4 | shopping, technology | Phone discount, please | نئے فون پر چھوٹ مانگنا | नए फ़ोन पर छूट माँगना
+xb22d8b87ef | study, family | Leaving college when Papa moves | پاپا کی نوکری اور کالج چھوڑنا | पापा की नौकरी और कॉलेज छोड़ना
+xf9e58107d6 | shopping, work | Where to hand over the parcel | پارسل کہاں پر ملے گا | पार्सल कहाँ पर मिलेगा
+xaba227cfc6 | food, shopping | Bargaining over tomatoes and peas | ٹماٹر اور مٹر کا مول بھاؤ | टमाटर और मटर का मोल-भाव
+xeba8f847c2 | farming, work, food | A farmer selling to a dealer | کسان کی سبزی کا سودا | किसान की सब्ज़ी का सौदा
+xc791b4fb9f | shopping, technology | A phone under ten thousand | دس ہزار کے اندر کا فون | दस हज़ार के अंदर का फ़ोन
+x6ba7f74240 | study, family | Leaving college in mid-semester | سمسٹر کے بیچ میں کالج چھوڑنا | सेमेस्टर के बीच में कॉलेज छोड़ना
+x80d442a1fd | food, shopping | Vegetables cost too much here | یہاں سبزی بہت مہنگی ہے | यहाँ सब्ज़ी बहुत महँगी है
+x12a88baeef | health | Weak after days of loose motions | دست کے بعد بہت کمزوری | दस्त के बाद बहुत कमज़ोरी
+x77393c1db0 | shopping, work | An Anarkali suit in three days | تین دن میں انارکلی سوٹ | तीन दिन में अनारकली सूट
+xf3c12c3c53 | home, work | The newspaper comes late and wet | اخبار دیر سے اور گیلا آتا ہے | अख़बार देर से और गीला आता है
+xb19dc7bb0e | home, work | Having an iron gate made | لوہے کا دروازہ بنوانا | लोहे का दरवाज़ा बनवाना
+x1ba1f67c86 | sport | Trouble with running and catching | دوڑنے اور کیچ پکڑنے میں دقت | दौड़ने और कैच पकड़ने में दिक़्क़त
+xe3196ef3be | health, food | Upset stomach from street food | باہر کے کھانے سے پیٹ خراب | बाहर के खाने से पेट ख़राब
+xe8f69bdca0 | sport | Don't give up cricket | کرکٹ کھیلنا مت چھوڑو | क्रिकेट खेलना मत छोड़ो
+x651b4c8aec | art, music, study | Joining a folk dance class | لوک ناچ کی کلاس میں جانا | लोक नाच की क्लास में जाना
+xaa36033401 | shopping, work, family | Three suits for a family wedding | گھر کی شادی کے لیے تین سوٹ | घर की शादी के लिए तीन सूट
+xf4b508e149 | travel, food | No AC and no tea | نہ اے سی چلی نہ چائے آئی | न ए सी चली न चाय आई
+xd99e8c4a47 | health, family | Child's fever keeps coming back | بچے کا بخار بار بار چڑھنا | बच्चे का बुख़ार बार बार चढ़ना
+xea9c243c35 | technology, shopping | Laptop hangs after six months | چھ مہینے میں لیپ ٹاپ ہینگ | छह महीने में लैपटॉप हैंग
+x838155a3ed | technology, shopping | New screen or new phone? | نئی سکرین یا نیا موبائل | नई स्क्रीन या नया मोबाइल
+xd40dc9d442 | shopping, study | Asking for pencils and erasers | پنسل اور ربر کی دکان | पेंसिल और रबर की दुकान
+xe5707ccdce | technology, shopping | A 5G phone under fifteen thousand | پندرہ ہزار میں فائیو جی موبائل | पंद्रह हज़ार में फ़ाइव जी मोबाइल
+xff605d10de | technology, shopping | Choosing a gaming laptop | گیم کھیلنے والا لیپ ٹاپ | गेम खेलने वाला लैपटॉप
+xd3231a6f7b | food, travel | Hungry guest calls the hotel kitchen | ہوٹل میں بھوک لگی ہے | होटल में भूख लगी है
+xae7ff8ed46 | food | Bedmi puri and potatoes for two | دو لوگوں کی بیڑمی پوری | दो लोगों की बेड़मी पूरी
+x7d517a517e | food | Complaining about tasteless food | کھانے میں کوئی ذائقہ نہیں | खाने में कोई ज़ायक़ा नहीं
+x92f54b193b | travel | Seven-seater car to the Taj Mahal | تاج محل کے لیے بڑی کار | ताज महल के लिए बड़ी कार
+x2e5301cfbb | shopping, technology | Asking about a new Nexon car | نئی نیکسن کار کی پوچھ تاچھ | नई नेक्सन कार की पूछ ताछ
+x3c98d911eb | food | Puris for five hundred guests | پانچ سو لوگوں کے لیے پوری | पाँच सौ लोगों के लिए पूरी
+x278a807533 | shopping, study, language | Student discount on Urdu novels | اردو ناولوں پر ڈسکاؤنٹ | उर्दू नाविलों पर डिस्काउंट
+xd82fc26b33 | study, family | Transfer certificate needed by tomorrow | کل تک ٹرانسفر سرٹیفکیٹ چاہیے | कल तक ट्रांसफ़र सर्टिफ़िकेट चाहिए
+x48aa04cf05 | travel, city | Shared auto or the whole auto? | شیئرنگ آٹو یا پورا آٹو | शेयरिंग ऑटो या पूरा ऑटो
+x495a761193 | food, shopping | Two kilos of mangoes and bananas | دو کلو آم اور کیلے | दो किलो आम और केले
+x7d3153dbe7 | sport, study | How to play an inswinging ball | ان سوئنگ گیند کیسے کھیلیں | इन स्विंग गेंद कैसे खेलें
+x516b82232b | technology, travel | Strange noise from the front wheel | گاڑی کے اگلے پہیے سے آواز | गाड़ी के अगले पहिये से आवाज़
+x9d6a320723 | travel | Fare from Banaras to Agra | بنارس سے آگرہ کا بھاڑا | बनारस से आगरा का भाड़ा
+xfa3dcb8105 | work, home | House painter and putty work | پینٹنگ اور پٹی کا کام | पेंटिंग और पुट्टी का काम
+x3836275ba3 | study, family | Not even one day off school | ایک دن کی بھی چھٹی نہیں | एक दिन की भी छुट्टी नहीं
+xd8c9bc01e4 | shopping, family | Flowers to decorate the stage | سٹیج سجانے کے لیے پھول | स्टेज सजाने के लिए फूल
+x2bca67acc6 | food, shopping | Forty kilos of mixed fruit | چالیس کلو پھل چاہیے | चालीस किलो फल चाहिए
+x3b2c2a7f7e | health, study, family | Come fetch your sick son | بیمار بچے کو لے جائیے | बीमार बच्चे को ले जाइए
+x49f3d02413 | study, family | He'd rather dance than study | پڑھائی کم ڈانس زیادہ | पढ़ाई कम डांस ज़्यादा
+xa1bef75c68 | food, shopping | Canteen delivery for two hundred rupees | کینٹین سے دو سو میں ڈلیوری | कैंटीन से दो सौ में डिलीवरी
+x5a51707fdc | study, travel, family | Tiger park trip clashes with exams | گھومنے جانا ہے پر امتحان ہے | घूमने जाना है पर इम्तिहान है
+x46e245f252 | shopping | Pink sari at a fixed price | گلابی ساڑی کا ایک ہی دام | गुलाबी साड़ी का एक ही दाम
+xef69969ef7 | food, shopping, work | Buying ice cream wholesale | تھوک کے بھاؤ آئس کریم | थोक के भाव आइसक्रीम
+x6f883f746c | food, shopping | Why this buffalo milk costs more | بھینس کا دودھ مہنگا کیوں | भैंस का दूध महंगा क्यों
+xe440704bec | food, shopping | Basmati rice and home delivery | باسمتی چاول گھر تک | बासमती चावल घर तक
+xd13f54ba55 | food | Paneer plates and samosa prices | پنیر کی پلیٹ اور سموسے | पनीर की प्लेट और समोसे
+x0de1b88216 | food, shopping, farming | Village vegetables, no injections | گاؤں کی تازہ سبزیاں | गाँव की ताज़ा सब्ज़ियाँ
+x1f98da9bca | study | Joining a library with free wifi | لائبریری میں ایک سیٹ خالی | लाइब्रेरी में एक सीट ख़ाली
+xace7028f9b | shopping, family | Diamond ring for a daughter's wedding | بیٹی کی شادی کے گہنے | बेटी की शादी के गहने
+x9951bea9f9 | home, family | Two rooms to rent, electricity extra | دو کمرے کرائے پر چاہیے | दो कमरे किराये पर चाहिए
+xed6ac153c5 | food, shopping | Vegetables delivered by distance | سبزی کی ڈلیوری کا خرچ | सब्ज़ी की डिलीवरी का ख़र्च
+x35a161ff59 | shopping, work | Bulk pens, scissors and tape | پین قینچی اور ٹیپ کا بل | पेन क़ैंची और टेप का बिल
+x694a6baed5 | work, study | Broken bicycle, missed days at work | سائیکل خراب تھی سر | साइकिल ख़राब थी सर
+xfafe9e7a1e | shopping, family, work | Twelve blouses before the wedding | شادی سے پہلے بلاؤز سلوانا | शादी से पहले ब्लाउज़ सिलवाना
