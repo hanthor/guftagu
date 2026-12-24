@@ -26,6 +26,34 @@ Connect the server, open a new chat and paste one of these. Clients that support
 
 > Take one line I understood from that recording and help me read it in Nastaliq, then shadow it with me.
 
+**Tell it, hear it better, tell it again** (`sla_say_it_better`)
+
+> I'll tell you about something odd that happened. Listen to the end, then show my telling beside a better one: my story, changed only where someone from Lucknow wouldn't say it that way. Then I'll tell it again.
+
+**You play me first** (`sla_you_play_me`)
+
+> Let's return a kurta to a shop. First you play me and I'm the shopkeeper, so I can hear what I could say. Then we swap.
+
+**Half the facts each** (`sla_half_the_facts`)
+
+> Make up a train journey with eight facts. Give me four and keep four. We work it out by asking each other.
+
+**Get ready for a real conversation** (`sla_prepare_for_real`)
+
+> I'm going to ring an old neighbour. Help me with an opening, what they may answer, and one good question about their life. Rehearse it with me once.
+
+Come back afterwards and say it's over: the same activity helps you say what you couldn't.
+
+**Find what I can't say yet** (`sla_find_the_holes`)
+
+> I'll describe the lane outside my old house. Note every gap, then help me fill up to five of them.
+
+**Work through a recording** (`sla_talk_it_through`)
+
+> Take me through one recording a few lines at a time. I'll say where I got lost, and you ask why before showing any text.
+
+Where these come from: [Learning from people](../docs/learning-from-people.md).
+
 Use the same handle every time, so the agent knows which words you find hard. Make it an alias, not your name or email.
 
 ## On your phone

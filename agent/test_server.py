@@ -89,6 +89,11 @@ def test_listing_prompts_and_phrases():
         d, _ = await call('get_pragmatic_breakdown', phrase='daal mein kuchh kaala hai', target_register='street_hindustani'); assert d['found'] and len(d['register_variants']) == 2
         d, _ = await call('get_pragmatic_breakdown', phrase='xyzzy', target_register='formal_urdu'); assert not d['found']
         for n, a in (('sla_listen_and_notice', {'topic': 'cooking'}), ('sla_task_roleplay', {'task_id': 'bazaar'}), ('sla_real_call', {}), ('sla_script_bridge', {'clip_id': 'dar'}), ('sla_shadowing_drill', {'clip_id': 'dar', 'segment_seq': '0'})): assert (await c.get_prompt(n, a)).messages
+        listed = {p.name: p for p in (await c.list_prompts()).prompts}
+        for x in json.load(open(os.path.join(os.path.dirname(server.__file__), 'activities.json'), encoding='utf8')):
+            assert not listed[x['name']].arguments[0].required
+            said = [(await c.get_prompt(x['name'], a)).messages[0].content.text for a in ({}, {x['takes']: 'chai {0}'})]
+            assert said[0].startswith(x['open_without']) and 'chai {0}' in said[1] and '{' + x['takes'] not in said[1] and all(t.endswith(x['text']) for t in said)
         assert (await c.call_tool('start_listening_turn', {'learner_handle': 'a@b.com'})).is_error, 'an email is not a handle'
     run(f)
 
