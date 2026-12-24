@@ -64,7 +64,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     val shelf = ShelfRun(clips, store::addTime)
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
-    var section by mutableIntStateOf(0)
+    /** The part of the Library that is open, or null for its front page. */
+    var part by mutableStateOf<String?>(null)
     var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
     /** Whether the phone has a page for reminders; see [Practice]. */
     var reminders = false

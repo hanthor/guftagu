@@ -285,65 +285,6 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     }
 }
 
-/** The learner's own words, in the Library. */
-const val MINE = 6
-/** The parts of the Library, in the order shown. The learner's own words stand second, where they can be seen without scrolling the row. */
-private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conversations", 2 to "Speaking", 3 to "Stories", 4 to "Phrases", 5 to "Out in the world")
-
-@Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
-    val s = env.store
-    val section = env.section
-    Teach(env, "library")
-    Column(modifier) {
-        LookUpBar { open("look") }
-        PrimaryScrollableTabRow(SECTIONS.indexOfFirst { it.first == section }, edgePadding = 8.dp, containerColor = MaterialTheme.colorScheme.background) {
-            SECTIONS.forEach { (i, t) -> Tab(section == i, { env.section = i }, text = { Text(tr(t)) }) }
-        }
-        key(section) { Tab(Modifier) {
-            when (section) {
-                0 -> Voices(env, open)
-                MINE -> MyWords(env, open)
-                1 -> env.content.dialogues.forEach { d -> Entry(d.title, d.ur, d.sub, "talk:${d.id}" in s.finished) { open("talk:${d.id}") } }
-                2 -> {
-                    TellCard(env, open)
-                    Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false) { open("stories3") }
-                    Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
-                    RealEntries(open)
-                    MakeEntry(env, open)
-                    Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
-                    env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
-                }
-                3 -> {
-                    env.content.stories.forEach { d -> Entry(d.title, d.ur, d.sub, "story:${d.id}" in s.finished) { open("story:${d.id}") } }
-                    Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
-                    Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
-                    env.content.tales.forEach { d -> Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Sentences: %d", d.lines.size), "story:${d.id}" in s.finished) { open("story:${d.id}") } }
-                }
-                5 -> {
-                    Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
-                    Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false) { open("videos") }
-                    env.content.shows.forEach { w -> Entry(w.title, null, tr(w.sub), "show:${w.id}" in s.finished) { open("show:${w.id}") } }
-                }
-                4 -> env.content.decks.forEach { d ->
-                    val met = d.phrases.count { "${it.id}:L" in s.memory }
-                    Entry(d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size) { open("deck:${d.id}") }
-                }
-            }
-        } }
-    }
-}
-
-@Composable fun Entry(title: String, ur: String?, sub: String, done: Boolean, onClick: () -> Unit) = Panel(onClick = onClick) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(tr(title), style = MaterialTheme.typography.titleMedium)
-            if (sub.isNotEmpty()) Quiet(sub)
-        }
-        if (ur != null) Urdu(ur, 19, Modifier.padding(start = 12.dp), MaterialTheme.colorScheme.primary)
-        if (done) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
-    }
-}
-
 const val PRIVACY = "https://github.com/hanthor/guftagu/blob/main/docs/privacy.md"
 /** A web address can only be so long, so a report on GitHub holds this many recordings. */
 const val ON_GITHUB = 120

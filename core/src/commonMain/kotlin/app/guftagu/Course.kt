@@ -87,6 +87,8 @@ object Course {
 
     /** The theme for recordings that no unit covers. */
     const val OTHER = "other"
+    /** The theme [clip] is listed under. */
+    fun theme(content: Content, clip: Clip) = content.course.find { clip.id in it.clips || clip.title in it.topics }?.id ?: OTHER
     /** A theme's recordings, or all of them if [theme] is blank: the app's own, [built], and the downloaded ones together. */
     fun about(content: Content, built: List<Clip>, library: List<Clip>, theme: String): List<Clip> {
         val unit = content.course.find { it.id == theme }

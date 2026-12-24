@@ -1,6 +1,7 @@
 package app.guftagu
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
@@ -51,7 +52,7 @@ import androidx.compose.ui.unit.LayoutDirection
             if (to == "progress") { env.tab = 3; trail = "" } else trail = to
             arrived()
         }
-        env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.section = MINE; held.removeState(trail); trail = "" } }
+        env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.part = MINE; held.removeState(trail); trail = "" } }
         if (!set.welcomed) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
         else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
         else {
@@ -109,11 +110,11 @@ import androidx.compose.ui.unit.LayoutDirection
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
-                NavigationBarItem(env.tab == i, { env.tab = i }, { Icon(icon, null) }, label = { Text(tr(label)) })
+                NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->
-        val m = Modifier.padding(pad)
+        val m = Modifier.padding(pad).consumeWindowInsets(pad)
         when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
     }
 }

@@ -2,6 +2,7 @@ package app.guftagu
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.window.DialogProperties
 
@@ -26,6 +27,8 @@ interface Phone {
     /** Offers [text] to other apps. False if nothing could take it. */
     fun share(text: String): Boolean
     fun copy(text: String)
+    /** One of the app's own photographs or book covers, by its path among the assets, or null if it can't be read. */
+    fun image(path: String): ImageBitmap? = null
     /** What opens [word] in another app on the phone, or null if none would take it. */
     fun lookUp(word: String): (() -> Unit)?
     /** How to get a voice on this phone, as a text from urdu.txt. */

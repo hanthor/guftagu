@@ -1,5 +1,12 @@
 # Changes
 
+## 1.20
+
+- **The Library has pictures, and everything in it is in sight at once.** It opens on one page with a picture for each part, in place of the row of seven tabs. Each part has its own page, with a way back.
+- Every theme, conversation, story and set of phrases has a picture too, and the longer stories have the covers from their books, by the artists Pratham Books worked with. Each story names who drew it.
+- Lists that mix themes show what each recording is about.
+- A download you ask for on mobile data now goes ahead, instead of waiting for Wi-Fi. The iPhone app can download recordings as well.
+
 ## 1.19
 
 - **Make chai.** In the Library under Speaking. First you're told what to do, step by step, and you do it, in the kitchen or in the air. Then you do it again and say what you're doing. Then a younger cousin makes it, gets it wrong, and you put him right.

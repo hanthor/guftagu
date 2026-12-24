@@ -96,7 +96,7 @@ class ScreensTest {
 
     @Test fun realVoiceFromShortToWhole() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        shot("today-voices"); tap("Library"); shot("voices"); tap("And then what happened"); shot("theme"); tap("Mastering fear"); shot("clip-listen")
+        shot("today-voices"); tap("Library"); shot("voices"); tap("Real voices"); tap("And then what happened"); shot("theme"); tap("Mastering fear"); shot("clip-listen")
         ui.onNode(hasText("Answer the questions") and hasClickAction()).assertIsNotEnabled()
         tap("Play"); assertTrue(has("Stop"))
         assertFalse("the text stays hidden", has("qaabu"))
@@ -109,16 +109,16 @@ class ScreensTest {
         tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); tap("Too hard"); shot("clip-read")
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
-        assertTrue("back to the theme, not the start", has("to start with")); back()
+        assertTrue("back to the theme, not the start", has("to start with")); back(); assertTrue("back among the themes", has("By theme")); back()
         tap("Progress"); assertTrue(has("0:19"))
-        tap("Library"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
+        tap("Library"); tap("Real voices"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
         assertTrue(has("Fish-seller"))
     }
 
     @Test fun placesThatStoppedThemComeBackOnce() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); tap("Trees"); tap("Build it up")
+        tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); tap("Trees"); tap("Build it up")
         assertFalse("only once the words are asked for", has("What stopped you?")); tap("Show me the words"); tap("A new word"); tap("It went too fast"); shot("stuck-ask")
         tap("Next"); tap("Show me the words"); tap("I'm not sure what they meant"); tap("Next")
         assertTrue(has("Where you got stuck: 1 of 2")); assertTrue(has("Play it slower once")); assertFalse("hidden again", has("qaabu rahe")); shot("stuck-fast")
@@ -131,7 +131,7 @@ class ScreensTest {
     }
 
     @Test fun faultyRecordingIsHiddenAndBroughtBack() {
-        tap("Library"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
+        tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shotDialog("clip-fault"); tap("The sound is bad")
         assertFalse(has("Mastering fear")); assertEquals(setOf("dar"), app.store.hidden)
         back(); assertTrue(has("The sound is bad")); ui.onNodeWithText("Bring back").performScrollTo(); shot("library-hidden"); tap("Bring back"); assertTrue(app.store.heard.isEmpty())
         tap("And then what happened"); assertTrue(has("Mastering fear"))
@@ -146,7 +146,7 @@ class ScreensTest {
             else { if (!url.endsWith("/luck.zip")) hold.await(); zips.getValue(url.substringAfterLast('/')).second.inputStream() }
         }
         ui.waitUntil(5000) { app.downloads.left.isNotEmpty() }; ui.waitForIdle()
-        ui.onNodeWithText("Choose places").performScrollTo(); shot("today-more"); tap("Library"); shot("voices-empty"); tap("Get more recordings"); shot("places-built-in")
+        ui.onNodeWithText("Choose places").performScrollTo(); shot("today-more"); tap("Library"); shot("voices-empty"); tap("Real voices"); tap("Get more recordings"); shot("places-built-in")
         ui.waitUntil(5000) { app.downloads.left.size == 3 }; shot("places-empty")
         tap("Download everything"); ui.waitUntil(5000) { app.packs.installed.size == 1 }; ui.waitForIdle()
         assertTrue(has("4 to go")); shot("places-loading"); back(); assertTrue(has("Downloading recordings")); assertTrue("usable at once", has("What's cooking")); shot("voices-loading")
@@ -303,10 +303,10 @@ class ScreensTest {
 
     @Test fun speakingAndProgress() {
         tap("Library"); tap("Speaking"); tap("Describe an ordinary day"); shot("topic")
-        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        tap("Phrases"); 
+        repeat(2) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
+        tap("Phrases")
         shot("phrases"); tap("Sher-o-shayari"); shot("deck")
-        ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        repeat(2) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
         tap("Progress"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
         assertTrue(app.store.settings.feminine); assertTrue("one script stays on", app.store.settings.showUr)
         assertFalse(app.store.settings.showRo)
@@ -379,7 +379,7 @@ class ScreensTest {
     /** A theme opens with ten; the rest, with a search, is one tap further, and each row helps to choose. */
     @Test fun findingARecording() {
         offerPlaces(); ui.runOnUiThread { app.downloads.get(app.downloads.left) }; ui.waitUntil(5000) { app.packs.installed.size == 2 && !app.downloads.running }; ui.waitForIdle()
-        tap("Library"); tap("What's cooking"); assertTrue(has("10 to start with")); assertFalse("waits for a check", has("Rice, way 4")); shot("theme-ten")
+        tap("Library"); tap("Real voices"); tap("What's cooking"); assertTrue(has("10 to start with")); assertFalse("waits for a check", has("Rice, way 4")); shot("theme-ten")
         tap("All of them"); shot("theme-all"); ui.onNode(hasSetTextAction()).performTextInput("way 4"); ui.waitUntil(5000) { has("1 recording") }; assertTrue("but can be found", has("Rice, way 4")); shot("search-title")
         ui.onNode(hasSetTextAction()).performTextReplacement("biryani"); ui.waitUntil(5000) { has("“") }; shot("search-word")
         ui.onNode(hasSetTextAction()).performTextReplacement("qwerty"); ui.waitUntil(5000) { has("Nothing found") }; shot("search-none")

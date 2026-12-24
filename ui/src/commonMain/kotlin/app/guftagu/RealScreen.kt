@@ -16,10 +16,10 @@ private const val TEN = "Ten real lines"
 private const val SAYING = "A proverb for the moment"
 
 /** The three of them, for the Library. */
-@Composable fun RealEntries(open: (String) -> Unit) {
-    Entry(KEEP, null, tr("Short phrases from real phone calls, for when you'd otherwise fall silent"), false) { open("keep") }
-    Entry(TEN, null, tr("Hear one form in lines people really said, then tell something with it"), false) { open("forms") }
-    Entry(SAYING, null, tr("Six moments, and what people say in them"), false) { open("sayings") }
+@Composable fun RealEntries(env: Env, open: (String) -> Unit) {
+    Entry(KEEP, null, tr("Short phrases from real phone calls, for when you'd otherwise fall silent"), false, Pic(env, "calls")) { open("keep") }
+    Entry(TEN, null, tr("Hear one form in lines people really said, then tell something with it"), false, Pic(env, "voices")) { open("forms") }
+    Entry(SAYING, null, tr("Six moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
 }
 
 @Composable private fun Env.heard() = library.let { l -> remember(l) { l.associateBy { it.id } } }

@@ -68,6 +68,6 @@ private object App {
 }
 
 /** A file Xcode copied into the app from the rest of the project. */
-private fun bundled(name: String) = FileSystem.SYSTEM.read(NSBundle.mainBundle.resourcePath!!.toPath() / name) { readByteArray() }
+internal fun bundled(name: String) = FileSystem.SYSTEM.read(NSBundle.mainBundle.resourcePath!!.toPath() / name) { readByteArray() }
 private fun text(name: String) = bundled(name).decodeToString()
 private fun font(name: String, weight: FontWeight = FontWeight.Normal) = Font(name, bundled("$name.ttf"), weight)

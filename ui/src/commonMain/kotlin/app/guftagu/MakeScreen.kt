@@ -12,7 +12,7 @@ private val PARTS = listOf(
 )
 
 @Composable fun MakeEntry(env: Env, open: (String) -> Unit) =
-    Entry(CHAI, null, tr("Do it as you're told, say it as you do it, then teach somebody"), PARTS.all { "chai:${it.first}" in env.store.finished }) { open("chai") }
+    Entry(CHAI, null, tr("Do it as you're told, say it as you do it, then teach somebody"), PARTS.all { "chai:${it.first}" in env.store.finished }, Pic(env, "chai")) { open("chai") }
 
 /** What there is to make, and the three rounds. */
 @Composable fun MakeScreen(env: Env, open: (String) -> Unit) = Page(CHAI, env) {

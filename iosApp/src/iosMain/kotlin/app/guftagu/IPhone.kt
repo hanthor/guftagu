@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.viewinterop.UIKitInteropInteractionMode
 import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitView
@@ -18,6 +19,7 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.SYSTEM
+import org.jetbrains.skia.Image
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSTemporaryDirectory
@@ -33,6 +35,8 @@ class IPhone(private val packs: Packs) : Phone {
     private val fs = FileSystem.SYSTEM
     /** iOS doesn't keep its delegates. */
     private var picking: Picking? = null
+
+    override fun image(path: String) = runCatching { Image.makeFromEncoded(bundled("assets/$path")).toComposeImageBitmap() }.getOrNull()
 
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit {
         val write by rememberUpdatedState(text); val heard by rememberUpdatedState(done)

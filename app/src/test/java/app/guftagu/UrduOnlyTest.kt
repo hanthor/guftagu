@@ -87,7 +87,7 @@ class UrduOnlyTest {
 
     @Test fun everyConversationAndStoryTitle() {
         tap("Library")
-        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases")) { tap(tab); look("library-" + tab.take(6)) }
+        for (tab in listOf("Real voices", "Conversations", "Speaking", "Stories", "Phrases")) { tap(tab); look("library-" + tab.take(6)); back() }
     }
 
     @Test fun conversation() {
@@ -122,7 +122,7 @@ class UrduOnlyTest {
     }
 
     @Test fun placeSwitch() {
-        tap("Library"); tap("Get more recordings"); look("places-top")
+        tap("Library"); tap("Real voices"); tap("Get more recordings"); look("places-top")
         val row = ui.onAllNodes(isToggleable()).filterToOne(hasText(app.words.find("Lucknow", devanagari)!!) and SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role, androidx.compose.ui.semantics.Role.Switch))
         row.performScrollTo(); look("places"); row.performClick(); ui.waitForIdle()
         assertEquals(setOf("Lucknow"), app.store.settings.placesOff); assertTrue(app.packs.heard(app.store.settings).isEmpty()); look("places-off")
@@ -133,7 +133,7 @@ class UrduOnlyTest {
         val a = PacksTest.numbered("bihar-x", "Bihar", 5); val b = PacksTest.numbered("delhi-x", "Delhi", 6)
         var broken = true
         app.fetch = { url -> when { url.endsWith("catalog.json") -> PacksTest.catalog(listOf(Triple("bihar-x", "Bihar", a), Triple("delhi-x", "Delhi", b))).byteInputStream(); broken -> throw java.io.IOException("cut"); else -> (if ("bihar" in url) a else b).inputStream() } }
-        tap("Library"); tap("Get more recordings"); ui.waitUntil(5000) { app.downloads.left.size == 2 }; look("places-offers")
+        tap("Library"); tap("Real voices"); tap("Get more recordings"); ui.waitUntil(5000) { app.downloads.left.size == 2 }; look("places-offers")
         tap("Download everything"); ui.waitUntil(5000) { !app.downloads.running }; look("places-stopped"); assertTrue(shows("The download stopped partway."))
         broken = false; tap("Continue"); ui.waitUntil(5000) { app.packs.installed.size == 3 && !app.downloads.running }; look("places-done"); assertTrue(shows("You have every recording there is so far."))
     }
@@ -152,7 +152,7 @@ class UrduOnlyTest {
     }
 
     @Test fun recording() {
-        tap("Library"); tap("And then what happened"); look("theme"); tap("Mastering fear"); look("clip"); tap("Play"); look("clip-playing"); tap("Stop")
+        tap("Library"); tap("Real voices"); tap("And then what happened"); look("theme"); tap("Mastering fear"); look("clip"); tap("Play"); look("clip-playing"); tap("Stop")
         tap("Skip ahead"); tap("Answer the questions"); look("clip-questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }
         tap("Build it up"); tap("Show me the words"); look("clip-piece")
@@ -163,7 +163,7 @@ class UrduOnlyTest {
 
     @Test fun libraryRecording() {
         ui.runOnUiThread { app.packs.label("# version 99\nxa | food | How I make biryani | میری بریانی | मेरी बिरयानी\nxb | shopping | A call from the shop | دکان سے فون | दुकान से फ़ोन\n") }; ui.waitForIdle()
-        tap("Library"); look("voices"); tap("What's cooking"); look("more-cooking"); back(); tap("All recordings"); look("more"); tap("Not heard yet"); tap("Under 20 s"); look("more-chips")
+        tap("Library"); look("voices"); tap("Real voices"); tap("What's cooking"); look("more-cooking"); back(); tap("All recordings"); look("more"); tap("Not heard yet"); tap("Under 20 s"); look("more-chips")
         ui.onNode(hasSetTextAction()).performTextInput("बिरयानी"); ui.waitUntil(5000) { assertFalse("never says so while there are some", shows("Nothing found. Try another spelling, or fewer letters.")); shows("1 recording") }; look("search")
         tapText("मेरी बिरयानी"); look("pack-clip")
         tap("Skip ahead"); tap("Answer the questions"); look("pack-questions"); assertTrue(shows("Which of these did you hear?"))
@@ -175,14 +175,14 @@ class UrduOnlyTest {
     }
 
     @Test fun speakingAndProgress() {
-        tap("Library"); tap("Speaking"); tapText(app.content.topics[0].line.hi); look("topic"); back()
-        tap("Phrases"); tap(app.content.decks[1].title); look("deck"); back()
+        tap("Library"); tap("Speaking"); tapText(app.content.topics[0].line.hi); look("topic"); back(); back()
+        tap("Phrases"); tap(app.content.decks[1].title); look("deck"); back(); back()
         tap("Progress"); look("progress")
         tap("Reminders"); look("nudges-off"); tap("Turn on the usual set"); look("nudges"); tap("Sun"); look("nudges-end"); back()
         ui.onAllNodesWithText(ur("Restore"), substring = true).onFirst().performScrollTo(); look("progress-end")
         // Without Devanagari the app itself switches to Urdu script.
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")
-        tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("And then what happened"); tap("Mastering fear"); look("clip-urdu"); back(); back()
+        tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("And then what happened"); tap("Mastering fear"); look("clip-urdu"); back(); back(); back()
         tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
         ui.onAllNodes(isToggleable() and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
         assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())
