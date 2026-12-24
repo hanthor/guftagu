@@ -12,7 +12,7 @@ A small version of Guftagu that opens from a link on any phone or laptop, with n
 - **Fonts** are cut down from the app's by `fonts.py`. A test draws every word with both and compares them.
 - **Only one thing comes from anywhere else:** a YouTube video that someone taps to play. `tube.js` puts YouTube's player in a frame from youtube-nocookie.com, the only outside address `src/_headers` allows. None of YouTube's code runs in our page. The two send each other the messages that YouTube's own script uses, which YouTube doesn't document, so if the buttons for clips ever stop working, look there first. The page itself has no cookies and no analytics.
 
-**Where the sound comes from.** The recordings are uploaded with the page, rather than played from the server that AI assistants use, so the page contacts no other address for them, works offline and never runs into that server's limit of requests a minute. Cloudflare serves plain files free and without limit, so it costs only a second 303 MB upload, and only files that changed are sent again.
+**Where the sound comes from.** The recordings are uploaded with the page, rather than played from the server that AI assistants use, so the page contacts no other address for them, works offline and never runs into that server's limit of requests a minute. Cloudflare serves plain files free and without limit, so it costs only a second 349 MB upload, and only files that changed are sent again.
 
 **Older iPhones.** Safari plays these recordings (Ogg Opus) from iOS 18.4. A second copy that older ones can play would add about 354 MB, so they get a message that says what to do instead.
 
@@ -22,7 +22,7 @@ Needs JDK 21, Gradle and Node 22. In the main folder, then here:
 
     gradle :core:compileProductionExecutableKotlinJs
     cd web && npm ci
-    node packs.mjs ../dist lucknow      # one small pack; leave out the name for all of them, 303 MB
+    node packs.mjs ../dist lucknow      # one small pack; leave out the name for all of them, 349 MB
     node build.mjs --few                # with whichever packs are in ../dist
     npm start                           # http://127.0.0.1:8790
 

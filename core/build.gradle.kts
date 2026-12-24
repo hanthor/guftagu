@@ -40,3 +40,10 @@ kotlin {
         commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
     }
 }
+
+// The typeface the pictures in notifications are drawn in. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {
+    val font = rootProject.file("app/src/main/res/font/noto_nastaliq.ttf")
+    inputs.file(font).withPathSensitivity(PathSensitivity.NONE)
+    environment("SIMCTL_CHILD_NASTALIQ", font.path)
+}

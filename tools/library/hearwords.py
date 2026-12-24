@@ -98,6 +98,7 @@ def apply(fixes, packs):
                     words[k] = o; done += 1
                 c[3] = (tag or '') + ' '.join(words); l = ' | '.join(c)
             out.append(l)
+        if not done: print(os.path.basename(p), 'left as it is'); continue   # writing it again would change its checksum
         with zipfile.ZipFile(p + '.new', 'w', zipfile.ZIP_STORED) as z:
             for name, b in files: z.writestr(name, '\n'.join(out).encode('utf8') if name == 'clips.txt' else b)
         os.replace(p + '.new', p); print(os.path.basename(p), done, 'words changed')

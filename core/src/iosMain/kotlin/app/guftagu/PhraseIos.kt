@@ -30,26 +30,34 @@ object PhraseNotice {
         category(REVEALED, marks(t).map(::button)),
         category(MARKED, listOf(button(NEXT, MarkedNote.next(t)))))
 
-    fun card(card: Card, set: Settings, t: Tongue, revealed: Boolean): UNMutableNotificationContent {
+    /** [picture] draws a line in Nastaliq, as [PhrasePicture.attachment] does. It is only asked for a line that may show, and may return null. */
+    fun card(card: Card, set: Settings, t: Tongue, revealed: Boolean, picture: (String) -> UNNotificationAttachment? = { null }): UNMutableNotificationContent {
         val n = PhraseNote.of(card, set, t, revealed)
+        val (body, drawn) = illustrated(n, picture)
         return UNMutableNotificationContent().apply {
             setTitle(n.title)
-            // The picture of [PhraseNote.urdu] in Nastaliq will be attached here, with its caption as the body. Until then the phone's own typeface shows the line.
-            setBody(n.expanded)
+            setBody(body)
+            if (drawn != null) setAttachments(listOf(drawn))
             setCategoryIdentifier(if (revealed) REVEALED else if (card.mode == Mode.LISTEN) LISTEN else SPEAK)
             setUserInfo(place(n.key))
         }
+    }
+
+    /** The text of a card and its picture. Without one, the text shows the line in the phone's own typeface. */
+    internal fun <P : Any> illustrated(n: PhraseNote, picture: (String) -> P?): Pair<String, P?> {
+        val drawn = n.urdu?.let(picture)
+        return (n.caption?.takeIf { drawn != null } ?: n.expanded) to drawn
     }
 
     /**
      * What to show after the button [action] on a card. Null, with nothing changed in [store], if the card was already answered, here or in the app,
      * or if the card or the button isn't known.
      */
-    fun next(userInfo: Map<Any?, *>, action: String, content: Content, store: Store, t: Tongue): UNMutableNotificationContent? {
+    fun next(userInfo: Map<Any?, *>, action: String, content: Content, store: Store, t: Tongue, picture: (String) -> UNNotificationAttachment? = { null }): UNMutableNotificationContent? {
         val key = userInfo[CARD] as? String ?: return null
-        if (action == REVEAL) return PhraseCards.find(content, store, key)?.let { card(it, store.settings, t, true) }
+        if (action == REVEAL) return PhraseCards.find(content, store, key)?.let { card(it, store.settings, t, true, picture) }
         // Next is on a card already marked, which no longer waits, so it is only looked up among the phrases.
-        if (action == NEXT) return if (known(content, key)) PhraseCards.waiting(content, store).firstOrNull()?.let { card(it, store.settings, t, false) } else null
+        if (action == NEXT) return if (known(content, key)) PhraseCards.waiting(content, store).firstOrNull()?.let { card(it, store.settings, t, false, picture) } else null
         val grade = marks(t).firstNotNullOfOrNull { b -> b.grade?.takeIf { action(it) == action } } ?: return null
         PhraseCards.mark(content, store, key, grade) ?: return null
         val n = MarkedNote.of(content, store, key, t)
@@ -65,13 +73,13 @@ object PhraseNotice {
      * For the app's notification delegate: puts the next step in the card's place, or takes the card away if it is out of date.
      * Other notifications, taps and dismissals are left to the app. Always calls [done], the phone's completion handler, once.
      */
-    fun answered(response: UNNotificationResponse, content: Content, store: Store, t: Tongue, done: () -> Unit) {
+    fun answered(response: UNNotificationResponse, content: Content, store: Store, t: Tongue, picture: (String) -> UNNotificationAttachment? = { null }, done: () -> Unit) {
         val asked = response.notification.request
         val action = response.actionIdentifier
         // Taps go first: a notification without buttons may have no category at all.
         if (action == UNNotificationDefaultActionIdentifier || action == UNNotificationDismissActionIdentifier || asked.content.categoryIdentifier !in steps) { done(); return }
         val center = UNUserNotificationCenter.currentNotificationCenter()
-        val next = next(asked.content.userInfo, action, content, store, t)
+        val next = next(asked.content.userInfo, action, content, store, t, picture)
         if (next == null) {
             center.removeDeliveredNotificationsWithIdentifiers(listOf(asked.identifier))
             done(); return
