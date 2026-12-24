@@ -152,7 +152,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         fun mark(shown: String) = at?.let { Follow.range(s.line.ur, shown, it.first) }?.let { arrayOf(it.first, it.last + 1) }
         json("row" to row(c, aim), "start" to s.start, "end" to s.end, "line" to s.line.data(), "ur" to mark(s.line.ur), "hi" to mark(s.line.hi), "ro" to mark(s.line.ro)) }
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
-    fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search(about(theme)) }.find(query).data { (c, l) -> json("id" to c.id, "line" to l?.data()) }
+    fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 }
 
 /** For building the web version: a pack's clips.txt as lines for [Web]'s index, given the size of each recording's file. */

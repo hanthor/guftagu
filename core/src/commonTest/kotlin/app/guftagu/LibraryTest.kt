@@ -69,14 +69,14 @@ class LibraryTest {
 
     @Test fun aWordIsFoundInAnyScript() {
         val a = lib("a").let { c -> c.copy(segments = listOf(c.segments[0].copy(line = line("ہمارے گھر میں شادی ہے", "हमारे घर में शादी है", "hamaare ghar meN shaadii hai")))) }
-        val b = lib("b").copy(name = Line("پرانی دلی کی سیر", "पुरानी दिल्ली की सैर", "puraanii dillii kii sair", "A walk in Old Delhi")); val s = Search(listOf(a, b))
-        for (q in listOf("شادی", "शादी", "shaadi", "Shadi", "shaad", "ghar men")) assertEquals(listOf("a"), s.find(q).map { it.first.id }, q)
-        assertEquals("ہمارے گھر میں شادی ہے", s.find("shadi")[0].second!!.ur, "and the line is shown")
-        for (q in listOf("old delhi", "دلی", "दिल्ली")) assertEquals(listOf("b" to null), s.find(q).map { it.first.id to it.second }, q)
-        val c = lib("c").copy(name = Line("میری بریانی", "मेरी बिरयानी", Roman.of("मेरी बिरयानी"), "How I make biryani")); val t = Search(listOf(c))
+        val b = lib("b").copy(name = Line("پرانی دلی کی سیر", "पुरानी दिल्ली की सैर", "puraanii dillii kii sair", "A walk in Old Delhi")); val s = Search.clips(listOf(a, b))
+        for (q in listOf("شادی", "शादी", "shaadi", "Shadi", "shaad", "ghar men")) assertEquals(listOf("a"), s.find(q).map { it.clip.id }, q)
+        assertEquals("ہمارے گھر میں شادی ہے", s.find("shadi")[0].line!!.ur, "and the line is shown")
+        for (q in listOf("old delhi", "دلی", "दिल्ली")) assertEquals(listOf("b" to null), s.find(q).map { it.clip.id to it.line }, q)
+        val c = lib("c").copy(name = Line("میری بریانی", "मेरी बिरयानी", Roman.of("मेरी बिरयानी"), "How I make biryani")); val t = Search.clips(listOf(c))
         for (q in listOf("बिरयानी", "मेरी", "بریانی", "biryani", "biryaani")) assertEquals(1, t.find(q).size, q)
         val tea = lib("tea").let { x -> x.copy(segments = listOf(x.segments[0].copy(line = line("چائے پیجیے", "चाय पीजिए", Roman.of("चाय पीजिए"))))) }
-        for (q in listOf("chai", "chaay", "चाय")) assertEquals(1, Search(listOf(tea)).find(q).size, q)
+        for (q in listOf("chai", "chaay", "चाय")) assertEquals(1, Search.clips(listOf(tea)).find(q).size, q)
         assertEquals(2, s.find("  ").size); assertTrue(s.find("zzz").isEmpty()); assertTrue(s.find("aadi").isEmpty(), "from the start of a word")
     }
 
