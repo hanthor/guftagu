@@ -16,7 +16,8 @@ class ReplyIosTest {
     private fun tongue(s: Settings) = Tongue(words, s.urduOnly, s.appInHi)
     private fun question(a: AskedLine, s: Settings = set) = LineNotice.question(a, s, tongue(s))
     private fun next(info: Map<Any?, *>, said: String, s: Settings = set) = LineNotice.next(info, said, content, s, tongue(s))
-    private fun UNNotificationContent.shown() = listOf(title, subtitle, body, categoryIdentifier, userInfo)
+    /** Any of these may be null: iOS leaves out texts that were never set, such as an answer's subtitle, though its headers promise them. Using one as a String would crash. */
+    private fun UNNotificationContent.shown() = listOf<Any?>(title, subtitle, body, categoryIdentifier, userInfo)
     private val latin = Regex("[A-Za-z]")
 
     @Test fun theQuestionShowsTheLineAndCarriesOnlyItsPlace() {
@@ -76,8 +77,8 @@ class ReplyIosTest {
             assertFalse(whole is UNTextInputNotificationAction)
             assertEquals(LineNotice.WHOLE, whole.identifier); assertEquals(UNNotificationActionOptionForeground, whole.options and UNNotificationActionOptionForeground)
             assertEquals(listOf(t.say("Reply"), t.say("Whole conversation")), listOf(reply.title, whole.title))
-            val wording = listOf(reply.title, reply.textInputButtonTitle, reply.textInputPlaceholder, whole.title)
-            if (s.urduOnly) assertFalse(wording.any { latin.containsMatchIn(it) }, "$wording")
+            val wording = listOf<String?>(reply.title, reply.textInputButtonTitle, reply.textInputPlaceholder, whole.title)
+            if (s.urduOnly) assertFalse(wording.any { latin.containsMatchIn(it.orEmpty()) }, "$wording")
         }
     }
 }
