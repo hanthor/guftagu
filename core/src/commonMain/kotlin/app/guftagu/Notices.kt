@@ -14,6 +14,21 @@ object Notices {
     /** [n] tells apart those of a kind that comes more than once a day. */
     fun id(kind: Nudge, date: LocalDate, n: Int = 0) = "$kind/$date/$n"
 
+    /**
+     * Whether the notice with this [id], if the phone still shows it, is out of date [today]. Each day's has its own id, so a new one doesn't
+     * replace the last. [practised] says whether they have practised today. Never true of an id that isn't from here.
+     */
+    fun outdated(id: String, today: LocalDate, practised: Boolean): Boolean {
+        val (name, day) = id.split('/').takeIf { it.size == 3 } ?: return false
+        val date = LocalDate.Formats.ISO.parseOrNull(day) ?: return false
+        return when (KINDS.find { it.name == name }) {
+            Nudge.PRACTICE, Nudge.STREAK -> date < today || practised && date == today
+            // A week's figures stay until the next week has ended.
+            Nudge.WEEKLY -> date.toEpochDays() < today.toEpochDays() - 7
+            else -> false
+        }
+    }
+
     /** The notices to come after [now], soonest first. An iPhone keeps at most 64 waiting. */
     fun ahead(content: Content, store: Store, t: Tongue, now: LocalDateTime, limit: Int = 64): List<Notice> {
         val today = now.date.toEpochDays()

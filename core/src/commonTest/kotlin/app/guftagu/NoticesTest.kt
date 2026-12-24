@@ -109,6 +109,19 @@ class NoticesTest {
         assertEquals(4, listOf(Notices.id(Nudge.PHRASE, monday), Notices.id(Nudge.PHRASE, monday, 1), Notices.id(Nudge.PHRASE, date(1)), Notices.id(Nudge.MESSAGE, monday)).toSet().size)
     }
 
+    @Test fun shownNoticesGoOnceOutdated() {
+        fun gone(kind: Nudge, day: Int, practised: Boolean) = Notices.outdated(Notices.id(kind, date(day)), monday, practised)
+        for (kind in listOf(Nudge.PRACTICE, Nudge.STREAK)) {
+            assertFalse(gone(kind, 0, false), "$kind is still true before practising"); assertTrue(gone(kind, 0, true))
+            for (day in listOf(-1, -5, -400)) for (practised in listOf(false, true)) assertTrue(gone(kind, day, practised), "$kind of day $day")
+        }
+        for (practised in listOf(false, true)) {
+            for (day in listOf(0, -1, -7)) assertFalse(gone(Nudge.WEEKLY, day, practised), "no newer week yet on day $day")
+            assertTrue(gone(Nudge.WEEKLY, -8, practised), "another week has ended since")
+            for (id in listOf("", "pack", "PRACTICE", "PRACTICE/soon/0", "other/2026-01-01/0")) assertFalse(Notices.outdated(id, monday, practised), "not a notice of ours: $id")
+        }
+    }
+
     @Test fun noLatinLetterInUrduOnlyMode() {
         val latin = Regex("[A-Za-z]")
         for (script in listOf(Settings(urduOnly = true, readsHi = true), Settings(urduOnly = true, readsUr = true))) {
