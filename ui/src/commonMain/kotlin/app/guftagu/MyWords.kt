@@ -16,7 +16,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** For fields the learner writes in: the text runs the way its own script does. */
@@ -96,7 +95,7 @@ import kotlinx.coroutines.withContext
     val turn = (env.store.memory[k.card]?.reps ?: 1) - 1
     val found by produceState<Pair<Example?, Boolean>>(null to false, k.id) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, env.store)
-        value = withContext(Dispatchers.Default) { Examples.elsewhere(k, clips, env.content.common, aim.words, turn) } to true
+        value = withContext(slowly) { Examples.elsewhere(k, clips, env.content.common, aim.words, turn) } to true
     }
     return found
 }

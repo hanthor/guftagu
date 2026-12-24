@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /** How long before a word to start, so that its first sound isn't cut off. */
@@ -222,7 +221,7 @@ fun help(s: Stop) = when (s) {
 @Composable fun RealPeople(env: Env, line: Line) {
     val clips = env.clipsBuiltIn + env.library
     val word by produceState<Line?>(null, line.ur) {
-        value = withContext(Dispatchers.Default) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
+        value = withContext(slowly) { Examples.key(line, clips, env.content.common)?.let { k -> Examples.spot(line.ur, k)?.let { Follow.cut(line, it) } } }
     }
     val set = env.settings
     word?.let { w -> TextButton({ env.ask(Asked(w, line)) }) {

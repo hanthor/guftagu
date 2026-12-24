@@ -35,7 +35,7 @@ class VideoTest {
     private var day = 20810L
 
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
         ui.runOnUiThread { app.store.update { it.copy(level = 2, welcomed = true) } }; ui.waitForIdle()
     }
 

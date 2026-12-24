@@ -40,7 +40,7 @@ class WalkTest {
 
     @Before fun packs() {
         val zips = System.getenv("GUFTAGU_PACKS"); assumeTrue(zips != null)
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
         val to = File(app.filesDir, "packs"); to.deleteRecursively(); java.nio.file.Files.createSymbolicLink(to.toPath(), File(zips!!, "installed").toPath())
         app.packs.load(); app.packs.remove(emptyList()); assertTrue(app.packs.clips.size > 1000)
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(400_000, 0) }

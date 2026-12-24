@@ -38,7 +38,7 @@ class TellTest {
     private var t: (String) -> String = { it }
 
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(200_000, 0) }
         val service = ComponentName("speech", "speech.Service")
         shadowOf(app.packageManager).run { addServiceIfNotPresent(service); addIntentFilterForService(service, IntentFilter(RecognitionService.SERVICE_INTERFACE)) }

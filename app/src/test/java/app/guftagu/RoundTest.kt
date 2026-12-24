@@ -37,7 +37,7 @@ class RoundTest {
         scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle()
     }
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { day }
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(9_000, 0) }
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         app.store.update { it.copy(welcomed = true, level = 3, teacher = false) }

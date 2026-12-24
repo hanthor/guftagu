@@ -97,6 +97,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     fun mine(l: Line) = you(l).copy(man = !settings.feminine)
 }
 
+/** Where searches and the like run, away from the screen. Screen tests run them at once, because their clock may draw on whichever thread has just finished. */
+var slowly: kotlinx.coroutines.CoroutineDispatcher = kotlinx.coroutines.Dispatchers.Default
 /** The instructions that are spoken: one for each kind of practice, not one for each screen. */
 private val INTRODUCTIONS = setOf("welcome", "today", "new", "scene", "story", "topic", "clip", "reading", "trace", "line", "show", "word", "own", "tell", "round")
 /** The voice, so that any line on screen can show the word being spoken. */

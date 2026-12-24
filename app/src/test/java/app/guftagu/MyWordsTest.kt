@@ -32,7 +32,7 @@ class MyWordsTest {
     private var t: (String) -> String = { it }
 
     @Before fun start() {
-        app.fetch = { throw java.io.IOException("offline") }; app.today = { day }; app.dictionary.value
+        slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; app.today = { day }; app.dictionary.value
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         ui.runOnUiThread { app.store.update { it.copy(welcomed = true, level = 3) } }; ui.waitForIdle()

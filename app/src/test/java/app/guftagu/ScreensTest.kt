@@ -25,7 +25,7 @@ class ScreensTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val app get() = ui.activity.application as GuftaguApp
 
-    @Before fun pastWelcome() { app.fetch = { throw java.io.IOException("offline") }; shot("welcome")
+    @Before fun pastWelcome() { slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; shot("welcome")
         ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled()
         tap("Comfortable"); for (i in 1..4) { tap("Next"); shot("welcome-$i") }
         tap("Start") }
