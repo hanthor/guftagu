@@ -180,9 +180,12 @@ class PhraseIosTest {
         PhraseNotice.next(info(c.key), PhraseNotice.REVEAL, content, s, tongue(s.settings), asked)
         assertEquals(listOf(ur(c, s)), asked.lines)
 
-        val two = store(2); val (first, second) = PhraseCards.waiting(content, two); val after = Asked()
+        val two = store(2); val first = PhraseCards.waiting(content, two).first(); val after = Asked()
         PhraseNotice.next(info(first.key), good, content, two, tongue(two.settings), after)
         assertEquals(emptyList(), after.lines, "A marked card shows no line")
+        // Looked up only now: a mark can bring a new phrase to the front.
+        val second = PhraseCards.waiting(content, two).single()
+        assertNotEquals(ur(first, two), ur(second, two))
         PhraseNotice.next(info(first.key), PhraseNotice.NEXT, content, two, tongue(two.settings), after)
         assertEquals(listOf(ur(second, two)), after.lines)
     }
