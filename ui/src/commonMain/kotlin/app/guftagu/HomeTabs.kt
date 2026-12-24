@@ -309,6 +309,7 @@ private val SECTIONS = listOf(0 to "Real voices", MINE to "My words", 1 to "Conv
                     Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false) { open("stories3") }
                     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
                     RealEntries(open)
+                    MakeEntry(env, open)
                     Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
                     env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished) { open("topic:$i") } }
                 }

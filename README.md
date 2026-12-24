@@ -38,6 +38,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Keep the talk going, and Ten real lines** (Library, Speaking): phrases that keep a phone call moving, and up to ten lines with one form, all picked by hand from real recordings. Hear them, notice what they share, then use them yourself. **A proverb for the moment** is there too.
 
+**Make chai** (Library, Speaking): do it as you're told, say it as you do it, then teach somebody who gets it wrong.
+
 **What stopped you?** When you open the text of a piece, you can say whether it was a new word, the speed or the meaning. Those places come back once, each with its own advice, before the longer pieces, and Progress shows what stops you most.
 
 **Poor recordings** can be hidden with a reason. Now and then the app asks whether someone was just talking or reading aloud, and offers fewer that sound read. If you turn on **Vote on the recordings** under Progress, your answers also help choose recordings for everyone. It is off until you say yes; [the privacy policy](docs/privacy.md) lists what is sent.

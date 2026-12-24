@@ -1891,3 +1891,22 @@ Longer stories, the easiest first | لمبی کہانیاں، پہلے سب سے
 Written for children, and good reading for learners. They come from Pratham Books. | بچوں کے لیے لکھی گئی ہیں، اور زبان سیکھنے والوں کے بھی کام کی ہیں۔ یہ پرتھم بکس کی کہانیاں ہیں۔ | बच्चों के लिए लिखी गई हैं, और ज़बान सीखने वालों के भी काम की हैं। ये प्रथम बुक्स की कहानियाँ हैं।
 Sentences: %d | جملے: %d | जुमले: %d
 A story from Pratham Books. See the original and who made it | پرتھم بکس کی کہانی۔ اصل کہانی اور اس کے لکھنے والوں کے نام دیکھیے | प्रथम बुक्स की कहानी। असल कहानी और उसके लिखने वालों के नाम देखिए
+Make chai | چائے بنائیے | चाय बनाइए
+Do it as you're told | جیسا کہا جائے، ویسا کیجیے | जैसा कहा जाए, वैसा कीजिए
+Say it as you do it | کرتے جائیے، بولتے جائیے | करते जाइए, बोलते जाइए
+Teach somebody who gets it wrong | غلطی کرنے والے کو سکھائیے | ग़लती करने वाले को सिखाइए
+Listen and do each step, in the kitchen or with your hands in the air. | سنیے اور ہر کام کرتے جائیے، باورچی خانے میں یا بس ہاتھ کے اشارے سے۔ | सुनिए और हर काम करते जाइए, बावर्चीख़ाने में या बस हाथ के इशारे से।
+Now you're the one talking: say what you're doing. | اب بولنے کی باری آپ کی ہے: بتاتے جائیے کہ کیا کر {رہے/رہی} ہیں۔ | अब बोलने की बारी आपकी है: बताते जाइए कि क्या कर {रहे/रही} हैं।
+A younger cousin is making it. Put him right before the tea is ruined. | چھوٹا بھائی چائے بنا رہا ہے۔ اسے ٹوکیے، ورنہ چائے خراب ہو جائے گی۔ | छोटा भाई चाय बना रहा है। उसे टोकिए, वरना चाय ख़राब हो जाएगी।
+Do it as you're told, say it as you do it, then teach somebody | سن کر بنائیے، پھر بتاتے ہوئے بنائیے، پھر کسی کو سکھائیے | सुनकर बनाइए, फिर बताते हुए बनाइए, फिर किसी को सिखाइए
+You'll need | یہ چیزیں چاہییں | ये चीज़ें चाहिएँ
+The three get harder. You can do one a day. | تینوں حصے آگے چل کر مشکل ہوتے جاتے ہیں۔ چاہیں تو روز ایک کیجیے۔ | तीनों हिस्से आगे चलकर मुश्किल होते जाते हैं। चाहें तो रोज़ एक कीजिए।
+I've done it. What's next? | ہو گیا، اب آگے؟ | हो गया, अब आगे?
+Show me one way to say it | ایک طریقہ دکھائیے | एक तरीक़ा दिखाइए
+The tea is saved. | چائے بچ گئی۔ | चाय बच गई।
+The tea is ready. | چائے تیار ہے۔ | चाय तैयार है।
+Here is all of it once more. | ایک بار پھر سب کچھ دیکھ لیجیے۔ | एक बार फिर सब कुछ देख लीजिए।
+Listen, and do it. | سنیے اور کیجیے۔ | सुनिए और कीजिए।
+Do this, and say that you're doing it. | یہ کیجیے، اور بتائیے کہ آپ کیا کر {رہے/رہی} ہیں۔ | यह कीजिए, और बताइए कि आप क्या कर {रहे/रही} हैं।
+Put him right. He's younger than you, so call him tum. | اسے صحیح بات بتائیے۔ وہ آپ سے چھوٹا ہے، تو اسے تم کہیے۔ | उसे सही बात बताइए। वह आपसे छोटा है, तो उसे तुम कहिए।
+One way to say it | ایک طریقہ یہ ہے | एक तरीक़ा यह है
