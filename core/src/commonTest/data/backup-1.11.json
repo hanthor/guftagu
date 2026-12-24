@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "memory": {
+    "mehmaan0:P": [4.546029441066126, 5.108058534895454, 20444, 20449, 2, 0],
+    "mehmaan0:L": [8.2956, 1.0, 20442, 20450, 1, 0],
+    "o01:L": [0.7022609462468864, 9.865961784160705, 20445, 20446, 6, 2],
+    "آپ:R": [2.3065, 2.118103970459015, 20445, 20447, 1, 0],
+    "w-ڈر:W": [2.3065, 2.118103970459015, 20445, 20447, 1, 0]
+  },
+  "days": {
+    "20437": {"r": 6, "p": 5, "n": 5, "s": 61, "d": []},
+    "20439": {"r": 9, "p": 7, "n": 5, "s": 62, "d": ["talk:mehmaan", "script:3"]},
+    "20442": {"r": 0, "p": 0, "n": 0, "s": 63, "d": ["clip:a1"]},
+    "20443": {"r": 0, "p": 0, "n": 0, "s": 40, "d": []},
+    "20444": {"r": 21, "p": 15, "n": 5, "s": 65, "d": []},
+    "20445": {"r": 25, "p": 19, "n": 5, "s": 66, "d": []}
+  },
+  "finished": {"talk:mehmaan": 20439, "script:3": 20439, "clip:a1": 20442},
+  "misses": {"آپ/\"\\": 12},
+  "heard": {
+    "a1": {"felt": "HARD", "right": 1, "asked": 3, "fault": "", "sounded": "STIFF", "plays": 2},
+    "b2": {"felt": "", "right": 0, "asked": 0, "fault": "SOUND", "sounded": "", "plays": 0}
+  },
+  "kept": {
+    "w-ڈر": {"word": ["ڈر", "डर", "Dar", "fear"], "line": ["مجھے ڈر لگتا ہے", "मुझे डर लगता है", "mujhe Dar lagtaa hai", "I am scared"], "day": 20444, "clip": "a1", "at": 12.5, "meaning": "fear", "own": {"text": "مجھے ڈر نہیں لگتا", "voice": true, "day": 20445}},
+    "w-کل": {"word": ["کل", "कल", "kal", "tomorrow"], "line": ["کل ملیں گے", "कल मिलेंगे", "kal mileNge", "See you tomorrow"], "day": 20445, "clip": "", "at": 0.0, "meaning": "", "own": {}}
+  },
+  "told": [
+    {"id": 1, "day": 20444, "seconds": 61.5, "topic": -1, "text": "aaj main bazaar gaya", "phone": true, "first": 0, "rest": false, "marks": [{"at": 3.5, "slip": "STUCK"}, {"at": 9.25, "slip": "ENGLISH"}]},
+    {"id": 2, "day": 20445, "seconds": 48.0, "topic": 2, "text": "", "phone": false, "first": 1, "rest": true, "marks": []}
+  ],
+  "looked": ["w1", "w2"],
+  "settings": {
+    "ur": true, "hi": true, "ro": false, "f": true, "new": 5, "voice": "hi", "hour": 18, "welcomed": true, "only": true, "readsHi": true, "readsUr": true,
+    "unit": "food", "teacher": false, "taught": ["listen", "speak"], "placesOff": ["Hyderabad"], "keepUp": true, "askedMore": true, "level": 2, "lean": "ur",
+    "interests": ["food", "family"], "noReading": true, "place": "Lucknow",
+    "nudges": {"practice": 1110, "days": [1, 2, 3, 6], "streak": true, "phrases": 3, "message": true, "weekly": true, "from": 8, "to": 22, "offered": true}
+  }
+}
