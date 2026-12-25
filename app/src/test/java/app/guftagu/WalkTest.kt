@@ -204,7 +204,7 @@ class WalkTest {
         tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("Start")
         var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
         assertTrue("$there of four days", there in 1..3)
-        tap("Library"); look("voices", true); tap("Real voices"); tap("What's cooking"); look("theme", true); tap("All of them"); look("all", true)
+        tap("Library"); look("voices", true); tap("Real voices"); tap("What's cooking"); look("theme", true)
         ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("Tea") || has("tea") }; look("search", true)
         // Those with tea in the title come first, then those where someone says it, with the line.
         all(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst().performScrollToNode(hasText("“", substring = true)); look("search-lines", true) }

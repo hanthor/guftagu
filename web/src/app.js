@@ -162,11 +162,6 @@ const credits = () => h('details', { class: 'quiet' }, h('summary', {}, tr('Abou
   h('p', {}, out('Source code and privacy', 'https://github.com/hanthor/guftagu'))))
 
 // ---- Themes, lists and the search.
-function theme(id) {
-  const t = web.theme(id); if (!t) return lost()
-  page({ title: t.title }, t.set.length === 0 ? quiet("You've heard them all. Any of them is worth a second listen.") : t.set.length === 1 ? quiet('One to start with.') : quiet('%d to start with, the easiest first.', t.set.length), list(t.set),
-    keeper(t.set), t.count > t.set.length && link(`${tr('All of them')} · ${count(t.count)}`, `/all?theme=${id}`, 'edge'))
-}
 /** Keeps [rows] for use offline, or lets them go. Searching and hearing other people say a word need the text of all recordings, so it comes along the first time. */
 function keeper(rows, one = false) {
   if (!off.can || !rows.length) return null
@@ -182,26 +177,29 @@ function keeper(rows, one = false) {
   }
   show(); return box
 }
-function all() {
-  const q = new URLSearchParams(location.search), id = q.get('theme') || '', a = web.all(id), rows = new Map(a.rows.map(r => [r.id, r])), box = h('div', { class: 'play' }), own = h('div', { class: 'play' })
-  let fresh = false, turn = 0, wait
+const LENGTHS = [[k('Under 20 s'), 20], [k('20–45 s'), 45], [k('45–90 s'), 90], [k('Over 90 s'), Infinity]], band = r => LENGTHS.findIndex(([, to]) => r.seconds < to)
+/** Every recording on theme [id], or on any, the shortest first, in groups by length. A search and chips narrow it. */
+function all(id = '') {
+  const q = new URLSearchParams(location.search), a = web.all(id); if (!a) return lost()
+  const rows = new Map(a.rows.map(r => [r.id, r])), box = h('div', { class: 'play' }), own = h('div', { class: 'play' })
+  let fresh = false, length = -1, turn = 0, wait
   const input = h('input', { type: 'search', value: q.get('q') || '', 'aria-label': tr('Search by word or title'), placeholder: tr('Search by word or title'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', onfocus: finding, oninput: () => { clearTimeout(wait); wait = setTimeout(look, 80) } })
   const some = h('div', { class: 'row' })
   function draw(found) {
-    const show = found.filter(([r]) => !fresh || !r.done); let n = 0; const ul = h('ul', { class: 'list' }), more = button(tr('Show more'), () => add(), 'edge')
-    function add() { ul.append(...show.slice(n, n += 50).map(([r, l]) => row(r, l))); more.classList.toggle('hide', n >= show.length) }
-    add(); box.replaceChildren(show.length ? h('p', { role: 'status' }, count(show.length)) : quiet(input.value.trim() ? 'Nothing found. Try another spelling, or fewer letters.' : 'Nothing here with these choices.'), ul, more)
-    if (!input.value.trim() && id) box.append(keeper(show.map(x => x[0])) || '')
+    const show = found.filter(([r]) => (!fresh || !r.done) && (length < 0 || band(r) === length)), whole = !input.value.trim()
+    const parts = whole ? LENGTHS.map(([l], i) => [l, show.filter(([r]) => band(r) === i)]).filter(([, l]) => l.length) : [[null, show]]
+    box.replaceChildren(show.length ? h('p', { role: 'status', class: 'quiet' }, count(show.length)) : quiet(whole ? 'Nothing here with these choices.' : 'Nothing found. Try another spelling, or fewer letters.'),
+      ...parts.flatMap(([name, l]) => [name && h('h2', {}, tr(name), h('span', { class: 'quiet' }, ' · ' + count(l.length))), h('ul', { class: 'list long' }, l.map(([r, line]) => row(r, line))), name && id && keeper(l.map(x => x[0]))].filter(Boolean)))
   }
   async function look() {
-    const mine = ++turn, want = input.value.trim(); history.replaceState(history.state, '', here() + '?' + new URLSearchParams({ ...id && { theme: id }, ...want && { q: want } }))
-    some.replaceChildren(chip(tr('Not heard yet'), fresh, () => { fresh = !fresh; look() }))
+    const mine = ++turn, want = input.value.trim(); history.replaceState(history.state, '', here() + (want ? '?' + new URLSearchParams({ q: want }) : ''))
+    some.replaceChildren(chip(tr('Not heard yet'), fresh, () => { fresh = !fresh; look() }), ...LENGTHS.map(([l], i) => a.rows.some(r => band(r) === i) && chip(tr(l), length === i, () => { length = length === i ? -1 : i; look() })).filter(Boolean))
     if (!want) { own.replaceChildren(); return draw(a.rows.map(r => [r])) }
     const slow = setTimeout(() => mine === turn && box.replaceChildren(quiet('One moment…')), 200)   // what was found stays until then, so the page doesn't blink at each letter
     if (!id) tales()?.catch(() => {})
     try { const [got, told] = await Promise.all([ask({ find: [id, want] }), id ? [] : ask({ told: want })]); if (mine === turn) await tales()?.catch(() => {}); if (mine === turn) own.replaceChildren(...told.slice(0, 4).flatMap(f => { const c = web.shown(f.kind, f.id); return c ? [h('a', { class: 'card pic', href: `/${c.kind}/${c.id}` }, picture(c.pic), h('span', {}, h('b', {}, c.title), h('span', { class: 'quiet' }, c.kind === 'talk' ? tr('Conversation') : tr('Story')), f.line && scripts(f.line, { en: false })))] : [] })); if (mine === turn) draw(got.filter(f => rows.has(f.id)).map(f => [rows.get(f.id), f.line])) } catch { if (mine === turn) box.replaceChildren(quiet('Searching needs the internet the first time.')) } finally { clearTimeout(slow) }
   }
-  page({ title: a.title, back: id ? `/theme/${id}` : '/' }, input, some, own, box); look()
+  page({ title: a.title }, input, some, own, box); look()
 }
 /** Asks the finder, which reads the text of every recording beside the page. */
 function ask(q) { finding(); return finder(q) }
@@ -561,12 +559,12 @@ function route() {
   leave?.(); leave = null
   if (p === '/') { const s = web.settings(); if (s.welcomed) home(); else { Object.assign(first, { app: s.app, hi: s.readsHi, ur: s.readsUr }); welcome() } }
   else if (p.startsWith('/r/')) return recording(arg)
-  else if (p.startsWith('/theme/')) theme(arg)
+  else if (p.startsWith('/theme/')) all(arg)
   else if (p.startsWith('/story/')) return story(arg)
   else if (p.startsWith('/talk/')) return talk(arg)
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()
-  else if (p === '/all') all()
+  else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
   else lost()
