@@ -68,6 +68,7 @@ html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .chip { border: 1px solid var(--line); border-radius: 10px; padding: .25rem 1rem; color: var(--quiet); } .chip[aria-pressed=true] { background: var(--second-soft); color: var(--on-second-soft); border-color: var(--second); } .chip[aria-pressed=true]::before { content: "✓"; font-family: Mukta, sans-serif; }
 .choice { width: 100%; justify-content: flex-start; text-align: start; font-weight: 400; background: var(--card); color: var(--text); border: 1px solid var(--edge); font-size: 1.0625rem; padding: .625rem 1rem; }
 .choice.right { background: var(--second-soft); color: var(--on-second-soft); border: 2px solid var(--second); } .choice.wrong { background: var(--error-soft); color: var(--on-error-soft); border: 2px solid var(--error); }
+.letters { justify-content: center; } .letter { min-width: 4rem; font-size: 1.75rem; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--edge); } .letter.wrong { background: var(--error-soft); color: var(--on-error-soft); border: 2px solid var(--error); } .letter:disabled { cursor: default; opacity: .45; }
 .choice:disabled { cursor: default; } .choice i { font-style: normal; font-weight: 700; margin-inline-start: auto; padding-inline-start: .5rem; }
 .play { display: flex; flex-direction: column; gap: .75rem; } .play.lead .tonal { background: var(--primary); color: var(--on-primary); min-height: 3.375rem; border-radius: 16px; padding: .375rem 2rem; }
 .play time { margin-inline-start: auto; color: var(--quiet); }

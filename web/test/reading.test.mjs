@@ -1,7 +1,9 @@
 // Goes through a first reading lesson as someone who reads neither script. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, person, speaks, dumb, inSight, large, early, announced, share, latin, begin, U } from './people.mjs'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { SMALL, person, speaks, dumb, inSight, large, early, announced, share, latin, begin, TOP, U } from './people.mjs'
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')))
 
@@ -10,15 +12,66 @@ for (const [script, name] of [['deva', 'देवनागरी'], ['script', '
   await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^1\. / }).click(); await p.waitForURL(`**/reading/${script}-0`); await p.getByRole('button', { name: 'Start reading' }).waitFor(); await p.shot(`200-${script}-letters`, true)
   // Picking the first answer every time misses many, and each missed one comes back until it's right.
   await p.tap1('Start reading'); let asked = 0
-  while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); if (!asked++) await p.shot(`201-${script}-answered`, true); assert.ok(asked < 500); await p.locator('.bottom button').click() }
+  while (await p.locator('.choice, .letter').count()) {
+    if (await p.locator('.letter').count()) await spell(p)
+    else { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); if (!asked++) await p.shot(`201-${script}-answered`, true) }
+    assert.ok(asked++ < 500); await p.locator('.bottom button').click()
+  }
   await p.getByText(/^Finished, with \d+ to look at again$/).waitFor(); await p.shot(`202-${script}-end`, true)
   const s = await saved(p); assert.ok(s.finished[`${script}:0`] > 0, 'as the Android app keeps it'); assert.ok(Object.keys(s.misses).length > 0); assert.ok(Object.keys(s.memory).some(k => k.endsWith(':R')))
   await p.getByRole('link', { name: 'Finish' }).click(); await p.waitForURL('**/reading'); await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^1\. .*Done/ }).waitFor()
 })
 
+/** Spells the word asked for by trying the tiles, wrong ones and all. It remembers what went in, so that a word which comes back is spelt right. */
+async function spell(p) {
+  const next = p.locator('.bottom button.main'), tiles = p.locator('.letter'), word = await p.locator('.panel .plain').innerText(), known = (p.spelt ??= {})[word] ??= []
+  for (let at = 0, i = 0, n = 0; await next.isDisabled(); n++) {
+    assert.ok(n < 100); const texts = await tiles.allInnerTexts(), tile = at < known.length ? texts.indexOf(known[at]) : i
+    await tiles.nth(tile).click(); if (await tiles.count() < texts.length) { known[at++] = texts[tile]; i = 0 } else i++
+  }
+}
+/** Answers until a word is to be spelt. */
+async function spelling(p) { await p.tap1('Start reading'); for (let n = 0; !await p.locator('.letter').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
+
+for (const [script, file] of [['deva', 'devanagari'], ['script', 'script']]) test(`a ${script} word is spelt from its letters, on a small phone, and the answer is kept`, async t => {
+  // The first lesson's words, by what they sound like.
+  const words = readFileSync(join(TOP, `app/src/main/assets/languages/ur/${file}.txt`), 'utf8').split(/^# /m)[1].trim().split('\n').at(-1).split('|').map(w => w.trim().split(','))
+  const by = Object.fromEntries(words.map(w => [w[2], w.find(x => (script === 'deva' ? /[\u0900-\u097F]/ : /[\u0600-\u06FF]/).test(x))]))
+  const p = await person(t, SMALL); await begin(p); await p.goto(`${U}/reading/${script}-0`); await spelling(p)
+  const tiles = p.locator('.letter'), next = p.locator('.bottom button.main'), built = p.locator('.built'), word = async () => by[await p.locator('.panel .plain').innerText()]
+  const texts = async () => (await tiles.allInnerTexts()).map(x => x.replace('◌', ''))
+  /** The tile that goes on from what is built. */
+  const right = async target => { const rest = target.slice((await built.innerText()).replace('…', '').length), all = await texts(); return tiles.nth(all.indexOf(all.filter(x => rest.startsWith(x)).sort((a, b) => b.length - a.length)[0])) }
+  const misses = async w => (await saved(p)).misses[w] ?? 0
+  // A wrong tile stays, and a slip counts against the word.
+  const first = await word(), before = await misses(first), count = await tiles.count(); assert.ok(first && count > 2); assert.equal(await next.isDisabled(), true)
+  await tiles.nth((await texts()).findIndex(x => !first.startsWith(x))).click(); await p.getByText('Not that one yet. Listen for the next sound.').waitFor(); assert.equal(await tiles.count(), count); assert.equal(await built.innerText(), '…')
+  while (await next.isDisabled()) await (await right(first)).click()
+  assert.equal(await built.innerText(), first); assert.equal(await misses(first), before + 2); await p.locator('.part .panel').waitFor(); await p.shot(`203-${script}-spelt`, true)
+  /** Goes on to the next word to be spelt, answering what's asked in between. */
+  const onward = async () => { await next.click(); for (let n = 0; ; n++) { assert.ok(n < 100); await p.locator('.choice:not([aria-disabled]), .letter:enabled').first().waitFor(); if (await tiles.count()) return; await p.locator('.choice').first().click(); await next.click() } }
+  // The one with a slip comes back, before the next word or after it.
+  let back = false; await onward()
+  while (await word() === first) { back = true; await spell(p); await onward() }
+  // Without a slip, a word counts for itself.
+  const second = await word(), was = await misses(second)
+  while (await next.isDisabled()) await (await right(second)).click()
+  assert.equal(await misses(second), Math.max(was - 1, 0)); assert.equal(await p.locator('.part .panel').count(), 0); assert.ok((await saved(p)).memory[`${second}:R`])
+  for (let n = 0; !back; n++) { assert.ok(n < 8, 'it is spelt again'); await onward(); if (await word() === first) back = true; else await spell(p) }
+})
+
+test('a word can be spelt by keyboard', async t => {
+  const p = await person(t, SMALL); await begin(p); await p.goto(U + '/reading/deva-0'); await spelling(p)
+  await p.locator('.letter').first().focus()
+  for (let n = 0; await p.locator('.bottom button.main').isDisabled(); n++) { assert.ok(n < 100); if (!await p.evaluate(() => document.activeElement.matches('.letter'))) await p.locator('.letter').first().focus(); const before = await p.locator('.letter').count(); await p.keyboard.press('Enter')
+    if (await p.locator('.letter').count() === before) await p.keyboard.press('Tab'); else assert.ok(await p.evaluate(() => document.activeElement.matches('.letter, .bottom button.main')), 'focus stays in the question') }
+})
+
 test('a reading lesson has no Latin letters for someone who wants no English', async t => {
   const p = await person(t, SMALL); await p.goto(U); await p.tap1('हिन्दी'); await p.locator('.pick').first().click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
   await p.goto(U + '/reading/script-0'); await p.locator('.bottom button').waitFor(); assert.deepEqual(await latin(p), []); await p.locator('.bottom button').click(); await p.locator('.choice').first().click(); assert.deepEqual(await latin(p), [])
+  await p.locator('.bottom button').click(); while (!await p.locator('.letter').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }
+  assert.deepEqual(await latin(p), []); await spell(p); assert.deepEqual(await latin(p), [])
 })
 
 const ONLINE = /voice works online/, SILENT = "The voice didn't play. You can read it instead."

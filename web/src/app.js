@@ -729,6 +729,7 @@ async function lesson(id = '') {
   }
   function ask() {
     const t = tasks[0]; if (!t) return end()
+    if (t.kind === 'SPELL') return spell(t)
     const ear = t.kind === 'HEAR' && voice.can(), lang = t.kind === 'HEAR' ? l.written : l.plain, verdict = h('p', { role: 'status' }), after = h('div', { class: 'part' }), face = h('div', { class: 'panel' })
     let picked = null
     const next = button(tr('Next'), () => { tasks.shift(); if (picked !== t.right) tasks.splice(Math.min(3, tasks.length), 0, t); count++; to(ask) }, 'main'); next.disabled = true
@@ -745,6 +746,31 @@ async function lesson(id = '') {
     // With no voice to hear it from, a listening question not yet answered shows the sound instead.
     voiceNotes(() => { if (!ear || picked != null || face.querySelector('.face')) return; question.textContent = tr('Which one is this?'); shown.remove(); question.after(seen()) })
     if (ear) voice.say('lesson', [t.word.line])
+  }
+  /** A word heard, spelt piece by piece. Each right piece joins on, so the word can be seen taking shape. */
+  function spell(t) {
+    const w = t.word, built = h('p', { class: 'face built', role: 'status', lang: LANG[l.written], dir: l.written === 'ur' ? 'rtl' : 'ltr' }, '…'), verdict = h('p', { role: 'status' }), after = h('div', { class: 'part' })
+    let used = 0, slips = 0
+    const next = button(tr('Next'), () => { tasks.shift(); if (slips) tasks.splice(Math.min(3, tasks.length), 0, t); count++; to(ask) }, 'main'); next.disabled = true
+    const tiles = mix(t.tiles).map(x => h('button', { type: 'button', class: 'letter', lang: LANG[l.written], onclick: e => {
+      const tile = e.currentTarget
+      if (x.piece !== t.pieces[used]) {
+        if (!slips++) wrong++
+        for (const b of tiles) b.classList.toggle('wrong', b === tile)
+        verdict.textContent = tr('Not that one yet. Listen for the next sound.'); return
+      }
+      verdict.textContent = ''; built.textContent = t.pieces.slice(0, ++used).join('')
+      for (const b of tiles) b.classList.remove('wrong')
+      tile.remove()
+      const done = used === t.pieces.length
+      if (done) { for (const b of tiles) b.disabled = true; next.disabled = false; web.answered(w.written, !slips); if (slips) after.append(parts(w)); if (voice.can()) voice.say('lesson', [w.line]) }
+      // The button that had the focus has gone.
+      ;(done ? next : tiles.find(b => b.isConnected)).focus({ preventScroll: true })
+    } }, x.face))
+    page({ ...top, progress: 100 * count / (count + tasks.length), bottom: next }, h('div', { class: 'panel' }, quiet('Spell the word'), inScript(l.plain, w.plain, 'face small plain'), inLesson(w.line), built),
+      h('div', { class: 'row letters', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, tiles), verdict, after)
+    voiceNotes()
+    if (voice.can()) voice.say('lesson', [w.line])
   }
   function end() {
     web.finished(s, n)

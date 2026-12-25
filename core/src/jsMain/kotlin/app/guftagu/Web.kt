@@ -131,18 +131,22 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: Script.DEVANAGARI).id
     fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
     private fun Letter.shown() = if (sign) "◌$glyph" else glyph
-    /** A lesson, with its tasks that are answered by picking, or null. Writing by hand and spelling aren't on the web yet. */
+    /** A lesson, with its tasks that are answered by picking or spelling, or null. Writing by hand isn't on the web yet. */
     fun lesson(script: String, index: Int): dynamic {
         val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
         val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
         // The language of the script being learnt, and of what the learner already reads.
         val written = if (s == Script.NASTALIQ) "ur" else "hi"; val plain = if (roman) "ro" else if (s == Script.NASTALIQ) "hi" else "ur"
+        // A vowel sign or mark on its own needs something to sit on.
+        fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
         fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
-            val piece = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
-            json("piece" to piece, "sound" to letter?.plain(roman)) })
+            json("piece" to piece(p), "sound" to letter?.plain(roman)) })
         val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
-        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE && it.kind != ReadTask.Kind.SPELL }.data { t ->
+        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE }.data { t ->
             val w = t.word
+            // Spelt from its pieces and two that don't belong.
+            if (t.kind == ReadTask.Kind.SPELL) return@data json("kind" to t.kind.name, "word" to word(w!!), "pieces" to Reading.pieces(w.written(s)).toTypedArray(),
+                "tiles" to Reading.tiles(w, lessons, l.index).data { json("piece" to it, "face" to piece(it)) })
             val options = if (w == null) Reading.sounds(t.letter!!, lessons.flatMap { it.letters }).map { it.plain(roman) }
                 else Reading.lookAlikes(w, s, all).map { if (t.kind == ReadTask.Kind.READ) it.plain(s, roman) else it.written(s) }
             json("kind" to t.kind.name, "face" to (w?.written(s) ?: t.letter!!.shown()), "right" to (if (w == null) t.letter!!.plain(roman) else if (t.kind == ReadTask.Kind.READ) w.plain(s, roman) else w.written(s)),
