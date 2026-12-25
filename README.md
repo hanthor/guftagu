@@ -14,9 +14,9 @@ Both install the same signed app, so you can switch between them and keep your p
 
 ## What's in it
 
-**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level, and a sentence says why today's recording was chosen.
+**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then puts together a few things to do, chosen for that learner and that day: what is about to be forgotten, a recording that fits, and kinds of practice they have not had lately. Each says why it is there and can be swapped for something else. Your ratings move the level, and a sentence says why today's recording was chosen.
 
-**The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
+**The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today draws on the unit you are in. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
 
@@ -30,7 +30,9 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, Real voices, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves", or to send votes if you turn those on. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
-**One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today every other day, and the Library lists every question your downloads can answer.
+**Practise with someone** (Library, Speaking): a learner and somebody who speaks the language share one phone. The helper needs no English and the learner may know nothing yet: they point at pictures, follow simple commands, name things and then talk. See [the plan](docs/practise-with-someone.md).
+
+**One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and the Library lists every question your downloads can answer.
 
 **Your listening shelf:** recordings you've finished play one after another while you walk or cook, recent ones most. They go on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 

@@ -28,7 +28,7 @@ class ScreensTest {
     @Before fun pastWelcome() { slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; shot("welcome")
         ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled()
         tap("Comfortable"); for (i in 1..4) { tap("Next"); shot("welcome-$i") }
-        tap("Start") }
+        tap("No, don't share"); tap("Start") }
 
     private fun tap(text: String) {
         val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
@@ -139,6 +139,9 @@ class ScreensTest {
 
     /** From an empty library to one tap, with practice going on while the packs arrive, and one place removed again. */
     @Test fun downloadingPlaces() {
+        ui.waitUntil(5000) { has("Your recordings are waiting for Wi-Fi.") }; shot("today-waiting")
+        // As if they had said "Not now" in the welcome, which asked for everything while there was no connection.
+        ui.waitUntil(5000) { !app.downloads.running }; app.downloads.stop(app.downloads.left); app.store.update { it.copy(askedMore = false) }; ui.waitForIdle()
         val hold = java.util.concurrent.CountDownLatch(1)
         val zips = listOf("luck" to "Lucknow", "luck-2" to "Lucknow", "hyd" to "Hyderabad").mapIndexed { i, (id, place) -> "$id.zip" to (id to place to PacksTest.numbered(id, place, i)) }.toMap()
         app.fetch = { url ->
@@ -335,9 +338,11 @@ class ScreensTest {
     @Test fun aDayWithInterruptions() {
         ui.runOnUiThread { app.today = { 20810 } }; ui.activityRule.scenario.recreate(); ui.waitForIdle()   // a day with a story; they come every other day
         tap("Start today's practice"); assertTrue(has("New phrase")); tap("Show meaning"); tap("Good"); back()
-        assertTrue("back between tasks; some days have four", has("0 of 5 done") || has("0 of 4 done")); shot("day"); tap("Not this one today"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
+        assertTrue("back between tasks; some days have four", has("0 of 5 done") || has("0 of 4 done")); shot("day"); tap("Something else instead"); assertTrue(has("Learn to read")); assertFalse(has("After that") && has("Recall"))
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue("still past recall after turning the phone", has("Lesson 1")); tap("Begin"); assertTrue(has("Start reading")); back()
-        while (has("Not this one today")) tap("Not this one today"); assertTrue(has("Finish")); assertFalse("nothing was done", app.store.finished.isNotEmpty())
+        // What they turn down goes, something of another kind comes, and it's the same after they come back.
+        val seen = mutableSetOf<String>(); repeat(8) { val now = app.store.offer!!.items.first { !Guide.done(app.content, app.store, it) }.key; assertTrue("$now came back", seen.add(now)); tap("Something else instead") }; shot("day-else")
+        val left = app.store.offer; ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals(left, app.store.offer); assertFalse("nothing was done", app.store.finished.isNotEmpty())
     }
 
     @Test fun holdingAWordOutsideRecordings() {
@@ -372,7 +377,7 @@ class ScreensTest {
         ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
         val p = Course.plan(app.content, app.packs.clips, app.store); assertEquals(Why.PLACE, p.why.why); assertEquals("Ayodhya", p.clip.sub)
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); tap("Today"); ui.onNodeWithText(p.clip.name!!.en, substring = true).performScrollTo(); shot("today-why")
-        tap("Start today's practice"); back(); while (!has("Why this one?")) tap("Not this one today"); assertTrue(has("Someone from Ayodhya, the place you chose.")); shot("day-why")
+        tap("Start today's practice"); back(); while (!has("Why this one?")) tap("Something else instead"); assertTrue(has("Someone from Ayodhya, the place you chose.")); shot("day-why")
         tap("Begin"); assertTrue(has("Someone from Ayodhya, the place you chose.")); assertTrue(has(p.clip.name!!.en)); shot("clip-why")
     }
 

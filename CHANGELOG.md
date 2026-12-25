@@ -1,5 +1,30 @@
 # Changes
 
+## 1.27
+
+- **Practise with someone.** Sit down with a teacher, a friend or a relative, and the app tells each of you what to do: point at pictures, do what is said, name things, then talk. It's in the Library under Speaking, and on Today for beginners.
+- **Neither of you needs the other's language.** All that the helper reads, hears and taps is in Hindi or Urdu. A learner who knows nothing yet meets each word first, with its picture and meaning.
+- **The app remembers which words you knew** and brings the others back. Nothing about your helper is recorded or kept.
+
+## 1.26
+
+- **The app works out which words you know,** one by one, from what you follow, what stops you, what you look up and what you remember. Progress shows how many, and which ones you're learning now.
+- **Recordings with words you're learning come up more,** so you hear them again from other people.
+- **Your level follows from your answers with a proper model** (item response theory). Doing badly on something easy, or well on something hard, says more than what was to be expected.
+- **How hard a recording is comes from learners, too,** once enough people share their answers: if strong learners struggle with it, it's hard.
+- **Hear it again in 2 days, next week, or not at all.** Say so after a recording, and it comes back on that day.
+- **Sharing your answers is asked once, at the start.** Nothing is sent unless you say yes, and you see what is sent first.
+
+## 1.25
+
+- **Today is put together for you, afresh each day.** Everything in the app is weighed by what you need now: phrases about to slip away, a skill you've left alone, what stops you in recordings, what you tend to finish, and what goes with the day's recording. The best that fit into your usual time make the day, so no two weeks are alike.
+- **Each thing says why it's there,** and about how long the day will take.
+- **Something else instead.** Turn a suggestion down and another takes its place. The app remembers, and offers less of what you never do.
+- **How hard a recording is now goes by how fast it's spoken, how clear it is and how rare its words are,** measured for each of them. A long one is no longer called hard for being long. If speed is what stops you, it counts for more.
+- **All the recordings, from the start.** The welcome offers to download everything (about 490 MB), and that is what happens unless you choose otherwise. You can begin at once while they arrive, and on mobile data they wait for Wi-Fi.
+- Lists say where someone speaks fast or slowly, or is hard to make out.
+- Recordings vary more from day to day in theme, place and speaker, and keep to what you like about half the time.
+
 ## 1.24
 
 - **A topic lists everything in it, straight away.** It used to open with about ten recordings, and the rest were one more tap away. Now the whole list is there, the shortest first, in groups by length, with the search and the choices on top.

@@ -62,7 +62,7 @@ class LibraryTest {
     @Test fun aRowSaysHowHardAndWhatsNew() {
         val aim = Aim(20f, 1500, content.common)
         assertEquals(Fit.EASY, aim.fit(lib("a", seconds = 10f, rank = 50))); assertEquals(Fit.RIGHT, aim.fit(lib("b", seconds = 20f, rank = 1300)))
-        assertEquals(Fit.STRETCH, aim.fit(lib("c", seconds = 20f, rank = 2000))); assertEquals(Fit.HARD, aim.fit(lib("d", seconds = 20f, rank = 5000))); assertEquals(Fit.HARD, aim.fit(lib("e", seconds = 200f, rank = 50)))
+        assertEquals(Fit.STRETCH, aim.fit(lib("c", seconds = 20f, rank = 2000))); assertEquals(Fit.HARD, aim.fit(lib("d", seconds = 20f, rank = 5000))); assertEquals(Fit.EASY, aim.fit(lib("e", seconds = 200f, rank = 50)), "length alone isn't hard"); assertFalse(aim.suits(lib("e", seconds = 200f, rank = 50)), "but too long for today")
         val new = aim.news(lib("d", rank = 5000)); assertEquals(2, new.size); assertTrue(new.all { content.common.getValue(Content.words(it.ur)[0]) >= 1350 }); assertTrue(aim.news(lib("a", rank = 50)).isEmpty())
         content.clips.forEach { c -> Aim(20f, 800, content.common).news(c).forEach { assertTrue(it.hi.isNotBlank() && it.ro.isNotBlank(), "$it in ${c.id}") } }
     }
@@ -87,11 +87,11 @@ class LibraryTest {
 
     /** The sentence about today's recording must be true. */
     @Test fun everyReasonIsTrue() {
-        val l = (0..59).map { lib("x$it", listOf("Cooking", "Health", "Travel")[it % 3], 15f + it, 100 + it * 20) }; var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = 2, interests = setOf("Food")) }; val seen = mutableSetOf<Why>()
+        val l = (0..59).map { lib("x$it", listOf("Cooking", "Health", "Travel")[it % 3], 15f + it, 100 + it * 20) }; var day = 1L; val s = Store(null, { day }) {}; s.update { it.copy(level = 2, interests = setOf("Food"), unit = content.course.first { u -> "Travel" in u.topics }.id) }; val seen = mutableSetOf<Why>()
         repeat(50) { val p = Course.plan(content, l, s); val c = p.clip; seen += p.why.why; assertEquals(c, p.why.clip)
             when (p.why.why) { Why.INTEREST -> { assertEquals("Food", p.why.interest); assertTrue("food" in c.about) }
                 Why.UNIT -> assertTrue(c.id in p.unit!!.clips || c.title in p.unit!!.topics); Why.LEVEL, Why.PLACE -> assertTrue(Ladder.aim(content, l, s).suits(c)); Why.AGAIN, Why.REST -> assertTrue("clip:${c.id}" in s.finished)
-                Why.STRETCH -> assertFalse(Ladder.aim(content, l, s, reach = false).suits(c)); Why.NEAREST -> {} }
+                Why.WORDS -> assertTrue(p.why.interest.isNotEmpty()); Why.STRETCH -> assertFalse(Ladder.aim(content, l, s, reach = false).suits(c)); Why.NEAREST -> {} }
             s.rate(c.id, if (it % 7 == 3) Felt.HARD else Felt.RIGHT, 1, 1); s.finish("clip:${c.id}"); day++ }
         assertTrue(Why.INTEREST in seen && Why.UNIT in seen, seen.toString())
     }

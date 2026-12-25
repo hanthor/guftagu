@@ -52,7 +52,7 @@ test('themes, and searching in any script', async t => {
   const secs = await p.locator('main li .card > .quiet').evaluateAll(l => l.map(e => e.textContent.split(' · ')[0].split(':')).map(([m, s]) => m * 60 + +s)); assert.deepEqual(secs, [...secs].sort((a, b) => a - b))
   if (packs) { await p.tap1('Over 90 s'); const long = await many(); assert.ok(long > 0 && long < whole); assert.equal(await p.locator('main h2').count(), 1); await p.shot('31-theme-long'); await p.getByRole('button', { name: /Over 90 s$/ }).click(); assert.equal(await many(), whole)
     // Back from one far down the list, to where it was.
-    const far = p.locator('main li a').nth(80); await far.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const id = await far.getAttribute('href'), y = await p.evaluate(() => scrollY); await far.click(); await p.waitForURL('**' + id); await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/theme/food'); await p.waitForTimeout(300); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 400, 'back to the same place') }
+    const far = p.locator('main li a').nth(80); await far.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const id = await far.getAttribute('href'), y = await p.evaluate(() => scrollY); await far.click(); await p.waitForURL('**' + id); await p.getByRole('link', { name: 'Back', exact: true }).click(); await p.waitForURL('**/theme/food'); await p.waitForTimeout(300); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 400, 'back to the same place') }
   const got = {}
   for (const q of ['paani', 'पानी', 'پانی']) {
     await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); const all = await p.locator('[role=status]').first().textContent(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.waitForFunction(all => { const n = document.querySelector('[role=status]')?.textContent; return n && n !== all }, all); await p.locator('main li').first().waitFor()
@@ -67,7 +67,7 @@ test('themes, and searching in any script', async t => {
   await p.getByRole('searchbox').fill('ghar'); await p.waitForFunction(n => { const now = document.querySelector('[role=status]')?.textContent; return now && now !== n }, got.paani); assert.equal(await p.evaluate(() => window.blinks), 0)
   // By title, and back to the same list afterwards.
   await p.getByRole('searchbox').fill('restaurant'); await p.getByText('Calling a restaurant').first().waitFor(); await p.getByText('Calling a restaurant').first().click(); await p.waitForURL('**/r/order')
-  await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/all?q=restaurant'); await p.getByText('Calling a restaurant').first().waitFor()
+  await p.getByRole('link', { name: 'Back', exact: true }).click(); await p.waitForURL('**/all?q=restaurant'); await p.getByText('Calling a restaurant').first().waitFor()
 })
 
 test('a shared link opens its recording for someone new', async t => {
@@ -146,7 +146,7 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
   await p.shot('60-laptop-welcome'); await to('Getting by'); await to('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); await to('Skip ahead'); await to('Answer the questions')
   while (await p.locator('.choice').count()) { const c = await p.locator('.choice').first().textContent(); await to(c); await to((await p.locator('.bottom button').textContent())) }
   await to('Just right'); await p.locator('.say .icon').first().focus(); await p.keyboard.press('Enter'); await p.keyboard.press('Tab'); assert.equal(await p.evaluate(() => document.activeElement.className), 'w'); await p.shot('61-laptop-text'); await p.keyboard.press('Enter')
-  await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); await p.locator('dialog .panel', { hasText: 'shows respect after a name' }).waitFor(); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
+  await p.locator('dialog mark').first().waitFor({ timeout: 8000 }); /* Whichever word comes first, it is explained in English. */ await p.waitForFunction(() => [...document.querySelectorAll('dialog .panel')].some(x => /[a-z]{2,}/.test(x.textContent)), null, { timeout: 8000 }); await p.shot('62-laptop-word'); await p.keyboard.press('Escape'); await p.locator('dialog').waitFor({ state: 'detached' })
 })
 
 // ---- The word being said. What is marked is compared with the files of times, read here on their own.
