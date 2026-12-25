@@ -44,6 +44,13 @@ for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', '
   for (const [at, name] of [['/', 'home'], ['/theme/food', 'theme'], ['/all', 'all'], ['/you', 'settings'], ['/r/nothing', 'lost']]) { await p.goto(U + at); await p.locator('main').locator('.card, .panel, .button').first().waitFor(); await clean(`27-${n}-${name}`) }
 })
 
+test('the first screen turns to Hindi or Urdu at once, without waiting for the rest of the texts', async t => {
+  const p = await person(t); let let_go; const held = new Promise(ok => { let_go = ok }); await p.context().route('**/a/urdu-*', async r => { await held; await r.continue() })
+  await p.goto(U); await p.waitForFunction(() => performance.getEntriesByType('resource').some(e => /titles-/.test(e.name) && e.responseEnd)); await p.waitForTimeout(500)
+  for (const [app, script] of [['हिन्दी', /[\u0900-\u097f]/], ['اردو', /[\u0600-\u06ff]/]]) { await p.tap1(app); assert.match(await p.locator('h1').innerText(), script); assert.deepEqual((await latin(p)).filter(x => !/^English$|^Language/.test(x)), []) }
+  await p.locator('.pick').first().click(); assert.deepEqual(await latin(p), []); let_go(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); assert.deepEqual(await latin(p), [])
+})
+
 test('themes, and searching in any script', async t => {
   const p = await person(t); await begin(p); await p.goto(U); await p.locator('a[href^="/theme/"]').first().waitFor()
   await p.locator('a[href="/theme/food"]').click(); await p.locator('main li').first().waitFor(); await p.shot('30-theme', true)

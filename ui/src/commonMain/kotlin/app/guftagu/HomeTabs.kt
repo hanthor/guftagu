@@ -174,6 +174,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                     else tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, "Words you already know by ear, a few letters at a time. No reading needed to start.") }
             Act.HEAR, Act.AGAIN -> env.clip(id)?.let { x -> task(if (i.kind == Act.HEAR) "Real voices" else "Hear it again", called(x), clock(x.seconds) + " · " + tr(x.sub), "") }
             Act.VOICES -> c.prompts.find { it.id == id }?.let { task("One question, several voices", null, env.gist(env.you(it.line)), "Hear how different people answer it, then answer it yourself") }
+            Act.BOOK -> c.books.find { it.id == id }?.let { task("Picture book", it.title, it.sub, "Look and listen. The pictures tell you what the words mean.") }
             Act.STORY -> c.allStories.find { it.id == id }?.let { task("Listen and read", it.title, it.sub, "Listen first, and then see how it's written.") }
             Act.CONVERSE -> c.dialogues.find { it.id == id }?.let { task("Converse", it.title, it.sub, "Answer aloud before you look. That's what makes it stick.") }
             Act.SPEAK -> c.topics.getOrNull(id.toInt())?.let { task("Speak at length", null, env.gist(it.line), "The same story three times, so that it comes more easily.") }
@@ -432,7 +433,9 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
                 append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.\n\nThe longer stories are from ")
                 withLink(LinkAnnotation.Url("https://storyweaver.org.in")) { append("Pratham Books' StoryWeaver") }
-                append(", under the same licence. Each one names its writer and translators, and says what was changed.")
+                append(", under the same licence. Each one names its writer and translators, and says what was changed.\n\nThe picture books are from ")
+                withLink(LinkAnnotation.Url("https://globalstorybooks.net")) { append("Global Storybooks") }
+                append(" and the African Storybook, each under the Creative Commons licence it names. Urdu by Samrina Sana, read aloud by Sadia Shad.")
             }, style = MaterialTheme.typography.bodyMedium)
             if (!env.settings.urduOnly) FromWiktionary()
         }

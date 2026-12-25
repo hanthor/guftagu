@@ -139,6 +139,10 @@ To add a show, use its official page, check the link opens, and say honestly how
 - **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
 - **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
 
+## Picture books and videos for beginners
+
+What is there for people who know little or nothing yet, where it comes from and what to add next: [comprehensible-input.md](comprehensible-input.md).
+
 ## More sources, and more languages
 
 **IndicVoices has given most of what it can** for these places. The next source is Vaani. UrduSpeech is no use to us even where it claims an open licence, because its sound was taken from YouTube and television. The commercial Hindi sets sold for speech recognition aren't open.
