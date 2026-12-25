@@ -76,4 +76,3 @@ export async function begin(p, level = /^Just starting/, tick = []) {
   for (const x of tick) await p.getByLabel(x).check()
   await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
 }
-

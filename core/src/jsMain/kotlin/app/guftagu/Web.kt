@@ -181,18 +181,22 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private fun due() = Queue.build(content, store.memory.filterKeys { it.endsWith(":${Mode.WORD.tag}") }, emptySet(), store.log().fresh, set.newPerDay, store.day(), kept = store.kept).filter { it.mode == Mode.WORD }
     fun dueWords(): Array<Any?> = due().data { it.phrase.id }
     private fun shown(k: Kept): dynamic { val m = store.memory[k.card]; val today = store.day(); val cue = k.cue(m, today)
-        val back = when { m == null && k.day >= today -> tongue.say("Comes back tomorrow"); m == null -> tongue.say(if (set.newPerDay == 0) "Waiting: new cards are turned off in Progress" else "Waiting for its turn in Recall")
+        val off = m == null && set.newPerDay == 0
+        val back = when { off -> tongue.say("Waiting: new cards are turned off. You can turn them on in My words."); m == null && k.day >= today -> tongue.say("Comes back tomorrow"); m == null -> tongue.say("Waiting for its turn in Recall")
             m.due <= today -> tongue.say("Ready in Recall"); m.due == today + 1 -> tongue.say("Comes back tomorrow"); else -> tongue.say("Comes back in %d days", m.due - today) }
-        return json("id" to k.id, "word" to k.word.data(), "line" to k.line.data(), "clip" to k.clip, "meaning" to k.meaning, "back" to back,
-            "own" to if (cue == Cue.OWN) k.own?.text else null, "gap" to if (cue == Cue.OWN) k.gap() else null,
+        return json("id" to k.id, "word" to k.word.data(), "line" to k.line.data(), "clip" to k.clip, "meaning" to k.meaning, "back" to back, "off" to off,
+            // A sentence that was only recorded isn't here: recordings stay out of backups.
+            "own" to if (cue == Cue.OWN) k.own?.text?.ifBlank { null } else null, "gap" to if (cue == Cue.OWN) k.gap() else null,
             "days" to Grade.entries.data { (Fsrs.review(m, it, today).due - today).toInt() }) }
     /** The newest first. */
     fun keptWords(): Array<Any?> = store.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).data { shown(it) }
     fun kept(word: dynamic): dynamic = store.kept[Kept.id(line(word))]?.let { shown(it) }
     /** Where the line a word was met in is said, if that was in a recording whose text is here. */
     fun source(id: String): dynamic = store.kept[id]?.let { k -> Examples.source(k, clips[k.clip]?.takeIf { it.id !in away }) }?.let { json("start" to it.segment.start, "end" to it.segment.end) }
-    /** [grade] is from 0, again, to 3, easy. A word that was forgotten may be graded once more on the same day. */
-    fun grade(id: String, grade: Int) { store.kept[id]?.let { store.grade(Card(it.phrase, Mode.WORD, it.card !in store.memory), Grade.entries[grade]) } }
+    /** [grade] is from 0, again, to 3, easy. One that was missed is asked again the same day, so the word needn't still be due. */
+    fun grade(id: String, grade: Int) { val k = store.kept[id] ?: return; val g = Grade.entries[grade]; val words = aim.words
+        store.grade(Card(k.phrase, Mode.WORD, k.card !in store.memory), g); Lexicon.recalled(store, content.common, k.word, g, words) }
+    fun newCardsOn() = store.update { it.copy(newPerDay = Settings().newPerDay) }
 
     // ---- Recordings.
     private val away get() = store.away
