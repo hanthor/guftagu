@@ -1547,7 +1547,7 @@ Try again | پھر کوشش کیجیے | फिर कोशिश कीजि�
 You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
 Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
 There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
-Writing by hand, speaking practice and reminders. You can take your progress along with a backup. | ہاتھ سے لکھنا، بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | हाथ से लिखना, बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Speaking practice and reminders. You can take your progress along with a backup. | بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
 Cards ready: %d | دہرانے کو تیار کارڈ: %d | दोहराने को तैयार कार्ड: %d
 Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
 You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
