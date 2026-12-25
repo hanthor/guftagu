@@ -139,6 +139,9 @@ class ScreensTest {
 
     /** From an empty library to one tap, with practice going on while the packs arrive, and one place removed again. */
     @Test fun downloadingPlaces() {
+        ui.waitUntil(5000) { has("Your recordings are waiting for Wi-Fi.") }; shot("today-waiting")
+        // As if they had said "Not now" in the welcome, which asked for everything while there was no connection.
+        ui.waitUntil(5000) { !app.downloads.running }; app.downloads.stop(app.downloads.left); app.store.update { it.copy(askedMore = false) }; ui.waitForIdle()
         val hold = java.util.concurrent.CountDownLatch(1)
         val zips = listOf("luck" to "Lucknow", "luck-2" to "Lucknow", "hyd" to "Hyderabad").mapIndexed { i, (id, place) -> "$id.zip" to (id to place to PacksTest.numbered(id, place, i)) }.toMap()
         app.fetch = { url ->
