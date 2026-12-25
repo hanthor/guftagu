@@ -1,6 +1,9 @@
 import re
+import shutil
 
 import linestocheck as c
+
+CORE = 'core/src/commonTest/kotlin/app/guftagu/'
 
 
 def texts(name, kinds, only=None):
@@ -48,3 +51,46 @@ def test_removing_a_line_says_which_tests_it_fails():
     for path in ('core/src/commonTest/kotlin/app/guftagu/RealTest.kt', 'core/src/commonTest/kotlin/app/guftagu/MakeTest.kt',
                  'app/src/test/java/app/guftagu/RealTest.kt', 'app/src/test/java/app/guftagu/MakeTest.kt'):
         assert (c.ROOT / path).exists() and path in how, path
+
+
+def copy(tmp_path, monkeypatch):
+    """The files the sheet is made from, in a folder of their own, for a test to change."""
+    for path in ('app/src/main/assets/real.txt', 'app/src/main/assets/make.txt', 'library/catalog.json', 'library/titles.txt', CORE + 'RealTest.kt', CORE + 'MakeTest.kt'):
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(c.ROOT / path, tmp_path / path)
+    monkeypatch.setattr(c, 'ROOT', tmp_path)
+    monkeypatch.setattr(c, 'ASSETS', tmp_path / 'app/src/main/assets')
+
+    def want(test, pattern, *numbers):
+        """Changes the numbers that [pattern]'s groups find in a core test."""
+        text = (tmp_path / CORE / test).read_text(encoding='utf8')
+        found = re.search(pattern, text)
+        for i in range(len(numbers), 0, -1):
+            text = text[:found.start(i)] + str(numbers[i - 1]) + text[found.end(i):]
+        (tmp_path / CORE / test).write_text(text, encoding='utf8')
+    return want
+
+
+def test_the_sheet_follows_the_numbers_the_tests_want(tmp_path, monkeypatch):
+    want = copy(tmp_path, monkeypatch)
+    sizes = {id: len(found) for id, _, found in c.talk()}
+    least = min(sizes.values()) - 1
+    want('RealTest.kt', r'lines\.size >= (\d+)', least)
+    want('MakeTest.kt', r'assertEquals\((\d+), m\.steps\.size\); assertEquals\((\d+), m\.slips\.size\)', 17, 15)
+    how = section('For whoever corrects or removes a line')
+    assert f'at least {least} phrases' in how
+    assert 'expect 17 steps and 15 slips' in how
+    # Every set has more than the test wants, so none is named as unable to lose a phrase.
+    assert 'No set is down to that now' in how
+    for id in sizes:
+        assert (f'`{id}`' in how) == (id == 'no'), id
+    want('RealTest.kt', r'lines\.size >= (\d+)', max(sizes.values()))
+    how = section('For whoever corrects or removes a line')
+    for id in sizes:
+        assert f'`{id}`' in how, id
+
+
+def test_the_recordings_check_can_be_run_as_written():
+    how = section('For whoever corrects or removes a line')
+    for said in ('pack zips', 'absolute path', '"*LearnerTest.twoMonths"', '"*RealLinesTest"', '`installed`', '--rerun', 'Devanagari'):
+        assert said in how, said

@@ -19,11 +19,11 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 Then run `python3 tools/library/linestocheck.py` to make this sheet again. The app's tests count and quote some of these lines, so change them in the same go:
 
-- **Removing a phrase.** `core/src/commonTest/kotlin/app/guftagu/RealTest.kt` wants at least 3 phrases in every set. The sets `greet`, `again`, `end` have no more than that now, so put another phrase in its place or lower the number (the app itself shows a set with two).
-- **The set `no`.** `app/src/test/java/app/guftagu/RealTest.kt` steps through its four phrases, and expects something said before the first.
+- **Removing a phrase.** `core/src/commonTest/kotlin/app/guftagu/RealTest.kt` wants at least 3 phrases in every set. Sets with no more than that now: `greet`, `again`, `end`. For such a set, put another phrase in its place or lower the number, though not below 2: the app leaves out a set with fewer.
+- **The set `no`.** `app/src/test/java/app/guftagu/RealTest.kt` counts its phrases, steps through them, and expects something said before the first.
 - **Removing a step or slip.** `core/src/commonTest/kotlin/app/guftagu/MakeTest.kt` and `app/src/test/java/app/guftagu/MakeTest.kt` expect 8 steps and 6 slips.
-- **Correcting.** Both `MakeTest.kt` files expect some of the lesson's wording, such as every "Say it" answer ending in "raha hoon" or "rahi hoon". The core `RealTest.kt` wants what was said before to end near where its phrase starts.
-- **Against the recordings.** `RealLinesTest` compares each phrase's text and times with the recording's own transcript. It only does so when `GUFTAGU_PACKS` points to the downloaded packs, so run it that way after a change.
+- **Correcting.** Both `MakeTest.kt` files expect some of the lesson's wording, such as every "Say it" answer ending in "raha hoon" or "rahi hoon". The core `RealTest.kt` wants what was said before to end near where its phrase starts. `core/src/jvmTest/kotlin/app/guftagu/DictionaryTest.kt` wants nearly every Urdu word of the phrases and the lesson to be in the app's dictionary.
+- **Against the recordings.** `RealLinesTest` compares the Devanagari text and the times of each phrase, and of what was said before it, with the recording's own transcript. It doesn't check the Urdu, roman or English. It only runs when `GUFTAGU_PACKS` gives the absolute path of a folder of pack zips: download every pack that `real.txt` names, from its `url` in `library/catalog.json`. `RealLinesTest` doesn't open the zips, so first run `gradle :app:testDebugUnitTest --tests "*LearnerTest.twoMonths" --rerun`, which unpacks them into `installed` inside that folder. Then run `gradle :app:testDebugUnitTest --tests "*RealLinesTest" --rerun`. After adding or updating a zip, delete `installed` and unpack again.
 
 ## Keep the talk going
 
