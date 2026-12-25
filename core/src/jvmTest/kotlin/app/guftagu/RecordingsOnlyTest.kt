@@ -8,20 +8,51 @@ class RecordingsOnlyTest {
     private fun read(name: String) = javaClass.getResource("/${Language.folder("bn")}/$name")?.readText() ?: error("no $name")
     private val content = Content(::read)
 
+    private val clip = content.clips.single()
+    private val line = clip.segments.single().line
+    private val dictionary by lazy { Dictionary(read("dictionary/words.tsv")) }
+
     @Test fun itsRecordingsLoad() {
-        val clip = content.clips.single()
         assertEquals("t1", clip.id)
-        assertTrue(clip.segments.single().beats.isNotEmpty())
+        assertEquals("", line.hi)
+        // Word times go by the Devanagari words, so without any a line lights up whole.
+        assertEquals("", clip.segments.single().beats)
         assertEquals(Pace(2.5f, 1), content.pace["t1"])
-        assertEquals(mapOf("ہے" to 0, "آزمائش" to 1), content.common)
         assertEquals(emptySet(), content.doubts)
     }
 
-    @Test fun itsWordHelpLoads() {
-        val dictionary = Dictionary(read("dictionary/words.tsv"))
-        val word = Line("آزمائش", "परीक्षा", "porikkha", "")
-        val meaning = Meanings.of(word, content.clips.single().segments.single().line, content, Words(""), dictionary = dictionary)
+    @Test fun itsWordsAreSplitAndLevelled() {
+        assertEquals(listOf("এটা", "বড়", "পরীক্ষা"), Content.words(line.ur))
+        // The letter written as one character or as two is the same word.
+        assertEquals(Content.words("বড়"), Content.words("ব\u09DC"))
+        // A joiner inside a word doesn't cut it.
+        assertEquals(listOf("র\u09CDযা"), Content.words("র\u200D\u09CDযা"))
+        assertEquals(3, clip.need(content.common))
+    }
+
+    @Test fun tappingAWordFindsItsMeaning() {
+        val word = Follow.cut(line, line.ur.indexOf("পরীক্ষা") until line.ur.length)
+        assertEquals(Line("পরীক্ষা", "", "porikkha", ""), word)
+        val meaning = Meanings.of(word, line, content, Words(""), dictionary = dictionary)
         assertEquals("test", meaning.found?.part?.senses?.single()?.text)
+    }
+
+    @Test fun theDictionaryFindsItsScript() {
+        listOf("পরীক্ষা", "পরীক্ষা।", "পরী", "পরীক্ষার").forEach { assertEquals("পরীক্ষা", dictionary.search(it).first().found.head.line.ur, it) }
+        assertEquals("বড়", dictionary.search("ব\u09DC").first().found.head.line.ur)
+        assertEquals(listOf("পরীক্ষা"), dictionary.same(dictionary.search("বড়").first().found.head).map { it.line.ur })
+    }
+
+    @Test fun searchFindsItsScript() {
+        val search = Search.clips(content.clips)
+        listOf("পরীক্ষা", "পরী", "ব\u09DC পরীক্ষা").forEach { typed ->
+            val found = search.find(typed).single()
+            assertEquals(0, found.at, typed)
+            assertTrue(found.mark != null, typed)
+        }
+        // The dictionary's forms of a word find it too.
+        val forms = dictionary.forms(dictionary.search("পরীক্ষা").first().found)
+        assertEquals("পরীক্ষা", line.ur.substring(search.find("meaning", listOf(forms)).single().mark!!).trim('।'))
     }
 
     @Test fun itHasNoCourse() {

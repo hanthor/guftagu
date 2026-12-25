@@ -119,14 +119,14 @@ class Search(val docs: List<Doc>) {
 
         private inline fun cut(s: String, word: (Int, Int) -> Unit) {
             var a = -1
-            for (i in 0..s.length) { val gap = i == s.length || s[i].let { it.isWhitespace() || it == '-' || it == '/' || it == '–' || it == '—' || it == '\u200c' || it == ',' || it == '.' }
+            for (i in 0..s.length) { val gap = i == s.length || s[i].let { it.isWhitespace() || it == '-' || it == '/' || it == '–' || it == '—' || it == '\u200c' && !Bengali.joins(s.getOrNull(i - 1), it) || it == ',' || it == '.' }
                 if (gap) { if (a >= 0) word(a, i); a = -1 } else if (a < 0) a = i }
         }
         private fun plain(k: String) = k.replace("़", "")
         /** A word as it's compared. Usually one spelling; a number stays as it is. */
         private fun keys(w: String): List<String> {
             val k = when {
-                w.any { it in '\u0621'..'\u06D3' } -> Dictionary.urKey(w)
+                w.any { it in '\u0621'..'\u06D3' || Bengali.has(it) } -> Dictionary.urKey(w)
                 w.any { it in '\u0900'..'\u0963' } -> plain(Dictionary.hiKey(w))
                 // Before a glide a long a sounds as a short one: chaay, chai.
                 else -> Dictionary.fold(w.lowercase().replace("aa", "a")).ifEmpty { w.filter { it.isDigit() } }

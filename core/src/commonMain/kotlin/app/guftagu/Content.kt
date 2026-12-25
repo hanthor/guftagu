@@ -184,12 +184,14 @@ class Content(read: (String) -> String) {
     companion object {
         /** Recordings shorter than this many seconds teach nothing and aren't listed. */
         const val SHORT = 5f
-        /** The words of a line of Urdu, spelled one way, as in common.txt. */
+        /** The words of a line of Urdu, or of Bengali, spelled one way, as in common.txt. */
         fun words(ur: String): List<String> {
             // Read letter by letter, since looking a word up goes through every line of every recording.
             val out = ArrayList<String>(); val word = StringBuilder()
             for (c in ur) when (c) {
                 in '\u064b'..'\u0655', '\u0670', '\u0640' -> {}   // vowel marks and stretched letters
+                '\u200c', '\u200d' -> if (!Bengali.joins(word.lastOrNull(), c) && word.isNotEmpty()) { out += word.toString(); word.clear() }
+                in '\u0980'..'\u09ff' -> if (Bengali.has(c)) word.append(Bengali.spell(c)) else if (word.isNotEmpty()) { out += word.toString(); word.clear() }
                 '۔', '،', '؟', !in '\u0600'..'\u06ff' -> if (word.isNotEmpty()) { out += word.toString(); word.clear() }
                 'ي' -> word.append('ی'); 'ك' -> word.append('ک'); 'ۂ' -> word.append('ہ'); 'ۓ' -> word.append('ے')
                 else -> word.append(c)

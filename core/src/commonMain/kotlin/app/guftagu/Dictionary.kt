@@ -26,7 +26,7 @@ class Part(val kind: String, val gender: String, val senses: List<Sense>, val hi
     }
 }
 
-/** A headword. [rank] is its place by how often it is said in the recordings. [same] and [near] are the Devanagari headwords of words that mean the same or are related. [ours] is an entry nobody has checked. */
+/** A headword. [rank] is its place by how often it is said in the recordings. [same] and [near] are the headwords, in Devanagari or else in the first script, of words that mean the same or are related. [ours] is an entry nobody has checked. */
 class Headword(val rank: Int, val line: Line, val parts: List<Part>, val same: List<String>, val near: List<String>, val ours: Boolean, twin: Int = 0) {
     /** Its name among the words looked up. [twin] counts the headwords before it that are written the same. */
     val id = "${line.ur}|${line.hi}" + if (twin > 0) "|$twin" else ""
@@ -70,7 +70,7 @@ class Dictionary(file: String) {
                     forms(his).map { it.removePrefix("!") }, forms(urs))
             }
             fun list(s: String) = if (s.isEmpty()) emptyList() else s.split(',')
-            named.getOrPut(c[1]) { rank }
+            named.getOrPut(c[1].ifEmpty { c[0] }) { rank }
             out += Headword(rank, Line(c[0], c[1], c[2].ifEmpty { Roman.of(c[1]) }, ""), parts, list(c[4]), list(c[5]), ours, twins.merge(c[0] + "|" + c[1]))
         }
         heads = out
@@ -90,14 +90,14 @@ class Dictionary(file: String) {
         return if ((' ' in u || ' ' in h) && u.isNotEmpty() && h.isNotEmpty()) find(u.substringBefore(' '), h.substringBefore(' ')) else null
     }
     /** The headword with this [id][Headword.id]. */
-    fun named(id: String) = heads.getOrNull(named[id.split('|').getOrNull(1)] ?: -1)?.takeIf { it.id == id } ?: heads.find { it.id == id }
+    fun named(id: String) = heads.getOrNull(named[id.split('|').let { p -> p.getOrNull(1)?.ifEmpty { p[0] } }] ?: -1)?.takeIf { it.id == id } ?: heads.find { it.id == id }
     fun same(h: Headword) = h.same.mapNotNull { named[it]?.let(heads::get) }.filter { it != h }
     fun near(h: Headword) = h.near.mapNotNull { named[it]?.let(heads::get) }.filter { it != h }
     /** Words for the same thing that a learner is likelier to know: said more often, or among the few thousand said most. */
     fun simpler(h: Headword) = same(h).filter { it.rank < maxOf(h.rank, EVERYDAY) }.take(3)
 
     /** Every spelling of [f]'s word, to look for it in what people say. */
-    fun forms(f: Found): Forms = f.part.let { p -> Forms((p.ur + urKey(f.head.line.ur)).toSet(), (p.hi + hiKey(f.head.line.hi)).toSet()) }
+    fun forms(f: Found): Forms = f.part.let { p -> Forms((p.ur + urKey(f.head.line.ur)).toSet(), (p.hi + hiKey(f.head.line.hi)).filter { it.isNotEmpty() }.toSet()) }
 
     // ---- Search. Everything that can be worked out beforehand is, so that each letter typed only looks things up.
     private class Key(val sound: String, val bones: String, val glosses: List<List<String>>) { val open = open(sound) }
@@ -182,14 +182,15 @@ class Dictionary(file: String) {
         private val OTHER_HI = Regex("[^\u0900-\u0963 ]")
         private val UR = "يىكهةۂۀۓئؤأإ".toList().zip("ییکہہہہےیواا".toList()).toMap()
         private val LATIN = Regex("[a-z0-9_]+")
-        private fun isUrdu(c: Char) = c in '\u0600'..'\u06FF'
+        /** Whether [c] is of the first script of a line. */
+        private fun isUrdu(c: Char) = c in '\u0600'..'\u06FF' || Bengali.has(c)
         private fun isHindi(c: Char) = c in '\u0900'..'\u097F'
         private val HALF = Regex("[ङञणनम]्(?=[कखगघचछजझटठडढतथदधपफबभ])")
         private val BUILT = "\u0958\u0959\u095A\u095B\u095C\u095D\u095E\u095F\u0929\u0931\u0934".toList().zip("कखगजडढफयनरळ".toList()).toMap()
 
-        /** Urdu spelled one way. The same rules as ur_key in dictionary.py. */
+        /** Urdu spelled one way. The same rules as ur_key in dictionary.py, which makes no Bengali: that is kept here too, spelled as [Bengali.spell] has it. */
         fun urKey(s: String): String = buildString(s.length) {
-            for (c in if ('\u0653' in s) s.replace("ا\u0653", "آ") else s) if (c !in '\u064b'..'\u0670') { val k = UR[c] ?: c; if (k in '\u0621'..'\u06d3' || k == ' ') append(k) }
+            for (c in if ('\u0653' in s) s.replace("ا\u0653", "آ") else s) if (c !in '\u064b'..'\u0670') { val k = UR[c] ?: c; if (k in '\u0621'..'\u06d3' || k == ' ') append(k) else if (Bengali.has(k)) append(Bengali.spell(k)) }
         }.trim()
         /** Devanagari spelled one way. The same rules as hi_key in dictionary.py. */
         fun hiKey(s: String): String {

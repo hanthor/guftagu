@@ -4,7 +4,7 @@ import kotlin.math.abs
 
 /** Finds the word being spoken in a line's other scripts, which divide words differently: आपका is آپ کا. */
 object Follow {
-    private val GROUPS = listOf("kqकخقکخ", "gगغگ", "cचछچ", "jzजझجذزضظ", "tटठतथتطٹ", "dडढदधدڈڑ", "nनणंँنں", "pfपफپف", "bबभب", "mमم", "rरر", "lलل", "sशषसسشصث")
+    private val GROUPS = listOf("kqकخقکخকখ", "gगغگগঘ", "cचछچচছ", "jzजझجذزضظজঝয", "tटठतथتطٹটঠতথৎ", "dडढदधدڈڑডঢদধ", "nनणंँنںনণঙঞংঁ", "pfपफپفপফ", "bबभبবভ", "mमمম", "rरرরৰ", "lलلল", "sशषसسشصثশষস")
     private val CLASS = GROUPS.flatMapIndexed { i, g -> g.map { it to 'a' + i } }.toMap()
     /** A word's consonants, alike in every script. */
     private fun bones(w: String) = w.lowercase().mapNotNull { CLASS[it] }.joinToString("")
