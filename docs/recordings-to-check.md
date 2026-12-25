@@ -2,7 +2,7 @@
 
 132 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
 
-**To check one:** listen to all of it in the app (search for its title). If it is fair, kind and suitable for a learner of any background, remove the `!` after its tag in [`library/titles.txt`](../library/titles.txt), raise the version in the first line, and run `python3 tools/library/titles.py stamp library/catalog.json`. If it isn't, leave the `!` there.
+**To check them:** run `python3 tools/library/titles.py listen <folder of packs> <out folder>` and open `index.html` there in Firefox or Chrome. It works offline. Listen to all of each recording, then choose clear (it is fair, kind and suitable for a learner of any background) or keep, with a reason. Export the decisions, in as many batches as you like, and apply each with `python3 tools/library/titles.py apply decisions.txt`. That removes the `!` from what was cleared, saves the reasons in [`library/kept.txt`](../library/kept.txt), raises the version in [`library/titles.txt`](../library/titles.txt) if anything was cleared, and stamps `library/catalog.json`. Then make this list again.
 
 This list is made by `titles.py waiting`. Don't edit it by hand.
 
