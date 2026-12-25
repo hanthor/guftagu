@@ -359,8 +359,8 @@ class ScreensTest {
 
     /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
     @Test fun aDayWithInterruptions() {
-        ui.runOnUiThread { for (d in 20806L..20809L) app.store.days[d] = DayLog(reviews = 1, seconds = 900); app.today = { 20810 } }; ui.activityRule.scenario.recreate(); ui.waitForIdle()   // a day with a story; they come every other day
-        tap("Start today's practice"); assertTrue(has("New phrase")); tap("Show meaning"); tap("Good"); back()
+        ui.runOnUiThread { for (d in 20806L..20809L) app.store.days[d] = DayLog(reviews = 1, seconds = 900); app.store.memory["e01:L"] = Memory(1.0, 5.0, 20809L, 20810L); app.today = { 20810 } }; ui.activityRule.scenario.recreate(); ui.waitForIdle()   // a day with a story; they come every other day
+        tap("Start today's practice"); assertTrue(has("Show meaning")); tap("Show meaning"); tap("Good"); back()
         assertTrue("back between tasks; some days have four", has("0 of 6 done") || has("0 of 5 done") || has("0 of 4 done")); shot("day"); tap("Something else instead"); assertFalse(has("Recall"))
         val swapped = app.store.offer!!.items.first(); assertNotEquals(Act.RECALL, swapped.kind)
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals("still past recall after turning the phone", swapped, app.store.offer!!.items.first()); tap("Begin"); assertFalse(has("Something else instead")); back()

@@ -42,7 +42,7 @@ class TogetherScreenTest {
         while (!has("Well done, both of you.")) { assertTrue(n++ < 20)
             for ((k, name) in listOf("Listen and do it" to "do", "Say what this is" to "name", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
             tap(if (has("Answer with the words below")) "आगे" else "हाँ, आ गया") }
-        assertEquals(3, seen.size); shot("end"); assertTrue(has("शुक्रिया")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
+        assertEquals(3, seen.size); shot("end"); assertTrue(has("धन्यवाद")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
         fun shown() = ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
         val before = shown(); val words = app.store.words.toMap(); ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals("counted once", words, app.store.words.toMap()); assertEquals("the same words after a turn of the phone", before, shown())
         tap("Another round"); assertTrue(has("दो-तीन बार कहिए")); tap("आगे")
