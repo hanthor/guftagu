@@ -1,20 +1,23 @@
 # The Growing Participator Approach and its relatives: findings and specification
 
-What each approach says, how good its evidence is, what Guftagu takes from it and what it leaves out. The last part turns that into rules the app has to keep.
+What each approach says, how good its evidence is, what Guftagu takes from it, and what it leaves out. The last part turns that into rules the app has to keep.
 
 - **The short plan** made from this is [Learning from people](learning-from-people.md).
 - **The wider research**, on words, cards and correction, is in [Does Guftagu teach the way people learn?](learning-review.md)
 
-**How this was made.** An AI assistant read the sources in December 2026 and wrote this. No specialist has checked it. "We think" marks our own judgement; the rest reports a source. A dagger (†) means that only an abstract, a search summary or someone else's account was read. "No controlled study found" means that we didn't find one on the open web, not that there is none. [What we couldn't read](#what-we-couldnt-read) is listed at the end.
+**How this was made.** An AI assistant read the sources in December 2026 and wrote this, and the project's owner revised it. No specialist has checked it. "We think" marks our own judgement; the rest reports a source. A dagger (†) means that only an abstract, a search summary or someone else's account was read. "No controlled study found" means that we didn't find one on the open web, not that there is none. [What we couldn't read](#what-we-couldnt-read) is listed at the end.
 
-**Contents:** [In short](#in-short) · [The Growing Participator Approach](#part-1-the-growing-participator-approach) · [Related approaches](#part-2-related-approaches) · [Where they disagree](#part-3-where-they-disagree) · [Specification](#part-4-specification) · [Sources and licences](#part-5-sources-and-licences)
+**Contents:** [In short](#in-short) · [The Growing Participator Approach](#part-1-the-growing-participator-approach) · [Related approaches](#part-2-related-approaches) · [Mainstream SLA mechanisms](#part-3-mainstream-sla-mechanisms) · [Where they disagree](#part-4-where-they-disagree) · [Specification](#part-5-specification) · [Known gaps and backlog](#known-gaps-and-backlog) · [Sources and licences](#part-6-sources-and-licences)
 
 ## In short
 
-1. **The best-supported moves are plain ones.** Hear several people on one topic. Say something again with a correction in between. Work out what stopped you. Get feedback.
+Guftagu borrows activities from immersion methods, filters them through mainstream second-language acquisition (SLA) evidence, and turns the result into product rules.
+
+1. **The best-supported moves are plain ones.** Hear several people on one topic. Say something again with a correction in between. Work out what stopped you. Negotiate meaning, get prompted to repair your own mistakes, and use feedback.
 2. **The famous named methods have little evidence of results.** That goes for the Growing Participator Approach, LAMP, the Silent Way, Community Language Learning, ALG and Where Are Your Keys. They are still good sources of activities.
 3. **The core of most of them is time with people.** An app can prepare you for that time and help you use it. It can't replace it, and shouldn't say it does.
 4. **What suits a learner depends on their level.** Pointing at pictures suits a beginner and bores someone who already talks. The app has to know which one it has.
+5. **AI practice works best with a goal.** Meta-analyses find medium to large gains from talking with a program. For speaking, programs with a goal did clearly better than ones that only react to what you say.
 
 # Part 1: The Growing Participator Approach
 
@@ -176,13 +179,13 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 ### Nation's four strands
 - **Idea.** Give about equal time to understanding, to speaking and writing, to study, and to fluency with easy material†. A task should have [only one new thing in it](https://files.eric.ed.gov/fulltext/ED366185.pdf).
 - **Evidence.** A reasoned proposal, not a tested ratio.
-- **We take** both: Today mixes listening, reading, speaking and recall, and one new thing at a time is a rule for every activity.
+- **We take** both: Today mixes listening, reading, speaking and recall, and one new demand at a time is a rule for every activity.
 
 ### The same talk, again and faster (4/3/2)
 - **Idea.** Give one talk in four minutes, then three, then two.
 - **Evidence.** Repeating helps. In a [small study of 36](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf), a correction between rounds improved fluency and accuracy, on new topics too. In a [study of 70](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf), growing time did as well as shrinking time.
 - **We take** the repeating and the fix between, in *Say it again*.
-- **Not yet right:** *Speak at length* is the older form: two minutes, then a minute and a half, then one, always against the clock and with no fix between. See [what falls short](#where-the-app-falls-short).
+- **Not yet right:** *Speak at length* is the older form: two minutes, then a minute and a half, then one, always against the clock and with no fix between. See [Known gaps and backlog](#known-gaps-and-backlog).
 
 ### Shadowing
 - **Idea.** Speak along with a recording, or just behind it.
@@ -209,7 +212,7 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 ### The Silent Way
 - **Idea.** The teacher says very little, and the learner works it out.
 - **Evidence.** The [report we read](https://files.eric.ed.gov/fulltext/ED236942.pdf) says that it isn't a controlled experiment.
-- **We take** one habit: hint, then wait. It's in the assistant's instructions and the tips for the helper.
+- **We take** one habit: hint, then wait. It's in the assistant's *Tell it, hear it better* and the tips for the helper. [Research on spoken feedback](#corrective-feedback-prompts-and-recasts) now backs it better than the Silent Way does.
 
 ## Past intermediate
 
@@ -226,24 +229,59 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 
 ### Partners, coaches and machines
 - **Idea.** Two people teach each other ([task sheets](https://uni-goettingen.de/de/document/download/18a5bcdbe6f7ef1374816ec12d670229.pdf/200415_Handreichung%20E%20Tandem%20English%20Version.pdf)), or a program holds the conversation.
-- **Evidence.** Talking with a program has a [medium effect on speaking](https://doi.org/10.1017/S0958344025100268), over 16 studies, mostly from before today's AI.
-- **We take** an AI for rehearsing and looking back, and people for the thing itself.
+- **Evidence.** Several meta-analyses agree that it helps, though most of their studies are from before today's AI.
+  - On language learning in general: a medium effect in [Bibauw and others, 2022][bibauw]† (d = 0.58, 17 studies, 100 effects) and in [Lyu and others, 2025][lyu]† (g = 0.61, 31 studies).
+  - On speaking: medium in [Hou and Min, 2025][hou] (g = 0.61, 16 studies). Large in [Kansizoglu and Kayhan, 2026][kans] (16 studies): g = 1.04, or 0.79 without one outlier.
+  - **What makes the difference.** In Hou and Min, programs with a goal had a large effect (1.04), and ones that only react had a smaller one (0.43). Voice and text together did best (0.93), voice alone less (0.36), and text alone showed no clear effect (0.07, only two studies).
+  - **Correction by the program is unsettled.** Bibauw and others found that it helps†. Hou and Min found no significant difference for speaking.
+- **We take** an AI for structured rehearsal, role-plays and feedback after the talk, and people for the real thing.
+- **We leave** open-ended "chat with an AI friend". It isn't useless, but it's the weaker use.
 
-# Part 3: Where they disagree
+# Part 3: Mainstream SLA mechanisms
+
+The named methods have thin evidence. Several of the mechanisms underneath them have been tested much more, and they support Guftagu's rules.
+
+### Negotiated interaction and pushed output
+- **Idea.** Asking what someone meant, checking that you understood, and struggling to express a thought make you notice the gap between what you want to say and what you can say (Long; Swain).
+- **Evidence.** [Mackey and Goo's meta-analysis of 2007][mackey]† found that interaction helps with both words and grammar. Later work cites it as holding both face to face and by computer.
+- **We take** information gaps (*Half the facts each*) and speaking that finds the gaps (*Find what I can't say yet*).
+
+### Corrective feedback: prompts and recasts
+- **Idea.** After a mistake, a partner can say it back correctly (a recast), or give a signal that gets you to repair it yourself (a prompt): a clue, or "sorry, what?"
+- **Evidence.** [Lyster and Saito's meta-analysis of 2010][lyster]† covers 15 classroom studies with 827 learners. Feedback had lasting effects, larger for prompts than for recasts. Younger learners gained more than older ones, so expect less for adults.
+- **We take** a hint before the answer as a firm rule ([R5](#rules-for-every-activity)).
+
+### Listening: decoding and strategy
+- **Idea.** Learners often miss real speech not because they don't know the words, but because they can't pick them out when people talk fast (Field, 2008†). A cycle trains for that: predict, listen, check, find where it broke down, listen again (Vandergrift and Goh, 2012†).
+- **Evidence.** Promising. In a term-long [study with 106 learners of French][vander]†, the weaker listeners gained most from such a cycle. We found no meta-analysis.
+- **We take** hidden text on the first listen (R2), and *What stopped you?*, which tells a new word from speech that was too fast.
+
+### Focus on form
+- **Idea.** Understanding messages builds comprehension and vocabulary. Brief attention to a form, inside something that means something, helps accuracy (Long).
+- **Evidence.** Teaching beats exposure alone, and the gains last, in [Norris and Ortega's synthesis of 2000][norris]†. It also found that explicit teaching did better than implicit, and that lessons on grammar itself did as well as grammar noticed in passing. Critics question how it sorted the studies. So this supports attention to form, but it doesn't show that grammar lessons fail.
+- ***We think*** this may be why the two learners with 900 hours of the Growing Participator Approach found grammar the hardest. Nobody has tested that.
+- **We take** *Ten real lines*, and short corrections after the talk, three at most (R5).
+
+### Anxiety and willingness to speak
+- **Idea.** People who are anxious about speaking do it less, and may do it worse (Horwitz; MacIntyre)†. Practice with little at stake may lower that barrier.
+- **Evidence.** Many studies link the two. [A meta-analysis][wtc]† found that anxiety, motivation and feeling able each go moderately with willingness to speak, feeling able most of all. These are correlations, so they don't show that lowering anxiety is what gets people talking.
+- **We take** speaking that is always optional (R4), a clock that is optional (R10), and rehearsal with an AI before a real conversation.
+
+# Part 4: Where they disagree
 
 | Question | One side | The other | Our rule |
 |---|---|---|---|
 | Speak early? | ALG: silence first | LAMP, Shekhtman, FSI: from the start | Never forced, never held back |
-| Correct mistakes? | Mason, Krashen, ALG: no | Nation, FSI, the 4/3/2 studies: yes | Yes: a few points, after the talk, a hint first |
+| Correct mistakes? | Mason, Krashen, ALG: no | Nation, FSI, the 4/3/2 studies, Lyster and Saito: yes | Yes: a few points, after the talk, a hint first |
 | Learn by heart? | LAMP, Shekhtman's islands | Mentor and apprentice: a recital isn't fluency | Keep the story, change the words |
 | Use English? | ALG, mentor and apprentice: none | Mason, Community Language Learning: a little | A quick meaning, then straight back. The learner can turn English off |
 | One topic or many? | Narrow listening | Extensive listening | Narrow inside an activity, mixed over the week |
 | Who steers? | Shekhtman: you do | Growing Participator: you're a guest | Steer a tense phone call, not a family table |
 | Against the clock? | 4/3/2 | Story listening, mentor and apprentice: no pressure | Optional |
-| Is a machine a partner? | Studies of talking programs: it helps | Thomson, LAMP: the language *is* the relationship | For rehearsal, never as a replacement |
+| Is a machine a partner? | Meta-analyses: programs with a goal help | Thomson, LAMP: the language *is* the relationship | For structured rehearsal and feedback, never as a replacement |
 | Who plans? | Marshall, mentor and apprentice: the learner | A course | The app suggests, the learner can swap it or choose |
 
-# Part 4: Specification
+# Part 5: Specification
 
 **Must** is a rule: a change that breaks it needs a reason in the pull request. **Should** is a strong default.
 
@@ -251,17 +289,18 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 
 | | Rule | From |
 |---|---|---|
-| R1 | An activity **must** have only one new thing in it: new words, or a new topic, or a new skill | Nation |
-| R2 | Text **must** stay hidden the first time a recording is heard | Phase 5, narrow listening |
+| R1 | An activity **must** make only one new demand at a time: new words, a new topic, or a new kind of task | Nation |
+| R2 | Text **must** stay hidden by default on the first listen, with one tap to show it if the learner is stuck | Phase 5, narrow listening, Field, Vandergrift and Goh |
 | R3 | Hearing and understanding **must** come before the learner is asked to say the same thing | Understanding first |
-| R4 | Nobody **must** ever be made to speak or record to go on. There is always a way past | ALG against LAMP |
-| R5 | Corrections **must** come after the talk, three at most, with a hint before the answer | Correction studies, the Silent Way |
+| R4 | Nobody **must** ever be made to speak or record to go on. There is always a way past | ALG against LAMP; anxiety research |
+| R5 | Corrections **must** come after the talk, three at most, with a hint before the answer | Lyster and Saito, 4/3/2 studies, the Silent Way |
 | R6 | A word **must** come back in someone else's sentence, not only on its card | The iceberg |
 | R7 | Prompts for speaking **must** vary. "What did you do yesterday?" can't be the only one | Phase 3 |
 | R8 | Level **must** decide what is offered: pictures and commands for beginners, life stories and real calls for those who converse | Changing activities |
 | R9 | Everything finished **should** stay easy to hear again | Record and listen again |
-| R10 | A clock **should** be off until the learner turns it on | 4/3/2 studies |
+| R10 | A clock **should** be off until the learner turns it on | 4/3/2 studies; anxiety research |
 | R11 | Real speech **should** be preferred to written or computer-spoken lines, and a computer's voice is never passed off as a person's | Phase 5 |
+| R12 | Every conversation with an AI **must** have a concrete goal or limit, such as an information gap, a role-play or a retelling, and end with feedback on something the learner said. Never open-ended small talk | Hou and Min; Bibauw and others |
 
 ## Rules for people and machines
 
@@ -270,8 +309,8 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 | P1 | The app **must not** claim to replace time with people, or that a number of hours makes someone fluent | Thomson; evidence |
 | P2 | A helper **must** be able to take part knowing no English and nothing about teaching | Mentor and apprentice |
 | P3 | Before anyone is recorded, the app **must** tell the learner to ask them | Phase 4 |
-| P4 | Nothing about a helper **must** be stored beyond the day of the session. What the learner writes down after a talk stays on their phone | Our privacy policy |
-| P5 | An AI partner **must** say that it can't hear an accent, and that its idea of local manners is a guess | It sees text only |
+| P4 | The app **must not** store anything about a helper beyond the day of the session. What the learner writes down after a talk stays on their phone | Our privacy policy |
+| P5 | An AI partner **must** say that it can't hear an accent, and that its idea of local manners is a guess | It sees text only. A voice version is in the [backlog](#known-gaps-and-backlog) |
 | P6 | Progress **should** be shown by what has become possible: an old telling beside a new one, a recording that is now easy | Phase 4, mentor and apprentice |
 
 ## What is built
@@ -282,43 +321,56 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 | Picture books | Phase 1, comprehensible input | `Books.kt` |
 | Videos for beginners | Comprehensible input, ALG | `Books.kt` (`Watch`) |
 | Make chai | Phase 2, mentor and apprentice | `Make.kt` |
-| Ten real lines | Phase 3, flooding | `Real.kt` |
-| A proverb for the moment; Keep the talk going | *Beyond Hello*; Shekhtman | `Real.kt` |
+| Ten real lines | Phase 3, flooding, focus on form | `Real.kt` |
+| A proverb for the moment; Keep the talk going | *Beyond Hello*; Shekhtman; Where Are Your Keys | `Real.kt` |
+| Stories | Phase 3, story listening | `Practice.kt` (`StoryScreen`) |
 | One question, several voices | Narrow listening | `Rounds.kt` |
+| Tell me about your day | Phase 3, Community Language Learning | `Telling.kt` |
 | Say it again, with one fix between | 4/3/2 with correction | `Telling.kt` |
 | Three stories, every three months | Phase 4 | `Life.kt` |
 | Ask someone about their life | Phase 4, LAMP | `Life.kt` |
-| What stopped you? | Phase 5, Terrell | `ClipScreen.kt` |
+| Real voices, with *What stopped you?* | Phase 5, Terrell, decoding and strategy | `ClipScreen.kt` |
 | Your listening shelf | Phase 5, extensive listening | `Shelf.kt` |
-| Words that shrink away | Phases 2 and 5 | `Track.kt` |
+| Words that shrink away | Phases 2 and 5, the iceberg | `Track.kt` |
 | Speak at length, three rounds | 4/3/2 | `Practice.kt` (`TopicScreen`) |
+| Out in the world | Phase 6 | `ShowScreen.kt` |
 | Six activities with an assistant | Phases 3 to 5, tasks | [`agent/activities.json`](../agent/activities.json) |
 
 *Built* doesn't mean tried. These have been through automated tests, but not through a trial with learners.
 
-## Where the app falls short
+## Known gaps and backlog
 
-| Rule | What happens now | What would fix it |
-|---|---|---|
-| R10, a clock only by choice | *Speak at length* always runs against the clock | Let the learner turn the clock on, and without it just ask for the same story again |
-| R5, correction | *Speak at length* has no fix between its rounds, which is the part that helped in the study | After round 1, offer the listening back and marking that *Say it again* has |
+Everything above that is missing or breaks a rule, in one place. What is built but not right comes first, since it's the smallest work. After that, the order is our judgement: what learners need, then how much is there already.
 
-We checked these two, and that people are told to ask before recording, by reading the code. We haven't gone through every activity rule by rule.
+### Not yet right
 
-## What is missing
-
-What falls short comes first, since it's small. Then, in the order we'd build it. The order is our judgement: fit with learners' needs first, then how much is there already.
-
-| | Activity | From | It is done when |
+| Item | From | What happens now | It is done when |
 |---|---|---|---|
-| M1 | **Build a story from pictures, together** (stage 3) | Phase 2 | A pair with no shared language goes through 4 to 8 pictures in a row, says what happens in each, and tells the whole thing again without help. Both sides have their instructions in their own language |
-| M2 | **The helper's own stories** (stage 4) | Phase 4 | The helper gets one open question in Hindi or Urdu. The learner is prompted to ask only about what was mentioned, and to tell it back. Nothing is recorded unless both agree |
-| M3 | **What do you need most?** | Phase 6 | In under two minutes the learner rates a few situations by how often they come up and how badly they go. Today then favours the top two, and says why |
-| M4 | **Rebuild it** | Dictogloss | A line or two is heard twice with no text. The learner writes or says it back, and sees both versions with the differences marked. The comparison can't be skipped |
-| M5 | **One voice for a week** | Shadowing | Three short lines by one real speaker return daily for a week, in under five minutes, with the learner's recording next to the original |
-| M6 | **Half the facts, two phones** | Information gaps | Two people each open one side of a task from a code or link and must agree a plan. It works without an account |
+| **Speak at length** | R5, R10, 4/3/2 studies | Two minutes, then a minute and a half, then one, always against the clock, with no correction between rounds | The clock is off until the learner turns it on. Between rounds they get a hint about a few of their own lines and try to repair them before seeing an answer |
+| **How the assistant corrects** | R5 | It is told to recast one thing inside its reply, during the talk. Only *Tell it, hear it better* asks for hints first | Its instructions keep corrections until after the talk, with a hint before the answer, everywhere |
+| **How the assistant's conversations end** | R12 | All six activities have a goal, but *Half the facts each* ends without feedback on language. *One recording, properly* and *Step into a real phone call* end in open talk | Each one names its goal and ends with feedback on something the learner said |
+| **Showing the text when stuck** | R2 | Picture books have it. In a recording you have to skip ahead first, then ask for the words of each piece | One tap shows the words on the first listen |
 
-M1 and M2 belong to *Practise with someone*: see [its plan](practise-with-someone.md).
+These came from reading the code and the assistant's instructions. We haven't gone through every activity rule by rule, so there may be more.
+
+### Missing
+
+| Item | From | It is done when |
+|---|---|---|
+| **Build a story from pictures, together** (stage 3 of *Practise with someone*) | Phase 2 | A pair with no shared language goes through 4 to 8 pictures in a row, says what happens in each, and tells the whole thing again without help. Both sides have their instructions in their own language |
+| **The helper's own stories** (stage 4) | Phase 4 | The helper gets one open question in Hindi or Urdu. The learner is prompted to ask only about what was mentioned, and to tell it back. Nothing is recorded unless both agree |
+| **What do you need most?** | Phase 6 | In under two minutes the learner rates a few situations by how often they come up, how much they matter and how badly they go. Today then favours the top two, and says why |
+| **Half the facts, two phones** | Information gaps, Mackey and Goo | Two people each open one side of a task from a code or link and must agree a plan. It works without an account |
+| **Rebuild it** | Dictogloss | A line or two is heard twice with no text. The learner writes or says it back, and sees both versions with the differences marked. The comparison can't be skipped |
+| **One voice for a week** | Shadowing | Three short lines by one real speaker return daily for a week, in under five minutes, with the learner's recording next to the original |
+
+Stages 3 and 4 are in [the plan for *Practise with someone*](practise-with-someone.md).
+
+### Later
+
+| Item | From | Why |
+|---|---|---|
+| **AI practice by voice, with text beside it** | P5, Hou and Min | Our assistant works from text, the weakest form in that study. The best was voice *and* text together, not voice alone. It would also change P5, since such a partner could hear an accent |
 
 ## How we'd know it works
 
@@ -326,11 +378,26 @@ M1 and M2 belong to *Practise with someone*: see [its plan](practise-with-someon
 - **For the learner:** three stories told three months apart, heard side by side, ideally by a speaker who doesn't know which came first.
 - **Not a sign of success:** hours, days in a row, or the number of words marked as known.
 
-# Part 5: Sources and licences
+# Part 6: Sources and licences
 
 **Thomson's guides** are copyrighted. Most say "Informal copying and distribution freely allowed" and ask for permission before formal publication. So their text, drawings and translations **must not** go into the app or this repository. The activities are written in our own words and linked. That is our reading, not legal advice.
 
 **Other sources** are linked where they're used and nothing is copied from them, apart from the [University of Texas proverbs](https://urdu.la.utexas.edu/wp-content/uploads/sites/10/2022/12/Proverbs-Maxims-UT-Urdu-OER.pdf) (Gregory M. Bruce, CC BY 4.0).
+
+## Second-language research
+
+- Bibauw, S., Van den Noortgate, W., François, T., & Desmet, P. (2022). [Dialogue systems for language learning: A meta-analysis][bibauw]. *Language Learning & Technology, 26*(1), 1–24.†
+- Elahi Shirvan, M., Khajavy, G. H., MacIntyre, P. D., & Taherian, T. (2019). [A meta-analysis of L2 willingness to communicate and its three high-evidence correlates][wtc]. *Journal of Psycholinguistic Research, 48*, 1241–1267.†
+- Field, J. (2008). *Listening in the Language Classroom*. Cambridge University Press.†
+- Horwitz, E. K., Horwitz, M. B., & Cope, J. (1986). Foreign language classroom anxiety. *The Modern Language Journal, 70*(2), 125–132.†
+- Hou, Z., & Min, S. (2025). [Dialogue-based computer-assisted language learning systems for second language speaking development: A three-level meta-analysis][hou]. *ReCALL*.
+- Kansizoglu, N., & Kayhan, S. (2026). [The effects of chatbots-based interventions on foreign language speaking performance: A meta-analysis study][kans]. *Turkish Online Journal of Distance Education, 27*(4).
+- Lyster, R., & Saito, K. (2010). [Oral feedback in classroom SLA: A meta-analysis][lyster]. *Studies in Second Language Acquisition, 32*(2), 265–302.†
+- Lyu, B., Lai, C., & Guo, J. (2025). [Effectiveness of chatbots in improving language learning: A meta-analysis of comparative studies][lyu]. *International Journal of Applied Linguistics, 35*, 834–851.†
+- Mackey, A., & Goo, J. (2007). [Interaction research in SLA: A meta-analysis and research synthesis][mackey]. In A. Mackey (Ed.), *Conversational Interaction in Second Language Acquisition* (pp. 407–452). Oxford University Press.†
+- Norris, J. M., & Ortega, L. (2000). Effectiveness of L2 instruction: A research synthesis and quantitative meta-analysis. *Language Learning, 50*(3), 417–528.† Read through [a commentary][norris].
+- Vandergrift, L., & Goh, C. C. M. (2012). *Teaching and Learning Second Language Listening: Metacognition in Action*. Routledge.†
+- Vandergrift, L., & Tafaghodtari, M. H. (2010). [Teaching L2 learners how to listen does make a difference][vander]. *Language Learning, 60*(2), 470–497.†
 
 ## What we couldn't read
 
@@ -355,3 +422,12 @@ M1 and M2 belong to *Practise with someone*: see [its plan](practise-with-someon
 [t4]: https://growingparticipatorapproach.wordpress.com/thoughts-on-phase-4/
 [p5]: https://growingparticipatorapproach.wordpress.com/phase-5-another-500-hours/
 [p6]: https://growingparticipatorapproach.wordpress.com/phase-6-guide/
+[bibauw]: https://www.lltjournal.org/item-detail/1035
+[lyu]: https://onlinelibrary.wiley.com/doi/full/10.1111/ijal.12668
+[hou]: https://doi.org/10.1017/S0958344025100268
+[kans]: https://dergipark.org.tr/en/download/article-file/5297158
+[mackey]: https://eprints.lancs.ac.uk/id/eprint/59863/
+[lyster]: https://doi.org/10.1017/S0272263109990520
+[vander]: https://doi.org/10.1111/j.1467-9922.2009.00559.x
+[norris]: https://journals.library.columbia.edu/index.php/SALT/article/view/1530
+[wtc]: https://link.springer.com/article/10.1007/s10936-019-09656-9
