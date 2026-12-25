@@ -26,7 +26,8 @@ class Labels(text: String = "") {
         val TOPICS = mapOf("Cooking" to setOf("food"), "Ordering food" to setOf("food"), "Daily life" to setOf("home"), "Things people bought" to setOf("shopping"), "Work" to setOf("work"),
             "Books and learning" to setOf("study"), "Health" to setOf("health"), "Music and film" to setOf("music"), "Art and craft" to setOf("art"), "Travel" to setOf("travel"), "Booking a cab" to setOf("travel"),
             "My district" to setOf("city"), "Culture and history" to setOf("history"), "The Urdu language" to setOf("language"), "Nature and farming" to setOf("nature"), "Sport and games" to setOf("sport"),
-            "Technology" to setOf("technology"), "General knowledge" to setOf("technology"))
+            "Technology" to setOf("technology"), "General knowledge" to setOf("technology"),
+            "Describing pictures" to emptySet())   // a picture can show anything
     }
 }
 

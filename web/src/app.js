@@ -130,14 +130,16 @@ function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("G
 function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
   const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
-  const pick = t.done ? rows[0] : t
+  const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length
   page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
     !online ? offlineHome() : [
       pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
+      kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept))),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
+    h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -312,6 +314,61 @@ function pickers(again, english) {
 }
 const hush = () => { sound.stop(); voice.stop() }
 
+// ---- Speaking: several people answer one question, and then the learner does.
+function speaking() {
+  const id = new URLSearchParams(location.search).get('q'); if (id) return round(id)
+  const all = web.rounds()
+  page({ title: tr('One question, several voices') }, quiet('Several people answer the same question. The words come round again, so each one is easier than the last. Then you answer it yourself.'), all.length === 0 && quiet("There aren't enough answers at your level yet."),
+    h('ul', { class: 'list' }, all.map(r => h('li', {}, h('a', { class: 'card', href: `/speaking?q=${r.id}` }, scripts(r.line), h('span', { class: 'quiet' }, tr('%d voices', r.clips.length)), r.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+async function round(id) {
+  const r = web.rounds().find(r => r.id === id); if (!r) return lost()
+  const mine = location.href, top = { title: tr('One question, several voices'), back: '/speaking' }, n = r.clips.length
+  try { await Promise.all(r.clips.map(fetched)) } catch { return mine === location.href && page(top, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => round(id), 'main')) }
+  if (mine !== location.href) return
+  const [time, to] = timed(), who = clip => { const c = web.row(clip); return h('p', { class: 'quiet' }, `${c.who} · ${c.place}`) }
+  const whole = clip => bar(clip, 0, web.row(clip).seconds, { whole: true })
+  function voiced(i) {
+    const clip = r.clips[i], words = h('div', { class: 'part' }), show = button(tr('Show me the words'), () => {
+      const t = lined(web.open(clip).lines, { from: clip, english: !web.settings().only, words: x => web.words(clip, x), hear: x => { const l = web.open(clip).lines[x]; sound.play(clip, l.start, l.end) } })
+      words.replaceChildren(t.chips, t.lines); show.remove()
+    }, 'edge')
+    page({ ...top, progress: 100 * (i + 1) / (n + 1), bottom: button(i < n - 1 ? tr('Next voice') : tr("That's everyone"), () => to(i < n - 1 ? () => voiced(i + 1) : answer), 'main') }, cant(), h('h2', {}, tr('Voice %d of %d', i + 1, n)), who(clip), scripts(r.line), whole(clip), show, words)
+  }
+  function answer() {
+    web.finished('round', id)
+    const voices = r.clips.map((clip, i) => h('div', { class: 'panel' }, h('b', {}, tr('Voice %d of %d', i + 1, n)), who(clip), whole(clip)))
+    page({ ...top, progress: 100 }, h('h2', {}, tr('What would you say?')), h('div', { class: 'panel' }, scripts(r.line)), recorder(coming.signal), quiet('Your recording stays in this page. It is never sent or saved, and it goes when you leave.'), h('h2', {}, tr('Hear one again')), voices)
+  }
+  leave = time
+  page({ ...top, progress: 0, bottom: button(tr('Listen to the first'), () => to(() => voiced(0)), 'main', 'play') }, h('div', { class: 'panel' }, scripts(r.line)),
+    h('p', {}, tr("%d people answer this. Listen for what each of them says, and don't worry about every word.", n)), quiet('They were asked it in more formal words. The answers are real, so expect restarts and slips.'))
+}
+/** Records the learner and plays it back. The take is only ever in this page's memory, and is let go with [signal]. */
+function recorder(signal) {
+  const box = h('div', { class: 'play' }); let rec = null, url = null
+  const stop = () => { if (rec?.state === 'recording') rec.stop() }
+  function draw(problem) {
+    box.replaceChildren(...[url && h('audio', { controls: true, src: url, 'aria-label': tr('Play my recording'), onplay: () => sound.stop() }), button(url ? tr('Record') : tr('Record my answer'), start, url ? 'edge' : 'main'), problem && h('p', { role: 'alert' }, tr(problem))].filter(Boolean))
+  }
+  async function start(e) {
+    e.currentTarget.disabled = true; hush()
+    let stream; const off = () => stream?.getTracks().forEach(x => x.stop())
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (signal.aborted) return off()
+      const parts = [], mine = rec = new MediaRecorder(stream), most = setTimeout(stop, 180_000)
+      mine.ondataavailable = e => parts.push(e.data)
+      mine.onstop = () => { clearTimeout(most); off(); if (signal.aborted) return; const take = new Blob(parts, { type: mine.mimeType }); if (url) URL.revokeObjectURL(url); url = take.size ? URL.createObjectURL(take) : null; draw(url ? null : k('Nothing was recorded this time.')) }
+      mine.start(); box.replaceChildren(h('p', { role: 'status' }, tr("Recording. Tap Stop when you've finished.")), button(tr('Stop'), stop, 'main', 'stop'))
+    } catch { off(); draw(k("The microphone didn't start. Allow it in the browser's settings and try again.")) }
+  }
+  // Playing someone's answer ends the take, and pauses it if it's playing.
+  sound.watch(p => { if (p.state === 'loading' || p.state === 'playing') { stop(); box.querySelector('audio')?.pause() } }, signal)
+  signal.addEventListener('abort', () => { stop(); if (url) URL.revokeObjectURL(url) })
+  draw(); return box
+}
+
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null
@@ -333,17 +390,20 @@ function me(again) {
 }
 /** The button that reads [lines] aloud, one that reads slower, and which sentence it is at. */
 function teller(id, lines, { label = k('Play'), onEnd } = {}) {
-  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd })
+  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd }), far = h('div', {}, sends())
   const main = h('button', { type: 'button', class: 'tonal', onclick: () => mine() && ['playing', 'loading'].includes(voice.now.state) ? voice.stop() : go(false) }, pic, text); let was
   voice.watch(p => {
     const state = mine() ? p.state : 'still', is = state + p.line; if (is === was) return; was = is
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
-    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent)
+    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed') far.replaceChildren(sends() || '')
   }, coming.signal)
-  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, voice.online() && quiet(ONLINE))
+  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
 const ONLINE = k("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here.")
 const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
+const sends = () => voice.online() && quiet(ONLINE)
+// When the device's own voice gives up and only one that works online is left, that is said before it is used. Where all of a text is read, it stands under the button, and a reading lesson has its own place for it.
+voice.watch(p => { const far = p.state === 'failed' && !p.whole && p.id !== 'reading' && sends(); if (far) said(far.textContent) }, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
 const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { url = new URL(url, location).href; try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
@@ -418,12 +478,57 @@ function asking(line, en) {
 }
 
 
+// ---- Words the learner kept, and Recall, which brings them back.
+function myWords() {
+  const all = web.keptWords(), due = web.dueWords()
+  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => go('/words?recall'), 'main') },
+    all.length === 0 ? [h('h2', {}, tr('No words yet')), quiet('Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.')]
+      : [all.length === 1 ? quiet('The word you kept. It comes back in Recall.') : quiet('%d words you kept. They come back in Recall, a few a day.', all.length), all.map(k => {
+        const e = h('section', { class: 'panel' }, scripts(k.word, { en: false }), k.meaning && own(k.meaning), h('p', { class: 'quiet' }, k.back))
+        const remove = button(tr('Remove this word'), () => remove.replaceWith(h('div', { class: 'part' }, h('p', {}, h('b', {}, tr('Remove this word?'))), h('div', { class: 'row' }, button(tr('Remove'), () => { web.dropWord(k.id); myWords() }, 'danger edge'), button(tr('Cancel'), myWords)))))
+        e.append(remove); return e
+      })])
+}
+/** Asks about the first word that's due, and goes on until none is. Those in [again] were forgotten just now, and come back after a few others, as in the app. */
+async function recall(again = []) {
+  const due = web.dueWords(), queue = [...due.slice(0, again[0]?.after ?? 0), ...again.map(x => x.id), ...due], id = queue[0], w = web.keptWords().find(x => x.id === id), mine = location.href
+  if (!w) return history.state?.inside ? history.back() : go('/words', true)
+  if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
+  await voice.ready(); if (mine !== location.href) return
+  const at = web.source(id), gap = w.gap, said = scripts(w.line, { en: false })
+  const hear = w.own != null ? null : at ? bar(w.clip, at.start, at.end) : voice.can() && button(tr('Listen'), () => voice.say(id, [w.line]), 'tonal', 'play')
+  let graded = false
+  const show = () => {
+    hush()
+    const about = h('div', {}, meaning(w.word, w.line, null, true))
+    ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
+    const grade = n => async () => {
+      if (graded) return; graded = true; web.grade(id, n)
+      const left = again.filter(x => x.id !== id).map(x => ({ ...x, after: Math.max(0, x.after - 1) })); if (n === 0) left.push({ id, after: 4 })
+      await recall(left); scrollTo(0, 0); focus()
+    }
+    page({ title: tr('A word you kept'), back: '/words', bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
+      const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
+    }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), said))
+  }
+  const text = !hear && !w.own ? said : w.own == null && h('div', {}, button(tr('Show the text'), () => text.replaceWith(said)))
+  page({ title: tr('A word you kept'), back: '/words', bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
+    w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
+      : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, hear && !at && sends(), text))
+}
+/** Keeps the word [w] of [line], or says when it comes back. */
+function keeping(w, line, from, leave) {
+  const box = h('div', { class: 'part' })
+  const draw = () => { const k = web.kept(w); box.replaceChildren(...k ? [h('p', { role: 'status' }, h('b', {}, tr('Kept in My words.')), ' ', k.back), h('a', { href: '/words', onclick: leave }, tr('See my words'))] : [button(tr('Keep this word'), () => { web.keepWord(w, line, from); draw() }, 'main')]) }
+  draw(); return box
+}
+
 // ---- A word, as other people say it.
 function sheet(w, line, from) {
   document.getElementById('word')?.remove()
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
-  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), about, h('h2', {}, tr('Real people saying it')), box),
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
     h('div', { class: 'foot' }, other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
   ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
@@ -501,7 +606,7 @@ async function lesson(id = '') {
   let count = 0, wrong = 0
   const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), speak(w.line))
   function meet() {
-    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)),
+    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)), mute(),
       l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), speak(x.word.line)],
         x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
       l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
@@ -634,9 +739,11 @@ function route() {
   else if (p === '/talks') talks()
   else if (p === '/reading') lessons()
   else if (p.startsWith('/reading/')) return lesson(arg)
+  else if (p === '/words') return new URLSearchParams(location.search).has('recall') ? recall() : myWords()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
+  else if (p === '/speaking') return speaking()
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it

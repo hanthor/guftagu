@@ -14,9 +14,12 @@ class UrduCheck(unittest.TestCase):
     def test_each_broken_line_is_listed(self):
         for line in ('a | ب', 'a | ب | ब | ब', 'a |  | ब', 'a | बा | ब', 'a | ب | ب',
                      'a | {رہا/رہی | {रहा/रही}', 'a | رہا} | रहा', 'a | {رہا} | {रहा}', 'a | {رہا/} | {रहा/रही}',
-                     'a | {رہا/رہی} | रहा', 'a | %d دن | दिन', 'a | %s %d | %d %s'):
+                     'a | {رہا/رہی} | रहा', '%d a | %d دن | दिन', '%s %d | %s ا %d | %d अ %s', '%d days | دن | दिन'):
             found = urdu_check.check(['# x', line])
             self.assertEqual([2], sorted({n for n, _, _ in found}), line)
+
+    def test_a_second_line_for_the_same_text_is_listed(self):
+        self.assertEqual([3], [n for n, _, _ in urdu_check.check(['a | ب | ब', 'b | ب | ब', 'a | پ | प'])])
 
     def test_the_app_texts_are_clean(self):
         with open(urdu_check.TEXTS, encoding='utf8') as f:

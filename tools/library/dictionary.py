@@ -8,7 +8,7 @@
 
 The two .jsonl files are the extracts at https://kaikki.org/dictionary/Hindi/ and /Urdu/ (made with wiktextract from the English Wiktionary, CC BY-SA 4.0).
 Apart from the small words of grammar, which dictionary.txt puts plainly, and the words Wiktionary lacks, which dictionary.txt
-adds and the file marks *, every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
+adds and the file marks * until a fluent speaker has checked them, every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
 to which in the other, which form belongs to which headword, and the order. The folder of packs holds the published packs unpacked, or their zips; it and the app's own texts
 (stories, phrases, exercises) say which words matter.
 """
@@ -317,8 +317,10 @@ def add_ours(entries, heads, chosen):
         if not e: print('no headword', to); continue
         p = next(iter(e.parts.values()))
         p.forms |= {('ur', ur_key(u), '') for u in ur.split(',')} | {('hi', hi_key(h), '') for h in hi.split(',')}
-    for ur, hi, *kind, meaning in chosen['loan'] + chosen['gap']:
-        e = Entry(); e.ours = e.heard = True; us, hs = ur.split(','), hi.split(','); kind = (kind[0].split() if kind else ['loan']) + ['']
+    for row, size in [(r, 3) for r in chosen['loan']] + [(r, 4) for r in chosen['gap']]:
+        if row[size:] not in ([], ['checked']): sys.exit(f'after the meaning only "checked" may follow: {" | ".join(row)}')
+        ur, hi, *kind, meaning = row[:size]
+        e = Entry(); e.ours = e.heard = True; e.checked = len(row) > size; us, hs = ur.split(','), hi.split(','); kind = (kind[0].split() if kind else ['loan']) + ['']
         if kind[0] == 'v' and len(hs) == 1: us, hs = conjugate(ur, hi)
         for i, u in enumerate(us): e.ur[u] = len(us) - i
         for i, h in enumerate(hs): e.hi[h] = len(hs) - i
@@ -490,7 +492,7 @@ def write(entries, best, every, chosen, asked, out):
                 heard = lambda s, k: e.weight > .5 and not re.search('(वाल[ाीे]ं?|इयो|इयेगा|येगा|एंग|ीं|ो)$|(یو|ییگا)$', k) or (s, k) in used
                 hi = often('hi', {k for s, k, _ in p.forms if s == 'hi' and k and ' ' not in k and heard(s, k)} - {hi_key(H)} | {k for q, k in marks if q is p}); ur = often('ur', {k for s, k, _ in p.forms if s == 'ur' and k and ' ' not in k and heard(s, k)} - {ur_key(U)})
                 hi = [('!' if (p, k) in marks else '') + k for k in hi if ' ' not in k]
-                name = ('*' if getattr(e, 'ours', False) else '') + p.kind + (' ' + p.gender if p.gender else '')
+                name = ('*' if getattr(e, 'ours', False) and not e.checked else '') + p.kind + (' ' + p.gender if p.gender else '')
                 parts.append('#'.join([name] + [(f'[{label(s)}]' if label(s) else '') + tidy(s[0]) for s in order(p.senses)]) + '~' + ' '.join(hi) + '~' + ' '.join(ur))
             like = sorted(e.like, key=lambda x: at[x])[:6]; near = [x for x in known(e.near, e) if x not in like][:6]
             o.write('\t'.join([U.replace('ي', 'ی').replace('ك', 'ک'), unicodedata.normalize('NFC', H).lstrip('-'), ro, '|'.join(parts), ','.join(x.head('hi') for x in like), ','.join(x.head('hi') for x in near)]) + '\n')

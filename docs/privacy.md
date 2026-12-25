@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 24 December 2026
+Last changed: 25 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
@@ -8,7 +8,7 @@ Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no adve
 
 - **Your progress and settings:** what you've practised, when, and your answers and ratings.
 - **The words you keep,** with the meanings and sentences you write for them.
-- **The words you looked up lately,** up to 30, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
+- **The words you looked up lately,** up to 30, and your last few searches, up to 8, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
 - **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved.
 - **What you note after talking to someone:** what was new to you and what to ask next. Leave out names and anything private about them.
 - **What you write down about your day,** and where you marked that you got stuck.
@@ -50,7 +50,8 @@ Guftagu also has a small web version. It has no account, no cookies of its own a
 - **Your progress and settings** stay in your browser. So do recordings you keep for offline, and the clips you keep from YouTube videos with what you wrote about them. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
 - **The page and its recordings** come from Cloudflare, which sees your internet address and which files you ask for, as any website's host does. We have its request logs turned off and see neither. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
 - **YouTube videos** work as in the app, described above: the web version uses YouTube API Services, nothing is loaded from YouTube until you tap a button that says so, and then YouTube receives your internet address, details of your browser, the address of our site and what you watch. The player comes from youtube-nocookie.com, and YouTube's code runs only inside its own frame, where it can't read your progress. It may keep things in your browser, such as cookies, which you can delete in the browser's settings. [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy) apply.
-- **Stories, conversations and reading lessons** are read aloud by your browser's own voice: when you play a story, open a line of a conversation, or, in a reading lesson, tap Listen, answer about a word or get a listening question. A voice on your device is used if there is one. Some browsers only have a voice that works online: it sends the sentence or word being read, which is always one of the app's own, to the company that makes the browser, and that company sees your internet address. The page says so wherever that is the case.
+- **Stories, conversations, reading lessons and the words you kept from them** are read aloud by your browser's own voice, when you play a story, open a line of a conversation, or, in a reading lesson or Recall, tap Listen, answer about a word or get a listening question. A voice on your device is used if there is one. Some browsers only have a voice that works online: it sends the sentence or word being read, which is always one of the app's own, to the company that makes the browser, and that company sees your internet address. The page says so wherever that is the case.
+- **Your recorded answers.** After hearing several people answer a question, you can record your own. The browser asks before the page may use the microphone, and it listens only from when you tap a record button until you tap **Stop**, leave the page or three minutes pass. The recording is kept only in the page's memory, so that you can play it back. It is never sent or saved, it isn't in a backup, and it is gone when you record again, leave the page or close it.
 - **Sharing a recording, a story or a conversation** passes on its address and title only. Links to other sites open there, under those sites' own policies.
 
 ## Practising with an AI assistant
