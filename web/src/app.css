@@ -97,3 +97,7 @@ dialog > div { display: flex; flex-direction: column; gap: .875rem; padding: 1.2
 @media (hover: hover) { .card:hover, .pick:hover, .say:hover, .choice:enabled:hover { border-color: var(--second); } }
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
 @media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
+.leaf { display: block; width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--track); align-self: center; }
+.whiches { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); align-self: center; }
+.which { position: relative; padding: 0; border: 3px solid transparent; border-radius: 20px; background: none; } .which .leaf { width: 100%; border-radius: 16px; } .which.right { border-color: var(--second); } .which.wrong { border-color: var(--error); }
+.which i { position: absolute; top: .5rem; inset-inline-end: .5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--second-soft); color: var(--on-second-soft); } .which.wrong i { background: var(--error-soft); color: var(--on-error-soft); }

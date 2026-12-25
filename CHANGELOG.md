@@ -1,5 +1,11 @@
 # Changes
 
+## 1.29
+
+- **Picture books for beginners.** Eleven short ones, read aloud by a person. First you only look and listen, then you find the right picture by ear, and only then you see the words. The easiest come first, and Today brings them to beginners. In the Library under Stories, and in the web version.
+- **Videos for beginners:** 28 slow, simple videos that people made for learners, in an order to watch them, on YouTube. As before, YouTube learns nothing until you tap.
+- **Listen to the simpler words too.** On a word's page, the simpler meaning and the simpler line now have a Listen button, like every other line.
+
 ## 1.28
 
 - **More in the web version:**

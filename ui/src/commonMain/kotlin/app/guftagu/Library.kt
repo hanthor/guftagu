@@ -96,10 +96,14 @@ private val ROOMS = listOf(
         }
         "stories" -> {
             @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
+            // Beginners need them first; the others still find them at the end.
+            val early = s.settings.level < 3
+            if (early) { Books(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
             shelf(env.content.stories) { tr(it.sub) }
             Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
             shelf(env.content.tales) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+            if (!early) Books(env, open)
         }
         "phrases" -> Tiles(env.content.decks) { d, m ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
@@ -107,6 +111,7 @@ private val ROOMS = listOf(
         }
         "world" -> {
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+            WatchEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
             env.content.shows.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
         }
@@ -180,15 +185,20 @@ private val LocalAlone = compositionLocalOf { false }
 /** What a page is about, across its top. */
 @Composable fun Banner(env: Env, picture: String) = Picture(env, picture, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(if (covered(env, picture)) 1.4f else 1.65f).clip(RoundedCornerShape(18.dp)))
 
-private fun cover(picture: String) = "covers/${picture.substringAfter(':')}.jpg"
-/** Whether [picture] is a story that came with a cover. */
-private fun covered(env: Env, picture: String) = picture.startsWith("story:") && env.content.tales.any { it.id == picture.substringAfter(':') }
+private fun cover(env: Env, picture: String) = picture.substringAfter(':').let { id -> env.content.books.find { "book:${it.id}" == picture }?.cover ?: "covers/$id.jpg" }
+/** Whether [picture] is a story or a book that came with a cover. */
+private fun covered(env: Env, picture: String) = picture.startsWith("book:") || picture.startsWith("story:") && env.content.tales.any { it.id == picture.substringAfter(':') }
+
+/** A picture from the assets, filling its place. [says] is for a screen reader. */
+@Composable fun Photo(env: Env, file: String, modifier: Modifier, says: String? = null) {
+    val image by produceState<ImageBitmap?>(null, file) { value = withContext(slowly) { env.phone.image(file) } }
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize(), contentScale = ContentScale.Crop) } }
+}
 
 /** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */
 @Composable fun Picture(env: Env, picture: String, modifier: Modifier) {
     if (covered(env, picture)) {
-        val image by produceState<ImageBitmap?>(null, picture) { value = withContext(slowly) { env.phone.image(cover(picture)) } }
-        Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) } }
+        Photo(env, cover(env, picture), modifier)
         return
     }
     val art = remember(picture) { env.content.art.pictures.let { it[if (':' in picture) Art.of(picture) else picture] ?: it.getValue(Course.OTHER) } }
