@@ -16,8 +16,7 @@ object Lexicon {
     /** Days until a sign counts half. */
     const val HALF = 90f
     private const val MOST = 4f
-    /** From this chance on a word counts as known, and below [NEW] as new. */
-    const val SOLID = 0.8f
+    /** Below this chance a word counts as new. */
     const val NEW = 0.5f
     /** Days for which a word met and not yet known counts as being learnt. */
     const val FRESH = 45
@@ -53,8 +52,8 @@ object Lexicon {
 
     /** About how many of the words in [common] they know. */
     fun size(store: Store, common: Map<String, Int>, words: Int): Int { var n = 0f; common.forEach { (w, r) -> n += chance(r, words, store.words[w], store.day()) }; return n.toInt() }
-    /** Words they have met lately and don't know well yet, the most useful first. The commonest [PLAIN] are left out: nobody is learning those one by one. */
+    /** Words they have met lately and seem not to know yet, the most useful first. The commonest [PLAIN] are left out: nobody is learning those one by one. */
     fun learning(store: Store, common: Map<String, Int>, words: Int): List<String> { val today = store.day()
-        return store.words.filter { (w, k) -> today - k.last <= FRESH && (common[w] ?: 0) >= PLAIN && (k.sure < 0 || k.met >= 2) && chance(common.getValue(w), words, k, today) < SOLID }.keys.sortedBy { common.getValue(it) } }
+        return store.words.filter { (w, k) -> today - k.last <= FRESH && (common[w] ?: 0) >= PLAIN && k.sure < 0 && chance(common.getValue(w), words, k, today) < NEW }.keys.sortedBy { common.getValue(it) } }
     private const val PLAIN = 100
 }
