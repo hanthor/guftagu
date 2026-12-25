@@ -41,12 +41,34 @@ kotlin {
     }
 }
 
-// The typeface the pictures in notifications are drawn in. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
+// The typeface the pictures in notifications are drawn in, and the recordings that are played. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
 tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {
     val font = rootProject.file("app/src/main/res/font/noto_nastaliq.ttf")
     inputs.file(font).withPathSensitivity(PathSensitivity.NONE)
     environment("SIMCTL_CHILD_NASTALIQ", font.path)
+    val voices = rootProject.file("app/src/main/assets/languages/ur/voices")
+    inputs.file(voices.resolve("cinema.ogg")).withPathSensitivity(PathSensitivity.NONE)
+    environment("SIMCTL_CHILD_VOICES", voices.path)
+    // Says why a test failed, not only where.
+    testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 }
+
+// Sound needs the simulator's services, which Kotlin's usual way of running tests, without booting it, leaves out.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest>().configureEach {
+    standalone.set(false)
+    // Boots it if need be, and waits until it is ready.
+    doFirst { check(ProcessBuilder("xcrun", "simctl", "bootstatus", device.get(), "-b").inheritIO().start().waitFor() == 0) { "The simulator didn't boot" } }
+}
+
+// The booted simulator takes memory that linking and testing the app need next. A finalizer, so that a failed test frees it too.
+val iosSimulatorShutdown by tasks.registering {
+    val mac = System.getProperty("os.name").startsWith("Mac")
+    onlyIf("Simulators need a Mac") { mac }
+    val device = tasks.named<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest>("iosSimulatorArm64Test").flatMap { it.device }
+    // Only tidying, so a shutdown that fails, say of a simulator that never booted, doesn't fail the build.
+    doLast { runCatching { ProcessBuilder("xcrun", "simctl", "shutdown", device.get()).inheritIO().start().waitFor() } }
+}
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(iosSimulatorShutdown) }
 
 // So that the check on every push, which runs this on a simulator, tests the shared screens there too.
 tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(":ui:iosSimulatorArm64Test") }
