@@ -411,7 +411,7 @@ const sends = () => voice.online() && quiet(ONLINE)
 voice.watch(p => {
   const far = p.state === 'failed' && !p.whole && p.id !== 'lesson' && sends(); if (!far) return
   // A dialog covers the passing note, so with a word's page open it is said at the foot of that.
-  const foot = document.querySelector('dialog[open] .foot'); if (foot) foot.prepend(far); else said(far.textContent)
+  const foot = document.querySelector('dialog[open] .foot'); if (!foot) said(far.textContent); else if (!foot.textContent.includes(far.textContent)) foot.prepend(far)
 }, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
@@ -633,18 +633,19 @@ const inScript = (lang, text, cls) => h('p', { class: cls, lang: LANG[lang], dir
 const speak = (line, id = 'word') => voice.can() && button(tr('Listen'), () => voice.say(id, [line]), 'tonal listen', 'play')
 // A lesson's page says for itself how its voice fares, so what it reads goes under a name of its own.
 const inLesson = line => speak(line, 'lesson')
-/** What a lesson's page says about the voice: that it works online, or that it didn't play, and then [failed] is called. To be made once the page is up. */
-function voiceNotes(failed) {
-  const online = quiet(ONLINE), silent = h('p', { class: 'quiet', role: 'alert' }, tr("The voice didn't play. You can read it instead."))
-  online.classList.add('hide')
+/** What a lesson's page says about the voice: that it works online, or that it didn't play. With no voice left, [mute] is called then. To be made once the page is up. */
+function voiceNotes(mute) {
+  const online = quiet(ONLINE), silent = h('p', { class: 'quiet', role: 'alert' }, tr("The voice didn't play. You can read it instead.")), foot = root.querySelector('.bottom > div')
+  // These pages are long. What turns up later goes by the button that stays in reach; what is so from the start is read first, at the top.
+  foot.prepend(silent)
+  if (voice.online()) root.querySelector('main').prepend(online); else { online.classList.add('hide'); foot.prepend(online) }
   voice.watch(p => {
     const lost = p.id === 'lesson' && p.state === 'failed'; silent.classList.toggle('hide', !lost)
-    if (voice.online()) online.classList.remove('hide')   // and it stays, as the word has been sent
     if (!lost) return
-    if (!voice.can()) root.querySelectorAll('.listen').forEach(b => b.remove())
-    failed?.()
+    if (voice.online()) online.classList.remove('hide')   // asked only now: asking lets the next reading go out
+    if (voice.can()) return
+    root.querySelectorAll('.listen').forEach(b => b.remove()); mute?.()
   }, view.signal)
-  return [online, silent]
 }
 function lessons() {
   const s = script ??= web.reading(), pick = (id, name, lang) => chip(name, s === id, () => { script = id; lessons() }, lang)
@@ -665,8 +666,7 @@ async function lesson(id = '') {
       l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), inLesson(x.word.line)],
         x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
       l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
-    // The page is long, so that it didn't play is said by the button that stays in reach.
-    const [online, silent] = voiceNotes(); root.querySelector('main').prepend(online); root.querySelector('.bottom > div').prepend(silent)
+    voiceNotes()
   }
   function ask() {
     const t = tasks[0]; if (!t) return end()
@@ -684,7 +684,7 @@ async function lesson(id = '') {
     face.append(question, shown)
     page({ ...top, progress: 100 * count / (count + tasks.length), bottom: next }, face, h('div', { class: 'list' }, choices), verdict, after)
     // With no voice to hear it from, a listening question not yet answered shows the sound instead.
-    face.append(...voiceNotes(ear && (() => { if (picked != null || !question.isConnected || face.querySelector('.face')) return; question.textContent = tr('Which one is this?'); shown.remove(); question.after(seen()) })))
+    voiceNotes(() => { if (!ear || picked != null || face.querySelector('.face')) return; question.textContent = tr('Which one is this?'); shown.remove(); question.after(seen()) })
     if (ear) voice.say('lesson', [t.word.line])
   }
   function end() {

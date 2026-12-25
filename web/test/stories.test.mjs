@@ -1,7 +1,7 @@
 // Goes through the stories and conversations as learners would. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, SMALL, packs, person, speaks, latin, begin, U } from './people.mjs'
+import { IPHONE, SMALL, packs, person, speaks, dumb, inSight, latin, begin, U } from './people.mjs'
 
 async function knows(p, level, tick) { await begin(p, level, tick); await p.goto(U) }
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
@@ -110,17 +110,15 @@ test('the simpler words for a word can be heard, too', async t => {
 })
 
 /** A story read by someone with No English, whose browser has a voice on the device and one that works online. */
-async function onlineLeft(t) {
-  const p = await person(t); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false]]); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
+async function onlineLeft(t, far) {
+  const p = await person(t); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false, far]]); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
   await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); return p
 }
-/** Makes the device's voice fail from now on. */
-const dumb = p => p.evaluate(() => { speechSynthesis.getVoices()[0].dumb = true })
 /** Taps [listen], sees that nothing goes out before the note about it is in sight, and that the next tap plays. */
 async function toldThenPlays(p, listen) {
   const far = () => p.evaluate(() => window.said.filter(s => s[0] === 'Far').length), note = p.getByText(/इंटरनेट से चलती/)
   await listen.click(); await note.waitFor(); assert.equal(await far(), 0, 'nothing is sent before that is said')
-  assert.ok(await note.evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) }), 'nothing covers it')
+  assert.ok(await inSight(note), 'nothing covers it')
   await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
 }
 
@@ -132,4 +130,12 @@ test("on a word's own page, too, that is said where it can be seen", async t => 
   const p = await onlineLeft(t)
   await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
   await dumb(p); await toldThenPlays(p, p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first())
+})
+
+test("an online voice that goes quiet on a word's page is not announced twice", async t => {
+  const p = await onlineLeft(t, 'stalls'); await p.clock.install()
+  await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
+  const listen = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first(), note = p.getByText(/इंटरनेट से चलती/)
+  await dumb(p); await listen.click(); await p.clock.runFor(100); await note.waitFor()
+  await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far')); await p.clock.runFor(120000); assert.equal(await note.count(), 1)
 })

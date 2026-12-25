@@ -1,7 +1,7 @@
 // Goes through a first reading lesson as someone who reads neither script. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, person, speaks, latin, begin, U } from './people.mjs'
+import { SMALL, person, speaks, dumb, inSight, latin, begin, U } from './people.mjs'
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')))
 
@@ -42,4 +42,44 @@ test('a listening question whose voice never starts shows the sound instead', as
 
 test('a Listen button whose voice never starts gives way to a note', async t => {
   const p = await lesson(t, [['Mute', 'hi-IN', true, 'mute']]); await p.getByRole('button', { name: 'Listen' }).first().click(); await p.clock.runFor(9000); await p.locator('.bottom').getByText(SILENT).waitFor(); assert.equal(await p.getByRole('button', { name: 'Listen' }).count(), 0)
+})
+
+/** Answers questions, with the first choice each time, until [done]. */
+async function answer(p, done) { for (let n = 0; ; n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); if (await done()) return; await p.locator('.bottom button').click() } }
+const said = (p, voice) => p.evaluate(v => window.said.filter(s => !v || s[0] === v).length, voice)
+/** Sees that the note about the online voice can be seen before anything is sent to it, and that a tap on [listen] then does. */
+async function toldThenPlays(p, listen) {
+  const note = p.getByText(ONLINE); await note.waitFor(); assert.ok(await inSight(note), 'the note is in sight'); assert.equal(await said(p, 'Far'), 0, 'nothing is sent before that is said')
+  assert.ok(await inSight(p.getByText(SILENT)), 'so is that the voice did not play')
+  await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+}
+const BOTH = [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false]]
+
+test('a voice that fails after an answer, on a question that is not for the ear, breaks nothing', async t => {
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true]]); await p.tap1('Start reading'); await answer(p, async () => await said(p) > 0)
+  await p.getByText(SILENT).waitFor(); assert.ok(await inSight(p.getByText(SILENT))); await p.locator('.bottom button').click(); await p.locator('.choice:not([aria-disabled])').first().waitFor()
+})
+
+test('at the foot of a long first page, that only an online voice is left is said where it can be seen', async t => {
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]), listen = p.getByRole('button', { name: 'Listen' }).last()
+  await listen.click(); await toldThenPlays(p, listen)
+})
+
+test('under a wrong answer, too, that is said where it can be seen', async t => {
+  const p = await lesson(t, BOTH), listen = p.locator('.part').getByRole('button', { name: 'Listen' }); await p.tap1('Start reading'); await answer(p, async () => await listen.count() > 0)
+  await dumb(p); await listen.click(); await toldThenPlays(p, listen)
+})
+
+test('a listening question keeps its Listen button while an online voice can still play it', async t => {
+  const p = await lesson(t, BOTH); await listening(p); await dumb(p); const listen = p.locator('.panel .listen'); await listen.click()
+  await p.getByText(ONLINE).waitFor(); assert.equal(await p.getByText('Which one did you hear?').count(), 1); assert.equal(await p.locator('.panel .face').count(), 0); await toldThenPlays(p, listen)
+})
+
+test('back online after the voice on the device failed, a lesson still says so before it sends anything', async t => {
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.context().setOffline(true); await p.tap1('Start reading')
+  await answer(p, async () => await said(p) > 0); await p.getByText(SILENT).waitFor(); await p.locator('.bottom button').click(); await p.context().setOffline(false)
+  await p.locator('.choice').first().click(); await p.clock.runFor(1000)
+  // Only a question with a word to read says anything, so go on until one does.
+  if (!await p.getByText(ONLINE).isVisible()) { await p.locator('.bottom button').click(); await answer(p, async () => await p.getByText(ONLINE).isVisible()) }
+  assert.equal(await said(p, 'Far'), 0); assert.ok(await inSight(p.getByText(ONLINE)))
 })

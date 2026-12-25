@@ -44,6 +44,10 @@ export const speaks = (p, voices = [['Lekha', 'hi-IN', true]], ms = 25) => p.add
       setTimeout(async () => { if (on !== u) return; u.onstart?.({}); for (const m of u.text.matchAll(/\S+/g)) { u.onboundary?.({ name: 'word', charIndex: m.index }); await new Promise(ok => setTimeout(ok, window.pace ?? ms)); if (on !== u) return } on = null; u.onend?.({}) }, 5) } }
   Object.defineProperty(window, 'speechSynthesis', { value: synth }); window.SpeechSynthesisUtterance = function (text) { this.text = text }
 }, [voices, ms])
+/** Makes the first of those voices fail from now on. */
+export const dumb = p => p.evaluate(() => { speechSynthesis.getVoices()[0].dumb = true })
+/** Whether [found] is on the screen, with nothing over it. */
+export const inSight = found => found.evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) })
 export const TUBE = 'https://www.youtube-nocookie.com/embed/'
 /** Stands in for YouTube's player: it answers the same messages, says who asked for it, and plays nothing. [wrong] is a problem it reports instead. */
 export async function tube(p, wrong = 0) {
