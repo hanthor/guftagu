@@ -30,7 +30,7 @@ An assistant sees text and never sound, so it can't judge an accent, and its ide
 
 ## Later, or small
 
-- **Keep the talk going.** *Built.* Phrases from real phone calls: "go on", "say that again", a soft refusal. They were picked by hand from the transcripts and compared with what a speech model heard, which was unsure of some. Nobody has listened to them by ear yet.
+- **Keep the talk going.** *Built.* Phrases from real phone calls: "go on", "say that again", a soft refusal. They were picked by hand from the transcripts and compared with what a speech model heard, which was unsure of some. Nobody has listened to them by ear yet. The [check sheet](lines-to-check.md) lists them, with the chai lesson, for whoever does.
 - **Ten real lines.** *Built.* Lines with one form, such as *ne* or *chaahiye*, then a story that needs it. Six forms so far.
 - **A proverb for the moment.** *Built,* with six, from the University of Texas [Urdu proverbs](https://urdu.la.utexas.edu/wp-content/uploads/sites/10/2022/12/Proverbs-Maxims-UT-Urdu-OER.pdf) (Gregory M. Bruce, CC BY 4.0).
 - **Making chai.** *Built.* Listen and do, then say what you're doing, then teach a younger cousin who gets it wrong. The phone's voice speaks both parts.

@@ -1,5 +1,14 @@
 # Changes
 
+## 1.28
+
+- **More in the web version:**
+  - **Reading lessons** in Devanagari and Nastaliq.
+  - **One question, several voices:** hear several people answer, then record your own answer. The recording stays on the page and is gone when you leave it.
+  - **Keep a word** and it comes back in Recall from the next day.
+- **The web version says so before it uses a voice that works online,** also when your device's own voice stops working halfway.
+- The usual Hindi word for "level", स्तर, everywhere.
+
 ## 1.27
 
 - **Practise with someone.** Sit down with a teacher, a friend or a relative, and the app tells each of you what to do: point at pictures, do what is said, name things, then talk. It's in the Library under Speaking, and on Today for beginners.
