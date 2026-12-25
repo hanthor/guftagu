@@ -136,7 +136,7 @@ async function difficulty(env) {
   let found = kept ? JSON.parse(kept.body) : {};
   try {
     const steps = fit(env.DB, today(), AGREE); const rows = (await env.DB.batch(steps)).at(-3).results;
-    const odd = new Set(rows.filter((r) => r.n >= 8 && r.odd > 1.8).map((r) => r.recording));
+    const odd = new Set(rows.filter((r) => r.rated >= 8 && r.odd > 1.8).map((r) => r.recording));
     if (odd.size) console.warn(JSON.stringify({ message: 'answers that do not follow ability; listen to these', odd: [...odd].slice(0, 20) }));
     // What doesn't follow ability is confusing or faulty more than hard, so it stays as it was measured.
     found = Object.fromEntries(rows.map((r) => [r.recording, [odd.has(r.recording) ? 0 : Math.round(r.moved * 100), r.n]]));
