@@ -57,9 +57,14 @@ fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.cl
 }
 
 /** Why today's recording was chosen, in one sentence. */
+/** A word of common.txt in the letters the learner reads. */
+@Composable fun written(env: Env, ur: String): String { val s = env.settings; if (s.showUr) return ur
+    val l = env.book()?.find(Line(ur, "", "", "")) ?: return ur; val hi = l.head.line.hi.takeIf { l.at == 0 && Content.words(l.head.line.ur) == listOf(ur) } ?: return ur; return if (s.showHi) hi else Roman.of(hi) }
+
 @Composable fun reason(env: Env, p: Pick) = when (p.why) {
     Why.PLACE -> tr("Someone from %s, the place you chose.", tr(Places.shown(env.settings.place)))
     Why.INTEREST -> tr("It's about something you like: %s.", tr(p.interest))
+    Why.WORDS -> tr("It has words you're learning: %s.", p.interest.split(" ").map { written(env, it) }.joinToString("، "))
     Why.UNIT -> tr("It goes with the unit you're on.")
     Why.LEVEL -> tr("Its length and its words suit your level.")
     Why.STRETCH -> tr("It's a little harder than usual, on purpose.")

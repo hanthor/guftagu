@@ -61,6 +61,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val found = remember(book) { asked.found ?: book?.find(word) }
     val forms = remember(found) { found?.let { book?.forms(it) } ?: Forms(word) }
     LaunchedEffect(found) { found?.let { s.look(it.head.id) } }
+    // Looking up a word met in a line says it isn't known; browsing the dictionary says little.
+    LaunchedEffect(word.ur) { Lexicon.shown(s, env.content.common, word, if (Content.words(asked.line.ur) != Content.words(word.ur)) -1.5f else -0.3f) }
     // Asked again once the downloaded recordings are in, for a word opened as soon as the app starts.
     val people by produceState<List<Example>?>(null, book, env.packs.loaded) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s)

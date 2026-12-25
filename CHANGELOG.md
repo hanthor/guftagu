@@ -1,5 +1,14 @@
 # Changes
 
+## 1.26
+
+- **The app works out which words you know,** one by one, from what you follow, what stops you, what you look up and what you remember. Progress shows how many, and which ones you're learning now.
+- **Recordings with words you're learning come up more,** so you hear them again from other people.
+- **Your level follows from your answers with a proper model** (item response theory). Doing badly on something easy, or well on something hard, says more than what was to be expected.
+- **How hard a recording is comes from learners, too,** once enough people share their answers: if strong learners struggle with it, it's hard.
+- **Hear it again in 2 days, next week, or not at all.** Say so after a recording, and it comes back on that day.
+- **Sharing your answers is asked once, at the start.** Nothing is sent unless you say yes, and you see what is sent first.
+
 ## 1.25
 
 - **Today is put together for you, afresh each day.** Everything in the app is weighed by what you need now: phrases about to slip away, a skill you've left alone, what stops you in recordings, what you tend to finish, and what goes with the day's recording. The best that fit into your usual time make the day, so no two weeks are alike.
