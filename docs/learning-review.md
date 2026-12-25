@@ -207,7 +207,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 **Built:**
 
 - Every downloaded recording has a title of two to six words in English, Urdu and Devanagari, written from its transcript. Longer ones were titled from their opening and a sample of the rest, and nobody has listened to them for this, so a title may miss a turn later on. [LIBRARY.md](../LIBRARY.md#titles-and-tags) says how to correct one.
-- A theme opens with about ten that suit you, the easiest first, with no title twice. "All of them" has the rest, with a search by word or title in any script.
+- A theme lists all its recordings, the shortest first, in groups by length, with a search by word or title in any script. (It first opened with about ten that suit you, but people wanted to see everything.)
 - Each row says "Easy for you", "Your level", "A stretch" or "Hard for now", and names one or two words likely to be new.
 - Those under five seconds are gone from lists and picks.
 - Today says in one sentence why it chose its recording.

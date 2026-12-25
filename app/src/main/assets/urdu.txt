@@ -1455,11 +1455,6 @@ Your level | آپ کی سطح کی | आपकी सतह की
 A stretch | ذرا مشکل | ज़रा मुश्किल
 Hard for now | ابھی مشکل | अभी मुश्किल
 New: %s | نئے لفظ: %s | नए लफ़्ज़: %s
-%d to start with, the easiest first. | شروع کے لیے %d، سب سے آسان پہلے۔ | शुरू के लिए %d, सबसे आसान पहले।
-One to start with. | شروع کے لیے ایک۔ | शुरू के लिए एक।
-You've heard them all. Any of them is worth a second listen. | آپ سب سن چکے ہیں۔ کوئی بھی دوبارہ سنیے، فائدہ ہوگا۔ | आप सब सुन चुके हैं। कोई भी दोबारा सुनिए, फ़ायदा होगा।
-All of them | سب کی سب | सब की सब
-with a search | تلاش کے ساتھ | तलाश के साथ
 Search by word or title | لفظ یا نام سے ڈھونڈیے | लफ़्ज़ या नाम से ढूँढिए
 Nothing found. Try another spelling, or fewer letters. | کچھ نہیں ملا۔ ہجے بدل کر دیکھیے، یا کم حرف لکھیے۔ | कुछ नहीं मिला। हिज्जे बदल कर देखिए, या कम हर्फ़ लिखिए।
 

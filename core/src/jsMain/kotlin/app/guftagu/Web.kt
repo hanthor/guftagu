@@ -137,11 +137,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private fun title(theme: String) = if (theme.isEmpty()) "All recordings" else content.course.find { it.id == theme }?.title ?: "Everything else"
     fun themes(): Array<Any?> = (content.course.map { it.id } + Course.OTHER).map { it to about(it) }.filter { it.second.isNotEmpty() }
         .data { (id, l) -> json("id" to id, "title" to tongue.say(title(id)), "count" to l.size, "heard" to l.count { "clip:${it.id}" in store.finished }) }
-    /** A theme with the few to start with, or null if there's no such theme. */
-    fun theme(id: String): dynamic { val l = about(id); if (l.isEmpty() || id != Course.OTHER && content.course.none { it.id == id }) return null; val a = aim
-        return json("title" to tongue.say(title(id)), "count" to l.size, "set" to Course.set(l, a, store.finished, store.day()).data { row(it, a) }) }
-    /** Every recording on [theme], or on any if it's blank, the shortest first. */
-    fun all(theme: String): dynamic { val a = aim; return json("title" to tongue.say(title(theme)), "rows" to about(theme).data { row(it, a) }) }
+    /** Every recording on [theme], or on any if it's blank, the shortest first, or null if there's no such theme. */
+    fun all(theme: String): dynamic { if (theme.isNotEmpty() && (about(theme).isEmpty() || theme != Course.OTHER && content.course.none { it.id == theme })) return null; val a = aim; return json("title" to tongue.say(title(theme)), "rows" to about(theme).data { row(it, a) }) }
     fun has(id: String) = id in clips
     fun row(id: String): dynamic = clips[id]?.let { row(it, aim) }
 
