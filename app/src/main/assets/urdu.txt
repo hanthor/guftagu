@@ -1521,7 +1521,7 @@ Try again | پھر کوشش کیجیے | फिर कोशिश कीजि�
 You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
 Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
 There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
-Phrases that come back just before you forget them, reading lessons, speaking practice and reminders. You can take your progress along with a backup. | جملے جو بھولنے سے ذرا پہلے لوٹ آتے ہیں، پڑھنے کے سبق، بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | जुमले जो भूलने से ज़रा पहले लौट आते हैं, पढ़ने के सबक़, बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Phrases that come back just before you forget them, writing by hand, speaking practice and reminders. You can take your progress along with a backup. | جملے جو بھولنے سے ذرا پہلے لوٹ آتے ہیں، ہاتھ سے لکھنا، بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | जुमले जो भूलने से ज़रा पहले लौट आते हैं, हाथ से लिखना, बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
 Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
 You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
 You're offline, and no recordings are kept here yet. When you're back online, open a theme and keep a few. | ابھی انٹرنیٹ نہیں ہے، اور یہاں کوئی ریکارڈنگ رکھی ہوئی نہیں ہے۔ انٹرنیٹ آنے پر کوئی موضوع کھولیے اور کچھ رکھ لیجیے۔ | अभी इंटरनेट नहीं है, और यहाँ कोई रिकॉर्डिंग रखी हुई नहीं है। इंटरनेट आने पर कोई मौज़ू खोलिए और कुछ रख लीजिए।
@@ -1933,6 +1933,10 @@ All the conversations | سب بات چیت | सब बातचीत
 Conversation | بات چیت | बातचीत
 Story | کہانی | कहानी
 Show English | انگریزی دکھائیے | अंग्रेज़ी दिखाइए
+Hear people answer, then record yourself | لوگوں کے جواب سنیے، پھر اپنی آواز ریکارڈ کیجیے | लोगों के जवाब सुनिए, फिर अपनी आवाज़ रिकॉर्ड कीजिए
+There aren't enough answers at your level yet. | آپ کی سطح کے جواب ابھی کافی نہیں ہیں۔ | आपके स्तर के जवाब अभी काफ़ी नहीं हैं।
+Your recording stays in this page. It is never sent or saved, and it goes when you leave. | آپ کی ریکارڈنگ اسی صفحے میں رہتی ہے۔ نہ کہیں بھیجی جاتی ہے، نہ محفوظ ہوتی ہے، اور صفحہ چھوڑتے ہی مٹ جاتی ہے۔ | आपकी रिकॉर्डिंग इसी सफ़हे में रहती है। न कहीं भेजी जाती है, न सहेजी जाती है, और सफ़हा छोड़ते ही मिट जाती है।
+The microphone didn't start. Allow it in the browser's settings and try again. | مائک نہیں چلا۔ براؤزر کی سیٹنگ میں اجازت دیجیے اور پھر کوشش کیجیے۔ | माइक नहीं चला। ब्राउज़र की सेटिंग में इजाज़त दीजिए और फिर कोशिश कीजिए।
 Something else instead | اس کی جگہ کچھ اور | इसकी जगह कुछ और
 Chosen for you today | آج آپ کے لیے چنا گیا | आज आपके लिए चुना गया
 A friend, a neighbour, a relative | کوئی دوست، پڑوسی یا رشتہ دار | कोई दोस्त, पड़ोसी या रिश्तेदार
