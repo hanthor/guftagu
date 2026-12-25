@@ -10,8 +10,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request stops the run of the one before. Runs on main go side by side, so that a release doesn't wait for the last one's Mac.
 concurrency:
-  group: app-${{ github.ref }}
+  group: app-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   test:
@@ -90,8 +92,9 @@ jobs:
         if: failure()
         with: { name: web-screens, path: web/shots }
 
-  # The shared code, on an iPhone simulator.
+  # The shared code, on an iPhone simulator. Macs are slow to come, so on main one run at a time asks for one, and of those waiting only the newest stays.
   iphone:
+    concurrency: iphone-${{ github.ref }}
     runs-on: macos-15
     timeout-minutes: 40
     steps:
@@ -119,7 +122,9 @@ jobs:
         if: always()
         with: { name: iphone-screen, path: iphone.png, if-no-files-found: ignore }
 
+  # One at a time. Of those waiting only the newest stays, and it has everything the others had.
   release:
+    concurrency: release
     needs: test
     if: needs.test.outputs.release == 'true'
     runs-on: ubuntu-latest
@@ -158,6 +163,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Another run may have published this version, or a later one, since the tests looked.
+          last=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [ "$(printf '%s\n' "$last" "v$VERSION" | sort -V | tail -1)" = "$last" ]; then echo "::notice::$last is already out."; exit 0; fi
           awk -v h="## $VERSION" '$0 == h {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
           printf '\nTo install, open `guftagu-%s.apk` on your phone (Android 8 or later). It updates earlier versions and keeps your progress.\n' "$VERSION" >> notes.md
           gh release create "v$VERSION" "guftagu-$VERSION.apk" --target "$GITHUB_SHA" --title "Guftagu $VERSION" --notes-file notes.md --latest
