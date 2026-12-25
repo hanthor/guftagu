@@ -269,7 +269,7 @@ test('the first visit is small, and quick on a slow phone line', async t => {
 test('a learner hears several people answer a question, records an answer and hears it back, and it goes nowhere', async t => {
   const p = await person(t, { ...IPHONE, serviceWorkers: 'block' }), asked = []
   // CI's one small pack has no question that several people answer, so three more are added here, who share the sound and the text of its one monologue.
-  const ask = readFileSync(join(TOP, 'app/src/main/assets/rounds.txt'), 'utf8').split('\n').find(l => l.startsWith('@ ')).slice(2), real = 'x1801274861'
+  const ask = readFileSync(join(ASSETS, 'rounds.txt'), 'utf8').split('\n').find(l => l.startsWith('@ ')).slice(2), real = 'x1801274861'
   const more = [['round1', 'Woman, 18-30'], ['round2', 'Man, 18-30'], ['round3', 'Woman, 30-45']]
   const edit = (url, change) => p.context().route(url, async r => { const id = new URL(r.request().url()).pathname.match(/round\d/)?.[0], got = await r.fetch(id && { url: r.request().url().replace(id, real) }); await r.fulfill(change ? { response: got, body: change(await got.text(), id) } : { response: got }) })
   await edit('**/a/index-*.txt', x => x + '%test|Test|urdu\n' + more.map(([id, who]) => `#${id}|1|1|Booking a cab|Lucknow|${who}|19.8\n?${id}|${ask}\n`).join(''))

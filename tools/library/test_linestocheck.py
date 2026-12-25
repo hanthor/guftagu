@@ -4,7 +4,7 @@ import linestocheck as c
 def texts(name, kinds, only=None):
     """The Urdu of every line in an asset file that starts with one of [kinds], in the blocks that start with [only]."""
     on, out = only is None, []
-    for l in (c.ROOT / 'app/src/main/assets' / name).read_text(encoding='utf8').splitlines():
+    for l in (c.ASSETS / name).read_text(encoding='utf8').splitlines():
         if l.startswith('#') and only:
             on = l.startswith(only)
         elif on and l[:1] in kinds:
