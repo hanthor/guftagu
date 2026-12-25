@@ -1,11 +1,11 @@
 """Lists the lines of urdu.txt that are wrong in a way a machine can see, before a native speaker reads them.
 
-  urdu_check.py [file]     default app/src/main/assets/urdu.txt; exits 1 if it lists anything
+  urdu_check.py [file]     default app/src/main/assets/languages/ur/urdu.txt; exits 1 if it lists anything
 It says nothing about whether the Urdu or the Hindi is good.
 """
 import os, re, sys
 
-TEXTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/urdu.txt')
+TEXTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/languages/ur/urdu.txt')
 CHOICE = re.compile(r'\{[^{}/]+/[^{}/]+\}')     # {what a man says/what a woman says}
 ARABIC = re.compile(r'[\u0621-\u064a\u0671-\u06d3]')
 DEVANAGARI = re.compile(r'[\u0904-\u0939\u0958-\u0961]')

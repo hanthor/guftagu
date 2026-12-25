@@ -21,7 +21,7 @@ def texts(folder):
 
 def measured(files):
     """Each recording's place on the scale of src/scale.js: the common words it takes, times what its speed and clearness add, as in Pace.strain in the app."""
-    pace = {l.split()[0]: l.split()[1:] for l in open(os.path.join(HERE, '../app/src/main/assets/pace.txt'), encoding='utf8') if l.strip()}
+    pace = {l.split()[0]: l.split()[1:] for l in open(os.path.join(HERE, '../app/src/main/assets/languages/ur/pace.txt'), encoding='utf8') if l.strip()}
     lines = {}
     for text in files:
         for l in text.splitlines():

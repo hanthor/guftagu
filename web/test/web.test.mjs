@@ -162,11 +162,14 @@ function timed(id, text, times) {
 }
 const own = id => timed(id, voices, readFileSync(join(ASSETS, 'times.txt'), 'utf8'))
 /** Keeps hold of the page's sound, so that a test can move it, and of each word marked with the time it was. */
-/** Waits until the offline worker looks after this page. It once never did, in GitHub's checks only, so say how far it had come. */
-const looked = p => p.waitForFunction(() => navigator.serviceWorker.controller).catch(async e => {
-  const far = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return JSON.stringify({ registered: !!r, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, kept: await caches.keys() }) })
-  throw new Error(`The offline worker never took over: ${far}`, { cause: e })
-})
+/** Waits until the offline worker looks after this page. A page still loading as the worker takes over can be left out until its next load, so loads it once more. If that fails too, says how far the worker had come. */
+const looked = async p => {
+  const has = timeout => p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout })
+  await has(5000).catch(async () => { await p.reload(); await has(15000) }).catch(async e => {
+    const far = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return JSON.stringify({ registered: !!r, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, kept: await caches.keys() }) })
+    throw new Error(`The offline worker never took over: ${far}`, { cause: e })
+  })
+}
 const listen = p => p.addInitScript(() => {
   const Sound = window.Audio; window.Audio = function (...a) { return window.sounding = new Sound(...a) }
   window.marks = lang => [...document.querySelectorAll(`.say.now p[lang=${lang}] .said`)].map(w => w.textContent).join(' ')
