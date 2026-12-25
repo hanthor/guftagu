@@ -558,7 +558,9 @@ Done | ہو گیا | हो गया
 To do | باقی ہے | बाक़ी है
 The voice isn't ready | آواز ابھی تیار نہیں | आवाज़ अभी तैयार नहीं
 No Urdu or Hindi voice yet | ابھی اردو یا ہندی آواز نہیں ہے | अभी उर्दू या हिंदी आवाज़ नहीं है
+No Bengali voice yet | ابھی بنگالی آواز نہیں ہے | अभी बंगाली आवाज़ नहीं है
 Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text. | سننے کے لیے آواز چاہیے۔ فون کی سیٹنگ میں گوگل کی ہندی یا اردو آواز ڈالیے اور واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए आवाज़ चाहिए। फ़ोन की सेटिंग में गूगल की हिंदी या उर्दू आवाज़ डालिए और वापस आइए। तब तक लिखा हुआ दिखाई देगा।
+Listening needs one. Install the Bengali voice for Speech Services by Google, then come back. Until then, cards show text. | سننے کے لیے آواز چاہیے۔ فون کی سیٹنگ میں گوگل کی بنگالی آواز ڈالیے اور واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए आवाज़ चाहिए। फ़ोन की सेटिंग में गूगल की बंगाली आवाज़ डालिए और वापस आइए। तब तक लिखा हुआ दिखाई देगा।
 Install a voice | آواز ڈالیے | आवाज़ डालिए
 Check again | پھر دیکھیے | फिर देखिए
 Conversations | بات چیت | बातचीत
@@ -591,6 +593,8 @@ Urdu first | پہلے اردو | पहले उर्दू
 Hindi first | پہلے ہندی | पहले हिंदी
 Using the phone's Urdu voice. | فون کی اردو آواز چل رہی ہے۔ | फ़ोन की उर्दू आवाज़ चल रही है।
 Using the phone's Hindi voice. | فون کی ہندی آواز چل رہی ہے۔ | फ़ोन की हिंदी आवाज़ चल रही है।
+Using the phone's Bengali voice. | فون کی بنگالی آواز چل رہی ہے۔ | फ़ोन की बंगाली आवाज़ चल रही है।
+No Bengali voice installed. | فون میں بنگالی آواز نہیں ہے۔ | फ़ोन में बंगाली आवाज़ नहीं है।
 Looking for voices… | آوازیں ڈھونڈ رہے ہیں… | आवाज़ें ढूँढ रहे हैं…
 No Urdu or Hindi voice installed. | فون میں اردو یا ہندی آواز نہیں ہے۔ | फ़ोन में उर्दू या हिंदी आवाज़ नहीं है।
 Daily reminder | روز کی یاددہانی | रोज़ की याददिहानी
@@ -753,6 +757,7 @@ No English and no roman letters anywhere | کہیں انگریزی نہیں، ر
 Urdu | اردو | اردو
 Back | واپس | वापस
 The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا آج والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या आज वाले सफ़हे से आवाज़ डालिए।
+The voice didn't play. It may still be downloading: connect to the internet, or install it from the Progress tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا ترقی والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या तरक़्क़ी वाले सफ़हे से आवाज़ डालिए।
 The voice didn't play. It may still be downloading: connect to the internet. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए।
 Listening… | سن رہے ہیں… | सुन रहे हैं…
 Check me | میری بولی پرکھیے | मेरी बोली परखिए
@@ -1589,6 +1594,7 @@ Guftagu listens only when you tap a button, so that you can hear yourself or hav
 Your voice is turned into text to check what you said or to write it down. It may be sent to Apple for this. | آپ کی بات جانچنے یا لکھنے کے لیے آواز کو لکھائی میں بدلا جاتا ہے۔ اس کے لیے آواز ایپل کو بھیجی جا سکتی ہے۔ | आपकी बात जाँचने या लिखने के लिए आवाज़ को लिखाई में बदला जाता है। इसके लिए आवाज़ ऐपल को भेजी जा सकती है।
 # Voices on the iPhone (Prompts.kt)
 Listening needs a Hindi or Urdu voice. To add a Hindi one, go to the phone's Settings, then Accessibility, then the page for having text read aloud, then Voices. Then come back. Until then, cards show text. | سننے کے لیے ہندی یا اردو آواز چاہیے۔ ہندی آواز ڈالنے کے لیے فون کی سیٹنگ میں ایکسیسبلٹی کھولیے، پھر لکھا ہوا پڑھ کر سنانے والا صفحہ، پھر آوازیں۔ اس کے بعد واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए हिंदी या उर्दू आवाज़ चाहिए। हिंदी आवाज़ डालने के लिए फ़ोन की सेटिंग में ऐक्सेसिबिलिटी खोलिए, फिर लिखा हुआ पढ़कर सुनाने वाला सफ़हा, फिर आवाज़ें। इसके बाद वापस आइए। तब तक लिखा हुआ दिखाई देगा।
+Listening needs a Bengali voice. To add one, go to the phone's Settings, then Accessibility, then the page for having text read aloud, then Voices. Then come back. Until then, cards show text. | سننے کے لیے بنگالی آواز چاہیے۔ آواز ڈالنے کے لیے فون کی سیٹنگ میں ایکسیسبلٹی کھولیے، پھر لکھا ہوا پڑھ کر سنانے والا صفحہ، پھر آوازیں۔ اس کے بعد واپس آئیے۔ تب تک لکھا ہوا دکھائی دے گا۔ | सुनने के लिए बंगाली आवाज़ चाहिए। आवाज़ डालने के लिए फ़ोन की सेटिंग में ऐक्सेसिबिलिटी खोलिए, फिर लिखा हुआ पढ़कर सुनाने वाला सफ़हा, फिर आवाज़ें। इसके बाद वापस आइए। तब तक लिखा हुआ दिखाई देगा।
 # Rounds
 I got the gist | مطلب سمجھ میں آ گیا | मतलब समझ में आ गया
 I got a little | تھوڑا سا سمجھ میں آیا | थोड़ा सा समझ में आया

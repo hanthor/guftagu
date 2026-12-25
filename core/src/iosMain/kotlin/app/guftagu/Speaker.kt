@@ -17,9 +17,11 @@ private fun phoneVoices() = AVSpeechSynthesisVoice.speechVoices().filterIsInstan
     }, v.quality.toInt())
 }
 
-/** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. */
+/** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. A Bengali language is read by its Bengali voice. */
 class Speaker(
     private val voices: () -> List<PhoneVoice> = ::phoneVoices, private val synthesizer: AVSpeechSynthesizer = AVSpeechSynthesizer(), private val turns: Turns = phoneTurns,
+    /** The voices the language's settings name. Without any, it is Urdu and Hindi. */
+    private val languages: () -> List<String> = { emptyList() },
     private val preference: () -> String,
 ) : Speaking {
     override var voice by mutableStateOf(Voice.LOADING)
@@ -63,7 +65,7 @@ class Speaker(
     override fun connect() = choose()
     override fun choose() {
         silent = false
-        cast = Cast(voices(), urduFirst = preference() == "ur")
+        cast = Cast(voices(), urduFirst = preference() == "ur", languages = languages())
         voice = cast.voice
     }
 
@@ -74,7 +76,7 @@ class Speaker(
         else { lesson = null; next.also { next = null }?.invoke() }
     }
 
-    override val available get() = voice == Voice.URDU || voice == Voice.HINDI
+    override val available get() = voice.reads
     /** Safe to rely on sound alone, with the text hidden. Whether the silent switch is on, iOS doesn't tell. */
     override val audible get() = available && !silent
 
@@ -101,7 +103,7 @@ class Speaker(
 
     private fun speak(line: Line, index: Int, man: Boolean?, slow: Boolean, pause: Boolean) {
         val (who, pitch) = cast.of(man) ?: return
-        val text = if (voice == Voice.HINDI) line.hi else line.ur
+        val text = voice.text(line)
         val u = AVSpeechUtterance(string = text)
         u.voice = AVSpeechSynthesisVoice.voiceWithIdentifier(who.id)
         u.pitchMultiplier = pitch

@@ -17,7 +17,7 @@ class UrduTextTest {
 
     @Test fun iPhoneVoiceHelpHasBothScripts() {
         val words = Words(file)
-        for (en in listOf(Prompts.VOICE, Prompts.SETTINGS)) {
+        for (en in listOf(Prompts.VOICE, Prompts.VOICE_BENGALI, Prompts.SETTINGS)) {
             assertTrue(words.find(en, devanagari = false).orEmpty().any { it in '\u0621'..'\u06d3' }, "no Urdu script: $en")
             assertTrue(words.find(en, devanagari = true).orEmpty().any { it in '\u0900'..'\u097f' }, "no Devanagari: $en")
         }
