@@ -137,10 +137,11 @@ function home() {
       pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
+    h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, reading lessons, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, writing by hand, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
 function offlineHome() {
@@ -467,6 +468,54 @@ function meaning(w, line, e, coming) {
 }
 
 // ---- Settings, offline and backups.
+// ---- Reading lessons, in either script.
+let script = null   // the one the list shows, if the learner has picked one
+const inScript = (lang, text, cls) => h('p', { class: cls, lang: LANG[lang], dir: lang === 'ur' ? 'rtl' : 'ltr' }, text)
+const speak = line => voice.can() && button(tr('Listen'), () => voice.say('reading', [line]), 'tonal', 'play')
+function lessons() {
+  const s = script ??= web.reading(), pick = (id, name, lang) => chip(name, s === id, () => { script = id; lessons() }, lang)
+  page({ title: tr('Reading') }, h('h2', {}, tr('Learn to read')), h('div', { class: 'row' }, pick('deva', 'देवनागरी', 'hi'), pick('script', 'نستعلیق', 'ur')),
+    quiet('You already know these words by ear. Learn to recognise them on the page, a few letters at a time.'),
+    h('ul', { class: 'list' }, web.lessons(s).map(l => h('li', {}, h('a', { class: 'card', href: `/reading/${s}-${l.index}` }, h('b', {}, `${l.index + 1}. ${l.title}`), inScript(s === 'deva' ? 'hi' : 'ur', l.sample, 'face small'),
+      l.letters && [h('span', { class: 'quiet' }, tr('New letters:')), inScript(s === 'deva' ? 'hi' : 'ur', l.letters)], l.done && h('span', { class: 'fit' }, tr('Done')))))))
+}
+async function lesson(id = '') {
+  const mine = here(), [s, n] = id.split('-'); await voice.ready(); if (mine !== here()) return
+  const l = ['deva', 'script'].includes(s) && web.lesson(s, Number(n)); if (!l) return lost()
+  script = s
+  const top = { title: l.title, back: '/reading' }, [time, to] = timed(), tasks = [...l.tasks], mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1])
+  let count = 0, wrong = 0
+  const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), speak(w.line))
+  function meet() {
+    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)),
+      l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), speak(x.word.line)],
+        x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
+      l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
+  }
+  function ask() {
+    const t = tasks[0]; if (!t) return end()
+    const ear = t.kind === 'HEAR' && voice.can(), lang = t.kind === 'HEAR' ? l.written : l.plain, verdict = h('p', { role: 'status' }), after = h('div', { class: 'part' }), face = h('div', { class: 'panel' })
+    let picked = null
+    const next = button(tr('Next'), () => { tasks.shift(); if (picked !== t.right) tasks.splice(Math.min(3, tasks.length), 0, t); count++; to(ask) }, 'main'); next.disabled = true
+    const choices = mix(t.options).map(o => h('button', { type: 'button', class: 'choice', lang: LANG[lang], dir: lang === 'ur' ? 'rtl' : 'ltr', onclick: e => {
+      if (picked != null) return; picked = o; next.disabled = false; if (o !== t.right) wrong++
+      for (const b of choices) { const right = b.value === t.right; if (right || b === e.currentTarget) { b.classList.add(right ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, right ? '✓' : '✗')) } b.setAttribute('aria-disabled', 'true') }
+      verdict.textContent = o === t.right ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')
+      if (!t.word) return; web.answered(t.word.written, o === t.right); if (o !== t.right) after.append(parts(t.word)); if (voice.can()) voice.say('reading', [t.word.line])
+    } }, o)); for (const b of choices) b.value = b.textContent
+    face.append(quiet(t.kind === 'LETTER' ? 'Which sound is this?' : t.kind === 'READ' ? 'What does this say?' : ear ? 'Which one did you hear?' : 'Which one is this?'),
+      t.kind !== 'HEAR' ? inScript(l.written, t.face, 'face') : ear ? speak(t.word.line) : inScript(l.plain, t.word.plain, 'face'))
+    page({ ...top, progress: 100 * count / (count + tasks.length), bottom: next }, face, h('div', { class: 'list' }, choices), verdict, after)
+    if (ear) voice.say('reading', [t.word.line])
+  }
+  function end() {
+    web.finished(s, n)
+    page({ ...top, progress: 100, bottom: link(tr('Finish'), '/reading', 'main') }, h('h2', {}, wrong ? tr('Finished, with %d to look at again', wrong) : tr('Everything right first time')),
+      l.words.map(w => h('div', { class: 'panel' }, inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain))))
+  }
+  leave = time; meet()
+}
+
 // ---- Videos on YouTube, and the clips a learner keeps from them.
 const span = c => h('b', { dir: 'ltr' }, `${web.clock(c.from)} – ${web.clock(c.to)}`), own = text => text && h('p', { dir: 'auto' }, text)
 function videos() {
@@ -564,6 +613,8 @@ function route() {
   else if (p.startsWith('/talk/')) return talk(arg)
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()
+  else if (p === '/reading') lessons()
+  else if (p.startsWith('/reading/')) return lesson(arg)
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()

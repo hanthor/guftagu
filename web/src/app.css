@@ -51,6 +51,7 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .75rem; } .tiles li { display: flex; } .tile { flex: 1; min-width: 0; overflow: hidden; }
 .tile img, .front img { display: block; border-radius: 12px; object-fit: cover; aspect-ratio: 3 / 2; width: 100%; background: var(--track); margin-bottom: .375rem; } .tile.cover img { aspect-ratio: 1; }
 .tile [lang=ur] { text-align: right; } .front { align-self: center; width: min(100%, 20rem); } .front.cover { width: min(100%, 16rem); } .front.cover img { aspect-ratio: 1; }
+.face { text-align: center; color: var(--primary); font-size: 3rem; } .face.small { font-size: 1.75rem; }
 .name { text-align: center; color: var(--primary); font-size: 1.75rem; }
 .card.pic { flex-direction: row; gap: .75rem; align-items: flex-start; } .card.pic > span { flex: 1; min-width: 0; } .card.pic > span > .quiet { display: block; } .card.pic img { width: 4.5rem; aspect-ratio: 1; object-fit: cover; border-radius: 12px; flex: none; }
 .reply { border-radius: 18px; display: flex; flex-direction: column; align-items: stretch; gap: .5rem; } .reply.fine { background: var(--card); } .reply .tonal { align-self: flex-start; border: 1px solid var(--edge); } .panel > .tonal { align-self: flex-start; }
