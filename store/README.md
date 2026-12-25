@@ -17,7 +17,7 @@ Everything to paste or upload in Play Console. See [the plan](../docs/play-store
 
 ## Suggested answers to the forms
 
-A draft, compared with the app at 1.23 and with Google's help pages on 25 December 2026. Check each against the wording on the form. The account owner is answerable for them.
+A draft, compared with the app at 1.29 and with Google's help pages on 25 December 2026. Check each against the wording on the form. The account owner is answerable for them.
 
 - **Category:** Education. **In-app purchases:** no. **Sign-in needed for review:** no, and the app has no accounts.
 - **Contains ads:** yes. The app has none of its own and no advertising kit, but YouTube's player may show ads inside it. Google's [help page](https://support.google.com/googleplay/android-developer/answer/9859455) doesn't mention embedded players, so this is the careful reading. It puts "Contains ads" on the store page.
@@ -34,7 +34,7 @@ Read [Google's definitions](https://support.google.com/googleplay/android-develo
 | Data type | What it is here | Shared | Purposes |
 |---|---|---|---|
 | App activity: other user-generated content | Votes: how hard, how they sounded, faults | No | App functionality, analytics |
-| App activity: other actions | Votes: first answers, finished, plays, level | No | App functionality, analytics |
+| App activity: other actions | Votes: first answers, finished, plays, when to hear it again, level | No | App functionality, analytics |
 | App activity: app interactions | YouTube: what is watched | Yes | App functionality, analytics, advertising |
 | Device or other IDs | The random number sent with votes; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
 | Location: approximate | YouTube can work it out from the internet address | Yes | App functionality, analytics, advertising |
@@ -47,7 +47,7 @@ Why:
 - **Speech check and writing down:** **Check me** and **Say a sentence, and the phone writes it** both use the phone's speech service. The app never gets or uploads the sound, but that service may send it to Google or the phone's maker. The screen with the writing button says "The phone's speech service may send your voice to the company that makes it." **Check me** has no such notice, so Google's exception for actions the person starts is weaker there. Declaring audio as shared is the careful answer.
 - **Not declared:** progress and saved recordings stay on the phone. GitHub sees the internet address when recordings download. Reports and **Share how it's going** leave only when the person sends them.
 
-**Owner to decide:** whether to declare audio at all, and whether YouTube's types count as shared.
+**Decided** (25 December 2026): declare audio (voice or sound recordings) as collected and shared, for app functionality, and declare YouTube's types (app interactions, device or other IDs, approximate location) as shared. The account owner still checks both against the form's wording and enters them in Play Console.
 
 ### Playing in the background
 
