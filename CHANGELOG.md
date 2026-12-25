@@ -1,5 +1,15 @@
 # Changes
 
+## 1.25
+
+- **Today is put together for you, afresh each day.** Everything in the app is weighed by what you need now: phrases about to slip away, a skill you've left alone, what stops you in recordings, what you tend to finish, and what goes with the day's recording. The best that fit into your usual time make the day, so no two weeks are alike.
+- **Each thing says why it's there,** and about how long the day will take.
+- **Something else instead.** Turn a suggestion down and another takes its place. The app remembers, and offers less of what you never do.
+- **How hard a recording is now goes by how fast it's spoken, how clear it is and how rare its words are,** measured for each of them. A long one is no longer called hard for being long. If speed is what stops you, it counts for more.
+- **All the recordings, from the start.** The welcome offers to download everything (about 490 MB), and that is what happens unless you choose otherwise. You can begin at once while they arrive, and on mobile data they wait for Wi-Fi.
+- Lists say where someone speaks fast or slowly, or is hard to make out.
+- Recordings vary more from day to day in theme, place and speaker, and keep to what you like about half the time.
+
 ## 1.24
 
 - **A topic lists everything in it, straight away.** It used to open with about ten recordings, and the rest were one more tap away. Now the whole list is there, the shortest first, in groups by length, with the search and the choices on top.

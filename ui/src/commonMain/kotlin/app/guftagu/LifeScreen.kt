@@ -21,17 +21,6 @@ import androidx.compose.ui.unit.dp
     Quiet("The recordings stay on this phone, and phone backups leave them out. If you change phones, they don't come along.")
 }
 
-/** On Today, once three months have passed since a story was last told. */
-@Composable fun LifeCard(env: Env, open: (String) -> Unit) {
-    val p = Life.due(env.store.told.values, env.store.day()) ?: return
-    Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Text(tr("Three months on"), style = MaterialTheme.typography.titleMedium)
-        Text(env.gist(env.you(p.line)), style = MaterialTheme.typography.bodyLarge)
-        Quiet("You've told this story before. Tell it again, then hear how you told it then.")
-        Button({ open("life:${p.id}") }) { Text(tr("Tell it again")) }
-    }
-}
-
 /** Questions to put to a real person, and what came of earlier talks. */
 @Composable fun AskingScreen(env: Env, open: (String) -> Unit) = Page("Ask someone about their life", env) {
     val s = env.store

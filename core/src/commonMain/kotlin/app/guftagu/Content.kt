@@ -133,6 +133,8 @@ class Content(read: (String) -> String) {
     val allStories get() = stories + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
+    /** How fast and how clearly each recording is spoken. The web version adds those of its packs. */
+    val pace: MutableMap<String, Pace> = read("pace.txt").lines().filter { it.isNotBlank() }.associateTo(HashMap()) { l -> l.split(" ").let { it[0] to Pace(it[1].toFloat(), it[2].toInt()) } }
     val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
 
     val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->

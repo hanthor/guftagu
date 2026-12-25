@@ -38,13 +38,15 @@ import androidx.compose.ui.unit.dp
     val s = env.store
     val set = s.settings
     var at by rememberSaveable { mutableIntStateOf(0) }
-    val last = 4
+    val last = 4; val d = env.downloads
+    // Everything there is, unless they'd rather not: Today can only choose from what is on the phone.
+    var all by rememberSaveable { mutableStateOf(true) }; val offered = first && d.left.isNotEmpty() && !d.running
     if (first) Teach(env, "welcome")
     BackHandler(at > 0) { at-- }
     fun answer(f: (Settings) -> Settings) = s.update(f)
     Scaffold(bottomBar = {
         Column(Modifier.navigationBarsPadding().padding(16.dp)) {
-            Primary(if (at == last) "Start" else "Next", enabled = at > 0 || set.level > 0) { if (at == last) done() else at++ }
+            Primary(if (at == last) "Start" else "Next", enabled = at > 0 || set.level > 0) { if (at == last) { if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
             if (at == 0 && first) TextButton(done, Modifier.fillMaxWidth()) { Text(tr("Skip the questions")) }
         }
     }) { pad -> key(at) { Tab(Modifier.padding(pad)) {
@@ -89,6 +91,12 @@ import androidx.compose.ui.unit.dp
             }
             else -> {
                 Text(tr("Last things"), style = MaterialTheme.typography.headlineSmall)
+                if (offered) {
+                    Text(tr("Real people to listen to"), style = MaterialTheme.typography.titleMedium)
+                    Pick(all, tr("Download everything") + " · " + size(d.left), tr("%d recordings of real people. The more there are, the better each day can suit you.", d.left.sumOf { it.clips })) { all = true }
+                    Pick(!all, "Not now", "You start with a few that come with the app") { all = false }
+                    if (all) Quiet(if (d.metered) "You're on mobile data, so they'll wait for Wi-Fi." else "You can start right away. They arrive while you practise.")
+                }
                 Panel { Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
                 Panel { UrduOnlySwitch(s) }
                 Panel { TeacherSwitch(env) }
@@ -116,49 +124,55 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
 /** Who is talking: "Man · 18-30". The marks keep an age from turning round in right-to-left text. */
 @Composable fun who(c: Clip) = c.who.split(", ").map { if (it[0].isDigit()) "\u2066$it\u2069" else tr(it) }.joinToString(" · ")
 
-/** Least recently finished first; never-finished ones come first, in book order. */
-private fun next(store: Store, ids: List<String>): String =
-    ids.firstOrNull { store.finished[it] == store.day() } ?: ids.minBy { store.finished[it] ?: -1L }
+/** All that is still to download, in the order it's most use: from the place the learner chose, then the easy ones for someone at an early level, then Lucknow's. */
+private fun gather(env: Env): List<Offer> { val place = env.settings.place; val early = env.settings.level in 0..2
+    return env.downloads.left.sortedWith(compareBy({ place.isEmpty() || place !in it.from }, { early && "easy" !in it.id }, { it.title != "Lucknow" })) }
 
-/** One thing to do today. [why] says what it's for. */
-private class Task(val route: String, val kind: String, val name: String?, val sub: String, val why: String, val done: Boolean)
+/** One thing to do today. [why] says what brought it here. */
+private class Task(val item: Item, val kind: String, val name: String?, val sub: String, val why: String, val minutes: Int, val done: Boolean) { val route get() = item.key }
 
-/** Today's practice, in order: what the unit needs, at the learner's level, with reading only for those who want it. */
-@Composable private fun tasks(env: Env): Pair<DayPlan, List<Task>> {
-    val s = env.store
-    val c = env.content
-    val today = s.day()
-    val log = s.log()
-    val set = s.settings
-    val queue = Queue.build(c, s.memory, s.playedDialogues(), log.fresh, set.newPerDay, today, unit = set.unit, level = set.level, kept = s.kept, scenes = s.scenes)
-    val plan = Course.plan(c, env.library, s)
-    val out = mutableListOf<Task>()
-    val new = queue.count { it.isNew }
-    out += Task("review", "Recall", null, when {
-        queue.isEmpty() -> "Done for today. Rest is part of the method."
-        log.reviews == 0 && s.memory.isEmpty() -> tr("%d phrases to meet", new)
-        else -> tr("%d to review, %d new", queue.size - new, new)
-    }, "Phrases come back just before you'd forget them.", queue.isEmpty())
-    val lesson = Reading.today(c.lessons, s.finished, today, Course.scripts(c, s))?.let { c.lessons.getValue(it) }?.let { l -> next(s, l.map { it.id }).let { id -> l.first { it.id == id } } }
-    if (lesson != null) {
-        val name = if (lesson.script == Script.NASTALIQ) "Urdu script" else "Hindi script"
-        val again = Reading.due(c.lessons.getValue(lesson.script), s.memory, today).size
-        val mixed = "${lesson.script.id}:-1"; val mixedNow = s.finished[mixed] == today
-        val why = "Words you already know by ear, a few letters at a time. No reading needed to start."
-        // Enough old words to reread come before anything new.
-        out += if (mixedNow || again >= 10 && s.finished[lesson.id] != today) Task(mixed, "Learn to read", name, if (mixedNow) "Mixed practice" else tr("%d words are due again", again), why, mixedNow)
-            else Task(lesson.id, "Learn to read", name, tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (lesson.script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, why, s.finished[lesson.id] == today)
+/** Today's list, which [Guide] puts together for this learner, in words. */
+@Composable private fun tasks(env: Env): List<Task> {
+    val s = env.store; val c = env.content; val library = env.library; val set = s.settings
+    val agenda = remember(s.day(), set, library, s.offer) { Guide.today(c, library, s) }
+    LaunchedEffect(agenda) { s.offer(agenda) }
+    return agenda.items.mapNotNull { i ->
+        val id = i.key.substringAfter(':'); val done = Guide.done(c, s, i)
+        fun task(kind: String, name: String?, sub: String, why: String) = Task(i, kind, name, sub, why, Guide.minutes(c, library, s, i), done)
+        val told = s.told[id.toIntOrNull()]
+        when (i.kind) {
+            Act.RECALL -> { val q = Guide.queue(c, s); val new = q.count { it.isNew }
+                task("Recall", null, when { q.isEmpty() -> "Done for today. Rest is part of the method."; s.log().reviews == 0 && s.memory.isEmpty() -> tr("%d phrases to meet", new); else -> tr("%d to review, %d new", q.size - new, new) }, "Phrases come back just before you'd forget them.") }
+            Act.READ -> { val script = Script.entries.first { it.id == i.key.substringBefore(':') }; val lesson = c.lessons.getValue(script).find { it.id == i.key }
+                task("Learn to read", if (script == Script.NASTALIQ) "Urdu script" else "Hindi script", if (lesson == null) (if (done) "Mixed practice" else tr("%d words are due again", Reading.due(c.lessons.getValue(script), s.memory, s.day()).size))
+                    else tr("Lesson %d", lesson.index + 1) + ": " + lesson.sample().let { if (script == Script.DEVANAGARI) "\u2066$it\u2069" else it }, "Words you already know by ear, a few letters at a time. No reading needed to start.") }
+            Act.HEAR, Act.AGAIN -> env.clip(id)?.let { x -> task(if (i.kind == Act.HEAR) "Real voices" else "Hear it again", called(x), clock(x.seconds) + " · " + tr(x.sub), "") }
+            Act.VOICES -> c.prompts.find { it.id == id }?.let { task("One question, several voices", null, env.gist(env.you(it.line)), "Hear how different people answer it, then answer it yourself") }
+            Act.STORY -> c.allStories.find { it.id == id }?.let { task("Listen and read", it.title, it.sub, "Listen first, and then see how it's written.") }
+            Act.CONVERSE -> c.dialogues.find { it.id == id }?.let { task("Converse", it.title, it.sub, "Answer aloud before you look. That's what makes it stick.") }
+            Act.SPEAK -> c.topics.getOrNull(id.toInt())?.let { task("Speak at length", null, env.gist(it.line), "The same story three times, so that it comes more easily.") }
+            Act.RETELL -> told?.let { task("Say it again", null, env.gist(env.about(it)), "You talked about this last time. Tell it once more, and then hear both.") }
+            Act.LIFE -> Life.STORIES.find { it.id == id }?.let { task("Three months on", null, env.gist(env.you(it.line)), "You've told this story before. Tell it again, then hear how you told it then.") }
+            Act.ASK -> task("Ask someone about their life", null, "A friend, a neighbour, a relative", "You're there to listen: one question, and then only about what they mention.")
+        }?.let { t -> cause(env, i)?.let { Task(i, t.kind, t.name, t.sub, it, t.minutes, t.done) } ?: t }
     }
-    val clip = plan.clip
-    out += Task("clip:${clip.id}", "Real voices", called(clip), clock(clip.seconds) + " · " + tr(clip.sub), tr("Why this one?") + " " + reason(env, plan.why), s.finished["clip:${clip.id}"] == today)
-    val talk = c.dialogues.find { "talk:${it.id}" == plan.work }
-    if (talk != null) out += Task("talk:${talk.id}", "Converse", talk.title, talk.sub, "Answer aloud before you look. That's what makes it stick.", s.finished["talk:${talk.id}"] == today)
-    // Two minutes of talk alone is no place to begin.
-    else if (set.level != 1) out += Task(plan.work, "Speak at length", null, env.gist(c.topics[plan.work.substringAfter(':').toInt()].line), "The same story three times, so that it comes more easily.", s.finished[plan.work] == today)
-    val story = c.allStories.first { "story:${it.id}" == plan.story }
-    val told = s.finished["story:${story.id}"] == today
-    if (lesson == null || today % 2 == 0L || talk == null && set.level == 1 || told) out += Task("story:${story.id}", "Listen and read", story.title, story.sub, "Listen first, and then see how it's written.", told)
-    return plan to out
+}
+
+/** Why [i] is on today's list, or null where what its kind is for says enough. */
+@Composable private fun cause(env: Env, i: Item): String? { val n = i.note.toIntOrNull() ?: 0
+    return when (i.cause) {
+        Cause.KIND -> null
+        Cause.PICK -> env.clip(i.key.substringAfter(':'))?.let { c -> Why.entries.find { it.name == i.note.substringBefore(':') }?.let { tr("Why this one?") + " " + reason(env, Pick(c, it, i.note.substringAfter(':', ""))) } }
+        Cause.DUE -> if (n == 1) tr("One phrase is about to slip away.") else tr("%d phrases are about to slip away.", n)
+        Cause.GAP -> if (i.kind.skill == Skill.SPEAK) tr("You haven't spoken aloud for %d days.", n) else if (i.kind.skill == Skill.READ) tr("You haven't read anything for %d days.", n) else tr("You haven't listened for %d days.", n)
+        Cause.THEME -> tr("It's on the same theme as today's recording.")
+        Cause.UNIT -> tr("It goes with the unit you're on.")
+        Cause.FAST -> tr("Fast talk has often stopped you. The second time, more of it opens up.")
+        Cause.HARD -> tr("It was hard a few days ago. Hear how much more you catch now.")
+        Cause.NEW -> tr("Something you haven't tried yet.")
+        Cause.WHILE -> tr("It's been a while since you did one of these.")
+        Cause.LIKED -> tr("You nearly always finish one of these.")
+    }
 }
 
 /** A word of welcome in the script the learner has on. */
@@ -166,17 +180,18 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     if (env.settings.showUr) Urdu(ur, size, modifier, MaterialTheme.colorScheme.primary, TextAlign.Center)
     else Text(hi, modifier, fontFamily = Mukta, fontSize = (size * 0.8f).sp, lineHeight = (size * 1.2f).sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
 
+@Composable private fun length(minutes: Int) = tr("About %d min", maxOf(1, minutes))
+
 /** Leads through today's practice, one thing after another. Each returns here, and the next is ready. */
 @Composable fun DayScreen(env: Env, open: (String) -> Unit) {
-    val (_, all) = tasks(env)
-    var passed by rememberSaveable { mutableStateOf("") }
-    val left = all.filter { !it.done && it.route !in passed.split('\n') }
+    val s = env.store; val all = tasks(env)
+    val left = all.filter { !it.done }
     val next = left.firstOrNull()
     val n = all.count { it.done }
-    Page("Today", env, n / all.size.toFloat(), bottom = {
+    Page("Today", env, n / maxOf(1, all.size).toFloat(), bottom = {
         if (next != null) {
             Primary(if (n == 0) "Begin" else "Continue") { open(next.route) }
-            TextButton({ passed += "\n${next.route}" }, Modifier.fillMaxWidth()) { Text(tr("Not this one today")) }
+            TextButton({ s.offer(Guide.swap(env.content, env.library, s, next.item)) }, Modifier.fillMaxWidth()) { Text(tr("Something else instead")) }
         } else Primary("Finish", onClick = env.back)
     }) {
         if (next != null) {
@@ -186,6 +201,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
                 next.name?.let { Text(tr(it), style = MaterialTheme.typography.titleMedium) }
                 Text(tr(next.sub), style = MaterialTheme.typography.bodyLarge)
                 Quiet(next.why)
+                Quiet(length(next.minutes))
             }
             if (left.size > 1) { Text(tr("After that"), style = MaterialTheme.typography.titleMedium); left.drop(1).forEach { Quiet(tr(it.kind) + (it.name?.let { x -> ": " + tr(x) } ?: "")) } }
         } else {
@@ -199,7 +215,7 @@ private class Task(val route: String, val kind: String, val name: String?, val s
 @Composable fun Today(env: Env, modifier: Modifier, open: (String) -> Unit) {
     val s = env.store
     val c = env.content
-    val (plan, list) = tasks(env)
+    val list = tasks(env); val unit = remember(env.library, s.finished.toMap(), s.memory.toMap(), s.settings) { Course.now(c, env.library, s) }
     Teach(env, "today")
 
     Tab(modifier) {
@@ -216,16 +232,14 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         val left = list.filter { !it.done }
         if (left.isNotEmpty()) Primary(if (left.size == list.size) "Start today's practice" else tr("Carry on: %d left", left.size), Icons.Filled.PlayArrow) { open("day\n${left[0].route}") }
         else Text(tr("That's today's practice."), style = MaterialTheme.typography.titleLarge)
-        list.forEach { t -> Step(tr(t.kind) + (t.name?.let { ": " + tr(it) } ?: ""), t.sub, t.done) { open(t.route) } }
+        if (left.isNotEmpty()) Quiet(tr("Chosen for you today") + " · " + length(left.sumOf { it.minutes }))
+        list.forEach { t -> Step(tr(t.kind) + (t.name?.let { ": " + tr(it) } ?: ""), t.sub, t.done, t.why) { open(t.route) } }
         if (s.settings.level == 0) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Make it yours"), style = MaterialTheme.typography.titleMedium)
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
-        TellAgain(env, open)
-        LifeCard(env, open)
-        remember(env.library, s.finished.toMap()) { Rounds.today(Rounds.all(c, env.library, env.aim), s) }?.let { if (it.key in s.finished) null else it }?.let { RoundCard(env, it, open) }
-        plan.unit?.let { UnitCard(env, it, open) }
+        unit?.let { UnitCard(env, it, open) }
         if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
             Text(tr("A daily nudge, phrase cards and lines to answer, right in your notifications."), style = MaterialTheme.typography.bodyMedium)
@@ -238,11 +252,16 @@ private class Task(val route: String, val kind: String, val name: String?, val s
         else if (env.packs.loaded && missing(env).isNotEmpty() && !s.settings.askedMore) PlaceOffer(env) { s.update { it.copy(askedMore = true) } }
         else if (env.packs.loaded && env.packs.installed.isEmpty() && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Hear many more people"), style = MaterialTheme.typography.titleMedium)
-            Text(tr("%d recordings of real people are ready to download, place by place. Today and the course will use them.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
+            Text(tr("%d recordings of real people. The more there are, the better each day can suit you.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button({ open("places") }) { Text(tr("Choose places")) }
+                Button({ env.downloads.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = true) } }) { Text(tr("Download everything") + " · " + size(env.downloads.left)) }
                 TextButton({ s.update { it.copy(askedMore = true) } }) { Text(tr("Not now")) }
             }
+            TextButton({ open("places") }) { Text(tr("Choose places")) }
+        }
+        else if (env.downloads.wanted.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            val metered = env.downloads.metered; Text(tr(if (metered) "Your recordings are waiting for Wi-Fi." else "Your recordings are waiting for a connection."), style = MaterialTheme.typography.titleMedium)
+            TextButton({ env.downloads.go() }) { Text(tr(if (metered) "Use mobile data" else "Try again") + " · " + size(env.downloads.queued)) }
         }
         if (left.isEmpty()) ShelfEntry(env, open)
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
@@ -250,11 +269,12 @@ private class Task(val route: String, val kind: String, val name: String?, val s
     }
 }
 
-@Composable private fun Step(title: String, sub: String, done: Boolean, onClick: () -> Unit) = Panel(onClick = onClick) {
+@Composable private fun Step(title: String, sub: String, done: Boolean, why: String, onClick: () -> Unit) = Panel(onClick = onClick) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(tr(title), style = MaterialTheme.typography.titleMedium)
             Quiet(sub)
+            if (!done) Text(tr(why), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
         }
         Spacer(Modifier.width(12.dp))
         Icon(if (done) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked, tr(if (done) "Done" else "To do"),
