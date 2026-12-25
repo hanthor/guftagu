@@ -63,3 +63,50 @@ def test_summary(tmp_path):
     assert out.endswith('Bad, to remove:\na cut off\ns sounds read aloud')
     with pytest.raises(SystemExit, match='a: "fnie"'):
         l.summary(fill(text, {'a': 'fnie'}))
+
+
+def one_row(tmp_path):
+    """A sheet of one recording, the catalog it came from, and that recording's row."""
+    catalog = publish(tmp_path, {'x-6': ['a']})
+    text = l.sheet(tmp_path, catalog, set(), {})
+    return catalog, text, next(r for r in text.splitlines() if '[a]' in r)
+
+
+@pytest.mark.parametrize('edit', [
+    lambda r: r.removesuffix('|  |') + '| cut off | at the end |',
+    lambda r: r + ' fine',
+    lambda r: r + '\nfine',
+    lambda r: r.replace('| 1:15 |', '| 1:15 fine |'),
+    lambda r: r.replace('| x-6 |', '| x-6 fine |'),
+    lambda r: r.replace(') |', ') fine |'),
+    lambda r: r.replace('/r/a)', '/r/a fine)'),
+    lambda r: r.replace('[a]', '[a fine]'),
+    lambda r: r.replace('/r/a', '/r/') + ' fine',
+    lambda r: r.removeprefix('|').removesuffix('|  |') + '| fine |',
+    lambda r: r.removesuffix('|  |') + '| fine |\n' + r,
+])
+def test_a_broken_row_stops_it_before_a_verdict_is_lost(tmp_path, edit):
+    catalog, text, row = one_row(tmp_path)
+    broken = text.replace(row, edit(row))
+    with pytest.raises(SystemExit, match='line'):
+        l.summary(broken)
+    with pytest.raises(SystemExit, match='line'):
+        l.sheet(tmp_path, catalog, set(), {}, broken)
+
+
+@pytest.mark.parametrize('edit', [
+    lambda r: r.removesuffix('|  |') + '| cut off',
+    lambda r: r.removesuffix('|  |') + '|cut off|  ',
+])
+def test_a_row_without_its_last_pipe_or_padding_is_read(tmp_path, edit):
+    catalog, text, row = one_row(tmp_path)
+    edited = text.replace(row, edit(row))
+    assert l.summary(edited).endswith('a cut off')
+    assert l.rows(l.sheet(tmp_path, catalog, set(), {}, edited))['a']['verdict'] == 'cut off'
+
+
+def test_a_reformatted_table_is_read_and_a_lost_heading_stops_it(tmp_path):
+    _, text, _ = one_row(tmp_path)
+    assert set(l.rows(text.replace('|---|---|---|---|---|', '| :--- | --- | ---: | --- | --- |'))) == {'a'}
+    with pytest.raises(SystemExit, match='heading'):
+        l.rows(text.replace('|---|---|---|---|---|', ''))

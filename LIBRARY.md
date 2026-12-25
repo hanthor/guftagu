@@ -58,7 +58,7 @@ For another dataset, write a reader like `indicvoices()` in `harvest.py`; the re
 
 [The listening sheet](docs/listening-sheet.md) has ten recordings from each newer pack (all of a smaller one) and every one in `doubts.txt`, each with a link to play it in the web version. It needs someone who understands spoken Hindi and Urdu.
 
-1. Play a recording right through and write its verdict in the last column: `fine`, `sounds read aloud`, `bad sound`, `words don't match`, `cut off` or `not suitable`. Commit the sheet whenever you like.
+1. Play a recording right through and write its verdict in the last column: `fine`, `sounds read aloud`, `bad sound`, `words don't match`, `cut off` or `not suitable`. Commit the sheet whenever you like. If an edit leaves a line that cannot be read, both commands stop and name it, and change nothing.
 2. `python3 tools/library/listening.py sum` says how many flagged recordings were heard, what share of them sound read aloud, the same share for the others, and which are bad and should be removed. Calls and the Hindi archives are never judged by the check, so the others are only a rough comparison.
 
 To renew the sheet after packs or `doubts.txt` change, fetch the published packs and run `write`. Verdicts already filled in stay.

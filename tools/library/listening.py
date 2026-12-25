@@ -24,7 +24,10 @@ EACH = 10
 READ = 'sounds read aloud'
 BAD = (READ, 'bad sound', "words don't match", 'cut off', 'not suitable')
 VERDICTS = ('fine', *BAD)
-ROW = re.compile(r'\|(?P<title>[^|]*)\|(?P<pack>[^|]*)\|(?P<length>[^|]*)\| *\[(?P<id>[\w-]+)\]\([^)]*\)(?P<flagged><!--flagged-->)? *\|(?P<verdict>[^|]*)\|')
+# The last pipe may be left off. Every other cell is held to its shape, so that a verdict typed in the wrong place is not dropped.
+ROW = re.compile(r'\|(?P<title>[^|]*)\|(?P<pack> *[\w-]+ *)\|(?P<length> *\d+:\d\d *)\| *\[(?P<id>[\w-]+)\]\([^)\s]*/r/(?P=id)\)'
+                 r'(?P<flagged><!--flagged-->)? *\|(?P<verdict>[^|]*)\|?')
+RULE = re.compile(r'\|(?: *:?-+:? *\|){5}')                 # the line under the table's headings
 
 HEAD = f"""# Listening sheet
 
@@ -43,9 +46,23 @@ def order(id):
 
 
 def rows(text):
-    """Recording id to the cells of its row."""
-    found = (ROW.fullmatch(l.strip()) for l in text.splitlines())
-    return {m['id']: {k: (v or '').strip() for k, v in m.groupdict().items()} | {'flagged': 'yes' if m['flagged'] else ''} for m in found if m}
+    """Recording id to the cells of its row. Stops at any line of the table it cannot read, as a verdict may be on it."""
+    found, wrong, table = {}, [], False
+    for n, line in enumerate(text.splitlines(), 1):
+        line = line.strip()
+        if not table:
+            table = bool(RULE.fullmatch(line))
+        elif line:
+            m = ROW.fullmatch(line)
+            if m and m['id'] not in found:
+                found[m['id']] = {k: (v or '').strip() for k, v in m.groupdict().items()} | {'flagged': 'yes' if m['flagged'] else ''}
+            else:
+                wrong.append(f'line {n}{", a second row for one recording" if m else ""}: {line}')
+    if text.strip() and not table:
+        raise SystemExit('The table on the sheet has lost the line under its heading, |---|---|---|---|---|')
+    if wrong:
+        raise SystemExit('Cannot read these lines of the sheet. Put them right, so that no verdict is lost:\n' + '\n'.join(wrong))
+    return found
 
 
 def sheet(folder, catalog, doubts, named, old=''):
