@@ -34,12 +34,12 @@ The last two aren't Google's rules, but strangers will judge the app by them.
 
 - No account, no ads of our own, no tracking. Nothing is sent to us unless someone turns on votes on the recordings, which are off at first.
 - Your spoken answers are recorded only to play back to you.
-- **Checking what you said uses the phone's speech service.** On most phones that is Google's, and it may send the sound to Google.
+- **Checking what you said, and writing down a sentence you say, use the phone's speech service.** On most phones that is Google's, and it may send the sound to Google.
 - **Progress may be in your phone's own backup,** because the app allows Android backup.
 - Downloading packs contacts GitHub, which sees your internet address, as any website does.
 - Outside shows open other companies' sites. YouTube videos can also play inside the app, in YouTube's own player and only after a tap: YouTube then sees the person's address and what they watch, and may show ads. Think of this when answering the Data safety questions and "Does your app contain ads?".
 
-Votes are switched on (`VOTES` in `Posting.kt` has an address), so the app does collect data, by choice. The [suggested answers](../store/README.md) cover votes, YouTube and speech check.
+Votes are switched on (`VOTES` in `Posting.kt` has an address), so the app does collect data, by choice. The [suggested answers](../store/README.md) cover votes, YouTube, speech check and writing down a spoken sentence.
 
 ## Steps
 

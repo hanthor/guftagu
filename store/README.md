@@ -29,7 +29,7 @@ A draft, compared with the app at 1.23 and with Google's help pages on 25 Decemb
 Read [Google's definitions](https://support.google.com/googleplay/android-developer/answer/10787469) with these.
 
 - **Collects or shares data:** yes. **All encrypted on the way:** yes. **A way to ask for deletion:** yes, for votes, with **Delete what I sent**. The app can't delete what YouTube or a speech service holds.
-- **Optional, and not processed only for a moment,** for every type below. Nothing is sent until the person turns votes on, plays a video or taps **Check me**.
+- **Optional, and not processed only for a moment,** for every type below. None of it is sent until the person turns votes on, plays a video, or taps **Check me** or **Say a sentence, and the phone writes it**.
 
 | Data type | What it is here | Shared | Purposes |
 |---|---|---|---|
@@ -38,13 +38,13 @@ Read [Google's definitions](https://support.google.com/googleplay/android-develo
 | App activity: app interactions | YouTube: what is watched | Yes | App functionality, analytics, advertising |
 | Device or other IDs | The random number sent with votes; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
 | Location: approximate | YouTube can work it out from the internet address | Yes | App functionality, analytics, advertising |
-| Audio: voice or sound recordings | Speech check | Yes | App functionality |
+| Audio: voice or sound recordings | Speech check and writing down a spoken sentence | Yes | App functionality |
 
 Why:
 
 - **Votes** are off until the person says yes. Cloudflare handles them for us as a service provider, so that isn't sharing. The random number is made by the app, but it tells one phone's votes from another's.
 - **YouTube:** the app loads and controls the page the player is in, so Google's rule for web views applies. The button says YouTube will see the visit, so Google's exception for actions the person starts might cover "shared". Declaring it is the careful answer.
-- **Speech check:** the app never gets or uploads the sound, but the phone's speech service may send it to Google or the phone's maker. **Check me** doesn't say so, which is why the draft doesn't rely on that exception.
+- **Speech check and writing down:** **Check me** and **Say a sentence, and the phone writes it** both use the phone's speech service. The app never gets or uploads the sound, but that service may send it to Google or the phone's maker. The screen with the writing button says "The phone's speech service may send your voice to the company that makes it." **Check me** has no such notice, so Google's exception for actions the person starts is weaker there. Declaring audio as shared is the careful answer.
 - **Not declared:** progress and saved recordings stay on the phone. GitHub sees the internet address when recordings download. Reports and **Share how it's going** leave only when the person sends them.
 
 **Owner to decide:** whether to declare audio at all, and whether YouTube's types count as shared.
