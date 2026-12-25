@@ -2001,3 +2001,77 @@ What did they ask? | انھوں نے کیا پوچھا؟ | उन्होंन
 I'm lost: what does it mean? | سمجھ نہیں آیا، اس کا مطلب؟ | समझ नहीं आया, इसका मतलब?
 You can always say | آپ کبھی بھی کہہ سکتے ہیں | आप कभी भी कह सकते हैं
 Recording. Tap Stop when you've finished. | ریکارڈنگ ہو رہی ہے۔ ہو جائے تو «روکیے» دبائیے۔ | रिकॉर्डिंग हो रही है। हो जाए तो “रोकिए” दबाइए।
+Picture book | تصویروں والی کتاب | तस्वीरों वाली किताब
+Picture books, the easiest first | تصویروں والی کتابیں، سب سے آسان پہلے | तस्वीरों वाली किताबें, सबसे आसान पहले
+Read by a person. You can follow them before you know much, because the pictures tell you what the words mean. | انھیں ایک انسان نے پڑھا ہے۔ زبان کم آتی ہو تب بھی سمجھ آ جائیں گی، کیونکہ مطلب تصویریں بتا دیتی ہیں۔ | इन्हें एक इंसान ने पढ़ा है। ज़बान कम आती हो तब भी समझ आ जाएँगी, क्योंकि मतलब तस्वीरें बता देती हैं।
+Look and listen. The pictures tell you what the words mean. | دیکھیے اور سنیے۔ مطلب تصویریں بتا دیں گی۔ | देखिए और सुनिए। मतलब तस्वीरें बता देंगी।
+Look at the picture and listen. You needn't know the words yet. | تصویر دیکھیے اور سنیے۔ سارے لفظ آنا ضروری نہیں۔ | तस्वीर देखिए और सुनिए। सारे लफ़्ज़ आना ज़रूरी नहीं।
+Short stories | چھوٹی کہانیاں | छोटी कहानियाँ
+Next page | اگلا صفحہ | अगला पन्ना
+Now find the pictures | اب تصویریں پہچانیے | अब तस्वीरें पहचानिए
+Now see the words | اب لکھا ہوا دیکھیے | अब लिखा हुआ देखिए
+Show the words | لکھا ہوا دکھائیے | लिखा हुआ दिखाइए
+Hide the words | لکھا ہوا چھپائیے | लिखा हुआ छुपाइए
+Picture | تصویر | तस्वीर
+Which picture is this about? | یہ کس تصویر کی بات ہے؟ | यह किस तस्वीर की बात है?
+You found %d of %d by ear | سن کر پہچانیں: %d، کل: %d | सुनकर पहचानीं: %d, कुल: %d
+Here is the whole book. Tap a line to hear it, and hold a word for its meaning. | یہ رہی پوری کتاب۔ سننے کے لیے جملہ دبائیے، اور مطلب کے لیے لفظ کو دبائے رکھیے۔ | यह रही पूरी किताब। सुनने के लिए जुमला दबाइए, और मतलब के लिए लफ़्ज़ को दबाए रखिए।
+Hear the whole book | پوری کتاب سنیے | पूरी किताब सुनिए
+I like to read | مجھے پڑھنا اچھا لگتا ہے | मुझे पढ़ना अच्छा लगता है
+A boy looks for someone to read to | ایک لڑکا ڈھونڈ رہا ہے کہ کسے پڑھ کر سنائے | एक लड़का ढूँढ रहा है कि किसे पढ़कर सुनाए
+Counting animals | جانوروں کو گننا | जानवरों को गिनना
+One to nine, at the water | پانی کے پاس، ایک سے نو تک | पानी के पास, एक से नौ तक
+Fire | آگ | आग
+What it gives us | اس سے ہمیں کیا ملتا ہے | इससे हमें क्या मिलता है
+A very tall man | ایک بہت لمبا آدمی | एक बहुत लंबा आदमी
+Nothing he owns is big enough | اس کی ہر چیز اس کے لیے چھوٹی ہے | उसकी हर चीज़ उसके लिए छोटी है
+The hungry crocodile | بھوکا مگرمچھ | भूखा मगरमच्छ
+He looks for food, quietly | وہ چپکے چپکے کھانا ڈھونڈتا ہے | वह चुपके-चुपके खाना ढूँढता है
+Tom the banana seller | ٹوم کیلے بیچنے والا | टॉम केले बेचने वाला
+Nobody will buy from a man | اس سے کیلے کون خریدے گا؟ | उससे केले कौन ख़रीदेगा?
+Punishment | سزا | सज़ा
+Rahim eats all the fruit | رحیم سارے پھل کھا جاتا ہے | रहीम सारे फल खा जाता है
+Tingi and the cows | ٹینگی اور گائیں | टिंगी और गाएँ
+A boy, his grandmother, and the day the soldiers came | ایک لڑکا، اس کی دادی، اور وہ دن جب فوجی آئے | एक लड़का, उसकी दादी, और वह दिन जब फ़ौजी आए
+Goat, dog and cow | بکری، کتا اور گائے | बकरी, कुत्ता और गाय
+Why dogs run after cars | کتے گاڑیوں کے پیچھے کیوں بھاگتے ہیں | कुत्ते गाड़ियों के पीछे क्यों भागते हैं
+Children of wax | موم کے بچے | मोम के बच्चे
+They must never go near a fire | انھیں آگ کے پاس کبھی نہیں جانا چاہیے | उन्हें आग के पास कभी नहीं जाना चाहिए
+Why hippos have no hair | دریائی گھوڑوں کے بال کیوں نہیں ہوتے؟ | दरियाई घोड़ों के बाल क्यों नहीं होते?
+Rabbit is angry, and asks Fire for help | خرگوش ناراض ہے، اور آگ سے مدد مانگتا ہے | ख़रगोश नाराज़ है, और आग से मदद माँगता है
+Videos for beginners | نئے سیکھنے والوں کے لیے ویڈیو | नए सीखने वालों के लिए वीडियो
+Slow talk about what you can see, almost without English | جو دکھائی دے اسی کی باتیں، آہستہ آہستہ، انگریزی تقریباً نہیں | जो दिखाई दे उसी की बातें, आहिस्ता-आहिस्ता, अंग्रेज़ी तक़रीबन नहीं
+Watched: %d of %d | دیکھیں: %d، کل: %d | देखीं: %d, कुल: %d
+People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by. | یوٹیوب پر لوگوں نے یہ سیکھنے والوں کے لیے بنائی ہیں۔ وہ جو دکھاتے یا بناتے ہیں، اسی کے بارے میں آہستہ آہستہ بولتے ہیں۔ لفظوں کے مطلب نہ ڈھونڈیے: تصویروں پر دھیان دیجیے، جو سمجھ نہ آئے اسے جانے دیجیے۔ | यूट्यूब पर लोगों ने ये सीखने वालों के लिए बनाई हैं। वे जो दिखाते या बनाते हैं, उसी के बारे में आहिस्ता-आहिस्ता बोलते हैं। लफ़्ज़ों के मतलब न ढूँढिए: तस्वीरों पर ध्यान दीजिए, जो समझ न आए उसे जाने दीजिए।
+For the very start | بالکل شروع کے لیے | बिल्कुल शुरू के लिए
+A little harder | ذرا مشکل | ज़रा मुश्किल
+I've watched it | دیکھ لی | देख ली
+If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier. | زیادہ تر سمجھ آئی تو یہ آپ کے لیے ٹھیک ہے۔ نہیں تو کسی اور دن پھر دیکھیے، دوسری بار بہت آسان لگتی ہے۔ | ज़्यादातर समझ आई तो यह आपके लिए ठीक है। नहीं तो किसी और दिन फिर देखिए, दूसरी बार बहुत आसान लगती है।
+First words, with pictures | پہلے لفظ، تصویروں کے ساتھ | पहले लफ़्ज़, तस्वीरों के साथ
+More first words | کچھ اور پہلے لفظ | कुछ और पहले लफ़्ज़
+My home | میرا گھر | मेरा घर
+I'm hungry, and Mum isn't home | بھوک لگی ہے اور امی گھر پر نہیں | भूख लगी है और मम्मी घर पर नहीं
+Things I can make | میں کیا کیا بنا سکتا ہوں | मैं क्या-क्या बना सकता हूँ
+What I don't like about winter | سردیوں میں کیا اچھا نہیں لگتا | सर्दियों में क्या अच्छा नहीं लगता
+About myself | اپنے بارے میں | अपने बारे में
+What am I reading? | میں کیا پڑھ رہا ہوں؟ | मैं क्या पढ़ रहा हूँ?
+My family | میرا خاندان | मेरा ख़ानदान
+Vivek's day | وویک کا دن | विवेक का दिन
+What people look like | لوگ دیکھنے میں کیسے ہیں | लोग देखने में कैसे हैं
+A very smart dog | ایک بہت ہوشیار کتا | एक बहुत होशियार कुत्ता
+Payal dreams of a dragon | پائل کے خواب میں ڈریگن | पायल के ख़्वाब में ड्रैगन
+Things around us | آس پاس کی چیزیں | आस-पास की चीज़ें
+Names of fruit | پھلوں کے نام | फलों के नाम
+Names of animals | جانوروں کے نام | जानवरों के नाम
+Easy listening from the very start | بالکل شروع سے، آسان باتیں | बिल्कुल शुरू से, आसान बातें
+A monk visits an old lady | ایک سادھو اور بوڑھی اماں | एक साधु और बूढ़ी अम्माँ
+A story over chai | چائے پر ایک کہانی | चाय पर एक कहानी
+What's in the picture? | تصویر میں کیا ہے؟ | तस्वीर में क्या है?
+The Buddhist boy | بدھ مت کا لڑکا | बौद्ध लड़का
+Spot the difference | فرق ڈھونڈیے | फ़र्क़ ढूँढिए
+Chunnu wants a bicycle | چنو کو سائیکل چاہیے | चुन्नू को साइकिल चाहिए
+A tour of a clinic | کلینک کی سیر | क्लिनिक की सैर
+What I'm wearing | میں نے کیا پہنا ہے | मैंने क्या पहना है
+Indian food | ہندوستانی کھانا | हिंदुस्तानी खाना
+Your morning | آپ کی صبح | आपकी सुबह
+More about animals | جانوروں کے بارے میں کچھ اور | जानवरों के बारे में कुछ और

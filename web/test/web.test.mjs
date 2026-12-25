@@ -44,6 +44,13 @@ for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', '
   for (const [at, name] of [['/', 'home'], ['/theme/food', 'theme'], ['/all', 'all'], ['/you', 'settings'], ['/r/nothing', 'lost']]) { await p.goto(U + at); await p.locator('main').locator('.card, .panel, .button').first().waitFor(); await clean(`27-${n}-${name}`) }
 })
 
+test('the first screen turns to Hindi or Urdu at once, without waiting for the rest of the texts', async t => {
+  const p = await person(t); let let_go; const held = new Promise(ok => { let_go = ok }); await p.context().route('**/a/urdu-*', async r => { await held; await r.continue() })
+  await p.goto(U); await p.waitForFunction(() => performance.getEntriesByType('resource').some(e => /titles-/.test(e.name) && e.responseEnd)); await p.waitForTimeout(500)
+  for (const [app, script] of [['हिन्दी', /[\u0900-\u097f]/], ['اردو', /[\u0600-\u06ff]/]]) { await p.tap1(app); assert.match(await p.locator('h1').innerText(), script); assert.deepEqual((await latin(p)).filter(x => !/^English$|^Language/.test(x)), []) }
+  await p.locator('.pick').first().click(); assert.deepEqual(await latin(p), []); let_go(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor(); assert.deepEqual(await latin(p), [])
+})
+
 test('themes, and searching in any script', async t => {
   const p = await person(t); await begin(p); await p.goto(U); await p.locator('a[href^="/theme/"]').first().waitFor()
   await p.locator('a[href="/theme/food"]').click(); await p.locator('main li').first().waitFor(); await p.shot('30-theme', true)
@@ -224,7 +231,9 @@ test("a downloaded recording's word times come with its text, are kept with it a
   const files = readdirSync(join(ASSETS, 'times')), at = readdirSync(join(PUBLIC, 't')).map(f => [f.slice(0, -4), readFileSync(join(PUBLIC, 't', f), 'utf8')])
   const [id, , lines] = at.map(([id, text]) => { const own = text.split('\n#')[0]; return own.includes('\n~') ? [id, own, timed(id, own, `#${id}\n` + own.split('\n').filter(l => l[0] === '~').map(l => l.slice(1)).join('\n'))] : null }).find(x => x && x[2].length < 12 && x[2][0].said?.length > 8 && x[2][0].to - x[2][0].from > 4)
   assert.ok(files.some(f => readFileSync(join(ASSETS, 'times', f), 'utf8').includes(`#${id}\n`)))
-  const p = await person(t), c = p.context(); await listen(p); await begin(p); await p.goto(U + '/r/' + id); await looked(p)
+  const p = await person(t), c = p.context(); await listen(p); await begin(p)
+  // Wait here before going on: a page opened while the worker is still installing may never be taken over.
+  await looked(p); await p.goto(U + '/r/' + id); await looked(p)
   await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await c.setOffline(true)
   await text(p, id); await p.locator('.say .icon').first().click(); await p.locator('.say.now .said').first().waitFor(); right(lines, await p.evaluate(() => seen(2))); await p.shot('82-word-offline')
   await c.setOffline(false); await p.goto(U + '/you'); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()

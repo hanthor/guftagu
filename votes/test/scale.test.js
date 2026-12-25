@@ -77,7 +77,43 @@ test('answers at random look odd, and a few votes move little', async () => {
   // Those who do well elsewhere fail here, and the others don't.
   const order = [...people].sort((a, b) => at[a] - at[b]); await put(order.map((p, i) => [p, x.id, i < 30 ? 'easy' : 'hard', 1, 2, 1, 2]));
   await put(people.slice(0, 3).map((p) => [p, y.id, next() < 0.5 ? 'hard' : 'right', 1, 2, 1, 2]));
-  const f = await found(); assert.ok(f[x.id].odd > 1.8, `odd ${f[x.id].odd}`); assert.ok(Object.values(f).filter((r) => r.n >= 8 && r.odd > 1.8).length <= 3); assert.ok(Math.abs(f[y.id].moved) < 1);
+  const f = await found(); assert.ok(f[x.id].odd > 1.8, `odd ${f[x.id].odd}`); assert.ok(Object.values(f).filter((r) => r.rated >= 8 && r.odd > 1.8).length <= 3); assert.ok(Math.abs(f[y.id].moved) < 1);
+});
+
+test('a recording whose answers do not follow ability keeps its measured difficulty', async () => {
+  await live({ people: 60, each: 30, clips: 60 }); const used = new Set(Object.keys(await found())); const x = all.find((c) => !used.has(c.id) && c.start > 1 && c.start < 2);
+  const order = (await db.prepare("SELECT phone FROM votes GROUP BY phone ORDER BY AVG((felt = 'easy') - (felt = 'hard'))").all()).results.map((r) => r.phone);
+  // Those who do well elsewhere fail here, and the others don't; more say hard than easy, so counted as usual it would move.
+  await put(order.map((p, i) => [p, x.id, i < 20 ? 'easy' : 'hard', 1, 2, 1, 2]));
+  const fitted = (await found())[x.id]; assert.ok(fitted.odd > 1.8 && Math.abs(fitted.moved) > 0.1, `odd ${fitted.odd}, moved ${fitted.moved}`);
+  const { hard } = await (await server.fetch('https://votes.test/summary', { headers: { 'cf-connecting-ip': '10.0.0.2' } })).json();
+  assert.deepEqual(hard[x.id], [0, 60]); assert.ok(Object.values(hard).some(([m]) => m !== 0), 'the others still move');
+});
+
+const published = async () => (await (await server.fetch('https://votes.test/summary', { headers: { 'cf-connecting-ip': '10.0.0.3' } })).json()).hard;
+
+test('a few ratings among many answered questions do not make a recording odd', async () => {
+  const people = Array.from({ length: 20 }, (_, i) => `q${i}`); await join(people); const x = all.find((c) => c.start > 1 && c.start < 2);
+  // Strong learners all miss both questions, and only one, or three, say how it felt, against the rest.
+  for (const rated of [1, 3]) {
+    await db.batch(['votes', 'summary', 'fitted'].map((t) => db.prepare(`DELETE FROM ${t}`)));
+    await put(people.map((p, i) => [p, x.id, i < rated ? 'easy' : null, 0, 2, 1, 4]));
+    const fitted = (await found())[x.id]; assert.ok(fitted.moved > 1 && fitted.rated === rated, `rated ${fitted.rated}, moved ${fitted.moved}`);
+    assert.deepEqual((await published())[x.id], [Math.round(fitted.moved * 100), 20]);
+  }
+});
+
+test('one surprising rating among many that agree does not make a recording odd', async () => {
+  const mid = all.filter((c) => c.start > 1.5 && c.start < 2); const base = mid.slice(0, 30), x = mid[30];
+  for (const k of [8, 12]) {
+    await db.batch(['votes', 'phones', 'summary', 'fitted'].map((t) => db.prepare(`DELETE FROM ${t}`)));
+    const people = Array.from({ length: k }, (_, i) => `q${i}`); await join(people);
+    // All find thirty others easy, so they are known to be strong; then all but one find this one easy too.
+    await put(people.flatMap((p) => base.map((c) => [p, c.id, 'easy', 2, 2, 1, 3])));
+    await put(people.map((p, i) => [p, x.id, i ? 'easy' : 'hard', 2, 2, 1, 3]));
+    const fitted = (await found())[x.id]; assert.ok(Math.abs(fitted.moved) > 0.05, `moved ${fitted.moved}`);
+    assert.deepEqual((await published())[x.id], [Math.round(fitted.moved * 100), k]);
+  }
 });
 
 test('nothing about a learner is left behind, new phones wait a day, and the totals carry the result', async () => {

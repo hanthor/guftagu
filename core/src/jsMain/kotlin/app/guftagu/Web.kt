@@ -72,8 +72,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Takes in tales.txt, the longer stories. */
     fun tales(file: String) = content.tales(file)
     fun hasTales() = content.tales.isNotEmpty()
-    private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = ""): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
-        "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to picture("$kind:$id"))
+    private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = "", pic: String = picture("$kind:$id")): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
+        "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to pic)
     private fun picture(item: String) = item.substringAfter(':').let { id -> if (content.tales.any { "story:${it.id}" == item }) "cover-$id" else Art.of(item) }
     private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null) "" else tongue.say("Sentences: %d", s.lines.size))
     private fun card(d: Dialogue) = card("talk", d.id, d.title, d.ur, d.sub)
@@ -81,6 +81,26 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun stories() = content.stories.data { card(it) }
     /** Those from Pratham Books, the easiest first. */
     fun longer() = content.tales.data { card(it) }
+    // ---- Picture books, and videos for beginners.
+    private fun card(b: Book) = card("book", b.id, b.title, b.ur, b.sub, pic = b.cover.removePrefix("books/"))
+    /** Takes in the picture books: books.txt, a form feed, and book-times.txt. */
+    fun shelf(file: String) = file.split('\u000c').let { content.books(it[0], it[1]) }
+    fun hasBooks() = content.books.isNotEmpty()
+    fun books() = content.books.data { card(it) }
+    /** Whether they come first in the stories. */
+    fun early() = set.level < 3
+    /** A picture book with its pages, and which pictures to choose from for some of them, by page; or null. */
+    fun picture(id: String, seed: Int): dynamic { val b = content.books.find { it.id == id } ?: return null
+        return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.line.data()) },
+            "rounds" to b.rounds(kotlin.random.Random(seed)).data { r -> json("page" to b.leaves.indexOf(r.leaf), "among" to r.among.map { b.leaves.indexOf(it) }.toTypedArray(), "right" to r.among.indexOf(r.leaf)) },
+            "credit" to json("writer" to b.writer, "artist" to b.artist, "licence" to b.licence, "url" to b.url)) }
+    /** The book is done: these pages were known by ear, and these weren't. */
+    fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].line }, wrong.map { b.leaves[it].line }) }
+    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "done" to ("watch:${w.video}" in store.finished))
+    /** Videos others made for beginners, in order. */
+    fun watching() = content.watch.data { row(it) }
+    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level))
+
     fun talks() = content.dialogues.data { card(it) }
     /** A story to hear, read and answer questions on, or null. */
     fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
@@ -229,7 +249,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Words.
     /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
     fun words(id: String, n: Int): Array<Any?> {
-        val s = clips[id]?.segments?.getOrNull(n) ?: return emptyArray(); val said = Times.read(s.beats).map { s.start + it }; if (said.isEmpty()) return emptyArray()
+        val s = (clips[id] ?: content.books.find { it.clip.id == id }?.clip)?.segments?.getOrNull(n) ?: return emptyArray(); val said = Times.read(s.beats).map { s.start + it }; if (said.isEmpty()) return emptyArray()
         val (ur, hi, ro) = listOf(s.line.ur, s.line.hi, s.line.ro).map { Follow.map(s.line.hi, it) }
         fun mark(l: List<IntRange?>, i: Int) = l.getOrNull(i)?.let { arrayOf(it.first, it.last + 1) }
         return said.indices.toList().data { i -> json("from" to said[i], "to" to minOf(said.getOrElse(i + 1) { s.end }, s.end), "ur" to mark(ur, i), "hi" to mark(hi, i), "ro" to mark(ro, i)) }

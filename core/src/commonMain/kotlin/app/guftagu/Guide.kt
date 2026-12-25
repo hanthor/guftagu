@@ -4,7 +4,7 @@ import kotlin.math.roundToInt
 
 enum class Skill { WORDS, LISTEN, SPEAK, READ }
 /** The kinds of practice Today chooses from, by name in the backup. [skill] is what each trains most. */
-enum class Act(val skill: Skill) { RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK), LIFE(Skill.SPEAK), ASK(Skill.SPEAK) }
+enum class Act(val skill: Skill) { RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN), BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK), LIFE(Skill.SPEAK), ASK(Skill.SPEAK) }
 /**
  * Why something is on today's list, by name in the backup: [KIND] what this kind is for; [DUE] cards nearly forgotten; [GAP] days without this skill; [THEME] the theme of the day's recording; [UNIT] the learner's unit;
  * [FAST] fast speech stops them; [HARD] it was too hard before; [NEW] a kind not tried yet; [WHILE] one not done for long; [LIKED] one they nearly always finish; [PICK] a recording, chosen as [Pick] says.
@@ -65,6 +65,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE -> 4; Act.VOICES -> 8; Act.ASK -> 10
+        Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
         Act.AGAIN -> clip(content, library, i)?.let { 1 + (it.seconds * 3 / 60).roundToInt() } ?: 2
@@ -80,7 +81,7 @@ object Guide {
 
     private fun sign(library: List<Clip>, store: Store) = store.settings.run { listOf(level, lean, interests.sorted().joinToString(","), noReading, readsHi, readsUr, place, library.isNotEmpty(), place.isNotEmpty() && library.any { Places.of(it.sub) == place }).joinToString("|") }
     private fun clip(content: Content, library: List<Clip>, i: Item) = i.key.substringAfter(':').let { id -> content.clips.find { it.id == id } ?: library.find { it.id == id } }
-    private fun known(content: Content, library: List<Clip>, i: Item) = if (i.kind == Act.HEAR || i.kind == Act.AGAIN) clip(content, library, i) != null else i.kind != Act.VOICES || content.prompts.find { "round:${it.id}" == i.key }?.let { p -> library.count { c -> c.ask != null && Rounds.key(c.ask.ur) in p.asked } >= Rounds.FEWEST } == true
+    private fun known(content: Content, library: List<Clip>, i: Item) = if (i.kind == Act.HEAR || i.kind == Act.AGAIN) clip(content, library, i) != null else if (i.kind == Act.BOOK) content.books.any { "book:${it.id}" == i.key } else i.kind != Act.VOICES || content.prompts.find { "round:${it.id}" == i.key }?.let { p -> library.count { c -> c.ask != null && Rounds.key(c.ask.ur) in p.asked } >= Rounds.FEWEST } == true
 
     private class Choice(val item: Item, val score: Float, val minutes: Int)
 
@@ -95,7 +96,7 @@ object Guide {
         val theme = clip(content, library, hear)?.let { Course.theme(content, it) }?.takeIf { it != Course.OTHER }?.let { t -> content.course.find { it.id == t } }
 
         // When each skill and each kind was last practised.
-        fun kinds(d: Long, l: DayLog) = l.done.mapNotNull { k -> when (k.substringBefore(':')) { "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK; "tell" -> Act.RETELL; "deva", "script" -> Act.READ; else -> null } } +
+        fun kinds(d: Long, l: DayLog) = l.done.mapNotNull { k -> when (k.substringBefore(':')) { "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "book" -> Act.BOOK; "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK; "tell" -> Act.RETELL; "deva", "script" -> Act.READ; else -> null } } +
             (if (l.reviews > 0) listOf(Act.RECALL) else emptyList()) + if (store.talks.values.any { it.day == d }) listOf(Act.ASK) else emptyList()
         val last = HashMap<Act, Long>(); store.days.forEach { (d, l) -> if (d < today) kinds(d, l).forEach { k -> last[k] = maxOf(last[k] ?: d, d) } }
         val begun = store.days.filterValues { it.active }.keys.minOrNull() ?: today
@@ -127,7 +128,11 @@ object Guide {
             best(Act.CONVERSE, content.dialogues.map { "talk:${it.id}" })?.let(::add)
             // Two minutes of talk alone is no place for a beginner, nor for anyone's first day; beginners stay with the app's own short stories, too.
             if (set.level != 1 && !first) best(Act.SPEAK, content.topics.indices.map { "topic:$it" })?.let(::add)
-            best(Act.STORY, (if (set.level == 1) content.stories else content.allStories).map { "story:${it.id}" })?.let(::add)
+            // Early on, most of the language comes from what can be understood without any English: pictures, and someone telling what is in them. The books get harder, so only the first new one is offered.
+            val book = if (set.level in 1..2) content.books.firstOrNull { "book:${it.id}" !in past }?.let { "book:${it.id}" }?.takeIf { !cool(it) } else null
+            if (book != null) add(weigh(Item(Act.BOOK, book), if (set.level == 1) 2.4f else 1.4f)) else if (set.level == 1) best(Act.BOOK, past.keys.filter { k -> content.books.any { "book:${it.id}" == k } })?.let(::add)
+            // On the first day the picture book is the story.
+            if (!first || book == null) best(Act.STORY, (if (set.level == 1) content.stories else content.allStories).map { "story:${it.id}" })?.let(::add)
             if (!first) {
                 Rounds.today(Rounds.all(content, library, aim), store)?.takeIf { !cool(it.key) && it.key !in store.finished }?.let { r -> add(weigh(Item(Act.VOICES, r.key), 0.6f, minutes = 3 + (r.clips.sumOf { c -> c.seconds.toDouble() } * 1.5 / 60).roundToInt())) }
                 // Told again within the week, a story comes out better; so it nearly always wins.
@@ -163,7 +168,7 @@ object Guide {
 
     /** Hearing comes before speaking on the same theme, and what is asked of another person last. On some days the recording opens, on others the cards. */
     private fun order(l: List<Item>, first: Boolean, day: Long): List<Item> {
-        val open = if (first || luck("open", day) < 0.5f) listOf(Act.RECALL, Act.READ, Act.AGAIN, Act.HEAR) else listOf(Act.AGAIN, Act.HEAR, Act.RECALL, Act.READ)
+        val open = if (first || luck("open", day) < 0.5f) listOf(Act.RECALL, Act.READ, Act.BOOK, Act.AGAIN, Act.HEAR) else listOf(Act.BOOK, Act.AGAIN, Act.HEAR, Act.RECALL, Act.READ)
         val rest = if (first || luck("rest", day) < 0.5f) listOf(Act.VOICES, Act.CONVERSE, Act.SPEAK, Act.RETELL, Act.LIFE, Act.STORY, Act.ASK) else listOf(Act.STORY, Act.VOICES, Act.RETELL, Act.LIFE, Act.CONVERSE, Act.SPEAK, Act.ASK)
         return l.sortedBy { (open + rest).indexOf(it.kind) }
     }

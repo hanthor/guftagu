@@ -145,6 +145,14 @@ class WalkTest {
         var k = 0; while (!can(t("Finish"))) { assertTrue(k < 30); val c = all(hasClickAction() and isEnabled() and hasContentDescription(t("Back")).not()); c[minOf(k, c.fetchSemanticsNodes().size - 1)].let { runCatching { it.performScrollTo() }; it.performClick() }; ui.waitForIdle(); k++ }
         tap(t("Finish"))
     }
+    /** Looks through a picture book, guesses at the pictures, and looks at the words. */
+    private fun book(t: (String) -> String) {
+        val b = app.content.books.first { b -> b.leaves.any { ui.activity.env.clips.on(b.clip, it.start) } }; look("book-first", true); while (can(t("Next page"))) tap(t("Next page")); look("book-last"); tap(t("Now find the pictures"))
+        var i = 0
+        while (has(t("Which picture is this about?"))) { assertTrue(i++ < 9); look("book-which", i == 1); val pics = all(hasContentDescription(t("Picture %d").substringBefore("%d"), substring = true) and hasClickAction() and isEnabled())
+            assertTrue(pics.fetchSemanticsNodes().size in 3..4); pics[i % 3].let { runCatching { it.performScrollTo() }; it.performClick() }; ui.waitForIdle(); look("book-picked", i == 1); tap(if (can(t("Now see the words"))) t("Now see the words") else t("Next")) }
+        look("book-text", true); tap(t("Finish")); assertTrue("book:${b.id}" in app.store.finished)
+    }
     private fun topic(t: (String) -> String) {
         look("topic", true); shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         repeat(3) { r -> tap(t("Start round %d").replace("%d", "${r + 1}")); tap(t("I've finished")); if (r == 0) look("topic-2") }; look("topic-end", true); tap(t("Finish"))
@@ -166,6 +174,7 @@ class WalkTest {
                 can(t("Start reading")) || has(t("Mixed practice")) -> lesson(t)
                 can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")); if (can(t("Skip this"))) { look("sounded"); tap(t("Skip this")) } }
                 can(t("Now read it")) || can(t("Check my understanding")) -> story(t)
+                can(t("Next page")) -> book(t)
                 can(t("Start round %d").substringBefore("%d")) -> topic(t)
                 else -> { look("lost", true); fail("Nothing to do here") }
             } }
