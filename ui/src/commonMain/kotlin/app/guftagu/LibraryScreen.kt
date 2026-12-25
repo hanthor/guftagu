@@ -64,7 +64,7 @@ fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.cl
 @Composable fun reason(env: Env, p: Pick) = when (p.why) {
     Why.PLACE -> tr("Someone from %s, the place you chose.", tr(Places.shown(env.settings.place)))
     Why.INTEREST -> tr("It's about something you like: %s.", tr(p.interest))
-    Why.WORDS -> tr("It has words you're learning: %s.", p.interest.split(" ").joinToString("، ") { written(env, it) })
+    Why.WORDS -> tr("It has words you're learning: %s.", p.interest.split(" ").map { written(env, it) }.joinToString("، "))
     Why.UNIT -> tr("It goes with the unit you're on.")
     Why.LEVEL -> tr("Its length and its words suit your level.")
     Why.STRETCH -> tr("It's a little harder than usual, on purpose.")

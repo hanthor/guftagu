@@ -35,11 +35,16 @@ object Lexicon {
 
     /** They understood [lines], [weight] being how clearly that showed. A word met for the first time gains less: they may have understood around it. */
     fun followed(store: Store, common: Map<String, Int>, lines: List<Line>, weight: Float = 0.4f) { said(lines, common).forEach { w -> store.move(w, if (store.words[w] == null) weight / 2 else weight, true) }; store.learnt() }
-    /** A word in [lines] stopped them, but not which. The likeliest to be new, given that they know about [words], take most of the blame. */
-    fun stopped(store: Store, common: Map<String, Int>, lines: List<Line>, words: Int, weight: Float = 1.5f) {
-        val new = said(lines, common).associateWith { 1 - chance(common.getValue(it), words, store.words[it], store.day()) }; val worst = new.values.maxOrNull() ?: return
-        new.forEach { (w, n) -> store.move(w, -weight * (n / worst).pow(3), true) }; store.learnt()
+    /**
+     * A word in [lines] stopped them, but not which. Bayes' rule shares out the blame: the surer it is that all the other words are known, the more this one must be new,
+     * and where several may well be new, it says little about any. [SLIP] is how often a line stops someone who knows every word of it.
+     */
+    fun stopped(store: Store, common: Map<String, Int>, lines: List<Line>, words: Int, weight: Float = 1f) {
+        val new = said(lines, common).associateWith { 1 - chance(common.getValue(it), words, store.words[it], store.day()) }; if (new.isEmpty()) return
+        val all = new.values.sumOf { ln(1.0 - it.coerceAtMost(0.999f)) }
+        new.forEach { (w, n) -> val others = 1 - exp(all - ln(1.0 - n.coerceAtMost(0.999f))).toFloat(); store.move(w, weight * ln((SLIP + (1 - SLIP) * others).coerceAtMost(1f)), true) }; store.learnt()
     }
+    private const val SLIP = 0.1f
     /** A sign about one word or phrase itself, such as a look-up. */
     fun shown(store: Store, common: Map<String, Int>, word: Line, by: Float) { val l = said(listOf(word), common); if (l.isNotEmpty()) { l.forEach { store.move(it, by / l.size.toFloat().pow(0.5f), true) }; store.learnt() } }
     /** A card about [word], or about a whole phrase, was graded [g]. */
