@@ -40,7 +40,7 @@ Every recording gets a **difficulty** before anyone hears it, from things alread
 
 The course's order stays: units don't move. Only recordings within a unit, and the shows, are reordered. The starting numbers are guesses, to be tuned on real use.
 
-Phrases already have this. Their spaced repetition learns from every answer, so nothing changes there.
+Phrases already have this. Their spaced repetition learns from every answer, so nothing changes there. They send no votes and get no estimate of difficulty, for now: that would mean collecting new data.
 
 ## Outside shows
 
