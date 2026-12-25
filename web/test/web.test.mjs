@@ -85,6 +85,13 @@ test('a shared link opens its recording for someone new', async t => {
   assert.equal((await fetch(U + '/r/nothing')).status, 404)
 })
 
+test('the words can be seen on the first listen, and then the answers do not count', async t => {
+  const p = await person(t); await p.goto(U + '/r/dar'); await p.locator('.play').first().waitFor(); assert.equal(await p.locator('.say').count(), 0)
+  await p.tap1('Show me the words'); await p.locator('.say').first().waitFor(); await p.shot('34-words-first', true); await p.tap1('Hide the words'); assert.equal(await p.locator('.say').count(), 0)
+  await p.tap1('Skip ahead'); await through(p); await p.locator('.say').first().waitFor()
+  const { right, asked } = await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).heard.dar); assert.deepEqual([right, asked], [0, 0])
+})
+
 test('what is kept plays without the internet', async t => {
   const p = await person(t), c = p.context(); await begin(p); const id = p.url().split('/').pop()
   await looked(p); await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await p.shot('40-kept')

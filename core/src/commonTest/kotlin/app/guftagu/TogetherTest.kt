@@ -11,7 +11,7 @@ class TogetherTest {
     private fun steps(t: Together): List<TogetherStep> = generateSequence(t) { it.tap(true) }.takeWhile { it.step != null }.map { it.step!! }.toList()
 
     @Test fun everyStepHasBothSides() {
-        val all = (0..60).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) }
+        val all = (0..60).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) } + Together.TALES.flatMap { steps(Together.story(it.first)) }
         assertEquals(Together.THINGS.size, all.filter { it.part == Doing.POINT }.map { it.id }.toSet().size); assertEquals(Together.COMMANDS.size, all.filter { it.part == Doing.DO }.map { it.id }.toSet().size)
         for (s in all) {
             (s.among + listOfNotNull(s.picture)).forEach { assertTrue(it in drawings, it) }
@@ -23,17 +23,17 @@ class TogetherTest {
                 assertTrue(l.en.isNotBlank() && l.ro.isNotBlank(), s.id)
             }
             // The learner isn't told the word they are to listen for.
-            if (s.part != Doing.TALK && s.part != Doing.MEET) assertFalse(s.word.en.substringAfterLast(' ') in s.learner.en.lowercase().split(' '), s.learner.en)
+            if (s.part.checked) assertFalse(s.word.en.substringAfterLast(' ') in s.learner.en.lowercase().split(' '), s.learner.en)
         }
     }
 
     @Test fun pointingComesBeforeSpeaking() {
-        val l = steps(plan(store(), 5)); assertEquals(l.map { it.part }.sorted(), l.map { it.part }); assertEquals(Doing.entries.toSet() - Doing.MEET, l.map { it.part }.toSet())
+        val l = steps(plan(store(), 5)); assertEquals(l.map { it.part }.sorted(), l.map { it.part }); assertEquals(setOf(Doing.POINT, Doing.DO, Doing.NAME, Doing.TALK), l.map { it.part }.toSet())
         assertTrue(l.filter { it.part == Doing.NAME }.all { n -> l.any { it.part == Doing.POINT && it.picture == n.picture } }, "named only after it was heard"); assertNotEquals(l, steps(plan(store(), 6)))
     }
 
     @Test fun someoneWhoKnowsNothingMeetsEachWordFirst() {
-        for (seed in 0..30) { val l = steps(plan(store(), seed, none = true)); assertEquals(Doing.entries.toList(), l.map { it.part }.distinct()); val met = l.filter { it.part == Doing.MEET }.map { it.picture!! }.toSet(); assertEquals(4, met.size)
+        for (seed in 0..30) { val l = steps(plan(store(), seed, none = true)); assertEquals(listOf(Doing.MEET, Doing.POINT, Doing.DO, Doing.NAME, Doing.TALK), l.map { it.part }.distinct()); val met = l.filter { it.part == Doing.MEET }.map { it.picture!! }.toSet(); assertEquals(4, met.size)
             l.filter { it.part == Doing.POINT || it.part == Doing.NAME }.forEach { assertTrue(it.picture in met); assertTrue(met.containsAll(it.among)) } }
         val t = plan(store(), 1, none = true).tap(true); assertEquals(emptyList(), t.knew, "hearing a word once isn't knowing it")
     }
@@ -47,6 +47,19 @@ class TogetherTest {
 
     @Test fun aWordKnownOnTheSecondTryIsStillNotYetKnown() {
         val s = Together(steps(plan(store(), 1)).take(1)).tap(false).tap(true); assertNull(s.step); assertEquals(emptyList(), s.knew); assertEquals(1, s.notYet.size)
+    }
+
+    @Test fun aStoryIsBuiltThenToldThenToldWithoutThePictures() {
+        for ((id, pages) in Together.TALES) {
+            val book = content.books.single { it.id == id }; val l = steps(Together.story(id)); assertTrue(pages.size in 4..8, id)
+            assertTrue(book.leaves.map { book.picture(it) }.containsAll(l.first { it.part == Doing.TELL }.pages), id)
+            assertEquals(List(pages.size) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part }); assertEquals(l.last().pages, l.filter { it.part == Doing.SEE }.flatMap { it.pages })
+        }
+    }
+
+    @Test fun storiesTakeTurnsAndSayNothingOfWords() {
+        val s = store(); val told = List(Together.TALES.size) { Together.nextTale(s.finished).also { id -> var t = Together.story(id); while (t.step != null) t = t.tap(true); t.keep(s, content.common) } }
+        assertEquals(Together.TALES.map { it.first }, told); assertTrue(Together.nextTale(s.finished) in told); assertTrue(s.words.isEmpty()); assertTrue(TOGETHER in s.finished)
     }
 
     @Test fun whatTheHelperSawTeachesTheAppAndChoosesTheNextSession() {

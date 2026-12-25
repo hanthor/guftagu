@@ -85,7 +85,7 @@ import kotlin.random.Random
 }
 
 /** The credit a book's licence asks for, with what was changed. */
-@Composable private fun BookCredit(env: Env, b: Book) = if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.") else Text(buildAnnotatedString {
+@Composable internal fun BookCredit(env: Env, b: Book) = if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.") else Text(buildAnnotatedString {
     append("Written by ${b.writer}. Pictures by ${b.artist}. From "); withLink(LinkAnnotation.Url(b.url)) { append("the African Storybook") }
     append(" and "); withLink(LinkAnnotation.Url("https://global-asp.github.io/storybooks-pakistan")) { append("Storybooks Pakistan") }
     append(", under "); withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/${b.licence.substringAfterLast(' ')}/")) { append(b.licence) }

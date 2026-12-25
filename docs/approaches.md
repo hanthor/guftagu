@@ -59,7 +59,7 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 
 **In the app:** *Make chai* is a series of steps: do it, say it, teach it. *Words that shrink away* is the word recording, with real lines.
 
-- **Missing:** building a story from pictures together. It's stage 3 of *Practise with someone*, not built yet.
+Building a story from pictures together is stage 3 of *Practise with someone*, from 1.30.
 
 ### Phase 3: shared stories (250 hours, 1,250 words)
 
@@ -185,7 +185,7 @@ Hours and new words are the programme's targets, not measurements ([Huston][hour
 - **Idea.** Give one talk in four minutes, then three, then two.
 - **Evidence.** Repeating helps. In a [small study of 36](https://discovery.ucl.ac.uk/10128571/1/LTR2021.pdf), a correction between rounds improved fluency and accuracy, on new topics too. In a [study of 70](https://kwansei.repo.nii.ac.jp/record/30914/files/2.pdf), growing time did as well as shrinking time.
 - **We take** the repeating and the fix between, in *Say it again*.
-- **Not yet right:** *Speak at length* is the older form: two minutes, then a minute and a half, then one, always against the clock and with no fix between. See [Known gaps and backlog](#known-gaps-and-backlog).
+- *Speak at length* has the shorter and shorter rounds too, for those who turn the clock on. From 1.30 it has a fix after the first round.
 
 ### Shadowing
 - **Idea.** Speak along with a recording, or just behind it.
@@ -317,7 +317,7 @@ The named methods have thin evidence. Several of the mechanisms underneath them 
 
 | Activity | From | Where in the code |
 |---|---|---|
-| Practise with someone, stages 1 and 2 | Phase 1, TPR, Where Are Your Keys | `Together.kt` |
+| Practise with someone, stages 1 to 3 | Phases 1 and 2, TPR, Where Are Your Keys | `Together.kt` |
 | Picture books | Phase 1, comprehensible input | `Books.kt` |
 | Videos for beginners | Comprehensible input, ALG | `Books.kt` (`Watch`) |
 | Make chai | Phase 2, mentor and apprentice | `Make.kt` |
@@ -340,31 +340,28 @@ The named methods have thin evidence. Several of the mechanisms underneath them 
 
 ## Known gaps and backlog
 
-Everything above that is missing or breaks a rule, in one place. What is built but not right comes first, since it's the smallest work. After that, the order is our judgement: what learners need, then how much is there already.
+Everything above that is missing or breaks a rule, in one place. The order is our judgement: what learners need, then how much is there already.
 
-### Not yet right
+### Put right in 1.30
 
-| Item | From | What happens now | It is done when |
-|---|---|---|---|
-| **Speak at length** | R5, R10, 4/3/2 studies | Two minutes, then a minute and a half, then one, always against the clock, with no correction between rounds | The clock is off until the learner turns it on. Between rounds they get a hint about a few of their own lines and try to repair them before seeing an answer |
-| **How the assistant corrects** | R5 | It is told to recast one thing inside its reply, during the talk. Only *Tell it, hear it better* asks for hints first | Its instructions keep corrections until after the talk, with a hint before the answer, everywhere |
-| **How the assistant's conversations end** | R12 | All six activities have a goal, but *Half the facts each* ends without feedback on language. *One recording, properly* and *Step into a real phone call* end in open talk | Each one names its goal and ends with feedback on something the learner said |
-| **Showing the text when stuck** | R2 | Picture books have it. In a recording you have to skip ahead first, then ask for the words of each piece | One tap shows the words on the first listen |
+- **Speak at length** (R5, R10): the clock is off until the learner turns it on. After round 1 they hear themselves and put one or two things better, and see them during the next rounds. The app can't hear mistakes, so its hint is a question: where did you stop, and how else could that be said?
+- **How the assistant corrects** (R5): after the talk, three points at most, a hint before the answer.
+- **How its conversations end** (R12): each has a goal, and ends with feedback on something the learner said.
+- **Showing the text when stuck** (R2): one tap shows the words on the first listen of a recording. Answers given after that aren't counted as listening.
 
-These came from reading the code and the assistant's instructions. We haven't gone through every activity rule by rule, so there may be more.
+These came from reading the code and the assistant's instructions. We haven't gone through every activity rule by rule, so there may be more. An assistant may also not follow its instructions.
 
 ### Missing
 
 | Item | From | It is done when |
 |---|---|---|
-| **Build a story from pictures, together** (stage 3 of *Practise with someone*) | Phase 2 | A pair with no shared language goes through 4 to 8 pictures in a row, says what happens in each, and tells the whole thing again without help. Both sides have their instructions in their own language |
 | **The helper's own stories** (stage 4) | Phase 4 | The helper gets one open question in Hindi or Urdu. The learner is prompted to ask only about what was mentioned, and to tell it back. Nothing is recorded unless both agree |
 | **What do you need most?** | Phase 6 | In under two minutes the learner rates a few situations by how often they come up, how much they matter and how badly they go. Today then favours the top two, and says why |
 | **Half the facts, two phones** | Information gaps, Mackey and Goo | Two people each open one side of a task from a code or link and must agree a plan. It works without an account |
 | **Rebuild it** | Dictogloss | A line or two is heard twice with no text. The learner writes or says it back, and sees both versions with the differences marked. The comparison can't be skipped |
 | **One voice for a week** | Shadowing | Three short lines by one real speaker return daily for a week, in under five minutes, with the learner's recording next to the original |
 
-Stages 3 and 4 are in [the plan for *Practise with someone*](practise-with-someone.md).
+Stage 4 is in [the plan for *Practise with someone*](practise-with-someone.md).
 
 ### Later
 

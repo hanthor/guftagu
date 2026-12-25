@@ -724,6 +724,18 @@ What does this say? | یہ کیا لکھا ہے؟ | यह क्या लि�
 Which one is this? | یہ کون سا ہے؟ | यह कौन सा है?
 I've finished | میں نے پورا کر لیا | मैंने पूरा कर लिया
 Start round %d | دور %d شروع کیجیے | दौर %d शुरू कीजिए
+What shall we do? | کیا کریں؟ | क्या करें?
+Point, do and name | دکھائیے، کیجیے، نام بتائیے | दिखाइए, कीजिए, नाम बताइए
+Make up a story from pictures | تصویروں سے کہانی بنائیے | तस्वीरों से कहानी बनाइए
+Show the pictures | تصویریں دکھائیے | तस्वीरें दिखाइए
+To ask for a word: | کوئی لفظ پوچھنا ہو تو: | कोई लफ़्ज़ पूछना हो तो:
+The pictures come from a book. See how it tells the story. | یہ تصویریں ایک کتاب کی ہیں۔ دیکھیے، اس میں کہانی کیسے سنائی گئی ہے۔ | ये तस्वीरें एक किताब की हैं। देखिए, उसमें कहानी कैसे सुनाई गई है।
+Against the clock | گھڑی کے ساتھ | घड़ी के साथ
+Listen to yourself | اپنی آواز سنیے | अपनी आवाज़ सुनिए
+Where did you stop to think, or go round a word? Try to put that right yourself before you look anything up. | کہاں سوچنے کے لیے رکنا پڑا، یا کوئی لفظ نہیں ملا؟ کچھ ڈھونڈنے سے پہلے خود ٹھیک کرنے کی کوشش کیجیے۔ | कहाँ सोचने के लिए रुकना पड़ा, या कोई लफ़्ज़ नहीं मिला? कुछ ढूँढने से पहले ख़ुद ठीक करने की कोशिश कीजिए।
+Round 1. Think for a moment, then tell it from start to end. Don't stop to fix mistakes. | پہلا دور۔ ذرا سوچیے، پھر شروع سے آخر تک سنائیے۔ غلطی سدھارنے کے لیے مت رکیے۔ | पहला दौर। ज़रा सोचिए, फिर शुरू से आख़िर तक सुनाइए। ग़लती सुधारने के लिए मत रुकिए।
+Round 2. The same story again. Notice what comes more easily. | دوسرا دور۔ وہی بات پھر سے۔ دیکھیے اب کیا آسانی سے آتا ہے۔ | दूसरा दौर। वही बात फिर से। देखिए अब क्या आसानी से आता है।
+Round 3. Once more, as if to someone new. | تیسرا دور۔ ایک بار اور، جیسے کسی نئے آدمی کو سنا رہے ہوں۔ | तीसरा दौर। एक बार और, जैसे किसी नए आदमी को सुना रहे हों।
 Round 1. Think for a moment, then talk until the clock runs out. Don't stop to fix mistakes. | پہلا دور۔ ذرا سوچیے، پھر وقت ختم ہونے تک بولتے رہیے۔ غلطی سدھارنے کے لیے مت رکیے۔ | पहला दौर। ज़रा सोचिए, फिर वक़्त ख़त्म होने तक बोलते रहिए। ग़लती सुधारने के लिए मत रुकिए।
 Round 2. The same story in less time. Notice what comes more easily. | دوسرا دور۔ وہی بات کم وقت میں۔ دیکھیے اب کیا آسانی سے آتا ہے۔ | दूसरा दौर। वही बात कम वक़्त में। देखिए अब क्या आसानी से आता है।
 Round 3. Once more, in one minute. Keep it flowing. | تیسرا دور۔ ایک بار اور، ایک منٹ میں۔ روانی نہ ٹوٹے۔ | तीसरा दौर। एक बार और, एक मिनट में। रवानी न टूटे।

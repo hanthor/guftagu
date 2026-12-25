@@ -38,10 +38,12 @@
 اب دیکھتے ہیں، کتنا سمجھ میں آیا۔ | अब देखते हैं, कितना समझ में आया। | ab dekhte hain, kitna samajh mein aaya. | Now let's see how much you understood.
 # topic
 اس موضوع پر کھل کر بولیے۔ پہلے ذرا سوچ لیجیے۔ غلطی ہو جائے تو رکیے مت، بولتے جائیے۔ | इस मौज़ू पर खुलकर बोलिए। पहले ज़रा सोच लीजिए। ग़लती हो जाए तो रुकिए मत, बोलते जाइए। | is mauzu par khulkar boliye. pehle zara soch leejiye. ghalti ho jaaye to rukiye mat, bolte jaaiye. | Speak freely on this topic. Think for a moment first. If you make a mistake don't stop, keep talking.
+# topic-mend
+اب اپنی آواز سنیے۔ کہاں رکنا پڑا؟ وہ بات اور کیسے کہی جا سکتی ہے؟ | अब अपनी आवाज़ सुनिए। कहाँ रुकना पड़ा? वह बात और कैसे कही जा सकती है? | ab apni aawaaz suniye. kahaan rukna pada? woh baat aur kaise kahi ja sakti hai? | Now listen to yourself. Where did you have to stop? How else could that be said?
 # topic-2
-اب وہی بات پھر سنائیے، ذرا کم وقت میں۔ | अब वही बात फिर सुनाइए, ज़रा कम वक़्त में। | ab wahi baat phir sunaaiye, zara kam waqt mein. | Now tell me the same thing again, in a little less time.
+اب وہی بات پھر سنائیے، شروع سے۔ | अब वही बात फिर सुनाइए, शुरू से। | ab wahi baat phir sunaaiye, shuru se. | Now tell me the same thing again, from the beginning.
 # topic-3
-بس ایک بار اور، ایک منٹ میں۔ روانی سے۔ | बस एक बार और, एक मिनट में। रवानी से। | bas ek baar aur, ek minute mein. rawaani se. | Just once more, in one minute. Let it flow.
+بس ایک بار اور، روانی سے۔ | बस एक बार और, रवानी से। | bas ek baar aur, rawaani se. | Just once more. Let it flow.
 # topic-end
 اب پہلی اور آخری بار کو سن کر دیکھیے، کتنا فرق آیا۔ | अब पहली और आख़िरी बार को सुनकर देखिए, कितना फ़र्क़ आया। | ab pehli aur aakhiri baar ko sunkar dekhiye, kitna farq aaya. | Now listen to the first and last tries, and see how much changed.
 # clip
