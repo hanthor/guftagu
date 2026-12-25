@@ -136,6 +136,7 @@ class PairedTogetherScreensTest {
         lib: LoopbackMemoryLibrary,
         transport: LoopbackPeerTransport,
         store: Store = Store(null, { 100L }) { }.apply { update { it.copy(welcomed = true, level = 2) } },
+        speaker: Speaking = Mute,
     ): Env {
         val phone = object : Phone {
             override val canPair = true
@@ -152,7 +153,7 @@ class PairedTogetherScreensTest {
         return Env(
             content = content,
             store = store,
-            speaker = Mute,
+            speaker = speaker,
             listener = Deaf,
             voiceNote = NoTape,
             clips = NoClips,
@@ -312,5 +313,79 @@ class PairedTogetherScreensTest {
         assertNull(nurturerEnv.liveSession)
         assertEquals(1, nurturerLib.ephemeralCleared)
         assertTrue(learnerEnv.liveSession!!.ended)
+    }
+
+    @Test fun overVideoCallIlliterateNurturerAutoSpeaksAndBeamsNarration() {
+        val spoken = mutableListOf<Line>()
+        val spy = object : Speaking {
+            override val voice = Voice.HINDI; override val playing = -1; override val at = null
+            override val silent = false; override val available = true; override val audible = true
+            override fun connect() {}
+            override fun choose() {}
+            override fun say(line: Line, slow: Boolean, after: Boolean) { spoken += line }
+            override fun sayAll(lines: List<Line>, slow: Boolean, after: Boolean) { spoken += lines }
+            override fun teach(line: Line, then: (() -> Unit)?) { spoken += line; then?.invoke() }
+            override fun stop() {}
+        }
+        val nurturerLib = LoopbackMemoryLibrary().apply { saveProfile(NurturerProfile(alias = "दादी", script = "hi", audioFirst = true)) }
+        val learnerLib = LoopbackMemoryLibrary()
+        val nurturerNet = LoopbackPeerTransport(nurturerLib).apply { pathKind = PeerPathKind.ENCRYPTED_RELAY }
+        val learnerNet = LoopbackPeerTransport(learnerLib).apply { pathKind = PeerPathKind.ENCRYPTED_RELAY }
+        nurturerNet.peer = learnerNet
+        learnerNet.peer = nurturerNet
+
+        val nurturerEnv = makeEnv(nurturerLib, nurturerNet, speaker = spy)
+        val learnerEnv = makeEnv(learnerLib, learnerNet)
+        var showRole by mutableStateOf("nurturer")
+
+        ui.setContent {
+            CompositionLocalProvider(LocalTongue provides Tongue(words, false, false, true)) {
+                GuftaguTheme(fonts, false) {
+                    if (showRole == "nurturer") PairedTogetherScreen(nurturerEnv, "nurturer") {}
+                    else PairedTogetherScreen(learnerEnv, "learner") {}
+                }
+            }
+        }
+        ui.waitForIdle()
+
+        // Relay badge visible in Hindi
+        ui.onNodeWithText("सुरक्षित पीयर-टू-पीयर जुड़ाव").assertIsDisplayed()
+        ui.onNodeWithText("कुछ शब्द आते हैं").performScrollTo().performClick()
+        ui.onNodeWithText("दो फ़ोन सत्र शुरू करें").performClick()
+        ui.waitForIdle()
+
+        // Step 0 prompt auto-spoken without tapping
+        val step0 = nurturerEnv.liveSession!!.step!!
+        assertTrue(spoken.contains(step0.helper), "expected auto-TTS of step 0 prompt, got $spoken")
+
+        // Learner taps the right picture -> nurturer sees सही तस्वीर
+        showRole = "learner"
+        ui.waitForIdle()
+        val rightIdx = step0.among.indexOf(step0.picture) + 1
+        ui.onNodeWithContentDescription("Picture $rightIdx").performScrollTo().performClick()
+        ui.waitForIdle()
+
+        showRole = "nurturer"
+        ui.waitForIdle()
+        ui.onNodeWithText("सही तस्वीर").performScrollTo().assertIsDisplayed()
+
+        // Advance -> step 1 prompt auto-spoken automatically
+        spoken.clear()
+        ui.onNodeWithText("हाँ, आ गया").performClick()
+        ui.waitForIdle()
+        val step1 = nurturerEnv.liveSession!!.step!!
+        assertTrue(spoken.contains(step1.helper), "expected auto-TTS of step 1 prompt, got $spoken")
+
+        // Start a strip session and verify narration clip beams to learner
+        nurturerEnv.endPairedSession(sendEnd = true)
+        ui.waitForIdle()
+        ui.onNodeWithText("रोज़मर्रा के हालात").performScrollTo().performClick()
+        ui.onNodeWithText("दो फ़ोन सत्र शुरू करें").performClick()
+        ui.waitForIdle()
+        ui.onNode(hasText("इस तस्वीर पर बोलकर भेजें") and hasClickAction()).performScrollTo().performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("रिकॉर्डिंग रोकें").performScrollTo().performClick()
+        ui.waitForIdle()
+        assertEquals(1, learnerLib.stories.size)
     }
 }

@@ -1,5 +1,12 @@
 # Changes
 
+## 1.33
+
+- **Hindi–Urdu spectrum word twins:** added a 10,964-word `CC BY-SA 4.0` twin database (`twins.tsv`, 20,957 links across 5 register stops from pure Hindi to literary Urdu) built from Wiktionary extracts and curated anchor clusters. Word pages on Android and web now show cross-register twins under *Across Hindi and Urdu* ordered toward your slider setting, with register band labels and live reordering.
+- **Audio-first mode for nurturers:** helpers who prefer listening by ear can tap *By ear (no reading)* in person or during remote two-phone onboarding — prompts and session wrap-up read aloud automatically, and no typing is required to finish setup.
+- **Reliability fixes & multi-persona tests:** fixed Recall crashes when restoring backups with reading-lesson (`:R`) cards, restored web Recall for beginners, updated Hindi copy checks and `docs/lines-to-check.md` for all four routines, and added Robolectric, Compose, and Playwright onboarding suites across beginner/intermediate/expert Hindi–Urdu and nurturer personas.
+- *Note: `1.32` was skipped in CI before publishing, so this is the first published release carrying everything listed under `1.32` below.*
+
 ## 1.32
 
 - **Six-phase learning ramp and placement check:** pick where you are from Phase 1 to Phase 6 (with an optional listening-only start), so Today and the Library meet you where you are.

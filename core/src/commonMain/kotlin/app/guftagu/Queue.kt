@@ -21,7 +21,7 @@ object Queue {
         val due = memory.filter { it.value.due <= today }.entries
             .sortedBy { Fsrs.recall(it.value, today) }
             .mapNotNull { (k, _) ->
-                val mode = Mode.entries.first { it.tag == k.substringAfter(':') }
+                val mode = Mode.entries.firstOrNull { it.tag == k.substringAfter(':') } ?: return@mapNotNull null
                 if (suppressSpeak && mode == Mode.SPEAK) return@mapNotNull null
                 val p = k.substringBefore(':').let { content.phrases[it] ?: kept[it]?.phrase ?: scenes[it]?.phrase } ?: return@mapNotNull null
                 Card(p, mode, false)

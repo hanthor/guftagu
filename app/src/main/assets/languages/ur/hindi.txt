@@ -370,3 +370,4 @@ Short phrases from real phone calls | असली फ़ोन कॉल से
 Your kept words in real lines | आपके सहेजे शब्द असली वाक्यों में
 Across Hindi and Urdu | हिंदी और उर्दू में
 Everyday | आम बोलचाल
+By ear (no reading) | सुनकर (बिना पढ़े)

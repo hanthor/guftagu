@@ -83,20 +83,30 @@ def phrases():
 
 
 def chai():
-    """Every line of the lesson in the order it is met, with whether the phone's voice speaks it."""
-    of = {k: [cells(l) for l in lines('make.txt') if l[0] == k] for k in '>*=~+!-.'}
+    """Every line of each routine in make.txt in the order it is met, with whether the phone's voice speaks it."""
+    blocks = []
+    for l in lines('make.txt'):
+        if l.startswith('#'):
+            parts = cells(l)
+            blocks.append((parts[0], parts[1] if len(parts) > 1 else '', {k: [] for k in '>*=~+!-.'}))
+        else:
+            blocks[-1][2][l[0]].append(cells(l))
     tap, auto = 'on a tap', 'by itself'
-    rows = [('Front page', 'what is made', tap, of['>'][0]), ('Front page', "what you'll need", tap, of['*'][0])]
-    rows += [('1. Do it', f'step {i}', auto, x) for i, x in enumerate(of['='], 1)]
-    for i, (cue, doing) in enumerate(zip(of['~'], of['+']), 1):
-        rows += [('2. Say it', f'cue {i}', 'no, written only', cue), ('2. Say it', f'answer {i}', tap, doing)]
-    for i, (wrong, right) in enumerate(zip(of['!'], of['-']), 1):
-        rows += [('3. Teach', f'slip {i}', auto, wrong), ('3. Teach', f'answer {i}', tap, right)]
-    rows += [('3. Teach', 'last word', auto, of['.'][0])]
     head = ['Round', 'Line', "Phone's voice", *SCRIPTS, 'Verdict']
     out = ['## Make chai', '', 'Where a line has `{one/other}`, hear both forms: see "Then hear the other gender" above.', '']
-    out += ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
-    return out + [f'| {r} | {n} | {voice} | ' + ' | '.join(text[:4]) + ' | |' for r, n, voice, text in rows]
+    for idx, (rid, title, of) in enumerate(blocks):
+        if idx > 0:
+            out += ['', f'### {title or rid}', '']
+        rows = [('Front page', 'what is made', tap, of['>'][0]), ('Front page', "what you'll need", tap, of['*'][0])]
+        rows += [('1. Do it', f'step {i}', auto, x) for i, x in enumerate(of['='], 1)]
+        for i, (cue, doing) in enumerate(zip(of['~'], of['+']), 1):
+            rows += [('2. Say it', f'cue {i}', 'no, written only', cue), ('2. Say it', f'answer {i}', tap, doing)]
+        for i, (wrong, right) in enumerate(zip(of['!'], of['-']), 1):
+            rows += [('3. Teach', f'slip {i}', auto, wrong), ('3. Teach', f'answer {i}', tap, right)]
+        rows += [('3. Teach', 'last word', auto, of['.'][0])]
+        out += ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
+        out += [f'| {r} | {n} | {voice} | ' + ' | '.join(text[:4]) + ' | |' for r, n, voice, text in rows]
+    return out
 
 
 def wanted(test, pattern):

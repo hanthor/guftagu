@@ -165,4 +165,12 @@ class CoreTest {
         assertTrue(Match.compare("मुझे चाय चाहिए", l).score < 0.35f)
         assertEquals(0f, Match.compare("", l).score)
     }
+
+    @Test fun queueIgnoresReadingMemoryEntries() {
+        val store = Store(null, { 50L }) {}
+        store.memory["آپ:R"] = Memory(0.212, 6.4, 49L, 50L, 1, 0)
+        val q = Queue.build(content, store.memory, emptySet(), 0, 8, 50L)
+        assertEquals(8, q.size)
+        assertTrue(q.none { it.key.endsWith(":R") })
+    }
 }

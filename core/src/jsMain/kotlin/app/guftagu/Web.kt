@@ -224,7 +224,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Recall: phrases and kept words, in one session.
     /** Today's cards, chosen as the app chooses them. Clips from videos aren't recalled here yet. */
     private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept,
-        phase = set.effectivePhase, speakPhase = set.effectiveSpeakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
+        phase = set.phase, speakPhase = set.speakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
     fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size

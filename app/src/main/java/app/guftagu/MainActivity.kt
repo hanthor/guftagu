@@ -55,6 +55,7 @@ class GuftaguApp : Application() {
     // Lazy so cold start and users who never pair pay zero native-library cost.
     val privateLibrary by lazy { AndroidPrivateLibrary(this) }
     val peerTransport by lazy { IrohTransport(this, privateLibrary) }
+    var peerTransportOverride: PeerTransport? = null
     val transcriber by lazy { SherpaTranscriber(this) }
     val storyRecorder by lazy { StoryRecorder(this) }
 }
@@ -110,7 +111,7 @@ class MainActivity : ComponentActivity() {
                     ::withMic,
                     back,
                     privateLibrary = app.privateLibrary,
-                    peerTransport = app.peerTransport,
+                    peerTransport = app.peerTransportOverride ?: app.peerTransport,
                     transcriber = app.transcriber,
                     storyRecorder = app.storyRecorder,
                 ).also { env = it }

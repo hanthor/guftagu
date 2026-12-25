@@ -685,8 +685,8 @@ function sheet(w, line, from) {
   document.getElementById('word')?.remove()
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
-  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
-    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Send feedback'), () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) })), button(tr('Close'), close)))
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, h('div', { class: 'row' }, h('div', { class: 'grow' }, scripts(w, { big: true, en: false })), h('button', { type: 'button', class: 'icon', 'aria-label': tr('Send feedback'), onclick: () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) }) }, icon('feedback'))), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
+    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
   ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e, false, t => sheet(t, t, null))))
   ask({ word: w.ur, known: web.known() }).then(found => {
