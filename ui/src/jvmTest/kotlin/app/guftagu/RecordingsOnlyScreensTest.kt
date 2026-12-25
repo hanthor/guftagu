@@ -158,4 +158,14 @@ class RecordingsOnlyScreensTest {
         onNodeWithText("One you turn off", substring = true).assertExists()
         absent("course")
     }
+
+    @Test fun `a finished recording does not offer a day to hear it again`() = runComposeUiTest {
+        open()
+        tap("Test recording")
+        tap("Skip ahead"); tap("Build it up"); tap("I followed that")
+        repeat(10) { if (onAllNodesWithText("Finish").fetchSemanticsNodes().isEmpty()) tap("I followed that") }
+        onNodeWithText("How was it?").assertExists()
+        // Only a course's list for the day brings a recording back.
+        absent("Hear it again?", "In 2 days", "Next week")
+    }
 }
