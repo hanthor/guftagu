@@ -42,13 +42,13 @@ def run(monkeypatch, *args):
     harvest.main()
 
 
-def pack(tmp_path, monkeypatch, **metas):
+def pack(tmp_path, monkeypatch, extra=(), **metas):
     src = tmp_path / 'src'; src.mkdir(); archive(src, **metas)
     def encode(r, out):
         with open(out, 'wb') as f: f.write(b'sound')
         return 0, r.seconds
     monkeypatch.setattr(harvest, 'encode', encode)
-    run(monkeypatch, 'indicvoices', src, '--pack', 'p', '--title', 'Kolkata', '--out', tmp_path / 'dist')
+    run(monkeypatch, 'indicvoices', src, '--pack', 'p', '--title', 'Kolkata', '--out', tmp_path / 'dist', *extra)
     return tmp_path / 'dist' / 'p.zip'
 
 
@@ -138,3 +138,60 @@ def test_choose_passes_over_bengali_since_its_checks_read_urdu(tmp_path, monkeyp
     monkeypatch.setattr(sys, 'argv', ['choose.py', str(tmp_path / 'packs'), str(tmp_path), '--model', 'm', '--list', str(tmp_path / 'picks.tsv')])
     choose.main()
     assert "0 to choose from, 0.0 hours; passed over {'Bengali': 1}" in capsys.readouterr().out
+
+
+# The sound keeps what cleaning takes out of the text: Latin words, glosses and lines of figures.
+@pytest.mark.parametrize('said', ['আমার OTP বলো', 'আমার o.t.p. বলো', 'আমার ও.টি.পি বলো', 'আমার password দাও', 'ওই PAN দাও', 'আমার pan card দাও', 'BJP এল', 'আমার gmail দেখো', 'abc@example.com',
+                                  'Aadhaar লাগবে', 'account number বলো', 'PIN code বলো', 'দুটো votes পেল', 'OTPটা বলো', 'আমার (ওটিপি) বলো', 'আমার [পাসওয়ার্ড] বলো', 'আমার {PAN} বলো', 'ও\u200cটি\u200cপি'])
+def test_sensitive_words_that_cleaning_drops_still_count(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == 'sensitive'
+
+
+@pytest.mark.parametrize('said', ['frying pan আনো', 'Japan দেখেছি', 'একটা grape খেলাম', '(হাসি) মজা'])
+def test_harmless_latin_words_stay(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == ''
+
+
+@pytest.mark.parametrize('lines', [['98300 12345'], ['nine eight three zero zero'], ['983', '00'], ['98 <noise> 30 (উম) 0'], ['(98300)']])
+def test_a_number_in_a_line_that_is_dropped_still_counts(lines):
+    assert harvest.good(make(FIRST, SECOND, *lines), False) == 'spells out a number'
+
+
+def test_the_verbatim_transcript_is_judged_too():
+    for said, why in [('OTP', 'sensitive'), ('নয় আট তিন শূন্য দুই', 'spells out a number')]:
+        assert harvest.good(make(verbatim=[{'start': 0, 'end': 5, 'text': said}]), False) == why
+
+
+@pytest.mark.parametrize('said', ['৯৮৩০০১২৩৪৫টা', '৯৮৩০০১২৩৪৫এ', '৭০০০৩২এ', '98300টা', 'নম্বর৯৮৩০০', '৯৮টা ৩০০', '983এ 00', 'nineটা eight three zero two', 'নয় আট তিন শূন্য দুইটা', 'পাঁচটা ছয়টা সাতটা আটটা নয়টা', 'এক দুই তিনের চার পাঁচে'])
+def test_a_number_with_an_ending_attached_is_left_out(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == 'spells out a number'
+
+
+@pytest.mark.parametrize('first', ['Bengali', 'Urdu'])
+def test_a_run_with_a_model_takes_no_bengali(tmp_path, monkeypatch, capsys, first):
+    class Model:
+        def text(self, t): return 'x', 0
+    monkeypatch.setattr(harvest.devanagari, 'load', lambda path: Model())
+    urdu = meta(language='Urdu', verbatim=[{'start': n * 5.5, 'end': n * 5.5 + 5, 'text': 'یہ صرف ایک بنایا ہوا جملہ ہے جس میں کچھ نہیں'} for n in range(2)])
+    one, two = (meta(), urdu) if first == 'Bengali' else (urdu, meta())
+    path = pack(tmp_path, monkeypatch, extra=['--model', 'm'], one=one, two=two)
+    with zipfile.ZipFile(path) as z:
+        info = json.loads(z.read('pack.json')); text = z.read('clips.txt').decode()
+    assert info['clips'] == 1 and 'یہ' in text and not harvest.bengali.ANY.search(text)
+    assert info['changes'].endswith('Devanagari made by machine.')
+    assert "'Bengali': 1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('languages', [('Bengali', 'Urdu'), ('Urdu', 'Bengali')])
+def test_a_call_whose_sides_differ_in_language_is_left_out(languages):
+    sides = [meta(scenario='Conversation', language=x) for x in languages]
+    assert harvest.make(sides, ['a.wav', 'b.wav'], 'one') is None
+
+
+def test_the_catalog_for_the_app_does_not_list_bengali_packs(tmp_path, capsys):
+    for name, said in [('bn', FIRST), ('ur', 'یہ')]:
+        with zipfile.ZipFile(tmp_path / f'{name}.zip', 'w') as z:
+            z.writestr('pack.json', json.dumps({'id': name, 'title': name, 'version': 1, 'clips': 1, 'minutes': 1}))
+            z.writestr('clips.txt', f'# x | 1 | Food | Delhi | Woman | 9\n= 0 | 1 | {said} |  | | \n')
+    harvest.catalog(str(tmp_path))
+    assert [p['id'] for p in json.loads((tmp_path / 'catalog.json').read_text(encoding='utf8'))['packs']] == ['ur']

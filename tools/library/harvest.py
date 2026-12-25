@@ -24,8 +24,8 @@ CREDITS = {'indicvoices': ('IndicVoices by AI4Bharat', 'https://huggingface.co/d
            'vaani': ('Project Vaani by IISc and ARTPARK', 'https://huggingface.co/datasets/ARTPARK-IISc/Vaani')}
 VAANI_GAP = 6400   # samples at 16 kHz: .4 s, over the .25 s that excerpt() takes for a pause
 VAANI_COLUMNS = ['audio', 'language', 'speakerID', 'gender', 'state', 'district', 'transcript', 'referenceImage', 'UtteranceSequenceID']
-Recording = collections.namedtuple('Recording', 'id wavs seconds segments topic prompt state district gender age roles gaps language', defaults=[(), ''])
-# language: 'Bengali', or blank for Urdu and Hindi.
+Recording = collections.namedtuple('Recording', 'id wavs seconds segments topic prompt state district gender age roles gaps language heard', defaults=[(), '', ()])
+# language: 'Bengali', or blank for Urdu and Hindi. heard: in Bengali, both transcripts as they came, for the filters.
 # segments: [(start, end, side, urdu, devanagari)], in seconds; devanagari is blank where it has to be made. In Bengali, the text is where Urdu is
 # and devanagari stays blank. wavs: one file, or one per side of a call.
 # gaps: [(start, end)] of silence the reader put into the sound, which says nothing about how noisy the recording is.
@@ -71,9 +71,11 @@ def make(metas, wavs, name, foreign=0.06):
     if any((m.get('verification_report') or {}).get(k) for m in metas for k in FAULTS): return None
     raw = ' '.join(x['text'] for m in metas for x in m['verbatim'])
     if len(re.findall('unintelligible|child|horn|stammer|yelling|static', raw)) > 2 + d['audio_raw_duration'] / 40: return None
-    p = d.get('prompt') or ''; language = ''
+    p = d.get('prompt') or ''; language = ''; heard = ()
+    if len({m['language'] == 'Bengali' for m in metas}) > 1: return None   # one side of a call in Bengali, the other not
     if d['language'] == 'Bengali':
         language = 'Bengali'
+        heard = tuple(' '.join(x['text'] for x in sorted((x for m in metas for x in m[k]), key=lambda x: x['start'])) for k in ('normalized', 'verbatim'))
         if d['task_name'] == 'Language Specific': topic = 'The Bengali language'
         # The corrected transcript, so that a word is spelled the same way each time.
         seg = sorted((x['start'], x['end'], i, t, '') for i, m in enumerate(metas) for x in m['normalized'] for t in [bengali.tidy(x['text'])] if bengali.LETTERS.search(t))
@@ -88,7 +90,7 @@ def make(metas, wavs, name, foreign=0.06):
     else: seg = sorted((x['start'], x['end'], i, tidy(x['text']), '') for i, m in enumerate(metas) for x in m['verbatim'])
     script = bengali.ANY if language else re.compile('[\u0600-\u06ff]')
     return Recording(name, wavs, d['audio_raw_duration'], [s for s in seg if s[3]], topic, p if script.search(p) and len(p) < 170 else '',
-                     d['state'], d['district'], {'Male':'Man','Female':'Woman'}.get(d['gender'], ''), d['age_group'], roles, language=language)
+                     d['state'], d['district'], {'Male':'Man','Female':'Woman'}.get(d['gender'], ''), d['age_group'], roles, language=language, heard=heard)
 
 def items(src, sound=True):
     """Yields (descriptions, sound files, name) from an unpacked folder or, for '-', a .tgz on standard input; a call has two of each, one per side."""
@@ -204,10 +206,13 @@ def loudness(path, gaps=()):
 def good(r, sound=True):
     words = ' '.join(s[3] for s in r.segments).split()
     if len(r.segments) < 2 or len(words) < 12: return 'too little speech'
-    if (bengali.SENSITIVE if r.language else SENSITIVE).search(' '.join(words)): return 'sensitive'
     if r.language:
-        if bengali.spells_a_number(' '.join(words)): return 'spells out a number'
+        # Also what cleaning dropped, which the sound still says.
+        texts = [' '.join(words)] + [t for h in r.heard for t in bengali.readings(h)]
+        if any(map(bengali.SENSITIVE.search, texts)): return 'sensitive'
+        if any(map(bengali.spells_a_number, texts)): return 'spells out a number'
     else:
+        if SENSITIVE.search(' '.join(words)): return 'sensitive'
         run = 0
         for w in words:
             run = run + 1 if w in NUMBERS else 0
@@ -289,6 +294,7 @@ def catalog(folder, out=None, base=''):
     for f in sorted(os.listdir(folder)):
         if not f.endswith('.zip'): continue
         b = open(os.path.join(folder, f), 'rb').read(); z = zipfile.ZipFile(io.BytesIO(b)); i = json.loads(z.read('pack.json'))
+        if bengali.ANY.search(z.read('clips.txt').decode('utf8')): print(f, 'is Bengali; the list is for Urdu'); continue
         places = collections.Counter(l.split('|')[3].strip() for l in z.read('clips.txt').decode('utf8').splitlines() if l.startswith('#'))
         name = f"{i['id']}-v{i['version']}.zip" if base else f   # a published name never changes its contents
         if listed.get(base + name, hashlib.sha256(b).hexdigest()) != hashlib.sha256(b).hexdigest(): sys.exit(f'{name} is listed already with other contents: raise its version')
@@ -432,6 +438,11 @@ def main():
     for r in found:
         if len(chosen) >= o.limit: break
         if not r.language and not o.model: raise SystemExit('Urdu and Hindi recordings need --model.')
+        # Languages never share a pack. A model says the run is for Urdu and Hindi.
+        if r.language and o.model:
+            why[r.language] += 1
+            if o.source == '-': forget(r.wavs)
+            continue
         if o.state and r.state not in o.state or o.district and r.district not in o.district or r.district in o.not_district or r.id in skip or want is not None and r.topic not in want:
             if o.source == '-': [os.remove(w) for w in r.wavs]
             continue
@@ -465,7 +476,7 @@ def main():
         ident, text, unknown = block(r, a, z, model)
         if unknown > 0.12: why['too many unknown words'] += 1; continue
         clips.append((z - a, ident, text, f))
-    write(clips, o.pack, o.title, bool(o.nastaliq), o.out, o.dataset, as_said=bool(chosen) and all(r.language for r in chosen))
+    write(clips, o.pack, o.title, bool(o.nastaliq), o.out, o.dataset, as_said=not o.model)
     print('topics', dict(topics)); print('passed over', dict(why))
 
 if __name__ == '__main__': main()

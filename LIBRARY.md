@@ -58,7 +58,7 @@ What one speaker said about one picture becomes one recording, with a short sile
 
 `python3 tools/library/harvest.py indicvoices <folder or -> --pack kolkata --title Kolkata --district Kolkata --out dist-bn`
 
-Each line holds the corrected Bengali transcript, without tags, glosses or Latin letters, and a blank Devanagari place. Sensitive subjects, personal details, numbers said or written out and openings that end mid-phrase are judged by the Bengali lists in `tools/library/bengali.py`. Then `python3 tools/library/harvest.py common common.txt dist-bn/*.zip` writes the words of those packs, most frequent first.
+Each line holds the corrected Bengali transcript, without tags, glosses or Latin letters, and a blank Devanagari place. Sensitive subjects, personal details and numbers said or written out are judged by the lists in `tools/library/bengali.py`, on both transcripts as they came too, since the sound keeps the English words, glosses and figures that cleaning takes out. Openings that end mid-phrase are judged by the same file. A run with `--model` is for Urdu and Hindi and passes Bengali recordings over, so languages don't share a pack; a call whose sides differ in this is left out. `catalog` doesn't list Bengali packs. Then `python3 tools/library/harvest.py common common.txt dist-bn/*.zip` writes the words of those packs, most frequent first.
 
 **No real Bengali recording has been downloaded or checked:** this was written for the dataset's format and tested on invented rows only. **The word lists need a Bengali speaker's review.** Don't publish Bengali packs: the app can't open them yet, and its list of packs is for Urdu. `choose.py` passes Bengali recordings over, as its checks read Urdu and Hindi only.
 
