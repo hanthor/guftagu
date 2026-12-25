@@ -6,7 +6,7 @@ import java.io.File
 
 /** Lives through two months as learners of each level, with the published recordings, and prints what each day brings. Only on request: GUFTAGU_PACKS=folder of pack zips. */
 class LearnerTest {
-    private val content = Content { File("src/main/assets/$it").readText() }
+    private val content = Content { File("src/main/assets/languages/ur/$it").readText() }
 
     @Test fun twoMonths() {
         val zips = System.getenv("GUFTAGU_PACKS"); assumeTrue(zips != null)

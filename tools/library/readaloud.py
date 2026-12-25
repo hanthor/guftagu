@@ -2,7 +2,7 @@
 """Lists recordings that may have been read aloud, from the text and timings in the packs: python3 readaloud.py <folder of packs>
 
   --evidence found.tsv   writes the evidence for every recording judged, likeliest first
-  --out doubts.txt       writes the ids of the flagged ones, for app/src/main/assets/doubts.txt
+  --out doubts.txt       writes the ids of the flagged ones, for app/src/main/assets/languages/ur/doubts.txt
 
 People making it up as they go use fillers, start again, and hurry and slow down. This looks for one person speaking slowly for at least
 15 seconds with hardly any of that. It hears nothing: careful speakers look the same, and NOBODY HAS LISTENED TO CHECK IT. So the app only

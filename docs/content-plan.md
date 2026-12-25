@@ -4,7 +4,7 @@ The aim is a library big enough that you never run out of real people to listen 
 
 ## How the course is put together
 
-[`course.txt`](../app/src/main/assets/course.txt) lists 13 units. Each has one theme and one thing you'll be able to do:
+[`course.txt`](../app/src/main/assets/languages/ur/course.txt) lists 13 units. Each has one theme and one thing you'll be able to do:
 
 ```
 # food | What's cooking | Order, praise and explain food
@@ -100,7 +100,7 @@ A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hi
 
 ## Places and their Urdu
 
-Every pack is titled with the place its speakers are from, and **Library → More recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title and a line in `urdu.txt`.
+Every pack is titled with the place its speakers are from, and **Library → More recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title, a line in `urdu.txt` and its name in `language.txt`.
 
 | Place | Where it stands |
 |---|---|
@@ -122,7 +122,7 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 ## Shows outside the app
 
-[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app links to them, or plays them in YouTube's own player, so nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
+[`shows.txt`](../app/src/main/assets/languages/ur/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app links to them, or plays them in YouTube's own player, so nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 

@@ -5,7 +5,7 @@ plugins {
 
 /** Content and test files as Kotlin, because tests on an iPhone simulator can't read them from the project. */
 val testFiles by tasks.registering {
-    val from = files(rootProject.fileTree("app/src/main/assets") { include("*.txt") }, fileTree("src/commonTest/data"))
+    val from = files(rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"))
     val out = layout.buildDirectory.dir("generated/testFiles")
     inputs.files(from); outputs.dir(out)
     doLast {

@@ -11,7 +11,7 @@ import readaloud
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
-text = open(os.path.join(HERE, '../app/src/main/assets/voices.txt'), encoding='utf8').read()
+text = open(os.path.join(HERE, '../app/src/main/assets/languages/ur/voices.txt'), encoding='utf8').read()
 built = sorted(c.id for c in readaloud.clips('built in', text))
 ids = sorted({c.id for c in readaloud.packs(sys.argv[1])} - set(built))
 if not ids:

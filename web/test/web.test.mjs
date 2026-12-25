@@ -150,7 +150,7 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
 })
 
 // ---- The word being said. What is marked is compared with the files of times, read here on their own.
-const ASSETS = join(TOP, 'app/src/main/assets'), voices = readFileSync(join(ASSETS, 'voices.txt'), 'utf8')
+const ASSETS = join(TOP, 'app/src/main/assets/languages/ur'), voices = readFileSync(join(ASSETS, 'voices.txt'), 'utf8')
 /** The lines of a recording from [text], each with when its Devanagari words are said, or null if only the line is timed. */
 function timed(id, text, times) {
   const block = (t, start) => t.split(/^(?=#)/m).find(b => start(b.slice(1).split('\n')[0]))?.split('\n').slice(1) || [], rows = block(times, h => h === id)

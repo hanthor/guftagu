@@ -16,7 +16,7 @@ import collections, functools, glob, json, os, random, re, sys, unicodedata, zip
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nastaliq import SURE, by_rule
 
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets')
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/languages/ur')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---- Spelling. The same rules as Dictionary.kt: a change here needs one there.
