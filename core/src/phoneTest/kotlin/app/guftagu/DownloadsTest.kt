@@ -54,6 +54,13 @@ class DownloadsTest {
         assertTrue(Rig().d.wanted.isEmpty())
     }
 
+    /** What the welcome asks for waits for Wi-Fi, and then comes by itself. */
+    @Test fun whatIsAskedForLaterWaitsForWifi() {
+        val r = Rig(wifi = false, bundled = list); r.d.later(r.d.left); assertTrue(r.asked.isEmpty(), "no mobile data"); assertEquals(4, r.d.wanted.size); assertFalse(r.d.running); assertNull(r.d.problem)
+        r.onMobile = false; r.d.wake(false, emptySet()); assertEquals(4, r.here.size)
+        val wifi = Rig(bundled = list, dir = top / "wifi"); wifi.d.later(wifi.d.left); assertEquals(4, wifi.here.size)
+    }
+
     @Test fun stoppingKeepsWhatArrived() {
         val r = Rig { if (it == "b") d.stop(d.queued) }; r.d.look(); r.d.get(r.d.left)
         assertEquals(listOf("a"), r.here); assertTrue(r.d.wanted.isEmpty()); assertFalse(r.d.running); assertNull(r.d.problem)
