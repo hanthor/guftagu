@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Writes docs/lines-to-check.md, the sheet for checking by ear the "Keep the talk going" phrases and the chai lesson:
+python3 tools/library/linestocheck.py"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+ASSETS, SHEET = ROOT / 'app/src/main/assets', ROOT / 'docs/lines-to-check.md'
+SCRIPTS = ('Urdu', 'Devanagari', 'Roman', 'English')
+
+INTRO = """# Lines waiting to be checked by ear
+
+Nobody has listened to these yet. It takes someone who understands spoken Urdu or Hindi.
+
+This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Copy it or print it to fill in the verdicts, and note the wrong lines on [issue #102](https://github.com/hanthor/guftagu/issues/102).
+
+## How to hear each line
+
+**Phrases.** Download the recordings first: every pack named below, or "Download everything" on the "Get more recordings" page. Then open Library, Speaking, "Keep the talk going" and the set. The phrases come in the order given here. Press play on each. Where something was said just before, you hear that first, and "Just the phrase" repeats the phrase alone. At the end of a set, tap any phrase to hear it again. To hear the whole recording, search for its title.
+
+**Chai lesson.** On a phone with an Urdu or Hindi voice, open Library, Speaking, "Make chai", and go through all three rounds. Press "Show me one way to say it" and the listen button where a line is only spoken on a tap.
+
+## How to correct or remove a wrong line
+
+- **A phrase** is in [`app/src/main/assets/real.txt`](../app/src/main/assets/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. The line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete both. A set with fewer than two phrases isn't shown.
+- **A chai line** is in [`app/src/main/assets/make.txt`](../app/src/main/assets/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
+
+Then run `python3 tools/library/linestocheck.py` to make this sheet again.
+"""
+
+
+def cells(line):
+    return [x.strip() for x in line[1:].split('|')]
+
+
+def lines(name):
+    return [l for l in (ASSETS / name).read_text(encoding='utf8').splitlines() if l.strip()]
+
+
+def talk():
+    """Each "# talk" set: its id, its title in English, and its phrases, each with what was said before it or None."""
+    sets, on = [], False
+    for l in lines('real.txt'):
+        if l.startswith('#'):
+            on = cells(l)[0] == 'talk'
+            if on:
+                sets.append([cells(l)[1], '', []])
+        elif on and l[0] == '>':
+            sets[-1][1] = cells(l)[3]
+        elif on and l[0] == '=':
+            sets[-1][2].append([cells(l), None])
+        elif on and l[0] == '<':
+            sets[-1][2][-1][1] = cells(l)
+    return sets
+
+
+def block(start, end, text):
+    return [f'- Time: {float(start):.2f} to {float(end):.2f} seconds'] + [f'- {n}: {t.replace("[", "").replace("]", "")}' for n, t in zip(SCRIPTS, text)] + ['- Verdict:', '']
+
+
+def phrases():
+    packs = {p['id']: p['title'] for p in json.loads((ROOT / 'library/catalog.json').read_text(encoding='utf8'))['packs']}
+    titles = {c[0]: c[2] for c in (cells(' ' + l) for l in (ROOT / 'library/titles.txt').read_text(encoding='utf8').splitlines() if l and not l.startswith('#'))}
+    out = ['## Keep the talk going', '']
+    for id, title, found in talk():
+        out += [f'### {title} (set `{id}`)', '']
+        for i, ((clip, start, end, pack, *text), before) in enumerate(found, 1):
+            where = f'Recording {clip}, "{titles[clip]}", pack `{pack}` ({packs[pack]})'
+            out += [f'#### Phrase {i}', '', where, ''] + block(start, end, text)
+            if before:
+                out += [f'#### Said just before phrase {i}', '', where, ''] + block(before[0], before[1], before[2:])
+    return out
+
+
+def chai():
+    """Every line of the lesson in the order it is met, with whether the phone's voice speaks it."""
+    of = {k: [cells(l) for l in lines('make.txt') if l[0] == k] for k in '>*=~+!-.'}
+    tap, auto = 'on a tap', 'by itself'
+    rows = [('Front page', 'what is made', tap, of['>'][0]), ('Front page', "what you'll need", tap, of['*'][0])]
+    rows += [('1. Do it', f'step {i}', auto, x) for i, x in enumerate(of['='], 1)]
+    for i, (cue, doing) in enumerate(zip(of['~'], of['+']), 1):
+        rows += [('2. Say it', f'cue {i}', 'no, written only', cue), ('2. Say it', f'answer {i}', tap, doing)]
+    for i, (wrong, right) in enumerate(zip(of['!'], of['-']), 1):
+        rows += [('3. Teach', f'slip {i}', auto, wrong), ('3. Teach', f'answer {i}', tap, right)]
+    rows += [('3. Teach', 'last word', auto, of['.'][0])]
+    head = ['Round', 'Line', "Phone's voice", *SCRIPTS, 'Verdict']
+    out = ['## Make chai', '', 'Where a line has `{one/other}`, the app uses the first form when it is set to address a man, and the second for a woman.', '']
+    out += ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)]
+    return out + [f'| {r} | {n} | {voice} | ' + ' | '.join(text[:4]) + ' | |' for r, n, voice, text in rows]
+
+
+def sheet():
+    return '\n'.join([INTRO] + phrases() + chai()) + '\n'
+
+
+if __name__ == '__main__':
+    SHEET.write_text(sheet(), encoding='utf8')

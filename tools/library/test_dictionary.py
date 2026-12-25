@@ -1,5 +1,7 @@
 import os, re
 
+import pytest
+
 import dictionary as d
 
 FILE = os.path.join(d.ASSETS, 'dictionary/words.tsv')
@@ -81,3 +83,21 @@ def test_a_verb_of_our_own_has_its_forms():
     ur, hi = d.conjugate('منڈرانا', 'मंडराना')
     assert 'मंडराता' in hi and 'मंडराए' in hi and 'منڈراتا' in ur
     assert meaning('منڈراتے', 'मंडराते')[0] == 'मंडराना'
+
+
+def test_only_checked_entries_of_our_own_lose_their_mark(tmp_path, monkeypatch):
+    (tmp_path / 'dictionary.txt').write_text('loan | کیش | कैश | cash\nloan | ڈیل | डील | deal | checked\n'
+                                             'gap | دھم | धम | intj | thud\ngap | مو | मू | intj | moo | checked\n', encoding='utf8')
+    monkeypatch.setattr(d, 'HERE', str(tmp_path))
+    chosen = d.choices(); entries = []
+    d.add_ours(entries, {}, chosen)
+    best = d.weigh(entries, {})[1]
+    d.write(entries, best, {}, chosen, {}, str(tmp_path / 'words.tsv'))
+    got = {r[1]: (r[3][0][0], r[3][0][1]) for r in d.Book(str(tmp_path / 'words.tsv')).rows}
+    assert got == {'कैश': ('*loan', 'cash'), 'डील': ('loan', 'deal'), 'धम': ('*intj', 'thud'), 'मू': ('intj', 'moo')}
+
+
+def test_a_mistyped_mark_stops_the_build(tmp_path):
+    for row in (['کیش', 'कैश', 'cash', 'cheked'], ['کیش', 'कैश', 'cash', 'checked', 'checked']):
+        with pytest.raises(SystemExit):
+            d.add_ours([], {}, {**{k: [] for k in ('drop', 'mean', 'not', 'form', 'gap')}, 'loan': [row]})
