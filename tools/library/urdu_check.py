@@ -22,7 +22,7 @@ def problems(line):
         yield 'the Devanagari is mostly Urdu script'
     if any(re.search('[{}]', CHOICE.sub('', x)) for x in (ur, hi)): yield 'a {…} that is not {one/other}'
     elif len(CHOICE.findall(ur)) != len(CHOICE.findall(hi)): yield 'not the same number of {…} in both'
-    if re.findall(r'%(?:0\d)?[sd]', ur) != re.findall(r'%(?:0\d)?[sd]', hi): yield 'the %s and %d differ'
+    if len({tuple(re.findall(r'%(?:0\d)?[sd]', x)) for x in fields}) > 1: yield 'the %s and %d differ'
 
 def check(lines):
     """(line number, what is wrong, line) for each problem."""
