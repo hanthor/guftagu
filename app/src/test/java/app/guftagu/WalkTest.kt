@@ -177,7 +177,7 @@ class WalkTest {
     }
 
     @Test fun gettingByLeaningHindi() { who = "hindi"
-        look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("Start")
+        look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("No, don't share"); tap("Start")
         aDay({ it }) {
             val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
             val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); waitFor("What it means"); look("word", true)
@@ -196,14 +196,14 @@ class WalkTest {
         repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
     @Test fun justStartingNoReading() { who = "beginner"
-        tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("Start"); repeat(3) { aDay({ it }) } }
+        tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start"); repeat(3) { aDay({ it }) } }
     @Test fun comfortableNoEnglish() { who = "urdu"
         tap("Comfortable"); tap("Next"); tap("Next"); tap("More Urdu"); tap("Next"); tap("History and language"); tap("Next")
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick(); ui.waitForIdle()
         val t = { k: String -> app.words.find(k, app.store.settings.appInHi) ?: k }
-        tap(t("Start")); repeat(2) { aDay(t) } }
+        tap(t("No, don't share")); tap(t("Start")); repeat(2) { aDay(t) } }
     @Test fun gettingByInAyodhya() { who = "ayodhya"
-        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("Start")
+        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("No, don't share"); tap("Start")
         var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
         assertTrue("$there of four days", there in 1..3)
         tap("Library"); look("voices", true); tap("Real voices"); tap("What's cooking"); look("theme", true)
@@ -212,7 +212,7 @@ class WalkTest {
         all(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst().performScrollToNode(hasText("“", substring = true)); look("search-lines", true) }
     /** A small phone in the dark, with the text made large. */
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
-        look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
+        look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("No, don't share"); tap("Start")
         aDay({ it }) { val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
             hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); leaveWord() }
     }

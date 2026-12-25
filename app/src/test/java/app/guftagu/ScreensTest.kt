@@ -28,7 +28,7 @@ class ScreensTest {
     @Before fun pastWelcome() { slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; shot("welcome")
         ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled()
         tap("Comfortable"); for (i in 1..4) { tap("Next"); shot("welcome-$i") }
-        tap("Start") }
+        tap("No, don't share"); tap("Start") }
 
     private fun tap(text: String) {
         val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()

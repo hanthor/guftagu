@@ -57,6 +57,14 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
         if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[((it.size * 95 + 99) / 100 - 1)] + 1 }
         return needed
     }
+    private var ranked: IntArray? = null
+    /** The place in [common] of each word said, or its size for others. Empty in the web version until the text is here. */
+    internal fun ranks(common: Map<String, Int>): IntArray = ranked ?: segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.toIntArray().also { if (it.isNotEmpty()) ranked = it }
+    /** [need] for someone to whom some words are rarer or commoner than usual by [shift], as in [Lexicon.shift]. */
+    internal fun need(common: Map<String, Int>, shift: FloatArray?): Int {
+        val r = if (shift == null) null else ranks(common); if (r == null || r.isEmpty() || r.none { shift!![it] != 1f }) return need(common)
+        val l = FloatArray(r.size) { r[it] * shift!![r[it]] }; l.sort(); return l[(l.size * 95 + 99) / 100 - 1].toInt() + 1
+    }
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
 data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {

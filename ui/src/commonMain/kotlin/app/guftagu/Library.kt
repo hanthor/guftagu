@@ -85,6 +85,7 @@ private val ROOMS = listOf(
         "talks" -> Tiles(env.content.dialogues) { d, m -> "talk:${d.id}".let { Tile(env, Art.of(it), d.title, d.ur, tr(d.sub), it in s.finished, m) { open(it) } } }
         "speaking" -> {
             TellCard(env, open)
+            Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
             Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
             RealEntries(env, open)

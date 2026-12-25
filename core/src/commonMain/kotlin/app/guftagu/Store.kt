@@ -89,6 +89,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     var offer by mutableStateOf<Agenda?>(null); private set
     val tastes = mutableStateMapOf<Act, Taste>()
     val passed = mutableStateMapOf<String, Long>()
+    /** What is known of single words, by how they are written in common.txt; see [Lexicon]. [lexicon] counts its changes. */
+    val words = HashMap<String, Known>()
+    var lexicon by mutableStateOf(0); private set
+    internal fun learnt() { lexicon++; save() }
     /** Words looked up lately, by [Headword.id], the latest first. */
     var looked by mutableStateOf(emptyList<String>()); private set
     /** The last few searches that found something, the latest first. */
@@ -179,7 +183,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE }
 
     /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
-    fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0, stops: Map<Stop, Int> = emptyMap()) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays, stops); save(); answered(id) }
+    fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0, stops: Map<Stop, Int> = emptyMap(), again: Int? = null) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays, stops, again); save(); answered(id) }
     /** What has stopped the learner in recordings, the commonest first. Empty until there is enough to tell. */
     fun stops(): List<Pair<Stop, Int>> = Stop.entries.map { s -> s to heard.values.sumOf { it.stops[s] ?: 0 } }.filter { it.second > 0 }.sortedByDescending { it.second }.takeIf { l -> l.sumOf { it.second } >= 5 }.orEmpty()
     /** How the speaker sounded to the learner. */
@@ -229,7 +233,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
-        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays).let { if (h.stops.isEmpty()) it else JsonObject(it + ("stops" to JsonObject(h.stops.entries.associate { (k, n) -> k.name to JsonPrimitive(n) }))) } }),
+        "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays).let { o -> if (h.again == null) o else JsonObject(o + ("again" to JsonPrimitive(h.again))) }.let { if (h.stops.isEmpty()) it else JsonObject(it + ("stops" to JsonObject(h.stops.entries.associate { (k, n) -> k.name to JsonPrimitive(n) }))) } }),
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
@@ -244,7 +248,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty()) all else JsonObject(all + more) }.toString()
+        if (more.isEmpty() && words.isEmpty()) all else JsonObject(all + more + if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) }))) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -259,7 +263,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             Heard(Felt.entries.find { it.name == at("felt").jsonPrimitive.content }, int("right"), int("asked"), Fault.entries.find { it.name == at("fault").jsonPrimitive.content },
                 Sounded.entries.find { it.name == get("sounded")?.jsonPrimitive?.content }, get("plays")?.jsonPrimitive?.int ?: 0,
-                get("stops")?.jsonObject.orEmpty().mapNotNull { (k, n) -> Stop.entries.find { it.name == k }?.to(n.jsonPrimitive.int) }.toMap()) } }
+                get("stops")?.jsonObject.orEmpty().mapNotNull { (k, n) -> Stop.entries.find { it.name == k }?.to(n.jsonPrimitive.int) }.toMap(), get("again")?.jsonPrimitive?.int) } }
         val kep = o["kept"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             Kept(line(at("word")), line(at("line")), at("day").jsonPrimitive.long, at("clip").jsonPrimitive.content, at("at").jsonPrimitive.float, at("meaning").jsonPrimitive.content,
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
@@ -284,7 +288,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
+        val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
         memory.clear(); memory.putAll(mem)
+        words.clear(); words.putAll(wor); lexicon++
         offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)

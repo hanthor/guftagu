@@ -64,7 +64,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun restore(json: String) = store.restore(json)
     fun streak() = store.streak()
     fun heard() = store.finished.keys.count { it.startsWith("clip:") }
-    fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { store.finish("clip:$id"); store.rate(id, Felt.entries.find { it.name == felt }, right, asked, plays) }
+    fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { val how = Felt.entries.find { it.name == felt }; if (how == Felt.EASY || how == Felt.RIGHT) clips[id]?.let { c -> Lexicon.followed(store, content.common, c.segments.map { it.line }, if (how == Felt.EASY) 0.4f else 0.2f) }; store.finish("clip:$id"); store.rate(id, how, right, asked, plays) }
     fun time(seconds: Int) = store.addTime(seconds)
 
     // ---- Stories and conversations.
