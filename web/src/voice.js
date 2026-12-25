@@ -23,9 +23,10 @@ export const online = () => usable()[0]?.localService === false
 /** Which script the voice reads. */
 export const script = () => { const v = usable()[0]; return v && tongue(v) === 'ur' ? 'ur' : 'hi' }
 /** Browsers name their voices a little after the page opens. */
+let named = null   // waited for once only, or a browser without voices would hold up every page
 export async function ready() {
   if (!synth || synth.getVoices().length) return
-  await new Promise(ok => { synth.addEventListener?.('voiceschanged', ok, { once: true }); setTimeout(ok, 1000) })
+  await (named ??= new Promise(ok => { synth.addEventListener?.('voiceschanged', ok, { once: true }); setTimeout(ok, 1000) }))
 }
 
 /** Reads [lines] one after another. [first] is the number of the first of them, and [whole] says they're the whole text. A line's own [man] asks for a man's or a woman's voice. */
