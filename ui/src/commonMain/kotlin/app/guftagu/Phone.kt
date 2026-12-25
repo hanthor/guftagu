@@ -1,5 +1,6 @@
 package app.guftagu
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -39,6 +40,16 @@ interface Phone {
     fun installVoice()
     /** Sets the reminders anew, after a backup has replaced the settings. */
     fun remind()
+    /** Whether this phone supports QR + iroh peer-to-peer pairing. */
+    val canPair: Boolean get() = false
+    /** Whether this phone supports importing local audio files. */
+    val canImportAudio: Boolean get() = false
+    /** Opens a document picker for an existing audio recording. */
+    @Composable fun audioPicker(picked: (AudioImport?, String?) -> Unit): () -> Unit = { {} }
+    /** Renders [text] as a square QR bitmap, or null where unsupported. */
+    fun qrBitmap(text: String, sizePx: Int = 512): ImageBitmap? = null
+    /** Live camera QR code scanner. */
+    @Composable fun QrScanner(onScanned: (String) -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) { Box(modifier) }
 }
 
 /** The app's typefaces, which each phone keeps in its own way. */

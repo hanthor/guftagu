@@ -99,17 +99,51 @@ data class Scene(val video: String, val from: Float, val to: Float, val title: S
     companion object { const val SHORTEST = 1f }
 }
 
+/** One timestamped line from a video transcript, in seconds from the video's start. */
+data class VideoLine(val from: Float, val to: Float, val line: Line)
+
+/** Kind of tricky spot worth calling out in a video study guide. */
+enum class SpotKind(val tag: String, val label: String) {
+    FAST("fast", "Fast speech"),
+    IDIOM("idiom", "Idiom"),
+    REGISTER("register", "Register"),
+    GRAMMAR("grammar", "Grammar"),
+    LOCAL("local", "Local speech"),
+    NOTE("note", "Watch out");
+
+    companion object {
+        fun of(tag: String): SpotKind? = entries.find { it.tag == tag.lowercase() }
+    }
+}
+
+/** A notable stretch of a video with its category, scripts, and optional learner note. */
+data class VideoSpot(val from: Float, val to: Float, val kind: SpotKind, val line: Line)
+
 /**
- * Questions about a stretch of a video, written by someone who watched it. In video-questions.txt:
+ * Study guide and questions about a stretch of a video, written or reviewed by someone who watched it. In video-questions.txt:
  *
  *     # id | link | start | end | title | who watched it, and when
  *     ? question in Urdu | Devanagari | roman | English
  *     + the right answer, in the same four
  *     - a wrong one
+ *     = from | to | Urdu | Devanagari | roman | English
+ *     * Urdu | Devanagari | roman | English [| note]
+ *     @ from | to | kind | Urdu | Devanagari | roman | English | note
  *
  * Start and end are minutes and seconds, such as 1:05 or 1:05.5.
  */
-data class Quiz(val id: String, val video: String, val from: Float, val to: Float, val title: String, val watched: String, val questions: List<Item>) {
+data class Quiz(
+    val id: String,
+    val video: String,
+    val from: Float,
+    val to: Float,
+    val title: String,
+    val watched: String,
+    val questions: List<Item>,
+    val lines: List<VideoLine> = emptyList(),
+    val words: List<Line> = emptyList(),
+    val tricky: List<VideoSpot> = emptyList(),
+) {
     /** The first option is always the right one; the screens shuffle. */
     data class Item(val line: Line, val options: List<Line>)
 
@@ -125,19 +159,56 @@ data class Quiz(val id: String, val video: String, val from: Float, val to: Floa
                 val from = seconds(h[2]); val to = seconds(h[3])
                 require(from != null && to != null && to - from >= Scene.SHORTEST) { "$id: the times" }
                 val questions = mutableListOf<Item>()
+                val transcript = mutableListOf<VideoLine>()
+                val keyWords = mutableListOf<Line>()
+                val spots = mutableListOf<VideoSpot>()
                 var line: Line? = null; val right = mutableListOf<Line>(); val wrong = mutableListOf<Line>()
                 fun flush() {
                     line?.let { require(right.size == 1 && wrong.isNotEmpty()) { "$id: one right answer, and at least one wrong one" }; questions += Item(it, right + wrong) }
-                    right.clear(); wrong.clear()
+                    line = null; right.clear(); wrong.clear()
                 }
                 rows.drop(1).forEach { r ->
-                    val c = cells(r); require(c.size == 4 && c.all { it.isNotEmpty() }) { "$id: four texts in \"$r\"" }
-                    val l = Line(c[0], c[1], c[2], c[3])
-                    when (r[0]) { '?' -> { flush(); line = l }; '+' -> right += l; '-' -> wrong += l; else -> throw IllegalArgumentException("$id: \"$r\"") }
+                    val c = cells(r)
+                    when (r[0]) {
+                        '?' -> {
+                            require(c.size == 4 && c.all { it.isNotEmpty() }) { "$id: four texts in \"$r\"" }
+                            flush()
+                            line = Line(c[0], c[1], c[2], c[3])
+                        }
+                        '+' -> {
+                            require(c.size == 4 && c.all { it.isNotEmpty() }) { "$id: four texts in \"$r\"" }
+                            right += Line(c[0], c[1], c[2], c[3])
+                        }
+                        '-' -> {
+                            require(c.size == 4 && c.all { it.isNotEmpty() }) { "$id: four texts in \"$r\"" }
+                            wrong += Line(c[0], c[1], c[2], c[3])
+                        }
+                        '=' -> {
+                            flush()
+                            require(c.size == 6 && c.all { it.isNotEmpty() }) { "$id: six cells in \"$r\"" }
+                            val s = seconds(c[0]); val e = seconds(c[1])
+                            require(s != null && e != null && e > s) { "$id: transcript times in \"$r\"" }
+                            transcript += VideoLine(s, e, Line(c[2], c[3], c[4], c[5]))
+                        }
+                        '*' -> {
+                            flush()
+                            require(c.size in 4..5 && c.take(4).all { it.isNotEmpty() }) { "$id: four or five cells in \"$r\"" }
+                            keyWords += Line(c[0], c[1], c[2], c[3], c.getOrElse(4) { "" })
+                        }
+                        '@' -> {
+                            flush()
+                            require(c.size == 8 && c.take(7).all { it.isNotEmpty() }) { "$id: eight cells in \"$r\"" }
+                            val s = seconds(c[0]); val e = seconds(c[1])
+                            require(s != null && e != null && e > s) { "$id: spot times in \"$r\"" }
+                            val kind = requireNotNull(SpotKind.of(c[2])) { "$id: unknown spot kind \"${c[2]}\"" }
+                            spots += VideoSpot(s, e, kind, Line(c[3], c[4], c[5], c[6], c[7]))
+                        }
+                        else -> throw IllegalArgumentException("$id: \"$r\"")
+                    }
                 }
                 flush()
-                require(questions.isNotEmpty() && out.none { it.id == id }) { "$id: no questions, or twice the same id" }
-                out += Quiz(id, video, from, to, h[4], h[5], questions)
+                require((questions.isNotEmpty() || transcript.isNotEmpty() || keyWords.isNotEmpty() || spots.isNotEmpty()) && out.none { it.id == id }) { "$id: no study items, or twice the same id" }
+                out += Quiz(id, video, from, to, h[4], h[5], questions, transcript, keyWords, spots)
             }
             return out
         }

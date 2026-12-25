@@ -58,7 +58,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     }
     Quiet("You already know these words by ear. Learn to recognise them on the page, a few letters at a time.")
     // Until it has been answered, or a lesson shows there's no need. Afterwards it's in Settings.
-    if (env.settings.learning.size == 2 && env.content.lessons.values.flatten().none { it.id in s.finished }) Panel(color = MaterialTheme.colorScheme.primaryContainer) { ReadsPicker(env) }
+    if (!env.settings.readsHi && !env.settings.readsUr && env.content.lessons.values.flatten().none { it.id in s.finished }) Panel(color = MaterialTheme.colorScheme.primaryContainer) { ReadsPicker(env) }
     key(script) {
         val letters = lessons.flatMap { l -> l.letters.map { it to (l.id in s.finished) } }
         Entry("All the letters", null, tr("Met %d of %d. Tap one to hear it in a word.", letters.count { it.second }, letters.size), false) { open("letters:$script") }

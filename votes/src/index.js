@@ -2,6 +2,7 @@
  * Votes on Guftagu's recordings. See README.md for what this protects against and what it can't.
  *
  *   POST /votes    {"phone": 32 hex digits, "votes": [{"id", "felt"?, "sounded"?, "fault"?, "right", "asked", "done", "plays", "level", "again"?}]}
+ *   POST /feedback {"phone": 32 hex digits, "feedback": {"kind", "target", "tags"?, "note"?, "phase"?, "spectrum"?, "app"?, "surface"?}}
  *   POST /delete   {"phone": 32 hex digits}
  *   GET  /summary  counts for each recording, and the ones set aside
  */
@@ -12,6 +13,16 @@ const FELT = ['easy', 'right', 'hard'];
 const SOUNDED = ['talking', 'stiff', 'read'];
 const FAULTS = ['read', 'slow', 'sound', 'words', 'cut', 'unsuitable'];
 const NUMBERS = { right: 9, asked: 9, plays: 9, level: 4 };
+
+const FEEDBACK_KINDS = ['clip', 'book', 'story', 'talk', 'deck', 'phrase', 'watch', 'show', 'lesson', 'make', 'round', 'strip', 'together', 'word', 'topic', 'page', 'app'];
+const FEEDBACK_TAGS = ['wrong_word', 'audio', 'unnatural', 'too_hard', 'too_easy', 'broken', 'like', 'idea'];
+const FEEDBACK_APPS = ['en', 'hi', 'ur'];
+const FEEDBACK_SURFACES = ['android', 'ios', 'web'];
+const MAX_FEEDBACK_NOTE = 1000;
+const MAX_FEEDBACK_TAGS = 4;
+const PHONE_FEEDBACK = 20;
+const ALL_FEEDBACK = 500;
+const CORS_ORIGIN = /^(?:https:\/\/guftagu-web(?:\.[a-z0-9-]+)?\.workers\.dev|http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?)$/;
 
 const MOST_BYTES = 16384;
 const MOST_VOTES = 50;
@@ -119,12 +130,77 @@ async function submit(request, env) {
   return json({ saved: votes.filter((v, i) => !v.gone && done[i + 2].meta.changes > 0).length });
 }
 
+function feedbackOf(f) {
+  only(f, ['kind', 'target', 'tags', 'note', 'phase', 'spectrum', 'app', 'surface']);
+  if (typeof f.kind !== 'string' || !FEEDBACK_KINDS.includes(f.kind)) throw new Refused(400, 'Bad kind.');
+  if (typeof f.target !== 'string' || f.target.length < 1 || f.target.length > 120 || /[\x00-\x1f]/.test(f.target) || f.target.toLowerCase().includes('private_')) {
+    throw new Refused(400, 'Bad target.');
+  }
+  const tags = f.tags === undefined ? [] : f.tags;
+  if (!Array.isArray(tags) || tags.length > MAX_FEEDBACK_TAGS || tags.some((t) => typeof t !== 'string' || !FEEDBACK_TAGS.includes(t)) || new Set(tags).size !== tags.length) {
+    throw new Refused(400, 'Bad tags.');
+  }
+  if (f.note !== undefined && typeof f.note !== 'string') throw new Refused(400, 'Bad note.');
+  const note = (f.note ?? '').trim();
+  if (note.length > MAX_FEEDBACK_NOTE) throw new Refused(400, 'Note too long.');
+  if (tags.length === 0 && note.length === 0) throw new Refused(400, 'Empty feedback.');
+  if (f.phase !== undefined && (!Number.isInteger(f.phase) || f.phase < 1 || f.phase > 6)) throw new Refused(400, 'Bad phase.');
+  if (f.spectrum !== undefined && (!Number.isInteger(f.spectrum) || f.spectrum < 0 || f.spectrum > 4)) throw new Refused(400, 'Bad spectrum.');
+  if (f.app !== undefined && !FEEDBACK_APPS.includes(f.app)) throw new Refused(400, 'Bad app.');
+  if (f.surface !== undefined && !FEEDBACK_SURFACES.includes(f.surface)) throw new Refused(400, 'Bad surface.');
+  return { kind: f.kind, target: f.target, tags, note, phase: f.phase ?? null, spectrum: f.spectrum ?? null, app: f.app ?? null, surface: f.surface ?? null };
+}
+
+function corsHeaders(request) {
+  const origin = request.headers.get('origin') ?? '';
+  if (!CORS_ORIGIN.test(origin)) return {};
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    vary: 'Origin',
+  };
+}
+
+function withCors(response, cors) {
+  if (!Object.keys(cors).length) return response;
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+  return new Response(response.body, { status: response.status, headers });
+}
+
+async function submitFeedback(request, env) {
+  await calm(env.WRITES, request);
+  const body = await read(request);
+  only(body, ['phone', 'feedback']);
+  const id = phoneOf(body);
+  const f = feedbackOf(body.feedback);
+  const phone = await hash(id), day = today();
+  const [seen, total] = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM feedback WHERE phone = ? AND day = ?').bind(phone, day),
+    env.DB.prepare('SELECT count FROM feedback_days WHERE day = ?').bind(day),
+  ]);
+  if ((seen.results[0]?.n ?? 0) >= PHONE_FEEDBACK) throw new Refused(429, 'Enough for today.');
+  if ((total.results[0]?.count ?? 0) >= ALL_FEEDBACK) throw new Refused(503, 'Full for today. Try tomorrow.');
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO feedback (phone, kind, target, tags, note, phase, spectrum, app, surface, day) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)')
+      .bind(phone, f.kind, f.target, JSON.stringify(f.tags), f.note, f.phase, f.spectrum, f.app, f.surface, day),
+    env.DB.prepare('INSERT INTO feedback_days (day, count) VALUES (?1, 1) ON CONFLICT (day) DO UPDATE SET count = count + 1').bind(day),
+  ]);
+  return json({ saved: true });
+}
+
 async function forget(request, env) {
   await calm(env.WRITES, request);
   const body = await read(request);
   only(body, ['phone']);
   const phone = await hash(phoneOf(body));
-  await env.DB.batch([env.DB.prepare('DELETE FROM votes WHERE phone = ?').bind(phone), env.DB.prepare('DELETE FROM wishes WHERE phone = ?').bind(phone), env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone)]);
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM votes WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM wishes WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM feedback WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone),
+  ]);
   // The same answer whether or not there was anything, so that nobody can test a number.
   return json({ deleted: true });
 }
@@ -184,14 +260,18 @@ async function summary(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    const routes = { 'POST /votes': submit, 'POST /delete': forget, 'GET /summary': summary };
+    const cors = pathname === '/feedback' || pathname === '/delete' ? corsHeaders(request) : {};
+    if (request.method === 'OPTIONS' && (pathname === '/feedback' || pathname === '/delete')) {
+      return new Response(null, { status: 204, headers: cors });
+    }
+    const routes = { 'POST /votes': submit, 'POST /feedback': submitFeedback, 'POST /delete': forget, 'GET /summary': summary };
     const run = routes[`${request.method} ${pathname}`];
-    if (!run) return no(Object.keys(routes).some((r) => r.endsWith(' ' + pathname)) ? 405 : 404, 'Nothing here.');
-    try { return await run(request, env); } catch (e) {
-      if (e instanceof Refused) return no(e.status, e.message);
+    if (!run) return withCors(no(Object.keys(routes).some((r) => r.endsWith(' ' + pathname)) ? 405 : 404, 'Nothing here.'), cors);
+    try { return withCors(await run(request, env), cors); } catch (e) {
+      if (e instanceof Refused) return withCors(no(e.status, e.message), cors);
       // Only what went wrong, never what was sent or from where.
       console.error(JSON.stringify({ message: 'failed', path: pathname, error: e instanceof Error ? e.message : String(e) }));
-      return no(503, 'Not working just now.');
+      return withCors(no(503, 'Not working just now.'), cors);
     }
   },
 };

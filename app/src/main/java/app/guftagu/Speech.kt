@@ -162,16 +162,24 @@ class Speaker(private val context: Context, private val preference: () -> String
     override fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
 }
 
-/** Speech recognition; tries Urdu, then Hindi if the phone's recogniser doesn't know Urdu. */
-class Listener(private val context: Context) : Listening {
+/** Speech recognition; orders Hindi and Urdu by [hindiFirst] and falls back if the phone lacks the first. */
+class Listener(private val context: Context, private val hindiFirst: () -> Boolean = { true }) : Listening {
     override val available = SpeechRecognizer.isRecognitionAvailable(context)
     override var listening by mutableStateOf(false)
         private set
     override var problem by mutableStateOf<String?>(null)
     private var recognizer: SpeechRecognizer? = null
     private var urduFails = false
+    private var hindiFails = false
 
-    override fun start(onHeard: (String) -> Unit) = start(if (urduFails) "hi-IN" else "ur-IN", onHeard)
+    override fun start(onHeard: (String) -> Unit) {
+        val primary = if (hindiFirst()) {
+            if (hindiFails && !urduFails) "ur-IN" else "hi-IN"
+        } else {
+            if (urduFails && !hindiFails) "hi-IN" else "ur-IN"
+        }
+        start(primary, onHeard)
+    }
 
     private fun start(language: String, onHeard: (String) -> Unit) {
         cancel()
@@ -187,7 +195,10 @@ class Listener(private val context: Context) : Listening {
                 override fun onError(e: Int) {
                     listening = false
                     // 12 and 13: language not supported / not downloaded.
-                    if ((e == 12 || e == 13 || e == SpeechRecognizer.ERROR_CLIENT) && language == "ur-IN") { urduFails = true; start("hi-IN", onHeard); return }
+                    if (e == 12 || e == 13 || e == SpeechRecognizer.ERROR_CLIENT) {
+                        if (language == "ur-IN" && !hindiFails) { urduFails = true; start("hi-IN", onHeard); return }
+                        if (language == "hi-IN" && !urduFails) { hindiFails = true; start("ur-IN", onHeard); return }
+                    }
                     problem = when (e) {
                         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Speech check needs a connection. Say it aloud anyway, then reveal."
                         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "The microphone isn't allowed. Turn it on in the phone's app settings."

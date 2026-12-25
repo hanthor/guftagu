@@ -26,7 +26,7 @@ class TeacherTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
     private val app = ApplicationProvider.getApplicationContext<Application>() as GuftaguApp
     private val t get() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
-    private fun way(m: String) = app.content.teacher.getValue(m).ur
+    private fun way(m: String) = app.content.teacherFor(m, app.store.settings.effectiveSpectrum).ur
 
     @Before fun voice() { slowly = kotlinx.coroutines.Dispatchers.Unconfined; ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(Locale("ur", "PK")); app.store.update { it.copy(welcomed = true) } }
     @After fun close() = scenario.close()
@@ -117,5 +117,14 @@ class TeacherTest {
         val used = app.content.teacher.keys.filter { "\"$it\"" in code }
         assertEquals(app.content.teacher.keys.toList(), used)
         app.content.teacher.values.forEach { l -> assertTrue(l.ur, l.ur.any { it in 'ا'..'ے' } && l.hi.any { it in 'ऀ'..'ॿ' } && l.ro.isNotBlank() && l.en.isNotBlank()) }
+    }
+
+    @Test fun spectrumSwitchesTeacherRegister() {
+        launch()
+        assertEquals(app.content.teacherHi.getValue("today"), app.content.teacherFor("today", 0))
+        assertEquals(app.content.teacherHi.getValue("today"), app.content.teacherFor("today", 1))
+        assertEquals(app.content.teacherBoth.getValue("today"), app.content.teacherFor("today", 2))
+        assertEquals(app.content.teacher.getValue("today"), app.content.teacherFor("today", 3))
+        assertEquals(app.content.teacher.getValue("today"), app.content.teacherFor("today", 4))
     }
 }

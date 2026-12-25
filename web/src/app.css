@@ -28,6 +28,8 @@ html:lang(ur) body { font-size: 1rem; line-height: 2.1; } html:lang(ur) h1 { fon
 .top > div { max-width: 42rem; margin: 0 auto; padding: .5rem 1rem; display: flex; align-items: center; gap: .5rem; min-height: 4rem; }
 .top h1 { flex: 1; min-width: 0; }
 .top [aria-label]:last-child { margin-inline-start: auto; }
+.top .tools { display: flex; align-items: center; gap: .25rem; margin-inline-start: auto; }
+.top .tools [aria-label]:last-child { margin-inline-start: 0; }
 /* Very large text: the title gets a line of its own, and scrolls away. */
 @container (max-width: 17rem) { .top { position: static; } .top > div { flex-wrap: wrap; } .top h1:not(.mark) { order: 3; flex-basis: 100%; } .bottom .main { min-height: 0; } h1 { font-size: 1.3rem; } .top .home .mark { font-size: 1.1rem; gap: .25rem; } }
 @container (max-width: 17rem) { dialog .foot { flex-wrap: nowrap; } dialog .foot button { min-height: 0; padding: .25rem .5rem; } }

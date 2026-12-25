@@ -11,7 +11,9 @@ class TogetherTest {
     private fun steps(t: Together): List<TogetherStep> = generateSequence(t) { it.tap(true) }.takeWhile { it.step != null }.map { it.step!! }.toList()
 
     @Test fun everyStepHasBothSides() {
-        val all = (0..60).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) } + Together.TALES.flatMap { steps(Together.story(it.first)) }
+        val all = (0..60).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) } +
+            Together.TALES.flatMap { steps(Together.story(it.first)) } +
+            Together.STRIPS.flatMap { steps(Together.situation(it.id)) + steps(Together.situation(it.id, listenOnly = true)) }
         assertEquals(Together.THINGS.size, all.filter { it.part == Doing.POINT }.map { it.id }.toSet().size); assertEquals(Together.COMMANDS.size, all.filter { it.part == Doing.DO }.map { it.id }.toSet().size)
         for (s in all) {
             (s.among + listOfNotNull(s.picture)).forEach { assertTrue(it in drawings, it) }
@@ -66,6 +68,28 @@ class TogetherTest {
     @Test fun storiesTakeTurnsAndSayNothingOfWords() {
         val s = store(); val told = List(Together.TALES.size) { Together.nextTale(s.finished).also { id -> var t = Together.story(id); while (t.step != null) t = t.tap(true); t.keep(s, content.common) } }
         assertEquals(Together.TALES.map { it.first }, told); assertTrue(Together.nextTale(s.finished) in told); assertTrue(s.words.isEmpty()); assertTrue(TOGETHER in s.finished)
+    }
+
+    @Test fun everydaySituationsFollowFourPanelsAndRotate() {
+        assertEquals(12, Together.STRIPS.size)
+        for (strip in Together.STRIPS) {
+            val full = steps(Together.situation(strip.id))
+            assertEquals(List(4) { Doing.SEE } + Doing.TELL + Doing.RECALL, full.map { it.part })
+            assertEquals((1..4).map { "strips/${strip.id}-0$it.jpg" }, full.first { it.part == Doing.TELL }.pages)
+            val listen = steps(Together.situation(strip.id, listenOnly = true))
+            assertEquals(List(4) { Doing.SEE }, listen.map { it.part })
+        }
+        val s = store()
+        val seen = List(Together.STRIPS.size) {
+            Together.nextStrip(s.finished).also { id ->
+                var t = Together.situation(id)
+                while (t.step != null) t = t.tap(true)
+                t.keep(s, content.common)
+            }
+        }
+        assertEquals(Together.STRIPS.map { it.id }, seen)
+        assertTrue(Together.nextStrip(s.finished) in seen)
+        assertTrue(s.words.isEmpty())
     }
 
     @Test fun whatTheHelperSawTeachesTheAppAndChoosesTheNextSession() {

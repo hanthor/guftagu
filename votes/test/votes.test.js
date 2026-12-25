@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
@@ -136,4 +136,20 @@ test('a broken database gives a plain refusal', async () => {
   await db.prepare('ALTER TABLE votes RENAME TO gone').run();
   try { const r = await call('votes', { phone: phone(), votes: [vote(ids[0])] }); assert.equal(r.status, 503); assert.deepEqual(await r.json(), { error: 'Not working just now.' }); assert.equal(await rows('phones'), 0, 'all or nothing'); }
   finally { await db.prepare('ALTER TABLE gone RENAME TO votes').run(); }
+});
+
+test('feedback accepts tags and free text, enforces privacy/limits/CORS, and is wiped on delete', async () => {
+  const a = phone(), b = phone();
+  const ok = await call('feedback', { phone: a, feedback: { kind: 'book', target: 'croc', tags: ['wrong_word', 'like'], note: '  Nice book  ', phase: 2, spectrum: 1, app: 'hi', surface: 'android' } });
+  assert.equal(ok.status, 200); assert.deepEqual(await ok.json(), { saved: true });
+  assert.equal((await call('feedback', { phone: a, feedback: { kind: 'clip', target: ids[0], tags: ['audio'] } })).status, 200);
+  assert.equal((await call('feedback', { phone: b, feedback: { kind: 'app', target: 'progress', note: 'Helpful!' } })).status, 200);
+  for (const bad of [{ phone: a, feedback: { kind: 'clip', target: 'private_1', tags: ['audio'] } }, { phone: a, feedback: { kind: 'clip', target: ids[0], note: 'x'.repeat(1001) } }, { phone: a, feedback: { kind: 'clip', target: ids[0], tags: [], note: '' } }, { phone: a, feedback: { kind: 'bad', target: ids[0], tags: ['audio'] } }]) {
+    assert.equal((await call('feedback', bad)).status, 400);
+  }
+  const pre = await server.fetch('https://votes.test/feedback', { method: 'OPTIONS', headers: { origin: 'https://guftagu-web.trogdor30001.workers.dev' } });
+  assert.equal(pre.status, 204); assert.equal(pre.headers.get('access-control-allow-origin'), 'https://guftagu-web.trogdor30001.workers.dev');
+  await call('delete', { phone: a });
+  assert.equal(await rows('feedback'), 1);
+  assert.equal((await db.prepare('SELECT note FROM feedback').first()).note, 'Helpful!');
 });

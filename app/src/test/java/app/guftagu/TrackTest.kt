@@ -76,6 +76,6 @@ class TrackTest {
 
     @Test fun inUrduAndHindiAndLarge() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f); keep(3)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; if (hi) scenario.close(); open()
-            t = { k -> app.words.find(k, hi) ?: k }; track(); shot("only-$hi"); tap("Start listening"); tap("Show the word"); shot("only-open-$hi"); repeat(3) { tap("Easy now, take it out") }; shot("only-empty-$hi"); app.store.kept.keys.toList().forEach { app.store.easy(it, false) } }
+            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; track(); shot("only-$hi"); tap("Start listening"); tap("Show the word"); shot("only-open-$hi"); repeat(3) { tap("Easy now, take it out") }; shot("only-empty-$hi"); app.store.kept.keys.toList().forEach { app.store.easy(it, false) } }
     }
 }

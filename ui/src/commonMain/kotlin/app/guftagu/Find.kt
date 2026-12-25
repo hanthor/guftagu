@@ -134,9 +134,9 @@ private fun LazyListScope.before(env: Env, book: Dictionary?, ask: (String) -> U
 }
 
 /** [l] in the one script that suits a short place. */
-fun Env.short(l: Line) = settings.let { s -> l.one(s.roman && s.learning.size == 2, s.showHi || s.urduOnly && s.appInHi) }
+fun Env.short(l: Line) = settings.let { s -> l.one(s.roman && !s.readsHi && !s.readsUr, s.showHi || s.urduOnly && s.appInHi) }
 /** The same choice, for a line shown with its words marked. */
-private fun Env.oneScript() = settings.let { s -> val ro = s.roman && s.learning.size == 2; val hi = !ro && (s.showHi || s.urduOnly && s.appInHi); s.copy(showUr = !ro && !hi, showHi = hi, showRo = ro) }
+private fun Env.oneScript() = settings.let { s -> val ro = s.roman && !s.readsHi && !s.readsUr; val hi = !ro && (s.showHi || s.urduOnly && s.appInHi); s.copy(showUr = !ro && !hi, showHi = hi, showRo = ro) }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable private fun WordFound(env: Env, f: Found, gloss: String?, then: () -> Unit) = Panel(onClick = { then(); env.ask(Asked(f.head.line, f.head.line, found = f, steps = Steps(english = gloss != null))) }) {

@@ -47,8 +47,13 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val s = env.settings
     words.forEach { h -> Surface({ env.ask(Asked(h.line, h.line, found = Found(h, 0))) }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
         Column(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-            if (s.own(h.line)) Urdu(h.line.ur, 18)
-            if (s.showHi) Text(h.line.hi, style = MaterialTheme.typography.bodyLarge)
+            if (s.hindiFirst) {
+                if (s.showHi) Text(h.line.hi, style = MaterialTheme.typography.bodyLarge)
+                if (s.own(h.line)) Urdu(h.line.ur, 18)
+            } else {
+                if (s.own(h.line)) Urdu(h.line.ur, 18)
+                if (s.showHi) Text(h.line.hi, style = MaterialTheme.typography.bodyLarge)
+            }
             if (s.roman) Text(h.line.ro, style = MaterialTheme.typography.bodyMedium)
         }
     } }
@@ -64,8 +69,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     // Looking up a word met in a line says it isn't known; browsing the dictionary says little.
     LaunchedEffect(word.ur) { Lexicon.shown(s, env.content.common, word, if (Content.words(asked.line.ur) != Content.words(word.ur)) -1.5f else -0.3f) }
     // Asked again once the downloaded recordings are in, for a word opened as soon as the app starts.
-    val people by produceState<List<Example>?>(null, book, env.packs.loaded) {
-        val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s)
+    val people by produceState<List<Example>?>(null, book, env.packs.loaded, env.privateLibrary.clips.size) {
+        val clips = env.clipsBuiltIn + env.library + env.privateLibrary.clips; val aim = Ladder.aim(env.content, env.library, s)
         if (book != null) value = withContext(slowly) { Examples.of(forms, word, clips, env.content.common, aim.words) }
     }
     val own = remember(forms) { if (book == null) emptyList() else Examples.own(forms, env.content, s.settings.feminine) }
@@ -75,7 +80,13 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val line = if (met) asked.line else first?.segment?.line ?: own.firstOrNull()
     val others = people?.filter { it.segment.line.ur != line?.ur }
     var from by remember { mutableIntStateOf(0) }
-    Page("A word", env, back = env::answered, bottom = { KeepButton(env, if (met || line == null) asked else Asked(word, line, first), found?.head, seeAll) }) {
+    Page(
+        "A word",
+        env,
+        back = env::answered,
+        bottom = { KeepButton(env, if (met || line == null) asked else Asked(word, line, first), found?.head, seeAll) },
+        feedback = FeedbackTarget("word", (found?.head?.id ?: word.ur.ifBlank { word.hi }).take(120)),
+    ) {
         Panel {
             Scripts(word, s.settings, english = false)
             if (found != null) {
@@ -118,8 +129,9 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
             if (others || near.isNotEmpty()) Panel {
                 if (others) {
                     Text(tr("Its other forms"), style = MaterialTheme.typography.titleMedium)
-                    if ((s.settings.showUr || hi.isEmpty()) && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth())
-                    if (s.settings.showHi && hi.isNotEmpty()) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge)
+                    @Composable fun urForms() { if ((s.settings.showUr || hi.isEmpty()) && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth()) }
+                    @Composable fun hiForms() { if (s.settings.showHi && hi.isNotEmpty()) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge) }
+                    if (s.settings.hindiFirst) { hiForms(); urForms() } else { urForms(); hiForms() }
                     if (s.settings.roman && hi.isNotEmpty()) Text(hi.joinToString(", ") { Roman.of(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (near.isNotEmpty()) { Text(tr("Words near it"), style = MaterialTheme.typography.titleMedium); Others(env, near) }

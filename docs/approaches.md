@@ -4,6 +4,7 @@ What each approach says, how good its evidence is, what Guftagu takes from it, a
 
 - **The short plan** made from this is [Learning from people](learning-from-people.md).
 - **The wider research**, on words, cards and correction, is in [Does Guftagu teach the way people learn?](learning-review.md)
+- **How content, phases, placement and the Hindi–Urdu slider fit together** is in [Phases, placement and the learning ramp](curriculum-ramp.md).
 
 **How this was made.** An AI assistant read the sources in December 2026 and wrote this, and the project's owner revised it. No specialist has checked it. "We think" marks our own judgement; the rest reports a source. A dagger (†) means that only an abstract, a search summary or someone else's account was read. "No controlled study found" means that we didn't find one on the open web, not that there is none. [What we couldn't read](#what-we-couldnt-read) is listed at the end.
 
@@ -104,7 +105,7 @@ Building a story from pictures together is stage 3 of *Practise with someone*, f
 ## Evidence and limits
 
 - **No controlled study found,** and no comparison with another method. What we found are studies by its own users: a [master's diary study](https://digitalcommons.hamline.edu/hse_all/491)† and a [2019 paper](https://www.atlantis-press.com/article/55915091.pdf) by two learners with 900 hours each. The paper found words and culture strong, and correct grammar the hardest to get.
-- **It takes long.** The phase 5 guide's own sums give over five years at three to ten hours a week. So the app borrows activities and never promises a phase.
+- **It takes long.** The phase 5 guide's own sums give over five years at three to ten hours a week. So the app borrows activities and never promises a phase. (The visible six-phase roadmap in [curriculum-ramp.md](curriculum-ramp.md) names what kind of practice fits now, never an hour target or fluency promise.)
 - **Many stop early.** Thomson says that more than half of its users only do phase 1 ([phase 6 guide][p6]).
 - **It doesn't suit everyone.** One [language school](https://www.iam-afghanistan.org/lcp/) kept its older course because some students didn't respond well.
 - **On software he is blunt:** "a computer program is not a living person who can nurture you" ([phase 6 guide][p6]).

@@ -26,7 +26,7 @@ class StoreShots {
     @Before fun ready() {
         assumeTrue(System.getenv("GUFTAGU_SHOTS") != null)
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        tap("Comfortable"); repeat(4) { tap("Next") }; tap("No, don't share"); tap("Start")
+        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
         ui.runOnUiThread {
             val s = app.store; val today = s.day()
             for (d in 1L..5L) s.days[today - d] = DayLog(20, 17, 4, 900, setOf("x"))

@@ -29,4 +29,19 @@ class UrduTextTest {
         assertTrue(lines.size > 1000)
         assertEquals(emptyList(), lines.filter { latin.containsMatchIn(it.substringAfter('|').replace(Regex("%[ds]"), "")) })
     }
+
+    @Test fun hindiOverridesArePureDevanagari() {
+        val latin = Regex("[A-Za-z\\u00C0-\\u024F]")
+        val arabic = Regex("[\\u0600-\\u06FF]")
+        val lines = testFiles.getValue("hindi.txt").lines().filter { it.isNotBlank() && !it.startsWith("#") }
+        assertTrue(lines.size >= 100)
+        lines.forEach { l ->
+            val parts = l.split("|").map { it.trim() }
+            assertEquals(2, parts.size, l)
+            val (k, hi) = parts
+            assertFalse(latin.containsMatchIn(hi.replace(Regex("%[ds]"), "")), "Latin in hindi.txt: $l")
+            assertFalse(arabic.containsMatchIn(hi), "Arabic in hindi.txt: $l")
+            assertEquals(Regex("%[ds]").findAll(k).map { it.value }.toList(), Regex("%[ds]").findAll(hi).map { it.value }.toList(), l)
+        }
+    }
 }

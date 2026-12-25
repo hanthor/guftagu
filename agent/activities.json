@@ -1,24 +1,27 @@
 [
   {
     "name": "sla_say_it_better",
+    "phase": 4,
     "title": "Tell it, hear it better, tell it again",
     "takes": "topic",
     "describe": "What to tell. Leave empty to be offered a few.",
     "open": "I'll tell you about {topic}.",
     "open_without": "Offer me three things I could tell you about, none of them \"what I did yesterday\": something odd that happened, a place, a person, how something is done. Let me choose.",
-    "text": "Let me tell it to the end, without interrupting. React to what I said as a listener would, and ask one thing you'd really like to know. Then show my telling beside a better one, sentence by sentence. Keep my story, my facts and my order, and change only what someone from Lucknow wouldn't say. Point out no more than three changes, hint at each before you explain it, and say when you aren't sure. Then I tell it again without looking. Tell me one thing that came out better, and stop there. You have only text, so don't judge my accent."
+    "text": "Let me tell it to the end, without interrupting. React to what I said as a listener would, and ask one thing you'd really like to know. Then show my telling beside a better one, sentence by sentence. Keep my story, my facts and my order, and change only what wouldn't sound natural in everyday Hindi and Urdu (or Lucknow usage if we're leaning toward Urdu). Point out no more than three changes, hint at each before you explain it, and say when you aren't sure. Then I tell it again without looking. Tell me one thing that came out better, and stop there. You have only text, so don't judge my accent."
   },
   {
     "name": "sla_you_play_me",
+    "phase": 3,
     "title": "You play me first, then we swap",
     "takes": "scene",
     "describe": "Such as: returning a kurta, visiting an elder. Leave empty to be offered a few.",
     "open": "The scene: {scene}.",
-    "open_without": "Offer me three everyday scenes in Lucknow and let me choose.",
+    "open_without": "Offer me three everyday scenes in India or Pakistan (such as a market, chai stall, or visiting an elder in Lucknow) and let me choose.",
     "text": "First you play me, the learner, speaking as well as I'd like to, and I play the other person. One turn each at a time, and don't explain. When it ends, ask me which two or three things you said I'd like to use. Then we swap: I'm myself, you're the other person, and you make it a little harder than it was. Stay in character. Afterwards tell me one thing that worked, and give me a hint about one that could be more natural or more courteous, so that I can try it again."
   },
   {
     "name": "sla_half_the_facts",
+    "phase": 3,
     "title": "You have half the facts, I have the rest",
     "takes": "topic",
     "describe": "Such as: a train journey, a wedding. Leave empty for a surprise.",
@@ -28,6 +31,7 @@
   },
   {
     "name": "sla_prepare_for_real",
+    "phase": 4,
     "title": "Get ready for a real conversation, or look back on one",
     "takes": "meeting",
     "describe": "Such as: ringing an old neighbour. Leave empty and say when asked.",
@@ -37,6 +41,7 @@
   },
   {
     "name": "sla_find_the_holes",
+    "phase": 4,
     "title": "Find what I can't say yet",
     "takes": "picture",
     "describe": "What to describe, such as: the lane outside my old house. Leave empty to be offered a few.",
@@ -46,6 +51,7 @@
   },
   {
     "name": "sla_talk_it_through",
+    "phase": 5,
     "title": "Work through a recording until nothing in it is lost",
     "takes": "topic",
     "describe": "Leave empty for any.",

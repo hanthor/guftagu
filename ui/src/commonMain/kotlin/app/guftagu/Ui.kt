@@ -61,7 +61,47 @@ internal fun encoded(text: String) = text.encodeToByteArray().joinToString("") {
 
 /** Everything a screen needs, passed down once. */
 class Env(val content: Content, val store: Store, val speaker: Speaking, val listener: Listening, val voiceNote: Recording, val clips: Playing, val downloads: Downloading, val packs: Packs, val post: Posting, val phone: Phone,
-          val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit) {
+          val dictionary: Lazy<Dictionary>, val withMic: (() -> Unit) -> Unit, val back: () -> Unit,
+          val privateLibrary: PrivateLibrary = NoPrivateLibrary,
+          val peerTransport: PeerTransport = NoPeerTransport,
+          val transcriber: StoryTranscriber = NoStoryTranscriber,
+          val storyRecorder: StoryAudioRecorder = NoStoryAudioRecorder) {
+    /** Staged imported audio waiting for review in [StoryStudioScreen]. */
+    var pendingImport by mutableStateOf<AudioImport?>(null)
+    /** Active Phase 2 split-role paired Together session, if any. */
+    var liveSession by mutableStateOf<PairedSessionState?>(null)
+    /** Session ID already persisted into Store via Together.keep(...) on the learner phone. */
+    var liveKeptSessionId by mutableStateOf("")
+
+    fun attachLiveTransport() {
+        peerTransport.setLiveListener(
+            onFrame = { frame ->
+                when (frame) {
+                    is PairProtocol.ControlFrame.SessionStart -> {
+                        val role = if (frame.hostRole == "nurturer") "learner" else "nurturer"
+                        liveSession = PairedSession.start(frame, role)
+                    }
+                    else -> liveSession = liveSession?.let { PairedSession.apply(it, frame) }
+                }
+            },
+            onPanelAudio = { clip ->
+                liveSession = liveSession?.let { PairedSession.withPanelAudio(it, clip) }
+            },
+        )
+    }
+
+    fun startPairedSession(frame: PairProtocol.ControlFrame.SessionStart, localRole: String) {
+        liveSession = PairedSession.start(frame, localRole)
+    }
+
+    fun endPairedSession(sendEnd: Boolean) {
+        val cur = liveSession
+        if (sendEnd && cur != null && !cur.ended && peerTransport.state == PeerConnectionState.CONNECTED) {
+            peerTransport.sendControl(PairProtocol.ControlFrame.SessionEnd(cur.sessionId, "done"))
+        }
+        liveSession = null
+        privateLibrary.clearEphemeral()
+    }
     /** The mix playing on the listening shelf, if any. */
     val shelf = ShelfRun(clips, store::addTime)
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
@@ -69,7 +109,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     val finder = Finder()
     /** The part of the Library that is open, or null for its front page. */
     var part by mutableStateOf<String?>(null)
-    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: Script.NASTALIQ)
+    var script by mutableStateOf(Reading.today(content.lessons, store.finished, store.day(), store.settings.learning) ?: if (store.settings.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ)
     /** Whether the phone has a page for reminders; see [Practice]. */
     var reminders = false
     val settings get() = store.settings
@@ -94,14 +134,14 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     fun teach(moment: String, then: (() -> Unit)? = null) {
         // The teacher's lines are written for a course.
         if (!course) { then?.invoke(); return }
-        val line = you(content.teacher.getValue(moment))
+        val line = you(content.teacherFor(moment, settings.effectiveSpectrum))
         told = line
         if (teaching && moment in INTRODUCTIONS && moment !in settings.taught) {
             store.update { it.copy(taught = it.taught + moment) }
             clips.stop(); speaker.teach(line, then)
         } else then?.invoke()
     }
-    fun clip(id: String) = (content.clips + packs.clips).find { it.id == id }
+    fun clip(id: String) = (content.clips + packs.clips + privateLibrary.clips).find { it.id == id }
     /** What a line is about, for lists: its English, or in Urdu-only mode the line itself. */
     fun gist(l: Line) = if (!settings.urduOnly) l.en else if (settings.appInHi) l.hi else l.ur
     fun you(l: Line) = l.forSpeaker(store.settings.feminine)
@@ -197,8 +237,9 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.
         val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
-        if (settings.own(line)) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it }
-        if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi) { hi }, onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
+        @Composable fun urLine() { if (settings.own(line)) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it } }
+        @Composable fun hiLine() { if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi) { hi }, onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta) }
+        if (settings.hindiFirst) { hiLine(); urLine() } else { urLine(); hiLine() }
         if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), Modifier.asks(line, line.ro) { ro }, onTextLayout = { ro = it }, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
     }
@@ -214,19 +255,48 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
 }
 
-/** Which scripts the learner reads already. Neither means learning both. */
-@Composable fun ReadsPicker(env: Env) = Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+/** Five labeled discrete stops along the Hindi–Urdu spectrum (0 = Pure Hindi .. 4 = Pure Urdu). */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable fun SpectrumPicker(env: Env) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val current = Spectrum.of(env.settings.effectiveSpectrum)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Spectrum.entries.forEach { sp ->
+            FilterChip(
+                selected = current == sp,
+                onClick = {
+                    val updated = env.settings.withSpectrum(sp.stop)
+                    env.store.update { updated }
+                    env.speaker.choose()
+                    env.script = updated.learning.firstOrNull() ?: if (updated.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ
+                },
+                label = { Text(tr(sp.label)) },
+            )
+        }
+    }
+    Quiet(current.sub)
+}
+
+/** Which scripts the learner reads already, and explicit opt-in for learning unfamiliar scripts. */
+@Composable fun ReadsPicker(env: Env) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
     val s = env.settings
-    fun set(n: Settings) { env.store.update { n }; n.learning.singleOrNull()?.let { env.script = it } }
+    fun set(n: Settings) { env.store.update { n }; (n.learning.firstOrNull() ?: if (n.readsHi && !n.readsUr) Script.NASTALIQ else if (n.readsUr && !n.readsHi) Script.DEVANAGARI else if (n.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ).let { env.script = it } }
     Text(tr("I can already read"), style = MaterialTheme.typography.titleMedium)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(s.readsHi, { set(s.copy(readsHi = !s.readsHi)) }, { Text("देवनागरी") })
         FilterChip(s.readsUr, { set(s.copy(readsUr = !s.readsUr)) }, { Urdu("نستعلیق", 15) })
     }
-    Quiet(when (s.learning) {
-        listOf(Script.NASTALIQ) -> "You're learning Nastaliq. Lessons give the answers in Devanagari."
-        listOf(Script.DEVANAGARI) -> "You're learning Devanagari. Lessons give the answers in Nastaliq."
-        emptyList<Script>() -> "You read both, so Today won't suggest reading lessons."
+    if (!s.readsHi || !s.readsUr) {
+        Text(tr("I want to learn"), style = MaterialTheme.typography.titleMedium)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!s.readsHi) FilterChip(s.effectiveLearnHi, { set(s.copy(learnHi = !s.effectiveLearnHi)) }, { Text("देवनागरी") })
+            if (!s.readsUr) FilterChip(s.effectiveLearnUr, { set(s.copy(learnUr = !s.effectiveLearnUr)) }, { Urdu("نستعلیق", 15) })
+        }
+    }
+    if (s.learning.isEmpty() && !(s.readsHi && s.readsUr)) Quiet("Reading lessons are off until you pick a script above.")
+    else Quiet(when (s.readsHi to s.readsUr) {
+        true to false -> "You're learning Nastaliq. Lessons give the answers in Devanagari."
+        false to true -> "You're learning Devanagari. Lessons give the answers in Nastaliq."
+        true to true -> "You read both, so Today won't suggest reading lessons."
         else -> "Leave both off if you're learning both."
     })
 }
@@ -236,8 +306,13 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     // At least one script always stays on.
     fun set(n: Settings) { if (n.showUr || n.showHi || n.roman) store.update { n } }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(s.showUr, { set(s.copy(showUr = !s.showUr)) }, { Text(tr("Urdu")) })
-        FilterChip(s.showHi, { set(s.copy(showHi = !s.showHi)) }, { Text("देवनागरी") })
+        if (s.hindiFirst) {
+            FilterChip(s.showHi, { set(s.copy(showHi = !s.showHi)) }, { Text("देवनागरी") })
+            FilterChip(s.showUr, { set(s.copy(showUr = !s.showUr)) }, { Text(tr("Urdu")) })
+        } else {
+            FilterChip(s.showUr, { set(s.copy(showUr = !s.showUr)) }, { Text(tr("Urdu")) })
+            FilterChip(s.showHi, { set(s.copy(showHi = !s.showHi)) }, { Text("देवनागरी") })
+        }
         if (!s.urduOnly) FilterChip(s.showRo, { set(s.copy(showRo = !s.showRo)) }, { Text(tr("Roman")) })
     }
 }
@@ -257,39 +332,59 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, at: LazyListState = rememberLazyListState(), back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, body: @Composable ColumnScope.() -> Unit = {}) {
+@Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, at: LazyListState = rememberLazyListState(), back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, feedback: FeedbackTarget? = LocalFeedbackTarget.current, body: @Composable ColumnScope.() -> Unit = {}) {
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
+    var sentNotice by remember { mutableStateOf(false) }
+    var feedbackOpen by remember { mutableStateOf(false) }
+    val showFeedback = env.post.open && feedback != null && !FeedbackNote.isPrivateTarget(feedback.kind, feedback.target)
     // Moved from one place to the other when the phone is turned, not made again.
     val pinned = remember { movableContentOf<(@Composable () -> Unit)?> { it?.invoke() } }
     val sideways = top != null && list == null && sideways()
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-    Scaffold(
-        topBar = {
-            Column {
-                TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
-                    IconButton(back ?: env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
-                    actions = { env.told?.takeIf { env.teaching && back == null }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } } },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
-                if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
-                if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) {
-                    Column(Modifier.padding(16.dp)) {
-                        Scripts(t, env.settings, big = false)
-                        TextButton({ words = false; env.speaker.stop(); env.store.update { it.copy(teacher = false) } }, contentPadding = PaddingValues(0.dp)) { Text(tr("Turn the teacher off")) }
-                        Quiet("You can turn it back on in Progress.")
+    LaunchedEffect(sentNotice) {
+        if (sentNotice) {
+            kotlinx.coroutines.delay(4000)
+            sentNotice = false
+        }
+    }
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(
+            topBar = {
+                Column {
+                    TopAppBar({ Text(tr(title), style = MaterialTheme.typography.titleLarge) }, navigationIcon = {
+                        IconButton(back ?: env.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, tr("Back")) } },
+                        actions = {
+                            env.told?.takeIf { env.teaching && back == null }?.let { t -> IconButton({ words = true; env.clips.stop(); env.speaker.say(t) }) { Icon(Icons.Filled.RecordVoiceOver, tr("What did the teacher say?")) } }
+                            if (showFeedback) FeedbackIconButton { feedbackOpen = true }
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background))
+                    if (progress != null) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
+                    if (sentNotice) Surface({ sentNotice = false }, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
+                        Text(tr("Thanks — your feedback was sent."), Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
                     }
-                } }
-                if (!sideways) pinned(top)
-            }
-        },
-        // While the learner types under something pinned, every bit of height counts.
-        bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
-    ) { pad ->
-        if (list != null) LazyColumn(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
-        else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
-            Box(Modifier.weight(1.1f)) { pinned(top) }
-            Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }
-        } else Column(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
+                    if (words) env.told?.let { t -> Surface({ words = false }, color = MaterialTheme.colorScheme.primaryContainer) {
+                        Column(Modifier.padding(16.dp)) {
+                            Scripts(t, env.settings, big = false)
+                            TextButton({ words = false; env.speaker.stop(); env.store.update { it.copy(teacher = false) } }, contentPadding = PaddingValues(0.dp)) { Text(tr("Turn the teacher off")) }
+                            Quiet("You can turn it back on in Progress.")
+                        }
+                    } }
+                    if (!sideways) pinned(top)
+                }
+            },
+            // While the learner types under something pinned, every bit of height counts.
+            bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
+        ) { pad ->
+            if (list != null) LazyColumn(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
+            else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
+                Box(Modifier.weight(1.1f)) { pinned(top) }
+                Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }
+            } else Column(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
+        }
+        if (feedbackOpen && showFeedback) {
+            FeedbackOverlay(env, feedback, onDismiss = { feedbackOpen = false }, onSent = { sentNotice = true })
+        }
     }
 }
 

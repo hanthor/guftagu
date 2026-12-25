@@ -88,4 +88,12 @@ class TogetherScreenTest {
         tap("Start"); shot("voice-meet"); tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("तस्वीर पर उँगली रखिए"))
         repeat(4) { tap("आगे") }; tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("दिखाइए")); shot("voice-point"); assertEquals("only the helper's, so the learner isn't told the word", 0, ui.onAllNodesWithText("Listen", substring = false).fetchSemanticsNodes().size)
     }
+
+    @Test fun anEverydaySituation() {
+        tap("Practise with someone"); assertFalse(has("Everyday situations")); tap("Some words"); tap("Everyday situations"); shot("strip-start"); tap("Start")
+        assertTrue(has("दरवाज़े पर मेहमान आया है।")); shot("strip-see"); repeat(4) { tap("आगे") }
+        assertTrue(has("Now tell the whole story")); assertEquals(4, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("strip-tell"); tap("आगे")
+        assertTrue(has("without looking")); assertEquals(0, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("Show the pictures"); assertEquals(4, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("आगे")
+        assertTrue(has("Well done")); assertTrue(has("Welcoming a guest")); assertTrue("$TOGETHER:strip:guest" in app.store.finished); shot("strip-end")
+    }
 }

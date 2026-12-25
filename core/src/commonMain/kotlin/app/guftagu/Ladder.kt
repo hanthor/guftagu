@@ -31,17 +31,19 @@ data class Pace(val rate: Float, val clear: Int) {
 
 /** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
 data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", /** Seconds beyond which recordings have been too long for them, as in [Ladder.limit]. */ val most: Float = Float.MAX_VALUE, /** How each recording is spoken. */ val pace: Map<String, Pace> = emptyMap(), /** How much fast speech troubles them, as in [Pace.strain]. */ val fast: Float = 1f,
-               /** What is known of single words, as in [Lexicon.shift]. */ val shift: FloatArray? = null, /** The words they are learning now, by their place in [common]. */ val learning: Set<Int> = emptySet(), /** How much harder everyone found each recording than it measures, as in [Crowd.hard]. */ val found: Map<String, Float> = emptyMap(), val sink: (String) -> Float = { 0f }) {
-    /** How hard [c] is, as a number of common words to know: what its words need, more if it is spoken fast or unclearly, less if slowly and clearly. */
+               /** What is known of single words, as in [Lexicon.shift]. */ val shift: FloatArray? = null, /** The words they are learning now, by their place in [common]. */ val learning: Set<Int> = emptySet(), /** How much harder everyone found each recording than it measures, as in [Crowd.hard]. */ val found: Map<String, Float> = emptyMap(), /** Five-stop Hindi–Urdu spectrum (0..4). */ val spectrum: Int = 2, val sink: (String) -> Float = { 0f }) {
+    /** How hard [c] is, as a number of common words to know: what its words need, more if spoken fast, unclearly, or by two speakers. */
     fun load(c: Clip): Int = hard(c, common, pace, fast, shift, found)
     /** The words of [c] they are learning now, the commonest first. */
     fun meets(c: Clip): List<Int> = if (learning.isEmpty()) emptyList() else c.ranks(common).filter { it in learning }.distinct().sorted()
     private fun rank(w: String): Float = (common[w] ?: -1).let { if (it < 0 || shift == null) it.toFloat() else it * shift[it] }
-    /** How far [c] is from suiting them, in seconds. Being too hard puts it off most, being far too easy a little; leaning to Urdu or Hindi only a little. A word or two alone is hardly listening. */
+    /** How far [c] is from suiting them, in seconds. Being too hard puts it off most, being far too easy a little; register distance penalizes smoothly along the spectrum. */
     fun miss(c: Clip): Float {
         val over = if (common.isEmpty()) 0f else load(c).toFloat() / words - 1
-        val hindi = c.file?.contains("-hindi") == true
-        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else if (over < -0.5f) -60 * (over + 0.5f) else 0f) + (if (lean == "hi" && !hindi || lean == "ur" && hindi) 20 else 0) + (if (c.seconds < 5) 40 else 0) + sink(c.id)
+        val effSpec = if (spectrum == 2 && lean.isNotEmpty()) Spectrum.fromLean(lean).stop else spectrum
+        val dist = abs(Curriculum.clipRegister(c) - effSpec)
+        val regPenalty = when (dist) { 0 -> 0f; 1 -> 10f; 2 -> 24f; 3 -> 48f; else -> 80f }
+        return abs(c.seconds - seconds) + (if (over > 0) 150 * over else if (over < -0.5f) -60 * (over + 0.5f) else 0f) + regPenalty + (if (c.seconds < 5) 40 else 0) + sink(c.id)
     }
     /** Whether they'd manage [c]: few words beyond them, and not far longer than they're used to. */
     fun suits(c: Clip) = (common.isEmpty() || load(c) <= words * 1.1f) && c.seconds in Content.SHORT..maxOf(10f, minOf(maxOf(20f, seconds * 2), most))
@@ -56,7 +58,8 @@ data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: M
         return said.entries.sortedWith(compareBy({ it.value.size < 2 }, { common.getValue(it.key) })).take(most).mapNotNull { (w, l) -> Examples.spot(l[0].ur, w)?.let { Follow.cut(l[0], it) } }
     }
 }
-private fun hard(c: Clip, common: Map<String, Int>, pace: Map<String, Pace>, fast: Float, shift: FloatArray?, found: Map<String, Float>) = (c.need(common, shift) * (pace[c.id]?.strain(fast) ?: 1f) * exp((found[c.id] ?: 0f) / 2)).toInt()
+private fun hard(c: Clip, common: Map<String, Int>, pace: Map<String, Pace>, fast: Float, shift: FloatArray?, found: Map<String, Float>) =
+    Curriculum.smoothedLoad(c, common, pace, fast, shift, found)
 
 /** How hard a recording is for one learner. */
 enum class Fit { EASY, RIGHT, STRETCH, HARD }
@@ -70,18 +73,18 @@ object Ladder {
         builtIn.filter { at(it) == null }.let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds * 1.5f + 20f * aim.load(it) / aim.words } }?.let { return it }
         return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0L }
     }
-    /** The aim for this learner today. The level they gave is where it starts; how recordings go moves it. Every eighth day reaches further, unless [reach] is off. */
+    /** The aim for this learner today. The phase they gave is where it starts; books, videos, stories, and recordings move it. Every eighth day reaches further, unless [reach] is off. */
     fun aim(content: Content, library: List<Clip>, store: Store, reach: Boolean = true): Aim {
-        val s = store.settings; val i = (if (s.level in 1..4) s.level else 3) - 1
+        val s = store.settings; val phase = Phase.of(s.effectivePhase)
         val clips = (content.clips + library).associateBy { it.id }
-        var able = Ability(Ability.of(START_WORDS[i])); var top = Float.MAX_VALUE
+        var able = Ability(Ability.of(phase.seedWords)); var top = Float.MAX_VALUE
         // Someone whom speed stops more often than new words finds the same fast recording harder.
         val stops = store.stops().toMap(); val fast = if (stops.isEmpty()) 1f else 0.7f + 1.5f * (stops[Stop.FAST] ?: 0) / stops.values.sum()
         val shift = Lexicon.shift(content.common, store)
         fun load(c: Clip) = hard(c, content.common, content.pace, fast, shift, store.crowd.hard)
         store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).forEach { (id, h) -> clips[id]?.let { c -> top = limit(top, h.felt, c, load(c) <= able.words); able = able.after(load(c), h, if (h.felt == Felt.HARD && c.seconds > 45) 0.3f else 1f) } }
-        val words = able.words
-        return Aim(minOf(goal(library, store.finished, store.heard, START_SECONDS[i]), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, content.pace, fast, shift, Lexicon.learning(store, content.common, words.toInt()).mapNotNull { content.common[it] }.toSet(), store.crowd.hard, Quality.sink(store, content.doubts))
+        val words = PhaseEngine.ability(content, library, store).words
+        return Aim(minOf(goal(library, store.finished, store.heard, phase.startSeconds), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, content.pace, fast, shift, Lexicon.learning(store, content.common, words.toInt()).mapNotNull { content.common[it] }.toSet(), store.crowd.hard, s.effectiveSpectrum, Quality.sink(store, content.doubts))
     }
     /** The length that was too long, thought to be [top] until now. Only a hard one whose words they [knew] says so, and nothing under 20 seconds is too long; each recording since that wasn't hard moves it on a little, and one as long moves it past. */
     internal fun limit(top: Float, felt: Felt?, c: Clip, knew: Boolean): Float = when (felt) {
@@ -90,8 +93,6 @@ object Ladder {
         null -> top
     }
     const val REACH = 1.25f
-    private val START_WORDS = floatArrayOf(800f, 1500f, 2600f, 5000f)
-    private val START_SECONDS = floatArrayOf(10f, 18f, 30f, 60f)
     /** Seconds: from [start], five more with each library recording finished, or less while they're under half a minute, faster or slower as the learner finds them easy or hard. For five recordings after a hard one the climb is gentle, even if some are easy. */
     fun goal(library: List<Clip>, finished: Map<String, Long>, heard: Map<String, Heard> = emptyMap(), start: Float = 30f): Float {
         val ids = library.map { it.id }.toSet(); var gentle = 0

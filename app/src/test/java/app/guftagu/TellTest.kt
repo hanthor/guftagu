@@ -128,7 +128,7 @@ class TellTest {
     }
 
     @Test fun nothingInEnglish() {
-        app.store.update { it.copy(urduOnly = true) }; app.store.keep(Kept(Line("مصروف", "मसरूफ़", "masroof", ""), Line("میں مصروف تھا", "मैं मसरूफ़ था", "", ""), day)); t = { k -> app.words.find(k, true) ?: k }
+        app.store.update { it.copy(urduOnly = true) }; app.store.keep(Kept(Line("مصروف", "मसरूफ़", "masroof", ""), Line("میں مصروف تھا", "मैं मसरूफ़ था", "", ""), day)); t = { k -> app.words.find(k, true, app.store.settings.hindiFirst) ?: k }
         ui.waitForIdle(); tap("Library"); tap("Speaking"); shot("only-library"); tap("Start talking"); shot("only-start"); speak("x"); shot("only-listen"); tap("Write down what I said"); shot("only-write"); ui.onNode(hasSetTextAction()).performTextInput("आज छुट्टी थी"); tap("Make a report"); shot("only-report"); tap("Copy"); shot("only-copied")
         back(); back(); tap("Delete this recording"); shot("only-delete"); tap("Cancel"); back(); tap("Recordings of you"); shot("only-list"); back(); day++; scenario.recreate(); ui.waitForIdle(); shot("only-today"); tap("Say it again"); shot("only-again"); speak("y"); shot("only-both")
     }

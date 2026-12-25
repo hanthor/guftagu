@@ -26,6 +26,9 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
     private var phone = ""
     private val waiting = LinkedHashMap<String, JsonObject>()
     val left get() = waiting.size
+    private val notes = mutableListOf<JsonObject>()
+    var notesLeft by mutableStateOf(0); private set
+    private var sendingNote: JsonObject? = null
     private var batch = emptyMap<String, JsonObject>()
     private var summary = ""
     /** When the summary last came, and until when to leave the service alone, in milliseconds. */
@@ -40,11 +43,21 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
     /** Stops. What was sent stays there until [forget]. */
     fun no() { on = false; waiting.clear(); summary = ""; crowd = Crowd(); save() }
     /** Stops, and has everything from this phone deleted, now or as soon as the service can be reached. The number is never used again. */
-    fun forget() { if (sent) erase = erase + phone; phone = ""; sent = false; rest = 0; no() }
+    fun forget() { if (sent) erase = erase + phone; phone = ""; sent = false; rest = 0; notes.clear(); notesLeft = 0; sendingNote = null; no() }
+
+    /** Queues a voluntary content feedback note without enabling automatic recording votes. */
+    @OptIn(ExperimentalUuidApi::class) fun addFeedback(note: FeedbackNote): Boolean {
+        val clean = FeedbackNote.sanitize(note.kind, note.target, note.tags, note.note, note.phase, note.spectrum, note.app, note.surface) ?: return false
+        if (phone.isEmpty()) phone = Uuid.random().toHexString()
+        notes += clean.toJsonObject()
+        while (notes.size > 50) notes.removeAt(0)
+        notesLeft = notes.size; rest = 0; save()
+        return true
+    }
 
     /** Notes what [store] now says of a recording. A later answer replaces an earlier one, and one taken back is taken back there too. */
     fun add(store: Store, id: String) {
-        if (!on) return
+        if (!on || isPrivateClipId(id)) return
         val h = store.heard[id]
         waiting.remove(id)
         waiting[id] = buildJsonObject {
@@ -58,10 +71,15 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
         save()
     }
 
-    /** What to do now, if anything. Deleting comes first, and goes on even after the learner has stopped. */
+    /** What to do now, if anything. Deleting comes first, then voluntary feedback, then votes and totals. */
     fun next(now: Long): Errand? {
         if (now < rest) return null
         erase.firstOrNull()?.let { return Errand("delete", buildJsonObject { put("phone", it) }.toString()) }
+        if (notes.isNotEmpty()) {
+            if (!sent) { sent = true; save() }
+            sendingNote = notes.first()
+            return Errand("feedback", buildJsonObject { put("phone", phone); put("feedback", sendingNote!!) }.toString())
+        }
         if (!on) return null
         if (waiting.isNotEmpty()) {
             batch = waiting.entries.take(50).associate { it.key to it.value }
@@ -77,6 +95,10 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
         val ok = code == 200
         when (e.path) {
             "delete" -> if (ok) erase = erase.filter { it !in e.body!! }.toSet()
+            "feedback" -> if (ok || code in listOf(400, 413, 422)) {
+                if (notes.firstOrNull() === sendingNote) notes.removeAt(0)
+                sendingNote = null; notesLeft = notes.size
+            }
             // A refusal of what was sent won't change by sending it again.
             "votes" -> if (ok || code in listOf(400, 413, 422)) batch.forEach { (id, v) -> if (waiting[id] === v) waiting.remove(id) }
             "summary" -> if (ok && on) runCatching { read(body) }.onSuccess { crowd = it; summary = body; got = now }.onFailure { rest = now + HOUR }
@@ -97,7 +119,7 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
     }
 
     private fun save() = persist(buildJsonObject {
-        put("on", on); put("phone", phone); put("sent", sent); put("erase", JsonArray(erase.map(::JsonPrimitive))); put("waiting", JsonArray(waiting.values.toList())); put("got", got); put("summary", summary)
+        put("on", on); put("phone", phone); put("sent", sent); put("erase", JsonArray(erase.map(::JsonPrimitive))); put("waiting", JsonArray(waiting.values.toList())); put("notes", JsonArray(notes.toList())); put("got", got); put("summary", summary)
     }.toString())
 
     private fun load(json: String) {
@@ -106,6 +128,8 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
         phone = text("phone"); sent = o.getValue("sent").jsonPrimitive.boolean; erase = o.getValue("erase").jsonArray.map { it.jsonPrimitive.content }.toSet()
         on = o.getValue("on").jsonPrimitive.boolean && phone.isNotEmpty()
         o.getValue("waiting").jsonArray.forEach { waiting[it.jsonObject.getValue("id").jsonPrimitive.content] = it.jsonObject }
+        o["notes"]?.jsonArray?.forEach { notes += it.jsonObject }
+        notesLeft = notes.size
         if (on) { crowd = Crowd(true); summary = text("summary"); runCatching { read(summary) }.onSuccess { crowd = it; got = o.getValue("got").jsonPrimitive.long } }
     }
 

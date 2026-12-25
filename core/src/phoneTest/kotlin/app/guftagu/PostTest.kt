@@ -64,4 +64,22 @@ class PostTest {
     }
 
     @Test fun withoutAnAddressNothingHappens() { at = ""; assertFalse(post.open); post.yes(); hear("a"); settle(); assertTrue(asked.isEmpty()); assertEquals(0, post.votes.left) }
+
+    @Test fun feedbackSendsWithoutEnablingVotesAndRetries() {
+        val note = FeedbackNote("book", "croc", listOf("wrong_word"), "Check page 3", 2, 1, "en", "android")
+        down = true
+        assertTrue(post.sendFeedback(note))
+        settle()
+        assertFalse(post.votes.on)
+        assertEquals(listOf("feedback"), paths)
+        assertEquals(1, post.votes.notesLeft)
+
+        down = false; code = 200; clock += 3_600_000; post.go(); settle()
+        assertEquals(listOf("feedback", "feedback"), paths)
+        assertEquals(0, post.votes.notesLeft)
+        assertTrue(asked.last().second!!.contains("Check page 3"))
+
+        post.forget(); settle()
+        assertEquals("delete", paths.last())
+    }
 }

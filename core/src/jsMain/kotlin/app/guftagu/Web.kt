@@ -41,14 +41,21 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
     // ---- What the learner has chosen, and the words on screen.
     private val set get() = store.settings
-    private val tongue get() = Tongue(words, set.urduOnly, set.appInHi)
-    /** Takes in urdu.txt, which only No English and meanings need. */
-    fun tongues(file: String) { words = Words(file) }
+    private val tongue get() = Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst)
+    /** Takes in urdu.txt and optional natural hindi.txt overrides for No English and meanings. */
+    fun tongues(file: String, hindi: String = "") { words = Words(file, hindi) }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
+        "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
         "app" to if (!urduOnly) "en" else if (appInHi) "hi" else "ur") }
     /** [level] from 1 to 4. */
     fun level(level: Int) = store.update { it.copy(level = level) }
+    /** Moves the five-stop Hindi–Urdu spectrum slider (0..4). */
+    fun spectrum(stop: Int) = store.update { it.withSpectrum(stop) }
+    /** Sets the learner's roadmap phase (1..6) and pins it. */
+    fun phase(p: Int) = store.update { it.withPhase(p, pinned = true) }
+    /** Turns ALG listening-only start on or off. */
+    fun listenOnly(on: Boolean) = store.update { it.copy(listenOnly = on) }
     /** What the learner reads is what they're shown; with neither script, roman. */
     fun reads(hi: Boolean, ur: Boolean, only: Boolean) = store.update { it.copy(readsHi = hi, readsUr = ur, showUr = ur, showHi = hi || only && !ur, showRo = !hi && !ur, urduOnly = only) }
     /** Shows a script or hides it. At least one stays. */
@@ -90,7 +97,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun hasBooks() = content.books.isNotEmpty()
     fun books() = content.books.data { card(it) }
     /** Whether they come first in the stories. */
-    fun early() = set.level < 3
+    fun early() = set.effectivePhase <= 2
     /** A picture book with its pages, and which pictures to choose from for some of them, by page; or null. */
     fun picture(id: String, seed: Int): dynamic { val b = content.books.find { it.id == id } ?: return null
         return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.line.data()) },
@@ -98,10 +105,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "credit" to json("writer" to b.writer, "artist" to b.artist, "licence" to b.licence, "url" to b.url)) }
     /** The book is done: these pages were known by ear, and these weren't. */
     fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].line }, wrong.map { b.leaves[it].line }) }
-    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "done" to ("watch:${w.video}" in store.finished))
+    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
-    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level))
+    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level, set.effectivePhase, set.effectiveSpectrum))
 
     fun talks() = content.dialogues.data { card(it) }
     /** A story to hear, read and answer questions on, or null. */
@@ -130,7 +137,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Reading lessons. A script goes by its [Script.id].
     private fun lessonsIn(script: String) = content.lessons.getValue(Script.entries.first { it.id == script })
     /** The script to open with: the one [Reading.today] suggests. */
-    fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: Script.DEVANAGARI).id
+    fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: if (set.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ).id
     fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
     private fun Letter.shown() = if (sign) "◌$glyph" else glyph
     /** A lesson, with its tasks that are answered by picking, or null. Writing by hand and spelling aren't on the web yet. */
@@ -167,7 +174,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub)) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
@@ -197,7 +204,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
     // ---- Recall: phrases and kept words, in one session.
     /** Today's cards, chosen as the app chooses them. Clips from videos aren't recalled here yet. */
-    private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept)
+    private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept,
+        phase = set.effectivePhase, speakPhase = set.effectiveSpeakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
     fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
@@ -326,3 +334,11 @@ fun drawings(art: String): dynamic { fun hex(c: Long) = "#" + (c and 0xFFFFFF).t
 /** The levels a learner can choose from, with what each can do. */
 @JsExport
 fun levels(): Array<Array<String>> = LEVELS.map { arrayOf(it.first, it.second) }.toTypedArray()
+
+/** The six roadmap phases (number, title, canDo, summary). */
+@JsExport
+fun phases(): Array<Array<String>> = Phase.entries.map { arrayOf("${it.number}", it.title, it.canDo, it.summary) }.toTypedArray()
+
+/** The five discrete Hindi–Urdu spectrum stops (stop, label, sub). */
+@JsExport
+fun spectra(): Array<Array<String>> = Spectrum.entries.map { arrayOf("${it.stop}", it.label, it.sub) }.toTypedArray()

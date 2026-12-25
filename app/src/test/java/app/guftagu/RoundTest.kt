@@ -70,7 +70,7 @@ class RoundTest {
         Store(app.store.export(), { day }) {}.let { assertEquals("kept in a backup", t, it.told.getValue(1)) }
 
         // The next day the same question is asked again, and no new round comes yet.
-        day++; scenario.recreate(); ui.waitForIdle(); while (!has("Aadaab!")) { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
+        day++; scenario.recreate(); ui.waitForIdle(); while (!has("Namaste!")) { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
         assertTrue(has("Say it again")); assertTrue(has("How do you make tea at home?")); assertFalse(has("One question, several voices")); tap("Say it again"); assertTrue(has("Now you")); assertTrue(has("Last time you talked for"))
     }
 

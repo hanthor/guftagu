@@ -16,7 +16,11 @@ import java.io.File
 class GuftaguApp : Application() {
     val content by lazy { Content { name -> assets.open("${Language.folder()}/$name").bufferedReader().use { it.readText() } } }
     val dictionary = lazy { Dictionary(assets.open("${Language.folder()}/dictionary/words.tsv").bufferedReader().use { it.readText() }) }
-    val words by lazy { Words(assets.open("${Language.folder()}/urdu.txt").bufferedReader().use { it.readText() }) }
+    val words by lazy {
+        val ur = assets.open("${Language.folder()}/urdu.txt").bufferedReader().use { it.readText() }
+        val hi = runCatching { assets.open("${Language.folder()}/hindi.txt").bufferedReader().use { it.readText() } }.getOrDefault("")
+        Words(ur, hi)
+    }
     /** How packs are fetched; tests put their own here. */
     var fetch: (String) -> java.io.InputStream = ::https
     val packs by lazy { Packs(File(filesDir, "packs"), { id -> runCatching { assets.open("${Language.folder()}/times/$id.txt").bufferedReader().use { it.readText() } }.getOrNull() }) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
@@ -44,6 +48,11 @@ class GuftaguApp : Application() {
             try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) }
         }
     }
+    // Lazy so cold start and users who never pair pay zero native-library cost.
+    val privateLibrary by lazy { AndroidPrivateLibrary(this) }
+    val peerTransport by lazy { IrohTransport(this, privateLibrary) }
+    val transcriber by lazy { SherpaTranscriber(this) }
+    val storyRecorder by lazy { StoryRecorder(this) }
 }
 
 class MainActivity : ComponentActivity() {
@@ -59,27 +68,71 @@ class MainActivity : ComponentActivity() {
     internal lateinit var env: Env
     /** Where a tapped notification leads, until the screen has gone there. */
     private var asked by mutableStateOf<String?>(null)
+    /** Staged audio shared from another app via ACTION_SEND. */
+    private var incomingImport by mutableStateOf<AudioImport?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as GuftaguApp
         speaker = Speaker(this) { app.store.settings.voice }
-        listener = Listener(this)
+        listener = Listener(this) { app.store.settings.hindiFirst }
         voiceNote = VoiceNote(this)
         clips = ClipPlayer(this)
         if (savedInstanceState == null) follow(intent)
         Reminder(this).schedule()
         setContent {
-            Practice(app.words, FONTS, asked, { asked = null }, { NudgeScreen(it) }) { back ->
-                Env(app.content, app.store, speaker, listener, voiceNote, clips, app.downloads, app.packs, app.post, AndroidPhone(this, app.packs), app.dictionary, ::withMic, back).also { env = it }
+            Practice(
+                app.words,
+                FONTS,
+                asked,
+                { asked = null },
+                { NudgeScreen(it) },
+                incomingImport = incomingImport,
+                onConsumedImport = { incomingImport = null },
+            ) { back ->
+                Env(
+                    app.content,
+                    app.store,
+                    speaker,
+                    listener,
+                    voiceNote,
+                    clips,
+                    app.downloads,
+                    app.packs,
+                    app.post,
+                    AndroidPhone(this, app.packs),
+                    app.dictionary,
+                    ::withMic,
+                    back,
+                    privateLibrary = app.privateLibrary,
+                    peerTransport = app.peerTransport,
+                    transcriber = app.transcriber,
+                    storyRecorder = app.storyRecorder,
+                ).also { env = it }
             }
         }
     }
 
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); follow(intent) }
 
+    @Suppress("DEPRECATION")
     private fun follow(intent: Intent) {
+        if (intent.action == Intent.ACTION_SEND && (intent.type?.startsWith("audio/") == true || intent.type == "application/ogg")) {
+            val uri = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                intent.getParcelableExtra(Intent.EXTRA_STREAM, android.net.Uri::class.java)
+            } else {
+                intent.getParcelableExtra(Intent.EXTRA_STREAM)
+            }
+            if (uri != null) {
+                val app = application as GuftaguApp
+                kotlin.concurrent.thread(name = "guftagu-share-import") {
+                    val res = app.privateLibrary.stageImport(uri, contentResolver)
+                    res.onSuccess { imp -> runOnUiThread { incomingImport = imp } }
+                }
+                return
+            }
+        }
         Reminder(this).opened(intent.getIntExtra(Reminder.KIND, 0))
         val to = intent.getStringExtra(Reminder.ROUTE) ?: return
         val app = application as GuftaguApp
@@ -105,5 +158,10 @@ class MainActivity : ComponentActivity() {
         if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()
     }
 
-    override fun onStop() { super.onStop(); speaker.stop(); listener.cancel(); voiceNote.stop(); if (!::env.isInitialized || !env.shelf.on) clips.stop() }
+    override fun onStop() {
+        super.onStop()
+        speaker.stop(); listener.cancel(); voiceNote.stop()
+        if (!::env.isInitialized || !env.shelf.on) clips.stop()
+        if (::env.isInitialized && env.peerTransport.state == PeerConnectionState.LISTENING) env.peerTransport.stop()
+    }
 }

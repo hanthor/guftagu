@@ -36,7 +36,7 @@ class BookTest {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         ui.runOnUiThread { app.store.update { it.copy(level = 1, welcomed = true) } }; ui.waitForIdle()
     }
-    private fun say(en: String) = only?.let { app.words.find(en, it) ?: error("No Urdu for $en") } ?: en
+    private fun say(en: String) = only?.let { app.words.find(en, it, app.store.settings.hindiFirst) ?: error("No Urdu for $en") } ?: en
     private fun tap(en: String) = say(en).let { t -> val node = ui.onAllNodes((hasText(t, substring = true) or hasContentDescription(t)) and hasClickAction() and isEnabled()).onFirst(); runCatching { node.performScrollTo() }; node.performClick(); ui.waitForIdle() }
     private fun has(en: String) = ui.onAllNodesWithText(say(en), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
@@ -44,7 +44,7 @@ class BookTest {
         ui.waitForIdle()
         if (only != null) ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
             (n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsActions.OnClick)?.label))
-                .forEach { t -> assertFalse("$name shows \"$t\"", Regex("[A-Za-z]").containsMatchIn(t.replace("bonsaipropaganda", "").replace("Comprehensible Hindi", ""))) } }
+                .forEach { t -> assertFalse("$name shows \"$t\"", Regex("[A-Za-z]").containsMatchIn(t.replace("bonsaipropaganda", "").replace("Comprehensible Hindi", "").replace("BookBox Urdu", ""))) } }
         val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last { it.height > 500 }; val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
         File("build/screens").apply { mkdirs() }.resolve("book-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

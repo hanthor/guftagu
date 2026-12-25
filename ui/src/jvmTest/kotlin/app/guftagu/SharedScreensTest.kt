@@ -39,7 +39,7 @@ class SharedScreensTest {
     private var left = 0
     private val opened = mutableListOf<String>()
     private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
-        lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }, { it() }) { left++ }
+        lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }, { it() }, { left++ })
 
     private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), screen: @Composable () -> Unit) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
@@ -87,7 +87,7 @@ class SharedScreensTest {
             override fun from(place: String) = listOf(offer)
         }
         store.update { it.copy(place = "Lucknow") }
-        val on = Env(content, store, Mute, Deaf, NoTape, NoClips, mobile, packs, NoPost, phone, env.dictionary, { it() }) {}
+        val on = Env(content, store, Mute, Deaf, NoTape, NoClips, mobile, packs, NoPost, phone, env.dictionary, { it() }, {})
         show { PlaceOffer(on) }
         onNodeWithText("You're on mobile data.").assertIsDisplayed()
         wanted = listOf("a")
@@ -189,6 +189,55 @@ class SharedScreensTest {
         onNodeWithText("on this phone yet", substring = true).assertExists(); onNodeWithText("Watch it here", substring = true).assertDoesNotExist(); onNodeWithText("Open it on YouTube instead").assertExists()
     }
     @Test fun `the video page holds up small, with large text, light and dark`() = holdsUp("video", "one day") { ShowScreen(env, content.shows.first { it.video != null }) }
+
+    @Test fun `video study guide expands key words, tricky spots, and hidden transcript`() = runComposeUiTest {
+        val v = "abcDEF123_-"
+        val rich = Quiz.read(
+            """
+            # study1 | https://youtu.be/$v | 0:05 | 0:30 | Finish | a test
+            ? یہ کیا ہے؟ | यह क्या है? | yeh kya hai? | What is this?
+            + مثال | मिसाल | misaal | An example
+            - کہانی | कहानी | kahaani | A story
+            = 0:05 | 0:09.5 | نمستے دوست | नमस्ते दोस्त | namaste dost | Hello friend
+            * مثال | मिसाल | misaal | example | common noun
+            @ 0:10 | 0:14 | fast | آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you? | spoken fast
+            """.trimIndent()
+        )
+        phone.answer = "\"1,2,3,60,0\""
+        val w = Watching(v)
+        show { Page("Finish", env, top = { Player(env, w) }) { Quizzes(env, w, rich) } }
+        waitUntil { phone.calls.isNotEmpty() }
+        // Transcript hidden by default
+        onNodeWithText("Hello friend", substring = true).assertDoesNotExist()
+        // Key words toggle + dictionary tap
+        tap("Key words (1)")
+        onNodeWithText("common noun", substring = true).assertExists()
+        tap("example")
+        assertTrue(env.asked.isNotEmpty())
+        env.asked.clear()
+        // Tricky spots toggle + Play this spot
+        tap("Tricky spots (1)")
+        onNodeWithText("Fast speech", substring = true).assertExists()
+        tap("Play this spot")
+        assertEquals("play(10.0,14.0)", phone.calls.last())
+        // Transcript reveal + tap line to replay
+        tap("Show transcript")
+        tap("Hello friend")
+        assertEquals("play(5.0,9.5)", phone.calls.last())
+    }
+
+    @Test fun `watching and world screens group videos across Phases 1 to 6`() = runComposeUiTest {
+        show { WatchingScreen(env) {} }
+        listOf(1, 2, 3).forEach { ph ->
+            val p = Phase.of(ph)
+            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
+        }
+        show { PartScreen(env, "world", {}, {}) }
+        listOf(4, 5, 6).forEach { ph ->
+            val p = Phase.of(ph)
+            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
+        }
+    }
 
     @Test fun `the days of the week`() = assertEquals(listOf("Thu", "Sun", "Mon"), listOf(0L, 3L, 4L).map(::weekday))
 }

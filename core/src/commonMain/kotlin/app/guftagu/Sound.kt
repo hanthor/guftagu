@@ -23,8 +23,11 @@ class Cast(all: List<PhoneVoice>, urduFirst: Boolean) {
     }
 }
 
-/** The language to listen in, of those a recogniser [knows]: Urdu, or else Hindi. */
-fun hearing(knows: Collection<String>): String? = knows.map { it.replace('_', '-') }.let { all -> listOf("ur-IN", "hi-IN").firstOrNull { it in all } }
+/** The language to listen in, of those a recogniser [knows]: Hindi first when [hindiFirst], else Urdu first. */
+fun hearing(knows: Collection<String>, hindiFirst: Boolean = false): String? =
+    knows.map { it.replace('_', '-') }.let { all ->
+        (if (hindiFirst) listOf("hi-IN", "ur-IN") else listOf("ur-IN", "hi-IN")).firstOrNull { it in all }
+    }
 
 /** Notices that someone has finished speaking, which Apple's recogniser leaves to the app. Times are in milliseconds. */
 class Hush {

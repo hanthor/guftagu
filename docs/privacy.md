@@ -2,7 +2,7 @@
 
 Last changed: 25 December 2026
 
-Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
+Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **Anonymous recording answers are opt-out during onboarding, and you can turn them off or delete what you sent anytime under Progress.**
 
 ## What stays on your phone
 
@@ -13,6 +13,7 @@ Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no adve
 - **What you note after talking to someone:** what was new to you and what to ask next. Leave out names and anything private about them.
 - **What you write down about your day,** and where you marked that you got stuck.
 - **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Most are kept in the app's temporary storage, where the next one replaces them. Two kinds are kept for longer: a sentence you record for one of your words, until you change it or remove the word, and what you record under **Tell me about your day** (or keep from a speaking topic), until you delete it. The app never uploads any of them, and leaves them out of the phone's backup and of the backup file you can save.
+- **Personal recordings and paired nurturer stories.** If you pair with a nurturer using a one-time QR code, record a story in nurturer mode, or import an existing recording from your phone, the audio, transcript, pairing key, and remembered peer list stay only in your app's no-backup private storage (`noBackupFilesDir/nurturer/`). Imported recordings never leave your phone. Paired stories travel directly between the two phones (or over an end-to-end encrypted relay if they are on different networks) and are excluded from votes, sound-quality prompts, and **Share how it's going**. Optional offline speech-to-text models run completely on your phone once downloaded.
 
 Your phone may include the app's progress, settings and what you've written in its own backup, for example to your Google account. You control that in the phone's settings.
 
@@ -31,7 +32,7 @@ Your phone may include the app's progress, settings and what you've written in i
 
 **Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, any fault you reported, and how the speaker sounded if you said. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. **Send to the makers** opens a new issue on GitHub with that text filled in. Nothing is sent until you submit it there. It is then public, under your GitHub name, and [GitHub's own policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. A backup file you save goes only where you put it.
 
-**Vote on the recordings** is off unless you say yes, at the start or under Progress. Versions without that switch send no votes. From the moment you say yes, the app sends these for each recording you hear:
+**Vote on the recordings** is opt-out on the last onboarding screen (**Yes, share** is pre-selected unless you tap **No, don't share**; skipping onboarding leaves it off; nothing is sent until you tap **Start**; full details are available via **See what is sent**). Versions without that switch send no votes. You can turn it off anytime under **Progress**. While it is on, the app sends these for each recording you hear:
 
 - the recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it
 - how many first answers were right, whether you finished, and how often you played it
@@ -43,12 +44,15 @@ It never sends your voice, your sentences, your name or your other practice. Vot
 
 Turn the switch off to stop. **Delete what I sent** stops it and deletes your votes from the service, as soon as the phone is online. Cloudflare keeps recovery copies of the database for up to 30 more days. Otherwise votes are kept for as long as the service runs. The random number isn't in any backup, so if you uninstall the app or clear its storage, we can no longer tell which votes were yours. Delete them first.
 
+**Send feedback** is always voluntary and available in one tap regardless of whether **Vote on the recordings** is on or off. You can send quick tags and optional free-form text (up to 1,000 characters) about a piece of public content or screen, along with the content's kind and ID, your current phase (1–6), Hindi–Urdu spectrum stop (0–4), app language, platform (`android`, `ios`, or `web`), the day, and the same random device number (hashed on the server) so you can delete what you sent. It never asks for your name, email, or account, and never stores your internet address. Personal recordings, nurturer pairing, YouTube clips/notes, and your own life stories never show the feedback button and their IDs are rejected by the app and the server. Sending feedback never turns on automatic recording votes. Tap **Delete what I sent** to remove your feedback alongside any votes.
+
 ## The web version
 
-Guftagu also has a small web version. It has no account, no cookies of its own and no tracking, and asks no other site for anything unless you choose to play a YouTube video.
+Guftagu also has a small web version. It has no account, no cookies of its own and no tracking, and asks no other site for anything unless you choose to play a YouTube video or tap **Send feedback**.
 
 - **Your progress and settings** stay in your browser. So do recordings you keep for offline, the words you keep from recordings, stories and conversations, and the clips you keep from YouTube videos with what you wrote about them. We never receive them. Clearing the site's data in your browser deletes them, and a backup you save goes only where you put it.
 - **The page and its recordings** come from Cloudflare, which sees your internet address and which files you ask for, as any website's host does. We have its request logs turned off and see neither. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/).
+- **Voluntary feedback.** If you tap **Send feedback**, the browser sends the selected tags, optional free-form note, content kind/ID, phase, spectrum stop, app language, `web`, and a random ID stored only in your browser's `localStorage` (`guftagu-feedback-phone`) to our Cloudflare service (`guftagu-votes.trogdor30001.workers.dev`, allowed by the page's Content-Security-Policy `connect-src`). If you are offline, it waits in `localStorage` until you reconnect. Use **Delete what I sent** in Settings to remove it from the service and clear the ID.
 - **YouTube videos** work as in the app, described above: the web version uses YouTube API Services, nothing is loaded from YouTube until you tap a button that says so, and then YouTube receives your internet address, details of your browser, the address of our site and what you watch. The player comes from youtube-nocookie.com, and YouTube's code runs only inside its own frame, where it can't read your progress. It may keep things in your browser, such as cookies, which you can delete in the browser's settings. [YouTube's terms](https://www.youtube.com/t/terms) and [Google's privacy policy](https://policies.google.com/privacy) apply.
 - **Stories, conversations, reading lessons, the words you kept, simpler words for a word and the phrases in Recall** are read aloud by your browser's own voice, when you play a story, open a line of a conversation, tap Listen, answer about a word or get a listening question. A phrase in Recall is also read as soon as its card asks you to listen, and again when you're shown the meaning or the answer. So is the line you met a kept word in, when you tap Listen in Recall and there's no recording of it to play. A voice on your device is used if there is one. Some browsers only have a voice that works online: it sends the sentence or word being read, which always comes from the app or its recordings and is never your own writing, to the company that makes the browser, and that company sees your internet address. The page says so wherever that is the case.
 - **Your recorded answers.** After hearing several people answer a question, you can record your own. The browser asks before the page may use the microphone, and it listens only from when you tap a record button until you tap **Stop**, leave the page or three minutes pass. The recording is kept only in the page's memory, so that you can play it back. It is never sent or saved, it isn't in a backup, and it is gone when you record again, leave the page or close it.
@@ -64,16 +68,17 @@ This is separate from the app and optional. You add our practice server to an as
 
 ## Permissions
 
+- **Camera:** to scan a one-time QR pairing code if you connect with a nurturer, only when you open the scanner.
 - **Microphone:** to record you or check what you said, only when you tap to do so.
 - **Notifications:** for reminders, if you turn them on.
-- **Internet:** to download recordings, to play a YouTube video when you tap to, and to send votes if you turn them on.
+- **Internet:** to download recordings, to download optional on-device speech-to-text models (~190 MB each from Hugging Face / GitHub releases) when you tap to do so, to play a YouTube video when you tap to, to pair directly or over an end-to-end encrypted peer-to-peer relay (`iroh`) when you pair with a nurturer, to send votes if you turn them on, and to send voluntary feedback when you tap **Send feedback**.
 - **Network state:** to tell Wi-Fi from mobile data.
 - **Play in the background and stay awake:** so your listening shelf goes on when you lock the phone.
 - **Start after a restart:** so your reminders keep working.
 
 ## Deleting your data
 
-You can delete each recording of your day, each note about a talk, each word with its sentence, and each clip from a video, in the app. If you turned on votes, tap **Delete what I sent** first. To delete everything on the phone, clear the app's storage in your phone's settings, or uninstall the app. Backups made by your phone or saved by you have to be deleted where they are kept.
+You can delete each recording of your day, each note about a talk, each word with its sentence, and each clip from a video, in the app. If you turned on votes or sent feedback, tap **Delete what I sent** first. To delete everything on the phone, clear the app's storage in your phone's settings, or uninstall the app. Backups made by your phone or saved by you have to be deleted where they are kept.
 
 ## On iPhone
 
@@ -81,7 +86,7 @@ The iPhone app isn't out yet. This is how it is planned to work, and this page w
 
 - **Speech check uses Apple's speech recognition.** It may send your voice to Apple to turn it into text, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). The app gets back only the text. iOS asks for your permission first, and you can practise without it.
 - **Reminders use Apple's notifications.** The app sets them on your phone, and no server of ours is involved. If you mark a card or type a reply in a notification, the app handles it on your phone. Marks are saved with your progress; what you type is neither stored nor sent.
-- **Votes on recordings** work as described above: off unless you turn them on, and sent straight to the same service. The random number is kept in a file of its own that stays out of the phone's backup.
+- **Votes on recordings** work as described above: opt-out during onboarding (and toggleable under **Progress**), and sent straight to the same service. The random number is kept in a file of its own that stays out of the phone's backup.
 - **YouTube videos** work as described above: nothing is loaded from YouTube until you tap a button that says YouTube will see your visit. What the player stores, such as cookies, is kept apart from your other browsing and cleared when you leave the video.
 - **Backup:** your iPhone may include the app's progress and settings in its own backup, for example to iCloud.
 - **Permissions:** iOS asks about the microphone, speech recognition and notifications. You can change your answers in the phone's settings.

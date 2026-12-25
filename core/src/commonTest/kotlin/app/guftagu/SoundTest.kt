@@ -35,6 +35,7 @@ class SoundTest {
 
     @Test fun listensInUrduWhereItCanAndElseInHindi() {
         assertEquals("ur-IN", hearing(listOf("en-GB", "hi-IN", "ur-IN")))
+        assertEquals("hi-IN", hearing(listOf("en-GB", "hi-IN", "ur-IN"), hindiFirst = true))
         assertEquals("hi-IN", hearing(listOf("en-GB", "hi_IN")))
         assertNull(hearing(listOf("en-GB")))
     }

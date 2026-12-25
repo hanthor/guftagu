@@ -54,9 +54,11 @@ One at a time, each time the kind of step changes:
 - Hearing the story: don't stop the learner on the way.
 - Hearing it again: let the learner try to say it better first, then tell them how you would.
 
+**Twelve original four-panel everyday situations** (`Everyday situations`, `strips/<id>-01..04.jpg`) sit alongside the stories for learners who know some words. Each wordless strip covers a common South Asian moment — welcoming a guest, at the chai stall, asking the way, in the market, spilling tea, borrowing something, taking an auto, at the pharmacy, when the power goes out, caught in the rain, the wrong order, and saying goodbye. The pair walks panel by panel (panel 1 gives an opening cue for the helper; panels 2–4 ask what happens next and what people would say), then retells with and without the pictures. When `listenOnly` is enabled, speaking steps (`NAME`, `TALK`, `TELL`, `RECALL`) are skipped so the helper simply narrates and models natural speech.
+
 ## What is stored
 
-Nothing about the helper: no name, voice or recording, and nothing they said, beyond the day of the session. What the learner knew is about the learner. When a session is finished, it goes into what the app knows of each word, and so into what Today picks. The next session puts the pictures and commands they know least first.
+Nothing about the helper is recorded unless the user taps **Record helper** during a story or everyday situation. Any optional recording uses a flat cache key (`together-<id>`) outside backups and stays strictly on this phone, with replay and delete controls right beside the button. What the learner knew is about the learner. When a session is finished, it goes into what the app knows of each word, and so into what Today picks. The next session puts the pictures and commands they know least first.
 
 Only words on the app's [common-word list](../app/src/main/assets/common.txt) are remembered. These aren't on it: دروازہ (door), پتنگ (kite), تالی (clap), کان (ear) and ہنسنا (laugh). So nothing is kept for the door and kite pictures, or the door, clap, ear and laugh commands. However well the learner knows them, the next session ranks them as never met: after those marked not yet, and before those known.
 

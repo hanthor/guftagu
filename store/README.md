@@ -29,20 +29,20 @@ A draft, compared with the app at 1.29 and with Google's help pages on 25 Decemb
 Read [Google's definitions](https://support.google.com/googleplay/android-developer/answer/10787469) with these.
 
 - **Collects or shares data:** yes. **All encrypted on the way:** yes. **A way to ask for deletion:** yes, for votes, with **Delete what I sent**. The app can't delete what YouTube or a speech service holds.
-- **Optional, and not processed only for a moment,** for every type below. None of it is sent until the person turns votes on, plays a video, or taps **Check me** or **Say a sentence, and the phone writes it**.
+- **Optional, and not processed only for a moment,** for every type below. Anonymous recording votes are opt-out on the last onboarding screen (**Yes, share** is pre-selected unless the person taps **No, don't share**; skipping onboarding leaves it off; toggleable under **Progress**). Voluntary **Send feedback** works anytime regardless of that setting. Nothing is sent to YouTube or a speech service until the person plays a video or taps **Check me** or **Say a sentence, and the phone writes it**.
 
 | Data type | What it is here | Shared | Purposes |
 |---|---|---|---|
-| App activity: other user-generated content | Votes: how hard, how they sounded, faults | No | App functionality, analytics |
+| App activity: other user-generated content | Votes: how hard, how they sounded, faults; voluntary feedback tags and notes | No | App functionality, analytics |
 | App activity: other actions | Votes: first answers, finished, plays, when to hear it again, level | No | App functionality, analytics |
 | App activity: app interactions | YouTube: what is watched | Yes | App functionality, analytics, advertising |
-| Device or other IDs | The random number sent with votes; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
+| Device or other IDs | The random number sent with votes/feedback; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
 | Location: approximate | YouTube can work it out from the internet address | Yes | App functionality, analytics, advertising |
 | Audio: voice or sound recordings | Speech check and writing down a spoken sentence | Yes | App functionality |
 
 Why:
 
-- **Votes** are off until the person says yes. Cloudflare handles them for us as a service provider, so that isn't sharing. The random number is made by the app, but it tells one phone's votes from another's.
+- **Votes** are opt-out during onboarding (**Yes, share** pre-selected, **No, don't share** turns them off before **Start**, skipping onboarding leaves them off) and can be turned off or deleted anytime under **Progress**. Voluntary **Send feedback** is always sent only when the user taps **Send**, regardless of the votes switch. Cloudflare handles both for us as a service provider, so that isn't sharing. The random number is made by the app, but it tells one phone's votes and feedback from another's.
 - **YouTube:** the app loads and controls the page the player is in, so Google's rule for web views applies. The button says YouTube will see the visit, so Google's exception for actions the person starts might cover "shared". Declaring it is the careful answer.
 - **Speech check and writing down:** **Check me** and **Say a sentence, and the phone writes it** both use the phone's speech service. The app never gets or uploads the sound, but that service may send it to Google or the phone's maker. The screen with the writing button says "The phone's speech service may send your voice to the company that makes it." **Check me** has no such notice, so Google's exception for actions the person starts is weaker there. Declaring audio as shared is the careful answer.
 - **Not declared:** progress and saved recordings stay on the phone. GitHub sees the internet address when recordings download. Reports and **Share how it's going** leave only when the person sends them.

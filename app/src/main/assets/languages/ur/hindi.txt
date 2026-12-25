@@ -1,0 +1,370 @@
+# Natural Hindi Devanagari overrides for No-English mode (spectrum 0..2).
+# Format: English key | natural Hindi in Devanagari (no Latin letters except %d/%s, no Arabic script).
+Aadaab! | नमस्ते!
+Namaste! | नमस्ते!
+Library | लाइब्रेरी
+The library can't be reached right now. | अभी लाइब्रेरी तक नहीं पहुँच पा रहे।
+Progress | प्रगति
+You can turn it back on in Progress. | आप इसे “प्रगति” में फिर से चालू कर सकते हैं।
+You can change all of this in Progress. | यह सब “प्रगति” में बदल सकते हैं।
+Waiting: new cards are turned off in Progress | अभी रुका है: प्रगति पेज में रोज़ के नए शब्द शून्य हैं
+Today | आज
+Reading | पढ़ना
+Recall | अभ्यास
+Mixed practice | मिला-जुला अभ्यास
+Phrases | वाक्य
+Phrases met | देखे गए वाक्य
+New phrase | नया वाक्य
+New phrases and words a day | रोज़ के नए वाक्य और शब्द
+New words a day | रोज़ के नए शब्द
+%d new phrases met | %d नए वाक्य मिले
+Phrases come back just before you'd forget them. | वाक्य भूलने से थोड़ा पहले वापस आते हैं।
+Phrase cards | वाक्य कार्ड
+One phrase is enough to keep it going. | सिलसिला जारी रखने के लिए एक वाक्य काफ़ी है।
+One phrase now | एक वाक्य अभी
+Cards come back just before you'd forget them. Try a conversation or a story meanwhile. | वाक्य भूलने से थोड़ा पहले वापस आते हैं। तब तक कोई बातचीत या कहानी सुनिए।
+A word | एक शब्द
+My words | मेरे शब्द
+Your words | आपके शब्द
+Words kept | सहेजे गए शब्द
+Keep this word | यह शब्द सहेज लें
+Kept in My words. | यह शब्द “मेरे शब्द” में सहेजा गया है।
+See my words | मेरे शब्द देखें
+No words yet | अभी कोई शब्द नहीं
+A word you kept | आपका सहेजा हुआ शब्द
+The word you kept. It comes back in Recall. | आपका सहेजा हुआ शब्द। यह “अभ्यास” में वापस आता है।
+Where you met it | यह शब्द कहाँ मिला था
+Show the word | शब्द दिखाएँ
+To ask for a word: | कोई शब्द पूछना हो तो:
+In simpler words | आसान शब्दों में
+Show it in simple words | आसान शब्दों में दिखाएँ
+The whole line, in simpler words | पूरी बात आसान शब्दों में
+The line you met it in, in simpler words | जिस वाक्य में यह मिला था, आसान शब्दों में
+The line you met it in means | जिस वाक्य में यह मिला था, उसका मतलब
+The same word in a phrase | यही शब्द एक वाक्य में
+Your own sentence | आपका अपना वाक्य
+Your own sentence. Which word is missing? | आपका अपना वाक्य। कौन-सा शब्द छूटा है?
+Hear my sentence | मेरा वाक्य सुनें
+Keep my sentence | मेरा वाक्य सहेजें
+Sentence %d of %d | वाक्य %d, कुल %d
+Answer aloud, in two or three sentences. | दो-तीन वाक्यों में ज़ोर से जवाब दीजिए।
+Keep sentences from any video, and practise them | किसी भी वीडियो से वाक्य सहेजिए और अभ्यास कीजिए
+Paste a link. Then keep the sentences you like. | लिंक यहाँ डालिए। फिर जो वाक्य पसंद आएँ, सहेज लीजिए।
+Spell the word | शब्द लिखकर दिखाएँ
+%d words are due again | %d शब्द फिर से पढ़ने हैं
+%d tricky words come first | पहले %d कठिन शब्द
+Missed words come first in Mixed practice. | छूटे हुए शब्द मिले-जुले अभ्यास में पहले आएँगे।
+Words from the lessons you've finished | पूरे किए गए पाठों के शब्द
+Lesson %d | पाठ %d
+You're learning Nastaliq. Lessons give the answers in Devanagari. | आप नस्तालीक़ सीख रहे हैं। पाठ में जवाब देवनागरी में होंगे।
+You're learning Devanagari. Lessons give the answers in Nastaliq. | आप देवनागरी सीख रहे हैं। पाठ में जवाब नस्तालीक़ में होंगे।
+You read both, so Today won't suggest reading lessons. | आप दोनों पढ़ लेते हैं, इसलिए आज के पेज पर पढ़ने का पाठ नहीं आएगा।
+You already know these words by ear. Learn to recognise them on the page, a few letters at a time. | ये शब्द आप सुनकर पहचानते हैं। अब इन्हें लिखा हुआ पहचानिए, थोड़े-थोड़े अक्षर करके।
+Met %d of %d. Tap one to hear it in a word. | %d मिले, कुल %d। किसी को छूकर शब्द में सुनिए।
+Start today's practice | आज का अभ्यास शुरू करें
+That's today's practice. | आज का अभ्यास पूरा हुआ।
+Your week of practice | अभ्यास का सप्ताह
+A teacher who speaks | बोलने वाले शिक्षक
+Turn the teacher off | शिक्षक की आवाज़ बंद करें
+What did the teacher say? | शिक्षक ने क्या कहा?
+%d units, each on one theme | %d इकाइयाँ, हर एक का अपना विषय
+%d heard of %d library recordings on this theme | इस विषय पर %d सुनीं, कुल %d रिकॉर्डिंग
+More | ज़्यादा
+No, thank you | जी नहीं, धन्यवाद
+The microphone isn't allowed. Turn it on in the phone's app settings. | माइक की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दीजिए।
+Speech check isn't allowed. Turn it on in the phone's app settings. | बोली परखने की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दीजिए।
+Only secure downloads are allowed. | केवल सुरक्षित डाउनलोड की अनुमति है।
+The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab. | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या आज वाले पेज से आवाज़ डालिए।
+Listen first, without the text. Catch the gist; don't stop for every word. | पहले बिना देखे सुनिए। मुख्य बात पकड़िए, हर शब्द पर मत रुकिए।
+What was said, in your own words, if you like | चाहें तो अपने शब्दों में लिखिए कि क्या कहा गया
+Guess from the line first. Then check. | पहले वाक्य से अंदाज़ा लगाइए। फिर जाँचिए।
+What it means, in any language | इसका मतलब, किसी भी भाषा में
+History and language | इतिहास और भाषा
+The Urdu language | उर्दू भाषा
+Books and learning | किताबें और पढ़ाई
+A teacher's journey | एक शिक्षक का सफ़र
+I know some words and greetings | कुछ शब्द और अभिवादन आते हैं
+I can talk about most things, with gaps | ज़्यादातर बातें कर लेते हैं, कहीं-कहीं अटकते हैं
+Receive a guest or be one, with all the courtesies | मेहमान का स्वागत करना और शिष्टाचार निभाना
+Lift a plain sentence into polished Urdu | साधारण वाक्य को निखारकर कहना
+Take your leave, look back and quote a couplet | विदा लेना, यादें ताज़ा करना और शेर सुनाना
+Real people saying it, in one recording | असली लोग यह शब्द यूँ बोलते हैं, एक रिकॉर्डिंग में
+Real people saying it, in %d recordings | असली लोग यह शब्द यूँ बोलते हैं, %d रिकॉर्डिंग में
+Nobody says this in the recordings on your phone. | आपके फ़ोन की रिकॉर्डिंग में यह शब्द कोई नहीं बोलता।
+The words don't match | लिखे हुए शब्द मेल नहीं खाते
+Now someone else says it. What does it mean? | अब कोई और यही शब्द बोल रहा है। इसका क्या मतलब है?
+And someone else saying it | और किसी और की आवाज़ में
+From the word | इसी शब्द से
+More Hindi | अधिक हिंदी
+More Urdu | अधिक उर्दू
+Its words, and Devanagari first | इसके शब्द, और पहले देवनागरी
+Its words, and Nastaliq first | इसके शब्द, और पहले नस्तालीक़
+Which way would you like to lean? | आप किस ओर अधिक झुकना चाहेंगे?
+No English | बिना अंग्रेज़ी के
+No English and no roman letters anywhere | कहीं भी अंग्रेज़ी या रोमन अक्षर नहीं
+Where you are | आप कहाँ हैं
+Phase %d | चरण %d
+Phase %d: %s | चरण %d: %s
+From Phase %d | चरण %d से
+You're ready for Phase %d: %s | आप चरण %d के लिए तैयार हैं: %s
+Move up | आगे बढ़ें
+Stay here a bit longer | अभी यहीं रहें
+Jump to this phase | इस चरण पर जाएँ
+Let the app move you up automatically | ऐप को अपने आप आगे बढ़ाने दें
+Check by ear (2–3 min) | सुनकर जाँचें (2–3 मिनट)
+Skip — start here | छोड़ें — यहीं से शुरू करें
+Start at Phase %d | चरण %d से शुरू करें
+Listening-only start | केवल सुनने से शुरुआत
+Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library. | शुरू में केवल सुनें और समझें — आज के पेज पर बोलने या कार्ड का अभ्यास नहीं होगा। लाइब्रेरी में सब खुला रहेगा।
+Listening-only | केवल सुनना
+I understand more than I can say | मैं जितना बोल सकता हूँ, उससे अधिक समझता हूँ
+I want to learn | मैं सीखना चाहता हूँ
+Where on the Hindi–Urdu spectrum? | हिंदी–उर्दू के बीच आप कहाँ हैं?
+Where are you starting from? | आप कहाँ से शुरू कर रहे हैं?
+Everyday Hindi and Urdu as people really speak it, across India and Pakistan — with recordings of real people. | रोज़मर्रा की हिंदी और उर्दू, जैसी भारत और पाकिस्तान में लोग सचमुच बोलते हैं — असली लोगों की रिकॉर्डिंग के साथ।
+Pure Hindi | शुद्ध हिंदी
+Devanagari only, Hindi words and instructor | केवल देवनागरी, हिंदी शब्द और शिक्षक
+Mostly Hindi | अधिकतर हिंदी
+Devanagari first, everyday Hindi | पहले देवनागरी, रोज़मर्रा की हिंदी
+Everyday Hindustani | रोज़मर्रा की हिंदुस्तानी
+Shared spoken middle, Devanagari first | साझा बोलचाल, पहले देवनागरी
+Mostly Urdu | अधिकतर उर्दू
+Nastaliq first, everyday Urdu | पहले नस्तालीक़, रोज़मर्रा की उर्दू
+Pure Urdu | शुद्ध उर्दू
+Nastaliq only, polished Urdu and Lucknow style | केवल नस्तालीक़, परिष्कृत उर्दू और लखनवी अंदाज़
+Here and now | अभी और यहाँ
+Building stories | कहानियाँ बनाना
+Shared stories & everyday talk | साझा कहानियाँ और रोज़मर्रा की बात
+Deep life sharing | जीवन की गहरी बातें
+Native to native | आपसी स्वाभाविक बोलचाल
+Out in the world | बाहर की दुनिया में
+Picture books heard | सुनी गई चित्र-पुस्तकें
+Beginner videos watched | देखे गए शुरुआती वीडियो
+Stories finished | पूरी की गई कहानियाँ
+Conversations practised | की गई बातचीत
+Real recordings finished | पूरी की गई असली रिकॉर्डिंग
+Longest real clip | सबसे लंबी असली रिकॉर्डिंग
+No app replaces real people. Practise with friends, family, or a helper whenever you can. | कोई भी ऐप असली लोगों की जगह नहीं ले सकता। जब भी मौका मिले, दोस्तों, परिवार या किसी मददगार के साथ अभ्यास करें।
+Here's a good starting place for you. | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
+We recommend Phase %d: %s | हम चरण %d का सुझाव देते हैं: %s
+We won't mark any lessons or recordings as done. | हम किसी भी पाठ या रिकॉर्डिंग को पूरा चिह्नित नहीं करेंगे।
+Everyday basics | रोज़मर्रा की बातचीत
+High-frequency everyday lines for getting started | शुरुआत के लिए सबसे काम आने वाले वाक्य
+When the power goes out | बिजली चली गई
+Nothing is recorded unless you tap Record, and any recording stays only on this phone. | जब तक आप रिकॉर्ड न दबाएँ, कुछ रिकॉर्ड नहीं होता, और कोई भी रिकॉर्डिंग केवल इसी फ़ोन पर रहती है।
+Record helper | मददगार की आवाज़ रिकॉर्ड करें
+Stop recording | रिकॉर्डिंग रोकें
+Play helper's voice | मददगार की आवाज़ सुनें
+Delete recording | रिकॉर्डिंग हटाएँ
+Personal recordings | निजी रिकॉर्डिंग
+Import a recording | रिकॉर्डिंग जोड़ें
+Two phones | दो फ़ोन
+Pair with a nurturer | मददगार से जोड़ें
+Words in this story | इस कहानी के शब्द
+I'm helping someone learn | मैं किसी को सीखने में मदद कर रहा हूँ
+Kept privately on this phone only. | यह केवल इसी फ़ोन पर निजी रहती है।
+This private recording will be removed from this phone. | यह निजी रिकॉर्डिंग इस फ़ोन से हटा दी जाएगी।
+Direct on Wi-Fi | वाई-फ़ाई पर सीधा जुड़ाव
+Encrypted peer-to-peer | सुरक्षित पीयर-टू-पीयर जुड़ाव
+Show QR | क्यूआर दिखाएँ
+Scan QR | क्यूआर स्कैन करें
+Save to Personal recordings | निजी रिकॉर्डिंग में सहेजें
+Save & send | सहेजें और भेजें
+Save to outbox | भेजने के लिए रखें
+Offline transcription | ऑफ़लाइन लेखन
+Transcript | लिखित पाठ
+Add line | पंक्ति जोड़ें
+New words: %d | नए शब्द: %d
+Join live session | चल रहे सत्र में जुड़ें
+Start 2-phone session | दो फ़ोन सत्र शुरू करें
+Pair phones first | पहले दोनों फ़ोन जोड़ें
+Waiting for your partner to start… | साथी के शुरू करने का इंतज़ार है…
+Your nurturer moves to the next step. | आपके मददगार अगला चरण खोलते हैं।
+End session | सत्र समाप्त करें
+Session ended. | सत्र समाप्त हुआ।
+Narration from your nurturer | मददगार की आवाज़ में विवरण
+Saved to Personal recordings | निजी रिकॉर्डिंग में सहेजा गया
+Choose a situation | कोई स्थिति चुनें
+Send feedback | राय भेजें
+Wrong word or script | गलत शब्द या लिपि
+Audio or playback issue | आवाज़ या चलने में दिक्कत
+Unnatural Hindi or Urdu | अस्वाभाविक हिंदी या उर्दू
+Something's broken | कुछ काम नहीं कर रहा
+Really helpful | बहुत मददगार
+Suggestion | सुझाव
+Anything else? (optional) | कुछ और? (वैकल्पिक)
+Sent without your name or account. Leave out anything personal. | आपके नाम या खाते के बिना भेजा जाता है। निजी बातें न लिखें।
+Send | भेजें
+Thanks — your feedback was sent. | धन्यवाद — आपकी राय भेज दी गई।
+Spot a typo, bad audio, or an idea? Tell us in a tap, with no account. | कोई गलती, खराब आवाज़ या सुझाव? बिना किसी खाते के एक टैप में बताएँ।
+Saved — will send when online. | सहेजा गया — ऑनलाइन होने पर भेजा जाएगा।
+Could not send right now. Saved to try again later. | अभी भेजा नहीं जा सका। बाद में कोशिश के लिए सहेजा गया।
+Anonymous answers only — no name, voice, or personal recordings | केवल गुमनाम जवाब — कोई नाम, आवाज़ या निजी रिकॉर्डिंग नहीं
+Everything works the same, and you can still send feedback anytime | सब कुछ वैसे ही चलता है, और आप कभी भी राय भेज सकते हैं
+See what is sent | देखें क्या भेजा जाता है
+Make nimbu pani | नींबू पानी बनाएँ
+Pack a bag | बैग बाँधें
+Morning routine | सुबह की तैयारी
+All done. | सब हो गया।
+Saved just in time. | ऐन समय पर बच गया।
+A younger cousin is trying it. Put him right before things go wrong. | एक छोटा चचेरा भाई कोशिश कर रहा है। कुछ गलत होने से पहले उसे ठीक बताएँ।
+Listening-only is on: start with Do it as you're told. | केवल सुनने का मोड चालू है: पहले सुनकर करने वाले हिस्से से शुरू करें।
+Everyday situations | रोज़मर्रा के हालात
+Four pictures, listened to by ear before seeing the words | चार तस्वीरें, शब्द देखने से पहले सुनकर समझें
+Listen first, put the four pictures in order, then read along. | पहले सुनें, चारों तस्वीरें क्रम से लगाएँ, फिर साथ पढ़ें।
+Finished: %d of %d | पूरा हुआ: %d में से %d
+Next picture | अगली तस्वीर
+Put them in order | इन्हें क्रम से लगाएँ
+Now see the story | अब कहानी देखें
+You matched %d of %d by ear | आपने सुनकर %d में से %d सही चुनीं
+Listen to what happens, then tap the matching picture. | सुनें कि क्या हो रहा है, फिर सही तस्वीर को छुएँ।
+Here is the whole situation. Tap a line to hear it, and hold a word for its meaning. | पूरी स्थिति यहाँ है। सुनने के लिए किसी पंक्ति को छुएँ और मतलब के लिए किसी शब्द को दबाए रखें।
+Welcoming a guest | मेहमान का स्वागत
+At the chai stall | चाय की दुकान पर
+Asking the way | रास्ता पूछना
+In the market | बाज़ार में
+Spilling tea | चाय गिर जाना
+Borrowing something | कुछ उधार माँगना
+Taking an auto | ऑटो लेना
+At the pharmacy | दवा की दुकान पर
+Caught in the rain | बारिश में फँसना
+The wrong order | ग़लत ऑर्डर
+Saying goodbye | अलविदा कहना
+What did you see? | आपने क्या देखा?
+Bunty and Bubbly | बंटी और बबली
+No smiles today | आज मुस्कान नहीं
+Too much noise | बहुत ज़्यादा शोर
+A street or a zoo? | गली है या चिड़ियाघर?
+Bheema, the sleepyhead | भीम, सोने वाला
+The flying elephant | उड़ने वाला हाथी
+Annual haircut day | सालाना बाल कटवाने का दिन
+The greatest treasure | सबसे बड़ा ख़ज़ाना
+The first well | पहला कुआँ
+The four friends | चार दोस्त
+Rosa goes to the city | रोज़ा शहर जाती है
+Zippy the zebra | ज़िप्पी ज़ेबरा
+Turtle's flute | कछुए की बाँसुरी
+The king's secret | राजा का राज़
+Didi and the colourful treasure | दीदी और रंगीन ख़ज़ाना
+Chiku and Under Bhai | चीकू और अंडर भाई
+Pishi the shark | पिशी शार्क
+Save a recap to Personal recordings | निजी रिकॉर्डिंग में सारांश सहेजें
+Record session recap | सत्र का सारांश रिकॉर्ड करें
+Session recap | सत्र का सारांश
+Your helper | आपका मददगार
+Open in Personal recordings | निजी रिकॉर्डिंग में खोलें
+Session recap from your nurturer | आपके साथी की ओर से सारांश
+Practise with someone | किसी के साथ अभ्यास करें
+Everyday routine in short steps | छोटे चरणों में रोज़मर्रा का काम
+Next | आगे
+Done | हो गया
+Look at the picture and listen. You needn't know the words yet. | तस्वीर देखिए और सुनिए। अभी शब्द जानना ज़रूरी नहीं।
+Show the words | शब्द दिखाएँ
+Hide the words | शब्द छिपाएँ
+Correct | सही
+Not this one | यह नहीं
+Picture %d | तस्वीर %d
+%d of %d | %d में से %d
+Finish | समाप्त
+Shishtachar & courtesy | शिष्टाचार और आदर
+Warm everyday Hindi manners and hospitality | रोज़मर्रा हिंदी शिष्टाचार और आदर-सत्कार
+Hindi ↔ Urdu register | हिंदी और उर्दू का अंदाज
+The same idea, in the more Hindi way | वही बात, हिंदी अंदाज में
+Dohe & couplets | दोहे और कविता
+Classic Hindi couplets worth knowing by heart | पुराने हिंदी दोहे जो मन में बस जाएँ
+Get around the city and describe what you see | शहर में घूमिए और जो दिखे उसे बताइए
+Polished Hindi and Urdu | सधी हुई हिंदी और उर्दू
+Lift a plain sentence into formal Hindi or Urdu | एक सामान्य बात को औपचारिक हिंदी या उर्दू में कहना
+Key words (%d) | मुख्य शब्द (%d)
+Tricky spots (%d) | कठिन हिस्से (%d)
+Play this spot | यह हिस्सा चलाएँ
+Watch first without the text. Tap any line to replay it, or tap a word to look it up. | पहले लिखे बिना देखिए। किसी भी पंक्ति को छूकर दोबारा सुनें, या किसी शब्द का मतलब देखें।
+Hide transcript | लिखा हुआ छिपाएँ
+Show transcript | लिखा हुआ दिखाएँ
+Idiom | मुहावरा
+Register | स्तर
+Grammar | व्याकरण
+Local speech | स्थानीय बोली
+Watch out | ध्यान दें
+This browser has no Hindi or Urdu voice, so there's only the text. Phones usually have one. | इस ब्राउज़र में हिंदी या उर्दू की आवाज़ नहीं है, इसलिए केवल लिखा हुआ है। फ़ोन में आम तौर पर होती है।
+Time | समय
+Only between | केवल इस समय में
+Useful along the way | बोलते समय काम आएगा
+%d of %d words matched. A different wording can still be right. | %d शब्द मिले, कुल %d। अलग शब्दों में भी बात सही हो सकती है।
+Cards you're due to review. See the meaning and mark them without opening the app. | जो वाक्य दोहराने हैं। ऐप खोले बिना मतलब देखिए और बताइए कि याद था या नहीं।
+The daily reminder comes at its own time. | रोज़ का रिमाइंडर अपने समय पर आता है।
+At most %d a day. Fewer when you've already practised, and fewer still if you're away for a while. | दिन में ज़्यादा से ज़्यादा %d। अभ्यास हो चुका हो तो कम, और कुछ दिन न आएँ तो और भी कम।
+Tongue curled back | जीभ मोड़कर
+Read whole lines | पूरी पंक्तियाँ पढ़िए
+This is the unit you're working on. Today takes its practice from here. | अभी आप इसी इकाई पर हैं। आज का अभ्यास यहीं से आता है।
+Four lines made only of letters you've met | चार पंक्तियाँ, केवल सीखे हुए अक्षरों में
+Four short lines. After more lessons they'll use only letters you've met. | चार छोटी पंक्तियाँ। कुछ और पाठों के बाद इनमें केवल सीखे हुए अक्षर होंगे।
+Lines read: %d | पढ़ी हुई पंक्तियाँ: %d
+Reading the same lines again is what makes reading quick. | वही पंक्तियाँ बार-बार पढ़ने से पढ़ना तेज़ होता है।
+Next line | अगली पंक्ति
+Introduces each kind of practice once, in everyday words, and starts recordings for you | हर तरह के अभ्यास के बारे में एक बार आसान भाषा में बताएँगे, और रिकॉर्डिंग ख़ुद चला देंगे
+When you hear something worth learning, mark where it starts and where it stops. One or two sentences is best. | जब कोई सीखने लायक़ बात सुनें तो बताइए कि वह कहाँ से शुरू होती है और कहाँ ख़त्म। एक-दो वाक्य सबसे अच्छे रहते हैं।
+Paste a link. Then keep the sentences you like, and they come back in Recall. | लिंक यहाँ डालिए। फिर जो वाक्य पसंद आएँ, सहेज लीजिए। वे “अभ्यास” में वापस आएँगे।
+Kept in this browser. For reviews that come back on the right day, take it to the Android app with a backup. | इस ब्राउज़र में सहेज लिया। समय पर दोहराई के लिए इसे बैकअप के ज़रिए एंड्रॉइड ऐप में ले जाइए।
+Play it, then say aloud what was said, in your own words. | सुनिए, फिर अपने शब्दों में बोलकर बताइए कि क्या कहा गया।
+One Urdu word at a time, with the poetry it lives in | हर बार एक उर्दू शब्द, और उसकी शायरी
+Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know. | कोई भी कड़ी चुनकर दस मिनट सुनिए। ध्यान दीजिए कि कौन बोल रहा है, क्या कहना चाहता है, और कौन सा शब्द आपके लिए नया है।
+The Hindi voice usually pronounces better, even Urdu words. | हिंदी आवाज़ का उच्चारण आम तौर पर बेहतर है, उर्दू शब्दों का भी।
+GitHub gets only the first 120 lines, faults first. Share sends them all. | गिटहब पर केवल पहली 120 पंक्तियाँ जाती हैं, ख़राबियाँ सबसे पहले। “भेजिए” से सब जाती हैं।
+Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know. | लगभग दस मिनट देखिए, शुरू से या जहाँ छोड़ा था वहाँ से। ध्यान दीजिए कि कौन बोल रहा है, अपने बारे में क्या बताता है, और कौन सा शब्द आपके लिए नया था।
+Everyday speech is mostly the same. The difference is in some of the words, and in the writing. | रोज़ की बोलचाल लगभग एक ही है। फ़र्क़ कुछ शब्दों का है, और लिखावट का।
+Five quick questions about your level, your reading and your interests, and Today will suit you better. | आपके स्तर, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज का अभ्यास आपके हिसाब से होगा।
+Words you already know by ear, a few letters at a time. No reading needed to start. | जो शब्द सुनकर पहचानते हैं, उन्हें पहचानना, हर बार दो-चार अक्षर। शुरू करने के लिए पढ़ना आना ज़रूरी नहीं।
+The same story three times, so that it comes more easily. | एक ही बात तीन बार, ताकि बोलना आसान हो जाए।
+Nobody says this in the recordings on your phone. Download more in the Library to hear more words. | आपके फ़ोन की रिकॉर्डिंग में यह शब्द कोई नहीं बोलता। लाइब्रेरी से और रिकॉर्डिंग डाउनलोड कीजिए, तो ज़्यादा शब्द सुन सकेंगे।
+Your answers are sent as you practise, and the ones people like come first. | अभ्यास करते समय आपके जवाब भेजे जाते हैं, और जो रिकॉर्डिंग लोगों को अच्छी लगें वे पहले आती हैं।
+Never your voice, your sentences, your name or your other practice. | आपकी आवाज़, आपके वाक्य, आपका नाम या बाक़ी अभ्यास कभी नहीं।
+Press and hold any word to keep it, or to hear other people say it. | कोई शब्द दबाए रखिए: उसे सहेज लीजिए, या सुनिए कि दूसरे लोग उसे कैसे बोलते हैं।
+Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day. | रिकॉर्डिंग, कहानी या वाक्य में कोई शब्द दबाए रखिए, और “यह शब्द सहेज लें” चुनिए। अगले दिन से वह “अभ्यास” में वापस आएगा।
+Press and hold any word in a recording, and choose Keep this word. It will come back in Recall from the next day. | रिकॉर्डिंग में कोई शब्द दबाए रखिए, और “यह शब्द सहेज लें” चुनिए। अगले दिन से वह “अभ्यास” में वापस आएगा।
+Press and hold any word, in a recording, a story or a conversation, and choose Keep this word. It will come back in Recall from the next day. | रिकॉर्डिंग, कहानी या बातचीत में कोई शब्द दबाए रखिए, और “यह शब्द सहेज लें” चुनिए। अगले दिन से वह “अभ्यास” में वापस आएगा।
+%d words you kept. They come back in Recall, a few a day. | आपके सहेजे हुए शब्द: %d। रोज़ कुछ शब्द “अभ्यास” में वापस आते हैं।
+Waiting: new cards are turned off. You can turn them on in My words. | अभी रुका है: नए कार्ड बंद हैं। आप उन्हें “मेरे शब्द” में चालू कर सकते हैं।
+The app has no meaning for this word on its own. This may help: | ऐप के पास अकेले इस शब्द का मतलब नहीं है। शायद इससे मदद मिले:
+The app has no meaning for this word yet. Guess from the line, or look it up. | ऐप के पास अभी इस शब्द का मतलब नहीं है। वाक्य से अंदाज़ा लगाइए, या कहीं और देख लीजिए।
+This opens outside Guftagu and passes on this one word. | यह गुफ़्तगू से बाहर खुलेगा, और केवल यही एक शब्द वहाँ जाएगा।
+Listen to the line you met it in. What does it mean there? | वह वाक्य सुनिए जिसमें यह शब्द मिला था। वहाँ इसका क्या मतलब है?
+Use this word to say something true about your own life. | इस शब्द से अपने जीवन की कोई सच्ची बात कहिए।
+Something you did this week, someone you know, or something you like. It comes back tomorrow in place of the line. | इस सप्ताह की कोई बात, कोई जानने वाला, या कोई पसंद की चीज़। कल पहले वाक्य की जगह आपका वाक्य आएगा।
+Once you know a word, using it about your own life helps it stay. | शब्द याद हो जाए तो उसे अपनी बात में इस्तेमाल कीजिए, फिर वह नहीं भूलता।
+Make a sentence | वाक्य बनाइए
+Remove this word | यह शब्द हटा दीजिए
+Remove this word? | यह शब्द हटा दें?
+Your meaning, your sentence and its recording go too. | आपका लिखा मतलब, आपका वाक्य और उसकी रिकॉर्डिंग भी हट जाएगी।
+A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on. | एक-दो मिनट काफ़ी हैं। कोई शब्द न आए तो बात किसी और तरह कहिए, या दूसरी तरह कहकर आगे बढ़िए।
+Your words, if they fit | आपके शब्द, अगर कहीं आ सकें
+Say a sentence, and the phone writes it | एक वाक्य बोलिए, फ़ोन लिख देगा
+Words I'm learning: | ये शब्द मैं सीख {रहा/रही} हूँ:
+Answer in simple, everyday language, with the words that Hindi and Urdu share. | आसान, रोज़मर्रा की भाषा में जवाब दीजिए, उन शब्दों में जो हिंदी और उर्दू दोनों में हैं।
+Don't turn everyday or local speech into bookish language. If people really say it that way, it's right. | रोज़मर्रा की या स्थानीय बोली को किताबी भाषा मत बनाइए। लोग सचमुच ऐसे बोलते हैं तो वह सही है।
+If one of the words I'm learning would have fitted, tell me where. | जो शब्द मैं सीख {रहा/रही} हूँ, उनमें से कोई कहीं ठीक बैठता हो तो बताइए कहाँ।
+Just the phrase | केवल वही वाक्य
+Use one of the phrases, or your own way of putting it. Then hear yourself back. | इनमें से कोई वाक्य लीजिए, या अपने ढंग से कहिए। फिर अपनी आवाज़ सुनिए।
+Every line has one thing in common. Listen for it. | हर वाक्य में एक बात एक जैसी है। सुनकर पहचानिए।
+Each line appears once you've heard it. | हर वाक्य सुनने के बाद लिखा हुआ आएगा।
+Line %d of %d | पंक्ति %d, कुल %d
+Tell it in your own words | अपने शब्दों में सुनाइए
+Ready to use, by subject | विषय के हिसाब से, बोलने को तैयार
+Things to talk about | बात करने के विषय
+One phrase is about to slip away. | एक वाक्य याद से निकलने वाला है।
+%d phrases are about to slip away. | %d वाक्य याद से निकलने वाले हैं।
+You can start right away. They arrive while you practise. | आप अभी शुरू कर सकते हैं। ये आपके अभ्यास के दौरान आती रहेंगी।
+It has words you're learning: %s. | इसमें वे शब्द हैं जो आप सीख रहे हैं: %s।
+Words you likely know | शब्द जो आप शायद जानते हैं
+Recordings with these words come up more often, so you hear them from other people too. | इन शब्दों वाली रिकॉर्डिंग ज़्यादा आती हैं, ताकि आप इन्हें और लोगों से भी सुनें।
+Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do. | किसी ऐसे व्यक्ति के साथ बैठिए जो यह भाषा बोलता हो: शिक्षक, दोस्त या रिश्तेदार। ऐप दोनों को बताती है कि क्या करना है।
+To practise again | इनका अभ्यास फिर कीजिए
+The app remembers which words you knew, and brings the others back. | ऐप याद रखती है कि कौन से शब्द आपको आते थे, और बाक़ी फिर लाती है।
+Some words | कुछ शब्द
+First words, with pictures | पहले शब्द, तस्वीरों के साथ
+More first words | कुछ और पहले शब्द
+Reading lessons are off until you pick a script above. | जब तक आप ऊपर कोई लिपि न चुनें, पढ़ने के पाठ बंद हैं।
+I'm new, or I only recognize a few greetings and words. | मैं नया हूँ, या केवल कुछ अभिवादन और शब्द पहचानता हूँ।
+Short stories, everyday dialogues, clear real clips, and core phrases. | छोटी कहानियाँ, रोज़मर्रा संवाद, साफ़ असली रिकॉर्डिंग, और ज़रूरी वाक्य।
+Short phrases from real phone calls | असली फ़ोन कॉल से छोटे वाक्य
+Your kept words in real lines | आपके सहेजे शब्द असली वाक्यों में

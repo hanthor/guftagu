@@ -48,14 +48,16 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** Written down in Devanagari by a person, with the Urdu script made by machine. In other downloads it is the other way round. */
                 val fromHindi: Boolean = false,
                 /** A short title of its own, for a downloaded recording; [title] is then only its topic. */ val name: Line? = null, val tags: Set<String> = emptySet(),
-                /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false) {
+                /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false,
+                /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
+                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "") {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
     internal var needed = 0
-    /** How many of the commonest words someone must know to catch 95% of this recording. Rarer words than those in [common] count as its size. */
+    /** How many of the commonest words someone must know to catch ~95% of this recording, tolerating one extra outlier on clips under 35 tokens. */
     fun need(common: Map<String, Int>): Int {
-        if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[((it.size * 95 + 99) / 100 - 1)] + 1 }
+        if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[needIndex(it.size)] + 1 }
         return needed
     }
     private var ranked: IntArray? = null
@@ -64,8 +66,14 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
     /** [need] for someone to whom some words are rarer or commoner than usual by [shift], as in [Lexicon.shift]. */
     internal fun need(common: Map<String, Int>, shift: FloatArray?): Int {
         val r = if (shift == null) null else ranks(common); if (r == null || r.isEmpty() || r.none { shift!![it] != 1f }) return need(common)
-        val l = FloatArray(r.size) { r[it] * shift!![r[it]] }; l.sort(); return l[(l.size * 95 + 99) / 100 - 1].toInt() + 1
+        val l = FloatArray(r.size) { r[it] * shift!![r[it]] }; l.sort(); return l[needIndex(l.size)].toInt() + 1
     }
+}
+
+private fun needIndex(size: Int): Int {
+    if (size < 8) return (size - 1).coerceAtLeast(0)
+    val skip = maxOf(1, size * 5 / 100) + if (size < 35) 1 else 0
+    return (size - 1 - skip).coerceAtLeast(0)
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
 data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
@@ -80,13 +88,14 @@ class Content(read: (String) -> String) {
     val language = Language.parse(read("language.txt"))
     /** A file written for the course, or nothing for a language that has none. */
     private val taught: (String) -> String = { if (language.course) read(it) else "" }
+    private val tryTaught: (String) -> String = { if (language.course) runCatching { read(it) }.getOrDefault("") else "" }
 
     val decks = blocks(taught("phrases.txt")).map { (h, body) ->
         Deck(h[0], h[1], h[2], h[3], body.map { l ->
             val p = cells(l)
             val whole = line(p.drop(1))
             // Couplets are set as two half-lines, broken at the comma.
-            Phrase(p[0], h[0], if (h[0] != "poetry") whole else whole.copy(
+            Phrase(p[0], h[0], if (h[0] != "poetry" && h[0] != "dohe") whole else whole.copy(
                 ur = whole.ur.replace("، ", "\n"), hi = whole.hi.replace(", ", "\n"), ro = whole.ro.replace(", ", "\n")))
         })
     }
@@ -137,8 +146,12 @@ class Content(read: (String) -> String) {
     /** Lines picked by hand from the recordings, to practise with. */
     val real = Real(taught("real.txt"))
 
-    /** How to make chai, to do, say and teach. Read when it is opened: the web version comes without it. */
-    val make by lazy { Make(read("make.txt")) }
+    /** Everyday procedural routines, to do, say and teach. Read when opened: the web version comes without them. */
+    val makes by lazy { Make.readAll(tryTaught("make.txt")) }
+    val make get() = makes.first()
+    fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
+    /** Four-panel wordless everyday situations for solo listening and sequencing. */
+    val strips by lazy { SoloStrip.readAll(tryTaught("strips.txt")) }
     /** The Library's drawings. */
     val art by lazy { Art(read("art.txt")) }
 
@@ -171,6 +184,14 @@ class Content(read: (String) -> String) {
 
     /** What the teacher says at each moment. */
     val teacher: Map<String, Line> = blocks(taught("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
+    /** Optional natural Hindi (spectrum 0..1) and shared Hindustani (spectrum 2) instructor lines. */
+    val teacherHi: Map<String, Line> = blocks(tryTaught("teacher_hi.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
+    val teacherBoth: Map<String, Line> = blocks(tryTaught("teacher_both.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
+    fun teacherFor(moment: String, spectrum: Int): Line = when {
+        spectrum <= 1 -> teacherHi[moment]
+        spectrum == 2 -> teacherBoth[moment]
+        else -> null
+    } ?: teacher.getValue(moment)
 
     /** The course: every phrase, conversation, story, speaking topic and built-in recording has its place in one unit. */
     val course = blocks(taught("course.txt")).mapIndexed { i, (h, body) ->
