@@ -67,7 +67,10 @@ To add or correct some:
 1. `python3 tools/library/titles.py show <folder of packs>` prints the recordings that have no title yet, with their words. Read each one and write its line.
    - **A title** is two to six words saying what this recording is about, in everyday language. If the transcript is unclear, keep it general. Never use a private person's name, number or address.
    - **Tags** can be several: `food home shopping family love work study health music film art travel city history language nature farming animals sport technology people faith politics caste law`. The interests in `Course.kt` are made of them.
-   - **Faith, politics, caste and law get a `!`** (`faith!`). Such a recording is listed and can be searched for, but never picked or suggested. [These are waiting](docs/recordings-to-check.md). Once a person has listened and is happy with it, they remove the `!`.
+   - **Faith, politics, caste and law get a `!`** (`faith!`). Such a recording is listed and can be searched for, but never picked or suggested. [These are waiting](docs/recordings-to-check.md). A person listens before the `!` comes off:
+     1. `python3 tools/library/titles.py listen <folder of packs> <out folder>` makes an offline page (`index.html`, for Firefox or Chrome) with each waiting recording's audio, transcript, title and tags. The listener chooses clear, or keep with a reason, and exports the decisions. Batches are fine.
+     2. `python3 tools/library/titles.py apply decisions.txt` removes the `!` from the cleared ones only, saves the reasons for the kept ones in `library/kept.txt`, raises the version if anything was cleared, and stamps `catalog.json`. A file with an unknown id, or a keep without a reason, changes nothing.
+     3. Run `titles.py waiting` as below, and commit the changed files.
 2. Raise the number in the first line of `titles.txt`.
 3. `python3 tools/library/titles.py check <folder of packs>` finds missing and badly formed lines.
 4. `python3 tools/library/titles.py stamp library/catalog.json` writes the new version and checksum into the list, and `titles.py waiting <folder of packs> docs/recordings-to-check.md` renews the list of those to check.
