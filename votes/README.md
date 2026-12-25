@@ -48,9 +48,22 @@ You need Node 22 and a free Cloudflare account. All of this is typed in this fol
 
 `src/scale.js` works this out once a day with item response theory: Andrich's rating scale model for how it felt, the Rasch model for the questions, and gentler signs for replays and for wanting to hear it again. A strong learner who struggles counts for much, and so does a struggling one who finds it easy. Each recording starts from what its words, speed and clearness measure (`known.py`), and moves only as far as the answers justify. The totals carry how far each has moved, in hundredths, and how many heard it.
 
-`npm test` checks it on made-up learners whose ability is known. They answer just as the model assumes, so real answers will do less well. The steps of the scale and the weights are set by hand; once there are some thousands of votes, estimate them.
+`npm test` checks it on made-up learners whose ability is known. They answer just as the model assumes, so real answers will do less well. The steps of the scale and the weights are set by hand; once there are some thousands of votes, estimate them (below).
 
 Recordings whose answers don't follow ability (at least 8 ratings of how it felt, still out of line with the single furthest one left out) keep the difficulty they were measured at, and are named in the Worker's log. Listen to those: they are more likely faulty or confusing than hard.
+
+## Estimating the weights
+
+`estimate.js` reads exported votes and estimates `STEP`, `HELP` and `SLOPE`, and the two starting points of the gentle signs, each beside its current value with how sure it is. It also checks whether another cut-off than `AGAIN` would say more, and how often chance alone puts a recording above the 1.8 at which it counts as odd. It recommends nothing from fewer than 1,000 votes, and changes nothing. Export outside this folder, then run it:
+
+```
+mkdir -p ~/guftagu-export
+for t in votes phones wishes measured; do npx wrangler d1 execute guftagu-votes --remote --json --command "SELECT * FROM $t" > ~/guftagu-export/$t.json; done
+node estimate.js ~/guftagu-export
+rm -r ~/guftagu-export
+```
+
+**Never commit the export or paste its rows anywhere:** it holds what each phone answered. Only the totals that the script prints are for sharing. Change `src/scale.js` by hand, if the estimates are clearly apart from today's values and `rhat` is below 1.1.
 
 ## Checking what people reported
 

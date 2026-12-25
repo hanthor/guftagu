@@ -12,12 +12,14 @@
  *
  * The scale is the app's own (Lexicon.chance): someone who knows N common words stands at 2·ln(N/1000).
  */
-const STEP = 1, HELP = 1.5, AGAIN = 3, SLOPE = 0.4;
+export const STEP = 1, HELP = 1.5, AGAIN = 3, SLOPE = 0.4;
+/** Above this, a recording's ratings are too far from what the scale expects. */
+export const ODD = 1.8;
 /** How far a learner may be from their level, and a recording from its measure, as standard deviations. */
-const LEARNER = 1, RECORDING = 0.8;
+export const LEARNER = 1, RECORDING = 0.8;
 const ROUNDS = 8;
 /** The words each level starts at, as in Ladder.START_WORDS; 0 is for someone who skipped the question. */
-const START = [2600, 800, 1500, 2600, 5000].map((w) => 2 * Math.log(w / 1000));
+export const START = [2600, 800, 1500, 2600, 5000].map((w) => 2 * Math.log(w / 1000));
 
 const E = Math.exp(STEP);
 const one = (d) => `(1 / (1 + EXP(-(${d}))))`;
