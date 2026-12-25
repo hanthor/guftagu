@@ -9,7 +9,7 @@ CORE = 'core/src/commonTest/kotlin/app/guftagu/'
 def texts(name, kinds, only=None):
     """The Urdu of every line in an asset file that starts with one of [kinds], in the blocks that start with [only]."""
     on, out = only is None, []
-    for l in (c.ROOT / 'app/src/main/assets' / name).read_text(encoding='utf8').splitlines():
+    for l in (c.ASSETS / name).read_text(encoding='utf8').splitlines():
         if l.startswith('#') and only:
             on = l.startswith(only)
         elif on and l[:1] in kinds:
@@ -55,11 +55,11 @@ def test_removing_a_line_says_which_tests_it_fails():
 
 def copy(tmp_path, monkeypatch):
     """The files the sheet is made from, in a folder of their own, for a test to change."""
-    for path in ('app/src/main/assets/real.txt', 'app/src/main/assets/make.txt', 'library/catalog.json', 'library/titles.txt', CORE + 'RealTest.kt', CORE + 'MakeTest.kt'):
+    for path in ('app/src/main/assets/languages/ur/real.txt', 'app/src/main/assets/languages/ur/make.txt', 'library/catalog.json', 'library/titles.txt', CORE + 'RealTest.kt', CORE + 'MakeTest.kt'):
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(c.ROOT / path, tmp_path / path)
     monkeypatch.setattr(c, 'ROOT', tmp_path)
-    monkeypatch.setattr(c, 'ASSETS', tmp_path / 'app/src/main/assets')
+    monkeypatch.setattr(c, 'ASSETS', tmp_path / 'app/src/main/assets/languages/ur')
 
     def want(test, pattern, *numbers):
         """Changes the numbers that [pattern]'s groups find in a core test."""

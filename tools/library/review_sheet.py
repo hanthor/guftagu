@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dictionary
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
+URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 TITLES = 'library/titles.txt'
 OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/dictionary/words.tsv'
 SAMPLE = 200

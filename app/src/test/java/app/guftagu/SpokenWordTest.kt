@@ -130,7 +130,7 @@ class SpokenWordTest {
     /** The files that come with the app, one for each published pack. */
     @Test fun shippedTimesAreWellFormed() {
         val offers = org.json.JSONObject(File("../library/catalog.json").readText()).getJSONArray("packs").let { a -> (0 until a.length()).associate { a.getJSONObject(it).run { getString("id") to getInt("clips") } } }
-        val files = File("src/main/assets/times").listFiles().orEmpty(); assertEquals(offers.keys, files.map { it.nameWithoutExtension }.toSet())
+        val files = File("src/main/assets/languages/ur/times").listFiles().orEmpty(); assertEquals(offers.keys, files.map { it.nameWithoutExtension }.toSet())
         var lines = 0; var timed = 0
         files.forEach { f -> val t = Times.parse(f.readText()); assertEquals(f.name, offers[f.nameWithoutExtension], t.size)
             t.values.flatten().forEach { r -> lines++; if (r.isNotEmpty()) timed++; assertTrue(r, r.all { it in '0'..'~' } && !r.endsWith('~')) } }

@@ -5,7 +5,7 @@ import kotlin.test.*
 
 class DictionaryTest {
     private fun root(name: String) = File("").absoluteFile.let { d -> if (File(d, name).exists()) File(d, name) else File(d.parentFile, name) }
-    private val text = root("app/src/main/assets/dictionary/words.tsv").readText()
+    private val text = root("app/src/main/assets/languages/ur/dictionary/words.tsv").readText()
     private val book = Dictionary(text)
     private val content = Content { testFiles.getValue(it) }
     private fun line(ur: String, hi: String) = Line(ur, hi, "", "")

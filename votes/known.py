@@ -21,7 +21,7 @@ def texts(folder):
 
 def measured(files):
     """Each recording's place on the scale of src/scale.js: the common words it takes, times what its speed and clearness add, as in Pace.strain in the app."""
-    pace = {l.split()[0]: l.split()[1:] for l in open(os.path.join(HERE, '../app/src/main/assets/pace.txt'), encoding='utf8') if l.strip()}
+    pace = {l.split()[0]: l.split()[1:] for l in open(os.path.join(HERE, '../app/src/main/assets/languages/ur/pace.txt'), encoding='utf8') if l.strip()}
     lines = {}
     for text in files:
         for l in text.splitlines():
@@ -37,7 +37,7 @@ def measured(files):
 
 if len(sys.argv) != 2:
     sys.exit(__doc__)
-text = open(os.path.join(HERE, '../app/src/main/assets/voices.txt'), encoding='utf8').read()
+text = open(os.path.join(HERE, '../app/src/main/assets/languages/ur/voices.txt'), encoding='utf8').read()
 built = sorted(c.id for c in readaloud.clips('built in', text))
 ids = sorted({c.id for c in readaloud.packs(sys.argv[1])} - set(built))
 if not ids:
