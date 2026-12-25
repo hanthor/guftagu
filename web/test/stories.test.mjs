@@ -3,11 +3,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { IPHONE, SMALL, packs, person, latin, begin, U } from './people.mjs'
 
-/** Gives the browser voices that say a word every [ms] and keep what they were asked to say. Chromium here has none of its own. */
+/** Gives the browser voices that say a word every [ms] and keep what they were asked to say. Chromium here has none of its own.
+ * A voice's fourth value is how it misbehaves: true never speaks, 'stalls' goes quiet after its first word, and 'plain' takes 200 ms a letter and tells of no words. */
 const speaks = (p, voices = [['Lekha', 'hi-IN', true]], ms = 25) => p.addInitScript(([voices, ms]) => {
   const all = voices.map(([name, lang, localService, dumb]) => ({ name, lang, localService, dumb, voiceURI: name })); let on = null; window.said = []
   const synth = { getVoices: () => all, get speaking() { return !!on }, pending: false, addEventListener() {}, cancel() { const u = on; on = null; u?.onerror?.({ error: 'interrupted' }) },
-    speak(u) { on = u; window.said.push([u.voice.name, u.text, u.pitch, u.rate]); if (u.voice.dumb) return setTimeout(() => { if (on === u) { on = null; u.onerror({ error: 'synthesis-failed' }) } }, 20)
+    speak(u) { on = u; window.said.push([u.voice.name, u.text, u.pitch, u.rate]); if (u.voice.dumb === true) return setTimeout(() => { if (on === u) { on = null; u.onerror({ error: 'synthesis-failed' }) } }, 20)
+      if (u.voice.dumb === 'plain') return setTimeout(() => { if (on !== u) return; u.onstart?.({}); setTimeout(() => { if (on === u) { on = null; u.onend?.({}) } }, u.text.length * 200 / u.rate) }, 5)
+      if (u.voice.dumb === 'stalls') return setTimeout(() => { if (on !== u) return; u.onstart?.({}); u.onboundary?.({ name: 'word', charIndex: 0 }) }, 5)
       setTimeout(async () => { if (on !== u) return; u.onstart?.({}); for (const m of u.text.matchAll(/\S+/g)) { u.onboundary?.({ name: 'word', charIndex: m.index }); await new Promise(ok => setTimeout(ok, window.pace ?? ms)); if (on !== u) return } on = null; u.onend?.({}) }, 5) } }
   Object.defineProperty(window, 'speechSynthesis', { value: synth }); window.SpeechSynthesisUtterance = function (text) { this.text = text }
 }, [voices, ms])
@@ -66,6 +69,28 @@ test('a voice that never speaks gives way to another, and one that works online 
   const p = await person(t); await speaks(p, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.goto(U + '/story/nawab'); await p.tap1('Play the story'); await p.getByText('Sentence 1 of 7').waitFor(); assert.deepEqual(await p.evaluate(() => window.said.slice(0, 2).map(s => s[0])), ['Dumb', 'Far'])
   await p.tap1('Now read it'); await p.getByText(/voice works online/).waitFor()
   const q = await person(t); await speaks(q, [['Dumb', 'hi-IN', true, true]]); await q.goto(U + '/story/nawab'); await q.tap1('Play the story'); await q.getByText("The voice didn't play. You can read it instead.").waitFor(); await q.tap1('Now read it'); await q.locator('.say').first().waitFor()
+})
+
+test('a voice that goes quiet partway is given up, and can be tried again', async t => {
+  const p = await person(t); await p.clock.install(); await speaks(p, [['Dies', 'hi-IN', true, 'stalls'], ['Lekha', 'hi-IN', true]]); await p.goto(U + '/story/nawab'); await p.tap1('Play the story'); await p.getByText('Sentence 1 of 7').waitFor()
+  await p.clock.runFor(120_000); assert.deepEqual(await p.evaluate(() => window.said.slice(0, 2).map(s => s[0])), ['Dies', 'Lekha'])
+  const q = await person(t); await q.clock.install(); await speaks(q, [['Dies', 'hi-IN', true, 'stalls']]); await q.goto(U + '/story/nawab'); await q.tap1('Play the story'); await q.getByText('Sentence 1 of 7').waitFor()
+  await q.clock.runFor(120_000); await q.getByText("The voice didn't play. You can read it instead.").waitFor(); await q.tap1('Play the story'); await q.getByText('Sentence 1 of 7').waitFor()
+})
+
+test('a slow voice that tells of no words is not cut off in a long line', async t => {
+  const p = await person(t); await p.clock.install(); await speaks(p, [['Slow', 'hi-IN', true, 'plain'], ['Lekha', 'hi-IN', true]]); await p.goto(U + '/story/nawab'); await p.tap1('Slower'); await p.getByText('Sentence 1 of 7').waitFor()
+  const [, text, , rate] = await p.evaluate(() => window.said[0]), takes = text.length * 200 / rate; assert.ok(takes > 8000, 'longer than the wait for a voice to start')
+  await p.clock.runFor(takes + 1000); await p.getByText('Sentence 2 of 7').waitFor(); assert.deepEqual(await p.evaluate(() => window.said.map(s => s[0])), ['Slow', 'Slow'])
+})
+
+test('each speaker gets the Urdu voice that suits them', async t => {
+  const uzma = 'Microsoft Uzma Online (Natural) - Urdu (Pakistan)', asad = 'Microsoft Asad Online (Natural) - Urdu (Pakistan)', salman = 'Microsoft Salman Online (Natural) - Urdu (India)'
+  for (const [voices, want] of [[[uzma, asad], [[asad, 1], [uzma, 1]]], [[uzma, salman], [[salman, 1], [uzma, 1]]], [[salman], [[salman, 1], [salman, 1.25]]]]) {
+    const p = await person(t, SCREEN); await speaks(p, voices.map(n => [n, 'ur-PK', true])); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByRole('button', { name: 'karti hoon' }).click()
+    await p.goto(U + '/talk/mehmaan'); await p.waitForFunction(() => window.said.length === 1); await p.tap1("I've said it. Show replies"); await p.locator('button.reply').first().click(); await p.waitForFunction(() => window.said.length === 2)
+    assert.deepEqual(await p.evaluate(() => window.said.map(s => [s[0], s[2]])), want, voices.join())
+  }
 })
 
 test('the search finds stories and conversations too', { skip: !packs }, async t => {

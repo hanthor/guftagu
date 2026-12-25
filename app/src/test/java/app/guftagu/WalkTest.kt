@@ -155,7 +155,9 @@ class WalkTest {
         val start = if (can(t("Start today's practice"))) t("Start today's practice") else t("Carry on: %d left").substringBefore("%d")
         tap(start)
         var i = 0
-        while (true) { assertTrue("the day never ends", i++ < 9)
+        while (true) { assertTrue("the day never ends", i++ < 16)
+            // These have walks of their own, in RoundTest, TellTest and LifeTest.
+            while (can(t("Something else instead")) && app.store.offer!!.items.first { !Guide.done(app.content, app.store, it) }.kind in setOf(Act.VOICES, Act.RETELL, Act.LIFE, Act.ASK)) tap(t("Something else instead"))
             if (can(t("Continue")) || can(t("Begin"))) { look("day-between", i == 2); if (can(t("Finish"))) break; tap(if (can(t("Continue"))) t("Continue") else t("Begin")) }
             if (has(t("That's today's practice.")) && can(t("Finish"))) break
             when {

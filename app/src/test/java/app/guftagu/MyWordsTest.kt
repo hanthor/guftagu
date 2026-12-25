@@ -55,7 +55,7 @@ class MyWordsTest {
     }
     /** Goes through Recall until the kept word's card, passing over phrases. */
     private fun recallToWord() {
-        tap("Recall"); var n = 0
+        ui.activityRule.scenario.recreate(); ui.waitForIdle(); tap("Recall"); var n = 0
         while (!has("A word you kept")) { assertTrue(n++ < 60); tap(if (has("Show meaning")) "Show meaning" else "Show the answer"); tap("Good") }
         ui.waitUntil(5000) { !has("One moment…") }
     }
