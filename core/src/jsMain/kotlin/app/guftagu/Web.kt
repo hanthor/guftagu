@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalJsExport::class)
 package app.guftagu
 
+import app.guftagu.Reading.plain
 import kotlin.js.json
 
 private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en)
@@ -101,6 +102,37 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun findTold(query: String): Array<Any?> = told.find(query).filter { it.doc.id.startsWith("story:") || it.doc.id.startsWith("talk:") }.data { json("kind" to it.doc.id.substringBefore(':'), "id" to it.doc.id.substringAfter(':'), "line" to it.line?.data()) }
     /** One of them for a list. */
     fun shown(kind: String, id: String): dynamic = if (kind == "talk") content.dialogues.find { it.id == id }?.let { card(it) } else content.allStories.find { it.id == id }?.let { card(it) }
+
+    // ---- Reading lessons. A script goes by its [Script.id].
+    private fun lessonsIn(script: String) = content.lessons.getValue(Script.entries.first { it.id == script })
+    /** The script to open with: the one [Reading.today] suggests. */
+    fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: Script.DEVANAGARI).id
+    fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
+    private fun Letter.shown() = if (sign) "◌$glyph" else glyph
+    /** A lesson, with its tasks that are answered by picking, or null. Writing by hand and spelling aren't on the web yet. */
+    fun lesson(script: String, index: Int): dynamic {
+        val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
+        val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
+        // The language of the script being learnt, and of what the learner already reads.
+        val written = if (s == Script.NASTALIQ) "ur" else "hi"; val plain = if (roman) "ro" else if (s == Script.NASTALIQ) "hi" else "ur"
+        fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
+            val piece = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
+            json("piece" to piece, "sound" to letter?.plain(roman)) })
+        val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
+        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE && it.kind != ReadTask.Kind.SPELL }.data { t ->
+            val w = t.word
+            val options = if (w == null) Reading.sounds(t.letter!!, lessons.flatMap { it.letters }).map { it.plain(roman) }
+                else Reading.lookAlikes(w, s, all).map { if (t.kind == ReadTask.Kind.READ) it.plain(s, roman) else it.written(s) }
+            json("kind" to t.kind.name, "face" to (w?.written(s) ?: t.letter!!.shown()), "right" to (if (w == null) t.letter!!.plain(roman) else if (t.kind == ReadTask.Kind.READ) w.plain(s, roman) else w.written(s)),
+                "options" to options.toTypedArray(), "word" to w?.let { word(it) })
+        }
+        return json("title" to tongue.say(l.title), "tip" to if (l.tip.isEmpty()) "" else tongue.say(l.tip), "written" to written, "plain" to plain,
+            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to if (x.desc.isEmpty()) "" else tongue.say(x.desc), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
+                "word" to l.words.firstOrNull { x.glyph in it.written(s) }?.let { word(it) }) },
+            "words" to l.words.data { word(it) }, "tasks" to tasks)
+    }
+    /** An answer about a word, as it's written. */
+    fun answered(written: String, right: Boolean) = store.scriptAnswer(written, right)
 
     // ---- Videos on YouTube.
     val terms = YouTube.TERMS
