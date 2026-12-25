@@ -54,6 +54,9 @@ tasks.named<Test>("jvmTest") {
     val app = rootProject.file("app/src/main")
     inputs.dir(app.resolve("assets")); inputs.dir(app.resolve("res/font"))
     systemProperty("app", app.path)
+    // The made-up second language, which core's tests keep.
+    val bn = rootProject.file("core/src/jvmTest/resources/languages/bn")
+    inputs.dir(bn); systemProperty("bn", bn.path)
 }
 // Where the content and the typefaces are. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
 tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {

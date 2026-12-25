@@ -122,7 +122,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
         }
         Panel {
             LookUp(env, found?.head?.line ?: word)
-            if (found != null) if (found.head.ours) Quiet("This entry was written for the app and nobody has checked it yet.") else if (s.settings.urduOnly) Quiet("The meanings come from Wiktionary.") else FromWiktionary()
+            // Only the course's language is known to take its meanings from the Hindi Wiktionary.
+            if (found != null) if (found.head.ours) Quiet("This entry was written for the app and nobody has checked it yet.") else if (env.course) { if (s.settings.urduOnly) Quiet("The meanings come from Wiktionary.") else FromWiktionary() }
         }
         ScriptPicker(s)
     }

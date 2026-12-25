@@ -47,8 +47,8 @@ private val KINDS = listOf(WORDS to "Words", VOICES to "Real voices", STORIES to
 val TRIES = "चाय बारिश शादी सफ़र बाज़ार दोस्त खाना गर्मी बचपन गाँव शहर मौसम किताब गाना फ़िल्म क्रिकेट डॉक्टर पैसा नौकरी कपड़ा घर सड़क नदी मेला".split(' ')
 
 /** The way to search, at the top of the Library. */
-@Composable fun SearchBar(open: () -> Unit) = Surface(open, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-    Row(Modifier.heightIn(min = 52.dp).padding(horizontal = 18.dp, vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Filled.Search, null); Text(tr("Search words, voices and stories"), style = MaterialTheme.typography.bodyLarge) }
+@Composable fun SearchBar(label: String, open: () -> Unit) = Surface(open, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+    Row(Modifier.heightIn(min = 52.dp).padding(horizontal = 18.dp, vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Filled.Search, null); Text(tr(label), style = MaterialTheme.typography.bodyLarge) }
 }
 
 /** One search through everything: what a word means, who says it, and where the app's own stories and phrases have it. */
@@ -115,10 +115,13 @@ private fun LazyListScope.before(env: Env, book: Dictionary?, ask: (String) -> U
         item("sought") { FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { s.sought.forEach { AssistChip({ ask(it) }, { Text(it) }, leadingIcon = { Icon(Icons.Filled.Search, null, Modifier.size(18.dp)) }) } } }
     }
     if (book != null) {
+        // The words offered are Hindi ones.
+        if (env.course) {
         item("try") { Text(tr("Hear how people say"), style = MaterialTheme.typography.titleMedium) }
         item("tries") {
             val words = remember(book, s.day()) { List(8) { TRIES[((s.day() * 8 + it) % TRIES.size).toInt()] }.map { book.find(Line("", it, "", ""))?.head?.line ?: Line(it, it, it, "") } }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { words.forEach { w -> SuggestionChip({ ask(env.short(w)) }, { Text(env.short(w), style = MaterialTheme.typography.bodyLarge) }) } }
+        }
         }
         val last = s.looked.mapNotNull { book.named(it) }
         if (last.isEmpty()) item("hint") { Quiet("Spell it the way it sounds. You can also press and hold any word in the app.") }

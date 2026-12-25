@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
             // A page starts afresh next time; the one beneath is as it was left.
             held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
         }
-        env.reminders = nudges != null
+        env.reminders = nudges != null && env.course
         env
     }
     val set = env.settings
@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.LayoutDirection
             arrived()
         }
         env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.part = MINE; held.removeState(trail); trail = "" } }
-        if (!set.welcomed) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
+        if (!set.welcomed && env.course) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
         else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
         else {
             BackHandler { env.back() }
@@ -113,7 +113,8 @@ import androidx.compose.ui.unit.LayoutDirection
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
-                NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
+                // Reading lessons are part of a course.
+                if (i != 1 || env.course) NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->
