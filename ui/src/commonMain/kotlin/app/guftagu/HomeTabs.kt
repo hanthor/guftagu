@@ -62,7 +62,7 @@ import androidx.compose.ui.unit.dp
                         Text("गुफ़्तगू", fontFamily = Mukta, fontSize = 34.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary); Urdu("گفتگو", 36, color = MaterialTheme.colorScheme.primary) }
                     Text(tr("Zabaan as people really speak it, in Lucknow and beyond: Hindi and Urdu alike, with recordings of real people."), style = MaterialTheme.typography.bodyLarge) }
                 Text(tr("How well do you speak now?"), style = MaterialTheme.typography.headlineSmall)
-                LEVELS.forEachIndexed { i, (name, sub) -> Pick(set.level == i + 1, name, sub) { answer { it.copy(level = i + 1, newPerDay = if (it.newPerDay in listOf(4, 8)) (if (i == 0) 4 else 8) else it.newPerDay) } } }
+                Levels(s)
                 Quiet("A first guess is enough. The app adjusts as you go.")
                 if (set.level == 1) Quiet("Guftagu is made for people who can already say a little. You can start here, but take a beginners' course alongside it.")
             }
@@ -116,6 +116,18 @@ import androidx.compose.ui.unit.dp
 }
 
 private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq first"), Triple("", "Both", "Whatever people really say"), Triple("hi", "More Hindi", "Its words, and Devanagari first"))
+
+/** The answers to how well someone speaks. Choosing one also sets how much is new each day, unless they chose that themselves. */
+@Composable private fun Levels(s: Store) = LEVELS.forEachIndexed { i, (name, sub) ->
+    Pick(s.settings.level == i + 1, name, sub) { s.update { it.copy(level = i + 1, newPerDay = if (it.newPerDay in listOf(4, 8)) (if (i == 0) 4 else 8) else it.newPerDay) } }
+}
+
+/** Without a course the other questions don't apply: only the level, and the place to hear most. */
+@Composable fun LevelScreen(env: Env) = Page(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", env) {
+    Text(tr("How well do you speak now?"), style = MaterialTheme.typography.headlineSmall)
+    Levels(env.store)
+    PlacePicker(env)
+}
 
 @Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
     Panel(Modifier.semantics { selected = on }, if (on) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
@@ -308,6 +320,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         Text(tr("Today"), style = MaterialTheme.typography.headlineMedium)
         Week(s)
         if (env.downloads.running) DownloadBar(env, open)
+        if (s.settings.level == 0) Entry("How well do you speak now?", null, "", false) { open("about") }
         val queue = Guide.queue(env.content, s); val new = queue.count { it.isNew }
         if (queue.isNotEmpty()) Entry("Recall", null, tr("%d to review, %d new", queue.size - new, new), false) { open("review") }
         val aim = remember(env.library, s.finished.toMap()) { env.aim }
@@ -413,6 +426,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         if (env.course) Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
+        else Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
         Panel {
             // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
             if (env.course || s.settings.urduOnly) UrduOnlySwitch(s)
@@ -474,6 +488,17 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             }, style = MaterialTheme.typography.bodyMedium)
             if (!env.settings.urduOnly) FromWiktionary()
         }
+        else listOfNotNull(env.content.language.recordings, env.content.language.words).takeIf { it.isNotEmpty() }?.let { from -> Panel {
+            Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
+            if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
+            else from.forEach { c ->
+                Text(c.text, style = MaterialTheme.typography.bodyMedium)
+                Row {
+                    TextButton({ runCatching { links.openUri(c.url) } }) { Text("Source") }
+                    TextButton({ runCatching { links.openUri(c.licenceUrl) } }) { Text("Licence") }
+                }
+            }
+        } }
     }
     if (report) AlertDialog({ report = false }, confirmButton = {
         TextButton({

@@ -62,7 +62,7 @@ import androidx.compose.ui.unit.LayoutDirection
                 when (route.substringBefore(':')) {
                     "review" -> ReviewScreen(env)
                     "day" -> DayScreen(env, go)
-                    "about" -> Welcome(env, first = false, done = env.back)
+                    "about" -> if (env.course) Welcome(env, first = false, done = env.back) else LevelScreen(env)
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                     "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
