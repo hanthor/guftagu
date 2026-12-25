@@ -265,3 +265,36 @@ test('the first visit is small, and quick on a slow phone line', async t => {
   t.diagnostic(`${Math.round(bytes / 1e3)} KB without sound, ${Math.round(sound / 1e3)} KB of sound; first question after ${asked} ms, first recording open after ${ready} ms, playing ${heard} ms after Play`); t.diagnostic(parts.map(x => x.join(' ')).join(', '))
   assert.ok(bytes < 1e6, `${bytes} bytes`); assert.ok(asked < 6000, `${asked} ms`)
 })
+
+test('a learner hears several people answer a question, records an answer and hears it back, and it goes nowhere', async t => {
+  const p = await person(t, { ...IPHONE, serviceWorkers: 'block' }), asked = []
+  // CI's one small pack has no question that several people answer, so three more are added here, who share the sound and the text of its one monologue.
+  const ask = readFileSync(join(TOP, 'app/src/main/assets/rounds.txt'), 'utf8').split('\n').find(l => l.startsWith('@ ')).slice(2), real = 'x1801274861'
+  const more = [['round1', 'Woman, 18-30'], ['round2', 'Man, 18-30'], ['round3', 'Woman, 30-45']]
+  const edit = (url, change) => p.context().route(url, async r => { const id = new URL(r.request().url()).pathname.match(/round\d/)?.[0], got = await r.fetch(id && { url: r.request().url().replace(id, real) }); await r.fulfill(change ? { response: got, body: change(await got.text(), id) } : { response: got }) })
+  await edit('**/a/index-*.txt', x => x + '%test|Test|urdu\n' + more.map(([id, who]) => `#${id}|1|1|Booking a cab|Lucknow|${who}|19.8\n?${id}|${ask}\n`).join(''))
+  await edit('**/t/round*.txt', (x, id) => x.replaceAll(real, id).replace('Woman, 18-30', new Map(more).get(id)).replace(/^#.*$/m, `$&\n@ ${ask} | ${ask}`))
+  await edit('**/audio/round*.ogg')
+  await begin(p, /^Very comfortable/)
+  await p.getByRole('link', { name: 'Back' }).click(); await p.getByRole('link', { name: /^One question, several voices/ }).click(); await p.shot('90-speaking')
+  await p.locator('main a.card').first().click(); await p.shot('91-question'); await p.tap1('Listen to the first')
+  let voices = 1
+  for (; ; voices++) {
+    await p.locator('.play button', { hasText: 'Play' }).waitFor(); assert.equal(await p.locator('.lines').count(), 0, 'no text before listening')
+    if (voices === 1) { await p.tap1('Show me the words'); await p.locator('.lines .say').first().waitFor(); await p.shot('92-voice') }
+    if (!await p.getByRole('button', { name: 'Next voice' }).count()) break
+    await p.tap1('Next voice')
+  }
+  assert.ok(voices >= 3 && voices <= 5, `${voices} voices`); await p.tap1("That's everyone")
+  const kept = () => p.evaluate(async () => JSON.stringify([Object.keys(localStorage), sessionStorage.length, (await indexedDB.databases()).length]))
+  const before = await kept(); p.context().on('request', r => asked.push(r.url()))
+  await p.tap1('Record my answer'); await p.getByRole('button', { name: 'Stop', exact: true }).waitFor(); await p.waitForTimeout(1200); await p.tap1('Stop')
+  const take = p.locator('audio'); await take.waitFor(); await p.shot('93-answer')
+  await take.evaluate(a => new Promise((ok, no) => { a.onended = ok; a.onerror = no; a.play().catch(no) }))
+  assert.ok(await take.evaluate(a => a.currentTime > .5), 'it played back')
+  assert.deepEqual(asked.filter(u => !u.startsWith('blob:')), [], 'nothing leaves the page'); assert.equal(await kept(), before)
+  // Leaving the page lets go of it.
+  const url = await take.getAttribute('src'); await p.evaluate(() => { window.gone = []; const was = URL.revokeObjectURL; URL.revokeObjectURL = u => { gone.push(u); was(u) } })
+  await p.getByRole('link', { name: 'Back' }).click(); await p.locator('main a.card').first().waitFor()
+  assert.deepEqual(await p.evaluate(() => gone), [url])
+})
