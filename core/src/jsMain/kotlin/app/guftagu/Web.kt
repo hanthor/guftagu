@@ -42,7 +42,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Takes in urdu.txt, which only No English and meanings need. */
     fun tongues(file: String) { words = Words(file) }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
-    fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed,
+    fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "app" to if (!urduOnly) "en" else if (appInHi) "hi" else "ur") }
     /** [level] from 1 to 4. */
     fun level(level: Int) = store.update { it.copy(level = level) }
@@ -52,6 +52,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun show(script: String, on: Boolean) { val n = when (script) { "ur" -> set.copy(showUr = on); "hi" -> set.copy(showHi = on); else -> set.copy(showRo = on) }; if (n.showUr || n.showHi || n.roman) store.update { n } }
     /** No English and no roman anywhere. */
     fun only(on: Boolean) = store.update { it.copy(urduOnly = on, showHi = it.showHi || on && !it.showUr, showRo = it.showRo || !on && !it.showUr && !it.showHi) }
+    /** Whether the learner speaks of themselves as a woman, for what they say in conversations. */
+    fun woman(on: Boolean) = store.update { it.copy(feminine = on) }
     fun welcomed() = store.update { it.copy(welcomed = true) }
 
     // ---- Progress.
@@ -62,6 +64,43 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun heard() = store.finished.keys.count { it.startsWith("clip:") }
     fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { store.finish("clip:$id"); store.rate(id, Felt.entries.find { it.name == felt }, right, asked, plays) }
     fun time(seconds: Int) = store.addTime(seconds)
+
+    // ---- Stories and conversations.
+    /** Takes in tales.txt, the longer stories. */
+    fun tales(file: String) = content.tales(file)
+    fun hasTales() = content.tales.isNotEmpty()
+    private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = ""): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
+        "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to picture("$kind:$id"))
+    private fun picture(item: String) = item.substringAfter(':').let { id -> if (content.tales.any { "story:${it.id}" == item }) "cover-$id" else Art.of(item) }
+    private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null) "" else tongue.say("Sentences: %d", s.lines.size))
+    private fun card(d: Dialogue) = card("talk", d.id, d.title, d.ur, d.sub)
+    /** The app's own stories. */
+    fun stories() = content.stories.data { card(it) }
+    /** Those from Pratham Books, the easiest first. */
+    fun longer() = content.tales.data { card(it) }
+    fun talks() = content.dialogues.data { card(it) }
+    /** A story to hear, read and answer questions on, or null. */
+    fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
+        return json("card" to card(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
+            "questions" to s.questions.data { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) },
+            "credit" to s.credit?.run { json("author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
+    /** A conversation, with what the learner could say each time, in the forms for a man or a woman. [man] is the other person. The replies are shuffled; "+" is the best, "~" will do and "-" misses. */
+    fun talk(id: String): dynamic { val d = content.dialogues.find { it.id == id } ?: return null
+        fun Line.said() = forSpeaker(set.feminine)
+        return json("card" to card(d), "man" to d.man, "turns" to d.turns.data { t -> json("partner" to t.partner.said().data(), "goal" to tongue.say(t.goal), "best" to t.best.line.said().data(),
+            "replies" to t.replies.shuffled().data { json("q" to it.quality.toString(), "line" to it.line.said().data(), "note" to it.line.note) }) }) }
+    /** [kind] is story or talk. */
+    fun finished(kind: String, id: String) = store.finish("$kind:$id")
+    /** Where each word of [line] stands in every script, by the characters from which a voice says it in [script], "hi" or "ur". */
+    fun spots(line: dynamic, script: String): Array<Any?> { val l = line(line); val spoken = if (script == "hi") l.hi else l.ur; val at = Follow.words(spoken)
+        val (ur, hi, ro) = listOf(l.ur, l.hi, l.ro).map { Follow.map(spoken, it) }
+        fun mark(r: IntRange?) = r?.let { arrayOf(it.first, it.last + 1) }
+        return at.indices.toList().data { i -> json("from" to at[i].first, "to" to (at.getOrNull(i + 1)?.first ?: spoken.length + 1), "ur" to mark(ur.getOrNull(i)), "hi" to mark(hi.getOrNull(i)), "ro" to mark(ro.getOrNull(i))) } }
+    private val told by lazy { Search.own(content, set.feminine) }
+    /** Stories and conversations whose title or words hold [query], each with the line it was found in, if any. */
+    fun findTold(query: String): Array<Any?> = told.find(query).filter { it.doc.id.startsWith("story:") || it.doc.id.startsWith("talk:") }.data { json("kind" to it.doc.id.substringBefore(':'), "id" to it.doc.id.substringAfter(':'), "line" to it.line?.data()) }
+    /** One of them for a list. */
+    fun shown(kind: String, id: String): dynamic = if (kind == "talk") content.dialogues.find { it.id == id }?.let { card(it) } else content.allStories.find { it.id == id }?.let { card(it) }
 
     // ---- Videos on YouTube.
     val terms = YouTube.TERMS
@@ -175,6 +214,12 @@ fun lines(clips: String, common: String, bytes: (String) -> Int): Array<String> 
 /** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */
 @JsExport
 fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) -> id to rows.joinToString("") { "~$it\n" } }.toTypedArray())
+
+/** For building the web version: the app's drawings as SVG pictures, by name. */
+@JsExport
+fun drawings(art: String): dynamic { fun hex(c: Long) = "#" + (c and 0xFFFFFF).toString(16).padStart(6, '0')
+    return json(*Art(art).pictures.map { (name, p) -> name to """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><path fill="${hex(p.back)}" d="M0 0h120v80H0z"/>""" + p.shapes.joinToString("") { s ->
+        if (s.width == 0f) """<path fill="${hex(s.color)}" d="${s.path}"/>""" else """<path fill="none" stroke="${hex(s.color)}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round" d="${s.path}"/>""" } + "</svg>" }.toTypedArray()) }
 
 /** The levels a learner can choose from, with what each can do. */
 @JsExport

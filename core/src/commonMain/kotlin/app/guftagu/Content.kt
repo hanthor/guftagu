@@ -126,7 +126,10 @@ class Content(read: (String) -> String) {
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
     /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
-    val tales = stories(read("tales.txt")).sortedBy { it.load(common) }
+    var tales = ordered(read("tales.txt")); private set
+    /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
+    fun tales(text: String) { tales = ordered(text) }
+    private fun ordered(text: String) = stories(text).sortedBy { it.load(common) }
     val allStories get() = stories + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */

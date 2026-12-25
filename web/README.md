@@ -2,13 +2,14 @@
 
 A small version of Guftagu that opens from a link on any phone or laptop, with nothing to install. People can also add it to their Home Screen and use it offline. It is a first try for newcomers, and something for iPhones until there is [an iPhone app](../docs/iphone-epic.md).
 
-**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along with each word marked as it's said, any word in other people's sentences, themes, search in any script, keeping recordings for offline, clips kept from YouTube videos, and backups in the Android app's format. **It leaves out** reminders, recall, reading lessons, conversations, stories, speech checking and votes. One card on the first page says so, with a link to the Android app.
+**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along with each word marked as it's said, any word in other people's sentences, themes, search in any script, stories to hear and read, conversations in which you take one side, keeping recordings for offline, clips kept from YouTube videos, and backups in the Android app's format. **It leaves out** reminders, recall, reading lessons, speech checking, speaking tasks and votes. One card on the first page says so, with a link to the Android app.
 
 ## How it's made
 
 - **The rules are the app's own.** `../core` is compiled to JavaScript, and `core/src/jsMain/kotlin/app/guftagu/Web.kt` is the thin layer the page talks to. What to offer, how hard a recording is, titles, search, examples, No English and backups are the same code as on the phones.
-- **The pages are plain.** `src/` is HTML, CSS and a few scripts, with no framework. `app.js` has the screens, `player.js` the sound, `offline.js` and `sw.js` offline use, and `finder.js` searches all the recordings' text beside the page.
+- **The pages are plain.** `src/` is HTML, CSS and a few scripts, with no framework. `app.js` has the screens, `player.js` the sound of recordings, `voice.js` the browser's own voice, `offline.js` and `sw.js` offline use, and `finder.js` searches all the recordings' text beside the page.
 - **Word times** come from the app's `times.txt` and `times/`. `build.mjs` adds those of a downloaded recording to its text in `t/`, about 115 bytes each, so they are fetched, kept for offline and removed with it. Those of the app's own recordings, 2 KB in all, come with the app's texts. `Web.words` says when each word is said and where it stands in each script, and `follow()` in `app.js` marks it. A line without times lights up whole. [How they're made](../LIBRARY.md#how-word-times-are-made-and-when-theyre-not-trusted).
+- **Stories and conversations** have no recordings, so `voice.js` has the browser read them, as the phone does in the Android app: its Hindi voice if it has one, or else its Urdu one, and one on the device before one that works online. The page says so when only an online voice is there, because that one sends the sentence to the browser's maker. Without any voice, the text is there to read. The longer stories (`tales.txt`) and their covers are fetched only once someone opens or searches for one, and `build.mjs` turns the app's drawings into SVG files.
 - **Every text on screen** is a line in `app/src/main/assets/urdu.txt`, as in the app. The build stops if one is missing.
 - **Fonts** are cut down from the app's by `fonts.py`. A test draws every word with both and compares them.
 - **Only one thing comes from anywhere else:** a YouTube video that someone taps to play. `tube.js` puts YouTube's player in a frame from youtube-nocookie.com, the only outside address `src/_headers` allows. None of YouTube's code runs in our page. The two send each other the messages that YouTube's own script uses, which YouTube doesn't document, so if the buttons for clips ever stop working, look there first. The page itself has no cookies and no analytics.
@@ -27,7 +28,7 @@ Needs JDK 21, Gradle and Node 22. In the main folder, then here:
     node build.mjs --few                # with whichever packs are in ../dist
     npm start                           # http://127.0.0.1:8790
 
-`npm test` goes through it in Chromium as learners would: with English, only Hindi, only Urdu, offline, by keyboard, with large text, and with a backup from the Android app. If it has no browser yet, run `npx playwright install chromium` once. `SHOTS=shots npm test` keeps a picture of each screen. It doesn't cover Safari: try a real iPhone before telling people about it.
+`npm test` goes through it in Chromium as learners would (`web.test.mjs`, and `stories.test.mjs` with a stand-in for the browser's voice, since Chromium has none there): with English, only Hindi, only Urdu, offline, by keyboard, with large text, and with a backup from the Android app. If it has no browser yet, run `npx playwright install chromium` once. `SHOTS=shots npm test` keeps a picture of each screen. It doesn't cover Safari or any real voice: try a real iPhone before telling people about it.
 
 ## Put it online
 

@@ -45,6 +45,15 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }
 .card .fit { color: var(--second); font-size: .9375rem; } .card[aria-disabled=true] { opacity: .55; }
+/* Stories and conversations. */
+.tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .75rem; } .tiles li { display: flex; } .tile { flex: 1; min-width: 0; overflow: hidden; }
+.tile img, .front img { display: block; border-radius: 12px; object-fit: cover; aspect-ratio: 3 / 2; width: 100%; background: var(--track); margin-bottom: .375rem; } .tile.cover img { aspect-ratio: 1; }
+.tile [lang=ur] { text-align: right; } .front { align-self: center; width: min(100%, 20rem); } .front.cover { width: min(100%, 16rem); } .front.cover img { aspect-ratio: 1; }
+.name { text-align: center; color: var(--primary); font-size: 1.75rem; }
+.card.pic { flex-direction: row; gap: .75rem; align-items: flex-start; } .card.pic > span { flex: 1; min-width: 0; } .card.pic > span > .quiet { display: block; } .card.pic img { width: 4.5rem; aspect-ratio: 1; object-fit: cover; border-radius: 12px; flex: none; }
+.reply { border-radius: 18px; display: flex; flex-direction: column; align-items: stretch; gap: .5rem; } .reply.fine { background: var(--card); } .reply .tonal { align-self: flex-start; border: 1px solid var(--edge); } .panel > .tonal { align-self: flex-start; }
+.say.mine { margin-inline-start: 1.5rem; background: var(--primary-soft); color: var(--on-primary-soft); } .say.mine.now { background: var(--second-soft); color: var(--on-second-soft); } .say.mute { padding-inline-start: 1rem; }
+.asks .w { cursor: pointer; }
 .list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
 button, .button { font: inherit; cursor: pointer; color: var(--primary); background: none; border: 0; border-radius: 16px; min-height: 3rem; padding: .375rem 1rem; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; text-align: center; }
 html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }

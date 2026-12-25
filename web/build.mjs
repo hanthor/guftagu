@@ -16,14 +16,14 @@ const html = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 
 const CORE = join(TOP, 'core/build/compileSync/js/main/productionExecutable/kotlin/guftagu-core.mjs')
 if (!existsSync(CORE)) die('Build the shared code first: gradle :core:compileProductionExecutableKotlinJs')
-rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'audio']) mkdirSync(join(OUT, d), { recursive: true })
+rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'story', 'talk', 'audio']) mkdirSync(join(OUT, d), { recursive: true })
 /** Writes a file under a name that changes with its content, so that browsers can keep it for good. */
 const A = {}
 function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).slice(0, 10)}.${ext}`; writeFileSync(join(OUT, p), data); A[key] = p; return p }
 const bundle = async (entry, define = {}) => (await build({ ...typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }, bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari15'], legalComments: 'none', define, nodePaths: [join(HERE, 'node_modules')], logLevel: 'error',
   plugins: [{ name: 'core', setup: b => b.onResolve({ filter: /^core$/ }, () => ({ path: A.core, external: true })) }] })).outputFiles[0].contents
 put('core', 'js', await bundle(CORE))
-const { lines, levels, beats, Web } = await import(join(OUT, A.core))
+const { lines, levels, beats, drawings, Web } = await import(join(OUT, A.core))
 
 // ---- The packs: their recordings' sound, their text one by one and all together, and an index with neither.
 /** The files in a zip. */
@@ -67,7 +67,11 @@ put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
 const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times'].map(f => [f + '.txt', asset(f + '.txt')]))
-put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv'))
+put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv')); put('tales', 'txt', asset('tales.txt'))
+const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.tales(asset('tales.txt'))
+// The app's drawings, and the covers of the longer stories.
+const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.longer(), ...web.talks()]
+for (const p of new Set(['stories', 'talks', ...told.map(c => c.pic)])) PICS[p] = p.startsWith('cover-') ? put(p, 'jpg', readFileSync(join(ASSETS, `covers/${p.slice(6)}.jpg`))) : put('art-' + p, 'svg', drawn[p])
 
 // ---- Styles, fonts and scripts.
 let css = src('app.css')
@@ -78,16 +82,16 @@ const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') &
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
 const EARLY = Object.fromEntries([...said(early), ...levels().flat()].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'all', 'dict']
+const files = ['core', 'content', 'index', 'titles', 'urdu', 'all', 'dict', 'tales']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PICS: JSON.stringify(PICS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
-const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all' && k !== 'dict').map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
+const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all' && k !== 'dict' && !/^(art|cover)-/.test(k)).map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
 
 // ---- One page for each address, all alike but for what a shared link shows.
-const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}), shell = src('index.html')
+const shell = src('index.html')
 const ABOUT = 'Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account.'
 const preload = [A.app, ...['content', 'index', 'titles'].map(f => A[f])].slice(1).map(f => `<link rel="preload" href="${f}" as="fetch" crossorigin>`).join('\n')
 function page(file, path, title, about, heading = title) {
@@ -97,6 +101,8 @@ function page(file, path, title, about, heading = title) {
 page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'Guftagu')
 page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Settings · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
+page('stories.html', '/stories', 'Stories · Guftagu', 'Short stories in everyday Hindi and Urdu, to hear and to read. Tap any word for its meaning.', 'Stories'); page('talks.html', '/talks', 'Conversations · Guftagu', 'Take one side of a conversation in Hindi and Urdu, and see how your reply compares.', 'Conversations')
+for (const c of told) page(`${c.kind}/${c.id}.html`, `/${c.kind}/${c.id}`, `${c.title} · Guftagu`, `${c.sub.replace(/[.]$/, '')}. ${c.kind === 'story' ? 'A story to hear and read in Hindi and Urdu, with any word a tap away from its meaning.' : 'A conversation in Hindi and Urdu, in which you take one side.'}`, c.title)
 const ids = [...own, ...texts.keys()]
 for (const id of ids) { const r = web.row(id), who = r.who.replace(/[\u2066\u2069]/g, ''); page(`r/${id}.html`, `/r/${id}`, `${r.name} · Guftagu`, `${r.own ? r.place : `${who}, ${r.place}`} (${r.time}). Listen to a real person, answer a question or two, then read along in Urdu, Hindi or English letters.`, r.name) }
 
