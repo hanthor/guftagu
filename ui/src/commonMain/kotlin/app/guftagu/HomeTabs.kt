@@ -432,8 +432,9 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
             } else if (Voice.bengali(env.content.language.voices)) {
                 Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
-                VoiceInUse(env)
-                if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
+                // Today has no help without a course, so a voice that didn't play gets it here, and isn't said to be in use.
+                if (!env.speaker.silent) VoiceInUse(env)
+                if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
             }
         }
         if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }

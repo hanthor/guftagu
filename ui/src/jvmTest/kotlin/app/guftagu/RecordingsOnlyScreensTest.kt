@@ -97,6 +97,29 @@ class RecordingsOnlyScreensTest {
         absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "voice yet")
     }
 
+    /** A Bengali voice the phone claims to have, which then didn't play. */
+    private val unplayed = object : Speaking by Mute { override val voice = Voice.BENGALI; override val available = true; override val silent = true }
+
+    @Test fun `settings offer help when the Bengali voice did not play`() = runComposeUiTest {
+        speaker = unplayed
+        open()
+        tap("Progress")
+        onNodeWithText("The voice isn't ready").assertExists()
+        onNodeWithText("Install the Bengali voice", substring = true).assertExists()
+        onNodeWithText("Check again").assertExists()
+        absent("Using the phone's", "Urdu or Hindi", "Hindi (or Urdu)")
+    }
+
+    @Test fun `a Bengali line that did not play points to the Progress tab`() = runComposeUiTest {
+        speaker = unplayed
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
+        tap("porikkha")
+        onNodeWithText("install it from the Progress tab", substring = true).assertExists()
+        absent("Today tab")
+    }
+
     @Test fun `a recording is opened, heard through and a word looked up in it`() = runComposeUiTest {
         open()
         tap("Test recording")

@@ -757,6 +757,7 @@ No English and no roman letters anywhere | کہیں انگریزی نہیں، ر
 Urdu | اردو | اردو
 Back | واپس | वापस
 The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا آج والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या आज वाले सफ़हे से आवाज़ डालिए।
+The voice didn't play. It may still be downloading: connect to the internet, or install it from the Progress tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا ترقی والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या तरक़्क़ी वाले सफ़हे से आवाज़ डालिए।
 The voice didn't play. It may still be downloading: connect to the internet. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए।
 Listening… | سن رہے ہیں… | सुन रहे हैं…
 Check me | میری بولی پرکھیے | मेरी बोली परखिए
