@@ -100,6 +100,7 @@ class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
     /** An iPhone has no way to ask which apps know a word. */
     override fun lookUp(word: String): (() -> Unit)? = null
     override val voiceHelp get() = Prompts.VOICE
+    override val bengaliVoiceHelp get() = Prompts.VOICE_BENGALI
     override val voiceButton get() = Prompts.SETTINGS
     /** Voices are added in the phone's settings. An app may only open its own page there. */
     override fun installVoice() {

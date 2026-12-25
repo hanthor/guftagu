@@ -33,6 +33,40 @@ class SoundTest {
         assertEquals(man to 1.25f, Cast(listOf(man), urduFirst = false).of(false))
     }
 
+    private val bangla = listOf("bn-IN", "bn-BD")
+    private val tanisha = PhoneVoice("tanisha", "bn-IN", man = false, quality = 1)
+    private val bashkar = PhoneVoice("bashkar", "bn-BD", man = true, quality = 1)
+
+    @Test fun aBengaliLanguageIsReadByABengaliVoice() {
+        val cast = Cast(listOf(hindi, urdu, english, tanisha, bashkar), urduFirst = true, languages = bangla)
+        assertEquals(Voice.BENGALI, cast.voice)
+        assertEquals(tanisha to 1f, cast.of(false))
+        assertEquals(bashkar to 1f, cast.of(true))
+        assertEquals(tanisha to 0.75f, Cast(listOf(tanisha), urduFirst = false, languages = bangla).of(true))
+    }
+
+    @Test fun hindiAndUrduNeverStandInForBengali() {
+        val cast = Cast(listOf(hindi, urdu, english), urduFirst = false, languages = bangla)
+        assertEquals(Voice.NONE, cast.voice)
+        assertNull(cast.of(null)); assertNull(cast.of(true))
+        assertEquals(Voice.NONE, Cast(listOf(tanisha), urduFirst = false).voice)
+    }
+
+    @Test fun urduAndHindiAreChosenAsBeforeForTheirOwnLanguage() {
+        val languages = listOf("ur-IN", "ur-PK", "hi-IN")
+        assertEquals(Voice.HINDI, Cast(listOf(tanisha, urdu, hindi), urduFirst = false, languages = languages).voice)
+        assertEquals(Voice.URDU, Cast(listOf(tanisha, urdu, hindi), urduFirst = true, languages = languages).voice)
+        assertEquals(listOf(Voice.HINDI to "hi-IN", Voice.URDU to "ur-IN", Voice.URDU to "ur-PK"), Voice.wanted(languages, urduFirst = false))
+        assertEquals(listOf(Voice.URDU to "ur-IN", Voice.URDU to "ur-PK", Voice.HINDI to "hi-IN"), Voice.wanted(languages, urduFirst = true))
+        assertEquals(listOf(Voice.BENGALI to "bn-IN", Voice.BENGALI to "bn-BD"), Voice.wanted(bangla, urduFirst = true))
+    }
+
+    @Test fun eachVoiceIsGivenItsOwnScript() {
+        val line = Line("ur", "hi", "ro", "en")
+        assertEquals(listOf("hi", "ur", "ur"), listOf(Voice.HINDI, Voice.URDU, Voice.BENGALI).map { it.text(line) })
+        assertEquals(listOf(Voice.URDU, Voice.HINDI, Voice.BENGALI), Voice.entries.filter { it.reads })
+    }
+
     @Test fun listensInUrduWhereItCanAndElseInHindi() {
         assertEquals("ur-IN", hearing(listOf("en-GB", "hi-IN", "ur-IN")))
         assertEquals("hi-IN", hearing(listOf("en-GB", "hi_IN")))

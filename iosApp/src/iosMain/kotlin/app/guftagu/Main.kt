@@ -38,7 +38,7 @@ private object App {
     /** Votes on recordings. Nothing is sent until the learner says yes. */
     val post = phonePost(store)
     val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
-    val speaker = Speaker { store.settings.voice }
+    val speaker = Speaker(languages = { content.language.voices }) { store.settings.voice }
     val listener = Listener()
     val voiceNote = VoiceNote()
     val clips = ClipPlayer()

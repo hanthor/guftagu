@@ -80,6 +80,23 @@ class RecordingsOnlyScreensTest {
         absent("Phrases met", "A teacher who speaks", "I can already read", "Level, reading", "Reminders", "Hindi first", "Pratham")
     }
 
+    @Test fun `settings name the Bengali voice and how to get one`() = runComposeUiTest {
+        open()
+        tap("Progress")
+        onNodeWithText("No Bengali voice installed.").assertExists()
+        onNodeWithText("No Bengali voice yet").assertExists()
+        onNodeWithText("Install the Bengali voice", substring = true).assertExists()
+        absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "Hindi (or Urdu)")
+    }
+
+    @Test fun `settings say when the Bengali voice is in use`() = runComposeUiTest {
+        speaker = object : Speaking by Mute { override val voice = Voice.BENGALI; override val available = true }
+        open()
+        tap("Progress")
+        onNodeWithText("Using the phone's Bengali voice.").assertExists()
+        absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "voice yet")
+    }
+
     @Test fun `a recording is opened, heard through and a word looked up in it`() = runComposeUiTest {
         open()
         tap("Test recording")
