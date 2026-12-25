@@ -142,7 +142,9 @@ class Content(read: (String) -> String) {
     val art by lazy { Art(read("art.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
-    val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+    val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }
+        // Bengali lists are written by hand, so they're spelled as [words] spells; two spellings of a word are one word.
+        .map { if (it.any(Bengali::has)) words(it).joinToString(" ") else it }.distinct().mapIndexed { i, w -> w to i }.toMap()
 
     /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
     var tales = ordered(taught("tales.txt")); private set
@@ -188,10 +190,10 @@ class Content(read: (String) -> String) {
         fun words(ur: String): List<String> {
             // Read letter by letter, since looking a word up goes through every line of every recording.
             val out = ArrayList<String>(); val word = StringBuilder()
-            for (c in ur) when (c) {
+            for (c in Bengali.spell(ur)) when (c) {
                 in '\u064b'..'\u0655', '\u0670', '\u0640' -> {}   // vowel marks and stretched letters
                 '\u200c', '\u200d' -> if (!Bengali.joins(word.lastOrNull(), c) && word.isNotEmpty()) { out += word.toString(); word.clear() }
-                in '\u0980'..'\u09ff' -> if (Bengali.has(c)) word.append(Bengali.spell(c)) else if (word.isNotEmpty()) { out += word.toString(); word.clear() }
+                in '\u0980'..'\u09ff' -> if (Bengali.has(c)) word.append(c) else if (word.isNotEmpty()) { out += word.toString(); word.clear() }
                 '۔', '،', '؟', !in '\u0600'..'\u06ff' -> if (word.isNotEmpty()) { out += word.toString(); word.clear() }
                 'ي' -> word.append('ی'); 'ك' -> word.append('ک'); 'ۂ' -> word.append('ہ'); 'ۓ' -> word.append('ے')
                 else -> word.append(c)

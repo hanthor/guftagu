@@ -7,7 +7,9 @@ object Follow {
     private val GROUPS = listOf("kqकخقکخকখ", "gगغگগঘ", "cचछچচছ", "jzजझجذزضظজঝয", "tटठतथتطٹটঠতথৎ", "dडढदधدڈڑডঢদধ", "nनणंँنںনণঙঞংঁ", "pfपफپفপফ", "bबभبবভ", "mमمম", "rरرরৰ", "lलلল", "sशषसسشصثশষস")
     private val CLASS = GROUPS.flatMapIndexed { i, g -> g.map { it to 'a' + i } }.toMap()
     /** A word's consonants, alike in every script. */
-    private fun bones(w: String) = w.lowercase().mapNotNull { CLASS[it] }.joinToString("")
+    private fun bones(w: String) = sounded(w.lowercase()).mapNotNull { CLASS[it] }.joinToString("")
+    /** Bengali's dotted letters are not said as the letters under the dot: ড় and ঢ় are r, and য় is a glide, as y is, which counts for nothing. */
+    private fun sounded(w: String) = if (w.none(Bengali::has)) w else Bengali.spell(w).replace("\u09A1\u09BC", "র").replace("\u09A2\u09BC", "র").replace("\u09AF\u09BC", "")
     /** Where the words of [s] are, between the spaces. */
     internal fun words(s: String): List<IntRange> { val out = ArrayList<IntRange>(); var from = -1
         for (i in 0..s.length) if (i == s.length || s[i] == ' ' || s[i] in '\t'..'\r') { if (from >= 0) out += from until i; from = -1 } else if (from < 0) from = i
