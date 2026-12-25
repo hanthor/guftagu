@@ -29,11 +29,11 @@ One session now takes in stages 1 and 2: five pictures to point at, four things 
 - The helper may know no English at all, so their introduction, tips, buttons and thanks are in Hindi or Urdu too, never in the app's language.
 - **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
 
-After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word or talking about a picture has only **Next**. A step marked not yet comes back once, at the end. Only the first try counts towards what the learner knows.
+After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word or talking about a picture has only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
 
 ## Tips for the helper
 
-One at a time, when a kind of step first comes up:
+One at a time, each time the kind of step changes:
 
 - Meeting a word: take it easy, with a smile.
 - Pointing: speak at a normal speed, not word by word. Don't translate.

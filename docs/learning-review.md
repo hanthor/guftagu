@@ -70,7 +70,7 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
-**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, the level (3, in 1.25 and 1.26), and 7. What remains is still a plan.
+**Built in 1.8:** the level and some of the questions at the start (3, and part of 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, the level (3, in 1.25 and 1.26), and 7. What remains is still a plan.
 
 **Built after 1.8:** the library (8), the place to hear most (the rest of 5), and tags with several themes to a recording (6). What was built is noted under each.
 
@@ -134,6 +134,8 @@ Your instinct is right, and it needn't be over-engineered. Simple counting on th
 
 I found no good study of how first steps in an app affect who stays, so this part is judgement. Watch the opt-in figures.
 
+**Built in part:** the welcome asks how well you speak and which scripts you read (1), and tells true beginners that the app is for people who can already say a little (5). Still a plan: the placement clips (2), starting a step below their result (3) and bringing in one kind of practice a day (4). The first day instead offers something of each.
+
 ### 5. The speech around you
 
 Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean to Hindi should hear that. Two choices, asked at the start and changeable at any time:
@@ -182,7 +184,7 @@ Every recording already has one of 19 themes, taken from the question the speake
 | Love and marriage | 29 (46 minutes) | 4 |
 | Faith and festivals | none | 94 |
 
-An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but Today never offers them until a person has checked them: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
+An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but until a person has checked them Today never picks a new one; one you have already heard can come back: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
 
 ### 7. Tell me about your day
 
@@ -222,7 +224,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 |---|---|
 | 1. Better reasons, the reading-aloud check, opt-in votes (built) | Small, and the figures start building up |
 | 2. Tap a word and My words (built) | The biggest gap, and it feeds the levels |
-| 3. Levels, the gentle start, the speech around you, interests, and better picks (built) | Needs the word counts from 2 |
+| 3. Levels, the gentle start (in part), the speech around you, interests, and better picks (built, except as noted in section 4) | Needs the word counts from 2 |
 | 4. Library titles and sets (built) | Needs the levels |
 | 5. Tell me about your day (built) | Stands alone, and could come sooner |
 
