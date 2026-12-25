@@ -33,6 +33,13 @@ tasks.named<Test>("jvmTest") {
         .withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
+// The app's framework is linked, and its UI tests run, after :core's tests have freed their simulator. Neither after those failed, so that the log ends with why.
+tasks.matching { it.name == "linkDebugFrameworkIosSimulatorArm64" || it.name == "iosUiTest" }.configureEach {
+    mustRunAfter(":core:iosSimulatorShutdown")
+    val graph = gradle.taskGraph
+    onlyIf("The core tests didn't fail") { graph.allTasks.none { it.path == ":core:iosSimulatorArm64Test" && it.state.failure != null } }
+}
+
 // The real app's UI tests (iosAppUITests), on a simulator. The check on every push gets them after the :ui tests; see ui/build.gradle.kts.
 tasks.register<Exec>("iosUiTest") {
     val mac = System.getProperty("os.name").startsWith("Mac")

@@ -121,7 +121,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         fun Line.said() = forSpeaker(set.feminine)
         return json("card" to card(d), "man" to d.man, "turns" to d.turns.data { t -> json("partner" to t.partner.said().data(), "goal" to tongue.say(t.goal), "best" to t.best.line.said().data(),
             "replies" to t.replies.shuffled().data { json("q" to it.quality.toString(), "line" to it.line.said().data(), "note" to it.line.note) }) }) }
-    /** [kind] is story or talk. */
+    /** [kind] is story, talk, round or lines. */
     fun finished(kind: String, id: String) = store.finish("$kind:$id")
     /** Where each word of [line] stands in every script, by the characters from which a voice says it in [script], "hi" or "ur". */
     fun spots(line: dynamic, script: String): Array<Any?> { val l = line(line); val spoken = if (script == "hi") l.hi else l.ur; val at = Follow.words(spoken)
@@ -140,18 +140,22 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: if (set.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ).id
     fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
     private fun Letter.shown() = if (sign) "◌$glyph" else glyph
-    /** A lesson, with its tasks that are answered by picking, or null. Writing by hand and spelling aren't on the web yet. */
+    /** A lesson, with its tasks that are answered by picking or spelling, or null. Writing by hand isn't on the web yet. */
     fun lesson(script: String, index: Int): dynamic {
         val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
         val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
         // The language of the script being learnt, and of what the learner already reads.
         val written = if (s == Script.NASTALIQ) "ur" else "hi"; val plain = if (roman) "ro" else if (s == Script.NASTALIQ) "hi" else "ur"
+        // A vowel sign or mark on its own needs something to sit on.
+        fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
         fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
-            val piece = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
-            json("piece" to piece, "sound" to letter?.plain(roman)) })
+            json("piece" to piece(p), "sound" to letter?.plain(roman)) })
         val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
-        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE && it.kind != ReadTask.Kind.SPELL }.data { t ->
+        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE }.data { t ->
             val w = t.word
+            // Spelt from its pieces and two that don't belong.
+            if (t.kind == ReadTask.Kind.SPELL) return@data json("kind" to t.kind.name, "word" to word(w!!), "pieces" to Reading.pieces(w.written(s)).toTypedArray(),
+                "tiles" to Reading.tiles(w, lessons, l.index).data { json("piece" to it, "face" to piece(it)) })
             val options = if (w == null) Reading.sounds(t.letter!!, lessons.flatMap { it.letters }).map { it.plain(roman) }
                 else Reading.lookAlikes(w, s, all).map { if (t.kind == ReadTask.Kind.READ) it.plain(s, roman) else it.written(s) }
             json("kind" to t.kind.name, "face" to (w?.written(s) ?: t.letter!!.shown()), "right" to (if (w == null) t.letter!!.plain(roman) else if (t.kind == ReadTask.Kind.READ) w.plain(s, roman) else w.written(s)),
@@ -164,6 +168,21 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     /** An answer about a word, as it's written. */
     fun answered(written: String, right: Boolean) = store.scriptAnswer(written, right)
+
+    /** Whether there are lines made only of letters met, and whether they've been read today. */
+    fun linesCard(script: String): dynamic { val lessons = lessonsIn(script)
+        return json("ready" to (Reading.readable(content.phrases.values, lessons[0].script, Reading.met(lessons, store.finished)).size >= Reading.LINES), "done" to (store.finished["lines:$script"] == store.day())) }
+    /** Whole lines to read aloud, in the learner's forms, each with what it's checked against in the other scripts. */
+    fun wholeLines(script: String): dynamic { val lessons = lessonsIn(script); val s = lessons[0].script; val roman = set.romanFor(s)
+        val other = Settings(showUr = s == Script.DEVANAGARI && !roman, showHi = s == Script.NASTALIQ && !roman, urduOnly = set.urduOnly)
+        return json("rounds" to Reading.ROUNDS, "lines" to Reading.lines(content.phrases.values, s, Reading.met(lessons, store.finished)).data {
+            val l = it.line.forSpeaker(set.feminine)
+            // As the app shows them: a line is never left blank for want of one spelling.
+            val bare = !other.showUr && !other.showHi && l.ro.isEmpty()
+            json("written" to if (s == Script.NASTALIQ) l.ur else l.hi, "line" to l.data(), "other" to json(
+                "ur" to if (other.showUr || l.hi.isBlank() && !(other.roman && l.ro.isNotBlank())) l.ur else "", "hi" to if (other.showHi || bare) l.hi else "",
+                "ro" to if (other.roman) l.ro else "", "en" to if (other.urduOnly) "" else l.en))
+        }) }
 
     // ---- Videos on YouTube.
     val terms = YouTube.TERMS

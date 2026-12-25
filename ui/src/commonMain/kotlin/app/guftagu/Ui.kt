@@ -414,8 +414,12 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
         FilledTonalButton({ env.speaker.say(line) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Listen")) }
         TextButton({ env.speaker.say(line, slow = true) }) { Text(tr("Slowly")) }
     }
-    // Without a course, Today has nothing to install a voice from.
-    if (env.speaker.silent) Quiet(if (env.course) "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab." else "The voice didn't play. It may still be downloading: connect to the internet.")
+    // A course installs a voice from Today. Without one, only a Bengali language has a place to, on Progress.
+    if (env.speaker.silent) Quiet(when {
+        env.course -> "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab."
+        Voice.bengali(env.content.language.voices) -> "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Progress tab."
+        else -> "The voice didn't play. It may still be downloading: connect to the internet."
+    })
 }
 
 /** Say it, then either have the phone check the words or hear yourself back. */

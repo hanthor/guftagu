@@ -34,6 +34,8 @@ interface Phone {
     fun lookUp(word: String): (() -> Unit)?
     /** How to get a voice on this phone, as a text from urdu.txt. */
     val voiceHelp: String get() = "Listening needs one. Install the Hindi (or Urdu) voice for Speech Services by Google, then come back. Until then, cards show text."
+    /** [voiceHelp] for a language read by a Bengali voice. */
+    val bengaliVoiceHelp: String get() = "Listening needs one. Install the Bengali voice for Speech Services by Google, then come back. Until then, cards show text."
     /** What the button that calls [installVoice] says, as a text from urdu.txt. */
     val voiceButton: String get() = "Install a voice"
     /** Leads to where voices are installed, or as near to it as the phone allows. */

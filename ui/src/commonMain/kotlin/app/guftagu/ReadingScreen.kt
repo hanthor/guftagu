@@ -257,7 +257,7 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
 
 /** Spelling a word heard, piece by piece. Each right piece joins on, so the word can be seen taking shape. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable private fun SpellPage(env: Env, title: String, w: ScriptWord, script: Script, lessons: List<ScriptLesson>, upTo: Int, progress: Float, next: (Boolean) -> Unit) {
+@Composable internal fun SpellPage(env: Env, title: String, w: ScriptWord, script: Script, lessons: List<ScriptLesson>, upTo: Int, progress: Float, next: (Boolean) -> Unit) {
     val roman = env.settings.romanFor(script)
     val pieces = remember { Reading.pieces(w.written(script)) }
     val tiles = remember { Reading.tiles(w, lessons, upTo) }
@@ -277,7 +277,8 @@ private fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' ||
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 tiles.forEachIndexed { i, t -> if (i !in used) Surface({
                     if (done) return@Surface
-                    if (t == pieces[used.size]) { used += i; miss = -1 } else { slips++; miss = i }
+                    // Two tiles can look the same when one has a space on it. The word is built from [pieces], which keep it.
+                    if (t.trim() == pieces[used.size].trim()) { used += i; miss = -1 } else { slips++; miss = i }
                 }, Modifier.widthIn(min = 64.dp), shape = RoundedCornerShape(14.dp), color = if (miss == i) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                     Written(piece(t), script, 28, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), align = TextAlign.Center)
                 } }

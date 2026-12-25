@@ -124,6 +124,25 @@ class SharedScreensTest {
         assertEquals(1, store.memory.size); assertEquals(1, store.log().reviews)
     }
 
+    /** A space stays on the letter before it, so two tiles of a two-word entry can look the same. Either is right. */
+    @Test fun `either of two spelling tiles that look the same is right`() {
+        for ((script, word) in listOf(Script.DEVANAGARI to "टिकट घर", Script.NASTALIQ to "بڑا امام باڑہ")) for (last in listOf(false, true)) runComposeUiTest {
+            val lessons = content.lessons.getValue(script)
+            val lesson = lessons.first { l -> l.words.any { it.written(script) == word } }
+            var right: Boolean? = null
+            show { SpellPage(env, "Spelling", lesson.words.first { it.written(script) == word }, script, lessons, lesson.index, 0f) { right = it } }
+            Reading.pieces(word).map { it.trim() }.forEach { p ->
+                // A vowel sign stands on a dotted circle.
+                val tiles = onAllNodes((hasText(p) or hasText("◌$p")) and hasClickAction())
+                tiles[if (last) tiles.fetchSemanticsNodes().lastIndex else 0].run { performScrollTo(); performClick() }
+                waitForIdle()
+            }
+            onNodeWithText(word).assertExists()
+            tap("Next")
+            assertEquals(true, right, "$word, taking the ${if (last) "last" else "first"} of the look-alikes")
+        }
+    }
+
     @Test fun `a backup is saved and restored through the phone`() = runComposeUiTest {
         show { ProgressTab(env, Modifier) {} }
         tap("Save backup"); onNodeWithText("Backup saved.").assertExists(); assertEquals("guftagu-backup.json", phone.name)

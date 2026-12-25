@@ -425,10 +425,19 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
     }
 }
 
+@Composable private fun VoiceInUse(env: Env) = Quiet(when (env.speaker.voice) {
+    Voice.URDU -> "Using the phone's Urdu voice."
+    Voice.HINDI -> "Using the phone's Hindi voice."
+    Voice.BENGALI -> "Using the phone's Bengali voice."
+    Voice.LOADING -> "Looking for voices…"
+    Voice.NONE -> if (Voice.bengali(env.content.language.voices)) "No Bengali voice installed." else "No Urdu or Hindi voice installed."
+})
+
 @Composable private fun VoiceHelp(env: Env) {
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Text(tr(if (env.speaker.silent) "The voice isn't ready" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
-        Text(tr(env.phone.voiceHelp), style = MaterialTheme.typography.bodyMedium)
+        val bengali = Voice.bengali(env.content.language.voices)
+        Text(tr(if (env.speaker.silent) "The voice isn't ready" else if (bengali) "No Bengali voice yet" else "No Urdu or Hindi voice yet"), style = MaterialTheme.typography.titleMedium)
+        Text(tr(if (bengali) env.phone.bengaliVoiceHelp else env.phone.voiceHelp), style = MaterialTheme.typography.bodyMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({ env.phone.installVoice() }) { Text(tr(env.phone.voiceButton)) }
             TextButton({ env.speaker.connect() }) { Text(tr("Check again")) }
@@ -520,9 +529,14 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
             }
-            Quiet(when (env.speaker.voice) { Voice.URDU -> "Using the phone's Urdu voice."; Voice.HINDI -> "Using the phone's Hindi voice."; Voice.LOADING -> "Looking for voices…"; Voice.NONE -> "No Urdu or Hindi voice installed." })
+            VoiceInUse(env)
             Quiet("The Hindi voice usually pronounces better, even Urdu words.")
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
+            } else if (Voice.bengali(env.content.language.voices)) {
+                Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
+                // Today has no help without a course, so a voice that didn't play gets it here, and isn't said to be in use.
+                if (!env.speaker.silent) VoiceInUse(env)
+                if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
             }
         }
         if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }

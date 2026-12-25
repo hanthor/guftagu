@@ -27,8 +27,11 @@ fun manly(name: String): Boolean? = name.lowercase().let { n -> when {
     else -> null
 } }
 
-/** Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better. */
-class Speaker(private val context: Context, private val preference: () -> String) : Speaking {
+/**
+ * Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better.
+ * A Bengali language is read by its Bengali voice. [languages] are the voices its settings name; without any, it is Urdu and Hindi.
+ */
+class Speaker(private val context: Context, private val languages: () -> List<String> = { emptyList() }, private val preference: () -> String) : Speaking {
     override var voice by mutableStateOf(Voice.LOADING)
         private set
     /** Index in the list being read, or -1. */
@@ -104,15 +107,15 @@ class Speaker(private val context: Context, private val preference: () -> String
 
     private fun pick() {
         val t = tts ?: return
-        fun has(vararg l: Locale) = l.firstOrNull { runCatching { t.isLanguageAvailable(it) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
-        val urdu = if (Voice.URDU in broken) null else has(Locale("ur", "IN"), Locale("ur", "PK"))
-        val hindi = if (Voice.HINDI in broken) null else has(Locale("hi", "IN"))
-        locale = if (preference() == "ur") urdu ?: hindi else hindi ?: urdu
-        val ok = locale != null && t.setLanguage(locale!!) >= TextToSpeech.LANG_AVAILABLE
-        voice = when { !ok -> Voice.NONE; locale == hindi -> Voice.HINDI; else -> Voice.URDU }
+        val found = Voice.wanted(languages(), preference() == "ur").filter { it.first !in broken }
+            .map { (v, tag) -> v to Locale.forLanguageTag(tag) }
+            .firstOrNull { (_, l) -> runCatching { t.isLanguageAvailable(l) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
+        locale = found?.second
+        val ok = found != null && t.setLanguage(found.second) >= TextToSpeech.LANG_AVAILABLE
+        voice = if (ok) found!!.first else Voice.NONE
     }
 
-    private fun face(l: Line) = if (voice == Voice.HINDI) l.hi else l.ur
+    private fun face(l: Line) = voice.text(l)
 
     /** Sets the voice for the next line. Without a man's or woman's voice of its own, the phone's usual one is made deeper or higher. */
     private fun cast(t: TextToSpeech, man: Boolean?) {
@@ -128,7 +131,7 @@ class Speaker(private val context: Context, private val preference: () -> String
         else { t.setLanguage(l); t.setPitch(if (man) 0.75f else 1.25f) }
     }
 
-    override val available get() = voice == Voice.URDU || voice == Voice.HINDI
+    override val available get() = voice.reads
     /** Safe to rely on sound alone, with the text hidden. */
     override val audible get() = available && !silent
 

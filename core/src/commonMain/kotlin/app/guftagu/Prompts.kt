@@ -12,6 +12,8 @@ object Prompts {
     )
     /** How to get a voice. The page is called Spoken Content or Read & Speak, depending on the version of iOS, so it isn't named. */
     const val VOICE = "Listening needs a Hindi or Urdu voice. To add a Hindi one, go to the phone's Settings, then Accessibility, then the page for having text read aloud, then Voices. Then come back. Until then, cards show text."
+    /** The same, for a language read by a Bengali voice. */
+    const val VOICE_BENGALI = "Listening needs a Bengali voice. To add one, go to the phone's Settings, then Accessibility, then the page for having text read aloud, then Voices. Then come back. Until then, cards show text."
     /** On the button beside it. An app may only open its own page in the phone's settings. */
     const val SETTINGS = "Open phone settings"
 }

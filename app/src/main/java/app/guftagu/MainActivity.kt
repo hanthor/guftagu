@@ -75,7 +75,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as GuftaguApp
-        speaker = Speaker(this) { app.store.settings.voice }
+        speaker = Speaker(this, { app.content.language.voices }) { app.store.settings.voice }
         listener = Listener(this) { app.store.settings.hindiFirst }
         voiceNote = VoiceNote(this)
         clips = ClipPlayer(this)

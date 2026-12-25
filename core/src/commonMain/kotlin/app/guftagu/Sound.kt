@@ -1,19 +1,47 @@
 package app.guftagu
 
-enum class Voice { LOADING, URDU, HINDI, NONE }
+/** Which voice reads. [code] is the language of the phone voices that can be it. */
+enum class Voice(private val code: String? = null) {
+    LOADING, URDU("ur"), HINDI("hi"), BENGALI("bn"), NONE;
+
+    /** Whether there is a voice to read with. */
+    val reads get() = code != null
+
+    /** The script of [line] this voice is given: the Hindi one the Devanagari, the others the first. */
+    fun text(line: Line) = if (this == HINDI) line.hi else line.ur
+
+    /** Whether [language], such as bn-IN, is one this voice reads. */
+    fun speaks(language: String) = language.substringBefore('-') == code
+
+    companion object {
+        /** Whether a language whose settings name these [voices] is read in Bengali. */
+        fun bengali(voices: List<String>) = voices.any(BENGALI::speaks)
+
+        /**
+         * The voices to try, best first, for a language whose settings name these [voices]. A Bengali one is read by Bengali voices only.
+         * Otherwise it is Urdu and Hindi: the Hindi one unless [urduFirst].
+         */
+        fun wanted(voices: List<String>, urduFirst: Boolean): List<Pair<Voice, String>> {
+            if (bengali(voices)) return voices.filter(BENGALI::speaks).map { BENGALI to it }
+            val urdu = listOf(URDU to "ur-IN", URDU to "ur-PK")
+            val hindi = listOf(HINDI to "hi-IN")
+            return if (urduFirst) urdu + hindi else hindi + urdu
+        }
+    }
+}
 /** The voice is at character [char] of [text], which is [line] in one of its scripts. */
 data class Spot(val line: Line, val text: String, val char: Int)
 
 /** A voice an iPhone can read with. [man] is null when it doesn't say; a higher [quality] sounds better. */
 data class PhoneVoice(val id: String, val language: String, val man: Boolean?, val quality: Int)
 
-/** Which of the phone's voices reads what. The Hindi one reads unless [urduFirst], and either stands in for the other. */
-class Cast(all: List<PhoneVoice>, urduFirst: Boolean) {
+/** Which of the phone's voices reads what, for a language whose settings name these [languages]; see [Voice.wanted]. */
+class Cast(all: List<PhoneVoice>, urduFirst: Boolean, languages: List<String> = emptyList()) {
     private val order = compareBy<PhoneVoice>({ -it.quality }, { it.id })
-    private val hindi = all.filter { it.language.substringBefore('-') == "hi" }.sortedWith(order)
-    private val urdu = all.filter { it.language.substringBefore('-') == "ur" }.sortedWith(order)
-    private val voices = if (urduFirst) urdu.ifEmpty { hindi } else hindi.ifEmpty { urdu }
-    val voice = when { voices.isEmpty() -> Voice.NONE; voices === hindi -> Voice.HINDI; else -> Voice.URDU }
+    private val found = Voice.wanted(languages, urduFirst).map { it.first }.distinct()
+        .map { v -> v to all.filter { v.speaks(it.language) }.sortedWith(order) }.firstOrNull { it.second.isNotEmpty() }
+    private val voices = found?.second.orEmpty()
+    val voice = found?.first ?: Voice.NONE
 
     /** The voice for a man's or a woman's line, and its pitch. Without one of its own, the usual one is made deeper or higher. */
     fun of(man: Boolean?): Pair<PhoneVoice, Float>? {

@@ -80,6 +80,46 @@ class RecordingsOnlyScreensTest {
         absent("Phrases met", "A teacher who speaks", "I can already read", "Level, reading", "Reminders", "Hindi first", "Pratham")
     }
 
+    @Test fun `settings name the Bengali voice and how to get one`() = runComposeUiTest {
+        open()
+        tap("Progress")
+        onNodeWithText("No Bengali voice installed.").assertExists()
+        onNodeWithText("No Bengali voice yet").assertExists()
+        onNodeWithText("Install the Bengali voice", substring = true).assertExists()
+        absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "Hindi (or Urdu)")
+    }
+
+    @Test fun `settings say when the Bengali voice is in use`() = runComposeUiTest {
+        speaker = object : Speaking by Mute { override val voice = Voice.BENGALI; override val available = true }
+        open()
+        tap("Progress")
+        onNodeWithText("Using the phone's Bengali voice.").assertExists()
+        absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "voice yet")
+    }
+
+    /** A Bengali voice the phone claims to have, which then didn't play. */
+    private val unplayed = object : Speaking by Mute { override val voice = Voice.BENGALI; override val available = true; override val silent = true }
+
+    @Test fun `settings offer help when the Bengali voice did not play`() = runComposeUiTest {
+        speaker = unplayed
+        open()
+        tap("Progress")
+        onNodeWithText("The voice isn't ready").assertExists()
+        onNodeWithText("Install the Bengali voice", substring = true).assertExists()
+        onNodeWithText("Check again").assertExists()
+        absent("Using the phone's", "Urdu or Hindi", "Hindi (or Urdu)")
+    }
+
+    @Test fun `a Bengali line that did not play points to the Progress tab`() = runComposeUiTest {
+        speaker = unplayed
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
+        tap("porikkha")
+        onNodeWithText("install it from the Progress tab", substring = true).assertExists()
+        absent("Today tab")
+    }
+
     @Test fun `a recording is opened, heard through and a word looked up in it`() = runComposeUiTest {
         open()
         tap("Test recording")
