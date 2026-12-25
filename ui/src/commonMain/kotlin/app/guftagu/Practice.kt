@@ -289,7 +289,7 @@ import kotlinx.coroutines.delay
 /** A word to keep, with its meaning in English or, in Urdu-only mode, in simpler Urdu. A tap opens its page. */
 @Composable fun WordCard(env: Env, v: Line) = Panel(onClick = { env.ask(Asked(v, v)) }) {
     Scripts(v, env.settings, big = false)
-    if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) }
+    if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) ; Listen(env, it) }
     val kept = Kept.id(v) in env.store.kept
     TextButton({ env.store.keep(Kept(v, v, env.store.day())) }, enabled = !kept, contentPadding = PaddingValues(0.dp)) { Text(tr(if (kept) "Kept in My words." else "Keep this word")) }
 }

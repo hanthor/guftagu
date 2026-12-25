@@ -103,6 +103,13 @@ class Content(read: (String) -> String) {
         flush()
         Dialogue(h[0], h[1], h[2], h[3], man, turns)
     }
+    /** Picture books, the easiest first. */
+    var books = Book.read(read("books.txt"), read("book-times.txt")); private set
+    /** Takes in books.txt and the times of its words later, as with [tales]. */
+    fun books(text: String, times: String) { books = Book.read(text, times) }
+    /** Videos for beginners, in the order to watch them. */
+    val watch = Watch.read(read("watch.txt"))
+
     /** The app's own stories. Each has its place in the course. */
     val stories = stories(read("stories.txt"))
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
