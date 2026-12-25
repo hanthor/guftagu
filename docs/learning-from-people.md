@@ -44,4 +44,4 @@ An assistant sees text and never sound, so it can't judge an accent, and its ide
 
 ## What we left out
 
-A silent period (our learner already talks), counting hours as proof of progress, object games and command drills. The newer official guides for phases 4 and 5 are on [growingparticipation.com](https://www.growingparticipation.com/overview) and have to be downloaded by a person. We found no Hindi or Urdu edition.
+A silent period (our learner already talks), counting hours as proof of progress, object games and command drills. (For a learner who can't yet hold a talk, see [Practise with someone](practise-with-someone.md).) The newer official guides for phases 4 and 5 are on [growingparticipation.com](https://www.growingparticipation.com/overview) and have to be downloaded by a person. We found no Hindi or Urdu edition.
