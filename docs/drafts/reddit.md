@@ -21,7 +21,7 @@ It suits you if you know the basics but lose the thread when people speak quickl
 
 **Try it from a link,** on a phone or laptop, with nothing to install: https://guftagu-web.trogdor30001.workers.dev
 
-That web version is small. It has the recordings, stories and conversations, but no reminders, recall, reading lessons, speaking tasks or votes. On an iPhone it's the way in, and it needs iOS 18.4 or later to play the recordings.
+That web version is small. It has the recordings, stories, conversations, reading lessons, one speaking task (hear several people answer a question, then record your own answer) and recall of words you keep. It leaves out reminders, recall of phrases and clips, the writing, spelling and whole lines of the reading lessons, speech checking, the other speaking tasks and votes. On an iPhone it's the way in, and it needs iOS 18.4 or later to play the recordings.
 
 The full app is for Android. It isn't on Google Play yet, so you install it from GitHub: https://github.com/hanthor/guftagu
 

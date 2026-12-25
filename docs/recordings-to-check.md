@@ -1,6 +1,6 @@
 # Recordings waiting for a check
 
-132 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but never picks or suggests them until a person has listened.
+132 downloaded recordings touch on faith, politics, caste or law. The app lists them and finds them in a search, but until a person has listened, never picks a new one; one you have already heard can come back on Today.
 
 **To check them:** run `python3 tools/library/titles.py listen <folder of packs> <out folder>` and open `index.html` there in Firefox or Chrome. It works offline. Listen to all of each recording, then choose clear (it is fair, kind and suitable for a learner of any background) or keep, with a reason. Export the decisions, in as many batches as you like, and apply each with `python3 tools/library/titles.py apply decisions.txt`. That removes the `!` from what was cleared, saves the reasons in [`library/kept.txt`](../library/kept.txt), raises the version in [`library/titles.txt`](../library/titles.txt) if anything was cleared, and stamps `library/catalog.json`. Then make this list again.
 

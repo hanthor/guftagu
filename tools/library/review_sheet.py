@@ -1,14 +1,19 @@
-"""Makes a reading sheet for a native speaker: one HTML page that works offline. See docs/native-review.md.
+"""Makes a reading sheet for a native speaker: one HTML page that works offline.
 
-  review_sheet.py out.html
+  review_sheet.py out.html                 the app's texts; see docs/native-review.md
+  review_sheet.py --dictionary out.html    the dictionary's meanings; see docs/dictionary-review.md
 """
-import hashlib, html, os, sys
+import hashlib, html, os, random, re, sys
 from collections import Counter, namedtuple
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dictionary
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 TITLES = 'library/titles.txt'
+OWN, WORDS = 'tools/library/dictionary.txt', 'app/src/main/assets/languages/ur/dictionary/words.tsv'
 SAMPLE = 200
+COMMON = 1000       # words.tsv is in order of how much each word is heard
 Row = namedtuple('Row', 'file line id ur hi en')
 
 def lines(name):
@@ -58,10 +63,35 @@ SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGU
 def rows():
     return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)), *titles()]
 
+def own_entries():
+    # The loan and gap lines of dictionary.txt that nobody has marked "checked", read as dictionary.py reads them.
+    for n, l in lines(OWN):
+        if l[0] == '#': continue
+        kind, *c = cells(l)
+        if kind == 'loan' and c[-1] != 'checked':
+            yield Row(OWN, n, kind, c[0], c[1], c[2])
+        elif kind == 'gap' and c[-1] != 'checked':
+            yield Row(OWN, n, kind, c[0], c[1], f'{c[3]} (part of speech: {c[2]})')
+
+def readable(parts):
+    """A headword's parts as words.tsv has them, [part of speech, [label]meaning, …], in plain text."""
+    return ' / '.join(f'{kind}: ' + '; '.join(re.sub(r'^\[([^\]]*)\]', r'(\1) ', s) for s in senses) for kind, *senses in parts)
+
+def common_words():
+    # The same sample of the commonest words each run, commonest first. Entries of our own (*) are in the first section.
+    numbers = [n for n, l in lines(WORDS) if not l.startswith('#')]
+    book = dictionary.Book(os.path.join(ROOT, WORDS))
+    good = [(n, row) for n, row in list(zip(numbers, book.rows))[:COMMON] if not any(p[0].startswith('*') for p in row[3])]
+    for n, (ur, hi, _, parts) in sorted(random.Random(104).sample(good, min(SAMPLE, len(good)))):
+        yield Row(WORDS, n, hi or ur, ur, hi, readable(parts))
+
+def dictionary_rows():
+    return [*own_entries(), *common_words()]
+
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guftagu: Urdu and Hindi reading sheet</title>
+<title>Guftagu: %TITLE%</title>
 <style>
 body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 50rem; padding: 0 1rem 4rem }
 header { position: sticky; top: 0; background: #fff; padding: .5rem 0; border-bottom: 1px solid #999 }
@@ -73,12 +103,12 @@ small { color: #555 }
 textarea { box-sizing: border-box; width: 100%; font: inherit }
 </style></head><body>
 <header><button id="save">Download my marks</button> <span id="count"></span> <strong id="warn"></strong></header>
-<h1>Urdu and Hindi reading sheet</h1>
-<p>Tick <b>OK</b> if a row reads well. If not, type how it should read, and a note if that helps.
+<h1>%TITLE%</h1>
+<p>%ASK%
 Your marks are kept in this browser. Press <b>Download my marks</b> and send the file back.</p>
 %BODY%
 <script>
-const STORE = 'guftagu-review', rows = [...document.querySelectorAll('tr[data-key]')];
+const STORE = '%STORE%', rows = [...document.querySelectorAll('tr[data-key]')];
 const warn = () => document.getElementById('warn').textContent = 'This browser is not keeping your marks. Download them before you close the page.';
 let marks = {};
 try { marks = JSON.parse(localStorage.getItem(STORE)) || {}; localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { warn(); }
@@ -98,48 +128,70 @@ document.addEventListener('input', e => {
 });
 document.getElementById('save').onclick = () => {
   const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
-  const out = [['file', 'line', 'id', 'ok', 'urdu', 'devanagari', 'correction', 'note']];
+  const out = [['file', 'line', 'id', 'ok', 'urdu', 'devanagari', %HEADING%'correction', 'note']];
   for (const tr of rows) {
     const m = marks[tr.dataset.key], text = c => tr.querySelector('.' + c)?.textContent || '';
-    if (m) out.push([tr.dataset.file, tr.dataset.line, tr.dataset.id, m.ok ? 'OK' : '', text('ur'), text('hi'), m.fix, m.note]);
+    if (m) out.push([tr.dataset.file, tr.dataset.line, tr.dataset.id, m.ok ? 'OK' : '', text('ur'), text('hi'), %CELL%m.fix, m.note]);
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\\ufeff' + out.map(r => r.map(quote).join(',')).join('\\r\\n')], { type: 'text/csv' }));
-  a.download = 'guftagu-corrections.csv';
+  a.download = '%CSV%';
   a.click();
 };
 count();
 </script></body></html>
 """
 
-def page(all_rows):
+Sheet = namedtuple('Sheet', 'title ask store csv sections meaning')
+TEXTS = Sheet('Urdu and Hindi reading sheet',
+    'Tick <b>OK</b> if a row reads well. If not, type how it should read, and a note if that helps.',
+    'guftagu-review', 'guftagu-corrections.csv', SECTIONS, False)
+MEANINGS = Sheet('dictionary reading sheet',
+    'For each row, ask: is the meaning right for the word as people say it? A spelling that reads well is not enough. '
+    'Tick <b>OK</b> if the meaning and both spellings are right. If not, type what it should say, and a note if that helps.',
+    'guftagu-dictionary-review', 'guftagu-dictionary-corrections.csv',
+    (('Meanings written for the app', (OWN,)), ('A sample of the commonest words', (WORDS,))), True)
+
+def dictionary_page(all_rows):
+    return page(all_rows, MEANINGS)
+
+def page(all_rows, sheet=TEXTS):
     e = html.escape
     seen = Counter()
 
     def tr(r):
         # A mark is kept under the text it was made on, not the line number, so a newer sheet can't move it to another row.
-        key = f'{r.file}|{r.id}|{hashlib.sha256(f"{r.ur}|{r.hi}".encode()).hexdigest()[:12]}'
+        # Where the meaning is what is marked, a changed meaning is a new row too.
+        text = f'{r.ur}|{r.hi}|{r.en}' if sheet.meaning else f'{r.ur}|{r.hi}'
+        key = f'{r.file}|{r.id}|{hashlib.sha256(text.encode()).hexdigest()[:12]}'
         seen[key] += 1
         ur = f'<td class="ur" lang="ur" dir="rtl">{e(r.ur)}</td>' if r.ur else ''
         hi = f'<td class="hi" lang="hi">{e(r.hi)}</td>' if r.hi else ''
+        en = ' class="en"' if sheet.meaning else ''
         return (f'<tr data-key="{e(key)}|{seen[key]}" data-file="{e(r.file)}" data-line="{r.line}" data-id="{e(r.id)}">'
-                f'<td><small>{e(r.file)}, line {r.line}: {e(r.id)}</small></td>{ur}{hi}<td>{e(r.en)}</td>'
+                f'<td><small>{e(r.file)}, line {r.line}: {e(r.id)}</small></td>{ur}{hi}<td{en}>{e(r.en)}</td>'
                 '<td><label><input type="checkbox" name="ok"> OK</label>'
                 '<textarea name="fix" dir="auto" rows="1" placeholder="Correction"></textarea>'
                 '<textarea name="note" dir="auto" rows="1" placeholder="Note"></textarea></td></tr>')
 
     body = []
-    for heading, files in SECTIONS:
+    for heading, files in sheet.sections:
         body.append(f'<h2>{heading}</h2>\n<table>\n' + '\n'.join(tr(r) for r in all_rows if r.file in files) + '\n</table>')
     # Rows from anywhere else would be left out of every section.
-    rest = [r for r in all_rows if not any(r.file in files for _, files in SECTIONS)]
+    rest = [r for r in all_rows if not any(r.file in files for _, files in sheet.sections)]
     if rest: body.append('<table>\n' + '\n'.join(map(tr, rest)) + '\n</table>')
-    return PAGE.replace('%BODY%', '\n'.join(body))
+    out = PAGE
+    for mark, value in (('%TITLE%', sheet.title), ('%ASK%', sheet.ask), ('%STORE%', sheet.store), ('%CSV%', sheet.csv),
+                        ('%HEADING%', "'meaning', " if sheet.meaning else ''), ('%CELL%', "text('en'), " if sheet.meaning else ''),
+                        ('%BODY%', '\n'.join(body))):
+        out = out.replace(mark, value)
+    return out
 
 def main(args):
-    if len(args) != 1: sys.exit(__doc__)
-    with open(args[0], 'w', encoding='utf8') as f:
-        f.write(page(rows()))
+    meanings = args[:1] == ['--dictionary']
+    if len(args) != 1 + meanings: sys.exit(__doc__)
+    with open(args[-1], 'w', encoding='utf8') as f:
+        f.write(dictionary_page(dictionary_rows()) if meanings else page(rows()))
 
 if __name__ == '__main__':
     main(sys.argv[1:])

@@ -70,7 +70,7 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ## What to build
 
-**Built in 1.8:** the level and questions at the start (3 and 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, and 7. What remains is still a plan.
+**Built in 1.8:** the level and some of the questions at the start (3, and part of 4), the lean and interests (5 and 6, except choosing a place first), and hearing a word from real people, which is part of 2. **Built since:** the rest of 2, the level (3, in 1.25 and 1.26), and 7. What remains is still a plan.
 
 **Built after 1.8:** the library (8), the place to hear most (the rest of 5), and tags with several themes to a recording (6). What was built is noted under each.
 
@@ -117,6 +117,7 @@ Your instinct is right, and it needn't be over-engineered. Simple counting on th
 - **Before we know you:** each recording gets a general level from how common its words are, how fast it is and how long. A first cut gives 94 gentle, 364 middling, 561 hard and 178 very hard.
 - **As you use it:** the app keeps a guess of which words you know, from cards, taps, answers and "too hard". Recordings are then scored for *you*. A cook gets harder food recordings and gentler politics with no extra rule.
 - **Built in 1.25:** the general level goes by how rare the words are, how fast the person speaks while talking and how surely a speech recogniser made out the words ([pace.py](../tools/library/pace.py)). Length isn't part of it: it only limits what Today picks. Speed weighs more for someone it often stops.
+- **Built in 1.26:** the app keeps a guess of each word you know ([Lexicon.kt](../core/src/commonMain/kotlin/app/guftagu/Lexicon.kt)), and recordings with words you're learning come up more. Your level follows from your answers by item response theory. With votes on, how hard other learners found a recording counts too ([how](../votes/README.md#how-hard-each-recording-is)). This was built in place of the chess-style rating below: a recording's difficulty for everyone moves only with votes, not with one phone's answers.
 - **How it gets harder:** by itself, the way chess ratings work ([Elo ratings in teaching software](https://www.fi.muni.cz/~xpelanek/publications/CAE-elo.pdf)). Each listen is a match between you and the recording. Follow it, and your level goes up a little and its difficulty comes down. Lose the thread, and it goes the other way. After enough listens the general level no longer depends on my first guess. It isn't exact with few answers ([a recent check](https://pmc.ncbi.nlm.nih.gov/articles/PMC12784335)), so early steps should be small.
 - **Where it stops:** the app remembers what length was too long and comes back to it slowly, rather than climbing until it's too hard again. Among nine imagined learners over two months, that and a gentler stretch day cut hard days from about 20 in 60 to about 10. Someone who overrates themselves still has 15 to 17. Real learners may differ.
 - **What it picks:** normally about 95% known words. About one in eight is a labelled stretch, and never two in a row. After one that was too hard, an easier one follows.
@@ -133,6 +134,8 @@ Your instinct is right, and it needn't be over-engineered. Simple counting on th
 
 I found no good study of how first steps in an app affect who stays, so this part is judgement. Watch the opt-in figures.
 
+**Built in part:** the welcome asks how well you speak and which scripts you read (1), and tells true beginners that the app is for people who can already say a little (5). Still a plan: the placement clips (2), starting a step below their result (3) and bringing in one kind of practice a day (4). The first day instead offers something of each.
+
 ### 5. The speech around you
 
 Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean to Hindi should hear that. Two choices, asked at the start and changeable at any time:
@@ -140,11 +143,11 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 - **Where?** A city or district, not only a state. Every recording already names its district: Lucknow 384, Aligarh 118, Ayodhya 36 (80 minutes), Hardoi 32, Mau 25. This means more from there, not only from there: 36 recordings run out in weeks, and hearing many speakers is good practice.
 - **Which words do people around you use?** More Urdu, more Hindi, or a mix, with a short sample of each to hear. Ask about the words and not about anyone's religion. It's more accurate, since speech follows place, schooling and situation as well, and it keeps a sensitive fact out of the app.
 
-**The Hindi side was thin** (since then, packs from the Hindi archives have brought it to 902 of 2,847). Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
+**The Hindi side was thin.** Only 136 of the 1,253 recordings came from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice, the plan was to bring some of that back, labelled, from the four Hindi archives then unused. **Done:** all four have since been read, the `-hindi-formal` packs hold speech with plenty of Hindi words, labelled, and 902 of the 2,847 recordings are filed as Hindi.
 
-**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. Two days in four then bring someone from there, if one suits your level, and the other two go elsewhere. In the two-month simulation this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 come from there.
+**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. At first, two days in four then brought someone from there. Since 1.25 the place is one pull on Today's choice, for up to about half of what you hear. In a two-month simulation of that first version, this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 came from there.
 
-These choices decide *whose* voices come up. The level decides how hard they are. Twenty-four hours is about five months at ten minutes a day, so there is room for both.
+These choices decide *whose* voices come up. The level decides how hard they are. The 39.5 hours published now are about eight months at ten minutes a day, so there is room for both.
 
 ### 6. What you want to talk about
 
@@ -163,7 +166,7 @@ Every recording already has one of 19 themes, taken from the question the speake
 - **Faith needs a person's check** before it's offered, as the [content plan](content-plan.md) already says. Offer it as something to learn about, for anyone, and don't guess it from other answers.
 - **Pick up to three interests, or none.** They tilt the choice, and about a third of recordings still come from elsewhere, so nobody is boxed in. The choices stay on the phone.
 
-**Built:** each downloaded recording has tags read from its own text, in `library/titles.txt`, and the interests follow the tags instead of the question asked. How many recordings each interest can offer:
+**Built:** since 1.25 the interests you pick get up to about half of Today's recordings, not two thirds. Each downloaded recording has tags read from its own text, in `library/titles.txt`, and the interests follow the tags instead of the question asked. How many recordings each interest can offer:
 
 | Interest | Can be offered | Waiting for a check |
 |---|---|---|
@@ -181,7 +184,7 @@ Every recording already has one of 19 themes, taken from the question the speake
 | Love and marriage | 29 (46 minutes) | 4 |
 | Faith and festivals | none | 94 |
 
-An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but Today and the opening sets never offer them until a person has checked them: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
+An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but until a person has checked them Today never picks a new one; one you have already heard can come back: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
 
 ### 7. Tell me about your day
 
@@ -221,7 +224,7 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 |---|---|
 | 1. Better reasons, the reading-aloud check, opt-in votes (built) | Small, and the figures start building up |
 | 2. Tap a word and My words (built) | The biggest gap, and it feeds the levels |
-| 3. Levels, the gentle start, the speech around you, interests, and better picks | Needs the word counts from 2 |
+| 3. Levels, the gentle start (in part), the speech around you, interests, and better picks (built, except as noted in section 4) | Needs the word counts from 2 |
 | 4. Library titles and sets (built) | Needs the levels |
 | 5. Tell me about your day (built) | Stands alone, and could come sooner |
 
