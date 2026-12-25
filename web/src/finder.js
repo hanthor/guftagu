@@ -3,11 +3,11 @@ import { Web } from 'core'
 let web
 const text = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.text() }
 async function start(files, saved) {
-  const [content, index, titles, all] = await Promise.all([files.content, files.index, files.titles, files.all].map(text)), parts = JSON.parse(content)
-  web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all)
+  const [content, index, titles, all, tales] = await Promise.all([files.content, files.index, files.titles, files.all, files.tales].map(text)), parts = JSON.parse(content)
+  web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all); web.tales(tales)
 }
 let started, book
-onmessage = async ({ data: { n, files, saved, find, word, known, dict, entry } }) => {
+onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry } }) => {
   try {
     if (files) { started = start(files, saved); await started; return postMessage({ n, got: true }) }
     if (entry) {   // only what a word's sheet needs, the first time one is opened
@@ -15,6 +15,6 @@ onmessage = async ({ data: { n, files, saved, find, word, known, dict, entry } }
       return postMessage({ n, got: web.entry(entry) })
     }
     await started
-    postMessage({ n, got: find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known) })
+    postMessage({ n, got: told !== undefined ? web.findTold(told) : find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known) })
   } catch (e) { postMessage({ n, failed: String(e) }) }
 }

@@ -10,7 +10,7 @@ Offline Android app for zabaan as people really speak it, in Lucknow and beyond:
 
 Both install the same signed app, so you can switch between them and keep your progress.
 
-**On an iPhone or a laptop:** a small [web version](web/README.md) is being built. It isn't online yet. An [iPhone app](docs/iphone-epic.md) is being built too, and isn't out yet.
+**On an iPhone or a laptop:** there is a small [web version](https://guftagu-web.trogdor30001.workers.dev), with nothing to install ([how it's made](web/README.md)). An [iPhone app](docs/iphone-epic.md) is being built too, and isn't out yet.
 
 ## What's in it
 

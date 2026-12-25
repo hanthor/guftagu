@@ -1,64 +1,10 @@
 // Goes through the web version as learners would, in Chromium. Build it first: node build.mjs <packs>, or node build.mjs --few.
 // SHOTS=folder keeps a picture of every screen. PACKS=1 insists that the packs' recordings are there too.
-import { test, before, after } from 'node:test'
+import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { createRequire } from 'node:module'
-import { serve } from '../serve.mjs'
-
-const { chromium } = createRequire(import.meta.url)('playwright')
-const TOP = join(import.meta.dirname, '../..'), PUBLIC = join(import.meta.dirname, '../public'), SHOTS = process.env.SHOTS
-const packs = readdirSync(join(PUBLIC, 't')).length > 1000
-if (process.env.PACKS) assert.ok(packs, 'the packs are in the build')
-if (SHOTS) mkdirSync(SHOTS, { recursive: true })
-let server, U, browser
-before(async () => { server = await serve(0); U = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch() })
-after(async () => { await browser.close(); server.close(); server.closeAllConnections() })
-
-const IPHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-GB' }
-const SMALL = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-IN' }
-const LAPTOP = { viewport: { width: 1280, height: 800 }, locale: 'en-US' }
-
-/** A browser of someone's own. Any error on the page, and any request to anywhere else, fails the test. */
-async function person(t, how = IPHONE) {
-  const c = await browser.newContext(how), p = await c.newPage(), wrong = []
-  p.setDefaultTimeout(15000)
-  c.on('request', r => { if (!r.url().startsWith(U) && !(p.tube && r.url().startsWith(TUBE)) && !/^(blob|data):/.test(r.url())) wrong.push('asked ' + r.url()) })
-  p.on('pageerror', e => wrong.push(e.stack)); p.on('console', m => { if (m.type() === 'error' && !/ERR_INTERNET_DISCONNECTED|ERR_FAILED|status of 404/.test(m.text())) wrong.push(m.text()) })
-  t.after(async () => { const cookies = await c.cookies(); await c.close(); assert.deepEqual(wrong, []); assert.deepEqual(cookies, []) })
-  p.shot = async (name, full = false) => { await fits(p, name); if (SHOTS) await p.screenshot({ path: join(SHOTS, name + '.png'), fullPage: full }) }
-  p.tap1 = name => p.getByRole('button', { name, exact: true }).click()
-  return p
-}
-/** Stands in for YouTube's player: it answers the same messages, says who asked for it, and plays nothing. [wrong] is a problem it reports instead. */
-const TUBE = 'https://www.youtube-nocookie.com/embed/'
-async function tube(p, wrong = 0) {
-  p.tube = []
-  await p.context().route(TUBE + '**', async r => { p.tube.push([r.request().url(), await r.request().headerValue('referer')]); await r.fulfill({ contentType: 'text/html', body: `<body style="background:#333;color:#fff">player<script>
-    let t = +new URLSearchParams(location.search).get('start'), on = 0; const tell = (event, info) => parent.postMessage(JSON.stringify({ event, info, id: 1 }), '*')
-    addEventListener('message', e => { const m = JSON.parse(e.data)
-      if (m.event === 'listening') ${wrong} ? tell('onError', ${wrong}) : (tell('onReady', null), tell('initialDelivery', { duration: 100, currentTime: t, playerState: -1 }))
-      if (m.func === 'seekTo') t = m.args[0]; if (m.func === 'playVideo') on = 1; if (m.func === 'pauseVideo') on = 0
-      if (m.event === 'command') tell('infoDelivery', { currentTime: t, playerState: on ? 1 : 2 }) })
-    setInterval(() => { if (on) tell('infoDelivery', { currentTime: t += .1 }) }, 100)</script>` }) })
-}
-/** Nothing sticks out sideways. */
-async function fits(p, name) { const [w, inner] = await p.evaluate(() => [document.scrollingElement.scrollWidth, innerWidth]); assert.ok(w <= inner, `${name} is ${w} wide on a screen of ${inner}`) }
-const latin = p => p.evaluate(() => [...document.querySelectorAll('#app *, dialog *')].filter(e => e.checkVisibility() && !e.closest('details > div')).flatMap(e => [...[...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data), e.getAttribute('aria-label') || '', e.placeholder || '']).filter(x => /[A-Za-z]/.test(x)))
-const day = (p, n) => p.clock.setFixedTime(new Date(Date.UTC(2026, 11, 1 + n, 9)))
-
-/** Answers whatever is asked, and says how it was. */
-async function through(p, felt = 'Just right') {
-  await p.locator('.bottom button.main').click()
-  while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); await p.locator('.bottom button').click() }
-  await p.tap1(felt)
-}
-async function begin(p, level = /^Just starting/, tick = []) {
-  await p.goto(U); await p.getByRole('button', { name: level }).click()
-  for (const x of tick) await p.getByLabel(x).check()
-  await p.tap1('Start listening'); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
-}
+import { IPHONE, SMALL, LAPTOP, TOP, PUBLIC, packs, person, tube, latin, day, through, begin, U } from './people.mjs'
 
 test('a beginner with English goes from the link to reading along, and comes back the next day', async t => {
   const p = await person(t); await day(p, 0)

@@ -1530,7 +1530,7 @@ Try again | پھر کوشش کیجیے | फिर कोशिश कीजि�
 You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
 Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
 There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
-Phrases that come back just before you forget them, conversations, stories, reading lessons and reminders. You can take your progress along with a backup. | جملے جو بھولنے سے ذرا پہلے لوٹ آتے ہیں، بات چیت، کہانیاں، پڑھنے کے سبق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | जुमले जो भूलने से ज़रा पहले लौट आते हैं, बातचीत, कहानियाँ, पढ़ने के सबक़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Phrases that come back just before you forget them, reading lessons, speaking practice and reminders. You can take your progress along with a backup. | جملے جو بھولنے سے ذرا پہلے لوٹ آتے ہیں، پڑھنے کے سبق، بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | जुमले जो भूलने से ज़रा पहले लौट आते हैं, पढ़ने के सबक़, बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
 Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
 You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
 You're offline, and no recordings are kept here yet. When you're back online, open a theme and keep a few. | ابھی انٹرنیٹ نہیں ہے، اور یہاں کوئی ریکارڈنگ رکھی ہوئی نہیں ہے۔ انٹرنیٹ آنے پر کوئی موضوع کھولیے اور کچھ رکھ لیجیے۔ | अभी इंटरनेट नहीं है, और यहाँ कोई रिकॉर्डिंग रखी हुई नहीं है। इंटरनेट आने पर कोई मौज़ू खोलिए और कुछ रख लीजिए।
@@ -1928,3 +1928,19 @@ Shows and videos | پروگرام اور ویڈیو | प्रोग्रा�
 The ones you keep | جو آپ رکھ لیں | जो आप रख लें
 Kept: %d | رکھے ہوئے: %d | रखे हुए: %d
 Things to talk about | بات کرنے کے لیے موضوع | बात करने के लिए मौज़ू
+Someone speaks to you. Think of a reply, say it aloud, and see how it compares. | کوئی آپ سے بات کرتا ہے۔ جواب سوچیے، زور سے بولیے، پھر ملا کر دیکھیے۔ | कोई आपसे बात करता है। जवाब सोचिए, ज़ोर से बोलिए, फिर मिलाकर देखिए।
+How you speak of yourself | آپ اپنے بارے میں کیسے بولتے ہیں | आप अपने बारे में कैसे बोलते हैं
+You say | آپ کہتے ہیں | आप कहते हैं
+For what you say in conversations. | بات چیت میں آپ کی باری کے لیے۔ | बातचीत में आपकी बारी के लिए।
+The voice didn't play. You can read it instead. | آواز نہیں چلی۔ آپ اسے پڑھ سکتے ہیں۔ | आवाज़ नहीं चली। आप इसे पढ़ सकते हैं।
+This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here. | اس براؤزر کی آواز انٹرنیٹ سے چلتی ہے: جو جملے یہ پڑھتی ہے، وہ براؤزر بنانے والوں تک جاتے ہیں۔ آپ یہاں جو کہتے یا کرتے ہیں، وہ کبھی نہیں جاتا۔ | इस ब्राउज़र की आवाज़ इंटरनेट से चलती है: जो जुमले यह पढ़ती है, वे ब्राउज़र बनाने वालों तक जाते हैं। आप यहाँ जो कहते या करते हैं, वह कभी नहीं जाता।
+This browser has no Hindi voice, so there's only the text. Phones usually have one. | اس براؤزر میں ہندی کی آواز نہیں ہے، اس لیے صرف لکھائی ہے۔ فون میں اکثر ہوتی ہے۔ | इस ब्राउज़र में हिन्दी की आवाज़ नहीं है, इसलिए सिर्फ़ लिखाई है। फ़ोन में अक्सर होती है।
+Tap a line, and then one of its words, to see what it means and hear people say it. | کوئی سطر چھوئیے، پھر اس کا کوئی لفظ، تاکہ اس کا مطلب دیکھیں اور لوگوں سے سنیں۔ | कोई लाइन छुइए, फिर उसका कोई लफ़्ज़, ताकि उसका मतलब देखें और लोगों से सुनें।
+Not quite. The right one has a tick. | یہ نہیں تھا۔ صحیح جواب پر نشان ہے۔ | यह नहीं था। सही जवाब पर निशान है।
+%d of %d right | %d صحیح، کل %d | %d सही, कुल %d
+Another one? | ایک اور؟ | एक और?
+All the stories | سب کہانیاں | सब कहानियाँ
+All the conversations | سب بات چیت | सब बातचीत
+Conversation | بات چیت | बातचीत
+Story | کہانی | कहानी
+Show English | انگریزی دکھائیے | अंग्रेज़ी दिखाइए
