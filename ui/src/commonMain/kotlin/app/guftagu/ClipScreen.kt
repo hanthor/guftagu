@@ -93,6 +93,9 @@ fun help(s: Stop) = when (s) {
 
     fun playPiece() { val r = passes[pass][piece]; p.play(clip, clip.segments[r.first].start, clip.segments[r.last].end) }
     fun go(n: Int) { p.stop(); env.speaker.stop(); stage = n }
+    /** What the first pass and the longer ones show of the words in a piece. One whose words they read says nothing. */
+    fun learn() { val lines = passes[pass][piece].map { clip.segments[it].line }; val common = env.content.common
+        if (stage == 2 && pass == 0 && stuck[piece] == Stop.WORD) Lexicon.stopped(s, common, lines, env.aim.words) else if (stage == 2 && !shown && (pass > 0 || stuck[piece] == null)) Lexicon.followed(s, common, lines, if (pass == 0) 0.4f else 0.15f) }
     fun nextPiece() {
         p.stop(); shown = false
         if (stage == 2 && pass == 0 && piece == passes[0].lastIndex && stuck.isNotEmpty()) { spot = 0; go(5); return }
@@ -124,7 +127,7 @@ fun help(s: Stop) = when (s) {
             1 -> Primary("Build it up", enabled = answers.size == questions.size) { go(2) }
             2 -> {
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
-                Primary(if (shown) "Next" else "I followed that") { nextPiece() }
+                Primary(if (shown) "Next" else "I followed that") { learn(); nextPiece() }
             }
             5 -> {
                 if (!shown) OutlinedButton({ shown = true }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Show me the words")) }
@@ -135,7 +138,7 @@ fun help(s: Stop) = when (s) {
             else -> {
                 Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
-                Primary("Finish") { s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount()); if (ask) go(4) else env.back() }
+                Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount()); if (ask) go(4) else env.back() }
             }
         }
     }) {

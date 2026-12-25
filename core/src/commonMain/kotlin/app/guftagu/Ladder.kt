@@ -30,9 +30,13 @@ data class Pace(val rate: Float, val clear: Int) {
 }
 
 /** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
-data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", /** Seconds beyond which recordings have been too long for them, as in [Ladder.limit]. */ val most: Float = Float.MAX_VALUE, /** How each recording is spoken. */ val pace: Map<String, Pace> = emptyMap(), /** How much fast speech troubles them, as in [Pace.strain]. */ val fast: Float = 1f, val sink: (String) -> Float = { 0f }) {
+data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", /** Seconds beyond which recordings have been too long for them, as in [Ladder.limit]. */ val most: Float = Float.MAX_VALUE, /** How each recording is spoken. */ val pace: Map<String, Pace> = emptyMap(), /** How much fast speech troubles them, as in [Pace.strain]. */ val fast: Float = 1f,
+               /** What is known of single words, as in [Lexicon.shift]. */ val shift: FloatArray? = null, /** The words they are learning now, by their place in [common]. */ val learning: Set<Int> = emptySet(), val sink: (String) -> Float = { 0f }) {
     /** How hard [c] is, as a number of common words to know: what its words need, more if it is spoken fast or unclearly, less if slowly and clearly. */
-    fun load(c: Clip): Int = hard(c, common, pace, fast)
+    fun load(c: Clip): Int = hard(c, common, pace, fast, shift)
+    /** The words of [c] they are learning now, the commonest first. */
+    fun meets(c: Clip): List<Int> = if (learning.isEmpty()) emptyList() else c.ranks(common).filter { it in learning }.distinct().sorted()
+    private fun rank(w: String): Float = (common[w] ?: -1).let { if (it < 0 || shift == null) it.toFloat() else it * shift[it] }
     /** How far [c] is from suiting them, in seconds. Being too hard puts it off most, being far too easy a little; leaning to Urdu or Hindi only a little. A word or two alone is hardly listening. */
     fun miss(c: Clip): Float {
         val over = if (common.isEmpty()) 0f else load(c).toFloat() / words - 1
@@ -45,14 +49,14 @@ data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: M
     /** How [c] would feel to them now, by its words, its speed and how clear it is. A long one isn't harder for being long. */
     fun fit(c: Clip): Fit { val load = load(c); return if (load < words * 0.5f) Fit.EASY else if (load <= words * 1.1f) Fit.RIGHT else if (load <= words * 1.6f) Fit.STRETCH else Fit.HARD }
     /** The beginnings of the words they're taken to know. */
-    private val known by lazy { common.filter { it.value < words * 0.9f }.keys.flatMap { w -> (3..w.length).map(w::take) }.toSet() }
+    private val known by lazy { common.filter { rank(it.key) < words * 0.9f }.keys.flatMap { w -> (3..w.length).map(w::take) }.toSet() }
     /** Up to [most] words of [c] likely to be new to them: said more than once if possible, and the commonest first, since those are the most use. Another form of a word they know isn't new, and words outside [common] may be slips of the transcript. */
     fun news(c: Clip, most: Int = 2): List<Line> {
-        val said = c.segments.flatMap { s -> Content.words(s.line.ur).map { it to s.line } }.filter { (w, _) -> w.length > 2 && (common[w] ?: -1) >= words * 0.9f && (w.length < 5 || w.dropLast(2) !in known) }.groupBy({ it.first }, { it.second })
+        val said = c.segments.flatMap { s -> Content.words(s.line.ur).map { it to s.line } }.filter { (w, _) -> w.length > 2 && rank(w) >= words * 0.9f && (w.length < 5 || w.dropLast(2) !in known) }.groupBy({ it.first }, { it.second })
         return said.entries.sortedWith(compareBy({ it.value.size < 2 }, { common.getValue(it.key) })).take(most).mapNotNull { (w, l) -> Examples.spot(l[0].ur, w)?.let { Follow.cut(l[0], it) } }
     }
 }
-private fun hard(c: Clip, common: Map<String, Int>, pace: Map<String, Pace>, fast: Float) = (c.need(common) * (pace[c.id]?.strain(fast) ?: 1f)).toInt()
+private fun hard(c: Clip, common: Map<String, Int>, pace: Map<String, Pace>, fast: Float, shift: FloatArray?) = (c.need(common, shift) * (pace[c.id]?.strain(fast) ?: 1f)).toInt()
 
 /** How hard a recording is for one learner. */
 enum class Fit { EASY, RIGHT, STRETCH, HARD }
@@ -73,9 +77,10 @@ object Ladder {
         var words = START_WORDS[i]; var top = Float.MAX_VALUE
         // Someone whom speed stops more often than new words finds the same fast recording harder.
         val stops = store.stops().toMap(); val fast = if (stops.isEmpty()) 1f else 0.7f + 1.5f * (stops[Stop.FAST] ?: 0) / stops.values.sum()
-        fun load(c: Clip) = hard(c, content.common, content.pace, fast)
+        val shift = Lexicon.shift(content.common, store)
+        fun load(c: Clip) = hard(c, content.common, content.pace, fast, shift)
         store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).forEach { (id, h) -> clips[id]?.let { c -> top = limit(top, h.felt, c, load(c) <= words); words = guess(words, h.felt, c, load(c)) } }
-        return Aim(minOf(goal(library, store.finished, store.heard, START_SECONDS[i]), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, content.pace, fast, Quality.sink(store, content.doubts))
+        return Aim(minOf(goal(library, store.finished, store.heard, START_SECONDS[i]), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, content.pace, fast, shift, Lexicon.learning(store, content.common, words.toInt()).mapNotNull { content.common[it] }.toSet(), Quality.sink(store, content.doubts))
     }
     /** The length that was too long, thought to be [top] until now. Only a hard one whose words they [knew] says so, and nothing under 20 seconds is too long; each recording since that wasn't hard moves it on a little, and one as long moves it past. */
     internal fun limit(top: Float, felt: Felt?, c: Clip, knew: Boolean): Float = when (felt) {

@@ -14,9 +14,9 @@ data class CourseUnit(val index: Int, val id: String, val title: String, val goa
 /** What Today offers. [work] is a conversation or a speaking topic. */
 data class DayPlan(val unit: CourseUnit?, val clip: Clip, val work: String, val story: String, val why: Pick = Pick(clip, Why.LEVEL))
 
-/** Why a recording was chosen for today: its place, an interest, the unit, or only its level; [AGAIN] was too hard before, [REST] suits but has been heard, and [NEAREST] is the best of what's left. */
-enum class Why { PLACE, INTEREST, UNIT, LEVEL, STRETCH, AGAIN, REST, NEAREST }
-data class Pick(val clip: Clip, val why: Why, /** The interest it was chosen for. */ val interest: String = "")
+/** Why a recording was chosen for today: its place, an interest, the unit, or only its level; [AGAIN] was too hard before, [WORDS] has words they are learning, [REST] suits but has been heard, and [NEAREST] is the best of what's left. */
+enum class Why { WORDS, PLACE, INTEREST, UNIT, LEVEL, STRETCH, AGAIN, REST, NEAREST }
+data class Pick(val clip: Clip, val why: Why, /** The interest it was chosen for, or the words, as they are written in Urdu. */ val interest: String = "")
 
 object Course {
     const val REST = 10
@@ -106,7 +106,7 @@ object Course {
 
     /**
      * The new recording that suits the learner best now. What would suit them by itself, [Aim.miss], is moved by what they have heard lately: up to half of it from the place they chose, half on what they like,
-     * and half on the unit's topics, each pulling harder the less there has been of it; and away from the last themes and speakers, and from the like of what they turned down.
+     * and half on the unit's topics, each pulling harder the less there has been of it; towards words they are learning now, so that they meet them again in other mouths; and away from the last themes and speakers, and from the like of what they turned down.
      * The app's own recordings come early, and are the first of all. On every third day, one that was too hard comes back once it has rested for [REST] days. Recordings waiting for a person's check are never picked.
      */
     fun pick(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(),
@@ -131,12 +131,12 @@ object Course {
         val mine = content.clips.filter { it.id in met && fresh(it) && aim.suits(it) }
         // Their first recording is one of the app's own.
         val from = if (lately.isEmpty() && mine.isNotEmpty()) mine else mine + open.filter { fresh(it) && aim.suits(it) }
-        fun pulls(c: Clip) = listOf(Pick(c, Why.PLACE) to (if (aim.near(c)) 60 * near else 0f), Pick(c, Why.UNIT) to (if (onUnit(c)) 45 * course else 0f), Pick(c, Why.INTEREST) to (if (likes(c)) 55 * like else 0f))
+        fun pulls(c: Clip) = listOf(Pick(c, Why.WORDS) to 16f * minOf(3, aim.meets(c).size), Pick(c, Why.PLACE) to (if (aim.near(c)) 60 * near else 0f), Pick(c, Why.UNIT) to (if (onUnit(c)) 45 * course else 0f), Pick(c, Why.INTEREST) to (if (likes(c)) 55 * like else 0f))
         fun cost(c: Clip) = aim.miss(c) - pulls(c).sumOf { it.second.toDouble() }.toFloat() + (if (aim.near(c) && near == 0f) 60 else 0) + 12 * themes.count { it != OTHER && it == theme(content, c) } +
             (if (lately.firstOrNull()?.let { it.sub == c.sub && it.who == c.who } == true) 8 else 0) + 6 * minOf(3, c.about.maxOfOrNull { turned[it] ?: 0 } ?: 0) - (if (c in own) 70 else 0) + ((c.id.hashCode() + today * 7919) and 7)
         from.minByOrNull(::cost)?.let { c ->
             val (p, pull) = pulls(c).maxBy { it.second }
-            return if (pull <= 0f) Pick(c, Why.LEVEL) else if (p.why == Why.INTEREST) p.copy(interest = interests.first { i -> INTERESTS[i].orEmpty().any { it in c.about } }) else p
+            return if (pull <= 0f) Pick(c, Why.LEVEL) else if (p.why == Why.WORDS) p.copy(interest = aim.meets(c).take(2).joinToString(" ") { aim.common.entries.elementAt(it).key }) else if (p.why == Why.INTEREST) p.copy(interest = interests.first { i -> INTERESTS[i].orEmpty().any { it in c.about } }) else p
         }
         // Better one that suits them again, after a rest, than a new one that doesn't.
         (content.clips + open).filter { !cool(it) && aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minWithOrNull(compareBy({ heard[it.id]?.sounded == Sounded.READ }, { finished.getValue("clip:${it.id}") }))?.let { return Pick(it, Why.REST) }

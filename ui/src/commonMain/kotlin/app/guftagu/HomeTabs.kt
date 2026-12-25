@@ -124,6 +124,23 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
 /** Who is talking: "Man · 18-30". The marks keep an age from turning round in right-to-left text. */
 @Composable fun who(c: Clip) = c.who.split(", ").map { if (it[0].isDigit()) "\u2066$it\u2069" else tr(it) }.joinToString(" · ")
 
+/** What the app has worked out about the learner's words, once there is something to go by. */
+@Composable private fun Words(env: Env) { val s = env.store; val common = env.content.common; val n = s.lexicon
+    if (s.words.size < 30) return
+    val words = remember(n) { env.aim.words }; val learning = remember(n) { Lexicon.learning(s, common, words).take(8) }; val size = remember(n) { Lexicon.size(s, common, words) }
+    Panel {
+        Text(tr("Your words"), style = MaterialTheme.typography.titleMedium)
+        Bar("Words you likely know", size, common.size)
+        Quiet(tr("Worked out from what you follow, look up and remember, over the %d words people say most.", common.size))
+        if (learning.isNotEmpty()) {
+            Text(tr("Learning now"), style = MaterialTheme.typography.titleSmall)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { learning.forEach { w -> val l = Line(w, "", "", ""); val f = env.book()?.find(l)
+                AssistChip({ env.ask(Asked(f?.head?.line ?: l, f?.head?.line ?: l, found = f)) }, { Text(written(env, w)) }) } }
+            Quiet("Recordings with these words come up more often, so you hear them from other people too.")
+        }
+    }
+}
+
 /** All that is still to download, in the order it's most use: from the place the learner chose, then the easy ones for someone at an early level, then Lucknow's. */
 private fun gather(env: Env): List<Offer> { val place = env.settings.place; val early = env.settings.level in 0..2
     return env.downloads.left.sortedWith(compareBy({ place.isEmpty() || place !in it.from }, { early && "easy" !in it.id }, { it.title != "Lucknow" })) }
@@ -342,6 +359,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Bar("Can say for good", strong(Mode.SPEAK), total)
             Quiet("“For good” means you're likely to still know it three weeks from now.")
         }
+        Words(env)
         s.stops().takeIf { it.isNotEmpty() }?.let { l ->
             Panel {
                 Text(tr("What stops you in recordings"), style = MaterialTheme.typography.titleMedium)

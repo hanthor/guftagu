@@ -27,6 +27,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `offer` | | What Today offers, from 1.25: `day`, `sign` (the answers it was made for) and `items`, a list of `[kind, key, cause, note]`. Absent until Today was opened |
 | `tastes` | | Kind of practice to `[times offered, times done, day last offered]`, from 1.25 |
 | `passed` | | What was turned down, to the day, from 1.25. Forgotten after 90 days |
+| `words` | | Word, as written in `common.txt`, to `[signs for or against it being known, from -4 to 4; times met; day last met]`, from 1.26 |
 | `settings` | yes | See below |
 
 A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:V` clip from a video, `:R` reading. `felt`, `fault`, `sounded` and `slip` are the names of the enum values in the code, so those names must not change. Except for `slip`, blank means none.

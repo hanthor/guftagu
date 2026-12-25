@@ -89,6 +89,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     var offer by mutableStateOf<Agenda?>(null); private set
     val tastes = mutableStateMapOf<Act, Taste>()
     val passed = mutableStateMapOf<String, Long>()
+    /** What is known of single words, by how they are written in common.txt; see [Lexicon]. [lexicon] counts its changes. */
+    val words = HashMap<String, Known>()
+    var lexicon by mutableStateOf(0); private set
+    internal fun learnt() { lexicon++; save() }
     /** Words looked up lately, by [Headword.id], the latest first. */
     var looked by mutableStateOf(emptyList<String>()); private set
     /** The last few searches that found something, the latest first. */
@@ -244,7 +248,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty()) all else JsonObject(all + more) }.toString()
+        if (more.isEmpty() && words.isEmpty()) all else JsonObject(all + more + if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) }))) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -284,7 +288,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
+        val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
         memory.clear(); memory.putAll(mem)
+        words.clear(); words.putAll(wor); lexicon++
         offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)

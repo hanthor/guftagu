@@ -1959,3 +1959,9 @@ You're on mobile data, so they'll wait for Wi-Fi. | آپ موبائل ڈیٹا �
 You can start right away. They arrive while you practise. | آپ ابھی شروع کر سکتے ہیں۔ یہ آپ کی مشق کے دوران آتی رہیں گی۔ | आप अभी शुरू कर सकते हैं। ये आपकी मश्क़ के दौरान आती रहेंगी।
 Your recordings are waiting for Wi-Fi. | آپ کی ریکارڈنگز وائی فائی کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग वाई-फ़ाई का इंतज़ार कर रही हैं।
 Use mobile data | موبائل ڈیٹا استعمال کیجیے | मोबाइल डेटा इस्तेमाल कीजिए
+It has words you're learning: %s. | اس میں وہ لفظ ہیں جو آپ سیکھ رہے ہیں: %s۔ | इसमें वे लफ़्ज़ हैं जो आप सीख रहे हैं: %s।
+Your words | آپ کے لفظ | आपके लफ़्ज़
+Words you likely know | لفظ جو آپ شاید جانتے ہیں | लफ़्ज़ जो आप शायद जानते हैं
+Worked out from what you follow, look up and remember, over the %d words people say most. | آپ جو سمجھتے، ڈھونڈتے اور یاد رکھتے ہیں، اس سے لگایا گیا اندازہ، ان %d لفظوں پر جو لوگ سب سے زیادہ بولتے ہیں۔ | आप जो समझते, ढूँढते और याद रखते हैं, उससे लगाया गया अंदाज़ा, उन %d लफ़्ज़ों पर जो लोग सबसे ज़्यादा बोलते हैं।
+Learning now | ابھی سیکھ رہے ہیں | अभी सीख रहे हैं
+Recordings with these words come up more often, so you hear them from other people too. | ان لفظوں والی ریکارڈنگز زیادہ آتی ہیں، تاکہ آپ انھیں اور لوگوں سے بھی سنیں۔ | इन लफ़्ज़ों वाली रिकॉर्डिंग ज़्यादा आती हैं, ताकि आप इन्हें और लोगों से भी सुनें।
