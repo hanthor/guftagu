@@ -114,7 +114,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         fun Line.said() = forSpeaker(set.feminine)
         return json("card" to card(d), "man" to d.man, "turns" to d.turns.data { t -> json("partner" to t.partner.said().data(), "goal" to tongue.say(t.goal), "best" to t.best.line.said().data(),
             "replies" to t.replies.shuffled().data { json("q" to it.quality.toString(), "line" to it.line.said().data(), "note" to it.line.note) }) }) }
-    /** [kind] is story or talk. */
+    /** [kind] is story, talk, round or lines. */
     fun finished(kind: String, id: String) = store.finish("$kind:$id")
     /** Where each word of [line] stands in every script, by the characters from which a voice says it in [script], "hi" or "ur". */
     fun spots(line: dynamic, script: String): Array<Any?> { val l = line(line); val spoken = if (script == "hi") l.hi else l.ur; val at = Follow.words(spoken)
@@ -161,6 +161,21 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     /** An answer about a word, as it's written. */
     fun answered(written: String, right: Boolean) = store.scriptAnswer(written, right)
+
+    /** Whether there are lines made only of letters met, and whether they've been read today. */
+    fun linesCard(script: String): dynamic { val lessons = lessonsIn(script)
+        return json("ready" to (Reading.readable(content.phrases.values, lessons[0].script, Reading.met(lessons, store.finished)).size >= Reading.LINES), "done" to (store.finished["lines:$script"] == store.day())) }
+    /** Whole lines to read aloud, in the learner's forms, each with what it's checked against in the other scripts. */
+    fun wholeLines(script: String): dynamic { val lessons = lessonsIn(script); val s = lessons[0].script; val roman = set.romanFor(s)
+        val other = Settings(showUr = s == Script.DEVANAGARI && !roman, showHi = s == Script.NASTALIQ && !roman, urduOnly = set.urduOnly)
+        return json("rounds" to Reading.ROUNDS, "lines" to Reading.lines(content.phrases.values, s, Reading.met(lessons, store.finished)).data {
+            val l = it.line.forSpeaker(set.feminine)
+            // As the app shows them: a line is never left blank for want of one spelling.
+            val bare = !other.showUr && !other.showHi && l.ro.isEmpty()
+            json("written" to if (s == Script.NASTALIQ) l.ur else l.hi, "line" to l.data(), "other" to json(
+                "ur" to if (other.showUr || l.hi.isBlank() && !(other.roman && l.ro.isNotBlank())) l.ur else "", "hi" to if (other.showHi || bare) l.hi else "",
+                "ro" to if (other.roman) l.ro else "", "en" to if (other.urduOnly) "" else l.en))
+        }) }
 
     // ---- Videos on YouTube.
     val terms = YouTube.TERMS
