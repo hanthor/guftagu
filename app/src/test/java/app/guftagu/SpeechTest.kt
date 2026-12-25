@@ -104,6 +104,18 @@ class SpeechTest {
     @Test fun recogniserFallsBackToHindiAndExplainsFailure() {
         launch(Locale("ur", "PK"))
         tap("Recall"); tap("Show meaning"); tap("Check me")
+        val hindiFirst = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        assertEquals("hi-IN", shadowOf(hindiFirst).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE"))
+        scenario.onActivity { shadowOf(hindiFirst).triggerOnError(12) }; ui.waitForIdle()
+        val urduFallback = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        assertEquals("ur-IN", shadowOf(urduFallback).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE"))
+        scenario.onActivity { shadowOf(urduFallback).triggerOnError(SpeechRecognizer.ERROR_NETWORK) }; ui.waitForIdle()
+        assertTrue(has("needs a connection"))
+
+        scenario.close()
+        app.store.update { it.withSpectrum(3) }
+        launch(Locale("ur", "PK"))
+        tap("Recall"); tap("Show meaning"); tap("Check me")
         val urdu = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
         assertEquals("ur-IN", shadowOf(urdu).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE"))
         scenario.onActivity { shadowOf(urdu).triggerOnError(12) }; ui.waitForIdle()

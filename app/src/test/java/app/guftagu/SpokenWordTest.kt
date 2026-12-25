@@ -105,7 +105,7 @@ class SpokenWordTest {
     @Test fun anExampleCanStartAtTheWord() {
         val clip = app.content.clips.first { it.id == "dar" }; val seg = clip.segments[0]
         readAlong("And then what happened", "Mastering fear", clip)
-        val x = ui.onNodeWithText(seg.line.hi); x.performScrollTo()
+        val x = ui.onNodeWithText(seg.line.hi, useUnmergedTree = true); x.performScrollTo()
         val out = ArrayList<TextLayoutResult>(); x.fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(out)
         val held = "इंसान"; val at = out[0].getBoundingBox(seg.line.hi.indexOf(held) + 1).center
         x.performTouchInput { longClick(at) }; ui.waitForIdle(); ui.waitUntil(5000) { has("Real people saying it") }; ui.waitForIdle()

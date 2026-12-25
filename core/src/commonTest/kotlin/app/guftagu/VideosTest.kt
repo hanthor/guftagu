@@ -84,6 +84,38 @@ class VideosTest {
     /** What is in the app: none until someone has watched a video. Each needs its title in both scripts, and a video the app lists. */
     @Test fun theAppsOwnQuestionsAreWhole() {
         val words = Words(testFiles.getValue("urdu.txt"))
-        content.quizzes.forEach { q -> assertTrue(q.title in words, q.title); assertTrue(content.shows.any { it.video == q.video }, "${q.id}: no such show") }
+        content.quizzes.forEach { q ->
+            assertTrue(q.title in words, q.title)
+            assertTrue(content.shows.any { it.video == q.video } || content.watch.any { it.video == q.video }, "${q.id}: no such show or watch video")
+        }
+    }
+
+    @Test fun richVideoStudyGuideParsesTranscriptWordsAndTrickySpots() {
+        val rich = """
+            # guide1 | https://youtu.be/$v | 0:05 | 1:20 | Study guide | Reviewer, 2026
+            ? یہ کیا ہے؟ | यह क्या है? | yeh kya hai? | What is this?
+            + مثال | मिसाल | misaal | An example
+            - کہانی | कहानी | kahaani | A story
+            = 0:05 | 0:09.5 | نمستے دوست | नमस्ते दोस्त | namaste dost | Hello friend
+            = 0:10 | 0:14 | آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you?
+            * مثال | मिसाल | misaal | example | common everyday noun
+            * کہانی | कहानी | kahaani | story
+            @ 0:10 | 0:14 | fast | آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you? | spoken quickly
+            @ 0:15 | 0:18 | register | آپ کا شکریہ | आपका धन्यवाद | aapka dhanyavaad | Thank you | polite form
+        """.trimIndent()
+        val q = Quiz.read(rich).single()
+        assertEquals(1, q.questions.size)
+        assertEquals(2, q.lines.size)
+        assertEquals(5f, q.lines[0].from)
+        assertEquals(9.5f, q.lines[0].to)
+        assertEquals(2, q.words.size)
+        assertEquals("common everyday noun", q.words[0].note)
+        assertEquals("", q.words[1].note)
+        assertEquals(2, q.tricky.size)
+        assertEquals(SpotKind.FAST, q.tricky[0].kind)
+        assertEquals(SpotKind.REGISTER, q.tricky[1].kind)
+        assertFails { Quiz.read(rich.replace("0:09.5", "0:04")) }
+        assertFails { Quiz.read(rich.replace("| fast |", "| unknown |")) }
+        assertFails { Quiz.read(rich.replace("? یہ", "! یہ")) }
     }
 }

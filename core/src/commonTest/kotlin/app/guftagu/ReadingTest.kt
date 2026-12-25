@@ -85,12 +85,18 @@ class ReadingTest {
     }
 
     @Test fun whatYouReadDecidesWhatYouLearn() {
-        val hi = Settings(readsHi = true); val ur = Settings(readsUr = true); val both = Settings(readsHi = true, readsUr = true)
-        assertEquals(Script.entries.toList(), Settings().learning); assertEquals(listOf(Script.NASTALIQ), hi.learning); assertTrue(both.learning.isEmpty())
-        assertTrue(Settings().romanFor(Script.NASTALIQ)); assertFalse(hi.romanFor(Script.NASTALIQ)); assertTrue(hi.romanFor(Script.DEVANAGARI)); assertFalse(Settings(urduOnly = true).romanFor(Script.NASTALIQ))
-        assertFalse(ur.appInHi); assertTrue(hi.appInHi && both.appInHi && Settings().appInHi); assertFalse(hi.copy(showHi = false).appInHi)
+        val pureHi = Settings(spectrum = 0, readsHi = true)
+        val urduLearnerReadingHi = Settings(spectrum = 3, readsHi = true)
+        val both = Settings(readsHi = true, readsUr = true)
+        val ur = Settings(spectrum = 4, readsUr = true)
+        assertEquals(listOf(Script.DEVANAGARI), Settings().learning)
+        assertTrue(pureHi.learning.isEmpty(), "pure Hindi never forces Nastaliq")
+        assertEquals(listOf(Script.NASTALIQ), urduLearnerReadingHi.learning)
+        assertTrue(both.learning.isEmpty())
+        assertTrue(Settings().romanFor(Script.NASTALIQ)); assertFalse(urduLearnerReadingHi.romanFor(Script.NASTALIQ)); assertTrue(urduLearnerReadingHi.romanFor(Script.DEVANAGARI)); assertFalse(Settings(urduOnly = true).romanFor(Script.NASTALIQ))
+        assertFalse(ur.appInHi); assertTrue(urduLearnerReadingHi.appInHi && both.appInHi && Settings().appInHi); assertFalse(urduLearnerReadingHi.copy(showHi = false).appInHi)
         val done = mapOf("deva:0" to 1L)
-        for (day in 0L..3L) { assertEquals(Script.NASTALIQ, Reading.today(content.lessons, done, day, hi.learning)); assertNull(Reading.today(content.lessons, done, day, both.learning)) }
+        for (day in 0L..3L) { assertEquals(Script.NASTALIQ, Reading.today(content.lessons, done, day, urduLearnerReadingHi.learning)); assertNull(Reading.today(content.lessons, done, day, both.learning)) }
         val s = Store(null, { 1L }) {}; s.update { ur }; assertEquals(ur, Store(s.export(), { 1L }) {}.settings)
     }
 

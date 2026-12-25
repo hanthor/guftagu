@@ -19,7 +19,7 @@
 = xdc0d6ff6c7 | 41.43 | 42.66 | uttar-pradesh | اور کیا پرابلم ہے؟ | और क्या प्रॉब्लम है? | aur kya problem hai? | What else is the matter?
 # talk | again
 > سنائی نہیں دیا | सुनाई नहीं दिया | sunaai nahin diya | Didn't catch that
-* یہ نہیں کہتے کہ آپ صاف نہیں بولے۔ قصور آواز کا ہے۔ | यह नहीं कहते कि आप साफ़ नहीं बोले। क़ुसूर आवाज़ का है। | yeh nahin kehte ki aap saaf nahin bole. qusoor aawaaz ka hai. | They don't say you spoke badly. They put it down to the sound.
+* یہ نہیں کہتے کہ آپ صاف نہیں بولے۔ قصور آواز کا ہے۔ | यह नहीं कहते कि आप साफ़ नहीं बोले। दोष आवाज़ का है। | yeh nahin kehte ki aap saaf nahin bole. qusoor aawaaz ka hai. | They don't say you spoke badly. They put it down to the sound.
 ? میں اسٹیشن کے پاس والی ہیلو؟ ہیلو؟ | मैं स्टेशन के पास वाली हैलो? हैलो? | main station ke paas waali hello? hello? | I'm by the station, near the... hello? hello?
 = xd95290785d | 40.38 | 42.18 | uttar-pradesh | صاف آواز نہیں آ رہی آپ کی۔ | साफ़ आवाज़ नहीं आ रही आपकी। | saaf aawaaz nahin aa rahi aapki. | I can't hear you clearly.
 = x7c68c878bd | 18.44 | 20.62 | delhi | ہاں سر، آواز کلیئر نہیں آ رہی تھی آپ کی۔ | हाँ सर, आवाज़ क्लियर नहीं आ रही थी आपकी। | haan sir, aawaaz clear nahin aa rahi thi aapki. | Yes sir, your voice wasn't coming through clearly.
@@ -53,8 +53,8 @@
 = xc1846150b7 | 139.93 | 142.8 | uttar-pradesh | ٹھیک ہے بھائی، مجھے انتظار رہے گا۔ | ठीक है भाई, मुझे इंतज़ार रहेगा। | theek hai bhai, mujhe intezaar rahega. | All right, brother, I'll be waiting.
 # form | ne
 > نے | ने | ne | What somebody did: ne
-* کرنے والے کے ساتھ نے آتا ہے، اور فعل اس چیز کے حساب سے بدلتا ہے: ٹیکسی بک کی، نمبر دیا۔ | करने वाले के साथ ने आता है, और फ़ेल उस चीज़ के हिसाब से बदलता है: टैक्सी बुक की, नंबर दिया। | karne waale ke saath ne aata hai, aur fel us cheez ke hisaab se badalta hai: taxi book ki, number diya. | When somebody did something to something, the doer takes "ne". The verb then matches the thing, not the doer: taxi book ki, number diya.
-? حال ہی میں آپ نے کیا خریدا یا بنایا؟ اس کا پورا قصہ سنائیے۔ | हाल ही में आपने क्या ख़रीदा या बनाया? उसका पूरा क़िस्सा सुनाइए। | haal hi mein aapne kya khareeda ya banaaya? uska poora qissa sunaaiye. | What did you buy or make lately? Tell the whole story of it.
+* کرنے والے کے ساتھ نے آتا ہے، اور فعل اس چیز کے حساب سے بدلتا ہے: ٹیکسی بک کی، نمبر دیا۔ | करने वाले के साथ ने आता है, और क्रिया उस चीज़ के हिसाब से बदलती है: टैक्सी बुक की, नंबर दिया। | karne waale ke saath ne aata hai, aur fel us cheez ke hisaab se badalta hai: taxi book ki, number diya. | When somebody did something to something, the doer takes "ne". The verb then matches the thing, not the doer: taxi book ki, number diya.
+? حال ہی میں آپ نے کیا خریدا یا بنایا؟ اس کا پورا قصہ سنائیے۔ | हाल ही में आपने क्या ख़रीदा या बनाया? उसकी पूरी कहानी सुनाइए। | haal hi mein aapne kya khareeda ya banaaya? uska poora qissa sunaaiye. | What did you buy or make lately? Tell the whole story of it.
 = x18c3aaad34 | 10.61 | 13.56 | lucknow-2-1 | سر، میں [نے] کل آپ کے یہاں سے ایک ٹیکسی بک کی تھی۔ | सर, मैंने कल आपके यहाँ से एक टैक्सी बुक की थी। | sir, maine kal aapke yahaan se ek taxi book ki thi. | Sir, I booked a taxi with you yesterday.
 = x0c364c4c3b | 5.26 | 8.29 | uttar-pradesh-easy-4 | میں [نے] ابھی کچھ دیر پہلے اولا بک کیا تھا۔ | मैंने अभी कुछ देर पहले ओला बुक किया था। | maine abhi kuchh der pehle Ola book kiya tha. | I booked an Ola a little while ago.
 = xfad5d3e3d9 | 14.05 | 17.77 | uttar-pradesh-more | میں [نے] پچھلے ہفتے اپنے بھائی کی سرجری کرائی تھی۔ | मैंने पिछले हफ़्ते अपने भाई की सर्जरी कराई थी। | maine pichhle hafte apne bhai ki surgery karaai thi. | Last week I had my brother's operation done.
@@ -80,7 +80,7 @@
 = x82c7c15d17 | 61.11 | 63.11 | uttar-pradesh-3-1 | دو تین دن تو ویٹ کرنا [پڑے] گا آپ کو۔ | दो तीन दिन तो वेट करना पड़ेगा आपको। | do teen din to wait karna padega aapko. | You'll have to wait two or three days at least.
 # form | can
 > سکنا | सकना | sakna | What you can do, and asking if you may
-* سکنا کے ساتھ فعل سادہ رہتا ہے، صرف سکنا بدلتا ہے: آ سکتی ہیں، مل سکتا ہوں۔ | सकना के साथ फ़ेल सादा रहता है, सिर्फ़ सकना बदलता है: आ सकती हैं, मिल सकता हूँ। | sakna ke saath fel saada rehta hai, sirf sakna badalta hai: aa sakti hain, mil sakta hoon. | The verb before "sakna" stays bare, and only "sakna" changes: aa sakti hain, mil sakta hoon.
+* سکنا کے ساتھ فعل سادہ رہتا ہے، صرف سکنا بدلتا ہے: آ سکتی ہیں، مل سکتا ہوں۔ | सकना के साथ क्रिया सादी रहती है, सिर्फ़ सकना बदलता है: आ सकती हैं, मिल सकता हूँ। | sakna ke saath fel saada rehta hai, sirf sakna badalta hai: aa sakti hain, mil sakta hoon. | The verb before "sakna" stays bare, and only "sakna" changes: aa sakti hain, mil sakta hoon.
 ? ایک دوست گھر بدل رہا ہے اور آپ کے پاس وقت کم ہے۔ اسے بتائیے کہ آپ کیا کر {سکتے/سکتی} ہیں اور کیا نہیں۔ | एक दोस्त घर बदल रहा है और आपके पास वक़्त कम है। उसे बताइए कि आप क्या कर {सकते/सकती} हैं और क्या नहीं। | ek dost ghar badal raha hai aur aapke paas waqt kam hai. use bataaiye ki aap kya kar {sakte/sakti} hain aur kya nahin. | A friend is moving house and you're short of time. Tell him what you can do and what you can't.
 = x7561e0000e | 78.35 | 80.29 | uttar-pradesh-3-1 | آپ کل تین بجے آ [سکتی] ہیں۔ | आप कल तीन बजे आ सकती हैं। | aap kal teen baje aa sakti hain. | You can come at three tomorrow. (to a woman)
 = xd9341e7a9c | 6.74 | 9.02 | madhya-pradesh-hindi-easy-4 | تو آپ کب آ [سکتی] ہیں؟ | तो आप कब आ सकती हैं? | to aap kab aa sakti hain? | So when can you come? (to a woman)
@@ -94,7 +94,7 @@
 = xc61d056d8a | 7.35 | 12.24 | delhi | جی بتائیے، میں آپ کی کیا مدد کر [سکتی] ہوں؟ | जी बताइए, मैं आपकी क्या मदद कर सकती हूँ? | ji bataaiye, main aapki kya madad kar sakti hoon? | Yes, tell me, how can I help you? (a woman speaking)
 # form | do
 > کر دیجیے | कर दीजिए | kar deejiye | Doing it for someone
-* فعل کے بعد دینا لگے تو کام کسی دوسرے کے لیے ہوتا ہے: بتا دیجیے، کر دیں گے۔ درخواست بھی نرم ہو جاتی ہے۔ | फ़ेल के बाद देना लगे तो काम किसी दूसरे के लिए होता है: बता दीजिए, कर देंगे। दरख़्वास्त भी नरम हो जाती है। | fel ke baad dena lage to kaam kisi doosre ke liye hota hai: bata deejiye, kar denge. darkhwaast bhi narm ho jaati hai. | "dena" after another verb makes it something done for somebody: bata deejiye, kar denge. It softens a request too.
+* فعل کے بعد دینا لگے تو کام کسی دوسرے کے لیے ہوتا ہے: بتا دیجیے، کر دیں گے۔ درخواست بھی نرم ہو جاتی ہے۔ | क्रिया के बाद देना लगे तो काम किसी दूसरे के लिए होता है: बता दीजिए, कर देंगे। अनुरोध भी नरम हो जाता है। | fel ke baad dena lage to kaam kisi doosre ke liye hota hai: bata deejiye, kar denge. darkhwaast bhi narm ho jaati hai. | "dena" after another verb makes it something done for somebody: bata deejiye, kar denge. It softens a request too.
 ? آپ کچھ دن کے لیے باہر جا {رہے/رہی} ہیں۔ پڑوسی کو بتائیے کہ آپ کے پیچھے کیا کیا کر دیں۔ | आप कुछ दिन के लिए बाहर जा {रहे/रही} हैं। पड़ोसी को बताइए कि आपके पीछे क्या-क्या कर दें। | aap kuchh din ke liye baahar ja {rahe/rahi} hain. padosi ko bataaiye ki aapke peechhe kya-kya kar dein. | You're going away for a few days. Tell a neighbour what to do for you while you're gone.
 = xeacf381ef4 | 4.09 | 6.66 | madhya-pradesh-hindi-easy-4 | کل آپ مجھے بتا [دیجیے]، مجھے کتنے بجے آنا ہے کل۔ | कल आप मुझे बता दीजिए, मुझे कितने बजे आना है कल। | kal aap mujhe bata deejiye, mujhe kitne baje aana hai kal. | Let me know tomorrow what time I'm to come.
 = xe0bad9d41d | 125.43 | 129.73 | bihar | نہیں میم، تھوڑا جلدی بتا [دیجیے] نا، مجھے ضرورت ہے کپڑے کی۔ | नहीं मैम, थोड़ा जल्दी बता दीजिए ना, मुझे ज़रूरत है कपड़े की। | nahin ma'am, thoda jaldi bata deejiye na, mujhe zaroorat hai kapde ki. | No ma'am, please let me know a bit sooner. I need the clothes.
@@ -156,4 +156,4 @@
 # say | yard
 > میں اچھا گا لیتا، مگر یہ مائک ہی خراب ہے۔ | मैं अच्छा गा लेता, मगर यह माइक ही ख़राब है। | main achha ga leta, magar yeh mic hi kharaab hai. | I'd have sung well, but this microphone is no good.
 = ناچ نہ جانے، آنگن ٹیڑھا۔ | नाच न जाने, आँगन टेढ़ा। | naach na jaane, aangan tedha. | Can't dance, so the courtyard is crooked.
-* کام خود نہ آئے اور قصور کسی اور چیز کا بتائیں۔ | काम ख़ुद न आए और क़ुसूर किसी और चीज़ का बताएँ। | kaam khud na aaye aur qusoor kisi aur cheez ka bataayen. | Someone can't do a thing, and blames something else for it.
+* کام خود نہ آئے اور قصور کسی اور چیز کا بتائیں۔ | काम ख़ुद न आए और दोष किसी और चीज़ का बताएँ। | kaam khud na aaye aur qusoor kisi aur cheez ka bataayen. | Someone can't do a thing, and blames something else for it.

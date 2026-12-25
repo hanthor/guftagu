@@ -27,12 +27,12 @@ object Course {
     /** With fewer recordings than this, an interest runs dry within weeks, and the learner is told so. */
     const val THIN = 40
 
-    /** The scripts Today teaches. Someone new to both starts with the one they lean to. */
+    /** The scripts Today teaches: one unfamiliar script at a time, in spectrum priority order (Rule R1). */
     fun scripts(content: Content, store: Store): List<Script> {
         val s = store.settings
-        if (s.noReading) return emptyList()
-        val first = when (s.lean) { "ur" -> Script.NASTALIQ; "hi" -> Script.DEVANAGARI; else -> null }
-        return if (first in s.learning && content.lessons.getValue(first!!).any { it.id !in store.finished }) listOf(first) else s.learning
+        if (s.noReading || s.learning.isEmpty()) return emptyList()
+        val next = s.learning.firstOrNull { sc -> content.lessons[sc].orEmpty().any { it.id !in store.finished } }
+        return listOf(next ?: s.learning.first())
     }
     /**
      * The unit being worked on: the learner's choice while it's unfinished, or else the first unfinished one. Null once all are done.
@@ -43,10 +43,18 @@ object Course {
         return open.find { it.id == chosen } ?: open.firstOrNull()
     }
 
-    /** The unit [store]'s learner is on now. */
+    /** The unit [store]'s learner is on now. Phases 1–2 lead with the visual/story ramp rather than a thematic unit unless one was explicitly chosen. */
     fun now(content: Content, library: List<Clip>, store: Store): CourseUnit? {
+        val s = store.settings
+        if (s.phase in 1..2 && s.unit.isEmpty()) return null
         val aim = Ladder.aim(content, library, store)
-        return current(content.course, store.settings.unit, store.memory, store.past(), store.settings.level) { id -> content.clips.any { "clip:${it.id}" == id && aim.suits(it) } }
+        val ready: (String) -> Boolean = { id -> content.clips.any { "clip:${it.id}" == id && aim.suits(it) } }
+        if (s.phase in 3..6 && s.unit.isEmpty()) {
+            val spec = s.effectiveSpectrum
+            val matching = content.course.filter { Curriculum.unitEntryPhase(it.id) <= s.phase && spec in Curriculum.unitRegister(it.id) }
+            current(matching, "", store.memory, store.past(), s.level, ready)?.let { return it }
+        }
+        return current(content.course, s.unit, store.memory, store.past(), s.level, ready)
     }
 
     fun plan(content: Content, library: List<Clip>, store: Store): DayPlan {

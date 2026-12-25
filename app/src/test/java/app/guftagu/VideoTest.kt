@@ -39,7 +39,7 @@ class VideoTest {
         ui.runOnUiThread { app.store.update { it.copy(level = 2, welcomed = true) } }; ui.waitForIdle()
     }
 
-    private fun say(en: String) = only?.let { app.words.find(en, it) ?: error("No Urdu for $en") } ?: en
+    private fun say(en: String) = only?.let { app.words.find(en, it, app.store.settings.hindiFirst) ?: error("No Urdu for $en") } ?: en
     private fun tap(en: String) = say(en).let { t ->
         val node = ui.onAllNodes((hasText(t, substring = true) or hasContentDescription(t)) and hasClickAction()).onFirst(); runCatching { node.performScrollTo() }; node.performClick(); ui.waitForIdle() }
     private fun wrote(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -89,7 +89,8 @@ class VideoTest {
 
         day++; ui.activityRule.scenario.recreate(); ui.waitForIdle()
         ui.runOnUiThread { app.store.update { it.copy(newPerDay = 1) } }; ui.waitForIdle()
-        tap("Recall"); assertTrue(has("A clip you kept")); assertTrue(wrote("वो कहाँ जाता है?")); assertFalse("the note waits", wrote("نوٹ")); assertTrue(players().isEmpty()); shot("recall")
+        ui.onAllNodes(hasText(say("Recall")) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; ui.waitForIdle()
+        assertTrue(has("A clip you kept")); assertTrue(wrote("वो कहाँ जाता है?")); assertFalse("the note waits", wrote("نوٹ")); assertTrue(players().isEmpty()); shot("recall")
         tap("Play the clip. YouTube will see your visit"); assertEquals("only the clip", "play(60.8,67.6)", player("1,-1,60,180,0")); player("1,2,67.6,180,0"); shot("recall-played")
         tap("Show my note"); assertTrue(wrote("یہاں میرا نوٹ ہے")); shot("recall-open"); tap("Good")
         assertTrue(c.card in app.store.memory); assertEquals(1, app.store.log().reviews); assertTrue(players().isEmpty())

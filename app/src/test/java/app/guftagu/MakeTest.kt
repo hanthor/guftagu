@@ -93,7 +93,7 @@ class MakeTest {
 
     @Test fun nothingInEnglish() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; if (hi) scenario.close(); open()
-            t = { k -> (app.words.find(k, hi) ?: k).replace(Regex("\\{([^/}]*)/[^}]*\\}"), "$1") }; chai(); shot("only-start-$hi")
+            t = { k -> (app.words.find(k, hi, app.store.settings.hindiFirst) ?: k).replace(Regex("\\{([^/}]*)/[^}]*\\}"), "$1") }; chai(); shot("only-start-$hi")
             for ((part, n) in listOf("Do it as you're told" to 8, "Say it as you do it" to 8, "Teach somebody who gets it wrong" to 6)) { tap(part); val id = part.take(3)
                 repeat(n) { if (id == "Do ") tap("I've done it. What's next?") else { if (it == 0) shot("only-$id-$hi"); tap("Show me one way to say it"); if (it == 0) shot("only-$id-shown-$hi"); tap("Next") } }
                 shot("only-$id-end-$hi"); tap("Done") } }

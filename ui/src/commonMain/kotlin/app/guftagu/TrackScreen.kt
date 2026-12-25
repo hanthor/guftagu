@@ -46,7 +46,7 @@ private const val THINK = 3000L
     // With the words on screen there is reading to do, so it waits.
     val over = heard || p.failed
     LaunchedEffect(t, t.turn, on, over, open, away) { if (on && over && !open && !away) { delay(THINK); t.next() } }
-    fun easy() { p.stop(); w?.let { s.easy(it.kept.id, true) }; t.easy() }
+    fun easy() { p.stop(); w?.let { s.easy(it.kept.id, true); s.finish("track") }; t.easy() }
     fun back(x: InLine) { s.easy(x.kept.id, false); t.back(x) }
 
     Page("Words that shrink away", env, if (begun) t.out.size.toFloat() / maxOf(1, t.out.size + t.left.size) else null, bottom = {

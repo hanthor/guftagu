@@ -104,7 +104,7 @@ class ShelfTest {
 
     @Test fun inUrduAndLarge() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }
-            if (hi) scenario.close(); open(5); val t = { k: String -> app.words.find(k, hi)!! }
+            if (hi) scenario.close(); open(5); val t = { k: String -> app.words.find(k, hi, app.store.settings.hindiFirst)!! }
             tap(t("Library")); tap(t("Real voices")); tap(t("Your listening shelf")); shot("only-$hi"); tap(t("Start listening")); shot("only-playing-$hi"); tap(t("Pause")) }
     }
 }

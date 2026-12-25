@@ -18,11 +18,17 @@ class Art(text: String) {
         /** Which drawing stands for what in the Library, as "kind:id". Themes have drawings of their own names. */
         private val FOR = mapOf(
             "talk:mehmaan" to "welcome", "talk:bazaar" to "bazaar", "talk:doctor" to "health", "talk:train" to "farewell", "talk:makaan" to "home", "talk:dost" to "friends", "talk:rukhsat" to "leaving",
+            "talk:chai_shop" to "chai", "talk:parichay" to "welcome", "talk:tyohar" to "leaving",
             "story:nawab" to "farewell", "story:barish" to "rain", "story:chaay" to "chai", "story:bhool" to "city", "story:khat" to "letter", "story:zaban" to "language",
-            "deck:tehzeeb" to "welcome", "deck:connect" to "talks", "deck:grammar" to "words", "deck:idioms" to "phrases", "deck:opinion" to "opinion", "deck:feelings" to "friends", "deck:shehar" to "taxi", "deck:register" to "language", "deck:poetry" to "poetry",
+            "story:banaras" to "nature", "story:patr" to "letter", "story:birbal" to "food",
+            "deck:survival" to "welcome", "deck:tehzeeb" to "welcome", "deck:connect" to "talks", "deck:grammar" to "words", "deck:idioms" to "phrases", "deck:opinion" to "opinion", "deck:feelings" to "friends", "deck:shehar" to "taxi", "deck:register" to "language", "deck:poetry" to "poetry",
+            "deck:shishtachar" to "welcome", "deck:hindi_register" to "language", "deck:dohe" to "poetry",
             "show:storyjam" to "stories", "show:qissa" to "city", "show:taxi" to "taxi", "show:hyderabadi" to "talks", "show:qalai" to "chai", "show:jyoti" to "home", "show:nawab" to "welcome", "show:urdunama" to "poetry", "show:duniya" to "voices", "show:vivechana" to "speaking",
             "show:urdubagh" to "letter", "show:humtv" to "friends", "show:karachi" to "other", "show:teacher" to "words", "show:lyricist" to "language", "show:shabana" to "opinion",
+            "show:dinbhar" to "voices", "show:puliyabaazi" to "opinion", "show:neelesh" to "stories", "show:kahanisuno" to "stories",
+            "show:veena" to "words", "show:sitaar" to "words", "show:malhar" to "letter", "show:khayal" to "letter",
             "topic:0" to "home", "topic:1" to "friends", "topic:2" to "food", "topic:3" to "language", "topic:4" to "nature", "topic:5" to "city", "topic:6" to "stories", "topic:7" to "welcome", "topic:8" to "calls", "topic:9" to "talks", "topic:10" to "farewell", "topic:11" to "other",
+            "make:chai" to "chai", "make:nimbu" to "food", "make:pack" to "leaving", "make:morning" to "home",
         )
         /** The drawing for [item], such as "talk:doctor" or "theme:food". Something new gets the kites until it has one. */
         fun of(item: String) = if (item.startsWith("theme:")) item.substringAfter(':') else FOR[item] ?: Course.OTHER

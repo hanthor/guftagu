@@ -149,6 +149,28 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     next.forEach { Voice(env, it, open, aim, pictured = true) }
     if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     ShelfEntry(env, open)
+    val personal = env.privateLibrary.clips
+    if (env.phone.canImportAudio || personal.isNotEmpty()) {
+        var importError by remember { mutableStateOf<String?>(null) }
+        val pickAudio = env.phone.audioPicker { imp, err ->
+            if (imp != null) {
+                importError = null
+                env.pendingImport = imp
+                open("studio:import")
+            } else if (!err.isNullOrBlank()) {
+                importError = err
+            }
+        }
+        Text(tr("Personal recordings"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+        Quiet("Kept privately on this phone only.")
+        personal.forEach { c ->
+            Entry(c.title, null, c.sub, "clip:${c.id}" in s.finished, Pic(env, "voices")) { open("clip:${c.id}") }
+        }
+        if (env.phone.canImportAudio) {
+            OutlinedButton(pickAudio, Modifier.fillMaxWidth()) { Text(tr("Import a recording")) }
+        }
+        importError?.let { Quiet(it) }
+    }
     // Themes are the course's units.
     if (env.course) {
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)

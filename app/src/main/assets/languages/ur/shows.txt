@@ -3,19 +3,27 @@
 # taxi | A Mumbai taxi driver | A driver talks about his work. Mumbai speech. Video, 3 minutes | life | https://www.youtube.com/watch?v=AkT0UAjMT00 | one
 # hyderabadi | What makes a Hyderabadi? | People in Hyderabad joke about themselves. Expect cheeky humour. Video, 5 minutes | talk | https://www.youtube.com/watch?v=520zmm5qVh0 | one
 # qalai | Old Delhi's last qalai-walas | The men who still coat pots with tin. One of seven films on old trades. Video, 8 minutes | life | https://www.youtube.com/watch?v=rIR-hAVQQIg | one
+# neelesh | Yaadon Ka Idiot Box | Warm small-town Hindi stories told by Neelesh Misra | story | https://www.youtube.com/NeeleshMisraChannel/videos
+# veena | Veena, NCERT Class 5 | Grade 5 Hindi textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/133
+# sitaar | Sitaar, NCERT Class 5 | Grade 5 Urdu textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/127
+# karachi | Growing up in Karachi | A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | life | https://hindiurduflagship.org/interview/adeem-suhail/
 # jyoti | Small home, big dreams | Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | life | https://www.youtube.com/watch?v=kezuJTGk47Q | one
 # nawab | A nawab remembers Lucknow | Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | talk | https://www.youtube.com/watch?v=zB17LwdKS7s | one
 # urdunama | Urdunama | One Urdu word at a time, with the poetry it lives in | talk | https://podcasts.apple.com/us/podcast/urdunama/id1475336954
 # duniya | Duniya Jahan, BBC Hindi | One world question explained. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p05525mc
+# dinbhar | Dinbhar, BBC Hindi | The day's headlines in clear Hindi news | talk | https://podcasts.apple.com/us/podcast/id1563251973
+# puliyabaazi | Puliyabaazi | Lively Hindi conversations on everyday ideas and society | talk | https://podcasts.apple.com/us/podcast/id1380601120
+# malhar | Malhar, NCERT Class 7 | Grade 7 Hindi literary stories and essays read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/156
+# khayal | Khayal, NCERT Class 8 | Grade 8 Urdu literary stories and essays read aloud by NCERT | story | https://www.youtube.com/playlist?list=PLUgLcpnv1YifNxvnMZIp4pHbbF6H7rgKD
+# humtv | A drama on HUM TV | Pakistani family dramas. Fast talk, strong feelings | story | https://www.youtube.com/@HUMTV
 # vivechana | Vivechana, BBC Hindi | A life or an event told in depth. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p0552909
 # urdubagh | Urdu Bagh | Families and friends remember Urdu writers. Long, and richly Urdu | talk | https://podcasts.apple.com/us/podcast/urdu-bagh/id1692939966
-# humtv | A drama on HUM TV | Pakistani family dramas. Fast talk, strong feelings | story | https://www.youtube.com/@HUMTV
-# karachi | Growing up in Karachi | A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | life | https://hindiurduflagship.org/interview/adeem-suhail/
 # teacher | A teacher's journey | A Hindi teacher on his childhood, and on teaching in Russia. Video, 34 minutes, best on Wi-Fi | life | https://hindiurduflagship.org/assets/m4v/HindiUrduLives_Kumar.m4v
 # lyricist | Urdu, India and Bollywood | A film lyricist on Urdu in India today, with some English mixed in. Video, 29 minutes, best on Wi-Fi | life | https://hindiurduflagship.org/assets/m4v/HindiUrduLives_Mir.m4v
 # shabana | A conversation with Shabana Azmi | The actress talks with students, in Urdu and English. Video, 58 minutes | life | https://hindiurduflagship.org/interview/shabana-azmi/
-? life | یہ کون ہیں؟ دو جملوں میں ان کا تعارف کرائیے۔ | ये कौन हैं? दो जुमलों में इनका तआरुफ़ कराइए। | ye kaun hain? do jumlon mein inka taaruf karaaiye. | Who is this person? Introduce them in two sentences.
-? life | انہوں نے کون سا قصہ سنایا؟ آپ بھی سنائیے۔ | उन्होंने कौन सा क़िस्सा सुनाया? आप भी सुनाइए। | unhon ne kaun sa qissa sunaaya? aap bhi sunaaiye. | What story did they tell? Now you tell it.
+# kahanisuno | Kahani Suno | Classic Hindi stories by Premchand and others, read aloud | story | https://www.youtube.com/c/KahaniSuno/videos
+? life | یہ کون ہیں؟ دو جملوں میں ان کا تعارف کرائیے۔ | ये कौन हैं? दो वाक्यों में इनका परिचय कराइए। | ye kaun hain? do jumlon mein inka taaruf karaaiye. | Who is this person? Introduce them in two sentences.
+? life | انہوں نے کون سا قصہ سنایا؟ آپ بھی سنائیے۔ | उन्होंने कौन सी कहानी सुनाई? आप भी सुनाइए। | unhon ne kaun sa qissa sunaaya? aap bhi sunaaiye. | What story did they tell? Now you tell it.
 ? life | کس بات پر وہ ہنسے، یا سوچ میں پڑ گئے؟ | किस बात पर वे हँसे, या सोच में पड़ गए? | kis baat par ve hanse, ya soch mein pad gaye? | What made them laugh, or stop and think?
 ? life | ان کی زندگی میں کیا بدلا، اور کیوں؟ | उनकी ज़िंदगी में क्या बदला, और क्यों? | unki zindagi mein kya badla, aur kyon? | What changed in their life, and why?
 ? life | آپ کی اور ان کی زندگی میں کیا بات ملتی ہے؟ | आपकी और उनकी ज़िंदगी में क्या बात मिलती है? | aapki aur unki zindagi mein kya baat milti hai? | What do your life and theirs have in common?
@@ -23,12 +31,12 @@
 ? story | یہ کہانی کس کے بارے میں ہے؟ | यह कहानी किसके बारे में है? | yeh kahaani kiske baare mein hai? | Who is this story about?
 ? story | شروع میں کیا ہوا، اور پھر کیا بدلا؟ | शुरू में क्या हुआ, और फिर क्या बदला? | shuru mein kya hua, aur phir kya badla? | What happened at the start, and what changed then?
 ? story | آپ کو کس کی بات صحیح لگی، اور کیوں؟ | आपको किसकी बात सही लगी, और क्यों? | aapko kiski baat sahi lagi, aur kyon? | Who did you think was right, and why?
-? story | کون سا جملہ یاد رہ گیا؟ اسی لہجے میں دہرائیے۔ | कौन सा जुमला याद रह गया? उसी लहजे में दोहराइए। | kaun sa jumla yaad reh gaya? usi lehje mein dohraaiye. | Which sentence stayed with you? Repeat it in the same tone.
+? story | کون سا جملہ یاد رہ گیا؟ اسی لہجے میں دہرائیے۔ | कौन सा वाक्य याद रह गया? उसी लहजे में दोहराइए। | kaun sa jumla yaad reh gaya? usi lehje mein dohraaiye. | Which sentence stayed with you? Repeat it in the same tone.
 ? story | آگے کیا ہونا چاہیے؟ | आगे क्या होना चाहिए? | aage kya hona chaahiye? | What should happen next?
 ? story | ایسا آپ کے ساتھ ہوتا تو آپ کیا کرتے؟ | ऐसा आपके साथ होता तो आप क्या करते? | aisa aapke saath hota to aap kya karte? | If this had happened to you, what would you have done?
-? talk | بات کس بارے میں تھی؟ ایک جملے میں بتائیے۔ | बात किस बारे में थी? एक जुमले में बताइए। | baat kis baare mein thi? ek jumle mein bataaiye. | What was it about? Tell me in one sentence.
+? talk | بات کس بارے میں تھی؟ ایک جملے میں بتائیے۔ | बात किस बारे में थी? एक वाक्य में बताइए। | baat kis baare mein thi? ek jumle mein bataaiye. | What was it about? Tell me in one sentence.
 ? talk | سب سے نئی بات کیا سیکھی؟ | सबसे नई बात क्या सीखी? | sabse nayi baat kya seekhi? | What was the newest thing you learned?
 ? talk | بولنے والے کی اپنی رائے کیا تھی؟ آپ کو کیسے پتا چلا؟ | बोलने वाले की अपनी राय क्या थी? आपको कैसे पता चला? | bolne waale ki apni raay kya thi? aapko kaise pata chala? | What was the speaker's own opinion? How could you tell?
-? talk | کیا آپ اس سے متفق ہیں؟ کیوں، یا کیوں نہیں؟ | क्या आप उससे मुत्तफ़िक़ हैं? क्यों, या क्यों नहीं? | kya aap usse muttafiq hain? kyon, ya kyon nahin? | Do you agree? Why, or why not?
-? talk | کون سا لفظ نیا لگا؟ اس سے اپنا ایک جملہ بنائیے۔ | कौन सा लफ़्ज़ नया लगा? उससे अपना एक जुमला बनाइए। | kaun sa lafz naya laga? usse apna ek jumla banaaiye. | Which word was new to you? Make a sentence of your own with it.
+? talk | کیا آپ اس سے متفق ہیں؟ کیوں، یا کیوں نہیں؟ | क्या आप उससे सहमत हैं? क्यों, या क्यों नहीं? | kya aap usse muttafiq hain? kyon, ya kyon nahin? | Do you agree? Why, or why not?
+? talk | کون سا لفظ نیا لگا؟ اس سے اپنا ایک جملہ بنائیے۔ | कौन सा शब्द नया लगा? उससे अपना एक वाक्य बनाइए। | kaun sa lafz naya laga? usse apna ek jumla banaaiye. | Which word was new to you? Make a sentence of your own with it.
 ? talk | اگر آپ کو ایک سوال پوچھنے کا موقع ملے تو کیا پوچھیں گے؟ | अगर आपको एक सवाल पूछने का मौक़ा मिले तो क्या पूछेंगे? | agar aapko ek sawaal poochhne ka mauqa mile to kya poochhenge? | If you could ask one question, what would it be?

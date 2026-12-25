@@ -23,10 +23,12 @@ import androidx.compose.ui.unit.dp
     Teach(env, "course")
     Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
     val now = Course.now(env.content, env.library, s)
+    Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { open("phase") }
     env.content.course.forEach { u ->
         val left = u.size() - u.done(s.memory, s.past())
         Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
             Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
+            Quiet(tr("From Phase %d", Curriculum.unitEntryPhase(u.id)))
             Quiet(u.goal)
             UnitProgress(env, u)
             if (left == 0) Quiet("Finished")
@@ -46,9 +48,9 @@ import androidx.compose.ui.unit.dp
     else Primary("Work on this unit") { s.update { it.copy(unit = u.id) } }
 
     if (u.phrases.isNotEmpty()) Entry("Phrases", null, tr("Met %d of %d", u.met(s.memory), u.phrases.size), u.met(s.memory) == u.phrases.size) { open("phrases:${u.id}") }
-    c.dialogues.filter { it.id in u.talks }.forEach { d -> Entry(d.title, d.ur, d.sub, done("talk:${d.id}")) { open("talk:${d.id}") } }
+    c.dialogues.filter { it.id in u.talks }.forEach { d -> Entry(d.title, if (env.settings.showUr) d.ur else null, d.sub, done("talk:${d.id}")) { open("talk:${d.id}") } }
     u.speaking.forEach { i -> Entry(env.gist(env.you(c.topics[i].line)), null, tr("Speak at length"), done("topic:$i")) { open("topic:$i") } }
-    c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, d.ur, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
+    c.stories.filter { it.id in u.stories }.forEach { d -> Entry(d.title, if (env.settings.showUr) d.ur else null, d.sub, done("story:${d.id}")) { open("story:${d.id}") } }
 
     Text(tr("Real voices"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium)
     val aim = env.aim

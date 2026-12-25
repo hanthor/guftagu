@@ -4,40 +4,46 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 
-private const val CHAI = "Make chai"
 private val PARTS = listOf(
     Triple("do", "Do it as you're told", "Listen and do each step, in the kitchen or with your hands in the air."),
     Triple("say", "Say it as you do it", "Now you're the one talking: say what you're doing."),
-    Triple("teach", "Teach somebody who gets it wrong", "A younger cousin is making it. Put him right before the tea is ruined."),
+    Triple("teach", "Teach somebody who gets it wrong", "A younger cousin is trying it. Put him right before things go wrong."),
 )
 
-@Composable fun MakeEntry(env: Env, open: (String) -> Unit) =
-    Entry(CHAI, null, tr("Do it as you're told, say it as you do it, then teach somebody"), PARTS.all { "chai:${it.first}" in env.store.finished }, Pic(env, "chai")) { open("chai") }
+@Composable fun MakeEntry(env: Env, open: (String) -> Unit) {
+    env.content.makes.forEach { m ->
+        val sub = if (m.id == "chai") "Do it as you're told, say it as you do it, then teach somebody" else "Everyday routine in short steps"
+        Entry(m.label, null, tr(sub), PARTS.all { m.finishKey(it.first) in env.store.finished }, Pic(env, Art.of("make:${m.id}"))) { open(m.route()) }
+    }
+}
 
-/** What there is to make, and the three rounds. */
-@Composable fun MakeScreen(env: Env, open: (String) -> Unit) = Page(CHAI, env) {
-    val m = env.content.make
+/** What there is to make or do, and the three rounds. */
+@Composable fun MakeScreen(env: Env, m: Make = env.content.make, open: (String) -> Unit) = Page(m.label, env) {
     Panel { Scripts(m.title, env.settings); Listen(env, m.title) }
     Text(tr("You'll need"), style = MaterialTheme.typography.titleMedium)
     Panel { Scripts(m.needs, env.settings, big = false); Listen(env, m.needs) }
-    PARTS.forEach { (id, title, sub) -> Entry(title, null, tr(sub), "chai:$id" in env.store.finished) { open("chai:$id") } }
+    if (env.settings.listenOnly) Quiet("Listening-only is on: start with Do it as you're told.")
+    PARTS.forEach { (id, title, sub) ->
+        val teachSub = if (id == "teach" && m.id == "chai") "A younger cousin is making it. Put him right before the tea is ruined." else sub
+        Entry(title, null, tr(teachSub), m.finishKey(id) in env.store.finished) { open(m.route(id)) }
+    }
     Quiet("The three get harder. You can do one a day.")
 }
 
 /** One round. The words stay hidden until asked for, unless the phone has no voice to say them. */
-@Composable fun MakePart(env: Env, part: String) {
-    val s = env.store; val m = env.content.make; val talk = env.speaker
+@Composable fun MakePart(env: Env, m: Make = env.content.make, part: String) {
+    val s = env.store; val talk = env.speaker
     val total = if (part == "teach") m.slips.size else m.steps.size
-    var at by rememberSaveable { mutableIntStateOf(0) }
-    var shown by rememberSaveable(at) { mutableStateOf(false) }
+    var at by rememberSaveable(m.id, part) { mutableIntStateOf(0) }
+    var shown by rememberSaveable(m.id, part, at) { mutableStateOf(false) }
     val end = at >= total
     /** What the phone says first. When the learner is to speak, it only gives the cue in writing. */
     val first = when { end -> m.thanks.takeIf { part == "teach" }?.let(env::you); part == "do" -> m.steps[at].told; part == "teach" -> m.slips[at].wrong; else -> null }
     DisposableEffect(Unit) { onDispose { talk.stop() } }
-    LaunchedEffect(at) { if (first != null && talk.audible) talk.say(first) }
+    LaunchedEffect(m.id, part, at) { if (first != null && talk.audible) talk.say(first) }
     env.phone.StayAwake(part == "do" && !end)
     CountTime(s, at, 240)
-    fun next() { talk.stop(); at++; if (at == total) s.finish("chai:$part") }
+    fun next() { talk.stop(); at++; if (at == total) s.finish(m.finishKey(part)) }
     Page(PARTS.first { it.first == part }.second, env, at / total.toFloat(), bottom = {
         when {
             end -> Primary("Done") { env.back() }
@@ -47,7 +53,12 @@ private val PARTS = listOf(
         }
     }) {
         if (end) {
-            Text(tr(if (part == "teach") "The tea is saved." else "The tea is ready."), style = MaterialTheme.typography.titleLarge)
+            val endTitle = if (m.id == "chai") {
+                if (part == "teach") "The tea is saved." else "The tea is ready."
+            } else {
+                if (part == "teach") "Saved just in time." else "All done."
+            }
+            Text(tr(endTitle), style = MaterialTheme.typography.titleLarge)
             if (first != null) Panel { Scripts(first, s.settings); Listen(env, first) }
             else {
                 Quiet("Here is all of it once more.")

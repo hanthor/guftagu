@@ -156,6 +156,39 @@ r11 | میں اس موضوع پر زیادہ معلومات نہیں {رکھتا
 r12 | براہِ کرم خاموشی اختیار کیجیے۔ | बराह-ए-करम ख़ामोशी इख़्तियार कीजिए। | baraah-e-karam khaamoshi ikhtiyaar keejiye. | Kindly maintain silence. | Hindi: kripya shaanti banaaye rakhen.
 r13 | ہمیں اپنے بزرگوں کا احترام کرنا چاہیے۔ | हमें अपने बुज़ुर्गों का एहतराम करना चाहिए। | humein apne buzurgon ka ehtaraam karna chaahiye. | We should respect our elders. | Everyday: izzat. Hindi: sammaan, aadar.
 r14 | آپ کی صحت کیسی ہے؟ اب طبیعت بحال ہے؟ | आपकी सेहत कैसी है? अब तबीअत बहाल है? | aapki sehat kaisi hai? ab tabiat bahaal hai? | How is your health? Are you recovered now? | Hindi: swaasthya. tabiat is feminine.
+# survival | Everyday basics | روز کی بات | High-frequency everyday lines for getting started
+e01 | آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you? | Polite everyday check-in; to a woman, kaisi.
+e02 | میں ٹھیک ہوں، آپ بتائیے۔ | मैं ठीक हूँ, आप बताइए। | main theek hoon, aap bataaiye. | I'm fine, and you? | Literally: I'm fine, you tell.
+e03 | جی ہاں، بالکل۔ | जी हाँ, बिलकुल। | ji haan, bilkul. | Yes, of course. | ji softens and polishes haan.
+e04 | جی نہیں، ابھی نہیں۔ | जी नहीं, अभी नहीं। | ji nahin, abhi nahin. | No, not right now. | A polite way to turn something down.
+e05 | بہت شکریہ۔ | बहुत शुक्रिया। | bahut shukriya. | Thank you very much. | Widely used across Hindi and Urdu.
+e06 | کوئی بات نہیں۔ | कोई बात नहीं। | koi baat nahin. | No problem at all. | Also means 'don't mention it' or 'it's okay'.
+e07 | آپ سے ایک بات کرنی تھی۔ | आपसे एक बात करनी थी। | aapse ek baat karni thi. | I wanted to talk to you about something. | thi agrees with baat (feminine).
+e08 | میرا نام علی ہے، آپ کا نام کیا ہے؟ | मेरा नाम अली है, आपका नाम क्या है? | mera naam Ali hai, aapka naam kya hai? | My name is Ali; what's your name? | Swap Ali for your own name.
+e09 | آپ کہاں سے ہیں؟ | आप कहाँ से हैं? | aap kahaan se hain? | Where are you from? |
+e10 | میں ابھی سیکھ {رہا/رہی} ہوں۔ | मैं अभी सीख {रहा/रही} हूँ। | main abhi seekh {raha/rahi} hoon. | I'm still learning. | Useful in the first five minutes with anyone.
+e11 | آپ سے مل کر بہت خوشی ہوئی۔ | आपसे मिलकर बहुत ख़ुशी हुई। | aapse milkar bahut khushi hui. | Very nice to meet you. | Simpler everyday cousin of behad khushi hui.
+e12 | پھر ملیں گے۔ | फिर मिलेंगे। | phir milenge. | See you again. | Warm, casual-polite parting line.
+e13 | اب میں {چلتا/چلتی} ہوں۔ | अब मैं {चलता/चलती} हूँ। | ab main {chalta/chalti} hoon. | I'll get going now. | Literally: now I walk / set off.
+e14 | ابھی بس ایک منٹ۔ | अभी बस एक मिनट। | abhi bas ek minute. | Just one minute. | Handy when you need a quick moment.
+e15 | ذرا پھر سے بولیے۔ | ज़रा फिर से बोलिए। | zara phir se boliye. | Please say that again. | zara softens any request.
+e16 | ذرا آرام سے بولیے۔ | ज़रा आराम से बोलिए। | zara aaraam se boliye. | Please speak slowly. | aaraam se = calmly, unhurriedly.
+e17 | مجھے سمجھ نہیں آیا۔ | मुझे समझ नहीं आया। | mujhe samajh nahin aaya. | I didn't understand. | Literally: understanding didn't come to me.
+e18 | اس کا کیا مطلب ہے؟ | इसका क्या मतलब है? | iska kya matlab hai? | What is the meaning of this? |
+e19 | ایک چائے ملے گی؟ | एक चाय मिलेगी? | ek chaay milegi? | Could I get a tea? | milegi agrees with chaay (feminine).
+e20 | پانی مل جائے گا؟ | पानी मिल जाएगा? | paani mil jaayega? | Could I get some water? | mil jaana = to be available / obtainable.
+e21 | کھانا بہت اچھا تھا۔ | खाना बहुत अच्छा था। | khaana bahut achchha tha. | The food was very good. |
+e22 | کتنے پیسے ہوئے؟ | कितने पैसे हुए? | kitne paise hue? | How much is it altogether? | Everyday way to ask the total.
+e23 | پانی تھوڑا اور دیجیے۔ | पानी थोड़ा और दीजिए। | paani thoda aur deejiye. | Please give a little more water. | thoda aur = a little more.
+e24 | یہاں سب اچھا ہے۔ | यहाँ सब अच्छा है। | yahaan sab achchha hai. | Everything is good here. |
+e25 | یہ کتنے کا ہے؟ | यह कितने का है? | yeh kitne ka hai? | How much is this? | Swap ka for ki with a feminine item.
+e26 | یہ کہاں ملے گا؟ | यह कहाँ मिलेगा? | yeh kahaan milega? | Where can I find this? |
+e27 | کب آنا ہے؟ | कब आना है? | kab aana hai? | When should I come? | Verb + hai = planned / expected.
+e28 | میں ابھی آ {رہا/رہی} ہوں۔ | मैं अभी आ {रहा/रही} हूँ। | main abhi aa {raha/rahi} hoon. | I'm on my way right now. |
+e29 | یہ صحیح نہیں لگ رہا۔ | यह सही नहीं लग रहा। | yeh sahi nahin lag raha. | This doesn't seem right. |
+e30 | کوئی اور کام ہے کیا؟ | कोई और काम है क्या? | koi aur kaam hai kya? | Is there any other work? |
+e31 | میں آج گھر پر ہوں۔ | मैं आज घर पर हूँ। | main aaj ghar par hoon. | I'm at home today. |
+e32 | کل بات کرتے ہیں۔ | कल बात करते हैं। | kal baat karte hain. | Let's talk tomorrow. | kal means both yesterday and tomorrow.
 # poetry | Sher-o-shayari | شاعری | Couplets worth knowing by heart
 p01 | ابتدائے عشق ہے روتا ہے کیا، آگے آگے دیکھیے ہوتا ہے کیا | इब्तिदा-ए-इश्क़ है रोता है क्या, आगे-आगे देखिए होता है क्या | ibtida-e-ishq hai rota hai kya, aage-aage dekhiye hota hai kya | It is only love's beginning, why do you weep? Wait and see what happens further on. | Traditionally attributed to Mir Taqi Mir, who spent his last decades in Lucknow. Quoted whenever someone complains too early.
 p02 | پتا پتا بوٹا بوٹا حال ہمارا جانے ہے، جانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے | पत्ता-पत्ता बूटा-बूटा हाल हमारा जाने है, जाने न जाने गुल ही न जाने बाग़ तो सारा जाने है | patta-patta boota-boota haal hamaara jaane hai, jaane na jaane gul hi na jaane baagh to saara jaane hai | Every leaf, every shrub knows my state; if only the rose does not know, the whole garden does. | Mir. jaane hai is the old form of jaanta hai.
@@ -163,3 +196,48 @@ p03 | ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکل
 p04 | ہم کو معلوم ہے جنت کی حقیقت لیکن، دل کے خوش رکھنے کو غالب یہ خیال اچھا ہے | हमको मालूम है जन्नत की हक़ीक़त लेकिन, दिल के ख़ुश रखने को ग़ालिब यह ख़याल अच्छा है | humko maaloom hai jannat ki haqeeqat lekin, dil ke khush rakhne ko Ghalib yeh khayaal achchha hai | I know the truth about paradise, but to keep the heart happy, Ghalib, it is a nice idea. | Ghalib. Quoted wryly about any comforting fiction.
 p05 | سن تو سہی جہاں میں ہے تیرا فسانہ کیا، کہتی ہے تجھ کو خلقِ خدا غائبانہ کیا | सुन तो सही जहाँ में है तेरा फ़साना क्या, कहती है तुझको ख़ल्क़-ए-ख़ुदा ग़ायबाना क्या | sun to sahi jahaan mein hai tera fasaana kya, kehti hai tujhko khalq-e-khuda ghaayabaana kya | Just listen to what your story is out in the world, what God's people say of you in your absence. | Khwaja Haidar Ali Aatish, a master of the Lucknow school.
 p06 | عشق نے غالب نکما کر دیا، ورنہ ہم بھی آدمی تھے کام کے | इश्क़ ने ग़ालिब निकम्मा कर दिया, वरना हम भी आदमी थे काम के | ishq ne Ghalib nikamma kar diya, warna hum bhi aadmi the kaam ke | Love has made me useless, Ghalib; otherwise I too was a man of some worth. | Ghalib. Good for laughing at yourself.
+# shishtachar | Shishtachar & courtesy | ششتاچار | Warm everyday Hindi manners and hospitality
+h01 | نمستے، آئیے، آپ کا سواگت ہے۔ | नमस्ते, आइए, आपका स्वागत है। | namaste, aaiye, aapka swaagat hai. | Hello, please come in and make yourself welcome. | swaagat hai is the warm Hindi counterpart of khush aamdeed.
+h02 | آپ کا شبھ نام کیا ہے؟ | आपका शुभ नाम क्या है? | aapka shubh naam kya hai? | May I know your good name? | shubh naam (auspicious name) mirrors the Urdu ism-e-shareef.
+h03 | آپ سے مل کر بہت پرسنتا ہوئی۔ | आपसे मिलकर बहुत प्रसन्नता हुई। | aapse milkar bahut prasannata hui. | I was very pleased to meet you. | prasannata = joy/pleasure; everyday: bahut khushi hui.
+h04 | کشٹ کے لیے شما کیجیے، ذرا دروازہ کھول دیجیے۔ | कष्ट के लिए क्षमा कीजिए, ज़रा दरवाज़ा खोल दीजिए। | kasht ke liye kshama keejiye, zara darwaaza khol deejiye. | Sorry for the trouble, could you please open the door? | kasht = trouble (Urdu: zehmat); kshama keejiye = excuse me (Urdu: maaf keejiye).
+h05 | اس میں کشٹ کی کیا بات ہے؟ | इसमें कष्ट की क्या बात है? | ismein kasht ki kya baat hai? | It is no trouble at all. | A warm, reassuring reply mirroring ismein zehmat ki kya baat hai.
+h06 | کچھ جلپان کریں گے؟ | कुछ जलपान करेंगे? | kuchh jalpaan karenge? | Would you care for some refreshments? | jalpaan (literally water-and-drink) is polite Hindi for light snacks and tea.
+h07 | جی، ابھی بھوجن کر کے آ رہے ہیں، پھر کبھی سہی۔ | जी, अभी भोजन करके आ रहे हैं, फिर कभी सही। | ji, abhi bhojan karke aa rahe hain, phir kabhi sahi. | Thank you, I have just eaten; some other time. | bhojan = meal; saying hum for 'I' is warm across North India.
+h08 | آپ نے مجھے بلایا تھا؟ | आपने मुझे बुलाया था? | aapne mujhe bulaaya tha? | Had you called for me? | Everyday polite check-in mirroring aapne yaad farmaaya tha.
+h09 | کبھی ہمارے گھر بھی ضرور آئیے۔ | कभी हमारे घर भी ज़रूर आइए। | kabhi hamaare ghar bhi zaroor aaiye. | Do visit our home sometime. | Simple, warm invitation without heavy formality.
+h10 | آپ کا نواس استھان کہاں ہے؟ | आपका निवास स्थान कहाँ है? | aapka nivaas sthaan kahaan hai? | Where do you reside? | Formal Hindi for 'home address'; everyday: aap kahaan rehte hain?
+h11 | یہ آپ کی بڑائی ہے۔ | यह आपकी बड़ाई है। | yeh aapki badaai hai. | That is very generous of you. | badaai = generosity/greatness; the classic gracious reply to praise.
+h12 | کرپیا مجھے جھجک میں نہ ڈالیے۔ | कृपया मुझे झिझक में न डालिए। | kripya mujhe jhijhak mein na daaliye. | Please don't put me to embarrassment. | jhijhak = hesitation or shyness; mirrors sharminda na keejiye.
+h13 | شما کیجیے، کیا میں ایک بات نویدن کروں؟ | क्षमा कीजिए, क्या मैं एक बात निवेदन करूँ? | kshama keejiye, kya main ek baat nivedan karoon? | Excuse me, may I make a small request? | nivedan karna = to humbly submit/request (Urdu: arz karna).
+h14 | اوشیہ کہیے، میں سن {رہا/رہی} ہوں۔ | अवश्य कहिए, मैं सुन {रहा/रही} हूँ। | avashya kahiye, main sun {raha/rahi} hoon. | Of course, please go ahead, I'm listening. | avashya = certainly (Urdu: zaroor / irshaad).
+h15 | اب آگیا دیجیے، کافی دیر ہو گئی ہے۔ | अब आज्ञा दीजिए, काफ़ी देर हो गई है। | ab aagya deejiye, kaafi der ho gayi hai. | Please give me leave to go now, it's quite late. | aagya dena = to grant permission (Urdu: ijaazat dena).
+h16 | اتنی جلدی کیا ہے؟ ایک کپ چائے اور پی لیجیے۔ | इतनी जल्दी क्या है? एक कप चाय और पी लीजिए। | itni jaldi kya hai? ek cup chaay aur pee leejiye. | What's the hurry? Have one more cup of tea. | Warm hospitality knows no haste in either tradition.
+h17 | گھر میں سب سوستھ اور پرسن ہیں؟ | घर में सब स्वस्थ और प्रसन्न हैं? | ghar mein sab swasth aur prasann hain? | Is everyone well at home? | Everyday Hindi counterpart of sab khairiyat se.
+h18 | آپ کا آشیرواد ہے۔ | आपका आशीर्वाद है। | aapka aashirwaad hai. | All is well, thanks to your blessings. | aashirwaad = blessing; mirrors aapki dua hai.
+h19 | جھجک نہ کیجیے، اپنا ہی گھر سمجھیے۔ | झिझक न कीजिए, अपना ही घर समझिए। | jhijhak na keejiye, apna hi ghar samajhiye. | Don't hesitate; treat this as your own home. | Mirrors takalluf na keejiye in everyday Hindi hospitality.
+h20 | شما کیجیے، میں آپ کی بات بیچ میں کاٹ {رہا/رہی} ہوں۔ | क्षमा कीजिए, मैं आपकी बात बीच में काट {रहा/रही} हूँ। | kshama keejiye, main aapki baat beech mein kaat {raha/rahi} hoon. | Excuse me for interrupting you. | baat kaatna is shared by both Hindi and Urdu speakers.
+h21 | بہت دنوں بعد آپ کے درشن ہوئے! | बहुत दिनों बाद आपके दर्शन हुए! | bahut dinon baad aapke darshan hue! | What a joy to see you after so long! | darshan = auspicious sight (Urdu: deedaar).
+h22 | آپ کا بہت بہت دھنیواد۔ | आपका बहुत-बहुत धन्यवाद। | aapka bahut-bahut dhanyavaad. | Thank you very much. | dhanyavaad is standard polite Hindi alongside shukriya.
+# hindi_register | Hindi ↔ Urdu register | انداز | The same idea, in the more Hindi way
+hr01 | میں آپ کی پرتیکشا {کروں گا/کروں گی}۔ | मैं आपकी प्रतीक्षा {करूँगा/करूँगी}। | main aapki prateeksha {karoonga/karoongi}. | I'll be waiting for you. | Urdu: muntazir rehna. Everyday: intezaar karna.
+hr02 | آپ کی سہایتا کے لیے بہت دھنیواد۔ | आपकी सहायता के लिए बहुत धन्यवाद। | aapki sahaayata ke liye bahut dhanyavaad. | Thank you so much for your help. | Urdu: madad ka behad shukriya.
+hr03 | مجھے آپ سے ایک آوشیک نویدن کرنا ہے۔ | मुझे आपसे एक आवश्यक निवेदन करना है। | mujhe aapse ek aavashyak nivedan karna hai. | I have an important request to make of you. | Urdu: zaroori guzaarish.
+hr04 | یہ ہماری ساجھی سنسکرتی کی نشانی ہے۔ | यह हमारी साझी संस्कृति की निशानी है। | yeh hamaari saajhi sanskriti ki nishaani hai. | This is a symbol of our shared culture. | Urdu: mushtarka tehzeeb ki alaamat.
+hr05 | آپ کے نہ ہونے پر ایک سجن آئے تھے۔ | आपके न होने पर एक सज्जन आए थे। | aapke na hone par ek sajjan aaye the. | A gentleman came while you were away. | Urdu: ghair-maujoodgi, saahab.
+hr06 | انھوں نے ہمارا بلاوا مان لیا۔ | उन्होंने हमारा बुलावा मान लिया। | unhonne hamaara bulaava maan liya. | They accepted our invitation. | Urdu: daavat qubool karna.
+hr07 | اس شبد کا صحیح اچّارن کیا ہے؟ | इस शब्द का सही उच्चारण क्या है? | is shabd ka sahi uchchaaran kya hai? | What is the correct pronunciation of this word? | Urdu: lafz, talaffuz.
+hr08 | یہ گھٹنا لگ بھگ سو سال پرانی ہے۔ | यह घटना लगभग सौ साल पुरानी है। | yeh ghatna lagbhag sau saal puraani hai. | This event is about a hundred years old. | Urdu: waaqia, taqreeban.
+hr09 | اگر آپ اچت سمجھیں تو کل بھینٹ کر لیں۔ | अगर आप उचित समझें तो कल भेंट कर लें। | agar aap uchit samjhen to kal bhent kar len. | If you think it suitable, let's meet tomorrow. | Urdu: munaasib, mulaaqaat.
+hr10 | موسم سہانا ہے، ٹہلنے کے لیے چلیں؟ | मौसम सुहाना है, टहलने के लिए चलें? | mausam suhaana hai, tehalne ke liye chalen? | The weather is pleasant; shall we go for a stroll? | Urdu: khushgawaar, chahalqadmi.
+hr11 | میں اس وشے پر زیادہ جانکاری نہیں {رکھتا/رکھتی}۔ | मैं इस विषय पर ज़्यादा जानकारी नहीं {रखता/रखती}। | main is vishay par zyaada jaankaari nahin {rakhta/rakhti}. | I don't know much about this subject. | Urdu: mauzu, maaloomaat.
+hr12 | کرپیا شانتی بنائے رکھیں۔ | कृपया शांति बनाए रखें। | kripya shaanti banaaye rakhen. | Kindly maintain silence. | Urdu: baraah-e-karam khaamoshi ikhtiyaar keejiye.
+hr13 | ہمیں اپنے بڑوں کا آدر اور سمّان کرنا چاہیے۔ | हमें अपने बड़ों का आदर और सम्मान करना चाहिए। | humein apne badon ka aadar aur sammaan karna chaahiye. | We should respect our elders. | Urdu: buzurgon ka ehtaraam. Everyday: izzat.
+hr14 | آپ کا سواستھیہ کیسا ہے؟ اب طبیعت میں سدھار ہے؟ | आपका स्वास्थ्य कैसा है? अब तबीयत में सुधार है? | aapka swaasthya kaisa hai? ab tabiyat mein sudhaar hai? | How is your health? Is there improvement now? | Urdu: sehat, tabiat bahaal.
+# dohe | Dohe & couplets | دوہے | Classic Hindi couplets worth knowing by heart
+d01 | کال کرے سو آج کر، آج کرے سو اب | काल करे सो आज कर, आज करे सो अब | kaal kare so aaj kar, aaj kare so ab | Do today what you plan for tomorrow, and do right now what is for today. | Kabir. A timeless nudge against putting things off.
+d02 | ایسی وانی بولیے، من کا آپا کھوئے | ऐसी वाणी बोलिए, मन का आपा खोय | aisi vaani boliye, man ka aapa khoy | Speak words so gentle that they soften the pride in your heart. | Kabir. vaani = speech; often quoted when encouraging kind words.
+d03 | دکھ میں سمرن سب کرے، سکھ میں کرے نہ کوئے | दुख में सुमिरन सब करे, सुख में करे न कोय | dukh mein sumiran sab kare, sukh mein kare na koy | In sorrow everyone remembers God, yet in comfort no one does. | Kabir. sumiran = remembrance.
+d04 | رحیمن دھاگا پریم کا، مت توڑو چٹکائے | रहिमन धागा प्रेम का, मत तोड़ो चटकाय | rahiman dhaaga prem ka, mat todo chatkaay | Rahim says, never snap the thread of love in haste. | Rahim. A classic plea to mend friendships gently.
+d05 | رحیمن دیکھے بڑین کو، لگھو نہ دیجیے ڈاری | रहिमन देखे बड़ेन को, लघु न दीजिए डारि | rahiman dekhe baden ko, laghu na deejiye daari | Rahim says, do not discard the small just because you see the great. | Rahim. Reminds us that even a tiny needle does what a sword cannot.
+d06 | تلسی میٹھے بچن تے، سکھ اپجت چہوں اور | तुलसी मीठे बचन ते, सुख उपजत चहुँ ओर | tulsi meethe bachan te, sukh upjat chahun or | Tulsidas says, sweet words bring joy in all directions. | Tulsidas. meethe bachan = sweet speech; chahun or = all around.

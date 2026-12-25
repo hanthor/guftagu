@@ -71,7 +71,7 @@ fun help(s: Stop) = when (s) {
     val answers = remember { mutableStateMapOf<Int, String>() }
     val hindi = remember { !(s.settings.showUr && !s.settings.showHi) }
     // Library lines carry no punctuation, so it would give the answer away.
-    val roman = remember { s.settings.roman && s.settings.learning.size == 2 }
+    val roman = remember { s.settings.roman && !s.settings.readsHi && !s.settings.readsUr }
     fun face(l: Line) = l.one(roman, hindi).replace(Regex("[،۔؟!,।?.]"), "")
     // Library recordings have no written questions, so the learner picks out lines they heard.
     val lines = remember { if (clip.questions.isEmpty()) heardLines(clip, env.packs.clips + env.content.clips) else emptyList() }
@@ -90,10 +90,11 @@ fun help(s: Stop) = when (s) {
     var felt by remember { mutableStateOf<Felt?>(null) }
     var later by remember { mutableStateOf<Int?>(null) }
     var fault by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     var plays by remember { mutableIntStateOf(0) }
     val ask = remember { Quality.ask(s, clip.id, env.content.doubts) }
     val last = remember { s.heard[clip.id]?.felt }
-    val why = remember { if (!env.course || "clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
+    val why = remember { if (!env.course || clip.private || "clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 
@@ -152,13 +153,13 @@ fun help(s: Stop) = when (s) {
                 Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, if (looked) 0 else questions.indices.count { answers[it] == questions[it][0] }, if (looked) 0 else questions.size, plays, stuck.values.groupingBy { it }.eachCount(), later); if (ask) go(4) else env.back() }
             }
         }
-    }) {
+    }, feedback = if (clip.private) null else FeedbackTarget("clip", clip.id)) {
         when (stage) {
             0 -> {
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
                 why?.let { Quiet(tr("Why this one?") + " " + reason(env, it)) }
-                Quiet("A real recording, not a script, so expect restarts and slips.")
+                Quiet(if (clip.private) "Kept privately on this phone only." else "A real recording, not a script, so expect restarts and slips.")
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true; plays++ }
@@ -166,7 +167,8 @@ fun help(s: Stop) = when (s) {
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }
                 if (words) { ScriptPicker(s); clip.segments.forEach { SegmentText(env, clip, it, english = true) } }
-                TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
+                if (clip.private) TextButton({ confirmDelete = true }) { Text(tr("Delete recording")) }
+                else TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
             }
             1 -> {
                 PlayBar(env, clip, label = "Play again") { plays++ }
@@ -219,18 +221,58 @@ fun help(s: Stop) = when (s) {
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
-                if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)
-                clip.vocab.forEach { WordCard(env, it) }
-                TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
+                if (clip.private) {
+                    val book = env.book()
+                    val draftSegs = remember(clip.id, clip.segments) {
+                        clip.segments.map { StoryDraftSegment(it.start, it.end, it.line.ur, it.line.hi, it.line.ro, it.beats) }
+                    }
+                    val linked = remember(draftSegs, book) {
+                        ScriptLink.analyze(draftSegs, book, env.content.common, env.aim.words)
+                    }
+                    if (linked.isNotEmpty()) Panel {
+                        Text(tr("Words in this story"), style = MaterialTheme.typography.titleMedium)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            linked.take(24).forEach { w ->
+                                val line = Line(w.ur, w.hi, w.ro, w.gloss)
+                                AssistChip(
+                                    onClick = { env.ask(Asked(line, line)) },
+                                    label = {
+                                        val shown = if (s.settings.showHi && s.settings.hindiFirst) w.hi else if (s.settings.showUr) w.ur else w.hi
+                                        Text(if (w.isNew) "$shown ★" else shown)
+                                    },
+                                )
+                            }
+                        }
+                    }
+                    TextButton({ confirmDelete = true }) { Text(tr("Delete recording")) }
+                } else {
+                    if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)
+                    clip.vocab.forEach { WordCard(env, it) }
+                    TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
+                }
             }
         }
     }
-    if (fault) AlertDialog({ fault = false }, confirmButton = {}, dismissButton = { TextButton({ fault = false }) { Text(tr("Cancel")) } }, title = { Text(tr("What's wrong with it?")) }, text = {
+    if (fault && !clip.private) AlertDialog({ fault = false }, confirmButton = {}, dismissButton = { TextButton({ fault = false }) { Text(tr("Cancel")) } }, title = { Text(tr("What's wrong with it?")) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Text(tr("It will be hidden on this phone. You can bring it back at the end of the Library's first page."))
             FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
         }
     })
+    if (confirmDelete && clip.private) AlertDialog(
+        onDismissRequest = { confirmDelete = false },
+        confirmButton = {
+            TextButton({
+                confirmDelete = false
+                p.stop()
+                env.privateLibrary.delete(clip.id)
+                env.back()
+            }) { Text(tr("Delete recording")) }
+        },
+        dismissButton = { TextButton({ confirmDelete = false }) { Text(tr("Cancel")) } },
+        title = { Text(tr("Delete recording")) },
+        text = { Text(tr("This private recording will be removed from this phone.")) },
+    )
 }
 
 /** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */

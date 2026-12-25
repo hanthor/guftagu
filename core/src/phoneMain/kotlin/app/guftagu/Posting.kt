@@ -13,6 +13,7 @@ interface Posting {
     fun yes()
     fun no()
     fun forget()
+    fun sendFeedback(note: FeedbackNote): Boolean = false
 }
 
 /**
@@ -41,4 +42,5 @@ class Post(override val votes: Votes, private val store: Store, private val at: 
     override fun yes() { votes.yes(); store.crowd = votes.crowd; go() }
     override fun no() { votes.no(); store.crowd = votes.crowd }
     override fun forget() { votes.forget(); store.crowd = votes.crowd; go() }
+    override fun sendFeedback(note: FeedbackNote): Boolean = if (!open) false else votes.addFeedback(note).also { if (it) go() }
 }

@@ -154,10 +154,13 @@ private fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)
     OutlinedTextField(note, onNote, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("What was said, in your own words, if you like")) }, minLines = 2)
 }
 
-/** Questions about clips from this video, by people who watched it. Nothing at all if there are none. */
+/** Study guide and questions about clips from this video, by people who watched it. Nothing at all if there are none. */
 @Composable fun Quizzes(env: Env, w: Watching, all: List<Quiz> = env.content.quizzes) = all.filter { it.video == w.video }.forEach { q -> key(q.id) {
     val options = remember { q.questions.map { it.options.shuffled() } }
     val answers = remember { mutableStateMapOf<Int, String>() }
+    var showWords by rememberSaveable(q.id) { mutableStateOf(false) }
+    var showSpots by rememberSaveable(q.id) { mutableStateOf(false) }
+    var showLines by rememberSaveable(q.id) { mutableStateOf(false) }
     Panel {
         Text(tr(q.title), style = MaterialTheme.typography.titleMedium)
         Quiet(tr("Questions about %s", span(q.from, q.to)))
@@ -166,6 +169,50 @@ private fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)
             Scripts(item.line, env.settings, big = false)
             options[i].forEach { o -> Choice(answers[i], env.gist(o), env.gist(item.options[0]), urdu = env.settings.urduOnly && !env.settings.appInHi) {
                 answers[i] = env.gist(o); if (answers.size == q.questions.size) env.store.finish("quiz:${q.id}") } }
+        }
+        if (q.words.isNotEmpty()) {
+            TextButton({ showWords = !showWords }, contentPadding = PaddingValues(0.dp)) {
+                Text(tr("Key words (%d)", q.words.size))
+            }
+            if (showWords) {
+                val book = env.book()
+                q.words.forEach { word ->
+                    Panel(onClick = { env.ask(Asked(word, word, found = book?.find(word))) }) {
+                        Scripts(word, env.settings, big = false)
+                        if (word.note.isNotBlank() && !env.settings.urduOnly) Quiet(word.note)
+                        Listen(env, word)
+                    }
+                }
+            }
+        }
+        if (q.tricky.isNotEmpty()) {
+            TextButton({ showSpots = !showSpots }, contentPadding = PaddingValues(0.dp)) {
+                Text(tr("Tricky spots (%d)", q.tricky.size))
+            }
+            if (showSpots) q.tricky.forEach { spot ->
+                Panel {
+                    Text(tr(spot.kind.label) + " · " + span(spot.from, spot.to), style = MaterialTheme.typography.labelLarge)
+                    OutlinedButton({ w.play(spot.from, spot.to) }) {
+                        Icon(Icons.Filled.PlayArrow, null, Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(tr("Play this spot"))
+                    }
+                    Scripts(spot.line, env.settings, big = false)
+                    if (spot.line.note.isNotBlank() && !env.settings.urduOnly) Quiet(spot.line.note)
+                }
+            }
+        }
+        if (q.lines.isNotEmpty()) {
+            Quiet("Watch first without the text. Tap any line to replay it, or tap a word to look it up.")
+            TextButton({ showLines = !showLines }, contentPadding = PaddingValues(0.dp)) {
+                Text(tr(if (showLines) "Hide transcript" else "Show transcript"))
+            }
+            if (showLines) q.lines.forEach { vl ->
+                Panel(onClick = { w.play(vl.from, vl.to) }) {
+                    Quiet(span(vl.from, vl.to))
+                    Scripts(vl.line, env.settings, big = false)
+                }
+            }
         }
     }
 } }

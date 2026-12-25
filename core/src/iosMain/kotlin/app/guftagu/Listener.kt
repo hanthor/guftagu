@@ -3,9 +3,9 @@ package app.guftagu
 import androidx.compose.runtime.*
 import platform.Foundation.*
 
-/** Speech recognition by Apple, in Urdu, or in Hindi where it doesn't know Urdu. */
-class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns) : Listening {
-    private val language by lazy { hearing(gear.languages) }
+/** Speech recognition by Apple, ordering Hindi and Urdu by [hindiFirst]. */
+class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns, private val hindiFirst: () -> Boolean = { true }) : Listening {
+    private val language get() = hearing(gear.languages, hindiFirst())
     override val available get() = language != null
     override var listening by mutableStateOf(false)
         private set

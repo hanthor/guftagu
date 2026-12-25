@@ -51,15 +51,75 @@ data class Settings(
     val noReading: Boolean = false,
     /** The place whose voices the learner wants to hear most, as in [Places]; blank for anywhere. */
     val place: String = "",
+    /** Current roadmap phase (1..6), or 0 if unset (falls back to [level]). */
+    val phase: Int = 0,
+    /** Speaking phase (1..6), clamped <= [effectivePhase], or 0 to follow [phase] (or 1 when [listenOnly]). */
+    val speakPhase: Int = 0,
+    /** Optional ALG listening-only start: suppresses production activities and :P cards on Today while leaving Library open. */
+    val listenOnly: Boolean = false,
+    /** True when the learner chose a phase manually so automatic phase-up waits. */
+    val phasePinned: Boolean = false,
+    /** True once the learner has completed or skipped the ear placement check. */
+    val placed: Boolean = false,
+    /** Five-stop Hindi–Urdu spectrum (0..4), or -1 if unset (falls back to [lean]). */
+    val spectrum: Int = -1,
+    /** Explicit opt-in to learn Devanagari; null follows [effectiveSpectrum]. */
+    val learnHi: Boolean? = null,
+    /** Explicit opt-in to learn Nastaliq; null follows [effectiveSpectrum]. */
+    val learnUr: Boolean? = null,
 ) {
     val roman get() = showRo && !urduOnly
+    /** Effective Hindi–Urdu spectrum stop (0..4). */
+    val effectiveSpectrum: Int get() = if (spectrum in 0..4) spectrum else Spectrum.fromLean(lean).stop
+    /** Whether Devanagari, Hindi wording, and hi-IN ASR lead. */
+    val hindiFirst: Boolean get() = effectiveSpectrum <= 2
+    /** Effective listening phase (1..6). */
+    val effectivePhase: Int get() = if (phase in 1..6) phase else Phase.fromLegacyLevel(level).number
+    /** Effective speaking phase (1..6), never above [effectivePhase] (Rule R3). */
+    val effectiveSpeakPhase: Int get() = (if (speakPhase in 1..6) speakPhase else if (listenOnly) 1 else effectivePhase).coerceAtMost(effectivePhase)
+    val effectiveLearnHi: Boolean get() = learnHi ?: (effectiveSpectrum <= 2)
+    val effectiveLearnUr: Boolean get() = learnUr ?: (effectiveSpectrum >= 3)
     /** Whether the learner already reads [s], rather than learning it. */
     fun reads(s: Script) = if (s == Script.DEVANAGARI) readsHi else readsUr
-    val learning get() = Script.entries.filterNot(::reads)
+    /** Target scripts the learner opted into and doesn't yet read, in spectrum priority order. */
+    val learning: List<Script> get() = buildList {
+        if (hindiFirst) {
+            if (effectiveLearnHi && !readsHi) add(Script.DEVANAGARI)
+            if (effectiveLearnUr && !readsUr) add(Script.NASTALIQ)
+        } else {
+            if (effectiveLearnUr && !readsUr) add(Script.NASTALIQ)
+            if (effectiveLearnHi && !readsHi) add(Script.DEVANAGARI)
+        }
+    }
     /** While learning [s], answers come in the other script if the learner reads that, and otherwise in roman. */
     fun romanFor(s: Script) = !urduOnly && Script.entries.none { it != s && reads(it) }
-    /** In Urdu-only mode, whether the app itself speaks in Devanagari. */
+    /** In No-English mode, whether the app itself speaks in Devanagari. */
     val appInHi get() = showHi && (readsHi || !readsUr)
+
+    /** Moves the five-stop Hindi–Urdu slider and keeps legacy [lean], scripts, and reading targets aligned. */
+    fun withSpectrum(stop: Int): Settings {
+        val s = stop.coerceIn(0, 4)
+        val sp = Spectrum.of(s)
+        return when (s) {
+            0 -> copy(spectrum = 0, lean = sp.lean, showHi = true, showUr = false, learnHi = !readsHi, learnUr = false, voice = "auto")
+            1 -> copy(spectrum = 1, lean = sp.lean, showHi = true, showUr = readsUr, learnHi = !readsHi, learnUr = false, voice = "auto")
+            2 -> copy(spectrum = 2, lean = sp.lean, showHi = true, showUr = readsUr || showUr, learnHi = !readsHi, learnUr = learnUr ?: false, voice = "auto")
+            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = "auto")
+            else -> copy(spectrum = 4, lean = sp.lean, showUr = true, showHi = readsHi, learnUr = !readsUr, learnHi = false, voice = "ur")
+        }
+    }
+
+    /** Moves the learner to phase [p] (1..6) and keeps legacy [level] and [speakPhase] aligned. */
+    fun withPhase(p: Int, pinned: Boolean = false): Settings {
+        val target = p.coerceIn(1, 6)
+        return copy(
+            phase = target,
+            level = Phase.toLegacyLevel(target),
+            phasePinned = pinned,
+            speakPhase = if (speakPhase > target) target else speakPhase,
+            newPerDay = if (newPerDay in listOf(4, 8)) (if (target <= 2) 4 else 8) else newPerDay,
+        )
+    }
 }
 data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet()) {
     val active get() = reviews > 0 || done.isNotEmpty()
@@ -118,7 +178,15 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         if (old != null && old.day < o.day) {
             val did = log(old.day)
             if (did.active) old.items.forEach { i -> val t = (tastes[i.kind] ?: Taste()).let { if (it.offered >= 20) it.copy(offered = it.offered / 2, done = it.done / 2) else it }
-                val yes = when (i.kind) { Act.RECALL -> did.reviews > 0; Act.HEAR -> did.done.any { it.startsWith("clip:") }; Act.RETELL, Act.LIFE -> "tell" in did.done; Act.ASK -> talks.values.any { it.day == old.day }; else -> i.key in did.done }
+                val yes = when (i.kind) {
+                    Act.RECALL -> did.reviews > 0
+                    Act.HEAR -> did.done.any { it.startsWith("clip:") }
+                    Act.RETELL -> told.values.any { it.day == old.day && it.first > 0 }
+                    Act.LIFE, Act.TELL -> told.values.any { it.day == old.day && it.round == i.key.substringAfter(':') }
+                    Act.TOGETHER -> did.done.any { it == TOGETHER || it.startsWith("$TOGETHER:") }
+                    Act.ASK -> talks.values.any { it.day == old.day }
+                    else -> i.key in did.done
+                }
                 tastes[i.kind] = Taste(t.offered + 1, t.done + if (yes) 1 else 0, old.day) }
             passed.entries.filter { o.day - it.value > 90 }.map { it.key }.forEach(passed::remove)
         }
@@ -196,7 +264,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     }
 
     /** What the learner may choose to share: a line for each recording with its id, how it felt, first-try answers, fault and, if they said, how it sounded. Nothing else. The faulty ones come first, and there are at most [most]. */
-    fun report(most: Int = Int.MAX_VALUE) = (listOf("guftagu-recordings 1") + heard.entries.sortedWith(compareBy({ it.value.fault == null }, { it.key })).take(most).map { (id, h) ->
+    fun report(most: Int = Int.MAX_VALUE) = (listOf("guftagu-recordings 1") + heard.entries.filterNot { isPrivateClipId(it.key) }.sortedWith(compareBy({ it.value.fault == null }, { it.key })).take(most).map { (id, h) ->
         "$id ${h.felt?.name?.lowercase() ?: "-"} ${h.right}/${h.asked} ${h.fault?.name?.lowercase() ?: "-"}${h.sounded?.let { " " + it.name.lowercase() } ?: ""}" }).joinToString("\n")
 
     fun addTime(seconds: Int) {
@@ -244,7 +312,19 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             // Read by versions up to 1.3.
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
-                "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
+                "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }).let { base ->
+            val extra = buildMap<String, JsonElement> {
+                if (phase > 0) put("phase", JsonPrimitive(phase))
+                if (speakPhase > 0) put("speakPhase", JsonPrimitive(speakPhase))
+                if (listenOnly) put("listenOnly", JsonPrimitive(true))
+                if (phasePinned) put("phasePinned", JsonPrimitive(true))
+                if (placed) put("placed", JsonPrimitive(true))
+                if (spectrum in 0..4) put("spectrum", JsonPrimitive(spectrum))
+                if (learnHi != null) put("learnHi", JsonPrimitive(learnHi))
+                if (learnUr != null) put("learnUr", JsonPrimitive(learnUr))
+            }
+            if (extra.isEmpty()) base else JsonObject(base + extra)
+        } },
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
@@ -282,7 +362,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("placesOff")?.jsonArray?.map { it.jsonPrimitive.content }?.toSet() ?: emptySet(),
             get("keepUp")?.jsonPrimitive?.boolean ?: false, get("askedMore")?.jsonPrimitive?.boolean ?: false,
             get("level")?.jsonPrimitive?.int ?: 0, get("lean")?.jsonPrimitive?.content ?: "", get("interests")?.jsonArray?.map { it.jsonPrimitive.content }?.toSet() ?: emptySet(),
-            get("noReading")?.jsonPrimitive?.boolean ?: false, get("place")?.jsonPrimitive?.content ?: "") }
+            get("noReading")?.jsonPrimitive?.boolean ?: false, get("place")?.jsonPrimitive?.content ?: "",
+            get("phase")?.jsonPrimitive?.int ?: 0, get("speakPhase")?.jsonPrimitive?.int ?: 0,
+            get("listenOnly")?.jsonPrimitive?.boolean ?: false, get("phasePinned")?.jsonPrimitive?.boolean ?: false,
+            get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
+            get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }

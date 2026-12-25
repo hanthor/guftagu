@@ -116,7 +116,7 @@ class MyWordsTest {
     }
 
     @Test fun nothingInEnglish() {
-        ui.runOnUiThread { app.store.update { it.copy(urduOnly = true) } }; t = { k -> app.words.find(k, app.store.settings.appInHi) ?: k }
+        ui.runOnUiThread { app.store.update { it.copy(urduOnly = true) } }; t = { k -> app.words.find(k, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: k }
         tap("Library"); tap("My words"); shot("only-empty"); back(); tap("Phrases"); ui.waitForIdle(); tap(app.content.decks[0].title); hold("तशरीफ़"); shot("only-dialog"); tap("Keep this word"); tap("Show it in simple words"); shot("only-dialog-kept"); tap("See my words"); shot("only-list"); tap("तशरीफ़"); shot("only-page")
         tap("On Wiktionary"); assertTrue(shadowOf(app).nextStartedActivity.dataString!!.startsWith("https://ur.wiktionary.org/")); tap("Make a sentence"); shot("only-own"); back(); assertTrue("back at the word", has("Where you met it")); tap("Remove this word"); shot("only-remove"); tap("Cancel"); back(); back(); back()
         day++; tap("Today"); recallToWord(); shot("only-recall"); tap("Show meaning"); shot("only-recall-open"); tap("Good")

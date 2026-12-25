@@ -18,14 +18,16 @@ class GuideTest {
         Act.RECALL -> Guide.queue(content, this).forEach { grade(it, Grade.GOOD) }
         Act.HEAR, Act.AGAIN -> { rate(i.key.substringAfter(':'), Felt.RIGHT, 2, 3); finish(i.key) }
         Act.RETELL -> { tell(Telling((told.keys.maxOrNull() ?: 0) + 1, day(), 30f, first = i.key.substringAfter(':').toInt())); finish("tell") }
+        Act.TELL, Act.LIFE -> { tell(Telling((told.keys.maxOrNull() ?: 0) + 1, day(), 40f, round = i.key.substringAfter(':'))); finish("tell") }
+        Act.TOGETHER -> finish(TOGETHER)
         Act.ASK -> talked(Talk((talks.keys.maxOrNull() ?: 0) + 1, day(), "day"))
         else -> finish(i.key) } }
 
     @Test fun aDayIsVariedAndNoTwoWeeksAreAlike() {
         val (s, days) = live(30) { true }
-        days.forEach { a -> assertTrue(a.items.size in 3..Guide.MOST, "$a"); assertEquals(a.items.size, a.items.map { it.kind }.toSet().size); assertTrue(a.items.any { it.kind.skill == Skill.LISTEN } && a.items.any { it.kind.skill == Skill.SPEAK }, "$a") }
+        days.drop(4).forEach { a -> assertTrue(a.items.size in 3..Guide.MOST, "$a"); assertEquals(a.items.size, a.items.map { it.kind }.toSet().size); assertTrue(a.items.any { it.kind.skill == Skill.LISTEN } && a.items.any { it.kind.skill == Skill.SPEAK }, "$a") }
         println(days.joinToString("\n") { a -> a.items.joinToString(" ") { it.kind.name + if (it.cause == Cause.KIND) "" else "(" + it.cause.name + it.note + ")" } })
-        val shapes = days.drop(1).map { a -> a.items.map { it.kind } }; assertTrue(shapes.toSet().size >= 12, "${shapes.toSet().size} shapes"); assertTrue(shapes.zipWithNext().count { (a, b) -> a == b } <= 3)
+        val shapes = days.drop(4).map { a -> a.items.map { it.kind } }; assertTrue(shapes.toSet().size >= 10, "${shapes.toSet().size} shapes"); assertTrue(shapes.zipWithNext().count { (a, b) -> a == b } <= 4)
         val new = days.mapNotNull { a -> a.items.find { it.kind == Act.HEAR }?.key }; assertEquals(new.size, new.toSet().size, "never one twice"); assertTrue(new.size >= 20)
         val kinds = days.flatMap { it.items }.map { it.kind }.toSet(); assertTrue(kinds.containsAll(setOf(Act.RECALL, Act.HEAR, Act.STORY, Act.CONVERSE, Act.SPEAK, Act.ASK)), "$kinds"); assertTrue(s.tastes.getValue(Act.HEAR).share > 0.8f)
     }
@@ -40,7 +42,7 @@ class GuideTest {
         val (s, _) = live(5) { true }; val a = Guide.today(content, library, s); s.offer(a); val i = a.items.last { it.kind != Act.RECALL && it.kind != Act.HEAR }
         val b = Guide.swap(content, library, s, i); assertTrue(b.items.none { it.key == i.key }); assertEquals(a.items - i, b.items.filter { it in a.items }); assertTrue(b.items.none { it.kind == i.kind })
         val h = a.items.first { it.kind == Act.HEAR }; s.offer(b); val c = Guide.swap(content, library, s, h); val n = c.items.first { it.kind == Act.HEAR }; assertNotEquals(h.key, n.key); s.offer(c)
-        assertEquals("clip:" + Course.plan(content, library, s).clip.id, n.key, "every part of the app speaks of the same recording")
+        assertEquals("clip:" + Course.plan(content, library, s).clip.id, n.key, "the day's recording is the swapped one")
         assertEquals(c, Guide.today(content, library, s)); assertEquals(c, Guide.today(content, library, Store(s.export(), { s.day() }) {}), "also after the app was closed")
         // Cards are only put off until tomorrow, and turning things down doesn't empty the day.
         var t = 200L; val r = Store(null, { t }) {}; r.update { it.copy(level = 3) }; val f = Guide.today(content, library, r); r.offer(f); r.offer(Guide.swap(content, library, r, f.items.first { it.kind == Act.RECALL }))
@@ -69,9 +71,15 @@ class GuideTest {
     }
 
     @Test fun aBeginnersFirstDay() {
-        for (level in 0..4) { val s = Store(null, { 100L }) {}; s.update { it.copy(level = level) }; val a = Guide.today(content, emptyList(), s); println("level $level: ${a.items.map { it.key }}")
-            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.size in 4..5); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK }) }
-        val (_, days) = live(40, Settings(level = 1)) { true }; assertTrue(days.all { a -> a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK } })
+        for (level in listOf(0, 2, 3, 4)) {
+            val s = Store(null, { 100L }) {}; s.update { it.copy(level = level) }; val a = Guide.today(content, emptyList(), s)
+            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.size in 1..2); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK })
+        }
+        val b = Store(null, { 100L }) {}; b.update { it.copy(level = 1) }; val bDay1 = Guide.today(content, emptyList(), b)
+        assertTrue(bDay1.items.size in 1..2)
+        assertTrue(bDay1.items.all { it.kind == Act.WATCH || it.kind == Act.BOOK }, "Phase 1 Day 1 is visual CI only: ${bDay1.items}")
+        val (_, days) = live(40, Settings(level = 1)) { true }
+        assertTrue(days.all { a -> a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK || it.kind == Act.CONVERSE || it.kind == Act.HEAR } })
     }
 
     /** Fast, unclear talk is harder than the same words spoken slowly and clearly, and more so for someone whom speed stops. */

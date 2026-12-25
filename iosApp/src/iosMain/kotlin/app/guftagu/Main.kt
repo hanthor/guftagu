@@ -30,7 +30,7 @@ fun mainViewController(): UIViewController = App.run {
 /** What lives as long as the app, however often its screens are made. */
 private object App {
     val content = Content { text("assets/${Language.folder()}/$it") }
-    val words by lazy { Words(text("assets/${Language.folder()}/urdu.txt")) }
+    val words by lazy { Words(text("assets/${Language.folder()}/urdu.txt"), runCatching { text("assets/${Language.folder()}/hindi.txt") }.getOrDefault("")) }
     val dictionary = lazy { Dictionary(text("assets/${Language.folder()}/dictionary/words.tsv")) }
     val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
     /** The phone's own backup takes this along. */
@@ -39,11 +39,11 @@ private object App {
     val post = phonePost(store)
     val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
     val speaker = Speaker(languages = { content.language.voices }) { store.settings.voice }
-    val listener = Listener()
+    val listener = Listener(hindiFirst = { store.settings.hindiFirst })
     val voiceNote = VoiceNote()
     val clips = ClipPlayer()
     /** Keeps the listening shelf playing when the phone is locked. */
-    val shelf = Carrier(PhoneOutside(), phoneTurns) { store.settings.let { Tongue(words, it.urduOnly, it.appInHi) } }.also { clips.carried = it::carries }
+    val shelf = Carrier(PhoneOutside(), phoneTurns) { store.settings.let { Tongue(words, it.urduOnly, it.appInHi, it.hindiFirst) } }.also { clips.carried = it::carries }
     private val network = Network()
     /** One queue for as long as the app lives. */
     val downloads = phoneDownloads(packs, CATALOG, runCatching { text("catalog.json") }.getOrNull(), runCatching { text("titles.txt") }.getOrNull(),

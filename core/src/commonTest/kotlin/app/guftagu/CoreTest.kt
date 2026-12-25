@@ -6,8 +6,8 @@ class CoreTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun contentIsComplete() {
-        assertEquals(9, content.decks.size)
-        assertEquals(156, content.decks.sumOf { it.phrases.size })
+        assertEquals(13, content.decks.size)
+        assertEquals(230, content.decks.sumOf { it.phrases.size })
         val ids = content.decks.flatMap { it.phrases }.map { it.id } + content.talkPhrases.values.flatten().map { it.id }
         assertEquals(ids.size, ids.toSet().size, "ids are unique")
         content.dialogues.forEach { d ->
@@ -17,7 +17,7 @@ class CoreTest {
                 assertTrue(t.replies.all { it.line.note.isNotBlank() })
             }
         }
-        assertEquals(6, content.stories.size); assertTrue(content.stories.all { it.credit == null })
+        assertEquals(9, content.stories.size); assertTrue(content.stories.all { it.credit == null })
         assertEquals(17, content.longer.size); assertEquals(8, content.fables.size); assertEquals(25, content.tales.size); assertEquals(content.allStories.size, content.allStories.map { it.id }.toSet().size)
         content.fables.forEach { s -> s.credit!!.run { assertTrue(hindi.isEmpty() && cover == "E. Boyd Smith" && url.startsWith("https://archive.org/details/"), s.id) } }
         content.longer.forEach { s -> s.credit!!.run { assertTrue(author.isNotBlank() && url.startsWith("https://storyweaver.org.in/stories/"), s.id) } }
@@ -26,7 +26,7 @@ class CoreTest {
             assertEquals(6, s.questions.flatMap { it.options }.toSet().size, s.id)
             assertTrue(s.questions.size == 2 && s.questions.all { it.options.size == 3 } && s.vocab.size == 3 && s.lines.size >= 6)
         }
-        content.decks.last().phrases.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
+        content.decks.filter { it.id in setOf("poetry", "dohe") }.flatMap { it.phrases }.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
         assertEquals(12, content.topics.size)
         assertEquals(listOf(12, 11), Script.entries.map { content.lessons.getValue(it).size })
     }

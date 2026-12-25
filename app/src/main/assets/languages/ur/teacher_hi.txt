@@ -1,0 +1,110 @@
+# welcome
+نمسْتے! گفتگو میں آپ کا سواگت ہے۔ پہلے تھوڑا اپنے بارے میں بتا دیجیے، پھر شروع کرتے ہیں۔ | नमस्ते! गुफ़्तगू में आपका स्वागत है। पहले थोड़ा अपने बारे में बता दीजिए, फिर शुरू करते हैं। | namaste! guftagu mein aapka swagat hai. pehle thoda apne baare mein bata deejiye, phir shuru karte hain. | Hello! Welcome to Guftagu. First tell me a little about yourself, then we'll start.
+# today
+نمستے! کیسے ہیں؟ آئیے، آج کا ابھیاس شروع کرتے ہیں۔ | नमस्ते! कैसे हैं? आइए, आज का अभ्यास शुरू करते हैं। | namaste! kaise hain? aaiye, aaj ka abhyaas shuru karte hain. | Hello! How are you? Come, let's begin today's practice.
+# unit
+یہ رہا آپ کا وِشے۔ جہاں سے من چاہے، شروع کیجیے۔ | यह रहा आपका विषय। जहाँ से मन चाहे, शुरू कीजिए। | yeh raha aapka vishay. jahaan se man chaahe, shuru keejiye. | Here's your theme. Start wherever you like.
+# course
+یہ پورا کورس ہے۔ کرم سے چلیے، یا جو پسند آئے وہ کھول لیجیے۔ | यह पूरा कोर्स है। क्रम से चलिए, या जो पसंद आए वह खोल लीजिए। | yeh poora course hai. kram se chaliye, ya jo pasand aaye woh khol leejiye. | This is the whole course. Go in order, or open whatever you like.
+# library
+یہاں سب کچھ رکھا ہے۔ جو من چاہے، چن لیجیے۔ | यहाँ सब कुछ रखा है। जो मन चाहे, चुन लीजिए। | yahaan sab kuchh rakha hai. jo man chaahe, chun leejiye. | Everything is here. Pick whatever you fancy.
+# progress
+دیکھیے، اب تک کتنا ہو گیا! | देखिए, अब तक कितना हो गया! | dekhiye, ab tak kitna ho gaya! | Look how much you've done so far!
+# new
+یہ نیا واکیہ ہے۔ دھیان سے سنیے، اور سوچیے کہ اس کا مطلب کیا ہوگا۔ | यह नया वाक्य है। ध्यान से सुनिए, और सोचिए कि इसका मतलब क्या होगा। | yeh naya vaakya hai. dhyaan se suniye, aur sochiye ki iska matlab kya hoga. | This is a new phrase. Listen closely and think what it might mean.
+# meaning
+سنیے، اور بتائیے کہ اس کا کیا مطلب ہے۔ | सुनिए, और बताइए कि इसका क्या मतलब है। | suniye, aur bataaiye ki iska kya matlab hai. | Listen, and tell me what it means.
+# say
+سامنے لکھی بات ہندی میں کیسے کہیں گے؟ زور سے بولیے۔ | सामने लिखी बात हिंदी में कैसे कहेंगे? ज़ोर से बोलिए। | saamne likhi baat hindi mein kaise kahenge? zor se boliye. | How would you say what's written here in Hindi? Say it aloud.
+# repeat
+ٹھیک ہے۔ اب آپ بھی ساتھ ساتھ کہیے۔ | ठीक है। अब आप भी साथ-साथ कहिए। | theek hai. ab aap bhi saath-saath kahiye. | All right. Now you say it along with me.
+# answer
+سنیے، ایسے کہتے ہیں۔ | सुनिए, ऐसे कहते हैं। | suniye, aise kehte hain. | Listen, this is how it's said.
+# recalled
+شاباش! آج کے لیے اتنا کافی ہے۔ | शाबाश! आज के लिए इतना काफ़ी है। | shaabaash! aaj ke liye itna kaafi hai. | Well done! That's enough for today.
+# nothing
+ابھی دہرانے کو کچھ نہیں ہے۔ تب تک کوئی کہانی سن لیجیے۔ | अभी दोहराने को कुछ नहीं है। तब तक कोई कहानी सुन लीजिए। | abhi dohraane ko kuchh nahin hai. tab tak koi kahaani sun leejiye. | There's nothing to review now. Listen to a story meanwhile.
+# scene
+آئیے، ایک چھوٹا سا منظر کھیلتے ہیں۔ پہلے سامنے والے کی بات سنیے، پھر اپنا جواب خود دیجیے۔ | आइए, एक बातचीत निभाते हैं। पहले सामने वाले की बात सुनिए, फिर अपना जवाब ख़ुद दीजिए। | aaiye, ek baatcheet nibhaate hain. pehle saamne waale ki baat suniye, phir apna jawaab khud deejiye. | Come, let's play a scene. First listen to the other person, then give your own answer.
+# choose
+اب بتائیے، ان میں سب سے اچھا جواب کون سا ہے؟ | अब बताइए, इनमें सबसे अच्छा जवाब कौन सा है? | ab bataaiye, inmein sabse achchha jawaab kaun sa hai? | Now tell me, which of these is the best answer?
+# scene-end
+بہت اچھی بات چیت رہی! یہ جواب یاد رکھیے گا، کام آئیں گے۔ | बहुत अच्छी बातचीत रही! ये जवाब याद रखिएगा, काम आएँगे। | bahut achchhi baatcheet rahi! ye jawaab yaad rakhiyega, kaam aayenge. | That was a lovely conversation! Remember these answers, they'll come in handy.
+# story
+کہانی سنیے، پڑھے بنا۔ ہر شبد پر مت رکیے، بس بات سمجھتے جائیے۔ | कहानी सुनिए, पढ़े बिना। हर शब्द पर मत रुकिए, बस बात समझते जाइए। | kahaani suniye, padhe bina. har shabd par mat rukiye, bas baat samajhte jaaiye. | Listen to the story without reading. Don't stop at every word, just follow the thread.
+# story-read
+اب پڑھتے ہوئے پھر سے سنیے۔ | अब पढ़ते हुए फिर से सुनिए। | ab padhte hue phir se suniye. | Now listen again as you read.
+# questions
+اب دیکھتے ہیں، کتنا سمجھ میں آیا۔ | अब देखते हैं, कितना समझ में आया। | ab dekhte hain, kitna samajh mein aaya. | Now let's see how much you understood.
+# topic
+اس وِشے پر کھل کر بولیے۔ پہلے تھوڑا سوچ لیجیے۔ غلطی ہو جائے تو رکیے مت، بولتے جائیے۔ | इस विषय पर खुलकर बोलिए। पहले थोड़ा सोच लीजिए। ग़लती हो जाए तो रुकिए मत, बोलते जाइए। | is vishay par khulkar boliye. pehle thoda soch leejiye. galti ho jaaye to rukiye mat, bolte jaaiye. | Speak freely on this topic. Think for a moment first. If you make a mistake don't stop, keep talking.
+# topic-mend
+اب اپنی آواز سنیے۔ کہاں رکنا پڑا؟ وہ بات اور کیسے کہی جا سکتی ہے؟ | अब अपनी आवाज़ सुनिए। कहाँ रुकना पड़ा? वह बात और कैसे कही जा सकती है? | ab apni aawaaz suniye. kahaan rukna pada? woh baat aur kaise kahi ja sakti hai? | Now listen to yourself. Where did you have to stop? How else could that be said?
+# topic-2
+اب وہی بات پھر سنائیے، شروع سے۔ | अब वही बात फिर सुनाइए, शुरू से। | ab wahi baat phir sunaaiye, shuru se. | Now tell me the same thing again, from the beginning.
+# topic-3
+بس ایک بار اور، آرام سے اور لگاتار۔ | बस एक बार और, सहज होकर। | bas ek baar aur, sahaj hokar. | Just once more. Let it flow.
+# topic-end
+اب پہلی اور آخری بار کو سن کر دیکھیے، کتنا بدلاؤ آیا۔ | अब पहली और आख़िरी बार को सुनकर देखिए, कितना बदलाव आया। | ab pehli aur aakhiri baar ko sunkar dekhiye, kitna badlaav aaya. | Now listen to the first and last tries, and see how much changed.
+# clip
+یہ اصلی بات چیت ہے، لکھی ہوئی نہیں۔ پوری سنیے اور سوچیے کہ کون بول رہا ہے، اور کس بارے میں۔ | यह असली बातचीत है, लिखी हुई नहीं। पूरी सुनिए और सोचिए कि कौन बोल रहा है, और किस बारे में। | yeh asli baatcheet hai, likhi hui nahin. poori suniye aur sochiye ki kaun bol raha hai, aur kis baare mein. | This is real talk, not a script. Listen to all of it, and think about who is speaking and about what.
+# clip-lines
+بتائیے، ان میں سے کون سی بات آپ نے سنی؟ | बताइए, इनमें से कौन सी बात आपने सुनी? | bataaiye, inmein se kaun si baat aapne suni? | Tell me, which of these did you hear?
+# pieces
+اب اسے حصوں میں سنتے ہیں۔ ضرورت ہو تبھی لکھا ہوا دیکھیے۔ | अब इसे हिस्सों में सुनते हैं। ज़रूरत हो तभी लिखा हुआ देखिए। | ab ise hisson mein sunte hain. zaroorat ho tabhi likha hua dekhiye. | Now let's hear it in pieces. Look at the words only if you need to.
+# pieces-longer
+اب ذرا لمبے حصے۔ | अब थोड़े लंबे हिस्से। | ab thode lambe hisse. | Slightly longer pieces now.
+# pieces-whole
+اب پوری بات ایک ساتھ سنیے۔ | अब पूरी बात एक साथ सुनिए। | ab poori baat ek saath suniye. | Now hear the whole thing in one go.
+# clip-read
+آخر میں، پڑھتے ہوئے سنیے۔ کسی بھی لائن کو چھوئیے تو وہ پھر سنائی دے گی۔ | आख़िर में, पढ़ते हुए सुनिए। किसी भी पंक्ति को छुइए तो वह फिर सुनाई देगी। | aakhir mein, padhte hue suniye. kisi bhi pankti ko chhuiye to woh phir sunaai degi. | Last, listen while you read. Touch any line to hear it again.
+# felt
+کیسا لگا؟ آسان تھا، ٹھیک تھا، یا مشکل؟ | कैसा लगा? आसान था, ठीक था, या कठिन? | kaisa laga? aasaan tha, theek tha, ya kathin? | How was it? Easy, all right, or hard?
+# sounded
+بولنے والا کیسا لگا؟ باتیں کر رہا تھا، یا پڑھ کر سنا رہا تھا؟ | बोलने वाला कैसा लगा? बातें कर रहा था, या पढ़कर सुना रहा था? | bolne waala kaisa laga? baatein kar raha tha, ya padh kar suna raha tha? | How did the speaker sound? Just talking, or reading it out?
+# reading
+آئیے، پڑھنا سیکھتے ہیں۔ یہ شبد آپ بولتے تو ہیں، اب انہیں لکھا ہوا پہچانیے۔ | आइए, पढ़ना सीखते हैं। ये शब्द आप बोलते तो हैं, अब इन्हें लिखा हुआ पहचानिए। | aaiye, padhna seekhte hain. ye shabd aap bolte to hain, ab inhein likha hua pehchaaniye. | Come, let's learn to read. You already say these words, now recognise them in writing.
+# letters
+یہ رہے آج کے نئے اکشر۔ ہر ایک کو چھو کر سنیے، پھر شروع کیجیے۔ | ये रहे आज के नए अक्षर। हर एक को छूकर सुनिए, फिर शुरू कीजिए। | ye rahe aaj ke naye akshar. har ek ko chhookar suniye, phir shuru keejiye. | Here are today's new letters. Touch each one to hear it, then start.
+# words
+یہ شبد ہر جگہ لکھے ملتے ہیں۔ ایک بار پڑھ لیجیے، پھر شروع کیجیے۔ | ये शब्द हर जगह लिखे मिलते हैं। एक बार पढ़ लीजिए, फिर शुरू कीजिए। | ye shabd har jagah likhe milte hain. ek baar padh leejiye, phir shuru keejiye. | You see these words in the street. Read them once, then start.
+# chart
+یہ سارے اکشر ہیں۔ کسی کو بھی چھو کر سنیے۔ | ये सारे अक्षर हैं। किसी को भी छूकर सुनिए। | ye saare akshar hain. kisi ko bhi chhookar suniye. | These are all the letters. Touch any of them to hear it.
+# trace
+انگلی سے اس کے اوپر لکھیے، اور ساتھ میں آواز بولیے۔ | उँगली से इसके ऊपर लिखिए, और साथ में आवाज़ बोलिए। | ungli se iske oopar likhiye, aur saath mein aawaaz boliye. | Write over it with your finger, and say the sound as you do.
+# trace-memory
+اب یاد سے لکھیے۔ | अब याद से लिखिए। | ab yaad se likhiye. | Now write it from memory.
+# trace-compare
+ملا کر دیکھیے، کتنا ملتا ہے؟ | मिलाकर देखिए, कितना मिलता है? | milaakar dekhiye, kitna milta hai? | Compare them. How close is it?
+# letter
+اس اکشر کی آواز کیا ہے؟ | इस अक्षर की आवाज़ क्या है? | is akshar ki aawaaz kya hai? | What sound does this letter make?
+# read
+یہاں کیا لکھا ہے؟ | यहाँ क्या लिखा है? | yahaan kya likha hai? | What's written here?
+# hear
+سنیے، اور صحیح شبد چنیے۔ | सुनिए, और सही शब्द चुनिए। | suniye, aur sahi shabd chuniye. | Listen, and choose the right word.
+# spell
+اب اس شبد کے اکشر جوڑیے۔ | अब इस शब्द के अक्षर जोड़िए। | ab is shabd ke akshar jodiye. | Now spell this word.
+# lesson-end
+شاباش! پاٹھ پورا ہوا۔ | शाबाश! पाठ पूरा हुआ। | shaabaash! paath poora hua. | Well done! The lesson is finished.
+# line
+یہ لائن زور سے پڑھیے، پھر مجھ سے ملا کر دیکھیے۔ | यह पंक्ति ज़ोर से पढ़िए, फिर मुझसे मिलाकर देखिए। | yeh pankti zor se padhiye, phir mujhse milaakar dekhiye. | Read this line aloud, then check it against me.
+# line-2
+ایک بار اور، آرام سے۔ | एक बार और, सहज होकर। | ek baar aur, sahaj hokar. | Once more, a little smoother.
+# line-3
+آخری بار، جیسے کسی دوست سے کہہ رہے ہوں۔ | आख़िरी बार, जैसे किसी दोस्त से कह रहे हों। | aakhiri baar, jaise kisi dost se keh rahe hon. | Last time, as if you were saying it to a friend.
+# show
+اب باہر کی دنیا سے کچھ سنتے ہیں۔ دس منٹ کافی ہیں۔ ہر شبد سمجھنا ضروری نہیں، پھر واپس آ کر مجھے بتائیے گا۔ | अब बाहर की दुनिया से कुछ सुनते हैं। दस मिनट काफ़ी हैं। हर शब्द समझना ज़रूरी नहीं, फिर वापस आकर मुझे बताइएगा। | ab baahar ki duniya se kuchh sunte hain. das minute kaafi hain. har shabd samajhna zaroori nahin, phir waapas aakar mujhe bataaiyega. | Now let's hear something from the outside world. Ten minutes is enough. You needn't understand every word. Then come back and tell me about it.
+# show-ask
+اچھا، تو بتائیے۔ | अच्छा, तो बताइए। | achchha, to bataaiye. | All right, tell me.
+# show-retell
+اب پوری بات ایک منٹ میں سنائیے، جیسے کسی دوست کو بتا رہے ہوں جس نے یہ نہیں سنا۔ | अब पूरी बात एक मिनट में सुनाइए, जैसे किसी दोस्त को बता रहे हों जिसने यह नहीं सुना। | ab poori baat ek minute mein sunaaiye, jaise kisi dost ko bata rahe hon jisne yeh nahin suna. | Now tell me the whole thing in a minute, as if to a friend who hasn't heard it.
+# word
+یہ شبد آپ نے خود رکھا تھا۔ پہلے واکیہ سنیے، اور سوچیے کہ یہاں اس کا کیا مطلب ہے۔ | यह शब्द आपने ख़ुद रखा था। पहले वाक्य सुनिए, और सोचिए कि यहाँ इसका क्या मतलब है। | yeh shabd aapne khud rakha tha. pehle vaakya suniye, aur sochiye ki yahaan iska kya matlab hai. | You kept this word yourself. Listen to the line first, and think what it means here.
+# own
+اب یہ شبد آپ کو آتا ہے۔ اس سے اپنی زندگی کی کوئی بات کہیے، یا لکھ دیجیے۔ | अब यह शब्द आपको आता है। इससे अपनी ज़िंदगी की कोई बात कहिए, या लिख दीजिए। | ab yeh shabd aapko aata hai. isse apni zindagi ki koi baat kahiye, ya likh deejiye. | You know this word now. Say something about your own life with it, or write it down.
+# tell
+اپنے دن کے بارے میں ایک دو منٹ بولیے، جیسے گھر آ کر کسی کو بتاتے ہیں۔ پھر ہم اسے ساتھ سنیں گے۔ | अपने दिन के बारे में एक-दो मिनट बोलिए, जैसे घर आकर किसी को बताते हैं। फिर हम उसे साथ सुनेंगे। | apne din ke baare mein ek-do minute boliye, jaise ghar aakar kisi ko bataate hain. phir hum use saath sunenge. | Talk about your day for a minute or two, as you'd tell someone when you get home. Then we'll listen to it together.
+# round
+ایک ہی سوال ہے، اور جواب کئی لوگ دیں گے۔ پہلے سب کی سنیے، پھر آپ بھی اپنی بات کہیے۔ | एक ही सवाल है, और जवाब कई लोग देंगे। पहले सबकी सुनिए, फिर आप भी अपनी बात कहिए। | ek hi sawaal hai, aur jawaab kai log denge. pehle sabki suniye, phir aap bhi apni baat kahiye. | There's one question, and several people will answer it. Listen to everyone first, and then have your own say.
+# stuck
+اب بس وہ جگہیں پھر سنیے جہاں آپ اٹکے تھے۔ | अब बस वे जगहें फिर सुनिए जहाँ आप अटके थे। | ab bas woh jaghen phir suniye jahaan aap atke the. | Now listen again to just the places where you got stuck.

@@ -35,7 +35,7 @@ class CourseTest {
     @Test fun newPhrasesFollowTheChosenUnit() {
         val q = Queue.build(content, emptyMap(), emptySet(), 0, 8, 5, unit = "food")
         assertTrue(q.all { it.phrase.id in units.first { u -> u.id == "food" }.phrases }); assertTrue(q.map { it.phrase.deck }.toSet().size >= 4)
-        assertEquals(156, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
+        assertEquals(230, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
     }
 
     /** With a unit's own story done, the longer ones come, the easiest first, but not for beginners. */
