@@ -134,6 +134,7 @@ def main():
             seen.add(ident); hindi = d['language'] == 'Hindi'
             r = harvest.make(f['metas'], [f"{folder}/{f['id']}.opus"], f['id'], 0.12)
             if not r or not os.path.exists(r.wavs[0]): why['faults or language'] += 1; continue
+            if r.language: why[r.language] += 1; continue   # the checks below read Urdu and Hindi only
             if hindi and len(REGIONAL.findall(' '.join(s[4] for s in r.segments))) > 1 + r.seconds / 60: why['a regional language'] += 1; continue
             if r.roles:
                 p = d.get('prompt') or ''; parts = '|'.join(p.split('|')[:2]).lower()

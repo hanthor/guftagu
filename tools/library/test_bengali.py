@@ -1,0 +1,140 @@
+"""Bengali recordings through harvest.py. Every line here is invented, and no network, model or real data is needed."""
+import json, os, sys, unicodedata, wave, zipfile
+
+import pytest
+
+np = pytest.importorskip('numpy')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import choose, harvest
+
+FIRST = 'আমি আজ সকালে বাজারে গিয়ে অনেক টাটকা সবজি কিনেছি'
+SECOND = 'তারপর বাড়ি ফিরে মায়ের সঙ্গে সবাই মিলে রান্না করলাম'
+
+
+def meta(lines=(FIRST, SECOND), task='KYP - Cooking', **more):
+    return {'scenario': 'Extempore', 'task_name': task, 'language': 'Bengali', 'audio_raw_duration': 11, 'verbatim': [],
+            'normalized': [{'start': n * 5.5, 'end': n * 5.5 + 5, 'text': t} for n, t in enumerate(lines)],
+            'state': 'West Bengal', 'district': 'Kolkata', 'gender': 'Female', 'age_group': '18-30'} | more
+
+
+def make(*lines, **more):
+    return harvest.make([meta(lines or (FIRST, SECOND), **more)], ['one.wav'], 'one')
+
+
+def forbid(monkeypatch):
+    def no(*a): raise AssertionError('a Bengali recording needs no model')
+    monkeypatch.setattr(harvest.devanagari, 'load', no)
+    monkeypatch.setattr(harvest.nastaliq, 'load', no)
+    monkeypatch.setattr(harvest, 'NASTALIQ', None)
+
+
+def archive(folder, **metas):
+    """An unpacked folder: each description beside 11 seconds of sound, loud and silent by turns so it doesn't count as noisy."""
+    for name, m in metas.items():
+        (folder / f'{name}.json').write_text(json.dumps(m, ensure_ascii=False), encoding='utf8')
+        with wave.open(str(folder / f'{name}.wav'), 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+            w.writeframes((np.where(np.arange(176000) // 8000 % 2, 0, 5000)).astype(np.int16).tobytes())
+
+
+def run(monkeypatch, *args):
+    monkeypatch.setattr(sys, 'argv', ['harvest.py', *map(str, args)])
+    harvest.main()
+
+
+def pack(tmp_path, monkeypatch, **metas):
+    src = tmp_path / 'src'; src.mkdir(); archive(src, **metas)
+    def encode(r, out):
+        with open(out, 'wb') as f: f.write(b'sound')
+        return 0, r.seconds
+    monkeypatch.setattr(harvest, 'encode', encode)
+    run(monkeypatch, 'indicvoices', src, '--pack', 'p', '--title', 'Kolkata', '--out', tmp_path / 'dist')
+    return tmp_path / 'dist' / 'p.zip'
+
+
+def test_a_pack_is_made_from_bengali_descriptions_without_a_model(tmp_path, monkeypatch):
+    forbid(monkeypatch)
+    call = meta(scenario='Conversation', prompt='')
+    path = pack(tmp_path, monkeypatch, one=meta(task='Language Specific', prompt='আপনার ভাষা নিয়ে বলুন?'), call_0=call, call_1=meta((), scenario='Conversation'))
+    with zipfile.ZipFile(path) as z:
+        info = json.loads(z.read('pack.json')); lines = z.read('clips.txt').decode().splitlines()
+    assert info['changes'] == 'Shortened, cleaned of noise and compressed.'
+    heads = [[c.strip() for c in l[1:].split('|')] for l in lines if l[0] == '#']
+    assert sorted(h[2] for h in heads) == ['Phone call', 'The Bengali language']
+    said = [[c.strip() for c in l[1:].split('|')] for l in lines if l[0] == '=']
+    # Start, end, Bengali, and a blank Devanagari place; a call's lines keep their side.
+    assert sorted((c[2], c[3]) for c in said) == sorted([(FIRST, ''), (SECOND, ''), ('A: ' + FIRST, 'A:'), ('A: ' + SECOND, 'A:')])
+    assert [l for l in lines if l[0] == '@'] == ['@ আপনার ভাষা নিয়ে বলুন? | ']
+
+
+@pytest.mark.parametrize('language', ['Urdu', 'Hindi'])
+def test_urdu_and_hindi_still_need_the_devanagari_model(tmp_path, monkeypatch, language):
+    monkeypatch.setattr(harvest, 'make', lambda *a: harvest.Recording('one', [], 30, [], 'Cooking', '', 'Delhi', 'Delhi', 'Woman', '18-30', []))
+    with pytest.raises(SystemExit, match='--model'):
+        pack(tmp_path, monkeypatch, one=meta(language=language))
+
+
+def test_the_transcript_is_cleaned_and_spelled_one_way():
+    # য় written as one character, and the vowel o as two signs: NFC makes each the other.
+    said = '<noise> আমি [unintelligible] বাড়\u09bfতে (home) {house} যা\u09df, ভ\u09c7\u09be।'
+    joined = 'র\u200d্যাব আর উদ\u09cd\u200cঘাটন'
+    r = make(said, f'\u200c{joined}\u200d ok\u200b', 'hello <PAUSE> ।', '12 ?', '\u09cd', '৫')
+    assert [s[3] for s in r.segments] == [unicodedata.normalize('NFC', 'আমি বাড়িতে যায়, ভো'), joined, '৫']
+    assert all(s[4] == '' for s in r.segments)
+
+
+# Each category harvest.SENSITIVE has for Urdu, with the endings Bengali puts on words.
+@pytest.mark.parametrize('said', ['আধার', 'ওটিপি', 'ও টি পি', 'প্যান কার্ড', 'অ্যাকাউন্ট নম্বর', 'খাতা নম্বর', 'পাসওয়ার্ড', 'পিন কোড', 'জিমেইল', 'অ্যাট দ্য রেট',
+                                  'আত্মহত্যা', 'ব্যভিচার', 'ধর্ষণের', 'রেপ', 'খুন', 'হত্যা', 'বিজেপি', 'কংগ্রেস', 'মোদীর', 'যোগী', 'নির্বাচনে', 'ভোট', 'মন্দিরে',
+                                  'ভগবান', 'পাকিস্তান', 'হিন্দুদের', 'তালাক', 'ডিভোর্স', 'মদ', 'মদের', 'শরাব', 'গালি'])
+def test_sensitive_subjects_and_personal_details_are_left_out(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == 'sensitive'
+
+
+# বাঙ্গালি holds গালি, এখুনি holds খুন, and মদত begins like মদ.
+@pytest.mark.parametrize('said', ['বাঙ্গালি', 'এখুনি', 'মদত', 'আমদানি', 'আঁধার'])
+def test_a_word_that_only_looks_sensitive_stays(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == ''
+
+
+@pytest.mark.parametrize('said', ['নয় আট তিন শূন্য দুই', 'ডাবল পাঁচ, ছয়, সাত। চার', 'নাইন এইট থ্রি জিরো টু', '৯৮৩০২', 'এক ৯৮৩০ দুই', '98302'])
+def test_a_spelled_out_number_is_left_out(said):
+    assert harvest.good(make(FIRST, f'{SECOND} {said}'), False) == 'spells out a number'
+
+
+def test_a_year_or_a_few_numbers_stay():
+    assert harvest.good(make(FIRST, f'{SECOND} ২০২৪ সালে দুই তিন'), False) == ''
+
+
+@pytest.mark.parametrize('last', ['এবং', 'যে', 'কিন্তু,', 'খুব', 'আমরা'])
+def test_an_opening_does_not_end_on_a_dangling_word(last):
+    r = make(FIRST, f'{SECOND} {last}', SECOND)
+    assert len(harvest.excerpt(r, 11).segments) == 1
+
+
+def test_common_words_come_from_the_packs_most_frequent_first(tmp_path, monkeypatch):
+    forbid(monkeypatch)
+    for n, lines in enumerate([['= 0 | 1 | বাড়ি যা\u09df, বাড়ি। | | | ', '= 1 | 2 | A: বাড়ি যায় র\u200d্যাব 12 | A: | | '], ['@ প্রশ্ন | ', '= 0 | 1 | B: বাড়ি-ঘর ৫ | B: | | ']]):
+        with zipfile.ZipFile(tmp_path / f'{n}.zip', 'w') as z: z.writestr('clips.txt', '# x | 1 | Food | Kolkata | Woman | 9\n' + '\n'.join(lines) + '\n')
+    out = tmp_path / 'common.txt'
+    run(monkeypatch, 'common', out, tmp_path / '0.zip', tmp_path / '1.zip')
+    # As Content.words splits them: punctuation and Latin digits end a word, a joiner inside one is passed over.
+    assert out.read_text(encoding='utf8') == unicodedata.normalize('NFC', 'বাড়ি\nযায়\nঘর\nর্যাব\n৫\n')
+
+
+def test_retext_leaves_a_bengali_pack_alone(tmp_path):
+    path = tmp_path / 'p.zip'
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('pack.json', '{"version": 1}'); z.writestr('clips.txt', f'# x | 1 | Food | Kolkata | Woman | 9\n= 0 | 1 | {FIRST} |  | | \n')
+    before = path.read_bytes()
+    harvest.retext([str(path)], None)
+    assert path.read_bytes() == before
+
+
+def test_choose_passes_over_bengali_since_its_checks_read_urdu(tmp_path, monkeypatch, capsys):
+    (tmp_path / 'one.opus').write_bytes(b'sound')
+    (tmp_path / 'found.jsonl').write_text(json.dumps({'id': 'one', 'metas': [meta()]}) + '\n', encoding='utf8')
+    monkeypatch.setattr(choose.devanagari, 'load', lambda path: None)
+    monkeypatch.setattr(sys, 'argv', ['choose.py', str(tmp_path / 'packs'), str(tmp_path), '--model', 'm', '--list', str(tmp_path / 'picks.tsv')])
+    choose.main()
+    assert "0 to choose from, 0.0 hours; passed over {'Bengali': 1}" in capsys.readouterr().out
