@@ -1966,3 +1966,15 @@ Worked out from what you follow, look up and remember, over the %d words people 
 Learning now | ابھی سیکھ رہے ہیں | अभी सीख रहे हैं
 Recordings with these words come up more often, so you hear them from other people too. | ان لفظوں والی ریکارڈنگز زیادہ آتی ہیں، تاکہ آپ انھیں اور لوگوں سے بھی سنیں۔ | इन लफ़्ज़ों वाली रिकॉर्डिंग ज़्यादा आती हैं, ताकि आप इन्हें और लोगों से भी सुनें।
 Your recordings are waiting for a connection. | آپ کی ریکارڈنگز انٹرنیٹ کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग इंटरनेट का इंतज़ार कर रही हैं।
+Hear it again? | پھر سے سنیں گے؟ | फिर से सुनेंगे?
+In 2 days | دو دن بعد | दो दिन बाद
+Next week | اگلے ہفتے | अगले हफ़्ते
+No need | ضرورت نہیں | ज़रूरत नहीं
+You asked to hear this again. | آپ نے اسے پھر سے سننے کو کہا تھا۔ | आपने इसे फिर से सुनने को कहा था।
+When you want to hear it again, if you say | آپ اسے پھر کب سننا چاہتے ہیں، اگر آپ بتائیں | आप इसे फिर कब सुनना चाहते हैं, अगर आप बताएँ
+Share how recordings go for you? | بتائیں گے کہ ریکارڈنگز آپ کو کیسی لگتی ہیں؟ | बताएँगे कि रिकॉर्डिंग आपको कैसी लगती हैं?
+What you find easy or hard, without your name, shows how hard each recording really is. Everyone gets better ones. | آپ کو کیا آسان یا مشکل لگا، آپ کے نام کے بغیر، اس سے پتا چلتا ہے کہ ہر ریکارڈنگ اصل میں کتنی مشکل ہے۔ سب کو بہتر ریکارڈنگز ملتی ہیں۔ | आपको क्या आसान या मुश्किल लगा, आपके नाम के बिना, उससे पता चलता है कि हर रिकॉर्डिंग असल में कितनी मुश्किल है। सबको बेहतर रिकॉर्डिंग मिलती हैं।
+Yes, share | جی ہاں | जी हाँ
+You see exactly what is sent first | پہلے آپ دیکھیں گے کہ کیا کیا بھیجا جاتا ہے | पहले आप देखेंगे कि क्या-क्या भेजा जाता है
+No, don't share | جی نہیں | जी नहीं
+Everything works the same | سب کچھ ویسے ہی چلتا ہے | सब कुछ वैसे ही चलता है

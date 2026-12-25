@@ -14,7 +14,7 @@ before(async () => {
   all = (await db.prepare('SELECT recording AS id, start FROM measured ORDER BY id').all()).results;
 });
 after(() => server.close());
-beforeEach(() => db.batch(['votes', 'phones', 'summary', 'fitted'].map((t) => db.prepare(`DELETE FROM ${t}`))));
+beforeEach(() => db.batch(['votes', 'phones', 'summary', 'fitted', 'wishes'].map((t) => db.prepare(`DELETE FROM ${t}`))));
 
 /** The same made-up numbers each time. */
 function dice(seed) { const next = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; }; next(); return { next, normal: () => Math.sqrt(-2 * Math.log(1 - next())) * Math.cos(2 * Math.PI * next()) }; }
@@ -63,6 +63,12 @@ test('finds the real difficulty better than the measure alone, and better than c
     t.diagnostic(`${people} people, ${each} each, ${seen.length} recordings: off by ${before.toFixed(2)} measured, ${now.toFixed(2)} with answers; agrees with the truth ${moved.toFixed(2)}, counting alone ${count.toFixed(2)}; ${took} ms`);
     assert.ok(now < before && moved > count, 'better'); if (people >= 150) assert.ok(now < before * 0.65, `${now} of ${before}`);
   }
+});
+
+test('wanting to hear it again counts as a sign of difficulty, but a small one', async () => {
+  await live({ people: 40, each: 20, clips: 60 }); const before = await found(); const [id] = Object.entries(before).sort((a, b) => b[1].n - a[1].n)[0];
+  await db.prepare('INSERT INTO wishes SELECT phone, recording, 2 FROM votes WHERE recording = ?').bind(id).run(); const more = (await found())[id].moved;
+  await db.prepare('UPDATE wishes SET again = 0').run(); const less = (await found())[id].moved; assert.ok(more > before[id].moved && less < before[id].moved && more - less < 1, `${less} ${before[id].moved} ${more}`);
 });
 
 test('answers at random look odd, and a few votes move little', async () => {

@@ -40,13 +40,15 @@ import androidx.compose.ui.unit.dp
     var at by rememberSaveable { mutableIntStateOf(0) }
     val last = 4; val d = env.downloads
     // Everything there is, unless they'd rather not: Today can only choose from what is on the phone.
+    // Whether to share answers is asked once, with neither ticked for them; both are as easy to say.
+    val share = first && env.post.open; var gives by rememberSaveable { mutableStateOf<Boolean?>(null) }; var telling by remember { mutableStateOf(false) }
     var all by rememberSaveable { mutableStateOf(true) }; val offered = first && d.left.isNotEmpty() && !d.running
     if (first) Teach(env, "welcome")
     BackHandler(at > 0) { at-- }
     fun answer(f: (Settings) -> Settings) = s.update(f)
     Scaffold(bottomBar = {
         Column(Modifier.navigationBarsPadding().padding(16.dp)) {
-            Primary(if (at == last) "Start" else "Next", enabled = at > 0 || set.level > 0) { if (at == last) { if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
+            Primary(if (at == last) "Start" else "Next", enabled = if (at == last && share) gives != null else at > 0 || set.level > 0) { if (at == last) { if (share && gives == true) env.post.yes(); if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
             if (at == 0 && first) TextButton(done, Modifier.fillMaxWidth()) { Text(tr("Skip the questions")) }
         }
     }) { pad -> key(at) { Tab(Modifier.padding(pad)) {
@@ -100,6 +102,13 @@ import androidx.compose.ui.unit.dp
                 Panel { Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
                 Panel { UrduOnlySwitch(s) }
                 Panel { TeacherSwitch(env) }
+                if (share) {
+                    Text(tr("Share how recordings go for you?"), style = MaterialTheme.typography.titleMedium)
+                    Quiet("What you find easy or hard, without your name, shows how hard each recording really is. Everyone gets better ones.")
+                    Pick(gives == true, "Yes, share", "You see exactly what is sent first") { if (gives != true) telling = true }
+                    Pick(gives == false, "No, don't share", "Everything works the same") { gives = false }
+                    if (telling) AskVotes({ telling = false; gives = true }) { telling = false }
+                }
                 Quiet("You can change all of this in Progress.")
             }
         }
@@ -185,6 +194,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         Cause.THEME -> tr("It's on the same theme as today's recording.")
         Cause.UNIT -> tr("It goes with the unit you're on.")
         Cause.FAST -> tr("Fast talk has often stopped you. The second time, more of it opens up.")
+        Cause.ASKED -> tr("You asked to hear this again.")
         Cause.HARD -> tr("It was hard a few days ago. Hear how much more you catch now.")
         Cause.NEW -> tr("Something you haven't tried yet.")
         Cause.WHILE -> tr("It's been a while since you did one of these.")

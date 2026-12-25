@@ -46,6 +46,8 @@ const val LEAD = 0.1f
 }
 
 private val FELT = listOf(Felt.EASY to "Too easy", Felt.RIGHT to "Just right", Felt.HARD to "Too hard")
+/** When to hear a recording again, in days. */
+private val AGAIN = listOf(2 to "In 2 days", 7 to "Next week", 0 to "No need")
 val FAULTS = listOf(Fault.READ to "It sounds read out", Fault.SLOW to "Too slow or too clear", Fault.SOUND to "The sound is bad", Fault.WORDS to "The words don't match", Fault.CUT to "It's cut off", Fault.UNSUITABLE to "It isn't suitable")
 private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to "A bit stiff", Sounded.READ to "Reading aloud")
 
@@ -83,6 +85,7 @@ fun help(s: Stop) = when (s) {
     val spots = stuck.keys.sorted()
     val opened = remember { mutableStateListOf<Int>() }
     var felt by remember { mutableStateOf<Felt?>(null) }
+    var later by remember { mutableStateOf<Int?>(null) }
     var fault by remember { mutableStateOf(false) }
     var plays by remember { mutableIntStateOf(0) }
     val ask = remember { Quality.ask(s, clip.id, env.content.doubts) }
@@ -138,7 +141,9 @@ fun help(s: Stop) = when (s) {
             else -> {
                 Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
-                Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount()); if (ask) go(4) else env.back() }
+                Text(tr("Hear it again?"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { AGAIN.forEach { (d, l) -> FilterChip(later == d, { later = if (later == d) null else d }, { Text(tr(l)) }) } }
+                Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount(), later); if (ask) go(4) else env.back() }
             }
         }
     }) {

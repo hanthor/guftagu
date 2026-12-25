@@ -1,7 +1,7 @@
 /**
  * Votes on Guftagu's recordings. See README.md for what this protects against and what it can't.
  *
- *   POST /votes    {"phone": 32 hex digits, "votes": [{"id", "felt"?, "sounded"?, "fault"?, "right", "asked", "done", "plays", "level"}]}
+ *   POST /votes    {"phone": 32 hex digits, "votes": [{"id", "felt"?, "sounded"?, "fault"?, "right", "asked", "done", "plays", "level", "again"?}]}
  *   POST /delete   {"phone": 32 hex digits}
  *   GET  /summary  counts for each recording, and the ones set aside
  */
@@ -56,11 +56,12 @@ function phoneOf(body) {
 
 /** One vote, checked in full. One with nothing but an id takes the earlier vote back. */
 function voteOf(v) {
-  only(v, ['id', 'felt', 'sounded', 'fault', 'done', ...Object.keys(NUMBERS)]);
+  only(v, ['id', 'felt', 'sounded', 'fault', 'done', 'again', ...Object.keys(NUMBERS)]);
   if (typeof v.id !== 'string' || !/^[\w-]{1,64}$/.test(v.id)) throw new Refused(400, 'Bad id.');
   if (Object.keys(v).length === 1) return { id: v.id, gone: true };
   for (const [k, words] of [['felt', FELT], ['sounded', SOUNDED], ['fault', FAULTS]]) if (v[k] !== undefined && !words.includes(v[k])) throw new Refused(400, `Bad ${k}.`);
   for (const [k, most] of Object.entries(NUMBERS)) if (!Number.isInteger(v[k]) || v[k] < 0 || v[k] > most) throw new Refused(400, `Bad ${k}.`);
+  if (v.again !== undefined && (!Number.isInteger(v.again) || v.again < 0 || v.again > 30)) throw new Refused(400, 'Bad again.');
   if (typeof v.done !== 'boolean' || v.right > v.asked) throw new Refused(400, 'Bad vote.');
   return v;
 }
@@ -111,6 +112,10 @@ async function submit(request, env) {
           ON CONFLICT (phone, recording) DO UPDATE SET felt = excluded.felt, sounded = excluded.sounded, fault = excluded.fault, right = excluded.right, asked = excluded.asked, done = excluded.done, plays = excluded.plays, level = excluded.level, day = excluded.day`)
         .bind(phone, v.id, v.felt ?? null, v.sounded ?? null, v.fault ?? null, v.right, v.asked, v.done ? 1 : 0, v.plays, v.level, day)),
   ]);
+  // After the votes, so that a wish is only kept beside one.
+  await env.DB.batch(votes.map((v) => v.gone || v.again === undefined
+    ? env.DB.prepare('DELETE FROM wishes WHERE phone = ? AND recording = ?').bind(phone, v.id)
+    : env.DB.prepare('INSERT OR REPLACE INTO wishes (phone, recording, again) SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM votes WHERE phone = ?1 AND recording = ?2)').bind(phone, v.id, v.again)));
   return json({ saved: votes.filter((v, i) => !v.gone && done[i + 2].meta.changes > 0).length });
 }
 
@@ -119,7 +124,7 @@ async function forget(request, env) {
   const body = await read(request);
   only(body, ['phone']);
   const phone = await hash(phoneOf(body));
-  await env.DB.batch([env.DB.prepare('DELETE FROM votes WHERE phone = ?').bind(phone), env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone)]);
+  await env.DB.batch([env.DB.prepare('DELETE FROM votes WHERE phone = ?').bind(phone), env.DB.prepare('DELETE FROM wishes WHERE phone = ?').bind(phone), env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone)]);
   // The same answer whether or not there was anything, so that nobody can test a number.
   return json({ deleted: true });
 }

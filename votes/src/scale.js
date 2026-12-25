@@ -2,10 +2,11 @@
  * How hard each recording is, from how learners of different strength got on with it: item response theory.
  *
  * Learners and recordings stand on one scale. Only the gap between them decides how a hearing goes, so a strong learner who finds something hard says that it is hard,
- * and one who struggles with everything and finds it easy says that it is easy. Three signs are used for each hearing:
+ * and one who struggles with everything and finds it easy says that it is easy. Four signs are used for each hearing:
  *   - how it felt, hard, right or easy: Andrich's rating scale model, with [STEP] for how wide "right" is;
  *   - the questions got right first time: the Rasch model, each question [HELP] easier than following the recording, since the answers are there to choose from;
  *   - whether it was played [AGAIN] times or more. People also replay what they enjoy, so this has a slope of only [SLOPE].
+ *   - whether they want to hear it again, if they said, with the same gentle slope for the same reason.
  * Every recording starts from `measured`, what its words, speed and clearness say, and every learner from the level they gave. Both are normal priors, so a few answers move a recording a little and many
  * move it far. The most likely values are found by Newton steps for all learners, then all recordings, and so on. SQLite does the sums, since a Worker on the free plan has 10 ms.
  *
@@ -27,9 +28,10 @@ const parts = `SELECT v.phone, v.recording,
     CASE WHEN v.felt IS NULL THEN 0 ELSE (CASE v.felt WHEN 'easy' THEN 2 WHEN 'right' THEN 1 ELSE 0 END) - ${mean} END AS felt,
     CASE WHEN v.felt IS NULL THEN 0 ELSE (${E} * EXP(v.gap) + 4 * EXP(2 * v.gap)) / (1 + ${E} * EXP(v.gap) + EXP(2 * v.gap)) - ${mean} * ${mean} END AS feltv,
     v.right - v.asked * ${one(`v.gap + ${HELP}`)} AS ask, v.asked * ${one(`v.gap + ${HELP}`)} * (1 - ${one(`v.gap + ${HELP}`)}) AS askv,
-    CASE WHEN v.done = 0 THEN 0 ELSE (v.plays < ${AGAIN}) - ${one(`${SLOPE} * v.gap + 1`)} END AS once, CASE WHEN v.done = 0 THEN 0 ELSE ${one(`${SLOPE} * v.gap + 1`)} * (1 - ${one(`${SLOPE} * v.gap + 1`)}) END AS oncev
-  FROM (SELECT x.*, MAX(-8, MIN(8, a.at - s.at)) AS gap FROM votes x JOIN able a ON a.phone = x.phone JOIN scale s ON s.recording = x.recording WHERE x.felt IS NOT NULL OR x.asked > 0) v`;
-const slope = `SUM(felt + ask + ${SLOPE} * once)`, tells = `SUM(feltv + askv + ${SLOPE * SLOPE} * oncev)`;
+    CASE WHEN v.done = 0 THEN 0 ELSE (v.plays < ${AGAIN}) - ${one(`${SLOPE} * v.gap + 1`)} END AS once, CASE WHEN v.done = 0 THEN 0 ELSE ${one(`${SLOPE} * v.gap + 1`)} * (1 - ${one(`${SLOPE} * v.gap + 1`)}) END AS oncev,
+    CASE WHEN v.again IS NULL THEN 0 ELSE (v.again = 0) - ${one(`${SLOPE} * v.gap`)} END AS wish, CASE WHEN v.again IS NULL THEN 0 ELSE ${one(`${SLOPE} * v.gap`)} * (1 - ${one(`${SLOPE} * v.gap`)}) END AS wishv
+  FROM (SELECT x.*, w.again, MAX(-8, MIN(8, a.at - s.at)) AS gap FROM votes x JOIN able a ON a.phone = x.phone JOIN scale s ON s.recording = x.recording LEFT JOIN wishes w ON w.phone = x.phone AND w.recording = x.recording WHERE x.felt IS NOT NULL OR x.asked > 0) v`;
+const slope = `SUM(felt + ask + ${SLOPE} * (once + wish))`, tells = `SUM(feltv + askv + ${SLOPE * SLOPE} * (oncev + wishv))`;
 
 /** What to run, in order and as one batch. Learners' places are worked out anew each time and are gone when it ends. The last statement gives the result. */
 export function fit(db, today, least) {

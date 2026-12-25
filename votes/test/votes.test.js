@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
@@ -89,6 +89,14 @@ test('three phones with the same reason set a recording aside, from the next day
 test('a flood of forged phones can set aside only a small share', async () => {
   for (let i = 0; i < 3; i++) { const p = phone(); for (let n = 0; n < 200; n += 50) await send(p, ids.slice(n, n + 50).map((id) => vote(id, { fault: 'sound' }))); }
   await nextDay(); assert.equal((await fresh()).hidden.length, Math.floor((ids.length + 14) / 50), 'one in fifty');
+});
+
+test('when to hear it again is kept beside a vote, and goes with it', async () => {
+  const p = phone(), wish = async () => (await db.prepare('SELECT recording, again FROM wishes').all()).results;
+  await send(p, [vote(ids[0], { felt: 'hard', again: 2 }), vote('nobody-knows', { again: 2 }), vote(ids[1])]); assert.deepEqual(await wish(), [{ recording: ids[0], again: 2 }]);
+  await send(p, [vote(ids[0], { felt: 'easy', again: 0 })]); assert.equal((await wish())[0].again, 0); await send(p, [vote(ids[0])]); assert.deepEqual(await wish(), []);
+  await send(p, [vote(ids[1], { again: 7 })]); await call('delete', { phone: p }); assert.deepEqual(await wish(), []);
+  for (const again of [-1, 31, 1.5, '2', null]) assert.equal((await call('votes', { phone: p, votes: [vote(ids[0], { again })] })).status, 400);
 });
 
 test('counts are shown once three have voted, and nothing about anyone', async () => {

@@ -28,6 +28,9 @@ CREATE TABLE IF NOT EXISTS votes (
   PRIMARY KEY (phone, recording)
 ) WITHOUT ROWID;
 
+-- In how many days each listener wants to hear a recording again, 0 for not at all. Only for those who said.
+CREATE TABLE IF NOT EXISTS wishes (phone TEXT NOT NULL, recording TEXT NOT NULL, again INTEGER NOT NULL, PRIMARY KEY (phone, recording)) WITHOUT ROWID;
+
 -- How much came in each day, for the daily limits.
 CREATE TABLE IF NOT EXISTS days (day INTEGER PRIMARY KEY, phones INTEGER NOT NULL, votes INTEGER NOT NULL);
 
