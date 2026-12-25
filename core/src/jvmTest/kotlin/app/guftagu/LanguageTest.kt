@@ -26,4 +26,7 @@ class LanguageTest {
         val titles = Regex("\"title\": *\"([^\"]+)\"").findAll(File(root, "library/catalog.json").readText()).map { it.groupValues[1] }.toSet()
         assertEquals(titles, language.places.toSet())
     }
+
+    /** A file left beside the languages is one the app no longer finds. */
+    @Test fun everyContentFileIsInALanguagesFolder() = assertEquals(listOf("languages"), File(root, "app/src/main/assets").list().orEmpty().toList())
 }
