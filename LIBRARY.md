@@ -50,7 +50,7 @@ You need Python 3 with numpy, and ffmpeg.
 
 `python3 tools/library/harvest.py vaani vaani --model model.pickle --nastaliq nastaliq.pickle --district Lucknow --pack lucknow-vaani-hindi --title Lucknow --per-topic 200`
 
-What one speaker said about one picture becomes one recording, under the topic "Describing pictures", so `--per-topic` caps the whole pack. The pack credits Project Vaani (CC BY 4.0). **This has not yet been run on real data:** it was written from the public column list and the paper's transcription rules. On the first run, check the district names, that rows of one speaker and picture belong together, how the transcripts look, and listen to some recordings. Before publishing, the app's About text, the store listing and `agent/`, which name only IndicVoices, need Vaani's credit too.
+What one speaker said about one picture becomes one recording, with a short silence between utterances, under the topic "Describing pictures", so `--per-topic` caps the whole pack. The pack credits Project Vaani (CC BY 4.0). **This has not yet been run on real data:** it was written from the public column list and the paper's transcription rules. On the first run, check the district names, that rows of one speaker and picture belong together, how the transcripts look, and listen to some recordings. Before publishing, the app's About text, the store listing and `agent/`, which name only IndicVoices, need Vaani's credit too.
 
 For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
 

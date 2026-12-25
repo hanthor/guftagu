@@ -2,7 +2,7 @@ import io, json, os, sys, wave, zipfile
 
 import pytest
 
-pytest.importorskip('numpy')
+np = pytest.importorskip('numpy')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import harvest
 
@@ -40,15 +40,41 @@ def test_one_speakers_utterances_about_one_picture_make_one_recording(monkeypatc
     r = got[0]
     assert (r.topic, r.state, r.district, r.age, r.roles, r.prompt) == ('Describing pictures', 'Uttar Pradesh', 'Lucknow', '', [], '')
     assert [s[4] for s in r.segments] == ['यह एक बड़ा बाज़ार है यहाँ बहुत सारे लोग हैं', 'एक आदमी सब्ज़ी बेच रहा है और औरत ख़रीद रही है']
-    # In UtteranceSequenceID order, in one file.
-    assert [(s[0], s[1]) for s in r.segments] == [(0, 5), (5, 10)] and r.seconds == 10
-    with wave.open(r.wavs[0]) as w: assert len(r.wavs) == 1 and w.getnframes() == 160000
+    # In UtteranceSequenceID order, in one file, with a short silence between.
+    assert [(s[0], s[1]) for s in r.segments] == [(0, 5), (5.4, 10.4)] and r.seconds == 10.4
+    with wave.open(r.wavs[0]) as w: assert len(r.wavs) == 1 and w.getnframes() == 166400
     assert len({r.id for r in got}) == 3
 
 
 def test_a_correction_replaces_the_word_before_it(monkeypatch):
     r, = read(monkeypatch, [row(1, 'हम इस्कूल {स्कूल} जाते हैं')])
     assert r.segments[0][4] == 'हम स्कूल जाते हैं'
+
+
+@pytest.mark.parametrize('said', ['टीशर्ट {T-shirt} है', 'टीशर्ट {shopping mall.} है', 'टीशर्ट {3G} है', "टीशर्ट {it's good} है", 'टीशर्ट {T-shirt, 2} है'])
+def test_a_gloss_in_latin_letters_goes_whole(monkeypatch, said):
+    r, = read(monkeypatch, [row(1, said)])
+    assert r.segments[0][4] == 'टीशर्ट है'
+
+
+def test_a_long_recording_can_be_cut_between_utterances(monkeypatch):
+    r, = read(monkeypatch, [row(n, FIRST) for n in range(12)])
+    for limit, n in ((14, 2), (30, 5)):
+        short = harvest.excerpt(r, limit)
+        assert len(short.segments) == n
+        # What encode() takes, .35 s either side, stops before the next utterance.
+        assert short.segments[-1][1] + .35 < r.segments[n][0]
+
+
+def test_the_silence_between_utterances_does_not_hide_noise(monkeypatch):
+    # Speech only some 14 dB over a steady noise, in utterances short enough that the silences are over 8% of the whole.
+    rng = np.random.default_rng(1)
+    loud = np.where(np.arange(64000) // 8000 % 2, 5000, 1000)
+    b = io.BytesIO()
+    with wave.open(b, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes((rng.standard_normal(64000) * loud).astype(np.int16).tobytes())
+    r, = read(monkeypatch, [row(n, FIRST, audio={'bytes': b.getvalue()}) for n in range(8)])
+    assert harvest.good(r) == 'noisy'
 
 
 def test_what_cannot_be_used_is_left_out(monkeypatch):

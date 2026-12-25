@@ -20,9 +20,11 @@ FORMAT = 1
 MAX_BYTES = 45_000_000
 CREDITS = {'indicvoices': ('IndicVoices by AI4Bharat', 'https://huggingface.co/datasets/ai4bharat/IndicVoices'),
            'vaani': ('Project Vaani by IISc and ARTPARK', 'https://huggingface.co/datasets/ARTPARK-IISc/Vaani')}
+VAANI_GAP = 6400   # samples at 16 kHz: .4 s, over the .25 s that excerpt() takes for a pause
 VAANI_COLUMNS = ['audio', 'language', 'speakerID', 'gender', 'state', 'district', 'transcript', 'referenceImage', 'UtteranceSequenceID']
-Recording = collections.namedtuple('Recording', 'id wavs seconds segments topic prompt state district gender age roles')
+Recording = collections.namedtuple('Recording', 'id wavs seconds segments topic prompt state district gender age roles gaps', defaults=[()])
 # segments: [(start, end, side, urdu, devanagari)], in seconds; devanagari is blank where it has to be made. wavs: one file, or one per side of a call.
+# gaps: [(start, end)] of silence the reader put into the sound, which says nothing about how noisy the recording is.
 
 # IndicVoices tasks that make good listening. Left out: self-introductions, lists of numbers and names, bank and ID services,
 # and religion, law, government and news, which deserve a person's judgement before they go in a teaching app.
@@ -127,6 +129,7 @@ def indicvoices(src, sound=True):
 def tidy_vaani(t):
     # "word {correction}" takes the correction; braces in Latin letters only gloss an English word. A dash marks a broken-off sentence.
     t = re.sub(r'[^\s{}]+\s*\{([^{}]*[\u0900-\u097f][^{}]*)\}', r'\1', t)
+    t = re.sub(r'\{[^{}]*\}', ' ', t)   # whole, or a gloss's digits and punctuation would stay
     return tidy_hindi(re.sub('[–—]', ' ', t))
 
 def pcm(sound):
@@ -160,22 +163,26 @@ def vaani(rows, keep):
         hindi = [tidy_vaani(s[2]) for s in said]
         # Sound without its words would teach wrongly, and the app names every speaker.
         if not gender or not all(hindi) or NASTALIQ.text(' '.join(hindi))[1] > 0.06: continue
-        sounds = []; segments = []; at = 0
+        # A short silence between utterances, so that excerpt() can cut there and words don't run together.
+        sounds = []; segments = []; gaps = []; at = 0   # [at] counts samples
         for s, h in zip(said, hindi):
+            if sounds: sounds.append(bytes(VAANI_GAP * 2)); gaps.append((at / 16000, (at + VAANI_GAP) / 16000)); at += VAANI_GAP
             with open(s[1], 'rb') as f: sounds.append(pcm(f.read()))
-            end = at + len(sounds[-1]) / 32000
-            segments.append((at, end, 0, NASTALIQ.text(h)[0], h)); at = end
-        if sum(len(re.findall('unintelligible|inaudible|UNKNOWN_SEGMENT', s[2])) for s in said) > 2 + at / 40: continue
+            end = at + len(sounds[-1]) // 2
+            segments.append((at / 16000, end / 16000, 0, NASTALIQ.text(h)[0], h)); at = end
+        if sum(len(re.findall('unintelligible|inaudible|UNKNOWN_SEGMENT', s[2])) for s in said) > 2 + sum(e - s for s, e, *_ in segments) / 40: continue
         path = f'{tmp}/{n}.wav'
         with wave.open(path, 'wb') as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(b''.join(sounds))
-        yield Recording(f'vaani_{speaker}_{picture}', [path], at, segments, 'Describing pictures', '', state, district, gender, '', [])
+        yield Recording(f'vaani_{speaker}_{picture}', [path], at / 16000, segments, 'Describing pictures', '', state, district, gender, '', [], gaps)
 
-def loudness(path):
-    """(signal-to-noise estimate in dB, share of clipped samples, level of the speech in dB)"""
+def loudness(path, gaps=()):
+    """(signal-to-noise estimate in dB, share of clipped samples, level of the speech in dB), leaving out the [gaps]."""
     with wave.open(path) as w:
         if w.getsampwidth() != 2: return 0, 1, 0
         a = np.frombuffer(w.readframes(w.getnframes()), np.int16)[::w.getnchannels()].astype(float); h = w.getframerate() // 50
+        # Digital silence would pass for a very low noise floor.
+        if gaps: a = np.delete(a, np.concatenate([np.arange(round(s * w.getframerate()), round(e * w.getframerate())) for s, e in gaps]))
     if len(a) < h * 50: return 0, 1, 0
     e = 20 * np.log10(np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)) + 1)
     return np.percentile(e, 85) - np.percentile(e, 8), float((np.abs(a) > 32700).mean()), float(np.percentile(e, 85))
@@ -193,7 +200,7 @@ def good(r, sound=True):
     if any(e - s > 25 for s, e, *_ in r.segments): return 'segment too long'
     if any(b[0] - a[1] > 8 for a, b in zip(r.segments, r.segments[1:])): return 'long gap'
     for w in r.wavs if sound else []:
-        snr, clip, _ = loudness(w)
+        snr, clip, _ = loudness(w, r.gaps)
         if snr < 24 or clip > 0.0005: return 'noisy'
     return ''
 
