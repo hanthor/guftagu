@@ -1,47 +1,117 @@
 package app.guftagu
 
-/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing to point at, or null for a command. */
-data class TogetherStep(val id: String, val helper: Line, val learner: Line, val word: Line, val picture: String? = null)
+import kotlin.random.Random
+
+/** What a step asks of the learner: to meet a word for the first time, to point at one of four pictures, to do something, to name what is shown, or to talk about a picture together. */
+enum class Doing { MEET, POINT, DO, NAME, TALK }
+
+/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at. */
+data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList())
 
 /**
  * A session for a learner and a helper who share one phone, as set out in docs/practise-with-someone.md. The helper taps whether the learner knew each step;
- * one they didn't comes back once, at the end. Nothing here is saved, and nothing is kept about the helper.
+ * one they didn't comes back once, at the end. Nothing is kept about the helper.
+ * The helper may know no English, and the learner none of the language: all the helper needs is in Hindi and Urdu, and a learner who knows nothing yet meets each word before it is asked for.
  */
-data class Together(private val queue: List<TogetherStep> = FIRST, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList()) {
+data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0) {
     /** What to do now, or null when the session is over. */
     val step get() = queue.firstOrNull()
+    val left get() = queue.size
 
     fun tap(known: Boolean): Together {
         val s = step ?: return this
+        // Meeting a word or talking about a picture is neither right nor wrong.
+        if (s.part == Doing.TALK || s.part == Doing.MEET) return copy(queue = queue.drop(1), done = done + 1)
         // Only the first try says whether the word is known.
         val again = s.word in notYet
         return Together(queue.drop(1) + if (!known && !again) listOf(s) else emptyList(),
-            if (known && !again) knew + s.word else knew, if (!known && !again) notYet + s.word else notYet)
+            if (known && !again && s.word !in knew) knew + s.word else knew, if (!known && !again) notYet + s.word else notYet, done + 1)
     }
 
     companion object {
-        private fun point(id: String, word: Line, ur: String, hi: String, ro: String) = TogetherStep(id,
-            Line("کہیے: «$ur دکھائیے۔» پھر انتظار کیجیے۔", "कहिए: “$hi दिखाइए।” फिर इंतज़ार कीजिए।", "kahiye: \"$ro dikhaaiye.\" phir intezaar keejiye.", "Say: \"Show me ${word.en}.\" Then wait."),
-            Line("سنیے اور تصویر پر اُنگلی رکھیے۔ بولنا ضروری نہیں۔", "सुनिए और तस्वीर पर उँगली रखिए। बोलना ज़रूरी नहीं।", "suniye aur tasveer par ungli rakhiye. bolna zaroori nahin.", "Listen and point at the picture. You needn't speak."),
-            word, id)
-        private fun command(id: String, word: Line, ur: String, hi: String, ro: String, en: String) = TogetherStep(id,
-            Line("کہیے: «$ur۔» ضرورت ہو تو خود کر کے دکھائیے۔", "कहिए: “$hi।” ज़रूरत हो तो ख़ुद करके दिखाइए।", "kahiye: \"$ro.\" zaroorat ho to khud karke dikhaaiye.", "Say: \"$en.\" Show it yourself if you need to."),
-            Line("سنیے اور ویسا ہی کیجیے۔ بولنا ضروری نہیں۔", "सुनिए और वैसा ही कीजिए। बोलना ज़रूरी नहीं।", "suniye aur vaisa hi keejiye. bolna zaroori nahin.", "Listen and do it. You needn't speak."),
-            word)
+        private const val POINTS = 5; private const val DOES = 4; private const val NAMES = 3; private const val TALKS = 2
 
-        /** The first stage: pointing at pictures and following simple commands. */
-        val FIRST = listOf(
-            point("chai", Line("چائے", "चाय", "chaai", "the tea"), "چائے", "चाय", "chaai"),
-            point("home", Line("گھر", "घर", "ghar", "the house"), "گھر", "घर", "ghar"),
-            point("rain", Line("بارش", "बारिश", "baarish", "the rain"), "بارش", "बारिश", "baarish"),
-            point("food", Line("کھانا", "खाना", "khaana", "the food"), "کھانا", "खाना", "khaana"),
-            point("letter", Line("خط", "ख़त", "khat", "the letter"), "خط", "ख़त", "khat"),
-            point("taxi", Line("گاڑی", "गाड़ी", "gaari", "the car"), "گاڑی", "गाड़ी", "gaari"),
-            command("stand", Line("اٹھنا", "उठना", "uthna", "to stand up"), "اٹھیے", "उठिए", "uthiye", "Stand up"),
-            command("sit", Line("بیٹھنا", "बैठना", "baithna", "to sit down"), "بیٹھیے", "बैठिए", "baithiye", "Sit down"),
-            command("hand", Line("ہاتھ", "हाथ", "haath", "a hand"), "اپنا ہاتھ اٹھائیے", "अपना हाथ उठाइए", "apna haath uthaaiye", "Raise your hand"),
-            command("eyes", Line("آنکھیں", "आँखें", "aankhen", "eyes"), "آنکھیں بند کیجیے", "आँखें बंद कीजिए", "aankhen band keejiye", "Close your eyes"),
-            command("clap", Line("تالی", "ताली", "taali", "a clap"), "تالی بجائیے", "ताली बजाइए", "taali bajaaiye", "Clap your hands"),
-            command("door", Line("دروازہ", "दरवाज़ा", "darwaaza", "a door"), "دروازے کی طرف دیکھیے", "दरवाज़े की तरफ़ देखिए", "darwaaze ki taraf dekhiye", "Look at the door"))
+        /** Drawings that show one plain thing, and its name. */
+        val THINGS = listOf(
+            "chai" to Line("چائے", "चाय", "chaai", "tea"), "home" to Line("گھر", "घर", "ghar", "a house"), "rain" to Line("بارش", "बारिश", "baarish", "rain"), "food" to Line("کھانا", "खाना", "khaana", "food"),
+            "letter" to Line("خط", "ख़त", "khat", "a letter"), "taxi" to Line("گاڑی", "गाड़ी", "gaari", "a car"), "bazaar" to Line("دکان", "दुकान", "dukaan", "a shop"), "friends" to Line("دوست", "दोस्त", "dost", "friends"),
+            "farewell" to Line("ٹرین", "ट्रेन", "tren", "a train"), "calls" to Line("فون", "फ़ोन", "fon", "a phone"), "stories" to Line("کتاب", "किताब", "kitaab", "a book"), "world" to Line("ٹی وی", "टीवी", "tee-vee", "a television"),
+            "poetry" to Line("پھول", "फूल", "phool", "a flower"), "leaving" to Line("دروازہ", "दरवाज़ा", "darwaaza", "a door"), "nature" to Line("کشتی", "कश्ती", "kashti", "a boat"), "tale" to Line("پہاڑ", "पहाड़", "pahaar", "a mountain"),
+            "health" to Line("دوا", "दवा", "dawa", "medicine"), "other" to Line("پتنگ", "पतंग", "patang", "a kite"), "words" to Line("کاپی", "कॉपी", "kaapi", "a notebook"))
+
+        private fun line(ur: String, hi: String, ro: String, en: String) = Line(ur, hi, ro, en)
+        /** Things to do on the spot: the word, and what to say. */
+        val COMMANDS = listOf(
+            "stand" to (Line("اٹھنا", "उठना", "uthna", "to stand up") to line("اٹھیے", "उठिए", "uthiye", "Stand up")),
+            "sit" to (Line("بیٹھنا", "बैठना", "baithna", "to sit down") to line("بیٹھیے", "बैठिए", "baithiye", "Sit down")),
+            "hand" to (Line("ہاتھ", "हाथ", "haath", "a hand") to line("اپنا ہاتھ اٹھائیے", "अपना हाथ उठाइए", "apna haath uthaaiye", "Raise your hand")),
+            "eyes" to (Line("آنکھیں", "आँखें", "aankhen", "eyes") to line("آنکھیں بند کیجیے", "आँखें बंद कीजिए", "aankhen band keejiye", "Close your eyes")),
+            "clap" to (Line("تالی", "ताली", "taali", "a clap") to line("تالی بجائیے", "ताली बजाइए", "taali bajaaiye", "Clap your hands")),
+            "door" to (Line("دروازہ", "दरवाज़ा", "darwaaza", "a door") to line("دروازے کی طرف دیکھیے", "दरवाज़े की तरफ़ देखिए", "darwaaze ki taraf dekhiye", "Look at the door")),
+            "head" to (Line("سر", "सर", "sar", "a head") to line("اپنے سر پر ہاتھ رکھیے", "अपने सर पर हाथ रखिए", "apne sar par haath rakhiye", "Put your hand on your head")),
+            "ear" to (Line("کان", "कान", "kaan", "an ear") to line("اپنا کان پکڑیے", "अपना कान पकड़िए", "apna kaan pakariye", "Hold your ear")),
+            "laugh" to (Line("ہنسنا", "हँसना", "hansna", "to laugh") to line("ذرا ہنسیے", "ज़रा हँसिए", "zara hansiye", "Laugh a little")),
+            "above" to (Line("اوپر", "ऊपर", "oopar", "up") to line("اوپر دیکھیے", "ऊपर देखिए", "oopar dekhiye", "Look up")),
+            "below" to (Line("نیچے", "नीचे", "neeche", "down") to line("نیچے دیکھیے", "नीचे देखिए", "neeche dekhiye", "Look down")),
+            "right" to (Line("دائیں", "दाएँ", "daaen", "right") to line("دائیں ہاتھ سے اشارہ کیجیے", "दाएँ हाथ से इशारा कीजिए", "daaen haath se ishaara keejiye", "Point with your right hand")),
+            "three" to (Line("تین", "तीन", "teen", "three") to line("تین انگلیاں دکھائیے", "तीन उँगलियाँ दिखाइए", "teen ungliyaan dikhaaiye", "Show three fingers")),
+            "phone" to (Line("دینا", "देना", "dena", "to give") to line("مجھے کوئی چیز دیجیے", "मुझे कोई चीज़ दीजिए", "mujhe koi cheez deejiye", "Give me something")))
+
+        /** Drawings with enough in them to talk about, and what the helper may ask. */
+        val SCENES = listOf(
+            "bazaar" to Line("یہاں کیا کیا بک رہا ہے؟ آپ کیا خریدیں گے؟", "यहाँ क्या-क्या बिक रहा है? आप क्या ख़रीदेंगे?", "yahaan kya kya bik raha hai? aap kya khareedenge?", "What is being sold here? What will you buy?"),
+            "home" to Line("گھر میں کون رہتا ہوگا؟ آپ کا گھر کیسا ہے؟", "घर में कौन रहता होगा? आपका घर कैसा है?", "ghar mein kaun rehta hoga? aap ka ghar kaisa hai?", "Who might live in the house? What is your home like?"),
+            "rain" to Line("موسم کیسا ہے؟ بارش میں آپ کیا کرتے ہیں؟", "मौसम कैसा है? बारिश में आप क्या करते हैं?", "mausam kaisa hai? baarish mein aap kya karte hain?", "What is the weather like? What do you do in the rain?"),
+            "farewell" to Line("یہ ٹرین کہاں جا رہی ہے؟ آپ کہاں جانا چاہتے ہیں؟", "यह ट्रेन कहाँ जा रही है? आप कहाँ जाना चाहते हैं?", "yeh tren kahaan ja rahi hai? aap kahaan jaana chaahte hain?", "Where is this train going? Where do you want to go?"),
+            "food" to Line("پلیٹ میں کیا کیا ہے؟ آپ کو کھانے میں کیا پسند ہے؟", "प्लेट में क्या-क्या है? आपको खाने में क्या पसंद है?", "plet mein kya kya hai? aap ko khaane mein kya pasand hai?", "What is on the plate? What do you like to eat?"),
+            "friends" to Line("یہ دونوں کون ہیں؟ آپ کا سب سے اچھا دوست کون ہے؟", "ये दोनों कौन हैं? आपका सबसे अच्छा दोस्त कौन है?", "ye donon kaun hain? aap ka sab se achchha dost kaun hai?", "Who are these two? Who is your best friend?"),
+            "leaving" to Line("یہ آدمی کہاں جا رہا ہوگا؟ بیگ میں کیا ہوگا؟", "यह आदमी कहाँ जा रहा होगा? बैग में क्या होगा?", "yeh aadmi kahaan ja raha hoga? baig mein kya hoga?", "Where might this person be going? What might be in the bag?"),
+            "city" to Line("یہ جگہ کیسی ہے؟ آپ کے شہر میں کیا دیکھنے لائق ہے؟", "यह जगह कैसी है? आपके शहर में क्या देखने लायक़ है?", "yeh jagah kaisi hai? aap ke shahar mein kya dekhne laayaq hai?", "What is this place like? What is worth seeing in your city?"))
+
+        /** What a learner can say from the first minute to keep things going, so that nobody has to fall back on another language. */
+        val RESCUE = listOf(line("پھر سے کہیے", "फिर से कहिए", "phir se kahiye", "Say it again"), line("ذرا آہستہ", "ज़रा आहिस्ता", "zara aahista", "A bit slower"), line("مجھے نہیں پتا", "मुझे नहीं पता", "mujhe nahin pata", "I don't know"), line("ٹھیک ہے", "ठीक है", "theek hai", "Okay"))
+        /** For someone who knows nothing yet: a first exchange instead of a picture to talk about. */
+        val HELLOS = listOf(
+            "salaam" to Line("ہیلو! آپ کیسے ہیں؟", "हैलो! आप कैसे हैं?", "hello! aap kaise hain?", "Hello! How are you?") to line("میں ٹھیک ہوں", "मैं ठीक हूँ", "main theek hoon", "I'm fine"),
+            "naam" to Line("آپ کا نام کیا ہے؟", "आपका नाम क्या है?", "aap ka naam kya hai?", "What is your name?") to line("میرا نام … ہے", "मेरा नाम … है", "mera naam … hai", "My name is …"))
+
+        private fun meet(id: String, w: Line) = TogetherStep("meet:$id", Doing.MEET,
+            Line("تصویر پر انگلی رکھیے اور کہیے: «${w.ur}»۔ دو تین بار کہیے۔", "तस्वीर पर उँगली रखिए और कहिए: “${w.hi}”। दो-तीन बार कहिए।", "tasveer par ungli rakhiye aur kahiye: \"${w.ro}\". do teen baar kahiye.", "Point at the picture and say: \"${w.en}\". Say it two or three times."),
+            Line("سنیے۔ چاہیں تو ساتھ بولیے۔", "सुनिए। चाहें तो साथ बोलिए।", "suniye. chaahen to saath boliye.", "Just listen. Say it along if you like."), w, id)
+        private fun hello(id: String, l: Line, answer: Line) = TogetherStep("talk:$id", Doing.TALK,
+            Line("پوچھیے: «${l.ur}» وہ جواب دیں گے: «${answer.ur}»۔ پھر وہ آپ سے یہی پوچھیں۔", "पूछिए: “${l.hi}” वे जवाब देंगे: “${answer.hi}”। फिर वे आपसे यही पूछें।", "poochhiye: \"${l.ro}\" vo jawaab denge: \"${answer.ro}\". phir vo aap se yahi poochhen.", "Ask: \"${l.en}\" They will answer: \"${answer.en}\" Then they ask you the same."),
+            Line("جواب دیجیے، پھر یہی سوال پوچھیے۔", "जवाब दीजिए, फिर यही सवाल पूछिए।", "jawaab deejiye, phir yahi sawaal poochhiye.", "Answer with the words below. Then ask the same question back."), answer)
+
+        private fun point(id: String, w: Line, luck: Random, from: List<String> = THINGS.map { it.first }) = TogetherStep("point:$id", Doing.POINT,
+            Line("کہیے: «${w.ur} دکھائیے۔» پھر انتظار کیجیے۔", "कहिए: “${w.hi} दिखाइए।” फिर इंतज़ार कीजिए।", "kahiye: \"${w.ro} dikhaaiye.\" phir intezaar keejiye.", "Say: \"Show me ${w.en}.\" Then wait."),
+            Line("سنیے اور تصویر پر انگلی رکھیے۔ بولنا ضروری نہیں۔", "सुनिए और तस्वीर पर उँगली रखिए। बोलना ज़रूरी नहीं।", "suniye aur tasveer par ungli rakhiye. bolna zaroori nahin.", "Listen, then tap the picture. You needn't speak."),
+            w, id, (from.filter { it != id }.shuffled(luck).take(3) + id).shuffled(luck))
+        private fun command(id: String, w: Line, l: Line) = TogetherStep("do:$id", Doing.DO,
+            Line("کہیے: «${l.ur}۔» ضرورت ہو تو خود کر کے دکھائیے۔", "कहिए: “${l.hi}।” ज़रूरत हो तो ख़ुद करके दिखाइए।", "kahiye: \"${l.ro}.\" zaroorat ho to khud kar ke dikhaaiye.", "Say: \"${l.en}.\" Show it yourself if you need to."),
+            Line("سنیے اور ویسا ہی کیجیے۔ بولنا ضروری نہیں۔", "सुनिए और वैसा ही कीजिए। बोलना ज़रूरी नहीं।", "suniye aur vaisa hi keejiye. bolna zaroori nahin.", "Listen and do it. You needn't speak."), w)
+        private fun name(id: String, w: Line) = TogetherStep("name:$id", Doing.NAME,
+            Line("تصویر دکھا کر پوچھیے: «یہ کیا ہے؟» جواب: ${w.ur}۔", "तस्वीर दिखाकर पूछिए: “यह क्या है?” जवाब: ${w.hi}।", "tasveer dikha kar poochhiye: \"yeh kya hai?\" jawaab: ${w.ro}.", "Show the picture and ask: \"What is this?\" The answer: ${w.en}."),
+            Line("بتائیے کہ یہ کیا ہے۔", "बताइए कि यह क्या है।", "bataaiye ke yeh kya hai.", "Say what this is."), w, id)
+        private fun talk(id: String, l: Line) = TogetherStep("talk:$id", Doing.TALK,
+            Line("پوچھیے: «${l.ur}» جو وہ کہیں، اسی پر آگے بات کیجیے۔", "पूछिए: “${l.hi}” जो वे कहें, उसी पर आगे बात कीजिए।", "poochhiye: \"${l.ro}\" jo vo kahen, usi par aage baat keejiye.", "Ask: \"${l.en}\" Then talk about whatever they say."),
+            Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक लफ़्ज़ भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
+
+        /** A session of [POINTS] pictures to point at, some things to do, some of the same pictures to name, and two to talk about. Words that are new or not known yet come first, and [seed] changes the rest.
+         * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting. */
+        fun plan(store: Store, seed: Int, none: Boolean = false): Together {
+            val luck = Random(seed)
+            fun first(w: Line) = Content.words(w.ur).minOf { store.words[it]?.sure ?: 0f }
+            val things = THINGS.shuffled(luck).sortedBy { first(it.second) }.take(POINTS); val does = COMMANDS.shuffled(luck).sortedBy { first(it.second.first) }.take(DOES)
+            if (none) { val four = things.take(4); val ids = four.map { it.first }
+                return Together(four.map { (id, w) -> meet(id, w) } + four.shuffled(luck).map { (id, w) -> point(id, w, luck, ids) } + does.take(3).map { (id, c) -> command(id, c.first, c.second) } +
+                    four.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }) }
+            return Together(things.map { (id, w) -> point(id, w, luck) } + does.map { (id, c) -> command(id, c.first, c.second) } + things.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } +
+                SCENES.shuffled(luck).take(TALKS).map { (id, l) -> talk(id, l) })
+        }
     }
+
+    /** Tells [store] what the learner knew, for [Lexicon]. A person beside them saw it, so it counts for more than a guess from a recording. */
+    fun keep(store: Store, common: Map<String, Int>) { knew.forEach { Lexicon.shown(store, common, it, 1f) }; notYet.forEach { Lexicon.shown(store, common, it, -1.5f) }; store.finish(TOGETHER) }
 }
+/** What a session is called among the things done. */
+const val TOGETHER = "together"
