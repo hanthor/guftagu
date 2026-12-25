@@ -138,10 +138,12 @@ function home() {
       wordsCard(kept, due),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
+    h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
+    h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, reading lessons, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, writing by hand, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
 const wordsCard = (kept, due) => kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept)))
@@ -313,6 +315,61 @@ function pickers(again, english) {
 }
 const hush = () => { sound.stop(); voice.stop() }
 
+// ---- Speaking: several people answer one question, and then the learner does.
+function speaking() {
+  const id = new URLSearchParams(location.search).get('q'); if (id) return round(id)
+  const all = web.rounds()
+  page({ title: tr('One question, several voices') }, quiet('Several people answer the same question. The words come round again, so each one is easier than the last. Then you answer it yourself.'), all.length === 0 && quiet("There aren't enough answers at your level yet."),
+    h('ul', { class: 'list' }, all.map(r => h('li', {}, h('a', { class: 'card', href: `/speaking?q=${r.id}` }, scripts(r.line), h('span', { class: 'quiet' }, tr('%d voices', r.clips.length)), r.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+async function round(id) {
+  const r = web.rounds().find(r => r.id === id); if (!r) return lost()
+  const mine = location.href, top = { title: tr('One question, several voices'), back: '/speaking' }, n = r.clips.length
+  try { await Promise.all(r.clips.map(fetched)) } catch { return mine === location.href && page(top, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => round(id), 'main')) }
+  if (mine !== location.href) return
+  const [time, to] = timed(), who = clip => { const c = web.row(clip); return h('p', { class: 'quiet' }, `${c.who} · ${c.place}`) }
+  const whole = clip => bar(clip, 0, web.row(clip).seconds, { whole: true })
+  function voiced(i) {
+    const clip = r.clips[i], words = h('div', { class: 'part' }), show = button(tr('Show me the words'), () => {
+      const t = lined(web.open(clip).lines, { from: clip, english: !web.settings().only, words: x => web.words(clip, x), hear: x => { const l = web.open(clip).lines[x]; sound.play(clip, l.start, l.end) } })
+      words.replaceChildren(t.chips, t.lines); show.remove()
+    }, 'edge')
+    page({ ...top, progress: 100 * (i + 1) / (n + 1), bottom: button(i < n - 1 ? tr('Next voice') : tr("That's everyone"), () => to(i < n - 1 ? () => voiced(i + 1) : answer), 'main') }, cant(), h('h2', {}, tr('Voice %d of %d', i + 1, n)), who(clip), scripts(r.line), whole(clip), show, words)
+  }
+  function answer() {
+    web.finished('round', id)
+    const voices = r.clips.map((clip, i) => h('div', { class: 'panel' }, h('b', {}, tr('Voice %d of %d', i + 1, n)), who(clip), whole(clip)))
+    page({ ...top, progress: 100 }, h('h2', {}, tr('What would you say?')), h('div', { class: 'panel' }, scripts(r.line)), recorder(coming.signal), quiet('Your recording stays in this page. It is never sent or saved, and it goes when you leave.'), h('h2', {}, tr('Hear one again')), voices)
+  }
+  leave = time
+  page({ ...top, progress: 0, bottom: button(tr('Listen to the first'), () => to(() => voiced(0)), 'main', 'play') }, h('div', { class: 'panel' }, scripts(r.line)),
+    h('p', {}, tr("%d people answer this. Listen for what each of them says, and don't worry about every word.", n)), quiet('They were asked it in more formal words. The answers are real, so expect restarts and slips.'))
+}
+/** Records the learner and plays it back. The take is only ever in this page's memory, and is let go with [signal]. */
+function recorder(signal) {
+  const box = h('div', { class: 'play' }); let rec = null, url = null
+  const stop = () => { if (rec?.state === 'recording') rec.stop() }
+  function draw(problem) {
+    box.replaceChildren(...[url && h('audio', { controls: true, src: url, 'aria-label': tr('Play my recording'), onplay: () => sound.stop() }), button(url ? tr('Record') : tr('Record my answer'), start, url ? 'edge' : 'main'), problem && h('p', { role: 'alert' }, tr(problem))].filter(Boolean))
+  }
+  async function start(e) {
+    e.currentTarget.disabled = true; hush()
+    let stream; const off = () => stream?.getTracks().forEach(x => x.stop())
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (signal.aborted) return off()
+      const parts = [], mine = rec = new MediaRecorder(stream), most = setTimeout(stop, 180_000)
+      mine.ondataavailable = e => parts.push(e.data)
+      mine.onstop = () => { clearTimeout(most); off(); if (signal.aborted) return; const take = new Blob(parts, { type: mine.mimeType }); if (url) URL.revokeObjectURL(url); url = take.size ? URL.createObjectURL(take) : null; draw(url ? null : k('Nothing was recorded this time.')) }
+      mine.start(); box.replaceChildren(h('p', { role: 'status' }, tr("Recording. Tap Stop when you've finished.")), button(tr('Stop'), stop, 'main', 'stop'))
+    } catch { off(); draw(k("The microphone didn't start. Allow it in the browser's settings and try again.")) }
+  }
+  // Playing someone's answer ends the take, and pauses it if it's playing.
+  sound.watch(p => { if (p.state === 'loading' || p.state === 'playing') { stop(); box.querySelector('audio')?.pause() } }, signal)
+  signal.addEventListener('abort', () => { stop(); if (url) URL.revokeObjectURL(url) })
+  draw(); return box
+}
+
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null
@@ -334,16 +391,19 @@ function me(again) {
 }
 /** The button that reads [lines] aloud, one that reads slower, and which sentence it is at. */
 function teller(id, lines, { label = k('Play'), onEnd } = {}) {
-  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd })
+  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd }), far = h('div', {}, sends())
   const main = h('button', { type: 'button', class: 'tonal', onclick: () => mine() && ['playing', 'loading'].includes(voice.now.state) ? voice.stop() : go(false) }, pic, text); let was
   voice.watch(p => {
     const state = mine() ? p.state : 'still', is = state + p.line; if (is === was) return; was = is
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
-    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent)
+    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed') far.replaceChildren(sends() || '')
   }, coming.signal)
-  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, voice.online() && quiet("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here."))
+  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
 const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
+const sends = () => voice.online() && quiet("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here.")
+// When the device's own voice gives up and only one that works online is left, that is said before it is used. Where all of a text is read, it stands under the button.
+voice.watch(p => { const far = p.state === 'failed' && !p.whole && sends(); if (far) said(far.textContent) }, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
 const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { url = new URL(url, location).href; try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
@@ -529,6 +589,54 @@ function meaning(w, line, e, coming) {
 }
 
 // ---- Settings, offline and backups.
+// ---- Reading lessons, in either script.
+let script = null   // the one the list shows, if the learner has picked one
+const inScript = (lang, text, cls) => h('p', { class: cls, lang: LANG[lang], dir: lang === 'ur' ? 'rtl' : 'ltr' }, text)
+const speak = line => voice.can() && button(tr('Listen'), () => voice.say('reading', [line]), 'tonal', 'play')
+function lessons() {
+  const s = script ??= web.reading(), pick = (id, name, lang) => chip(name, s === id, () => { script = id; lessons() }, lang)
+  page({ title: tr('Reading') }, h('h2', {}, tr('Learn to read')), h('div', { class: 'row' }, pick('deva', 'देवनागरी', 'hi'), pick('script', 'نستعلیق', 'ur')),
+    quiet('You already know these words by ear. Learn to recognise them on the page, a few letters at a time.'),
+    h('ul', { class: 'list' }, web.lessons(s).map(l => h('li', {}, h('a', { class: 'card', href: `/reading/${s}-${l.index}` }, h('b', {}, `${l.index + 1}. ${l.title}`), inScript(s === 'deva' ? 'hi' : 'ur', l.sample, 'face small'),
+      l.letters && [h('span', { class: 'quiet' }, tr('New letters:')), inScript(s === 'deva' ? 'hi' : 'ur', l.letters)], l.done && h('span', { class: 'fit' }, tr('Done')))))))
+}
+async function lesson(id = '') {
+  const mine = here(), [s, n] = id.split('-'); await voice.ready(); if (mine !== here()) return
+  const l = ['deva', 'script'].includes(s) && web.lesson(s, Number(n)); if (!l) return lost()
+  script = s
+  const top = { title: l.title, back: '/reading' }, [time, to] = timed(), tasks = [...l.tasks], mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1])
+  let count = 0, wrong = 0
+  const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), speak(w.line))
+  function meet() {
+    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)), mute(), sends(),
+      l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), speak(x.word.line)],
+        x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
+      l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
+  }
+  function ask() {
+    const t = tasks[0]; if (!t) return end()
+    const ear = t.kind === 'HEAR' && voice.can(), lang = t.kind === 'HEAR' ? l.written : l.plain, verdict = h('p', { role: 'status' }), after = h('div', { class: 'part' }), face = h('div', { class: 'panel' })
+    let picked = null
+    const next = button(tr('Next'), () => { tasks.shift(); if (picked !== t.right) tasks.splice(Math.min(3, tasks.length), 0, t); count++; to(ask) }, 'main'); next.disabled = true
+    const choices = mix(t.options).map(o => h('button', { type: 'button', class: 'choice', lang: LANG[lang], dir: lang === 'ur' ? 'rtl' : 'ltr', onclick: e => {
+      if (picked != null) return; picked = o; next.disabled = false; if (o !== t.right) wrong++
+      for (const b of choices) { const right = b.value === t.right; if (right || b === e.currentTarget) { b.classList.add(right ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, right ? '✓' : '✗')) } b.setAttribute('aria-disabled', 'true') }
+      verdict.textContent = o === t.right ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')
+      if (!t.word) return; web.answered(t.word.written, o === t.right); if (o !== t.right) after.append(parts(t.word)); if (voice.can()) voice.say('reading', [t.word.line])
+    } }, o)); for (const b of choices) b.value = b.textContent
+    face.append(quiet(t.kind === 'LETTER' ? 'Which sound is this?' : t.kind === 'READ' ? 'What does this say?' : ear ? 'Which one did you hear?' : 'Which one is this?'),
+      t.kind !== 'HEAR' ? inScript(l.written, t.face, 'face') : ear ? speak(t.word.line) : inScript(l.plain, t.word.plain, 'face'))
+    page({ ...top, progress: 100 * count / (count + tasks.length), bottom: next }, face, h('div', { class: 'list' }, choices), verdict, after)
+    if (ear) voice.say('reading', [t.word.line])
+  }
+  function end() {
+    web.finished(s, n)
+    page({ ...top, progress: 100, bottom: link(tr('Finish'), '/reading', 'main') }, h('h2', {}, wrong ? tr('Finished, with %d to look at again', wrong) : tr('Everything right first time')),
+      l.words.map(w => h('div', { class: 'panel' }, inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain))))
+  }
+  leave = time; meet()
+}
+
 // ---- Videos on YouTube, and the clips a learner keeps from them.
 const span = c => h('b', { dir: 'ltr' }, `${web.clock(c.from)} – ${web.clock(c.to)}`), own = text => text && h('p', { dir: 'auto' }, text)
 function videos() {
@@ -628,11 +736,14 @@ function route() {
   else if (p.startsWith('/talk/')) return talk(arg)
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()
+  else if (p === '/reading') lessons()
+  else if (p.startsWith('/reading/')) return lesson(arg)
   else if (p === '/words') myWords()
   else if (p === '/recall') return recall()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
+  else if (p === '/speaking') return speaking()
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it

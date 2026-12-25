@@ -127,3 +127,14 @@ test('with new cards turned off, they can be turned on where the words are', asy
     await p.tap1('Turn new cards on'); await (n ? shows(p, 'Recall') : p.getByText('Comes back tomorrow').waitFor()); assert.equal((await p.saved()).settings.new, 8)
   }
 })
+
+test('a word forgotten in Recall comes again the same day, and Back goes to the list', async t => {
+  const p = await person(t); await day(p, 0); await begin(p); await p.tap1('Skip ahead'); await through(p); await p.locator('.say').first().click()
+  for (const n of [0, 1, 2]) { await p.locator('.say.open .w').nth(n).click(); await p.locator('dialog').getByRole('button', { name: 'Keep this word' }).click(); await p.keyboard.press('Escape') }
+  await day(p, 1); await p.goto(U); await p.getByRole('link', { name: /^My words/ }).click()
+  await p.tap1('Recall'); await p.getByRole('button', { name: 'Show meaning' }).waitFor(); await p.getByRole('link', { name: 'Back' }).click(); await p.getByText('3 words you kept.', { exact: false }).waitFor()
+  await p.tap1('Recall'); const seen = []
+  for (const grade of [/^Again/, /^Good/, /^Good/, /^Good/]) { await p.getByRole('button', { name: 'Show meaning' }).waitFor(); seen.push(await p.locator('main .panel .t').first().textContent()); await p.tap1('Show meaning'); await p.getByRole('button', { name: grade }).click() }
+  await p.getByText('3 words you kept.', { exact: false }).waitFor(); assert.equal(await p.getByRole('button', { name: 'Recall' }).count(), 0); assert.equal(seen[3], seen[0]); assert.equal(new Set(seen).size, 3)
+  await p.getByRole('link', { name: 'Back' }).click(); await p.locator('.home').waitFor()
+})
