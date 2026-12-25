@@ -278,7 +278,11 @@ test('a learner hears several people answer a question, records an answer and he
   let voices = 1
   for (; ; voices++) {
     await p.locator('.play button', { hasText: 'Play' }).waitFor(); assert.equal(await p.locator('.lines').count(), 0, 'no text before listening')
-    if (voices === 1) { await p.tap1('Show me the words'); await p.locator('.lines .say').first().waitFor(); await p.shot('92-voice') }
+    if (voices === 1) {
+      await p.tap1('Show me the words'); await p.locator('.lines .say').first().waitFor()
+      assert.match(await p.locator('main').innerText(), /made by machine/)
+      await p.locator('.play button', { hasText: 'Play' }).click(); await p.locator('.lines .say.now').first().waitFor(); await p.locator('.lines .w.said').first().waitFor(); await p.shot('92-voice')
+    }
     if (!await p.getByRole('button', { name: 'Next voice' }).count()) break
     await p.tap1('Next voice')
   }

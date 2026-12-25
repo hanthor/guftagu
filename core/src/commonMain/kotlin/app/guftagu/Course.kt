@@ -155,7 +155,7 @@ object Course {
         val open = from.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in finished }.sortedBy { aim.miss(it) }
         val out = now.toMutableList()
         fun add(l: List<Clip>, most: Int, same: Int = 2) { for (c in l) { if (out.size >= most) return
-            if (c !in out && out.none { it.name != null && it.name.en == c.name?.en } && (c.ask == null || out.count { it.ask == c.ask } < same)) out += c } }
+            if (c !in out && out.none { it.name != null && it.name.en == c.name?.en } && (c.ask == null || out.count { it.ask?.ur == c.ask.ur } < same)) out += c } }
         add(open.filter { aim.near(it) && aim.suits(it) }, maxOf(size / 2, now.size)); add(open, size); add(open, size, size)
         return out.sortedBy { aim.load(it).toFloat() / aim.words + it.seconds / aim.seconds }
     }

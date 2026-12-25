@@ -244,13 +244,9 @@ async function recording(id) {
     page({ title: r.name, progress: 100, tools, bottom: onward }, t.chips, bar(id, 0, secs, { whole: true, label: k('Read along'), onEnd: () => plays++ }),
       quiet('Tap a line to hear it again. Then tap one of its words, or press and hold any word, to hear other people say it.'),
       t.lines,
-      !r.own && quiet(c.fromHindi ? s.only ? 'The Urdu script here was made by machine and can be wrong in places.' : 'The Urdu script and roman here were made by machine and can be wrong in places.' : s.only ? 'The Devanagari here was made by machine and can be wrong in places.' : 'The Devanagari and roman here were made by machine and can be wrong in places.'),
+      byMachine(c),
       vocabulary(c.vocab), keeper([r], true))
-    sound.watch(p => {
-      const i = p.id === id && p.state === 'playing' ? c.lines.findLastIndex?.(l => p.at >= l.start - 0.05) ?? -1 : -1
-      // People talk over each other on the phone, so a line that began earlier may still be going on.
-      t.said(new Map(c.lines.flatMap((l, n) => n === i || n < i && p.at < l.end ? [[n, p.at]] : [])), i, p.whole)
-    }, view.signal)
+    marking(id, c.lines, t)
   }
   leave = time; listen()
 }
@@ -303,6 +299,14 @@ function lined(all, { from = '', english, words, hear }) {
   }
   return { chips, lines, said }
 }
+/** Marks in [t] the words of recording [id] as they're said, while this page is here. */
+const marking = (id, lines, t) => sound.watch(p => {
+  const i = p.id === id && p.state === 'playing' ? lines.findLastIndex?.(l => p.at >= l.start - 0.05) ?? -1 : -1
+  // People talk over each other on the phone, so a line that began earlier may still be going on.
+  t.said(new Map(lines.flatMap((l, n) => n === i || n < i && p.at < l.end ? [[n, p.at]] : [])), i, p.whole)
+}, view.signal)
+/** Says which of the words of [c], opened, were put there by machine. Nothing for the app's own recordings. */
+const byMachine = c => { const only = web.settings().only; return !c.row.own && quiet(c.fromHindi ? only ? 'The Urdu script here was made by machine and can be wrong in places.' : 'The Urdu script and roman here were made by machine and can be wrong in places.' : only ? 'The Devanagari here was made by machine and can be wrong in places.' : 'The Devanagari and roman here were made by machine and can be wrong in places.') }
 /** Which scripts to show, and with [english], a pair to ask and to switch, whether English too. [again] draws what they're for. */
 function pickers(again, english) {
   const chips = h('div', { class: 'row', role: 'group', 'aria-label': tr('Show the words in') })
@@ -328,8 +332,8 @@ async function round(id) {
   const whole = clip => bar(clip, 0, web.row(clip).seconds, { whole: true })
   function voiced(i) {
     const clip = r.clips[i], words = h('div', { class: 'part' }), show = button(tr('Show me the words'), () => {
-      const t = lined(web.open(clip).lines, { from: clip, english: !web.settings().only, words: x => web.words(clip, x), hear: x => { const l = web.open(clip).lines[x]; sound.play(clip, l.start, l.end) } })
-      words.replaceChildren(t.chips, t.lines); show.remove()
+      const c = web.open(clip), t = lined(c.lines, { from: clip, english: !web.settings().only, words: x => web.words(clip, x), hear: x => sound.play(clip, c.lines[x].start, c.lines[x].end) })
+      words.replaceChildren(...[t.chips, t.lines, byMachine(c)].filter(Boolean)); show.remove(); marking(clip, c.lines, t)
     }, 'edge')
     page({ ...top, progress: 100 * (i + 1) / (n + 1), bottom: button(i < n - 1 ? tr('Next voice') : tr("That's everyone"), () => to(i < n - 1 ? () => voiced(i + 1) : answer), 'main') }, cant(), h('h2', {}, tr('Voice %d of %d', i + 1, n)), who(clip), scripts(r.line), whole(clip), show, words)
   }

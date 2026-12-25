@@ -38,6 +38,16 @@ class CourseTest {
         assertEquals(156, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
     }
 
+    /** The web version knows a question only in Urdu until the recording's text is here. It is one question all the same. */
+    @Test fun aQuestionIsTheSameBeforeItsTextIsHere() {
+        val bare = Line("سوال", "", "", ""); val full = bare.copy(hi = "सवाल", ro = "sawaal")
+        val answers = listOf(bare, bare, full, full).mapIndexed { i, q -> lib("q$i", "Cooking", 20f + i).copy(ask = q) }
+        val aim = Aim(1000f); val other = lib("other", "Cooking", 3000f).copy(ask = Line("دوسرا", "", "", ""))
+        assertTrue(answers.all { aim.miss(it) < aim.miss(other) }, "the other question is the last choice")
+        val got = Course.set(answers + other, aim, emptyMap(), 10, size = 3)
+        assertEquals(2, got.count { it.ask?.ur == bare.ur }, got.map { it.id }.toString())
+    }
+
     /** With a unit's own story done, the longer ones come, the easiest first, but not for beginners. */
     @Test fun longerStoriesFollow() {
         val first = units.first(); val own = first.steps.filter { it.startsWith("story:") }.associateWith { 1L }
