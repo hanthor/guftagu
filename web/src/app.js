@@ -130,11 +130,12 @@ function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("G
 function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
   const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
-  const pick = t.done ? rows[0] : t
+  const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length
   page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
     !online ? offlineHome() : [
       pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
+      kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept))),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
@@ -473,12 +474,52 @@ function asking(line, en) {
 }
 
 
+// ---- Words the learner kept, and Recall, which brings them back.
+function myWords() {
+  const all = web.keptWords(), due = web.dueWords()
+  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => { recall(); scrollTo(0, 0); focus() }, 'main') },
+    all.length === 0 ? [h('h2', {}, tr('No words yet')), quiet('Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.')]
+      : [all.length === 1 ? quiet('The word you kept. It comes back in Recall.') : quiet('%d words you kept. They come back in Recall, a few a day.', all.length), all.map(k => {
+        const e = h('section', { class: 'panel' }, scripts(k.word, { en: false }), k.meaning && own(k.meaning), h('p', { class: 'quiet' }, k.back))
+        const remove = button(tr('Remove this word'), () => remove.replaceWith(h('div', { class: 'part' }, h('p', {}, h('b', {}, tr('Remove this word?'))), h('div', { class: 'row' }, button(tr('Remove'), () => { web.dropWord(k.id); myWords() }, 'danger edge'), button(tr('Cancel'), myWords)))))
+        e.append(remove); return e
+      })])
+}
+/** Asks about the first word that's due, and goes on until none is. */
+async function recall() {
+  const [id] = web.dueWords(), w = web.keptWords().find(x => x.id === id), mine = here()
+  if (!w) return myWords()
+  if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
+  await voice.ready(); if (mine !== here()) return
+  const at = web.source(id), gap = w.gap, said = scripts(w.line, { en: false })
+  const hear = w.own != null ? null : at ? bar(w.clip, at.start, at.end) : voice.can() && button(tr('Listen'), () => voice.say(id, [w.line]), 'tonal', 'play')
+  const show = () => {
+    hush()
+    const about = h('div', {}, meaning(w.word, w.line, null, true))
+    ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
+    const grade = n => () => { web.grade(id, n); recall(); scrollTo(0, 0); focus() }
+    page({ title: tr('A word you kept'), back: '/words', bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
+      const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
+    }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), said))
+  }
+  const text = !hear && !w.own ? said : w.own == null && h('div', {}, button(tr('Show the text'), () => text.replaceWith(said)))
+  page({ title: tr('A word you kept'), back: '/words', bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
+    w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
+      : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, text))
+}
+/** Keeps the word [w] of [line], or says when it comes back. */
+function keeping(w, line, from, leave) {
+  const box = h('div', { class: 'part' })
+  const draw = () => { const k = web.kept(w); box.replaceChildren(...k ? [h('p', { role: 'status' }, h('b', {}, tr('Kept in My words.')), ' ', k.back), h('a', { href: '/words', onclick: leave }, tr('See my words'))] : [button(tr('Keep this word'), () => { web.keepWord(w, line, from); draw() }, 'main')]) }
+  draw(); return box
+}
+
 // ---- A word, as other people say it.
 function sheet(w, line, from) {
   document.getElementById('word')?.remove()
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
-  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), about, h('h2', {}, tr('Real people saying it')), box),
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
     h('div', { class: 'foot' }, other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
   ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
@@ -671,6 +712,7 @@ function route() {
   else if (p === '/talks') talks()
   else if (p === '/reading') lessons()
   else if (p.startsWith('/reading/')) return lesson(arg)
+  else if (p === '/words') myWords()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
