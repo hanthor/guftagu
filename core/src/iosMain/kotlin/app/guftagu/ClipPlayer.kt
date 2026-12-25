@@ -30,7 +30,7 @@ class ClipPlayer(private val gear: Gear = PhoneGear, private val turns: Turns = 
         position = from
         var p: Tape? = null
         fun end() { if (player === p) { stop(); position = to; onEnd() } }
-        p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "assets/${Language.FOLDER}/voices"))?.let {
+        p = (clip.file ?: NSBundle.mainBundle.pathForResource(clip.id, "ogg", "assets/${Language.folder()}/voices"))?.let {
             gear.player(it, from, slow) { ok -> if (ok) end() else if (player === p) { stop(); failed = true; onFail() } }
         }
         val tape = p

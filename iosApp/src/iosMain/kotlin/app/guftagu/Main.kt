@@ -29,15 +29,15 @@ fun mainViewController(): UIViewController = App.run {
 
 /** What lives as long as the app, however often its screens are made. */
 private object App {
-    val content = Content { text("assets/${Language.FOLDER}/$it") }
-    val words by lazy { Words(text("assets/${Language.FOLDER}/urdu.txt")) }
-    val dictionary = lazy { Dictionary(text("assets/${Language.FOLDER}/dictionary/words.tsv")) }
+    val content = Content { text("assets/${Language.folder()}/$it") }
+    val words by lazy { Words(text("assets/${Language.folder()}/urdu.txt")) }
+    val dictionary = lazy { Dictionary(text("assets/${Language.folder()}/dictionary/words.tsv")) }
     val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
     /** The phone's own backup takes this along. */
     val store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json")
     /** Votes on recordings. Nothing is sent until the learner says yes. */
     val post = phonePost(store)
-    val packs = phonePacks { id -> runCatching { text("assets/${Language.FOLDER}/times/$id.txt") }.getOrNull() }
+    val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
     val speaker = Speaker { store.settings.voice }
     val listener = Listener()
     val voiceNote = VoiceNote()

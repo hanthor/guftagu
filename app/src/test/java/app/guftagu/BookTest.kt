@@ -74,8 +74,8 @@ class BookTest {
 
     @Test fun everyPictureOpens() {
         val phone = ui.activity.env.phone; val used = app.content.books.flatMap { b -> b.leaves.map { b.picture(it) } }.toSet()
-        used.forEach { assertNotNull(it, phone.image(it)) }; assertEquals("none left over", used, app.assets.list("${Language.FOLDER}/books")!!.map { "books/$it" }.toSet())
-        val voices = app.assets.list("${Language.FOLDER}/voices")!!.toSet(); app.content.books.forEach { assertTrue(it.id, "${it.clip.id}.ogg" in voices) }
+        used.forEach { assertNotNull(it, phone.image(it)) }; assertEquals("none left over", used, app.assets.list("${Language.folder()}/books")!!.map { "books/$it" }.toSet())
+        val voices = app.assets.list("${Language.folder()}/voices")!!.toSet(); app.content.books.forEach { assertTrue(it.id, "${it.clip.id}.ogg" in voices) }
     }
 
     @Test fun onTodayForABeginner() { assertTrue(has("Picture book")); shot("today"); tap(app.content.books[0].title); assertTrue(has("Look at the picture and listen.")) }

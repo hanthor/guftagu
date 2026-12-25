@@ -19,12 +19,12 @@ class IPhoneFilesTest {
     }.toSet()
 
     /** A source file, with the language's folder put where it is named. */
-    private fun source(path: String) = File(root, path).readText().replace("\${Language.FOLDER}", Language.FOLDER)
+    private fun source(path: String) = File(root, path).readText().replace("\${Language.folder()}", Language.folder())
 
     @Test fun everyRecordingIsWhereThePlayerLooks() {
         val player = source("core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt")
         val folder = assertNotNull(Regex("pathForResource\\(clip\\.id, \"ogg\", \"([^\"]+)\"\\)").find(player), "ClipPlayer looks in another way now").groupValues[1]
-        val clips = Content { File(root, "app/src/main/assets/${Language.FOLDER}/$it").readText() }.clips
+        val clips = Content { File(root, "app/src/main/assets/${Language.folder()}/$it").readText() }.clips
         assertTrue(clips.isNotEmpty())
         assertEquals(emptyList(), clips.map { "$folder/${it.id}.ogg" }.filter { it !in bundle })
     }
