@@ -1,6 +1,6 @@
 # Who made the longer stories
 
-These 15 stories in `app/src/main/assets/languages/ur/tales.txt` were published by [Pratham Books](https://prathambooks.org) on [StoryWeaver](https://storyweaver.org.in) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their text came from [global-asp/pb-source](https://github.com/global-asp/pb-source), where each says the same. The pictures aren't used. Pratham Books and the writers haven't seen or approved this version.
+These 17 stories in `app/src/main/assets/languages/ur/tales.txt` were published by [Pratham Books](https://prathambooks.org) on [StoryWeaver](https://storyweaver.org.in) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their text came from [global-asp/pb-source](https://github.com/global-asp/pb-source), where each says the same. The pictures aren't used. Pratham Books and the writers haven't seen or approved this version.
 
 **Changed in all of them:** the Urdu script was made from the Hindi; roman, questions and word lists were added; slips were corrected and some formal words made simpler; the text was cut into lines; quizzes, fact pages and word notes were left out; the English is the published version, fitted to the Hindi. Some titles are ours.
 
@@ -25,6 +25,14 @@ If you share these stories, changed or not, keep these credits.
 | [Samira's awful lunch](https://storyweaver.org.in/stories/922-yeh-bhi-koi-khana-hai) | Bharati Jagannathan | Ritu Singh | published in English | Preeti Krishnamurthy |  |
 | [The missing bat](https://storyweaver.org.in/stories/244-lapta-balla) | Vaishali Shroff | Ashvini Vyas | published in English | Tapas Guha | A few words about one man's looks were left out. |
 | [Raza meets the emperor](https://storyweaver.org.in/stories/711-raza-aur-badshah) | Subhadra Sen Gupta | Manisha Chaudhry | published in English | Tapas Guha |  |
+| [Kaka and Munni](https://storyweaver.org.in/stories/593-kaka-aur-munni) | Natasha Sharma | Vartul Adishesh Dhaundiyal | Natasha Sharma | Natasha Sharma | The crow's long rhyme was shortened. |
+| [The hare and the tortoise, again](https://storyweaver.org.in/stories/166120-kachua-aur-khargosh) | Venkatramana Gowda | K. Vijaya | Divaspathy Hegde | Padmanabh |  |
+
+# The old tales and their drawings
+
+Eight more in `tales.txt` belong to nobody: the tortoise and the geese, the lion in the well, the monkey and the carpenter, the crane who turned holy, the frog, the snake and the mongoose, the camel who trusted the king, the crow who walked like someone else, and the sparrows and the snake. They come from the Panchatantra; the last two come from its later Persian tellings. **The words are our own,** in Hindi, Urdu and English, and aren't copied from any published version. No native speaker has checked them yet.
+
+**The drawings** are by E. Boyd Smith (1860–1943), from [*The Tortoise and the Geese and other fables of Bidpai*](https://archive.org/details/tortoisegeeseoth00dutt_0), retold by Maude Barrows Dutton (Houghton Mifflin, 1908). The book is in the public domain in the United States because of its date, and the artist died more than 70 years ago. The pages were turned upright, cut to the drawing's frame, whitened and made smaller.
 
 # Who made the picture books
 

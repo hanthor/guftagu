@@ -72,7 +72,7 @@ content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)
 const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.tales(asset('tales.txt')); web.shelf(shelf)
 // The app's drawings, and the covers of the longer stories.
-const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.longer(), ...web.talks()]
+const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.longer(), ...web.fables(), ...web.talks()]
 for (const p of new Set(['stories', 'talks', ...told.map(c => c.pic)])) PICS[p] = p.startsWith('cover-') ? put(p, 'jpg', readFileSync(join(ASSETS, `covers/${p.slice(6)}.jpg`))) : put('art-' + p, 'svg', drawn[p])
 
 // The pictures of the picture books, in a folder named for what is in it, and their voices.

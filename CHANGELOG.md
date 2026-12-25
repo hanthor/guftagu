@@ -1,5 +1,12 @@
 # Changes
 
+## 1.31
+
+- **Eight old tales** from the Panchatantra and its later tellings: the tortoise who couldn't keep quiet, the lion in the well, the crane who turned holy and more. They're short, in everyday language, in both scripts, each with a fine drawing from 1908. In the Library under Stories, and in the web version.
+- **Two more stories from Pratham Books:** Kaka and Munni, and what the hare and the tortoise did after their race.
+- **More stories to make up together.** In Practise with someone, the old drawings now take turns with the picture books. You say what is happening, what came before and what comes next, and then read how the tale really goes.
+- The dictionary knows the words of the new stories.
+
 ## 1.30
 
 - **Make up a story from pictures, with someone.** In Practise with someone, you go through a few pictures and say together what happens. Then you tell the whole story, and tell it once more without the pictures. There are six stories. At the end you can hear how the book tells it. Your helper still needs no English.

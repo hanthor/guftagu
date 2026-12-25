@@ -22,8 +22,9 @@ data class Story(val id: String, val title: String, val ur: String, val sub: Str
     /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
     fun load(common: Map<String, Int>) = lines.flatMap { Content.words(it.ur) }.let { all -> all.size + 4 * all.toSet().count { (common[it] ?: common.size) >= 2000 } }
 }
-/** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual. */
-data class Credit(val author: String, val hindi: String, val english: String, val url: String, val changed: String, /** Who drew the cover. */ val cover: String = "")
+/** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual.
+ * An [old] tale belongs to nobody: we tell it in our own words, and only its drawing, by [cover], comes from the book at [url]. */
+data class Credit(val author: String, val hindi: String, val english: String, val url: String, val changed: String, /** Who drew the cover. */ val cover: String = "") { val old get() = author.isEmpty() }
 /** A stretch of a recording, in seconds. [speaker] indexes [Clip.roles] and is -1 when only one person talks. */
 data class Segment(val start: Float, val end: Float, val speaker: Int, val line: Line, /** When each word is said, packed by [Times]; empty where only the whole line is timed. */ val beats: String = "") {
     /** Where in the line's Devanagari the word being said at [time] begins, or null if that isn't known or the first hasn't come yet. */
@@ -151,6 +152,8 @@ class Content(read: (String) -> String) {
     /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
     fun tales(text: String) { tales = ordered(text) }
     private fun ordered(text: String) = stories(text).sortedBy { it.load(common) }
+    /** Those among them from Pratham Books, and the old tales. */
+    val longer get() = tales.filter { !it.credit!!.old }; val fables get() = tales.filter { it.credit!!.old }
     val allStories get() = stories + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
