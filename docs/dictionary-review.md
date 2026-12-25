@@ -31,5 +31,7 @@ A CSV file with one row for each line marked: the source file, line number, id, 
 
 - A correct entry written for the app gets `| checked` at the end of its line. Fix it first if it is wrong.
 - A wrong Wiktionary meaning, from the second part, is corrected with a `mean`, `pick` or `drop` line. Don't edit `words.tsv` by hand.
+- A wrong Urdu spelling of a word in the second part is corrected with a `spell | Urdu | Devanagari` line, using the Devanagari as the sheet shows it.
+- No line in `dictionary.txt` changes the Devanagari of a Wiktionary word. If one is wrong, note it on issue #104.
 
 The app's marks and meanings change only after `dictionary.py build` is run again with the Wiktionary extracts and the new `words.tsv` is committed. The top of `tools/library/dictionary.py` says how.
