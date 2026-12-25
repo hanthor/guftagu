@@ -33,13 +33,29 @@ data class Book(val id: String, val title: String, val ur: String, val sub: Stri
     }
 }
 
-/** A video on YouTube made for beginners, by somebody else: slow, about what can be seen, with hardly any English. Known only from what its maker calls it. [level] is 1 or 2. */
-data class Watch(val level: Int, val video: String, val length: String, val title: String, val by: String) {
+/** A video on YouTube made for beginners, by somebody else: slow, about what can be seen, with hardly any English. Known only from what its maker calls it. [level] is 1, 2 or 3, matching Phases 1–3. */
+data class Watch(val level: Int, val video: String, val length: String, val title: String, val by: String, val register: String = "hi") {
     companion object {
-        fun read(text: String) = text.lines().filter { it.isNotBlank() }.map { l -> Content.cells(l).let { Watch(it[0].toInt(), it[1], it[2], it[3], it[4]) } }
-        /** The one to go on with at [level]: the first not yet watched, or else the one watched longest ago. */
-        fun next(all: List<Watch>, finished: Map<String, Long>, level: Int): Watch {
-            val mine = all.filter { level < 2 || it.level == 2 }
-            return mine.firstOrNull { "watch:${it.video}" !in finished } ?: all.firstOrNull { "watch:${it.video}" !in finished } ?: all.minBy { finished.getValue("watch:${it.video}") } }
+        fun read(text: String) = text.lines().filter { it.isNotBlank() }.map { l ->
+            Content.cells(l).let { Watch(it[0].toInt(), it[1], it[2], it[3], it[4], it.getOrNull(5)?.ifBlank { "hi" } ?: "hi") }
+        }
+        /** The one to go on with at [phase] (or legacy [level]) and [spectrum]: the first matching not yet watched, else fallback. */
+        fun next(all: List<Watch>, finished: Map<String, Long>, level: Int, phase: Int = 0, spectrum: Int = 2): Watch {
+            val target = when {
+                phase in 1..3 -> phase
+                phase >= 4 -> 3
+                level <= 1 -> 1
+                level == 2 -> 2
+                else -> 3
+            }
+            val byPhase = all.filter { Curriculum.watchPhase(it) == target }
+            val byBoth = byPhase.filter { spectrum in Curriculum.watchRegister(it) }
+            val byReg = all.filter { spectrum in Curriculum.watchRegister(it) }
+            return byBoth.firstOrNull { "watch:${it.video}" !in finished }
+                ?: byPhase.firstOrNull { "watch:${it.video}" !in finished }
+                ?: byReg.firstOrNull { "watch:${it.video}" !in finished }
+                ?: all.firstOrNull { "watch:${it.video}" !in finished }
+                ?: (byReg.ifEmpty { all }).minBy { finished.getValue("watch:${it.video}") }
+        }
     }
 }

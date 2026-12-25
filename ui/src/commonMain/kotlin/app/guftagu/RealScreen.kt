@@ -160,7 +160,7 @@ private const val SAYING = "A proverb for the moment"
     CountTime(s, at)
     Page(SAYING, env, bottom = {
         if (!shown) Primary("What do people say?") { shown = true; if (env.speaker.available) env.speaker.say(x.line) }
-        else Primary("Another moment") { env.speaker.stop(); s.finish("say:${x.id}"); at = (at + 1) % all.size }
+        else Primary("Another moment") { env.speaker.stop(); s.finish("say:${x.id}"); s.finish("sayings"); at = (at + 1) % all.size }
     }) {
         Panel { Scripts(x.moment, s.settings); Listen(env, x.moment) }
         if (!shown) Text(tr("Do you know a proverb that fits? Say it, or say what you'd say."), style = MaterialTheme.typography.bodyLarge)

@@ -11,6 +11,11 @@ class TellingTest {
         val r = report(t, Settings(level = 3, lean = "ur", readsUr = true), listOf(Kept(Line("ڈر", "डर", "dar", ""), Line("", "", "", ""), 5)))
         listOf("aaj main office gaya, bahut 100% kaam {tha}", "got stuck: 2. Places where I used English: 1.", "Comfortable (I can talk about most things", "- ڈر / डर / dar", "everyday Urdu. Write in Urdu script", "at most three", "only a hint first", "aren't sure", "bookish", "I wrote this down myself", "words I'm learning would have fitted").forEach { assertTrue(it in r, "$it\n$r") }
         assertTrue("everyday Hindi. Write in roman" in report(t, Settings(lean = "hi"))); assertTrue("Hindi and Urdu share. Write in Devanagari" in report(t, Settings(readsHi = true)))
+        assertTrue("everyday Hindi. Write in Devanagari" in report(t, Settings(spectrum = 0, readsHi = true, readsUr = true)))
+        assertTrue("Building stories" in report(t, Settings(phase = 2, spectrum = 2, readsHi = true)))
+        val p1 = Telling.nextPrompt(emptyList(), 10L)
+        val p2 = Telling.nextPrompt(listOf(t.copy(round = p1.id)), 10L)
+        assertNotEquals(p1.id, p2.id, "nextPrompt rotates away from recent prompts")
         report(t.copy(byPhone = true, marks = emptyList()), Settings()).let { assertTrue("may be the phone's" in it); assertFalse("My level" in it); assertFalse("Words I'm" in it); assertFalse("Listening back" in it) }
         assertEquals(Report.WORDS, report(t, Settings(), (1..30).map { Kept(Line("ڈر", "डर", "dar$it", ""), Line("", "", "", ""), it.toLong()) }).lines().count { it.startsWith("- ") })
     }

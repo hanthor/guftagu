@@ -101,7 +101,7 @@ class RealTest {
     @Test fun nothingInEnglish() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f); install(real.talk + real.forms)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; if (hi) scenario.close(); open()
             fun Line.face() = if (hi) this.hi else ur
-            t = { k -> app.words.find(k, hi) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Keep the talk going"); shot("only-keep-$hi")
+            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Keep the talk going"); shot("only-keep-$hi")
             for (s in real.talk) { tap(s.title.face()); tap("Skip ahead"); shot("only-${s.id}-$hi"); while (!has("What they said")) { if (has("Skip ahead")) tap("Skip ahead"); tap("Next") }; shot("only-${s.id}-own-$hi"); back() }
             back(); tap("Ten real lines"); shot("only-ten-$hi")
             for (f in real.forms) { tap(f.title.face()); repeat(f.lines.size) { tap("Skip ahead") }; shot("only-${f.id}-heard-$hi"); tap("Show me what they share"); shot("only-${f.id}-$hi"); ui.onAllNodesWithText(f.lines.last().said.line.face()).onFirst().performScrollTo(); shot("only-${f.id}-lines-$hi"); tap("Tell it yourself"); shot("only-${f.id}-tell-$hi"); back() }

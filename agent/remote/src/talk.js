@@ -9,10 +9,22 @@ export const topics = [...new Set((shared.length ? shared : clips).map(c => c.to
 export const callTopics = [...new Set(clips.filter(c => c.call).map(c => c.topic))].sort()
 
 /** One of the best few that fit, so that two learners, or two days, don't always get the same recording. */
-export function choose({ topic, register, call, note }) {
-  const heard = new Set(note.heard), t = topic?.toLowerCase().trim(), ideal = call ? 60_000 : 15_000 + Math.min(heard.size, 20) * 2_000 + note.level * 5_000
+export function choose({ topic, register, call, note, spectrum, phase }) {
+  const heard = new Set(note.heard), t = topic?.toLowerCase().trim()
+  const effPhase = phase ?? note.phase ?? null
+  const effSpectrum = spectrum ?? note.spectrum ?? null
+  const levelHint = effPhase != null ? Math.max(0, Math.min(3, effPhase <= 2 ? 0 : effPhase - 2)) : (2 + note.level)
+  const ideal = call ? 60_000 : (effPhase != null ? [10_000, 15_000, 22_000, 35_000, 60_000, 90_000][Math.max(0, Math.min(5, effPhase - 1))] : 15_000 + Math.min(heard.size, 20) * 2_000 + note.level * 5_000)
   const fits = clips.filter(c => (!call || c.call) && (!t || (c.topic + c.hint).toLowerCase().includes(t)) && (!register || c.register === register))
-  const score = c => Math.abs(c.level - 2 - note.level) * .5 + Math.abs(c.ms - ideal) / 60_000 + 3 * heard.has(c.id) - .2 * (c.checked + c.lucknow) - .1 * (c.register === 'lakhnawi_polite')
+  const spectrumPenalty = c => {
+    if (effSpectrum == null) return -.2 * c.lucknow - .1 * (c.register === 'lakhnawi_polite')
+    const urduClip = c.lucknow || c.register === 'lakhnawi_polite' || c.register === 'formal_urdu'
+    const hindiClip = c.register === 'formal_hindi' || /hindi/i.test(c.hint || '')
+    if (effSpectrum <= 1) return hindiClip ? -.25 : urduClip ? .25 : 0
+    if (effSpectrum >= 3) return urduClip ? -.25 : hindiClip ? .25 : 0
+    return 0
+  }
+  const score = c => Math.abs(c.level - levelHint) * .5 + Math.abs(c.ms - ideal) / 60_000 + 3 * heard.has(c.id) - .2 * c.checked + spectrumPenalty(c)
   const best = fits.map(c => [score(c), c]).sort((a, b) => a[0] - b[0]).filter(([s], i, all) => i < 8 && s < all[0][0] + 1)
   return best.length ? best[Math.floor(Math.random() * best.length)][1] : null
 }
@@ -20,9 +32,23 @@ export function choose({ topic, register, call, note }) {
 // The learner's own note of how it is going. They keep it, not us.
 export function readNote(text = '') {
   const get = k => text.match(new RegExp(`${k}=([^;]*)`))?.[1].split(',').map(x => x.trim()).filter(Boolean) ?? []
-  return { level: Math.max(-1, Math.min(1, parseInt(get('level')[0]) || 0)), heard: get('heard').filter(id => byId.has(id)).slice(-60), practise: get('practise').slice(-15) }
+  const optInt = (k, lo, hi) => { const v = parseInt(get(k)[0]); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : undefined }
+  const out = { level: Math.max(-1, Math.min(1, parseInt(get('level')[0]) || 0)), heard: get('heard').filter(id => byId.has(id)).slice(-60), practise: get('practise').slice(-15) }
+  const phase = optInt('phase', 1, 6), speak_phase = optInt('speak_phase', 1, 6), spectrum = optInt('spectrum', 0, 4), lo = get('listen_only')[0]
+  if (phase !== undefined) out.phase = phase
+  if (speak_phase !== undefined) out.speak_phase = speak_phase
+  if (spectrum !== undefined) out.spectrum = spectrum
+  if (lo === 'true' || lo === 'false') out.listen_only = lo === 'true'
+  return out
 }
-export const writeNote = n => `guftagu level=${n.level}; heard=${n.heard.slice(-60).join(',')}; practise=${n.practise.slice(-15).join(',')};`
+export const writeNote = n => {
+  const parts = [`level=${n.level}`, `heard=${n.heard.slice(-60).join(',')}`, `practise=${n.practise.slice(-15).join(',')}`]
+  if (n.phase !== undefined) parts.push(`phase=${n.phase}`)
+  if (n.speak_phase !== undefined) parts.push(`speak_phase=${n.speak_phase}`)
+  if (n.listen_only !== undefined) parts.push(`listen_only=${n.listen_only}`)
+  if (n.spectrum !== undefined) parts.push(`spectrum=${n.spectrum}`)
+  return `guftagu ${parts.join('; ')};`
+}
 
 const fold = t => t.normalize('NFC').replaceAll('़', '').toLowerCase().split(/[^\p{L}\p{N}_\u0900-\u0963]+/u).filter(Boolean)
 const overlap = (a, b) => { const x = new Set(a), y = new Set(b); let n = 0; for (const w of x) n += y.has(w); return 2 * n / Math.max(x.size + y.size, 1) }

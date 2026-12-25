@@ -70,7 +70,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "city" to Line("یہ جگہ کیسی ہے؟ آپ کے شہر میں کیا دیکھنے لائق ہے؟", "यह जगह कैसी है? आपके शहर में क्या देखने लायक़ है?", "yeh jagah kaisi hai? aap ke shahar mein kya dekhne laayaq hai?", "What is this place like? What is worth seeing in your city?"))
 
         /** What a learner can say from the first minute to keep things going, so that nobody has to fall back on another language. */
-        val RESCUE = listOf(line("پھر سے کہیے", "फिर से कहिए", "phir se kahiye", "Say it again"), line("ذرا آہستہ", "ज़रा आहिस्ता", "zara aahista", "A bit slower"), line("مجھے نہیں پتا", "मुझे नहीं पता", "mujhe nahin pata", "I don't know"), line("ٹھیک ہے", "ठीक है", "theek hai", "Okay"))
+        val RESCUE = listOf(line("پھر سے کہیے", "फिर से कहिए", "phir se kahiye", "Say it again"), line("ذرا آہستہ", "ज़रा धीरे", "zara aahista", "A bit slower"), line("مجھے نہیں پتا", "मुझे नहीं पता", "mujhe nahin pata", "I don't know"), line("ٹھیک ہے", "ठीक है", "theek hai", "Okay"))
         /** For someone who knows nothing yet: a first exchange instead of a picture to talk about. */
         val HELLOS = listOf(
             "salaam" to Line("ہیلو! آپ کیسے ہیں؟", "हैलो! आप कैसे हैं?", "hello! aap kaise hain?", "Hello! How are you?") to line("میں ٹھیک ہوں", "मैं ठीक हूँ", "main theek hoon", "I'm fine"),
@@ -95,7 +95,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             Line("بتائیے کہ یہ کیا ہے۔", "बताइए कि यह क्या है।", "bataaiye ke yeh kya hai.", "Say what this is."), w, id)
         private fun talk(id: String, l: Line) = TogetherStep("talk:$id", Doing.TALK,
             Line("پوچھیے: «${l.ur}» جو وہ کہیں، اسی پر آگے بات کیجیے۔", "पूछिए: “${l.hi}” जो वे कहें, उसी पर आगे बात कीजिए।", "poochhiye: \"${l.ro}\" jo vo kahen, usi par aage baat keejiye.", "Ask: \"${l.en}\" Then talk about whatever they say."),
-            Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक लफ़्ज़ भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
+            Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक शब्द भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
 
         /** Picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
         val TALES = listOf("croc" to "02 03 04 05 06", "read" to "02 04 06 08 09", "tall" to "03 04 05 06 08 09 10", "fruit" to "02 03 04 06 11 12 13", "tom" to "02 04 05 08 11 12 13", "hippo" to "02 04 05 07 08 09").map { (id, p) -> id to p.split(" ") }
@@ -110,30 +110,82 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
         /** The story to go on with: the first not yet told, or else the one told longest ago. */
         fun nextTale(finished: Map<String, Long>): String = (TALES.firstOrNull { "$TOGETHER:${it.first}" !in finished } ?: TALES.minBy { finished.getValue("$TOGETHER:${it.first}") }).first
 
+        /** A four-panel wordless everyday situation comic strip, with an opening helper cue. */
+        data class Strip(val id: String, val title: String, val helper: Line)
+
+        /** Twelve original South-Asia-native wordless everyday situations (strips/<id>-01..04.jpg). */
+        val STRIPS = listOf(
+            Strip("guest", "Welcoming a guest", Line("دروازے پر مہمان آیا ہے۔ میزبان کیا کہے گا؟", "दरवाज़े पर मेहमान आया है। घर वाला क्या कहेगा?", "darwaaze par mehmaan aaya hai. mezbaan kya kahega?", "A guest has arrived at the door. What would the host say?")),
+            Strip("chai_stall", "At the chai stall", Line("چائے والے سے چائے کیسے مانگیں گے؟", "चाय वाले से चाय कैसे माँगेंगे?", "chaay waale se chaay kaise maangenge?", "How would you ask the chai seller for tea?")),
+            Strip("directions", "Asking the way", Line("راستہ پوچھنے والا کیا کہے گا؟", "रास्ता पूछने वाला क्या कहेगा?", "raasta poochhne waala kya kahega?", "What would the person asking for directions say?")),
+            Strip("bazaar", "In the market", Line("دکان پر دام کیسے پوچھیں گے؟", "दुकान पर दाम कैसे पूछेंगे?", "dukaan par daam kaise poochhenge?", "How would you ask the price at the shop?")),
+            Strip("spill", "Spilling tea", Line("چائے گر گئی ہے۔ اب دونوں کیا کہیں گے؟", "चाय गिर गई है। अब दोनों क्या कहेंगे?", "chaay gir gayi hai. ab donon kya kahenge?", "The tea just spilled. What would both people say?")),
+            Strip("borrow", "Borrowing something", Line("پڑوسی سے کچھ مانگتے وقت کیا کہیں گے؟", "पड़ोसी से कुछ माँगते समय क्या कहेंगे?", "padosi se kuchh maangte waqt kya kahenge?", "What would you say when borrowing something from a neighbour?")),
+            Strip("auto", "Taking an auto", Line("آٹو والے سے کرایہ اور جگہ کیسے پوچھیں گے؟", "ऑटो वाले से किराया और जगह कैसे पूछेंगे?", "auto waale se kiraaya aur jagah kaise poochhenge?", "How would you ask the auto driver about the destination and fare?")),
+            Strip("pharmacy", "At the pharmacy", Line("دوائی کی دکان پر کیا پوچھیں گے؟", "दवाई की दुकान पर क्या पूछेंगे?", "dawaai ki dukaan par kya poochhenge?", "What would you ask at the pharmacy?")),
+            Strip("powercut", "When the power goes out", Line("بجلی چلی گئی ہے۔ گھر میں لوگ کیا کہیں گے؟", "बिजली चली गई है। घर में लोग क्या कहेंगे?", "bijli chali gayi hai. ghar mein log kya kahenge?", "The power just went out. What would people at home say?")),
+            Strip("rain", "Caught in the rain", Line("اچانک بارش شروع ہو گئی۔ اب کیا کہیں گے؟", "अचानक बारिश शुरू हो गई। अब क्या कहेंगे?", "achaanak baarish shuru ho gayi. ab kya kahenge?", "It suddenly started raining. What would someone say now?")),
+            Strip("wrong_order", "The wrong order", Line("غلط کھانا آ گیا ہے۔ نرمی سے کیسے بتائیں گے؟", "ग़लत खाना आ गया है। नरमी से कैसे बताएँगे?", "ghalat khaana aa gaya hai. narmi se kaise bataayenge?", "The wrong food arrived. How would you mention it politely?")),
+            Strip("farewell", "Saying goodbye", Line("اب جانے کا وقت ہے۔ الوداع کیسے کہیں گے؟", "अब जाने का समय है। विदा कैसे लेंगे?", "ab jaane ka waqt hai. alvida kaise kahenge?", "It is time to leave. How would you say goodbye?")),
+        )
+
+        private val NEXT_PANEL = Line("پھر کیا ہوا؟ یہاں لوگ کیا کہیں گے؟", "फिर क्या हुआ? यहाँ लोग क्या कहेंगे?", "phir kya hua? yahaan log kya kahenge?", "And then what happened? What would someone say here?")
+
+        /** The everyday situation strip to go on with: first unfinished, else oldest. */
+        fun nextStrip(finished: Map<String, Long>): String = (STRIPS.firstOrNull { "$TOGETHER:strip:${it.id}" !in finished } ?: STRIPS.minBy { finished.getValue("$TOGETHER:strip:${it.id}") }).id
+
+        /** A four-panel wordless everyday situation: talk through each panel, then optionally retell with and without the pictures. */
+        fun situation(id: String, listenOnly: Boolean = false): Together {
+            val strip = STRIPS.first { it.id == id }
+            val pages = (1..4).map { "strips/$id-0$it.jpg" }
+            val learnerCue = if (listenOnly)
+                Line("سنیے کہ مددگار کیا بتا رہے ہیں اور لوگ کیا کہتے ہیں۔ بولنا ضروری نہیں۔", "सुनिए कि मददगार क्या बता रहे हैं और लोग क्या कहते हैं। बोलना ज़रूरी नहीं।", "suniye ke madadgaar kya bata rahe hain aur log kya kehte hain. bolna zaroori nahin.", "Listen as your helper tells what happens and what people say. You needn't speak.")
+            else
+                Line("جو دکھے اور جو لوگ کہیں، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे और जो लोग कहें, वह कहिए। एक शब्द भी काफ़ी है।", "jo dikhe aur jo log kahen, vo kahiye. ek lafz bhi kaafi hai.", "Say what happens and what someone would say. One word is enough.")
+            val seeSteps = pages.mapIndexed { i, p ->
+                val q = if (i == 0) strip.helper else NEXT_PANEL
+                val helperCue = if (listenOnly)
+                    Line("پہلے کہیے: «${q.ur}» پھر خود سنائیے کہ یہاں کیا ہو رہا ہے اور لوگ کیا کہتے ہیں۔", "पहले कहिए: “${q.hi}” फिर ख़ुद सुनाइए कि यहाँ क्या हो रहा है और लोग क्या कहते हैं।", "pehle kahiye: \"${q.ro}\" phir khud sunaaiye ke yahaan kya ho raha hai aur log kya kehte hain.", "Start with: \"${q.en}\" Then narrate what is happening and what people say here.")
+                else
+                    Line("پوچھیے: «${q.ur}» پھر خود بھی فطری جواب بتائیے۔", "पूछिए: “${q.hi}” फिर ख़ुद भी सीधा जवाब बताइए।", "poochhiye: \"${q.ro}\" phir khud bhi seedha jawaab bataaiye.", "Ask: \"${q.en}\" Then share a natural line too.")
+                TogetherStep("see:strip:$id:$i", Doing.SEE, helperCue, learnerCue, q, pages = listOf(p))
+            }
+            if (listenOnly) return Together(seeSteps, tale = "strip:$id")
+            val retell = listOf(
+                TogetherStep("tell:strip:$id", Doing.TELL,
+                    Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),
+                    Line("اب پوری کہانی سنائیے، تصویریں دیکھتے ہوئے۔", "अब पूरी कहानी सुनाइए, तस्वीरें देखते हुए।", "ab poori kahaani sunaaiye, tasveeren dekhte hue.", "Now tell the whole story, picture by picture."), THEN, pages = pages),
+                TogetherStep("recall:strip:$id", Doing.RECALL,
+                    Line("ایک بار اور، تصویروں کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीरों के बिना। अंत में उनका कोई एक वाक्य चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveeron ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the pictures. At the end, pick one thing they said and ask: \"How else would you say that?\""),
+                    Line("ایک بار اور سنائیے، تصویریں دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीरें देखे बिना।", "ek baar aur sunaaiye, tasveeren dekhe baghair.", "Tell it once more, without looking at the pictures."), THEN, pages = pages),
+            )
+            return Together(seeSteps + retell, tale = "strip:$id")
+        }
+
         /** A story built by the two of them: first what happens in each picture, then all of it, and then once more without the pictures. */
         fun story(tale: String): Together {
             val pages = TALES.first { it.first == tale }.second.map { "books/$tale-$it.jpg" }
             if (pages.isEmpty()) return drawn(tale)
             return Together(pages.mapIndexed { i, p -> val q = if (i == 0) NOW else THEN
-                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो जुमलों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
-                    Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough."), q, pages = listOf(p)) } +
+                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो वाक्यों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
+                    Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक शब्द भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough."), q, pages = listOf(p)) } +
                 TogetherStep("tell:$tale", Doing.TELL, Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),
                     Line("اب پوری کہانی سنائیے، تصویریں دیکھتے ہوئے۔", "अब पूरी कहानी सुनाइए, तस्वीरें देखते हुए।", "ab poori kahaani sunaaiye, tasveeren dekhte hue.", "Now tell the whole story, picture by picture."), THEN, pages = pages) +
-                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویروں کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीरों के बग़ैर। आख़िर में उनका कोई एक जुमला चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveeron ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the pictures. At the end, pick one thing they said and ask: \"How else would you say that?\""),
-                    Line("ایک بار اور سنائیے، تصویریں دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीरें देखे बग़ैर।", "ek baar aur sunaaiye, tasveeren dekhe baghair.", "Tell it once more, without looking at the pictures."), THEN, pages = pages), tale = tale)
+                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویروں کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीरों के बिना। अंत में उनका कोई एक वाक्य चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveeron ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the pictures. At the end, pick one thing they said and ask: \"How else would you say that?\""),
+                    Line("ایک بار اور سنائیے، تصویریں دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीरें देखे बिना।", "ek baar aur sunaaiye, tasveeren dekhe baghair.", "Tell it once more, without looking at the pictures."), THEN, pages = pages), tale = tale)
         }
 
         /** The same from one drawing: what happens in it, what came before, and what comes next. */
         private fun drawn(tale: String): Together {
             val one = listOf("covers/$tale.jpg")
             return Together(listOf(NOW, BEFORE, AFTER).mapIndexed { i, q ->
-                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो जुमलों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
-                    if (i == 0) Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough.")
-                    else Line("جو آپ کو لگے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो आपको लगे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo aap ko lage, vo kahiye. ek lafz bhi kaafi hai.", "Say what you think. One word is enough."), q, pages = one) } +
+                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो वाक्यों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
+                    if (i == 0) Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक शब्द भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough.")
+                    else Line("جو آپ کو لگے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो आपको लगे, वह कहिए। एक शब्द भी काफ़ी है।", "jo aap ko lage, vo kahiye. ek lafz bhi kaafi hai.", "Say what you think. One word is enough."), q, pages = one) } +
                 TogetherStep("tell:$tale", Doing.TELL, Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),
-                    Line("اب پوری کہانی سنائیے: پہلے کیا ہوا، پھر یہ، اور آخر میں کیا ہوا۔", "अब पूरी कहानी सुनाइए: पहले क्या हुआ, फिर यह, और आख़िर में क्या हुआ।", "ab poori kahaani sunaaiye: pehle kya hua, phir yeh, aur aakhir mein kya hua.", "Now tell the whole story: what came first, then this, and how it ended."), THEN, pages = one) +
-                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویر کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीर के बग़ैर। आख़िर में उनका कोई एक जुमला चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveer ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the picture. At the end pick one of their sentences and ask: \"How else could you say it?\""),
-                    Line("ایک بار اور سنائیے، تصویر دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीर देखे बग़ैर।", "ek baar aur sunaaiye, tasveer dekhe baghair.", "Tell it once more, without looking at the picture."), THEN, pages = one), tale = tale)
+                    Line("اب پوری کہانی سنائیے: پہلے کیا ہوا، پھر یہ، اور آخر میں کیا ہوا۔", "अब पूरी कहानी सुनाइए: पहले क्या हुआ, फिर यह, और अंत में क्या हुआ।", "ab poori kahaani sunaaiye: pehle kya hua, phir yeh, aur aakhir mein kya hua.", "Now tell the whole story: what came first, then this, and how it ended."), THEN, pages = one) +
+                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویر کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीर के बिना। अंत में उनका कोई एक वाक्य चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveer ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the picture. At the end pick one of their sentences and ask: \"How else could you say it?\""),
+                    Line("ایک بار اور سنائیے، تصویر دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीर देखे बिना।", "ek baar aur sunaaiye, tasveer dekhe baghair.", "Tell it once more, without looking at the picture."), THEN, pages = one), tale = tale)
         }
 
         /** What a session is about, most needed first: words that are new or not known yet, then the rest as [seed] has it. Kept for as long as the session lasts, since what it teaches changes the answer. */
@@ -143,14 +195,17 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
         }
 
         /** The session about what was [chosen]: pictures to point at, things to do, some of the same pictures to name, and two to talk about.
-         * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting. */
-        fun plan(chosen: List<String>, seed: Int, none: Boolean = false): Together {
+         * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting.
+         * When [listenOnly] is true, speaking steps (NAME, TALK) are left out. */
+        fun plan(chosen: List<String>, seed: Int, none: Boolean = false, listenOnly: Boolean = false): Together {
             val luck = Random(seed); val things = THINGS.filter { it.first in chosen.take(POINTS) }.sortedBy { chosen.indexOf(it.first) }; val does = chosen.drop(POINTS).map { id -> COMMANDS.first { it.first == id } }
             if (none) { val four = things.take(4); val ids = four.map { it.first }
-                return Together(four.map { (id, w) -> meet(id, w) } + four.shuffled(luck).map { (id, w) -> point(id, w, luck, ids) } + does.take(3).map { (id, c) -> command(id, c.first, c.second) } +
-                    four.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }) }
-            return Together(things.map { (id, w) -> point(id, w, luck) } + does.map { (id, c) -> command(id, c.first, c.second) } + things.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } +
-                SCENES.shuffled(luck).take(TALKS).map { (id, l) -> talk(id, l) })
+                val input = four.map { (id, w) -> meet(id, w) } + four.shuffled(luck).map { (id, w) -> point(id, w, luck, ids) } + does.take(3).map { (id, c) -> command(id, c.first, c.second) }
+                val output = if (listenOnly) emptyList() else four.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }
+                return Together(input + output) }
+            val input = things.map { (id, w) -> point(id, w, luck) } + does.map { (id, c) -> command(id, c.first, c.second) }
+            val output = if (listenOnly) emptyList() else things.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + SCENES.shuffled(luck).take(TALKS).map { (id, l) -> talk(id, l) }
+            return Together(input + output)
         }
     }
 

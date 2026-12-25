@@ -1,0 +1,1800 @@
+#!/usr/bin/env python3
+"""Audit Guftagu content across the GPA × ALG framework (1A..6), modes, archetypes, and registers 0-4.
+
+Mirrors the rules in core/src/commonMain/kotlin/app/guftagu/Curriculum.kt and extends them
+with sub-phase placement, 6 interaction modes, 28 canonical GPA × ALG activity archetypes,
+automated anti-pattern lints (L01-L13), and a candidate content-fitting engine (--fit).
+
+Usage:
+  python3 tools/library/ramp_audit.py
+  python3 tools/library/ramp_audit.py --full
+  python3 tools/library/ramp_audit.py --gaps
+  python3 tools/library/ramp_audit.py --lint --strict
+  python3 tools/library/ramp_audit.py --catalog
+  python3 tools/library/ramp_audit.py --markdown
+  python3 tools/library/ramp_audit.py --json
+  python3 tools/library/ramp_audit.py --fit --kind story --title "Sample" --text "ایک لڑکا بازار گیا۔"
+"""
+import argparse
+import collections
+import json
+import math
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
+ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
+
+SHARED_VOICES = {'order', 'khana', 'machhli', 'chulha', 'pani', 'pahaad', 'sehat'}
+DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar'}
+PUNCT_DROP = set('۔،؟')
+
+SUBPHASES = ['1A', '1B', '2A', '2B', '2C', '3A', '3B', '3C', '4', '5', '6']
+MODES = [
+    'solo_input',
+    'solo_active',
+    'nurturer_1phone',
+    'nurturer_2phone',
+    'ai_rehearsal',
+    'world_bridge',
+]
+
+# Exact 28 canonical GPA × ALG activity archetypes mirrored in docs/gpa-alg-framework.md.
+ARCHETYPES = [
+    {
+        'id': 'dirty_dozen',
+        'name': 'Rough-and-Ready Dozen picture pointing',
+        'phase': 1,
+        'subphase': '1A',
+        'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
+        'status': 'partial',
+        'built_in': 'Together.THINGS (19 drawings)',
+        'gap_note': 'Scale to 12 progressive packs (~360-450 items), add 2-then-+1 cadence, sequential Talking Picture Dictionary, and solo PointScreen.',
+    },
+    {
+        'id': 'tpr_listen_do',
+        'name': 'Listen & Do (TPR)',
+        'phase': 1,
+        'subphase': '1A',
+        'target_modes': ['solo_input', 'nurturer_1phone'],
+        'status': 'partial',
+        'built_in': 'Together.COMMANDS (14 commands)',
+        'gap_note': 'Add 4 solo audio-guided TPR routines, temporal/negative commands, and next-day verb refreshing.',
+    },
+    {
+        'id': 'visual_ci_input',
+        'name': 'Visual comprehensible input (CI videos & picture books)',
+        'phase': 1,
+        'subphase': '1A',
+        'target_modes': ['solo_input'],
+        'status': 'partial',
+        'built_in': 'watch.txt P1–2: 39 videos (22 Hindi + 17 BookBox Urdu), books.txt (11 books)',
+        'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
+    },
+    {
+        'id': 'power_tools_rescue',
+        'name': 'Power tools, greetings & rescue phrases',
+        'phase': 1,
+        'subphase': '1B',
+        'target_modes': ['solo_active', 'nurturer_1phone'],
+        'status': 'partial',
+        'built_in': 'Together.RESCUE (4), Together.HELLOS (2)',
+        'gap_note': 'Expand with Plan 11 / 38-40 steering expressions ("what happened?", "how do you say…?") and solo audio cards.',
+    },
+    {
+        'id': 'phonemic_acuity',
+        'name': 'Daily 10-min phonemic acuity suite',
+        'phase': 1,
+        'subphase': '1B',
+        'target_modes': ['solo_input', 'nurturer_1phone'],
+        'status': 'missing',
+        'built_in': 'None',
+        'gap_note': 'Build Hear the Difference, Sort into Columns, Spot That Sound, and optional Ear->Script dictation (retroflex/dental, aspirated pairs, nasalization).',
+    },
+    {
+        'id': 'photos_pronouns_si',
+        'name': 'Photos of Us in Action & P1-2 Structured Input',
+        'phase': 1,
+        'subphase': '1B',
+        'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
+        'status': 'missing',
+        'built_in': 'None',
+        'gap_note': 'Build pronoun/pro-drop action photo sets and P1-2 Structured Input games (negation, to/from, spatial, question-word & if/then matrices).',
+    },
+    {
+        'id': 'barrier_info_gap',
+        'name': 'Barrier information-gap games',
+        'phase': 1,
+        'subphase': '1B',
+        'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
+        'status': 'spec',
+        'built_in': 'AI sla_half_the_facts (Phase 3 text)',
+        'gap_note': '2-phone 16-Pictures 4x4 grid, Town/Room placement, Draw-and-Fix, and Spot-the-Difference spec\'d in docs/nurturer-pairing.md.',
+    },
+    {
+        'id': 'constrained_talk_scenes',
+        'name': 'Constrained speaking, Ladder of Success & busy scenes',
+        'phase': 1,
+        'subphase': '1B',
+        'target_modes': ['nurturer_1phone', 'solo_active'],
+        'status': 'partial',
+        'built_in': 'Together.SCENES (8), NAME step',
+        'gap_note': 'Add Numbers Bingo/currency, Ladder of Success (max 3 pronunciation tries), and tabletop room/market spatial boards.',
+    },
+    {
+        'id': 'wordless_story_2a',
+        'name': '2A GP-led wordless stories -> Step 6 past-tense recording',
+        'phase': 2,
+        'subphase': '2A',
+        'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
+        'status': 'partial',
+        'built_in': 'Together.TALES (6 books + 8 covers)',
+        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings and 8 original 6-8 panel South Asian story arcs.',
+    },
+    {
+        'id': 'pragmatic_strips',
+        'name': 'Wordless everyday situation strips (Lexicarry-style)',
+        'phase': 2,
+        'subphase': '2A',
+        'target_modes': ['solo_input', 'solo_active', 'nurturer_1phone', 'nurturer_2phone'],
+        'status': 'partial',
+        'built_in': 'Together.STRIPS (12) + strips.txt (12 solo listening/sequencing)',
+        'gap_note': 'Expand 12 -> 36 -> 57 pragmatic situations in original South Asian art.',
+    },
+    {
+        'id': 'clarifying_recording_2b',
+        'name': '2B nurturer-led recording, Clarifying & Word-Sentence-Word',
+        'phase': 2,
+        'subphase': '2B',
+        'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
+        'status': 'spec',
+        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
+        'gap_note': 'Implement 1-tap Clarifying the Recording flow and contextual Word->Self-Clarifying-Sentence->Word clips in Personal recordings.',
+    },
+    {
+        'id': 'personal_sketches_2c',
+        'name': '2C sketch-anchored personal life stories & pair observation',
+        'phase': 2,
+        'subphase': '2C',
+        'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
+        'status': 'spec',
+        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
+        'gap_note': 'Build 3 sketch modes (draw-as-you-go, pre-drawn frames, setting map) + 12 Phase 2 mini-life-story prompts + native-pair observation.',
+    },
+    {
+        'id': 'procedural_routines',
+        'name': 'Everyday procedural routines (Make & Do)',
+        'phase': 2,
+        'subphase': '2C',
+        'target_modes': ['solo_active', 'nurturer_1phone'],
+        'status': 'partial',
+        'built_in': 'make.txt (4 routines: chai, nimbu, pack, morning)',
+        'gap_note': 'Expand 4 -> 8 South Asian routines (roti, table setting, buying vegetables, tidying kitchen).',
+    },
+    {
+        'id': 'graded_bridge_stories',
+        'name': 'Graded Phase 2 stories, ultra-short clips & survival basics',
+        'phase': 2,
+        'subphase': '2C',
+        'target_modes': ['solo_input', 'solo_active'],
+        'status': 'partial',
+        'built_in': '8 Panchatantra fables, voices:order, 53 P2 phrases (incl. e01-e32), 2 P2 dialogues',
+        'gap_note': 'Add 12-16 dual-voice South Asian graded stories (150-300w), 6-8 checked -easy-4 clips, and more Phase 2 beginner dialogues.',
+    },
+    {
+        'id': 'bridge_stories_3a',
+        'name': '3A universally known bridge stories',
+        'phase': 3,
+        'subphase': '3A',
+        'target_modes': ['solo_input', 'nurturer_1phone'],
+        'status': 'missing',
+        'built_in': 'None (local tales only)',
+        'gap_note': 'Add familiar world-story audio packs (Aesop/Grimm/folk equivalents) or concise pre-listening plot summaries to prevent overload.',
+    },
+    {
+        'id': 'scripts_and_reminiscing_3a',
+        'name': '3A Scripts of Life & shared-experience reminiscing',
+        'phase': 3,
+        'subphase': '3A',
+        'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
+        'status': 'partial',
+        'built_in': 'make:chai + rounds.txt routine prompts',
+        'gap_note': 'Add nurturer recording templates for firsthand routines and shared-outing reminiscences into Personal recordings.',
+    },
+    {
+        'id': 'silent_cartoon_3a',
+        'name': '3A action cartoon / silent-video live narration',
+        'phase': 3,
+        'subphase': '3A',
+        'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
+        'status': 'missing',
+        'built_in': 'None',
+        'gap_note': 'Curate wordless short video prompts with nurturer live-narration + smooth retelling info-gap flow.',
+    },
+    {
+        'id': 'role_plays_3a',
+        'name': 'Reverse & ordinary role-plays and branching dialogues',
+        'phase': 3,
+        'subphase': '3A',
+        'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
+        'status': 'partial',
+        'built_in': 'dialogues.txt (10), AI sla_you_play_me',
+        'gap_note': 'Add live unscripted reverse-then-normal role-play recording with a nurturer.',
+    },
+    {
+        'id': 'input_output_flooding_3a',
+        'name': 'Input/Output Flooding & discourse repair phrases',
+        'phase': 3,
+        'subphase': '3A',
+        'target_modes': ['solo_input', 'solo_active'],
+        'status': 'built',
+        'built_in': 'real.txt (# form 6 sets, # talk 6 sets)',
+        'gap_note': 'Add 4-6 more high-friction forms (kar ke, wala, lagna, milna, hone laga) and tie floods to learner output struggles.',
+    },
+    {
+        'id': 'host_stories_3b',
+        'name': '3B host stories as shared stories',
+        'phase': 3,
+        'subphase': '3B',
+        'target_modes': ['solo_input'],
+        'status': 'partial',
+        'built_in': 'stories.txt (9), Pratham tales.txt (17), watch.txt P3 (11 videos)',
+        'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
+    },
+    {
+        'id': 'expository_and_speed_3c',
+        'name': '3C familiar expository topics, rounds & native-speed bridge',
+        'phase': 3,
+        'subphase': '3C',
+        'target_modes': ['solo_input', 'solo_active'],
+        'status': 'built',
+        'built_in': 'rounds.txt (61 prompts), voices.txt P3, topics.txt (5 concrete)',
+        'gap_note': 'Add curated 3C expository/news/movie-plot summary prompts and earlier-story native-to-native retell templates.',
+    },
+    {
+        'id': 'life_story_conversations_4',
+        'name': '4 Life-story conversations & recursive expansion',
+        'phase': 4,
+        'subphase': '4',
+        'target_modes': ['world_bridge', 'nurturer_1phone', 'ai_rehearsal'],
+        'status': 'partial',
+        'built_in': 'Life.kt (Asking + 3 stories), AI sla_prepare_for_real',
+        'gap_note': 'Ship Together Stage 4 + Personal recordings expansion-topic queue (Stories-to-Record chain) per docs/nurturer-pairing.md.',
+    },
+    {
+        'id': 'walk_of_life_tours_4',
+        'name': '4 Walk-of-Life Grand/Mini-Tour interviews & Lists of Life',
+        'phase': 4,
+        'subphase': '4',
+        'target_modes': ['world_bridge', 'solo_input', 'nurturer_1phone'],
+        'status': 'partial',
+        'built_in': 'shows.txt (taxi, qalai, neelesh, veena, sitaar), voices.txt P4 (6)',
+        'gap_note': 'Add Grand-Tour/Mini-Tour/Lists-of-Life helper cue cards and checked clips for home, friends, language, and farewell units.',
+    },
+    {
+        'id': 'observation_and_holes_4',
+        'name': '4 Detailed observation & lexical hole-finding',
+        'phase': 4,
+        'subphase': '4',
+        'target_modes': ['solo_active', 'ai_rehearsal', 'world_bridge'],
+        'status': 'partial',
+        'built_in': 'AI sla_find_the_holes, topics.txt (7 reflective)',
+        'gap_note': 'Add discreet field-observation debrief checklist, 2-3 speaker triangulation prompt, and wordless-film hole-finding.',
+    },
+    {
+        'id': 'record_for_feedback_4',
+        'name': '4 Record-yourself-for-feedback, 3-month benchmarks & retells',
+        'phase': 4,
+        'subphase': '4',
+        'target_modes': ['solo_active', 'ai_rehearsal'],
+        'status': 'built',
+        'built_in': 'Telling.kt, Life.kt (3 stories/90d), AI sla_say_it_better',
+        'gap_note': 'Replace single daily prompt with rotated R7 prompt bank in Today and optionally add mentor 3-column feedback table.',
+    },
+    {
+        'id': 'native_massaging_and_words_5',
+        'name': '5 Native-to-native massaging, listening library & shrinking words',
+        'phase': 5,
+        'subphase': '5',
+        'target_modes': ['solo_input', 'solo_active', 'ai_rehearsal'],
+        'status': 'built',
+        'built_in': 'voices.txt P5 (5), 620 calls, ClipScreen, Shelf, Track, AI sla_talk_it_through',
+        'gap_note': 'Tag stranger-vs-intimate explicitness; add cultural-expansion "ask a friend later" flag and learner audio import.',
+    },
+    {
+        'id': 'cultural_talk_and_reading_5',
+        'name': '5 Cultural discourse, proverbs, supercharged talk & solo reading',
+        'phase': 5,
+        'subphase': '5',
+        'target_modes': ['solo_input', 'solo_active', 'world_bridge'],
+        'status': 'partial',
+        'built_in': 'real.txt (# say 6 proverbs), shows.txt P5 (9), phrases.txt (register/poetry/hindi_register/dohe), Reading/Dictionary',
+        'gap_note': 'Add post-clip 5-lens cultural discussion prompts, humor/allusion pack, serialized epic storytelling, and adult P5 reading corpus.',
+    },
+    {
+        'id': 'phase6_sprints_media_lifestyle',
+        'name': '6 Needs matrix, Stage A->B sprints, upper-edge media & un-6 check',
+        'phase': 6,
+        'subphase': '6',
+        'target_modes': ['world_bridge', 'solo_input', 'solo_active'],
+        'status': 'partial',
+        'built_in': 'shows.txt P6 (7), YouTube VideoScreen clipping, Shelf',
+        'gap_note': 'Build "What do you need most?" (Freq+Imp-Skill) card, Stage A->B domain sprint workflow, and Phase un-6 / 100-waking-hours check-in.',
+    },
+]
+
+# Phase 1 concrete domain keywords checked against Together.THINGS + COMMANDS.
+P1_CONCRETE_DOMAINS = {
+    'home_objects': {'home', 'leaving', 'stories', 'words', 'calls', 'world', 'letter'},
+    'food_drink': {'chai', 'food'},
+    'people_social': {'friends', 'salaam', 'naam'},
+    'transport_places': {'taxi', 'bazaar', 'farewell', 'nature', 'tale'},
+    'body_actions': {'stand', 'sit', 'hand', 'eyes', 'clap', 'head', 'ear', 'laugh', 'phone'},
+    'spatial_numbers': {'above', 'below', 'right', 'three', 'door'},
+    'weather_nature_health': {'rain', 'poetry', 'health', 'other'},
+}
+
+INTENTIONAL_EMPTY_FILES = {'video-questions.txt'}
+
+AGENT_CANONICAL_PHASE = {
+    'sla_you_play_me': ('3A', 'role_plays_3a'),
+    'sla_say_it_better': ('4', 'record_for_feedback_4'),
+    'sla_half_the_facts': ('3A', 'barrier_info_gap'),
+    'sla_find_the_holes': ('4', 'observation_and_holes_4'),
+    'sla_prepare_for_real': ('4', 'life_story_conversations_4'),
+    'sla_talk_it_through': ('5', 'native_massaging_and_words_5'),
+}
+
+
+def assets_dir(lang='ur'):
+    return os.path.join(ROOT, 'app/src/main/assets/languages', lang)
+
+
+def read(name, lang='ur'):
+    with open(os.path.join(assets_dir(lang), name), encoding='utf8') as f:
+        return f.read()
+
+
+def read_optional(name, lang='ur'):
+    path = os.path.join(assets_dir(lang), name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding='utf8') as f:
+        return f.read()
+
+
+def cells(line):
+    return [x.strip() for x in line.split('|')]
+
+
+def blocks(text):
+    out = []
+    for raw in text.splitlines():
+        if not raw.strip():
+            continue
+        if raw.startswith('#'):
+            out.append((cells(raw[1:]), []))
+        elif out:
+            out[-1][1].append(raw)
+    return out
+
+
+def words_ur(text):
+    """Exact mirror of Content.words() for Urdu script."""
+    out = []
+    word = []
+    for c in text:
+        code = ord(c)
+        if 0x064B <= code <= 0x0655 or code in (0x0670, 0x0640):
+            continue
+        if c in ('\u200c', '\u200d'):
+            if word:
+                out.append(''.join(word))
+                word = []
+        elif c in PUNCT_DROP or not (0x0600 <= code <= 0x06FF):
+            if word:
+                out.append(''.join(word))
+                word = []
+        elif c == 'ي':
+            word.append('ی')
+        elif c == 'ك':
+            word.append('ک')
+        elif c == 'ۂ':
+            word.append('ہ')
+        elif c == 'ۓ':
+            word.append('ے')
+        else:
+            word.append(c)
+    if word:
+        out.append(''.join(word))
+    return out
+
+
+def words_deva(text):
+    """Tokenize Devanagari text (for graceful fallback in --fit)."""
+    out = []
+    word = []
+    for c in text:
+        code = ord(c)
+        if 0x0900 <= code <= 0x097F and c not in ('।', '॥'):
+            word.append(c)
+        elif word:
+            out.append(''.join(word))
+            word = []
+    if word:
+        out.append(''.join(word))
+    return out
+
+
+def need_index(size):
+    if size < 8:
+        return max(0, size - 1)
+    skip = max(1, (size * 5) // 100) + (1 if size < 35 else 0)
+    return max(0, size - 1 - skip)
+
+
+def clip_need(tokens, common):
+    if not tokens:
+        return 1
+    ranks = sorted(common.get(t, len(common)) for t in tokens)
+    return ranks[need_index(len(ranks))] + 1
+
+
+def p90_rank(tokens, common):
+    if not tokens:
+        return 0
+    ranks = sorted(common.get(t, len(common)) for t in tokens)
+    idx = min(len(ranks) - 1, max(0, int((len(ranks) - 1) * 0.9)))
+    return ranks[idx] + 1
+
+
+def strain(rate, clear):
+    val = math.exp(0.35 * (rate - 3.0) + (85 - clear) / 100.0)
+    return max(0.6, min(2.0, val))
+
+
+def smoothed_load(tokens, common, pace_entry, roles_count):
+    mult = strain(pace_entry[0], pace_entry[1]) if pace_entry else 1.0
+    call = 1.45 if roles_count >= 2 else 1.0
+    return int(clip_need(tokens, common) * mult * call)
+
+
+def clip_phase(seconds, load, roles_count, pace_entry, file_name=''):
+    if roles_count >= 2 or seconds > 90.0 or load > 3500 or ('-formal' in file_name and load > 2500):
+        return 5
+    if seconds > 45.0 or load > 2200 or (pace_entry and (pace_entry[0] >= 3.7 or pace_entry[1] < 70)):
+        return 4
+    if seconds > 20.0 or load > 1200:
+        return 3
+    return 2
+
+
+def clip_register(clip_id, file_name=''):
+    low = (file_name or '').lower()
+    if '-hindi-formal' in low:
+        return 0
+    if '-hindi' in low:
+        return 1
+    if '-urdu-formal' in low:
+        return 4
+    if file_name and ('lucknow' in low or 'urdu' in low):
+        return 3
+    if not file_name and clip_id in SHARED_VOICES:
+        return 2
+    if not file_name:
+        return 3
+    return 2
+
+
+def unmark_masc(s):
+    return re.sub(r'\{([^/}]*)/[^}]*\}', r'\1', s)
+
+
+def phrase_phase(deck, ur_text, common):
+    tokens = words_ur(unmark_masc(ur_text))
+    max_rank = max((common.get(t, len(common)) for t in tokens), default=0)
+    if deck in ('register', 'poetry', 'hindi_register', 'dohe'):
+        return 5
+    if deck == 'survival':
+        return 2
+    if deck in ('tehzeeb', 'shishtachar', 'opinion'):
+        return 3 if max_rank < 1500 else 4
+    if deck == 'idioms':
+        return 4
+    if deck in ('shehar', 'connect', 'grammar', 'feelings'):
+        return 2 if max_rank < 1000 else 3
+    return 3
+
+
+def phrase_register(deck):
+    if deck in ('poetry', 'register'):
+        return range(3, 5)
+    if deck in ('dohe', 'hindi_register'):
+        return range(0, 2)
+    if deck == 'tehzeeb':
+        return range(2, 5)
+    if deck == 'shishtachar':
+        return range(0, 3)
+    return range(0, 5)
+
+
+def story_register(sid):
+    if sid in ('nawab', 'bhool', 'khat'):
+        return range(2, 5)
+    if sid in ('banaras', 'patr', 'birbal'):
+        return range(0, 3)
+    return range(0, 5)
+
+
+def story_load(lines_ur, common):
+    all_w = [w for line in lines_ur for w in words_ur(line)]
+    return len(all_w) + 4 * sum(1 for w in set(all_w) if common.get(w, len(common)) >= 2000)
+
+
+def book_phase(book_id):
+    return 1 if book_id in ('read', 'count', 'fire', 'tall', 'croc') else 2
+
+
+def dialogue_phase(did):
+    if did in ('chai_shop', 'parichay'):
+        return 2
+    return 3 if did in ('makaan', 'bazaar', 'train', 'doctor') else 4
+
+
+def dialogue_register(did):
+    if did in ('mehmaan', 'rukhsat'):
+        return range(2, 5)
+    if did in ('parichay', 'tyohar'):
+        return range(0, 3)
+    return range(0, 5)
+
+
+def topic_phase(idx):
+    return 3 if idx in (0, 2, 6, 10, 11) else 4
+
+
+def show_phase(sid):
+    if sid in ('storyjam', 'qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar'):
+        return 4
+    if sid in ('karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal'):
+        return 5
+    return 6
+
+
+def show_register(sid):
+    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar'):
+        return range(0, 3)
+    if sid in ('urdunama', 'urdubagh', 'nawab'):
+        return range(3, 5)
+    if sid in ('qissa', 'hyderabadi', 'karachi', 'sitaar', 'khayal'):
+        return range(2, 5)
+    return range(0, 5)
+
+
+def real_phase(kind, rid):
+    if kind == 'form':
+        return 3
+    if kind == 'talk':
+        return 3 if rid in ('greet', 'on', 'again') else 4
+    return 4
+
+
+def real_register(kind):
+    return range(0, 5)
+
+
+def unit_entry_phase(uid):
+    if uid in ('food', 'city', 'home'):
+        return 2
+    if uid in ('bazaar', 'health', 'tale', 'nature', 'welcome'):
+        return 3
+    if uid in ('friends', 'opinion', 'language', 'farewell'):
+        return 4
+    if uid == 'calls':
+        return 5
+    return 3
+
+
+def phase_to_subphase(kind, phase, subtype=''):
+    if kind == 'watch':
+        if phase == 1:
+            return '1A'
+        if phase == 2:
+            return '2B'
+        return '3B'
+    if kind == 'book':
+        return '1A' if phase == 1 else '2A'
+    if kind == 'together':
+        if subtype in ('things', 'commands'):
+            return '1A'
+        if subtype in ('hellos', 'rescue', 'scenes'):
+            return '1B'
+        return '2A'
+    if kind == 'strip':
+        return '2A'
+    if kind == 'make':
+        return '2C'
+    if kind == 'tale':
+        if phase == 2:
+            return '2C'
+        if phase == 3:
+            return '3B'
+        return '4'
+    if kind == 'story':
+        return '3B'
+    if kind == 'dialogue':
+        if phase == 2:
+            return '2C'
+        return '3A' if phase == 3 else '4'
+    if kind == 'phrase':
+        if phase == 2:
+            return '2C'
+        if phase == 3:
+            return '3A'
+        return str(phase)
+    if kind == 'real':
+        if subtype == 'form':
+            return '3A'
+        if subtype == 'talk':
+            return '3A' if phase == 3 else '4'
+        return '4'
+    if kind == 'round':
+        return '3C'
+    if kind == 'topic':
+        return '3C' if phase == 3 else '4'
+    if kind == 'clip':
+        if phase == 2:
+            return '2C'
+        if phase == 3:
+            return '3C'
+        return str(phase)
+    if kind == 'show':
+        return str(phase)
+    return str(phase)
+
+
+def parse_together(lang='ur'):
+    """Parse Together.kt definitions and check strips/ asset files."""
+    path = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Together.kt')
+    out = {
+        'things': [],
+        'commands': [],
+        'scenes': [],
+        'hellos': [],
+        'rescue_count': 0,
+        'strips': [],
+        'tales_books': [],
+        'tales_covers': [],
+        'missing_strip_files': [],
+        'zero_strip_files': [],
+        'orphan_strip_files': [],
+    }
+    if not os.path.isfile(path):
+        return out
+    src = open(path, encoding='utf8').read()
+
+    m = re.search(r'val THINGS = listOf\((.*?)\)\s*\n\s*private fun line', src, re.S)
+    if m:
+        out['things'] = [
+            {'id': tid, 'ur': ur}
+            for tid, ur in re.findall(r'"([a-z_]+)"\s+to\s+Line\("([^"]+)"', m.group(1))
+        ]
+    m = re.search(r'val COMMANDS = listOf\((.*?)\n\s*val SCENES', src, re.S)
+    if m:
+        out['commands'] = [
+            {'id': cid, 'ur': ur}
+            for cid, ur in re.findall(r'"([a-z_]+)"\s+to\s+\(Line\("([^"]+)"', m.group(1))
+        ]
+    m = re.search(r'val SCENES = listOf\((.*?)\n\s*/\*\*', src, re.S)
+    if m:
+        out['scenes'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
+    m = re.search(r'val HELLOS = listOf\((.*?)\n\s*private fun meet', src, re.S)
+    if m:
+        out['hellos'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
+    m = re.search(r'val RESCUE = listOf\((.*?)\)\s*\n\s*/\*\*', src, re.S)
+    if m:
+        out['rescue_count'] = len(re.findall(r'line\(', m.group(1)))
+    m = re.search(r'val STRIPS = listOf\((.*?)\n\s*\)\n', src, re.S)
+    if m:
+        out['strips'] = [
+            {'id': sid, 'title': title}
+            for sid, title in re.findall(r'Strip\("([a-z_]+)",\s*"([^"]+)"', m.group(1))
+        ]
+    m = re.search(r'val TALES = listOf\((.*?)\)\.map', src, re.S)
+    if m:
+        out['tales_books'] = re.findall(r'"([a-z]+)"\s+to\s+"', m.group(1))
+    m = re.search(r'val one = listOf\((.*?)\)', src, re.S)
+    if m:
+        out['tales_covers'] = re.findall(r'"([a-z]+)"', m.group(1))
+
+    strips_dir = os.path.join(assets_dir(lang), 'strips')
+    expected = set()
+    for st in out['strips']:
+        for idx in range(1, 5):
+            fn = f"{st['id']}-0{idx}.jpg"
+            expected.add(fn)
+            fp = os.path.join(strips_dir, fn)
+            if not os.path.isfile(fp):
+                out['missing_strip_files'].append(fn)
+            elif os.path.getsize(fp) == 0:
+                out['zero_strip_files'].append(fn)
+    if os.path.isdir(strips_dir):
+        actual = {f for f in os.listdir(strips_dir) if f.endswith('.jpg')}
+        out['orphan_strip_files'] = sorted(actual - expected)
+    return out
+
+
+def parse_course(text):
+    """Parse course.txt into full unit dictionaries."""
+    units = []
+    for h, body in blocks(text):
+        u = {
+            'id': h[0],
+            'title': h[1] if len(h) > 1 else h[0],
+            'entry_phase': unit_entry_phase(h[0]),
+            'phrases': [],
+            'clips': [],
+            'talk': [],
+            'story': [],
+            'speak': [],
+            'topics': [],
+            'shows': [],
+        }
+        for line in body:
+            if ':' not in line:
+                continue
+            k, v = line.split(':', 1)
+            k = k.strip()
+            v = v.strip()
+            if k in ('phrases', 'clips', 'talk', 'story', 'speak', 'shows'):
+                u[k].extend(v.split())
+            elif k == 'topics':
+                u['topics'].extend(x.strip() for x in v.split(',') if x.strip())
+        units.append(u)
+    return units
+
+
+def parse_timing_headers(text):
+    if not text:
+        return set()
+    return {l[1:].strip() for l in text.splitlines() if l.startswith('#')}
+
+
+def parse_teacher_sections(text):
+    if not text:
+        return set()
+    return {l[1:].strip() for l in text.splitlines() if l.startswith('#')}
+
+
+def parse_agent_activities():
+    path = os.path.join(ROOT, 'agent/activities.json')
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding='utf8') as f:
+        data = json.load(f)
+    return [{'name': a.get('name', ''), 'phase': a.get('phase'), 'title': a.get('title', '')} for a in data]
+
+
+def run_lints(ctx):
+    """Evaluate automated anti-pattern lint rules L01-L13."""
+    lints = []
+
+    def add_lint(code, severity, phase, item, message):
+        lints.append({
+            'code': code,
+            'severity': severity,
+            'phase': phase,
+            'item': item,
+            'message': message,
+        })
+
+    # L01: No unscripted native clips in Phase 1
+    for c in ctx['voices']:
+        if c['phase'] <= 1:
+            add_lint('L01_NO_NATIVE_IN_P1', 'error', '1A', c['id'],
+                     f"Native clip '{c['id']}' was classified into Phase {c['phase']}.")
+
+    # L02: Register zero-holes (R0..R2 vs R3..R4)
+    by_reg = ctx['by_register']
+    all_kinds = sorted({k for r in range(5) for k in by_reg[str(r)].keys()})
+    for kind in all_kinds:
+        low_sum = sum(by_reg[str(r)].get(kind, 0) for r in (0, 1, 2))
+        high_sum = sum(by_reg[str(r)].get(kind, 0) for r in (3, 4))
+        hi_end = sum(by_reg[str(r)].get(kind, 0) for r in (0, 1))
+        if low_sum > 0 and high_sum == 0:
+            add_lint('L02_REGISTER_ZERO_HOLE', 'warn', '1A-2B', kind,
+                     f"'{kind}' has {low_sum} items in R0-R2 and 0 in R3-R4 (Urdu end).")
+        elif high_sum > 0 and hi_end == 0:
+            add_lint('L02_REGISTER_ZERO_HOLE', 'warn', '2C-5', kind,
+                     f"'{kind}' has {high_sum} items in R3-R4 and 0 in R0-R1 (Hindi end).")
+
+    # L03: Phase 1-2 lexical spikes
+    common = ctx['common']
+    for item in ctx['together']['things'] + ctx['together']['commands']:
+        toks = words_ur(item['ur'])
+        missing = [t for t in toks if t not in common]
+        if missing:
+            add_lint('L03_P1_P2_LEXICAL_SPIKE', 'warn', '1A', f"together:{item['id']}",
+                     f"Phase 1 word(s) absent from common.txt: {', '.join(missing)}")
+    for ph in ctx['survival_spikes']:
+        add_lint('L03_P1_P2_LEXICAL_SPIKE', 'warn', '2C', ph['id'],
+                 f"Survival phrase '{ph['id']}' has max_rank={ph['max_rank']} (>=3000).")
+
+    # L04: Timing & pace coverage for books and voices
+    if ctx['has_books']:
+        for bid in ctx['book_ids']:
+            if f'book-{bid}' not in ctx['book_times']:
+                add_lint('L04_TIMING_COVERAGE', 'error', '1A-2A', f'book:{bid}',
+                         f"Book '{bid}' missing '#book-{bid}' in book-times.txt.")
+    if ctx['has_voices']:
+        for c in ctx['voices']:
+            if c['id'] not in ctx['voice_times']:
+                add_lint('L04_TIMING_COVERAGE', 'error', f"P{c['phase']}", f"voice:{c['id']}",
+                         f"Voice '{c['id']}' missing '#{c['id']}' in times.txt.")
+            if c['id'] not in ctx['pace']:
+                add_lint('L04_TIMING_COVERAGE', 'error', f"P{c['phase']}", f"voice:{c['id']}",
+                         f"Voice '{c['id']}' missing entry in pace.txt.")
+
+    # L05: Strip asset completeness & orphans
+    if ctx['has_together']:
+        for fn in ctx['together']['missing_strip_files']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
+                     f"Missing strip panel file: strips/{fn}")
+        for fn in ctx['together']['zero_strip_files']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
+                     f"Empty (0-byte) strip panel file: strips/{fn}")
+        for fn in ctx['together']['orphan_strip_files']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
+                     f"Orphan strip panel file not listed in Together.STRIPS: strips/{fn}")
+
+    # L06: Empty .txt asset files
+    ldir = assets_dir(ctx['lang'])
+    if os.path.isdir(ldir):
+        for fn in sorted(os.listdir(ldir)):
+            fp = os.path.join(ldir, fn)
+            if fn.endswith('.txt') and fn not in INTENTIONAL_EMPTY_FILES and os.path.isfile(fp) and os.path.getsize(fp) == 0:
+                add_lint('L06_EMPTY_ASSET_FILE', 'warn', '5-6', fn,
+                         f"Asset file '{fn}' is empty (0 bytes).")
+
+    # L07: Diglossia / formal-register overload alert (p90 > 4000 in P2-P3)
+    for row in ctx['spoken_p90']:
+        if row['phase'] in (2, 3) and row['p90'] > 4000:
+            add_lint('L07_DIGLOSSIA_REGISTER_ALERT', 'warn', f"P{row['phase']}", f"{row['kind']}:{row['id']}",
+                     f"{row['kind']} '{row['id']}' (P{row['phase']}) has p90 rank {row['p90']} (>4000); check spoken vs literary register.")
+
+    # L08: Phase 3 shared-story gap
+    arch_counts = ctx['arch_counts']
+    if arch_counts.get('bridge_stories_3a', 0) == 0:
+        add_lint('L08_PHASE3_SHARED_STORY_GAP', 'info', '3A', 'bridge_stories_3a',
+                 'Phase 3A has 0 universally known bridge stories with pre-learned plot support.')
+    if arch_counts.get('host_stories_3b', 0) > 0:
+        add_lint('L08_PHASE3_SHARED_STORY_GAP', 'info', '3B', 'host_stories_3b',
+                 f"{arch_counts['host_stories_3b']} Phase 3B local stories/tales lack optional plot-preview metadata for first listen.")
+
+    # L09: Course unit content holes
+    for u in ctx['units']:
+        if not u['clips']:
+            add_lint('L09_UNIT_CONTENT_HOLES', 'warn', f"P{u['entry_phase']}", f"unit:{u['id']}",
+                     f"Unit '{u['id']}' has 0 checked clips.")
+        if u['id'] != 'calls' and not u['phrases']:
+            add_lint('L09_UNIT_CONTENT_HOLES', 'warn', f"P{u['entry_phase']}", f"unit:{u['id']}",
+                     f"Unit '{u['id']}' has 0 phrases.")
+
+    # L10: Agent phase drift & Rule R7 speaking prompt checks
+    for a in ctx['agent']:
+        ph = a['phase']
+        if not isinstance(ph, int) or ph not in range(1, 7):
+            add_lint('L10_AGENT_PHASE_DRIFT', 'warn', 'agent', a['name'],
+                     f"Agent activity '{a['name']}' has invalid phase: {ph!r}.")
+        elif a['name'] in AGENT_CANONICAL_PHASE:
+            canon_sub, _ = AGENT_CANONICAL_PHASE[a['name']]
+            canon_ph = int(canon_sub[0])
+            if ph != canon_ph:
+                add_lint('L10_AGENT_PHASE_DRIFT', 'warn', f"P{ph}->{canon_sub}", a['name'],
+                         f"Agent '{a['name']}' is tagged phase {ph} in activities.json; canonical GPA archetype starts at {canon_sub}.")
+    if ctx['has_topics'] and not ctx['topic_lines']:
+        add_lint('L10_AGENT_PHASE_DRIFT', 'warn', '3C-4', 'topics.txt',
+                 'topics.txt is empty; speaking prompts missing (Rule R7).')
+    else:
+        yest_hits = sum(
+            1 for l in ctx['topic_lines']
+            if re.search(r'\byesterday\b|\bکل\b|\bकल\b', l, re.I)
+        )
+        if yest_hits > 1:
+            add_lint('L10_AGENT_PHASE_DRIFT', 'warn', '3C-4', 'topics.txt',
+                     f"{yest_hits} prompts in topics.txt mention 'yesterday'; vary prompts per Rule R7.")
+
+    # L11: Instructor register parity & no Arabic script in hindi.txt
+    if ctx['teacher_sets']:
+        base_name = 'teacher.txt'
+        base_keys = ctx['teacher_sets'].get(base_name, set())
+        for fn, keys in ctx['teacher_sets'].items():
+            if fn == base_name:
+                continue
+            missing = sorted(base_keys - keys)
+            extra = sorted(keys - base_keys)
+            if missing or extra:
+                add_lint('L11_INSTRUCTOR_REGISTER_PARITY', 'error', 'all', fn,
+                         f"{fn} section mismatch vs {base_name}: missing={missing}, extra={extra}.")
+    if ctx['hindi_arabic_lines']:
+        add_lint('L11_INSTRUCTOR_REGISTER_PARITY', 'error', 'all', 'hindi.txt',
+                 f"hindi.txt has {len(ctx['hindi_arabic_lines'])} line(s) containing Arabic script (first: line {ctx['hindi_arabic_lines'][0]}).")
+
+    # L12: Phase 1-2 curve cliff checks
+    if ctx['has_make'] and ctx['make_count'] < 3:
+        add_lint('L12_PHASE_CURVE_CLIFF', 'warn', '2C', 'make.txt',
+                 f"Only {ctx['make_count']} procedural routine(s) in make.txt (target >= 3 for Phase 2 bridge).")
+    if ctx['has_dialogues'] and ctx['p2_dialogues'] == 0:
+        add_lint('L12_PHASE_CURVE_CLIFF', 'warn', '2C', 'dialogues.txt',
+                 '0 Phase 2 beginner dialogues (cliff between picture books and Phase 3 dialogues).')
+    p12_audio_min = ctx['books_audio_minutes']['p1'] + ctx['books_audio_minutes']['p2']
+    if ctx['has_books'] and p12_audio_min < 15.0:
+        add_lint('L12_PHASE_CURVE_CLIFF', 'warn', '1A-2A', 'books.txt',
+                 f"Phase 1-2 bundled offline book audio is {p12_audio_min:.1f} min (< 15.0 min).")
+
+    # L13: Rule P1 — no hour targets or fluency promises in instructor/UI copy
+    p1_pat = re.compile(r'\b\d+\s*hours?\b|\bfluent\b|\bfluency\b', re.I)
+    for fn, txt in ctx['p1_scan_files'].items():
+        for idx, line in enumerate(txt.splitlines(), 1):
+            if line.lstrip().startswith('#'):
+                continue
+            if p1_pat.search(line):
+                add_lint('L13_P1_NO_HOURS_OR_FLUENCY_PROMISE', 'error', 'all', f'{fn}:{idx}',
+                         f"Rule P1 violation candidate in {fn}:{idx}: '{line.strip()[:80]}'")
+
+    return lints
+
+
+def audit(lang='ur'):
+    common_txt = read_optional('common.txt', lang) or ''
+    common = {}
+    for i, w in enumerate([l.strip() for l in common_txt.splitlines() if l.strip()]):
+        if w not in common:
+            common[w] = i
+
+    pace = {}
+    pace_txt = read_optional('pace.txt', lang) or ''
+    for l in pace_txt.splitlines():
+        if l.strip():
+            parts = l.split()
+            pace[parts[0]] = (float(parts[1]), int(parts[2]))
+
+    by_phase = collections.defaultdict(collections.Counter)
+    by_reg = collections.defaultdict(collections.Counter)
+    by_subphase = collections.defaultdict(collections.Counter)
+    by_mode = collections.defaultdict(collections.Counter)
+    by_subphase_mode = {sp: {m: 0 for m in MODES} for sp in SUBPHASES}
+    arch_counts = collections.Counter()
+    clips = []
+    spoken_p90 = []
+    survival_spikes = []
+    book_ids = []
+    books_audio_minutes = {'p1': 0.0, 'p2': 0.0}
+    make_count = 0
+    p2_dialogues = 0
+    topic_lines = []
+
+    def add(kind, phase, reg_range, subphase=None, modes=None, archetype=None):
+        by_phase[phase][kind] += 1
+        for r in reg_range:
+            by_reg[r][kind] += 1
+        sp = subphase or str(phase)
+        if sp in by_subphase_mode:
+            by_subphase[sp][kind] += 1
+        for m in (modes or ['solo_input']):
+            by_mode[m][kind] += 1
+            if sp in by_subphase_mode and m in by_subphase_mode[sp]:
+                by_subphase_mode[sp][m] += 1
+        if archetype:
+            arch_counts[archetype] += 1
+
+    # watch.txt
+    watch_txt = read_optional('watch.txt', lang)
+    if watch_txt:
+        for l in watch_txt.splitlines():
+            if l.strip():
+                p = cells(l)
+                lvl = int(p[0])
+                reg = p[5].strip().lower() if len(p) > 5 and p[5].strip() else 'hi'
+                reg_range = range(2, 5) if reg == 'ur' else (range(0, 5) if reg == 'both' else range(0, 3))
+                ph = max(1, min(3, lvl))
+                arch = 'visual_ci_input' if ph <= 2 else 'host_stories_3b'
+                add('watch', ph, reg_range, phase_to_subphase('watch', ph),
+                    ['solo_input'], arch)
+
+    # books.txt
+    books_txt = read_optional('books.txt', lang)
+    if books_txt:
+        for h, body in blocks(books_txt):
+            bid = h[0]
+            book_ids.append(bid)
+            ph = book_phase(bid)
+            max_end = 0.0
+            for l in body:
+                if l.startswith('='):
+                    p = cells(l[1:])
+                    if len(p) >= 2:
+                        try:
+                            max_end = max(max_end, float(p[1]))
+                        except ValueError:
+                            pass
+            books_audio_minutes['p1' if ph == 1 else 'p2'] += max_end / 60.0
+            add('books', ph, range(0, 5), phase_to_subphase('book', ph),
+                ['solo_input', 'solo_active'], 'visual_ci_input')
+    books_audio_minutes = {k: round(v, 2) for k, v in books_audio_minutes.items()}
+
+    # make.txt
+    make_txt = read_optional('make.txt', lang)
+    if make_txt:
+        for h, _ in blocks(make_txt):
+            make_count += 1
+            add('make', 2, range(0, 5), phase_to_subphase('make', 2),
+                ['solo_active', 'nurturer_1phone'], 'procedural_routines')
+
+    # strips.txt (solo listening & sequencing)
+    strips_txt = read_optional('strips.txt', lang)
+    if strips_txt:
+        for h, _ in blocks(strips_txt):
+            add('strips_solo', 2, range(0, 5), '2A',
+                ['solo_input'], 'pragmatic_strips')
+
+    # stories.txt
+    stories_txt = read_optional('stories.txt', lang)
+    if stories_txt:
+        for h, body in blocks(stories_txt):
+            lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
+            toks = [w for line in lines_ur for w in words_ur(line)]
+            spoken_p90.append({'kind': 'story', 'id': h[0], 'phase': 3, 'p90': p90_rank(toks, common)})
+            add('stories', 3, story_register(h[0]), phase_to_subphase('story', 3),
+                ['solo_input'], 'host_stories_3b')
+
+    # tales.txt
+    tales_txt = read_optional('tales.txt', lang)
+    if tales_txt:
+        for h, body in blocks(tales_txt):
+            credit = next((cells(l[1:]) for l in body if l.startswith('@')), None)
+            old = credit is not None and credit[0] == ''
+            lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
+            ph = 2 if old else (3 if story_load(lines_ur, common) <= 650 else 4)
+            toks = [w for line in lines_ur for w in words_ur(line)]
+            spoken_p90.append({'kind': 'tale', 'id': h[0], 'phase': ph, 'p90': p90_rank(toks, common)})
+            arch = 'graded_bridge_stories' if ph == 2 else 'host_stories_3b'
+            add('tales', ph, range(0, 5), phase_to_subphase('tale', ph), ['solo_input'], arch)
+
+    # dialogues.txt
+    dialogues_txt = read_optional('dialogues.txt', lang)
+    if dialogues_txt:
+        for h, body in blocks(dialogues_txt):
+            did = h[0]
+            ph = dialogue_phase(did)
+            if ph == 2:
+                p2_dialogues += 1
+            toks = []
+            for l in body:
+                if l[0] in ('=', '>', '?'):
+                    p = cells(l[1:])
+                    for seg in p:
+                        toks.extend(words_ur(unmark_masc(seg)))
+            if toks:
+                spoken_p90.append({'kind': 'dialogue', 'id': did, 'phase': ph, 'p90': p90_rank(toks, common)})
+            add('dialogues', ph, dialogue_register(did), phase_to_subphase('dialogue', ph),
+                ['solo_active'], 'role_plays_3a')
+
+    # phrases.txt
+    phrases_txt = read_optional('phrases.txt', lang)
+    if phrases_txt:
+        for h, body in blocks(phrases_txt):
+            deck = h[0]
+            for l in body:
+                p = cells(l)
+                if len(p) < 2:
+                    continue
+                ph = phrase_phase(deck, p[1], common)
+                if deck == 'survival':
+                    toks = words_ur(unmark_masc(p[1]))
+                    mr = max((common.get(t, len(common)) for t in toks), default=0)
+                    if mr >= 3000:
+                        survival_spikes.append({'id': p[0], 'max_rank': mr})
+                arch = 'graded_bridge_stories' if ph == 2 else (
+                    'cultural_talk_and_reading_5' if ph == 5 else 'native_massaging_and_words_5'
+                )
+                add('phrases', ph, phrase_register(deck), phase_to_subphase('phrase', ph),
+                    ['solo_active'], arch)
+
+    # topics.txt
+    topics_raw = read_optional('topics.txt', lang)
+    if topics_raw is not None:
+        topic_lines = [l for l in topics_raw.splitlines() if l.strip()]
+        for i, _ in enumerate(topic_lines):
+            ph = topic_phase(i)
+            arch = 'expository_and_speed_3c' if ph == 3 else 'observation_and_holes_4'
+            add('topics', ph, range(0, 5), phase_to_subphase('topic', ph),
+                ['solo_active'], arch)
+
+    # real.txt
+    real_txt = read_optional('real.txt', lang)
+    if real_txt:
+        for h, _ in blocks(real_txt):
+            kind_r = h[0]
+            rid = h[1] if len(h) > 1 else ''
+            ph = real_phase(kind_r, rid)
+            arch = 'cultural_talk_and_reading_5' if kind_r == 'say' else 'input_output_flooding_3a'
+            modes_r = ['solo_input', 'solo_active'] if kind_r == 'form' else ['solo_input']
+            add('real', ph, real_register(kind_r), phase_to_subphase('real', ph, kind_r),
+                modes_r, arch)
+
+    # shows.txt
+    shows_txt = read_optional('shows.txt', lang)
+    if shows_txt:
+        for l in shows_txt.splitlines():
+            if l.startswith('#'):
+                sid = cells(l[1:])[0]
+                ph = show_phase(sid)
+                arch = {
+                    4: 'walk_of_life_tours_4',
+                    5: 'cultural_talk_and_reading_5',
+                    6: 'phase6_sprints_media_lifestyle',
+                }.get(ph, 'native_massaging_and_words_5')
+                add('shows', ph, show_register(sid), phase_to_subphase('show', ph),
+                    ['solo_input', 'world_bridge'], arch)
+
+    # rounds.txt (counted in subphase/mode/archetype matrices; kept separate from legacy by_phase keys)
+    rounds_txt = read_optional('rounds.txt', lang)
+    rounds_count = 0
+    if rounds_txt:
+        for h, _ in blocks(rounds_txt):
+            rounds_count += 1
+            by_subphase['3C']['rounds'] += 1
+            for m in ('solo_input', 'solo_active'):
+                by_mode[m]['rounds'] += 1
+                by_subphase_mode['3C'][m] += 1
+            arch_counts['expository_and_speed_3c'] += 1
+
+    # voices.txt
+    voices_txt = read_optional('voices.txt', lang)
+    if voices_txt:
+        for h, body in blocks(voices_txt):
+            cid = h[0]
+            sec = float(h[5])
+            roles = h[6:]
+            toks = []
+            for l in body:
+                if l.startswith('='):
+                    ur = cells(l[1:])[2]
+                    if roles:
+                        ur = ur[3:]
+                    toks.extend(words_ur(ur))
+            pe = pace.get(cid)
+            ld = smoothed_load(toks, common, pe, len(roles))
+            ph = clip_phase(sec, ld, len(roles), pe, '')
+            reg = clip_register(cid, '')
+            arch = {
+                2: 'graded_bridge_stories',
+                3: 'expository_and_speed_3c',
+                4: 'walk_of_life_tours_4',
+                5: 'native_massaging_and_words_5',
+            }.get(ph, 'native_massaging_and_words_5')
+            add('voices', ph, [reg], phase_to_subphase('clip', ph), ['solo_input'], arch)
+            clips.append({
+                'id': cid,
+                'seconds': sec,
+                'tokens': len(toks),
+                'roles': len(roles),
+                'load': ld,
+                'phase': ph,
+                'subphase': phase_to_subphase('clip', ph),
+                'register': reg,
+            })
+
+    # Together.kt (only for the primary Hindi-Urdu track where Together.kt applies)
+    has_together = (lang == 'ur')
+    together = parse_together(lang) if has_together else {
+        'things': [], 'commands': [], 'scenes': [], 'hellos': [], 'rescue_count': 0,
+        'strips': [], 'tales_books': [], 'tales_covers': [],
+        'missing_strip_files': [], 'zero_strip_files': [], 'orphan_strip_files': [],
+    }
+    if has_together:
+        for _ in together['things']:
+            by_subphase['1A']['together_things'] += 1
+            by_mode['nurturer_1phone']['together_things'] += 1
+            by_subphase_mode['1A']['nurturer_1phone'] += 1
+            arch_counts['dirty_dozen'] += 1
+        for _ in together['commands']:
+            by_subphase['1A']['together_commands'] += 1
+            by_mode['nurturer_1phone']['together_commands'] += 1
+            by_subphase_mode['1A']['nurturer_1phone'] += 1
+            arch_counts['tpr_listen_do'] += 1
+        for _ in range(len(together['hellos']) + together['rescue_count']):
+            by_subphase['1B']['together_rescue'] += 1
+            by_mode['nurturer_1phone']['together_rescue'] += 1
+            by_subphase_mode['1B']['nurturer_1phone'] += 1
+            arch_counts['power_tools_rescue'] += 1
+        for _ in together['scenes']:
+            by_subphase['1B']['together_scenes'] += 1
+            by_mode['nurturer_1phone']['together_scenes'] += 1
+            by_subphase_mode['1B']['nurturer_1phone'] += 1
+            arch_counts['constrained_talk_scenes'] += 1
+        for _ in together['strips']:
+            by_subphase['2A']['strips'] += 1
+            by_mode['nurturer_1phone']['strips'] += 1
+            by_subphase_mode['2A']['nurturer_1phone'] += 1
+            arch_counts['pragmatic_strips'] += 1
+        for _ in together['tales_books'] + together['tales_covers']:
+            by_subphase['2A']['together_tales'] += 1
+            by_mode['nurturer_1phone']['together_tales'] += 1
+            by_subphase_mode['2A']['nurturer_1phone'] += 1
+            arch_counts['wordless_story_2a'] += 1
+
+    # agent/activities.json
+    agent = parse_agent_activities() if lang == 'ur' else []
+    for a in agent:
+        canon = AGENT_CANONICAL_PHASE.get(a['name'])
+        sp = canon[0] if canon else str(a['phase'] or 4)
+        arch = canon[1] if canon else 'life_story_conversations_4'
+        if sp in by_subphase_mode:
+            by_subphase[sp]['agent'] += 1
+            by_subphase_mode[sp]['ai_rehearsal'] += 1
+        by_mode['ai_rehearsal']['agent'] += 1
+        arch_counts[arch] += 1
+
+    # course.txt
+    course_txt = read_optional('course.txt', lang) or ''
+    units = parse_course(course_txt) if course_txt else []
+
+    # catalog.json summary
+    cat_path = os.path.join(ROOT, 'library/catalog.json')
+    catalog = {'packs': 0, 'clips': 0, 'hindi_clips': 0, 'urdu_clips': 0}
+    if os.path.exists(cat_path) and lang == 'ur':
+        data = json.load(open(cat_path, encoding='utf8'))
+        packs = data.get('packs', [])
+        catalog['packs'] = len(packs)
+        for p in packs:
+            n = p.get('clips', 0)
+            catalog['clips'] += n
+            if 'hindi' in p.get('id', '').lower():
+                catalog['hindi_clips'] += n
+            else:
+                catalog['urdu_clips'] += n
+
+    # Archetype scorecard
+    archetypes = []
+    for a in ARCHETYPES:
+        entry = dict(a)
+        entry['item_count'] = arch_counts.get(a['id'], 0)
+        archetypes.append(entry)
+
+    # P1 concrete domain coverage
+    present_together_ids = (
+        {x['id'] for x in together['things']}
+        | {x['id'] for x in together['commands']}
+        | set(together['hellos'])
+    )
+    domains = {
+        dom: {
+            'present': sorted(ids & present_together_ids),
+            'count': len(ids & present_together_ids),
+        }
+        for dom, ids in P1_CONCRETE_DOMAINS.items()
+    }
+
+    # Teacher & hindi.txt integrity checks
+    teacher_sets = {}
+    p1_scan_files = {}
+    for fn in ('teacher.txt', 'teacher_both.txt', 'teacher_hi.txt'):
+        txt = read_optional(fn, lang)
+        if txt is not None:
+            teacher_sets[fn] = parse_teacher_sections(txt)
+            p1_scan_files[fn] = txt
+    hindi_txt = read_optional('hindi.txt', lang)
+    hindi_arabic_lines = []
+    if hindi_txt is not None:
+        p1_scan_files['hindi.txt'] = hindi_txt
+        for idx, line in enumerate(hindi_txt.splitlines(), 1):
+            if line.strip() and not line.lstrip().startswith('#'):
+                if any('\u0600' <= c <= '\u06FF' for c in line):
+                    hindi_arabic_lines.append(idx)
+
+    by_reg_dict = {str(k): dict(by_reg[k]) for k in range(0, 5)}
+    lint_ctx = {
+        'lang': lang,
+        'common': common,
+        'pace': pace,
+        'voices': clips,
+        'by_register': by_reg_dict,
+        'together': together,
+        'has_together': has_together,
+        'survival_spikes': survival_spikes,
+        'has_books': bool(books_txt),
+        'book_ids': book_ids,
+        'book_times': parse_timing_headers(read_optional('book-times.txt', lang)),
+        'has_voices': bool(voices_txt),
+        'voice_times': parse_timing_headers(read_optional('times.txt', lang)),
+        'spoken_p90': spoken_p90,
+        'arch_counts': arch_counts,
+        'units': units,
+        'agent': agent,
+        'has_topics': topics_raw is not None,
+        'topic_lines': topic_lines,
+        'teacher_sets': teacher_sets,
+        'hindi_arabic_lines': hindi_arabic_lines,
+        'has_make': make_txt is not None,
+        'make_count': make_count,
+        'has_dialogues': dialogues_txt is not None,
+        'p2_dialogues': p2_dialogues,
+        'books_audio_minutes': books_audio_minutes,
+        'p1_scan_files': p1_scan_files,
+    }
+    lints = run_lints(lint_ctx)
+
+    status_counts = collections.Counter(a['status'] for a in archetypes)
+    lint_counts = collections.Counter(l['severity'] for l in lints)
+    vq_txt = read_optional('video-questions.txt', lang) or ''
+    video_guides_count = sum(1 for l in vq_txt.splitlines() if l.startswith('#'))
+    summary = {
+        'archetypes_total': len(archetypes),
+        'archetypes_by_status': dict(status_counts),
+        'rounds_count': rounds_count,
+        'strips_count': len(together['strips']),
+        'video_guides_count': video_guides_count,
+        'lints_by_severity': dict(lint_counts),
+        'books_audio_minutes': books_audio_minutes,
+    }
+
+    return {
+        'lang': lang,
+        'by_phase': {str(k): dict(by_phase[k]) for k in range(1, 7)},
+        'by_register': by_reg_dict,
+        'voices': clips,
+        'units': units,
+        'catalog': catalog,
+        'subphases': list(SUBPHASES),
+        'modes': list(MODES),
+        'by_subphase': {sp: dict(by_subphase[sp]) for sp in SUBPHASES},
+        'by_mode': {m: dict(by_mode[m]) for m in MODES},
+        'by_subphase_mode': by_subphase_mode,
+        'archetypes': archetypes,
+        'domains': domains,
+        'lints': lints,
+        'summary': summary,
+        'together': together,
+        'agent': agent,
+        'books_audio_minutes': books_audio_minutes,
+    }
+
+
+def _parse_register_arg(reg_str, kind, deck):
+    if reg_str:
+        s = reg_str.strip()
+        if '..' in s:
+            a, b = s.split('..', 1)
+            return f'{int(a)}..{int(b)}'
+        if '-' in s:
+            a, b = s.split('-', 1)
+            return f'{int(a)}..{int(b)}'
+        val = int(s)
+        return f'{val}..{val}'
+    if kind == 'watch':
+        return '0..2'
+    if kind == 'phrase':
+        rr = phrase_register(deck)
+        return f'{rr.start}..{rr.stop - 1}'
+    if kind == 'real':
+        rr = real_register(deck if deck in ('form', 'talk', 'say') else 'form')
+        return f'{rr.start}..{rr.stop - 1}'
+    return '0..4'
+
+
+def fit_candidate(
+    kind,
+    text='',
+    title='',
+    seconds=None,
+    roles=0,
+    rate=None,
+    clear=None,
+    visual=False,
+    shared_plot=False,
+    register=None,
+    deck='survival',
+    lang='ur',
+):
+    """Deterministically place a candidate content item into the GPA × ALG framework."""
+    common_txt = read_optional('common.txt', lang) or ''
+    common = {}
+    for i, w in enumerate([l.strip() for l in common_txt.splitlines() if l.strip()]):
+        if w not in common:
+            common[w] = i
+
+    ur_toks = words_ur(unmark_masc(text or ''))
+    deva_toks = words_deva(text or '') if not ur_toks else []
+    tokens = ur_toks
+    note = None
+    if not ur_toks and deva_toks:
+        note = (
+            'Input appears Devanagari-only; common.txt lexical rank scoring currently indexes Urdu script only. '
+            'Structural placement applied; supply Urdu script for exact word-rank & unknown-word scoring.'
+        )
+
+    unique_tokens = len(set(tokens))
+    ranks = [common.get(t, len(common)) for t in tokens]
+    max_r = (max(ranks) + 1) if ranks else 0
+    p90_r = p90_rank(tokens, common) if tokens else 0
+    unknown = []
+    seen_unk = set()
+    for t in tokens:
+        if t not in common and t not in seen_unk:
+            seen_unk.add(t)
+            unknown.append(t)
+    unknown_ratio = round((sum(1 for t in tokens if t not in common) / len(tokens)), 3) if tokens else 0.0
+
+    sec = float(seconds) if seconds is not None else 0.0
+    pe = (float(rate), int(clear)) if (rate is not None and clear is not None) else None
+    warnings = []
+    load_val = None
+    modes = ['solo_input']
+    listen_only = 'full'
+    archetype = 'visual_ci_input'
+
+    if kind == 'watch':
+        if (sec == 0 or sec <= 420) and max_r <= 1200:
+            phase, subphase, archetype = 1, '1A', 'visual_ci_input'
+        elif sec <= 600 and max_r <= 2500:
+            phase, subphase, archetype = 2, '2B', 'visual_ci_input'
+        else:
+            phase, subphase, archetype = 3, '3B', 'host_stories_3b'
+        modes = ['solo_input']
+        listen_only = 'full'
+    elif kind == 'book':
+        if visual and (len(tokens) <= 100 or not tokens):
+            phase, subphase = 1, '1A'
+        else:
+            phase, subphase = 2, '2A'
+        archetype = 'visual_ci_input'
+        modes = ['solo_input', 'solo_active']
+        listen_only = 'full'
+    elif kind == 'strip':
+        phase, subphase = 2, '2A'
+        archetype = 'pragmatic_strips'
+        modes = ['solo_input', 'solo_active', 'nurturer_1phone', 'nurturer_2phone']
+        listen_only = 'adapted'
+    elif kind == 'make':
+        phase, subphase = 2, '2C'
+        archetype = 'procedural_routines'
+        modes = ['solo_active', 'nurturer_1phone']
+        listen_only = 'adapted'
+    elif kind == 'clip':
+        load_val = smoothed_load(tokens, common, pe, int(roles))
+        phase = clip_phase(sec or 15.0, load_val, int(roles), pe, '')
+        subphase = phase_to_subphase('clip', phase)
+        archetype = {
+            2: 'graded_bridge_stories',
+            3: 'expository_and_speed_3c',
+            4: 'walk_of_life_tours_4',
+            5: 'native_massaging_and_words_5',
+        }.get(phase, 'native_massaging_and_words_5')
+        modes = ['solo_input']
+        listen_only = 'full'
+        if visual:
+            warnings.append('Real clips do not enter Phase 1 even with visuals; Phase 1 holds visual-carried scripted CI only.')
+        if tokens and unknown_ratio > 0.15:
+            warnings.append(
+                f'High unknown-word ratio ({unknown_ratio:.0%}); likely above the GPA ~5-10 new words/min comfort zone.'
+            )
+    elif kind in ('story', 'tale'):
+        lines = [l for l in (text or '').splitlines() if l.strip()] or ([text] if text else [])
+        load_val = story_load(lines, common)
+        if shared_plot and len(tokens) <= 260 and load_val <= 380:
+            phase, subphase, archetype = 2, '2C', 'graded_bridge_stories'
+        elif shared_plot and load_val <= 650:
+            phase, subphase, archetype = 3, '3A', 'bridge_stories_3a'
+        elif load_val <= 650:
+            phase, subphase, archetype = 3, '3B', 'host_stories_3b'
+        else:
+            phase, subphase, archetype = 4, '4', 'host_stories_3b'
+        modes = ['solo_input']
+        listen_only = 'full'
+        if phase == 3 and not shared_plot:
+            warnings.append('Add a short pre-listening English gist/plot preview so unfamiliar local details act as a Shared Story.')
+        if phase in (2, 3) and p90_r > 4000:
+            warnings.append(f'Diglossia/register alert: p90 rank is {p90_r} (>4000) for a Phase {phase} story.')
+    elif kind == 'phrase':
+        phase = phrase_phase(deck, text or '', common)
+        subphase = phase_to_subphase('phrase', phase)
+        archetype = 'graded_bridge_stories' if phase == 2 else (
+            'cultural_talk_and_reading_5' if phase == 5 else 'native_massaging_and_words_5'
+        )
+        modes = ['solo_active']
+        listen_only = 'adapted'
+        if phase == 2 and max_r >= 3000:
+            warnings.append(f'Lexical spike: Phase 2 phrase has max_rank={max_r} (>=3000).')
+    elif kind == 'dialogue':
+        if p90_r and p90_r <= 1500 and len(tokens) <= 80:
+            phase, subphase = 2, '2C'
+        elif p90_r <= 4200:
+            phase, subphase = 3, '3A'
+        else:
+            phase, subphase = 4, '4'
+        archetype = 'role_plays_3a'
+        modes = ['solo_active', 'nurturer_1phone']
+        listen_only = 'output_only'
+        if phase in (2, 3) and p90_r > 4000:
+            warnings.append(f'Diglossia/register alert: p90 rank is {p90_r} (>4000) for a Phase {phase} dialogue.')
+    elif kind == 'real':
+        rk = deck if deck in ('form', 'talk', 'say') else 'form'
+        phase = real_phase(rk, '')
+        subphase = phase_to_subphase('real', phase, rk)
+        archetype = 'cultural_talk_and_reading_5' if rk == 'say' else 'input_output_flooding_3a'
+        modes = ['solo_input', 'solo_active'] if rk == 'form' else ['solo_input']
+        listen_only = 'adapted' if rk == 'form' else 'full'
+    elif kind == 'topic':
+        phase = 3 if p90_r <= 2500 else 4
+        subphase = '3C' if phase == 3 else '4'
+        archetype = 'expository_and_speed_3c' if phase == 3 else 'observation_and_holes_4'
+        modes = ['solo_active']
+        listen_only = 'output_only'
+    elif kind == 'show':
+        if sec and sec <= 600:
+            phase, subphase, archetype = 4, '4', 'walk_of_life_tours_4'
+        elif sec and sec <= 2400:
+            phase, subphase, archetype = 5, '5', 'cultural_talk_and_reading_5'
+        else:
+            phase, subphase, archetype = 6, '6', 'phase6_sprints_media_lifestyle'
+        modes = ['solo_input', 'world_bridge']
+        listen_only = 'full'
+    else:
+        phase, subphase = 3, '3A'
+
+    if note:
+        warnings.append(note)
+
+    return {
+        'kind': kind,
+        'title': title,
+        'phase': phase,
+        'subphase': subphase,
+        'modes': modes,
+        'archetype': archetype,
+        'register_range': _parse_register_arg(register, kind, deck),
+        'listen_only': listen_only,
+        'metrics': {
+            'tokens': len(ur_toks) if ur_toks else len(deva_toks),
+            'script': 'ur' if ur_toks else ('deva' if deva_toks else 'none'),
+            'unique_tokens': unique_tokens,
+            'p90_rank': p90_r,
+            'max_rank': max_r,
+            'load': load_val,
+            'unknown_words': unknown[:15],
+            'unknown_ratio': unknown_ratio,
+        },
+        'warnings': warnings,
+    }
+
+
+def _fmt_subphase_mode(data):
+    lines = ['Sub-Phase × Mode Coverage Matrix:']
+    hdr = f'{"SubPh":<7}' + ''.join(f'{m[:11]:>12}' for m in data['modes'])
+    lines.append(hdr)
+    for sp in data['subphases']:
+        row = data['by_subphase_mode'][sp]
+        lines.append(f'{sp:<7}' + ''.join(f'{row.get(m, 0):>12}' for m in data['modes']))
+    return '\n'.join(lines)
+
+
+def _fmt_archetypes(data, only_gaps=False):
+    lines = ['28 Canonical GPA × ALG Activity Archetypes:']
+    for a in data['archetypes']:
+        if only_gaps and a['status'] == 'built':
+            continue
+        lines.append(
+            f"  [{a['status'].upper():<7}] {a['subphase']:<3} {a['id']:<30} n={a['item_count']:<4} {a['name']}"
+        )
+        if only_gaps or a['status'] != 'built':
+            lines.append(f"           gap: {a['gap_note']}")
+    return '\n'.join(lines)
+
+
+def _fmt_lints(data):
+    lints = data['lints']
+    counts = data['summary']['lints_by_severity']
+    lines = [
+        f"Automated Anti-Pattern Lints (error={counts.get('error', 0)}, warn={counts.get('warn', 0)}, info={counts.get('info', 0)}):"
+    ]
+    for l in lints:
+        lines.append(f"  [{l['severity'].upper():<5}] {l['code']:<34} ({l['phase']}) {l['item']}: {l['message']}")
+    return '\n'.join(lines)
+
+
+def _fmt_markdown(data):
+    lines = [
+        f"# Guftagu Curriculum Audit (`lang={data['lang']}`)",
+        '',
+        '## Sub-Phase × Mode Coverage Matrix',
+        '',
+        '| Sub-Phase | ' + ' | '.join(data['modes']) + ' |',
+        '| --- | ' + ' | '.join('---:' for _ in data['modes']) + ' |',
+    ]
+    for sp in data['subphases']:
+        row = data['by_subphase_mode'][sp]
+        lines.append(f'| **{sp}** | ' + ' | '.join(str(row.get(m, 0)) for m in data['modes']) + ' |')
+
+    lines += [
+        '',
+        '## 28-Archetype Scorecard',
+        '',
+        '| Sub-Phase | Archetype ID | Status | Items | Built Today | Top Gap |',
+        '| --- | --- | --- | ---: | --- | --- |',
+    ]
+    for a in data['archetypes']:
+        lines.append(
+            f"| {a['subphase']} | `{a['id']}` | {a['status']} | {a['item_count']} | {a['built_in']} | {a['gap_note']} |"
+        )
+
+    lines += [
+        '',
+        '## Automated Anti-Pattern Lints',
+        '',
+        '| Severity | Rule | Phase | Item | Detail |',
+        '| --- | --- | --- | --- | --- |',
+    ]
+    for l in data['lints']:
+        lines.append(
+            f"| {l['severity']} | `{l['code']}` | {l['phase']} | `{l['item']}` | {l['message']} |"
+        )
+    return '\n'.join(lines)
+
+
+def _fmt_fit(res):
+    m = res['metrics']
+    lines = [
+        f"Placement for {res['kind']}" + (f" ({res['title']})" if res['title'] else '') + ':',
+        f"  Phase:         P{res['phase']} (sub-phase {res['subphase']})",
+        f"  Archetype:     {res['archetype']}",
+        f"  Modes:         {', '.join(res['modes'])}",
+        f"  Register:      {res['register_range']}",
+        f"  Listen-only:   {res['listen_only']}",
+        f"  Metrics:       tokens={m['tokens']} ({m['script']}), unique={m['unique_tokens']}, p90_rank={m['p90_rank']}, max_rank={m['max_rank']}, unknown={m['unknown_ratio']:.1%}",
+    ]
+    if m['load'] is not None:
+        lines.append(f"  Load:          {m['load']}")
+    if m['unknown_words']:
+        lines.append(f"  Unknown words: {', '.join(m['unknown_words'])}")
+    if res['warnings']:
+        lines.append('  Warnings:')
+        for w in res['warnings']:
+            lines.append(f'    - {w}')
+    return '\n'.join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--lang', default='ur', help='Language directory under assets/languages/ (default: ur)')
+    ap.add_argument('--json', action='store_true', help='Print JSON report')
+    ap.add_argument('--full', action='store_true', help='Print full 6-dimension audit report')
+    ap.add_argument('--gaps', action='store_true', help='Print prioritized archetype gaps & missing domains')
+    ap.add_argument('--lint', action='store_true', help='Print automated anti-pattern lints (L01-L13)')
+    ap.add_argument('--strict', action='store_true', help='Exit 1 if any error-severity lint fires')
+    ap.add_argument('--catalog', action='store_true', help='Print published catalog.json summary')
+    ap.add_argument('--markdown', action='store_true', help='Print Markdown tables for docs')
+
+    ap.add_argument('--fit', action='store_true', help='Fit a candidate content item into the framework')
+    ap.add_argument(
+        '--kind',
+        choices=['watch', 'book', 'make', 'clip', 'tale', 'story', 'phrase', 'dialogue', 'real', 'topic', 'show', 'strip'],
+        default='story',
+        help='Candidate content kind for --fit',
+    )
+    ap.add_argument('--text', default='', help='Candidate text (Urdu script preferred for rank scoring)')
+    ap.add_argument('--file', dest='text_file', default='', help='Read candidate text from file path')
+    ap.add_argument('--title', default='', help='Candidate title for --fit')
+    ap.add_argument('--seconds', type=float, default=None, help='Audio/video duration in seconds')
+    ap.add_argument('--roles', type=int, default=0, help='Speaker role count (2+ triggers call factor)')
+    ap.add_argument('--rate', type=float, default=None, help='Speaking rate in words/sec')
+    ap.add_argument('--clear', type=int, default=None, help='Audio clarity score (0-100)')
+    ap.add_argument('--visual', action='store_true', help='Item carries visual/picture scaffolding')
+    ap.add_argument('--shared-plot', action='store_true', help='Learner already knows the plot beforehand')
+    ap.add_argument('--register', default=None, help='Explicit register or range, e.g. 0..2 or 3')
+    ap.add_argument('--deck', default='survival', help='Deck/subtype for phrase or real candidate')
+    args = ap.parse_args()
+
+    if args.fit:
+        text = args.text
+        if args.text_file:
+            with open(args.text_file, encoding='utf8') as f:
+                text = f.read()
+        res = fit_candidate(
+            kind=args.kind,
+            text=text,
+            title=args.title,
+            seconds=args.seconds,
+            roles=args.roles,
+            rate=args.rate,
+            clear=args.clear,
+            visual=args.visual,
+            shared_plot=args.shared_plot,
+            register=args.register,
+            deck=args.deck,
+            lang=args.lang,
+        )
+        print(json.dumps(res, indent=2, ensure_ascii=False) if args.json else _fmt_fit(res))
+        return
+
+    data = audit(lang=args.lang)
+    has_errors = any(l['severity'] == 'error' for l in data['lints'])
+
+    if args.json:
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        if args.strict and has_errors:
+            sys.exit(1)
+        return
+
+    if args.markdown:
+        print(_fmt_markdown(data))
+        if args.strict and has_errors:
+            sys.exit(1)
+        return
+
+    if args.gaps:
+        print(_fmt_archetypes(data, only_gaps=True))
+        print('\nPhase 1 Concrete Domain Coverage:')
+        for dom, info in data['domains'].items():
+            print(f"  {dom:<24} {info['count']:>2}  {', '.join(info['present'])}")
+        print('\n' + _fmt_lints(data))
+        if args.strict and has_errors:
+            sys.exit(1)
+        return
+
+    if args.lint:
+        print(_fmt_lints(data))
+        if args.strict and has_errors:
+            sys.exit(1)
+        return
+
+    if args.catalog:
+        cat = data['catalog']
+        print(f"Catalog: {cat['packs']} packs, {cat['clips']} clips ({cat['hindi_clips']} Hindi-filed, {cat['urdu_clips']} Urdu-filed)")
+        print(f"Bundled book audio: P1={data['books_audio_minutes']['p1']:.2f} min, P2={data['books_audio_minutes']['p2']:.2f} min")
+        if args.strict and has_errors:
+            sys.exit(1)
+        return
+
+    kinds = ['watch', 'books', 'make', 'voices', 'tales', 'stories', 'phrases', 'dialogues', 'real', 'topics', 'shows']
+    print('Phase × Content Matrix:')
+    print(f'{"Phase":<7}' + ''.join(f'{k[:7]:>8}' for k in kinds))
+    for p in range(1, 7):
+        row = data['by_phase'][str(p)]
+        print(f'P{p:<6}' + ''.join(f'{row.get(k, 0):>8}' for k in kinds))
+
+    print('\nChecked Clips (voices.txt):')
+    for c in sorted(data['voices'], key=lambda x: (x['phase'], x['load'])):
+        print(f"  P{c['phase']}  load={c['load']:>5}  {c['seconds']:>5.1f}s  roles={c['roles']}  reg={c['register']}  {c['id']}")
+
+    print('\nRegister Coverage (0=Pure Hindi .. 4=Pure Urdu):')
+    for r in range(0, 5):
+        print(f"  R{r}: {sum(data['by_register'][str(r)].values()):>4} items  {data['by_register'][str(r)]}")
+
+    cat = data['catalog']
+    print(f"\nCatalog: {cat['packs']} packs, {cat['clips']} clips ({cat['hindi_clips']} Hindi-filed, {cat['urdu_clips']} Urdu-filed)")
+
+    if args.full:
+        print('\n' + _fmt_subphase_mode(data))
+        sc = data['summary']['archetypes_by_status']
+        print(
+            f"\nArchetype Summary ({data['summary']['archetypes_total']} total): "
+            f"built={sc.get('built', 0)}, partial={sc.get('partial', 0)}, "
+            f"spec={sc.get('spec', 0)}, missing={sc.get('missing', 0)}"
+        )
+        print(_fmt_archetypes(data))
+        print('\nPhase 1 Concrete Domain Coverage:')
+        for dom, info in data['domains'].items():
+            print(f"  {dom:<24} {info['count']:>2}  {', '.join(info['present'])}")
+        print(f"\nBundled Book Audio: P1={data['books_audio_minutes']['p1']:.2f} min, P2={data['books_audio_minutes']['p2']:.2f} min")
+        print(f"Rounds prompts: {data['summary']['rounds_count']} | Everyday strips: {data['summary']['strips_count']} | Agent activities: {len(data['agent'])}")
+        print('\n' + _fmt_lints(data))
+
+    if args.strict and has_errors:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

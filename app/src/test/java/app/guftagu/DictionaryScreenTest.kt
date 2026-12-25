@@ -37,7 +37,7 @@ class DictionaryScreenTest {
         ui.runOnUiThread { app.store.update { it.copy(welcomed = true, level = 3) } }; ui.waitForIdle()
     }
     private fun set(f: (Settings) -> Settings) { ui.runOnUiThread { app.store.update(f) }; ui.waitForIdle() }
-    private fun noEnglish() { set { it.copy(urduOnly = true) }; t = { k -> app.words.find(k, app.store.settings.appInHi) ?: k } }
+    private fun noEnglish() { set { it.copy(urduOnly = true) }; t = { k -> app.words.find(k, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: k } }
     private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction() and !hasSetTextAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); settle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun settle() { ui.waitForIdle(); ui.waitUntil(30_000) { !has("One moment…") } }

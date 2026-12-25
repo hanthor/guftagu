@@ -8,16 +8,23 @@ import androidx.compose.runtime.staticCompositionLocalOf
  * The Urdu-only mode. In it nothing on screen is in English or roman: [tr] swaps each English text for its Urdu,
  * in Devanagari, or in Urdu script once the learner has turned Devanagari off.
  */
-class Words(file: String) {
+class Words(file: String, hindi: String = "") {
     private val text = HashMap<String, Pair<String, String>>()
+    private val hindiNatural = HashMap<String, String>()
     init {
         file.lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }.forEach { l ->
             val (key, ur, hi) = l.split("|").map { it.trim() }
             text[key] = ur to hi
         }
+        hindi.lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }.forEach { l ->
+            val parts = l.split("|").map { it.trim() }
+            if (parts.size == 2) hindiNatural[parts[0]] = parts[1]
+        }
     }
     operator fun contains(key: String) = key in text
-    fun find(key: String, devanagari: Boolean) = text[key]?.let { if (devanagari) it.second else it.first }
+    fun find(key: String, devanagari: Boolean, hindiRegister: Boolean = false) =
+        if (devanagari && hindiRegister) hindiNatural[key] ?: text[key]?.second
+        else text[key]?.let { if (devanagari) it.second else it.first }
     /** The same thing in simpler Urdu, for a phrase or a word meaning. */
     fun plain(key: String): Line? = text[key]?.let { Line(it.first, it.second, "", "") }
 }
@@ -28,9 +35,9 @@ private fun fill(form: String, args: Array<out Any>): String {
     return Regex("%(0(\\d))?[sd]").replace(form) { m -> args[i++].toString().padStart(m.groupValues[2].toIntOrNull() ?: 0, '0') }
 }
 
-class Tongue(val words: Words, val urduOnly: Boolean, val devanagari: Boolean) {
+class Tongue(val words: Words, val urduOnly: Boolean, val devanagari: Boolean, val hindiRegister: Boolean = false) {
     fun say(en: String, vararg args: Any): String {
-        val form = if (urduOnly) words.find(en, devanagari) ?: en else en
+        val form = if (urduOnly) words.find(en, devanagari, hindiRegister) ?: en else en
         return if (args.isEmpty()) form else fill(form, args)
     }
     /** What to call a recording: its own short title, or else its topic. */

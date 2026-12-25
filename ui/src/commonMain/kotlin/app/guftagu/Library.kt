@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 
@@ -97,8 +98,8 @@ private val ROOMS = listOf(
         "stories" -> {
             @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
             // Beginners need them first; the others still find them at the end.
-            val early = s.settings.level < 3
-            if (early) { Books(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
+            val early = s.settings.effectivePhase <= 2
+            if (early) { Books(env, open); StripsEntry(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
             shelf(env.content.stories) { tr(it.sub) }
             Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
@@ -106,17 +107,26 @@ private val ROOMS = listOf(
             Text(tr("Old tales, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.")
             shelf(env.content.fables) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
-            if (!early) Books(env, open)
+            if (!early) { Books(env, open); StripsEntry(env, open) }
         }
         "phrases" -> Tiles(env.content.decks) { d, m ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
             Tile(env, Art.of("deck:${d.id}"), d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size, m) { open("deck:${d.id}") }
         }
         "world" -> {
+            val spec = s.settings.effectiveSpectrum
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             WatchEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
-            env.content.shows.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
+            listOf(4, 5, 6).forEach { ph ->
+                val p = Phase.of(ph)
+                val group = env.content.shows.filter { Curriculum.showPhase(it.id) == ph }
+                    .sortedBy { if (spec in Curriculum.showRegister(it.id)) 0 else 1 }
+                if (group.isNotEmpty()) {
+                    Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+                    group.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
+                }
+            }
         }
     }
 }
@@ -166,7 +176,15 @@ private val LocalAlone = compositionLocalOf { false }
         }
         Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(tr(title), style = MaterialTheme.typography.titleMedium)
-            if (ur != null && !env.settings.urduOnly) Urdu(ur, 17, color = MaterialTheme.colorScheme.primary)
+            if (ur != null && !env.settings.urduOnly) {
+                if (env.settings.showUr) {
+                    Urdu(ur, 17, color = MaterialTheme.colorScheme.primary)
+                } else if (env.settings.showHi) {
+                    val words = LocalTongue.current.words
+                    val hi = remember(title, words) { Tongue(words, urduOnly = true, devanagari = true, hindiRegister = true).say(title) }
+                    if (hi.any { it in '\u0900'..'\u097f' }) Text(hi, fontFamily = Mukta, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
+                }
+            }
             if (sub.isNotEmpty()) Quiet(sub)
         }
     }

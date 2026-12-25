@@ -37,6 +37,7 @@ object Quality {
 
     /** Whether to ask how the speaker of [id] sounded: from the third recording on, after about one in four, and every other time for a doubtful one. Never twice. */
     fun ask(store: Store, id: String, doubts: Set<String>): Boolean {
+        if (isPrivateClipId(id)) return false
         val before = store.finished.keys.count { it.startsWith("clip:") && it != "clip:$id" }
         return store.heard[id]?.sounded == null && before >= 2 && (before % 4 == 2 || id in doubts && before % 2 == 0)
     }

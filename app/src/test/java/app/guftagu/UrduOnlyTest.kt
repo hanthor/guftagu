@@ -32,7 +32,7 @@ class UrduOnlyTest {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
         fun press(x: String) { ui.onAllNodes(hasText(x, substring = true) and hasClickAction()).onFirst().performClick(); ui.waitForIdle() }
-        press("Comfortable"); repeat(4) { press("Next") }
+        press("Next"); press("Next"); press("Phase 4: Deep life sharing"); press("Next"); press("Next")
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); repeat(4) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); look("welcome-${3 - it}") }
@@ -52,7 +52,7 @@ class UrduOnlyTest {
         ui.runOnUiThread { v.draw(Canvas(b)) }
         File("build/screens").apply { mkdirs() }.resolve("only-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
-    private fun ur(en: String) = app.words.find(en, devanagari) ?: error("No Urdu for $en")
+    private fun ur(en: String) = app.words.find(en, devanagari, app.store.settings.hindiFirst) ?: error("No Urdu for $en")
     private fun tapText(text: String) {
         val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
         runCatching { node.performScrollTo() }

@@ -123,4 +123,30 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
     }
 
     override fun remind() = Reminder(context).schedule()
+
+    override val canPair: Boolean = true
+    override val canImportAudio: Boolean = true
+
+    @Composable override fun audioPicker(picked: (AudioImport?, String?) -> Unit): () -> Unit {
+        val lib = (context.applicationContext as? GuftaguApp)?.privateLibrary
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null || lib == null) return@rememberLauncherForActivityResult
+            kotlin.concurrent.thread(name = "guftagu-import-pick") {
+                val res = lib.stageImport(uri, context.contentResolver)
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    res.fold(
+                        onSuccess = { picked(it, null) },
+                        onFailure = { picked(null, it.message ?: "Could not open that audio file.") },
+                    )
+                }
+            }
+        }
+        return { launcher.launch(arrayOf("audio/*", "application/ogg")) }
+    }
+
+    override fun qrBitmap(text: String, sizePx: Int) = renderQrBitmap(text, sizePx)
+
+    @Composable override fun QrScanner(onScanned: (String) -> Unit, onCancel: () -> Unit, modifier: Modifier) {
+        AndroidQrScanner(onScanned, onCancel, modifier)
+    }
 }

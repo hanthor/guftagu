@@ -81,7 +81,7 @@ class LifeTest {
 
     @Test fun nothingInEnglish() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; scenario.close(); scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle()
-            t = { k -> app.words.find(k, hi) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Three stories from your life"); shot("only-stories-$hi"); back(); tap("Ask someone about their life"); shot("only-ask-$hi")
-            Asking.OPENERS[1].second.let { l -> t = { k -> app.words.find(k, hi) ?: k }; tap(if (hi) l.hi else l.ur) }; shot("only-one-$hi"); tap("I've talked to them"); shot("only-after-$hi") }
+            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Three stories from your life"); shot("only-stories-$hi"); back(); tap("Ask someone about their life"); shot("only-ask-$hi")
+            Asking.OPENERS[1].second.let { l -> t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap(if (hi) l.hi else l.ur) }; shot("only-one-$hi"); tap("I've talked to them"); shot("only-after-$hi") }
     }
 }

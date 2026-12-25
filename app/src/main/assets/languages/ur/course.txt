@@ -1,7 +1,7 @@
 # welcome | Come in, sit down | Receive a guest or be one, with all the courtesies
-phrases: t01 t02 t03 t04 t05 t06 t08 t15 t18 t19 t20 t22 c04
+phrases: t01 t02 t03 t04 t05 t06 t08 t15 t18 t19 t20 t22 c04 h01 h02 h03 h04 h05 h06 h08 h14 h17 h18 h19 h21
 clips: order
-talk: mehmaan
+talk: mehmaan parichay
 story: nawab
 speak: 0
 # tale | And then what happened | Tell a story that holds together, with its twists
@@ -11,21 +11,24 @@ talk: train
 story: barish
 speak: 10
 topics: Sport and games, Travel
-shows: storyjam teacher qissa
+shows: storyjam teacher qissa neelesh
 # nature | Rivers, weather, seasons | Talk about nature, and worry about it politely
 phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20
 clips: machhli pani
+story: banaras
 topics: Nature and farming
-# city | Out in the city | Get around Lucknow and describe what you see
-phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15
+shows: veena sitaar
+# city | Out in the city | Get around the city and describe what you see
+phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28
 clips: cinema
 story: bhool
 speak: 5
 topics: Booking a cab, My district, Describing pictures
 shows: karachi taxi
 # food | What's cooking | Order, praise and explain food
-phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13
+phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13 e01 e02 e03 e19 e20 e21 e22 e23 e24 e32 h07
 clips: chulha khana salan
+talk: chai_shop
 story: chaay
 speak: 2
 topics: Cooking, Ordering food
@@ -33,16 +36,18 @@ topics: Cooking, Ordering food
 phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06
 clips: dastkari
 talk: bazaar
+story: birbal
 topics: Things people bought, Art and craft
 shows: qalai
 # health | How are you feeling? | Explain what's wrong and comfort someone who is ill
-phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13
+phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13 hr13 hr14
 clips: sehat
 talk: doctor
 topics: Health
 # home | House and home | Get something fixed without losing your temper
-phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05
+phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05 e04 e05 e06 e14 e15 e16 e17 e18 e29 e30 e31 hr03 hr05
 talk: makaan
+story: patr
 speak: 9
 topics: Daily life, Work
 shows: jyoti
@@ -53,27 +58,27 @@ speak: 1
 speak: 11
 shows: humtv hyderabadi
 # opinion | With respect, I disagree | Argue a point and give way with grace
-phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19
+phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19 h13 h20
 clips: shumal
 speak: 4
 speak: 8
 topics: General knowledge, Technology
-shows: duniya shabana
-# language | A more beautiful Urdu | Lift a plain sentence into polished Urdu
-phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24
+shows: duniya shabana puliyabaazi
+# language | Polished Hindi and Urdu | Lift a plain sentence into formal Hindi or Urdu
+phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24 hr01 hr02 hr04 hr06 hr07 hr08 hr09 hr10 hr11 hr12
 story: zaban
 speak: 3
 speak: 6
 topics: The Urdu language, Books and learning, Music and film
-shows: urdunama lyricist
+shows: urdunama lyricist malhar khayal
 # farewell | Leaving, slowly | Take your leave, look back and quote a couplet
-phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06
-talk: rukhsat
+phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06 h09 h10 h11 h12 h15 h16 h22 d01 d02 d03 d04 d05 d06
+talk: rukhsat tyohar
 story: khat
 speak: 7
 topics: Culture and history
-shows: urdubagh nawab
+shows: urdubagh nawab kahanisuno
 # calls | Whole conversations | Follow two people who aren't slowing down for you
 clips: mol
 topics: Phone call
-shows: vivechana
+shows: vivechana dinbhar

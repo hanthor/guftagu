@@ -35,12 +35,12 @@ private val SENT = listOf("The recording's number, and what you said about it: h
         if (votes.sent) TextButton({ if (sure) { sure = false; gone = true; post.forget() } else sure = true }) { Text(tr(if (sure) "Tap again to delete and stop" else "Delete what I sent")) }
         if (votes.erasing) Quiet("What you sent will be deleted as soon as the phone can reach the service.") else if (gone && !votes.on) Quiet("What you sent has been deleted.")
     }
-    if (asking) AskVotes({ asking = false; gone = false; post.yes() }) { asking = false }
+    if (asking) AskVotes(yes = { asking = false; gone = false; post.yes() }, no = { asking = false })
 }
 
 /** Everything that is sent, before a yes. */
-@Composable fun AskVotes(yes: () -> Unit, no: () -> Unit) {
-    AlertDialog(no, confirmButton = { TextButton(yes) { Text(tr("Yes, send them")) } }, dismissButton = { TextButton(no) { Text(tr("No, thank you")) } },
+@Composable fun AskVotes(yes: () -> Unit, no: () -> Unit, onDismiss: () -> Unit = no) {
+    AlertDialog(onDismiss, confirmButton = { TextButton(yes) { Text(tr("Yes, send them")) } }, dismissButton = { TextButton(no) { Text(tr("No, thank you")) } },
         title = { Text(tr("Send your answers?")) }, text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("From now on, for each recording you hear, the app will send:"))

@@ -1,6 +1,6 @@
 # Votes on the recordings
 
-A small Cloudflare Worker and one D1 database. Phones whose owner said yes send what they thought of each recording. Everyone who takes part gets back the totals, and a list of recordings to set aside.
+A small Cloudflare Worker and one D1 database. Anonymous recording answers are opt-out during onboarding and can be turned off or deleted anytime under Progress. Everyone who takes part gets back the totals, and a list of recordings to set aside.
 
 **The app doesn't need it.** Until the address is filled in, the app never mentions votes. If the service is down, the app carries on and tries again later.
 
@@ -9,8 +9,9 @@ A small Cloudflare Worker and one D1 database. Phones whose owner said yes send 
 | | |
 |---|---|
 | For each vote | Recording, how hard, how they sounded, what was wrong, first answers right and asked, finished or not, plays (up to 9), level from 1 to 4, day, and in how many days they want to hear it again if they said |
+| For each feedback note | Content kind and public ID (never `private_*`), up to 4 quick tags, optional free-form text (up to 1,000 characters), phase (1–6), spectrum stop (0–4), app language (`en`/`hi`/`ur`), surface (`android`/`ios`/`web`), hashed random number, and day |
 | For each phone | A hash of its random number, the day it first voted, its last day, and that day's count |
-| Never | Internet addresses, times, names, phone models, free text |
+| Never | Internet addresses, times, names, accounts, phone models |
 
 - A phone has one vote for each recording. A new one replaces the old one.
 - Cloudflare sees the internet address, as any host does. The Worker passes it to Cloudflare's rate limiter and doesn't store or log it. `wrangler.jsonc` turns off request logs and traces, which would record it. **Leave them off:** the privacy policy promises it.
@@ -77,6 +78,40 @@ Run these with `npx wrangler d1 execute guftagu-votes --remote --command "…"`.
 The totals are worked out again once an hour, and phones fetch them at most once a day. To see a change at once: `DELETE FROM summary`.
 
 There is no admin page, so there is no password to steal.
+
+## Voluntary content feedback
+
+`POST /feedback` accepts voluntary tags and optional free-form text (up to 1,000 characters) independently of whether automatic recording votes are turned on:
+
+```json
+{
+  "phone": "<32 lowercase hex digits>",
+  "feedback": {
+    "kind": "clip",
+    "target": "dar",
+    "tags": ["audio", "too_hard"],
+    "note": "Hard to catch the ending.",
+    "phase": 2,
+    "spectrum": 1,
+    "app": "hi",
+    "surface": "android"
+  }
+}
+```
+
+- `POST /feedback` and `POST /delete` accept CORS requests from `https://guftagu-web(.<subd>).workers.dev` and `http://localhost` / `http://127.0.0.1`. `/votes` remains non-CORS.
+- Target IDs containing `private_` are rejected with `400`.
+- Daily limits: 20 feedback submissions per hashed device ID and 500 across all devices per UTC day.
+- `POST /delete` deletes all feedback rows matching the hashed device ID alongside votes and wishes.
+
+Export and summarize outside the repository:
+
+```bash
+npx wrangler d1 execute guftagu-votes --remote --json \
+  --command "SELECT id, kind, target, tags, note, phase, spectrum, app, surface, day FROM feedback ORDER BY day DESC" \
+  > ~/guftagu-export/feedback.json
+python3 ../tools/library/feedback_export.py ~/guftagu-export/feedback.json --markdown
+```
 
 ## Can someone cheat?
 

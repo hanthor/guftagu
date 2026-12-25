@@ -23,7 +23,7 @@ function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).sli
 const bundle = async (entry, define = {}) => (await build({ ...typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }, bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari15'], legalComments: 'none', define, nodePaths: [join(HERE, 'node_modules')], logLevel: 'error',
   plugins: [{ name: 'core', setup: b => b.onResolve({ filter: /^core$/ }, () => ({ path: A.core, external: true })) }] })).outputFiles[0].contents
 put('core', 'js', await bundle(CORE))
-const { lines, levels, beats, drawings, Web } = await import(join(OUT, A.core))
+const { lines, levels, phases, spectra, beats, drawings, Web } = await import(join(OUT, A.core))
 
 // ---- The packs: their recordings' sound, their text one by one and all together, and an index with neither.
 /** The files in a zip. */
@@ -69,7 +69,7 @@ put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values
 const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds'].map(f => [f + '.txt', asset(f + '.txt')]))
 // How each downloaded recording is spoken is in the index already.
 content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])).join('\n')
-put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)
+put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)
 const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.tales(asset('tales.txt')); web.shelf(shelf)
 // The app's drawings, and the covers of the longer stories.
 const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.longer(), ...web.fables(), ...web.talks()]
@@ -84,14 +84,15 @@ for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`
 let css = src('app.css')
 for (const f of ['mukta-latin', 'mukta-bold-latin', 'mukta-deva', 'mukta-bold-deva', 'nastaliq']) css = css.replace(`{${f}}`, put(f, 'woff2', readFileSync(join(HERE, `fonts/${f}.woff2`))))
 put('css', 'css', (await build({ stdin: { contents: css, loader: 'css' }, minify: true, write: false })).outputFiles[0].contents, 'app')
-const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') && l[0] !== '#').map(l => { const [en, ur, hi] = l.split('|').map(x => x.trim()); return [en, [ur, hi]] }))
+const hindiWord = new Map(asset('hindi.txt').split('\n').filter(l => l.includes('|') && l[0] !== '#').map(l => { const [en, hi] = l.split('|').map(x => x.trim()); return [en, hi] }))
+const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') && l[0] !== '#').map(l => { const [en, ur, hi] = l.split('|').map(x => x.trim()); return [en, [ur, hindiWord.get(en) ?? hi]] }))
 /** The texts a piece of code puts on screen. */
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
-const EARLY = Object.fromEntries([...said(early), ...levels().flat()].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'all', 'dict', 'tales', 'books']
+const EARLY = Object.fromEntries([...said(early), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))].filter(k => word.has(k)).map(k => [k, word.get(k)]))
+const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'tales', 'books']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
@@ -112,7 +113,7 @@ page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'H
 page('stories.html', '/stories', 'Stories · Guftagu', 'Short stories in everyday Hindi and Urdu, to hear and to read. Tap any word for its meaning.', 'Stories'); page('talks.html', '/talks', 'Conversations · Guftagu', 'Take one side of a conversation in Hindi and Urdu, and see how your reply compares.', 'Conversations')
 for (const c of told) page(`${c.kind}/${c.id}.html`, `/${c.kind}/${c.id}`, `${c.title} · Guftagu`, `${c.sub.replace(/[.]$/, '')}. ${c.kind === 'story' ? 'A story to hear and read in Hindi and Urdu, with any word a tap away from its meaning.' : 'A conversation in Hindi and Urdu, in which you take one side.'}`, c.title)
 for (const c of web.books()) page(`book/${c.id}.html`, `/book/${c.id}`, `${c.title} · Guftagu`, `${c.sub}. A picture book read aloud in Hindi and Urdu, for beginners.`, c.title)
-page('watching.html', '/watching', 'Videos for beginners · Guftagu', 'Slow talk in Hindi about what you can see, made for learners by people on YouTube.', 'Videos for beginners')
+page('watching.html', '/watching', 'Videos for beginners · Guftagu', 'Slow talk in Hindi and Urdu about what you can see, made for learners by people on YouTube.', 'Videos for beginners')
 page('reading.html', '/reading', 'Reading · Guftagu', 'Learn to read Hindi and Urdu, a few letters at a time, starting from words you know by ear.', 'Reading')
 for (const s of ['deva', 'script']) page(`reading/lines-${s}.html`, `/reading/lines-${s}`, 'Read whole lines · Guftagu', 'Read a few whole lines aloud, then again, a little smoother.', 'Read whole lines')
 for (const s of ['deva', 'script']) for (const l of web.lessons(s)) page(`reading/${s}-${l.index}.html`, `/reading/${s}-${l.index}`, `${l.title} · Guftagu`, 'A short lesson in reading, a few letters at a time.', l.title)
@@ -125,6 +126,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...levels().flat()], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)

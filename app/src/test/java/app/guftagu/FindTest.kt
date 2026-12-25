@@ -69,7 +69,7 @@ class FindTest {
         TRIES.forEach { w -> val h = book.find(Line("", w, "", "")); assertNotNull(w, h); val n = index.find(w, listOf(book.forms(h!!))).size; println("TRY $w ${h.head.line.ro} $n"); assertTrue("$w: $n", n >= 8) }
     }
     @Test fun nothingInEnglish() {
-        set { it.copy(urduOnly = true) }; t = { k -> app.words.find(k, app.store.settings.appInHi) ?: k }; tap("Library"); tap("Search words, voices and stories"); shot("only-before"); type("शादी"); shot("only")
+        set { it.copy(urduOnly = true) }; t = { k -> app.words.find(k, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: k }; tap("Library"); tap("Search words, voices and stories"); shot("only-before"); type("शादी"); shot("only")
         ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { n -> n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().forEach { assertFalse("shows \"$it\"", Regex("[A-Za-z]").containsMatchIn(it)) } }
         set { it.copy(showHi = false) }; type("شادی"); shot("only-urdu")
     }

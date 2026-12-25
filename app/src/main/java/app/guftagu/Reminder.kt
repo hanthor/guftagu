@@ -35,7 +35,7 @@ class Reminder(private val context: Context) {
     init { app.post }
     private val store = app.store
     private val set get() = store.settings
-    private val t get() = Tongue(app.words, set.urduOnly, set.appInHi)
+    private val t get() = Tongue(app.words, set.urduOnly, set.appInHi, set.hindiFirst)
     private fun tr(en: String, vararg args: Any) = t.say(en, *args)
     private val manager = context.getSystemService(NotificationManager::class.java)
     private val alarms = context.getSystemService(AlarmManager::class.java)

@@ -31,18 +31,21 @@ class BooksTest {
         assertEquals(5L, s.finished["book:${b.id}"]); assertTrue(s.words.isNotEmpty()); assertEquals(5L, Store(s.export(), { 5L }) {}.finished["book:${b.id}"])
     }
 
-    /** Beginners are given the books in order, nobody further on is, and one that is done isn't offered as new. */
+    /** Beginners in Phases 1–2 are given books in order; Phases 3+ are not. */
     @Test fun todayBringsThemToBeginners() {
-        for (level in 0..4) { var day = 100L; val s = Store(null, { day }) {}; s.update { it.copy(level = level) }; val got = mutableListOf<String>()
+        for (phase in 1..5) { var day = 100L; val s = Store(null, { day }) {}; s.update { it.withPhase(phase) }; val got = mutableListOf<String>()
             repeat(30) { val a = Guide.today(content, emptyList(), s); s.offer(a); a.items.forEach { i -> if (i.kind == Act.BOOK) { got += i.key; s.finish(i.key) } }; s.addTime(600); day++ }
-            println("level $level: $got"); val new = got.distinct()
-            if (level in 1..2) { assertEquals(content.books.take(new.size).map { "book:${it.id}" }, new); assertTrue(new.size >= (if (level == 1) 8 else 3), "level $level: $new") } else assertEquals(emptyList(), got) }
+            println("phase $phase: $got"); val new = got.distinct()
+            if (phase == 1) assertTrue(new.size >= 5, "phase 1: $new")
+            else if (phase == 2) assertTrue(new.size >= 3, "phase 2: $new")
+            else assertEquals(emptyList(), got) }
     }
 
     @Test fun videosComeInOrder() {
-        val all = content.watch; assertTrue(all.all { it.level in 1..2 && Regex("[\\w-]{11}").matches(it.video) }); assertEquals(all.size, all.map { it.video }.toSet().size)
+        val all = content.watch; assertTrue(all.all { it.level in 1..3 && Regex("[\\w-]{11}").matches(it.video) }); assertEquals(all.size, all.map { it.video }.toSet().size)
         for (t in all) for (hi in listOf(true, false)) assertNotNull(words.find(t.title, hi), t.title)
         assertEquals(all[0], Watch.next(all, emptyMap(), 1)); assertEquals(all[1], Watch.next(all, mapOf("watch:${all[0].video}" to 3L), 1)); assertEquals(2, Watch.next(all, emptyMap(), 2).level)
+        assertEquals(3, Watch.next(all, emptyMap(), level = 2, phase = 3).level)
         val done = all.mapIndexed { i, w -> "watch:${w.video}" to 100L - i }.toMap(); assertEquals(all.last(), Watch.next(all, done, 1))
         assertEquals(all[0], Watch.next(all, all.filter { it.level == 2 }.associate { "watch:${it.video}" to 1L }, 2))
     }

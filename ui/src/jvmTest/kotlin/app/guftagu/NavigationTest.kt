@@ -51,17 +51,17 @@ class NavigationTest {
 
     @Test fun `someone new is welcomed and then comes home`() = runComposeUiTest {
         show()
-        assertTrue(has("How well do you speak now?")); assertFalse(has("Aadaab!"))
-        tap("Comfortable"); repeat(4) { tap("Next") }; tap("Start")
-        assertTrue(store.settings.welcomed); assertTrue(has("Aadaab!"))
+        assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
+        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
+        assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 
     @Test fun `each tab opens`() = runComposeUiTest {
-        welcomed(); show(); assertTrue(has("Aadaab!"))
+        welcomed(); show(); assertTrue(has("Namaste!"))
         tab("Reading"); assertEquals(1, env.tab); assertTrue(has("All the letters"))
         tab("Library"); assertEquals(2, env.tab); assertTrue(has("Conversations"))
         tab("Progress"); assertEquals(3, env.tab); assertTrue(has("Days in a row"))
-        tab("Today"); assertEquals(0, env.tab); assertTrue(has("Aadaab!"))
+        tab("Today"); assertEquals(0, env.tab); assertTrue(has("Namaste!"))
     }
 
     /** Opens a page from where [from] leads and goes back, which must lead to the same place. */
@@ -71,14 +71,14 @@ class NavigationTest {
         back(); assertTrue(has(here), "back didn't lead to \"$here\"")
     }
 
-    @Test fun `recall and back`() = visit("Show meaning", "Aadaab!") { tap("Recall") }
+    @Test fun `recall and back`() = visit("Show meaning", "Namaste!") { tap("Recall") }
     @Test fun `a conversation and back`() = visit("Show replies", content.dialogues[1].title) { tab("Library"); tap("Conversations"); tap(content.dialogues[0].title) }
     @Test fun `a story and back`() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
     @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
     @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
     @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
     @Test fun `a page of the Library and back`() = visit("In any script, or in English", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
-    @Test fun `the questions from Progress and back`() = visit("How well do you speak now?", "Days in a row") { tab("Progress"); tap("Level, reading, place and interests") }
+    @Test fun `the questions from Progress and back`() = visit("Where on the Hindi–Urdu spectrum?", "Days in a row") { tab("Progress"); tap("Level, reading, place and interests") }
 
     @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
         welcomed(); show()
@@ -86,7 +86,7 @@ class NavigationTest {
         back(); assertTrue(has("Recall")); tap("Something else instead"); assertFalse(has("Recall"))
         tap("Begin"); assertFalse(has("Something else instead"))
         back(); assertTrue(has("Something else instead")); assertFalse(has("Recall"), "it forgot what was passed over")
-        back(); assertTrue(has("Aadaab!"))
+        back(); assertTrue(has("Namaste!"))
         assertFalse(has("Recall"), "what they turned down stays away for the day")
     }
 
@@ -98,7 +98,7 @@ class NavigationTest {
         welcomed(); show(); tab("Library")
         tap("Stories"); assertTrue(has("Longer stories")); back(); assertFalse(has("Longer stories")); assertTrue(has("Search words, voices and stories"))
         tap("Stories"); tab("Library"); assertTrue(has("Search words, voices and stories"))
-        tap("Stories"); tab("Today"); assertTrue(has("Aadaab!")); tab("Library"); assertTrue(has("Search words, voices and stories"))
+        tap("Stories"); tab("Today"); assertTrue(has("Namaste!")); tab("Library"); assertTrue(has("Search words, voices and stories"))
     }
 
     @Test fun `a page asked for from outside opens on its own`() = runComposeUiTest {

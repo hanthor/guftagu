@@ -1,5 +1,13 @@
 # Changes
 
+## 1.32
+
+- **Six-phase learning ramp and placement check:** pick where you are from Phase 1 to Phase 6 (with an optional listening-only start), so Today and the Library meet you where you are.
+- **Hindi–Urdu spectrum and parity:** a five-stop Hindi–Urdu slider adjusts script order, instructor voice and wording, and brings Hindi and Urdu decks, conversations, stories, beginner videos, and paired NCERT playlists together side by side.
+- **Videos sorted across Phases 1–6, plus study guides:** 50 beginner videos arranged across Phases 1–3 and 24 real-world channels across Phases 4–6, with built-in support for video study guides (key words, tricky spots, and hidden-by-default clickable transcripts).
+- **Practise together & private recordings:** 12 illustrated everyday situation strips, 3 more guided routines (*Nimbu pani*, *Pack a bag*, *Morning routine*), local-only QR + `iroh` pairing with a helper, and private on-device recordings with offline transcription linked to the dictionary.
+- **Quick feedback & opt-out anonymous ratings:** share typos, audio issues, or ideas on any public screen (Android and web) with no account, and choose whether to send anonymous recording ratings during setup.
+
 ## 1.31
 
 - **Eight old tales** from the Panchatantra and its later tellings: the tortoise who couldn't keep quiet, the lion in the well, the crane who turned holy and more. They're short, in everyday language, in both scripts, each with a fine drawing from 1908. In the Library under Stories, and in the web version.

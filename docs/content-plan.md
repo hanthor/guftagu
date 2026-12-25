@@ -2,6 +2,8 @@
 
 The aim is a library big enough that you never run out of real people to listen to, arranged so that every new recording lands where it's useful.
 
+How units, the Hindi–Urdu slider and every other kind of content sit across the six learning phases, and where the curve is thin: [Phases, placement and the learning ramp](curriculum-ramp.md).
+
 ## How the course is put together
 
 [`course.txt`](../app/src/main/assets/languages/ur/course.txt) lists 13 units. Each has one theme and one thing you'll be able to do:

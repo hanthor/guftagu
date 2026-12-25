@@ -85,7 +85,7 @@ class ShelfService : Service() {
     }
 
     private fun show() {
-        val r = run; val c = r?.clip; val set = app.store.settings; val t = Tongue(app.words, set.urduOnly, set.appInHi)
+        val r = run; val c = r?.clip; val set = app.store.settings; val t = Tongue(app.words, set.urduOnly, set.appInHi, set.hindiFirst)
         val title = c?.let(t::name) ?: t.say("Your listening shelf")
         session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title).putString(MediaMetadata.METADATA_KEY_ARTIST, t.say("Your listening shelf"))
             .putLong(MediaMetadata.METADATA_KEY_DURATION, ((c?.seconds ?: 0f) * 1000).toLong()).build())

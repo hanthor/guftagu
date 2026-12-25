@@ -101,13 +101,19 @@ import kotlin.random.Random
 /** Videos other people made for beginners, on YouTube, in the order to watch them. */
 @Composable fun WatchingScreen(env: Env, open: (String) -> Unit) = Page("Videos for beginners", env) {
     LaunchedEffect(Unit) { env.told = null }
-    val all = env.content.watch; val done = env.store.finished; val next = Watch.next(all, done, env.settings.level)
+    val all = env.content.watch; val done = env.store.finished; val spec = env.settings.effectiveSpectrum
+    val next = Watch.next(all, done, env.settings.level, env.settings.effectivePhase, spec)
     Quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by.")
     Text(tr("Next for you"), style = MaterialTheme.typography.titleLarge)
     Entry(next.title, null, "\u2066${next.length} · ${next.by}\u2069", false, Pic(env, "world")) { open("watch:${next.video}") }
-    listOf(1 to "For the very start", 2 to "A little harder").forEach { (level, name) ->
-        Text(tr(name), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-        all.filter { it.level == level }.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }
+    listOf(1, 2, 3).forEach { ph ->
+        val p = Phase.of(ph)
+        val group = all.filter { Curriculum.watchPhase(it) == ph }
+            .sortedBy { if (spec in Curriculum.watchRegister(it)) 0 else 1 }
+        if (group.isNotEmpty()) {
+            Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            group.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }
+        }
     }
 }
 
@@ -119,6 +125,6 @@ import kotlin.random.Random
     Page(v.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("I've watched it") { env.store.finish("watch:${v.video}"); env.back() } }) {
         Offer(env, v.video, 0f, w) { w = Watching(v.video, 0f) }
         Quiet("If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier.")
-        w?.takeIf { it.problem == null }?.let { Marking(env, it, v.title) }
+        w?.takeIf { it.problem == null }?.let { Quizzes(env, it); Marking(env, it, v.title) }
     }
 }

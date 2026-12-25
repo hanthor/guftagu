@@ -75,3 +75,42 @@
 * روزمرہ | रोज़मर्रा | rozmarra | everyday
 * ادبی | अदबी | adabi | literary
 * رسم الخط | रस्मुल-ख़त | rasmul-khat | script
+# banaras | Morning on the ghats | بنارس کی صبح | Boats, bells and chai waking up along the Ganga
+= بنارس میں سورج نکلنے سے پہلے ہی گھاٹ جاگ اٹھتے ہیں۔ | बनारस में सूरज निकलने से पहले ही घाट जाग उठते हैं। | Banaaras mein sooraj nikalne se pehle hi ghaat jaag uthte hain. | In Banaras the riverbanks wake up even before the sun rises.
+= ٹھنڈی ہوا چلتی ہے اور دور سے مندروں کی گھنٹیاں سنائی دیتی ہیں۔ | ठंडी हवा चलती है और दूर से मंदिरों की घंटियाँ सुनाई देती हैं। | thandi hawa chalti hai aur door se mandiron ki ghantiyaan sunaai deti hain. | A cool breeze blows and temple bells echo from afar.
+= ایک بوڑھا ناوک اپنی لکڑی کی ناو کو دھیرے دھیرے گنگا میں اتارتا ہے۔ | एक बूढ़ा नाविक अपनी लकड़ी की नाव को धीरे-धीरे गंगा में उतारता है। | ek boodha naavik apni lakdi ki naav ko dheere-dheere Ganga mein utaarta hai. | An old boatman gently lowers his wooden boat into the Ganga.
+= سیڑھیوں پر بیٹھے لوگ کلّھڑ میں گرما گرم چائے پیتے ہیں۔ | सीढ़ियों पर बैठे लोग कुल्हड़ में गरमा-गरम चाय पीते हैं। | seedhiyon par baithe log kulhad mein garma-garam chaay peete hain. | People sitting on the steps sip piping hot tea from clay cups.
+= جیسے ہی پہلی کرن پانی پر پڑتی ہے، پورا شہر سنہرا چمکنے لگتا ہے۔ | जैसे ही पहली किरण पानी पर पड़ती है, पूरा शहर सुनहरा चमकने लगता है। | jaise hi pehli kiran paani par padti hai, poora shehar sunehra chamakne lagta hai. | The moment the first ray touches the water, the whole city begins to glow gold.
+= کچھ مسافر تصویریں لیتے ہیں، مگر زیادہ تر لوگ چپ چاپ اس شانتی کو محسوس کرتے ہیں۔ | कुछ यात्री तस्वीरें लेते हैं, मगर ज़्यादातर लोग चुपचाप इस शांति को महसूस करते हैं। | kuchh yaatri tasveeren lete hain, magar zyaadaatar log chupchaap is shaanti ko mehsoos karte hain. | Some travellers take photos, yet most simply sit quietly and feel the peace.
+= تھوڑی دیر بعد سب اپنے کام پر لوٹ جاتے ہیں، مگر وہ صبح دل میں رہ جاتی ہے۔ | थोड़ी देर बाद सब अपने काम पर लौट जाते हैं, मगर वह सुबह दिल में रह जाती है। | thodi der baad sab apne kaam par laut jaate hain, magar woh subah dil mein reh jaati hai. | Soon everyone returns to their day's work, yet that morning stays in the heart.
+? لوگ چائے کس چیز میں پیتے ہیں؟ | लोग चाय किस चीज़ में पीते हैं? | log chaay kis cheez mein peete hain? | What do people drink tea in? | Clay cups | Glass bottles | Steel bowls
+? سورج کی پہلی کرن پڑنے پر شہر کیسا لگتا ہے؟ | सूरज की पहली किरण पड़ने पर शहर कैसा लगता है? | sooraj ki pehli kiran padne par shehar kaisa lagta hai? | How does the city look when the first sunray hits? | It glows golden | It turns dark | It fills with fog
+* ناوک | नाविक | naavik | boatman
+* کلّھڑ | कुल्हड़ | kulhad | clay tea cup
+* کرن | किरण | kiran | ray of light
+# patr | A postcard from home | گھر کی چٹھی | Written Hindi has its own warmth
+= پیارے پتا جی اور ماتا جی، پرنام! | प्यारे पिताजी और माताजी, प्रणाम! | pyaare pitaaji aur maataaji, pranaam! | Dear Father and Mother, warm greetings!
+= آشا ہے کہ گھر میں سب سوستھ اور پرسن ہوں گے۔ | आशा है कि घर में सब स्वस्थ और प्रसन्न होंगे। | aasha hai ki ghar mein sab swasth aur prasann honge. | I hope everyone at home is healthy and happy.
+= یہاں سب ٹھیک ہے، بس ماں کے ہاتھ کے گرم پراٹھے بہت یاد آتے ہیں۔ | यहाँ सब ठीक है, बस माँ के हाथ के गरम पराँठे बहुत याद आते हैं। | yahaan sab theek hai, bas maa ke haath ke garam paraanthe bahut yaad aate hain. | Everything is fine here; I just miss the warm parathas made by Mother.
+= نیا کام سیکھنے میں پہلے تھوڑی کٹھنائی ہوئی، مگر اب سب آسان لگتا ہے۔ | नया काम सीखने में पहले थोड़ी कठिनाई हुई, मगर अब सब आसान लगता है। | naya kaam seekhne mein pehle thodi kathinaai hui, magar ab sab aasaan lagta hai. | Learning the new work felt a little hard at first, yet now it feels easy.
+= یہاں دفتر میں دو اچھی سہیلیاں مل گئی ہیں، ہم ساتھ دوپہر کا کھانا کھاتے ہیں۔ | यहाँ दफ़्तर में दो अच्छी सहेलियाँ मिल गई हैं, हम साथ दोपहर का खाना खाते हैं। | yahaan daftar mein do achchhi saheliyaan mil gayi hain, hum saath dopahar ka khaana khaate hain. | I've made two good friends at the office; we eat lunch together.
+= دیپاولی پر چار دن کی چھٹی ملے گی تو میں ٹرین سے گھر ضرور آؤں گی۔ | दीपावली पर चार दिन की छुट्टी मिलेगी तो मैं ट्रेन से घर ज़रूर आऊँगी। | Deepaavali par chaar din ki chhutti milegi to main train se ghar zaroor aaoongi. | When I get four days off at Diwali, I will surely come home by train.
+= اپنے سواستھیہ کا پورا دھیان رکھیے گا۔ آپ کی بیٹی، پریا۔ | अपने स्वास्थ्य का पूरा ध्यान रखिएगा। आपकी बेटी, प्रिया। | apne swaasthya ka poora dhyaan rakhiyega. aapki beti, Priya. | Please take good care of your health. Your daughter, Priya.
+? پریا کو کس چیز کی سب سے زیادہ یاد آتی ہے؟ | प्रिया को किस चीज़ की सबसे ज़्यादा याद आती है? | Priya ko kis cheez ki sabse zyaada yaad aati hai? | What does Priya miss most? | Her mother's parathas | Her old school | Her bicycle
+? وہ گھر کب آنے والی ہے؟ | वह घर कब आने वाली है? | woh ghar kab aane waali hai? | When is she coming home? | At Diwali | Next month | On Sunday
+* پرنام | प्रणाम | pranaam | respectful greeting
+* کٹھنائی | कठिनाई | kathinaai | difficulty
+* سہیلی | सहेली | saheli | female friend
+# birbal | Birbal's khichdi | بیربل کی کھچڑی | A classic North Indian wit story everyone knows
+= ایک سرد رات کو اکبر نے کہا، جو ٹھنڈے پانی میں رات بھر کھڑا رہے گا، اسے انعام ملے گا۔ | एक सर्द रात को अकबर ने कहा, जो ठंडे पानी में रात भर खड़ा रहेगा, उसे इनाम मिलेगा। | ek sard raat ko Akbar ne kaha, jo thande paani mein raat bhar khada rahega, use inaam milega. | One cold night Akbar said whoever stands in icy water all night will get a prize.
+= ایک غریب آدمی پوری رات ندی میں کھڑا رہا اور صبح محل پہنچ گیا۔ | एक ग़रीब आदमी पूरी रात नदी में खड़ा रहा और सुबह महल पहुँच गया। | ek ghareeb aadmi poori raat nadi mein khada raha aur subah mahal pahunch gaya. | A poor man stood in the river all night and reached the palace at dawn.
+= راجہ نے پوچھا، تم نے سردی کیسے سہی؟ اس نے کہا، میں دور جلتے محل کے دیئے کو دیکھتا رہا۔ | राजा ने पूछा, तुमने सर्दी कैसे सही? उसने कहा, मैं दूर जलते महल के दीये को देखता रहा। | raaja ne poochha, tumne sardi kaise sahi? usne kaha, main door jalte mahal ke deeye ko dekhta raha. | The king asked how he bore the cold; he said he kept watching a distant palace lamp.
+= دربار کے لوگ بولے، تمہیں اسی دیئے سے گرمی ملی، اس لیے انعام نہیں ملے گا۔ | दरबार के लोग बोले, तुम्हें उसी दीये से गर्मी मिली, इसलिए इनाम नहीं मिलेगा। | darbaar ke log bole, tumhein usi deeye se garmi mili, isliye inaam nahin milega. | Courtiers said he got warmth from that lamp, so he would not get the prize.
+= اگلے دن بیربل نے ایک اونچے بانس پر کھچڑی کی ہانڈی لٹکا دی اور زمین پر ہلکی آگ جلائی۔ | अगले दिन बीरबल ने एक ऊँचे बाँस पर खिचड़ी की हाँडी लटका दी और ज़मीन पर हल्की आग जलाई। | agle din Birbal ne ek oonche baans par khichdi ki haandi latka di aur zameen par halki aag jalaayi. | Next day Birbal hung a pot of khichdi high on a bamboo pole and lit a tiny fire on the ground.
+= بادشاہ ہنس کر بولے، اتنی دور سے کھچڑی کیسے پکے گی؟ | बादशाह हँसकर बोले, इतनी दूर से खिचड़ी कैसे पकेगी? | baadshah hanskar bole, itni door se khichdi kaise pakegi? | Akbar laughed and asked how khichdi could ever cook from so far away.
+= بیربل نے نرمی سے کہا، جیسے اس آدمی کو دور کے دیئے سے گرمی ملی تھی۔ اکبر نے فوراً اسے انعام دے دیا۔ | बीरबल ने नरमी से कहा, जैसे उस आदमी को दूर के दीये से गर्मी मिली थी। अकबर ने फ़ौरन उसे इनाम दे दिया। | Birbal ne narmi se kaha, jaise us aadmi ko door ke deeye se garmi mili thi. Akbar ne fauran use inaam de diya. | Birbal said gently, just as that man got warmth from the distant lamp. Akbar gave him the prize at once.
+? آدمی نے سردی کیسے سہی؟ | आदमी ने सर्दी कैसे सही? | aadmi ne sardi kaise sahi? | How did the man endure the cold? | By watching a distant lamp | By sitting near a fire | By wearing a thick coat
+? بیربل نے ہانڈی کہاں لٹکائی؟ | बीरबल ने हाँडी कहाँ लटकाई? | Birbal ne haandi kahaan latkaayi? | Where did Birbal hang the pot? | High on a bamboo pole | Over a river | Inside the kitchen
+* انعام | इनाम | inaam | reward, prize
+* ہانڈی | हाँडी | haandi | clay cooking pot
+* بانس | बाँस | baans | bamboo

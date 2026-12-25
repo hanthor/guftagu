@@ -39,3 +39,21 @@ CREATE TABLE IF NOT EXISTS summary (one INTEGER PRIMARY KEY CHECK (one = 1), hou
 
 -- For going through what was said of each recording.
 CREATE INDEX IF NOT EXISTS heard ON votes (recording, phone);
+
+-- Voluntary content feedback (quick tags + optional free-form text). Deleted on POST /delete.
+CREATE TABLE IF NOT EXISTS feedback (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  phone TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  target TEXT NOT NULL,
+  tags TEXT NOT NULL,
+  note TEXT NOT NULL,
+  phase INTEGER,
+  spectrum INTEGER,
+  app TEXT,
+  surface TEXT,
+  day INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS feedback_phone ON feedback (phone);
+CREATE INDEX IF NOT EXISTS feedback_target ON feedback (kind, target, day);
+CREATE TABLE IF NOT EXISTS feedback_days (day INTEGER PRIMARY KEY, count INTEGER NOT NULL);

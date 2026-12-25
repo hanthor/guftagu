@@ -36,7 +36,7 @@ A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:V` 
 
 Needed: `ur`, `hi`, `ro` (scripts shown), `f` (feminine forms), `new` (new cards a day), `voice`, `hour` (see below), `welcomed`.
 
-Optional: `only` (Urdu only), `readsHi`, `readsUr`, `unit`, `teacher`, `taught`, `placesOff`, `keepUp`, `askedMore`, `level`, `lean`, `interests`, `noReading`, `place`, `nudges`. One that is missing gets its default from `Settings`.
+Optional: `only` (No English), `readsHi`, `readsUr`, `unit`, `teacher`, `taught`, `placesOff`, `keepUp`, `askedMore`, `level`, `lean`, `interests`, `noReading`, `place`, `nudges`, and (written when non-default) `phase` (1–6), `speakPhase` (1–6), `listenOnly`, `phasePinned`, `placed`, `spectrum` (0–4), `learnHi`, `learnUr`. One that is missing gets its default from `Settings`.
 
 `nudges` holds the reminders. If it is there, all of these must be:
 

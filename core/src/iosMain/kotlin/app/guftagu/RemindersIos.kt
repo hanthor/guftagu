@@ -60,7 +60,7 @@ class Reminders(private val content: Content, private val store: Store, private 
      */
     @OptIn(ExperimentalTime::class)
     fun replan(now: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())) {
-        val t = store.settings.let { Tongue(words, it.urduOnly, it.appInHi) }
+        val t = store.settings.let { Tongue(words, it.urduOnly, it.appInHi, it.hindiFirst) }
         val plan = Notices.ahead(content, store, t, now)
         // Even with no reminders on: a card may still be showing.
         centre.register(PhraseNotice.categories(t) + LineNotice.category(t))

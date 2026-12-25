@@ -24,7 +24,17 @@ import androidx.compose.ui.unit.LayoutDirection
  * without one, nothing in the app mentions them.
  */
 @OptIn(ExperimentalComposeUiApi::class)
-@Composable fun Practice(words: Words, fonts: Fonts, asked: String?, arrived: () -> Unit, nudges: (@Composable (Env) -> Unit)?, dark: Boolean = isSystemInDarkTheme(), make: (back: () -> Unit) -> Env) {
+@Composable fun Practice(
+    words: Words,
+    fonts: Fonts,
+    asked: String?,
+    arrived: () -> Unit,
+    nudges: (@Composable (Env) -> Unit)?,
+    dark: Boolean = isSystemInDarkTheme(),
+    incomingImport: AudioImport? = null,
+    onConsumedImport: () -> Unit = {},
+    make: (back: () -> Unit) -> Env,
+) {
     // The pages open now, one on top of the other; none is the home tabs.
     var trail by rememberSaveable { mutableStateOf("") }
     val held = rememberSaveableStateHolder()
@@ -42,8 +52,18 @@ import androidx.compose.ui.unit.LayoutDirection
     }
     val set = env.settings
     val urduScript = set.urduOnly && !set.appInHi
-    CompositionLocalProvider(LocalSpeaker provides env.speaker, LocalClips provides env.clips, LocalTongue provides Tongue(words, set.urduOnly, set.appInHi),
-        LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr, LocalAsk provides env::ask) { GuftaguTheme(fonts, dark) {
+    DisposableEffect(env.peerTransport) {
+        env.attachLiveTransport()
+        onDispose { env.peerTransport.setLiveListener(null, null) }
+    }
+    CompositionLocalProvider(
+        LocalSpeaker provides env.speaker,
+        LocalClips provides env.clips,
+        LocalTongue provides Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst),
+        LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr,
+        LocalAsk provides env::ask,
+        LocalFeedbackTarget provides FeedbackNote.targetForRoute(route, env.tab),
+    ) { GuftaguTheme(fonts, dark) {
         LaunchedEffect(asked) {
             val to = asked ?: return@LaunchedEffect
             env.asked.clear()
@@ -52,8 +72,19 @@ import androidx.compose.ui.unit.LayoutDirection
             if (to == "progress") { env.tab = 3; trail = "" } else trail = to
             arrived()
         }
+        LaunchedEffect(incomingImport) {
+            val imp = incomingImport ?: return@LaunchedEffect
+            env.pendingImport = imp
+            env.asked.clear()
+            env.speaker.stop(); env.clips.stop()
+            held.removeState(trail)
+            trail = "studio:import"
+            onConsumedImport()
+        }
         env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.part = MINE; held.removeState(trail); trail = "" } }
-        if (!set.welcomed && env.course) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
+        if (!set.welcomed && env.course && route != "nurturer" && !route.startsWith("pair") && !route.startsWith("studio") && !route.startsWith("paired")) {
+            Welcome(env, onNurturer = { env.store.update { it.copy(welcomed = true) }; go("nurturer") }) { env.store.update { it.copy(welcomed = true) } }
+        }
         else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
         else {
             BackHandler { env.back() }
@@ -98,10 +129,25 @@ import androidx.compose.ui.unit.LayoutDirection
                     "forms" -> FormsScreen(env, go)
                     "form" -> FormScreen(env, arg, go)
                     "sayings" -> SayingsScreen(env)
-                    "chai" -> if (arg.isEmpty()) MakeScreen(env, go) else MakePart(env, arg)
+                    "chai" -> if (arg.isEmpty()) MakeScreen(env, env.content.make("chai"), go) else MakePart(env, env.content.make("chai"), arg)
+                    "make" -> {
+                        val id = arg.substringBefore(':')
+                        val part = arg.substringAfter(':', "")
+                        val m = env.content.make(id)
+                        if (part.isEmpty()) MakeScreen(env, m, go) else MakePart(env, m, part)
+                    }
+                    "strips" -> StripsListScreen(env, go)
+                    "strip" -> env.content.strips.find { it.id == arg }?.let { StripScreen(env, it) } ?: StripsListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
+                    "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
+                    "phase" -> PhaseScreen(env, go)
+                    "placement" -> PlacementScreen(env)
+                    "nurturer" -> NurturerScreen(env, go)
+                    "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
+                    "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
+                    "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

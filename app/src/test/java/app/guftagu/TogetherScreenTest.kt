@@ -42,7 +42,7 @@ class TogetherScreenTest {
         while (!has("Well done, both of you.")) { assertTrue(n++ < 20)
             for ((k, name) in listOf("Listen and do it" to "do", "Say what this is" to "name", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
             tap(if (has("Answer with the words below")) "आगे" else "हाँ, आ गया") }
-        assertEquals(3, seen.size); shot("end"); assertTrue(has("शुक्रिया")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
+        assertEquals(3, seen.size); shot("end"); assertTrue(has("धन्यवाद")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
         fun shown() = ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
         val before = shown(); val words = app.store.words.toMap(); ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals("counted once", words, app.store.words.toMap()); assertEquals("the same words after a turn of the phone", before, shown())
         tap("Another round"); assertTrue(has("दो-तीन बार कहिए")); tap("आगे")
@@ -87,5 +87,13 @@ class TogetherScreenTest {
         tap("Practise with someone"); shot("voice-start"); assertTrue(has("पढ़ना न चाहें")); tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("आपको पढ़ाना नहीं है"))
         tap("Start"); shot("voice-meet"); tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("तस्वीर पर उँगली रखिए"))
         repeat(4) { tap("आगे") }; tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("दिखाइए")); shot("voice-point"); assertEquals("only the helper's, so the learner isn't told the word", 0, ui.onAllNodesWithText("Listen", substring = false).fetchSemanticsNodes().size)
+    }
+
+    @Test fun anEverydaySituation() {
+        tap("Practise with someone"); assertFalse(has("Everyday situations")); tap("Some words"); tap("Everyday situations"); shot("strip-start"); tap("Start")
+        assertTrue(has("दरवाज़े पर मेहमान आया है।")); shot("strip-see"); repeat(4) { tap("आगे") }
+        assertTrue(has("Now tell the whole story")); assertEquals(4, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("strip-tell"); tap("आगे")
+        assertTrue(has("without looking")); assertEquals(0, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("Show the pictures"); assertEquals(4, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("आगे")
+        assertTrue(has("Well done")); assertTrue(has("Welcoming a guest")); assertTrue("$TOGETHER:strip:guest" in app.store.finished); shot("strip-end")
     }
 }

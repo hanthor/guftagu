@@ -4,6 +4,7 @@ import * as sound from './player.js'
 import * as voice from './voice.js'
 import * as off from './offline.js'
 import { watch } from './tube.js'
+import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
 const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
@@ -39,13 +40,55 @@ const button = (label, on, cls = '', pic) => h('button', { type: 'button', class
 const link = (label, to, cls = '', pic) => h('a', { class: 'button ' + cls, href: to }, pic && icon(pic), label)
 const out = (label, to) => h('a', { href: to, target: '_blank', rel: 'noopener noreferrer' }, label)
 const chip = (label, on, act, lang) => h('button', { type: 'button', class: 'chip', 'aria-pressed': String(on), onclick: act, lang }, label)
+const FEEDBACK_LABELS = {
+  wrong_word: k('Wrong word or script'), audio: k('Audio or playback issue'), unnatural: k('Unnatural Hindi or Urdu'),
+  too_hard: k('Too hard'), too_easy: k('Too easy'), broken: k("Something's broken"), like: k('Really helpful'), idea: k('Suggestion'),
+}
+/** Opens a lightweight voluntary feedback dialog for a public target. */
+function feedbackModal(target, onSent) {
+  if (!target) return
+  document.getElementById('feedback')?.remove()
+  const picked = new Set(), note = h('textarea', { maxlength: '1000', rows: '3', dir: 'auto' })
+  const send = h('button', { type: 'button', class: 'tonal', disabled: true }, tr('Send'))
+  const refresh = () => { send.disabled = picked.size === 0 && !note.value.trim() }
+  note.addEventListener('input', refresh)
+  const chips = h('div', { class: 'row' })
+  const drawChips = () => chips.replaceChildren(...FEEDBACK_TAGS.map(([wire]) => chip(tr(FEEDBACK_LABELS[wire]), picked.has(wire), () => {
+    if (picked.has(wire)) picked.delete(wire); else if (picked.size < 4) picked.add(wire)
+    drawChips(); refresh()
+  })))
+  drawChips()
+  const close = () => d.close()
+  const d = h('dialog', { id: 'feedback', 'aria-label': tr('Send feedback'), onclose: () => d.remove(), onclick: e => { if (e.target === d) close() } },
+    h('div', {}, h('h2', {}, tr('Send feedback')), chips, h('label', {}, tr('Anything else? (optional)'), note), quiet('Sent without your name or account. Leave out anything personal.')),
+    h('div', { class: 'foot' }, send, button(tr('Cancel'), close)))
+  send.addEventListener('click', async () => {
+    send.disabled = true
+    const s = web.settings()
+    const res = await submitFeedback({ kind: target.kind, target: target.target, tags: [...picked], note: note.value, phase: s.phase, spectrum: s.spectrum, app: app(), surface: 'web' })
+    close()
+    const msg = !res.ok
+      ? tr('Could not send right now. Saved to try again later.')
+      : res.queued
+        ? tr('Saved — will send when online.')
+        : tr('Thanks — your feedback was sent.')
+    const notes = document.querySelector('dialog[open] .notes')
+    if (notes) notes.replaceChildren(h('p', { class: 'quiet' }, msg))
+    else said(msg)
+    onSent?.(res)
+  })
+  document.body.append(d); d.showModal(); d.scrollTop = 0
+}
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
   const a = app(), ur = a === 'ur'; Object.assign(document.documentElement, { lang: a, dir: ur ? 'rtl' : 'ltr' })
   document.title = title === 'Guftagu' ? title : `${title} · ${NAME[a]}`
+  const fbTarget = heading !== false && web ? targetForPath(location.pathname, location.search) : null
+  const fbBtn = fbTarget && h('button', { type: 'button', class: 'icon', 'aria-label': tr('Send feedback'), onclick: () => feedbackModal(fbTarget) }, icon('feedback'))
+  const barTools = (fbBtn || tools) ? h('div', { class: 'tools' }, fbBtn, tools) : null
   const top = heading === false ? h('header', {}) : h('header', { class: 'top' }, h('div', { class: back ? '' : 'home' }, back && h('a', { class: 'button icon', href: back, 'aria-label': tr('Back'), onclick: e => { if (history.state?.inside) { e.preventDefault(); e.stopPropagation(); history.back() } } }, icon('back')),
-    back ? h('h1', { tabindex: -1 }, title) : heading, tools), progress != null && h('progress', { max: 100, value: progress, 'aria-label': tr('Progress') }))
+    back ? h('h1', { tabindex: -1 }, title) : heading, barTools), progress != null && h('progress', { max: 100, value: progress, 'aria-label': tr('Progress') }))
   root.replaceChildren(top, h('main', { class: 'page' }, body), bottom ? h('div', { class: 'bottom' }, h('div', {}, bottom)) : '')
 }
 /** Tells people who listen to the page where they are now. */
@@ -54,7 +97,7 @@ const LANG = { ur: 'ur', hi: 'hi', ro: 'hi-Latn' }
 /** A line in the scripts the learner has on. [mark] picks out a word in each; [split] sets every word apart, to be asked about or marked as it's said. */
 function scripts(line, { big, en = true, mark, split } = {}) {
   const s = web.settings(), box = h('div', { class: big ? 't big' : 't' })
-  const on = ['ur', 'hi', 'ro'].filter(x => s[x] && line[x]); if (!on.length) on.push(line.hi ? 'hi' : 'ur')
+  const on = (s.hindiFirst ? ['hi', 'ur', 'ro'] : ['ur', 'hi', 'ro']).filter(x => s[x] && line[x]); if (!on.length) on.push(line.hi ? 'hi' : 'ur')
   for (const x of on) {
     const text = line[x], at = mark?.[x]
     const part = (from, to) => split ? [...text.slice(from, to).matchAll(/\S+|\s+/g)].map(m => /\S/.test(m[0]) ? h('span', { class: 'w', 'data-s': x, 'data-at': from + m.index }, m[0]) : m[0]) : text.slice(from, to)
@@ -124,7 +167,7 @@ function welcome(step = 0) {
 }
 let fetching = null
 /** Has the Urdu and Hindi for the app's texts ready, if they're needed now. */
-async function tongues() { if (!web || words || app() === 'en') return; await (fetching ??= reading(A.urdu).then(t => { web.tongues(t); words = true }).finally(() => { fetching = null })) }
+async function tongues() { if (!web || words || app() === 'en') return; await (fetching ??= Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).finally(() => { fetching = null })) }
 function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("Guftagu couldn't load.")), h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => location.reload(), 'main')) }
 
 // ---- Home.
@@ -413,7 +456,7 @@ function teller(id, lines, { label = k('Play'), onEnd } = {}) {
   return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
 const ONLINE = k("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here.")
-const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
+const mute = () => !voice.can() && quiet("This browser has no Hindi or Urdu voice, so there's only the text. Phones usually have one.")
 const sends = () => voice.online() && quiet(ONLINE)
 // When the device's own voice gives up and only one that works online is left, that is said before it is used. Where all of a text is read, it stands under the button, and a reading lesson has its own place for it.
 voice.watch(p => {
@@ -495,7 +538,10 @@ function watchCard() { const all = web.watching(), n = all.filter(w => w.done).l
 function watching() {
   const all = web.watching()
   page({ title: tr('Videos for beginners') }, quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by."), h('h2', {}, tr('Next for you')), h('ul', { class: 'list' }, clipCard(web.toWatch())),
-    [[1, k('For the very start')], [2, k('A little harder')]].map(([l, t]) => [h('h2', {}, tr(t)), h('ul', { class: 'list' }, all.filter(w => w.level === l).map(clipCard))]))
+    PHASES.slice(0, 3).map(([num, title]) => {
+      const list = all.filter(w => w.phase === +num).sort((a, b) => (b.matches ? 1 : 0) - (a.matches ? 1 : 0))
+      return list.length > 0 && [h('h2', {}, tr('Phase %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(clipCard))]
+    }).filter(Boolean))
 }
 /** The credit that a story's licence asks for, with a link to the original. */
 function credit(c) {
@@ -640,7 +686,7 @@ function sheet(w, line, from) {
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
   const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
-    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Close'), close)))
+    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Send feedback'), () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) })), button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
   ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
   ask({ word: w.ur, known: web.known() }).then(found => {
@@ -836,7 +882,10 @@ function videos() {
   page({ title: tr('Clips from YouTube') }, h('h2', {}, tr('Learn from any video on YouTube')), quiet('Paste a link. Then keep the sentences you like.'),
     h('form', { class: 'panel', onsubmit: e => { e.preventDefault(); const l = web.video(text.value); if (l) go(`/videos?v=${l.id}&t=${l.at}`); else wrong.classList.remove('hide') } }, h('label', {}, tr('Link to a video'), text), wrong, h('button', { class: 'main' }, tr('Go to this video'))),
     scenes.length > 0 && [h('h2', {}, tr('Your clips')), h('ul', { class: 'list' }, scenes.map(c => h('li', {}, h('a', { class: 'card', href: `/videos?v=${c.video}&t=${Math.floor(c.from)}` }, h('b', {}, c.title), span(c), own(c.ask || c.note)))))],
-    h('ul', { class: 'list' }, web.shows().map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub))))))
+    PHASES.slice(3, 6).map(([num, title]) => {
+      const list = web.shows().filter(v => v.phase === +num).sort((a, b) => (b.matches ? 1 : 0) - (a.matches ? 1 : 0))
+      return list.length > 0 && [h('h2', {}, tr('Phase %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub)))))]
+    }).filter(Boolean))
 }
 /** One video. Nothing of it is asked for until the learner taps the button that says who will see it. */
 function video(id, at) {
@@ -900,6 +949,9 @@ function you() {
   }
   const kept = [...off.kept].filter(i => web.has(i)), size = kept.reduce((n, i) => n + web.row(i).bytes, 0), set = x => () => { web.show(x, !web.settings()[x]); again() }
   page({ title: tr('Settings') },
+    h('section', { class: 'panel' }, h('h3', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? '')),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Phase %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
+      h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.listenOnly, onchange: e => { web.listenOnly(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Listening-only start')), h('br'), h('span', { class: 'quiet' }, tr('Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.'))))),
     h('section', { class: 'panel' }, h('h3', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('How you speak of yourself')), me(() => {}), quiet('For what you say in conversations.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Show the words in')), h('div', { class: 'row' }, chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), !s.only && chip(tr('Roman'), s.ro, set('ro'))),
@@ -907,6 +959,14 @@ function you() {
     off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
       h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge')), file),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Send feedback')), quiet('Spot a typo, bad audio, or an idea? Tell us in a tap, with no account.'),
+      queuedFeedbackCount() > 0 && quiet('Saved — will send when online.'),
+      h('div', { class: 'row' }, button(tr('Send feedback'), () => feedbackModal({ kind: 'app', target: 'settings' }, () => again()), 'edge'),
+        (hasSentFeedback() || queuedFeedbackCount() > 0) && button(tr('Delete what I sent'), async () => {
+          const res = await deleteFeedback()
+          if (res.ok) { said(tr('What you sent has been deleted.')); again() }
+          else said(tr('Check the connection and try again.'))
+        }, 'danger'))),
     h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), quiet('Only a YouTube video you choose to play comes from someone else.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits()))
 }
 const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('The link may be old, or the recording may have been taken out.')), link(tr('Go to the start'), '/', 'main'))
@@ -949,7 +1009,10 @@ addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return
   e.preventDefault(); go(a.pathname + a.search)
 })
-for (const n of ['online', 'offline']) addEventListener(n, () => { if (web && !document.querySelector('dialog') && here() === '/' && web.settings().welcomed) home() })
+for (const n of ['online', 'offline']) addEventListener(n, () => {
+  if (n === 'online') flushFeedback().catch(() => {})
+  if (web && !document.querySelector('dialog') && here() === '/' && web.settings().welcomed) home()
+})
 addEventListener('storage', e => { if (e.key === SAVED && e.newValue && web) { try { web.restore(e.newValue) } catch { } } })   // practice in another tab
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e })
 history.scrollRestoration = 'manual'
@@ -972,7 +1035,7 @@ else loaded.then(route, e => { console.error(e); broken() })
 loaded.then(() => {
   // Once the page is up: simpler wordings for meanings, and the pages themselves for offline use.
   const later = window.requestIdleCallback || (f => setTimeout(f, 1500))
-  later(() => { if (!words) reading(A.urdu).then(t => { web.tongues(t); words = true }).catch(() => {}) })
+  later(() => { if (!words) Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).catch(() => {}) })
   if (!('serviceWorker' in navigator)) return
   let touched = false; addEventListener('pointerdown', () => { touched = true }, { once: true })
   navigator.serviceWorker.register('/sw.js').then(r => { if (r.waiting && navigator.serviceWorker.controller) { navigator.serviceWorker.addEventListener('controllerchange', () => { if (!touched) location.reload() }); r.waiting.postMessage('go') } }).catch(() => {})

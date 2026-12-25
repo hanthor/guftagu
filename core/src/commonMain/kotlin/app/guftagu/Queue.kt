@@ -15,14 +15,18 @@ object Queue {
      * Words in [kept], and clips in [scenes], come back from the day after, and share the day's new cards: up to three in four, so that the course still moves.
      */
     fun build(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, introducedToday: Int,
-              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0, kept: Map<String, Kept> = emptyMap(), scenes: Map<String, Scene> = emptyMap()): List<Card> {
+              newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0, kept: Map<String, Kept> = emptyMap(), scenes: Map<String, Scene> = emptyMap(),
+              phase: Int = 0, speakPhase: Int = 0, listenOnly: Boolean = false, spectrum: Int = -1): List<Card> {
+        val suppressSpeak = listenOnly || (phase in 1..2 && speakPhase in 0..2 && phase != 0)
         val due = memory.filter { it.value.due <= today }.entries
             .sortedBy { Fsrs.recall(it.value, today) }
             .mapNotNull { (k, _) ->
+                val mode = Mode.entries.first { it.tag == k.substringAfter(':') }
+                if (suppressSpeak && mode == Mode.SPEAK) return@mapNotNull null
                 val p = k.substringBefore(':').let { content.phrases[it] ?: kept[it]?.phrase ?: scenes[it]?.phrase } ?: return@mapNotNull null
-                Card(p, Mode.entries.first { it.tag == k.substringAfter(':') }, false)
+                Card(p, mode, false)
             }
-        val opened = memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
+        val opened = if (suppressSpeak) emptyList() else memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
             val p = content.phrases[k.substringBefore(':')] ?: return@mapNotNull null
             Card(p, Mode.SPEAK, false).takeIf { it.key !in memory }
         }
@@ -31,18 +35,26 @@ object Queue {
             .filter { c -> Mode.entries.none { m -> m != c.mode && memory["${c.phrase.id}:${m.tag}"]?.last == today } }
             .take(MAX_REVIEWS).shuffled(random)
         val room = (newPerDay - introducedToday).coerceAtLeast(0)
-        val phrases = newPhrases(content, memory, playedDialogues, unit, level).take(room)
+        val phrases = if (phase == 1) emptyList() else newPhrases(content, memory, playedDialogues, unit, level, phase, spectrum).take(room)
         val own = kept.values.map { it.day to Card(it.phrase, Mode.WORD, true) } + scenes.values.map { it.day to Card(it.phrase, Mode.SCENE, true) }
         val words = own.filter { (day, c) -> c.key !in memory && day < today }.sortedWith(compareBy({ it.first }, { it.second.phrase.id })).map { it.second }.take(maxOf((room * 3 + 3) / 4, room - phrases.size))
         return weave(reviews, words + phrases.take(room - words.size).map { Card(it, Mode.LISTEN, true) })
     }
 
-    /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. */
-    fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, unit: String = "", level: Int = 0): List<Phrase> {
-        fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory }
+    /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. When [phase] is set (2..6), filters by phase and [spectrum]. */
+    fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, unit: String = "", level: Int = 0, phase: Int = 0, spectrum: Int = -1): List<Phrase> {
+        fun fits(p: Phrase): Boolean {
+            if (phase in 1..6 && Curriculum.phrasePhase(p, content.common) > phase) return false
+            if (spectrum in 0..4 && spectrum !in Curriculum.phraseRegister(p.deck)) return false
+            return true
+        }
+        fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory && fits(it) }
         val talk = unseen(playedDialogues.flatMap { content.talkPhrases[it].orEmpty() })
         val rest = content.course.sortedBy { it.id != unit }.flatMap { u ->
-            if (level in 1..2) return@flatMap unseen(u.phrases.mapNotNull { content.phrases[it] }).sortedBy { p -> Content.words(p.line.forSpeaker(false).ur).maxOfOrNull { content.common[it] ?: content.common.size } ?: 0 }
+            if (phase == 2 || level in 1..2) {
+                return@flatMap unseen(u.phrases.mapNotNull { content.phrases[it] })
+                    .sortedWith(compareBy({ it.deck != "survival" }, { Curriculum.phraseMaxRank(it, content.common) }))
+            }
             val lists = unseen(u.phrases.mapNotNull { content.phrases[it] }).groupBy { it.deck }.values
             (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
         }

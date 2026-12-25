@@ -16,6 +16,18 @@ object Times {
         return buildList { row.forEach { c -> at += c - '0'; if (c != '~') add(at * STEP) } }
     }
 
+    /** Packs word start times (in seconds from segment start) into the compact format read by [read]. */
+    fun pack(starts: List<Float>): String = buildString {
+        var prevSteps = 0
+        starts.forEach { t ->
+            val steps = kotlin.math.round(t.coerceAtLeast(0f) / STEP).toInt()
+            var delta = (steps - prevSteps).coerceAtLeast(0)
+            prevSteps += delta
+            while (delta > LONG) { append('~'); delta -= LONG }
+            append(('0'.code + delta).toChar())
+        }
+    }
+
     fun parse(text: String): Map<String, List<String>> = buildMap {
         var rows = mutableListOf<String>()
         text.trimEnd('\n').lines().forEach { l -> if (l.startsWith("#")) { rows = mutableListOf(); put(l.drop(1), rows) } else rows += l }

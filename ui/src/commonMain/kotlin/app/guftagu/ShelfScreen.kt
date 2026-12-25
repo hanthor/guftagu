@@ -10,11 +10,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library, env.store)
+private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library + env.privateLibrary.clips, env.store)
 
 /** The way in to the shelf, once there's something on it. */
 @Composable fun ShelfEntry(env: Env, open: (String) -> Unit) {
-    val n = remember(env.library, env.store.finished.toMap()) { shelved(env).size }
+    val n = remember(env.library, env.privateLibrary.clips.size, env.store.finished.toMap()) { shelved(env).size }
     if (n >= Shelf.FEWEST) Entry("Your listening shelf", null, tr("What you've already worked through, one after another"), false) { open("shelf") }
 }
 
@@ -34,7 +34,7 @@ private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library, env.st
     if (mix.isEmpty()) { Page("Your listening shelf", env) { Quiet(if (env.packs.loaded) "Nothing is here yet. Finish a few recordings first." else "One moment…") }; return }
     val now = run.clip.takeIf { run.list == mix && !run.over }
     Page("Your listening shelf", env, bottom = {
-        if (now == null) Primary(if (run.over) "Play them again" else "Start listening", Icons.Filled.PlayArrow) { play { run.start(mix) } }
+        if (now == null) Primary(if (run.over) "Play them again" else "Start listening", Icons.Filled.PlayArrow) { s.finish("shelf"); play { run.start(mix) } }
         else {
             Primary(if (run.on) "Pause" else "Carry on") { if (run.on) run.pause() else play(run::play) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -86,7 +86,7 @@ import kotlinx.coroutines.delay
                 Quiet(if (listen) "Did you understand it?" else "Could you say it, or something as good?")
                 Grades(env, card, grade)
             }
-        }) {
+        }, feedback = FeedbackTarget("phrase", card.phrase.id)) {
             Panel {
                 if (listen) {
                     Quiet(if (voice) "Listen. What does it mean?" else "Read it aloud. What does it mean?")
@@ -244,7 +244,7 @@ import kotlinx.coroutines.delay
         when (stage) {
             0 -> {
                 if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
-                Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
+                if (s.settings.showUr) Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
                 OutlinedButton({ env.speaker.sayAll(st.lines, slow = true) }, Modifier.fillMaxWidth()) { Text(tr("Play slowly")) }

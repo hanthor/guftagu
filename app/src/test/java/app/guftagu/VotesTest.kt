@@ -31,7 +31,7 @@ class VotesTest {
     @Before fun start() {
         slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.post.send = { url, body -> asked += url to body; code to if (url.endsWith("summary")) summary else "{}" }
-        tap("Comfortable"); repeat(4) { tap("Next") }; tap("No, don't share"); tap("Start")
+        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
     }
     private fun tap(text: String) { val n = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -100,7 +100,7 @@ class VotesTest {
     /** With No English, every new text has both scripts and no Latin letters. */
     @Test fun noEnglish() {
         ui.runOnUiThread { app.votesAt = "https://votes.test"; app.store.update { it.copy(urduOnly = true) } }; two(); ui.waitForIdle()
-        fun hi(en: String) = app.words.find(en, app.store.settings.appInHi) ?: error("No Urdu for $en")
+        fun hi(en: String) = app.words.find(en, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: error("No Urdu for $en")
         fun look(name: String) { ui.waitForIdle(); ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.forEach { assertFalse("$name shows ${it.text}", Regex("[A-Za-z]").containsMatchIn(it.text)) }; shot("only-$name") }
         fun go(en: String) = tap(hi(en))
         go("Library"); go("Real voices"); go("And then what happened"); go("Mastering fear"); go("Something's wrong with this one"); look("faults"); go("Cancel"); go("Skip ahead"); go("Answer the questions")
@@ -109,10 +109,67 @@ class VotesTest {
         back(); go("Progress"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
     }
 
-    /** Asked at the start: nothing is ticked, Start waits for an answer, and a yes comes only after seeing what is sent. */
+    /** Opt-out at the start: Start is enabled right away, full details open from "See what is sent", and votes only begin after Start. */
     @Test fun askedInTheWelcome() {
-        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Comfortable"); repeat(4) { tap("Next") }; shot("welcome")
-        ui.onNode(hasText("Start") and hasClickAction()).assertIsNotEnabled(); tap("Yes, share"); assertTrue(has("From now on, for each recording you hear")); shot("welcome-sent"); tap("No, thank you")
-        ui.onNode(hasText("Start") and hasClickAction()).assertIsNotEnabled(); assertFalse(app.post.votes.on); tap("Yes, share"); tap("Yes, send them"); assertFalse("only from Start on", app.post.votes.on); tap("Start"); until { app.post.votes.on }
+        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); shot("welcome")
+        ui.onNode(hasText("Start") and hasClickAction()).assertIsEnabled()
+        assertFalse(app.post.votes.on)
+        tap("See what is sent"); assertTrue(has("From now on, for each recording you hear")); shot("welcome-sent"); tap("No, thank you")
+        assertFalse(app.post.votes.on)
+        tap("Yes, share"); assertFalse("only from Start on", app.post.votes.on)
+        tap("Start"); until { app.post.votes.on }
+    }
+
+    /** Leaving the default on enables votes on Start; turning votes off still lets learners send feedback on any public recording. */
+    @Test fun optOutDefaultAndFeedbackRegardlessOfSetting() {
+        val scenario = ui.activityRule.scenario
+        app.store.update { Settings() }
+        scenario.recreate(); ui.waitForIdle()
+        ui.runOnUiThread { app.votesAt = "https://votes.test" }
+        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next")
+        tap("Start"); until { app.post.votes.on }
+
+        tap("Progress")
+        ui.onNodeWithText("Vote on the recordings").performScrollTo().performClick(); ui.waitForIdle()
+        assertFalse(app.post.votes.on)
+
+        tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear")
+        ui.onNodeWithContentDescription("Send feedback").performClick(); ui.waitForIdle()
+        tap("Audio or playback issue")
+        ui.onNode(hasSetTextAction()).performScrollTo().performTextInput("Quiet voice")
+        ui.onNode(hasText("Send") and hasClickAction()).performClick(); ui.waitForIdle()
+        until { asked.any { it.first == "https://votes.test/feedback" } }
+        val req = asked.first { it.first == "https://votes.test/feedback" }
+        assertTrue(req.second!!.contains("\"kind\":\"clip\""))
+        assertTrue(req.second!!.contains("\"target\":\"dar\""))
+        assertTrue(req.second!!.contains("\"tags\":[\"audio\"]"))
+        assertTrue(req.second!!.contains("\"note\":\"Quiet voice\""))
+        assertFalse(app.post.votes.on)
+    }
+
+    /** Voluntary feedback posts without turning recording votes on, and works with zero Latin letters under No English. */
+    @Test fun feedbackSendsWithoutVotesAndInNoEnglish() {
+        ui.runOnUiThread { app.votesAt = "https://votes.test" }
+        assertFalse(app.post.votes.on)
+        tap("Progress")
+        ui.onAllNodes(hasText("Send feedback") and hasClickAction()).onFirst().run { performScrollTo(); performClick() }; ui.waitForIdle()
+        tap("Suggestion")
+        ui.onNode(hasSetTextAction()).performScrollTo().performTextInput("Nice app")
+        ui.onNode(hasText("Send") and hasClickAction()).performClick(); ui.waitForIdle()
+        until { asked.any { it.first.endsWith("/feedback") } }
+        assertFalse("feedback must not enable recording votes", app.post.votes.on)
+        val req = asked.first { it.first.endsWith("/feedback") }
+        assertEquals("https://votes.test/feedback", req.first)
+        assertTrue(req.second!!.contains("\"tags\":[\"idea\"]"))
+        assertTrue(req.second!!.contains("\"note\":\"Nice app\""))
+
+        // Under No English, the feedback dialog shows zero Latin letters.
+        ui.runOnUiThread { app.store.update { it.copy(urduOnly = true) } }; ui.waitForIdle()
+        fun ur(en: String) = app.words.find(en, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: error("No Urdu for $en")
+        ui.onAllNodes(hasText(ur("Send feedback")) and hasClickAction()).onFirst().run { performScrollTo(); performClick() }; ui.waitForIdle()
+        ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()
+            .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }
+            .forEach { assertFalse("feedback No English shows ${it.text}", Regex("[A-Za-z]").containsMatchIn(it.text)) }
+        tap(ur("Cancel"))
     }
 }
