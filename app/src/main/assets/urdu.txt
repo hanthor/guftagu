@@ -765,6 +765,7 @@ Cooking | کھانا پکانا | खाना पकाना
 Travel | سفر | सफ़र
 Daily life | روزمرہ | रोज़मर्रा
 My district | میرا ضلع | मेरा ज़िला
+Describing pictures | تصویر کا حال | तस्वीर का हाल
 Things people bought | خریداری کے تجربے | ख़रीदारी के तजुर्बे
 The Urdu language | اردو زبان | उर्दू ज़बान
 General knowledge | عام معلومات | आम मालूमात

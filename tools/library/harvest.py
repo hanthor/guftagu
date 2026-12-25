@@ -2,6 +2,7 @@
 """Turns a speech dataset into Guftagu packs: picks good recordings, trims and compresses them, and writes one zip per pack.
 
   harvest.py indicvoices <folder> --model m.pickle --pack lucknow --title Lucknow --state "Uttar Pradesh" --district Lucknow --out dist
+  harvest.py vaani <parquet file or folder> --nastaliq n.pickle ...   the same for Project Vaani's Hindi set, downloaded first (needs pyarrow)
   harvest.py retext <model.pickle> <pack.zip>...     harvest.py catalog <folder of packs> [<catalog.json> <base address>]
   harvest.py fetch <archive> | harvest.py survey found.tsv
   harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
@@ -9,7 +10,7 @@
 With "-" the archive is read as a stream and only chosen recordings touch the disk, so size is no obstacle.
 To add a dataset, write a reader like indicvoices() that yields Recording objects. The rest is shared.
 """
-import argparse, collections, hashlib, http.client, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time, unicodedata, urllib.request, wave, zipfile
+import argparse, collections, glob, hashlib, http.client, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time, unicodedata, urllib.request, wave, zipfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,6 +18,9 @@ import caf, coverage, devanagari, nastaliq, titles
 
 FORMAT = 1
 MAX_BYTES = 45_000_000
+CREDITS = {'indicvoices': ('IndicVoices by AI4Bharat', 'https://huggingface.co/datasets/ai4bharat/IndicVoices'),
+           'vaani': ('Project Vaani by IISc and ARTPARK', 'https://huggingface.co/datasets/ARTPARK-IISc/Vaani')}
+VAANI_COLUMNS = ['audio', 'language', 'speakerID', 'gender', 'state', 'district', 'transcript', 'referenceImage', 'UtteranceSequenceID']
 Recording = collections.namedtuple('Recording', 'id wavs seconds segments topic prompt state district gender age roles')
 # segments: [(start, end, side, urdu, devanagari)], in seconds; devanagari is blank where it has to be made. wavs: one file, or one per side of a call.
 
@@ -120,6 +124,53 @@ def indicvoices(src, sound=True):
         if r: yield r
         elif src == '-' and sound: forget(wavs)
 
+def tidy_vaani(t):
+    # "word {correction}" takes the correction; braces in Latin letters only gloss an English word. A dash marks a broken-off sentence.
+    t = re.sub(r'[^\s{}]+\s*\{([^{}]*[\u0900-\u097f][^{}]*)\}', r'\1', t)
+    return tidy_hindi(re.sub('[–—]', ' ', t))
+
+def pcm(sound):
+    """The samples of one utterance as 16-bit mono at 16 kHz; ffmpeg converts whatever isn't so already."""
+    try:
+        with wave.open(io.BytesIO(sound)) as w:
+            if (w.getnchannels(), w.getsampwidth(), w.getframerate()) == (1, 2, 16000): return w.readframes(w.getnframes())
+    except (wave.Error, EOFError): pass
+    return subprocess.run(FFMPEG + ['-i', 'pipe:0', '-ac', '1', '-ar', '16000', '-f', 's16le', 'pipe:1'], input=sound, capture_output=True, check=True).stdout
+
+def vaani_rows(src):
+    """The rows of a downloaded parquet file, or of every one under a folder."""
+    import pyarrow.parquet   # only needed here
+    files = sorted(glob.glob(os.path.join(src, '**', '*.parquet'), recursive=True)) if os.path.isdir(src) else [src]
+    for f in files:
+        for batch in pyarrow.parquet.ParquetFile(f).iter_batches(batch_size=64, columns=VAANI_COLUMNS): yield from batch.to_pylist()
+
+def vaani(rows, keep):
+    """Yields recordings from Project Vaani: what one speaker said about one picture. [keep] takes a state and a district."""
+    if not NASTALIQ: raise SystemExit('Hindi recordings need --nastaliq.')
+    tmp = tempfile.mkdtemp(); pictures = {}
+    for i, d in enumerate(rows):
+        state, district = (re.sub('(?<=[a-z])(?=[A-Z])', ' ', d[k] or '') for k in ('state', 'district'))
+        if d['language'] != 'Hindi' or not keep(state, district): continue
+        path = f'{tmp}/{i}'   # the sound waits on disk, as a picture's utterances may be far apart
+        with open(path, 'wb') as o: o.write(d['audio']['bytes'])
+        pictures.setdefault((d['speakerID'], d['referenceImage']), []).append((d['UtteranceSequenceID'], path, d['transcript'] or '', state, district, d['gender']))
+    for n, ((speaker, picture), said) in enumerate(pictures.items()):
+        said.sort()
+        _, _, _, state, district, gender = said[0]; gender = {'Male':'Man', 'Female':'Woman'}.get(gender)
+        hindi = [tidy_vaani(s[2]) for s in said]
+        # Sound without its words would teach wrongly, and the app names every speaker.
+        if not gender or not all(hindi) or NASTALIQ.text(' '.join(hindi))[1] > 0.06: continue
+        sounds = []; segments = []; at = 0
+        for s, h in zip(said, hindi):
+            with open(s[1], 'rb') as f: sounds.append(pcm(f.read()))
+            end = at + len(sounds[-1]) / 32000
+            segments.append((at, end, 0, NASTALIQ.text(h)[0], h)); at = end
+        if sum(len(re.findall('unintelligible|inaudible|UNKNOWN_SEGMENT', s[2])) for s in said) > 2 + at / 40: continue
+        path = f'{tmp}/{n}.wav'
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(b''.join(sounds))
+        yield Recording(f'vaani_{speaker}_{picture}', [path], at, segments, 'Describing pictures', '', state, district, gender, '', [])
+
 def loudness(path):
     """(signal-to-noise estimate in dB, share of clipped samples, level of the speech in dB)"""
     with wave.open(path) as w:
@@ -168,7 +219,7 @@ def encode(r, out):
 def step(sec): return 1 if sec < 15 else 2 if sec < 35 else 3 if sec < 70 else 4 if sec < 100 else 5 if sec < 125 else 6
 
 def block(r, a, z, model):
-    who = 'Two people' if r.roles else f'{r.gender}, {r.age}'
+    who = 'Two people' if r.roles else ', '.join(x for x in (r.gender, r.age) if x)
     ident = 'x' + hashlib.sha1(r.id.encode()).hexdigest()[:10]
     lines = [f'# {ident} | {step(z - a)} | {r.topic} | {r.district} | {who} | {z - a:.1f}' + ''.join(f' | {x}' for x in r.roles)]
     unknown = 0
@@ -293,7 +344,7 @@ def solid(r):
         runs[-1].append(s)
     return r._replace(segments=max(runs, key=lambda x: x[-1][1] - x[0][0] if x else 0))
 
-def write(clips, pack, title, nastaliq_made, out):
+def write(clips, pack, title, nastaliq_made, out, dataset='indicvoices'):
     """Writes clips, each (seconds, id, text, sound file), as one pack, or several if it would be too big."""
     clips.sort(); parts = [[]]; size = 0
     for c in clips:
@@ -301,11 +352,12 @@ def write(clips, pack, title, nastaliq_made, out):
         if size + n > MAX_BYTES: parts.append([]); size = 0
         parts[-1].append(c); size += n
     os.makedirs(out, exist_ok=True)
+    credit, source = CREDITS[dataset]; joined = 'Utterances about one picture joined. ' if dataset == 'vaani' else ''
     for i, part in enumerate(parts):
         ident = pack + (f'-{i+1}' if len(parts) > 1 else ''); path = f'{out}/{ident}.zip'
         info = {'format': FORMAT, 'id': ident, 'version': 1, 'title': title, 'clips': len(part), 'minutes': round(sum(c[0] for c in part) / 60),
-                'credit': 'IndicVoices by AI4Bharat', 'source': 'https://huggingface.co/datasets/ai4bharat/IndicVoices', 'licence': 'CC BY 4.0', 'licenceUrl': 'https://creativecommons.org/licenses/by/4.0/',
-                'changes': 'Shortened, cleaned of noise and compressed. ' + ('Urdu script' if nastaliq_made else 'Devanagari') + ' made by machine.'}
+                'credit': credit, 'source': source, 'licence': 'CC BY 4.0', 'licenceUrl': 'https://creativecommons.org/licenses/by/4.0/',
+                'changes': joined + 'Shortened, cleaned of noise and compressed. ' + ('Urdu script' if nastaliq_made else 'Devanagari') + ' made by machine.'}
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as zf:
             zf.writestr('pack.json', json.dumps(info, ensure_ascii=False, indent=1)); zf.writestr('clips.txt', '\n'.join(c[2] for c in part) + '\n')
             for c in part: zf.write(c[3], c[1] + os.path.splitext(c[3])[1])
@@ -320,7 +372,7 @@ def main():
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
     if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])
     ap = argparse.ArgumentParser(); add = ap.add_argument
-    add('dataset', choices=['indicvoices']); add('source'); add('--model', required=True); add('--pack', required=True); add('--title', required=True)
+    add('dataset', choices=list(CREDITS)); add('source'); add('--model', required=True); add('--pack', required=True); add('--title', required=True)
     add('--state', action='append'); add('--district', action='append'); add('--not-district', action='append', default=[]); add('--unit', action='append', help='only topics of this unit of the course; repeat for more'); add('--limit', type=int, default=200); add('--per-topic', type=int, default=40); add('--out', default='dist')
     add('--nastaliq', help='model from nastaliq.py, for recordings filed as Hindi')
     add('--skip', default='', help='file of recording ids to leave out, one per line')
@@ -330,7 +382,10 @@ def main():
     want = {t for u in coverage.units() if u['id'] in o.unit for t in u['topics']} if o.unit else None
     skip = set(open(o.skip).read().split()) if o.skip else set()
     lengths = [14, 30, 0, 0, 30, 0]   # a ladder needs short rungs, so some recordings give only their opening
-    for r in indicvoices(o.source):
+    if o.dataset == 'vaani':
+        found = vaani(vaani_rows(o.source), lambda state, district: (not o.state or state in o.state) and (not o.district or district in o.district) and district not in o.not_district)
+    else: found = indicvoices(o.source)
+    for r in found:
         if len(chosen) >= o.limit: break
         if o.state and r.state not in o.state or o.district and r.district not in o.district or r.district in o.not_district or r.id in skip or want is not None and r.topic not in want:
             if o.source == '-': [os.remove(w) for w in r.wavs]
@@ -365,7 +420,7 @@ def main():
         ident, text, unknown = block(r, a, z, model)
         if unknown > 0.12: why['too many unknown words'] += 1; continue
         clips.append((z - a, ident, text, f))
-    write(clips, o.pack, o.title, bool(o.nastaliq), o.out)
+    write(clips, o.pack, o.title, bool(o.nastaliq), o.out, o.dataset)
     print('topics', dict(topics)); print('passed over', dict(why))
 
 if __name__ == '__main__': main()
