@@ -50,7 +50,7 @@ You need Node 22 and a free Cloudflare account. All of this is typed in this fol
 
 `npm test` checks it on made-up learners whose ability is known. They answer just as the model assumes, so real answers will do less well. The steps of the scale and the weights are set by hand; once there are some thousands of votes, estimate them.
 
-Recordings whose answers don't follow ability are named in the Worker's log. Listen to those: they are more likely faulty or confusing than hard.
+Recordings whose answers don't follow ability keep the difficulty they were measured at, and are named in the Worker's log. Listen to those: they are more likely faulty or confusing than hard.
 
 ## Checking what people reported
 

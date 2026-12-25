@@ -136,9 +136,10 @@ async function difficulty(env) {
   let found = kept ? JSON.parse(kept.body) : {};
   try {
     const steps = fit(env.DB, today(), AGREE); const rows = (await env.DB.batch(steps)).at(-3).results;
-    const odd = rows.filter((r) => r.n >= 8 && r.odd > 1.8).map((r) => r.recording);
-    if (odd.length) console.warn(JSON.stringify({ message: 'answers that do not follow ability; listen to these', odd: odd.slice(0, 20) }));
-    found = Object.fromEntries(rows.map((r) => [r.recording, [Math.round(r.moved * 100), r.n]]));
+    const odd = new Set(rows.filter((r) => r.n >= 8 && r.odd > 1.8).map((r) => r.recording));
+    if (odd.size) console.warn(JSON.stringify({ message: 'answers that do not follow ability; listen to these', odd: [...odd].slice(0, 20) }));
+    // What doesn't follow ability is confusing or faulty more than hard, so it stays as it was measured.
+    found = Object.fromEntries(rows.map((r) => [r.recording, [odd.has(r.recording) ? 0 : Math.round(r.moved * 100), r.n]]));
   } catch (e) { console.error(JSON.stringify({ message: 'scale failed', error: e instanceof Error ? e.message : String(e) })); }
   // Kept even after a failure, so that it is tried once a day and the totals still go out.
   await env.DB.prepare('INSERT INTO fitted (one, day, body) VALUES (1, ?1, ?2) ON CONFLICT (one) DO UPDATE SET day = ?1, body = ?2').bind(today(), JSON.stringify(found)).run();

@@ -80,6 +80,16 @@ test('answers at random look odd, and a few votes move little', async () => {
   const f = await found(); assert.ok(f[x.id].odd > 1.8, `odd ${f[x.id].odd}`); assert.ok(Object.values(f).filter((r) => r.n >= 8 && r.odd > 1.8).length <= 3); assert.ok(Math.abs(f[y.id].moved) < 1);
 });
 
+test('a recording whose answers do not follow ability keeps its measured difficulty', async () => {
+  await live({ people: 60, each: 30, clips: 60 }); const used = new Set(Object.keys(await found())); const x = all.find((c) => !used.has(c.id) && c.start > 1 && c.start < 2);
+  const order = (await db.prepare("SELECT phone FROM votes GROUP BY phone ORDER BY AVG((felt = 'easy') - (felt = 'hard'))").all()).results.map((r) => r.phone);
+  // Those who do well elsewhere fail here, and the others don't; more say hard than easy, so counted as usual it would move.
+  await put(order.map((p, i) => [p, x.id, i < 20 ? 'easy' : 'hard', 1, 2, 1, 2]));
+  const fitted = (await found())[x.id]; assert.ok(fitted.odd > 1.8 && Math.abs(fitted.moved) > 0.1, `odd ${fitted.odd}, moved ${fitted.moved}`);
+  const { hard } = await (await server.fetch('https://votes.test/summary', { headers: { 'cf-connecting-ip': '10.0.0.2' } })).json();
+  assert.deepEqual(hard[x.id], [0, 60]); assert.ok(Object.values(hard).some(([m]) => m !== 0), 'the others still move');
+});
+
 test('nothing about a learner is left behind, new phones wait a day, and the totals carry the result', async () => {
   await live({ people: 20, each: 10, clips: 20 }); const get = async () => (await (await server.fetch('https://votes.test/summary', { headers: { 'cf-connecting-ip': '10.0.0.1' } })).json());
   const { hard, format } = await get(); assert.equal(format, 1); assert.ok(Object.keys(hard).length > 10); assert.ok(Object.values(hard).every(([m, n]) => Number.isInteger(m) && n >= 3));
