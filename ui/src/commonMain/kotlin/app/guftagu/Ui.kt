@@ -73,6 +73,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     /** Whether the phone has a page for reminders; see [Practice]. */
     var reminders = false
     val settings get() = store.settings
+    /** Whether the language has a course. Without one, the screens show only what works with recordings and word help. */
+    val course get() = content.language.course
     /** Installed recordings, less the places turned off and the ones reported as faulty, here or by enough other listeners. */
     val library get() = packs.heard(settings, store.away)
     /** The app's own recordings, less the ones reported as faulty. */
@@ -86,10 +88,12 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     fun answered() { speaker.stop(); clips.stop(); asked.removeLastOrNull() }
     /** The instruction for this screen, to hear or read again. */
     var told by mutableStateOf<Line?>(null)
-    val teaching get() = settings.teacher && speaker.audible
+    val teaching get() = course && settings.teacher && speaker.audible
 
     /** Keeps the instruction for [moment] to hand. It is spoken only where it introduces a kind of practice, and then only once ever. [then] runs afterwards, or at once in silence. */
     fun teach(moment: String, then: (() -> Unit)? = null) {
+        // The teacher's lines are written for a course.
+        if (!course) { then?.invoke(); return }
         val line = you(content.teacher.getValue(moment))
         told = line
         if (teaching && moment in INTRODUCTIONS && moment !in settings.taught) {

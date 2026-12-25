@@ -241,6 +241,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
 }
 
 @Composable fun Today(env: Env, modifier: Modifier, open: (String) -> Unit) {
+    if (!env.course) { RecordingsToday(env, modifier, open); return }
     val s = env.store
     val c = env.content
     val list = tasks(env); val unit = remember(env.library, s.finished.toMap(), s.memory.toMap(), s.settings) { Course.now(c, env.library, s) }
@@ -296,6 +297,21 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         if (left.isEmpty()) ShelfEntry(env, open)
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
         Quiet("Want more? Everything is in the Library.")
+    }
+}
+
+/** Today without a course: the cards waiting in Recall, and recordings to hear next. */
+@Composable private fun RecordingsToday(env: Env, modifier: Modifier, open: (String) -> Unit) {
+    val s = env.store
+    Tab(modifier) {
+        Text(tr("Today"), style = MaterialTheme.typography.headlineMedium)
+        Week(s)
+        if (env.downloads.running) DownloadBar(env, open)
+        val queue = Guide.queue(env.content, s); val new = queue.count { it.isNew }
+        if (queue.isNotEmpty()) Entry("Recall", null, tr("%d to review, %d new", queue.size - new, new), false) { open("review") }
+        val aim = remember(env.library, s.finished.toMap()) { env.aim }
+        upNext(env, about(env, ""), aim).forEach { Voice(env, it, open, aim) }
+        ShelfEntry(env, open)
     }
 }
 
@@ -364,7 +380,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             if (s.kept.isNotEmpty()) Fact("Words kept", "${s.kept.size}")
             Fact("Remembered at review", if (reviews == 0) "No reviews yet" else "${month.sumOf { it.passed } * 100 / reviews}%")
         }
-        Panel {
+        if (env.course) Panel {
             val total = env.content.phrases.size
             fun strong(m: Mode) = s.memory.count { it.key.endsWith(":${m.tag}") && it.value.stability >= 21 }
             Bar("Phrases met", s.memory.keys.count { it.endsWith(":L") }, total)
@@ -385,15 +401,16 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             }
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
-        Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
+        if (env.course) Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         Panel {
             UrduOnlySwitch(s)
-            TeacherSwitch(env)
+            if (env.course) TeacherSwitch(env)
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
-            ReadsPicker(env)
-            Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s)
+            if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
             Text(tr("New phrases and words a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
+            // The choice is between the Hindi voice and the Urdu one.
+            if (env.course) {
             Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
@@ -401,6 +418,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Quiet(when (env.speaker.voice) { Voice.URDU -> "Using the phone's Urdu voice."; Voice.HINDI -> "Using the phone's Hindi voice."; Voice.LOADING -> "Looking for voices…"; Voice.NONE -> "No Urdu or Hindi voice installed." })
             Quiet("The Hindi voice usually pronounces better, even Urdu words.")
             if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
+            }
         }
         if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
         Panel {
@@ -423,7 +441,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Quiet("No account, no ads of our own and no tracking. The full policy opens in your browser.")
             TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
         }
-        Panel {
+        if (env.course) Panel {
             Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
             if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
             else Text(buildAnnotatedString {

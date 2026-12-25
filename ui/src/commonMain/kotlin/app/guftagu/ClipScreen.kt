@@ -90,7 +90,7 @@ fun help(s: Stop) = when (s) {
     var plays by remember { mutableIntStateOf(0) }
     val ask = remember { Quality.ask(s, clip.id, env.content.doubts) }
     val last = remember { s.heard[clip.id]?.felt }
-    val why = remember { if ("clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
+    val why = remember { if (!env.course || "clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 

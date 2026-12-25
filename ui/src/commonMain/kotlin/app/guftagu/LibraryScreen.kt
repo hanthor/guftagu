@@ -121,6 +121,11 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
 
+/** Up to three recordings from [all] to hear next. */
+internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) Course.ahead(Course.plan(env.content, env.library, env.store).clip, all, aim, env.store)
+    // [Course.plan] needs a course's conversations and stories.
+    else Course.next(all.filter { !it.held && "clip:${it.id}" !in env.store.finished }, aim).take(3)
+
 /** The way in to every recording: what to hear next, the themes, and getting more. */
 @Composable fun Voices(env: Env, open: (String) -> Unit) {
     val s = env.store; val d = env.downloads
@@ -138,14 +143,17 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         }
     }
     val aim = remember(env.library, s.finished.toMap()) { env.aim }
-    val next = Course.ahead(Course.plan(env.content, env.library, s).clip, all, aim, s)
+    val next = upNext(env, all, aim)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim, pictured = true) }
-    if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
+    if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     ShelfEntry(env, open)
+    // Themes are the course's units.
+    if (env.course) {
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Tiles((env.content.course.map { it.id to it.title } + (Course.OTHER to "Everything else")).map { (id, title) -> Triple(id, title, about(env, id)) }.filter { it.third.isNotEmpty() }) { (id, title, list), m ->
         Tile(env, "theme:$id", title, null, count(list.size) + list.count(::heard).let { if (it == 0) "" else " · " + tr("%d heard", it) }, list.all(::heard), m) { open("library:$id") }
+    }
     }
     Entry("All recordings", null, amount(all.size, minutes(all)), false) { open("library") }
     val hidden = (env.content.clips + env.packs.clips).filter { it.id in s.hidden }
@@ -170,8 +178,8 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val library = env.library; val built = env.clipsBuiltIn
     val all = remember(library, built, theme) { about(env, theme) }
     val home = remember(env.packs.installed) { env.packs.installed.flatMap { p -> p.clips.map { it.id to p.title } }.toMap() }
-    // The app's own recordings are all from Lucknow.
-    fun from(c: Clip) = home[c.id] ?: "Lucknow"
+    // The app's own recordings are all from Lucknow; another language's are from the first place in its settings.
+    fun from(c: Clip) = home[c.id] ?: if (env.course) "Lucknow" else env.content.language.places.first()
     val finished = env.store.finished.keys.toSet()
     val aim = remember(library, finished) { env.aim }
     // Nothing is read through until somebody searches. It's all read once, whichever theme is open.
