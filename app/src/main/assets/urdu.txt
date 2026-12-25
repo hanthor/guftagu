@@ -1939,3 +1939,7 @@ All the conversations | سب بات چیت | सब बातचीत
 Conversation | بات چیت | बातचीत
 Story | کہانی | कहानी
 Show English | انگریزی دکھائیے | अंग्रेज़ी दिखाइए
+Hear people answer, then record yourself | لوگوں کے جواب سنیے، پھر اپنی آواز ریکارڈ کیجیے | लोगों के जवाब सुनिए, फिर अपनी आवाज़ रिकॉर्ड कीजिए
+There aren't enough answers at your level yet. | آپ کی سطح کے جواب ابھی کافی نہیں ہیں۔ | आपके स्तर के जवाब अभी काफ़ी नहीं हैं।
+Your recording stays in this page. It is never sent or saved, and it goes when you leave. | آپ کی ریکارڈنگ اسی صفحے میں رہتی ہے۔ نہ کہیں بھیجی جاتی ہے، نہ محفوظ ہوتی ہے، اور صفحہ چھوڑتے ہی مٹ جاتی ہے۔ | आपकी रिकॉर्डिंग इसी सफ़हे में रहती है। न कहीं भेजी जाती है, न सहेजी जाती है, और सफ़हा छोड़ते ही मिट जाती है।
+The microphone didn't start. Allow it in the browser's settings and try again. | مائک نہیں چلا۔ براؤزر کی سیٹنگ میں اجازت دیجیے اور پھر کوشش کیجیے۔ | माइक नहीं चला। ब्राउज़र की सेटिंग में इजाज़त दीजिए और फिर कोशिश कीजिए।

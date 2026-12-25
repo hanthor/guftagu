@@ -30,6 +30,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             when (l[0]) {
                 '%' -> { at = p[0]; title = p[1]; hindi = p[2] == "hindi" }
                 '=' -> bytes[p[0]] = p[1].toInt()
+                // The question a recording's speaker was asked, which [rounds] goes by.
+                '?' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(ask = Line(p[1], "", "", "")).also { it.needed = was.needed } }
                 else -> { val c = Clip(p[0], 0, p[3], p[4], p[5], p[6].toFloat(), p.drop(7), emptyList(), emptyList(), emptyList(), file = "$at/${p[0]}.ogg", fromHindi = hindi)
                     clips[p[0]] = named.on(c).also { it.needed = p[1].toInt() }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
             }
@@ -166,6 +168,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "vocab" to c.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) })
     }
 
+    // ---- Speaking.
+    /** Questions that several people answer, each with their recordings in the order to hear them. One is [finished] as a "round". */
+    fun rounds(): Array<Any?> = Rounds.all(content, library, aim).data { r -> json("id" to r.prompt.id, "line" to r.prompt.line.forSpeaker(set.feminine).data(), "clips" to r.clips.map { it.id }.toTypedArray(), "done" to (r.key in store.finished)) }
+
     // ---- Words.
     /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
     fun words(id: String, n: Int): Array<Any?> {
@@ -205,7 +211,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 @JsExport
 fun lines(clips: String, common: String, bytes: (String) -> Int): Array<String> {
     val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
-    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") }.toTypedArray()
+    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
 }
 
 /** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */
