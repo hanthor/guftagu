@@ -14,7 +14,7 @@ if (process.env.PACKS) assert.ok(packs, 'the packs are in the build')
 if (SHOTS) mkdirSync(SHOTS, { recursive: true })
 export let U
 let server, browser
-before(async () => { server = await serve(0); U = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }) })
+before(async () => { server = await serve(0); U = `http://127.0.0.1:${server.address().port}`; browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }) })
 after(async () => { await browser.close(); server.close(); server.closeAllConnections() })
 
 export const IPHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'en-GB' }

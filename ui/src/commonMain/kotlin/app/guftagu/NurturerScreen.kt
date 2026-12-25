@@ -2,6 +2,7 @@ package app.guftagu
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.QrCode
 import androidx.compose.material.icons.filled.QrCodeScanner
@@ -16,6 +17,10 @@ import androidx.compose.ui.unit.dp
 private object NurturerCopy {
     val TITLE = Line("مددگار موڈ", "मददगार मोड", "Madadgaar mode", "Nurturer mode")
     val SETUP_TITLE = Line("آپ کون سی لکھائی پڑھتے ہیں؟", "आप कौन सी लिखाई पढ़ते हैं?", "Aap kaun si likhaai padhte hain?", "Which script do you read?")
+    val BY_EAR = Line("سن کر (بغیر پڑھے)", "सुनकर (बिना पढ़े)", "Sun kar (bina padhe)", "By ear (no reading)")
+    val SETUP_INTRO = Line("خوش آمدید! اگر آپ پڑھنا نہیں چاہتے تو سن کر والا بٹن دبائیے، پھر نام لکھے بغیر آگے بڑھیں۔", "नमस्ते! अगर आप पढ़ना नहीं चाहते तो सुनकर वाला बटन दबाइए, फिर बिना नाम लिखे आगे बढ़ें।", "Namaste! Agar aap padhna nahin chaahte to sun kar waala button dabaaiye, phir bina naam likhe aage badhein.", "Welcome! If you'd rather not read, tap By ear, then continue without typing a name.")
+    val DEFAULT_ALIAS = Line("مددگار", "मददगार", "Helper", "Helper")
+    val HOME_GUIDE = Line("یہاں سے کیو آر دکھا کر یا اسکین کر کے دوسرے فون سے جڑیں، دو فون پر مشق شروع کریں، یا اپنی کہانی ریکارڈ کریں۔", "यहाँ से क्यूआर दिखाकर या स्कैन करके दूसरे फ़ोन से जुड़ें, दो फ़ोन पर अभ्यास शुरू करें, या अपनी कहानी रिकॉर्ड करें।", "Yahaan se QR dikha kar doosre phone se judein, do phone par abhyaas shuru karein, ya apni kahaani record karein.", "From here, connect with QR, start a two-phone session, or record a story.")
     val NICK_LABEL = Line("آپ کا مختصر نام", "आपका छोटा नाम", "Aapka chhota naam", "Your short name")
     val SAVE = Line("آگے بڑھیں", "आगे बढ़ें", "Aage badhein", "Continue")
     val LEARNER_CARD = Line("جڑے ہوئے سیکھنے والے", "जुड़े हुए सीखने वाले", "Jude hue seekhne waale", "Paired learner")
@@ -54,6 +59,7 @@ private object NurturerCopy {
     val transport = env.peerTransport
     val profile = lib.profile
     var script by rememberSaveable(profile.script) { mutableStateOf(profile.script.ifBlank { if (env.settings.hindiFirst) "hi" else "ur" }) }
+    var audioFirst by rememberSaveable(profile.audioFirst) { mutableStateOf(profile.audioFirst) }
     var aliasDraft by rememberSaveable(profile.alias) { mutableStateOf(profile.alias) }
     var showPrompts by rememberSaveable { mutableStateOf(false) }
     var sendNote by remember { mutableStateOf<String?>(null) }
@@ -62,15 +68,25 @@ private object NurturerCopy {
 
     if (profile.alias.isBlank()) {
         Page(say(NurturerCopy.TITLE), env, bottom = {
-            Primary(say(NurturerCopy.SAVE), enabled = aliasDraft.trim().isNotEmpty()) {
-                lib.saveProfile(NurturerProfile(aliasDraft.trim(), script))
+            Primary(say(NurturerCopy.SAVE), enabled = aliasDraft.trim().isNotEmpty() || audioFirst) {
+                lib.saveProfile(NurturerProfile(aliasDraft.trim().ifEmpty { say(NurturerCopy.DEFAULT_ALIAS) }, script, audioFirst))
             }
         }) {
             Text(say(NurturerCopy.SETUP_TITLE), style = MaterialTheme.typography.headlineSmall)
+            Hear(env, NurturerCopy.SETUP_INTRO, script)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman").forEach { (k, label) ->
-                    FilterChip(script == k, { script = k }, { Text(label) })
+                    FilterChip(script == k && !audioFirst, { script = k; audioFirst = false }, { Text(label) })
                 }
+                FilterChip(
+                    audioFirst,
+                    {
+                        audioFirst = !audioFirst
+                        if (audioFirst && env.speaker.available) env.speaker.say(NurturerCopy.SETUP_INTRO)
+                    },
+                    { Text(say(NurturerCopy.BY_EAR)) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(18.dp)) },
+                )
             }
             OutlinedTextField(
                 value = aliasDraft,
@@ -94,6 +110,12 @@ private object NurturerCopy {
             Text(say(NurturerCopy.BACK_LEARNER))
         }
     }) {
+        if (profile.audioFirst) {
+            Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+                Helper(NurturerCopy.HOME_GUIDE, script, false)
+                Hear(env, NurturerCopy.HOME_GUIDE, script)
+            }
+        }
         // Paired learner card
         Panel(color = if (connected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow) {
             Text(say(NurturerCopy.LEARNER_CARD), style = MaterialTheme.typography.titleMedium)

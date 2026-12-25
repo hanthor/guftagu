@@ -226,7 +226,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Recall: phrases and kept words, in one session.
     /** Today's cards, chosen as the app chooses them. Clips from videos aren't recalled here yet. */
     private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept,
-        phase = set.effectivePhase, speakPhase = set.effectiveSpeakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
+        phase = set.phase, speakPhase = set.speakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
     fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
@@ -312,12 +312,19 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         return Follow.range(shown, l.ur, at)?.let { Follow.cut(l, it) }?.takeIf { Content.words(it.ur).isNotEmpty() }?.data() }
     /** The dictionary, once its file is here. */
     private var book: Dictionary? = null
-    fun book(file: String) { book = Dictionary(file) }
+    fun book(file: String) {
+        val parts = file.split('\u000C')
+        book = Dictionary(parts[0], parts.getOrElse(1) { "" })
+    }
     /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
     fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
+        val tw = b.twinsOf(f.head, set.effectiveSpectrum, 4)
+        val twIds = tw.mapNotNull { it.head?.id }.toSet()
         return json("head" to if (Dictionary.hiKey(w.hi).ifEmpty { w.ur } != Dictionary.hiKey(f.head.line.hi)) f.head.line.data() else null, "ours" to f.head.ours, "rude" to f.part.senses.all { it.rude },
             "parts" to f.parts.take(2).data { p -> json("kind" to p.called, "senses" to p.senses.take(if (p === f.part) 3 else 1).data { it.shown }) },
-            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().take(3).data { it.line.data() }) }
+            "register" to b.register(f.head),
+            "twins" to tw.data { json("line" to it.line.data(), "stop" to it.stop, "band" to it.band) },
+            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().filter { it.id !in twIds }.take(3).data { it.line.data() }) }
     /** What the app's own texts say about a word. */
     fun meaning(word: dynamic, line: dynamic): dynamic = Meanings.of(line(word), line(line), content, words).run {
         json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }

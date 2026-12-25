@@ -368,3 +368,6 @@ I'm new, or I only recognize a few greetings and words. | मैं नया �
 Short stories, everyday dialogues, clear real clips, and core phrases. | छोटी कहानियाँ, रोज़मर्रा संवाद, साफ़ असली रिकॉर्डिंग, और ज़रूरी वाक्य।
 Short phrases from real phone calls | असली फ़ोन कॉल से छोटे वाक्य
 Your kept words in real lines | आपके सहेजे शब्द असली वाक्यों में
+Across Hindi and Urdu | हिंदी और उर्दू में
+Everyday | आम बोलचाल
+By ear (no reading) | सुनकर (बिना पढ़े)

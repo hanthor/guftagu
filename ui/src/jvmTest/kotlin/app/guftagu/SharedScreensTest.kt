@@ -39,7 +39,7 @@ class SharedScreensTest {
     private var left = 0
     private val opened = mutableListOf<String>()
     private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
-        lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }, { it() }, { left++ })
+        lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText(), app.resolve("assets/languages/ur/dictionary/twins.tsv").readText()) }, { it() }, { left++ })
 
     private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), screen: @Composable () -> Unit) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
@@ -255,6 +255,34 @@ class SharedScreensTest {
         listOf(4, 5, 6).forEach { ph ->
             val p = Phase.of(ph)
             onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
+        }
+    }
+
+    @Test fun `WordPage shows Hindi-Urdu twins by slider and opens tapped twin`() = runComposeUiTest {
+        val prev = store.settings
+        val kitab = env.dictionary.value.find(Line("کتاب", "किताब", "kitaab", ""))!!
+        try {
+            env.asked.clear()
+            store.update { it.withSpectrum(0) }
+            show { WordPage(env, Asked(kitab.head.line, kitab.head.line, found = kitab)) {} }
+            onAllNodesWithText("Across Hindi and Urdu").fetchSemanticsNodes().let { assertTrue(it.isEmpty(), "hidden before opening meaning") }
+            tap("Show the English")
+            onNodeWithText("Also said").performScrollTo().assertExists()
+            onNodeWithText("Across Hindi and Urdu").assertExists()
+            assertTrue(onAllNodesWithText("More Hindi").fetchSemanticsNodes().isNotEmpty())
+            val firstTwinHi = env.dictionary.value.twinsOf(kitab.head, spectrum = 0).first().line.hi
+            onAllNodes(hasText(firstTwinHi) and hasClickAction()).onFirst().run { performScrollTo(); performClick() }
+            waitForIdle()
+            assertTrue(env.asked.any { it.word.hi == firstTwinHi }, "expected $firstTwinHi in ${env.asked.map { it.word.hi }}")
+
+            env.asked.clear()
+            store.update { it.withSpectrum(4) }
+            val urFirst = env.dictionary.value.twinsOf(kitab.head, spectrum = 4).first().line.hi
+            assertNotEquals(firstTwinHi, urFirst)
+            assertTrue(env.dictionary.value.twinsOf(kitab.head, spectrum = 4).first().stop >= 3)
+        } finally {
+            env.asked.clear()
+            store.update { prev }
         }
     }
 
