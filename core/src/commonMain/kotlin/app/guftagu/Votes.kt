@@ -51,7 +51,7 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
             put("id", id)
             if (h != null) {
                 h.felt?.let { put("felt", it.name.lowercase()) }; h.sounded?.let { put("sounded", it.name.lowercase()) }; h.fault?.let { put("fault", it.name.lowercase()) }
-                put("right", h.right.coerceIn(0, 9)); put("asked", h.asked.coerceIn(0, 9)); put("done", "clip:$id" in store.finished); put("plays", h.plays.coerceIn(0, 9)); put("level", store.settings.level.coerceIn(0, 4))
+                put("right", h.right.coerceIn(0, 9)); put("asked", h.asked.coerceIn(0, 9)); put("done", "clip:$id" in store.finished); put("plays", h.plays.coerceIn(0, 9)); put("level", store.settings.level.coerceIn(0, 4)); h.again?.let { put("again", it.coerceIn(0, 30)) }
             }
         }
         while (waiting.size > 500) waiting.remove(waiting.keys.first())
@@ -91,8 +91,9 @@ class Votes(initial: String?, private val persist: (String) -> Unit) {
         require(o.getValue("format").jsonPrimitive.int == 1)
         val hidden = o.getValue("hidden").jsonArray.map { it.jsonPrimitive.content }.toSet()
         val said = o.getValue("said").jsonObject.mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive.int.coerceAtLeast(0) }.let { Said(it[0], it[1], it[2]) } }
+        val hard = o["hard"]?.jsonObject.orEmpty().mapValues { (_, v) -> (v.jsonArray[0].jsonPrimitive.int / 100f).coerceIn(-2f, 2f) }
         // A list this long means something has gone wrong there, and not that so many recordings are bad.
-        return Crowd(true, said, if (hidden.size > 100) emptySet() else hidden)
+        return Crowd(true, said, if (hidden.size > 100) emptySet() else hidden, hard)
     }
 
     private fun save() = persist(buildJsonObject {

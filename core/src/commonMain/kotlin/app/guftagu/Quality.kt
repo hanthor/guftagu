@@ -9,7 +9,8 @@ data class Said(val talking: Int = 0, val stiff: Int = 0, val read: Int = 0) {
     val settled get() = talking + stiff + read >= 3
 }
 /** What the voting service last said. Empty, with [on] false, for everyone who hasn't chosen to take part. */
-data class Crowd(val on: Boolean = false, val said: Map<String, Said> = emptyMap(), val hidden: Set<String> = emptySet())
+data class Crowd(val on: Boolean = false, val said: Map<String, Said> = emptyMap(), val hidden: Set<String> = emptySet(),
+                 /** How much harder learners found a recording than it measures, on the scale of [Ability]; below 0 for easier. */ val hard: Map<String, Float> = emptyMap())
 
 /** Which recordings are worth hearing, as far as anyone has said. It moves recordings up and down; only a reported fault hides one. */
 object Quality {
