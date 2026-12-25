@@ -1,5 +1,11 @@
 # Changes
 
+## 1.27
+
+- **Practise with someone.** Sit down with a teacher, a friend or a relative, and the app tells each of you what to do: point at pictures, do what is said, name things, then talk. It's in the Library under Speaking, and on Today for beginners.
+- **Neither of you needs the other's language.** All that the helper reads, hears and taps is in Hindi or Urdu. A learner who knows nothing yet meets each word first, with its picture and meaning.
+- **The app remembers which words you knew** and brings the others back. Nothing about your helper is recorded or kept.
+
 ## 1.26
 
 - **The app works out which words you know,** one by one, from what you follow, what stops you, what you look up and what you remember. Progress shows how many, and which ones you're learning now.

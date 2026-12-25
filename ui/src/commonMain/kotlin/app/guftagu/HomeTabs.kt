@@ -290,6 +290,8 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             val metered = env.downloads.metered; Text(tr(if (metered) "Your recordings are waiting for Wi-Fi." else "Your recordings are waiting for a connection."), style = MaterialTheme.typography.titleMedium)
             TextButton({ env.downloads.go() }) { Text(tr(if (metered) "Use mobile data" else "Try again") + " · " + size(env.downloads.queued)) }
         }
+        // Early on, somebody beside you helps more than anything the app can do alone.
+        if (s.settings.level in 1..2) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
         if (left.isEmpty()) ShelfEntry(env, open)
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
         Quiet("Want more? Everything is in the Library.")

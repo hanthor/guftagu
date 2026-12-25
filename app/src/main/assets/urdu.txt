@@ -1978,3 +1978,22 @@ Yes, share | جی ہاں | जी हाँ
 You see exactly what is sent first | پہلے آپ دیکھیں گے کہ کیا کیا بھیجا جاتا ہے | पहले आप देखेंगे कि क्या-क्या भेजा जाता है
 No, don't share | جی نہیں | जी नहीं
 Everything works the same | سب کچھ ویسے ہی چلتا ہے | सब कुछ वैसे ही चलता है
+Practise with someone | کسی کے ساتھ مشق کیجیے | किसी के साथ मश्क़ कीजिए
+A teacher, a friend or a relative beside you, and the app between you | کوئی استاد، دوست یا رشتے دار ساتھ ہو، اور ایپ بیچ میں | कोई उस्ताद, दोस्त या रिश्तेदार साथ हो, और ऐप बीच में
+Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do. | کسی ایسے کے ساتھ بیٹھیے جو یہ زبان بولتا ہو: استاد، دوست یا رشتے دار۔ ایپ دونوں کو بتاتی ہے کہ کیا کرنا ہے۔ | किसी ऐसे के साथ बैठिए जो यह ज़बान बोलता हो: उस्ताद, दोस्त या रिश्तेदार। ऐप दोनों को बताती है कि क्या करना है।
+Your helper reads | آپ کے ساتھی کیا پڑھتے ہیں | आपके साथी क्या पढ़ते हैं
+Put the phone between you. It takes about 10 minutes, and your helper needs no English. | فون اپنے بیچ میں رکھیے۔ اس میں کوئی دس منٹ لگتے ہیں، اور ساتھی کو انگریزی آنا ضروری نہیں۔ | फ़ोन अपने बीच में रखिए। इसमें कोई दस मिनट लगते हैं, और साथी को अंग्रेज़ी आना ज़रूरी नहीं।
+Nothing about your helper is recorded or kept. | آپ کے ساتھی کے بارے میں کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔ | आपके साथी के बारे में कुछ भी रिकॉर्ड या महफ़ूज़ नहीं किया जाता।
+Another round | ایک بار اور | एक बार और
+Well done, both of you. | آپ دونوں نے بہت اچھا کیا۔ | आप दोनों ने बहुत अच्छा किया।
+To practise again | ان کی مشق پھر کیجیے | इनकी मश्क़ फिर कीजिए
+You knew these | یہ آپ کو آتے تھے | ये आपको आते थे
+The app remembers which words you knew, and brings the others back. | ایپ یاد رکھتی ہے کہ کون سے لفظ آپ کو آتے تھے، اور باقی پھر لاتی ہے۔ | ऐप याद रखती है कि कौन से लफ़्ज़ आपको आते थे, और बाक़ी फिर लाती है।
+Picture %d | تصویر %d | तस्वीर %d
+How much do you know? | آپ کو کتنی آتی ہے؟ | आपको कितनी आती है?
+Nothing yet | ابھی کچھ نہیں | अभी कुछ नहीं
+Some words | کچھ لفظ | कुछ लफ़्ज़
+Show them this, or let them hear it: | انھیں یہ دکھائیے یا سنائیے: | उन्हें यह दिखाइए या सुनाइए:
+What did they ask? | انھوں نے کیا پوچھا؟ | उन्होंने क्या पूछा?
+I'm lost: what does it mean? | سمجھ نہیں آیا، اس کا مطلب؟ | समझ नहीं आया, इसका मतलब?
+You can always say | آپ کبھی بھی کہہ سکتے ہیں | आप कभी भी कह सकते हैं
