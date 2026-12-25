@@ -66,8 +66,11 @@ for (const [who, tick, lang] of [['Hindi', /Hindi letters|हिन्दी क
 })
 
 test('a voice that never speaks gives way to another, and one that works online says so', async t => {
-  const p = await person(t); await speaks(p, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.goto(U + '/story/nawab'); await p.tap1('Play the story'); await p.getByText('Sentence 1 of 7').waitFor(); assert.deepEqual(await p.evaluate(() => window.said.slice(0, 2).map(s => s[0])), ['Dumb', 'Far'])
-  await p.tap1('Now read it'); await p.getByText(/voice works online/).waitFor()
+  const p = await person(t); await speaks(p, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.goto(U + '/story/nawab'); await p.tap1('Play the story'); await p.getByText("The voice didn't play. You can read it instead.").waitFor()
+  // Nothing goes to the one that works online before the page has said so.
+  await p.locator('main').getByText(/voice works online/).waitFor(); assert.ok(!(await p.evaluate(() => window.said.map(s => s[0]))).includes('Far')); await p.shot('110-voice-online')
+  await p.tap1('Play the story'); await p.getByText('Sentence 1 of 7').waitFor(); assert.equal(await p.evaluate(() => window.said.at(-1)[0]), 'Far')
+  await p.tap1('Now read it'); await p.locator('main').getByText(/voice works online/).waitFor()
   const q = await person(t); await speaks(q, [['Dumb', 'hi-IN', true, true]]); await q.goto(U + '/story/nawab'); await q.tap1('Play the story'); await q.getByText("The voice didn't play. You can read it instead.").waitFor(); await q.tap1('Now read it'); await q.locator('.say').first().waitFor()
 })
 
