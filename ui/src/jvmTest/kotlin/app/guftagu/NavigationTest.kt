@@ -83,11 +83,11 @@ class NavigationTest {
     @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
         welcomed(); show()
         tap("Start today's practice"); assertTrue(has("Show meaning"))
-        back(); assertTrue(has("Recall")); tap("Not this one today"); assertFalse(has("Recall"))
-        tap("Begin"); assertFalse(has("Not this one today"))
-        back(); assertTrue(has("Not this one today")); assertFalse(has("Recall"), "it forgot what was passed over")
+        back(); assertTrue(has("Recall")); tap("Something else instead"); assertFalse(has("Recall"))
+        tap("Begin"); assertFalse(has("Something else instead"))
+        back(); assertTrue(has("Something else instead")); assertFalse(has("Recall"), "it forgot what was passed over")
         back(); assertTrue(has("Aadaab!"))
-        tap("Start today's practice"); back(); assertTrue(has("Recall"), "a page opened again starts afresh")
+        assertFalse(has("Recall"), "what they turned down stays away for the day")
     }
 
     @Test fun `a pack can be added from a file where nothing can be downloaded`() = visit("Add a pack from a file", "By theme") {

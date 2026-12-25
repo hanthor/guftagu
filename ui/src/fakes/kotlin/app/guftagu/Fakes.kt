@@ -63,6 +63,7 @@ internal object NoDownloads : Downloading {
     override fun from(place: String) = emptyList<Offer>()
     override fun look() {}
     override fun get(list: List<Offer>) {}
+    override fun later(list: List<Offer>) {}
     override fun stop(list: List<Offer>) {}
     override fun go() {}
     override fun said(e: Throwable) = ""
