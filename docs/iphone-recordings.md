@@ -4,7 +4,7 @@ Story 0.2 of [the iPhone epic](iphone-epic.md). Looked up in December 2026.
 
 **Decision:** keep Ogg Opus as the only format we publish. If it fails on a real iPhone, the second format is **the same Opus sound in a CAF file**, which `harvest.py --format caf` can already make.
 
-**Status:** nothing here has been tried on an iPhone yet. [The check below](#what-to-check-on-an-iphone) settles it.
+**Status:** nothing here has been tried on an iPhone yet. [The check below](#what-to-check-on-an-iphone) settles it. A [test on an iPhone simulator](../core/src/iosTest/kotlin/app/guftagu/RealSoundTest.kt) puts the built-in `cinema.ogg` through the app's own player, beside a WAV file as a control. **Its result is pending.**
 
 ## Why there is a doubt
 
@@ -36,6 +36,8 @@ Every packet has the same length, stated in the header, and the file says how mu
 `ffprobe` shows 48 kHz for these files, and for our Ogg files too. Opus always counts time at that rate; the sound going in is 24 kHz.
 
 ## What to check on an iPhone
+
+The simulator test tries the three points below for the built-in Ogg file only, and doesn't check the word, the speed or the pitch. A simulator is not a real iPhone, so all of them stay open.
 
 On the oldest iOS we support, with a built-in recording and one from a pack, first as Ogg and then as CAF:
 

@@ -64,6 +64,12 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
     inputs.files(rootProject.fileTree("app/src/main/assets"), rootProject.fileTree("app/src/main/res/font")).withPathSensitivity(PathSensitivity.RELATIVE)
     environment("SIMCTL_CHILD_APP", app.path)
 }
+// After :core's tests have freed their simulator. Not after they failed, so that the log ends with why.
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach {
+    mustRunAfter(":core:iosSimulatorShutdown")
+    val graph = gradle.taskGraph
+    onlyIf("The core tests didn't fail") { graph.allTasks.none { it.path == ":core:iosSimulatorArm64Test" && it.state.failure != null } }
+}
 // So that the checks on every push, which run testDebugUnitTest, run these too.
 tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn("jvmTest") }
 
