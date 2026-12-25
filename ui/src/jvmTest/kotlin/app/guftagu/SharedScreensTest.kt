@@ -31,15 +31,15 @@ class SharedScreensTest {
     private val app = File(System.getProperty("app"))
     private val font = { name: String -> app.resolve("res/font/$name.ttf") }
     private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
-    private val content = Content { app.resolve("assets/$it").readText() }
-    private val words = Words(app.resolve("assets/urdu.txt").readText())
+    private val content = Content { app.resolve("assets/languages/ur/$it").readText() }
+    private val words = Words(app.resolve("assets/languages/ur/urdu.txt").readText())
     private val phone = FakePhone()
     private val store = Store(null, { 20810 }) {}.apply { update { it.copy(level = 2, welcomed = true) } }
     private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
     private var left = 0
     private val opened = mutableListOf<String>()
     private val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone,
-        lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }, { it() }) { left++ }
+        lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }, { it() }) { left++ }
 
     private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, tongue: Tongue = Tongue(words, false, false), screen: @Composable () -> Unit) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
@@ -165,7 +165,7 @@ class SharedScreensTest {
     @Test fun `the player keeps its size and stays clear`() {
         for ((wide, tall) in listOf(320 to 500, 360 to 640, 800 to 360, 1000 to 800)) runDesktopComposeUiTest(wide, tall) {
             phone.answer = "\"1,1,3,60,0\""
-            setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(Words(app.resolve("assets/urdu.txt").readText()), false, false)) { GuftaguTheme(fonts, false) { ShowScreen(env, content.shows.first { it.video != null }) } } }
+            setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(Words(app.resolve("assets/languages/ur/urdu.txt").readText()), false, false)) { GuftaguTheme(fonts, false) { ShowScreen(env, content.shows.first { it.video != null }) } } }
             onNodeWithTag("player").assertDoesNotExist(); tap("Watch it here. YouTube will see your visit")
             val at = onNodeWithTag("player").getUnclippedBoundsInRoot(); val w = (at.right - at.left).value; val h = (at.bottom - at.top).value
             assertTrue(w >= 200 && h >= 200 && w <= wide && at.bottom.value <= tall, "$wide by $tall: $at"); if (wide != 320) assertEquals(16 / 9f, w / h, 0.05f)

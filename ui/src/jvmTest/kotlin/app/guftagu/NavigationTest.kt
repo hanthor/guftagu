@@ -26,10 +26,10 @@ class NavigationTest {
     private val app = File(System.getProperty("app"))
     private val font = { name: String -> app.resolve("res/font/$name.ttf") }
     private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
-    private val content = Content { app.resolve("assets/$it").readText() }
+    private val content = Content { app.resolve("assets/languages/ur/$it").readText() }
     private val store = Store(null, { 20810 }) {}
-    private val words = Words(app.resolve("assets/urdu.txt").readText())
-    private val dictionary = lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }
+    private val words = Words(app.resolve("assets/languages/ur/urdu.txt").readText())
+    private val dictionary = lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }
     private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
     private var asked by mutableStateOf<String?>(null)
     private lateinit var env: Env

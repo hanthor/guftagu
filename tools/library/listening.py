@@ -117,7 +117,7 @@ def main():
         return print(summary(old))
     with open(os.path.join(ROOT, 'library/catalog.json'), encoding='utf8') as f:
         catalog = json.load(f)
-    with open(os.path.join(ROOT, 'app/src/main/assets/doubts.txt'), encoding='utf8') as f:
+    with open(os.path.join(ROOT, 'app/src/main/assets/languages/ur/doubts.txt'), encoding='utf8') as f:
         doubts = set(f.read().split())
     text = sheet(o.folder, catalog, doubts, titles.read(), old)
     with open(SHEET, 'w', encoding='utf8') as f:

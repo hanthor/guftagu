@@ -157,7 +157,7 @@ test('it can be used with a keyboard alone, on a laptop', async t => {
 })
 
 // ---- The word being said. What is marked is compared with the files of times, read here on their own.
-const ASSETS = join(TOP, 'app/src/main/assets'), voices = readFileSync(join(ASSETS, 'voices.txt'), 'utf8')
+const ASSETS = join(TOP, 'app/src/main/assets/languages/ur'), voices = readFileSync(join(ASSETS, 'voices.txt'), 'utf8')
 /** The lines of a recording from [text], each with when its Devanagari words are said, or null if only the line is timed. */
 function timed(id, text, times) {
   const block = (t, start) => t.split(/^(?=#)/m).find(b => start(b.slice(1).split('\n')[0]))?.split('\n').slice(1) || [], rows = block(times, h => h === id)
@@ -169,11 +169,14 @@ function timed(id, text, times) {
 }
 const own = id => timed(id, voices, readFileSync(join(ASSETS, 'times.txt'), 'utf8'))
 /** Keeps hold of the page's sound, so that a test can move it, and of each word marked with the time it was. */
-/** Waits until the offline worker looks after this page. It once never did, in GitHub's checks only, so say how far it had come. */
-const looked = p => p.waitForFunction(() => navigator.serviceWorker.controller).catch(async e => {
-  const far = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return JSON.stringify({ registered: !!r, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, kept: await caches.keys() }) })
-  throw new Error(`The offline worker never took over: ${far}`, { cause: e })
-})
+/** Waits until the offline worker looks after this page. A page still loading as the worker takes over can be left out until its next load, so loads it once more. If that fails too, says how far the worker had come. */
+const looked = async p => {
+  const has = timeout => p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout })
+  await has(5000).catch(async () => { await p.reload(); await has(15000) }).catch(async e => {
+    const far = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return JSON.stringify({ registered: !!r, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, kept: await caches.keys() }) })
+    throw new Error(`The offline worker never took over: ${far}`, { cause: e })
+  })
+}
 const listen = p => p.addInitScript(() => {
   const Sound = window.Audio; window.Audio = function (...a) { return window.sounding = new Sound(...a) }
   window.marks = lang => [...document.querySelectorAll(`.say.now p[lang=${lang}] .said`)].map(w => w.textContent).join(' ')
@@ -275,7 +278,7 @@ test('the first visit is small, and quick on a slow phone line', async t => {
 test('a learner hears several people answer a question, records an answer and hears it back, and it goes nowhere', async t => {
   const p = await person(t, { ...IPHONE, serviceWorkers: 'block' }), asked = []
   // CI's one small pack has no question that several people answer, so three more are added here, who share the sound and the text of its one monologue.
-  const ask = readFileSync(join(TOP, 'app/src/main/assets/rounds.txt'), 'utf8').split('\n').find(l => l.startsWith('@ ')).slice(2), real = 'x1801274861'
+  const ask = readFileSync(join(ASSETS, 'rounds.txt'), 'utf8').split('\n').find(l => l.startsWith('@ ')).slice(2), real = 'x1801274861'
   const more = [['round1', 'Woman, 18-30'], ['round2', 'Man, 18-30'], ['round3', 'Woman, 30-45']]
   const edit = (url, change) => p.context().route(url, async r => { const id = new URL(r.request().url()).pathname.match(/round\d/)?.[0], got = await r.fetch(id && { url: r.request().url().replace(id, real) }); await r.fulfill(change ? { response: got, body: change(await got.text(), id) } : { response: got }) })
   await edit('**/a/index-*.txt', x => x + '%test|Test|urdu\n' + more.map(([id, who]) => `#${id}|1|1|Booking a cab|Lucknow|${who}|19.8\n?${id}|${ask}\n`).join(''))

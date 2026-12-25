@@ -5,10 +5,10 @@ import org.junit.Test
 import java.io.File
 
 class CoreTest {
-    private val content = Content { File("src/main/assets/$it").readText() }
+    private val content = Content { File("src/main/assets/languages/ur/$it").readText() }
 
     @Test fun everyEnglishTextHasItsUrdu() {
-        val words = Words(File("src/main/assets/urdu.txt").readText())
+        val words = Words(File("src/main/assets/languages/ur/urdu.txt").readText())
         val need = LinkedHashSet<String>()
         content.decks.forEach { need += listOf(it.title, it.sub) }
         content.dialogues.forEach { d -> need += listOf(d.title, d.sub); need += d.turns.map { it.goal } }
@@ -28,7 +28,7 @@ class CoreTest {
         val englishOnly = setOf("Source", "Licence", "Guftagu", "Roman", "Say this aloud", "Show English", "Tap a sentence for its English.", "Tap a line to hear it again and see its English.", "%d:%02d")
         assertEquals("missing from urdu.txt", emptyList<String>(), need.filter { it !in words && it !in englishOnly })
         // And none of it holds stray markup. UrduTextTest in core looks for Latin letters.
-        File("src/main/assets/urdu.txt").readLines().filter { '|' in it }.forEach { l ->
+        File("src/main/assets/languages/ur/urdu.txt").readLines().filter { '|' in it }.forEach { l ->
             val (key, ur, hi) = l.split("|").map { it.trim() }
             assertEquals(l, ur.count { it == '{' }, hi.count { it == '{' })
             assertTrue(l, ur.any { it in '\u0621'..'\u06d3' }); assertTrue(l, key == "Urdu" || hi.any { it in '\u0900'..'\u097f' })
@@ -36,5 +36,5 @@ class CoreTest {
         }
     }
 
-    @Test fun everyRecordingIsThere() = content.clips.forEach { c -> assertTrue(c.id, File("src/main/assets/voices/${c.id}.ogg").length() > 10_000) }
+    @Test fun everyRecordingIsThere() = content.clips.forEach { c -> assertTrue(c.id, File("src/main/assets/languages/ur/voices/${c.id}.ogg").length() > 10_000) }
 }

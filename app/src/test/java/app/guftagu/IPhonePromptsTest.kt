@@ -9,7 +9,7 @@ class IPhonePromptsTest {
     private val ios = File("../iosApp/iosApp")
     private val name = "CFBundleDisplayName"
     private val english = Prompts.reasons + (name to "Guftagu")
-    private val urdu = File("src/main/assets/urdu.txt").readText()
+    private val urdu = File("src/main/assets/languages/ur/urdu.txt").readText()
     private val words = Words(urdu)
 
     private fun strings(lang: String): Map<String, String> {

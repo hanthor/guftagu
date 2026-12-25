@@ -27,7 +27,7 @@ class RoundTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
     private val app = ApplicationProvider.getApplicationContext<android.app.Application>() as GuftaguApp
     private var day = 20500L
-    private val asked = File("src/main/assets/rounds.txt").readLines().run { get(indexOf("# chai") + 2).drop(2) }
+    private val asked = File("src/main/assets/languages/ur/rounds.txt").readLines().run { get(indexOf("# chai") + 2).drop(2) }
 
     /** Three people who are surely different, one more who may be the first again, and a phone call. */
     private fun answers() = listOf("a" to "Lucknow | Woman, 18-30", "b" to "Lucknow | Man, 30-45", "c" to "Agra | Woman, 18-30", "d" to "Lucknow | Woman, 18-30").joinToString("") { (id, who) ->
