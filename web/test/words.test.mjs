@@ -12,7 +12,7 @@ test('a kept word comes back the next day, and a backup carries it', async t => 
   await p.getByRole('link', { name: 'See my words' }).click(); await p.getByText('The word you kept. It comes back in Recall.').waitFor()
   assert.equal(await p.getByRole('button', { name: 'Recall' }).count(), 0, 'not on the day it was kept'); await p.shot('words-2-list')
 
-  await day(p, 1); await p.goto(U); await p.getByRole('link', { name: /^My words/ }).click()
+  await newADay(p, 1); await day(p, 1); await p.goto(U); await p.getByRole('link', { name: /^My words/ }).click()
   await p.tap1('Recall'); await p.getByRole('button', { name: 'Show meaning' }).waitFor(); await p.shot('words-3-recall')
   await p.tap1('Show meaning'); await p.shot('words-4-meaning'); await p.getByRole('button', { name: /^Good/ }).click()
   await p.getByText(/^Comes back in \d+ days$/).waitFor(); assert.equal(await p.getByRole('button', { name: 'Recall' }).count(), 0)
@@ -26,6 +26,8 @@ test('a kept word comes back the next day, and a backup carries it', async t => 
   await q.getByRole('button', { name: 'Remove this word' }).click(); await q.tap1('Remove'); await q.getByText('No words yet').waitFor()
 })
 
+/** How many new cards a day: phrases share Recall with words, so a test about words allows as many as it has words. */
+const newADay = async (p, n) => { await p.goto(U + '/you'); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(n => { const s = JSON.parse(localStorage.getItem('guftagu-progress')); s.settings.new = n; localStorage.setItem('guftagu-progress', JSON.stringify(s)) }, n) }
 /** A backup with one word, kept from the first line of a recording on day 0. */
 let made
 function oneWord(t) {
@@ -39,7 +41,7 @@ function oneWord(t) {
 /** Someone who has that word, as [change] makes it, on day [n]. [before] sets the browser up. */
 async function having(t, change = () => {}, n = 1, before) {
   const s = JSON.parse(await oneWord(t)), p = await person(t); await before?.(p); await day(p, n)
-  const [id] = Object.keys(s.kept); change(s, s.kept[id], id)
+  const [id] = Object.keys(s.kept); s.settings.new = 1; change(s, s.kept[id], id)
   await p.goto(U + '/you'); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(x => localStorage.setItem('guftagu-progress', x), JSON.stringify(s)); await p.goto(U + '/words'); await p.locator('h1').waitFor()
   p.saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress'))); p.id = id
   return p
@@ -131,7 +133,7 @@ test('with new cards turned off, they can be turned on where the words are', asy
 test('a word forgotten in Recall comes again the same day, and Back goes to the list', async t => {
   const p = await person(t); await day(p, 0); await begin(p); await p.tap1('Skip ahead'); await through(p); await p.locator('.say').first().click()
   for (const n of [0, 1, 2]) { await p.locator('.say.open .w').nth(n).click(); await p.locator('dialog').getByRole('button', { name: 'Keep this word' }).click(); await p.keyboard.press('Escape') }
-  await day(p, 1); await p.goto(U); await p.getByRole('link', { name: /^My words/ }).click()
+  await newADay(p, 3); await day(p, 1); await p.goto(U); await p.getByRole('link', { name: /^My words/ }).click()
   await p.tap1('Recall'); await p.getByRole('button', { name: 'Show meaning' }).waitFor(); await p.getByRole('link', { name: 'Back' }).click(); await p.getByText('3 words you kept.', { exact: false }).waitFor()
   await p.tap1('Recall'); const seen = []
   for (const grade of [/^Again/, /^Good/, /^Good/, /^Good/]) { await p.getByRole('button', { name: 'Show meaning' }).waitFor(); seen.push(await p.locator('main .panel .t').first().textContent()); await p.tap1('Show meaning'); await p.getByRole('button', { name: grade }).click() }
