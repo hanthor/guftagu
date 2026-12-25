@@ -79,8 +79,8 @@ test('back online after the voice on the device failed, a lesson still says so b
   const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.context().setOffline(true); await p.tap1('Start reading')
   await answer(p, async () => await said(p) > 0); await p.getByText(SILENT).waitFor(); await p.locator('.bottom button').click(); await p.context().setOffline(false)
   await p.locator('.choice').first().click(); await p.clock.runFor(1000)
-  // Only a question with a word to read says anything, so go on until one does.
-  if (!await p.getByText(ONLINE).isVisible()) { await p.locator('.bottom button').click(); await answer(p, async () => await p.getByText(ONLINE).isVisible()) }
+  // Only a question with a word to read says anything. After one without, the next opens with the note, before an answer there can send anything.
+  if (!await p.getByText(ONLINE).isVisible()) { await p.locator('.bottom button').click(); await p.getByText(ONLINE).waitFor() }
   assert.equal(await said(p, 'Far'), 0); assert.ok(await inSight(p.getByText(ONLINE)))
 })
 
