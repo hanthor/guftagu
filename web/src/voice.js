@@ -18,8 +18,9 @@ function usable() {
   return synth.getVoices().filter(v => ['hi', 'ur'].includes(tongue(v)) && !broken.has(v.voiceURI) && (v.localService || navigator.onLine)).sort((a, b) => rank(a) - rank(b))
 }
 export const can = () => usable().length > 0
-/** Whether what is read goes out over the internet. */
-export const online = () => usable()[0]?.localService === false
+/** Whether what is read goes out over the internet. Whoever asks tells the listener, and until then no such voice is used. */
+let told = false
+export const online = () => { const out = usable()[0]?.localService === false; told ||= out; return out }
 /** Which script the voice reads. */
 export const script = () => { const v = usable()[0]; return v && tongue(v) === 'ur' ? 'ur' : 'hi' }
 /** Browsers name their voices a little after the page opens. */
@@ -35,14 +36,14 @@ export function say(id, lines, { first = 0, slow = false, whole = false, onEnd =
   const next = i => {
     if (mine !== turn) return
     if (i === lines.length) { stop(); return onEnd?.() }
-    const all = usable().filter(x => !quit.has(x.voiceURI)); let v = all[0]; if (!v) return fail(mine)
+    const all = usable().filter(x => !quit.has(x.voiceURI)); let v = all[0]; if (!v || !v.localService && !told) return fail(mine)
     const l = lines[i]; let pitch = 1
     if (l.man != null && manly(v) !== l.man) { const other = all.find(x => tongue(x) === tongue(v) && x.localService === v.localService && manly(x) === l.man); if (other) v = other; else pitch = l.man ? 0.75 : 1.25 }
     // Kept in [saying], because Chrome forgets one that nothing holds and then never says that it ended.
     const u = saying = new SpeechSynthesisUtterance(tongue(v) === 'ur' ? l.ur : l.hi); Object.assign(u, { voice: v, lang: v.lang, rate: slow ? 0.6 : 0.95, pitch })
     // Some browsers list a voice that never speaks, and some voices go quiet partway without saying so. One that never starts is dropped; one that stops is passed over until the next reading.
     let started = false
-    const lost = () => { if (mine !== turn || saying !== u) return; clearTimeout(wait); (started ? quit : broken).add(v.voiceURI); saying = null; synth.cancel(); if (usable().some(x => !quit.has(x.voiceURI))) next(i); else fail(mine) }
+    const lost = () => { if (mine !== turn || saying !== u) return; clearTimeout(wait); (started ? quit : broken).add(v.voiceURI); saying = null; synth.cancel(); next(i) }
     // Allows a quarter of a second for each letter still to be said, far slower than a working voice, so that none is cut off, even one that tells of no words.
     const listen = from => { started = true; clearTimeout(wait); wait = setTimeout(lost, 8000 + (u.text.length - from) * 250 / u.rate) }
     clearTimeout(wait); wait = setTimeout(lost, 8000)

@@ -1193,7 +1193,7 @@ Last things | آخری باتیں | आख़िरी बातें
 You can change all of this in Progress. | یہ سب «ترقی» میں بدل سکتے ہیں۔ | यह सब “तरक़्क़ी” में बदल सकते हैं।
 Change your answers from the start | شروع کے جواب بدلیے | शुरू के जवाब बदलिए
 Make it yours | اسے اپنا بنائیے | इसे अपना बनाइए
-Five quick questions about your level, your reading and your interests, and Today will suit you better. | آپ کی سطح، پڑھائی اور پسند پر پانچ چھوٹے سوال، پھر آج کی مشق آپ کے حساب سے ہوگی۔ | आपकी सतह, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज की मश्क़ आपके हिसाब से होगी।
+Five quick questions about your level, your reading and your interests, and Today will suit you better. | آپ کی سطح، پڑھائی اور پسند پر پانچ چھوٹے سوال، پھر آج کی مشق آپ کے حساب سے ہوگی۔ | आपके स्तर, पढ़ाई और पसंद पर पाँच छोटे सवाल, फिर आज की मश्क़ आपके हिसाब से होगी।
 Answer them | جواب دیجیے | जवाब दीजिए
 Start today's practice | آج کی مشق شروع کیجیے | आज की मश्क़ शुरू कीजिए
 Carry on: %d left | آگے چلیے: %d باقی | आगे चलिए: %d बाक़ी
@@ -1282,7 +1282,7 @@ Yes, send them | جی ہاں، بھیجیے | जी हाँ, भेजिए
 From now on, for each recording you hear, the app will send: | اب سے، آپ جو ریکارڈنگ سنیں گے، اس کے بارے میں یہ باتیں بھیجی جائیں گی: | अब से, आप जो रिकॉर्डिंग सुनेंगे, उसके बारे में ये बातें भेजी जाएँगी:
 The recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it | ریکارڈنگ کا نمبر، اور آپ نے کیا بتایا: کتنی مشکل تھی، بولنے والا کیسا لگا، اور کوئی خرابی | रिकॉर्डिंग का नंबर, और आपने क्या बताया: कितनी मुश्किल थी, बोलने वाला कैसा लगा, और कोई ख़राबी
 How many first answers were right, whether you finished, and how often you played it | پہلی بار میں کتنے جواب ٹھیک تھے، ریکارڈنگ پوری کی یا نہیں، اور کتنی بار سنی | पहली बार में कितने जवाब ठीक थे, रिकॉर्डिंग पूरी की या नहीं, और कितनी बार सुनी
-The level you gave at the start, from 1 to 4 | شروع میں بتائی ہوئی آپ کی سطح، 1 سے 4 تک | शुरू में बताई हुई आपकी सतह, 1 से 4 तक
+The level you gave at the start, from 1 to 4 | شروع میں بتائی ہوئی آپ کی سطح، 1 سے 4 تک | शुरू में बताया हुआ आपका स्तर, 1 से 4 तक
 A random number made for this phone, so that each vote counts once and can be deleted | اس فون کے لیے یوں ہی بنا ہوا ایک نمبر، تاکہ ہر رائے ایک ہی بار گنی جائے اور مٹائی بھی جا سکے | इस फ़ोन के लिए यूँ ही बना हुआ एक नंबर, ताकि हर राय एक ही बार गिनी जाए और मिटाई भी जा सके
 Never your voice, your sentences, your name or your other practice. | آپ کی آواز، آپ کے جملے، آپ کا نام یا باقی مشق کبھی نہیں۔ | आपकी आवाज़, आपके जुमले, आपका नाम या बाक़ी मश्क़ कभी नहीं।
 It goes to a small service of ours, kept at Cloudflare. They see your internet address, as any website does. We don't store it. Once a day the app also fetches what others said. | یہ ہماری ایک چھوٹی سی سروس کو جاتا ہے، جو کلاؤڈ فلیئر پر ہے۔ ہر ویب سائٹ کی طرح انہیں آپ کا انٹرنیٹ پتا دکھتا ہے۔ ہم اسے محفوظ نہیں کرتے۔ دن میں ایک بار ایپ یہ بھی لے آتی ہے کہ اوروں نے کیا کہا۔ | यह हमारी एक छोटी सी सर्विस को जाता है, जो क्लाउडफ़्लेयर पर है। हर वेबसाइट की तरह उन्हें आपका इंटरनेट पता दिखता है। हम उसे महफ़ूज़ नहीं करते। दिन में एक बार ऐप यह भी ले आती है कि औरों ने क्या कहा।
@@ -1437,18 +1437,18 @@ Voices from %s | %s کی آوازیں | %s की आवाज़ें
 %d recordings, not on your phone yet. | %d ریکارڈنگ، جو ابھی آپ کے فون میں نہیں۔ | %d रिकॉर्डिंग, जो अभी आपके फ़ोन में नहीं।
 They come together with %d from other places nearby. | ان کے ساتھ آس پاس کی %d اور بھی آئیں گی۔ | इनके साथ आस-पास की %d और भी आएँगी।
 You can carry on meanwhile. | تب تک آپ آگے بڑھ سکتے ہیں۔ | तब तक आप आगे बढ़ सकते हैं।
-Level, reading, place and interests | آپ کی سطح، پڑھائی، جگہ اور پسند | आपकी सतह, पढ़ाई, जगह और पसंद
+Level, reading, place and interests | آپ کی سطح، پڑھائی، جگہ اور پسند | आपका स्तर, पढ़ाई, जगह और पसंद
 Why this one? | یہی کیوں؟ | यही क्यों?
 Someone from %s, the place you chose. | آپ کی چنی ہوئی جگہ سے کوئی بول رہا ہے: %s۔ | आपकी चुनी हुई जगह से कोई बोल रहा है: %s।
 It's about something you like: %s. | یہ آپ کی پسند کی بات ہے: %s۔ | यह आपकी पसंद की बात है: %s।
 It goes with the unit you're on. | یہ اسی حصے کی بات ہے جو آپ کر رہے ہیں۔ | यह उसी हिस्से की बात है जो आप कर रहे हैं।
-Its length and its words suit your level. | اس کی لمبائی اور لفظ آپ کی سطح کے ہیں۔ | इसकी लंबाई और लफ़्ज़ आपकी सतह के हैं।
+Its length and its words suit your level. | اس کی لمبائی اور لفظ آپ کی سطح کے ہیں۔ | इसकी लंबाई और लफ़्ज़ आपके स्तर के हैं।
 It's a little harder than usual, on purpose. | یہ جان بوجھ کر ذرا مشکل رکھی ہے۔ | यह जान-बूझकर ज़रा मुश्किल रखी है।
 It was too hard last time, and you've had a rest from it. | پچھلی بار مشکل لگی تھی، اب کچھ دن بعد پھر سنیے۔ | पिछली बार मुश्किल लगी थी, अब कुछ दिन बाद फिर सुनिए।
-You've heard the ones that suit your level, so here is an earlier one again. | آپ کی سطح کی سب سن چکے ہیں، اس لیے ایک پرانی پھر سے۔ | आपकी सतह की सब सुन चुके हैं, इसलिए एक पुरानी फिर से।
-Nothing new suits your level exactly. This comes closest. | آپ کی سطح کی کوئی نئی نہیں بچی۔ یہ سب سے قریب ہے۔ | आपकी सतह की कोई नई नहीं बची। यह सबसे क़रीब है।
+You've heard the ones that suit your level, so here is an earlier one again. | آپ کی سطح کی سب سن چکے ہیں، اس لیے ایک پرانی پھر سے۔ | आपके स्तर की सब सुन चुके हैं, इसलिए एक पुरानी फिर से।
+Nothing new suits your level exactly. This comes closest. | آپ کی سطح کی کوئی نئی نہیں بچی۔ یہ سب سے قریب ہے۔ | आपके स्तर की कोई नई नहीं बची। यह सबसे क़रीब है।
 Easy for you | آپ کے لیے آسان | आपके लिए आसान
-Your level | آپ کی سطح کی | आपकी सतह की
+Your level | آپ کی سطح کی | आपके स्तर की
 A stretch | ذرا مشکل | ज़रा मुश्किल
 Hard for now | ابھی مشکل | अभी मुश्किल
 New: %s | نئے لفظ: %s | नए लफ़्ज़: %s
@@ -1999,3 +1999,4 @@ Show them this, or let them hear it: | انھیں یہ دکھائیے یا سن�
 What did they ask? | انھوں نے کیا پوچھا؟ | उन्होंने क्या पूछा?
 I'm lost: what does it mean? | سمجھ نہیں آیا، اس کا مطلب؟ | समझ नहीं आया, इसका मतलब?
 You can always say | آپ کبھی بھی کہہ سکتے ہیں | आप कभी भी कह सकते हैं
+Recording. Tap Stop when you've finished. | ریکارڈنگ ہو رہی ہے۔ ہو جائے تو «روکیے» دبائیے۔ | रिकॉर्डिंग हो रही है। हो जाए तो “रोकिए” दबाइए।

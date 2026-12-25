@@ -360,7 +360,7 @@ function recorder(signal) {
       const parts = [], mine = rec = new MediaRecorder(stream), most = setTimeout(stop, 180_000)
       mine.ondataavailable = e => parts.push(e.data)
       mine.onstop = () => { clearTimeout(most); off(); if (signal.aborted) return; const take = new Blob(parts, { type: mine.mimeType }); if (url) URL.revokeObjectURL(url); url = take.size ? URL.createObjectURL(take) : null; draw(url ? null : k('Nothing was recorded this time.')) }
-      mine.start(); box.replaceChildren(button(tr('Stop'), stop, 'main', 'stop'))
+      mine.start(); box.replaceChildren(h('p', { role: 'status' }, tr("Recording. Tap Stop when you've finished.")), button(tr('Stop'), stop, 'main', 'stop'))
     } catch { off(); draw(k("The microphone didn't start. Allow it in the browser's settings and try again.")) }
   }
   // Playing someone's answer ends the take, and pauses it if it's playing.
@@ -390,17 +390,19 @@ function me(again) {
 }
 /** The button that reads [lines] aloud, one that reads slower, and which sentence it is at. */
 function teller(id, lines, { label = k('Play'), onEnd } = {}) {
-  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd })
+  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd }), far = h('div', {}, sends())
   const main = h('button', { type: 'button', class: 'tonal', onclick: () => mine() && ['playing', 'loading'].includes(voice.now.state) ? voice.stop() : go(false) }, pic, text); let was
   voice.watch(p => {
     const state = mine() ? p.state : 'still', is = state + p.line; if (is === was) return; was = is
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
-    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent)
+    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed') far.replaceChildren(sends() || '')
   }, coming.signal)
-  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, sends())
+  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
 const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
 const sends = () => voice.online() && quiet("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here.")
+// When the device's own voice gives up and only one that works online is left, that is said before it is used. Where all of a text is read, it stands under the button.
+voice.watch(p => { const far = p.state === 'failed' && !p.whole && sends(); if (far) said(far.textContent) }, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
 const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { url = new URL(url, location).href; try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
