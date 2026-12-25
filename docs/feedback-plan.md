@@ -10,7 +10,7 @@ From 1.6, the app keeps the tap at the end, first-try answers and reported fault
 - **Your level** follows from your answers by item response theory (from 1.26).
 - How a speaker sounded moves a recording later if it was stiff or read aloud.
 - From 1.13 the app asks what stopped you. If it's often speed, fast speech counts as harder for you. A line you read before catching it doesn't count as understood.
-- A suggestion you turn down on Today isn't offered again for three weeks (from 1.25). Skips are forgotten. Plays are counted, but only used in votes.
+- A suggestion you turn down on Today isn't offered again for three weeks (from 1.25); phrase cards and reading lessons are back the next day. Skips are forgotten. Plays are counted, but only used in votes.
 - Outside shows come in a fixed order, listed by each unit.
 
 ## What to notice

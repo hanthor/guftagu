@@ -223,7 +223,11 @@ All 49 packs now have word times, in `times/`. The figures above are from before
 1. **Listen to the packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the Urdu recordings built in the second round, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
 3. **Let listeners report a bad recording** and rate how hard it was. *Built,* with optional votes. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
-4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.
+4. **Add Vaani,** the biggest open source. `harvest.py vaani` can read its Hindi set, and puts the recordings under "Describing pictures" in Out in the city, but it hasn't been run on real data. [LIBRARY.md](../LIBRARY.md#making-packs) has the steps. Still to do:
+   - Someone accepts its terms on Hugging Face with their own account.
+   - Run it, check the district names, grouping and transcripts, and listen to some recordings.
+   - Add Vaani's credit to the app's About text, the store listing and `agent/`.
+   - Publish a pack.
 5. **Record our own.** Open datasets have almost no arguments, apologies, gossip or poetry, and little from Lucknow. Friends there can fill exactly those gaps: two people, one situation from the unit, two or three minutes. This is the only source for Hearts and quarrels.
 
 ## Rules for anything new

@@ -45,6 +45,8 @@ One at a time, when a kind of step first comes up:
 
 Nothing about the helper: no name, voice or recording, and nothing they said, beyond the day of the session. What the learner knew is about the learner. When a session is finished, it goes into what the app knows of each word, and so into what Today picks. The next session puts the pictures and commands they know least first.
 
+Only words on the app's [common-word list](../app/src/main/assets/common.txt) are remembered. These aren't on it: دروازہ (door), پتنگ (kite), تالی (clap), کان (ear) and ہنسنا (laugh). So nothing is kept for the door and kite pictures, or the door, clap, ear and laugh commands. However well the learner knows them, the next session ranks them as never met: after those marked not yet, and before those known.
+
 ## Still to do
 
 Stages 3 and 4; more pictures. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.
