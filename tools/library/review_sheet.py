@@ -6,7 +6,7 @@ import hashlib, html, os, sys
 from collections import Counter, namedtuple
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
+URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
 TITLES = 'library/titles.txt'
 SAMPLE = 200
 Row = namedtuple('Row', 'file line id ur hi en')

@@ -2,7 +2,7 @@
 import collections, glob, hashlib, json, os, re, sqlite3, time, unicodedata, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, 'app/src/main/assets')
+ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS clips (clip_id TEXT PRIMARY KEY, register TEXT NOT NULL, region TEXT NOT NULL, cefr_band TEXT NOT NULL, topic_tags_json TEXT NOT NULL,
   audio_uri TEXT NOT NULL, audio_mime TEXT NOT NULL, duration_ms INTEGER NOT NULL, gist_hint TEXT NOT NULL, created_at TEXT NOT NULL,

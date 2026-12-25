@@ -6,7 +6,7 @@
 """
 import collections, glob, hashlib, os, re, sys, zipfile
 
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets')
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/languages/ur')
 WANT = 30                                              # library recordings a unit should have
 BANDS = [('<20s', 0, 20), ('20-45', 20, 45), ('45-90', 45, 90), ('>90s', 90, 1e9)]
 EACH = 5                                               # and at least this many of each length

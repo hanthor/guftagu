@@ -4,7 +4,7 @@ import pytest
 
 import caf
 
-VOICES = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/voices/*.ogg')))
+VOICES = sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/languages/ur/voices/*.ogg')))
 
 
 def chunks(b):
