@@ -326,6 +326,7 @@ pick | हूं | होना v
 pick | था | होना v
 pick | थे | होना v
 pick | थी | होना v
+drop | ताव | name
 drop | में | n
 drop | आम | adj raw
 drop | की | post
@@ -546,6 +547,7 @@ form | آمنے | आमने | आमने-सामने
 form | گیری | गीरी,गैरी,माहीगीरी | माही गेरी
 form | سیاحوں | सय्याह,सय्याहों | सै्याह
 form | مخواہ | मख़्वाह,ख़्वाह-मख़्वाह | ख़ामख़ा
+form | بگلے,بگلوں | बगले,बगलों | बगला
 form | الحمد | अलहमद | अलहमदुलिल्लाह
 
 # How headwords are written in Urdu that Wiktionary gives only in Devanagari, where the spelling by rule is wrong.
@@ -669,6 +671,13 @@ gap | شعبہ,شعبے,شعبوں | शोबा,शोबे,शोबों |
 gap | طلبا | तलबा | n m | students
 gap | شیشم | शीशम | n f | Indian rosewood
 gap | ٹھو | ठो | part | after a number: pieces of, of them (eastern: do tho)
+gap | تڑکے | तड़के | adv | at dawn, very early in the morning
+gap | تاؤ | ताव | n m | heat; a fit of temper
+gap | ہتھوڑی | हथौड़ी | n f | small hammer
+gap | مینڈکی | मेंढकी | n f | female frog
+gap | چڑا,چڑے | चिड़ा,चिड़े | n m | male sparrow
+gap | کسورا,کسورے | कसोरा,कसोरे | n m | small clay cup
+gap | ٹھونکنا,ٹھونک | ठोंकना,ठोंक | v | to hammer, knock in
 
 pick | भला | भला part
 pick | आंच | आँच n flame

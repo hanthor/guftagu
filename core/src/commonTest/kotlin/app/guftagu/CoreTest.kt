@@ -18,8 +18,9 @@ class CoreTest {
             }
         }
         assertEquals(6, content.stories.size); assertTrue(content.stories.all { it.credit == null })
-        assertEquals(15, content.tales.size); assertEquals(content.allStories.size, content.allStories.map { it.id }.toSet().size)
-        content.tales.forEach { s -> s.credit!!.run { assertTrue(author.isNotBlank() && url.startsWith("https://storyweaver.org.in/stories/"), s.id) } }
+        assertEquals(17, content.longer.size); assertEquals(8, content.fables.size); assertEquals(25, content.tales.size); assertEquals(content.allStories.size, content.allStories.map { it.id }.toSet().size)
+        content.fables.forEach { s -> s.credit!!.run { assertTrue(hindi.isEmpty() && cover == "E. Boyd Smith" && url.startsWith("https://archive.org/details/"), s.id) } }
+        content.longer.forEach { s -> s.credit!!.run { assertTrue(author.isNotBlank() && url.startsWith("https://storyweaver.org.in/stories/"), s.id) } }
         content.tales.map { it.load(content.common) }.let { assertEquals(it.sorted(), it, "the easiest first") }
         content.allStories.forEach { s ->
             assertEquals(6, s.questions.flatMap { it.options }.toSet().size, s.id)

@@ -102,7 +102,10 @@ private val ROOMS = listOf(
             shelf(env.content.stories) { tr(it.sub) }
             Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
-            shelf(env.content.tales) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+            shelf(env.content.longer) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+            Text(tr("Old tales, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Quiet("From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.")
+            shelf(env.content.fables) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
             if (!early) Books(env, open)
         }
         "phrases" -> Tiles(env.content.decks) { d, m ->
@@ -193,6 +196,13 @@ private fun covered(env: Env, picture: String) = picture.startsWith("book:") || 
 @Composable fun Photo(env: Env, file: String, modifier: Modifier, says: String? = null) {
     val image by produceState<ImageBitmap?>(null, file) { value = withContext(slowly) { env.phone.image(file) } }
     Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize(), contentScale = ContentScale.Crop) } }
+}
+
+/** The whole of a picture from the assets, in its own shape. A tall one is narrower, so that something is left of the screen. */
+@Composable fun Whole(env: Env, file: String, says: String? = null) {
+    val image by produceState<ImageBitmap?>(null, file) { value = withContext(slowly) { env.phone.image(file) } }
+    val shape = image?.let { it.width.toFloat() / it.height } ?: 1f
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { Box(Modifier.widthIn(max = if (shape < 1f) 230.dp else 480.dp).fillMaxWidth().aspectRatio(shape).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize()) } } }
 }
 
 /** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */

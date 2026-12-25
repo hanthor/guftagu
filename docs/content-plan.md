@@ -162,13 +162,14 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 [NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
 
-**StoryWeaver gave the app 15 stories.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu. What we found:
+**StoryWeaver gave the app 17 stories.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu. What we found:
 
 - **Reading or saving the text there needs an account.** The search is open. We didn't go round the sign-in.
 - **Some of it is open elsewhere.** [global-asp/pb-source](https://github.com/global-asp/pb-source) on GitHub has the text of 146 Hindi stories, 137 of them also in English, and none in Urdu. Ours come from there.
 - **So the Urdu script is our own,** made from the Hindi and then read line by line. No native speaker has checked it, nor the changes to the Hindi. Ask one.
 - **The Hindi was changed a little:** slips corrected, some formal words made everyday ones, long passages split into lines, quizzes and fact pages left out. Remarks on people's looks are gone from two stories. One boy's name was changed because it reads badly in Urdu script. The English is the published version, fitted to the Hindi.
 - They are in `tales.txt`. A line that starts with `@` holds the writer, who put it into Hindi, who put it into English, the address and any special change. The app shows all of that with the story.
+- **The Panchatantra:** we found no openly licensed set in everyday language to take. StoryWeaver has none in Urdu, and LibriVox's Hindi reading is of a very Sanskritised text from 1910. So eight tales are told in our own words, with [drawings from 1908](story-credits.md). That book has four more drawings.
 - **Next:** the Urdu books on the site itself, if someone signs in with their own account and checks each licence line.
 
 **Other public videos:** link to them, as we do with shows. Those on YouTube can also be watched in the app. Being free to watch doesn't make a video free to copy.

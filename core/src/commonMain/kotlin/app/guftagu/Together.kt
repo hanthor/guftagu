@@ -99,16 +99,21 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
 
         /** Picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
         val TALES = listOf("croc" to "02 03 04 05 06", "read" to "02 04 06 08 09", "tall" to "03 04 05 06 08 09 10", "fruit" to "02 03 04 06 11 12 13", "tom" to "02 04 05 08 11 12 13", "hippo" to "02 04 05 07 08 09").map { (id, p) -> id to p.split(" ") }
+            // Between them, old tales with one drawing each: what led to it and what follows is for the two of them to say.
+            .let { books -> val one = listOf("kachhua", "kuan", "khoonti", "bagla", "mendhak", "gauraiya", "chaal", "oont").map { it to emptyList<String>() }; books.take(2) + one[0] + books[2] + one[1] + books[3] + one[2] + books[4] + one[3] + books[5] + one.drop(4) }
         /** To ask for a word in the middle of a story. */
         val ASK = line("اسے کیا کہتے ہیں؟", "इसे क्या कहते हैं?", "ise kya kehte hain?", "What is this called?")
         private val NOW = Line("یہاں کیا ہو رہا ہے؟", "यहाँ क्या हो रहा है?", "yahaan kya ho raha hai?", "What is happening here?")
         private val THEN = Line("پھر کیا ہوا؟", "फिर क्या हुआ?", "phir kya hua?", "And then what happened?")
+        private val BEFORE = Line("اس سے پہلے کیا ہوا ہوگا؟", "इससे पहले क्या हुआ होगा?", "isse pehle kya hua hoga?", "What do you think happened before this?")
+        private val AFTER = Line("اب آگے کیا ہوگا؟", "अब आगे क्या होगा?", "ab aage kya hoga?", "What will happen next?")
         /** The story to go on with: the first not yet told, or else the one told longest ago. */
         fun nextTale(finished: Map<String, Long>): String = (TALES.firstOrNull { "$TOGETHER:${it.first}" !in finished } ?: TALES.minBy { finished.getValue("$TOGETHER:${it.first}") }).first
 
         /** A story built by the two of them: first what happens in each picture, then all of it, and then once more without the pictures. */
         fun story(tale: String): Together {
             val pages = TALES.first { it.first == tale }.second.map { "books/$tale-$it.jpg" }
+            if (pages.isEmpty()) return drawn(tale)
             return Together(pages.mapIndexed { i, p -> val q = if (i == 0) NOW else THEN
                 TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो जुमलों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
                     Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough."), q, pages = listOf(p)) } +
@@ -116,6 +121,19 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
                     Line("اب پوری کہانی سنائیے، تصویریں دیکھتے ہوئے۔", "अब पूरी कहानी सुनाइए, तस्वीरें देखते हुए।", "ab poori kahaani sunaaiye, tasveeren dekhte hue.", "Now tell the whole story, picture by picture."), THEN, pages = pages) +
                 TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویروں کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीरों के बग़ैर। आख़िर में उनका कोई एक जुमला चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveeron ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the pictures. At the end, pick one thing they said and ask: \"How else would you say that?\""),
                     Line("ایک بار اور سنائیے، تصویریں دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीरें देखे बग़ैर।", "ek baar aur sunaaiye, tasveeren dekhe baghair.", "Tell it once more, without looking at the pictures."), THEN, pages = pages), tale = tale)
+        }
+
+        /** The same from one drawing: what happens in it, what came before, and what comes next. */
+        private fun drawn(tale: String): Together {
+            val one = listOf("covers/$tale.jpg")
+            return Together(listOf(NOW, BEFORE, AFTER).mapIndexed { i, q ->
+                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो जुमलों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
+                    if (i == 0) Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough.")
+                    else Line("جو آپ کو لگے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो आपको लगे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo aap ko lage, vo kahiye. ek lafz bhi kaafi hai.", "Say what you think. One word is enough."), q, pages = one) } +
+                TogetherStep("tell:$tale", Doing.TELL, Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),
+                    Line("اب پوری کہانی سنائیے: پہلے کیا ہوا، پھر یہ، اور آخر میں کیا ہوا۔", "अब पूरी कहानी सुनाइए: पहले क्या हुआ, फिर यह, और आख़िर में क्या हुआ।", "ab poori kahaani sunaaiye: pehle kya hua, phir yeh, aur aakhir mein kya hua.", "Now tell the whole story: what came first, then this, and how it ended."), THEN, pages = one) +
+                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویر کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीर के बग़ैर। आख़िर में उनका कोई एक जुमला चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveer ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the picture. At the end pick one of their sentences and ask: \"How else could you say it?\""),
+                    Line("ایک بار اور سنائیے، تصویر دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीर देखे बग़ैर।", "ek baar aur sunaaiye, tasveer dekhe baghair.", "Tell it once more, without looking at the picture."), THEN, pages = one), tale = tale)
         }
 
         /** What a session is about, most needed first: words that are new or not known yet, then the rest as [seed] has it. Kept for as long as the session lasts, since what it teaches changes the answer. */

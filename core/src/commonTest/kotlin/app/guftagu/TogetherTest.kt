@@ -50,11 +50,17 @@ class TogetherTest {
     }
 
     @Test fun aStoryIsBuiltThenToldThenToldWithoutThePictures() {
-        for ((id, pages) in Together.TALES) {
+        for ((id, pages) in Together.TALES.filter { it.second.isNotEmpty() }) {
             val book = content.books.single { it.id == id }; val l = steps(Together.story(id)); assertTrue(pages.size in 4..8, id)
             assertTrue(book.leaves.map { book.picture(it) }.containsAll(l.first { it.part == Doing.TELL }.pages), id)
             assertEquals(List(pages.size) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part }); assertEquals(l.last().pages, l.filter { it.part == Doing.SEE }.flatMap { it.pages })
         }
+    }
+
+    /** An old tale has one drawing: they say what happens in it, what came before and what comes next. */
+    @Test fun aStoryCanGrowOutOfOneDrawing() {
+        val drawn = Together.TALES.filter { it.second.isEmpty() }.map { it.first }; assertEquals(content.fables.map { it.id }.toSet(), drawn.toSet()); assertEquals("croc", Together.TALES[0].first, "a book's story comes first")
+        for (id in drawn) { val l = steps(Together.story(id)); assertEquals(List(3) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part }); assertEquals(setOf(listOf("covers/$id.jpg")), l.map { it.pages }.toSet()); assertEquals(3, l.take(3).map { it.word.ur }.toSet().size) }
     }
 
     @Test fun storiesTakeTurnsAndSayNothingOfWords() {

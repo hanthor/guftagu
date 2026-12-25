@@ -243,7 +243,7 @@ import kotlinx.coroutines.delay
     }) {
         when (stage) {
             0 -> {
-                Banner(env, "story:${st.id}")
+                if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
                 Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
@@ -252,6 +252,8 @@ import kotlinx.coroutines.delay
                 st.credit?.let { StoryCredit(env, it) }
             }
             1 -> {
+                // Without a voice this is the first page, and the drawing belongs on it.
+                if (!voice && st.credit?.old == true) Whole(env, "covers/${st.id}.jpg")
                 ScriptPicker(s)
                 if (!s.settings.urduOnly) Quiet("Tap a sentence for its English.")
                 if (voice) FilledTonalButton({ env.speaker.sayAll(st.lines) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Read along")) }
@@ -275,10 +277,12 @@ import kotlinx.coroutines.delay
     }
 }
 
-/** The credit a story's licence asks for, with a link to the original. */
-@Composable private fun StoryCredit(env: Env, c: Credit) = if (env.settings.urduOnly) {
+/** The credit a story's licence asks for, with a link to the original. An old tale has only its drawing to thank for. */
+@Composable internal fun StoryCredit(env: Env, c: Credit) = if (c.old && !env.settings.urduOnly) Text(buildAnnotatedString {
+    append("An old tale, told in our own words. Drawing by ${c.cover}, from "); withLink(LinkAnnotation.Url(c.url)) { append("The Tortoise and the Geese") }; append(" (1908), which is out of copyright.")
+}, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) else if (env.settings.urduOnly) {
     val links = LocalUriHandler.current; var failed by remember { mutableStateOf(false) }
-    TextButton({ failed = runCatching { links.openUri(c.url) }.isFailure }, shape = RoundedCornerShape(4.dp), contentPadding = PaddingValues(0.dp)) { Text(tr("A story from Pratham Books. See the original and who made it")) }
+    TextButton({ failed = runCatching { links.openUri(c.url) }.isFailure }, shape = RoundedCornerShape(4.dp), contentPadding = PaddingValues(0.dp)) { Text(tr(if (c.old) "The drawing is from an old book. See the book" else "A story from Pratham Books. See the original and who made it")) }
     if (failed) Quiet("Nothing on this phone could open that link.") else Unit
 } else Text(buildAnnotatedString {
     append("By ${c.author}. "); if (c.hindi.isNotEmpty() && c.hindi != c.author) append("Hindi by ${c.hindi}. "); if (c.english.isNotEmpty() && c.english != c.author) append("English by ${c.english}. ")

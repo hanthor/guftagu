@@ -388,10 +388,10 @@ const picture = pic => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PI
 const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
 const tiles = l => h('ul', { class: 'tiles' }, l.map(tile))
 async function stories() {
-  const box = h('div', { class: 'part' }, quiet('One moment…')), first = h('div', { class: 'part' }, quiet('One moment…')), lost = () => h('p', {}, tr('Check the connection and try again.'))
-  const draw = () => { box.replaceChildren(web.hasTales() ? tiles(web.longer()) : lost()); first.replaceChildren(web.hasBooks() ? tiles(web.books()) : lost()) }
+  const box = h('div', { class: 'part' }, quiet('One moment…')), first = h('div', { class: 'part' }, quiet('One moment…')), old = h('div', { class: 'part' }, quiet('One moment…')), lost = () => h('p', {}, tr('Check the connection and try again.'))
+  const draw = () => { box.replaceChildren(web.hasTales() ? tiles(web.longer()) : lost()); old.replaceChildren(web.hasTales() ? tiles(web.fables()) : lost()); first.replaceChildren(web.hasBooks() ? tiles(web.books()) : lost()) }
   const books = [h('h2', {}, tr('Picture books, the easiest first')), quiet('Read by a person. You can follow them before you know much, because the pictures tell you what the words mean.'), first], early = web.early()
-  page({ title: tr('Stories') }, early && [books, h('h2', {}, tr('Short stories'))], tiles(web.stories()), h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, !early && books)
+  page({ title: tr('Stories') }, early && [books, h('h2', {}, tr('Short stories'))], tiles(web.stories()), h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, h('h2', {}, tr('Old tales, the easiest first')), quiet('From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.'), old, !early && books)
   await Promise.allSettled([tales(), shelf()]); draw()
 }
 function talks() { page({ title: tr('Conversations') }, quiet('Someone speaks to you. Think of a reply, say it aloud, and see how it compares.'), me(() => {}), tiles(web.talks())) }
@@ -428,6 +428,8 @@ const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria
 function timed() { let since = Date.now(); const time = () => { web.time(Math.min(400, Math.round((Date.now() - since) / 1000))); since = Date.now() }; return [time, f => { hush(); time(); f(); scrollTo(0, 0); focus() }] }
 const vocabulary = v => v.length > 0 && [h('h2', {}, tr('Words to keep')), v.map(v => h('div', { class: 'panel' }, scripts(v.line), web.settings().only && v.simple && [scripts(v.simple), speak(v.simple)]))]
 
+/** A cover is square, and the drawing of an old tale is shown whole. */
+const look = credit => credit?.old ? ' whole' : credit ? ' cover' : ''
 async function story(id) {
   const mine = here(); let c = web.story(id)
   if (!c && !web.hasTales()) { try { await tales() } catch { return mine === here() && page({ title: tr('Stories'), back: '/stories' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => story(id), 'main')) } c = web.story(id) }
@@ -435,18 +437,18 @@ async function story(id) {
   if (!c) return lost()
   const { title } = c.card, answers = [], tools = share(title, mine), back = '/stories', whole = c.lines.map(l => l.line), [time, to] = timed(), top = { title, back, tools }
   function listen() {
-    page({ ...top, progress: 5, bottom: button(tr('Now read it'), () => to(read), 'main') }, h('div', { class: 'front' + (c.credit ? ' cover' : '') }, picture(c.card.pic)), c.card.ur && h('p', { class: 'name', lang: 'ur', dir: 'rtl' }, c.card.ur), quiet(c.card.sub),
+    page({ ...top, progress: 5, bottom: button(tr('Now read it'), () => to(read), 'main') }, h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic)), c.card.ur && h('p', { class: 'name', lang: 'ur', dir: 'rtl' }, c.card.ur), quiet(c.card.sub),
       h('p', {}, tr("Listen first, without the text. Catch the gist; don't stop for every word.")), teller(id, whole, { label: k('Play the story') }), credit(c.credit))
   }
   function read() {
     const can = voice.can(), t = lined(c.lines, { english: false, words: n => web.spots(whole[n], voice.script()), hear: can ? i => voice.say(id, [whole[i]], { first: i }) : null })
-    page({ ...top, progress: 35, bottom: button(tr('Check my understanding'), () => to(() => question(0)), 'main') }, !can && c.credit && h('div', { class: 'front cover' }, picture(c.card.pic)), mute(), t.chips, can && teller(id, whole, { label: k('Read along') }),
+    page({ ...top, progress: 35, bottom: button(tr('Check my understanding'), () => to(() => question(0)), 'main') }, !can && c.credit && h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic)), mute(), t.chips, can && teller(id, whole, { label: k('Read along') }),
       can ? quiet('Tap a line to hear it again. Then tap one of its words, or press and hold any word, to hear other people say it.') : quiet('Tap a line, and then one of its words, to see what it means and hear people say it.'), t.lines, vocabulary(c.vocab), credit(c.credit))
     along(id, t)
   }
   const question = i => asked(c.questions, i, answers, { ...top, progress: 55, onward: to, last: k('Finish'), wrong: k('Not quite. The right one has a tick.'), end })
   function end() {
-    web.finished('story', id); const all = c.credit ? web.longer() : web.stories(), at = all.findIndex(x => x.id === id), more = [...all.slice(at + 1), ...all.slice(0, at)].filter(x => !x.done).slice(0, 2)
+    web.finished('story', id); const all = c.credit?.old ? web.fables() : c.credit ? web.longer() : web.stories(), at = all.findIndex(x => x.id === id), more = [...all.slice(at + 1), ...all.slice(0, at)].filter(x => !x.done).slice(0, 2)
     page({ ...top, progress: 100, bottom: link(tr('All the stories'), '/stories', 'main') }, h('h2', {}, tr('%d of %d right', c.questions.filter((q, i) => answers[i] === q.right).length, c.questions.length)), button(tr('Read it again'), () => to(read), 'edge'), more.length > 0 && [h('h2', {}, tr('Another one?')), tiles(more)])
   }
   leave = time; if (voice.can()) listen(); else read()
@@ -498,6 +500,7 @@ function watching() {
 /** The credit that a story's licence asks for, with a link to the original. */
 function credit(c) {
   if (!c) return null
+  if (c.old) return h('p', { class: 'quiet', lang: web.settings().only ? null : 'en', dir: web.settings().only ? null : 'ltr' }, web.settings().only ? out(tr('The drawing is from an old book. See the book'), c.url) : [`An old tale, told in our own words. Drawing by ${c.cover}, from `, out('The Tortoise and the Geese', c.url), ' (1908), which is out of copyright.'])
   if (web.settings().only) return h('p', { class: 'quiet' }, out(tr('A story from Pratham Books. See the original and who made it'), c.url))
   return h('p', { class: 'quiet', lang: 'en', dir: 'ltr' }, `By ${c.author}. `, c.hindi && c.hindi !== c.author && `Hindi by ${c.hindi}. `, c.english && c.english !== c.author && `English by ${c.english}. `, 'Published by Pratham Books on ', out('StoryWeaver', c.url), ' under ', out('CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'),
     `. Changed for this app: the Urdu script was made from the Hindi and roman added, some words were made simpler, and the English was fitted to the Hindi. ${c.changed}`.trimEnd(), c.cover && ` Cover picture by ${c.cover}, made smaller.`)
