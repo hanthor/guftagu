@@ -9,7 +9,7 @@ enum class Act(val skill: Skill) { RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(
  * Why something is on today's list, by name in the backup: [KIND] what this kind is for; [DUE] cards nearly forgotten; [GAP] days without this skill; [THEME] the theme of the day's recording; [UNIT] the learner's unit;
  * [FAST] fast speech stops them; [HARD] it was too hard before; [NEW] a kind not tried yet; [WHILE] one not done for long; [LIKED] one they nearly always finish; [PICK] a recording, chosen as [Pick] says.
  */
-enum class Cause { KIND, DUE, GAP, THEME, UNIT, FAST, HARD, NEW, WHILE, LIKED, PICK }
+enum class Cause { KIND, DUE, GAP, THEME, UNIT, FAST, ASKED, HARD, NEW, WHILE, LIKED, PICK }
 /** One thing to do today. [key] opens it. [note] is the number or the words [cause] speaks of. */
 data class Item(val kind: Act, val key: String, val cause: Cause = Cause.KIND, val note: String = "")
 /** What Today offers on [day]. It stays the same all day, unless the learner's answers, written in [sign], change. */
@@ -134,7 +134,7 @@ object Guide {
                 Telling.again(store.told.values, today)?.takeIf { !cool("tell:${it.id}") }?.let { add(weigh(Item(Act.RETELL, "tell:${it.id}"), 2.5f).keep()) }
                 Life.due(store.told.values, today)?.takeIf { !cool("life:${it.id}") }?.let { add(weigh(Item(Act.LIFE, "life:${it.id}"), 2.5f).keep()) }
                 if (set.level != 1 && begun <= today - 7 && !cool("asking") && maxOf(last[Act.ASK] ?: 0, store.tastes[Act.ASK]?.last ?: 0) <= today - 7) add(weigh(Item(Act.ASK, "asking"), 1.6f))
-                again(content, library, store, aim, ::cool)?.takeIf { it.key != hear.key }?.let { add(weigh(it, 0.8f)) }
+                again(content, library, store, aim, ::cool)?.takeIf { it.key != hear.key }?.let { add(weigh(it, if (it.cause == Cause.ASKED) 8.5f else 0.8f)) }
             }
         }.filter { c -> out.none { it.kind == c.item.kind } && c.item.kind != not && (only == null || c.item.kind == only) && !cool(c.item.key) }.sortedByDescending { it.score }.toMutableList()
 
@@ -146,7 +146,7 @@ object Guide {
         if (only != null || not != null) all.firstOrNull { it.item.kind != Act.RECALL }?.let(::take) else {
             // What is due comes back when it was promised. Several voices on one question are listening enough for a day, now and then.
             val voices = all.find { it.item.kind == Act.VOICES }?.takeIf { luck("voices", today) < 0.5f }
-            all.filter { it.item.kind == Act.HEAR && voices == null || it == voices || it.item.kind == Act.RECALL && it.score > 8 }.forEach(::take)
+            all.filter { it.item.kind == Act.HEAR && voices == null || it == voices || it.item.kind == Act.RECALL && it.score > 8 || it.item.cause == Cause.ASKED }.forEach(::take)
             if (voices != null) all.removeAll { it.item.kind == Act.HEAR }
             // Every day has something to say aloud.
             if (out.none { it.kind.skill == Skill.SPEAK && it.kind != Act.ASK }) all.firstOrNull { it.item.kind.skill == Skill.SPEAK && it.item.kind != Act.ASK }?.let(::take)
@@ -173,7 +173,8 @@ object Guide {
         val today = store.day(); val fast = store.stops().firstOrNull()?.first == Stop.FAST
         return (content.clips + library).asSequence().filter { c -> "clip:${c.id}" in store.finished && !cool("clip:${c.id}") && store.heard[c.id]?.let { it.fault == null && it.sounded != Sounded.READ } == true }.mapNotNull { c ->
             val h = store.heard.getValue(c.id); val rest = today - store.finished.getValue("clip:${c.id}"); val stopped = (h.stops[Stop.FAST] ?: 0) > 0 || (content.pace[c.id]?.rate ?: 0f) >= Pace.FAST
-            when { rest !in 3..30 -> null; h.felt == Felt.HARD && aim.load(c) <= aim.words * 1.6f -> Item(Act.AGAIN, "clip:${c.id}", Cause.HARD) to rest; fast && stopped -> Item(Act.AGAIN, "clip:${c.id}", Cause.FAST) to rest; else -> null }
+            // What they asked to hear again comes on its day, and what they are done with stays away.
+            when { h.again != null && h.again > 0 && rest >= h.again -> Item(Act.AGAIN, "clip:${c.id}", Cause.ASKED) to -1000L + rest; h.again != null || rest !in 3..30 -> null; h.felt == Felt.HARD && aim.load(c) <= aim.words * 1.6f -> Item(Act.AGAIN, "clip:${c.id}", Cause.HARD) to rest; fast && stopped -> Item(Act.AGAIN, "clip:${c.id}", Cause.FAST) to rest; else -> null }
         }.minByOrNull { it.second }?.first
     }
 }

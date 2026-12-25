@@ -36,7 +36,7 @@ class UrduOnlyTest {
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); repeat(4) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); look("welcome-${3 - it}") }
-        repeat(4) { tap("Next") }; tap("Start")
+        repeat(4) { tap("Next") }; tap("No, don't share"); tap("Start")
     }
 
     /** Checks everything on screen, drawn or spoken, and saves a picture. */

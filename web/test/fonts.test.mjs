@@ -19,7 +19,7 @@ test('words look the same in the cut-down fonts', async t => {
       for (const [n, u] of [['cut', a], ['whole', b]]) document.fonts.add(await new FontFace(n, `url(${u})`).load())
       const c = new OffscreenCanvas(400, 90), g = c.getContext('2d', { willReadFrequently: true }), wrong = []
       const draw = (font, w) => { g.clearRect(0, 0, 400, 90); g.font = `28px ${font}`; g.fillText(w, 20, 55); return new Uint32Array(g.getImageData(0, 0, 400, 90).data.buffer) }
-      for (const w of words) { const x = draw('cut', w), y = draw('whole', w); if (g.measureText(w).width === 0 || x.some((v, i) => v !== y[i])) wrong.push(w) }
+      for (const w of words) { const x = draw('cut', w), wide = g.measureText(w).width, y = draw('whole', w); if (wide !== g.measureText(w).width || x.some((v, i) => v !== y[i])) wrong.push(w) }
       return wrong
     }, [url(join(HERE, `fonts/${cut}.woff2`)), url(join(WHOLE, `${whole}.ttf`)), words])
     t.diagnostic(`${cut}: ${words.length} words, ${wrong.length} different`); assert.ok(words.length > 300); assert.deepEqual(wrong, [], cut)
