@@ -1,6 +1,6 @@
 # Learning from people: what we take from the Growing Participator Approach and its relatives
 
-A plan, in order. It comes from reading Greg Thomson's guides to all six phases and about twenty related approaches. The guides are copyrighted, with informal copying allowed, so they aren't in this repository: the activities here are written in our own words, and the sources are linked.
+A plan, in order. The findings behind it, approach by approach, and the rules that follow from them are in [the specification](approaches.md). It comes from reading Greg Thomson's guides to all six phases and about twenty related approaches. The guides are copyrighted, with informal copying allowed, so they aren't in this repository: the activities here are written in our own words, and the sources are linked.
 
 **The honest limits.** We found no controlled study of the Growing Participator Approach, nor of its relatives LAMP, the Silent Way or Community Language Learning. The best-supported moves are plainer: hear several people on one topic, say something again after a correction, work out what stopped you. And Thomson is blunt that "a computer program is not a living person who can nurture you" ([phase 6 guide](https://growingparticipatorapproach.wordpress.com/phase-6-guide/)). The app's job is to get you ready for people and make more of the time you have with them.
 
