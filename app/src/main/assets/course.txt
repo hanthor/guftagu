@@ -21,7 +21,7 @@ phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15
 clips: cinema
 story: bhool
 speak: 5
-topics: Booking a cab, My district
+topics: Booking a cab, My district, Describing pictures
 shows: karachi taxi
 # food | What's cooking | Order, praise and explain food
 phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13

@@ -5,6 +5,7 @@
 # spell | Urdu | Devanagari                  how a headword is usually written, where Wiktionary's Urdu is a rarer way.
 # loan | Urdu,… | Devanagari,… | English      an English word said in Hindi and Urdu. The app says that nobody has checked these.
 # gap  | Urdu | Devanagari | part of speech | meaning      a common word Wiktionary has no entry for. Written for Guftagu, not from Wiktionary, and unchecked: the app says so.
+# A fluent speaker who has checked a loan or gap line, correcting it if need be, adds "| checked" at its end. The next build then drops that word's *.
 # not  | Urdu or Devanagari,… | headword     spellings the extract gives this headword by mistake (*: every headword, but for their own).
 # mean | headword | part of speech | meaning; meaning [| only]    plain words for the small words of grammar, whose entries read like a grammar book (only: in place of the whole entry).
 # drop | headword | part of speech [word]     an entry that would only mislead (with a word: only the one that has it among its meanings).
