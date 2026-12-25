@@ -4,7 +4,9 @@ Story 0.2 of [the iPhone epic](iphone-epic.md). Looked up in December 2026.
 
 **Decision:** keep Ogg Opus as the only format we publish. If it fails on a real iPhone, the second format is **the same Opus sound in a CAF file**, which `harvest.py --format caf` can already make.
 
-**Status:** nothing here has been tried on an iPhone yet. [The check below](#what-to-check-on-an-iphone) settles it. A [test on an iPhone simulator](../core/src/iosTest/kotlin/app/guftagu/RealSoundTest.kt) puts the built-in `cinema.ogg` through the app's own player, beside a WAV file as a control. **Its result is pending.**
+**Status:** nothing here has been tried on an iPhone yet. [The check below](#what-to-check-on-an-iphone) settles it. A [test on an iPhone simulator](../core/src/iosTest/kotlin/app/guftagu/RealSoundTest.kt) puts the built-in `cinema.ogg` through the app's own player, beside a WAV file as a control. **It passed** in the `iphone` job on `main` ([run 51846265711](https://github.com/hanthor/guftagu/actions/runs/51846265711)): on the simulator, `cinema.ogg` played from the start, from 23.55 s and slowly, and so did the WAV file.
+
+**What this does not show:** it is a simulator, not a real iPhone. The test checks that the player starts and its position moves, not which word is heard, the pitch or that any sound comes out. It uses no recording from a pack.
 
 ## Why there is a doubt
 
@@ -13,7 +15,7 @@ The iPhone app plays recordings with `AVAudioPlayer` (`Gear.kt`).
 - Apple added Ogg Opus [in iOS 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/), but that announcement is about Safari, not apps.
 - Two other projects report that `AVAudioPlayer` opens Ogg Opus and then doesn't start it: [one on the iOS 26.5 simulator](https://github.com/kaishi00/hermes-conduit/pull/3996), [one on the iOS 27 simulator](https://github.com/MustafaKoceerr/JustRelax/pull/47). We found no report from a real phone.
 
-So expect the current files to fail with the player we have.
+Our [simulator test](#our-recordings-on-iphone) did not reproduce these reports with the built-in `cinema.ogg`. What a real iPhone does is still open.
 
 ## The two formats
 
