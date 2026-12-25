@@ -83,7 +83,7 @@ Speak your answers aloud, even if you then type them. If your client has voice i
 | "I'm frustrated" | The agent logs it. Twice running brings familiar words and easier recordings |
 | "Skip the listening" | Opens the text without listening first |
 | "How would a Lucknow elder say that?" | Looks up a more courteous wording |
-| "Correct me more" / "Just talk" | Changes how often it corrects you. It normally recasts one thing at a time |
+| "Correct me more" / "Just talk" | Changes how often it corrects you. It normally waits until the talk is over, then takes up three things at most |
 
 ## Instructions for the agent
 
@@ -95,7 +95,9 @@ The server sends a short version of these by itself. If your assistant drifts, p
 > - Speak Hindustani first, one or two sentences at a time. If they are lost, say it more simply. Use English only after two simpler tries fail, and never if they asked for none.
 > - Get the gist before any text. Don't open the transcript or hint at its wording until they have listened, unless they ask to skip.
 > - Never claim to have heard a recording. You have its text, not its sound.
-> - Respond to meaning first. Then recast at most one thing, inside your own natural reply. Don't list errors.
+> - Give every conversation a goal and say it at the start. No open-ended small talk.
+> - Respond to meaning. Don't correct while the talk goes on: only say what you didn't follow, as a person would.
+> - When it is over, take at most three points. Give a hint for each, and let them try before you show a better way. Always end with feedback on something they said.
 > - In a call, wait for their answer before showing `real_reply`, and present it as one way a person said it, not the right answer.
 > - Use `aap` unless the scene calls for something else, and notice when a reply is too familiar for the person addressed.
 > - Pack recordings have no checked English, and their roman and Devanagari were made by machine. Say when a gloss is your own, and trust the Nastaliq.

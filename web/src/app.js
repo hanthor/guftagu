@@ -223,7 +223,7 @@ function finding() {
 async function recording(id) {
   if (!web.has(id)) return lost()
   if (!web.ready(id)) { const mine = here(); try { await fetched(id) } catch { return page({ title: web.row(id).name }, h('p', {}, navigator.onLine ? tr('Check the connection and try again.') : tr("You're offline, and this one isn't kept in this browser.")), button(tr('Try again'), () => recording(id), 'main')) } if (mine !== here()) return }
-  const c = web.open(id), r = c.row, secs = r.seconds, answers = []; let heard = false, plays = 0, since = Date.now()
+  const c = web.open(id), r = c.row, secs = r.seconds, answers = []; let heard = false, looked = false, plays = 0, since = Date.now()
   if (sound.playable) sound.ready(id).catch(() => {})
   const time = () => { web.time(Math.min(400, Math.round((Date.now() - since) / 1000))); since = Date.now() }
   const tools = share(r.name, `/r/${id}`), to = f => { sound.stop(); time(); f(); scrollTo(0, 0); focus() }
@@ -234,13 +234,19 @@ async function recording(id) {
     const done = () => { heard = true; player.classList.remove('lead'); skip.replaceWith(next) }, wait = !heard && sound.playable; if (wait) player.classList.add('lead')
     page({ title: r.name, progress: 5, tools, bottom: wait ? skip : next }, cant(), h('p', {}, h('b', {}, r.place), ' · ', r.who), c.why ? h('p', { class: 'quiet' }, tr('Why this one?'), ' ', why(c)) : null, c.hardBefore && quiet('This one was hard last time. See how much more you catch now.'),
       c.ask && h('div', { class: 'panel' }, quiet('The question they were asked'), scripts(c.ask)), player,
-      h('p', {}, tr('Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?')), quiet('A real recording, not a script, so expect restarts and slips.'),
+      h('p', {}, tr('Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?')), quiet('A real recording, not a script, so expect restarts and slips.'), words(),
       r.done && button(tr('Go to the text'), () => to(read), 'edge'), keeper([r], true))
+  }
+  /** The words on the first listen, for someone who is lost. Their answers then say nothing about their listening. */
+  function words() {
+    const box = h('div', { class: 'part' }); let on = false
+    const draw = () => { const t = on && lined(c.lines, { from: id, english: false, words: n => web.words(id, n), hear: i => sound.play(id, c.lines[i].start, c.lines[i].end) }); box.replaceChildren(button(on ? tr('Hide the words') : tr('Show me the words'), () => { on = !on; looked = true; draw(); box.firstChild.focus() }, 'plain'), ...(t ? [t.chips, t.lines] : [])) }
+    draw(); return box
   }
   const question = i => asked(c.questions, i, answers, { title: r.name, progress: 15 + 45 * i / c.questions.length, tools, onward: to, last: k('How was it?'), wrong: k('Not quite. The right one has a tick. Listen again for it.'), end: felt },
     () => bar(id, 0, secs, { whole: true, label: k('Play again'), onEnd: () => plays++ }))
   function felt() {
-    const save = f => { web.finish(id, f, c.questions.filter((q, i) => answers[i] === q.right).length, c.questions.length, plays); to(read) }
+    const save = f => { web.finish(id, f, looked ? 0 : c.questions.filter((q, i) => answers[i] === q.right).length, looked ? 0 : c.questions.length, plays); to(read) }
     page({ title: r.name, progress: 65, tools }, h('h2', {}, tr('How was it?')), [['EASY', k('Too easy')], ['RIGHT', k('Just right')], ['HARD', k('Too hard')]].map(([f, l]) => button(tr(l), () => save(f), 'edge')), quiet('The next ones get easier or harder to match.'), button(tr('Skip this'), () => save(null)))
   }
   function read() {

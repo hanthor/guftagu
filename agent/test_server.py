@@ -42,7 +42,7 @@ def test_no_spoilers_and_the_gate():
 def test_one_recast():
     async def f(c, call):
         d, _ = await call('evaluate_task_response', learner_handle='anon-2', task_id='mehmaan', user_utterance='tum andar aao, yeh tumhari ghar ka hai')
-        assert d['agent_guidance']['max_explicit_corrections'] == 1 and d['register_fit'] == 'too_informal' and isinstance(d['single_recast']['natural_phrase'], str) and d['deferred_grammar_notes'] == []
+        assert d['agent_guidance']['max_explicit_corrections'] == 0 and d['agent_guidance']['max_corrections_afterwards'] == 3 and d['register_fit'] == 'too_informal' and isinstance(d['single_recast']['natural_phrase'], str) and d['deferred_grammar_notes'] == []
         for t in rows('SELECT * FROM tasks'):
             for turn in json.loads(t['turns_json']):
                 for r in turn['replies']:

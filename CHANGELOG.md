@@ -1,5 +1,12 @@
 # Changes
 
+## 1.30
+
+- **Make up a story from pictures, with someone.** In Practise with someone, you go through a few pictures and say together what happens. Then you tell the whole story, and tell it once more without the pictures. There are six stories. At the end you can hear how the book tells it. Your helper still needs no English.
+- **Speak at length without a clock.** The clock is off unless you want it. After the first round you listen to yourself and put one or two things better, and you see them while you tell the story again.
+- **Show me the words** is now there from the first time you hear a recording, on the phone and on the web. If you use it, your answers aren't counted as listening.
+- **The AI assistant lets you finish.** It keeps corrections until the talk is over, takes up three at most, and gives you a hint before the answer. Each conversation has a goal, and ends with something you can say better.
+
 ## 1.29
 
 - **Picture books for beginners.** Eleven short ones, read aloud by a person. First you only look and listen, then you find the right picture by ear, and only then you see the words. The easiest come first, and Today brings them to beginners. In the Library under Stories, and in the web version.

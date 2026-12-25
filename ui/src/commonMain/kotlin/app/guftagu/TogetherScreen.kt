@@ -22,7 +22,10 @@ private val TIPS = mapOf(
     Doing.POINT to Line("عام رفتار سے بولیے، ایک ایک لفظ توڑ کر نہیں۔ ترجمہ مت کیجیے۔", "आम रफ़्तार से बोलिए, एक-एक लफ़्ज़ तोड़कर नहीं। तर्जुमा मत कीजिए।", "aam raftaar se boliye, ek ek lafz tor kar nahin. tarjuma mat keejiye.", "Speak at a normal speed, not word by word. Don't translate."),
     Doing.DO to Line("انھیں سوچنے کا وقت دیجیے۔ غلطی ہو تو بس دوبارہ کہیے۔", "उन्हें सोचने का वक़्त दीजिए। ग़लती हो तो बस दोबारा कहिए।", "unhen sochne ka waqt deejiye. ghalti ho to bas dobaara kahiye.", "Give them time to think. If they get it wrong, just say it again."),
     Doing.NAME to Line("غلط بولیں تو ٹوکیے مت، بس صحیح لفظ خود بول دیجیے۔", "ग़लत बोलें तो टोकिए मत, बस सही लफ़्ज़ ख़ुद बोल दीजिए।", "ghalat bolen to tokiye mat, bas sahi lafz khud bol deejiye.", "If they say it wrong, don't stop them. Just say the right word yourself."),
-    Doing.TALK to Line("زیادہ سنیے، کم بولیے۔ وہ اٹکیں تو ایک لفظ دے دیجیے۔", "ज़्यादा सुनिए, कम बोलिए। वे अटकें तो एक लफ़्ज़ दे दीजिए।", "zyaada suniye, kam boliye. vo atken to ek lafz de deejiye.", "Listen more than you speak. If they get stuck, give them one word."))
+    Doing.TALK to Line("زیادہ سنیے، کم بولیے۔ وہ اٹکیں تو ایک لفظ دے دیجیے۔", "ज़्यादा सुनिए, कम बोलिए। वे अटकें तो एक लफ़्ज़ दे दीजिए।", "zyaada suniye, kam boliye. vo atken to ek lafz de deejiye.", "Listen more than you speak. If they get stuck, give them one word."),
+    Doing.SEE to Line("یہ کہانی آپ دونوں کی ہے، جیسی چاہیں بنائیے۔ کوئی ایک صحیح جواب نہیں۔", "यह कहानी आप दोनों की है, जैसी चाहें बनाइए। कोई एक सही जवाब नहीं।", "yeh kahaani aap donon ki hai, jaisi chaahen banaaiye. koi ek sahi jawaab nahin.", "This story belongs to you both: make of it what you like. There is no one right answer."),
+    Doing.TELL to Line("بیچ میں ٹوکیے مت۔ وہ اٹکیں تو ایک لفظ دے دیجیے۔", "बीच में टोकिए मत। वे अटकें तो एक लफ़्ज़ दे दीजिए।", "beech mein tokiye mat. vo atken to ek lafz de deejiye.", "Don't stop them on the way. If they get stuck, give them one word."),
+    Doing.RECALL to Line("پہلے انھیں خود کوشش کرنے دیجیے، پھر اپنا جملہ بتائیے۔", "पहले उन्हें ख़ुद कोशिश करने दीजिए, फिर अपना जुमला बताइए।", "pehle unhen khud koshish karne deejiye, phir apna jumla bataaiye.", "Let them try first, and then tell them how you would say it."))
 
 /** All else the helper sees. They may know no English, so none of it goes through [tr]. */
 private object Say {
@@ -37,21 +40,24 @@ private object Say {
     val LISTEN = Line("سنیے", "सुनिए", "suniye", "Listen")
     val THANKS = Line("شکریہ! آپ کے ساتھ دس منٹ بات کرنا کسی کتاب سے بہتر ہے۔ جو لفظ ابھی نہیں آئے، وہ نیچے لکھے ہیں۔ انھیں باتوں باتوں میں پھر کہیے گا۔", "शुक्रिया! आपके साथ दस मिनट बात करना किसी किताब से बेहतर है। जो लफ़्ज़ अभी नहीं आए, वे नीचे लिखे हैं। उन्हें बातों-बातों में फिर कहिएगा।",
         "shukriya! aap ke saath das minute baat karna kisi kitaab se behtar hai. jo lafz abhi nahin aae, vo neeche likhe hain. unhen baaton baaton mein phir kahiyega.", "Thank you! Ten minutes of talk with you is better than any book. The words that didn't stick are below. Use them again as you chat.")
+    val TOLD = Line("شکریہ! یہ کہانی آپ دونوں نے بنائی۔ دو چار دن بعد ان سے پھر سنیے گا۔", "शुक्रिया! यह कहानी आप दोनों ने बनाई। दो-चार दिन बाद उनसे फिर सुनिएगा।", "shukriya! yeh kahaani aap donon ne banaai. do chaar din baad un se phir suniyega.", "Thank you! You two made this story. Ask them for it again in a few days.")
 }
 private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; else -> ro }
 
 /** A session with somebody who speaks the language: the phone lies between the two, and tells each what to do. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun TogetherScreen(env: Env) {
+@Composable fun TogetherScreen(env: Env, open: (String) -> Unit) {
     val s = env.store; val set = s.settings
     // Which letters the helper reads: often not the ones the learner does.
     var reads by rememberSaveable { mutableStateOf(if (set.lean == "ur" || set.showUr && !set.showHi) "ur" else "hi") }
     var round by rememberSaveable { mutableIntStateOf(0) }; var taps by rememberSaveable { mutableStateOf("") }; var begun by rememberSaveable { mutableStateOf(false) }; var kept by rememberSaveable { mutableStateOf(false) }
     // Someone who only just began may not know a single word.
     var none by rememberSaveable { mutableStateOf(set.level == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
+    /** The story they build from pictures, or empty for pointing, doing and naming. */
+    var tale by rememberSaveable { mutableStateOf("") }; var look by remember(taps, round) { mutableStateOf(false) }
     // Kept as it was, past midnight, a turn of the phone and what it teaches.
     val seed = rememberSaveable(round) { s.day().toInt() * 31 + round }; val about = rememberSaveable(round) { Together.choose(s, seed).joinToString(" ") }
-    val plan = remember(about, none) { Together.plan(about.split(" "), seed, none) }; val now = remember(plan, taps) { taps.fold(plan) { t, c -> t.tap(c == '1') } }; val step = now.step
+    val plan = remember(about, none, tale) { if (tale.isEmpty()) Together.plan(about.split(" "), seed, none) else Together.story(tale) }; val now = remember(plan, taps) { taps.fold(plan) { t, c -> t.tap(c == '1') } }; val step = now.step
     var chosen by remember(taps, round) { mutableStateOf<String?>(null) }
     fun tap(known: Boolean) { env.speaker.stop(); taps += if (known) '1' else '0' }
     CountTime(s, taps.length, 300)
@@ -60,7 +66,10 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
     if (!begun) { Page("Practise with someone", env, bottom = { Primary("Start") { begun = true } }) {
         Text(tr("Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do."), style = MaterialTheme.typography.bodyLarge)
         Panel { Text(tr("How much do you know?"), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(true to "Nothing yet", false to "Some words").forEach { (v, l) -> FilterChip(none == v, { none = v }, { Text(tr(l)) }) } } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(true to "Nothing yet", false to "Some words").forEach { (v, l) -> FilterChip(none == v, { none = v; if (v) tale = "" }, { Text(tr(l)) }) } } }
+        // A story asks for a few words to begin with.
+        if (!none) Panel { Text(tr("What shall we do?"), style = MaterialTheme.typography.titleMedium)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("" to "Point, do and name", Together.nextTale(s.finished) to "Make up a story from pictures").forEach { (v, l) -> FilterChip(tale.isEmpty() == v.isEmpty(), { tale = v }, { Text(tr(l)) }) } } }
         Panel { Text(tr("Your helper reads"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman").filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k, { reads = k }, { Text(l) }) } } }
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { Quiet("Show them this, or let them hear it:"); Helper(Say.HELLO, reads, false); if (env.speaker.voice == Voice.HINDI || env.speaker.voice == Voice.URDU) Helper(Say.HEAR, reads, false); Hear(env, Say.HELLO, reads) }
@@ -68,17 +77,21 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
         Quiet("Nothing about your helper is recorded or kept.")
     }; return }
 
-    if (step == null) { Page("Practise with someone", env, bottom = { Primary("Finish", onClick = env.back); TextButton({ taps = ""; kept = false; round++ }, Modifier.fillMaxWidth()) { Text(tr("Another round")) } }) {
+    if (step == null) { Page("Practise with someone", env, bottom = { Primary("Finish", onClick = env.back); TextButton({ taps = ""; kept = false; if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth()) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
-        Panel(color = MaterialTheme.colorScheme.primaryContainer) { Helper(Say.THANKS, reads, false); Hear(env, Say.THANKS, reads) }
+        Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty()) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
         if (now.notYet.isNotEmpty()) Panel { Text(tr("To practise again"), style = MaterialTheme.typography.titleMedium); now.notYet.forEach { w -> Scripts(w, set, big = false); Listen(env, w) } }
         if (now.knew.isNotEmpty()) Panel { Text(tr("You knew these"), style = MaterialTheme.typography.titleMedium); now.knew.forEach { Scripts(it, set, big = false) } }
-        Quiet("The app remembers which words you knew, and brings the others back.")
+        env.content.books.find { it.id == tale }?.let { b ->
+            Text(tr("The pictures come from a book. See how it tells the story."), style = MaterialTheme.typography.bodyLarge)
+            Entry(b.title, b.ur, tr(b.sub), "book:$tale" in s.finished, Pic(env, "book:$tale")) { open("book:$tale") }
+            BookCredit(env, b)
+        } ?: Quiet("The app remembers which words you knew, and brings the others back.")
     }; return }
 
     val total = now.done + now.left
     Page("Practise with someone", env, now.done.toFloat() / total, bottom = {
-        if (step.part == Doing.TALK || step.part == Doing.MEET) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
+        if (!step.part.checked) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
             Helper(Say.TAP, reads, false)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ tap(false) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Helper(Say.NO, reads, false, false) }
@@ -96,13 +109,18 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
             Text(tr("You"), style = MaterialTheme.typography.labelLarge); Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
             // What they are to say themselves, and for a new word its meaning too. Elsewhere the meaning waits until they ask, so that they listen first.
             if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.word, set, english = true); Listen(env, step.word) }
-            else if (step.part != Doing.TALK || !none) { if (meaning) Scripts(if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (step.part == Doing.TALK) "What did they ask?" else "I'm lost: what does it mean?")) } }
+            else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
             if (step.part == Doing.POINT) step.among.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { two.forEachIndexed { i, pic ->
                 val shape = RoundedCornerShape(14.dp); val label = tr("Picture %d", row * 2 + i + 1); val right = pic == step.picture
                 // Once they have pointed, the right one is shown, whichever they chose.
                 val edge = if (chosen == null) null else if (right) MaterialTheme.colorScheme.primary else if (pic == chosen) MaterialTheme.colorScheme.error else null
                 Surface(Modifier.weight(1f).aspectRatio(1.5f).clip(shape).clickable(enabled = chosen == null) { chosen = pic }.semantics { contentDescription = label; selected = pic == chosen }, shape, border = edge?.let { BorderStroke(4.dp, it) }) { Picture(env, pic, Modifier.fillMaxSize()) }
             } } } else if (step.picture != null) Banner(env, step.picture!!)
+            if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Show the pictures")) }
+            else step.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
+                if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
+            if (step.part == Doing.SEE) { Quiet("To ask for a word:"); Scripts(Together.ASK, set, big = false, english = true); Listen(env, Together.ASK) }
         }
         if (none) Panel { Text(tr("You can always say"), style = MaterialTheme.typography.titleMedium); if (set.urduOnly) Together.RESCUE.forEach { Scripts(it, set, big = false) } else Together.RESCUE.forEach { l -> Row { Text(l.ro, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Text(l.en, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium) } } }
     }

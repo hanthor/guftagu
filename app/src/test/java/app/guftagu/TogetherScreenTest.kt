@@ -56,7 +56,19 @@ class TogetherScreenTest {
     @Test fun withoutEnglish() {
         app.store.finish(TOGETHER); app.store.update { it.copy(urduOnly = true, showUr = true, showHi = false, showRo = false, lean = "ur") }; ui.waitForIdle()
         fun look(name: String) { shot("urdu-$name"); ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { x -> x.config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { assertFalse(it.text, latin(it.text)) } } }
-        tap("کسی کے ساتھ مشق کیجیے"); look("start"); tap("شروع"); look("point"); repeat(5) { tap("ہاں، آ گیا") }; look("do"); repeat(4) { tap("ہاں، آ گیا") }; look("name"); repeat(3) { tap("ہاں، آ گیا") }; look("talk"); tap("آگے"); tap("آگے"); look("end")
+        tap("کسی کے ساتھ مشق کیجیے"); look("start"); tap("شروع"); look("point"); repeat(5) { tap("ہاں، آ گیا") }; look("do"); repeat(4) { tap("ہاں، آ گیا") }; look("name"); repeat(3) { tap("ہاں، آ گیا") }; look("talk"); tap("آگے"); tap("آگے"); look("end"); tap("ختم"); tap("کسی کے ساتھ مشق کیجیے")
+        tap("تصویروں سے کہانی"); look("story-start"); tap("شروع"); look("story-see"); repeat(5) { tap("آگے") }; look("story-tell"); tap("آگے"); look("story-recall"); tap("آگے"); look("story-end")
+    }
+
+    @Test fun aStoryFromPictures() {
+        tap("Practise with someone"); assertFalse("not before they know a few words", has("Make up a story from pictures")); tap("Some words"); tap("Make up a story from pictures"); shot("story-start"); tap("Start")
+        assertTrue(has("यहाँ क्या हो रहा है?")); assertTrue(has("Say what you see")); assertTrue(has("To ask for a word:")); shot("story-see"); tap("What did they ask?"); assertTrue(has("What is happening here?")); tap("आगे")
+        assertTrue(has("फिर क्या हुआ?")); repeat(4) { tap("आगे") }
+        assertTrue(has("Now tell the whole story")); assertEquals(5, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("story-tell"); tap("आगे")
+        assertTrue(has("without looking")); assertEquals(0, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("story-recall"); tap("Show the pictures"); assertEquals(5, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("आगे")
+        assertTrue(has("Well done")); assertTrue(has("Pictures by")); assertEquals(app.store.day(), app.store.finished["$TOGETHER:croc"]); shot("story-end")
+        tap("Another round"); assertTrue(has("यहाँ क्या हो रहा है?")); repeat(7) { tap("आगे") }; assertTrue("another story", "$TOGETHER:read" in app.store.finished)
+        tap("I like to read"); assertTrue(has("Look at the picture and listen"))
     }
 
     /** A helper who can't read, or not these letters, hears what to do in their own language. */

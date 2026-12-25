@@ -155,7 +155,7 @@ class WalkTest {
     }
     private fun topic(t: (String) -> String) {
         look("topic", true); shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
-        repeat(3) { r -> tap(t("Start round %d").replace("%d", "${r + 1}")); tap(t("I've finished")); if (r == 0) look("topic-2") }; look("topic-end", true); tap(t("Finish"))
+        repeat(3) { r -> tap(t("Start round %d").replace("%d", "${r + 1}")); tap(t("I've finished")); if (can(t("Tell it again"))) { look("topic-mend", true); tap(t("Tell it again")) }; if (r == 0) look("topic-2") }; look("topic-end", true); tap(t("Finish"))
     }
 
     private fun aDay(t: (String) -> String, extra: () -> Unit = {}) {

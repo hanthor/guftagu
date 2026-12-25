@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -79,6 +80,8 @@ fun help(s: Stop) = when (s) {
     var pass by remember { mutableIntStateOf(0) }
     var piece by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf(false) }
+    /** The words on the first listen, for someone who is lost, and whether they ever looked: then their answers say nothing about their listening. */
+    var words by rememberSaveable { mutableStateOf(false) }; var looked by rememberSaveable { mutableStateOf(false) }
     // Places in the first pass that stopped them, by piece. They come back once, before the longer pieces.
     val stuck = remember { mutableStateMapOf<Int, Stop>() }
     var spot by remember { mutableIntStateOf(0) }
@@ -98,7 +101,7 @@ fun help(s: Stop) = when (s) {
     fun go(n: Int) { p.stop(); env.speaker.stop(); stage = n }
     /** What the first pass and the longer ones show of the words in a piece. One whose words they read says nothing. */
     fun learn() { val lines = passes[pass][piece].map { clip.segments[it].line }; val common = env.content.common
-        if (stage == 2 && pass == 0 && stuck[piece] == Stop.WORD) Lexicon.stopped(s, common, lines, env.aim.words) else if (stage == 2 && !shown && (pass > 0 || stuck[piece] == null)) Lexicon.followed(s, common, lines, if (pass == 0) 0.4f else 0.15f) }
+        if (stage == 2 && pass == 0 && stuck[piece] == Stop.WORD) Lexicon.stopped(s, common, lines, env.aim.words) else if (stage == 2 && !shown && !looked && (pass > 0 || stuck[piece] == null)) Lexicon.followed(s, common, lines, if (pass == 0) 0.4f else 0.15f) }
     fun nextPiece() {
         p.stop(); shown = false
         if (stage == 2 && pass == 0 && piece == passes[0].lastIndex && stuck.isNotEmpty()) { spot = 0; go(5); return }
@@ -146,7 +149,7 @@ fun help(s: Stop) = when (s) {
                     Text(tr("Hear it again?"), style = MaterialTheme.typography.titleMedium)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { AGAIN.forEach { (d, l) -> FilterChip(later == d, { later = if (later == d) null else d }, { Text(tr(l)) }) } }
                 }
-                Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount(), later); if (ask) go(4) else env.back() }
+                Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, if (looked) 0 else questions.indices.count { answers[it] == questions[it][0] }, if (looked) 0 else questions.size, plays, stuck.values.groupingBy { it }.eachCount(), later); if (ask) go(4) else env.back() }
             }
         }
     }) {
@@ -161,6 +164,8 @@ fun help(s: Stop) = when (s) {
                 PlayBar(env, clip) { heard = true; plays++ }
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
+                TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }
+                if (words) { ScriptPicker(s); clip.segments.forEach { SegmentText(env, clip, it, english = true) } }
                 TextButton({ fault = true }) { Text(tr("Something's wrong with this one")) }
             }
             1 -> {
