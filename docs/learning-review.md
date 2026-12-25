@@ -1,6 +1,6 @@
 # Does Guftagu teach the way people learn?
 
-A review of the research on learning a second language, how the app measures up, and what to change. Written 23 December 2026 against version 1.7.
+A review of the research on learning a second language, how the app measures up, and what to change. Written 23 December 2026 against version 1.7. The research, the comparison and the counts describe that day; notes marked **Built** say what has changed, as of 25 December 2026.
 
 **In short.** The base is sound: real speech, listening before speaking, and spaced recall. Four things are missing:
 
@@ -45,6 +45,8 @@ It uses recall and context more than drilling. The app can do both: cards for th
 
 ## How the app measures up
 
+In version 1.7. Much of this has been built since: see below.
+
 | | Now | Verdict |
 |---|---|---|
 | Spaced recall | Reviews spread out by how well you remember, understanding before speaking | **Good** |
@@ -74,7 +76,7 @@ Counts are of word forms in our own transcripts, partly made by machine, so trea
 
 ### 1. Weed out poor recordings
 
-**Built,** except the second question. Votes wait for the service to be [put online](../votes/README.md). The machine check now lists 56 recordings, and nobody has listened to check them. It only moves them later.
+**Built,** except the second question. Votes are [online](../votes/README.md), and off until the learner says yes. The machine check now lists 73 recordings, and nobody has listened to check them. It only moves them later.
 
 "Something's wrong" is too general. Replace it with reasons that can be acted on: **sounds read out**, **too slow or too clear**, **bad sound**, **words don't match**, **cut off**, **not suitable**. After some recordings, ask **one** question, about something the listener can actually judge:
 
@@ -104,7 +106,7 @@ That beats "natural or not?" or "good or bad?", which mix up the voice, the soun
 
 **As built.** A word is kept by pressing and holding it, since a tap already plays the line. The page is in the Library, next to Real voices, because that's where people look for things they've saved; Progress is for figures and settings. Kept words take up to three in four of the day's new cards, so the course still moves. "Known" means recalled on a later day than the last time, and only then is a sentence asked for. It returns the next day with the word left out, and after the answer someone else says the word too.
 
-**The dictionary, as built.** About 12,200 headwords from Wiktionary, with their forms, in a file of their own under CC BY-SA 4.0. Of the words people say in the recordings, 96 in 100 now have a meaning. Nearly all of the 1,000 words said most do, 90% of the next thousand, and over half of the rarest. What's missing is mostly English words said in Urdu, names and single letters. The words of the app's own stories, phrases and exercises count too: in the longer stories about 98 in 100 have a meaning, and the rest are names. About 320 words that Wiktionary lacks were written for the app, English ones among them. They're marked, and nobody has checked them yet. A word's page follows the steps above, with real people's sentences first and English last. "Also said" gives the Hindi or Urdu twin without saying that either is better.
+**The dictionary, as built.** About 12,400 headwords from Wiktionary, with their forms, in a file of their own under CC BY-SA 4.0. Of the words people say in the recordings, 96 in 100 now have a meaning. Nearly all of the 1,000 words said most do, 90% of the next thousand, and over half of the rarest. What's missing is mostly English words said in Urdu, names and single letters. The words of the app's own stories, phrases and exercises count too: in the longer stories about 98 in 100 have a meaning, and the rest are names. About 320 words that Wiktionary lacks were written for the app, English ones among them. They're marked, and nobody has checked them yet. A word's page follows the steps above, with real people's sentences first and English last. "Also said" gives the Hindi or Urdu twin without saying that either is better.
 
 **How good is it?** Samples of 50 frequent words, read by eye by the assistant that built it and not by a speaker, had 0 to 3 wrong words or meanings each, so expect about 3 in 100. The usual causes are a word misheard in the transcript and two words spelled alike. About 320 entries, over half of them English loans such as *delivery*, are the app's own, marked as unchecked on their page. A teacher should read those first.
 
@@ -137,7 +139,7 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 - **Where?** A city or district, not only a state. Every recording already names its district: Lucknow 384, Aligarh 118, Ayodhya 36 (80 minutes), Hardoi 32, Mau 25. This means more from there, not only from there: 36 recordings run out in weeks, and hearing many speakers is good practice.
 - **Which words do people around you use?** More Urdu, more Hindi, or a mix, with a short sample of each to hear. Ask about the words and not about anyone's religion. It's more accurate, since speech follows place, schooling and situation as well, and it keeps a sensitive fact out of the app.
 
-**The Hindi side is thin.** Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
+**The Hindi side was thin** (since then, packs from the Hindi archives have brought it to 902 of 2,847). Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
 
 **Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. Two days in four then bring someone from there, if one suits your level, and the other two go elsewhere. In the two-month simulation this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 come from there.
 
@@ -164,19 +166,19 @@ Every recording already has one of 19 themes, taken from the question the speake
 
 | Interest | Can be offered | Waiting for a check |
 |---|---|---|
-| Travel and places | 292 (300 minutes) | 26 |
-| Work and study | 226 (286 minutes) | 25 |
-| Home and shopping | 222 (326 minutes) | 5 |
-| Food | 207 (267 minutes) | 2 |
-| Nature and farming | 175 (209 minutes) | 9 |
-| Technology | 129 (174 minutes) | 4 |
-| Music, film and art | 122 (139 minutes) | 9 |
-| Health | 112 (128 minutes) | 3 |
-| Family | 107 (162 minutes) | 10 |
-| History and language | 90 (80 minutes) | 16 |
-| Sport and games | 89 (112 minutes) | 1 |
-| Love and marriage | 20 (36 minutes) | 2 |
-| Faith and festivals | none | 64 |
+| Travel and places | 644 (477 minutes) | 33 |
+| Home and shopping | 594 (542 minutes) | 8 |
+| Work and study | 528 (491 minutes) | 30 |
+| Food | 484 (417 minutes) | 6 |
+| Technology | 287 (276 minutes) | 4 |
+| Music, film and art | 286 (255 minutes) | 14 |
+| Nature and farming | 283 (285 minutes) | 12 |
+| Health | 272 (255 minutes) | 6 |
+| Family | 240 (269 minutes) | 18 |
+| History and language | 182 (150 minutes) | 19 |
+| Sport and games | 163 (151 minutes) | 2 |
+| Love and marriage | 29 (46 minutes) | 4 |
+| Faith and festivals | none | 94 |
 
 An interest with fewer than 40 says so when it's chosen, and one with none isn't shown. Recordings that touch on faith, politics, caste or law stay in the lists and the search, but Today and the opening sets never offer them until a person has checked them: [the list of recordings to check](recordings-to-check.md). Until then "Faith and festivals" isn't among the interests.
 
@@ -216,11 +218,11 @@ Fix: give each recording a short title of its own, show its level *for you* and 
 
 | | Why here |
 |---|---|
-| 1. Better reasons, the reading-aloud check, opt-in votes | Small, and the figures start building up |
-| 2. Tap a word and My words | The biggest gap, and it feeds the levels |
+| 1. Better reasons, the reading-aloud check, opt-in votes (built) | Small, and the figures start building up |
+| 2. Tap a word and My words (built) | The biggest gap, and it feeds the levels |
 | 3. Levels, the gentle start, the speech around you, interests, and better picks | Needs the word counts from 2 |
 | 4. Library titles and sets (built) | Needs the levels |
-| 5. Tell me about your day | Stands alone, and could come sooner |
+| 5. Tell me about your day (built) | Stands alone, and could come sooner |
 
 ## How we'd know it works
 

@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 24 December 2026
+Last changed: 25 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **The people who make it receive nothing about you unless you choose to send it.**
 
@@ -8,7 +8,7 @@ Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no adve
 
 - **Your progress and settings:** what you've practised, when, and your answers and ratings.
 - **The words you keep,** with the meanings and sentences you write for them.
-- **The words you looked up lately,** up to 30, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
+- **The words you looked up lately,** up to 30, and your last few searches, up to 8, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
 - **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved.
 - **What you note after talking to someone:** what was new to you and what to ask next. Leave out names and anything private about them.
 - **What you write down about your day,** and where you marked that you got stuck.

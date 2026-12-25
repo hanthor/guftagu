@@ -20,12 +20,12 @@ The app itself is close. The slow parts are Google's: verifying the account, and
 |---|---|
 | Targets Android 16 (API 36), [needed since 31 August 2026](https://support.google.com/googleplay/android-developer/answer/11926878) | Ready |
 | App bundle (`.aab`) instead of an APK | Ready. Each release run keeps one, from 1.6 on; [where to find it](../store/README.md) |
-| Few permissions: internet, microphone, notifications, playing in the background, start after a restart | Ready. The microphone is asked for only when used. Google also asks in the Play Console why the app plays in the background: it is for the listening shelf, sound the person starts and can pause from the lock screen |
-| Privacy policy at a public address, [needed even if nothing is collected](https://support.google.com/googleplay/android-developer/answer/10787469) | [Written](privacy.md). It can be read by anyone once 1.6 is merged |
+| Few permissions: internet, microphone, notifications, playing in the background, staying awake, seeing whether it is on Wi-Fi, start after a restart | Ready. The microphone is asked for only when used. Google also asks in the Play Console why the app plays in the background: it is for the listening shelf, sound the person starts and can pause from the lock screen |
+| Privacy policy at a public address, [needed even if nothing is collected](https://support.google.com/googleplay/android-developer/answer/10787469) | Ready. [The policy](privacy.md) is public |
 | Data safety form | [Suggested answers](../store/README.md) are ready; the owner decides |
 | Store page: icon, wide banner, screenshots, short and full description | [Ready](../store/README.md) |
 | Content rating, target age, ads declaration | To answer. Aim at 18 and over at first: the outside shows aren't made for children |
-| Recordings someone has listened to | **Not done.** 1,117 were chosen by software only |
+| Recordings someone has listened to | **Not done.** The [2,847 pack recordings](content-plan.md#what-each-unit-should-have) were chosen by software, and an AI assistant read the text of some. Nobody has listened to them all |
 | Urdu checked by a native speaker | **Not done** |
 
 The last two aren't Google's rules, but strangers will judge the app by them.
@@ -39,20 +39,20 @@ The last two aren't Google's rules, but strangers will judge the app by them.
 - Downloading packs contacts GitHub, which sees your internet address, as any website does.
 - Outside shows open other companies' sites. YouTube videos can also play inside the app, in YouTube's own player and only after a tap: YouTube then sees the person's address and what they watch, and may show ads. Think of this when answering the Data safety questions and "Does your app contain ads?".
 
-**Once votes are switched on** (`VOTES` in `Posting.kt` has an address), the app does collect data, by choice. The Data safety answers must change before that version is uploaded: both sets are in [store/README.md](../store/README.md).
+**Votes are switched on** (`VOTES` in `Posting.kt` has an address, from 1.9.1), so the app does collect data, by choice. The Data safety answers must say so: [store/README.md](../store/README.md) has suggested ones.
 
 How the speech service counts in the Data safety form needs a careful reading of Google's definitions when it's filled in.
 
 ## Steps
 
-1. Try 1.5 on a real phone: teacher, downloads, notifications, a show link.
-2. Remove bad recordings and correct the Urdu. The "something's wrong" button in 1.6 lets testers help, and `tools/library/reports.py` joins what they share.
+1. Try the latest release on a real phone: teacher, downloads, notifications, a show link.
+2. Remove bad recordings and correct the Urdu. The "something's wrong" button lets testers help: `tools/library/reports.py` joins what they share, and [votes](../votes/README.md) reach the service by themselves.
 3. Make the account. This can start any time, and is worth starting early because it includes waiting for Google.
    - You need a Google account, to be 18 or over, a card for the [one-time US$25 fee](https://support.google.com/googleplay/android-developer/answer/6112435), and possibly a government ID in your legal name. If the details don't match, Google doesn't refund the fee.
    - Choose **personal** or **organisation** with care: it can't be changed later.
    - Pick a developer name, which can differ from your legal name, and a separate email address for the public page.
    - A personal account must also confirm it has a real Android phone, using the Play Console app.
-4. Build the bundle, privacy policy, store page and forms.
+4. Take the bundle from the release run, and fill in the store page and forms from [what is ready](../store/README.md).
 5. Internal test with one or two people, then the closed test. There is a [draft post](drafts/testers.md). Invite about 20, since anyone who leaves early doesn't count. Learners and Lucknow friends are ideal, and their reports are the first use of the feedback plan.
 6. Apply for production. Google says its review usually takes seven days or less.
 7. Release to a small share of people first.

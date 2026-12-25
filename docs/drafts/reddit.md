@@ -10,7 +10,7 @@ For r/LearnUrdu or r/Urdu. Post to one, answer the comments, then try another.
 
 I spent two and a half years in Lucknow learning to speak, and what I missed afterwards was hearing people talk naturally. So I made an Android app called Guftagu, with a lot of help from AI.
 
-- About 1,250 recordings of real, unscripted people, many from Lucknow and the rest of UP, plus Delhi, Hyderabad and Bihar. They start at a few seconds and build up to several minutes.
+- About 2,800 recordings of real, unscripted people, many from Lucknow and the rest of UP, plus Delhi, Hyderabad, Bihar, Madhya Pradesh, Rajasthan and Maharashtra. They start at a few seconds and build up to several minutes.
 - Phrase review, conversations, and lessons for reading Nastaliq and Devanagari.
 - A mode with no English or roman at all.
 - Free and open source, with no ads and no account.

@@ -40,37 +40,35 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-On 24 December 2026 there are 43 packs: 15 published ones, and 28 built in the second round that wait to be published. **Nobody has listened to the new ones.**
+On 25 December 2026 [`catalog.json`](../library/catalog.json) lists 49 packs, all published. **Nobody has listened to them all.**
 
-**Since then:** the 1,010 easy recordings went out in 1.13.1, and 152 of the new calls in 1.21, in packs whose names end in `-calls-5`. An AI assistant read those calls first. It dropped 14 and corrected wrong words in 25, such as `عام` for `آم` in three calls about mangoes. About 2,115 longer recordings of one person talking are still unpublished, unread and without titles. The table below is from before any of this.
+| | In the 49 packs |
+|---|---|
+| Recordings | 2,847 |
+| Hours | 39.5 |
+| Two people talking | 620 |
+| Filed as Hindi | 902 |
+| Size | 491 MB |
 
-| | Published | New | Together |
-|---|---|---|---|
-| Recordings | 1,253 | 3,291 | 4,544 |
-| Hours | 24.3 | 43.4 | 67.7 |
-| Need 900 words or fewer, and last 5 to 30 seconds | 21 | 1,033 | 1,054 |
-| Two people talking | 136 | 498 | 634 |
-| Filed as Hindi | 136 | 1,351 | 1,487 |
-| of those, leaning to Hindi words | 0 | 227 | 227 |
-| Size | 304 MB | 547 MB | 850 MB |
+Library recordings in each unit, from `coverage.py`:
 
-Library recordings in each unit:
+| Unit | Checked | Library |
+|---|---|---|
+| Come in, sit down | 1 | 0 |
+| And then what happened | 3 | 299 |
+| Rivers, weather, seasons | 2 | 151 |
+| Out in the city | 1 | 353 |
+| What's cooking | 3 | 324 |
+| In the bazaar | 1 | 398 |
+| How are you feeling? | 1 | 161 |
+| House and home | 0 | 286 |
+| Hearts and quarrels | 0 | 0 |
+| With respect, I disagree | 1 | 189 |
+| A more beautiful Urdu | 0 | 397 |
+| Leaving, slowly | 0 | 105 |
+| Whole conversations | 1 | 184 |
 
-| Unit | Checked | Library before | With the new packs |
-|---|---|---|---|
-| Come in, sit down | 1 | 0 | 0 |
-| And then what happened | 3 | 167 | 558 |
-| Rivers, weather, seasons | 2 | 108 | 279 |
-| Out in the city | 1 | 139 | 548 |
-| What's cooking | 3 | 140 | 536 |
-| In the bazaar | 1 | 161 | 635 |
-| How are you feeling? | 1 | 33 | 232 |
-| House and home | 0 | 95 | 609 |
-| Hearts and quarrels | 0 | 0 | 0 |
-| With respect, I disagree | 1 | 80 | 218 |
-| A more beautiful Urdu | 0 | 152 | 591 |
-| Leaving, slowly | 0 | 42 | 153 |
-| Whole conversations | 1 | 136 | 185 |
+**How they went out:** 1,253 recordings were published first. The 1,010 easy ones followed in 1.13.1, 152 calls in 1.21 (packs ending in `-calls-5`) and 432 longer ones in 1.23 (ending in `-6`). An AI assistant read the calls and the longer ones first. Of the calls, it dropped 14 and corrected wrong words in 25, such as `عام` for `آم` in three calls about mangoes. Of 720 longer ones it read, 432 were kept. About 1,400 more longer recordings of one person talking are still unpublished, unread and without titles.
 
 Hearts and quarrels, and Come in, sit down, can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Checked recordings are the next gap everywhere else.
 
@@ -100,15 +98,16 @@ A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hi
 
 ## Places and their Urdu
 
-Every pack is titled with the place its speakers are from, and **Library → More recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title and a line in `urdu.txt`.
+Every pack is titled with the place its speakers are from, and **Library → Real voices → Get more recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title and a line in `urdu.txt`.
 
 | Place | Where it stands |
 |---|---|
-| Lucknow | 384 recordings, 7.4 hours, and 68 new ones, 0.9 hours |
-| Delhi | 226 recordings, 3.5 hours, and 606 new ones, 7.2 hours |
-| Hyderabad | 92 recordings, 1.3 hours, and 220 new ones, 2.7 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
+| Lucknow | 437 recordings, 8.1 hours |
+| Delhi | 471 recordings, 5.4 hours |
+| Hyderabad | 174 recordings, 2.1 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
 | Mumbai | **No source yet.** Nobody from Mumbai turned up in any archive read so far; four older Urdu ones weren't all read to the end. The only Maharashtra speakers are from Nashik, which isn't Mumbai's speech, so their packs say Maharashtra |
-| Maharashtra, Madhya Pradesh, Rajasthan | New: 129, 318 and 249 recordings. The last two are filed as Hindi |
+| Uttar Pradesh, Bihar | 1,114 recordings, 15.8 hours, and 248, 5.2 hours |
+| Madhya Pradesh, Rajasthan, Maharashtra | 216, 160 and 27 recordings. The first two are filed as Hindi |
 
 **Hindi or Urdu:** the app knows a Hindi pack by `-hindi` in its id. The new `-hindi-formal` packs hold speech with plenty of Hindi words (samay, vyavsaay, parivaar), for people who hear that around them. `-easy` packs hold only short stretches in very common words.
 
@@ -204,22 +203,22 @@ How far to trust it:
 
 **Check it by ear next:** listen to ten recordings, three of them calls, and watch the mark. If it's often wrong, raise the limits in `doubt()` in `wordtimes.py` and run `pack` again, which takes seconds. The slow part, about four hours, needn't be repeated if `found.jsonl` is kept.
 
-New packs need their word times made too. Until then their lines light up whole.
+All 49 packs now have word times, in `times/`. The figures above are from before the 432 recordings of 1.23. New packs need their word times made too. Until then their lines light up whole.
 
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
 2. **Collect from an archive** in one pass: `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py collect <folder> [<nastaliq model> <most of one kind>]`. It keeps the sound of whatever passes, a few gigabytes at most, and lists the rest.
-3. **Choose:** `python3 tools/library/choose.py <published packs> <folder>... --model … --round 5 --list picks.tsv`, read the list, then run it again with `--out dist`. `coverage.py` on the result shows what each unit gained.
+3. **Choose:** `python3 tools/library/choose.py <published packs> <folder>... --model … --round 7 --list picks.tsv`, read the list, then run it again with `--out dist`. `coverage.py` on the result shows what each unit gained.
 4. **Listen to a sample.** Play ten from each new pack. Put the ids of bad ones in a `--skip` file and choose again.
 5. **Publish** as in [LIBRARY.md](../LIBRARY.md#making-packs). Phones see the new packs without an app update.
 6. **Promote a few.** Take the best two or three into `voices.src.txt` with questions, vocabulary and English.
 
 ## Order of work
 
-1. **Listen to the new packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the new Urdu recordings, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
+1. **Listen to the packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the Urdu recordings built in the second round, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
-3. **Let listeners report a bad recording** and rate how hard it was. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
+3. **Let listeners report a bad recording** and rate how hard it was. *Built,* with optional votes. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
 4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.
 5. **Record our own.** Open datasets have almost no arguments, apologies, gossip or poetry, and little from Lucknow. Friends there can fill exactly those gaps: two people, one situation from the unit, two or three minutes. This is the only source for Hearts and quarrels.
 

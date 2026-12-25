@@ -6,9 +6,9 @@ The app should notice what is too easy, too hard or simply bad, and use that to 
 
 From 1.6, the app keeps the tap at the end, first-try answers and reported faults for each recording. They set how long the next one is, bring a hard one back after ten days or more, and hide faulty ones. **Share how it's going** and `tools/library/reports.py` are there too.
 
-- Length is still the only measure of difficulty. Speed, new words and voices don't count yet.
-- Skips and lines opened are forgotten. Plays are counted, but only used in votes.
-- Outside shows are always the same six, in the same order.
+- Difficulty is length and how rare the words are, with a level for the learner. Speed and voices don't count yet.
+- Skips and lines opened are forgotten. Plays are counted, but only used in votes. From 1.13 the app also asks what stopped you.
+- Outside shows come in a fixed order, listed by each unit.
 
 ## What to notice
 
@@ -57,13 +57,13 @@ Phrases already have this. Their spaced repetition learns from every answer, so 
 
 With few learners the numbers mean little. Until about ten people have rated a recording, use reports only to find faults, not to rank.
 
-**Votes** (built, not switched on) do the same without GitHub, for people who say yes. [votes/README.md](../votes/README.md) covers the service, how to put it online and how it can be cheated. In the app:
+**Votes** (switched on from 1.9.1) do the same without GitHub, for people who say yes. [votes/README.md](../votes/README.md) covers the service, how to put it online and how it can be cheated. In the app:
 
 - Three phones giving the same reason set a recording aside until the owner has listened.
 - With votes on, recordings three or more people called "just talking" come first. After two weeks of practice, one day in five goes to a recording nobody has judged.
 - Without votes, only your own answers and the check below count.
 
-**The check by machine.** `tools/library/readaloud.py` looks for recordings that are slow, with hardly any fillers or restarts and many written-language words. It lists 56 of the 847 it can judge. They come later in the order and are asked about more often, but are never hidden. **Nobody has listened to them to see whether it is right.**
+**The check by machine.** `tools/library/readaloud.py` looks for recordings that are slow, with hardly any fillers or restarts and many written-language words. It lists 73 of the 1,240 it can judge. They come later in the order and are asked about more often, but are never hidden. **Nobody has listened to them to see whether it is right.**
 
 ## Order of work
 
@@ -72,7 +72,7 @@ With few learners the numbers mean little. Until about ten people have rated a r
 3. **Show it.** "You found this hard three weeks ago" on Progress.
 4. **Shows by moment,** the first 12.
 5. **Share file (done in 1.6)** and the script that joins them.
-6. **Poor recordings:** reasons, how they sounded, and the machine check (done). Votes (built, waiting to be put online).
+6. **Poor recordings:** reasons, how they sounded, and the machine check (done). Votes (built, and online from 1.9.1).
 
 Steps 1 and 2 go in `core`, so an iPhone app gets them too.
 
