@@ -40,17 +40,17 @@ import kotlinx.coroutines.withContext
     val hasMine = mine != null && mine.meaning.isNotEmpty()
     if (hasMine) { Quiet("You wrote"); Written(mine!!.meaning) }
     if (simple) {
-        m.simple?.let { Quiet("In simpler words"); Scripts(it, env.settings, big = false) }
+        m.simple?.let { Quiet("In simpler words"); Scripts(it, env.settings, big = false); Listen(env, it) }
         if (m.also.isNotEmpty()) { Quiet("Also said"); Others(env, m.also) }
-        m.plainLine?.let { Quiet(if (here) "The whole line, in simpler words" else "The line you met it in, in simpler words"); Scripts(it, env.settings, big = false) }
+        m.plainLine?.let { Quiet(if (here) "The whole line, in simpler words" else "The line you met it in, in simpler words"); Scripts(it, env.settings, big = false); Listen(env, it) }
     }
     if (english && hasEnglish) {
         if (m.english.isNotEmpty()) Text(m.english, style = MaterialTheme.typography.titleMedium)
         m.found?.let { f -> Senses(f, first = m.english.isEmpty()) }
         if (m.found == null && m.english.isEmpty() && !hasMine) Quiet("The app has no meaning for this word on its own. This may help:")
-        m.part?.let { Quiet("It's part of"); Scripts(it, env.settings, big = false) }
+        m.part?.let { Quiet("It's part of"); Scripts(it, env.settings, big = false); Listen(env, it) }
         if (m.lineEnglish.isNotEmpty()) { Quiet(if (here) "The whole line means" else "The line you met it in means"); Text(m.lineEnglish, style = MaterialTheme.typography.bodyLarge) }
-        if (!m.exact) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
+        if (!m.exact) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); Listen(env, p.line); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
     }
     if (!m.hint && !hasEnglish && !hasMine) Quiet(if (env.book() == null) "One moment…" else if (m.found != null) "Guess from the lines here. The app has no other word for it." else "The app has no meaning for this word yet. Guess from the line, or look it up.")
     // With the English open, another word for it is no longer a hint.

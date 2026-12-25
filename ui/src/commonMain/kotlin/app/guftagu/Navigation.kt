@@ -66,6 +66,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                     "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
+                    "book" -> BookScreen(env, env.content.books.first { it.id == arg }, go)
+                    "watching" -> WatchingScreen(env, go)
+                    "watch" -> WatchScreen(env, env.content.watch.first { it.video == arg })
                     "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                     "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                     "videos" -> VideosScreen(env, go)

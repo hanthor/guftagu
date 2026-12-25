@@ -20,7 +20,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 test('a story is heard, read along, asked about and finished', async t => {
   const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/, /Urdu letters/]); await p.shot('100-home', true)
   await p.getByRole('link', { name: /^Stories/ }).click(); await p.waitForURL('**/stories'); await p.locator('.tile.cover').first().waitFor()
-  assert.equal(await p.locator('.tile').count(), 21); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
+  assert.equal(await p.locator('.tile').count(), 32); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
   await p.getByRole('link', { name: /After you/ }).click(); await p.waitForURL('**/story/nawab'); await p.shot('102-story-listen', true); assert.equal(await p.locator('.say').count(), 0, 'the text waits')
   await p.tap1('Play the story'); await p.getByText('Sentence 2 of 7').waitFor(); await p.tap1('Now read it'); await p.locator('.say').first().waitFor()
   assert.equal(await p.evaluate(() => speechSynthesis.speaking), false, 'it stops on the way out'); assert.equal(await p.locator('.say .en').count(), 0, 'English waits until asked for')
@@ -109,4 +109,13 @@ test('stories and conversations in the dark, with large text, on a small phone',
   const p = await person(t, { ...SMALL, colorScheme: 'dark', reducedMotion: 'reduce' }); await speaks(p); await p.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%' }))
   await knows(p, /^Comfortable/, [/Hindi letters/, /Urdu letters/]); await p.goto(U + '/stories'); await p.locator('.tile.cover').first().waitFor(); await p.shot('160-dark-stories', true); await p.goto(U + '/story/nawab'); await p.tap1('Now read it'); await p.locator('.say').first().waitFor(); await p.shot('161-dark-read', true)
   await p.goto(U + '/talk/mehmaan'); await p.locator('.bottom button').click(); await p.locator('button.reply').first().click(); await p.locator('.choice.wrong, .choice.right').first().waitFor(); await p.shot('162-dark-replies', true)
+})
+
+test('the simpler words for a word can be heard, too', async t => {
+  const p = await person(t); await speaks(p); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
+  await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); const list = p.locator('main > .panel'); assert.ok(await list.count() > 2); await p.evaluate(() => { window.said.length = 0 })
+  const simple = await list.first().locator('.t').nth(1).innerText(); await list.first().getByRole('button', { name: 'सुनिए' }).click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), simple)
+  // And on a word's own page.
+  const w = p.locator('.say', { hasText: 'क़िबला' }).first(); await w.click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click(); const box = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }); await box.waitFor(); const line = await box.locator('.t').first().innerText(); await p.evaluate(() => { window.said.length = 0 })
+  await box.getByRole('button', { name: 'सुनिए' }).first().click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), line); await p.shot('108-simpler')
 })

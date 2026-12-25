@@ -9,7 +9,7 @@ Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no adve
 - **Your progress and settings:** what you've practised, when, your answers and ratings, and which words you seem to know.
 - **The words you keep,** with the meanings and sentences you write for them.
 - **The words you looked up lately,** up to 30, and your last few searches, up to 8, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
-- **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved.
+- **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved. Of the videos for beginners, the app remembers which ones you marked as watched.
 - **What you note after talking to someone:** what was new to you and what to ask next. Leave out names and anything private about them.
 - **What you write down about your day,** and where you marked that you got stuck.
 - **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Most are kept in the app's temporary storage, where the next one replaces them. Two kinds are kept for longer: a sentence you record for one of your words, until you change it or remove the word, and what you record under **Tell me about your day** (or keep from a speaking topic), until you delete it. The app never uploads any of them, and leaves them out of the phone's backup and of the backup file you can save.
