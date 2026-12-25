@@ -59,7 +59,8 @@ fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.cl
 /** Why today's recording was chosen, in one sentence. */
 /** A word of common.txt in the letters the learner reads. */
 @Composable fun written(env: Env, ur: String): String { val s = env.settings; if (s.showUr) return ur
-    val l = env.book()?.find(Line(ur, "", "", "")) ?: return ur; val hi = l.head.line.hi.takeIf { l.at == 0 && Content.words(l.head.line.ur) == listOf(ur) } ?: return ur; return if (s.showHi) hi else Roman.of(hi) }
+    val l = env.book()?.find(Line(ur, "", "", "")) ?: return ur; val h = l.head.line.takeIf { l.at == 0 && Content.words(it.ur) == listOf(ur) } ?: return ur
+    return if (h.hi.isBlank()) h.one(!s.showHi && s.roman, true) else if (s.showHi) h.hi else Roman.of(h.hi) }
 
 @Composable fun reason(env: Env, p: Pick) = when (p.why) {
     Why.PLACE -> tr("Someone from %s, the place you chose.", tr(Places.shown(env.settings.place)))

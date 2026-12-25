@@ -150,7 +150,7 @@ internal fun Env.source(k: Kept) = Examples.source(k, clip(k.clip)?.takeIf { it.
             } else if (!open && gap == null) Quiet("What does it mean?")
             if (!open) {
                 if (gap != null) { // The meaning is the hint, since the word is what's wanted.
-                    if (hint) { if (k.meaning.isNotEmpty()) Written(k.meaning) else if (m.simple != null) Scripts(m.simple!!, s.settings, big = false) else if (m.also.isNotEmpty()) Others(env, m.also) else if (!s.settings.urduOnly && m.short.isNotEmpty()) Text(m.short) else Quiet(tr("Starts: %s …", (if (s.settings.roman) k.word.ro else if (s.settings.showHi) k.word.hi else k.word.ur).take(2))) }
+                    if (hint) { if (k.meaning.isNotEmpty()) Written(k.meaning) else if (m.simple != null) Scripts(m.simple!!, s.settings, big = false) else if (m.also.isNotEmpty()) Others(env, m.also) else if (!s.settings.urduOnly && m.short.isNotEmpty()) Text(m.short) else Quiet(tr("Starts: %s …", k.word.one(s.settings.roman, s.settings.showHi).take(2))) }
                     else TextButton({ hint = true }) { Text(tr("Give me a hint")) }
                 } else if (hint) { m.simple?.let { Scripts(it, s.settings, big = false) }; if (m.also.isNotEmpty()) Others(env, m.also); m.plainLine?.let { Scripts(it, s.settings, big = false) } }
                 else if (m.hint) TextButton({ hint = true }) { Text(tr("Give me a hint")) }
