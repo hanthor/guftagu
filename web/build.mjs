@@ -66,7 +66,7 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times', 'devanagari', 'script'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times', 'devanagari', 'script', 'rounds'].map(f => [f + '.txt', asset(f + '.txt')]))
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('dict', 'txt', asset('dictionary/words.tsv')); put('tales', 'txt', asset('tales.txt'))
 const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.tales(asset('tales.txt'))
 // The app's drawings, and the covers of the longer stories.
@@ -101,6 +101,7 @@ function page(file, path, title, about, heading = title) {
 page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'Guftagu')
 page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Settings · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
+page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('stories.html', '/stories', 'Stories · Guftagu', 'Short stories in everyday Hindi and Urdu, to hear and to read. Tap any word for its meaning.', 'Stories'); page('talks.html', '/talks', 'Conversations · Guftagu', 'Take one side of a conversation in Hindi and Urdu, and see how your reply compares.', 'Conversations')
 for (const c of told) page(`${c.kind}/${c.id}.html`, `/${c.kind}/${c.id}`, `${c.title} · Guftagu`, `${c.sub.replace(/[.]$/, '')}. ${c.kind === 'story' ? 'A story to hear and read in Hindi and Urdu, with any word a tap away from its meaning.' : 'A conversation in Hindi and Urdu, in which you take one side.'}`, c.title)
 page('reading.html', '/reading', 'Reading · Guftagu', 'Learn to read Hindi and Urdu, a few letters at a time, starting from words you know by ear.', 'Reading')

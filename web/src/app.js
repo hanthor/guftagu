@@ -138,6 +138,7 @@ function home() {
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
+    h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -311,6 +312,61 @@ function pickers(again, english) {
   draw(); return chips
 }
 const hush = () => { sound.stop(); voice.stop() }
+
+// ---- Speaking: several people answer one question, and then the learner does.
+function speaking() {
+  const id = new URLSearchParams(location.search).get('q'); if (id) return round(id)
+  const all = web.rounds()
+  page({ title: tr('One question, several voices') }, quiet('Several people answer the same question. The words come round again, so each one is easier than the last. Then you answer it yourself.'), all.length === 0 && quiet("There aren't enough answers at your level yet."),
+    h('ul', { class: 'list' }, all.map(r => h('li', {}, h('a', { class: 'card', href: `/speaking?q=${r.id}` }, scripts(r.line), h('span', { class: 'quiet' }, tr('%d voices', r.clips.length)), r.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+async function round(id) {
+  const r = web.rounds().find(r => r.id === id); if (!r) return lost()
+  const mine = location.href, top = { title: tr('One question, several voices'), back: '/speaking' }, n = r.clips.length
+  try { await Promise.all(r.clips.map(fetched)) } catch { return mine === location.href && page(top, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => round(id), 'main')) }
+  if (mine !== location.href) return
+  const [time, to] = timed(), who = clip => { const c = web.row(clip); return h('p', { class: 'quiet' }, `${c.who} · ${c.place}`) }
+  const whole = clip => bar(clip, 0, web.row(clip).seconds, { whole: true })
+  function voiced(i) {
+    const clip = r.clips[i], words = h('div', { class: 'part' }), show = button(tr('Show me the words'), () => {
+      const t = lined(web.open(clip).lines, { from: clip, english: !web.settings().only, words: x => web.words(clip, x), hear: x => { const l = web.open(clip).lines[x]; sound.play(clip, l.start, l.end) } })
+      words.replaceChildren(t.chips, t.lines); show.remove()
+    }, 'edge')
+    page({ ...top, progress: 100 * (i + 1) / (n + 1), bottom: button(i < n - 1 ? tr('Next voice') : tr("That's everyone"), () => to(i < n - 1 ? () => voiced(i + 1) : answer), 'main') }, cant(), h('h2', {}, tr('Voice %d of %d', i + 1, n)), who(clip), scripts(r.line), whole(clip), show, words)
+  }
+  function answer() {
+    web.finished('round', id)
+    const voices = r.clips.map((clip, i) => h('div', { class: 'panel' }, h('b', {}, tr('Voice %d of %d', i + 1, n)), who(clip), whole(clip)))
+    page({ ...top, progress: 100 }, h('h2', {}, tr('What would you say?')), h('div', { class: 'panel' }, scripts(r.line)), recorder(coming.signal), quiet('Your recording stays in this page. It is never sent or saved, and it goes when you leave.'), h('h2', {}, tr('Hear one again')), voices)
+  }
+  leave = time
+  page({ ...top, progress: 0, bottom: button(tr('Listen to the first'), () => to(() => voiced(0)), 'main', 'play') }, h('div', { class: 'panel' }, scripts(r.line)),
+    h('p', {}, tr("%d people answer this. Listen for what each of them says, and don't worry about every word.", n)), quiet('They were asked it in more formal words. The answers are real, so expect restarts and slips.'))
+}
+/** Records the learner and plays it back. The take is only ever in this page's memory, and is let go with [signal]. */
+function recorder(signal) {
+  const box = h('div', { class: 'play' }); let rec = null, url = null
+  const stop = () => { if (rec?.state === 'recording') rec.stop() }
+  function draw(problem) {
+    box.replaceChildren(...[url && h('audio', { controls: true, src: url, 'aria-label': tr('Play my recording'), onplay: () => sound.stop() }), button(url ? tr('Record') : tr('Record my answer'), start, url ? 'edge' : 'main'), problem && h('p', { role: 'alert' }, tr(problem))].filter(Boolean))
+  }
+  async function start(e) {
+    e.currentTarget.disabled = true; hush()
+    let stream; const off = () => stream?.getTracks().forEach(x => x.stop())
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      if (signal.aborted) return off()
+      const parts = [], mine = rec = new MediaRecorder(stream), most = setTimeout(stop, 180_000)
+      mine.ondataavailable = e => parts.push(e.data)
+      mine.onstop = () => { clearTimeout(most); off(); if (signal.aborted) return; const take = new Blob(parts, { type: mine.mimeType }); if (url) URL.revokeObjectURL(url); url = take.size ? URL.createObjectURL(take) : null; draw(url ? null : k('Nothing was recorded this time.')) }
+      mine.start(); box.replaceChildren(button(tr('Stop'), stop, 'main', 'stop'))
+    } catch { off(); draw(k("The microphone didn't start. Allow it in the browser's settings and try again.")) }
+  }
+  // Playing someone's answer ends the take, and pauses it if it's playing.
+  sound.watch(p => { if (p.state === 'loading' || p.state === 'playing') { stop(); box.querySelector('audio')?.pause() } }, signal)
+  signal.addEventListener('abort', () => { stop(); if (url) URL.revokeObjectURL(url) })
+  draw(); return box
+}
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
@@ -618,6 +674,7 @@ function route() {
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
+  else if (p === '/speaking') return speaking()
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it
