@@ -25,3 +25,25 @@ If you share these stories, changed or not, keep these credits.
 | [Samira's awful lunch](https://storyweaver.org.in/stories/922-yeh-bhi-koi-khana-hai) | Bharati Jagannathan | Ritu Singh | published in English | Preeti Krishnamurthy |  |
 | [The missing bat](https://storyweaver.org.in/stories/244-lapta-balla) | Vaishali Shroff | Ashvini Vyas | published in English | Tapas Guha | A few words about one man's looks were left out. |
 | [Raza meets the emperor](https://storyweaver.org.in/stories/711-raza-aur-badshah) | Subhadra Sen Gupta | Manisha Chaudhry | published in English | Tapas Guha |  |
+
+# Who made the picture books
+
+The 11 picture books in `app/src/main/assets/languages/ur/books.txt` come from [Storybooks Pakistan](https://global-asp.github.io/storybooks-pakistan), part of [Global Storybooks](https://globalstorybooks.net), which took them from the [African Storybook](https://www.africanstorybook.org). Each is under the licence named here, pictures and [recordings](https://gitlab.com/global-asp/gsn-audio) too. All were put into Urdu by Samrina Sana and are read aloud by Sadia Shad. The makers haven't seen or approved this app.
+
+**Changed in all of them:** Devanagari and roman were added; the text and the English were fitted to what is read; a few slips were corrected; the recordings of the pages were joined into one and compressed; the pictures were made smaller, and are shown cropped to a square.
+
+If you share these books, changed or not, keep these credits.
+
+| Book | Written by | Pictures by | Licence |
+|---|---|---|---|
+| [I like to read](https://www.africanstorybook.org/reader.php?id=10547) | Letta Machoga | Wiehan de Jager | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Counting animals](https://www.africanstorybook.org/reader.php?id=9671) | Zanele Buthelezi, Thembani Dladla, Clare Verbeek | Rob Owen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Fire](https://www.africanstorybook.org/reader.php?id=8565) | Deborah Namugosa, Beatrice Nabune, Alison Tukei, Rose Sabano | Rob Owen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [A very tall man](https://www.africanstorybook.org/reader.php?id=918) | Cornelius Gulere | Catherine Groenewald | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [The hungry crocodile](https://www.africanstorybook.org/reader.php?id=7043) | Christian G. | Wiehan de Jager | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Tom the banana seller](https://www.africanstorybook.org/reader.php?id=13627) | Humphreys Odunga | Zablon Alex Nguku | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Punishment](https://www.africanstorybook.org/reader.php?id=11989) | Adelheid Marie Bwire | Melany Pietersen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Tingi and the cows](https://www.africanstorybook.org/reader.php?id=7441) | Ingrid Schechter | Ingrid Schechter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Goat, dog and cow](https://www.africanstorybook.org/reader.php?id=6380) | Fabian Wakholi | Marleen Visser, Ingrid Schechter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Children of wax](https://www.africanstorybook.org/reader.php?id=2181) | Southern African Folktale | Wiehan de Jager | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Why hippos have no hair](https://www.africanstorybook.org/reader.php?id=6160) | Basilio Gimo, David Ker | Carol Liddiment | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |

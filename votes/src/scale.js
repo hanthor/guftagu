@@ -43,8 +43,9 @@ export function fit(db, today, least) {
     db.prepare(`INSERT INTO able (phone, start, at) SELECT phone, s, s FROM (SELECT v.phone, AVG(CASE v.level ${START.map((s, i) => `WHEN ${i} THEN ${s}`).join(' ')} END) AS s FROM votes v JOIN phones p ON p.id = v.phone WHERE p.first < ?1 GROUP BY v.phone)`).bind(today),
     db.prepare('INSERT INTO scale (recording, start, at) SELECT m.recording, m.start, m.start FROM measured m WHERE EXISTS (SELECT 1 FROM votes v WHERE v.recording = m.recording)'),
     ...Array.from({ length: ROUNDS }, () => [db.prepare(learners), db.prepare(recordings)]).flat(),
-    // [odd] is how far answers were from what the scale expects, 1 being as usual (the outfit mean square): well above it, the recording is confusing or faulty more than hard.
-    db.prepare(`SELECT s.recording, s.at - s.start AS moved, g.n, g.odd FROM scale s JOIN (SELECT recording, COUNT(*) AS n, SUM(felt * felt / MAX(feltv, 0.01)) / MAX(1, SUM(feltv > 0)) AS odd FROM (${parts}) GROUP BY recording) g ON g.recording = s.recording WHERE g.n >= ${least} ORDER BY s.recording`),
+    // [odd] is how far the [rated] ratings of how it felt were from what the scale expects, 1 being as usual (the outfit mean square): well above it, the recording is confusing or faulty more than hard.
+    // The furthest one is left out, since a single slip by someone whose ability is well known would be enough by itself.
+    db.prepare(`SELECT s.recording, s.at - s.start AS moved, g.n, g.rated, g.odd FROM scale s JOIN (SELECT recording, COUNT(*) AS n, SUM(feltv > 0) AS rated, (SUM(z) - MAX(z)) / MAX(1, SUM(feltv > 0) - 1) AS odd FROM (SELECT *, felt * felt / MAX(feltv, 0.01) AS z FROM (${parts})) GROUP BY recording) g ON g.recording = s.recording WHERE g.n >= ${least} ORDER BY s.recording`),
     db.prepare('DELETE FROM able'), db.prepare('DELETE FROM scale'),
   ];
 }

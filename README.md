@@ -16,6 +16,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then puts together a few things to do, chosen for that learner and that day: what is about to be forgotten, a recording that fits, and kinds of practice they have not had lately. Each says why it is there and can be swapped for something else. Your ratings move the level, and a sentence says why today's recording was chosen.
 
+**Picture books** are for the start, when you know little or nothing yet. A person reads each page while you look at its picture. Then you hear a page and find its picture, and only then you see the words. Today brings beginners a new one every few days, the easiest first. **Videos for beginners**, slow talk about what can be seen, are listed in order and play from YouTube. Where both come from: [docs/comprehensible-input.md](docs/comprehensible-input.md).
+
 **The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today draws on the unit you are in. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.

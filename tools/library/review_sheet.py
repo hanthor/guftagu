@@ -1,0 +1,145 @@
+"""Makes a reading sheet for a native speaker: one HTML page that works offline. See docs/native-review.md.
+
+  review_sheet.py out.html
+"""
+import hashlib, html, os, sys
+from collections import Counter, namedtuple
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+URDU, DIALOGUES, STORIES, TALES = (f'app/src/main/assets/languages/ur/{n}.txt' for n in ('urdu', 'dialogues', 'stories', 'tales'))
+TITLES = 'library/titles.txt'
+SAMPLE = 200
+Row = namedtuple('Row', 'file line id ur hi en')
+
+def lines(name):
+    """(line number, line) for each line that isn't blank."""
+    with open(os.path.join(ROOT, name), encoding='utf8') as f:
+        return [(n, l) for n, l in enumerate(f.read().split('\n'), 1) if l.strip()]
+
+def cells(text):
+    return [x.strip() for x in text.split('|')]
+
+def on_screen():
+    # As Words.kt reads it: key | Urdu | Devanagari. A key is the English text, or a phrase's id.
+    for n, l in lines(URDU):
+        if not l.startswith('#'):
+            key, ur, hi = cells(l)
+            yield Row(URDU, n, key, ur, hi, '')
+
+def blocks(name):
+    # As Content.kt reads them: "# id | English title | Urdu title | English subtitle", then lines marked by their first character.
+    block = None
+    for n, l in lines(name):
+        mark, p = l[0], cells(l[1:])
+        if mark == '#':
+            block, goal = p[0], ''
+            yield Row(name, n, block, p[2], '', f'Title: {p[1]}. {p[3]}')
+        elif mark == '@':
+            continue    # who wrote a tale: English only
+        elif mark == '?' and name == DIALOGUES:
+            goal = p[0]     # what the learner is asked to do: English only, so it is shown beside the replies
+        else:
+            en = p[3]
+            if mark == '?': en += ' Answers: ' + ' / '.join(p[4:])
+            elif len(p) > 4: en += f' (Note: {p[4]})'
+            if mark in '+~-': en = f'Reply to "{goal}" marked {mark}: {en}'
+            yield Row(name, n, block, p[0], p[1], en)
+
+def titles():
+    # As Labels.kt reads it: id | tags | English | Urdu | Devanagari. The sample is spread evenly over the file.
+    good = [(n, p) for n, l in lines(TITLES) if not l.startswith('#') for p in [cells(l)] if len(p) == 5 and all(p)]
+    count = min(SAMPLE, len(good))
+    for n, p in (good[i * len(good) // count] for i in range(count)):
+        yield Row(TITLES, n, p[0], p[3], p[4], p[2])
+
+SECTIONS = (('Texts on screen', (URDU,)), ('Conversations and stories', (DIALOGUES, STORIES, TALES)),
+            ('A sample of titles of recordings', (TITLES,)))
+
+def rows():
+    return [*on_screen(), *(r for name in (DIALOGUES, STORIES, TALES) for r in blocks(name)), *titles()]
+
+PAGE = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guftagu: Urdu and Hindi reading sheet</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 50rem; padding: 0 1rem 4rem }
+header { position: sticky; top: 0; background: #fff; padding: .5rem 0; border-bottom: 1px solid #999 }
+table, tbody, tr, td { display: block }
+tr { border-bottom: 1px solid #ccc; padding: .75rem 0; content-visibility: auto; contain-intrinsic-size: auto 18rem }
+[lang=ur] { font: 1.4rem/2.4 "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif; text-align: right }
+[lang=hi] { font-size: 1.15rem }
+small { color: #555 }
+textarea { box-sizing: border-box; width: 100%; font: inherit }
+</style></head><body>
+<header><button id="save">Download my marks</button> <span id="count"></span> <strong id="warn"></strong></header>
+<h1>Urdu and Hindi reading sheet</h1>
+<p>Tick <b>OK</b> if a row reads well. If not, type how it should read, and a note if that helps.
+Your marks are kept in this browser. Press <b>Download my marks</b> and send the file back.</p>
+%BODY%
+<script>
+const STORE = 'guftagu-review', rows = [...document.querySelectorAll('tr[data-key]')];
+const warn = () => document.getElementById('warn').textContent = 'This browser is not keeping your marks. Download them before you close the page.';
+let marks = {};
+try { marks = JSON.parse(localStorage.getItem(STORE)) || {}; localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { warn(); }
+const field = (tr, name) => tr.querySelector('[name=' + name + ']');
+const count = () => document.getElementById('count').textContent = Object.keys(marks).length + ' of ' + rows.length + ' rows marked';
+for (const tr of rows) {
+  const m = marks[tr.dataset.key];
+  if (m) { field(tr, 'ok').checked = m.ok; field(tr, 'fix').value = m.fix; field(tr, 'note').value = m.note; }
+}
+document.addEventListener('input', e => {
+  const tr = e.target.closest('tr[data-key]');
+  if (!tr) return;
+  const m = { ok: field(tr, 'ok').checked, fix: field(tr, 'fix').value, note: field(tr, 'note').value };
+  if (m.ok || m.fix || m.note) marks[tr.dataset.key] = m; else delete marks[tr.dataset.key];
+  try { localStorage.setItem(STORE, JSON.stringify(marks)); } catch (e) { warn(); }
+  count();
+});
+document.getElementById('save').onclick = () => {
+  const quote = s => '"' + String(s).replace(/"/g, '""') + '"';
+  const out = [['file', 'line', 'id', 'ok', 'urdu', 'devanagari', 'correction', 'note']];
+  for (const tr of rows) {
+    const m = marks[tr.dataset.key], text = c => tr.querySelector('.' + c)?.textContent || '';
+    if (m) out.push([tr.dataset.file, tr.dataset.line, tr.dataset.id, m.ok ? 'OK' : '', text('ur'), text('hi'), m.fix, m.note]);
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\\ufeff' + out.map(r => r.map(quote).join(',')).join('\\r\\n')], { type: 'text/csv' }));
+  a.download = 'guftagu-corrections.csv';
+  a.click();
+};
+count();
+</script></body></html>
+"""
+
+def page(all_rows):
+    e = html.escape
+    seen = Counter()
+
+    def tr(r):
+        # A mark is kept under the text it was made on, not the line number, so a newer sheet can't move it to another row.
+        key = f'{r.file}|{r.id}|{hashlib.sha256(f"{r.ur}|{r.hi}".encode()).hexdigest()[:12]}'
+        seen[key] += 1
+        ur = f'<td class="ur" lang="ur" dir="rtl">{e(r.ur)}</td>' if r.ur else ''
+        hi = f'<td class="hi" lang="hi">{e(r.hi)}</td>' if r.hi else ''
+        return (f'<tr data-key="{e(key)}|{seen[key]}" data-file="{e(r.file)}" data-line="{r.line}" data-id="{e(r.id)}">'
+                f'<td><small>{e(r.file)}, line {r.line}: {e(r.id)}</small></td>{ur}{hi}<td>{e(r.en)}</td>'
+                '<td><label><input type="checkbox" name="ok"> OK</label>'
+                '<textarea name="fix" dir="auto" rows="1" placeholder="Correction"></textarea>'
+                '<textarea name="note" dir="auto" rows="1" placeholder="Note"></textarea></td></tr>')
+
+    body = []
+    for heading, files in SECTIONS:
+        body.append(f'<h2>{heading}</h2>\n<table>\n' + '\n'.join(tr(r) for r in all_rows if r.file in files) + '\n</table>')
+    # Rows from anywhere else would be left out of every section.
+    rest = [r for r in all_rows if not any(r.file in files for _, files in SECTIONS)]
+    if rest: body.append('<table>\n' + '\n'.join(map(tr, rest)) + '\n</table>')
+    return PAGE.replace('%BODY%', '\n'.join(body))
+
+def main(args):
+    if len(args) != 1: sys.exit(__doc__)
+    with open(args[0], 'w', encoding='utf8') as f:
+        f.write(page(rows()))
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
