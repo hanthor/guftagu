@@ -10,7 +10,7 @@ import java.io.File
 /** Every hand-picked line against the published recordings: GUFTAGU_PACKS=folder gradle testDebugUnitTest --tests "*RealLinesTest*" */
 @RunWith(RobolectricTestRunner::class)
 class RealLinesTest {
-    private val real = Content { File("src/main/assets/$it").readText() }.real
+    private val real = Content { File("src/main/assets/languages/ur/$it").readText() }.real
 
     /** Every pack named is one that can be downloaded. */
     @Test fun packsAreInTheCatalogue() {

@@ -14,8 +14,8 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 ## For whoever corrects or removes a line
 
-- **A phrase** is in [`app/src/main/assets/real.txt`](../app/src/main/assets/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. A line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete its `=` line and the `<` line under it, if it has one. To remove only what was said before, delete the `<` line.
-- **A chai line** is in [`app/src/main/assets/make.txt`](../app/src/main/assets/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
+- **A phrase** is in [`app/src/main/assets/languages/ur/real.txt`](../app/src/main/assets/languages/ur/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. A line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete its `=` line and the `<` line under it, if it has one. To remove only what was said before, delete the `<` line.
+- **A chai line** is in [`app/src/main/assets/languages/ur/make.txt`](../app/src/main/assets/languages/ur/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
 
 Then run `python3 tools/library/linestocheck.py` to make this sheet again. The app's tests count and quote some of these lines, so change them in the same go:
 

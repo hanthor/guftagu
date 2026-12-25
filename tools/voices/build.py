@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cuts the 'Real voices' clips and writes app/src/main/assets/voices.txt.
+"""Cuts the 'Real voices' clips and writes app/src/main/assets/languages/ur/voices.txt.
 
 Needs ffmpeg and the IndicVoices Urdu archives (CC BY 4.0, AI4Bharat) unpacked somewhere:
   https://iv-release.objectstore.e2enetworks.net/dmu_release/v1_Urdu_{train,valid}.tgz
@@ -7,7 +7,7 @@ Usage: build.py <folder that holds v1/>
 """
 import os, subprocess, sys
 here = os.path.dirname(os.path.abspath(__file__))
-assets = os.path.join(here, '../../app/src/main/assets')
+assets = os.path.join(here, '../../app/src/main/assets/languages/ur')
 src = sys.argv[1]
 os.makedirs(assets + '/voices', exist_ok=True)
 PAD = 0.35

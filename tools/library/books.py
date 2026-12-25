@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes the sound and pictures of the picture books, and checks app/src/main/assets/books.txt against where they came from.
+"""Makes the sound and pictures of the picture books, and checks app/src/main/assets/languages/ur/books.txt against where they came from.
 
   books.py make <gsn-audio> <gsn-imagebank>    writes voices/book-*.ogg and books/*.jpg, and when each page is said into books.txt
   books.py pack <folder>                       an unpacked pack of them, for wordtimes.py align
@@ -14,7 +14,7 @@ asked about, and "." only lets the picture stand beside others: pages that look 
 """
 import os, re, subprocess, sys
 
-HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "main", "assets")
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "app", "src", "main", "assets", "languages", "ur")
 TEXT = os.path.join(HERE, "books.txt")
 RATE, GAP, SIDE, QUIET = 24000, 0.5, 440, 0.006
 

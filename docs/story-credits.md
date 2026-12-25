@@ -1,10 +1,10 @@
 # Who made the longer stories
 
-These 15 stories in `app/src/main/assets/tales.txt` were published by [Pratham Books](https://prathambooks.org) on [StoryWeaver](https://storyweaver.org.in) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their text came from [global-asp/pb-source](https://github.com/global-asp/pb-source), where each says the same. The pictures aren't used. Pratham Books and the writers haven't seen or approved this version.
+These 15 stories in `app/src/main/assets/languages/ur/tales.txt` were published by [Pratham Books](https://prathambooks.org) on [StoryWeaver](https://storyweaver.org.in) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their text came from [global-asp/pb-source](https://github.com/global-asp/pb-source), where each says the same. The pictures aren't used. Pratham Books and the writers haven't seen or approved this version.
 
 **Changed in all of them:** the Urdu script was made from the Hindi; roman, questions and word lists were added; slips were corrected and some formal words made simpler; the text was cut into lines; quizzes, fact pages and word notes were left out; the English is the published version, fitted to the Hindi. Some titles are ours.
 
-**The covers** in `app/src/main/assets/covers/` come from the same books' pages on StoryWeaver, under the same licence. They were only made smaller.
+**The covers** in `app/src/main/assets/languages/ur/covers/` come from the same books' pages on StoryWeaver, under the same licence. They were only made smaller.
 
 If you share these stories, changed or not, keep these credits.
 
@@ -28,7 +28,7 @@ If you share these stories, changed or not, keep these credits.
 
 # Who made the picture books
 
-The 11 picture books in `app/src/main/assets/books.txt` come from [Storybooks Pakistan](https://global-asp.github.io/storybooks-pakistan), part of [Global Storybooks](https://globalstorybooks.net), which took them from the [African Storybook](https://www.africanstorybook.org). Each is under the licence named here, pictures and [recordings](https://gitlab.com/global-asp/gsn-audio) too. All were put into Urdu by Samrina Sana and are read aloud by Sadia Shad. The makers haven't seen or approved this app.
+The 11 picture books in `app/src/main/assets/languages/ur/books.txt` come from [Storybooks Pakistan](https://global-asp.github.io/storybooks-pakistan), part of [Global Storybooks](https://globalstorybooks.net), which took them from the [African Storybook](https://www.africanstorybook.org). Each is under the licence named here, pictures and [recordings](https://gitlab.com/global-asp/gsn-audio) too. All were put into Urdu by Samrina Sana and are read aloud by Sadia Shad. The makers haven't seen or approved this app.
 
 **Changed in all of them:** Devanagari and roman were added; the text and the English were fitted to what is read; a few slips were corrected; the recordings of the pages were joined into one and compressed; the pictures were made smaller, and are shown cropped to a square.
 
