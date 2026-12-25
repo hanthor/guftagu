@@ -14,13 +14,6 @@ import androidx.compose.ui.unit.dp
 private val FIRST = listOf("I got the gist", "I got a little", "I got lost")
 private val NEXT = listOf("Much the same as before", "Something different", "I got lost")
 
-/** The card for it, on Today and in the Library. */
-@Composable fun RoundCard(env: Env, r: Round, open: (String) -> Unit) = Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-    Text(tr("One question, several voices"), style = MaterialTheme.typography.titleMedium)
-    Text(env.gist(env.you(r.prompt.line)), style = MaterialTheme.typography.bodyLarge)
-    Quiet(tr("%d people answer it, and then you do.", r.clips.size) + " " + length(r))
-    Button({ open(r.key) }) { Text(tr("Listen to them")) }
-}
 @Composable private fun length(r: Round) = tr("About %d min", maxOf(1, ((r.clips.sumOf { it.seconds.toDouble() } * 1.5 + 60) / 60).toInt()))
 
 /** Every question that can be played now. */

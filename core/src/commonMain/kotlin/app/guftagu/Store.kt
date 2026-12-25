@@ -85,6 +85,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val talks = mutableStateMapOf<Int, Talk>()
     /** What the learner has recorded about their days, by [Telling.id]. */
     val told = mutableStateMapOf<Int, Telling>()
+    /** What Today offers, once the learner has seen it; how often they do each kind; and what they turned down, with the day. See [Guide]. */
+    var offer by mutableStateOf<Agenda?>(null); private set
+    val tastes = mutableStateMapOf<Act, Taste>()
+    val passed = mutableStateMapOf<String, Long>()
     /** Words looked up lately, by [Headword.id], the latest first. */
     var looked by mutableStateOf(emptyList<String>()); private set
     /** The last few searches that found something, the latest first. */
@@ -104,6 +108,20 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val unread = initial != null && runCatching { load(initial) }.isFailure
 
     fun day() = today()
+    /** Keeps today's list. The one before then says what the learner does and what they leave. A day without any practice says nothing. */
+    fun offer(o: Agenda) {
+        val old = offer; if (o == old) return
+        if (old != null && old.day < o.day) {
+            val did = log(old.day)
+            if (did.active) old.items.forEach { i -> val t = (tastes[i.kind] ?: Taste()).let { if (it.offered >= 20) it.copy(offered = it.offered / 2, done = it.done / 2) else it }
+                val yes = when (i.kind) { Act.RECALL -> did.reviews > 0; Act.HEAR -> did.done.any { it.startsWith("clip:") }; Act.RETELL, Act.LIFE -> "tell" in did.done; Act.ASK -> talks.values.any { it.day == old.day }; else -> i.key in did.done }
+                tastes[i.kind] = Taste(t.offered + 1, t.done + if (yes) 1 else 0, old.day) }
+            passed.entries.filter { o.day - it.value > 90 }.map { it.key }.forEach(passed::remove)
+        }
+        offer = o; save()
+    }
+    /** Something the learner would rather not do now. */
+    fun pass(key: String) { passed[key] = today(); save() }
     fun log(d: Long = today()) = days[d] ?: DayLog()
 
     fun grade(card: Card, g: Grade) {
@@ -223,7 +241,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             "hour" to if (nudges.practice < 0) -1 else nudges.practice / 60,
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }) },
-    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.toString()
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
+        val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
+            if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
+        if (more.isEmpty()) all else JsonObject(all + more) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -258,7 +279,13 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("keepUp")?.jsonPrimitive?.boolean ?: false, get("askedMore")?.jsonPrimitive?.boolean ?: false,
             get("level")?.jsonPrimitive?.int ?: 0, get("lean")?.jsonPrimitive?.content ?: "", get("interests")?.jsonArray?.map { it.jsonPrimitive.content }?.toSet() ?: emptySet(),
             get("noReading")?.jsonPrimitive?.boolean ?: false, get("place")?.jsonPrimitive?.content ?: "") }
+        // A kind or a cause from a later version is left out.
+        val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
+            .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
+        val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
+        val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         memory.clear(); memory.putAll(mem)
+        offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
