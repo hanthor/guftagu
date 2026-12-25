@@ -72,10 +72,15 @@ object Course {
         return DayPlan(unit, got.clip, work, pick(stories + tales, of("story") + tales) ?: again(stories + tales), got)
     }
 
-    /** Today's recording for [store]'s learner, and why it was chosen. Without a [unit] the app's own come in order of length. */
+    /** Today's recording for [store]'s learner, and why it was chosen: the one on today's list, if there is a list. */
     fun recording(content: Content, library: List<Clip>, store: Store, unit: CourseUnit?): Pick {
+        store.offer?.takeIf { it.day == store.day() }?.items?.find { it.kind == Act.HEAR }?.let { i -> (content.clips + library).find { "clip:${it.id}" == i.key }?.let { c -> Why.entries.find { it.name == i.note.substringBefore(':') }?.let { return Pick(c, it, i.note.substringAfter(':', "")) } } }
+        return choose(content, library, store, unit)
+    }
+    /** The recording that suits today best. Without a [unit] the app's own come in order of length. */
+    fun choose(content: Content, library: List<Clip>, store: Store, unit: CourseUnit?): Pick {
         val aim = Ladder.aim(content, library, store)
-        val got = pick(content, library, unit, store.past(), store.day(), store.heard, aim, store.settings.interests)
+        val got = pick(content, library, unit, store.past(), store.day(), store.heard, aim, store.settings.interests, store.passed)
         // On a day that reaches further, say so rather than call it their level.
         val hard = !Ladder.aim(content, library, store, reach = false).suits(got.clip)
         return if (hard && aim.suits(got.clip) && got.why in listOf(Why.UNIT, Why.LEVEL)) got.copy(why = Why.STRETCH) else got
@@ -100,31 +105,41 @@ object Course {
     }
 
     /**
-     * The app's own recordings for this unit and then those before it, once they suit the learner; then library ones on the unit's topics, then any.
-     * Every other day takes one of the learner's interests instead, and two days in four one from the place they chose, so never only from there. Lengths climb throughout.
-     * On every third day, one that was too hard comes back once it has rested for [REST] days. Recordings waiting for a person's check are never picked.
+     * The new recording that suits the learner best now. What would suit them by itself, [Aim.miss], is moved by what they have heard lately: up to half of it from the place they chose, half on what they like,
+     * and half on the unit's topics, each pulling harder the less there has been of it; and away from the last themes and speakers, and from the like of what they turned down.
+     * The app's own recordings come early, and are the first of all. On every third day, one that was too hard comes back once it has rested for [REST] days. Recordings waiting for a person's check are never picked.
      */
     fun pick(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(),
-             aim: Aim = Aim(Ladder.goal(library, finished, heard)), interests: Set<String> = emptySet()): Pick {
-        fun fresh(c: Clip) = "clip:${c.id}" !in finished
+             aim: Aim = Aim(Ladder.goal(library, finished, heard)), interests: Set<String> = emptySet(), passed: Map<String, Long> = emptyMap()): Pick {
+        fun cool(c: Clip) = passed["clip:${c.id}"]?.let { today - it < Guide.COOL } == true
+        fun fresh(c: Clip) = "clip:${c.id}" !in finished && !cool(c)
         (content.clips + library).firstOrNull { finished["clip:${it.id}"] == today }?.let { return Pick(it, Why.LEVEL) }
         val open = library.filter { !it.held && it.seconds >= Content.SHORT }
-        if (today % 3 == 0L) (content.clips + open).filter { c -> heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null && it.sounded != Sounded.READ } == true && aim.suits(c) && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
+        if (today % 3 == 0L) (content.clips + open).filter { c -> !cool(c) && heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null && it.sounded != Sounded.READ } == true && aim.suits(c) && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
             .minByOrNull { finished.getValue("clip:${it.id}") }?.let { return Pick(it, Why.AGAIN) }
+        val by = (content.clips + library).associateBy { it.id }
+        val lately = finished.entries.filter { it.key.startsWith("clip:") && it.value < today }.sortedWith(compareBy({ -it.value }, { it.key })).take(8).mapNotNull { by[it.key.substringAfter(':')] }
+        val turned = passed.keys.mapNotNull { by[it.substringAfter(':')] }.flatMap { it.about }.groupingBy { it }.eachCount()
         val liked = interests.flatMap { INTERESTS[it].orEmpty() }.toSet()
         fun likes(c: Clip) = c.about.any { it in liked }
-        val near = today % 4 < 2
-        // The other two days go elsewhere, while there is anywhere else.
-        val good = open.filter { fresh(it) && aim.suits(it) }.let { l -> if (near) l else l.filterNot(aim::near).ifEmpty { l } }
-        // Not before their first recording, which is one of the app's own.
-        if (near && finished.keys.any { it.startsWith("clip:") }) good.filter(aim::near).let { l -> next(l.filter { if (today % 2 == 1L) likes(it) else it.title in unit?.topics.orEmpty() }.ifEmpty { l }, aim).firstOrNull()?.let { return Pick(it, Why.PLACE) } }
-        val met = content.course.filter { unit == null || it.index <= unit.index }.flatMap { it.clips }
-        content.clips.filter { it.id in met && fresh(it) && aim.suits(it) }.minByOrNull { it.seconds + if (it.id in unit?.clips.orEmpty()) 0 else 1000 }?.let { return Pick(it, if (it.id in unit?.clips.orEmpty()) Why.UNIT else Why.LEVEL) }
-        if (today % 2 == 1L) next(good.filter(::likes), aim).firstOrNull()?.let { c -> return Pick(c, Why.INTEREST, interests.first { i -> INTERESTS[i].orEmpty().any { it in c.about } }) }
-        if (unit != null) next(good.filter { it.title in unit.topics }, aim).firstOrNull()?.let { return Pick(it, Why.UNIT) }
-        next(good, aim).firstOrNull()?.let { return Pick(it, Why.LEVEL) }
+        fun onUnit(c: Clip) = unit != null && (c.id in unit.clips || c.title in unit.topics)
+        /** From 1, when none of the latest were such, to 0, when half or more were. */
+        fun want(such: (Clip) -> Boolean) = if (lately.isEmpty()) 1f else maxOf(0f, 1 - 2f * lately.count(such) / lately.size)
+        val near = want(aim::near); val like = want(::likes); val course = want(::onUnit); val themes = lately.take(3).map { theme(content, it) }
+        val met = content.course.filter { unit == null || it.index <= unit.index }.flatMap { it.clips }.toSet()
+        val own = content.clips.toSet()
+        val mine = content.clips.filter { it.id in met && fresh(it) && aim.suits(it) }
+        // Their first recording is one of the app's own.
+        val from = if (lately.isEmpty() && mine.isNotEmpty()) mine else mine + open.filter { fresh(it) && aim.suits(it) }
+        fun pulls(c: Clip) = listOf(Pick(c, Why.PLACE) to (if (aim.near(c)) 60 * near else 0f), Pick(c, Why.UNIT) to (if (onUnit(c)) 45 * course else 0f), Pick(c, Why.INTEREST) to (if (likes(c)) 55 * like else 0f))
+        fun cost(c: Clip) = aim.miss(c) - pulls(c).sumOf { it.second.toDouble() }.toFloat() + (if (aim.near(c) && near == 0f) 60 else 0) + 12 * themes.count { it != OTHER && it == theme(content, c) } +
+            (if (lately.firstOrNull()?.let { it.sub == c.sub && it.who == c.who } == true) 8 else 0) + 6 * minOf(3, c.about.maxOfOrNull { turned[it] ?: 0 } ?: 0) - (if (c in own) 70 else 0) + ((c.id.hashCode() + today * 7919) and 7)
+        from.minByOrNull(::cost)?.let { c ->
+            val (p, pull) = pulls(c).maxBy { it.second }
+            return if (pull <= 0f) Pick(c, Why.LEVEL) else if (p.why == Why.INTEREST) p.copy(interest = interests.first { i -> INTERESTS[i].orEmpty().any { it in c.about } }) else p
+        }
         // Better one that suits them again, after a rest, than a new one that doesn't.
-        (content.clips + open).filter { aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minWithOrNull(compareBy({ heard[it.id]?.sounded == Sounded.READ }, { finished.getValue("clip:${it.id}") }))?.let { return Pick(it, Why.REST) }
+        (content.clips + open).filter { !cool(it) && aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minWithOrNull(compareBy({ heard[it.id]?.sounded == Sounded.READ }, { finished.getValue("clip:${it.id}") }))?.let { return Pick(it, Why.REST) }
         next(open.filter(::fresh), aim).firstOrNull()?.let { return Pick(it, Why.NEAREST) }
         return Ladder.next(content.clips, open, finished, today, heard, aim).let { Pick(it, if (fresh(it)) Why.NEAREST else Why.REST) }
     }
@@ -142,7 +157,7 @@ object Course {
         fun add(l: List<Clip>, most: Int, same: Int = 2) { for (c in l) { if (out.size >= most) return
             if (c !in out && out.none { it.name != null && it.name.en == c.name?.en } && (c.ask == null || out.count { it.ask == c.ask } < same)) out += c } }
         add(open.filter { aim.near(it) && aim.suits(it) }, maxOf(size / 2, now.size)); add(open, size); add(open, size, size)
-        return out.sortedBy { it.need(aim.common).toFloat() / aim.words + it.seconds / aim.seconds }
+        return out.sortedBy { aim.load(it).toFloat() / aim.words + it.seconds / aim.seconds }
     }
 
     /** [from] ordered by how well each suits the learner now. */

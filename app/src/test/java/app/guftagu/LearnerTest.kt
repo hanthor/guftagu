@@ -29,7 +29,7 @@ class LearnerTest {
             var day = 20000L + start; val s = Store(null, { day }) {}; s.update { set }
             if (start == 0) out.append("\n== $name\n"); var hard = 0; var run = 0; var worst = 0; var repeats = 0; val places = mutableMapOf<String, Int>(); val whys = mutableMapOf<Why, Int>()
             repeat(60) { d ->
-                val p = Course.plan(content, library, s); val c = p.clip; val need = c.need(content.common); val aim = Ladder.aim(content, library, s)
+                val p = Course.plan(content, library, s); val c = p.clip; val aim = Ladder.aim(content, library, s); val need = aim.copy(fast = 1f).load(c)
                 places.merge(Places.of(c.sub), 1, Int::plus); whys.merge(p.why.why, 1, Int::plus); org.junit.Assert.assertFalse("waits for a check: ${c.id}", c.held)
                 val again = "clip:${c.id}" in s.finished; if (again) repeats++
                 // A second listen is easier than the first, and they learn a little every day.

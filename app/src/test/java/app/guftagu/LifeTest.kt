@@ -64,10 +64,10 @@ class LifeTest {
         tap("Library"); tap("Speaking"); tap("Three stories from your life"); assertEquals(3, ui.onAllNodesWithText("Not told yet").fetchSemanticsNodes().size); shot("stories")
         tap("story from your childhood"); shot("tell"); speak("one"); assertEquals("life-child", app.store.told.getValue(1).round); assertTrue(has("In three months you can tell it again")); assertFalse(has("Tell it again")); shot("told")
         back(); assertTrue(has("Tell it again in 90 days")); tap("story from your childhood"); assertTrue("until then it opens what they said", has("Listen back")); back(); back()
-        tap("Today"); day++; scenario.recreate(); ui.waitForIdle(); assertFalse("not the next day", has("Say it again?")); assertFalse(has("Three months on"))
-        day += 89; scenario.recreate(); ui.waitForIdle(); assertTrue(has("Three months on")); ui.onNodeWithText("Three months on").performScrollTo(); shot("today"); tap("Tell it again"); assertTrue(has("Last time you talked for")); speak("two")
-        assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("The first time")); assertTrue(has("This time")); shot("both"); back(); assertFalse(has("Three months on"))
-        day += 90; scenario.recreate(); ui.waitForIdle(); tap("Tell it again"); speak("three"); assertEquals("still beside the very first", 1, app.store.told.getValue(3).first)
+        tap("Today"); day++; scenario.recreate(); ui.waitForIdle(); assertFalse("not the next day", has("Say it again")); assertFalse(has("Three months on"))
+        day += 89; scenario.recreate(); ui.waitForIdle(); assertTrue(has("Three months on")); ui.onNodeWithText("Three months on").performScrollTo(); shot("today"); tap("Three months on"); assertTrue(has("Last time you talked for")); speak("two")
+        assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("The first time")); assertTrue(has("This time")); shot("both"); back(); day++; scenario.recreate(); ui.waitForIdle(); assertFalse(has("Three months on")); day--
+        day += 90; scenario.recreate(); ui.waitForIdle(); tap("Three months on"); speak("three"); assertEquals("still beside the very first", 1, app.store.told.getValue(3).first)
     }
 
     @Test fun askingSomeone() {

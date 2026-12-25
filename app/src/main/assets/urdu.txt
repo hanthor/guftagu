@@ -644,7 +644,6 @@ Waiting its turn | باری کا انتظار ہے | बारी का इं�
 Get corrections | درست کی ہوئی لیجیے | दुरुस्त की हुई लीजिए
 Get the rest | باقی بھی لیجیے | बाक़ी भी लीजिए
 Hear many more people | اور بہت سے لوگوں کو سنیے | और बहुत से लोगों को सुनिए
-%d recordings of real people are ready to download, place by place. Today and the course will use them. | عام لوگوں کی %d ریکارڈنگ جگہ جگہ سے آ سکتی ہیں۔ آج کی مشق اور کورس میں بھی کام آئیں گی۔ | आम लोगों की %d रिकॉर्डिंग जगह-जगह से आ सकती हैं। आज की मश्क़ और कोर्स में भी काम आएँगी।
 Choose places | جگہیں چنیے | जगहें चुनिए
 Not now | ابھی نہیں | अभी नहीं
 Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور فہرستوں میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और फ़ेहरिस्तों में नहीं आएगा।
@@ -1203,7 +1202,6 @@ That's today's practice. | آج کی مشق پوری ہوئی۔ | आज की 
 Come back tomorrow, or carry on with anything in the Library. | کل پھر آئیے، یا لائبریری میں جو جی چاہے وہ کیجیے۔ | कल फिर आइए, या लाइब्रेरी में जो जी चाहे वह कीजिए।
 %d of %d done | %d ہو گئے، کل %d میں سے | %d हो गए, कुल %d में से
 Begin | شروع کیجیے | शुरू कीजिए
-Not this one today | آج یہ نہیں | आज यह नहीं
 After that | اس کے بعد | इसके बाद
 Urdu script | نستعلیق | नस्तालीक़
 Hindi script | دیوناگری | देवनागरी
@@ -1363,7 +1361,6 @@ Tell me about your day | اپنے دن کا حال سنائیے | अपने �
 Talk for a minute or two, listen back, and get help from any AI assistant if you like. | ایک دو منٹ بولیے، پھر خود کو سنیے، اور چاہیں تو کسی اے آئی مددگار سے مدد لیجیے۔ | एक-दो मिनट बोलिए, फिर ख़ुद को सुनिए, और चाहें तो किसी एआई मददगार से मदद लीजिए।
 Start talking | بولنا شروع کیجیے | बोलना शुरू कीजिए
 Recordings of you | آپ کی ریکارڈنگ | आपकी रिकॉर्डिंग
-Say it again? | پھر سے سنائیں گے؟ | फिर से सुनाएँगे?
 You talked about this last time. Tell it once more, and then hear both. | پچھلی بار آپ نے یہ سنایا تھا۔ ایک بار پھر سنائیے، پھر دونوں کو سنیے۔ | पिछली बार आपने यह सुनाया था। एक बार फिर सुनाइए, फिर दोनों को सुनिए।
 Tell it again | پھر سے سنائیے | फिर से सुनाइए
 Nothing was recorded. Try again, and check that no other app is using the microphone. | کچھ ریکارڈ نہیں ہوا۔ پھر کوشش کیجیے، اور دیکھ لیجیے کہ کوئی اور ایپ مائیک استعمال نہ کر رہی ہو۔ | कुछ रिकॉर्ड नहीं हुआ। फिर कोशिश कीजिए, और देख लीजिए कि कोई और ऐप माइक इस्तेमाल न कर रही हो।
@@ -1579,9 +1576,7 @@ I got lost | سمجھ میں نہیں آیا | समझ में नहीं 
 Much the same as before | تقریباً وہی بات | तक़रीबन वही बात
 Something different | کچھ الگ بات | कुछ अलग बात
 One question, several voices | ایک سوال، کئی آوازیں | एक सवाल, कई आवाज़ें
-%d people answer it, and then you do. | %d لوگ جواب دیتے ہیں، پھر آپ کی باری۔ | %d लोग जवाब देते हैं, फिर आपकी बारी।
 About %d min | تقریباً %d منٹ | तक़रीबन %d मिनट
-Listen to them | ان کی سنیے | इनकी सुनिए
 Several people answer the same question. The words come round again, so each one is easier than the last. Then you answer it yourself. | کئی لوگ ایک ہی سوال کا جواب دیتے ہیں۔ لفظ بار بار آتے ہیں، اس لیے ہر جواب پچھلے سے آسان لگتا ہے۔ پھر آپ خود جواب دیجیے۔ | कई लोग एक ही सवाल का जवाब देते हैं। लफ़्ज़ बार-बार आते हैं, इसलिए हर जवाब पिछले से आसान लगता है। फिर आप ख़ुद जवाब दीजिए।
 There aren't enough answers at your level on this phone yet. More recordings will bring some. | ابھی اس فون پر آپ کے لائق کافی جواب نہیں ہیں۔ اور ریکارڈنگ لینے سے مل جائیں گے۔ | अभी इस फ़ोन पर आपके लायक़ काफ़ी जवाब नहीं हैं। और रिकॉर्डिंग लेने से मिल जाएँगे।
 %d voices | %d آوازیں | %d आवाज़ें
@@ -1940,3 +1935,29 @@ All the conversations | سب بات چیت | सब बातचीत
 Conversation | بات چیت | बातचीत
 Story | کہانی | कहानी
 Show English | انگریزی دکھائیے | अंग्रेज़ी दिखाइए
+Something else instead | اس کی جگہ کچھ اور | इसकी जगह कुछ और
+Chosen for you today | آج آپ کے لیے چنا گیا | आज आपके लिए चुना गया
+A friend, a neighbour, a relative | کوئی دوست، پڑوسی یا رشتہ دار | कोई दोस्त, पड़ोसी या रिश्तेदार
+You're there to listen: one question, and then only about what they mention. | آپ سننے کے لیے ہیں: ایک سوال، پھر صرف اسی کے بارے میں جو وہ بتائیں۔ | आप सुनने के लिए हैं: एक सवाल, फिर सिर्फ़ उसी के बारे में जो वे बताएँ।
+One phrase is about to slip away. | ایک جملہ یاد سے نکلنے والا ہے۔ | एक जुमला याद से निकलने वाला है।
+%d phrases are about to slip away. | %d جملے یاد سے نکلنے والے ہیں۔ | %d जुमले याद से निकलने वाले हैं।
+You haven't spoken aloud for %d days. | آپ نے %d دن سے کچھ بول کر نہیں دیکھا۔ | आपने %d दिन से कुछ बोलकर नहीं देखा।
+You haven't read anything for %d days. | آپ نے %d دن سے کچھ نہیں پڑھا۔ | आपने %d दिन से कुछ नहीं पढ़ा।
+You haven't listened for %d days. | آپ نے %d دن سے کچھ نہیں سنا۔ | आपने %d दिन से कुछ नहीं सुना।
+It's on the same theme as today's recording. | یہ بھی اسی موضوع پر ہے جس پر آج کی ریکارڈنگ ہے۔ | यह भी उसी विषय पर है जिस पर आज की रिकॉर्डिंग है।
+Fast talk has often stopped you. The second time, more of it opens up. | تیز بات پر آپ اکثر رکے ہیں۔ دوسری بار زیادہ سمجھ آتا ہے۔ | तेज़ बात पर आप अक्सर रुके हैं। दूसरी बार ज़्यादा समझ आता है।
+It was hard a few days ago. Hear how much more you catch now. | کچھ دن پہلے یہ مشکل تھی۔ دیکھیے اب کتنا زیادہ سمجھ آتا ہے۔ | कुछ दिन पहले यह मुश्किल थी। देखिए अब कितना ज़्यादा समझ आता है।
+Something you haven't tried yet. | یہ آپ نے ابھی تک نہیں آزمایا۔ | यह आपने अभी तक नहीं आज़माया।
+It's been a while since you did one of these. | ایسا کچھ کیے کافی دن ہو گئے ہیں۔ | ऐसा कुछ किए काफ़ी दिन हो गए हैं।
+You nearly always finish one of these. | یہ آپ تقریباً ہمیشہ پورا کرتے ہیں۔ | यह आप तक़रीबन हमेशा पूरा करते हैं।
+Fast speech | تیز بات | तेज़ बात
+Slow speech | آہستہ بات | आहिस्ता बात
+Hard to make out | سننے میں صاف نہیں | सुनने में साफ़ नहीं
+Real people to listen to | سننے کے لیے اصل لوگ | सुनने के लिए असल लोग
+%d recordings of real people. The more there are, the better each day can suit you. | اصل لوگوں کی %d ریکارڈنگز۔ جتنی زیادہ ہوں گی، ہر دن آپ کے لیے اتنا ہی بہتر چنا جا سکے گا۔ | असल लोगों की %d रिकॉर्डिंग। जितनी ज़्यादा होंगी, हर दिन आपके लिए उतना ही बेहतर चुना जा सकेगा।
+You start with a few that come with the app | شروع میں وہی چند جو ایپ کے ساتھ آتی ہیں | शुरू में वही चंद जो ऐप के साथ आती हैं
+You're on mobile data, so they'll wait for Wi-Fi. | آپ موبائل ڈیٹا پر ہیں، اس لیے یہ وائی فائی کا انتظار کریں گی۔ | आप मोबाइल डेटा पर हैं, इसलिए ये वाई-फ़ाई का इंतज़ार करेंगी।
+You can start right away. They arrive while you practise. | آپ ابھی شروع کر سکتے ہیں۔ یہ آپ کی مشق کے دوران آتی رہیں گی۔ | आप अभी शुरू कर सकते हैं। ये आपकी मश्क़ के दौरान आती रहेंगी।
+Your recordings are waiting for Wi-Fi. | آپ کی ریکارڈنگز وائی فائی کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग वाई-फ़ाई का इंतज़ार कर रही हैं।
+Use mobile data | موبائل ڈیٹا استعمال کیجیے | मोबाइल डेटा इस्तेमाल कीजिए
+Your recordings are waiting for a connection. | آپ کی ریکارڈنگز انٹرنیٹ کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग इंटरनेट का इंतज़ार कर रही हैं।
