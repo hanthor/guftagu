@@ -1,3 +1,5 @@
+import re
+
 import linestocheck as c
 
 
@@ -23,3 +25,26 @@ def test_no_talk_or_chai_line_is_missing():
 
 def test_the_committed_sheet_is_up_to_date():
     assert c.SHEET.read_text(encoding='utf8') == c.sheet(), 'run: python3 tools/library/linestocheck.py'
+
+
+def section(start):
+    return c.sheet().split(f'\n## {start}\n')[1].split('\n## ')[0]
+
+
+def test_both_genders_of_the_lesson_are_to_be_heard():
+    how = section('How to hear each line')
+    for said in ('"About myself I say"', '"karta hoon"', '"karti hoon"', '`{one/other}`'):
+        assert said in how, said
+    assert 'address a man' not in c.sheet()
+
+
+def test_removing_a_line_says_which_tests_it_fails():
+    how = section('For whoever corrects or removes a line')
+    kt = (c.ROOT / 'core/src/commonTest/kotlin/app/guftagu/RealTest.kt').read_text(encoding='utf8')
+    least = int(re.search(r'lines\.size >= (\d+)', kt)[1])
+    assert f'at least {least} phrases' in how
+    for id, _, found in c.talk():
+        assert (f'`{id}`' in how) == (len(found) <= least or id == 'no'), id
+    for path in ('core/src/commonTest/kotlin/app/guftagu/RealTest.kt', 'core/src/commonTest/kotlin/app/guftagu/MakeTest.kt',
+                 'app/src/test/java/app/guftagu/RealTest.kt', 'app/src/test/java/app/guftagu/MakeTest.kt'):
+        assert (c.ROOT / path).exists() and path in how, path
