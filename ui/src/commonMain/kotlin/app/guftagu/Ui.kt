@@ -310,7 +310,8 @@ val LocalSaid = compositionLocalOf<Example?> { null }
         FilledTonalButton({ env.speaker.say(line) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Listen")) }
         TextButton({ env.speaker.say(line, slow = true) }) { Text(tr("Slowly")) }
     }
-    if (env.speaker.silent) Quiet("The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab.")
+    // Without a course, Today has nothing to install a voice from.
+    if (env.speaker.silent) Quiet(if (env.course) "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab." else "The voice didn't play. It may still be downloading: connect to the internet.")
 }
 
 /** Say it, then either have the phone check the words or hear yourself back. */

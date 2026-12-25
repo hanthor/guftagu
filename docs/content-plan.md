@@ -192,7 +192,7 @@ The code now opens a recordings-only language: its `language.txt` has a `parts` 
 - A way for its own script to fit the Urdu, Devanagari and roman places each line has now. Word lists, word help and search also read only Urdu script and Devanagari.
 - Phone voices.
 - A way for a learner to choose the language.
-- Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings are needed as well.
+- Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings and word help are needed as well; the Urdu and Hindi ones are hidden.
 - The web and platform loaders. The Android and iPhone apps load Urdu and Hindi's folder and its `urdu.txt`, and the web build reads every course file.
 
 ## Marking each word

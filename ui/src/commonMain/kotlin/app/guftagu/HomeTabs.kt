@@ -145,7 +145,8 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
             Text(tr("Learning now"), style = MaterialTheme.typography.titleSmall)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { learning.forEach { w -> val l = Line(w, "", "", ""); val f = env.book()?.find(l)
                 AssistChip({ env.ask(Asked(f?.head?.line ?: l, f?.head?.line ?: l, found = f)) }, { Text(written(env, w)) }) } }
-            Quiet("Recordings with these words come up more often, so you hear them from other people too.")
+            // Only a course's choice of recordings looks for them.
+            if (env.course) Quiet("Recordings with these words come up more often, so you hear them from other people too.")
         }
     }
 }
@@ -394,20 +395,22 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 Text(tr("What stops you in recordings"), style = MaterialTheme.typography.titleMedium)
                 l.forEach { (v, n) -> Bar(STOPS.first { it.first == v }.second, n, l.sumOf { it.second }) }
                 Quiet(when (l[0].first) {
-                    Stop.WORD -> "Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back."
+                    // Without a course there are no themes to choose, and no questions with several voices.
+                    Stop.WORD -> if (env.course) "Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back." else "Mostly new words. Keep one or two from each recording."
                     Stop.FAST -> "Mostly speed. Short recordings heard several times help more than new ones."
-                    Stop.MEANING -> "Mostly the meaning. Several voices on one question helps, because each answer explains the others."
+                    Stop.MEANING -> if (env.course) "Mostly the meaning. Several voices on one question helps, because each answer explains the others." else "Mostly the meaning. Hearing a line again with what came just before often settles it."
                 })
             }
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         if (env.course) Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         Panel {
-            UrduOnlySwitch(s)
+            // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
+            if (env.course || s.settings.urduOnly) UrduOnlySwitch(s)
             if (env.course) TeacherSwitch(env)
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
-            Text(tr("New phrases and words a day"), style = MaterialTheme.typography.titleMedium)
+            Text(tr(if (env.course) "New phrases and words a day" else "New words a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
             // The choice is between the Hindi voice and the Urdu one.
             if (env.course) {

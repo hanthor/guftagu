@@ -124,7 +124,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
 /** Up to three recordings from [all] to hear next. */
 internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) Course.ahead(Course.plan(env.content, env.library, env.store).clip, all, aim, env.store)
     // [Course.plan] needs a course's conversations and stories.
-    else Course.next(all.filter { !it.held && "clip:${it.id}" !in env.store.finished }, aim).take(3)
+    else Course.next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in env.store.finished }, aim).take(3)
 
 /** The way in to every recording: what to hear next, the themes, and getting more. */
 @Composable fun Voices(env: Env, open: (String) -> Unit) {
@@ -267,7 +267,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
         }
         if (d.places.isNotEmpty()) {
             Text(tr("Whose voices do you want to hear?"), style = MaterialTheme.typography.titleLarge)
-            Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists.")
+            Quiet(if (env.course) "Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists." else "Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today and your lists.")
         }
         d.places.forEach { p -> key(p.title) { PlaceCard(env, p) { work { packs.remove(p.have.map { it.id }); "Recordings removed. Your progress is kept." } } } }
         if (online) Panel {
