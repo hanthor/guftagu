@@ -24,10 +24,11 @@ private val TIPS = mapOf(
 
 /** All else the helper sees. They may know no English, so none of it goes through [tr]. */
 private object Say {
-    val HELLO = Line("السلام علیکم، نمستے! آپ کے ساتھ بیٹھے ہوئے شخص آپ کی زبان سیکھ رہے ہیں۔ آپ کو پڑھانا نہیں ہے، بس باتیں کرنی ہیں۔ ہر بار اوپر لکھا ہوگا کہ کیا کہنا ہے۔ پڑھنا نہ چاہیں تو اسپیکر دبا کر سن لیجیے۔",
-        "नमस्ते, अस्सलाम अलैकुम! आपके साथ बैठे हुए शख़्स आपकी ज़बान सीख रहे हैं। आपको पढ़ाना नहीं है, बस बातें करनी हैं। हर बार ऊपर लिखा होगा कि क्या कहना है। पढ़ना न चाहें तो स्पीकर दबाकर सुन लीजिए।",
-        "namaste, assalaam alaikum! aap ke saath baithe hue shakhs aap ki zabaan seekh rahe hain. aap ko parhaana nahin hai, bas baaten karni hain. har baar oopar likha hoga ke kya kehna hai. parhna na chaahen to speaker daba kar sun leejiye.".lowercase(),
-        "Hello! The person beside you is learning your language. You don't have to teach, only talk. Each time, the top will say what to say. If you'd rather not read, tap the speaker and listen.")
+    val HELLO = Line("السلام علیکم، نمستے! آپ کے ساتھ بیٹھے ہوئے شخص آپ کی زبان سیکھ رہے ہیں۔ آپ کو پڑھانا نہیں ہے، بس باتیں کرنی ہیں۔ ہر بار اوپر لکھا ہوگا کہ کیا کہنا ہے۔",
+        "नमस्ते, अस्सलाम अलैकुम! आपके साथ बैठे हुए शख़्स आपकी ज़बान सीख रहे हैं। आपको पढ़ाना नहीं है, बस बातें करनी हैं। हर बार ऊपर लिखा होगा कि क्या कहना है।",
+        "namaste, assalaam alaikum! aap ke saath baithe hue shakhs aap ki zabaan seekh rahe hain. aap ko parhaana nahin hai, bas baaten karni hain. har baar oopar likha hoga ke kya kehna hai.".lowercase(),
+        "Hello! The person beside you is learning your language. You don't have to teach, only talk. Each time, the top will say what to say.")
+    val HEAR = Line("پڑھنا نہ چاہیں تو اسپیکر دبا کر سن لیجیے:", "पढ़ना न चाहें तो स्पीकर दबाकर सुन लीजिए:", "parhna na chaahen to speaker daba kar sun leejiye:", "If you'd rather not read, tap the speaker and listen:")
     val HELPER = Line("آپ، جو زبان جانتے ہیں", "आप, जो ज़बान जानते हैं", "aap, jo zabaan jaante hain", "You, who know the language")
     val TAP = Line("آپ دبائیے: کیا وہ سمجھ گئے؟", "आप दबाइए: क्या वे समझ गए?", "aap dabaaiye: kya vo samajh gaye?", "You tap: did they understand?")
     val YES = Line("ہاں، آ گیا", "हाँ, आ गया", "haan, aa gaya", "Yes, got it"); val NO = Line("ابھی نہیں", "अभी नहीं", "abhi nahin", "Not yet"); val NEXT = Line("آگے", "आगे", "aage", "Next")
@@ -58,7 +59,7 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(true to "Nothing yet", false to "Some words").forEach { (v, l) -> FilterChip(none == v, { none = v }, { Text(tr(l)) }) } } }
         Panel { Text(tr("Your helper reads"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman").filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k, { reads = k }, { Text(l) }) } } }
-        Panel(color = MaterialTheme.colorScheme.primaryContainer) { Quiet("Show them this, or let them hear it:"); Helper(Say.HELLO, reads, false); Listen(env, Say.HELLO) }
+        Panel(color = MaterialTheme.colorScheme.primaryContainer) { Quiet("Show them this, or let them hear it:"); Helper(Say.HELLO, reads, false); if (env.speaker.voice == Voice.HINDI || env.speaker.voice == Voice.URDU) Helper(Say.HEAR, reads, false); Listen(env, Say.HELLO) }
         Quiet("Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
         Quiet("Nothing about your helper is recorded or kept.")
     }; return }
@@ -99,7 +100,7 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
                 Surface(Modifier.weight(1f).aspectRatio(1.5f).clip(shape).clickable(enabled = chosen == null) { chosen = pic }.semantics { contentDescription = label; selected = pic == chosen }, shape, border = edge?.let { BorderStroke(4.dp, it) }) { Picture(env, pic, Modifier.fillMaxSize()) }
             } } } else if (step.picture != null) Banner(env, step.picture!!)
         }
-        if (none) Panel { Text(tr("You can always say"), style = MaterialTheme.typography.titleMedium); Together.RESCUE.forEach { Scripts(it, set, big = false); Listen(env, it) } }
+        if (none) Panel { Text(tr("You can always say"), style = MaterialTheme.typography.titleMedium); if (set.urduOnly) Together.RESCUE.forEach { Scripts(it, set, big = false) } else Together.RESCUE.forEach { l -> Row { Text(l.ro, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall); Text(l.en, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium) } } }
     }
 }
 
