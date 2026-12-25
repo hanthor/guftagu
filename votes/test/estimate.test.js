@@ -47,6 +47,40 @@ test('recommends nothing from a small sample', () => {
   assert.equal(found.enough, false); assert.equal(found.counts.votes, 990); assert.equal(found.values, undefined);
 });
 
+test('a starting point, or AGAIN, is not given from too few answers of its own kind', () => {
+  const t = live({ people: 80, each: 30, clips: 50, ...truth });
+  const unwished = estimate({ ...t, wishes: [] });
+  assert.deepEqual(Object.keys(unwished.values), ['step', 'help', 'slope', 'once']); assert.ok(unwished.again.length > 0);
+  t.votes.slice(20).forEach((v) => { v.done = 0; });
+  const unfinished = estimate(t);
+  assert.equal(unfinished.counts.finished, 20); assert.ok(unfinished.counts.wished >= 1000);
+  assert.deepEqual(Object.keys(unfinished.values), ['step', 'help', 'slope', 'wish']); assert.equal(unfinished.again, null);
+});
+
+test('the odd threshold is not checked against too few ratings', () => {
+  const t = live({ people: 40, each: 30, clips: 50, ...truth });
+  t.votes.slice(20).forEach((v) => { v.felt = null; });
+  const found = estimate(t);
+  assert.deepEqual(Object.keys(found.values), ['help', 'slope', 'once']); assert.equal(found.odd, null);
+});
+
+test('says what it left out, and why', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'votes-')), script = fileURLToPath(new URL('../estimate.js', import.meta.url));
+  try {
+    const t = live({ people: 40, each: 30, clips: 50, ...truth });
+    t.votes.slice(20).forEach((v) => { v.done = 0; v.felt = null; });
+    for (const [name, results] of Object.entries(t)) writeFileSync(join(folder, name + '.json'), JSON.stringify([{ results, success: true }]));
+    const out = execFileSync(process.execPath, [script, folder], { encoding: 'utf8' });
+    assert.match(out, /Left out.*STEP, SLOPE, replay start, wish start/);
+    assert.match(out, /AGAIN is 3[\s\S]*not compared: only 20 votes are finished/);
+    assert.match(out, /Odd above 1\.8.*not checked: only 20 votes say how it felt/);
+    // Enough ratings, but too thinly spread for any recording to be judged.
+    const thin = live({ people: 220, each: 5, clips: 600, ...truth });
+    for (const [name, results] of Object.entries(thin)) writeFileSync(join(folder, name + '.json'), JSON.stringify([{ results, success: true }]));
+    assert.match(execFileSync(process.execPath, [script, folder], { encoding: 'utf8' }), /Odd above 1\.8.*not checked: no recording has 8 ratings/);
+  } finally { rmSync(folder, { recursive: true }); }
+});
+
 test('a phone that has not waited a day, and a vote with nothing to go by, do not count', () => {
   const t = live({ people: 34, each: 30, clips: 50, ...truth });
   t.phones[0].first = 9999999; Object.assign(t.votes[40], { felt: null, asked: 0, right: 0 });

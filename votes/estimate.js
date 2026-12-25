@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { AGAIN, HELP, LEARNER, ODD, RECORDING, SLOPE, START, STEP } from './src/scale.js';
 
-/** Fewer answers than this, and nothing is recommended. */
+/** Fewer answers of the kind it rests on than this, and a value is neither recommended nor checked. */
 const LEAST = 1000;
 /** The weights, and the two starting points of the gentle signs, which scale.js has as 1 and 0. */
 const NOW = [STEP, HELP, SLOPE, 1, 0], NAMES = ['step', 'help', 'slope', 'once', 'wish'];
@@ -122,13 +122,15 @@ function misfit(rows, gaps, step) {
 
 export function estimate(tables, today = Math.floor(Date.now() / 86400000)) {
   const data = read(tables, today), { rows } = data;
-  const counts = { votes: rows.length, felt: rows.filter((v) => v.felt >= 0).length, asked: rows.filter((v) => v.asked > 0).length, gentle: rows.filter((v) => v.once >= 0 || v.wish >= 0).length };
+  const count = (has) => rows.filter(has).length;
+  const counts = { votes: rows.length, felt: count((v) => v.felt >= 0), asked: count((v) => v.asked > 0), finished: count((v) => v.once >= 0), wished: count((v) => v.wish >= 0), gentle: count((v) => v.once >= 0 || v.wish >= 0) };
   if (counts.votes < LEAST) return { enough: false, counts };
   const chains = [sample(data, 1), sample(data, 2)];
-  // A weight is only given when its own signs have enough answers.
-  const values = Object.fromEntries([counts.felt, counts.asked, counts.gentle, counts.gentle, counts.gentle].flatMap((n, k) => (n >= LEAST ? [[NAMES[k], summary(chains, k)]] : [])));
+  // A value is only given when its own signs have enough answers. In the order of NAMES.
+  const values = Object.fromEntries([counts.felt, counts.asked, counts.gentle, counts.finished, counts.wished].flatMap((n, k) => (n >= LEAST ? [[NAMES[k], summary(chains, k)]] : [])));
   const gaps = chains[0].gaps.map((d, i) => (d + chains[1].gaps[i]) / 2);
-  return { enough: true, counts, values, again: cuts(data), odd: misfit(rows, gaps, values.step?.mean ?? STEP) };
+  // The thresholds are null when there are too few answers to check them against.
+  return { enough: true, counts, values, again: counts.finished >= LEAST ? cuts(data) : null, odd: counts.felt >= LEAST ? misfit(rows, gaps, values.step.mean) : null };
 }
 
 function main(folder) {
@@ -136,17 +138,22 @@ function main(folder) {
   const table = (name) => JSON.parse(readFileSync(join(folder, name + '.json'), 'utf8'))[0].results;
   const found = estimate(Object.fromEntries(['votes', 'phones', 'wishes', 'measured'].map((t) => [t, table(t)])));
   const { counts } = found, f = (x) => x.toFixed(2), pc = (x) => (100 * x).toFixed(1) + '%';
-  console.log(`${counts.votes} votes count: ${counts.felt} say how it felt, ${counts.asked} answered questions, ${counts.gentle} finished or said whether to hear it again.`);
+  console.log(`${counts.votes} votes count: ${counts.felt} say how it felt, ${counts.asked} answered questions, ${counts.finished} finished, ${counts.wished} said whether to hear it again.`);
   if (!found.enough) { console.log(`Too few to recommend anything: it takes at least ${LEAST}.`); process.exit(1); }
+  const label = (name) => ({ once: 'replay start', wish: 'wish start' })[name] ?? name.toUpperCase();
+  const left = NAMES.filter((name) => !(name in found.values));
+  if (left.length) console.log(`Left out, with fewer than ${LEAST} answers of the kind it rests on: ${left.map(label).join(', ')}.`);
   console.log('\nName   now   estimate  sd    95% interval   rhat');
   for (const [name, v] of Object.entries(found.values)) {
-    const label = { once: 'replay start', wish: 'wish start' }[name] ?? name.toUpperCase();
-    console.log(`${label.padEnd(12)} ${v.now}  ${f(v.mean)}  ${f(v.sd)}  ${f(v.low)} to ${f(v.high)}  ${f(v.rhat)}${v.rhat > 1.1 ? '  NOT SETTLED, do not use' : ''}`);
+    console.log(`${label(name).padEnd(12)} ${v.now}  ${f(v.mean)}  ${f(v.sd)}  ${f(v.low)} to ${f(v.high)}  ${f(v.rhat)}${v.rhat > 1.1 ? '  NOT SETTLED, do not use' : ''}`);
   }
   console.log(`\nAGAIN is ${AGAIN}. "Played fewer than this many times", against the gap found without replays (the larger the gain, the better the cut):`);
-  for (const a of found.again) console.log(`  ${a.cut}: slope ${f(a.slope)} ± ${f(a.se)}, gain ${a.gain.toFixed(1)}`);
+  if (!found.again) console.log(`  not compared: only ${counts.finished} votes are finished (it takes ${LEAST}).`);
+  for (const a of found.again ?? []) console.log(`  ${a.cut}: slope ${f(a.slope)} ± ${f(a.se)}, gain ${a.gain.toFixed(1)}`);
   const { odd } = found;
-  console.log(`\nOdd above ${ODD}, among ${odd.recordings} recordings with 8 ratings or more: ${pc(odd.seen)}; by chance alone ${pc(odd.byChance)}. 99 in 100 by chance are below ${odd.recordings ? f(odd.most) : '-'}.`);
+  if (!odd) console.log(`\nOdd above ${ODD}: not checked: only ${counts.felt} votes say how it felt (it takes ${LEAST}).`);
+  else if (!odd.recordings) console.log(`\nOdd above ${ODD}: not checked: no recording has 8 ratings.`);
+  else console.log(`\nOdd above ${ODD}, among ${odd.recordings} recordings with 8 ratings or more: ${pc(odd.seen)}; by chance alone ${pc(odd.byChance)}. 99 in 100 by chance are below ${f(odd.most)}.`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv[2]);

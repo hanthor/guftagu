@@ -54,7 +54,7 @@ Recordings whose answers don't follow ability (at least 8 ratings of how it felt
 
 ## Estimating the weights
 
-`estimate.js` reads exported votes and estimates `STEP`, `HELP` and `SLOPE`, and the two starting points of the gentle signs, each beside its current value with how sure it is. It also checks whether another cut-off than `AGAIN` would say more, and how often chance alone puts a recording above the 1.8 at which it counts as odd. It recommends nothing from fewer than 1,000 votes, and changes nothing. Export outside this folder, then run it:
+`estimate.js` reads exported votes and estimates `STEP`, `HELP` and `SLOPE`, and the two starting points of the gentle signs, each beside its current value with how sure it is. It also checks whether another cut-off than `AGAIN` would say more, and how often chance alone puts a recording above the 1.8 at which it counts as odd. It recommends nothing from fewer than 1,000 votes. Each value also needs 1,000 answers of the kind it rests on (for the replay start and `AGAIN`, finished votes; for the wish start, wishes), and the script says what it left out. It changes nothing. Export outside this folder, then run it:
 
 ```
 mkdir -p ~/guftagu-export
