@@ -83,4 +83,15 @@ class GuideTest {
 
     @Test fun olderBackupsStillOpen() { val s = Store(null, { 5L }) {}; assertFalse("\"offer\"" in s.export()); s.offer(Guide.today(content, library, s)); s.pass("talk:x"); val t = Store(s.export(), { 5L }) {}; assertEquals(s.offer, t.offer); assertEquals(s.passed.toMap(), t.passed.toMap())
         assertEquals(1, Store(s.export().replace("\"RECALL\"", "\"DANCE\""), { 5L }) {}.let { s.offer!!.items.size - it.offer!!.items.size }, "a kind from a later version is left out") }
+
+    @Test fun whatTheyAskedToHearAgainComesOnItsDay() {
+        var day = 100L; val s = Store(null, { day }) {}; s.update { Settings(level = 3) }
+        fun heard(id: String, again: Int?, felt: Felt = Felt.RIGHT) { s.finish("clip:$id"); s.rate(id, felt, 2, 3, again = again) }
+        heard("g1-3", 2); heard("g2-3", 0, Felt.HARD); heard("g3-3", 7)
+        fun again() = Guide.today(content, library, s).also { s.offer(it) }.items.filter { it.kind == Act.AGAIN }
+        day++; assertTrue(again().isEmpty(), "not before"); day++; val due = again(); assertEquals(listOf(Item(Act.AGAIN, "clip:g1-3", Cause.ASKED)), due)
+        heard("g1-3", null); assertTrue(Guide.done(content, s, due[0]))
+        repeat(30) { day++; again().forEach { assertNotEquals("clip:g2-3", it.key, "done with"); if (it.key == "clip:g3-3") { assertTrue(day >= 107); heard("g3-3", 0) } } }; assertEquals(0, s.heard["g3-3"]!!.again)
+        val t = Store(null, { day }) {}; t.restore(s.export()); assertEquals(s.heard.toMap(), t.heard.toMap())
+    }
 }

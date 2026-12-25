@@ -31,14 +31,15 @@ Your phone may include the app's progress, settings and what you've written in i
 
 **Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, any fault you reported, and how the speaker sounded if you said. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. **Send to the makers** opens a new issue on GitHub with that text filled in. Nothing is sent until you submit it there. It is then public, under your GitHub name, and [GitHub's own policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. A backup file you save goes only where you put it.
 
-**Vote on the recordings** is off unless you turn it on, under Progress. Versions without that switch send no votes. From the moment you say yes, the app sends these for each recording you hear:
+**Vote on the recordings** is off unless you say yes, at the start or under Progress. Versions without that switch send no votes. From the moment you say yes, the app sends these for each recording you hear:
 
 - the recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it
 - how many first answers were right, whether you finished, and how often you played it
+- when you want to hear it again, if you say
 - the level you gave at the start, from 1 to 4
 - a random number made for this purpose, so that each vote counts once and can be deleted
 
-It never sends your voice, your sentences, your name or your other practice. Votes go over an encrypted connection to a small service run by the app's makers at Cloudflare. We store the day of each vote, and a scrambled form of the random number. Cloudflare sees your internet address, as any website's host does, and uses it to block floods of requests. We don't store it. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). While voting is on, the app also fetches everyone's totals once a day. Totals are public and only cover recordings that at least three phones voted on. The list of recordings set aside is public too.
+It never sends your voice, your sentences, your name or your other practice. Votes go over an encrypted connection to a small service run by the app's makers at Cloudflare. We store the day of each vote, and a scrambled form of the random number. Cloudflare sees your internet address, as any website's host does, and uses it to block floods of requests. We don't store it. See [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/). While voting is on, the app also fetches everyone's totals once a day. From the answers together the service works out how hard each recording is: something that strong learners find hard counts as harder. Where each phone stands is worked out for that moment only and isn't kept. Totals, and these difficulties, are public and only cover recordings that at least three phones voted on. The list of recordings set aside is public too.
 
 Turn the switch off to stop. **Delete what I sent** stops it and deletes your votes from the service, as soon as the phone is online. Cloudflare keeps recovery copies of the database for up to 30 more days. Otherwise votes are kept for as long as the service runs. The random number isn't in any backup, so if you uninstall the app or clear its storage, we can no longer tell which votes were yours. Delete them first.
 

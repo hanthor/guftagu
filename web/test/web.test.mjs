@@ -52,7 +52,7 @@ test('themes, and searching in any script', async t => {
   const secs = await p.locator('main li .card > .quiet').evaluateAll(l => l.map(e => e.textContent.split(' · ')[0].split(':')).map(([m, s]) => m * 60 + +s)); assert.deepEqual(secs, [...secs].sort((a, b) => a - b))
   if (packs) { await p.tap1('Over 90 s'); const long = await many(); assert.ok(long > 0 && long < whole); assert.equal(await p.locator('main h2').count(), 1); await p.shot('31-theme-long'); await p.getByRole('button', { name: /Over 90 s$/ }).click(); assert.equal(await many(), whole)
     // Back from one far down the list, to where it was.
-    const far = p.locator('main li a').nth(80); await far.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const id = await far.getAttribute('href'), y = await p.evaluate(() => scrollY); await far.click(); await p.waitForURL('**' + id); await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/theme/food'); await p.waitForTimeout(300); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 400, 'back to the same place') }
+    const far = p.locator('main li a').nth(80); await far.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const id = await far.getAttribute('href'), y = await p.evaluate(() => scrollY); await far.click(); await p.waitForURL('**' + id); await p.getByRole('link', { name: 'Back', exact: true }).click(); await p.waitForURL('**/theme/food'); await p.waitForTimeout(300); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 400, 'back to the same place') }
   const got = {}
   for (const q of ['paani', 'पानी', 'پانی']) {
     await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); const all = await p.locator('[role=status]').first().textContent(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.waitForFunction(all => { const n = document.querySelector('[role=status]')?.textContent; return n && n !== all }, all); await p.locator('main li').first().waitFor()
@@ -80,7 +80,7 @@ test('a shared link opens its recording for someone new', async t => {
 
 test('what is kept plays without the internet', async t => {
   const p = await person(t), c = p.context(); await begin(p); const id = p.url().split('/').pop()
-  await p.waitForFunction(() => navigator.serviceWorker.controller); await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await p.shot('40-kept')
+  await looked(p); await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await p.shot('40-kept')
   await c.setOffline(true); await p.goto(U); await p.getByText("You're offline. These are the recordings you kept.").waitFor(); await p.shot('41-offline-home', true)
   await p.locator(`a[href="/r/${id}"]`).first().click(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor(); await p.tap1('Skip ahead'); await through(p)
   await p.locator('.say .icon').first().click(); await p.locator('.say.open .w').nth(1).click(); await p.locator('dialog mark, dialog .quiet:has-text("Nobody")').first().waitFor(); await p.tap1('Close')
@@ -162,6 +162,11 @@ function timed(id, text, times) {
 }
 const own = id => timed(id, voices, readFileSync(join(ASSETS, 'times.txt'), 'utf8'))
 /** Keeps hold of the page's sound, so that a test can move it, and of each word marked with the time it was. */
+/** Waits until the offline worker looks after this page. It once never did, in GitHub's checks only, so say how far it had come. */
+const looked = p => p.waitForFunction(() => navigator.serviceWorker.controller).catch(async e => {
+  const far = await p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return JSON.stringify({ registered: !!r, installing: r?.installing?.state, waiting: r?.waiting?.state, active: r?.active?.state, kept: await caches.keys() }) })
+  throw new Error(`The offline worker never took over: ${far}`, { cause: e })
+})
 const listen = p => p.addInitScript(() => {
   const Sound = window.Audio; window.Audio = function (...a) { return window.sounding = new Sound(...a) }
   window.marks = lang => [...document.querySelectorAll(`.say.now p[lang=${lang}] .said`)].map(w => w.textContent).join(' ')
@@ -219,7 +224,7 @@ test("a downloaded recording's word times come with its text, are kept with it a
   const files = readdirSync(join(ASSETS, 'times')), at = readdirSync(join(PUBLIC, 't')).map(f => [f.slice(0, -4), readFileSync(join(PUBLIC, 't', f), 'utf8')])
   const [id, , lines] = at.map(([id, text]) => { const own = text.split('\n#')[0]; return own.includes('\n~') ? [id, own, timed(id, own, `#${id}\n` + own.split('\n').filter(l => l[0] === '~').map(l => l.slice(1)).join('\n'))] : null }).find(x => x && x[2].length < 12 && x[2][0].said?.length > 8 && x[2][0].to - x[2][0].from > 4)
   assert.ok(files.some(f => readFileSync(join(ASSETS, 'times', f), 'utf8').includes(`#${id}\n`)))
-  const p = await person(t), c = p.context(); await listen(p); await begin(p); await p.goto(U + '/r/' + id); await p.waitForFunction(() => navigator.serviceWorker.controller)
+  const p = await person(t), c = p.context(); await listen(p); await begin(p); await p.goto(U + '/r/' + id); await looked(p)
   await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await c.setOffline(true)
   await text(p, id); await p.locator('.say .icon').first().click(); await p.locator('.say.now .said').first().waitFor(); right(lines, await p.evaluate(() => seen(2))); await p.shot('82-word-offline')
   await c.setOffline(false); await p.goto(U + '/you'); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()

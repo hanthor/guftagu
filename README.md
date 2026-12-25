@@ -30,6 +30,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, Real voices, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves", or to send votes if you turn those on. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
+**Practise with someone** (Library, Speaking): a learner and somebody who speaks the language share one phone. The helper needs no English and the learner may know nothing yet: they point at pictures, follow simple commands, name things and then talk. See [the plan](docs/practise-with-someone.md).
+
 **One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and the Library lists every question your downloads can answer.
 
 **Your listening shelf:** recordings you've finished play one after another while you walk or cook, recent ones most. They go on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
