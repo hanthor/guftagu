@@ -276,9 +276,9 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             }
             TextButton({ open("places") }) { Text(tr("Choose places")) }
         }
-        else if (env.downloads.wanted.isNotEmpty() && env.downloads.metered) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-            Text(tr("Your recordings are waiting for Wi-Fi."), style = MaterialTheme.typography.titleMedium)
-            TextButton({ env.downloads.go() }) { Text(tr("Use mobile data") + " · " + size(env.downloads.queued)) }
+        else if (env.downloads.wanted.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            val metered = env.downloads.metered; Text(tr(if (metered) "Your recordings are waiting for Wi-Fi." else "Your recordings are waiting for a connection."), style = MaterialTheme.typography.titleMedium)
+            TextButton({ env.downloads.go() }) { Text(tr(if (metered) "Use mobile data" else "Try again") + " · " + size(env.downloads.queued)) }
         }
         if (left.isEmpty()) ShelfEntry(env, open)
         Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
