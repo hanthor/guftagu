@@ -2,7 +2,7 @@
 
 A small version of Guftagu that opens from a link on any phone or laptop, with nothing to install. People can also add it to their Home Screen and use it offline. It is a first try for newcomers, and something for iPhones until there is [an iPhone app](../docs/iphone-epic.md).
 
-**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along with each word marked as it's said, any word in other people's sentences, themes, search in any script, stories to hear and read, conversations in which you take one side, keeping recordings for offline, clips kept from YouTube videos, and backups in the Android app's format. **It leaves out** reminders, recall, reading lessons, speech checking, speaking tasks and votes. One card on the first page says so, with a link to the Android app.
+**It does:** two questions and then a recording that suits you, listening before reading, questions, reading along with each word marked as it's said, any word in other people's sentences, themes, search in any script, stories to hear and read, conversations in which you take one side, keeping recordings for offline, clips kept from YouTube videos, words kept from recordings, stories and conversations that come back in recall, and backups in the Android app's format. **It leaves out** reminders, recall of phrases and clips, reading lessons, speech checking, speaking tasks and votes. One card on the first page says so, with a link to the Android app.
 
 ## How it's made
 

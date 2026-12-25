@@ -118,6 +118,28 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun keep(video: String, from: Double, to: Double, title: String, ask: String, note: String) = store.keep(Scene(video, from.toFloat(), to.toFloat(), title.ifBlank { UNNAMED }, store.day(), ask, note))
     fun drop(id: String) = store.dropScene(id)
 
+    // ---- Words the learner kept, and bringing them back.
+    /** Keeps a word of [line]. [from] is the recording it was in, if it was in one. */
+    fun keepWord(word: dynamic, line: dynamic, from: String) { val l = line(line); val s = clips[from]?.segments?.find { it.line.ur == l.ur }
+        store.keep(Kept(line(word), l, store.day(), if (s == null) "" else from, s?.start ?: 0f)) }
+    fun dropWord(id: String) = store.drop(id)
+    /** The cards of the words to bring back today, chosen as the app chooses them. */
+    private fun due() = Queue.build(content, store.memory.filterKeys { it.endsWith(":${Mode.WORD.tag}") }, emptySet(), store.log().fresh, set.newPerDay, store.day(), kept = store.kept).filter { it.mode == Mode.WORD }
+    fun dueWords(): Array<Any?> = due().data { it.phrase.id }
+    private fun shown(k: Kept): dynamic { val m = store.memory[k.card]; val today = store.day(); val cue = k.cue(m, today)
+        val back = when { m == null && k.day >= today -> tongue.say("Comes back tomorrow"); m == null -> tongue.say(if (set.newPerDay == 0) "Waiting: new cards are turned off in Progress" else "Waiting for its turn in Recall")
+            m.due <= today -> tongue.say("Ready in Recall"); m.due == today + 1 -> tongue.say("Comes back tomorrow"); else -> tongue.say("Comes back in %d days", m.due - today) }
+        return json("id" to k.id, "word" to k.word.data(), "line" to k.line.data(), "clip" to k.clip, "meaning" to k.meaning, "back" to back,
+            "own" to if (cue == Cue.OWN) k.own?.text else null, "gap" to if (cue == Cue.OWN) k.gap() else null,
+            "days" to Grade.entries.data { (Fsrs.review(m, it, today).due - today).toInt() }) }
+    /** The newest first. */
+    fun keptWords(): Array<Any?> = store.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).data { shown(it) }
+    fun kept(word: dynamic): dynamic = store.kept[Kept.id(line(word))]?.let { shown(it) }
+    /** Where the line a word was met in is said, if that was in a recording whose text is here. */
+    fun source(id: String): dynamic = store.kept[id]?.let { k -> Examples.source(k, clips[k.clip]?.takeIf { it.id !in away }) }?.let { json("start" to it.segment.start, "end" to it.segment.end) }
+    /** [grade] is from 0, again, to 3, easy. */
+    fun grade(id: String, grade: Int) { due().find { it.phrase.id == id }?.let { store.grade(it, Grade.entries[grade]) } }
+
     // ---- Recordings.
     private val away get() = store.away
     private val built get() = content.clips.filter { it.id !in away }
