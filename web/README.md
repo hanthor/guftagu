@@ -30,6 +30,12 @@ Needs JDK 21, Gradle and Node 22. In the main folder, then here:
 
 `npm test` goes through it in Chromium as learners would (`web.test.mjs`, and `stories.test.mjs` with a stand-in for the browser's voice, since Chromium has none there): with English, only Hindi, only Urdu, offline, by keyboard, with large text, and with a backup from the Android app. If it has no browser yet, run `npx playwright install chromium` once. `SHOTS=shots npm test` keeps a picture of each screen. It doesn't cover Safari or any real voice: try a real iPhone before telling people about it.
 
+**Listening to the browser's voice.** Play a story and a conversation, once with a man and once with a woman, in Chrome on an Android phone and in Chrome and Edge on a laptop. Note which voice it was, and:
+
+- words said wrongly
+- silence, at the start or partway through a line
+- a voice that doesn't suit the speaker
+
 ## Put it online
 
 It is at https://guftagu-web.trogdor30001.workers.dev. Cloudflare builds it again with `cloudflare.sh` whenever `main` changes in something it uses, so there is nothing to do after a new version of the app or new packs. People get the new version the next time they open the page, and keep their progress and recordings.
