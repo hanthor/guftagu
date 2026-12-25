@@ -133,9 +133,9 @@ function home() {
   const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length
   page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
-    !online ? offlineHome() : [
+    !online ? [offlineHome(), wordsCard(kept, due)] : [
       pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
-      kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept))),
+      wordsCard(kept, due),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
@@ -144,6 +144,7 @@ function home() {
     h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, reading lessons, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
+const wordsCard = (kept, due) => kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept)))
 function offlineHome() {
   const rows = [...off.kept].filter(i => web.has(i)).map(i => web.row(i)).sort((a, b) => a.done - b.done || a.seconds - b.seconds)
   return [h('div', { class: 'panel soft' }, h('p', {}, rows.length ? tr("You're offline. These are the recordings you kept.") : tr("You're offline, and no recordings are kept here yet. When you're back online, open a theme and keep a few."))), list(rows)]
@@ -420,40 +421,60 @@ function asking(line, en) {
 // ---- Words the learner kept, and Recall, which brings them back.
 function myWords() {
   const all = web.keptWords(), due = web.dueWords()
-  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => { recall(); scrollTo(0, 0); focus() }, 'main') },
-    all.length === 0 ? [h('h2', {}, tr('No words yet')), quiet('Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.')]
+  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => go('/recall'), 'main') },
+    all.some(k => k.off) && button(tr('Turn new cards on'), () => { web.newCardsOn(); myWords(); focus() }, 'edge'),
+    all.length === 0 ? [h('h2', {}, tr('No words yet')), quiet('Press and hold any word, in a recording, a story or a conversation, and choose Keep this word. It will come back in Recall from the next day.')]
       : [all.length === 1 ? quiet('The word you kept. It comes back in Recall.') : quiet('%d words you kept. They come back in Recall, a few a day.', all.length), all.map(k => {
         const e = h('section', { class: 'panel' }, scripts(k.word, { en: false }), k.meaning && own(k.meaning), h('p', { class: 'quiet' }, k.back))
-        const remove = button(tr('Remove this word'), () => remove.replaceWith(h('div', { class: 'part' }, h('p', {}, h('b', {}, tr('Remove this word?'))), h('div', { class: 'row' }, button(tr('Remove'), () => { web.dropWord(k.id); myWords() }, 'danger edge'), button(tr('Cancel'), myWords)))))
+        const remove = button(tr('Remove this word'), () => {
+          const cancel = button(tr('Cancel'), () => { sure.replaceWith(remove); remove.focus() }), sure = h('div', { class: 'part' }, h('p', {}, h('b', {}, tr('Remove this word?'))), h('div', { class: 'row' }, button(tr('Remove'), () => { web.dropWord(k.id); myWords(); focus() }, 'danger edge'), cancel))
+          remove.replaceWith(sure); cancel.focus()
+        })
         e.append(remove); return e
       })])
 }
-/** Asks about the first word that's due, and goes on until none is. */
-async function recall() {
-  const [id] = web.dueWords(), w = web.keptWords().find(x => x.id === id), mine = here()
-  if (!w) return myWords()
-  if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
-  await voice.ready(); if (mine !== here()) return
-  const at = web.source(id), gap = w.gap, said = scripts(w.line, { en: false })
-  const hear = w.own != null ? null : at ? bar(w.clip, at.start, at.end) : voice.can() && button(tr('Listen'), () => voice.say(id, [w.line]), 'tonal', 'play')
-  const show = () => {
-    hush()
-    const about = h('div', {}, meaning(w.word, w.line, null, true))
-    ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
-    const grade = n => () => { web.grade(id, n); recall(); scrollTo(0, 0); focus() }
-    page({ title: tr('A word you kept'), back: '/words', bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
-      const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
-    }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), said))
+/** Asks about each word that's due. As in the app, one that's missed comes round again until it sticks. */
+function recall() {
+  const queue = web.dueWords(), [time] = timed()
+  leave = time
+  const done = () => history.state?.inside ? history.back() : go('/words', true)
+  const drawn = () => { scrollTo(0, 0); focus() }
+  async function next() {
+    if (!queue.length) return done()
+    const w = web.keptWords().find(x => x.id === queue[0]), was = root.firstChild
+    if (!w) { queue.shift(); return next() }   // removed in another tab
+    if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
+    await voice.ready(); if (was !== root.firstChild) return   // they've gone elsewhere
+    const at = sound.playable && (navigator.onLine || off.kept.has(w.clip)) && web.source(w.id), gap = w.gap, said = scripts(w.line, { en: false }), top = { title: tr('A word you kept'), back: '/words' }
+    // Made anew for each page: a player stops following once its page has gone.
+    const player = () => at ? bar(w.clip, at.start, at.end) : voice.can() && teller(w.id, [w.line], { label: k('Listen') })
+    const show = () => {
+      hush()
+      const about = h('div', {}, meaning(w.word, w.line, null, true))
+      ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
+      let graded = false
+      const grade = n => () => { if (graded) return; graded = true; hush(); web.grade(w.id, n); time(); queue.shift(); if (n === 0) queue.splice(Math.min(4, queue.length), 0, w.id); next() }
+      page({ ...top, bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
+        const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
+      }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), player(), said))
+      drawn()
+    }
+    const hear = w.own == null && player()
+    const text = w.own == null && (!hear ? said : h('div', {}, button(tr('Show the text'), () => { said.tabIndex = -1; text.replaceWith(said); said.focus() })))
+    page({ ...top, bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
+      w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
+        : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, text))
+    drawn()
   }
-  const text = !hear && !w.own ? said : w.own == null && h('div', {}, button(tr('Show the text'), () => text.replaceWith(said)))
-  page({ title: tr('A word you kept'), back: '/words', bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
-    w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
-      : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, text))
+  return next()
 }
 /** Keeps the word [w] of [line], or says when it comes back. */
 function keeping(w, line, from, leave) {
   const box = h('div', { class: 'part' })
-  const draw = () => { const k = web.kept(w); box.replaceChildren(...k ? [h('p', { role: 'status' }, h('b', {}, tr('Kept in My words.')), ' ', k.back), h('a', { href: '/words', onclick: leave }, tr('See my words'))] : [button(tr('Keep this word'), () => { web.keepWord(w, line, from); draw() }, 'main')]) }
+  const draw = () => {
+    const kept = web.kept(w), see = h('a', { href: '/words', onclick: leave }, tr('See my words'))
+    box.replaceChildren(...kept ? [h('p', { role: 'status' }, h('b', {}, tr('Kept in My words.')), ' ', kept.back), see] : [button(tr('Keep this word'), () => { web.keepWord(w, line, from); draw(); box.querySelector('a')?.focus() }, 'main')])
+  }
   draw(); return box
 }
 
@@ -594,9 +615,11 @@ const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('Th
 
 // ---- Getting about.
 let leave = null   // what to do on the way out of a recording
+let drawing = ''   // the address of the page last asked for
 addEventListener('pagehide', () => { voice.stop(); leave?.() })
 function route() {
   hush(); const p = here().replace(/\/$/, '') || '/', arg = p.split('/')[2]
+  drawing = p
   leave?.(); leave = null
   if (p === '/') { const s = web.settings(); if (s.welcomed) home(); else { Object.assign(first, { app: s.app, hi: s.readsHi, ur: s.readsUr }); welcome() } }
   else if (p.startsWith('/r/')) return recording(arg)
@@ -606,6 +629,7 @@ function route() {
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()
   else if (p === '/words') myWords()
+  else if (p === '/recall') return recall()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()
@@ -616,7 +640,7 @@ async function go(to, instead = false) {
   places.set(history.state?.n ?? 0, scrollY); const n = (history.state?.n ?? 0) + (instead ? 0 : 1)
   history[instead ? 'replaceState' : 'pushState']({ n, inside: n > 0 }, '', to); await route(); scrollTo(0, 0); focus()
 }
-addEventListener('popstate', async () => { await route(); scrollTo(0, places.get(history.state?.n ?? 0) || 0) })
+addEventListener('popstate', async () => { const was = drawing; await route(); scrollTo(0, places.get(history.state?.n ?? 0) || 0); if (was === '/recall') focus() })
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return
   e.preventDefault(); go(a.pathname + a.search)

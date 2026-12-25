@@ -1299,6 +1299,7 @@ Kept in My words. | یہ لفظ «میرے لفظ» میں رکھا ہے۔ | य
 See my words | میرے لفظ دیکھیے | मेरे लफ़्ज़ देखिए
 No words yet | ابھی کوئی لفظ نہیں | अभी कोई लफ़्ज़ नहीं
 Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا جملے میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या जुमले में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
+Press and hold any word, in a recording, a story or a conversation, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا گفتگو میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या बातचीत में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
 %d words you kept. They come back in Recall, a few a day. | آپ کے رکھے ہوئے لفظ: %d۔ روز کچھ لفظ «یاد کیجیے» میں واپس آتے ہیں۔ | आपके रखे हुए लफ़्ज़: %d। रोज़ कुछ लफ़्ज़ “याद कीजिए” में वापस आते हैं।
 The word you kept. It comes back in Recall. | آپ کا رکھا ہوا لفظ۔ یہ «یاد کیجیے» میں واپس آتا ہے۔ | आपका रखा हुआ लफ़्ज़। यह “याद कीजिए” में वापस आता है।
 Comes back tomorrow | کل پھر آئے گا | कल फिर आएगा
@@ -1306,6 +1307,8 @@ Comes back in %d days | %d دن بعد پھر آئے گا | %d दिन बा�
 Ready in Recall | آج دہرانے کے لیے تیار ہے | आज दोहराने के लिए तैयार है
 Waiting for its turn in Recall | اپنی باری کا انتظار کر رہا ہے | अपनी बारी का इंतज़ार कर रहा है
 Waiting: new cards are turned off in Progress | ابھی رکا ہے: ترقی کے صفحے میں روز کے نئے لفظ صفر ہیں | अभी रुका है: तरक़्क़ी के सफ़हे में रोज़ के नए लफ़्ज़ सिफ़र हैं
+Waiting: new cards are turned off. You can turn them on in My words. | ابھی رکا ہے: نئے کارڈ بند ہیں۔ آپ انہیں «میرے لفظ» میں چالو کر سکتے ہیں۔ | अभी रुका है: नए कार्ड बंद हैं। आप उन्हें “मेरे लफ़्ज़” में चालू कर सकते हैं।
+Turn new cards on | نئے کارڈ چالو کیجیے | नए कार्ड चालू कीजिए
 A word you kept | آپ کا رکھا ہوا لفظ | आपका रखा हुआ लफ़्ज़
 Where you met it | یہ لفظ کہاں ملا تھا | यह लफ़्ज़ कहाँ मिला था
 What it means | اس کا مطلب | इसका मतलब
