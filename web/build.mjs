@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { gzipSync, inflateRawSync } from 'node:zlib'
 import { build } from 'esbuild'
 
-const HERE = import.meta.dirname, TOP = join(HERE, '..'), OUT = join(HERE, 'public'), ASSETS = join(TOP, 'app/src/main/assets')
+const HERE = import.meta.dirname, TOP = join(HERE, '..'), OUT = join(HERE, 'public'), ASSETS = join(TOP, 'app/src/main/assets/languages/ur')
 const args = process.argv.slice(2), few = args.includes('--few'), at = args.indexOf('--site'), SITE = (at >= 0 ? args[at + 1] : 'https://guftagu-web.trogdor30001.workers.dev').replace(/\/$/, '')
 const PACKS = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--site') || join(TOP, 'dist')
 const asset = f => readFileSync(join(ASSETS, f), 'utf8'), src = f => readFileSync(join(HERE, 'src', f), 'utf8'), sha = b => createHash('sha256').update(b).digest('hex')
