@@ -1,19 +1,8 @@
 // Goes through the stories and conversations as learners would. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, SMALL, packs, person, latin, begin, U } from './people.mjs'
+import { IPHONE, SMALL, packs, person, speaks, latin, begin, U } from './people.mjs'
 
-/** Gives the browser voices that say a word every [ms] and keep what they were asked to say. Chromium here has none of its own.
- * A voice's fourth value is how it misbehaves: true never speaks, 'stalls' goes quiet after its first word, and 'plain' takes 200 ms a letter and tells of no words. */
-const speaks = (p, voices = [['Lekha', 'hi-IN', true]], ms = 25) => p.addInitScript(([voices, ms]) => {
-  const all = voices.map(([name, lang, localService, dumb]) => ({ name, lang, localService, dumb, voiceURI: name })); let on = null; window.said = []
-  const synth = { getVoices: () => all, get speaking() { return !!on }, pending: false, addEventListener() {}, cancel() { const u = on; on = null; u?.onerror?.({ error: 'interrupted' }) },
-    speak(u) { on = u; window.said.push([u.voice.name, u.text, u.pitch, u.rate]); if (u.voice.dumb === true) return setTimeout(() => { if (on === u) { on = null; u.onerror({ error: 'synthesis-failed' }) } }, 20)
-      if (u.voice.dumb === 'plain') return setTimeout(() => { if (on !== u) return; u.onstart?.({}); setTimeout(() => { if (on === u) { on = null; u.onend?.({}) } }, u.text.length * 200 / u.rate) }, 5)
-      if (u.voice.dumb === 'stalls') return setTimeout(() => { if (on !== u) return; u.onstart?.({}); u.onboundary?.({ name: 'word', charIndex: 0 }) }, 5)
-      setTimeout(async () => { if (on !== u) return; u.onstart?.({}); for (const m of u.text.matchAll(/\S+/g)) { u.onboundary?.({ name: 'word', charIndex: m.index }); await new Promise(ok => setTimeout(ok, window.pace ?? ms)); if (on !== u) return } on = null; u.onend?.({}) }, 5) } }
-  Object.defineProperty(window, 'speechSynthesis', { value: synth }); window.SpeechSynthesisUtterance = function (text) { this.text = text }
-}, [voices, ms])
 async function knows(p, level, tick) { await begin(p, level, tick); await p.goto(U) }
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 

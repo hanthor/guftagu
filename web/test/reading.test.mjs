@@ -1,7 +1,7 @@
 // Goes through a first reading lesson as someone who reads neither script. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, person, latin, begin, U } from './people.mjs'
+import { SMALL, person, speaks, latin, begin, U } from './people.mjs'
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')))
 
@@ -19,4 +19,27 @@ for (const [script, name] of [['deva', 'देवनागरी'], ['script', '
 test('a reading lesson has no Latin letters for someone who wants no English', async t => {
   const p = await person(t, SMALL); await p.goto(U); await p.tap1('हिन्दी'); await p.locator('.pick').first().click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
   await p.goto(U + '/reading/script-0'); await p.locator('.bottom button').waitFor(); assert.deepEqual(await latin(p), []); await p.locator('.bottom button').click(); await p.locator('.choice').first().click(); assert.deepEqual(await latin(p), [])
+})
+
+const ONLINE = /voice works online/, SILENT = "The voice didn't play. You can read it instead."
+/** Opens the first lesson with stand-in [voices], on a clock that can be wound on. */
+async function lesson(t, voices) { const p = await person(t, SMALL); await p.clock.install(); await speaks(p, voices); await begin(p); await p.goto(U + '/reading/deva-0'); await p.getByRole('button', { name: 'Start reading' }).waitFor(); return p }
+/** Answers until the lesson asks which word was heard. */
+async function listening(p) { await p.tap1('Start reading'); for (let n = 0; !await p.getByText('Which one did you hear?').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
+
+test('a lesson read by a voice that works online says so', async t => {
+  const p = await lesson(t, [['Far', 'hi-IN', false]]); await p.getByText(ONLINE).waitFor(); await p.tap1('Start reading'); await p.locator('.choice').first().waitFor(); await p.getByText(ONLINE).waitFor()
+  const q = await lesson(t, [['Lekha', 'hi-IN', true]]); assert.equal(await q.getByText(ONLINE).isVisible(), false)
+  // A voice on the device that fails gives way to the online one, and the lesson says so then.
+  const r = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); assert.equal(await r.getByText(ONLINE).isVisible(), false); await r.getByRole('button', { name: 'Listen' }).first().click(); await r.getByText(ONLINE).waitFor()
+})
+
+test('a listening question whose voice never starts shows the sound instead', async t => {
+  const p = await lesson(t, [['Mute', 'hi-IN', true, 'mute']]); await listening(p); const choices = await p.locator('.choice').allInnerTexts()
+  await p.clock.runFor(9000); await p.getByText('Which one is this?').waitFor(); await p.getByText(SILENT).waitFor(); assert.equal(await p.getByRole('button', { name: 'Listen' }).count(), 0); assert.equal(await p.locator('.panel .face').count(), 1)
+  assert.deepEqual(await p.locator('.choice').allInnerTexts(), choices, 'the answers stay where they were')
+})
+
+test('a Listen button whose voice never starts gives way to a note', async t => {
+  const p = await lesson(t, [['Mute', 'hi-IN', true, 'mute']]); await p.getByRole('button', { name: 'Listen' }).first().click(); await p.clock.runFor(9000); await p.locator('.bottom').getByText(SILENT).waitFor(); assert.equal(await p.getByRole('button', { name: 'Listen' }).count(), 0)
 })
