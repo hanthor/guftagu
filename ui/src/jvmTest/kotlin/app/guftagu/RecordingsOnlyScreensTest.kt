@@ -216,7 +216,6 @@ class RecordingsOnlyScreensTest {
     }
 
     @Test fun `a word's other forms in Bengali are parted by an ordinary comma`() = runComposeUiTest {
-        // The forms are listed only for a word that has some in Devanagari too.
         entries = "\nছোট\t\tchhoto\tadj#small~छोटो~ছোটো ছোটটা\t\t\n"
         open()
         tap("Library"); tap("Search")
@@ -282,5 +281,36 @@ class RecordingsOnlyScreensTest {
         tap("Progress")
         onNodeWithText("Learning now").assertExists()
         onNode(hasText("ছোট") and hasClickAction()).assertExists()
+    }
+
+    /** A word whose head and other forms have no Devanagari, opened from search. */
+    private fun ComposeUiTest.openSmall() {
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("ছোট"); waitForIdle()
+        onNode(hasText("ছোট") and hasClickAction() and hasSetTextAction().not()).performClick(); waitForIdle()
+    }
+
+    @Test fun `a word without Devanagari lists its Bengali forms and isn't called a form of itself`() = runComposeUiTest {
+        devanagariOnly()
+        entries = "\nছোট\t\tchhoto\tadj#small~~ছোটো ছোটটা\t\t\n"
+        openSmall()
+        onNodeWithText("Its other forms").assertExists()
+        onNodeWithText("ছোটো, ছোটটা").assertExists()
+        absent("It's a form of this word")
+        // One of those forms still says which word it belongs to.
+        back(); env.ask(Asked(Line("ছোটো", "", "", ""), Line("ছোটো", "", "", ""))); waitForIdle()
+        onNodeWithText("It's a form of this word:").assertExists()
+    }
+
+    @Test fun `Bengali forms stay listed where roman is chosen, which they have none of`() = runComposeUiTest {
+        store.update { it.copy(showUr = false, showHi = false, showRo = true) }
+        entries = "\nছোট\t\tchhoto\tadj#small~~ছোটো ছোটটা\t\t\n"
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("ছোট"); waitForIdle()
+        tap("chhoto")
+        onNodeWithText("ছোটো, ছোটটা").assertExists()
+        absent("It's a form of this word")
     }
 }

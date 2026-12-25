@@ -80,7 +80,10 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
             Scripts(word, s.settings, english = false)
             if (found != null) {
                 Quiet(kind(found.part))
-                if (Dictionary.hiKey(word.hi).ifEmpty { word.ur } != Dictionary.hiKey(found.head.line.hi)) { Quiet("It's a form of this word:"); Scripts(found.head.line, s.settings, big = false, english = false) }
+                val head = found.head.line
+                // Without Devanagari, the first script is all there is to tell a form from its headword by.
+                val form = if (head.hi.isBlank()) Dictionary.urKey(word.ur) != Dictionary.urKey(head.ur) else Dictionary.hiKey(word.hi).ifEmpty { word.ur } != Dictionary.hiKey(head.hi)
+                if (form) { Quiet("It's a form of this word:"); Scripts(found.head.line, s.settings, big = false, english = false) }
                 if (found.head.parts.any { p -> p.senses.any { it.rude } }) Quiet(if (found.part.senses.all { it.rude }) "This word is rude. Know it, but don't say it." else "This word has a rude meaning too.")
             }
             Listen(env, word)
@@ -110,12 +113,14 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
         if (found != null && book != null) {
             val hi = found.part.shown(found.head.line); val ur = found.part.ur.take(6)
             val near = remember(found) { book.near(found.head) }
-            if (hi.isNotEmpty() || near.isNotEmpty()) Panel {
-                if (hi.isNotEmpty()) {
+            // A head without Devanagari may have its other forms in the first script alone, which then shows whatever is chosen.
+            val others = hi.isNotEmpty() || found.head.line.hi.isBlank() && ur.isNotEmpty()
+            if (others || near.isNotEmpty()) Panel {
+                if (others) {
                     Text(tr("Its other forms"), style = MaterialTheme.typography.titleMedium)
-                    if (s.settings.showUr && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth())
-                    if (s.settings.showHi) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge)
-                    if (s.settings.roman) Text(hi.joinToString(", ") { Roman.of(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if ((s.settings.showUr || hi.isEmpty()) && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth())
+                    if (s.settings.showHi && hi.isNotEmpty()) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge)
+                    if (s.settings.roman && hi.isNotEmpty()) Text(hi.joinToString(", ") { Roman.of(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (near.isNotEmpty()) { Text(tr("Words near it"), style = MaterialTheme.typography.titleMedium); Others(env, near) }
             }
