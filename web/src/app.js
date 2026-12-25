@@ -408,7 +408,11 @@ const ONLINE = k("This browser's voice works online: what it reads goes to the b
 const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
 const sends = () => voice.online() && quiet(ONLINE)
 // When the device's own voice gives up and only one that works online is left, that is said before it is used. Where all of a text is read, it stands under the button, and a reading lesson has its own place for it.
-voice.watch(p => { const far = p.state === 'failed' && !p.whole && p.id !== 'reading' && sends(); if (far) said(far.textContent) }, new AbortController().signal)
+voice.watch(p => {
+  const far = p.state === 'failed' && !p.whole && p.id !== 'lesson' && sends(); if (!far) return
+  // A dialog covers the passing note, so with a word's page open it is said at the foot of that.
+  const foot = document.querySelector('dialog[open] .foot'); if (foot) foot.prepend(far); else said(far.textContent)
+}, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
 const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { url = new URL(url, location).href; try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
@@ -626,13 +630,15 @@ function meaning(w, line, e, coming) {
 // ---- Reading lessons, in either script.
 let script = null   // the one the list shows, if the learner has picked one
 const inScript = (lang, text, cls) => h('p', { class: cls, lang: LANG[lang], dir: lang === 'ur' ? 'rtl' : 'ltr' }, text)
-const speak = line => voice.can() && button(tr('Listen'), () => voice.say('reading', [line]), 'tonal listen', 'play')
+const speak = (line, id = 'word') => voice.can() && button(tr('Listen'), () => voice.say(id, [line]), 'tonal listen', 'play')
+// A lesson's page says for itself how its voice fares, so what it reads goes under a name of its own.
+const inLesson = line => speak(line, 'lesson')
 /** What a lesson's page says about the voice: that it works online, or that it didn't play, and then [failed] is called. To be made once the page is up. */
 function voiceNotes(failed) {
   const online = quiet(ONLINE), silent = h('p', { class: 'quiet', role: 'alert' }, tr("The voice didn't play. You can read it instead."))
   online.classList.add('hide')
   voice.watch(p => {
-    const lost = p.id === 'reading' && p.state === 'failed'; silent.classList.toggle('hide', !lost)
+    const lost = p.id === 'lesson' && p.state === 'failed'; silent.classList.toggle('hide', !lost)
     if (voice.online()) online.classList.remove('hide')   // and it stays, as the word has been sent
     if (!lost) return
     if (!voice.can()) root.querySelectorAll('.listen').forEach(b => b.remove())
@@ -653,10 +659,10 @@ async function lesson(id = '') {
   script = s
   const top = { title: l.title, back: '/reading' }, [time, to] = timed(), tasks = [...l.tasks], mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1])
   let count = 0, wrong = 0
-  const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), speak(w.line))
+  const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), inLesson(w.line))
   function meet() {
     page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)), mute(),
-      l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), speak(x.word.line)],
+      l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), inLesson(x.word.line)],
         x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
       l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
     // The page is long, so that it didn't play is said by the button that stays in reach.
@@ -671,15 +677,15 @@ async function lesson(id = '') {
       if (picked != null) return; picked = o; next.disabled = false; if (o !== t.right) wrong++
       for (const b of choices) { const right = b.value === t.right; if (right || b === e.currentTarget) { b.classList.add(right ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, right ? '✓' : '✗')) } b.setAttribute('aria-disabled', 'true') }
       verdict.textContent = o === t.right ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')
-      if (!t.word) return; web.answered(t.word.written, o === t.right); if (o !== t.right) after.append(parts(t.word)); if (voice.can()) voice.say('reading', [t.word.line])
+      if (!t.word) return; web.answered(t.word.written, o === t.right); if (o !== t.right) after.append(parts(t.word)); if (voice.can()) voice.say('lesson', [t.word.line])
     } }, o)); for (const b of choices) b.value = b.textContent
     const seen = () => inScript(l.plain, t.word.plain, 'face')
-    const question = quiet(t.kind === 'LETTER' ? 'Which sound is this?' : t.kind === 'READ' ? 'What does this say?' : ear ? 'Which one did you hear?' : 'Which one is this?'), shown = t.kind !== 'HEAR' ? inScript(l.written, t.face, 'face') : ear ? speak(t.word.line) : seen()
+    const question = quiet(t.kind === 'LETTER' ? 'Which sound is this?' : t.kind === 'READ' ? 'What does this say?' : ear ? 'Which one did you hear?' : 'Which one is this?'), shown = t.kind !== 'HEAR' ? inScript(l.written, t.face, 'face') : ear ? inLesson(t.word.line) : seen()
     face.append(question, shown)
     page({ ...top, progress: 100 * count / (count + tasks.length), bottom: next }, face, h('div', { class: 'list' }, choices), verdict, after)
     // With no voice to hear it from, a listening question not yet answered shows the sound instead.
     face.append(...voiceNotes(ear && (() => { if (picked != null || !question.isConnected || face.querySelector('.face')) return; question.textContent = tr('Which one is this?'); shown.remove(); question.after(seen()) })))
-    if (ear) voice.say('reading', [t.word.line])
+    if (ear) voice.say('lesson', [t.word.line])
   }
   function end() {
     web.finished(s, n)
