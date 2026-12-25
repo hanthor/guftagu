@@ -51,6 +51,10 @@ def tidy_hindi(t):
     t = re.sub(r'\[[^\]]*\]|<[^>]*>|\([^)]*\)|[A-Za-z<>\[\]{}()|]+', ' ', t)
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', re.sub('[\u200b-\u200f]', '', t))).strip(' ।,')
 
+# Devanagari letters and digits, not the marks, dandas and signs. A line without one has no words, whatever else it shows.
+LETTERS = '\u0904-\u0939\u0958-\u0961\u0972-\u097f'
+WORDS = re.compile(f'[{LETTERS}\u0966-\u096f0-9]')
+
 NASTALIQ = None   # set by --nastaliq; needed only for recordings filed as Hindi
 FAULTS = ('unclear_audio','echo_present','chatter_persistent','wrong_language','book_read','objectionable_content','mispronunciation','long_pauses','reading_prompt','bad_extempore_quality','skipping_words')
 
@@ -67,7 +71,7 @@ def make(metas, wavs, name, foreign=0.06):
     if d['language'] == 'Hindi':
         if not NASTALIQ: raise SystemExit('Hindi recordings need --nastaliq.')
         # The corrected transcript; the other spells words as they sounded.
-        seg = sorted((x['start'], x['end'], i, NASTALIQ.text(h)[0], h) for i, m in enumerate(metas) for x in m['normalized'] for h in [tidy_hindi(x['text'])])
+        seg = sorted((x['start'], x['end'], i, NASTALIQ.text(h)[0], h) for i, m in enumerate(metas) for x in m['normalized'] for h in [tidy_hindi(x['text'])] if WORDS.search(h))
         # Speech full of words Urdu doesn't know is formal Hindi or a regional language, not everyday Hindustani.
         if NASTALIQ.text(' '.join(s[4] for s in seg))[1] > foreign: return None
         if topic == 'The Urdu language': return None   # here they talk about Hindi
@@ -128,7 +132,7 @@ def indicvoices(src, sound=True):
 
 def tidy_vaani(t):
     # "word {correction}" takes the correction; braces in Latin letters only gloss an English word. A dash marks a broken-off sentence.
-    t = re.sub(r'[^\s{}]+\s*\{([^{}]*[\u0900-\u097f][^{}]*)\}', r'\1', t)
+    t = re.sub(r'[^\s{}]+\s*\{([^{}]*[%s][^{}]*)\}' % LETTERS, r'\1', t)
     t = re.sub(r'\{[^{}]*\}', ' ', t)   # whole, or a gloss's digits and punctuation would stay
     return tidy_hindi(re.sub('[–—]', ' ', t))
 
@@ -162,7 +166,7 @@ def vaani(rows, keep):
         _, _, _, state, district, gender = said[0]; gender = {'Male':'Man', 'Female':'Woman'}.get(gender)
         hindi = [tidy_vaani(s[2]) for s in said]
         # Sound without its words would teach wrongly, and the app names every speaker.
-        if not gender or not all(hindi) or NASTALIQ.text(' '.join(hindi))[1] > 0.06: continue
+        if not gender or not all(map(WORDS.search, hindi)) or NASTALIQ.text(' '.join(hindi))[1] > 0.06: continue
         # A short silence between utterances, so that excerpt() can cut there and words don't run together.
         sounds = []; segments = []; gaps = []; at = 0   # [at] counts samples
         for s, h in zip(said, hindi):

@@ -4,7 +4,13 @@ import pytest
 
 np = pytest.importorskip('numpy')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import harvest
+import harvest, nastaliq
+
+
+class AllKnown(nastaliq.Model):
+    """The real writer of Urdu, which turns some punctuation into spaces, but with no word counted as unknown."""
+    def __init__(self): super().__init__({}, {})
+    def text(self, hi): return super().text(hi)[0], 0
 
 
 class Nastaliq:
@@ -84,6 +90,29 @@ def test_what_cannot_be_used_is_left_out(monkeypatch):
     assert read(monkeypatch, [row(1, FIRST, gender='')]) == []   # the app names every speaker
     assert read(monkeypatch, [row(1, FIRST, language='Urdu')]) == []
     assert read(monkeypatch, [row(1, FIRST)], keep=lambda state, district: district == 'Patna') == []
+
+
+# Punctuation or a lone vowel sign is no word: the utterance is sound without its words.
+@pytest.mark.parametrize('said', ['<PAUSE> -', '{T-shirt}.', '<UNKNOWN_SEGMENT> .', '?', '॥', 'ा', '् ...'])
+def test_an_utterance_without_a_word_is_left_out(monkeypatch, said):
+    monkeypatch.setattr(harvest, 'NASTALIQ', AllKnown())
+    assert len(list(harvest.vaani([row(1, FIRST), row(3, FIRST)], lambda state, district: True))) == 1
+    assert list(harvest.vaani([row(1, FIRST), row(2, said), row(3, FIRST)], lambda state, district: True)) == []
+
+
+def test_a_correction_without_a_word_leaves_the_word(monkeypatch):
+    r, = read(monkeypatch, [row(1, 'हम घर {।} जाते हैं')])
+    assert r.segments[0][4] == 'हम घर जाते हैं'
+
+
+def test_a_hindi_line_without_a_word_is_dropped_from_indicvoices_too(monkeypatch):
+    monkeypatch.setattr(harvest, 'NASTALIQ', AllKnown())
+    said = ['यह घर है', '-', '.', '<noise> ?', '5']
+    meta = {'scenario': 'Extempore', 'task_name': 'KYP - Cooking', 'language': 'Hindi', 'audio_raw_duration': 30, 'verbatim': [],
+            'normalized': [{'start': n, 'end': n + 1, 'text': t} for n, t in enumerate(said)],
+            'state': 'Uttar Pradesh', 'district': 'Lucknow', 'gender': 'Female', 'age_group': '18-30'}
+    r = harvest.make([meta], ['one.wav'], 'one', foreign=1)
+    assert [s[4] for s in r.segments] == ['यह घर है', '5']
 
 
 @pytest.mark.parametrize('dataset,credit,source', [
