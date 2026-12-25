@@ -182,7 +182,7 @@ function keeper(rows, one = false) {
 function all() {
   const q = new URLSearchParams(location.search), id = q.get('theme') || '', a = web.all(id), rows = new Map(a.rows.map(r => [r.id, r])), box = h('div', { class: 'play' })
   let fresh = false, turn = 0, wait
-  const input = h('input', { type: 'search', value: q.get('q') || '', 'aria-label': tr('Search by word or title'), placeholder: tr('Search by word or title'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', oninput: () => { clearTimeout(wait); wait = setTimeout(look, 250) } })
+  const input = h('input', { type: 'search', value: q.get('q') || '', 'aria-label': tr('Search by word or title'), placeholder: tr('Search by word or title'), autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', onfocus: finding, oninput: () => { clearTimeout(wait); wait = setTimeout(look, 80) } })
   const some = h('div', { class: 'row' })
   function draw(found) {
     const show = found.filter(([r]) => !fresh || !r.done); let n = 0; const ul = h('ul', { class: 'list' }), more = button(tr('Show more'), () => add(), 'edge')
@@ -194,21 +194,21 @@ function all() {
     const mine = ++turn, want = input.value.trim(); history.replaceState(history.state, '', here() + '?' + new URLSearchParams({ ...id && { theme: id }, ...want && { q: want } }))
     some.replaceChildren(chip(tr('Not heard yet'), fresh, () => { fresh = !fresh; look() }))
     if (!want) return draw(a.rows.map(r => [r]))
-    box.replaceChildren(quiet('One moment…'))
-    try { const got = await ask({ find: [id, want] }); if (mine === turn) draw(got.filter(f => rows.has(f.id)).map(f => [rows.get(f.id), f.line])) } catch { if (mine === turn) box.replaceChildren(quiet('Searching needs the internet the first time.')) }
+    const slow = setTimeout(() => mine === turn && box.replaceChildren(quiet('One moment…')), 200)   // what was found stays until then, so the page doesn't blink at each letter
+    try { const got = await ask({ find: [id, want] }); if (mine === turn) draw(got.filter(f => rows.has(f.id)).map(f => [rows.get(f.id), f.line])) } catch { if (mine === turn) box.replaceChildren(quiet('Searching needs the internet the first time.')) } finally { clearTimeout(slow) }
   }
   page({ title: a.title, back: id ? `/theme/${id}` : '/' }, input, some, box); look()
 }
 /** Asks the finder, which reads the text of every recording beside the page. */
-function ask(q) {
-  if (!finder) {
-    const w = new Worker(A.finder, { type: 'module' }), open = new Map(); let n = 0
-    const put = m => new Promise((ok, no) => { open.set(++n, [ok, no]); w.postMessage({ ...m, n }) })
-    const fail = () => { finder = null; w.terminate(); open.forEach(([, no]) => no(new Error('finder'))) }
-    w.onmessage = ({ data: d }) => { const [ok, no] = open.get(d.n); open.delete(d.n); if (d.failed) { no(new Error(d.failed)); fail() } else ok(d.got) }; w.onerror = fail
-    finder = put; put({ files: Object.fromEntries(['content', 'index', 'titles', 'all'].map(x => [x, new URL(A[x], location).href])), saved: web.export() }).catch(() => {})
-  }
-  return finder(q)
+function ask(q) { finding(); return finder(q) }
+/** Starts the finder. It takes a few seconds the first time, so tapping the search box does it already. */
+function finding() {
+  if (finder) return
+  const w = new Worker(A.finder, { type: 'module' }), open = new Map(); let n = 0
+  const put = m => new Promise((ok, no) => { open.set(++n, [ok, no]); w.postMessage({ ...m, n }) })
+  const fail = () => { finder = null; w.terminate(); open.forEach(([, no]) => no(new Error('finder'))) }
+  w.onmessage = ({ data: d }) => { const [ok, no] = open.get(d.n); open.delete(d.n); if (d.failed) { no(new Error(d.failed)); fail() } else ok(d.got) }; w.onerror = fail
+  finder = put; put({ files: Object.fromEntries(['content', 'index', 'titles', 'all'].map(x => [x, new URL(A[x], location).href])), saved: web.export() }).catch(() => {})
 }
 
 // ---- One recording: listen, answer, say how it was, read along.
@@ -307,7 +307,7 @@ function sheet(w, line, from) {
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
     const show = () => {
       sound.stop(); shown.abort(); shown = new AbortController(); box.replaceChildren(...l.length === 0 ? [quiet('Nobody says this in the recordings you can hear now.')] : [h('p', { class: 'quiet' }, count(l.length)),
-        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id), text = scripts(e.line, { mark: e, split: true }); spoken(text, e, shown.signal); return h('div', { class: 'panel' }, text, bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
+        ...l.slice(at, at + 3).map(e => { const r = web.row(e.id), text = scripts(e.line, { mark: web.marks(e.line, w.ur), split: true }); spoken(text, e, shown.signal); return h('div', { class: 'panel' }, text, bar(e.id, e.start, e.end, { signal: shown.signal }), h('p', { class: 'quiet' }, r.who + ' · ', h('a', { href: `/r/${e.id}` }, r.name))) })])
     }
     if (l.length > 3) other.append(button(tr('Other examples'), () => { at = at + 3 < l.length ? at + 3 : 0; show(); d.scrollTop = 0 }))
     show()

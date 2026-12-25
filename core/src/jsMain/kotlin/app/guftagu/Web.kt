@@ -154,11 +154,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }
     /** How many of the commonest words the learner is taken to know, for [examples]. */
     fun known() = aim.words
-    /** Lines in which people say [word], in Urdu script, with where it stands in each script. [words] takes their "n". */
+    /** Lines in which people say [word], in Urdu script. [words] takes their "n", and [marks] says where the word stands in them. */
     fun examples(word: String, known: Int): Array<Any?> = Examples.find(word, built + library, content.common, known).data { (c, s) ->
-        val at = Examples.spot(s.line.ur, word)
-        fun mark(shown: String) = at?.let { Follow.range(s.line.ur, shown, it.first) }?.let { arrayOf(it.first, it.last + 1) }
-        json("row" to row(c, aim), "n" to c.segments.indexOf(s), "start" to s.start, "end" to s.end, "line" to s.line.data(), "ur" to mark(s.line.ur), "hi" to mark(s.line.hi), "ro" to mark(s.line.ro)) }
+        json("id" to c.id, "n" to c.segments.indexOf(s), "start" to s.start, "end" to s.end, "line" to s.line.data()) }
+    /** Where [word], in Urdu script, stands in each script of a [line]. It takes a moment for each, so ask only for lines that are shown. */
+    fun marks(line: dynamic, word: String): dynamic { val l = line(line); val at = Examples.spot(l.ur, word)
+        fun mark(shown: String) = at?.let { Follow.range(l.ur, shown, it.first) }?.let { arrayOf(it.first, it.last + 1) }
+        return json("ur" to mark(l.ur), "hi" to mark(l.hi), "ro" to mark(l.ro)) }
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 }

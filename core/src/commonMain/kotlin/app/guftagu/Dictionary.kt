@@ -179,7 +179,7 @@ class Dictionary(file: String) {
         val RUDE = setOf("slur", "vulgar", "insult")
         /** Headwords before this one are said often. */
         const val EVERYDAY = 1500
-        private val MARKS = Regex("[\u064b-\u0670]"); private val OTHER_UR = Regex("[^\u0621-\u06d3 ]"); private val OTHER_HI = Regex("[^\u0900-\u0963 ]")
+        private val OTHER_HI = Regex("[^\u0900-\u0963 ]")
         private val UR = "يىكهةۂۀۓئؤأإ".toList().zip("ییکہہہہےیواا".toList()).toMap()
         private val LATIN = Regex("[a-z0-9_]+")
         private fun isUrdu(c: Char) = c in '\u0600'..'\u06FF'
@@ -188,7 +188,9 @@ class Dictionary(file: String) {
         private val BUILT = "\u0958\u0959\u095A\u095B\u095C\u095D\u095E\u095F\u0929\u0931\u0934".toList().zip("कखगजडढफयनरळ".toList()).toMap()
 
         /** Urdu spelled one way. The same rules as ur_key in dictionary.py. */
-        fun urKey(s: String) = OTHER_UR.replace(MARKS.replace(s.replace("ا\u0653", "آ").map { UR[it] ?: it }.joinToString(""), ""), "").trim()
+        fun urKey(s: String): String = buildString(s.length) {
+            for (c in if ('\u0653' in s) s.replace("ا\u0653", "آ") else s) if (c !in '\u064b'..'\u0670') { val k = UR[c] ?: c; if (k in '\u0621'..'\u06d3' || k == ' ') append(k) }
+        }.trim()
         /** Devanagari spelled one way. The same rules as hi_key in dictionary.py. */
         fun hiKey(s: String): String {
             var t = buildString { for (c in s) BUILT[c]?.let { append(it).append('़') } ?: append(when (c) { 'ँ' -> 'ं'; '-' -> ' '; else -> c }) }
@@ -222,8 +224,8 @@ class Forms(internal val ur: Set<String>, internal val hi: Set<String> = emptySe
     constructor(word: Line) : this(setOf(Dictionary.urKey(word.ur)))
     /** Where in [line]'s Urdu the word is said. Its Devanagari must have the word too, since many words are spelled alike in one script. */
     fun spot(line: Line): IntRange? {
-        val at = Regex("\\S+").findAll(line.ur).toList(); val words = at.map { Dictionary.urKey(it.value) }
-        val hit = words.indices.firstOrNull { words[it] in ur }?.let { at[it].range } ?: (0 until words.size - 1).firstOrNull { "${words[it]} ${words[it + 1]}" in ur }?.let { at[it].range.first..at[it + 1].range.last } ?: return null
+        val at = Follow.words(line.ur); val words = at.map { Dictionary.urKey(line.ur.substring(it)) }
+        val hit = words.indices.firstOrNull { words[it] in ur }?.let { at[it] } ?: (0 until words.size - 1).firstOrNull { "${words[it]} ${words[it + 1]}" in ur }?.let { at[it].first..at[it + 1].last } ?: return null
         return hit.takeIf { hi.isEmpty() || line.hi.isEmpty() || line.hi.split(' ').any { Dictionary.hiKey(it) in hi } }
     }
 }

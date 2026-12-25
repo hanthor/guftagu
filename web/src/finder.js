@@ -15,6 +15,6 @@ onmessage = async ({ data: { n, files, saved, find, word, known, dict, entry } }
       return postMessage({ n, got: web.entry(entry) })
     }
     await started
-    postMessage({ n, got: find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known).map(e => ({ ...e, id: e.row.id, row: null })) })
+    postMessage({ n, got: find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known) })
   } catch (e) { postMessage({ n, failed: String(e) }) }
 }
