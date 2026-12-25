@@ -47,7 +47,7 @@ import kotlinx.coroutines.delay
         env.speaker.stop(); env.clips.stop()
         val k = s.kept[card.phrase.id]
         if (k != null && k.own == null && Kept.ready(s.memory[card.key], g, s.day())) ready = k.id
-        s.grade(card, g)
+        s.grade(card, g); Lexicon.recalled(s, env.content.common, card.phrase.line, g, env.aim.words)
         queue.removeAt(0)
         // A miss comes round again within the session until it sticks.
         if (g == Grade.AGAIN) queue.add(minOf(4, queue.size), card.copy(isNew = false))

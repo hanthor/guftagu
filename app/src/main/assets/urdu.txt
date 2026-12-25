@@ -1959,4 +1959,41 @@ You're on mobile data, so they'll wait for Wi-Fi. | آپ موبائل ڈیٹا �
 You can start right away. They arrive while you practise. | آپ ابھی شروع کر سکتے ہیں۔ یہ آپ کی مشق کے دوران آتی رہیں گی۔ | आप अभी शुरू कर सकते हैं। ये आपकी मश्क़ के दौरान आती रहेंगी।
 Your recordings are waiting for Wi-Fi. | آپ کی ریکارڈنگز وائی فائی کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग वाई-फ़ाई का इंतज़ार कर रही हैं।
 Use mobile data | موبائل ڈیٹا استعمال کیجیے | मोबाइल डेटा इस्तेमाल कीजिए
+It has words you're learning: %s. | اس میں وہ لفظ ہیں جو آپ سیکھ رہے ہیں: %s۔ | इसमें वे लफ़्ज़ हैं जो आप सीख रहे हैं: %s।
+Your words | آپ کے لفظ | आपके लफ़्ज़
+Words you likely know | لفظ جو آپ شاید جانتے ہیں | लफ़्ज़ जो आप शायद जानते हैं
+Worked out from what you follow, look up and remember, over the %d words people say most. | آپ جو سمجھتے، ڈھونڈتے اور یاد رکھتے ہیں، اس سے لگایا گیا اندازہ، ان %d لفظوں پر جو لوگ سب سے زیادہ بولتے ہیں۔ | आप जो समझते, ढूँढते और याद रखते हैं, उससे लगाया गया अंदाज़ा, उन %d लफ़्ज़ों पर जो लोग सबसे ज़्यादा बोलते हैं।
+Learning now | ابھی سیکھ رہے ہیں | अभी सीख रहे हैं
+Recordings with these words come up more often, so you hear them from other people too. | ان لفظوں والی ریکارڈنگز زیادہ آتی ہیں، تاکہ آپ انھیں اور لوگوں سے بھی سنیں۔ | इन लफ़्ज़ों वाली रिकॉर्डिंग ज़्यादा आती हैं, ताकि आप इन्हें और लोगों से भी सुनें।
 Your recordings are waiting for a connection. | آپ کی ریکارڈنگز انٹرنیٹ کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग इंटरनेट का इंतज़ार कर रही हैं।
+Hear it again? | پھر سے سنیں گے؟ | फिर से सुनेंगे?
+In 2 days | دو دن بعد | दो दिन बाद
+Next week | اگلے ہفتے | अगले हफ़्ते
+No need | ضرورت نہیں | ज़रूरत नहीं
+You asked to hear this again. | آپ نے اسے پھر سے سننے کو کہا تھا۔ | आपने इसे फिर से सुनने को कहा था।
+When you want to hear it again, if you say | آپ اسے پھر کب سننا چاہتے ہیں، اگر آپ بتائیں | आप इसे फिर कब सुनना चाहते हैं, अगर आप बताएँ
+Share how recordings go for you? | بتائیں گے کہ ریکارڈنگز آپ کو کیسی لگتی ہیں؟ | बताएँगे कि रिकॉर्डिंग आपको कैसी लगती हैं?
+What you find easy or hard, without your name, shows how hard each recording really is. Everyone gets better ones. | آپ کو کیا آسان یا مشکل لگا، آپ کے نام کے بغیر، اس سے پتا چلتا ہے کہ ہر ریکارڈنگ اصل میں کتنی مشکل ہے۔ سب کو بہتر ریکارڈنگز ملتی ہیں۔ | आपको क्या आसान या मुश्किल लगा, आपके नाम के बिना, उससे पता चलता है कि हर रिकॉर्डिंग असल में कितनी मुश्किल है। सबको बेहतर रिकॉर्डिंग मिलती हैं।
+Yes, share | جی ہاں | जी हाँ
+You see exactly what is sent first | پہلے آپ دیکھیں گے کہ کیا کیا بھیجا جاتا ہے | पहले आप देखेंगे कि क्या-क्या भेजा जाता है
+No, don't share | جی نہیں | जी नहीं
+Everything works the same | سب کچھ ویسے ہی چلتا ہے | सब कुछ वैसे ही चलता है
+Practise with someone | کسی کے ساتھ مشق کیجیے | किसी के साथ मश्क़ कीजिए
+A teacher, a friend or a relative beside you, and the app between you | کوئی استاد، دوست یا رشتے دار ساتھ ہو، اور ایپ بیچ میں | कोई उस्ताद, दोस्त या रिश्तेदार साथ हो, और ऐप बीच में
+Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do. | کسی ایسے کے ساتھ بیٹھیے جو یہ زبان بولتا ہو: استاد، دوست یا رشتے دار۔ ایپ دونوں کو بتاتی ہے کہ کیا کرنا ہے۔ | किसी ऐसे के साथ बैठिए जो यह ज़बान बोलता हो: उस्ताद, दोस्त या रिश्तेदार। ऐप दोनों को बताती है कि क्या करना है।
+Your helper reads | آپ کے ساتھی کیا پڑھتے ہیں | आपके साथी क्या पढ़ते हैं
+Put the phone between you. It takes about 10 minutes, and your helper needs no English. | فون اپنے بیچ میں رکھیے۔ اس میں کوئی دس منٹ لگتے ہیں، اور ساتھی کو انگریزی آنا ضروری نہیں۔ | फ़ोन अपने बीच में रखिए। इसमें कोई दस मिनट लगते हैं, और साथी को अंग्रेज़ी आना ज़रूरी नहीं।
+Nothing about your helper is recorded or kept. | آپ کے ساتھی کے بارے میں کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔ | आपके साथी के बारे में कुछ भी रिकॉर्ड या महफ़ूज़ नहीं किया जाता।
+Another round | ایک بار اور | एक बार और
+Well done, both of you. | آپ دونوں نے بہت اچھا کیا۔ | आप दोनों ने बहुत अच्छा किया।
+To practise again | ان کی مشق پھر کیجیے | इनकी मश्क़ फिर कीजिए
+You knew these | یہ آپ کو آتے تھے | ये आपको आते थे
+The app remembers which words you knew, and brings the others back. | ایپ یاد رکھتی ہے کہ کون سے لفظ آپ کو آتے تھے، اور باقی پھر لاتی ہے۔ | ऐप याद रखती है कि कौन से लफ़्ज़ आपको आते थे, और बाक़ी फिर लाती है।
+Picture %d | تصویر %d | तस्वीर %d
+How much do you know? | آپ کو کتنی آتی ہے؟ | आपको कितनी आती है?
+Nothing yet | ابھی کچھ نہیں | अभी कुछ नहीं
+Some words | کچھ لفظ | कुछ लफ़्ज़
+Show them this, or let them hear it: | انھیں یہ دکھائیے یا سنائیے: | उन्हें यह दिखाइए या सुनाइए:
+What did they ask? | انھوں نے کیا پوچھا؟ | उन्होंने क्या पूछा?
+I'm lost: what does it mean? | سمجھ نہیں آیا، اس کا مطلب؟ | समझ नहीं आया, इसका मतलब?
+You can always say | آپ کبھی بھی کہہ سکتے ہیں | आप कभी भी कह सकते हैं

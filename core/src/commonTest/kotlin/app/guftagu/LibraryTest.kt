@@ -91,7 +91,7 @@ class LibraryTest {
         repeat(50) { val p = Course.plan(content, l, s); val c = p.clip; seen += p.why.why; assertEquals(c, p.why.clip)
             when (p.why.why) { Why.INTEREST -> { assertEquals("Food", p.why.interest); assertTrue("food" in c.about) }
                 Why.UNIT -> assertTrue(c.id in p.unit!!.clips || c.title in p.unit!!.topics); Why.LEVEL, Why.PLACE -> assertTrue(Ladder.aim(content, l, s).suits(c)); Why.AGAIN, Why.REST -> assertTrue("clip:${c.id}" in s.finished)
-                Why.STRETCH -> assertFalse(Ladder.aim(content, l, s, reach = false).suits(c)); Why.NEAREST -> {} }
+                Why.WORDS -> assertTrue(p.why.interest.isNotEmpty()); Why.STRETCH -> assertFalse(Ladder.aim(content, l, s, reach = false).suits(c)); Why.NEAREST -> {} }
             s.rate(c.id, if (it % 7 == 3) Felt.HARD else Felt.RIGHT, 1, 1); s.finish("clip:${c.id}"); day++ }
         assertTrue(Why.INTEREST in seen && Why.UNIT in seen, seen.toString())
     }
