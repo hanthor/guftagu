@@ -1,6 +1,7 @@
 @file:OptIn(ExperimentalJsExport::class)
 package app.guftagu
 
+import app.guftagu.Reading.plain
 import kotlin.js.json
 
 private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en)
@@ -30,6 +31,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             when (l[0]) {
                 '%' -> { at = p[0]; title = p[1]; hindi = p[2] == "hindi" }
                 '=' -> bytes[p[0]] = p[1].toInt()
+                // The question a recording's speaker was asked, which [rounds] goes by.
+                '?' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(ask = Line(p[1], "", "", "")).also { it.needed = was.needed } }
                 else -> { val c = Clip(p[0], 0, p[3], p[4], p[5], p[6].toFloat(), p.drop(7), emptyList(), emptyList(), emptyList(), file = "$at/${p[0]}.ogg", fromHindi = hindi)
                     clips[p[0]] = named.on(c).also { it.needed = p[1].substringBefore("/").toInt() }; p[1].split("/").let { if (it.size == 3) content.pace[p[0]] = Pace(it[1].toFloat(), it[2].toInt()) }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
             }
@@ -102,6 +105,37 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** One of them for a list. */
     fun shown(kind: String, id: String): dynamic = if (kind == "talk") content.dialogues.find { it.id == id }?.let { card(it) } else content.allStories.find { it.id == id }?.let { card(it) }
 
+    // ---- Reading lessons. A script goes by its [Script.id].
+    private fun lessonsIn(script: String) = content.lessons.getValue(Script.entries.first { it.id == script })
+    /** The script to open with: the one [Reading.today] suggests. */
+    fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: Script.DEVANAGARI).id
+    fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
+    private fun Letter.shown() = if (sign) "◌$glyph" else glyph
+    /** A lesson, with its tasks that are answered by picking, or null. Writing by hand and spelling aren't on the web yet. */
+    fun lesson(script: String, index: Int): dynamic {
+        val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
+        val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
+        // The language of the script being learnt, and of what the learner already reads.
+        val written = if (s == Script.NASTALIQ) "ur" else "hi"; val plain = if (roman) "ro" else if (s == Script.NASTALIQ) "hi" else "ur"
+        fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
+            val piece = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
+            json("piece" to piece, "sound" to letter?.plain(roman)) })
+        val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
+        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE && it.kind != ReadTask.Kind.SPELL }.data { t ->
+            val w = t.word
+            val options = if (w == null) Reading.sounds(t.letter!!, lessons.flatMap { it.letters }).map { it.plain(roman) }
+                else Reading.lookAlikes(w, s, all).map { if (t.kind == ReadTask.Kind.READ) it.plain(s, roman) else it.written(s) }
+            json("kind" to t.kind.name, "face" to (w?.written(s) ?: t.letter!!.shown()), "right" to (if (w == null) t.letter!!.plain(roman) else if (t.kind == ReadTask.Kind.READ) w.plain(s, roman) else w.written(s)),
+                "options" to options.toTypedArray(), "word" to w?.let { word(it) })
+        }
+        return json("title" to tongue.say(l.title), "tip" to if (l.tip.isEmpty()) "" else tongue.say(l.tip), "written" to written, "plain" to plain,
+            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to if (x.desc.isEmpty()) "" else tongue.say(x.desc), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
+                "word" to l.words.firstOrNull { x.glyph in it.written(s) }?.let { word(it) }) },
+            "words" to l.words.data { word(it) }, "tasks" to tasks)
+    }
+    /** An answer about a word, as it's written. */
+    fun answered(written: String, right: Boolean) = store.scriptAnswer(written, right)
+
     // ---- Videos on YouTube.
     val terms = YouTube.TERMS
     val google = YouTube.GOOGLE_PRIVACY
@@ -117,6 +151,28 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
     fun keep(video: String, from: Double, to: Double, title: String, ask: String, note: String) = store.keep(Scene(video, from.toFloat(), to.toFloat(), title.ifBlank { UNNAMED }, store.day(), ask, note))
     fun drop(id: String) = store.dropScene(id)
+
+    // ---- Words the learner kept, and bringing them back.
+    /** Keeps a word of [line]. [from] is the recording it was in, if it was in one. */
+    fun keepWord(word: dynamic, line: dynamic, from: String) { val l = line(line); val s = clips[from]?.segments?.find { it.line.ur == l.ur }
+        store.keep(Kept(line(word), l, store.day(), if (s == null) "" else from, s?.start ?: 0f)) }
+    fun dropWord(id: String) = store.drop(id)
+    /** The cards of the words to bring back today, chosen as the app chooses them. */
+    private fun due() = Queue.build(content, store.memory.filterKeys { it.endsWith(":${Mode.WORD.tag}") }, emptySet(), store.log().fresh, set.newPerDay, store.day(), kept = store.kept).filter { it.mode == Mode.WORD }
+    fun dueWords(): Array<Any?> = due().data { it.phrase.id }
+    private fun shown(k: Kept): dynamic { val m = store.memory[k.card]; val today = store.day(); val cue = k.cue(m, today)
+        val back = when { m == null && k.day >= today -> tongue.say("Comes back tomorrow"); m == null -> tongue.say(if (set.newPerDay == 0) "Waiting: new cards are turned off in Progress" else "Waiting for its turn in Recall")
+            m.due <= today -> tongue.say("Ready in Recall"); m.due == today + 1 -> tongue.say("Comes back tomorrow"); else -> tongue.say("Comes back in %d days", m.due - today) }
+        return json("id" to k.id, "word" to k.word.data(), "line" to k.line.data(), "clip" to k.clip, "meaning" to k.meaning, "back" to back,
+            "own" to if (cue == Cue.OWN) k.own?.text else null, "gap" to if (cue == Cue.OWN) k.gap() else null,
+            "days" to Grade.entries.data { (Fsrs.review(m, it, today).due - today).toInt() }) }
+    /** The newest first. */
+    fun keptWords(): Array<Any?> = store.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).data { shown(it) }
+    fun kept(word: dynamic): dynamic = store.kept[Kept.id(line(word))]?.let { shown(it) }
+    /** Where the line a word was met in is said, if that was in a recording whose text is here. */
+    fun source(id: String): dynamic = store.kept[id]?.let { k -> Examples.source(k, clips[k.clip]?.takeIf { it.id !in away }) }?.let { json("start" to it.segment.start, "end" to it.segment.end) }
+    /** [grade] is from 0, again, to 3, easy. A word that was forgotten may be graded once more on the same day. */
+    fun grade(id: String, grade: Int) { store.kept[id]?.let { store.grade(Card(it.phrase, Mode.WORD, it.card !in store.memory), Grade.entries[grade]) } }
 
     // ---- Recordings.
     private val away get() = store.away
@@ -166,6 +222,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "vocab" to c.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) })
     }
 
+    // ---- Speaking.
+    /** Questions that several people answer, each with their recordings in the order to hear them. One is [finished] as a "round". */
+    fun rounds(): Array<Any?> = Rounds.all(content, library, aim).data { r -> json("id" to r.prompt.id, "line" to r.prompt.line.forSpeaker(set.feminine).data(), "clips" to r.clips.map { it.id }.toTypedArray(), "done" to (r.key in store.finished)) }
+
     // ---- Words.
     /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
     fun words(id: String, n: Int): Array<Any?> {
@@ -206,7 +266,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int): Array<String> {
     val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
     val spoken = pace.lines().filter { it.isNotBlank() }.associate { it.substringBefore(" ") to "/" + it.substringAfter(" ").replace(" ", "/") }
-    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") }.toTypedArray()
+    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
 }
 
 /** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */
