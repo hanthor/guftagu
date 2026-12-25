@@ -141,11 +141,11 @@ Someone living in Ayodhya should hear Ayodhya, and someone whose colleagues lean
 - **Where?** A city or district, not only a state. Every recording already names its district: Lucknow 384, Aligarh 118, Ayodhya 36 (80 minutes), Hardoi 32, Mau 25. This means more from there, not only from there: 36 recordings run out in weeks, and hearing many speakers is good practice.
 - **Which words do people around you use?** More Urdu, more Hindi, or a mix, with a short sample of each to hear. Ask about the words and not about anyone's religion. It's more accurate, since speech follows place, schooling and situation as well, and it keeps a sensitive fact out of the app.
 
-**The Hindi side was thin** (since then, packs from the Hindi archives have brought it to 902 of 2,847). Only 136 of the 1,253 recordings come from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice we'd bring some of that back, labelled, from the four Hindi archives not yet used.
+**The Hindi side was thin.** Only 136 of the 1,253 recordings came from the Hindi archives, and those were picked to sound like everyday shared speech, leaving out heavier Hindi. To offer a real choice, the plan was to bring some of that back, labelled, from the four Hindi archives then unused. **Done:** all four have since been read, the `-hindi-formal` packs hold speech with plenty of Hindi words, labelled, and 902 of the 2,847 recordings are filed as Hindi.
 
-**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. At first, two days in four then brought someone from there. Since 1.25 the place is one pull on Today's choice, for up to about half of what you hear. In a two-month simulation of that first version, this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 come from there.
+**Built:** the page about leaning also asks which place you want to hear most. It offers every place with 20 recordings or more, Delhi's districts as one, and downloads them if they aren't on the phone. At first, two days in four then brought someone from there. Since 1.25 the place is one pull on Today's choice, for up to about half of what you hear. In a two-month simulation of that first version, this costs a little: someone who picks Ayodhya finds about three more recordings in sixty too hard, because only 36 came from there.
 
-These choices decide *whose* voices come up. The level decides how hard they are. Twenty-four hours is about five months at ten minutes a day, so there is room for both.
+These choices decide *whose* voices come up. The level decides how hard they are. The 39.5 hours published now are about eight months at ten minutes a day, so there is room for both.
 
 ### 6. What you want to talk about
 

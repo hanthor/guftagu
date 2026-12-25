@@ -29,19 +29,21 @@ One session now takes in stages 1 and 2: five pictures to point at, four things 
 - The helper may know no English at all, so their introduction, tips, buttons and thanks are in Hindi or Urdu too, never in the app's language.
 - **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
 
-After each step the helper taps **knew it** or **not yet**. A step marked not yet comes back once, at the end. Only the first try counts towards what the learner knows.
+After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word or talking about a picture has only **Next**. A step marked not yet comes back once, at the end. Only the first try counts towards what the learner knows.
 
 ## Tips for the helper
 
-Shown when they matter, one at a time:
+One at a time, when a kind of step first comes up:
 
-- At the start: speak normally, not slowly word by word. Don't translate.
-- While waiting: let the learner guess.
-- After a slip: say the right form again, without pointing out the mistake.
+- Meeting a word: take it easy, with a smile.
+- Pointing: speak at a normal speed, not word by word. Don't translate.
+- Doing: give the learner time to think. After a slip, just say it again.
+- Naming: after a slip, don't stop the learner; say the right word yourself.
+- Talking: listen more than you speak. If the learner gets stuck, give one word.
 
 ## What is stored
 
-Nothing about the helper: no name, voice or recording, and nothing they said, beyond the day of the session. What the learner knew is about the learner, and may later feed what the app knows of each word, and Today.
+Nothing about the helper: no name, voice or recording, and nothing they said, beyond the day of the session. What the learner knew is about the learner. When a session is finished, it goes into what the app knows of each word, and so into what Today picks. The next session puts the pictures and commands they know least first.
 
 ## Still to do
 
