@@ -71,8 +71,8 @@ import kotlinx.coroutines.withContext
     val text = if (set.showUr && !(set.lean == "hi" && set.showHi) || word.hi.isEmpty()) word.ur else word.hi
     val app = remember(text) { env.phone.lookUp(text) }
     var failed by remember { mutableStateOf(false) }
-    // With No English on, the dictionary is in Hindi or Urdu too.
-    val page = "https://" + (if (!set.urduOnly) "en" else if (text == word.ur) "ur" else "hi") + ".wiktionary.org/wiki/" + encoded(text)
+    // With No English on, the dictionary is in the language of the word too.
+    val page = "https://" + (if (!set.urduOnly) "en" else if (text != word.ur) "hi" else if (text.any(Bengali::has)) "bn" else "ur") + ".wiktionary.org/wiki/" + encoded(text)
     fun go(open: () -> Unit) { env.speaker.stop(); env.clips.stop(); failed = runCatching(open).isFailure }
     Text(tr("Look it up"), style = MaterialTheme.typography.titleMedium)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

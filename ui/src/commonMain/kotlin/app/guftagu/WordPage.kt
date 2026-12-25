@@ -113,7 +113,7 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
             if (hi.isNotEmpty() || near.isNotEmpty()) Panel {
                 if (hi.isNotEmpty()) {
                     Text(tr("Its other forms"), style = MaterialTheme.typography.titleMedium)
-                    if (s.settings.showUr && ur.isNotEmpty()) Urdu(ur.joinToString("، "), 19, Modifier.fillMaxWidth())
+                    if (s.settings.showUr && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth())
                     if (s.settings.showHi) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge)
                     if (s.settings.roman) Text(hi.joinToString(", ") { Roman.of(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
