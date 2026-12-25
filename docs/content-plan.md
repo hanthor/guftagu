@@ -184,14 +184,15 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 **Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
 
-The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then it needs only `voices.txt`, `times.txt`, `pace.txt`, `common.txt`, `doubts.txt` and `dictionary/words.tsv`. Only made-up test data does so far. Before a real Bengali or Punjabi one ships, it needs:
+The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. That is not enough to run the app. Only made-up test data does so far. Before a real Bengali or Punjabi one ships, it needs:
 
 - IndicVoices recordings, harvested and checked.
 - Word help.
 - Levels.
 - A way for its own script to fit the Urdu, Devanagari and roman places each line has now. Word lists, word help and search also read only Urdu script and Devanagari.
 - Phone voices.
-- A way for a learner to choose the language. The screens also still expect a course.
+- A way for a learner to choose the language.
+- Screens that manage without a course. They still expect one, and read more files: the Library draws from `art.txt`, the making exercise reads `make.txt`, and the Android and iPhone apps load `urdu.txt`, the app's own words in Urdu and Hindi. The web build also reads every course file.
 
 ## Marking each word
 

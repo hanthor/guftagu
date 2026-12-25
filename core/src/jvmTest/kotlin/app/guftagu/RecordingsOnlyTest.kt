@@ -42,4 +42,13 @@ class RecordingsOnlyTest {
         val missing = assertFailsWith<IllegalStateException> { Content { if (it == "course.txt") error("no $it") else testFiles.getValue(it) } }
         assertEquals("no course.txt", missing.message)
     }
+
+    /** Lessons are read only for the scripts the settings list, so the other script's file isn't needed. */
+    @Test fun aCourseInOneScriptLoadsOnlyItsLessons() {
+        mapOf(Script.DEVANAGARI to "script.txt", Script.NASTALIQ to "devanagari.txt").forEach { (script, other) ->
+            val settings = testFiles.getValue("language.txt").replace("scripts | script | deva", "scripts | ${script.id}")
+            val lessons = Content { if (it == other) error("no $it") else if (it == "language.txt") settings else testFiles.getValue(it) }.lessons
+            assertEquals(setOf(script), lessons.filterValues { it.isNotEmpty() }.keys)
+        }
+    }
 }
