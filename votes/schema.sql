@@ -3,6 +3,16 @@
 -- The recordings that can be voted on, from known.sql. [built] ones come with the app, were checked by hand, and are never hidden by votes.
 CREATE TABLE IF NOT EXISTS recordings (id TEXT PRIMARY KEY, built INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID;
 
+-- Where each recording starts on the scale of difficulty, from its words, speed and clearness; see src/scale.js. From known.sql.
+CREATE TABLE IF NOT EXISTS measured (recording TEXT PRIMARY KEY, start REAL NOT NULL) WITHOUT ROWID;
+
+-- Only used while the scale is being worked out, and empty otherwise.
+CREATE TABLE IF NOT EXISTS able (phone TEXT PRIMARY KEY, start REAL NOT NULL, at REAL NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS scale (recording TEXT PRIMARY KEY, start REAL NOT NULL, at REAL NOT NULL) WITHOUT ROWID;
+
+-- What came out, worked out at most once a day.
+CREATE TABLE IF NOT EXISTS fitted (one INTEGER PRIMARY KEY CHECK (one = 1), day INTEGER NOT NULL, body TEXT NOT NULL);
+
 -- What the owner decided after listening. It beats any number of votes. 'keep' never hides a recording, 'hide' always does.
 CREATE TABLE IF NOT EXISTS checked (recording TEXT PRIMARY KEY, verdict TEXT NOT NULL CHECK (verdict IN ('keep', 'hide'))) WITHOUT ROWID;
 
@@ -23,3 +33,6 @@ CREATE TABLE IF NOT EXISTS days (day INTEGER PRIMARY KEY, phones INTEGER NOT NUL
 
 -- The public summary, worked out at most once an hour.
 CREATE TABLE IF NOT EXISTS summary (one INTEGER PRIMARY KEY CHECK (one = 1), hour INTEGER NOT NULL, body TEXT NOT NULL);
+
+-- For going through what was said of each recording.
+CREATE INDEX IF NOT EXISTS heard ON votes (recording, phone);

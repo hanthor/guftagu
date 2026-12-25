@@ -6,6 +6,8 @@
  *   GET  /summary  counts for each recording, and the ones set aside
  */
 
+import { fit } from './scale.js';
+
 const FELT = ['easy', 'right', 'hard'];
 const SOUNDED = ['talking', 'stiff', 'read'];
 const FAULTS = ['read', 'slow', 'sound', 'words', 'cut', 'unsuitable'];
@@ -122,7 +124,24 @@ async function forget(request, env) {
   return json({ deleted: true });
 }
 
+/** How much harder, or easier if below 0, learners found each recording than it was measured to be, in hundredths; and how many heard it. Once a day. */
+async function difficulty(env) {
+  const kept = await env.DB.prepare('SELECT day, body FROM fitted WHERE one = 1').first();
+  if (kept?.day === today()) return JSON.parse(kept.body);
+  let found = kept ? JSON.parse(kept.body) : {};
+  try {
+    const steps = fit(env.DB, today(), AGREE); const rows = (await env.DB.batch(steps)).at(-3).results;
+    const odd = rows.filter((r) => r.n >= 8 && r.odd > 1.8).map((r) => r.recording);
+    if (odd.length) console.warn(JSON.stringify({ message: 'answers that do not follow ability; listen to these', odd: odd.slice(0, 20) }));
+    found = Object.fromEntries(rows.map((r) => [r.recording, [Math.round(r.moved * 100), r.n]]));
+  } catch (e) { console.error(JSON.stringify({ message: 'scale failed', error: e instanceof Error ? e.message : String(e) })); }
+  // Kept even after a failure, so that it is tried once a day and the totals still go out.
+  await env.DB.prepare('INSERT INTO fitted (one, day, body) VALUES (1, ?1, ?2) ON CONFLICT (one) DO UPDATE SET day = ?1, body = ?2').bind(today(), JSON.stringify(found)).run();
+  return found;
+}
+
 async function summarise(env) {
+  const hard = await difficulty(env);
   const [said, voted, chosen, size] = await env.DB.batch([
     env.DB.prepare(`SELECT recording, ${[...SOUNDED.map((s) => `SUM(sounded = '${s}')`), ...FELT.map((f) => `SUM(felt = '${f}')`)].map((c, i) => `COALESCE(${c}, 0) AS c${i}`).join(', ')}
       FROM votes GROUP BY recording HAVING COUNT(*) >= ${AGREE} ORDER BY recording`),
@@ -140,6 +159,7 @@ async function summarise(env) {
     format: 1,
     hidden: [...new Set([...chosen.results, ...voted.results.slice(0, most)].map((r) => r.recording))].sort(),
     said: Object.fromEntries(said.results.map(({ recording, ...c }) => [recording, Object.values(c)])),
+    hard,
   });
 }
 

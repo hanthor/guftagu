@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
@@ -32,7 +32,7 @@ const nextDay = () => db.batch(['UPDATE phones SET first = first - 1, day = day 
 const rows = async (t) => (await db.prepare(`SELECT COUNT(*) AS n FROM ${t}`).first()).n;
 
 test('the known recordings are the published ones and the app\'s own', async () => {
-  assert.equal(await rows('recordings'), file('known.sql').match(/^\('/gm).length); assert.ok(ids.length > 1000);
+  assert.equal(await rows('recordings'), file('known.sql').match(/^\('[^']+', [01]\)/gm).length); assert.ok(ids.length > 1000);
   assert.equal((await db.prepare('SELECT COUNT(*) AS n FROM recordings WHERE built = 1').first()).n, 14);
 });
 
@@ -95,7 +95,7 @@ test('counts are shown once three have voted, and nothing about anyone', async (
   const p = [phone(), phone(), phone()];
   await send(p[0], [vote(ids[0], { sounded: 'talking', felt: 'hard' }), vote(ids[1], { sounded: 'read' })]); await send(p[1], [vote(ids[0], { sounded: 'talking' })]);
   assert.deepEqual((await fresh()).said, {}); await send(p[2], [vote(ids[0], { sounded: 'stiff', felt: 'easy' })]);
-  const s = await fresh(); assert.deepEqual(s, { format: 1, hidden: [], said: { [ids[0]]: [2, 1, 0, 1, 0, 1] } });
+  const s = await fresh(); assert.deepEqual(s, { format: 1, hidden: [], said: { [ids[0]]: [2, 1, 0, 1, 0, 1] }, hard: {} });
 });
 
 test('the summary is worked out once an hour', async () => {
