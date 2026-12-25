@@ -1,14 +1,22 @@
 package app.guftagu
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.platform.Font
+import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import java.io.File
@@ -25,7 +33,11 @@ class RecordingsOnlyScreensTest {
     /** Made-up words, so that there are enough for the app to say which are being learnt. */
     private val more = (1..3000).joinToString("") { "لفظ$it\n" }
     /** Throws for a file that isn't there, as the phones' readers do. */
-    private fun read(name: String) = bn.resolve(name).readText() + when (name) { "voices.txt" -> short; "common.txt" -> more; else -> "" }
+    private fun read(name: String) = bn.resolve(name).readText() + when (name) { "voices.txt" -> short; "common.txt" -> more; "dictionary/words.tsv" -> entries; else -> "" }
+    /** More of the dictionary, for one test. */
+    private var entries = ""
+    private val opened = mutableListOf<String>()
+    private val links = object : UriHandler { override fun openUri(uri: String) { opened += uri } }
     private var speaker: Speaking = Mute
     private var downloads: Downloading = NoDownloads
     private val font = { name: String -> app.resolve("res/font/$name.ttf") }
@@ -35,13 +47,12 @@ class RecordingsOnlyScreensTest {
     private val store = Store(null, { day }) {}
     private lateinit var env: Env
 
+    private fun make(back: () -> Unit) = Env(Content(::read), store, speaker, Deaf, NoTape, NoClips, downloads, Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }, NoPost, FakePhone(),
+        lazy { Dictionary(read("dictionary/words.tsv")) }, { it() }, back).also { env = it }
     private fun ComposeUiTest.open() = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f)) {
             Box(Modifier.requiredSize(360.dp, 800.dp)) {
-                Practice(Words(""), fonts, null, {}, { error("there are no reminders without a course") }) { back ->
-                    Env(Content(::read), store, speaker, Deaf, NoTape, NoClips, downloads, Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }, NoPost, FakePhone(),
-                        lazy { Dictionary(read("dictionary/words.tsv")) }, { it() }, back).also { env = it }
-                }
+                Practice(Words(""), fonts, null, {}, { error("there are no reminders without a course") }) { make(it) }
             }
         }
     }
@@ -167,5 +178,54 @@ class RecordingsOnlyScreensTest {
         onNodeWithText("How was it?").assertExists()
         // Only a course's list for the day brings a recording back.
         absent("Hear it again?", "In 2 days", "Next week")
+    }
+
+    private fun ComposeUiTest.layout(text: String): TextLayoutResult {
+        val out = mutableListOf<TextLayoutResult>()
+        onAllNodesWithText(text, useUnmergedTree = true).onFirst().performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(out) }
+        return out.single()
+    }
+    /** Left to right in the phone's own letters, whatever Bengali font it has, from the left edge. */
+    private fun assertBengali(laid: TextLayoutResult) {
+        val style = laid.layoutInput.style
+        assertEquals(ResolvedTextDirection.Ltr, laid.getParagraphDirection(0))
+        assertEquals(TextDirection.Ltr, style.textDirection)
+        assertEquals(FontFamily.Default, style.fontFamily)
+        assertEquals(style.fontSize.value * 1.5f, style.lineHeight.value, 0.01f)
+        assertEquals(0f, laid.getLineLeft(0), 1f)
+    }
+
+    @Test fun `a Bengali line is drawn left to right and not in Nastaliq`() = runComposeUiTest {
+        open()
+        tap("Test recording")
+        tap("Skip ahead"); tap("Build it up"); tap("I followed that")
+        assertBengali(layout("এটা বড় পরীক্ষা।"))
+    }
+
+    @Test fun `a Bengali line stays on the left where the screen runs right to left`() = runComposeUiTest {
+        // Only the first script shown, and No English from a restored backup: the app then runs right to left.
+        store.update { it.copy(urduOnly = true, showHi = false) }
+        open()
+        tap("Test recording")
+        tap("Skip ahead"); tap("Build it up"); tap("I followed that")
+        assertBengali(layout("এটা বড় পরীক্ষা।"))
+    }
+
+    @Test fun `a word's other forms in Bengali are parted by an ordinary comma`() = runComposeUiTest {
+        // The forms are listed only for a word that has some in Devanagari too.
+        entries = "\nছোট\t\tchhoto\tadj#small~छोटो~ছোটো ছোটটা\t\t\n"
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("ছোট"); waitForIdle()
+        tap("chhoto")
+        onNodeWithText("ছোটো, ছোটটা").assertExists()
+    }
+
+    @Test fun `with No English a Bengali word is looked up in the Bengali Wiktionary`() = runComposeUiTest {
+        store.update { it.copy(urduOnly = true, showHi = false) }
+        // By itself: a word's page is a window of its own, which brings its own way of opening links.
+        setContent { CompositionLocalProvider(LocalUriHandler provides links, LocalTongue provides Tongue(Words(""), true, false)) { Column { LookUp(remember { make {} }, Line("পরীক্ষা", "", "", "")) } } }
+        tap("On Wiktionary")
+        assertTrue(opened.single().startsWith("https://bn.wiktionary.org/wiki/"), opened.single())
     }
 }

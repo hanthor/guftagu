@@ -149,11 +149,15 @@ val LocalSaid = compositionLocalOf<Example?> { null }
         labelLarge = base.labelLarge.m().copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), labelMedium = base.labelMedium.m(), labelSmall = base.labelSmall.m())) { CompositionLocalProvider(LocalFonts provides fonts, content = content) }
 }
 
-/** Nastaliq slopes steeply and needs far more line height than Latin text. */
+/** The first script of a line: Urdu, or Bengali where a language writes that. Nastaliq slopes steeply and needs far more line height than other text. */
 @Composable fun Urdu(text: String, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start) = Urdu(AnnotatedString(text), size, modifier, color, align)
-@Composable fun Urdu(text: AnnotatedString, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start, onLayout: (TextLayoutResult) -> Unit = {}) =
-    Text(text, modifier, color = color, onTextLayout = onLayout, style = TextStyle(fontFamily = Nastaliq, fontSize = size.sp, lineHeight = (size * 2.15).sp,
-        textDirection = TextDirection.Rtl, textAlign = align, color = LocalContentColor.current))
+@Composable fun Urdu(text: AnnotatedString, size: Int = 24, modifier: Modifier = Modifier, color: Color = Color.Unspecified, align: TextAlign = TextAlign.Start, onLayout: (TextLayoutResult) -> Unit = {}){
+    val bengali = text.any(Bengali::has)
+    // Bengali keeps to the left when the screen runs right to left. Its typeface is the phone's own.
+    Text(text, modifier, color = color, onTextLayout = onLayout, style = TextStyle(fontFamily = if (bengali) FontFamily.Default else Nastaliq, fontSize = size.sp, lineHeight = (size * if (bengali) 1.5 else 2.15).sp,
+        textDirection = if (bengali) TextDirection.Ltr else TextDirection.Rtl,
+        textAlign = if (bengali && align == TextAlign.Start) TextAlign.Left else align, color = LocalContentColor.current))
+}
 
 /** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in. */
 @Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?): Modifier {
