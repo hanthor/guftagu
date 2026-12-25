@@ -1,0 +1,6 @@
+# This folder's language. key | value | more values
+name | Urdu and Hindi
+parts | recordings | course
+scripts | script | deva
+voices | ur-IN | ur-PK | hi-IN
+places | Lucknow | Delhi | Hyderabad | Uttar Pradesh | Bihar | Madhya Pradesh | Maharashtra | Rajasthan

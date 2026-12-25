@@ -8,7 +8,7 @@ Letters are kept with every shape they take when joined, so text looks the same 
 import glob, os, sys
 from fontTools import subset
 HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.join(HERE, '../app/src/main')
-texts = glob.glob(f'{APP}/assets/*.txt') + [f'{HERE}/../library/titles.txt', f'{HERE}/../library/catalog.json'] + glob.glob(os.path.join(sys.argv[1], '*/clips.txt') if len(sys.argv) > 1 else '')
+texts = glob.glob(f'{APP}/assets/languages/ur/*.txt') + [f'{HERE}/../library/titles.txt', f'{HERE}/../library/catalog.json'] + glob.glob(os.path.join(sys.argv[1], '*/clips.txt') if len(sys.argv) > 1 else '')
 used = {ord(c) for f in texts for c in open(f, encoding='utf8').read()}
 arabic = {c for c in used if 0x600 <= c <= 0x6ff} | {ord(c) for c in 'ءآأؤئابپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوہھۂۃیےۓ۔،؛؟۰۱۲۳۴۵۶۷۸۹ًٌٍَُِّْٰٓٔ'}
 latin = set(range(0x20, 0x7f)) | {ord(c) for c in ' ·–—‘’“”„…«»×°éèāīūñṭḍṛṇśṣ≈→←✓'} | {c for c in used if 0xa0 <= c < 0x250 or 0x2000 <= c < 0x2070}

@@ -1,5 +1,7 @@
 import os, re
 
+import pytest
+
 import dictionary as d
 
 FILE = os.path.join(d.ASSETS, 'dictionary/words.tsv')
@@ -54,4 +56,48 @@ def test_rude_meanings_are_labelled():
 
 def test_own_entries_are_few_and_marked():
     own = [r for r in BOOK.rows if r[3][0][0][0] == '*']
-    assert 0 < len(own) < 200
+    assert 0 < len(own) < 340
+
+
+def test_the_apps_own_texts_are_covered(tmp_path):
+    """Whoever taps a word in a story should find it. What is left in the longer stories is names."""
+    texts = d.texts(str(tmp_path))
+    assert set(texts) == set(d.OWN)
+    for name, words in texts.items():
+        found = sum(n for w, n in words.items() if BOOK.find(*w)) / sum(words.values())
+        assert found >= (.97 if name == 'tales' else .99), (name, found, [w for w in words if not BOOK.find(*w)])
+
+
+def test_words_of_the_stories_mean_what_they_mean_there():
+    for u, h, head, english in (('ٹھیلے', 'ठेले', 'ठेला', 'cart'), ('چھاتے', 'छाते', 'छाता', 'umbrella'), ('چارہ', 'चारा', 'चारा', 'fodder'), ('غائب', 'ग़ायब', 'ग़ायब', 'gone'), ('گلابی', 'गुलाबी', 'गुलाबी', 'pink'),
+                                ('شاہی', 'शाही', 'शाही', 'royal'), ('ٹوٹی', 'टूटी', 'टूटना', 'break'), ('چڑیاں', 'चिड़ियाँ', 'चिड़िया', 'bird'), ('رائے', 'राय', 'राय', 'opinion'), ('کس نے', 'किसने', 'कौन', 'who')):
+        got = meaning(u, h); assert got[0] == head and english in got[1], (h, got)
+
+
+def test_headwords_are_written_with_their_hamza():
+    heads = {r[1]: r[0] for r in BOOK.rows}
+    assert heads['ड्राइवर'] == 'ڈرائیور' and heads['लाइन'] == 'لائن'
+
+
+def test_a_verb_of_our_own_has_its_forms():
+    ur, hi = d.conjugate('منڈرانا', 'मंडराना')
+    assert 'मंडराता' in hi and 'मंडराए' in hi and 'منڈراتا' in ur
+    assert meaning('منڈراتے', 'मंडराते')[0] == 'मंडराना'
+
+
+def test_only_checked_entries_of_our_own_lose_their_mark(tmp_path, monkeypatch):
+    (tmp_path / 'dictionary.txt').write_text('loan | کیش | कैश | cash\nloan | ڈیل | डील | deal | checked\n'
+                                             'gap | دھم | धम | intj | thud\ngap | مو | मू | intj | moo | checked\n', encoding='utf8')
+    monkeypatch.setattr(d, 'HERE', str(tmp_path))
+    chosen = d.choices(); entries = []
+    d.add_ours(entries, {}, chosen)
+    best = d.weigh(entries, {})[1]
+    d.write(entries, best, {}, chosen, {}, str(tmp_path / 'words.tsv'))
+    got = {r[1]: (r[3][0][0], r[3][0][1]) for r in d.Book(str(tmp_path / 'words.tsv')).rows}
+    assert got == {'कैश': ('*loan', 'cash'), 'डील': ('loan', 'deal'), 'धम': ('*intj', 'thud'), 'मू': ('intj', 'moo')}
+
+
+def test_a_mistyped_mark_stops_the_build(tmp_path):
+    for row in (['کیش', 'कैश', 'cash', 'cheked'], ['کیش', 'कैश', 'cash', 'checked', 'checked']):
+        with pytest.raises(SystemExit):
+            d.add_ours([], {}, {**{k: [] for k in ('drop', 'mean', 'not', 'form', 'gap')}, 'loan': [row]})

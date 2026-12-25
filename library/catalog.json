@@ -1,6 +1,20 @@
 {
  "packs": [
   {
+   "id": "bihar-6",
+   "title": "Bihar",
+   "version": 1,
+   "clips": 19,
+   "minutes": 25,
+   "bytes": 5365460,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/bihar-6-v1.zip",
+   "sha256": "1807d016306696dca04c303aa0b6a0a6fb4ef0125e8cabbeca21a95355333959",
+   "from": {
+    "Purnia": 12,
+    "Saharsa": 7
+   }
+  },
+  {
    "id": "bihar-calls-5",
    "title": "Bihar",
    "version": 1,
@@ -33,6 +47,21 @@
    }
   },
   {
+   "id": "bihar-hindi-6",
+   "title": "Bihar",
+   "version": 1,
+   "clips": 11,
+   "minutes": 18,
+   "bytes": 3829473,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/bihar-hindi-6-v1.zip",
+   "sha256": "a0513bc86dc54f41a73c17f9931b13c78d3b412a9809da1bfe905cedbd31b493",
+   "from": {
+    "Muzaffarpur": 5,
+    "Samastipur": 4,
+    "Begusarai": 2
+   }
+  },
+  {
    "id": "bihar-hindi-calls-5",
    "title": "Bihar",
    "version": 1,
@@ -48,6 +77,20 @@
     "Begusarai": 8,
     "Madhepura": 3,
     "Darbhanga": 3
+   }
+  },
+  {
+   "id": "bihar-hindi-formal-6",
+   "title": "Bihar",
+   "version": 1,
+   "clips": 2,
+   "minutes": 2,
+   "bytes": 503590,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/bihar-hindi-formal-6-v1.zip",
+   "sha256": "e4b2adec0f574874f95714b2eb0b11f3976168bd8ef936dba7c7cfee7a467945",
+   "from": {
+    "Muzaffarpur": 1,
+    "Begusarai": 1
    }
   },
   {
@@ -81,6 +124,23 @@
    "from": {
     "Central Delhi": 33,
     "South Delhi": 27
+   }
+  },
+  {
+   "id": "delhi-6",
+   "title": "Delhi",
+   "version": 1,
+   "clips": 84,
+   "minutes": 75,
+   "bytes": 15844057,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/delhi-6-v1.zip",
+   "sha256": "7711b549453ffb3b0fdbcb3e217477fd91b7f4cbf5ca4f3a09a842f8334d8bfb",
+   "from": {
+    "Central Delhi": 42,
+    "South Delhi": 27,
+    "East Delhi": 10,
+    "North West Delhi": 3,
+    "North East Delhi": 2
    }
   },
   {
@@ -144,6 +204,19 @@
     "North East Delhi": 5,
     "East Delhi": 3,
     "North West Delhi": 1
+   }
+  },
+  {
+   "id": "hyderabad-6",
+   "title": "Hyderabad",
+   "version": 1,
+   "clips": 26,
+   "minutes": 22,
+   "bytes": 4637141,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/hyderabad-6-v1.zip",
+   "sha256": "496235d412d31ad21eaa85473e6dd0ea4891da23f3ed3eb8a19b706511f5d182",
+   "from": {
+    "Hyderabad": 26
    }
   },
   {
@@ -212,6 +285,19 @@
    }
   },
   {
+   "id": "lucknow-6",
+   "title": "Lucknow",
+   "version": 1,
+   "clips": 34,
+   "minutes": 39,
+   "bytes": 8358680,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/lucknow-6-v1.zip",
+   "sha256": "504c9201d4605948fd8c51b854f2eee9992bef295f33e017677f5866528f915d",
+   "from": {
+    "Lucknow": 34
+   }
+  },
+  {
    "id": "lucknow-calls-5",
    "title": "Lucknow",
    "version": 1,
@@ -277,6 +363,23 @@
    }
   },
   {
+   "id": "madhya-pradesh-hindi-6",
+   "title": "Madhya Pradesh",
+   "version": 1,
+   "clips": 7,
+   "minutes": 8,
+   "bytes": 1727984,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/madhya-pradesh-hindi-6-v1.zip",
+   "sha256": "43bc4c71611a0ff370123d5d341b7cb5dc00df4eb433bc874cb05fcb566724e9",
+   "from": {
+    "Bhopal": 2,
+    "Ujjain": 2,
+    "Betul": 1,
+    "Gwalior": 1,
+    "Seoni": 1
+   }
+  },
+  {
    "id": "madhya-pradesh-hindi-calls-5",
    "title": "Madhya Pradesh",
    "version": 1,
@@ -324,6 +427,37 @@
    }
   },
   {
+   "id": "madhya-pradesh-hindi-formal-6",
+   "title": "Madhya Pradesh",
+   "version": 1,
+   "clips": 10,
+   "minutes": 12,
+   "bytes": 2584992,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/madhya-pradesh-hindi-formal-6-v1.zip",
+   "sha256": "a851f4a36b069bd578ac5fe65c9d0c6ff7ab1ae9605472f258bd5c15ac8cb31d",
+   "from": {
+    "Bhopal": 4,
+    "Jabalpur": 2,
+    "Balaghat": 1,
+    "Gwalior": 1,
+    "Ujjain": 1,
+    "Betul": 1
+   }
+  },
+  {
+   "id": "maharashtra-6",
+   "title": "Maharashtra",
+   "version": 1,
+   "clips": 7,
+   "minutes": 7,
+   "bytes": 1507561,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/maharashtra-6-v1.zip",
+   "sha256": "6d776e3d6bb0b1730b65bec7d620e4edf13aa82f5155e8f76b5cb708988b55bd",
+   "from": {
+    "Nashik": 7
+   }
+  },
+  {
    "id": "maharashtra-calls-5",
    "title": "Maharashtra",
    "version": 1,
@@ -347,6 +481,22 @@
    "sha256": "fd0e160c5ca88c024f1504aca65fc7b8b0888e37ff09f962d30f81d4ad7f90ea",
    "from": {
     "Nashik": 19
+   }
+  },
+  {
+   "id": "rajasthan-hindi-6",
+   "title": "Rajasthan",
+   "version": 1,
+   "clips": 13,
+   "minutes": 14,
+   "bytes": 2926998,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/rajasthan-hindi-6-v1.zip",
+   "sha256": "fb9c86f929bd7840420fab43a6bc553e830f7814f604a2edb54ebe5acd15fb4e",
+   "from": {
+    "Karauli": 5,
+    "Jodhpur": 5,
+    "Jaipur": 2,
+    "Bharatpur": 1
    }
   },
   {
@@ -382,6 +532,22 @@
    }
   },
   {
+   "id": "rajasthan-hindi-formal-6",
+   "title": "Rajasthan",
+   "version": 1,
+   "clips": 9,
+   "minutes": 10,
+   "bytes": 2148340,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/rajasthan-hindi-formal-6-v1.zip",
+   "sha256": "06016d1b4a68bab3d2fe3807c15b5147ad92b0b916e1598d55031cfe010e690e",
+   "from": {
+    "Jaipur": 4,
+    "Karauli": 2,
+    "Jodhpur": 2,
+    "Bharatpur": 1
+   }
+  },
+  {
    "id": "uttar-pradesh-3-1",
    "title": "Uttar Pradesh",
    "version": 3,
@@ -409,6 +575,27 @@
    "from": {
     "Aligarh": 3,
     "Gautam Buddha Nagar": 2
+   }
+  },
+  {
+   "id": "uttar-pradesh-6",
+   "title": "Uttar Pradesh",
+   "version": 1,
+   "clips": 107,
+   "minutes": 92,
+   "bytes": 19593271,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-6-v1.zip",
+   "sha256": "777f863841a6e81788131242175aed0284ff9922d97e361506787e0e8beede04",
+   "from": {
+    "Shahjahanpur": 23,
+    "Gautam Buddha Nagar": 22,
+    "Ghaziabad": 21,
+    "Balrampur": 10,
+    "Aligarh": 10,
+    "Rampur": 8,
+    "Siddharthnagar": 6,
+    "Saharanpur": 4,
+    "Mau": 3
    }
   },
   {
@@ -470,6 +657,26 @@
    }
   },
   {
+   "id": "uttar-pradesh-hindi-6",
+   "title": "Uttar Pradesh",
+   "version": 1,
+   "clips": 81,
+   "minutes": 106,
+   "bytes": 22388255,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-6-v1.zip",
+   "sha256": "6705350bdd3d747c0dbaf8953b30534824b48bc40001e5ab9a817362b81847d1",
+   "from": {
+    "Prayagraj": 15,
+    "Jaunpur": 14,
+    "Chandauli": 13,
+    "Sonbhadra": 11,
+    "Varanasi": 10,
+    "Ghazipur": 10,
+    "Bhadohi": 6,
+    "Mirzapur": 2
+   }
+  },
+  {
    "id": "uttar-pradesh-hindi-calls-5",
    "title": "Uttar Pradesh",
    "version": 1,
@@ -510,6 +717,25 @@
     "Mau": 8,
     "Mirzapur": 7,
     "Azamgarh": 3
+   }
+  },
+  {
+   "id": "uttar-pradesh-hindi-formal-6",
+   "title": "Uttar Pradesh",
+   "version": 1,
+   "clips": 22,
+   "minutes": 24,
+   "bytes": 5087001,
+   "url": "https://github.com/hanthor/guftagu/releases/download/library/uttar-pradesh-hindi-formal-6-v1.zip",
+   "sha256": "ddda4604661cb0bec5dd9a7792394cf793a439a7f71c0e63c1b636bebe38f89d",
+   "from": {
+    "Sonbhadra": 8,
+    "Ghazipur": 6,
+    "Varanasi": 3,
+    "Jaunpur": 2,
+    "Prayagraj": 1,
+    "Bhadohi": 1,
+    "Chandauli": 1
    }
   },
   {
@@ -566,8 +792,8 @@
   }
  ],
  "titles": {
-  "version": 4,
+  "version": 5,
   "url": "titles.txt",
-  "sha256": "45b281e34949130a80a3771748fa735d82787c60566a28b0c71068e4c661d85f"
+  "sha256": "ed8f95d69765c77239b0177285faa2cd34c13a9190d093ab8073d768b9993b3b"
  }
 }

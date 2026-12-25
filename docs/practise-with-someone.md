@@ -1,0 +1,52 @@
+# Practise with someone: a learner, a helper and one phone
+
+Decision record for [issue 129](https://github.com/hanthor/guftagu/issues/129). Stages 1 and 2 are in the app from 1.27: `Together.kt` chooses the steps and `TogetherScreen.kt` shows them.
+
+## The decision
+
+Add a mode in which the app leads a learner and a native speaker beside them (a tutor, a partner, a relative) through a session. It works without a connection, on one phone.
+
+**Against "Ask someone about their life".** That card is for someone who already converses: one opening question, then the talk is theirs. It stays as it is. This mode is for earlier on, when the learner can't yet hold that talk and the helper doesn't know how to teach.
+
+**Against leaving out object games and command drills.** [Learning from people](learning-from-people.md) left them out because the learner it describes already talks, and they are too easy for that learner. That still holds there: Today and the course don't push this mode on them. It is for a learner who can't yet: Today offers it at the first two levels, and it is never assigned. We add no silent period as a rule: the learner needn't speak in stage 1, and may.
+
+## The stages
+
+The plan has four stages.
+
+1. **Point and do.** The helper names a picture or gives a simple command. The learner points or does it, without having to speak.
+2. **Describe pictures together.**
+3. **Retell a story from pictures.**
+4. **Stories from the helper's own life.**
+
+One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name and two to talk about.
+
+**A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
+
+## Two sides to each step
+
+- **Helper:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.
+- The helper may know no English at all, so their introduction, tips, buttons and thanks are in Hindi or Urdu too, never in the app's language.
+- **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
+
+After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word or talking about a picture has only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
+
+## Tips for the helper
+
+One at a time, each time the kind of step changes:
+
+- Meeting a word: take it easy, with a smile.
+- Pointing: speak at a normal speed, not word by word. Don't translate.
+- Doing: give the learner time to think. After a slip, just say it again.
+- Naming: after a slip, don't stop the learner; say the right word yourself.
+- Talking: listen more than you speak. If the learner gets stuck, give one word.
+
+## What is stored
+
+Nothing about the helper: no name, voice or recording, and nothing they said, beyond the day of the session. What the learner knew is about the learner. When a session is finished, it goes into what the app knows of each word, and so into what Today picks. The next session puts the pictures and commands they know least first.
+
+Only words on the app's [common-word list](../app/src/main/assets/common.txt) are remembered. These aren't on it: دروازہ (door), پتنگ (kite), تالی (clap), کان (ear) and ہنسنا (laugh). So nothing is kept for the door and kite pictures, or the door, clap, ear and laugh commands. However well the learner knows them, the next session ranks them as never met: after those marked not yet, and before those known.
+
+## Still to do
+
+Stages 3 and 4; more pictures. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.

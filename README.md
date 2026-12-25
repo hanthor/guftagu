@@ -10,19 +10,21 @@ Offline Android app for zabaan as people really speak it, in Lucknow and beyond:
 
 Both install the same signed app, so you can switch between them and keep your progress.
 
-**On an iPhone or a laptop:** a small [web version](web/README.md) is being built. It isn't online yet. An [iPhone app](docs/iphone-epic.md) is being built too, and isn't out yet.
+**On an iPhone or a laptop:** there is a small [web version](https://guftagu-web.trogdor30001.workers.dev), with nothing to install ([how it's made](web/README.md)). An [iPhone app](docs/iphone-epic.md) is being built too, and isn't out yet.
 
 ## What's in it
 
-**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then has one button that leads through the day: recall, a reading lesson, a real recording, a conversation and a story, each at your level. Your ratings move the level, and a sentence says why today's recording was chosen.
+**The start** asks your level, what you can read, whether you lean towards Hindi or Urdu, which place you want to hear most, and your interests. **Today** then puts together a few things to do, chosen for that learner and that day: what is about to be forgotten, a recording that fits, and kinds of practice they have not had lately. Each says why it is there and can be swapped for something else. Your ratings move the level, and a sentence says why today's recording was chosen.
 
-**The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today works through them in order. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
+**Picture books** are for the start, when you know little or nothing yet. A person reads each page while you look at its picture. Then you hear a page and find its picture, and only then you see the words. Today brings beginners a new one every few days, the easiest first. **Videos for beginners**, slow talk about what can be seen, are listed in order and play from YouTube. Where both come from: [docs/comprehensible-input.md](docs/comprehensible-input.md).
+
+**The course** has 13 units, each on one theme: receiving a guest, telling a story, food, the bazaar, disagreeing politely and so on. A unit brings together phrases, real recordings, a conversation, a story and something to speak about. Today draws on the unit you are in. The units are listed in one text file, and new recordings join by topic: see [docs/content-plan.md](docs/content-plan.md).
 
 **Real voices** is a ladder of 14 recordings of people from Lucknow talking unscripted, from 7 seconds to a two-and-a-half-minute phone call. Each one goes: listen with no text, answer questions, build it up in pieces that keep getting longer, then read along in Urdu, Devanagari, roman and English.
 
 **No English** (in the questions at the start and under Progress) removes every English and roman word from the app. Meanings are given in simpler Urdu, speaking cards ask you to say a plain sentence more beautifully, and the app itself switches to Devanagari or, with Devanagari off, to Urdu script.
 
-**The dictionary** has about 12,000 words and needs no connection. Look one up from the top of the Library, in Urdu script, in Devanagari, in roman however you spell it, or in English; forms such as *jaaenge* lead to their word. Or press and hold a word in a phrase, story or recording. Its page has the sound, what kind of word it is, real people saying it in whole sentences, lines from the stories and phrases, other words for it, and its forms. The meaning comes in steps: guess from a sentence, then another Urdu or Hindi word for it, then English, and you can go straight to the English. The meanings come from Wiktionary.
+**The dictionary** has about 12,000 words and needs no connection. Look one up from the top of the Library, in Urdu script, in Devanagari, in roman however you spell it, or in English; forms such as *jaaenge* lead to their word. Or press and hold a word in a phrase, story or recording. Its page has the sound, what kind of word it is, real people saying it in whole sentences, lines from the stories and phrases, other words for it, and its forms. The meaning comes in steps: guess from a sentence, then another Urdu or Hindi word for it, then English, and you can go straight to the English. The meanings come from Wiktionary, but for about 320 words it lacks, which were written for the app; their pages say that nobody has checked them yet.
 
 **My words** (in the Library) holds the words you keep from there. From the next day they come back in Recall, first in the line where you met them and later in someone else's. You guess, and then check: in simpler words, then in English. Meanings come from the app's own lists and the dictionary. For a word in neither the app says so, and you can write one or open the word in a dictionary app or on Wiktionary. Once you know a word, you make a sentence with it about your own life, and that brings it back from then on. Words share the day's new cards with the phrases, and take up to three in four of them.
 
@@ -30,7 +32,9 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **More recordings** come as packs. In the app, open Library, Real voices, Get more recordings, and take everything or choose places. You can also add a pack from a file there. The app goes online only when you open that page or have a download under way, or once a day on Wi-Fi if you turn on "Get new recordings by themselves", or to send votes if you turn those on. See [LIBRARY.md](LIBRARY.md) for sources, how to make packs and how to host them.
 
-**One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today every other day, and the Library lists every question your downloads can answer.
+**Practise with someone** (Library, Speaking): a learner and somebody who speaks the language share one phone. The helper needs no English and the learner may know nothing yet: they point at pictures, follow simple commands, name things and then talk. See [the plan](docs/practise-with-someone.md).
+
+**One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and the Library lists every question your downloads can answer.
 
 **Your listening shelf:** recordings you've finished play one after another while you walk or cook, recent ones most. They go on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
@@ -43,7 +47,9 @@ Both install the same signed app, so you can switch between them and keep your p
 **What stopped you?** When you open the text of a piece, you can say whether it was a new word, the speed or the meaning. Those places come back once, each with its own advice, before the longer pieces, and Progress shows what stops you most.
 
 **Poor recordings** can be hidden with a reason. Now and then the app asks whether someone was just talking or reading aloud, and offers fewer that sound read. If you turn on **Vote on the recordings** under Progress, your answers also help choose recordings for everyone. It is off until you say yes; [the privacy policy](docs/privacy.md) lists what is sent.
-**The Library** opens on a page of pictures, one for each part: real voices, conversations, stories, speaking, phrases, your words, and shows and videos. Under Real voices, every theme has its picture too. It opens each theme with about ten recordings that suit you, the easiest first. Each has a short title, says how hard it is for you and names a new word or two. All the others are one tap further, with a search by word or title in any script.
+**Search** is at the top of the Library: one box for words, recordings, stories and phrases, in any script or in English. Each recording found plays the line where the word is said.
+
+**The Library** opens on a page of pictures, one for each part: real voices, conversations, stories, speaking, phrases, your words, and shows and videos. Under Real voices, every theme has its picture too. Each theme lists all its recordings, the shortest first, with a search by word or title in any script. Each has a short title, says how hard it is for you and names a new word or two.
 
 **A teacher** introduces each kind of practice once, in everyday Urdu, whatever language is on screen, and starts each phrase, story and recording by itself. It uses the phone's own Hindi voice, or the Urdu one. Tap it at the top to hear an instruction again or turn it off. What it says is in `teacher.txt`. In conversations men and women have voices to match, set at the end of each heading in `dialogues.txt`, and each word is highlighted as it is read.
 
@@ -95,21 +101,31 @@ Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has n
 
 This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
 
+**Everything else goes online by itself too** when `main` changes:
+
+| What | How |
+|---|---|
+| New recordings | GitHub Actions (`packs.yml`) takes the packs that `library/catalog.json` lists from the `packs` branch and publishes them |
+| [Web version](web/README.md), [assistant server](agent/remote/README.md), [votes service](votes/README.md) | Cloudflare runs the `cloudflare.sh` in each folder, when something it uses has changed |
+
+If Cloudflare can't put one online, people keep the version before it, and `deployed.yml` opens an issue here. It closes the issue once that works again.
+
 The iPhone app isn't sent anywhere yet. [Sending it to TestFlight](docs/iphone-release.md) says what is ready and what is still needed.
 
 Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 
 ## Layout
 
-- `app/src/main/assets/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
-- `app/src/main/assets/tales.txt`: the longer stories, with who made each. `covers/` has their covers.
-- `app/src/main/assets/art.txt`: the Library's drawings. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
-- `app/src/main/assets/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
-- `app/src/main/assets/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
-- `app/src/main/assets/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
-- `app/src/main/assets/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
-- `tools/library/`: turns speech datasets into packs. `readaloud.py` lists recordings that look read aloud, for `app/src/main/assets/doubts.txt`.
-- `app/src/main/assets/dictionary/words.tsv`: the dictionary, under its own licence. It is generated: `python3 tools/library/dictionary.py` explains how. Correct it in `tools/library/dictionary.txt`, which holds the choices made by hand, and build again.
+- `app/src/main/assets/languages/ur/`: everything in one language; Urdu, with Hindi, is the only one. `language.txt` names its scripts, phone voices and the places its recordings are from, and a test checks them against the code.
+- `app/src/main/assets/languages/ur/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
+- `app/src/main/assets/languages/ur/tales.txt`: the longer stories, with who made each. `covers/` has their covers.
+- `app/src/main/assets/languages/ur/art.txt`: the Library's drawings. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
+- `app/src/main/assets/languages/ur/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
+- `app/src/main/assets/languages/ur/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
+- `app/src/main/assets/languages/ur/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.
+- `app/src/main/assets/languages/ur/urdu.txt`: `key | Urdu | Devanagari` for Urdu-only mode. The key is the English text, or a phrase id for its simpler wording. A test fails if any on-screen text has no entry.
+- `tools/library/`: turns speech datasets into packs. `readaloud.py` lists recordings that look read aloud, for `app/src/main/assets/languages/ur/doubts.txt`.
+- `app/src/main/assets/languages/ur/dictionary/words.tsv`: the dictionary, under its own licence. It is generated: `python3 tools/library/dictionary.py` explains how. Correct it in `tools/library/dictionary.txt`, which holds the choices made by hand and the words Wiktionary lacks, and build again. It counts the words of the app's stories, phrases and exercises as well as the recordings, so build it again when those change.
 - `library/`: the list of packs the app downloads, and `titles.txt`, the titles and tags of the recordings in them.
 - `votes/`: the optional voting service, a Cloudflare Worker. See [its README](votes/README.md).
 - `web/`: the small web version. See [its README](web/README.md).
@@ -126,7 +142,7 @@ The code and the lessons written for Guftagu are under the [MIT licence](LICENSE
 
 - Recordings and transcripts: [IndicVoices](https://huggingface.co/datasets/ai4bharat/IndicVoices) by AI4Bharat, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: cut to length, noise reduced, levels evened, two-sided call mixed to one track, compressed; transcripts lightly corrected; Devanagari, roman and English added.
 - Longer stories: 15 books from [Pratham Books' StoryWeaver](https://storyweaver.org.in), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), by way of [global-asp/pb-source](https://github.com/global-asp/pb-source). [Who wrote, translated and drew each](docs/story-credits.md). Changes: covers made smaller, Urdu script made from the Hindi, roman, questions and word lists added, some words made simpler, text cut into lines, quizzes, fact pages and a few remarks left out, English fitted to the Hindi.
-- Dictionary: adapted from [Wiktionary](https://en.wiktionary.org) by its contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), taken from the extracts at [kaikki.org](https://kaikki.org/dictionary/) made with Wiktextract (Tatu Ylonen, LREC 2022). The file `app/src/main/assets/dictionary/words.tsv` is under the same licence, not MIT: if you share a changed version of it, keep that licence and the credit. [What was changed](app/src/main/assets/dictionary/LICENSE.txt). Its few entries marked `*` are Guftagu's own and unchecked.
+- Dictionary: adapted from [Wiktionary](https://en.wiktionary.org) by its contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), taken from the extracts at [kaikki.org](https://kaikki.org/dictionary/) made with Wiktextract (Tatu Ylonen, LREC 2022). The file `app/src/main/assets/languages/ur/dictionary/words.tsv` is under the same licence, not MIT: if you share a changed version of it, keep that licence and the credit. [What was changed](app/src/main/assets/languages/ur/dictionary/LICENSE.txt). Its entries marked `*`, about 320, are Guftagu's own and unchecked.
 - Proverbs: from [Urdu Maxims, Proverbs, & Wise Idioms](https://urdu.la.utexas.edu/wp-content/uploads/sites/10/2022/12/Proverbs-Maxims-UT-Urdu-OER.pdf) by Gregory M. Bruce, University of Texas at Austin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Six are used, some in another common wording; the moments, translations and explanations are ours.
 - Fonts: Noto Nastaliq Urdu and Mukta, SIL Open Font License (see `licenses/`).
 - Pack Devanagari is generated with help from [Wiktionary](https://www.wiktionary.org) (via [kaikki.org](https://kaikki.org)), [OPUS](https://opus.nlpl.eu) and [Tatoeba](https://tatoeba.org). None of that data is included in the packs.

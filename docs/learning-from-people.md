@@ -1,6 +1,6 @@
 # Learning from people: what we take from the Growing Participator Approach and its relatives
 
-A plan, in order. It comes from reading Greg Thomson's guides to all six phases and about twenty related approaches. The guides are copyrighted, with informal copying allowed, so they aren't in this repository: the activities here are written in our own words, and the sources are linked.
+A plan, in order. The findings behind it, approach by approach, and the rules that follow from them are in [the specification](approaches.md). It comes from reading Greg Thomson's guides to all six phases and about twenty related approaches. The guides are copyrighted, with informal copying allowed, so they aren't in this repository: the activities here are written in our own words, and the sources are linked.
 
 **The honest limits.** We found no controlled study of the Growing Participator Approach, nor of its relatives LAMP, the Silent Way or Community Language Learning. The best-supported moves are plainer: hear several people on one topic, say something again after a correction, work out what stopped you. And Thomson is blunt that "a computer program is not a living person who can nurture you" ([phase 6 guide](https://growingparticipatorapproach.wordpress.com/phase-6-guide/)). The app's job is to get you ready for people and make more of the time you have with them.
 
@@ -8,7 +8,7 @@ A plan, in order. It comes from reading Greg Thomson's guides to all six phases 
 
 ## With our recordings alone
 
-1. **Same question, several voices, then you.** *Built.* Three to five people answer one question, one after another, then it's put to you and you record your answer. *Why first:* [38 intermediate learners](https://www.culi.chula.ac.th/Images/asset/pasaa_journal/file-2-23-9jdhtg698061.pdf) who listened this way beat a control group, even on topics they hadn't practised, and few apps have the recordings for it. *Ours:* at least 39 questions in the library are answered by three or more different people. With everything already collected but not yet published, at least 224 are. (Recordings don't say who is speaking, so only answers that differ in place, gender or age were counted.)
+1. **Same question, several voices, then you.** *Built.* Three to five people answer one question, one after another, then it's put to you and you record your answer. *Why first:* [38 intermediate learners](https://www.culi.chula.ac.th/Images/asset/pasaa_journal/file-2-23-9jdhtg698061.pdf) who listened this way beat a control group, even on topics they hadn't practised, and few apps have the recordings for it. *Ours:* 61 questions are written out, and with all 49 packs about 40 of them are answered by three or more different people. (Recordings don't say who is speaking, so only answers that differ in place, gender or age are counted.)
 2. **What stopped you?** *Built.* Go through a recording a phrase at a time with the text hidden. Tap where you got lost and say why: a new word, too fast, or not sure what they meant. Only those places come back, then you hear it whole again ([massaging](https://growingparticipatorapproach.wordpress.com/massaging-texts/), phase 5).
 3. **Your listening shelf.** *Built.* Recordings you've worked through play one after another, hands free: recent ones often, older ones now and then. It should feel easy.
 4. **Words that shrink away.** *Built.* Your kept words, each in the real line it came from. Say one is easy and it leaves, until the track is empty.
@@ -30,7 +30,7 @@ An assistant sees text and never sound, so it can't judge an accent, and its ide
 
 ## Later, or small
 
-- **Keep the talk going.** *Built.* Phrases from real phone calls: "go on", "say that again", a soft refusal. They were picked by hand from the transcripts and compared with what a speech model heard, which was unsure of some. Nobody has listened to them by ear yet.
+- **Keep the talk going.** *Built.* Phrases from real phone calls: "go on", "say that again", a soft refusal. They were picked by hand from the transcripts and compared with what a speech model heard, which was unsure of some. Nobody has listened to them by ear yet. The [check sheet](lines-to-check.md) lists them, with the chai lesson, for whoever does.
 - **Ten real lines.** *Built.* Lines with one form, such as *ne* or *chaahiye*, then a story that needs it. Six forms so far.
 - **A proverb for the moment.** *Built,* with six, from the University of Texas [Urdu proverbs](https://urdu.la.utexas.edu/wp-content/uploads/sites/10/2022/12/Proverbs-Maxims-UT-Urdu-OER.pdf) (Gregory M. Bruce, CC BY 4.0).
 - **Making chai.** *Built.* Listen and do, then say what you're doing, then teach a younger cousin who gets it wrong. The phone's voice speaks both parts.
@@ -44,4 +44,4 @@ An assistant sees text and never sound, so it can't judge an accent, and its ide
 
 ## What we left out
 
-A silent period (our learner already talks), counting hours as proof of progress, object games and command drills. The newer official guides for phases 4 and 5 are on [growingparticipation.com](https://www.growingparticipation.com/overview) and have to be downloaded by a person. We found no Hindi or Urdu edition.
+A silent period (our learner already talks), counting hours as proof of progress, object games and command drills. (For a learner who can't yet hold a talk, see [Practise with someone](practise-with-someone.md).) The newer official guides for phases 4 and 5 are on [growingparticipation.com](https://www.growingparticipation.com/overview) and have to be downloaded by a person. We found no Hindi or Urdu edition.

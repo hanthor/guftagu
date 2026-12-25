@@ -36,17 +36,20 @@ private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } 
 
 private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", Fit.STRETCH to "A stretch", Fit.HARD to "Hard for now")
 
+/** How [c] is spoken, where that stands out. */
+fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.clear < Pace.DIM) "Hard to make out" else if (it.rate >= Pace.FAST) "Fast speech" else if (it.rate <= Pace.SLOW) "Slow speech" else null }
+
 /** One recording in a list: its title, who speaks, and whether it suits the learner, with a new word or two. [found] is the line a search turned up. */
 @Composable fun Voice(env: Env, c: Clip, open: (String) -> Unit, aim: Aim = env.aim, found: Line? = null, /** Whether to show what it's about, where the list mixes themes. */ pictured: Boolean = false) = Panel(onClick = { open("clip:${c.id}") }) {
     val s = env.settings
-    fun face(l: Line) = if (s.roman && s.learning.size == 2) l.ro else if (s.showHi || s.urduOnly && s.appInHi) l.hi else l.ur
+    fun face(l: Line) = env.short(l)
     val new = remember(c.id, aim.words) { aim.news(c) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (pictured) Thumb(env, "theme:" + Course.theme(env.content, c))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(called(c), style = MaterialTheme.typography.titleMedium)
             Quiet(listOf(clock(c.seconds), who(c), tr(c.sub)).joinToString(" · "))
-            Text(tr(FITS.getValue(aim.fit(c))) + if (new.isEmpty()) "" else " · " + tr("New: %s", new.joinToString(if (s.urduOnly && !s.appInHi) "، " else ", ", transform = ::face)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+            Text(tr(FITS.getValue(aim.fit(c))) + (manner(env, c)?.let { " · " + tr(it) } ?: "") + if (new.isEmpty()) "" else " · " + tr("New: %s", new.joinToString(if (s.urduOnly && !s.appInHi) "، " else ", ", transform = ::face)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
             found?.let { Text("“" + face(it) + "”", style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
         if ("clip:${c.id}" in env.store.finished) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
@@ -54,9 +57,14 @@ private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", 
 }
 
 /** Why today's recording was chosen, in one sentence. */
+/** A word of common.txt in the letters the learner reads. */
+@Composable fun written(env: Env, ur: String): String { val s = env.settings; if (s.showUr) return ur
+    val l = env.book()?.find(Line(ur, "", "", "")) ?: return ur; val hi = l.head.line.hi.takeIf { l.at == 0 && Content.words(l.head.line.ur) == listOf(ur) } ?: return ur; return if (s.showHi) hi else Roman.of(hi) }
+
 @Composable fun reason(env: Env, p: Pick) = when (p.why) {
     Why.PLACE -> tr("Someone from %s, the place you chose.", tr(Places.shown(env.settings.place)))
     Why.INTEREST -> tr("It's about something you like: %s.", tr(p.interest))
+    Why.WORDS -> tr("It has words you're learning: %s.", p.interest.split(" ").map { written(env, it) }.joinToString("، "))
     Why.UNIT -> tr("It goes with the unit you're on.")
     Why.LEVEL -> tr("Its length and its words suit your level.")
     Why.STRETCH -> tr("It's a little harder than usual, on purpose.")
@@ -113,6 +121,11 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
 
+/** Up to three recordings from [all] to hear next. */
+internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) Course.ahead(Course.plan(env.content, env.library, env.store).clip, all, aim, env.store)
+    // [Course.plan] needs a course's conversations and stories.
+    else Course.next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in env.store.finished }, aim).take(3)
+
 /** The way in to every recording: what to hear next, the themes, and getting more. */
 @Composable fun Voices(env: Env, open: (String) -> Unit) {
     val s = env.store; val d = env.downloads
@@ -130,14 +143,17 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         }
     }
     val aim = remember(env.library, s.finished.toMap()) { env.aim }
-    val next = Course.ahead(Course.plan(env.content, env.library, s).clip, all, aim, s)
+    val next = upNext(env, all, aim)
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim, pictured = true) }
-    if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
+    if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     ShelfEntry(env, open)
+    // Themes are the course's units.
+    if (env.course) {
     Text(tr("By theme"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Tiles((env.content.course.map { it.id to it.title } + (Course.OTHER to "Everything else")).map { (id, title) -> Triple(id, title, about(env, id)) }.filter { it.third.isNotEmpty() }) { (id, title, list), m ->
         Tile(env, "theme:$id", title, null, count(list.size) + list.count(::heard).let { if (it == 0) "" else " · " + tr("%d heard", it) }, list.all(::heard), m) { open("library:$id") }
+    }
     }
     Entry("All recordings", null, amount(all.size, minutes(all)), false) { open("library") }
     val hidden = (env.content.clips + env.packs.clips).filter { it.id in s.hidden }
@@ -152,22 +168,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     }
 }
 
-/** A theme's way in: about ten recordings in order for this learner, and the rest behind one button. */
-@Composable fun ThemeScreen(env: Env, theme: String, open: (String) -> Unit) {
-    val s = env.store; val library = env.library; val built = env.clipsBuiltIn; val finished = s.finished.toMap()
-    val aim = remember(library, finished) { env.aim }
-    val all = remember(library, built, theme) { about(env, theme) }
-    val set = remember(all, finished) { Course.set(all, aim, finished, s.day()) }
-    Page(env.content.course.find { it.id == theme }?.title ?: "Everything else", env) {
-        Banner(env, "theme:$theme")
-        if (set.isEmpty()) Quiet("You've heard them all. Any of them is worth a second listen.")
-        else Quiet(if (set.size == 1) "One to start with." else tr("%d to start with, the easiest first.", set.size))
-        set.forEach { key(it.id) { Voice(env, it, open, aim) } }
-        if (all.size > set.size) Entry("All of them", null, amount(all.size, minutes(all)) + " · " + tr("with a search"), false) { open("all:$theme") }
-    }
-}
-
-/** Every recording on one theme, or on any, grouped by length and narrowed with a search and chips. */
+/** Every recording on one theme, or on any, the shortest first, in groups by length. A search and chips narrow it. */
 @Composable fun LibraryScreen(env: Env, theme: String, open: (String) -> Unit) {
     var length by rememberSaveable { mutableIntStateOf(-1) }
     var place by rememberSaveable { mutableStateOf("") }
@@ -177,16 +178,16 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val library = env.library; val built = env.clipsBuiltIn
     val all = remember(library, built, theme) { about(env, theme) }
     val home = remember(env.packs.installed) { env.packs.installed.flatMap { p -> p.clips.map { it.id to p.title } }.toMap() }
-    // The app's own recordings are all from Lucknow.
-    fun from(c: Clip) = home[c.id] ?: "Lucknow"
+    // The app's own recordings are all from Lucknow; another language's are from the first place in its settings.
+    fun from(c: Clip) = home[c.id] ?: if (env.course) "Lucknow" else env.content.language.places.first()
     val finished = env.store.finished.keys.toSet()
     val aim = remember(library, finished) { env.aim }
-    // Nothing is read through until somebody searches.
+    // Nothing is read through until somebody searches. It's all read once, whichever theme is open.
     val asked = query.isNotBlank()
-    val search by produceState<Search?>(null, all, asked) { if (asked && value == null || !asked) value = if (asked) withContext(slowly) { Search(all) } else null }
-    val found by produceState<List<Pair<Clip, Line?>>?>(null, search, query) { value = search?.let { withContext(slowly) { it.find(query) } } }
-    val lines = if (asked) found?.associate { it.first.id to it.second } else null
-    val shown = remember(all, found, asked, length, place, fresh, finished) { (if (asked) found.orEmpty().map { it.first } else all).filter { (length < 0 || band(it) == length) && (place.isEmpty() || from(it) == place) && (!fresh || "clip:${it.id}" !in finished) } }
+    val every = remember(library, built) { built + library }; val search = env.finding(every, asked)
+    val found by produceState<List<Finding>?>(null, search, all, query) { value = if (query.isBlank()) null else search?.let { withContext(slowly) { val here = all.mapTo(HashSet()) { it.id }; it.find(query).filter { f -> f.clip.id in here } } } }
+    val lines = if (asked) found?.associate { it.clip.id to it.line } else null
+    val shown = remember(all, found, asked, length, place, fresh, finished) { (if (asked) found.orEmpty().map { it.clip } else all).filter { (length < 0 || band(it) == length) && (place.isEmpty() || from(it) == place) && (!fresh || "clip:${it.id}" !in finished) } }
     // Settled here with [shown]: the list below reads state late, and would say "nothing found" for a moment when results arrive.
     val looking = asked && found == null
     val places = remember(all) { all.map(::from).distinct() }
@@ -211,10 +212,10 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         else if (asked) {
             item { Text(count(shown.size), style = MaterialTheme.typography.titleMedium) }
             items(shown, key = { it.id }) { Voice(env, it, open, aim, lines?.get(it.id), pictured = theme.isEmpty()) }
-        } else shown.groupBy(::band).forEach { (b, list) ->
+        } else { item { Quiet(amount(shown.size, minutes(shown))) }; shown.groupBy(::band).forEach { (b, list) ->
             item(key = "band:$b") { Text(tr(LENGTHS[b].first) + " · " + count(list.size), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium) }
             items(list, key = { it.id }) { Voice(env, it, open, aim, pictured = theme.isEmpty()) }
-        }
+        } }
     })
 }
 
@@ -266,7 +267,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         }
         if (d.places.isNotEmpty()) {
             Text(tr("Whose voices do you want to hear?"), style = MaterialTheme.typography.titleLarge)
-            Quiet("Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists.")
+            Quiet(if (env.course) "Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists." else "Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today and your lists.")
         }
         d.places.forEach { p -> key(p.title) { PlaceCard(env, p) { work { packs.remove(p.have.map { it.id }); "Recordings removed. Your progress is kept." } } } }
         if (online) Panel {

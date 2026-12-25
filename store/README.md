@@ -17,16 +17,54 @@ Everything to paste or upload in Play Console. See [the plan](../docs/play-store
 
 ## Suggested answers to the forms
 
-Check each against the wording on the form. The account owner is answerable for them.
+A draft, compared with the app at 1.29 and with Google's help pages on 25 December 2026. Check each against the wording on the form. The account owner is answerable for them.
 
-- **Category:** Education. **Ads:** none of ours, but YouTube's player may show its own: read the form's wording first. **In-app purchases:** no. **Sign-in needed for review:** no.
+- **Category:** Education. **In-app purchases:** no. **Sign-in needed for review:** no, and the app has no accounts.
+- **Contains ads:** yes. The app has none of its own and no advertising kit, but YouTube's player may show ads inside it. Google's [help page](https://support.google.com/googleplay/android-developer/answer/9859455) doesn't mention embedded players, so this is the careful reading. It puts "Contains ads" on the store page.
+- **Advertising ID:** no. The app doesn't ask for that permission.
 - **Target age:** 18 and over.
-- **Data safety:**
-  - **Votes are in the app from 1.9.1,** off until the learner says yes. Without them the makers collect nothing, and progress stays on the phone.
-  - So declare data as collected, optional, not shared, encrypted on the way, and deletable in the app ("Delete what I sent"). Purposes: app functionality and analytics. Likely types, to check against Google's definitions:
-    - *App activity, other user-generated content or other actions:* ratings, faults, first answers, finished, plays, level.
-    - *Device or other IDs:* the random number. It is made by the app and isn't the phone's own, but it does tell one phone's votes from another's, so declaring it is the careful choice.
-    - Cloudflare handles the votes for us, which Google may count as a service provider, not as sharing.
-  - **Decide about "Audio: voice recordings".** Speech check hands the sound to the phone's own speech service, which may send it to Google or the phone's maker. Read Google's definitions of *collected*, *shared* and *processed ephemerally*. If in doubt, declare it as optional and used for app functionality.
-  - Downloads use an encrypted connection.
-- **Content rating:** the recordings are unscripted talk by adults and haven't all been listened to. Say so honestly wherever the questionnaire allows, and answer again if testers report anything unsuitable.
+
+### Data safety
+
+Read [Google's definitions](https://support.google.com/googleplay/android-developer/answer/10787469) with these.
+
+- **Collects or shares data:** yes. **All encrypted on the way:** yes. **A way to ask for deletion:** yes, for votes, with **Delete what I sent**. The app can't delete what YouTube or a speech service holds.
+- **Optional, and not processed only for a moment,** for every type below. None of it is sent until the person turns votes on, plays a video, or taps **Check me** or **Say a sentence, and the phone writes it**.
+
+| Data type | What it is here | Shared | Purposes |
+|---|---|---|---|
+| App activity: other user-generated content | Votes: how hard, how they sounded, faults | No | App functionality, analytics |
+| App activity: other actions | Votes: first answers, finished, plays, when to hear it again, level | No | App functionality, analytics |
+| App activity: app interactions | YouTube: what is watched | Yes | App functionality, analytics, advertising |
+| Device or other IDs | The random number sent with votes; YouTube's cookies and browser details | Yes, for YouTube | App functionality, analytics, advertising |
+| Location: approximate | YouTube can work it out from the internet address | Yes | App functionality, analytics, advertising |
+| Audio: voice or sound recordings | Speech check and writing down a spoken sentence | Yes | App functionality |
+
+Why:
+
+- **Votes** are off until the person says yes. Cloudflare handles them for us as a service provider, so that isn't sharing. The random number is made by the app, but it tells one phone's votes from another's.
+- **YouTube:** the app loads and controls the page the player is in, so Google's rule for web views applies. The button says YouTube will see the visit, so Google's exception for actions the person starts might cover "shared". Declaring it is the careful answer.
+- **Speech check and writing down:** **Check me** and **Say a sentence, and the phone writes it** both use the phone's speech service. The app never gets or uploads the sound, but that service may send it to Google or the phone's maker. The screen with the writing button says "The phone's speech service may send your voice to the company that makes it." **Check me** has no such notice, so Google's exception for actions the person starts is weaker there. Declaring audio as shared is the careful answer.
+- **Not declared:** progress and saved recordings stay on the phone. GitHub sees the internet address when recordings download. Reports and **Share how it's going** leave only when the person sends them.
+
+**Decided** (25 December 2026): declare audio (voice or sound recordings) as collected and shared, for app functionality, and declare YouTube's types (app interactions, device or other IDs, approximate location) as shared. The account owner still checks both against the form's wording and enters them in Play Console.
+
+### Playing in the background
+
+Play Console asks about the `mediaPlayback` foreground service under App content ([what it asks](https://support.google.com/googleplay/android-developer/answer/13392821)).
+
+- **Use case:** Media playback.
+- **Description:** "The listening shelf plays recordings the learner has already finished, one after another. The learner starts it with Start listening. It goes on with the phone locked, with pause, skip and go back in the notification."
+- **If it starts late:** "The learner taps Start listening and hears nothing, or the sound stops when the phone is locked."
+- **If it is interrupted:** "Listening stops partway, and the learner has to start it again."
+- **Video:** the owner records it on a phone and gives a link. Finish a few recordings first so that the shelf appears. Then open it, tap **Start listening**, lock the phone and use the pause button.
+
+YouTube videos don't play in the background.
+
+### Content rating
+
+Answer what the questionnaire asks, and answer again if testers report anything unsuitable.
+
+- The recordings are unscripted talk by adults and haven't all been listened to.
+- A person can paste a link to any YouTube video, and nobody has checked those. YouTube may show ads.
+- People can't talk to or message each other in the app. Vote totals are only numbers.

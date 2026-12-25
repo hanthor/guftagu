@@ -18,16 +18,19 @@ class IPhoneFilesTest {
         from.walk().filter { it.isFile }.map { if (it == from) name else "$name/" + it.relativeTo(from).invariantSeparatorsPath }
     }.toSet()
 
+    /** A source file, with the language's folder put where it is named. */
+    private fun source(path: String) = File(root, path).readText().replace("\${Language.folder()}", Language.folder())
+
     @Test fun everyRecordingIsWhereThePlayerLooks() {
-        val player = File(root, "core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt").readText()
+        val player = source("core/src/iosMain/kotlin/app/guftagu/ClipPlayer.kt")
         val folder = assertNotNull(Regex("pathForResource\\(clip\\.id, \"ogg\", \"([^\"]+)\"\\)").find(player), "ClipPlayer looks in another way now").groupValues[1]
-        val clips = Content { File(root, "app/src/main/assets/$it").readText() }.clips
+        val clips = Content { File(root, "app/src/main/assets/${Language.folder()}/$it").readText() }.clips
         assertTrue(clips.isNotEmpty())
         assertEquals(emptyList(), clips.map { "$folder/${it.id}.ogg" }.filter { it !in bundle })
     }
 
     @Test fun everythingMainReadsIsThere() {
-        val main = File(root, "iosApp/src/iosMain/kotlin/app/guftagu/Main.kt").readText()
+        val main = source("iosApp/src/iosMain/kotlin/app/guftagu/Main.kt")
         val read = Regex("\\btext\\(\"([^\"]+)\"\\)").findAll(main).map { it.groupValues[1] } + Regex("\\bfont\\(\"([^\"]+)\"").findAll(main).map { it.groupValues[1] + ".ttf" }
         assertTrue(read.count() >= 8, "Main.kt reads in another way now: ${read.toList()}")
         // "$id" stands for any name.

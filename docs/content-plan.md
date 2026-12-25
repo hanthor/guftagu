@@ -4,7 +4,7 @@ The aim is a library big enough that you never run out of real people to listen 
 
 ## How the course is put together
 
-[`course.txt`](../app/src/main/assets/course.txt) lists 13 units. Each has one theme and one thing you'll be able to do:
+[`course.txt`](../app/src/main/assets/languages/ur/course.txt) lists 13 units. Each has one theme and one thing you'll be able to do:
 
 ```
 # food | What's cooking | Order, praise and explain food
@@ -17,7 +17,9 @@ topics: Cooking, Ordering food
 shows: …                    from shows.txt, optional
 ```
 
-`topics` does the growing. A recording in a pack joins the unit that claims its topic, with no app update. The unit offers its shortest checked recordings first, then library ones whose length suits how much you've already listened to.
+`topics` does the growing. A recording in a pack joins the unit that claims its topic, with no app update. A theme's page lists all its recordings, the shortest first.
+
+Today chooses its recording from everything that suits the learner, going by how hard its words are, how fast and clearly it's spoken and how long it is. The unit is one pull among several, beside words being learnt, the chosen place and interests. The app's own recordings from units reached so far get a bonus. `Course.pick` in [`Course.kt`](../core/src/commonMain/kotlin/app/guftagu/Course.kt) has the rules.
 
 To add a unit, add a block and put its title and goal in `urdu.txt`. A test fails if anything written for the app has no place in the course, or two.
 
@@ -40,37 +42,35 @@ See what's missing at any time:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
-On 24 December 2026 there are 43 packs: 15 published ones, and 28 built in the second round that wait to be published. **Nobody has listened to the new ones.**
+On 25 December 2026 [`catalog.json`](../library/catalog.json) lists 49 packs, all published. **Nobody has listened to them all.**
 
-**Since then:** the 1,010 easy recordings went out in 1.13.1, and 152 of the new calls in 1.21, in packs whose names end in `-calls-5`. An AI assistant read those calls first. It dropped 14 and corrected wrong words in 25, such as `عام` for `آم` in three calls about mangoes. About 2,115 longer recordings of one person talking are still unpublished, unread and without titles. The table below is from before any of this.
+| | In the 49 packs |
+|---|---|
+| Recordings | 2,847 |
+| Hours | 39.5 |
+| Two people talking | 620 |
+| Filed as Hindi | 902 |
+| Size | 491 MB |
 
-| | Published | New | Together |
-|---|---|---|---|
-| Recordings | 1,253 | 3,291 | 4,544 |
-| Hours | 24.3 | 43.4 | 67.7 |
-| Need 900 words or fewer, and last 5 to 30 seconds | 21 | 1,033 | 1,054 |
-| Two people talking | 136 | 498 | 634 |
-| Filed as Hindi | 136 | 1,351 | 1,487 |
-| of those, leaning to Hindi words | 0 | 227 | 227 |
-| Size | 304 MB | 547 MB | 850 MB |
+Library recordings in each unit, from `coverage.py`:
 
-Library recordings in each unit:
+| Unit | Checked | Library |
+|---|---|---|
+| Come in, sit down | 1 | 0 |
+| And then what happened | 3 | 299 |
+| Rivers, weather, seasons | 2 | 151 |
+| Out in the city | 1 | 353 |
+| What's cooking | 3 | 324 |
+| In the bazaar | 1 | 398 |
+| How are you feeling? | 1 | 161 |
+| House and home | 0 | 286 |
+| Hearts and quarrels | 0 | 0 |
+| With respect, I disagree | 1 | 189 |
+| A more beautiful Urdu | 0 | 397 |
+| Leaving, slowly | 0 | 105 |
+| Whole conversations | 1 | 184 |
 
-| Unit | Checked | Library before | With the new packs |
-|---|---|---|---|
-| Come in, sit down | 1 | 0 | 0 |
-| And then what happened | 3 | 167 | 558 |
-| Rivers, weather, seasons | 2 | 108 | 279 |
-| Out in the city | 1 | 139 | 548 |
-| What's cooking | 3 | 140 | 536 |
-| In the bazaar | 1 | 161 | 635 |
-| How are you feeling? | 1 | 33 | 232 |
-| House and home | 0 | 95 | 609 |
-| Hearts and quarrels | 0 | 0 | 0 |
-| With respect, I disagree | 1 | 80 | 218 |
-| A more beautiful Urdu | 0 | 152 | 591 |
-| Leaving, slowly | 0 | 42 | 153 |
-| Whole conversations | 1 | 136 | 185 |
+**How they went out:** 1,253 recordings were published first. The 1,010 easy ones followed in 1.13.1, 152 calls in 1.21 (packs ending in `-calls-5`) and 432 longer ones in 1.23 (ending in `-6`). An AI assistant read the calls and the longer ones first. Of the calls, it dropped 14 and corrected wrong words in 25, such as `عام` for `آم` in three calls about mangoes. Of 720 longer ones it read, 432 were kept. About 1,400 more longer recordings of one person talking are still unpublished, unread and without titles.
 
 Hearts and quarrels, and Come in, sit down, can't be filled from the datasets we know: nobody in them receives a guest or argues with a friend. Checked recordings are the next gap everywhere else.
 
@@ -90,25 +90,26 @@ A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hi
 
 **What these five don't have:** nobody from Mumbai, and nobody from Ayodhya or Sitapur. Balrampur and Pratapgarh are the only other Awadh districts with more than a few people. The published packs from Hindi `v5` and `v6` already use those archives' people from Lucknow, Hardoi, Sitapur, Ayodhya and New Delhi.
 
-**What is still there:** archives `v1`, `v2`, `v4` and `v5` in Urdu hold about 2,800 recordings beyond the packs that pass on their transcripts, 56 hours; many will fail on noise, and those four archives weren't all read to the end. Of what we kept this time, about a sixth of the hours went into packs. The rest was mostly passed over by the stricter word and privacy checks, or because its topic, place or speaker already had enough.
+**What is still there:** archives `v1`, `v2`, `v4` and `v5` in Urdu hold about 2,800 recordings beyond the packs that pass on their transcripts, 56 hours; many will fail on noise, and those four archives weren't all read to the end. Of the 253 hours kept this time, a second round of packs took about 43, and only about 15 of those, 6% of what was kept, are published: the packs with `-easy-4`, `-calls-5` and `-6` in their names. Most of the other 28 are the unread longer recordings mentioned above. What never got into a pack was mostly passed over by the stricter word and privacy checks, or because its topic, place or speaker already had enough.
 
 **Calls are the best find.** The dataset notes the two parts people were given, such as customer and tailor, or doctor and patient. `choose.py` puts each call in the unit it's about: plumbers and tailors in House and home, shops in the bazaar, doctors under health, job interviews under work. Calls about police, politics, law, loans and insurance are left out.
 
-**Thin interests stay thin.** Really about work, by the telling words in [the learning review](learning-review.md): 24 new ones. Love and marriage: 24. Religion wasn't harvested, because it needs a person's check.
+**Some interests stay thin.** By the tags in [the learning review](learning-review.md#6-what-you-want-to-talk-about), love and marriage has only 29 recordings the app can offer, against 528 for work and study. Religion wasn't harvested, because it needs a person's check.
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
 
 ## Places and their Urdu
 
-Every pack is titled with the place its speakers are from, and **Library → More recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title and a line in `urdu.txt`.
+Every pack is titled with the place its speakers are from, and **Library → Real voices → Get more recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title, a line in `urdu.txt` and its name in `language.txt`.
 
 | Place | Where it stands |
 |---|---|
-| Lucknow | 384 recordings, 7.4 hours, and 68 new ones, 0.9 hours |
-| Delhi | 226 recordings, 3.5 hours, and 606 new ones, 7.2 hours |
-| Hyderabad | 92 recordings, 1.3 hours, and 220 new ones, 2.7 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
+| Lucknow | 437 recordings, 8.1 hours |
+| Delhi | 471 recordings, 5.4 hours |
+| Hyderabad | 174 recordings, 2.1 hours. Some clearly Hyderabadi ("wait kar ra hun", "mere ko") |
 | Mumbai | **No source yet.** Nobody from Mumbai turned up in any archive read so far; four older Urdu ones weren't all read to the end. The only Maharashtra speakers are from Nashik, which isn't Mumbai's speech, so their packs say Maharashtra |
-| Maharashtra, Madhya Pradesh, Rajasthan | New: 129, 318 and 249 recordings. The last two are filed as Hindi |
+| Uttar Pradesh, Bihar | 1,114 recordings, 15.8 hours, and 248, 5.2 hours |
+| Madhya Pradesh, Rajasthan, Maharashtra | 216, 160 and 27 recordings. The first two are filed as Hindi |
 
 **Hindi or Urdu:** the app knows a Hindi pack by `-hindi` in its id. The new `-hindi-formal` packs hold speech with plenty of Hindi words (samay, vyavsaay, parivaar), for people who hear that around them. `-easy` packs hold only short stretches in very common words.
 
@@ -122,7 +123,7 @@ Lucknow stays the course's own voice. Other places are for listening, so nobody 
 
 ## Shows outside the app
 
-[`shows.txt`](../app/src/main/assets/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app links to them, or plays them in YouTube's own player, so nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
+[`shows.txt`](../app/src/main/assets/languages/ur/shows.txt) lists podcasts and dramas for advanced learners, and units point to them. The app links to them, or plays them in YouTube's own player, so nothing is copied. The learner picks an episode, listens for ten minutes, then answers four questions aloud and retells it. The questions suit any episode, because we can't know which one was chosen. Interviews (`life`) are single videos with questions about the person. The app doesn't judge the answers.
 
 To add a show, use its official page, check the link opens, and say honestly how hard it is and whether it leans to Hindi or Urdu. The next step is a set of episodes chosen by hand with their own questions, which needs someone to listen to each one.
 
@@ -139,6 +140,10 @@ To add a show, use its official page, check the link opens, and say honestly how
 - **archive.org was thin.** Its Lucknow results are mostly newsreels, lectures and films, not people talking. Uploads there often don't say who owns them, so check before linking.
 - **[The 1947 Partition Archive](https://www.1947partitionarchive.org):** life stories from people who saw Partition, some in Urdu and Hindi. Link only; most need permission. The stories can be distressing, so say so before opening one.
 - **An "Easy Urdu" doesn't seem to exist.** Easy Languages films street interviews with subtitles in many languages, but no Hindi or Urdu series turned up. Friends in Lucknow with a phone could fill that gap.
+
+## Picture books and videos for beginners
+
+What is there for people who know little or nothing yet, where it comes from and what to add next: [comprehensible-input.md](comprehensible-input.md).
 
 ## More sources, and more languages
 
@@ -179,6 +184,17 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 **Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
 
+The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. The screens the phones share now open such a language too. They show its recordings, word help, kept words, Recall and progress, and leave out what needs a course, including reading lessons, the questions at the start, the teacher and reminders. Only made-up test data does so far, and the web version doesn't open it. Before a real Bengali or Punjabi one ships, it needs:
+
+- IndicVoices recordings, harvested and checked. [The harvest tool](../LIBRARY.md#bengali-recordings) can now make Bengali packs, but it has only been run on invented test data: no real Bengali recording has been downloaded or checked. A Bengali speaker needs to review the word lists its filters go by.
+- Word help.
+- Levels.
+- Its own script on screen. In the shared code, Bengali script now works: it goes in the first place of each line, where Urdu script is, and the Devanagari place may be blank. Its words are split and counted for levels, a tapped word finds its meaning, and the dictionary and search through recordings find it as typed. A dictionary for it has a blank Devanagari column, `harvest.py common` can write its `common.txt` from harvested packs, while `dictionary/words.tsv` is written by hand so far, since the tools that make Urdu's don't read Bengali. The screens draw it left to right in the phone's own Bengali typeface, at an ordinary line height, also where the app itself runs right to left. Where a line's Devanagari is blank, a recording's "Which of these did you hear?" and lists that show the Devanagari still come up empty. Words don't light up one by one, because their times go by the Devanagari. Punjabi's Gurmukhi isn't read yet.
+- Phone voices.
+- A way for a learner to choose the language.
+- Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings and word help are needed as well; the Urdu and Hindi ones are hidden.
+- The web and platform loaders. The Android and iPhone apps load Urdu and Hindi's folder and its `urdu.txt`, and the web build reads every course file.
+
 ## Marking each word
 
 The archives time whole lines, not words, so a speech model worked out when each word is said, once, on a computer. **Nobody has checked the result by ear.** Everything below was measured by machine. [LIBRARY.md](../LIBRARY.md#how-word-times-are-made-and-when-theyre-not-trusted) says how it's done.
@@ -202,25 +218,31 @@ How far to trust it:
 - **A second, smaller model** on 45 recordings: 94% of trusted words within 0.3 seconds with one speaker, 84% on calls. Where they disagree, ours almost always starts on sound and the smaller one in silence.
 - **Where it's weakest:** calls, English words and numbers, people talking over each other, and unclear endings. Within trusted lines about one word in nine wasn't recognised by itself and is only held in place by its neighbours, so its mark can be early or late.
 
+**Then measure how it is spoken:** `python3 tools/library/pace.py app/src/main/assets/languages/ur/pace.txt found.jsonl` adds the speed and clearness of the new recordings, which the app counts into their difficulty.
+
 **Check it by ear next:** listen to ten recordings, three of them calls, and watch the mark. If it's often wrong, raise the limits in `doubt()` in `wordtimes.py` and run `pack` again, which takes seconds. The slow part, about four hours, needn't be repeated if `found.jsonl` is kept.
 
-New packs need their word times made too. Until then their lines light up whole.
+All 49 packs now have word times, in `times/`. The figures above are from before the 432 recordings of 1.23. New packs need their word times made too. Until then their lines light up whole.
 
 ## The routine for each round
 
 1. **Look for gaps.** Run `coverage.py` and pick the thinnest units.
 2. **Collect from an archive** in one pass: `python3 tools/library/harvest.py fetch <archive> | python3 tools/library/harvest.py collect <folder> [<nastaliq model> <most of one kind>]`. It keeps the sound of whatever passes, a few gigabytes at most, and lists the rest.
-3. **Choose:** `python3 tools/library/choose.py <published packs> <folder>... --model … --round 5 --list picks.tsv`, read the list, then run it again with `--out dist`. `coverage.py` on the result shows what each unit gained.
+3. **Choose:** `python3 tools/library/choose.py <published packs> <folder>... --model … --round 7 --list picks.tsv`, read the list, then run it again with `--out dist`. `coverage.py` on the result shows what each unit gained.
 4. **Listen to a sample.** Play ten from each new pack. Put the ids of bad ones in a `--skip` file and choose again.
 5. **Publish** as in [LIBRARY.md](../LIBRARY.md#making-packs). Phones see the new packs without an app update.
 6. **Promote a few.** Take the best two or three into `voices.src.txt` with questions, vocabulary and English.
 
 ## Order of work
 
-1. **Listen to the new packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the new Urdu recordings, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
+1. **Listen to the packs,** the `-easy` ones first, since beginners will meet them on their first day. A speech model heard a median of 92% of the words in 30 of the Urdu recordings built in the second round, and 61% at worst, so text and sound belong together there. That says nothing about whether they are pleasant or useful to hear.
 2. **Give every unit checked recordings.** Four have none: House and home, Hearts and quarrels, A more beautiful Urdu, and Leaving, slowly.
-3. **Let listeners report a bad recording** and rate how hard it was. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
-4. **Add Vaani,** the biggest open source. Someone must first accept its terms on Hugging Face with their own account. It needs a new reader in `harvest.py`, and a topic for each recording, because its speakers describe pictures.
+3. **Let listeners report a bad recording** and rate how hard it was. *Built,* with optional votes. [The feedback plan](feedback-plan.md) says how that reorders the library. Nobody can listen to everything in advance, so this is how quality holds as the library grows.
+4. **Add Vaani,** the biggest open source. `harvest.py vaani` can read its Hindi set, and puts the recordings under "Describing pictures" in Out in the city, but it hasn't been run on real data. [LIBRARY.md](../LIBRARY.md#making-packs) has the steps. Still to do:
+   - Someone accepts its terms on Hugging Face with their own account.
+   - Run it, check the district names, grouping and transcripts, and listen to some recordings.
+   - Add Vaani's credit to the app's About text, the store listing and `agent/`.
+   - Publish a pack.
 5. **Record our own.** Open datasets have almost no arguments, apologies, gossip or poetry, and little from Lucknow. Friends there can fill exactly those gaps: two people, one situation from the unit, two or three minutes. This is the only source for Hearts and quarrels.
 
 ## Rules for anything new

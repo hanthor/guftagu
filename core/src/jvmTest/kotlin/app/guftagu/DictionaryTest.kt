@@ -5,7 +5,7 @@ import kotlin.test.*
 
 class DictionaryTest {
     private fun root(name: String) = File("").absoluteFile.let { d -> if (File(d, name).exists()) File(d, name) else File(d.parentFile, name) }
-    private val text = root("app/src/main/assets/dictionary/words.tsv").readText()
+    private val text = root("app/src/main/assets/languages/ur/dictionary/words.tsv").readText()
     private val book = Dictionary(text)
     private val content = Content { testFiles.getValue(it) }
     private fun line(ur: String, hi: String) = Line(ur, hi, "", "")
@@ -27,8 +27,8 @@ class DictionaryTest {
             assertTrue(h.line.ur.isNotBlank() && h.line.hi.isNotBlank() && h.line.ro.isNotBlank() && h.parts.isNotEmpty(), h.id)
             for (p in h.parts) { assertTrue(p.kind in kinds, "${h.id} ${p.kind}"); assertTrue(p.gender in setOf("", "m", "f", "mf"), h.id); assertTrue(p.senses.isNotEmpty() && p.senses.all { it.text.isNotBlank() && it.label in labels }, h.id) }
         }
-        // Our own entries stay few, and everything rude in English carries a label.
-        assertTrue(book.heads.count { it.ours } < 160)
+        // Our own entries stay few beside Wiktionary's 12,000, and everything rude in English carries a label.
+        assertTrue(book.heads.count { it.ours } < 340)
         val rude = Regex("\\b(fuck|cunt|whore|slut|bastard|arse|shit|faggot|nigger)\\b", RegexOption.IGNORE_CASE)
         assertEquals(emptyList(), book.heads.filter { h -> h.parts.any { p -> p.senses.any { rude.containsMatchIn(it.text) && !it.rude } } }.map { it.id })
     }
@@ -39,6 +39,23 @@ class DictionaryTest {
             assertEquals(head, find(ur, hi)?.head?.line?.hi, "$ur $hi")
         assertEquals("n", find("کھانا", "खाना")!!.part.kind); assertEquals("v", find("کھاتے", "खाते")!!.part.kind)
         assertNull(find("ژژژ", "झ़झ़झ़")); assertNull(find("", ""))
+    }
+
+    /** Holding any word of the app's own texts finds it, in the way the screens cut it out of its line. What is left in the longer stories is names. */
+    @Test fun knowsTheWordsOfTheAppsOwnTexts() {
+        val make = content.make; val real = content.real
+        fun told(s: Story) = s.lines + s.questions.map { it.line }
+        val texts = mapOf(
+            "tales" to content.tales.flatMap(::told), "stories" to content.stories.flatMap(::told),
+            "make" to listOf(make.title, make.needs, make.thanks) + make.steps.flatMap { listOf(it.told, it.cue, it.doing) } + make.slips.flatMap { listOf(it.wrong, it.right) },
+            "real" to (real.talk + real.forms).flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + real.proverbs.flatMap { listOf(it.moment, it.line, it.meaning) },
+            "rounds" to content.prompts.map { it.line })
+        for ((name, lines) in texts) {
+            val words = lines.map { it.forSpeaker(false) }.flatMap { l -> Regex("\\S+").findAll(l.ur).map { Follow.cut(l, it.range) }.filter { it.ur.any(Char::isLetter) } }
+            val lost = words.filter { book.find(it) == null }; val share = 1 - lost.size.toDouble() / words.size
+            println("dictionary: $name ${words.size} words, ${(share * 1000).toInt() / 10.0}% found")
+            assertTrue(words.size > 100 && share >= if (name == "tales") 0.97 else 0.985, "$name $share ${lost.map { it.ur + " " + it.hi }.distinct()}")
+        }
     }
 
     @Test fun searchTakesAnyScriptAndLooseRoman() {

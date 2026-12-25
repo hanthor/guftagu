@@ -61,6 +61,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val found = remember(book) { asked.found ?: book?.find(word) }
     val forms = remember(found) { found?.let { book?.forms(it) } ?: Forms(word) }
     LaunchedEffect(found) { found?.let { s.look(it.head.id) } }
+    // Looking up a word met in a line says it isn't known; browsing the dictionary says little.
+    LaunchedEffect(word.ur) { Lexicon.shown(s, env.content.common, word, if (Content.words(asked.line.ur) != Content.words(word.ur)) -1.5f else -0.3f) }
     // Asked again once the downloaded recordings are in, for a word opened as soon as the app starts.
     val people by produceState<List<Example>?>(null, book, env.packs.loaded) {
         val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s)
@@ -111,7 +113,7 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
             if (hi.isNotEmpty() || near.isNotEmpty()) Panel {
                 if (hi.isNotEmpty()) {
                     Text(tr("Its other forms"), style = MaterialTheme.typography.titleMedium)
-                    if (s.settings.showUr && ur.isNotEmpty()) Urdu(ur.joinToString("، "), 19, Modifier.fillMaxWidth())
+                    if (s.settings.showUr && ur.isNotEmpty()) Urdu(ur.joinToString(if (ur.any { it.any(Bengali::has) }) ", " else "، "), 19, Modifier.fillMaxWidth())
                     if (s.settings.showHi) Text(hi.joinToString(", "), style = MaterialTheme.typography.bodyLarge)
                     if (s.settings.roman) Text(hi.joinToString(", ") { Roman.of(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -120,7 +122,8 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
         }
         Panel {
             LookUp(env, found?.head?.line ?: word)
-            if (found != null) if (found.head.ours) Quiet("This entry was written for the app and nobody has checked it yet.") else if (s.settings.urduOnly) Quiet("The meanings come from Wiktionary.") else FromWiktionary()
+            // Only the course's language is known to take its meanings from the Hindi Wiktionary.
+            if (found != null) if (found.head.ours) Quiet("This entry was written for the app and nobody has checked it yet.") else if (env.course) { if (s.settings.urduOnly) Quiet("The meanings come from Wiktionary.") else FromWiktionary() }
         }
         ScriptPicker(s)
     }
@@ -132,46 +135,3 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     append("Meanings from "); withLink(LinkAnnotation.Url("https://en.wiktionary.org/wiki/Category:Hindi_lemmas")) { append("Wiktionary's contributors") }
     append(", shortened, under "); withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by-sa/4.0/")) { append("CC BY-SA 4.0") }; append(".")
 }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-/** The way to the dictionary, at the top of the Library. */
-@Composable fun LookUpBar(open: () -> Unit) = Surface(open, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-    Row(Modifier.heightIn(min = 52.dp).padding(horizontal = 18.dp, vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Filled.Search, null); Text(tr("Look up a word"), style = MaterialTheme.typography.bodyLarge) }
-}
-
-/** Finds words as they are typed, and lists the ones looked up lately. */
-@Composable fun LookUpScreen(env: Env) {
-    var q by rememberSaveable { mutableStateOf("") }
-    val book = env.book(); val s = env.store
-    val hits by produceState<Pair<String, List<Hit>>?>(null, q, book) { if (book != null) value = withContext(slowly) { q to book.search(q) } }
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { if (q.isEmpty()) runCatching { focus.requestFocus() } }
-    Page("Look up a word", env) {
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().focusRequester(focus), textStyle = freeText(), singleLine = true, label = { Text(tr("In any script, or in English")) }, leadingIcon = { Icon(Icons.Filled.Search, null) },
-            trailingIcon = { if (q.isNotEmpty()) IconButton({ q = "" }) { Icon(Icons.Filled.Close, tr("Clear")) } })
-        val got = hits
-        if (q.isBlank()) {
-            val last = remember(book, s.looked) { s.looked.mapNotNull { book?.named(it) } }
-            if (last.isEmpty()) Quiet("Spell it the way it sounds. You can also press and hold any word in the app.")
-            else {
-                Text(tr("Looked up lately"), style = MaterialTheme.typography.titleMedium)
-                last.forEach { h -> Result(env, Found(h, 0), null) }
-                TextButton({ s.forgetLooked() }) { Text(tr("Clear the list")) }
-            }
-        } else if (got == null) Quiet("One moment…")
-        else if (got.second.isEmpty()) { if (got.first == q) Quiet("Nothing found. Try another spelling, or only the start of the word.") }
-        else got.second.forEach { Result(env, it.found, it.gloss) }
-    }
-}
-@Composable private fun Result(env: Env, f: Found, gloss: String?) = Panel(onClick = { env.ask(Asked(f.head.line, f.head.line, found = f, steps = Steps(english = gloss != null))) }) {
-    val s = env.settings; val l = f.head.line
-    // Side by side, so that a few results fit above the keyboard.
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            if (s.showHi) Text(l.hi, style = MaterialTheme.typography.titleMedium)
-            if (s.roman) Text(l.ro, style = MaterialTheme.typography.bodyLarge)
-            Quiet(kind(f.part))
-        }
-        if (s.showUr) Urdu(l.ur, 21)
-    }
-    if (gloss != null && !env.settings.urduOnly) Text(gloss, style = MaterialTheme.typography.bodyLarge)
-}

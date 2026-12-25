@@ -13,7 +13,7 @@ object Examples {
         if (want.isEmpty()) return emptyList()
         return clips.mapNotNull { c ->
             c.segments.mapNotNull { s -> val w = Content.words(s.line.ur)
-                if (w.size >= 3 && w.windowed(want.size).any { it == want }) Example(c, s) to w.count { (common[it] ?: common.size) >= known } * 4 + abs(w.size - 10) else null
+                if (w.size >= 3 && want[0] in w && (want.size == 1 || w.windowed(want.size).any { it == want })) Example(c, s) to w.count { (common[it] ?: common.size) >= known } * 4 + abs(w.size - 10) else null
             }.minByOrNull { it.second }
         }.sortedBy { it.second }.map { it.first }
     }
@@ -55,7 +55,7 @@ object Examples {
     /** Where in [ur] the word is said, whole words only. */
     fun spot(ur: String, word: String): IntRange? {
         val want = Content.words(word)
-        val said = Regex("\\S+").findAll(ur).flatMap { m -> Content.words(m.value).map { it to m.range } }.toList()
+        val said = Follow.words(ur).flatMap { at -> Content.words(ur.substring(at)).map { it to at } }
         return said.windowed(maxOf(1, want.size)).firstOrNull { w -> w.map { it.first } == want }?.let { it.first().second.first..it.last().second.last }
     }
 

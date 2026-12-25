@@ -36,7 +36,7 @@ class UrduOnlyTest {
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); repeat(4) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); look("welcome-${3 - it}") }
-        repeat(4) { tap("Next") }; tap("Start")
+        repeat(4) { tap("Next") }; tap("No, don't share"); tap("Start")
     }
 
     /** Checks everything on screen, drawn or spoken, and saves a picture. */
@@ -130,6 +130,8 @@ class UrduOnlyTest {
 
     /** Every state of the download page, with a queue that stops partway. */
     @Test fun downloading() {
+        // As if they had said "Not now" in the welcome, which asked for everything while there was no connection.
+        ui.waitUntil(5000) { !app.downloads.running }; app.downloads.stop(app.downloads.left); app.store.update { it.copy(askedMore = false) }; ui.waitForIdle()
         val a = PacksTest.numbered("bihar-x", "Bihar", 5); val b = PacksTest.numbered("delhi-x", "Delhi", 6)
         var broken = true
         app.fetch = { url -> when { url.endsWith("catalog.json") -> PacksTest.catalog(listOf(Triple("bihar-x", "Bihar", a), Triple("delhi-x", "Delhi", b))).byteInputStream(); broken -> throw java.io.IOException("cut"); else -> (if ("bihar" in url) a else b).inputStream() } }

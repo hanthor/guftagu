@@ -8,7 +8,7 @@ A small Cloudflare Worker and one D1 database. Phones whose owner said yes send 
 
 | | |
 |---|---|
-| For each vote | Recording, how hard, how they sounded, what was wrong, first answers right and asked, finished or not, plays (up to 9), level from 1 to 4, day |
+| For each vote | Recording, how hard, how they sounded, what was wrong, first answers right and asked, finished or not, plays (up to 9), level from 1 to 4, day, and in how many days they want to hear it again if they said |
 | For each phone | A hash of its random number, the day it first voted, its last day, and that day's count |
 | Never | Internet addresses, times, names, phone models, free text |
 
@@ -40,9 +40,30 @@ You need Node 22 and a free Cloudflare account. All of this is typed in this fol
 8. Before a version of the app with votes goes out, check [the privacy policy](../docs/privacy.md) and the [Play Store answers](../store/README.md).
 9. Put the address in `VOTES` at the top of `core/src/phoneMain/kotlin/app/guftagu/Posting.kt`, which both phones use, and release.
 
-**After publishing new packs,** run `python3 known.py <folder of all packs>`, commit `known.sql`, and load it as in step 4. Until then, votes on new recordings are ignored.
+**After that it updates itself.** When something here changes on `main`, Cloudflare runs `cloudflare.sh`: it tests, loads both files and deploys. For new packs, run `python3 known.py <folder of all packs>` and commit `known.sql` with them. Until it is loaded, votes on new recordings are ignored.
 
 **To stop everything:** `npx wrangler delete`. Phones keep working and try again now and then. The database stays until `npx wrangler d1 delete guftagu-votes`.
+
+## How hard each recording is
+
+`src/scale.js` works this out once a day with item response theory: Andrich's rating scale model for how it felt, the Rasch model for the questions, and gentler signs for replays and for wanting to hear it again. A strong learner who struggles counts for much, and so does a struggling one who finds it easy. Each recording starts from what its words, speed and clearness measure (`known.py`), and moves only as far as the answers justify. The totals carry how far each has moved, in hundredths, and how many heard it.
+
+`npm test` checks it on made-up learners whose ability is known. They answer just as the model assumes, so real answers will do less well. The steps of the scale and the weights are set by hand; once there are some thousands of votes, estimate them (below).
+
+Recordings whose answers don't follow ability (at least 8 ratings of how it felt, still out of line with the single furthest one left out) keep the difficulty they were measured at, and are named in the Worker's log. Listen to those: they are more likely faulty or confusing than hard.
+
+## Estimating the weights
+
+`estimate.js` reads exported votes and estimates `STEP`, `HELP` and `SLOPE`, and the two starting points of the gentle signs, each beside its current value with how sure it is. It also checks whether another cut-off than `AGAIN` would say more, and how often chance alone puts a recording above the 1.8 at which it counts as odd. It recommends nothing from fewer than 1,000 votes. Each value also needs 1,000 answers of the kind it rests on (for the replay start and `AGAIN`, finished votes; for the wish start, wishes), and the script says what it left out. It changes nothing. Export outside this folder, then run it:
+
+```
+mkdir -p ~/guftagu-export
+for t in votes phones wishes measured; do npx wrangler d1 execute guftagu-votes --remote --json --command "SELECT * FROM $t" > ~/guftagu-export/$t.json; done
+node estimate.js ~/guftagu-export
+rm -r ~/guftagu-export
+```
+
+**Never commit the export or paste its rows anywhere:** it holds what each phone answered. Only the totals that the script prints are for sharing. Change `src/scale.js` by hand, if the estimates are clearly apart from today's values and `rhat` is below 1.1.
 
 ## Checking what people reported
 
@@ -76,4 +97,4 @@ Proof that a vote comes from the real app would need Google Play's checks, which
 
 ## Limits to know
 
-The free plan allows 5 million rows read and 100,000 written a day. Working out the totals reads every vote up to 24 times a day, so look again at that at around 100,000 votes.
+The free plan allows 5 million rows read and 100,000 written a day. Working out the totals reads every vote up to 24 times a day, and working out the difficulties about 60 times in one go, so look again at that at around 50,000 votes.

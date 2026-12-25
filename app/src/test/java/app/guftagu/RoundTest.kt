@@ -27,7 +27,7 @@ class RoundTest {
     private lateinit var scenario: ActivityScenario<MainActivity>
     private val app = ApplicationProvider.getApplicationContext<android.app.Application>() as GuftaguApp
     private var day = 20500L
-    private val asked = File("src/main/assets/rounds.txt").readLines().run { get(indexOf("# chai") + 2).drop(2) }
+    private val asked = File("src/main/assets/languages/ur/rounds.txt").readLines().run { get(indexOf("# chai") + 2).drop(2) }
 
     /** Three people who are surely different, one more who may be the first again, and a phone call. */
     private fun answers() = listOf("a" to "Lucknow | Woman, 18-30", "b" to "Lucknow | Man, 30-45", "c" to "Agra | Woman, 18-30", "d" to "Lucknow | Woman, 18-30").joinToString("") { (id, who) ->
@@ -56,7 +56,8 @@ class RoundTest {
     @Test fun fromTodayToAnswering() {
         open(); assertFalse("not on the first day", has("One question, several voices"))
         app.store.finish("clip:dar"); day++; scenario.recreate(); ui.waitForIdle()
-        ui.onNodeWithText("Listen to them").performScrollTo(); assertTrue(has("How do you make tea at home?")); assertTrue(has("3 people answer it")); shot("today"); tap("Listen to them"); shot("start")
+        var days = 0; while (!has("One question, several voices") && days++ < 14) { day++; scenario.recreate(); ui.waitForIdle() }
+        ui.onNodeWithText("One question, several voices").performScrollTo(); assertTrue(has("How do you make tea at home?")); shot("today"); tap("One question, several voices"); shot("start")
         tap("Listen to the first"); assertTrue(has("Voice 1 of 3")); assertFalse(has("What did you catch?"))
         ui.onNode(hasText("Next voice")).assertIsNotEnabled(); ui.onNode(hasText("Show me the words")).assertIsNotEnabled(); shot("unheard")
         tap("Play"); org.robolectric.shadows.ShadowLooper.idleMainLooper(12, java.util.concurrent.TimeUnit.SECONDS); ui.waitForIdle(); assertTrue(has("What did you catch?"))
@@ -70,13 +71,14 @@ class RoundTest {
 
         // The next day the same question is asked again, and no new round comes yet.
         day++; scenario.recreate(); ui.waitForIdle(); while (!has("Aadaab!")) { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
-        assertTrue(has("Say it again?")); assertTrue(has("How do you make tea at home?")); assertFalse(has("Listen to them")); tap("Tell it again"); assertTrue(has("Now you")); assertTrue(has("Last time you talked for"))
+        assertTrue(has("Say it again")); assertTrue(has("How do you make tea at home?")); assertFalse(has("One question, several voices")); tap("Say it again"); assertTrue(has("Now you")); assertTrue(has("Last time you talked for"))
     }
 
     @Test fun withoutEnglishAndWhenTheRecordingsGo() {
         app.store.update { it.copy(urduOnly = true, showUr = true, showHi = false, showRo = false) }; app.store.finish("clip:dar"); day++; open()
-        tap("ان کی سنیے"); shot("urdu-start"); tap("پہلا جواب سنیے"); tap("آگے بڑھیے"); tap("مطلب سمجھ"); shot("urdu-voice")
-        scenario.onActivity { it.env.back() }; ui.waitForIdle(); app.store.update { it.copy(placesOff = setOf("Lucknow")) }; ui.waitForIdle(); assertFalse(has("ان کی سنیے"))
+        var days = 0; while (!has("ایک سوال") && days++ < 14) { day++; scenario.recreate(); ui.waitForIdle() }
+        tap("ایک سوال"); shot("urdu-start"); tap("پہلا جواب سنیے"); tap("آگے بڑھیے"); tap("مطلب سمجھ"); shot("urdu-voice")
+        scenario.onActivity { it.env.back() }; ui.waitForIdle(); app.store.update { it.copy(placesOff = setOf("Lucknow")) }; ui.waitForIdle(); assertFalse(has("ایک سوال"))
     }
 
     /** What learners of each level would be offered with real packs, for a person to read. Only on request, like [LearnerTest]. */

@@ -76,7 +76,7 @@ class PacksTest {
 
     /** With 300 library recordings the suggested length keeps rising after the built-in ones are done. */
     @Test fun theLadderKeepsClimbing() {
-        val built = Content { File("src/main/assets/$it").readText() }.clips
+        val built = Content { File("src/main/assets/languages/ur/$it").readText() }.clips
         val one = Content.clips(CLIPS).first()
         val library = (0 until 300).map { one.copy(id = "l$it", seconds = 8f + (it * 37 % 300)) }
         val done = HashMap<String, Long>(); val seen = ArrayList<Clip>()
@@ -92,7 +92,7 @@ class PacksTest {
         val zips = File("../dist").listFiles { f -> f.extension == "zip" }.orEmpty()
         val packs = Packs(tmp.newFolder())
         zips.forEach { z -> z.inputStream().use { packs.install(it) } }
-        val words = Words(File("src/main/assets/urdu.txt").readText())
+        val words = Words(File("src/main/assets/languages/ur/urdu.txt").readText())
         packs.clips.forEach { c ->
             assertTrue(c.id, c.segments.isNotEmpty() && c.segments.all { it.start < it.end && it.end <= c.seconds + 0.01f && it.line.ur.isNotBlank() && it.line.hi.isNotBlank() })
             (listOf(c.title, c.sub) + c.roles + c.who.split(", ").filter { w -> w.any(Char::isLetter) }).forEach { assertTrue("no Urdu for $it", it in words) }
@@ -113,7 +113,7 @@ class PacksTest {
     }
 
     @Test fun questionsFromTheRecordingItself() {
-        val clips = Content.clips(CLIPS); val others = Content { File("src/main/assets/$it").readText() }.clips
+        val clips = Content.clips(CLIPS); val others = Content { File("src/main/assets/languages/ur/$it").readText() }.clips
         val q = heardLines(clips[0], others)
         assertTrue(q.isNotEmpty())
         q.forEach { o -> assertEquals(3, o.toSet().size); assertTrue(o[0] in clips[0].segments.map { it.line }); assertTrue(o.drop(1).none { it in clips[0].segments.map { s -> s.line } }) }
@@ -193,7 +193,7 @@ class PacksTest {
         assertEquals("no two alike", l.all.size, l.all.values.map { it.name.en.lowercase() }.toSet().size)
         val list = org.json.JSONObject(File("../library/catalog.json").readText()); val said = list.getJSONObject("titles")
         assertEquals("run titles.py stamp", l.version, said.getInt("version")); assertEquals("run titles.py stamp", MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }, said.getString("sha256"))
-        val packs = list.getJSONArray("packs"); val words = Words(File("src/main/assets/urdu.txt").readText())
+        val packs = list.getJSONArray("packs"); val words = Words(File("src/main/assets/languages/ur/urdu.txt").readText())
         for (i in 0 until packs.length()) packs.getJSONObject(i).let { p -> val f = p.getJSONObject("from"); assertEquals(p.getString("id"), p.getInt("clips"), f.keys().asSequence().sumOf { f.getInt(it) }) }
         val d = Downloads(Packs(tmp.newFolder()), "https://example.org/catalog.json", File(tmp.newFolder(), "q"), list.toString(), background = { it() }).also { it.load() }
         println(d.towns); assertTrue(d.towns.size > 5); d.towns.forEach { (p, _) -> assertTrue("no Urdu for $p", Places.shown(p) in words) }

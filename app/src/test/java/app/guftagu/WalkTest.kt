@@ -145,6 +145,14 @@ class WalkTest {
         var k = 0; while (!can(t("Finish"))) { assertTrue(k < 30); val c = all(hasClickAction() and isEnabled() and hasContentDescription(t("Back")).not()); c[minOf(k, c.fetchSemanticsNodes().size - 1)].let { runCatching { it.performScrollTo() }; it.performClick() }; ui.waitForIdle(); k++ }
         tap(t("Finish"))
     }
+    /** Looks through a picture book, guesses at the pictures, and looks at the words. */
+    private fun book(t: (String) -> String) {
+        val b = app.content.books.first { b -> b.leaves.any { ui.activity.env.clips.on(b.clip, it.start) } }; look("book-first", true); while (can(t("Next page"))) tap(t("Next page")); look("book-last"); tap(t("Now find the pictures"))
+        var i = 0
+        while (has(t("Which picture is this about?"))) { assertTrue(i++ < 9); look("book-which", i == 1); val pics = all(hasContentDescription(t("Picture %d").substringBefore("%d"), substring = true) and hasClickAction() and isEnabled())
+            assertTrue(pics.fetchSemanticsNodes().size in 3..4); pics[i % 3].let { runCatching { it.performScrollTo() }; it.performClick() }; ui.waitForIdle(); look("book-picked", i == 1); tap(if (can(t("Now see the words"))) t("Now see the words") else t("Next")) }
+        look("book-text", true); tap(t("Finish")); assertTrue("book:${b.id}" in app.store.finished)
+    }
     private fun topic(t: (String) -> String) {
         look("topic", true); shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         repeat(3) { r -> tap(t("Start round %d").replace("%d", "${r + 1}")); tap(t("I've finished")); if (r == 0) look("topic-2") }; look("topic-end", true); tap(t("Finish"))
@@ -155,7 +163,9 @@ class WalkTest {
         val start = if (can(t("Start today's practice"))) t("Start today's practice") else t("Carry on: %d left").substringBefore("%d")
         tap(start)
         var i = 0
-        while (true) { assertTrue("the day never ends", i++ < 9)
+        while (true) { assertTrue("the day never ends", i++ < 16)
+            // These have walks of their own, in RoundTest, TellTest and LifeTest.
+            while (can(t("Something else instead")) && app.store.offer!!.items.first { !Guide.done(app.content, app.store, it) }.kind in setOf(Act.VOICES, Act.RETELL, Act.LIFE, Act.ASK)) tap(t("Something else instead"))
             if (can(t("Continue")) || can(t("Begin"))) { look("day-between", i == 2); if (can(t("Finish"))) break; tap(if (can(t("Continue"))) t("Continue") else t("Begin")) }
             if (has(t("That's today's practice.")) && can(t("Finish"))) break
             when {
@@ -164,6 +174,7 @@ class WalkTest {
                 can(t("Start reading")) || has(t("Mixed practice")) -> lesson(t)
                 can(t("Skip ahead")) -> { recording(t); extra(); tap(t("Finish")); if (can(t("Skip this"))) { look("sounded"); tap(t("Skip this")) } }
                 can(t("Now read it")) || can(t("Check my understanding")) -> story(t)
+                can(t("Next page")) -> book(t)
                 can(t("Start round %d").substringBefore("%d")) -> topic(t)
                 else -> { look("lost", true); fail("Nothing to do here") }
             } }
@@ -175,7 +186,7 @@ class WalkTest {
     }
 
     @Test fun gettingByLeaningHindi() { who = "hindi"
-        look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("Start")
+        look("welcome", true); tap("Getting by"); tap("Next"); look("reads", true); tap("Next"); look("lean"); tap("More Hindi"); tap("Next"); look("interests"); tap("Food"); tap("Work and study"); look("interests-2", true); tap("Next"); look("last"); tap("No, don't share"); tap("Start")
         aDay({ it }) {
             val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
             val word = seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }; hold(word); waitFor("What it means"); look("word", true)
@@ -186,29 +197,31 @@ class WalkTest {
             leaveWord(); assertTrue("back at the recording", has("How was it?"))
         }
         // Between days a word comes to mind: looked up by its sound, read, heard, and found again in the list.
-        tap("Library"); look("library", true); tap("Look up a word"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
-        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(has("weather")); tap("Show the English"); assertTrue(has("weather")); tap("Play"); tap("Stop"); leaveWord()
+        tap("Library"); look("library", true); tap("Search words, voices and stories"); ui.onNode(hasSetTextAction()).performTextInput("mausam"); waitFor("Noun"); look("search", true)
+        // On the word's own page: the search behind it may list a recording about the weather.
+        fun meant() = all(hasText("weather", substring = true) and hasAnyAncestor(isDialog())).fetchSemanticsNodes().isNotEmpty()
+        all(hasText("mausam") and hasClickAction() and !hasSetTextAction()).onFirst().performClick(); waitFor("Real people saying it"); look("search-word", true); assertFalse(meant()); tap("Show the English"); assertTrue(meant()); tap("Play"); tap("Stop"); leaveWord()
         ui.onNode(hasSetTextAction()).performTextClearance(); waitFor("Looked up lately"); look("search-lately", true); back(); tap("Today")
         repeat(3) { aDay({ it }) }; assertTrue("met it again", app.store.memory.keys.any { it.endsWith(":W") })
     }
     @Test fun justStartingNoReading() { who = "beginner"
-        tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("Start"); repeat(3) { aDay({ it }) } }
+        tap("Just starting"); look("welcome", true); tap("Next"); tap("Not now"); tap("Next"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start"); repeat(3) { aDay({ it }) } }
     @Test fun comfortableNoEnglish() { who = "urdu"
         tap("Comfortable"); tap("Next"); tap("Next"); tap("More Urdu"); tap("Next"); tap("History and language"); tap("Next")
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick(); ui.waitForIdle()
         val t = { k: String -> app.words.find(k, app.store.settings.appInHi) ?: k }
-        tap(t("Start")); repeat(2) { aDay(t) } }
+        tap(t("No, don't share")); tap(t("Start")); repeat(2) { aDay(t) } }
     @Test fun gettingByInAyodhya() { who = "ayodhya"
-        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("Start")
+        tap("Getting by"); tap("Next"); tap("Next"); tap("Ayodhya"); look("place", true); assertFalse("already on the phone", has("not on your phone yet")); tap("Next"); tap("Family"); tap("Next"); tap("No, don't share"); tap("Start")
         var there = 0; repeat(4) { val p = Course.plan(app.content, app.packs.heard(app.store.settings), app.store); if (p.clip.sub == "Ayodhya") there++; log.append("  picked ${p.clip.name?.en ?: p.clip.title}, ${p.clip.sub}: ${p.why.why}\n"); aDay({ it }) }
         assertTrue("$there of four days", there in 1..3)
-        tap("Library"); look("voices", true); tap("Real voices"); tap("What's cooking"); look("theme", true); tap("All of them"); look("all", true)
+        tap("Library"); look("voices", true); tap("Real voices"); tap("What's cooking"); look("theme", true)
         ui.onNode(hasSetTextAction()).performTextInput("chai"); ui.waitUntil(20000) { has("Tea") || has("tea") }; look("search", true)
         // Those with tea in the title come first, then those where someone says it, with the line.
         all(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst().performScrollToNode(hasText("“", substring = true)); look("search-lines", true) }
     /** A small phone in the dark, with the text made large. */
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() { who = "small"
-        look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("Start")
+        look("welcome", true); tap("Getting by"); tap("Next"); tap("Next"); look("lean", true); tap("Next"); tap("Food"); look("interests", true); tap("Next"); look("last", true); tap("No, don't share"); tap("Start")
         aDay({ it }) { val seg = (app.packs.clips + app.content.clips).flatMap { it.segments }.first { x -> all(hasText(x.line.ro)).fetchSemanticsNodes().isNotEmpty() }
             hold(seg.line.ro.split(" ").map { it.trim(',', '.', '?') }.first { it.length > 4 }); Thread.sleep(800); look("word", true); leaveWord() }
     }

@@ -36,7 +36,7 @@ class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
     /** iOS doesn't keep its delegates. */
     private var picking: Picking? = null
 
-    override fun image(path: String) = runCatching { Image.makeFromEncoded(bundled("assets/$path")).toComposeImageBitmap() }.getOrNull()
+    override fun image(path: String) = runCatching { Image.makeFromEncoded(bundled("assets/${Language.folder()}/$path")).toComposeImageBitmap() }.getOrNull()
 
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit {
         val write by rememberUpdatedState(text); val heard by rememberUpdatedState(done)

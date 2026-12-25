@@ -39,7 +39,7 @@ class ClipPlayer(private val context: Context) : Playing {
         runCatching {
             p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             if (clip.file != null) p.setDataSource(clip.file)
-            else context.assets.openFd("voices/${clip.id}.ogg").use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
+            else context.assets.openFd("${Language.folder()}/voices/${clip.id}.ogg").use { p.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
             // A locked phone may otherwise fall asleep in the middle of the listening shelf.
             p.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
             p.setOnErrorListener { _, _, _ -> if (player === p) { stop(); failed = true; onFail() }; true }

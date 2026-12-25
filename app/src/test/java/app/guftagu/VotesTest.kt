@@ -31,7 +31,7 @@ class VotesTest {
     @Before fun start() {
         slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.post.send = { url, body -> asked += url to body; code to if (url.endsWith("summary")) summary else "{}" }
-        tap("Comfortable"); repeat(4) { tap("Next") }; tap("Start")
+        tap("Comfortable"); repeat(4) { tap("Next") }; tap("No, don't share"); tap("Start")
     }
     private fun tap(text: String) { val n = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -52,10 +52,10 @@ class VotesTest {
         ui.runOnUiThread { app.store.finished.remove("clip:dar"); app.store.heard.clear() }; two()
         hear(); assertTrue(has("How did they sound?")); assertFalse("a question of its own", has("How was it?")); shot("sounded")
         assertEquals("kept already, whatever happens here", Felt.RIGHT, app.store.heard["dar"]!!.felt); assertTrue("clip:dar" in app.store.finished)
-        tap("Reading aloud"); assertEquals(Heard(Felt.RIGHT, 1, 2, null, Sounded.READ), app.store.heard["dar"]); assertTrue("back to the theme", has("to start with")); assertTrue(app.store.hidden.isEmpty())
+        tap("Reading aloud"); assertEquals(Heard(Felt.RIGHT, 1, 2, null, Sounded.READ), app.store.heard["dar"]); assertTrue("back to the theme", has("Search by word or title")); assertTrue(app.store.hidden.isEmpty())
         back(); hear(); assertFalse("never twice", has("How did they sound?"))
     }
-    @Test fun theQuestionCanBeSkipped() { two(); hear(); tap("Skip this"); assertNull(app.store.heard["dar"]!!.sounded); assertTrue(has("to start with")) }
+    @Test fun theQuestionCanBeSkipped() { two(); hear(); tap("Skip this"); assertNull(app.store.heard["dar"]!!.sounded); assertTrue(has("Search by word or title")) }
 
     @Test fun everyReasonCanBeGiven() {
         tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); tap("Something's wrong"); shot("faults")
@@ -107,5 +107,12 @@ class VotesTest {
         app.content.clips.first { it.id == "dar" }.questions.forEach { go(it.options[0]) }; go("Build it up"); repeat(3) { go("I followed that") }; go("Finish"); look("sounded"); go("A bit stiff"); back()
         go("Progress"); go("Vote on the recordings"); look("consent"); go("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; go("Library"); go("Real voices"); go("All recordings"); go("Up the cliff"); go("Something's wrong with this one"); go("It's cut off"); until { app.post.votes.sent }
         back(); go("Progress"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
+    }
+
+    /** Asked at the start: nothing is ticked, Start waits for an answer, and a yes comes only after seeing what is sent. */
+    @Test fun askedInTheWelcome() {
+        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Comfortable"); repeat(4) { tap("Next") }; shot("welcome")
+        ui.onNode(hasText("Start") and hasClickAction()).assertIsNotEnabled(); tap("Yes, share"); assertTrue(has("From now on, for each recording you hear")); shot("welcome-sent"); tap("No, thank you")
+        ui.onNode(hasText("Start") and hasClickAction()).assertIsNotEnabled(); assertFalse(app.post.votes.on); tap("Yes, share"); tap("Yes, send them"); assertFalse("only from Start on", app.post.votes.on); tap("Start"); until { app.post.votes.on }
     }
 }

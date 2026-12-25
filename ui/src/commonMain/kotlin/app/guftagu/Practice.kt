@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
         Teach(env, if (answered == 0) "nothing" else "recalled")
         Page("Recall", env, bottom = { Primary("Back to today", onClick = env.back) }) {
             Text(tr(if (answered == 0) "Nothing is due" else "That's all for now"), style = MaterialTheme.typography.headlineMedium)
-            Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
+            if (answered > 0 || env.course) Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
                 else tr("You answered %d cards. What you found hard returns tomorrow; the rest is spaced further out.", answered))
         }
         return
@@ -47,7 +47,7 @@ import kotlinx.coroutines.delay
         env.speaker.stop(); env.clips.stop()
         val k = s.kept[card.phrase.id]
         if (k != null && k.own == null && Kept.ready(s.memory[card.key], g, s.day())) ready = k.id
-        s.grade(card, g)
+        s.grade(card, g); Lexicon.recalled(s, env.content.common, card.phrase.line, g, env.aim.words)
         queue.removeAt(0)
         // A miss comes round again within the session until it sticks.
         if (g == Grade.AGAIN) queue.add(minOf(4, queue.size), card.copy(isNew = false))
@@ -289,7 +289,7 @@ import kotlinx.coroutines.delay
 /** A word to keep, with its meaning in English or, in Urdu-only mode, in simpler Urdu. A tap opens its page. */
 @Composable fun WordCard(env: Env, v: Line) = Panel(onClick = { env.ask(Asked(v, v)) }) {
     Scripts(v, env.settings, big = false)
-    if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) }
+    if (env.settings.urduOnly) LocalTongue.current.words.plain(v.en)?.let { HorizontalDivider(); Scripts(it, env.settings, big = false) ; Listen(env, it) }
     val kept = Kept.id(v) in env.store.kept
     TextButton({ env.store.keep(Kept(v, v, env.store.day())) }, enabled = !kept, contentPadding = PaddingValues(0.dp)) { Text(tr(if (kept) "Kept in My words." else "Keep this word")) }
 }

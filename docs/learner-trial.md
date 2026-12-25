@@ -28,7 +28,7 @@ Try to include one person who reads Nastaliq, one who uses Urdu only, and one wh
 1. **On the first day,** install the app, restore an Android backup if you have one, and note "Practised in the last 30 days" under Progress.
 2. **Most days for 14 days,** do what Today offers. About 15 minutes is plenty. Try reminders for at least a few days, and mark a card from a notification.
 3. **At the end of a recording,** tap "Too easy", "Just right" or "Too hard", then Finish. The tap is optional.
-4. **If a recording is faulty,** tap "Something's wrong with this one" and choose "The sound is bad", "The words are wrong" or "It isn't suitable". That hides it on your phone. Bringing it back removes the fault from your report. A recording that is only hard isn't faulty.
+4. **If a recording is faulty,** tap "Something's wrong with this one" and choose "It sounds read out", "Too slow or too clear", "The sound is bad", "The words don't match", "It's cut off" or "It isn't suitable". That hides it on your phone. Bringing it back removes the fault from your report. A recording that is only hard isn't faulty.
 5. **If anything else goes wrong,** report it that day: what you did, what happened, your iPhone and iOS version, and a screenshot if it helps.
 6. **After one week and again at the end,** open Progress, **Share how it's going**. Read the text, then choose one:
    - **Send to the makers** opens a GitHub issue with it filled in. You need an account, and **the issue is public under your GitHub name**. It holds up to 120 recordings, faults first.
@@ -48,7 +48,7 @@ To join the recording reports, save the text of each emailed one in its own `.tx
 
 With GitHub issues the script keeps each person's newest report by itself. It reads every report ever sent, including from Android.
 
-Use its **Reported as faulty** list: `sound`, `words` or `unsuitable`, and how many people said so. **Hardest first** will probably be empty, because it needs ten ratings of a recording. Don't lower `--least` to fill it: three people can find faults, but can't rank recordings.
+Use its **Reported as faulty** list: `read`, `slow`, `sound`, `words`, `cut` or `unsuitable`, and how many people said so. **Hardest first** will probably be empty, because it needs ten ratings of a recording. Don't lower `--least` to fill it: three people can find faults, but can't rank recordings.
 
 Read what people typed under "Anything to add?" in the issues too. The script ignores it.
 

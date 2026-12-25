@@ -40,17 +40,17 @@ import kotlinx.coroutines.withContext
     val hasMine = mine != null && mine.meaning.isNotEmpty()
     if (hasMine) { Quiet("You wrote"); Written(mine!!.meaning) }
     if (simple) {
-        m.simple?.let { Quiet("In simpler words"); Scripts(it, env.settings, big = false) }
+        m.simple?.let { Quiet("In simpler words"); Scripts(it, env.settings, big = false); Listen(env, it) }
         if (m.also.isNotEmpty()) { Quiet("Also said"); Others(env, m.also) }
-        m.plainLine?.let { Quiet(if (here) "The whole line, in simpler words" else "The line you met it in, in simpler words"); Scripts(it, env.settings, big = false) }
+        m.plainLine?.let { Quiet(if (here) "The whole line, in simpler words" else "The line you met it in, in simpler words"); Scripts(it, env.settings, big = false); Listen(env, it) }
     }
     if (english && hasEnglish) {
         if (m.english.isNotEmpty()) Text(m.english, style = MaterialTheme.typography.titleMedium)
         m.found?.let { f -> Senses(f, first = m.english.isEmpty()) }
         if (m.found == null && m.english.isEmpty() && !hasMine) Quiet("The app has no meaning for this word on its own. This may help:")
-        m.part?.let { Quiet("It's part of"); Scripts(it, env.settings, big = false) }
+        m.part?.let { Quiet("It's part of"); Scripts(it, env.settings, big = false); Listen(env, it) }
         if (m.lineEnglish.isNotEmpty()) { Quiet(if (here) "The whole line means" else "The line you met it in means"); Text(m.lineEnglish, style = MaterialTheme.typography.bodyLarge) }
-        if (!m.exact) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
+        if (!m.exact) m.phrase?.let { p -> Quiet("The same word in a phrase"); Scripts(p.line, env.settings, big = false); Listen(env, p.line); if (Meanings.explains(p.line.note, word.ro.lowercase())) Quiet(p.line.note) }
     }
     if (!m.hint && !hasEnglish && !hasMine) Quiet(if (env.book() == null) "One moment…" else if (m.found != null) "Guess from the lines here. The app has no other word for it." else "The app has no meaning for this word yet. Guess from the line, or look it up.")
     // With the English open, another word for it is no longer a hint.
@@ -71,8 +71,8 @@ import kotlinx.coroutines.withContext
     val text = if (set.showUr && !(set.lean == "hi" && set.showHi) || word.hi.isEmpty()) word.ur else word.hi
     val app = remember(text) { env.phone.lookUp(text) }
     var failed by remember { mutableStateOf(false) }
-    // With No English on, the dictionary is in Hindi or Urdu too.
-    val page = "https://" + (if (!set.urduOnly) "en" else if (text == word.ur) "ur" else "hi") + ".wiktionary.org/wiki/" + encoded(text)
+    // With No English on, the dictionary is in the language of the word too.
+    val page = "https://" + (if (!set.urduOnly) "en" else if (text != word.ur) "hi" else if (text.any(Bengali::has)) "bn" else "ur") + ".wiktionary.org/wiki/" + encoded(text)
     fun go(open: () -> Unit) { env.speaker.stop(); env.clips.stop(); failed = runCatching(open).isFailure }
     Text(tr("Look it up"), style = MaterialTheme.typography.titleMedium)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -237,7 +237,7 @@ private const val OWN = "own"
     val all = env.store.kept.values.sortedWith(compareBy({ -it.day }, { it.id }))
     if (all.isEmpty()) {
         Text(tr("No words yet"), style = MaterialTheme.typography.titleLarge)
-        Quiet("Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.")
+        Quiet(if (env.course) "Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day." else "Press and hold any word in a recording, and choose Keep this word. It will come back in Recall from the next day.")
     } else {
         Quiet(if (all.size == 1) "The word you kept. It comes back in Recall." else tr("%d words you kept. They come back in Recall, a few a day.", all.size))
         TrackEntry(env, open)

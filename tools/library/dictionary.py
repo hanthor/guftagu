@@ -2,19 +2,21 @@
 """Makes the app's dictionary from Wiktionary's Hindi and Urdu entries.
 
   dictionary.py build <Hindi.jsonl> <Urdu.jsonl> <folder of packs> <out.tsv>
-  dictionary.py check <out.tsv> <folder of packs>      how much of the recordings it covers
+  dictionary.py check <out.tsv> <folder of packs>      how much it covers of the recordings and of each of the app's own texts
   dictionary.py finds <out.tsv> <folder of packs>      words and their headwords, for DictionaryTest: the app must find the same ones
   dictionary.py sample <out.tsv> <folder of packs> 50  random words from the recordings, to read by eye
 
 The two .jsonl files are the extracts at https://kaikki.org/dictionary/Hindi/ and /Urdu/ (made with wiktextract from the English Wiktionary, CC BY-SA 4.0).
-Apart from the small words of grammar, which dictionary.txt puts plainly, every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
-to which in the other, which form belongs to which headword, and the order. The folder of packs holds the published packs unpacked, or their zips; it says which words matter.
+Apart from the small words of grammar, which dictionary.txt puts plainly, and the words Wiktionary lacks, which dictionary.txt
+adds and the file marks * until a fluent speaker has checked them, every meaning, label and synonym is Wiktionary's, cut to length. What is worked out here is which spelling in one script answers
+to which in the other, which form belongs to which headword, and the order. The folder of packs holds the published packs unpacked, or their zips; it and the app's own texts
+(stories, phrases, exercises) say which words matter.
 """
-import collections, glob, json, os, random, re, sys, unicodedata, zipfile
+import collections, functools, glob, json, os, random, re, sys, unicodedata, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nastaliq import SURE, by_rule
 
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets')
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../app/src/main/assets/languages/ur')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---- Spelling. The same rules as Dictionary.kt: a change here needs one there.
@@ -31,22 +33,24 @@ def hi_key(s, dots=True):
     return re.sub('[^\u0900-\u0963 ]', '', s).strip()
 
 # ---- What people say.
+OWN = ('voices', 'phrases', 'dialogues', 'stories', 'topics', 'teacher', 'tales', 'make', 'real', 'rounds')
 def lines(folder):
-    """(Urdu, Devanagari) of every line in the packs, then in the app's own texts."""
+    """(Urdu, Devanagari) of every line in the packs, then in the app's own texts, whose lines count twice: once for a man and once for a woman speaking."""
     texts = [open(f, encoding='utf8').read() for f in sorted(glob.glob(f'{folder}/installed/*/clips.txt') or glob.glob(f'{folder}/*/clips.txt'))]
     texts = texts or [zipfile.ZipFile(f).read('clips.txt').decode() for f in sorted(glob.glob(f'{folder}/*.zip'))]
     for t in texts:
         for l in t.splitlines():
             if l.startswith('='): c = [re.sub('^[AB]: ', '', x.strip()) for x in l.split('|')]; yield 'pack', c[2], c[3]
     pair = re.compile('[\u0600-\u06ff]')
-    for name in ('voices', 'phrases', 'dialogues', 'stories', 'topics', 'teacher'):
+    for name in OWN:
         for l in open(f'{ASSETS}/{name}.txt', encoding='utf8'):
-            c = [x.strip() for x in l.lstrip('=?*>+-~@').split('|')]
+            c = [x.strip() for x in l.lstrip('=?*>+-~@<!.').split('|')]
             i = next((i for i, x in enumerate(c) if pair.search(x)), None)
             if l[0] == '#' or i is None or i + 1 >= len(c): continue
             for g in (1, 2): yield name, *(re.sub(r'\{([^/}]*)/([^}]*)\}', rf'\{g}', re.sub('^[AB]: ', '', x)) for x in (c[i], c[i + 1]))
 def ur_words(s): return [w for w in (ur_key(x) for x in re.findall('[\u0600-\u06ff]+', re.sub('[۔،؟]', ' ', unicodedata.normalize('NFC', s)))) if w]
 def hi_words(s): return [w for w in (hi_key(x) for x in re.findall('[\u0900-\u0963]+', s)) if w]
+@functools.lru_cache(None)
 def bones(s):
     """Consonants, alike in both scripts, to set the words of a line side by side."""
     out = ''
@@ -54,6 +58,7 @@ def bones(s):
         for x in g: BONES[x] = c
     return ''.join(BONES.get(c, '') for c in s)
 BONES = {}; bones('')
+@functools.lru_cache(None)
 def apart(a, b):
     row = list(range(len(b) + 1))
     for i, x in enumerate(a):
@@ -76,14 +81,21 @@ def match(ur, hi):
         p, q = cost[i, j][1]
         out.append((' '.join(ur[i - p:i]), ' '.join(hi[j - q:j]))); i -= p; j -= q
     return out[::-1]
+def texts(folder):
+    """How often each pair of spellings stands in each text; all the packs are one."""
+    out = collections.defaultdict(collections.Counter)
+    for kind, u, h in lines(folder): out[kind].update(match(ur_words(u), hi_words(h)))
+    return out
+def as_written(folder):
+    """The way each Urdu spelling is mostly written, since ur_key takes دکھائی and دکھایی for one: by that key, where hamzas are used."""
+    seen = collections.Counter(w for _, u, _ in lines(folder) for w in re.findall('[\u0621-\u06d3]+', unicodedata.normalize('NFC', u).replace('ي', 'ی').replace('ك', 'ک')))
+    best = {}
+    for w, _ in seen.most_common(): best.setdefault(ur_key(w), w)
+    return {k: w for k, w in best.items() if re.search('[ئؤ]', w)}
 def corpus(folder):
     """How often each pair of spellings is said: in recordings, and altogether."""
-    said = collections.Counter(); every = collections.Counter()
-    for kind, u, h in lines(folder):
-        for a, b in match(ur_words(u), hi_words(h)):
-            every[a, b] += 1
-            if kind in ('pack', 'voices'): said[a, b] += 1
-    return said, every
+    of = texts(folder)
+    return of['pack'] + of['voices'], sum(of.values(), collections.Counter())
 
 # ---- Wiktionary.
 KINDS = {'noun':'n', 'name':'name', 'verb':'v', 'adj':'adj', 'adv':'adv', 'pron':'pron', 'num':'num', 'det':'det', 'postp':'post', 'prep':'post', 'conj':'conj', 'particle':'part', 'intj':'intj', 'phrase':'phrase', 'prep_phrase':'phrase', 'suffix':'suf', 'contraction':'phrase'}
@@ -172,7 +184,7 @@ class Part:
     """What a headword is as one part of speech."""
     def __init__(self, kind, gender): self.kind, self.gender, self.senses, self.forms, self.weight, self.table = kind, gender, [], set(), 1.0, False
 class Entry:
-    def __init__(self): self.hi, self.ur, self.ro, self.parts, self.same, self.near, self.alts = collections.Counter(), collections.Counter(), {}, {}, [], [], set()
+    def __init__(self): self.heard = False; self.hi, self.ur, self.ro, self.parts, self.same, self.near, self.alts = collections.Counter(), collections.Counter(), {}, {}, [], [], set()
     def head(self, script):
         c = getattr(self, script); return max(c, key=c.get) if c else ''
 
@@ -213,12 +225,12 @@ def merge(H, U, every):
             x.hi = [c[0][0]]
         if not x.ur:
             c = pairs[hi_key(x.hi[0])].most_common(1)
-            if c and c[0][1] >= 2: x.ur = [c[0][0]]
+            if c and c[0][1] >= 2: x.ur = [c[0][0]]; x.heard = True
         urs = {ur_key(u) for u in x.ur}
         for k in dict.fromkeys(hi_key(h) for h in x.hi):
             e = next((e for e in by[k] if not urs or not e.ur or urs & {ur_key(u) for u in e.ur}), None)
             if e: break
-        else: e = Entry(); entries.append(e)
+        else: e = Entry(); e.heard = getattr(x, 'heard', False); entries.append(e)
         first = 3 if x.lang == 'Hindi' else 2
         for i, h in enumerate(x.hi):
             if x.lang == 'Hindi' or not e.hi or hi_key(h) in {hi_key(y) for y in e.hi}: e.hi[h] += first if i == 0 else 1
@@ -276,6 +288,13 @@ def choices():
     for l in open(os.path.join(HERE, 'dictionary.txt'), encoding='utf8'):
         if l.strip() and l[0] != '#': c = [x.strip() for x in l.split('|')]; out[c[0]].append(c[1:])
     return out
+def conjugate(ur, hi):
+    """The spellings of a verb of our own, given as بگاڑنا and बिगाड़ना, the headword first."""
+    u, h = ur[:-2], hi[:-2]; long = h.endswith('ा')
+    ends = [('نا', 'ना'), ('نے', 'ने'), ('نی', 'नी'), ('تا', 'ता'), ('تے', 'ते'), ('تی', 'ती'), ('تیں', 'तीं'), ('', ''), ('کر', 'कर'), ('کے', 'के')] + (
+        [('یا', 'या'), ('ئے', 'ए'), ('ئی', 'ई'), ('ئیں', 'ईं'), ('ؤ', 'ओ'), ('ؤں', 'ऊं'), ('ئیں', 'एं'), ('ئیے', 'इए'), ('ئے', 'एगा'), ('ئے', 'एगी'), ('ئیں', 'एंगे'), ('ئیں', 'एंगी')] if long else
+        [('ا', 'ा'), ('ے', 'े'), ('ی', 'ी'), ('یں', 'ीं'), ('و', 'ो'), ('وں', 'ूं'), ('یں', 'ें'), ('یے', 'िए'), ('ے', 'ेगा'), ('ے', 'ेगी'), ('یں', 'ेंगे'), ('یں', 'ेंगी')])
+    return list(dict.fromkeys(u + a for a, _ in ends)), list(dict.fromkeys(h + b for _, b in ends))
 def add_ours(entries, heads, chosen):
     """Our own additions: spellings that belong to a headword, and the few words marked as unchecked."""
     for e in entries:
@@ -298,8 +317,11 @@ def add_ours(entries, heads, chosen):
         if not e: print('no headword', to); continue
         p = next(iter(e.parts.values()))
         p.forms |= {('ur', ur_key(u), '') for u in ur.split(',')} | {('hi', hi_key(h), '') for h in hi.split(',')}
-    for ur, hi, *kind, meaning in chosen['loan'] + chosen['gap']:
-        e = Entry(); e.ours = True; us, hs = ur.split(','), hi.split(','); kind = (kind[0].split() if kind else ['loan']) + ['']
+    for row, size in [(r, 3) for r in chosen['loan']] + [(r, 4) for r in chosen['gap']]:
+        if row[size:] not in ([], ['checked']): sys.exit(f'after the meaning only "checked" may follow: {" | ".join(row)}')
+        ur, hi, *kind, meaning = row[:size]
+        e = Entry(); e.ours = e.heard = True; e.checked = len(row) > size; us, hs = ur.split(','), hi.split(','); kind = (kind[0].split() if kind else ['loan']) + ['']
+        if kind[0] == 'v' and len(hs) == 1: us, hs = conjugate(ur, hi)
         for i, u in enumerate(us): e.ur[u] = len(us) - i
         for i, h in enumerate(hs): e.hi[h] = len(hs) - i
         p = e.parts['ours'] = Part(kind[0], kind[1]); p.senses = [(meaning, frozenset(), '', ())]; p.forms = {('ur', ur_key(u), '') for u in us} | {('hi', hi_key(h), '') for h in hs}
@@ -410,11 +432,11 @@ def order(senses):
     return sorted((s for s in senses if once[tidy(s[0])] is s), key=lambda s: late.get(label(s), 0))[:SHOWN]
 HEADER = """# Hindi and Urdu dictionary for Guftagu. NOT under the app's MIT licence: this file is under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (see LICENSE.txt beside it).
 # Adapted from Wiktionary, https://en.wiktionary.org, by its contributors: each word's page there lists them in its history. Taken from the extracts of 30 October 2026 at https://kaikki.org/dictionary/Hindi/ and /Urdu/.
-# Changed: Hindi and Urdu entries joined, meanings shortened and limited to five, labels put in plain words, forms gathered under headwords, order by how often a word is said in Guftagu's recordings. Entries marked * are Guftagu's own and unchecked.
+# Changed: Hindi and Urdu entries joined, meanings shortened and limited to five, labels put in plain words, forms gathered under headwords, order by how often a word comes in Guftagu's recordings and its own texts. Entries marked * are Guftagu's own and unchecked.
 # Made by tools/library/dictionary.py. Columns, by tab: Urdu, Devanagari, roman if it isn't by rule, parts, words with the same meaning, related words (the last two in Devanagari).
 # A part: part of speech and gender # [label]meaning # … ~ its other forms in Devanagari ~ in Urdu. Parts are set apart by |. A form with ! belongs first to this word.
 """
-def write(entries, best, every, chosen, out):
+def write(entries, best, every, chosen, asked, out):
     picked = pick(best, entries, chosen); saying = {h: collections.Counter() for h in ()}
     for e in entries:
         ps = list(e.parts.values()); H = hi_key(e.head('hi')); mine = picked.get(H)
@@ -423,7 +445,7 @@ def write(entries, best, every, chosen, out):
         e.list = sorted(ps, key=lambda p: (p is not mine, -getattr(p, 'first', 0)))
     # What a learner may look for: everything heard, and other words with both spellings that aren't only names, rarities or numerals.
     def wanted(e):
-        if not e.ur and e.weight <= 0 or not hi_key(e.head('hi')) or re.search('[०-९]', e.head('hi')): return False
+        if not e.ur and e.weight <= 0 and not any(e is x for x, _ in picked.values()) or not hi_key(e.head('hi')) or re.search('[०-९]', e.head('hi')): return False
         if getattr(e, 'ours', False) or e.weight > .5 or any(e is x for x, _ in picked.values()): return True
         good = [p for p in e.list if p.kind not in ('name', 'suf') and any(label(s) not in ('old', 'rare', 'vulgar', 'slur', 'insult') for s in p.senses)]
         return bool(good) and len(e.head('hi').split()) <= 3
@@ -463,14 +485,14 @@ def write(entries, best, every, chosen, out):
     with open(out, 'w', encoding='utf8') as o:
         o.write(HEADER)
         for e in keep:
-            H = e.head('hi'); U = written.get(H) or e.head('ur') or SURE.get(H) or next((u for (u, h), _ in every.most_common() if h == hi_key(H) and ' ' not in u and bones(u) == bones(h)), '') or by_rule(H)
+            H = e.head('hi'); U = written.get(H) or e.ur and (asked.get(ur_key(e.head('ur')), e.head('ur')) if e.heard else e.head('ur')) or SURE.get(H) or next((u for (u, h), _ in every.most_common() if h == hi_key(H) and ' ' not in u and bones(u) == bones(h)), '') or by_rule(H)
             ro = next((r for r in (app_roman(H, e.ro.get(l, '')) for l in ('Hindi', 'Urdu')) if r), '') if 'Hindi' not in e.ro else app_roman(H, e.ro['Hindi'][:-1] if e.ro['Hindi'].endswith('a') and e.ro['Hindi'][:-1] == e.ro.get('Urdu', '').strip('’‘ʿ') else e.ro['Hindi'])
             parts = []
             for p in e.list:
                 heard = lambda s, k: e.weight > .5 and not re.search('(वाल[ाीे]ं?|इयो|इयेगा|येगा|एंग|ीं|ो)$|(یو|ییگا)$', k) or (s, k) in used
                 hi = often('hi', {k for s, k, _ in p.forms if s == 'hi' and k and ' ' not in k and heard(s, k)} - {hi_key(H)} | {k for q, k in marks if q is p}); ur = often('ur', {k for s, k, _ in p.forms if s == 'ur' and k and ' ' not in k and heard(s, k)} - {ur_key(U)})
                 hi = [('!' if (p, k) in marks else '') + k for k in hi if ' ' not in k]
-                name = ('*' if getattr(e, 'ours', False) else '') + p.kind + (' ' + p.gender if p.gender else '')
+                name = ('*' if getattr(e, 'ours', False) and not e.checked else '') + p.kind + (' ' + p.gender if p.gender else '')
                 parts.append('#'.join([name] + [(f'[{label(s)}]' if label(s) else '') + tidy(s[0]) for s in order(p.senses)]) + '~' + ' '.join(hi) + '~' + ' '.join(ur))
             like = sorted(e.like, key=lambda x: at[x])[:6]; near = [x for x in known(e.near, e) if x not in like][:6]
             o.write('\t'.join([U.replace('ي', 'ی').replace('ك', 'ک'), unicodedata.normalize('NFC', H).lstrip('-'), ro, '|'.join(parts), ','.join(x.head('hi') for x in like), ','.join(x.head('hi') for x in near)]) + '\n')
@@ -484,7 +506,7 @@ def build(hindi, urdu, folder, out):
             for p in e.parts.values(): p.forms |= {('ur', u, r) for s, k, r in p.forms if s == 'hi' for u in [spell(e, p, k, endings)] if u}
     add_ours(entries, heads, chosen)
     f, best = weigh(entries, every)
-    print(len(write(entries, best, every, chosen, out)), 'headwords,', round(os.path.getsize(out) / 1e6, 2), 'MB')
+    print(len(write(entries, best, every, chosen, as_written(folder), out)), 'headwords,', round(os.path.getsize(out) / 1e6, 2), 'MB')
 
 class Book:
     """The finished file, read the way the app reads it (Dictionary.kt)."""
@@ -513,7 +535,8 @@ def check(path, folder):
         band = order[a:b]; print(f'  words {a + 1}-{min(b, len(order))}: {sum(bool(hit[w]) for w in band) / len(band):.1%} of the words, {sum(said[w] for w in band if hit[w]) / sum(said[w] for w in band):.1%} of the times said')
     common = [l.strip() for l in open(os.path.join(ASSETS, 'common.txt'), encoding='utf8') if l.strip()]; ur = {u: w for w in every for u in w[0].split()[:1]}
     print(f'  common.txt: {sum(bool(book.ur.get(ur_key(w)) or ur.get(ur_key(w)) and hit[ur[ur_key(w)]]) for w in common) / len(common):.1%} of {len(common)} forms')
-    texts = [w for w in every if w not in said]; print(f'  only in stories, phrases and conversations: {sum(bool(hit[w]) for w in texts) / max(1, len(texts)):.1%} of {len(texts)} words')
+    for name, words in texts(folder).items():
+        print(f'  {name}: {sum(n for w, n in words.items() if hit[w]) / sum(words.values()):.1%} of what is said, {sum(bool(hit[w]) for w in words) / len(words):.1%} of {len(words)} words')
     print('  most said without one:', ' '.join([w[1] or w[0] for w in order if not hit[w]][:40]))
 def finds(path, folder):
     book = Book(path); said, _ = corpus(folder); words = [w for w, _ in said.most_common(6000)]

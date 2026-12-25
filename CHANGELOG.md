@@ -1,5 +1,67 @@
 # Changes
 
+## 1.29
+
+- **Picture books for beginners.** Eleven short ones, read aloud by a person. First you only look and listen, then you find the right picture by ear, and only then you see the words. The easiest come first, and Today brings them to beginners. In the Library under Stories, and in the web version.
+- **Videos for beginners:** 28 slow, simple videos that people made for learners, in an order to watch them, on YouTube. As before, YouTube learns nothing until you tap.
+- **Listen to the simpler words too.** On a word's page, the simpler meaning and the simpler line now have a Listen button, like every other line.
+- **The web version's first page** turns to Hindi or Urdu at once. On a slow connection it could stay in English until the rest had loaded.
+
+## 1.28
+
+- **More in the web version:**
+  - **Reading lessons** in Devanagari and Nastaliq.
+  - **One question, several voices:** hear several people answer, then record your own answer. The recording stays on the page and is gone when you leave it.
+  - **Keep a word** and it comes back in Recall from the next day.
+- **The web version says so before it uses a voice that works online,** also when your device's own voice stops working halfway.
+- The usual Hindi word for "level", स्तर, everywhere.
+
+## 1.27
+
+- **Practise with someone.** Sit down with a teacher, a friend or a relative, and the app tells each of you what to do: point at pictures, do what is said, name things, then talk. It's in the Library under Speaking, and on Today for beginners.
+- **Neither of you needs the other's language.** All that the helper reads, hears and taps is in Hindi or Urdu. A learner who knows nothing yet meets each word first, with its picture and meaning.
+- **The app remembers which words you knew** and brings the others back. Nothing about your helper is recorded or kept.
+
+## 1.26
+
+- **The app works out which words you know,** one by one, from what you follow, what stops you, what you look up and what you remember. Progress shows how many, and which ones you're learning now.
+- **Recordings with words you're learning come up more,** so you hear them again from other people.
+- **Your level follows from your answers with a proper model** (item response theory). Doing badly on something easy, or well on something hard, says more than what was to be expected.
+- **How hard a recording is comes from learners, too,** once enough people share their answers: if strong learners struggle with it, it's hard.
+- **Hear it again in 2 days, next week, or not at all.** Say so after a recording, and it comes back on that day.
+- **Sharing your answers is asked once, at the start.** Nothing is sent unless you say yes, and you see what is sent first.
+
+## 1.25
+
+- **Today is put together for you, afresh each day.** Everything in the app is weighed by what you need now: phrases about to slip away, a skill you've left alone, what stops you in recordings, what you tend to finish, and what goes with the day's recording. The best that fit into your usual time make the day, so no two weeks are alike.
+- **Each thing says why it's there,** and about how long the day will take.
+- **Something else instead.** Turn a suggestion down and another takes its place. The app remembers, and offers less of what you never do.
+- **How hard a recording is now goes by how fast it's spoken, how clear it is and how rare its words are,** measured for each of them. A long one is no longer called hard for being long. If speed is what stops you, it counts for more.
+- **All the recordings, from the start.** The welcome offers to download everything (about 490 MB), and that is what happens unless you choose otherwise. You can begin at once while they arrive, and on mobile data they wait for Wi-Fi.
+- Lists say where someone speaks fast or slowly, or is hard to make out.
+- Recordings vary more from day to day in theme, place and speaker, and keep to what you like about half the time.
+
+## 1.24
+
+- **A topic lists everything in it, straight away.** It used to open with about ten recordings, and the rest were one more tap away. Now the whole list is there, the shortest first, in groups by length, with the search and the choices on top.
+- **In the web version too**, where long lists no longer come fifty at a time. The recordings of one length can be kept for offline together.
+- **Stories and conversations in the web version**, read out by the browser's own voice.
+
+## 1.23
+
+- **432 more recordings** to download, about 7.5 hours, from people in Uttar Pradesh, Delhi, Lucknow, Bihar, Hyderabad, Rajasthan, Madhya Pradesh and Maharashtra, talking about work, health, music and films, technology, history and the places they live. An AI assistant read the text of 720 and kept these. Nobody has listened to them all, so tell us about a bad one.
+- **The dictionary knows the words of the stories.** Nearly every word in the app's stories, conversations, phrases and exercises now opens a meaning, apart from people's names. About 170 of the new meanings are our own and marked as unchecked, because Wiktionary has none.
+- Names in the stories no longer open the meaning of some other word that is spelled alike.
+
+## 1.22
+
+- **One search for everything, as you type.** At the top of the Library, type a word in any script, spelled however you like, or in English. It finds what the word means, the people who say it, and the stories, talks and phrases that have it.
+- **Hear the word straight from the results.** Each recording comes with the line where the word is said, marked, and a button that plays it. Ask for "rain" and you hear people say *baarish*.
+- Several words at once work now: "bahut achha" used to find nothing. A slip of the finger is forgiven too.
+- It's much faster. All the recordings are read once instead of at every search, and after that each letter takes a few thousandths of a second on our computer.
+- **In the web version, each word is marked as it's said**, as on the phones, in reading along and in the examples of a word. Its search finds the same things faster.
+- Before you type, there are words to try, your last searches, and the words you looked up.
+
 ## 1.21
 
 - **152 more phone calls** to download, 3.8 hours, from Bihar, Uttar Pradesh, Madhya Pradesh, Rajasthan, Hyderabad, Delhi, Lucknow and Maharashtra. Two people sort out something everyday: haggling over tomatoes, a tailor who is late, a car that won't start, a child with a fever, a hotel room with no AC and no tea.

@@ -20,7 +20,7 @@ Figures are from the sources linked, looked up in December 2026.
 You need Python 3 with numpy, and ffmpeg.
 
 1. **Build the Devanagari model** (once). It uses [Wiktionary extracts](https://kaikki.org) for Hindi and Urdu, plus any Hindi text with one sentence per line, such as [OPUS](https://opus.nlpl.eu) or [Tatoeba](https://tatoeba.org).
-   `python3 tools/library/devanagari.py build Hindi.jsonl Urdu.jsonl sentences*.txt app/src/main/assets/{voices,stories,phrases,urdu,topics,dialogues}.txt model.pickle`
+   `python3 tools/library/devanagari.py build Hindi.jsonl Urdu.jsonl sentences*.txt app/src/main/assets/languages/ur/{voices,stories,phrases,urdu,topics,dialogues}.txt model.pickle`
 2. **Harvest.** An archive can be read as it downloads, so nothing big has to fit on disk:
    `python3 tools/library/harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | python3 tools/library/harvest.py indicvoices - --model model.pickle --pack lucknow --title Lucknow --district Lucknow`
    There are five archives, `v1` to `v5`. `--skip` takes a list of recording ids to leave out.
@@ -35,18 +35,45 @@ You need Python 3 with numpy, and ffmpeg.
 4. **Publish.** Copy each new pack to the `packs` branch as `<id>-v<version>.zip` and push it. Then list the packs and push the list to `main`:
    `python3 tools/library/harvest.py catalog dist library/catalog.json https://github.com/hanthor/guftagu/releases/download/library/`
    GitHub Actions checks each file and adds it to the "Recording packs" release. The app reads the list from `main`, so new packs show up without an app update. Raise `version` in `pack.json` (as `retext` does) for people to be offered a corrected pack.
-   Then list the ones that look read aloud, so the app offers them later: `python3 tools/library/readaloud.py <folder of all packs> --out app/src/main/assets/doubts.txt`. If votes are online, [tell the service](votes/README.md) about the new recordings too.
+   Then list the ones that look read aloud, so the app offers them later: `python3 tools/library/readaloud.py <folder of all packs> --out app/src/main/assets/languages/ur/doubts.txt`. If votes are online, [tell the service](votes/README.md) about the new recordings too.
    To use another host, build with `-Pguftagu.catalog=https://…/catalog.json`. An empty value hides downloads.
 
 5. **Title them.** Write a title and tags for each new recording, as below. Without them a recording goes by its topic, and is tagged by it.
 
 6. **Time the words** (optional). Without this, a line lights up as a whole while it plays. With it, each word does.
    Unpack the packs into folders, fetch the model named at the top of `wordtimes.py`, then:
-   `python3 tools/library/wordtimes.py align <model> found.jsonl app/src/main/assets <folder of each pack>…` (about 4 hours for 24 hours of sound on two busy cores; it carries on where it stopped)
-   `python3 tools/library/wordtimes.py pack found.jsonl app/src/main/assets app/src/main/assets <folder of each pack>…`
+   `python3 tools/library/wordtimes.py align <model> found.jsonl app/src/main/assets/languages/ur <folder of each pack>…` (about 4 hours for 24 hours of sound on two busy cores; it carries on where it stopped)
+   `python3 tools/library/wordtimes.py pack found.jsonl app/src/main/assets/languages/ur app/src/main/assets/languages/ur <folder of each pack>…`
    This writes `times.txt` for the built-in recordings and `times/<pack id>.txt` for each pack. They ship inside the app, so packs already published, and already on phones, gain word times without being downloaded again. A line is left out if the number of its words has changed since, so `retext` does no harm; run `pack` again if it did.
 
-For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
+**Project Vaani** (Hindi set only). Accept the terms on [its page](https://huggingface.co/datasets/ARTPARK-IISc/Vaani) and make a read token. You also need `pyarrow`. The whole set is about 1.7 TB, so download a few files of it (`hf download ARTPARK-IISc/Vaani --repo-type dataset --include 'audio/Hindi/train-00000-*' --local-dir vaani`), then:
+
+`python3 tools/library/harvest.py vaani vaani --model model.pickle --nastaliq nastaliq.pickle --district Lucknow --pack lucknow-vaani-hindi --title Lucknow --per-topic 200`
+
+What one speaker said about one picture becomes one recording, with a short silence between utterances, under the topic "Describing pictures", so `--per-topic` caps the whole pack. The pack credits Project Vaani (CC BY 4.0). **This has not yet been run on real data:** it was written from the public column list and the paper's transcription rules. On the first run, check the district names, that rows of one speaker and picture belong together, how the transcripts look, and listen to some recordings. Before publishing, the app's About text, the store listing and `agent/`, which name only IndicVoices, need Vaani's credit too.
+
+### Bengali recordings
+
+`harvest.py indicvoices` also takes recordings whose description says they are Bengali. It needs no model, so leave out `--model`:
+
+`python3 tools/library/harvest.py indicvoices <folder or -> --pack kolkata --title Kolkata --district Kolkata --out dist-bn`
+
+Each line holds the corrected Bengali transcript, without tags, glosses or Latin letters, and a blank Devanagari place. Sensitive subjects, personal details and numbers said or written out are judged by the lists in `tools/library/bengali.py`, on both transcripts as they came too, since the sound keeps the English words, glosses and figures that cleaning takes out. Openings that end mid-phrase are judged by the same file. A run with `--model` is for Urdu and Hindi and passes Bengali recordings over, so languages don't share a pack; a call whose sides differ in this is left out. `catalog` doesn't list Bengali packs. Then `python3 tools/library/harvest.py common common.txt dist-bn/*.zip` writes the words of those packs, most frequent first.
+
+**No real Bengali recording has been downloaded or checked:** this was written for the dataset's format and tested on invented rows only. **The word lists need a Bengali speaker's review.** Don't publish Bengali packs: the app can't open them yet, and its list of packs is for Urdu. `choose.py` passes Bengali recordings over, as its checks read Urdu and Hindi only.
+
+For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/languages/ur/urdu.txt`.
+
+## Listening to what is published
+
+[The listening sheet](docs/listening-sheet.md) has ten recordings from each newer pack (all of a smaller one) and every one in `doubts.txt`, each with a link to play it in the web version. It needs someone who understands spoken Hindi and Urdu.
+
+1. Play a recording right through and write its verdict in the last column: `fine`, `sounds read aloud`, `bad sound`, `words don't match`, `cut off` or `not suitable`. Commit the sheet whenever you like. If an edit leaves a line that cannot be read, both commands stop and name it, and change nothing.
+2. `python3 tools/library/listening.py sum` says how many flagged recordings were heard, what share of them sound read aloud, the same share for the others, and which are bad and should be removed. Calls and the Hindi archives are never judged by the check, so the others are only a rough comparison.
+
+To renew the sheet after packs or `doubts.txt` change, fetch the published packs and run `write`. Verdicts already filled in stay.
+
+`git fetch origin packs && mkdir -p dist && git archive FETCH_HEAD | tar -x -C dist && python3 tools/library/listening.py write dist`
 
 ## Titles and tags
 
@@ -61,7 +88,10 @@ To add or correct some:
 1. `python3 tools/library/titles.py show <folder of packs>` prints the recordings that have no title yet, with their words. Read each one and write its line.
    - **A title** is two to six words saying what this recording is about, in everyday language. If the transcript is unclear, keep it general. Never use a private person's name, number or address.
    - **Tags** can be several: `food home shopping family love work study health music film art travel city history language nature farming animals sport technology people faith politics caste law`. The interests in `Course.kt` are made of them.
-   - **Faith, politics, caste and law get a `!`** (`faith!`). Such a recording is listed and can be searched for, but never picked or suggested. [These are waiting](docs/recordings-to-check.md). Once a person has listened and is happy with it, they remove the `!`.
+   - **Faith, politics, caste and law get a `!`** (`faith!`). Such a recording is listed and can be searched for, but never picked or suggested. [These are waiting](docs/recordings-to-check.md). A person listens before the `!` comes off:
+     1. `python3 tools/library/titles.py listen <folder of packs> <out folder>` makes an offline page (`index.html`, for Firefox or Chrome) with each waiting recording's audio, transcript, title and tags. The listener chooses clear, or keep with a reason, and exports the decisions. Batches are fine.
+     2. `python3 tools/library/titles.py apply decisions.txt` removes the `!` from the cleared ones only, saves the reasons for the kept ones in `library/kept.txt`, raises the version if anything was cleared, and stamps `catalog.json`. A file with an unknown id, or a keep without a reason, changes nothing.
+     3. Run `titles.py waiting` as below, and commit the changed files.
 2. Raise the number in the first line of `titles.txt`.
 3. `python3 tools/library/titles.py check <folder of packs>` finds missing and badly formed lines.
 4. `python3 tools/library/titles.py stamp library/catalog.json` writes the new version and checksum into the list, and `titles.py waiting <folder of packs> docs/recordings-to-check.md` renews the list of those to check.
@@ -88,7 +118,7 @@ Read-aloud items, noisy or clipped sound, long silences, recordings that spell o
 
 ## Questions about a video
 
-Questions about a stretch of a YouTube video go in `app/src/main/assets/video-questions.txt`, which is empty until someone has written some. **Only write about what you watched yourself,** to the end of the stretch and with the sound on. Don't work from a title, a description, captions or a machine's summary.
+Questions about a stretch of a YouTube video go in `app/src/main/assets/languages/ur/video-questions.txt`, which is empty until someone has written some. **Only write about what you watched yourself,** to the end of the stretch and with the sound on. Don't work from a title, a description, captions or a machine's summary.
 
     # id | link | start | end | title | who watched it, and when
     ? question in Urdu script | Devanagari | roman | English
@@ -114,7 +144,7 @@ Never copy what's said word for word beyond the few words a question needs. `gra
   - `# id | step 1-6 | topic | place | who | seconds` and, for calls, `| first role | second role`
   - `@ question they were asked | Devanagari` (optional)
   - `= start | end | Urdu | Devanagari | roman | English`; the last two may be blank. On calls each text starts with `A: ` or `B: `
-  - optional `?` questions and `*` vocabulary, as in `app/src/main/assets/voices.txt`
+  - optional `?` questions and `*` vocabulary, as in `app/src/main/assets/languages/ur/voices.txt`
 - `<clip id>.ogg`: Opus, mono
 - `times.txt`: when each word is said (optional, and only from the version of the app that has word times; older ones refuse a pack with a file they don't know)
 

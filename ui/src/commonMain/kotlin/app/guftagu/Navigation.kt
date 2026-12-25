@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
             // A page starts afresh next time; the one beneath is as it was left.
             held.removeState(trail); trail = trail.substringBeforeLast('\n', "")
         }
-        env.reminders = nudges != null
+        env.reminders = nudges != null && env.course
         env
     }
     val set = env.settings
@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.LayoutDirection
             arrived()
         }
         env.asked.lastOrNull()?.let { WordPage(env, it) { env.asked.clear(); env.tab = 2; env.part = MINE; held.removeState(trail); trail = "" } }
-        if (!set.welcomed) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
+        if (!set.welcomed && env.course) Welcome(env) { env.store.update { it.copy(welcomed = true) } }
         else if (route.isEmpty()) held.SaveableStateProvider("") { Home(env, go) }
         else {
             BackHandler { env.back() }
@@ -66,6 +66,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                     "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
+                    "book" -> BookScreen(env, env.content.books.first { it.id == arg }, go)
+                    "watching" -> WatchingScreen(env, go)
+                    "watch" -> WatchScreen(env, env.content.watch.first { it.video == arg })
                     "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
                     "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                     "videos" -> VideosScreen(env, go)
@@ -75,9 +78,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                     "word" -> WordScreen(env, arg)
                     "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
-                    "library" -> if (arg.isEmpty()) LibraryScreen(env, "", go) else ThemeScreen(env, arg, go)
-                    "all" -> LibraryScreen(env, arg, go)
-                    "look" -> LookUpScreen(env)
+                    "library", "all" -> LibraryScreen(env, arg, go)
+                    "look" -> FindScreen(env, go)
                     "places" -> PlacesScreen(env)
                     "deva", "script" -> LessonScreen(env, Script.entries.first { it.id == route.substringBefore(':') }, arg.toInt())
                     "letters" -> LettersScreen(env, Script.valueOf(arg))
@@ -89,6 +91,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
+                    TOGETHER -> TogetherScreen(env)
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
                     "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
@@ -110,7 +113,8 @@ import androidx.compose.ui.unit.LayoutDirection
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
             listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
-                NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
+                // Reading lessons are part of a course.
+                if (i != 1 || env.course) NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->

@@ -26,10 +26,10 @@ class NavigationTest {
     private val app = File(System.getProperty("app"))
     private val font = { name: String -> app.resolve("res/font/$name.ttf") }
     private val fonts = Fonts(FontFamily(Font(font("noto_nastaliq"))), FontFamily(Font(font("mukta")), Font(font("mukta_bold"), FontWeight.Bold)))
-    private val content = Content { app.resolve("assets/$it").readText() }
+    private val content = Content { app.resolve("assets/languages/ur/$it").readText() }
     private val store = Store(null, { 20810 }) {}
-    private val words = Words(app.resolve("assets/urdu.txt").readText())
-    private val dictionary = lazy { Dictionary(app.resolve("assets/dictionary/words.tsv").readText()) }
+    private val words = Words(app.resolve("assets/languages/ur/urdu.txt").readText())
+    private val dictionary = lazy { Dictionary(app.resolve("assets/languages/ur/dictionary/words.tsv").readText()) }
     private val packs = Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }
     private var asked by mutableStateOf<String?>(null)
     private lateinit var env: Env
@@ -77,17 +77,17 @@ class NavigationTest {
     @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
     @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
     @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
-    @Test fun `a page of the Library and back`() = visit("Look up a word", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
+    @Test fun `a page of the Library and back`() = visit("In any script, or in English", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
     @Test fun `the questions from Progress and back`() = visit("How well do you speak now?", "Days in a row") { tab("Progress"); tap("Level, reading, place and interests") }
 
     @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
         welcomed(); show()
         tap("Start today's practice"); assertTrue(has("Show meaning"))
-        back(); assertTrue(has("Recall")); tap("Not this one today"); assertFalse(has("Recall"))
-        tap("Begin"); assertFalse(has("Not this one today"))
-        back(); assertTrue(has("Not this one today")); assertFalse(has("Recall"), "it forgot what was passed over")
+        back(); assertTrue(has("Recall")); tap("Something else instead"); assertFalse(has("Recall"))
+        tap("Begin"); assertFalse(has("Something else instead"))
+        back(); assertTrue(has("Something else instead")); assertFalse(has("Recall"), "it forgot what was passed over")
         back(); assertTrue(has("Aadaab!"))
-        tap("Start today's practice"); back(); assertTrue(has("Recall"), "a page opened again starts afresh")
+        assertFalse(has("Recall"), "what they turned down stays away for the day")
     }
 
     @Test fun `a pack can be added from a file where nothing can be downloaded`() = visit("Add a pack from a file", "By theme") {
@@ -96,9 +96,9 @@ class NavigationTest {
 
     @Test fun `a part of the Library is left with Back, with its tab, or for another tab`() = runComposeUiTest {
         welcomed(); show(); tab("Library")
-        tap("Stories"); assertTrue(has("Longer stories")); back(); assertFalse(has("Longer stories")); assertTrue(has("Look up a word"))
-        tap("Stories"); tab("Library"); assertTrue(has("Look up a word"))
-        tap("Stories"); tab("Today"); assertTrue(has("Aadaab!")); tab("Library"); assertTrue(has("Look up a word"))
+        tap("Stories"); assertTrue(has("Longer stories")); back(); assertFalse(has("Longer stories")); assertTrue(has("Search words, voices and stories"))
+        tap("Stories"); tab("Library"); assertTrue(has("Search words, voices and stories"))
+        tap("Stories"); tab("Today"); assertTrue(has("Aadaab!")); tab("Library"); assertTrue(has("Search words, voices and stories"))
     }
 
     @Test fun `a page asked for from outside opens on its own`() = runComposeUiTest {

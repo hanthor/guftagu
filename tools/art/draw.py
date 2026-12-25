@@ -1,4 +1,4 @@
-"""Draws the Library's pictures: python3 tools/art/draw.py writes app/src/main/assets/art.txt, and with a folder also an .svg of each to look at.
+"""Draws the Library's pictures: python3 tools/art/draw.py writes app/src/main/assets/languages/ur/art.txt, and with a folder also an .svg of each to look at.
 
 Each is 120 by 80. In art.txt "# name | colour" begins one, with what is behind it, and each line after is a colour, a width (0 for a filled shape) and a path.
 """
@@ -64,7 +64,7 @@ pic('taxi', MINT, (SKY, box(8, 14, 16, 44)+box(28, 24, 14, 34)+box(84, 10, 14, 4
 def svg(name): b, s = P[name]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':
     top = Path(__file__).resolve().parents[2]
-    (top / 'app/src/main/assets/art.txt').write_text(''.join(f'# {k} | {b}\n' + ''.join(f'{c} {n(w)} {d}\n' for c, w, d in s) for k, (b, s) in P.items()))
+    (top / 'app/src/main/assets/languages/ur/art.txt').write_text(''.join(f'# {k} | {b}\n' + ''.join(f'{c} {n(w)} {d}\n' for c, w, d in s) for k, (b, s) in P.items()))
     for out in sys.argv[1:]:
         Path(out).mkdir(parents=True, exist_ok=True)
         for k in P: (Path(out) / f'{k}.svg').write_text(svg(k))
