@@ -478,7 +478,7 @@ function asking(line, en) {
 // ---- Words the learner kept, and Recall, which brings them back.
 function myWords() {
   const all = web.keptWords(), due = web.dueWords()
-  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => { recall(); scrollTo(0, 0); focus() }, 'main') },
+  page({ title: tr('My words'), bottom: due.length > 0 && button(tr('Recall'), () => go('/words?recall'), 'main') },
     all.length === 0 ? [h('h2', {}, tr('No words yet')), quiet('Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.')]
       : [all.length === 1 ? quiet('The word you kept. It comes back in Recall.') : quiet('%d words you kept. They come back in Recall, a few a day.', all.length), all.map(k => {
         const e = h('section', { class: 'panel' }, scripts(k.word, { en: false }), k.meaning && own(k.meaning), h('p', { class: 'quiet' }, k.back))
@@ -486,19 +486,24 @@ function myWords() {
         e.append(remove); return e
       })])
 }
-/** Asks about the first word that's due, and goes on until none is. */
-async function recall() {
-  const [id] = web.dueWords(), w = web.keptWords().find(x => x.id === id), mine = here()
-  if (!w) return myWords()
+/** Asks about the first word that's due, and goes on until none is. Those in [again] were forgotten just now, and come back after a few others, as in the app. */
+async function recall(again = []) {
+  const due = web.dueWords(), queue = [...due.slice(0, again[0]?.after ?? 0), ...again.map(x => x.id), ...due], id = queue[0], w = web.keptWords().find(x => x.id === id), mine = location.href
+  if (!w) return history.state?.inside ? history.back() : go('/words', true)
   if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
-  await voice.ready(); if (mine !== here()) return
+  await voice.ready(); if (mine !== location.href) return
   const at = web.source(id), gap = w.gap, said = scripts(w.line, { en: false })
   const hear = w.own != null ? null : at ? bar(w.clip, at.start, at.end) : voice.can() && button(tr('Listen'), () => voice.say(id, [w.line]), 'tonal', 'play')
+  let graded = false
   const show = () => {
     hush()
     const about = h('div', {}, meaning(w.word, w.line, null, true))
     ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
-    const grade = n => () => { web.grade(id, n); recall(); scrollTo(0, 0); focus() }
+    const grade = n => async () => {
+      if (graded) return; graded = true; web.grade(id, n)
+      const left = again.filter(x => x.id !== id).map(x => ({ ...x, after: Math.max(0, x.after - 1) })); if (n === 0) left.push({ id, after: 4 })
+      await recall(left); scrollTo(0, 0); focus()
+    }
     page({ title: tr('A word you kept'), back: '/words', bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
       const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
     }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), said))
@@ -713,7 +718,7 @@ function route() {
   else if (p === '/talks') talks()
   else if (p === '/reading') lessons()
   else if (p.startsWith('/reading/')) return lesson(arg)
-  else if (p === '/words') myWords()
+  else if (p === '/words') return new URLSearchParams(location.search).has('recall') ? recall() : myWords()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
   else if (p === '/you') you()
   else if (p === '/videos') videos()

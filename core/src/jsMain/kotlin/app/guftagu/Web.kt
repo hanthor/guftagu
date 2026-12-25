@@ -171,8 +171,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun kept(word: dynamic): dynamic = store.kept[Kept.id(line(word))]?.let { shown(it) }
     /** Where the line a word was met in is said, if that was in a recording whose text is here. */
     fun source(id: String): dynamic = store.kept[id]?.let { k -> Examples.source(k, clips[k.clip]?.takeIf { it.id !in away }) }?.let { json("start" to it.segment.start, "end" to it.segment.end) }
-    /** [grade] is from 0, again, to 3, easy. */
-    fun grade(id: String, grade: Int) { due().find { it.phrase.id == id }?.let { store.grade(it, Grade.entries[grade]) } }
+    /** [grade] is from 0, again, to 3, easy. A word that was forgotten may be graded once more on the same day. */
+    fun grade(id: String, grade: Int) { store.kept[id]?.let { store.grade(Card(it.phrase, Mode.WORD, it.card !in store.memory), Grade.entries[grade]) } }
 
     // ---- Recordings.
     private val away get() = store.away
