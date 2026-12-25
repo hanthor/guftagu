@@ -92,6 +92,37 @@ for (const [script, lesson, word, sound, letter] of [['deva', 11, 'टिकट 
   }
 })
 
+for (const [script, name, own, other] of [['deva', 'देवनागरी', /[\u0900-\u097F]/, 'hi'], ['script', 'نستعلیق', /[\u0600-\u06FF]/, 'ur']]) test(`whole ${script} lines are read three times, on a small phone, and finishing is saved`, async t => {
+  const p = await person(t, SMALL); await p.clock.install(); await speaks(p); await begin(p); await p.goto(U + '/reading'); await p.getByRole('button', { name }).click()
+  const card = p.getByRole('link', { name: /^Read whole lines/ }); await card.getByText("Four short lines. After more lessons they'll use only letters you've met.").waitFor()
+  await card.click(); await p.waitForURL(`**/reading/lines-${script}`)
+  const line = p.locator('.panel .line'), checks = p.locator('.checks'), times = p.locator('.times'), next = () => p.tap1('Next line')
+  await line.waitFor(); assert.match(await line.innerText(), own); assert.equal(await line.getAttribute('lang'), other); assert.equal(await checks.count(), 0); await p.shot(`204-${script}-line`, true)
+  await p.clock.fastForward(5000); await p.tap1('Check'); assert.equal(await times.innerText(), '0:05')
+  // What checks it is in the other letters: here, those of someone who reads neither.
+  assert.match(await checks.innerText(), /[a-z]/); assert.doesNotMatch(await checks.innerText(), own); await p.getByRole('button', { name: 'Listen' }).click()
+  await p.waitForFunction(() => window.said.length > 1); await p.shot(`205-${script}-checked`, true)
+  await p.tap1('Read it again'); await p.tap1("I've read it"); await p.tap1('Read it again'); await p.clock.fastForward(2000); await p.tap1("I've read it")
+  assert.match(await times.innerText(), /^0:05 → 0:0\d → 0:02$/); assert.equal(await p.getByRole('button', { name: 'Read it again' }).count(), 0); await next()
+  // A line left before the third reading isn't compared.
+  await p.clock.fastForward(30000); await p.tap1('Check'); await next()
+  for (let n = 2; n < 4; n++) { await p.tap1('Check'); await next() }
+  await p.getByText('Lines read: 4').waitFor(); await p.getByText('First reading 0:05, last reading 0:02').waitFor(); await p.shot(`206-${script}-lines-end`, true)
+  const s = await saved(p); assert.ok(s.finished[`lines:${script}`] > 0, 'as the Android app keeps it'); assert.ok(Object.values(s.days).some(d => d.s >= 37), 'the time counts')
+  await p.getByRole('link', { name: 'Finish' }).click(); await p.waitForURL('**/reading'); await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^Read whole lines.*Done/ }).waitFor()
+  // Once the letters are met, the lines are made only of those.
+  await p.evaluate(script => { const s = JSON.parse(localStorage.getItem('guftagu-progress')); for (let i = 0; i < 30; i++) s.finished[`${script}:${i}`] = 1; localStorage.setItem('guftagu-progress', JSON.stringify(s)) }, script)
+  await p.reload(); await p.getByRole('button', { name }).click(); await p.getByText("Four lines made only of letters you've met").waitFor()
+})
+
+test('whole lines can be read by keyboard, with no voice', async t => {
+  const p = await person(t, SMALL); await begin(p); await p.goto(U + '/reading/lines-deva'); await p.getByRole('button', { name: 'Check' }).focus()
+  const at = () => p.evaluate(() => document.activeElement.matches('.bottom button.main') ? document.activeElement.textContent : document.activeElement.tagName)
+  await p.keyboard.press('Enter'); assert.equal(await at(), 'Read it again'); assert.equal(await p.getByRole('button', { name: 'Listen' }).count(), 0); await p.locator('.panel .line').waitFor(); await p.locator('.checks').waitFor()
+  await p.keyboard.press('Enter'); assert.equal(await at(), 'H1')
+  await p.getByRole('button', { name: "I've read it" }).focus(); await p.keyboard.press('Enter'); assert.equal(await at(), 'Read it again')
+})
+
 test('a word can be spelt by keyboard', async t => {
   const p = await person(t, SMALL); await begin(p); await p.goto(U + '/reading/deva-0'); await spelling(p)
   await p.locator('.letter').first().focus()
@@ -104,6 +135,12 @@ test('a reading lesson has no Latin letters for someone who wants no English', a
   await p.goto(U + '/reading/script-0'); await p.locator('.bottom button').waitFor(); assert.deepEqual(await latin(p), []); await p.locator('.bottom button').click(); await p.locator('.choice').first().click(); assert.deepEqual(await latin(p), [])
   await p.locator('.bottom button').click(); while (!await p.locator('.letter').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }
   assert.deepEqual(await latin(p), []); await spell(p); assert.deepEqual(await latin(p), [])
+  for (const script of ['deva', 'script']) {
+    await p.goto(`${U}/reading/lines-${script}`); const main = p.locator('.bottom button.main'); await main.waitFor(); assert.deepEqual(await latin(p), [])
+    await main.click(); await p.locator('.checks').waitFor(); assert.deepEqual(await latin(p), [])
+    for (let n = 0; !await p.locator('.bottom a').count(); n++) { assert.ok(n < 30); await main.click() }
+    assert.deepEqual(await latin(p), [])
+  }
 })
 
 const ONLINE = /voice works online/, SILENT = "The voice didn't play. You can read it instead."

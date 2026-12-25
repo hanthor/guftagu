@@ -713,6 +713,7 @@ function lessons() {
   const s = script ??= web.reading(), pick = (id, name, lang) => chip(name, s === id, () => { script = id; lessons() }, lang)
   page({ title: tr('Reading') }, h('h2', {}, tr('Learn to read')), h('div', { class: 'row' }, pick('deva', 'देवनागरी', 'hi'), pick('script', 'نستعلیق', 'ur')),
     quiet('You already know these words by ear. Learn to recognise them on the page, a few letters at a time.'),
+    wholeCard(s),
     h('ul', { class: 'list' }, web.lessons(s).map(l => h('li', {}, h('a', { class: 'card', href: `/reading/${s}-${l.index}` }, h('b', {}, `${l.index + 1}. ${l.title}`), inScript(s === 'deva' ? 'hi' : 'ur', l.sample, 'face small'),
       l.letters && [h('span', { class: 'quiet' }, tr('New letters:')), inScript(s === 'deva' ? 'hi' : 'ur', l.letters)], l.done && h('span', { class: 'fit' }, tr('Done')))))))
 }
@@ -782,6 +783,47 @@ async function lesson(id = '') {
       l.words.map(w => h('div', { class: 'panel' }, inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain))))
   }
   leave = time; meet()
+}
+
+function wholeCard(s) {
+  const c = web.linesCard(s)
+  return h('a', { class: 'card', href: `/reading/lines-${s}` }, h('b', {}, tr('Read whole lines')), h('span', { class: 'quiet' }, tr(c.ready ? "Four lines made only of letters you've met" : "Four short lines. After more lessons they'll use only letters you've met.")), c.done && h('span', { class: 'fit' }, tr('Done')))
+}
+const ROUND = [k('Read it aloud, then check yourself.'), k('Once more, a little smoother.'), k("Last time, the way you'd say it to a friend.")]
+/** Whole lines in one script, each read aloud a few times: once slowly, with something to check against, and then for flow. */
+async function wholeLines(s) {
+  const mine = here(); await voice.ready(); if (mine !== here()) return
+  if (!['deva', 'script'].includes(s)) return lost()
+  script = s
+  const { rounds, lines } = web.wholeLines(s), lang = s === 'deva' ? 'hi' : 'ur', top = { title: tr('Read whole lines'), back: '/reading' }, [time, to] = timed(), took = lines.map(() => [])
+  let at = 0, round = 1
+  const onward = () => { at++; round = 1; to(read) }, again = () => { round++; to(read) }
+  function read() {
+    const x = lines[at]; if (!x) return end()
+    const since = performance.now(), checks = h('div', { class: 'part' }), keys = h('div', { class: 'play' })
+    const check = button(tr(round === 1 ? 'Check' : "I've read it"), () => {
+      took[at].push((performance.now() - since) / 1000)
+      const other = ['ur', 'hi', 'ro', 'en'].filter(o => x.other[o])
+      checks.append(h('p', { class: 'quiet times', dir: 'ltr' }, took[at].map(t => web.clock(t)).join(' → ')), inLesson(x.line) || '',
+        h('div', { class: 'panel checks' }, h('div', { class: 't big' }, other.map(o => h('p', { class: o, lang: LANG[o] || 'en', dir: o === 'ur' ? 'rtl' : 'ltr' }, x.other[o])))))
+      const main = button(tr(round < rounds ? 'Read it again' : 'Next line'), round < rounds ? again : onward, 'main')
+      keys.replaceChildren(main, ...round < rounds ? [button(tr('Next line'), onward)] : [])
+      // The button that had the focus has gone.
+      main.focus({ preventScroll: true })
+      if (voice.can()) voice.say('lesson', [x.line])
+    }, 'main')
+    keys.append(check)
+    page({ ...top, progress: 100 * (at + (round - 1) / rounds) / lines.length, bottom: keys }, mute(), quiet(ROUND[round - 1]), h('div', { class: 'panel' }, inScript(lang, x.written, 'face small line')), checks)
+    voiceNotes()
+  }
+  function end() {
+    web.finished('lines', s)
+    // Only lines read all the way through can be compared.
+    const whole = took.filter(t => t.length === rounds), sum = i => web.clock(whole.reduce((n, t) => n + t[i], 0))
+    page({ ...top, progress: 100, bottom: link(tr('Finish'), '/reading', 'main') }, h('h2', {}, tr('Lines read: %d', lines.length)),
+      whole.length > 0 && h('p', {}, tr('First reading %s, last reading %s', sum(0), sum(rounds - 1))), quiet('Reading the same lines again is what makes reading quick.'))
+  }
+  leave = time; read()
 }
 
 // ---- Videos on YouTube, and the clips a learner keeps from them.
@@ -887,6 +929,7 @@ function route() {
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()
   else if (p === '/reading') lessons()
+  else if (p.startsWith('/reading/lines-')) return wholeLines(arg.slice(6))
   else if (p.startsWith('/reading/')) return lesson(arg)
   else if (p === '/words') myWords()
   else if (p === '/recall') return recall()
