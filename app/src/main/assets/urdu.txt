@@ -1959,3 +1959,4 @@ You're on mobile data, so they'll wait for Wi-Fi. | آپ موبائل ڈیٹا �
 You can start right away. They arrive while you practise. | آپ ابھی شروع کر سکتے ہیں۔ یہ آپ کی مشق کے دوران آتی رہیں گی۔ | आप अभी शुरू कर सकते हैं। ये आपकी मश्क़ के दौरान आती रहेंगी।
 Your recordings are waiting for Wi-Fi. | آپ کی ریکارڈنگز وائی فائی کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग वाई-फ़ाई का इंतज़ार कर रही हैं।
 Use mobile data | موبائل ڈیٹا استعمال کیجیے | मोबाइल डेटा इस्तेमाल कीजिए
+Your recordings are waiting for a connection. | آپ کی ریکارڈنگز انٹرنیٹ کا انتظار کر رہی ہیں۔ | आपकी रिकॉर्डिंग इंटरनेट का इंतज़ार कर रही हैं।
