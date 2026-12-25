@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
 private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: content.real.prompts.find { it.id == id }
-private fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
+internal fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable private fun whenSaid(env: Env, t: Telling): String {
     val ago = env.store.day() - t.day
@@ -42,21 +42,6 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
         Text(tr("Talk for a minute or two, listen back, and get help from any AI assistant if you like."), style = MaterialTheme.typography.bodyMedium)
         Button({ open("tell") }) { Text(tr("Start talking")) }
         if (env.store.told.isNotEmpty()) TextButton({ open("tellings") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Recordings of you")) }
-    }
-}
-
-/** Offers to tell yesterday's story again. */
-@Composable fun TellAgain(env: Env, open: (String) -> Unit) {
-    val s = env.store
-    val t = Telling.again(s.told.values, s.day()) ?: return
-    Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Text(tr("Say it again?"), style = MaterialTheme.typography.titleMedium)
-        Text(env.gist(env.about(t)), style = MaterialTheme.typography.bodyLarge)
-        Quiet("You talked about this last time. Tell it once more, and then hear both.")
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ open("tell:${t.id}") }) { Text(tr("Tell it again")) }
-            TextButton({ s.tell(t.copy(rest = true)) }) { Text(tr("No, thank you")) }
-        }
     }
 }
 

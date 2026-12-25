@@ -36,6 +36,9 @@ private fun minutes(clips: List<Clip>) = (clips.sumOf { it.seconds.toDouble() } 
 
 private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", Fit.STRETCH to "A stretch", Fit.HARD to "Hard for now")
 
+/** How [c] is spoken, where that stands out. */
+fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.clear < Pace.DIM) "Hard to make out" else if (it.rate >= Pace.FAST) "Fast speech" else if (it.rate <= Pace.SLOW) "Slow speech" else null }
+
 /** One recording in a list: its title, who speaks, and whether it suits the learner, with a new word or two. [found] is the line a search turned up. */
 @Composable fun Voice(env: Env, c: Clip, open: (String) -> Unit, aim: Aim = env.aim, found: Line? = null, /** Whether to show what it's about, where the list mixes themes. */ pictured: Boolean = false) = Panel(onClick = { open("clip:${c.id}") }) {
     val s = env.settings
@@ -46,7 +49,7 @@ private val FITS = mapOf(Fit.EASY to "Easy for you", Fit.RIGHT to "Your level", 
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(called(c), style = MaterialTheme.typography.titleMedium)
             Quiet(listOf(clock(c.seconds), who(c), tr(c.sub)).joinToString(" · "))
-            Text(tr(FITS.getValue(aim.fit(c))) + if (new.isEmpty()) "" else " · " + tr("New: %s", new.joinToString(if (s.urduOnly && !s.appInHi) "، " else ", ", transform = ::face)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
+            Text(tr(FITS.getValue(aim.fit(c))) + (manner(env, c)?.let { " · " + tr(it) } ?: "") + if (new.isEmpty()) "" else " · " + tr("New: %s", new.joinToString(if (s.urduOnly && !s.appInHi) "، " else ", ", transform = ::face)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
             found?.let { Text("“" + face(it) + "”", style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
         if ("clip:${c.id}" in env.store.finished) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)

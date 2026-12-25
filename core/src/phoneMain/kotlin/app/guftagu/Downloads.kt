@@ -44,6 +44,8 @@ interface Downloading {
     fun from(place: String): List<Offer>
     fun look()
     fun get(list: List<Offer>)
+    /** Asks for [list] without using mobile data for it: what can't come now comes once there is Wi-Fi. */
+    fun later(list: List<Offer>)
     fun stop(list: List<Offer>)
     fun go()
     /** What to tell the learner about [e], as a text from urdu.txt. */
@@ -150,6 +152,8 @@ class Downloads(private val packs: Packs, private val catalog: String, private v
     }
 
     override fun get(list: List<Offer>) { add(list); start(if (mobile()) list.map { it.id } else emptyList()) }
+
+    override fun later(list: List<Offer>) { add(list); if (unmetered()) start(emptyList()) }
 
     private fun add(list: List<Offer>) {
         lock.hold {

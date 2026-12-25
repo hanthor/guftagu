@@ -70,8 +70,8 @@ class CourseTest {
         assertEquals(listOf("c", "a"), food.recordings(l).map { it.id })
         val done = content.clips.associate { "clip:${it.id}" to 1L }
         assertEquals("c", Course.clip(content, l, food, done, 9).id)
-        assertEquals("a", Course.clip(content, l, food, done + ("clip:c" to 2L), 9).id)
-        assertEquals("b", Course.clip(content, l, food, done + mapOf("clip:c" to 2L, "clip:a" to 3L), 9).id, "another theme rather than a repeat")
+        assertEquals("b", Course.clip(content, l, food, done + ("clip:c" to 2L), 9).id, "another theme after two on food")
+        assertEquals("a", Course.clip(content, l, food, done + mapOf("clip:c" to 2L, "clip:b" to 3L), 9).id)
     }
 
     @Test fun choiceIsBackedUp() { val s = store(1); s.update { it.copy(unit = "food") }; assertEquals("food", Store(s.export(), { 1L }) {}.settings.unit) }
