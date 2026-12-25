@@ -397,9 +397,10 @@ function teller(id, lines, { label = k('Play'), onEnd } = {}) {
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
     note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent)
   }, coming.signal)
-  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, voice.online() && quiet("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here."))
+  return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, sends())
 }
 const mute = () => !voice.can() && quiet("This browser has no Hindi voice, so there's only the text. Phones usually have one.")
+const sends = () => voice.online() && quiet("This browser's voice works online: what it reads goes to the browser's maker. It never gets anything you say or do here.")
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
 const share = (title, url) => h('button', { type: 'button', class: 'icon', 'aria-label': tr('Share'), onclick: async () => { url = new URL(url, location).href; try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); said(tr('Link copied.')) } } catch { } } }, icon('share'))
@@ -505,7 +506,7 @@ async function recall() {
   const text = !hear && !w.own ? said : w.own == null && h('div', {}, button(tr('Show the text'), () => text.replaceWith(said)))
   page({ title: tr('A word you kept'), back: '/words', bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
     w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
-      : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, text))
+      : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, hear && !at && sends(), text))
 }
 /** Keeps the word [w] of [line], or says when it comes back. */
 function keeping(w, line, from, leave) {
@@ -584,7 +585,7 @@ async function lesson(id = '') {
   let count = 0, wrong = 0
   const parts = w => h('div', { class: 'panel' }, h('div', { class: 'row', dir: l.written === 'ur' ? 'rtl' : 'ltr' }, w.parts.map(p => h('div', {}, inScript(l.written, p.piece, 'face small'), p.sound && inScript(l.plain, p.sound)))), inScript(l.written, w.written, 'face small'), inScript(l.plain, w.plain), speak(w.line))
   function meet() {
-    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)),
+    page({ ...top, progress: 0, bottom: button(tr('Start reading'), () => to(ask), 'main') }, l.tip && h('div', { class: 'panel soft' }, h('p', {}, l.tip)), mute(), sends(),
       l.letters.map(x => h('div', { class: 'panel' }, inScript(l.written, x.glyph, 'face'), x.desc ? h('p', {}, x.desc) : inScript(l.plain, x.sound), x.word && [inScript(l.written, x.word.written, 'face small'), inScript(l.plain, x.word.plain), speak(x.word.line)],
         x.shapes && [quiet(x.shapes.length === 3 ? 'At the start, in the middle, at the end' : 'Alone, and after another letter'), inScript('ur', x.shapes.join('\u00a0\u00a0\u00a0 '), 'face small')])),
       l.letters.length ? [h('h2', {}, tr('Run the sounds together')), l.words.slice(0, 3).map(parts)] : l.words.map(parts))
