@@ -11,6 +11,9 @@ ARABIC = re.compile(r'[\u0621-\u064a\u0671-\u06d3]')
 DEVANAGARI = re.compile(r'[\u0904-\u0939\u0958-\u0961]')
 
 def problems(line):
+    return list(faults(line))
+
+def faults(line):
     fields = [x.strip() for x in line.split('|')]
     if len(fields) != 3 or not all(fields):
         yield 'not three filled fields: key | Urdu | Devanagari'
@@ -26,7 +29,13 @@ def problems(line):
 
 def check(lines):
     """(line number, what is wrong, line) for each problem."""
-    return [(n, p, l.rstrip('\n')) for n, l in enumerate(lines, 1) if l.strip() and not l.startswith('#') for p in problems(l)]
+    found, seen = [], {}
+    for n, l in enumerate(lines, 1):
+        if not l.strip() or l.startswith('#'): continue
+        key = l.split('|')[0].strip()
+        found += [(n, p, l.rstrip('\n')) for p in problems(l) + ([f'the same key as line {seen[key]}, which it hides'] if key in seen else [])]
+        seen[key] = n
+    return found
 
 if __name__ == '__main__':
     with open(sys.argv[1] if len(sys.argv) > 1 else TEXTS, encoding='utf8') as f:

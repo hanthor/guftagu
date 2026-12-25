@@ -18,6 +18,9 @@ class UrduCheck(unittest.TestCase):
             found = urdu_check.check(['# x', line])
             self.assertEqual([2], sorted({n for n, _, _ in found}), line)
 
+    def test_a_second_line_for_the_same_text_is_listed(self):
+        self.assertEqual([3], [n for n, _, _ in urdu_check.check(['a | ب | ब', 'b | ب | ब', 'a | پ | प'])])
+
     def test_the_app_texts_are_clean(self):
         with open(urdu_check.TEXTS, encoding='utf8') as f:
             self.assertEqual([], urdu_check.check(f))
