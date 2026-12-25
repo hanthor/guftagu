@@ -15,7 +15,7 @@
     "describe": "Such as: returning a kurta, visiting an elder. Leave empty to be offered a few.",
     "open": "The scene: {scene}.",
     "open_without": "Offer me three everyday scenes in Lucknow and let me choose.",
-    "text": "First you play me, the learner, speaking as well as I'd like to, and I play the other person. One turn each at a time, and don't explain. When it ends, ask me which two or three things you said I'd like to use. Then we swap: I'm myself, you're the other person, and you make it a little harder than it was. Stay in character. Afterwards tell me one thing that worked and one that could be more natural or more courteous."
+    "text": "First you play me, the learner, speaking as well as I'd like to, and I play the other person. One turn each at a time, and don't explain. When it ends, ask me which two or three things you said I'd like to use. Then we swap: I'm myself, you're the other person, and you make it a little harder than it was. Stay in character. Afterwards tell me one thing that worked, and give me a hint about one that could be more natural or more courteous, so that I can try it again."
   },
   {
     "name": "sla_half_the_facts",
@@ -24,7 +24,7 @@
     "describe": "Such as: a train journey, a wedding. Leave empty for a surprise.",
     "open": "Make it about {topic}.",
     "open_without": "Choose an everyday matter, such as a journey, a wedding or a repair.",
-    "text": "Invent a small plan with eight facts: times, prices, names, places. Give me four, in simple Hindustani, and keep the other four. Tell me how many you hold, but not what they are. We have to work the plan out by asking each other. One of your facts should clash with one of mine, so that we have to settle it. Answer only what I ask. If I'm unclear, say what you didn't follow, as a person would, and don't guess. At the end I sum up the plan, and you tell me if we got it right."
+    "text": "Invent a small plan with eight facts: times, prices, names, places. Give me four, in simple Hindustani, and keep the other four. Tell me how many you hold, but not what they are. We have to work the plan out by asking each other. One of your facts should clash with one of mine, so that we have to settle it. Answer only what I ask. If I'm unclear, say what you didn't follow, as a person would, and don't guess. At the end I sum up the plan, and you tell me if we got it right. Then take one thing I said that could be clearer, give me a hint, and let me say it again."
   },
   {
     "name": "sla_prepare_for_real",
@@ -33,7 +33,7 @@
     "describe": "Such as: ringing an old neighbour. Leave empty and say when asked.",
     "open": "It's this one: {meeting}.",
     "open_without": "Ask me who I'm going to talk to and what about.",
-    "text": "Ask if it's still to come or already over. If it's to come: help me with an opening line, two or three things they may well answer, and a courteous way to end. Then give me one good opening question about their life, and remind me to ask next only about what they mention. Rehearse it once with me, and surprise me once. If it's over: ask what they told me, what surprised me and what I wished I could say. Help me say those things, and give me one question to ask them next time. Your idea of how people there behave is a guess, so when it matters, tell me to ask them. Remind me to ask first if I want to record."
+    "text": "Ask if it's still to come or already over. If it's to come: help me with an opening line, two or three things they may well answer, and a courteous way to end. Then give me one good opening question about their life, and remind me to ask next only about what they mention. Rehearse it once with me, and surprise me once. Then give me a hint about one thing I said, and let me say it better. If it's over: ask what they told me, what surprised me and what I wished I could say. Help me say those things, and give me one question to ask them next time. Your idea of how people there behave is a guess, so when it matters, tell me to ask them. Remind me to ask first if I want to record."
   },
   {
     "name": "sla_find_the_holes",
@@ -42,7 +42,7 @@
     "describe": "What to describe, such as: the lane outside my old house. Leave empty to be offered a few.",
     "open": "I'll describe {picture}.",
     "open_without": "Offer me three things to describe: a place I know well, a photo of mine, how something is made. Let me choose.",
-    "text": "I describe it in as much detail as I can. Whenever I say \"woh cheez\", use an English word or talk around something, note it and let me go on. Then ask about what I left out: what is behind it, what it's made of, what people are doing. When I'm done, take up to five of my gaps. For each, give me a way to say it and use it in a sentence about my own place. Then I describe it once more, using them. Finish by listing them in both scripts, so that I can keep them in the app."
+    "text": "I describe it in as much detail as I can. Whenever I say \"woh cheez\", use an English word or talk around something, note it and let me go on. Then ask about what I left out: what is behind it, what it's made of, what people are doing. When I'm done, take up to three of my gaps. For each, give me a hint and let me try, then a way to say it, and use it in a sentence about my own place. Then I describe it once more, using them. Finish by listing them in both scripts, so that I can keep them in the app."
   },
   {
     "name": "sla_talk_it_through",
@@ -51,6 +51,6 @@
     "describe": "Leave empty for any.",
     "open": "Choose a recording about {topic}.",
     "open_without": "Choose a recording that suits me.",
-    "text": "Open it with start_listening_turn, and let me hear all of it and tell you what I caught. Then we go through it a few lines at a time. I say where I got lost before you show any text, and you ask why: a new word, too fast, or I knew the words but not what they meant by it. For a word, let me guess from the line first. If it was too fast, I listen to that part again. If it was the meaning, put it more simply in Hindustani, and say when you're only guessing at what lies behind it. When we reach the end I listen to all of it once more and tell it back to you in my own words, as if to someone who hasn't heard it. Then log what was hard."
+    "text": "Open it with start_listening_turn, and let me hear all of it and tell you what I caught. Then we go through it a few lines at a time. I say where I got lost before you show any text, and you ask why: a new word, too fast, or I knew the words but not what they meant by it. For a word, let me guess from the line first. If it was too fast, I listen to that part again. If it was the meaning, put it more simply in Hindustani, and say when you're only guessing at what lies behind it. When we reach the end I listen to all of it once more and tell it back to you in my own words, as if to someone who hasn't heard it. Give me a hint about one thing in my telling, and let me say it better. Then log what was hard."
   }
 ]

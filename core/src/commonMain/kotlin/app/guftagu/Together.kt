@@ -2,18 +2,19 @@ package app.guftagu
 
 import kotlin.random.Random
 
-/** What a step asks of the learner: to meet a word for the first time, to point at one of four pictures, to do something, to name what is shown, or to talk about a picture together. */
-enum class Doing { MEET, POINT, DO, NAME, TALK }
+/** What a step asks of the learner: to meet a word for the first time, to point at one of four pictures, to do something, to name what is shown, or to talk about a picture together.
+ * In a story: to say what happens in one picture, to tell it all from the pictures, and to tell it again without them. Only when [checked] does the helper say whether they knew it. */
+enum class Doing(val checked: Boolean = false) { MEET, POINT(true), DO(true), NAME(true), TALK, SEE, TELL, RECALL }
 
-/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at. */
-data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList())
+/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at, and [pages] the pictures of a story. */
+data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList(), val pages: List<String> = emptyList())
 
 /**
  * A session for a learner and a helper who share one phone, as set out in docs/practise-with-someone.md. The helper taps whether the learner knew each step;
  * one they didn't comes back once, at the end. Nothing is kept about the helper.
  * The helper may know no English, and the learner none of the language: all the helper needs is in Hindi and Urdu, and a learner who knows nothing yet meets each word before it is asked for.
  */
-data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0) {
+data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "") {
     /** What to do now, or null when the session is over. */
     val step get() = queue.firstOrNull()
     val left get() = queue.size
@@ -21,11 +22,11 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
     fun tap(known: Boolean): Together {
         val s = step ?: return this
         // Meeting a word or talking about a picture is neither right nor wrong.
-        if (s.part == Doing.TALK || s.part == Doing.MEET) return copy(queue = queue.drop(1), done = done + 1)
+        if (!s.part.checked) return copy(queue = queue.drop(1), done = done + 1)
         // Only the first try says whether the word is known.
         val again = s.word in notYet
-        return Together(queue.drop(1) + if (!known && !again) listOf(s) else emptyList(),
-            if (known && !again && s.word !in knew) knew + s.word else knew, if (!known && !again) notYet + s.word else notYet, done + 1)
+        return copy(queue = queue.drop(1) + if (!known && !again) listOf(s) else emptyList(),
+            knew = if (known && !again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1)
     }
 
     companion object {
@@ -96,6 +97,27 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             Line("پوچھیے: «${l.ur}» جو وہ کہیں، اسی پر آگے بات کیجیے۔", "पूछिए: “${l.hi}” जो वे कहें, उसी पर आगे बात कीजिए।", "poochhiye: \"${l.ro}\" jo vo kahen, usi par aage baat keejiye.", "Ask: \"${l.en}\" Then talk about whatever they say."),
             Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक लफ़्ज़ भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
 
+        /** Picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
+        val TALES = listOf("croc" to "02 03 04 05 06", "read" to "02 04 06 08 09", "tall" to "03 04 05 06 08 09 10", "fruit" to "02 03 04 06 11 12 13", "tom" to "02 04 05 08 11 12 13", "hippo" to "02 04 05 07 08 09").map { (id, p) -> id to p.split(" ") }
+        /** To ask for a word in the middle of a story. */
+        val ASK = line("اسے کیا کہتے ہیں؟", "इसे क्या कहते हैं?", "ise kya kehte hain?", "What is this called?")
+        private val NOW = Line("یہاں کیا ہو رہا ہے؟", "यहाँ क्या हो रहा है?", "yahaan kya ho raha hai?", "What is happening here?")
+        private val THEN = Line("پھر کیا ہوا؟", "फिर क्या हुआ?", "phir kya hua?", "And then what happened?")
+        /** The story to go on with: the first not yet told, or else the one told longest ago. */
+        fun nextTale(finished: Map<String, Long>): String = (TALES.firstOrNull { "$TOGETHER:${it.first}" !in finished } ?: TALES.minBy { finished.getValue("$TOGETHER:${it.first}") }).first
+
+        /** A story built by the two of them: first what happens in each picture, then all of it, and then once more without the pictures. */
+        fun story(tale: String): Together {
+            val pages = TALES.first { it.first == tale }.second.map { "books/$tale-$it.jpg" }
+            return Together(pages.mapIndexed { i, p -> val q = if (i == 0) NOW else THEN
+                TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो जुमलों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
+                    Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक लफ़्ज़ भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough."), q, pages = listOf(p)) } +
+                TogetherStep("tell:$tale", Doing.TELL, Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),
+                    Line("اب پوری کہانی سنائیے، تصویریں دیکھتے ہوئے۔", "अब पूरी कहानी सुनाइए, तस्वीरें देखते हुए।", "ab poori kahaani sunaaiye, tasveeren dekhte hue.", "Now tell the whole story, picture by picture."), THEN, pages = pages) +
+                TogetherStep("recall:$tale", Doing.RECALL, Line("ایک بار اور، تصویروں کے بغیر۔ آخر میں ان کا کوئی ایک جملہ چنیے اور پوچھیے: «اسے اور کیسے کہیں گے؟»", "एक बार और, तस्वीरों के बग़ैर। आख़िर में उनका कोई एक जुमला चुनिए और पूछिए: “इसे और कैसे कहेंगे?”", "ek baar aur, tasveeron ke baghair. aakhir mein un ka koi ek jumla chuniye aur poochhiye: \"ise aur kaise kahenge?\"", "Once more, without the pictures. At the end, pick one thing they said and ask: \"How else would you say that?\""),
+                    Line("ایک بار اور سنائیے، تصویریں دیکھے بغیر۔", "एक बार और सुनाइए, तस्वीरें देखे बग़ैर।", "ek baar aur sunaaiye, tasveeren dekhe baghair.", "Tell it once more, without looking at the pictures."), THEN, pages = pages), tale = tale)
+        }
+
         /** What a session is about, most needed first: words that are new or not known yet, then the rest as [seed] has it. Kept for as long as the session lasts, since what it teaches changes the answer. */
         fun choose(store: Store, seed: Int): List<String> {
             val luck = Random(seed); fun known(w: Line) = Content.words(w.ur).minOf { store.words[it]?.sure ?: 0f }
@@ -115,7 +137,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
     }
 
     /** Tells [store] what the learner knew, for [Lexicon]. A person beside them saw it, so it counts for more than a guess from a recording. */
-    fun keep(store: Store, common: Map<String, Int>) { knew.forEach { Lexicon.shown(store, common, it, 1f) }; notYet.forEach { Lexicon.shown(store, common, it, -1.5f) }; store.finish(TOGETHER) }
+    fun keep(store: Store, common: Map<String, Int>) { knew.forEach { Lexicon.shown(store, common, it, 1f) }; notYet.forEach { Lexicon.shown(store, common, it, -1.5f) }; store.finish(TOGETHER); if (tale.isNotEmpty()) store.finish("$TOGETHER:$tale") }
 }
 /** What a session is called among the things done. */
 const val TOGETHER = "together"

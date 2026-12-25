@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -316,41 +317,65 @@ import kotlinx.coroutines.delay
 @Composable fun TopicScreen(env: Env, index: Int, open: (String) -> Unit) {
     val s = env.store
     val t = env.content.topics[index]
-    val rounds = listOf(120, 90, 60)
-    var round by remember { mutableIntStateOf(0) }
-    var left by remember { mutableIntStateOf(rounds[0]) }
-    var running by remember { mutableStateOf(false) }
-    val recorded = remember { mutableStateListOf<Int>() }
+    val limits = listOf(120, 90, 60)
+    // Kept while they look up a word between the rounds.
+    var round by rememberSaveable { mutableIntStateOf(0) }
+    /** Between the first round and the second: they hear themselves, and say one thing better. */
+    var mending by rememberSaveable { mutableStateOf(false) }
+    var better by rememberSaveable { mutableStateOf("") }
+    var recorded by rememberSaveable { mutableStateOf("") }
+    var first by rememberSaveable { mutableFloatStateOf(0f) }
+    /** Off until they turn it on: saying it again is what helps, not the hurry. */
+    var clocked by rememberSaveable { mutableStateOf(false) }
+    val fixes = better.lines().filter { it.isNotEmpty() }
+    var since by remember { mutableLongStateOf(0L) }
+    var seconds by remember { mutableIntStateOf(0) }
+    val running = since > 0
     val v = env.voiceNote
-    CountTime(s, round, 300)
+    val most = if (clocked) limits[minOf(round, 2)] else Telling.MOST
+    CountTime(s, round to mending, 300)
     env.phone.StayAwake(running)
     DisposableEffect(Unit) { onDispose { v.stop() } }
-    var first by remember { mutableFloatStateOf(0f) }
-    fun stop() { if (round == 0) first = (rounds[0] - left).toFloat().coerceAtLeast(1f); running = false; if (v.stopRecording()) recorded += round; round++; if (round < 3) left = rounds[round] }
-    LaunchedEffect(running) {
-        if (!running) return@LaunchedEffect
-        val end = now() + left * 1000L
-        while (left > 0) { delay(200); left = ((end - now() + 999) / 1000).toInt().coerceAtLeast(0) }
-        stop()
+    fun stop() {
+        if (round == 0) first = ((now() - since) / 1000f).coerceIn(1f, Telling.MOST.toFloat())
+        since = 0; seconds = 0; if (v.stopRecording()) recorded += round
+        // With nothing to hear there is nothing to mend.
+        mending = round == 0 && '0' in recorded; round++
     }
-    LaunchedEffect(round) {
-        env.teach(listOf("topic", "topic-2", "topic-3", "topic-end")[round])
+    if (running) LaunchedEffect(Unit) { while (seconds < most) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
+    LaunchedEffect(round, mending) {
+        env.teach(if (mending) "topic-mend" else listOf("topic", "topic-2", "topic-3", "topic-end")[round])
         if (round == 0 && env.teaching) env.speaker.say(env.you(t.line), after = true)
     }
-    Page("Speak at length", env, round / 3f, bottom = {
+    @Composable fun Hear(r: Int) = OutlinedButton({ if (v.playing == "round$r") v.stop() else v.play("round$r") }, Modifier.fillMaxWidth()) {
+        Icon(if (v.playing == "round$r") Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(8.dp)); Text(tr("Round %d", r + 1))
+    }
+    Page("Speak at length", env, (round * 2 - (if (mending) 1 else 0)) / 6f, bottom = {
         when {
+            mending -> Primary("Tell it again", Icons.Filled.Mic) { v.stop(); mending = false }
             round == 3 -> Primary("Finish") { s.finish("topic:$index"); env.back() }
             running -> Primary("I've finished", Icons.Filled.Stop) { stop() }
-            else -> Primary(tr("Start round %d", round + 1), Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.record("round$round"); running = true } }
+            else -> Primary(tr("Start round %d", round + 1), Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.record("round$round"); seconds = 0; since = now() } }
         }
     }) {
         Panel { Scripts(env.you(t.line), s.settings); if (!running) Listen(env, env.you(t.line)) }
-        if (round < 3) {
-            Text(tr("%d:%02d", left / 60, left % 60), Modifier.fillMaxWidth(), fontSize = 64.sp, lineHeight = 72.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, fontFamily = Mukta,
+        if (mending) {
+            Text(tr("Listen to yourself"), style = MaterialTheme.typography.titleLarge)
+            Quiet("Where did you stop to think, or go round a word? Try to put that right yourself before you look anything up.")
+            Hear(0)
+            Mend(env, fixes, "topic", { better = it.joinToString("\n") }) { v.stop(); open("look") }
+        } else if (round < 3) {
+            val shown = if (clocked) most - seconds else seconds
+            Text(tr("%d:%02d", shown / 60, shown % 60), Modifier.fillMaxWidth(), fontSize = 64.sp, lineHeight = 72.sp, textAlign = TextAlign.Center, fontWeight = FontWeight.Bold, fontFamily = Mukta,
                 color = if (running) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline)
-            Quiet(when (round) { 0 -> "Round 1. Think for a moment, then talk until the clock runs out. Don't stop to fix mistakes."
+            if (!running) FilterChip(clocked, { clocked = !clocked }, { Text(tr("Against the clock")) }, Modifier.align(Alignment.CenterHorizontally))
+            Quiet(if (clocked) when (round) { 0 -> "Round 1. Think for a moment, then talk until the clock runs out. Don't stop to fix mistakes."
                 1 -> "Round 2. The same story in less time. Notice what comes more easily."
-                else -> "Round 3. Once more, in one minute. Keep it flowing." })
+                else -> "Round 3. Once more, in one minute. Keep it flowing." }
+                else when (round) { 0 -> "Round 1. Think for a moment, then tell it from start to end. Don't stop to fix mistakes."
+                1 -> "Round 2. The same story again. Notice what comes more easily."
+                else -> "Round 3. Once more, as if to someone new." })
+            if (fixes.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr("This time, say it like this"), style = MaterialTheme.typography.titleMedium); fixes.forEach { Written(it) } }
             Text(tr("Useful along the way"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 t.helpers.forEach { Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) { Text(tr(it), Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.bodyMedium) } }
@@ -358,17 +383,13 @@ import kotlinx.coroutines.delay
         } else {
             Text(tr("Hear the difference"), style = MaterialTheme.typography.titleLarge)
             Quiet(if (recorded.isEmpty()) "Nothing was recorded this time." else "Compare the first round with the last. Listen for hesitations, and for one phrase you'd say better.")
-            // The first round is the longest. Kept only if the learner asks, since rounds are otherwise recorded over.
-            if (0 in recorded && v.has("round0")) OutlinedButton({
-                val id = (s.told.keys.maxOrNull() ?: 0) + 1; val t = Telling(id, s.day(), first, index)
+            // Kept only if the learner asks, since rounds are otherwise recorded over.
+            if ('0' in recorded && v.has("round0")) OutlinedButton({
+                val id = (s.told.keys.maxOrNull() ?: 0) + 1; val t = Telling(id, s.day(), first, index, fixes = fixes)
                 if (v.keep("round0", t.file, copy = true)) { s.tell(t); s.finish("topic:$index"); env.back(); open("told:$id") }
             }, Modifier.fillMaxWidth()) { Text(tr("Keep round 1 and look closer")) }
         }
-        if (!running) recorded.forEach { r ->
-            OutlinedButton({ if (v.playing == "round$r") v.stop() else v.play("round$r") }, Modifier.fillMaxWidth()) {
-                Icon(if (v.playing == "round$r") Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(8.dp)); Text(tr("Round %d", r + 1))
-            }
-        }
+        if (!running && !mending) recorded.forEach { Hear(it.digitToInt()) }
     }
 }
 

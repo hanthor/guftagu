@@ -116,6 +116,15 @@ class ScreensTest {
         assertTrue(has("Fish-seller"))
     }
 
+    /** Someone who is lost on the first listen may see the words. What they answer then says nothing about their listening. */
+    @Test fun theWordsOnTheFirstListen() {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
+        tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); assertFalse(has("qaabu"))
+        tap("Show me the words"); assertTrue(has("qaabu rahe")); shot("clip-words"); tap("Hide the words"); assertFalse(has("qaabu"))
+        tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); tap("Trees"); tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); tap("Finish")
+        assertEquals(Heard(Felt.RIGHT, 0, 0), app.store.heard["dar"]); assertTrue("clip:dar" in app.store.finished)
+    }
+
     @Test fun placesThatStoppedThemComeBackOnce() {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         tap("Library"); tap("Real voices"); tap("And then what happened"); tap("Mastering fear"); tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); tap("Trees"); tap("Build it up")

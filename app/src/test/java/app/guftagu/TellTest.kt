@@ -116,8 +116,15 @@ class TellTest {
 
     @Test fun fromASpeakingTopic() {
         tap("Library"); tap("Speaking"); tap("Describe an ordinary day")
-        for (i in 1..3) { tap("Start round $i"); File(app.cacheDir, "round${i - 1}.m4a").writeText("r$i"); tap("I've finished") }
-        shot("topic-end"); tap("Keep round 1"); assertTrue(has("Listen back")); assertTrue(has("Describe an ordinary day")); assertEquals("r1", file(1).readText()); assertEquals(0, app.store.told.getValue(1).topic); assertTrue("topic:0" in app.store.finished)
+        assertTrue("no clock unless they want one", has("0:00")); assertFalse(has("until the clock runs out")); shot("topic-start")
+        tap("Against the clock"); assertTrue(has("2:00")); assertTrue(has("until the clock runs out")); tap("Against the clock"); assertTrue(has("0:00"))
+        fun round(i: Int) { tap("Start round $i"); File(app.cacheDir, "round${i - 1}.m4a").writeText("r$i"); tap("I've finished") }
+        round(1); assertTrue(has("Listen to yourself")); assertFalse(has("Start round 2")); shot("topic-mend")
+        ui.onNode(hasSetTextAction()).performTextInput("subah chaai banaata hoon"); tap("Save it")
+        // Looking up a word loses nothing.
+        tap("Look up a word"); back(); assertTrue(has("subah chaai banaata hoon")); tap("Tell it again")
+        assertTrue(has("This time, say it like this")); assertTrue(has("subah chaai banaata hoon")); shot("topic-again"); round(2); round(3)
+        shot("topic-end"); tap("Keep round 1"); assertTrue(has("Listen back")); assertTrue(has("Describe an ordinary day")); assertEquals("r1", file(1).readText()); assertEquals(listOf("subah chaai banaata hoon"), app.store.told.getValue(1).fixes); assertEquals(0, app.store.told.getValue(1).topic); assertTrue("topic:0" in app.store.finished)
     }
 
     @Test fun nothingInEnglish() {

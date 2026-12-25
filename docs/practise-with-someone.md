@@ -1,6 +1,6 @@
 # Practise with someone: a learner, a helper and one phone
 
-Decision record for [issue 129](https://github.com/hanthor/guftagu/issues/129). Stages 1 and 2 are in the app from 1.27: `Together.kt` chooses the steps and `TogetherScreen.kt` shows them.
+Decision record for [issue 129](https://github.com/hanthor/guftagu/issues/129). Stages 1 and 2 are in the app from 1.27, and stage 3 from 1.30: `Together.kt` chooses the steps and `TogetherScreen.kt` shows them.
 
 ## The decision
 
@@ -21,6 +21,14 @@ The plan has four stages.
 
 One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name and two to talk about.
 
+**Stage 3 is a session of its own,** chosen at the start by a learner who knows a few words. It uses the pictures of six [picture books](comprehensible-input.md), five to seven pictures each, without the books' words:
+
+1. For each picture the helper asks what is happening, and both say it in a line or two. There's no right answer.
+2. The learner tells the whole story from the pictures, and the helper listens.
+3. The learner tells it once more without them. Then the helper picks one sentence and asks how else it could be said.
+
+At the end the learner can open the book and hear how it tells the story. The six take turns, and nothing is kept but the day each was told.
+
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
 ## Two sides to each step
@@ -29,7 +37,7 @@ One session now takes in stages 1 and 2: five pictures to point at, four things 
 - The helper may know no English at all, so their introduction, tips, buttons and thanks are in Hindi or Urdu too, never in the app's language.
 - **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
 
-After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word or talking about a picture has only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
+After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word, talking about a picture and telling a story have only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
 
 ## Tips for the helper
 
@@ -40,6 +48,9 @@ One at a time, each time the kind of step changes:
 - Doing: give the learner time to think. After a slip, just say it again.
 - Naming: after a slip, don't stop the learner; say the right word yourself.
 - Talking: listen more than you speak. If the learner gets stuck, give one word.
+- Building a story: it belongs to you both, and there's no one right answer.
+- Hearing the story: don't stop the learner on the way.
+- Hearing it again: let the learner try to say it better first, then tell them how you would.
 
 ## What is stored
 
@@ -49,4 +60,4 @@ Only words on the app's [common-word list](../app/src/main/assets/common.txt) ar
 
 ## Still to do
 
-Stages 3 and 4; more pictures. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.
+Stage 4; more pictures. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.

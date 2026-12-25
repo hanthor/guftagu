@@ -159,7 +159,7 @@ private const val TELL = "tell"
         if (first != null) Quiet("Listen for what came more easily this time, and for one thing you'd still say better.")
         if (later != null) Panel { Text(tr("When you said it again"), style = MaterialTheme.typography.titleMedium); Quiet(whenSaid(env, later)); Mine(env, later) }
         else if (first == null && t.fixes.isEmpty()) Quiet(if (Life.holds(t)) "In three months you can tell it again, and hear both." else if (t.day == s.day()) "Tomorrow you can tell it again from the Today page, and hear both." else "Tell it again to hear both.")
-        if (latest) Mend(env, t, open)
+        if (latest) Mend(env, t.fixes, t.id, { s.tell(t.copy(fixes = it)) }) { env.clips.stop(); open("look") }
         if (latest && t.day < s.day() && t.fixes.isEmpty() && !Life.holds(t)) OutlinedButton({ again() }) { Text(tr("Tell it again")) }
         TextButton({ sure = true }) { Text(tr("Delete this recording")) }
     }
@@ -169,20 +169,19 @@ private const val TELL = "tell"
 }
 
 /** One or two things to say better, between one telling and the next. */
-@Composable private fun Mend(env: Env, t: Telling, open: (String) -> Unit) = Panel {
-    var text by rememberSaveable(t.id) { mutableStateOf("") }
-    val s = env.store
+@Composable internal fun Mend(env: Env, fixes: List<String>, of: Any, save: (List<String>) -> Unit, look: () -> Unit) = Panel {
+    var text by rememberSaveable(of) { mutableStateOf("") }
     Text(tr("Say one thing better"), style = MaterialTheme.typography.titleMedium)
-    Quiet(if (t.fixes.isEmpty()) "Pick a place where you got stuck or used English, and write how you'd say it now. One or two is enough. Then tell it all again." else "Now tell it all again. You'll see this while you talk.")
-    t.fixes.forEach { f -> Row(verticalAlignment = Alignment.CenterVertically) {
+    Quiet(if (fixes.isEmpty()) "Pick a place where you got stuck or used English, and write how you'd say it now. One or two is enough. Then tell it all again." else "Now tell it all again. You'll see this while you talk.")
+    fixes.forEach { f -> Row(verticalAlignment = Alignment.CenterVertically) {
         Written(f, Modifier.weight(1f))
-        IconButton({ s.tell(t.copy(fixes = t.fixes - f)) }) { Icon(Icons.Filled.Close, tr("Remove")) }
+        IconButton({ save(fixes - f) }) { Icon(Icons.Filled.Close, tr("Remove")) }
     } }
-    if (t.fixes.size < Telling.FIXES) {
-        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr(if (t.fixes.isEmpty()) "How I'd say it now" else "One more, if you like")) })
+    if (fixes.size < Telling.FIXES) {
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr(if (fixes.isEmpty()) "How I'd say it now" else "One more, if you like")) })
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button({ s.tell(t.copy(fixes = (t.fixes + text.trim()).distinct())); text = "" }, enabled = text.isNotBlank()) { Text(tr("Save it")) }
-            TextButton({ env.clips.stop(); open("look") }) { Text(tr("Look up a word")) }
+            Button({ save((fixes + text.trim()).distinct()); text = "" }, enabled = text.isNotBlank()) { Text(tr("Save it")) }
+            TextButton(look) { Text(tr("Look up a word")) }
         }
     }
 }
