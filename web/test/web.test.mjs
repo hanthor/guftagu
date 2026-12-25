@@ -47,7 +47,12 @@ for (const [who, app, dir, letters, level] of [['Hindi', 'हिन्दी', '
 test('themes, and searching in any script', async t => {
   const p = await person(t); await begin(p); await p.goto(U); await p.locator('a[href^="/theme/"]').first().waitFor()
   await p.locator('a[href="/theme/food"]').click(); await p.locator('main li').first().waitFor(); await p.shot('30-theme', true)
-  if (packs) { assert.equal(await p.locator('main li').count(), 10); await p.getByRole('link', { name: /^All of them/ }).click(); await p.locator('main li').nth(10).waitFor(); await p.shot('31-all-of-theme') }
+  // All of them at once, the shortest first.
+  const many = async () => parseInt(await p.locator('[role=status]').first().textContent()), whole = await many(); assert.equal(await p.locator('main li').count(), whole); if (packs) assert.ok(whole > 100, `${whole}`)
+  const secs = await p.locator('main li .card > .quiet').evaluateAll(l => l.map(e => e.textContent.split(' · ')[0].split(':')).map(([m, s]) => m * 60 + +s)); assert.deepEqual(secs, [...secs].sort((a, b) => a - b))
+  if (packs) { await p.tap1('Over 90 s'); const long = await many(); assert.ok(long > 0 && long < whole); assert.equal(await p.locator('main h2').count(), 1); await p.shot('31-theme-long'); await p.getByRole('button', { name: /Over 90 s$/ }).click(); assert.equal(await many(), whole)
+    // Back from one far down the list, to where it was.
+    const far = p.locator('main li a').nth(80); await far.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const id = await far.getAttribute('href'), y = await p.evaluate(() => scrollY); await far.click(); await p.waitForURL('**' + id); await p.getByRole('link', { name: 'Back' }).click(); await p.waitForURL('**/theme/food'); await p.waitForTimeout(300); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 400, 'back to the same place') }
   const got = {}
   for (const q of ['paani', 'पानी', 'پانی']) {
     await p.goto(U + '/all'); await p.locator('main li').first().waitFor(); const all = await p.locator('[role=status]').first().textContent(); await p.getByRole('searchbox').fill(q); await p.waitForURL('**q=*'); await p.waitForFunction(all => { const n = document.querySelector('[role=status]')?.textContent; return n && n !== all }, all); await p.locator('main li').first().waitFor()
@@ -85,8 +90,8 @@ test('what is kept plays without the internet', async t => {
   await c.setOffline(false); await p.goto(U + '/you'); await p.getByText(/^1 recording · /).waitFor(); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
 })
 
-test('a whole theme can be kept', { skip: !packs }, async t => {
-  const p = await person(t); await begin(p); await p.goto(U + '/theme/nature'); const b = p.getByRole('button', { name: /^Keep these \d+ for offline · \d/ }); await b.waitFor(); await b.click()
+test('the short ones of a theme can be kept together', { skip: !packs }, async t => {
+  const p = await person(t); await begin(p); await p.goto(U + '/theme/nature'); await p.tap1('Under 20 s'); const b = p.getByRole('button', { name: /^Keep these \d+ for offline · \d/ }); await b.waitFor(); await b.click()
   await p.getByText('All of these are kept offline').waitFor(); await p.shot('43-theme-kept', true); await p.context().setOffline(true); await p.goto(U + '/theme/nature')
   await p.locator('main li a').first().click(); await p.tap1('Play'); await p.getByRole('button', { name: 'Stop' }).waitFor()
 })
@@ -236,7 +241,7 @@ test('the ones marked "!" are never suggested', async t => {
     const { Web } = await import(core), get = async x => (await fetch(document.querySelector(`link[href*="/a/${x}-"]`).href)).text(), content = JSON.parse(await get('content')), index = await get('index'), titles = await get('titles'), seen = []
     for (let level = 1; level <= 4; level++) { let day = 20000; const w = new Web(n => content[n] || '', index, titles, null, () => day, () => {}); w.level(level); w.reads(false, false, false); w.welcomed()
       for (let i = 0; i < 60; i++) { const n = w.next(); seen.push(n.today.id, ...n.ahead.map(r => r.id)); w.finish(n.today.id, 'RIGHT', 1, 1, 1); if (i % 2) day++ }
-      for (const x of w.themes()) seen.push(...w.theme(x.id).set.map(r => r.id)) }
+    }
     return [...new Set(seen)]
   }, (await p.locator('link[rel=modulepreload]').first().getAttribute('href')))
   assert.ok(seen.length > (packs ? 150 : 5)); assert.deepEqual(seen.filter(i => held.includes(i)), [])

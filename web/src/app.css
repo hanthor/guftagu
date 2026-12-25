@@ -45,6 +45,8 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }
 .card .fit { color: var(--second); font-size: .9375rem; } .card[aria-disabled=true] { opacity: .55; }
+/* A list of thousands: what's out of sight isn't laid out. */
+.long li { content-visibility: auto; contain-intrinsic-size: auto 7rem; } h2 .quiet { font-weight: 400; }
 /* Stories and conversations. */
 .tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .75rem; } .tiles li { display: flex; } .tile { flex: 1; min-width: 0; overflow: hidden; }
 .tile img, .front img { display: block; border-radius: 12px; object-fit: cover; aspect-ratio: 3 / 2; width: 100%; background: var(--track); margin-bottom: .375rem; } .tile.cover img { aspect-ratio: 1; }
