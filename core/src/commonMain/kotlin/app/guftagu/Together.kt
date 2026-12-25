@@ -96,12 +96,16 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             Line("پوچھیے: «${l.ur}» جو وہ کہیں، اسی پر آگے بات کیجیے۔", "पूछिए: “${l.hi}” जो वे कहें, उसी पर आगे बात कीजिए।", "poochhiye: \"${l.ro}\" jo vo kahen, usi par aage baat keejiye.", "Ask: \"${l.en}\" Then talk about whatever they say."),
             Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक लफ़्ज़ भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
 
-        /** A session of [POINTS] pictures to point at, some things to do, some of the same pictures to name, and two to talk about. Words that are new or not known yet come first, and [seed] changes the rest.
+        /** What a session is about, most needed first: words that are new or not known yet, then the rest as [seed] has it. Kept for as long as the session lasts, since what it teaches changes the answer. */
+        fun choose(store: Store, seed: Int): List<String> {
+            val luck = Random(seed); fun known(w: Line) = Content.words(w.ur).minOf { store.words[it]?.sure ?: 0f }
+            return THINGS.shuffled(luck).sortedBy { known(it.second) }.take(POINTS).map { it.first } + COMMANDS.shuffled(luck).sortedBy { known(it.second.first) }.take(DOES).map { it.first }
+        }
+
+        /** The session about what was [chosen]: pictures to point at, things to do, some of the same pictures to name, and two to talk about.
          * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting. */
-        fun plan(store: Store, seed: Int, none: Boolean = false): Together {
-            val luck = Random(seed)
-            fun first(w: Line) = Content.words(w.ur).minOf { store.words[it]?.sure ?: 0f }
-            val things = THINGS.shuffled(luck).sortedBy { first(it.second) }.take(POINTS); val does = COMMANDS.shuffled(luck).sortedBy { first(it.second.first) }.take(DOES)
+        fun plan(chosen: List<String>, seed: Int, none: Boolean = false): Together {
+            val luck = Random(seed); val things = THINGS.filter { it.first in chosen.take(POINTS) }.sortedBy { chosen.indexOf(it.first) }; val does = chosen.drop(POINTS).map { id -> COMMANDS.first { it.first == id } }
             if (none) { val four = things.take(4); val ids = four.map { it.first }
                 return Together(four.map { (id, w) -> meet(id, w) } + four.shuffled(luck).map { (id, w) -> point(id, w, luck, ids) } + does.take(3).map { (id, c) -> command(id, c.first, c.second) } +
                     four.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }) }
