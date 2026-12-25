@@ -25,7 +25,7 @@ import platform.Foundation.NSTemporaryDirectory
 private object Files {
     private val app = assertNotNull(NSProcessInfo.processInfo.environment["APP"] as? String, "APP should be the path of app/src/main").toPath()
     private fun bytes(name: String) = FileSystem.SYSTEM.read(app / name) { readByteArray() }
-    private fun text(name: String) = bytes("assets/${Language.FOLDER}/$name").decodeToString()
+    private fun text(name: String) = bytes("assets/${Language.folder()}/$name").decodeToString()
     private fun font(name: String, weight: FontWeight = FontWeight.Normal) = Font(name, bytes("res/font/$name.ttf"), weight)
     val content = Content { text(it) }
     val words = Words(text("urdu.txt"))

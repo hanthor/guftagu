@@ -76,7 +76,11 @@ data class Show(val id: String, val title: String, val sub: String, val url: Str
 data class Topic(val line: Line, val helpers: List<String>)
 
 class Content(read: (String) -> String) {
-    val decks = blocks(read("phrases.txt")).map { (h, body) ->
+    val language = Language.parse(read("language.txt"))
+    /** A file written for the course, or nothing for a language that has none. */
+    private val taught: (String) -> String = { if (language.course) read(it) else "" }
+
+    val decks = blocks(taught("phrases.txt")).map { (h, body) ->
         Deck(h[0], h[1], h[2], h[3], body.map { l ->
             val p = cells(l)
             val whole = line(p.drop(1))
@@ -85,7 +89,7 @@ class Content(read: (String) -> String) {
                 ur = whole.ur.replace("، ", "\n"), hi = whole.hi.replace(", ", "\n"), ro = whole.ro.replace(", ", "\n")))
         })
     }
-    val dialogues = blocks(read("dialogues.txt")).map { (h, body) ->
+    val dialogues = blocks(taught("dialogues.txt")).map { (h, body) ->
         val turns = mutableListOf<Turn>()
         var partner: Line? = null
         val man = when (h[4]) { "man" -> true; "woman" -> false; else -> error("${h[0]}: man or woman?") }
@@ -104,22 +108,22 @@ class Content(read: (String) -> String) {
         Dialogue(h[0], h[1], h[2], h[3], man, turns)
     }
     /** Picture books, the easiest first. */
-    var books = Book.read(read("books.txt"), read("book-times.txt")); private set
+    var books = Book.read(taught("books.txt"), taught("book-times.txt")); private set
     /** Takes in books.txt and the times of its words later, as with [tales]. */
     fun books(text: String, times: String) { books = Book.read(text, times) }
     /** Videos for beginners, in the order to watch them. */
-    val watch = Watch.read(read("watch.txt"))
+    val watch = Watch.read(taught("watch.txt"))
 
     /** The app's own stories. Each has its place in the course. */
-    val stories = stories(read("stories.txt"))
+    val stories = stories(taught("stories.txt"))
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
-    val topics = read("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
+    val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
     }
     /** Lessons in reading each script. */
     val lessons: Map<Script, List<ScriptLesson>> = mapOf(Script.DEVANAGARI to "devanagari.txt", Script.NASTALIQ to "script.txt").mapValues { (script, file) ->
-        blocks(read(file)).mapIndexed { i, (h, body) ->
+        blocks(if (script.id in language.scripts) taught(file) else "").mapIndexed { i, (h, body) ->
             val letters = if (body.size > 1) cells(body[0]).map { l -> l.split("=").let { Letter(it[0], it[1].substringBefore('~'), it[1].substringAfter('~'), it.getOrElse(2) { "" }) } } else emptyList()
             ScriptLesson(script, i, h[0], h.getOrElse(1) { "" }, letters, cells(body.last()).map { w -> w.split(",").let { (a, b, ro) ->
                 if (script == Script.NASTALIQ) ScriptWord(a, b, ro) else ScriptWord(b, a, ro) } })
@@ -127,10 +131,10 @@ class Content(read: (String) -> String) {
     }
 
     /** Questions that several people answer, for [Rounds]. */
-    val prompts = blocks(read("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
+    val prompts = blocks(taught("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
 
     /** Lines picked by hand from the recordings, to practise with. */
-    val real = Real(read("real.txt"))
+    val real = Real(taught("real.txt"))
 
     /** How to make chai, to do, say and teach. Read when it is opened: the web version comes without it. */
     val make by lazy { Make(read("make.txt")) }
@@ -141,7 +145,7 @@ class Content(read: (String) -> String) {
     val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
 
     /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
-    var tales = ordered(read("tales.txt")); private set
+    var tales = ordered(taught("tales.txt")); private set
     /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
     fun tales(text: String) { tales = ordered(text) }
     private fun ordered(text: String) = stories(text).sortedBy { it.load(common) }
@@ -152,19 +156,19 @@ class Content(read: (String) -> String) {
     val pace: MutableMap<String, Pace> = read("pace.txt").lines().filter { it.isNotBlank() }.associateTo(HashMap()) { l -> l.split(" ").let { it[0] to Pace(it[1].toFloat(), it[2].toInt()) } }
     val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
 
-    val shows = read("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
+    val shows = taught("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
         val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
         rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
     }
 
     /** Questions about clips of videos, by people who watched them. There may be none. */
-    val quizzes = Quiz.read(read("video-questions.txt"))
+    val quizzes = Quiz.read(taught("video-questions.txt"))
 
     /** What the teacher says at each moment. */
-    val teacher: Map<String, Line> = blocks(read("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
+    val teacher: Map<String, Line> = blocks(taught("teacher.txt")).associate { (h, body) -> h[0] to line(cells(body.single())) }
 
     /** The course: every phrase, conversation, story, speaking topic and built-in recording has its place in one unit. */
-    val course = blocks(read("course.txt")).mapIndexed { i, (h, body) ->
+    val course = blocks(taught("course.txt")).mapIndexed { i, (h, body) ->
         fun of(kind: String) = body.filter { it.startsWith("$kind:") }.map { it.substringAfter(':').trim() }
         fun ids(kind: String) = of(kind).flatMap { it.split(" ") }
         CourseUnit(i, h[0], h[1], h[2], ids("phrases"), ids("clips"), ids("talk"), ids("story"), ids("speak").map { it.toInt() }, of("topics").flatMap { t -> t.split(",").map { it.trim() } }, ids("shows"))
