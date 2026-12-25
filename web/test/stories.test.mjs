@@ -1,7 +1,7 @@
 // Goes through the stories and conversations as learners would. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, SMALL, packs, person, latin, begin, speaks, U } from './people.mjs'
+import { IPHONE, SMALL, packs, person, speaks, dumb, inSight, latin, begin, U, large, early, announced, share } from './people.mjs'
 
 async function knows(p, level, tick) { await begin(p, level, tick); await p.goto(U) }
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
@@ -107,4 +107,55 @@ test('the simpler words for a word can be heard, too', async t => {
   // And on a word's own page.
   const w = p.locator('.say', { hasText: 'क़िबला' }).first(); await w.click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click(); const box = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }); await box.waitFor(); const line = await box.locator('.t').first().innerText(); await p.evaluate(() => { window.said.length = 0 })
   await box.getByRole('button', { name: 'सुनिए' }).first().click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), line); await p.shot('108-simpler')
+})
+
+/** A story read by someone with No English, whose browser has a voice on the device and one that works online. */
+async function onlineLeft(t, far, how) {
+  const p = await person(t, how); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false, far]]); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
+  await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); return p
+}
+/** Taps [listen], sees that nothing goes out before the note about it is in sight, and that the next tap plays. */
+async function toldThenPlays(p, listen) {
+  const far = () => p.evaluate(() => window.said.filter(s => s[0] === 'Far').length), note = p.getByText(/इंटरनेट से चलती/)
+  await listen.click(); await note.waitFor(); assert.equal(await far(), 0, 'nothing is sent before that is said')
+  assert.ok(await inSight(note), 'nothing covers it')
+  await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+}
+
+test('a Listen button outside a lesson says when only an online voice is left, and the next tap uses it', async t => {
+  const p = await onlineLeft(t); await dumb(p); await toldThenPlays(p, p.locator('main > .panel').first().getByRole('button', { name: 'सुनिए' }))
+})
+
+test("on a word's own page, too, that is said where it can be seen", async t => {
+  const p = await onlineLeft(t)
+  await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
+  await dumb(p); await toldThenPlays(p, p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first())
+})
+
+test("an online voice that goes quiet on a word's page is not announced twice", async t => {
+  const p = await onlineLeft(t, 'stalls'); await p.clock.install()
+  await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
+  const listen = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first(), note = p.getByText(/इंटरनेट से चलती/)
+  await dumb(p); await listen.click(); await p.clock.runFor(100); await note.waitFor()
+  await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far')); await p.clock.runFor(120000); assert.equal(await note.count(), 1)
+})
+
+test("on a word's page with large text, the note is read out and leaves room to tap Listen again", async t => {
+  const p = await onlineLeft(t, false, SMALL)
+  await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
+  const listen = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first(); await listen.waitFor()
+  await large(p); await dumb(p); await early(p); await listen.click(); await announced(p, /इंटरनेट से चलती/)
+  assert.ok(await share(p.locator('dialog .foot'), 'dialog') < 0.6); await listen.click({ timeout: 5000 }); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+})
+
+test('under a Play button, too, the note about the online voice is read out', async t => {
+  const p = await onlineLeft(t); await dumb(p); await early(p); await p.locator('main > .play button.tonal').first().click(); await announced(p, /इंटरनेट से चलती/)
+})
+
+test('a Play button that failed without the internet says, once back online, that only an online voice is left', async t => {
+  const p = await person(t); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false]]); await p.goto(U + '/story/nawab'); await p.getByRole('button', { name: 'Play the story' }).waitFor()
+  const far = () => p.evaluate(() => window.said.filter(s => s[0] === 'Far').length), note = p.getByText(/voice works online/)
+  await p.context().setOffline(true); await dumb(p); await p.tap1('Play the story'); await p.getByText("The voice didn't play. You can read it instead.").waitFor()
+  await p.context().setOffline(false); await p.tap1('Play the story'); await note.waitFor(); assert.equal(await far(), 0, 'nothing is sent before that is said')
+  await p.tap1('Play the story'); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
 })
