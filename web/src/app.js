@@ -16,11 +16,11 @@ const today = () => { const d = new Date(); return Math.floor((d - d.getTimezone
 
 // ---- Words on screen. Every text is a key of urdu.txt; tr() marks those shown and k() those shown later.
 const k = en => en
-// The two questions come before the shared code has loaded, so their Urdu and Hindi are built in.
+// The two questions come before the shared code and its Urdu and Hindi have loaded, so theirs are built in.
 const first = { app: 'en', level: 0, hi: false, ur: false }
 function tr(en, ...args) {
-  if (web) return web.say(en, args)
-  const form = first.app === 'en' ? en : EARLY[en]?.[first.app === 'hi' ? 1 : 0] ?? en
+  const a = app(); if (web && (words || a === 'en')) return web.say(en, args)
+  const form = a === 'en' ? en : EARLY[en]?.[a === 'hi' ? 1 : 0] ?? en
   return form.replace(/%[sd]/g, () => args.shift())
 }
 const NAME = { en: 'Guftagu', hi: 'गुफ़्तगू', ur: 'گفتگو' }, app = () => web ? web.settings().app : first.app
@@ -100,7 +100,7 @@ const list = rows => h('ul', { class: 'list' }, rows.map(r => row(r)))
 
 // ---- The two questions.
 function welcome(step = 0) {
-  const turn = at => { if (web) web.reads(first.hi, first.ur, first.app !== 'en'); tongues().then(() => welcome(at)) }, say = a => { Object.assign(first, { app: a, hi: a === 'hi', ur: a === 'ur' }); turn(0) }
+  const turn = at => { if (web) web.reads(first.hi, first.ur, first.app !== 'en'); tongues().catch(() => {}); welcome(at) }, say = a => { Object.assign(first, { app: a, hi: a === 'hi', ur: a === 'ur' }); turn(0) }
   const mark = h('p', { class: 'mark', 'aria-hidden': 'true' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
   if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
     mark, h('p', {}, tr('Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account.')), cant(), h('h1', { tabindex: -1 }, tr('How well do you speak now?')),
@@ -122,8 +122,9 @@ function welcome(step = 0) {
     go(`/r/${web.next().today.id}`, true)
   }
 }
+let fetching = null
 /** Has the Urdu and Hindi for the app's texts ready, if they're needed now. */
-async function tongues() { if (!web || words || app() === 'en') return; web.tongues(await reading(A.urdu)); words = true }
+async function tongues() { if (!web || words || app() === 'en') return; await (fetching ??= reading(A.urdu).then(t => { web.tongues(t); words = true }).finally(() => { fetching = null })) }
 function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("Guftagu couldn't load.")), h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => location.reload(), 'main')) }
 
 // ---- Home.

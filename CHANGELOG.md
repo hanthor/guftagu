@@ -5,6 +5,7 @@
 - **Picture books for beginners.** Eleven short ones, read aloud by a person. First you only look and listen, then you find the right picture by ear, and only then you see the words. The easiest come first, and Today brings them to beginners. In the Library under Stories, and in the web version.
 - **Videos for beginners:** 28 slow, simple videos that people made for learners, in an order to watch them, on YouTube. As before, YouTube learns nothing until you tap.
 - **Listen to the simpler words too.** On a word's page, the simpler meaning and the simpler line now have a Listen button, like every other line.
+- **The web version's first page** turns to Hindi or Urdu at once. On a slow connection it could stay in English until the rest had loaded.
 
 ## 1.28
 
