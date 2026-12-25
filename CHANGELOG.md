@@ -1,5 +1,11 @@
 # Changes
 
+## 1.24
+
+- **A topic lists everything in it, straight away.** It used to open with about ten recordings, and the rest were one more tap away. Now the whole list is there, the shortest first, in groups by length, with the search and the choices on top.
+- **In the web version too**, where long lists no longer come fifty at a time. The recordings of one length can be kept for offline together.
+- **Stories and conversations in the web version**, read out by the browser's own voice.
+
 ## 1.23
 
 - **432 more recordings** to download, about 7.5 hours, from people in Uttar Pradesh, Delhi, Lucknow, Bihar, Hyderabad, Rajasthan, Madhya Pradesh and Maharashtra, talking about work, health, music and films, technology, history and the places they live. An AI assistant read the text of 720 and kept these. Nobody has listened to them all, so tell us about a bad one.

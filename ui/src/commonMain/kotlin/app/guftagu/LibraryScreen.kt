@@ -152,22 +152,7 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     }
 }
 
-/** A theme's way in: about ten recordings in order for this learner, and the rest behind one button. */
-@Composable fun ThemeScreen(env: Env, theme: String, open: (String) -> Unit) {
-    val s = env.store; val library = env.library; val built = env.clipsBuiltIn; val finished = s.finished.toMap()
-    val aim = remember(library, finished) { env.aim }
-    val all = remember(library, built, theme) { about(env, theme) }
-    val set = remember(all, finished) { Course.set(all, aim, finished, s.day()) }
-    Page(env.content.course.find { it.id == theme }?.title ?: "Everything else", env) {
-        Banner(env, "theme:$theme")
-        if (set.isEmpty()) Quiet("You've heard them all. Any of them is worth a second listen.")
-        else Quiet(if (set.size == 1) "One to start with." else tr("%d to start with, the easiest first.", set.size))
-        set.forEach { key(it.id) { Voice(env, it, open, aim) } }
-        if (all.size > set.size) Entry("All of them", null, amount(all.size, minutes(all)) + " · " + tr("with a search"), false) { open("all:$theme") }
-    }
-}
-
-/** Every recording on one theme, or on any, grouped by length and narrowed with a search and chips. */
+/** Every recording on one theme, or on any, the shortest first, in groups by length. A search and chips narrow it. */
 @Composable fun LibraryScreen(env: Env, theme: String, open: (String) -> Unit) {
     var length by rememberSaveable { mutableIntStateOf(-1) }
     var place by rememberSaveable { mutableStateOf("") }
@@ -211,10 +196,10 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
         else if (asked) {
             item { Text(count(shown.size), style = MaterialTheme.typography.titleMedium) }
             items(shown, key = { it.id }) { Voice(env, it, open, aim, lines?.get(it.id), pictured = theme.isEmpty()) }
-        } else shown.groupBy(::band).forEach { (b, list) ->
+        } else { item { Quiet(amount(shown.size, minutes(shown))) }; shown.groupBy(::band).forEach { (b, list) ->
             item(key = "band:$b") { Text(tr(LENGTHS[b].first) + " · " + count(list.size), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium) }
             items(list, key = { it.id }) { Voice(env, it, open, aim, pictured = theme.isEmpty()) }
-        }
+        } }
     })
 }
 

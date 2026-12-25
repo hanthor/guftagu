@@ -109,7 +109,7 @@ class ScreensTest {
         tap("I followed that"); tap("aur phir wahaan"); assertTrue(has("Beyond fear lies victory")); tap("Too hard"); shot("clip-read")
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
-        assertTrue("back to the theme, not the start", has("to start with")); back(); assertTrue("back among the themes", has("By theme")); back()
+        assertTrue("back to the theme, not the start", has("Search by word or title")); back(); assertTrue("back among the themes", has("By theme")); back()
         tap("Progress"); assertTrue(has("0:19"))
         tap("Library"); tap("Real voices"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
@@ -153,7 +153,7 @@ class ScreensTest {
         hold.countDown(); ui.waitUntil(5000) { !app.downloads.running }; ui.waitForIdle()
         assertEquals(3, app.packs.installed.size); tap("Get more recordings"); assertTrue(has("You have every recording")); shot("places-full")
         ui.onAllNodes(hasText("Remove") and hasClickAction())[1].performScrollTo().performClick(); tap("Tap again"); ui.waitUntil(5000) { app.packs.places == listOf("Lucknow") }
-        back(); tap("What's cooking"); assertTrue(has("to start with")); assertFalse("a short theme is all there at once", has("All of them")); shot("theme-full")
+        back(); tap("What's cooking"); assertTrue(has("Search by word or title")); shot("theme-full")
         back(); tap("All recordings"); shot("library-all"); tap("Not heard yet"); tap("Under 20 s")
     }
 
@@ -376,11 +376,11 @@ class ScreensTest {
         tap("Begin"); assertTrue(has("Someone from Ayodhya, the place you chose.")); assertTrue(has(p.clip.name!!.en)); shot("clip-why")
     }
 
-    /** A theme opens with ten; the rest, with a search, is one tap further, and each row helps to choose. */
+    /** A theme opens with everything in it, the shortest first, and a search. Each row helps to choose. */
     @Test fun findingARecording() {
         offerPlaces(); ui.runOnUiThread { app.downloads.get(app.downloads.left) }; ui.waitUntil(5000) { app.packs.installed.size == 2 && !app.downloads.running }; ui.waitForIdle()
-        tap("Library"); tap("Real voices"); tap("What's cooking"); assertTrue(has("10 to start with")); assertFalse("waits for a check", has("Rice, way 4")); shot("theme-ten")
-        tap("All of them"); shot("theme-all"); ui.onNode(hasSetTextAction()).performTextInput("way 4"); ui.waitUntil(5000) { has("1 recording") }; assertTrue("but can be found", has("Rice, way 4")); shot("search-title")
+        tap("Library"); tap("Real voices"); tap("What's cooking"); assertTrue(has("Under 20 s · ") || has("20–45 s · ")); shot("theme-all")
+        ui.onNode(hasSetTextAction()).performTextInput("way 4"); ui.waitUntil(5000) { has("1 recording") }; assertTrue("but can be found", has("Rice, way 4")); shot("search-title")
         ui.onNode(hasSetTextAction()).performTextReplacement("biryani"); ui.waitUntil(5000) { has("“") }; shot("search-word")
         ui.onNode(hasSetTextAction()).performTextReplacement("qwerty"); ui.waitUntil(5000) { has("Nothing found") }; shot("search-none")
         ui.onNodeWithContentDescription("Clear").performClick(); ui.waitForIdle(); assertTrue(has("Under 20 s"))
