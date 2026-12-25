@@ -71,7 +71,7 @@ fun help(s: Stop) = when (s) {
     val hindi = remember { !(s.settings.showUr && !s.settings.showHi) }
     // Library lines carry no punctuation, so it would give the answer away.
     val roman = remember { s.settings.roman && s.settings.learning.size == 2 }
-    fun face(l: Line) = (if (roman) l.ro else if (hindi) l.hi else l.ur).replace(Regex("[،۔؟!,।?.]"), "")
+    fun face(l: Line) = l.one(roman, hindi).replace(Regex("[،۔؟!,।?.]"), "")
     // Library recordings have no written questions, so the learner picks out lines they heard.
     val lines = remember { if (clip.questions.isEmpty()) heardLines(clip, env.packs.clips + env.content.clips) else emptyList() }
     val questions = clip.questions.map { it.options } + lines.map { l -> l.map(::face) }
@@ -170,7 +170,7 @@ fun help(s: Stop) = when (s) {
                         val written = clip.questions.getOrNull(i)
                         if (written != null) Scripts(written.line, s.settings, big = false, english = true)
                         else Text(tr("Which of these did you hear?"), style = MaterialTheme.typography.titleMedium)
-                        options[i].forEach { o -> Choice(answers[i], o, q[0], urdu = written == null && !hindi && !roman) { answers[i] = o } }
+                        options[i].forEach { o -> Choice(answers[i], o, q[0], urdu = written == null && (!hindi && !roman || o.any(Bengali::has))) { answers[i] = o } }
                     }
                 }
             }
@@ -236,6 +236,6 @@ fun help(s: Stop) = when (s) {
     }
     val set = env.settings
     word?.let { w -> TextButton({ env.ask(Asked(w, line)) }) {
-        Text(tr("Hear “%s” from real people", if (set.showUr && !set.showHi && !set.roman) w.ur else if (set.roman) w.ro else w.hi))
+        Text(tr("Hear “%s” from real people", w.one(set.roman, !(set.showUr && !set.showHi))))
     } }
 }

@@ -47,7 +47,7 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     val s = env.settings
     words.forEach { h -> Surface({ env.ask(Asked(h.line, h.line, found = Found(h, 0))) }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
         Column(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-            if (s.showUr) Urdu(h.line.ur, 18)
+            if (s.own(h.line)) Urdu(h.line.ur, 18)
             if (s.showHi) Text(h.line.hi, style = MaterialTheme.typography.bodyLarge)
             if (s.roman) Text(h.line.ro, style = MaterialTheme.typography.bodyMedium)
         }

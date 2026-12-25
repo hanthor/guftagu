@@ -174,6 +174,11 @@ val LocalSaid = compositionLocalOf<Example?> { null }
     }
 }
 
+/** [this] in roman, Devanagari or its first script. A language with recordings only may leave the Devanagari blank, and then its first script stands in for a blank. */
+fun Line.one(roman: Boolean, devanagari: Boolean) = (if (roman) ro else if (devanagari) hi else ur).let { if (it.isBlank() && hi.isBlank()) ur else it }
+/** Whether [l] is shown in its first script: where that's switched on, or where there'd be neither Devanagari nor roman. */
+fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBlank())
+
 /** A line in whichever scripts the learner has switched on, with the word being spoken picked out, in the recording it comes from or by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
 @Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
     // Redraws only when the word changes, not at every tick of the clock.
@@ -192,7 +197,7 @@ val LocalSaid = compositionLocalOf<Example?> { null }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // Library recordings have no roman; never leave a line blank for that.
         val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
-        if (settings.showUr) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it }
+        if (settings.own(line)) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it }
         if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi) { hi }, onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta)
         if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), Modifier.asks(line, line.ro) { ro }, onTextLayout = { ro = it }, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)

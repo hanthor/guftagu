@@ -33,7 +33,11 @@ class RecordingsOnlyScreensTest {
     /** Made-up words, so that there are enough for the app to say which are being learnt. */
     private val more = (1..3000).joinToString("") { "لفظ$it\n" }
     /** Throws for a file that isn't there, as the phones' readers do. */
-    private fun read(name: String) = bn.resolve(name).readText() + when (name) { "voices.txt" -> short; "common.txt" -> more; "dictionary/words.tsv" -> entries; else -> "" }
+    private fun read(name: String) = bn.resolve(name).readText() + when (name) { "voices.txt" -> short + recordings; "common.txt" -> more.replace("لفظ2500\n", "$learnt\n"); "dictionary/words.tsv" -> entries; else -> "" }
+    /** More recordings, for one test. */
+    private var recordings = ""
+    /** One of the made-up words, far enough down the list to be one still being learnt. */
+    private var learnt = "لفظ2500"
     /** More of the dictionary, for one test. */
     private var entries = ""
     private val opened = mutableListOf<String>()
@@ -227,5 +231,56 @@ class RecordingsOnlyScreensTest {
         setContent { CompositionLocalProvider(LocalUriHandler provides links, LocalTongue provides Tongue(Words(""), true, false)) { Column { LookUp(remember { make {} }, Line("পরীক্ষা", "", "", "")) } } }
         tap("On Wiktionary")
         assertTrue(opened.single().startsWith("https://bn.wiktionary.org/wiki/"), opened.single())
+    }
+
+    /** A learner of the Devanagari only, whose language here has none. */
+    private fun devanagariOnly() = store.update { it.copy(showUr = false, showRo = false) }
+
+    @Test fun `the listening question offers Bengali lines, without their full stop`() = runComposeUiTest {
+        devanagariOnly()
+        // Lines long enough to be asked about, one recording to ask about and one to take the wrong answers from.
+        recordings = "\n# t3 | 1 | Longer talk | Test data | Test speaker | 30.0\n= 0.0 | 4.0 | আমার একটা বড় বই আছে। |  | amar ekta boro boi ache | I have a big book\n" +
+            "\n# t4 | 1 | Other talk | Test data | Test speaker | 30.0\n= 0.0 | 4.0 | তুমি কি আজ বাড়ি যাবে? |  | tumi ki aj bari jabe | Will you go home today?\n" +
+            "= 4.0 | 8.0 | আমরা কাল নতুন বাজারে যাব। |  | amra kal notun bajare jabo | We will go to the new market tomorrow\n"
+        open()
+        tap("Longer talk"); tap("Skip ahead"); tap("Answer the questions")
+        for (line in listOf("আমার একটা বড় বই আছে", "তুমি কি আজ বাড়ি যাবে", "আমরা কাল নতুন বাজারে যাব"))
+            assertBengali(layout(line))
+        absent("আছে।", "যাবে?", "যাব।")
+        tap("আমার একটা বড় বই আছে")
+        onNodeWithText("তুমি কি আজ বাড়ি যাবে").assertIsNotEnabled()
+    }
+
+    @Test fun `a search result for a Bengali word shows that word`() = runComposeUiTest {
+        devanagariOnly()
+        open()
+        tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
+        onNode(hasText("পরীক্ষা") and hasClickAction() and hasSetTextAction().not()).assertExists()
+    }
+
+    @Test fun `a Bengali recording and a kept word are not blank without Devanagari`() = runComposeUiTest {
+        devanagariOnly()
+        open()
+        tap("Test recording")
+        tap("Skip ahead"); tap("Build it up"); tap("I followed that")
+        assertBengali(layout("এটা বড় পরীক্ষা।"))
+        back(); tap("Library"); tap("Search")
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
+        onNode(hasText("পরীক্ষা") and hasClickAction() and hasSetTextAction().not()).performClick(); waitForIdle()
+        tap("Keep this word"); back(); back(); tap("My words")
+        onNodeWithText("পরীক্ষা").assertExists()
+    }
+
+    @Test fun `a Bengali word being learnt is named on Progress`() = runComposeUiTest {
+        devanagariOnly()
+        learnt = "ছোট"
+        entries = "\nছোট\t\tchhoto\tadj#small~~\t\t\n"
+        store.words[learnt] = Known(-4f, 1, day)
+        repeat(40) { store.words["لفظ${2501 + it}"] = Known(-4f, 1, day) }
+        open()
+        tap("Progress")
+        onNodeWithText("Learning now").assertExists()
+        onNode(hasText("ছোট") and hasClickAction()).assertExists()
     }
 }
