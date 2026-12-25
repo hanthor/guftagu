@@ -58,17 +58,17 @@ private val ROOMS = listOf(
 
 @Composable private fun Front(env: Env, modifier: Modifier, open: (String) -> Unit) {
     Column(modifier) {
-        SearchBar { open("look") }
+        SearchBar(if (env.course) "Search words, voices and stories" else "Search by word or title") { open("look") }
         Tab(Modifier) {
             if (env.downloads.running) DownloadBar(env, open)
             val all = about(env, "")
             val wide = ROOMS[0]
             Wide(env, wide.id, wide.title, count(all.size), false) { env.part = wide.id }
-            Tiles(ROOMS.drop(1)) { p, m ->
+            Tiles(ROOMS.drop(1).filter { env.course || it.id == MINE }) { p, m ->
                 Tile(env, p.id, p.title, null, if (p.id != MINE) tr(p.sub) else if (env.store.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", env.store.kept.size), false, m, 1.75f) { env.part = p.id }
             }
             val aim = remember(env.library, env.store.finished.toMap()) { env.aim }
-            Course.ahead(Course.plan(env.content, env.library, env.store).clip, all, aim, env.store).firstOrNull()?.let {
+            upNext(env, all, aim).firstOrNull()?.let {
                 Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                 Voice(env, it, open, aim, pictured = true)
             }
@@ -197,6 +197,8 @@ private fun covered(env: Env, picture: String) = picture.startsWith("book:") || 
 
 /** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */
 @Composable fun Picture(env: Env, picture: String, modifier: Modifier) {
+    // The drawings come with a course.
+    if (!env.course) { Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)); return }
     if (covered(env, picture)) {
         Photo(env, cover(env, picture), modifier)
         return
