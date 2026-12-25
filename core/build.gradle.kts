@@ -60,6 +60,16 @@ tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimu
     doFirst { check(ProcessBuilder("xcrun", "simctl", "bootstatus", device.get(), "-b").inheritIO().start().waitFor() == 0) { "The simulator didn't boot" } }
 }
 
+// The booted simulator takes memory that linking and testing the app need next. A finalizer, so that a failed test frees it too.
+val iosSimulatorShutdown by tasks.registering {
+    val mac = System.getProperty("os.name").startsWith("Mac")
+    onlyIf("Simulators need a Mac") { mac }
+    val device = tasks.named<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeSimulatorTest>("iosSimulatorArm64Test").flatMap { it.device }
+    // Only tidying, so a shutdown that fails, say of a simulator that never booted, doesn't fail the build.
+    doLast { runCatching { ProcessBuilder("xcrun", "simctl", "shutdown", device.get()).inheritIO().start().waitFor() } }
+}
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(iosSimulatorShutdown) }
+
 // So that the check on every push, which runs this on a simulator, tests the shared screens there too.
 tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(":ui:iosSimulatorArm64Test") }
 
