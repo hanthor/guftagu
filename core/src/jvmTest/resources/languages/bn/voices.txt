@@ -1,2 +1,2 @@
 # t1 | 1 | Test recording | Test data | Test speaker | 6.0
-= 0.0 | 6.0 | آزمائش ہے | परीक्षा है | porikkha test | This is a test
+= 0.0 | 6.0 | এটা বড় পরীক্ষা। |  | eta boro porikkha | This is a big test

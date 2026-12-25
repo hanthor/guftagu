@@ -21,7 +21,7 @@ class RecordingsOnlyScreensTest {
     private val app = File(System.getProperty("app"))
     private val bn = File(System.getProperty("bn"))
     /** A recording too short to teach anything. */
-    private val short = "\n# t2 | 1 | Little fragment | Test data | Test speaker | 2.0\n= 0.0 | 2.0 | آزمائش ہے | परीक्षा है | porikkha test | This is a test\n"
+    private val short = "\n# t2 | 1 | Little fragment | Test data | Test speaker | 2.0\n= 0.0 | 2.0 | এটা বড় পরীক্ষা। |  | eta boro porikkha | This is a big test\n"
     /** Made-up words, so that there are enough for the app to say which are being learnt. */
     private val more = (1..3000).joinToString("") { "لفظ$it\n" }
     /** Throws for a file that isn't there, as the phones' readers do. */
@@ -69,7 +69,7 @@ class RecordingsOnlyScreensTest {
         open()
         tap("Test recording")
         tap("Skip ahead"); tap("Build it up"); tap("I followed that")
-        onNodeWithText("آزمائش ہے", useUnmergedTree = true).performScrollTo().performTouchInput { longClick(Offset(right - 20f, centerY)) }
+        onNodeWithText("এটা বড় পরীক্ষা।", useUnmergedTree = true).performScrollTo().performTouchInput { longClick(Offset(right - 20f, centerY)) }
         waitForIdle()
         onNodeWithText("A word").assertExists()
         tap("Show the English"); onNodeWithText("test", substring = false).assertExists()
@@ -81,7 +81,7 @@ class RecordingsOnlyScreensTest {
         open()
         tap("Library"); tap("Search")
         absent("Hear how people say")
-        onNode(hasSetTextAction()).performTextInput("آزمائش"); waitForIdle()
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
         tap("porikkha"); tap("Keep this word")
         day++
         back(); back(); tap("Today")
@@ -102,7 +102,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `a word page does not credit the Hindi dictionary`() = runComposeUiTest {
         open()
         tap("Library"); tap("Search")
-        onNode(hasSetTextAction()).performTextInput("آزمائش"); waitForIdle()
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
         tap("porikkha")
         onNodeWithText("A word").assertExists()
         absent("Wiktionary's contributors", "come from Wiktionary")
@@ -115,7 +115,7 @@ class RecordingsOnlyScreensTest {
         speaker = object : Speaking by Mute { override val available = true; override val silent = true }
         open()
         tap("Library"); tap("Search")
-        onNode(hasSetTextAction()).performTextInput("آزمائش"); waitForIdle()
+        onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
         tap("porikkha")
         onNodeWithText("The voice didn't play", substring = true).assertExists()
         absent("Today tab")

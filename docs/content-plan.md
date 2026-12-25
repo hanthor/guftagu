@@ -189,7 +189,7 @@ The code now opens a recordings-only language: its `language.txt` has a `parts` 
 - IndicVoices recordings, harvested and checked.
 - Word help.
 - Levels.
-- A way for its own script to fit the Urdu, Devanagari and roman places each line has now. Word lists, word help and search also read only Urdu script and Devanagari.
+- Its own script on screen. In the shared code, Bengali script now works: it goes in the first place of each line, where Urdu script is, and the Devanagari place may be blank. Its words are split and counted for levels, a tapped word finds its meaning, and the dictionary and search through recordings find it as typed. A dictionary for it has a blank Devanagari column, and `common.txt` and `dictionary/words.tsv` for it are written by hand so far, since the tools that make Urdu's don't read Bengali. The screens still take the first place for Urdu, with its typeface and right-to-left direction. Words don't light up one by one, because their times go by the Devanagari. Punjabi's Gurmukhi isn't read yet.
 - Phone voices.
 - A way for a learner to choose the language.
 - Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings and word help are needed as well; the Urdu and Hindi ones are hidden.
