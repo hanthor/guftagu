@@ -81,11 +81,11 @@ class TellTest {
         assertTrue("آج میں کام پر گئی، بہت busy تھی" in copied); assertTrue("masroof" in copied)
         ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
         @Suppress("DEPRECATION") assertEquals(copied, shadowOf(app).nextStartedActivity.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!.getStringExtra(Intent.EXTRA_TEXT))
-        tap("Finish"); assertTrue(has("Recordings of you")); tap("Today"); assertFalse("not the same day", has("Say it again?"))
+        tap("Finish"); assertTrue(has("Recordings of you")); tap("Today"); assertFalse("not the same day", has("Say it again"))
 
-        day++; scenario.recreate(); ui.waitForIdle(); assertTrue(has("Say it again?")); ui.onNodeWithText("Tell it again").performScrollTo(); shot("today-again"); tap("Tell it again"); assertTrue(has("Last time you talked for")); shot("again"); speak("two")
+        day++; scenario.recreate(); ui.waitForIdle(); assertTrue(has("Say it again")); ui.onNodeWithText("Say it again").performScrollTo(); shot("today-again"); tap("Say it again"); assertTrue(has("Last time you talked for")); shot("again"); speak("two")
         assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("The first time")); assertTrue(has("This time")); assertEquals(2, ui.onAllNodes(hasText("Play") and hasClickAction()).fetchSemanticsNodes().size); shot("both")
-        back(); assertFalse("offered once", has("Say it again?"))
+        back(); day++; scenario.recreate(); ui.waitForIdle(); assertFalse("offered once", has("Say it again")); day--; scenario.recreate(); ui.waitForIdle()
 
         tap("Library"); tap("Speaking"); tap("Recordings of you"); shot("list"); assertTrue(has("told again")); ui.onAllNodes(hasText("How was your day", substring = true) and hasClickAction()).onLast().performClick(); ui.waitForIdle(); assertTrue(has("When you said it again"))
         tap("Delete this recording"); shot("delete"); ui.onNode(hasText("Delete") and hasClickAction()).performClick(); ui.waitForIdle()
@@ -101,7 +101,7 @@ class TellTest {
         assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("What you meant to say better")); assertTrue(has("The first time")); assertEquals(2, ui.onAllNodes(hasText("Play") and hasClickAction()).fetchSemanticsNodes().size); shot("mend-both")
         // A third time still sits beside the first.
         write("bas"); tap("Tell it again"); assertTrue(has("bas")); assertFalse(has("pahuncha")); speak("three"); assertEquals(1, app.store.told.getValue(3).first); back(); back(); back()
-        tap("Today"); assertFalse(has("Say it again?")); day++; scenario.recreate(); ui.waitForIdle(); assertTrue("worth telling again tomorrow", has("Say it again?")); tap("Tell it again"); assertTrue(has("bas"))
+        tap("Today"); assertFalse(has("Say it again")); day++; scenario.recreate(); ui.waitForIdle(); assertTrue("worth telling again tomorrow", has("Say it again")); tap("Say it again"); assertTrue(has("bas"))
     }
 
     @Test fun whenItDoesNotGoSmoothly() {
@@ -123,7 +123,7 @@ class TellTest {
     @Test fun nothingInEnglish() {
         app.store.update { it.copy(urduOnly = true) }; app.store.keep(Kept(Line("مصروف", "मसरूफ़", "masroof", ""), Line("میں مصروف تھا", "मैं मसरूफ़ था", "", ""), day)); t = { k -> app.words.find(k, true) ?: k }
         ui.waitForIdle(); tap("Library"); tap("Speaking"); shot("only-library"); tap("Start talking"); shot("only-start"); speak("x"); shot("only-listen"); tap("Write down what I said"); shot("only-write"); ui.onNode(hasSetTextAction()).performTextInput("आज छुट्टी थी"); tap("Make a report"); shot("only-report"); tap("Copy"); shot("only-copied")
-        back(); back(); tap("Delete this recording"); shot("only-delete"); tap("Cancel"); back(); tap("Recordings of you"); shot("only-list"); back(); day++; scenario.recreate(); ui.waitForIdle(); shot("only-today"); tap("Tell it again"); shot("only-again"); speak("y"); shot("only-both")
+        back(); back(); tap("Delete this recording"); shot("only-delete"); tap("Cancel"); back(); tap("Recordings of you"); shot("only-list"); back(); day++; scenario.recreate(); ui.waitForIdle(); shot("only-today"); tap("Say it again"); shot("only-again"); speak("y"); shot("only-both")
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {

@@ -41,7 +41,7 @@ object Rounds {
         return library.filter { !it.held && it.ask != null && it.roles.isEmpty() && it.seconds >= Content.SHORT && aim.suits(it) }.groupBy { by[key(it.ask!!.ur)] }.mapNotNull { (p, l) ->
             if (p == null) return@mapNotNull null
             val best = l.groupBy { it.sub to it.who }.values.map { g -> g.minBy(aim::miss) }.sortedBy(aim::miss).take(MOST)
-            if (best.size < FEWEST) null else Round(p, best.sortedBy { it.need(aim.common).toFloat() / aim.words + it.seconds / aim.seconds })
+            if (best.size < FEWEST) null else Round(p, best.sortedBy { aim.load(it).toFloat() / aim.words + it.seconds / aim.seconds })
         }.sortedBy { r -> r.clips.sumOf { aim.miss(it).toDouble() } / r.clips.size }
     }
 

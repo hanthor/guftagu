@@ -201,6 +201,8 @@ How far to trust it:
 - **A second, smaller model** on 45 recordings: 94% of trusted words within 0.3 seconds with one speaker, 84% on calls. Where they disagree, ours almost always starts on sound and the smaller one in silence.
 - **Where it's weakest:** calls, English words and numbers, people talking over each other, and unclear endings. Within trusted lines about one word in nine wasn't recognised by itself and is only held in place by its neighbours, so its mark can be early or late.
 
+**Then measure how it is spoken:** `python3 tools/library/pace.py app/src/main/assets/pace.txt found.jsonl` adds the speed and clearness of the new recordings, which the app counts into their difficulty.
+
 **Check it by ear next:** listen to ten recordings, three of them calls, and watch the mark. If it's often wrong, raise the limits in `doubt()` in `wordtimes.py` and run `pack` again, which takes seconds. The slow part, about four hours, needn't be repeated if `found.jsonl` is kept.
 
 All 49 packs now have word times, in `times/`. The figures above are from before the 432 recordings of 1.23. New packs need their word times made too. Until then their lines light up whole.
