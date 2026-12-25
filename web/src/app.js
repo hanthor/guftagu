@@ -757,7 +757,8 @@ async function lesson(id = '') {
     const next = button(tr('Next'), () => { tasks.shift(); if (slips) tasks.splice(Math.min(3, tasks.length), 0, t); count++; to(ask) }, 'main'); next.disabled = true
     const tiles = mix(t.tiles).map(x => h('button', { type: 'button', class: 'letter', lang: LANG[l.written], onclick: e => {
       const tile = e.currentTarget
-      if (x.piece !== t.pieces[used]) {
+      // A two-word entry keeps its space on the letter before it, which the tile doesn't show.
+      if (x.piece.trim() !== t.pieces[used].trim()) {
         if (!slips++) wrong++
         for (const b of tiles) b.classList.toggle('wrong', b === tile)
         verdict.textContent = tr('Not that one yet. Listen for the next sound.'); return

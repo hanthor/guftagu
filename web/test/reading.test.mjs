@@ -60,6 +60,38 @@ for (const [script, file] of [['deva', 'devanagari'], ['script', 'script']]) tes
   for (let n = 0; !back; n++) { assert.ok(n < 8, 'it is spelt again'); await onward(); if (await word() === first) back = true; else await spell(p) }
 })
 
+/** Chance that comes out the same each time for one [seed], so that a lesson can be opened again just as it was. */
+const seeded = (p, seed) => p.addInitScript(seed => { let a = seed; Math.random = () => (a = a * 48271 % 2147483647) / 2147483647 }, seed)
+
+for (const [script, lesson, word, sound, letter] of [['deva', 11, 'टिकट घर', 'tikat ghar', 'ट'], ['script', 10, 'بڑا امام باڑہ', 'bada imaambaada', 'ا']]) test(`either of two ${script} tiles that look the same is right`, async t => {
+  /** Opens the lesson and answers until the word is to be spelt, or says that this [seed] doesn't ask for it. */
+  async function open(seed) {
+    const p = await person(t, SMALL); await seeded(p, seed); await begin(p); await p.goto(`${U}/reading/${script}-${lesson}`); await p.tap1('Start reading')
+    for (let n = 0; n < 300; n++) {
+      await p.locator('.choice:not([aria-disabled]), .letter:enabled, .bottom a').first().waitFor()
+      if (await p.locator('.letter').count()) { if (await p.locator('.panel .plain').innerText() === sound) return p; await spell(p) }
+      else if (await p.locator('.choice').count()) await p.locator('.choice').first().click()
+      else return null
+      await p.locator('.bottom button').click()
+    }
+  }
+  let seed = 1, p; while (!(p = await open(seed))) assert.ok(++seed < 40, 'the word is asked for')
+  // One of the letters that stands before the space, and also elsewhere.
+  for (let which = 0, twins = 2; which < twins; which++) {
+    if (which) p = await open(seed)
+    const tiles = p.locator('.letter'), built = p.locator('.built'), next = p.locator('.bottom button.main'); let tried = false
+    const misses = async () => (await saved(p)).misses[word] ?? 0, before = await misses()
+    while (await next.isDisabled()) {
+      const done = (await built.textContent()).replace('…', ''), rest = word.slice(done.length).trimStart(), faces = (await tiles.allInnerTexts()).map(x => x.replace('◌', ''))
+      const face = faces.filter(x => rest.startsWith(x)).sort((a, b) => b.length - a.length)[0], same = faces.flatMap((x, i) => x === face ? [i] : [])
+      const test = !tried && face === letter && same.length > 1
+      if (test) { tried = true; twins = same.length }
+      await tiles.nth(same[test ? which : 0]).click(); assert.equal(await tiles.count(), faces.length - 1, `tile ${same[test ? which : 0]} of ${faces.join(' ')} goes on from "${done}"`)
+    }
+    assert.ok(tried); assert.equal(await built.textContent(), word); assert.equal(await misses(), Math.max(before - 1, 0))
+  }
+})
+
 test('a word can be spelt by keyboard', async t => {
   const p = await person(t, SMALL); await begin(p); await p.goto(U + '/reading/deva-0'); await spelling(p)
   await p.locator('.letter').first().focus()
