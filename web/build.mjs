@@ -114,6 +114,7 @@ for (const c of told) page(`${c.kind}/${c.id}.html`, `/${c.kind}/${c.id}`, `${c.
 for (const c of web.books()) page(`book/${c.id}.html`, `/book/${c.id}`, `${c.title} · Guftagu`, `${c.sub}. A picture book read aloud in Hindi and Urdu, for beginners.`, c.title)
 page('watching.html', '/watching', 'Videos for beginners · Guftagu', 'Slow talk in Hindi about what you can see, made for learners by people on YouTube.', 'Videos for beginners')
 page('reading.html', '/reading', 'Reading · Guftagu', 'Learn to read Hindi and Urdu, a few letters at a time, starting from words you know by ear.', 'Reading')
+for (const s of ['deva', 'script']) page(`reading/lines-${s}.html`, `/reading/lines-${s}`, 'Read whole lines · Guftagu', 'Read a few whole lines aloud, then again, a little smoother.', 'Read whole lines')
 for (const s of ['deva', 'script']) for (const l of web.lessons(s)) page(`reading/${s}-${l.index}.html`, `/reading/${s}-${l.index}`, `${l.title} · Guftagu`, 'A short lesson in reading, a few letters at a time.', l.title)
 const ids = [...own, ...texts.keys()]
 for (const id of ids) { const r = web.row(id), who = r.who.replace(/[\u2066\u2069]/g, ''); page(`r/${id}.html`, `/r/${id}`, `${r.name} · Guftagu`, `${r.own ? r.place : `${who}, ${r.place}`} (${r.time}). Listen to a real person, answer a question or two, then read along in Urdu, Hindi or English letters.`, r.name) }
