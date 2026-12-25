@@ -54,6 +54,17 @@ What one speaker said about one picture becomes one recording, with a short sile
 
 For another dataset, write a reader like `indicvoices()` in `harvest.py`; the rest is shared. New districts and topics also need a line in `app/src/main/assets/urdu.txt`.
 
+## Listening to what is published
+
+[The listening sheet](docs/listening-sheet.md) has ten recordings from each newer pack (all of a smaller one) and every one in `doubts.txt`, each with a link to play it in the web version. It needs someone who understands spoken Hindi and Urdu.
+
+1. Play a recording right through and write its verdict in the last column: `fine`, `sounds read aloud`, `bad sound`, `words don't match`, `cut off` or `not suitable`. Commit the sheet whenever you like.
+2. `python3 tools/library/listening.py sum` says how many flagged recordings were heard, what share of them sound read aloud, the same share for the others, and which are bad and should be removed. Calls and the Hindi archives are never judged by the check, so the others are only a rough comparison.
+
+To renew the sheet after packs or `doubts.txt` change, fetch the published packs and run `write`. Verdicts already filled in stay.
+
+`git fetch origin packs && mkdir -p dist && git archive FETCH_HEAD | tar -x -C dist && python3 tools/library/listening.py write dist`
+
 ## Titles and tags
 
 A published pack never changes, so titles are kept apart from the packs, in [`library/titles.txt`](library/titles.txt), one line for each recording:
