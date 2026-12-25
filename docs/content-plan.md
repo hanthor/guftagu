@@ -162,13 +162,14 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 [NROER](https://creativecommons.org/2013/08/14/india-launches-national-repository-of-open-educational-resources/), the older collection, was launched under CC BY-SA, but its site did not answer when tried.
 
-**StoryWeaver gave the app 15 stories.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu. What we found:
+**StoryWeaver gave the app 17 stories.** Pratham Books publishes [children's picture books under CC BY 4.0](https://storyweaver.org.in/open_content), about 5,200 in Hindi and 840 in Urdu. What we found:
 
 - **Reading or saving the text there needs an account.** The search is open. We didn't go round the sign-in.
 - **Some of it is open elsewhere.** [global-asp/pb-source](https://github.com/global-asp/pb-source) on GitHub has the text of 146 Hindi stories, 137 of them also in English, and none in Urdu. Ours come from there.
 - **So the Urdu script is our own,** made from the Hindi and then read line by line. No native speaker has checked it, nor the changes to the Hindi. Ask one.
 - **The Hindi was changed a little:** slips corrected, some formal words made everyday ones, long passages split into lines, quizzes and fact pages left out. Remarks on people's looks are gone from two stories. One boy's name was changed because it reads badly in Urdu script. The English is the published version, fitted to the Hindi.
 - They are in `tales.txt`. A line that starts with `@` holds the writer, who put it into Hindi, who put it into English, the address and any special change. The app shows all of that with the story.
+- **The Panchatantra:** we found no openly licensed set in everyday language to take. StoryWeaver has none in Urdu, and LibriVox's Hindi reading is of a very Sanskritised text from 1910. So eight tales are told in our own words, with [drawings from 1908](story-credits.md). That book has four more drawings.
 - **Next:** the Urdu books on the site itself, if someone signs in with their own account and checks each licence line.
 
 **Other public videos:** link to them, as we do with shows. Those on YouTube can also be watched in the app. Being free to watch doesn't make a video free to copy.
@@ -189,7 +190,7 @@ The code now opens a recordings-only language: its `language.txt` has a `parts` 
 - IndicVoices recordings, harvested and checked. [The harvest tool](../LIBRARY.md#bengali-recordings) can now make Bengali packs, but it has only been run on invented test data: no real Bengali recording has been downloaded or checked. A Bengali speaker needs to review the word lists its filters go by.
 - Word help.
 - Levels.
-- Its own script on screen. In the shared code, Bengali script now works: it goes in the first place of each line, where Urdu script is, and the Devanagari place may be blank. Its words are split and counted for levels, a tapped word finds its meaning, and the dictionary and search through recordings find it as typed. A dictionary for it has a blank Devanagari column, `harvest.py common` can write its `common.txt` from harvested packs, while `dictionary/words.tsv` is written by hand so far, since the tools that make Urdu's don't read Bengali. The screens draw it left to right in the phone's own Bengali typeface, at an ordinary line height, also where the app itself runs right to left. Where a line's Devanagari is blank, a recording's "Which of these did you hear?" and lists that show the Devanagari still come up empty. Words don't light up one by one, because their times go by the Devanagari. Punjabi's Gurmukhi isn't read yet.
+- Its own script on screen. In the shared code, Bengali script now works: it goes in the first place of each line, where Urdu script is, and the Devanagari place may be blank. Its words are split and counted for levels, a tapped word finds its meaning, and the dictionary and search through recordings find it as typed. A dictionary for it has a blank Devanagari column, `harvest.py common` can write its `common.txt` from harvested packs, while `dictionary/words.tsv` is written by hand so far, since the tools that make Urdu's don't read Bengali. The screens draw it left to right in the phone's own Bengali typeface, at an ordinary line height, also where the app itself runs right to left. Where a line's Devanagari is blank, and there's no roman to show either, the screens that need no course show the Bengali in its place. Words don't light up one by one, because their times go by the Devanagari. Punjabi's Gurmukhi isn't read yet.
 - Phone voices.
 - A way for a learner to choose the language.
 - Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings and word help are needed as well; the Urdu and Hindi ones are hidden.

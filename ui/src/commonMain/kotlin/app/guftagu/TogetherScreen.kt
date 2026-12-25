@@ -86,6 +86,10 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
             Text(tr("The pictures come from a book. See how it tells the story."), style = MaterialTheme.typography.bodyLarge)
             Entry(b.title, b.ur, tr(b.sub), "book:$tale" in s.finished, Pic(env, "book:$tale")) { open("book:$tale") }
             BookCredit(env, b)
+        } ?: env.content.tales.find { it.id == tale }?.let { t ->
+            Text(tr("The picture comes from an old tale. See how it goes."), style = MaterialTheme.typography.bodyLarge)
+            Entry(t.title, t.ur, tr(t.sub), "story:$tale" in s.finished, Pic(env, "story:$tale")) { open("story:$tale") }
+            StoryCredit(env, t.credit!!)
         } ?: Quiet("The app remembers which words you knew, and brings the others back.")
     }; return }
 
@@ -116,7 +120,8 @@ private fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; 
                 val edge = if (chosen == null) null else if (right) MaterialTheme.colorScheme.primary else if (pic == chosen) MaterialTheme.colorScheme.error else null
                 Surface(Modifier.weight(1f).aspectRatio(1.5f).clip(shape).clickable(enabled = chosen == null) { chosen = pic }.semantics { contentDescription = label; selected = pic == chosen }, shape, border = edge?.let { BorderStroke(4.dp, it) }) { Picture(env, pic, Modifier.fillMaxSize()) }
             } } } else if (step.picture != null) Banner(env, step.picture!!)
-            if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("Show the pictures")) }
+            if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (step.pages.size == 1) "Show the picture" else "Show the pictures")) }
+            else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], tr("Picture %d", 1))
             else step.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
                 if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }

@@ -202,11 +202,20 @@ class ScreensTest {
     @Test fun longerStories() = tale("")
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun longerStoriesInHindiLarge() { ui.runOnUiThread { app.store.update { it.copy(showUr = false, showRo = false) } }; tale("-large") }
     private fun tale(as_: String) {
-        val t = app.content.tales.first()
-        tap("Library"); tap("Stories"); assertTrue(has("Longer stories, the easiest first")); ui.onAllNodesWithText(app.content.tales[1].title).onFirst().performScrollTo(); shot("tales$as_")
+        val t = app.content.longer.first()
+        tap("Library"); tap("Stories"); assertTrue(has("Longer stories, the easiest first")); ui.onAllNodesWithText(app.content.longer[1].title).onFirst().performScrollTo(); shot("tales$as_")
         tap(t.title); shot("tale$as_"); if (has("Now read it")) tap("Now read it"); tap(t.lines[0].hi); assertTrue(has(t.lines[0].en)); shot("tale-read$as_")
         ui.onNodeWithText("Published by Pratham Books on StoryWeaver", substring = true).performScrollTo(); shot("tale-credit$as_")
         tap("Check my understanding"); shot("tale-questions$as_"); t.questions.forEach { tap(it.options[0]) }; tap("Finish"); assertTrue("story:${t.id}" in app.store.finished)
+    }
+
+    /** The old tales stand on a shelf of their own, with their drawings whole. */
+    @Test fun oldTales() = fable("")
+    @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun oldTalesInHindiLarge() { ui.runOnUiThread { app.store.update { it.copy(showUr = false, showRo = false) } }; fable("-large") }
+    private fun fable(as_: String) {
+        tap("Library"); tap("Stories"); ui.onNodeWithText("Old tales, the easiest first").performScrollTo(); ui.onAllNodesWithText(app.content.fables[1].title).onFirst().performScrollTo(); shot("fables$as_"); assertEquals(8, app.content.fables.size)
+        val t = app.content.fables.first { it.id == "kuan" }; tap(t.title); shot("fable$as_"); ui.onNodeWithText("Drawing by E. Boyd Smith", substring = true).performScrollTo(); shot("fable-credit$as_"); assertFalse(has("Pratham")); if (has("Now read it")) tap("Now read it"); tap(t.lines[0].hi); assertTrue(has(t.lines[0].en))
+        tap("Check my understanding"); t.questions.forEach { tap(it.options[0]) }; tap("Finish"); assertTrue("story:kuan" in app.store.finished)
     }
 
     /** Answers a whole lesson as a learner who misses one word, and returns the number of tasks. */

@@ -9,7 +9,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 test('a story is heard, read along, asked about and finished', async t => {
   const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/, /Urdu letters/]); await p.shot('100-home', true)
   await p.getByRole('link', { name: /^Stories/ }).click(); await p.waitForURL('**/stories'); await p.locator('.tile.cover').first().waitFor()
-  assert.equal(await p.locator('.tile').count(), 32); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
+  assert.equal(await p.locator('.tile').count(), 42); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
   await p.getByRole('link', { name: /After you/ }).click(); await p.waitForURL('**/story/nawab'); await p.shot('102-story-listen', true); assert.equal(await p.locator('.say').count(), 0, 'the text waits')
   await p.tap1('Play the story'); await p.getByText('Sentence 2 of 7').waitFor(); await p.tap1('Now read it'); await p.locator('.say').first().waitFor()
   assert.equal(await p.evaluate(() => speechSynthesis.speaking), false, 'it stops on the way out'); assert.equal(await p.locator('.say .en').count(), 0, 'English waits until asked for')
@@ -22,6 +22,13 @@ test('a story is heard, read along, asked about and finished', async t => {
   await p.tap1('Check my understanding'); while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); await p.shot('106-story-question'); await p.locator('.bottom button').click() }
   await p.getByText('Another one?').waitFor(); await p.shot('107-story-end', true); await p.getByRole('link', { name: 'All the stories' }).click(); await p.locator('.tile', { hasText: 'After you' }).getByText('Finished').waitFor()
   assert.ok(JSON.parse(await p.evaluate(() => localStorage.getItem('guftagu-progress'))).finished['story:nawab'] > 0, 'as the Android app keeps it')
+})
+
+test('an old tale has its drawing whole, and thanks whoever drew it', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/stories'); await p.getByRole('heading', { name: 'Old tales, the easiest first' }).waitFor(); await p.getByRole('link', { name: /The lion in the well/ }).click(); await p.waitForURL('**/story/kuan')
+  await p.waitForFunction(() => document.querySelector('.front.whole img')?.naturalWidth); const [is, own] = await p.locator('.front.whole img').evaluate(i => [i.clientWidth / i.clientHeight, i.naturalWidth / i.naturalHeight]); assert.ok(Math.abs(is - own) < .02, `${is} ${own}`); await p.shot('108-old-tale', true)
+  const credit = p.locator('p', { hasText: 'E. Boyd Smith' }); assert.match(await credit.innerText(), /told in our own words.*out of copyright/s); assert.match(await credit.getByRole('link').getAttribute('href'), /archive\.org\/details\/tortoise/); assert.equal(await p.getByText('Pratham').count(), 0)
+  await p.tap1('Now read it'); await p.locator('.say').first().waitFor(); await p.tap1('Check my understanding'); while (await p.locator('.choice').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }; await p.getByText('Another one?').waitFor(); assert.match(await p.locator('.tiles').innerText(), /tortoise|monkey|crane|crow|sparrows|camel|frog/)
 })
 
 test('a longer story opens from its link, with whose it is, and without a voice it is there to read', async t => {

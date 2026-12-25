@@ -71,6 +71,15 @@ class TogetherScreenTest {
         tap("I like to read"); assertTrue(has("Look at the picture and listen"))
     }
 
+    /** An old tale gives one drawing, and is there to read afterwards. */
+    @Test fun aStoryFromOneDrawing() {
+        ui.runOnUiThread { listOf("croc", "read").forEach { app.store.finish("$TOGETHER:$it") } }; tap("Practise with someone"); tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        assertTrue(has("यहाँ क्या हो रहा है?")); shot("drawing-see"); tap("आगे"); assertTrue(has("इससे पहले क्या हुआ होगा?")); assertTrue(has("Say what you think")); tap("आगे"); assertTrue(has("अब आगे क्या होगा?")); tap("आगे")
+        assertTrue(has("what came first")); assertEquals(1, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("drawing-tell"); tap("आगे")
+        assertEquals(0, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("Show the picture"); assertEquals(1, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("आगे")
+        assertTrue(has("Well done")); assertTrue(has("E. Boyd Smith")); assertTrue("$TOGETHER:kachhua" in app.store.finished); shot("drawing-end"); tap("The tortoise who couldn't keep quiet"); assertTrue(has("told in our own words"))
+    }
+
     /** A helper who can't read, or not these letters, hears what to do in their own language. */
     @Test fun theHelperCanHearItInstead() {
         ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("hi", "IN")); ui.activityRule.scenario.recreate(); val t = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()); t.onInitListener.onInit(android.speech.tts.TextToSpeech.SUCCESS); ui.waitForIdle()

@@ -80,7 +80,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** The app's own stories. */
     fun stories() = content.stories.data { card(it) }
     /** Those from Pratham Books, the easiest first. */
-    fun longer() = content.tales.data { card(it) }
+    fun longer() = content.longer.data { card(it) }
+    /** The old tales, the easiest first. */
+    fun fables() = content.fables.data { card(it) }
     // ---- Picture books, and videos for beginners.
     private fun card(b: Book) = card("book", b.id, b.title, b.ur, b.sub, pic = b.cover.removePrefix("books/"))
     /** Takes in the picture books: books.txt, a form feed, and book-times.txt. */
@@ -106,7 +108,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
         return json("card" to card(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
             "questions" to s.questions.data { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) },
-            "credit" to s.credit?.run { json("author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
+            "credit" to s.credit?.run { json("old" to old, "author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
     /** A conversation, with what the learner could say each time, in the forms for a man or a woman. [man] is the other person. The replies are shuffled; "+" is the best, "~" will do and "-" misses. */
     fun talk(id: String): dynamic { val d = content.dialogues.find { it.id == id } ?: return null
         fun Line.said() = forSpeaker(set.feminine)

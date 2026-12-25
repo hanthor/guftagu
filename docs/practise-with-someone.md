@@ -27,7 +27,9 @@ One session now takes in stages 1 and 2: five pictures to point at, four things 
 2. The learner tells the whole story from the pictures, and the helper listens.
 3. The learner tells it once more without them. Then the helper picks one sentence and asks how else it could be said.
 
-At the end the learner can open the book and hear how it tells the story. The six take turns, and nothing is kept but the day each was told.
+At the end the learner can open the book and hear how it tells the story. The stories take turns, and nothing is kept but the day each was told.
+
+**Eight old tales take turns with the six books.** Each has a single drawing, so the helper asks three things about it: what is happening, what happened before, and what will happen next. The learner then tells the whole story, and tells it again without the drawing. The tale itself is there to read afterwards.
 
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
