@@ -14,6 +14,6 @@ I'm looking for about 20 people to use it on an **Android phone for at least 14 
 
 You'd need a Google account, because Google runs the test and wants everyone to stay signed up for the full 14 days.
 
-**No Android phone, or want a look first?** A small web version opens from a link on a phone or laptop, with nothing to install: https://guftagu-web.trogdor30001.workers.dev. It has no reminders, recall, reading lessons, speaking tasks or votes. If you have an iPhone, use this one (iOS 18.4 or later, to play the recordings). It doesn't count towards the Android test, but I'd like to hear what goes wrong there too.
+**No Android phone, or want a look first?** A small web version opens from a link on a phone or laptop, with nothing to install: https://guftagu-web.trogdor30001.workers.dev. It has recordings, stories, conversations, reading lessons, one speaking task and recall of words you keep. It leaves out reminders, recall of phrases and clips, the writing, spelling and whole lines of the reading lessons, speech checking, the other speaking tasks and votes. If you have an iPhone, use this one (iOS 18.4 or later, to play the recordings). It doesn't count towards the Android test, but I'd like to hear what goes wrong there too.
 
 If you're interested, send me a message. Honest criticism is welcome.
