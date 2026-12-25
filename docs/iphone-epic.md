@@ -2,11 +2,11 @@
 
 **Goal:** someone with an iPhone can do the same daily practice as on Android: recall, real recordings, conversations, speaking, stories and Nastaliq, in the Urdu-only mode if they like, with reminders they can practise from.
 
-**Status:** under way. The iPhone app has the practice screens, but isn't out yet. Stories that have been started say below what is left. Facts about iOS were looked up in December 2026; sources are at the end.
+**Status:** under way. The iPhone app has the practice screens, but isn't out yet. Stories that have been started say below what is built and what is left. Facts about iOS were looked up in December 2026; sources are at the end.
 
 ## Recommendation
 
-*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B. The iPhone app is being built too, for the reasons below.*
+*December 2026: a small web version is being built as a first try, in [web/](../web/README.md). It covers part of Track B, including stories and conversations. The iPhone app is being built too, for the reasons below.*
 
 **Build an iPhone app, sharing the Kotlin code with Android. Don't start with a PWA.** The part of Guftagu that brings people back is practice inside notifications, and a web app on iPhone can't do it.
 
@@ -53,6 +53,7 @@
 - Moves: `Fsrs`, `Queue`, `Match`, `Content`, `Store`, `Words`, `Planner`, `Ladder`, `buildUp`, `heardLines`.
 - Replace what only exists on Java: `java.time`, `org.json`, `java.text.Normalizer`, `String.format`.
 - **Done when** the Android app behaves the same, its tests pass, and `CoreTest` also runs on the new target.
+- **Done:** the code is in `core/`, and its tests also run on an iPhone simulator on every push.
 
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
@@ -70,6 +71,7 @@
 **A2.1 Project and builds.** *Size M*
 - Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
 - **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
+- **Done so far:** the app target, and a job that tests the shared code and screens on an iPhone simulator, builds the app and opens it.
 - **Still to do:** the Apple account, its secrets and the workflow job. [What is ready, and the steps](iphone-release.md).
 
 **A2.2 Screens.** *Size L*
@@ -81,6 +83,7 @@
 **A2.3 Listening, speaking, recording.** *Size M*
 - iPhone versions of `Speaker`, `ClipPlayer`, `Listener` and `VoiceNote`.
 - **Done when** sound respects the silent switch sensibly, stops for a phone call, and a refused microphone explains itself and blocks nothing else.
+- **In the app now:** all four. **Still to do:** try them on a real iPhone.
 
 **A2.4 Urdu only.** *Size S*
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
@@ -100,6 +103,8 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - Use `Planner` to set the coming days' notifications, within iOS's limit of 64 waiting at once.
 - Plan again when the app opens, when practice is done, when settings change, and when iOS allows a background refresh.
 - **Done when** practising cancels that day's reminder and streak word, days off and quiet hours hold, and someone who stops opening the app hears less and less.
+- **Built, in the shared code:** `Notices.ahead` plans up to 64 notifications, and `Reminders.replan()` sets them.
+- **Still to do:** the app doesn't create `Reminders` or call it yet, so **the iPhone app sends no reminders**.
 
 **A3.2 Phrase cards in the notification.** *Size M*
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
@@ -113,16 +118,21 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 **A3.3 A line to answer.** *Size M*
 - As a learner, I can type a reply in the notification and see a good answer.
 - **Done when** all three scripts are judged as on Android, and nothing I typed is stored or sent.
+- **Built, in the shared code:** the question, its buttons and the answer (`LineNotice`).
+- **Still to do:** pass what the learner types from the notification delegate to `LineNotice.answered`, and try it in the running app.
 
 **A3.4 Asking permission.** *Size S*
 - iOS asks only once, so ask after the first finished practice, and only when the learner chooses reminders.
 - **Done when** refusing leaves a clear way to turn them on later.
+- **Built, in the shared code:** the rule for when to ask (`NotifyAsk`). **Still to do:** the app doesn't use it or ask yet.
 
 ### Milestone 4: Release
 
 **A4.1 Store page and review.** *Size M*
 - Icon, screenshots, privacy details, IndicVoices credit, and a clear note that nobody has listened to every pack recording.
 - **Done when** the app is available to the people chosen in decision 2.
+- **Done so far:** the icon, the privacy manifest, and [drafts of the store text and privacy answers](../store/app-store/README.md).
+- **Still to do:** screenshots, the age rating, the Apple account and the submission.
 
 **A4.2 Try it with real learners.** *Size S*
 - [The plan for the trial](learner-trial.md): who, what they do, and how problems are collected.
@@ -130,7 +140,7 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 
 ## Track B: PWA *(only if chosen instead)*
 
-*A small first version is in [web/](../web/README.md): listening, reading along, words, themes, search, offline and backups, on the shared core. Not yet tried in Safari or on a real iPhone.*
+*A small first version is in [web/](../web/README.md): listening, reading along, words, themes, search, stories, conversations, clips from YouTube, offline and backups, on the shared core. Not yet tried in Safari or on a real iPhone.*
 
 **B1 Installable, offline app.** *Size L*: screens rebuilt for the web on the shared core. **Done when** a full session works in flight mode from the Home Screen.
 
