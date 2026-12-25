@@ -402,7 +402,7 @@ function teller(id, lines, { label = k('Play'), onEnd } = {}) {
   voice.watch(p => {
     const state = mine() ? p.state : 'still', is = state + p.line; if (is === was) return; was = is
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
-    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed' && !far.firstChild) far.append(sends() || '')
+    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed' && !far.firstChild) { const n = sends(); if (n) far.append(n) }
   }, coming.signal)
   return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
@@ -694,8 +694,9 @@ function voiceNotes(mute) {
     const lost = p.id === 'lesson' && p.state === 'failed'
     if (!lost) return silent.remove()
     if (!online.isConnected && voice.online()) notes.prepend(online)   // asked only now: asking lets the next reading go out
-    notes.append(silent)
-    if (voice.can()) return
+    if (voice.can()) return notes.append(silent)
+    // Nothing more will be sent, so that it failed goes first, where the capped box shows it.
+    notes.prepend(silent); notes.scrollTop = 0
     root.querySelectorAll('.listen').forEach(b => b.remove()); mute?.()
   }, view.signal)
 }

@@ -151,3 +151,11 @@ test("on a word's page with large text, the note is read out and leaves room to 
 test('under a Play button, too, the note about the online voice is read out', async t => {
   const p = await onlineLeft(t); await dumb(p); await early(p); await p.locator('main > .play button.tonal').first().click(); await announced(p, /इंटरनेट से चलती/)
 })
+
+test('a Play button that failed without the internet says, once back online, that only an online voice is left', async t => {
+  const p = await person(t); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false]]); await p.goto(U + '/story/nawab'); await p.getByRole('button', { name: 'Play the story' }).waitFor()
+  const far = () => p.evaluate(() => window.said.filter(s => s[0] === 'Far').length), note = p.getByText(/voice works online/)
+  await p.context().setOffline(true); await dumb(p); await p.tap1('Play the story'); await p.getByText("The voice didn't play. You can read it instead.").waitFor()
+  await p.context().setOffline(false); await p.tap1('Play the story'); await note.waitFor(); assert.equal(await far(), 0, 'nothing is sent before that is said')
+  await p.tap1('Play the story'); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+})

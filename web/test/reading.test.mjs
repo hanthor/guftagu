@@ -97,3 +97,9 @@ test('with large text, the notes leave room to tap Listen again, at the start an
   await again.click(); await q.getByText(ONLINE).waitFor(); assert.ok(await share(q.locator('.bottom')) < 0.65)
   await again.click({ timeout: 5000 }); await q.waitForFunction(() => window.said.some(s => s[0] === 'Far')); await q.locator('.choice').first().click({ timeout: 5000 })
 })
+
+test('with large text, that the last voice failed is in sight when the Listen buttons go', async t => {
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false, true]]), listen = p.getByRole('button', { name: 'Listen' })
+  await large(p); await listen.first().click(); await p.getByText(ONLINE).waitFor(); await listen.first().click()
+  await p.waitForFunction(() => !document.querySelector('.listen')); assert.ok(await inSight(p.getByText(SILENT)))
+})
