@@ -133,7 +133,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: Script.DEVANAGARI).id
     fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
     private fun Letter.shown() = if (sign) "◌$glyph" else glyph
-    /** A lesson, with its tasks that are answered by picking or spelling, or null. Writing by hand isn't on the web yet. */
+    /** A lesson, with its tasks: new letters to write by hand first, then what's answered by picking or spelling. Or null. */
     fun lesson(script: String, index: Int): dynamic {
         val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
         val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
@@ -143,9 +143,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
         fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
             json("piece" to piece(p), "sound" to letter?.plain(roman)) })
+        fun desc(x: Letter) = if (x.desc.isEmpty()) "" else tongue.say(x.desc)
         val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
-        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE }.data { t ->
+        val tasks = Reading.tasks(l.letters, l.words, due).data { t ->
             val w = t.word
+            if (t.kind == ReadTask.Kind.WRITE) return@data t.letter!!.let { x -> json("kind" to t.kind.name, "glyph" to x.shown(), "sound" to x.plain(roman), "desc" to desc(x)) }
             // Spelt from its pieces and two that don't belong.
             if (t.kind == ReadTask.Kind.SPELL) return@data json("kind" to t.kind.name, "word" to word(w!!), "pieces" to Reading.pieces(w.written(s)).toTypedArray(),
                 "tiles" to Reading.tiles(w, lessons, l.index).data { json("piece" to it, "face" to piece(it)) })
@@ -155,7 +157,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 "options" to options.toTypedArray(), "word" to w?.let { word(it) })
         }
         return json("title" to tongue.say(l.title), "tip" to if (l.tip.isEmpty()) "" else tongue.say(l.tip), "written" to written, "plain" to plain,
-            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to if (x.desc.isEmpty()) "" else tongue.say(x.desc), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
+            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to desc(x), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
                 "word" to l.words.firstOrNull { x.glyph in it.written(s) }?.let { word(it) }) },
             "words" to l.words.data { word(it) }, "tasks" to tasks)
     }
