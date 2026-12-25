@@ -48,6 +48,14 @@ export const speaks = (p, voices = [['Lekha', 'hi-IN', true]], ms = 25) => p.add
 export const dumb = p => p.evaluate(() => { speechSynthesis.getVoices()[0].dumb = true })
 /** Whether [found] is on the screen, with nothing over it. */
 export const inSight = found => found.evaluate(e => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) })
+/** Text twice the size, as someone may have set it. */
+export const large = p => p.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+/** Marks the live regions on the page now. Only what turns up in one that was there already is sure to be read out. */
+export const early = p => p.evaluate(() => document.querySelectorAll('[role=status], [role=alert], [aria-live]').forEach(e => e.dataset.early = ''))
+/** Sees that [note] turned up in one of those. */
+export const announced = (p, note) => p.locator('[data-early]').filter({ hasText: note }).waitFor({ timeout: 5000 })
+/** How much of the height of [of], or of the screen, [found] takes up. */
+export const share = (found, of) => found.evaluate((e, of) => e.getBoundingClientRect().height / (of ? e.closest(of).getBoundingClientRect().height : innerHeight), of)
 export const TUBE = 'https://www.youtube-nocookie.com/embed/'
 /** Stands in for YouTube's player: it answers the same messages, says who asked for it, and plays nothing. [wrong] is a problem it reports instead. */
 export async function tube(p, wrong = 0) {

@@ -177,9 +177,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun keepWord(word: dynamic, line: dynamic, from: String) { val l = line(line); val s = clips[from]?.segments?.find { it.line.ur == l.ur }
         store.keep(Kept(line(word), l, store.day(), if (s == null) "" else from, s?.start ?: 0f)) }
     fun dropWord(id: String) = store.drop(id)
-    /** The cards of the words to bring back today, chosen as the app chooses them. */
-    private fun due() = Queue.build(content, store.memory.filterKeys { it.endsWith(":${Mode.WORD.tag}") }, emptySet(), store.log().fresh, set.newPerDay, store.day(), kept = store.kept).filter { it.mode == Mode.WORD }
-    fun dueWords(): Array<Any?> = due().data { it.phrase.id }
+    fun dueWords(): Array<Any?> = due().filter { it.mode == Mode.WORD }.data { it.phrase.id }
     private fun shown(k: Kept): dynamic { val m = store.memory[k.card]; val today = store.day(); val cue = k.cue(m, today)
         val off = m == null && set.newPerDay == 0
         val back = when { off -> tongue.say("Waiting: new cards are turned off. You can turn them on in My words."); m == null && k.day >= today -> tongue.say("Comes back tomorrow"); m == null -> tongue.say("Waiting for its turn in Recall")
@@ -193,10 +191,30 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun kept(word: dynamic): dynamic = store.kept[Kept.id(line(word))]?.let { shown(it) }
     /** Where the line a word was met in is said, if that was in a recording whose text is here. */
     fun source(id: String): dynamic = store.kept[id]?.let { k -> Examples.source(k, clips[k.clip]?.takeIf { it.id !in away }) }?.let { json("start" to it.segment.start, "end" to it.segment.end) }
-    /** [grade] is from 0, again, to 3, easy. One that was missed is asked again the same day, so the word needn't still be due. */
-    fun grade(id: String, grade: Int) { val k = store.kept[id] ?: return; val g = Grade.entries[grade]; val words = aim.words
-        store.grade(Card(k.phrase, Mode.WORD, k.card !in store.memory), g); Lexicon.recalled(store, content.common, k.word, g, words) }
     fun newCardsOn() = store.update { it.copy(newPerDay = Settings().newPerDay) }
+
+    // ---- Recall: phrases and kept words, in one session.
+    /** Today's cards, chosen as the app chooses them. Clips from videos aren't recalled here yet. */
+    private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept)
+    fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
+    /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
+    fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
+    private fun cardOf(key: String): Card? { val id = key.substringBeforeLast(':'); val mode = Mode.entries.find { it.tag == key.substringAfterLast(':') } ?: return null
+        val phrase = (if (mode == Mode.WORD) store.kept[id]?.phrase else content.phrases[id]) ?: return null
+        return Card(phrase, mode, key !in store.memory) }
+    /** What a card asks, in the forms the app would use, or null if it's gone. */
+    fun recallCard(key: String): dynamic { val c = cardOf(key) ?: return null
+        fun you(l: Line) = l.forSpeaker(set.feminine)
+        // Forms such as raha or rahi are the learner's own words, said in a voice to match.
+        val line = you(c.phrase.line).let { if ('{' in c.phrase.line.ur) it.copy(man = !set.feminine) else it }
+        val plain = words.plain(c.phrase.id)?.let(::you)
+        val start = (if (!set.urduOnly) line.ro else if (set.showHi) line.hi else line.ur).split(" ").take(2).joinToString(" ")
+        val said = line.data(); said.man = line.man
+        return json("mode" to c.mode.name, "id" to c.phrase.id, "line" to said, "note" to line.note, "plain" to plain?.data(), "start" to start,
+            "days" to Grade.entries.data { (Fsrs.review(store.memory[key], it, store.day()).due - store.day()).toInt() }) }
+    /** [grade] is from 0, again, to 3, easy. One that was missed is asked again the same day, so the card needn't still be due. */
+    fun grade(key: String, grade: Int) { val c = cardOf(key) ?: return; val g = Grade.entries[grade]; val known = aim.words
+        store.grade(c, g); Lexicon.recalled(store, content.common, c.phrase.line, g, known) }
 
     // ---- Recordings.
     private val away get() = store.away

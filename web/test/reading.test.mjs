@@ -1,7 +1,7 @@
 // Goes through a first reading lesson as someone who reads neither script. See web.test.mjs.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, person, speaks, dumb, inSight, latin, begin, U } from './people.mjs'
+import { SMALL, person, speaks, dumb, inSight, large, early, announced, share, latin, begin, U } from './people.mjs'
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')))
 
@@ -82,4 +82,18 @@ test('back online after the voice on the device failed, a lesson still says so b
   // Only a question with a word to read says anything, so go on until one does.
   if (!await p.getByText(ONLINE).isVisible()) { await p.locator('.bottom button').click(); await answer(p, async () => await p.getByText(ONLINE).isVisible()) }
   assert.equal(await said(p, 'Far'), 0); assert.ok(await inSight(p.getByText(ONLINE)))
+})
+
+test('that the voice failed, and that only an online one is left, is read out in a lesson', async t => {
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await early(p)
+  await p.getByRole('button', { name: 'Listen' }).first().click(); await announced(p, ONLINE); await announced(p, SILENT)
+})
+
+test('with large text, the notes leave room to tap Listen again, at the start and at a question', async t => {
+  const p = await lesson(t, BOTH), listen = p.getByRole('button', { name: 'Listen' }).first(); await large(p); await dumb(p)
+  await listen.click(); await p.getByText(ONLINE).waitFor(); assert.ok(await share(p.locator('.bottom')) < 0.65)
+  assert.equal(await said(p, 'Far'), 0); await listen.click({ timeout: 5000 }); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
+  const q = await lesson(t, BOTH); await large(q); await listening(q); await dumb(q); const again = q.locator('.panel .listen')
+  await again.click(); await q.getByText(ONLINE).waitFor(); assert.ok(await share(q.locator('.bottom')) < 0.65)
+  await again.click({ timeout: 5000 }); await q.waitForFunction(() => window.said.some(s => s[0] === 'Far')); await q.locator('.choice').first().click({ timeout: 5000 })
 })

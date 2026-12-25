@@ -1,0 +1,6 @@
+# Test data, not real Bengali: a language with recordings and word help, and no course.
+name | Test language
+parts | recordings
+scripts | beng
+voices | bn-IN
+places | Test Town

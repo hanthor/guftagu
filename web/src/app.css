@@ -90,6 +90,9 @@ label.tick.card { flex-direction: row; } .try { font-size: 1.35rem; }
 label.tick { display: flex; gap: .75rem; align-items: center; min-height: 3rem; cursor: pointer; } label.tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--second); flex: none; }
 dialog { container-type: inline-size; border: 0; padding: 0; color: var(--text); background: var(--back); width: min(36rem, 100vw); max-width: 100vw; max-height: 88vh; border-radius: 24px; } dialog::backdrop { background: #0008; }
 dialog > div { display: flex; flex-direction: column; gap: .875rem; padding: 1.25rem 1rem; } dialog .foot { position: sticky; bottom: 0; background: var(--back); border-top: 1px solid var(--line); padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+/* Notes by a button that stays in reach. With large text they scroll, and leave the page room. */
+.notes { max-height: 35vh; overflow: auto; }
+dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:empty) { flex-basis: 100%; max-height: 25vh; }
 @media (max-width: 40rem) { dialog { margin: auto 0 0; border-radius: 24px 24px 0 0; } }
 #said { position: fixed; inset: auto 1rem calc(1rem + env(safe-area-inset-bottom)); margin: 0 auto; width: fit-content; max-width: 90vw; background: var(--text); color: var(--back); padding: .75rem 1.25rem; border-radius: 12px; z-index: 5; }
 .hide { display: none !important; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -131,12 +131,12 @@ function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("G
 function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
   const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
-  const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length
+  const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length, review = recallCard()
   page({ title: 'Guftagu', back: null, heading: mark, tools }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
-    !online ? [offlineHome(), wordsCard(kept, due)] : [
+    !online ? [offlineHome(), review, wordsCard(kept, due)] : [
       pick && h('section', { class: 'panel soft' }, h('h2', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play')),
-      wordsCard(kept, due),
+      review, wordsCard(kept, due),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
@@ -144,9 +144,10 @@ function home() {
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Phrases that come back just before you forget them, writing by hand, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Writing by hand, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
+const recallCard = () => { const n = web.recallDue(); return n > 0 && h('a', { class: 'card', href: '/recall' }, h('b', {}, tr('Recall')), h('span', { class: 'quiet' }, tr('Cards ready: %d', n))) }
 const wordsCard = (kept, due) => kept > 0 && h('a', { class: 'card', href: '/words' }, h('b', {}, tr('My words')), h('span', { class: 'quiet' }, due ? tr('Ready in Recall') : tr('Kept: %d', kept)))
 function offlineHome() {
   const rows = [...off.kept].filter(i => web.has(i)).map(i => web.row(i)).sort((a, b) => a.done - b.done || a.seconds - b.seconds)
@@ -396,12 +397,12 @@ function me(again) {
 }
 /** The button that reads [lines] aloud, one that reads slower, and which sentence it is at. */
 function teller(id, lines, { label = k('Play'), onEnd } = {}) {
-  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd }), far = h('div', {}, sends())
+  const text = h('span', {}), pic = h('span', { class: 'row' }), note = h('p', { class: 'quiet', role: 'status' }), mine = () => voice.now.id === id && voice.now.whole, go = slow => voice.say(id, lines, { slow, whole: true, onEnd }), far = h('div', { role: 'status' }, sends())
   const main = h('button', { type: 'button', class: 'tonal', onclick: () => mine() && ['playing', 'loading'].includes(voice.now.state) ? voice.stop() : go(false) }, pic, text); let was
   voice.watch(p => {
     const state = mine() ? p.state : 'still', is = state + p.line; if (is === was) return; was = is
     pic.replaceChildren(icon(state === 'playing' ? 'stop' : 'play')); text.textContent = state === 'playing' ? tr('Stop') : state === 'loading' ? tr('One moment…') : tr(label)
-    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed') far.replaceChildren(sends() || '')
+    note.textContent = state === 'failed' ? tr("The voice didn't play. You can read it instead.") : state === 'playing' && lines.length > 1 ? tr('Sentence %d of %d', p.line + 1, lines.length) : ''; note.classList.toggle('hide', !note.textContent); if (state === 'failed' && !far.firstChild) far.append(sends() || '')
   }, coming.signal)
   return h('div', { class: 'play' }, h('div', { class: 'row' }, main, button(tr('Slower'), () => go(true))), note, far)
 }
@@ -412,7 +413,7 @@ const sends = () => voice.online() && quiet(ONLINE)
 voice.watch(p => {
   const far = p.state === 'failed' && !p.whole && p.id !== 'lesson' && sends(); if (!far) return
   // A dialog covers the passing note, so with a word's page open it is said at the foot of that.
-  const foot = document.querySelector('dialog[open] .foot'); if (!foot) said(far.textContent); else if (!foot.textContent.includes(far.textContent)) foot.prepend(far)
+  const notes = document.querySelector('dialog[open] .notes'); if (!notes) said(far.textContent); else if (!notes.firstChild) notes.append(far)
 }, new AbortController().signal)
 /** Marks the words of [t] as the voice says them. */
 const along = (id, t) => voice.watch(p => { const on = p.id === id && p.state === 'playing'; t.said(new Map(on ? [[p.line, p.at]] : []), on ? p.line : -1, p.whole) }, view.signal)
@@ -547,34 +548,66 @@ function myWords() {
         e.append(remove); return e
       })])
 }
-/** Asks about each word that's due. As in the app, one that's missed comes round again until it sticks. */
+/** Asks about each phrase and word that's due. As in the app, one that's missed comes round again until it sticks. */
 function recall() {
-  const queue = web.dueWords(), [time] = timed()
+  const queue = web.recall(), [time] = timed(), back = web.keptWords().length ? '/words' : '/'
   leave = time
-  const done = () => history.state?.inside ? history.back() : go('/words', true)
+  const done = () => history.state?.inside ? history.back() : go(back, true)
   const drawn = () => { scrollTo(0, 0); focus() }
+  /** The buttons that say how well it went, each with when the card would come back. */
+  function grades(ask, days, key, isNew) {
+    let graded = false
+    const grade = n => () => { if (graded) return; graded = true; hush(); web.grade(key, n); time(); queue.shift(); if (n === 0) queue.splice(Math.min(4, queue.length), 0, { key, isNew: false }); next() }
+    return [quiet(ask), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => button([tr(label), h('small', {}, n === 0 ? tr('soon') : days[n] < 60 ? tr('%dd', days[n]) : tr('%dmo', Math.floor(days[n] / 30)))], grade(n), 'tonal')))]
+  }
+  /** A button that makes way for [shown], which takes the focus. */
+  const reveal = (label, shown) => { const b = button(label, () => { shown.tabIndex = -1; b.replaceWith(shown); shown.focus() }); return b }
   async function next() {
     if (!queue.length) return done()
-    const w = web.keptWords().find(x => x.id === queue[0]), was = root.firstChild
-    if (!w) { queue.shift(); return next() }   // removed in another tab
-    if (w.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
+    const { key, isNew } = queue[0], c = web.recallCard(key), was = root.firstChild
+    const w = c?.mode === 'WORD' && web.keptWords().find(x => x.id === c.id)
+    if (!c) { queue.shift(); return next() }   // removed in another tab
+    if (w?.clip && web.has(w.clip)) await fetched(w.clip).catch(() => {})
     await voice.ready(); if (was !== root.firstChild) return   // they've gone elsewhere
-    const at = sound.playable && (navigator.onLine || off.kept.has(w.clip)) && web.source(w.id), gap = w.gap, said = scripts(w.line, { en: false }), top = { title: tr('A word you kept'), back: '/words' }
+    hush()
+    if (w) word(w, c, key, isNew); else phrase(c, key, isNew)
+  }
+  function phrase(c, key, isNew, open = false) {
+    hush()
+    const listen = c.mode === 'LISTEN', only = web.settings().only, plain = only && c.plain
+    // Made anew for each page: the voice stops being followed once its page has gone.
+    const player = () => voice.can() && teller(key, [c.line], { label: k('Listen') })
+    const show = () => { phrase(c, key, isNew, true) }
+    let body, heard
+    if (listen) {
+      const text = scripts(c.line, { en: open }); heard = player()
+      body = [quiet(heard ? 'Listen. What does it mean?' : 'Read it aloud. What does it mean?'), heard, open || !heard ? text : reveal(tr('Show the text'), text),
+        open && plain && [quiet('In simpler words'), scripts(plain)]]
+    } else {
+      heard = open && player()
+      body = [plain ? [quiet('Say this more beautifully'), scripts(plain)] : [quiet('Say this aloud'), h('p', { lang: 'en', dir: 'ltr' }, h('b', {}, c.line.en))],
+        open ? [scripts(c.line, { en: false }), heard] : reveal(tr('Give me a hint'), h('p', { class: 'quiet' }, tr('Starts: %s …', c.start)))]
+    }
+    page({ title: tr(isNew ? 'New phrase' : 'Recall'), back, bottom: open ? grades(listen ? 'Did you understand it?' : 'Could you say it, or something as good?', c.days, key, isNew)
+      : button(tr(listen ? 'Show meaning' : 'Show the answer'), show, 'main') },
+      h('div', { class: 'panel' }, body), open && !only && c.note && h('div', { class: 'panel soft' }, h('p', { lang: 'en' }, c.note)))
+    drawn()
+    if (heard) voice.say(key, [c.line], { whole: true })
+  }
+  function word(w, c, key, isNew) {
+    const at = sound.playable && (navigator.onLine || off.kept.has(w.clip)) && web.source(w.id), gap = w.gap, said = scripts(w.line, { en: false }), top = { title: tr('A word you kept'), back }
     // Made anew for each page: a player stops following once its page has gone.
     const player = () => at ? bar(w.clip, at.start, at.end) : voice.can() && teller(w.id, [w.line], { label: k('Listen') })
     const show = () => {
       hush()
       const about = h('div', {}, meaning(w.word, w.line, null, true))
       ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
-      let graded = false
-      const grade = n => () => { if (graded) return; graded = true; hush(); web.grade(w.id, n); time(); queue.shift(); if (n === 0) queue.splice(Math.min(4, queue.length), 0, w.id); next() }
-      page({ ...top, bottom: [quiet(gap ? 'Did you remember it?' : 'Did you know what it means?'), h('div', { class: 'row grades' }, [k('Again'), k('Hard'), k('Good'), k('Easy')].map((label, n) => {
-        const days = w.days[n]; return button([tr(label), h('small', {}, n === 0 ? tr('soon') : days < 60 ? tr('%dd', days) : tr('%dmo', Math.floor(days / 30)))], grade(n), 'tonal')
-      }))] }, h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), player(), said))
+      page({ ...top, bottom: grades(gap ? 'Did you remember it?' : 'Did you know what it means?', c.days, key, isNew) },
+        h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), player(), said))
       drawn()
     }
     const hear = w.own == null && player()
-    const text = w.own == null && (!hear ? said : h('div', {}, button(tr('Show the text'), () => { said.tabIndex = -1; text.replaceWith(said); said.focus() })))
+    const text = w.own == null && (!hear ? said : h('div', {}, reveal(tr('Show the text'), said)))
     page({ ...top, bottom: button(tr(gap ? 'Show the word' : 'Show meaning'), show, 'main') },
       w.own != null ? h('div', { class: 'panel' }, quiet(gap ? 'Your own sentence. Which word is missing?' : 'Your own sentence'), own(gap || w.own), !gap && scripts(w.word, { en: false }))
         : h('div', { class: 'panel' }, scripts(w.word, { en: false }), quiet('Listen to the line you met it in. What does it mean there?'), hear, text))
@@ -598,7 +631,7 @@ function sheet(w, line, from) {
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
   const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
-    h('div', { class: 'foot' }, other, button(tr('Close'), close)))
+    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
   ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
   ask({ word: w.ur, known: web.known() }).then(found => {
@@ -651,14 +684,17 @@ const speak = (line, id = 'word') => voice.can() && button(tr('Listen'), () => v
 const inLesson = line => speak(line, 'lesson')
 /** What a lesson's page says about the voice: that it works online, or that it didn't play. With no voice left, [mute] is called then. To be made once the page is up. */
 function voiceNotes(mute) {
-  const online = quiet(ONLINE), silent = h('p', { class: 'quiet', role: 'alert' }, tr("The voice didn't play. You can read it instead.")), foot = root.querySelector('.bottom > div')
+  const online = quiet(ONLINE), silent = quiet("The voice didn't play. You can read it instead.")
   // These pages are long. What turns up later goes by the button that stays in reach; what is so from the start is read first, at the top.
-  foot.prepend(silent)
-  if (voice.online()) root.querySelector('main').prepend(online); else { online.classList.add('hide'); foot.prepend(online) }
+  // The place by the button is there from the start, empty, so that what is put in it is read out.
+  const notes = h('div', { class: 'notes', role: 'status' })
+  root.querySelector('.bottom > div').prepend(notes)
+  if (voice.online()) root.querySelector('main').prepend(online)
   voice.watch(p => {
-    const lost = p.id === 'lesson' && p.state === 'failed'; silent.classList.toggle('hide', !lost)
-    if (!lost) return
-    if (voice.online()) online.classList.remove('hide')   // asked only now: asking lets the next reading go out
+    const lost = p.id === 'lesson' && p.state === 'failed'
+    if (!lost) return silent.remove()
+    if (!online.isConnected && voice.online()) notes.prepend(online)   // asked only now: asking lets the next reading go out
+    notes.append(silent)
     if (voice.can()) return
     root.querySelectorAll('.listen').forEach(b => b.remove()); mute?.()
   }, view.signal)
