@@ -90,7 +90,7 @@ fun help(s: Stop) = when (s) {
     var plays by remember { mutableIntStateOf(0) }
     val ask = remember { Quality.ask(s, clip.id, env.content.doubts) }
     val last = remember { s.heard[clip.id]?.felt }
-    val why = remember { if ("clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
+    val why = remember { if (!env.course || "clip:${clip.id}" in s.finished) null else Course.plan(env.content, env.library, s).why.takeIf { it.clip.id == clip.id } }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, Triple(stage, pass, piece), 400)
 
@@ -141,8 +141,11 @@ fun help(s: Stop) = when (s) {
             else -> {
                 Text(tr("How was it?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { FELT.forEach { (f, l) -> FilterChip(felt == f, { felt = if (felt == f) null else f }, { Text(tr(l)) }) } }
-                Text(tr("Hear it again?"), style = MaterialTheme.typography.titleMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { AGAIN.forEach { (d, l) -> FilterChip(later == d, { later = if (later == d) null else d }, { Text(tr(l)) }) } }
+                // Only a course's list for the day brings a recording back.
+                if (env.course) {
+                    Text(tr("Hear it again?"), style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { AGAIN.forEach { (d, l) -> FilterChip(later == d, { later = if (later == d) null else d }, { Text(tr(l)) }) } }
+                }
                 Primary("Finish") { if (felt == Felt.EASY || felt == Felt.RIGHT) Lexicon.followed(s, env.content.common, clip.segments.map { it.line }, if (felt == Felt.EASY) 0.3f else 0.1f); s.finish("clip:${clip.id}"); s.rate(clip.id, felt, questions.indices.count { answers[it] == questions[it][0] }, questions.size, plays, stuck.values.groupingBy { it }.eachCount(), later); if (ask) go(4) else env.back() }
             }
         }

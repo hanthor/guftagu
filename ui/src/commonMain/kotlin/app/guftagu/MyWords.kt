@@ -237,7 +237,7 @@ private const val OWN = "own"
     val all = env.store.kept.values.sortedWith(compareBy({ -it.day }, { it.id }))
     if (all.isEmpty()) {
         Text(tr("No words yet"), style = MaterialTheme.typography.titleLarge)
-        Quiet("Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day.")
+        Quiet(if (env.course) "Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day." else "Press and hold any word in a recording, and choose Keep this word. It will come back in Recall from the next day.")
     } else {
         Quiet(if (all.size == 1) "The word you kept. It comes back in Recall." else tr("%d words you kept. They come back in Recall, a few a day.", all.size))
         TrackEntry(env, open)

@@ -585,6 +585,7 @@ Can say for good | پکی طرح بول سکتے ہیں | पक्की तर
 “For good” means you're likely to still know it three weeks from now. | پکی طرح کا مطلب ہے کہ تین ہفتے بعد بھی یاد رہنے کی امید ہے۔ | पक्की तरह का मतलब है कि तीन हफ़्ते बाद भी याद रहने की उम्मीद है।
 Settings | سیٹنگ | सेटिंग
 New phrases and words a day | روز کے نئے جملے اور لفظ | रोज़ के नए जुमले और लफ़्ज़
+New words a day | روز کے نئے لفظ | रोज़ के नए लफ़्ज़
 Voice | آواز | आवाज़
 Urdu first | پہلے اردو | पहले उर्दू
 Hindi first | پہلے ہندی | पहले हिंदी
@@ -647,6 +648,7 @@ Hear many more people | اور بہت سے لوگوں کو سنیے | और ब
 Choose places | جگہیں چنیے | जगहें चुनिए
 Not now | ابھی نہیں | अभी नहीं
 Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today, the course and your lists. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق، کورس اور فہرستوں میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़, कोर्स और फ़ेहरिस्तों में नहीं आएगा।
+Each place has its own way of speaking. One you turn off stays on your phone, but leaves Today and your lists. | ہر جگہ کا اپنا انداز ہے۔ جسے بند کریں گے وہ فون میں رہے گا، مگر آج کی مشق اور فہرستوں میں نہیں آئے گا۔ | हर जगह का अपना अंदाज़ है। जिसे बंद करेंगे वह फ़ोन में रहेगा, मगर आज की मश्क़ और फ़ेहरिस्तों में नहीं आएगा।
 Pack added. | پیک آ گیا۔ | पैक आ गया।
 Nothing to download yet. | ابھی کوئی نیا پیک نہیں ہے۔ | अभी कोई नया पैक नहीं है।
 Add a pack from a file | فائل سے پیک ڈالیے | फ़ाइल से पैक डालिए
@@ -739,6 +741,7 @@ No English and no roman letters anywhere | کہیں انگریزی نہیں، ر
 Urdu | اردو | اردو
 Back | واپس | वापस
 The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا آج والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या आज वाले सफ़हे से आवाज़ डालिए।
+The voice didn't play. It may still be downloading: connect to the internet. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए।
 Listening… | سن رہے ہیں… | सुन रहे हैं…
 Check me | میری بولی پرکھیے | मेरी बोली परखिए
 Record | ریکارڈ کیجیے | रिकॉर्ड कीजिए
@@ -1301,6 +1304,7 @@ Kept in My words. | یہ لفظ «میرے لفظ» میں رکھا ہے۔ | य
 See my words | میرے لفظ دیکھیے | मेरे लफ़्ज़ देखिए
 No words yet | ابھی کوئی لفظ نہیں | अभी कोई लफ़्ज़ नहीं
 Press and hold any word, in a recording, a story or a phrase, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا جملے میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या जुमले में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
+Press and hold any word in a recording, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
 Press and hold any word, in a recording, a story or a conversation, and choose Keep this word. It will come back in Recall from the next day. | ریکارڈنگ، کہانی یا گفتگو میں کوئی لفظ دبائے رکھیے، اور «یہ لفظ رکھ لیجیے» چھو لیجیے۔ اگلے دن سے وہ «یاد کیجیے» میں واپس آئے گا۔ | रिकॉर्डिंग, कहानी या बातचीत में कोई लफ़्ज़ दबाए रखिए, और “यह लफ़्ज़ रख लीजिए” छू लीजिए। अगले दिन से वह “याद कीजिए” में वापस आएगा।
 %d words you kept. They come back in Recall, a few a day. | آپ کے رکھے ہوئے لفظ: %d۔ روز کچھ لفظ «یاد کیجیے» میں واپس آتے ہیں۔ | आपके रखे हुए लफ़्ज़: %d। रोज़ कुछ लफ़्ज़ “याद कीजिए” में वापस आते हैं।
 The word you kept. It comes back in Recall. | آپ کا رکھا ہوا لفظ۔ یہ «یاد کیجیے» میں واپس آتا ہے۔ | आपका रखा हुआ लफ़्ज़। यह “याद कीजिए” में वापस आता है।
@@ -1620,8 +1624,10 @@ Play it slower once, then at full speed. Words run together in real talk, and yo
 Hear it together with what came just before. That often settles who or what they mean. | اسے پہلے والی بات کے ساتھ سنیے۔ اکثر اسی سے پتا چلتا ہے کہ کس کی یا کس چیز کی بات ہے۔ | इसे पहले वाली बात के साथ सुनिए। अक्सर इसी से पता चलता है कि किसकी या किस चीज़ की बात है।
 What stops you in recordings | ریکارڈنگ میں آپ کہاں اٹکتے ہیں | रिकॉर्डिंग में आप कहाँ अटकते हैं
 Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back. | زیادہ تر نئے لفظوں پر۔ ہر ریکارڈنگ سے ایک دو لفظ رکھیے، اور اپنی پسند کے موضوع کی ریکارڈنگ سنیے، جہاں وہی لفظ پھر آتے ہیں۔ | ज़्यादातर नए लफ़्ज़ों पर। हर रिकॉर्डिंग से एक-दो लफ़्ज़ रखिए, और अपनी पसंद के मौज़ू की रिकॉर्डिंग सुनिए, जहाँ वही लफ़्ज़ फिर आते हैं।
+Mostly new words. Keep one or two from each recording. | زیادہ تر نئے لفظوں پر۔ ہر ریکارڈنگ سے ایک دو لفظ رکھیے۔ | ज़्यादातर नए लफ़्ज़ों पर। हर रिकॉर्डिंग से एक-दो लफ़्ज़ रखिए।
 Mostly speed. Short recordings heard several times help more than new ones. | زیادہ تر رفتار پر۔ نئی ریکارڈنگ سے زیادہ فائدہ چھوٹی ریکارڈنگ کئی بار سننے سے ہوتا ہے۔ | ज़्यादातर रफ़्तार पर। नई रिकॉर्डिंग से ज़्यादा फ़ायदा छोटी रिकॉर्डिंग कई बार सुनने से होता है।
 Mostly the meaning. Several voices on one question helps, because each answer explains the others. | زیادہ تر مطلب پر۔ ایک سوال پر کئی آوازیں سنیے، کیونکہ ہر جواب باقی جوابوں کو سمجھاتا ہے۔ | ज़्यादातर मतलब पर। एक सवाल पर कई आवाज़ें सुनिए, क्योंकि हर जवाब बाक़ी जवाबों को समझाता है।
+Mostly the meaning. Hearing a line again with what came just before often settles it. | زیادہ تر مطلب پر۔ کسی سطر کو اس سے ذرا پہلے کی بات کے ساتھ دوبارہ سننے سے اکثر مطلب کھل جاتا ہے۔ | ज़्यादातर मतलब पर। किसी सतर को उससे ज़रा पहले की बात के साथ दोबारा सुनने से अक्सर मतलब खुल जाता है।
 Your listening shelf | آپ کی سنی ہوئی باتیں | आपकी सुनी हुई बातें
 What you've already worked through, one after another | جو آپ سن چکے ہیں، ایک کے بعد ایک | जो आप सुन चुके हैं, एक के बाद एक
 Nothing is here yet. Finish a few recordings first. | یہاں ابھی کچھ نہیں۔ پہلے کچھ ریکارڈنگ پوری سن لیجیے۔ | यहाँ अभी कुछ नहीं। पहले कुछ रिकॉर्डिंग पूरी सुन लीजिए।

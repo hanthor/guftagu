@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
         Teach(env, if (answered == 0) "nothing" else "recalled")
         Page("Recall", env, bottom = { Primary("Back to today", onClick = env.back) }) {
             Text(tr(if (answered == 0) "Nothing is due" else "That's all for now"), style = MaterialTheme.typography.headlineMedium)
-            Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
+            if (answered > 0 || env.course) Quiet(if (answered == 0) "Cards come back just before you'd forget them. Try a conversation or a story meanwhile."
                 else tr("You answered %d cards. What you found hard returns tomorrow; the rest is spaced further out.", answered))
         }
         return

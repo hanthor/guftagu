@@ -184,7 +184,7 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 **Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
 
-The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. That is not enough to run the app. Only made-up test data does so far. Before a real Bengali or Punjabi one ships, it needs:
+The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. The screens the phones share now open such a language too. They show its recordings, word help, kept words, Recall and progress, and leave out what needs a course, including reading lessons, the questions at the start, the teacher and reminders. Only made-up test data does so far, and the web version doesn't open it. Before a real Bengali or Punjabi one ships, it needs:
 
 - IndicVoices recordings, harvested and checked. [The harvest tool](../LIBRARY.md#bengali-recordings) can now make Bengali packs, but it has only been run on invented test data: no real Bengali recording has been downloaded or checked. A Bengali speaker needs to review the word lists its filters go by.
 - Word help.
@@ -192,7 +192,8 @@ The code now opens a recordings-only language: its `language.txt` has a `parts` 
 - Its own script on screen. In the shared code, Bengali script now works: it goes in the first place of each line, where Urdu script is, and the Devanagari place may be blank. Its words are split and counted for levels, a tapped word finds its meaning, and the dictionary and search through recordings find it as typed. A dictionary for it has a blank Devanagari column, `harvest.py common` can write its `common.txt` from harvested packs, while `dictionary/words.tsv` is written by hand so far, since the tools that make Urdu's don't read Bengali. The screens still take the first place for Urdu, with its typeface and right-to-left direction. Words don't light up one by one, because their times go by the Devanagari. Punjabi's Gurmukhi isn't read yet.
 - Phone voices.
 - A way for a learner to choose the language.
-- Screens that manage without a course. They still expect one, and read more files: the Library draws from `art.txt`, the making exercise reads `make.txt`, and the Android and iPhone apps load `urdu.txt`, the app's own words in Urdu and Hindi. The web build also reads every course file.
+- Its own words on the screens. The questions at the start are asked only with a course, so a learner can't yet give a level or a place. Credits for its recordings and word help are needed as well; the Urdu and Hindi ones are hidden.
+- The web and platform loaders. The Android and iPhone apps load Urdu and Hindi's folder and its `urdu.txt`, and the web build reads every course file.
 
 ## Marking each word
 
