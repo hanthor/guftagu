@@ -61,9 +61,6 @@ tasks.register<Exec>("iosUiTest") {
             val iPhone = (list as List<*>).map { it as Map<*, *> }.lastOrNull { (it["name"] as String).startsWith("iPhone") } ?: return@mapNotNull null
             if (v in 1804..sdk) v to iPhone["udid"] as String else null
         }.maxByOrNull { it.first }?.second ?: error("No iPhone simulator with iOS 18.4 or later that this Xcode can test on")
-        // On a simulator whose appearance simctl has never switched, the tests' own dark setting reads back as dark but never reaches the app. One switch there and back cures it.
-        xcrun("simctl", "bootstatus", phone, "-b")
-        listOf("dark", "light").forEach { xcrun("simctl", "ui", phone, "appearance", it) }
         commandLine("xcodebuild", "-quiet", "-project", xcodeProject.path, "-scheme", "iosApp", "-destination", "id=$phone",
             "-derivedDataPath", derived.path, "-resultBundlePath", results.path, "-parallel-testing-enabled", "NO", "-test-timeouts-enabled", "YES", "-default-test-execution-time-allowance", "180",
             "ARCHS=arm64", "CODE_SIGNING_ALLOWED=NO", "test")
