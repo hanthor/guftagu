@@ -6,7 +6,8 @@ import kotlin.test.*
 class DictionaryTest {
     private fun root(name: String) = File("").absoluteFile.let { d -> if (File(d, name).exists()) File(d, name) else File(d.parentFile, name) }
     private val text = root("app/src/main/assets/languages/ur/dictionary/words.tsv").readText()
-    private val book = Dictionary(text)
+    private val twinsText = root("app/src/main/assets/languages/ur/dictionary/twins.tsv").readText()
+    private val book = Dictionary(text, twinsText)
     private val content = Content { testFiles.getValue(it) }
     private fun line(ur: String, hi: String) = Line(ur, hi, "", "")
     private fun find(ur: String, hi: String) = book.find(line(ur, hi))
@@ -111,11 +112,42 @@ class DictionaryTest {
         s.restore(testFiles.getValue("backup-1.4.json")); assertEquals(emptyList(), s.looked)
     }
 
+    @Test fun twinsDatabaseCoversIconicPairsAndOrdersBySpectrum() {
+        assertTrue(book.twins.size >= 4000, "twins.size=${book.twins.size}")
+        assertTrue(book.twins.withTwins >= 3000, "withTwins=${book.twins.withTwins}")
+        val pairs = listOf(
+            "किताब" to "पुस्तक",
+            "वक़्त" to "समय",
+            "शुक्रिया" to "धन्यवाद",
+            "पानी" to "जल",
+            "पानी" to "आब",
+            "इंतज़ार" to "प्रतीक्षा",
+            "मुश्किल" to "कठिन",
+            "दोस्त" to "मित्र",
+            "सेहत" to "स्वास्थ्य",
+        )
+        for ((a, b) in pairs) {
+            val ha = book.heads.first { it.line.hi == a }
+            val hb = book.heads.first { it.line.hi == b }
+            assertTrue(b in book.twinsOf(ha, spectrum = 2, limit = 12).map { it.line.hi }, "$a -> $b missing")
+            assertTrue(a in book.twinsOf(hb, spectrum = 2, limit = 12).map { it.line.hi }, "$b -> $a missing")
+        }
+        val pani = book.heads.first { it.line.hi == "पानी" }
+        val hiFirst = book.twinsOf(pani, spectrum = 0)
+        val urFirst = book.twinsOf(pani, spectrum = 4)
+        assertTrue(hiFirst.first().stop <= 1, "पानी @0: $hiFirst")
+        assertTrue(urFirst.first().stop >= 3, "पानी @4: $urFirst")
+        assertEquals("आब", urFirst.first().line.hi)
+        val kitab = book.heads.first { it.line.hi == "किताब" }
+        assertTrue(book.twinsOf(kitab, spectrum = 0).first().stop <= 1)
+        assertTrue(book.twinsOf(kitab, spectrum = 4).first().stop >= 3)
+    }
+
     @Test fun loadsQuickly() {
-        repeat(3) { Dictionary(text) }
-        val t = System.nanoTime(); Dictionary(text); val load = (System.nanoTime() - t) / 1_000_000
+        repeat(3) { Dictionary(text, twinsText) }
+        val t = System.nanoTime(); Dictionary(text, twinsText); val load = (System.nanoTime() - t) / 1_000_000
         book.search("pani"); val u = System.nanoTime(); book.search("kitab"); val search = (System.nanoTime() - u) / 1_000_000
-        println("dictionary: ${book.heads.size} headwords, loads in $load ms, searches in $search ms")
+        println("dictionary: ${book.heads.size} headwords, ${book.twins.size} twin rows, loads in $load ms, searches in $search ms")
         assertTrue(load < 3000 && search < 1000, "$load $search")
     }
 }

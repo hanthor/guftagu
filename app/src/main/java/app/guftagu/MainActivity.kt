@@ -15,7 +15,11 @@ import java.io.File
 
 class GuftaguApp : Application() {
     val content by lazy { Content { name -> assets.open("${Language.folder()}/$name").bufferedReader().use { it.readText() } } }
-    val dictionary = lazy { Dictionary(assets.open("${Language.folder()}/dictionary/words.tsv").bufferedReader().use { it.readText() }) }
+    val dictionary = lazy {
+        val wordsTsv = assets.open("${Language.folder()}/dictionary/words.tsv").bufferedReader().use { it.readText() }
+        val twinsTsv = runCatching { assets.open("${Language.folder()}/dictionary/twins.tsv").bufferedReader().use { it.readText() } }.getOrDefault("")
+        Dictionary(wordsTsv, twinsTsv)
+    }
     val words by lazy {
         val ur = assets.open("${Language.folder()}/urdu.txt").bufferedReader().use { it.readText() }
         val hi = runCatching { assets.open("${Language.folder()}/hindi.txt").bufferedReader().use { it.readText() } }.getOrDefault("")

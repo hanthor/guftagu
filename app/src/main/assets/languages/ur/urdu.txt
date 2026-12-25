@@ -2605,3 +2605,5 @@ Grammar | قواعد | व्याकरण
 Local speech | مقامی بولی | स्थानीय बोली
 Watch out | دھیان دیں | ध्यान दें
 This browser has no Hindi or Urdu voice, so there's only the text. Phones usually have one. | اس براؤزر میں ہندی یا اردو کی آواز نہیں ہے، اس لیے صرف لکھا ہوا ہے۔ فون میں عام طور پر ہوتی ہے۔ | इस ब्राउज़र में हिंदी या उर्दू की आवाज़ नहीं है, इसलिए केवल लिखा हुआ है। फ़ोन में आम तौर पर होती है।
+Across Hindi and Urdu | ہندی اور اردو میں | हिंदी और उर्दू में
+Everyday | روزمرہ | रोज़मर्रा

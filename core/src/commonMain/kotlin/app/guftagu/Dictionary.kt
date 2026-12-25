@@ -45,15 +45,16 @@ data class Found(val head: Headword, val at: Int) {
 data class Hit(val found: Found, val gloss: String?, val sure: Boolean = true)
 
 /** The dictionary: assets/dictionary/words.tsv, made from Wiktionary by tools/library/dictionary.py, which finds words in the same way. */
-class Dictionary(file: String) {
+class Dictionary(file: String, twinsFile: String = "") {
     val heads: List<Headword>
+    val twins: Twins
     /** Spelling to headwords: rank * 32 + part * 2, and 1 more unless the spelling belongs first to that word. */
     private val hi = HashMap<String, IntArray>(80_000); private val ur = HashMap<String, IntArray>(60_000); private val bare = HashMap<String, IntArray>()
     private val named = HashMap<String, Int>()
 
     init {
         fun HashMap<String, IntArray>.put(k: String, code: Int) { if (k.isNotEmpty()) this[k] = this[k]?.plus(code) ?: intArrayOf(code) }
-        val out = ArrayList<Headword>(13_000); val twins = HashMap<String, Int>()
+        val out = ArrayList<Headword>(13_000); val twinCounts = HashMap<String, Int>()
         fun HashMap<String, Int>.merge(k: String) = (this[k] ?: -1).plus(1).also { this[k] = it }
         // Urdu's file is made with its forms spelled one way already. Bengali's is written by hand.
         fun spelled(s: String) = if (s.any(Bengali::has)) urKey(s) else s
@@ -75,9 +76,10 @@ class Dictionary(file: String) {
             }
             fun list(s: String) = if (s.isEmpty()) emptyList() else s.split(',').map(::spelled)
             named.getOrPut(c[1].ifEmpty { spelled(c[0]) }) { rank }
-            out += Headword(rank, Line(c[0], c[1], c[2].ifEmpty { Roman.of(c[1]) }, ""), parts, list(c[4]), list(c[5]), ours, twins.merge(c[0] + "|" + c[1]))
+            out += Headword(rank, Line(c[0], c[1], c[2].ifEmpty { Roman.of(c[1]) }, ""), parts, list(c[4]), list(c[5]), ours, twinCounts.merge(c[0] + "|" + c[1]))
         }
         heads = out
+        twins = Twins.read(twinsFile, heads, named)
     }
 
     private fun at(code: Int) = Found(heads[code / 32], code % 32 / 2)
@@ -100,6 +102,10 @@ class Dictionary(file: String) {
     fun near(h: Headword) = h.near.mapNotNull { named[it]?.let(heads::get) }.filter { it != h }
     /** Words for the same thing that a learner is likelier to know: said more often, or among the few thousand said most. */
     fun simpler(h: Headword) = same(h).filter { it.rank < maxOf(h.rank, EVERYDAY) }.take(3)
+    /** Register stop (0 pure Hindi .. 4 literary Urdu) of [h], if indexed in twins.tsv. */
+    fun register(h: Headword): Int? = twins.register(h)
+    /** Cross-register Hindi–Urdu spectrum twins of [h], ordered toward [spectrum] (0..4). */
+    fun twinsOf(h: Headword, spectrum: Int = 2, limit: Int = 6): List<Twin> = twins.of(h, spectrum, limit)
 
     /** Every spelling of [f]'s word, to look for it in what people say. */
     fun forms(f: Found): Forms = f.part.let { p -> Forms((p.ur + urKey(f.head.line.ur)).toSet(), (p.hi + hiKey(f.head.line.hi)).filter { it.isNotEmpty() }.toSet()) }

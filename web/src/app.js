@@ -656,7 +656,7 @@ function recall() {
     const show = () => {
       hush()
       const about = h('div', {}, meaning(w.word, w.line, null, true))
-      ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
+      ask({ entry: w.word, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
       page({ ...top, bottom: grades(gap ? 'Did you remember it?' : 'Did you know what it means?', c.days, key, isNew) },
         h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), player(), said))
       drawn()
@@ -688,7 +688,7 @@ function sheet(w, line, from) {
   const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
     h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Send feedback'), () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) })), button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
-  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
+  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e, false, t => sheet(t, t, null))))
   ask({ word: w.ur, known: web.known() }).then(found => {
     // First someone else, and offline only what can be played.
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
@@ -710,7 +710,7 @@ function spoken(box, e, signal) {
   }, signal)
 }
 /** What is known about a word's meaning: its entry [e] in the dictionary, once that's here, and what the app's own texts say. While the dictionary is [coming], nothing is said to be missing. */
-function meaning(w, line, e, coming) {
+function meaning(w, line, e, coming, onWord) {
   const m = web.meaning(w, line), only = web.settings().only, out = []
   if (e) {
     out.push(quiet(e.parts[0].kind)); if (e.head) out.push(quiet("It's a form of this word:"), scripts(e.head, { en: false }))
@@ -725,7 +725,16 @@ function meaning(w, line, e, coming) {
     else if (m.phrase) out.push(quiet('The same word in a phrase'), scripts(m.phrase), speak(m.phrase))
     if (m.lineEnglish) out.push(quiet('The whole line means'), h('p', { lang: 'en' }, m.lineEnglish))
   }
-  if (e?.same.length) out.push(quiet('Also said'), e.same.map(l => scripts(l, { en: false })))
+  if (e?.twins?.length || e?.same?.length) {
+    out.push(quiet('Also said'))
+    if (e.twins?.length) {
+      out.push(quiet('Across Hindi and Urdu'))
+      out.push(h('div', { class: 'twins' }, e.twins.map(t => onWord
+        ? h('button', { class: 'twin', type: 'button', onclick: () => onWord(t.line) }, h('span', { class: 'band' }, tr(t.band)), scripts(t.line, { en: false }))
+        : h('span', { class: 'twin' }, h('span', { class: 'band' }, tr(t.band)), scripts(t.line, { en: false })))))
+    }
+    if (e.same?.length) out.push(e.same.map(l => scripts(l, { en: false })))
+  }
   if (e?.ours) out.push(quiet('This entry was written for the app and nobody has checked it yet.'))
   return out.length ? h('div', { class: 'panel' }, out) : coming ? quiet('One moment…') : quiet('There is no meaning for this word here yet. Guess it from the lines below.')
 }
