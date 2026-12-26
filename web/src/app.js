@@ -9,7 +9,7 @@ import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFee
 const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
-let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
+let web = null, core = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
 const here = () => location.pathname
 const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
@@ -183,6 +183,7 @@ function home() {
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
+    h('a', { class: 'card', href: '/together' }, h('b', {}, tr('Practise with someone')), h('span', { class: 'quiet' }, tr('Point, do and name'))),
     h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
@@ -365,6 +366,52 @@ function pickers(again, english) {
   draw(); return chips
 }
 const hush = () => { sound.stop(); voice.stop() }
+
+// ---- Practising with someone: one phone between the learner and a helper, who is told what to do in their own script, or by ear.
+function together() {
+  const say = core.helperSays(), [time, to] = timed()
+  let none = web.togetherNone(), reads = web.settings().hindiFirst ? 'hi' : 'ur', ear = false, round = 0, seed, about, taps
+  const written = (line, cls, tag = 'p') => h(tag, { class: cls, lang: LANG[reads], dir: reads === 'ur' ? 'rtl' : 'ltr' }, line[reads])
+  const speakIt = line => voice.say('together', [line]), listen = line => voice.can() && button(say.listen[reads], () => speakIt(line), 'tonal', 'play')
+  const helper = (...kids) => h('div', { class: 'panel soft helper' }, kids)
+  function setup() {
+    const s = web.settings(), pick = f => { f(); setup() }
+    page({ title: tr('Practise with someone'), bottom: button(tr('Start'), () => to(start), 'main') },
+      quiet('Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do.'),
+      h('h2', {}, tr('How much do you know?')), h('div', { class: 'row' }, [[true, k('Nothing yet')], [false, k('Some words')]].map(([v, l]) => chip(tr(l), none === v, () => pick(() => { none = v })))),
+      h('h2', {}, tr('Your helper reads')), h('div', { class: 'row' }, [['hi', 'हिन्दी'], ['ur', 'اردو'], ...s.only ? [] : [['ro', 'Roman']]].map(([x, l]) => chip(l, reads === x && !ear, () => pick(() => { reads = x; ear = false }), LANG[x])),
+        voice.can() && chip(tr('By ear (no reading)'), ear, () => pick(() => { ear = !ear; if (ear) speakIt(say.hello); else hush() }))),
+      sends(), mute(), helper(written(say.hello), listen(say.hello)),
+      quiet('Put the phone between you. It takes about 10 minutes, and your helper needs no English.'))
+  }
+  function start() { seed = today() * 31 + round++; about = web.togetherAbout(seed); taps = ''; draw() }
+  function draw() {
+    const now = web.together(about, seed, none, taps), step = now.step
+    if (!step) return end(now)
+    const tap = c => to(() => { taps += c; draw() }), own = h('div', { class: 'part' }), meaning = h('div', { class: 'part' })
+    // What they are to say themselves. Elsewhere the meaning waits until they ask, so that they listen first.
+    if (step.part === 'MEET' || none && step.part === 'TALK') own.append(scripts(step.word))
+    else meaning.append(button(tr(step.checked ? "I'm lost: what does it mean?" : 'What did they ask?'), () => meaning.replaceChildren(scripts(step.meaning)), 'plain'))
+    const among = h('div', { class: 'tiles two among' }, step.among.map((x, i) => h('button', { type: 'button', class: 'choice', 'aria-label': tr('Picture %d', i + 1), onclick: () => {
+      if (among.querySelector('.right')) return
+      for (const [n, b] of [...among.children].entries()) if (step.among[n] === step.picture || n === i) { const right = step.among[n] === step.picture; b.classList.add(right ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, right ? '✓' : '✗')) }
+    } }, picture(x))))
+    page({ title: tr('Practise with someone'), progress: 100 * now.done / (now.done + now.left), bottom: step.checked
+      ? [button(say.no[reads], () => tap('0'), 'edge'), button(say.yes[reads], () => tap('1'), 'main')] : button(say.next[reads], () => tap('1'), 'main') },
+      helper(written(say.helper, 'quiet'), written(step.helper, null, 'h2'), written(step.tip, 'quiet'), listen(step.helper), step.checked && written(say.tap, 'quiet')),
+      h('div', { class: 'panel' }, h('h2', {}, tr('You')), h('p', {}, step.learner), own, meaning, step.among.length ? among : step.picture && h('div', { class: 'front whole' }, picture(step.picture))),
+      none && [h('h2', {}, tr('You can always say')), core.rescue().map(l => scripts(l))], sends())
+    if (ear) speakIt(step.helper)
+  }
+  function end(now) {
+    web.keepTogether(about, seed, none, taps)
+    const words = (title, l) => l.length > 0 && [h('h2', {}, tr(title)), l.map(w => h('div', { class: 'panel' }, scripts(w), speak(w)))]
+    page({ title: tr('Practise with someone'), progress: 100, bottom: [link(tr('Finish'), '/', 'main'), button(tr('Another round'), () => to(start))] },
+      h('h2', {}, tr('Well done, both of you.')), helper(written(say.thanks), listen(say.thanks)), words(k('To practise again'), now.notYet), words(k('You knew these'), now.knew))
+    if (ear) speakIt(say.thanks)
+  }
+  leave = time; setup()
+}
 
 // ---- Speaking: several people answer one question, and then the learner does.
 function speaking() {
@@ -1055,6 +1102,7 @@ function route() {
   else if (p === '/you') you()
   else if (p === '/videos') videos()
   else if (p === '/speaking') return speaking()
+  else if (p === '/together') { const mine = here(); return voice.ready().then(() => { if (mine === here()) together() }) }
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it
@@ -1076,7 +1124,8 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e }
 history.scrollRestoration = 'manual'
 
 const saved = store.get(SAVED), loaded = (async () => {
-  const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
+  const [shared, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
+  core = shared
   let full = false
   web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } })
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')

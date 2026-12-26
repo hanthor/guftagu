@@ -299,6 +299,21 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Questions that several people answer, each with their recordings in the order to hear them. One is [finished] as a "round". */
     fun rounds(): Array<Any?> = Rounds.all(content, library, aim).data { r -> json("id" to r.prompt.id, "line" to r.prompt.line.forSpeaker(set.feminine).data(), "clips" to r.clips.map { it.id }.toTypedArray(), "done" to (r.key in store.finished)) }
 
+    // ---- Practising with someone, on one phone.
+    /** A new session's subject. Keep it for as long as the session lasts, since what it teaches changes the choice. */
+    fun togetherAbout(seed: Int): String = Together.choose(store, seed).joinToString(" ")
+    /** Whether the learner is taken to know nothing yet. */
+    fun togetherNone() = set.effectivePhase == 1 && TOGETHER !in store.finished
+    private fun session(about: String, seed: Int, none: Boolean, taps: String) = taps.fold(Together.plan(about.split(" "), seed, none, set.listenOnly)) { t, c -> t.tap(c == '1') }
+    /** Where the session stands after [taps], a "1" or a "0" for each: what to do now, or nothing in "step" once it's over. */
+    fun together(about: String, seed: Int, none: Boolean, taps: String): dynamic { val now = session(about, seed, none, taps)
+        fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+        return json("knew" to now.knew.data { it.data() }, "notYet" to now.notYet.data { it.data() }, "done" to now.done, "left" to now.left, "step" to now.step?.let { s ->
+            json("part" to s.part.name, "checked" to s.part.checked, "helper" to s.helper.data(), "tip" to TIPS.getValue(s.part).data(), "learner" to gist(s.learner), "picture" to s.picture, "among" to s.among.toTypedArray(),
+                "word" to s.word.data(), "meaning" to (if (s.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == s.id }.second.second else s.word).data()) }) }
+    /** Remembers which words the learner knew. */
+    fun keepTogether(about: String, seed: Int, none: Boolean, taps: String) = session(about, seed, none, taps).keep(store, content.common)
+
     // ---- Words.
     /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
     fun words(id: String, n: Int): Array<Any?> {
@@ -358,6 +373,16 @@ fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) ->
 fun drawings(art: String): dynamic { fun hex(c: Long) = "#" + (c and 0xFFFFFF).toString(16).padStart(6, '0')
     return json(*Art(art).pictures.map { (name, p) -> name to """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><path fill="${hex(p.back)}" d="M0 0h120v80H0z"/>""" + p.shapes.joinToString("") { s ->
         if (s.width == 0f) """<path fill="${hex(s.color)}" d="${s.path}"/>""" else """<path fill="none" stroke="${hex(s.color)}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round" d="${s.path}"/>""" } + "</svg>" }.toTypedArray()) }
+
+/** What the helper of a [Together] session is told, apart from the steps. */
+@JsExport
+fun helperSays(): dynamic = json("hello" to Say.HELLO.data(), "helper" to Say.HELPER.data(), "tap" to Say.TAP.data(), "yes" to Say.YES.data(), "no" to Say.NO.data(), "next" to Say.NEXT.data(), "listen" to Say.LISTEN.data(), "thanks" to Say.THANKS.data())
+/** The drawings a [Together] session points at. */
+@JsExport
+fun things(): Array<String> = Together.THINGS.map { it.first }.toTypedArray()
+/** What a learner can say to keep things going. */
+@JsExport
+fun rescue(): Array<Any?> = Together.RESCUE.data { it.data() }
 
 /** The levels a learner can choose from, with what each can do. */
 @JsExport
