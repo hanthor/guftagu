@@ -559,9 +559,10 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
             Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
                 OutlinedButton({ open() }) { Text(tr("Restore")) }
+                if (s.kept.isNotEmpty()) OutlinedButton({ env.phone.share(s.exportWordsCsv()) }) { Text(tr("Export words")) }
             }
         }
         message?.let { Quiet(it) }

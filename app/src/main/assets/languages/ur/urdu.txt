@@ -2650,3 +2650,31 @@ Backup merged. | بیک اپ ملا دیا گیا۔ | बैकअप मिल�
 Export words | الفاظ برآمد کریں | शब्द निर्यात करें
 Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone. | ملانے سے دونوں فون کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے سب کچھ بیک اپ والا ہو جائے گا۔ | मिलाने से दोनों फ़ोन की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस फ़ोन पर सब कुछ बदल जाएगा।
 Merge combines both devices and keeps your current settings. Replace overwrites everything in this browser. | ملانے سے دونوں کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے اس براؤزر میں سب کچھ بدل جائے گا۔ | मिलाने से दोनों की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस ब्राउज़र में सब कुछ बदल जाएगा।
+Chai at a Karachi hotel | کراچی کے چائے ہوٹل میں | कराची के चाय होटल में
+Ordering dusk-time chai and paratha at a neighbourhood chai dhaaba in Karachi. | کراچی کے محلے کے چائے ہوٹل میں شام کی چائے اور پراٹھا منگوانا۔ | कराची के मोहल्ले के चाय होटल में शाम की चाय और पराठा मँगवाना।
+Taking a rickshaw in Lahore | لاہور میں رکشہ لینا | लाहौर में रिक्शा लेना
+Agreeing a fare and guiding a rickshaw driver toward the main bazaar. | کرایہ طے کر کے رکشہ والے کو بڑے بازار کا راستہ بتانا۔ | किराया तय करके रिक्शा वाले को बड़े बाज़ार का रास्ता बताना।
+karachi_chai0 | ایک دودھ پتی چائے دے دیں، میٹھا کم۔ | एक दूध पट्टी चाय दे दें, मीठा कम।
+karachi_chai1 | ایک سادہ پراٹھا بھی دے دیں، کتنے ہوئے؟ | एक सादा पराठा भी दे दें, कितने हुए?
+karachi_chai2 | شکریہ بھائی، اللہ حافظ! | शुक्रिया भाई, अल्लाह हाफ़िज़!
+lahore_riksha0 | بڑے بازار جانا ہے، کتنے لیں گے؟ | बड़े बाज़ार जाना है, कितने लेंगे?
+lahore_riksha1 | یہ زیادہ ہے، ساڑھے تین سو میں چلیں گے؟ | ये ज़्यादा है, साढ़े तीन सौ में चलेंगे?
+lahore_riksha2 | شکریہ، چوک پر روک دینا۔ | शुक्रिया, चौक पर रोक देना।
+Return the greeting and order one doodh-patti chai. | سلام کا جواب دیجیے اور ایک دودھ پتی چائے منگوائیے۔ | सलाम का जवाब दीजिए और एक दूध पट्टी चाय मँगवाइए।
+Accept one paratha politely and ask how much the bill will be. | نرمی سے ایک پراٹھا منگوائیے اور کل پیسے پوچھیے۔ | नरमी से एक पराठा मँगवाइए और कुल पैसे पूछिए।
+Hand over the money, thank him, and say Allah Hafiz. | پیسے دیجیے، شکریہ کہیے اور اللہ حافظ کہیے۔ | पैसे दीजिए, शुक्रिया कहिए और अल्लाह हाफ़िज़ कहिए।
+Return the greeting and ask how much he charges to the bazaar. | سلام کا جواب دیجیے اور بازار کا کرایہ پوچھیے۔ | सलाम का जवाब दीजिए और बाज़ार का किराया पूछिए।
+Bargain gently and ask him to take three hundred fifty instead. | نرمی سے مول بھاؤ کیجیے اور ساڑھے تین سو کا پوچھیے۔ | नरमी से मोलभाव कीजिए और साढ़े तीन सौ का पूछिए।
+Thank him and confirm you'll show the turn near the main roundabout. | شکریہ کہیے اور بتائیے کہ چوک کے پاس رکنے کو کہیں گے۔ | शुक्रिया कहिए और बताइए कि चौक के पास रुकने को कहेंगे।
+Share one screen with a helper | مددگار کے ساتھ ایک ہی اسکرین پر مشق | मददगार के साथ एक ही स्क्रीन पर अभ्यास
+Share one screen with a helper who speaks the language. | زبان جاننے والے مددگار کے ساتھ ایک ہی اسکرین پر مشق کیجیے۔ | भाषा जानने वाले मददगार के साथ एक ही स्क्रीन पर अभ्यास कीजिए।
+Speak every helper prompt aloud and hide the text. | مددگار کی ہر ہدایت بول کر سنائیں اور لکھا ہوا چھپائیں۔ | मददगार की हर बात बोलकर सुनाएँ और लिखा हुआ छुपाएँ।
+Starting from zero | بالکل صفر سے شروع کریں | बिल्कुल शुरुआत से
+For the helper | مددگار کے لیے | मददगार के लिए
+For you | آپ کے لیے | आपके लिए
+Knew it | پتا تھا | पता था
+Not yet | ابھی نہیں | अभी नहीं
+Session done | مشق مکمل | अभ्यास पूरा
+Knew it: %d | پتا تھا: %d | पता था: %d
+Not yet: %d | ابھی نہیں: %d | अभी नहीं: %d
+

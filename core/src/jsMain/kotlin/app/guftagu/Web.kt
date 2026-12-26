@@ -116,6 +116,32 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
             "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
     fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
+    // ---- Nurturer Together mode (#199).
+    fun together(seed: Int, none: Boolean, listenOnly: Boolean): dynamic {
+        val chosen = Together.choose(store, seed)
+        val plan = Together.plan(chosen, seed, none, listenOnly)
+        val steps = ArrayList<dynamic>()
+        var cur = plan
+        while (cur.step != null) {
+            val s = cur.step!!
+            steps.add(json(
+                "id" to s.id,
+                "doing" to s.part.name,
+                "checked" to s.part.checked,
+                "helper" to s.helper.data(),
+                "learner" to s.learner.data(),
+                "word" to s.word.data(),
+                "pic" to (s.picture ?: ""),
+                "among" to s.among.toTypedArray(),
+                "pages" to s.pages.toTypedArray(),
+            ))
+            cur = cur.tap(true)
+        }
+        return json("steps" to steps.toTypedArray(), "rescue" to Together.RESCUE.data { it.data() }, "tale" to plan.tale)
+    }
+    fun togetherDone(knew: Array<dynamic>, notYet: Array<dynamic>, tale: String = "") {
+        Together(emptyList(), knew.map(::line), notYet.map(::line), 0, tale).keep(store, content.common)
+    }
     private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
