@@ -69,6 +69,8 @@ data class Settings(
     val learnUr: Boolean? = null,
 ) {
     val roman get() = showRo && !urduOnly
+    /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
+    val noEnglish: Boolean get() = urduOnly
     /** Effective Hindi–Urdu spectrum stop (0..4). */
     val effectiveSpectrum: Int get() = if (spectrum in 0..4) spectrum else Spectrum.fromLean(lean).stop
     /** Whether Devanagari, Hindi wording, and hi-IN ASR lead. */
@@ -341,6 +343,58 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
+
+    /**
+     * Merges another device's backup into this store without overwriting current settings or losing progress.
+     * Throws, leaving current progress untouched, if [json] can't be read.
+     */
+    fun merge(json: String) {
+        val other = Store(null, today) {}
+        other.load(json)
+        other.memory.forEach { (k, m) ->
+            val cur = memory[k]
+            if (cur == null || m.last > cur.last || (m.last == cur.last && m.reps > cur.reps)) memory[k] = m
+        }
+        other.days.forEach { (d, l) ->
+            val cur = days[d]
+            days[d] = if (cur == null) l else DayLog(
+                maxOf(cur.reviews, l.reviews),
+                maxOf(cur.passed, l.passed),
+                maxOf(cur.fresh, l.fresh),
+                maxOf(cur.seconds, l.seconds),
+                cur.done + l.done,
+            )
+        }
+        other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
+        other.scriptMisses.forEach { (k, n) -> scriptMisses[k] = maxOf(scriptMisses[k] ?: 0, n) }
+        other.heard.forEach { (k, h) -> if (k !in heard) heard[k] = h }
+        other.kept.forEach { (k, v) -> if (k !in kept) kept[k] = v }
+        other.told.forEach { (id, t) -> if (id !in told) told[id] = t }
+        other.talks.forEach { (id, t) -> if (id !in talks) talks[id] = t }
+        other.scenes.forEach { (id, s) -> if (id !in scenes) scenes[id] = s }
+        other.words.forEach { (w, k) ->
+            val cur = words[w]
+            if (cur == null || k.last > cur.last || (k.last == cur.last && k.met > cur.met)) words[w] = k
+        }
+        if (other.words.isNotEmpty()) lexicon++
+        looked = (looked + other.looked).distinct().take(40)
+        sought = (sought + other.sought).distinct().take(40)
+        save()
+    }
+
+    /** Exports saved words as RFC-4180 CSV suitable for Anki or spreadsheets. */
+    fun exportWordsCsv(): String = buildString {
+        fun esc(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
+        append("urdu,devanagari,roman,english,context_ur,context_hi,context_ro,context_en,own_sentence,day_saved\n")
+        kept.values.sortedWith(compareBy({ it.day }, { it.id })).forEach { k ->
+            val row = listOf(
+                k.word.ur, k.word.hi, k.word.ro, k.meaning.ifBlank { k.word.en },
+                k.line.ur, k.line.hi, k.line.ro, k.line.en,
+                k.own?.text.orEmpty(), k.day.toString(),
+            )
+            append(row.joinToString(",", transform = ::esc)).append('\n')
+        }
+    }
 
     private fun load(json: String) {
         val o = Json.parseToJsonElement(json).jsonObject

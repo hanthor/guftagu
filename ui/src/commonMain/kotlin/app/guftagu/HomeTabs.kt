@@ -524,6 +524,16 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
                 PlacePicker(env)
+                Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Variety.entries.forEach { v ->
+                        FilterChip(
+                            selected = s.settings.place.equals(v.place, ignoreCase = true),
+                            onClick = { s.update { it.withPlace(v.place) }; env.speaker.choose() },
+                            label = { Text(tr(v.label)) },
+                        )
+                    }
+                }
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
@@ -614,11 +624,15 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
+                message = runCatching { s.merge(json) }.fold({ "Backup merged." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                pending = null
+            }) { Text(tr("Merge")) }
+            TextButton({
                 message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },
-            text = { Text(tr("Everything on this phone will be replaced by the backup.")) })
+            text = { Text(tr("Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone.")) })
     }
 }
 

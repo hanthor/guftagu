@@ -1,9 +1,12 @@
 package app.guftagu
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.test.runComposeUiTest
 import okio.Path.Companion.toOkioPath
 import org.junit.Assert.assertEquals
@@ -22,6 +25,14 @@ class PlacePickerTest {
         val env = Env(content, store, Mute, Deaf, NoTape, NoClips, towns, packs, NoPost, FakePhone(), lazy { Dictionary("", "") }, { it() }, {})
         setContent { CompositionLocalProvider(LocalTongue provides Tongue(Words(""), false, false)) { PlacePicker(env) } }
         onNodeWithText("Pakistan").performClick()
+        assertEquals(Places.PAKISTAN to "ur", store.settings.place to store.settings.voice)
+    }
+
+    // Without towns [PlacePicker] shows nothing, so the only Pakistan chip is the one under "Focus variety".
+    @Test fun pakistanFocusInSettingsSpeaksWithTheUrduVoice() = runComposeUiTest {
+        val env = Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, FakePhone(), lazy { Dictionary("", "") }, { it() }, {})
+        setContent { CompositionLocalProvider(LocalTongue provides Tongue(Words(""), false, false)) { GuftaguTheme(Fonts(FontFamily.Default, FontFamily.Default), false) { ProgressTab(env, Modifier) {} } } }
+        onNodeWithText("Pakistan").performScrollTo().performClick()
         assertEquals(Places.PAKISTAN to "ur", store.settings.place to store.settings.voice)
     }
 }

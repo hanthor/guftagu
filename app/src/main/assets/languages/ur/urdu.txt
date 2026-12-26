@@ -2642,3 +2642,11 @@ Thank him and say you're stepping out right now. | شکریہ کہیے اور ب
 Say you just arrived too and ask how their meeting went. | کہیے کہ آپ بھی ابھی پہنچے ہیں اور پوچھیے کہ ان کی میٹنگ کیسی رہی۔ | कहिए कि आप भी अभी पहुँचे हैं और पूछिए कि उनकी मीटिंग कैसी रही।
 Accept happily and suggest a time around six. | خوشی سے ہاں کہیے اور چھ بجے کے آس پاس کا وقت بتائیے۔ | ख़ुशी से हाँ कहिए और छह बजे के आसपास का वक़्त बताइए।
 Confirm warmly and say see you there. | گرمجوشی سے ہاں کہیے اور وہیں ملنے کی بات کہیے۔ | गर्मजोशी से हाँ कहिए और वहीं मिलने की बात कहिए।
+4 panels | ۴ تصویریں | 4 चित्र
+Four-panel stories you listen to, put in order, and then read. | چار تصویروں کی کہانیاں جو آپ سنتے ہیں، ترتیب دیتے ہیں اور پھر پڑھتے ہیں۔ | चार चित्रों की कहानियाँ जिन्हें आप सुनते हैं, क्रम में लगाते हैं और फिर पढ़ते हैं।
+Focus variety | علاقائی انداز | क्षेत्रीय रूप
+Merge | ملائیں | मिलाएँ
+Backup merged. | بیک اپ ملا دیا گیا۔ | बैकअप मिला दिया गया।
+Export words | الفاظ برآمد کریں | शब्द निर्यात करें
+Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone. | ملانے سے دونوں فون کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے سب کچھ بیک اپ والا ہو جائے گا۔ | मिलाने से दोनों फ़ोन की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस फ़ोन पर सब कुछ बदल जाएगा।
+Merge combines both devices and keeps your current settings. Replace overwrites everything in this browser. | ملانے سے دونوں کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے اس براؤزر میں سب کچھ بدل جائے گا۔ | मिलाने से दोनों की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस ब्राउज़र में सब कुछ बदल जाएगा।
