@@ -229,7 +229,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'solo_active'],
         'status': 'built',
-        'built_in': 'real.txt (# form 6 sets, # talk 6 sets)',
+        'built_in': 'real.txt (# form 8 sets, # talk 7 sets)',
         'gap_note': 'Add 4-6 more high-friction forms (kar ke, wala, lagna, milna, hone laga) and tie floods to learner output struggles.',
     },
     {

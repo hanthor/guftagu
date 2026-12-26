@@ -155,8 +155,8 @@ object Curriculum {
     }
 
     fun realPhase(kind: String, id: String): Int = when (kind) {
-        "form" -> 3
-        "talk" -> if (id in setOf("greet", "on", "again")) 3 else 4
+        "form" -> if (id == "mereko") 4 else 3
+        "talk" -> if (id in setOf("greet", "on", "again", "you")) 3 else 4
         "say" -> 4
         else -> 4
     }

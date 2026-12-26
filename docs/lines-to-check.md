@@ -8,6 +8,8 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 **Phrases.** Download the recordings first: every pack named below, or "Download everything" on the "Get more recordings" page. Then open Library, Speaking, "Keep the talk going" and the set. The phrases come in the order given here. Press play on each. Where something was said just before, you hear that first, and "Just the phrase" repeats the phrase alone. At the end of a set, tap any phrase to hear it again. To hear the whole recording, search for its title.
 
+**Ten real lines.** With the recordings downloaded, open Library, Speaking, "Ten real lines" and the set. Press "Play them all": the lines come in the order given here.
+
 **Chai lesson.** On a phone with an Urdu or Hindi voice, open Library, Speaking, "Make chai". Listen to the two lines on that page, then go through all three rounds. Press "Show me one way to say it" and the listen button where a line is only spoken on a tap.
 
 **Then hear the other gender.** Where a line has `{one/other}`, the app says only one of the two: the first if the learner says "karta hoon" about themself, the second if "karti hoon". Open Progress, find "About myself I say", choose the one you didn't have, and go through "Say it as you do it" and "Teach somebody who gets it wrong" again.
@@ -15,6 +17,7 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 ## For whoever corrects or removes a line
 
 - **A phrase** is in [`app/src/main/assets/languages/ur/real.txt`](../app/src/main/assets/languages/ur/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. A line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete its `=` line and the `<` line under it, if it has one. To remove only what was said before, delete the `<` line.
+- **A line of a "Ten real lines" set** is in the same file and written the same way, with the word that shows the form in brackets in the Urdu. `RealTest.kt` wants 9 or 10 lines in each of these sets.
 - **A chai line** is in [`app/src/main/assets/languages/ur/make.txt`](../app/src/main/assets/languages/ur/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
 
 Then run `python3 tools/library/linestocheck.py` to make this sheet again. The app's tests count and quote some of these lines, so change them in the same go:
@@ -356,6 +359,311 @@ Recording xc1846150b7, "Which phone should I buy?", pack `uttar-pradesh` (Uttar 
 - Devanagari: ठीक है भाई, मुझे इंतज़ार रहेगा।
 - Roman: theek hai bhai, mujhe intezaar rahega.
 - English: All right, brother, I'll be waiting.
+- Verdict:
+
+### Three ways to say you (set `you`)
+
+#### Phrase 1
+
+Recording x9951bea9f9, "Two rooms to rent, electricity extra", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 1.98 to 3.95 seconds
+- Urdu: ہاں نمستے سر، بتائیے۔
+- Devanagari: हाँ नमस्ते सर, बताइए।
+- Roman: haan namaste sir, bataaiye.
+- English: Yes, hello sir, go ahead. (aap)
+- Verdict:
+
+#### Phrase 2
+
+Recording xb0e3336176, "Only one kilo of vegetables", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 124.95 to 126.18 seconds
+- Urdu: جلدی آئیے۔
+- Devanagari: जल्दी आइए।
+- Roman: jaldi aaiye.
+- English: Come soon. (aap)
+- Verdict:
+
+#### Phrase 3
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 3.32 to 5.60 seconds
+- Urdu: نمستے، بولو، کیسے؟
+- Devanagari: नमस्ते, बोलो, कैसे?
+- Roman: namaste, bolo, kaise?
+- English: Hello, tell me, how's things? (tum, between friends)
+- Verdict:
+
+#### Phrase 4
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 10.14 to 12.03 seconds
+- Urdu: ٹھیک ہیں نا، سناؤ۔
+- Devanagari: ठीक हैं ना, सुनाओ।
+- Roman: theek hain na, sunaao.
+- English: I'm fine. And you, what's your news? (tum, between friends)
+- Verdict:
+
+#### Phrase 5
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 17.43 to 19.62 seconds
+- Urdu: بہت اچھا۔ تیرا؟
+- Devanagari: बहुत अच्छा। तेरा?
+- Roman: bahut achha. tera?
+- English: Very well. Yours? (tu, to a friend)
+- Verdict:
+
+#### Said just before phrase 5
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 13.40 to 16.93 seconds
+- Urdu: میرا بھی سب ٹھیک ہے۔ کیسی پڑھائی تمہاری چل رہی ہے؟
+- Devanagari: मेरा भी सब ठीक है। कैसी पढ़ाई तुम्हारी चल रही है?
+- Roman: mera bhi sab theek hai. kaisi padhaai tumhaari chal rahi hai?
+- English: I'm all right too. How are your studies going?
+- Verdict:
+
+#### Phrase 6
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 163.55 to 165.06 seconds
+- Urdu: جا کر چینج تو کر۔
+- Devanagari: जाकर चेंज तो कर।
+- Roman: jaakar change to kar.
+- English: Go and get it changed, will you. (tu, the bare stem)
+- Verdict:
+
+## Ten real lines
+
+### "hum" for "I" (set `hum`)
+
+#### Line 1
+
+Recording x3e6cd1ba51, "Mango, guava and lychee today", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 5.05 to 7.23 seconds
+- Urdu: ہاں ہاں، ہم پھل کے دکاندار بول رہے ہیں۔
+- Devanagari: हाँ हाँ, हम फल के दुकानदार बोल रहे हैं।
+- Roman: haan haan, hum phal ke dukaandaar bol rahe hain.
+- English: Yes, yes, this is the fruit seller speaking.
+- Verdict:
+
+#### Line 2
+
+Recording xc0933530cb, "Exams are close, let's plan", pack `lucknow-2-2` (Lucknow)
+
+- Time: 5.53 to 11.65 seconds
+- Urdu: میم، ہم اسکول کی ٹیچر بول رہے ہیں، اور جی میم۔
+- Devanagari: मैम, हम स्कूल की टीचर बोल रहे हैं, और जी मैम।
+- Roman: ma'am, hum school ki teacher bol rahe hain, aur ji ma'am.
+- English: Ma'am, this is a teacher from the school speaking, and yes, ma'am.
+- Verdict:
+
+#### Line 3
+
+Recording x86348ca9cd, "Pens, scissors and paper", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 6.78 to 8.77 seconds
+- Urdu: جی، ہم گولا اسٹیشن سے بول رہے ہیں۔
+- Devanagari: जी, हम गोला स्टेशन से बोल रहे हैं।
+- Roman: ji, hum Gola station se bol rahe hain.
+- English: Yes, I'm calling from Gola station.
+- Verdict:
+
+#### Line 4
+
+Recording x5b57605bd9, "Ten litres of milk a day", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 169.12 to 171.49 seconds
+- Urdu: ہم لکھنؤ سے ہیں۔
+- Devanagari: हम लखनऊ से हैं।
+- Roman: hum Lakhnau se hain.
+- English: I'm from Lucknow.
+- Verdict:
+
+#### Line 5
+
+Recording x6021e82a60, "I've always dreamed of dancing", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 15.67 to 18.27 seconds
+- Urdu: میم، ہم بھی ڈانس سیکھنا چاہتے ہیں۔
+- Devanagari: मैम, हम भी डांस सीखना चाहते हैं।
+- Roman: ma'am, hum bhi dance seekhna chaahte hain.
+- English: Ma'am, I want to learn to dance too.
+- Verdict:
+
+#### Line 6
+
+Recording xb6804e6241, "Teak furniture for the wedding", pack `lucknow-2-2` (Lucknow)
+
+- Time: 14.36 to 17.74 seconds
+- Urdu: جی، ہم کو ٹیک لکڑی چاہیے، ٹیک۔
+- Devanagari: जी, हमको टीक लकड़ी चाहिए, टीक।
+- Roman: ji, humko teak lakdi chaahiye, teak.
+- English: Yes, I need teak wood, teak.
+- Verdict:
+
+#### Line 7
+
+Recording xaeb47fabdf, "A trader asks a farmer's rates", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 8.45 to 12.07 seconds
+- Urdu: اچھا، ہم کو ابھی آلو لینا ہے۔ ٹھیک ہے، کیا ریٹ؟
+- Devanagari: अच्छा, हमको अभी आलू लेना है। ठीक है, क्या रेट?
+- Roman: achha, humko abhi aaloo lena hai. theek hai, kya rate?
+- English: Right, I need to get potatoes now. So, what's the rate?
+- Verdict:
+
+#### Line 8
+
+Recording x0c6cd1dcfd, "Fish at a fair price", pack `bihar` (Bihar)
+
+- Time: 21.93 to 25.08 seconds
+- Urdu: ہم کو مچھلی لینا تھا۔ کون کون سی مچھلی ہے؟ اس کا نام بتائیے آپ۔
+- Devanagari: हमको मछली लेना था। कौन कौन सी मछली है? इसका नाम बताइए आप।
+- Roman: humko machhli lena tha. kaun kaun si machhli hai? iska naam bataaiye aap.
+- English: I wanted to buy fish. Which fish are there? Tell me their names.
+- Verdict:
+
+#### Line 9
+
+Recording x0df096aa30, "My phone was stolen", pack `lucknow-2-2` (Lucknow)
+
+- Time: 85.21 to 88.93 seconds
+- Urdu: ابھی میں جا رہا ہوں ایک جگہ، میلہ لگا ہوا ہے، وہاں کی سکیورٹی بھیجنا ہے ہم کو۔
+- Devanagari: अभी मैं जा रहा हूँ एक जगह, मेला लगा हुआ है, वहाँ की सिक्योरिटी भेजना है हमको।
+- Roman: abhi main ja raha hoon ek jagah, mela laga hua hai, wahaan ki security bhejna hai humko.
+- English: I'm going somewhere just now. There's a fair on, and I have to send security there. ("main" and "humko" together)
+- Verdict:
+
+#### Line 10
+
+Recording x692501f431, "Chilli chicken for a thousand rupees", pack `bihar-hindi-calls-5` (Bihar)
+
+- Time: 40.28 to 45.91 seconds
+- Urdu: کم والا نہیں ہے سر۔ سر، ہم پہلی بار آپ کے دکان پر آئے ہیں، تو اسی لیے بول رہے ہیں کہ
+- Devanagari: कम वाला नहीं है सर। सर, हम पहली बार आपके दुकान पर आए हैं, तो इसीलिए बोल रहे हैं कि
+- Roman: kam waala nahin hai sir. sir, hum pehli baar aapke dukaan par aaye hain, to isiliye bol rahe hain ki
+- English: It's not about less, sir. Sir, it's the first time I've come to your shop, so that's why I'm saying...
+- Verdict:
+
+### "mere ko" for "mujhe" (set `mereko`)
+
+#### Line 1
+
+Recording xde5a6ec726, "From Laxmi Nagar to Shahdara", pack `delhi-2` (Delhi)
+
+- Time: 20.98 to 24.32 seconds
+- Urdu: اور میرے کو جانا ہے ادھر۔ آپ کتنی دیر میں آؤ گے؟
+- Devanagari: और मेरे को जाना है इधर। आप कितनी देर में आओगे?
+- Roman: aur mere ko jaana hai idhar. aap kitni der mein aaoge?
+- English: And I have to get going from here. How long will you be?
+- Verdict:
+
+#### Line 2
+
+Recording xd33fe6e798, "Late for my meeting", pack `delhi-2` (Delhi)
+
+- Time: 17.23 to 20.00 seconds
+- Urdu: اب آپ بتائیے، میرے کو تو اپنی کیب کینسل کرنی ہے۔
+- Devanagari: अब आप बताइए, मेरे को तो अपनी कैब कैंसिल करनी है।
+- Roman: ab aap bataaiye, mere ko to apni cab cancel karni hai.
+- English: Now you tell me. I want to cancel my cab.
+- Verdict:
+
+#### Line 3
+
+Recording x34fed8dedc, "I learn cooking from YouTube", pack `delhi-2` (Delhi)
+
+- Time: 22.38 to 27.49 seconds
+- Urdu: تو یوٹیوب سے میرے کو بہت سارے آئیڈیا، کہ گلے کیسے بنانے ہیں، باجو کیسے بنانی ہے، ڈیزائن وغیرہ۔
+- Devanagari: तो यूट्यूब से मेरे को बहुत सारे आइडिया, कि गले कैसे बनाने हैं, बाज़ू कैसे बनानी है, डिज़ाइन वग़ैरह।
+- Roman: to YouTube se mere ko bahut saare idea, ki gale kaise banaane hain, baazu kaise banaani hai, design waghaira.
+- English: So I get lots of ideas from YouTube: how to do necklines, how to do sleeves, designs and so on.
+- Verdict:
+
+#### Line 4
+
+Recording x65720cf0cb, "Order needed by nine thirty", pack `delhi-easy-4` (Delhi)
+
+- Time: 2.17 to 4.07 seconds
+- Urdu: جی، میرے کو ساڑھے نو بجے تک چاہیے۔
+- Devanagari: जी, मेरे को साढ़े नौ बजे तक चाहिए।
+- Roman: ji, mere ko saadhe nau baje tak chaahiye.
+- English: Yes, I need it by half past nine.
+- Verdict:
+
+#### Line 5
+
+Recording xe272275336, "Someone to build my website", pack `delhi` (Delhi)
+
+- Time: 25.31 to 31.55 seconds
+- Urdu: ویب سائٹ، میرے کو نیوز کی ویب سائٹ بنوانی ہے۔
+- Devanagari: वेबसाइट, मेरे को न्यूज़ की वेबसाइट बनवानी है।
+- Roman: website, mere ko news ki website banwaani hai.
+- English: A website. I want to have a news website made.
+- Verdict:
+
+#### Line 6
+
+Recording x0406f8c13c, "At the chemist's", pack `delhi` (Delhi)
+
+- Time: 73.25 to 76.58 seconds
+- Urdu: جی، میرے کو، کیونکہ انجکشن، کچھ انجکشن بھی چاہیے تھے۔
+- Devanagari: जी, मेरे को, क्योंकि इंजेक्शन, कुछ इंजेक्शन भी चाहिए थे।
+- Roman: ji, mere ko, kyunki injection, kuchh injection bhi chaahiye the.
+- English: Yes, I, because, injections, I wanted some injections too.
+- Verdict:
+
+#### Line 7
+
+Recording x3e326a3318, "Phone battery, charger and warranty", pack `hyderabad-calls-5` (Hyderabad)
+
+- Time: 45.07 to 51.56 seconds
+- Urdu: اب میرے کو جو ہے میں ایک زیادہ کام ہے، تو ایک بار چارج کراتا ہوں، چلے جاتا ہوں، مطلب کتنی دیر میں چارجنگ ہوتا بھائی یہ؟
+- Devanagari: अब मेरे को जो है में एक ज़्यादा काम है, तो एक बार चार्ज कराता हूँ, चले जाता हूँ, मतलब कितनी देर में चार्जिंग होता भाई यह?
+- Roman: ab mere ko jo hai mein ek zyaada kaam hai, to ek baar charge karaata hoon, chale jaata hoon, matlab kitni der mein charging hota bhai yeh?
+- English: Now, I've got a lot of work, so I charge it once and head off. So how long does it take to charge, brother?
+- Verdict:
+
+#### Line 8
+
+Recording xe4eaa7ed92, "Welder looking for a job", pack `hyderabad-calls-5` (Hyderabad)
+
+- Time: 107.94 to 110.40 seconds
+- Urdu: پیر سے میڈم، تو میڈم، اپنے کو اوقات کیا رہیں گے میڈم، نوکری کے؟ صبح کب سے، صبح کب سے شام تک؟
+- Devanagari: पीर से मैडम, तो मैडम, अपने को औक़ात क्या रहेंगे मैडम, नौकरी के? सुबह कब से, सुबह कब से शाम तक?
+- Roman: peer se madam, to madam, apne ko auqaat kya rahenge madam, naukri ke? subah kab se, subah kab se shaam tak?
+- English: From Monday, madam. So what will my hours be, madam, for the job? From when in the morning until evening?
+- Verdict:
+
+#### Line 9
+
+Recording x76b62217fc, "Do you deliver meat and fish?", pack `delhi` (Delhi)
+
+- Time: 12.88 to 14.15 seconds
+- Urdu: مجھے فش چاہیے۔
+- Devanagari: मुझे फ़िश चाहिए।
+- Roman: mujhe fish chaahiye.
+- English: I want fish. (the standard "mujhe")
+- Verdict:
+
+#### Line 10
+
+Recording x6af4c15ecc, "Which biryani would you like?", pack `hyderabad-easy-4` (Hyderabad)
+
+- Time: 26.14 to 30.05 seconds
+- Urdu: جی، مجھے مٹن، مٹن بریانی چاہیے۔
+- Devanagari: जी, मुझे मटन, मटन बिरयानी चाहिए।
+- Roman: ji, mujhe mutton, mutton biryani chaahiye.
+- English: Yes, I want mutton, mutton biryani. (the standard "mujhe")
 - Verdict:
 
 ## Make chai

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes docs/lines-to-check.md, the sheet for checking by ear the "Keep the talk going" phrases and the chai lesson:
+"""Writes docs/lines-to-check.md, the sheet for checking by ear the "Keep the talk going" phrases, the lines on "hum" and "mere ko", and the chai lesson:
 python3 tools/library/linestocheck.py"""
 import json
 import pathlib
@@ -9,6 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 ASSETS, SHEET = ROOT / 'app/src/main/assets/languages/ur', ROOT / 'docs/lines-to-check.md'
 CORE_TESTS = 'core/src/commonTest/kotlin/app/guftagu'
 SCRIPTS = ('Urdu', 'Devanagari', 'Roman', 'English')
+# The "Ten real lines" sets on the sheet.
+FORMS = ('hum', 'mereko')
 
 INTRO = """# Lines waiting to be checked by ear
 
@@ -20,6 +22,8 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 **Phrases.** Download the recordings first: every pack named below, or "Download everything" on the "Get more recordings" page. Then open Library, Speaking, "Keep the talk going" and the set. The phrases come in the order given here. Press play on each. Where something was said just before, you hear that first, and "Just the phrase" repeats the phrase alone. At the end of a set, tap any phrase to hear it again. To hear the whole recording, search for its title.
 
+**Ten real lines.** With the recordings downloaded, open Library, Speaking, "Ten real lines" and the set. Press "Play them all": the lines come in the order given here.
+
 **Chai lesson.** On a phone with an Urdu or Hindi voice, open Library, Speaking, "Make chai". Listen to the two lines on that page, then go through all three rounds. Press "Show me one way to say it" and the listen button where a line is only spoken on a tap.
 
 **Then hear the other gender.** Where a line has `{one}`, the app says only one of the two: the first if the learner says "karta hoon" about themself, the second if "karti hoon". Open Progress, find "About myself I say", choose the one you didn't have, and go through "Say it as you do it" and "Teach somebody who gets it wrong" again.
@@ -27,6 +31,7 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 ## For whoever corrects or removes a line
 
 - **A phrase** is in [`app/src/main/assets/languages/ur/real.txt`](../app/src/main/assets/languages/ur/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. A line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete its `=` line and the `<` line under it, if it has one. To remove only what was said before, delete the `<` line.
+- **A line of a "Ten real lines" set** is in the same file and written the same way, with the word that shows the form in brackets in the Urdu. `RealTest.kt` wants 9 or 10 lines in each of these sets.
 - **A chai line** is in [`app/src/main/assets/languages/ur/make.txt`](../app/src/main/assets/languages/ur/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
 
 Then run `python3 tools/library/linestocheck.py` to make this sheet again. The app's tests count and quote some of these lines, so change them in the same go:
@@ -47,12 +52,12 @@ def lines(name):
     return [l for l in (ASSETS / name).read_text(encoding='utf8').splitlines() if l.strip()]
 
 
-def talk():
-    """Each "# talk" set: its id, its title in English, and its phrases, each with what was said before it or None."""
+def talk(kind='talk'):
+    """Each "# talk" set, or set of another [kind]: its id, its title in English, and its phrases, each with what was said before it or None."""
     sets, on = [], False
     for l in lines('real.txt'):
         if l.startswith('#'):
-            on = cells(l)[0] == 'talk'
+            on = cells(l)[0] == kind
             if on:
                 sets.append([cells(l)[1], '', []])
         elif on and l[0] == '>':
@@ -71,14 +76,23 @@ def block(start, end, text):
 def phrases():
     packs = {p['id']: p['title'] for p in json.loads((ROOT / 'library/catalog.json').read_text(encoding='utf8'))['packs']}
     titles = {c[0]: c[2] for c in (cells(' ' + l) for l in (ROOT / 'library/titles.txt').read_text(encoding='utf8').splitlines() if l and not l.startswith('#'))}
-    out = ['## Keep the talk going', '']
-    for id, title, found in talk():
+    out = []
+    forms = [s for s in talk('form') if s[0] in FORMS]
+    for heading, noun, sets in (('Keep the talk going', 'Phrase', talk()), ('Ten real lines', 'Line', forms)):
+        out += [f'## {heading}', '']
+        out += heard(noun, sets, packs, titles)
+    return out
+
+
+def heard(noun, sets, packs, titles):
+    out = []
+    for id, title, found in sets:
         out += [f'### {title} (set `{id}`)', '']
         for i, ((clip, start, end, pack, *text), before) in enumerate(found, 1):
             where = f'Recording {clip}, "{titles[clip]}", pack `{pack}` ({packs[pack]})'
-            out += [f'#### Phrase {i}', '', where, ''] + block(start, end, text)
+            out += [f'#### {noun} {i}', '', where, ''] + block(start, end, text)
             if before:
-                out += [f'#### Said just before phrase {i}', '', where, ''] + block(before[0], before[1], before[2:])
+                out += [f'#### Said just before {noun.lower()} {i}', '', where, ''] + block(before[0], before[1], before[2:])
     return out
 
 
