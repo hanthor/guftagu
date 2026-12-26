@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
@@ -603,7 +604,16 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         Panel {
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium)
             ScriptPicker(s)
-            if (env.course) ReadsPicker(env)
+            if (env.course) {
+                ReadsPicker(env)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Show scene pictures"), style = MaterialTheme.typography.titleMedium)
+                        Quiet("Illustrations for stories, conversations and recordings.")
+                    }
+                    Switch(s.settings.scenePics, { on -> s.update { it.copy(scenePics = on) } }, Modifier.padding(start = 12.dp).testTag("scene_pics"))
+                }
+            }
             // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
             if (env.course || s.settings.urduOnly) {
                 HorizontalDivider(Modifier.padding(vertical = 4.dp))

@@ -316,5 +316,50 @@ class SharedScreensTest {
         }
     }
 
+    @Test fun `scene pictures toggle works and pilot screens render on and off`() {
+        content.sceneArt.byKey.values.flatten().forEach {
+            assertTrue(app.resolve("assets/languages/ur/${it.file}").exists(), "missing ${it.file}")
+        }
+        val story = content.stories.first { it.id == "chaay" }
+        val dialogue = content.dialogues.first { it.id == "chai_shop" }
+        val clip = content.clips.first { it.id == "order" }
+        runComposeUiTest {
+            show { ProfileTab(env, Modifier) {} }
+            onNodeWithTag("scene_pics").performScrollTo().performClick()
+            waitForIdle()
+            assertFalse(store.settings.scenePics)
+            onNodeWithTag("scene_pics").performClick()
+            waitForIdle()
+            assertTrue(store.settings.scenePics)
+        }
+        val voicedEnv = Env(content, store, object : Speaking by Mute { override val available = true }, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone, env.dictionary, { it() }, {})
+        for (enabled in listOf(true, false)) {
+            store.update { it.copy(scenePics = enabled) }
+            runComposeUiTest {
+                show { StoryScreen(voicedEnv, story) }
+                if (enabled) {
+                    onNodeWithText("Scene 1 of 3").assertExists()
+                    tap("2")
+                    onNodeWithText("Scene 2 of 3").assertExists()
+                } else {
+                    onNodeWithText("Scene 1 of 3").assertDoesNotExist()
+                }
+            }
+            runComposeUiTest {
+                show { StoryScreen(env, story) }
+                onNodeWithText("Words to keep").assertExists()
+            }
+            runComposeUiTest {
+                show { DialogueScreen(env, dialogue) }
+                onNodeWithText(dialogue.sub).assertExists()
+            }
+            runComposeUiTest {
+                show { ClipScreen(env, clip) }
+                onNodeWithText(clip.sub).assertExists()
+            }
+        }
+        store.update { it.copy(scenePics = true) }
+    }
+
     @Test fun `the days of the week`() = assertEquals(listOf("Thu", "Sun", "Mon"), listOf(0L, 3L, 4L).map(::weekday))
 }
