@@ -1,5 +1,11 @@
 # Changes
 
+## 1.36
+
+- **Faster Library tab (#230):** cached reading-adjusted ranks on `Clip.need`/`ranks`, added O(1) `taleIds` cover lookup, replaced eager `Aim.known` prefix sets with memoized `hasKnownPrefix`, cached `Aim.load` and deduplicated `PhaseEngine.ability` inputs, cached `library`/`aim`/parsed SVG paths/`lastUpNext` on `Env`, added a 64-entry decoded-image `LruCache`, warmed `content.art` off-main, preserved tab state across switches, moved large-library `upNext` off-main, and grouped `Voices` themes in a single pass.
+- **Prevent tiny topic & location pools (#230):** suppressed the single-place `PlaceOffer` inside onboarding Step 3, showed clip counts on Step 3 interest chips and a small-town note (`< 100` clips), added `"Download everything"` alongside single-place downloads in `PlaceOffer`, kept Today's `"Hear many more people"` card visible when installed clips `< 250` and remaining `>= 500`, sorted Library place chips by count descending, and added `"Show all places"`, `"Clear filters"`, and `"Turn all places on"` recovery controls.
+- **Compounding Phase 1–6 activity buffets & algorithmic `Today` (#231):** added `PhaseBuffet` and `PhaseBuffetScreen` (route `buffet:<phase>`) showing `New in Phase N` above compact one-tap `Keep using from Phases 1–(N-1)` entries so earlier GPA activities stay open as you grow, made `Today` purely algorithmically curated (no default `UnitCard` / `Course.now` anchor), interleaved `Queue.newPhrases` across decks by phase, carried `STRIP` (P3 unfinished), `TOGETHER` (P1–4), `STORY` (P2+), and `CONVERSE` (P3+) forward on `Today`, reduced non-matching built-in clip bias in `Course.pick` so chosen-place clips win, and reframed the 13 `course.txt` units as optional `"By theme"` bundles accessible from `PhaseScreen` and `Library`.
+
 ## 1.35
 
 - **Complete 28-archetype GPA × ALG framework & metadata:** reached `17 built, 11 partial, 0 spec, 0 missing` across the 28 canonical archetypes in `ramp_audit.py` (`error=0, warn=40, info=0`), backed by `metadata.txt` (`251` entries) with plot previews across all `47` stories and tales.
