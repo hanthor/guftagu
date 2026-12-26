@@ -1,5 +1,13 @@
 # Changes
 
+## 1.35
+
+- **Complete 28-archetype GPA × ALG framework & metadata:** reached `17 built, 11 partial, 0 spec, 0 missing` across the 28 canonical archetypes in `ramp_audit.py` (`error=0, warn=40, info=0`), backed by `metadata.txt` (`251` entries) with plot previews across all `47` stories and tales.
+- **Ear-first Phase 1B–2A training & Phase 1–2 scaling:** added `Phonemes` (`6` contrast packs, `48` minimal pairs, Android + Web `/phonemes`), `Structured Input` (*Listen and point*, `5` sets, `40` items, `25` vector scenes, Android + Web `/si`), expanded `Together` Phase 1 (`48` drawings, `32` commands including negative and two-step, `16` rescue phrases), and doubled *Make & Do* procedural routines from `4` to `8` (`roti`, `table`, `sabzi`, `kitchen`).
+- **SLA upgrades & two-phone live play:** added Phase 3+ interleaved comprehension checks (`Frames`), keyword-first listening and dual-script tap-flash (`Anchors`), split short-lag / long-lag review cadences (`Track`), weekly rotating speaking lenses (`Report`), and 2-phone `Barrier` info-gap games (`grid16`, `bazaar`, `train`, 1-way & 2-way peer) via local QR + Iroh live sync and stateless Web `/partner`.
+- **Phase 2B–3A workflows, tap-word playback & 654 phrases:** added *Clarifying the Recording* (Word–Sentence–Word) and local-only Web `/studio` (IndexedDB), *Personal Sketches* (`12` life-story prompts, live/frames/map modes, Android + Web `/sketches`), `8` familiar `Bridge Stories`, `7` CC-BY wordless animated shorts (`Silent Videos`), tap-any-word playback from that word, and expanded curriculum phrases from `274` to `654`.
+- **Phase 3A–6 autonomy & real-world content:** added `12` guided `Interviews` & Walk-of-Life tours (Android + Web `/interviews`), Phase 6 `Sprints` (Needs Matrix, Stage A→B sprints, 90-day check-in, Android + Web `/sprints`), `5` CC BY 4.0 Pratham Books tales (`30` total in `tales.txt`), `14` verified YouTube CI videos (`64` total: `34` Hindi, `30` Urdu), `6` NCERT/news/culture shows (`30` total, placed in `course.txt`), and *By ear* voice reliability fixes.
+
 ## 1.34
 
 - **Everyday Hindustani, Lucknowi & Pakistani Urdu focus:** aligned 27 Devanagari/Urdu/Roman splits with a new `L14` parity check in `ramp_audit.py`, added everyday Hindustani/Hindi text variants for Phase 1–2 picture books (`read`, `count`, `fire`, `wax`) while preserving Urdu/Lucknowi originals at stops 3–4, added spoken Devanagari phonology lessons (*medial schwa drop*, *अह → eh*) plus pan-Indian and Pakistan street signs, and added an orthogonal *Focus variety* selector (`Anywhere`, `Lucknow`, `Pakistan`, `Delhi`, `Mumbai`, `Hyderabad`) with `ur-PK` locale priority and *Assalaam-o-Alaikum!* greeting for Pakistan.
