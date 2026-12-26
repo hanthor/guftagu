@@ -942,6 +942,9 @@ Dots for Urdu sounds | اردو آوازوں کے نقطے | उर्दू आ
 Half letters | آدھے حرف | आधे हर्फ़
 R in disguise | بھیس بدلا ہوا ر | भेस बदला हुआ र
 Reading the street | سڑک پر پڑھنا | सड़क पर पढ़ना
+The silent a inside a word | لفظ کے بیچ کا چپ زبر | लफ़्ज़ के बीच का चुप अ
+Ah that sounds like eh | زبر جو اے جیسا سنائی دے | अ जो ए जैसा सुनाई दे
+Signs across India | ہندوستان بھر کے بورڈ | हिंदुस्तान भर के बोर्ड
 Letters hang from a line. In a word their lines join into one: न म क becomes नमक. Every letter carries a short a, but the last one is silent, so नमक is namak. | حرف ایک لکیر سے لٹکتے ہیں۔ لفظ میں ان کی لکیریں مل کر ایک ہو جاتی ہیں: न म क مل کر नमक بنتا ہے۔ ہر حرف کے ساتھ زبر کی آواز ہوتی ہے، مگر آخری حرف چپ رہتا ہے۔ | हर्फ़ एक लकीर से लटकते हैं। लफ़्ज़ में उनकी लकीरें मिलकर एक हो जाती हैं: न म क मिलकर नमक बनता है। हर हर्फ़ के साथ छोटे अ की आवाज़ होती है, मगर आख़िरी हर्फ़ चुप रहता है।
 At the start of a word a vowel has a letter of its own. Elsewhere it is only a sign on the letter before it. | لفظ کے شروع میں سُر کا اپنا حرف ہوتا ہے۔ باقی جگہ وہ پچھلے حرف پر بس ایک نشان ہے۔ | लफ़्ज़ के शुरू में स्वर का अपना हर्फ़ होता है। बाक़ी जगह वह पिछले हर्फ़ पर बस एक निशान है।
 The sign for short i is written before its letter but read after it. | چھوٹی اِ کا نشان حرف سے پہلے لکھا جاتا ہے، مگر بعد میں پڑھا جاتا ہے۔ | छोटी इ का निशान हर्फ़ से पहले लिखा जाता है, मगर बाद में पढ़ा जाता है।
@@ -954,6 +957,9 @@ A dot below marks a sound from Persian or Arabic. Signs and newspapers often lea
 When no vowel comes between two letters, the first is cut short and leans on the second. | دو حرفوں کے بیچ کوئی سُر نہ ہو تو پہلا آدھا ہو کر دوسرے سے جڑ جاتا ہے۔ | दो हर्फ़ों के बीच कोई स्वर न हो तो पहला आधा होकर दूसरे से जुड़ जाता है।
 Before a letter, र flies above it: र्द. After one, it is a stroke below: प्र. The others come in words from Sanskrit and English. | حرف سے پہلے र اوپر چلا جاتا ہے: र्द۔ حرف کے بعد نیچے لکیر بن جاتا ہے: प्र۔ باقی حرف سنسکرت اور انگریزی کے لفظوں میں آتے ہیں۔ | हर्फ़ से पहले र ऊपर चला जाता है: र्द। हर्फ़ के बाद नीचे लकीर बन जाता है: प्र। बाक़ी हर्फ़ संस्कृत और अंग्रेज़ी के लफ़्ज़ों में आते हैं।
 Names and signs you pass in Lucknow. | لکھنؤ میں راہ چلتے ملنے والے نام اور بورڈ۔ | लखनऊ में राह चलते मिलने वाले नाम और बोर्ड।
+The short a often falls silent inside a word too. समझना is samajhna, but before a long vowel at the end it is samjha: समझा. | لفظ کے بیچ میں بھی زبر کی آواز اکثر چپ رہ جاتی ہے۔ समझना کو समझ्ना کی طرح پڑھتے ہیں، مگر آخر میں لمبا سُر ہو تو सम्झा: समझा۔ | लफ़्ज़ के बीच में भी छोटे अ की आवाज़ अक्सर चुप रह जाती है। समझना को समझ्ना की तरह पढ़ते हैं, मगर आख़िर में लंबा स्वर हो तो सम्झा: समझा।
+Next to ह, a short a often sounds like eh: कहना is kehna and बहन is behen. | ह کے پاس زبر اکثر اے جیسا سنائی دیتا ہے: कहना کو केहना اور बहन کو बेहेन بولتے ہیں۔ | ह के पास छोटा अ अक्सर ए जैसा सुनाई देता है: कहना को केहना और बहन को बेहेन बोलते हैं।
+Signs you meet in stations, on streets and at shops in many parts of India. | ہندوستان کے کئی حصوں میں اسٹیشنوں، سڑکوں اور دکانوں پر ملنے والے بورڈ۔ | हिंदुस्तान के कई हिस्सों में स्टेशनों, सड़कों और दुकानों पर मिलने वाले बोर्ड।
 Reading | پڑھنا | पढ़ना
 Learn to read | پڑھنا سیکھیے | पढ़ना सीखिए
 You already know these words by ear. Learn to recognise them on the page, a few letters at a time. | یہ لفظ آپ سن کر پہچانتے ہیں۔ اب انہیں لکھا ہوا پہچانیے، تھوڑے تھوڑے حرف کر کے۔ | ये लफ़्ज़ आप सुनकर पहचानते हैं। अब इन्हें लिखा हुआ पहचानिए, थोड़े-थोड़े हर्फ़ करके।

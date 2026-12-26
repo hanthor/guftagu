@@ -65,6 +65,14 @@ for (const [script, file] of [['deva', 'devanagari'], ['script', 'script']]) tes
   for (let n = 0; !back; n++) { assert.ok(n < 8, 'it is spelt again'); await onward(); if (await word() === first) back = true; else await spell(p) }
 })
 
+test('the lessons after the street ones open and their words are spelt, on a small phone', async t => {
+  const p = await person(t, SMALL); await begin(p)
+  for (const [lesson, title] of [[12, 'The silent a inside a word'], [13, 'Ah that sounds like eh'], [14, 'Signs across India']]) {
+    await p.goto(`${U}/reading/deva-${lesson}`); await p.getByRole('button', { name: 'Start reading' }).waitFor(); await p.getByText(title).first().waitFor()
+    await spelling(p); await spell(p); assert.equal(await p.locator('.bottom button.main').isDisabled(), false)
+  }
+})
+
 /** Chance that comes out the same each time for one [seed], so that a lesson can be opened again just as it was. */
 const seeded = (p, seed) => p.addInitScript(seed => { let a = seed; Math.random = () => (a = a * 48271 % 2147483647) / 2147483647 }, seed)
 

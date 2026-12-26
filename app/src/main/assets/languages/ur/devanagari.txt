@@ -33,3 +33,9 @@
 दर्द,درد,dard | उर्दू,اردو,urdu | शुक्रिया,شکریہ,shukriya | मिर्च,مرچ,mirch | प्रेम,پریم,prem | ट्रेन,ٹرین,tren | भाषा,بھاشا,bhaasha | कारण,کارن,kaaran | ज्ञान,گیان,gyaan | शिक्षा,شکشا,shiksha | कृपया,کرپیا,kripya | डॉक्टर,ڈاکٹر,daaktar
 # Reading the street | Names and signs you pass in Lucknow.
 हज़रतगंज,حضرت گنج,hazratganj | अमीनाबाद,امین آباد,ameenabad | चारबाग़,چار باغ,charbagh | गोमती नगर,گومتی نگر,gomti nagar | चिकनकारी,چکن کاری,chikankaari | बस अड्डा,بس اڈا,bas adda | टिकट घर,ٹکٹ گھر,tikat ghar | दवाख़ाना,دواخانہ,dawakhaana | पुलिस चौकी,پولیس چوکی,pulis chauki | शौचालय,شوچالیہ,shauchaalay | प्रवेश निषेध,پرویش نشیدھ,prawesh nishedh | खुला है,کھلا ہے,khula hai
+# The silent a inside a word | The short a often falls silent inside a word too. समझना is samajhna, but before a long vowel at the end it is samjha: समझा.
+समझना,سمجھنا,samajhna | समझा,سمجھا,samjha | पकड़ना,پکڑنا,pakadna | पकड़ा,پکڑا,pakda | निकलना,نکلنا,nikalna | निकला,نکلا,nikla | बदलना,بدلنا,badalna | बदला,بدلا,badla | लड़का,لڑکا,ladka | दरवाज़ा,دروازہ,darwaaza | जानवर,جانور,jaanwar | रखना,رکھنا,rakhna
+# Ah that sounds like eh | Next to ह, a short a often sounds like eh: कहना is kehna and बहन is behen.
+कहना,کہنا,kehna | रहना,رہنا,rehna | सहना,سہنا,sehna | बहन,بہن,behen | शहर,شہر,shehar | पहला,پہلا,pehla | महँगा,مہنگا,mehenga | महल,محل,mehel | ज़हर,زہر,zeher | शहद,شہد,shehad | लहर,لہر,leher | पहनना,پہننا,pehenna
+# Signs across India | Signs you meet in stations, on streets and at shops in many parts of India.
+मेट्रो स्टेशन,میٹرو اسٹیشن,metro steshan | रेलवे स्टेशन,ریلوے اسٹیشن,relwe steshan | बस स्टॉप,بس اسٹاپ,bas staap | राजीव चौक,راجیو چوک,raajeev chauk | बाहर जाने का रास्ता,باہر جانے کا راستہ,baahar jaane ka raasta | अंदर आने का रास्ता,اندر آنے کا راستہ,andar aane ka raasta | पूछताछ,پوچھ تاچھ,poochhtaachh | किराया,کرایہ,kiraaya | पीने का पानी,پینے کا پانی,peene ka paani | दवा की दुकान,دوا کی دکان,dawa ki dukaan | अस्पताल,اسپتال,aspataal | सावधान,ساودھان,saawdhaan

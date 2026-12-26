@@ -84,6 +84,16 @@ class ReadingTest {
         assertTrue(Reading.mixed(lessons, emptyMap(), emptyMap()).isEmpty())
     }
 
+    /** Finished lessons are saved by number, so new ones only go at the end. */
+    @Test fun spokenSoundsAndSignsFollowTheStreet() {
+        val l = content.lessons.getValue(Script.DEVANAGARI)
+        assertEquals(listOf("deva:11" to "Reading the street", "deva:12" to "The silent a inside a word", "deva:13" to "Ah that sounds like eh", "deva:14" to "Signs across India"), l.drop(11).map { it.id to it.title })
+        fun said(i: Int) = l[i].words.associate { it.hi to it.ro }
+        assertEquals("samajhna" to "samjha", said(12)["समझना"] to said(12)["समझा"])
+        assertEquals("kehna" to "behen", said(13)["कहना"] to said(13)["बहन"])
+        assertTrue(said(14).keys.containsAll(listOf("मेट्रो स्टेशन", "बाहर जाने का रास्ता", "पीने का पानी", "राजीव चौक", "दवा की दुकान", "किराया")))
+    }
+
     @Test fun whatYouReadDecidesWhatYouLearn() {
         val pureHi = Settings(spectrum = 0, readsHi = true)
         val urduLearnerReadingHi = Settings(spectrum = 3, readsHi = true)
