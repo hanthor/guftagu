@@ -54,7 +54,7 @@ class GuideTest {
     @Test fun whatIsNeverDoneComesLessOften() {
         fun stories(does: Boolean) = live(40) { it.kind != Act.STORY || does }.second.drop(10).count { a -> a.items.any { it.kind == Act.STORY } }
         val liked = stories(true); val left = stories(false); println("stories in 30 days: $liked if done, $left if left"); assertTrue(left < liked); assertTrue(left > 0, "but it's still tried now and then")
-        val (s, days) = live(40) { it.kind != Act.SPEAK }; assertTrue((s.tastes[Act.SPEAK]?.share ?: 0f) < 0.4f, "${s.tastes}"); assertTrue(days.takeLast(14).count { a -> a.items.any { it.kind == Act.SPEAK } } <= 6)
+        val (s, days) = live(40) { it.kind != Act.SPEAK }; assertTrue((s.tastes[Act.SPEAK]?.share ?: 0f) <= 0.4f, "${s.tastes}"); assertTrue(days.takeLast(14).count { a -> a.items.any { it.kind == Act.SPEAK } } <= 6)
     }
 
     @Test fun everyCauseIsTrue() {

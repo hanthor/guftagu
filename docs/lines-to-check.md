@@ -19,7 +19,7 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 Then run `python3 tools/library/linestocheck.py` to make this sheet again. The app's tests count and quote some of these lines, so change them in the same go:
 
-- **Removing a phrase.** `core/src/commonTest/kotlin/app/guftagu/RealTest.kt` wants at least 3 phrases in every set. Sets with no more than that now: `greet`, `again`, `end`. For such a set, put another phrase in its place or lower the number, though not below 2: the app leaves out a set with fewer.
+- **Removing a phrase.** `core/src/commonTest/kotlin/app/guftagu/RealTest.kt` wants at least 3 phrases in every set. Sets with no more than that now: `greet`, `again`, `end`, `you`. For such a set, put another phrase in its place or lower the number, though not below 2: the app leaves out a set with fewer.
 - **The set `no`.** `app/src/test/java/app/guftagu/RealTest.kt` counts its phrases, steps through them, and expects something said before the first.
 - **Removing a step or slip.** `core/src/commonTest/kotlin/app/guftagu/MakeTest.kt` and `app/src/test/java/app/guftagu/MakeTest.kt` expect 8 steps and 6 slips.
 - **Correcting.** Both `MakeTest.kt` files expect some of the lesson's wording, such as every "Say it" answer ending in "raha hoon" or "rahi hoon". The core `RealTest.kt` wants what was said before to end near where its phrase starts. `core/src/jvmTest/kotlin/app/guftagu/DictionaryTest.kt` wants nearly every Urdu word of the phrases and the lesson to be in the app's dictionary.
@@ -356,6 +356,41 @@ Recording xc1846150b7, "Which phone should I buy?", pack `uttar-pradesh` (Uttar 
 - Devanagari: ठीक है भाई, मुझे इंतज़ार रहेगा।
 - Roman: theek hai bhai, mujhe intezaar rahega.
 - English: All right, brother, I'll be waiting.
+- Verdict:
+
+### Saying "you": aap, tum, too (set `you`)
+
+#### Phrase 1
+
+Recording x7561e0000e, "Bridal make-up is too expensive", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Time: 78.35 to 80.29 seconds
+- Urdu: آپ کل تین بجے آ سکتی ہیں۔
+- Devanagari: आप कल तीन बजे आ सकती हैं।
+- Roman: aap kal teen baje aa sakti hain.
+- English: You can come at three tomorrow. (respectful aap)
+- Verdict:
+
+#### Phrase 2
+
+Recording xaae6ab06ce, "Pack it and keep it ready", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 4.67 to 8.29 seconds
+- Urdu: اور آگے بھی جب ضرورت ہو تو ہمیں موقع ضرور دینا۔
+- Devanagari: और आगे भी जब ज़रूरत हो तो हमें मौक़ा ज़रूर देना।
+- Roman: aur aage bhi jab zaroorat ho to humein mauqa zaroor dena.
+- English: And in future too, do give us the chance. (warm tum-level -na)
+- Verdict:
+
+#### Phrase 3
+
+Recording x37e10b8757, "Getting over my fear of water", pack `uttar-pradesh-hindi-2` (Uttar Pradesh)
+
+- Time: 33.95 to 40.07 seconds
+- Urdu: چاچا جی مجھے سکھاتے تھے، ایسا کرو، ایسا کرو، ایسا ہاتھ مارو، ایسا۔
+- Devanagari: चाचा जी मुझे सिखाते थे, ऐसा करो, ऐसा करो, ऐसा हाथ मारो, ऐसा।
+- Roman: chaacha ji mujhe sikhaate the, aisa karo, aisa karo, aisa haath maaro, aisa.
+- English: My uncle used to teach me: do this, do this, move your arms like this. (affectionate tum -o)
 - Verdict:
 
 ## Make chai

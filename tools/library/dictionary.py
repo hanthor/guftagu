@@ -548,10 +548,67 @@ def sample(path, folder, n, seed=7):
     for w in random.Random(seed).sample(words, n):
         r = book.find(*w); print(w[0], w[1], '→', f'{r[0][1]} | ' + ' '.join(r[0][3][r[1]][:1]) + ': ' + '; '.join(r[0][3][r[1]][1:4]) if r else 'NOTHING')
 
+def export_ours(path, out_path):
+    """Export all unchecked ('*' / ours) entries from words.tsv to a reviewable TSV sheet."""
+    count = 0
+    rows = ['# ur\thi\tro\tpos_and_glosses\tstatus(ok/fix)\tnotes']
+    with open(path, encoding='utf8') as fh:
+        for line in fh:
+            if not line.strip() or line.startswith('#'):
+                continue
+            cols = line.rstrip('\n').split('\t')
+            if len(cols) < 4:
+                continue
+            if any(p.split('~')[0].split('#')[0].startswith('*') for p in cols[3].split('|')):
+                pos_gloss = cols[3].split('~')[0]
+                rows.append(f'{cols[0]}\t{cols[1]}\t{cols[2]}\t{pos_gloss}\t\t')
+                count += 1
+    with open(out_path, 'w', encoding='utf8') as out:
+        out.write('\n'.join(rows) + '\n')
+    print(f'Exported {count} unchecked (*) entries to {out_path}')
+
+def import_ours(words_path, review_path):
+    """Strip '*' from words.tsv entries marked ok/verified in the review sheet."""
+    approved = set()
+    with open(review_path, encoding='utf8') as rf:
+        for line in rf:
+            if not line.strip() or line.startswith('#'):
+                continue
+            cols = line.rstrip('\n').split('\t')
+            if len(cols) >= 5 and cols[4].strip().lower() in ('ok', 'verified', 'yes', 'done'):
+                approved.add((cols[0], cols[1]))
+    changed = 0
+    out_lines = []
+    with open(words_path, encoding='utf8') as wf:
+        for line in wf:
+            if not line.strip() or line.startswith('#'):
+                out_lines.append(line)
+                continue
+            cols = line.rstrip('\n').split('\t')
+            if len(cols) >= 4 and (cols[0], cols[1]) in approved:
+                new_parts = []
+                was_ours = False
+                for p in cols[3].split('|'):
+                    if p.startswith('*'):
+                        p = p[1:]
+                        was_ours = True
+                    new_parts.append(p)
+                if was_ours:
+                    cols[3] = '|'.join(new_parts)
+                    changed += 1
+                out_lines.append('\t'.join(cols) + '\n')
+            else:
+                out_lines.append(line)
+    with open(words_path, 'w', encoding='utf8') as wf:
+        wf.writelines(out_lines)
+    print(f'Verified and stripped * from {changed} entries in {words_path}')
+
 if __name__ == '__main__':
     what, *rest = sys.argv[1:] or ['']
     if what == 'build': build(*rest)
     elif what == 'check': check(*rest)
     elif what == 'finds': finds(*rest)
     elif what == 'sample': sample(rest[0], rest[1], *map(int, rest[2:]))
+    elif what == 'export-ours': export_ours(*rest)
+    elif what == 'import-ours': import_ours(*rest)
     else: sys.exit(__doc__)

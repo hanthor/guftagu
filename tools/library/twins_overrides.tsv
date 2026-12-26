@@ -572,3 +572,65 @@ welcome_seat	विराजिए:0,तशरीफ़ रखिए:3,बैठ
 excuse_me	क्षमा कीजिए:1,माफ़ कीजिए:2
 please	कृपया:1,ज़रा:2,बराह-ए-करम:4
 good_bye	अलविदा:3,फिर मिलेंगे:2,नमस्ते:1
+
+# --- 3-way Hindi–Urdu–Hinglish urban everyday clusters (#193) ---
+busy_hinglish	व्यस्त:1,मसरूफ़:3,बिज़ी:2
+wait_hinglish	प्रतीक्षा:0,इंतज़ार:2,वेट:2
+try_hinglish	प्रयास:1,कोशिश:2,ट्राई:2
+confirm_hinglish	पुष्टि:0,तस्दीक़:3,कन्फ़र्म:2
+problem_hinglish	समस्या:1,मसला:2,दिक्क़त:2,प्रॉब्लम:2
+time_hinglish	समय:1,वक़्त:2,टाइम:2
+cancel_hinglish	रद्द:2,मंसूख़:4,कैंसिल:2
+adjust_hinglish	समायोजन:0,एडजस्ट:2,ताअवुन:4
+left_dir	बाएँ:2,लेफ़्ट:2
+right_dir	दाएँ:2,राइट:2
+payment_hinglish	भुगतान:1,अदायगी:3,पेमेंट:2
+location_hinglish	स्थान:1,जगह:2,लोकेशन:2
+office_hinglish	कार्यालय:0,दफ़्तर:2,ऑफ़िस:2
+meeting_hinglish	बैठक:1,मीटिंग:2,इजलास:4
+order_hinglish	आदेश:1,हुक्म:3,ऑर्डर:2
+message_hinglish	संदेश:1,पैग़ाम:3,मैसेज:2
+call_hinglish	फ़ोन:2,कॉल:2
+discount_hinglish	छूट:1,रियायत:3,डिस्काउंट:2
+delivery_hinglish	वितरण:0,डिलीवरी:2
+quality_hinglish	गुणवत्ता:0,मेयार:3,क्वालिटी:2
+free_hinglish	खाली:2,फ़ारिग़:3,फ़्री:2
+ready_hinglish	तैयार:2,रेडी:2
+plan_hinglish	योजना:1,मंसूबा:3,प्लान:2
+idea_hinglish	विचार:1,ख़याल:2,आइडिया:2
+check_hinglish	जाँच:1,चेक:2
+start_hinglish	आरंभ:0,शुरू:2,स्टार्ट:2
+close_hinglish	बंद:2,क्लोज़:2
+open_hinglish	खुला:2,ओपन:2
+family_hinglish	परिवार:1,ख़ानदान:3,फ़ैमिली:2
+room_hinglish	कक्ष:0,कमरा:2,रूम:2
+kitchen_hinglish	रसोई:2,बावर्चीख़ाना:3,किचन:2
+share_hinglish	साझा:1,हिस्सा:2,शेयर:2
+change_hinglish	बदलाव:2,तब्दीली:3,चेंज:2
+clean_hinglish	स्वच्छ:0,साफ़:2,क्लीन:2
+repair_hinglish	मरम्मत:2,रिपेयर:2
+price_hinglish	मूल्य:0,दाम:2,क़ीमत:2,प्राइस:2,रेट:2
+bill_hinglish	विधेयक:0,बिल:2
+cash_hinglish	नक़द:2,कैश:2
+shopping_hinglish	ख़रीदारी:2,शॉपिंग:2
+hospital_hinglish	चिकित्सालय:0,अस्पताल:2,हॉस्पिटल:2
+doctor_hinglish	चिकित्सक:0,डॉक्टर:2,तबीब:4
+medicine_hinglish	औषधि:0,दवाई:2,दवा:2
+ticket_hinglish	टिकट:2,प्रवेश पत्र:0
+help_hinglish	सहायता:1,मदद:2,हेल्प:2
+thanks_hinglish	धन्यवाद:1,शुक्रिया:2,थैंक्स:2
+sorry_hinglish	क्षमा:1,माफ़ी:2,सॉरी:2
+mistake_hinglish	त्रुटि:0,ग़लती:2,मिस्टेक:2
+answer_hinglish	उत्तर:1,जवाब:2,आंसर:2
+question_hinglish	प्रश्न:1,सवाल:2,क्वेश्चन:2
+reason_hinglish	कारण:1,वजह:2,रीज़न:2
+chance_hinglish	अवसर:1,मौक़ा:2,चांस:2
+news_hinglish	समाचार:1,ख़बर:2,न्यूज़:2
+trip_hinglish	यात्रा:1,सफ़र:2,ट्रिप:2
+gift_hinglish	उपहार:1,तोहफ़ा:2,गिफ़्ट:2
+job_hinglish	नौकरी:2,रोज़गार:2,जॉब:2
+rent_hinglish	किराया:2,भाड़ा:2,रेंट:2
+number_hinglish	संख्या:0,अदद:3,नंबर:2
+color_hinglish	रंग:2,कलर:2
+address_hinglish	पता:2,एड्रेस:2
+use_hinglish	उपयोग:1,इस्तेमाल:2,यूज़:2

@@ -2,8 +2,16 @@ package app.guftagu
 
 import kotlin.random.Random
 
-/** One page of a picture book, read aloud from [start] to [end] seconds. [picture] is its number in the book. A page is [asked] about only if no other picture would fit what it says, and [beside] may stand among the wrong answers. */
-data class Leaf(val start: Float, val end: Float, val picture: String, val asked: Boolean, val beside: Boolean, val line: Line)
+/** One page of a picture book, read aloud from [start] to [end] seconds. [picture] is its number in the book. A page is [asked] about only if no other picture would fit what it says, and [beside] may stand among the wrong answers. [hiLine] is an optional everyday Hindustani/Hindi variant for learners at spectrum 0..2 outside Lucknow/Pakistan. */
+data class Leaf(val start: Float, val end: Float, val picture: String, val asked: Boolean, val beside: Boolean, val line: Line, val hiLine: Line? = null) {
+    /** Returns the register-appropriate line, preserving the Urdu/Lucknowi original at spectrum 3..4 or Lucknow/Pakistan focus. */
+    fun lineFor(spectrum: Int, place: String = ""): Line =
+        if (spectrum <= 2 && place !in URDU_PLACES && hiLine != null) hiLine else line
+
+    companion object {
+        val URDU_PLACES = setOf("Lucknow", "Pakistan")
+    }
+}
 
 /** A picture book read by a person, to look at and listen to before knowing much. [leaves] begins with its title. */
 data class Book(val id: String, val title: String, val ur: String, val sub: String, val writer: String, val artist: String, val licence: String, val url: String, val leaves: List<Leaf>) {
@@ -12,6 +20,12 @@ data class Book(val id: String, val title: String, val ur: String, val sub: Stri
     val cover get() = picture(leaves[0])
     /** Where [leaf]'s picture is among the assets. */
     fun picture(leaf: Leaf) = "books/$id-${leaf.picture}.jpg"
+    /** True when the book has everyday Hindustani/Hindi variant lines active for [spectrum] and [place]. */
+    fun hasHindiVariant(spectrum: Int, place: String = ""): Boolean =
+        spectrum <= 2 && place !in Leaf.URDU_PLACES && leaves.any { it.hiLine != null }
+    /** Recording id to check for optional Hindi-voiced narration, falling back to [clip.id]. */
+    fun audioId(spectrum: Int, place: String = ""): String =
+        if (hasHindiVariant(spectrum, place)) "book-$id-hi" else clip.id
 
     /** Pages to know again by ear, each among pictures of the same book, so that the words and not the style give it away. */
     fun rounds(luck: Random): List<Round> = leaves.filter { it.asked }.shuffled(luck).take(ROUNDS).map { l ->
@@ -26,9 +40,19 @@ data class Book(val id: String, val title: String, val ur: String, val sub: Stri
     companion object {
         const val ROUNDS = 5
         /** [times] say when each word is said. */
-        fun read(text: String, times: String) = Content.blocks(text).map { (h, body) -> val by = Content.cells(body.first { it[0] == '@' }.drop(1))
-                Book(h[0], h[2], h[3], h[4], by[0], by[1], by[2], by[3], body.filter { it[0] == '=' }.map { l -> val p = Content.cells(l.drop(1)); val mark = p[2].drop(2)
-                    Leaf(p[0].toFloat(), p[1].toFloat(), p[2].take(2), mark == "+", mark.isNotEmpty(), Content.line(p.drop(3))) }) }
+        fun read(text: String, times: String) = Content.blocks(text).map { (h, body) ->
+                val by = Content.cells(body.first { it[0] == '@' }.drop(1))
+                val leaves = mutableListOf<Leaf>()
+                for (l in body) {
+                    if (l[0] == '=') {
+                        val p = Content.cells(l.drop(1)); val mark = p[2].drop(2)
+                        leaves += Leaf(p[0].toFloat(), p[1].toFloat(), p[2].take(2), mark == "+", mark.isNotEmpty(), Content.line(p.drop(3)))
+                    } else if (l[0] == '~' && leaves.isNotEmpty()) {
+                        leaves[leaves.lastIndex] = leaves.last().copy(hiLine = Content.line(Content.cells(l.drop(1))))
+                    }
+                }
+                Book(h[0], h[2], h[3], h[4], by[0], by[1], by[2], by[3], leaves)
+            }
             .let { all -> val clips = Times.add(all.map { it.clip }, times); all.onEachIndexed { i, b -> b.clip = clips[i] } }
     }
 }

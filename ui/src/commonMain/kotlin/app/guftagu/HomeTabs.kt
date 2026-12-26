@@ -321,7 +321,12 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         val hi = set.hindiFirst
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr(if (hi) "Namaste!" else "Aadaab!"), style = MaterialTheme.typography.headlineMedium)
+                val greet = when {
+                    env.settings.place == "Pakistan" -> "Assalaam-o-Alaikum!"
+                    hi -> "Namaste!"
+                    else -> "Aadaab!"
+                }
+                Text(tr(greet), style = MaterialTheme.typography.headlineMedium)
                 val n = s.streak()
                 Quiet(when { n == 0 -> "Fifteen minutes today is plenty."; n == 1 -> "1 day in a row"; else -> tr("%d days in a row", n) })
             }
