@@ -16,7 +16,7 @@ datasets/tokens or native speaker review).
 
 | Priority | Archetype / Lint | Phase | Current Status | Owner | Target Milestone |
 | --- | --- | --- | --- | --- | --- |
-| P0 | `phonemic_acuity` | 1B | Missing | `code` + `content` | Wave 5 |
+| P0 | `phonemic_acuity` | 1B | Built (Wave 5) | `code` + `content` | Wave 5 |
 | P0 | `photos_pronouns_si` | 1B | Missing | `code` + `content` | Wave 5 |
 | P0 | `clarifying_recording_2b` | 2B | Spec-only | `code` | Wave 6 |
 | P1 | `bridge_stories_3a` | 3A | Missing | `content` + `code` | Wave 6 |
