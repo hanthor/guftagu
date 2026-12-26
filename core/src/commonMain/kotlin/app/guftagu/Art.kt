@@ -18,11 +18,18 @@ class Art(text: String) {
         /** Which drawing stands for what in the Library, as "kind:id". Themes have drawings of their own names. */
         private val FOR = mapOf(
             "talk:mehmaan" to "welcome", "talk:bazaar" to "bazaar", "talk:doctor" to "health", "talk:train" to "farewell", "talk:makaan" to "home", "talk:dost" to "friends", "talk:rukhsat" to "leaving",
+            "talk:upi_shop" to "bazaar", "talk:cab_delivery" to "taxi", "talk:office_flat" to "friends",
+            "talk:karachi_chai" to "chai", "talk:lahore_riksha" to "taxi",
             "talk:chai_shop" to "chai", "talk:parichay" to "welcome", "talk:tyohar" to "leaving",
             "story:nawab" to "farewell", "story:barish" to "rain", "story:chaay" to "chai", "story:bhool" to "city", "story:khat" to "letter", "story:zaban" to "language",
             "story:banaras" to "nature", "story:patr" to "letter", "story:birbal" to "food",
+            "story:br_hare" to "nature", "story:br_wolf" to "nature", "story:br_lion" to "friends", "story:br_fox" to "food",
+            "story:br_crow" to "rain", "story:br_bears" to "home", "story:br_ant" to "food", "story:br_cinder" to "stories",
             "deck:survival" to "welcome", "deck:tehzeeb" to "welcome", "deck:connect" to "talks", "deck:grammar" to "words", "deck:idioms" to "phrases", "deck:opinion" to "opinion", "deck:feelings" to "friends", "deck:shehar" to "taxi", "deck:register" to "language", "deck:poetry" to "poetry",
             "deck:shishtachar" to "welcome", "deck:hindi_register" to "language", "deck:dohe" to "poetry",
+            "deck:daily" to "home", "deck:kitchen" to "food", "deck:shopping" to "bazaar", "deck:travel" to "taxi", "deck:health_care" to "health",
+            "deck:work_tech" to "calls", "deck:storytelling" to "stories", "deck:verbs_flow" to "words", "deck:fillers" to "talks",
+            "deck:family_life" to "friends", "deck:society" to "opinion", "deck:pak_daily" to "chai", "deck:hindi_daily" to "nature",
             "show:storyjam" to "stories", "show:qissa" to "city", "show:taxi" to "taxi", "show:hyderabadi" to "talks", "show:qalai" to "chai", "show:jyoti" to "home", "show:nawab" to "welcome", "show:urdunama" to "poetry", "show:duniya" to "voices", "show:vivechana" to "speaking",
             "show:urdubagh" to "letter", "show:humtv" to "friends", "show:karachi" to "other", "show:teacher" to "words", "show:lyricist" to "language", "show:shabana" to "opinion",
             "show:dinbhar" to "voices", "show:puliyabaazi" to "opinion", "show:neelesh" to "stories", "show:kahanisuno" to "stories",

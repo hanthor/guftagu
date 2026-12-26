@@ -69,6 +69,8 @@ data class Settings(
     val learnUr: Boolean? = null,
 ) {
     val roman get() = showRo && !urduOnly
+    /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
+    val noEnglish: Boolean get() = urduOnly
     /** Effective Hindi–Urdu spectrum stop (0..4). */
     val effectiveSpectrum: Int get() = if (spectrum in 0..4) spectrum else Spectrum.fromLean(lean).stop
     /** Whether Devanagari, Hindi wording, and hi-IN ASR lead. */
@@ -96,6 +98,15 @@ data class Settings(
     /** In No-English mode, whether the app itself speaks in Devanagari. */
     val appInHi get() = showHi && (readsHi || !readsUr)
 
+    val pakistani get() = place == Places.PAKISTAN
+
+    /** Chooses the place to hear most. Pakistan with Urdu leading reads with the Urdu voice, so that it is Pakistani Urdu that is heard. */
+    fun withPlace(p: String) = copy(place = p, voice = when {
+        p == Places.PAKISTAN && !hindiFirst -> "ur"
+        pakistani && effectiveSpectrum == 3 -> "auto"
+        else -> voice
+    })
+
     /** Moves the five-stop Hindi–Urdu slider and keeps legacy [lean], scripts, and reading targets aligned. */
     fun withSpectrum(stop: Int): Settings {
         val s = stop.coerceIn(0, 4)
@@ -104,7 +115,7 @@ data class Settings(
             0 -> copy(spectrum = 0, lean = sp.lean, showHi = true, showUr = false, learnHi = !readsHi, learnUr = false, voice = "auto")
             1 -> copy(spectrum = 1, lean = sp.lean, showHi = true, showUr = readsUr, learnHi = !readsHi, learnUr = false, voice = "auto")
             2 -> copy(spectrum = 2, lean = sp.lean, showHi = true, showUr = readsUr || showUr, learnHi = !readsHi, learnUr = learnUr ?: false, voice = "auto")
-            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = "auto")
+            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = if (pakistani) "ur" else "auto")
             else -> copy(spectrum = 4, lean = sp.lean, showUr = true, showHi = readsHi, learnUr = !readsUr, learnHi = false, voice = "ur")
         }
     }
@@ -208,10 +219,31 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Keeps a word. One already kept stays as it is. */
     fun keep(k: Kept) { if (k.id.length > 2 && k.id !in kept) { kept[k.id] = k; save() } }
     /** Forgets a word and how well it was known. */
-    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); save() }
+    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); finished.remove("easy2:$id"); finished.remove("easy3:$id"); save() }
     /** The day the learner called a kept word easy on their track, if they have; see [Track]. */
     fun easy(id: String) = finished["easy:$id"]
-    fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
+    fun easySecond(id: String) = finished["easy2:$id"]
+    fun easyThird(id: String) = finished["easy3:$id"]
+    fun easyTier(id: String): Int = when {
+        "easy3:$id" in finished -> 3
+        "easy2:$id" in finished -> 2
+        "easy:$id" in finished -> 1
+        else -> 0
+    }
+    fun easy(id: String, yes: Boolean) {
+        if (yes) {
+            when {
+                "easy:$id" !in finished -> finished["easy:$id"] = today()
+                "easy2:$id" !in finished -> finished["easy2:$id"] = today()
+                else -> finished["easy3:$id"] = today()
+            }
+        } else {
+            finished.remove("easy:$id")
+            finished.remove("easy2:$id")
+            finished.remove("easy3:$id")
+        }
+        save()
+    }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
     /** What was searched for, once it led somewhere. */
     fun seek(words: String) { val w = words.trim(); if (w.isNotEmpty() && sought.firstOrNull() != w) { sought = (listOf(w) + (sought - w)).take(8); save() } }
@@ -332,6 +364,58 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
+
+    /**
+     * Merges another device's backup into this store without overwriting current settings or losing progress.
+     * Throws, leaving current progress untouched, if [json] can't be read.
+     */
+    fun merge(json: String) {
+        val other = Store(null, today) {}
+        other.load(json)
+        other.memory.forEach { (k, m) ->
+            val cur = memory[k]
+            if (cur == null || m.last > cur.last || (m.last == cur.last && m.reps > cur.reps)) memory[k] = m
+        }
+        other.days.forEach { (d, l) ->
+            val cur = days[d]
+            days[d] = if (cur == null) l else DayLog(
+                maxOf(cur.reviews, l.reviews),
+                maxOf(cur.passed, l.passed),
+                maxOf(cur.fresh, l.fresh),
+                maxOf(cur.seconds, l.seconds),
+                cur.done + l.done,
+            )
+        }
+        other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
+        other.scriptMisses.forEach { (k, n) -> scriptMisses[k] = maxOf(scriptMisses[k] ?: 0, n) }
+        other.heard.forEach { (k, h) -> if (k !in heard) heard[k] = h }
+        other.kept.forEach { (k, v) -> if (k !in kept) kept[k] = v }
+        other.told.forEach { (id, t) -> if (id !in told) told[id] = t }
+        other.talks.forEach { (id, t) -> if (id !in talks) talks[id] = t }
+        other.scenes.forEach { (id, s) -> if (id !in scenes) scenes[id] = s }
+        other.words.forEach { (w, k) ->
+            val cur = words[w]
+            if (cur == null || k.last > cur.last || (k.last == cur.last && k.met > cur.met)) words[w] = k
+        }
+        if (other.words.isNotEmpty()) lexicon++
+        looked = (looked + other.looked).distinct().take(40)
+        sought = (sought + other.sought).distinct().take(40)
+        save()
+    }
+
+    /** Exports saved words as RFC-4180 CSV suitable for Anki or spreadsheets. */
+    fun exportWordsCsv(): String = buildString {
+        fun esc(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
+        append("urdu,devanagari,roman,english,context_ur,context_hi,context_ro,context_en,own_sentence,day_saved\n")
+        kept.values.sortedWith(compareBy({ it.day }, { it.id })).forEach { k ->
+            val row = listOf(
+                k.word.ur, k.word.hi, k.word.ro, k.meaning.ifBlank { k.word.en },
+                k.line.ur, k.line.hi, k.line.ro, k.line.en,
+                k.own?.text.orEmpty(), k.day.toString(),
+            )
+            append(row.joinToString(",", transform = ::esc)).append('\n')
+        }
+    }
 
     private fun load(json: String) {
         val o = Json.parseToJsonElement(json).jsonObject

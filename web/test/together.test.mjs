@@ -1,0 +1,41 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { IPHONE, person, speaks, latin, begin, U } from './people.mjs'
+
+const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
+
+test('together mode runs with By ear (no reading) TTS and saves completion', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
+  await p.getByRole('link', { name: /Practise with someone/ }).click()
+  await p.waitForURL('**/together')
+  await p.getByLabel(/By ear \(no reading\)/).check()
+  await p.getByLabel(/Starting from zero/).check()
+  await p.getByLabel(/Listening-only start/).check()
+  await p.getByRole('button', { name: 'Start' }).click()
+  await p.getByRole('heading', { name: 'For the helper' }).waitFor()
+  await p.waitForFunction(() => window.said.length >= 1)
+  assert.equal(await p.getByRole('heading', { name: 'For you' }).count(), 0, 'learner cue hidden in By ear mode')
+  await p.getByRole('button', { name: 'Show the words' }).click()
+  await p.getByRole('heading', { name: 'For you' }).waitFor()
+  while (await p.getByRole('heading', { name: 'Session done' }).count() === 0) {
+    const knew = p.getByRole('button', { name: 'Knew it' })
+    if (await knew.count()) await knew.click()
+    else await p.getByRole('button', { name: 'Next' }).click()
+  }
+  const done = await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).finished.together)
+  assert.ok(done > 0, 'together completion saved')
+})
+
+test('together mode has no Latin text in Hindi-only No English mode', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await p.goto(U)
+  await p.getByRole('button', { name: 'हिन्दी', exact: true }).click()
+  await p.locator('.pick').nth(2).click()
+  await p.locator('.bottom button').click()
+  await p.waitForURL('**/r/*')
+  await p.goto(U + '/together')
+  await p.getByRole('button', { name: 'शुरू कीजिए' }).waitFor()
+  assert.deepEqual(await latin(p), [], 'together setup screen has no Latin')
+  await p.getByRole('button', { name: 'शुरू कीजिए' }).click()
+  await p.locator('.bottom button').first().waitFor()
+  assert.deepEqual(await latin(p), [], 'together active step has no Latin')
+})

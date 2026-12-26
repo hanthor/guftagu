@@ -44,8 +44,8 @@ object Queue {
     /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. When [phase] is set (2..6), filters by phase and [spectrum]. */
     fun newPhrases(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, unit: String = "", level: Int = 0, phase: Int = 0, spectrum: Int = -1): List<Phrase> {
         fun fits(p: Phrase): Boolean {
-            if (phase in 1..6 && Curriculum.phrasePhase(p, content.common) > phase) return false
-            if (spectrum in 0..4 && spectrum !in Curriculum.phraseRegister(p.deck)) return false
+            if (phase in 1..6 && Curriculum.phrasePhase(p, content.common, content.metadata) > phase) return false
+            if (spectrum in 0..4 && spectrum !in Curriculum.phraseRegister(p.deck, content.metadata)) return false
             return true
         }
         fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory && fits(it) }

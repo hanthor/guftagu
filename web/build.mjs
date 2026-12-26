@@ -16,7 +16,7 @@ const html = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 
 const CORE = join(TOP, 'core/build/compileSync/js/main/productionExecutable/kotlin/guftagu-core.mjs')
 if (!existsSync(CORE)) die('Build the shared code first: gradle :core:compileProductionExecutableKotlinJs')
-rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'story', 'talk', 'reading', 'book', 'audio']) mkdirSync(join(OUT, d), { recursive: true })
+rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'story', 'talk', 'reading', 'book', 'strip', 'phonemes', 'si', 'silent', 'audio']) mkdirSync(join(OUT, d), { recursive: true })
 /** Writes a file under a name that changes with its content, so that browsers can keep it for good. */
 const A = {}
 function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).slice(0, 10)}.${ext}`; writeFileSync(join(OUT, p), data); A[key] = p; return p }
@@ -50,7 +50,7 @@ for (const p of JSON.parse(readFileSync(join(TOP, 'library/catalog.json'))).pack
   index.push(`%${p.id}|${p.title}|${about.changes?.includes('Urdu script made by machine') ? 'hindi' : 'urdu'}`)
   const timed = join(ASSETS, `times/${p.id}.txt`), times = existsSync(timed) ? beats(readFileSync(timed, 'utf8')) : {}
   const blocks = new Map(text.split(/^(?=#)/m).filter(b => b.trim()).map(b => [b.slice(1).split('|')[0].trim(), b.trimEnd() + '\n']))
-  for (const l of lines(text, common, pace, i => files[`${i}.ogg`]().length)) {
+  for (const l of lines(text, common, pace, i => files[`${i}.ogg`]().length, asset('readings.txt'))) {
     const id = l.slice(1).split('|')[0]; if (!/^\w{1,40}$/.test(id)) die(`Bad id: ${id}`); if (leave.has(id)) continue
     index.push(l); texts.set(id, blocks.get(id)); spoken.set(id, times[id] || ''); topics.set(id, l.split('|')[3]); writeFileSync(join(OUT, `audio/${id}.ogg`), files[`${id}.ogg`]())
   }
@@ -66,19 +66,22 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['language', 'voices', 'common', 'readings', 'doubts', 'course', 'times', 'watch', 'metadata'].map(f => [f + '.txt', asset(f + '.txt')]))
 // How each downloaded recording is spoken is in the index already.
 content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])).join('\n')
-put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv') + '\f' + asset('dictionary/twins.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)
-const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.tales(asset('tales.txt')); web.shelf(shelf)
+put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv') + '\f' + asset('dictionary/twins.tsv')); put('phrases', 'txt', asset('phrases.txt')); put('dialogues', 'txt', asset('dialogues.txt')); const lessonText = asset('devanagari.txt') + '\f' + asset('script.txt'); put('lessons', 'txt', lessonText); put('stories', 'txt', asset('stories.txt')); put('bridge', 'txt', asset('bridge.txt')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf); put('strips', 'txt', asset('strips.txt')); put('phonemes', 'txt', asset('phonemes.txt')); put('si', 'txt', asset('structured_input.txt')); put('silent_videos', 'txt', asset('silent_videos.txt')); put('life_prompts', 'txt', asset('life_prompts.txt')); put('rounds', 'txt', asset('rounds.txt')); put('shows', 'txt', asset('shows.txt'))
+const web = new Web(n => content[n] || '', index.join('\n'), titles, null, () => 0, () => {}); web.loadPhrases(asset('phrases.txt')); web.loadTalks(asset('dialogues.txt')); web.loadLessons(asset('devanagari.txt'), asset('script.txt')); web.loadStories(asset('stories.txt')); web.loadBridge(asset('bridge.txt')); web.tales(asset('tales.txt')); web.shelf(shelf); web.loadStrips(asset('strips.txt')); web.loadPhonemes(asset('phonemes.txt')); web.loadSi(asset('structured_input.txt')); web.loadSilentVideos(asset('silent_videos.txt')); web.loadLifePrompts(asset('life_prompts.txt')); web.loadRounds(asset('rounds.txt')); web.loadShows(asset('shows.txt'))
 // The app's drawings, and the covers of the longer stories.
-const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.longer(), ...web.fables(), ...web.talks()]
-for (const p of new Set(['stories', 'talks', ...told.map(c => c.pic)])) PICS[p] = p.startsWith('cover-') ? put(p, 'jpg', readFileSync(join(ASSETS, `covers/${p.slice(6)}.jpg`))) : put('art-' + p, 'svg', drawn[p])
+const PICS = {}, drawn = drawings(asset('art.txt')), told = [...web.stories(), ...web.bridge(), ...web.longer(), ...web.fables(), ...web.talks()]
+for (const p of new Set(['stories', 'talks', ...Object.keys(drawn), ...told.map(c => c.pic)])) PICS[p] = p.startsWith('cover-') ? put(p, 'jpg', readFileSync(join(ASSETS, `covers/${p.slice(6)}.jpg`))) : put('art-' + p, 'svg', drawn[p])
 
 // The pictures of the picture books, in a folder named for what is in it, and their voices.
 const leaves = readdirSync(join(ASSETS, 'books')).sort(), BOOKS = `/a/books-${sha(Buffer.concat(leaves.map(f => readFileSync(join(ASSETS, 'books', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, BOOKS)); for (const f of leaves) copyFileSync(join(ASSETS, 'books', f), join(OUT, BOOKS, f))
 for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`), join(OUT, `audio/book-${c.id}.ogg`))
+// The 48 pictures of the Everyday situations strips (#198).
+const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
+mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
 
 // ---- Styles, fonts and scripts.
 let css = src('app.css')
@@ -90,13 +93,15 @@ const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') &
 export const said = code => [...code.matchAll(/\b(?:tr|k|quiet)\((?:[^'"()]*\? ?)?(?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)")(?: : (?:'((?:[^'\\]|\\.)+)'|"((?:[^"\\]|\\.)+)"))?/g)].flatMap(m => m.slice(1).filter(Boolean)).map(s => s.replace(/\\'/g, "'"))
 const app = src('app.js'), early = app.slice(app.indexOf('// ---- The two questions'), app.indexOf('// ---- Home.')) + app.slice(app.indexOf('const CANT'), app.indexOf('const cant'))
 const EARLY = Object.fromEntries([...said(early), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))].filter(k => word.has(k)).map(k => [k, word.get(k)]))
-const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'tales', 'books']
+const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'dict', 'phrases', 'dialogues', 'lessons', 'stories', 'bridge', 'tales', 'books', 'strips', 'phonemes', 'si', 'silent_videos', 'life_prompts', 'rounds', 'shows']
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
+put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
-const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all' && k !== 'dict' && !/^(art|cover)-/.test(k)).map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
+const firstFiles = [...Object.entries(A).filter(([k]) => k !== 'all' && k !== 'dict' && k !== 'studio' && k !== 'sketches' && k !== 'life_prompts' && !/^(art|cover)-/.test(k)).map(([, p]) => p), '/a/icon.svg', '/a/icon-180.png', '/a/icon-192.png', '/manifest.webmanifest']
 
 // ---- One page for each address, all alike but for what a shared link shows.
 const shell = src('index.html')
@@ -110,9 +115,20 @@ page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'G
 page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Settings · Guftagu', ABOUT); page('words.html', '/words', 'My words · Guftagu', ABOUT); page('recall.html', '/recall', 'Recall · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
+page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')
+page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
+page('studio.html', '/studio', 'Private recording studio · Guftagu', 'Record or import private stories with short word clips, stored only in this browser.', 'Private recording studio')
+page('sketches.html', '/sketches', 'Sketch a life story · Guftagu', 'Draw scenes, story frames, or a quick map while recording a personal story, stored only in this browser.', 'Sketch a life story')
+page('phonemes.html', '/phonemes', 'Train your ear · Guftagu', 'Tell tricky Hindi and Urdu sounds apart by ear.', 'Train your ear')
+for (const p of web.phonemes()) page(`phonemes/${p.id}.html`, `/phonemes/${p.id}`, `${p.title} · Guftagu`, `${p.cue} Minimal-pair ear training in Hindi and Urdu.`, p.title)
+page('si.html', '/si', 'Listen and point · Guftagu', 'Hear a sentence and tap the matching picture before seeing the words.', 'Listen and point')
+for (const s of web.siSets()) page(`si/${s.id}.html`, `/si/${s.id}`, `${s.title} · Guftagu`, `${s.sub} Comprehension-first listening in Hindi and Urdu.`, s.title)
+page('silent.html', '/silent', 'Wordless shorts to narrate · Guftagu', 'Watch CC-BY wordless animated shorts and narrate what happens.', 'Wordless shorts to narrate')
+for (const v of web.silentVideos()) page(`silent/${v.id}.html`, `/silent/${v.id}`, `${v.title} · Guftagu`, `${v.sub} Wordless animated short for live narration.`, v.title)
 page('stories.html', '/stories', 'Stories · Guftagu', 'Short stories in everyday Hindi and Urdu, to hear and to read. Tap any word for its meaning.', 'Stories'); page('talks.html', '/talks', 'Conversations · Guftagu', 'Take one side of a conversation in Hindi and Urdu, and see how your reply compares.', 'Conversations')
 for (const c of told) page(`${c.kind}/${c.id}.html`, `/${c.kind}/${c.id}`, `${c.title} · Guftagu`, `${c.sub.replace(/[.]$/, '')}. ${c.kind === 'story' ? 'A story to hear and read in Hindi and Urdu, with any word a tap away from its meaning.' : 'A conversation in Hindi and Urdu, in which you take one side.'}`, c.title)
 for (const c of web.books()) page(`book/${c.id}.html`, `/book/${c.id}`, `${c.title} · Guftagu`, `${c.sub}. A picture book read aloud in Hindi and Urdu, for beginners.`, c.title)
+for (const c of web.strips()) page(`strip/${c.id}.html`, `/strip/${c.id}`, `${c.title} · Guftagu`, `${c.sub}. A 4-panel picture situation in everyday Hindi and Urdu, for beginners.`, c.title)
 page('watching.html', '/watching', 'Videos for beginners · Guftagu', 'Slow talk in Hindi and Urdu about what you can see, made for learners by people on YouTube.', 'Videos for beginners')
 page('reading.html', '/reading', 'Reading · Guftagu', 'Learn to read Hindi and Urdu, a few letters at a time, starting from words you know by ear.', 'Reading')
 for (const s of ['deva', 'script']) page(`reading/lines-${s}.html`, `/reading/lines-${s}`, 'Read whole lines · Guftagu', 'Read a few whole lines aloud, then again, a little smoother.', 'Read whole lines')

@@ -70,8 +70,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun export() = store.export()
     /** Replaces everything with a backup, the Android app's or this one's. Throws if it can't be read. */
     fun restore(json: String) = store.restore(json)
+    fun merge(json: String) = store.merge(json)
+    fun exportWordsCsv() = store.exportWordsCsv()
     fun streak() = store.streak()
     fun heard() = store.finished.keys.count { it.startsWith("clip:") }
+    fun hasMemory() = store.memory.isNotEmpty()
     fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { val how = Felt.entries.find { it.name == felt }; if (how == Felt.EASY || how == Felt.RIGHT) clips[id]?.let { c -> Lexicon.followed(store, content.common, c.segments.map { it.line }, if (how == Felt.EASY) 0.4f else 0.2f) }; store.finish("clip:$id"); store.rate(id, how, right, asked, plays) }
     fun time(seconds: Int) = store.addTime(seconds)
 
@@ -79,13 +82,55 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Takes in tales.txt, the longer stories. */
     fun tales(file: String) = content.tales(file)
     fun hasTales() = content.tales.isNotEmpty()
+    fun hasStories() = content.stories.isNotEmpty()
+    fun loadStories(file: String) = content.stories(file)
+    fun hasBridge() = content.bridge.isNotEmpty()
+    fun loadBridge(file: String) = content.bridge(file)
+    fun hasSilentVideos() = content.silentVideos.isNotEmpty()
+    fun loadSilentVideos(file: String) = content.silentVideos(file)
+    fun hasLifePrompts() = content.lifePrompts.isNotEmpty()
+    fun loadLifePrompts(file: String) = content.lifePrompts(file)
+    fun hasRounds() = content.prompts.isNotEmpty()
+    fun loadRounds(file: String) = content.prompts(file)
+    fun hasPhrases() = content.decks.isNotEmpty()
+    fun loadPhrases(file: String) = content.decks(file)
+    fun hasTalks() = content.dialogues.isNotEmpty()
+    fun loadTalks(file: String) = content.dialogues(file)
+    fun hasLessons() = content.lessons.values.any { it.isNotEmpty() }
+    fun loadLessons(deva: String, script: String) = content.lessons(deva, script)
+    fun hasShows() = content.shows.isNotEmpty()
+    fun loadShows(file: String) = content.shows(file)
     private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = "", pic: String = picture("$kind:$id")): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
         "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to pic)
     private fun picture(item: String) = item.substringAfter(':').let { id -> if (content.tales.any { "story:${it.id}" == item }) "cover-$id" else Art.of(item) }
-    private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null) "" else tongue.say("Sentences: %d", s.lines.size))
+    private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null && content.bridge.none { it.id == s.id }) "" else tongue.say("Sentences: %d", s.lines.size))
     private fun card(d: Dialogue) = card("talk", d.id, d.title, d.ur, d.sub)
     /** The app's own stories. */
     fun stories() = content.stories.data { card(it) }
+    /** Phase 3A universally known bridge stories. */
+    fun bridge() = content.bridge.data { card(it) }
+    /** Phase 2C sketch-anchored life-story prompts. */
+    fun lifePrompts(): Array<Any?> = content.lifePrompts.data { p ->
+        json("id" to p.id, "mode" to p.mode.wire, "title" to tongue.say(p.title), "line" to p.line.data(), "cues" to p.cues.data { it.data() })
+    }
+    /** Phase 3A CC-BY wordless animated shorts. */
+    fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
+        json("id" to v.id, "video" to v.video, "title" to tongue.say(v.title), "length" to v.length, "credit" to v.credit, "sub" to tongue.say(v.sub), "done" to ("silent:${v.id}" in store.finished))
+    }
+    fun silentVideo(id: String): dynamic = content.silentVideos.find { it.id == id }?.let { v ->
+        json(
+            "id" to v.id,
+            "video" to v.video,
+            "title" to tongue.say(v.title),
+            "length" to v.length,
+            "credit" to v.credit,
+            "sub" to tongue.say(v.sub),
+            "done" to ("silent:${v.id}" in store.finished),
+            "cues" to v.cues.data { c -> json("at" to c.atSeconds, "clock" to clock(c.atSeconds.toFloat()), "line" to c.label.data()) },
+            "connectors" to v.connectors.data { it.data() },
+        )
+    }
+    fun silentDone(id: String) = store.finish("silent:$id")
     /** Those from Pratham Books, the easiest first. */
     fun longer() = content.longer.data { card(it) }
     /** The old tales, the easiest first. */
@@ -100,20 +145,120 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun early() = set.effectivePhase <= 2
     /** A picture book with its pages, and which pictures to choose from for some of them, by page; or null. */
     fun picture(id: String, seed: Int): dynamic { val b = content.books.find { it.id == id } ?: return null
-        return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.line.data()) },
+        return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.lineFor(set.effectiveSpectrum, set.place).data()) },
             "rounds" to b.rounds(kotlin.random.Random(seed)).data { r -> json("page" to b.leaves.indexOf(r.leaf), "among" to r.among.map { b.leaves.indexOf(it) }.toTypedArray(), "right" to r.among.indexOf(r.leaf)) },
             "credit" to json("writer" to b.writer, "artist" to b.artist, "licence" to b.licence, "url" to b.url)) }
     /** The book is done: these pages were known by ear, and these weren't. */
-    fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].line }, wrong.map { b.leaves[it].line }) }
-    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w)), "done" to ("watch:${w.video}" in store.finished))
+    fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].lineFor(set.effectiveSpectrum, set.place) }, wrong.map { b.leaves[it].lineFor(set.effectiveSpectrum, set.place) }) }
+    // ---- Everyday situations picture strips (#198).
+    private fun card(s: SoloStrip) = card("strip", s.id, s.title, "", "4 panels", pic = s.cover.removePrefix("strips/"))
+    fun hasStrips() = content.strips.isNotEmpty()
+    fun loadStrips(file: String) = content.strips(file)
+    fun strips() = content.strips.data { card(it) }
+    fun strip(id: String, seed: Int): dynamic { val s = content.strips.find { it.id == id } ?: return null
+        return json("card" to card(s),
+            "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
+            "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
+    fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
+    // ---- Nurturer Together mode (#199).
+    fun together(seed: Int, none: Boolean, listenOnly: Boolean): dynamic {
+        val chosen = Together.choose(store, seed)
+        val plan = Together.plan(chosen, seed, none, listenOnly)
+        val steps = ArrayList<dynamic>()
+        var cur = plan
+        while (cur.step != null) {
+            val s = cur.step!!
+            steps.add(json(
+                "id" to s.id,
+                "doing" to s.part.name,
+                "checked" to s.part.checked,
+                "helper" to s.helper.data(),
+                "learner" to s.learner.data(),
+                "word" to s.word.data(),
+                "pic" to (s.picture ?: ""),
+                "among" to s.among.toTypedArray(),
+                "pages" to s.pages.toTypedArray(),
+            ))
+            cur = cur.tap(true)
+        }
+        return json("steps" to steps.toTypedArray(), "rescue" to Together.RESCUE.data { it.data() }, "tale" to plan.tale)
+    }
+    fun togetherDone(knew: Array<dynamic>, notYet: Array<dynamic>, tale: String = "") {
+        Together(emptyList(), knew.map(::line), notYet.map(::line), 0, tale).keep(store, content.common)
+    }
+    // ---- Daily phonemic acuity suite (Phase 1B).
+    fun hasPhonemes() = content.phonemes.isNotEmpty()
+    fun loadPhonemes(file: String) = content.phonemes(file)
+    fun phonemes() = content.phonemes.sortedBy { if (set.effectiveSpectrum in Curriculum.phonemeRegister(it, content.metadata)) 0 else 1 }.data {
+        json("id" to it.id, "title" to tongue.say(it.title), "cue" to tongue.say(it.cue), "done" to ("phonemes:${it.id}" in store.finished))
+    }
+    fun phonemePack(id: String, seed: Int): dynamic {
+        val p = content.phonemes.find { it.id == id } ?: return null
+        val steps = p.session(seed, set.noReading)
+        return json(
+            "id" to p.id,
+            "title" to tongue.say(p.title),
+            "cue" to tongue.say(p.cue),
+            "sideA" to p.sideA.data(),
+            "sideB" to p.sideB.data(),
+            "steps" to steps.data { st ->
+                json(
+                    "kind" to st.kind.name,
+                    "first" to st.first.data(),
+                    "second" to st.second?.data(),
+                    "a" to st.pair.a.data(),
+                    "b" to st.pair.b.data(),
+                    "answer" to st.answerIndex,
+                )
+            },
+        )
+    }
+    fun phonemeDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
+        val p = content.phonemes.first { it.id == id }
+        p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
+    }
+    // ---- Structured input sets (Phase 1B-2A: Listen and point).
+    fun hasSi() = content.structuredInput.isNotEmpty()
+    fun loadSi(file: String) = content.structuredInput(file)
+    fun siSets() = content.structuredInput.sortedBy { if (Curriculum.siPhase(it, content.metadata) <= set.effectivePhase) 0 else 1 }.data {
+        json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "category" to it.category.wire, "done" to ("si:${it.id}" in store.finished))
+    }
+    fun siSession(id: String, seed: Int): dynamic {
+        val s = content.structuredInput.find { it.id == id } ?: return null
+        val rounds = s.session(seed)
+        return json(
+            "id" to s.id,
+            "title" to tongue.say(s.title),
+            "sub" to tongue.say(s.sub),
+            "category" to s.category.wire,
+            "rounds" to rounds.data { r ->
+                json(
+                    "line" to r.promptLine.data(),
+                    "target" to r.targetTileId,
+                    "choices" to r.choices.toTypedArray(),
+                    "answer" to r.answerIndex,
+                )
+            },
+        )
+    }
+    fun siDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
+        val s = content.structuredInput.first { it.id == id }
+        s.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
+    }
+    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w, content.metadata)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
-    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level, set.effectivePhase, set.effectiveSpectrum))
+    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level, set.effectivePhase, set.effectiveSpectrum, content.metadata))
+    /** Structured metadata for one content item from metadata.txt, or null. */
+    fun meta(kind: String, id: String): dynamic = content.meta(kind, id)?.let {
+        json("key" to it.key, "phase" to it.phase, "subphase" to it.subphase, "register" to "${it.register.first}..${it.register.last}",
+            "varieties" to it.varieties.toTypedArray(), "archetype" to it.archetype, "modes" to it.modes.toTypedArray(), "status" to it.status, "preview" to if (set.urduOnly) "" else it.preview)
+    }
 
     fun talks() = content.dialogues.data { card(it) }
     /** A story to hear, read and answer questions on, or null. */
     fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
-        return json("card" to card(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
+        return json("card" to card(s), "preview" to if (set.urduOnly) "" else content.previewOf(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
             "questions" to s.questions.data { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) },
             "credit" to s.credit?.run { json("old" to old, "author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
     /** A conversation, with what the learner could say each time, in the forms for a man or a woman. [man] is the other person. The replies are shuffled; "+" is the best, "~" will do and "-" misses. */
@@ -128,7 +273,12 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val (ur, hi, ro) = listOf(l.ur, l.hi, l.ro).map { Follow.map(spoken, it) }
         fun mark(r: IntRange?) = r?.let { arrayOf(it.first, it.last + 1) }
         return at.indices.toList().data { i -> json("from" to at[i].first, "to" to (at.getOrNull(i + 1)?.first ?: spoken.length + 1), "ur" to mark(ur.getOrNull(i)), "hi" to mark(hi.getOrNull(i)), "ro" to mark(ro.getOrNull(i))) } }
-    private val told by lazy { Search.own(content, set.feminine) }
+    private var toldCache: Pair<Int, Search>? = null
+    private val told: Search get() {
+        val key = content.allStories.size * 31 + content.dialogues.size * 7 + (if (set.feminine) 1 else 0)
+        toldCache?.takeIf { it.first == key }?.let { return it.second }
+        return Search.own(content, set.feminine).also { toldCache = key to it }
+    }
     /** Stories and conversations whose title or words hold [query], each with the line it was found in, if any. */
     fun findTold(query: String): Array<Any?> = told.find(query).filter { it.doc.id.startsWith("story:") || it.doc.id.startsWith("talk:") }.data { json("kind" to it.doc.id.substringBefore(':'), "id" to it.doc.id.substringAfter(':'), "line" to it.line?.data()) }
     /** One of them for a list. */
@@ -173,6 +323,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
     /** Whether there are lines made only of letters met, and whether they've been read today. */
     fun linesCard(script: String): dynamic { val lessons = lessonsIn(script)
+        if (lessons.isEmpty()) return json("ready" to false, "done" to (store.finished["lines:$script"] == store.day()))
         return json("ready" to (Reading.readable(content.phrases.values, lessons[0].script, Reading.met(lessons, store.finished)).size >= Reading.LINES), "done" to (store.finished["lines:$script"] == store.day())) }
     /** Whole lines to read aloud, in the learner's forms, each with what it's checked against in the other scripts. */
     fun wholeLines(script: String): dynamic { val lessons = lessonsIn(script); val s = lessons[0].script; val roman = set.romanFor(s)
@@ -195,7 +346,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id))) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
@@ -229,7 +380,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         phase = set.phase, speakPhase = set.speakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
-    fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
+    fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && (content.phrases.isEmpty() || store.memory.keys.none { it.substringBefore(':') in content.phrases })) 0 else due().size
     private fun cardOf(key: String): Card? { val id = key.substringBeforeLast(':'); val mode = Mode.entries.find { it.tag == key.substringAfterLast(':') } ?: return null
         val phrase = (if (mode == Mode.WORD) store.kept[id]?.phrase else content.phrases[id]) ?: return null
         return Card(phrase, mode, key !in store.memory) }
@@ -339,12 +490,76 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         return json("ur" to mark(l.ur), "hi" to mark(l.hi), "ro" to mark(l.ro)) }
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
+
+    // ---- Speaking report lenses & zero-network report generator.
+    fun feedbackLenses(): Array<Any?> {
+        val active = Report.lensFor(store.day(), set)
+        return Report.FeedbackLens.entries.data { l ->
+            json("wire" to l.wire, "label" to tongue.say(l.label), "active" to (l == active))
+        }
+    }
+    fun makeReport(text: String, promptId: String, lensWire: String): String {
+        val prompt = content.prompts.find { it.id == promptId }?.line ?: Telling.DAY.line
+        val chosen = Report.FeedbackLens.entries.find { it.wire == lensWire } ?: Report.lensFor(store.day(), set, text)
+        val temp = Telling(id = 0, day = store.day(), seconds = 0f, text = text, round = promptId)
+        return Report.of(temp, prompt, set, store.kept.values, { en, args -> tongue.say(en, *args) }, chosen)
+    }
+
+    // ---- Intermediate "Key words first" anchors (Stage 2 / Stage 5 only).
+    fun clipAnchors(id: String): Array<Any?> {
+        val c = clips[id] ?: return emptyArray()
+        return Anchors.of(c.segments.map { it.line }, content.common, maxWords = 3).data { it.data() }
+    }
+
+    // ---- Stateless Barrier information-gap games (/partner).
+    fun barrierGames(): Array<Any?> = BarrierKind.entries.data { k ->
+        json("wire" to k.wire, "title" to tongue.say(k.title), "sub" to tongue.say(k.sub), "done" to ("barrier:${k.wire}" in store.finished))
+    }
+    fun barrierDecode(hash: String): dynamic = Barrier.decodeHash(hash)?.let {
+        json("game" to it.game.wire, "seed" to it.seed, "role" to it.role.wire, "script" to it.script, "byEar" to it.byEar, "round" to it.round)
+    }
+    fun barrierEncode(kindWire: String, seed: Int, roleWire: String, script: String, byEar: Boolean, round: Int): String {
+        val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
+        val r = BarrierRole.of(roleWire) ?: BarrierRole.HELPER
+        return Barrier.encodeHash(PartnerLink(k, seed, r, if (script == "ur") "ur" else "hi", byEar, round))
+    }
+    fun barrierBoard(kindWire: String, seed: Int, round: Int, roleWire: String): dynamic {
+        val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
+        val r = BarrierRole.of(roleWire) ?: BarrierRole.LEARNER
+        val b = Barrier.build(k, seed, round)
+        return json(
+            "kind" to b.kind.wire,
+            "title" to tongue.say(b.kind.title),
+            "seed" to b.seed,
+            "round" to b.round,
+            "badge" to json("n" to b.badge.roundNumber, "pic" to b.badge.pic, "word" to b.badge.word.data()),
+            "tiles" to b.tiles.toTypedArray(),
+            "helperCue" to b.helperCue.data(),
+            "learnerCue" to b.learnerCue.data(),
+            "slots" to b.slots.data { sl ->
+                json(
+                    "index" to sl.index,
+                    "label" to sl.label.data(),
+                    "pic" to (sl.pic ?: ""),
+                    "knows" to b.knowsSlot(r, sl.index),
+                    "asks" to b.asksSlot(r, sl.index),
+                    "answer" to sl.answer,
+                    "answerLine" to sl.answerLine.data(),
+                    "detail" to sl.detailLine.data(),
+                    "choices" to sl.choices.data { (code, line) -> json("code" to code, "line" to line.data()) },
+                )
+            },
+        )
+    }
+    fun barrierDone(kindWire: String) {
+        BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
+    }
 }
 
 /** For building the web version: a pack's clips.txt as lines for [Web]'s index, given how each is spoken, from pace.txt, and the size of its file. */
 @JsExport
-fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int): Array<String> {
-    val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int, readings: String = ""): Array<String> {
+    val rank = Common(common, readings)
     val spoken = pace.lines().filter { it.isNotBlank() }.associate { it.substringBefore(" ") to "/" + it.substringAfter(" ").replace(" ", "/") }
     return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
 }

@@ -61,6 +61,58 @@ pic('rain', TEAL, (NAVY, circ(34, 14, 12)+circ(52, 10, 15)+circ(74, 11, 14)+circ
 pic('leaving', NAVY, (GOLD, circ(96, 18, 9)), (NAVY, circ(91, 15, 8)), (CREAM, star(18, 16, 4)+star(66, 10, 3)+star(108, 42, 3)), (SAND, box(0, 68, 120, 12)), (CLAY, box(18, 18, 36, 50)), (GOLD, box(22, 22, 28, 46)), (CREAM, poly((22, 22), (38, 27), (38, 74), (22, 68))), (NAVY, circ(34.5, 49, 1.6)), (GOLD, poly((50, 68), (54, 68), (80, 80), (30, 80), (38, 74))), (TEAL, box(72, 42, 32, 28, 4)), (GOLD, box(78, 42, 3.4, 28)+box(94.6, 42, 3.4, 28)), (CREAM, 2.6, 'M82,42V37q0,-2 2,-2h8q2,0 2,2v5'))
 pic('taxi', MINT, (SKY, box(8, 14, 16, 44)+box(28, 24, 14, 34)+box(84, 10, 14, 48)+box(102, 22, 14, 36)), (NAVY, box(0, 60, 120, 20)), (GOLD, box(6, 71, 18, 2.4)+box(38, 71, 18, 2.4)+box(70, 71, 18, 2.4)+box(102, 71, 14, 2.4)), (GOLD, 'M38,40L46,22Q47,20 50,20H74Q77,20 79,22L88,40Z'), (NAVY, 'M20,44q0,-5 6,-5H92q10,0 10,8v13H20Z'), (SKY, poly((44, 38), (50, 24), (60, 24), (60, 38))+poly((64, 38), (64, 24), (74, 24), (82, 38))), (CLAY, box(56, 14, 14, 6, 1.5)), (CREAM, circ(98, 48, 3)), (CLAY, box(20, 46, 4, 6)), (DARK, circ(38, 61, 8)+circ(84, 61, 8)), (SAND, circ(38, 61, 3.4)+circ(84, 61, 3.4)))
 
+# ---- Structured input scenes (Phase 1B-2A: pronouns, negation, spatial, weather).
+def girl(x, y, skin, hair, cloth, dupatta, s=1):
+    return [(cloth, f'M{n(x-18*s)},80V{n(y+29*s)}Q{n(x-18*s)},{n(y+14*s)} {n(x)},{n(y+14*s)}Q{n(x+18*s)},{n(y+14*s)} {n(x+18*s)},{n(y+29*s)}V80Z'),
+            (dupatta, f'M{n(x-16*s)},{n(y+18*s)}Q{n(x)},{n(y+26*s)} {n(x+16*s)},{n(y+18*s)}V{n(y+26*s)}Q{n(x)},{n(y+34*s)} {n(x-16*s)},{n(y+26*s)}Z'),
+            (hair, circ(x-11*s, y-5*s, 5.5*s)), (skin, box(x-3.5*s, y+7*s, 7*s, 10*s, 2.5)), (skin, circ(x, y, 10*s)),
+            (hair, f'M{n(x-10.5*s)},{n(y+1*s)}a{n(10.5*s)},{n(10.5*s)} 0 0,1 {n(21*s)},0q{n(-6*s)},{n(-2*s)} {n(-10*s)},{n(-6*s)}q{n(-4*s)},{n(5*s)} {n(-11*s)},{n(6*s)}Z')]
+def bowl(x, y, s=1):
+    return [(CREAM, f'M{n(x-13*s)},{n(y)}H{n(x+13*s)}Q{n(x+11*s)},{n(y+12*s)} {n(x)},{n(y+12*s)}Q{n(x-11*s)},{n(y+12*s)} {n(x-13*s)},{n(y)}Z'),
+            (GOLD, f'M{n(x-10*s)},{n(y)}Q{n(x)},{n(y-8*s)} {n(x+10*s)},{n(y)}Z'),
+            (NAVY, 2, f'M{n(x+6*s)},{n(y-2*s)}L{n(x+17*s)},{n(y-11*s)}')]
+def red_x(x, y, r):
+    return [(CLAY, 5, f'M{n(x-r)},{n(y-r)}L{n(x+r)},{n(y+r)}M{n(x+r)},{n(y-r)}L{n(x-r)},{n(y+r)}')]
+def table(x, y, w):
+    return [(BROWN, box(x, y, w, 5, 1.5)), (BROWN, box(x+5, y+5, 5, 25)), (BROWN, box(x+w-10, y+5, 5, 25))]
+def mini_house(x, y):
+    return [(CREAM, box(x, y, 42, 30)), (CLAY, poly((x-6, y+2), (x+21, y-18), (x+48, y+2))), (TEAL, arch(x+15, y+10, 12, 20)), (GOLD, box(x+5, y+10, 7, 7))]
+def walker(x, cloth, skin, hair):
+    return [(NAVY, 3.2, f'M{x},{48}L{x-8},72M{x},{48}L{x+8},72'), (cloth, box(x-6, 30, 12, 20, 4)), (skin, circ(x, 22, 6.5)), (hair, f'M{x-6.5},22a6.5,6.5 0 0,1 13,0Z')]
+
+# Pronoun / action scenes (8)
+pic('si_boy_eat', SKY, (SAND, box(0, 66, 120, 14)), *person(46, 30, BROWN, DARK, TEAL, 1.05), *bowl(84, 54, 1.2), (CREAM, 1.8, steam(80, 44)+steam(89, 42)))
+pic('si_girl_eat', ROSE, (SAND, box(0, 66, 120, 14)), *girl(46, 30, TAN, DARK, CLAY, GOLD, 1.05), *bowl(84, 54, 1.2), (CREAM, 1.8, steam(80, 44)+steam(89, 42)))
+pic('si_both_eat', MINT, (SAND, box(0, 66, 120, 14)), *person(32, 32, BROWN, DARK, TEAL, 0.95), *girl(88, 32, TAN, DARK, CLAY, GOLD, 0.95), *bowl(60, 56, 1.15))
+pic('si_boy_drink', SKY, (SAND, box(0, 66, 120, 14)), *person(44, 30, BROWN, DARK, NAVY, 1.05), *glass(76, 40, 1.05), (WHITE, 1.8, steam(84, 34)))
+pic('si_girl_drink', CREAM, (SAND, box(0, 66, 120, 14)), *girl(44, 30, TAN, DARK, TEAL, GOLD, 1.05), *glass(76, 40, 1.05), (CLAY, 1.8, steam(84, 34)))
+pic('si_both_walk', MINT, (GOLD, circ(98, 16, 8)), (SAND, box(0, 64, 120, 16)), *walker(40, TEAL, BROWN, DARK), *walker(76, CLAY, TAN, DARK), (GOLD, 2, 'M16,69H104'))
+pic('si_girl_read', SAND, (MINT, box(0, 66, 120, 14)), *girl(46, 29, TAN, DARK, TEAL, ROSE, 1.0), (NAVY, box(66, 44, 34, 24, 3)), (WHITE, box(69, 47, 13, 18, 1)+box(84, 47, 13, 18, 1)), (TEAL, 1.4, 'M72,52H79M72,57H79M87,52H94M87,57H94'))
+pic('si_boy_sleep', NAVY, (GOLD, circ(96, 18, 8)), (NAVY, circ(91, 15, 7)), (CREAM, star(24, 16, 4)+star(56, 12, 3)+star(76, 24, 2.5)), (BROWN, box(14, 52, 92, 16, 2)), (BROWN, box(14, 40, 7, 34)+box(99, 48, 7, 26)), (WHITE, box(22, 43, 22, 10, 4)), (TEAL, box(40, 46, 58, 12, 4)), (BROWN, circ(34, 44, 7)))
+
+# Negation scenes (8)
+pic('si_door_open', SAND, (NAVY, box(0, 68, 120, 12)), (CLAY, box(32, 12, 56, 56, 2)), (GOLD, box(37, 17, 46, 51)), (WHITE, poly((37, 17), (56, 26), (56, 74), (37, 68))), (NAVY, circ(52, 49, 1.8)))
+pic('si_door_closed', SKY, (SAND, box(0, 68, 120, 12)), (CLAY, box(32, 12, 56, 56, 2)), (BROWN, box(37, 17, 46, 51)), (GOLD, circ(75, 44, 3)), (NAVY, box(37, 38, 12, 4, 1)+box(37, 50, 12, 4, 1)))
+pic('si_cup_full', MINT, (SAND, box(0, 66, 120, 14)), (WHITE, poly((42, 18), (78, 18), (72, 66), (48, 66))), (TEAL, poly((44, 24), (76, 24), (71, 64), (49, 64))), (GOLD, box(44, 24, 32, 4)), (WHITE, 2, steam(55, 13)+steam(65, 12)))
+pic('si_cup_empty', CREAM, (SAND, box(0, 66, 120, 14)), (WHITE, poly((42, 18), (78, 18), (72, 66), (48, 66))), (NAVY, 2.2, poly((42, 18), (78, 18), (72, 66), (48, 66))), (SKY, box(50, 58, 20, 4)))
+pic('si_light_on', NAVY, (GOLD, circ(60, 42, 30)), (WHITE, 2.5, 'M60,0V24'), (CREAM, circ(60, 38, 14)), (GOLD, box(53, 21, 14, 7, 2)), (GOLD, 2.8, 'M24,38H34M86,38H96M35,18L42,25M85,18L78,25M35,58L42,51M85,58L78,51'))
+pic('si_light_off', DARK, (NAVY, box(0, 0, 120, 80)), (SAND, 2.5, 'M60,0V24'), (NAVY, circ(60, 38, 14)), (SAND, 2, circ(60, 38, 14)), (SAND, box(53, 21, 14, 7, 2)))
+pic('si_no_drink', ROSE, (SAND, box(0, 66, 120, 14)), *person(36, 30, BROWN, DARK, NAVY, 0.95), *glass(74, 36, 1.05), *red_x(84, 50, 15))
+pic('si_no_eat', CREAM, (SAND, box(0, 66, 120, 14)), *person(36, 30, BROWN, DARK, TEAL, 0.95), *bowl(84, 52, 1.15), *red_x(84, 50, 16))
+
+# Spatial / direction scenes (8)
+pic('si_on_table', MINT, (SAND, box(0, 68, 120, 12)), *table(28, 38, 64), (CLAY, box(51, 20, 18, 18, 3)), (WHITE, 1.8, steam(56, 15)+steam(63, 14)))
+pic('si_under_table', SKY, (SAND, box(0, 68, 120, 12)), *table(28, 38, 64), (CLAY, box(51, 50, 18, 18, 3)), (GOLD, box(51, 55, 18, 3)))
+pic('si_near_table', CREAM, (SAND, box(0, 68, 120, 12)), *table(16, 38, 56), (CLAY, box(86, 50, 18, 18, 3)), (GOLD, box(86, 55, 18, 3)))
+pic('si_in_box', SAND, (BROWN, box(32, 34, 56, 38, 3)), (DARK, box(37, 38, 46, 18)), (CLAY, circ(60, 44, 13)), (GOLD, circ(56, 40, 3)), (BROWN, box(32, 48, 56, 24, 2)))
+pic('si_out_box', MINT, (SAND, box(0, 68, 120, 12)), (BROWN, box(18, 34, 52, 34, 3)), (DARK, box(23, 38, 42, 10)), (CLAY, circ(92, 55, 13)), (GOLD, circ(88, 51, 3)))
+pic('si_to_house', SKY, (MINT, box(0, 66, 120, 14)), *mini_house(66, 36), *walker(20, TEAL, BROWN, DARK), (CLAY, 3.6, 'M32,42H54'), (CLAY, poly((50, 35), (61, 42), (50, 49))))
+pic('si_from_house', SAND, (MINT, box(0, 66, 120, 14)), *mini_house(14, 36), *walker(96, CLAY, BROWN, DARK), (NAVY, 3.6, 'M84,42H62'), (NAVY, poly((79, 35), (90, 42), (79, 49))))
+pic('si_between_trees', CREAM, (SAND, box(0, 66, 120, 14)), (BROWN, box(16, 42, 8, 24)), (TEAL, circ(20, 34, 15)), (BROWN, box(96, 42, 8, 24)), (TEAL, circ(100, 34, 15)), *mini_house(39, 36))
+
+# Weather contrast (1)
+pic('si_sun_bright', SKY, (MINT, box(0, 64, 120, 16)), (GOLD, circ(60, 34, 16)), (GOLD, 3.5, 'M60,8V14M60,54V60M34,34H40M80,34H86M42,16L46,20M78,16L74,20M42,52L46,48M78,52L74,48'), (SAND, box(0, 70, 120, 10)))
+
 def svg(name): b, s = P[name]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':
     top = Path(__file__).resolve().parents[2]

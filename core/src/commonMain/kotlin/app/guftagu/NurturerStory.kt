@@ -95,6 +95,18 @@ data class StoryDraftSegment(
     val beats: String = "",
 )
 
+/** A short local Word-Sentence-Word clarification clip attached to a private story. */
+data class WordClarification(
+    val id: String,
+    val word: String,
+    val startMs: Long = 0L,
+    val endMs: Long = 0L,
+    val audioFile: String,
+    val audioExt: String = "m4a",
+    val seconds: Float = 0f,
+    val sha256: String = "",
+)
+
 /** A private personal story (from a paired nurturer or imported by the learner). */
 data class PrivateStory(
     val id: String,
@@ -110,6 +122,8 @@ data class PrivateStory(
     val linkedWords: List<LinkedWord> = emptyList(),
     val sent: Boolean = true,
     val sha256: String = "",
+    val clarifications: List<WordClarification> = emptyList(),
+    val sketch: SketchData? = null,
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
@@ -170,6 +184,21 @@ data class PrivateStory(
                     put("isNew", w.isNew)
                 }
             }))
+            if (s.clarifications.isNotEmpty()) {
+                put("clarifications", JsonArray(s.clarifications.map { c ->
+                    buildJsonObject {
+                        put("id", c.id)
+                        put("word", c.word)
+                        put("startMs", c.startMs)
+                        put("endMs", c.endMs)
+                        put("audioFile", c.audioFile)
+                        put("audioExt", c.audioExt)
+                        put("seconds", c.seconds)
+                        put("sha256", c.sha256)
+                    }
+                }))
+            }
+            s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
         fun decode(raw: String): PrivateStory {
@@ -199,6 +228,24 @@ data class PrivateStory(
                     isNew = wo["isNew"]?.jsonPrimitive?.booleanOrNull ?: false,
                 )
             }
+            val clars = o["clarifications"]?.jsonArray.orEmpty().mapNotNull { el ->
+                val co = el.jsonObject
+                val cid = co["id"]?.jsonPrimitive?.content.orEmpty()
+                val word = co["word"]?.jsonPrimitive?.content.orEmpty()
+                val file = co["audioFile"]?.jsonPrimitive?.content.orEmpty()
+                if (cid.isBlank() || word.isBlank() || file.isBlank()) null
+                else WordClarification(
+                    id = cid,
+                    word = word,
+                    startMs = co["startMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                    endMs = co["endMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                    audioFile = file,
+                    audioExt = co["audioExt"]?.jsonPrimitive?.content ?: "m4a",
+                    seconds = co["seconds"]?.jsonPrimitive?.floatOrNull ?: 0f,
+                    sha256 = co["sha256"]?.jsonPrimitive?.content.orEmpty(),
+                )
+            }
+            val sketch = o["sketch"]?.let { el -> SketchData.decode(el.toString()) }
             return PrivateStory(
                 id = id,
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
@@ -213,6 +260,8 @@ data class PrivateStory(
                 linkedWords = words,
                 sent = o["sent"]?.jsonPrimitive?.booleanOrNull ?: true,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
+                clarifications = clars,
+                sketch = sketch,
             )
         }
     }
@@ -259,6 +308,9 @@ interface PrivateLibrary {
     fun delete(id: String)
     fun story(id: String): PrivateStory?
     fun outbox(): List<PrivateStory>
+    fun saveClarification(storyId: String, clarification: WordClarification): WordClarification = clarification
+    fun deleteClarification(storyId: String, clarificationId: String) {}
+    fun saveSketch(storyId: String, sketch: SketchData) {}
     fun clearEphemeral() {}
 }
 

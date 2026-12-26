@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
 
 SHARED_VOICES = {'order', 'khana', 'machhli', 'chulha', 'pani', 'pahaad', 'sehat'}
-DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar'}
+DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat', 'karachi_chai', 'lahore_riksha'}
 PUNCT_DROP = set('۔،؟')
 
 SUBPHASES = ['1A', '1B', '2A', '2B', '2C', '3A', '3B', '3C', '4', '5', '6']
@@ -88,9 +88,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Build Hear the Difference, Sort into Columns, Spot That Sound, and optional Ear->Script dictation (retroflex/dental, aspirated pairs, nasalization).',
+        'status': 'built',
+        'built_in': 'phonemes.txt (6 contrast packs, 48 minimal pairs), PhonemesScreen, Web /phonemes',
+        'gap_note': 'Spot That Sound sentence tap and optional Ear->Script dictation remain future enhancements.',
     },
     {
         'id': 'photos_pronouns_si',
@@ -98,9 +98,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Build pronoun/pro-drop action photo sets and P1-2 Structured Input games (negation, to/from, spatial, question-word & if/then matrices).',
+        'status': 'built',
+        'built_in': 'structured_input.txt (5 sets, 40 items, 25 vector scenes), StructuredInputScreen, Web /si',
+        'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {
         'id': 'barrier_info_gap',
@@ -108,9 +108,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
-        'status': 'spec',
-        'built_in': 'AI sla_half_the_facts (Phase 3 text)',
-        'gap_note': '2-phone 16-Pictures 4x4 grid, Town/Room placement, Draw-and-Fix, and Spot-the-Difference spec\'d in docs/nurturer-pairing.md.',
+        'status': 'built',
+        'built_in': 'Barrier.kt (grid16, bazaar, train; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
+        'gap_note': 'Future expansion: add Town/Room placement and Spot-the-Difference visual boards.',
     },
     {
         'id': 'constrained_talk_scenes',
@@ -148,9 +148,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2B',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'spec',
-        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
-        'gap_note': 'Implement 1-tap Clarifying the Recording flow and contextual Word->Self-Clarifying-Sentence->Word clips in Personal recordings.',
+        'status': 'built',
+        'built_in': 'Android StoryStudioScreen.kt + ClipScreen.kt + AndroidPrivateLibrary.kt + Iroh CLARIFICATION_CLIP + Web /studio IndexedDB (local-only W-S-W clips)',
+        'gap_note': '',
     },
     {
         'id': 'personal_sketches_2c',
@@ -158,9 +158,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2C',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'spec',
-        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
-        'gap_note': 'Build 3 sketch modes (draw-as-you-go, pre-drawn frames, setting map) + 12 Phase 2 mini-life-story prompts + native-pair observation.',
+        'status': 'built',
+        'built_in': 'life_prompts.txt (12 prompts) + Sketches.kt + SketchScreen.kt + Iroh SKETCH_BUNDLE + Web /sketches IndexedDB (live/frames/map modes)',
+        'gap_note': '',
     },
     {
         'id': 'procedural_routines',
@@ -188,9 +188,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'missing',
-        'built_in': 'None (local tales only)',
-        'gap_note': 'Add familiar world-story audio packs (Aesop/Grimm/folk equivalents) or concise pre-listening plot summaries to prevent overload.',
+        'status': 'built',
+        'built_in': 'bridge.txt (8 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
+        'gap_note': 'Future enhancement: add recorded human audio narrations alongside TTS.',
     },
     {
         'id': 'scripts_and_reminiscing_3a',
@@ -208,9 +208,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Curate wordless short video prompts with nurturer live-narration + smooth retelling info-gap flow.',
+        'status': 'built',
+        'built_in': 'silent_videos.txt (7 CC-BY Blender Studio shorts), SilentVideoScreen (YouTube consent + local narration + Iroh send), Web /silent',
+        'gap_note': 'Future enhancement: add optional helper live-transcription cues.',
     },
     {
         'id': 'role_plays_3a',
@@ -496,8 +496,12 @@ def phrase_phase(deck, ur_text, common):
     max_rank = max((common.get(t, len(common)) for t in tokens), default=0)
     if deck in ('register', 'poetry', 'hindi_register', 'dohe'):
         return 5
-    if deck == 'survival':
+    if deck in ('survival', 'daily', 'kitchen', 'shopping', 'travel', 'health_care'):
         return 2
+    if deck in ('work_tech', 'storytelling', 'verbs_flow', 'fillers', 'family_life', 'pak_daily', 'hindi_daily'):
+        return 3
+    if deck == 'society':
+        return 4
     if deck in ('tehzeeb', 'shishtachar', 'opinion'):
         return 3 if max_rank < 1500 else 4
     if deck == 'idioms':
@@ -512,9 +516,9 @@ def phrase_register(deck):
         return range(3, 5)
     if deck in ('dohe', 'hindi_register'):
         return range(0, 2)
-    if deck == 'tehzeeb':
+    if deck in ('tehzeeb', 'pak_daily'):
         return range(2, 5)
-    if deck == 'shishtachar':
+    if deck in ('shishtachar', 'hindi_daily'):
         return range(0, 3)
     return range(0, 5)
 
@@ -725,14 +729,97 @@ def parse_together(lang='ur'):
     return out
 
 
-def parse_course(text):
+VALID_META_STATUSES = {'reviewed', 'native_checked', 'draft', 'external'}
+ARCHETYPE_IDS = {a['id'] for a in ARCHETYPES}
+
+
+def _parse_meta_register(raw):
+    s = raw.strip()
+    if '..' in s:
+        a, b = s.split('..', 1)
+        lo, hi = int(a.strip()), int(b.strip())
+    else:
+        lo = hi = int(s)
+    if not (0 <= lo <= hi <= 4):
+        raise ValueError(f'register out of range 0..4: {raw!r}')
+    return range(lo, hi + 1)
+
+
+def parse_metadata(lang='ur'):
+    """Parse metadata.txt single source of truth and collect row validation errors."""
+    text = read_optional('metadata.txt', lang)
+    if text is None:
+        return False, {}, []
+    entries = {}
+    errors = []
+    for line_no, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith('#'):
+            continue
+        cols = [c.strip() for c in line.split('|')]
+        if len(cols) < 8:
+            errors.append((f'metadata.txt:{line_no}', f'Expected >=8 pipe columns, got {len(cols)}.'))
+            continue
+        key, ph_raw, sp, reg_raw, var_raw, arch, modes_raw, status = cols[:8]
+        preview = cols[8] if len(cols) > 8 else ''
+        if not key or ':' not in key:
+            errors.append((f'metadata.txt:{line_no}', f'Invalid metadata key: {key!r}'))
+            continue
+        if key in entries:
+            errors.append((key, f'Duplicate metadata key on line {line_no}.'))
+            continue
+        try:
+            ph = int(ph_raw)
+            if ph not in range(0, 7):
+                raise ValueError(f'phase {ph} not in 0..6')
+        except ValueError as exc:
+            errors.append((key, f'Invalid phase: {exc}'))
+            continue
+        if sp and sp not in SUBPHASES:
+            errors.append((key, f'Invalid subphase: {sp!r}'))
+            continue
+        try:
+            reg = _parse_meta_register(reg_raw)
+        except ValueError as exc:
+            errors.append((key, f'Invalid register: {exc}'))
+            continue
+        if arch and arch not in ARCHETYPE_IDS:
+            errors.append((key, f'Unknown archetype: {arch!r}'))
+            continue
+        modes = [m.strip() for m in modes_raw.split(',') if m.strip()]
+        bad_modes = [m for m in modes if m not in MODES]
+        if bad_modes:
+            errors.append((key, f'Invalid mode(s): {bad_modes}'))
+            continue
+        if status not in VALID_META_STATUSES:
+            errors.append((key, f'Invalid status: {status!r}'))
+            continue
+        varieties = [v.strip() for v in var_raw.split(',') if v.strip()]
+        entries[key] = {
+            'key': key,
+            'phase': ph,
+            'subphase': sp,
+            'register': reg,
+            'varieties': varieties,
+            'archetype': arch,
+            'modes': modes,
+            'status': status,
+            'preview': preview,
+        }
+    return True, entries, errors
+
+
+def parse_course(text, meta=None):
     """Parse course.txt into full unit dictionaries."""
+    meta = meta or {}
     units = []
     for h, body in blocks(text):
+        m = meta.get(f'unit:{h[0]}')
+        ep = m['phase'] if (m and m['phase'] in range(1, 7)) else unit_entry_phase(h[0])
         u = {
             'id': h[0],
             'title': h[1] if len(h) > 1 else h[0],
-            'entry_phase': unit_entry_phase(h[0]),
+            'entry_phase': ep,
             'phrases': [],
             'clips': [],
             'talk': [],
@@ -868,9 +955,10 @@ def run_lints(ctx):
     if arch_counts.get('bridge_stories_3a', 0) == 0:
         add_lint('L08_PHASE3_SHARED_STORY_GAP', 'info', '3A', 'bridge_stories_3a',
                  'Phase 3A has 0 universally known bridge stories with pre-learned plot support.')
-    if arch_counts.get('host_stories_3b', 0) > 0:
+    p3b_missing = ctx.get('p3b_missing_preview', arch_counts.get('host_stories_3b', 0))
+    if p3b_missing > 0:
         add_lint('L08_PHASE3_SHARED_STORY_GAP', 'info', '3B', 'host_stories_3b',
-                 f"{arch_counts['host_stories_3b']} Phase 3B local stories/tales lack optional plot-preview metadata for first listen.")
+                 f"{p3b_missing} Phase 3B local stories/tales lack optional plot-preview metadata for first listen.")
 
     # L09: Course unit content holes
     for u in ctx['units']:
@@ -943,6 +1031,47 @@ def run_lints(ctx):
                 add_lint('L13_P1_NO_HOURS_OR_FLUENCY_PROMISE', 'error', 'all', f'{fn}:{idx}',
                          f"Rule P1 violation candidate in {fn}:{idx}: '{line.strip()[:80]}'")
 
+    # L14: Devanagari / Roman lexical alignment (flags high-Hindi words paired with Urdu Roman)
+    hi_ro_splits = (
+        ('यात्री', 'musaafir'), ('व्यक्ति', 'shakhs'), ('धन्यवाद', 'shukriya'),
+        ('वाक्य', 'juml'), ('परिचय', 'taaruf'), ('कहानी', 'qiss'),
+        ('सहमत', 'muttafiq'), ('अनुरोध', 'darkhwaast'), ('समय', 'waqt'),
+        ('रसोई', 'baawarchi'), ('माफ़ी', 'maazarat'), ('दोष', 'qusoor'),
+        ('शब्द', 'lafz'), ('प्रतीक्षा', 'intezaar'), ('मित्र', 'dost'),
+        ('कठिन', 'mushkil'), ('पुस्तक', 'kitaab'), ('सहायता', 'madad'),
+        ('आवश्यक', 'zaroor'), ('उचित', 'munaasib'), ('भेंट', 'mulaaqaat'),
+        ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
+        ('क्रिया', 'fel'),
+    )
+    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'make.txt'):
+        txt = read_optional(fn) or ''
+        for idx, line in enumerate(txt.splitlines(), 1):
+            if '|' not in line or line.startswith('#') or line.startswith('@'):
+                continue
+            parts = [c.strip() for c in line.split('|')]
+            for i in range(len(parts) - 2):
+                hi_col, ro_col = parts[i + 1], parts[i + 2].lower()
+                if any('\u0900' <= ch <= '\u097f' for ch in hi_col) and any('a' <= ch <= 'z' for ch in ro_col):
+                    diffs = [f'{h}!={r}' for h, r in hi_ro_splits if h in hi_col and r in ro_col]
+                    if diffs:
+                        add_lint('L14_SCRIPT_ROMAN_SPLIT', 'error', 'all', f'{fn}:{idx}',
+                                 f"Devanagari/Roman lexical split in {fn}:{idx} ({', '.join(diffs)})")
+                    break
+
+    # L15: Unified metadata.txt completeness & schema validity
+    if ctx.get('has_metadata'):
+        meta_entries = ctx['meta_entries']
+        expected_keys = ctx['expected_meta_keys']
+        for item, msg in ctx['meta_errors']:
+            add_lint('L15_METADATA_COVERAGE', 'error', 'all', item, msg)
+        for key in sorted(expected_keys - set(meta_entries.keys())):
+            add_lint('L15_METADATA_COVERAGE', 'error', 'all', key,
+                     f"Missing entry '{key}' in metadata.txt.")
+        for key in sorted(set(meta_entries.keys()) - expected_keys):
+            if not key.startswith('watch:'):
+                add_lint('L15_METADATA_COVERAGE', 'error', 'all', key,
+                         f"Orphan metadata.txt entry '{key}' has no matching content item.")
+
     return lints
 
 
@@ -959,6 +1088,12 @@ def audit(lang='ur'):
         if l.strip():
             parts = l.split()
             pace[parts[0]] = (float(parts[1]), int(parts[2]))
+
+    has_metadata, meta_entries, meta_errors = parse_metadata(lang)
+    expected_meta_keys = set()
+    p3b_missing_preview = 0
+    stories_total = 0
+    stories_with_preview = 0
 
     by_phase = collections.defaultdict(collections.Counter)
     by_reg = collections.defaultdict(collections.Counter)
@@ -995,21 +1130,30 @@ def audit(lang='ur'):
         for l in watch_txt.splitlines():
             if l.strip():
                 p = cells(l)
+                vid = p[1]
                 lvl = int(p[0])
                 reg = p[5].strip().lower() if len(p) > 5 and p[5].strip() else 'hi'
-                reg_range = range(2, 5) if reg == 'ur' else (range(0, 5) if reg == 'both' else range(0, 3))
-                ph = max(1, min(3, lvl))
-                arch = 'visual_ci_input' if ph <= 2 else 'host_stories_3b'
-                add('watch', ph, reg_range, phase_to_subphase('watch', ph),
-                    ['solo_input'], arch)
+                m = meta_entries.get(f'watch:{vid}')
+                reg_range = m['register'] if m else (range(2, 5) if reg == 'ur' else (range(0, 5) if reg == 'both' else range(0, 3)))
+                ph = m['phase'] if (m and m['phase'] in range(1, 7)) else max(1, min(3, lvl))
+                sp = (m['subphase'] or phase_to_subphase('watch', ph)) if m else phase_to_subphase('watch', ph)
+                modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
+                arch = (m['archetype'] or ('visual_ci_input' if ph <= 2 else 'host_stories_3b')) if m else ('visual_ci_input' if ph <= 2 else 'host_stories_3b')
+                add('watch', ph, reg_range, sp, modes, arch)
 
     # books.txt
     books_txt = read_optional('books.txt', lang)
     if books_txt:
         for h, body in blocks(books_txt):
             bid = h[0]
+            expected_meta_keys.add(f'book:{bid}')
+            m = meta_entries.get(f'book:{bid}')
             book_ids.append(bid)
-            ph = book_phase(bid)
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else book_phase(bid)
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or phase_to_subphase('book', ph)) if m else phase_to_subphase('book', ph)
+            modes = (m['modes'] or ['solo_input', 'solo_active']) if m else ['solo_input', 'solo_active']
+            arch = (m['archetype'] or 'visual_ci_input') if m else 'visual_ci_input'
             max_end = 0.0
             for l in body:
                 if l.startswith('='):
@@ -1020,54 +1164,174 @@ def audit(lang='ur'):
                         except ValueError:
                             pass
             books_audio_minutes['p1' if ph == 1 else 'p2'] += max_end / 60.0
-            add('books', ph, range(0, 5), phase_to_subphase('book', ph),
-                ['solo_input', 'solo_active'], 'visual_ci_input')
+            add('books', ph, reg_range, sp, modes, arch)
     books_audio_minutes = {k: round(v, 2) for k, v in books_audio_minutes.items()}
 
     # make.txt
     make_txt = read_optional('make.txt', lang)
     if make_txt:
         for h, _ in blocks(make_txt):
+            mid = h[0]
+            expected_meta_keys.add(f'make:{mid}')
+            m = meta_entries.get(f'make:{mid}')
             make_count += 1
-            add('make', 2, range(0, 5), phase_to_subphase('make', 2),
-                ['solo_active', 'nurturer_1phone'], 'procedural_routines')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 2
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or phase_to_subphase('make', ph)) if m else phase_to_subphase('make', ph)
+            modes = (m['modes'] or ['solo_active', 'nurturer_1phone']) if m else ['solo_active', 'nurturer_1phone']
+            arch = (m['archetype'] or 'procedural_routines') if m else 'procedural_routines'
+            add('make', ph, reg_range, sp, modes, arch)
 
     # strips.txt (solo listening & sequencing)
     strips_txt = read_optional('strips.txt', lang)
     if strips_txt:
         for h, _ in blocks(strips_txt):
-            add('strips_solo', 2, range(0, 5), '2A',
-                ['solo_input'], 'pragmatic_strips')
+            sid = h[0]
+            expected_meta_keys.add(f'strip:{sid}')
+            m = meta_entries.get(f'strip:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 2
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '2A') if m else '2A'
+            modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
+            arch = (m['archetype'] or 'pragmatic_strips') if m else 'pragmatic_strips'
+            add('strips_solo', ph, reg_range, sp, modes, arch)
+
+    # phonemes.txt (Phase 1B daily phonemic acuity packs)
+    phonemes_txt = read_optional('phonemes.txt', lang)
+    if phonemes_txt:
+        for h, _ in blocks(phonemes_txt):
+            pid = h[0]
+            expected_meta_keys.add(f'phoneme:{pid}')
+            m = meta_entries.get(f'phoneme:{pid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 1
+            reg_range = m['register'] if m else (_parse_meta_register(h[8]) if len(h) > 8 else range(0, 5))
+            sp = (m['subphase'] or '1B') if m else '1B'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'phonemic_acuity') if m else 'phonemic_acuity'
+            add('phonemes', ph, reg_range, sp, modes, arch)
+
+    # structured_input.txt (Phase 1B-2A Listen and point sets)
+    si_txt = read_optional('structured_input.txt', lang)
+    if si_txt:
+        for h, _ in blocks(si_txt):
+            sid = h[0]
+            expected_meta_keys.add(f'si:{sid}')
+            m = meta_entries.get(f'si:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else (int(h[5]) if len(h) > 5 and h[5].isdigit() else 1)
+            reg_range = m['register'] if m else (_parse_meta_register(h[4]) if len(h) > 4 else range(0, 5))
+            sp = (m['subphase'] or ('1B' if ph == 1 else '2A')) if m else ('1B' if ph == 1 else '2A')
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'photos_pronouns_si') if m else 'photos_pronouns_si'
+            add('structured_input', ph, reg_range, sp, modes, arch)
 
     # stories.txt
     stories_txt = read_optional('stories.txt', lang)
     if stories_txt:
         for h, body in blocks(stories_txt):
+            sid = h[0]
+            expected_meta_keys.add(f'story:{sid}')
+            m = meta_entries.get(f'story:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 3
+            reg_range = m['register'] if m else story_register(sid)
+            sp = (m['subphase'] or phase_to_subphase('story', ph)) if m else phase_to_subphase('story', ph)
+            modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
+            arch = (m['archetype'] or 'host_stories_3b') if m else 'host_stories_3b'
+            stories_total += 1
+            if m and m['preview']:
+                stories_with_preview += 1
+            elif sp == '3B':
+                p3b_missing_preview += 1
             lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
             toks = [w for line in lines_ur for w in words_ur(line)]
-            spoken_p90.append({'kind': 'story', 'id': h[0], 'phase': 3, 'p90': p90_rank(toks, common)})
-            add('stories', 3, story_register(h[0]), phase_to_subphase('story', 3),
-                ['solo_input'], 'host_stories_3b')
+            spoken_p90.append({'kind': 'story', 'id': sid, 'phase': ph, 'p90': p90_rank(toks, common)})
+            add('stories', ph, reg_range, sp, modes, arch)
+
+    # bridge.txt (Phase 3A universally known bridge stories)
+    bridge_txt = read_optional('bridge.txt', lang)
+    if bridge_txt:
+        for h, body in blocks(bridge_txt):
+            sid = h[0]
+            expected_meta_keys.add(f'story:{sid}')
+            m = meta_entries.get(f'story:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 3
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '3A') if m else '3A'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'bridge_stories_3a') if m else 'bridge_stories_3a'
+            stories_total += 1
+            if m and m['preview']:
+                stories_with_preview += 1
+            lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
+            toks = [w for line in lines_ur for w in words_ur(line)]
+            spoken_p90.append({'kind': 'story', 'id': sid, 'phase': ph, 'p90': p90_rank(toks, common)})
+            add('stories', ph, reg_range, sp, modes, arch)
+
+    # silent_videos.txt (Phase 3A CC-BY wordless animated shorts)
+    silent_txt = read_optional('silent_videos.txt', lang)
+    if silent_txt:
+        for h, _body in blocks(silent_txt):
+            vid = h[0]
+            expected_meta_keys.add(f'silent:{vid}')
+            m = meta_entries.get(f'silent:{vid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 3
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '3A') if m else '3A'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
+            arch = (m['archetype'] or 'silent_cartoon_3a') if m else 'silent_cartoon_3a'
+            add('silent_videos', ph, reg_range, sp, modes, arch)
+
+    # life_prompts.txt (Phase 2C sketch-anchored personal life stories)
+    prompts_txt = read_optional('life_prompts.txt', lang)
+    if prompts_txt:
+        for h, _body in blocks(prompts_txt):
+            pid = h[0]
+            expected_meta_keys.add(f'prompt:{pid}')
+            m = meta_entries.get(f'prompt:{pid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 2
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '2C') if m else '2C'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
+            arch = (m['archetype'] or 'personal_sketches_2c') if m else 'personal_sketches_2c'
+            add('life_prompts', ph, reg_range, sp, modes, arch)
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)
     if tales_txt:
         for h, body in blocks(tales_txt):
+            tid = h[0]
+            expected_meta_keys.add(f'tale:{tid}')
+            m = meta_entries.get(f'tale:{tid}')
             credit = next((cells(l[1:]) for l in body if l.startswith('@')), None)
             old = credit is not None and credit[0] == ''
             lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
-            ph = 2 if old else (3 if story_load(lines_ur, common) <= 650 else 4)
+            dyn_ph = 2 if old else (3 if story_load(lines_ur, common) <= 650 else 4)
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else dyn_ph
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or phase_to_subphase('tale', ph)) if m else phase_to_subphase('tale', ph)
+            modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
+            default_arch = 'graded_bridge_stories' if ph == 2 else 'host_stories_3b'
+            arch = (m['archetype'] or default_arch) if m else default_arch
+            stories_total += 1
+            if m and m['preview']:
+                stories_with_preview += 1
+            elif sp == '3B':
+                p3b_missing_preview += 1
             toks = [w for line in lines_ur for w in words_ur(line)]
-            spoken_p90.append({'kind': 'tale', 'id': h[0], 'phase': ph, 'p90': p90_rank(toks, common)})
-            arch = 'graded_bridge_stories' if ph == 2 else 'host_stories_3b'
-            add('tales', ph, range(0, 5), phase_to_subphase('tale', ph), ['solo_input'], arch)
+            spoken_p90.append({'kind': 'tale', 'id': tid, 'phase': ph, 'p90': p90_rank(toks, common)})
+            add('tales', ph, reg_range, sp, modes, arch)
 
     # dialogues.txt
     dialogues_txt = read_optional('dialogues.txt', lang)
     if dialogues_txt:
         for h, body in blocks(dialogues_txt):
             did = h[0]
-            ph = dialogue_phase(did)
+            expected_meta_keys.add(f'talk:{did}')
+            m = meta_entries.get(f'talk:{did}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else dialogue_phase(did)
+            reg_range = m['register'] if m else dialogue_register(did)
+            sp = (m['subphase'] or phase_to_subphase('dialogue', ph)) if m else phase_to_subphase('dialogue', ph)
+            modes = (m['modes'] or ['solo_active']) if m else ['solo_active']
+            arch = (m['archetype'] or 'role_plays_3a') if m else 'role_plays_3a'
             if ph == 2:
                 p2_dialogues += 1
             toks = []
@@ -1078,39 +1342,48 @@ def audit(lang='ur'):
                         toks.extend(words_ur(unmark_masc(seg)))
             if toks:
                 spoken_p90.append({'kind': 'dialogue', 'id': did, 'phase': ph, 'p90': p90_rank(toks, common)})
-            add('dialogues', ph, dialogue_register(did), phase_to_subphase('dialogue', ph),
-                ['solo_active'], 'role_plays_3a')
+            add('dialogues', ph, reg_range, sp, modes, arch)
 
     # phrases.txt
     phrases_txt = read_optional('phrases.txt', lang)
     if phrases_txt:
         for h, body in blocks(phrases_txt):
             deck = h[0]
+            expected_meta_keys.add(f'deck:{deck}')
+            m = meta_entries.get(f'deck:{deck}')
+            reg_range = m['register'] if m else phrase_register(deck)
+            modes = (m['modes'] or ['solo_active']) if m else ['solo_active']
             for l in body:
                 p = cells(l)
                 if len(p) < 2:
                     continue
-                ph = phrase_phase(deck, p[1], common)
+                ph = m['phase'] if (m and m['phase'] in range(1, 7)) else phrase_phase(deck, p[1], common)
+                sp = (m['subphase'] or phase_to_subphase('phrase', ph)) if m else phase_to_subphase('phrase', ph)
                 if deck == 'survival':
                     toks = words_ur(unmark_masc(p[1]))
                     mr = max((common.get(t, len(common)) for t in toks), default=0)
                     if mr >= 3000:
                         survival_spikes.append({'id': p[0], 'max_rank': mr})
-                arch = 'graded_bridge_stories' if ph == 2 else (
+                default_arch = 'graded_bridge_stories' if ph == 2 else (
                     'cultural_talk_and_reading_5' if ph == 5 else 'native_massaging_and_words_5'
                 )
-                add('phrases', ph, phrase_register(deck), phase_to_subphase('phrase', ph),
-                    ['solo_active'], arch)
+                arch = (m['archetype'] or default_arch) if m else default_arch
+                add('phrases', ph, reg_range, sp, modes, arch)
 
     # topics.txt
     topics_raw = read_optional('topics.txt', lang)
     if topics_raw is not None:
         topic_lines = [l for l in topics_raw.splitlines() if l.strip()]
         for i, _ in enumerate(topic_lines):
-            ph = topic_phase(i)
-            arch = 'expository_and_speed_3c' if ph == 3 else 'observation_and_holes_4'
-            add('topics', ph, range(0, 5), phase_to_subphase('topic', ph),
-                ['solo_active'], arch)
+            expected_meta_keys.add(f'topic:{i}')
+            m = meta_entries.get(f'topic:{i}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else topic_phase(i)
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or phase_to_subphase('topic', ph)) if m else phase_to_subphase('topic', ph)
+            modes = (m['modes'] or ['solo_active']) if m else ['solo_active']
+            default_arch = 'expository_and_speed_3c' if ph == 3 else 'observation_and_holes_4'
+            arch = (m['archetype'] or default_arch) if m else default_arch
+            add('topics', ph, reg_range, sp, modes, arch)
 
     # real.txt
     real_txt = read_optional('real.txt', lang)
@@ -1118,11 +1391,16 @@ def audit(lang='ur'):
         for h, _ in blocks(real_txt):
             kind_r = h[0]
             rid = h[1] if len(h) > 1 else ''
-            ph = real_phase(kind_r, rid)
-            arch = 'cultural_talk_and_reading_5' if kind_r == 'say' else 'input_output_flooding_3a'
-            modes_r = ['solo_input', 'solo_active'] if kind_r == 'form' else ['solo_input']
-            add('real', ph, real_register(kind_r), phase_to_subphase('real', ph, kind_r),
-                modes_r, arch)
+            expected_meta_keys.add(f'real:{kind_r}:{rid}')
+            m = meta_entries.get(f'real:{kind_r}:{rid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else real_phase(kind_r, rid)
+            reg_range = m['register'] if m else real_register(kind_r)
+            sp = (m['subphase'] or phase_to_subphase('real', ph, kind_r)) if m else phase_to_subphase('real', ph, kind_r)
+            default_arch = 'cultural_talk_and_reading_5' if kind_r == 'say' else 'input_output_flooding_3a'
+            arch = (m['archetype'] or default_arch) if m else default_arch
+            default_modes = ['solo_input', 'solo_active'] if kind_r == 'form' else ['solo_input']
+            modes_r = (m['modes'] or default_modes) if m else default_modes
+            add('real', ph, reg_range, sp, modes_r, arch)
 
     # shows.txt
     shows_txt = read_optional('shows.txt', lang)
@@ -1130,14 +1408,19 @@ def audit(lang='ur'):
         for l in shows_txt.splitlines():
             if l.startswith('#'):
                 sid = cells(l[1:])[0]
-                ph = show_phase(sid)
-                arch = {
+                expected_meta_keys.add(f'show:{sid}')
+                m = meta_entries.get(f'show:{sid}')
+                ph = m['phase'] if (m and m['phase'] in range(1, 7)) else show_phase(sid)
+                reg_range = m['register'] if m else show_register(sid)
+                sp = (m['subphase'] or phase_to_subphase('show', ph)) if m else phase_to_subphase('show', ph)
+                modes = (m['modes'] or ['solo_input', 'world_bridge']) if m else ['solo_input', 'world_bridge']
+                default_arch = {
                     4: 'walk_of_life_tours_4',
                     5: 'cultural_talk_and_reading_5',
                     6: 'phase6_sprints_media_lifestyle',
                 }.get(ph, 'native_massaging_and_words_5')
-                add('shows', ph, show_register(sid), phase_to_subphase('show', ph),
-                    ['solo_input', 'world_bridge'], arch)
+                arch = (m['archetype'] or default_arch) if m else default_arch
+                add('shows', ph, reg_range, sp, modes, arch)
 
     # rounds.txt (counted in subphase/mode/archetype matrices; kept separate from legacy by_phase keys)
     rounds_txt = read_optional('rounds.txt', lang)
@@ -1156,6 +1439,8 @@ def audit(lang='ur'):
     if voices_txt:
         for h, body in blocks(voices_txt):
             cid = h[0]
+            expected_meta_keys.add(f'voice:{cid}')
+            m = meta_entries.get(f'voice:{cid}')
             sec = float(h[5])
             roles = h[6:]
             toks = []
@@ -1167,15 +1452,19 @@ def audit(lang='ur'):
                     toks.extend(words_ur(ur))
             pe = pace.get(cid)
             ld = smoothed_load(toks, common, pe, len(roles))
-            ph = clip_phase(sec, ld, len(roles), pe, '')
-            reg = clip_register(cid, '')
-            arch = {
+            dyn_ph = clip_phase(sec, ld, len(roles), pe, '')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else dyn_ph
+            reg = m['register'].start if m else clip_register(cid, '')
+            sp = (m['subphase'] or phase_to_subphase('clip', ph)) if m else phase_to_subphase('clip', ph)
+            modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
+            default_arch = {
                 2: 'graded_bridge_stories',
                 3: 'expository_and_speed_3c',
                 4: 'walk_of_life_tours_4',
                 5: 'native_massaging_and_words_5',
             }.get(ph, 'native_massaging_and_words_5')
-            add('voices', ph, [reg], phase_to_subphase('clip', ph), ['solo_input'], arch)
+            arch = (m['archetype'] or default_arch) if m else default_arch
+            add('voices', ph, [reg], sp, modes, arch)
             clips.append({
                 'id': cid,
                 'seconds': sec,
@@ -1183,7 +1472,7 @@ def audit(lang='ur'):
                 'roles': len(roles),
                 'load': ld,
                 'phase': ph,
-                'subphase': phase_to_subphase('clip', ph),
+                'subphase': sp,
                 'register': reg,
             })
 
@@ -1240,7 +1529,9 @@ def audit(lang='ur'):
 
     # course.txt
     course_txt = read_optional('course.txt', lang) or ''
-    units = parse_course(course_txt) if course_txt else []
+    units = parse_course(course_txt, meta_entries) if course_txt else []
+    for u in units:
+        expected_meta_keys.add(f"unit:{u['id']}")
 
     # catalog.json summary
     cat_path = os.path.join(ROOT, 'library/catalog.json')
@@ -1295,6 +1586,14 @@ def audit(lang='ur'):
                 if any('\u0600' <= c <= '\u06FF' for c in line):
                     hindi_arabic_lines.append(idx)
 
+    metadata_raw = read_optional('metadata.txt', lang)
+    if metadata_raw is not None:
+        p1_scan_files['metadata.txt'] = metadata_raw
+    if phonemes_txt is not None:
+        p1_scan_files['phonemes.txt'] = phonemes_txt
+    if si_txt is not None:
+        p1_scan_files['structured_input.txt'] = si_txt
+
     by_reg_dict = {str(k): dict(by_reg[k]) for k in range(0, 5)}
     lint_ctx = {
         'lang': lang,
@@ -1312,6 +1611,7 @@ def audit(lang='ur'):
         'voice_times': parse_timing_headers(read_optional('times.txt', lang)),
         'spoken_p90': spoken_p90,
         'arch_counts': arch_counts,
+        'p3b_missing_preview': p3b_missing_preview,
         'units': units,
         'agent': agent,
         'has_topics': topics_raw is not None,
@@ -1324,8 +1624,22 @@ def audit(lang='ur'):
         'p2_dialogues': p2_dialogues,
         'books_audio_minutes': books_audio_minutes,
         'p1_scan_files': p1_scan_files,
+        'has_metadata': has_metadata,
+        'meta_entries': meta_entries,
+        'meta_errors': meta_errors,
+        'expected_meta_keys': expected_meta_keys,
     }
     lints = run_lints(lint_ctx)
+
+    meta_by_status = collections.Counter(m['status'] for m in meta_entries.values())
+    meta_by_variety = collections.Counter(v for m in meta_entries.values() for v in m['varieties'])
+    metadata_summary = {
+        'entries': len(meta_entries),
+        'by_status': dict(meta_by_status),
+        'by_variety': dict(meta_by_variety),
+        'stories_with_preview': stories_with_preview,
+        'stories_total': stories_total,
+    }
 
     status_counts = collections.Counter(a['status'] for a in archetypes)
     lint_counts = collections.Counter(l['severity'] for l in lints)
@@ -1357,6 +1671,7 @@ def audit(lang='ur'):
         'domains': domains,
         'lints': lints,
         'summary': summary,
+        'metadata': metadata_summary,
         'together': together,
         'agent': agent,
         'books_audio_minutes': books_audio_minutes,
@@ -1790,6 +2105,8 @@ def main():
             print(f"  {dom:<24} {info['count']:>2}  {', '.join(info['present'])}")
         print(f"\nBundled Book Audio: P1={data['books_audio_minutes']['p1']:.2f} min, P2={data['books_audio_minutes']['p2']:.2f} min")
         print(f"Rounds prompts: {data['summary']['rounds_count']} | Everyday strips: {data['summary']['strips_count']} | Agent activities: {len(data['agent'])}")
+        md = data['metadata']
+        print(f"Metadata entries: {md['entries']} | Story/tale previews: {md['stories_with_preview']}/{md['stories_total']} | Status: {md['by_status']}")
         print('\n' + _fmt_lints(data))
 
     if args.strict and has_errors:

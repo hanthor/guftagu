@@ -1,3 +1,4 @@
+# Shared Hindi–Urdu (Hindustani) pack; folder stays 'ur' for backward compatibility (#108, #200).
 # This folder's language. key | value | more values
 name | Urdu and Hindi
 parts | recordings | course

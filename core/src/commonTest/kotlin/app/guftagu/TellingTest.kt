@@ -4,7 +4,7 @@ import kotlin.test.*
 
 class TellingTest {
     private val words = Words(testFiles.getValue("urdu.txt"))
-    private fun report(t: Telling, s: Settings, kept: List<Kept> = emptyList()) = Tongue(words, s.urduOnly, s.appInHi).let { x -> Report.of(t, Telling.DAY.line, s, kept) { en, a -> x.say(en, *a) } }
+    private fun report(t: Telling, s: Settings, kept: List<Kept> = emptyList()) = Tongue(words, s.urduOnly, s.appInHi).let { x -> Report.of(t, Telling.DAY.line, s, kept, say = { en, a -> x.say(en, *a) }) }
     private val t = Telling(1, 100, 80f, text = " aaj main office gaya, bahut 100% kaam {tha} ", marks = listOf(Mark(3f, Slip.STUCK), Mark(9f, Slip.STUCK), Mark(12f, Slip.ENGLISH)))
 
     @Test fun reportSaysWhatItShould() {

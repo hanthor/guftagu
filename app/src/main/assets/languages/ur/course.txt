@@ -1,11 +1,11 @@
 # welcome | Come in, sit down | Receive a guest or be one, with all the courtesies
-phrases: t01 t02 t03 t04 t05 t06 t08 t15 t18 t19 t20 t22 c04 h01 h02 h03 h04 h05 h06 h08 h14 h17 h18 h19 h21
+phrases: t01 t02 t03 t04 t05 t06 t08 t15 t18 t19 t20 t22 c04 h01 h02 h03 h04 h05 h06 h08 h14 h17 h18 h19 h21 fm01 fm02 fm03 fm04 fm05 fm06 fm07 fm08 fm09 fm10 fm11 fm12 fm13 fm14 fm15 fm16 fm17 fm18 fm19 fm20 fm21 fm22 fm23 fm24 fm25 fm26 fm27 fm28 fm29 fm30
 clips: order
 talk: mehmaan parichay
 story: nawab
 speak: 0
 # tale | And then what happened | Tell a story that holds together, with its twists
-phrases: c01 c03 c06 c10 c13 c14 c19 c20 g08 g14 g17 m01 m15
+phrases: c01 c03 c06 c10 c13 c14 c19 c20 g08 g14 g17 m01 m15 st01 st02 st03 st04 st05 st06 st07 st08 st09 st10 st11 st12 st13 st14 st15 st16 st17 st18 st19 st20 st21 st22 st23 st24 st25 st26 st27 st28 st29 st30 st31 st32
 clips: pahaad dar chadhna
 talk: train
 story: barish
@@ -13,66 +13,67 @@ speak: 10
 topics: Sport and games, Travel
 shows: storyjam teacher qissa neelesh
 # nature | Rivers, weather, seasons | Talk about nature, and worry about it politely
-phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20
+phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20 hd01 hd02 hd03 hd04 hd05 hd06 hd07 hd08 hd09 hd10 hd11 hd12 hd13 hd14 hd15 hd16
 clips: machhli pani
 story: banaras
 topics: Nature and farming
 shows: veena sitaar
 # city | Out in the city | Get around the city and describe what you see
-phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28
+phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28 tr01 tr02 tr03 tr04 tr05 tr06 tr07 tr08 tr09 tr10 tr11 tr12 tr13 tr14 tr15 tr16 tr17 tr18 tr19 tr20 tr21 tr22 tr23 tr24 tr25 tr26 tr27 tr28 tr29 tr30 tr31 tr32
 clips: cinema
+talk: cab_delivery lahore_riksha
 story: bhool
 speak: 5
 topics: Booking a cab, My district, Describing pictures
 shows: karachi taxi
 # food | What's cooking | Order, praise and explain food
-phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13 e01 e02 e03 e19 e20 e21 e22 e23 e24 e32 h07
+phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13 e01 e02 e03 e19 e20 e21 e22 e23 e24 e32 h07 kt01 kt02 kt03 kt04 kt05 kt06 kt07 kt08 kt09 kt10 kt11 kt12 kt13 kt14 kt15 kt16 kt17 kt18 kt19 kt20 kt21 kt22 kt23 kt24 kt25 kt26 kt27 kt28 kt29 kt30 kt31 kt32
 clips: chulha khana salan
-talk: chai_shop
+talk: chai_shop karachi_chai
 story: chaay
 speak: 2
 topics: Cooking, Ordering food
 # bazaar | In the bazaar | Haggle, question quality and discuss what things are worth
-phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06
+phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06 sh01 sh02 sh03 sh04 sh05 sh06 sh07 sh08 sh09 sh10 sh11 sh12 sh13 sh14 sh15 sh16 sh17 sh18 sh19 sh20 sh21 sh22 sh23 sh24 sh25 sh26 sh27 sh28 sh29 sh30 sh31 sh32
 clips: dastkari
-talk: bazaar
+talk: bazaar upi_shop
 story: birbal
 topics: Things people bought, Art and craft
 shows: qalai
 # health | How are you feeling? | Explain what's wrong and comfort someone who is ill
-phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13 hr13 hr14
+phrases: s12 r14 f08 f09 f11 g06 g19 g20 g22 c16 r13 hr13 hr14 hc01 hc02 hc03 hc04 hc05 hc06 hc07 hc08 hc09 hc10 hc11 hc12 hc13 hc14 hc15 hc16 hc17 hc18 hc19 hc20 hc21 hc22 hc23 hc24 hc25 hc26 hc27 hc28
 clips: sehat
 talk: doctor
 topics: Health
 # home | House and home | Get something fixed without losing your temper
-phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05 e04 e05 e06 e14 e15 e16 e17 e18 e29 e30 e31 hr03 hr05
+phrases: s05 s13 c05 c08 g03 g07 g16 m02 m09 r03 r05 e04 e05 e06 e14 e15 e16 e17 e18 e29 e30 e31 hr03 hr05 dr01 dr02 dr03 dr04 dr05 dr06 dr07 dr08 dr09 dr10 dr11 dr12 dr13 dr14 dr15 dr16 dr17 dr18 dr19 dr20 dr21 dr22 dr23 dr24 dr25 dr26 dr27 dr28 dr29 dr30 dr31 dr32 wt01 wt02 wt03 wt04 wt05 wt06 wt07 wt08 wt09 wt10 wt11 wt12 wt13 wt14 wt15 wt16 wt17 wt18 wt19 wt20 wt21 wt22 wt23 wt24 wt25 wt26 wt27 wt28 wt29 wt30 wt31 wt32
 talk: makaan
 story: patr
 speak: 9
 topics: Daily life, Work
 shows: jyoti
 # friends | Hearts and quarrels | Say what you feel, apologise and make up
-phrases: f02 f03 f04 f05 f06 f07 f10 f15 f16 g02 m06 m10 m13 m16 m18
-talk: dost
+phrases: f02 f03 f04 f05 f06 f07 f10 f15 f16 g02 m06 m10 m13 m16 m18 fl01 fl02 fl03 fl04 fl05 fl06 fl07 fl08 fl09 fl10 fl11 fl12 fl13 fl14 fl15 fl16 fl17 fl18 fl19 fl20 fl21 fl22 fl23 fl24 fl25 fl26 fl27 fl28 fl29 fl30 fl31 fl32
+talk: dost office_flat
 speak: 1
 speak: 11
 shows: humtv hyderabadi
 # opinion | With respect, I disagree | Argue a point and give way with grace
-phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19 h13 h20
+phrases: o01 o02 o03 o07 o08 o09 o10 o11 o13 o14 o16 c07 c09 t13 t21 m19 h13 h20 sc01 sc02 sc03 sc04 sc05 sc06 sc07 sc08 sc09 sc10 sc11 sc12 sc13 sc14 sc15 sc16 sc17 sc18 sc19 sc20 sc21 sc22 sc23 sc24 sc25 sc26 sc27 sc28 sc29 sc30
 clips: shumal
 speak: 4
 speak: 8
 topics: General knowledge, Technology
 shows: duniya shabana puliyabaazi
 # language | Polished Hindi and Urdu | Lift a plain sentence into formal Hindi or Urdu
-phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24 hr01 hr02 hr04 hr06 hr07 hr08 hr09 hr10 hr11 hr12
+phrases: r01 r02 r04 r06 r07 r08 r09 r11 r12 g10 g11 g24 hr01 hr02 hr04 hr06 hr07 hr08 hr09 hr10 hr11 hr12 vf01 vf02 vf03 vf04 vf05 vf06 vf07 vf08 vf09 vf10 vf11 vf12 vf13 vf14 vf15 vf16 vf17 vf18 vf19 vf20 vf21 vf22 vf23 vf24 vf25 vf26 vf27 vf28 vf29 vf30 vf31 vf32 vf33 vf34 vf35 vf36
 story: zaban
 speak: 3
 speak: 6
 topics: The Urdu language, Books and learning, Music and film
 shows: urdunama lyricist malhar khayal
 # farewell | Leaving, slowly | Take your leave, look back and quote a couplet
-phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06 h09 h10 h11 h12 h15 h16 h22 d01 d02 d03 d04 d05 d06
+phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06 h09 h10 h11 h12 h15 h16 h22 d01 d02 d03 d04 d05 d06 pk01 pk02 pk03 pk04 pk05 pk06 pk07 pk08 pk09 pk10 pk11 pk12 pk13 pk14 pk15 pk16
 talk: rukhsat tyohar
 story: khat
 speak: 7
