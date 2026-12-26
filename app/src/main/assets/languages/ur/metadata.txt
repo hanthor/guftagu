@@ -204,3 +204,11 @@ voice:dastkari | 0 | | 3 | Lucknow | | solo_input | native_checked |
 voice:shumal | 0 | | 3 | Shared | | solo_input | native_checked |
 voice:salan | 0 | | 3 | Shared | | solo_input | native_checked |
 voice:mol | 0 | | 3 | Shared | | solo_input | native_checked |
+
+# ---- Phonemic acuity contrast packs (6)
+phoneme:retro_dental | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:voiceless_asp | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:voiced_asp | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |

@@ -2677,4 +2677,31 @@ Session done | مشق مکمل | अभ्यास पूरा
 Knew it: %d | پتا تھا: %d | पता था: %d
 Not yet: %d | ابھی نہیں: %d | अभी नहीं: %d
 Before you listen | سننے سے پہلے | सुनने से पहले
+Train your ear | کان کی مشق | कान का अभ्यास
+Tell tricky Hindi and Urdu sounds apart by ear | ہندی اور اردو کی باریک آوازوں کو سن کر پہچانیے | हिंदी और उर्दू की बारीक़ आवाज़ों को सुनकर पहचानिए
+Listen closely before seeing any spelling. Pick each contrast pack to train your ear. | ہجے دیکھنے سے پہلے غور سے سنیے۔ مشق کے لیے کوئی ایک جوڑا چنیے۔ | वर्तनी देखने से पहले ध्यान से सुनिए। अभ्यास के लिए कोई एक सेट चुनिए।
+Are these two the same sound or different? | کیا یہ دونوں آوازیں ایک جیسی ہیں یا الگ؟ | क्या ये दोनों आवाज़ें एक जैसी हैं या अलग?
+Which sound did you hear? | آپ نے کون سی آواز سنی؟ | आपने कौन सी आवाज़ सुनी?
+Which word did you hear? | آپ نے کون سا لفظ سنا؟ | आपने कौन सा शब्द सुना?
+Play both | دونوں سنیے | दोनों सुनिए
+Play first | پہلی سنیے | पहली सुनिए
+Play second | دوسری سنیے | दूसरी सुनिए
+Same | ایک جیسی | एक जैसी
+Different | الگ | अलग
+Ear training complete | کان کی مشق مکمل | कान का अभ्यास पूरा
+You heard %d of %d right | آپ نے %d میں سے %d صحیح سنے | आपने %d में से %d सही सुने
+Not quite | تھوڑا فرق ہے | थोड़ा फ़र्क़ है
+Hear two sounds, sort them, and match them by ear. | دو آوازیں سنیے، انھیں الگ کیجیے اور سن کر پہچانیے۔ | दो आवाज़ें सुनिए, उन्हें अलग कीजिए और सुनकर पहचानिए।
+Retroflex vs. dental | مڑی ہوئی اور دانت والی آوازیں | मूर्धन्य और दंत्य आवाज़ें
+Tip of the tongue against the teeth vs. curled back on the roof of the mouth. | زبان کی نوک دانتوں سے لگے بمقابلہ پیچھے تالو کی طرف مڑے۔ | जीभ की नोक दाँतों को छुए बनाम पीछे तालू की ओर मुड़े।
+Plain vs. airy stops | سادہ اور ہوا والی آوازیں | साधारण और महाप्राण आवाज़ें
+No puff of air after the stop vs. a clear burst of breath. | سادہ آواز کے بعد ہوا نہیں نکلتی، دوسری میں صاف سانس نکلتی ہے۔ | साधारण आवाज़ में हवा नहीं निकलती, दूसरी में साफ़ साँस निकलती है।
+Plain vs. breathy voiced stops | گہری سادہ اور بھاری آوازیں | साधारण और सघोष महाप्राण आवाज़ें
+Clean voiced consonant vs. deep breathy voice released with the vowel. | صاف آواز بمقابلہ سانس بھری گہری آواز۔ | साफ़ आवाज़ बनाम गहरी साँस भरी आवाज़।
+Plain vs. nasal vowels | سادہ اور ناک والی آوازیں | साधारण और अनुनासिक स्वर
+Pure vowel through the mouth vs. letting air resonate through the nose. | صرف منہ سے نکلنے والی آواز بمقابلہ ناک میں گونجتی آواز۔ | केवल मुँह से निकलने वाली आवाज़ बनाम नाक में गूँजने वाली आवाज़।
+Deep Urdu and nuqta sounds | گہری اردو اور نقطے والی آوازیں | गहरी उर्दू और नुक़्ता आवाज़ें
+Everyday stops vs. deeper throat or fricative Urdu sounds marked with a dot. | عام آوازیں بمقابلہ گلے سے یا نقطے کے ساتھ نکلنے والی آوازیں۔ | आम आवाज़ें बनाम गले से या नुक़्ते वाली आवाज़ें।
+Short vs. long vowels and doubles | چھوٹی، لمبی اور دوہری آوازیں | छोटी, लंबी और दोहरी आवाज़ें
+Holding a vowel or consonant twice as long changes the word completely. | آواز کو دوگنا کھینچنے یا دہرانے سے لفظ کا مطلب بدل جاتا ہے۔ | आवाज़ को दुगना खींचने या दोहराने से शब्द का मतलब बदल जाता है।
 
