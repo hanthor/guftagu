@@ -79,3 +79,49 @@ def test_shipped_twins_tsv_validates_and_covers_anchors():
     rows = [l for l in open(TWINS_PATH, encoding="utf8") if l.strip() and not l.startswith("#")]
     assert len(rows) >= 4000
     assert os.path.getsize(TWINS_PATH) < 1_500_000
+
+
+def test_overrides_mark_english_words_and_spell_them(tmp_path):
+    path = tmp_path / "o.tsv"
+    path.write_text("busy\tव्यस्त:0,मसरूफ़:4,बिज़ी:2:en=بزی\n", encoding="utf8")
+    clusters, stops = tw.load_overrides(str(path))
+    assert clusters == [[("व्यस्त", 0), ("मसरूफ़", 4), ("बिज़ी", 2)]]
+    assert stops[d.hi_key("बिज़ी")] == 2
+    assert tw.load_english(str(path)) == {d.hi_key("बिज़ी"): "بزی"}
+
+
+def _shipped_rows():
+    """key -> (stop, origin, {twin key: (stop, is English)})."""
+    cols = [l.rstrip("\n").split("\t") for l in open(TWINS_PATH, encoding="utf8") if l.strip() and not l.startswith("#")]
+    origin = {c[0]: c[2] for c in cols}
+    rows = {}
+    for k, stop, orig, twins in cols:
+        parts = [t.split(":") for t in twins.split(",") if t]
+        rows[k] = (int(stop), orig, {d.hi_key(p[0]): (int(p[1]), len(p) == 5 or origin.get(d.hi_key(p[0])) == "en") for p in parts})
+    return rows
+
+
+def test_top_word_pages_show_the_three_way_triangle():
+    rows = _shipped_rows()
+    for formal, shared, english in (("प्रतीक्षा", "इंतज़ार", "वेट"), ("कठिन", "मुश्किल", "टफ़"), ("समय", "वक़्त", "टाइम")):
+        f, s, e = d.hi_key(formal), d.hi_key(shared), d.hi_key(english)
+        for here, others in ((f, (s, e)), (s, (f, e))):
+            for other in others:
+                assert other in rows[here][2], f"{here} lacks {other}"
+            assert rows[here][2][e][1], f"{e} is not marked English on {here}"
+
+
+def test_overrides_hold_150_three_way_clusters_and_every_loan_is_shown():
+    clusters, _ = tw.load_overrides(OVERRIDES_PATH)
+    english = tw.load_english(OVERRIDES_PATH)
+    three_way = set()
+    for cl in clusters:
+        keys = {d.hi_key(w): s for w, s in cl}
+        en = [k for k in keys if k in english]
+        if en and any(s <= 1 for k, s in keys.items() if k not in english) and any(s >= 2 for k, s in keys.items() if k not in english):
+            three_way.add(frozenset(keys))
+    assert len(three_way) >= 150, len(three_way)
+    rows = _shipped_rows()
+    shown = {k for _, _, twins in rows.values() for k, (_, is_en) in twins.items() if is_en}
+    missing = sorted(set(english) - shown)
+    assert not missing, f"English words on no page: {missing}"
