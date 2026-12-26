@@ -88,9 +88,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Build Hear the Difference, Sort into Columns, Spot That Sound, and optional Ear->Script dictation (retroflex/dental, aspirated pairs, nasalization).',
+        'status': 'built',
+        'built_in': 'phonemes.txt (6 contrast packs, 48 minimal pairs), PhonemesScreen, Web /phonemes',
+        'gap_note': 'Spot That Sound sentence tap and optional Ear->Script dictation remain future enhancements.',
     },
     {
         'id': 'photos_pronouns_si',
@@ -1039,7 +1039,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
+    for fn in ('strips.txt', 'phonemes.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or line.startswith('#') or line.startswith('@'):
@@ -1191,6 +1191,20 @@ def audit(lang='ur'):
             modes = (m['modes'] or ['solo_input']) if m else ['solo_input']
             arch = (m['archetype'] or 'pragmatic_strips') if m else 'pragmatic_strips'
             add('strips_solo', ph, reg_range, sp, modes, arch)
+
+    # phonemes.txt (Phase 1B daily phonemic acuity packs)
+    phonemes_txt = read_optional('phonemes.txt', lang)
+    if phonemes_txt:
+        for h, _ in blocks(phonemes_txt):
+            pid = h[0]
+            expected_meta_keys.add(f'phoneme:{pid}')
+            m = meta_entries.get(f'phoneme:{pid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 1
+            reg_range = m['register'] if m else (_parse_meta_register(h[8]) if len(h) > 8 else range(0, 5))
+            sp = (m['subphase'] or '1B') if m else '1B'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'phonemic_acuity') if m else 'phonemic_acuity'
+            add('phonemes', ph, reg_range, sp, modes, arch)
 
     # stories.txt
     stories_txt = read_optional('stories.txt', lang)
@@ -1509,6 +1523,8 @@ def audit(lang='ur'):
     metadata_raw = read_optional('metadata.txt', lang)
     if metadata_raw is not None:
         p1_scan_files['metadata.txt'] = metadata_raw
+    if phonemes_txt is not None:
+        p1_scan_files['phonemes.txt'] = phonemes_txt
 
     by_reg_dict = {str(k): dict(by_reg[k]) for k in range(0, 5)}
     lint_ctx = {

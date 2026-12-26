@@ -1,0 +1,59 @@
+# retro_dental | Retroflex vs. dental | ت، د | त, द | t / d (teeth) | ٹ، ڈ | ट, ड | t / d (curled) | 0..4 | Tip of the tongue against the teeth vs. curled back on the roof of the mouth.
+= دال | दाल | daal | lentils | ڈال | डाल | daal | branch
+= آتا | आता | aata | comes | آٹا | आटा | aata | flour
+= روتی | रोती | roti | crying | روٹی | रोटी | roti | flatbread
+= موتی | मोती | moti | pearl | موٹی | मोटी | moti | thick
+= پیتا | पीता | peeta | drinks | پیٹا | पीटा | peeta | beat
+= تال | ताल | taal | rhythm | ٹال | टाल | taal | put off
+= پتا | पता | pata | address | پٹا | पटा | pata | strap
+= تول | तोल | tol | weight | ٹول | टोल | tol | group
+
+# voiceless_asp | Plain vs. airy stops | ک، پ، ت، چ | क, प, त, च | k / p / t / ch | کھ، پھ، تھ، چھ | ख, फ, थ, छ | kh / ph / th / chh | 0..4 | No puff of air after the stop vs. a clear burst of breath.
+= کان | कान | kaan | ear | کھان | खान | khaan | mine
+= کال | काल | kaal | era | کھال | खाल | khaal | skin
+= پل | पल | pal | moment | پھل | फल | phal | fruit
+= پٹنا | पटना | patna | to settle | پھٹنا | फटना | phatna | to tear
+= تالی | ताली | taali | clap | تھالی | थाली | thaali | plate
+= تان | तान | taan | tune | تھان | थान | thaan | cloth roll
+= چال | चाल | chaal | walk | چھال | छाल | chhaal | tree bark
+= ٹیک | टेक | tek | support | ٹھیک | ठीक | theek | fine
+
+# voiced_asp | Plain vs. breathy voiced stops | گ، ب، د، ڈ | ग, ब, द, ड | g / b / d | گھ، بھ، دھ، ڈھ | घ, भ, ध, ढ | gh / bh / dh | 0..4 | Clean voiced consonant vs. deep breathy voice released with the vowel.
+= گول | गोल | gol | round | گھول | घोल | ghol | mixture
+= بار | बार | baar | time | بھار | भार | bhaar | weight
+= باپ | बाप | baap | father | بھاپ | भाप | bhaap | steam
+= بائی | बाई | baai | house help | بھائی | भाई | bhaai | brother
+= دان | दान | daan | gift | دھان | धान | dhaan | paddy
+= دونا | दोना | dona | leaf cup | دھونا | धोना | dhona | to wash
+= ڈال | डाल | daal | branch | ڈھال | ढाल | dhaal | shield
+= ڈول | डोल | dol | bucket | ڈھول | ढोल | dhol | drum
+
+# nasal_vowels | Plain vs. nasal vowels | ا، ی، ے | आ, ई, ए | oral | اں، یں، یں | आँ, ईं, एँ | nasal | 0..4 | Pure vowel through the mouth vs. letting air resonate through the nose.
+= ہے | है | hai | is | ہیں | हैं | hain | are
+= کہا | कहा | kaha | said | کہاں | कहाँ | kahaan | where
+= ساس | सास | saas | mother-in-law | سانس | साँस | saans | breath
+= کاٹا | काटा | kaata | cut | کانٹا | काँटा | kaanta | thorn
+= پوچھ | पूछ | poochh | ask | پونچھ | पूँछ | poonchh | tail
+= باس | बास | baas | smell | بانس | बाँस | baans | bamboo
+= گود | गोद | god | lap | گوند | गोंद | gond | glue
+= بات | बात | baat | talk | بانٹ | बाँट | baant | share
+
+# urdu_sounds | Deep Urdu and nuqta sounds | ک، کھ، گ، ج، پھ | क, ख, ग, ज, फ | k / kh / g / j / ph | ق، خ، غ، ز، ف | क़, ख़, ग़, ज़, फ़ | q / kh / gh / z / f | 2..4 | Everyday stops vs. deeper throat or fricative Urdu sounds marked with a dot.
+= جنگ | जंग | jang | war | زنگ | ज़ंग | zang | rust
+= سجا | सजा | saja | decorated | سزا | सज़ा | saza | punishment
+= جینا | जीना | jeena | to live | زینہ | ज़ीना | zeena | staircase
+= جرا | जरा | jara | old age | ذرا | ज़रा | zara | a little
+= پھن | फन | phan | snake hood | فن | फ़न | fan | art
+= کھانا | खाना | khaana | food | خانہ | ख़ाना | khaana | room
+= کمر | कमर | kamar | waist | قمر | क़मर | qamar | moon
+= باگ | बाग | baag | rein | باغ | बाग़ | baagh | garden
+
+# length_doubles | Short vs. long vowels and doubles | چھوٹی آواز | छोटी आवाज़ | short / single | لمبی یا دوہری آواز | लंबी या दोहरी आवाज़ | long / doubled | 0..4 | Holding a vowel or consonant twice as long changes the word completely.
+= کم | कम | kam | less | کام | काम | kaam | work
+= دن | दिन | din | day | دین | दीन | deen | faith
+= من | मन | man | mind | مان | मान | maan | respect
+= پر | पर | par | on | پار | पार | paar | across
+= پتا | पता | pata | address | پتّا | पत्ता | patta | leaf
+= بچا | बचा | bacha | saved | بچہ | बच्चा | bachcha | child
+= پکا | पका | paka | cooked | پکّا | पक्का | pakka | solid
+= گلا | गला | gala | throat | گلّا | गल्ला | galla | cashbox

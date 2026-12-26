@@ -185,6 +185,7 @@ function home() {
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
     h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('a', { class: 'card', href: '/together' }, h('b', {}, tr('Practise with someone')), h('span', { class: 'quiet' }, tr('Share one screen with a helper'))),
+    web.hasPhonemes() && h('a', { class: 'card', href: '/phonemes' }, h('b', {}, tr('Train your ear')), h('span', { class: 'quiet' }, tr('Tell tricky Hindi and Urdu sounds apart by ear'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -629,6 +630,75 @@ function together() {
     leave = time; show()
   }
   setup()
+}
+
+// ---- Daily phonemic acuity suite (Phase 1B).
+function phonemesList() {
+  const packs = web.phonemes()
+  page({ title: tr('Train your ear'), back: '/' },
+    quiet('Listen closely before seeing any spelling. Pick each contrast pack to train your ear.'),
+    h('ul', { class: 'list' }, packs.map(p => h('li', {}, h('a', { class: 'card', href: `/phonemes/${p.id}` },
+      h('b', {}, p.title), h('span', { class: 'quiet' }, p.cue), p.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+function phonemeSession(id) {
+  const pack = web.phonemePack(id, Math.floor(Math.random() * 2 ** 31)); if (!pack) return lost()
+  const { title, steps } = pack, top = { title, back: '/phonemes' }, [time, to] = timed()
+  const picks = [], right = [], wrong = []
+  const speakOne = line => voice.say('phoneme', [line], { whole: true })
+  const speakBoth = (a, b) => voice.say('phoneme', [a, b], { whole: true })
+  function show(at) {
+    if (at >= steps.length) {
+      web.phonemeDone(id, right, wrong)
+      time()
+      return page({ ...top, progress: 100, bottom: link(tr('Train your ear'), '/phonemes', 'main') },
+        h('h2', {}, tr('Ear training complete')),
+        h('p', {}, tr('You heard %d of %d right', right.length, steps.length)),
+        quiet(pack.cue))
+    }
+    const st = steps[at], picked = picks[at]
+    const prompt = st.kind === 'SAME_DIFF' ? 'Are these two the same sound or different?' : st.kind === 'SORT' ? 'Which sound did you hear?' : 'Which word did you hear?'
+    const next = button(at < steps.length - 1 ? tr('Next') : tr('Finish'), () => to(() => show(at + 1)), 'main')
+    next.disabled = picked == null
+    const controls = st.kind === 'SAME_DIFF'
+      ? h('div', { class: 'row' },
+          button(tr('Play both'), () => speakBoth(st.first, st.second), 'tonal', 'play'),
+          button(tr('Play first'), () => speakOne(st.first), 'edge'),
+          button(tr('Play second'), () => speakOne(st.second), 'edge'))
+      : button(tr('Listen'), () => speakOne(st.first), 'tonal', 'play')
+    const options = st.kind === 'SAME_DIFF' ? [h('span', {}, tr('Same')), h('span', {}, tr('Different'))]
+      : st.kind === 'SORT' ? [scripts(pack.sideA, { en: false }), scripts(pack.sideB, { en: false })]
+      : [scripts(st.a, { en: !web.settings().only }), scripts(st.b, { en: !web.settings().only })]
+    const choices = options.map((content, idx) => h('button', {
+      type: 'button',
+      class: 'choice' + (picked == null ? '' : idx === st.answer ? ' right' : idx === picked ? ' wrong' : ''),
+      'aria-disabled': picked != null ? 'true' : null,
+      onclick: () => {
+        if (picks[at] != null) return
+        picks[at] = idx
+        if (idx === st.answer) right.push(st.first); else wrong.push(st.first)
+        show(at)
+      },
+    }, content))
+    const reveal = picked != null && h('div', { class: 'part', role: 'status' },
+      h('p', {}, h('b', {}, picked === st.answer ? tr('Correct') : tr('Not quite'))),
+      quiet(pack.cue),
+      h('div', { class: 'row' },
+        button('', () => speakOne(st.a), 'edge'),
+        button('', () => speakOne(st.b), 'edge')))
+    if (reveal) {
+      const [ba, bb] = reveal.querySelectorAll('button')
+      ba.replaceChildren(scripts(st.a, { en: !web.settings().only }))
+      bb.replaceChildren(scripts(st.b, { en: !web.settings().only }))
+    }
+    page({ ...top, progress: 100 * at / steps.length, bottom: next },
+      h('h2', {}, tr(prompt)),
+      quiet(tr('%d of %d', at + 1, steps.length)),
+      controls,
+      h('div', { class: 'list' }, choices),
+      reveal)
+    if (picked == null) { if (st.kind === 'SAME_DIFF') speakBoth(st.first, st.second); else speakOne(st.first) }
+  }
+  leave = time; show(0)
 }
 
 // ---- Videos for beginners, by others, on YouTube.
@@ -1160,6 +1230,8 @@ function route() {
   else if (p === '/videos') videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/together') return together()
+  else if (p === '/phonemes') return phonemesList()
+  else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it

@@ -8,7 +8,7 @@ enum class Act(val skill: Skill) {
     RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN),
     BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK),
     LIFE(Skill.SPEAK), ASK(Skill.SPEAK),
-    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), REAL(Skill.WORDS),
+    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), REAL(Skill.WORDS),
     TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN),
 }
 /**
@@ -75,7 +75,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE, Act.TELL -> 4; Act.VOICES -> 8; Act.ASK -> 10
-        Act.WATCH -> 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5
+        Act.WATCH -> 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5
         Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
@@ -115,6 +115,7 @@ object Guide {
         Act.TELL -> Telling.PROMPTS.any { "tell-prompt:${it.id}" == i.key }
         Act.MAKE -> content.makes.any { m -> listOf("do", "say", "teach").any { p -> m.finishKey(p) == i.key } }
         Act.STRIP -> content.strips.any { "strip:${it.id}" == i.key }
+        Act.PHONEMES -> content.phonemes.any { "phonemes:${it.id}" == i.key }
         Act.REAL -> i.key == "sayings" || content.real.forms.any { "form:${it.id}" == i.key } || content.real.talk.any { "keep:${it.id}" == i.key }
         Act.VOICES -> content.prompts.find { "round:${it.id}" == i.key }?.let { p -> library.count { c -> c.ask != null && Rounds.key(c.ask.ur) in p.asked } >= Rounds.FEWEST } == true
         else -> true
@@ -177,7 +178,7 @@ object Guide {
                 "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "book" -> Act.BOOK
                 "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
-                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP
+                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES
                 "form", "keep", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
                 "show" -> Act.SHOW; "shelf" -> Act.SHELF
                 "deva", "script" -> Act.READ; else -> null
@@ -262,6 +263,14 @@ object Guide {
                     val weight = if (listenPhase == 1 && spec > 1) 9.0f else if (listenPhase == 1) 8.2f else 2.6f
                     add(weigh(Item(Act.BOOK, chosenKey), weight))
                 }
+            }
+
+            if (listenPhase in 1..2 && activeDays >= 1 && content.phonemes.isNotEmpty()) {
+                val eligible = content.phonemes.filter { spec in Curriculum.phonemeRegister(it, content.metadata) }
+                val nextPack = eligible.firstOrNull { "phonemes:${it.id}" !in past && !cool("phonemes:${it.id}") }
+                    ?: eligible.filter { !cool("phonemes:${it.id}") && (past["phonemes:${it.id}"]?.let { d -> d < today && today - d >= 3 } != false) }
+                        .minByOrNull { past["phonemes:${it.id}"] ?: 0L }
+                nextPack?.let { add(weigh(Item(Act.PHONEMES, "phonemes:${it.id}"), if (listenPhase == 1) 3.2f else 1.4f)) }
             }
 
             if (listenPhase == 2 && content.strips.isNotEmpty()) {
@@ -407,7 +416,7 @@ object Guide {
     private fun order(l: List<Item>): List<Item> {
         val rank = listOf(
             // 1. Warm-up
-            Act.RECALL, Act.TRACK, Act.AGAIN, Act.READ,
+            Act.RECALL, Act.TRACK, Act.AGAIN, Act.PHONEMES, Act.READ,
             // 2. Peak new input
             Act.WATCH, Act.BOOK, Act.STRIP, Act.HEAR, Act.VOICES, Act.STORY, Act.REAL,
             // 3. Active use / output

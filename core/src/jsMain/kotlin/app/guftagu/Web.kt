@@ -142,6 +142,36 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun togetherDone(knew: Array<dynamic>, notYet: Array<dynamic>, tale: String = "") {
         Together(emptyList(), knew.map(::line), notYet.map(::line), 0, tale).keep(store, content.common)
     }
+    // ---- Daily phonemic acuity suite (Phase 1B).
+    fun hasPhonemes() = content.phonemes.isNotEmpty()
+    fun phonemes() = content.phonemes.sortedBy { if (set.effectiveSpectrum in Curriculum.phonemeRegister(it, content.metadata)) 0 else 1 }.data {
+        json("id" to it.id, "title" to tongue.say(it.title), "cue" to tongue.say(it.cue), "done" to ("phonemes:${it.id}" in store.finished))
+    }
+    fun phonemePack(id: String, seed: Int): dynamic {
+        val p = content.phonemes.find { it.id == id } ?: return null
+        val steps = p.session(seed, set.noReading)
+        return json(
+            "id" to p.id,
+            "title" to tongue.say(p.title),
+            "cue" to tongue.say(p.cue),
+            "sideA" to p.sideA.data(),
+            "sideB" to p.sideB.data(),
+            "steps" to steps.data { st ->
+                json(
+                    "kind" to st.kind.name,
+                    "first" to st.first.data(),
+                    "second" to st.second?.data(),
+                    "a" to st.pair.a.data(),
+                    "b" to st.pair.b.data(),
+                    "answer" to st.answerIndex,
+                )
+            },
+        )
+    }
+    fun phonemeDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
+        val p = content.phonemes.first { it.id == id }
+        p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
+    }
     private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w, content.metadata)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }

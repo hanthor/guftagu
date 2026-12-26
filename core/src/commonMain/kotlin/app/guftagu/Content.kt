@@ -152,6 +152,8 @@ class Content(read: (String) -> String) {
     fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
     /** Four-panel wordless everyday situations for solo listening and sequencing. */
     val strips by lazy { SoloStrip.readAll(tryTaught("strips.txt")) }
+    /** Minimal-pair contrast packs for the Phase 1B daily phonemic acuity suite. */
+    val phonemes by lazy { PhonemePack.readAll(tryTaught("phonemes.txt")) }
     /** Unified content metadata manifest (single source of truth shared with ramp_audit.py). */
     val metadata: ContentMetadata = ContentMetadata.parse(tryTaught("metadata.txt"))
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
