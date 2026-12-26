@@ -1026,16 +1026,20 @@ function you() {
   const s = web.settings(), again = () => { const y = scrollY; you(); scrollTo(0, y) }
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', 'aria-label': tr('Restore'), onchange: async () => { const f = file.files[0]; file.value = ''; if (f) sure(await f.text()) } })
   function sure(json) {
-    const d = h('dialog', { 'aria-label': tr('Replace progress?'), onclose: () => d.remove() }, h('div', {}, h('h2', {}, tr('Replace progress?')), h('p', {}, tr('Everything in this browser will be replaced by the backup.')),
-      h('div', { class: 'row' }, button(tr('Replace'), async () => { d.close(); try { web.restore(json); web.welcomed(); await tongues(); again(); said(tr('Backup restored.')) } catch { said(tr("That file isn't a Guftagu backup. Nothing was changed.")) } }, 'tonal'), button(tr('Keep current'), () => d.close()))))
+    const d = h('dialog', { 'aria-label': tr('Replace progress?'), onclose: () => d.remove() }, h('div', {}, h('h2', {}, tr('Replace progress?')), h('p', {}, tr('Merge combines both devices and keeps your current settings. Replace overwrites everything in this browser.')),
+      h('div', { class: 'row' },
+        button(tr('Merge'), async () => { d.close(); try { web.merge(json); web.welcomed(); await tongues(); again(); said(tr('Backup merged.')) } catch { said(tr("That file isn't a Guftagu backup. Nothing was changed.")) } }, 'tonal'),
+        button(tr('Replace'), async () => { d.close(); try { web.restore(json); web.welcomed(); await tongues(); again(); said(tr('Backup restored.')) } catch { said(tr("That file isn't a Guftagu backup. Nothing was changed.")) } }, 'edge'),
+        button(tr('Keep current'), () => d.close()))))
     document.body.append(d); d.showModal()
   }
-  async function save() {
-    const f = new File([web.export()], 'guftagu-backup.json', { type: 'application/json' })
+  async function download(f) {
     // An iPhone's Home Screen apps can't download, but can hand a file on.
     if (apple && navigator.canShare?.({ files: [f] })) return navigator.share({ files: [f] }).catch(() => {})
     const url = URL.createObjectURL(f); h('a', { href: url, download: f.name }).click(); setTimeout(() => URL.revokeObjectURL(url), 1e4)
   }
+  const save = () => download(new File([web.export()], 'guftagu-backup.json', { type: 'application/json' }))
+  const saveCsv = () => download(new File([web.exportWordsCsv()], 'guftagu-words.csv', { type: 'text/csv;charset=utf-8' }))
   const kept = [...off.kept].filter(i => web.has(i)), size = kept.reduce((n, i) => n + web.row(i).bytes, 0), set = x => () => { web.show(x, !web.settings()[x]); again() }
   page({ title: tr('Settings') },
     h('section', { class: 'panel' }, h('h3', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? '')),
@@ -1047,7 +1051,7 @@ function you() {
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.only, onchange: async e => { web.only(e.target.checked); await tongues().catch(() => {}); again() } }), h('span', {}, h('b', {}, tr('No English')), h('br'), h('span', { class: 'quiet' }, tr('No English and no roman letters anywhere'))))),
     off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
-      h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge')), file),
+      h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge'), button(tr('Export words'), saveCsv, 'edge')), file),
     h('section', { class: 'panel' }, h('h3', {}, tr('Send feedback')), quiet('Spot a typo, bad audio, or an idea? Tell us in a tap, with no account.'),
       queuedFeedbackCount() > 0 && quiet('Saved — will send when online.'),
       h('div', { class: 'row' }, button(tr('Send feedback'), () => feedbackModal({ kind: 'app', target: 'settings' }, () => again()), 'edge'),
