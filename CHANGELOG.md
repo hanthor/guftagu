@@ -1,5 +1,11 @@
 # Changes
 
+## 1.34
+
+- **Everyday Hindustani, Lucknowi & Pakistani Urdu focus:** aligned 27 Devanagari/Urdu/Roman splits with a new `L14` parity check in `ramp_audit.py`, added everyday Hindustani/Hindi text variants for Phase 1–2 picture books (`read`, `count`, `fire`, `wax`) while preserving Urdu/Lucknowi originals at stops 3–4, added spoken Devanagari phonology lessons (*medial schwa drop*, *अह → eh*) plus pan-Indian and Pakistan street signs, and added an orthogonal *Focus variety* selector (`Anywhere`, `Lucknow`, `Pakistan`, `Delhi`, `Mumbai`, `Hyderabad`) with `ur-PK` locale priority and *Assalaam-o-Alaikum!* greeting for Pakistan.
+- **Hinglish twins, urban dialogues & pronoun modules:** expanded `twins.tsv` to 10,992 rows with 60 curated 3-way Hindi–Urdu–Hinglish clusters, added 3 modern urban dialogues (`upi_shop`, `cab_delivery`, `office_flat`), added `# talk | you` (`आप / तुम / तू`) and `# form | hum` modules to `real.txt`, and exported all 327 unchecked (`*`) dictionary entries to `docs/dictionary-ours-review.tsv`.
+- **Web parity & data portability:** brought all 12 *Everyday situations* 4-panel picture strips to Web (`web/test/strips.test.mjs`), added non-destructive **Merge** on backup restore across Android/iOS and Web, and added **Export words** (CSV) for Anki and spreadsheets.
+
 ## 1.33
 
 - **Hindi–Urdu spectrum word twins:** added a 10,964-word `CC BY-SA 4.0` twin database (`twins.tsv`, 20,957 links across 5 register stops from pure Hindi to literary Urdu) built from Wiktionary extracts and curated anchor clusters. Word pages on Android and web now show cross-register twins under *Across Hindi and Urdu* ordered toward your slider setting, with register band labels and live reordering.
