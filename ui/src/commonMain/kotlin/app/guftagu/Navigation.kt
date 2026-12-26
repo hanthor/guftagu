@@ -149,6 +149,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
                     "partner" -> BarrierScreen(env, arg)
+                    "silents" -> SilentVideosListScreen(env, go)
+                    "silent" -> env.content.silentVideos.find { it.id == arg }?.let { SilentVideoScreen(env, it) } ?: SilentVideosListScreen(env, go)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
