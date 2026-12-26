@@ -54,4 +54,28 @@ class BackupTest {
         val s = phone(text)
         for (key in listOf("memory", "days", "finished", "misses", "settings")) { assertFails(key) { s.restore(JsonObject(file - key).toString()) }; assertSame(phone(text), s) }
     }
+
+    @Test fun mergeCombinesProgressAndKeepsSettings() {
+        val a = Store(null, { 10L }) {}
+        a.update { it.withSpectrum(0).copy(place = "Delhi") }
+        a.finish("story:nawab")
+        val b = phone(text)
+        assertFails { a.merge("{not valid json") }
+        assertEquals(0, a.settings.effectiveSpectrum)
+        assertTrue("story:nawab" in a.finished)
+        a.merge(b.export())
+        assertEquals(0, a.settings.effectiveSpectrum, "merge keeps current settings")
+        assertEquals("Delhi", a.settings.place)
+        assertTrue("story:nawab" in a.finished)
+        assertTrue(a.kept.isNotEmpty())
+        assertTrue(a.memory.isNotEmpty())
+    }
+
+    @Test fun exportWordsCsvFormatsKeptEntries() {
+        val s = phone(text)
+        val csv = s.exportWordsCsv()
+        val lines = csv.trim().lines()
+        assertTrue(lines.first().startsWith("urdu,devanagari,roman,english,"))
+        assertEquals(s.kept.size + 1, lines.size)
+    }
 }

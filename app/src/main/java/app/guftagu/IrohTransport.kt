@@ -290,10 +290,15 @@ class IrohTransport(
                         when (val frame = readFrame(bi.recv())) {
                             is PairProtocol.ControlFrame.StoryOffer -> handleStoryOffer(bi.send(), bi.recv(), frame, onStoryReceived)
                             is PairProtocol.ControlFrame.PanelRecording -> handlePanelRecording(bi.send(), bi.recv(), frame, onStoryReceived)
+                            is PairProtocol.ControlFrame.ClarificationClip -> handleClarificationClip(bi.send(), bi.recv(), frame)
+                            is PairProtocol.ControlFrame.SketchBundle -> handleSketchBundle(bi.send(), frame)
                             is PairProtocol.ControlFrame.SessionStart,
                             is PairProtocol.ControlFrame.StepAdvance,
                             is PairProtocol.ControlFrame.LearnerTap,
                             is PairProtocol.ControlFrame.SessionEnd,
+                            is PairProtocol.ControlFrame.BarrierStart,
+                            is PairProtocol.ControlFrame.BarrierPick,
+                            is PairProtocol.ControlFrame.BarrierRound,
                             -> main.post { liveFrameListener?.invoke(frame) }
                             else -> Unit
                         }
@@ -346,6 +351,8 @@ class IrohTransport(
             source = StorySource.NURTURER,
             sent = true,
             sha256 = sha,
+            clarifications = emptyList(),
+            sketch = null,
         )
         main.post { onStoryReceived(decoded) }
         writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeId, true))
@@ -427,6 +434,69 @@ class IrohTransport(
         runCatching { send.finish() }
     }
 
+    private suspend fun handleClarificationClip(
+        send: SendStream,
+        recv: RecvStream,
+        frame: PairProtocol.ControlFrame.ClarificationClip,
+    ) {
+        val safeStoryId = runCatching { AndroidPrivateLibrary.requireSafeStoryId(frame.storyId) }.getOrNull()
+        val safeClarId = runCatching { AndroidPrivateLibrary.requireSafeClarId(frame.clarificationId) }.getOrNull()
+        if (safeStoryId == null || safeClarId == null) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(frame.clarificationId, false, "id"))
+            runCatching { send.finish() }
+            return
+        }
+        if (frame.bytes !in 1L..PairProtocol.MAX_AUDIO_BYTES) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeClarId, false, "size"))
+            runCatching { send.finish() }
+            return
+        }
+        val audioBytes = readExactBytes(recv, frame.bytes.toInt())
+        val sha = sha256Hex(audioBytes)
+        if (frame.sha256.isBlank() || !sha.equals(frame.sha256, ignoreCase = true)) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeClarId, false, "checksum"))
+            runCatching { send.finish() }
+            return
+        }
+        val ext = frame.audioExt.lowercase().filter { it.isLetterOrDigit() }.ifBlank { "m4a" }
+        val target = library.clarificationFile(safeStoryId, safeClarId, ext)
+        writeAtomically(target, audioBytes)
+        val clar = WordClarification(
+            id = safeClarId,
+            word = frame.word,
+            startMs = frame.startMs,
+            endMs = frame.endMs,
+            audioFile = target.absolutePath,
+            audioExt = ext,
+            seconds = frame.seconds.coerceAtLeast(1f),
+            sha256 = sha,
+        )
+        main.post { library.saveClarification(safeStoryId, clar) }
+        writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeClarId, true))
+        runCatching { send.finish() }
+    }
+
+    private suspend fun handleSketchBundle(
+        send: SendStream,
+        frame: PairProtocol.ControlFrame.SketchBundle,
+    ) {
+        val safeStoryId = runCatching { AndroidPrivateLibrary.requireSafeStoryId(frame.storyId) }.getOrNull()
+        if (safeStoryId == null || frame.sketchJson.length > Sketches.MAX_SKETCH_JSON_BYTES) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(frame.storyId, false, "invalid"))
+            runCatching { send.finish() }
+            return
+        }
+        val decoded = SketchData.decode(frame.sketchJson)
+        if (decoded == null) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeStoryId, false, "decode"))
+            runCatching { send.finish() }
+            return
+        }
+        main.post { library.saveSketch(safeStoryId, decoded) }
+        writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeStoryId, true))
+        runCatching { send.finish() }
+    }
+
     private fun writeAtomically(target: File, bytes: ByteArray) {
         val tmp = File(target.parentFile, "${target.name}.tmp")
         tmp.writeBytes(bytes)
@@ -463,11 +533,48 @@ class IrohTransport(
                     ?: error("Peer did not accept story.")
                 if (!accept.accepted) error("Declined: ${accept.reason}")
                 bi.send().writeAll(audioBytes)
-                val metaBytes = PrivateStory.encode(story.copy(sha256 = sha, sent = true)).encodeToByteArray()
+                val metaBytes = PrivateStory.encode(story.copy(sha256 = sha, sent = true, sketch = null)).encodeToByteArray()
                 bi.send().writeAll(PairProtocol.packLengthPrefixed(metaBytes))
                 runCatching { bi.send().finish() }
                 val ack = readFrame(bi.recv()) as? PairProtocol.ControlFrame.StoryAck
                 require(ack?.received == true) { ack?.reason ?: "No receipt received." }
+                for (clar in story.clarifications) {
+                    val clarFile = File(clar.audioFile)
+                    if (!clarFile.isFile) continue
+                    val clarLen = clarFile.length()
+                    if (clarLen !in 1L..PairProtocol.MAX_AUDIO_BYTES) continue
+                    val clarBytes = clarFile.readBytes()
+                    val clarSha = sha256Hex(clarBytes)
+                    val clarBi = conn.openBi()
+                    writeFrame(
+                        clarBi.send(),
+                        PairProtocol.ControlFrame.ClarificationClip(
+                            storyId = story.id,
+                            clarificationId = clar.id,
+                            word = clar.word,
+                            startMs = clar.startMs,
+                            endMs = clar.endMs,
+                            audioExt = clar.audioExt,
+                            bytes = clarBytes.size.toLong(),
+                            sha256 = clarSha,
+                            seconds = clar.seconds,
+                        ),
+                    )
+                    clarBi.send().writeAll(clarBytes)
+                    runCatching { clarBi.send().finish() }
+                    val clarAck = readFrame(clarBi.recv()) as? PairProtocol.ControlFrame.StoryAck
+                    require(clarAck?.received == true) { clarAck?.reason ?: "No receipt for word clip." }
+                }
+                story.sketch?.let { sk ->
+                    val skJson = SketchData.encode(sk)
+                    if (skJson.length <= Sketches.MAX_SKETCH_JSON_BYTES) {
+                        val skBi = conn.openBi()
+                        writeFrame(skBi.send(), PairProtocol.ControlFrame.SketchBundle(story.id, skJson))
+                        runCatching { skBi.send().finish() }
+                        val skAck = readFrame(skBi.recv()) as? PairProtocol.ControlFrame.StoryAck
+                        require(skAck?.received == true) { skAck?.reason ?: "No receipt for sketch." }
+                    }
+                }
             }
             main.post {
                 res.fold(

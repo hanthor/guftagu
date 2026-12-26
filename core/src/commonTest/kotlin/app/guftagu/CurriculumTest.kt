@@ -5,6 +5,20 @@ import kotlin.test.*
 class CurriculumTest {
     private val content = Content { testFiles.getValue(it) }
 
+    @Test fun devanagariSettlesHowCommonAWordIs() {
+        val common = content.common
+        fun rank(ur: String, hi: String) = Curriculum.phraseMaxRank(Phrase("x", "x", Line(ur, hi, "", "")), common)
+        assertEquals(common.getValue("کل"), rank("کل", "कल"))
+        assertTrue(rank("کل", "कुल") > 1000, "kul is rarer than kal, though Urdu writes both the same")
+        assertEquals(common.getValue("چاچا"), rank("چچا", "चाचा"), "another spelling of a common word")
+        assertEquals(common.getValue("کر"), rank("کر", "कर"), "a form of a common verb, not only the rarer noun it also spells")
+        fun story(hi: String) = Story("x", "", "", "", List(1) { Line("کل", hi, "", "") }, emptyList(), emptyList())
+        assertEquals(1, story("कल").load(common)); assertEquals(1, story("कुल").load(common))
+        fun clip(hi: String) = Clip("x", 0, "", "", "", 3f, emptyList(), listOf(Segment(0f, 3f, -1, Line("کل", hi, "", ""))), emptyList(), emptyList())
+        assertEquals(common.getValue("کل") + 1, clip("कल").need(common))
+        assertTrue(clip("कुल").need(common) > 1000)
+    }
+
     @Test fun everyContentItemHasValidPhaseAndRegister() {
         content.books.forEach { b ->
             assertTrue(Curriculum.bookPhase(b.id) in 1..6, "book:${b.id}")

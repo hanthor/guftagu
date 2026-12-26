@@ -55,6 +55,22 @@ class TwinsTest {
         assertEquals(4, urduOrder.first().stop)
     }
 
+    @Test fun englishTwinsAreLabelledAndNeverCutFromTheList() {
+        val dict = sampleDict + "\nٹائم\tटाइम\ttaaim\tn m#time~~\t\t"
+        val twins = """
+            वक़्त	2	pa	समय:1,अरसा:3,टाइम:2,बिज़ी:2:بزی:bizi:en
+            टाइम	2	en	वक़्त:2
+        """.trimIndent()
+        val book = Dictionary(dict, twins)
+        val waqt = book.find(Line("وقت", "वक़्त", "", ""))!!.head
+        val all = book.twinsOf(waqt, spectrum = 0)
+        assertEquals("English word", all.first { it.line.hi == "टाइम" }.band)
+        assertEquals("English word", all.first { it.line.hi == "बिज़ी" }.band)
+        assertEquals("More Hindi", all.first { it.line.hi == "समय" }.band)
+        val two = book.twinsOf(waqt, spectrum = 0, limit = 2)
+        assertEquals(listOf("समय", "टाइम"), two.map { it.line.hi })
+    }
+
     @Test fun blankTwinsFileIsSafeAndEmpty() {
         val plain = Dictionary(sampleDict)
         val kitab = plain.find(Line("کتاب", "किताब", "", ""))!!.head

@@ -12,10 +12,11 @@ enum class Origin(val code: String) {
 }
 
 /** One cross-register synonym twin. [stop] is 0 (pure Hindi) .. 4 (literary Urdu); [head] is null for extra Wiktionary words not in words.tsv. */
-data class Twin(val line: Line, val stop: Int, val head: Headword? = null) {
+data class Twin(val line: Line, val stop: Int, val head: Headword? = null, val english: Boolean = false) {
     /** Plain register band label matching keys in urdu.txt / hindi.txt. */
     val band: String
         get() = when {
+            english -> "English word"
             stop <= 1 -> "More Hindi"
             stop == 2 -> "Everyday"
             else -> "More Urdu"
@@ -40,6 +41,7 @@ class Twins private constructor(private val byKey: Map<String, TwinEntry>) {
     /**
      * Returns up to [limit] twins ordered toward the learner's [spectrum] (`0..4`).
      * When [h] is already at [spectrum], cross-register counterparts come first.
+     * An English loan among them is never cut, so the Hindi, shared and English sides all show.
      */
     fun of(h: Headword, spectrum: Int = 2, limit: Int = 6): List<Twin> {
         val e = entry(h) ?: return emptyList()
@@ -63,15 +65,17 @@ class Twins private constructor(private val byKey: Map<String, TwinEntry>) {
             )
         }
         val seen = HashSet<String>()
-        return e.twins
+        val ordered = e.twins
             .asSequence()
             .filter { t ->
                 val tk = Dictionary.hiKey(t.line.hi).ifEmpty { Dictionary.urKey(t.line.ur) }
                 tk.isNotEmpty() && tk != selfKey && t.head != h && seen.add(tk)
             }
             .sortedWith(comparator)
-            .take(limit)
             .toList()
+        val kept = ordered.take(limit)
+        val english = ordered.firstOrNull { it.english }
+        return if (english == null || kept.isEmpty() || kept.any { it.english }) kept else kept.dropLast(1) + english
     }
 
     companion object {
@@ -88,6 +92,9 @@ class Twins private constructor(private val byKey: Map<String, TwinEntry>) {
                 if (k.isNotEmpty() && k !in byHiKey) byHiKey[k] = h
             }
             val map = HashMap<String, TwinEntry>()
+            // A twin with its own row says there whether it's an English loan; one without says so itself.
+            val loans = file.lineSequence().map { it.split('\t') }
+                .filter { it.size >= 4 && Origin.of(it[2]) == Origin.EN }.map { it[0] }.toHashSet()
             file.lineSequence().forEach { raw ->
                 val line = raw.trim()
                 if (line.isEmpty() || line.startsWith('#')) return@forEach
@@ -99,14 +106,15 @@ class Twins private constructor(private val byKey: Map<String, TwinEntry>) {
                 val twinsRaw = cols[3]
                 val twins = if (twinsRaw.isEmpty()) emptyList() else twinsRaw.split(',').mapNotNull { tok ->
                     val parts = tok.split(':')
-                    if (parts.size != 2 && parts.size != 4) return@mapNotNull null
+                    if (parts.size != 2 && parts.size != 4 && parts.size != 5) return@mapNotNull null
                     val hi = parts[0].trim()
                     if (hi.isEmpty()) return@mapNotNull null
                     val tStop = parts[1].toIntOrNull()?.coerceIn(0, 4) ?: return@mapNotNull null
                     val head = named[hi]?.let(heads::getOrNull) ?: byHiKey[Dictionary.hiKey(hi)]
+                    val english = parts.getOrNull(4) == Origin.EN.code || Dictionary.hiKey(hi) in loans
                     when {
-                        head != null -> Twin(head.line, tStop, head)
-                        parts.size == 4 -> Twin(Line(parts[2].trim(), hi, parts[3].trim(), ""), tStop, null)
+                        head != null -> Twin(head.line, tStop, head, english)
+                        parts.size >= 4 -> Twin(Line(parts[2].trim(), hi, parts[3].trim(), ""), tStop, null, english)
                         else -> null
                     }
                 }

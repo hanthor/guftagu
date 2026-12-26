@@ -97,6 +97,7 @@ And someone else saying it | और किसी और की आवाज़ �
 From the word | इसी शब्द से
 More Hindi | अधिक हिंदी
 More Urdu | अधिक उर्दू
+English word | अंग्रेज़ी का शब्द
 Its words, and Devanagari first | इसके शब्द, और पहले देवनागरी
 Its words, and Nastaliq first | इसके शब्द, और पहले नस्तालीक़
 Which way would you like to lean? | आप किस ओर अधिक झुकना चाहेंगे?

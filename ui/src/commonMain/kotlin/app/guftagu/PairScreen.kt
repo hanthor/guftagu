@@ -72,6 +72,9 @@ import androidx.compose.ui.unit.dp
                 Button({ open("paired:$role") }, Modifier.fillMaxWidth()) {
                     Text(tr(if (env.liveSession != null && !env.liveSession!!.ended) "Join live session" else "Start 2-phone session"))
                 }
+                OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) {
+                    Text(tr("Half the facts each"))
+                }
             }
         }
 

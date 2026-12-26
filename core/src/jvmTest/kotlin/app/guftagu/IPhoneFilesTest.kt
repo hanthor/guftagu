@@ -32,8 +32,17 @@ class IPhoneFilesTest {
     @Test fun everythingMainReadsIsThere() {
         val main = source("iosApp/src/iosMain/kotlin/app/guftagu/Main.kt")
         val read = Regex("\\btext\\(\"([^\"]+)\"\\)").findAll(main).map { it.groupValues[1] } + Regex("\\bfont\\(\"([^\"]+)\"").findAll(main).map { it.groupValues[1] + ".ttf" }
-        assertTrue(read.count() >= 8, "Main.kt reads in another way now: ${read.toList()}")
+        assertTrue(read.count() >= 6, "Main.kt reads in another way now: ${read.toList()}")
         // "$id" stands for any name.
         read.forEach { path -> val like = Regex(path.split(Regex("\\$\\w+")).joinToString("[^/]+") { Regex.escape(it) }); assertTrue(bundle.any(like::matches), "$path isn't in the app") }
+    }
+
+    /** Main.kt leaves the language's own files to [LanguageFolder]. */
+    @Test fun everythingTheLanguageFolderReadsIsThere() {
+        val read = mutableListOf<String>()
+        val folder = LanguageFolder { read += it; File(root, "app/src/main/assets/${Language.folder()}/$it").readText() }
+        folder.content; folder.words; folder.dictionary.value
+        assertTrue("urdu.txt" in read && "dictionary/words.tsv" in read)
+        assertEquals(emptyList(), read.filter { "assets/${Language.folder()}/$it" !in bundle })
     }
 }

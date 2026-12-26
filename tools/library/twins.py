@@ -32,7 +32,7 @@ LICENSE_HEADER = (
     "(adapted from Wiktionary via kaikki.org + Guftagu curated anchors; separate from MIT code)\n"
     "# hi_key\tstop\torigin\ttwins  "
     "(stops: 0=pure Hindi, 1=everyday Hindi, 2=shared Hindustani, 3=Urdu-leaning, 4=literary Urdu; "
-    "twin is hi:stop if in words.tsv, else hi:stop:ur:ro)\n"
+    "twin is hi:stop if in words.tsv, else hi:stop:ur:ro, with :en after an English loan)\n"
 )
 
 IWN_HEADER = (
@@ -344,11 +344,10 @@ def score_stop(
 
 
 # ---- Reading overrides, words.tsv, and Wiktionary dumps
-def load_overrides(path: str) -> tuple[list[list[tuple[str, int]]], dict[str, int]]:
-    clusters: list[list[tuple[str, int]]] = []
-    stops: dict[str, int] = {}
+def _override_items(path: str):
+    """Yields each curated line as [(word, stop, flag)]; flag is "", "en" or "en=<Urdu spelling>"."""
     if not path or not os.path.exists(path):
-        return clusters, stops
+        return
     with open(path, encoding="utf8") as f:
         for raw in f:
             line = raw.strip()
@@ -357,23 +356,38 @@ def load_overrides(path: str) -> tuple[list[list[tuple[str, int]]], dict[str, in
             parts = line.split("\t")
             if len(parts) < 2:
                 continue
-            cluster = []
+            items = []
             for item in parts[1].split(","):
-                item = item.strip()
-                if not item or ":" not in item:
+                bits = item.strip().split(":")
+                if len(bits) < 2:
                     continue
-                word, stop_s = item.rsplit(":", 1)
-                word = clean_deva_head(word)
-                if not word:
-                    continue
-                stop = max(0, min(4, int(stop_s.strip())))
+                word = clean_deva_head(bits[0])
+                if word and hi_key(word):
+                    items.append((word, max(0, min(4, int(bits[1].strip()))), bits[2].strip() if len(bits) > 2 else ""))
+            yield items
+
+
+def load_english(path: str) -> dict[str, str]:
+    """hi_key -> Urdu spelling (may be blank) of every word the curated file marks as an English loan."""
+    english: dict[str, str] = {}
+    for items in _override_items(path):
+        for word, _, flag in items:
+            name, _, ur = flag.partition("=")
+            if name == "en":
                 k = hi_key(word)
-                if not k:
-                    continue
-                cluster.append((word, stop))
-                stops.setdefault(k, stop)
-            if len(cluster) >= 2:
-                clusters.append(cluster)
+                english[k] = english.get(k) or clean_ur_head(ur)
+    return english
+
+
+def load_overrides(path: str) -> tuple[list[list[tuple[str, int]]], dict[str, int]]:
+    clusters: list[list[tuple[str, int]]] = []
+    stops: dict[str, int] = {}
+    for items in _override_items(path):
+        cluster = [(word, stop) for word, stop, _ in items]
+        for word, stop in cluster:
+            stops.setdefault(hi_key(word), stop)
+        if len(cluster) >= 2:
+            clusters.append(cluster)
     return clusters, stops
 
 
@@ -638,7 +652,9 @@ def _build_graph(
     ur_to_hi_all: dict[str, str],
     clusters: list[list[tuple[str, int]]],
     override_stops: dict[str, int],
+    english: dict[str, str] | None = None,
 ):
+    english = english or {}
     all_keys = set(by_hi_tsv.keys()) | set(lex.keys())
     for cl in clusters:
         for w, _ in cl:
@@ -653,7 +669,9 @@ def _build_graph(
         ur = (t["ur"] if t else (w.ur if w else "")) or ""
         ro = (t["ro"] if t else (w.ro if w else "")) or to_roman(hi)
         rank = t["rank"] if t else None
-        origin = "en" if (t and t.get("is_loan")) else (w.origin if w else orthography_origin(hi, ur))
+        origin = "en" if (k in english or (t and t.get("is_loan"))) else (w.origin if w else orthography_origin(hi, ur))
+        if not t:
+            ur = english.get(k) or ur
         stop = score_stop(
             origin=origin,
             rank=rank,
@@ -812,6 +830,13 @@ def _pick_balanced_twins(a: str, candidates: dict[str, int], meta: dict[str, dic
     ranked = [b for b, _ in sorted(candidates.items(), key=sort_key)]
     picked: list[str] = []
     seen: set[str] = set()
+    # A curated English loan always has a place, so the page shows all three sides.
+    if meta[a]["origin"] != "en":
+        for b in ranked:
+            if candidates[b] >= 95 and meta[b]["origin"] == "en":
+                picked.append(b)
+                seen.add(b)
+                break
     by_band = {0: [], 1: [], 2: []}
     for b in ranked:
         st = meta[b]["stop"]
@@ -845,7 +870,7 @@ def _format_twin(b: str, meta: dict[str, dict], hi_to_ur_map: dict[str, str] | N
     ro = to_roman(hi).replace("|", "").replace(",", "").replace(":", "").replace("\t", " ").strip()
     if not ro:
         return None
-    return f"{hi}:{stop}:{ur}:{ro}"
+    return f"{hi}:{stop}:{ur}:{ro}" + (":en" if mb["origin"] == "en" else "")
 
 
 def write_twins_tsv(out_path: str, meta: dict[str, dict], edges: dict[str, dict[str, int]], by_hi_tsv: dict[str, dict], limit: int = 6):
@@ -973,7 +998,7 @@ def cmd_stats(twins_path: str):
                     tst = int(parts[1])
                     if tst != st:
                         cross += 1
-                    if len(parts) == 4:
+                    if len(parts) >= 4:
                         extra += 1
                 if k in iconic:
                     samples[k] = f"stop={st} ({orig}) -> {tw_s}"
@@ -1014,7 +1039,7 @@ def cmd_validate(twins_path: str, words_path: str):
             if tw_s:
                 for it in tw_s.split(","):
                     parts = it.split(":")
-                    if len(parts) not in (2, 4):
+                    if len(parts) not in (2, 4) and not (len(parts) == 5 and parts[4] == "en"):
                         errors.append(f"L{i}: malformed twin {it}")
                         continue
                     thi, tst = parts[0], parts[1]
@@ -1024,7 +1049,7 @@ def cmd_validate(twins_path: str, words_path: str):
                         errors.append(f"L{i}: self-link {k}")
                     if len(parts) == 2 and hi_key(thi) not in by_hi_tsv:
                         errors.append(f"L{i}: compact twin {thi} missing from words.tsv")
-                    if len(parts) == 4:
+                    if len(parts) >= 4:
                         if not re.search(r"[\u0600-\u06ff]", parts[2]):
                             errors.append(f"L{i}: extra twin {thi} missing Urdu script")
                         if not parts[3].strip():
@@ -1075,7 +1100,9 @@ def main():
     by_hi_tsv, ur_to_hi_tsv, _ = load_words_tsv(args.words)
     clusters, override_stops = load_overrides(args.overrides)
     lex, ur_to_hi_all = parse_wiktionary(args.hindi, args.urdu, ur_to_hi_tsv)
-    meta, edges = _build_graph(by_hi_tsv, ur_to_hi_tsv, lex, ur_to_hi_all, clusters, override_stops)
+    meta, edges = _build_graph(
+        by_hi_tsv, ur_to_hi_tsv, lex, ur_to_hi_all, clusters, override_stops, load_english(args.overrides)
+    )
     n = write_twins_tsv(args.out, meta, edges, by_hi_tsv, limit=args.limit)
     print(f"Wrote {n} rows to {args.out} ({os.path.getsize(args.out):,} bytes)")
     if args.full_export:

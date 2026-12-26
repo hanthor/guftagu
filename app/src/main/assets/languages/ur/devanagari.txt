@@ -33,3 +33,12 @@
 दर्द,درد,dard | उर्दू,اردو,urdu | शुक्रिया,شکریہ,shukriya | मिर्च,مرچ,mirch | प्रेम,پریم,prem | ट्रेन,ٹرین,tren | भाषा,بھاشا,bhaasha | कारण,کارن,kaaran | ज्ञान,گیان,gyaan | शिक्षा,شکشا,shiksha | कृपया,کرپیا,kripya | डॉक्टर,ڈاکٹر,daaktar
 # Reading the street | Names and signs you pass in Lucknow.
 हज़रतगंज,حضرت گنج,hazratganj | अमीनाबाद,امین آباد,ameenabad | चारबाग़,چار باغ,charbagh | गोमती नगर,گومتی نگر,gomti nagar | चिकनकारी,چکن کاری,chikankaari | बस अड्डा,بس اڈا,bas adda | टिकट घर,ٹکٹ گھر,tikat ghar | दवाख़ाना,دواخانہ,dawakhaana | पुलिस चौकी,پولیس چوکی,pulis chauki | शौचालय,شوچالیہ,shauchaalay | प्रवेश निषेध,پرویش نشیدھ,prawesh nishedh | खुला है,کھلا ہے,khula hai
+# The silent a inside a word | In spoken Hindustani, a short a often drops inside longer words too: समझना is samajhna, while समझा is samjha.
+समझना=samajhna~سمجھنا | समझा=samjha~سمجھا | लड़का=ladka~لڑکا | पकड़ना=pakadna~پکڑنا | दरवाज़ा=darwaaza~دروازہ | बदलना=badalna~بدلنا | जनता=janta~جنتا | लिखना=likhna~لکھنا
+समझना,سمجھنا,samajhna | समझा,سمجھا,samjha | लड़का,لڑکا,ladka | लड़की,لڑکی,ladki | पकड़ना,پکڑنا,pakadna | दरवाज़ा,دروازہ,darwaaza | बदलना,بدلنا,badalna | मतलब,مطلب,matlab | सड़क,سڑک,sadak | जनता,جنتا,janta | लिखना,لکھنا,likhna | अपना,اپنا,apna
+# Ah that sounds like eh | When a short a sits right before ह, spoken Hindustani fronts it to an eh sound: कहना sounds like kehna, not kahna.
+कहना=kehna~کہنا | रहना=rehna~رہنا | बहन=behen~بہن | शहर=shehar~شہر | पहला=pehla~پہلا | महँगा=mehenga~مہنگا | चेहरा=chehra~چہرہ
+कहना,کہنا,kehna | रहना,رہنا,rehna | बहन,بہن,behen | शहर,شہر,shehar | पहला,پہلا,pehla | महँगा,مہنگا,mehenga | चेहरा,چہرہ,chehra | सहना,سہنا,sehna | पहनना,پہننا,pehenna | लहर,لہر,leher | ठहरना,ٹھہرنا,theherna | बहना,بہنا,behna
+# Signs across India | Everyday transit and civic signs you meet from Delhi and Mumbai to Bhopal and Patna.
+मेट्रो स्टेशन,میٹرو اسٹیشن,metro station | बाहर जाने का रास्ता,باہر جانے کا راستہ,baahar jaane ka raasta | पीने का पानी,پینے کا پانی,peene ka paani | राजीव चौक,راجیو چوک,raajeev chauk | दवा की दुकान,دوا کی دکان,dawa ki dukaan | किराया,کرایہ,kiraaya | निकास,نکاس,nikaas | प्रवेश,پرویش,pravesh | बंद है,بند ہے,band hai | आगे रास्ता बंद है,آگے راستہ بند ہے,aage raasta band hai | महिला कोच,مہیلا کوچ,mahila coach | धन्यवाद,دھنیواد,dhanyavaad
+

@@ -19,11 +19,11 @@ enum class Voice(private val code: String? = null) {
 
         /**
          * The voices to try, best first, for a language whose settings name these [voices]. A Bengali one is read by Bengali voices only.
-         * Otherwise it is Urdu and Hindi: the Hindi one unless [urduFirst].
+         * Otherwise it is Urdu and Hindi: the Hindi one unless [urduFirst]. With [pakistan], Pakistan's Urdu comes before India's.
          */
-        fun wanted(voices: List<String>, urduFirst: Boolean): List<Pair<Voice, String>> {
+        fun wanted(voices: List<String>, urduFirst: Boolean, pakistan: Boolean = false): List<Pair<Voice, String>> {
             if (bengali(voices)) return voices.filter(BENGALI::speaks).map { BENGALI to it }
-            val urdu = listOf(URDU to "ur-IN", URDU to "ur-PK")
+            val urdu = listOf(URDU to "ur-IN", URDU to "ur-PK").let { if (pakistan) it.reversed() else it }
             val hindi = listOf(HINDI to "hi-IN")
             return if (urduFirst) urdu + hindi else hindi + urdu
         }
@@ -36,8 +36,8 @@ data class Spot(val line: Line, val text: String, val char: Int)
 data class PhoneVoice(val id: String, val language: String, val man: Boolean?, val quality: Int)
 
 /** Which of the phone's voices reads what, for a language whose settings name these [languages]; see [Voice.wanted]. */
-class Cast(all: List<PhoneVoice>, urduFirst: Boolean, languages: List<String> = emptyList()) {
-    private val order = compareBy<PhoneVoice>({ -it.quality }, { it.id })
+class Cast(all: List<PhoneVoice>, urduFirst: Boolean, languages: List<String> = emptyList(), pakistan: Boolean = false) {
+    private val order = compareBy<PhoneVoice>({ pakistan && it.language == "ur-IN" }, { -it.quality }, { it.id })
     private val found = Voice.wanted(languages, urduFirst).map { it.first }.distinct()
         .map { v -> v to all.filter { v.speaks(it.language) }.sortedWith(order) }.firstOrNull { it.second.isNotEmpty() }
     private val voices = found?.second.orEmpty()
@@ -51,10 +51,11 @@ class Cast(all: List<PhoneVoice>, urduFirst: Boolean, languages: List<String> = 
     }
 }
 
-/** The language to listen in, of those a recogniser [knows]: Hindi first when [hindiFirst], else Urdu first. */
-fun hearing(knows: Collection<String>, hindiFirst: Boolean = false): String? =
+/** The language to listen in, of those a recogniser [knows]: Hindi first when [hindiFirst], else Urdu first. With [pakistan], the Urdu is Pakistan's where it is known. */
+fun hearing(knows: Collection<String>, hindiFirst: Boolean = false, pakistan: Boolean = false): String? =
     knows.map { it.replace('_', '-') }.let { all ->
-        (if (hindiFirst) listOf("hi-IN", "ur-IN") else listOf("ur-IN", "hi-IN")).firstOrNull { it in all }
+        val urdu = if (pakistan) listOf("ur-PK", "ur-IN") else listOf("ur-IN")
+        (if (hindiFirst) listOf("hi-IN") + urdu else urdu + "hi-IN").firstOrNull { it in all }
     }
 
 /** Notices that someone has finished speaking, which Apple's recogniser leaves to the app. Times are in milliseconds. */
