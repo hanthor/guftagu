@@ -427,14 +427,15 @@ let taking = null, shelving = null
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
 /** And the picture books. */
 const shelf = () => web.hasBooks() ? null : shelving ??= reading(A.books).then(t => web.shelf(t)).finally(() => { shelving = null })
-const picture = pic => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PICS[pic] || BOOKS + pic, alt: '', loading: 'lazy', onerror: e => e.target.remove() })
-const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
+const picture = (pic, kind) => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PICS[pic] || (kind === 'strip' ? STRIPS : BOOKS) + pic, alt: '', loading: 'lazy', onerror: e => e.target.remove() })
+const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic, c.kind), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
 const tiles = l => h('ul', { class: 'tiles' }, l.map(tile))
 async function stories() {
   const box = h('div', { class: 'part' }, quiet('One moment…')), first = h('div', { class: 'part' }, quiet('One moment…')), old = h('div', { class: 'part' }, quiet('One moment…')), lost = () => h('p', {}, tr('Check the connection and try again.'))
   const draw = () => { box.replaceChildren(web.hasTales() ? tiles(web.longer()) : lost()); old.replaceChildren(web.hasTales() ? tiles(web.fables()) : lost()); first.replaceChildren(web.hasBooks() ? tiles(web.books()) : lost()) }
+  const strips = web.hasStrips() ? [h('h2', {}, tr('Everyday situations')), quiet('Four-panel stories you listen to, put in order, and then read.'), tiles(web.strips())] : []
   const books = [h('h2', {}, tr('Picture books, the easiest first')), quiet('Read by a person. You can follow them before you know much, because the pictures tell you what the words mean.'), first], early = web.early()
-  page({ title: tr('Stories') }, early && [books, h('h2', {}, tr('Short stories'))], tiles(web.stories()), h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, h('h2', {}, tr('Old tales, the easiest first')), quiet('From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.'), old, !early && books)
+  page({ title: tr('Stories') }, early && [books, strips, h('h2', {}, tr('Short stories'))], tiles(web.stories()), h('h2', {}, tr('Longer stories, the easiest first')), quiet('Written for children, and good reading for learners. They come from Pratham Books.'), box, h('h2', {}, tr('Old tales, the easiest first')), quiet('From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.'), old, !early && [books, strips])
   await Promise.allSettled([tales(), shelf()]); draw()
 }
 function talks() { page({ title: tr('Conversations') }, quiet('Someone speaks to you. Think of a reply, say it aloud, and see how it compares.'), me(() => {}), tiles(web.talks())) }
@@ -530,6 +531,36 @@ function bookCredit(c) {
   if (web.settings().only) return quiet('Credits and licences appear here in English when No English is off.')
   return h('p', { class: 'quiet', lang: 'en', dir: 'ltr' }, `Written by ${c.writer}. Pictures by ${c.artist}. From `, out('the African Storybook', c.url), ' and ', out('Storybooks Pakistan', 'https://global-asp.github.io/storybooks-pakistan'), ', under ', out(c.licence, `https://creativecommons.org/licenses/by/${c.licence.split(' ').pop()}/`),
     '. Urdu by Samrina Sana, read aloud by Sadia Shad. Changed for this app: Devanagari and roman added, the text and the English fitted to what is read, the recording joined into one and compressed, and the pictures made smaller.')
+}
+// ---- Everyday situations 4-panel picture strips (#198).
+function strip(id) {
+  const s = web.strip(id, Math.floor(Math.random() * 2 ** 31)); if (!s) return lost()
+  const { title } = s.card, top = { title, back: '/stories', tools: share(title, here()) }, count = s.panels.length, all = count * 2, picked = [], [time, to] = timed(); let words = false
+  const speakLine = line => voice.say('strip', [line], { whole: true })
+  const look = (i, alt = '') => h('img', { src: STRIPS + s.panels[i].pic, alt, class: 'leaf' }), said = line => h('div', { class: 'panel' }, scripts(line))
+  function listen(i) {
+    const p = s.panels[i], box = h('div', { class: 'part' }), draw = () => box.replaceChildren(...[words && said(p.line), button(words ? tr('Hide the words') : tr('Show the words'), () => { words = !words; draw() }, 'plain')].filter(Boolean)); draw()
+    page({ ...top, progress: 100 * i / all, bottom: [i > 0 && button(tr('Back'), () => to(() => listen(i - 1)), 'edge'), button(i < count - 1 ? tr('Next') : tr('Now find the pictures'), () => to(() => i < count - 1 ? listen(i + 1) : quiz(0)), 'main')] },
+      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i, tr('Picture %d', i + 1)), button(tr('Hear it again'), () => speakLine(p.line), 'tonal'), box)
+    speakLine(p.line)
+  }
+  function quiz(n) {
+    const target = s.order[n], p = s.panels[target], next = button(n < count - 1 ? tr('Next') : tr('Now see the words'), () => to(() => n < count - 1 ? quiz(n + 1) : whole()), 'main'), after = h('div', { role: 'status' }); next.disabled = true
+    const choices = s.panels.map((ch, x) => h('button', { type: 'button', class: 'which', 'aria-label': tr('Picture %d', x + 1), onclick: e => {
+      if (picked[n] != null) return; picked[n] = x; next.disabled = false; const ok = x === target
+      for (const [y, c] of choices.entries()) { c.setAttribute('aria-disabled', 'true'); if (y === target || c === e.currentTarget) { c.classList.add(y === target ? 'right' : 'wrong'); c.append(h('i', { 'aria-hidden': 'true' }, y === target ? '✓' : '✗')) } }
+      after.replaceChildren(h('p', {}, ok ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')), said(p.cue)); if (!ok) speakLine(p.cue)
+    } }, look(x)))
+    page({ ...top, progress: 100 * (count + n) / all, bottom: next }, h('h2', {}, tr('Which picture is this about?')), button(tr('Hear it again'), () => speakLine(p.cue), 'tonal'), h('div', { class: 'whiches' }, choices), after)
+    speakLine(p.cue)
+  }
+  function whole() {
+    const right = s.order.filter((target, n) => picked[n] === target), wrong = s.order.filter(i => !right.includes(i))
+    page({ ...top, progress: 100, bottom: button(tr('Finish'), () => { web.stripped(id, right, wrong); go('/stories') }, 'main') },
+      h('h2', {}, tr('You found %d of %d by ear', right.length, count)),
+      ...s.panels.map((p, i) => h('div', { class: 'panel' }, look(i, tr('Picture %d', i + 1)), scripts(p.line), button(tr('Hear it again'), () => speakLine(p.line), 'plain'))))
+  }
+  leave = time; listen(0)
 }
 
 // ---- Videos for beginners, by others, on YouTube.
@@ -1043,6 +1074,7 @@ function route() {
   else if (p.startsWith('/story/')) return story(arg)
   else if (p.startsWith('/talk/')) return talk(arg)
   else if (p.startsWith('/book/')) return book(arg)
+  else if (p.startsWith('/strip/')) return strip(arg)
   else if (p === '/watching') watching()
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()

@@ -100,11 +100,20 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun early() = set.effectivePhase <= 2
     /** A picture book with its pages, and which pictures to choose from for some of them, by page; or null. */
     fun picture(id: String, seed: Int): dynamic { val b = content.books.find { it.id == id } ?: return null
-        return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.line.data()) },
+        return json("card" to card(b), "clip" to b.clip.id, "seconds" to b.clip.seconds, "pages" to b.leaves.data { json("start" to it.start, "end" to it.end, "pic" to b.picture(it).removePrefix("books/"), "line" to it.lineFor(set.effectiveSpectrum, set.place).data()) },
             "rounds" to b.rounds(kotlin.random.Random(seed)).data { r -> json("page" to b.leaves.indexOf(r.leaf), "among" to r.among.map { b.leaves.indexOf(it) }.toTypedArray(), "right" to r.among.indexOf(r.leaf)) },
             "credit" to json("writer" to b.writer, "artist" to b.artist, "licence" to b.licence, "url" to b.url)) }
     /** The book is done: these pages were known by ear, and these weren't. */
-    fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].line }, wrong.map { b.leaves[it].line }) }
+    fun pictured(id: String, right: Array<Int>, wrong: Array<Int>) { val b = content.books.first { it.id == id }; b.keep(store, content.common, aim.words, right.map { b.leaves[it].lineFor(set.effectiveSpectrum, set.place) }, wrong.map { b.leaves[it].lineFor(set.effectiveSpectrum, set.place) }) }
+    // ---- Everyday situations picture strips (#198).
+    private fun card(s: SoloStrip) = card("strip", s.id, s.title, "", "4 panels", pic = s.cover.removePrefix("strips/"))
+    fun hasStrips() = content.strips.isNotEmpty()
+    fun strips() = content.strips.data { card(it) }
+    fun strip(id: String, seed: Int): dynamic { val s = content.strips.find { it.id == id } ?: return null
+        return json("card" to card(s),
+            "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
+            "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
+    fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
     private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
