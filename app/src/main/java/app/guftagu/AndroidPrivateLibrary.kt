@@ -105,7 +105,39 @@ class AndroidPrivateLibrary(
             }
         }
         val digest = if (story.sha256.isNotBlank()) story.sha256 else if (targetAudio.isFile) sha256Hex(targetAudio) else ""
-        val stored = story.copy(id = safeId, audioFile = targetAudio.absolutePath, audioExt = ext, sha256 = digest)
+        val clarDir = File(dir, "clarifications")
+        val keptClarFiles = mutableSetOf<String>()
+        val storedClars = story.clarifications.mapNotNull { clar ->
+            val safeClarId = runCatching { requireSafeClarId(clar.id) }.getOrNull() ?: return@mapNotNull null
+            val clarExt = clar.audioExt.ifBlank { "m4a" }.lowercase().filter { it.isLetterOrDigit() }.ifBlank { "m4a" }
+            val targetClar = File(clarDir, "$safeClarId.$clarExt")
+            val srcClar = File(clar.audioFile)
+            if (srcClar.isFile && srcClar.canonicalPath != targetClar.canonicalPath) {
+                clarDir.mkdirs()
+                val tmp = File(clarDir, "$safeClarId.$clarExt.tmp")
+                srcClar.inputStream().use { input -> tmp.outputStream().use { output -> input.copyTo(output) } }
+                if (!tmp.renameTo(targetClar)) {
+                    tmp.copyTo(targetClar, overwrite = true)
+                    tmp.delete()
+                }
+            }
+            if (!targetClar.isFile) return@mapNotNull null
+            keptClarFiles += targetClar.name
+            val clarDigest = if (clar.sha256.isNotBlank()) clar.sha256 else sha256Hex(targetClar)
+            clar.copy(id = safeClarId, audioFile = targetClar.absolutePath, audioExt = clarExt, sha256 = clarDigest)
+        }
+        if (clarDir.isDirectory) {
+            clarDir.listFiles()?.forEach { f ->
+                if (f.isFile && f.name !in keptClarFiles) f.delete()
+            }
+        }
+        val stored = story.copy(
+            id = safeId,
+            audioFile = targetAudio.absolutePath,
+            audioExt = ext,
+            sha256 = digest,
+            clarifications = storedClars,
+        )
         writeAtomic(File(dir, "story.json"), PrivateStory.encode(stored).encodeToByteArray())
         _stories.removeAll { it.id == stored.id }
         _stories.add(0, stored)
@@ -114,6 +146,57 @@ class AndroidPrivateLibrary(
     }
 
     fun storyDir(id: String): File = File(storiesDir, requireSafeStoryId(id)).apply { mkdirs() }
+
+    fun clarificationFile(storyId: String, clarId: String, ext: String): File {
+        val safeStory = requireSafeStoryId(storyId)
+        val safeClar = requireSafeClarId(clarId)
+        val cleanExt = ext.ifBlank { "m4a" }.lowercase().filter { it.isLetterOrDigit() }.ifBlank { "m4a" }
+        return File(File(storyDir(safeStory), "clarifications").apply { mkdirs() }, "$safeClar.$cleanExt")
+    }
+
+    override fun saveClarification(storyId: String, clarification: WordClarification): WordClarification {
+        val safeId = requireSafeStoryId(storyId)
+        val safeClarId = requireSafeClarId(clarification.id)
+        val cleanExt = clarification.audioExt.ifBlank { "m4a" }.lowercase().filter { it.isLetterOrDigit() }.ifBlank { "m4a" }
+        val target = clarificationFile(safeId, safeClarId, cleanExt)
+        val src = File(clarification.audioFile)
+        if (src.isFile && src.canonicalPath != target.canonicalPath) {
+            val tmp = File(target.parentFile, "${target.name}.tmp")
+            src.inputStream().use { input -> tmp.outputStream().use { output -> input.copyTo(output) } }
+            if (!tmp.renameTo(target)) {
+                tmp.copyTo(target, overwrite = true)
+                tmp.delete()
+            }
+        }
+        val digest = if (clarification.sha256.isNotBlank()) clarification.sha256 else if (target.isFile) sha256Hex(target) else ""
+        val stored = clarification.copy(id = safeClarId, audioFile = target.absolutePath, audioExt = cleanExt, sha256 = digest)
+        val idx = _stories.indexOfFirst { it.id == safeId }
+        if (idx >= 0) {
+            val current = _stories[idx]
+            val updated = current.copy(clarifications = current.clarifications.filterNot { it.id == safeClarId } + stored)
+            _stories[idx] = updated
+            writeAtomic(File(File(storiesDir, safeId), "story.json"), PrivateStory.encode(updated).encodeToByteArray())
+        }
+        return stored
+    }
+
+    override fun deleteClarification(storyId: String, clarificationId: String) {
+        val safeId = requireSafeStoryId(storyId)
+        val safeClarId = requireSafeClarId(clarificationId)
+        val idx = _stories.indexOfFirst { it.id == safeId }
+        if (idx < 0) return
+        val current = _stories[idx]
+        val removed = current.clarifications.filter { it.id == safeClarId }
+        if (removed.isEmpty()) return
+        val clarDir = File(File(storiesDir, safeId), "clarifications").canonicalPath
+        removed.forEach { clar ->
+            val f = File(clar.audioFile)
+            if (f.isFile && runCatching { f.canonicalPath.startsWith(clarDir) }.getOrDefault(false)) f.delete()
+        }
+        val updated = current.copy(clarifications = current.clarifications.filterNot { it.id == safeClarId })
+        _stories[idx] = updated
+        writeAtomic(File(File(storiesDir, safeId), "story.json"), PrivateStory.encode(updated).encodeToByteArray())
+    }
 
     /** Returns a sanitized file path inside `noBackupFilesDir/nurturer/ephemeral/`. */
     fun ephemeralAudioFile(key: String, ext: String): File {
@@ -202,9 +285,15 @@ class AndroidPrivateLibrary(
 
     companion object {
         private val SAFE_STORY_ID = Regex("^private_[A-Za-z0-9_-]{1,64}$")
+        private val SAFE_CLAR_ID = Regex("^[A-Za-z0-9_-]{1,64}$")
 
         fun requireSafeStoryId(id: String): String {
             require(SAFE_STORY_ID.matches(id)) { "Invalid private story id: $id" }
+            return id
+        }
+
+        fun requireSafeClarId(id: String): String {
+            require(SAFE_CLAR_ID.matches(id)) { "Invalid clarification id: $id" }
             return id
         }
 
