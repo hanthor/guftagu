@@ -70,6 +70,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun export() = store.export()
     /** Replaces everything with a backup, the Android app's or this one's. Throws if it can't be read. */
     fun restore(json: String) = store.restore(json)
+    fun merge(json: String) = store.merge(json)
+    fun exportWordsCsv() = store.exportWordsCsv()
     fun streak() = store.streak()
     fun heard() = store.finished.keys.count { it.startsWith("clip:") }
     fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { val how = Felt.entries.find { it.name == felt }; if (how == Felt.EASY || how == Felt.RIGHT) clips[id]?.let { c -> Lexicon.followed(store, content.common, c.segments.map { it.line }, if (how == Felt.EASY) 0.4f else 0.2f) }; store.finish("clip:$id"); store.rate(id, how, right, asked, plays) }
