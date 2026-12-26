@@ -199,9 +199,9 @@ object Curriculum {
     fun showPhase(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         meta.of("show", id)?.let { if (it.phase in 1..6) return it.phase }
         return when (id) {
-            "storyjam", "qissa", "taxi", "hyderabadi", "qalai", "neelesh", "veena", "sitaar" -> 4
-            "karachi", "jyoti", "nawab", "urdunama", "duniya", "dinbhar", "puliyabaazi", "malhar", "khayal" -> 5
-            "humtv", "vivechana", "urdubagh", "teacher", "lyricist", "shabana", "kahanisuno" -> 6
+            "storyjam", "qissa", "taxi", "hyderabadi", "qalai", "neelesh", "veena", "sitaar", "sarangi", "ibtedai" -> 4
+            "karachi", "jyoti", "nawab", "urdunama", "duniya", "dinbhar", "puliyabaazi", "malhar", "khayal", "lallantop", "bbcurdu" -> 5
+            "humtv", "vivechana", "urdubagh", "teacher", "lyricist", "shabana", "kahanisuno", "abhivyakti", "rekhtaroom" -> 6
             else -> 5
         }
     }
@@ -209,9 +209,9 @@ object Curriculum {
     fun showRegister(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange {
         meta.of("show", id)?.let { return it.register }
         return when (id) {
-            "duniya", "vivechana", "dinbhar", "puliyabaazi", "neelesh", "kahanisuno", "veena", "malhar" -> 0..2
-            "urdunama", "urdubagh", "nawab" -> 3..4
-            "qissa", "hyderabadi", "karachi", "sitaar", "khayal" -> 2..4
+            "duniya", "vivechana", "dinbhar", "puliyabaazi", "neelesh", "kahanisuno", "veena", "malhar", "sarangi", "lallantop", "abhivyakti" -> 0..2
+            "urdunama", "urdubagh", "nawab", "rekhtaroom" -> 3..4
+            "qissa", "hyderabadi", "karachi", "sitaar", "khayal", "ibtedai", "bbcurdu" -> 2..4
             else -> 0..4
         }
     }

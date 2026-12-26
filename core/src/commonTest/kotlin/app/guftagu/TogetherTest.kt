@@ -11,7 +11,10 @@ class TogetherTest {
     private fun steps(t: Together): List<TogetherStep> = generateSequence(t) { it.tap(true) }.takeWhile { it.step != null }.map { it.step!! }.toList()
 
     @Test fun everyStepHasBothSides() {
-        val all = (0..60).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) } +
+        assertEquals(48, Together.THINGS.size)
+        assertEquals(32, Together.COMMANDS.size)
+        assertEquals(16, Together.RESCUE.size)
+        val all = (0..220).flatMap { steps(plan(store(), it)) + steps(plan(store(), it, none = true)) } +
             Together.TALES.flatMap { steps(Together.story(it.first)) } +
             Together.STRIPS.flatMap { steps(Together.situation(it.id)) + steps(Together.situation(it.id, listenOnly = true)) }
         assertEquals(Together.THINGS.size, all.filter { it.part == Doing.POINT }.map { it.id }.toSet().size); assertEquals(Together.COMMANDS.size, all.filter { it.part == Doing.DO }.map { it.id }.toSet().size)

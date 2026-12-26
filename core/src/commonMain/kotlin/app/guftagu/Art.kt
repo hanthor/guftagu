@@ -34,8 +34,10 @@ class Art(text: String) {
             "show:urdubagh" to "letter", "show:humtv" to "friends", "show:karachi" to "other", "show:teacher" to "words", "show:lyricist" to "language", "show:shabana" to "opinion",
             "show:dinbhar" to "voices", "show:puliyabaazi" to "opinion", "show:neelesh" to "stories", "show:kahanisuno" to "stories",
             "show:veena" to "words", "show:sitaar" to "words", "show:malhar" to "letter", "show:khayal" to "letter",
+            "show:sarangi" to "words", "show:ibtedai" to "words", "show:lallantop" to "voices", "show:bbcurdu" to "voices", "show:abhivyakti" to "speaking", "show:rekhtaroom" to "poetry",
             "topic:0" to "home", "topic:1" to "friends", "topic:2" to "food", "topic:3" to "language", "topic:4" to "nature", "topic:5" to "city", "topic:6" to "stories", "topic:7" to "welcome", "topic:8" to "calls", "topic:9" to "talks", "topic:10" to "farewell", "topic:11" to "other",
             "make:chai" to "chai", "make:nimbu" to "food", "make:pack" to "leaving", "make:morning" to "home",
+            "make:roti" to "bread", "make:table" to "plate", "make:sabzi" to "bazaar", "make:kitchen" to "pot",
         )
         /** The drawing for [item], such as "talk:doctor" or "theme:food". Something new gets the kites until it has one. */
         fun of(item: String) = if (item.startsWith("theme:")) item.substringAfter(':') else FOR[item] ?: Course.OTHER

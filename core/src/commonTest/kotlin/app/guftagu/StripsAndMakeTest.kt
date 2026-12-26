@@ -9,7 +9,7 @@ class StripsAndMakeTest {
 
     @Test fun fourMakeRoutinesParseAndHonorListenOnly() {
         val ids = content.makes.map { it.id }
-        assertEquals(listOf("chai", "nimbu", "pack", "morning"), ids)
+        assertEquals(listOf("chai", "nimbu", "pack", "morning", "roti", "table", "sabzi", "kitchen"), ids)
         content.makes.forEach { m ->
             assertTrue(m.steps.size >= 7, "${m.id} steps=${m.steps.size}")
             assertTrue(m.slips.size >= 5, "${m.id} slips=${m.slips.size}")
@@ -77,11 +77,11 @@ class StripsAndMakeTest {
     }
 
     @Test fun watchListBalancesHindiAndUrduRegisters() {
-        assertEquals(50, content.watch.size)
+        assertEquals(64, content.watch.size)
         val hiVideos = content.watch.filter { it.register == "hi" }
         val urVideos = content.watch.filter { it.register == "ur" }
-        assertEquals(28, hiVideos.size)
-        assertEquals(22, urVideos.size)
+        assertEquals(34, hiVideos.size)
+        assertEquals(30, urVideos.size)
         assertEquals(0..2, Curriculum.watchRegister(hiVideos.first()))
         assertEquals(2..4, Curriculum.watchRegister(urVideos.first()))
 

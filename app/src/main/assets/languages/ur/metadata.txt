@@ -276,3 +276,18 @@ interview:lists_festivals | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world
 interview:lists_kinship | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
 interview:observe_market | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active,world_bridge | reviewed |
 interview:triangulate_topic | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active,world_bridge | reviewed |
+tale:raja | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A fat king takes his thin dog for a walk, the dog spots a bird, and the chase lasts so long the king turns thin.
+tale:abhi | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A child keeps asking for sweets, play, new clothes, and a gift box — everyone says wait until tomorrow, when it turns out to be his birthday.
+tale:rani | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | On her first day of school, Rani feels brave until Mother stops at the gate; a friendly teacher and Mother's promise help her run inside.
+tale:wohwala | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | Anil keeps demanding things at the market until every stallholder says no — then Amma flips the trick and helps him pick a brown puppy.
+tale:gharjana | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A girl hurries straight home from school through crowded lanes and shops, determined to hug her father before he leaves for afternoon work.
+show:sarangi | 4 | 4 | 0..2 | NorthIndia,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:ibtedai | 4 | 4 | 2..4 | Lucknow,Delhi,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:lallantop | 5 | 5 | 0..2 | NorthIndia,Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:bbcurdu | 5 | 5 | 2..4 | Pakistan,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:abhivyakti | 6 | 6 | 0..2 | NorthIndia,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:rekhtaroom | 6 | 6 | 3..4 | Delhi,Lucknow,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+make:roti | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:table | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:sabzi | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:kitchen | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |

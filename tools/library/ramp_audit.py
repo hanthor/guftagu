@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (19 drawings)',
+        'built_in': 'Together.THINGS (48 drawings + nouns)',
         'gap_note': 'Scale to 12 progressive packs (~360-450 items), add 2-then-+1 cadence, sequential Talking Picture Dictionary, and solo PointScreen.',
     },
     {
@@ -59,7 +59,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
         'status': 'partial',
-        'built_in': 'Together.COMMANDS (14 commands)',
+        'built_in': 'Together.COMMANDS (32 commands incl. negative & two-step)',
         'gap_note': 'Add 4 solo audio-guided TPR routines, temporal/negative commands, and next-day verb refreshing.',
     },
     {
@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 39 videos (22 Hindi + 17 BookBox Urdu), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
@@ -78,9 +78,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['solo_active', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'Together.RESCUE (4), Together.HELLOS (2)',
-        'gap_note': 'Expand with Plan 11 / 38-40 steering expressions ("what happened?", "how do you say…?") and solo audio cards.',
+        'status': 'built',
+        'built_in': 'Together.RESCUE (16), Together.HELLOS (2)',
+        'gap_note': '',
     },
     {
         'id': 'phonemic_acuity',
@@ -168,9 +168,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2C',
         'target_modes': ['solo_active', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'make.txt (4 routines: chai, nimbu, pack, morning)',
-        'gap_note': 'Expand 4 -> 8 South Asian routines (roti, table setting, buying vegetables, tidying kitchen).',
+        'status': 'built',
+        'built_in': 'make.txt (8 routines: chai, nimbu, pack, morning, roti, table, sabzi, kitchen)',
+        'gap_note': '',
     },
     {
         'id': 'graded_bridge_stories',
@@ -239,7 +239,7 @@ ARCHETYPES = [
         'subphase': '3B',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'stories.txt (9), Pratham tales.txt (17), watch.txt P3 (11 videos)',
+        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (15 videos)',
         'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
     },
     {
@@ -326,13 +326,13 @@ ARCHETYPES = [
 
 # Phase 1 concrete domain keywords checked against Together.THINGS + COMMANDS.
 P1_CONCRETE_DOMAINS = {
-    'home_objects': {'home', 'leaving', 'stories', 'words', 'calls', 'world', 'letter'},
-    'food_drink': {'chai', 'food'},
+    'home_objects': {'home', 'leaving', 'stories', 'words', 'calls', 'world', 'letter', 'table', 'chair', 'bed', 'bag', 'glasses', 'pen'},
+    'food_drink': {'chai', 'food', 'water', 'milk', 'bread', 'rice', 'fruit', 'mango', 'apple', 'potato', 'onion', 'egg', 'plate', 'spoon', 'pot'},
     'people_social': {'friends', 'salaam', 'naam'},
-    'transport_places': {'taxi', 'bazaar', 'farewell', 'nature', 'tale'},
-    'body_actions': {'stand', 'sit', 'hand', 'eyes', 'clap', 'head', 'ear', 'laugh', 'phone'},
-    'spatial_numbers': {'above', 'below', 'right', 'three', 'door'},
-    'weather_nature_health': {'rain', 'poetry', 'health', 'other'},
+    'transport_places': {'taxi', 'bazaar', 'farewell', 'nature', 'tale', 'bus', 'bike', 'river', 'school'},
+    'body_actions': {'stand', 'sit', 'hand', 'eyes', 'clap', 'head', 'ear', 'laugh', 'phone', 'walk', 'stop', 'come', 'go', 'take', 'keep', 'drink', 'eat', 'write', 'sleep'},
+    'spatial_numbers': {'above', 'below', 'right', 'three', 'door', 'left', 'two', 'five', 'ten', 'front', 'back', 'inside', 'outside'},
+    'weather_nature_health': {'rain', 'poetry', 'health', 'other', 'sun', 'moon', 'bird', 'fish', 'cat', 'cow'},
 }
 
 INTENTIONAL_EMPTY_FILES = {'video-questions.txt'}
@@ -559,19 +559,19 @@ def topic_phase(idx):
 
 
 def show_phase(sid):
-    if sid in ('storyjam', 'qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar'):
+    if sid in ('storyjam', 'qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar', 'sarangi', 'ibtedai'):
         return 4
-    if sid in ('karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal'):
+    if sid in ('karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal', 'lallantop', 'bbcurdu'):
         return 5
     return 6
 
 
 def show_register(sid):
-    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar'):
+    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar', 'sarangi', 'lallantop', 'abhivyakti'):
         return range(0, 3)
-    if sid in ('urdunama', 'urdubagh', 'nawab'):
+    if sid in ('urdunama', 'urdubagh', 'nawab', 'rekhtaroom'):
         return range(3, 5)
-    if sid in ('qissa', 'hyderabadi', 'karachi', 'sitaar', 'khayal'):
+    if sid in ('qissa', 'hyderabadi', 'karachi', 'sitaar', 'khayal', 'ibtedai', 'bbcurdu'):
         return range(2, 5)
     return range(0, 5)
 
