@@ -83,6 +83,9 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['silent_cartoon_3a']['item_count'] == 7
     assert by_id['personal_sketches_2c']['status'] == 'built'
     assert by_id['personal_sketches_2c']['item_count'] == 12
+    for aid in ('scripts_and_reminiscing_3a', 'walk_of_life_tours_4', 'observation_and_holes_4', 'phase6_sprints_media_lifestyle'):
+        assert by_id[aid]['status'] == 'built', f'{aid} should be built'
+        assert by_id[aid]['item_count'] > 0, f'{aid} should have item_count > 0'
     assert sum(1 for a in archs if a['status'] == 'spec') == 0
     assert sum(1 for a in archs if a['status'] == 'missing') == 0
 
@@ -170,7 +173,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 224
+    assert md['entries'] == 236
     assert md['stories_total'] == 42
     assert md['stories_with_preview'] == 42
     assert 'Pakistan' in md['by_variety']

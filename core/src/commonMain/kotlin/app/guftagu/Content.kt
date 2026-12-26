@@ -138,6 +138,9 @@ class Content(read: (String) -> String) {
     /** Phase 2C sketch-anchored personal life-story prompts. Lazy-loaded on Web. */
     var lifePrompts = Sketches.readPrompts(tryTaught("life_prompts.txt")); private set
     fun lifePrompts(text: String) { lifePrompts = Sketches.readPrompts(text) }
+    /** Phase 3A-4 structured interviews, walk-of-life tours, and observation guides. Lazy-loaded on Web. */
+    var interviews = Interviews.read(tryTaught("interviews.txt")); private set
+    fun interviews(text: String) { interviews = Interviews.read(text) }
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)

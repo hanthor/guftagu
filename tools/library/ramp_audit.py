@@ -198,9 +198,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
-        'status': 'partial',
-        'built_in': 'make:chai + rounds.txt routine prompts',
-        'gap_note': 'Add nurturer recording templates for firsthand routines and shared-outing reminiscences into Personal recordings.',
+        'status': 'built',
+        'built_in': 'interviews.txt (4 routine/reminisce guides), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'gap_note': '',
     },
     {
         'id': 'silent_cartoon_3a',
@@ -268,9 +268,9 @@ ARCHETYPES = [
         'phase': 4,
         'subphase': '4',
         'target_modes': ['world_bridge', 'solo_input', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'shows.txt (taxi, qalai, neelesh, veena, sitaar), voices.txt P4 (6)',
-        'gap_note': 'Add Grand-Tour/Mini-Tour/Lists-of-Life helper cue cards and checked clips for home, friends, language, and farewell units.',
+        'status': 'built',
+        'built_in': 'interviews.txt (6 Grand/Mini-Tour & Lists guides), InterviewScreen, Web /interviews, shows.txt, voices.txt P4 (6)',
+        'gap_note': 'Checked clips for home, friends, language, and farewell units remain future audio additions.',
     },
     {
         'id': 'observation_and_holes_4',
@@ -278,9 +278,9 @@ ARCHETYPES = [
         'phase': 4,
         'subphase': '4',
         'target_modes': ['solo_active', 'ai_rehearsal', 'world_bridge'],
-        'status': 'partial',
-        'built_in': 'AI sla_find_the_holes, topics.txt (7 reflective)',
-        'gap_note': 'Add discreet field-observation debrief checklist, 2-3 speaker triangulation prompt, and wordless-film hole-finding.',
+        'status': 'built',
+        'built_in': 'interviews.txt (2 observation & triangulation guides), InterviewScreen, Web /interviews, AI sla_find_the_holes, topics.txt (7)',
+        'gap_note': '',
     },
     {
         'id': 'record_for_feedback_4',
@@ -318,9 +318,9 @@ ARCHETYPES = [
         'phase': 6,
         'subphase': '6',
         'target_modes': ['world_bridge', 'solo_input', 'solo_active'],
-        'status': 'partial',
-        'built_in': 'shows.txt P6 (7), YouTube VideoScreen clipping, Shelf',
-        'gap_note': 'Build "What do you need most?" (Freq+Imp-Skill) card, Stage A->B domain sprint workflow, and Phase un-6 / 100-waking-hours check-in.',
+        'status': 'built',
+        'built_in': 'Sprints.kt + SprintScreen.kt + Web /sprints (Needs Matrix, Stage A->B sprint tracker, 90-day check-in), shows.txt P6 (7), VideoScreen, Shelf',
+        'gap_note': '',
     },
 ]
 
@@ -1043,12 +1043,13 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'make.txt'):
+    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
-            if '|' not in line or line.startswith('#') or line.startswith('@'):
+            if '|' not in line or line.startswith('#') or (fn != 'interviews.txt' and line.startswith('@')):
                 continue
-            parts = [c.strip() for c in line.split('|')]
+            cleaned = line[1:] if fn == 'interviews.txt' and line[:1] in ('@', '*') else line
+            parts = [c.strip() for c in cleaned.split('|')]
             for i in range(len(parts) - 2):
                 hi_col, ro_col = parts[i + 1], parts[i + 2].lower()
                 if any('\u0900' <= ch <= '\u097f' for ch in hi_col) and any('a' <= ch <= 'z' for ch in ro_col):
@@ -1293,6 +1294,24 @@ def audit(lang='ur'):
             modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
             arch = (m['archetype'] or 'personal_sketches_2c') if m else 'personal_sketches_2c'
             add('life_prompts', ph, reg_range, sp, modes, arch)
+
+    # interviews.txt (Phase 3A-4 routines, reminiscing, tours, lists, observation guides)
+    interviews_txt = read_optional('interviews.txt', lang)
+    if interviews_txt:
+        for h, _body in blocks(interviews_txt):
+            iid = h[0]
+            expected_meta_keys.add(f'interview:{iid}')
+            m = meta_entries.get(f'interview:{iid}')
+            default_ph = int(h[2]) if len(h) > 2 and h[2].isdigit() else 4
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else default_ph
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or ('3A' if ph == 3 else '4')) if m else ('3A' if ph == 3 else '4')
+            modes = (m['modes'] or ['nurturer_1phone', 'world_bridge']) if m else ['nurturer_1phone', 'world_bridge']
+            default_arch = 'scripts_and_reminiscing_3a' if ph == 3 else (
+                'observation_and_holes_4' if len(h) > 1 and h[1] == 'observe' else 'walk_of_life_tours_4'
+            )
+            arch = (m['archetype'] or default_arch) if m else default_arch
+            add('interviews', ph, reg_range, sp, modes, arch)
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)
@@ -1593,6 +1612,8 @@ def audit(lang='ur'):
         p1_scan_files['phonemes.txt'] = phonemes_txt
     if si_txt is not None:
         p1_scan_files['structured_input.txt'] = si_txt
+    if interviews_txt is not None:
+        p1_scan_files['interviews.txt'] = interviews_txt
 
     by_reg_dict = {str(k): dict(by_reg[k]) for k in range(0, 5)}
     lint_ctx = {

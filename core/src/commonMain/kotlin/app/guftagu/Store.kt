@@ -156,6 +156,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val talks = mutableStateMapOf<Int, Talk>()
     /** What the learner has recorded about their days, by [Telling.id]. */
     val told = mutableStateMapOf<Int, Telling>()
+    /** Phase 6 Needs Matrix, Stage A->B sprint tracker, and 90-day lifestyle habit note. */
+    var sprint by mutableStateOf(SprintState()); private set
+    fun saveSprint(state: SprintState) { sprint = state; save() }
     /** What Today offers, once the learner has seen it; how often they do each kind; and what they turned down, with the day. See [Guide]. */
     var offer by mutableStateOf<Agenda?>(null); private set
     val tastes = mutableStateMapOf<Act, Taste>()
@@ -360,7 +363,18 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty() && words.isEmpty()) all else JsonObject(all + more + if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) }))) }.toString()
+        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty) all else JsonObject(
+            all + more
+                + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
+                + (if (sprint.isEmpty) emptyList() else listOf("sprint" to json(
+                    "active" to sprint.activeDomain,
+                    "ratings" to JsonObject(sprint.ratings.mapValues { (_, r) -> array(listOf(r.freq, r.imp, r.skill)) }),
+                    "stageA" to array(sprint.stageA.sorted()),
+                    "stageB" to array(sprint.stageB.sorted()),
+                    "gap" to sprint.gapNote,
+                    "habit" to sprint.habit,
+                )))
+        ) }.toString()
 
     /** Replaces everything with a backup. Throws, leaving current progress untouched, if it can't be read. */
     fun restore(json: String) { load(json); save() }
@@ -398,6 +412,16 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             if (cur == null || k.last > cur.last || (k.last == cur.last && k.met > cur.met)) words[w] = k
         }
         if (other.words.isNotEmpty()) lexicon++
+        if (!other.sprint.isEmpty) {
+            sprint = if (sprint.isEmpty) other.sprint else sprint.copy(
+                ratings = other.sprint.ratings + sprint.ratings,
+                activeDomain = sprint.activeDomain.ifEmpty { other.sprint.activeDomain },
+                stageA = sprint.stageA + other.sprint.stageA,
+                stageB = sprint.stageB + other.sprint.stageB,
+                gapNote = sprint.gapNote.ifEmpty { other.sprint.gapNote },
+                habit = sprint.habit.ifEmpty { other.sprint.habit },
+            )
+        }
         looked = (looked + other.looked).distinct().take(40)
         sought = (sought + other.sought).distinct().take(40)
         save()
@@ -457,8 +481,23 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
+        val spr = o["sprint"]?.jsonObject?.run {
+            val rats = get("ratings")?.jsonObject.orEmpty().mapNotNull { (k, v) ->
+                val a = v.jsonArray.map { it.jsonPrimitive.int }
+                if (a.size >= 3) k to DomainRating(a[0].coerceIn(1, 5), a[1].coerceIn(1, 5), a[2].coerceIn(1, 5)) else null
+            }.toMap()
+            SprintState(
+                ratings = rats,
+                activeDomain = get("active")?.jsonPrimitive?.content ?: "",
+                stageA = get("stageA")?.jsonArray?.map { it.jsonPrimitive.int }?.filter { it in 0..10 }?.toSet() ?: emptySet(),
+                stageB = get("stageB")?.jsonArray?.map { it.jsonPrimitive.int }?.filter { it in 0..10 }?.toSet() ?: emptySet(),
+                gapNote = get("gap")?.jsonPrimitive?.content ?: "",
+                habit = get("habit")?.jsonPrimitive?.content ?: "",
+            )
+        } ?: SprintState()
         memory.clear(); memory.putAll(mem)
         words.clear(); words.putAll(wor); lexicon++
+        sprint = spr
         offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
         finished.clear(); finished.putAll(fin)

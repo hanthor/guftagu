@@ -248,7 +248,8 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 - Show a collapsible **"Before you listen (the gist)"** card on the pre-listen screen in Android and Web so unfamiliar local stories behave like GPA *shared stories*.
 - Update `ramp_audit.py` so `L08` clears each item that includes a non-empty `preview`.
 
-### 4.2 Phase 6 Needs Matrix & Stage A→B Sprints
+### 4.2 Phase 6 Needs Matrix & Stage A→B Sprints — Built (Wave 7B)
+- **Implemented:** `Sprints.kt` (`SprintDomain`, `DomainRating`, `SprintState`, `Sprints`), `Store.sprint` (backwards-compatible optional JSON key in `export()`/`load()`/`merge()`), `SprintScreen.kt`, Web `/sprints`, plus Phase 3A–4 `interviews.txt` (12 structured guides), `Interviews.kt`, `InterviewScreen.kt`, and Web `/interviews`.
 - **Needs Matrix ("What do you need most?"):** Simple interactive card rating 6–10 real-life domains (work meetings, healthcare, family banter, literature, news, bureaucracy, humor) on:
   - `Frequency` (1–5)
   - `Importance` (1–5)
