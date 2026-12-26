@@ -113,7 +113,7 @@ class ScreensTest {
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
         assertTrue("back to the theme, not the start", has("Search by word or title")); back(); assertTrue("back among the themes", has("By theme")); back()
-        tap("Progress"); assertTrue(has("0:19"))
+        tap("Profile"); assertTrue(has("0:19"))
         tap("Library"); tap("Real voices"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
         assertTrue(has("Fish-seller"))
@@ -137,7 +137,7 @@ class ScreensTest {
         tap("Next place"); assertTrue(has("2 of 2")); assertTrue(has("what came just before")); tap("Show me the words"); assertTrue("the line before as well", has("qaabu rahe") && has("qaabu pa chuka")); shot("stuck-meaning"); tap("On to longer pieces")
         assertTrue(has("The whole recording")); tap("I followed that"); tap("Finish")
         val want = mapOf(Stop.FAST to 1, Stop.MEANING to 1); assertEquals(want, app.store.heard.getValue("dar").stops); assertEquals(want, Store(app.store.export()) {}.heard.getValue("dar").stops)
-        back(); tap("Progress"); assertFalse("too little to tell", has("What stops you"))
+        back(); tap("Profile"); assertFalse("too little to tell", has("What stops you"))
         app.store.rate("x", Felt.HARD, 1, 2, 1, mapOf(Stop.FAST to 4)); assertEquals(listOf(Stop.FAST to 5, Stop.MEANING to 1), app.store.stops())
         ui.waitForIdle(); ui.onNodeWithText("What stops you in recordings").performScrollTo(); assertTrue(has("Mostly speed")); shot("stuck-progress")
     }
@@ -173,7 +173,7 @@ class ScreensTest {
     }
 
     @Test fun sharingShowsEverythingFirst() {
-        tap("Progress"); assertFalse(has("Share how it's going"))
+        tap("Profile"); assertFalse(has("Share how it's going"))
         ui.runOnUiThread { app.store.rate("dar", Felt.EASY, 2, 2) }
         tap("Share how it's going"); assertTrue(has("dar easy 2/2 -")); assertNull(org.robolectric.Shadows.shadowOf(app).nextStartedActivity); shotDialog("share")
         ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
@@ -286,7 +286,7 @@ class ScreensTest {
         assertTrue(app.store.settings.readsHi)
         tap("Boats and dots"); assertTrue(has("बात")); assertFalse(has("baat")); shot("reads-devanagari-lesson"); tap("Start reading"); tap("Skip writing"); assertFalse(has("naana"))
         ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
-        tap("Progress"); assertTrue(has("Reading lessons are off"))
+        tap("Profile"); assertTrue(has("Reading lessons are off"))
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction())[1].performScrollTo().performClick(); ui.waitForIdle()
         assertTrue(has("You're learning Nastaliq. Lessons give the answers in Devanagari."))
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("reads-both")
@@ -337,7 +337,7 @@ class ScreensTest {
         tap("Phrases")
         shot("phrases"); tap("Sher-o-shayari"); shot("deck")
         repeat(2) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
-        tap("Progress"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
+        tap("Profile"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
         assertTrue(app.store.settings.feminine); assertTrue("one script stays on", app.store.settings.showUr)
         assertFalse(app.store.settings.showRo)
         tap("Reminders"); shot("nudges-off"); tap("Turn on the usual set"); assertEquals(Nudges.ON, app.store.settings.nudges); shot("nudges")
@@ -358,7 +358,7 @@ class ScreensTest {
         val s = app.store.settings; assertEquals(1, s.effectivePhase); assertEquals(1, s.effectiveSpectrum); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
         assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
         assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("नमस्ते")); shot("today-hindi")
-        tap("Progress"); tap("Level, reading, place and interests"); assertTrue(has("Where on the Hindi–Urdu spectrum?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script") || has("Where you are"))
+        tap("Profile"); tap("Level, reading, place and interests"); assertTrue(has("Where on the Hindi–Urdu spectrum?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script") || has("Where you are"))
     }
 
     /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
@@ -394,12 +394,12 @@ class ScreensTest {
 
     /** Someone picks Ayodhya, gets its recordings, and then hears it more than other places but not only. */
     @Test fun choosingAPlaceBeforeItsRecordingsAreHere() {
-        offerPlaces(); tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }
+        offerPlaces(); tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }
         assertTrue(has("Which place do you want to hear most?")); tap("Ayodhya"); assertEquals("Ayodhya", app.store.settings.place)
         assertTrue(has("not on your phone yet")); ui.onNode(hasText("Download ·", substring = true) and hasClickAction()).performScrollTo(); shot("place-pick"); back()
         back(); back(); back(); tap("Today"); assertTrue(has("Voices from Ayodhya"))
         shot("today-place"); tap("Not now"); assertFalse(has("Voices from Ayodhya"))
-        tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download ·"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
+        tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download ·"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
         assertFalse(has("not on your phone yet")); assertEquals(listOf("up"), app.packs.installed.map { it.id }); shot("place-here"); repeat(4) { back() }
         // The next days: one from Ayodhya, and why.
         ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
@@ -424,7 +424,7 @@ class ScreensTest {
 
     /** An interest with little to offer says so, and one with nothing isn't offered. */
     @Test fun thinInterestsSaySo() {
-        tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; assertFalse("held back until they're checked", has("Faith and festivals")); tap("Love and marriage")
+        tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; assertFalse("held back until they're checked", has("Faith and festivals")); tap("Love and marriage")
         assertTrue(has("Love and marriage: only")); shot("interest-thin"); tap("Food"); assertFalse(has("Food: only"))
     }
 }

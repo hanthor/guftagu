@@ -145,7 +145,7 @@ import androidx.compose.ui.unit.dp
                     TextButton({ telling = true }, contentPadding = PaddingValues(0.dp)) { Text(tr("See what is sent")) }
                     if (telling) AskVotes(yes = { telling = false; gives = true }, no = { telling = false; gives = false }, onDismiss = { telling = false })
                 }
-                Quiet("You can change all of this in Progress.")
+                Quiet("You can change all of this in Profile.")
             }
         }
     } } }
@@ -472,6 +472,8 @@ const val ON_GITHUB = 120
 fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + encoded("How the recordings went") +
     "&body=" + encoded("```\n${s.report(ON_GITHUB)}\n```\n\nAnything to add? For example, which words are wrong:\n")
 
+@Composable fun ProfileTab(env: Env, modifier: Modifier, route: (String) -> Unit) = ProgressTab(env, modifier, route)
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun ProgressTab(env: Env, modifier: Modifier, route: (String) -> Unit) {
     val s = env.store
@@ -483,10 +485,11 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     var feedbackSent by remember { mutableStateOf(false) }
     val links = LocalUriHandler.current
     val save = env.phone.saver(s::export) { ok -> message = if (ok) "Backup saved." else "Couldn't write that file. Try another folder." }
+    val linkCloud = env.phone.cloudLinker(s::export) { ok -> message = if (ok) "Cloud backup linked and synced." else "Couldn't link that file. Try Google Drive or another folder." }
     val open = env.phone.opener { json -> if (json != null) pending = json else message = "Couldn't open that file." }
     Box(modifier.fillMaxSize()) {
     Tab(Modifier.fillMaxSize()) {
-        Text(tr("Progress"), style = MaterialTheme.typography.headlineMedium)
+        Text(tr("Profile"), style = MaterialTheme.typography.headlineMedium)
         val month = (s.day() - 29..s.day()).map { s.log(it) }
         val reviews = month.sumOf { it.reviews }
         Panel {
@@ -520,24 +523,9 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         }
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         if (env.course) {
+            Text(tr("Learning path"), style = MaterialTheme.typography.titleMedium)
             Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
-            SprintsEntry(env, route)
-            Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
-            Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
-        }
-        else Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
-        Panel {
-            // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
-            if (env.course || s.settings.urduOnly) UrduOnlySwitch(s)
-            if (env.course) {
-                TeacherSwitch(env)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(tr("Listening-only start"), style = MaterialTheme.typography.titleMedium)
-                        Quiet("Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.")
-                    }
-                    Switch(s.settings.listenOnly, { on -> s.update { it.copy(listenOnly = on) } }, Modifier.padding(start = 12.dp))
-                }
+            Panel {
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
                 Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
@@ -551,20 +539,58 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     }
                 }
                 PakistanNote(env)
+                val visibleInterests = Course.INTERESTS.keys.filter { it in s.settings.interests || env.packs.labels.count(it) > 0 }
+                if (visibleInterests.isNotEmpty()) {
+                    Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.titleMedium)
+                    Quiet("Choose up to three, or none.")
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        visibleInterests.forEach { k ->
+                            val on = k in s.settings.interests
+                            val n = env.packs.labels.count(k)
+                            FilterChip(
+                                selected = on,
+                                onClick = { s.update { it.copy(interests = if (on) it.interests - k else it.interests + k) } },
+                                label = { Text(tr(k) + if (n > 0) " · $n" else "") },
+                                enabled = on || s.settings.interests.size < 3,
+                            )
+                        }
+                    }
+                    Course.INTERESTS.keys.filter { it in s.settings.interests }.forEach { k ->
+                        val n = env.packs.labels.count(k)
+                        if (n < Course.THIN) Quiet(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n))
+                    }
+                }
             }
-            Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
-            if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
+            SprintsEntry(env, route)
+            Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
+            Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
+        } else {
+            Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
+        }
+        Text(tr("Practice & voice"), style = MaterialTheme.typography.titleMedium)
+        Panel {
             Text(tr(if (env.course) "New phrases and words a day" else "New words a day"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
-            // The choice is between the Hindi voice and the Urdu one.
             if (env.course) {
-            Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
-            }
-            VoiceInUse(env)
-            Quiet("The Hindi voice usually pronounces better, even Urdu words.")
-            if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
+                Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium)
+                Quiet("Hindi and Urdu verbs change with who is speaking.")
+                GenderPicker(s)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(tr("Listening-only start"), style = MaterialTheme.typography.titleMedium)
+                        Quiet("Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.")
+                    }
+                    Switch(s.settings.listenOnly, { on -> s.update { it.copy(listenOnly = on) } }, Modifier.padding(start = 12.dp))
+                }
+                TeacherSwitch(env)
+                // The choice is between the Hindi voice and the Urdu one.
+                Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
+                }
+                VoiceInUse(env)
+                Quiet("The Hindi voice usually pronounces better, even Urdu words.")
+                if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
             } else if (Voice.bengali(env.content.language.voices)) {
                 Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
                 // Today has no help without a course, so a voice that didn't play gets it here, and isn't said to be in use.
@@ -573,9 +599,42 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             }
         }
         if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
+        Text(tr("Reading & display"), style = MaterialTheme.typography.titleMedium)
+        Panel {
+            Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium)
+            ScriptPicker(s)
+            if (env.course) ReadsPicker(env)
+            // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
+            if (env.course || s.settings.urduOnly) {
+                HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                UrduOnlySwitch(s)
+            }
+        }
+        Text(tr("Content & backup"), style = MaterialTheme.typography.titleMedium)
+        if (env.course && (env.downloads.towns.isNotEmpty() || env.packs.installed.isNotEmpty())) {
+            Entry("Get more recordings", null, tr("%d installed", env.packs.clips.size + env.content.clips.size), false) { route("places") }
+        }
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
-            Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
+            Quiet(env.phone.cloudBackupHint)
+            if (env.phone.canLinkCloudBackup) {
+                val linked = env.phone.linkedBackupName
+                if (linked == null) {
+                    OutlinedButton({ linkCloud("guftagu-backup.json") }) { Text(tr(env.phone.cloudLinkLabel)) }
+                } else {
+                    Fact("Linked cloud backup", linked)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton({
+                            message = if (env.phone.syncCloudBackup(s.export())) "Cloud backup synced." else "Couldn't sync that file. Try linking it again."
+                        }) { Text(tr("Sync now")) }
+                        OutlinedButton({
+                            val json = env.phone.readCloudBackup()
+                            if (json != null) pending = json else message = "Couldn't open that file."
+                        }) { Text(tr("Restore from cloud")) }
+                        TextButton({ env.phone.unlinkCloudBackup(); message = "Cloud backup unlinked." }) { Text(tr("Unlink")) }
+                    }
+                }
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
                 OutlinedButton({ open() }) { Text(tr("Restore")) }
@@ -583,6 +642,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             }
         }
         message?.let { Quiet(it) }
+        Text(tr("Feedback & about"), style = MaterialTheme.typography.titleMedium)
         if (s.heard.keys.any { !isPrivateClipId(it) }) Panel {
             Text(tr("Help improve the recordings"), style = MaterialTheme.typography.titleMedium)
             Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")

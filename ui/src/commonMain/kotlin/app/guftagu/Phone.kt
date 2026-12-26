@@ -52,6 +52,24 @@ interface Phone {
     fun qrBitmap(text: String, sizePx: Int = 512): ImageBitmap? = null
     /** Live camera QR code scanner. */
     @Composable fun QrScanner(onScanned: (String) -> Unit, onCancel: () -> Unit, modifier: Modifier = Modifier) { Box(modifier) }
+    /** Whether this platform can persist a user-linked backup file (e.g. Google Drive via Android SAF). */
+    val canLinkCloudBackup: Boolean get() = false
+    /** Display name of the linked cloud backup file, or null if none is linked. */
+    val linkedBackupName: String? get() = null
+    /** Epoch day of the last successful cloud backup sync, or 0 if never synced. */
+    val lastCloudSyncDay: Long get() = 0L
+    /** Asks where to create a persistent cloud backup file (e.g. in Google Drive or Files) and writes [text] there. */
+    @Composable fun cloudLinker(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit = { done(false) }
+    /** Writes [text] to the currently linked cloud backup file. */
+    fun syncCloudBackup(text: String): Boolean = false
+    /** Reads the currently linked cloud backup file, or null if unavailable. */
+    fun readCloudBackup(): String? = null
+    /** Removes the link to the cloud backup file without deleting local progress. */
+    fun unlinkCloudBackup() {}
+    /** Platform-appropriate backup explanation, as a text from urdu.txt. */
+    val cloudBackupHint: String get() = "Your progress stays on this device. Save a backup file to your cloud drive or Files to move across devices — no account needed."
+    /** Platform-appropriate link button label, as a text from urdu.txt. */
+    val cloudLinkLabel: String get() = "Link cloud backup file"
 }
 
 /** The app's typefaces, which each phone keeps in its own way. */

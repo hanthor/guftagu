@@ -65,20 +65,20 @@ class VotesTest {
 
     /** With no address, nothing is offered and nothing is tried. */
     @Test fun withoutAServiceThereAreNoVotes() {
-        app.votesAt = ""; two(); hear(); tap("Just talking"); back(); tap("Progress"); assertTrue(has("Share how it's going")); assertFalse(has("Vote on the recordings"))
+        app.votesAt = ""; two(); hear(); tap("Just talking"); back(); tap("Profile"); assertTrue(has("Share how it's going")); assertFalse(has("Vote on the recordings"))
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue(asked.isEmpty()); assertFalse(File(app.noBackupFilesDir, "votes.json").exists())
     }
 
     @Test fun fromConsentToDeletion() {
         ui.runOnUiThread { app.votesAt = "https://votes.test/" }; two(); hear(); tap("Just talking"); back(); assertTrue("nothing before yes", asked.isEmpty())
-        tap("Progress"); ui.onNodeWithText("Vote on the recordings").performScrollTo(); shot("off"); assertFalse(has("Delete what I sent"))
+        tap("Profile"); ui.onNodeWithText("Vote on the recordings").performScrollTo(); shot("off"); assertFalse(has("Delete what I sent"))
         tap("Vote on the recordings"); shot("consent"); listOf("From now on", "recording's number", "first answers", "level you gave", "random number", "Never your voice", "internet address").forEach { assertTrue(it, has(it)) }
         tap("No, thank you"); assertFalse(app.post.votes.on); assertTrue(asked.isEmpty())
         tap("Vote on the recordings"); tap("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; assertEquals(listOf("https://votes.test/summary" to null), asked.toList())
         assertTrue(has("One recording is set aside")); tap("Library"); tap("Real voices"); tap("And then what happened"); assertFalse("not offered", has("Mastering fear"))
         // The next recording is sent by itself.
         back(); asked.clear(); tap("Up the cliff".let { if (has(it)) it else "All recordings" }); if (has("All recordings")) tap("Up the cliff"); tap("Something's wrong"); tap("Too slow"); until { asked.isNotEmpty() && app.post.votes.left == 0 }
-        assertTrue(asked.single().second!!.contains("\"id\":\"pahaad\",\"fault\":\"slow\"")); if (!has("Vote on")) { while (!has("Progress")) back(); tap("Progress") }
+        assertTrue(asked.single().second!!.contains("\"id\":\"pahaad\",\"fault\":\"slow\"")); if (!has("Vote on")) { while (!has("Profile")) back(); tap("Profile") }
         assertFalse("not in a backup", Regex("\"phone\":\"(\\w+)").find(asked.single().second!!)!!.groupValues[1] in app.store.export())
         // Deleting with no connection is finished off later.
         code = 0; ui.onNodeWithText("Delete what I sent").performScrollTo(); shot("on"); tap("Delete what I sent"); assertTrue(app.post.votes.on); tap("Tap again to delete"); until { asked.size == 2 }
@@ -88,13 +88,13 @@ class VotesTest {
 
     @Test fun theServiceBeingDownChangesNothing() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }; app.post.send = { _, _ -> throw java.io.IOException("down") }
-        tap("Progress"); tap("Vote on the recordings"); tap("Yes, send them"); two(); hear(); tap("A bit stiff"); until { true }
+        tap("Profile"); tap("Vote on the recordings"); tap("Yes, send them"); two(); hear(); tap("A bit stiff"); until { true }
         assertEquals(1, app.post.votes.left); assertEquals(Sounded.STIFF, app.store.heard["dar"]!!.sounded); back(); tap("Today"); tap("Carry on"); assertFalse("a practice opened", has("Carry on"))
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallAndLarge() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }; two(); hear(); shot("small-sounded"); tap("Skip this"); tap("Mastering fear"); tap("Something's wrong"); shot("small-faults"); tap("Cancel"); back(); back()
-        tap("Progress"); tap("Vote on the recordings"); shot("small-consent")
+        tap("Profile"); tap("Vote on the recordings"); shot("small-consent")
     }
 
     /** With No English, every new text has both scripts and no Latin letters. */
@@ -105,8 +105,8 @@ class VotesTest {
         fun go(en: String) = tap(hi(en))
         go("Library"); go("Real voices"); go("And then what happened"); go("Mastering fear"); go("Something's wrong with this one"); look("faults"); go("Cancel"); go("Skip ahead"); go("Answer the questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { go(it.options[0]) }; go("Build it up"); repeat(3) { go("I followed that") }; go("Finish"); look("sounded"); go("A bit stiff"); back()
-        go("Progress"); go("Vote on the recordings"); look("consent"); go("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; go("Library"); go("Real voices"); go("All recordings"); go("Up the cliff"); go("Something's wrong with this one"); go("It's cut off"); until { app.post.votes.sent }
-        back(); go("Progress"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
+        go("Profile"); go("Vote on the recordings"); look("consent"); go("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; go("Library"); go("Real voices"); go("All recordings"); go("Up the cliff"); go("Something's wrong with this one"); go("It's cut off"); until { app.post.votes.sent }
+        back(); go("Profile"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
     }
 
     /** Opt-out at the start: Start is enabled right away, full details open from "See what is sent", and votes only begin after Start. */
@@ -129,7 +129,7 @@ class VotesTest {
         tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next")
         tap("Start"); until { app.post.votes.on }
 
-        tap("Progress")
+        tap("Profile")
         ui.onNodeWithText("Vote on the recordings").performScrollTo().performClick(); ui.waitForIdle()
         assertFalse(app.post.votes.on)
 
@@ -151,7 +151,7 @@ class VotesTest {
     @Test fun feedbackSendsWithoutVotesAndInNoEnglish() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }
         assertFalse(app.post.votes.on)
-        tap("Progress")
+        tap("Profile")
         ui.onAllNodes(hasText("Send feedback") and hasClickAction()).onFirst().run { performScrollTo(); performClick() }; ui.waitForIdle()
         tap("Suggestion")
         ui.onNode(hasSetTextAction()).performScrollTo().performTextInput("Nice app")

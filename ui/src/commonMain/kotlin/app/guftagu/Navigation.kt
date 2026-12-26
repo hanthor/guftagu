@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.LocalLibrary
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -69,7 +69,7 @@ import androidx.compose.ui.unit.LayoutDirection
             env.asked.clear()
             env.speaker.stop(); env.clips.stop()
             held.removeState(trail)
-            if (to == "progress") { env.tab = 3; trail = "" } else trail = to
+            if (to == "progress" || to == "profile") { env.tab = 3; trail = "" } else trail = to
             arrived()
         }
         LaunchedEffect(incomingImport) {
@@ -168,7 +168,7 @@ import androidx.compose.ui.unit.LayoutDirection
 @Composable fun Home(env: Env, open: (String) -> Unit) {
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Progress" to Icons.Filled.Insights).forEachIndexed { i, (label, icon) ->
+            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Profile" to Icons.Filled.Person).forEachIndexed { i, (label, icon) ->
                 // Reading lessons are part of a course.
                 if (i != 1 || env.course) NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
