@@ -87,10 +87,11 @@ class NudgesTest {
         File("build/screens").apply { mkdirs() }.resolve("nudge-picture.png").outputStream().use { pic.compress(Bitmap.CompressFormat.PNG, 100, it) }
         front.press("Show meaning")
         val back = shown(Nudge.PHRASE)!!
-        val phrase = app.content.phrases.values.first { it.line.en == back.title }
-        assertFalse("the answer isn't on the front", front.extras.keySet().any { front.extras.get(it).toString().contains(phrase.line.en) })
+        // Which card comes depends on the hour, and an Urdu and a Hindi phrase may share their English.
+        val phrases = app.content.phrases.values.filter { it.line.en == back.title }
+        assertFalse("the answer isn't on the front", front.extras.keySet().any { front.extras.get(it).toString().contains(back.title) })
         back.press("Good")
-        assertEquals(1, app.store.log().reviews); assertTrue("${phrase.id}:L" in app.store.memory); assertEquals(3, app.store.streak())
+        assertEquals(1, app.store.log().reviews); assertTrue(phrases.any { "${it.id}:L" in app.store.memory }); assertEquals(3, app.store.streak())
         val done = shown(Nudge.PHRASE)!!
         assertTrue(done.title, done.title.startsWith("It comes back")); assertEquals("7 more ready", done.text(Notification.EXTRA_TEXT))
         back.press("Good"); assertEquals("a second press counts for nothing", 1, app.store.log().reviews)

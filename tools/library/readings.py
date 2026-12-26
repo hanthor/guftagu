@@ -15,9 +15,12 @@ def urdu(s): return re.findall('[\u0621-\u06d3\u06d5]+', re.sub('[\u064b-\u0655\
 def devanagari(s): return re.findall('[\u0900-\u0963\u0966-\u097f\u200c\u200d]+', s)
 
 common = {w: i for i, w in enumerate(l for l in read('common.txt') if l.strip())}
-heads = [l.split('\t')[:2] for l in read('dictionary/words.tsv') if l and l[0] != '#']
-spelled, said, found = {}, {}, {}
-for rank, (u, h) in enumerate(heads):   # the commonest headword comes first
+rows = [l.split('\t') for l in read('dictionary/words.tsv') if l and l[0] != '#']
+spelled, said, found, formed = {}, {}, {}, {}
+for rank, row in enumerate(rows):   # the Hindi forms of each part, after its first ~
+    for part in row[3].split('|'):
+        for form in part.split('~')[1].split() if '~' in part else []: formed.setdefault(hi_key(form.lstrip('!')), rank)
+for rank, (u, h, *_) in enumerate(rows):   # the commonest headword comes first
     u, h = ur_key(u), hi_key(h)
     if u and h and ' ' not in u + h:
         spelled.setdefault(u, []).append((rank, h)); said.setdefault(h, u)
@@ -25,7 +28,8 @@ for rank, (u, h) in enumerate(heads):   # the commonest headword comes first
 for u, words in spelled.items():
     if u not in common: continue
     for rank, h in words[1:]:
-        if h != words[0][1] and rank > max(common[u] * 3, common[u] + 500): found.setdefault((u, h), rank)
+        # Not one that is also a form of a commoner word: kar is rare as "hand", but not as "do".
+        if h != words[0][1] and formed.get(h, rank) >= rank and rank > max(common[u] * 3, common[u] + 500): found.setdefault((u, h), rank)
 # A common word spelled another way in our own texts.
 for name in ('phrases.txt', 'stories.txt', 'tales.txt'):
     for l in read(name):

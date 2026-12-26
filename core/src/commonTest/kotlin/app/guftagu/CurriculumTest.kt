@@ -11,6 +11,7 @@ class CurriculumTest {
         assertEquals(common.getValue("کل"), rank("کل", "कल"))
         assertTrue(rank("کل", "कुल") > 1000, "kul is rarer than kal, though Urdu writes both the same")
         assertEquals(common.getValue("چاچا"), rank("چچا", "चाचा"), "another spelling of a common word")
+        assertEquals(common.getValue("کر"), rank("کر", "कर"), "a form of a common verb, not only the rarer noun it also spells")
         fun story(hi: String) = Story("x", "", "", "", List(1) { Line("کل", hi, "", "") }, emptyList(), emptyList())
         assertEquals(1, story("कल").load(common)); assertEquals(1, story("कुल").load(common))
         fun clip(hi: String) = Clip("x", 0, "", "", "", 3f, emptyList(), listOf(Segment(0f, 3f, -1, Line("کل", hi, "", ""))), emptyList(), emptyList())
