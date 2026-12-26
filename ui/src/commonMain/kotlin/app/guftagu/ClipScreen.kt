@@ -38,11 +38,15 @@ const val LEAD = 0.1f
     if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
 }
 
-@Composable fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+@Composable fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     val now by remember(seg) { derivedStateOf { env.clips.playing && env.clips.position in seg.start..seg.end } }
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
-        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) { Scripts(seg.line, env.store.settings, big = false, english = english) }
+        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) {
+            Scripts(seg.line, env.store.settings, big = false, english = english, onWordTap = { startAt ->
+                onOpen?.invoke(); env.speaker.stop(); env.clips.play(clip, startAt, seg.end)
+            })
+        }
     }
 }
 
@@ -277,9 +281,9 @@ fun help(s: Stop) = when (s) {
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
                     else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
-                Quiet("Press and hold any word to keep it, or to hear other people say it.")
+                Quiet("Tap any word to hear from there. Press and hold a word to keep it, or to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
-                    SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
+                    SegmentText(env, clip, seg, i in opened, onOpen = { if (i !in opened) opened.add(i) }) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
                 if (clip.private) {
                     val book = env.book()

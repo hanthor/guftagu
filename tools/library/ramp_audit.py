@@ -496,8 +496,12 @@ def phrase_phase(deck, ur_text, common):
     max_rank = max((common.get(t, len(common)) for t in tokens), default=0)
     if deck in ('register', 'poetry', 'hindi_register', 'dohe'):
         return 5
-    if deck == 'survival':
+    if deck in ('survival', 'daily', 'kitchen', 'shopping', 'travel', 'health_care'):
         return 2
+    if deck in ('work_tech', 'storytelling', 'verbs_flow', 'fillers', 'family_life', 'pak_daily', 'hindi_daily'):
+        return 3
+    if deck == 'society':
+        return 4
     if deck in ('tehzeeb', 'shishtachar', 'opinion'):
         return 3 if max_rank < 1500 else 4
     if deck == 'idioms':
@@ -512,9 +516,9 @@ def phrase_register(deck):
         return range(3, 5)
     if deck in ('dohe', 'hindi_register'):
         return range(0, 2)
-    if deck == 'tehzeeb':
+    if deck in ('tehzeeb', 'pak_daily'):
         return range(2, 5)
-    if deck == 'shishtachar':
+    if deck in ('shishtachar', 'hindi_daily'):
         return range(0, 3)
     return range(0, 5)
 
