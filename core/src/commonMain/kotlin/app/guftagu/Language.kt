@@ -14,8 +14,13 @@ object Bengali {
     fun joins(before: Char?, c: Char) = (c == '\u200C' || c == '\u200D') && before != null && has(before)
 }
 
+/** Who to thank for something a language uses, with where it is from and the licence it is under. */
+data class Source(val text: String, val url: String, val licenceUrl: String)
+
 /** What a language's settings file, language.txt, says about it. */
-class Language(val name: String, val parts: List<String>, val scripts: List<String>, val voices: List<String>, val places: List<String>) {
+class Language(val name: String, val parts: List<String>, val scripts: List<String>, val voices: List<String>, val places: List<String>,
+    /** The credits for its recordings and its word help, which a language with a course has on its screens already. */
+    val recordings: Source? = null, val words: Source? = null) {
     /** Whether it has a course, with everything written for one. Without, there are only recordings and word help. */
     val course get() = "course" in parts
 
@@ -25,7 +30,9 @@ class Language(val name: String, val parts: List<String>, val scripts: List<Stri
 
         fun parse(text: String): Language {
             val said = text.lines().filter { '|' in it && !it.startsWith("#") }.map { l -> l.split('|').map { it.trim() } }.associate { it[0] to it.drop(1) }
-            return Language(said.getValue("name").single(), said.getValue("parts"), said.getValue("scripts"), said.getValue("voices"), said.getValue("places"))
+            fun source(key: String) = said[key]?.let { (text, url, licence) -> Source(text, url, licence) }
+            return Language(said.getValue("name").single(), said.getValue("parts"), said.getValue("scripts"), said.getValue("voices"), said.getValue("places"),
+                source("recordings credit"), source("words credit"))
         }
     }
 }
