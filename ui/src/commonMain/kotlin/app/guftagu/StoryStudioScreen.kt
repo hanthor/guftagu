@@ -66,6 +66,15 @@ import kotlin.random.Random
             existing?.segments?.let { addAll(it) }
         }
     }
+    val clarifications = remember(editId, isEdit) {
+        mutableStateListOf<WordClarification>().apply {
+            existing?.clarifications?.let { addAll(it) }
+        }
+    }
+    var clarWord by rememberSaveable { mutableStateOf("") }
+    var clarStartMs by remember { mutableLongStateOf(0L) }
+    var clarEndMs by remember { mutableLongStateOf(0L) }
+    var recordingClar by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var statusNote by remember { mutableStateOf<String?>(null) }
 
@@ -115,7 +124,8 @@ import kotlin.random.Random
             script = asrLang,
             segments = finalSegs,
             linkedWords = linked,
-            sent = source == StorySource.IMPORT,
+            sent = if (isEdit) (existing?.sent ?: true) else source == StorySource.IMPORT,
+            clarifications = clarifications.toList(),
         )
         val saved = lib.saveStory(draft)
         if (isImport) env.pendingImport = null
@@ -157,7 +167,7 @@ import kotlin.random.Random
 
         // Recorder panel (only when creating a new live recording)
         if (!isImport && !isEdit) Panel {
-            if (recorder.recording) {
+            if (recorder.recording && !recordingClar) {
                 Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleLarge)
                 Button({
                     recorder.stop { res ->
@@ -174,7 +184,7 @@ import kotlin.random.Random
                     env.withMic {
                         recorder.start { err -> statusNote = err }
                     }
-                }, Modifier.fillMaxWidth(), enabled = recorder.available) {
+                }, Modifier.fillMaxWidth(), enabled = recorder.available && !recorder.recording) {
                     Icon(Icons.Filled.FiberManualRecord, null)
                     Spacer(Modifier.width(8.dp))
                     Text(tr(if (staged == null) "Record story" else "Record again"))
@@ -290,6 +300,104 @@ import kotlin.random.Random
             }
         }
 
+        if (curStaged != null) Panel {
+            Text(tr("Clarify hard words (Word · Sentence · Word)"), style = MaterialTheme.typography.titleMedium)
+            Quiet("Record a short 5–10 second clip: say the word, explain it in one simple sentence, and say the word again.")
+            OutlinedTextField(
+                value = clarWord,
+                onValueChange = { clarWord = it.take(40) },
+                label = { Text(tr("Word to clarify")) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (linked.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    linked.take(12).forEach { w ->
+                        val label = if (asrLang == "ur") w.ur else w.hi
+                        FilterChip(
+                            selected = clarWord == label,
+                            onClick = {
+                                clarWord = label
+                                val seg = segments.firstOrNull { (if (asrLang == "ur") it.ur else it.hi).contains(label) }
+                                clarStartMs = ((seg?.start ?: 0f) * 1000f).toLong()
+                                clarEndMs = ((seg?.end ?: curStaged.seconds) * 1000f).toLong()
+                            },
+                            label = { Text(label) },
+                        )
+                    }
+                }
+            }
+            if (recordingClar) {
+                Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleMedium)
+                Button({
+                    recorder.stop { res ->
+                        recordingClar = false
+                        res.onSuccess { audio ->
+                            val cleanWord = clarWord.trim()
+                            if (cleanWord.isNotEmpty()) {
+                                val randHex = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
+                                val clarId = "wsw_${now()}_$randHex"
+                                val item = WordClarification(
+                                    id = clarId,
+                                    word = cleanWord,
+                                    startMs = clarStartMs,
+                                    endMs = clarEndMs.coerceAtLeast(clarStartMs),
+                                    audioFile = audio.stagedPath,
+                                    audioExt = audio.ext,
+                                    seconds = audio.seconds.coerceAtLeast(1f),
+                                )
+                                clarifications += item
+                                clarWord = ""
+                                statusNote = null
+                            }
+                        }.onFailure {
+                            statusNote = it.message ?: "Recording failed."
+                        }
+                    }
+                }, Modifier.fillMaxWidth()) {
+                    Icon(Icons.Filled.Stop, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(tr("Stop word clip"))
+                }
+            } else {
+                OutlinedButton({
+                    env.withMic {
+                        recordingClar = true
+                        if (!recorder.start { err -> recordingClar = false; statusNote = err }) {
+                            recordingClar = false
+                        }
+                    }
+                }, Modifier.fillMaxWidth(), enabled = recorder.available && !recorder.recording && clarWord.isNotBlank()) {
+                    Icon(Icons.Filled.FiberManualRecord, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(tr("Record word clip (W · S · W)"))
+                }
+            }
+            clarifications.forEachIndexed { idx, clar ->
+                val clarClip = remember(clar.id, clar.audioFile) {
+                    PrivateStory(
+                        id = "clar_${clar.id}",
+                        title = clar.word,
+                        speaker = "",
+                        source = StorySource.NURTURER,
+                        audioFile = clar.audioFile,
+                        audioExt = clar.audioExt,
+                        seconds = clar.seconds.coerceAtLeast(1f),
+                        segments = emptyList(),
+                    ).toClip()
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("● ${clar.word} · ${clock(clar.seconds)}", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    IconButton({ env.speaker.stop(); env.clips.play(clarClip) }) {
+                        Icon(Icons.Filled.PlayArrow, tr("Play"))
+                    }
+                    IconButton({ clarifications.removeAt(idx) }) {
+                        Icon(Icons.Filled.Delete, tr("Delete"))
+                    }
+                }
+            }
+        }
+
         if (linked.isNotEmpty()) Panel {
             Text(tr("Words in this story"), style = MaterialTheme.typography.titleMedium)
             val newWords = linked.filter { it.isNew }
@@ -297,7 +405,12 @@ import kotlin.random.Random
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 linked.take(18).forEach { w ->
                     val label = if (asrLang == "ur") w.ur else w.hi
-                    AssistChip(onClick = {}, label = { Text(if (w.isNew) "$label ★" else label) })
+                    AssistChip(onClick = {
+                        clarWord = label
+                        val seg = segments.firstOrNull { (if (asrLang == "ur") it.ur else it.hi).contains(label) }
+                        clarStartMs = ((seg?.start ?: 0f) * 1000f).toLong()
+                        clarEndMs = ((seg?.end ?: (staged?.seconds ?: 1f)) * 1000f).toLong()
+                    }, label = { Text(if (w.isNew) "$label ★" else label) })
                 }
             }
         }

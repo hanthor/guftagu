@@ -148,9 +148,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2B',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'spec',
-        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
-        'gap_note': 'Implement 1-tap Clarifying the Recording flow and contextual Word->Self-Clarifying-Sentence->Word clips in Personal recordings.',
+        'status': 'built',
+        'built_in': 'Android StoryStudioScreen.kt + ClipScreen.kt + AndroidPrivateLibrary.kt + Iroh CLARIFICATION_CLIP + Web /studio IndexedDB (local-only W-S-W clips)',
+        'gap_note': '',
     },
     {
         'id': 'personal_sketches_2c',

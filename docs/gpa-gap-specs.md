@@ -180,10 +180,16 @@ narration (or self-recording) and an information-gap retell.
 
 ---
 
-### 2.2 `clarifying_recording_2b` — 1-Tap *Clarifying the Recording* & Word-Sentence-Word (Phase 2B)
+### 2.2 `clarifying_recording_2b` — 1-Tap *Clarifying the Recording* & Word-Sentence-Word (Phase 2B) — Built (Wave 6B)
 
 **Goal:** Turn any raw nurturer audio recording into comprehensible,
 lexicon-linked Phase 2B study material **locally on device**.
+
+**Implemented:**
+- `WordClarification` persisted on `PrivateStory.clarifications` and stored under `noBackupFilesDir/nurturer/stories/<id>/clarifications/` (`AndroidPrivateLibrary.kt`).
+- Sent peer-to-peer after `STORY_ACK` via Iroh `CLARIFICATION_CLIP` frames (`PairProtocol.kt`, `IrohTransport.kt`).
+- Recorded, previewed, and deleted inside `StoryStudioScreen.kt`, and played inline from `●` dot chips on private recordings in `ClipScreen.kt` (with `"Clarify a word"` opening `studio:edit:<id>`).
+- Web `/studio` (`web/src/studio.js`) stores private recordings and W-S-W clarification blobs strictly locally in IndexedDB (`guftagu-private-studio`) with zero network uploads.
 
 **Flow:**
 1. After a nurturer records a 30–120s story or explanation (`VoiceNote`), they tap **Clarify this recording**.

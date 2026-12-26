@@ -67,7 +67,7 @@ fun help(s: Stop) = when (s) {
 
 /** Listen to a real person: whole and unseen, then questions, then piece by piece in growing lengths, then with the text. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun ClipScreen(env: Env, clip: Clip) {
+@Composable fun ClipScreen(env: Env, clip: Clip, open: (String) -> Unit = {}) {
     val s = env.store
     val p = env.clips
     val passes = remember { buildUp(clip.segments.size) }
@@ -308,6 +308,31 @@ fun help(s: Stop) = when (s) {
                             }
                         }
                     }
+                    val clarifications = env.privateLibrary.story(clip.id)?.clarifications.orEmpty()
+                    if (clarifications.isNotEmpty()) Panel {
+                        Text(tr("Clarifying words (Word · Sentence · Word)"), style = MaterialTheme.typography.titleMedium)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            clarifications.forEach { clar ->
+                                val clarClip = remember(clar.id, clar.audioFile) {
+                                    PrivateStory(
+                                        id = "clar_${clar.id}",
+                                        title = clar.word,
+                                        speaker = "",
+                                        source = StorySource.NURTURER,
+                                        audioFile = clar.audioFile,
+                                        audioExt = clar.audioExt,
+                                        seconds = clar.seconds.coerceAtLeast(1f),
+                                        segments = emptyList(),
+                                    ).toClip()
+                                }
+                                AssistChip(
+                                    onClick = { env.speaker.stop(); p.play(clarClip) },
+                                    label = { Text("● ${clar.word}") },
+                                )
+                            }
+                        }
+                    }
+                    TextButton({ open("studio:edit:${clip.id}") }) { Text(tr("Clarify a word")) }
                     TextButton({ confirmDelete = true }) { Text(tr("Delete recording")) }
                 } else {
                     if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)

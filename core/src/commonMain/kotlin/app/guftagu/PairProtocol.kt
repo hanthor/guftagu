@@ -193,6 +193,19 @@ object PairProtocol {
             val round: Int,
             val reveal: Boolean = false,
         ) : ControlFrame()
+
+        /** Phase 2B Word-Sentence-Word clarification clip attached to a private story (separate stream after STORY_ACK). */
+        data class ClarificationClip(
+            val storyId: String,
+            val clarificationId: String,
+            val word: String,
+            val startMs: Long = 0L,
+            val endMs: Long = 0L,
+            val audioExt: String = "m4a",
+            val bytes: Long,
+            val sha256: String,
+            val seconds: Float = 0f,
+        ) : ControlFrame()
     }
 
     fun encodeFrame(frame: ControlFrame): String = when (frame) {
@@ -309,6 +322,18 @@ object PairProtocol {
             put("round", frame.round)
             put("reveal", frame.reveal)
         }
+        is ControlFrame.ClarificationClip -> buildJsonObject {
+            put("type", "CLARIFICATION_CLIP")
+            put("storyId", frame.storyId)
+            put("clarificationId", frame.clarificationId)
+            put("word", frame.word)
+            put("startMs", frame.startMs)
+            put("endMs", frame.endMs)
+            put("audioExt", frame.audioExt)
+            put("bytes", frame.bytes)
+            put("sha256", frame.sha256)
+            put("seconds", frame.seconds)
+        }
     }.toString()
 
     fun decodeFrame(raw: String): ControlFrame? = runCatching {
@@ -411,6 +436,17 @@ object PairProtocol {
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
                 reveal = o["reveal"]?.jsonPrimitive?.booleanOrNull ?: false,
+            )
+            "CLARIFICATION_CLIP" -> ControlFrame.ClarificationClip(
+                storyId = o["storyId"]?.jsonPrimitive?.content.orEmpty(),
+                clarificationId = o["clarificationId"]?.jsonPrimitive?.content.orEmpty(),
+                word = o["word"]?.jsonPrimitive?.content.orEmpty(),
+                startMs = o["startMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                endMs = o["endMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
+                bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
+                sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
+                seconds = o["seconds"]?.jsonPrimitive?.floatOrNull ?: 0f,
             )
             else -> null
         }
