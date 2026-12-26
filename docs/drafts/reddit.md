@@ -19,7 +19,7 @@ It suits you if you know the basics but lose the thread when people speak quickl
 
 **What I need help with:** I'm not a native speaker. Many transcripts were made partly by machine, and most of the recordings haven't been checked by a person. If something sounds off, is spelled wrong or isn't how anyone would say it, please tell me here. The Android app also has a "Something's wrong with this one" button.
 
-**Try it from a link,** on a phone or laptop, with nothing to install: https://guftagu-web.trogdor30001.workers.dev
+**Try it from a link,** on a phone or laptop, with nothing to install: https://guftagu.org
 
 That web version is small. It has the recordings, stories, conversations, reading lessons, one speaking task (hear several people answer a question, then record your own answer) and recall of words you keep. It leaves out reminders, recall of phrases and clips, the writing, spelling and whole lines of the reading lessons, speech checking, the other speaking tasks and votes. On an iPhone it's the way in, and it needs iOS 18.4 or later to play the recordings.
 

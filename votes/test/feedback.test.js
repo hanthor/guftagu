@@ -139,6 +139,13 @@ test('enforces narrow CORS only on /feedback and /delete, not /votes', async () 
   assert.equal(localPre.status, 204);
   assert.equal(localPre.headers.get('access-control-allow-origin'), 'http://localhost:8788');
 
+  const homePre = await call('feedback', null, { method: 'OPTIONS', origin: 'https://guftagu.org' });
+  assert.equal(homePre.status, 204);
+  assert.equal(homePre.headers.get('access-control-allow-origin'), 'https://guftagu.org');
+  for (const origin of ['http://guftagu.org', 'https://guftagu.org.evil.example', 'https://guftaguxorg']) {
+    assert.equal((await call('feedback', null, { method: 'OPTIONS', origin })).headers.get('access-control-allow-origin'), null);
+  }
+
   const evilPre = await call('feedback', null, { method: 'OPTIONS', origin: 'https://evil.example' });
   assert.equal(evilPre.headers.get('access-control-allow-origin'), null);
 

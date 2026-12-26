@@ -2,6 +2,8 @@
   "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
   "name": "guftagu-web",
   "compatibility_date": "2026-12-17",
+  // The first address stays too: a browser keeps progress and recordings apart for each address, and older apps and shared links use it.
+  "routes": [{ "pattern": "guftagu.org", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": false,
   // Plain files and no code, so requests are free and unlimited. /r/order serves r/order.html, and an address that isn't there gets 404.html.
