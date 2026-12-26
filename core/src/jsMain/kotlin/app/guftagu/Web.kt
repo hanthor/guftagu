@@ -81,6 +81,12 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Takes in tales.txt, the longer stories. */
     fun tales(file: String) = content.tales(file)
     fun hasTales() = content.tales.isNotEmpty()
+    fun hasStories() = content.stories.isNotEmpty()
+    fun loadStories(file: String) = content.stories(file)
+    fun hasRounds() = content.prompts.isNotEmpty()
+    fun loadRounds(file: String) = content.prompts(file)
+    fun hasShows() = content.shows.isNotEmpty()
+    fun loadShows(file: String) = content.shows(file)
     private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = "", pic: String = picture("$kind:$id")): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
         "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to pic)
     private fun picture(item: String) = item.substringAfter(':').let { id -> if (content.tales.any { "story:${it.id}" == item }) "cover-$id" else Art.of(item) }
@@ -230,7 +236,12 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val (ur, hi, ro) = listOf(l.ur, l.hi, l.ro).map { Follow.map(spoken, it) }
         fun mark(r: IntRange?) = r?.let { arrayOf(it.first, it.last + 1) }
         return at.indices.toList().data { i -> json("from" to at[i].first, "to" to (at.getOrNull(i + 1)?.first ?: spoken.length + 1), "ur" to mark(ur.getOrNull(i)), "hi" to mark(hi.getOrNull(i)), "ro" to mark(ro.getOrNull(i))) } }
-    private val told by lazy { Search.own(content, set.feminine) }
+    private var toldCache: Pair<Int, Search>? = null
+    private val told: Search get() {
+        val key = content.allStories.size * 31 + (if (set.feminine) 1 else 0)
+        toldCache?.takeIf { it.first == key }?.let { return it.second }
+        return Search.own(content, set.feminine).also { toldCache = key to it }
+    }
     /** Stories and conversations whose title or words hold [query], each with the line it was found in, if any. */
     fun findTold(query: String): Array<Any?> = told.find(query).filter { it.doc.id.startsWith("story:") || it.doc.id.startsWith("talk:") }.data { json("kind" to it.doc.id.substringBefore(':'), "id" to it.doc.id.substringAfter(':'), "line" to it.line?.data()) }
     /** One of them for a list. */
@@ -441,6 +452,70 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         return json("ur" to mark(l.ur), "hi" to mark(l.hi), "ro" to mark(l.ro)) }
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
+
+    // ---- Speaking report lenses & zero-network report generator.
+    fun feedbackLenses(): Array<Any?> {
+        val active = Report.lensFor(store.day(), set)
+        return Report.FeedbackLens.entries.data { l ->
+            json("wire" to l.wire, "label" to tongue.say(l.label), "active" to (l == active))
+        }
+    }
+    fun makeReport(text: String, promptId: String, lensWire: String): String {
+        val prompt = content.prompts.find { it.id == promptId }?.line ?: Telling.DAY.line
+        val chosen = Report.FeedbackLens.entries.find { it.wire == lensWire } ?: Report.lensFor(store.day(), set, text)
+        val temp = Telling(id = 0, day = store.day(), seconds = 0f, text = text, round = promptId)
+        return Report.of(temp, prompt, set, store.kept.values, { en, args -> tongue.say(en, *args) }, chosen)
+    }
+
+    // ---- Intermediate "Key words first" anchors (Stage 2 / Stage 5 only).
+    fun clipAnchors(id: String): Array<Any?> {
+        val c = clips[id] ?: return emptyArray()
+        return Anchors.of(c.segments.map { it.line }, content.common, maxWords = 3).data { it.data() }
+    }
+
+    // ---- Stateless Barrier information-gap games (/partner).
+    fun barrierGames(): Array<Any?> = BarrierKind.entries.data { k ->
+        json("wire" to k.wire, "title" to tongue.say(k.title), "sub" to tongue.say(k.sub), "done" to ("barrier:${k.wire}" in store.finished))
+    }
+    fun barrierDecode(hash: String): dynamic = Barrier.decodeHash(hash)?.let {
+        json("game" to it.game.wire, "seed" to it.seed, "role" to it.role.wire, "script" to it.script, "byEar" to it.byEar, "round" to it.round)
+    }
+    fun barrierEncode(kindWire: String, seed: Int, roleWire: String, script: String, byEar: Boolean, round: Int): String {
+        val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
+        val r = BarrierRole.of(roleWire) ?: BarrierRole.HELPER
+        return Barrier.encodeHash(PartnerLink(k, seed, r, if (script == "ur") "ur" else "hi", byEar, round))
+    }
+    fun barrierBoard(kindWire: String, seed: Int, round: Int, roleWire: String): dynamic {
+        val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
+        val r = BarrierRole.of(roleWire) ?: BarrierRole.LEARNER
+        val b = Barrier.build(k, seed, round)
+        return json(
+            "kind" to b.kind.wire,
+            "title" to tongue.say(b.kind.title),
+            "seed" to b.seed,
+            "round" to b.round,
+            "badge" to json("n" to b.badge.roundNumber, "pic" to b.badge.pic, "word" to b.badge.word.data()),
+            "tiles" to b.tiles.toTypedArray(),
+            "helperCue" to b.helperCue.data(),
+            "learnerCue" to b.learnerCue.data(),
+            "slots" to b.slots.data { sl ->
+                json(
+                    "index" to sl.index,
+                    "label" to sl.label.data(),
+                    "pic" to (sl.pic ?: ""),
+                    "knows" to b.knowsSlot(r, sl.index),
+                    "asks" to b.asksSlot(r, sl.index),
+                    "answer" to sl.answer,
+                    "answerLine" to sl.answerLine.data(),
+                    "detail" to sl.detailLine.data(),
+                    "choices" to sl.choices.data { (code, line) -> json("code" to code, "line" to line.data()) },
+                )
+            },
+        )
+    }
+    fun barrierDone(kindWire: String) {
+        BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
+    }
 }
 
 /** For building the web version: a pack's clips.txt as lines for [Web]'s index, given how each is spoken, from pace.txt, and the size of its file. */

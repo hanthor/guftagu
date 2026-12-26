@@ -108,9 +108,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
-        'status': 'spec',
-        'built_in': 'AI sla_half_the_facts (Phase 3 text)',
-        'gap_note': '2-phone 16-Pictures 4x4 grid, Town/Room placement, Draw-and-Fix, and Spot-the-Difference spec\'d in docs/nurturer-pairing.md.',
+        'status': 'built',
+        'built_in': 'Barrier.kt (grid16, bazaar, train; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
+        'gap_note': 'Future expansion: add Town/Room placement and Spot-the-Difference visual boards.',
     },
     {
         'id': 'constrained_talk_scenes',

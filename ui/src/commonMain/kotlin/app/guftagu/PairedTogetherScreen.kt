@@ -180,6 +180,7 @@ private object LiveCopy {
 
             if (connected) {
                 Text(if (isNurturer) nSay(LiveCopy.WAIT_START) else tr("Waiting for your partner to start…"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
             }
         }
         return

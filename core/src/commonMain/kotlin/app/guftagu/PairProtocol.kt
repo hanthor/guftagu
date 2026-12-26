@@ -169,6 +169,30 @@ object PairProtocol {
             val sessionId: String,
             val reason: String = "done",
         ) : ControlFrame()
+
+        /** Live bidirectional barrier / information-gap game sync frames over the same ALPN. */
+        data class BarrierStart(
+            val sessionId: String,
+            val hostRole: String,
+            val game: String,
+            val seed: Int,
+            val symmetric: Boolean = false,
+            val round: Int = 0,
+        ) : ControlFrame()
+
+        data class BarrierPick(
+            val sessionId: String,
+            val round: Int,
+            val slotIndex: Int,
+            val choice: String,
+            val fromRole: String,
+        ) : ControlFrame()
+
+        data class BarrierRound(
+            val sessionId: String,
+            val round: Int,
+            val reveal: Boolean = false,
+        ) : ControlFrame()
     }
 
     fun encodeFrame(frame: ControlFrame): String = when (frame) {
@@ -262,6 +286,29 @@ object PairProtocol {
             put("sessionId", frame.sessionId)
             put("reason", frame.reason)
         }
+        is ControlFrame.BarrierStart -> buildJsonObject {
+            put("type", "BARRIER_START")
+            put("sessionId", frame.sessionId)
+            put("hostRole", frame.hostRole)
+            put("game", frame.game)
+            put("seed", frame.seed)
+            put("symmetric", frame.symmetric)
+            put("round", frame.round)
+        }
+        is ControlFrame.BarrierPick -> buildJsonObject {
+            put("type", "BARRIER_PICK")
+            put("sessionId", frame.sessionId)
+            put("round", frame.round)
+            put("slotIndex", frame.slotIndex)
+            put("choice", frame.choice)
+            put("fromRole", frame.fromRole)
+        }
+        is ControlFrame.BarrierRound -> buildJsonObject {
+            put("type", "BARRIER_ROUND")
+            put("sessionId", frame.sessionId)
+            put("round", frame.round)
+            put("reveal", frame.reveal)
+        }
     }.toString()
 
     fun decodeFrame(raw: String): ControlFrame? = runCatching {
@@ -344,6 +391,26 @@ object PairProtocol {
             "SESSION_END" -> ControlFrame.SessionEnd(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 reason = o["reason"]?.jsonPrimitive?.content ?: "done",
+            )
+            "BARRIER_START" -> ControlFrame.BarrierStart(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                hostRole = o["hostRole"]?.jsonPrimitive?.content ?: "learner",
+                game = o["game"]?.jsonPrimitive?.content ?: "grid16",
+                seed = o["seed"]?.jsonPrimitive?.intOrNull ?: 0,
+                symmetric = o["symmetric"]?.jsonPrimitive?.booleanOrNull ?: false,
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+            )
+            "BARRIER_PICK" -> ControlFrame.BarrierPick(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+                slotIndex = o["slotIndex"]?.jsonPrimitive?.intOrNull ?: -1,
+                choice = o["choice"]?.jsonPrimitive?.content.orEmpty(),
+                fromRole = o["fromRole"]?.jsonPrimitive?.content.orEmpty(),
+            )
+            "BARRIER_ROUND" -> ControlFrame.BarrierRound(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+                reveal = o["reveal"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
             else -> null
         }
