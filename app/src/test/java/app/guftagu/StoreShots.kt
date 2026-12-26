@@ -57,6 +57,6 @@ class StoreShots {
         tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); shot(4, "read"); back(); back(); back()
         tap("Conversations"); tap("An unexpected guest"); tap("Show replies"); shot(5, "talk"); back(); back()
         tap("Reading"); shot(6, "reading"); tap("Today")
-        tap("The whole course"); shot(7, "course")
+        tap("Where you are"); shot(7, "phase")
     }
 }

@@ -72,11 +72,40 @@ class CurriculumScreensTest {
         tap("Stories"); assertNoNastaliq("Library/Stories")
         tap(content.stories[0].title); assertNoNastaliq("StoryScreen")
         back(); back()
-        tab("Today"); tap("The whole course"); assertNoNastaliq("CourseScreen")
+        tab("Today"); tap("Where you are"); assertNoNastaliq("PhaseScreen")
+        tap("Open Phase 3 activities"); assertNoNastaliq("PhaseBuffetScreen P3")
+        tap("Phase 1"); assertNoNastaliq("PhaseBuffetScreen P1")
+        back()
+        tap("By theme"); assertNoNastaliq("CourseScreen")
         tap(content.course[0].title); assertNoNastaliq("UnitScreen")
         env.ask(Asked(content.phrases.values.first().line, content.phrases.values.first().line))
         waitForIdle()
         assertNoNastaliq("WordPage")
+    }
+
+    @Test fun `Today is algorithmically curated and opens the Phase 3 activity buffet`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(3).copy(welcomed = true) }
+        show()
+        assertTrue(onAllNodesWithText("Unit 1 of 13", substring = true).fetchSemanticsNodes().isEmpty())
+        onNodeWithText("Activities for Phase 3", substring = true).assertExists()
+        tap("Activities for Phase 3")
+        onNodeWithText("Pick anything that fits this phase", substring = true).assertExists()
+        onNodeWithText("New in Phase 3", substring = true).assertExists()
+        onNodeWithText("Keep using from Phases 1–2", substring = true).assertExists()
+        onNodeWithText("Practise with someone", substring = true).assertExists()
+        Phase.entries.forEach { p ->
+            assertTrue(onAllNodesWithText("Phase ${p.number}").fetchSemanticsNodes().isNotEmpty(), "Missing Phase ${p.number} chip")
+        }
+        val bad = Regex("\\b(hours?|fluency|fluent)\\b", RegexOption.IGNORE_CASE)
+        onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { t ->
+                assertFalse(bad.containsMatchIn(t.text), "Forbidden P1 text on PhaseBuffetScreen: ${t.text}")
+            }
+        }
+        tap("Phase 1")
+        onNodeWithText("Videos for beginners", substring = true).assertExists()
+        assertTrue(onAllNodesWithText("Keep using from Phases", substring = true).fetchSemanticsNodes().isEmpty())
+        assertTrue(onAllNodesWithText("Real voices", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun `PhaseScreen shows all six phases, pin and unpin, listenOnly toggle, and zero hour claims`() = runComposeUiTest {

@@ -132,7 +132,7 @@ object Guide {
     private fun luck(key: String, day: Long) = (((key.hashCode() * 31L + day) * 2654435761L ushr 13) and 1023) / 1023f
 
     private fun compose(content: Content, library: List<Clip>, store: Store, sign: String, have: List<Item>, only: Act? = null, not: Act? = null): Agenda {
-        val today = store.day(); val set = store.settings; val past = store.past(); val aim = Ladder.aim(content, library, store); val unit = Course.now(content, library, store)
+        val today = store.day(); val set = store.settings; val past = store.past(); val aim = Ladder.aim(content, library, store); val unit = if (set.unit.isNotEmpty()) Course.now(content, library, store) else null
         val listenPhase = set.effectivePhase
         val speakPhase = set.effectiveSpeakPhase
         val spec = set.effectiveSpectrum
@@ -286,15 +286,19 @@ object Guide {
                 nextSi?.let { add(weigh(Item(Act.SI, "si:${it.id}"), if (listenPhase == 1) 3.8f else 1.9f)) }
             }
 
-            if (listenPhase == 2 && content.strips.isNotEmpty()) {
-                val nextStrip = content.strips.firstOrNull { "strip:${it.id}" !in past && !cool("strip:${it.id}") }
-                    ?: content.strips.filter { !cool("strip:${it.id}") && (past["strip:${it.id}"]?.let { d -> d < today && today - d >= 3 } != false) }
-                        .minByOrNull { past["strip:${it.id}"] ?: 0L }
-                nextStrip?.let { add(weigh(Item(Act.STRIP, "strip:${it.id}"), 2.0f)) }
+            if (listenPhase in 2..3 && content.strips.isNotEmpty()) {
+                val nextStrip = if (listenPhase == 2) {
+                    content.strips.firstOrNull { "strip:${it.id}" !in past && !cool("strip:${it.id}") }
+                        ?: content.strips.filter { !cool("strip:${it.id}") && (past["strip:${it.id}"]?.let { d -> d < today && today - d >= 3 } != false) }
+                            .minByOrNull { past["strip:${it.id}"] ?: 0L }
+                } else {
+                    content.strips.firstOrNull { "strip:${it.id}" !in past && !cool("strip:${it.id}") }
+                }
+                nextStrip?.let { add(weigh(Item(Act.STRIP, "strip:${it.id}"), if (listenPhase == 2) 2.0f else 0.7f)) }
             }
 
-            if (listenPhase in 1..2 && !cool(TOGETHER) && (listenPhase == 1 && activeDays >= 2 || listenPhase == 2 && activeDays >= 1)) {
-                add(weigh(Item(Act.TOGETHER, TOGETHER), if (listenPhase == 1) 1.9f else 1.5f))
+            if (listenPhase in 1..4 && !cool(TOGETHER) && (listenPhase == 1 && activeDays >= 2 || listenPhase == 2 && activeDays >= 1 || listenPhase in 3..4 && activeDays >= 2)) {
+                add(weigh(Item(Act.TOGETHER, TOGETHER), when (listenPhase) { 1 -> 1.9f; 2 -> 1.5f; else -> 0.8f }))
             }
 
             // ---- Everyday procedural routines (Phase 2–3; "do" only when listenOnly)
@@ -315,14 +319,14 @@ object Guide {
                 add(weigh(hear, weight))
             }
 
-            // ---- Stories and tales (Phase 2–5)
-            if (listenPhase in 2..5 && (!first || listenPhase >= 3)) {
+            // ---- Stories and tales (Phase 2+)
+            if (listenPhase >= 2 && (!first || listenPhase >= 3)) {
                 val pool = content.allStories.filter { Curriculum.storyPhase(it, content.common, content.metadata) <= listenPhase && spec in Curriculum.storyRegister(it, content.metadata) }
                 best(Act.STORY, pool.map { "story:${it.id}" })?.let(::add)
             }
 
-            // ---- Dialogues (Phase 3–5, speakPhase >= 3, not listenOnly)
-            if (!listenOnly && speakPhase in 3..5 && activeDays >= 2) {
+            // ---- Dialogues (Phase 3+, speakPhase >= 3, not listenOnly)
+            if (!listenOnly && speakPhase >= 3 && activeDays >= 2) {
                 val pool = content.dialogues.filter { Curriculum.dialoguePhase(it.id, content.metadata) <= speakPhase && spec in Curriculum.dialogueRegister(it.id, content.metadata) }
                 best(Act.CONVERSE, pool.map { "talk:${it.id}" })?.let(::add)
             }

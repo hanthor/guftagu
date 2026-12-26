@@ -30,6 +30,7 @@ Guftagu shows learners **six plain-language phases** ([curriculum-ramp.md](curri
 - **Comprehension ahead of speech (Rule R3):** `listenPhase` and `speakPhase` track separately; `speakPhase` never exceeds `listenPhase`.
 - **Two-day hysteresis & no silent demotions:** Readiness signals hold across multiple active days before Today offers a gentle move-up card; tough weeks lower intra-phase load instead of pushing learners backward.
 - **No learner-facing hour meters:** Internal GPA benchmarks (100 / 150 / 250 / 500 / 500 blocks, ~8 new words/hr, ~5–10 new words/min) guide *authors, audio selection, and Day-5 infusion warnings* — never learner countdowns.
+- **Phase activity buffets & algorithmic Today:** `Today` is algorithmically curated per phase, spectrum, and estimated ability (no competing default unit card); each Phase `1–6` opens a cumulative compounding Activity Buffet (`PhaseBuffet` — showing `New in Phase N` above compact `Keep using from Phases 1–(N-1)` entries) so earlier GPA activities stay open as you grow; the 13 `course.txt` topics remain available as optional `"By theme"` bundles.
 
 ---
 

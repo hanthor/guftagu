@@ -141,7 +141,7 @@ object Course {
         val from = if (lately.isEmpty() && mine.isNotEmpty()) mine else mine + open.filter { fresh(it) && aim.suits(it) }
         fun pulls(c: Clip) = listOf(Pick(c, Why.WORDS) to 16f * minOf(3, aim.meets(c).size), Pick(c, Why.PLACE) to (if (aim.near(c)) 60 * near else 0f), Pick(c, Why.UNIT) to (if (onUnit(c)) 45 * course else 0f), Pick(c, Why.INTEREST) to (if (likes(c)) 55 * like else 0f))
         fun cost(c: Clip) = aim.miss(c) - pulls(c).sumOf { it.second.toDouble() }.toFloat() + (if (aim.near(c) && near == 0f) 60 else 0) + 12 * themes.count { it != OTHER && it == theme(content, c) } +
-            (if (lately.firstOrNull()?.let { it.sub == c.sub && it.who == c.who } == true) 8 else 0) + 6 * minOf(3, c.about.maxOfOrNull { turned[it] ?: 0 } ?: 0) - (if (c in own) 70 else 0) + ((c.id.hashCode() + today * 7919) and 7)
+            (if (lately.firstOrNull()?.let { it.sub == c.sub && it.who == c.who } == true) 8 else 0) + 6 * minOf(3, c.about.maxOfOrNull { turned[it] ?: 0 } ?: 0) - (if (c in own) (if (aim.near(c) || near < 1f) 70 else 40) else 0) + ((c.id.hashCode() + today * 7919) and 7)
         from.minByOrNull(::cost)?.let { c ->
             val (p, pull) = pulls(c).maxBy { it.second }
             return if (pull <= 0f) Pick(c, Why.LEVEL) else if (p.why == Why.WORDS) p.copy(interest = aim.meets(c).take(2).joinToString(" ") { aim.common.entries.elementAt(it).key }) else if (p.why == Why.INTEREST) p.copy(interest = interests.first { i -> INTERESTS[i].orEmpty().any { it in c.about } }) else p

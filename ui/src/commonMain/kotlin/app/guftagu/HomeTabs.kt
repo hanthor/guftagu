@@ -326,7 +326,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
     val s = env.store
     val c = env.content
     val set = s.settings
-    val list = tasks(env); val unit = remember(env.library, s.finished.toMap(), s.memory.toMap(), set) { Course.now(c, env.library, s) }
+    val list = tasks(env)
     val status = remember(s.day(), s.finished.size, s.heard.size, set) { PhaseEngine.status(c, env.library, s) }
     LaunchedEffect(s.day(), s.finished.size, s.heard.size, set) { PhaseEngine.status(c, env.library, s, record = true) }
     Teach(env, "today")
@@ -372,7 +372,6 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
         }
-        unit?.let { UnitCard(env, it, open) }
         if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
             Text(tr("A daily nudge, phrase cards and lines to answer, right in your notifications."), style = MaterialTheme.typography.bodyMedium)
@@ -399,7 +398,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         // Early on, somebody beside you helps more than anything the app can do alone.
         if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
         if (left.isEmpty()) ShelfEntry(env, open)
-        Entry("The whole course", null, tr("%d units, each on one theme", c.course.size), false) { open("course") }
+        Entry(tr("Activities for Phase %d", curPhase.number), null, tr(curPhase.summary), false) { open("buffet:${curPhase.number}") }
         Quiet("Want more? Everything is in the Library.")
     }
 }

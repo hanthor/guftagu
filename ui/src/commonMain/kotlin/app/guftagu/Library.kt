@@ -68,6 +68,7 @@ private val ROOMS = listOf(
             Tiles(ROOMS.drop(1).filter { env.course || it.id == MINE }) { p, m ->
                 Tile(env, p.id, p.title, null, if (p.id != MINE) tr(p.sub) else if (env.store.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", env.store.kept.size), false, m, 1.75f) { env.part = p.id }
             }
+            if (env.course) Entry("By theme", null, tr("%d everyday themes to explore anytime", env.content.course.size), false, Pic(env, "welcome")) { open("course") }
             val aim = env.aim
             rememberUpNext(env, library, built, aim).firstOrNull()?.let {
                 Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)

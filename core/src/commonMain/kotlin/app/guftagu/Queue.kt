@@ -50,6 +50,29 @@ object Queue {
         }
         fun unseen(l: List<Phrase>) = l.filter { "${it.id}:L" !in memory && fits(it) }
         val talk = unseen(playedDialogues.flatMap { content.talkPhrases[it].orEmpty() })
+        if (unit.isEmpty() && phase in 2..6) {
+            val eligible = unseen(content.course.flatMap { u -> u.phrases.mapNotNull { content.phrases[it] } })
+            if (phase == 2 || level in 1..2) {
+                return talk.take(2) + eligible.sortedWith(compareBy({ it.deck != "survival" }, { Curriculum.phraseMaxRank(it, content.common) })) + talk.drop(2)
+            }
+            val meta = content.metadata
+            val deckGroups = eligible.groupBy { it.deck }.entries.sortedWith(
+                compareBy(
+                    { (_, list) ->
+                        val dp = meta.of("deck", list.first().deck)?.phase?.takeIf { it in 1..6 }
+                            ?: list.minOf { Curriculum.phrasePhase(it, content.common, meta) }
+                        if (dp == phase) 0 else 1
+                    },
+                    { (_, list) ->
+                        val dp = meta.of("deck", list.first().deck)?.phase?.takeIf { it in 1..6 }
+                            ?: list.minOf { Curriculum.phrasePhase(it, content.common, meta) }
+                        phase - dp
+                    },
+                )
+            ).map { it.value }
+            val interleaved = (0 until (deckGroups.maxOfOrNull { it.size } ?: 0)).flatMap { i -> deckGroups.mapNotNull { it.getOrNull(i) } }
+            return talk.take(2) + interleaved + talk.drop(2)
+        }
         val rest = content.course.sortedBy { it.id != unit }.flatMap { u ->
             if (phase == 2 || level in 1..2) {
                 return@flatMap unseen(u.phrases.mapNotNull { content.phrases[it] })

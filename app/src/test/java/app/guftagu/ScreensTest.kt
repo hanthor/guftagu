@@ -190,7 +190,8 @@ class ScreensTest {
 
     @Test fun missingRecordingDoesNotTrapYou() {
         ShadowMediaPlayer.setMediaInfoProvider { null }
-        tap("Real voices"); tap("Play"); assertTrue(has("didn't play")); tap("Answer the questions"); assertTrue(has(app.content.clips.first { it.id == "order" }.questions[0].options[0]))
+        val offeredId = Guide.today(app.content, app.packs.clips, app.store).items.first { it.kind == Act.HEAR }.key.substringAfter(':')
+        tap("Real voices"); tap("Play"); assertTrue(has("didn't play")); tap("Answer the questions"); assertTrue(has(app.content.clips.first { it.id == offeredId }.questions[0].options[0]))
     }
 
     @Test fun story() {
@@ -293,13 +294,16 @@ class ScreensTest {
     }
 
     @Test fun courseLeadsToday() {
-        assertTrue(has("Unit 1 of 13")); shot("today-course"); tap("Come in, sit down"); shot("unit"); assertTrue(has("An unexpected guest")); assertTrue(has("Calling a restaurant"))
+        assertFalse(has("Unit 1 of 13")); shot("today-course")
+        tap("Activities for Phase"); shot("phase-buffet")
+        assertTrue(has("Pick anything that fits this phase"))
+        tap("Phase 1"); assertTrue(has("Videos for beginners")); assertFalse(has("Real voices"))
+        back()
+        tap("Where you are"); tap("By theme"); shot("course")
+        tap("Come in, sit down"); shot("unit"); assertTrue(has("An unexpected guest")); assertTrue(has("Calling a restaurant"))
         tap("Phrases"); assertTrue(has("Please come in, have a seat.") || has("aaiye")); shot("unit-phrases")
         back(); assertTrue("back to the unit", has("Calling a restaurant")); back()
-        tap("The whole course"); shot("course"); tap("What's cooking"); assertTrue(has("Get more recordings")); tap("Work on this unit")
-        assertEquals("food", app.store.settings.unit); assertTrue(has("Today takes its practice from here")); shot("unit-food")
-        back(); back()
-        assertTrue(has("Unit 5 of 13"))
+        tap("What's cooking"); assertTrue(has("Get more recordings")); assertFalse(has("Work on this unit")); shot("unit-food")
     }
 
     @Test fun writingModelsFit() {
@@ -399,10 +403,12 @@ class ScreensTest {
         assertFalse(has("not on your phone yet")); assertEquals(listOf("up"), app.packs.installed.map { it.id }); shot("place-here"); repeat(4) { back() }
         // The next days: one from Ayodhya, and why.
         ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
-        val p = Course.plan(app.content, app.packs.clips, app.store); assertEquals(Why.PLACE, p.why.why); assertEquals("Ayodhya", p.clip.sub)
-        ui.activityRule.scenario.recreate(); ui.waitForIdle(); tap("Today"); ui.onNodeWithText(p.clip.name!!.en, substring = true).performScrollTo(); shot("today-why")
+        val hear = Guide.today(app.content, app.packs.clips, app.store).items.first { it.kind == Act.HEAR }
+        val clip = (app.content.clips + app.packs.clips).first { "clip:${it.id}" == hear.key }
+        assertTrue(hear.note.startsWith(Why.PLACE.name)); assertEquals("Ayodhya", clip.sub)
+        ui.activityRule.scenario.recreate(); ui.waitForIdle(); tap("Today"); ui.onNodeWithText(clip.name!!.en, substring = true).performScrollTo(); shot("today-why")
         tap("Start today's practice"); back(); while (!has("Why this one?")) tap("Something else instead"); assertTrue(has("Someone from Ayodhya, the place you chose.")); shot("day-why")
-        tap("Begin"); assertTrue(has("Someone from Ayodhya, the place you chose.")); assertTrue(has(p.clip.name!!.en)); shot("clip-why")
+        tap("Begin"); assertTrue(has("Someone from Ayodhya, the place you chose.")); assertTrue(has(clip.name!!.en)); shot("clip-why")
     }
 
     /** A theme opens with everything in it, the shortest first, and a search. Each row helps to choose. */

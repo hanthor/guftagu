@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
  * Six-phase plain-language Roadmap (Rule P1: zero hour counts or fluency promises; Rule P6: qualitative progress).
  * Lets the learner toggle listening-only mode, pin/unpin a phase manually, run the ear check, or jump to the 13 units.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable fun PhaseScreen(env: Env, open: (String) -> Unit) = Page("Where you are", env) {
     val s = env.store
     val set = s.settings
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
                 Text(tr("Let the app move you up automatically"))
             }
         }
+        Button({ open("buffet:${current.number}") }) { Text(tr("Open Phase %d activities", current.number)) }
     }
 
     val hasAny = status.booksDone > 0 || status.watchDone > 0 || status.storiesDone > 0 || status.talksDone > 0 || status.clipsDone > 0
@@ -58,7 +60,9 @@ import androidx.compose.ui.unit.dp
 
     Phase.entries.forEach { p ->
         val here = p == current
-        Panel(color = if (here) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow) {
+        Panel(
+            color = if (here) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(tr("Phase %d: %s", p.number, tr(p.title)), style = MaterialTheme.typography.titleMedium)
@@ -67,12 +71,15 @@ import androidx.compose.ui.unit.dp
                 }
                 if (here) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 8.dp), MaterialTheme.colorScheme.secondary)
             }
-            if (!here) TextButton({ s.update { it.withPhase(p.number, pinned = true) } }, contentPadding = PaddingValues(0.dp)) {
-                Text(tr("Jump to this phase"))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ open("buffet:${p.number}") }) { Text(tr("Open Phase %d activities", p.number)) }
+                if (!here) TextButton({ s.update { it.withPhase(p.number, pinned = true) } }) {
+                    Text(tr("Jump to this phase"))
+                }
             }
         }
     }
 
     Quiet("No app replaces real people. Practise with friends, family, or a helper whenever you can.")
-    Entry("The whole course", null, tr("%d units, each on one theme", env.content.course.size), false) { open("course") }
+    Entry("By theme", null, tr("%d everyday themes to explore anytime", env.content.course.size), false) { open("course") }
 }
