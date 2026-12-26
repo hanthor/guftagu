@@ -33,7 +33,9 @@ class RecordingsOnlyScreensTest {
     /** Made-up words, so that there are enough for the app to say which are being learnt. */
     private val more = (1..3000).joinToString("") { "لفظ$it\n" }
     /** Throws for a file that isn't there, as the phones' readers do. */
-    private fun read(name: String) = bn.resolve(name).readText() + when (name) { "voices.txt" -> short + recordings; "common.txt" -> more.replace("لفظ2500\n", "$learnt\n"); "dictionary/words.tsv" -> entries; else -> "" }
+    private fun read(name: String) = (bn.resolve(name).readText() + when (name) { "voices.txt" -> short + recordings; "common.txt" -> more.replace("لفظ2500\n", "$learnt\n"); "dictionary/words.tsv" -> entries; else -> "" }).let { if (name == "language.txt" && !credited) it.lines().filterNot { l -> "credit |" in l }.joinToString("\n") else it }
+    /** Whether the language's settings have their credit lines. */
+    private var credited = true
     /** More recordings, for one test. */
     private var recordings = ""
     /** One of the made-up words, far enough down the list to be one still being learnt. */
@@ -54,7 +56,7 @@ class RecordingsOnlyScreensTest {
     private fun make(back: () -> Unit) = Env(Content(::read), store, speaker, Deaf, NoTape, NoClips, downloads, Packs(File("build/no-packs").toOkioPath()) { throw okio.IOException("offline") }, NoPost, FakePhone(),
         lazy { Dictionary(read("dictionary/words.tsv")) }, { it() }, back).also { env = it }
     private fun ComposeUiTest.open() = setContent {
-        CompositionLocalProvider(LocalDensity provides Density(1f)) {
+        CompositionLocalProvider(LocalDensity provides Density(1f), LocalUriHandler provides links) {
             Box(Modifier.requiredSize(360.dp, 800.dp)) {
                 Practice(Words(""), fonts, null, {}, { error("there are no reminders without a course") }) { make(it) }
             }
@@ -78,6 +80,61 @@ class RecordingsOnlyScreensTest {
         tap("Progress")
         onNodeWithText("Days in a row").assertExists()
         absent("Phrases met", "A teacher who speaks", "I can already read", "Level, reading", "Reminders", "Hindi first", "Pratham")
+    }
+
+    @Test fun `a level chosen from Progress takes the place of a stored phase`() = runComposeUiTest {
+        store.update { it.withPhase(6) }
+        open()
+        tap("Progress"); tap("Level"); tap("Just starting")
+        assertEquals(1, store.settings.effectivePhase)
+    }
+
+    @Test fun `a level is given from Today and changed from Progress, with no course`() = runComposeUiTest {
+        open()
+        tap("How well do you speak now?")
+        absent("Which place", "beginners", "Urdu", "Hindi")
+        tap("Just starting")
+        assertEquals(1, store.settings.level); assertEquals(4, store.settings.newPerDay)
+        back(); absent("How well do you speak now?")
+        tap("Progress"); tap("Level"); tap("Getting by")
+        assertEquals(2, store.settings.level); assertEquals(8, store.settings.newPerDay)
+        back(); onNodeWithText("Getting by").assertExists()
+    }
+
+    @Test fun `a place is asked next to the level where downloads offer towns`() = runComposeUiTest {
+        downloads = object : Downloading by NoDownloads { override val towns = listOf("Test Town" to 3) }
+        open()
+        tap("Progress"); tap("Level and place")
+        onNodeWithText("Which place do you want to hear most?").assertExists()
+        tap("Test Town")
+        assertEquals("Test Town", store.settings.place)
+    }
+
+    @Test fun `Progress shows the language's own credits, with their links`() = runComposeUiTest {
+        open()
+        tap("Progress")
+        onNodeWithText("About the recordings").assertExists()
+        onNodeWithText("Test data: made-up recordings credit.").assertExists()
+        onNodeWithText("Test data: made-up word help credit.").assertExists()
+        onAllNodesWithText("Source").onLast().performScrollTo().performClick()
+        onAllNodesWithText("Licence").onFirst().performScrollTo().performClick()
+        assertEquals(listOf("https://example.org/words", "https://example.org/recordings-licence"), opened)
+        absent("IndicVoices", "StoryWeaver", "Global Storybooks")
+    }
+
+    @Test fun `a language without credit lines shows none, and no one else's`() = runComposeUiTest {
+        credited = false
+        open()
+        tap("Progress")
+        absent("About the recordings", "made-up", "IndicVoices", "StoryWeaver", "Global Storybooks")
+    }
+
+    @Test fun `No English hides the credits`() = runComposeUiTest {
+        store.update { it.copy(urduOnly = true) }
+        open()
+        tap("Progress")
+        onNodeWithText("Credits and licences appear here in English", substring = true).assertExists()
+        absent("made-up", "IndicVoices")
     }
 
     @Test fun `settings name the Bengali voice and how to get one`() = runComposeUiTest {

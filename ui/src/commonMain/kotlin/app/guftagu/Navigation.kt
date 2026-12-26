@@ -93,7 +93,7 @@ import androidx.compose.ui.unit.LayoutDirection
                 when (route.substringBefore(':')) {
                     "review" -> ReviewScreen(env)
                     "day" -> DayScreen(env, go)
-                    "about" -> Welcome(env, first = false, done = env.back)
+                    "about" -> if (env.course) Welcome(env, first = false, done = env.back) else LevelScreen(env)
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
                     "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
@@ -139,6 +139,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "strips" -> StripsListScreen(env, go)
                     "strip" -> env.content.strips.find { it.id == arg }?.let { StripScreen(env, it) } ?: StripsListScreen(env, go)
                     "phonemes" -> if (arg.isEmpty()) PhonemesListScreen(env, go) else env.content.phonemes.find { it.id == arg }?.let { PhonemesScreen(env, it) } ?: PhonemesListScreen(env, go)
+                    "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
