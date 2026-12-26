@@ -30,3 +30,5 @@
 فوراً,फ़ौरन,fauran | تقریباً,तक़रीबन,taqreeban | مثلاً,मसलन,maslan | ابّا,अब्बा,abba | امّی,अम्मी,ammi | دلّی,दिल्ली,dilli | اِس,इस,is | اُس,उस,us | دلِ ناداں,दिल-ए-नादाँ,dil-e-naadaan | شبِ غم,शब-ए-ग़म,shab-e-gham | آبِ حیات,आब-ए-हयात,aab-e-hayaat | جانِ من,जान-ए-मन,jaan-e-man
 # Reading Lucknow
 حضرت گنج,हज़रतगंज,hazratganj | امین آباد,अमीनाबाद,ameenabad | قیصر باغ,क़ैसरबाग़,qaisarbagh | چار باغ,चारबाग़,charbagh | رومی دروازہ,रूमी दरवाज़ा,roomi darwaaza | بڑا امام باڑہ,बड़ा इमामबाड़ा,bada imaambaada | گومتی نگر,गोमती नगर,gomti nagar | ٹنڈے کباب,टुंडे कबाब,tunday kabaab | چکن کاری,चिकनकारी,chikankaari | بھول بھلیاں,भूल-भुलैया,bhool-bhulaiya | عالم باغ,आलमबाग़,aalambagh | داخلہ ممنوع,दाख़िला ममनू,daakhila mamnoo
+# Reading Pakistan
+داخلی راستہ,दाख़िली रास्ता,daakhili raasta | اخراج,इख़राज,ikhraaj | رکشہ,रिक्शा,riksha | شناختی کارڈ,शिनाख़्ती कार्ड,shinaakhti card | لوڈ شیڈنگ,लोड शेडिंग,load shedding | چائے ڈھابہ,चाय ढाबा,chaai dhaaba | بس اسٹاپ,बस स्टॉप,bus stop | لاہور,लाहौर,lahore | کراچی,कराची,karachi | مینارِ پاکستان,मीनार-ए-पाकिस्तान,minaar-e-pakistan | کرایہ,किराया,kiraaya | اللہ حافظ,अल्लाह हाफ़िज़,allah haafiz
