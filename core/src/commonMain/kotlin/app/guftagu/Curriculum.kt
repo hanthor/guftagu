@@ -62,7 +62,7 @@ object Curriculum {
 
     /** Max word rank in common.txt for the masculine form of a phrase. */
     fun phraseMaxRank(phrase: Phrase, common: Map<String, Int>): Int =
-        Content.words(phrase.line.forSpeaker(false).ur).maxOfOrNull { common[it] ?: common.size } ?: 0
+        common.scored(phrase.line.forSpeaker(false)).maxOfOrNull { it.second } ?: 0
 
     /** Phase 2–5 placement for phrases (Phase 1 has no phrase decks on Today). */
     fun phrasePhase(phrase: Phrase, common: Map<String, Int>): Int {

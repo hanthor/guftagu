@@ -50,7 +50,7 @@ for (const p of JSON.parse(readFileSync(join(TOP, 'library/catalog.json'))).pack
   index.push(`%${p.id}|${p.title}|${about.changes?.includes('Urdu script made by machine') ? 'hindi' : 'urdu'}`)
   const timed = join(ASSETS, `times/${p.id}.txt`), times = existsSync(timed) ? beats(readFileSync(timed, 'utf8')) : {}
   const blocks = new Map(text.split(/^(?=#)/m).filter(b => b.trim()).map(b => [b.slice(1).split('|')[0].trim(), b.trimEnd() + '\n']))
-  for (const l of lines(text, common, pace, i => files[`${i}.ogg`]().length)) {
+  for (const l of lines(text, common, pace, i => files[`${i}.ogg`]().length, asset('readings.txt'))) {
     const id = l.slice(1).split('|')[0]; if (!/^\w{1,40}$/.test(id)) die(`Bad id: ${id}`); if (leave.has(id)) continue
     index.push(l); texts.set(id, blocks.get(id)); spoken.set(id, times[id] || ''); topics.set(id, l.split('|')[3]); writeFileSync(join(OUT, `audio/${id}.ogg`), files[`${id}.ogg`]())
   }
@@ -66,7 +66,7 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'readings', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds'].map(f => [f + '.txt', asset(f + '.txt')]))
 // How each downloaded recording is spoken is in the index already.
 content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])).join('\n')
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv') + '\f' + asset('dictionary/twins.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)

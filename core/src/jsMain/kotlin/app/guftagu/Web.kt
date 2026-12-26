@@ -343,8 +343,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
 /** For building the web version: a pack's clips.txt as lines for [Web]'s index, given how each is spoken, from pace.txt, and the size of its file. */
 @JsExport
-fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int): Array<String> {
-    val rank = common.lines().filter { it.isNotBlank() }.mapIndexed { i, w -> w to i }.toMap()
+fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int, readings: String = ""): Array<String> {
+    val rank = Common(common, readings)
     val spoken = pace.lines().filter { it.isNotBlank() }.associate { it.substringBefore(" ") to "/" + it.substringAfter(" ").replace(" ", "/") }
     return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
 }

@@ -20,7 +20,7 @@ data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
                  val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>, /** Whose story it is, or null for the app's own. */ val credit: Credit? = null) {
     /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
-    fun load(common: Map<String, Int>) = lines.flatMap { Content.words(it.ur) }.let { all -> all.size + 4 * all.toSet().count { (common[it] ?: common.size) >= 2000 } }
+    fun load(common: Map<String, Int>) = lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }
 }
 /** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual.
  * An [old] tale belongs to nobody: we tell it in our own words, and only its drawing, by [cover], comes from the book at [url]. */
@@ -57,7 +57,7 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
     internal var needed = 0
     /** How many of the commonest words someone must know to catch ~95% of this recording, tolerating one extra outlier on clips under 35 tokens. */
     fun need(common: Map<String, Int>): Int {
-        if (needed == 0) needed = segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.sorted().let { if (it.isEmpty()) 1 else it[needIndex(it.size)] + 1 }
+        if (needed == 0) needed = segments.flatMap { common.scored(it.line) }.map { it.second }.sorted().let { if (it.isEmpty()) 1 else it[needIndex(it.size)] + 1 }
         return needed
     }
     private var ranked: IntArray? = null
@@ -66,9 +66,31 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
     /** [need] for someone to whom some words are rarer or commoner than usual by [shift], as in [Lexicon.shift]. */
     internal fun need(common: Map<String, Int>, shift: FloatArray?): Int {
         val r = if (shift == null) null else ranks(common); if (r == null || r.isEmpty() || r.none { shift!![it] != 1f }) return need(common)
-        val l = FloatArray(r.size) { r[it] * shift!![r[it]] }; l.sort(); return l[needIndex(l.size)].toInt() + 1
+        // What is known of a word goes by how it is written, and how rare it is by how it is read.
+        val scored = segments.flatMap { common.scored(it.line) }
+        val l = FloatArray(r.size) { scored[it].second * shift!![r[it]] }; l.sort(); return l[needIndex(l.size)].toInt() + 1
     }
 }
+
+/** The places of common.txt, with those of readings.txt for words whose Devanagari shows them to be rarer or commoner than their Urdu spelling. */
+class Common private constructor(private val places: Map<String, Int>, readings: String) : Map<String, Int> by places {
+    constructor(common: String, readings: String = "") : this(common.lines().filter { it.isNotBlank() }
+        // Bengali lists are written by hand, so they're spelled as [Content.words] spells; two spellings of a word are one word.
+        .map { if (it.any(Bengali::has)) Content.words(it).joinToString(" ") else it }.distinct().mapIndexed { i, w -> w to i }.toMap(), readings)
+
+    private val read: Map<Pair<String, String>, Int> = readings.lines().filter { '|' in it && !it.startsWith("#") }
+        .associate { l -> Content.cells(l).let { (u, h, place) -> (u to h) to place.toInt() } }
+
+    /** Each word of [line] with its place. The Devanagari counts only where it has as many words as the Urdu. */
+    internal fun scored(line: Line): List<Pair<String, Int>> {
+        val ur = Content.words(line.ur); val hi = DEVANAGARI.findAll(line.hi).map { Dictionary.hiKey(it.value) }.toList()
+        return ur.mapIndexed { i, w -> w to ((if (hi.size == ur.size) read[w to hi[i]] else null) ?: places[w] ?: size) }
+    }
+    private companion object { val DEVANAGARI = Regex("[\u0900-\u0963\u0966-\u097F\u200C\u200D]+") }
+}
+
+/** [Common.scored], or by the Urdu alone for a bare list of places. */
+internal fun Map<String, Int>.scored(line: Line) = (this as? Common)?.scored(line) ?: Content.words(line.ur).map { it to (this[it] ?: size) }
 
 private fun needIndex(size: Int): Int {
     if (size < 8) return (size - 1).coerceAtLeast(0)
@@ -156,9 +178,7 @@ class Content(read: (String) -> String) {
     val art by lazy { Art(read("art.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
-    val common: Map<String, Int> = read("common.txt").lines().filter { it.isNotBlank() }
-        // Bengali lists are written by hand, so they're spelled as [words] spells; two spellings of a word are one word.
-        .map { if (it.any(Bengali::has)) words(it).joinToString(" ") else it }.distinct().mapIndexed { i, w -> w to i }.toMap()
+    val common: Map<String, Int> = Common(read("common.txt"), runCatching { read("readings.txt") }.getOrDefault(""))
 
     /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
     var tales = ordered(taught("tales.txt")); private set
