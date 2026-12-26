@@ -57,6 +57,14 @@ class SpeechTest {
         ui.waitForIdle()
     }
 
+    @Test fun pakistanIsReadInPakistaniUrdu() {
+        app.store.update { it.withSpectrum(3).withPlace(Places.PAKISTAN) }
+        launch(Locale.forLanguageTag("hi-IN"), Locale.forLanguageTag("ur-IN"), Locale.forLanguageTag("ur-PK"))
+        var read: Locale? = null
+        scenario.onActivity { read = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).currentLanguage }
+        assertEquals("ur-PK", read?.toLanguageTag())
+    }
+
     @Test fun voiceHidesTextUntilAsked() {
         launch(Locale("ur", "PK"), Locale("hi", "IN"))
         assertFalse(has("No Urdu or Hindi voice"))

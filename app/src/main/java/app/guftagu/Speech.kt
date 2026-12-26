@@ -31,7 +31,7 @@ fun manly(name: String): Boolean? = name.lowercase().let { n -> when {
  * Reads lines aloud with the phone's Hindi voice, reading the Devanagari, or else its Urdu one. Android's Hindi voice pronounces even Urdu words better.
  * A Bengali language is read by its Bengali voice. [languages] are the voices its settings name; without any, it is Urdu and Hindi.
  */
-class Speaker(private val context: Context, private val languages: () -> List<String> = { emptyList() }, private val preference: () -> String) : Speaking {
+class Speaker(private val context: Context, private val languages: () -> List<String> = { emptyList() }, private val pakistan: () -> Boolean = { false }, private val preference: () -> String) : Speaking {
     override var voice by mutableStateOf(Voice.LOADING)
         private set
     /** Index in the list being read, or -1. */
@@ -107,7 +107,7 @@ class Speaker(private val context: Context, private val languages: () -> List<St
 
     private fun pick() {
         val t = tts ?: return
-        val found = Voice.wanted(languages(), preference() == "ur").filter { it.first !in broken }
+        val found = Voice.wanted(languages(), preference() == "ur", pakistan()).filter { it.first !in broken }
             .map { (v, tag) -> v to Locale.forLanguageTag(tag) }
             .firstOrNull { (_, l) -> runCatching { t.isLanguageAvailable(l) }.getOrDefault(-2) >= TextToSpeech.LANG_AVAILABLE }
         locale = found?.second
@@ -165,8 +165,8 @@ class Speaker(private val context: Context, private val languages: () -> List<St
     override fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
 }
 
-/** Speech recognition; orders Hindi and Urdu by [hindiFirst] and falls back if the phone lacks the first. */
-class Listener(private val context: Context, private val hindiFirst: () -> Boolean = { true }) : Listening {
+/** Speech recognition; orders Hindi and Urdu by [hindiFirst] and falls back if the phone lacks the first. With [pakistan], it tries Pakistan's Urdu before India's. */
+class Listener(private val context: Context, private val pakistan: () -> Boolean = { false }, private val hindiFirst: () -> Boolean = { true }) : Listening {
     override val available = SpeechRecognizer.isRecognitionAvailable(context)
     override var listening by mutableStateOf(false)
         private set
@@ -174,12 +174,14 @@ class Listener(private val context: Context, private val hindiFirst: () -> Boole
     private var recognizer: SpeechRecognizer? = null
     private var urduFails = false
     private var hindiFails = false
+    private var pakistaniFails = false
 
     override fun start(onHeard: (String) -> Unit) {
+        val urdu = if (pakistan() && !pakistaniFails) "ur-PK" else "ur-IN"
         val primary = if (hindiFirst()) {
-            if (hindiFails && !urduFails) "ur-IN" else "hi-IN"
+            if (hindiFails && !urduFails) urdu else "hi-IN"
         } else {
-            if (urduFails && !hindiFails) "hi-IN" else "ur-IN"
+            if (urduFails && !hindiFails) "hi-IN" else urdu
         }
         start(primary, onHeard)
     }
@@ -199,6 +201,7 @@ class Listener(private val context: Context, private val hindiFirst: () -> Boole
                     listening = false
                     // 12 and 13: language not supported / not downloaded.
                     if (e == 12 || e == 13 || e == SpeechRecognizer.ERROR_CLIENT) {
+                        if (language == "ur-PK") { pakistaniFails = true; start(onHeard); return }
                         if (language == "ur-IN" && !hindiFails) { urduFails = true; start("hi-IN", onHeard); return }
                         if (language == "hi-IN" && !urduFails) { hindiFails = true; start("ur-IN", onHeard); return }
                     }

@@ -518,6 +518,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 }
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
+                PlacePicker(env)
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }

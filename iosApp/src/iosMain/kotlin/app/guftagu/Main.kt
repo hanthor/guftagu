@@ -38,8 +38,8 @@ private object App {
     /** Votes on recordings. Nothing is sent until the learner says yes. */
     val post = phonePost(store)
     val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
-    val speaker = Speaker(languages = { content.language.voices }) { store.settings.voice }
-    val listener = Listener(hindiFirst = { store.settings.hindiFirst })
+    val speaker = Speaker(languages = { content.language.voices }, pakistan = { store.settings.pakistani }) { store.settings.voice }
+    val listener = Listener(pakistan = { store.settings.pakistani }, hindiFirst = { store.settings.hindiFirst })
     val voiceNote = VoiceNote()
     val clips = ClipPlayer()
     /** Keeps the listening shelf playing when the phone is locked. */

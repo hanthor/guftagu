@@ -96,6 +96,15 @@ data class Settings(
     /** In No-English mode, whether the app itself speaks in Devanagari. */
     val appInHi get() = showHi && (readsHi || !readsUr)
 
+    val pakistani get() = place == Places.PAKISTAN
+
+    /** Chooses the place to hear most. Pakistan with Urdu leading reads with the Urdu voice, so that it is Pakistani Urdu that is heard. */
+    fun withPlace(p: String) = copy(place = p, voice = when {
+        p == Places.PAKISTAN && !hindiFirst -> "ur"
+        pakistani && effectiveSpectrum == 3 -> "auto"
+        else -> voice
+    })
+
     /** Moves the five-stop Hindi–Urdu slider and keeps legacy [lean], scripts, and reading targets aligned. */
     fun withSpectrum(stop: Int): Settings {
         val s = stop.coerceIn(0, 4)
@@ -104,7 +113,7 @@ data class Settings(
             0 -> copy(spectrum = 0, lean = sp.lean, showHi = true, showUr = false, learnHi = !readsHi, learnUr = false, voice = "auto")
             1 -> copy(spectrum = 1, lean = sp.lean, showHi = true, showUr = readsUr, learnHi = !readsHi, learnUr = false, voice = "auto")
             2 -> copy(spectrum = 2, lean = sp.lean, showHi = true, showUr = readsUr || showUr, learnHi = !readsHi, learnUr = learnUr ?: false, voice = "auto")
-            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = "auto")
+            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = if (pakistani) "ur" else "auto")
             else -> copy(spectrum = 4, lean = sp.lean, showUr = true, showHi = readsHi, learnUr = !readsUr, learnHi = false, voice = "ur")
         }
     }

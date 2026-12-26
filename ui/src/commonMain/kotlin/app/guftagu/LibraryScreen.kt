@@ -113,12 +113,15 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val see = remember { BringIntoViewRequester() }; var chose by remember { mutableIntStateOf(0) }
     LaunchedEffect(chose) { if (chose > 0) see.bringIntoView() }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        (listOf("" to 0) + d.towns).forEach { (p, n) -> FilterChip(set.place == p, {
+        // Pakistan is a course's Urdu; a Bengali language has no use for it.
+        val abroad = if (Voice.bengali(env.content.language.voices)) emptyList() else listOf(Places.PAKISTAN to 0)
+        (listOf("" to 0) + d.towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, {
             // Choosing a place brings back its recordings, if they were turned off, and the offer to download them.
-            env.store.update { it.copy(place = p, askedMore = it.askedMore && p == it.place, placesOff = if (p.isEmpty()) it.placesOff else it.placesOff - d.from(p).map { o -> o.title }.toSet()) }
-            chose++
-        }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + " · $n", Modifier.padding(vertical = 10.dp)) }) }
+            env.store.update { it.withPlace(p).copy(askedMore = it.askedMore && p == it.place, placesOff = if (p.isEmpty()) it.placesOff else it.placesOff - d.from(p).map { o -> o.title }.toSet()) }
+            env.speaker.choose(); chose++
+        }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
     }
+    if (set.pakistani) Quiet("There are no recordings from Pakistan yet. The phone's voice and speech check use Pakistani Urdu where it has it.")
     Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
 

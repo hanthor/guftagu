@@ -1458,6 +1458,8 @@ Faith and festivals | مذہب اور تہوار | मज़हब और त्
 Which place do you want to hear most? | کہاں کے لوگوں کو سب سے زیادہ سننا چاہیں گے؟ | कहाँ के लोगों को सबसे ज़्यादा सुनना चाहेंगे?
 You'll hear more from there, but other places too. The numbers are how many recordings there are. | وہاں کے لوگ زیادہ آئیں گے، مگر اور جگہوں کے بھی۔ نمبر بتاتے ہیں کہ کتنی ریکارڈنگ ہیں۔ | वहाँ के लोग ज़्यादा आएँगे, मगर और जगहों के भी। नंबर बताते हैं कि कितनी रिकॉर्डिंग हैं।
 Anywhere | کہیں کے بھی | कहीं के भी
+There are no recordings from Pakistan yet. The phone's voice and speech check use Pakistani Urdu where it has it. | پاکستان کی کوئی ریکارڈنگ ابھی نہیں ہے۔ فون کی آواز اور بول کر جانچ، جہاں ہو سکے، پاکستانی اردو میں ہوگی۔ | पाकिस्तान की कोई रिकॉर्डिंग अभी नहीं है। फ़ोन की आवाज़ और बोलकर जाँच, जहाँ हो सके, पाकिस्तानी उर्दू में होगी।
+Pakistan | پاکستان | पाकिस्तान
 Noida (Gautam Buddha Nagar) | نوئیڈا (گوتم بدھ نگر) | नोएडा (गौतम बुद्ध नगर)
 Voices from %s | %s کی آوازیں | %s की आवाज़ें
 %d recordings, not on your phone yet. | %d ریکارڈنگ، جو ابھی آپ کے فون میں نہیں۔ | %d रिकॉर्डिंग, जो अभी आपके फ़ोन में नहीं।

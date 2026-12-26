@@ -4,8 +4,8 @@ import androidx.compose.runtime.*
 import platform.Foundation.*
 
 /** Speech recognition by Apple, ordering Hindi and Urdu by [hindiFirst]. */
-class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns, private val hindiFirst: () -> Boolean = { true }) : Listening {
-    private val language get() = hearing(gear.languages, hindiFirst())
+class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear = PhoneGear, private val turns: Turns = phoneTurns, private val pakistan: () -> Boolean = { false }, private val hindiFirst: () -> Boolean = { true }) : Listening {
+    private val language get() = hearing(gear.languages, hindiFirst(), pakistan())
     override val available get() = language != null
     override var listening by mutableStateOf(false)
         private set
