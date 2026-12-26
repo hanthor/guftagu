@@ -102,6 +102,11 @@ private val ROOMS = listOf(
             val early = s.settings.effectivePhase <= 2
             if (early) { Books(env, open); StripsEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
             shelf(env.content.stories) { tr(it.sub) }
+            if (env.content.bridge.isNotEmpty()) {
+                Text(tr("Familiar stories (Phase 3A)"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+                Quiet("Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.")
+                shelf(env.content.bridge) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+            }
             Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
             shelf(env.content.longer) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
@@ -118,6 +123,7 @@ private val ROOMS = listOf(
             val spec = s.settings.effectiveSpectrum
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             WatchEntry(env, open)
+            SilentVideosEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
             val place = s.settings.place
             listOf(4, 5, 6).forEach { ph ->

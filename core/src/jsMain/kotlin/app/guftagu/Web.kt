@@ -83,6 +83,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun hasTales() = content.tales.isNotEmpty()
     fun hasStories() = content.stories.isNotEmpty()
     fun loadStories(file: String) = content.stories(file)
+    fun hasBridge() = content.bridge.isNotEmpty()
+    fun loadBridge(file: String) = content.bridge(file)
+    fun hasSilentVideos() = content.silentVideos.isNotEmpty()
+    fun loadSilentVideos(file: String) = content.silentVideos(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasShows() = content.shows.isNotEmpty()
@@ -90,10 +94,30 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = "", pic: String = picture("$kind:$id")): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
         "ur" to if (set.showUr && !set.urduOnly) ur else "", "sub" to tongue.say(sub), "more" to more, "done" to ("$kind:$id" in store.finished), "pic" to pic)
     private fun picture(item: String) = item.substringAfter(':').let { id -> if (content.tales.any { "story:${it.id}" == item }) "cover-$id" else Art.of(item) }
-    private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null) "" else tongue.say("Sentences: %d", s.lines.size))
+    private fun card(s: Story) = card("story", s.id, s.title, s.ur, s.sub, if (s.credit == null && content.bridge.none { it.id == s.id }) "" else tongue.say("Sentences: %d", s.lines.size))
     private fun card(d: Dialogue) = card("talk", d.id, d.title, d.ur, d.sub)
     /** The app's own stories. */
     fun stories() = content.stories.data { card(it) }
+    /** Phase 3A universally known bridge stories. */
+    fun bridge() = content.bridge.data { card(it) }
+    /** Phase 3A CC-BY wordless animated shorts. */
+    fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
+        json("id" to v.id, "video" to v.video, "title" to tongue.say(v.title), "length" to v.length, "credit" to v.credit, "sub" to tongue.say(v.sub), "done" to ("silent:${v.id}" in store.finished))
+    }
+    fun silentVideo(id: String): dynamic = content.silentVideos.find { it.id == id }?.let { v ->
+        json(
+            "id" to v.id,
+            "video" to v.video,
+            "title" to tongue.say(v.title),
+            "length" to v.length,
+            "credit" to v.credit,
+            "sub" to tongue.say(v.sub),
+            "done" to ("silent:${v.id}" in store.finished),
+            "cues" to v.cues.data { c -> json("at" to c.atSeconds, "clock" to clock(c.atSeconds.toFloat()), "line" to c.label.data()) },
+            "connectors" to v.connectors.data { it.data() },
+        )
+    }
+    fun silentDone(id: String) = store.finish("silent:$id")
     /** Those from Pratham Books, the easiest first. */
     fun longer() = content.longer.data { card(it) }
     /** The old tales, the easiest first. */
