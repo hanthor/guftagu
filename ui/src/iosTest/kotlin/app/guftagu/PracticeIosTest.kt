@@ -40,7 +40,7 @@ class PracticeIosTest {
     private val content = Files.content
     private val store = Store(null, { 20810 }) {}
     private val packs = Packs(Files.noPacks) { throw IOException("offline") }
-    private val tabs = listOf("Today", "Reading", "Library", "Progress")
+    private val tabs = listOf("Today", "Reading", "Library", "Profile")
     private lateinit var env: Env
 
     private fun welcomed() = store.update { it.copy(level = 2, welcomed = true) }
@@ -71,7 +71,7 @@ class PracticeIosTest {
 
     @Test fun eachTabOpens() = runComposeUiTest {
         welcomed(); show(); assertTrue(has("Namaste!"))
-        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Progress" to "Days in a row", "Today" to "Namaste!")) {
+        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Profile" to "Days in a row", "Today" to "Namaste!")) {
             tab(name); assertEquals(tabs.indexOf(name), env.tab); assertTrue(has(there), "\"$there\" isn't on $name")
         }
     }

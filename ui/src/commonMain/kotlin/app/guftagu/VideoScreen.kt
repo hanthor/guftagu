@@ -129,7 +129,7 @@ private fun span(from: Float, to: Float) = "\u2066${clock(from)} – ${clock(to)
                 kept = true; start = null; stop = null; ask = ""; note = ""
             }
         }
-        if (kept) Quiet(if (env.settings.newPerDay == 0) "Kept. New cards are turned off in Progress, so it waits there until you turn them on." else "Kept. It comes back in Recall from tomorrow.")
+        if (kept) Quiet(if (env.settings.newPerDay == 0) "Kept. New cards are turned off in Profile, so it waits there until you turn them on." else "Kept. It comes back in Recall from tomorrow.")
     }
     if (mine.isNotEmpty()) {
         Text(tr("Your clips from this video"), style = MaterialTheme.typography.titleMedium)

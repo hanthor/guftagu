@@ -225,7 +225,7 @@ private const val OWN = "own"
     val m = env.store.memory[card]; val today = env.store.day()
     return when {
         m == null && day >= today -> tr("Comes back tomorrow")
-        m == null -> tr(if (env.settings.newPerDay == 0) "Waiting: new cards are turned off in Progress" else "Waiting for its turn in Recall")
+        m == null -> tr(if (env.settings.newPerDay == 0) "Waiting: new cards are turned off in Profile" else "Waiting for its turn in Recall")
         m.due <= today -> tr("Ready in Recall")
         m.due == today + 1 -> tr("Comes back tomorrow")
         else -> tr("Comes back in %d days", m.due - today)

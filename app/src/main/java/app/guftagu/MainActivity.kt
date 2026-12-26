@@ -38,11 +38,13 @@ class GuftaguApp : Application() {
     var shelf: ShelfRun? = null
     /** The date, as days since 1970; tests put their own here to live through many. */
     var today: () -> Long = ::deviceDay
+    val cloudBackup by lazy { AndroidCloudBackup(this) }
     val store by lazy {
         val file = AtomicFile(File(filesDir, "progress.json"))
         Store(runCatching { file.readFully().decodeToString() }.getOrNull(), { today() }) { json ->
             val out = file.startWrite()
             try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) }
+            if (cloudBackup.linkedName != null) cloudBackup.scheduleAutoSync(json, today())
         }
     }
     // Lazy so cold start and users who never pair pay zero native-library cost.
@@ -99,7 +101,7 @@ class MainActivity : ComponentActivity() {
                     app.downloads,
                     app.packs,
                     app.post,
-                    AndroidPhone(this, app.packs),
+                    AndroidPhone(this, app.packs, app.cloudBackup) { app.today() },
                     app.dictionary,
                     ::withMic,
                     back,
@@ -134,7 +136,7 @@ class MainActivity : ComponentActivity() {
         Reminder(this).opened(intent.getIntExtra(Reminder.KIND, 0))
         val to = intent.getStringExtra(Reminder.ROUTE) ?: return
         val app = application as GuftaguApp
-        val known = when (to.substringBefore(':')) { "", "review", "progress", "clip" -> true; "talk" -> app.content.dialogues.any { "talk:${it.id}" == to }; else -> false }
+        val known = when (to.substringBefore(':')) { "", "review", "progress", "profile", "clip" -> true; "talk" -> app.content.dialogues.any { "talk:${it.id}" == to }; else -> false }
         if (known) asked = to
     }
 

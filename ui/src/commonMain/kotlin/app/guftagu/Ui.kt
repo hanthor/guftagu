@@ -29,6 +29,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.SpanStyle
@@ -379,7 +380,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
         Text(tr("No English"), style = MaterialTheme.typography.titleMedium)
         Quiet("No English and no roman letters anywhere")
     }
-    Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp))
+    Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp).testTag("no_english"))
 }
 
 /** Five labeled discrete stops along the Hindi–Urdu spectrum (0 = Pure Hindi .. 4 = Pure Urdu). */
@@ -494,7 +495,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
                         Column(Modifier.padding(16.dp)) {
                             Scripts(t, env.settings, big = false)
                             TextButton({ words = false; env.speaker.stop(); env.store.update { it.copy(teacher = false) } }, contentPadding = PaddingValues(0.dp)) { Text(tr("Turn the teacher off")) }
-                            Quiet("You can turn it back on in Progress.")
+                            Quiet("You can turn it back on in Profile.")
                         }
                     } }
                     if (!sideways) pinned(top)
@@ -544,7 +545,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     // A course installs a voice from Today. Without one, only a Bengali language has a place to, on Progress.
     if (env.speaker.silent) Quiet(when {
         env.course -> "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Today tab."
-        Voice.bengali(env.content.language.voices) -> "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Progress tab."
+        Voice.bengali(env.content.language.voices) -> "The voice didn't play. It may still be downloading: connect to the internet, or install it from the Profile tab."
         else -> "The voice didn't play. It may still be downloading: connect to the internet."
     })
 }

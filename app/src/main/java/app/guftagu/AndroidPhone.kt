@@ -34,7 +34,12 @@ import androidx.lifecycle.LifecycleEventObserver
 val FONTS = Fonts(FontFamily(Font(R.font.noto_nastaliq)), FontFamily(Font(R.font.mukta), Font(R.font.mukta_bold, FontWeight.Bold)))
 
 /** Android's file pickers, share sheet and settings, for the shared screens. [context] is the activity they open from. */
-class AndroidPhone(private val context: Context, private val packs: Packs) : Phone {
+class AndroidPhone(
+    private val context: Context,
+    private val packs: Packs,
+    private val cloudBackup: AndroidCloudBackup? = null,
+    private val today: () -> Long = ::deviceDay,
+) : Phone {
     @Composable override fun saver(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit {
         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
             if (uri != null) done(runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text().encodeToByteArray()) } }.isSuccess)
@@ -155,4 +160,22 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
     @Composable override fun QrScanner(onScanned: (String) -> Unit, onCancel: () -> Unit, modifier: Modifier) {
         AndroidQrScanner(onScanned, onCancel, modifier)
     }
+
+    override val canLinkCloudBackup: Boolean get() = cloudBackup != null
+    override val linkedBackupName: String? get() = cloudBackup?.linkedName
+    override val lastCloudSyncDay: Long get() = cloudBackup?.lastSyncDay ?: 0L
+
+    @Composable override fun cloudLinker(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit {
+        val backup = cloudBackup ?: return { done(false) }
+        val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri != null) done(backup.link(uri, text(), today()))
+        }
+        return launcher::launch
+    }
+
+    override fun syncCloudBackup(text: String): Boolean = cloudBackup?.writeNow(text, today()) ?: false
+    override fun readCloudBackup(): String? = cloudBackup?.readLinked()
+    override fun unlinkCloudBackup() { cloudBackup?.unlink() }
+    override val cloudBackupHint: String get() = "Your progress stays on this device. Save or link a file in Google Drive or Files to back up and sync across devices — no account needed."
+    override val cloudLinkLabel: String get() = "Link Google Drive or cloud file"
 }

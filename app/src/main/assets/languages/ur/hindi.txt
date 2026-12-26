@@ -372,3 +372,7 @@ Your kept words in real lines | आपके सहेजे शब्द अस
 Across Hindi and Urdu | हिंदी और उर्दू में
 Everyday | आम बोलचाल
 By ear (no reading) | सुनकर (बिना पढ़े)
+Profile | प्रोफ़ाइल
+You can change all of this in Profile. | यह सब प्रोफ़ाइल में बदल सकते हैं।
+You can turn it back on in Profile. | आप इसे प्रोफ़ाइल में फिर से चालू कर सकते हैं।
+Waiting: new cards are turned off in Profile | अभी रुका है: प्रोफ़ाइल पेज में रोज़ के नए शब्द शून्य हैं

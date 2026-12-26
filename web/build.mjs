@@ -112,7 +112,7 @@ function page(file, path, title, about, heading = title) {
   writeFileSync(join(OUT, file), shell.replace('{preload}', preload).replace(/\{(\w+)\}/g, (_, k) => html(v[k])))
 }
 page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'Guftagu')
-page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Settings · Guftagu', ABOUT); page('words.html', '/words', 'My words · Guftagu', ABOUT); page('recall.html', '/recall', 'Recall · Guftagu', ABOUT)
+page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Profile · Guftagu', ABOUT); page('profile.html', '/profile', 'Profile · Guftagu', ABOUT); page('words.html', '/words', 'My words · Guftagu', ABOUT); page('recall.html', '/recall', 'Recall · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')

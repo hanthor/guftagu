@@ -166,14 +166,16 @@ function welcome(step = 0) {
   }
 }
 let fetching = null
+/** Has the Urdu and Hindi for the app's texts ready (even when English is the UI language, e.g. for word lookups). */
+async function allWords() { if (!web || words) return; await (fetching ??= Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).finally(() => { fetching = null })) }
 /** Has the Urdu and Hindi for the app's texts ready, if they're needed now. */
-async function tongues() { if (!web || words || app() === 'en') return; await (fetching ??= Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).finally(() => { fetching = null })) }
+async function tongues() { if (!web || words || app() === 'en') return; await allWords() }
 function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("Guftagu couldn't load.")), h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => location.reload(), 'main')) }
 
 // ---- Home.
 function home() {
   const n = web.next(), t = n.today, streak = web.streak(), heard = web.heard(), rows = n.ahead.filter(r => r.id !== t.id), online = navigator.onLine
-  const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
+  const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Profile') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
   const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length, review = recallCard()
   const reviewSlot = review || h('span', { class: 'hide' }), mineHome = here()
   if (!review && online && !web.hasPhrases() && (heard > 0 || kept > 0 || web.hasMemory())) {
@@ -1141,7 +1143,7 @@ function myWords() {
 }
 /** Asks about each phrase and word that's due. As in the app, one that's missed comes round again until it sticks. */
 async function recall() {
-  const mine = here(); await Promise.allSettled([loadPhrases(), loadTalks()]); if (mine !== here()) return
+  const mine = here(); await Promise.allSettled([loadPhrases(), loadTalks(), allWords()]); if (mine !== here()) return
   const queue = web.recall(), [time] = timed(), back = web.keptWords().length ? '/words' : '/'
   leave = time
   const done = () => history.state?.inside ? history.back() : go(back, true)
@@ -1225,7 +1227,7 @@ function sheet(w, line, from) {
   const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, h('div', { class: 'row' }, h('div', { class: 'grow' }, scripts(w, { big: true, en: false })), h('button', { type: 'button', class: 'icon', 'aria-label': tr('Send feedback'), onclick: () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) }) }, icon('feedback'))), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
     h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
-  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e, false, t => sheet(t, t, null))))
+  Promise.all([allWords().catch(() => {}), ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null)]).then(([, e]) => about.replaceChildren(meaning(w, line, e, false, t => sheet(t, t, null))))
   ask({ word: w.ur, known: web.known() }).then(found => {
     // First someone else, and offline only what can be played.
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
@@ -1553,16 +1555,23 @@ function you() {
   const save = () => download(new File([web.export()], 'guftagu-backup.json', { type: 'application/json' }))
   const saveCsv = () => download(new File([web.exportWordsCsv()], 'guftagu-words.csv', { type: 'text/csv;charset=utf-8' }))
   const kept = [...off.kept].filter(i => web.has(i)), size = kept.reduce((n, i) => n + web.row(i).bytes, 0), set = x => () => { web.show(x, !web.settings()[x]); again() }
-  page({ title: tr('Settings') },
-    h('section', { class: 'panel' }, h('h3', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? '')),
-    h('section', { class: 'panel' }, h('h3', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Phase %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
-      h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.listenOnly, onchange: e => { web.listenOnly(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Listening-only start')), h('br'), h('span', { class: 'quiet' }, tr('Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.'))))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
-    h('section', { class: 'panel' }, h('h3', {}, tr('How you speak of yourself')), me(() => {}), quiet('For what you say in conversations.')),
-    h('section', { class: 'panel' }, h('h3', {}, tr('Show the words in')), h('div', { class: 'row' }, chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), !s.only && chip(tr('Roman'), s.ro, set('ro'))),
+  const streak = web.streak(), heard = web.heard(), wordsKept = web.keptWords().length
+  const phaseRow = PHASES.find(([num]) => +num === s.phase)
+  page({ title: tr('Profile') },
+    h('section', { class: 'panel soft' },
+      h('h3', {}, tr('Your learning')),
+      h('p', {}, [tr('%d days in a row', streak), tr('%d heard', heard), tr('Kept: %d', wordsKept)].join(' · ')),
+      phaseRow && quiet('Phase %d: %s', +phaseRow[0], tr(phaseRow[1]))),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Learning path')), h('h4', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? ''),
+      h('h4', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Phase %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
+      h('h4', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Practice & voice')),
+      h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.listenOnly, onchange: e => { web.listenOnly(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Listening-only start')), h('br'), h('span', { class: 'quiet' }, tr('Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.')))),
+      h('h4', {}, tr('How you speak of yourself')), me(() => {}), quiet('Hindi and Urdu verbs change with who is speaking.')),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Reading & display')), h('h4', {}, tr('Show the words in')), h('div', { class: 'row' }, chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), !s.only && chip(tr('Roman'), s.ro, set('ro'))),
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.only, onchange: async e => { web.only(e.target.checked); await tongues().catch(() => {}); again() } }), h('span', {}, h('b', {}, tr('No English')), h('br'), h('span', { class: 'quiet' }, tr('No English and no roman letters anywhere'))))),
     off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
-    h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress is kept only in this browser, and clearing its data deletes it. The same file opens in the Android app, and the other way round.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
+    h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress stays on this device. Save or link a file in Google Drive, iCloud Drive, or Files to back up and sync across devices — no account needed.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),
       h('div', { class: 'row' }, button(tr('Save backup'), save, 'edge'), button(tr('Restore'), () => file.click(), 'edge'), button(tr('Export words'), saveCsv, 'edge')), file),
     h('section', { class: 'panel' }, h('h3', {}, tr('Send feedback')), quiet('Spot a typo, bad audio, or an idea? Tell us in a tap, with no account.'),
       queuedFeedbackCount() > 0 && quiet('Saved — will send when online.'),
@@ -2122,7 +2131,7 @@ function route() {
   else if (p === '/words') myWords()
   else if (p === '/recall') return recall()
   else if (p === '/all') { const old = new URLSearchParams(location.search).get('theme'); if (old) return go(`/theme/${old}`, true); all() }
-  else if (p === '/you') you()
+  else if (p === '/you' || p === '/profile') you()
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/together') return together()
@@ -2177,7 +2186,7 @@ else loaded.then(route, e => { console.error(e); broken() })
 loaded.then(() => {
   // Once the page is up: simpler wordings for meanings, and the pages themselves for offline use.
   const later = window.requestIdleCallback || (f => setTimeout(f, 1500))
-  later(() => { if (!words) Promise.all([reading(A.urdu), reading(A.hindi)]).then(([u, h]) => { web.tongues(u, h); words = true }).catch(() => {}) })
+  later(() => { if (!words && app() !== 'en') allWords().catch(() => {}) })
   if (!('serviceWorker' in navigator)) return
   let touched = false; addEventListener('pointerdown', () => { touched = true }, { once: true })
   navigator.serviceWorker.register('/sw.js').then(r => { if (r.waiting && navigator.serviceWorker.controller) { navigator.serviceWorker.addEventListener('controllerchange', () => { if (!touched) location.reload() }); r.waiting.postMessage('go') } }).catch(() => {})

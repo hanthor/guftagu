@@ -3534,3 +3534,31 @@ Optional topic bundles — open any theme whenever you need it. Today builds you
 Listening-only is on — speaking activities are optional. | صرف سننا چالو ہے — بولنے کی سرگرمیاں اختیاری ہیں۔ | सिर्फ़ सुनना चालू है — बोलने की गतिविधियाँ वैकल्पिक हैं।
 New in Phase %d | مرحلہ %d میں نیا | चरण %d में नया
 Keep using from Phases 1–%d | مرحلہ 1–%d کی جاری سرگرمیاں | चरण 1–%d की जारी गतिविधियाँ
+Profile | پروفائل | प्रोफ़ाइल
+You can change all of this in Profile. | یہ سب پروفائل میں بدل سکتے ہیں۔ | यह सब प्रोफ़ाइल में बदल सकते हैं।
+You can turn it back on in Profile. | آپ اسے پروفائل میں پھر سے چالو کر سکتے ہیں۔ | आप इसे प्रोफ़ाइल में फिर से चालू कर सकते हैं।
+The voice didn't play. It may still be downloading: connect to the internet, or install it from the Profile tab. | آواز نہیں چلی۔ شاید ابھی ڈاؤن لوڈ ہو رہی ہے۔ انٹرنیٹ جوڑیے یا پروفائل والے صفحے سے آواز ڈالیے۔ | आवाज़ नहीं चली। शायद अभी डाउनलोड हो रही है। इंटरनेट जोड़िए या प्रोफ़ाइल वाले सफ़हे से आवाज़ डालिए।
+Kept. New cards are turned off in Profile, so it waits there until you turn them on. | رکھ لیا۔ نئے کارڈ پروفائل میں بند ہیں، اس لیے یہ آپ کے انہیں چالو کرنے تک انتظار کرے گا۔ | रख लिया। नए कार्ड प्रोफ़ाइल में बंद हैं, इसलिए यह आपके उन्हें चालू करने तक इंतज़ार करेगा।
+Waiting: new cards are turned off in Profile | ابھی رکا ہے: پروفائل میں روز کے نئے لفظ صفر ہیں | अभी रुका है: प्रोफ़ाइल में रोज़ के नए शब्द शून्य हैं
+Your learning | آپ کی تعلیم | आपकी पढ़ाई
+Learning path | سیکھنے کا راستہ | सीखने का रास्ता
+Practice & voice | مشق اور آواز | अभ्यास और आवाज़
+Reading & display | پڑھنا اور دکھانا | पढ़ना और दिखाना
+Content & backup | مواد اور بیک اپ | सामग्री और बैकअप
+Feedback & about | رائے اور تعارف | सुझाव और परिचय
+Hindi and Urdu verbs change with who is speaking. | ہندی اور اردو کے فعل بولنے والے کے حساب سے بدلتے ہیں۔ | हिंदी और उर्दू की क्रियाएँ बोलने वाले के हिसाब से बदलती हैं।
+%d installed | %d شامل | %d इंस्टॉल
+Your progress stays on this device. Save or link a file in Google Drive, iCloud Drive, or Files to back up and sync across devices — no account needed. | آپ کی پیشرفت اسی فون پر رہتی ہے۔ گوگل ڈرائیو، آئی کلاؤڈ ڈرائیو یا فائلوں میں بیک اپ محفوظ کریں یا جوڑیں، کسی اکاؤنٹ کے بغیر۔ | आपकी प्रगति इसी फ़ोन पर रहती है। गूगल ड्राइव, आईक्लाउड ड्राइव या फ़ाइलों में बैकअप सहेजें या जोड़ें — किसी खाते की ज़रूरत नहीं।
+Link Google Drive or cloud file | گوگل ڈرائیو یا کلاؤڈ فائل جوڑیں | गूगल ड्राइव या क्लाउड फ़ाइल जोड़ें
+Linked cloud backup | جڑا ہوا کلاؤڈ بیک اپ | जुड़ा हुआ क्लाउड बैकअप
+Sync now | ابھی ہم آہنگ کریں | अभी सिंक करें
+Restore from cloud | کلاؤڈ سے بحال کریں | क्लाउड से वापस लाएँ
+Unlink | جوڑ ہٹائیں | लिंक हटाएँ
+Cloud backup linked and synced. | کلاؤڈ بیک اپ جڑ گیا اور محفوظ ہو گیا۔ | क्लाउड बैकअप जुड़ गया और सिंक हो गया।
+Couldn't link that file. Try Google Drive or another folder. | وہ فائل نہ جڑ سکی۔ گوگل ڈرائیو یا کوئی اور فولڈر آزمائیں۔ | वह फ़ाइल नहीं जुड़ सकी। गूगल ड्राइव या कोई दूसरा फ़ोल्डर आज़माएँ।
+Cloud backup synced. | کلاؤڈ بیک اپ محفوظ ہو گیا۔ | क्लाउड बैकअप सिंक हो गया।
+Couldn't sync that file. Try linking it again. | اس فائل میں محفوظ نہ ہو سکا۔ اسے دوبارہ جوڑ کر دیکھیں۔ | उस फ़ाइल में सिंक नहीं हो सका। इसे फिर से जोड़कर देखें।
+Cloud backup unlinked. | کلاؤڈ بیک اپ کا جوڑ ہٹ گیا۔ | क्लाउड बैकअप का लिंक हट गया।
+Your progress stays on this device. Save a backup file to your cloud drive or Files to move across devices — no account needed. | آپ کی پیشرفت اسی فون پر رہتی ہے۔ دوسرے فون پر لے جانے کے لیے کلاؤڈ ڈرائیو یا فائلوں میں بیک اپ محفوظ کریں، کسی اکاؤنٹ کے بغیر۔ | आपकी प्रगति इसी फ़ोन पर रहती है। दूसरे फ़ोन पर ले जाने के लिए क्लाउड ड्राइव या फ़ाइलों में बैकअप सहेजें — किसी खाते की ज़रूरत नहीं।
+Your progress stays on this device. Save or link a file in Google Drive or Files to back up and sync across devices — no account needed. | آپ کی پیشرفت اسی فون پر رہتی ہے۔ گوگل ڈرائیو یا فائلوں میں بیک اپ محفوظ کریں یا جوڑیں، کسی اکاؤنٹ کے بغیر۔ | आपकी प्रगति इसी फ़ोन पर रहती है। गूगल ड्राइव या फ़ाइलों में बैकअप सहेजें या जोड़ें — किसी खाते की ज़रूरत नहीं।
+Link cloud backup file | کلاؤڈ بیک اپ فائل جوڑیں | क्लाउड बैकअप फ़ाइल जोड़ें

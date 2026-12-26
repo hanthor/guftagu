@@ -183,14 +183,14 @@ class UrduOnlyTest {
     @Test fun speakingAndProgress() {
         tap("Library"); tap("Speaking"); tapText(app.content.topics[0].line.hi); look("topic"); back(); back()
         tap("Phrases"); tap(app.content.decks[1].title); look("deck"); back(); back()
-        tap("Progress"); look("progress")
+        tap("Profile"); look("progress")
         tap("Reminders"); look("nudges-off"); tap("Turn on the usual set"); look("nudges"); tap("Sun"); look("nudges-end"); back()
         ui.onAllNodesWithText(ur("Restore"), substring = true).onFirst().performScrollTo(); look("progress-end")
         // Without Devanagari the app itself switches to Urdu script.
         tapText("देवनागरी"); devanagari = false; look("progress-urdu")
         tap("Today"); look("today-urdu"); tap("Library"); tap("Real voices"); look("library-urdu"); tap("And then what happened"); tap("Mastering fear"); look("clip-urdu"); back(); back(); back()
-        tap("Progress"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
-        ui.onAllNodes(isToggleable() and !hasText("देवनागरी") and !hasText("نستعلیق"))[0].performScrollTo().performClick()
+        tap("Profile"); tap("Urdu"); assertTrue("one script stays on", app.store.settings.showUr)
+        ui.onNodeWithTag("no_english").performScrollTo().performClick()
         assertFalse(app.store.settings.urduOnly); assertTrue("English is back", ui.onAllNodesWithText("Settings").fetchSemanticsNodes().isNotEmpty())
     }
 

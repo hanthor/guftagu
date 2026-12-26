@@ -152,6 +152,36 @@ class SharedScreensTest {
         phone.file = null; tap("Restore"); onNodeWithText("Couldn't open that file.").assertExists()
     }
 
+    @Test fun `a cloud backup file can be linked, synced, restored and unlinked`() = runComposeUiTest {
+        phone.canLinkCloudBackup = true
+        show { ProfileTab(env, Modifier) {} }
+        tap("Link cloud backup file")
+        onNodeWithText("Cloud backup linked and synced.").assertExists()
+        assertEquals("guftagu-backup.json", phone.linkedBackupName)
+        store.update { it.copy(newPerDay = 20) }
+        tap("Sync now")
+        onNodeWithText("Cloud backup synced.").assertExists()
+        assertTrue(phone.cloudText!!.contains("\"new\":20"))
+        store.update { it.copy(newPerDay = 4) }
+        tap("Restore from cloud")
+        tap("Replace")
+        onNodeWithText("Backup restored.").assertExists()
+        assertEquals(20, store.settings.newPerDay)
+        tap("Unlink")
+        onNodeWithText("Cloud backup unlinked.").assertExists()
+        assertNull(phone.linkedBackupName)
+    }
+
+    @Test fun `inline interests can be edited directly in Profile`() = runComposeUiTest {
+        packs.label("# version 1\np1 | food | Chai | چائے | चाय\n")
+        show { ProfileTab(env, Modifier) {} }
+        onNodeWithText("What do you like to talk about?").performScrollTo()
+        tap("Food · 1")
+        assertTrue("Food" in store.settings.interests)
+        tap("Food · 1")
+        assertFalse("Food" in store.settings.interests)
+    }
+
     /** Every text on Today and Progress, where the help with voices stands. */
     private fun shown(tongue: Tongue): List<String> = listOf<@Composable () -> Unit>({ Today(env, Modifier) {} }, { ProgressTab(env, Modifier) {} }).flatMap { screen ->
         var texts = emptyList<String>()

@@ -21,6 +21,24 @@ internal class FakePhone : Phone {
     override var voiceHelp = super.voiceHelp; override var voiceButton = super.voiceButton
     override fun installVoice() {}
     override fun remind() { reminded++ }
+    override var canLinkCloudBackup = false
+    var cloudName by mutableStateOf<String?>(null)
+    var cloudDay by mutableLongStateOf(0L)
+    var cloudText: String? = null
+    var cloudOk = true
+    override val linkedBackupName: String? get() = cloudName
+    override val lastCloudSyncDay: Long get() = cloudDay
+    @Composable override fun cloudLinker(text: () -> String, done: (Boolean) -> Unit): (String) -> Unit = { n ->
+        if (cloudOk) { cloudName = n; cloudText = text(); cloudDay = 20810L }
+        done(cloudOk)
+    }
+    override fun syncCloudBackup(text: String): Boolean {
+        if (!cloudOk || cloudName == null) return false
+        cloudText = text; cloudDay = 20810L
+        return true
+    }
+    override fun readCloudBackup(): String? = cloudText
+    override fun unlinkCloudBackup() { cloudName = null; cloudDay = 0L }
 }
 internal object Mute : Speaking {
     override val voice = Voice.NONE; override val playing = -1; override val at = null; override val silent = false; override val available = false; override val audible = false
