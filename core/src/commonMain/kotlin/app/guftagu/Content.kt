@@ -152,6 +152,10 @@ class Content(read: (String) -> String) {
     fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
     /** Four-panel wordless everyday situations for solo listening and sequencing. */
     val strips by lazy { SoloStrip.readAll(tryTaught("strips.txt")) }
+    /** Unified content metadata manifest (single source of truth shared with ramp_audit.py). */
+    val metadata: ContentMetadata = ContentMetadata.parse(tryTaught("metadata.txt"))
+    fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
+    fun previewOf(story: Story): String = (metadata.of("story", story.id) ?: metadata.of("tale", story.id))?.preview.orEmpty()
     /** The Library's drawings. */
     val art by lazy { Art(read("art.txt")) }
 

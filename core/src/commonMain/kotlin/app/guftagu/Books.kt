@@ -64,7 +64,7 @@ data class Watch(val level: Int, val video: String, val length: String, val titl
             Content.cells(l).let { Watch(it[0].toInt(), it[1], it[2], it[3], it[4], it.getOrNull(5)?.ifBlank { "hi" } ?: "hi") }
         }
         /** The one to go on with at [phase] (or legacy [level]) and [spectrum]: the first matching not yet watched, else fallback. */
-        fun next(all: List<Watch>, finished: Map<String, Long>, level: Int, phase: Int = 0, spectrum: Int = 2): Watch {
+        fun next(all: List<Watch>, finished: Map<String, Long>, level: Int, phase: Int = 0, spectrum: Int = 2, meta: ContentMetadata = ContentMetadata.EMPTY): Watch {
             val target = when {
                 phase in 1..3 -> phase
                 phase >= 4 -> 3
@@ -72,9 +72,9 @@ data class Watch(val level: Int, val video: String, val length: String, val titl
                 level == 2 -> 2
                 else -> 3
             }
-            val byPhase = all.filter { Curriculum.watchPhase(it) == target }
-            val byBoth = byPhase.filter { spectrum in Curriculum.watchRegister(it) }
-            val byReg = all.filter { spectrum in Curriculum.watchRegister(it) }
+            val byPhase = all.filter { Curriculum.watchPhase(it, meta) == target }
+            val byBoth = byPhase.filter { spectrum in Curriculum.watchRegister(it, meta) }
+            val byReg = all.filter { spectrum in Curriculum.watchRegister(it, meta) }
             return byBoth.firstOrNull { "watch:${it.video}" !in finished }
                 ?: byPhase.firstOrNull { "watch:${it.video}" !in finished }
                 ?: byReg.firstOrNull { "watch:${it.video}" !in finished }
