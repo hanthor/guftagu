@@ -21,6 +21,7 @@ shows: veena sitaar
 # city | Out in the city | Get around the city and describe what you see
 phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28
 clips: cinema
+talk: cab_delivery
 story: bhool
 speak: 5
 topics: Booking a cab, My district, Describing pictures
@@ -35,7 +36,7 @@ topics: Cooking, Ordering food
 # bazaar | In the bazaar | Haggle, question quality and discuss what things are worth
 phrases: s02 s03 s09 g05 g21 g25 m08 m11 m12 m14 m17 o06
 clips: dastkari
-talk: bazaar
+talk: bazaar upi_shop
 story: birbal
 topics: Things people bought, Art and craft
 shows: qalai
@@ -53,7 +54,7 @@ topics: Daily life, Work
 shows: jyoti
 # friends | Hearts and quarrels | Say what you feel, apologise and make up
 phrases: f02 f03 f04 f05 f06 f07 f10 f15 f16 g02 m06 m10 m13 m16 m18
-talk: dost
+talk: dost office_flat
 speak: 1
 speak: 11
 shows: humtv hyderabadi

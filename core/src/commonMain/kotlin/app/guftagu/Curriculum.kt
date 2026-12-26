@@ -117,12 +117,12 @@ object Curriculum {
 
     private val DIALOGUE_IDS = setOf(
         "makaan", "bazaar", "train", "doctor", "mehmaan", "dost", "rukhsat",
-        "chai_shop", "parichay", "tyohar",
+        "chai_shop", "parichay", "tyohar", "upi_shop", "cab_delivery", "office_flat",
     )
 
     fun dialoguePhase(id: String): Int = when (id) {
-        "chai_shop", "parichay" -> 2
-        "makaan", "bazaar", "train", "doctor" -> 3
+        "chai_shop", "parichay", "upi_shop" -> 2
+        "makaan", "bazaar", "train", "doctor", "cab_delivery", "office_flat" -> 3
         "mehmaan", "dost", "rukhsat", "tyohar" -> 4
         else -> 3
     }
@@ -155,8 +155,8 @@ object Curriculum {
     }
 
     fun realPhase(kind: String, id: String): Int = when (kind) {
-        "form" -> 3
-        "talk" -> if (id in setOf("greet", "on", "again")) 3 else 4
+        "form" -> if (id == "mereko") 4 else 3
+        "talk" -> if (id in setOf("greet", "on", "again", "you")) 3 else 4
         "say" -> 4
         else -> 4
     }

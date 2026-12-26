@@ -55,6 +55,7 @@ class BookTest {
     }
 
     @Test fun aWholeBook() {
+        app.store.update { it.withSpectrum(3) }
         val b = app.content.books[0]
         tap("Library"); tap("Stories"); assertTrue(has("Picture books, the easiest first")); shot("shelf"); tap(b.title)
         fun plays(l: Leaf) = ui.activity.env.clips.on(b.clip, l.start)

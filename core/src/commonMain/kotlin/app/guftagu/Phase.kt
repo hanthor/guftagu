@@ -115,3 +115,21 @@ enum class Spectrum(
         }
     }
 }
+
+/**
+ * Regional variety focus orthogonal to [Spectrum] (register/script).
+ * Maps cleanly onto [Settings.place] so learners can focus on Lucknowi, Pakistani Urdu,
+ * Delhi, Mumbai, Hyderabad, or shared Hindustani without hiding the Library (Rule R4).
+ */
+enum class Variety(val place: String, val label: String, val greeting: String, val pakistanFirst: Boolean = false) {
+    ANYWHERE("", "Anywhere", "Namaste!"),
+    LUCKNOW("Lucknow", "Lucknow", "Aadaab!"),
+    PAKISTAN("Pakistan", "Pakistan", "Assalaam-o-Alaikum!", pakistanFirst = true),
+    DELHI("Delhi", "Delhi", "Namaste!"),
+    MUMBAI("Mumbai", "Mumbai", "Namaste!"),
+    HYDERABAD("Hyderabad", "Hyderabad", "Aadaab!");
+
+    companion object {
+        fun ofPlace(place: String): Variety = entries.find { it.place.equals(place, ignoreCase = true) } ?: ANYWHERE
+    }
+}

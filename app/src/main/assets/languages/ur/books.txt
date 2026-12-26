@@ -6,8 +6,10 @@
 = 9.02 | 11.04 | 04+ | میری بہن سو رہی ہے۔ | मेरी बहन सो रही है। | meri behen so rahi hai. | My sister is asleep.
 = 11.54 | 13.90 | 05 | میں کس کو پڑھ کے سنا سکتا ہوں؟ | मैं किसको पढ़ के सुना सकता हूँ? | main kis ko padh ke suna sakta hoon? | Who can I read to?
 = 14.40 | 17.16 | 06+ | میری والدہ اور نانی مصروف ہیں۔ | मेरी वालिदा और नानी मसरूफ़ हैं। | meri waalida aur naani masroof hain. | My mother and grandmother are busy.
+~ میری ماں اور نانی کام میں بزی ہیں۔ | मेरी माँ और नानी काम में बिज़ी हैं। | meri maan aur naani kaam mein busy hain. | My mother and grandmother are busy.
 = 17.66 | 20.18 | 07 | میں کس کو پڑھ کے سنا سکتا ہوں؟ | मैं किसको पढ़ के सुना सकता हूँ? | main kis ko padh ke suna sakta hoon? | Who can I read to?
 = 20.68 | 23.42 | 08+ | میرے والد اور دادا مصروف ہیں۔ | मेरे वालिद और दादा मसरूफ़ हैं। | mere waalid aur daada masroof hain. | My father and grandfather are busy.
+~ میرے پاپا اور دادا کام میں بزی ہیں۔ | मेरे पापा और दादा काम में बिज़ी हैं। | mere papa aur daada kaam mein busy hain. | My father and grandfather are busy.
 = 23.92 | 29.38 | 09 | میں کس کو پڑھ کے سنا سکتا ہوں؟ میں اپنے آپ کو پڑھ کے سنا سکتا ہوں! | मैं किसको पढ़ के सुना सकता हूँ? मैं अपने आप को पढ़ के सुना सकता हूँ! | main kis ko padh ke suna sakta hoon? main apne aap ko padh ke suna sakta hoon! | Who can I read to? I can read to myself!
 # count | 0327 | Counting animals | جانوروں کو گننا | One to nine, at the water
 @ Zanele Buthelezi, Thembani Dladla, Clare Verbeek | Rob Owen | CC BY 3.0 | https://www.africanstorybook.org/reader.php?id=9671
@@ -15,6 +17,7 @@
 = 2.50 | 5.00 | 02+ | ایک ہاتھی پانی پینے جا رہا ہے۔ | एक हाथी पानी पीने जा रहा है। | ek haathi paani peene ja raha hai. | One elephant is going to drink water.
 = 5.50 | 8.12 | 03+ | دو زرافے پانی پینے جا رہے ہیں۔ | दो ज़राफ़े पानी पीने जा रहे हैं। | do zaraafe paani peene ja rahe hain. | Two giraffes are going to drink water.
 = 8.62 | 12.38 | 04+ | تین بھینسیں اور چار پرندے بھی پانی پینے جا رہے ہیں۔ | तीन भैंसें और चार परिंदे भी पानी पीने जा रहे हैं। | teen bhainsen aur chaar parinde bhi paani peene ja rahe hain. | Three buffaloes and four birds are going to drink water too.
+~ تین بھینسیں اور چار چڑیاں بھی پانی پینے جا رہی ہیں۔ | तीन भैंसें और चार चिड़ियाँ भी पानी पीने जा रही हैं। | teen bhainsen aur chaar chidiyaan bhi paani peene ja rahi hain. | Three buffaloes and four birds are going to drink water too.
 = 12.88 | 17.30 | 05+ | پانچ ایمپالے اور چھ جنگی سور پانی پینے جا رہے ہیں۔ | पाँच इम्पाले और छह जंगी सूअर पानी पीने जा रहे हैं। | paanch impaale aur chhe jangi sooar paani peene ja rahe hain. | Five impalas and six warthogs are going to drink water.
 = 17.80 | 20.56 | 06+ | سات زیبرہ بھی پانی کی طرف دوڑ رہے ہیں۔ | सात ज़ेबरा भी पानी की तरफ़ दौड़ रहे हैं। | saat zebra bhi paani ki taraf daud rahe hain. | Seven zebras are running towards the water too.
 = 21.06 | 24.52 | 07+ | آٹھ مینڈک اور نو مچھلیاں پانی میں تیر رہی ہیں۔ | आठ मेंढक और नौ मछलियाँ पानी में तैर रही हैं। | aath mendhak aur nau machhliyaan paani mein tair rahi hain. | Eight frogs and nine fish are swimming in the water.
@@ -27,6 +30,7 @@
 = 3.90 | 5.42 | 03 | آگ جلتی ہے۔ | आग जलती है। | aag jalti hai. | Fire burns.
 = 5.92 | 7.44 | 04+ | کھانا پکتا ہے۔ | खाना पकता है। | khaana pakta hai. | Food cooks.
 = 7.94 | 9.92 | 05+ | آگ حرارت دیتی ہے۔ | आग हरारत देती है। | aag haraarat deti hai. | Fire gives warmth.
+~ آگ گرمی دیتی ہے۔ | आग गर्मी देती है। | aag garmi deti hai. | Fire gives warmth.
 = 10.42 | 12.54 | 06+ | آگ روشنی دیتی ہے۔ | आग रौशनी देती है। | aag raushni deti hai. | Fire gives light.
 = 13.04 | 14.98 | 07 | دیکھو، آگ! | देखो, आग! | dekho, aag! | Look, fire!
 = 15.48 | 17.28 | 08 | آگ خوبصورت ہے۔ | आग ख़ूबसूरत है। | aag khoobsoorat hai. | Fire is beautiful.
@@ -113,6 +117,7 @@
 = 0.00 | 2.02 | 12 | موم کے بچے | मोम के बच्चे | mom ke bachche | Children of wax
 = 2.52 | 6.12 | 02+ | ایک دفعہ کا ذکر ہے کہ ایک خوشگوار خاندان تھا۔ | एक दफ़ा का ज़िक्र है कि एक ख़ुशगवार ख़ानदान था। | ek dafa ka zikr hai ke ek khushgawaar khaandaan tha. | Once upon a time there was a happy family.
 = 6.62 | 13.62 | 03+ | وہ کبھی ایک دوسرے سے نہیں لڑے۔ اُنہوں نے اپنے والدین کی مدد کی، گھر میں اور کھیت میں۔ | वे कभी एक दूसरे से नहीं लड़े। उन्होंने अपने वालिदैन की मदद की, घर में और खेत में। | woh kabhi ek doosre se nahin lade. unhon ne apne waalidain ki madad ki, ghar mein aur khet mein. | They never fought with each other. They helped their parents, at home and in the field.
+~ وہ کبھی ایک دوسرے سے نہیں لڑے۔ انہوں نے اپنے ماں باپ کی مدد کی، گھر میں اور کھیت میں۔ | वे कभी एक दूसरे से नहीं लड़े। उन्होंने अपने माँ-बाप की मदद की, घर में और खेत में। | woh kabhi ek doosre se nahin lade. unhon ne apne maan-baap ki madad ki, ghar mein aur khet mein. | They never fought with each other. They helped their parents, at home and in the field.
 = 14.12 | 17.02 | 04+ | لیکن اُنہیں آگ کے قریب جانا منع تھا۔ | लेकिन उन्हें आग के क़रीब जाना मना था। | lekin unhen aag ke qareeb jaana mana tha. | But they weren't allowed to go near a fire.
 = 17.52 | 22.82 | 05 | اُنہیں اپنا سارا کام رات میں مکمل کرنا تھا۔ کیونکہ وہ موم کے بنے تھے۔ | उन्हें अपना सारा काम रात में मुकम्मल करना था। क्योंकि वे मोम के बने थे। | unhen apna saara kaam raat mein mukammal karna tha. kyonke woh mom ke bane the. | They had to finish all their work at night, because they were made of wax.
 = 23.32 | 28.44 | 06 | لیکن اُن میں سے ایک لڑکے کی دلی خواہش تھی کہ وہ سورج کی روشنی میں جائے۔ | लेकिन उनमें से एक लड़के की दिली ख़्वाहिश थी कि वह सूरज की रौशनी में जाए। | lekin un mein se ek ladke ki dili khwaahish thi ke woh sooraj ki raushni mein jaae. | But one of the boys longed to go out in the sunlight.
@@ -120,7 +125,9 @@
 = 35.18 | 40.10 | 08+ | لیکن بہت دیر ہو چکی تھی۔ وہ گرم سورج میں پگھل چکا تھا۔ | लेकिन बहुत देर हो चुकी थी। वह गर्म सूरज में पिघल चुका था। | lekin bahut der ho chuki thi. woh garm sooraj mein pighal chuka tha. | But it was too late. He had melted in the hot sun.
 = 40.60 | 44.84 | 09 | موم کے بچے اپنے بھائی کو پگھلتا دیکھ کر بہت اُداس ہوئے۔ | मोम के बच्चे अपने भाई को पिघलता देखकर बहुत उदास हुए। | mom ke bachche apne bhaai ko pighalta dekh kar bahut udaas hue. | The wax children were very sad to see their brother melt.
 = 45.34 | 52.20 | 10+ | لیکن اُنہوں نے ایک منصوبہ بنایا۔ اُنہوں نے پگھلے موم کو ایک پرندے کی شکل دے دی۔ | लेकिन उन्होंने एक मंसूबा बनाया। उन्होंने पिघले मोम को एक परिंदे की शक्ल दे दी। | lekin unhon ne ek mansooba banaaya. unhon ne pighle mom ko ek parinde ki shakl de di. | But they made a plan. They shaped the melted wax into a bird.
+~ لیکن انہوں نے ایک ترکیب سوچی۔ انہوں نے پگھلے موم سے ایک چڑیا بنا دی۔ | लेकिन उन्होंने एक तरकीब सोची। उन्होंने पिघले मोम से एक चिड़िया बना दी। | lekin unhon ne ek tarkeeb sochi. unhon ne pighle mom se ek chidiya bana di. | But they made a plan. They shaped the melted wax into a bird.
 = 52.70 | 56.28 | 11+ | وہ اپنے پرندے بھائی کو پہاڑ کی چوٹی پر لے گئے۔ | वे अपने परिंदे भाई को पहाड़ की चोटी पर ले गए। | woh apne parinde bhaai ko pahaad ki choti par le gae. | They took their bird brother to the top of a mountain.
+~ وہ اپنے چڑیا بھائی کو پہاڑ کی چوٹی پر لے گئے۔ | वे अपने चिड़िया भाई को पहाड़ की चोटी पर ले गए। | woh apne chidiya bhaai ko pahaad ki choti par le gae. | They took their bird brother to the top of a mountain.
 = 56.78 | 61.76 | 12 | اور جیسے ہی سورج چڑھا، وہ صبح کی روشنی میں گانا گاتے ہوئے اُڑ گیا۔ | और जैसे ही सूरज चढ़ा, वह सुबह की रौशनी में गाना गाते हुए उड़ गया। | aur jaise hi sooraj chadha, woh subah ki raushni mein gaana gaate hue ud gaya. | And as the sun rose, he flew away singing in the morning light.
 # hippo | 0111 | Why hippos have no hair | دریائی گھوڑوں کے بال کیوں نہیں ہوتے؟ | Rabbit is angry, and asks Fire for help
 @ Basilio Gimo, David Ker | Carol Liddiment | CC BY 3.0 | https://www.africanstorybook.org/reader.php?id=6160

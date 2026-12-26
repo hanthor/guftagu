@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
 
 SHARED_VOICES = {'order', 'khana', 'machhli', 'chulha', 'pani', 'pahaad', 'sehat'}
-DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar'}
+DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat'}
 PUNCT_DROP = set('۔،؟')
 
 SUBPHASES = ['1A', '1B', '2A', '2B', '2C', '3A', '3B', '3C', '4', '5', '6']
@@ -942,6 +942,33 @@ def run_lints(ctx):
             if p1_pat.search(line):
                 add_lint('L13_P1_NO_HOURS_OR_FLUENCY_PROMISE', 'error', 'all', f'{fn}:{idx}',
                          f"Rule P1 violation candidate in {fn}:{idx}: '{line.strip()[:80]}'")
+
+    # L14: Devanagari / Roman lexical alignment (flags high-Hindi words paired with Urdu Roman)
+    hi_ro_splits = (
+        ('यात्री', 'musaafir'), ('व्यक्ति', 'shakhs'), ('धन्यवाद', 'shukriya'),
+        ('वाक्य', 'juml'), ('परिचय', 'taaruf'), ('कहानी', 'qiss'),
+        ('सहमत', 'muttafiq'), ('अनुरोध', 'darkhwaast'), ('समय', 'waqt'),
+        ('रसोई', 'baawarchi'), ('माफ़ी', 'maazarat'), ('दोष', 'qusoor'),
+        ('शब्द', 'lafz'), ('प्रतीक्षा', 'intezaar'), ('मित्र', 'dost'),
+        ('कठिन', 'mushkil'), ('पुस्तक', 'kitaab'), ('सहायता', 'madad'),
+        ('आवश्यक', 'zaroor'), ('उचित', 'munaasib'), ('भेंट', 'mulaaqaat'),
+        ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
+        ('क्रिया', 'fel'),
+    )
+    for fn in ('strips.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
+        txt = read_optional(fn) or ''
+        for idx, line in enumerate(txt.splitlines(), 1):
+            if '|' not in line or line.startswith('#') or line.startswith('@'):
+                continue
+            parts = [c.strip() for c in line.split('|')]
+            for i in range(len(parts) - 2):
+                hi_col, ro_col = parts[i + 1], parts[i + 2].lower()
+                if any('\u0900' <= ch <= '\u097f' for ch in hi_col) and any('a' <= ch <= 'z' for ch in ro_col):
+                    diffs = [f'{h}!={r}' for h, r in hi_ro_splits if h in hi_col and r in ro_col]
+                    if diffs:
+                        add_lint('L14_SCRIPT_ROMAN_SPLIT', 'error', 'all', f'{fn}:{idx}',
+                                 f"Devanagari/Roman lexical split in {fn}:{idx} ({', '.join(diffs)})")
+                    break
 
     return lints
 
