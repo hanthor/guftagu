@@ -94,3 +94,14 @@ def test_the_recordings_check_can_be_run_as_written():
     how = section('For whoever corrects or removes a line')
     for said in ('pack zips', 'absolute path', '"*LearnerTest.twoMonths"', '"*RealLinesTest"', '`installed`', '--rerun', 'Devanagari'):
         assert said in how, said
+
+
+def test_the_lines_on_who_is_speaking_to_whom_are_to_be_heard():
+    sheet = c.sheet()
+    assert '(set `you`)' in sheet
+    for id in ('hum', 'mereko'):
+        assert f'(set `{id}`)' in sheet, id
+        lines = texts('real.txt', '=', f'# form | {id}')
+        assert len(lines) >= 9, id
+        for ur in lines:
+            assert f"- Urdu: {ur.replace('[', '').replace(']', '')}\n" in sheet, ur

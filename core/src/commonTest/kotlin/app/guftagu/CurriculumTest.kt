@@ -44,6 +44,7 @@ class CurriculumTest {
         content.real.talk.forEach { assertTrue(Curriculum.realPhase("talk", it.id) in 3..4) }
         content.real.forms.forEach { assertTrue(Curriculum.realPhase("form", it.id) in 3..4) }
         content.real.proverbs.forEach { assertTrue(Curriculum.realPhase("say", it.id) in 4..5) }
+        assertEquals(3, Curriculum.realPhase("talk", "you")); assertEquals(3, Curriculum.realPhase("form", "hum")); assertEquals(4, Curriculum.realPhase("form", "mereko"))
         content.topics.indices.forEach { i -> assertTrue(Curriculum.topicPhase(i) in 3..4) }
         content.shows.forEach { w ->
             assertTrue(Curriculum.showPhase(w.id) in 4..6, "show:${w.id}")
