@@ -88,6 +88,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadBridge(file: String) = content.bridge(file)
     fun hasSilentVideos() = content.silentVideos.isNotEmpty()
     fun loadSilentVideos(file: String) = content.silentVideos(file)
+    fun hasLifePrompts() = content.lifePrompts.isNotEmpty()
+    fun loadLifePrompts(file: String) = content.lifePrompts(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()
@@ -107,6 +109,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun stories() = content.stories.data { card(it) }
     /** Phase 3A universally known bridge stories. */
     fun bridge() = content.bridge.data { card(it) }
+    /** Phase 2C sketch-anchored life-story prompts. */
+    fun lifePrompts(): Array<Any?> = content.lifePrompts.data { p ->
+        json("id" to p.id, "mode" to p.mode.wire, "title" to tongue.say(p.title), "line" to p.line.data(), "cues" to p.cues.data { it.data() })
+    }
     /** Phase 3A CC-BY wordless animated shorts. */
     fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
         json("id" to v.id, "video" to v.video, "title" to tongue.say(v.title), "length" to v.length, "credit" to v.credit, "sub" to tongue.say(v.sub), "done" to ("silent:${v.id}" in store.finished))

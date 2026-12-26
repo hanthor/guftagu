@@ -197,6 +197,7 @@ function home() {
     h('a', { class: 'card', href: '/si' }, h('b', {}, tr('Listen and point')), h('span', { class: 'quiet' }, tr('Hear a sentence and tap the matching picture before seeing the words'))),
     h('a', { class: 'card', href: '/partner' }, h('b', {}, tr('Half the facts each')), h('span', { class: 'quiet' }, tr('Each person sees half the facts on their own screen'))),
     h('a', { class: 'card', href: '/studio' }, h('b', {}, tr('Private recording studio')), h('span', { class: 'quiet' }, tr('Record or import local stories with word clips, kept only in this browser'))),
+    h('a', { class: 'card', href: '/sketches' }, h('b', {}, tr('Sketch a life story')), h('span', { class: 'quiet' }, tr('Draw scenes, boxes, or a quick map while recording a personal story'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -497,13 +498,14 @@ function recorder(signal) {
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
 const loadStories = () => web.hasStories() ? null : storiesLoading ??= reading(A.stories).then(t => web.loadStories(t)).finally(() => { storiesLoading = null })
 const loadBridge = () => web.hasBridge() ? null : bridgeLoading ??= reading(A.bridge).then(t => web.loadBridge(t)).finally(() => { bridgeLoading = null })
 const loadSilentVideos = () => web.hasSilentVideos() ? null : silentLoading ??= reading(A.silent_videos).then(t => web.loadSilentVideos(t)).finally(() => { silentLoading = null })
+const loadLifePrompts = () => web.hasLifePrompts() ? null : lifePromptsLoading ??= reading(A.life_prompts).then(t => web.loadLifePrompts(t)).finally(() => { lifePromptsLoading = null })
 const loadRounds = () => web.hasRounds() ? null : roundsLoading ??= reading(A.rounds).then(t => web.loadRounds(t)).finally(() => { roundsLoading = null })
 const loadShows = () => web.hasShows() ? null : showsLoading ??= reading(A.shows).then(t => web.loadShows(t)).finally(() => { showsLoading = null })
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
@@ -1759,6 +1761,239 @@ async function studioPage() {
   await drawStories()
 }
 
+// ---- Local-only sketch-anchored personal life stories (IndexedDB, zero network uploads).
+async function sketchesPage() {
+  const mine = here(), signal = coming.signal
+  const [skMod] = await Promise.all([import(A.sketches), loadLifePrompts()])
+  if (mine !== here() || signal.aborted) return
+  const prompts = web.lifePrompts()
+  const urls = []
+  const revokeAll = () => { while (urls.length) { try { URL.revokeObjectURL(urls.pop()) } catch {} } }
+  let activeRec = null, activeStream = null
+  const stopRec = () => { if (activeRec && activeRec.state !== 'inactive') { try { activeRec.stop() } catch {} } activeRec = null; activeStream?.getTracks().forEach(t => t.stop()); activeStream = null }
+  signal.addEventListener('abort', () => { stopRec(); revokeAll() })
+
+  let selectedPrompt = prompts[0] || null
+  let mode = selectedPrompt?.mode || 'live'
+  let activeColor = 0, activeFrame = 0, frameCount = 4
+  let strokes = [], pins = [], draftStroke = null
+  let draftBlob = null, draftName = '', recOn = false, recStartMs = 0
+
+  const promptBox = h('div', { class: 'row' })
+  const promptCard = h('section', { class: 'panel soft' })
+  const modeBox = h('div', { class: 'row' })
+  const subBox = h('div', { class: 'row' })
+  const pinInput = h('input', { type: 'text', maxlength: '24', 'aria-label': tr('Pin label'), placeholder: tr('Pin label') })
+  const pinRow = h('div', { class: 'row' })
+  const colorBox = h('div', { class: 'row' })
+  const canvas = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' })
+  const titleEl = h('input', { type: 'text', maxlength: '80', 'aria-label': tr('Story title'), placeholder: tr('Story title') })
+  const speakerEl = h('input', { type: 'text', maxlength: '40', 'aria-label': tr('Speaker'), placeholder: tr('Speaker') })
+  const fileEl = h('input', { type: 'file', accept: 'audio/*', 'aria-label': tr('Choose audio file') })
+  const draftAudioBox = h('div', { class: 'play' })
+  const statusEl = h('p', { class: 'quiet', role: 'status' })
+  const savedBox = h('div', { class: 'play' })
+
+  const sketchObj = () => ({ mode, promptId: selectedPrompt?.id || '', frameCount, strokes, pins })
+  const repaint = () => skMod.renderSketchCanvas(canvas, sketchObj(), -1, { interactive: true, activeFrame, draftStroke })
+
+  function drawControls() {
+    promptBox.replaceChildren(...prompts.map(p => {
+      const s = web.settings(), label = s.ur && !s.hindiFirst ? p.line.ur : p.line.hi
+      const b = chip(label, selectedPrompt?.id === p.id, () => {
+        selectedPrompt = p; mode = p.mode || 'live'
+        if (mode === 'map' && !pins.length) pins = skMod.MAP_TEMPLATES.home.map(x => ({ ...x }))
+        drawControls(); repaint()
+      }, s.ur && !s.hindiFirst ? 'ur' : 'hi')
+      b.setAttribute('data-prompt-id', p.id)
+      return b
+    }))
+    promptCard.replaceChildren(...(selectedPrompt ? [
+      scripts(selectedPrompt.line, { en: !web.settings().only }),
+      ...selectedPrompt.cues.map(c => scripts(c, { en: false })),
+    ] : []))
+    modeBox.replaceChildren(
+      chip(tr('Draw as you go'), mode === 'live', () => { mode = 'live'; drawControls(); repaint() }),
+      chip(tr('Story frames'), mode === 'frames', () => { mode = 'frames'; drawControls(); repaint() }),
+      chip(tr('Setting map'), mode === 'map', () => {
+        mode = 'map'
+        if (!pins.length) pins = skMod.MAP_TEMPLATES.home.map(x => ({ ...x }))
+        drawControls(); repaint()
+      }),
+    )
+    if (mode === 'frames') {
+      subBox.replaceChildren(...Array.from({ length: frameCount }, (_, i) =>
+        chip(String(i + 1), activeFrame === i, () => { activeFrame = i; drawControls(); repaint() })))
+      pinRow.replaceChildren()
+      colorBox.replaceChildren(
+        chip(tr('Ink blue'), activeColor === 0, () => { activeColor = 0; drawControls() }),
+        chip(tr('Clay red'), activeColor === 1, () => { activeColor = 1; drawControls() }),
+        chip(tr('Leaf green'), activeColor === 2, () => { activeColor = 2; drawControls() }),
+      )
+    } else if (mode === 'map') {
+      subBox.replaceChildren(
+        ...[['home', 'Home'], ['bazaar', 'Bazaar'], ['village', 'Village']].map(([k, l]) =>
+          button(tr(l), () => { pins = skMod.MAP_TEMPLATES[k].map(x => ({ ...x })); repaint() }, 'edge')))
+      pinRow.replaceChildren(pinInput)
+      colorBox.replaceChildren()
+    } else {
+      subBox.replaceChildren()
+      pinRow.replaceChildren()
+      colorBox.replaceChildren(
+        chip(tr('Ink blue'), activeColor === 0, () => { activeColor = 0; drawControls() }),
+        chip(tr('Clay red'), activeColor === 1, () => { activeColor = 1; drawControls() }),
+        chip(tr('Leaf green'), activeColor === 2, () => { activeColor = 2; drawControls() }),
+      )
+    }
+  }
+
+  function normPt(e) {
+    const r = canvas.getBoundingClientRect()
+    const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)))
+    const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+    if (mode === 'frames') {
+      const cols = frameCount > 4 ? 3 : 2, cw = 1 / cols, ch = 0.5
+      const fc = activeFrame % cols, fr = Math.floor(activeFrame / cols)
+      return [Math.max(0, Math.min(1, (nx - fc * cw) / cw)), Math.max(0, Math.min(1, (ny - fr * ch) / ch))]
+    }
+    return [nx, ny]
+  }
+  let drawingOn = false
+  canvas.addEventListener('pointerdown', e => {
+    if (mode === 'map') {
+      const r = canvas.getBoundingClientRect()
+      const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)))
+      const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+      const hit = pins.find(p => Math.hypot(p.x - nx, p.y - ny) <= 0.1)
+      const atMs = recOn ? Math.max(1, Date.now() - recStartMs) : 0
+      if (hit && recOn) { hit.atMs = atMs; repaint() }
+      else if (pinInput.value.trim()) {
+        pins = [...pins, { id: `pin_${Date.now()}_${pins.length}`, label: pinInput.value.trim(), x: nx, y: ny, atMs }]
+        pinInput.value = ''; repaint()
+      }
+      return
+    }
+    drawingOn = true
+    canvas.setPointerCapture?.(e.pointerId)
+    const atMs = recOn ? Math.max(0, Date.now() - recStartMs) : 0
+    draftStroke = { color: activeColor, frame: activeFrame, atMs, points: [normPt(e)] }
+    repaint()
+  })
+  canvas.addEventListener('pointermove', e => {
+    if (!drawingOn || !draftStroke) return
+    draftStroke.points.push(normPt(e))
+    repaint()
+  })
+  const endStroke = () => {
+    if (!drawingOn) return
+    drawingOn = false
+    if (draftStroke && draftStroke.points.length) strokes = [...strokes, draftStroke]
+    draftStroke = null
+    repaint()
+  }
+  canvas.addEventListener('pointerup', endStroke)
+  canvas.addEventListener('pointercancel', endStroke)
+
+  fileEl.addEventListener('change', () => {
+    const f = fileEl.files?.[0]
+    if (f) { draftBlob = f; draftName = f.name; drawDraftAudio() }
+  })
+  function drawDraftAudio() {
+    if (!draftBlob) { draftAudioBox.replaceChildren(); return }
+    const u = URL.createObjectURL(draftBlob); urls.push(u)
+    draftAudioBox.replaceChildren(h('p', { class: 'quiet' }, draftName || tr('Import audio')), h('audio', { controls: true, src: u }))
+  }
+  const recBtn = button(tr('Record a story'), async () => {
+    if (recOn) { stopRec(); return }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      const chunks = []
+      activeStream = stream
+      const mr = new MediaRecorder(stream)
+      activeRec = mr; recOn = true; recStartMs = Date.now()
+      mr.ondataavailable = e => { if (e.data?.size) chunks.push(e.data) }
+      mr.onstop = () => {
+        recOn = false; stream.getTracks().forEach(t => t.stop())
+        if (signal.aborted) return
+        const b = new Blob(chunks, { type: mr.mimeType || 'audio/webm' })
+        if (b.size > 0) { draftBlob = b; draftName = ''; statusEl.textContent = '' } else statusEl.textContent = tr('Nothing was recorded this time.')
+        recBtn.textContent = tr('Record a story'); drawDraftAudio()
+      }
+      recBtn.textContent = tr('Stop recording'); mr.start()
+    } catch {
+      recOn = false; statusEl.textContent = tr('Could not open the microphone.')
+    }
+  }, 'tonal', 'mic')
+
+  async function drawSaved() {
+    const rows = await skMod.listSketches()
+    if (mine !== here() || signal.aborted) return
+    if (!rows.length) { savedBox.replaceChildren(quiet('No sketches saved here yet.')); return }
+    savedBox.replaceChildren(...rows.map(item => {
+      const cv = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' })
+      skMod.renderSketchCanvas(cv, item.sketch, -1)
+      let audio = null
+      if (item.blob) {
+        const u = URL.createObjectURL(item.blob); urls.push(u)
+        audio = h('audio', { controls: true, src: u })
+        audio.addEventListener('timeupdate', () => skMod.renderSketchCanvas(cv, item.sketch, audio.currentTime * 1000))
+        audio.addEventListener('ended', () => skMod.renderSketchCanvas(cv, item.sketch, -1))
+      }
+      return h('section', { class: 'panel', 'data-sketch-id': item.id },
+        h('h3', {}, item.title),
+        item.speaker && h('p', { class: 'quiet' }, item.speaker),
+        cv,
+        audio,
+        button(tr('Delete sketch'), async () => { await skMod.deleteSketch(item.id); drawSaved() }, 'danger'))
+    }))
+  }
+
+  const saveBtn = button(tr('Save sketch story'), async () => {
+    const t = titleEl.value.trim()
+    if (!t || (!draftBlob && !strokes.length && !pins.length)) {
+      statusEl.textContent = tr('Please enter a title and draw or add audio.')
+      return
+    }
+    await skMod.saveSketch({
+      id: `private_sk_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
+      title: t,
+      speaker: speakerEl.value.trim(),
+      promptId: selectedPrompt?.id || '',
+      blob: draftBlob,
+      mimeType: draftBlob?.type || 'audio/webm',
+      createdAt: Date.now(),
+      sketch: sketchObj(),
+    })
+    strokes = []; pins = []; draftBlob = null; draftName = ''; titleEl.value = ''; speakerEl.value = ''; fileEl.value = ''; statusEl.textContent = ''
+    drawDraftAudio(); repaint(); await drawSaved()
+  }, 'main')
+
+  page({ title: tr('Sketch a life story'), back: '/' },
+    quiet('Saved on this browser only. Never uploaded.'),
+    h('h2', {}, tr('Choose a story prompt')),
+    promptBox,
+    promptCard,
+    modeBox,
+    subBox,
+    pinRow,
+    colorBox,
+    canvas,
+    h('div', { class: 'row' },
+      button(tr('Undo'), () => { if (mode === 'map') pins = pins.slice(0, -1); else strokes = strokes.slice(0, -1); repaint() }, 'edge'),
+      button(tr('Clear'), () => { if (mode === 'map') pins = []; else strokes = []; repaint() }, 'edge')),
+    h('section', { class: 'panel soft' },
+      titleEl,
+      speakerEl,
+      h('div', { class: 'row' }, recBtn),
+      h('label', {}, tr('Import audio'), fileEl),
+      draftAudioBox,
+      statusEl,
+      saveBtn),
+    h('h2', {}, tr('Saved on this device only')),
+    savedBox)
+  drawControls(); repaint(); await drawSaved()
+}
+
 function route() {
   hush(); const p = here().replace(/\/$/, '') || '/', arg = p.split('/')[2]
   drawing = p
@@ -1785,6 +2020,7 @@ function route() {
   else if (p === '/together') return together()
   else if (p === '/partner') return partner()
   else if (p === '/studio') return studioPage()
+  else if (p === '/sketches') return sketchesPage()
   else if (p === '/phonemes') return phonemesList()
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/si') return siList()

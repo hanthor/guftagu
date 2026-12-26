@@ -206,6 +206,12 @@ object PairProtocol {
             val sha256: String,
             val seconds: Float = 0f,
         ) : ControlFrame()
+
+        /** Phase 2C sketch stroke/pin bundle attached to a private story (separate stream after STORY_ACK). */
+        data class SketchBundle(
+            val storyId: String,
+            val sketchJson: String,
+        ) : ControlFrame()
     }
 
     fun encodeFrame(frame: ControlFrame): String = when (frame) {
@@ -334,6 +340,11 @@ object PairProtocol {
             put("sha256", frame.sha256)
             put("seconds", frame.seconds)
         }
+        is ControlFrame.SketchBundle -> buildJsonObject {
+            put("type", "SKETCH_BUNDLE")
+            put("storyId", frame.storyId)
+            put("sketchJson", frame.sketchJson)
+        }
     }.toString()
 
     fun decodeFrame(raw: String): ControlFrame? = runCatching {
@@ -447,6 +458,10 @@ object PairProtocol {
                 bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
                 seconds = o["seconds"]?.jsonPrimitive?.floatOrNull ?: 0f,
+            )
+            "SKETCH_BUNDLE" -> ControlFrame.SketchBundle(
+                storyId = o["storyId"]?.jsonPrimitive?.content.orEmpty(),
+                sketchJson = o["sketchJson"]?.jsonPrimitive?.content.orEmpty(),
             )
             else -> null
         }
