@@ -176,7 +176,7 @@ function home() {
   const tools = h('a', { class: 'button icon', href: '/you', 'aria-label': tr('Settings') }, icon('gear')), mark = h('h1', { class: 'mark', tabindex: -1, 'aria-label': NAME[app()] }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
   const pick = t.done ? rows[0] : t, kept = web.keptWords().length, due = web.dueWords().length, review = recallCard()
   const reviewSlot = review || h('span', { class: 'hide' }), mineHome = here()
-  if (!review && online && !web.hasPhrases() && (heard > 0 || kept > 0)) {
+  if (!review && online && !web.hasPhrases() && (heard > 0 || kept > 0 || web.hasMemory())) {
     Promise.allSettled([loadPhrases(), loadTalks()]).then(() => {
       if (mineHome === here() && reviewSlot.isConnected) {
         const card = recallCard(); if (card) reviewSlot.replaceWith(card)
@@ -525,8 +525,11 @@ async function stories() {
   await Promise.allSettled([loadStories(), loadBridge(), tales(), shelf(), loadStrips()]); draw()
 }
 async function talks() {
-  const mine = here(); try { await loadTalks() } catch { return mine === here() && page({ title: tr('Conversations'), back: '/' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => talks(), 'main')) } if (mine !== here()) return
-  page({ title: tr('Conversations') }, quiet('Someone speaks to you. Think of a reply, say it aloud, and see how it compares.'), me(() => {}), tiles(web.talks()))
+  const mine = here(), box = h('div', { class: 'part' }, quiet('One moment…'))
+  page({ title: tr('Conversations') }, quiet('Someone speaks to you. Think of a reply, say it aloud, and see how it compares.'), me(() => {}), box)
+  try { await loadTalks() } catch { return mine === here() && box.replaceChildren(h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => talks(), 'main')) }
+  if (mine !== here()) return
+  box.replaceChildren(tiles(web.talks()))
 }
 /** How the learner speaks of themselves. Hindi and Urdu verbs show whether a man or a woman is speaking. */
 function me(again) {
