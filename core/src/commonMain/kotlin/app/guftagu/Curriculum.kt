@@ -138,6 +138,12 @@ object Curriculum {
     fun phonemeRegister(pack: PhonemePack, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange =
         meta.of("phoneme", pack.id)?.register ?: pack.register
 
+    fun siPhase(set: StructuredInputSet, meta: ContentMetadata = ContentMetadata.EMPTY): Int =
+        meta.of("si", set.id)?.takeIf { it.phase in 1..6 }?.phase ?: set.phase
+
+    fun siRegister(set: StructuredInputSet, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange =
+        meta.of("si", set.id)?.register ?: set.register
+
     fun watchPhase(watch: Watch, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         meta.of("watch", watch.video)?.let { if (it.phase in 1..6) return it.phase }
         return watch.level.coerceIn(1, 3)

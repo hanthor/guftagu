@@ -148,6 +148,34 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val p = content.phonemes.first { it.id == id }
         p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
     }
+    // ---- Structured input sets (Phase 1B-2A: Listen and point).
+    fun hasSi() = content.structuredInput.isNotEmpty()
+    fun loadSi(file: String) = content.structuredInput(file)
+    fun siSets() = content.structuredInput.sortedBy { if (Curriculum.siPhase(it, content.metadata) <= set.effectivePhase) 0 else 1 }.data {
+        json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "category" to it.category.wire, "done" to ("si:${it.id}" in store.finished))
+    }
+    fun siSession(id: String, seed: Int): dynamic {
+        val s = content.structuredInput.find { it.id == id } ?: return null
+        val rounds = s.session(seed)
+        return json(
+            "id" to s.id,
+            "title" to tongue.say(s.title),
+            "sub" to tongue.say(s.sub),
+            "category" to s.category.wire,
+            "rounds" to rounds.data { r ->
+                json(
+                    "line" to r.promptLine.data(),
+                    "target" to r.targetTileId,
+                    "choices" to r.choices.toTypedArray(),
+                    "answer" to r.answerIndex,
+                )
+            },
+        )
+    }
+    fun siDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
+        val s = content.structuredInput.first { it.id == id }
+        s.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
+    }
     private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w, content.metadata)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
