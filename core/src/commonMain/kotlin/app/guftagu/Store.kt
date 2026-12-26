@@ -67,6 +67,8 @@ data class Settings(
     val learnHi: Boolean? = null,
     /** Explicit opt-in to learn Nastaliq; null follows [effectiveSpectrum]. */
     val learnUr: Boolean? = null,
+    /** Whether to show optional scene illustrations for stories, conversations, and recordings. */
+    val scenePics: Boolean = true,
 ) {
     val roman get() = showRo && !urduOnly
     /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
@@ -357,6 +359,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 if (spectrum in 0..4) put("spectrum", JsonPrimitive(spectrum))
                 if (learnHi != null) put("learnHi", JsonPrimitive(learnHi))
                 if (learnUr != null) put("learnUr", JsonPrimitive(learnUr))
+                if (!scenePics) put("scenePics", JsonPrimitive(false))
             }
             if (extra.isEmpty()) base else JsonObject(base + extra)
         } },
@@ -474,7 +477,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("phase")?.jsonPrimitive?.int ?: 0, get("speakPhase")?.jsonPrimitive?.int ?: 0,
             get("listenOnly")?.jsonPrimitive?.boolean ?: false, get("phasePinned")?.jsonPrimitive?.boolean ?: false,
             get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
-            get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean) }
+            get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean,
+            get("scenePics")?.jsonPrimitive?.boolean ?: true) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }

@@ -290,10 +290,11 @@ async function recording(id) {
   const tools = share(r.name, `/r/${id}`), to = f => { sound.stop(); time(); f(); scrollTo(0, 0); focus() }
 
   function listen() {
+    const clipFile = web.settings().scenePics && web.clipScene(id)
     const next = button(c.questions.length ? tr('Answer the questions') : tr('How was it?'), () => to(c.questions.length ? () => question(0) : felt), 'main'), skip = button(tr('Skip ahead'), () => done()), player = bar(id, 0, secs, { whole: true, onEnd: () => { plays++; done() } })
     // One thing to do at a time: play it, and then go on.
     const done = () => { heard = true; player.classList.remove('lead'); skip.replaceWith(next) }, wait = !heard && sound.playable; if (wait) player.classList.add('lead')
-    page({ title: r.name, progress: 5, tools, bottom: wait ? skip : next }, cant(), h('p', {}, h('b', {}, r.place), ' · ', r.who), c.why ? h('p', { class: 'quiet' }, tr('Why this one?'), ' ', why(c)) : null, c.hardBefore && quiet('This one was hard last time. See how much more you catch now.'),
+    page({ title: r.name, progress: 5, tools, bottom: wait ? skip : next }, cant(), clipFile && h('div', { class: 'front scene-card' }, sceneImg(clipFile), quiet('Illustrative photo — not the speaker')), h('p', {}, h('b', {}, r.place), ' · ', r.who), c.why ? h('p', { class: 'quiet' }, tr('Why this one?'), ' ', why(c)) : null, c.hardBefore && quiet('This one was hard last time. See how much more you catch now.'),
       c.ask && h('div', { class: 'panel' }, quiet('The question they were asked'), scripts(c.ask)), player,
       h('p', {}, tr('Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?')), quiet('A real recording, not a script, so expect restarts and slips.'), words(),
       r.done && button(tr('Go to the text'), () => to(read), 'edge'), keeper([r], true))
@@ -346,11 +347,12 @@ function asked(all, i, answers, { title, back, progress, tools, onward, last, wr
   } }, o)); choices.forEach((b, n) => { b.value = q.options[n] })
   page({ title, back, progress, tools, bottom: next }, all.length > 1 && quiet('Question %d of %d', i + 1, all.length), q.line ? h('h2', { class: 'panel' }, scripts(q.line)) : h('h2', {}, tr('Which of these did you hear?')), h('div', { class: 'list' }, choices), verdict, below?.())
 }
+const sceneImg = file => h('img', { src: file.startsWith('https://') ? file : SCENES + file, alt: '', loading: 'lazy', onerror: e => (e.target.closest('.scene-card') || e.target).remove() })
 /** Lines to read along with. [hear] plays one, or is null where nothing can; [words] gives the words of one with when each is said; [from] is the recording they're from. */
-function lined(all, { from = '', english, words, hear }) {
+function lined(all, { from = '', english, words, hear, scenes = [] }) {
   const lit = new Map(), times = []   // the lines being said, each with what marks its words, and the times of those said so far
   let open = -1, last = -1, flash = false, flashTimer = null; const hasEnglish = all.some(l => l.line.en), lines = h('div', { class: 'lines' })
-  const boxes = () => [...lines.children]
+  const boxes = () => [...lines.querySelectorAll(':scope > .say')]
   const singleIndic = () => { const s = web.settings(); return s.ur !== s.hi }
   /** Opens line [i]: its words can then be tapped one by one. */
   function choose(i) { open = i; boxes().forEach((b, n) => { b.classList.toggle('open', n === i); b.querySelectorAll('.w').forEach(w => { if (n === i) { w.setAttribute('role', 'button'); w.tabIndex = 0 } else { w.removeAttribute('role'); w.removeAttribute('tabindex') } }) }) }
@@ -378,8 +380,12 @@ function lined(all, { from = '', english, words, hear }) {
     hush(); const l = all[i].line, got = web.word(l, w.dataset.s, +w.dataset.at); if (got) sheet(got, l, from)
   }
   function draw() {
-    lit.clear(); lines.replaceChildren(...all.map((l, i) => h('div', { class: 'say' + (l.mine ? ' mine' : '') + (hear ? '' : ' mute'), 'data-i': i }, hear && h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); tap(i) } }, icon('play')),
-      h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open); lines.children[last]?.setAttribute('aria-current', 'true')
+    lit.clear(); lines.replaceChildren(...all.flatMap((l, i) => {
+      const beat = scenes.find(b => b.from === i)
+      const say = h('div', { class: 'say' + (l.mine ? ' mine' : '') + (hear ? '' : ' mute'), 'data-i': i }, hear && h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); tap(i) } }, icon('play')),
+        h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english })))
+      return beat ? [h('div', { class: 'front scene-inline' }, sceneImg(beat.file)), say] : [say]
+    })); if (open >= 0) choose(open); boxes()[last]?.setAttribute('aria-current', 'true')
     const oldChip = chips.querySelector('.flash-chip'); oldChip?.remove()
     if (singleIndic()) chips.append(chip(tr('Flash other script'), flash, () => { flash = !flash; draw() }))
     chips.lastChild?.classList?.toggle('flash-chip', singleIndic())
@@ -397,15 +403,16 @@ function lined(all, { from = '', english, words, hear }) {
   const chips = pickers(draw, hasEnglish && [() => english, () => { english = !english }]); draw()
   /** Marks the lines being said, [on] having the time in each. [i] is the one that began last, and [along] keeps it on screen. */
   function said(on, i, along) {
+    const sayBoxes = boxes()
     all.forEach((l, n) => {
       const now = on.has(n)
-      if (now && !lit.has(n)) { const b = lines.children[n]; b.classList.add('now'); lit.set(n, follow(b, times[n] ??= words(n))) }
-      if (!now && lit.has(n)) { lit.get(n)(); lit.delete(n); lines.children[n].classList.remove('now') }
+      if (now && !lit.has(n)) { const b = sayBoxes[n]; b.classList.add('now'); lit.set(n, follow(b, times[n] ??= words(n))) }
+      if (!now && lit.has(n)) { lit.get(n)(); lit.delete(n); sayBoxes[n].classList.remove('now') }
       lit.get(n)?.(on.get(n))
     })
     if (i === last) return; last = i
-    boxes().forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
-    if (i >= 0 && along) { const b = boxes()[i], q = b.getBoundingClientRect(); if (q.top < 100 || q.bottom > innerHeight - 110) b.scrollIntoView({ block: q.height > innerHeight / 2 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+    sayBoxes.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current') })
+    if (i >= 0 && along) { const b = sayBoxes[i], q = b.getBoundingClientRect(); if (q.top < 100 || q.bottom > innerHeight - 110) b.scrollIntoView({ block: q.height > innerHeight / 2 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
   }
   return { chips, lines, said }
 }
@@ -582,13 +589,37 @@ async function story(id) {
   await voice.ready(); if (mine !== here()) return
   if (!c) return lost()
   const { title } = c.card, answers = [], tools = share(title, mine), back = '/stories', whole = c.lines.map(l => l.line), [time, to] = timed(), top = { title, back, tools }
+  const beats = web.settings().scenePics ? web.sceneArt('story', id) : []
   function listen() {
-    page({ ...top, progress: 5, bottom: button(tr('Now read it'), () => to(read), 'main') }, h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic)), c.card.ur && h('p', { class: 'name', lang: 'ur', dir: 'rtl' }, c.card.ur), quiet(c.card.sub),
+    let idx = 0
+    let stage = null
+    if (beats.length > 0) {
+      const img = sceneImg(beats[0].file)
+      const cap = beats.length > 1 ? quiet('Scene %d of %d', 1, beats.length) : null
+      const dots = beats.length > 1 ? h('div', { class: 'row' }) : null
+      const setBeat = n => {
+        idx = Math.max(0, Math.min(beats.length - 1, n))
+        img.src = SCENES + beats[idx].file
+        if (cap) cap.textContent = tr('Scene %d of %d', idx + 1, beats.length)
+        if (dots) dots.replaceChildren(...beats.map((_, i) => chip(String(i + 1), i === idx, () => setBeat(i))))
+      }
+      setBeat(0)
+      stage = h('div', { class: 'front scene-stage' }, img, dots, cap)
+      voice.watch(p => {
+        if (p.id !== id || p.state !== 'playing') return
+        let hit = 0
+        for (let i = 0; i < beats.length; i++) if (beats[i].from <= p.line) hit = i
+        if (hit !== idx) setBeat(hit)
+      }, view.signal)
+    } else {
+      stage = h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic))
+    }
+    page({ ...top, progress: 5, bottom: button(tr('Now read it'), () => to(read), 'main') }, stage, c.card.ur && h('p', { class: 'name', lang: 'ur', dir: 'rtl' }, c.card.ur), quiet(c.card.sub),
       !web.settings().only && c.preview && h('details', { class: 'panel' }, h('summary', {}, tr('Before you listen')), h('p', {}, c.preview)),
       h('p', {}, tr("Listen first, without the text. Catch the gist; don't stop for every word.")), teller(id, whole, { label: k('Play the story') }), credit(c.credit))
   }
   function read() {
-    const can = voice.can(), t = lined(c.lines, { english: false, words: n => web.spots(whole[n], voice.script()), hear: can ? i => voice.say(id, [whole[i]], { first: i }) : null })
+    const can = voice.can(), t = lined(c.lines, { english: false, words: n => web.spots(whole[n], voice.script()), hear: can ? i => voice.say(id, [whole[i]], { first: i }) : null, scenes: beats })
     page({ ...top, progress: 35, bottom: button(tr('Check my understanding'), () => to(() => question(0)), 'main') }, !can && c.credit && h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic)), mute(), t.chips, can && teller(id, whole, { label: k('Read along') }),
       can ? quiet('Tap a line to hear it again. Then tap one of its words, or press and hold any word, to hear other people say it.') : quiet('Tap a line, and then one of its words, to see what it means and hear people say it.'), t.lines, vocabulary(c.vocab), credit(c.credit))
     along(id, t)
@@ -1096,7 +1127,8 @@ async function talk(id) {
     }
     head.tabIndex = -1; const chips = pickers(() => { heard(); if (shown) replies() })
     const swap = () => { const turned = c.turns[i].replies.map(r => r.q); c = web.talk(id); c.turns[i].replies.sort((a, b) => turned.indexOf(a.q) - turned.indexOf(b.q)); to(() => turn(i, shown)) }
-    page({ ...top, progress: 100 * i / n, bottom: shown ? next : button(tr("I've said it. Show replies"), () => to(() => turn(i, true)), 'main') }, i === 0 && !shown && [h('div', { class: 'front' }, picture(c.card.pic)), quiet(c.card.sub), mute()], bubble,
+    const talkScene = web.settings().scenePics && web.sceneArt('talk', id)[0]
+    page({ ...top, progress: 100 * i / n, bottom: shown ? next : button(tr("I've said it. Show replies"), () => to(() => turn(i, true)), 'main') }, i === 0 && !shown && [h('div', { class: 'front' }, talkScene ? sceneImg(talkScene.file) : picture(c.card.pic)), quiet(c.card.sub), mute()], bubble,
       h('div', { class: 'panel soft' }, h('h3', {}, tr('Your turn')), h('p', {}, t.goal), !shown && quiet('Say your own reply aloud first. Then compare.'), !shown && i === 0 && me(swap)), shown && [head, answers], chips)
     heard(); if (shown) replies(); else if (voice.can()) say('partner', theirs(i))
   }
@@ -1569,6 +1601,7 @@ function you() {
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.listenOnly, onchange: e => { web.listenOnly(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Listening-only start')), h('br'), h('span', { class: 'quiet' }, tr('Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.')))),
       h('h4', {}, tr('How you speak of yourself')), me(() => {}), quiet('Hindi and Urdu verbs change with who is speaking.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Reading & display')), h('h4', {}, tr('Show the words in')), h('div', { class: 'row' }, chip('देवनागरी', s.hi, set('hi'), 'hi'), chip('نستعلیق', s.ur, set('ur'), 'ur'), !s.only && chip(tr('Roman'), s.ro, set('ro'))),
+      h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.scenePics, onchange: e => { web.scenePics(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Show scene pictures')), h('br'), h('span', { class: 'quiet' }, tr('Illustrations for stories, conversations and recordings.')))),
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.only, onchange: async e => { web.only(e.target.checked); await tongues().catch(() => {}); again() } }), h('span', {}, h('b', {}, tr('No English')), h('br'), h('span', { class: 'quiet' }, tr('No English and no roman letters anywhere'))))),
     off.can && h('section', { class: 'panel' }, h('h3', {}, tr('Without the internet')), kept.length ? [h('p', {}, `${count(kept.length)} · ${mb(size)}`), quiet('They play without the internet.'), button(tr('Remove them all'), async () => { await off.drop(kept); again() }, 'edge')] : quiet('Keep a recording, or a whole theme, with the button at the end of its page. Then it plays without the internet.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Backup')), quiet('Your progress stays on this device. Save or link a file in Google Drive, iCloud Drive, or Files to back up and sync across devices — no account needed.'), apple && !installed() && quiet('Safari may clear your progress if you stay away for a week. Add Guftagu to the Home Screen to keep it: tap Share, then Add to Home Screen.'),

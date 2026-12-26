@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
@@ -155,10 +156,15 @@ import kotlinx.coroutines.delay
     }
 }
 
+/** A 3:2 watercolor scene illustration card, capped cleanly for wide screens. */
+@Composable private fun SceneBanner(env: Env, file: String) =
+    Photo(env, file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
+
 /** Hear the partner, answer aloud, then weigh three replies. [onDone] gets the first pick. */
 @Composable private fun DialogueTurn(env: Env, d: Dialogue, at: Int, onDone: (Reply) -> Unit) {
     val s = env.store
     val turn = d.turns[at]
+    val scene = remember(d.id) { env.content.sceneArt.forItem("talk", d.id).firstOrNull() }
     var shown by remember { mutableStateOf(false) }
     var pick by remember { mutableStateOf<Reply?>(null) }
     var first by remember { mutableStateOf<Reply?>(null) }
@@ -172,7 +178,10 @@ import kotlinx.coroutines.delay
         if (!shown) Primary("I've said it. Show replies") { shown = true; env.teach("choose") }
         else Primary(if (at == d.turns.lastIndex) "End the conversation" else "Continue", enabled = ok) { first?.let(onDone) }
     }) {
-        if (at == 0) Quiet(d.sub)
+        if (at == 0) {
+            if (s.settings.scenePics && scene != null) SceneBanner(env, scene.file)
+            Quiet(d.sub)
+        }
         Bubble(env, turn.partner, false, startHidden = env.speaker.audible)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Your turn"), style = MaterialTheme.typography.titleMedium)
@@ -223,6 +232,9 @@ import kotlinx.coroutines.delay
 @Composable fun StoryScreen(env: Env, st: Story) {
     val s = env.store
     val voice = env.speaker.available
+    val beats = remember(st.id) { env.content.sceneArt.forItem("story", st.id) }
+    val showPics = s.settings.scenePics && beats.isNotEmpty()
+    var manualBeat by remember(st.id) { mutableIntStateOf(0) }
     var stage by remember { mutableIntStateOf(if (voice) 0 else 1) }
     val opened = remember { mutableStateListOf<Int>() }
     val answers = remember { mutableStateMapOf<Int, String>() }
@@ -243,7 +255,18 @@ import kotlinx.coroutines.delay
     }) {
         when (stage) {
             0 -> {
-                if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
+                if (showPics) {
+                    val activeBeat = if (env.speaker.playing >= 0) env.content.sceneArt.beatIndexAt("story", st.id, env.speaker.playing) else manualBeat.coerceIn(beats.indices)
+                    SceneBanner(env, beats[activeBeat].file)
+                    if (beats.size > 1) {
+                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                            beats.indices.forEach { idx ->
+                                FilterChip(activeBeat == idx, { manualBeat = idx }, { Text("${idx + 1}") })
+                            }
+                            Quiet(tr("Scene %d of %d", activeBeat + 1, beats.size))
+                        }
+                    }
+                } else if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
                 if (s.settings.showUr) Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
                 if (!s.settings.urduOnly) {
@@ -265,6 +288,7 @@ import kotlinx.coroutines.delay
                 if (!s.settings.urduOnly) Quiet("Tap a sentence for its English.")
                 if (voice) FilledTonalButton({ env.speaker.sayAll(st.lines) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Read along")) }
                 st.lines.forEachIndexed { i, l ->
+                    if (showPics) beats.firstOrNull { it.from == i }?.let { beat -> SceneBanner(env, beat.file) }
                     Panel(color = if (env.speaker.playing == i) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
                         onClick = { if (i in opened) opened.remove(i) else opened.add(i) }) {
                         Scripts(l, s.settings, big = false, english = i in opened)

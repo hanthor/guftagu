@@ -65,7 +65,66 @@ class AndroidPhone(
     @Composable override fun StayAwake(on: Boolean) { val v = LocalView.current; DisposableEffect(on) { v.keepScreenOn = on; onDispose { v.keepScreenOn = false } } }
 
     private val images = android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(64)
+    private fun sha256Hex(text: String): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(text.encodeToByteArray())
+            .joinToString("") { "%02x".format(it) }
+
+    private fun pruneSceneCache(dir: java.io.File) {
+        val files = dir.listFiles()?.filter { it.isFile } ?: return
+        var total = files.sumOf { it.length() }
+        if (total <= 40L * 1024 * 1024) return
+        for (f in files.sortedBy { it.lastModified() }) {
+            if (total <= 32L * 1024 * 1024) break
+            val len = f.length()
+            if (f.delete()) total -= len
+        }
+    }
+
+    private fun remoteImage(url: String): androidx.compose.ui.graphics.ImageBitmap? {
+        if (!SceneArt.isAllowedUrl(url)) return null
+        synchronized(images) { images.get(url) }?.let { return it }
+        val dir = java.io.File(context.cacheDir, "scenes").apply { mkdirs() }
+        val file = java.io.File(dir, "${sha256Hex(url)}.jpg")
+        if (file.isFile) {
+            return runCatching { BitmapFactory.decodeFile(file.absolutePath)?.asImageBitmap() }.getOrNull()
+                ?.also { bmp -> synchronized(images) { images.put(url, bmp) } }
+        }
+        return runCatching {
+            val conn = java.net.URL(url).openConnection() as? javax.net.ssl.HttpsURLConnection ?: return null
+            conn.connectTimeout = 6000
+            conn.readTimeout = 6000
+            conn.instanceFollowRedirects = true
+            try {
+                if (conn.responseCode != 200) return null
+                val limit = 512 * 1024
+                val buf = java.io.ByteArrayOutputStream()
+                val chunk = ByteArray(8192)
+                conn.inputStream.use { input ->
+                    while (true) {
+                        val n = input.read(chunk)
+                        if (n <= 0) break
+                        if (buf.size() + n > limit) return null
+                        buf.write(chunk, 0, n)
+                    }
+                }
+                val bytes = buf.toByteArray()
+                val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap() ?: return null
+                val tmp = java.io.File(dir, "${file.name}.tmp")
+                runCatching {
+                    tmp.writeBytes(bytes)
+                    if (!tmp.renameTo(file)) tmp.delete()
+                    pruneSceneCache(dir)
+                }
+                synchronized(images) { images.put(url, bmp) }
+                bmp
+            } finally {
+                conn.disconnect()
+            }
+        }.getOrNull()
+    }
+
     override fun image(path: String): androidx.compose.ui.graphics.ImageBitmap? {
+        if (path.startsWith("https://")) return remoteImage(path)
         val key = "${Language.folder()}/$path"
         synchronized(images) { images.get(key) }?.let { return it }
         return runCatching { context.assets.open(key).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()

@@ -1,0 +1,19 @@
+# Scene illustrations & Real voices speaker photos pilot: kind:id | fromLine | asset path or allowed https URL
+story:nawab | 0 | scenes/story-nawab-1.jpg
+story:nawab | 3 | scenes/story-nawab-2.jpg
+story:nawab | 5 | scenes/story-nawab-3.jpg
+story:barish | 0 | scenes/story-barish-1.jpg
+story:barish | 2 | scenes/story-barish-2.jpg
+story:barish | 4 | scenes/story-barish-3.jpg
+story:chaay | 0 | scenes/story-chaay-1.jpg
+story:chaay | 3 | scenes/story-chaay-2.jpg
+story:chaay | 5 | scenes/story-chaay-3.jpg
+talk:chai_shop | 0 | scenes/talk-chai_shop.jpg
+talk:bazaar | 0 | scenes/talk-bazaar.jpg
+talk:mehmaan | 0 | scenes/talk-mehmaan.jpg
+clip:order | 0 | scenes/clip-order.jpg
+clip:pahaad | 0 | scenes/clip-pahaad.jpg
+clip:khana | 0 | scenes/clip-khana.jpg
+clip:chulha | 0 | scenes/clip-chulha.jpg
+clip:cinema | 0 | scenes/clip-cinema.jpg
+clip:sehat | 0 | scenes/clip-sehat.jpg

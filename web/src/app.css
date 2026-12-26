@@ -119,3 +119,6 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 .which i { position: absolute; top: .5rem; inset-inline-end: .5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--second-soft); color: var(--on-second-soft); } .which.wrong i { background: var(--error-soft); color: var(--on-error-soft); }
 audio { width: 100%; }
 .sketch-canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; border: 2px solid var(--edge); background: var(--card); touch-action: none; display: block; }
+.scene-stage { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.scene-card { display: flex; flex-direction: column; gap: .35rem; align-items: center; text-align: center; }
+.scene-inline { align-self: center; width: min(100%, 24rem); margin-top: .25rem; }

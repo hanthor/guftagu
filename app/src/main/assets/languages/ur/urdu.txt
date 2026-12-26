@@ -3562,3 +3562,7 @@ Cloud backup unlinked. | کلاؤڈ بیک اپ کا جوڑ ہٹ گیا۔ | क�
 Your progress stays on this device. Save a backup file to your cloud drive or Files to move across devices — no account needed. | آپ کی پیشرفت اسی فون پر رہتی ہے۔ دوسرے فون پر لے جانے کے لیے کلاؤڈ ڈرائیو یا فائلوں میں بیک اپ محفوظ کریں، کسی اکاؤنٹ کے بغیر۔ | आपकी प्रगति इसी फ़ोन पर रहती है। दूसरे फ़ोन पर ले जाने के लिए क्लाउड ड्राइव या फ़ाइलों में बैकअप सहेजें — किसी खाते की ज़रूरत नहीं।
 Your progress stays on this device. Save or link a file in Google Drive or Files to back up and sync across devices — no account needed. | آپ کی پیشرفت اسی فون پر رہتی ہے۔ گوگل ڈرائیو یا فائلوں میں بیک اپ محفوظ کریں یا جوڑیں، کسی اکاؤنٹ کے بغیر۔ | आपकी प्रगति इसी फ़ोन पर रहती है। गूगल ड्राइव या फ़ाइलों में बैकअप सहेजें या जोड़ें — किसी खाते की ज़रूरत नहीं।
 Link cloud backup file | کلاؤڈ بیک اپ فائل جوڑیں | क्लाउड बैकअप फ़ाइल जोड़ें
+Show scene pictures | کہانی اور مکالمے کی تصویریں دکھائیں | कहानी और संवाद के चित्र दिखाएँ
+Illustrations for stories, conversations and recordings. | کہانیوں، مکالموں اور ریکارڈنگ کے لیے تصویریں۔ | कहानियों, संवादों और रिकॉर्डिंग के लिए चित्र।
+Scene %d of %d | منظر %d از %d | दृश्य %d / %d
+Illustrative photo — not the speaker | مثالی تصویر — یہ اصل بولنے والے نہیں | प्रतीकात्मक तस्वीर — ये असली बोलने वाले नहीं

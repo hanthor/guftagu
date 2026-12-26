@@ -47,6 +47,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
+        "scenePics" to scenePics,
         "app" to if (!urduOnly) "en" else if (appInHi) "hi" else "ur") }
     /** [level] from 1 to 4. */
     fun level(level: Int) = store.update { it.copy(level = level) }
@@ -56,6 +57,14 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun phase(p: Int) = store.update { it.withPhase(p, pinned = true) }
     /** Turns ALG listening-only start on or off. */
     fun listenOnly(on: Boolean) = store.update { it.copy(listenOnly = on) }
+    /** Turns optional scene illustrations on or off. */
+    fun scenePics(on: Boolean) = store.update { it.copy(scenePics = on) }
+    /** Scene illustration beats for a story, dialogue, or recording. */
+    fun sceneArt(kind: String, id: String): Array<Any?> =
+        content.sceneArt.forItem(kind, id).data { json("from" to it.from, "file" to if (it.isRemote) it.file else it.file.removePrefix("scenes/")) }
+    /** Clip-specific or topic-fallback photo path/URL for a Real voices recording. */
+    fun clipScene(id: String): String? =
+        clips[id]?.let { content.sceneArt.forClip(it) }?.let { if (it.isRemote) it.file else it.file.removePrefix("scenes/") }
     /** What the learner reads is what they're shown; with neither script, roman. */
     fun reads(hi: Boolean, ur: Boolean, only: Boolean) = store.update { it.copy(readsHi = hi, readsUr = ur, showUr = ur, showHi = hi || only && !ur, showRo = !hi && !ur, urduOnly = only) }
     /** Shows a script or hides it. At least one stays. */

@@ -66,7 +66,7 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['language', 'voices', 'common', 'readings', 'doubts', 'course', 'times', 'watch', 'metadata'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['language', 'voices', 'common', 'readings', 'doubts', 'course', 'times', 'watch', 'metadata', 'scenes'].map(f => [f + '.txt', asset(f + '.txt')]))
 // How each downloaded recording is spoken is in the index already.
 content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])).join('\n')
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv') + '\f' + asset('dictionary/twins.tsv')); put('phrases', 'txt', asset('phrases.txt')); put('dialogues', 'txt', asset('dialogues.txt')); const lessonText = asset('devanagari.txt') + '\f' + asset('script.txt'); put('lessons', 'txt', lessonText); put('stories', 'txt', asset('stories.txt')); put('bridge', 'txt', asset('bridge.txt')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf); put('strips', 'txt', asset('strips.txt')); put('phonemes', 'txt', asset('phonemes.txt')); put('si', 'txt', asset('structured_input.txt')); put('silent_videos', 'txt', asset('silent_videos.txt')); put('life_prompts', 'txt', asset('life_prompts.txt')); put('interviews', 'txt', asset('interviews.txt')); put('rounds', 'txt', asset('rounds.txt')); put('shows', 'txt', asset('shows.txt'))
@@ -82,6 +82,9 @@ for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`
 // The 48 pictures of the Everyday situations strips (#198).
 const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
+// Optional watercolor scene illustrations pilot (lazy-loaded, excluded from firstFiles).
+const sceneFiles = readdirSync(join(ASSETS, 'scenes')).sort(), SCENES = `/a/scenes-${sha(Buffer.concat(sceneFiles.map(f => readFileSync(join(ASSETS, 'scenes', f))))).slice(0, 10)}/`
+mkdirSync(join(OUT, SCENES)); for (const f of sceneFiles) copyFileSync(join(ASSETS, 'scenes', f), join(OUT, SCENES, f))
 
 // ---- Styles, fonts and scripts.
 let css = src('app.css')
@@ -97,7 +100,7 @@ const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'di
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
 put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
 put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), SCENES: JSON.stringify(SCENES), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))

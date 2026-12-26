@@ -2,6 +2,7 @@ package app.guftagu
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
@@ -11,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.withContext
 
@@ -161,6 +163,16 @@ fun help(s: Stop) = when (s) {
     }, feedback = if (clip.private) null else FeedbackTarget("clip", clip.id)) {
         when (stage) {
             0 -> {
+                val scene = remember(clip.id) { env.content.sceneArt.forClip(clip) }
+                if (s.settings.scenePics && scene != null) {
+                    val loaded by produceState<Pair<Boolean, androidx.compose.ui.graphics.ImageBitmap?>>(false to null, scene.file) {
+                        value = true to withContext(slowly) { env.phone.image(scene.file) }
+                    }
+                    if (!scene.isRemote || !loaded.first || loaded.second != null) {
+                        Photo(env, scene.file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
+                        if (!scene.isRemote || loaded.second != null) Quiet("Illustrative photo — not the speaker")
+                    }
+                }
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
                 why?.let { Quiet(tr("Why this one?") + " " + reason(env, it)) }
