@@ -207,10 +207,12 @@ private const val TELL = "tell"
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable private fun ReportPage(env: Env, t: Telling) {
     val tongue = LocalTongue.current
     val s = env.store
-    val report = Report.of(t, env.about(t), s.settings, s.kept.values) { en, args -> tongue.say(en, *args) }
+    var lens by rememberSaveable(t.id) { mutableStateOf(Report.lensFor(t.day, s.settings, t.text)) }
+    val report = Report.of(t, env.about(t), s.settings, s.kept.values, { en, args -> tongue.say(en, *args) }, lens)
     var copied by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
     Page("Your report", env, 1f, bottom = {
@@ -221,6 +223,12 @@ private const val TELL = "tell"
         TextButton(env.back, Modifier.fillMaxWidth()) { Text(tr("Finish")) }
     }) {
         Text(tr("This is all of it. Give it to any AI assistant you like."), style = MaterialTheme.typography.titleMedium)
+        Quiet("Focus lens")
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Report.FeedbackLens.entries.forEach { l ->
+                FilterChip(lens == l, { lens = l }, { Text(tr(l.label)) })
+            }
+        }
         Quiet("Nothing has been sent. Whoever you give it to can read it, so go back and take out anything private first. Your voice isn't in it. Assistants make mistakes too, so don't take every correction as right.")
         Panel { SelectionContainer { Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             report.lines().forEach { l -> if (l.isEmpty()) Spacer(Modifier.height(8.dp))

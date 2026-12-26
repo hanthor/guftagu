@@ -148,6 +148,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "placement" -> PlacementScreen(env)
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
+                    "partner" -> BarrierScreen(env, arg)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })

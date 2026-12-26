@@ -87,6 +87,7 @@ private val ROOMS = listOf(
         "speaking" -> {
             TellCard(env, open)
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
+            BarrierEntry(env, open)
             Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
             Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
             RealEntries(env, open)

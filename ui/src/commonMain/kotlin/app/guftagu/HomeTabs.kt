@@ -502,6 +502,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     Stop.WORD -> if (env.course) "Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back." else "Mostly new words. Keep one or two from each recording."
                     Stop.FAST -> "Mostly speed. Short recordings heard several times help more than new ones."
                     Stop.MEANING -> if (env.course) "Mostly the meaning. Several voices on one question helps, because each answer explains the others." else "Mostly the meaning. Hearing a line again with what came just before often settles it."
+                    Stop.FRAME -> "Mostly how sentences were put together. Look at the short note on the form when a spot stops you."
                 })
             }
         }
