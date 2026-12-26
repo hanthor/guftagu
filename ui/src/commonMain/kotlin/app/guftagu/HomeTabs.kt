@@ -153,6 +153,18 @@ import androidx.compose.ui.unit.dp
 
 private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq first"), Triple("", "Both", "Whatever people really say"), Triple("hi", "More Hindi", "Its words, and Devanagari first"))
 
+/** The answers to how well someone speaks. Choosing one also sets how much is new each day, unless they chose that themselves. */
+@Composable private fun Levels(s: Store) = LEVELS.forEachIndexed { i, (name, sub) ->
+    Pick(s.settings.level == i + 1, name, sub) { s.update { it.withPhase(Phase.fromLegacyLevel(i + 1).number) } }
+}
+
+/** Without a course the other questions don't apply: only the level, and the place to hear most. */
+@Composable fun LevelScreen(env: Env) = Page(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", env) {
+    Text(tr("How well do you speak now?"), style = MaterialTheme.typography.headlineSmall)
+    Levels(env.store)
+    PlacePicker(env)
+}
+
 @Composable private fun Pick(on: Boolean, title: String, sub: String, onClick: () -> Unit) =
     Panel(Modifier.semantics { selected = on }, if (on) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -238,6 +250,8 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                 task(m.label, stepName, "Everyday routine in short steps", "Learn the steps by doing, before speaking.")
             }
             Act.STRIP -> c.strips.find { it.id == id }?.let { task("Everyday situations", it.title, "Four pictures, listened to by ear before seeing the words", "Listen first, put the four pictures in order, then read along.") }
+            Act.PHONEMES -> c.phonemes.find { it.id == id }?.let { task("Train your ear", it.title, it.cue, "Hear two sounds, sort them, and match them by ear.") }
+            Act.SI -> c.structuredInput.find { it.id == id }?.let { task("Listen and point", it.title, it.sub, "Hear a short sentence and tap one of four scenes.") }
             Act.REAL -> when {
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
                 i.key.startsWith("form:") -> c.real.forms.find { it.id == id }?.let { task("Ten real lines", env.gist(it.title), "One form in real speech", "Hear one form in lines people really said, then tell something with it") }
@@ -397,6 +411,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         Text(tr("Today"), style = MaterialTheme.typography.headlineMedium)
         Week(s)
         if (env.downloads.running) DownloadBar(env, open)
+        if (s.settings.level == 0) Entry("How well do you speak now?", null, "", false) { open("about") }
         val queue = Guide.queue(env.content, s); val new = queue.count { it.isNew }
         if (queue.isNotEmpty()) Entry("Recall", null, tr("%d to review, %d new", queue.size - new, new), false) { open("review") }
         val aim = remember(env.library, s.finished.toMap()) { env.aim }
@@ -500,6 +515,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     Stop.WORD -> if (env.course) "Mostly new words. Keep one or two from each recording, and look for recordings on a theme you like, where the same words come back." else "Mostly new words. Keep one or two from each recording."
                     Stop.FAST -> "Mostly speed. Short recordings heard several times help more than new ones."
                     Stop.MEANING -> if (env.course) "Mostly the meaning. Several voices on one question helps, because each answer explains the others." else "Mostly the meaning. Hearing a line again with what came just before often settles it."
+                    Stop.FRAME -> "Mostly how sentences were put together. Look at the short note on the form when a spot stops you."
                 })
             }
         }
@@ -509,6 +525,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
             Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         }
+        else Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
         Panel {
             // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
             if (env.course || s.settings.urduOnly) UrduOnlySwitch(s)
@@ -523,17 +540,17 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 }
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
-                PlacePicker(env)
                 Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Variety.entries.forEach { v ->
                         FilterChip(
                             selected = s.settings.place.equals(v.place, ignoreCase = true),
-                            onClick = { s.update { it.withPlace(v.place) }; env.speaker.choose() },
+                            onClick = { choosePlace(env, v.place) },
                             label = { Text(tr(v.label)) },
                         )
                     }
                 }
+                PakistanNote(env)
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
@@ -602,6 +619,17 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
             }, style = MaterialTheme.typography.bodyMedium)
             if (!env.settings.urduOnly) FromWiktionary()
         }
+        else listOfNotNull(env.content.language.recordings, env.content.language.words).takeIf { it.isNotEmpty() }?.let { from -> Panel {
+            Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
+            if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
+            else from.forEach { c ->
+                Text(c.text, style = MaterialTheme.typography.bodyMedium)
+                Row {
+                    TextButton({ runCatching { links.openUri(c.url) } }) { Text("Source") }
+                    TextButton({ runCatching { links.openUri(c.licenceUrl) } }) { Text("Licence") }
+                }
+            }
+        } }
     }
     if (showFeedback && env.post.open) {
         FeedbackOverlay(env, FeedbackTarget("app", "progress"), onDismiss = { showFeedback = false }, onSent = { feedbackSent = true })

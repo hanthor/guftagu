@@ -132,6 +132,18 @@ object Curriculum {
     fun stripPhase(stripId: String, meta: ContentMetadata = ContentMetadata.EMPTY): Int =
         meta.of("strip", stripId)?.takeIf { it.phase in 1..6 }?.phase ?: 2
 
+    fun phonemePhase(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): Int =
+        meta.of("phoneme", id)?.takeIf { it.phase in 1..6 }?.phase ?: 1
+
+    fun phonemeRegister(pack: PhonemePack, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange =
+        meta.of("phoneme", pack.id)?.register ?: pack.register
+
+    fun siPhase(set: StructuredInputSet, meta: ContentMetadata = ContentMetadata.EMPTY): Int =
+        meta.of("si", set.id)?.takeIf { it.phase in 1..6 }?.phase ?: set.phase
+
+    fun siRegister(set: StructuredInputSet, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange =
+        meta.of("si", set.id)?.register ?: set.register
+
     fun watchPhase(watch: Watch, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         meta.of("watch", watch.video)?.let { if (it.phase in 1..6) return it.phase }
         return watch.level.coerceIn(1, 3)

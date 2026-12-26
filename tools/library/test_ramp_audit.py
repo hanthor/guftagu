@@ -47,6 +47,9 @@ def test_subphase_and_mode_matrices():
     assert data['by_subphase']['2B']['watch'] == 17
     assert data['by_subphase']['3B']['watch'] == 11
     assert data['by_subphase']['1A']['books'] == 5
+    assert data['by_subphase']['1B']['phonemes'] == 6
+    assert data['by_subphase']['1B']['structured_input'] == 3
+    assert data['by_subphase']['2A']['structured_input'] == 2
     assert data['by_subphase']['2A']['strips'] == 12
     assert data['by_subphase']['2A']['strips_solo'] == 12
     assert data['summary']['rounds_count'] == 61
@@ -69,6 +72,16 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['dirty_dozen']['item_count'] == 19
     assert by_id['tpr_listen_do']['item_count'] == 14
     assert by_id['pragmatic_strips']['item_count'] == 24
+    assert by_id['phonemic_acuity']['status'] == 'built'
+    assert by_id['phonemic_acuity']['item_count'] == 6
+    assert by_id['photos_pronouns_si']['status'] == 'built'
+    assert by_id['photos_pronouns_si']['item_count'] == 5
+    assert by_id['barrier_info_gap']['status'] == 'built'
+    assert by_id['bridge_stories_3a']['status'] == 'built'
+    assert by_id['bridge_stories_3a']['item_count'] == 8
+    assert by_id['silent_cartoon_3a']['status'] == 'built'
+    assert by_id['silent_cartoon_3a']['item_count'] == 7
+    assert sum(1 for a in archs if a['status'] == 'missing') == 0
 
 
 def test_automated_lints_catch_real_gaps_with_zero_hard_errors():
@@ -154,9 +167,9 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 172
-    assert md['stories_total'] == 34
-    assert md['stories_with_preview'] == 34
+    assert md['entries'] == 198
+    assert md['stories_total'] == 42
+    assert md['stories_with_preview'] == 42
     assert 'Pakistan' in md['by_variety']
     assert 'Lucknow' in md['by_variety']
 

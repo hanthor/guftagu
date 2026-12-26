@@ -1,0 +1,104 @@
+# br_hare | The Tortoise and the Hare | کچھوا اور خرگوش | A familiar race, told in everyday Hindi and Urdu
+= ایک دن ایک تیز خرگوش کو اپنی چال پر بڑا غرور تھا۔ | एक दिन एक तेज़ ख़रगोश को अपनी चाल पर बड़ा ग़ुरूर था। | ek din ek tez khargosh ko apni chaal par bada guroor tha. | One day, a fast hare was very proud of his speed.
+= اس نے دھیرے چلنے والے کچھوے کا مذاق اڑایا اور دوڑ کی شرط لگائی۔ | उसने धीरे चलने वाले कछुए का मज़ाक़ उड़ाया और दौड़ की शर्त लगाई। | usne dheere chalne waale kachhue ka mazaaq udaaya aur daud ki shart lagaayi. | He teased a slow tortoise and challenged him to a race.
+= دوڑ شروع ہوئی تو خرگوش آندھی کی طرح آگے نکل گیا۔ | दौड़ शुरू हुई तो ख़रगोश आँधी की तरह आगे निकल गया। | daud shuru hui to khargosh aandhi ki tarah aage nikal gaya. | When the race began, the hare shot ahead like a storm.
+= کچھوا پیچھے بہت دور رہ گیا، تو خرگوش نے پیڑ کے نیچے سستانے کا سوچا۔ | कछुआ पीछे बहुत दूर रह गया, तो ख़रगोश ने पेड़ के नीचे सुस्ताने का सोचा। | kachhua peechhe bahut door reh gaya, to khargosh ne ped ke neeche sustaane ka socha. | The tortoise fell far behind, so the hare decided to rest under a tree.
+= ٹھنڈی چھاؤں میں اس کی آنکھ لگ گئی اور وہ گہری نیند سو گیا۔ | ठंडी छाँव में उसकी आँख लग गई और वह गहरी नींद सो गया। | thandi chhaanv mein uski aankh lag gayi aur woh gehri neend so gaya. | In the cool shade his eyes closed, and he fell fast asleep.
+= کچھوا ایک بھی لمحہ رکے بغیر برابر چلتا رہا۔ | कछुआ एक भी लम्हा रुके बिना बराबर चलता रहा। | kachhua ek bhi lamha ruke bina baraabar chalta raha. | The tortoise kept walking steadily without stopping for a single moment.
+= جب خرگوش جاگا تو دیکھا کہ کچھوا آخری لکیر پار کر چکا تھا۔ | जब ख़रगोश जागा तो देखा कि कछुआ आख़िरी लकीर पार कर चुका था। | jab khargosh jaaga to dekha ki kachhua aakhiri lakeer paar kar chuka tha. | When the hare woke up, he saw the tortoise had already crossed the finish line.
+? خرگوش راستے میں کیوں رک گیا؟ | ख़रगोश रास्ते में क्यों रुक गया? | khargosh raaste mein kyon ruk gaya? | Why did the hare stop on the way? | He rested in the shade and fell asleep | He lost his way in the forest | He stopped to drink water
+? دوڑ آخر میں کون جیتا؟ | दौड़ आख़िर में कौन जीता? | daud aakhir mein kaun jeeta? | Who won the race in the end? | The slow, steady tortoise | The fast hare | Both reached together
+* غرور | ग़ुरूर | guroor | pride
+* چھاؤں | छाँव | chhaanv | shade
+* لکیر | लकीर | lakeer | line
+# br_wolf | The Boy Who Cried Wolf | بھیڑیا آیا | The classic warning tale about trust
+= ایک گاؤں کا لڑکا روز پہاڑی پر بھیڑیں چرانے جاتا تھا۔ | एक गाँव का लड़का रोज़ पहाड़ी पर भेड़ें चराने जाता था। | ek gaanv ka ladka roz pahaadi par bheden charaane jaata tha. | A village boy took sheep up the hill to graze every day.
+= ایک دوپہر اسے مستی سوجھی اور وہ زور سے چلایا، ”بھیڑیا آیا! بچاؤ!“ | एक दोपहर उसे मस्ती सूझी और वह ज़ोर से चिल्लाया, “भेड़िया आया! बचाओ!” | ek dopahar use masti soojhi aur woh zor se chillaaya, “bhediya aaya! bachaao!” | One afternoon he felt playful and shouted, “Wolf! Help!”
+= گاؤں والے لاٹھیاں لے کر دوڑے، مگر وہاں کوئی بھیڑیا نہیں تھا۔ | गाँव वाले लाठियाँ लेकर दौड़े, मगर वहाँ कोई भेड़िया नहीं था। | gaanv waale laathiyaan lekar daude, magar wahaan koi bhediya nahin tha. | The villagers ran up with sticks, but there was no wolf there.
+= لڑکا کھلکھلا کر ہنس پڑا، تو گاؤں والے ناراض ہو کر لوٹ گئے۔ | लड़का खिलखिलाकर हँस पड़ा, तो गाँव वाले नाराज़ होकर लौट गए। | ladka khilkhilaakar hans pada, to gaanv waale naaraaz hokar laut gaye. | The boy burst out laughing, and the villagers went back annoyed.
+= اگلے دن اس نے پھر یہی جھوٹ بولا اور سب کو پریشان کیا۔ | अगले दिन उसने फिर यही झूठ बोला और सबको परेशान किया। | agle din usne phir yahi jhooth bola aur sabko pareshaan kiya. | The next day he told the same lie again and troubled everyone.
+= تیسرے دن واقعی ایک بڑا بھیڑیا آیا اور لڑکا رو رو کر چیخنے لگا۔ | तीसरे दिन वाक़ई एक बड़ा भेड़िया आया और लड़का रो-रोकर चीख़ने लगा। | teesre din waaqai ek bada bhediya aaya aur ladka ro-rokar cheekhne laga. | On the third day a real big wolf came, and the boy screamed in tears.
+= مگر اس بار کسی کو اس کا یقین نہ ہوا، اور کوئی مدد کو نہیں آیا۔ | मगर इस बार किसी को उसका यक़ीन न हुआ, और कोई मदद को नहीं आया। | magar is baar kisi ko uska yaqeen na hua, aur koi madad ko nahin aaya. | But this time nobody believed him, and no one came to help.
+? گاؤں والے پہلی بار دوڑ کر کیوں آئے؟ | गाँव वाले पहली बार दौड़कर क्यों आए? | gaanv waale pehli baar daudkar kyon aaye? | Why did the villagers run up the first time? | They heard the boy call for help | They wanted to bring him lunch | They were looking for a lost cow
+? تیسرے دن کوئی مدد کو کیوں نہیں آیا؟ | तीसरे दिन कोई मदद को क्यों नहीं आया? | teesre din koi madad ko kyon nahin aaya? | Why did nobody come on the third day? | Nobody believed him after his lies | Everyone had left the village | The boy stayed completely quiet
+* بھیڑیا | भेड़िया | bhediya | wolf
+* مستی | मस्ती | masti | mischief
+* یقین | यक़ीन | yaqeen | trust
+# br_lion | The Lion and the Mouse | شیر اور چوہا | Even a tiny friend can save a giant
+= ایک گھنے جنگل میں ایک شیر دوپہر کو سو رہا تھا۔ | एक घने जंगल में एक शेर दोपहर को सो रहा था। | ek ghane jungle mein ek sher dopahar ko so raha tha. | In a thick forest, a lion was sleeping in the afternoon.
+= ایک ننھا چوہا کھیلتے کھیلتے اس کے پنجے پر آ گیا۔ | एक नन्हा चूहा खेलते-खेलते उसके पंजे पर आ गया। | ek nanha chooha khelte-khelte uske panje par aa gaya. | A tiny mouse hopped right onto his paw while playing.
+= شیر کی نیند کھل گئی اور اس نے چوہے کو پکڑ لیا۔ | शेर की नींद खुल गई और उसने चूहे को पकड़ लिया। | sher ki neend khul gayi aur usne choohe ko pakad liya. | The lion woke up and caught the mouse.
+= چوہے نے ڈرتے ڈرتے کہا، ”مجھے چھوڑ دیجیے، کبھی آپ کے کام آؤں گا۔“ | चूहे ने डरते-डरते कहा, “मुझे छोड़ दीजिए, कभी आपके काम आऊँगा।” | choohe ne darte-darte kaha, “mujhe chhod deejiye, kabhi aapke kaam aaoonga.” | Trembling, the mouse said, “Let me go; one day I'll be of help to you.”
+= شیر ہنس پڑا اور ترس کھا کر اسے جانے دیا۔ | शेर हँस पड़ा और तरस खाकर उसे जाने दिया। | sher hans pada aur taras khaakar use jaane diya. | The lion laughed and took pity, letting him go.
+= کچھ دن بعد وہی شیر شکاری کے مضبوط جال میں پھنس گیا۔ | कुछ दिन बाद वही शेर शिकारी के मज़बूत जाल में फँस गया। | kuchh din baad wahi sher shikaari ke mazboot jaal mein phans gaya. | A few days later, that same lion got trapped in a hunter's strong net.
+= چوہا دوڑا آیا اور اپنے تیز دانتوں سے جال کاٹ کر شیر کو آزاد کر دیا۔ | चूहा दौड़ा आया और अपने तेज़ दाँतों से जाल काटकर शेर को आज़ाद कर दिया। | chooha dauda aaya aur apne tez daanton se jaal kaatkar sher ko aazaad kar diya. | The mouse ran over, chewed through the net with his sharp teeth, and freed the lion.
+? شیر نے چوہے کو کیوں جانے دیا؟ | शेर ने चूहे को क्यों जाने दिया? | sher ne choohe ko kyon jaane diya? | Why did the lion let the mouse go? | He laughed and took pity on it | The mouse ran too fast | The lion was already full
+? چوہے نے شیر کی جان کیسے بچائی؟ | चूहे ने शेर की जान कैसे बचाई? | choohe ne sher ki jaan kaise bachaayi? | How did the mouse save the lion? | By chewing through the hunter's net | By calling the other lions | By scaring the hunter away
+* پنجہ | पंजा | panja | paw
+* شکاری | शिकारी | shikaari | hunter
+* جال | जाल | jaal | net
+# br_fox | The Fox and the Grapes | لومڑی اور انگور | A quick story about excuses when things are out of reach
+= ایک گرم دن بھوکی لومڑی باغ کے پاس سے گزری۔ | एक गर्म दिन भूखी लोमड़ी बाग़ के पास से गुज़री। | ek garm din bhookhi lomdi baagh ke paas se guzri. | On a hot day, a hungry fox walked past an orchard.
+= اوپر بیل پر پکے ہوئے رس دار انگوروں کے گچھے لٹک رہے تھے۔ | ऊपर बेल पर पके हुए रसदार अंगूरों के गुच्छे लटक रहे थे। | oopar bel par pake hue rasdaar angooron ke guchchhe latak rahe the. | Above, ripe juicy bunches of grapes hung from a vine.
+= انگور دیکھ کر لومڑی کے منہ میں پانی آ گیا۔ | अंगूर देखकर लोमड़ी के मुँह में पानी आ गया। | angoor dekhkar lomdi ke munh mein paani aa gaya. | Seeing the grapes made the fox's mouth water.
+= اس نے پیچھے ہٹ کر پوری طاقت سے چھلانگ لگائی، مگر ہاتھ نہ لگا۔ | उसने पीछे हटकर पूरी ताक़त से छलाँग लगाई, मगर हाथ न लगा। | usne peechhe hatkar poori taaqat se chhalaang lagaayi, magar haath na laga. | She stepped back and leaped with all her strength, yet couldn't reach.
+= اس نے دو بار، تین بار پھر کوشش کی، پر بیل بہت اونچی تھی۔ | उसने दो बार, तीन बार फिर कोशिश की, पर बेल बहुत ऊँची थी। | usne do baar, teen baar phir koshish ki, par bel bahut oonchi thi. | She tried twice and three times more, but the vine was too high.
+= آخر تھک ہار کر اس نے منہ بنایا اور چل دی۔ | आख़िर थक-हारकर उसने मुँह बनाया और चल दी। | aakhir thak-haarkar usne munh banaaya aur chal di. | Finally, tired out, she made a face and walked off.
+= جاتے جاتے بولی، ”انگور تو ویسے بھی کھٹے ہیں!“ | जाते-जाते बोली, “अंगूर तो वैसे भी खट्टे हैं!” | jaate-jaate boli, “angoor to waise bhi khatte hain!” | As she left she muttered, “The grapes are sour anyway!”
+? لومڑی انگور کیوں نہیں کھا سکی؟ | लोमड़ी अंगूर क्यों नहीं खा सकी? | lomdi angoor kyon nahin kha saki? | Why couldn't the fox eat the grapes? | The vine was too high to reach | The gardener chased her out | The grapes had fallen into mud
+? جاتے وقت لومڑی نے کیا کہا؟ | जाते वक़्त लोमड़ी ने क्या कहा? | jaate waqt lomdi ne kya kaha? | What did the fox say as she left? | That the grapes were sour anyway | That she would come back with a ladder | That she preferred mangoes
+* گچھا | गुच्छा | guchchha | bunch
+* چھلانگ | छलाँग | chhalaang | leap
+* کھٹے | खट्टे | khatte | sour
+# br_crow | The Crow and the Pitcher | پیاسا کوا | Clever thinking solves a simple problem
+= گرمیوں کی دوپہر ایک کوا بڑی پیاس کے مارے اڑ رہا تھا۔ | गर्मियों की दोपहर एक कौआ बड़ी प्यास के मारे उड़ रहा था। | garmiyon ki dopahar ek kauaa badi pyaas ke maare ud raha tha. | On a summer afternoon, a crow was flying around very thirsty.
+= باغ میں اسے مٹی کا ایک گھڑا رکھا نظر آیا۔ | बाग़ में उसे मिट्टी का एक घड़ा रखा नज़र आया। | baagh mein use mitti ka ek ghada rakha nazar aaya. | In a garden, he spotted a clay pitcher sitting there.
+= اندر جھانکا تو پانی بالکل نیچے تھا، اس کی چونچ نہیں پہنچی۔ | अंदर झाँका तो पानी बिलकुल नीचे था, उसकी चोंच नहीं पहुँची। | andar jhaanka to paani bilkul neeche tha, uski chonch nahin pahunchi. | Peeking inside, the water was way down low; his beak couldn't reach.
+= گھڑے کے پاس اسے بہت سے چھوٹے کنکر پڑے دکھے۔ | घड़े के पास उसे बहुत से छोटे कंकर पड़े दिखे। | ghade ke paas use bahut se chhote kankar pade dikhe. | Beside the pitcher he saw lots of small pebbles lying around.
+= اس نے ایک ایک کنکر اٹھایا اور گھڑے میں ڈالنا شروع کیا۔ | उसने एक-एक कंकर उठाया और घड़े में डालना शुरू किया। | usne ek-ek kankar uthaaya aur ghade mein daalna shuru kiya. | He picked up the pebbles one by one and dropped them into the pitcher.
+= دھیرے دھیرے پانی اوپر آ گیا اور کوے نے جی بھر کر پیا۔ | धीरे-धीरे पानी ऊपर आ गया और कौए ने जी भरकर पिया। | dheere-dheere paani oopar aa gaya aur kauae ne jee bharkar piya. | Slowly the water rose to the top, and the crow drank his fill.
+= پھر وہ خوش ہو کر نیلے آسمان میں اڑ گیا۔ | फिर वह ख़ुश होकर नीले आसमान में उड़ गया। | phir woh khush hokar neele aasmaan mein ud gaya. | Then he happily flew off into the blue sky.
+? کوے کی چونچ پانی تک کیوں نہیں پہنچی؟ | कौए की चोंच पानी तक क्यों नहीं पहुँची? | kauae ki chonch paani tak kyon nahin pahunchi? | Why couldn't the crow's beak reach the water? | The water was too low in the pitcher | The pitcher had a tight lid | There was no water at all
+? کوے نے پانی اوپر لانے کے لیے کیا کیا؟ | कौए ने पानी ऊपर लाने के लिए क्या किया? | kauae ne paani oopar laane ke liye kya kiya? | What did the crow do to raise the water? | Dropped small pebbles into the pitcher | Tipped the pitcher over | Dug a hole under the pot
+* گھڑا | घड़ा | ghada | clay pitcher
+* چونچ | चोंच | chonch | beak
+* کنکر | कंकर | kankar | pebble
+# br_bears | Goldilocks and the Three Bears | سنہری بال اور تین بھالو | Too hot, too cold, and just right
+= جنگل میں ایک چھوٹے سے گھر میں تین بھالو رہتے تھے۔ | जंगल में एक छोटे-से घर में तीन भालू रहते थे। | jungle mein ek chhote-se ghar mein teen bhaalu rehte the. | Three bears lived in a small house in the woods.
+= ایک صبح وہ کھیر ٹھنڈی ہونے تک سیر کو نکل گئے۔ | एक सुबह वे खीर ठंडी होने तक सैर को निकल गए। | ek subah ve kheer thandi hone tak sair ko nikal gaye. | One morning they went for a walk while their sweet porridge cooled.
+= اتنے میں ایک چھوٹی لڑکی اندر آئی اور اس نے تین پیالے دیکھے۔ | इतने में एक छोटी लड़की अंदर आई और उसने तीन प्याले देखे। | itne mein ek chhoti ladki andar aayi aur usne teen pyaale dekhe. | Meanwhile a little girl came in and saw three bowls.
+= پہلی کھیر بہت گرم تھی، دوسری بہت ٹھنڈی، اور تیسری بالکل ٹھیک۔ | पहली खीर बहुत गरम थी, दूसरी बहुत ठंडी, और तीसरी बिलकुल ठीक। | pehli kheer bahut garam thi, doosri bahut thandi, aur teesri bilkul theek. | The first was too hot, the second too cold, and the third just right.
+= وہ سارا پیالہ پی گئی اور چھوٹے بستر پر جا کر سو گئی۔ | वह सारा प्याला पी गई और छोटे बिस्तर पर जाकर सो गई। | woh saara pyaala pee gayi aur chhote bistar par jaakar so gayi. | She finished that bowl and fell asleep on the little bed.
+= جب تینوں بھالو گھر لوٹے تو چھوٹے بھالو نے اپنا خالی پیالہ دیکھا۔ | जब तीनों भालू घर लौटे तो छोटे भालू ने अपना ख़ाली प्याला देखा। | jab teenon bhaalu ghar laute to chhote bhaalu ne apna khaali pyaala dekha. | When the three bears returned home, the little bear saw his empty bowl.
+= اوپر کمرے میں لڑکی کی آنکھ کھلی اور وہ بھاگتی ہوئی گھر چلی گئی۔ | ऊपर कमरे में लड़की की आँख खुली और वह भागती हुई घर चली गई। | oopar kamre mein ladki ki aankh khuli aur woh bhaagti hui ghar chali gayi. | Upstairs the girl woke up and hurried straight back home.
+? بھالو صبح باہر کیوں گئے تھے؟ | भालू सुबह बाहर क्यों गए थे? | bhaalu subah baahar kyon gaye the? | Why had the bears gone out that morning? | For a walk while the food cooled | To buy new beds | To visit the town market
+? لڑکی نے کون سا پیالہ ختم کیا؟ | लड़की ने कौन-सा प्याला ख़त्म किया? | ladki ne kaun-sa pyaala khatm kiya? | Which bowl did the girl finish? | The third one, which was just right | The first steaming-hot bowl | She didn't eat anything
+* پیالہ | प्याला | pyaala | bowl
+* بستر | बिस्तर | bistar | bed
+* سیر | सैर | sair | walk
+# br_ant | The Ant and the Grasshopper | چیونٹی اور ٹڈا | Working in summer vs. singing till winter
+= گرمیوں بھر ایک چھوٹی چیونٹی اپنے گھر میں دانہ جمع کرتی رہی۔ | गर्मियों भर एक छोटी चींटी अपने घर में दाना जमा करती रही। | garmiyon bhar ek chhoti cheenti apne ghar mein daana jama karti rahi. | All summer long, a little ant stored grain in her home.
+= پاس ہی ایک ٹڈا دن بھر دھوپ میں گیت گاتا رہتا تھا۔ | पास ही एक टिड्डा दिन भर धूप में गीत गाता रहता था। | paas hi ek tidda din bhar dhoop mein geet gaata rehta tha. | Nearby, a grasshopper kept singing in the sun all day.
+= ٹڈے نے ہنس کر کہا، ”اتنی محنت کیوں؟ ابھی تو مزے کرنے کا موسم ہے۔“ | टिड्डे ने हँसकर कहा, “इतनी मेहनत क्यों? अभी तो मज़े करने का मौसम है।” | tidde ne hanskar kaha, “itni mehnat kyon? abhi to maze karne ka mausam hai.” | The grasshopper laughed, “Why work so hard? Now is the season for fun.”
+= چیونٹی بولی، ”سردیاں آنے والی ہیں، تب کھانا کہاں سے لاؤ گے؟“ | चींटी बोली, “सर्दियाँ आने वाली हैं, तब खाना कहाँ से लाओगे?” | cheenti boli, “sardiyaan aane waali hain, tab khaana kahaan se laaoge?” | The ant replied, “Winter is coming — where will you get food then?”
+= جب کڑاکے کی ٹھنڈ پڑی تو ٹڈے کے پاس ایک دانہ بھی نہ تھا۔ | जब कड़ाके की ठंड पड़ी तो टिड्डे के पास एक दाना भी न था। | jab kadaake ki thand padi to tidde ke paas ek daana bhi na tha. | When the bitter cold arrived, the grasshopper didn't have a single grain.
+= وہ کانپتا ہوا چیونٹی کے دروازے پر مدد مانگنے پہنچا۔ | वह काँपता हुआ चींटी के दरवाज़े पर मदद माँगने पहुँचा। | woh kaanpta hua cheenti ke darwaaze par madad maangne pahuncha. | Shivering, he came to the ant's door asking for help.
+= چیونٹی نے اسے کچھ کھانا دیا اور کہا، ”اگلی بار موسم سے پہلے تیاری رکھنا۔“ | चींटी ने उसे कुछ खाना दिया और कहा, “अगली बार मौसम से पहले तैयारी रखना।” | cheenti ne use kuchh khaana diya aur kaha, “agli baar mausam se pehle taiyaari rakhna.” | The ant gave him some food and said, “Next time prepare before the season turns.”
+? چیونٹی گرمیاں بھر کیا کرتی رہی؟ | चींटी गर्मियों भर क्या करती रही? | cheenti garmiyon bhar kya karti rahi? | What did the ant do all summer? | Stored grain for winter | Sang songs in the shade | Traveled far away
+? سردیوں میں ٹڈا چیونٹی کے پاس کیوں گیا؟ | सर्दियों में टिड्डा चींटी के पास क्यों गया? | sardiyon mein tidda cheenti ke paas kyon gaya? | Why did the grasshopper visit the ant in winter? | He had no food and was cold | He wanted to sing a new song | He brought her extra grain
+* دانہ | दाना | daana | grain
+* ٹڈا | टिड्डा | tidda | grasshopper
+* کانپنا | काँपना | kaanpna | to shiver
+# br_cinder | Cinderella | سنڈریلا اور شیشے کی چپل | The classic midnight dance and lost slipper
+= ایک مہربان لڑکی کی سوتیلی ماں اور بہنیں اس سے گھر کا سارا کام کراتی تھیں۔ | एक मेहरबान लड़की की सौतेली माँ और बहनें उससे घर का सारा काम कराती थीं। | ek meharbaan ladki ki sauteli maa aur behnein usse ghar ka saara kaam karaati thiin. | A kind girl's stepmother and sisters made her do all the housework.
+= ایک شام محل میں بڑا جشن تھا، مگر اس کے پاس جانے کے کپڑے نہ تھے۔ | एक शाम महल में बड़ा जश्न था, मगर उसके पास जाने के कपड़े न थे। | ek shaam mahal mein bada jashn tha, magar uske paas jaane ke kapde na the. | One evening there was a grand party at the palace, yet she had nothing to wear.
+= ایک پری نے اس کی مدد کی اور اسے سندر لباس اور شیشے کی چپلیں دیں۔ | एक परी ने उसकी मदद की और उसे सुंदर लिबास और शीशे की चप्पलें दीं। | ek pari ne uski madad ki aur use sundar libaas aur sheeshe ki chappalein diin. | A fairy helped her, giving her lovely clothes and glass slippers.
+= پری نے کہا، ”رات کے بارہ بجے سے پہلے گھر ضرور لوٹ آنا۔“ | परी ने कहा, ”रात के बारह बजे से पहले घर ज़रूर लौट आना।“ | pari ne kaha, “raat ke baarah baje se pehle ghar zaroor laut aana.” | The fairy warned, “Be sure to come home before midnight.”
+= محل میں شہزادے نے اسے بہت پسند کیا، پر بارہ بجتے ہی وہ دوڑ پڑی۔ | महल में शहज़ादे ने उसे बहुत पसंद किया, पर बारह बजते ही वह दौड़ पड़ी। | mahal mein shehzaade ne use bahut pasand kiya, par baarah bajte hi woh daud padi. | At the palace the prince adored her, but at the stroke of twelve she dashed off.
+= جلدی میں اس کی ایک چپل سیڑھی پر گر گئی۔ | जल्दी में उसकी एक चप्पल सीढ़ी पर गिर गई। | jaldi mein uski ek chappal seedhi par gir gayi. | In her rush, one slipper dropped on the stairs.
+= اگلے دن شہزادے نے سارے شہر میں وہ چپل ملا کر اس لڑکی کو ڈھونڈ لیا۔ | अगले दिन शहज़ादे ने सारे शहर में वह चप्पल मिलाकर उस लड़की को ढूँढ लिया। | agle din shehzaade ne saare shehar mein woh chappal milaakar us ladki ko dhoondh liya. | The next day the prince matched that slipper across the city and found her.
+? لڑکی نے پری سے کیا وعدہ لیا تھا؟ | लड़की को परी ने क्या समय बताया था? | ladki ko pari ne kya samay bataaya tha? | What deadline did the fairy give her? | Return home before midnight | Leave right after dinner | Stay until sunrise
+? شہزادے نے لڑکی کو کیسے ڈھونڈا؟ | शहज़ादे ने लड़की को कैसे ढूँढा? | shehzaade ne ladki ko kaise dhoondha? | How did the prince find the girl? | By matching the slipper left on the stairs | By asking at the flower shop | By reading her postcard
+* جشن | जश्न | jashn | celebration
+* پری | परी | pari | fairy
+* سیڑھی | सीढ़ी | seedhi | stair

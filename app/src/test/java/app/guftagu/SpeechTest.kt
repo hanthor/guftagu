@@ -65,6 +65,56 @@ class SpeechTest {
         assertEquals("ur-PK", read?.toLanguageTag())
     }
 
+    @Test fun aMansLineIsReadByAPakistaniManRatherThanAnIndianOne() {
+        app.store.update { it.withSpectrum(3).withPlace(Places.PAKISTAN) }
+        val pakistani = Locale.forLanguageTag("ur-PK")
+        // By name alone the Indian one would come first.
+        listOf("ur-in-x-male_1" to Locale.forLanguageTag("ur-IN"), "ur-pk-x-male_1" to pakistani).forEach { (name, locale) ->
+            ShadowTextToSpeech.addVoice(android.speech.tts.Voice(name, locale, 400, 200, false, emptySet()))
+        }
+        launch(Locale.forLanguageTag("ur-IN"), pakistani)
+        var read: String? = null
+        scenario.onActivity {
+            it.env.speaker.say(Line("آئیے", "आइए", "aaiye", "Come", man = true))
+            read = ShadowTextToSpeech.getLastTextToSpeechInstance().voice?.name
+        }
+        assertEquals("ur-pk-x-male_1", read)
+    }
+
+    private fun checkSpeech() { tap("Recall"); tap("Show meaning"); tap("Check me") }
+    /** The language the latest recogniser was asked to listen in. */
+    private fun asked() = shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).lastRecognizerIntent.getStringExtra("android.speech.extra.LANGUAGE")
+    private fun refuse(error: Int = 12) { scenario.onActivity { shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer()).triggerOnError(error) }; ui.waitForIdle() }
+
+    @Test fun withPakistanAndUrduLeadingItsUrduIsTriedThenIndiasThenHindi() {
+        app.store.update { it.withSpectrum(3).withPlace(Places.PAKISTAN) }
+        launch(Locale("ur", "PK"))
+        checkSpeech(); assertEquals("ur-PK", asked())
+        refuse(); assertEquals("ur-IN", asked())
+        refuse(); assertEquals("hi-IN", asked())
+        val last = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        refuse()
+        assertSame("each is tried once", last, ShadowSpeechRecognizer.getLatestSpeechRecognizer())
+        assertTrue(has("isn't working right now"))
+    }
+
+    @Test fun withPakistanAndHindiLeadingPakistaniUrduComesAfterHindi() {
+        app.store.update { it.withSpectrum(2).withPlace(Places.PAKISTAN) }
+        launch(Locale("ur", "PK"))
+        checkSpeech(); assertEquals("hi-IN", asked())
+        refuse(); assertEquals("ur-PK", asked())
+    }
+
+    @Test fun indianUrduFailingDoesNotRuleOutPakistani() {
+        app.store.update { it.withSpectrum(3) }
+        launch(Locale("ur", "PK"))
+        checkSpeech(); assertEquals("ur-IN", asked())
+        refuse(); assertEquals("hi-IN", asked())
+        refuse(SpeechRecognizer.ERROR_NETWORK)
+        app.store.update { it.withPlace(Places.PAKISTAN) }; ui.waitForIdle()
+        tap("Check me"); assertEquals("ur-PK", asked())
+    }
+
     @Test fun voiceHidesTextUntilAsked() {
         launch(Locale("ur", "PK"), Locale("hi", "IN"))
         assertFalse(has("No Urdu or Hindi voice"))

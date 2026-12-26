@@ -294,6 +294,9 @@ class IrohTransport(
                             is PairProtocol.ControlFrame.StepAdvance,
                             is PairProtocol.ControlFrame.LearnerTap,
                             is PairProtocol.ControlFrame.SessionEnd,
+                            is PairProtocol.ControlFrame.BarrierStart,
+                            is PairProtocol.ControlFrame.BarrierPick,
+                            is PairProtocol.ControlFrame.BarrierRound,
                             -> main.post { liveFrameListener?.invoke(frame) }
                             else -> Unit
                         }

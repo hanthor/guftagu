@@ -125,7 +125,15 @@ class Content(read: (String) -> String) {
     val watch = Watch.read(taught("watch.txt"))
 
     /** The app's own stories. Each has its place in the course. */
-    val stories = stories(taught("stories.txt"))
+    var stories = parseStories(taught("stories.txt")); private set
+    /** Takes in stories.txt later. The web version fetches it only once someone opens Stories or a story. */
+    fun stories(text: String) { stories = parseStories(text) }
+    /** Universally known public-domain Phase 3A bridge stories. Lazy-loaded on Web. */
+    var bridge = parseStories(taught("bridge.txt")); private set
+    fun bridge(text: String) { bridge = parseStories(text) }
+    /** Wordless CC-BY animated shorts for Phase 3A live narration & retelling. Lazy-loaded on Web. */
+    var silentVideos = SilentVideos.read(taught("silent_videos.txt")); private set
+    fun silentVideos(text: String) { silentVideos = SilentVideos.read(text) }
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
@@ -141,7 +149,9 @@ class Content(read: (String) -> String) {
     }
 
     /** Questions that several people answer, for [Rounds]. */
-    val prompts = blocks(taught("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
+    var prompts = parsePrompts(taught("rounds.txt")); private set
+    /** Takes in rounds.txt later. The web version fetches it only once someone opens Speaking. */
+    fun prompts(text: String) { prompts = parsePrompts(text) }
 
     /** Lines picked by hand from the recordings, to practise with. */
     val real = Real(taught("real.txt"))
@@ -151,7 +161,17 @@ class Content(read: (String) -> String) {
     val make get() = makes.first()
     fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
     /** Four-panel wordless everyday situations for solo listening and sequencing. */
-    val strips by lazy { SoloStrip.readAll(tryTaught("strips.txt")) }
+    var strips = SoloStrip.readAll(tryTaught("strips.txt")); private set
+    /** Takes in strips.txt later. The web version fetches it only once someone opens Stories or a strip. */
+    fun strips(text: String) { strips = SoloStrip.readAll(text) }
+    /** Minimal-pair contrast packs for the Phase 1B daily phonemic acuity suite. */
+    var phonemes = PhonemePack.readAll(tryTaught("phonemes.txt")); private set
+    /** Takes in phonemes.txt later. The web version fetches it only once someone opens ear training. */
+    fun phonemes(text: String) { phonemes = PhonemePack.readAll(text) }
+    /** Phase 1B-2A structured input sets ("Listen and point"). */
+    var structuredInput = StructuredInputSet.readAll(tryTaught("structured_input.txt")); private set
+    /** Takes in structured_input.txt later. The web version fetches it only once someone opens Listen and point. */
+    fun structuredInput(text: String) { structuredInput = StructuredInputSet.readAll(text) }
     /** Unified content metadata manifest (single source of truth shared with ramp_audit.py). */
     val metadata: ContentMetadata = ContentMetadata.parse(tryTaught("metadata.txt"))
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
@@ -168,20 +188,19 @@ class Content(read: (String) -> String) {
     var tales = ordered(taught("tales.txt")); private set
     /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
     fun tales(text: String) { tales = ordered(text) }
-    private fun ordered(text: String) = stories(text).sortedBy { it.load(common) }
+    private fun ordered(text: String) = parseStories(text).sortedBy { it.load(common) }
     /** Those among them from Pratham Books, and the old tales. */
     val longer get() = tales.filter { !it.credit!!.old }; val fables get() = tales.filter { it.credit!!.old }
-    val allStories get() = stories + tales
+    val allStories get() = stories + bridge + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
     /** How fast and how clearly each recording is spoken. The web version adds those of its packs. */
     val pace: MutableMap<String, Pace> = read("pace.txt").lines().filter { it.isNotBlank() }.associateTo(HashMap()) { l -> l.split(" ").let { it[0] to Pace(it[1].toFloat(), it[2].toInt()) } }
     val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
 
-    val shows = taught("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
-        val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
-    }
+    var shows = parseShows(taught("shows.txt")); private set
+    /** Takes in shows.txt later. The web version fetches it only once someone opens Videos. */
+    fun shows(text: String) { shows = parseShows(text) }
 
     /** Questions about clips of videos, by people who watched them. There may be none. */
     val quizzes = Quiz.read(taught("video-questions.txt"))
@@ -240,9 +259,18 @@ class Content(read: (String) -> String) {
             }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
         }
 
-        private fun stories(text: String) = blocks(text).map { (h, body) ->
+        private fun parseStories(text: String) = blocks(text).map { (h, body) ->
             fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
             Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Credit(it[0], it[1], it[2], it[3], it[4], it.getOrElse(5) { "" }) })
+        }
+
+        private fun parsePrompts(text: String) = blocks(text).map { (h, body) ->
+            Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet())
+        }
+
+        private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
+            val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
+            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

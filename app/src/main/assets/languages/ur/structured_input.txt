@@ -1,0 +1,49 @@
+# pronoun_actions | Who is doing it? | Hear who is acting and pick the matching scene | pronoun | 0..4 | 1
+= وہ کھا رہا ہے۔ | वह खा रहा है। | vo khaa raha hai. | He is eating. | si_boy_eat | si_girl_eat,si_both_eat,si_boy_drink
+= وہ کھا رہی ہے۔ | वह खा रही है। | vo khaa rahi hai. | She is eating. | si_girl_eat | si_boy_eat,si_both_eat,si_girl_drink
+= وہ دونوں کھا رہے ہیں۔ | वे दोनों खा रहे हैं। | ve donon khaa rahe hain. | Both of them are eating. | si_both_eat | si_boy_eat,si_girl_eat,si_both_walk
+= لڑکا پانی پی رہا ہے۔ | लड़का पानी पी रहा है। | larka paani pee raha hai. | The boy is drinking water. | si_boy_drink | si_girl_drink,si_boy_eat,si_no_drink
+= لڑکی پانی پی رہی ہے۔ | लड़की पानी पी रही है। | larki paani pee rahi hai. | The girl is drinking water. | si_girl_drink | si_boy_drink,si_girl_eat,si_girl_read
+= وہ دونوں ساتھ چل رہے ہیں۔ | वे दोनों साथ चल रहे हैं। | ve donon saath chal rahe hain. | They are walking together. | si_both_walk | si_both_eat,si_to_house,si_from_house
+= وہ کتاب پڑھ رہی ہے۔ | वह किताब पढ़ रही है। | vo kitaab parh rahi hai. | She is reading a book. | si_girl_read | si_girl_eat,si_girl_drink,si_boy_sleep
+= وہ بستر پر سو رہا ہے۔ | वह बिस्तर पर सो रहा है। | vo bistar par so raha hai. | He is sleeping on the bed. | si_boy_sleep | si_boy_eat,si_boy_drink,si_girl_read
+
+# negation_pairs | Is it or isn't it? | Catch what is happening and what is not | negation | 0..4 | 1
+= دروازہ کھلا ہے۔ | दरवाज़ा खुला है। | darwaaza khula hai. | The door is open. | si_door_open | si_door_closed,si_light_on,si_in_box
+= دروازہ کھلا نہیں ہے۔ | दरवाज़ा खुला नहीं है। | darwaaza khula nahin hai. | The door is not open. | si_door_closed | si_door_open,si_light_off,si_out_box
+= گلاس پانی سے بھرا ہے۔ | गिलास पानी से भरा है। | gilaas paani se bhara hai. | The glass is full of water. | si_cup_full | si_cup_empty,si_no_drink,si_boy_drink
+= گلاس میں پانی نہیں ہے۔ | गिलास में पानी नहीं है। | gilaas mein paani nahin hai. | There is no water in the glass. | si_cup_empty | si_cup_full,si_on_table,si_boy_drink
+= بتی جل رہی ہے۔ | बत्ती जल रही है। | batti jal rahi hai. | The light is on. | si_light_on | si_light_off,si_sun_bright,si_boy_sleep
+= بتی نہیں جل رہی ہے۔ | बत्ती नहीं जल रही है। | batti nahin jal rahi hai. | The light is not on. | si_light_off | si_light_on,si_boy_sleep,si_door_closed
+= لڑکا چائے پی رہا ہے۔ | लड़का चाय पी रहा है। | larka chaay pee raha hai. | The boy is drinking tea. | si_boy_drink | si_no_drink,si_boy_eat,si_cup_empty
+= لڑکا چائے نہیں پی رہا ہے۔ | लड़का चाय नहीं पी रहा है। | larka chaay nahin pee raha hai. | The boy is not drinking tea. | si_no_drink | si_boy_drink,si_no_eat,si_girl_drink
+
+# to_from_spatial | Where is it? | Hear on, under, inside, near, toward, and from | spatial | 0..4 | 1
+= کپ میز پر ہے۔ | कप मेज़ पर है। | kap mez par hai. | The cup is on the table. | si_on_table | si_under_table,si_near_table,si_in_box
+= کپ میز کے نیچے ہے۔ | कप मेज़ के नीचे है। | kap mez ke neeche hai. | The cup is under the table. | si_under_table | si_on_table,si_near_table,si_out_box
+= کپ میز کے پاس ہے۔ | कप मेज़ के पास है। | kap mez ke paas hai. | The cup is near the table. | si_near_table | si_on_table,si_under_table,si_out_box
+= گیند ڈبے کے اندر ہے۔ | गेंद डिब्बे के अंदर है। | gend dibbe ke andar hai. | The ball is inside the box. | si_in_box | si_out_box,si_on_table,si_under_table
+= گیند ڈبے کے باہر ہے۔ | गेंद डिब्बे के बाहर है। | gend dibbe ke baahar hai. | The ball is outside the box. | si_out_box | si_in_box,si_near_table,si_between_trees
+= وہ گھر کی طرف جا رہا ہے۔ | वह घर की तरफ़ जा रहा है। | vo ghar ki taraf jaa raha hai. | He is going toward the house. | si_to_house | si_from_house,si_between_trees,si_both_walk
+= وہ گھر سے باہر جا رہا ہے۔ | वह घर से बाहर जा रहा है। | vo ghar se baahar jaa raha hai. | He is going out from the house. | si_from_house | si_to_house,si_door_open,si_both_walk
+= گھر دو پیڑوں کے بیچ ہے۔ | घर दो पेड़ों के बीच है। | ghar do peron ke beech hai. | The house is between two trees. | si_between_trees | si_to_house,si_from_house,home
+
+# question_words | Who, where, when, what? | Match everyday questions to the right scene | question | 0..4 | 2
+= کون کتاب پڑھ رہی ہے؟ | कौन किताब पढ़ रही है? | kaun kitaab parh rahi hai? | Who is reading a book? | si_girl_read | si_boy_eat,si_boy_sleep,si_girl_drink
+= کپ کہاں رکھا ہے؟ | कप कहाँ रखा है? | kap kahaan rakha hai? | Where is the cup placed? | si_under_table | si_in_box,si_from_house,si_light_off
+= لوگ کب سوتے ہیں؟ | लोग कब सोते हैं? | log kab sote hain? | When do people sleep? | si_boy_sleep | si_sun_bright,si_both_walk,si_boy_eat
+= بارش میں کیا چاہیے؟ | बारिश में क्या चाहिए? | baarish mein kya chaahiye? | What do you need in the rain? | rain | si_sun_bright,si_cup_empty,si_door_closed
+= شہر کیسے جاتے ہیں؟ | शहर कैसे जाते हैं? | shahar kaise jaate hain? | How do you go into the city? | taxi | si_boy_sleep,si_on_table,si_girl_read
+= دکان میں کیا ملتا ہے؟ | दुकान में क्या मिलता है? | dukaan mein kya milta hai? | What do you get at the shop? | bazaar | si_light_off,si_boy_sleep,si_out_box
+= فون پر کیسے بات کرتے ہیں؟ | फ़ोन पर कैसे बात करते हैं? | fon par kaise baat karte hain? | How do you talk on the phone? | calls | si_girl_read,si_no_eat,si_in_box
+= گھر سے باہر کون جا رہا ہے؟ | घर से बाहर कौन जा रहा है? | ghar se baahar kaun jaa raha hai? | Who is heading out from the house? | si_from_house | si_to_house,si_door_closed,si_boy_sleep
+
+# ifthen_choices | If this, then that | Follow simple if-then choices by ear | ifthen | 0..4 | 2
+= اگر بارش ہو رہی ہو تو چھتری والی تصویر دبائیے۔ | अगर बारिश हो रही हो तो छतरी वाली तस्वीर दबाइए। | agar baarish ho rahi ho to chhatri waali tasveer dabaaiye. | If it is raining, tap the umbrella picture. | rain | si_sun_bright,si_boy_sleep,si_door_closed
+= اگر دھوپ نکلے تو سورج والی تصویر دبائیے۔ | अगर धूप निकले तो सूरज वाली तस्वीर दबाइए। | agar dhoop nikle to sooraj waali tasveer dabaaiye. | If the sun is out, tap the sun picture. | si_sun_bright | rain,si_light_off,si_boy_sleep
+= اگر پیاس لگے تو بھرا ہوا گلاس دبائیے۔ | अगर प्यास लगे तो भरा हुआ गिलास दबाइए। | agar pyaas lage to bhara hua gilaas dabaaiye. | If you are thirsty, tap the full glass. | si_cup_full | si_cup_empty,si_no_drink,si_door_closed
+= اگر اندھیرا ہو تو جلتی بتی دبائیے۔ | अगर अंधेरा हो तो जलती बत्ती दबाइए। | agar andhera ho to jalti batti dabaaiye. | If it is dark, tap the lit bulb. | si_light_on | si_light_off,si_sun_bright,si_out_box
+= اگر بھوک لگے تو کھانے کی تصویر دبائیے۔ | अगर भूख लगे तो खाने की तस्वीर दबाइए। | agar bhookh lage to khaane ki tasveer dabaaiye. | If you are hungry, tap the food picture. | food | si_no_eat,si_cup_empty,taxi
+= اگر نیند آئے تو سونے والی تصویر دبائیے۔ | अगर नींद आए तो सोने वाली तस्वीर दबाइए। | agar neend aae to sone waali tasveer dabaaiye. | If you feel sleepy, tap the sleeping picture. | si_boy_sleep | si_both_walk,si_sun_bright,bazaar
+= اگر اندر آنا ہو تو کھلا دروازہ دبائیے۔ | अगर अंदर आना हो तो खुला दरवाज़ा दबाइए। | agar andar aana ho to khula darwaaza dabaaiye. | If you want to come in, tap the open door. | si_door_open | si_door_closed,si_from_house,si_light_off
+= اگر سفر پر جانا ہو تو ٹرین والی تصویر دبائیے۔ | अगर सफ़र पर जाना हो तो ट्रेन वाली तस्वीर दबाइए। | agar safar par jaana ho to tren waali tasveer dabaaiye. | If you are going on a trip, tap the train picture. | farewell | si_boy_sleep,si_on_table,si_no_drink

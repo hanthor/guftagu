@@ -45,9 +45,19 @@ data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: In
             return pool[((day.coerceAtLeast(0L)) % pool.size).toInt()]
         }
 
-        /** What to offer to say again today: the latest told in the past week on an earlier day, if it hasn't been repeated on a later day or put aside. */
-        fun again(all: Collection<Telling>, today: Long): Telling? =
-            all.filter { t -> t.first == 0 && !t.rest && !Life.holds(t) && t.day in today - 7..today - 1 && all.none { it.first == t.id && it.day > t.day } }.maxByOrNull { it.id }
+        /** True when [t] is in the short-lag procedural retell window (1–3 days ago). */
+        fun isShortLag(t: Telling, today: Long): Boolean = t.day in (today - 3)..(today - 1)
+
+        /** What to offer to say again today: prefers short-lag (1–3 days), then falls back to 4–7 days. */
+        fun again(all: Collection<Telling>, today: Long): Telling? {
+            val eligible = all.filter { t ->
+                t.first == 0 && !t.rest && !Life.holds(t) &&
+                    t.day in today - 7..today - 1 &&
+                    all.none { it.first == t.id && it.day > t.day }
+            }
+            return eligible.filter { isShortLag(it, today) }.maxByOrNull { it.id }
+                ?: eligible.maxByOrNull { it.id }
+        }
     }
 }
 
@@ -58,8 +68,57 @@ val LEVELS = listOf("Just starting" to "I know some words and greetings", "Getti
 object Report {
     const val WORDS = 10
 
+    enum class FeedbackLens(val wire: String, val label: String, val instruction: String) {
+        SURVIVAL_AND_GENDER(
+            "basics",
+            "Everyday chunks and gender agreement",
+            "Focus your hints on high-frequency everyday phrases and simple masculine/feminine agreement.",
+        ),
+        ERGATIVE_AGREEMENT(
+            "ne",
+            "Past 'ne' and verb agreement",
+            "Focus this week's hints on past-tense 'ne' and whether the verb matches the person or the thing.",
+        ),
+        POSTPOSITIONS_OBLIQUE(
+            "oblique",
+            "Postpositions and oblique forms",
+            "Focus this week's hints on postpositions and word changes before them.",
+        ),
+        ASPECT_VECTORS(
+            "vectors",
+            "Verb aspect and compound verbs",
+            "Focus this week's hints on ongoing vs completed actions and helper verbs.",
+        ),
+        POLITENESS_FLOW(
+            "politeness",
+            "Politeness and natural connectors",
+            "Focus this week's hints on aap/tum consistency and natural spoken connectors.",
+        ),
+    }
+
+    private val ROTATING = listOf(
+        FeedbackLens.ERGATIVE_AGREEMENT,
+        FeedbackLens.POSTPOSITIONS_OBLIQUE,
+        FeedbackLens.ASPECT_VECTORS,
+        FeedbackLens.POLITENESS_FLOW,
+    )
+    private val HAS_NE = Regex("""(?:^|\s)(?:मैंने|तुमने|उसने|उन्होंने|हमने|आपने|ने|نے|maine|usne|unhonne|aapne|tumne|hamne)(?:\s|$)""", RegexOption.IGNORE_CASE)
+
+    /** Phase-gated weekly feedback lens (Rule R8): Phase 1–2 stays on basics unless past 'ne' already appears. */
+    fun lensFor(day: Long, settings: Settings, text: String = ""): FeedbackLens {
+        if (settings.effectivePhase <= 2 && !HAS_NE.containsMatchIn(text)) return FeedbackLens.SURVIVAL_AND_GENDER
+        return ROTATING[((day.coerceAtLeast(0L) / 7L) % ROTATING.size).toInt()]
+    }
+
     /** A text for any AI assistant, asking for help with [t]. It says everything it holds in plain words, since the learner reads it before it goes anywhere. [say] puts it in the app's language. */
-    fun of(t: Telling, about: Line, s: Settings, kept: Collection<Kept>, say: (String, Array<Any>) -> String): String {
+    fun of(
+        t: Telling,
+        about: Line,
+        s: Settings,
+        kept: Collection<Kept>,
+        say: (String, Array<Any>) -> String,
+        lens: FeedbackLens = lensFor(t.day, s, t.text),
+    ): String {
         fun tr(en: String, vararg args: Any) = Line(say(en, arrayOf(*args)), "", "", "").forSpeaker(s.feminine).ur
         fun face(l: Line) = listOfNotNull(l.ur, l.hi, l.ro.takeIf { !s.urduOnly }).filter { it.isNotEmpty() }.joinToString(" / ")
         val out = mutableListOf(tr("I'm learning to speak everyday Hindi and Urdu. Please help me say this better."), "")
@@ -82,6 +141,7 @@ object Report {
         out += listOf(
             tr(when { spec <= 1 -> "Answer in simple, everyday Hindi."; spec >= 3 -> "Answer in simple, everyday Urdu."; else -> "Answer in simple, everyday language, with the words that Hindi and Urdu share." }) + " " + tr(script(s)),
             tr("Choose at most three points, the ones that matter most for being understood. Leave out the rest."),
+            tr("If a mistake completely breaks the meaning, fix that first.") + " " + tr(lens.instruction) + " " + tr("Ignore minor unrelated slips unless they block understanding."),
             tr("For each one, give me only a hint first, and let me try to fix it. Show me the right way after I've tried."),
             tr("If you aren't sure that something is wrong, say so."),
             tr("Don't turn everyday or local speech into bookish language. If people really say it that way, it's right."),

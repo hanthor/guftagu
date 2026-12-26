@@ -66,7 +66,7 @@ class PracticeIosTest {
         show()
         assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
         tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
-        assertTrue(store.settings.welcomed); assertTrue(has("Namaste!"))
+        assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 
     @Test fun eachTabOpens() = runComposeUiTest {

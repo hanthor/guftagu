@@ -126,7 +126,7 @@ class Speaker(private val context: Context, private val languages: () -> List<St
         if (usual == man) return
         val other = runCatching { t.voices }.getOrNull().orEmpty()
             .filter { runCatching { it.locale.isO3Language == l.isO3Language }.getOrDefault(false) && manly(it.name) == man && it.name !in lost && TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
-            .minWithOrNull(compareBy({ it.isNetworkConnectionRequired }, { it.name }))
+            .minWithOrNull(compareBy({ it.locale.country != l.country }, { it.isNetworkConnectionRequired }, { it.name }))
         if (other != null && t.setVoice(other) == TextToSpeech.SUCCESS) cast += other.name
         else { t.setLanguage(l); t.setPitch(if (man) 0.75f else 1.25f) }
     }
@@ -172,19 +172,14 @@ class Listener(private val context: Context, private val pakistan: () -> Boolean
         private set
     override var problem by mutableStateOf<String?>(null)
     private var recognizer: SpeechRecognizer? = null
-    private var urduFails = false
-    private var hindiFails = false
-    private var pakistaniFails = false
+    /** Languages the phone has turned down. */
+    private val refused = mutableSetOf<String>()
 
-    override fun start(onHeard: (String) -> Unit) {
-        val urdu = if (pakistan() && !pakistaniFails) "ur-PK" else "ur-IN"
-        val primary = if (hindiFirst()) {
-            if (hindiFails && !urduFails) urdu else "hi-IN"
-        } else {
-            if (urduFails && !hindiFails) "hi-IN" else urdu
-        }
-        start(primary, onHeard)
-    }
+    /** The best language to listen in, of those not in [without]; see [hearing]. */
+    private fun language(without: Set<String>) = hearing(listOf("hi-IN", "ur-IN", "ur-PK") - without, hindiFirst(), pakistan())
+
+    // When all have been turned down, the first is asked once more.
+    override fun start(onHeard: (String) -> Unit) = start(language(refused) ?: language(emptySet())!!, onHeard)
 
     private fun start(language: String, onHeard: (String) -> Unit) {
         cancel()
@@ -201,9 +196,8 @@ class Listener(private val context: Context, private val pakistan: () -> Boolean
                     listening = false
                     // 12 and 13: language not supported / not downloaded.
                     if (e == 12 || e == 13 || e == SpeechRecognizer.ERROR_CLIENT) {
-                        if (language == "ur-PK") { pakistaniFails = true; start(onHeard); return }
-                        if (language == "ur-IN" && !hindiFails) { urduFails = true; start("hi-IN", onHeard); return }
-                        if (language == "hi-IN" && !urduFails) { hindiFails = true; start("ur-IN", onHeard); return }
+                        refused += language
+                        language(refused)?.let { start(it, onHeard); return }
                     }
                     problem = when (e) {
                         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Speech check needs a connection. Say it aloud anyway, then reveal."
