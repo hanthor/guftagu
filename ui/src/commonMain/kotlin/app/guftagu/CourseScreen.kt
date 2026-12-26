@@ -9,24 +9,15 @@ import androidx.compose.ui.unit.dp
 @Composable private fun UnitProgress(env: Env, u: CourseUnit) = LinearProgressIndicator({ u.done(env.store.memory, env.store.past()).toFloat() / u.size() }, Modifier.fillMaxWidth().height(8.dp),
     color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
 
-/** The unit being worked on, for Today. */
-@Composable fun UnitCard(env: Env, u: CourseUnit, open: (String) -> Unit) = Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("unit:${u.id}") }) {
-    Quiet(tr("Unit %d of %d", u.index + 1, env.content.course.size))
-    Text(tr(u.title), style = MaterialTheme.typography.titleLarge)
-    Text(tr(u.goal), style = MaterialTheme.typography.bodyMedium)
-    UnitProgress(env, u)
-}
-
-/** All the units, in order. Any of them can be opened. */
-@Composable fun CourseScreen(env: Env, open: (String) -> Unit) = Page("The whole course", env) {
+/** All 13 thematic bundles, open anytime. */
+@Composable fun CourseScreen(env: Env, open: (String) -> Unit) = Page("By theme", env) {
     val s = env.store
     Teach(env, "course")
-    Quiet("Work through it in order, or open whatever you need. New recordings join the units by themselves.")
-    val now = Course.now(env.content, env.library, s)
+    Quiet("Optional topic bundles — open any theme whenever you need it. Today builds your daily mix automatically.")
     Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { open("phase") }
     env.content.course.forEach { u ->
         val left = u.size() - u.done(s.memory, s.past())
-        Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
+        Panel(color = MaterialTheme.colorScheme.surfaceContainerLow, onClick = { open("unit:${u.id}") }) {
             Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
             Quiet(tr("From Phase %d", Curriculum.unitEntryPhase(u.id, env.content.metadata)))
             Quiet(u.goal)
@@ -42,10 +33,7 @@ import androidx.compose.ui.unit.dp
     Teach(env, "unit")
     Text(tr(u.goal), style = MaterialTheme.typography.bodyLarge)
     UnitProgress(env, u)
-    val now = Course.now(c, env.library, s)
     if (u.done(s.memory, s.past()) == u.size()) Quiet("Finished. Come back to it whenever you like.")
-    else if (u == now) Quiet("This is the unit you're working on. Today takes its practice from here.")
-    else Primary("Work on this unit") { s.update { it.copy(unit = u.id) } }
 
     if (u.phrases.isNotEmpty()) Entry("Phrases", null, tr("Met %d of %d", u.met(s.memory), u.phrases.size), u.met(s.memory) == u.phrases.size) { open("phrases:${u.id}") }
     c.dialogues.filter { it.id in u.talks }.forEach { d -> Entry(d.title, if (env.settings.showUr) d.ur else null, d.sub, done("talk:${d.id}")) { open("talk:${d.id}") } }

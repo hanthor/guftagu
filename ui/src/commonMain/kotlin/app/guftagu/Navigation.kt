@@ -145,6 +145,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tellings" -> TellingsScreen(env, go)
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> PhaseScreen(env, go)
+                    "buffet" -> PhaseBuffetScreen(env, arg.toIntOrNull() ?: env.settings.effectivePhase, go)
                     "placement" -> PlacementScreen(env)
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)

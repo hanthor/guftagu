@@ -150,7 +150,7 @@ fun choosePlace(env: Env, p: String) {
 internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) {
     val offeredId = env.store.offer?.takeIf { it.day == env.store.day() }?.items?.find { it.kind == Act.HEAR }?.key?.substringAfter(':')
     val first = offeredId?.let { id -> all.find { it.id == id } } ?: run {
-        val unit = Course.now(env.content, env.library, env.store)
+        val unit = if (env.settings.unit.isNotEmpty()) Course.now(env.content, env.library, env.store) else null
         Course.pick(env.content, env.library, unit, env.store.past(), env.store.day(), env.store.heard, aim, env.settings.interests, env.store.passed).clip
     }
     Course.ahead(first, all, aim, env.store)

@@ -117,7 +117,11 @@ class UrduOnlyTest {
     }
 
     @Test fun course() {
-        tap("The whole course"); look("course")
+        tap("Where you are"); look("phase")
+        tapText(ur("Open Phase %d activities").replace("%d", "${app.store.settings.effectivePhase}")); look("phase-buffet")
+        Phase.entries.forEach { p -> tapText(ur("Phase %d").replace("%d", "${p.number}")); look("buffet-${p.number}") }
+        back()
+        tap("By theme"); look("course")
         app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back() }
     }
 

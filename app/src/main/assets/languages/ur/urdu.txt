@@ -3522,3 +3522,15 @@ Show all places | تمام جگہیں دکھائیے | सभी जगहें
 Clear filters | چھاننا صاف کیجیے | फ़िल्टर हटाइए
 Only %d recordings are turned on right now. | ابھی صرف %d ریکارڈنگ چالو ہیں۔ | अभी केवल %d रिकॉर्डिंग चालू हैं।
 Turn all places on | تمام جگہیں چالو کیجیے | सभी जगहें चालू कीजिए
+Activities for Phase %d | مرحلہ %d کی سرگرمیاں | चरण %d की गतिविधियाँ
+Open Phase %d activities | مرحلہ %d کی سرگرمیاں کھولیں | चरण %d की गतिविधियाँ खोलें
+Pick anything that fits this phase. Earlier activities stay open as you grow, and Today builds your daily mix automatically. | اس مرحلے کے مطابق جو چاہیں چنیں۔ آگے بڑھنے پر پچھلی سرگرمیاں بھی کھلی رہتی ہیں، اور آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | इस चरण के अनुरूप जो चाहें चुनें। आगे बढ़ने पर पिछली गतिविधियाँ भी खुली रहती हैं, और आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
+Listen and watch | سننا اور دیکھنا | सुनना और देखना
+Words and patterns | الفاظ اور بناوٹ | शब्द और बनावट
+With someone | کسی کے ساتھ | किसी के साथ
+Speak and tell | بولنا اور سنانا | बोलना और सुनाना
+Optional topic bundles — open any theme whenever you need it. Today builds your daily mix automatically. | اختیاری موضوعات — جب چاہیں کوئی بھی موضوع کھولیں۔ آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | वैकल्पिक विषय — जब चाहें कोई भी विषय खोलें। आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
+%d everyday themes to explore anytime | %d روزمرہ موضوعات، جب چاہیں دیکھیں | %d रोज़मर्रा के विषय, जब चाहें देखें
+Listening-only is on — speaking activities are optional. | صرف سننا چالو ہے — بولنے کی سرگرمیاں اختیاری ہیں۔ | सिर्फ़ सुनना चालू है — बोलने की गतिविधियाँ वैकल्पिक हैं।
+New in Phase %d | مرحلہ %d میں نیا | चरण %d में नया
+Keep using from Phases 1–%d | مرحلہ 1–%d کی جاری سرگرمیاں | चरण 1–%d की जारी गतिविधियाँ

@@ -68,7 +68,7 @@ class RecordingsOnlyScreensTest {
 
     @Test fun `every tab opens, and shows nothing that needs a course`() = runComposeUiTest {
         open()
-        absent("Reading", "The whole course", "Practise with someone", "Start today's practice", "Aadaab", "voice yet")
+        absent("Reading", "Where you are", "Activities for Phase", "Practise with someone", "Start today's practice", "Aadaab", "voice yet")
         onNodeWithText("Test recording").assertExists()
         tap("Library")
         onNodeWithText("Real voices").assertExists(); onNodeWithText("My words").assertExists(); onNodeWithText("Next for you").assertExists()
