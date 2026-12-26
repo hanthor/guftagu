@@ -4,3 +4,6 @@ parts | recordings
 scripts | beng
 voices | bn-IN
 places | Test Town
+# Made-up credits, also test data: they say nothing about any real recording or dictionary. key | text | source | licence
+recordings credit | Test data: made-up recordings credit. | https://example.org/recordings | https://example.org/recordings-licence
+words credit | Test data: made-up word help credit. | https://example.org/words | https://example.org/words-licence

@@ -28,6 +28,16 @@ class LanguageTest {
         assertEquals(titles, language.places.toSet())
     }
 
+    @Test fun itsCreditsAreReadWhereItHasThem() {
+        val text = File(root, "core/src/jvmTest/resources/languages/bn/language.txt").readText()
+        val bn = Language.parse(text)
+        assertEquals(Source("Test data: made-up recordings credit.", "https://example.org/recordings", "https://example.org/recordings-licence"), bn.recordings)
+        assertEquals(Source("Test data: made-up word help credit.", "https://example.org/words", "https://example.org/words-licence"), bn.words)
+        val without = Language.parse(text.lines().filterNot { "credit |" in it }.joinToString("\n"))
+        assertNull(without.recordings); assertNull(without.words)
+        assertNull(language.recordings); assertNull(language.words)
+    }
+
     /** A file left beside the languages is one the app no longer finds. */
     @Test fun everyContentFileIsInALanguagesFolder() = assertEquals(listOf("languages"), File(root, "app/src/main/assets").list().orEmpty().toList())
 }

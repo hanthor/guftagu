@@ -64,14 +64,14 @@ class PracticeIosTest {
 
     @Test fun someoneNewIsWelcomedAndThenComesHome() = runComposeUiTest {
         show()
-        assertTrue(has("How well do you speak now?")); assertFalse(has("Aadaab!"))
-        tap("Comfortable"); repeat(4) { tap("Next") }; tap("Start")
-        assertTrue(store.settings.welcomed); assertTrue(has("Aadaab!"))
+        assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
+        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
+        assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 
     @Test fun eachTabOpens() = runComposeUiTest {
-        welcomed(); show(); assertTrue(has("Aadaab!"))
-        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Progress" to "Days in a row", "Today" to "Aadaab!")) {
+        welcomed(); show(); assertTrue(has("Namaste!"))
+        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Progress" to "Days in a row", "Today" to "Namaste!")) {
             tab(name); assertEquals(tabs.indexOf(name), env.tab); assertTrue(has(there), "\"$there\" isn't on $name")
         }
     }
@@ -83,7 +83,7 @@ class PracticeIosTest {
         back(); assertTrue(has(here), "back didn't lead to \"$here\""); assertFalse(has(there), "\"$there\" is still there"); assertEquals(tab, env.tab)
     }
 
-    @Test fun recallAndBack() = visit("Show meaning", "Aadaab!") { tap("Recall") }
+    @Test fun recallAndBack() = visit("Show meaning", "Namaste!") { tap("Recall") }
     @Test fun aConversationAndBack() = visit("Show replies", content.dialogues[1].title) { tab("Library"); tap("Conversations"); tap(content.dialogues[0].title) }
     @Test fun aStoryAndBack() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
     @Test fun aScriptLessonAndBack() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }

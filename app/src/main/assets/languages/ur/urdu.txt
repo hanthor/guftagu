@@ -1474,6 +1474,8 @@ It was too hard last time, and you've had a rest from it. | پچھلی بار م
 You've heard the ones that suit your level, so here is an earlier one again. | آپ کی سطح کی سب سن چکے ہیں، اس لیے ایک پرانی پھر سے۔ | आपके स्तर की सब सुन चुके हैं, इसलिए एक पुरानी फिर से।
 Nothing new suits your level exactly. This comes closest. | آپ کی سطح کی کوئی نئی نہیں بچی۔ یہ سب سے قریب ہے۔ | आपके स्तर की कोई नई नहीं बची। यह सबसे क़रीब है।
 Easy for you | آپ کے لیے آسان | आपके लिए आसान
+Level | سطح | स्तर
+Level and place | سطح اور جگہ | स्तर और जगह
 Your level | آپ کی سطح کی | आपके स्तर की
 A stretch | ذرا مشکل | ज़रा मुश्किल
 Hard for now | ابھی مشکل | अभी मुश्किल
@@ -2724,3 +2726,72 @@ With a helper | مددگار کے ساتھ | मददगार के साथ
 Say this aloud, then let them tap the picture. | یہ بلند آواز سے کہیے، پھر انھیں تصویر دبانے دیجیے۔ | यह ज़ोर से कहिए, फिर उन्हें तस्वीर दबाने दीजिए।
 Hear a short sentence and tap one of four scenes. | چھوٹا سا جملہ سنیے اور چار میں سے ایک تصویر دبائیے۔ | छोटा-सा वाक्य सुनिए और चार में से एक तस्वीर दबाइए।
 
+
+# Wave 5C: SLA upgrades, barrier info-gap games, dual-script bridge, and weekly feedback lenses
+If a mistake completely breaks the meaning, fix that first. | اگر کوئی غلطی مطلب کو بالکل بگاڑ دے تو پہلے اسے ٹھیک کیجیے۔ | अगर कोई ग़लती मतलब को बिल्कुल बिगाड़ दे तो पहले उसे ठीक कीजिए।
+Ignore minor unrelated slips unless they block understanding. | غیر متعلق چھوٹی غلطیوں کو نظر انداز کیجیے جب تک وہ سمجھ میں رکاوٹ نہ بنیں۔ | अलग-थलग छोटी ग़लतियों को छोड़ दीजिए जब तक वे समझ में रुकावट न बनें।
+Half the facts each | دونوں کے پاس آدھی بات | दोनों के पास आधी जानकारी
+Hear the contrast | فرق سنیے | फ़र्क़ सुनिए
+Listen first, then pick what the sentence meant. | پہلے سنیے، پھر چنیے کہ جملے کا مطلب کیا تھا۔ | पहले सुनिए, फिर चुनिए कि वाक्य का मतलब क्या था।
+Two screens over Iroh or a QR link — no account needed | دو اسکرینیں براہِ راست ربط یا کوڈ کے ذریعے — بغیر کسی کھاتے کے | दो स्क्रीनें सीधे संपर्क या कोड लिंक से — बिना किसी खाते के
+Played: %d of %d | کھیلے گئے: %d میں سے %d | खेले गए: %d में से %d
+Check together | مل کر دیکھیے | मिलकर देखिए
+Next card | اگلا کارڈ | अगला कार्ड
+Check that both screens show this same picture before starting. | شروع کرنے سے پہلے دیکھ لیجیے کہ دونوں اسکرینوں پر یہی تصویر ہے۔ | शुरू करने से पहले देख लीजिए कि दोनों स्क्रीनों पर यही तस्वीर है।
+Start synced on both phones | دونوں فون پر ایک ساتھ شروع کریں | दोनों फ़ोन पर एक साथ शुरू करें
+Synced live | براہِ راست جڑے ہوئے | लाइव जुड़े हुए
+Partner filled %d of %d | ساتھی نے %d میں سے %d بھرے | साथी ने %d में से %d भरे
+Send voice hint | آواز میں اشارہ بھیجیں | आवाज़ में इशारा भेजें
+Play hint %d | اشارہ %d سنیں | इशारा %d सुनें
+Choose a game | ایک کھیل چنیے | एक खेल चुनिए
+One helper | ایک مددگار | एक मददगार
+Two-way (50/50) | دو طرفہ (50/50) | दो-तरफ़ा (50/50)
+Side A | حصہ ا | हिस्सा अ
+Learner's half | سیکھنے والے کا حصہ | सीखने वाले का हिस्सा
+Side B | حصہ ب | हिस्सा ब
+Helper's half | مددگار کا حصہ | मददगार का हिस्सा
+Hide partner QR | ساتھی کا کوڈ چھپائیں | साथी का कोड छिपाएँ
+Show partner QR | ساتھی کا کوڈ دکھائیں | साथी का कोड दिखाएँ
+New round | نیا دور | नया दौर
+Copy partner link | ساتھی کا لنک کاپی کریں | साथी का लिंक कॉपी करें
+Your partner opens the link in any browser — no app or account needed. | آپ کے ساتھی کسی بھی براؤزر میں یہ لنک کھول لیں — نہ ایپ چاہیے نہ کھاتہ۔ | आपके साथी किसी भी ब्राउज़र में यह लिंक खोल लें — न ऐप चाहिए न खाता।
+Your half to share | آپ کا بتانے والا حصہ | आपका बताने वाला हिस्सा
+Ask your partner | اپنے ساتھی سے پوچھیے | अपने साथी से पूछिए
+Tap the pictures in the order your partner describes. | ساتھی جس ترتیب سے بتائیں اسی ترتیب سے تصویریں دبائیے۔ | साथी जिस क्रम में बताएँ उसी क्रम में तस्वीरें दबाइए।
+You matched %d of %d | آپ نے %d میں سے %d ملائے | आपने %d में से %d मिलाए
+Back after a break (same voice for now). | وقفے کے بعد دوبارہ (ابھی وہی آواز ہے)۔ | विराम के बाद फिर से (अभी वही आवाज़ है)।
+Back after a break — check if you still catch it. | وقفے کے بعد دوبارہ — دیکھیے اب بھی فوراً پکڑ لیتے ہیں۔ | विराम के बाद फिर से — देखिए अब भी तुरंत पकड़ लेते हैं।
+Key words first | پہلے خاص الفاظ | पहले मुख्य शब्द
+Why this form? | یہ صورت کیوں؟ | यह रूप क्यों?
+Focus lens | اس ہفتے کی توجہ | इस हफ़्ते का ध्यान
+Each person sees half the facts on their own screen | ہر ایک اپنی اسکرین پر آدھی بات دیکھتا ہے | हर कोई अपनी स्क्रीन पर आधी जानकारी देखता है
+Hide key words | خاص الفاظ چھپائیں | मुख्य शब्द छिपाएँ
+Key words to listen for | سننے کے لیے خاص الفاظ | सुनने के लिए मुख्य शब्द
+No key words stood out here. | یہاں کوئی خاص الفاظ الگ سے نہیں نکلے۔ | यहाँ कोई मुख्य शब्द अलग से नहीं निकले।
+Flash other script | دوسرا رسم الخط جھلکائیں | दूसरी लिपि झलकाएँ
+Write what you said | جو آپ نے کہا وہ لکھیے | जो आपने कहा वह लिखिए
+Feedback prompt | رائے لینے کا پیغام | सुझाव लेने का संदेश
+Copy feedback prompt | پیغام کاپی کریں | संदेश कॉपी करें
+Get feedback from an AI assistant | کسی ذہین مددگار سے رائے لیں | किसी स्मार्ट सहायक से सुझाव लें
+Nothing is sent anywhere by this page. Copy the prompt into any AI assistant you trust, or use the local MCP bridge. | یہ صفحہ کہیں کچھ نہیں بھیجتا۔ پیغام کاپی کر کے اپنی پسند کے مددگار کو دیں یا مقامی پل استعمال کریں۔ | यह पेज कहीं कुछ नहीं भेजता। संदेश कॉपी करके अपने भरोसेमंद सहायक को दें या लोकल ब्रिज इस्तेमाल करें।
+Sixteen pictures, secret path | سولہ تصویریں، خفیہ راستہ | सोलह तस्वीरें, छिपा रास्ता
+Describe four pictures in order without showing your screen | اسکرین دکھائے بغیر چار تصویریں ترتیب سے بتائیے | स्क्रीन दिखाए बिना चार तस्वीरें क्रम से बताइए
+Two stalls in the bazaar | بازار کی دو دکانیں | बाज़ार की दो दुकानें
+Compare prices by talking and find the cheaper stall for four items | بات کر کے دام ملائیے اور چار چیزوں کی سستی دکان ڈھونڈیے | बात करके दाम मिलाइए और चार चीज़ों की सस्ती दुकान ढूँढिए
+At the railway station | ریلوے اسٹیشن پر | रेलवे स्टेशन पर
+Ask your partner for platforms and departure times | ساتھی سے پلیٹ فارم اور ٹرین کے وقت پوچھیے | साथी से प्लेटफ़ॉर्म और ट्रेन का समय पूछिए
+Everyday chunks and gender agreement | روزمرہ جملے اور تذکیر و تانیث | रोज़मर्रा के वाक्य और लिंग-मेल
+Focus your hints on high-frequency everyday phrases and simple masculine/feminine agreement. | اپنے اشارے روزمرہ کے عام جملوں اور آسان تذکیر و تانیث پر رکھیں۔ | अपने इशारे रोज़मर्रा के आम वाक्यों और आसान स्त्रीलिंग/पुल्लिंग मेल पर रखें।
+Past 'ne' and verb agreement | ماضی کا «نے» اور فعل کا میل | भूतकाल का 'ने' और क्रिया का मेल
+Focus this week's hints on past-tense 'ne' and whether the verb matches the person or the thing. | اس ہفتے کے اشارے ماضی کے «نے» اور اس پر رکھیں کہ فعل شخص سے ملتا ہے یا چیز سے۔ | इस हफ़्ते के इशारे भूतकाल के 'ने' और इस पर रखें कि क्रिया व्यक्ति से मिलती है या चीज़ से।
+Postpositions and oblique forms | حروفِ ربط اور بدلی ہوئی صورتیں | परसर्ग और बदला हुआ रूप
+Focus this week's hints on postpositions and word changes before them. | اس ہفتے کے اشارے حروفِ ربط اور ان سے پہلے لفظ کی تبدیلی پر رکھیں۔ | इस हफ़्ते के इशारे परसर्ग और उनसे पहले शब्द के बदलाव पर रखें।
+Verb aspect and compound verbs | فعل کا انداز اور مرکب فعل | क्रिया का रूप और संयुक्त क्रियाएँ
+Focus this week's hints on ongoing vs completed actions and helper verbs. | اس ہفتے کے اشارے جاری اور مکمل کام اور مددگار افعال پر رکھیں۔ | इस हफ़्ते के इशारे जारी और पूरे काम तथा सहायक क्रियाओं पर रखें।
+Politeness and natural connectors | شائستگی اور قدرتی جوڑنے والے لفظ | शिष्टता और सहज जोड़ने वाले शब्द
+Focus this week's hints on aap/tum consistency and natural spoken connectors. | اس ہفتے کے اشارے آپ اور تم کے درست استعمال اور قدرتی جوڑنے والے لفظوں پر رکھیں۔ | इस हफ़्ते के इशारे आप और तुम के सही उपयोग और बोलचाल के सहज शब्दों पर रखें।
+Sent. | بھیج دیا گیا۔ | भेज दिया गया।
+Could not send right now. | ابھی نہیں بھیج سکے۔ | अभी नहीं भेज सके।
+How the sentence was put | جملہ کیسے بنا تھا | वाक्य कैसे बना था
+Look at the short note on the form below, then hear the line once more. | نیچے بناوٹ پر چھوٹی سی وضاحت دیکھیے، پھر جملہ ایک بار اور سنیے۔ | नीचे बनावट पर छोटी-सी बात देखिए, फिर वाक्य एक बार और सुनिए।
+Mostly how sentences were put together. Look at the short note on the form when a spot stops you. | زیادہ تر جملے کی بناوٹ۔ جب کوئی جگہ روکے تو اس کی چھوٹی وضاحت دیکھ لیں۔ | ज़्यादातर वाक्य की बनावट। जब कोई जगह रोके तो उसकी छोटी-सी बात देख लें।

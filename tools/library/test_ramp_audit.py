@@ -76,6 +76,7 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['phonemic_acuity']['item_count'] == 6
     assert by_id['photos_pronouns_si']['status'] == 'built'
     assert by_id['photos_pronouns_si']['item_count'] == 5
+    assert by_id['barrier_info_gap']['status'] == 'built'
 
 
 def test_automated_lints_catch_real_gaps_with_zero_hard_errors():
