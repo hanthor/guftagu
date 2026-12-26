@@ -57,3 +57,20 @@ CREATE TABLE IF NOT EXISTS feedback (
 CREATE INDEX IF NOT EXISTS feedback_phone ON feedback (phone);
 CREATE INDEX IF NOT EXISTS feedback_target ON feedback (kind, target, day);
 CREATE TABLE IF NOT EXISTS feedback_days (day INTEGER PRIMARY KEY, count INTEGER NOT NULL);
+
+-- Anonymous feedback reporter age & daily quota (hashed phone only; deleted on POST /delete).
+CREATE TABLE IF NOT EXISTS feedback_reporters (
+  phone TEXT PRIMARY KEY,
+  first INTEGER NOT NULL,
+  last INTEGER NOT NULL,
+  day INTEGER NOT NULL,
+  count INTEGER NOT NULL
+) WITHOUT ROWID;
+
+-- Ephemeral daily-rotating network-diversity cohort per feedback row (never reversible to IP, pruned after 45 days, deleted on POST /delete).
+CREATE TABLE IF NOT EXISTS feedback_signals (
+  feedback_id INTEGER PRIMARY KEY,
+  cohort TEXT NOT NULL,
+  day INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS feedback_signals_day ON feedback_signals (day);

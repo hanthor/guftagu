@@ -112,6 +112,7 @@ test('rejects private targets, empty payloads, oversized notes, and unknown fiel
     { phone: p },
     { phone: p, feedback: { kind: 'clip', target: 'private_123_abc', tags: ['audio'] } },
     { phone: p, feedback: { kind: 'clip', target: 'foo/private_bar', note: 'hi' } },
+    { phone: p, feedback: { kind: 'story', target: 'user_my_story', tags: ['wrong_word'] } },
     { phone: p, feedback: { kind: 'clip', target: 'dar', tags: [], note: '   ' } },
     { phone: p, feedback: { kind: 'clip', target: 'dar', note: 'x'.repeat(1001) } },
     { phone: p, feedback: { kind: 'bogus', target: 'dar', tags: ['audio'] } },
@@ -146,7 +147,7 @@ test('enforces narrow CORS only on /feedback and /delete, not /votes', async () 
   assert.equal(votesRes.headers.get('access-control-allow-origin'), null);
 });
 
-test('enforces daily limits and deletes feedback only for the requesting phone', async () => {
+test('enforces daily limits and deletes feedback, reporters, and signals only for the requesting phone', async () => {
   const a = phone(), b = phone();
   await call('feedback', { phone: a, feedback: { kind: 'clip', target: 'dar', note: 'one' } });
   await call('feedback', { phone: b, feedback: { kind: 'clip', target: 'dar', note: 'two' } });
@@ -154,14 +155,62 @@ test('enforces daily limits and deletes feedback only for the requesting phone',
     assert.equal((await call('feedback', { phone: a, feedback: { kind: 'clip', target: 'dar', note: `m${i}` } })).status, 200);
   }
   assert.equal((await call('feedback', { phone: a, feedback: { kind: 'clip', target: 'dar', note: 'over' } })).status, 429);
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM feedback_signals').get().n, 21);
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM feedback_reporters').get().n, 2);
 
   const del = await call('delete', { phone: a }, { origin: 'https://guftagu-web.trogdor30001.workers.dev' });
   assert.equal(del.status, 200);
   assert.equal(del.headers.get('access-control-allow-origin'), 'https://guftagu-web.trogdor30001.workers.dev');
   const left = sqlite.prepare('SELECT note FROM feedback').all();
   assert.deepEqual(left.map((r) => r.note), ['two']);
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM feedback_signals').get().n, 1);
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM feedback_reporters').get().n, 1);
 
   const day = Math.floor(Date.now() / 86400000);
   sqlite.prepare('INSERT OR REPLACE INTO feedback_days (day, count) VALUES (?, 500)').run(day);
   assert.equal((await call('feedback', { phone: b, feedback: { kind: 'clip', target: 'dar', note: 'full' } })).status, 503);
+});
+
+test('GET /triage requires TRIAGE_TOKEN, returns ephemeral aliases, collapses same-IP cohorts, and tracks aged devices', async () => {
+  const a = phone(), b = phone(), c = phone();
+  await call('feedback', { phone: a, feedback: { kind: 'book', target: 'croc', tags: ['wrong_word'], note: 'Typo A' } }, { ip: '198.51.100.10' });
+  await call('feedback', { phone: b, feedback: { kind: 'book', target: 'croc', tags: ['wrong_word'], note: 'Typo B' } }, { ip: '198.51.100.10' });
+  await call('feedback', { phone: c, feedback: { kind: 'book', target: 'croc', tags: ['wrong_word'], note: 'Typo C' } }, { ip: '203.0.113.20' });
+  // Age reporter c back by 2 days.
+  sqlite.prepare('UPDATE feedback_reporters SET first = first - 2 WHERE phone = (SELECT phone FROM feedback WHERE note = ?)').run('Typo C');
+
+  const triageCall = (token, origin) => worker.fetch(new Request('https://votes.test/triage?days=30', {
+    method: 'GET',
+    headers: {
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+      ...(origin ? { origin } : {}),
+    },
+  }), env);
+
+  // Disabled when TRIAGE_TOKEN is unset.
+  assert.equal((await triageCall('anything-long-enough-12345')).status, 404);
+
+  env.TRIAGE_TOKEN = 'test-triage-secret-token-2026';
+  env.COHORT_SALT = 'test-cohort-salt';
+  assert.equal((await triageCall('')).status, 401);
+  assert.equal((await triageCall('wrong-token')).status, 401);
+
+  const ok = await triageCall('test-triage-secret-token-2026', 'https://guftagu-web.trogdor30001.workers.dev');
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('access-control-allow-origin'), null);
+  const raw = await ok.text();
+  assert.ok(!raw.includes(a) && !raw.includes(b) && !raw.includes(c));
+  assert.ok(!raw.includes('198.51.100') && !raw.includes('203.0.113'));
+  assert.ok(!/[0-9a-f]{64}/.test(raw), 'must never leak 64-hex hashes');
+
+  const data = JSON.parse(raw);
+  assert.equal(data.format, 1);
+  assert.equal(data.events.length, 3);
+  const byNote = Object.fromEntries(data.events.map((e) => [e.note, e]));
+  assert.match(byNote['Typo A'].reporter, /^r-\d+$/);
+  assert.match(byNote['Typo A'].cohort, /^c-\d+$/);
+  assert.equal(byNote['Typo A'].cohort, byNote['Typo B'].cohort, 'same IP same day must collapse to one cohort');
+  assert.notEqual(byNote['Typo A'].cohort, byNote['Typo C'].cohort, 'different IP gets distinct cohort');
+  assert.equal(byNote['Typo A'].aged, false);
+  assert.equal(byNote['Typo C'].aged, true);
 });

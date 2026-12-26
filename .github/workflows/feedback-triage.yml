@@ -1,0 +1,56 @@
+name: Feedback triage
+
+# Pulls anonymized, quorum-gated trends from the votes Worker's /triage endpoint
+# and maintains a weekly digest + bounded content-fix issues (never letting a
+# single report or Sybil burst trigger app redesigns).
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print planned issue actions without creating or updating issues'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: feedback-triage
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run feedback triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GUFTAGU_TRIAGE_TOKEN: ${{ secrets.GUFTAGU_TRIAGE_TOKEN }}
+          HIVE_AUTO_CONTENT_FIXES: ${{ vars.HIVE_AUTO_CONTENT_FIXES }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ -z "$GUFTAGU_TRIAGE_TOKEN" ]; then
+            echo "::notice::GUFTAGU_TRIAGE_TOKEN is not configured yet. See docs/feedback-loop.md for the 2-step setup."
+            exit 0
+          fi
+          gh label create feedback-digest --color 0075ca --description "Rolling weekly anonymous feedback trends" --force
+          gh label create feedback-trend --color d93f0b --description "Quorum-backed feedback trend across multiple learners" --force
+          gh label create content-fix --color bfdadc --description "Narrow fix scoped to one content item" --force
+          args="--url https://guftagu-votes.trogdor30001.workers.dev/triage --days 30"
+          if [ "$HIVE_AUTO_CONTENT_FIXES" = "false" ]; then
+            args="$args --no-hive-auto"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            args="$args --dry-run"
+          else
+            args="$args --apply"
+          fi
+          python3 tools/library/feedback_triage.py $args

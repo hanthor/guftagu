@@ -5,6 +5,7 @@
  *   POST /feedback {"phone": 32 hex digits, "feedback": {"kind", "target", "tags"?, "note"?, "phase"?, "spectrum"?, "app"?, "surface"?}}
  *   POST /delete   {"phone": 32 hex digits}
  *   GET  /summary  counts for each recording, and the ones set aside
+ *   GET  /triage   authenticated anonymous trend feed for GitHub issue triage (no hashes or IPs)
  */
 
 import { fit, ODD } from './scale.js';
@@ -133,7 +134,11 @@ async function submit(request, env) {
 function feedbackOf(f) {
   only(f, ['kind', 'target', 'tags', 'note', 'phase', 'spectrum', 'app', 'surface']);
   if (typeof f.kind !== 'string' || !FEEDBACK_KINDS.includes(f.kind)) throw new Refused(400, 'Bad kind.');
-  if (typeof f.target !== 'string' || f.target.length < 1 || f.target.length > 120 || /[\x00-\x1f]/.test(f.target) || f.target.toLowerCase().includes('private_')) {
+  if (typeof f.target !== 'string' || f.target.length < 1 || f.target.length > 120 || /[\x00-\x1f]/.test(f.target)) {
+    throw new Refused(400, 'Bad target.');
+  }
+  const lowTarget = f.target.toLowerCase();
+  if (lowTarget.includes('private_') || lowTarget.includes('user_')) {
     throw new Refused(400, 'Bad target.');
   }
   const tags = f.tags === undefined ? [] : f.tags;
@@ -149,6 +154,30 @@ function feedbackOf(f) {
   if (f.app !== undefined && !FEEDBACK_APPS.includes(f.app)) throw new Refused(400, 'Bad app.');
   if (f.surface !== undefined && !FEEDBACK_SURFACES.includes(f.surface)) throw new Refused(400, 'Bad surface.');
   return { kind: f.kind, target: f.target, tags, note, phase: f.phase ?? null, spectrum: f.spectrum ?? null, app: f.app ?? null, surface: f.surface ?? null };
+}
+
+/** Daily-rotating, non-reversible network-diversity cohort hash; unlinkable across days and never stores raw IP. */
+async function cohortOf(request, env, day) {
+  const salt = env.COHORT_SALT || 'default';
+  const net = network(request);
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`guftagu-cohort:${salt}:${day}:${net}`));
+  return [...new Uint8Array(d)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** Constant-time bearer-token verification using SHA-256 digests so length and prefix never leak. */
+async function authorized(request, secret) {
+  const header = request.headers.get('authorization') ?? '';
+  const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
+  if (!token) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest('SHA-256', enc.encode(token)),
+    crypto.subtle.digest('SHA-256', enc.encode(secret)),
+  ]);
+  const av = new Uint8Array(a), bv = new Uint8Array(b);
+  let diff = 0;
+  for (let i = 0; i < av.length; i++) diff |= av[i] ^ bv[i];
+  return diff === 0;
 }
 
 function corsHeaders(request) {
@@ -170,7 +199,7 @@ function withCors(response, cors) {
 }
 
 async function submitFeedback(request, env) {
-  await calm(env.WRITES, request);
+  await calm(env.FEEDBACK_WRITES ?? env.WRITES, request);
   const body = await read(request);
   only(body, ['phone', 'feedback']);
   const id = phoneOf(body);
@@ -182,12 +211,73 @@ async function submitFeedback(request, env) {
   ]);
   if ((seen.results[0]?.n ?? 0) >= PHONE_FEEDBACK) throw new Refused(429, 'Enough for today.');
   if ((total.results[0]?.count ?? 0) >= ALL_FEEDBACK) throw new Refused(503, 'Full for today. Try tomorrow.');
+  const cohort = await cohortOf(request, env, day);
   await env.DB.batch([
+    env.DB.prepare('INSERT INTO feedback_reporters (phone, first, last, day, count) VALUES (?1, ?2, ?2, ?2, 1) ON CONFLICT (phone) DO UPDATE SET last = ?2, count = CASE WHEN day = ?2 THEN count + 1 ELSE 1 END, day = ?2').bind(phone, day),
     env.DB.prepare('INSERT INTO feedback (phone, kind, target, tags, note, phase, spectrum, app, surface, day) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)')
       .bind(phone, f.kind, f.target, JSON.stringify(f.tags), f.note, f.phase, f.spectrum, f.app, f.surface, day),
+    env.DB.prepare('INSERT INTO feedback_signals (feedback_id, cohort, day) VALUES (last_insert_rowid(), ?1, ?2)').bind(cohort, day),
     env.DB.prepare('INSERT INTO feedback_days (day, count) VALUES (?1, 1) ON CONFLICT (day) DO UPDATE SET count = count + 1').bind(day),
+    env.DB.prepare('DELETE FROM feedback_signals WHERE day < ?1').bind(day - 45),
   ]);
   return json({ saved: true });
+}
+
+async function triage(request, env) {
+  if (!env.TRIAGE_TOKEN || env.TRIAGE_TOKEN.length < 16) throw new Refused(404, 'Nothing here.');
+  if (!(await authorized(request, env.TRIAGE_TOKEN))) throw new Refused(401, 'Unauthorized.');
+  const url = new URL(request.url);
+  const rawDays = url.searchParams.get('days');
+  const windowDays = rawDays === null ? 30 : Math.min(90, Math.max(1, Number.parseInt(rawDays, 10) || 30));
+  const nowDay = today();
+  const rawSince = url.searchParams.get('since_day');
+  const parsedSince = rawSince !== null ? Number.parseInt(rawSince, 10) : NaN;
+  const sinceDay = Number.isInteger(parsedSince) && parsedSince >= 0 ? parsedSince : nowDay - windowDays + 1;
+  const rows = (await env.DB.prepare(`
+    SELECT f.id, f.phone, f.kind, f.target, f.tags, f.note, f.phase, f.spectrum, f.app, f.surface, f.day,
+           s.cohort, fr.first AS fr_first, fr.last AS fr_last, p.first AS p_first
+    FROM feedback f
+    LEFT JOIN feedback_signals s ON s.feedback_id = f.id
+    LEFT JOIN feedback_reporters fr ON fr.phone = f.phone
+    LEFT JOIN phones p ON p.id = f.phone
+    WHERE f.day >= ?1
+    ORDER BY f.id DESC
+    LIMIT 2000
+  `).bind(sinceDay).all()).results;
+
+  const reporters = new Map();
+  const cohorts = new Map();
+  const alias = (map, key, prefix) => {
+    let v = map.get(key);
+    if (!v) { v = `${prefix}-${map.size + 1}`; map.set(key, v); }
+    return v;
+  };
+  const events = rows.map((r) => {
+    let tags = [];
+    try { const parsed = JSON.parse(r.tags); if (Array.isArray(parsed)) tags = parsed; } catch { }
+    const reporter = alias(reporters, r.phone, 'r');
+    const cohortKey = r.cohort ? `${r.day}:${r.cohort}` : `missing:${r.id}`;
+    const cohort = alias(cohorts, cohortKey, 'c');
+    const aged = (r.p_first != null && r.p_first < r.day) ||
+      (r.fr_first != null && r.fr_first < r.day) ||
+      (r.fr_last != null && r.fr_first != null && r.fr_last > r.fr_first);
+    return {
+      id: r.id,
+      reporter,
+      cohort,
+      aged: Boolean(aged),
+      kind: r.kind,
+      target: r.target,
+      tags,
+      note: r.note,
+      phase: r.phase,
+      spectrum: r.spectrum,
+      app: r.app,
+      surface: r.surface,
+      day: r.day,
+    };
+  });
+  return json({ format: 1, day: nowDay, window_days: windowDays, events }, 200, { 'cache-control': 'no-store' });
 }
 
 async function forget(request, env) {
@@ -198,7 +288,9 @@ async function forget(request, env) {
   await env.DB.batch([
     env.DB.prepare('DELETE FROM votes WHERE phone = ?').bind(phone),
     env.DB.prepare('DELETE FROM wishes WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM feedback_signals WHERE feedback_id IN (SELECT id FROM feedback WHERE phone = ?)').bind(phone),
     env.DB.prepare('DELETE FROM feedback WHERE phone = ?').bind(phone),
+    env.DB.prepare('DELETE FROM feedback_reporters WHERE phone = ?').bind(phone),
     env.DB.prepare('DELETE FROM phones WHERE id = ?').bind(phone),
   ]);
   // The same answer whether or not there was anything, so that nobody can test a number.
@@ -264,7 +356,7 @@ export default {
     if (request.method === 'OPTIONS' && (pathname === '/feedback' || pathname === '/delete')) {
       return new Response(null, { status: 204, headers: cors });
     }
-    const routes = { 'POST /votes': submit, 'POST /feedback': submitFeedback, 'POST /delete': forget, 'GET /summary': summary };
+    const routes = { 'POST /votes': submit, 'POST /feedback': submitFeedback, 'POST /delete': forget, 'GET /summary': summary, 'GET /triage': triage };
     const run = routes[`${request.method} ${pathname}`];
     if (!run) return withCors(no(Object.keys(routes).some((r) => r.endsWith(' ' + pathname)) ? 405 : 404, 'Nothing here.'), cors);
     try { return withCors(await run(request, env), cors); } catch (e) {

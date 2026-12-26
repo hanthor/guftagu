@@ -99,10 +99,18 @@ There is no admin page, so there is no password to steal.
 }
 ```
 
-- `POST /feedback` and `POST /delete` accept CORS requests from `https://guftagu-web(.<subd>).workers.dev` and `http://localhost` / `http://127.0.0.1`. `/votes` remains non-CORS.
-- Target IDs containing `private_` are rejected with `400`.
-- Daily limits: 20 feedback submissions per hashed device ID and 500 across all devices per UTC day.
-- `POST /delete` deletes all feedback rows matching the hashed device ID alongside votes and wishes.
+- `POST /feedback` and `POST /delete` accept CORS requests from `https://guftagu-web(.<subd>).workers.dev` and `http://localhost` / `http://127.0.0.1`. `/votes` and `/triage` remain non-CORS.
+- Target IDs containing `private_` or `user_` are rejected with `400`.
+- Daily limits: 20 feedback submissions per hashed device ID and 500 across all devices per UTC day, plus 6 feedback writes/minute per network (`FEEDBACK_WRITES`).
+- `feedback_reporters` tracks anonymous first/last seen day per hashed device ID, and `feedback_signals` stores a daily-rotating non-reversible cohort hash (salted with `COHORT_SALT`, auto-pruned after 45 days). Neither stores raw IPs.
+- `POST /delete` deletes all feedback, `feedback_reporters`, and `feedback_signals` rows matching the hashed device ID alongside votes and wishes.
+- `GET /triage` requires `Authorization: Bearer <TRIAGE_TOKEN>` (disabled with `404` when unset) and returns ephemeral per-response aliases (`r-*`, `c-*`) with zero raw IDs, hashes, or IPs. See [`docs/feedback-loop.md`](../docs/feedback-loop.md).
+
+Configure secrets once (see `docs/feedback-loop.md`):
+```bash
+openssl rand -hex 32 | npx wrangler secret put TRIAGE_TOKEN
+openssl rand -hex 32 | npx wrangler secret put COHORT_SALT
+```
 
 Export and summarize outside the repository:
 

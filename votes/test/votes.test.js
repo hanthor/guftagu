@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days', 'feedback_reporters', 'feedback_signals'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
