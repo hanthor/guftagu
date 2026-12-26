@@ -2795,3 +2795,125 @@ Could not send right now. | ابھی نہیں بھیج سکے۔ | अभी न�
 How the sentence was put | جملہ کیسے بنا تھا | वाक्य कैसे बना था
 Look at the short note on the form below, then hear the line once more. | نیچے بناوٹ پر چھوٹی سی وضاحت دیکھیے، پھر جملہ ایک بار اور سنیے۔ | नीचे बनावट पर छोटी-सी बात देखिए, फिर वाक्य एक बार और सुनिए।
 Mostly how sentences were put together. Look at the short note on the form when a spot stops you. | زیادہ تر جملے کی بناوٹ۔ جب کوئی جگہ روکے تو اس کی چھوٹی وضاحت دیکھ لیں۔ | ज़्यादातर वाक्य की बनावट। जब कोई जगह रोके तो उसकी छोटी-सी बात देख लें।
+
+# Wave 6A: Phase 3A bridge stories and CC-BY wordless animated shorts
+The Tortoise and the Hare | کچھوا اور خرگوش | कछुआ और ख़रगोश
+A familiar race, told in everyday Hindi and Urdu | ایک جانی پہچانی دوڑ، روزمرہ کی زبان میں | एक जानी-पहचानी दौड़, रोज़मर्रा की भाषा में
+He rested in the shade and fell asleep | وہ چھاؤں میں آرام کرنے رکا اور سو گیا | वह छाँव में आराम करने रुका और सो गया
+He lost his way in the forest | وہ جنگل میں راستہ بھول گیا | वह जंगल में रास्ता भूल गया
+He stopped to drink water | وہ پانی پینے کے لیے رک گیا | वह पानी पीने के लिए रुक गया
+The slow, steady tortoise | دھیرے مگر لگاتار چلنے والا کچھوا | धीरे पर लगातार चलने वाला कछुआ
+The fast hare | تیز دوڑنے والا خرگوش | तेज़ दौड़ने वाला ख़रगोश
+Both reached together | دونوں ایک ساتھ پہنچے | दोनों एक साथ पहुँचे
+pride | غرور | ग़ुरूर
+shade | چھاؤں | छाँव
+line | لکیر | लकीर
+The Boy Who Cried Wolf | بھیڑیا آیا | भेड़िया आया
+The classic warning tale about trust | بھروسے کے بارے میں مشہور کہانی | भरोसे के बारे में जानी-पहचानी कहानी
+They heard the boy call for help | انھوں نے لڑکے کی مدد کی آواز سنی | उन्होंने लड़के की मदद की आवाज़ सुनी
+They wanted to bring him lunch | وہ اسے دوپہر کا کھانا دینے آئے | वे उसे दोपहर का खाना देने आए
+They were looking for a lost cow | وہ کھوئی ہوئی گائے ڈھونڈ رہے تھے | वे खोई हुई गाय ढूँढ रहे थे
+Nobody believed him after his lies | اس کے جھوٹ کے بعد کسی کو یقین نہ رہا | उसके झूठ के बाद किसी को यक़ीन न रहा
+Everyone had left the village | سب لوگ گاؤں چھوڑ کر جا چکے تھے | सब लोग गाँव छोड़कर जा चुके थे
+The boy stayed completely quiet | لڑکا بالکل چپ رہا | लड़का बिलकुल चुप रहा
+wolf | بھیڑیا | भेड़िया
+mischief | مستی | मस्ती
+trust | یقین | यक़ीन
+The Lion and the Mouse | شیر اور چوہا | शेर और चूहा
+Even a tiny friend can save a giant | ایک چھوٹا دوست بھی بڑی جان بچا سکتا ہے | एक छोटा दोस्त भी बड़ी जान बचा सकता है
+He laughed and took pity on it | وہ ہنس پڑا اور ترس کھا گیا | वह हँस पड़ा और तरस खा गया
+The mouse ran too fast | چوہا بہت تیز بھاگ گیا | चूहा बहुत तेज़ भाग गया
+The lion was already full | شیر کا پیٹ پہلے سے بھرا تھا | शेर का पेट पहले से भरा था
+By chewing through the hunter's net | شکاری کا جال دانتوں سے کاٹ کر | शिकारी का जाल दाँतों से काटकर
+By calling the other lions | دوسرے شیروں کو بلا کر | दूसरे शेरों को बुलाकर
+By scaring the hunter away | شکاری کو ڈرا کر بھگا کر | शिकारी को डराकर भगाकर
+paw | پنجہ | पंजा
+hunter | شکاری | शिकारी
+net | جال | जाल
+The Fox and the Grapes | لومڑی اور انگور | लोमड़ी और अंगूर
+A quick story about excuses when things are out of reach | جب چیز ہاتھ نہ آئے تو بہانوں کی چھوٹی کہانی | जब चीज़ हाथ न आए तो बहानों की छोटी कहानी
+The vine was too high to reach | بیل بہت اونچی تھی | बेल बहुत ऊँची थी
+The gardener chased her out | مالی نے اسے بھگا دیا | माली ने उसे भगा दिया
+The grapes had fallen into mud | انگور کیچڑ میں گر گئے تھے | अंगूर कीचड़ में गिर गए थे
+That the grapes were sour anyway | کہ انگور تو ویسے بھی کھٹے ہیں | कि अंगूर तो वैसे भी खट्टे हैं
+That she would come back with a ladder | کہ وہ سیڑھی لے کر واپس آئے گی | कि वह सीढ़ी लेकर वापस आएगी
+That she preferred mangoes | کہ اسے آم زیادہ پسند ہیں | कि उसे आम ज़्यादा पसंद हैं
+bunch | گچھا | गुच्छा
+leap | چھلانگ | छलाँग
+sour | کھٹے | खट्टे
+The Crow and the Pitcher | پیاسا کوا | प्यासा कौआ
+Clever thinking solves a simple problem | سمجھداری سے آسان حل نکل آتا ہے | समझदारी से आसान हल निकल आता है
+The water was too low in the pitcher | گھڑے میں پانی بہت نیچے تھا | घड़े में पानी बहुत नीचे था
+The pitcher had a tight lid | گھڑے پر سخت ڈھکن لگا تھا | घड़े पर सख़्त ढक्कन लगा था
+There was no water at all | وہاں بالکل پانی نہیں تھا | वहाँ बिलकुल पानी नहीं था
+Dropped small pebbles into the pitcher | گھڑے میں چھوٹے کنکر ڈالے | घड़े में छोटे कंकर डाले
+Tipped the pitcher over | گھڑا الٹا دیا | घड़ा उलट दिया
+Dug a hole under the pot | گھڑے کے نیچے گڑھا کھودا | घड़े के नीचे गड्ढा खोदा
+clay pitcher | مٹی کا گھڑا | मिट्टी का घड़ा
+beak | چونچ | चोंच
+pebble | کنکر | कंकर
+Goldilocks and the Three Bears | سنہری بال اور تین بھالو | सुनहरे बाल और तीन भालू
+Too hot, too cold, and just right | بہت گرم، بہت ٹھنڈی اور بالکل ٹھیک | बहुत गरम, बहुत ठंडी और बिलकुल ठीक
+For a walk while the food cooled | کھانا ٹھنڈا ہونے تک سیر کرنے | खाना ठंडा होने तक सैर करने
+To buy new beds | نئے بستر خریدنے | नए बिस्तर ख़रीदने
+To visit the town market | شہر کے بازار جانے | शहर के बाज़ार जाने
+The third one, which was just right | تیسرا پیالہ جو بالکل ٹھیک تھا | तीसरा प्याला जो बिलकुल ठीक था
+The first steaming-hot bowl | پہلا بہت گرم پیالہ | पहला बहुत गरम प्याला
+She didn't eat anything | اس نے کچھ بھی نہیں کھایا | उसने कुछ भी नहीं खाया
+bowl | پیالہ | प्याला
+bed | بستر | बिस्तर
+walk | سیر | सैर
+The Ant and the Grasshopper | چیونٹی اور ٹڈا | चींटी और टिड्डा
+Working in summer vs. singing till winter | گرمی میں محنت اور سردی تک گانے کی کہانی | गर्मी में मेहनत और सर्दी तक गाने की कहानी
+Stored grain for winter | سردیوں کے لیے دانہ جمع کرتی رہی | सर्दियों के लिए दाना जमा करती रही
+Sang songs in the shade | چھاؤں میں گیت گاتی رہی | छाँव में गीत गाती रही
+Traveled far away | دور کہیں سفر پر گئی | दूर कहीं सफ़र पर गई
+He had no food and was cold | اس کے پاس کھانا نہیں تھا اور سردی تھی | उसके पास खाना नहीं था और ठंड थी
+He wanted to sing a new song | وہ نیا گانا سنانا چاہتا تھا | वह नया गाना सुनाना चाहता था
+He brought her extra grain | وہ اس کے لیے اور دانہ لایا تھا | वह उसके लिए और दाना लाया था
+grain | دانہ | दाना
+grasshopper | ٹڈا | टिड्डा
+to shiver | کانپنا | काँपना
+Cinderella | سنڈریلا اور شیشے کی چپل | सिंड्रेला और शीशे की चप्पल
+The classic midnight dance and lost slipper | آدھی رات کی محفل اور گم ہوئی چپل کی مشہور کہانی | आधी रात के जश्न और खोई चप्पल की जानी-पहचानी कहानी
+Return home before midnight | رات کے بارہ بجے سے پہلے گھر لوٹ آنا | रात के बारह बजे से पहले घर लौट आना
+Leave right after dinner | رات کے کھانے کے فوراً بعد نکل جانا | रात के खाने के तुरंत बाद निकल जाना
+Stay until sunrise | صبح ہونے تک رکنا | सुबह होने तक रुकना
+By matching the slipper left on the stairs | سیڑھی پر چھوٹی ہوئی چپل ملا کر | सीढ़ी पर छूटी हुई चप्पल मिलाकर
+By asking at the flower shop | پھول کی دکان پر پوچھ کر | फूल की दुकान पर पूछकर
+By reading her postcard | اس کا خط پڑھ کر | उसकी चिट्ठी पढ़कर
+celebration | جشن | जश्न
+fairy | پری | परी
+stair | سیڑھی | सीढ़ी
+Caminandes 1: Llama Drama | لاما ڈراما ۱ | लामा ड्रामा 1
+A stubborn llama tries to cross a desert road | ایک ضدی لاما سنسان سڑک پار کرنے کی کوشش کرتا ہے | एक ज़िद्दी लामा सुनसान सड़क पार करने की कोशिश करता है
+Caminandes 2: Gran Dillama | بڑا لاما ۲ | बड़ा लामा 2
+A hungry llama spots green grass across an electric fence | بھوکا لاما تار کی باڑ کے پار ہری گھاس دیکھتا ہے | भूखा लामा तार की बाड़ के पार हरी घास देखता है
+Caminandes 3: Llamigos | لاما دوست ۳ | लामा दोस्त 3
+Two chilly creatures chase the last berry in the snow | برف میں دو جاندار آخری پھل کے پیچھے بھاگتے ہیں | बर्फ़ में दो जीव आख़िरी फल के पीछे भागते हैं
+Wing It! | اڑان کی کوشش | उड़ान की कोशिश
+A cat tries to build a flying machine from farm junk | ایک بلی پرانے سامان سے اڑنے والی مشین بنانے کی کوشش کرتی ہے | एक बिल्ली पुराने सामान से उड़ने वाली मशीन बनाने की कोशिश करती है
+Coffee Run | کافی کی دوڑ | कॉफ़ी की दौड़
+A morning run fueled by coffee unfolds across a city | صبح کی کافی سے بھری دوڑ شہر بھر میں چلتی ہے | सुबह की कॉफ़ी से भरी दौड़ शहर भर में चलती है
+Spring | بہار | बसंत
+A shepherd girl and her dog wake the seasons above the clouds | بادلوں کے اوپر ایک لڑکی اور اس کا کتا موسموں کو جگاتے ہیں | बादलों के ऊपर एक लड़की और उसका कुत्ता मौसमों को जगाते हैं
+Big Buck Bunny | بڑا خرگوش | बड़ा ख़रगोश
+A gentle giant bunny responds to three cheeky forest critters | ایک نرم دل بڑا خرگوش تین شریر جانوروں کو جواب دیتا ہے | एक नरम दिल बड़ा ख़रगोश तीन शरारती जानवरों को जवाब देता है
+Wordless CC-BY shorts to narrate live or retell smoothly | بغیر بات چیت والی مختصر فلمیں جنھیں آپ خود بیان کریں | बिना संवाद वाली छोटी फ़िल्में जिन्हें आप ख़ुद बयान करें
+Narrated: %d of %d | بیان کردہ: %d میں سے %d | बयान की गईं: %d में से %d
+Wordless shorts to narrate | بغیر مکالمے کی مختصر فلمیں | बिना संवाद वाली छोटी फ़िल्में
+Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a helper or recorded for yourself. | بغیر آواز کی کہانی والی مختصر فلم دیکھیں، ہر موقع پر روکیں، اور بتائیں کہ کیا ہو رہا ہے — مددگار کے ساتھ یا خود ریکارڈ کر کے۔ | बिना संवाद की छोटी फ़िल्म देखें, हर मोड़ पर रोकें, और बताएँ कि क्या हो रहा है — मददगार के साथ या ख़ुद रिकॉर्ड करके।
+I've narrated it | میں نے بیان کر دیا | मैंने बयान कर दिया
+Pause moments | رکنے کے لمحات | रुकने के पल
+Pause here to narrate what you saw, then keep watching. | یہاں روک کر جو دیکھا وہ بتائیں، پھر آگے دیکھیں۔ | यहाँ रोककर जो देखा वह बताएँ, फिर आगे देखें।
+Handy starters | شروع کرنے کے آسان لفظ | शुरू करने के आसान शब्द
+Record your narration | اپنا بیان ریکارڈ کریں | अपना बयान रिकॉर्ड करें
+Stays on this phone unless you choose to send it to a paired device. | یہ ریکارڈنگ اسی فون پر رہتی ہے جب تک آپ خود جڑے ہوئے ساتھی کو نہ بھیجیں۔ | यह रिकॉर्डिंग इसी फ़ोन पर रहती है जब तक आप ख़ुद जुड़े हुए साथी को न भेजें।
+Record narration | بیان ریکارڈ کریں | बयान रिकॉर्ड करें
+Save privately | نجی طور پر محفوظ کریں | निजी रूप से सहेजें
+Send to partner | ساتھی کو بھیجیں | साथी को भेजें
+Familiar stories (Phase 3A) | جانی پہچانی کہانیاں (مرحلہ ۳ ا) | जानी-पहचानी कहानियाँ (चरण 3अ)
+Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening. | مشہور کہانیاں روزمرہ کی زبان میں، تاکہ سننے سے پہلے ہی پورا قصہ آپ کو معلوم ہو۔ | जानी-पहचानी कहानियाँ रोज़मर्रा की भाषा में, ताकि सुनने से पहले ही पूरी कहानी आपको पता हो।
+Ready to save. | محفوظ کرنے کے لیے تیار ہے۔ | सहेजने के लिए तैयार है।
+Could not save recording. | ریکارڈنگ محفوظ نہیں ہو سکی۔ | रिकॉर्डिंग सहेजी नहीं जा सकी।
+Saved to your listening library. | آپ کی سننے کی لائبریری میں محفوظ ہو گئی۔ | आपकी सुनने की लाइब्रेरी में सहेज दी गई।

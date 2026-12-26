@@ -128,6 +128,12 @@ class Content(read: (String) -> String) {
     var stories = parseStories(taught("stories.txt")); private set
     /** Takes in stories.txt later. The web version fetches it only once someone opens Stories or a story. */
     fun stories(text: String) { stories = parseStories(text) }
+    /** Universally known public-domain Phase 3A bridge stories. Lazy-loaded on Web. */
+    var bridge = parseStories(taught("bridge.txt")); private set
+    fun bridge(text: String) { bridge = parseStories(text) }
+    /** Wordless CC-BY animated shorts for Phase 3A live narration & retelling. Lazy-loaded on Web. */
+    var silentVideos = SilentVideos.read(taught("silent_videos.txt")); private set
+    fun silentVideos(text: String) { silentVideos = SilentVideos.read(text) }
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
@@ -185,7 +191,7 @@ class Content(read: (String) -> String) {
     private fun ordered(text: String) = parseStories(text).sortedBy { it.load(common) }
     /** Those among them from Pratham Books, and the old tales. */
     val longer get() = tales.filter { !it.credit!!.old }; val fables get() = tales.filter { it.credit!!.old }
-    val allStories get() = stories + tales
+    val allStories get() = stories + bridge + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
     /** How fast and how clearly each recording is spoken. The web version adds those of its packs. */

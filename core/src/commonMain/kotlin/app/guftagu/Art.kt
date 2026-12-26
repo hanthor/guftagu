@@ -23,6 +23,8 @@ class Art(text: String) {
             "talk:chai_shop" to "chai", "talk:parichay" to "welcome", "talk:tyohar" to "leaving",
             "story:nawab" to "farewell", "story:barish" to "rain", "story:chaay" to "chai", "story:bhool" to "city", "story:khat" to "letter", "story:zaban" to "language",
             "story:banaras" to "nature", "story:patr" to "letter", "story:birbal" to "food",
+            "story:br_hare" to "nature", "story:br_wolf" to "nature", "story:br_lion" to "friends", "story:br_fox" to "food",
+            "story:br_crow" to "rain", "story:br_bears" to "home", "story:br_ant" to "food", "story:br_cinder" to "stories",
             "deck:survival" to "welcome", "deck:tehzeeb" to "welcome", "deck:connect" to "talks", "deck:grammar" to "words", "deck:idioms" to "phrases", "deck:opinion" to "opinion", "deck:feelings" to "friends", "deck:shehar" to "taxi", "deck:register" to "language", "deck:poetry" to "poetry",
             "deck:shishtachar" to "welcome", "deck:hindi_register" to "language", "deck:dohe" to "poetry",
             "show:storyjam" to "stories", "show:qissa" to "city", "show:taxi" to "taxi", "show:hyderabadi" to "talks", "show:qalai" to "chai", "show:jyoti" to "home", "show:nawab" to "welcome", "show:urdunama" to "poetry", "show:duniya" to "voices", "show:vivechana" to "speaking",
