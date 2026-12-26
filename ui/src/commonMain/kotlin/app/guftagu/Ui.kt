@@ -149,12 +149,51 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     val settings get() = store.settings
     /** Whether the language has a course. Without one, the screens show only what works with recordings and word help. */
     val course get() = content.language.course
+    private var cachedInstalled: List<Pack>? = null
+    private var cachedPlacesOff: Set<String>? = null
+    private var cachedLibraryAway: Set<String>? = null
+    private var cachedLibrary: List<Clip> = emptyList()
     /** Installed recordings, less the places turned off and the ones reported as faulty, here or by enough other listeners. */
-    val library get() = packs.heard(settings, store.away)
+    val library: List<Clip> get() {
+        val inst = packs.installed
+        val off = settings.placesOff
+        val away = store.away
+        if (inst !== cachedInstalled || off != cachedPlacesOff || away != cachedLibraryAway) {
+            cachedLibrary = packs.heard(settings, away)
+            cachedInstalled = inst
+            cachedPlacesOff = off
+            cachedLibraryAway = away
+        }
+        return cachedLibrary
+    }
+    private var cachedBuiltAway: Set<String>? = null
+    private var cachedBuilt: List<Clip> = emptyList()
     /** The app's own recordings, less the ones reported as faulty. */
-    val clipsBuiltIn get() = store.away.let { h -> content.clips.filter { it.id !in h } }
-    /** What suits the learner now, for judging a list; working it out takes a moment, so do it once for each. */
-    val aim get() = Ladder.aim(content, library, store, reach = false)
+    val clipsBuiltIn: List<Clip> get() {
+        val away = store.away
+        if (away != cachedBuiltAway) {
+            cachedBuilt = content.clips.filter { it.id !in away }
+            cachedBuiltAway = away
+        }
+        return cachedBuilt
+    }
+    private var cachedAimKey: Any? = null
+    private var cachedAim: Aim? = null
+    /** What suits the learner now, for judging a list; cached across tab switches and recompositions for the same state. */
+    val aim: Aim get() {
+        val lib = library
+        val s = store
+        val set = s.settings
+        val key = listOf(lib, s.finished.toMap(), s.heard.toMap(), s.lexicon, s.words.size, set.effectivePhase, set.lean, set.effectiveSpectrum, set.place, s.crowd.hard, s.day())
+        val existing = cachedAim
+        if (existing != null && cachedAimKey == key) return existing
+        return Ladder.aim(content, lib, s, reach = false).also { cachedAimKey = key; cachedAim = it }
+    }
+    private val artPaths = HashMap<ArtPicture, List<Pair<ArtShape, androidx.compose.ui.graphics.Path>>>()
+    fun paths(art: ArtPicture): List<Pair<ArtShape, androidx.compose.ui.graphics.Path>> =
+        artPaths.getOrPut(art) { art.shapes.map { it to androidx.compose.ui.graphics.vector.PathParser().parsePathString(it.path).toPath() } }
+    internal var lastUpNextKey: Any? = null
+    internal var lastUpNext: List<Clip>? = null
     /** The words the learner has opened, one from the page of another. The last is on screen. */
     val asked = mutableStateListOf<Asked>()
     fun ask(a: Asked) { speaker.stop(); clips.stop(); asked += a }

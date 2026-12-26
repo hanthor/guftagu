@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
     val last = 4; val d = env.downloads
     // Whether to share anonymous recording answers is opt-out on the last step; skipping leaves it off.
     val share = first && env.post.open; var gives by rememberSaveable { mutableStateOf(true) }; var telling by remember { mutableStateOf(false) }
-    var all by rememberSaveable { mutableStateOf(true) }; val offered = first && d.left.isNotEmpty() && !d.running
+    var all by rememberSaveable { mutableStateOf(true) }; val offered = first && d.left.isNotEmpty()
     var placing by rememberSaveable { mutableStateOf(false) }
     if (placing) { PlacementScreen(env) { placing = false }; return }
     if (first) Teach(env, "welcome")
@@ -116,12 +116,12 @@ import androidx.compose.ui.unit.dp
                 Quiet("A first guess is enough. The app adjusts as you go.")
             }
             3 -> {
-                PlacePicker(env)
+                PlacePicker(env, showOffer = !first)
                 Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.headlineSmall)
                 Quiet("Choose up to three, or none.")
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Course.INTERESTS.keys.filter { it in set.interests || env.packs.labels.count(it) > 0 }.forEach { k -> val on = k in set.interests
-                        FilterChip(on, { answer { it.copy(interests = if (on) it.interests - k else it.interests + k) } }, { Text(tr(k), Modifier.padding(vertical = 10.dp)) }, enabled = on || set.interests.size < 3) }
+                    Course.INTERESTS.keys.filter { it in set.interests || env.packs.labels.count(it) > 0 }.forEach { k -> val on = k in set.interests; val n = env.packs.labels.count(k)
+                        FilterChip(on, { answer { it.copy(interests = if (on) it.interests - k else it.interests + k) } }, { Text(tr(k) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }, enabled = on || set.interests.size < 3) }
                 }
                 Course.INTERESTS.keys.filter { it in set.interests }.forEach { k -> val n = env.packs.labels.count(k); if (n < Course.THIN) Text(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n), style = MaterialTheme.typography.bodyMedium) }
                 Quiet("Other subjects still come up, so that you hear a bit of everything.")
@@ -200,7 +200,7 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
 }
 
 /** All that is still to download, in the order it's most use: from the place the learner chose, then the easy ones for someone at an early level, then packs matching their Hindi–Urdu spectrum, then Lucknow's. */
-private fun gather(env: Env): List<Offer> {
+internal fun gather(env: Env): List<Offer> {
     val place = env.settings.place
     val early = env.settings.level in 0..2
     val spec = env.settings.effectiveSpectrum
@@ -383,7 +383,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         }
         if (env.downloads.running) DownloadBar(env, open)
         else if (env.packs.loaded && missing(env).isNotEmpty() && !s.settings.askedMore) PlaceOffer(env) { s.update { it.copy(askedMore = true) } }
-        else if (env.packs.loaded && env.packs.installed.isEmpty() && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        else if (env.packs.loaded && (env.packs.installed.isEmpty() || (env.packs.clips.size < 250 && env.downloads.left.sumOf { it.clips } >= 500)) && env.downloads.left.isNotEmpty() && !s.settings.askedMore) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Hear many more people"), style = MaterialTheme.typography.titleMedium)
             Text(tr("%d recordings of real people. The more there are, the better each day can suit you.", env.downloads.left.sumOf { it.clips }), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

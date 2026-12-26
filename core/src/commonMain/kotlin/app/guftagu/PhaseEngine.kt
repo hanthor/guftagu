@@ -29,14 +29,22 @@ object PhaseEngine {
      * Computes receptive [Ability] from all meaningful comprehension signals:
      * picture books, beginner videos, helper sessions, stories/tales, and real voice ratings.
      */
-    fun ability(content: Content, library: List<Clip>, store: Store): Ability {
+    fun ability(
+        content: Content,
+        library: List<Clip>,
+        store: Store,
+        clipsById: Map<String, Clip>? = null,
+        fastOverride: Float? = null,
+        shift: FloatArray? = Lexicon.shift(content.common, store),
+    ): Ability {
         val s = store.settings
         val startPhase = Phase.of(s.effectivePhase)
         var able = Ability(Ability.of(startPhase.seedWords))
-        val clips = (content.clips + library).associateBy { it.id }
-        val stops = store.stops().toMap()
-        val fast = if (stops.isEmpty()) 1f else 0.7f + 1.5f * (stops[Stop.FAST] ?: 0) / stops.values.sum()
-        val shift = Lexicon.shift(content.common, store)
+        val clips = clipsById ?: (content.clips + library).associateBy { it.id }
+        val fast = fastOverride ?: run {
+            val stops = store.stops().toMap()
+            if (stops.isEmpty()) 1f else 0.7f + 1.5f * (stops[Stop.FAST] ?: 0) / stops.values.sum()
+        }
         fun load(c: Clip) = Curriculum.smoothedLoad(c, content.common, content.pace, fast, shift, store.crowd.hard)
 
         // Collect all finished events chronologically so early books/videos gently precede later clips.

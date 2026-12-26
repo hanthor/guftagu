@@ -26,7 +26,7 @@ class GuftaguApp : Application() {
         val known = if (BuildConfig.CATALOG.isEmpty()) null else runCatching { assets.open("catalog.json").bufferedReader().use { it.readText() } }.getOrNull()
         Downloads(packs, BuildConfig.CATALOG, File(noBackupFilesDir, "downloads.json"), known, titles = runCatching { assets.open("titles.txt").bufferedReader().use { it.readText() } }.getOrNull(),
             unmetered = { net().run { activeNetwork != null && !isActiveNetworkMetered } }, mobile = { net().run { activeNetwork != null && isActiveNetworkMetered } })
-            .also { d -> kotlin.concurrent.thread { packs.load(); d.load() } }
+            .also { d -> kotlin.concurrent.thread { packs.load(); d.load(); if (content.language.course) content.art } }
     }
     /** Where votes on recordings go; tests put their own here before anything asks. */
     var votesAt = VOTES

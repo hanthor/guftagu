@@ -32,8 +32,9 @@ data class Pace(val rate: Float, val clear: Int) {
 /** What suits one learner: a length in seconds, how many of the commonest words they are taken to know, and how far back poor recordings go (see [Quality.sink]). */
 data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: Map<String, Int> = emptyMap(), val lean: String = "", /** The place they want to hear most, as in [Places]. */ val place: String = "", /** Seconds beyond which recordings have been too long for them, as in [Ladder.limit]. */ val most: Float = Float.MAX_VALUE, /** How each recording is spoken. */ val pace: Map<String, Pace> = emptyMap(), /** How much fast speech troubles them, as in [Pace.strain]. */ val fast: Float = 1f,
                /** What is known of single words, as in [Lexicon.shift]. */ val shift: FloatArray? = null, /** The words they are learning now, by their place in [common]. */ val learning: Set<Int> = emptySet(), /** How much harder everyone found each recording than it measures, as in [Crowd.hard]. */ val found: Map<String, Float> = emptyMap(), /** Five-stop Hindi–Urdu spectrum (0..4). */ val spectrum: Int = 2, val sink: (String) -> Float = { 0f }) {
+    private val loadCache = HashMap<String, Int>()
     /** How hard [c] is, as a number of common words to know: what its words need, more if spoken fast, unclearly, or by two speakers. */
-    fun load(c: Clip): Int = hard(c, common, pace, fast, shift, found)
+    fun load(c: Clip): Int = loadCache.getOrPut(c.id) { hard(c, common, pace, fast, shift, found) }
     /** The words of [c] they are learning now, the commonest first. */
     fun meets(c: Clip): List<Int> = if (learning.isEmpty()) emptyList() else c.ranks(common).filter { it in learning }.distinct().sorted()
     private fun rank(w: String): Float = (common[w] ?: -1).let { if (it < 0 || shift == null) it.toFloat() else it * shift[it] }
@@ -50,11 +51,15 @@ data class Aim(val seconds: Float, val words: Int = Int.MAX_VALUE, val common: M
     fun near(c: Clip) = place.isNotEmpty() && Places.of(c.sub) == place
     /** How [c] would feel to them now, by its words, its speed and how clear it is. A long one isn't harder for being long. */
     fun fit(c: Clip): Fit { val load = load(c); return if (load < words * 0.5f) Fit.EASY else if (load <= words * 1.1f) Fit.RIGHT else if (load <= words * 1.6f) Fit.STRETCH else Fit.HARD }
-    /** The beginnings of the words they're taken to know. */
-    private val known by lazy { common.filter { rank(it.key) < words * 0.9f }.keys.flatMap { w -> (3..w.length).map(w::take) }.toSet() }
+    /** Memoized prefix check against words they are taken to know, avoiding an eager all-prefixes HashSet. */
+    private val knownPrefix = HashMap<String, Boolean>()
+    private fun hasKnownPrefix(prefix: String): Boolean = knownPrefix.getOrPut(prefix) {
+        val limit = words * 0.9f
+        common.any { (k, _) -> k.length >= prefix.length && k.startsWith(prefix) && rank(k) < limit }
+    }
     /** Up to [most] words of [c] likely to be new to them: said more than once if possible, and the commonest first, since those are the most use. Another form of a word they know isn't new, and words outside [common] may be slips of the transcript. */
     fun news(c: Clip, most: Int = 2): List<Line> {
-        val said = c.segments.flatMap { s -> Content.words(s.line.ur).map { it to s.line } }.filter { (w, _) -> w.length > 2 && rank(w) >= words * 0.9f && (w.length < 5 || w.dropLast(2) !in known) }.groupBy({ it.first }, { it.second })
+        val said = c.segments.flatMap { s -> Content.words(s.line.ur).map { it to s.line } }.filter { (w, _) -> w.length > 2 && rank(w) >= words * 0.9f && (w.length < 5 || !hasKnownPrefix(w.dropLast(2))) }.groupBy({ it.first }, { it.second })
         return said.entries.sortedWith(compareBy({ it.value.size < 2 }, { common.getValue(it.key) })).take(most).mapNotNull { (w, l) -> Examples.spot(l[0].ur, w)?.let { Follow.cut(l[0], it) } }
     }
 }
@@ -83,7 +88,7 @@ object Ladder {
         val shift = Lexicon.shift(content.common, store)
         fun load(c: Clip) = hard(c, content.common, content.pace, fast, shift, store.crowd.hard)
         store.heard.entries.sortedWith(compareBy({ store.finished["clip:${it.key}"] ?: 0L }, { it.key })).forEach { (id, h) -> clips[id]?.let { c -> top = limit(top, h.felt, c, load(c) <= able.words); able = able.after(load(c), h, if (h.felt == Felt.HARD && c.seconds > 45) 0.3f else 1f) } }
-        val words = PhaseEngine.ability(content, library, store).words
+        val words = PhaseEngine.ability(content, library, store, clips, fast, shift).words
         return Aim(minOf(goal(library, store.finished, store.heard, phase.startSeconds), top * 0.85f), (words * if (reach && store.day() % 8 == 7L) REACH else 1f).toInt(), content.common, s.lean, s.place, top * 0.95f, content.pace, fast, shift, Lexicon.learning(store, content.common, words.toInt()).mapNotNull { content.common[it] }.toSet(), store.crowd.hard, s.effectiveSpectrum, Quality.sink(store, content.doubts))
     }
     /** The length that was too long, thought to be [top] until now. Only a hard one whose words they [knew] says so, and nothing under 20 seconds is too long; each recording since that wasn't hard moves it on a little, and one as long moves it past. */

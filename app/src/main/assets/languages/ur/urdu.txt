@@ -3517,3 +3517,8 @@ to hug, to embrace | گلے لگانا | गले लगाना
 pile, heap | ڈھیر | ढेर
 to pull, to tug | کھینچنا | खींचना
 to wilt, to droop | مرجھانا | मुरझाना
+%s has %d recordings so far, so nearby and other places will fill in the rest. | %s میں اب تک %d ریکارڈنگ ہیں، اس لیے آس پاس اور دوسری جگہوں سے باقی کمی پوری ہوگی۔ | %s में अभी तक %d रिकॉर्डिंग हैं, इसलिए आस-पास और दूसरी जगहों से बाक़ी कमी पूरी होगी।
+Show all places | تمام جگہیں دکھائیے | सभी जगहें दिखाइए
+Clear filters | چھاننا صاف کیجیے | फ़िल्टर हटाइए
+Only %d recordings are turned on right now. | ابھی صرف %d ریکارڈنگ چالو ہیں۔ | अभी केवल %d रिकॉर्डिंग चालू हैं।
+Turn all places on | تمام جگہیں چالو کیجیے | सभी जगहें चालू कीजिए
