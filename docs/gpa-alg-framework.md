@@ -60,40 +60,40 @@ Every Guftagu asset, interactive activity, prompt, or future pack sits on **four
 
 ## 3. Complete 28-archetype GPA × ALG activity registry
 
-IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py) **1:1**. Counts (`n=`) reflect primary non-double-counted assignments from the live audit run on 25 December 2026 (`built=4, partial=17, spec=3, missing=4`).
+IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py) **1:1**. Counts (`n=`) reflect primary non-double-counted assignments from the live audit run for `v1.35` (`built=17, partial=11, spec=0, missing=0`).
 
 | # | Sub-phase | Archetype ID | Target modes | Live `n` | Status | Built today | Top gap |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
-| 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 19 | Partial | `Together.THINGS` (19 drawings) | Scale to 12 packs (~360–450 items), 2-then-+1 cadence, Talking Picture Dictionary, solo `PointScreen` |
-| 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 14 | Partial | `Together.COMMANDS` (14 commands) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
-| 3 | `1A` | `visual_ci_input` | `solo_input` | 39 | Partial | `watch.txt` (28), `books.txt` (11) | 0 Urdu-register CI videos (`R3–R4`), 0 Hindi Phase 1 book audio (`R0–R1`), South-Asia-native mini-books |
-| 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 6 | Partial | `Together.RESCUE` (4), `HELLOS` (2) | Add steering power tools (*"what happened?"*, *"how do you say…?"*) and solo audio cards |
-| 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 0 | Missing | None | Daily 10-min suite: *Hear the Difference*, *Sort into Columns*, *Spot That Sound*, optional *Ear→Script* |
-| 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 0 | Missing | None | *Photos of Us in Action* (pronouns/pro-drop) + P1–2 Structured Input (negation, to/from, spatial, question/if-then matrices) |
-| 7 | `1B` | `barrier_info_gap` | `nurturer_2phone`, `ai_rehearsal` | 1 | Spec | AI `sla_half_the_facts` (Phase 3 text) | 2-phone 16-Pictures 4×4 grid, Town/Room placement, Draw-and-Fix, Spot-the-Difference ([nurturer-pairing.md](nurturer-pairing.md)) |
-| 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | Partial | `Together.SCENES` (8), `NAME` step | Numbers Bingo/currency, Ladder of Success (≤3 tries), 4 tabletop spatial boards |
-| 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 14 | Partial | `Together.TALES` (6 books + 8 covers) | Step 6 past-tense nurturer recording → `Personal recordings` + 8 original 6–8 panel story arcs |
-| 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 12 | Partial | `Together.STRIPS` (12 × 4-panel JPG) | Solo listening & panel-sequencing mode; expand 12 → 36 → 57 pragmatic situations |
-| 11 | `2B` | `clarifying_recording_2b` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | Spec | Spec'd in [nurturer-pairing.md](nurturer-pairing.md) | 1-tap *Clarifying the Recording* flow + Word→Self-Clarifying-Sentence→Word clips |
-| 12 | `2C` | `personal_sketches_2c` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | Spec | Spec'd in [nurturer-pairing.md](nurturer-pairing.md) | 3 sketch modes (live draw, frames, setting map) + 12 mini-life-story prompts + native-pair observation |
-| 13 | `2C` | `procedural_routines` | `solo_active`, `nurturer_1phone` | 1 | Partial | `make.txt` (`chai`) | Expand 1 → 8 South Asian routines with `listenOnly` Stage 1 |
-| 14 | `2C` | `graded_bridge_stories` | `solo_input`, `solo_active` | 62 | Partial | 8 Panchatantra fables, `voices:order`, 53 P2 phrases (incl. `e01–e32`) | 12–16 dual-voice South Asian graded stories (150–300w), 6–8 checked `-easy-4` clips, 3–4 P2 dialogues |
-| 15 | `3A` | `bridge_stories_3a` | `solo_input`, `nurturer_1phone` | 0 | Missing | None (local tales only) | Familiar world-story audio packs or pre-listening plot summaries to anchor complex audio |
-| 16 | `3A` | `scripts_and_reminiscing_3a` | `nurturer_1phone`, `solo_input`, `world_bridge` | 0 | Partial | Uses `make:chai` & `rounds.txt` *(counted above/below)* | Nurturer templates for firsthand routine scripts & shared-outing reminiscences |
-| 17 | `3A` | `silent_cartoon_3a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | Missing | None | Wordless short-video live-narration + smooth retelling info-gap flow |
-| 18 | `3A` | `role_plays_3a` | `solo_active`, `ai_rehearsal`, `nurturer_1phone` | 8 | Partial | `dialogues.txt` (7), AI `sla_you_play_me` | Live unscripted reverse-then-normal role-play recording + Hindi-leaning everyday dialogues |
-| 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 12 | **Built** | `real.txt` (`# form` 6, `# talk` 6) | Add 4–6 more high-friction forms (*kar ke*, *wala*, *lagna*, *milna*, *hone laga*) |
-| 20 | `3B` | `host_stories_3b` | `solo_input` | 23 | Partial | `stories.txt` (6), Pratham `tales.txt` (17) | Optional multi-day English plot-preview mode before first audio listen |
-| 21 | `3C` | `expository_and_speed_3c` | `solo_input`, `solo_active` | 68 | **Built** | `rounds.txt` (61), P3 `voices.txt` (2), concrete `topics.txt` (5) | Curated 3C expository/news/movie-plot summary prompts & native-speed retell templates |
+| 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 48 | Partial | `Together.THINGS` (48 drawings + nouns) | Scale to 12 progressive packs (~360–450 items), 2-then-+1 cadence, sequential Talking Picture Dictionary, solo `PointScreen` |
+| 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 32 | Partial | `Together.COMMANDS` (32 commands incl. negative & two-step) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
+| 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
+| 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 18 | **Built** | `Together.RESCUE` (16), `Together.HELLOS` (2) | — |
+| 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 6 | **Built** | `phonemes.txt` (6 contrast packs, 48 minimal pairs), `PhonemesScreen`, Web `/phonemes` | Optional *Spot That Sound* sentence tap & *Ear→Script* dictation |
+| 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 5 | **Built** | `structured_input.txt` (5 sets, 40 items, 25 vector scenes), `StructuredInputScreen`, Web `/si` | Optional 2-phone paired photo-deck sync |
+| 7 | `1B` | `barrier_info_gap` | `nurturer_2phone`, `ai_rehearsal` | 1 | **Built** | `Barrier.kt` (`grid16`, `bazaar`, `train`; 1-way & 2-way peer), Iroh live sync (`PairProtocol`/`IrohTransport`), `BarrierScreen`, stateless QR Web `/partner` | Future expansion: Town/Room placement & Spot-the-Difference visual boards |
+| 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | Partial | `Together.SCENES` (8), `NAME` step | Numbers Bingo/currency, Ladder of Success (≤3 pronunciation tries), tabletop spatial boards |
+| 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 14 | Partial | `Together.TALES` (6 books + 8 covers) | Step 6 past-tense nurturer story recording beamed to Personal recordings & 8 original 6–8 panel story arcs |
+| 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 24 | Partial | `Together.STRIPS` (12) + `strips.txt` (12 solo listening/sequencing) | Expand 12 → 36 → 57 pragmatic situations in original South Asian art |
+| 11 | `2B` | `clarifying_recording_2b` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | **Built** | `StoryStudioScreen.kt` + `ClipScreen.kt` + `AndroidPrivateLibrary.kt` + Iroh `CLARIFICATION_CLIP` + Web `/studio` IndexedDB (local-only W-S-W clips) | — |
+| 12 | `2C` | `personal_sketches_2c` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 12 | **Built** | `life_prompts.txt` (12 prompts) + `Sketches.kt` + `SketchScreen.kt` + Iroh `SKETCH_BUNDLE` + Web `/sketches` IndexedDB (`live`/`frames`/`map`) | — |
+| 13 | `2C` | `procedural_routines` | `solo_active`, `nurturer_1phone` | 8 | **Built** | `make.txt` (8 routines: `chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`) | — |
+| 14 | `2C` | `graded_bridge_stories` | `solo_input`, `solo_active` | 197 | Partial | 8 Panchatantra fables, `voices:order`, 53 P2 phrases (incl. `e01–e32`), 2 P2 dialogues | 12–16 dual-voice South Asian graded stories (150–300w), 6–8 checked `-easy-4` clips, more P2 dialogues |
+| 15 | `3A` | `bridge_stories_3a` | `solo_input`, `nurturer_1phone` | 8 | **Built** | `bridge.txt` (8 public-domain Phase 3A stories with previews, Android Library + Web `/stories`) | Optional recorded human audio narrations alongside TTS |
+| 16 | `3A` | `scripts_and_reminiscing_3a` | `nurturer_1phone`, `solo_input`, `world_bridge` | 4 | **Built** | `interviews.txt` (4 routine/reminisce guides), `InterviewScreen`, Web `/interviews`, `make:chai`, `rounds.txt` | — |
+| 17 | `3A` | `silent_cartoon_3a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 7 | **Built** | `silent_videos.txt` (7 CC-BY Blender Studio shorts), `SilentVideoScreen` (YouTube consent + local narration + Iroh send), Web `/silent` | Optional helper live-transcription cues |
+| 18 | `3A` | `role_plays_3a` | `solo_active`, `ai_rehearsal`, `nurturer_1phone` | 16 | Partial | `dialogues.txt` (10), AI `sla_you_play_me` | Live unscripted reverse-then-normal role-play recording with a nurturer |
+| 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 15 | **Built** | `real.txt` (`# form` 8 sets, `# talk` 7 sets) | Add 4–6 more high-friction forms (*kar ke*, *wala*, *lagna*, *milna*, *hone laga*) |
+| 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Partial | `stories.txt` (9), Pratham `tales.txt` (22), `watch.txt` P3 (15 videos) | Optional multi-day English plot-preview mode before first audio listen |
+| 21 | `3C` | `expository_and_speed_3c` | `solo_input`, `solo_active` | 68 | **Built** | `rounds.txt` (61 prompts), P3 `voices.txt`, concrete `topics.txt` (5) | Curated 3C expository/news/movie-plot summary prompts & native-speed retell templates |
 | 22 | `4` | `life_story_conversations_4` | `world_bridge`, `nurturer_1phone`, `ai_rehearsal` | 1 | Partial | `Life.kt` (Asking + 3 stories), AI `sla_prepare_for_real` | `Together` Stage 4 + `Personal recordings` expansion-topic queue (Stories-to-Record chain) |
-| 23 | `4` | `walk_of_life_tours_4` | `world_bridge`, `solo_input`, `nurturer_1phone` | 11 | Partial | `shows.txt` (`taxi`, `qalai`, `jyoti`), P4 `voices.txt` (6) | Grand/Mini-Tour & Lists-of-Life cue cards + checked clips for 4 missing units |
-| 24 | `4` | `observation_and_holes_4` | `solo_active`, `ai_rehearsal`, `world_bridge` | 8 | Partial | AI `sla_find_the_holes`, reflective `topics.txt` (7) | Discreet field-observation debrief checklist, 2–3 speaker triangulation prompt, wordless-film hole-finding |
-| 25 | `4` | `record_for_feedback_4` | `solo_active`, `ai_rehearsal` | 1 | **Built** | `Telling.kt`, `Life.kt`, AI `sla_say_it_better` | Replace single daily prompt with rotated R7 prompt bank on Today; optional 3-column mentor feedback log |
-| 26 | `5` | `native_massaging_and_words_5` | `solo_input`, `solo_active`, `ai_rehearsal` | 121\* | **Built** | P5 `voices.txt` (5), 620 calls (`catalog.json`), `ClipScreen`, `Shelf`, `Track`, AI `sla_talk_it_through` | Tag stranger-vs-intimate explicitness; "ask a host friend later" cultural flag; personal audio import |
-| 27 | `5` | `cultural_talk_and_reading_5` | `solo_input`, `solo_active`, `world_bridge` | 31 | Partial | `# say` proverbs (6), P5 `shows.txt` (5), `register`/`poetry` phrases (20), `Reading`/`Dictionary` | Post-clip 5-lens cultural discussion prompts, humor/allusion pack, epic stories, adult P5 reading corpus |
-| 28 | `6` | `phase6_sprints_media_lifestyle` | `world_bridge`, `solo_input`, `solo_active` | 6 | Partial | P6 `shows.txt` (6), YouTube `VideoScreen` clipping, `Shelf` | Build *"What do you need most?"* (`Freq + Imp − Skill`), Stage A→B domain sprint workflow, *Phase un-6* / 100-waking-hours reflection |
+| 23 | `4` | `walk_of_life_tours_4` | `world_bridge`, `solo_input`, `nurturer_1phone` | 22 | **Built** | `interviews.txt` (6 Grand/Mini-Tour & Lists guides), `InterviewScreen`, Web `/interviews`, `shows.txt`, P4 `voices.txt` (6) | Checked clips for `home`, `friends`, `language`, and `farewell` units |
+| 24 | `4` | `observation_and_holes_4` | `solo_active`, `ai_rehearsal`, `world_bridge` | 10 | **Built** | `interviews.txt` (2 observation & triangulation guides), `InterviewScreen`, Web `/interviews`, AI `sla_find_the_holes`, `topics.txt` (7) | — |
+| 25 | `4` | `record_for_feedback_4` | `solo_active`, `ai_rehearsal` | 1 | **Built** | `Telling.kt`, `Life.kt` (3 stories/90d), AI `sla_say_it_better` | Rotated R7 prompt bank in Today & optional mentor 3-column feedback table |
+| 26 | `5` | `native_massaging_and_words_5` | `solo_input`, `solo_active`, `ai_rehearsal` | 388\* | **Built** | P5 `voices.txt` (5), 620 calls, `ClipScreen`, `Shelf`, `Track`, AI `sla_talk_it_through` | Stranger-vs-intimate explicitness tags; cultural "ask a friend later" flag; learner audio import |
+| 27 | `5` | `cultural_talk_and_reading_5` | `solo_input`, `solo_active`, `world_bridge` | 57 | Partial | `# say` proverbs (6), P5 `shows.txt` (9), `phrases.txt` (`register`/`poetry`/`hindi_register`/`dohe`), `Reading`/`Dictionary` | Post-clip 5-lens cultural discussion prompts, humor/allusion pack, epic stories, adult P5 reading corpus |
+| 28 | `6` | `phase6_sprints_media_lifestyle` | `world_bridge`, `solo_input`, `solo_active` | 9 | **Built** | `Sprints.kt` + `SprintScreen.kt` + Web `/sprints` (Needs Matrix, Stage A→B sprint tracker, 90-day check-in), P6 `shows.txt` (7), `VideoScreen`, `Shelf` | — |
 
-*\*`native_massaging_and_words_5` counts 5 P5 checked clips + 115 P3/P4 `phrases.txt` items + 1 AI activity (`sla_talk_it_through`); the 620 downloadable two-speaker calls in `catalog.json` (total 49 packs / 2,847 clips: 902 Hindi-filed, 1,945 Urdu-filed) are tracked separately.*
+*\*`native_massaging_and_words_5` includes P5 checked clips, P3/P4 `phrases.txt` items (654 total curriculum phrases), and `sla_talk_it_through`; downloadable two-speaker calls in `catalog.json` (total 49 packs / 2,847 clips: 902 Hindi-filed, 1,945 Urdu-filed) are tracked separately.*
 
 ---
 
@@ -101,60 +101,63 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 
 Running `python3 tools/library/ramp_audit.py --full` audits the live repo across six dimensions.
 
-### Dimension 1 — Sub-phase × mode coverage matrix (live, 25 Dec 2026)
+### Dimension 1 — Sub-phase × mode coverage matrix (live, `v1.35`)
 
 | Sub-phase | `solo_input` | `solo_active` | `nurturer_1phone` | `nurturer_2phone` | `ai_rehearsal` | `world_bridge` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **1A** | 22 | 5 | 33 | 0 | 0 | 0 |
-| **1B** | 0 | 0 | 14 | 0 | 0 | 0 |
-| **2A** | 6 | 6 | 26 | 0 | 0 | 0 |
-| **2B** | 11 | 0 | 0 | 0 | 0 | 0 |
-| **2C** | 9 | 54 | 1 | 0 | 0 | 0 |
-| **3A** | 9 | 72 | 0 | 0 | 2 | 0 |
-| **3B** | 15 | 0 | 0 | 0 | 0 | 0 |
+| **1A** | 32 | 5 | 80 | 0 | 0 | 0 |
+| **1B** | 9 | 0 | 35 | 0 | 0 | 0 |
+| **2A** | 20 | 6 | 28 | 0 | 0 | 0 |
+| **2B** | 22 | 0 | 0 | 0 | 0 | 0 |
+| **2C** | 21 | 221 | 20 | 12 | 0 | 0 |
+| **3A** | 26 | 77 | 19 | 11 | 2 | 4 |
+| **3B** | 38 | 194 | 0 | 0 | 0 | 0 |
 | **3C** | 63 | 66 | 0 | 0 | 0 | 0 |
-| **4** | 28 | 63 | 0 | 0 | 3 | 5 |
-| **5** | 10 | 20 | 0 | 0 | 1 | 5 |
-| **6** | 6 | 0 | 0 | 0 | 0 | 6 |
+| **4** | 40 | 118 | 6 | 0 | 3 | 18 |
+| **5** | 16 | 40 | 0 | 0 | 1 | 11 |
+| **6** | 9 | 0 | 0 | 0 | 0 | 9 |
 
-**Biggest structural holes visible immediately:** `nurturer_2phone` is `0` everywhere until [nurturer-pairing.md](nurturer-pairing.md) ships; `1B` has `0` solo input/active activities (no phonemic acuity or pronoun/SI games); `2B` has `0` nurturer clarification templates; `3A–3C` have `0` nurturer recording workflows; and `6` has `0` `solo_active` needs-analysis or sprint cards.
+*(Interactive runtime tools such as `BarrierScreen` / Web `/partner` and `StoryStudioScreen` / Web `/studio` operate across `nurturer_2phone` and `1B`/`2B` independently of static text-item counts above.)*
 
 ### Dimension 2 — 28-archetype scorecard
-**Summary (`28` total):** `built=4` · `partial=17` · `spec=3` · `missing=4`.
+**Summary (`28` total):** `built=17` · `partial=11` · `spec=0` · `missing=0`.
 
 ### Dimension 3 — Lexical, structural, pragmatic & unit coverage
-- **Phase 1 concrete domains (`Together.kt`):** `body_actions` (9), `home_objects` (7), `transport_places` (5), `spatial_numbers` (5), `weather_nature_health` (4), `people_social` (3), `food_drink` (2). Total: **19** drawings + **14** commands + **2** greetings + **4** rescue lines.
-- **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`).
-- **Structural flooding (`real.txt` `# form`):** 6 sets (`ne`, `need`, `can`, `do`, `used`, `if`) plus 6 `# talk` repair sets and 6 `# say` proverbs.
-- **Pragmatic strips (`Together.STRIPS`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans).
-- **13 thematic units (`course.txt`):** 4 units have **0 checked clips** (`home`, `friends`, `language`, `farewell`).
+- **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.
+- **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`). Zero new `L03` spikes added by the 29 new `THINGS` and 18 new `COMMANDS`.
+- **Structural flooding (`real.txt` `# form`):** 8 sets plus 7 `# talk` repair sets and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
+- **Metadata & plot previews (`metadata.txt`):** **251** entries; **47 / 47** stories & tales carry plot previews.
+- **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans) plus 12 solo listening/sequencing guides.
+- **13 thematic units (`course.txt`):** 4 units still have **0 checked clips** (`home`, `friends`, `language`, `farewell`); all 30 `shows.txt` entries are mapped to units.
 - **Offline Phase 1–2 book audio:** P1 = **2.55 min**, P2 = **7.00 min** (**9.55 min** combined — below the 15 min offline floor flagged by `L12`).
 
 ### Dimension 4 — Hindi–Urdu spectrum (`R0..R4`), script & diglossia parity
-- **Register stop totals** *(each multi-stop item counts in every stop it covers)*: `R0=229`, `R1=256`, `R2=296`, `R3=289`, `R4=282`.
-- **Two zero-holes flagged (`L02`):** `watch.txt` has 28 videos in `R0–R2` (`84` stop-hits) and **0** in `R3–R4`; checked `voices.txt` has 7 clips in `R2` and 7 in `R3` (**0** in `R0–R1`, **0** in `R4`).
-- **Instructor & immersion UI parity (`L11`):** `teacher.txt`, `teacher_both.txt`, and `teacher_hi.txt` match across all **55** `# section` keys; `hindi.txt` has **0** Arabic-script lines.
-- **Diglossia / literary-register alerts (`L07`):** **17** Phase 2–3 `stories.txt` / `tales.txt` items exceed `p90 > 4000` (4 stories: `nawab`, `barish`, `chaay`, `bhool`; 13 tales incl. 7 Panchatantra fables and 6 Pratham tales). These should be reviewed for spoken vs. literary phrasing and paired with natural spoken audio retellings.
+- **Register stop totals** *(each multi-stop item counts in every stop it covers)*: `R0=765`, `R1=765`, `R2=835`, `R3=771`, `R4=764`.
+- **Watch parity resolved; checked `voices.txt` hole remains (`L02`):** `watch.txt` now has **64** videos (`R0–R1=34`, `R2=64`, `R3–R4=30`); checked `voices.txt` has 7 clips in `R2` and 7 in `R3` (**0** in `R0–R1`, **0** in `R4`).
+- **Instructor & immersion UI parity (`L11`):** `teacher.txt`, `teacher_both.txt`, and `teacher_hi.txt` match across all `# section` keys; `hindi.txt` has **0** Arabic-script lines.
+- **Diglossia / literary-register alerts (`L07`):** **28** Phase 2–3 `stories.txt` / `tales.txt` items exceed `p90 > 4000` (incl. 7 `bridge.txt` stories and Pratham/Panchatantra tales flagged against the Urdu-news frequency list). Review for spoken vs. literary phrasing when recording human retellings.
 
-### Dimension 5 — Automated anti-pattern lints (`L01`–`L13`) + human review checklist
+### Dimension 5 — Automated anti-pattern lints (`L01`–`L15`) + human review checklist
 
-**Automated lints** (live run: **`error=0`, `warn=32`, `info=2`**; `--lint --strict` exits `0` today):
+**Automated lints** (live `v1.35` run: **`error=0`, `warn=40`, `info=0`**; `--lint --strict` exits `0`):
 
 | Rule | Severity | What it enforces | Current repo hits |
 | --- | --- | --- | --- |
 | `L01_NO_NATIVE_IN_P1` | `error` | Never place unscripted native clips in Phase 1 | 0 |
-| `L02_REGISTER_ZERO_HOLE` | `warn` | Flag any content kind missing `R0–R1` or `R3–R4` | 2 (`watch`, `voices`) |
+| `L02_REGISTER_ZERO_HOLE` | `warn` | Flag any content kind missing `R0–R1` or `R3–R4` | 1 (`voices`) |
 | `L03_P1_P2_LEXICAL_SPIKE` | `warn` | Flag P1 `Together` words absent from `common.txt` and P2 `survival` phrases `>= 3000` | 6 (5 unique words) |
 | `L04_TIMING_COVERAGE` | `error` | Every `books.txt` and `voices.txt` entry must exist in `book-times.txt` / `times.txt` / `pace.txt` | 0 |
 | `L05_STRIP_ASSETS_COMPLETE` | `error` | Every `Together.STRIPS` entry has non-empty `-01..04.jpg`; zero orphan JPGs | 0 |
 | `L06_EMPTY_ASSET_FILE` | `warn` | Catch 0-byte `.txt` files in `assets/languages/<lang>/` (excluding documented placeholders) | 0 (`video-questions.txt` allowlisted) |
-| `L07_DIGLOSSIA_REGISTER_ALERT` | `warn` | Flag Phase 2–3 stories/tales/dialogues with `p90 > 4000` | 17 (4 stories, 13 tales) |
-| `L08_PHASE3_SHARED_STORY_GAP` | `info` | Note missing 3A bridge stories & 3B plot-preview metadata | 2 |
+| `L07_DIGLOSSIA_REGISTER_ALERT` | `warn` | Flag Phase 2–3 stories/tales/dialogues with `p90 > 4000` | 28 |
+| `L08_PHASE3_SHARED_STORY_GAP` | `info` | Note missing 3A bridge stories & 3B plot-preview metadata | 0 (47/47 previews, 8 bridge stories) |
 | `L09_UNIT_CONTENT_HOLES` | `warn` | Flag `course.txt` units missing checked clips or phrases | 4 (`home`, `friends`, `language`, `farewell`) |
 | `L10_AGENT_PHASE_DRIFT` | `warn` | Validate `agent/activities.json` phase tags & Rule R7 prompt variety | 0 |
 | `L11_INSTRUCTOR_REGISTER_PARITY` | `error` | Equal `# section` keys across `teacher*.txt`; zero Arabic script in `hindi.txt` | 0 |
-| `L12_PHASE_CURVE_CLIFF` | `warn` | Flag `<3` `make.txt` routines, `0` P2 dialogues, `<15` min P1–2 offline book audio | 3 |
+| `L12_PHASE_CURVE_CLIFF` | `warn` | Flag `<3` `make.txt` routines, `0` P2 dialogues, `<15` min P1–2 offline book audio | 1 (`books.txt` 9.6 min) |
 | `L13_P1_NO_HOURS_OR_FLUENCY_PROMISE` | `error` | Scan `teacher*.txt` and `hindi.txt` for Rule P1 hour targets or fluency promises | 0 |
+| `L14_SCRIPT_ROMAN_SPLIT` | `error` | Catch mismatched formal Hindi Devanagari paired with Urdu Roman on the same line | 0 |
+| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`251` entries) |
 
 **Human-review GPA & CUTE checklist** *(for rules a script cannot check automatically)*:
 - **Art purity:** Zero embedded text or speech bubbles on wordless cards, boards, strips, and story frames.
@@ -172,7 +175,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 4. **Assign mode, archetype & `listenOnly` policy:** Pick primary mode(s) from the 6 modes, one exact ID from the 28 archetypes, and `full` / `adapted` / `output_only`.
 5. **Tag register (`0..4`), run `--fit` & `--lint --strict`:** Check `p90_rank`, unknown words, diglossia alerts, and register balance before merging.
 
-**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn. New data files under `assets/languages/<code>/` (e.g. `dirty-dozen.txt`, `tpr.txt`, `spot-diff.txt`) carry explicit `subphase`, `archetype`, `modes`, `register`, and `listen_only` fields. Future languages pass `--lang <code>`.
+**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`251` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
 
 **Copy-pasteable CLI commands:**
 ```bash
@@ -182,7 +185,7 @@ python3 tools/library/ramp_audit.py --full
 # Archetype gaps + Phase 1 domain coverage + lints only
 python3 tools/library/ramp_audit.py --gaps
 
-# CI/PR gate: exits 1 only on error-severity lints (L01, L04, L05, L11, L13)
+# CI/PR gate: exits 1 only on error-severity lints (L01, L04, L05, L11, L13, L14, L15)
 python3 tools/library/ramp_audit.py --lint --strict
 
 # Export Markdown tables or machine-readable JSON
@@ -200,13 +203,15 @@ python3 tools/library/ramp_audit.py --fit --kind book --visual --text "یہ ای
 
 ---
 
-## 5. Prioritized framework-driven action list
+## 5. Status & remaining operator/human audio items (`v1.35`)
 
-1. **Close Phase 1–2 register & offline-audio cliff (`L02`, `L12`):** Add Urdu-leaning L1–L2 CI videos (`R3–R4`), Hindi-voiced Phase 1 mini-books (`R0–R1`), and bring P1–2 offline book audio above 15 min ([phase1-phase2-content.md](phase1-phase2-content.md)).
-2. **Ship QR + `iroh` pairing, `Personal recordings` & audio import:** Lights up `nurturer_2phone` across `1B`, `2A`, `2B`, `2C`, `3A`, `4`, and `5`, unlocking Step 6 past-tense recordings, 2B *Clarifying the Recording*, 2C life sketches, and Phase 4 recursive expansion chains ([nurturer-pairing.md](nurturer-pairing.md)).
-3. **Build Phase 1A–1B solo & structured-input spine:** Scale `THINGS`/`COMMANDS` into 12 Dirty Dozen packs (plus alias/add the 5 words flagged by `L03`), add solo `PointScreen`, daily 10-min `phonemic_acuity` suite, and `photos_pronouns_si` ([phase1-phase2-content.md](phase1-phase2-content.md)).
-4. **Fix Phase 2 bridge (`L12`):** Add solo listening/sequencing for the 12 existing `strips/*.jpg` (expanding 12 → 36 → 57), grow `make.txt` 1 → 8 routines, and add 3–4 beginner Phase 2 dialogues + checked `-easy-4` clips.
-5. **Address Phase 3 shared-story & diglossia gaps (`L07`, `L08`):** Audit the 17 flagged Phase 2–3 `stories`/`tales` for spoken register, add optional plot-preview mode for `host_stories_3b`, and add familiar `bridge_stories_3a` packs + `silent_cartoon_3a` templates.
-6. **Close unit holes (`L09`):** Add checked clips for `home`, `friends`, `language`, and `farewell`. *(Phase tag drift `L10` and documented placeholder `video-questions.txt` `L06` are now clean.)*
-7. **Complete Phase 4–5 depth:** Ship `Together` Stage 4 (helper's own stories), Walk-of-Life Grand/Mini-Tour & Lists-of-Life cue cards, post-clip 5-lens cultural prompts, and an adult Phase 5 reading corpus.
-8. **Build Phase 6 self-direction (`phase6_sprints_media_lifestyle`):** Ship the *"What do you need most?"* (`Freq + Imp − Skill`) card ([approaches.md](approaches.md)), Stage A→B domain sprint template, and a gentle *Phase un-6* / host-world-hours check-in.
+**Completed across Waves 4–8 (autonomous app, web & content milestones):**
+- ✅ **Phase 1B–2A ear-first & pairing:** `phonemic_acuity` (PR #215), `photos_pronouns_si` (PR #216), `barrier_info_gap` via QR + Iroh & stateless Web `/partner` (PR #218), `power_tools_rescue` (16 rescue lines, PR #228).
+- ✅ **SLA upgrades & curriculum depth:** `Frames`, `Anchors`, `Track`, `Report` weekly lenses (PR #218), tap-any-word playback & 654 phrases (PR #221), `metadata.txt` (`251` entries, 47/47 previews, PR #214 / PR #228).
+- ✅ **Phase 2B–3A workflows:** `clarifying_recording_2b` + Web `/studio` (PR #223), `personal_sketches_2c` + Web `/sketches` (PR #224), `procedural_routines` (8 `make.txt` routines, PR #228), `bridge_stories_3a` & `silent_cartoon_3a` (PR #220).
+- ✅ **Phase 3A–6 autonomy & real-world scaling:** `scripts_and_reminiscing_3a`, `walk_of_life_tours_4`, `observation_and_holes_4` (`12` `interviews.txt` guides), `phase6_sprints_media_lifestyle` (`Sprints.kt` + Web `/sprints`, PR #227), `+5` Pratham Books tales (`30`), `+14` YouTube CI videos (`64`, resolving `watch.txt` `L02`), `+6` real-world shows (`30`, PR #228).
+
+**Remaining operator / native-speaker audio & expansion items (not blockers to using the full framework):**
+1. **Offline audio & unit clips (`L02`, `L09`, `L12`):** Record Hindi-voiced Phase 1 mini-books (`R0–R1`) to raise offline P1–2 audio above 15 min, and record checked native clips for `home`, `friends`, `language`, `farewell`, and `R0–R1`/`R4` ends of `voices.txt`.
+2. **Long-term content expansion:** Scale `dirty_dozen` beyond 48 items, add 4 solo TPR routines & 12→36→57 `pragmatic_strips`, author `video-questions.txt` study guides, harvest Project Vaani voices, and native-review the 327 unchecked dictionary entries (`docs/dictionary-ours-review.tsv`) and `L07` stories/tales.
+3. **Additional workflow polish:** Step 6 past-tense nurturer story recordings into `Personal recordings`, `Together` Stage 4 expansion queue, live reverse-then-normal role-play recording, and post-clip 5-lens cultural prompts.

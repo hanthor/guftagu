@@ -1,7 +1,7 @@
 # GPA × ALG Gap Specifications
 
 Implementation-ready specifications for every gap reported by
-`python3 tools/library/ramp_audit.py --gaps` (as of `v1.34`: **4 built / 17 partial / 3 spec / 4 missing**, `error=0, warn=31, info=2`).
+`python3 tools/library/ramp_audit.py --gaps` (as of `v1.35`: **17 built / 11 partial / 0 spec / 0 missing**, `error=0, warn=40, info=0`).
 
 This document complements [`docs/gpa-alg-framework.md`](gpa-alg-framework.md),
 [`docs/phase1-phase2-content.md`](phase1-phase2-content.md), and
@@ -16,17 +16,18 @@ datasets/tokens or native speaker review).
 
 | Priority | Archetype / Lint | Phase | Current Status | Owner | Target Milestone |
 | --- | --- | --- | --- | --- | --- |
-| P0 | `phonemic_acuity` | 1B | Built (Wave 5) | `code` + `content` | Wave 5 |
-| P0 | `photos_pronouns_si` | 1B | Built (Wave 5B) | `code` + `content` | Wave 5B |
-| P0 | `clarifying_recording_2b` | 2B | Spec-only | `code` | Wave 6 |
-| P1 | `bridge_stories_3a` | 3A | Missing | `content` + `code` | Wave 6 |
-| P1 | `silent_cartoon_3a` | 3A | Missing | `content` + `code` | Wave 6 |
-| P1 | `barrier_info_gap` | 1B | Built (Wave 5C — Iroh live sync + stateless `/partner` QR) | `code` | Wave 5C |
-| P1 | `personal_sketches_2c` | 2C | Spec-only | `code` + `content` | Wave 7 |
-| P1 | Phase 1–2 volume (`L12_PHASE_CURVE_CLIFF`) | 1A–2C | Partial (9.6 min) | `content` + `operator` | Ongoing |
-| P2 | Phase 3B plot previews (`L08`) | 3B | Built (PR #214 — 34/34) | `code` + `content` | PR #214 |
-| P2 | Phase 6 needs matrix & sprints | 6 | Partial | `code` | Wave 7 |
-| P3 | Audio/lexicon lints (`L02`, `L03`, `L07`, `L09`) | 1A–5 | Warn (`31`) | `operator` + `content` | Ongoing |
+| P0 | `phonemic_acuity` | 1B | Built (PR #215, 6 packs / 48 pairs) | `code` + `content` | Wave 5 |
+| P0 | `photos_pronouns_si` | 1B | Built (PR #216, 5 sets / 40 items) | `code` + `content` | Wave 5B |
+| P0 | `clarifying_recording_2b` | 2B | Built (PR #223, W-S-W + Web `/studio`) | `code` | Wave 6B |
+| P1 | `bridge_stories_3a` | 3A | Built (PR #220, 8 stories) | `content` + `code` | Wave 6A |
+| P1 | `silent_cartoon_3a` | 3A | Built (PR #220, 7 CC-BY shorts) | `content` + `code` | Wave 6A |
+| P1 | `barrier_info_gap` | 1B | Built (PR #218, Iroh live sync + `/partner` QR) | `code` | Wave 5C |
+| P1 | `personal_sketches_2c` | 2C | Built (PR #224, 12 prompts + Web `/sketches`) | `code` + `content` | Wave 7A |
+| P1 | `scripts_and_reminiscing_3a`, `walk_of_life_tours_4`, `observation_and_holes_4` | 3A–4 | Built (PR #227, 12 `interviews.txt` guides) | `code` + `content` | Wave 7B |
+| P1 | Phase 1–2 volume (`L12_PHASE_CURVE_CLIFF`) | 1A–2C | Partial (9.6 min offline book audio; `make.txt` & `dialogues.txt` resolved in Wave 8) | `content` + `operator` | Ongoing |
+| P2 | Phase 3B plot previews (`L08`) | 3B | Built (PR #214 / PR #228 — 47/47) | `code` + `content` | PR #214 / Wave 8 |
+| P2 | `phase6_sprints_media_lifestyle` | 6 | Built (PR #227, `Sprints.kt` + Web `/sprints`) | `code` | Wave 7B |
+| P3 | Audio/lexicon lints (`L02`, `L03`, `L07`, `L09`) | 1A–5 | Warn (`40`, incl. 1 `L02`, 6 `L03`, 28 `L07`, 4 `L09`, 1 `L12`) | `operator` + `content` | Ongoing |
 
 ---
 
