@@ -21,7 +21,7 @@ shows: veena sitaar
 # city | Out in the city | Get around the city and describe what you see
 phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28
 clips: cinema
-talk: cab_delivery
+talk: cab_delivery lahore_riksha
 story: bhool
 speak: 5
 topics: Booking a cab, My district, Describing pictures
@@ -29,7 +29,7 @@ shows: karachi taxi
 # food | What's cooking | Order, praise and explain food
 phrases: t07 g04 g09 c12 c15 c18 s04 s11 s14 m05 f13 e01 e02 e03 e19 e20 e21 e22 e23 e24 e32 h07
 clips: chulha khana salan
-talk: chai_shop
+talk: chai_shop karachi_chai
 story: chaay
 speak: 2
 topics: Cooking, Ordering food

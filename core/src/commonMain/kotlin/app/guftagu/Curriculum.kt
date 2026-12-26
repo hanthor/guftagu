@@ -118,17 +118,18 @@ object Curriculum {
     private val DIALOGUE_IDS = setOf(
         "makaan", "bazaar", "train", "doctor", "mehmaan", "dost", "rukhsat",
         "chai_shop", "parichay", "tyohar", "upi_shop", "cab_delivery", "office_flat",
+        "karachi_chai", "lahore_riksha",
     )
 
     fun dialoguePhase(id: String): Int = when (id) {
-        "chai_shop", "parichay", "upi_shop" -> 2
-        "makaan", "bazaar", "train", "doctor", "cab_delivery", "office_flat" -> 3
+        "chai_shop", "parichay", "upi_shop", "karachi_chai" -> 2
+        "makaan", "bazaar", "train", "doctor", "cab_delivery", "office_flat", "lahore_riksha" -> 3
         "mehmaan", "dost", "rukhsat", "tyohar" -> 4
         else -> 3
     }
 
     fun dialogueRegister(id: String): IntRange = when (id) {
-        "mehmaan", "rukhsat" -> 2..4
+        "mehmaan", "rukhsat", "karachi_chai", "lahore_riksha" -> 2..4
         "parichay", "tyohar" -> 0..2
         else -> 0..4
     }
