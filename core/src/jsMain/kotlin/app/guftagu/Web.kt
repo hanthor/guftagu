@@ -110,6 +110,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Everyday situations picture strips (#198).
     private fun card(s: SoloStrip) = card("strip", s.id, s.title, "", "4 panels", pic = s.cover.removePrefix("strips/"))
     fun hasStrips() = content.strips.isNotEmpty()
+    fun loadStrips(file: String) = content.strips(file)
     fun strips() = content.strips.data { card(it) }
     fun strip(id: String, seed: Int): dynamic { val s = content.strips.find { it.id == id } ?: return null
         return json("card" to card(s),
@@ -144,6 +145,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
+    fun loadPhonemes(file: String) = content.phonemes(file)
     fun phonemes() = content.phonemes.sortedBy { if (set.effectiveSpectrum in Curriculum.phonemeRegister(it, content.metadata)) 0 else 1 }.data {
         json("id" to it.id, "title" to tongue.say(it.title), "cue" to tongue.say(it.cue), "done" to ("phonemes:${it.id}" in store.finished))
     }

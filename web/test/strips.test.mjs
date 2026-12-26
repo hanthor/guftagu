@@ -13,6 +13,7 @@ test('Everyday situations picture strips load on Stories and complete all 4 pane
   await p.waitForURL('**/stories')
   await p.getByRole('heading', { name: 'Everyday situations' }).waitFor()
   const stripLinks = p.locator('a[href^="/strip/"]')
+  await stripLinks.first().waitFor()
   assert.equal(await stripLinks.count(), 12)
   await p.locator('a[href="/strip/chai_stall"]').click()
   await p.waitForURL('**/strip/chai_stall')
