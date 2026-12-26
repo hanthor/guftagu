@@ -545,11 +545,12 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     Variety.entries.forEach { v ->
                         FilterChip(
                             selected = s.settings.place.equals(v.place, ignoreCase = true),
-                            onClick = { s.update { it.copy(place = v.place) }; env.speaker.choose() },
+                            onClick = { choosePlace(env, v.place) },
                             label = { Text(tr(v.label)) },
                         )
                     }
                 }
+                PakistanNote(env)
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }

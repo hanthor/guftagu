@@ -74,6 +74,26 @@ class SoundTest {
         assertNull(hearing(listOf("en-GB")))
     }
 
+    @Test fun pakistanSpeaksAndListensInPakistaniUrduFirst() {
+        assertEquals(listOf(Voice.URDU to "ur-PK", Voice.URDU to "ur-IN", Voice.HINDI to "hi-IN"), Voice.wanted(emptyList(), urduFirst = true, pakistan = true))
+        val indian = PhoneVoice("in", "ur-IN", man = false, quality = 2); val pakistani = PhoneVoice("pk", "ur-PK", man = false, quality = 1)
+        assertEquals(pakistani, Cast(listOf(indian, pakistani), urduFirst = true, pakistan = true).of(null)?.first)
+        assertEquals(indian, Cast(listOf(indian, pakistani), urduFirst = true).of(null)?.first)
+        assertEquals("ur-PK", hearing(listOf("hi-IN", "ur-IN", "ur_PK"), pakistan = true))
+        assertEquals("ur-IN", hearing(listOf("hi-IN", "ur-IN"), pakistan = true))
+        assertEquals("hi-IN", hearing(listOf("hi-IN", "ur-PK"), hindiFirst = true, pakistan = true))
+    }
+
+    @Test fun choosingPakistanWithUrduLeadingPutsTheUrduVoiceFirst() {
+        val urdu = Settings().withSpectrum(3).withPlace(Places.PAKISTAN)
+        assertEquals("ur", urdu.voice)
+        assertEquals("ur", Settings().withPlace(Places.PAKISTAN).withSpectrum(3).voice)
+        assertEquals("auto", urdu.withPlace("Lucknow").voice)
+        assertEquals("auto", urdu.withSpectrum(1).voice)
+        assertEquals("auto", Settings().withSpectrum(2).withPlace(Places.PAKISTAN).voice)
+        assertEquals("ur", Settings().withSpectrum(4).withPlace("Delhi").voice)
+    }
+
     @Test fun stopsListeningOnceTheLearnerHas() {
         val h = Hush()
         assertFalse(h.over("", 0)); assertFalse(h.over("", 5000))

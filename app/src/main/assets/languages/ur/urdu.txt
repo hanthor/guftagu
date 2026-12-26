@@ -1458,6 +1458,11 @@ Faith and festivals | مذہب اور تہوار | मज़हब और त्
 Which place do you want to hear most? | کہاں کے لوگوں کو سب سے زیادہ سننا چاہیں گے؟ | कहाँ के लोगों को सबसे ज़्यादा सुनना चाहेंगे?
 You'll hear more from there, but other places too. The numbers are how many recordings there are. | وہاں کے لوگ زیادہ آئیں گے، مگر اور جگہوں کے بھی۔ نمبر بتاتے ہیں کہ کتنی ریکارڈنگ ہیں۔ | वहाँ के लोग ज़्यादा आएँगे, मगर और जगहों के भी। नंबर बताते हैं कि कितनी रिकॉर्डिंग हैं।
 Anywhere | کہیں کے بھی | कहीं के भी
+There are no recordings from Pakistan yet. | پاکستان کی کوئی ریکارڈنگ ابھی نہیں ہے۔ | पाकिस्तान की कोई रिकॉर्डिंग अभी नहीं है।
+Reading aloud uses Pakistani Urdu where the phone has it. | فون میں ہو تو پڑھ کر سنانا پاکستانی اردو میں ہوگا۔ | फ़ोन में हो तो पढ़कर सुनाना पाकिस्तानी उर्दू में होगा।
+Reading aloud uses Hindi first. Moving the slider towards Urdu, and Voice to “Urdu first”, gives Pakistani Urdu. | پڑھ کر سنانے میں پہلے ہندی استعمال ہوتی ہے۔ سلائیڈر کو اردو کی طرف اور آواز کو «پہلے اردو» پر کرنے سے پاکستانی اردو ملے گی۔ | पढ़कर सुनाने में पहले हिंदी इस्तेमाल होती है। स्लाइडर को उर्दू की तरफ़ और आवाज़ को «पहले उर्दू» पर करने से पाकिस्तानी उर्दू मिलेगी।
+Speech check listens in Hindi first. | بول کر جانچ پہلے ہندی میں سنتی ہے۔ | बोलकर जाँच पहले हिंदी में सुनती है।
+Speech check listens in Pakistani Urdu where the phone has it. | فون میں ہو تو بول کر جانچ پاکستانی اردو میں سنتی ہے۔ | फ़ोन में हो तो बोलकर जाँच पाकिस्तानी उर्दू में सुनती है।
 Noida (Gautam Buddha Nagar) | نوئیڈا (گوتم بدھ نگر) | नोएडा (गौतम बुद्ध नगर)
 Voices from %s | %s کی آوازیں | %s की आवाज़ें
 %d recordings, not on your phone yet. | %d ریکارڈنگ، جو ابھی آپ کے فون میں نہیں۔ | %d रिकॉर्डिंग, जो अभी आपके फ़ोन में नहीं।
