@@ -195,3 +195,47 @@ def test_the_catalog_for_the_app_does_not_list_bengali_packs(tmp_path, capsys):
             z.writestr('clips.txt', f'# x | 1 | Food | Delhi | Woman | 9\n= 0 | 1 | {said} |  | | \n')
     harvest.catalog(str(tmp_path))
     assert [p['id'] for p in json.loads((tmp_path / 'catalog.json').read_text(encoding='utf8'))['packs']] == ['ur']
+
+
+def lines_pack(path, *clips):
+    """A pack of invented lines; each clip is its district, then what is said."""
+    with zipfile.ZipFile(path, 'w') as z:
+        z.writestr('clips.txt', ''.join(f'# x{n} | 1 | Food | {district} | Woman | 9\n' + ''.join(f'= 0 | 1 | {t} |  | | \n' for t in said) for n, (district, *said) in enumerate(clips)))
+    return path
+
+
+def test_a_language_folder_is_made_from_bengali_packs(tmp_path, monkeypatch):
+    forbid(monkeypatch)
+    one = lines_pack(tmp_path / 'one.zip', ('Test Town', 'বাড়ি যায়'), ('Other Town', 'A: বাড়ি'))
+    two = lines_pack(tmp_path / 'two.zip', ('Test Town', 'বাড়ি'))
+    out = tmp_path / 'bn'
+    run(monkeypatch, 'language', out, one, two)
+    read = lambda name: (out / name).read_text(encoding='utf8')
+    name, url = harvest.CREDITS['indicvoices']
+    assert [l for l in read('language.txt').splitlines() if not l.startswith('#')] == [
+        'name | Bengali', 'parts | recordings', 'scripts | beng', 'voices | bn-IN', 'places | Test Town | Other Town',
+        f'recordings credit | {name}, CC BY 4.0. Shortened, cleaned of noise and compressed. | {url} | https://creativecommons.org/licenses/by/4.0/']
+    assert read('common.txt') == unicodedata.normalize('NFC', 'বাড়ি\nযায়\n')
+    assert [read(f) for f in ('voices.txt', 'times.txt', 'pace.txt', 'doubts.txt')] == [''] * 4
+    assert all(l.startswith('#') for l in read('dictionary/words.tsv').splitlines())
+
+
+def test_a_second_run_keeps_the_dictionary_written_by_hand(tmp_path, monkeypatch):
+    path = lines_pack(tmp_path / 'p.zip', ('Test Town', FIRST))
+    out = tmp_path / 'bn'
+    run(monkeypatch, 'language', out, path)
+    (out / 'dictionary' / 'words.tsv').write_text('written by hand\n', encoding='utf8')
+    (out / 'common.txt').unlink()
+    run(monkeypatch, 'language', out, path)
+    assert (out / 'dictionary' / 'words.tsv').read_text(encoding='utf8') == 'written by hand\n'
+    assert (out / 'common.txt').exists()
+
+
+@pytest.mark.parametrize('packs, why', [([[('Test Town', FIRST)], [('Delhi', 'یہ')]], 'not Bengali'),
+                                        ([[('Test Town', FIRST), ('Delhi', 'یہ')]], 'not Bengali'), ([[('Test Town',)]], 'No Bengali words')])
+def test_no_language_folder_from_other_packs(tmp_path, monkeypatch, packs, why):
+    paths = [lines_pack(tmp_path / f'{n}.zip', *clips) for n, clips in enumerate(packs)]
+    out = tmp_path / 'bn'
+    with pytest.raises(SystemExit, match=why):
+        run(monkeypatch, 'language', out, *paths)
+    assert not out.exists()
