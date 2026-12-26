@@ -212,3 +212,10 @@ phoneme:voiced_asp | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurtu
 phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+
+# ---- Structured input sets (5)
+si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:question_words | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:ifthen_choices | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |

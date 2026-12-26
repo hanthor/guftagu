@@ -2705,3 +2705,22 @@ Everyday stops vs. deeper throat or fricative Urdu sounds marked with a dot. | �
 Short vs. long vowels and doubles | چھوٹی، لمبی اور دوہری آوازیں | छोटी, लंबी और दोहरी आवाज़ें
 Holding a vowel or consonant twice as long changes the word completely. | آواز کو دوگنا کھینچنے یا دہرانے سے لفظ کا مطلب بدل جاتا ہے۔ | आवाज़ को दुगना खींचने या दोहराने से शब्द का मतलब बदल जाता है।
 
+Listen and point | سنیں اور اشارہ کریں | सुनें और इशारा करें
+Who is doing it? | کون کر رہا ہے؟ | कौन कर रहा है?
+Hear who is acting and pick the matching scene | سنیے کون کیا کر رہا ہے اور صحیح تصویر چنیے | सुनिए कौन क्या कर रहा है और सही तस्वीर चुनिए
+Is it or isn't it? | ہے یا نہیں ہے؟ | है या नहीं है?
+Catch what is happening and what is not | پکڑیے کیا ہو رہا ہے اور کیا نہیں ہو رہا | पकड़िए क्या हो रहा है और क्या नहीं हो रहा
+Where is it? | کہاں ہے؟ | कहाँ है?
+Hear on, under, inside, near, toward, and from | سنیے پر، نیچے، اندر، پاس، کی طرف اور سے | सुनिए पर, नीचे, अंदर, पास, की तरफ़ और से
+Who, where, when, what? | کون، کہاں، کب، کیا؟ | कौन, कहाँ, कब, क्या?
+Match everyday questions to the right scene | روزمرہ کے سوالوں کو صحیح تصویر سے ملائیے | रोज़मर्रा के सवालों को सही तस्वीर से मिलाइए
+If this, then that | اگر یہ، تو وہ | अगर यह, तो वह
+Follow simple if-then choices by ear | سن کر آسان شرطوں والے انتخاب کیجیے | सुनकर आसान शर्तों वाले चुनाव कीजिए
+Hear a sentence and tap the matching picture before seeing the words | الفاظ دیکھنے سے پہلے جملہ سنیے اور صحیح تصویر دبائیے | शब्द देखने से पहले वाक्य सुनिए और सही तस्वीर दबाइए
+Listen and tap the matching picture. | سنیے اور صحیح تصویر دبائیے۔ | सुनिए और सही तस्वीर दबाइए।
+Tap the picture that matches what you hear | جو سنیے اس کے مطابق تصویر دبائیے | जो सुनिए उसके हिसाब से तस्वीर दबाइए
+Solo | اکیلے | अकेले
+With a helper | مددگار کے ساتھ | मददगार के साथ
+Say this aloud, then let them tap the picture. | یہ بلند آواز سے کہیے، پھر انھیں تصویر دبانے دیجیے۔ | यह ज़ोर से कहिए, फिर उन्हें तस्वीर दबाने दीजिए।
+Hear a short sentence and tap one of four scenes. | چھوٹا سا جملہ سنیے اور چار میں سے ایک تصویر دبائیے۔ | छोटा-सा वाक्य सुनिए और चार में से एक तस्वीर दबाइए।
+
