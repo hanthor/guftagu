@@ -118,10 +118,14 @@ private val ROOMS = listOf(
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             WatchEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
+            val place = s.settings.place
             listOf(4, 5, 6).forEach { ph ->
                 val p = Phase.of(ph)
-                val group = env.content.shows.filter { Curriculum.showPhase(it.id) == ph }
-                    .sortedBy { if (spec in Curriculum.showRegister(it.id)) 0 else 1 }
+                val group = env.content.shows.filter { Curriculum.showPhase(it.id, env.content.metadata) == ph }
+                    .sortedWith(compareBy(
+                        { if (Curriculum.varietyMatch("show", it.id, place, env.content.metadata)) 0 else 1 },
+                        { if (spec in Curriculum.showRegister(it.id, env.content.metadata)) 0 else 1 },
+                    ))
                 if (group.isNotEmpty()) {
                     Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                     group.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }

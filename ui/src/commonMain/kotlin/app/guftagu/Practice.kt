@@ -246,6 +246,13 @@ import kotlinx.coroutines.delay
                 if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
                 if (s.settings.showUr) Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
+                if (!s.settings.urduOnly) {
+                    val preview = env.content.previewOf(st)
+                    if (preview.isNotBlank()) Panel {
+                        Text(tr("Before you listen"), style = MaterialTheme.typography.titleSmall)
+                        Text(preview, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
                 OutlinedButton({ env.speaker.sayAll(st.lines, slow = true) }, Modifier.fillMaxWidth()) { Text(tr("Play slowly")) }
                 Quiet(if (env.speaker.silent) "The voice didn't play. It may still be downloading. You can read the story instead." else if (env.speaker.playing >= 0) tr("Sentence %d of %d", env.speaker.playing + 1, st.lines.size) else st.sub)

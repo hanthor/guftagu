@@ -51,7 +51,7 @@ object Course {
         val ready: (String) -> Boolean = { id -> content.clips.any { "clip:${it.id}" == id && aim.suits(it) } }
         if (s.phase in 3..6 && s.unit.isEmpty()) {
             val spec = s.effectiveSpectrum
-            val matching = content.course.filter { Curriculum.unitEntryPhase(it.id) <= s.phase && spec in Curriculum.unitRegister(it.id) }
+            val matching = content.course.filter { Curriculum.unitEntryPhase(it.id, content.metadata) <= s.phase && spec in Curriculum.unitRegister(it.id, content.metadata) }
             current(matching, "", store.memory, store.past(), s.level, ready)?.let { return it }
         }
         return current(content.course, s.unit, store.memory, store.past(), s.level, ready)

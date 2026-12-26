@@ -112,14 +112,14 @@ import kotlin.random.Random
 @Composable fun WatchingScreen(env: Env, open: (String) -> Unit) = Page("Videos for beginners", env) {
     LaunchedEffect(Unit) { env.told = null }
     val all = env.content.watch; val done = env.store.finished; val spec = env.settings.effectiveSpectrum
-    val next = Watch.next(all, done, env.settings.level, env.settings.effectivePhase, spec)
+    val next = Watch.next(all, done, env.settings.level, env.settings.effectivePhase, spec, env.content.metadata)
     Quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by.")
     Text(tr("Next for you"), style = MaterialTheme.typography.titleLarge)
     Entry(next.title, null, "\u2066${next.length} · ${next.by}\u2069", false, Pic(env, "world")) { open("watch:${next.video}") }
     listOf(1, 2, 3).forEach { ph ->
         val p = Phase.of(ph)
-        val group = all.filter { Curriculum.watchPhase(it) == ph }
-            .sortedBy { if (spec in Curriculum.watchRegister(it)) 0 else 1 }
+        val group = all.filter { Curriculum.watchPhase(it, env.content.metadata) == ph }
+            .sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
         if (group.isNotEmpty()) {
             Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             group.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }

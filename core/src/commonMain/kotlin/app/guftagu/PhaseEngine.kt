@@ -43,13 +43,13 @@ object PhaseEngine {
         val events = mutableListOf<Triple<Long, String, () -> Unit>>()
         content.books.forEach { b ->
             store.finished["book:${b.id}"]?.let { d ->
-                val target = if (Curriculum.bookPhase(b.id) == 1) 700 else 1100
+                val target = if (Curriculum.bookPhase(b.id, content.metadata) == 1) 700 else 1100
                 events += Triple(d, "book:${b.id}") { able = able.after(target, Heard(Felt.RIGHT, 1, 1), trust = 0.25f) }
             }
         }
         content.watch.forEach { w ->
             store.finished["watch:${w.video}"]?.let { d ->
-                val target = when (Curriculum.watchPhase(w)) {
+                val target = when (Curriculum.watchPhase(w, content.metadata)) {
                     1 -> 600
                     2 -> 1000
                     else -> 1500
@@ -62,7 +62,7 @@ object PhaseEngine {
         }
         content.allStories.forEach { st ->
             store.finished["story:${st.id}"]?.let { d ->
-                val target = when (Curriculum.storyPhase(st, content.common)) {
+                val target = when (Curriculum.storyPhase(st, content.common, content.metadata)) {
                     2 -> 1200
                     3 -> 1800
                     else -> 2800
@@ -104,12 +104,12 @@ object PhaseEngine {
             Curriculum.clipPhase(c, content.common, content.pace) >= minPhase && c.seconds >= minSec
         }
 
-        val ph1Books = content.books.count { Curriculum.bookPhase(it.id) == 1 && "book:${it.id}" in store.finished }
-        val ph2Books = content.books.count { Curriculum.bookPhase(it.id) == 2 && "book:${it.id}" in store.finished }
-        val watchL1 = content.watch.count { Curriculum.watchPhase(it) == 1 && "watch:${it.video}" in store.finished }
+        val ph1Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 1 && "book:${it.id}" in store.finished }
+        val ph2Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 2 && "book:${it.id}" in store.finished }
+        val watchL1 = content.watch.count { Curriculum.watchPhase(it, content.metadata) == 1 && "watch:${it.video}" in store.finished }
         val togetherCount = store.finished.keys.count { it == TOGETHER || it.startsWith("$TOGETHER:") }
         val fablesDone = content.fables.count { "story:${it.id}" in store.finished }
-        val ph3Stories = content.allStories.count { Curriculum.storyPhase(it, content.common) == 3 && "story:${it.id}" in store.finished }
+        val ph3Stories = content.allStories.count { Curriculum.storyPhase(it, content.common, content.metadata) == 3 && "story:${it.id}" in store.finished }
         val dialoguesDone = content.dialogues.count { "talk:${it.id}" in store.finished }
         val retellsDone = store.told.values.count { it.first > 0 }
         val roundsDone = store.finished.keys.count { it.startsWith("round:") }
