@@ -522,6 +522,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         if (env.course) {
             Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
+            SprintsEntry(env, route)
             Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
             Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
         }

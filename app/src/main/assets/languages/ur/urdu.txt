@@ -3380,3 +3380,55 @@ Add pin | نشان شامل کریں | चिह्न जोड़ें
 Please enter a title and draw or add audio. | براہ کرم عنوان لکھیں اور خاکہ بنائیں یا آواز شامل کریں۔ | कृपया शीर्षक लिखें और ख़ाका बनाएँ या आवाज़ जोड़ें।
 Sketch story | خاکہ کہانی | ख़ाका कहानी
 Recording failed. | ریکارڈنگ نہ ہو سکی۔ | रिकॉर्डिंग नहीं हो सकी।
+Work meetings | کام کی میٹنگیں | काम की मीटिंगें
+Healthcare & clinic | ڈاکٹر اور کلینک | डॉक्टर और क्लिनिक
+Family banter | گھر کی گپ شپ | घर की गपशप
+News & current events | خبریں اور حالیہ باتیں | ख़बरें और हालिया बातें
+Bazaar & errands | بازار اور روز کے کام | बाज़ार और रोज़ के काम
+Forms & official calls | فارم اور دفتری فون کال | फ़ॉर्म और दफ़्तरी फ़ोन कॉल
+Stories & books | کہانیاں اور کتابیں | कहानियाँ और किताबें
+Humor & everyday idioms | مذاق اور عام محاورے | मज़ाक़ और आम मुहावरे
+Hear a real recording or show in this domain | اس موضوع پر کوئی اصلی ریکارڈنگ یا شو سنیں | इस विषय पर कोई असली रिकॉर्डिंग या शो सुनें
+Watch or hear a second voice on the same topic | اسی موضوع پر کسی دوسرے کی آواز سنیں یا دیکھیں | इसी विषय पर किसी दूसरे की आवाज़ सुनें या देखें
+Ask a native speaker about words or phrases that stood out | جو لفظ یا جملے خاص لگے ان کے بارے میں کسی بولنے والے سے پوچھیں | जो शब्द या वाक्य ख़ास लगे उनके बारे में किसी बोलने वाले से पूछें
+Record a retell and review what was hard | دوبارہ سنا کر ریکارڈ کریں اور مشکل حصے دیکھیں | दोबारा सुनाकर रिकॉर्ड करें और कठिन हिस्से देखें
+Retell once more fixing the main gaps | بڑی کمیاں ٹھیک کر کے ایک بار پھر سنائیں | बड़ी कमियाँ ठीक करके एक बार फिर सुनाएँ
+Focus sprints & lifestyle | خاص توجہ اور روزمرہ زندگی | ख़ास ध्यान और रोज़मर्रा ज़िंदगी
+Sprints finished: %d | پورے ہوئے دور: %d | पूरे हुए दौर: %d
+What do you need most? | آپ کو سب سے زیادہ کیا چاہیے؟ | आपको सबसे ज़्यादा क्या चाहिए?
+Rate real-life domains by how often you meet them, how much they matter, and your current comfort. | روزمرہ زندگی کے شعبوں کو اس حساب سے نمبر دیں کہ وہ کتنی بار آتے ہیں، کتنے ضروری ہیں، اور آپ کتنے آرام سے بات کرتے ہیں۔ | रोज़मर्रा ज़िंदगी के क्षेत्रों को इस हिसाब से नंबर दें कि वे कितनी बार आते हैं, कितने ज़रूरी हैं, और आप कितने आराम से बात करते हैं।
+Priority score: %d | ترجیحی نمبر: %d | प्राथमिकता स्कोर: %d
+Hide | چھپائیں | छिपाएँ
+Rate | نمبر دیں | नंबर दें
+Frequency | کتنی بار | कितनी बार
+Importance | اہمیت | महत्व
+Current comfort | موجودہ آسانی | मौजूदा आसानी
+Focus on this domain | اس موضوع پر توجہ دیں | इस विषय पर ध्यान दें
+Two-stage sprint | دو حصوں والا دور | दो हिस्सों वाला दौर
+Stage A: Listen & collect | پہلا حصہ: سنیں اور جمع کریں | पहला हिस्सा: सुनें और इकट्ठा करें
+Stage B: Retell & tighten | دوسرا حصہ: دوبارہ سنائیں اور نکھاریں | दूसरा हिस्सा: दोबारा सुनाएँ और सुधारें
+Recurring gaps to work on | بار بار آنے والی کمیاں | बार-बार आने वाली कमियाँ
+Finish sprint | دور مکمل کریں | दौर पूरा करें
+Living in the language | زبان کے ساتھ جینا | भाषा के साथ जीना
+No check-in logged yet. | ابھی کوئی جائزہ درج نہیں۔ | अभी कोई जायज़ा दर्ज नहीं।
+Last check-in: %d days ago | پچھلا جائزہ: %d دن پہلے | पिछला जायज़ा: %d दिन पहले
+Time for a gentle check-in on your everyday habits. | اب اپنی روزمرہ عادتوں کا ہلکا جائزہ لینے کا وقت ہے۔ | अब अपनी रोज़मर्रा आदतों का हल्का जायज़ा लेने का समय है।
+Everyday habit in Hindi or Urdu | ہندی یا اردو میں روز کی عادت | हिन्दी या उर्दू में रोज़ की आदत
+Log 90-day check-in | ۹۰ دن کا جائزہ درج کریں | ९० दिन का जायज़ा दर्ज करें
+Firsthand routines | روز کے معمول | रोज़ के काम
+Shared memories | مشترکہ یادیں | साझा यादें
+Grand tour | بڑا تعارفی سفر | बड़ा परिचयात्मक दौरा
+Mini tour | چھوٹا تعارفی سفر | छोटा परिचयात्मक दौरा
+Lists of life | زندگی کی فہرستیں | ज़िंदगी की सूचियाँ
+Observation & gaps | مشاہدہ اور کمیاں | निरीक्षण और कमियाँ
+Guided routines, memories, tours, and field listening | معمول، یادوں، محلوں اور روزمرہ گفتگو کو سننے کے رہنما | दिनचर्या, यादों, मोहल्लों और रोज़मर्रा बातचीत को सुनने के मार्गदर्शक
+Interviews & walk-of-life tours | بات چیت اور روزمرہ زندگی کی سیر | बातचीत और रोज़मर्रा ज़िंदगी की सैर
+Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language. | زبان بولنے والے کے ساتھ اصلی معمول، یادیں یا روز کی جگہیں سننے کے لیے ایک رہنما چنیں۔ | भाषा बोलने वाले के साथ असली दिनचर्या, यादें या रोज़ की जगहें सुनने के लिए एक मार्गदर्शक चुनें।
+Routines & reminiscing | معمول اور یادیں | दिनचर्या और यादें
+Walk-of-life tours | زندگی کے مختلف پہلوؤں کی سیر | ज़िंदगी के अलग-अलग पहलुओं की सैर
+Mark finished | مکمل نشان زد کریں | पूरा चिह्नित करें
+Questions to ask | پوچھنے کے سوال | पूछने के सवाल
+Follow-up probes | مزید سوال | आगे के सवाल
+Record in Studio | اسٹوڈیو میں ریکارڈ کریں | स्टूडियो में रिकॉर्ड करें
+What stood out? (optional) | کیا بات خاص لگی؟ (اختیاری) | क्या बात ख़ास लगी? (वैकल्पिक)
+Rate real-life domains and track two-stage sprints | روزمرہ کے موضوع چنیں اور دو حصوں والے دور کا حساب رکھیں | रोज़मर्रा के विषय चुनें और दो हिस्सों वाले दौर का हिसाब रखें

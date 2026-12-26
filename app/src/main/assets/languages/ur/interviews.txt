@@ -1,0 +1,85 @@
+# morning_routine | routine | 3 | A morning routine | صبح کا عام معمول | सुबह का आम रूटीन | subah ka aam routine
+@ آپ صبح سب سے پہلے کیا کرتے ہیں؟ | आप सुबह सबसे पहले क्या करते हैं? | aap subah sabse pehle kya karte hain? | What is the very first thing you do in the morning?
+@ ناشتے میں عام طور پر کیا بنتا ہے؟ | नाश्ते में आमतौर पर क्या बनता है? | naashte mein aamtaur par kya banta hai? | What is usually made for breakfast?
+@ گھر سے نکلنے سے پہلے کون کون سے کام نبٹاتے ہیں؟ | घर से निकलने से पहले कौन-कौन से काम निपटाते हैं? | ghar se nikalne se pehle kaun-kaun se kaam nibtaate hain? | Which tasks do you wrap up before heading out?
+@ اگر کوئی دن دیر سے شروع ہو تو کیا بدلتا ہے؟ | अगर कोई दिन देर से शुरू हो तो क्या बदलता है? | agar koi din der se shuru ho to kya badalta hai? | What changes if a day starts late?
+* پھر اس کے بعد کیا ہوتا ہے؟ | फिर इसके बाद क्या होता है? | phir iske baad kya hota hai? | What happens right after that?
+* کیا یہ بچپن میں بھی ایسا ہی تھا؟ | क्या यह बचपन में भी ऐसा ही था? | kya yeh bachpan mein bhi aisa hi tha? | Was it like that when you were young too?
+# cooking_dish | routine | 3 | How a favorite dish is cooked | کوئی خاص ڈش کیسے بنتی ہے | कोई ख़ास डिश कैसे बनती है | koi khaas dish kaise banti hai
+@ اس کھانے کے لیے کون سی چیزیں چاہیے ہوتی ہیں؟ | इस खाने के लिए कौन सी चीज़ें चाहिए होती हैं? | is khaane ke liye kaun si cheezein chaahiye hoti hain? | What ingredients do you need for this dish?
+@ سب سے پہلے کیا تیار کرتے ہیں؟ | सबसे पहले क्या तैयार करते हैं? | sabse pehle kya taiyaar karte hain? | What do you prepare first?
+@ مصالحہ بھوننے کا صحیح انداز کیا ہے؟ | मसाला भूनने का सही अंदाज़ क्या है? | masaala bhoonne ka sahi andaaz kya hai? | What is the right way to cook the spices?
+@ کیسے پتا چلتا ہے کہ کھانا بالکل تیار ہے؟ | कैसे पता चलता है कि खाना बिल्कुल तैयार है? | kaise pata chalta hai ki khaana bilkul taiyaar hai? | How do you know when it is completely ready?
+* اس میں لوگ اکثر کیا غلطی کر دیتے ہیں؟ | इसमें लोग अक्सर क्या ग़लती कर देते हैं? | ismein log aksar kya ghalti kar dete hain? | What mistake do people often make?
+* آپ نے یہ کس سے سیکھا تھا؟ | आपने यह किससे सीखा था? | aapne yeh kisse seekha tha? | Who did you learn this from?
+# shared_outing | reminisce | 3 | Remembering a shared outing | ایک ساتھ گزرا کوئی دن | एक साथ गुज़रा कोई दिन | ek saath guzra koi din
+@ اس دن ہم سب سے پہلے کہاں پہنچے تھے؟ | उस दिन हम सबसे पहले कहाँ पहुँचे थे? | us din hum sabse pehle kahaan pahunche the? | Where did we arrive first that day?
+@ وہاں کا ماحول کیسا تھا؟ | वहाँ का माहौल कैसा था? | wahaan ka maahaul kaisa tha? | What was the atmosphere like there?
+@ اس دن کی سب سے مزے کی بات کیا تھی؟ | उस दिन की सबसे मज़े की बात क्या थी? | us din ki sabse maze ki baat kya thi? | What was the funniest part of that day?
+@ واپسی پر کیا ہوا تھا؟ | वापसी पर क्या हुआ था? | waapsi par kya hua tha? | What happened on the way back?
+* مجھے اس کا ایک حصہ یاد نہیں — ذرا پھر بتائیے۔ | मुझे उसका एक हिस्सा याद नहीं — ज़रा फिर बताइए। | mujhe uska ek hissa yaad nahin — zara phir bataaiye. | I forget one part of that — tell me again.
+* اگلی بار چلیں تو کیا الگ کریں گے؟ | अगली बार चलें तो क्या अलग करेंगे? | agli baar chalein to kya alag karenge? | If we go again, what would we do differently?
+# old_photo | reminisce | 3 | Story behind an old photo | کسی پرانی تصویر کا قصہ | किसी पुरानी तस्वीर का क़िस्सा | kisi puraani tasveer ka qissa
+@ یہ تصویر کب اور کہاں لی گئی تھی؟ | यह तस्वीर कब और कहाँ ली गई थी? | yeh tasveer kab aur kahaan li gayi thi? | When and where was this photo taken?
+@ تصویر میں سب کون کون ہیں؟ | तस्वीर में सब कौन-कौन हैं? | tasveer mein sab kaun-kaun hain? | Who is in the photo?
+@ اس دن آپ کی عمر کتنی تھی اور کیا چل رہا تھا؟ | उस दिन आपकी उम्र कितनी थी और क्या चल रहा था? | us din aapki umr kitni thi aur kya chal raha tha? | How old were you then and what was going on?
+@ اس تصویر کو دیکھ کر کیا یاد آتا ہے؟ | इस तस्वीर को देखकर क्या याद आता है? | is tasveer ko dekhkar kya yaad aata hai? | What comes to mind when you look at this photo?
+* تصویر کے باہر اس وقت کیا ہو رہا تھا؟ | तस्वीर के बाहर उस वक़्त क्या हो रहा था? | tasveer ke baahar us waqt kya ho raha tha? | What was happening just outside the frame?
+* کیا آپ اس زمانے کو یاد کرتے ہیں؟ | क्या आप उस ज़माने को याद करते हैं? | kya aap us zamaane ko yaad karte hain? | Do you miss that time?
+# grand_workday | grand_tour | 4 | Grand tour of a workday | ایک پورے کام کے دن کا چکر | एक पूरे काम के दिन का चक्कर | ek poore kaam ke din ka chakkar
+@ صبح کام پر پہنچ کر سب سے پہلے کیا دیکھتے ہیں؟ | सुबह काम पर पहुँचकर सबसे पहले क्या देखते हैं? | subah kaam par pahunchkar sabse pehle kya dekhte hain? | When you arrive at work, what do you check first?
+@ پورے دن میں سب سے مصروف وقت کب ہوتا ہے؟ | पूरे दिन में सबसे मसरूफ़ वक़्त कब होता है? | poore din mein sabse masroof waqt kab hota hai? | When is the busiest part of the whole day?
+@ کون کون لوگ آپ کے ساتھ کام کرتے ہیں اور ہر ایک کی کیا ذمہ داری ہے؟ | कौन-कौन लोग आपके साथ काम करते हैं और हर एक की क्या ज़िम्मेदारी है? | kaun-kaun log aapke saath kaam karte hain aur har ek ki kya zimmedaari hai? | Who works with you and what is each person responsible for?
+@ کوئی مشکل مسئلہ آئے تو اسے کیسے سلجھاتے ہیں؟ | कोई मुश्किल मसला आए तो उसे कैसे सुलझाते हैं? | koi mushkil masla aaye to use kaise suljhaate hain? | When a tough problem comes up, how do you solve it?
+@ دن ختم ہونے پر کیا احساس رہتا ہے؟ | दिन ख़त्म होने पर क्या एहसास रहता है? | din khatm hone par kya ehsaas rehta hai? | How do you feel at the end of the day?
+* اس کام میں سب سے زیادہ صبر کہاں لگتا ہے؟ | इस काम में सबसे ज़्यादा सब्र कहाँ लगता है? | is kaam mein sabse zyaada sabr kahaan lagta hai? | Where does this work take the most patience?
+* نئے لوگوں کو یہاں کون سی بات دیر سے سمجھ آتی ہے؟ | नए लोगों को यहाँ कौन सी बात देर से समझ आती है? | naye logon ko yahaan kaun si baat der se samajh aati hai? | What do newcomers take longest to understand here?
+# grand_neighborhood | grand_tour | 4 | Grand tour of a neighborhood | اپنے محلے کی ایک سیر | अपने मोहल्ले की एक सैर | apne mohalle ki ek sair
+@ اگر کسی نئے مہمان کو محلہ دکھائیں تو کہاں سے شروع کریں گے؟ | अगर किसी नए मेहमान को मोहल्ला दिखाएँ तो कहाँ से शुरू करेंगे? | agar kisi naye mehmaan ko mohalla dikhaayein to kahaan se shuru karenge? | If you showed a new guest your neighborhood, where would you start?
+@ صبح اور شام میں گلیوں کا رنگ کیسے بدلتا ہے؟ | सुबह और शाम में गलियों का रंग कैसे बदलता है? | subah aur shaam mein galiyon ka rang kaise badalta hai? | How does the mood of the lanes shift from morning to evening?
+@ محلے کی وہ کون سی دکان یا جگہ ہے جہاں سب ملتے ہیں؟ | मोहल्ले की वह कौन सी दुकान या जगह है जहाँ सब मिलते हैं? | mohalle ki wah kaun si dukaan ya jagah hai jahaan sab milte hain? | Which shop or corner is where everyone runs into each other?
+@ پچھلے کچھ سالوں میں یہاں کیا نیا آیا اور کیا ختم ہو گیا؟ | पिछले कुछ सालों में यहाँ क्या नया आया और क्या ख़त्म हो गया? | pichhle kuchh saalon mein yahaan kya naya aaya aur kya khatm ho gaya? | What has arrived and what has disappeared here in recent years?
+* اس جگہ کی کون سی آواز یا خوشبو آپ کو فوراً یاد آتی ہے؟ | इस जगह की कौन सी आवाज़ या ख़ुशबू आपको फ़ौरन याद आती है? | is jagah ki kaun si aawaaz ya khushboo aapko fauran yaad aati hai? | What sound or smell immediately reminds you of this place?
+* پڑوسی ایک دوسرے کا خیال کیسے رکھتے ہیں؟ | पड़ोसी एक दूसरे का ख़याल कैसे रखते हैं? | padosi ek doosre ka khayaal kaise rakhte hain? | How do neighbors look out for each other?
+# mini_tea_stall | mini_tour | 4 | Mini tour of a tea stall | چائے کی دکان پر دس منٹ | चाय की दुकान पर दस मिनट | chai ki dukaan par das minute
+@ گاہک آتے ہی کیا بولتے ہیں؟ | ग्राहक आते ही क्या बोलते हैं? | gaahak aate hi kya bolte hain? | What do customers say as soon as they walk up?
+@ ایک ساتھ کئی آرڈر آئیں تو چائے والا کیسے یاد رکھتا ہے؟ | एक साथ कई ऑर्डर आएँ तो चाय वाला कैसे याद रखता है? | ek saath kai order aayein to chai waala kaise yaad rakhta hai? | How does the chai maker keep track when several orders come at once?
+@ دکان پر لوگ عام طور پر کن باتوں پر بحث کرتے ہیں؟ | दुकान पर लोग आमतौर पर किन बातों पर बहस करते हैं? | dukaan par log aamtaur par kin baaton par behas karte hain? | What topics do people usually debate at the stall?
+@ حساب دیتے وقت کیا اشارے یا باتیں ہوتی ہیں؟ | हिसाब देते वक़्त क्या इशारे या बातें होती हैं? | hisaab dete waqt kya ishaare ya baatein hoti hain? | What gestures or lines happen when settling the bill?
+* کیا کچھ خاص لفظ صرف چائے کی دکان پر بولے جاتے ہیں؟ | क्या कुछ ख़ास लफ़्ज़ सिर्फ़ चाय की दुकान पर बोले जाते हैं? | kya kuchh khaas lafz sirf chai ki dukaan par bole jaate hain? | Are there special expressions used only at a chai stall?
+* شام کی بھیڑ میں وہاں کیسا شور ہوتا ہے؟ | शाम की भीड़ में वहाँ कैसा शोर होता है? | shaam ki bheed mein wahaan kaisa shor hota hai? | What is the evening rush noise like there?
+# mini_hospital_visit | mini_tour | 4 | Mini tour of a clinic visit | کلینک جانے کا پورا طریقہ | क्लिनिक जाने का पूरा तरीक़ा | clinic jaane ka poora tareeqa
+@ اندر جاتے ہی پرچی یا نمبر کیسے لیتے ہیں؟ | अंदर जाते ही पर्ची या नंबर कैसे लेते हैं? | andar jaate hi parchi ya number kaise lete hain? | How do you get a slip or token as soon as you walk in?
+@ انتظار کرتے وقت لوگ آپس میں کیا بات کرتے ہیں؟ | इंतज़ार करते वक़्त लोग आपस में क्या बात करते हैं? | intezaar karte waqt log aapas mein kya baat karte hain? | What do people chat about while waiting?
+@ ڈاکٹر کو تکلیف سمجھانے کے عام جملے کیا ہیں؟ | डॉक्टर को तकलीफ़ समझाने के आम जुमले क्या हैं? | doctor ko takleef samjhaane ke aam jumle kya hain? | What are everyday ways to explain discomfort to a doctor?
+@ دوائی لیتے وقت کیا سوال ضرور پوچھنا چاہیے؟ | दवाई लेते वक़्त क्या सवाल ज़रूर पूछना चाहिए? | dawaai lete waqt kya sawaal zaroor poochhna chaahiye? | What question should you always ask when picking up medicine?
+* اگر کوئی بات سمجھ نہ آئے تو ادب سے کیسے دوبارہ پوچھیں؟ | अगर कोई बात समझ न आए तो अदब से कैसे दोबारा पूछें? | agar koi baat samajh na aaye to adab se kaise dobaara poochhein? | How do you politely ask again if you miss something?
+* بیمار کے گھر والوں سے کیا کہہ کر حوصلہ دیتے ہیں؟ | बीमार के घर वालों से क्या कहकर हौसला देते हैं? | beemaar ke ghar waalon se kya kehkar hausla dete hain? | What do people say to encourage the patient's family?
+# lists_festivals | lists | 4 | Lists of festivals & seasons | سال بھر کے تہوار اور موسم | साल भर के त्योहार और मौसम | saal bhar ke tyohaar aur mausam
+@ پورے سال میں کون کون سے بڑے تہوار آتے ہیں؟ | पूरे साल में कौन-कौन से बड़े त्योहार आते हैं? | poore saal mein kaun-kaun se bade tyohaar aate hain? | Which major festivals come throughout the year?
+@ ہر موسم میں کون سا کھانا یا مشروب خاص ہوتا ہے؟ | हर मौसम में कौन सा खाना या शरबत ख़ास होता है? | har mausam mein kaun sa khaana ya sharbat khaas hota hai? | Which food or drink is special in each season?
+@ آپ کے گھر میں کون سی رسمیں آج بھی چلتی ہیں؟ | आपके घर में कौन सी रस्में आज भी चलती हैं? | aapke ghar mein kaun si rasmein aaj bhi chalti hain? | Which traditions still continue in your home?
+@ کون سا موسم آپ کو سب سے زیادہ پسند ہے اور کیوں؟ | कौन सा मौसम आपको सबसे ज़्यादा पसंद है और क्यों? | kaun sa mausam aapko sabse zyaada pasand hai aur kyon? | Which season do you love most and why?
+* ان سب میں سب سے مشکل تیاری کس کی ہوتی ہے؟ | इन सब में सबसे मुश्किल तैयारी किसकी होती है? | in sab mein sabse mushkil taiyaari kiski hoti hai? | Which one takes the hardest preparation?
+* بچوں اور بڑوں کے لیے کیا فرق ہوتا ہے؟ | बच्चों और बड़ों के लिए क्या फ़र्क़ होता है? | bachchon aur badon ke liye kya farq hota hai? | How is it different for kids and elders?
+# lists_kinship | lists | 4 | Lists of family & social terms | رشتے داریاں اور بلانے کے طریقے | रिश्तेदारियाँ और बुलाने के तरीक़े | rishtedaariyaan aur bulaane ke tareeqe
+@ والدین کے بھائی بہنوں کو آپ کیا کہہ کر بلاتے ہیں؟ | माँ-बाप के भाई-बहनों को आप क्या कहकर बुलाते हैं? | maa-baap ke bhai-behnon ko aap kya kehkar bulaate hain? | What do you call your parents' brothers and sisters?
+@ محلے کے بڑے اور دکاندار سے کیسے مخاطب ہوتے ہیں؟ | मोहल्ले के बड़े और दुकानदार से कैसे बात करते हैं? | mohalle ke bade aur dukaandaar se kaise baat karte hain? | How do you address neighborhood elders and shopkeepers?
+@ کن لوگوں سے آپ اور کن سے تم استعمال ہوتا ہے؟ | किन लोगों से आप और किनसे तुम इस्तेमाल होता है? | kin logon se aap aur kinse tum istemaal hota hai? | With whom do you use aap and with whom tum?
+@ شادی کے بعد کون سے نئے رشتے اور نام جڑ جاتے ہیں؟ | शादी के बाद कौन से नए रिश्ते और नाम जुड़ जाते हैं? | shaadi ke baad kaun se naye rishte aur naam jud jaate hain? | Which new relations and titles are added after marriage?
+* کیا دوسرے شہر یا خاندان میں یہ نام بدل جاتے ہیں؟ | क्या दूसरे शहर या ख़ानदान में यह नाम बदल जाते हैं? | kya doosre shehr ya khaandaan mein yeh naam badal jaate hain? | Do these titles shift in other cities or families?
+* اگر کسی کا نام بھول جائیں تو کیا کہہ کر بلائیں گے؟ | अगर किसी का नाम भूल जाएँ तो क्या कहकर बुलाएँगे? | agar kisi ka naam bhool jaayein to kya kehkar bulaayenge? | What do you say to get attention if you forget someone's name?
+# observe_market | observe | 4 | Field observation at a market | بازار میں خاموشی سے سننا | बाज़ार में ख़ामोशी से सुनना | baazaar mein khaamoshi se sunna
+@ دکاندار اور خریدار بات کیسے شروع کرتے ہیں؟ | दुकानदार और ख़रीदार बात कैसे शुरू करते हैं? | dukaandaar aur khareedaar baat kaise shuru karte hain? | How do vendor and buyer open the conversation?
+@ مول بھاؤ میں کون سے چھوٹے جملے بار بار سنائی دیے؟ | मोल-भाव में कौन से छोटे जुमले बार-बार सुनाई दिए? | mol-bhaav mein kaun se chhote jumle baar-baar sunaai diye? | Which short lines came up again and again while bargaining?
+@ کون سی دو چیزیں آپ خود کہنا چاہتے تھے مگر لفظ نہیں ملے؟ | कौन सी दो चीज़ें आप ख़ुद कहना चाहते थे मगर लफ़्ज़ नहीं मिले? | kaun si do cheezein aap khud kehna chaahte the magar lafz nahin mile? | Which two things did you want to say but lacked the words for?
+@ لوگوں کا لہجہ اور رفتار کتابوں سے کیسے مختلف لگی؟ | लोगों का लहजा और रफ़्तार किताबों से कैसे अलग लगी? | logon ka lehja aur raftaar kitaabon se kaise alag lagi? | How did speakers' tone and pace differ from textbook lines?
+* بعد میں کسی دوست سے ان میں سے کون سی بات پوچھیں گے؟ | बाद में किसी दोस्त से इनमें से कौन सी बात पूछेंगे? | baad mein kisi dost se inmein se kaun si baat poochhenge? | Which of those moments will you ask a friend about later?
+* اگر یہی بات ایک منٹ میں دوبارہ سنانی ہو تو کیسے کہیں گے؟ | अगर यही बात एक मिनट में दोबारा सुनानी हो तो कैसे कहेंगे? | agar yahi baat ek minute mein dobaara sunaani ho to kaise kahenge? | How would you retell what you heard in one minute?
+# triangulate_topic | observe | 4 | Compare 2–3 native voices | دو تین لوگوں کی رائے ملا کر دیکھنا | दो-तीन लोगों की राय मिलाकर देखना | do-teen logon ki raay milaakar dekhna
+@ ایک ہی موضوع پر دو تین لوگوں نے کیا مشترک بات کہی؟ | एक ही विषय पर दो-तीन लोगों ने क्या मिलती-जुलती बात कही? | ek hi vishay par do-teen logon ne kya milti-julti baat kahi? | What did two or three speakers agree on about the same topic?
+@ کس جگہ ان کی رائے یا لفظ بالکل الگ تھے؟ | किस जगह उनकी राय या लफ़्ज़ बिल्कुल अलग थे? | kis jagah unki raay ya lafz bilkul alag the? | Where did their opinions or wording differ completely?
+@ کون سا نیا محاورہ یا اظہار تینوں کے یہاں بار بار آیا؟ | कौन सा नया मुहावरा या अंदाज़ तीनों के यहाँ बार-बार आया? | kaun sa naya muhaavra ya andaaz teenon ke yahaan baar-baar aaya? | Which phrase or expression showed up across all three speakers?
+@ آپ اپنی بات میں اب کون سا لفظ شامل کرنا چاہتے ہیں؟ | आप अपनी बात में अब कौन सा लफ़्ज़ शामिल करना चाहते हैं? | aap apni baat mein ab kaun sa lafz shaamil karna chaahte hain? | Which word or turn of phrase do you want to adopt?
+* کیا عمر یا شہر کی وجہ سے یہ فرق آیا؟ | क्या उम्र या शहर की वजह से यह फ़र्क़ आया? | kya umr ya shehr ki wajah se yeh farq aaya? | Did age or city explain the difference?
+* اگلی بار خود بتاتے وقت پہلے کیا مثال دیں گے؟ | अगली बार ख़ुद बताते वक़्त पहले क्या मिसाल देंगे? | agli baar khud bataate waqt pehle kya misaal denge? | What example will you lead with next time you tell it?

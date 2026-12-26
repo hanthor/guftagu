@@ -90,6 +90,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadSilentVideos(file: String) = content.silentVideos(file)
     fun hasLifePrompts() = content.lifePrompts.isNotEmpty()
     fun loadLifePrompts(file: String) = content.lifePrompts(file)
+    fun hasInterviews() = content.interviews.isNotEmpty()
+    fun loadInterviews(file: String) = content.interviews(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()
@@ -112,6 +114,32 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Phase 2C sketch-anchored life-story prompts. */
     fun lifePrompts(): Array<Any?> = content.lifePrompts.data { p ->
         json("id" to p.id, "mode" to p.mode.wire, "title" to tongue.say(p.title), "line" to p.line.data(), "cues" to p.cues.data { it.data() })
+    }
+    /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
+    fun interviews(): Array<Any?> = content.interviews.data { g ->
+        val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
+        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished))
+    }
+    fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
+        val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
+        json(
+            "id" to g.id,
+            "kind" to g.kind.wire,
+            "kindLabel" to tongue.say(g.kind.label),
+            "phase" to g.phase,
+            "title" to title,
+            "line" to g.line.data(),
+            "done" to ("interview:${g.id}" in store.finished),
+            "questions" to g.questions.data { it.data() },
+            "probes" to g.probes.data { it.data() },
+        )
+    }
+    fun interviewDone(id: String, note: String = "") {
+        store.finish("interview:$id")
+        if (note.isNotBlank()) {
+            val nextId = (store.talks.keys.maxOrNull() ?: 0) + 1
+            store.talked(Talk(nextId, store.day(), "interview:$id", note.trim(), ""))
+        }
     }
     /** Phase 3A CC-BY wordless animated shorts. */
     fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
@@ -553,6 +581,68 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     fun barrierDone(kindWire: String) {
         BarrierKind.of(kindWire)?.let { Barrier.keep(store, it) }
+    }
+
+    // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and 90-day lifestyle check-in.
+    fun sprintState(): dynamic {
+        val sp = store.sprint
+        val active = Sprints.activeDomain(sp)
+        val today = store.day()
+        return json(
+            "active" to active.id,
+            "doneCount" to store.finished.keys.count { it.startsWith("sprint:") },
+            "stageA" to Sprints.STAGE_A_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageA)) }.toTypedArray(),
+            "stageB" to Sprints.STAGE_B_STEPS.mapIndexed { i, label -> json("index" to i, "label" to tongue.say(label), "done" to (i in sp.stageB)) }.toTypedArray(),
+            "gapNote" to sp.gapNote,
+            "habit" to sp.habit,
+            "lastCheckinDays" to (store.finished["un6:checkin"]?.let { (today - it).toInt() } ?: -1),
+            "checkinDue" to Sprints.checkinDue(store.finished, today),
+            "domains" to Sprints.ranked(sp).data { (d, r) ->
+                json(
+                    "id" to d.id,
+                    "title" to tongue.say(d.title),
+                    "line" to d.line.data(),
+                    "freq" to r.freq,
+                    "imp" to r.imp,
+                    "skill" to r.skill,
+                    "priority" to r.priority,
+                    "active" to (d.id == active.id),
+                )
+            },
+        )
+    }
+    fun rateSprintDomain(id: String, freq: Int, imp: Int, skill: Int) {
+        if (Sprints.DOMAINS.none { it.id == id }) return
+        val sp = store.sprint
+        val next = sp.ratings + (id to DomainRating(freq.coerceIn(1, 5), imp.coerceIn(1, 5), skill.coerceIn(1, 5)))
+        store.saveSprint(sp.copy(ratings = next))
+    }
+    fun focusSprintDomain(id: String) {
+        if (Sprints.DOMAINS.none { it.id == id }) return
+        store.saveSprint(store.sprint.copy(activeDomain = id))
+    }
+    fun toggleSprintStep(stage: String, idx: Int, on: Boolean) {
+        val sp = store.sprint
+        val active = Sprints.activeDomain(sp).id
+        if (stage == "A") {
+            if (idx !in Sprints.STAGE_A_STEPS.indices) return
+            store.saveSprint(sp.copy(activeDomain = active, stageA = if (on) sp.stageA + idx else sp.stageA - idx))
+        } else if (stage == "B") {
+            if (idx !in Sprints.STAGE_B_STEPS.indices) return
+            store.saveSprint(sp.copy(activeDomain = active, stageB = if (on) sp.stageB + idx else sp.stageB - idx))
+        }
+    }
+    fun setSprintNotes(gapNote: String, habit: String) {
+        store.saveSprint(store.sprint.copy(gapNote = gapNote.take(240), habit = habit.take(240)))
+    }
+    fun finishSprint(domainId: String) {
+        if (Sprints.DOMAINS.none { it.id == domainId }) return
+        store.finish("sprint:$domainId")
+        store.saveSprint(store.sprint.copy(activeDomain = domainId, stageA = emptySet(), stageB = emptySet(), gapNote = ""))
+    }
+    fun checkinUn6(habit: String) {
+        store.finish("un6:checkin")
+        store.saveSprint(store.sprint.copy(habit = habit.trim().take(240)))
     }
 }
 

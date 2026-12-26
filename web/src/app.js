@@ -198,6 +198,8 @@ function home() {
     h('a', { class: 'card', href: '/partner' }, h('b', {}, tr('Half the facts each')), h('span', { class: 'quiet' }, tr('Each person sees half the facts on their own screen'))),
     h('a', { class: 'card', href: '/studio' }, h('b', {}, tr('Private recording studio')), h('span', { class: 'quiet' }, tr('Record or import local stories with word clips, kept only in this browser'))),
     h('a', { class: 'card', href: '/sketches' }, h('b', {}, tr('Sketch a life story')), h('span', { class: 'quiet' }, tr('Draw scenes, boxes, or a quick map while recording a personal story'))),
+    h('a', { class: 'card', href: '/interviews' }, h('b', {}, tr('Interviews & walk-of-life tours')), h('span', { class: 'quiet' }, tr('Guided routines, memories, tours, and field listening'))),
+    h('a', { class: 'card', href: '/sprints' }, h('b', {}, tr('Focus sprints & lifestyle')), h('span', { class: 'quiet' }, tr('Rate real-life domains and track two-stage sprints'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -498,7 +500,7 @@ function recorder(signal) {
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
@@ -506,6 +508,7 @@ const loadStories = () => web.hasStories() ? null : storiesLoading ??= reading(A
 const loadBridge = () => web.hasBridge() ? null : bridgeLoading ??= reading(A.bridge).then(t => web.loadBridge(t)).finally(() => { bridgeLoading = null })
 const loadSilentVideos = () => web.hasSilentVideos() ? null : silentLoading ??= reading(A.silent_videos).then(t => web.loadSilentVideos(t)).finally(() => { silentLoading = null })
 const loadLifePrompts = () => web.hasLifePrompts() ? null : lifePromptsLoading ??= reading(A.life_prompts).then(t => web.loadLifePrompts(t)).finally(() => { lifePromptsLoading = null })
+const loadInterviews = () => web.hasInterviews() ? null : interviewsLoading ??= reading(A.interviews).then(t => web.loadInterviews(t)).finally(() => { interviewsLoading = null })
 const loadRounds = () => web.hasRounds() ? null : roundsLoading ??= reading(A.rounds).then(t => web.loadRounds(t)).finally(() => { roundsLoading = null })
 const loadShows = () => web.hasShows() ? null : showsLoading ??= reading(A.shows).then(t => web.loadShows(t)).finally(() => { showsLoading = null })
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
@@ -1994,6 +1997,109 @@ async function sketchesPage() {
   drawControls(); repaint(); await drawSaved()
 }
 
+// ---- Phase 3A-4 structured interviews, reminiscing, tours, and observation guides.
+async function interviewsList() {
+  const mine = here()
+  try { await loadInterviews() } catch { return mine === here() && page({ title: tr('Interviews & walk-of-life tours'), back: '/' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => interviewsList(), 'main')) }
+  if (mine !== here()) return
+  const all = web.interviews()
+  const groups = [
+    [k('Routines & reminiscing'), all.filter(g => g.phase === 3)],
+    [k('Walk-of-life tours'), all.filter(g => g.kind === 'grand_tour' || g.kind === 'mini_tour')],
+    [k('Lists of life'), all.filter(g => g.kind === 'lists')],
+    [k('Observation & gaps'), all.filter(g => g.kind === 'observe')],
+  ]
+  page({ title: tr('Interviews & walk-of-life tours'), back: '/' },
+    quiet('Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language.'),
+    groups.filter(([, list]) => list.length > 0).flatMap(([heading, list]) => [
+      h('h2', {}, tr(heading)),
+      h('ul', { class: 'list' }, list.map(g => h('li', {}, h('a', { class: 'card', href: `/interview/${g.id}`, 'data-interview-id': g.id },
+        h('b', {}, g.title),
+        h('span', { class: 'quiet' }, g.kindLabel),
+        g.done && h('span', { class: 'fit' }, tr('Finished')))))),
+    ]))
+}
+
+async function interviewDetail(id) {
+  const mine = here()
+  try { await loadInterviews() } catch { return mine === here() && page({ title: tr('Interviews & walk-of-life tours'), back: '/interviews' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => interviewDetail(id), 'main')) }
+  await voice.ready(); if (mine !== here()) return
+  const g = web.interview(id); if (!g) return lost()
+  const noteEl = h('textarea', { maxlength: '300', rows: '2', dir: 'auto', placeholder: tr('What stood out? (optional)'), 'aria-label': tr('What stood out? (optional)') })
+  const only = web.settings().only
+  page({
+    title: g.title,
+    back: '/interviews',
+    bottom: button(tr('Mark finished'), () => { web.interviewDone(g.id, noteEl.value); go('/interviews') }, 'main'),
+  },
+    h('p', { class: 'quiet' }, g.kindLabel),
+    h('section', { class: 'panel soft' }, scripts(g.line, { en: !only }), speak(g.line)),
+    h('h2', {}, tr('Questions to ask')),
+    g.questions.map(q => h('section', { class: 'panel' }, scripts(q, { en: !only }), speak(q))),
+    g.probes.length > 0 && [
+      h('h2', {}, tr('Follow-up probes')),
+      g.probes.map(p => h('section', { class: 'panel' }, scripts(p, { en: !only }), speak(p))),
+    ],
+    link(tr('Record in Studio'), '/studio', 'edge'),
+    h('label', {}, tr('What stood out? (optional)'), noteEl))
+}
+
+// ---- Phase 6 Needs Matrix, Stage A -> B sprints, and 90-day lifestyle check-in.
+function sprintsPage() {
+  let expandedId = ''
+  function render() {
+    const st = web.sprintState()
+    const active = st.domains.find(d => d.active) || st.domains[0]
+    const gapEl = h('textarea', { maxlength: '240', rows: '2', dir: 'auto', 'aria-label': tr('Recurring gaps to work on'), oninput: () => web.setSprintNotes(gapEl.value, habitEl.value) })
+    gapEl.value = st.gapNote
+    const habitEl = h('textarea', { maxlength: '240', rows: '2', dir: 'auto', 'aria-label': tr('Everyday habit in Hindi or Urdu'), oninput: () => web.setSprintNotes(gapEl.value, habitEl.value) })
+    habitEl.value = st.habit
+    const ratingsRow = (label, current, onPick) => h('div', { class: 'part' },
+      h('p', { class: 'quiet' }, tr(label)),
+      h('div', { class: 'row', role: 'group', 'aria-label': tr(label) }, [1, 2, 3, 4, 5].map(n => chip(String(n), current === n, () => onPick(n)))))
+    const domainCards = st.domains.map(d => {
+      const open = expandedId === d.id
+      return h('section', { class: d.active ? 'panel soft' : 'panel', 'data-domain-id': d.id },
+        h('div', { class: 'row' },
+          h('div', { class: 'grow' },
+            h('b', {}, d.title),
+            h('p', { class: 'quiet' }, tr('Priority score: %d', d.priority))),
+          button(tr(open ? 'Hide' : 'Rate'), () => { expandedId = open ? '' : d.id; render() }, 'edge')),
+        open && [
+          ratingsRow(k('Frequency'), d.freq, n => { web.rateSprintDomain(d.id, n, d.imp, d.skill); render() }),
+          ratingsRow(k('Importance'), d.imp, n => { web.rateSprintDomain(d.id, d.freq, n, d.skill); render() }),
+          ratingsRow(k('Current comfort'), d.skill, n => { web.rateSprintDomain(d.id, d.freq, d.imp, n); render() }),
+          button(tr('Focus on this domain'), () => { web.focusSprintDomain(d.id); expandedId = ''; render() }, 'tonal'),
+        ])
+    })
+    const stepList = (stage, steps) => steps.map(step => h('label', { class: 'tick' },
+      h('input', { type: 'checkbox', checked: step.done, onchange: e => { web.toggleSprintStep(stage, step.index, e.target.checked); render() } }),
+      h('span', {}, step.label)))
+    const statusText = st.lastCheckinDays < 0 ? tr('No check-in logged yet.') : tr('Last check-in: %d days ago', st.lastCheckinDays)
+    page({ title: tr('Focus sprints & lifestyle'), back: '/' },
+      h('h2', {}, tr('What do you need most?')),
+      quiet('Rate real-life domains by how often you meet them, how much they matter, and your current comfort.'),
+      domainCards,
+      h('h2', {}, tr('Two-stage sprint')),
+      h('section', { class: 'panel', 'data-active-domain': active.id },
+        h('h3', {}, active.title),
+        st.doneCount > 0 && h('p', { class: 'quiet' }, tr('Sprints finished: %d', st.doneCount)),
+        h('h3', {}, tr('Stage A: Listen & collect')),
+        stepList('A', st.stageA),
+        h('h3', {}, tr('Stage B: Retell & tighten')),
+        stepList('B', st.stageB),
+        h('label', {}, tr('Recurring gaps to work on'), gapEl),
+        button(tr('Finish sprint'), () => { web.finishSprint(active.id); render() }, 'main')),
+      h('h2', {}, tr('Living in the language')),
+      h('section', { class: 'panel' },
+        h('p', { class: 'quiet' }, statusText),
+        st.checkinDue && quiet('Time for a gentle check-in on your everyday habits.'),
+        h('label', {}, tr('Everyday habit in Hindi or Urdu'), habitEl),
+        button(tr('Log 90-day check-in'), () => { web.checkinUn6(habitEl.value); render() }, 'edge')))
+  }
+  render()
+}
+
 function route() {
   hush(); const p = here().replace(/\/$/, '') || '/', arg = p.split('/')[2]
   drawing = p
@@ -2021,6 +2127,9 @@ function route() {
   else if (p === '/partner') return partner()
   else if (p === '/studio') return studioPage()
   else if (p === '/sketches') return sketchesPage()
+  else if (p === '/interviews') return interviewsList()
+  else if (p.startsWith('/interview/')) return interviewDetail(arg)
+  else if (p === '/sprints') return sprintsPage()
   else if (p === '/phonemes') return phonemesList()
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/si') return siList()

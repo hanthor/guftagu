@@ -264,3 +264,15 @@ prompt:chai | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurture
 prompt:school | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
 prompt:pet | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
 prompt:wedding | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+interview:morning_routine | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
+interview:cooking_dish | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
+interview:shared_outing | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
+interview:old_photo | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
+interview:grand_workday | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:grand_neighborhood | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:mini_tea_stall | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:mini_hospital_visit | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:lists_festivals | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:lists_kinship | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
+interview:observe_market | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active,world_bridge | reviewed |
+interview:triangulate_topic | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active,world_bridge | reviewed |

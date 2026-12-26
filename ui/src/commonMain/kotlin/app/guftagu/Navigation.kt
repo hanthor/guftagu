@@ -154,6 +154,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "sketch" -> SketchScreen(env, arg, go)
+                    "interviews" -> InterviewsListScreen(env, go)
+                    "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

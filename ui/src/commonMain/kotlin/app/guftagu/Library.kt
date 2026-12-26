@@ -91,6 +91,7 @@ private val ROOMS = listOf(
             Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
             SketchEntry(env, open)
             Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
+            InterviewsEntry(env, open)
             RealEntries(env, open)
             MakeEntry(env, open)
             Text(tr("Things to talk about"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
@@ -126,6 +127,7 @@ private val ROOMS = listOf(
             WatchEntry(env, open)
             SilentVideosEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
+            SprintsEntry(env, open)
             val place = s.settings.place
             listOf(4, 5, 6).forEach { ph ->
                 val p = Phase.of(ph)
