@@ -17,7 +17,7 @@ final class AppUITests: XCTestCase {
     private func open() {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
-        let skip = element("Skip the questions"), home = element("Aadaab!")
+        let skip = element("Skip the questions"), home = element("Namaste!")
         let either = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in skip.exists || home.exists }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [either], timeout: 60), .completed, "neither the welcome questions nor Today came up")
         if skip.exists { skip.tap() }
@@ -55,10 +55,10 @@ final class AppUITests: XCTestCase {
     func testSwipingFromTheEdgeGoesBack() {
         open()
         openRecall()
-        XCTAssertFalse(element("Aadaab!").exists, "Today is still there")
+        XCTAssertFalse(element("Namaste!").exists, "Today is still there")
         let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
         edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
-        wait(for: element("Aadaab!"))
+        wait(for: element("Namaste!"))
         let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("Show meaning"))
         XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed, "Recall is still there")
     }
