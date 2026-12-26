@@ -11,7 +11,7 @@ for (const [script, name] of [['deva', 'देवनागरी'], ['script', '
   const p = await person(t, SMALL); await begin(p); await p.goto(U); await p.getByRole('link', { name: /^Reading/ }).click(); await p.waitForURL('**/reading')
   await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^1\. / }).click(); await p.waitForURL(`**/reading/${script}-0`); await p.getByRole('button', { name: 'Start reading' }).waitFor(); await p.shot(`200-${script}-letters`, true)
   // Picking the first answer every time misses many, and each missed one comes back until it's right.
-  await p.tap1('Start reading'); let asked = 0
+  await start(p); let asked = 0
   while (await p.locator('.choice, .letter').count()) {
     if (await p.locator('.letter').count()) await spell(p)
     else { await p.locator('.choice').first().click(); assert.equal(await p.locator('.choice.right').count(), 1); if (!asked++) await p.shot(`201-${script}-answered`, true) }
@@ -22,6 +22,11 @@ for (const [script, name] of [['deva', 'देवनागरी'], ['script', '
   await p.getByRole('link', { name: 'Finish' }).click(); await p.waitForURL('**/reading'); await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^1\. .*Done/ }).waitFor()
 })
 
+/** Starts the reading, and leaves out the writing of new letters if the lesson opens with it. */
+async function start(p) {
+  await p.locator('.bottom button.main').click(); await p.locator('.pad, .choice, .letter').first().waitFor()
+  if (await p.locator('.pad').count()) await p.locator('.bottom .skip').click()
+}
 /** Spells the word asked for by trying the tiles, wrong ones and all. It remembers what went in, so that a word which comes back is spelt right. */
 async function spell(p) {
   const next = p.locator('.bottom button.main'), tiles = p.locator('.letter'), word = await p.locator('.panel .plain').innerText(), known = (p.spelt ??= {})[word] ??= []
@@ -31,7 +36,7 @@ async function spell(p) {
   }
 }
 /** Answers until a word is to be spelt. */
-async function spelling(p) { await p.tap1('Start reading'); for (let n = 0; !await p.locator('.letter').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
+async function spelling(p) { await start(p); for (let n = 0; !await p.locator('.letter').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
 
 for (const [script, file] of [['deva', 'devanagari'], ['script', 'script']]) test(`a ${script} word is spelt from its letters, on a small phone, and the answer is kept`, async t => {
   // The first lesson's words, by what they sound like.
@@ -66,7 +71,7 @@ const seeded = (p, seed) => p.addInitScript(seed => { let a = seed; Math.random 
 for (const [script, lesson, word, sound, letter] of [['deva', 11, 'टिकट घर', 'tikat ghar', 'ट'], ['script', 10, 'بڑا امام باڑہ', 'bada imaambaada', 'ا']]) test(`either of two ${script} tiles that look the same is right`, async t => {
   /** Opens the lesson and answers until the word is to be spelt, or says that this [seed] doesn't ask for it. */
   async function open(seed) {
-    const p = await person(t, SMALL); await seeded(p, seed); await begin(p); await p.goto(`${U}/reading/${script}-${lesson}`); await p.tap1('Start reading')
+    const p = await person(t, SMALL); await seeded(p, seed); await begin(p); await p.goto(`${U}/reading/${script}-${lesson}`); await start(p)
     for (let n = 0; n < 300; n++) {
       await p.locator('.choice:not([aria-disabled]), .letter:enabled, .bottom a').first().waitFor()
       if (await p.locator('.letter').count()) { if (await p.locator('.panel .plain').innerText() === sound) return p; await spell(p) }
@@ -132,7 +137,12 @@ test('a word can be spelt by keyboard', async t => {
 
 test('a reading lesson has no Latin letters for someone who wants no English', async t => {
   const p = await person(t, SMALL); await p.goto(U); await p.tap1('हिन्दी'); await p.locator('.pick').first().click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
-  await p.goto(U + '/reading/script-0'); await p.locator('.bottom button').waitFor(); assert.deepEqual(await latin(p), []); await p.locator('.bottom button').click(); await p.locator('.choice').first().click(); assert.deepEqual(await latin(p), [])
+  for (const script of ['deva', 'script']) {
+    await p.goto(`${U}/reading/${script}-0`); const main = p.locator('.bottom button.main'); await main.waitFor(); assert.deepEqual(await latin(p), []); await main.click()
+    for (let stage = 0; stage < 2; stage++) { await p.locator('.pad canvas').waitFor(); assert.deepEqual(await latin(p), []); await draw(p); assert.deepEqual(await latin(p), []); await main.click() }
+    assert.deepEqual(await latin(p), [])
+  }
+  await p.locator('.bottom button.main').click(); await p.locator('.bottom .skip').click(); await p.locator('.choice').first().click(); assert.deepEqual(await latin(p), [])
   await p.locator('.bottom button').click(); while (!await p.locator('.letter').count()) { await p.locator('.choice').first().click(); await p.locator('.bottom button').click() }
   assert.deepEqual(await latin(p), []); await spell(p); assert.deepEqual(await latin(p), [])
   for (const script of ['deva', 'script']) {
@@ -143,14 +153,63 @@ test('a reading lesson has no Latin letters for someone who wants no English', a
   }
 })
 
+/** Scrolls to where nothing lies over it. */
+const centred = found => found.evaluate(e => e.scrollIntoView({ block: 'center' }))
+/** Draws a line across the writing pad with the mouse, between places given as parts of its width and height. */
+async function draw(p, from = [0.3, 0.3], to = [0.7, 0.7]) {
+  const pad = p.locator('.pad canvas'); await centred(pad); const r = await pad.boundingBox(), at = ([x, y]) => [r.x + x * r.width, r.y + y * r.height]
+  await p.mouse.move(...at(from)); await p.mouse.down(); await p.mouse.move(...at(to), { steps: 5 }); await p.mouse.up()
+}
+/** Whether there is ink at a place on the pad, given from its middle and its top. With no place, whether there is any. */
+const inked = (p, x, y) => p.locator('.pad canvas').evaluate((c, [x, y]) => {
+  const g = c.getContext('2d'), k = c.width / c.clientWidth
+  if (x == null) return g.getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0)
+  return g.getImageData(Math.round((c.clientWidth / 2 + x) * k), Math.round(y * k), 1, 1).data[3] > 0
+}, [x, y])
+/** A finger on the pad at [points], given from its middle and its top. */
+async function finger(p, points) {
+  const r = await p.locator('.pad canvas').boundingBox(), cdp = await p.context().newCDPSession(p)
+  const touch = (type, xy) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: xy ? [{ x: r.x + r.width / 2 + xy[0], y: r.y + xy[1] }] : [] })
+  await touch('touchStart', points[0]); for (const xy of points.slice(1)) await touch('touchMove', xy); await touch('touchEnd'); await cdp.detach()
+}
+
+for (const [script, urdu, hint] of [['deva', false, 'Write from left to right, and draw the line on top last.'], ['script', true, 'Write from right to left, and add the dots last.']]) test(`a new ${script} letter is written by hand, on a small phone`, async t => {
+  const p = await person(t, SMALL); await begin(p); await p.goto(`${U}/reading/${script}-0`); await p.getByRole('button', { name: 'Start reading' }).waitFor(); const letters = await p.locator('.page > .panel > .face:not(.small)').allInnerTexts(); await p.tap1('Start reading')
+  const pad = p.getByRole('img', { name: 'Writing area' }), model = p.locator('.pad .model'), main = p.locator('.bottom button.main'), clear = p.getByRole('button', { name: 'Clear' }), skip = p.getByRole('button', { name: 'Skip writing' }), again = p.getByRole('button', { name: 'Write it again' })
+  const progress = () => p.locator('progress').getAttribute('value').then(Number), focused = () => p.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent)
+  // Traced over the model, which is all inside the pad.
+  await p.getByText('Trace it with your finger, saying its sound').waitFor(); await p.getByText(hint).waitFor(); await pad.waitFor(); assert.equal(await model.innerText(), letters[0]); assert.equal(await model.getAttribute('lang'), urdu ? 'ur' : 'hi')
+  const inside = await model.evaluate(e => { const a = e.getBoundingClientRect(), b = e.parentElement.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom && a.left >= b.left && a.right <= b.right }); assert.ok(inside)
+  assert.equal(await main.innerText(), 'Now from memory'); assert.equal(await main.isDisabled(), true); assert.equal(await clear.count(), 0); assert.equal(await again.count(), 0)
+  // A tap leaves a dot, and a finger that moves draws where it goes without scrolling the page.
+  await centred(pad); await finger(p, [[-60, 60]]); assert.ok(await inked(p, -60, 60)); assert.equal(await inked(p, 40, 200), false); assert.equal(await main.isDisabled(), false)
+  const y = await p.evaluate(() => scrollY); await finger(p, [[40, 250], [40, 200], [40, 150], [40, 100]]); assert.ok(await inked(p, 40, 175)); assert.equal(await p.evaluate(() => scrollY), y); await p.shot(`207-${script}-trace`, true)
+  const tall = (await pad.boundingBox()).height
+  // Turned on its side, the writing keeps its place over the letter, and new strokes are still under the finger.
+  await p.setViewportSize({ width: 568, height: 320 }); await p.waitForFunction(() => { const c = document.querySelector('.pad canvas'); return c.width === c.clientWidth * devicePixelRatio })
+  const turned = await pad.boundingBox(), smaller = turned.height / tall; assert.ok(smaller < 1, 'the pad leaves room on a low screen'); assert.ok(await inked(p, 40 * smaller, 175 * smaller)); await draw(p, [0.9, 0.5], [0.9, 0.6]); assert.ok(await inked(p, 0.4 * turned.width, 0.55 * turned.height)); await p.setViewportSize(SMALL.viewport)
+  await clear.focus(); await p.keyboard.press('Enter'); assert.equal(await inked(p), false); assert.equal(await main.isDisabled(), true); assert.equal(await clear.count(), 0); assert.equal(await focused(), 'Writing area')
+  // From memory, with no model.
+  await draw(p); await main.click(); await p.getByText('Write it from memory').waitFor(); assert.equal(await model.count(), 0); assert.equal(await inked(p), false); assert.equal(await main.innerText(), 'Compare'); assert.equal(await main.isDisabled(), true); assert.equal(await focused(), 'Writing area')
+  await draw(p); await main.click(); await p.getByText('How close is it?').waitFor(); assert.equal(await model.innerText(), letters[0]); assert.ok(await inked(p)); assert.equal(await main.innerText(), 'Next'); assert.equal(await focused(), 'Next'); assert.equal(await clear.count(), 0); assert.equal(await skip.count(), 0); await p.shot(`208-${script}-compare`, true)
+  await draw(p, [0.1, 0.1], [0.2, 0.1]); assert.equal(await inked(p, -0.35 * (await pad.boundingBox()).width, 30), false, 'nothing more is drawn')
+  await again.click(); await p.getByText('Trace it with your finger, saying its sound').waitFor(); assert.equal(await inked(p), false); assert.equal(await main.isDisabled(), true)
+  // On to the next letter, and then past the rest.
+  for (let stage = 0; stage < 2; stage++) { await draw(p); await main.click() }
+  const before = await progress(); await main.click(); await p.getByText('Trace it with your finger, saying its sound').waitFor(); assert.equal(await model.innerText(), letters[1]); assert.ok(await progress() > before)
+  await skip.focus(); await p.keyboard.press('Enter'); await p.locator('.choice').first().waitFor()
+  assert.deepEqual(await saved(p).then(s => [s?.misses ?? {}, s?.memory ?? {}]), [{}, {}], 'writing is not marked')
+  for (let n = 0; !await p.locator('.bottom a').count(); n++) { assert.ok(n < 300); if (await p.locator('.letter').count()) await spell(p); else await p.locator('.choice').first().click(); await p.locator('.bottom button').click(); assert.equal(await p.locator('.pad').count(), 0) }
+})
+
 const ONLINE = /voice works online/, SILENT = "The voice didn't play. You can read it instead."
 /** Opens the first lesson with stand-in [voices], on a clock that can be wound on. */
 async function lesson(t, voices) { const p = await person(t, SMALL); await p.clock.install(); await speaks(p, voices); await begin(p); await p.goto(U + '/reading/deva-0'); await p.getByRole('button', { name: 'Start reading' }).waitFor(); return p }
 /** Answers until the lesson asks which word was heard. */
-async function listening(p) { await p.tap1('Start reading'); for (let n = 0; !await p.getByText('Which one did you hear?').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
+async function listening(p) { await start(p); for (let n = 0; !await p.getByText('Which one did you hear?').count(); n++) { assert.ok(n < 300); await p.locator('.choice').first().click(); await p.locator('.bottom button').click() } }
 
 test('a lesson read by a voice that works online says so', async t => {
-  const p = await lesson(t, [['Far', 'hi-IN', false]]); await p.getByText(ONLINE).waitFor(); await p.tap1('Start reading'); await p.locator('.choice').first().waitFor(); await p.getByText(ONLINE).waitFor()
+  const p = await lesson(t, [['Far', 'hi-IN', false]]); await p.getByText(ONLINE).waitFor(); await start(p); await p.locator('.choice').first().waitFor(); await p.getByText(ONLINE).waitFor()
   const q = await lesson(t, [['Lekha', 'hi-IN', true]]); assert.equal(await q.getByText(ONLINE).isVisible(), false)
   // A voice on the device that fails gives way to the online one, and the lesson says so then.
   const r = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); assert.equal(await r.getByText(ONLINE).isVisible(), false); await r.getByRole('button', { name: 'Listen' }).first().click(); await r.getByText(ONLINE).waitFor()
@@ -178,7 +237,7 @@ async function toldThenPlays(p, listen) {
 const BOTH = [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false]]
 
 test('a voice that fails after an answer, on a question that is not for the ear, breaks nothing', async t => {
-  const p = await lesson(t, [['Dumb', 'hi-IN', true, true]]); await p.tap1('Start reading'); await answer(p, async () => await said(p) > 0)
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true]]); await start(p); await answer(p, async () => await said(p) > 0)
   await p.getByText(SILENT).waitFor(); assert.ok(await inSight(p.getByText(SILENT))); await p.locator('.bottom button').click(); await p.locator('.choice:not([aria-disabled])').first().waitFor()
 })
 
@@ -188,7 +247,7 @@ test('at the foot of a long first page, that only an online voice is left is sai
 })
 
 test('under a wrong answer, too, that is said where it can be seen', async t => {
-  const p = await lesson(t, BOTH), listen = p.locator('.part').getByRole('button', { name: 'Listen' }); await p.tap1('Start reading'); await answer(p, async () => await listen.count() > 0)
+  const p = await lesson(t, BOTH), listen = p.locator('.part').getByRole('button', { name: 'Listen' }); await start(p); await answer(p, async () => await listen.count() > 0)
   await dumb(p); await listen.click(); await toldThenPlays(p, listen)
 })
 
@@ -198,7 +257,7 @@ test('a listening question keeps its Listen button while an online voice can sti
 })
 
 test('back online after the voice on the device failed, a lesson still says so before it sends anything', async t => {
-  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.context().setOffline(true); await p.tap1('Start reading')
+  const p = await lesson(t, [['Dumb', 'hi-IN', true, true], ['Far', 'hi-IN', false]]); await p.context().setOffline(true); await start(p)
   await answer(p, async () => await said(p) > 0); await p.getByText(SILENT).waitFor(); await p.locator('.bottom button').click(); await p.context().setOffline(false)
   await p.locator('.choice').first().click(); await p.clock.runFor(1000)
   // Only a question with a word to read says anything. After one without, the next opens with the note, before an answer there can send anything.

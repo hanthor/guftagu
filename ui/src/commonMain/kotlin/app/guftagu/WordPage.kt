@@ -59,6 +59,24 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
     } }
 }
 
+/** Cross-register Hindi–Urdu spectrum twins with register band labels, each opening its own page. */
+@Composable fun TwinChips(env: Env, twins: List<Twin>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val s = env.settings
+    twins.forEach { t -> Surface({ env.ask(Asked(t.line, t.line, found = t.head?.let { Found(it, 0) })) }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+        Column(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 6.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+            Text(tr(t.band), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.secondary)
+            if (s.hindiFirst) {
+                if (s.showHi) Text(t.line.hi, style = MaterialTheme.typography.bodyLarge)
+                if (s.own(t.line)) Urdu(t.line.ur, 18)
+            } else {
+                if (s.own(t.line)) Urdu(t.line.ur, 18)
+                if (s.showHi) Text(t.line.hi, style = MaterialTheme.typography.bodyLarge)
+            }
+            if (s.roman) Text(t.line.ro, style = MaterialTheme.typography.bodyMedium)
+        }
+    } }
+}
+
 /** All about one word, over whatever the learner was doing: guess it from a line, check what it means, and hear real people say it. */
 @Composable fun WordPage(env: Env, asked: Asked, seeAll: () -> Unit) { val way = LocalLayoutDirection.current; Dialog(env::answered, wholeScreen()) { CompositionLocalProvider(LocalLayoutDirection provides way) { key(asked) {
     val s = env.store; val word = asked.word; val steps = asked.steps
@@ -105,8 +123,20 @@ class Steps(simple: Boolean = false, english: Boolean = false) { var simple by m
             else if (people == null) Quiet("One moment…")
             MeaningSteps(env, word, line ?: word, steps = steps)
         }
-        val same = remember(found, steps.simple) { found?.let { f -> book?.same(f.head)?.minus((if (steps.simple) book.simpler(f.head).ifEmpty { book.same(f.head).take(3) } else emptyList()).toSet()) }.orEmpty() }
-        if (same.isNotEmpty() && (steps.simple || steps.english)) Panel { Text(tr("Also said"), style = MaterialTheme.typography.titleMedium); Others(env, same) }
+        val twins = remember(found, s.settings.effectiveSpectrum) { found?.let { book?.twinsOf(it.head, s.settings.effectiveSpectrum) }.orEmpty() }
+        val twinIds = remember(twins) { twins.mapNotNull { it.head?.id }.toSet() }
+        val same = remember(found, steps.simple, twinIds) {
+            found?.let { f ->
+                book?.same(f.head)
+                    ?.minus((if (steps.simple) book.simpler(f.head).ifEmpty { book.same(f.head).take(3) } else emptyList()).toSet())
+                    ?.filter { it.id !in twinIds }
+            }.orEmpty()
+        }
+        if ((twins.isNotEmpty() || same.isNotEmpty()) && (steps.simple || steps.english)) Panel {
+            Text(tr("Also said"), style = MaterialTheme.typography.titleMedium)
+            if (twins.isNotEmpty()) { Quiet("Across Hindi and Urdu"); TwinChips(env, twins) }
+            if (same.isNotEmpty()) Others(env, same)
+        }
         when {
             others == null -> Quiet("One moment…")
             others.isEmpty() -> if (first == null) Quiet(if (env.library.isEmpty()) "Nobody says this in the recordings on your phone. Download more in the Library to hear more words." else "Nobody says this in the recordings on your phone.")

@@ -123,7 +123,7 @@ Additional register-aware touchpoints:
 - **`Sound.kt`:** `hearing()` selects `hi-IN` ahead of `ur-IN` when `spectrum <= 2`, and `ur-IN` ahead of `hi-IN` when `spectrum >= 3`. (Keep the existing note that Android/iOS Hindi TTS often pronounces clearer than Urdu TTS even for Urdu text, while letting `spectrum == 4` default to Urdu voice when present.)
 - **`TogetherScreen.kt`:** Default the helper greeting and script chip from `spectrum` (*Namaste!* + Devanagari for `0..2`; *Assalaam alaikum / Aadaab!* + Nastaliq for `3..4`).
 - **`Telling.kt` (`Report.of`):** Emit AI-feedback language and script rules matching `spectrum` (e.g., *"simple, everyday Hindi in Devanagari"* at `0..1`, *"shared everyday Hindustani in Devanagari"* at `2`, *"simple, everyday Urdu in Nastaliq"* at `3..4`).
-- **`Dictionary` & `agent/`:** Order `"Also said"` twins toward the learner's slider end, and pass `spectrum`, `learnHi`/`learnUr` to the AI assistant prompt so it matches the learner's chosen register.
+- **`Dictionary` & `agent/`:** *(Twins built — see [word-twins.md](word-twins.md).)* `"Also said"` orders five-stop Hindi–Urdu spectrum twins toward the learner's slider end via `twins.tsv`. Next: pass `spectrum`, `learnHi`/`learnUr` to the AI assistant prompt so it matches the learner's chosen register.
 
 ### 3.4 Content and clip weighting along the slider
 

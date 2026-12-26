@@ -140,7 +140,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun reading() = (Reading.today(content.lessons, store.finished, store.day(), set.learning) ?: if (set.hindiFirst) Script.DEVANAGARI else Script.NASTALIQ).id
     fun lessons(script: String) = lessonsIn(script).data { json("index" to it.index, "title" to tongue.say(it.title), "sample" to it.sample(), "letters" to it.letters.joinToString("  ") { l -> l.shown() }, "done" to (it.id in store.finished)) }
     private fun Letter.shown() = if (sign) "◌$glyph" else glyph
-    /** A lesson, with its tasks that are answered by picking or spelling, or null. Writing by hand isn't on the web yet. */
+    /** A lesson, with its tasks: new letters to write by hand first, then what's answered by picking or spelling. Or null. */
     fun lesson(script: String, index: Int): dynamic {
         val lessons = lessonsIn(script); val l = lessons.getOrNull(index) ?: return null
         val s = l.script; val roman = set.romanFor(s); val all = lessons.flatMap { it.words }
@@ -150,9 +150,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         fun piece(p: String) = p.trim().let { if (it[0] in '\u093E'..'\u094C' || it[0] in '\u0900'..'\u0903') "◌$it" else it }
         fun word(w: ScriptWord): dynamic = json("written" to w.written(s), "plain" to w.plain(s, roman), "line" to w.line.data(), "parts" to Reading.soundOut(w, lessons).data { (p, letter) ->
             json("piece" to piece(p), "sound" to letter?.plain(roman)) })
+        fun desc(x: Letter) = if (x.desc.isEmpty()) "" else tongue.say(x.desc)
         val due = Reading.due(lessons, store.memory, store.day()).filter { it !in l.words }.take(4)
-        val tasks = Reading.tasks(l.letters, l.words, due).filter { it.kind != ReadTask.Kind.WRITE }.data { t ->
+        val tasks = Reading.tasks(l.letters, l.words, due).data { t ->
             val w = t.word
+            if (t.kind == ReadTask.Kind.WRITE) return@data t.letter!!.let { x -> json("kind" to t.kind.name, "glyph" to x.shown(), "sound" to x.plain(roman), "desc" to desc(x)) }
             // Spelt from its pieces and two that don't belong.
             if (t.kind == ReadTask.Kind.SPELL) return@data json("kind" to t.kind.name, "word" to word(w!!), "pieces" to Reading.pieces(w.written(s)).toTypedArray(),
                 "tiles" to Reading.tiles(w, lessons, l.index).data { json("piece" to it, "face" to piece(it)) })
@@ -162,7 +164,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 "options" to options.toTypedArray(), "word" to w?.let { word(it) })
         }
         return json("title" to tongue.say(l.title), "tip" to if (l.tip.isEmpty()) "" else tongue.say(l.tip), "written" to written, "plain" to plain,
-            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to if (x.desc.isEmpty()) "" else tongue.say(x.desc), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
+            "letters" to l.letters.data { x -> json("glyph" to x.shown(), "sound" to x.plain(roman), "desc" to desc(x), "shapes" to Reading.shapes(x, s)?.toTypedArray(),
                 "word" to l.words.firstOrNull { x.glyph in it.written(s) }?.let { word(it) }) },
             "words" to l.words.data { word(it) }, "tasks" to tasks)
     }
@@ -224,7 +226,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     // ---- Recall: phrases and kept words, in one session.
     /** Today's cards, chosen as the app chooses them. Clips from videos aren't recalled here yet. */
     private fun due() = Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, set.newPerDay, store.day(), unit = set.unit, level = set.level, kept = store.kept,
-        phase = set.effectivePhase, speakPhase = set.effectiveSpeakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
+        phase = set.phase, speakPhase = set.speakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
     fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
@@ -310,12 +312,19 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         return Follow.range(shown, l.ur, at)?.let { Follow.cut(l, it) }?.takeIf { Content.words(it.ur).isNotEmpty() }?.data() }
     /** The dictionary, once its file is here. */
     private var book: Dictionary? = null
-    fun book(file: String) { book = Dictionary(file) }
+    fun book(file: String) {
+        val parts = file.split('\u000C')
+        book = Dictionary(parts[0], parts.getOrElse(1) { "" })
+    }
     /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
     fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
+        val tw = b.twinsOf(f.head, set.effectiveSpectrum, 4)
+        val twIds = tw.mapNotNull { it.head?.id }.toSet()
         return json("head" to if (Dictionary.hiKey(w.hi).ifEmpty { w.ur } != Dictionary.hiKey(f.head.line.hi)) f.head.line.data() else null, "ours" to f.head.ours, "rude" to f.part.senses.all { it.rude },
             "parts" to f.parts.take(2).data { p -> json("kind" to p.called, "senses" to p.senses.take(if (p === f.part) 3 else 1).data { it.shown }) },
-            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().take(3).data { it.line.data() }) }
+            "register" to b.register(f.head),
+            "twins" to tw.data { json("line" to it.line.data(), "stop" to it.stop, "band" to it.band) },
+            "same" to (b.simpler(f.head) + b.same(f.head)).distinct().filter { it.id !in twIds }.take(3).data { it.line.data() }) }
     /** What the app's own texts say about a word. */
     fun meaning(word: dynamic, line: dynamic): dynamic = Meanings.of(line(word), line(line), content, words).run {
         json("simple" to simple?.data(), "english" to english, "part" to part?.data(), "phrase" to phrase?.line?.data(), "plainLine" to plainLine?.data(), "lineEnglish" to lineEnglish) }

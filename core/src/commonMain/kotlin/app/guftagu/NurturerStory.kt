@@ -55,11 +55,13 @@ data class PeerInfo(
 data class NurturerProfile(
     val alias: String = "",
     val script: String = "hi",
+    val audioFirst: Boolean = false,
 ) {
     companion object {
         fun encode(profile: NurturerProfile): String = buildJsonObject {
             put("alias", profile.alias)
             put("script", profile.script)
+            put("audioFirst", profile.audioFirst)
         }.toString()
 
         fun decode(raw: String): NurturerProfile = runCatching {
@@ -67,6 +69,7 @@ data class NurturerProfile(
             NurturerProfile(
                 alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
+                audioFirst = o["audioFirst"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
         }.getOrDefault(NurturerProfile())
     }

@@ -187,7 +187,7 @@ function home() {
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Writing by hand, speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
 const recallCard = () => { const n = web.recallDue(); return n > 0 && h('a', { class: 'card', href: '/recall' }, h('b', {}, tr('Recall')), h('span', { class: 'quiet' }, tr('Cards ready: %d', n))) }
@@ -656,7 +656,7 @@ function recall() {
     const show = () => {
       hush()
       const about = h('div', {}, meaning(w.word, w.line, null, true))
-      ask({ entry: w.word, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
+      ask({ entry: w.word, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w.word, w.line, e)))
       page({ ...top, bottom: grades(gap ? 'Did you remember it?' : 'Did you know what it means?', c.days, key, isNew) },
         h('div', { class: 'panel' }, scripts(w.word, { en: false }), w.meaning && own(w.meaning)), about, h('div', { class: 'panel' }, own(w.own), player(), said))
       drawn()
@@ -685,10 +685,10 @@ function sheet(w, line, from) {
   document.getElementById('word')?.remove()
   let shown = new AbortController()
   const box = h('div', { class: 'play' }, quiet('One moment…')), other = h('span', {}), about = h('div', {}, meaning(w, line, null, true)), close = () => d.close()
-  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, scripts(w, { big: true, en: false }), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
-    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Send feedback'), () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) })), button(tr('Close'), close)))
+  const d = h('dialog', { id: 'word', 'aria-label': w.hi || w.ur, onclose: () => { hush(); shown.abort(); d.remove() }, onclick: e => { if (e.target === d) close() } }, h('div', {}, h('div', { class: 'row' }, h('div', { class: 'grow' }, scripts(w, { big: true, en: false })), h('button', { type: 'button', class: 'icon', 'aria-label': tr('Send feedback'), onclick: () => feedbackModal({ kind: 'word', target: (w.ur || w.hi || 'word').slice(0, 120) }) }, icon('feedback'))), keeping(w, line, from, () => d.close()), about, h('h2', {}, tr('Real people saying it')), box),
+    h('div', { class: 'foot' }, h('div', { class: 'notes', role: 'status' }), other, button(tr('Close'), close)))
   document.body.append(d); d.showModal(); d.scrollTop = 0
-  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e)))
+  ask({ entry: { ur: w.ur, hi: w.hi, ro: w.ro }, dict: new URL(A.dict, location).href, spectrum: web.settings().spectrum }).catch(() => null).then(e => about.replaceChildren(meaning(w, line, e, false, t => sheet(t, t, null))))
   ask({ word: w.ur, known: web.known() }).then(found => {
     // First someone else, and offline only what can be played.
     const l = found.filter(e => web.has(e.id) && (navigator.onLine || off.kept.has(e.id))).sort((a, b) => (a.id === from) - (b.id === from)); let at = 0
@@ -710,7 +710,7 @@ function spoken(box, e, signal) {
   }, signal)
 }
 /** What is known about a word's meaning: its entry [e] in the dictionary, once that's here, and what the app's own texts say. While the dictionary is [coming], nothing is said to be missing. */
-function meaning(w, line, e, coming) {
+function meaning(w, line, e, coming, onWord) {
   const m = web.meaning(w, line), only = web.settings().only, out = []
   if (e) {
     out.push(quiet(e.parts[0].kind)); if (e.head) out.push(quiet("It's a form of this word:"), scripts(e.head, { en: false }))
@@ -725,7 +725,16 @@ function meaning(w, line, e, coming) {
     else if (m.phrase) out.push(quiet('The same word in a phrase'), scripts(m.phrase), speak(m.phrase))
     if (m.lineEnglish) out.push(quiet('The whole line means'), h('p', { lang: 'en' }, m.lineEnglish))
   }
-  if (e?.same.length) out.push(quiet('Also said'), e.same.map(l => scripts(l, { en: false })))
+  if (e?.twins?.length || e?.same?.length) {
+    out.push(quiet('Also said'))
+    if (e.twins?.length) {
+      out.push(quiet('Across Hindi and Urdu'))
+      out.push(h('div', { class: 'twins' }, e.twins.map(t => onWord
+        ? h('button', { class: 'twin', type: 'button', onclick: () => onWord(t.line) }, h('span', { class: 'band' }, tr(t.band)), scripts(t.line, { en: false }))
+        : h('span', { class: 'twin' }, h('span', { class: 'band' }, tr(t.band)), scripts(t.line, { en: false })))))
+    }
+    if (e.same?.length) out.push(e.same.map(l => scripts(l, { en: false })))
+  }
   if (e?.ours) out.push(quiet('This entry was written for the app and nobody has checked it yet.'))
   return out.length ? h('div', { class: 'panel' }, out) : coming ? quiet('One moment…') : quiet('There is no meaning for this word here yet. Guess it from the lines below.')
 }
@@ -763,6 +772,7 @@ function lessons() {
     h('ul', { class: 'list' }, web.lessons(s).map(l => h('li', {}, h('a', { class: 'card', href: `/reading/${s}-${l.index}` }, h('b', {}, `${l.index + 1}. ${l.title}`), inScript(s === 'deva' ? 'hi' : 'ur', l.sample, 'face small'),
       l.letters && [h('span', { class: 'quiet' }, tr('New letters:')), inScript(s === 'deva' ? 'hi' : 'ur', l.letters)], l.done && h('span', { class: 'fit' }, tr('Done')))))))
 }
+const WRITING = [k('Trace it with your finger, saying its sound'), k('Write it from memory'), k('How close is it?')]
 async function lesson(id = '') {
   const mine = here(), [s, n] = id.split('-'); await voice.ready(); if (mine !== here()) return
   const l = ['deva', 'script'].includes(s) && web.lesson(s, Number(n)); if (!l) return lost()
@@ -779,6 +789,7 @@ async function lesson(id = '') {
   }
   function ask() {
     const t = tasks[0]; if (!t) return end()
+    if (t.kind === 'WRITE') return write(t)
     if (t.kind === 'SPELL') return spell(t)
     const ear = t.kind === 'HEAR' && voice.can(), lang = t.kind === 'HEAR' ? l.written : l.plain, verdict = h('p', { role: 'status' }), after = h('div', { class: 'part' }), face = h('div', { class: 'panel' })
     let picked = null
@@ -796,6 +807,53 @@ async function lesson(id = '') {
     // With no voice to hear it from, a listening question not yet answered shows the sound instead.
     voiceNotes(() => { if (!ear || picked != null || face.querySelector('.face')) return; question.textContent = tr('Which one is this?'); shown.remove(); question.after(seen()) })
     if (ear) voice.say('lesson', [t.word.line])
+  }
+  /** A new letter written by hand: over the model first, then from memory. The learner compares; nothing is marked. */
+  function write(t) {
+    // 0 traces, 1 writes from memory, 2 compares. A point is kept from the pad's middle, in pad heights, so it stays by the model when the pad changes size.
+    let stage = 0, strokes = [], pointer = null
+    const canvas = h('canvas', { role: 'img', tabindex: -1, 'aria-label': tr('Writing area') }), pen = canvas.getContext('2d')
+    const model = h('p', { class: 'model', lang: LANG[l.written], dir: l.written === 'ur' ? 'rtl' : 'ltr' }, t.glyph), pad = h('div', { class: 'pad' }, canvas), title = h('h2')
+    const draw = () => {
+      const w = canvas.clientWidth, tall = canvas.clientHeight, dense = devicePixelRatio || 1, W = Math.round(w * dense), H = Math.round(tall * dense)
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H }
+      pen.setTransform(dense, 0, 0, dense, 0, 0); pen.clearRect(0, 0, w, tall)
+      pen.strokeStyle = pen.fillStyle = getComputedStyle(canvas).color; pen.lineWidth = 9; pen.lineCap = pen.lineJoin = 'round'
+      for (const points of strokes) {
+        const at = points.map(([x, y]) => [w / 2 + x * tall, tall / 2 + y * tall])
+        pen.beginPath()
+        if (at.length === 1) { pen.arc(...at[0], pen.lineWidth / 2, 0, 2 * Math.PI); pen.fill() } else { for (const p of at) pen.lineTo(...p); pen.stroke() }
+      }
+    }
+    const buttons = () => {
+      main.disabled = stage < 2 && !strokes.length
+      clear.classList.toggle('hide', stage === 2 || !strokes.length)
+    }
+    const show = () => {
+      title.textContent = tr(WRITING[stage])
+      if (stage === 1) model.remove(); else pad.prepend(model)
+      main.textContent = stage === 0 ? tr('Now from memory') : stage === 1 ? tr('Compare') : tr('Next')
+      skip.classList.toggle('hide', stage === 2); again.classList.toggle('hide', stage !== 2)
+      buttons(); draw()
+    }
+    const turn = to => { stage = to; pointer = null; if (to !== 2) strokes = []; show(); (to === 2 ? main : canvas).focus({ preventScroll: true }) }
+    const main = button('', () => { if (stage < 2) return turn(stage + 1); tasks.shift(); count++; to(ask) }, 'main')
+    const skip = button(tr('Skip writing'), () => { for (let i = tasks.length; i--;) if (tasks[i].kind === 'WRITE') tasks.splice(i, 1); count++; to(ask) }, 'skip')
+    const again = button(tr('Write it again'), () => turn(0))
+    // The button that had the focus goes, and the pad is where to go on.
+    const clear = button(tr('Clear'), () => { strokes = []; pointer = null; buttons(); draw(); canvas.focus({ preventScroll: true }) })
+    const point = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left - r.width / 2) / r.height, (e.clientY - r.top - r.height / 2) / r.height] }
+    canvas.addEventListener('pointerdown', e => {
+      if (stage === 2 || pointer !== null || e.button) return
+      e.preventDefault(); pointer = e.pointerId; canvas.setPointerCapture(pointer); strokes.push([point(e)]); buttons(); draw()
+    })
+    canvas.addEventListener('pointermove', e => { if (e.pointerId === pointer) { strokes[strokes.length - 1].push(point(e)); draw() } })
+    for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(end, e => { if (e.pointerId === pointer) pointer = null })
+    const urdu = l.written === 'ur'
+    page({ ...top, progress: 100 * count / (count + tasks.length), bottom: [main, skip, again] }, h('div', { role: 'status' }, title), t.desc ? h('p', {}, t.desc[0].toUpperCase() + t.desc.slice(1)) : inScript(l.plain, t.sound),
+      pad, h('div', { class: 'row' }, clear), quiet(urdu ? 'Write from right to left, and add the dots last.' : 'Write from left to right, and draw the line on top last.'))
+    show()
+    const sized = new ResizeObserver(draw); sized.observe(canvas); view.signal.addEventListener('abort', () => sized.disconnect())
   }
   /** A word heard, spelt piece by piece. Each right piece joins on, so the word can be seen taking shape. */
   function spell(t) {

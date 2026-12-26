@@ -53,6 +53,7 @@ private object LiveCopy {
     val CHOOSE_STRIP = Line("کوئی حالت چنیں", "कोई स्थिति चुनें", "Koi sthiti chunein", "Choose a situation")
     val RECAP_TITLE = Line("آخر میں خلاصہ ریکارڈ کریں", "आख़िर में सारांश रिकॉर्ड करें", "Aakhir mein khulaasa record karein", "Record a session recap")
     val RECORD_RECAP = Line("خلاصہ ریکارڈ کر کے بھیجیں", "सारांश रिकॉर्ड करके भेजें", "Khulaasa record karke bhejein", "Record and send recap")
+    val SETUP_GUIDE = Line("دونوں فون جڑنے کے بعد نیچے والا بٹن دبا کر سیشن شروع کریں۔", "दोनों फ़ोन जुड़ने के बाद नीचे वाला बटन दबाकर सत्र शुरू करें।", "Donon phone judne ke baad neeche waala button dabaa kar session shuru karein.", "Once both phones are connected, tap the button below to start the session.")
 }
 
 /**
@@ -73,6 +74,18 @@ private object LiveCopy {
     val session = env.liveSession
 
     fun nSay(l: Line) = l.read(script)
+
+    if (isNurturer && lib.profile.audioFirst && session != null) {
+        val liveStep = session.step
+        val spoken = if (session.ended || liveStep == null) {
+            if (session.tale.isEmpty()) Say.THANKS else Say.TOLD
+        } else {
+            liveStep.helper
+        }
+        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst) {
+            if (env.speaker.available) env.speaker.say(spoken)
+        }
+    }
 
     var mode by rememberSaveable { mutableStateOf("point") }
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in env.store.finished) }
@@ -135,6 +148,7 @@ private object LiveCopy {
             Panel(color = if (connected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow) {
                 Text(badge, style = MaterialTheme.typography.titleMedium)
                 transport.connectedPeer?.let { Text(it.alias, style = MaterialTheme.typography.bodyMedium) }
+                if (isNurturer) Hear(env, LiveCopy.SETUP_GUIDE, script)
             }
 
             Panel {

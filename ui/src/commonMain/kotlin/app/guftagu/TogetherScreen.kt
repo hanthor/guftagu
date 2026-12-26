@@ -62,6 +62,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     val s = env.store; val set = s.settings
     // Which letters the helper reads: often not the ones the learner does.
     var reads by rememberSaveable { mutableStateOf(if (set.hindiFirst) "hi" else "ur") }
+    var audioFirst by rememberSaveable { mutableStateOf(false) }
     var round by rememberSaveable { mutableIntStateOf(0) }; var taps by rememberSaveable { mutableStateOf("") }; var begun by rememberSaveable { mutableStateOf(false) }; var kept by rememberSaveable { mutableStateOf(false) }
     // Someone who only just began may not know a single word.
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
@@ -93,6 +94,11 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     var chosen by remember(taps, round) { mutableStateOf<String?>(null) }
     fun tap(known: Boolean) { env.speaker.stop(); env.voiceNote.stop(); taps += if (known) '1' else '0' }
     CountTime(s, taps.length, 300)
+    LaunchedEffect(begun, taps, round, audioFirst) {
+        if (begun && audioFirst && env.speaker.available) {
+            env.speaker.say(step?.helper ?: if (tale.isEmpty()) Say.THANKS else Say.TOLD)
+        }
+    }
     if (step == null) LaunchedEffect(round) { if (!kept) { kept = true; now.keep(s, env.content.common) } }
 
     if (!begun) { Page("Practise with someone", env, bottom = { Primary("Start") { begun = true } }) {
@@ -108,7 +114,18 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             } }
         Panel { Text(tr("Your helper reads"), style = MaterialTheme.typography.titleMedium)
             val scriptChips = if (set.hindiFirst) listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman") else listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { scriptChips.filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k, { reads = k }, { Text(l) }) } } }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                scriptChips.filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k && !audioFirst, { reads = k; audioFirst = false }, { Text(l) }) }
+                FilterChip(
+                    audioFirst,
+                    {
+                        audioFirst = !audioFirst
+                        if (audioFirst && env.speaker.available) env.speaker.say(Say.HELLO)
+                    },
+                    { Text(tr("By ear (no reading)")) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(18.dp)) },
+                )
+            } }
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { Quiet("Show them this, or let them hear it:"); Helper(Say.HELLO, reads, false); if (env.speaker.voice == Voice.HINDI || env.speaker.voice == Voice.URDU) Helper(Say.HEAR, reads, false); Hear(env, Say.HELLO, reads) }
         if (env.phone.canPair) Panel {
             Text(tr("Two phones"), style = MaterialTheme.typography.titleMedium)

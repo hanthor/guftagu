@@ -112,7 +112,7 @@ test('the simpler words for a word can be heard, too', async t => {
   await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); const list = p.locator('main > .panel'); assert.ok(await list.count() > 2); await p.evaluate(() => { window.said.length = 0 })
   const simple = await list.first().locator('.t').nth(1).innerText(); await list.first().getByRole('button', { name: 'सुनिए' }).click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), simple)
   // And on a word's own page.
-  const w = p.locator('.say', { hasText: 'क़िबला' }).first(); await w.click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click(); const box = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }); await box.waitFor(); const line = await box.locator('.t').first().innerText(); await p.evaluate(() => { window.said.length = 0 })
+  const w = p.locator('.say', { hasText: 'क़िबला' }).first(); await w.click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click(); const box = p.locator('dialog .panel', { hasText: 'आसान शब्दों में' }); await box.waitFor(); const line = await box.locator('.t').first().innerText(); await p.evaluate(() => { window.said.length = 0 })
   await box.getByRole('button', { name: 'सुनिए' }).first().click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), line); await p.shot('108-simpler')
 })
 
@@ -136,13 +136,13 @@ test('a Listen button outside a lesson says when only an online voice is left, a
 test("on a word's own page, too, that is said where it can be seen", async t => {
   const p = await onlineLeft(t)
   await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
-  await dumb(p); await toldThenPlays(p, p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first())
+  await dumb(p); await toldThenPlays(p, p.locator('dialog .panel', { hasText: 'आसान शब्दों में' }).getByRole('button', { name: 'सुनिए' }).first())
 })
 
 test("an online voice that goes quiet on a word's page is not announced twice", async t => {
   const p = await onlineLeft(t, 'stalls'); await p.clock.install()
   await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
-  const listen = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first(), note = p.getByText(/इंटरनेट से चलती/)
+  const listen = p.locator('dialog .panel', { hasText: 'आसान शब्दों में' }).getByRole('button', { name: 'सुनिए' }).first(), note = p.getByText(/इंटरनेट से चलती/)
   await dumb(p); await listen.click(); await p.clock.runFor(100); await note.waitFor()
   await listen.click(); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far')); await p.clock.runFor(120000); assert.equal(await note.count(), 1)
 })
@@ -150,7 +150,7 @@ test("an online voice that goes quiet on a word's page is not announced twice", 
 test("on a word's page with large text, the note is read out and leaves room to tap Listen again", async t => {
   const p = await onlineLeft(t, false, SMALL)
   await p.locator('.say', { hasText: 'क़िबला' }).first().click(); await p.locator('.say.open .w', { hasText: 'क़िबला' }).first().click()
-  const listen = p.locator('dialog .panel', { hasText: 'आसान लफ़्ज़ों में' }).getByRole('button', { name: 'सुनिए' }).first(); await listen.waitFor()
+  const listen = p.locator('dialog .panel', { hasText: 'आसान शब्दों में' }).getByRole('button', { name: 'सुनिए' }).first(); await listen.waitFor()
   await large(p); await dumb(p); await early(p); await listen.click(); await announced(p, /इंटरनेट से चलती/)
   assert.ok(await share(p.locator('dialog .foot'), 'dialog') < 0.6); await listen.click({ timeout: 5000 }); await p.waitForFunction(() => window.said.some(s => s[0] === 'Far'))
 })
