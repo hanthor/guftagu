@@ -99,7 +99,7 @@ There is no admin page, so there is no password to steal.
 }
 ```
 
-- `POST /feedback` and `POST /delete` accept CORS requests from `https://guftagu-web(.<subd>).workers.dev` and `http://localhost` / `http://127.0.0.1`. `/votes` and `/triage` remain non-CORS.
+- `POST /feedback` and `POST /delete` accept CORS requests from `https://guftagu.org`, `https://guftagu-web(.<subd>).workers.dev` and `http://localhost` / `http://127.0.0.1`. `/votes` and `/triage` remain non-CORS.
 - Target IDs containing `private_` or `user_` are rejected with `400`.
 - Daily limits: 20 feedback submissions per hashed device ID and 500 across all devices per UTC day, plus 6 feedback writes/minute per network (`FEEDBACK_WRITES`).
 - `feedback_reporters` tracks anonymous first/last seen day per hashed device ID, and `feedback_signals` stores a daily-rotating non-reversible cohort hash (salted with `COHORT_SALT`, auto-pruned after 45 days). Neither stores raw IPs.

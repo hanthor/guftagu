@@ -23,7 +23,7 @@ const MAX_FEEDBACK_NOTE = 1000;
 const MAX_FEEDBACK_TAGS = 4;
 const PHONE_FEEDBACK = 20;
 const ALL_FEEDBACK = 500;
-const CORS_ORIGIN = /^(?:https:\/\/guftagu-web(?:\.[a-z0-9-]+)?\.workers\.dev|http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?)$/;
+const CORS_ORIGIN = /^(?:https:\/\/guftagu\.org|https:\/\/guftagu-web(?:\.[a-z0-9-]+)?\.workers\.dev|http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?)$/;
 
 const MOST_BYTES = 16384;
 const MOST_VOTES = 50;
