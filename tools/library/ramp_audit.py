@@ -98,9 +98,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Build pronoun/pro-drop action photo sets and P1-2 Structured Input games (negation, to/from, spatial, question-word & if/then matrices).',
+        'status': 'built',
+        'built_in': 'structured_input.txt (5 sets, 40 items, 25 vector scenes), StructuredInputScreen, Web /si',
+        'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {
         'id': 'barrier_info_gap',
@@ -1039,7 +1039,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
+    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or line.startswith('#') or line.startswith('@'):
@@ -1205,6 +1205,20 @@ def audit(lang='ur'):
             modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
             arch = (m['archetype'] or 'phonemic_acuity') if m else 'phonemic_acuity'
             add('phonemes', ph, reg_range, sp, modes, arch)
+
+    # structured_input.txt (Phase 1B-2A Listen and point sets)
+    si_txt = read_optional('structured_input.txt', lang)
+    if si_txt:
+        for h, _ in blocks(si_txt):
+            sid = h[0]
+            expected_meta_keys.add(f'si:{sid}')
+            m = meta_entries.get(f'si:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else (int(h[5]) if len(h) > 5 and h[5].isdigit() else 1)
+            reg_range = m['register'] if m else (_parse_meta_register(h[4]) if len(h) > 4 else range(0, 5))
+            sp = (m['subphase'] or ('1B' if ph == 1 else '2A')) if m else ('1B' if ph == 1 else '2A')
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'photos_pronouns_si') if m else 'photos_pronouns_si'
+            add('structured_input', ph, reg_range, sp, modes, arch)
 
     # stories.txt
     stories_txt = read_optional('stories.txt', lang)
@@ -1525,6 +1539,8 @@ def audit(lang='ur'):
         p1_scan_files['metadata.txt'] = metadata_raw
     if phonemes_txt is not None:
         p1_scan_files['phonemes.txt'] = phonemes_txt
+    if si_txt is not None:
+        p1_scan_files['structured_input.txt'] = si_txt
 
     by_reg_dict = {str(k): dict(by_reg[k]) for k in range(0, 5)}
     lint_ctx = {

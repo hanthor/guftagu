@@ -17,14 +17,14 @@ datasets/tokens or native speaker review).
 | Priority | Archetype / Lint | Phase | Current Status | Owner | Target Milestone |
 | --- | --- | --- | --- | --- | --- |
 | P0 | `phonemic_acuity` | 1B | Built (Wave 5) | `code` + `content` | Wave 5 |
-| P0 | `photos_pronouns_si` | 1B | Missing | `code` + `content` | Wave 5 |
+| P0 | `photos_pronouns_si` | 1B | Built (Wave 5B) | `code` + `content` | Wave 5B |
 | P0 | `clarifying_recording_2b` | 2B | Spec-only | `code` | Wave 6 |
 | P1 | `bridge_stories_3a` | 3A | Missing | `content` + `code` | Wave 6 |
 | P1 | `silent_cartoon_3a` | 3A | Missing | `content` + `code` | Wave 6 |
 | P1 | `barrier_info_gap` | 1B | Spec-only | `code` | Wave 7 |
 | P1 | `personal_sketches_2c` | 2C | Spec-only | `code` + `content` | Wave 7 |
 | P1 | Phase 1–2 volume (`L12_PHASE_CURVE_CLIFF`) | 1A–2C | Partial (9.6 min) | `content` + `operator` | Ongoing |
-| P2 | Phase 3B plot previews (`L08`) | 3B | Partial (0 / 37) | `code` + `content` | Wave 5 |
+| P2 | Phase 3B plot previews (`L08`) | 3B | Built (PR #214 — 34/34) | `code` + `content` | PR #214 |
 | P2 | Phase 6 needs matrix & sprints | 6 | Partial | `code` | Wave 7 |
 | P3 | Audio/lexicon lints (`L02`, `L03`, `L07`, `L09`) | 1A–5 | Warn (`31`) | `operator` + `content` | Ongoing |
 

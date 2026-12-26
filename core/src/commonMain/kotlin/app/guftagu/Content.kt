@@ -158,6 +158,10 @@ class Content(read: (String) -> String) {
     var phonemes = PhonemePack.readAll(tryTaught("phonemes.txt")); private set
     /** Takes in phonemes.txt later. The web version fetches it only once someone opens ear training. */
     fun phonemes(text: String) { phonemes = PhonemePack.readAll(text) }
+    /** Phase 1B-2A structured input sets ("Listen and point"). */
+    var structuredInput = StructuredInputSet.readAll(tryTaught("structured_input.txt")); private set
+    /** Takes in structured_input.txt later. The web version fetches it only once someone opens Listen and point. */
+    fun structuredInput(text: String) { structuredInput = StructuredInputSet.readAll(text) }
     /** Unified content metadata manifest (single source of truth shared with ramp_audit.py). */
     val metadata: ContentMetadata = ContentMetadata.parse(tryTaught("metadata.txt"))
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)

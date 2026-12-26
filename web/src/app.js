@@ -186,6 +186,7 @@ function home() {
     h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('a', { class: 'card', href: '/together' }, h('b', {}, tr('Practise with someone')), h('span', { class: 'quiet' }, tr('Share one screen with a helper'))),
     h('a', { class: 'card', href: '/phonemes' }, h('b', {}, tr('Train your ear')), h('span', { class: 'quiet' }, tr('Tell tricky Hindi and Urdu sounds apart by ear'))),
+    h('a', { class: 'card', href: '/si' }, h('b', {}, tr('Listen and point')), h('span', { class: 'quiet' }, tr('Hear a sentence and tap the matching picture before seeing the words'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -425,13 +426,14 @@ function recorder(signal) {
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null
+let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
 /** And the picture books. */
 const shelf = () => web.hasBooks() ? null : shelving ??= reading(A.books).then(t => web.shelf(t)).finally(() => { shelving = null })
 /** And the everyday situation strips and phonemic acuity packs. */
 const loadStrips = () => web.hasStrips() ? null : stripping ??= reading(A.strips).then(t => web.loadStrips(t)).finally(() => { stripping = null })
 const loadPhonemes = () => web.hasPhonemes() ? null : earTraining ??= reading(A.phonemes).then(t => web.loadPhonemes(t)).finally(() => { earTraining = null })
+const loadSi = () => web.hasSi() ? null : siLoading ??= reading(A.si).then(t => web.loadSi(t)).finally(() => { siLoading = null })
 const picture = (pic, kind) => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PICS[pic] || (kind === 'strip' ? STRIPS : BOOKS) + pic, alt: '', loading: 'lazy', onerror: e => e.target.remove() })
 const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic, c.kind), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
 const tiles = l => h('ul', { class: 'tiles' }, l.map(tile))
@@ -703,6 +705,76 @@ async function phonemeSession(id) {
       h('div', { class: 'list' }, choices),
       reveal)
     if (picked == null) { if (st.kind === 'SAME_DIFF') speakBoth(st.first, st.second); else speakOne(st.first) }
+  }
+  leave = time; show(0)
+}
+
+// ---- Structured input sets (Phase 1B-2A: Listen and point).
+async function siList() {
+  const mine = here(); try { await loadSi() } catch { return mine === here() && page({ title: tr('Listen and point'), back: '/' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => siList(), 'main')) } if (mine !== here()) return
+  const sets = web.siSets()
+  page({ title: tr('Listen and point'), back: '/' },
+    quiet('Listen and tap the matching picture.'),
+    h('ul', { class: 'list' }, sets.map(s => h('li', {}, h('a', { class: 'card', href: `/si/${s.id}` },
+      h('b', {}, s.title), h('span', { class: 'quiet' }, s.sub), s.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+async function siSession(id) {
+  const mine = here(); try { await loadSi() } catch { return mine === here() && page({ title: tr('Listen and point'), back: '/si' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => siSession(id), 'main')) } if (mine !== here()) return
+  const pack = web.siSession(id, Math.floor(Math.random() * 2 ** 31)); if (!pack) return lost()
+  const { title, sub, rounds } = pack, top = { title, back: '/si' }, [time, to] = timed()
+  const picks = [], right = [], wrong = []
+  let helperMode = false
+  const speakOne = line => voice.say('si', [line], { whole: true })
+  const helperScript = () => web.settings().hindiFirst ? 'hi' : 'ur'
+  function show(at) {
+    if (at >= rounds.length) {
+      web.siDone(id, right, wrong)
+      time()
+      return page({ ...top, progress: 100, bottom: link(tr('Listen and point'), '/si', 'main') },
+        h('h2', {}, tr('You found %d of %d by ear', right.length, rounds.length)),
+        quiet(sub))
+    }
+    const r = rounds[at], picked = picks[at]
+    const next = button(at < rounds.length - 1 ? tr('Next') : tr('Finish'), () => to(() => show(at + 1)), 'main')
+    next.disabled = picked == null
+    const modes = h('div', { class: 'row' },
+      chip(tr('Solo'), !helperMode, () => { helperMode = false; show(at) }),
+      chip(tr('With a helper'), helperMode, () => { helperMode = true; voice.stop(); show(at) }))
+    const controls = helperMode
+      ? h('div', { class: 'panel' },
+          quiet('Say this aloud, then let them tap the picture.'),
+          h('p', { class: 't big', lang: helperScript(), dir: helperScript() === 'ur' ? 'rtl' : 'ltr' }, r.line[helperScript()]),
+          button(tr('Listen'), () => speakOne(r.line), 'tonal', 'play'))
+      : button(tr('Listen'), () => speakOne(r.line), 'tonal', 'play')
+    const choices = r.choices.map((tileId, idx) => {
+      const done = picked != null, ok = idx === r.answer
+      const cls = 'which' + (!done ? '' : ok ? ' right' : idx === picked ? ' wrong' : '')
+      return h('button', {
+        type: 'button',
+        class: cls,
+        'aria-label': tr('Picture %d', idx + 1),
+        'aria-disabled': done ? 'true' : null,
+        onclick: () => {
+          if (picks[at] != null) return
+          picks[at] = idx
+          if (ok) right.push(r.line); else wrong.push(r.line)
+          if (!ok) speakOne(r.line)
+          show(at)
+        },
+      }, h('img', { src: PICS[tileId], alt: '', class: 'leaf' }), done && (ok || idx === picked) && h('i', { 'aria-hidden': 'true' }, ok ? '✓' : '✗'))
+    })
+    const reveal = picked != null && h('div', { class: 'part', role: 'status' },
+      h('p', {}, h('b', {}, picked === r.answer ? tr('Correct') : tr('Not quite'))),
+      scripts(r.line, { en: !web.settings().only }),
+      button(tr('Hear it again'), () => speakOne(r.line), 'edge', 'play'))
+    page({ ...top, progress: 100 * at / rounds.length, bottom: next },
+      modes,
+      h('h2', {}, tr('Tap the picture that matches what you hear')),
+      quiet(tr('%d of %d', at + 1, rounds.length)),
+      controls,
+      h('div', { class: 'whiches' }, choices),
+      reveal)
+    if (picked == null && !helperMode) speakOne(r.line)
   }
   leave = time; show(0)
 }
@@ -1238,6 +1310,8 @@ function route() {
   else if (p === '/together') return together()
   else if (p === '/phonemes') return phonemesList()
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
+  else if (p === '/si') return siList()
+  else if (p.startsWith('/si/')) return siSession(arg)
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it
