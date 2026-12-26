@@ -182,6 +182,7 @@ function home() {
       review, wordsCard(kept, due),
       offers(), rows.filter(r => r !== pick).length > 0 && [h('h2', {}, tr('Next for you')), list(rows.filter(r => r !== pick))]],
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
+    h('a', { class: 'card', href: '/strips' }, h('b', {}, tr('Everyday situations')), h('span', { class: 'quiet' }, tr('Four pictures, listened to by ear before seeing the words'))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
     h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
@@ -320,7 +321,7 @@ function asked(all, i, answers, { title, back, progress, tools, onward, last, wr
   page({ title, back, progress, tools, bottom: next }, all.length > 1 && quiet('Question %d of %d', i + 1, all.length), q.line ? h('h2', { class: 'panel' }, scripts(q.line)) : h('h2', {}, tr('Which of these did you hear?')), h('div', { class: 'list' }, choices), verdict, below?.())
 }
 /** Lines to read along with. [hear] plays one, or is null where nothing can; [words] gives the words of one with when each is said; [from] is the recording they're from. */
-function lined(all, { from = '', english, words, hear }) {
+function lined(all, { from = '', english, words, hear, look }) {
   const lit = new Map(), times = []   // the lines being said, each with what marks its words, and the times of those said so far
   let open = -1, last = -1; const hasEnglish = all.some(l => l.line.en), lines = h('div', { class: 'lines' })
   const boxes = () => [...lines.children]
@@ -330,7 +331,7 @@ function lined(all, { from = '', english, words, hear }) {
   function word(w, i) { hush(); const l = all[i].line, got = web.word(l, w.dataset.s, +w.dataset.at); if (got) sheet(got, l, from) }
   function draw() {
     lit.clear(); lines.replaceChildren(...all.map((l, i) => h('div', { class: 'say' + (l.mine ? ' mine' : '') + (hear ? '' : ' mute'), 'data-i': i }, hear && h('button', { type: 'button', class: 'icon', 'aria-label': tr('Play line %d', i + 1), onclick: e => { e.stopPropagation(); tap(i) } }, icon('play')),
-      h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open); lines.children[last]?.setAttribute('aria-current', 'true')
+      h('div', { class: 'grow' }, l.role && h('p', { class: 'role' }, l.role), look?.(i), scripts(l.line, { split: true, en: english }))))); if (open >= 0) choose(open); lines.children[last]?.setAttribute('aria-current', 'true')
   }
   // A short tap plays the line, and in the open line asks about a word. Holding any word asks about it straight away.
   let hold, held = false, start
@@ -496,6 +497,8 @@ async function story(id) {
   }
   leave = time; if (voice.can()) listen(); else read()
 }
+/** Ticks the right picture, and crosses the one tapped if that's another. */
+const ticked = (choices, right, tapped) => choices.forEach((c, i) => { c.setAttribute('aria-disabled', 'true'); if (i === right || c === tapped) { c.classList.add(i === right ? 'right' : 'wrong'); c.append(h('i', { 'aria-hidden': 'true' }, i === right ? '✓' : '✗')) } })
 /** A picture book: its pictures and its voice, then "Which picture?" by ear, and only then its words. */
 async function book(id) {
   const mine = here(); try { await shelf() } catch { return mine === here() && page({ title: tr('Stories'), back: '/stories' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => book(id), 'main')) } if (mine !== here()) return
@@ -512,7 +515,7 @@ async function book(id) {
     const r = b.rounds[n], next = button(n < b.rounds.length - 1 ? tr('Next') : tr('Now see the words'), () => to(() => n < b.rounds.length - 1 ? which(n + 1) : whole()), 'main'), after = h('div', { role: 'status' }); next.disabled = true
     const choices = r.among.map((i, x) => h('button', { type: 'button', class: 'which', 'aria-label': tr('Picture %d', x + 1), onclick: e => {
       if (picked[n] != null) return; picked[n] = x; next.disabled = false; const ok = x === r.right
-      for (const [y, c] of choices.entries()) { c.setAttribute('aria-disabled', 'true'); if (y === r.right || c === e.currentTarget) { c.classList.add(y === r.right ? 'right' : 'wrong'); c.append(h('i', { 'aria-hidden': 'true' }, y === r.right ? '✓' : '✗')) } }
+      ticked(choices, r.right, e.currentTarget)
       after.replaceChildren(h('p', {}, ok ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')), said(r.page)); if (!ok) hear(r.page)
     } }, look(i)))
     page({ ...top, progress: 100 * (b.pages.length + n) / all, bottom: next }, h('h2', {}, tr('Which picture is this about?')), again(r.page), h('div', { class: 'whiches' }, choices), after); hear(r.page)
@@ -930,6 +933,43 @@ async function wholeLines(s) {
   leave = time; read()
 }
 
+// ---- Everyday situations: four pictures listened to, found again by ear, and only then read.
+function strips() { page({ title: tr('Everyday situations') }, quiet('Listen first, put the four pictures in order, then read along.'), tiles(web.strips())) }
+async function strip(id) {
+  const mine = here(); await voice.ready(); if (mine !== here()) return
+  const s = web.strip(id, Math.floor(Math.random() * 2 ** 31)); if (!s) return lost()
+  const n = s.panels.length, picked = [], [time, to] = timed(), top = { title: s.card.title, back: '/strips', tools: share(s.card.title, mine) }
+  const look = (i, alt = tr('Picture %d', i + 1)) => h('img', { src: BOOKS + s.panels[i].pic, alt, class: 'leaf' }), said = line => h('div', { class: 'panel' }, scripts(line))
+  // Read unasked only by a voice on the device. One that works online waits to be tapped, under the note that says so.
+  const speak = (at, line) => { if (voice.can() && !voice.online()) voice.say(at, [line]) }
+  function listen(i) {
+    const { line } = s.panels[i], can = voice.can(), at = `strip:${id}:${i}`, box = h('div', { class: 'part' }); let words = !can
+    const draw = () => box.replaceChildren(...[words && said(line), can && button(words ? tr('Hide the words') : tr('Show the words'), () => { words = !words; draw() }, 'plain')].filter(Boolean)); draw()
+    page({ ...top, progress: 50 * i / n, bottom: button(i < n - 1 ? tr('Next picture') : tr('Put them in order'), () => to(() => i < n - 1 ? listen(i + 1) : match(0)), 'main') },
+      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i), mute(), can && teller(at, [line], { label: k('Listen') }), box)
+    speak(at, line)
+  }
+  function match(j) {
+    const { cue } = s.panels[j], can = voice.can(), at = `strip:${id}:cue${j}`, after = h('div', { class: 'part', role: 'status' })
+    const next = button(j < n - 1 ? tr('Next') : tr('Now see the story'), () => to(() => j < n - 1 ? match(j + 1) : whole()), 'main'); next.disabled = true
+    const choices = s.order.map((i, x) => h('button', { type: 'button', class: 'which', 'aria-label': tr('Picture %d', x + 1), onclick: e => {
+      if (picked[j] != null) return; picked[j] = i; next.disabled = false
+      ticked(choices, s.order.indexOf(j), e.currentTarget)
+      after.replaceChildren(...[h('p', {}, i === j ? tr("Yes, that's it.") : tr('Not quite. The right one has a tick.')), can && said(cue)].filter(Boolean)); if (i !== j) speak(at, cue)
+    } }, look(i, '')))
+    page({ ...top, progress: 50 + 40 * j / n, bottom: next }, h('h2', {}, tr('Listen to what happens, then tap the matching picture.')), can ? teller(at, [cue], { label: k('Listen') }) : [mute(), said(cue)], h('div', { class: 'whiches' }, choices), after)
+    speak(at, cue)
+  }
+  function whole() {
+    const lines = s.panels.map(p => p.line), can = voice.can(), at = `strip:${id}`
+    const t = lined(s.panels, { english: !web.settings().only, look, words: i => web.spots(lines[i], voice.script()), hear: can ? i => voice.say(at, [lines[i]], { first: i }) : null })
+    page({ ...top, progress: 100, bottom: button(tr('Finish'), () => { web.stripped(id, picked); go('/strips') }, 'main') }, h('h2', {}, tr('You matched %d of %d by ear', picked.filter((p, j) => p === j).length, n)),
+      quiet('Here is the whole situation. Tap a line to hear it, and hold a word for its meaning.'), mute(), can && sends(), t.chips, t.lines)
+    along(at, t)
+  }
+  leave = time; listen(0)
+}
+
 // ---- Videos on YouTube, and the clips a learner keeps from them.
 const span = c => h('b', { dir: 'ltr' }, `${web.clock(c.from)} – ${web.clock(c.to)}`), own = text => text && h('p', { dir: 'auto' }, text)
 function videos() {
@@ -1043,6 +1083,8 @@ function route() {
   else if (p.startsWith('/story/')) return story(arg)
   else if (p.startsWith('/talk/')) return talk(arg)
   else if (p.startsWith('/book/')) return book(arg)
+  else if (p === '/strips') strips()
+  else if (p.startsWith('/strip/')) return strip(arg)
   else if (p === '/watching') watching()
   else if (p === '/stories') return stories()
   else if (p === '/talks') talks()

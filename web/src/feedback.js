@@ -54,6 +54,8 @@ export function targetForPath(pathname, search = '') {
   if (head === 'story') return { kind: 'story', target: (arg || 'story').slice(0, MAX_TARGET) }
   if (head === 'talk') return { kind: 'talk', target: (arg || 'talk').slice(0, MAX_TARGET) }
   if (head === 'book') return { kind: 'book', target: (arg || 'book').slice(0, MAX_TARGET) }
+  if (head === 'strip') return { kind: 'strip', target: (arg || 'strip').slice(0, MAX_TARGET) }
+  if (head === 'strips') return { kind: 'strip', target: 'list' }
   if (head === 'reading') return { kind: 'lesson', target: (arg || 'reading').slice(0, MAX_TARGET) }
   if (head === 'watching') return { kind: 'watch', target: 'watching' }
   if (head === 'stories') return { kind: 'page', target: 'stories' }

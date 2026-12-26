@@ -134,6 +134,17 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** One of them for a list. */
     fun shown(kind: String, id: String): dynamic = if (kind == "talk") content.dialogues.find { it.id == id }?.let { card(it) } else content.allStories.find { it.id == id }?.let { card(it) }
 
+    // ---- Everyday situations: four-panel picture strips.
+    private fun card(s: SoloStrip) = card("strip", s.id, s.title, "", "", pic = s.cover.removePrefix("strips/"))
+    fun strips() = content.strips.data { card(it) }
+    /** A strip with its panels, and the order to offer their pictures in; or null. */
+    fun strip(id: String, seed: Int): dynamic { val s = content.strips.find { it.id == id } ?: return null
+        return json("card" to card(s), "panels" to s.panels.data { json("pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
+            "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
+    /** The strip is done. [picks] has the picture chosen for each panel in turn. */
+    fun stripped(id: String, picks: Array<Int>) { val s = content.strips.first { it.id == id }; val (right, wrong) = s.panels.zip(picks).partition { it.first.index == it.second }
+        s.keep(store, content.common, aim.words, right.map { it.first.cue }, wrong.map { it.first.cue }) }
+
     // ---- Reading lessons. A script goes by its [Script.id].
     private fun lessonsIn(script: String) = content.lessons.getValue(Script.entries.first { it.id == script })
     /** The script to open with: the one [Reading.today] suggests. */
