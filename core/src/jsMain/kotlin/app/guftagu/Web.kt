@@ -116,15 +116,20 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
             "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
     fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
-    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w)), "done" to ("watch:${w.video}" in store.finished))
+    private fun row(w: Watch) = json("video" to w.video, "title" to tongue.say(w.title), "length" to w.length, "by" to w.by, "level" to w.level, "phase" to Curriculum.watchPhase(w, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.watchRegister(w, content.metadata)), "done" to ("watch:${w.video}" in store.finished))
     /** Videos others made for beginners, in order. */
     fun watching() = content.watch.data { row(it) }
-    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level, set.effectivePhase, set.effectiveSpectrum))
+    fun toWatch() = row(Watch.next(content.watch, store.finished, set.level, set.effectivePhase, set.effectiveSpectrum, content.metadata))
+    /** Structured metadata for one content item from metadata.txt, or null. */
+    fun meta(kind: String, id: String): dynamic = content.meta(kind, id)?.let {
+        json("key" to it.key, "phase" to it.phase, "subphase" to it.subphase, "register" to "${it.register.first}..${it.register.last}",
+            "varieties" to it.varieties.toTypedArray(), "archetype" to it.archetype, "modes" to it.modes.toTypedArray(), "status" to it.status, "preview" to if (set.urduOnly) "" else it.preview)
+    }
 
     fun talks() = content.dialogues.data { card(it) }
     /** A story to hear, read and answer questions on, or null. */
     fun story(id: String): dynamic { val s = content.allStories.find { it.id == id } ?: return null
-        return json("card" to card(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
+        return json("card" to card(s), "preview" to if (set.urduOnly) "" else content.previewOf(s), "lines" to s.lines.data { json("line" to it.data()) }, "vocab" to s.vocab.data { json("line" to it.data(), "simple" to words.plain(it.en)?.data()) },
             "questions" to s.questions.data { q -> json("line" to q.line.data(), "right" to tongue.say(q.options[0]), "options" to q.options.shuffled().data { tongue.say(it) }) },
             "credit" to s.credit?.run { json("old" to old, "author" to author, "hindi" to hindi, "english" to english, "url" to url, "changed" to changed, "cover" to cover) }) }
     /** A conversation, with what the learner could say each time, in the forms for a man or a woman. [man] is the other person. The replies are shuffled; "+" is the best, "~" will do and "-" misses. */
@@ -206,7 +211,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id))) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
@@ -315,15 +320,15 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun togetherAbout(seed: Int): String = Together.choose(store, seed).joinToString(" ")
     /** Whether the learner is taken to know nothing yet. */
     fun togetherNone() = set.effectivePhase == 1 && TOGETHER !in store.finished
-    private fun session(about: String, seed: Int, none: Boolean, taps: String) = taps.fold(Together.plan(about.split(" "), seed, none, set.listenOnly)) { t, c -> t.tap(c == '1') }
+    private fun session(about: String, seed: Int, none: Boolean, listenOnly: Boolean, taps: String) = taps.fold(Together.plan(about.split(" "), seed, none, listenOnly)) { t, c -> t.tap(c == '1') }
     /** Where the session stands after [taps], a "1" or a "0" for each: what to do now, or nothing in "step" once it's over. */
-    fun together(about: String, seed: Int, none: Boolean, taps: String): dynamic { val now = session(about, seed, none, taps)
+    fun together(about: String, seed: Int, none: Boolean, listenOnly: Boolean, taps: String): dynamic { val now = session(about, seed, none, listenOnly, taps)
         fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
         return json("knew" to now.knew.data { it.data() }, "notYet" to now.notYet.data { it.data() }, "done" to now.done, "left" to now.left, "step" to now.step?.let { s ->
             json("part" to s.part.name, "checked" to s.part.checked, "helper" to s.helper.data(), "tip" to TIPS.getValue(s.part).data(), "learner" to gist(s.learner), "picture" to s.picture, "among" to s.among.toTypedArray(),
                 "word" to s.word.data(), "meaning" to (if (s.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == s.id }.second.second else s.word).data()) }) }
     /** Remembers which words the learner knew. */
-    fun keepTogether(about: String, seed: Int, none: Boolean, taps: String) = session(about, seed, none, taps).keep(store, content.common)
+    fun keepTogether(about: String, seed: Int, none: Boolean, listenOnly: Boolean, taps: String) = session(about, seed, none, listenOnly, taps).keep(store, content.common)
 
     // ---- Words.
     /** When each word of a recording's line [n] is said, and where it stands in each script. Empty if only the whole line is timed. */
@@ -388,9 +393,6 @@ fun drawings(art: String): dynamic { fun hex(c: Long) = "#" + (c and 0xFFFFFF).t
 /** What the helper of a [Together] session is told, apart from the steps. */
 @JsExport
 fun helperSays(): dynamic = json("hello" to Say.HELLO.data(), "helper" to Say.HELPER.data(), "tap" to Say.TAP.data(), "yes" to Say.YES.data(), "no" to Say.NO.data(), "next" to Say.NEXT.data(), "listen" to Say.LISTEN.data(), "thanks" to Say.THANKS.data())
-/** The drawings a [Together] session points at. */
-@JsExport
-fun things(): Array<String> = Together.THINGS.map { it.first }.toTypedArray()
 /** What a learner can say to keep things going. */
 @JsExport
 fun rescue(): Array<Any?> = Together.RESCUE.data { it.data() }

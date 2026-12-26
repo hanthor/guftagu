@@ -370,7 +370,7 @@ const hush = () => { sound.stop(); voice.stop() }
 // ---- Practising with someone: one phone between the learner and a helper, who is told what to do in their own script, or by ear.
 function together() {
   const say = core.helperSays(), [time, to] = timed()
-  let none = web.togetherNone(), reads = web.settings().hindiFirst ? 'hi' : 'ur', ear = false, round = 0, seed, about, taps
+  let none = web.togetherNone(), reads = web.settings().hindiFirst ? 'hi' : 'ur', ear = false, listenOnly = web.settings().listenOnly, round = 0, seed, about, taps
   const written = (line, cls, tag = 'p') => h(tag, { class: cls, lang: LANG[reads], dir: reads === 'ur' ? 'rtl' : 'ltr' }, line[reads])
   const speakIt = line => voice.say('together', [line]), listen = line => voice.can() && button(say.listen[reads], () => speakIt(line), 'tonal', 'play')
   const helper = (...kids) => h('div', { class: 'panel soft helper' }, kids)
@@ -379,6 +379,7 @@ function together() {
     page({ title: tr('Practise with someone'), bottom: button(tr('Start'), () => to(start), 'main') },
       quiet('Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do.'),
       h('h2', {}, tr('How much do you know?')), h('div', { class: 'row' }, [[true, k('Nothing yet')], [false, k('Some words')]].map(([v, l]) => chip(tr(l), none === v, () => pick(() => { none = v })))),
+      h('div', { class: 'row' }, chip(tr('Listening-only start'), listenOnly, () => pick(() => { listenOnly = !listenOnly }))),
       h('h2', {}, tr('Your helper reads')), h('div', { class: 'row' }, [['hi', 'हिन्दी'], ['ur', 'اردو'], ...s.only ? [] : [['ro', 'Roman']]].map(([x, l]) => chip(l, reads === x && !ear, () => pick(() => { reads = x; ear = false }), LANG[x])),
         voice.can() && chip(tr('By ear (no reading)'), ear, () => pick(() => { ear = !ear; if (ear) speakIt(say.hello); else hush() }))),
       sends(), mute(), helper(written(say.hello), listen(say.hello)),
@@ -386,9 +387,17 @@ function together() {
   }
   function start() { seed = today() * 31 + round++; about = web.togetherAbout(seed); taps = ''; draw() }
   function draw() {
-    const now = web.together(about, seed, none, taps), step = now.step
+    const now = web.together(about, seed, none, listenOnly, taps), step = now.step
     if (!step) return end(now)
     const tap = c => to(() => { taps += c; draw() }), own = h('div', { class: 'part' }), meaning = h('div', { class: 'part' })
+    // By ear, everything written stays out of sight until someone asks for it.
+    const veiled = [], veil = el => { if (el) { el.classList.toggle('hide', ear); veiled.push(el) } return el }
+    let hidden = ear
+    const reveal = ear && button(tr('Show the words'), () => {
+      hidden = !hidden
+      for (const el of veiled) el.classList.toggle('hide', hidden)
+      reveal.textContent = tr(hidden ? 'Show the words' : 'Hide the words')
+    }, 'plain')
     // What they are to say themselves. Elsewhere the meaning waits until they ask, so that they listen first.
     if (step.part === 'MEET' || none && step.part === 'TALK') own.append(scripts(step.word))
     else meaning.append(button(tr(step.checked ? "I'm lost: what does it mean?" : 'What did they ask?'), () => meaning.replaceChildren(scripts(step.meaning)), 'plain'))
@@ -398,13 +407,13 @@ function together() {
     } }, picture(x))))
     page({ title: tr('Practise with someone'), progress: 100 * now.done / (now.done + now.left), bottom: step.checked
       ? [button(say.no[reads], () => tap('0'), 'edge'), button(say.yes[reads], () => tap('1'), 'main')] : button(say.next[reads], () => tap('1'), 'main') },
-      helper(written(say.helper, 'quiet'), written(step.helper, null, 'h2'), written(step.tip, 'quiet'), listen(step.helper), step.checked && written(say.tap, 'quiet')),
-      h('div', { class: 'panel' }, h('h2', {}, tr('You')), h('p', {}, step.learner), own, meaning, step.among.length ? among : step.picture && h('div', { class: 'front whole' }, picture(step.picture))),
-      none && [h('h2', {}, tr('You can always say')), core.rescue().map(l => scripts(l))], sends())
+      helper(veil(written(say.helper, 'quiet')), veil(written(step.helper, null, 'h2')), veil(written(step.tip, 'quiet')), listen(step.helper), step.checked && veil(written(say.tap, 'quiet')), reveal),
+      h('div', { class: 'panel' }, veil(h('h2', {}, tr('You'))), veil(h('p', {}, step.learner)), veil(own), veil(meaning), step.among.length ? among : step.picture && h('div', { class: 'front whole' }, picture(step.picture))),
+      none && veil(h('div', { class: 'part' }, h('h2', {}, tr('You can always say')), core.rescue().map(l => scripts(l)))), sends())
     if (ear) speakIt(step.helper)
   }
   function end(now) {
-    web.keepTogether(about, seed, none, taps)
+    web.keepTogether(about, seed, none, listenOnly, taps)
     const words = (title, l) => l.length > 0 && [h('h2', {}, tr(title)), l.map(w => h('div', { class: 'panel' }, scripts(w), speak(w)))]
     page({ title: tr('Practise with someone'), progress: 100, bottom: [link(tr('Finish'), '/', 'main'), button(tr('Another round'), () => to(start))] },
       h('h2', {}, tr('Well done, both of you.')), helper(written(say.thanks), listen(say.thanks)), words(k('To practise again'), now.notYet), words(k('You knew these'), now.knew))
@@ -529,6 +538,7 @@ async function story(id) {
   const { title } = c.card, answers = [], tools = share(title, mine), back = '/stories', whole = c.lines.map(l => l.line), [time, to] = timed(), top = { title, back, tools }
   function listen() {
     page({ ...top, progress: 5, bottom: button(tr('Now read it'), () => to(read), 'main') }, h('div', { class: 'front' + look(c.credit) }, picture(c.card.pic)), c.card.ur && h('p', { class: 'name', lang: 'ur', dir: 'rtl' }, c.card.ur), quiet(c.card.sub),
+      !web.settings().only && c.preview && h('details', { class: 'panel' }, h('summary', {}, tr('Before you listen')), h('p', {}, c.preview)),
       h('p', {}, tr("Listen first, without the text. Catch the gist; don't stop for every word.")), teller(id, whole, { label: k('Play the story') }), credit(c.credit))
   }
   function read() {

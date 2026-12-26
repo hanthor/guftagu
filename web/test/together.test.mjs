@@ -1,9 +1,9 @@
 // One phone between a learner and a helper who speaks the language. Build first: node build.mjs <packs>, or node build.mjs --few.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { SMALL, U, person, speaks, latin, large, begin } from './people.mjs'
+import { SMALL, U, person, speaks, latin, large, begin, IPHONE } from './people.mjs'
 
-const helper = p => p.locator('.helper > h2')
+const helper = p => p.locator('.helper > h2'), SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 /** Taps through a session to its end, saying "not yet" to the first thing that is checked. */
 async function session(p) {
   let missed = false
@@ -25,11 +25,28 @@ test('a learner and a helper go through a session on one phone, and the words ar
 })
 
 test('by ear, the helper hears what to say and needs to read nothing', async t => {
-  const p = await person(t); await speaks(p); await p.goto(U + '/together')
+  const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
+  await p.getByRole('link', { name: /^Practise with someone/ }).click(); await p.waitForURL('**/together')
   await p.tap1('By ear (no reading)'); await p.waitForFunction(() => window.said.length === 1)
-  await p.tap1('Start'); await helper(p).waitFor()
-  const heard = async () => { const line = await helper(p).innerText(); await p.waitForFunction(line => window.said.at(-1)?.[1] === line, line) }
-  await heard(); await p.locator('.bottom button').last().click(); await heard()
+  await p.tap1('Listening-only start'); await p.tap1('Start'); await p.getByRole('button', { name: 'Show the words' }).waitFor()
+  const heard = async () => { const line = await helper(p).textContent(); await p.waitForFunction(line => window.said.at(-1)?.[1] === line, line) }
+  await heard()
+  assert.equal(await helper(p).isVisible(), false, 'helper cue hidden by ear')
+  assert.equal(await p.getByRole('heading', { name: 'You', exact: true }).count(), 0, 'learner cue hidden by ear')
+  await p.tap1('Show the words'); await helper(p).waitFor(); await p.getByRole('heading', { name: 'You', exact: true }).waitFor()
+  await p.tap1('Hide the words'); await helper(p).waitFor({ state: 'hidden' })
+  await p.locator('.bottom button').last().click(); await heard()
+  await session(p); await p.getByRole('heading', { name: 'Well done, both of you.' }).waitFor()
+  assert.ok(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).finished.together > 0), 'together completion saved')
+})
+
+test('together mode has no Latin text in Hindi-only No English mode', async t => {
+  const p = await person(t, SCREEN); await p.goto(U)
+  await p.tap1('हिन्दी'); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
+  await p.goto(U + '/together'); await p.getByRole('button', { name: 'शुरू कीजिए' }).waitFor()
+  assert.deepEqual(await latin(p), [], 'together setup screen has no Latin')
+  await p.getByRole('button', { name: 'शुरू कीजिए' }).click(); await helper(p).waitFor()
+  assert.deepEqual(await latin(p), [], 'together active step has no Latin')
 })
 
 test('No English on a small screen with large text', async t => {
