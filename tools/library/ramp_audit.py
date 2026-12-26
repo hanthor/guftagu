@@ -27,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 ASSETS = os.path.join(ROOT, 'app/src/main/assets/languages/ur')
 
 SHARED_VOICES = {'order', 'khana', 'machhli', 'chulha', 'pani', 'pahaad', 'sehat'}
-DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat'}
+DIALOGUE_IDS = {'makaan', 'bazaar', 'train', 'doctor', 'mehmaan', 'dost', 'rukhsat', 'chai_shop', 'parichay', 'tyohar', 'upi_shop', 'cab_delivery', 'office_flat', 'karachi_chai', 'lahore_riksha'}
 PUNCT_DROP = set('۔،؟')
 
 SUBPHASES = ['1A', '1B', '2A', '2B', '2C', '3A', '3B', '3C', '4', '5', '6']
