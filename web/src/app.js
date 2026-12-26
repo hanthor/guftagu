@@ -666,7 +666,8 @@ async function strip(id) {
 }
 
 // ---- Nurturer Together mode with By ear (no reading) TTS (#199).
-function together() {
+async function together() {
+  const mine = here(); await voice.ready(); if (mine !== here()) return
   let byEar = false, none = false, listenOnly = web.settings().listenOnly
   const top = { title: tr('Practise with someone'), back: '/' }
   const speakLine = line => voice.say('together', [line], { whole: true })
@@ -674,6 +675,7 @@ function together() {
   function setup() {
     page(top,
       h('p', {}, tr('Share one screen with a helper who speaks the language.')),
+      mute() || sends(),
       h('section', { class: 'panel' },
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked } }), h('span', {}, h('b', {}, tr('Starting from zero')))),
@@ -700,13 +702,13 @@ function together() {
       else finish()
     }
     function show() {
-      const s = queue[0], done = total - queue.length, hideText = byEar && !reveal
+      const s = queue[0], done = total - queue.length, hideText = byEar && !reveal && voice.can()
       const helperBox = h('section', { class: 'panel soft' },
         h('h3', {}, tr('For the helper')),
         !hideText && scripts(s.helper),
         h('div', { class: 'row' },
           button(tr('Hear it again'), () => speakLine(s.helper), 'tonal', 'play'),
-          byEar && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; show() }, 'plain')))
+          byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; show() }, 'plain')))
       const grid = s.among.length > 0 && h('div', { class: 'whiches' }, s.among.map(id => h('div', { class: 'which' }, drawPic(id))))
       const learnerBox = !hideText && h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(s.learner))
       const bottom = s.checked
