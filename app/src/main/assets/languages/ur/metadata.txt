@@ -238,3 +238,16 @@ silent:wingit | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer
 silent:coffeerun | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
 silent:spring | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
 silent:bbb | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+deck:daily | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:kitchen | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:shopping | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:travel | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:health_care | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:work_tech | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:storytelling | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:verbs_flow | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:fillers | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:family_life | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:society | 4 | 4 | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:pak_daily | 3 | 3B | 2..4 | Pakistan,Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:hindi_daily | 3 | 3B | 0..2 | NorthIndia,Delhi,Shared | native_massaging_and_words_5 | solo_active | reviewed |

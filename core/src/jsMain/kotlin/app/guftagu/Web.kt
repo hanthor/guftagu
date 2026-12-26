@@ -74,6 +74,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun exportWordsCsv() = store.exportWordsCsv()
     fun streak() = store.streak()
     fun heard() = store.finished.keys.count { it.startsWith("clip:") }
+    fun hasMemory() = store.memory.isNotEmpty()
     fun finish(id: String, felt: String?, right: Int, asked: Int, plays: Int) { val how = Felt.entries.find { it.name == felt }; if (how == Felt.EASY || how == Felt.RIGHT) clips[id]?.let { c -> Lexicon.followed(store, content.common, c.segments.map { it.line }, if (how == Felt.EASY) 0.4f else 0.2f) }; store.finish("clip:$id"); store.rate(id, how, right, asked, plays) }
     fun time(seconds: Int) = store.addTime(seconds)
 
@@ -89,6 +90,12 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadSilentVideos(file: String) = content.silentVideos(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
+    fun hasPhrases() = content.decks.isNotEmpty()
+    fun loadPhrases(file: String) = content.decks(file)
+    fun hasTalks() = content.dialogues.isNotEmpty()
+    fun loadTalks(file: String) = content.dialogues(file)
+    fun hasLessons() = content.lessons.values.any { it.isNotEmpty() }
+    fun loadLessons(deva: String, script: String) = content.lessons(deva, script)
     fun hasShows() = content.shows.isNotEmpty()
     fun loadShows(file: String) = content.shows(file)
     private fun card(kind: String, id: String, title: String, ur: String, sub: String, more: String = "", pic: String = picture("$kind:$id")): dynamic = json("kind" to kind, "id" to id, "title" to tongue.say(title),
@@ -262,7 +269,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         return at.indices.toList().data { i -> json("from" to at[i].first, "to" to (at.getOrNull(i + 1)?.first ?: spoken.length + 1), "ur" to mark(ur.getOrNull(i)), "hi" to mark(hi.getOrNull(i)), "ro" to mark(ro.getOrNull(i))) } }
     private var toldCache: Pair<Int, Search>? = null
     private val told: Search get() {
-        val key = content.allStories.size * 31 + (if (set.feminine) 1 else 0)
+        val key = content.allStories.size * 31 + content.dialogues.size * 7 + (if (set.feminine) 1 else 0)
         toldCache?.takeIf { it.first == key }?.let { return it.second }
         return Search.own(content, set.feminine).also { toldCache = key to it }
     }
@@ -310,6 +317,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
     /** Whether there are lines made only of letters met, and whether they've been read today. */
     fun linesCard(script: String): dynamic { val lessons = lessonsIn(script)
+        if (lessons.isEmpty()) return json("ready" to false, "done" to (store.finished["lines:$script"] == store.day()))
         return json("ready" to (Reading.readable(content.phrases.values, lessons[0].script, Reading.met(lessons, store.finished)).size >= Reading.LINES), "done" to (store.finished["lines:$script"] == store.day())) }
     /** Whole lines to read aloud, in the learner's forms, each with what it's checked against in the other scripts. */
     fun wholeLines(script: String): dynamic { val lessons = lessonsIn(script); val s = lessons[0].script; val roman = set.romanFor(s)
@@ -366,7 +374,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         phase = set.phase, speakPhase = set.speakPhase, listenOnly = set.listenOnly, spectrum = set.effectiveSpectrum)
     fun recall(): Array<Any?> = due().data { json("key" to it.key, "isNew" to it.isNew) }
     /** How many cards to offer on the start page. None to a first-time visitor, who has not kept, recalled or heard anything. */
-    fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && store.memory.keys.none { it.substringBefore(':') in content.phrases }) 0 else due().size
+    fun recallDue(): Int = if (store.kept.isEmpty() && heard() == 0 && (content.phrases.isEmpty() || store.memory.keys.none { it.substringBefore(':') in content.phrases })) 0 else due().size
     private fun cardOf(key: String): Card? { val id = key.substringBeforeLast(':'); val mode = Mode.entries.find { it.tag == key.substringAfterLast(':') } ?: return null
         val phrase = (if (mode == Mode.WORD) store.kept[id]?.phrase else content.phrases[id]) ?: return null
         return Card(phrase, mode, key !in store.memory) }

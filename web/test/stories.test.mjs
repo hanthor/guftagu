@@ -39,7 +39,7 @@ test('a longer story opens from its link, with whose it is, and without a voice 
 })
 
 test('a conversation: hear, answer, compare, and once more as a woman', async t => {
-  const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.getByRole('link', { name: /^Conversations/ }).click(); await p.waitForURL('**/talks'); assert.equal(await p.locator('.tile').count(), 15); await p.shot('120-talks', true)
+  const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.getByRole('link', { name: /^Conversations/ }).click(); await p.waitForURL('**/talks'); await p.locator('a.card[href="/talk/mehmaan"]').waitFor(); assert.equal(await p.locator('.tile').count(), 15); await p.shot('120-talks', true)
   await p.getByRole('link', { name: /unexpected guest/ }).click(); await p.waitForURL('**/talk/mehmaan'); await p.waitForFunction(() => window.said.length === 1)
   assert.equal(await p.evaluate(() => window.said[0][2]), 0.75, 'Rizvi sahab is a man, and the voice is a woman\'s'); assert.equal(await p.locator('.panel .t').count(), 0, 'the words wait'); await p.shot('121-talk-hear', true)
   await p.tap1('Show the text'); await p.tap1("I've said it. Show replies"); await p.locator('button.reply').nth(2).waitFor(); assert.equal(await p.locator('button.reply').count(), 3); await p.shot('122-talk-replies', true)

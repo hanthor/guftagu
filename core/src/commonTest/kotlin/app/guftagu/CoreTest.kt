@@ -6,8 +6,8 @@ class CoreTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun contentIsComplete() {
-        assertEquals(13, content.decks.size)
-        assertEquals(230, content.decks.sumOf { it.phrases.size })
+        assertEquals(26, content.decks.size)
+        assertEquals(610, content.decks.sumOf { it.phrases.size })
         val ids = content.decks.flatMap { it.phrases }.map { it.id } + content.talkPhrases.values.flatten().map { it.id }
         assertEquals(ids.size, ids.toSet().size, "ids are unique")
         content.dialogues.forEach { d ->
