@@ -7,6 +7,7 @@
   harvest.py fetch <archive> | harvest.py survey found.tsv
   harvest.py fetch https://iv-release.objectstore.e2enetworks.net/dmu_release/v4_Urdu_train.tgz | harvest.py indicvoices - ...
   harvest.py common <common.txt> <pack.zip>...   the word list of Bengali packs, most frequent first
+  harvest.py language <out folder> <pack.zip>...   the folder of a recordings-only Bengali language, from Bengali packs
 
 Bengali recordings in IndicVoices need no model: their lines are in Bengali script, with the Devanagari left blank.
 With "-" the archive is read as a stream and only chosen recordings touch the disk, so size is no obstacle.
@@ -312,6 +313,28 @@ def common(out, packs):
     with open(out, 'w', encoding='utf8', newline='\n') as f: f.writelines(w + '\n' for w in sorted(count, key=lambda w: (-count[w], w)))
     print(out, len(count), 'words')
 
+def language(out, packs):
+    """Writes the folder of a recordings-only Bengali language from harvested packs. A dictionary/words.tsv already there is kept."""
+    places = collections.Counter(); said = []
+    for path in packs:
+        with zipfile.ZipFile(path) as z: lines = z.read('clips.txt').decode().splitlines()
+        places.update(l.split('|')[3].strip() for l in lines if l.startswith('#'))
+        texts = [l[1:].split('|')[2] for l in lines if l.startswith('=')]
+        if not all(map(bengali.ANY.search, texts)): sys.exit(f'{path} is not Bengali.')
+        said += texts
+    if not said: sys.exit('No Bengali words in these packs.')
+    name, source = CREDITS['indicvoices']
+    settings = ['name | Bengali', 'parts | recordings', 'scripts | beng', 'voices | bn-IN',
+                ' | '.join(['places'] + sorted(places, key=lambda p: (-places[p], p))),
+                f'recordings credit | {name}, CC BY 4.0. Shortened, cleaned of noise and compressed. | {source} | https://creativecommons.org/licenses/by/4.0/']
+    files = {'language.txt': ''.join(l + '\n' for l in settings), 'voices.txt': '', 'times.txt': '', 'pace.txt': '', 'doubts.txt': ''}
+    if not os.path.exists(f'{out}/dictionary/words.tsv'):
+        files['dictionary/words.tsv'] = '# word\tDevanagari (blank)\troman\tparts\tsame\tnear\n'
+    os.makedirs(f'{out}/dictionary', exist_ok=True)
+    for f, text in files.items():
+        with open(f'{out}/{f}', 'w', encoding='utf8', newline='\n') as o: o.write(text)
+    common(f'{out}/common.txt', packs)
+
 def fetch(url, at_once=4, chunk=32 << 20):
     """Copies a download to standard output in order, a few parts at a time, asking again for any part that drops."""
     def part(at, to):
@@ -418,6 +441,7 @@ def main():
         return collect(sys.argv[2], crowd=int(sys.argv[4]) if len(sys.argv) > 4 else 40)
     if sys.argv[1:2] == ['retext']: return retext(sys.argv[3:], devanagari.load(sys.argv[2]))
     if sys.argv[1:2] == ['common']: return common(sys.argv[2], sys.argv[3:])
+    if sys.argv[1:2] == ['language']: return language(sys.argv[2], sys.argv[3:])
     if sys.argv[1:2] == ['catalog']: return catalog(*sys.argv[2:5])
     ap = argparse.ArgumentParser(); add = ap.add_argument
     add('dataset', choices=list(CREDITS)); add('source'); add('--model', help='model from devanagari.py, for Urdu and Hindi recordings'); add('--pack', required=True); add('--title', required=True)
