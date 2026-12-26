@@ -82,6 +82,13 @@ class RecordingsOnlyScreensTest {
         absent("Phrases met", "A teacher who speaks", "I can already read", "Level, reading", "Reminders", "Hindi first", "Pratham")
     }
 
+    @Test fun `a level chosen from Progress takes the place of a stored phase`() = runComposeUiTest {
+        store.update { it.withPhase(6) }
+        open()
+        tap("Progress"); tap("Level"); tap("Just starting")
+        assertEquals(1, store.settings.effectivePhase)
+    }
+
     @Test fun `a level is given from Today and changed from Progress, with no course`() = runComposeUiTest {
         open()
         tap("How well do you speak now?")

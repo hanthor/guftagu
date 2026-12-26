@@ -155,7 +155,7 @@ private val LEANS = listOf(Triple("ur", "More Urdu", "Its words, and Nastaliq fi
 
 /** The answers to how well someone speaks. Choosing one also sets how much is new each day, unless they chose that themselves. */
 @Composable private fun Levels(s: Store) = LEVELS.forEachIndexed { i, (name, sub) ->
-    Pick(s.settings.level == i + 1, name, sub) { s.update { it.copy(level = i + 1, newPerDay = if (it.newPerDay in listOf(4, 8)) (if (i == 0) 4 else 8) else it.newPerDay) } }
+    Pick(s.settings.level == i + 1, name, sub) { s.update { it.withPhase(Phase.fromLegacyLevel(i + 1).number) } }
 }
 
 /** Without a course the other questions don't apply: only the level, and the place to hear most. */
