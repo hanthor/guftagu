@@ -28,7 +28,7 @@ class CoreTest {
         }
         content.decks.filter { it.id in setOf("poetry", "dohe") }.flatMap { it.phrases }.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
         assertEquals(12, content.topics.size)
-        assertEquals(listOf(12, 11), Script.entries.map { content.lessons.getValue(it).size })
+        assertEquals(listOf(15, 12), Script.entries.map { content.lessons.getValue(it).size })
     }
 
     @Test fun everyLineHasEachScriptAndResolvesGender() {
@@ -106,7 +106,7 @@ class CoreTest {
             assertTrue(Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, 8, today)
                 .none { it.isNew }, "queue is empty after finishing it")
             if (q.isEmpty()) store.finish("story:nawab")
-            if (d % 7 == 0) content.dialogues.getOrNull(d / 7)?.let { store.finish("talk:${it.id}") }
+            if (d % 6 == 0) content.dialogues.getOrNull(d / 6)?.let { store.finish("talk:${it.id}") }
             assertEquals(d + 1, store.streak())
             today++
         }

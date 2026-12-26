@@ -1,0 +1,214 @@
+# Unified content metadata manifest (single source of truth for Curriculum.kt and tools/library/ramp_audit.py).
+# Columns: key | phase | subphase | register | variety | archetype | modes | status | preview
+# - phase: 1..6, or 0 when dynamically computed from text/audio load (tale, dynamic deck, voice).
+# - subphase: 1A, 1B, 2A, 2B, 2C, 3A, 3B, 3C, 4, 5, 6, or empty when derived dynamically.
+# - register: min..max in 0..4 (0=Pure Hindi .. 4=Pure Urdu) or single digit N.
+# - variety: comma-separated tags (Shared, Lucknow, Pakistan, Delhi, Mumbai, Hyderabad, NorthIndia).
+# - archetype: canonical ID from tools/library/ramp_audit.py ARCHETYPES, or empty when derived dynamically.
+# - modes: comma-separated subset of solo_input, solo_active, nurturer_1phone, nurturer_2phone, ai_rehearsal, world_bridge.
+# - status: reviewed | native_checked | draft | external.
+# - preview: concise 1-sentence plot gist (no hour targets or fluency promises per Rule P1).
+
+# ---- Picture books (11)
+book:read | 1 | 1A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:count | 1 | 1A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:fire | 1 | 1A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:tall | 1 | 1A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:croc | 1 | 1A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:tom | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:fruit | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:tingi | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:goat | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:wax | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+book:hippo | 2 | 2A | 0..4 | Shared | visual_ci_input | solo_input,solo_active | reviewed |
+
+# ---- Solo everyday situation strips (12; nurturer_1phone is counted separately via Together.STRIPS)
+strip:guest | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:chai_stall | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:directions | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:bazaar | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:spill | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:borrow | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:auto | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:pharmacy | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:powercut | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:rain | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:wrong_order | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+strip:farewell | 2 | 2A | 0..4 | Shared | pragmatic_strips | solo_input | reviewed |
+
+# ---- Procedural routines (4)
+make:chai | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:nimbu | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:pack | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+make:morning | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+
+# ---- Short stories (9)
+story:nawab | 3 | 3B | 2..4 | Lucknow | host_stories_3b | solo_input | reviewed | Two polite nawabs keep insisting the other board the train first until it leaves without them.
+story:barish | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | During a hot power cut, the first monsoon shower arrives and neighbours gather for pakoras.
+story:chaay | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | Years after a tea-seller never billed a poor student, the student returns as a doctor to settle up.
+story:bhool | 3 | 3B | 2..4 | Lucknow | host_stories_3b | solo_input | reviewed | Visitors skip a guide inside Lucknow's famous labyrinth and end up helped out by a laughing child.
+story:khat | 3 | 3B | 2..4 | Lucknow,Pakistan | host_stories_3b | solo_input | reviewed | A son writes home from a new job in Urdu, saying he misses his mother's cooking and hopes to visit on Eid.
+story:zaban | 3 | 3B | 0..4 | Shared,Lucknow | host_stories_3b | solo_input | reviewed | A short reflection on how everyday Hindi and Urdu share one street voice and diverge only in formal speech.
+story:banaras | 3 | 3B | 0..2 | NorthIndia,Delhi | host_stories_3b | solo_input | reviewed | Before sunrise, temple bells, boats, and clay-cup chai quietly wake up the ghats of Banaras.
+story:patr | 3 | 3B | 0..2 | NorthIndia,Delhi | host_stories_3b | solo_input | reviewed | A daughter writes a Hindi postcard home from her new office, missing her mother's parathas before Diwali.
+story:birbal | 3 | 3B | 0..2 | NorthIndia,Shared | host_stories_3b | solo_input | reviewed | When Akbar refuses to pay a man for standing in cold water, Birbal cooks khichdi high above a fire to prove a point.
+
+# ---- Longer stories & fables (25; phase/subphase/archetype computed dynamically from load)
+tale:haircut | 0 | | 0..4 | Shared | | solo_input | reviewed | Sringeri Srinivas asks everyone in the village to cut his long hair on haircut day, until a roar solves it for him.
+tale:kitaben | 0 | | 0..4 | Shared | | solo_input | reviewed | Grandpa gives two siblings money for books, and they excitedly hunt through a shop before reading together.
+tale:shadi | 0 | | 0..4 | Shared | | solo_input | reviewed | A big family rushes to catch the train to an uncle's wedding, wondering if everyone will make it aboard in time.
+tale:ainak | 0 | | 0..4 | Shared | | solo_input | reviewed | A child retraces Nani's busy day around the house to solve the mystery of her missing glasses.
+tale:kabadi | 0 | | 0..4 | Shared | | solo_input | reviewed | Cheenu helps his father on the scrap cart and discovers something special that keeps him happily engrossed till dinner.
+tale:tara | 0 | | 0..4 | Shared | | solo_input | reviewed | Traveling alone on a slow train, young photographer Tara captures moments along the way while dreaming of home.
+tale:jasoos | 0 | | 0..4 | Shared | | solo_input | reviewed | Armed with a magnifying glass, Kaushik investigates clues in the rain and ends up with a gentler new dream.
+tale:didi | 0 | | 0..4 | Shared | | solo_input | reviewed | Children living near a city rubbish field miss their visiting teacher until she returns to share colourful books.
+tale:thoda | 0 | | 0..4 | Shared | | solo_input | reviewed | A shivering wolf begs two rabbits to let him warm up a little more at a time until they finally outwit him and mend their door.
+tale:bazaar | 0 | | 0..4 | Shared | | solo_input | reviewed | On her birthday errand for half a kilo of semolina, Samira gets enchanted by colourful sights along the way.
+tale:moonchh | 0 | | 0..4 | Shared | | solo_input | reviewed | Little Anu studies all kinds of moustaches on her Papa and decides which soft white one is the very best.
+tale:chitthi | 0 | | 0..4 | Shared | | solo_input | reviewed | While delivering Grandpa's postcard, Ritu stops at neighbour after neighbour as each adds one more request.
+tale:lunch | 0 | | 0..4 | Shared | | solo_input | reviewed | Samira dislikes her lunch box at first, until chatting with classmates and a crow makes her appreciate her parathas.
+tale:balla | 0 | | 0..4 | Shared | | solo_input | reviewed | In a Kashmiri cricket-bat workshop, Rahmaan chacha searches furiously for his best missing bat with a surprising twist.
+tale:raza | 0 | | 0..4 | Shared | | solo_input | reviewed | A tailor's clever son visits Emperor Akbar's palace and comes up with a bold idea involving the royal turban.
+tale:kachhua | 0 | | 0..4 | Shared | | solo_input | reviewed | Two geese carry a tortoise through the air on a stick, warning him to keep quiet on the journey.
+tale:kuan | 0 | | 0..4 | Shared | | solo_input | reviewed | A clever hare arrives late to a lion's dinner and tricks him into fighting his own reflection inside a well.
+tale:khoonti | 0 | | 0..4 | Shared | | solo_input | reviewed | A meddling monkey copies a carpenter's work with tools and learns why a job belongs to the one who knows it.
+tale:bagla | 0 | | 0..4 | Shared | | solo_input | reviewed | An old crane offers to carry pond fish to safety, only to quietly eat them on a hilltop until the trick is exposed.
+tale:mendhak | 0 | | 0..4 | Shared | | solo_input | reviewed | A frog lays a fish trail to lead a mongoose against a snake, only to invite a new danger right to her home.
+tale:oont | 0 | | 0..4 | Shared | | solo_input | reviewed | A lost camel trusts a lion king's promise of safety while three sly servants scheme to break it.
+tale:chaal | 0 | | 0..4 | Shared | | solo_input | reviewed | A crow tries to imitate the walk of a partridge and a goose until he forgets how to walk like himself.
+tale:gauraiya | 0 | | 0..4 | Shared | | solo_input | reviewed | Two clever sparrows outsmart a snake threatening their nest in an old roof by using wit instead of strength.
+tale:munni | 0 | | 0..4 | Shared | | solo_input | reviewed | Munni the sparrow sends a vain crow on a long chain of errands to wash his beak before he can touch her eggs.
+tale:khargosh | 0 | | 0..4 | Shared | | solo_input | reviewed | After their famous race, the hare and the tortoise team up on a tough errand across thorns and rivers and finish early.
+
+# ---- Dialogues (15)
+talk:chai_shop | 2 | 2C | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
+talk:parichay | 2 | 2C | 0..2 | Shared,Delhi | role_plays_3a | solo_active | reviewed |
+talk:upi_shop | 2 | 2C | 0..4 | Shared,Delhi,Mumbai | role_plays_3a | solo_active | reviewed |
+talk:karachi_chai | 2 | 2C | 2..4 | Pakistan | role_plays_3a | solo_active | reviewed |
+talk:makaan | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
+talk:bazaar | 3 | 3A | 0..4 | Lucknow,Shared | role_plays_3a | solo_active | reviewed |
+talk:train | 3 | 3A | 0..4 | Lucknow,Shared | role_plays_3a | solo_active | reviewed |
+talk:doctor | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
+talk:cab_delivery | 3 | 3A | 0..4 | Shared,Delhi,Mumbai | role_plays_3a | solo_active | reviewed |
+talk:office_flat | 3 | 3A | 0..4 | Shared,Delhi,Mumbai | role_plays_3a | solo_active | reviewed |
+talk:lahore_riksha | 3 | 3A | 2..4 | Pakistan | role_plays_3a | solo_active | reviewed |
+talk:mehmaan | 4 | 4 | 2..4 | Lucknow | role_plays_3a | solo_active | reviewed |
+talk:dost | 4 | 4 | 0..4 | Shared | role_plays_3a | solo_active | reviewed |
+talk:rukhsat | 4 | 4 | 2..4 | Lucknow | role_plays_3a | solo_active | reviewed |
+talk:tyohar | 4 | 4 | 0..2 | Shared,NorthIndia | role_plays_3a | solo_active | reviewed |
+
+# ---- Phrase decks (13; phase=0 decks compute per-phrase phase dynamically from word rank)
+deck:survival | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:tehzeeb | 0 | | 2..4 | Lucknow | native_massaging_and_words_5 | solo_active | reviewed |
+deck:shishtachar | 0 | | 0..2 | Shared,NorthIndia | native_massaging_and_words_5 | solo_active | reviewed |
+deck:connect | 0 | | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:grammar | 0 | | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:feelings | 0 | | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:shehar | 0 | | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:opinion | 0 | | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:idioms | 4 | 4 | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:register | 5 | 5 | 3..4 | Lucknow,Pakistan | cultural_talk_and_reading_5 | solo_active | reviewed |
+deck:poetry | 5 | 5 | 3..4 | Lucknow,Pakistan | cultural_talk_and_reading_5 | solo_active | reviewed |
+deck:hindi_register | 5 | 5 | 0..1 | NorthIndia,Delhi | cultural_talk_and_reading_5 | solo_active | reviewed |
+deck:dohe | 5 | 5 | 0..1 | NorthIndia,Delhi | cultural_talk_and_reading_5 | solo_active | reviewed |
+
+# ---- Real speech sets (20)
+real:talk:greet | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:on | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:again | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:you | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:wait | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:no | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:talk:end | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:form:ne | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:need | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:can | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:do | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:used | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:if | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:hum | 3 | 3A | 0..4 | Lucknow,NorthIndia | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:say:river | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:shop | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:cumin | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:thunder | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:daal | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+real:say:yard | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
+
+# ---- Speaking topics (12)
+topic:0 | 3 | 3C | 0..4 | Lucknow,Shared | expository_and_speed_3c | solo_active | reviewed |
+topic:1 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:2 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
+topic:3 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:4 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:5 | 4 | 4 | 0..4 | Lucknow,Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:6 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
+topic:7 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:8 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:9 | 4 | 4 | 0..4 | Shared | observation_and_holes_4 | solo_active | reviewed |
+topic:10 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
+topic:11 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
+
+# ---- External shows and podcasts (24)
+show:storyjam | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:qissa | 4 | 4 | 2..4 | Lucknow | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:taxi | 4 | 4 | 0..4 | Mumbai | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:hyderabadi | 4 | 4 | 2..4 | Hyderabad | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:qalai | 4 | 4 | 0..4 | Delhi | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:neelesh | 4 | 4 | 0..2 | NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:veena | 4 | 4 | 0..2 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:sitaar | 4 | 4 | 2..4 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:karachi | 5 | 5 | 2..4 | Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:jyoti | 5 | 5 | 0..4 | Delhi | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:nawab | 5 | 5 | 3..4 | Lucknow | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:urdunama | 5 | 5 | 3..4 | Lucknow,Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:duniya | 5 | 5 | 0..2 | Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:dinbhar | 5 | 5 | 0..2 | Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:puliyabaazi | 5 | 5 | 0..2 | Shared,Delhi,Mumbai | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:malhar | 5 | 5 | 0..2 | Shared,NorthIndia | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:khayal | 5 | 5 | 2..4 | Shared,NorthIndia | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:humtv | 6 | 6 | 0..4 | Pakistan | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:vivechana | 6 | 6 | 0..2 | Delhi,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:urdubagh | 6 | 6 | 3..4 | Lucknow,Pakistan | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:teacher | 6 | 6 | 0..4 | NorthIndia,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:lyricist | 6 | 6 | 0..4 | Mumbai,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:shabana | 6 | 6 | 0..4 | Mumbai,Lucknow | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+show:kahanisuno | 6 | 6 | 0..2 | NorthIndia,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
+
+# ---- Course units (13)
+unit:food | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_input,solo_active | reviewed |
+unit:city | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_input,solo_active | reviewed |
+unit:home | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_input,solo_active | reviewed |
+unit:welcome | 3 | 3A | 0..4 | Lucknow,Shared | role_plays_3a | solo_input,solo_active | reviewed |
+unit:bazaar | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_input,solo_active | reviewed |
+unit:health | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_input,solo_active | reviewed |
+unit:tale | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_input,solo_active | reviewed |
+unit:nature | 3 | 3A | 0..4 | Shared | role_plays_3a | solo_input,solo_active | reviewed |
+unit:friends | 4 | 4 | 0..4 | Shared | life_story_conversations_4 | solo_input,solo_active | reviewed |
+unit:opinion | 4 | 4 | 0..4 | Shared | life_story_conversations_4 | solo_input,solo_active | reviewed |
+unit:language | 4 | 4 | 0..4 | Shared | life_story_conversations_4 | solo_input,solo_active | reviewed |
+unit:farewell | 4 | 4 | 0..4 | Shared | life_story_conversations_4 | solo_input,solo_active | reviewed |
+unit:calls | 5 | 5 | 0..4 | Shared | native_massaging_and_words_5 | solo_input | reviewed |
+
+# ---- Built-in checked voices (14; phase/subphase/archetype computed dynamically from load/pace/roles)
+voice:order | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:khana | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:machhli | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:chulha | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:pani | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:sehat | 0 | | 2 | Shared | | solo_input | native_checked |
+voice:pahaad | 0 | | 2 | Mumbai | | solo_input | native_checked |
+voice:dar | 0 | | 3 | Mumbai | | solo_input | native_checked |
+voice:chadhna | 0 | | 3 | Mumbai | | solo_input | native_checked |
+voice:cinema | 0 | | 3 | Lucknow | | solo_input | native_checked |
+voice:dastkari | 0 | | 3 | Lucknow | | solo_input | native_checked |
+voice:shumal | 0 | | 3 | Shared | | solo_input | native_checked |
+voice:salan | 0 | | 3 | Shared | | solo_input | native_checked |
+voice:mol | 0 | | 3 | Shared | | solo_input | native_checked |
+
+# ---- Phonemic acuity contrast packs (6)
+phoneme:retro_dental | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:voiceless_asp | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:voiced_asp | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
+phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |

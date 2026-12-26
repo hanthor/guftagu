@@ -47,6 +47,7 @@ def test_subphase_and_mode_matrices():
     assert data['by_subphase']['2B']['watch'] == 17
     assert data['by_subphase']['3B']['watch'] == 11
     assert data['by_subphase']['1A']['books'] == 5
+    assert data['by_subphase']['1B']['phonemes'] == 6
     assert data['by_subphase']['2A']['strips'] == 12
     assert data['by_subphase']['2A']['strips_solo'] == 12
     assert data['summary']['rounds_count'] == 61
@@ -69,6 +70,8 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['dirty_dozen']['item_count'] == 19
     assert by_id['tpr_listen_do']['item_count'] == 14
     assert by_id['pragmatic_strips']['item_count'] == 24
+    assert by_id['phonemic_acuity']['status'] == 'built'
+    assert by_id['phonemic_acuity']['item_count'] == 6
 
 
 def test_automated_lints_catch_real_gaps_with_zero_hard_errors():
@@ -147,6 +150,29 @@ def test_cli_modes_run_cleanly():
     proc_json = subprocess.run([sys.executable, script, '--json'], capture_output=True, text=True)
     assert proc_json.returncode == 0
     parsed = json.loads(proc_json.stdout)
-    for key in ('by_phase', 'by_register', 'voices', 'units', 'catalog', 'archetypes', 'lints'):
+    for key in ('by_phase', 'by_register', 'voices', 'units', 'catalog', 'archetypes', 'lints', 'metadata'):
         assert key in parsed
+
+
+def test_metadata_manifest_single_source_of_truth():
+    data = ramp_audit.audit()
+    md = data['metadata']
+    assert md['entries'] == 178
+    assert md['stories_total'] == 34
+    assert md['stories_with_preview'] == 34
+    assert 'Pakistan' in md['by_variety']
+    assert 'Lucknow' in md['by_variety']
+
+    lints = data['lints']
+    assert not any(l['code'] == 'L15_METADATA_COVERAGE' for l in lints), [l for l in lints if l['code'] == 'L15_METADATA_COVERAGE']
+    assert not any(l['code'] == 'L08_PHASE3_SHARED_STORY_GAP' and l['item'] == 'host_stories_3b' for l in lints)
+
+    _, entries, errors = ramp_audit.parse_metadata()
+    assert errors == []
+    assert entries['talk:karachi_chai']['phase'] == 2
+    assert entries['talk:karachi_chai']['register'] == range(2, 5)
+    assert entries['talk:lahore_riksha']['phase'] == 3
+    assert entries['talk:lahore_riksha']['register'] == range(2, 5)
+    assert entries['talk:upi_shop']['phase'] == 2
+    assert entries['talk:upi_shop']['register'] == range(0, 5)
 

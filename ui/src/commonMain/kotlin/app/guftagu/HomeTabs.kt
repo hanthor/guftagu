@@ -250,6 +250,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                 task(m.label, stepName, "Everyday routine in short steps", "Learn the steps by doing, before speaking.")
             }
             Act.STRIP -> c.strips.find { it.id == id }?.let { task("Everyday situations", it.title, "Four pictures, listened to by ear before seeing the words", "Listen first, put the four pictures in order, then read along.") }
+            Act.PHONEMES -> c.phonemes.find { it.id == id }?.let { task("Train your ear", it.title, it.cue, "Hear two sounds, sort them, and match them by ear.") }
             Act.REAL -> when {
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
                 i.key.startsWith("form:") -> c.real.forms.find { it.id == id }?.let { task("Ten real lines", env.gist(it.title), "One form in real speech", "Hear one form in lines people really said, then tell something with it") }
@@ -333,7 +334,12 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         val hi = set.hindiFirst
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr(if (hi) "Namaste!" else "Aadaab!"), style = MaterialTheme.typography.headlineMedium)
+                val greet = when {
+                    env.settings.place == "Pakistan" -> "Assalaam-o-Alaikum!"
+                    hi -> "Namaste!"
+                    else -> "Aadaab!"
+                }
+                Text(tr(greet), style = MaterialTheme.typography.headlineMedium)
                 val n = s.streak()
                 Quiet(when { n == 0 -> "Fifteen minutes today is plenty."; n == 1 -> "1 day in a row"; else -> tr("%d days in a row", n) })
             }
@@ -532,6 +538,16 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 }
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
+                Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Variety.entries.forEach { v ->
+                        FilterChip(
+                            selected = s.settings.place.equals(v.place, ignoreCase = true),
+                            onClick = { s.update { it.copy(place = v.place) }; env.speaker.choose() },
+                            label = { Text(tr(v.label)) },
+                        )
+                    }
+                }
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
@@ -557,9 +573,10 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         Panel {
             Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
             Quiet("Your progress is kept on this phone, and in the phone's own backup if that's on.")
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
                 OutlinedButton({ open() }) { Text(tr("Restore")) }
+                if (s.kept.isNotEmpty()) OutlinedButton({ env.phone.share(s.exportWordsCsv()) }) { Text(tr("Export words")) }
             }
         }
         message?.let { Quiet(it) }
@@ -633,11 +650,15 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
+                message = runCatching { s.merge(json) }.fold({ "Backup merged." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                pending = null
+            }) { Text(tr("Merge")) }
+            TextButton({
                 message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },
-            text = { Text(tr("Everything on this phone will be replaced by the backup.")) })
+            text = { Text(tr("Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone.")) })
     }
 }
 

@@ -99,7 +99,7 @@ private val ROOMS = listOf(
             @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
             // Beginners need them first; the others still find them at the end.
             val early = s.settings.effectivePhase <= 2
-            if (early) { Books(env, open); StripsEntry(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
+            if (early) { Books(env, open); StripsEntry(env, open); PhonemesEntry(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
             shelf(env.content.stories) { tr(it.sub) }
             Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
@@ -107,7 +107,7 @@ private val ROOMS = listOf(
             Text(tr("Old tales, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.")
             shelf(env.content.fables) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
-            if (!early) { Books(env, open); StripsEntry(env, open) }
+            if (!early) { Books(env, open); StripsEntry(env, open); PhonemesEntry(env, open) }
         }
         "phrases" -> Tiles(env.content.decks) { d, m ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
@@ -118,10 +118,14 @@ private val ROOMS = listOf(
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             WatchEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
+            val place = s.settings.place
             listOf(4, 5, 6).forEach { ph ->
                 val p = Phase.of(ph)
-                val group = env.content.shows.filter { Curriculum.showPhase(it.id) == ph }
-                    .sortedBy { if (spec in Curriculum.showRegister(it.id)) 0 else 1 }
+                val group = env.content.shows.filter { Curriculum.showPhase(it.id, env.content.metadata) == ph }
+                    .sortedWith(compareBy(
+                        { if (Curriculum.varietyMatch("show", it.id, place, env.content.metadata)) 0 else 1 },
+                        { if (spec in Curriculum.showRegister(it.id, env.content.metadata)) 0 else 1 },
+                    ))
                 if (group.isNotEmpty()) {
                     Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                     group.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }

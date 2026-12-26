@@ -183,3 +183,84 @@
 + اب آگیا دیجیے، اگلی بار ہمارے گھر ضرور آئیے گا۔ شبھ راتری، نمستے! | अब आज्ञा दीजिए, अगली बार हमारे घर ज़रूर आइएगा। शुभ रात्रि, नमस्ते! | ab aagya deejiye, agli baar hamaare ghar zaroor aaiyega. shubh raatri, namaste! | Please give me leave now; next time do visit our home. Good night, namaste! | Formal Hindi farewell mirroring ijaazat deejiye and shab-ba-khair.
 ~ اب {چلتا/چلتی} ہوں، آپ بھی ہمارے گھر آئیے گا۔ | अब {चलता/चलती} हूँ, आप भी हमारे घर आइएगा। | ab {chalta/chalti} hoon, aap bhi hamaare ghar aaiyega. | I'll get going now, do come to our home too. | Warm, respectful everyday goodbye.
 - ٹھیک ہے، میں جا {رہا/رہی} ہوں۔ | ठीक है, मैं जा {रहा/रही} हूँ। | theek hai, main ja {raha/rahi} hoon. | Okay, I'm leaving. | Too abrupt for generous hosts.
+# upi_shop | Paying by UPI at a shop | آن لائن پیمنٹ | Paying for snacks and tea by QR scan at a corner shop. | man
+> یہ لیجیے بھیا، ایک چائے اور دو سموسے۔ کل پچاس روپے ہوئے۔ | ये लीजिए भैया, एक चाय और दो समोसे। कुल पचास रुपये हुए। | ye leejiye bhaiya, ek chaai aur do samose. kul pachaas rupaye hue. | Here you go, one chai and two samosas. That's fifty rupees total.
+? Offer to pay by UPI / QR scan and ask if they take it.
++ بھیا، یو پی آئی کر دوں؟ کیو آر کوڈ کہاں ہے؟ | भैया, यूपीआई कर दूँ? क्यूआर कोड कहाँ है? | bhaiya, UPI kar doon? QR code kahaan hai? | Brother, can I pay by UPI? Where's the QR code? | The standard everyday way to ask for QR payment across India.
+~ آن لائن پیمنٹ چلے گا؟ | ऑनलाइन पेमेंट चलेगा? | online payment chalega? | Will online payment work? | Completely natural and quick.
+- میرے پاس پچاس روپے کیش نہیں ہیں۔ | मेरे पास पचास रुपये कैश नहीं हैं। | mere paas pachaas rupaye cash nahin hain. | I don't have fifty rupees in cash. | Leaves the shopkeeper guessing how you want to pay.
+> ہاں جی، سامنے لگا ہے، اسکین کر دیجیے۔ | हाँ जी, सामने लगा है, स्कैन कर दीजिए। | haan ji, saamne laga hai, scan kar deejiye. | Yes, it's right in front, go ahead and scan.
+? Confirm you sent the payment and ask them to check if it arrived.
++ جی بھیا، پیمنٹ کر دیا، دیکھیے آ گیا کیا؟ | जी भैया, पेमेंट कर दिया, देखिए आ गया क्या? | ji bhaiya, payment kar diya, dekhiye aa gaya kya? | Done, I've paid—please check if it came through? | Polite, everyday confirmation after scanning.
+~ پچاس روپے بھیج دیے ہیں۔ | पचास रुपये भेज दिए हैं। | pachaas rupaye bhej diye hain. | I've sent fifty rupees. | Clear and polite.
+- ہو گیا، میں جا {رہا/رہی} ہوں۔ | हो गया, मैं जा {रहा/रही} हूँ। | ho gaya, main ja {raha/rahi} hoon. | Done, I'm leaving. | Good habit is to let the shopkeeper confirm the alert first.
+> ہاں جی، آ گیا۔ شکریہ! | हाँ जी, आ गया। शुक्रिया! | haan ji, aa gaya. shukriya! | Yes, received. Thanks!
+? Thank him warmly and say goodbye.
++ شکریہ بھیا، چلتے ہیں۔ | शुक्रिया भैया, चलते हैं। | shukriya bhaiya, chalte hain. | Thanks brother, see you. | Warm, everyday street closing.
+~ ٹھیک ہے، نمستے! | ठीक है, नमस्ते! | theek hai, namaste! | All right, namaste! | Polite and natural.
+- اچھا۔ | अच्छा। | achha. | Okay. | A bit too terse.
+# cab_delivery | Guiding a cab or delivery rider | لوکیشن اور راستہ | On the phone with a cab or delivery rider trying to find your gate. | man
+> ہیلو سر، میں آپ کی بلڈنگ کے پاس ہوں۔ کون سا گیٹ ہے؟ | हैलो सर, मैं आपकी बिल्डिंग के पास हूँ। कौन सा गेट है? | hello sir, main aapki building ke paas hoon. kaun sa gate hai? | Hello sir, I'm near your building. Which gate is it?
+? Tell him you sent the location and ask him to take a left from the main gate.
++ بھیا، لوکیشن بھیجی ہے۔ مین گیٹ سے لیفٹ لے لیجیے، سیدھے آگے پارکنگ ہے۔ | भैया, लोकेशन भेजी है। मेन गेट से लेफ़्ट ले लीजिए, सीधे आगे पार्किंग है। | bhaiya, location bheji hai. main gate se left le leejiye, seedhe aage parking hai. | Brother, I sent the location. Take a left from the main gate, parking is straight ahead. | Using simple landmarks and left/right works everywhere in urban India.
+~ مین گیٹ کے اندر آ جائیے۔ | मेन गेट के अंदर आ जाइए। | main gate ke andar aa jaaiye. | Please come inside the main gate. | Clear, though adding a landmark helps more.
+- آپ غلط جگہ آ گئے ہیں۔ | आप ग़लत जगह आ गए हैं। | aap ghalat jagah aa gaye hain. | You came to the wrong place. | Unhelpful without saying where to turn.
+> ٹھیک ہے سر، میں دو منٹ میں پہنچ رہا ہوں۔ | ठीक है सर, मैं दो मिनट में पहुँच रहा हूँ। | theek hai sir, main do minute mein pahunch raha hoon. | Okay sir, I'll be there in two minutes.
+? Say you're coming right down and ask him to call at the gate.
++ ٹھیک ہے، میں نیچے آ {رہا/رہی} ہوں۔ گیٹ پر پہنچ کر کال کر دیجیے گا۔ | ठीक है, मैं नीचे आ {रहा/रही} हूँ। गेट पर पहुँचकर कॉल कर दीजिएगा। | theek hai, main neeche aa {raha/rahi} hoon. gate par pahunch kar call kar deejiyega. | Okay, I'm coming down. Please call when you reach the gate. | Natural polite future imperative with -iyega.
+~ اچھا، جلدی آئیے۔ | अच्छा, जल्दी आइए। | achha, jaldi aaiye. | Okay, come quickly. | Sounds slightly impatient.
+- دو منٹ زیادہ ہیں۔ | दो मिनट ज़्यादा हैं। | do minute zyaada hain. | Two minutes is too long. | Unnecessarily sharp.
+> جی سر، میں گیٹ پر پہنچ گیا ہوں، سفید کار ہے۔ | जी सर, मैं गेट पर पहुँच गया हूँ, सफ़ेद कार है। | ji sir, main gate par pahunch gaya hoon, safed car hai. | Yes sir, I've reached the gate, it's a white car.
+? Thank him and say you're stepping out right now.
++ جی بھیا، شکریہ، بس ابھی باہر نکل {رہا/رہی} ہوں۔ | जी भैया, शुक्रिया, बस अभी बाहर निकल {रहा/रही} हूँ। | ji bhaiya, shukriya, bas abhi baahar nikal {raha/rahi} hoon. | Thanks brother, I'm stepping outside right now. | Warm, reassuring closing as you head out.
+~ ٹھیک ہے، آ {رہا/رہی} ہوں۔ | ठीक है, आ {रहा/रही} हूँ। | theek hai, aa {raha/rahi} hoon. | Okay, coming. | Fine and clear.
+- رکیے۔ | रुकिए। | rukiye. | Wait. | Abrupt without saying you're on your way.
+# office_flat | Catching up with a colleague or flatmate | آفس اور گھر | Casual break-time chat about work, traffic, and evening plans. | woman
+> ارے، آج تو بڑی ٹریفک تھی! تم کب پہنچے؟ | अरे, आज तो बड़ी ट्रैफ़िक थी! तुम कब पहुँचे? | are, aaj to badi traffic thi! tum kab pahunche? | Hey, traffic was terrible today! When did you get in?
+? Say you just arrived too and ask how their meeting went.
++ بس ابھی پانچ منٹ پہلے {پہنچا/پہنچی} ہوں۔ تمہاری میٹنگ کیسی رہی؟ | बस अभी पाँच मिनट पहले {पहुँचा/पहुँची} हूँ। तुम्हारी मीटिंग कैसी रही? | bas abhi paanch minute pehle {pahuncha/pahunchi} hoon. tumhaari meeting kaisi rahi? | I just got here five minutes ago. How did your meeting go? | Natural tum register for colleagues and flatmates of your age.
+~ میں تھوڑی دیر پہلے {آیا/آئی}۔ | मैं थोड़ी देर पहले {आया/आई}। | main thodi der pehle {aaya/aayi}. | I got here a little while ago. | Fine, though returning a question keeps the chat warm.
+- میں آپ سے بات نہیں کرنا {چاہتا/چاہتی}۔ | मैं आपसे बात नहीं करना {चाहता/चाहती}। | main aapse baat nahin karna {chahta/chahti}. | I don't want to talk to you. | Unfriendly, and switches suddenly to aap.
+> ٹھیک ہی تھی، بس آج شام کو فری ہوں۔ چائے پینے چلیں؟ | ठीक ही थी, बस आज शाम को फ़्री हूँ। चाय पीने चलें? | theek hi thi, bas aaj shaam ko free hoon. chaai peene chalen? | It went okay, and I'm free this evening. Want to grab chai?
+? Accept happily and suggest a time around six.
++ ہاں بالکل! چلو چھ بجے کے آس پاس ملتے ہیں۔ | हाँ बिल्कुल! चलो छह बजे के आसपास मिलते हैं। | haan bilkul! chalo chhah baje ke aas-paas milte hain. | Yes definitely! Let's meet around six o'clock. | Friendly, relaxed everyday urban Hindustani.
+~ ٹھیک ہے، شام کو دیکھتے ہیں۔ | ठीक है, शाम को देखते हैं। | theek hai, shaam ko dekhte hain. | Okay, let's see in the evening. | Polite but non-committal.
+- مجھے وقت نہیں ہے۔ | मुझे वक़्त नहीं है। | mujhe waqt nahin hai. | I don't have time. | Blunt without offering another day.
+> ٹھیک ہے، پھر نیچے چائے کی دکان پر ملتے ہیں۔ | ठीक है, फिर नीचे चाय की दुकान पर मिलते हैं। | theek hai, phir neeche chaai ki dukaan par milte hain. | Great, let's meet at the chai stall downstairs then.
+? Confirm warmly and say see you there.
++ چلو ڈن! پانچ بج کر پچپن پر نکلوں {گا/گی}، وہیں ملتے ہیں۔ | चलो डन! पाँच बजकर पचपन पर निकलूँ {गा/गी}, वहीं मिलते हैं। | chalo done! paanch baj kar pachpan par nikloon {ga/gi}, wahin milte hain. | Done! I'll head out at 5:55, see you there. | Everyday urban Hinglish closing ("chalo done!").
+~ ٹھیک ہے، ملتے ہیں۔ | ठीक है, मिलते हैं। | theek hai, milte hain. | Okay, see you. | Simple and friendly.
+- میں نہیں آ {سکتا/سکتی}۔ | मैं नहीं आ {सकता/सकती}। | main nahin aa {sakta/sakti}. | I can't come. | Contradicts having just accepted!
+# karachi_chai | Chai at a Karachi hotel | کراچی کا چائے ہوٹل | Ordering dusk-time chai and paratha at a neighbourhood chai dhaaba in Karachi. | man
+> السلام علیکم بھائی، جی بتائیے کیا لائیں؟ | अस्सलाम-ओ-अलैकुम भाई, जी बताइए क्या लाएँ? | assalaam-o-alaikum bhai, ji bataaiye kya laayein? | Peace be upon you brother, tell me what to bring?
+? Return the greeting and order one doodh-patti chai.
++ وعلیکم السلام بھائی، ایک دودھ پتی دے دیں، میٹھا تھوڑا ہلکا۔ | वअलैकुम अस्सलाम भाई, एक दूध पट्टी दे दें, मीठा थोड़ा हल्का। | wa-alaikum assalaam bhai, ek doodh-patti de dein, meetha thoda halka. | Wa-alaikum assalaam brother, one doodh-patti please, lightly sweet. | Everyday Karachi chai order; "hotel" is the common local word for a tea shop.
+~ ایک کپ چائے لے آئیں۔ | एक कप चाय ले आएँ। | ek kap chaai le aayein. | Bring one cup of chai. | Polite and understood anywhere.
+- چائے لاؤ جلدی۔ | चाय लाओ जल्दी। | chaai laao jaldi. | Bring tea quickly. | Sounds rude without polite greeting or request ending.
+> اور پراٹھا یا بن کباب چلے گا؟ ابھی گرما گرم بن رہا ہے۔ | और पराठा या बन कबाब चलेगा? अभी गरमागरम बन रहा है। | aur paratha ya ban kabaab chalega? abhi garma-garam ban raha hai. | And would you like a paratha or bun kebab? It's being made fresh right now.
+? Accept one paratha politely and ask how much the bill will be.
++ ہاں جی، ایک سادہ پراٹھا بھی کر دیں۔ کتنے پیسے ہوئے؟ | हाँ जी, एक सादा पराठा भी कर दें। कितने पैसे हुए? | haan ji, ek saada paratha bhi kar dein. kitne paise hue? | Yes please, add one plain paratha too. How much is the total? | Natural Pakistani Urdu pairing "kar dein" and "kitne paise hue?".
+~ نہیں، صرف چائے کافی ہے۔ | नहीं, सिर्फ़ चाय काफ़ी है। | nahin, sirf chaai kaafi hai. | No, just chai is enough. | Clear and polite.
+- نہیں چاہیے مجھے۔ | नहीं चाहिए मुझे। | nahin chaahiye mujhe. | I don't want it. | Too blunt for a welcoming tea stall.
+> چلیں جی، ڈیڑھ سو روپے ہوئے۔ | चलें जी, डेढ़ सौ रुपये हुए। | chalen ji, dedh sau rupaye hue. | All right then, that's one hundred fifty rupees.
+? Hand over the money, thank him, and say Allah Hafiz.
++ یہ لیجیے بھائی، بہت شکریہ۔ اللہ حافظ! | ये लीजिए भाई, बहुत शुक्रिया। अल्लाह हाफ़िज़! | ye leejiye bhai, bahut shukriya. allah haafiz! | Here you go brother, thank you very much. Allah Hafiz! | Warm everyday Pakistani farewell.
+~ یہ لیں، شکریہ۔ | ये लें, शुक्रिया। | ye lein, shukriya. | Here, thanks. | Polite and brief.
+- ٹھیک ہے۔ | ठीक है। | theek hai. | Okay. | Too abrupt without thanks or farewell.
+# lahore_riksha | Taking a rickshaw in Lahore | لاہور کا رکشہ | Agreeing a fare and guiding a rickshaw driver toward the main bazaar. | man
+> السلام علیکم، جی کہاں جانا ہے؟ | अस्सलाम-ओ-अलैकुम, जी कहाँ जाना है? | assalaam-o-alaikum, ji kahaan jaana hai? | Assalaam-o-alaikum, where are you headed?
+? Return the greeting and ask how much he charges to the bazaar.
++ وعلیکم السلام، بڑے بازار جانا ہے۔ کتنے پیسے لیں گے؟ | वअलैकुम अस्सलाम, बड़े बाज़ार जाना है। कितने पैसे लेंगे? | wa-alaikum assalaam, bade bazaar jaana hai. kitne paise lenge? | Wa-alaikum assalaam, I need to go to the main bazaar. How much will you take? | Standard polite way to settle a rickshaw fare beforehand.
+~ بازار کتنے میں چھوڑیں گے؟ | बाज़ार कितने में छोड़ेंगे? | bazaar kitne mein chhodenge? | How much to drop me at the bazaar? | Very natural spoken shorthand.
+- بازار چلو، کرایہ نہیں پتا۔ | बाज़ार चलो, किराया नहीं पता। | bazaar chalo, kiraaya nahin pata. | Go to the bazaar, I don't know the fare. | Better to agree the fare before getting in.
+> پانچ سو روپے بنیں گے جی، بھیڑ کافی ہے۔ | पाँच सौ रुपये बनेंगे जी, भीड़ काफ़ी है। | paanch sau rupaye banenge ji, bheed kaafi hai. | It'll be five hundred rupees, there's a lot of traffic.
+? Bargain gently and ask him to take three hundred fifty instead.
++ نہیں بھائی، یہ تو زیادہ ہے، ساڑھے تین سو میں چلیں گے؟ | नहीं भाई, ये तो ज़्यादा है, साढ़े तीन सौ में चलेंगे? | nahin bhai, ye to zyaada hai, saadhe teen sau mein chalenge? | No brother, that's too much—will you go for three fifty? | Polite, good-humoured bargaining works everywhere in Lahore.
+~ چلیں چار سو ٹھیک ہے۔ | चलें चार सौ ठीक है। | chalen chaar sau theek hai. | All right, four hundred is fine. | Easy compromise.
+- اتنے پیسے نہیں دینے! | इतने पैसे नहीं देने! | itne paise nahin dene! | I'm not paying that much! | Sounds angry instead of friendly negotiation.
+> چلیں بیٹھیں جی، چار سو دے دینا۔ | चलें बैठें जी, चार सौ दे देना। | chalen baithein ji, chaar sau de dena. | All right hop in, just pay four hundred.
+? Thank him and confirm you'll show the turn near the main roundabout.
++ بہت شکریہ بھائی۔ چوک کے پاس میں بتا دوں {گا/گی}، وہیں روک دینا۔ | बहुत शुक्रिया भाई। चौक के पास मैं बता दूँ {गा/गी}, वहीं रोक देना। | bahut shukriya bhai. chowk ke paas main bata doon {ga/gi}, wahin rok dena. | Thanks brother. I'll tell you near the roundabout—stop right there. | Everyday Lahore phrasing with "rok dena".
+~ ٹھیک ہے، شکریہ۔ | ठीक है, शुक्रिया। | theek hai, shukriya. | Okay, thanks. | Clear and polite.
+- چلو ابھی۔ | चलो अभी। | chalo abhi. | Let's go now. | Too curt after reaching a fair deal.
+

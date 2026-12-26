@@ -8,7 +8,7 @@ enum class Act(val skill: Skill) {
     RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN),
     BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK),
     LIFE(Skill.SPEAK), ASK(Skill.SPEAK),
-    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), REAL(Skill.WORDS),
+    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), REAL(Skill.WORDS),
     TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN),
 }
 /**
@@ -75,7 +75,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE, Act.TELL -> 4; Act.VOICES -> 8; Act.ASK -> 10
-        Act.WATCH -> 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5
+        Act.WATCH -> 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5
         Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
@@ -115,6 +115,7 @@ object Guide {
         Act.TELL -> Telling.PROMPTS.any { "tell-prompt:${it.id}" == i.key }
         Act.MAKE -> content.makes.any { m -> listOf("do", "say", "teach").any { p -> m.finishKey(p) == i.key } }
         Act.STRIP -> content.strips.any { "strip:${it.id}" == i.key }
+        Act.PHONEMES -> content.phonemes.any { "phonemes:${it.id}" == i.key }
         Act.REAL -> i.key == "sayings" || content.real.forms.any { "form:${it.id}" == i.key } || content.real.talk.any { "keep:${it.id}" == i.key }
         Act.VOICES -> content.prompts.find { "round:${it.id}" == i.key }?.let { p -> library.count { c -> c.ask != null && Rounds.key(c.ask.ur) in p.asked } >= Rounds.FEWEST } == true
         else -> true
@@ -177,7 +178,7 @@ object Guide {
                 "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "book" -> Act.BOOK
                 "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
-                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP
+                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES
                 "form", "keep", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
                 "show" -> Act.SHOW; "shelf" -> Act.SHELF
                 "deva", "script" -> Act.READ; else -> null
@@ -205,7 +206,9 @@ object Guide {
         }
         fun best(kind: Act, keys: List<String>): Choice? = keys.filter { !cool(it) && past[it]?.let { d -> d < today && today - d >= 3 } != false }.map { k ->
             val on = theme != null && k in theme.steps; val mine = unit != null && k in unit.steps
-            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 150f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
+            val local = kind in setOf(Act.CONVERSE, Act.STORY, Act.SHOW) && k !in past &&
+                Curriculum.varietyMatch(k.substringBefore(':'), k.substringAfter(':'), set.place, content.metadata)
+            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 150f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
         val out = have.toMutableList(); var time = have.sumOf { minutes(content, library, store, it) }
@@ -227,13 +230,13 @@ object Guide {
             // ---- Phase 1–3 visual CI & story videos, Picture books, Everyday strips, Together helper
             if (listenPhase in 1..3 && content.watch.isNotEmpty() && (listenPhase <= 2 || !first)) {
                 val matching = content.watch.filter {
-                    Curriculum.watchPhase(it) == listenPhase &&
-                        spec in Curriculum.watchRegister(it) &&
+                    Curriculum.watchPhase(it, content.metadata) == listenPhase &&
+                        spec in Curriculum.watchRegister(it, content.metadata) &&
                         "watch:${it.video}" !in past &&
                         !cool("watch:${it.video}")
                 }
                 val fallback = content.watch.filter {
-                    spec in Curriculum.watchRegister(it) &&
+                    spec in Curriculum.watchRegister(it, content.metadata) &&
                         "watch:${it.video}" !in past &&
                         !cool("watch:${it.video}")
                 }
@@ -250,7 +253,7 @@ object Guide {
             }
 
             if (listenPhase in 1..2 && content.books.isNotEmpty()) {
-                val phaseBooks = content.books.filter { Curriculum.bookPhase(it.id) == listenPhase }
+                val phaseBooks = content.books.filter { Curriculum.bookPhase(it.id, content.metadata) == listenPhase }
                 val nextNew = (phaseBooks.ifEmpty { content.books }).firstOrNull { "book:${it.id}" !in past && !cool("book:${it.id}") }
                     ?: content.books.firstOrNull { "book:${it.id}" !in past && !cool("book:${it.id}") }
                 val chosenKey = nextNew?.let { "book:${it.id}" }
@@ -260,6 +263,14 @@ object Guide {
                     val weight = if (listenPhase == 1 && spec > 1) 9.0f else if (listenPhase == 1) 8.2f else 2.6f
                     add(weigh(Item(Act.BOOK, chosenKey), weight))
                 }
+            }
+
+            if (listenPhase in 1..2 && activeDays >= 1 && content.phonemes.isNotEmpty()) {
+                val eligible = content.phonemes.filter { spec in Curriculum.phonemeRegister(it, content.metadata) }
+                val nextPack = eligible.firstOrNull { "phonemes:${it.id}" !in past && !cool("phonemes:${it.id}") }
+                    ?: eligible.filter { !cool("phonemes:${it.id}") && (past["phonemes:${it.id}"]?.let { d -> d < today && today - d >= 3 } != false) }
+                        .minByOrNull { past["phonemes:${it.id}"] ?: 0L }
+                nextPack?.let { add(weigh(Item(Act.PHONEMES, "phonemes:${it.id}"), if (listenPhase == 1) 3.2f else 1.4f)) }
             }
 
             if (listenPhase == 2 && content.strips.isNotEmpty()) {
@@ -293,13 +304,13 @@ object Guide {
 
             // ---- Stories and tales (Phase 2–5)
             if (listenPhase in 2..5 && (!first || listenPhase >= 3)) {
-                val pool = content.allStories.filter { Curriculum.storyPhase(it, content.common) <= listenPhase && spec in Curriculum.storyRegister(it) }
+                val pool = content.allStories.filter { Curriculum.storyPhase(it, content.common, content.metadata) <= listenPhase && spec in Curriculum.storyRegister(it, content.metadata) }
                 best(Act.STORY, pool.map { "story:${it.id}" })?.let(::add)
             }
 
             // ---- Dialogues (Phase 3–5, speakPhase >= 3, not listenOnly)
             if (!listenOnly && speakPhase in 3..5 && activeDays >= 2) {
-                val pool = content.dialogues.filter { Curriculum.dialoguePhase(it.id) <= speakPhase && spec in Curriculum.dialogueRegister(it.id) }
+                val pool = content.dialogues.filter { Curriculum.dialoguePhase(it.id, content.metadata) <= speakPhase && spec in Curriculum.dialogueRegister(it.id, content.metadata) }
                 best(Act.CONVERSE, pool.map { "talk:${it.id}" })?.let(::add)
             }
 
@@ -317,8 +328,8 @@ object Guide {
                     val byId = library.associateBy { it.id }
                     val realKeys = buildList {
                         content.real.forms.filter { Real.here(it, byId).size >= Real.FORM }.forEach { add("form:${it.id}") }
-                        if (spec in Curriculum.realRegister("talk")) content.real.talk.filter { Real.here(it, byId).size >= Real.TALK }.forEach { add("keep:${it.id}") }
-                        if (listenPhase >= 4 && spec in Curriculum.realRegister("say")) add("sayings")
+                        if (spec in Curriculum.realRegister("talk", content.metadata)) content.real.talk.filter { Real.here(it, byId).size >= Real.TALK }.forEach { add("keep:${it.id}") }
+                        if (listenPhase >= 4 && spec in Curriculum.realRegister("say", content.metadata)) add("sayings")
                     }
                     best(Act.REAL, realKeys)?.let(::add)
                 }
@@ -331,7 +342,7 @@ object Guide {
                     if (!cool(key)) add(weigh(Item(Act.TELL, key), 0.9f))
                 }
                 if (!listenOnly && speakPhase >= 4) {
-                    val topics = content.topics.indices.filter { Curriculum.topicPhase(it) <= speakPhase }.map { "topic:$it" }
+                    val topics = content.topics.indices.filter { Curriculum.topicPhase(it, content.metadata) <= speakPhase }.map { "topic:$it" }
                     best(Act.SPEAK, topics)?.let(::add)
                 }
                 if (!listenOnly && speakPhase >= 4) {
@@ -343,7 +354,7 @@ object Guide {
                     add(weigh(Item(Act.ASK, "asking"), 1.6f))
                 }
                 if (listenPhase >= 4 && activeDays >= 3) {
-                    val shows = content.shows.filter { Curriculum.showPhase(it.id) <= listenPhase && spec in Curriculum.showRegister(it.id) }.map { "show:${it.id}" }
+                    val shows = content.shows.filter { Curriculum.showPhase(it.id, content.metadata) <= listenPhase && spec in Curriculum.showRegister(it.id, content.metadata) }.map { "show:${it.id}" }
                     val showBoost = if (listenPhase >= 5) 1.1f else 0.5f
                     best(Act.SHOW, shows)?.let { c -> add(Choice(c.item, c.score + showBoost, c.minutes)) }
                 }
@@ -405,7 +416,7 @@ object Guide {
     private fun order(l: List<Item>): List<Item> {
         val rank = listOf(
             // 1. Warm-up
-            Act.RECALL, Act.TRACK, Act.AGAIN, Act.READ,
+            Act.RECALL, Act.TRACK, Act.AGAIN, Act.PHONEMES, Act.READ,
             // 2. Peak new input
             Act.WATCH, Act.BOOK, Act.STRIP, Act.HEAR, Act.VOICES, Act.STORY, Act.REAL,
             // 3. Active use / output

@@ -18,6 +18,8 @@ class Art(text: String) {
         /** Which drawing stands for what in the Library, as "kind:id". Themes have drawings of their own names. */
         private val FOR = mapOf(
             "talk:mehmaan" to "welcome", "talk:bazaar" to "bazaar", "talk:doctor" to "health", "talk:train" to "farewell", "talk:makaan" to "home", "talk:dost" to "friends", "talk:rukhsat" to "leaving",
+            "talk:upi_shop" to "bazaar", "talk:cab_delivery" to "taxi", "talk:office_flat" to "friends",
+            "talk:karachi_chai" to "chai", "talk:lahore_riksha" to "taxi",
             "talk:chai_shop" to "chai", "talk:parichay" to "welcome", "talk:tyohar" to "leaving",
             "story:nawab" to "farewell", "story:barish" to "rain", "story:chaay" to "chai", "story:bhool" to "city", "story:khat" to "letter", "story:zaban" to "language",
             "story:banaras" to "nature", "story:patr" to "letter", "story:birbal" to "food",

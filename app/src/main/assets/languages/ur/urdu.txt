@@ -2610,3 +2610,100 @@ This browser has no Hindi or Urdu voice, so there's only the text. Phones usuall
 Across Hindi and Urdu | ہندی اور اردو میں | हिंदी और उर्दू में
 Everyday | روزمرہ | रोज़मर्रा
 By ear (no reading) | سن کر (بغیر پڑھے) | सुनकर (बिना पढ़े)
+The silent a inside a word | لفظ کے بیچ کا خاموش حرف | शब्द के बीच का छिपा स्वर
+In spoken Hindustani, a short a often drops inside longer words too: समझना is samajhna, while समझा is samjha. | بولی چال میں لمبے لفظ کے بیچ بھی چھوٹا ’ا‘ گر جاتا ہے: سمجھنا (سمجھ نا) اور سمجھا (سمجھا)۔ | बोलचाल में लंबे शब्द के बीच भी छोटा ‘अ’ छूट जाता है: समझना और समझा।
+Ah that sounds like eh | جب ’اہ‘ کی آواز ’ایہ‘ لگے | जब ‘अह’ की आवाज़ ‘एह’ लगे
+When a short a sits right before ह, spoken Hindustani fronts it to an eh sound: कहना sounds like kehna, not kahna. | جب چھوٹا ’ا‘ حرف ’ہ‘ سے پہلے آئے تو آواز ہلکی ’ایہ‘ ہو جاتی ہے: کہنا، رہنا، شہر۔ | जब छोटा ‘अ’ ठीक ‘ह’ से पहले आए तो आवाज़ हल्की ‘एह’ हो जाती है: कहना, रहना, शहर।
+Signs across India | بھارت کے عام بورڈ | भारत के आम बोर्ड
+Everyday transit and civic signs you meet from Delhi and Mumbai to Bhopal and Patna. | دلی اور ممبئی سے بھوپال اور پٹنہ تک روزانہ دکھنے والے سائن بورڈ۔ | दिल्ली और मुंबई से भोपाल और पटना तक रोज़ दिखने वाले साइन बोर्ड।
+Reading Pakistan | پاکستان کے عام بورڈ | पाकिस्तान के आम बोर्ड
+Pakistan | پاکستان | पाकिस्तान
+Assalaam-o-Alaikum! | السلام علیکم! | अस्सलाम-ओ-अलैकुम!
+Paying by UPI at a shop | دکان پر یو پی آئی سے پیمنٹ | दुकान पर यूपीआई से पेमेंट
+Paying for snacks and tea by QR scan at a corner shop. | نکڑ کی دکان پر چائے اور ناشتے کے پیسے کیو آر کوڈ سے دینا۔ | नुक्कड़ की दुकान पर चाय और नाश्ते के पैसे क्यूआर कोड से देना।
+Guiding a cab or delivery rider | کیب یا ڈیلیوری رائیڈر کو راستہ بتانا | कैब या डिलीवरी राइडर को रास्ता बताना
+On the phone with a cab or delivery rider trying to find your gate. | کیب یا ڈیلیوری رائیڈر کو فون پر اپنا گیٹ سمجھانا۔ | कैब या डिलीवरी राइडर को फ़ोन पर अपना गेट समझाना।
+Catching up with a colleague or flatmate | ساتھی یا فلیٹ میٹ سے بات چیت | साथी या फ़्लैटमेट से बातचीत
+Casual break-time chat about work, traffic, and evening plans. | کام، ٹریفک اور شام کے پروگرام پر ہلکی پھلکی بات۔ | काम, ट्रैफ़िक और शाम के प्लान पर हल्की-फुल्की बात।
+upi_shop0 | آن لائن پیمنٹ کر دوں؟ | ऑनलाइन पेमेंट कर दूँ?
+upi_shop1 | پیسے بھیج دیے ہیں، دیکھ لیجیے۔ | पैसे भेज दिए हैं, देख लीजिए।
+upi_shop2 | شکریہ، اب چلتے ہیں۔ | शुक्रिया, अब चलते हैं।
+cab_delivery0 | راستہ بھیج دیا ہے، بائیں مڑ جائیے۔ | रास्ता भेज दिया है, बाएँ मुड़ जाइए।
+cab_delivery1 | نیچے آ {رہا/رہی} ہوں، فون کر دینا۔ | नीचे आ {रहा/रही} हूँ, फ़ोन कर देना।
+cab_delivery2 | شکریہ، بس باہر آ {رہا/رہی} ہوں۔ | शुक्रिया, बस बाहर आ {रहा/रही} हूँ।
+office_flat0 | ابھی پہنچا ہوں، میٹنگ کیسی رہی؟ | अभी पहुँचा हूँ, मीटिंग कैसी रही?
+office_flat1 | ہاں، شام کو چھ بجے ملتے ہیں۔ | हाँ, शाम को छह बजे मिलते हैं।
+office_flat2 | ٹھیک ہے، وہیں ملتے ہیں۔ | ठीक है, वहीं मिलते हैं।
+Offer to pay by UPI / QR scan and ask if they take it. | یو پی آئی یا کیو آر سے پیمنٹ کرنے کی پیشکش کیجیے اور پوچھیے کہ چلے گا یا نہیں۔ | यूपीआई या क्यूआर से पेमेंट करने की बात कहिए और पूछिए कि चलेगा या नहीं।
+Confirm you sent the payment and ask them to check if it arrived. | بتائیے کہ پیسے بھیج دیے ہیں اور پوچھیے کہ آ گئے یا نہیں۔ | बताइए कि पैसे भेज दिए हैं और पूछिए कि आ गए या नहीं।
+Thank him warmly and say goodbye. | گرمجوشی سے شکریہ کہیے اور خدا حافظ کہیے۔ | गर्मजोशी से शुक्रिया कहिए और अलविदा कहिए।
+Tell him you sent the location and ask him to take a left from the main gate. | بتائیے کہ لوکیشن بھیج دی ہے اور مین گیٹ سے بائیں مڑنے کو کہیے۔ | बताइए कि लोकेशन भेज दी है और मेन गेट से बाएँ मुड़ने को कहिए।
+Say you're coming right down and ask him to call at the gate. | کہیے کہ آپ ابھی نیچے آ رہے ہیں اور گیٹ پر فون کرنے کو کہیے۔ | कहिए कि आप अभी नीचे आ रहे हैं और गेट पर फ़ोन करने को कहिए।
+Thank him and say you're stepping out right now. | شکریہ کہیے اور بتائیے کہ آپ ابھی باہر نکل رہے ہیں۔ | शुक्रिया कहिए और बताइए कि आप अभी बाहर निकल रहे हैं।
+Say you just arrived too and ask how their meeting went. | کہیے کہ آپ بھی ابھی پہنچے ہیں اور پوچھیے کہ ان کی میٹنگ کیسی رہی۔ | कहिए कि आप भी अभी पहुँचे हैं और पूछिए कि उनकी मीटिंग कैसी रही।
+Accept happily and suggest a time around six. | خوشی سے ہاں کہیے اور چھ بجے کے آس پاس کا وقت بتائیے۔ | ख़ुशी से हाँ कहिए और छह बजे के आसपास का वक़्त बताइए।
+Confirm warmly and say see you there. | گرمجوشی سے ہاں کہیے اور وہیں ملنے کی بات کہیے۔ | गर्मजोशी से हाँ कहिए और वहीं मिलने की बात कहिए।
+4 panels | ۴ تصویریں | 4 चित्र
+Four-panel stories you listen to, put in order, and then read. | چار تصویروں کی کہانیاں جو آپ سنتے ہیں، ترتیب دیتے ہیں اور پھر پڑھتے ہیں۔ | चार चित्रों की कहानियाँ जिन्हें आप सुनते हैं, क्रम में लगाते हैं और फिर पढ़ते हैं।
+Focus variety | علاقائی انداز | क्षेत्रीय रूप
+Merge | ملائیں | मिलाएँ
+Backup merged. | بیک اپ ملا دیا گیا۔ | बैकअप मिला दिया गया।
+Export words | الفاظ برآمد کریں | शब्द निर्यात करें
+Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone. | ملانے سے دونوں فون کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے سب کچھ بیک اپ والا ہو جائے گا۔ | मिलाने से दोनों फ़ोन की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस फ़ोन पर सब कुछ बदल जाएगा।
+Merge combines both devices and keeps your current settings. Replace overwrites everything in this browser. | ملانے سے دونوں کی پیش رفت جڑ جاتی ہے اور موجودہ ترتیبات برقرار رہتی ہیں۔ بدلنے سے اس براؤزر میں سب کچھ بدل جائے گا۔ | मिलाने से दोनों की प्रगति जुड़ जाती है और मौजूदा सेटिंग वैसी ही रहती है। बदलने से इस ब्राउज़र में सब कुछ बदल जाएगा।
+Chai at a Karachi hotel | کراچی کے چائے ہوٹل میں | कराची के चाय होटल में
+Ordering dusk-time chai and paratha at a neighbourhood chai dhaaba in Karachi. | کراچی کے محلے کے چائے ہوٹل میں شام کی چائے اور پراٹھا منگوانا۔ | कराची के मोहल्ले के चाय होटल में शाम की चाय और पराठा मँगवाना।
+Taking a rickshaw in Lahore | لاہور میں رکشہ لینا | लाहौर में रिक्शा लेना
+Agreeing a fare and guiding a rickshaw driver toward the main bazaar. | کرایہ طے کر کے رکشہ والے کو بڑے بازار کا راستہ بتانا۔ | किराया तय करके रिक्शा वाले को बड़े बाज़ार का रास्ता बताना।
+karachi_chai0 | ایک دودھ پتی چائے دے دیں، میٹھا کم۔ | एक दूध पट्टी चाय दे दें, मीठा कम।
+karachi_chai1 | ایک سادہ پراٹھا بھی دے دیں، کتنے ہوئے؟ | एक सादा पराठा भी दे दें, कितने हुए?
+karachi_chai2 | شکریہ بھائی، اللہ حافظ! | शुक्रिया भाई, अल्लाह हाफ़िज़!
+lahore_riksha0 | بڑے بازار جانا ہے، کتنے لیں گے؟ | बड़े बाज़ार जाना है, कितने लेंगे?
+lahore_riksha1 | یہ زیادہ ہے، ساڑھے تین سو میں چلیں گے؟ | ये ज़्यादा है, साढ़े तीन सौ में चलेंगे?
+lahore_riksha2 | شکریہ، چوک پر روک دینا۔ | शुक्रिया, चौक पर रोक देना।
+Return the greeting and order one doodh-patti chai. | سلام کا جواب دیجیے اور ایک دودھ پتی چائے منگوائیے۔ | सलाम का जवाब दीजिए और एक दूध पट्टी चाय मँगवाइए।
+Accept one paratha politely and ask how much the bill will be. | نرمی سے ایک پراٹھا منگوائیے اور کل پیسے پوچھیے۔ | नरमी से एक पराठा मँगवाइए और कुल पैसे पूछिए।
+Hand over the money, thank him, and say Allah Hafiz. | پیسے دیجیے، شکریہ کہیے اور اللہ حافظ کہیے۔ | पैसे दीजिए, शुक्रिया कहिए और अल्लाह हाफ़िज़ कहिए।
+Return the greeting and ask how much he charges to the bazaar. | سلام کا جواب دیجیے اور بازار کا کرایہ پوچھیے۔ | सलाम का जवाब दीजिए और बाज़ार का किराया पूछिए।
+Bargain gently and ask him to take three hundred fifty instead. | نرمی سے مول بھاؤ کیجیے اور ساڑھے تین سو کا پوچھیے۔ | नरमी से मोलभाव कीजिए और साढ़े तीन सौ का पूछिए।
+Thank him and confirm you'll show the turn near the main roundabout. | شکریہ کہیے اور بتائیے کہ چوک کے پاس رکنے کو کہیں گے۔ | शुक्रिया कहिए और बताइए कि चौक के पास रुकने को कहेंगे।
+Share one screen with a helper | مددگار کے ساتھ ایک ہی اسکرین پر مشق | मददगार के साथ एक ही स्क्रीन पर अभ्यास
+Share one screen with a helper who speaks the language. | زبان جاننے والے مددگار کے ساتھ ایک ہی اسکرین پر مشق کیجیے۔ | भाषा जानने वाले मददगार के साथ एक ही स्क्रीन पर अभ्यास कीजिए।
+Speak every helper prompt aloud and hide the text. | مددگار کی ہر ہدایت بول کر سنائیں اور لکھا ہوا چھپائیں۔ | मददगार की हर बात बोलकर सुनाएँ और लिखा हुआ छुपाएँ।
+Starting from zero | بالکل صفر سے شروع کریں | बिल्कुल शुरुआत से
+For the helper | مددگار کے لیے | मददगार के लिए
+For you | آپ کے لیے | आपके लिए
+Knew it | پتا تھا | पता था
+Not yet | ابھی نہیں | अभी नहीं
+Session done | مشق مکمل | अभ्यास पूरा
+Knew it: %d | پتا تھا: %d | पता था: %d
+Not yet: %d | ابھی نہیں: %d | अभी नहीं: %d
+Before you listen | سننے سے پہلے | सुनने से पहले
+Train your ear | کان کی مشق | कान का अभ्यास
+Tell tricky Hindi and Urdu sounds apart by ear | ہندی اور اردو کی باریک آوازوں کو سن کر پہچانیے | हिंदी और उर्दू की बारीक़ आवाज़ों को सुनकर पहचानिए
+Listen closely before seeing any spelling. Pick each contrast pack to train your ear. | ہجے دیکھنے سے پہلے غور سے سنیے۔ مشق کے لیے کوئی ایک جوڑا چنیے۔ | वर्तनी देखने से पहले ध्यान से सुनिए। अभ्यास के लिए कोई एक सेट चुनिए।
+Are these two the same sound or different? | کیا یہ دونوں آوازیں ایک جیسی ہیں یا الگ؟ | क्या ये दोनों आवाज़ें एक जैसी हैं या अलग?
+Which sound did you hear? | آپ نے کون سی آواز سنی؟ | आपने कौन सी आवाज़ सुनी?
+Which word did you hear? | آپ نے کون سا لفظ سنا؟ | आपने कौन सा शब्द सुना?
+Play both | دونوں سنیے | दोनों सुनिए
+Play first | پہلی سنیے | पहली सुनिए
+Play second | دوسری سنیے | दूसरी सुनिए
+Same | ایک جیسی | एक जैसी
+Different | الگ | अलग
+Ear training complete | کان کی مشق مکمل | कान का अभ्यास पूरा
+You heard %d of %d right | آپ نے %d میں سے %d صحیح سنے | आपने %d में से %d सही सुने
+Not quite | تھوڑا فرق ہے | थोड़ा फ़र्क़ है
+Hear two sounds, sort them, and match them by ear. | دو آوازیں سنیے، انھیں الگ کیجیے اور سن کر پہچانیے۔ | दो आवाज़ें सुनिए, उन्हें अलग कीजिए और सुनकर पहचानिए।
+Retroflex vs. dental | مڑی ہوئی اور دانت والی آوازیں | मूर्धन्य और दंत्य आवाज़ें
+Tip of the tongue against the teeth vs. curled back on the roof of the mouth. | زبان کی نوک دانتوں سے لگے بمقابلہ پیچھے تالو کی طرف مڑے۔ | जीभ की नोक दाँतों को छुए बनाम पीछे तालू की ओर मुड़े।
+Plain vs. airy stops | سادہ اور ہوا والی آوازیں | साधारण और महाप्राण आवाज़ें
+No puff of air after the stop vs. a clear burst of breath. | سادہ آواز کے بعد ہوا نہیں نکلتی، دوسری میں صاف سانس نکلتی ہے۔ | साधारण आवाज़ में हवा नहीं निकलती, दूसरी में साफ़ साँस निकलती है।
+Plain vs. breathy voiced stops | گہری سادہ اور بھاری آوازیں | साधारण और सघोष महाप्राण आवाज़ें
+Clean voiced consonant vs. deep breathy voice released with the vowel. | صاف آواز بمقابلہ سانس بھری گہری آواز۔ | साफ़ आवाज़ बनाम गहरी साँस भरी आवाज़।
+Plain vs. nasal vowels | سادہ اور ناک والی آوازیں | साधारण और अनुनासिक स्वर
+Pure vowel through the mouth vs. letting air resonate through the nose. | صرف منہ سے نکلنے والی آواز بمقابلہ ناک میں گونجتی آواز۔ | केवल मुँह से निकलने वाली आवाज़ बनाम नाक में गूँजने वाली आवाज़।
+Deep Urdu and nuqta sounds | گہری اردو اور نقطے والی آوازیں | गहरी उर्दू और नुक़्ता आवाज़ें
+Everyday stops vs. deeper throat or fricative Urdu sounds marked with a dot. | عام آوازیں بمقابلہ گلے سے یا نقطے کے ساتھ نکلنے والی آوازیں۔ | आम आवाज़ें बनाम गले से या नुक़्ते वाली आवाज़ें।
+Short vs. long vowels and doubles | چھوٹی، لمبی اور دوہری آوازیں | छोटी, लंबी और दोहरी आवाज़ें
+Holding a vowel or consonant twice as long changes the word completely. | آواز کو دوگنا کھینچنے یا دہرانے سے لفظ کا مطلب بدل جاتا ہے۔ | आवाज़ को दुगना खींचने या दोहराने से शब्द का मतलब बदल जाता है।
+
