@@ -169,6 +169,43 @@ object PairProtocol {
             val sessionId: String,
             val reason: String = "done",
         ) : ControlFrame()
+
+        /** Live bidirectional barrier / information-gap game sync frames over the same ALPN. */
+        data class BarrierStart(
+            val sessionId: String,
+            val hostRole: String,
+            val game: String,
+            val seed: Int,
+            val symmetric: Boolean = false,
+            val round: Int = 0,
+        ) : ControlFrame()
+
+        data class BarrierPick(
+            val sessionId: String,
+            val round: Int,
+            val slotIndex: Int,
+            val choice: String,
+            val fromRole: String,
+        ) : ControlFrame()
+
+        data class BarrierRound(
+            val sessionId: String,
+            val round: Int,
+            val reveal: Boolean = false,
+        ) : ControlFrame()
+
+        /** Phase 2B Word-Sentence-Word clarification clip attached to a private story (separate stream after STORY_ACK). */
+        data class ClarificationClip(
+            val storyId: String,
+            val clarificationId: String,
+            val word: String,
+            val startMs: Long = 0L,
+            val endMs: Long = 0L,
+            val audioExt: String = "m4a",
+            val bytes: Long,
+            val sha256: String,
+            val seconds: Float = 0f,
+        ) : ControlFrame()
     }
 
     fun encodeFrame(frame: ControlFrame): String = when (frame) {
@@ -262,6 +299,41 @@ object PairProtocol {
             put("sessionId", frame.sessionId)
             put("reason", frame.reason)
         }
+        is ControlFrame.BarrierStart -> buildJsonObject {
+            put("type", "BARRIER_START")
+            put("sessionId", frame.sessionId)
+            put("hostRole", frame.hostRole)
+            put("game", frame.game)
+            put("seed", frame.seed)
+            put("symmetric", frame.symmetric)
+            put("round", frame.round)
+        }
+        is ControlFrame.BarrierPick -> buildJsonObject {
+            put("type", "BARRIER_PICK")
+            put("sessionId", frame.sessionId)
+            put("round", frame.round)
+            put("slotIndex", frame.slotIndex)
+            put("choice", frame.choice)
+            put("fromRole", frame.fromRole)
+        }
+        is ControlFrame.BarrierRound -> buildJsonObject {
+            put("type", "BARRIER_ROUND")
+            put("sessionId", frame.sessionId)
+            put("round", frame.round)
+            put("reveal", frame.reveal)
+        }
+        is ControlFrame.ClarificationClip -> buildJsonObject {
+            put("type", "CLARIFICATION_CLIP")
+            put("storyId", frame.storyId)
+            put("clarificationId", frame.clarificationId)
+            put("word", frame.word)
+            put("startMs", frame.startMs)
+            put("endMs", frame.endMs)
+            put("audioExt", frame.audioExt)
+            put("bytes", frame.bytes)
+            put("sha256", frame.sha256)
+            put("seconds", frame.seconds)
+        }
     }.toString()
 
     fun decodeFrame(raw: String): ControlFrame? = runCatching {
@@ -344,6 +416,37 @@ object PairProtocol {
             "SESSION_END" -> ControlFrame.SessionEnd(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 reason = o["reason"]?.jsonPrimitive?.content ?: "done",
+            )
+            "BARRIER_START" -> ControlFrame.BarrierStart(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                hostRole = o["hostRole"]?.jsonPrimitive?.content ?: "learner",
+                game = o["game"]?.jsonPrimitive?.content ?: "grid16",
+                seed = o["seed"]?.jsonPrimitive?.intOrNull ?: 0,
+                symmetric = o["symmetric"]?.jsonPrimitive?.booleanOrNull ?: false,
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+            )
+            "BARRIER_PICK" -> ControlFrame.BarrierPick(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+                slotIndex = o["slotIndex"]?.jsonPrimitive?.intOrNull ?: -1,
+                choice = o["choice"]?.jsonPrimitive?.content.orEmpty(),
+                fromRole = o["fromRole"]?.jsonPrimitive?.content.orEmpty(),
+            )
+            "BARRIER_ROUND" -> ControlFrame.BarrierRound(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                round = o["round"]?.jsonPrimitive?.intOrNull ?: 0,
+                reveal = o["reveal"]?.jsonPrimitive?.booleanOrNull ?: false,
+            )
+            "CLARIFICATION_CLIP" -> ControlFrame.ClarificationClip(
+                storyId = o["storyId"]?.jsonPrimitive?.content.orEmpty(),
+                clarificationId = o["clarificationId"]?.jsonPrimitive?.content.orEmpty(),
+                word = o["word"]?.jsonPrimitive?.content.orEmpty(),
+                startMs = o["startMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                endMs = o["endMs"]?.jsonPrimitive?.longOrNull ?: 0L,
+                audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
+                bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
+                sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
+                seconds = o["seconds"]?.jsonPrimitive?.floatOrNull ?: 0f,
             )
             else -> null
         }

@@ -209,7 +209,9 @@ object Guide {
             val on = theme != null && k in theme.steps; val mine = unit != null && k in unit.steps
             val local = kind in setOf(Act.CONVERSE, Act.STORY, Act.SHOW) && k !in past &&
                 Curriculum.varietyMatch(k.substringBefore(':'), k.substringAfter(':'), set.place, content.metadata)
-            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 150f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
+            val fid = k.substringAfter(':')
+            val frameBoost = if (kind == Act.REAL && (store.finished["need-frame:$fid"] ?: -1L) > (past[k] ?: -1L)) 1.2f else 0f
+            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 150f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + frameBoost + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
         val out = have.toMutableList(); var time = have.sumOf { minutes(content, library, store, it) }
@@ -346,7 +348,7 @@ object Guide {
                 }
                 val retellItem = if (!listenOnly && speakPhase >= 3) Telling.again(store.told.values, today)?.takeIf { !cool("tell:${it.id}") } else null
                 if (retellItem != null) {
-                    add(weigh(Item(Act.RETELL, "tell:${retellItem.id}"), 4.5f).keep())
+                    add(weigh(Item(Act.RETELL, "tell:${retellItem.id}"), if (Telling.isShortLag(retellItem, today)) 5.2f else 4.2f).keep())
                 } else if (!listenOnly && speakPhase >= 3 && activeDays >= 3 && maxOf(last[Act.TELL] ?: 0L, last[Act.RETELL] ?: 0L) <= today - 4) {
                     val prompt = Telling.nextPrompt(store.told.values, today)
                     val key = "tell-prompt:${prompt.id}"

@@ -142,6 +142,26 @@ private const val SAYING = "A proverb for the moment"
         } else {
             Text(env.gist(set.title), style = MaterialTheme.typography.titleLarge)
             Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(env.gist(set.notice), style = MaterialTheme.typography.bodyLarge) }
+            Frames.of(id)?.let { frame ->
+                Text(tr("Hear the contrast"), style = MaterialTheme.typography.titleMedium)
+                Quiet("Listen first, then pick what the sentence meant.")
+                frame.contrasts.forEachIndexed { idx, item ->
+                    val picks = remember(id, idx) {
+                        val right = item.rightOption; val foil = item.foilOption
+                        if ((id.hashCode() + idx) and 1 == 0) listOf(right, foil) else listOf(foil, right)
+                    }
+                    var chosen by rememberSaveable(id, idx) { mutableStateOf<String?>(null) }
+                    Panel {
+                        Listen(env, item.spoken)
+                        Text(env.gist(item.prompt), style = MaterialTheme.typography.titleSmall)
+                        picks.forEach { opt ->
+                            val label = env.gist(opt)
+                            Choice(chosen, label, env.gist(item.rightOption)) { chosen = label }
+                        }
+                        if (chosen != null) Scripts(item.spoken, s.settings, big = false)
+                    }
+                }
+            }
             Text(tr("Your turn"), style = MaterialTheme.typography.titleMedium)
             Panel { Scripts(env.you(set.task), s.settings, big = false) }
             Quiet("Tap a line to hear it again.")

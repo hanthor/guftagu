@@ -3,8 +3,8 @@ import { Web } from 'core'
 let web
 const text = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.text() }
 async function start(files, saved) {
-  const [content, index, titles, all, tales] = await Promise.all([files.content, files.index, files.titles, files.all, files.tales].map(text)), parts = JSON.parse(content)
-  web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all); web.tales(tales)
+  const [content, index, titles, all, dialogues, stories, bridge, tales] = await Promise.all([files.content, files.index, files.titles, files.all, files.dialogues, files.stories, files.bridge, files.tales].map(text)), parts = JSON.parse(content)
+  web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all); web.loadTalks(dialogues); web.loadStories(stories); web.loadBridge(bridge); web.tales(tales)
 }
 let started, book
 onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry, spectrum } }) => {

@@ -210,10 +210,31 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Keeps a word. One already kept stays as it is. */
     fun keep(k: Kept) { if (k.id.length > 2 && k.id !in kept) { kept[k.id] = k; save() } }
     /** Forgets a word and how well it was known. */
-    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); save() }
+    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); finished.remove("easy2:$id"); finished.remove("easy3:$id"); save() }
     /** The day the learner called a kept word easy on their track, if they have; see [Track]. */
     fun easy(id: String) = finished["easy:$id"]
-    fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
+    fun easySecond(id: String) = finished["easy2:$id"]
+    fun easyThird(id: String) = finished["easy3:$id"]
+    fun easyTier(id: String): Int = when {
+        "easy3:$id" in finished -> 3
+        "easy2:$id" in finished -> 2
+        "easy:$id" in finished -> 1
+        else -> 0
+    }
+    fun easy(id: String, yes: Boolean) {
+        if (yes) {
+            when {
+                "easy:$id" !in finished -> finished["easy:$id"] = today()
+                "easy2:$id" !in finished -> finished["easy2:$id"] = today()
+                else -> finished["easy3:$id"] = today()
+            }
+        } else {
+            finished.remove("easy:$id")
+            finished.remove("easy2:$id")
+            finished.remove("easy3:$id")
+        }
+        save()
+    }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
     /** What was searched for, once it led somewhere. */
     fun seek(words: String) { val w = words.trim(); if (w.isNotEmpty() && sought.firstOrNull() != w) { sought = (listOf(w) + (sought - w)).take(8); save() } }

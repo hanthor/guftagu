@@ -108,9 +108,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
-        'status': 'spec',
-        'built_in': 'AI sla_half_the_facts (Phase 3 text)',
-        'gap_note': '2-phone 16-Pictures 4x4 grid, Town/Room placement, Draw-and-Fix, and Spot-the-Difference spec\'d in docs/nurturer-pairing.md.',
+        'status': 'built',
+        'built_in': 'Barrier.kt (grid16, bazaar, train; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
+        'gap_note': 'Future expansion: add Town/Room placement and Spot-the-Difference visual boards.',
     },
     {
         'id': 'constrained_talk_scenes',
@@ -148,9 +148,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2B',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'spec',
-        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
-        'gap_note': 'Implement 1-tap Clarifying the Recording flow and contextual Word->Self-Clarifying-Sentence->Word clips in Personal recordings.',
+        'status': 'built',
+        'built_in': 'Android StoryStudioScreen.kt + ClipScreen.kt + AndroidPrivateLibrary.kt + Iroh CLARIFICATION_CLIP + Web /studio IndexedDB (local-only W-S-W clips)',
+        'gap_note': '',
     },
     {
         'id': 'personal_sketches_2c',
@@ -188,9 +188,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'missing',
-        'built_in': 'None (local tales only)',
-        'gap_note': 'Add familiar world-story audio packs (Aesop/Grimm/folk equivalents) or concise pre-listening plot summaries to prevent overload.',
+        'status': 'built',
+        'built_in': 'bridge.txt (8 public-domain Phase 3A stories with previews, Android Library + Web /stories)',
+        'gap_note': 'Future enhancement: add recorded human audio narrations alongside TTS.',
     },
     {
         'id': 'scripts_and_reminiscing_3a',
@@ -208,9 +208,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'missing',
-        'built_in': 'None',
-        'gap_note': 'Curate wordless short video prompts with nurturer live-narration + smooth retelling info-gap flow.',
+        'status': 'built',
+        'built_in': 'silent_videos.txt (7 CC-BY Blender Studio shorts), SilentVideoScreen (YouTube consent + local narration + Iroh send), Web /silent',
+        'gap_note': 'Future enhancement: add optional helper live-transcription cues.',
     },
     {
         'id': 'role_plays_3a',
@@ -496,8 +496,12 @@ def phrase_phase(deck, ur_text, common):
     max_rank = max((common.get(t, len(common)) for t in tokens), default=0)
     if deck in ('register', 'poetry', 'hindi_register', 'dohe'):
         return 5
-    if deck == 'survival':
+    if deck in ('survival', 'daily', 'kitchen', 'shopping', 'travel', 'health_care'):
         return 2
+    if deck in ('work_tech', 'storytelling', 'verbs_flow', 'fillers', 'family_life', 'pak_daily', 'hindi_daily'):
+        return 3
+    if deck == 'society':
+        return 4
     if deck in ('tehzeeb', 'shishtachar', 'opinion'):
         return 3 if max_rank < 1500 else 4
     if deck == 'idioms':
@@ -512,9 +516,9 @@ def phrase_register(deck):
         return range(3, 5)
     if deck in ('dohe', 'hindi_register'):
         return range(0, 2)
-    if deck == 'tehzeeb':
+    if deck in ('tehzeeb', 'pak_daily'):
         return range(2, 5)
-    if deck == 'shishtachar':
+    if deck in ('shishtachar', 'hindi_daily'):
         return range(0, 3)
     return range(0, 5)
 
@@ -1039,7 +1043,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'make.txt'):
+    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or line.startswith('#') or line.startswith('@'):
@@ -1241,6 +1245,40 @@ def audit(lang='ur'):
             toks = [w for line in lines_ur for w in words_ur(line)]
             spoken_p90.append({'kind': 'story', 'id': sid, 'phase': ph, 'p90': p90_rank(toks, common)})
             add('stories', ph, reg_range, sp, modes, arch)
+
+    # bridge.txt (Phase 3A universally known bridge stories)
+    bridge_txt = read_optional('bridge.txt', lang)
+    if bridge_txt:
+        for h, body in blocks(bridge_txt):
+            sid = h[0]
+            expected_meta_keys.add(f'story:{sid}')
+            m = meta_entries.get(f'story:{sid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 3
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '3A') if m else '3A'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
+            arch = (m['archetype'] or 'bridge_stories_3a') if m else 'bridge_stories_3a'
+            stories_total += 1
+            if m and m['preview']:
+                stories_with_preview += 1
+            lines_ur = [cells(l[1:])[0] for l in body if l.startswith('=')]
+            toks = [w for line in lines_ur for w in words_ur(line)]
+            spoken_p90.append({'kind': 'story', 'id': sid, 'phase': ph, 'p90': p90_rank(toks, common)})
+            add('stories', ph, reg_range, sp, modes, arch)
+
+    # silent_videos.txt (Phase 3A CC-BY wordless animated shorts)
+    silent_txt = read_optional('silent_videos.txt', lang)
+    if silent_txt:
+        for h, _body in blocks(silent_txt):
+            vid = h[0]
+            expected_meta_keys.add(f'silent:{vid}')
+            m = meta_entries.get(f'silent:{vid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 3
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '3A') if m else '3A'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
+            arch = (m['archetype'] or 'silent_cartoon_3a') if m else 'silent_cartoon_3a'
+            add('silent_videos', ph, reg_range, sp, modes, arch)
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)

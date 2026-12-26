@@ -7,7 +7,7 @@ import kotlin.math.roundToInt
 /** How a recording felt to the learner. */
 enum class Felt { EASY, RIGHT, HARD }
 /** What made the learner lose the thread somewhere: a new word, the speed, or not seeing what the speaker meant. */
-enum class Stop { WORD, FAST, MEANING }
+enum class Stop { WORD, FAST, MEANING, FRAME }
 /** What can be wrong with a recording itself. */
 enum class Fault { READ, SLOW, SOUND, WORDS, CUT, UNSUITABLE }
 

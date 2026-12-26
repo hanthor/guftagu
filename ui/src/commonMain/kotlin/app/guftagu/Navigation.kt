@@ -100,7 +100,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "book" -> BookScreen(env, env.content.books.first { it.id == arg }, go)
                     "watching" -> WatchingScreen(env, go)
                     "watch" -> WatchScreen(env, env.content.watch.first { it.video == arg })
-                    "clip" -> env.clip(arg)?.let { ClipScreen(env, it) } ?: Page("Real voices", env) { Quiet("One moment…") }
+                    "clip" -> env.clip(arg)?.let { ClipScreen(env, it, go) } ?: Page("Real voices", env) { Quiet("One moment…") }
                     "show" -> ShowScreen(env, env.content.shows.first { it.id == arg })
                     "videos" -> VideosScreen(env, go)
                     "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
@@ -148,6 +148,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "placement" -> PlacementScreen(env)
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
+                    "partner" -> BarrierScreen(env, arg)
+                    "silents" -> SilentVideosListScreen(env, go)
+                    "silent" -> env.content.silentVideos.find { it.id == arg }?.let { SilentVideoScreen(env, it) } ?: SilentVideosListScreen(env, go)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })

@@ -21,7 +21,7 @@ datasets/tokens or native speaker review).
 | P0 | `clarifying_recording_2b` | 2B | Spec-only | `code` | Wave 6 |
 | P1 | `bridge_stories_3a` | 3A | Missing | `content` + `code` | Wave 6 |
 | P1 | `silent_cartoon_3a` | 3A | Missing | `content` + `code` | Wave 6 |
-| P1 | `barrier_info_gap` | 1B | Spec-only | `code` | Wave 7 |
+| P1 | `barrier_info_gap` | 1B | Built (Wave 5C — Iroh live sync + stateless `/partner` QR) | `code` | Wave 5C |
 | P1 | `personal_sketches_2c` | 2C | Spec-only | `code` + `content` | Wave 7 |
 | P1 | Phase 1–2 volume (`L12_PHASE_CURVE_CLIFF`) | 1A–2C | Partial (9.6 min) | `content` + `operator` | Ongoing |
 | P2 | Phase 3B plot previews (`L08`) | 3B | Built (PR #214 — 34/34) | `code` + `content` | PR #214 |
@@ -164,24 +164,32 @@ narration (or self-recording) and an information-gap retell.
 
 ### 2.1 `barrier_info_gap` — Two-Phone Barrier Information-Gap Games (Phase 1B)
 
-**Protocol:** Reuses local-only QR + peer pairing from `docs/nurturer-pairing.md`
-(with a **same-device pass-the-phone fallback** for testers without 2 phones).
+**Dual-Tier Architecture:**
+- **Primary (2 Android phones):** Live bidirectional sync and live voice hints over native **Iroh QUIC** (`guftagu/nurturer/1`, `BarrierStart` / `BarrierPick` / `BarrierRound` + `PanelRecording` in `PairProtocol.kt` / `IrohTransport.kt`).
+- **Zero-install browser fallback (iPhone / desktop helpers):** Stateless RFC 3986 `#hash` Web companion at `/partner#g=<game>&s=<seed>&r=<helper|learner|peerA|peerB>&l=<hi|ur>&e=<0|1>&n=<round>`. Because URL fragments are never sent in HTTP requests, zero helper metadata touches server logs. Includes a deterministic **round-check badge** (`1 · आम / ۱ · آم`, advancing via `seed + round * 7919`), user-gesture audio unlock (`▶ सुनिए / سنیے` with `hi-IN` fallback when `ur-*` is absent on iOS Safari), and a **1-phone Pass-the-Phone** toggle.
 
-**Three Initial Games:**
-1. **16-Picture 4×4 Grid:** Both phones hold the same 16 shuffled `Together.THINGS` tiles; Helper's screen highlights a secret path or target cell. Helper describes; Learner taps cells.
-2. **Room / Town Placement:** 6 movable items placed on a simple room or bazaar SVG map (`Art.kt`). Helper sees the goal layout; Learner drags/taps items to match.
-3. **Spot the Difference:** Two variants of a `strips/` or `Art.kt` scene with 3 small toggled differences (color/count/position). Neither sees the other's screen.
+**Three Games (Asymmetric Helper + Symmetric Two-Way Peer 50/50):**
+1. **Sixteen pictures, secret path (`grid16`):** 16 shuffled `Together.THINGS` tiles in a 4×4 grid; partner describes a 4-tile path in order.
+2. **Two stalls in the bazaar (`bazaar`):** 4 food/market items with rupee prices across Stall A and Stall B; compare prices aloud to pick the cheaper stall.
+3. **At the railway station (`train`):** 3 city trains with platform numbers (1–6) and departure times; ask partner for missing platform numbers.
 
 **State Model:** `core/src/commonMain/kotlin/app/guftagu/Barrier.kt`
-- Deterministic seed exchanged in the pairing payload so both phones render the exact same base set without sending image bytes.
-- Completion updates `Lexicon.shown` and `store.finish("barrier:<game>:<seed>")`.
+- Deterministic seed exchanged in either Iroh `BarrierStart` or `#hash` fragment so both screens render the exact same board with zero image bytes transferred.
+- Supports both **one-way Helper/Learner** and **two-way symmetric `peerA` / `peerB`** (50/50 complementary known/missing slots).
+- Completion records `store.finish("barrier:<game>")` and `store.finish(TOGETHER)`.
 
 ---
 
-### 2.2 `clarifying_recording_2b` — 1-Tap *Clarifying the Recording* & Word-Sentence-Word (Phase 2B)
+### 2.2 `clarifying_recording_2b` — 1-Tap *Clarifying the Recording* & Word-Sentence-Word (Phase 2B) — Built (Wave 6B)
 
 **Goal:** Turn any raw nurturer audio recording into comprehensible,
 lexicon-linked Phase 2B study material **locally on device**.
+
+**Implemented:**
+- `WordClarification` persisted on `PrivateStory.clarifications` and stored under `noBackupFilesDir/nurturer/stories/<id>/clarifications/` (`AndroidPrivateLibrary.kt`).
+- Sent peer-to-peer after `STORY_ACK` via Iroh `CLARIFICATION_CLIP` frames (`PairProtocol.kt`, `IrohTransport.kt`).
+- Recorded, previewed, and deleted inside `StoryStudioScreen.kt`, and played inline from `●` dot chips on private recordings in `ClipScreen.kt` (with `"Clarify a word"` opening `studio:edit:<id>`).
+- Web `/studio` (`web/src/studio.js`) stores private recordings and W-S-W clarification blobs strictly locally in IndexedDB (`guftagu-private-studio`) with zero network uploads.
 
 **Flow:**
 1. After a nurturer records a 30–120s story or explanation (`VoiceNote`), they tap **Clarify this recording**.
@@ -256,6 +264,36 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 | `L07_DIGLOSSIA_REGISTER_ALERT` | 19 P2–P3 stories/tales (`p90 > 4000`) | Review whether literary words should be glossed in `urdu.txt`/`hindi.txt`, simplified, or promoted from P2→P3 / P3→P4. |
 | `L09_UNIT_CONTENT_HOLES` | 4 units (`home`, `friends`, `language`, `farewell`) | Add ≥ 1 checked `voices.txt` clip to each of those 4 units. |
 | `L12_PHASE_CURVE_CLIFF` | 1 (`9.6 min < 15 min`) | Add Hindi-voiced Phase 1 book audio + 2–3 new mini-books. |
+
+---
+
+## 6. SLA Synthesis Refinements & Tight Loops (Wave 5C)
+
+### 6.1 Dual-Cadence Spacing (`Track.kt`, `Store.kt`, `Telling.kt`, `Guide.kt`)
+- **Three-tier retirement for *Words that shrink away*:** `easy:<id>` (+21 days) → `easy2:<id>` (+45 days) → `easy3:<id>` (+120 days rolling maintenance), stored inside existing `Store.finished` for full backup backwards-compatibility.
+- **Distinct-speaker generalization:** On resurfacing, `Track.fill` routes through `Examples.elsewhere` (`clip.id != kept.clip`) first, setting `sameSpeakerFallback = true` only when no second speaker exists. Tapping `"Show the word"` or `"Put it back"` clears all three tiers and returns the word to active rotation.
+- **Short-lag fluency retells:** `Telling.again` prioritizes unrepeated tellings within 1–3 days before falling back to 4–7 days, weighted `5.2f` (vs `4.2f`) in `Guide.kt`.
+
+### 6.2 Construction Frame Proceduralization (Phase 3+ Only)
+- **Strict ALG Phase 1–2 gate:** Declarative notices and contrast checks never appear in Phases 1–2 (`StructuredInput.kt` remains purely referential).
+- **`Frames.kt` (8 Hindustani frames):** `ne`, `need`, `can`, `do`, `used`, `if`, `you`, `hum`, each with **4 meaning-forced audio-first discrimination items** (no textbook fill-in-the-blank clozes).
+- **Diagnostic breakdown:** Adds `Stop.FRAME` (*"How the sentence was put"*) in `ClipScreen` (`What stopped you?`), marks `need-frame:<id>` for a `+1.2f` Today boost on `Act.REAL`, and renders a collapsible `"Why this form?"` card on Stage 5 for Phase 3+ learners.
+- **Interleaved contrast in `FormScreen`:** After 10 flooded audio lines, plays 4 mixed audio-first meaning/intent contrast cards before free speaking.
+
+### 6.3 Phase-Gated Rotating Weekly Speaking Lenses & Web Report Parity
+- **Rule R8 phase gating:** `Report.lensFor` assigns `SURVIVAL_AND_GENDER` to Phase 1–2 learners with no past-transitive `ne` in their transcript; Phase 3+ rotates weekly through `ERGATIVE_AGREEMENT`, `POSTPOSITIONS_OBLIQUE`, `ASPECT_VECTORS`, and `POLITENESS_FLOW`.
+- **Meaning-first override:** Instructs external assistants to fix meaning-breaking errors before applying the weekly lens.
+- **Zero-BYOK privacy boundary:** Web `/speaking` adds a zero-network feedback prompt generator drawer with lens chips and links to the zero-login `hindustani-sla-mcp` bridge (`agent/README.md`). Voice recordings never leave the device.
+
+### 6.4 Multi-Token `"Key words first"` & Bone-Aligned Dual-Script Bridging
+- **`Anchors.kt` (Stage 2 & Stage 5 only, never Stage 0):** Bundles `[content noun + postposition/clitic]` (`के बाहर`, `के बाद`, `को`, `से`) and `[negation? + verb + light vector]` (`नहीं आया`, `लिख दिया`) into contiguous spans cut via `Follow.cut` consonant-bone DP alignment (zero English).
+- **1.8s `Devanagari ↔ Nastaliq` tap-flash:** When reading a single Indic script inside real speech (`LocalSaid` active), tapping a word flashes its bone-aligned twin-script spelling for 1.8s and replays that word's audio slice.
+
+### 6.5 Iroh Transport Roadmap (`guftagu/nurturer/1`)
+- Reuses `IrohTransport.kt` and `PairProtocol.kt` beyond Wave 5C barrier sync to transfer:
+  - **Wave 6A:** Silent-cartoon helper narrations (`silent_cartoon_3a`).
+  - **Wave 6B:** Private stories bundled with W-S-W word clarification clips (`clarifying_recording_2b`).
+  - **Wave 7A:** Sketch stroke timelines + synced audio (`personal_sketches_2c`).
 
 ---
 

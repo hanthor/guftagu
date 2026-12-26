@@ -29,7 +29,8 @@ private const val THINK = 3000L
     val track by produceState<Track?>(null, fill, loaded) {
         if (!loaded) return@produceState
         val words = Track.words(s); val clips = env.clipsBuiltIn + env.library; val aim = Ladder.aim(env.content, env.library, s); val turn = s.day().toInt()
-        value = Track(withContext(slowly) { Track.fill(words, env::source) { Examples.elsewhere(it, clips, env.content.common, aim.words, turn) } })
+        val resurfacedIds = words.filter { s.easy(it.id) != null }.map { it.id }.toSet()
+        value = Track(withContext(slowly) { Track.fill(words, env::source, { Examples.elsewhere(it, clips, env.content.common, aim.words, turn) }, resurfacedIds) })
     }
     val t = track
     DisposableEffect(Unit) { onDispose { p.stop() } }
@@ -82,6 +83,7 @@ private const val THINK = 3000L
             Text(tr("They go round and round. When you catch a word and know it at once, take it out. Go on until none are left, today or another day."), style = MaterialTheme.typography.bodyLarge)
         } else {
             Quiet(if (t.left.size == 1) "The last one" else tr("%d words left", t.left.size))
+            if (w.resurfaced) Quiet(if (w.sameSpeakerFallback) "Back after a break (same voice for now)." else "Back after a break — check if you still catch it.")
             Panel(color = MaterialTheme.colorScheme.primaryContainer) {
                 Quiet(who(w.from.clip))
                 if (p.failed) Quiet("This recording can't be played.")
@@ -93,7 +95,7 @@ private const val THINK = 3000L
                 } else Text(tr("Which of your words is in this line?"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton({ on = true; again++ }) { Text(tr("Hear it again")) }
-                    if (!open) OutlinedButton({ open = true }) { Text(tr("Show the word")) }
+                    if (!open) OutlinedButton({ if (w.resurfaced) s.easy(w.kept.id, false); open = true }) { Text(tr("Show the word")) }
                 }
             }
         }

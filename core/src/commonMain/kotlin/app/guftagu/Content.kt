@@ -112,33 +112,12 @@ class Content(read: (String) -> String) {
     private val taught: (String) -> String = { if (language.course) read(it) else "" }
     private val tryTaught: (String) -> String = { if (language.course) runCatching { read(it) }.getOrDefault("") else "" }
 
-    val decks = blocks(taught("phrases.txt")).map { (h, body) ->
-        Deck(h[0], h[1], h[2], h[3], body.map { l ->
-            val p = cells(l)
-            val whole = line(p.drop(1))
-            // Couplets are set as two half-lines, broken at the comma.
-            Phrase(p[0], h[0], if (h[0] != "poetry" && h[0] != "dohe") whole else whole.copy(
-                ur = whole.ur.replace("، ", "\n"), hi = whole.hi.replace(", ", "\n"), ro = whole.ro.replace(", ", "\n")))
-        })
-    }
-    val dialogues = blocks(taught("dialogues.txt")).map { (h, body) ->
-        val turns = mutableListOf<Turn>()
-        var partner: Line? = null
-        val man = when (h[4]) { "man" -> true; "woman" -> false; else -> error("${h[0]}: man or woman?") }
-        var goal = ""
-        var replies = mutableListOf<Reply>()
-        fun flush() { partner?.let { turns += Turn(it, goal, replies) }; replies = mutableListOf() }
-        body.forEach { l ->
-            val rest = l.drop(1).trim()
-            when (l[0]) {
-                '>' -> { flush(); partner = line(cells(rest)).copy(man = man) }
-                '?' -> goal = rest
-                else -> replies += Reply(l[0], line(cells(rest)))
-            }
-        }
-        flush()
-        Dialogue(h[0], h[1], h[2], h[3], man, turns)
-    }
+    var decks = parseDecks(taught("phrases.txt")); private set
+    /** Takes in phrases.txt later. The web version fetches it only once someone opens Recall, Reading lines, or Search. */
+    fun decks(text: String) { decks = parseDecks(text); rebuildPhrases() }
+    var dialogues = parseDialogues(taught("dialogues.txt")); private set
+    /** Takes in dialogues.txt later. The web version fetches it only once someone opens Conversations, Recall, or Search. */
+    fun dialogues(text: String) { dialogues = parseDialogues(text); rebuildPhrases() }
     /** Picture books, the easiest first. */
     var books = Book.read(taught("books.txt"), taught("book-times.txt")); private set
     /** Takes in books.txt and the times of its words later, as with [tales]. */
@@ -147,23 +126,33 @@ class Content(read: (String) -> String) {
     val watch = Watch.read(taught("watch.txt"))
 
     /** The app's own stories. Each has its place in the course. */
-    val stories = stories(taught("stories.txt"))
+    var stories = parseStories(taught("stories.txt")); private set
+    /** Takes in stories.txt later. The web version fetches it only once someone opens Stories or a story. */
+    fun stories(text: String) { stories = parseStories(text) }
+    /** Universally known public-domain Phase 3A bridge stories. Lazy-loaded on Web. */
+    var bridge = parseStories(taught("bridge.txt")); private set
+    fun bridge(text: String) { bridge = parseStories(text) }
+    /** Wordless CC-BY animated shorts for Phase 3A live narration & retelling. Lazy-loaded on Web. */
+    var silentVideos = SilentVideos.read(taught("silent_videos.txt")); private set
+    fun silentVideos(text: String) { silentVideos = SilentVideos.read(text) }
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)
         Topic(line(p.take(4)), p[4].split("·").map { it.trim() })
     }
     /** Lessons in reading each script. */
-    val lessons: Map<Script, List<ScriptLesson>> = mapOf(Script.DEVANAGARI to "devanagari.txt", Script.NASTALIQ to "script.txt").mapValues { (script, file) ->
-        blocks(if (script.id in language.scripts) taught(file) else "").mapIndexed { i, (h, body) ->
-            val letters = if (body.size > 1) cells(body[0]).map { l -> l.split("=").let { Letter(it[0], it[1].substringBefore('~'), it[1].substringAfter('~'), it.getOrElse(2) { "" }) } } else emptyList()
-            ScriptLesson(script, i, h[0], h.getOrElse(1) { "" }, letters, cells(body.last()).map { w -> w.split(",").let { (a, b, ro) ->
-                if (script == Script.NASTALIQ) ScriptWord(a, b, ro) else ScriptWord(b, a, ro) } })
-        }
-    }
+    var lessons: Map<Script, List<ScriptLesson>> = parseLessons(
+        language,
+        if (Script.DEVANAGARI.id in language.scripts) taught("devanagari.txt") else "",
+        if (Script.NASTALIQ.id in language.scripts) taught("script.txt") else "",
+    ); private set
+    /** Takes in devanagari.txt and script.txt later. The web version fetches them only once someone opens Reading. */
+    fun lessons(devanagari: String, script: String) { lessons = parseLessons(language, devanagari, script) }
 
     /** Questions that several people answer, for [Rounds]. */
-    val prompts = blocks(taught("rounds.txt")).map { (h, body) -> Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet()) }
+    var prompts = parsePrompts(taught("rounds.txt")); private set
+    /** Takes in rounds.txt later. The web version fetches it only once someone opens Speaking. */
+    fun prompts(text: String) { prompts = parsePrompts(text) }
 
     /** Lines picked by hand from the recordings, to practise with. */
     val real = Real(taught("real.txt"))
@@ -198,20 +187,19 @@ class Content(read: (String) -> String) {
     var tales = ordered(taught("tales.txt")); private set
     /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
     fun tales(text: String) { tales = ordered(text) }
-    private fun ordered(text: String) = stories(text).sortedBy { it.load(common) }
+    private fun ordered(text: String) = parseStories(text).sortedBy { it.load(common) }
     /** Those among them from Pratham Books, and the old tales. */
     val longer get() = tales.filter { !it.credit!!.old }; val fables get() = tales.filter { it.credit!!.old }
-    val allStories get() = stories + tales
+    val allStories get() = stories + bridge + tales
 
     /** Recordings that may have been read aloud, by tools/library/readaloud.py. Nobody has listened to check, so they only come later. */
     /** How fast and how clearly each recording is spoken. The web version adds those of its packs. */
     val pace: MutableMap<String, Pace> = read("pace.txt").lines().filter { it.isNotBlank() }.associateTo(HashMap()) { l -> l.split(" ").let { it[0] to Pace(it[1].toFloat(), it[2].toInt()) } }
     val doubts: Set<String> = read("doubts.txt").lines().filter { it.isNotBlank() }.toSet()
 
-    val shows = taught("shows.txt").lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
-        val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-        rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
-    }
+    var shows = parseShows(taught("shows.txt")); private set
+    /** Takes in shows.txt later. The web version fetches it only once someone opens Videos. */
+    fun shows(text: String) { shows = parseShows(text) }
 
     /** Questions about clips of videos, by people who watched them. There may be none. */
     val quizzes = Quiz.read(taught("video-questions.txt"))
@@ -235,11 +223,15 @@ class Content(read: (String) -> String) {
     }
 
     /** The model replies of each dialogue; they enter review once that dialogue has been played. */
-    val talkPhrases = dialogues.associate { d ->
-        d.id to d.turns.mapIndexed { i, t -> Phrase("${d.id}$i", d.id, t.best.line) }
+    var talkPhrases: Map<String, List<Phrase>> = emptyMap(); private set
+    var phrases: Map<String, Phrase> = emptyMap(); private set
+    private fun rebuildPhrases() {
+        talkPhrases = dialogues.associate { d ->
+            d.id to d.turns.mapIndexed { i, t -> Phrase("${d.id}$i", d.id, t.best.line) }
+        }
+        phrases = (decks.flatMap { it.phrases } + talkPhrases.values.flatten()).associateBy { it.id }
     }
-    val phrases: Map<String, Phrase> =
-        (decks.flatMap { it.phrases } + talkPhrases.values.flatten()).associateBy { it.id }
+    init { rebuildPhrases() }
 
     companion object {
         /** Recordings shorter than this many seconds teach nothing and aren't listed. */
@@ -270,9 +262,56 @@ class Content(read: (String) -> String) {
             }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
         }
 
-        private fun stories(text: String) = blocks(text).map { (h, body) ->
+        private fun parseDecks(text: String) = blocks(text).map { (h, body) ->
+            Deck(h[0], h[1], h[2], h[3], body.map { l ->
+                val p = cells(l)
+                val whole = line(p.drop(1))
+                // Couplets are set as two half-lines, broken at the comma.
+                Phrase(p[0], h[0], if (h[0] != "poetry" && h[0] != "dohe") whole else whole.copy(
+                    ur = whole.ur.replace("، ", "\n"), hi = whole.hi.replace(", ", "\n"), ro = whole.ro.replace(", ", "\n")))
+            })
+        }
+
+        private fun parseDialogues(text: String) = blocks(text).map { (h, body) ->
+            val turns = mutableListOf<Turn>()
+            var partner: Line? = null
+            val man = when (h[4]) { "man" -> true; "woman" -> false; else -> error("${h[0]}: man or woman?") }
+            var goal = ""
+            var replies = mutableListOf<Reply>()
+            fun flush() { partner?.let { turns += Turn(it, goal, replies) }; replies = mutableListOf() }
+            body.forEach { l ->
+                val rest = l.drop(1).trim()
+                when (l[0]) {
+                    '>' -> { flush(); partner = line(cells(rest)).copy(man = man) }
+                    '?' -> goal = rest
+                    else -> replies += Reply(l[0], line(cells(rest)))
+                }
+            }
+            flush()
+            Dialogue(h[0], h[1], h[2], h[3], man, turns)
+        }
+
+        private fun parseLessons(language: Language, devaText: String, scriptText: String): Map<Script, List<ScriptLesson>> =
+            mapOf(Script.DEVANAGARI to devaText, Script.NASTALIQ to scriptText).mapValues { (script, raw) ->
+                blocks(if (script.id in language.scripts) raw else "").mapIndexed { i, (h, body) ->
+                    val letters = if (body.size > 1) cells(body[0]).map { l -> l.split("=").let { Letter(it[0], it[1].substringBefore('~'), it[1].substringAfter('~'), it.getOrElse(2) { "" }) } } else emptyList()
+                    ScriptLesson(script, i, h[0], h.getOrElse(1) { "" }, letters, cells(body.last()).map { w -> w.split(",").let { (a, b, ro) ->
+                        if (script == Script.NASTALIQ) ScriptWord(a, b, ro) else ScriptWord(b, a, ro) } })
+                }
+            }
+
+        private fun parseStories(text: String) = blocks(text).map { (h, body) ->
             fun of(c: Char) = body.filter { it[0] == c }.map { cells(it.drop(1)) }
             Story(h[0], h[1], h[2], h[3], of('=').map(::line), of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Credit(it[0], it[1], it[2], it[3], it[4], it.getOrElse(5) { "" }) })
+        }
+
+        private fun parsePrompts(text: String) = blocks(text).map { (h, body) ->
+            Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet())
+        }
+
+        private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
+            val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
+            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

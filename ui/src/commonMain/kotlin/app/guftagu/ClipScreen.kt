@@ -38,11 +38,15 @@ const val LEAD = 0.1f
     if (mine && p.failed) Quiet("This recording didn't play. Try again, or restart the app.")
 }
 
-@Composable fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+@Composable fun SegmentText(env: Env, clip: Clip, seg: Segment, english: Boolean, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null, onClick: (() -> Unit)? = null) {
     val now by remember(seg) { derivedStateOf { env.clips.playing && env.clips.position in seg.start..seg.end } }
     Panel(modifier, if (now) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick) {
         clip.roles.getOrNull(seg.speaker)?.let { Text(tr(it), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary) }
-        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) { Scripts(seg.line, env.store.settings, big = false, english = english) }
+        CompositionLocalProvider(LocalSaid provides Example(clip, seg)) {
+            Scripts(seg.line, env.store.settings, big = false, english = english, onWordTap = { startAt ->
+                onOpen?.invoke(); env.speaker.stop(); env.clips.play(clip, startAt, seg.end)
+            })
+        }
     }
 }
 
@@ -53,16 +57,17 @@ val FAULTS = listOf(Fault.READ to "It sounds read out", Fault.SLOW to "Too slow 
 private val SOUNDED = listOf(Sounded.TALKING to "Just talking", Sounded.STIFF to "A bit stiff", Sounded.READ to "Reading aloud")
 
 /** What stopped the learner, and what to do about it when the place comes back. */
-val STOPS = listOf(Stop.WORD to "A new word", Stop.FAST to "It went too fast", Stop.MEANING to "I'm not sure what they meant")
+val STOPS = listOf(Stop.WORD to "A new word", Stop.FAST to "It went too fast", Stop.MEANING to "I'm not sure what they meant", Stop.FRAME to "How the sentence was put")
 fun help(s: Stop) = when (s) {
     Stop.WORD -> "Listen for the new word in its line. Then look at the words, and hold it to see what it means or to keep it."
     Stop.FAST -> "Play it slower once, then at full speed. Words run together in real talk, and you often know every one of them."
     Stop.MEANING -> "Hear it together with what came just before. That often settles who or what they mean."
+    Stop.FRAME -> "Look at the short note on the form below, then hear the line once more."
 }
 
 /** Listen to a real person: whole and unseen, then questions, then piece by piece in growing lengths, then with the text. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun ClipScreen(env: Env, clip: Clip) {
+@Composable fun ClipScreen(env: Env, clip: Clip, open: (String) -> Unit = {}) {
     val s = env.store
     val p = env.clips
     val passes = remember { buildUp(clip.segments.size) }
@@ -183,6 +188,9 @@ fun help(s: Stop) = when (s) {
             }
             2 -> {
                 val r = passes[pass][piece]
+                val pieceLines = remember(r) { r.map { clip.segments[it].line } }
+                val anchors = remember(r) { Anchors.of(pieceLines, env.content.common) }
+                var anchorsShown by remember(pass, piece) { mutableStateOf(false) }
                 Text(if (passes[pass].size == 1) tr("The whole recording") else tr("Part %d of %d", piece + 1, passes[pass].size), style = MaterialTheme.typography.titleLarge)
                 Quiet(when {
                     passes[pass].size == 1 -> "Now all of it in one go."
@@ -190,9 +198,38 @@ fun help(s: Stop) = when (s) {
                     else -> "Longer pieces now. Hold the thread from start to end."
                 })
                 PlayBar(env, clip, clip.segments[r.first].start, clip.segments[r.last].end)
+                if (!shown && anchors.isNotEmpty()) {
+                    if (!anchorsShown) TextButton({ anchorsShown = true }) { Text(tr("Key words first")) }
+                    else Panel {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            anchors.forEach { a ->
+                                AssistChip(
+                                    onClick = { env.ask(Asked(a, a)) },
+                                    label = { Text(a.one(roman, hindi)) },
+                                )
+                            }
+                        }
+                    }
+                }
                 if (shown && pass == 0 && passes.size > 1) {
                     Text(tr("What stopped you?"), style = MaterialTheme.typography.titleMedium)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { STOPS.forEach { (v, l) -> FilterChip(stuck[piece] == v, { if (stuck[piece] == v) stuck.remove(piece) else stuck[piece] = v }, { Text(tr(l)) }) } }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        STOPS.forEach { (v, l) ->
+                            FilterChip(
+                                stuck[piece] == v,
+                                {
+                                    if (stuck[piece] == v) stuck.remove(piece)
+                                    else {
+                                        stuck[piece] = v
+                                        if (v == Stop.FRAME && s.settings.effectivePhase >= 3) {
+                                            Frames.detect(pieceLines).forEach { s.finish("need-frame:${it.id}") }
+                                        }
+                                    }
+                                },
+                                { Text(tr(l)) },
+                            )
+                        }
+                    }
                     Quiet("If you say, this place comes back once more before the longer pieces.")
                 }
                 if (shown) { ScriptPicker(s); r.forEach { SegmentText(env, clip, clip.segments[it], english = true) } }
@@ -200,10 +237,37 @@ fun help(s: Stop) = when (s) {
             5 -> {
                 val r = passes[0][spots[spot]]; val stop = stuck.getValue(spots[spot])
                 val first = if (stop == Stop.MEANING) maxOf(0, r.first - 1) else r.first; val from = clip.segments[first].start
+                val pieceLines = remember(spot) { (first..r.last).map { clip.segments[it].line } }
+                val anchors = remember(spot) { Anchors.of(pieceLines, env.content.common) }
+                var anchorsShown by remember(spot) { mutableStateOf(false) }
+                var showWhy by remember(spot) { mutableStateOf(false) }
+                val frame = remember(spot, s.settings.effectivePhase) {
+                    if (s.settings.effectivePhase >= 3 && (stop == Stop.FRAME || stop == Stop.MEANING)) Frames.detect(pieceLines).firstOrNull() else null
+                }
                 Text(tr("Where you got stuck: %d of %d", spot + 1, spots.size), style = MaterialTheme.typography.titleLarge)
                 Quiet(STOPS.first { it.first == stop }.second)
                 Text(tr(help(stop)), style = MaterialTheme.typography.bodyLarge)
                 key(spot) { PlayBar(env, clip, from, clip.segments[r.last].end) }
+                if (!shown && anchors.isNotEmpty()) {
+                    if (!anchorsShown) TextButton({ anchorsShown = true }) { Text(tr("Key words first")) }
+                    else Panel {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            anchors.forEach { a ->
+                                AssistChip(
+                                    onClick = { env.ask(Asked(a, a)) },
+                                    label = { Text(a.one(roman, hindi)) },
+                                )
+                            }
+                        }
+                    }
+                }
+                if (frame != null) {
+                    TextButton({ showWhy = !showWhy }) { Text(tr("Why this form?")) }
+                    if (showWhy) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Scripts(frame.title, s.settings, big = false)
+                        Scripts(frame.why, s.settings, big = false)
+                    }
+                }
                 if (shown) { ScriptPicker(s); (first..r.last).forEach { SegmentText(env, clip, clip.segments[it], english = true) } }
             }
             4 -> {
@@ -217,9 +281,9 @@ fun help(s: Stop) = when (s) {
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
                     else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
-                Quiet("Press and hold any word to keep it, or to hear other people say it.")
+                Quiet("Tap any word to hear from there. Press and hold a word to keep it, or to hear other people say it.")
                 clip.segments.forEachIndexed { i, seg ->
-                    SegmentText(env, clip, seg, i in opened) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
+                    SegmentText(env, clip, seg, i in opened, onOpen = { if (i !in opened) opened.add(i) }) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
                 if (clip.private) {
                     val book = env.book()
@@ -244,6 +308,31 @@ fun help(s: Stop) = when (s) {
                             }
                         }
                     }
+                    val clarifications = env.privateLibrary.story(clip.id)?.clarifications.orEmpty()
+                    if (clarifications.isNotEmpty()) Panel {
+                        Text(tr("Clarifying words (Word · Sentence · Word)"), style = MaterialTheme.typography.titleMedium)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            clarifications.forEach { clar ->
+                                val clarClip = remember(clar.id, clar.audioFile) {
+                                    PrivateStory(
+                                        id = "clar_${clar.id}",
+                                        title = clar.word,
+                                        speaker = "",
+                                        source = StorySource.NURTURER,
+                                        audioFile = clar.audioFile,
+                                        audioExt = clar.audioExt,
+                                        seconds = clar.seconds.coerceAtLeast(1f),
+                                        segments = emptyList(),
+                                    ).toClip()
+                                }
+                                AssistChip(
+                                    onClick = { env.speaker.stop(); p.play(clarClip) },
+                                    label = { Text("● ${clar.word}") },
+                                )
+                            }
+                        }
+                    }
+                    TextButton({ open("studio:edit:${clip.id}") }) { Text(tr("Clarify a word")) }
                     TextButton({ confirmDelete = true }) { Text(tr("Delete recording")) }
                 } else {
                     if (clip.vocab.isNotEmpty()) Text(tr("Words to keep"), style = MaterialTheme.typography.titleMedium)

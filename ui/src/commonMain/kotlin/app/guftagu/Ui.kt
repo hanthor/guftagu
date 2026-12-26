@@ -3,7 +3,7 @@ package app.guftagu
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.awaitLongPressOrCancellation
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -70,6 +71,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     var pendingImport by mutableStateOf<AudioImport?>(null)
     /** Active Phase 2 split-role paired Together session, if any. */
     var liveSession by mutableStateOf<PairedSessionState?>(null)
+    /** Active live Iroh Barrier information-gap game, if any. */
+    var liveBarrier by mutableStateOf<LiveBarrierState?>(null)
     /** Session ID already persisted into Store via Together.keep(...) on the learner phone. */
     var liveKeptSessionId by mutableStateOf("")
 
@@ -81,17 +84,48 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
                         val role = if (frame.hostRole == "nurturer") "learner" else "nurturer"
                         liveSession = PairedSession.start(frame, role)
                     }
+                    is PairProtocol.ControlFrame.BarrierStart -> {
+                        val localRole = if (frame.symmetric) {
+                            if (frame.hostRole == BarrierRole.PEER_A.wire) BarrierRole.PEER_B else BarrierRole.PEER_A
+                        } else {
+                            if (frame.hostRole == BarrierRole.HELPER.wire) BarrierRole.LEARNER else BarrierRole.HELPER
+                        }
+                        liveBarrier = BarrierSync.start(frame, localRole)
+                    }
+                    is PairProtocol.ControlFrame.BarrierPick,
+                    is PairProtocol.ControlFrame.BarrierRound,
+                    -> liveBarrier = liveBarrier?.let { BarrierSync.apply(it, frame) }
+                    is PairProtocol.ControlFrame.SessionEnd -> {
+                        liveSession = liveSession?.let { PairedSession.apply(it, frame) }
+                        liveBarrier = liveBarrier?.let { BarrierSync.apply(it, frame) }
+                    }
                     else -> liveSession = liveSession?.let { PairedSession.apply(it, frame) }
                 }
             },
             onPanelAudio = { clip ->
-                liveSession = liveSession?.let { PairedSession.withPanelAudio(it, clip) }
+                if (clip.stepId.startsWith("barrier:")) {
+                    liveBarrier = liveBarrier?.let { it.copy(voiceHints = it.voiceHints + clip) }
+                } else {
+                    liveSession = liveSession?.let { PairedSession.withPanelAudio(it, clip) }
+                }
             },
         )
     }
 
     fun startPairedSession(frame: PairProtocol.ControlFrame.SessionStart, localRole: String) {
         liveSession = PairedSession.start(frame, localRole)
+    }
+
+    fun startLiveBarrier(frame: PairProtocol.ControlFrame.BarrierStart, localRole: BarrierRole) {
+        liveBarrier = BarrierSync.start(frame, localRole)
+    }
+
+    fun endLiveBarrier(sendEnd: Boolean) {
+        val cur = liveBarrier
+        if (sendEnd && cur != null && !cur.ended && peerTransport.state == PeerConnectionState.CONNECTED) {
+            peerTransport.sendControl(PairProtocol.ControlFrame.SessionEnd(cur.sessionId, "done"))
+        }
+        liveBarrier = null
     }
 
     fun endPairedSession(sendEnd: Boolean) {
@@ -199,17 +233,50 @@ val LocalSaid = compositionLocalOf<Example?> { null }
         textAlign = if (bengali && align == TextAlign.Start) TextAlign.Left else align, color = LocalContentColor.current))
 }
 
-/** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in. */
-@Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?): Modifier {
-    val ask = LocalAsk.current ?: return this
+/** Press and hold a word to ask about it. A short tap still reaches whatever the text sits in, and triggers [onTapWord] when provided. */
+@Composable private fun Modifier.asks(line: Line, shown: String, layout: () -> TextLayoutResult?, onTapWord: ((IntRange) -> Unit)? = null): Modifier {
+    val ask = LocalAsk.current
+    if (ask == null && onTapWord == null) return this
+    val currentAsk by rememberUpdatedState(ask)
+    val currentTap by rememberUpdatedState(onTapWord)
     val said = LocalSaid.current
     val touch = LocalHapticFeedback.current
-    return pointerInput(line, shown) {
+    return pointerInput(line, shown, onTapWord != null) {
         awaitEachGesture {
-            val held = awaitLongPressOrCancellation(awaitFirstDown(requireUnconsumed = false).id) ?: return@awaitEachGesture
-            val at = layout()?.getOffsetForPosition(held.position) ?: return@awaitEachGesture
-            Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); ask(Asked(Follow.cut(line, it), line, said)) }
-            do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
+            val down = awaitFirstDown(requireUnconsumed = false)
+            var lastPos = down.position
+            var cancelled = false
+            val upChange = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Main)
+                    val change = event.changes.firstOrNull { it.id == down.id }
+                    if (change == null || change.isConsumed) { cancelled = true; return@withTimeoutOrNull null }
+                    lastPos = change.position
+                    if (!change.pressed) return@withTimeoutOrNull change
+                    if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                        cancelled = true
+                        return@withTimeoutOrNull null
+                    }
+                }
+                @Suppress("UNREACHABLE_CODE") null
+            }
+            if (upChange != null) {
+                val tap = currentTap
+                if (tap != null && !upChange.isConsumed && (upChange.position - down.position).getDistance() < viewConfiguration.touchSlop) {
+                    val at = layout()?.getOffsetForPosition(upChange.position)
+                    val range = if (at != null) Follow.range(shown, line.ur, at) else null
+                    if (range != null) {
+                        upChange.consume()
+                        tap(range)
+                    }
+                }
+            } else if (!cancelled) {
+                val at = layout()?.getOffsetForPosition(lastPos) ?: return@awaitEachGesture
+                currentAsk?.let { openAsk ->
+                    Follow.range(shown, line.ur, at)?.let { touch.performHapticFeedback(HapticFeedbackType.LongPress); openAsk(Asked(Follow.cut(line, it), line, said)) }
+                }
+                do { val e = awaitPointerEvent(); e.changes.forEach { it.consume() } } while (e.changes.any { it.pressed })
+            }
         }
     }
 }
@@ -220,12 +287,24 @@ fun Line.one(roman: Boolean, devanagari: Boolean) = (if (roman) ro else if (deva
 fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBlank())
 
 /** A line in whichever scripts the learner has switched on, with the word being spoken picked out, in the recording it comes from or by the phone's voice. When nothing is, [mark] is, where a word stands in its Urdu. */
-@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null) {
+@Composable fun Scripts(line: Line, settings: Settings, modifier: Modifier = Modifier, big: Boolean = true, english: Boolean = true, mark: IntRange? = null, onWordTap: ((Float) -> Unit)? = null) {
     // Redraws only when the word changes, not at every tick of the clock.
-    val clips = LocalClips.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
+    val clips = LocalClips.current; val speaker = LocalSpeaker.current; val from = LocalSaid.current?.takeIf { it.segment.line.ur == line.ur }
     val said by remember(clips, from) { derivedStateOf { if (clips != null && from != null) clips.said(from.clip, from.segment) else null } }
-    val at = said ?: LocalSpeaker.current?.at?.takeIf { it.line.ur == line.ur }
+    val at = said ?: speaker?.at?.takeIf { it.line.ur == line.ur }
     val glow = SpanStyle(background = Color(0x80E9B44C))
+    val singleIndic = (settings.showUr xor settings.showHi) && line.ur.isNotBlank() && line.hi.isNotBlank()
+    var bridged by remember(line) { mutableStateOf<Line?>(null) }
+    LaunchedEffect(bridged) { if (bridged != null) { delay(1800); bridged = null } }
+    val onTapWord: ((IntRange) -> Unit)? = if (from != null && clips != null) {
+        { range ->
+            if (singleIndic) bridged = Follow.cut(line, range)
+            val startAt = from.segment.whenSaid(range)?.let { maxOf(from.segment.start, it - LEAD) } ?: from.segment.start
+            speaker?.stop()
+            if (onWordTap != null) onWordTap(startAt)
+            else clips.play(from.clip, startAt, from.segment.end)
+        }
+    } else null
     @Composable fun lit(s: String): AnnotatedString {
         if (at == null && mark == null) return AnnotatedString(s)
         val text = at?.text ?: line.ur; val map = remember(text, s) { Follow.map(text, s) }
@@ -235,12 +314,21 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     }
     var ur by remember { mutableStateOf<TextLayoutResult?>(null) }; var hi by remember { mutableStateOf<TextLayoutResult?>(null) }; var ro by remember { mutableStateOf<TextLayoutResult?>(null) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        bridged?.let { b ->
+            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                    Urdu(b.ur, 18)
+                    Text("↔", style = MaterialTheme.typography.bodyMedium)
+                    Text(b.hi, fontFamily = Mukta, fontSize = 17.sp)
+                }
+            }
+        }
         // Library recordings have no roman; never leave a line blank for that.
         val bare = !settings.showUr && !settings.showHi && line.ro.isEmpty()
-        @Composable fun urLine() { if (settings.own(line)) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur) { ur }) { ur = it } }
-        @Composable fun hiLine() { if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi) { hi }, onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta) }
+        @Composable fun urLine() { if (settings.own(line)) Urdu(lit(line.ur), if (big) 25 else 19, Modifier.fillMaxWidth().asks(line, line.ur, { ur }, onTapWord)) { ur = it } }
+        @Composable fun hiLine() { if ((settings.showHi || bare) && line.hi.isNotEmpty()) Text(lit(line.hi), Modifier.asks(line, line.hi, { hi }, onTapWord), onTextLayout = { hi = it }, fontSize = if (big) 21.sp else 17.sp, lineHeight = if (big) 31.sp else 25.sp, fontFamily = Mukta) }
         if (settings.hindiFirst) { hiLine(); urLine() } else { urLine(); hiLine() }
-        if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), Modifier.asks(line, line.ro) { ro }, onTextLayout = { ro = it }, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (settings.roman && line.ro.isNotEmpty()) Text(lit(line.ro), Modifier.asks(line, line.ro, { ro }, onTapWord), onTextLayout = { ro = it }, style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (english && !settings.urduOnly && line.en.isNotEmpty()) Text(line.en, Modifier.padding(top = 4.dp), style = if (big) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
     }
 }
