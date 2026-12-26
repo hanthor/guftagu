@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, person, speaks, latin, begin, U } from './people.mjs'
+import { IPHONE, SMALL, person, speaks, latin, begin, large, fits, U } from './people.mjs'
 
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 const TINY_WAV = Buffer.from(
@@ -54,6 +54,8 @@ test('studio persists imported story and W-S-W word clip in IndexedDB with zero 
   await reloaded.waitFor()
   assert.match(await reloaded.textContent(), /चाय का किस्सा/)
   assert.match(await reloaded.textContent(), /● चाबी/)
+  await p.setViewportSize(SMALL.viewport); await large(p)
+  await fits(p, 'studio with a saved story')
 
   // Delete cleanly and verify persistence after reload
   await reloaded.getByRole('button', { name: 'Delete story' }).click()

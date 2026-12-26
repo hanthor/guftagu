@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, person, speaks, latin, begin, U } from './people.mjs'
+import { IPHONE, SMALL, person, speaks, latin, begin, large, fits, U } from './people.mjs'
 
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
@@ -38,4 +38,45 @@ test('together mode has no Latin text in Hindi-only No English mode', async t =>
   await p.getByRole('button', { name: 'शुरू कीजिए' }).click()
   await p.locator('.bottom button').first().waitFor()
   assert.deepEqual(await latin(p), [], 'together active step has no Latin')
+})
+
+const byEar = async p => {
+  await p.goto(U + '/together')
+  await p.getByLabel(/By ear \(no reading\)/).check()
+}
+
+test('By ear says that an online voice sends what it reads, and then speaks with it', async t => {
+  const p = await person(t, SCREEN); await speaks(p, [['Google हिन्दी', 'hi-IN', false]]); await begin(p, /^Just starting/, [/Hindi letters/])
+  await byEar(p)
+  await p.getByText(/This browser's voice works online/).waitFor()
+  await p.getByRole('button', { name: 'Start' }).click()
+  await p.waitForFunction(() => window.said.length >= 1)
+})
+
+test('By ear keeps the words on screen in a browser with no voice to say them', async t => {
+  const p = await person(t, SCREEN); await begin(p, /^Just starting/, [/Hindi letters/])
+  await byEar(p)
+  await p.getByText(/no Hindi or Urdu voice/).waitFor()
+  await p.getByRole('button', { name: 'Start' }).click()
+  await p.getByRole('heading', { name: 'For you' }).waitFor()
+})
+
+test('a By ear session fits a small screen with large text, with no Latin in No English', async t => {
+  const p = await person(t, SMALL); await speaks(p); await p.goto(U)
+  await p.getByRole('button', { name: 'हिन्दी', exact: true }).click()
+  await p.locator('.pick').nth(2).click()
+  await p.locator('.bottom button').click()
+  await p.waitForURL('**/r/*')
+  await p.goto(U + '/together')
+  await p.locator('input[type=checkbox]').first().waitFor()
+  await large(p)
+  for (const box of await p.locator('input[type=checkbox]').all()) await box.check()
+  await fits(p, 'together setup'); assert.deepEqual(await latin(p), [])
+  await p.locator('main button.main').click()
+  for (let step = 0; await p.locator('.bottom button.main').count(); step++) {
+    assert.ok(step < 100, 'the session ends')
+    await fits(p, 'together step ' + step); assert.deepEqual(await latin(p), [])
+    await p.locator('.bottom button.main').click()
+  }
+  await fits(p, 'together done'); assert.deepEqual(await latin(p), [])
 })
