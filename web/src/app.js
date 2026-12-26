@@ -184,6 +184,7 @@ function home() {
     h('ul', { class: 'tiles two' }, [['stories', k('Stories'), k('To hear and to read')], ['talks', k('Conversations'), k('You take one side')]].map(([x, t, sub]) => h('li', {}, h('a', { class: 'card tile', href: '/' + x }, picture(x), h('b', {}, tr(t)), h('span', { class: 'quiet' }, tr(sub)))))),
     h('a', { class: 'card', href: '/reading' }, h('b', {}, tr('Reading')), h('span', { class: 'quiet' }, tr('Five minutes, a few letters at a time'))),
     h('a', { class: 'card', href: '/speaking' }, h('b', {}, tr('One question, several voices')), h('span', { class: 'quiet' }, tr('Hear people answer, then record yourself'))),
+    h('a', { class: 'card', href: '/together' }, h('b', {}, tr('Practise with someone')), h('span', { class: 'quiet' }, tr('Share one screen with a helper'))),
     h('h2', {}, tr('By theme')), link(tr('Search by word or title'), '/all', 'edge'),
     h('ul', { class: 'list' }, web.themes().map(x => h('li', {}, h('a', { class: 'card', href: `/theme/${x.id}` }, h('b', {}, x.title), h('span', { class: 'quiet' }, count(x.count) + (x.heard ? ' · ' + tr('%d heard', x.heard) : '')))))),
     online && watchCard(), online && h('a', { class: 'card', href: '/videos' }, h('b', {}, tr('Clips from YouTube')), h('span', { class: 'quiet' }, tr('Keep sentences from any video, and practise them'))),
@@ -561,6 +562,72 @@ function strip(id) {
       ...s.panels.map((p, i) => h('div', { class: 'panel' }, look(i, tr('Picture %d', i + 1)), scripts(p.line), button(tr('Hear it again'), () => speakLine(p.line), 'plain'))))
   }
   leave = time; listen(0)
+}
+
+// ---- Nurturer Together mode with By ear (no reading) TTS (#199).
+function together() {
+  let byEar = false, none = false, listenOnly = web.settings().listenOnly
+  const top = { title: tr('Practise with someone'), back: '/' }
+  const speakLine = line => voice.say('together', [line], { whole: true })
+  const drawPic = (pic, alt = '') => pic && PICS[pic] && h('img', { src: PICS[pic], alt, class: 'leaf' })
+  function setup() {
+    page(top,
+      h('p', {}, tr('Share one screen with a helper who speaks the language.')),
+      h('section', { class: 'panel' },
+        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
+        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked } }), h('span', {}, h('b', {}, tr('Starting from zero')))),
+        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
+      button(tr('Start'), () => run(), 'main', 'play'))
+  }
+  function run() {
+    const plan = web.together(Math.floor(Math.random() * 2 ** 31), none, listenOnly)
+    const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
+    const [time, to] = timed()
+    let reveal = false
+    function advance(known) {
+      const s = queue.shift()
+      if (!s) return finish()
+      if (s.checked) {
+        const again = seen.has(s.word.ur)
+        seen.add(s.word.ur)
+        if (!known && !again) queue.push(s)
+        if (known && !again) knew.push(s.word)
+        else if (!known && !again) notYet.push(s.word)
+      }
+      reveal = false
+      if (queue.length) to(show)
+      else finish()
+    }
+    function show() {
+      const s = queue[0], done = total - queue.length, hideText = byEar && !reveal
+      const helperBox = h('section', { class: 'panel soft' },
+        h('h3', {}, tr('For the helper')),
+        !hideText && scripts(s.helper),
+        h('div', { class: 'row' },
+          button(tr('Hear it again'), () => speakLine(s.helper), 'tonal', 'play'),
+          byEar && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; show() }, 'plain')))
+      const grid = s.among.length > 0 && h('div', { class: 'whiches' }, s.among.map(id => h('div', { class: 'which' }, drawPic(id))))
+      const learnerBox = !hideText && h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(s.learner))
+      const bottom = s.checked
+        ? [button(tr('Not yet'), () => advance(false), 'edge'), button(tr('Knew it'), () => advance(true), 'main')]
+        : button(tr('Next'), () => advance(true), 'main')
+      page({ ...top, progress: total ? 100 * Math.max(0, done) / total : 0, bottom },
+        helperBox,
+        grid || (s.pic ? drawPic(s.pic) : null),
+        learnerBox)
+      if (byEar) speakLine(s.helper)
+    }
+    function finish() {
+      web.togetherDone(knew, notYet, plan.tale || '')
+      time()
+      page({ ...top, progress: 100, bottom: link(tr('Go to the start'), '/', 'main') },
+        h('h2', {}, tr('Session done')),
+        h('p', {}, tr('Knew it: %d', knew.length)),
+        notYet.length > 0 && h('p', {}, tr('Not yet: %d', notYet.length)))
+    }
+    leave = time; show()
+  }
+  setup()
 }
 
 // ---- Videos for beginners, by others, on YouTube.
@@ -1091,6 +1158,7 @@ function route() {
   else if (p === '/you') you()
   else if (p === '/videos') videos()
   else if (p === '/speaking') return speaking()
+  else if (p === '/together') return together()
   else lost()
 }
 const places = new Map()   // how far down each page was, for coming back to it

@@ -106,7 +106,7 @@ class CoreTest {
             assertTrue(Queue.build(content, store.memory, store.playedDialogues(), store.log().fresh, 8, today)
                 .none { it.isNew }, "queue is empty after finishing it")
             if (q.isEmpty()) store.finish("story:nawab")
-            if (d % 7 == 0) content.dialogues.getOrNull(d / 7)?.let { store.finish("talk:${it.id}") }
+            if (d % 6 == 0) content.dialogues.getOrNull(d / 6)?.let { store.finish("talk:${it.id}") }
             assertEquals(d + 1, store.streak())
             today++
         }
