@@ -158,9 +158,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2C',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'spec',
-        'built_in': 'Spec\'d in docs/nurturer-pairing.md',
-        'gap_note': 'Build 3 sketch modes (draw-as-you-go, pre-drawn frames, setting map) + 12 Phase 2 mini-life-story prompts + native-pair observation.',
+        'status': 'built',
+        'built_in': 'life_prompts.txt (12 prompts) + Sketches.kt + SketchScreen.kt + Iroh SKETCH_BUNDLE + Web /sketches IndexedDB (live/frames/map modes)',
+        'gap_note': '',
     },
     {
         'id': 'procedural_routines',
@@ -1043,7 +1043,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'make.txt'):
+    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or line.startswith('#') or line.startswith('@'):
@@ -1279,6 +1279,20 @@ def audit(lang='ur'):
             modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
             arch = (m['archetype'] or 'silent_cartoon_3a') if m else 'silent_cartoon_3a'
             add('silent_videos', ph, reg_range, sp, modes, arch)
+
+    # life_prompts.txt (Phase 2C sketch-anchored personal life stories)
+    prompts_txt = read_optional('life_prompts.txt', lang)
+    if prompts_txt:
+        for h, _body in blocks(prompts_txt):
+            pid = h[0]
+            expected_meta_keys.add(f'prompt:{pid}')
+            m = meta_entries.get(f'prompt:{pid}')
+            ph = m['phase'] if (m and m['phase'] in range(1, 7)) else 2
+            reg_range = m['register'] if m else range(0, 5)
+            sp = (m['subphase'] or '2C') if m else '2C'
+            modes = (m['modes'] or ['solo_input', 'nurturer_1phone', 'nurturer_2phone']) if m else ['solo_input', 'nurturer_1phone', 'nurturer_2phone']
+            arch = (m['archetype'] or 'personal_sketches_2c') if m else 'personal_sketches_2c'
+            add('life_prompts', ph, reg_range, sp, modes, arch)
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)

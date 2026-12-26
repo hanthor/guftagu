@@ -291,6 +291,7 @@ class IrohTransport(
                             is PairProtocol.ControlFrame.StoryOffer -> handleStoryOffer(bi.send(), bi.recv(), frame, onStoryReceived)
                             is PairProtocol.ControlFrame.PanelRecording -> handlePanelRecording(bi.send(), bi.recv(), frame, onStoryReceived)
                             is PairProtocol.ControlFrame.ClarificationClip -> handleClarificationClip(bi.send(), bi.recv(), frame)
+                            is PairProtocol.ControlFrame.SketchBundle -> handleSketchBundle(bi.send(), frame)
                             is PairProtocol.ControlFrame.SessionStart,
                             is PairProtocol.ControlFrame.StepAdvance,
                             is PairProtocol.ControlFrame.LearnerTap,
@@ -351,6 +352,7 @@ class IrohTransport(
             sent = true,
             sha256 = sha,
             clarifications = emptyList(),
+            sketch = null,
         )
         main.post { onStoryReceived(decoded) }
         writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeId, true))
@@ -474,6 +476,27 @@ class IrohTransport(
         runCatching { send.finish() }
     }
 
+    private suspend fun handleSketchBundle(
+        send: SendStream,
+        frame: PairProtocol.ControlFrame.SketchBundle,
+    ) {
+        val safeStoryId = runCatching { AndroidPrivateLibrary.requireSafeStoryId(frame.storyId) }.getOrNull()
+        if (safeStoryId == null || frame.sketchJson.length > Sketches.MAX_SKETCH_JSON_BYTES) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(frame.storyId, false, "invalid"))
+            runCatching { send.finish() }
+            return
+        }
+        val decoded = SketchData.decode(frame.sketchJson)
+        if (decoded == null) {
+            writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeStoryId, false, "decode"))
+            runCatching { send.finish() }
+            return
+        }
+        main.post { library.saveSketch(safeStoryId, decoded) }
+        writeFrame(send, PairProtocol.ControlFrame.StoryAck(safeStoryId, true))
+        runCatching { send.finish() }
+    }
+
     private fun writeAtomically(target: File, bytes: ByteArray) {
         val tmp = File(target.parentFile, "${target.name}.tmp")
         tmp.writeBytes(bytes)
@@ -510,7 +533,7 @@ class IrohTransport(
                     ?: error("Peer did not accept story.")
                 if (!accept.accepted) error("Declined: ${accept.reason}")
                 bi.send().writeAll(audioBytes)
-                val metaBytes = PrivateStory.encode(story.copy(sha256 = sha, sent = true)).encodeToByteArray()
+                val metaBytes = PrivateStory.encode(story.copy(sha256 = sha, sent = true, sketch = null)).encodeToByteArray()
                 bi.send().writeAll(PairProtocol.packLengthPrefixed(metaBytes))
                 runCatching { bi.send().finish() }
                 val ack = readFrame(bi.recv()) as? PairProtocol.ControlFrame.StoryAck
@@ -541,6 +564,16 @@ class IrohTransport(
                     runCatching { clarBi.send().finish() }
                     val clarAck = readFrame(clarBi.recv()) as? PairProtocol.ControlFrame.StoryAck
                     require(clarAck?.received == true) { clarAck?.reason ?: "No receipt for word clip." }
+                }
+                story.sketch?.let { sk ->
+                    val skJson = SketchData.encode(sk)
+                    if (skJson.length <= Sketches.MAX_SKETCH_JSON_BYTES) {
+                        val skBi = conn.openBi()
+                        writeFrame(skBi.send(), PairProtocol.ControlFrame.SketchBundle(story.id, skJson))
+                        runCatching { skBi.send().finish() }
+                        val skAck = readFrame(skBi.recv()) as? PairProtocol.ControlFrame.StoryAck
+                        require(skAck?.received == true) { skAck?.reason ?: "No receipt for sketch." }
+                    }
                 }
             }
             main.post {

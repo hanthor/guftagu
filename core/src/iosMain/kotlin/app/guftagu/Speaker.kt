@@ -22,6 +22,7 @@ class Speaker(
     private val voices: () -> List<PhoneVoice> = ::phoneVoices, private val synthesizer: AVSpeechSynthesizer = AVSpeechSynthesizer(), private val turns: Turns = phoneTurns,
     /** The voices the language's settings name. Without any, it is Urdu and Hindi. */
     private val languages: () -> List<String> = { emptyList() },
+    private val pakistan: () -> Boolean = { false },
     private val preference: () -> String,
 ) : Speaking {
     override var voice by mutableStateOf(Voice.LOADING)
@@ -65,7 +66,7 @@ class Speaker(
     override fun connect() = choose()
     override fun choose() {
         silent = false
-        cast = Cast(voices(), urduFirst = preference() == "ur", languages = languages())
+        cast = Cast(voices(), urduFirst = preference() == "ur", languages = languages(), pakistan = pakistan())
         voice = cast.voice
     }
 

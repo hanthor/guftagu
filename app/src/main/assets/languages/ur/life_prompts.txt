@@ -1,0 +1,54 @@
+# festival | live | A childhood festival | بچپن کا کوئی تہوار | बचपन का कोई त्योहार | bachpan ka koi tyohaar
+@ گھر میں کیا تیاری ہوتی تھی؟ | घर में क्या तैयारी होती थी? | ghar mein kya taiyaari hoti thi? | What preparations happened at home?
+@ کون کون آتا تھا؟ | कौन कौन आता था? | kaun kaun aata tha? | Who used to visit?
+@ سب سے خاص کھانا کیا تھا؟ | सबसे ख़ास खाना क्या था? | sabse khaas khaana kya tha? | What was the most special food?
+@ آپ کو سب سے زیادہ کیا پسند تھا؟ | आपको सबसे ज़्यादा क्या पसंद था? | aapko sabse zyaada kya pasand tha? | What did you like the most?
+# bicycle | frames | Learning to ride a bicycle | سائیکل چلانا سیکھنا | साइकिल चलाना सीखना | saikil chalaana seekhna
+@ پہلے کس نے سکھایا؟ | पहले किसने सिखाया? | pehle kisne sikhaaya? | Who taught you first?
+@ کہاں گرے یا ڈرے؟ | कहाँ गिरे या डरे? | kahaan gire ya dare? | Where did you fall or get scared?
+@ پھر اکیلے کب چلائی؟ | फिर अकेले कब चलाई? | phir akele kab chalaai? | When did you ride alone?
+@ پہلی بار کیسا لگا؟ | पहली बार कैसा लगा? | pehli baar kaisa laga? | How did it feel the first time?
+# train | map | First train trip | پہلا ٹرین کا سفر | पहला ट्रेन का सफ़र | pehla train ka safar
+@ سفر کہاں سے شروع ہوا؟ | सफ़र कहाँ से शुरू हुआ? | safar kahaan se shuru hua? | Where did the journey begin?
+@ اسٹیشن پر کیا دیکھا؟ | स्टेशन पर क्या देखा? | station par kya dekha? | What did you see at the station?
+@ راستے میں کیا کھایا یا خریدا؟ | रास्ते में क्या खाया या ख़रीदा? | raaste mein kya khaaya ya khareeda? | What did you eat or buy on the way?
+@ کہاں اترے؟ | कहाँ उतरे? | kahaan utre? | Where did you get off?
+# neighbor | live | A favorite neighbor | ایک پیارا پڑوسی | एक प्यारा पड़ोसी | ek pyaara padosi
+@ ان کا گھر کہاں تھا؟ | उनका घर कहाँ था? | unka ghar kahaan tha? | Where was their house?
+@ ان کی کون سی عادت یاد ہے؟ | उनकी कौन सी आदत याद है? | unki kaun si aadat yaad hai? | What habit of theirs do you remember?
+@ کبھی کوئی مدد یا قصہ؟ | कभी कोई मदद या क़िस्सा? | kabhi koi madad ya qissa? | Any moment of help or story?
+# monsoon | frames | A sudden monsoon | اچانک تیز بارش | अचानक तेज़ बारिश | achaanak tez baarish
+@ بارش شروع ہونے سے پہلے کیا ہو رہا تھا؟ | बारिश शुरू होने से पहले क्या हो रहा था? | baarish shuru hone se pehle kya ho raha tha? | What was happening before the rain started?
+@ آپ کہاں رکے یا بھاگے؟ | आप कहाँ रुके या भागे? | aap kahaan ruke ya bhaage? | Where did you stop or run?
+@ گھر پہنچ کر کیا کیا؟ | घर पहुँचकर क्या किया? | ghar pahunchkar kya kiya? | What did you do after getting home?
+@ اگلی صبح باہر کیسا لگا؟ | अगली सुबह बाहर कैसा लगा? | agli subah baahar kaisa laga? | How did it look outside next morning?
+# kitchen | map | Inside our old kitchen | ہمارا پرانا باورچی خانہ | हमारा पुराना रसोईघर | hamaara puraana rasoighar
+@ چولہا اور برتن کہاں تھے؟ | चूल्हा और बर्तन कहाँ थे? | choolha aur bartan kahaan the? | Where were the stove and pots?
+@ صبح کی خوشبو کیسی تھی؟ | सुबह की ख़ुशबू कैसी थी? | subah ki khushboo kaisi thi? | What did mornings smell like?
+@ کون سب سے پہلے اٹھتا تھا؟ | कौन सबसे पहले उठता था? | kaun sabse pehle uthta tha? | Who woke up first?
+# market | map | Walking through the bazaar | بازار کا ایک چکر | बाज़ार का एक चक्कर | baazaar ka ek chakkar
+@ سب سے پہلے کس دکان پر گئے؟ | सबसे पहले किस दुकान पर गए? | sabse pehle kis dukaan par gaye? | Which shop did you visit first?
+@ وہاں کیا خریدا؟ | वहाँ क्या ख़रीदा? | wahaan kya khareeda? | What did you buy there?
+@ راستے میں کس سے ملے؟ | रास्ते में किससे मिले? | raaste mein kisse mile? | Who did you meet on the way?
+# powercut | frames | Evening without electricity | بجلی چلی جانے کی شام | बिजली चली जाने की शाम | bijli chali jaane ki shaam
+@ لائٹ کب گئی؟ | लाइट कब गई? | light kab gayi? | When did the lights go out?
+@ سب نے کیا کیا؟ | सबने क्या किया? | sabne kya kiya? | What did everyone do?
+@ چھت یا آنگن میں کیا ہوا؟ | छत या आँगन में क्या हुआ? | chhat ya aangan mein kya hua? | What happened on the roof or courtyard?
+@ جب بجلی آئی تو کیسا لگا؟ | जब बिजली आई तो कैसा लगा? | jab bijli aayi to kaisa laga? | How did it feel when power came back?
+# chai | live | Tea time with family | گھر والوں کے ساتھ چائے | घर वालों के साथ चाय | ghar waalon ke saath chai
+@ چائے کون بناتا تھا؟ | चाय कौन बनाता था? | chai kaun banaata tha? | Who made the tea?
+@ ساتھ میں کیا کھاتے تھے؟ | साथ में क्या खाते थे? | saath mein kya khaate the? | What did you eat with it?
+@ کس بات پر ہنسی آتی تھی؟ | किस बात पर हँसी आती थी? | kis baat par hansi aati thi? | What made everyone laugh?
+# school | map | The walk to school | اسکول کا راستہ | स्कूल का रास्ता | school ka raasta
+@ گھر سے نکل کر کدھر مڑتے تھے؟ | घर से निकलकर किधर मुड़ते थे? | ghar se nikal kar kidhar mudte the? | Which way did you turn leaving home?
+@ راستے میں کون سی خاص جگہ تھی؟ | रास्ते में कौन सी ख़ास जगह थी? | raaste mein kaun si khaas jagah thi? | What special spot was on the way?
+@ کون دوست ساتھ چلتا تھا؟ | कौन दोस्त साथ चलता था? | kaun dost saath chalta tha? | Which friend walked with you?
+# pet | live | An animal we cared for | کوئی جانور یا پالتو پرندہ | कोई जानवर या पालतू परिंदा | koi jaanwar ya paaltu parinda
+@ وہ آپ کے گھر کیسے آیا؟ | वह आपके घर कैसे आया? | wah aapke ghar kaise aaya? | How did it come to your home?
+@ اس کی سب سے مزے کی بات کیا تھی؟ | उसकी सबसे मज़े की बात क्या थी? | uski sabse maze ki baat kya thi? | What was the funniest thing about it?
+@ اس کا نام کیا رکھا تھا؟ | उसका नाम क्या रखा था? | uska naam kya rakha tha? | What did you name it?
+# wedding | frames | A lively family wedding | گھر کی ایک شادی | घर की एक शादी | ghar ki ek shaadi
+@ شادی سے پہلے گھر کیسا تھا؟ | शादी से पहले घर कैसा था? | shaadi se pehle ghar kaisa tha? | How was the house before the wedding?
+@ برات یا دعوت میں کیا ہوا؟ | बरात या दावत में क्या हुआ? | baraat ya daawat mein kya hua? | What happened at the procession or feast?
+@ کون سی بات آج بھی یاد ہے؟ | कौन सी बात आज भी याद है? | kaun si baat aaj bhi yaad hai? | What moment do you still remember?
+@ اگلے دن گھر کیسا لگا؟ | अगले दिन घर कैसा लगा? | agle din ghar kaisa laga? | How did the house feel the next day?

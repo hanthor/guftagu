@@ -205,10 +205,16 @@ lexicon-linked Phase 2B study material **locally on device**.
 
 ---
 
-### 2.3 `personal_sketches_2c` — Sketch-Anchored Personal Life Stories (Phase 2C)
+### 2.3 `personal_sketches_2c` — Sketch-Anchored Personal Life Stories (Phase 2C) — Built (Wave 7A)
 
 **Goal:** Help a nurturer tell a real, memorable personal story using simple
 hand-drawn anchors instead of reading from a script.
+
+**Implemented:**
+- `life_prompts.txt` (12 Phase 2C mini-life-story prompts + cues) and `prompt:*` metadata entries.
+- `Sketches.kt` (`SketchData` JSON codec, `visibleStrokesAt`, `activePinAt`, `MAP_TEMPLATES`), `PrivateStory.sketch`, `PrivateLibrary.saveSketch`, and Iroh `SKETCH_BUNDLE` transport.
+- Android `SketchScreen.kt` (live drawing, 4/6 story frames, setting map with timestamped pins, synced playback in `ClipScreen.kt`, entry cards in `Library.kt` and zero-English `NurturerScreen.kt`).
+- Web `/sketches` (`web/src/sketches.js`) with local-only IndexedDB persistence (`guftagu-private-sketches`), synced `<audio>` playback, and zero network uploads.
 
 **Three Sketch Modes:**
 1. **Draw-as-you-go:** Blank canvas (pen + undo + clear, 3 stroke colors) paired with audio recording; stroke timestamps play back synced to the story audio.
