@@ -24,7 +24,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -62,14 +61,15 @@ private val ROOMS = listOf(
         SearchBar(if (env.course) "Search words, voices and stories" else "Search by word or title") { open("look") }
         Tab(Modifier) {
             if (env.downloads.running) DownloadBar(env, open)
-            val all = about(env, "")
+            val library = env.library
+            val built = env.clipsBuiltIn
             val wide = ROOMS[0]
-            Wide(env, wide.id, wide.title, count(all.size), false) { env.part = wide.id }
+            Wide(env, wide.id, wide.title, count(built.size + library.size), false) { env.part = wide.id }
             Tiles(ROOMS.drop(1).filter { env.course || it.id == MINE }) { p, m ->
                 Tile(env, p.id, p.title, null, if (p.id != MINE) tr(p.sub) else if (env.store.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", env.store.kept.size), false, m, 1.75f) { env.part = p.id }
             }
-            val aim = remember(env.library, env.store.finished.toMap()) { env.aim }
-            upNext(env, all, aim).firstOrNull()?.let {
+            val aim = env.aim
+            rememberUpNext(env, library, built, aim).firstOrNull()?.let {
                 Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                 Voice(env, it, open, aim, pictured = true)
             }
@@ -222,7 +222,7 @@ private val LocalAlone = compositionLocalOf { false }
 
 private fun cover(env: Env, picture: String) = picture.substringAfter(':').let { id -> env.content.books.find { "book:${it.id}" == picture }?.cover ?: "covers/$id.jpg" }
 /** Whether [picture] is a story or a book that came with a cover. */
-private fun covered(env: Env, picture: String) = picture.startsWith("book:") || picture.startsWith("story:") && env.content.tales.any { it.id == picture.substringAfter(':') }
+private fun covered(env: Env, picture: String) = picture.startsWith("book:") || (picture.startsWith("story:") && picture.substringAfter(':') in env.content.taleIds)
 
 /** A picture from the assets, filling its place. [says] is for a screen reader. */
 @Composable fun Photo(env: Env, file: String, modifier: Modifier, says: String? = null) {
@@ -246,7 +246,7 @@ private fun covered(env: Env, picture: String) = picture.startsWith("book:") || 
         return
     }
     val art = remember(picture) { env.content.art.pictures.let { it[if (':' in picture) Art.of(picture) else picture] ?: it.getValue(Course.OTHER) } }
-    val shapes = remember(art) { art.shapes.map { it to PathParser().parsePathString(it.path).toPath() } }
+    val shapes = remember(art) { env.paths(art) }
     Canvas(modifier.clip(RoundedCornerShape(0.dp)).background(Color(art.back))) {
         val by = max(size.width / Art.WIDTH, size.height / Art.HEIGHT)
         withTransform({ translate((size.width - Art.WIDTH * by) / 2, (size.height - Art.HEIGHT * by) / 2); scale(by, by, Offset.Zero) }) {

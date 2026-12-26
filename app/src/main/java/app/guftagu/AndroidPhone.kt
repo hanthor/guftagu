@@ -59,7 +59,13 @@ class AndroidPhone(private val context: Context, private val packs: Packs) : Pho
     /** If the screen went dark, a recording would stop. */
     @Composable override fun StayAwake(on: Boolean) { val v = LocalView.current; DisposableEffect(on) { v.keepScreenOn = on; onDispose { v.keepScreenOn = false } } }
 
-    override fun image(path: String) = runCatching { context.assets.open("${Language.folder()}/$path").use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
+    private val images = android.util.LruCache<String, androidx.compose.ui.graphics.ImageBitmap>(64)
+    override fun image(path: String): androidx.compose.ui.graphics.ImageBitmap? {
+        val key = "${Language.folder()}/$path"
+        synchronized(images) { images.get(key) }?.let { return it }
+        return runCatching { context.assets.open(key).use { BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()
+            ?.also { bmp -> synchronized(images) { images.put(key, bmp) } }
+    }
 
     override val carries get() = true
     override fun carry(run: ShelfRun) {

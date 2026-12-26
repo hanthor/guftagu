@@ -55,20 +55,40 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
     internal var needed = 0
+    private var scoredCommon: Map<String, Int>? = null
+    private var scoredRanks: IntArray? = null
+    private var ranked: IntArray? = null
+    private fun ensureRanks(common: Map<String, Int>) {
+        if (scoredCommon === common && scoredRanks != null) return
+        val scored = segments.flatMap { common.scored(it.line) }
+        val sr = IntArray(scored.size) { scored[it].second }
+        val r = IntArray(scored.size) { common[scored[it].first] ?: common.size }
+        scoredRanks = sr
+        ranked = r
+        scoredCommon = common
+        if (scored.isNotEmpty() || needed == 0) {
+            needed = if (sr.isEmpty()) 1 else sr.sortedArray()[needIndex(sr.size)] + 1
+        }
+    }
     /** How many of the commonest words someone must know to catch ~95% of this recording, tolerating one extra outlier on clips under 35 tokens. */
     fun need(common: Map<String, Int>): Int {
-        if (needed == 0) needed = segments.flatMap { common.scored(it.line) }.map { it.second }.sorted().let { if (it.isEmpty()) 1 else it[needIndex(it.size)] + 1 }
+        if (needed == 0 || (segments.isNotEmpty() && scoredCommon !== common)) ensureRanks(common)
         return needed
     }
-    private var ranked: IntArray? = null
     /** The place in [common] of each word said, or its size for others. Empty in the web version until the text is here. */
-    internal fun ranks(common: Map<String, Int>): IntArray = ranked ?: segments.flatMap { Content.words(it.line.ur) }.map { common[it] ?: common.size }.toIntArray().also { if (it.isNotEmpty()) ranked = it }
+    internal fun ranks(common: Map<String, Int>): IntArray {
+        if (segments.isNotEmpty()) ensureRanks(common)
+        return ranked ?: IntArray(0)
+    }
     /** [need] for someone to whom some words are rarer or commoner than usual by [shift], as in [Lexicon.shift]. */
     internal fun need(common: Map<String, Int>, shift: FloatArray?): Int {
-        val r = if (shift == null) null else ranks(common); if (r == null || r.isEmpty() || r.none { shift!![it] != 1f }) return need(common)
+        if (shift == null) return need(common)
+        if (segments.isNotEmpty()) ensureRanks(common)
+        val r = ranked ?: return need(common)
+        val sr = scoredRanks ?: return need(common)
+        if (r.isEmpty() || r.none { shift[it] != 1f }) return need(common)
         // What is known of a word goes by how it is written, and how rare it is by how it is read.
-        val scored = segments.flatMap { common.scored(it.line) }
-        val l = FloatArray(r.size) { scored[it].second * shift!![r[it]] }; l.sort(); return l[needIndex(l.size)].toInt() + 1
+        val l = FloatArray(r.size) { sr[it] * shift[r[it]] }; l.sort(); return l[needIndex(l.size)].toInt() + 1
     }
 }
 
@@ -191,8 +211,9 @@ class Content(read: (String) -> String) {
 
     /** Longer stories from Pratham Books, the easiest first. They come up once a unit's own story is done. */
     var tales = ordered(taught("tales.txt")); private set
+    var taleIds: Set<String> = tales.mapTo(HashSet()) { it.id }; private set
     /** Takes in tales.txt later. The web version fetches it only once someone wants a story. */
-    fun tales(text: String) { tales = ordered(text) }
+    fun tales(text: String) { tales = ordered(text); taleIds = tales.mapTo(HashSet()) { it.id } }
     private fun ordered(text: String) = parseStories(text).sortedBy { it.load(common) }
     /** Those among them from Pratham Books, and the old tales. */
     val longer get() = tales.filter { !it.credit!!.old }; val fables get() = tales.filter { it.credit!!.old }

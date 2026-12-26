@@ -174,6 +174,9 @@ import androidx.compose.ui.unit.LayoutDirection
         }
     }) { pad ->
         val m = Modifier.padding(pad).consumeWindowInsets(pad)
-        when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+        val tabState = rememberSaveableStateHolder()
+        tabState.SaveableStateProvider(env.tab) {
+            when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+        }
     }
 }

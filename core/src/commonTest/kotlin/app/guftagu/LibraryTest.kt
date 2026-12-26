@@ -95,4 +95,31 @@ class LibraryTest {
             s.rate(c.id, if (it % 7 == 3) Felt.HARD else Felt.RIGHT, 1, 1); s.finish("clip:${c.id}"); day++ }
         assertTrue(Why.INTEREST in seen && Why.UNIT in seen, seen.toString())
     }
+
+    @Test fun clipNeedCacheStaysConsistentAcrossCallsAndMaps() {
+        val c = lib("cache-test", seconds = 20f, rank = 2500)
+        val base1 = c.need(content.common)
+        val base2 = c.need(content.common)
+        assertEquals(base1, base2)
+
+        val shift = FloatArray(content.common.size + 1) { 1f }
+        val knownWord = Content.words(c.segments[0].line.ur).last()
+        content.common[knownWord]?.let { shift[it] = 0.25f }
+        val shifted1 = c.need(content.common, shift)
+        val shifted2 = c.need(content.common, shift)
+        assertEquals(shifted1, shifted2)
+        assertTrue(shifted1 <= base1)
+
+        // Switching to a different common map invalidates the cached ranks cleanly.
+        val reversed = content.common.keys.reversed().mapIndexed { i, w -> w to i }.toMap()
+        val other = c.need(reversed)
+        assertNotEquals(base1, other)
+        assertEquals(other, c.need(reversed))
+        assertEquals(base1, c.need(content.common))
+
+        // Aim.load memoization and lazy prefix check match expected results.
+        val aim = Aim(20f, 1500, content.common)
+        assertEquals(aim.load(c), aim.load(c))
+        assertEquals(2, aim.news(lib("news-test", rank = 5000)).size)
+    }
 }

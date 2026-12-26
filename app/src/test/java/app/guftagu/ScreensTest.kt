@@ -350,7 +350,7 @@ class ScreensTest {
     @Test fun questionsForPeopleWhoHaveTheApp() {
         ui.runOnUiThread { app.store.update { it.copy(phase = 0, level = 0, newPerDay = 12, placesOff = setOf("Hyderabad")) }; app.store.finish("story:nawab") }; ui.waitForIdle()
         assertTrue(has("Make it yours")); tap("Answer them"); assertFalse("no skipping out of it here", has("Skip the questions")); tap("Mostly Hindi"); tap("Next")
-        tap("Not now"); tap("Next"); tap("Phase 1: Here and now"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games") and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
+        tap("Not now"); tap("Next"); tap("Phase 1: Here and now"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games", substring = true) and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
         val s = app.store.settings; assertEquals(1, s.effectivePhase); assertEquals(1, s.effectiveSpectrum); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
         assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
         assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("नमस्ते")); shot("today-hindi")
@@ -392,10 +392,10 @@ class ScreensTest {
     @Test fun choosingAPlaceBeforeItsRecordingsAreHere() {
         offerPlaces(); tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }
         assertTrue(has("Which place do you want to hear most?")); tap("Ayodhya"); assertEquals("Ayodhya", app.store.settings.place)
-        assertTrue(has("not on your phone yet")); ui.onNode(hasText("Download", substring = true) and hasClickAction()).performScrollTo(); shot("place-pick"); back()
+        assertTrue(has("not on your phone yet")); ui.onNode(hasText("Download ·", substring = true) and hasClickAction()).performScrollTo(); shot("place-pick"); back()
         back(); back(); back(); tap("Today"); assertTrue(has("Voices from Ayodhya"))
         shot("today-place"); tap("Not now"); assertFalse(has("Voices from Ayodhya"))
-        tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
+        tap("Progress"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download ·"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
         assertFalse(has("not on your phone yet")); assertEquals(listOf("up"), app.packs.installed.map { it.id }); shot("place-here"); repeat(4) { back() }
         // The next days: one from Ayodhya, and why.
         ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
