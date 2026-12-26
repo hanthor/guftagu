@@ -69,6 +69,8 @@ data class Settings(
     val learnUr: Boolean? = null,
 ) {
     val roman get() = showRo && !urduOnly
+    /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
+    val noEnglish: Boolean get() = urduOnly
     /** Effective Hindi–Urdu spectrum stop (0..4). */
     val effectiveSpectrum: Int get() = if (spectrum in 0..4) spectrum else Spectrum.fromLean(lean).stop
     /** Whether Devanagari, Hindi wording, and hi-IN ASR lead. */
