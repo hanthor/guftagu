@@ -1,8 +1,8 @@
 # Guftagu privacy policy
 
-Last changed: 25 December 2026
+Last changed: 26 December 2026
 
-Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **Anonymous recording answers are opt-out during onboarding, and you can turn them off or delete what you sent anytime under Progress.**
+Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **Anonymous recording answers are opt-out during onboarding, and you can turn them off or delete what you sent anytime under Profile.**
 
 ## What stays on your phone
 
@@ -32,7 +32,7 @@ Your phone may include the app's progress, settings and what you've written in i
 
 **Share how it's going** makes a short text with the number of each recording you heard, how it felt, how many first answers were right, any fault you reported, and how the speaker sounded if you said. It has no name, voice or dates. The app shows you all of it, and you choose whether to send it and to whom. **Send to the makers** opens a new issue on GitHub with that text filled in. Nothing is sent until you submit it there. It is then public, under your GitHub name, and [GitHub's own policy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. A backup file you save goes only where you put it.
 
-**Vote on the recordings** is opt-out on the last onboarding screen (**Yes, share** is pre-selected unless you tap **No, don't share**; skipping onboarding leaves it off; nothing is sent until you tap **Start**; full details are available via **See what is sent**). Versions without that switch send no votes. You can turn it off anytime under **Progress**. While it is on, the app sends these for each recording you hear:
+**Vote on the recordings** is opt-out on the last onboarding screen (**Yes, share** is pre-selected unless you tap **No, don't share**; skipping onboarding leaves it off; nothing is sent until you tap **Start**; full details are available via **See what is sent**). Versions without that switch send no votes. You can turn it off anytime under **Profile**. While it is on, the app sends these for each recording you hear:
 
 - the recording's number, and what you said about it: how hard it was, how they sounded, and anything wrong with it
 - how many first answers were right, whether you finished, and how often you played it
@@ -44,7 +44,7 @@ It never sends your voice, your sentences, your name or your other practice. Vot
 
 Turn the switch off to stop. **Delete what I sent** stops it and deletes your votes from the service, as soon as the phone is online. Cloudflare keeps recovery copies of the database for up to 30 more days. Otherwise votes are kept for as long as the service runs. The random number isn't in any backup, so if you uninstall the app or clear its storage, we can no longer tell which votes were yours. Delete them first.
 
-**Send feedback** is always voluntary and available in one tap regardless of whether **Vote on the recordings** is on or off. You can send quick tags and optional free-form text (up to 1,000 characters) about a piece of public content or screen, along with the content's kind and ID, your current phase (1–6), Hindi–Urdu spectrum stop (0–4), app language, platform (`android`, `ios`, or `web`), the day, and the same random device number (hashed on the server) so you can delete what you sent. It never asks for your name, email, or account, and never stores your internet address. Personal recordings, nurturer pairing, YouTube clips/notes, and your own life stories never show the feedback button and their IDs are rejected by the app and the server. Sending feedback never turns on automatic recording votes. Tap **Delete what I sent** to remove your feedback alongside any votes.
+**Send feedback** is always voluntary and available in one tap regardless of whether **Vote on the recordings** is on or off. You can send quick tags and optional free-form text (up to 1,000 characters) about a piece of public content or screen, along with the content's kind and ID, your current phase (1–6), Hindi–Urdu spectrum stop (0–4), app language, platform (`android`, `ios`, or `web`), the day, and the same random device number (hashed on the server) so you can delete what you sent. To stop spam floods from triggering fake trends, the service also records the first/last day that hashed random number sent feedback and a daily-rotating, non-reversible network-diversity cohort tag (salted with a server secret, unlinkable across days, never storing your internet address, and automatically pruned after 45 days). Automated GitHub trend reports receive only ephemeral per-report aliases (`r-1`, `c-1`) — never your device ID, hash, or internet address. It never asks for your name, email, or account. Personal recordings, nurturer pairing, YouTube clips/notes, custom user-added content (`user_*`), and your own life stories never show the feedback button and their IDs are rejected by the app and the server. Sending feedback never turns on automatic recording votes. Tap **Delete what I sent** to remove your feedback, reporter age record, and cohort tags alongside any votes.
 
 ## The web version
 
