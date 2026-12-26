@@ -251,3 +251,15 @@ deck:family_life | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_
 deck:society | 4 | 4 | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
 deck:pak_daily | 3 | 3B | 2..4 | Pakistan,Shared | native_massaging_and_words_5 | solo_active | reviewed |
 deck:hindi_daily | 3 | 3B | 0..2 | NorthIndia,Delhi,Shared | native_massaging_and_words_5 | solo_active | reviewed |
+prompt:festival | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:bicycle | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:train | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:neighbor | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:monsoon | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:kitchen | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:market | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:powercut | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:chai | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:school | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:pet | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:wedding | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |

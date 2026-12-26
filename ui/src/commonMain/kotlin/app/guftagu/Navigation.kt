@@ -153,6 +153,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "silent" -> env.content.silentVideos.find { it.id == arg }?.let { SilentVideoScreen(env, it) } ?: SilentVideosListScreen(env, go)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
+                    "sketch" -> SketchScreen(env, arg, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }

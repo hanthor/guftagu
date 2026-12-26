@@ -113,6 +113,9 @@ class Content(read: (String) -> String) {
     /** Wordless CC-BY animated shorts for Phase 3A live narration & retelling. Lazy-loaded on Web. */
     var silentVideos = SilentVideos.read(taught("silent_videos.txt")); private set
     fun silentVideos(text: String) { silentVideos = SilentVideos.read(text) }
+    /** Phase 2C sketch-anchored personal life-story prompts. Lazy-loaded on Web. */
+    var lifePrompts = Sketches.readPrompts(tryTaught("life_prompts.txt")); private set
+    fun lifePrompts(text: String) { lifePrompts = Sketches.readPrompts(text) }
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
     val topics = taught("topics.txt").lines().filter { it.isNotBlank() }.map { l ->
         val p = cells(l)

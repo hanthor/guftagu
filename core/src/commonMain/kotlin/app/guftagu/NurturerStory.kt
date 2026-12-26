@@ -123,6 +123,7 @@ data class PrivateStory(
     val sent: Boolean = true,
     val sha256: String = "",
     val clarifications: List<WordClarification> = emptyList(),
+    val sketch: SketchData? = null,
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
@@ -197,6 +198,7 @@ data class PrivateStory(
                     }
                 }))
             }
+            s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
         fun decode(raw: String): PrivateStory {
@@ -243,6 +245,7 @@ data class PrivateStory(
                     sha256 = co["sha256"]?.jsonPrimitive?.content.orEmpty(),
                 )
             }
+            val sketch = o["sketch"]?.let { el -> SketchData.decode(el.toString()) }
             return PrivateStory(
                 id = id,
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
@@ -258,6 +261,7 @@ data class PrivateStory(
                 sent = o["sent"]?.jsonPrimitive?.booleanOrNull ?: true,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
                 clarifications = clars,
+                sketch = sketch,
             )
         }
     }
@@ -306,6 +310,7 @@ interface PrivateLibrary {
     fun outbox(): List<PrivateStory>
     fun saveClarification(storyId: String, clarification: WordClarification): WordClarification = clarification
     fun deleteClarification(storyId: String, clarificationId: String) {}
+    fun saveSketch(storyId: String, sketch: SketchData) {}
     fun clearEphemeral() {}
 }
 

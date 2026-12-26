@@ -286,6 +286,14 @@ fun help(s: Stop) = when (s) {
                     SegmentText(env, clip, seg, i in opened, onOpen = { if (i !in opened) opened.add(i) }) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
                 if (clip.private) {
+                    val savedStory = env.privateLibrary.story(clip.id)
+                    savedStory?.sketch?.let { sk ->
+                        Panel {
+                            Text(tr("Story sketch"), style = MaterialTheme.typography.titleMedium)
+                            val playingMs = if (p.playing && p.on(clip)) (p.position * 1000f).toLong() else -1L
+                            SketchCanvas(sketch = sk, interactive = false, playingMs = playingMs)
+                        }
+                    }
                     val book = env.book()
                     val draftSegs = remember(clip.id, clip.segments) {
                         clip.segments.map { StoryDraftSegment(it.start, it.end, it.line.ur, it.line.hi, it.line.ro, it.beats) }

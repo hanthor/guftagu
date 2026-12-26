@@ -198,6 +198,15 @@ class AndroidPrivateLibrary(
         writeAtomic(File(File(storiesDir, safeId), "story.json"), PrivateStory.encode(updated).encodeToByteArray())
     }
 
+    override fun saveSketch(storyId: String, sketch: SketchData) {
+        val safeId = requireSafeStoryId(storyId)
+        val idx = _stories.indexOfFirst { it.id == safeId }
+        if (idx < 0) return
+        val updated = _stories[idx].copy(sketch = sketch)
+        _stories[idx] = updated
+        writeAtomic(File(File(storiesDir, safeId), "story.json"), PrivateStory.encode(updated).encodeToByteArray())
+    }
+
     /** Returns a sanitized file path inside `noBackupFilesDir/nurturer/ephemeral/`. */
     fun ephemeralAudioFile(key: String, ext: String): File {
         val cleanKey = key.filter { it.isLetterOrDigit() || it == '_' || it == '-' }.take(48).ifBlank { "panel" }
