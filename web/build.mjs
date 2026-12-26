@@ -66,7 +66,7 @@ for (const [id, t] of texts) {
 put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
-const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'readings', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds', 'strips'].map(f => [f + '.txt', asset(f + '.txt')]))
+const content = Object.fromEntries(['language', 'phrases', 'dialogues', 'stories', 'voices', 'common', 'readings', 'doubts', 'course', 'shows', 'times', 'watch', 'devanagari', 'script', 'rounds', 'strips', 'metadata'].map(f => [f + '.txt', asset(f + '.txt')]))
 // How each downloaded recording is spoken is in the index already.
 content['pace.txt'] = pace.split('\n').filter(l => own.includes(l.split(' ')[0])).join('\n')
 put('content', 'json', JSON.stringify(content)); put('urdu', 'txt', asset('urdu.txt')); put('hindi', 'txt', asset('hindi.txt')); put('dict', 'txt', asset('dictionary/words.tsv') + '\f' + asset('dictionary/twins.tsv')); put('tales', 'txt', asset('tales.txt')); const shelf = asset('books.txt') + '\f' + asset('book-times.txt'); put('books', 'txt', shelf)

@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
         val left = u.size() - u.done(s.memory, s.past())
         Panel(color = if (u == now) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface, onClick = { open("unit:${u.id}") }) {
             Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
-            Quiet(tr("From Phase %d", Curriculum.unitEntryPhase(u.id)))
+            Quiet(tr("From Phase %d", Curriculum.unitEntryPhase(u.id, env.content.metadata)))
             Quiet(u.goal)
             UnitProgress(env, u)
             if (left == 0) Quiet("Finished")
