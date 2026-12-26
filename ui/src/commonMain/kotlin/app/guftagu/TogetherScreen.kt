@@ -139,6 +139,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
                 OutlinedButton({ open("pair:learner") }, Modifier.weight(1f)) { Text(tr("Pair with a nurturer")) }
                 TextButton({ open("nurturer") }) { Text(tr("I'm helping someone learn")) }
             }
+            OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
         }
         Quiet("Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")

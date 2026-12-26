@@ -241,3 +241,396 @@ d03 | دکھ میں سمرن سب کرے، سکھ میں کرے نہ کوئے | 
 d04 | رحیمن دھاگا پریم کا، مت توڑو چٹکائے | रहिमन धागा प्रेम का, मत तोड़ो चटकाय | rahiman dhaaga prem ka, mat todo chatkaay | Rahim says, never snap the thread of love in haste. | Rahim. A classic plea to mend friendships gently.
 d05 | رحیمن دیکھے بڑین کو، لگھو نہ دیجیے ڈاری | रहिमन देखे बड़ेन को, लघु न दीजिए डारि | rahiman dekhe baden ko, laghu na deejiye daari | Rahim says, do not discard the small just because you see the great. | Rahim. Reminds us that even a tiny needle does what a sword cannot.
 d06 | تلسی میٹھے بچن تے، سکھ اپجت چہوں اور | तुलसी मीठे बचन ते, सुख उपजत चहुँ ओर | tulsi meethe bachan te, sukh upjat chahun or | Tulsidas says, sweet words bring joy in all directions. | Tulsidas. meethe bachan = sweet speech; chahun or = all around.
+# daily | Everyday routine | روزمرہ کے کام | Mornings, nights, plans and telling time
+dr01 | میں روز صبح چھ بجے {اٹھتا/اٹھتی} ہوں۔ | मैं रोज़ सुबह छह बजे {उठता/उठती} हूँ। | main roz subah chhah baje {uthta/uthti} hoon. | I wake up at six every morning. | baje marks the clock time.
+dr02 | آج آنکھ دیر سے کھلی۔ | आज आँख देर से खुली। | aaj aankh der se khuli. | I woke up late today. | aankh khulna = literally 'eye opened'.
+dr03 | منہ دھو کر ابھی آتا ہوں۔ | मुँह धोकर अभी आता हूँ। | munh dhokar abhi aata hoon. | I'll wash my face and be right back. | Use -kar for doing one thing then another.
+dr04 | پہلے ناشتہ کر لو، پھر نکلنا۔ | पहले नाश्ता कर लो, फिर निकलना। | pehle naashta kar lo, phir nikalna. | Have breakfast first, then head out. | nikalna is the everyday verb for heading out.
+dr05 | نہا کر کپڑے بدل لیجیے۔ | नहाकर कपड़े बदल लीजिए। | nahaakar kapde badal leejiye. | Take a bath and change your clothes. |
+dr06 | ابھی ساڑھے آٹھ بجے ہیں۔ | अभी साढ़े आठ बजे हैं। | abhi saadhe aath baje hain. | It's half past eight right now. | saadhe = half past (for 3 onward).
+dr07 | پونے نو بجے تک نکلنا ہوگا۔ | पौने नौ बजे तक निकलना होगा। | paune nau baje tak nikalna hoga. | We'll have to leave by quarter to nine. | paune = quarter to.
+dr08 | سوا دس بجے میری بات ہے ان سے۔ | सवा दस बजे मेरी बात है उनसे। | sawa das baje meri baat hai unse. | I have a call or chat with them at quarter past ten. | sawa = quarter past.
+dr09 | دوپہر کو تھوڑا آرام کر لیتے ہیں۔ | दोपहर को थोड़ा आराम कर लेते हैं। | dopahar ko thoda aaraam kar lete hain. | Let's rest a little in the afternoon. |
+dr10 | شام کو پارک میں ٹہلنے چلیں؟ | शाम को पार्क में टहलने चलें? | shaam ko park mein tahalne chalen? | Shall we go for a walk in the park this evening? | tahalna = strolling leisurely.
+dr11 | آج مجھے بہت کام نپٹانے ہیں۔ | आज मुझे बहुत काम निपटाने हैं। | aaj mujhe bahut kaam niptaane hain. | I have a lot of errands to wrap up today. | niptaana = to finish off pending tasks.
+dr12 | کل رات نیند ٹھیک سے نہیں آئی۔ | कल रात नींद ठीक से नहीं आई। | kal raat neend theek se nahin aayi. | I didn't sleep well last night. |
+dr13 | اب بہت تھکن ہو گئی ہے، سو جاتے ہیں۔ | अब बहुत थकन हो गई है, सो जाते हैं। | ab bahut thakan ho gayi hai, so jaate hain. | I'm very tired now, let's get some sleep. |
+dr14 | بستر ٹھیک کر دو، مہمان آنے والے ہیں۔ | बिस्तर ठीक कर दो, मेहमान आने वाले हैं। | bistar theek kar do, mehmaan aane waale hain. | Make the bed, guests are about to arrive. |
+dr15 | الارم لگانا مت بھولنا۔ | अलार्म लगाना मत भूलना। | alaarm lagaana mat bhoolna. | Don't forget to set the alarm. |
+dr16 | آج کون سا دن ہے؟ | आज कौन सा दिन है? | aaj kaun sa din hai? | What day is it today? |
+dr17 | پرسوں اتوار ہے، چھٹی رہے گی۔ | परसों इतवार है, छुट्टी रहेगी। | parson itwaar hai, chhutti rahegi. | The day after tomorrow is Sunday, it'll be a holiday. | parson means both day before yesterday and day after tomorrow.
+dr18 | پچھلے ہفتے وقت ہی نہیں ملا۔ | पिछले हफ़्ते वक़्त ही नहीं मिला। | pichhle hafte waqt hi nahin mila. | Last week I didn't get any time at all. |
+dr19 | اگلے مہینے شاید گھر جاؤں گا۔ | अगले महीने शायद घर जाऊँगा। | agle maheene shaayad ghar jaaoonga. | Next month I might go home. |
+dr20 | کھڑکی کھول دو، تازہ ہوا آنے دو۔ | खिड़की खोल दो, ताज़ा हवा आने दो। | khidki khol do, taaza hawa aane do. | Open the window, let fresh air in. |
+dr21 | پنکھا تھوڑا تیز کر دیجیے۔ | पंखा थोड़ा तेज़ कर दीजिए। | pankha thoda tez kar deejiye. | Please turn the fan up a bit. |
+dr22 | بتی بجھا دو، آنکھوں پر پڑ رہی ہے۔ | बत्ती बुझा दो, आँखों पर पड़ रही है। | batti bujha do, aankhon par pad rahi hai. | Turn off the light, it's shining in my eyes. |
+dr23 | میرا چشمہ کہیں رکھ کر بھول {گیا/گئی} ہوں۔ | मेरा चश्मा कहीं रखकर भूल {गया/गई} हूँ। | mera chashma kaheen rakhkar bhool {gaya/gayi} hoon. | I put my glasses somewhere and forgot where. |
+dr24 | چابیاں میز پر ہی رکھی ہیں۔ | चाबियाँ मेज़ पर ही रखी हैं। | chaabiyaan mez par hi rakhi hain. | The keys are right there on the table. |
+dr25 | کپڑے دھوپ میں سوکھنے ڈال دیے۔ | कपड़े धूप में सूखने डाल दिए। | kapde dhoop mein sookhne daal die. | I hung the clothes out in the sun to dry. |
+dr26 | جھاڑو پونچھا صبح ہی ہو گیا تھا۔ | झाड़ू-पोंछा सुबह ही हो गया था। | jhaadoo-ponchha subah hi ho gaya tha. | Sweeping and mopping were already done this morning. |
+dr27 | کچرا باہر ڈبے میں ڈال آؤ۔ | कचरा बाहर डिब्बे में डाल आओ। | kachra baahar dibbe mein daal aao. | Go throw the rubbish in the bin outside. |
+dr28 | آج ذرا جلدی گھر لوٹ آنا۔ | आज ज़रा जल्दी घर लौट आना। | aaj zara jaldi ghar laut aana. | Please come back home a bit early today. |
+dr29 | میں باہر جا کر پانچ منٹ میں {آتا/آتی} ہوں۔ | मैं बाहर जाकर पाँच मिनट में {आता/आती} हूँ। | main baahar jaakar paanch minute mein {aata/aati} hoon. | I'll step out and be back in five minutes. |
+dr30 | کوئی جلدی نہیں، آرام سے کرو۔ | कोई जल्दी नहीं, आराम से करो। | koi jaldi nahin, aaraam se karo. | No rush, take your time. |
+dr31 | وقت کا پتا ہی نہیں چلا۔ | वक़्त का पता ही नहीं चला। | waqt ka pata hi nahin chala. | I completely lost track of time. |
+dr32 | کل سے دوبارہ معمول پر آ جائیں گے۔ | कल से दोबारा नियम से चलने लगेंगे। | kal se dobaara niyam se chalne lagenge. | From tomorrow we'll be back to our normal routine. |
+# kitchen | Kitchen & meals | باورچی خانہ اور کھانا | Cooking, spices, taste and eating together
+kt01 | آج کھانے میں کیا بنا ہے؟ | आज खाने में क्या बना है? | aaj khaane mein kya bana hai? | What's been cooked for dinner today? |
+kt02 | آج دال چاول اور سبزی بنی ہے۔ | आज दाल-चावल और सब्ज़ी बनी है। | aaj daal-chaawal aur sabzi bani hai. | Today we have lentils, rice and vegetables. |
+kt03 | روٹی گرم گرم کھا لیجیے۔ | रोटी गरम-गरम खा लीजिए। | roti garam-garam khaa leejiye. | Have the rotis while they're hot. |
+kt04 | نمک تھوڑا کم لگ رہا ہے۔ | नमक थोड़ा कम लग रहा है। | namak thoda kam lag raha hai. | It tastes a little short on salt. |
+kt05 | مرچ زیادہ مت ڈالنا۔ | मिर्च ज़्यादा मत डालना। | mirch zyaada mat daalna. | Don't put in too much chilli. |
+kt06 | سبزی دھیمی آنچ پر پکاؤ۔ | सब्ज़ी धीमी आँच पर पकाओ। | sabzi dheemi aanch par pakaao. | Cook the vegetables on a low flame. |
+kt07 | تڑکا لگاتے ہی خوشبو پھیل گئی۔ | तड़का लगाते ही ख़ुशबू फैल गई। | tadka lagaate hi khushboo phail gayi. | As soon as the tempering hit, the aroma filled the room. | tadka = hot oil with whole spices poured over dal.
+kt08 | پیاز باریک کاٹ کر رکھ دو۔ | प्याज़ बारीक काटकर रख दो। | pyaaz baareek kaatkar rakh do. | Finely chop the onions and set them aside. |
+kt09 | لہسن اور ادرک کوٹ لو۔ | लहसुन और अदरक कूट लो। | lahsun aur adrak koot lo. | Crush the garlic and ginger. |
+kt10 | پانی ابل جائے تو چاول ڈال دینا۔ | पानी उबल जाए तो चावल डाल देना। | paani ubal jaaye to chaawal daal dena. | Add the rice once the water comes to a boil. |
+kt11 | دودھ کہیں ابل کر گر نہ جائے۔ | दूध कहीं उबलकर गिर न जाए। | doodh kaheen ubalkar gir na jaaye. | Watch that the milk doesn't boil over. |
+kt12 | چائے میں ادرک اور الائچی ڈال دو۔ | चाय में अदरक और इलायची डाल दो। | chaay mein adrak aur ilaaychi daal do. | Put ginger and cardamom in the tea. |
+kt13 | چینی کم لینا، مجھے پھیکی پسند ہے۔ | चीनी कम लेना, मुझे फीकी पसंद है। | cheeni kam lena, mujhe pheeki pasand hai. | Go easy on sugar, I like it unsweetened. |
+kt14 | ایک گلاس ٹھنڈا پانی دے دیجیے۔ | एक गिलास ठंडा पानी दे दीजिए। | ek gilaas thanda paani de deejiye. | Could I have a glass of cool water? |
+kt15 | اور لیں گے؟ ذرا اور ڈال دوں؟ | और लेंगे? ज़रा और डाल दूँ? | aur lenge? zara aur daal doon? | Would you like some more? Shall I serve a bit more? | Hosts always insist warmly at least once.
+kt16 | بس بس، پیٹ بھر گیا ہے، بہت اچھا بنا تھا۔ | बस-बस, पेट भर गया है, बहुत अच्छा बना था। | bas-bas, pet bhar gaya hai, bahut achha bana tha. | That's plenty, I'm full; it was delicious. |
+kt17 | ہاتھ دھو کر کھانا کھانے بیٹھ جاؤ۔ | हाथ धोकर खाना खाने बैठ जाओ। | haath dhokar khaana khaane baith jaao. | Wash your hands and sit down to eat. |
+kt18 | کھانا ٹھنڈا ہو رہا ہے، جلدی آؤ۔ | खाना ठंडा हो रहा है, जल्दी आओ। | khaana thanda ho raha hai, jaldi aao. | Food's getting cold, come quickly. |
+kt19 | کڑاہی میں تیل گرم ہو رہا ہے۔ | कड़ाही में तेल गरम हो रहा है। | kadaahi mein tel garam ho raha hai. | The oil is heating up in the wok. |
+kt20 | آٹا گوندھ کر فریج میں رکھ دیا ہے۔ | आटा गूँधकर फ़्रिज में रख दिया है। | aata goondhkar fridge mein rakh diya hai. | I kneaded the dough and put it in the fridge. |
+kt21 | آم بہت میٹھے اور رسیلے ہیں۔ | आम बहुत मीठे और रसीले हैं। | aam bahut meethe aur raseele hain. | The mangoes are really sweet and juicy. |
+kt22 | یہ تھوڑا کھٹا اور چٹپٹا ہے۔ | यह थोड़ा खट्टा और चटपटा है। | yeh thoda khatta aur chatpata hai. | This is a bit tangy and zesty. |
+kt23 | گھی تھوڑا اوپر سے ڈال لیں، مزہ آ جائے گا۔ | घी थोड़ा ऊपर से डाल लें, मज़ा आ जाएगा। | ghee thoda oopar se daal len, maza aa jaayega. | Drizzle a little ghee on top, it'll taste even better. |
+kt24 | دہی جم گیا ہے، رائتہ بنا لو۔ | दही जम गया है, रायता बना लो। | dahi jam gaya hai, raayta bana lo. | The yoghurt has set, make some raita. |
+kt25 | اب برتن دھونے باقی ہیں۔ | अब बर्तन धोने बाक़ी हैं। | ab bartan dhone baaqi hain. | Now the dishes are still left to wash. |
+kt26 | کچن کی الماری میں چمچ رکھے ہیں۔ | रसोई की अलमारी में चम्मच रखे हैं। | rasoi ki almaari mein chammach rakhe hain. | The spoons are in the kitchen cupboard. |
+kt27 | سلاد کے لیے کھیرے اور ٹماٹر دھو لو۔ | सलाद के लिए खीरे और टमाटर धो लो। | salaad ke liye kheere aur tamaatar dho lo. | Wash the cucumbers and tomatoes for salad. |
+kt28 | چک کر دیکھو، صحیح پکا ہے یا نہیں۔ | चखकर देखो, सही पका है या नहीं। | chakhkar dekho, sahi paka hai ya nahin. | Taste it and see if it's cooked right. |
+kt29 | کل کی سبزی بچی ہوئی ہے، گرم کر لو۔ | कल की सब्ज़ी बची हुई है, गरम कर लो। | kal ki sabzi bachi hui hai, garam kar lo. | There's leftover veg from yesterday, heat it up. |
+kt30 | گھر کے کھانے کی بات ہی کچھ اور ہے۔ | घर के खाने की बात ही कुछ और है। | ghar ke khaane ki baat hi kuchh aur hai. | Nothing compares to home-cooked food. |
+kt31 | میں آج سب کے لیے کھیر بنا {رہا/رہی} ہوں۔ | मैं आज सबके लिए खीर बना {रहा/रही} हूँ। | main aaj sabke liye kheer bana {raha/rahi} hoon. | I'm making kheer for everyone today. |
+kt32 | ہاتھ بٹا دوں؟ کچھ کاٹنا ہے؟ | हाथ बँटा दूँ? कुछ काटना है? | haath banta doon? kuchh kaatna hai? | Can I lend a hand? Anything to chop? | haath bantaana = to pitch in and help.
+# shopping | Markets & errands | بازار اور خریداری | Prices, fresh produce, tailoring and everyday errands
+sh01 | بھائی، ٹماٹر کیا بھاؤ دیے؟ | भाई, टमाटर क्या भाव दिए? | bhai, tamaatar kya bhaao die? | Brother, how much are the tomatoes? | bhaao = going market rate.
+sh02 | یہ کلو کتنے کا لگے گا؟ | यह किलो कितने का लगेगा? | yeh kilo kitne ka lagega? | How much will a kilo of this come to? |
+sh03 | آدھا کلو تازہ پالک تول دیجیے۔ | आधा किलो ताज़ा पालक तौल दीजिए। | aadha kilo taaza paalak taul deejiye. | Please weigh out half a kilo of fresh spinach. |
+sh04 | ایک پاؤ ہری مرچ اور دھنیا ڈال دو۔ | एक पाव हरी मिर्च और धनिया डाल दो। | ek paao hari mirch aur dhaniya daal do. | Throw in 250 grams of green chillies and coriander. | paao = a quarter kilo (250g).
+sh05 | تھوڑا ٹھیک لگائیے، بہت زیادہ ہے۔ | थोड़ा ठीक लगाइए, बहुत ज़्यादा है। | thoda theek lagaaiye, bahut zyaada hai. | Make it a fair price, that's too steep. |
+sh06 | پکی قیمت ہے یا کچھ کم ہوگا؟ | पक्की क़ीमत है या कुछ कम होगा? | pakki qeemat hai ya kuchh kam hoga? | Is that the final price or can you come down a bit? |
+sh07 | تھوڑا اچھے والے چھانٹ کر دیجیے۔ | थोड़ा अच्छे वाले छाँटकर दीजिए। | thoda achhe waale chhaantkar deejiye. | Please pick out the nicer ones. |
+sh08 | یہ والا ذرا کچا ہے، پکا ہوا دو۔ | यह वाला ज़रा कच्चा है, पका हुआ दो। | yeh waala zara kachha hai, paka hua do. | This one's a bit unripe, give me a ripe one. |
+sh09 | کھلے پیسے ہیں آپ کے پاس؟ | खुले पैसे हैं आपके पास? | khule paise hain aapke paas? | Do you have small change? |
+sh10 | میرے پاس صرف پانچ سو کا نوٹ ہے۔ | मेरे पास सिर्फ़ पाँच सौ का नोट है। | mere paas sirf paanch sau ka note hai. | I only have a five-hundred note. |
+sh11 | پیسے آن لائن بھیج دوں یا نقد چاہیے؟ | पैसे ऑनलाइन भेज दूँ या नक़द चाहिए? | paise online bhej doon ya naqad chaahiye? | Shall I pay digitally or do you need cash? |
+sh12 | اس کا بل بنا دیجیے۔ | इसका बिल बना दीजिए। | iska bill bana deejiye. | Please make a receipt for this. |
+sh13 | اس سے چھوٹا سائز دکھائیے۔ | इससे छोटा साइज़ दिखाइए। | isse chhota size dikhaaiye. | Show me a smaller size than this. |
+sh14 | کوئی اور رنگ ملے گا اس میں؟ | कोई और रंग मिलेगा इसमें? | koi aur rang milega ismein? | Do you have this in another colour? |
+sh15 | پہن کر دیکھنے کی جگہ کہاں ہے؟ | पहनकर देखने की जगह कहाँ है? | pahankar dekhne ki jagah kahaan hai? | Where can I try this on? |
+sh16 | کپڑا بہت عمدہ ہے، دھونے کے بعد سکڑے گا تو نہیں؟ | कपड़ा बहुत अच्छा है, धोने के बाद सिकुड़ेगा तो नहीं? | kapda bahut achha hai, dhone ke baad sikudega to nahin? | The fabric feels lovely; won't it shrink after washing? |
+sh17 | اگر فٹ نہ آیا تو بدلوا سکتے ہیں؟ | अगर फ़िट न आया तो बदलवा सकते हैं? | agar fit na aaya to badalwa sakte hain? | If it doesn't fit, can I exchange it? |
+sh18 | آپ یہ قمیض کب تک سل کر دے دیں گے؟ | आप यह क़मीज़ कब तक सिलकर दे देंगे? | aap yeh qameez kab tak silkar de denge? | By when can you stitch and hand over this shirt? |
+sh19 | تھیلا لانا بھول {گیا/گئی}، ایک کاغذ کا دے دو۔ | थैला लाना भूल {गया/गई}, एक काग़ज़ का दे दो। | thaila laana bhool {gaya/gayi}, ek kaaghaz ka de do. | I forgot to bring a bag; give me a paper one. |
+sh20 | یہ چیز ابھی اسٹاک میں ختم ہے۔ | यह चीज़ अभी ख़त्म हो चुकी है। | yeh cheez abhi khatm ho chuki hai. | This item is out of stock right now. |
+sh21 | پرچون کی دکان کس گلی میں ہے؟ | किराने की दुकान किस गली में है? | kiraane ki dukaan kis gali mein hai? | Which lane is the grocery shop in? |
+sh22 | تھوڑا حساب دوبارہ جوڑ لیجیے۔ | थोड़ा हिसाब दोबारा जोड़ लीजिए। | thoda hisaab dobaara jod leejiye. | Could you add up the total again? |
+sh23 | بقایا پیسے گن لیجیے، غلطی نہ ہو۔ | बचे हुए पैसे गिन लीजिए, ग़लती न हो। | bache hue paise gin leejiye, ghalti na ho. | Count the change so there's no mistake. |
+sh24 | آج بازار میں بہت بھیڑ ہے۔ | आज बाज़ार में बहुत भीड़ है। | aaj bazaar mein bahut bheed hai. | The market is really crowded today. |
+sh25 | سودا لے کر سیدھے گھر آ جانا۔ | सामान लेकर सीधे घर आ जाना। | saamaan lekar seedhe ghar aa jaana. | Pick up the groceries and come straight home. |
+sh26 | فہرست بنا لو، کوئی چیز چھوٹ نہ جائے۔ | लिस्ट बना लो, कोई चीज़ छूट न जाए। | list bana lo, koi cheez chhoot na jaaye. | Make a list so nothing gets left out. |
+sh27 | یہ تو وزن میں کم لگ رہا ہے۔ | यह तो वज़न में कम लग रहा है। | yeh to wazan mein kam lag raha hai. | This seems light on weight. |
+sh28 | تھوڑا سنبھال کر رکھیے، ٹوٹ نہ جائے۔ | थोड़ा सँभालकर रखिए, टूट न जाए। | thoda sambhaalkar rakhiye, toot na jaaye. | Pack it carefully so it doesn't break. |
+sh29 | کل صبح دکان کتنے بجے کھلتی ہے؟ | कल सुबह दुकान कितने बजे खुलती है? | kal subah dukaan kitne baje khulti hai? | What time does the shop open tomorrow morning? |
+sh30 | یہ بس تحفے کے طور پر پیک کر دو۔ | यह बस तोहफ़े के रूप में पैक कर दो। | yeh bas tohfe ke roop mein pack kar do. | Just wrap this up as a gift. |
+sh31 | ہم بس دیکھ رہے ہیں، کچھ چاہیے تو بتائیں گے۔ | हम बस देख रहे हैं, कुछ चाहिए तो बताएँगे। | hum bas dekh rahe hain, kuchh chaahiye to bataaenge. | We're just browsing, we'll let you know if we need anything. |
+sh32 | ہفتے کی سبزی منڈی آج لگی ہے؟ | सप्ताह की सब्ज़ी मंडी आज लगी है? | saptah ki sabzi mandi aaj lagi hai? | Is the weekly vegetable market on today? |
+# travel | Travel & directions | سفر اور راستے | Trains, autos, directions and getting around safely
+tr01 | بھیا، اسٹیشن تک کتنا لو گے؟ | भैया, स्टेशन तक कितना लोगे? | bhaiya, station tak kitna loge? | Brother, how much will you take to the station? |
+tr02 | آگے والے موڑ پر بائیں مڑ جائیے۔ | आगे वाले मोड़ पर बाएँ मुड़ जाइए। | aage waale mod par baaen mud jaaiye. | Turn left at the next corner. |
+tr03 | سیدھے چلتے جائیے، مسجد کے پاس روک دینا۔ | सीधे चलते जाइए, मस्जिद के पास रोक देना। | seedhe chalte jaaiye, masjid ke paas rok dena. | Keep going straight and stop near the mosque. |
+tr04 | یہاں سے کتنی دور ہے؟ پیدل جا سکتے ہیں؟ | यहाँ से कितनी दूर है? पैदल जा सकते हैं? | yahaan se kitni door hai? paidal ja sakte hain? | How far is it from here? Can we walk? |
+tr05 | میٹر سے چلو، بھیا۔ | मीटर से चलो, भैया। | meter se chalo, bhaiya. | Please go by the meter. |
+tr06 | تھوڑا پیچھے روکنا، میں یہیں اتر {جاؤں گا/جاؤں گی}۔ | थोड़ा पीछे रोकना, मैं यहीं उतर {जाऊँगा/जाऊँगी}। | thoda peechhe rokna, main yaheen utar {jaaoonga/jaaoongi}. | Stop just back there, I'll get off here. |
+tr07 | اگلی ٹرین کتنے بجے آئے گی؟ | अगली ट्रेन कितने बजे आएगी? | agli train kitne baje aayegi? | What time is the next train? |
+tr08 | یہ گاڑی کس پلیٹ فارم پر لگتی ہے؟ | यह गाड़ी किस प्लेटफ़ॉर्म पर लगती है? | yeh gaadi kis platform par lagti hai? | Which platform does this train leave from? |
+tr09 | گاڑی آدھا گھنٹہ لیٹ چل رہی ہے۔ | गाड़ी आधा घंटा देर से चल रही है। | gaadi aadha ghanta der se chal rahi hai. | The train is running thirty minutes late. |
+tr10 | کیا یہ سیٹ خالی ہے؟ | क्या यह सीट खाली है? | kya yeh seat khaali hai? | Is this seat free? |
+tr11 | ذرا کھڑکی بند کرنے میں مدد کریں گے؟ | ज़रा खिड़की बंद करने में मदद करेंगे? | zara khidki band karne mein madad karenge? | Could you help me shut the window? |
+tr12 | آپ کہاں جا رہے ہیں؟ | आप कहाँ जा रहे हैं? | aap kahaan ja rahe hain? | Where are you headed? | Common friendly train-chat opener.
+tr13 | ہم دہلی میں اتر جائیں گے۔ | हम दिल्ली में उतर जाएँगे। | hum Dilli mein utar jaaenge. | We'll get off at Delhi. |
+tr14 | راستے میں بڑا جام لگا ہوا ہے۔ | रास्ते में बड़ा जाम लगा हुआ है। | raaste mein bada jaam laga hua hai. | There's a huge traffic jam on the way. |
+tr15 | سامان اوپر والے ریک پر رکھ دیجیے۔ | सामान ऊपर वाले रैक पर रख दीजिए। | saamaan oopar waale rack par rakh deejiye. | Put the bags on the overhead rack. |
+tr16 | میری ٹکٹ کھڑکی کے پاس ہے یا بیچ میں؟ | मेरी टिकट खिड़की के पास है या बीच में? | meri ticket khidki ke paas hai ya beech mein? | Is my seat by the window or in the middle? |
+tr17 | ایک واپسی کا ٹکٹ بھی دے دیجیے۔ | एक वापसी का टिकट भी दे दीजिए। | ek waapsi ka ticket bhi de deejiye. | Please give me a return ticket too. |
+tr18 | ہم بھٹک گئے ہیں، کسی سے راستہ پوچھتے ہیں۔ | हम भटक गए हैं, किसी से रास्ता पूछते हैं। | hum bhatak gaye hain, kisi se raasta poochhte hain. | We've lost our way; let's ask someone. |
+tr19 | یہ سڑک سیدھے چوک کو جاتی ہے؟ | यह सड़क सीधे चौक को जाती है? | yeh sadak seedhe chowk ko jaati hai? | Does this road go straight to the square? |
+tr20 | پہنچتے ہی مجھے پیغام بھیج دینا۔ | पहुँचते ही मुझे संदेश भेज देना। | pahunchte hi mujhe sandesh bhej dena. | Message me as soon as you reach. |
+tr21 | خیر خیریت سے پہنچ گئے، فکر مت کرو۔ | सही-सलामत पहुँच गए, चिंता मत करो। | sahi-salaamat pahunch gaye, chinta mat karo. | We arrived safe and sound, don't worry. |
+tr22 | تھوڑا سنبھل کر چلائیے، موڑ تیز ہے۔ | थोड़ा सँभलकर चलाइए, मोड़ तेज़ है। | thoda sambhaalkar chalaaiye, mod tez hai. | Drive a bit carefully, it's a sharp turn. |
+tr23 | سامنے چوراہے سے داہنی طرف ہے۔ | सामने चौराहे से दाहिनी तरफ़ है। | saamne chauraahe se daahini taraf hai. | It's to the right from the crossroads ahead. |
+tr24 | کیا یہاں سے بس ملے گی؟ | क्या यहाँ से बस मिलेगी? | kya yahaan se bus milegi? | Can I catch a bus from here? |
+tr25 | ابھی پانچ منٹ میں پیدل پہنچ جاؤ گے۔ | अभी पाँच मिनट में पैदल पहुँच जाओगे। | abhi paanch minute mein paidal pahunch jaaoge. | You'll get there on foot in five minutes. |
+tr26 | اپنا سامان مت چھوڑنا، دھیان رکھنا۔ | अपना सामान मत छोड़ना, ध्यान रखना। | apna saamaan mat chhodna, dhyaan rakhna. | Don't leave your bags unattended, keep an eye on them. |
+tr27 | کچھ دیر چائے پینے کو رک جائیں؟ | कुछ देर चाय पीने को रुक जाएँ? | kuchh der chaay peene ko ruk jaaen? | Shall we stop briefly for tea? |
+tr28 | رات کے وقت ٹرین سے سفر اچھا لگتا ہے۔ | रात के समय ट्रेन से सफ़र अच्छा लगता है। | raat ke samay train se safar achha lagta hai. | I enjoy travelling by train at night. |
+tr29 | باہر بارش کی وجہ سے رکشے نہیں مل رہے۔ | बाहर बारिश की वजह से रिक्शे नहीं मिल रहे। | baahar baarish ki wajah se rikshe nahin mil rahe. | Because of the rain outside, autos aren't easy to find. |
+tr30 | یہ بس اسٹینڈ کے باہر اترتی ہے۔ | यह बस अड्डे के बाहर उतरती है। | yeh bus adde ke baahar utarti hai. | This bus drops off outside the stand. |
+tr31 | میں راستے میں ہی ہوں، دس منٹ میں {پہنچتا/پہنچتی} ہوں۔ | मैं रास्ते में ही हूँ, दस मिनट में {पहुँचता/पहुँचती} हूँ। | main raaste mein hi hoon, das minute mein {pahunchta/pahunchti} hoon. | I'm already on my way, I'll be there in ten minutes. |
+tr32 | سفر بخیر! آرام سے جانا۔ | शुभ यात्रा! आराम से जाना। | shubh yaatra! aaraam se jaana. | Have a good trip! Travel safely. |
+# health_care | Health & care | صحت اور دیکھ بھال | Describing symptoms, pharmacy visits and caring for others
+hc01 | کل رات سے ہلکا بخار ہے۔ | कल रात से हल्का बुख़ार है। | kal raat se halka bukhaar hai. | I've had a mild fever since last night. |
+hc02 | میرے سر میں صبح سے درد ہو رہا ہے۔ | मेरे सर में सुबह से दर्द हो रहा है। | mere sar mein subah se dard ho raha hai. | My head has been aching since morning. |
+hc03 | گلے میں خراش ہے اور کھانسی آ رہی ہے۔ | गले में खराश है और खाँसी आ रही है। | gale mein kharaash hai aur khaansi aa rahi hai. | My throat is scratchy and I have a cough. |
+hc04 | پچھلے دو دن سے طبیعت ٹھیک نہیں ہے۔ | पिछले दो दिन से तबीयत ठीक नहीं है। | pichhle do din se tabiyat theek nahin hai. | I haven't been feeling well for the last two days. |
+hc05 | ڈاکٹر کو دکھا لو، دیری مت کرو۔ | डॉक्टर को दिखा लो, देर मत करो। | doctor ko dikha lo, der mat karo. | Go see a doctor, don't put it off. |
+hc06 | یہ دوا کھانے کے بعد لینی ہے یا پہلے؟ | यह दवा खाने के बाद लेनी है या पहले? | yeh dawa khaane ke baad leni hai ya pehle? | Should I take this medicine before or after food? |
+hc07 | دن میں دو بار گرم پانی سے لینی ہے۔ | दिन में दो बार गरम पानी से लेनी है। | din mein do baar garam paani se leni hai. | Take it twice a day with warm water. |
+hc08 | پاس میں کوئی دوا خانہ کھلا ہے؟ | पास में कोई दवाख़ाना खुला है? | paas mein koi dawaakhaana khula hai? | Is there a pharmacy open nearby? |
+hc09 | پیٹ میں مڑور ہو رہے ہیں۔ | पेट में मरोड़ हो रहे हैं। | pet mein marod ho rahe hain. | I'm having stomach cramps. |
+hc10 | تھوڑا ابلے ہوئے پانی کی بھاپ لے لو۔ | थोड़ा उबले हुए पानी की भाप ले लो। | thoda uble hue paani ki bhaap le lo. | Try inhaling a bit of steam. |
+hc11 | آج بس نرم کھانا کھانا، جیسے کھچڑی۔ | आज बस हल्का खाना खाना, जैसे खिचड़ी। | aaj bas halka khaana khaana, jaise khichdi. | Stick to light food today, like khichdi. |
+hc12 | کمر جھکا کر بھاری چیز مت اٹھانا۔ | कमर झुकाकर भारी चीज़ मत उठाना। | kamar jhukaakar bhaari cheez mat uthaana. | Don't lift anything heavy by bending your back. |
+hc13 | اب کیسا محسوس کر رہے ہو؟ پہلے سے بہتر ہے؟ | अब कैसा महसूस कर रहे हो? पहले से बेहतर है? | ab kaisa mehsoos kar rahe ho? pehle se behtar hai? | How are you feeling now? Better than before? |
+hc14 | جی، شکر ہے، اب کافی آرام ہے۔ | जी, शुक्र है, अब काफ़ी आराम है। | ji, shukr hai, ab kaafi aaraam hai. | Thankfully, I feel much better now. |
+hc15 | میرے پاؤں میں موچ آ گئی ہے۔ | मेरे पाँव में मोच आ गई है। | mere paanv mein moch aa gayi hai. | I've sprained my ankle. |
+hc16 | جلدی ٹھیک ہو جاؤ، ہم سب دعا کر رہے ہیں۔ | जल्दी ठीक हो जाओ, हम सब दुआ कर रहे हैं। | jaldi theek ho jaao, hum sab dua kar rahe hain. | Get well soon, we're all wishing you well. |
+hc17 | انھیں چکر آ رہا ہے، ذرا بٹھا دو۔ | उन्हें चक्कर आ रहा है, ज़रा बिठा दो। | unhein chakkar aa raha hai, zara bitha do. | They're feeling dizzy; help them sit down. |
+hc18 | خوب پانی پیتے رہو، گرمی بہت ہے۔ | खूब पानी पीते रहो, गर्मी बहुत है। | khoob paani peete raho, garmi bahut hai. | Keep drinking plenty of water; it's very hot. |
+hc19 | اس گولی سے نیند تو نہیں آئے گی؟ | इस गोली से नींद तो नहीं आएगी? | is goli se neend to nahin aayegi? | Won't this tablet make me drowsy? |
+hc20 | پٹی روز بدلنی ہوگی کیا؟ | पट्टी रोज़ बदलनी होगी क्या? | patti roz badalni hogi kya? | Will the bandage need to be changed every day? |
+hc21 | پرانا نسخہ ساتھ لے جانا۔ | पुराना पर्चा साथ ले जाना। | puraana parcha saath le jaana. | Take your previous prescription along. |
+hc22 | چوٹ زیادہ گہری نہیں لگ رہی۔ | चोट ज़्यादा गहरी नहीं लग रही। | chot zyaada gehri nahin lag rahi. | The cut doesn't look too deep. |
+hc23 | خون رکنے پر صاف کپڑے سے پونچھ دو۔ | ख़ून रुकने पर साफ़ कपड़े से पोंछ दो। | khoon rukne par saaf kapde se ponchh do. | Once the bleeding stops, dab it gently with a clean cloth. |
+hc24 | مجھے کسی خاص چیز سے الرجی ہے۔ | मुझे किसी ख़ास चीज़ से एलर्जी है। | mujhe kisi khaas cheez se allergy hai. | I'm allergic to something specific. |
+hc25 | اب تھوڑا کھلی ہوا میں بیٹھنے کا دل کر رہا ہے۔ | अब थोड़ा खुली हवा में बैठने का मन कर रहा है। | ab thoda khuli hawa mein baithne ka man kar raha hai. | I feel like sitting out in the fresh air now. |
+hc26 | اپنا دھیان رکھا کرو، زیادہ بھاگ دوڑ مت کرو۔ | अपना ध्यान रखा करो, ज़्यादा भाग-दौड़ मत करो। | apna dhyaan rakha karo, zyaada bhaag-daud mat karo. | Take care of yourself; don't run yourself ragged. |
+hc27 | ان کی دیکھ بھال کے لیے آج میں {رک رہا/رک رہی} ہوں۔ | उनकी देखभाल के लिए आज मैं {रुक रहा/रुक रही} हूँ। | unki dekhbhaal ke liye aaj main {ruk raha/ruk rahi} hoon. | I'm staying back today to look after them. |
+hc28 | صحت ہے تو سب کچھ ہے۔ | सेहत है तो सब कुछ है। | sehat hai to sab kuchh hai. | If you have your health, you have everything. |
+# work_tech | Work & phones | کام اور فون | Calls, messages, offices and everyday technology
+wt01 | آواز کٹ کٹ کر آ رہی ہے، دوبارہ ملائیے۔ | आवाज़ कट-कटकर आ रही है, दोबारा मिलाइए। | aawaaz kat-katkar aa rahi hai, dobaara milaaiye. | Your voice is breaking up, please call back. |
+wt02 | یہاں نیٹ ورک بہت کمزور ہے۔ | यहाँ नेटवर्क बहुत कमज़ोर है। | yahaan network bahut kamzor hai. | The signal is really weak here. |
+wt03 | میرا فون تقریباً بند ہونے والا ہے، چارجنگ پر لگانا ہے۔ | मेरा फ़ोन लगभग बंद होने वाला है, चार्जिंग पर लगाना है। | mera phone lagbhag band hone waala hai, charging par lagaana hai. | My phone is about to die; I need to plug it in. |
+wt04 | میں ابھی میٹنگ میں ہوں، بعد میں بات {کرتا/کرتی} ہوں۔ | मैं अभी मीटिंग में हूँ, बाद में बात {करता/करती} हूँ। | main abhi meeting mein hoon, baad mein baat {karta/karti} hoon. | I'm in a meeting right now; I'll talk later. |
+wt05 | فائل مجھے بھیج دینا، میں شام کو دیکھ لوں گا۔ | फ़ाइल मुझे भेज देना, मैं शाम को देख लूँगा। | file mujhe bhej dena, main shaam ko dekh loonga. | Send me the file; I'll look at it this evening. |
+wt06 | یہ ایپ کھل ہی نہیں رہی ہے۔ | यह ऐप खुल ही नहीं रही है। | yeh app khul hi nahin rahi hai. | This app won't even open. |
+wt07 | تھوڑا اسکرین ادھر گھمانا، مجھے دکھانا۔ | थोड़ा स्क्रीन इधर घुमाना, मुझे दिखाना। | thoda screen idhar ghumaana, mujhe dikhaana. | Turn the screen this way a bit, let me see. |
+wt08 | فون بند کرکے دوبارہ چلاؤ، ٹھیک ہو جائے گا۔ | फ़ोन बंद करके दोबारा चलाओ, ठीक हो जाएगा। | phone band karke dobaara chalaao, theek ho jaayega. | Restart the phone and it'll sort itself out. |
+wt09 | پتہ اور وقت لکھ کر بھیج دو۔ | पता और समय लिखकर भेज दो। | pata aur samay likhkar bhej do. | Text me the address and time. |
+wt10 | دفتر میں آج کام کا بوجھ بہت تھا۔ | दफ़्तर में आज काम का बोझ बहुत था। | daftar mein aaj kaam ka bojh bahut tha. | Work was really heavy at the office today. |
+wt11 | مجھے ایک دن کی چھٹی لینی پڑے گی۔ | मुझे एक दिन की छुट्टी लेनी पड़ेगी। | mujhe ek din ki chhutti leni padegi. | I'll need to take a day off. |
+wt12 | آپ گھر سے کام کرتے ہیں یا دفتر جاتے ہیں؟ | आप घर से काम करते हैं या दफ़्तर जाते हैं? | aap ghar se kaam karte hain ya daftar jaate hain? | Do you work from home or go to the office? |
+wt13 | مسئلہ سمجھو، پھر جلدی حل نکلے گا۔ | दिक्क़त समझो, फिर जल्दी हल निकलेगा। | diqqat samjho, phir jaldi hal niklega. | Understand the problem first, then the fix comes fast. |
+wt14 | آپ کی آواز گونج رہی ہے، ذرا دور رکھو۔ | आपकी आवाज़ गूँज रही है, ज़रा दूर रखो। | aapki aawaaz goonj rahi hai, zara door rakho. | Your voice is echoing; hold the phone slightly away. |
+wt15 | میں نے تصویر بھیج دی ہے، ملی کیا؟ | मैंने फ़ोटो भेज दी है, मिली क्या? | maine photo bhej di hai, mili kya? | I've sent the photo—did you get it? |
+wt16 | میسج دیکھ لیا تھا، پر جواب دینا بھول {گیا/گئی}۔ | मैसेज देख लिया था, पर जवाब देना भूल {गया/गई}। | message dekh liya tha, par jawaab dena bhool {gaya/gayi}. | I saw the message, but forgot to reply. |
+wt17 | ان کی خط و کتابت بہت صاف ہوتی ہے۔ | उनकी लिखावट और बात बहुत साफ़ होती है। | unki likhaawat aur baat bahut saaf hoti hai. | Their writing and communication are very clear. |
+wt18 | ڈیٹا ختم ہو گیا، اب وائی فائی ڈھونڈنا ہے۔ | डेटा ख़त्म हो गया, अब वाई-फ़ाई ढूँढना है। | data khatm ho gaya, ab wi-fi dhoondhna hai. | My data ran out; now I need to find Wi-Fi. |
+wt19 | یہ کام کل صبح تک ہو جانا چاہیے۔ | यह काम कल सुबह तक हो जाना चाहिए। | yeh kaam kal subah tak ho jaana chaahiye. | This needs to be done by tomorrow morning. |
+wt20 | ان کے ساتھ کام کر کے بہت کچھ سیکھا۔ | उनके साथ काम करके बहुत कुछ सीखा। | unke saath kaam karke bahut kuchh seekha. | I learnt a lot working with them. |
+wt21 | تنخواہ ابھی آئی نہیں، دو دن اور لگیں گے۔ | तनख़्वाह अभी आई नहीं, दो दिन और लगेंगे। | tankhwaah abhi aayi nahin, do din aur lagenge. | Pay hasn't come in yet; it'll take two more days. |
+wt22 | تھوڑا غور سے سنو، کام کی بات بتا رہا ہوں۔ | थोड़ा ध्यान से सुनो, काम की बात बता रहा हूँ। | thoda dhyaan se suno, kaam ki baat bata raha hoon. | Listen closely; I'm sharing something useful. |
+wt23 | ذرا اپنا چارجر ادھار دینا، ایک گھنٹہ کے لیے۔ | ज़रा अपना चार्जर थोड़ी देर को देना। | zara apna charger thodi der ko dena. | Could I borrow your charger for a little while? |
+wt24 | مجھے نیا لیپ ٹاپ لینے کا سوچنا پڑے گا۔ | मुझे नया लैपटॉप लेने का सोचना पड़ेगा। | mujhe naya laptop lene ka sochna padega. | I'll have to think about getting a new laptop. |
+wt25 | اس میں جگہ کم پڑ گئی ہے، کچھ ہٹا دو۔ | इसमें जगह कम पड़ गई है, कुछ हटा दो। | ismein jagah kam pad gayi hai, kuchh hata do. | Storage is running low; clear out a few things. |
+wt26 | فون پر اتنی بات نہیں ہو پاتی، مل کر کریں گے۔ | फ़ोन पर इतनी बात नहीं हो पाती, मिलकर करेंगे। | phone par itni baat nahin ho paati, milkar karenge. | You can't cover all this on a call; let's talk in person. |
+wt27 | ان کی نوکری پکی ہو گئی، مبارکباد۔ | उनकी नौकरी पक्की हो गई, बधाई। | unki naukri pakki ho gayi, badhaai. | Their job became permanent—congratulations. |
+wt28 | میں نئے کام میں ابھی جم {رہا/رہی} ہوں۔ | मैं नए काम में अभी जम {रहा/रही} हूँ। | main naye kaam mein abhi jam {raha/rahi} hoon. | I'm still settling into the new job. |
+wt29 | کل کا منصوبہ گروپ میں ڈال دیا ہے۔ | कल की योजना ग्रुप में डाल दी है। | kal ki yojana group mein daal di hai. | I dropped tomorrow's plan in the group chat. |
+wt30 | شکر ہے فائل محفوظ کر لی تھی۔ | शुक्र है फ़ाइल सहेज ली थी। | shukr hai file sahej li thi. | Thank goodness I had saved the file. |
+wt31 | میں اس ذمہ داری کے لیے تیار ہوں۔ | मैं इस ज़िम्मेदारी के लिए तैयार हूँ। | main is zimmedaari ke liye taiyaar hoon. | I'm ready to take on this responsibility. |
+wt32 | کام کے بعد تھوڑا دھیان گھر کو دینا چاہیے۔ | काम के बाद थोड़ा ध्यान घर को देना चाहिए। | kaam ke baad thoda dhyaan ghar ko dena chaahiye. | After work, one should save some attention for home. |
+# storytelling | Telling stories | قصہ اور بیان | Openers, turning points and recalling what happened
+st01 | ایک بار کا واقعہ ہے، سنو تو ہنسی آ جائے۔ | एक बार की बात है, सुनो तो हँसी आ जाए। | ek baar ki baat hai, suno to hansi aa jaaye. | There's a story from once—you'll laugh when you hear it. |
+st02 | ہوا یوں کہ ہم سب تیار بیٹھے تھے۔ | हुआ यूँ कि हम सब तैयार बैठे थे। | hua yoon ki hum sab taiyaar baithe the. | What happened was, we were all sitting ready. |
+st03 | ابھی بات شروع ہی ہوئی تھی کہ دروازہ کھٹکھٹایا گیا۔ | अभी बात शुरू ही हुई थी कि दरवाज़ा खटखटाया गया। | abhi baat shuru hi hui thi ki darwaaza khatkhataaya gaya. | We had barely started talking when someone knocked. |
+st04 | دیکھتے ہی دیکھتے پورا منظر بدل گیا۔ | देखते ही देखते पूरा नज़ारा बदल गया। | dekhte hi dekhte poora nazaara badal gaya. | Right before our eyes the whole scene changed. |
+st05 | ان دنوں ہم چھوٹے سے محلے میں رہتے تھے۔ | उन दिनों हम छोटे से मोहल्ले में रहते थे। | un dinon hum chhote se mohalle mein rahte the. | Back then we lived in a small neighbourhood. |
+st06 | پہلے تو مجھے لگا کہ سب مذاق کر رہے ہیں۔ | पहले तो मुझे लगा कि सब मज़ाक़ कर रहे हैं। | pehle to mujhe laga ki sab mazaaq kar rahe hain. | At first I thought everyone was joking. |
+st07 | لیکن اصل کہانی تو کچھ اور نکلی۔ | लेकिन असली कहानी तो कुछ और निकली। | lekin asli kahaani to kuchh aur nikli. | But the real story turned out to be quite different. |
+st08 | پھر میں نے آگے پیچھے دیکھے بغیر قدم بڑھا دیا۔ | फिर मैंने आगे-पीछे देखे बिना क़दम बढ़ा दिया। | phir maine aage-peechhe dekhe bina qadam badha diya. | Then without looking back or forward, I stepped in. |
+st09 | خوش قسمتی سے اس وقت وہیں چچا مل گئے۔ | ख़ुशक़िस्मती से उसी वक़्त वहीं चाचा मिल गए। | khushqismati se usi waqt waheen chacha mil gaye. | Luckily, Uncle happened to be right there just then. |
+st10 | اس کے بعد جو ہوا، میں آج تک نہیں بھولا۔ | उसके बाद जो हुआ, मैं आज तक नहीं भूला। | uske baad jo hua, main aaj tak nahin bhoola. | What happened next, I haven't forgotten to this day. |
+st11 | سچ بتاؤں تو اس دن میری سانس اٹک گئی تھی۔ | सच बताऊँ तो उस दिन मेरी साँस अटक गई थी। | sach bataaoon to us din meri saans atak gayi thi. | Honestly, my heart stopped that day. |
+st12 | پوری بات سنو گے تو حیران رہ جاؤ گے۔ | पूरी बात सुनोगे तो हैरान रह जाओगे। | poori baat sunoge to hairaan reh jaaoge. | Wait till you hear the whole thing—you'll be stunned. |
+st13 | ہم سب خاموش ہو کر ایک دوسرے کو دیکھنے لگے۔ | हम सब चुप होकर एक-दूसरे को देखने लगे। | hum sab chup hokar ek-doosre ko dekhne lage. | We all went quiet and looked at one another. |
+st14 | کہتے کہتے وہ ہنس پڑے۔ | कहते-कहते वे हँस पड़े। | kahte-kahte ve hans pade. | Mid-sentence, they burst out laughing. |
+st15 | یہ بات برسوں پرانی ہے، شاید بچپن کی۔ | यह बात बरसों पुरानी है, शायद बचपन की। | yeh baat barson puraani hai, shaayad bachpan ki. | This goes back years—probably to childhood. |
+st16 | خیر، جیسے تیسے کرکے ہم وقت پر پہنچ ہی گئے۔ | ख़ैर, जैसे-तैसे करके हम वक़्त पर पहुँच ही गए। | khair, jaise-taise karke hum waqt par pahunch hi gaye. | Anyway, somehow or other we made it in time. |
+st17 | ان کی یادداشت کمال کی ہے، ہر چھوٹی بات یاد رہتی ہے۔ | उनकी याददाश्त कमाल की है, हर छोटी बात याद रहती है। | unki yaaddaasht kamaal ki hai, har chhoti baat yaad rahti hai. | They have an amazing memory—every small detail sticks. |
+st18 | تب تک سب کچھ ٹھنڈا پڑ چکا تھا۔ | तब तक सब कुछ ठंडा पड़ चुका था। | tab tak sab kuchh thanda pad chuka tha. | By then everything had cooled down. |
+st19 | کاش اس دن میں نے ان کی بات مان لی ہوتی۔ | काश उस दिन मैंने उनकी बात मान ली होती। | kaash us din maine unki baat maan li hoti. | I wish I had listened to them that day. |
+st20 | آخرکار سب ہنسی خوشی ختم ہوا۔ | आख़िरकार सब हँसी-ख़ुशी ख़त्म हुआ। | aakhirkhaar sab hansi-khushi khatm hua. | In the end, it all wrapped up happily. |
+st21 | کبھی کبھی معمولی سی بات بڑی یاد بن جاتی ہے۔ | कभी-कभी मामूली सी बात बड़ी याद बन जाती है। | kabhi-kabhi maamooli si baat badi yaad ban jaati hai. | Sometimes a small moment turns into a lifelong memory. |
+st22 | میں ان دنوں بالکل نیا تھا اس شہر میں۔ | मैं उन दिनों बिल्कुल नया था इस शहर में। | main un dinon bilkul naya tha is shehar mein. | Back then I was completely new to this city. |
+st23 | اب آگے کیا ہوا، یہ کل سناؤں گا۔ | अब आगे क्या हुआ, यह कल सुनाऊँगा। | ab aage kya hua, yeh kal sunaaoonga. | What happened next—I'll tell you tomorrow. |
+st24 | مجھے اب بھی وہ شام اچھی طرح یاد ہے۔ | मुझे अब भी वह शाम अच्छी तरह याद है। | mujhe ab bhi wah shaam achhi tarah yaad hai. | I still remember that evening vividly. |
+st25 | تم بیچ میں ٹوکنے کی عادت مت ڈالو، پہلے سن لو۔ | तुम बीच में टोकने की आदत मत डालो, पहले सुन लो। | tum beech mein tokne ki aadat mat daalo, pehle sun lo. | Don't get into the habit of interrupting; hear me out first. |
+st26 | یہ سنتے ہی ان کے چہرے کا رنگ اڑ گیا۔ | यह सुनते ही उनके चेहरे का रंग उड़ गया। | yeh sunte hi unke chehre ka rang ud gaya. | Hearing that, the colour drained from their face. |
+st27 | ان کی آواز میں ایک عجیب سی نرمی تھی۔ | उनकी आवाज़ में एक अजीब सी नरमी थी। | unki aawaaz mein ek ajeeb si narmi thi. | There was a striking gentleness in their voice. |
+st28 | دراصل میں غلط گاڑی میں بیٹھ {گیا/گئی} {تھا/تھی}۔ | दरअसल मैं ग़लत गाड़ी में बैठ {गया/गई} {था/थी}। | darasal main ghalat gaadi mein baith {gaya/gayi} {tha/thi}. | Actually, I had got onto the wrong train. |
+st29 | ایک لمحے کو تو لگا سب ختم ہو گیا۔ | एक पल को तो लगा सब ख़त्म हो गया। | ek pal ko to laga sab khatm ho gaya. | For a moment it felt like everything was over. |
+st30 | شکر ہے بات وقت پر سنبھل گئی۔ | शुक्र है बात वक़्त पर सँभल गई। | shukr hai baat waqt par sambhal gayi. | Thankfully, things were saved in time. |
+st31 | اس قصے میں تمہارا کیا حال ہوتا؟ | इस क़िस्से में तुम्हारा क्या हाल होता? | is qisse mein tumhaara kya haal hota? | What would you have done in that spot? |
+st32 | یہ سب سوچ کر آج بھی مسکراہٹ آ جاتی ہے۔ | यह सब सोचकर आज भी मुस्कान आ जाती है। | yeh sab sochkar aaj bhi muskaan aa jaati hai. | Thinking about all that still makes me smile. |
+# verbs_flow | Compound verbs & aspect | مرکب افعال اور لہجہ | Natural light verbs (dena, lena, jaana, padna, daalna)
+vf01 | میں نے ان کا نمبر لکھ لیا۔ | मैंने उनका नंबर लिख लिया। | maine unka number likh liya. | I jotted down their number (for myself). | lena marks an action done for one's own benefit.
+vf02 | میں نے ان کو اپنا نمبر لکھ دیا۔ | मैंने उनको अपना नंबर लिख दिया। | maine unko apna number likh diya. | I wrote down my number for them. | dena marks an action directed outward to someone else.
+vf03 | وہ غصے میں سب کچھ کہہ گئے۔ | वे ग़ुस्से में सब कुछ कह गए। | ve ghusse mein sab kuchh keh gaye. | In anger, they ended up saying everything. | jaana adds completion or unintended spill-over.
+vf04 | بچہ خوشی سے اچھل پڑا۔ | बच्चा ख़ुशी से उछल पड़ा। | bachcha khushi se uchhal pada. | The child jumped up with joy. | padna conveys sudden onset.
+vf05 | اس نے پرانے کاغذ پھاڑ ڈالے۔ | उसने पुराने काग़ज़ फाड़ डाले। | usne puraane kaaghaz phaad daale. | He tore up the old papers completely. | daalna adds force and decisiveness.
+vf06 | میں چابی اندر ہی بھول {آیا/آئی}۔ | मैं चाबी अंदर ही भूल {आया/आई}। | main chaabi andar hi bhool {aaya/aayi}. | I went and left the key inside. | aana shows doing something and returning.
+vf07 | آپ یہ خط ڈاک میں ڈال آنا۔ | आप यह चिट्ठी डाक में डाल आना। | aap yeh chitthi daak mein daal aana. | Drop this letter in the post and come back. |
+vf08 | پڑھتے پڑھتے آنکھ لگ گئی۔ | पढ़ते-पढ़ते आँख लग गई। | padhte-padhte aankh lag gayi. | While reading, I drifted off to sleep. | Repeated imperfect participle (-te -te) means 'while doing'.
+vf09 | چلتے چلتے پاؤں تھک گئے۔ | चलते-चलते पाँव थक गए। | chalte-chalte paanv thak gaye. | Walking on and on, my feet got tired. |
+vf10 | بچے نے کھیلتے ہی کھیلتے کھلونا توڑ دیا۔ | बच्चे ने खेलते ही खेलते खिलौना तोड़ दिया। | bachche ne khelte hi khelte khilauna tod diya. | The child broke the toy while right in the middle of playing. |
+vf11 | میں نے ان سے بات کر کے دیکھ لی۔ | मैंने उनसे बात करके देख ली। | maine unse baat karke dekh li. | I tried talking to them to see how it went. | dekhna as a vector means 'try and see'.
+vf12 | پہن کر دیکھ لو، کیسا لگتا ہے۔ | पहनकर देख लो, कैसा लगता है। | pahankar dekh lo, kaisa lagta hai. | Try it on and see how it looks. |
+vf13 | اب تو وہ وہاں جا چکا ہوگا۔ | अब तो वह वहाँ जा चुका होगा। | ab to wah wahaan ja chuka hoga. | By now he must already have reached there. | chuka hona marks completed action.
+vf14 | ہمیں صبح جلدی نکلنا پڑا۔ | हमें सुबह जल्दी निकलना पड़ा। | hamein subah jaldi nikalna pada. | We ended up having to leave early in the morning. | padna after infinitive = external compulsion.
+vf15 | مجھے یہ کتاب دوبارہ پڑھنی ہے۔ | मुझे यह किताब दोबारा पढ़नी है। | mujhe yeh kitaab dobaara padhni hai. | I need to read this book again. | Infinitive agrees with feminine object kitaab.
+vf16 | تمہارے آنے سے سب سنبھل جائے گا۔ | तुम्हारे आने से सब सँभल जाएगा। | tumhaare aane se sab sambhal jaayega. | With you coming, everything will fall into place. |
+vf17 | ان کی عادت بگڑتی جا رہی ہے۔ | उनकी आदत बिगड़ती जा रही है। | unki aadat bigadti ja rahi hai. | Their habit keeps getting worse. | imperfective + jaana = steady progression.
+vf18 | موسم آہستہ آہستہ خوشگوار ہوتا گیا۔ | मौसम धीरे-धीरे सुहाना होता गया। | mausam dheere-dheere suhaana hota gaya. | The weather gradually grew pleasant. |
+vf19 | کاش میں وقت پر پہنچ پاتا۔ | काश मैं वक़्त पर पहुँच पाता। | kaash main waqt par pahunch paata. | I wish I could manage to arrive on time. | paana highlights managing to achieve something.
+vf20 | میں اتنا شور برداشت نہیں کر {سکتا/سکتی}۔ | मैं इतना शोर बर्दाश्त नहीं कर {सकता/सकती}। | main itna shor bardaasht nahin kar {sakta/sakti}. | I can't stand this much noise. | sakna expresses general ability or tolerance.
+vf21 | ہم روز شام کو ملا کرتے تھے۔ | हम रोज़ शाम को मिला करते थे। | hum roz shaam ko mila karte the. | We used to meet every evening. | past participle + karna = habitual past.
+vf22 | اب وہ کام سے پیچھے ہٹنے لگے ہیں۔ | अब वे काम से पीछे हटने लगे हैं। | ab ve kaam se peechhe hatne lage hain. | They've started backing away from the work. | oblique infinitive + lagna = begin to.
+vf23 | مجھے وہاں جاتے ہوئے ڈر لگتا ہے۔ | मुझे वहाँ जाते हुए डर लगता है। | mujhe wahaan jaate hue dar lagta hai. | I feel scared going there. |
+vf24 | بات سنتے ہی وہ چل پڑے۔ | बात सुनते ही वे चल पड़े। | baat sunte hi ve chal pade. | The moment they heard it, they set off. | oblique -te hi = as soon as.
+vf25 | گھر پہنچنے تک اندھیرا ہو جائے گا۔ | घर पहुँचने तक अँधेरा हो जाएगा। | ghar pahunchne tak andhera ho jaayega. | It'll be dark by the time we get home. |
+vf26 | ان کو کھانے کا شوق نہیں رہا۔ | उनको खाने का शौक़ नहीं रहा। | unko khaane ka shauq nahin raha. | They no longer care much for food. |
+vf27 | ذرا مجھے یہ بتا دینا۔ | ज़रा मुझे यह बता देना। | zara mujhe yeh bata dena. | Do let me know about this. | Future-leaning imperative softens the request.
+vf28 | اپنی چیزیں سمیٹ لو، نکلنا ہے۔ | अपनी चीज़ें समेट लो, निकलना है। | apni cheezen samet lo, nikalna hai. | Gather your things; it's time to head out. |
+vf29 | کچھ کھو کر ہی کچھ ملتا ہے۔ | कुछ खोकर ही कुछ मिलता है। | kuchh khokar hi kuchh milta hai. | Only by letting go of something do you gain something. |
+vf30 | وہ کام ادھورا چھوڑ کر اٹھ گیا۔ | वह काम अधूरा छोड़कर उठ गया। | wah kaam adhoora chhodkar uth gaya. | He got up leaving the job half-done. |
+vf31 | تم سے مل کر دل خوش ہو جاتا ہے۔ | तुमसे मिलकर दिल ख़ुश हो जाता है। | tumse milkar dil khush ho jaata hai. | Seeing you always lifts my heart. |
+vf32 | مجھے سمجھ نہیں آ رہا کہ کیا کروں۔ | मुझे समझ नहीं आ रहा कि क्या करूँ। | mujhe samajh nahin aa raha ki kya karoon. | I can't figure out what to do. | Use subjunctive (karoon) after ki in dilemma clauses.
+vf33 | انہوں نے بات ٹالنے کی کوشش کی۔ | उन्होंने बात टालने की कोशिश की। | unhonne baat taalane ki koshish ki. | They tried to brush the matter aside. |
+vf34 | اب جو ہوا سو ہوا، آگے کی سوچو۔ | अब जो हुआ सो हुआ, आगे की सोचो। | ab jo hua so hua, aage ki socho. | What's done is done; look ahead. |
+vf35 | میں خود کو روک نہ {سکا/سکی}۔ | मैं ख़ुद को रोक न {सका/सकी}। | main khud ko rok na {saka/saki}. | I couldn't stop myself. |
+vf36 | دیکھا جائے گا جو ہوگا۔ | देखा जाएगा जो होगा। | dekha jaayega jo hoga. | We'll deal with whatever comes. | Classic passive reassurance.
+# fillers | Natural fillers & hedges | تکیہ کلام اور انداز | Small words (toh, na, khair, waise, matlab) that sound natural
+fl01 | ویسے ایک بات پوچھوں، برا تو نہیں مانو گے؟ | वैसे एक बात पूछूँ, बुरा तो नहीं मानोगे? | waise ek baat poochhoon, bura to nahin maanoge? | By the way, can I ask something—you won't mind? | waise smoothly shifts topic.
+fl02 | خیر، چھوڑو اس بات کو، اور سناؤ۔ | ख़ैर, छोड़ो इस बात को, और सुनाओ। | khair, chhodo is baat ko, aur sunaao. | Anyway, leave that—tell me what else is new. | khair wraps up a tangent cleanly.
+fl03 | مطلب یہ ہے کہ اب جلدی فیصلہ لینا ہوگا۔ | मतलब यह है कि अब जल्दी फ़ैसला लेना होगा। | matlab yeh hai ki ab jaldi faisla lena hoga. | What I mean is, we'll have to decide soon. |
+fl04 | دیکھو نا، کتنی آسانی سے ہو گیا۔ | देखो ना, कितनी आसानी से हो गया। | dekho na, kitni aasaani se ho gaya. | Look, see how easily it worked out. | na softens statements into shared warmth.
+fl05 | پتا ہے، کل کیا مزے دار بات ہوئی؟ | पता है, कल क्या मज़ेदार बात हुई? | pata hai, kal kya mazedaar baat hui? | You know what funny thing happened yesterday? |
+fl06 | سچ میں؟ مجھے تو بالکل اندازہ نہیں تھا۔ | सच में? मुझे तो बिल्कुल अंदाज़ा नहीं था। | sach mein? mujhe to bilkul andaaza nahin tha. | Really? I had no idea at all. |
+fl07 | ہاں نا، میں بھی یہی کہہ رہا تھا۔ | हाँ ना, मैं भी यही कह रहा था। | haan na, main bhi yahi keh raha tha. | Right? That's exactly what I was saying. |
+fl08 | اب کیا کریں، جو ہونا تھا ہو گیا۔ | अब क्या करें, जो होना था हो गया। | ab kya karen, jo hona tha ho gaya. | What can you do now—what happened happened. |
+fl09 | چلو، کوئی بات نہیں، اگلی بار سہی۔ | चलो, कोई बात नहीं, अगली बार सही। | chalo, koi baat nahin, agli baar sahi. | Okay, no worries—next time then. |
+fl10 | میرے خیال سے ابھی رکنا بہتر ہے۔ | मेरे ख़याल से अभी रुकना बेहतर है। | mere khayaal se abhi rukna behtar hai. | I think it's better to wait for now. |
+fl11 | ظاہر ہے، اتنی محنت کا پھل تو ملے گا۔ | ज़ाहिर है, इतनी मेहनत का फल तो मिलेगा। | zaahir hai, itni mehnat ka phal to milega. | Of course, all that effort is bound to pay off. |
+fl12 | بھلا ایسا بھی کبھی ہوتا ہے؟ | भला ऐसा भी कभी होता है? | bhala aisa bhi kabhi hota hai? | Does something like that ever even happen? | bhala signals playful disbelief.
+fl13 | اب بتاؤ، اس میں میری کیا غلطی ہے؟ | अब बताओ, इसमें मेरी क्या ग़लती है? | ab bataao, ismein meri kya ghalti hai? | Now tell me, how is that my fault? |
+fl14 | کہنے کو تو آسان ہے، کرنے پر پتا چلتا ہے۔ | कहने को तो आसान है, करने पर पता चलता है। | kahne ko to aasaan hai, karne par pata chalta hai. | Easy to say, harder once you actually try. |
+fl15 | اکثر ایسا ہی ہوتا ہے میرے ساتھ۔ | अक्सर ऐसा ही होता है मेरे साथ। | aksar aisa hi hota hai mere saath. | That happens to me all the time. |
+fl16 | بس یونہی، دل کیا تو فون کر لیا۔ | बस यूँ ही, मन किया तो फ़ोन कर लिया। | bas yoon hi, man kiya to phone kar liya. | Just because—felt like calling you. | yoon hi = for no particular reason.
+fl17 | ایک طرح سے تم صحیح کہہ رہے ہو۔ | एक तरह से तुम सही कह रहे हो। | ek tarah se tum sahi keh rahe ho. | In a way, you're right. |
+fl18 | کم از کم ایک بار کوشش تو کر کے دیکھو۔ | कम से कम एक बार कोशिश तो करके देखो। | kam se kam ek baar koshish to karke dekho. | At least give it one try. |
+fl19 | کہیں نہ کہیں بات تو سچی ہے۔ | कहीं न कहीं बात तो सच्ची है। | kaheen na kaheen baat to sachchi hai. | Somewhere in there, it's true. |
+fl20 | یہی تو مسئلہ ہے، کوئی ماننے کو تیار نہیں۔ | यही तो दिक़्क़त है, कोई मानने को तैयार नहीं। | yahi to diqqat hai, koi maanne ko taiyaar nahin. | That's the exact trouble—nobody's ready to accept it. |
+fl21 | کچھ نہیں، بس تھوڑا سوچ میں پڑ {گیا/گئی} {تھا/تھی}۔ | कुछ नहीं, बस थोड़ा सोच में पड़ {गया/गई} {था/थी}। | kuchh nahin, bas thoda soch mein pad {gaya/gayi} {tha/thi}. | Nothing much; I just got lost in thought. |
+fl22 | اگر دیکھا جائے تو وقت بہت کم بچا ہے۔ | अगर देखा जाए तो वक़्त बहुत कम बचा है। | agar dekha jaaye to waqt bahut kam bacha hai. | Come to think of it, very little time is left. |
+fl23 | جیسے تمہاری مرضی، میں ساتھ ہوں۔ | जैसी तुम्हारी मर्ज़ी, मैं साथ हूँ। | jaise tumhaari marzi, main saath hoon. | Whatever you prefer—I'm with you. |
+fl24 | ہو سکتا ہے میں غلط سمجھ {رہا/رہی} ہوں۔ | हो सकता है मैं ग़लत समझ {रहा/रही} हूँ। | ho sakta hai main ghalat samajh {raha/rahi} hoon. | Maybe I'm getting this wrong. |
+fl25 | چاہے جو ہو، گھبرانا مت۔ | चाहे जो हो, घबराना मत। | chaahe jo ho, ghabraana mat. | No matter what happens, don't panic. |
+fl26 | صاف بات کروں تو مجھے یہ ٹھیک نہیں لگا۔ | साफ़ बात करूँ तो मुझे यह ठीक नहीं लगा। | saaf baat karoon to mujhe yeh theek nahin laga. | To be blunt, I didn't feel right about this. |
+fl27 | کوئی خاص وجہ نہیں ہے اس کی۔ | कोई ख़ास वजह नहीं है इसकी। | koi khaas wajah nahin hai iski. | There's no particular reason for it. |
+fl28 | میں بس یہی سمجھانے کی کوشش کر {رہا/رہی} ہوں۔ | मैं बस यही समझाने की कोशिश कर {रहा/रही} हूँ। | main bas yahi samjhaane ki koshish kar {raha/rahi} hoon. | That's all I'm trying to get across. |
+fl29 | باقی سب ٹھیک ہے، بس نیند پوری نہیں ہوئی۔ | बाक़ी सब ठीक है, बस नींद पूरी नहीं हुई। | baaqi sab theek hai, bas neend poori nahin hui. | Everything else is fine; I'm just short on sleep. |
+fl30 | اصل میں بات یہ ہے کہ وہ مصروف ہیں۔ | असल में बात यह है कि वे व्यस्त हैं। | asal mein baat yeh hai ki ve vyast hain. | The real thing is, they're just busy. |
+fl31 | دیکھا جائے، شام تک کیا طے ہوتا ہے۔ | देखा जाए, शाम तक क्या तय होता है। | dekha jaaye, shaam tak kya tay hota hai. | Let's see what gets settled by evening. |
+fl32 | ہاں بھائی، تمہاری بات بھی دم رکھتی ہے۔ | हाँ भाई, तुम्हारी बात में भी दम है। | haan bhai, tumhaari baat mein bhi dam hai. | Fair point—what you say holds weight too. |
+# family_life | Family & gatherings | خاندان اور تقریبات | Relatives, visits, blessings and celebrations
+fm01 | امی ابو کو میرا سلام کہنا۔ | माता-पिता को मेरा नमस्ते कहना। | maata-pita ko mera namaste kahna. | Give my regards to your parents. |
+fm02 | بچے اب کتنے بڑے ہو گئے ہیں۔ | बच्चे अब कितने बड़े हो गए हैं। | bachche ab kitne bade ho gaye hain. | How grown up the kids have become! |
+fm03 | اتنے دنوں بعد سب ایک ساتھ جمع ہوئے ہیں۔ | इतने दिनों बाद सब एक साथ इकट्ठा हुए हैं। | itne dinon baad sab ek saath ikattha hue hain. | After so long, everyone is gathered together. |
+fm04 | شادی کی تیاریاں زوروں پر ہیں۔ | शादी की तैयारियाँ ज़ोरों पर हैं। | shaadi ki taiyaariyaan zoron par hain. | Wedding preparations are in full swing. |
+fm05 | آپ لوگوں کو ضرور آنا ہے، بہانہ نہیں چلے گا۔ | आप लोगों को ज़रूर आना है, बहाना नहीं चलेगा। | aap logon ko zaroor aana hai, bahaana nahin chalega. | You all must come—no excuses allowed. |
+fm06 | مٹھائی کھاؤ، خوشخبری آئی ہے۔ | मिठाई खाओ, ख़ुशख़बरी आई है। | mithaai khaao, khushkhabri aayi hai. | Have a sweet—there's good news! |
+fm07 | بھابھی کے ہاتھ کے کھانے کا کیا کہنا۔ | भाभी के हाथ के खाने का क्या कहना। | bhaabhi ke haath ke khaane ka kya kahna. | There's nothing like the food sister-in-law makes. |
+fm08 | بڑوں کی دعا ہمیشہ کام آتی ہے۔ | बड़ों का आशीर्वाद हमेशा काम आता है। | badon ka aashirwaad hamesha kaam aata hai. | The blessings of elders always carry you through. |
+fm09 | چلو، ایک اچھی سی تصویر لے لیتے ہیں۔ | चलो, एक अच्छी सी फ़ोटो ले लेते हैं। | chalo, ek achhi si photo le lete hain. | Come on, let's take a nice photo together. |
+fm10 | سب ٹھیک ٹھاک تو ہیں نا گھر میں؟ | सब ठीक-ठाक तो हैं ना घर में? | sab theek-thaak to hain na ghar mein? | Is everyone doing okay at home? |
+fm11 | اس بار عید پر سب یہیں آ رہے ہیں۔ | इस बार त्योहार पर सब यहीं आ रहे हैं। | is baar tyohaar par sab yaheen aa rahe hain. | Everyone's coming here for the festival this time. |
+fm12 | آپ کی آمد سے رونق دوگنی ہو گئی۔ | आपके आने से रौनक़ दोगुनी हो गई। | aapke aane se raunaq doguni ho gayi. | Your arrival has doubled the warmth here. |
+fm13 | اب بچوں کی پڑھائی کیسی چل رہی ہے؟ | अब बच्चों की पढ़ाई कैसी चल रही है? | ab bachchon ki padhaai kaisi chal rahi hai? | How are the kids' studies going? |
+fm14 | ہمارے ہاں ایسے ہی رسم و رواج چلتے ہیں۔ | हमारे यहाँ ऐसे ही रीति-रिवाज चलते हैं। | hamaare yahaan aise hi reeti-riwaaj chalte hain. | That's how our family traditions go. |
+fm15 | میں سب سے باری باری مل {لوں گا/لوں گی}۔ | मैं सबसे बारी-बारी मिल {लूँगा/लूँगी}। | main sabse baari-baari mil {loonga/loongi}. | I'll catch up with everyone one by one. |
+fm16 | تھوڑا اور رک جاتے، دل نہیں بھرا ابھی۔ | थोड़ा और रुक जाते, मन नहीं भरा अभी। | thoda aur ruk jaate, man nahin bhara abhi. | Stay a little longer—we haven't had enough of you yet. |
+fm17 | کبھی فون پر ویڈیو کال کر لیا کرو۔ | कभी फ़ोन पर वीडियो कॉल कर लिया करो। | kabhi phone par video call kar liya karo. | Do a video call now and then. |
+fm18 | مجھے اپنے نانیہال کی بہت یاد آتی ہے۔ | मुझे अपने ननिहाल की बहुत याद आती है। | mujhe apne nanihaal ki bahut yaad aati hai. | I miss my maternal grandparents' home a lot. | nanihaal = mother's parental home.
+fm19 | خوشی ہو یا غم، گھر والے ہی ساتھ دیتے ہیں۔ | ख़ुशी हो या ग़म, घर वाले ही साथ देते हैं। | khushi ho ya gham, ghar waale hi saath dete hain. | In joy or sorrow, it's family who stands by you. |
+fm20 | یہ بہت پیاری نسل در نسل چلتی ہوئی نشانی ہے۔ | यह बहुत प्यारी पुरानी निशानी है। | yeh bahut pyaari puraani nishaani hai. | This is a lovely family keepsake passed down. |
+fm21 | آج کل نوجوانوں کے خیال بہت الگ ہوتے ہیں۔ | आजकल नौजवानों के विचार बहुत अलग होते हैं। | aajkal naujawaanon ke vichaar bahut alag hote hain. | Young people think quite differently these days. |
+fm22 | دادا جان شام کو قصے سناتے تھے۔ | दादा जी शाम को क़िस्से सुनाते थे। | daada ji shaam ko qisse sunaate the. | Grandfather used to tell stories in the evenings. |
+fm23 | مہمانوں کے لیے کمرہ صاف کر دیا ہے۔ | मेहमानों के लिए कमरा साफ़ कर दिया है। | mehmaanon ke liye kamra saaf kar diya hai. | The guest room is all cleaned and ready. |
+fm24 | ہمارے پڑوسی بہت ملنسار ہیں۔ | हमारे पड़ोसी बहुत मिलनसार हैं। | hamaare padosi bahut milansaar hain. | Our neighbours are very friendly. |
+fm25 | تم دونوں کی جوڑی بہت اچھی لگتی ہے۔ | तुम दोनों की जोड़ी बहुत अच्छी लगती है। | tum donon ki jodi bahut achhi lagti hai. | You two make a lovely pair. |
+fm26 | بچے شرارت نہ کریں تو بچپن کیسا؟ | बच्चे शरारत न करें तो बचपन कैसा? | bachche sharaarat na karen to bachpan kaisa? | What's childhood if kids don't get into mischief? |
+fm27 | رشتوں کو سنبھالنے کے لیے وقت نکالنا پڑتا ہے۔ | रिश्तों को सँभालने के लिए वक़्त निकालना पड़ता है। | rishton ko sambhaalne ke liye waqt nikaalna padta hai. | Keeping relationships close takes making time. |
+fm28 | گھر لوٹتے وقت راستے کی مٹھائی لے لینا۔ | घर लौटते समय रास्ते की मिठाई ले लेना। | ghar lautte samay raaste ki mithaai le lena. | Pick up some sweets on your way back home. |
+fm29 | دادی کی مسکراہٹ سے پورا آنگن کھل اٹھتا ہے۔ | दादी की मुस्कान से पूरा आँगन खिल उठता है। | daadi ki muskaan se poora aangan khil uthta hai. | Grandma's smile lights up the whole courtyard. |
+fm30 | آپ کے گھر کا ماحول بہت سکون والا ہے۔ | आपके घर का माहौल बहुत सुकून वाला है। | aapke ghar ka maahaul bahut sukoon waala hai. | Your home has such a peaceful feel. |
+# society | News & society | سماج اور خبریں | Culture, media, environment and everyday civic talk
+sc01 | آج کل خبروں میں صرف ایک ہی چرچا ہے۔ | आजकल ख़बरों में बस एक ही चर्चा है। | aajkal khabron mein bas ek hi charcha hai. | These days the news is full of just one topic. |
+sc02 | بنا تصدیق کے کوئی خبر آگے مت بھیجو۔ | बिना जाँचे कोई ख़बर आगे मत भेजो। | bina jaanche koi khabar aage mat bhejo. | Don't forward any news without checking it. |
+sc03 | موسم کا مزاج ہر سال بدل رہا ہے۔ | मौसम का मिज़ाज हर साल बदल रहा है। | mausam ka mizaaj har saal badal raha hai. | The weather pattern is shifting every year. |
+sc04 | پانی بچانا اب سب کی ذمہ داری ہے۔ | पानी बचाना अब सबकी ज़िम्मेदारी है। | paani bachaana ab sabki zimmedaari hai. | Saving water is everyone's responsibility now. |
+sc05 | سڑکوں کی مرمت کب مکمل ہوگی، پتا نہیں۔ | सड़कों की मरम्मत कब पूरी होगी, पता नहीं। | sadkon ki marammat kab poori hogi, pata nahin. | No telling when the road repairs will finish. |
+sc06 | بچوں کو باہر کھیلنے کی کھلی جگہ ملنی چاہیے۔ | बच्चों को बाहर खेलने की खुली जगह मिलनी चाहिए। | bachchon ko baahar khelne ki khuli jagah milni chaahiye. | Children should have open space to play outdoors. |
+sc07 | بڑھتی آبادی کے ساتھ ٹریفک بہت بڑھ گیا ہے۔ | बढ़ती आबादी के साथ ट्रैफ़िक बहुत बढ़ गया है। | badhti aabaadi ke saath traffic bahut badh gaya hai. | Traffic has grown heavily with the rising population. |
+sc08 | درخت لگانا آسان ہے، ان کی حفاظت اصل کام ہے۔ | पेड़ लगाना आसान है, उनकी देखभाल असली काम है। | ped lagaana aasaan hai, unki dekhbhaal asli kaam hai. | Planting trees is easy; caring for them is the real job. |
+sc09 | اب ہر معاملے میں صبر اور سننے کی کمی ہے۔ | अब हर मामले में धीरज और सुनने की कमी है। | ab har maamle mein dheeraj aur sunne ki kami hai. | Nowadays there's too little patience and listening all around. |
+sc10 | ہمارے شہر کی پرانی عمارتیں پہچان ہیں ہماری۔ | हमारे शहर की पुरानी इमारतें पहचान हैं हमारी। | hamaare shehar ki puraani imaarten pahchaan hain hamaari. | Our city's old buildings are our identity. |
+sc11 | محلے کے لوگ مل کر یہ مسئلہ حل کر لیں گے۔ | मोहल्ले के लोग मिलकर यह मसला हल कर लेंगे। | mohalle ke log milkar yeh masla hal kar lenge. | The neighbourhood will sort this out together. |
+sc12 | پڑھائی مہنگی ہو رہی ہے، فکر کی بات ہے۔ | पढ़ाई महँगी हो रही है, चिंता की बात है। | padhaai mahngi ho rahi hai, chinta ki baat hai. | Education is getting pricier—it's worrying. |
+sc13 | اس فلم میں سماج کا سچ دکھایا گیا ہے۔ | इस फ़िल्म में समाज का सच दिखाया गया है। | is film mein samaaj ka sach dikhaaya gaya hai. | This film shows a real side of society. |
+sc14 | سوشل میڈیا پر آدھی بات ہی دکھائی دیتی ہے۔ | सोशल मीडिया पर आधी बात ही दिखाई देती है। | social media par aadhi baat hi dikhaai deti hai. | On social media you only ever see half the picture. |
+sc15 | چھوٹے دکانداروں کو سہارا ملنا ضروری ہے۔ | छोटे दुकानदारों को सहारा मिलना ज़रूरी है। | chhote dukaandaaron ko sahaara milna zaroori hai. | Small shopkeepers need support. |
+sc16 | صاف صفائی صرف سرکار کا کام نہیں۔ | साफ़-सफ़ाई सिर्फ़ सरकार का काम नहीं। | saaf-safaai sirf sarkaar ka kaam nahin. | Cleanliness isn't just the government's job. |
+sc17 | ان کی تقریر میں عام آدمی کی بات تھی۔ | उनके भाषण में आम आदमी की बात थी। | unke bhaashan mein aam aadmi ki baat thi. | Their speech spoke about ordinary people. |
+sc18 | ادب اور موسیقی انسان کو جوڑتے ہیں۔ | साहित्य और संगीत इंसान को जोड़ते हैं। | saahitya aur sangeet insaan ko jodte hain. | Literature and music bring people together. |
+sc19 | وقت کے ساتھ زبان بھی نئے الفاظ سیکھتی ہے۔ | वक़्त के साथ भाषा भी नए शब्द सीखती है। | waqt ke saath bhaasha bhi naye shabd seekhti hai. | With time, language absorbs new words too. |
+sc20 | پچھلے چند برسوں میں بڑا بدلاؤ آیا ہے۔ | पिछले कुछ बरसों में बड़ा बदलाव आया है। | pichhle kuchh barson mein bada badlaao aaya hai. | A lot has changed in the past few years. |
+sc21 | ہماری ثقافت کی خوبصورتی اس کے میل جول میں ہے۔ | हमारी संस्कृति की ख़ूबसूरती इसके मेल-जोल में है। | hamaari sanskriti ki khoobsurati iske mel-jol mein hai. | The beauty of our culture lies in its mixing. |
+sc22 | نوجوانوں کے لیے روزگار کے نئے راستے کھل رہے ہیں۔ | युवाओं के लिए रोज़गार के नए रास्ते खुल रहे हैं। | yuvaon ke liye rozgaar ke naye raaste khul rahe hain. | New job paths are opening up for young people. |
+sc23 | لوگوں کا اعتماد دوبارہ جیتنا مشکل ہوتا ہے۔ | लोगों का भरोसा दोबारा जीतना मुश्किल होता है। | logon ka bharosa dobaara jeetna mushkil hota hai. | Winning back people's trust is hard. |
+sc24 | صرف قانون کافی نہیں، سوچ بدلنی ہوگی۔ | सिर्फ़ क़ानून काफ़ी नहीं, सोच बदलनी होगी। | sirf qaanoon kaafi nahin, soch badalni hogi. | Laws alone aren't enough; mindsets must change. |
+sc25 | اب پلاسٹک کی جگہ کپڑے کا تھیلا چلتا ہے۔ | अब प्लास्टिक की जगह कपड़े का थैला चलता है। | ab plastic ki jagah kapde ka thaila chalta hai. | Now cloth bags are replacing plastic ones. |
+sc26 | گاؤں کی فضا اب بھی زیادہ صاف ہے شہر سے۔ | गाँव की हवा अब भी शहर से ज़्यादा साफ़ है। | gaanv ki hawa ab bhi shehar se zyaada saaf hai. | Village air is still cleaner than the city's. |
+sc27 | ہر ایک کو اپنی بات کہنے کا حق ہے۔ | हर एक को अपनी बात कहने का हक़ है। | har ek ko apni baat kahne ka haq hai. | Everyone has the right to speak their mind. |
+sc28 | تاریخ سے سبق لینا سمجھداری ہے۔ | इतिहास से सबक़ लेना समझदारी है। | itihaas se sabaq lena samajhdaari hai. | Learning from history is wise. |
+sc29 | بحث اچھی ہو تو دونوں طرف کو فائدہ ہوتا ہے۔ | बहस अच्छी हो तो दोनों तरफ़ को फ़ायदा होता है। | bahas achhi ho to donon taraf ko faayda hota hai. | A good discussion benefits both sides. |
+sc30 | شکر ہے ابھی بھی لوگوں میں ہمدردی زندہ ہے۔ | शुक्र है अभी भी लोगों में हमदर्दी ज़िंदा है। | shukr hai abhi bhi logon mein hamdardi zinda hai. | Thankfully, empathy is still alive in people. |
+# pak_daily | Everyday Pakistani Urdu | پاکستانی روزمرہ اردو | Phrases heard daily in Lahore, Karachi and Islamabad
+pk01 | اللہ کا شکر ہے، سب ٹھیک چل رہا ہے۔ | अल्लाह का शुक्र है, सब ठीक चल रहा है। | Allah ka shukr hai, sab theek chal raha hai. | Thank God, everything's going well. |
+pk02 | ماشاءاللہ، بہت پیارا کام کیا ہے۔ | माशाअल्लाह, बहुत प्यारा काम किया है। | maashaAllah, bahut pyaara kaam kiya hai. | Wonderful—you've done lovely work. |
+pk03 | انشاءاللہ، اگلے ہفتے ضرور ملاقات ہوگی۔ | इंशाअल्लाह, अगले हफ़्ते ज़रूर मुलाक़ात होगी। | inshaAllah, agle hafte zaroor mulaaqaat hogi. | God willing, we'll definitely meet next week. |
+pk04 | یار، آج بڑا مزہ آیا تمہارے ساتھ۔ | यार, आज बड़ा मज़ा आया तुम्हारे साथ। | yaar, aaj bada maza aaya tumhaare saath. | Friend, I had such a great time with you today. |
+pk05 | کیا سین ہے؟ شام کو کہاں بیٹھیں؟ | क्या सीन है? शाम को कहाँ बैठें? | kya scene hai? shaam ko kahaan baithen? | What's the plan? Where shall we hang out tonight? | Casual Pakistani urban phrasing.
+pk06 | لاہور میں آج گرمی نے کمال کر دیا۔ | लाहौर में आज गर्मी ने कमाल कर दिया। | Lahore mein aaj garmi ne kamaal kar diya. | The heat in Lahore really outdid itself today. |
+pk07 | لائٹ چلی گئی ہے، یو پی ایس پر پنکھا چلا دو۔ | लाइट चली गई है, यूपीएस पर पंखा चला दो। | light chali gayi hai, UPS par pankha chala do. | The power's out; run the fan on the backup. |
+pk08 | ادھر آؤ، بیٹھ کر سکون سے بات کرتے ہیں۔ | इधर आओ, बैठकर सुकून से बात करते हैं। | idhar aao, baithkar sukoon se baat karte hain. | Come over here, let's sit and talk calmly. |
+pk09 | چائے کا ایک اور کپ پیتے جاؤ نا۔ | चाय का एक और कप पीते जाओ ना। | chaay ka ek aur cup peete jaao na. | Stay and have one more cup of tea! |
+pk10 | بھائی، آگے چوک پر اتار دینا۔ | भाई, आगे चौक पर उतार देना। | bhai, aage chowk par utaar dena. | Brother, drop me off at the square ahead. |
+pk11 | آج کھانے میں کڑاہی اور نان منگوا لیں؟ | आज खाने में कड़ाही और नान मँगवा लें? | aaj khaane mein kadaahi aur naan mangwa len? | Shall we order karahi and naan tonight? |
+pk12 | اللہ حافظ، اپنا بہت خیال رکھنا۔ | अल्लाह हाफ़िज़, अपना बहुत ख़याल रखना। | Allah haafiz, apna bahut khayaal rakhna. | Goodbye, take good care of yourself. |
+pk13 | السلام علیکم، کیسے مزاج ہیں؟ | अस्सलामु अलैकुम, कैसे मिज़ाज हैं? | assalaamu alaikum, kaise mizaaj hain? | Peace be upon you—how are you keeping? |
+pk14 | وعلیکم السلام، جی آئیے تشریف رکھیے۔ | वालेकुम अस्सलाम, जी आइए तशरीफ़ रखिए। | wa-alaikum assalaam, ji aaiye tashreef rakhiye. | And peace be upon you—please come in and sit. |
+pk15 | جزاک اللہ، آپ نے بڑا تعاون کیا۔ | जज़ाकअल्लाह, आपने बड़ा साथ दिया। | jazaakAllah, aapne bada saath diya. | Thank you warmly—you were a huge help. |
+pk16 | کوئی ٹینشن نہیں، ہم سنبھال لیں گے۔ | कोई टेंशन नहीं, हम सँभाल लेंगे। | koi tension nahin, hum sambhaal lenge. | No stress—we'll handle it. |
+# hindi_daily | Everyday North Indian Hindi | شمالی ہند کی روزمرہ ہندی | Phrases heard daily in Delhi, Lucknow, Banaras and Jaipur
+hd01 | نمستے جی، سب کشل منگل ہے؟ | नमस्ते जी, सब कुशल-मंगल है? | namaste ji, sab kushal-mangal hai? | Hello—is everything well? |
+hd02 | آپ کا بہت بہت دھنیواد۔ | आपका बहुत-बहुत धन्यवाद। | aapka bahut-bahut dhanyawaad. | Thank you very much. |
+hd03 | بڑی کرپا ہے آپ کی، اتنی مدد کی۔ | बड़ी कृपा है आपकी, इतनी मदद की। | badi kripa hai aapki, itni madad ki. | How kind of you to help so much. |
+hd04 | پرنام، آشیرواد دیجیے۔ | प्रणाम, आशीर्वाद दीजिए। | pranaam, aashirwaad deejiye. | My respects—please give me your blessings. |
+hd05 | آج کل کام کاج کیسا چل رہا ہے؟ | आजकल काम-काज कैसा चल रहा है? | aajkal kaam-kaaj kaisa chal raha hai? | How is work going these days? |
+hd06 | سب بھگوان کی کرپا سے بڑھیا ہے۔ | सब भगवान की कृपा से बढ़िया है। | sab bhagwaan ki kripa se badhiya hai. | By God's grace, everything is great. |
+hd07 | تہوار کی بہت بہت شبھ کامنائیں۔ | त्योहार की बहुत-बहुत शुभकामनाएँ। | tyohaar ki bahut-bahut shubhkaamnaayen. | Warm wishes for the festival. |
+hd08 | پھر کبھی سمے نکال کر آنا۔ | फिर कभी समय निकालकर आना। | phir kabhi samay nikaalkar aana. | Do find time and visit again sometime. |
+hd09 | مجھے تمہاری بات بالکل صحیح لگی۔ | मुझे तुम्हारी बात बिल्कुल सही लगी। | mujhe tumhaari baat bilkul sahi lagi. | Your point sounded completely right to me. |
+hd10 | تھوڑا دھیرج رکھو، سب ٹھیک ہوگا۔ | थोड़ा धीरज रखो, सब ठीक होगा। | thoda dheeraj rakho, sab theek hoga. | Keep a little patience; all will be well. |
+hd11 | آج کی دوپہر تو کافی کڑک دھوپ ہے۔ | आज की दोपहर तो काफ़ी कड़क धूप है। | aaj ki dopahar to kaafi kadak dhoop hai. | The sun is really fierce this afternoon. |
+hd12 | بھیا، ایک کپ کڑک چائے پلا دو۔ | भैया, एक कप कड़क चाय पिला दो। | bhaiya, ek cup kadak chaay pila do. | Brother, make me a strong cup of tea. |
+hd13 | اب کی بار ہولی پر گھر جائیں گے۔ | अबकी बार होली पर घर जाएँगे। | abki baar Holi par ghar jaaenge. | We'll go home for Holi this time. |
+hd14 | ایک دم بڑھیا، کوئی چنتا نہیں۔ | एकदम बढ़िया, कोई चिंता नहीं। | ekdam badhiya, koi chinta nahin. | Totally great—no worries at all. |
+hd15 | یہاں آکر من پرسن ہو گیا۔ | यहाँ आकर मन प्रसन्न हो गया। | yahaan aakar man prasann ho gaya. | Coming here has truly gladdened my heart. |
+hd16 | اچھا چلتا ہوں، پھر ملیں گے۔ | अच्छा चलता हूँ, फिर मिलेंगे। | achha chalta hoon, phir milenge. | All right, I'm off—see you again. |

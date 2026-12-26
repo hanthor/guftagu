@@ -219,3 +219,47 @@ si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nur
 si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:question_words | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:ifthen_choices | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+
+# ---- Phase 3A universally known bridge stories (8)
+story:br_hare | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A proud hare naps mid-race while a steady tortoise keeps walking and crosses the finish line first.
+story:br_wolf | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A shepherd boy cries wolf twice as a joke, so when a real wolf arrives nobody believes him.
+story:br_lion | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A lion spares a tiny mouse who later chews through a hunter's net to set the lion free.
+story:br_fox | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | After failing to reach grapes hanging high on a vine, a hungry fox walks away claiming they are sour.
+story:br_crow | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A thirsty crow drops pebbles one by one into a clay pitcher until the water rises high enough to drink.
+story:br_bears | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A wandering girl tastes three bowls of porridge, finishes the just-right one, and falls asleep in the little bed.
+story:br_ant | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | An ant stores grain all summer while a grasshopper sings, then shares food when winter arrives.
+story:br_cinder | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A kind girl attends a palace party with a fairy's help, rushes home at midnight, and leaves a glass slipper behind.
+
+# ---- Phase 3A wordless CC-BY animated shorts (7)
+silent:caminandes1 | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:caminandes2 | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:caminandes3 | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:wingit | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:coffeerun | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:spring | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+silent:bbb | 3 | 3A | 0..4 | Shared | silent_cartoon_3a | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+deck:daily | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:kitchen | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:shopping | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:travel | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:health_care | 2 | 2C | 0..4 | Shared | graded_bridge_stories | solo_active | reviewed |
+deck:work_tech | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:storytelling | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:verbs_flow | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:fillers | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:family_life | 3 | 3B | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:society | 4 | 4 | 0..4 | Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:pak_daily | 3 | 3B | 2..4 | Pakistan,Shared | native_massaging_and_words_5 | solo_active | reviewed |
+deck:hindi_daily | 3 | 3B | 0..2 | NorthIndia,Delhi,Shared | native_massaging_and_words_5 | solo_active | reviewed |
+prompt:festival | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:bicycle | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:train | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:neighbor | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:monsoon | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:kitchen | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:market | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:powercut | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:chai | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:school | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:pet | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
+prompt:wedding | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |

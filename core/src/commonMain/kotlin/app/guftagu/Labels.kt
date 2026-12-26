@@ -35,6 +35,8 @@ class Labels(text: String = "") {
 object Places {
     /** Below this many recordings a place isn't worth choosing. */
     const val FEW = 20
+    /** Offered though nothing was recorded there: it has the phone speak and listen in Pakistani Urdu. */
+    const val PAKISTAN = "Pakistan"
     fun of(district: String) = if (district.endsWith("Delhi")) "Delhi" else district
     /** Few people know this district by its own name. */
     fun shown(place: String) = if (place == "Gautam Buddha Nagar") "Noida (Gautam Buddha Nagar)" else place

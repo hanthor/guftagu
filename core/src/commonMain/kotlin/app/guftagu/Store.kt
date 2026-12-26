@@ -98,6 +98,15 @@ data class Settings(
     /** In No-English mode, whether the app itself speaks in Devanagari. */
     val appInHi get() = showHi && (readsHi || !readsUr)
 
+    val pakistani get() = place == Places.PAKISTAN
+
+    /** Chooses the place to hear most. Pakistan with Urdu leading reads with the Urdu voice, so that it is Pakistani Urdu that is heard. */
+    fun withPlace(p: String) = copy(place = p, voice = when {
+        p == Places.PAKISTAN && !hindiFirst -> "ur"
+        pakistani && effectiveSpectrum == 3 -> "auto"
+        else -> voice
+    })
+
     /** Moves the five-stop Hindi–Urdu slider and keeps legacy [lean], scripts, and reading targets aligned. */
     fun withSpectrum(stop: Int): Settings {
         val s = stop.coerceIn(0, 4)
@@ -106,7 +115,7 @@ data class Settings(
             0 -> copy(spectrum = 0, lean = sp.lean, showHi = true, showUr = false, learnHi = !readsHi, learnUr = false, voice = "auto")
             1 -> copy(spectrum = 1, lean = sp.lean, showHi = true, showUr = readsUr, learnHi = !readsHi, learnUr = false, voice = "auto")
             2 -> copy(spectrum = 2, lean = sp.lean, showHi = true, showUr = readsUr || showUr, learnHi = !readsHi, learnUr = learnUr ?: false, voice = "auto")
-            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = "auto")
+            3 -> copy(spectrum = 3, lean = sp.lean, showUr = true, showHi = readsHi || !readsUr, learnUr = !readsUr, learnHi = false, voice = if (pakistani) "ur" else "auto")
             else -> copy(spectrum = 4, lean = sp.lean, showUr = true, showHi = readsHi, learnUr = !readsUr, learnHi = false, voice = "ur")
         }
     }
@@ -210,10 +219,31 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** Keeps a word. One already kept stays as it is. */
     fun keep(k: Kept) { if (k.id.length > 2 && k.id !in kept) { kept[k.id] = k; save() } }
     /** Forgets a word and how well it was known. */
-    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); save() }
+    fun drop(id: String) { val k = kept.remove(id) ?: return; memory.remove(k.card); finished.remove("easy:$id"); finished.remove("easy2:$id"); finished.remove("easy3:$id"); save() }
     /** The day the learner called a kept word easy on their track, if they have; see [Track]. */
     fun easy(id: String) = finished["easy:$id"]
-    fun easy(id: String, yes: Boolean) { if (yes) finished["easy:$id"] = today() else finished.remove("easy:$id"); save() }
+    fun easySecond(id: String) = finished["easy2:$id"]
+    fun easyThird(id: String) = finished["easy3:$id"]
+    fun easyTier(id: String): Int = when {
+        "easy3:$id" in finished -> 3
+        "easy2:$id" in finished -> 2
+        "easy:$id" in finished -> 1
+        else -> 0
+    }
+    fun easy(id: String, yes: Boolean) {
+        if (yes) {
+            when {
+                "easy:$id" !in finished -> finished["easy:$id"] = today()
+                "easy2:$id" !in finished -> finished["easy2:$id"] = today()
+                else -> finished["easy3:$id"] = today()
+            }
+        } else {
+            finished.remove("easy:$id")
+            finished.remove("easy2:$id")
+            finished.remove("easy3:$id")
+        }
+        save()
+    }
     fun look(id: String) { if (looked.firstOrNull() != id) { looked = (listOf(id) + (looked - id)).take(30); save() } }
     /** What was searched for, once it led somewhere. */
     fun seek(words: String) { val w = words.trim(); if (w.isNotEmpty() && sought.firstOrNull() != w) { sought = (listOf(w) + (sought - w)).take(8); save() } }

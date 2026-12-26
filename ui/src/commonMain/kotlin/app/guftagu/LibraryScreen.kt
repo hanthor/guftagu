@@ -102,6 +102,22 @@ fun manner(env: Env, c: Clip): String? = env.content.pace[c.id]?.let { if (it.cl
 /** The packs with recordings from the learner's place that aren't on the phone at all. */
 fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.downloads.from(env.settings.place).filter { o -> env.packs.installed.none { it.id == o.id } }
 
+/** Chooses the place to hear most. A new one brings back its recordings, if they were turned off, and the offer to download them. */
+fun choosePlace(env: Env, p: String) {
+    env.store.update { it.withPlace(p).copy(askedMore = it.askedMore && p == it.place, placesOff = if (p.isEmpty()) it.placesOff else it.placesOff - env.downloads.from(p).map { o -> o.title }.toSet()) }
+    env.speaker.choose()
+}
+
+/** What choosing Pakistan changes, with the voice and slider as they are. */
+@Composable fun PakistanNote(env: Env) {
+    val set = env.settings
+    if (!set.pakistani) return
+    Quiet("There are no recordings from Pakistan yet.")
+    Quiet(if (set.voice == "ur") "Reading aloud uses Pakistani Urdu where the phone has it."
+        else "Reading aloud uses Hindi first. Moving the slider towards Urdu, and Voice to “Urdu first”, gives Pakistani Urdu.")
+    Quiet(if (set.hindiFirst) "Speech check listens in Hindi first." else "Speech check listens in Pakistani Urdu where the phone has it.")
+}
+
 /** The place to hear most, or anywhere. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun PlacePicker(env: Env) {
@@ -113,12 +129,11 @@ fun missing(env: Env) = if (env.settings.place.isEmpty()) emptyList() else env.d
     val see = remember { BringIntoViewRequester() }; var chose by remember { mutableIntStateOf(0) }
     LaunchedEffect(chose) { if (chose > 0) see.bringIntoView() }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        (listOf("" to 0) + d.towns).forEach { (p, n) -> FilterChip(set.place == p, {
-            // Choosing a place brings back its recordings, if they were turned off, and the offer to download them.
-            env.store.update { it.copy(place = p, askedMore = it.askedMore && p == it.place, placesOff = if (p.isEmpty()) it.placesOff else it.placesOff - d.from(p).map { o -> o.title }.toSet()) }
-            chose++
-        }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + " · $n", Modifier.padding(vertical = 10.dp)) }) }
+        // Pakistan is a course's Urdu; a Bengali language has no use for it.
+        val abroad = if (Voice.bengali(env.content.language.voices)) emptyList() else listOf(Places.PAKISTAN to 0)
+        (listOf("" to 0) + d.towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, { choosePlace(env, p); chose++ }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
     }
+    PakistanNote(env)
     Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
 

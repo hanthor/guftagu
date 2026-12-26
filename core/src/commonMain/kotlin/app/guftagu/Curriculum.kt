@@ -79,7 +79,9 @@ object Curriculum {
         val maxRank = phraseMaxRank(phrase, common)
         return when (phrase.deck) {
             "register", "poetry", "hindi_register", "dohe" -> 5
-            "survival" -> 2
+            "survival", "daily", "kitchen", "shopping", "travel", "health_care" -> 2
+            "work_tech", "storytelling", "verbs_flow", "fillers", "family_life", "pak_daily", "hindi_daily" -> 3
+            "society" -> 4
             "tehzeeb", "shishtachar", "opinion" -> if (maxRank < 1500) 3 else 4
             "idioms" -> 4
             "shehar", "connect", "grammar", "feelings" -> if (maxRank < 1000) 2 else 3
@@ -92,8 +94,8 @@ object Curriculum {
         return when (deck) {
             "poetry", "register" -> 3..4
             "dohe", "hindi_register" -> 0..1
-            "tehzeeb" -> 2..4
-            "shishtachar" -> 0..2
+            "tehzeeb", "pak_daily" -> 2..4
+            "shishtachar", "hindi_daily" -> 0..2
             "idioms" -> 0..4
             else -> 0..4
         }

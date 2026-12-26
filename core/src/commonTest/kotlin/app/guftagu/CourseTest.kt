@@ -35,7 +35,7 @@ class CourseTest {
     @Test fun newPhrasesFollowTheChosenUnit() {
         val q = Queue.build(content, emptyMap(), emptySet(), 0, 8, 5, unit = "food")
         assertTrue(q.all { it.phrase.id in units.first { u -> u.id == "food" }.phrases }); assertTrue(q.map { it.phrase.deck }.toSet().size >= 4)
-        assertEquals(230, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
+        assertEquals(610, Queue.newPhrases(content, emptyMap(), emptySet(), "food").size)
     }
 
     /** With a unit's own story done, the longer ones come, the easiest first, but not for beginners. */
@@ -60,7 +60,7 @@ class CourseTest {
             for (k in listOf("clip:${p.clip.id}", p.work, p.story)) { s.finished[k] = day; val now = Course.plan(content, library, s); assertTrue(k in listOf("clip:${now.clip.id}", now.work, now.story), "$k stays ticked on day $day") }
             day++
         }
-        assertEquals(units.map { it.id }.sorted(), seen.sorted()); assertEquals(units.map { it.id } - "calls", seen - "calls"); assertTrue(day in 15..60, "took $day days")
+        assertEquals(units.map { it.id }.sorted(), seen.sorted()); assertEquals(units.map { it.id } - "calls", seen - "calls"); assertTrue(day in 15..120, "took $day days")
         assertTrue(heard.any { it.startsWith("x") }, "library recordings come up too")
         val c = content.clips.associateBy { it.id }; assertTrue(heard.mapNotNull { c[it] }.toSet().size >= 7, "and the app's own that suit")
     }

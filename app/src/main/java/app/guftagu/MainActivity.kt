@@ -14,17 +14,10 @@ import androidx.compose.runtime.*
 import java.io.File
 
 class GuftaguApp : Application() {
-    val content by lazy { Content { name -> assets.open("${Language.folder()}/$name").bufferedReader().use { it.readText() } } }
-    val dictionary = lazy {
-        val wordsTsv = assets.open("${Language.folder()}/dictionary/words.tsv").bufferedReader().use { it.readText() }
-        val twinsTsv = runCatching { assets.open("${Language.folder()}/dictionary/twins.tsv").bufferedReader().use { it.readText() } }.getOrDefault("")
-        Dictionary(wordsTsv, twinsTsv)
-    }
-    val words by lazy {
-        val ur = assets.open("${Language.folder()}/urdu.txt").bufferedReader().use { it.readText() }
-        val hi = runCatching { assets.open("${Language.folder()}/hindi.txt").bufferedReader().use { it.readText() } }.getOrDefault("")
-        Words(ur, hi)
-    }
+    private val language = LanguageFolder { name -> assets.open("${Language.folder()}/$name").bufferedReader().use { it.readText() } }
+    val content get() = language.content
+    val dictionary get() = language.dictionary
+    val words get() = language.words
     /** How packs are fetched; tests put their own here. */
     var fetch: (String) -> java.io.InputStream = ::https
     val packs by lazy { Packs(File(filesDir, "packs"), { id -> runCatching { assets.open("${Language.folder()}/times/$id.txt").bufferedReader().use { it.readText() } }.getOrNull() }) { fetch(it) }.also { p -> kotlin.concurrent.thread { p.load() } } }
@@ -80,8 +73,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as GuftaguApp
-        speaker = Speaker(this, { app.content.language.voices }) { app.store.settings.voice }
-        listener = Listener(this) { app.store.settings.hindiFirst }
+        speaker = Speaker(this, { app.content.language.voices }, { app.store.settings.pakistani }) { app.store.settings.voice }
+        listener = Listener(this, { app.store.settings.pakistani }) { app.store.settings.hindiFirst }
         voiceNote = VoiceNote(this)
         clips = ClipPlayer(this)
         if (savedInstanceState == null) follow(intent)
