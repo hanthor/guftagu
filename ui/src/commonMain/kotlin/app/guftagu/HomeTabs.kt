@@ -321,7 +321,12 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         val hi = set.hindiFirst
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(tr(if (hi) "Namaste!" else "Aadaab!"), style = MaterialTheme.typography.headlineMedium)
+                val greet = when {
+                    env.settings.place == "Pakistan" -> "Assalaam-o-Alaikum!"
+                    hi -> "Namaste!"
+                    else -> "Aadaab!"
+                }
+                Text(tr(greet), style = MaterialTheme.typography.headlineMedium)
                 val n = s.streak()
                 Quiet(when { n == 0 -> "Fifteen minutes today is plenty."; n == 1 -> "1 day in a row"; else -> tr("%d days in a row", n) })
             }
@@ -518,6 +523,16 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 }
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)
+                Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Variety.entries.forEach { v ->
+                        FilterChip(
+                            selected = s.settings.place.equals(v.place, ignoreCase = true),
+                            onClick = { s.update { it.copy(place = v.place) }; env.speaker.choose() },
+                            label = { Text(tr(v.label)) },
+                        )
+                    }
+                }
             }
             Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium); ScriptPicker(s)
             if (env.course) { ReadsPicker(env); Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
@@ -608,11 +623,15 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
+                message = runCatching { s.merge(json) }.fold({ "Backup merged." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                pending = null
+            }) { Text(tr("Merge")) }
+            TextButton({
                 message = runCatching { s.restore(json) }.fold({ env.phone.remind(); env.voiceNote.tidy(s.recordings()); "Backup restored." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Replace")) }
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },
-            text = { Text(tr("Everything on this phone will be replaced by the backup.")) })
+            text = { Text(tr("Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone.")) })
     }
 }
 

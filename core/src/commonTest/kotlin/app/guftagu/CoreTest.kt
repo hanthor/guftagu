@@ -28,7 +28,7 @@ class CoreTest {
         }
         content.decks.filter { it.id in setOf("poetry", "dohe") }.flatMap { it.phrases }.forEach { p -> listOf(p.line.ur, p.line.hi, p.line.ro).forEach { assertEquals(2, it.lines().size, p.id) } }
         assertEquals(12, content.topics.size)
-        assertEquals(listOf(12, 11), Script.entries.map { content.lessons.getValue(it).size })
+        assertEquals(listOf(15, 12), Script.entries.map { content.lessons.getValue(it).size })
     }
 
     @Test fun everyLineHasEachScriptAndResolvesGender() {
