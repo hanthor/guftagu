@@ -231,12 +231,13 @@ hand-drawn anchors instead of reading from a script.
 
 Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit target: **≥ 15 min**).
 
-**Concrete Targets:**
+**Concrete Targets (Wave 8 progress):**
 - **Hindi-voiced Phase 1 books (`#191`):** Record/bundle `voices/book-{read,count,fire,tall,croc}-hi.ogg` so R0–R1 learners hear natural everyday Hindi matching `Leaf.hiLine` (removes fallback to TTS on variant leaves).
-- **Scale `Together.THINGS`:** 19 → **48** core drawings immediately (then progressive packs toward GPA's 360–450 item target across `home`, `food`, `body`, `clothing`, `market`, `nature`, `transport`, `verbs`).
-- **Scale `Together.COMMANDS`:** 14 → **32** commands adding negative commands (*"don't touch"*) and two-step sequences (*"stand up, then clap"*).
+- **Scale `Together.THINGS`:** 19 → **48** (**done in Wave 8**, 29 new vector drawings in `art.txt`).
+- **Scale `Together.COMMANDS`:** 14 → **32** (**done in Wave 8**, including negative commands and two-step sequences); `Together.RESCUE` 4 → **16**.
 - **Scale `STRIPS` / `strips.txt`:** 12 → **24** → **36** South-Asia-native 4-panel everyday situations (doctor's queue, train platform, wedding greeting, tailor, vegetable cart, gas cylinder delivery, exam day, cricket gully).
-- **Scale `make.txt`:** 4 → **8** procedural routines (`roti`, `setting the table`, `buying vegetables`, `tidying the kitchen`).
+- **Scale `make.txt`:** 4 → **8** procedural routines (`roti`, `table`, `sabzi`, `kitchen` — **done in Wave 8**).
+- **Real-world expansion (Wave 8):** `tales.txt` 25 → **30** (+5 CC BY 4.0 Pratham Books), `watch.txt` 50 → **64** (+6 Hindi, +8 Urdu verified IDs), `shows.txt` 24 → **30** (+3 Hindi, +3 Urdu/Pakistani).
 - **Dual-voice graded P2 stories:** Add 12 short (150–300 word) stories with `load <= 1200` and R0–R1 + R2–R4 variants.
 
 ---

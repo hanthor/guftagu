@@ -6,6 +6,8 @@
 # neelesh | Yaadon Ka Idiot Box | Warm small-town Hindi stories told by Neelesh Misra | story | https://www.youtube.com/NeeleshMisraChannel/videos
 # veena | Veena, NCERT Class 5 | Grade 5 Hindi textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/133
 # sitaar | Sitaar, NCERT Class 5 | Grade 5 Urdu textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/127
+# sarangi | Sarangi, NCERT Class 2 | Grade 2 Hindi stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/120
+# ibtedai | Ibtedai Urdu, NCERT Class 2 | Grade 2 Urdu stories and lessons read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/8
 # karachi | Growing up in Karachi | A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | life | https://hindiurduflagship.org/interview/adeem-suhail/
 # jyoti | Small home, big dreams | Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | life | https://www.youtube.com/watch?v=kezuJTGk47Q | one
 # nawab | A nawab remembers Lucknow | Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | talk | https://www.youtube.com/watch?v=zB17LwdKS7s | one
@@ -15,6 +17,8 @@
 # puliyabaazi | Puliyabaazi | Lively Hindi conversations on everyday ideas and society | talk | https://podcasts.apple.com/us/podcast/id1380601120
 # malhar | Malhar, NCERT Class 7 | Grade 7 Hindi literary stories and essays read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/156
 # khayal | Khayal, NCERT Class 8 | Grade 8 Urdu literary stories and essays read aloud by NCERT | story | https://www.youtube.com/playlist?list=PLUgLcpnv1YifNxvnMZIp4pHbbF6H7rgKD
+# lallantop | The Lallantop | Everyday North Indian news, interviews, and street conversations | talk | https://www.youtube.com/@TheLallantop
+# bbcurdu | BBC News Urdu | Daily world and South Asian news reports in clear Urdu | talk | https://www.youtube.com/@bbcurdu
 # humtv | A drama on HUM TV | Pakistani family dramas. Fast talk, strong feelings | story | https://www.youtube.com/@HUMTV
 # vivechana | Vivechana, BBC Hindi | A life or an event told in depth. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p0552909
 # urdubagh | Urdu Bagh | Families and friends remember Urdu writers. Long, and richly Urdu | talk | https://podcasts.apple.com/us/podcast/urdu-bagh/id1692939966
@@ -22,6 +26,8 @@
 # lyricist | Urdu, India and Bollywood | A film lyricist on Urdu in India today, with some English mixed in. Video, 29 minutes, best on Wi-Fi | life | https://hindiurduflagship.org/assets/m4v/HindiUrduLives_Mir.m4v
 # shabana | A conversation with Shabana Azmi | The actress talks with students, in Urdu and English. Video, 58 minutes | life | https://hindiurduflagship.org/interview/shabana-azmi/
 # kahanisuno | Kahani Suno | Classic Hindi stories by Premchand and others, read aloud | story | https://www.youtube.com/c/KahaniSuno/videos
+# abhivyakti | Abhivyakti aur Madhyam, NCERT Class 12 | Grade 12 Hindi media, storytelling, and journalism read aloud by NCERT | talk | https://ciet.ncert.gov.in/audio-book/110
+# rekhtaroom | Jashn-e-Rekhta | Unhurried conversations with Urdu poets, writers, and storytellers | talk | https://podcasts.apple.com/us/podcast/id1609221525
 ? life | یہ کون ہیں؟ دو باتوں میں ان کے بارے میں بتائیے۔ | ये कौन हैं? दो बातों में इनके बारे में बताइए। | ye kaun hain? do baaton mein inke baare mein bataaiye. | Who is this person? Introduce them in two sentences.
 ? life | انہوں نے کون سی کہانی سنائی؟ آپ بھی سنائیے۔ | उन्होंने कौन सी कहानी सुनाई? आप भी सुनाइए। | unhon ne kaun si kahaani sunaai? aap bhi sunaaiye. | What story did they tell? Now you tell it.
 ? life | کس بات پر وہ ہنسے، یا سوچ میں پڑ گئے؟ | किस बात पर वे हँसे, या सोच में पड़ गए? | kis baat par ve hanse, ya soch mein pad gaye? | What made them laugh, or stop and think?

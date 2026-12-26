@@ -44,7 +44,7 @@ class BookTest {
         ui.waitForIdle()
         if (only != null) ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
             (n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() + listOfNotNull(n.config.getOrNull(SemanticsActions.OnClick)?.label))
-                .forEach { t -> assertFalse("$name shows \"$t\"", Regex("[A-Za-z]").containsMatchIn(t.replace("bonsaipropaganda", "").replace("Comprehensible Hindi", "").replace("BookBox Urdu", ""))) } }
+                .forEach { t -> assertFalse("$name shows \"$t\"", Regex("[A-Za-z]").containsMatchIn(t.replace("bonsaipropaganda", "").replace("Comprehensible Hindi", "").replace("BookBox Urdu", "").replace("BookBox Hindi", "").replace("Easy Urdu Stories", "").replace("Bolti Kitabain", "").replace("Taleem-ki-Dunya", "").replace("NCERT Urdu", ""))) } }
         val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last { it.height > 500 }; val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
         File("build/screens").apply { mkdirs() }.resolve("book-$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

@@ -828,3 +828,159 @@ Where a line has `{one/other}`, hear both forms: see "Then hear the other gender
 | 3. Teach | slip 5 | by itself | پنکھا اور بتی چل رہے ہیں، ایسے ہی چھوڑ جاؤں؟ | पंखा और बत्ती चल रहे हैं, ऐसे ही छोड़ जाऊँ? | pankha aur batti chal rahe hain, aise hi chhod jaaoon? | The fan and light are still on — should I just leave them? | |
 | 3. Teach | answer 5 | on a tap | بجلی بے کار جائے گی۔ نکلتے وقت دونوں بٹن بند کر دو۔ | बिजली बेकार जाएगी। निकलते वक़्त दोनों बटन बंद कर दो। | bijli bekaar jaayegi. nikalte waqt donon button band kar do. | That'll waste electricity. Flip both switches off on your way out. | |
 | 3. Teach | last word | by itself | بہت اچھا، آج وقت پر تیار ہو گئے! آپ نہ {ہوتے/ہوتیں} تو میں چابیاں بھول جاتا۔ | बहुत अच्छा, आज वक़्त पर तैयार हो गए! आप न {होते/होतीं} तो मैं चाबियाँ भूल जाता। | bahut achchha, aaj waqt par taiyaar ho gaye! aap na {hote/hoteen} to main chaabiyaan bhool jaata. | Wonderful, ready on time today! If you hadn't been here, I'd have forgotten my keys. | |
+
+### Make roti
+
+| Round | Line | Phone's voice | Urdu | Devanagari | Roman | English | Verdict |
+|---|---|---|---|---|---|---|---|
+| Front page | what is made | on a tap | گرم اور پھولی ہوئی گیہوں کی روٹیاں | गरम और फूली हुई गेहूँ की रोटियाँ | garam aur phooli hui gehoon ki rotiyaan | Warm puffed wheat flatbreads | |
+| Front page | what you'll need | on a tap | آٹا، پانی، تھوڑا سا نمک، پرات، چکلہ، بیلن اور توا | आटा, पानी, थोड़ा सा नमक, परात, चकला, बेलन और तवा | aata, paani, thoda sa namak, paraat, chakla, belan aur tawa | Flour, water, a pinch of salt, mixing bowl, rolling board, rolling pin and griddle | |
+| 1. Do it | step 1 | by itself | پرات میں دو پیالی آٹا ڈالیے اور تھوڑا سا نمک ملائیے۔ | परात में दो कटोरी आटा डालिए और थोड़ा सा नमक मिलाइए। | paraat mein do katori aata daaliye aur thoda sa namak milaaiye. | Put two bowls of flour in the mixing dish and add a pinch of salt. | |
+| 1. Do it | step 2 | by itself | اب تھوڑا تھوڑا پانی ڈال کر نرم آٹا گوندھ لیجیے۔ | अब थोड़ा-थोड़ा पानी डालकर नरम आटा गूँध लीजिए। | ab thoda-thoda paani daalkar naram aata goondh leejiye. | Now add water little by little and knead a soft dough. | |
+| 1. Do it | step 3 | by itself | چولہے پر توا رکھیے اور درمیانی آنچ پر گرم ہونے دیجیے۔ | चूल्हे पर तवा रखिए और हल्की आँच पर गरम होने दीजिए। | choolhe par tawa rakhiye aur halki aanch par garam hone deejiye. | Put the griddle on the stove and let it heat on a gentle flame. | |
+| 1. Do it | step 4 | by itself | گوندھے ہوئے آٹے سے ایک چھوٹی سی گول لوئی بنائیے۔ | गूँधे हुए आटे से एक छोटी सी गोल लोई बनाइए। | goondhe hue aate se ek chhoti si gol loi banaaiye. | Roll a small round ball from the kneaded dough. | |
+| 1. Do it | step 5 | by itself | سوکھا آٹا لگا کر بیلن سے گول روٹی بیل لیجیے۔ | सूखा आटा लगाकर बेलन से गोल रोटी बेल लीजिए। | sookha aata lagaakar belan se gol roti bel leejiye. | Dust with dry flour and roll out a round flatbread with the pin. | |
+| 1. Do it | step 6 | by itself | روٹی گرم توے پر ڈالیے اور ہلکی سی سِکنے پر پلٹ دیجیے۔ | रोटी गरम तवे पर डालिए और हल्की सी सिकने पर पलट दीजिए। | roti garam tawe par daaliye aur halki si sikne par palat deejiye. | Lay the roti on the hot griddle and flip it once lightly cooked. | |
+| 1. Do it | step 7 | by itself | آخر میں کپڑے سے دبا کر پھولنے تک سینکیے اور گرم رکھیے۔ | आख़िर में कपड़े से दबाकर फूलने तक सेंकिए और गरम रखिए। | aakhir mein kapde se dabaakar phoolne tak senkiye aur garam rakhiye. | Press lightly with a cloth until it puffs up, and keep it warm. | |
+| 2. Say it | cue 1 | no, written only | آٹا لینا | आटा लेना | aata lena | to take out the flour | |
+| 2. Say it | answer 1 | on a tap | میں پرات میں آٹا ڈال {رہا/رہی} ہوں۔ | मैं परात में आटा डाल {रहा/रही} हूँ। | main paraat mein aata daal {raha/rahi} hoon. | I'm putting flour in the dish. | |
+| 2. Say it | cue 2 | no, written only | آٹا گوندھنا | आटा गूँधना | aata goondhna | to knead the dough | |
+| 2. Say it | answer 2 | on a tap | میں آٹا گوندھ {رہا/رہی} ہوں۔ | मैं आटा गूँध {रहा/रही} हूँ। | main aata goondh {raha/rahi} hoon. | I'm kneading the dough. | |
+| 2. Say it | cue 3 | no, written only | توا گرم کرنا | तवा गरम करना | tawa garam karna | to heat the griddle | |
+| 2. Say it | answer 3 | on a tap | میں توا گرم کر {رہا/رہی} ہوں۔ | मैं तवा गरम कर {रहा/रही} हूँ। | main tawa garam kar {raha/rahi} hoon. | I'm heating the griddle. | |
+| 2. Say it | cue 4 | no, written only | لوئی بنانا | लोई बनाना | loi banaana | to shape a dough ball | |
+| 2. Say it | answer 4 | on a tap | میں لوئی بنا {رہا/رہی} ہوں۔ | मैं लोई बना {रहा/रही} हूँ। | main loi bana {raha/rahi} hoon. | I'm shaping a dough ball. | |
+| 2. Say it | cue 5 | no, written only | روٹی بیلنا | रोटी बेलना | roti belna | to roll out the roti | |
+| 2. Say it | answer 5 | on a tap | میں روٹی بیل {رہا/رہی} ہوں۔ | मैं रोटी बेल {रहा/रही} हूँ। | main roti bel {raha/rahi} hoon. | I'm rolling out the roti. | |
+| 2. Say it | cue 6 | no, written only | روٹی پلٹنا | रोटी पलटना | roti palatna | to flip the roti | |
+| 2. Say it | answer 6 | on a tap | میں روٹی پلٹ {رہا/رہی} ہوں۔ | मैं रोटी पलट {रहा/रही} हूँ। | main roti palat {raha/rahi} hoon. | I'm flipping the roti. | |
+| 2. Say it | cue 7 | no, written only | روٹی سینکنا | रोटी सेंकना | roti senkna | to puff and finish the roti | |
+| 2. Say it | answer 7 | on a tap | میں روٹی سینک {رہا/رہی} ہوں۔ | मैं रोटी सेंक {रहा/रही} हूँ। | main roti senk {raha/rahi} hoon. | I'm finishing the roti on the griddle. | |
+| 3. Teach | slip 1 | by itself | پورا ایک گلاس پانی ایک ساتھ ڈال دوں؟ | पूरा एक गिलास पानी एक साथ डाल दूँ? | poora ek gilaas paani ek saath daal doon? | Shall I pour in a whole glass of water at once? | |
+| 3. Teach | answer 1 | on a tap | نہیں، آٹا پتلا ہو جائے گا! تھوڑا تھوڑا کر کے ڈالو۔ | नहीं, आटा पतला हो जाएगा! थोड़ा-थोड़ा करके डालो। | nahin, aata patla ho jaayega! thoda-thoda karke daalo. | No, the dough will get too runny! Add it little by little. | |
+| 3. Teach | slip 2 | by itself | میری روٹی گول کے بجائے نقشے جیسی بن گئی ہے۔ | मेरी रोटी गोल के बजाय नक़्शे जैसी बन गई है। | meri roti gol ke bajaay naqshe jaisi ban gayi hai. | My roti came out shaped like a map instead of a circle. | |
+| 3. Teach | answer 2 | on a tap | کوئی بات نہیں، ذرا ہلکے ہاتھ سے بیلو۔ آہستہ آہستہ گول ہو جائے گی۔ | कोई बात नहीं, ज़रा हल्के हाथ से बेलो। धीरे-धीरे गोल हो जाएगी। | koi baat nahin, zara halke haath se belo. dheere-dheere gol ho jaayegi. | No worries, roll with a lighter hand. It'll get rounder with practice. | |
+| 3. Teach | slip 3 | by itself | ٹھنڈے توے پر ہی روٹی ڈال دی میں نے۔ | ठंडे तवे पर ही रोटी डाल दी मैंने। | thande tawe par hi roti daal di maine. | I put the roti on the cold griddle already. | |
+| 3. Teach | answer 3 | on a tap | پہلے توے کو اچھا گرم ہونے دو، تبھی تو روٹی پھولے گی۔ | पहले तवे को अच्छा गरम होने दो, तभी तो रोटी फूलेगी। | pehle tawe ko achchha garam hone do, tabhi to roti phoolegi. | Let the griddle get nicely hot first, or the roti won't puff up. | |
+| 3. Teach | slip 4 | by itself | تیز آنچ پر چھوڑ کر پانی لینے چلا جاؤں؟ | तेज़ आँच पर छोड़कर पानी लेने चला जाऊँ? | tez aanch par chhodkar paani lene chala jaaoon? | Should I leave it on high heat and go grab some water? | |
+| 3. Teach | answer 4 | on a tap | نہیں، روٹی فوراً جل جائے گی! آنچ دھیمی رکھو۔ | नहीं, रोटी फ़ौरन जल जाएगी! आँच धीमी रखो। | nahin, roti fauran jal jaayegi! aanch dheemi rakho. | No, the roti will burn in seconds! Keep the flame low. | |
+| 3. Teach | slip 5 | by itself | گرم روٹی کو سیدھے ہاتھ سے اٹھا لوں؟ | गरम रोटी को सीधे हाथ से उठा लूँ? | garam roti ko seedhe haath se utha loon? | Shall I grab the hot roti straight off with my hand? | |
+| 3. Teach | answer 5 | on a tap | ہاتھ جل جائے گا! چمٹے سے اتارو۔ | हाथ जल जाएगा! चिमटे से उतारो। | haath jal jaayega! chimte se utaaro. | You'll burn your fingers! Lift it off with tongs. | |
+| 3. Teach | last word | by itself | واہ، کیا نرم اور گرم روٹی بنی ہے! آپ نہ {ہوتے/ہوتیں} تو میری روٹی جل جاتی۔ | वाह, क्या नरम और गरम रोटी बनी है! आप न {होते/होतीं} तो मेरी रोटी जल जाती। | waah, kya naram aur garam roti bani hai! aap na {hote/hoteen} to meri roti jal jaati. | Wow, such a soft, warm roti! Without you it would have burnt. | |
+
+### Set the table
+
+| Round | Line | Phone's voice | Urdu | Devanagari | Roman | English | Verdict |
+|---|---|---|---|---|---|---|---|
+| Front page | what is made | on a tap | کھانے سے پہلے میز سلیقے سے لگانا | खाने से पहले मेज़ तरीक़े से लगाना | khaane se pehle mez tareeqe se lagaana | Getting the table ready before dinner | |
+| Front page | what you'll need | on a tap | پلیٹیں، چمچ، کٹوریاں، گلاس، پانی کا جگ، تولیہ اور گرم کھانا | प्लेटें, चम्मच, कटोरियाँ, गिलास, पानी का जग, तौलिया और गरम खाना | pletein, chammach, katoriyaan, gilaas, paani ka jag, tauliya aur garam khaana | Plates, spoons, small bowls, glasses, a water jug, cloth and hot food | |
+| 1. Do it | step 1 | by itself | پہلے صاف کپڑے سے کھانے کی میز اچھی طرح پونچھ لیجیے۔ | पहले साफ़ कपड़े से खाने की मेज़ अच्छी तरह पोंछ लीजिए। | pehle saaf kapde se khaane ki mez achchhi tarah ponchh leejiye. | First wipe the dining table well with a clean cloth. | |
+| 1. Do it | step 2 | by itself | ہر آدمی کے لیے ایک بڑی پلیٹ برابر فاصلے پر رکھیے۔ | हर आदमी के लिए एक बड़ी प्लेट बराबर दूरी पर रखिए। | har aadmi ke liye ek badi plet baraabar doori par rakhiye. | Set one dinner plate for each person evenly spaced. | |
+| 1. Do it | step 3 | by itself | ہر پلیٹ کے پاس ایک کٹوری اور ایک چمچ لگا دیجیے۔ | हर प्लेट के पास एक कटोरी और एक चम्मच लगा दीजिए। | har plet ke paas ek katori aur ek chammach laga deejiye. | Place a small bowl and a spoon beside every plate. | |
+| 1. Do it | step 4 | by itself | داہنی طرف صاف گلاس رکھیے اور بیچ میں پانی کا جگ۔ | दाहिनी तरफ़ साफ़ गिलास रखिए और बीच में पानी का जग। | daahini taraf saaf gilaas rakhiye aur beech mein paani ka jag. | Put clean glasses on the right and the water jug in the middle. | |
+| 1. Do it | step 5 | by itself | سب کو ہلکا ٹھنڈا پینے کا پانی گلاسوں میں بھر دیجیے۔ | सबको हल्का ठंडा पीने का पानी गिलासों में भर दीजिए। | sabko halka thanda peene ka paani gilaason mein bhar deejiye. | Pour cool drinking water into everyone's glasses. | |
+| 1. Do it | step 6 | by itself | اب گرم سالن اور چاول میز کے بیچ میں لا کر رکھیے۔ | अब गरम सब्ज़ी और चावल मेज़ के बीच में लाकर रखिए। | ab garam sabzi aur chaawal mez ke beech mein laakar rakhiye. | Now bring the warm curry and rice to the middle of the table. | |
+| 1. Do it | step 7 | by itself | آخر میں گھر والوں کو آواز دیجیے: ”آ جائیے، کھانا لگ گیا ہے!“ | आख़िर में घर वालों को आवाज़ दीजिए: “आ जाइए, खाना लग गया है!” | aakhir mein ghar waalon ko aawaaz deejiye: “aa jaaiye, khaana lag gaya hai!” | Finally call the family: “Come on, dinner is served!” | |
+| 2. Say it | cue 1 | no, written only | میز پونچھنا | मेज़ पोंछना | mez ponchhna | to wipe the table | |
+| 2. Say it | answer 1 | on a tap | میں میز پونچھ {رہا/رہی} ہوں۔ | मैं मेज़ पोंछ {रहा/रही} हूँ। | main mez ponchh {raha/rahi} hoon. | I'm wiping the table. | |
+| 2. Say it | cue 2 | no, written only | پلیٹیں رکھنا | प्लेटें रखना | pletein rakhna | to place the plates | |
+| 2. Say it | answer 2 | on a tap | میں پلیٹیں رکھ {رہا/رہی} ہوں۔ | मैं प्लेटें रख {रहा/रही} हूँ। | main pletein rakh {raha/rahi} hoon. | I'm setting out the plates. | |
+| 2. Say it | cue 3 | no, written only | کٹوری اور چمچ رکھنا | कटोरी और चम्मच रखना | katori aur chammach rakhna | to set bowls and spoons | |
+| 2. Say it | answer 3 | on a tap | میں کٹوری اور چمچ رکھ {رہا/رہی} ہوں۔ | मैं कटोरी और चम्मच रख {रहा/रही} हूँ। | main katori aur chammach rakh {raha/rahi} hoon. | I'm placing the bowls and spoons. | |
+| 2. Say it | cue 4 | no, written only | گلاس اور جگ رکھنا | गिलास और जग रखना | gilaas aur jag rakhna | to put out glasses and jug | |
+| 2. Say it | answer 4 | on a tap | میں گلاس اور جگ رکھ {رہا/رہی} ہوں۔ | मैं गिलास और जग रख {रहा/रही} हूँ। | main gilaas aur jag rakh {raha/rahi} hoon. | I'm setting out the glasses and jug. | |
+| 2. Say it | cue 5 | no, written only | پانی بھرنا | पानी भरना | paani bharna | to fill the glasses | |
+| 2. Say it | answer 5 | on a tap | میں گلاسوں میں پانی بھر {رہا/رہی} ہوں۔ | मैं गिलासों में पानी भर {रहा/रही} हूँ। | main gilaason mein paani bhar {raha/rahi} hoon. | I'm filling the glasses with water. | |
+| 2. Say it | cue 6 | no, written only | کھانا میز پر لانا | खाना मेज़ पर लाना | khaana mez par laana | to bring the food to the table | |
+| 2. Say it | answer 6 | on a tap | میں کھانا میز پر لا {رہا/رہی} ہوں۔ | मैं खाना मेज़ पर ला {रहा/रही} हूँ। | main khaana mez par la {raha/rahi} hoon. | I'm bringing the food to the table. | |
+| 2. Say it | cue 7 | no, written only | سب کو کھانے پر بلانا | सबको खाने पर बुलाना | sabko khaane par bulaana | to call everyone to eat | |
+| 2. Say it | answer 7 | on a tap | میں سب کو کھانے پر بلا {رہا/رہی} ہوں۔ | मैं सबको खाने पर बुला {रहा/रही} हूँ। | main sabko khaane par bula {raha/rahi} hoon. | I'm calling everyone to dinner. | |
+| 3. Teach | slip 1 | by itself | دھونے سے پہلے ہی میز پر کھانا لا کر رکھ دوں؟ | पोंछने से पहले ही मेज़ पर खाना लाकर रख दूँ? | ponchhne se pehle hi mez par khaana laakar rakh doon? | Shall I bring the food out before wiping the table? | |
+| 3. Teach | answer 1 | on a tap | نہیں، پہلے میز صاف کر لو، پھر پلیٹیں لگاؤ۔ | नहीं, पहले मेज़ साफ़ कर लो, फिर प्लेटें लगाओ। | nahin, pehle mez saaf kar lo, phir pletein lagaao. | No, wipe the table clean first, then lay out the plates. | |
+| 3. Teach | slip 2 | by itself | گلاس پانی سے اوپر تک لبالب بھر دوں؟ | गिलास पानी से ऊपर तक पूरा भर दूँ? | gilaas paani se oopar tak poora bhar doon? | Shall I fill the glasses right to the very brim? | |
+| 3. Teach | answer 2 | on a tap | نہیں، چلتے وقت گر جائے گا۔ تھوڑی سی جگہ خالی چھوڑو۔ | नहीं, चलते वक़्त गिर जाएगा। थोड़ी सी जगह ख़ाली छोड़ो। | nahin, chalte waqt gir jaayega. thodi si jagah khaali chhodo. | No, it'll spill when carried. Leave a little room at the top. | |
+| 3. Teach | slip 3 | by itself | گرم برتن سیدھا پلاسٹک کی چادر پر رکھ دوں؟ | गरम बर्तन सीधा प्लास्टिक की चादर पर रख दूँ? | garam bartan seedha plastic ki chaadar par rakh doon? | Shall I put the hot pot right on the plastic tablecloth? | |
+| 3. Teach | answer 3 | on a tap | ارے نہیں، پگھل جائے گی! نیچے موٹا کپڑا یا اسٹینڈ رکھو۔ | अरे नहीं, पिघल जाएगी! नीचे मोटा कपड़ा या स्टैंड रखो। | are nahin, pighal jaayegi! neeche mota kapda ya stand rakho. | Oh no, it'll melt! Put a thick mat or stand underneath. | |
+| 3. Teach | slip 4 | by itself | سب کھانے کی چیزیں میز کے ایک کونے پر جمع کر دوں؟ | सब खाने की चीज़ें मेज़ के एक कोने पर जमा कर दूँ? | sab khaane ki cheezein mez ke ek kone par jama kar doon? | Shall I pile all the dishes in one corner of the table? | |
+| 3. Teach | answer 4 | on a tap | بیچ میں رکھو، تاکہ سب کا ہاتھ آسانی سے پہنچ سکے۔ | बीच में रखो, ताकि सबका हाथ आसानी से पहुँच सके। | beech mein rakho, taake sabka haath aasaani se pahunch sake. | Put them in the center so everyone can reach easily. | |
+| 3. Teach | slip 5 | by itself | مہمانوں کے لیے صرف دو چمچ رکھوں تو چلے گا؟ | मेहमानों के लिए सिर्फ़ दो चम्मच रखूँ तो चलेगा? | mehmaanon ke liye sirf do chammach rakhoon to chalega? | Is it okay if I only put out two spoons for everyone? | |
+| 3. Teach | answer 5 | on a tap | نہیں، جتنے لوگ ہیں اتنے چمچ اور گلاس لگاؤ۔ | नहीं, जितने लोग हैं उतने चम्मच और गिलास लगाओ। | nahin, jitne log hain utne chammach aur gilaas lagaao. | No, lay out a spoon and a glass for every single person. | |
+| 3. Teach | last word | by itself | واہ، میز کتنی صاف اور سجی ہوئی لگ رہی ہے! آپ نہ {ہوتے/ہوتیں} تو ہم چمچ رکھنا بھول جاتے۔ | वाह, मेज़ कितनी साफ़ और सजी हुई लग रही है! आप न {होते/होतीं} तो हम चम्मच रखना भूल जाते। | waah, mez kitni saaf aur saji hui lag rahi hai! aap na {hote/hoteen} to hum chammach rakhna bhool jaate. | Wow, the table looks so neat and inviting! Without you we'd have forgotten the spoons. | |
+
+### Buy vegetables
+
+| Round | Line | Phone's voice | Urdu | Devanagari | Roman | English | Verdict |
+|---|---|---|---|---|---|---|---|
+| Front page | what is made | on a tap | بازار جا کر تازہ سبزیاں چننا اور لانا | बाज़ार जाकर ताज़ा सब्ज़ियाँ चुनना और लाना | baazaar jaakar taaza sabziyaan chunna aur laana | Picking fresh vegetables at the market | |
+| Front page | what you'll need | on a tap | کپڑے کا تھیلا، کچھ پیسے، چھوٹی فہرست اور تازہ آلو، ٹماٹر، پیاز، دھنیا | कपड़े का थैला, कुछ पैसे, छोटी लिस्ट और ताज़ा आलू, टमाटर, प्याज़, धनिया | kapde ka thaila, kuchh paise, chhoti list aur taaza aaloo, tamaatar, pyaaz, dhaniya | Cloth bag, cash, a short list and fresh potatoes, tomatoes, onions and coriander | |
+| 1. Do it | step 1 | by itself | گھر سے نکلنے سے پہلے کپڑے کا ایک بڑا تھیلا اور کھلے پیسے رکھ لیجیے۔ | घर से निकलने से पहले कपड़े का एक बड़ा थैला और खुले पैसे रख लीजिए। | ghar se nikalne se pehle kapde ka ek bada thaila aur khulle paise rakh leejiye. | Before leaving home, grab a big cloth bag and some small change. | |
+| 1. Do it | step 2 | by itself | سبزی کے ٹھیلے پر پہنچ کر پوچھیے: ”بھائی صاحب، آلو کیسے دیے؟“ | सब्ज़ी के ठेले पर पहुँचकर पूछिए: “भाई साहब, आलू कैसे दिए?” | sabzi ke thele par pahunchkar poochhiye: “bhai saahab, aaloo kaise diye?” | At the vegetable cart ask: “Brother, how much are the potatoes?” | |
+| 1. Do it | step 3 | by itself | ٹماٹر چنتے وقت دیکھیے کہ وہ زیادہ نرم یا دَبا ہوا نہ ہو۔ | टमाटर चुनते वक़्त देखिए कि वह ज़्यादा नरम या दबे न हों। | tamaatar chunte waqt dekhiye ki woh zyaada naram ya dabe na hon. | When picking tomatoes, check that they aren't soft or bruised. | |
+| 1. Do it | step 4 | by itself | دکاندار سے کہیے: ”آدھا کلو پیاز اور ایک پاؤ ہری مرچ تول دیجیے۔“ | दुकानदार से कहिए: “आधा किलो प्याज़ और थोड़ा हरी मिर्च तौल दीजिए।” | dukaandaar se kahiye: “aadha kilo pyaaz aur thoda hari mirch taul deejiye.” | Tell the vendor: “Please weigh half a kilo of onions and some green chillies.” | |
+| 1. Do it | step 5 | by itself | آخر میں تھوڑا ہرا دھنیا اور ایک دو لیموں بھی تھیلے کے اوپر رکھیے۔ | आख़िर में थोड़ा हरा धनिया और एक-दो नींबू भी थैले के ऊपर रखिए। | aakhir mein thoda hara dhaniya aur ek-do nimbu bhi thaile ke oopar rakhiye. | Finally put fresh coriander and a lemon or two right on top. | |
+| 1. Do it | step 6 | by itself | سارا حساب پوچھیے اور پیسے دے کر باقی پیسے گن لیجیے۔ | पूरा हिसाब पूछिए और पैसे देकर बाक़ी पैसे गिन लीजिए। | poora hisaab poochhiye aur paise dekar baaqi paise gin leejiye. | Ask the total, pay, and count the change carefully. | |
+| 1. Do it | step 7 | by itself | گھر آ کر تھیلے سے بھاری سبزیاں پہلے نکالیے تاکہ ٹماٹر نہ دبیں۔ | घर आकर थैले से भारी सब्ज़ियाँ पहले निकालिए ताकि टमाटर न दबें। | ghar aakar thaile se bhaari sabziyaan pehle nikaaliye taake tamaatar na dabein. | Back home, take the heavy vegetables out first so the tomatoes stay firm. | |
+| 2. Say it | cue 1 | no, written only | تھیلا اور پیسے لینا | थैला और पैसे लेना | thaila aur paise lena | to take a bag and change | |
+| 2. Say it | answer 1 | on a tap | میں تھیلا اور پیسے لے {رہا/رہی} ہوں۔ | मैं थैला और पैसे ले {रहा/रही} हूँ। | main thaila aur paise le {raha/rahi} hoon. | I'm taking a bag and small change. | |
+| 2. Say it | cue 2 | no, written only | دام پوچھنا | दाम पूछना | daam poochhna | to ask the price | |
+| 2. Say it | answer 2 | on a tap | میں سبزی کے دام پوچھ {رہا/رہی} ہوں۔ | मैं सब्ज़ी के दाम पूछ {रहा/रही} हूँ। | main sabzi ke daam poochh {raha/rahi} hoon. | I'm asking the price of the vegetables. | |
+| 2. Say it | cue 3 | no, written only | تازہ ٹماٹر چننا | ताज़ा टमाटर चुनना | taaza tamaatar chunna | to pick fresh tomatoes | |
+| 2. Say it | answer 3 | on a tap | میں تازہ ٹماٹر چن {رہا/رہی} ہوں۔ | मैं ताज़ा टमाटर चुन {रहा/रही} हूँ। | main taaza tamaatar chun {raha/rahi} hoon. | I'm picking fresh tomatoes. | |
+| 2. Say it | cue 4 | no, written only | وزن کرا کر لینا | तौलवा कर लेना | taulwa kar lena | to have it weighed | |
+| 2. Say it | answer 4 | on a tap | میں پیاز وزن کرا {رہا/رہی} ہوں۔ | मैं प्याज़ तौलवा {रहा/रही} हूँ। | main pyaaz taulwa {raha/rahi} hoon. | I'm having the onions weighed. | |
+| 2. Say it | cue 5 | no, written only | دھنیا اور لیموں رکھنا | धनिया और नींबू रखना | dhaniya aur nimbu rakhna | to add coriander and lemons | |
+| 2. Say it | answer 5 | on a tap | میں دھنیا اور لیموں رکھ {رہا/رہی} ہوں۔ | मैं धनिया और नींबू रख {रहा/रही} हूँ। | main dhaniya aur nimbu rakh {raha/rahi} hoon. | I'm adding coriander and lemons. | |
+| 2. Say it | cue 6 | no, written only | حساب کر کے پیسے دینا | हिसाब करके पैसे देना | hisaab karke paise dena | to settle the bill | |
+| 2. Say it | answer 6 | on a tap | میں حساب کر کے پیسے دے {رہا/رہی} ہوں۔ | मैं हिसाब करके पैसे दे {रहा/रही} हूँ। | main hisaab karke paise de {raha/rahi} hoon. | I'm paying and counting the change. | |
+| 2. Say it | cue 7 | no, written only | تھیلا خالی کرنا | थैला ख़ाली करना | thaila khaali karna | to unpack the bag | |
+| 2. Say it | answer 7 | on a tap | میں سبزیوں کا تھیلا خالی کر {رہا/رہی} ہوں۔ | मैं सब्ज़ियों का थैला ख़ाली कर {रहा/रही} हूँ। | main sabziyon ka thaila khaali kar {raha/rahi} hoon. | I'm unpacking the vegetable bag. | |
+| 3. Teach | slip 1 | by itself | کیا آلو کے نیچے ہی پکے ٹماٹر رکھ دوں؟ | क्या आलू के नीचे ही पके टमाटर रख दूँ? | kya aaloo ke neeche hi pake tamaatar rakh doon? | Shall I put the ripe tomatoes under the potatoes? | |
+| 3. Teach | answer 1 | on a tap | ارے نہیں، سارے ٹماٹر دب کر پھوٹ جائیں گے! انھیں اوپر رکھو۔ | अरे नहीं, सारे टमाटर दबकर फूट जाएँगे! उन्हें ऊपर रखो। | are nahin, saare tamaatar dabkar phoot jaayenge! unhein oopar rakho. | Oh no, they'll all get squashed! Put them on top. | |
+| 3. Teach | slip 2 | by itself | بنا دام پوچھے تھیلا بھر لوں؟ | बिना दाम पूछे थैला भर लूँ? | bina daam poochhe thaila bhar loon? | Should I fill my bag without asking the price? | |
+| 3. Teach | answer 2 | on a tap | پہلے دام پوچھ لو، ورنہ حساب کے وقت پریشانی ہوگی۔ | पहले दाम पूछ लो, वरना हिसाब के वक़्त परेशानी होगी। | pehle daam poochh lo, warna hisaab ke waqt pareshaani hogi. | Ask the price first so there are no surprises when paying. | |
+| 3. Teach | slip 3 | by itself | کھلے پیسے گھر چھوڑ کر بڑا نوٹ لے جاؤں؟ | खुले पैसे घर छोड़कर बड़ा नोट ले जाऊँ? | khulle paise ghar chhodkar bada note le jaaoon? | Shall I leave small change at home and only take a big bill? | |
+| 3. Teach | answer 3 | on a tap | صبح سویرے اکثر کھلے نہیں ملتے۔ کچھ چھوٹے نوٹ ضرور رکھو۔ | सुबह-सुबह अक्सर खुले नहीं मिलते। कुछ छोटे नोट ज़रूर रखो। | subah-subah aksar khulle nahin milte. kuchh chhote note zaroor rakho. | Vendors rarely have change early in the morning. Bring smaller notes. | |
+| 3. Teach | slip 4 | by itself | یہ مرجھایا ہوا دھنیا ہی لے لوں کیا؟ | यह मुरझाया हुआ धनिया ही ले लूँ क्या? | yeh murjhaaya hua dhaniya hi le loon kya? | Should I just take this wilted bunch of coriander? | |
+| 3. Teach | answer 4 | on a tap | نہیں، ہرا اور خوشبو دار دھنیا چنو۔ | नहीं, हरा और ख़ुशबूदार धनिया चुनो। | nahin, hara aur khushboodaar dhaniya chuno. | No, pick a fresh, bright green fragrant bunch. | |
+| 3. Teach | slip 5 | by itself | دو روپے کے چکر میں پانچ منٹ بحث کر لوں؟ | दो रुपये के चक्कर में पाँच मिनट बहस कर लूँ? | do rupaye ke chakkar mein paanch minute behas kar loon? | Should I argue for five minutes over two rupees? | |
+| 3. Teach | answer 5 | on a tap | نہیں بھائی، بس ہنس کر ٹھیک دام طے کرو اور آگے بڑھو۔ | नहीं भाई, बस हँसकर ठीक दाम तय करो और आगे बढ़ो। | nahin bhai, bas hanskar theek daam tay karo aur aage badho. | No, friend, just agree a fair price with a smile and move on. | |
+| 3. Teach | last word | by itself | واہ، کتنی تازہ سبزیاں ملی ہیں! آپ نہ {ہوتے/ہوتیں} تو سارے ٹماٹر دب جاتے۔ | वाह, कितनी ताज़ा सब्ज़ियाँ मिली हैं! आप न {होते/होतीं} तो सारे टमाटर दब जाते। | waah, kitni taaza sabziyaan mili hain! aap na {hote/hoteen} to saare tamaatar dab jaate. | Wow, such fresh vegetables! Without you all the tomatoes would be squashed. | |
+
+### Tidy the kitchen
+
+| Round | Line | Phone's voice | Urdu | Devanagari | Roman | English | Verdict |
+|---|---|---|---|---|---|---|---|
+| Front page | what is made | on a tap | کھانے کے بعد باورچی خانہ صاف اور مرتب کرنا | खाने के बाद बावर्चीख़ाना साफ़ और ठीक करना | khaane ke baad baawarchikhaana saaf aur theek karna | Cleaning and resetting the kitchen after a meal | |
+| Front page | what you'll need | on a tap | اسپنج، برتن دھونے کا صابن، صاف کپڑا، ڈبہ اور جھاڑو | स्पंज, बर्तन धोने का साबुन, साफ़ कपड़ा, डिब्बा और झाड़ू | sponge, bartan dhone ka saabun, saaf kapda, dibba aur jhaadoo | A sponge, dish soap, clean cloth, lid box and broom | |
+| 1. Do it | step 1 | by itself | بچا ہوا کھانا ڈھانپ کر چھوٹے ڈبوں میں رکھیے اور فریج میں لگا دیجیے۔ | बचा हुआ खाना ढँककर छोटे डिब्बों में रखिए और फ्रिज में लगा दीजिए। | bacha hua khaana dhankkar chhote dibbon mein rakhiye aur fridge mein laga deejiye. | Cover the leftover food in small boxes and put it in the fridge. | |
+| 1. Do it | step 2 | by itself | میز سے سارے جھوٹے برتن اٹھا کر سنگ کے پاس رکھیے۔ | मेज़ से सारे जूठे बर्तन उठाकर सिंक के पास रखिए। | mez se saare jhoothe bartan uthaakar sink ke paas rakhiye. | Clear all the used dishes from the table over to the sink. | |
+| 1. Do it | step 3 | by itself | پہلے گلاس اور چمچ، پھر پلیٹیں اور پتیلی صابن سے اچھی طرح دھو لیجیے۔ | पहले गिलास और चम्मच, फिर प्लेटें और पतीली साबुन से अच्छी तरह धो लीजिए। | pehle gilaas aur chammach, phir pletein aur pateeli saabun se achchhi tarah dho leejiye. | Wash the glasses and spoons first, then the plates and pot with soap. | |
+| 1. Do it | step 4 | by itself | دھوئے ہوئے برتن جالی پر الٹے کر کے پانی نچڑنے دیجیے۔ | धुले हुए बर्तन जाली पर उलटे करके पानी निकलने दीजिए। | dhule hue bartan jaali par ulte karke paani nikalne deejiye. | Turn the washed dishes upside down on the rack to drip dry. | |
+| 1. Do it | step 5 | by itself | چولہے اور سلیب کو گیلے صاف کپڑے سے اچھی طرح پونچھ دیجیے۔ | चूल्हे और स्लैब को गीले साफ़ कपड़े से अच्छी तरह पोंछ दीजिए। | choolhe aur slab ko geele saaf kapde se achchhi tarah ponchh deejiye. | Wipe the stove and counter thoroughly with a damp clean cloth. | |
+| 1. Do it | step 6 | by itself | گیلا کچرا کوڑے دان میں ڈالیے اور ڈھکن بند کر دیجیے۔ | गीला कचरा कूड़ेदान में डालिए और ढक्कन बंद कर दीजिए। | geela kachra koodedaan mein daaliye aur dhakkan band kar deejiye. | Toss wet scraps into the bin and close the lid. | |
+| 1. Do it | step 7 | by itself | آخر میں فرش پر جھاڑو لگائیے اور بتی بند کر دیجیے۔ | आख़िर में फ़र्श पर झाड़ू लगाइए और बत्ती बंद कर दीजिए। | aakhir mein farsh par jhaadoo lagaaiye aur batti band kar deejiye. | Finally sweep the floor and switch off the kitchen light. | |
+| 2. Say it | cue 1 | no, written only | بچا کھانا سنبھالنا | बचा खाना रखना | bacha khaana rakhna | to store the leftovers | |
+| 2. Say it | answer 1 | on a tap | میں بچا ہوا کھانا ڈبوں میں رکھ {رہا/رہی} ہوں۔ | मैं बचा हुआ खाना डिब्बों में रख {रहा/रही} हूँ। | main bacha hua khaana dibbon mein rakh {raha/rahi} hoon. | I'm packing away the leftovers. | |
+| 2. Say it | cue 2 | no, written only | جھوٹے برتن جمع کرنا | जूठे बर्तन इकट्ठा करना | jhoothe bartan ikattha karna | to gather the used dishes | |
+| 2. Say it | answer 2 | on a tap | میں جھوٹے برتن سنبھال {رہا/رہی} ہوں۔ | मैं जूठे बर्तन इकट्ठा कर {रहा/रही} हूँ। | main jhoothe bartan ikattha kar {raha/rahi} hoon. | I'm gathering the used dishes. | |
+| 2. Say it | cue 3 | no, written only | برتن دھونا | बर्तन धोना | bartan dhona | to wash the dishes | |
+| 2. Say it | answer 3 | on a tap | میں برتن دھو {رہا/رہی} ہوں۔ | मैं बर्तन धो {रहा/रही} हूँ। | main bartan dho {raha/rahi} hoon. | I'm washing the dishes. | |
+| 2. Say it | cue 4 | no, written only | برتن سوکھنے رکھنا | बर्तन सूखने रखना | bartan sookhne rakhna | to set the dishes to dry | |
+| 2. Say it | answer 4 | on a tap | میں برتن جالی پر رکھ {رہا/رہی} ہوں۔ | मैं बर्तन जाली पर रख {रहा/रही} हूँ। | main bartan jaali par rakh {raha/rahi} hoon. | I'm putting the dishes on the drying rack. | |
+| 2. Say it | cue 5 | no, written only | چولہا اور سلیب صاف کرنا | चूल्हा और स्लैब साफ़ करना | choolha aur slab saaf karna | to wipe the stove and counter | |
+| 2. Say it | answer 5 | on a tap | میں چولہا صاف کر {رہا/رہی} ہوں۔ | मैं चूल्हा साफ़ कर {रहा/रही} हूँ। | main choolha saaf kar {raha/rahi} hoon. | I'm wiping down the stove. | |
+| 2. Say it | cue 6 | no, written only | کچرا پھینکنا | कचरा फेंकना | kachra phenkna | to empty scraps into the bin | |
+| 2. Say it | answer 6 | on a tap | میں کچرا ڈبے میں ڈال {رہا/رہی} ہوں۔ | मैं कचरा डिब्बे में डाल {रहा/रही} हूँ। | main kachra dibbe mein daal {raha/rahi} hoon. | I'm putting scraps in the bin. | |
+| 2. Say it | cue 7 | no, written only | جھاڑو لگانا اور بتی بجھانا | झाड़ू लगाना और बत्ती बंद करना | jhaadoo lagaana aur batti band karna | to sweep and switch off the light | |
+| 2. Say it | answer 7 | on a tap | میں جھاڑو لگا {رہا/رہی} ہوں۔ | मैं झाड़ू लगा {रहा/रही} हूँ। | main jhaadoo laga {raha/rahi} hoon. | I'm sweeping the floor. | |
+| 3. Teach | slip 1 | by itself | کیا سالن سے بھری پتیلی ایسے ہی صبح تک چھوڑ دوں؟ | क्या सब्ज़ी से भरी पतीली ऐसे ही सुबह तक छोड़ दूँ? | kya sabzi se bhari pateeli aise hi subah tak chhod doon? | Shall I leave the full pot of curry sitting out till morning? | |
+| 3. Teach | answer 1 | on a tap | نہیں، خراب ہو جائے گا! ڈبے میں نکال کر فریج میں رکھو۔ | नहीं, ख़राब हो जाएगा! डिब्बे में निकालकर फ्रिज में रखो। | nahin, kharaab ho jaayega! dibbe mein nikaalkar fridge mein rakho. | No, it'll spoil! Move it into a box and put it in the fridge. | |
+| 3. Teach | slip 2 | by itself | پہلے چکنائی والی کڑاہی دھو لوں پھر گلاس؟ | पहले तेल वाली कड़ाही धो लूँ फिर गिलास? | pehle tel waali kadaahi dho loon phir gilaas? | Should I wash the greasy pan first and the glasses last? | |
+| 3. Teach | answer 2 | on a tap | نہیں، پہلے گلاس دھوتے ہیں، نہیں تو ان میں تیل لگ جائے گا۔ | नहीं, पहले गिलास धोते हैं, नहीं तो उनमें तेल लग जाएगा। | nahin, pehle gilaas dhote hain, nahin to unmein tel lag jaayega. | No, wash glasses first or they'll get greasy. | |
+| 3. Teach | slip 3 | by itself | گیلے اسپنج کو چولہے کے پاس ہی چھوڑ دوں؟ | गीले स्पंज को चूल्हे के पास ही छोड़ दूँ? | geele sponge ko choolhe ke paas hi chhod doon? | Should I leave the soaking sponge right next to the stove? | |
+| 3. Teach | answer 3 | on a tap | پانی نچوڑ کر رکھو، تبھی وہ صاف اور تازہ رہے گا۔ | पानी निचोड़कर रखो, तभी वह साफ़ और ताज़ा रहेगा। | paani nichodkar rakho, tabhi woh saaf aur taaza rahega. | Squeeze the water out first so it stays clean and fresh. | |
+| 3. Teach | slip 4 | by itself | چولہے کی آنچ ابھی چل رہی ہے، کپڑے سے پونچھ دوں؟ | चूल्हे की आँच अभी चल रही है, कपड़े से पोंछ दूँ? | choolhe ki aanch abhi chal rahi hai, kapde se ponchh doon? | The stove flame is still on — shall I wipe it with the cloth? | |
+| 3. Teach | answer 4 | on a tap | ارے نہیں! پہلے بٹن بند کرو اور ٹھنڈا ہونے دو۔ | अरे नहीं! पहले बटन बंद करो और ठंडा होने दो। | are nahin! pehle button band karo aur thanda hone do. | Oh no! Turn the knob off and let it cool first. | |
+| 3. Teach | slip 5 | by itself | کوڑے دان کا ڈھکن کھلا چھوڑ دوں؟ | कूड़ेदान का ढक्कन खुला छोड़ दूँ? | koodedaan ka dhakkan khula chhod doon? | Should I leave the lid off the dustbin? | |
+| 3. Teach | answer 5 | on a tap | نہیں، مکھیاں آ جائیں گی۔ ڈھکن ٹھیک سے بند کر دو۔ | नहीं, मक्खियाँ आ जाएँगी। ढक्कन ठीक से बंद कर दो। | nahin, makkhiyaan aa jaayengi. dhakkan theek se band kar do. | No, flies will gather. Close the lid properly. | |
+| 3. Teach | last word | by itself | واہ، باورچی خانہ کتنا چمک رہا ہے! آپ نہ {ہوتے/ہوتیں} تو صبح تک سب پھیلا رہتا۔ | वाह, बावर्चीख़ाना कितना चमक रहा है! आप न {होते/होतीं} तो सुबह तक सब फैला रहता। | waah, baawarchikhaana kitna chamak raha hai! aap na {hote/hoteen} to subah tak sab phaila rehta. | Wow, the kitchen is sparkling! Without you everything would still be a mess in the morning. | |

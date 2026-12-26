@@ -38,7 +38,17 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "letter" to Line("خط", "ख़त", "khat", "a letter"), "taxi" to Line("گاڑی", "गाड़ी", "gaari", "a car"), "bazaar" to Line("دکان", "दुकान", "dukaan", "a shop"), "friends" to Line("دوست", "दोस्त", "dost", "friends"),
             "farewell" to Line("ٹرین", "ट्रेन", "tren", "a train"), "calls" to Line("فون", "फ़ोन", "fon", "a phone"), "stories" to Line("کتاب", "किताब", "kitaab", "a book"), "world" to Line("ٹی وی", "टीवी", "tee-vee", "a television"),
             "poetry" to Line("پھول", "फूल", "phool", "a flower"), "leaving" to Line("دروازہ", "दरवाज़ा", "darwaaza", "a door"), "nature" to Line("کشتی", "कश्ती", "kashti", "a boat"), "tale" to Line("پہاڑ", "पहाड़", "pahaar", "a mountain"),
-            "health" to Line("دوا", "दवा", "dawa", "medicine"), "other" to Line("پتنگ", "पतंग", "patang", "a kite"), "words" to Line("کاپی", "कॉपी", "kaapi", "a notebook"))
+            "health" to Line("دوا", "दवा", "dawa", "medicine"), "other" to Line("پتنگ", "पतंग", "patang", "a kite"), "words" to Line("کاپی", "कॉपी", "kaapi", "a notebook"),
+            "water" to Line("پانی", "पानी", "paani", "water"), "milk" to Line("دودھ", "दूध", "doodh", "milk"), "bread" to Line("روٹی", "रोटी", "roti", "bread"),
+            "rice" to Line("چاول", "चावल", "chaawal", "rice"), "fruit" to Line("پھل", "फल", "phal", "fruit"), "mango" to Line("آم", "आम", "aam", "a mango"),
+            "apple" to Line("سیب", "सेब", "seb", "an apple"), "potato" to Line("آلو", "आलू", "aaloo", "a potato"), "onion" to Line("پیاز", "प्याज़", "pyaaz", "an onion"),
+            "egg" to Line("انڈا", "अंडा", "anda", "an egg"), "plate" to Line("پلیٹ", "प्लेट", "plet", "a plate"), "spoon" to Line("چمچ", "चम्मच", "chammach", "a spoon"),
+            "pot" to Line("برتن", "बर्तन", "bartan", "a pot"), "table" to Line("میز", "मेज़", "mez", "a table"), "chair" to Line("کرسی", "कुर्सी", "kursi", "a chair"),
+            "bed" to Line("بستر", "बिस्तर", "bistar", "a bed"), "bag" to Line("بیگ", "बैग", "baig", "a bag"), "glasses" to Line("چشمہ", "चश्मा", "chashma", "glasses"),
+            "pen" to Line("قلم", "क़लम", "qalam", "a pen"), "sun" to Line("سورج", "सूरज", "sooraj", "the sun"), "moon" to Line("چاند", "चाँद", "chaand", "the moon"),
+            "bus" to Line("بس", "बस", "bus", "a bus"), "bike" to Line("سائیکل", "साइकिल", "saikil", "a bicycle"), "bird" to Line("چڑیا", "चिड़िया", "chidiya", "a bird"),
+            "fish" to Line("مچھلی", "मछली", "machhli", "a fish"), "cat" to Line("بلی", "बिल्ली", "billi", "a cat"), "cow" to Line("گائے", "गाय", "gaay", "a cow"),
+            "river" to Line("ندی", "नदी", "nadi", "a river"), "school" to Line("اسکول", "स्कूल", "school", "a school"))
 
         private fun line(ur: String, hi: String, ro: String, en: String) = Line(ur, hi, ro, en)
         /** Things to do on the spot: the word, and what to say. */
@@ -56,7 +66,25 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "below" to (Line("نیچے", "नीचे", "neeche", "down") to line("نیچے دیکھیے", "नीचे देखिए", "neeche dekhiye", "Look down")),
             "right" to (Line("دائیں", "दाएँ", "daaen", "right") to line("دائیں ہاتھ سے اشارہ کیجیے", "दाएँ हाथ से इशारा कीजिए", "daaen haath se ishaara keejiye", "Point with your right hand")),
             "three" to (Line("تین", "तीन", "teen", "three") to line("تین انگلیاں دکھائیے", "तीन उँगलियाँ दिखाइए", "teen ungliyaan dikhaaiye", "Show three fingers")),
-            "phone" to (Line("دینا", "देना", "dena", "to give") to line("مجھے کوئی چیز دیجیے", "मुझे कोई चीज़ दीजिए", "mujhe koi cheez deejiye", "Give me something")))
+            "phone" to (Line("دینا", "देना", "dena", "to give") to line("مجھے کوئی چیز دیجیے", "मुझे कोई चीज़ दीजिए", "mujhe koi cheez deejiye", "Give me something")),
+            "left" to (Line("بائیں", "बाएँ", "baaen", "left") to line("بائیں طرف دیکھیے", "बाएँ तरफ़ देखिए", "baaen taraf dekhiye", "Look to the left")),
+            "two" to (Line("دو", "दो", "do", "two") to line("دو انگلیاں دکھائیے اور تالی بجائیے", "दो उँगलियाँ दिखाइए और ताली बजाइए", "do ungliyaan dikhaaiye aur taali bajaaiye", "Show two fingers and clap")),
+            "five" to (Line("پانچ", "पाँच", "paanch", "five") to line("پانچ انگلیاں دکھائیے", "पाँच उँगलियाँ दिखाइए", "paanch ungliyaan dikhaaiye", "Show five fingers")),
+            "ten" to (Line("دس", "दस", "das", "ten") to line("دس تک گنیے", "दस तक गिनिए", "das tak giniye", "Count to ten")),
+            "front" to (Line("سامنے", "सामने", "saamne", "in front") to line("سامنے دیکھیے، پیچھے مت دیکھیے", "सामने देखिए, पीछे मत देखिए", "saamne dekhiye, peechhe mat dekhiye", "Look ahead, don't look back")),
+            "back" to (Line("پیچھے", "पीछे", "peechhe", "behind") to line("ذرا پیچھے دیکھیے", "ज़रा पीछे देखिए", "zara peechhe dekhiye", "Look behind you")),
+            "inside" to (Line("اندر", "अंदर", "andar", "inside") to line("ہاتھ اندر رکھیے", "हाथ अंदर रखिए", "haath andar rakhiye", "Put your hand inside")),
+            "outside" to (Line("باہر", "बाहर", "baahar", "outside") to line("باہر کی طرف اشارہ کیجیے", "बाहर की तरफ़ इशारा कीजिए", "baahar ki taraf ishaara keejiye", "Point toward the outside")),
+            "walk" to (Line("چلنا", "चलना", "chalna", "to walk") to line("تھوڑا آگے چلیے اور رکیے", "थोड़ा आगे चलिए और रुकिए", "thoda aage chaliye aur rukiye", "Walk forward a little and stop")),
+            "stop" to (Line("رکنا", "रुकना", "rukna", "to stop") to line("وہیں رکیے، ہلیے مت", "वहीं रुकिए, हिलिए मत", "waheen rukiye, hiliye mat", "Stop right there, don't move")),
+            "come" to (Line("آنا", "आना", "aana", "to come") to line("ذرا پاس آئیے", "ज़रा पास आइए", "zara paas aaiye", "Come a little closer")),
+            "go" to (Line("جانا", "जाना", "jaana", "to go") to line("اٹھیے اور دروازے کے پاس جائیے", "उठिए और दरवाज़े के पास जाइए", "uthiye aur darwaaze ke paas jaaiye", "Stand up and go near the door")),
+            "take" to (Line("لینا", "लेना", "lena", "to take") to line("یہ چیز لیجیے", "यह चीज़ लीजिए", "yeh cheez leejiye", "Take this")),
+            "keep" to (Line("رکھنا", "रखना", "rakhna", "to put down") to line("اب اسے نیچے رکھیے", "अब इसे नीचे रखिए", "ab ise neeche rakhiye", "Now put it down")),
+            "drink" to (Line("پینا", "पीना", "peena", "to drink") to line("پانی پینے کا اشارہ کیجیے", "पानी पीने का इशारा कीजिए", "paani peene ka ishaara keejiye", "Pretend to drink water")),
+            "eat" to (Line("کھانا", "खाना", "khaana", "to eat") to line("کھانا کھانے کا اشارہ کیجیے", "खाना खाने का इशारा कीजिए", "khaana khaane ka ishaara keejiye", "Pretend to eat food")),
+            "write" to (Line("لکھنا", "लिखना", "likhna", "to write") to line("ہوا میں اپنا نام لکھیے", "हवा में अपना नाम लिखिए", "hawa mein apna naam likhiye", "Write your name in the air")),
+            "sleep" to (Line("سونا", "सोना", "sona", "to sleep") to line("آنکھیں بند کر کے سونے کا اشارہ کیجیے، ہنسیے مت", "आँखें बंद करके सोने का इशारा कीजिए, हँसिए मत", "aankhen band karke sone ka ishaara keejiye, hansiye mat", "Close your eyes and pretend to sleep, don't laugh")))
 
         /** Drawings with enough in them to talk about, and what the helper may ask. */
         val SCENES = listOf(
@@ -70,7 +98,24 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "city" to Line("یہ جگہ کیسی ہے؟ آپ کے شہر میں کیا دیکھنے لائق ہے؟", "यह जगह कैसी है? आपके शहर में क्या देखने लायक़ है?", "yeh jagah kaisi hai? aap ke shahar mein kya dekhne laayaq hai?", "What is this place like? What is worth seeing in your city?"))
 
         /** What a learner can say from the first minute to keep things going, so that nobody has to fall back on another language. */
-        val RESCUE = listOf(line("پھر سے کہیے", "फिर से कहिए", "phir se kahiye", "Say it again"), line("ذرا آہستہ", "ज़रा धीरे", "zara aahista", "A bit slower"), line("مجھے نہیں پتا", "मुझे नहीं पता", "mujhe nahin pata", "I don't know"), line("ٹھیک ہے", "ठीक है", "theek hai", "Okay"))
+        val RESCUE = listOf(
+            line("پھر سے کہیے", "फिर से कहिए", "phir se kahiye", "Say it again"),
+            line("ذرا آہستہ", "ज़रा धीरे", "zara aahista", "A bit slower"),
+            line("مجھے نہیں پتا", "मुझे नहीं पता", "mujhe nahin pata", "I don't know"),
+            line("ٹھیک ہے", "ठीक है", "theek hai", "Okay"),
+            line("اسے کیا کہتے ہیں؟", "इसे क्या कहते हैं?", "ise kya kehte hain?", "What is this called?"),
+            line("پھر کیا ہوا؟", "फिर क्या हुआ?", "phir kya hua?", "What happened then?"),
+            line("وہ لفظ ایک بار اور کہیے", "वह शब्द एक बार और कहिए", "woh shabd ek baar aur kahiye", "Say that word once more"),
+            line("ایک لمحہ رکیے", "एक पल रुकिए", "ek pal rukiye", "Wait a moment"),
+            line("میں سمجھ گیا", "मैं समझ गया", "main samajh gaya", "I understood"),
+            line("یہ بات سمجھ نہیں آئی", "यह बात समझ नहीं आई", "yeh baat samajh nahin aayi", "I didn't catch that"),
+            line("ایک بار پھر دکھائیے", "एक बार फिर दिखाइए", "ek baar phir dikhaaiye", "Show that again"),
+            line("اسے کیسے کہتے ہیں؟", "इसे कैसे कहते हैं?", "ise kaise kehte hain?", "How do you say this?"),
+            line("اس کا کیا مطلب ہے؟", "इसका क्या मतलब है?", "iska kya matlab hai?", "What does this mean?"),
+            line("آسان الفاظ میں بتائیے", "आसान शब्दों में बताइए", "aasaan shabdon mein bataaiye", "Say it in simple words"),
+            line("تھوڑا اور بتائیے", "थोड़ा और बताइए", "thoda aur bataaiye", "Tell me a bit more"),
+            line("اب اگلا کرتے ہیں", "अब अगला करते हैं", "ab agla karte hain", "Now let's try the next one"),
+        )
         /** For someone who knows nothing yet: a first exchange instead of a picture to talk about. */
         val HELLOS = listOf(
             "salaam" to Line("ہیلو! آپ کیسے ہیں؟", "हैलो! आप कैसे हैं?", "hello! aap kaise hain?", "Hello! How are you?") to line("میں ٹھیک ہوں", "मैं ठीक हूँ", "main theek hoon", "I'm fine"),

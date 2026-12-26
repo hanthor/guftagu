@@ -17,7 +17,7 @@ phrases: s08 r10 g12 g18 c11 c17 o12 o04 o05 m20 hd01 hd02 hd03 hd04 hd05 hd06 h
 clips: machhli pani
 story: banaras
 topics: Nature and farming
-shows: veena sitaar
+shows: veena sitaar sarangi ibtedai
 # city | Out in the city | Get around the city and describe what you see
 phrases: s01 s06 s07 s10 s15 s16 g01 g13 g15 g26 m04 o15 e07 e08 e09 e10 e11 e12 e13 e25 e26 e27 e28 tr01 tr02 tr03 tr04 tr05 tr06 tr07 tr08 tr09 tr10 tr11 tr12 tr13 tr14 tr15 tr16 tr17 tr18 tr19 tr20 tr21 tr22 tr23 tr24 tr25 tr26 tr27 tr28 tr29 tr30 tr31 tr32
 clips: cinema
@@ -71,7 +71,7 @@ story: zaban
 speak: 3
 speak: 6
 topics: The Urdu language, Books and learning, Music and film
-shows: urdunama lyricist malhar khayal
+shows: urdunama lyricist malhar khayal abhivyakti rekhtaroom
 # farewell | Leaving, slowly | Take your leave, look back and quote a couplet
 phrases: t09 t10 t11 t12 t14 t16 t17 f01 f12 f14 g23 m03 m07 c02 p01 p02 p03 p04 p05 p06 h09 h10 h11 h12 h15 h16 h22 d01 d02 d03 d04 d05 d06 pk01 pk02 pk03 pk04 pk05 pk06 pk07 pk08 pk09 pk10 pk11 pk12 pk13 pk14 pk15 pk16
 talk: rukhsat tyohar
@@ -82,4 +82,4 @@ shows: urdubagh nawab kahanisuno
 # calls | Whole conversations | Follow two people who aren't slowing down for you
 clips: mol
 topics: Phone call
-shows: vivechana dinbhar
+shows: vivechana dinbhar lallantop bbcurdu

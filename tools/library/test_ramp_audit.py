@@ -43,9 +43,9 @@ def test_subphase_and_mode_matrices():
     for sp, row in data['by_subphase_mode'].items():
         assert set(row.keys()) == set(data['modes']), f'Missing mode columns in {sp}'
     assert data['by_subphase']['1A'].get('voices', 0) == 0, 'No native clips in 1A'
-    assert data['by_subphase']['1A']['watch'] == 22
-    assert data['by_subphase']['2B']['watch'] == 17
-    assert data['by_subphase']['3B']['watch'] == 11
+    assert data['by_subphase']['1A']['watch'] == 27
+    assert data['by_subphase']['2B']['watch'] == 22
+    assert data['by_subphase']['3B']['watch'] == 15
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
     assert data['by_subphase']['1B']['structured_input'] == 3
@@ -69,9 +69,11 @@ def test_all_28_archetypes_accounted_for():
         assert a['subphase'] in data['subphases']
     assert by_id['native_massaging_and_words_5']['item_count'] > 0
     assert by_id['input_output_flooding_3a']['item_count'] > 0
-    assert by_id['dirty_dozen']['item_count'] == 19
-    assert by_id['tpr_listen_do']['item_count'] == 14
+    assert by_id['dirty_dozen']['item_count'] == 48
+    assert by_id['tpr_listen_do']['item_count'] == 32
     assert by_id['pragmatic_strips']['item_count'] == 24
+    assert by_id['power_tools_rescue']['status'] == 'built'
+    assert by_id['procedural_routines']['status'] == 'built'
     assert by_id['phonemic_acuity']['status'] == 'built'
     assert by_id['phonemic_acuity']['item_count'] == 6
     assert by_id['photos_pronouns_si']['status'] == 'built'
@@ -173,9 +175,9 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 236
-    assert md['stories_total'] == 42
-    assert md['stories_with_preview'] == 42
+    assert md['entries'] == 251
+    assert md['stories_total'] == 47
+    assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']
     assert 'Lucknow' in md['by_variety']
 

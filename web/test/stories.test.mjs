@@ -9,7 +9,7 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 test('a story is heard, read along, asked about and finished', async t => {
   const p = await person(t, SCREEN); await speaks(p); await knows(p, /^Comfortable/, [/Hindi letters/, /Urdu letters/]); await p.shot('100-home', true)
   await p.getByRole('link', { name: /^Stories/ }).click(); await p.waitForURL('**/stories'); await p.locator('.tile.cover').first().waitFor()
-  assert.equal(await p.locator('.tile').count(), 65); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
+  assert.equal(await p.locator('.tile').count(), 70); await p.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' })); await p.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth)); await p.shot('101-stories', true)
   await p.getByRole('link', { name: /After you/ }).click(); await p.waitForURL('**/story/nawab'); await p.shot('102-story-listen', true); assert.equal(await p.locator('.say').count(), 0, 'the text waits')
   await p.tap1('Play the story'); await p.getByText('Sentence 2 of 7').waitFor(); await p.tap1('Now read it'); await p.locator('.say').first().waitFor()
   assert.equal(await p.evaluate(() => speechSynthesis.speaking), false, 'it stops on the way out'); assert.equal(await p.locator('.say .en').count(), 0, 'English waits until asked for')

@@ -32,7 +32,7 @@ class MetadataTest {
         val actual = meta.byKey.keys.filterNot { it.startsWith("watch:") }.toSet()
         assertEquals(emptySet(), expected - actual, "missing metadata entries")
         assertEquals(emptySet(), actual - expected, "orphan metadata entries")
-        assertEquals(236, actual.size)
+        assertEquals(251, actual.size)
 
         meta.byKey.values.forEach { m ->
             assertTrue(m.phase in 0..6, m.key)
@@ -89,7 +89,7 @@ class MetadataTest {
 
     @Test fun allStoriesAndTalesHavePreviews() {
         assertEquals(9, content.stories.size)
-        assertEquals(25, content.tales.size)
+        assertEquals(30, content.tales.size)
         content.allStories.forEach { st ->
             assertTrue(content.previewOf(st).isNotBlank(), "missing preview for ${st.id}")
         }
@@ -122,7 +122,7 @@ class MetadataTest {
         val talk = agenda.items.find { it.kind == Act.CONVERSE }
         val show = agenda.items.find { it.kind == Act.SHOW }
         if (talk != null) assertTrue(talk.key in setOf("talk:karachi_chai", "talk:lahore_riksha"), "expected Pakistan dialogue, got $talk")
-        if (show != null) assertTrue(show.key in setOf("show:karachi", "show:urdunama"), "expected Pakistan show, got $show")
+        if (show != null) assertTrue(show.key in setOf("show:karachi", "show:urdunama", "show:bbcurdu"), "expected Pakistan show, got $show")
         assertTrue(content.dialogues.any { it.id == "mehmaan" }, "Rule R4: non-matching dialogues stay open in Library")
     }
 }

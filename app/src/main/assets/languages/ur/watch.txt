@@ -20,6 +20,11 @@
 1 | nYQpunetuRI | 3:15 | Bunty and Bubbly | BookBox Urdu | ur
 1 | Q8TqlY2rCXI | 3:20 | Bheema, the sleepyhead | BookBox Urdu | ur
 1 | DgrJZyArTbk | 3:30 | The flying elephant | BookBox Urdu | ur
+1 | siP8y6ZTfZs | 7:30 | Start Hindi from zero | Comprehensible Hindi
+1 | YK4a_GMAse8 | 3:10 | Mummy's chapati | BookBox Hindi
+1 | tcCOMEA2TRI | 3:30 | Easy Urdu story for beginners | Easy Urdu Stories | ur
+1 | cpoMS7F4oOM | 3:00 | Sound story: dh and rh | Bolti Kitabain | ur
+1 | ag-Km8RW-1s | 3:00 | Sound story: r and z | Bolti Kitabain | ur
 2 | 0V4-b02b8LI | 2:52 | I'm hungry, and Mum isn't home | Comprehensible Hindi
 2 | KTosuorW8GE | 3:10 | What I don't like about winter | Comprehensible Hindi
 2 | uX51oKYGvIA | 4:50 | Vivek's day | Comprehensible Hindi
@@ -37,6 +42,11 @@
 2 | Rxhj-CXLgZU | 4:40 | Rosa goes to the city | BookBox Urdu | ur
 2 | Rd-mkwi5fAQ | 4:40 | Pishi the shark | BookBox Urdu | ur
 2 | AVqOPrDJ2oA | 5:15 | Chiku and Under Bhai | BookBox Urdu | ur
+2 | Qk3N-P_hvVE | 9:00 | Learn Hindi naturally | Comprehensible Hindi
+2 | 3qVKNIPIcM4 | 4:30 | The moon and the cap | BookBox Hindi
+2 | m_-YW-oUcNc | 4:20 | Winter holiday story | BookBox Urdu | ur
+2 | 8ZHIqkI_duA | 3:40 | The lion and the shepherd | Taleem-ki-Dunya | ur
+2 | 9vYgoObre9I | 3:50 | The fruit of kindness | Taleem-ki-Dunya | ur
 3 | IEa0dOyS7LQ | 6:42 | A monk visits an old lady | Comprehensible Hindi
 3 | 6MVlfZnjxA8 | 6:55 | A story over chai | Comprehensible Hindi
 3 | 77OtBQ1RFls | 7:48 | The Buddhist boy | Comprehensible Hindi
@@ -48,3 +58,7 @@
 3 | mx1-_m-gYbE | 5:00 | Turtle's flute | BookBox Urdu | ur
 3 | Qh3XUGgLcwc | 5:10 | The four friends | BookBox Urdu | ur
 3 | wRTZJP6pnAs | 5:20 | The king's secret | BookBox Urdu | ur
+3 | R8YHx1F94ew | 10:30 | Everyday Indian culture | Comprehensible Hindi
+3 | fczwUwBrMXk | 9:15 | Talking with Indian parents | Comprehensible Hindi
+3 | PVgBqHBfBSI | 6:30 | Jugnu, NCERT Khayal | NCERT Urdu | ur
+3 | MqGW3WzV_d0 | 3:40 | The grapes are sour | Taleem-ki-Dunya | ur

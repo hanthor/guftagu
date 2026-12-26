@@ -3432,3 +3432,88 @@ Follow-up probes | مزید سوال | आगे के सवाल
 Record in Studio | اسٹوڈیو میں ریکارڈ کریں | स्टूडियो में रिकॉर्ड करें
 What stood out? (optional) | کیا بات خاص لگی؟ (اختیاری) | क्या बात ख़ास लगी? (वैकल्पिक)
 Rate real-life domains and track two-stage sprints | روزمرہ کے موضوع چنیں اور دو حصوں والے دور کا حساب رکھیں | रोज़मर्रा के विषय चुनें और दो हिस्सों वाले दौर का हिसाब रखें
+Fat King, Thin Dog | موٹا بادشاہ، دبلا کتا | मोटा राजा, दुबला कुत्ता
+A chase that turns the king thin | ایک دوڑ جو بادشاہ کو دبلا کر دیتی ہے | एक दौड़ जो राजा को दुबला कर देती है
+Not Now, Not Now! | ابھی نہیں، ابھی نہیں! | अभी नहीं, अभी नहीं!
+Everyone keeps saying wait until tomorrow | سب کہتے ہیں کل تک انتظار کرو | सब कहते हैं कल तक इंतज़ार करो
+Rani's First Day at School | رانی کا اسکول میں پہلا دن | रानी का स्कूल में पहला दिन
+Suddenly she isn't sure she's grown up yet | اچانک اسے لگتا ہے وہ ابھی بڑی نہیں ہوئی | अचानक उसे लगता है वह अभी बड़ी नहीं हुई
+I Want That One! | مجھے وہ والا چاہیے! | मुझे वह वाला चाहिए!
+Anil refuses everything until Amma turns the trick around | انل سب کچھ ٹھکرا دیتا ہے یہاں تک کہ اماں چال الٹ دیتی ہیں | अनिल सब कुछ ठुकरा देता है यहाँ तक कि अम्माँ चाल पलट देती हैं
+Going Home | گھر جانا ہے | घर जाना है
+Racing home through busy lanes before Papa leaves for work | پاپا کے کام پر جانے سے پہلے بھیڑ بھری گلیوں سے دوڑ کر گھر جانا | पापा के काम पर जाने से पहले भीड़ भरी गलियों से दौड़कर घर जाना
+Sarangi, NCERT Class 2 | سارنگی، این سی ای آر ٹی جماعت دو | सारंगी, एनसीईआरटी कक्षा दो
+Grade 2 Hindi stories and poems read aloud by NCERT | این سی ای آر ٹی کی طرف سے پڑھی گئی دوسری کی ہندی کتاب کی کہانیاں اور نظمیں | एनसीईआरटी की ओर से पढ़ी गई दूसरी की हिंदी किताब की कहानियाँ और कविताएँ
+Ibtedai Urdu, NCERT Class 2 | ابتدائی اردو، این سی ای آر ٹی جماعت دو | इब्तिदाई उर्दू, एनसीईआरटी कक्षा दो
+Grade 2 Urdu stories and lessons read aloud by NCERT | این سی ای آر ٹی کی طرف سے پڑھی گئی دوسری کی اردو کتاب کی کہانیاں اور اسباق | एनसीईआरटी की ओर से पढ़ी गई दूसरी की उर्दू किताब की कहानियाँ और पाठ
+The Lallantop | دی للن ٹاپ | द लल्लनटॉप
+Everyday North Indian news, interviews, and street conversations | شمالی ہندوستان کی روزمرہ خبریں، ملاقاتیں اور سڑک پر گفتگو | उत्तर भारत की रोज़मर्रा ख़बरें, मुलाक़ातें और सड़क पर बातचीत
+BBC News Urdu | بی بی سی نیوز اردو | बीबीसी न्यूज़ उर्दू
+Daily world and South Asian news reports in clear Urdu | صاف اردو میں روزانہ کی عالمی اور جنوبی ایشیائی خبریں | साफ़ उर्दू में रोज़ाना की विश्व और दक्षिण एशियाई ख़बरें
+Abhivyakti aur Madhyam, NCERT Class 12 | ابھویکتی اور مادھیم، این سی ای آر ٹی جماعت بارہ | अभिव्यक्ति और माध्यम, एनसीईआरटी कक्षा बारह
+Grade 12 Hindi media, storytelling, and journalism read aloud by NCERT | این سی ای آر ٹی کی طرف سے پڑھی گئی بارہویں کی ہندی کتاب، کہانی گوئی اور صحافت | एनसीईआरटी की ओर से पढ़ी गई बारहवीं की हिंदी किताब, कहानी और पत्रकारिता
+Jashn-e-Rekhta | جشن ریختہ | जश्न-ए-रेख़्ता
+Unhurried conversations with Urdu poets, writers, and storytellers | اردو شاعروں، ادیبوں اور داستان گوؤں کے ساتھ اطمینان بھری گفتگو | उर्दू शायरों, लेखकों और कहानीकारों के साथ इत्मीनान भरी बातचीत
+Start Hindi from zero | صفر سے ہندی سیکھیں | शून्य से हिंदी सीखें
+Mummy's chapati | امی کی چپاتی | मम्मी की चपाती
+Easy Urdu story for beginners | نئے سیکھنے والوں کے لیے آسان اردو کہانی | नए सीखने वालों के लिए आसान उर्दू कहानी
+Sound story: dh and rh | آواز کی کہانی: دھ اور ڑھ | आवाज़ की कहानी: ध और ढ़
+Sound story: r and z | آواز کی کہانی: ر اور ز | आवाज़ की कहानी: र और ज़
+Learn Hindi naturally | فطری انداز میں ہندی سیکھیں | स्वाभाविक तरीक़े से हिंदी सीखें
+The moon and the cap | چاند اور ٹوپی | चाँद और टोपी
+Winter holiday story | سردیوں کی چھٹیوں کی کہانی | सर्दियों की छुट्टियों की कहानी
+The lion and the shepherd | شیر اور چرواہا | शेर और चरवाहा
+The fruit of kindness | نیکی کا پھل | नेकी का फल
+Everyday Indian culture | ہندوستانی روزمرہ ثقافت | रोज़मर्रा भारतीय संस्कृति
+Talking with Indian parents | ہندوستانی والدین سے گفتگو | भारतीय माता-पिता से बातचीत
+Jugnu, NCERT Khayal | جگنو، این سی ای آر ٹی خیال | जुगनू, एनसीईआरटी ख़याल
+The grapes are sour | انگور کھٹے ہیں | अंगूर खट्टे हैं
+Make roti | روٹی بنائیے | रोटी बनाइए
+Set the table | دسترخوان لگائیے | मेज़ लगाइए
+Buy vegetables | سبزی خریدیے | सब्ज़ी ख़रीदिए
+Tidy the kitchen | باورچی خانہ سمیٹیے | रसोई सँवारिए
+to catch | پکڑ لینا | पकड़ लेना
+A bird | ایک چڑیا | एक चिड़िया
+A cat | ایک بلی | एक बिल्ली
+A ball | ایک گیند | एक गेंद
+He became thin | وہ دبلا ہو گیا | वह दुबला हो गया
+He fell asleep | وہ سو گیا | वह सो गया
+He lost his crown | اس کا تاج کھو گیا | उसका ताज खो गया
+birthday | جنم دن | जन्मदिन
+Grown-ups kept saying wait | بڑے کہتے رہے کہ رکو | बड़े कहते रहे कि रुको
+He lost his new shoes | اس کے نئے جوتے کھو گئے | उसके नए जूते खो गए
+His friends went away | اس کے دوست چلے گئے | उसके दोस्त चले गए
+His birthday | اس کا جنم دن | उसका जन्मदिन
+A wedding day | شادی کا دن | शादी का दिन
+The first day of rain | بارش کا پہلا دن | बारिश का पहला दिन
+on foot | پیدل | पैदल
+to disappear | غائب ہونا | ग़ायब होना
+On foot with her mother | اپنی ماں کے ساتھ پیدل | अपनी माँ के साथ पैदल
+On the yellow bus | پیلی بس میں | पीली बस में
+On her father's bicycle | اپنے پاپا کی سائیکل پر | अपने पापा की साइकिल पर
+She would wait right there | وہ وہیں انتظار کریں گی | वह वहीं इंतज़ार करेंगी
+She would bring sweets later | وہ بعد میں مٹھائی لائیں گی | वह बाद में मिठाई लाएँगी
+She would come inside too | وہ بھی اندر آئیں گی | वह भी अंदर आएँगी
+narrow lane | پتلی گلی | पतली गली
+to bump into | ٹکرا جانا | टकरा जाना
+To see Papa before work | کام پر جانے سے پہلے پاپا سے ملنے | काम पर जाने से पहले पापा से मिलने
+To watch a cricket match | کرکٹ میچ دیکھنے | क्रिकेट मैच देखने
+To buy new toys | نئے کھلونے خریدنے | नए खिलौने ख़रीदने
+The roasted-gram seller | چنے والا | चनेवाला
+The school teacher | اسکول کے استاد | स्कूल के अध्यापक
+The barber's son | نائی کا بیٹا | नाई का बेटा
+The whole pile would fall | پورا ڈھیر گر جاتا | पूरा ढेर गिर जाता
+They were already sold | وہ پہلے ہی بک چکے تھے | वे पहले ही बिक चुके थे
+It was too hot to touch | وہ چھونے کے لیے بہت گرم تھا | वह छूने के लिए बहुत गरम था
+A brown puppy | ایک بھورا پلا | एक भूरा पिल्ला
+A basket of oranges | سنگتروں کی ٹوکری | संतरों की टोकरी
+A bunch of blue flowers | نیلے پھولوں کا گچھا | नीले फूलों का गुच्छा
+thin, lean | دبلا | दुबला
+to chase, to run after | پیچھے بھاگنا | पीछे भागना
+to wait, to stop | رکنا | रुकना
+in anger, angrily | غصے میں | ग़ुस्से में
+unfamiliar, unknown | انجان | अनजान
+to hug, to embrace | گلے لگانا | गले लगाना
+pile, heap | ڈھیر | ढेर
+to pull, to tug | کھینچنا | खींचना
+to wilt, to droop | مرجھانا | मुरझाना
