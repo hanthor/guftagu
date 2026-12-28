@@ -110,3 +110,89 @@ def test_a_reformatted_table_is_read_and_a_lost_heading_stops_it(tmp_path):
     assert set(l.rows(text.replace('|---|---|---|---|---|', '| :--- | --- | ---: | --- | --- |'))) == {'a'}
     with pytest.raises(SystemExit, match='heading'):
         l.rows(text.replace('|---|---|---|---|---|', ''))
+
+
+def with_audio(folder, packs):
+    """Like publish, with a recording and a transcript for each id."""
+    for pack, ids in packs.items():
+        with zipfile.ZipFile(folder / f'{pack}-v1.zip', 'w') as z:
+            z.writestr('clips.txt', ''.join(f'# {i} | 3 | Travel | Lucknow | Man, 18-30 | 75.4\n@ Q <b> | Ask & tell\n= 0 | 2 | سلام دوستو | नमस्ते\n' for i in ids))
+            for i in ids:
+                z.writestr(f'{i}.ogg', b'OggS' + i.encode())
+    return {'packs': [{'id': p, 'version': 1} for p in packs]}
+
+
+def test_page_writes_html_and_audio_and_hides_what_is_flagged(tmp_path):
+    packs, out = tmp_path / 'packs', tmp_path / 'out'
+    packs.mkdir()
+    catalog = with_audio(packs, {'x-6': ['a', 'b'], 'x': ['s']})
+    text = fill(l.sheet(packs, catalog, {'s'}, {}), {'a': 'Cut off'})
+    assert '<!--flagged-->' in text
+    l.page(packs, out, text)
+    page = (out / 'index.html').read_text(encoding='utf8')
+    assert sorted(p.name for p in (out / 'audio').iterdir()) == ['a.ogg', 'b.ogg', 's.ogg']
+    assert (out / 'audio/a.ogg').read_bytes() == b'OggSa'
+    assert [page.index(f'<article id="{i}"') for i in l.rows(text)] == sorted(page.index(f'<article id="{i}"') for i in l.rows(text)), 'sheet order'
+    for word in ('flag', 'doubt', 'suspect', 'read-aloud'):
+        assert word not in page.lower()
+    assert page.count('type="radio"') == 3 * len(l.VERDICTS)
+    assert page.count(' checked') == 1 and f'name="a" value="cut off" checked' in page, 'the verdict already given'
+    assert 'localStorage' in page and 'Export decisions' in page and "' | '" in page
+    assert 'سلام دوستو' in page and 'नमस्ते' in page and 'Q &lt;b&gt;' in page and 'Ask &amp; tell' in page, 'the transcript, escaped'
+    assert page.index('<details>') < page.index('سلام دوستو') < page.index('</details>')
+    assert 'Travel' in page and 'x-6' in page and '1:15' in page and 'src="audio/a.ogg"' in page
+
+
+def test_page_leaves_out_what_is_not_in_the_packs(tmp_path):
+    packs, out = tmp_path / 'packs', tmp_path / 'out'
+    packs.mkdir()
+    text = l.sheet(packs, with_audio(packs, {'x-6': ['a', 'b']}), set(), {})
+    with_audio(packs, {'x-6': ['a']})
+    l.page(packs, out, text)
+    assert 'id="a"' in (out / 'index.html').read_text(encoding='utf8') and 'id="b"' not in (out / 'index.html').read_text(encoding='utf8')
+
+
+def sheet_of(tmp_path):
+    return l.sheet(tmp_path, publish(tmp_path, {'x-6': ['a', 'b', 'c'], 'x': ['s']}), {'s'}, {})
+
+
+def test_apply_merges_a_partial_batch_and_keeps_the_rest(tmp_path):
+    text = fill(sheet_of(tmp_path), {'c': 'fine'})
+    new = l.apply(text, '# a batch\n\na | Cut Off\ns|sounds read aloud\n')
+    before, after = l.rows(text), l.rows(new)
+    assert (after['a']['verdict'], after['s']['verdict'], after['b']['verdict'], after['c']['verdict']) == ('cut off', 'sounds read aloud', '', 'fine')
+    assert {i: {k: v for k, v in r.items() if k != 'verdict'} for i, r in after.items()} == {i: {k: v for k, v in r.items() if k != 'verdict'} for i, r in before.items()}
+    assert after['s']['flagged'] == 'yes' and new.count('<!--flagged-->') == 1
+    assert [line for line in new.splitlines() if '[b]' in line] == [line for line in text.splitlines() if '[b]' in line]
+    assert new.splitlines()[:8] == text.splitlines()[:8]
+    assert l.rows(l.apply(new, 'a | fine\n'))['a']['verdict'] == 'fine', 'a later batch may change a verdict'
+
+
+@pytest.mark.parametrize('decisions, match', [
+    ('a | fnie\n', 'a: "fnie"'),
+    ('a | fine\nzzz | fine\n', 'zzz: no such'),
+    ('a | fine\nb | fine\na | cut off\n', 'a: twice'),
+    ('a fine\n', 'line 1'),
+    ('a |\n', 'a: ""'),
+])
+def test_apply_rejects_a_fault_and_changes_nothing(tmp_path, decisions, match):
+    text = sheet_of(tmp_path)
+    with pytest.raises(SystemExit, match=match) as e:
+        l.apply(text, decisions)
+    assert 'Nothing was changed' in str(e.value)
+
+
+def test_apply_command_leaves_the_sheet_alone_on_a_fault(tmp_path, monkeypatch):
+    sheet = tmp_path / 'sheet.md'
+    sheet.write_text(sheet_of(tmp_path), encoding='utf8')
+    decisions = tmp_path / 'decisions.txt'
+    monkeypatch.setattr(l, 'SHEET', str(sheet))
+    before = sheet.read_text(encoding='utf8')
+    decisions.write_text('a | fine\nb | nope\n', encoding='utf8')
+    monkeypatch.setattr('sys.argv', ['listening.py', 'apply', str(decisions)])
+    with pytest.raises(SystemExit):
+        l.main()
+    assert sheet.read_text(encoding='utf8') == before
+    decisions.write_text('a | fine\n', encoding='utf8')
+    l.main()
+    assert l.rows(sheet.read_text(encoding='utf8'))['a']['verdict'] == 'fine'
