@@ -22,6 +22,14 @@ class ProgressFileTest {
         assertEquals(listOf("progress.json"), names(), "nothing is left beside it")
     }
 
+    @Test fun tellsWhenSomethingWasSaved() {
+        var told = 0
+        val s = storeIn(file, { told++; assertTrue(fs.exists(file), "after the write") }) { 20810 }
+        assertEquals(0, told, "not for opening")
+        s.update { it.copy(welcomed = true) }; s.finish("story:khat")
+        assertEquals(2, told)
+    }
+
     @Test fun aDamagedFileIsKeptBesideTheNewOne() {
         fs.createDirectories(dir)
         listOf("{\"version\":1,\"mem", "not json either").forEachIndexed { i, broken ->

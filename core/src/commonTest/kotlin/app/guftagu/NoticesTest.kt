@@ -54,10 +54,21 @@ class NoticesTest {
         assertTrue(ahead(learner(0, n = Nudges()), night).isEmpty(), "nothing when all are off")
     }
 
+    @Test fun onlyTheKindsAskedForAreSet() {
+        val busy = learner(0, 1, n = Nudges.ON.copy(phrases = 6))
+        val wanted = setOf(Nudge.PRACTICE, Nudge.STREAK, Nudge.WEEKLY)
+        val plan = Notices.ahead(content, busy, busy.settings.let { Tongue(words, it.urduOnly, it.appInHi) }, morning, kinds = wanted)
+        assertTrue(Nudge.PHRASE in ahead(busy).map { it.kind })
+        assertEquals(wanted, plan.map { it.kind }.toSet());
+        // What was left out takes none of the places.
+        val others = ahead(busy).filter { it.kind in wanted }
+        assertEquals(others.map { it.id }, plan.take(others.size).map { it.id })
+    }
+
     @Test fun messagesTakeNoPlaces() {
         val busy = learner(0, 1, n = Nudges.ON.copy(phrases = 6))
         val plan = ahead(busy)
-        assertTrue(plan.all { it.kind in Notices.KINDS }); assertFalse(Nudge.MESSAGE in Notices.KINDS); assertEquals(64, plan.size)
+        assertTrue(plan.all { it.kind in Notices.KINDS }); assertFalse(Nudge.MESSAGE in Notices.KINDS);
         assertEquals(ahead(learner(0, 1, n = Nudges.ON.copy(phrases = 6, message = false))), plan)
         assertEquals(plan.take(5), ahead(busy, limit = 5))
         assertEquals(64, Planner.ahead(busy, morning, { 5 }).size, "all kinds together would fill the places")

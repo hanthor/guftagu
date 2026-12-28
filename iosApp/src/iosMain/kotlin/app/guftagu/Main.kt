@@ -15,27 +15,50 @@ import platform.UIKit.UIApplicationDidEnterBackgroundNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UIKit.UIViewController
 import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
+import platform.darwin.DISPATCH_TIME_NOW
+import platform.darwin.dispatch_after
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
+import platform.darwin.dispatch_get_main_queue
+import platform.darwin.dispatch_time
 
 /** The whole app, for Swift to put on screen. */
 fun mainViewController(): UIViewController = App.run {
     ComposeUIViewController {
-        Practice(words, fonts, asked = null, arrived = {}, nudges = null) { back ->
-            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf), dictionary, listener::withMic, back)
+        Practice(words, fonts, asked = null, arrived = {}, nudges = { RemindersScreen(it, notify) }) { back ->
+            // Leaving a page may be the end of a practice, which is when the phone's permission for reminders is asked, if the learner has chosen any.
+            Env(content, store, speaker, listener, voiceNote, clips, downloads, packs, post, IPhone(packs, shelf, Plans.replans::now), dictionary, listener::withMic, back = { back(); notify.mayAsk() })
         }
     }
 }
 
+/** Plans the reminders again, as iOS allows for a background refresh. Swift calls it when the app has been woken with no screen, so it must not need one. */
+fun refreshReminders() = Plans.replans.now()
+
+/**
+ * What planning reminders needs, apart from [App] so that it alone is made when iOS wakes the app in the background.
+ * The plan is made again when the app opens or comes forward, shortly after practice or settings change, and before the app goes to the background.
+ */
+private object Plans {
+    val language = LanguageFolder { text("assets/${Language.folder()}/$it") }
+    /** The phone's own backup takes this along. */
+    val store: Store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json", saved = { replans.saved() })
+    /** Only the kinds the app can handle when they are tapped. Phrase cards and lines to answer come with their handling (A3.2, A3.3), and a restored backup may have them on. */
+    private val reminders = Reminders(language.content, store, language.words, kinds = setOf(Nudge.PRACTICE, Nudge.STREAK, Nudge.WEEKLY))
+    /** A few seconds' wait lets all that a practice changes, or a run of taps on a setting, be planned once. */
+    val replans = Replans(store, { reminders.replan() }) { block -> dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3_000_000_000L), dispatch_get_main_queue()) { block() } }
+}
+
 /** What lives as long as the app, however often its screens are made. */
 private object App {
-    private val language = LanguageFolder { text("assets/${Language.folder()}/$it") }
+    private val language = Plans.language
     val content get() = language.content
     val words get() = language.words
     val dictionary get() = language.dictionary
     val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
-    /** The phone's own backup takes this along. */
-    val store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json")
+    val store = Plans.store
+    /** Asks for the phone's permission to remind, when it is time. */
+    val notify = Notify(store) { Plans.replans.now() }
     /** Votes on recordings. Nothing is sent until the learner says yes. */
     val post = phonePost(store)
     val packs = phonePacks { id -> runCatching { text("assets/${Language.folder()}/times/$id.txt") }.getOrNull() }
@@ -52,14 +75,20 @@ private object App {
 
     init {
         dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT.toLong(), 0u)) { packs.load(); downloads.load() }
-        on(UIApplicationDidEnterBackgroundNotification) { shelf.leftApp({ speaker.stop(); listener.cancel(); voiceNote.stop() }, clips::stop) }
+        on(UIApplicationDidEnterBackgroundNotification) {
+            // Nothing runs once the app is away, so the last change is planned now.
+            Plans.replans.settle()
+            shelf.leftApp({ speaker.stop(); listener.cancel(); voiceNote.stop() }, clips::stop)
+        }
         on(UIApplicationWillEnterForegroundNotification) {
+            Plans.replans.now()
             // A voice may have been installed while we were away.
             if (speaker.voice == Voice.NONE || speaker.silent) speaker.connect()
             post.go()
             wake()
         }
         post.go()
+        Plans.replans.now()
         // Not before the phone has said what the connection is: until then nothing is fetched.
         network.start(::wake)
     }

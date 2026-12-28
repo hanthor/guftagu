@@ -31,8 +31,8 @@ object Notices {
         }
     }
 
-    /** The notices to come after [now], soonest first. An iPhone keeps at most 64 waiting. */
-    fun ahead(content: Content, store: Store, t: Tongue, now: LocalDateTime, limit: Int = 64): List<Notice> {
+    /** The notices to come after [now], soonest first. An iPhone keeps at most 64 waiting. Only [kinds] are planned; others take none of the places. */
+    fun ahead(content: Content, store: Store, t: Tongue, now: LocalDateTime, limit: Int = 64, kinds: Set<Nudge> = KINDS): List<Notice> {
         val today = now.date.toEpochDays()
         val lists = mutableMapOf<Long, List<Card>>()
         fun waiting(day: Long) = lists.getOrPut(day) { PhraseCards.waiting(content, store, day) }
@@ -42,7 +42,7 @@ object Notices {
             (listOf(today + 1) + store.memory.values.map { it.due }.filter { it > today + 1 }.distinct().sorted()).firstNotNullOfOrNull { day -> waiting(day).size.takeIf { it > 0 }?.let { day to it } }
         }
         fun ready(date: LocalDate): Int { val day = date.toEpochDays(); return if (day == today) waiting(day).size else later?.takeIf { day >= it.first }?.second ?: 0 }
-        return Planner.ahead(store, now, ::ready, limit, KINDS).mapNotNull { (kind, at) ->
+        return Planner.ahead(store, now, ::ready, limit, kinds.intersect(KINDS)).mapNotNull { (kind, at) ->
             val day = at.date.toEpochDays()
             // Moves along through the day, as on Android.
             val card = if (kind == Nudge.PHRASE) waiting(day).let { it.getOrNull(at.hour % maxOf(it.size, 1)) } ?: return@mapNotNull null else null
