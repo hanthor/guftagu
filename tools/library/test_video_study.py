@@ -81,13 +81,27 @@ def test_draft_and_validate_round_trip():
     assert '\n= ' in text
     assert '\n* ' in text
     assert '\n@ ' in text
-    errs = video_study.validate_text(text, allowed_videos={'Rl_7Mc_i5rM'})
+    finished = text.replace('(TODO: English)', 'English')
+    errs = video_study.validate_text(finished, allowed_videos={'Rl_7Mc_i5rM'})
     assert errs == [], f'Draft failed validation: {errs}'
+
+
+def test_validate_rejects_unreviewed_drafts():
+    cues = video_study.parse_srt(SAMPLE_SRT)
+    url = 'https://www.youtube.com/watch?v=Rl_7Mc_i5rM'
+    draft = video_study.draft_block('demo_guide', url, cues, video_study.load_common('ur'))
+    errs = video_study.validate_text(draft)
+    assert any('TODO' in e for e in errs)
+    assert any('name, YYYY-MM-DD' in e for e in errs)
+    base = '# s | https://youtu.be/Rl_7Mc_i5rM | 0:05 | 1:10 | Demo | {}\n* مثال | मिसाल | misaal | An example\n'
+    assert video_study.validate_text(base.format('Tester, 2026-12-25')) == []
+    for who in ('Tester', '2026-12-25', 'Draft — human review needed, 2026-12-25'):
+        assert video_study.validate_text(base.format(who)), who
 
 
 def test_validate_catches_bad_entries():
     base = (
-        '# s | https://youtu.be/Rl_7Mc_i5rM | 0:05 | 1:10 | Demo | Reviewer\n'
+        '# s | https://youtu.be/Rl_7Mc_i5rM | 0:05 | 1:10 | Demo | Reviewer, 2026-12-25\n'
         '? یہ کیا ہے؟ | यह क्या है? | yeh kya hai? | What is this?\n'
         '+ مثال | मिसाल | misaal | An example\n'
         '- کہانی | कहानी | kahaani | A story\n'
