@@ -9,7 +9,7 @@ import platform.UserNotifications.UNNotificationResponse
  * It reads the app's content, progress and settings only when a button is pressed, so it may be made before any of those is ready.
  * [PhraseNotice] saves the mark in [store] before it calls [done], and counts a card only once, also if the learner answered it in the app.
  */
-internal class CardAnswers(
+class CardAnswers(
     private val content: () -> Content,
     private val store: () -> Store,
     private val tongue: () -> Tongue,

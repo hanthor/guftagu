@@ -4,7 +4,6 @@ import kotlin.test.*
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import okio.SYSTEM
-import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSTemporaryDirectory
 import platform.Foundation.NSUUID
 import platform.UserNotifications.UNNotificationContent
@@ -12,7 +11,7 @@ import platform.UserNotifications.UNNotificationRequest
 
 /**
  * A button pressed on a phrase card, as the app's notification delegate handles it. Tests have no app around them, so a stand-in takes the place of the
- * phone's notification centre, and the progress is kept in a file of its own. build.gradle.kts says where the app's files are.
+ * phone's notification centre, and the progress is kept in a file of its own. The content comes from [testFiles], as in PhraseIosTest.
  */
 class CardAnswersTest {
     private class Pretend : PhraseNotice.Shade {
@@ -22,10 +21,8 @@ class CardAnswersTest {
         override fun replace(id: String, next: UNNotificationContent, then: () -> Unit) { replaced += id to next; then() }
     }
 
-    private val app = assertNotNull(NSProcessInfo.processInfo.environment["APP"] as? String, "APP should be the path of app/src/main").toPath()
-    private fun text(name: String) = FileSystem.SYSTEM.read(app / "assets" / Language.folder() / name) { readUtf8() }
-    private val content = Content { text(it) }
-    private val words = Words(text("urdu.txt"))
+    private val content = Content { testFiles.getValue(it) }
+    private val words = Words(testFiles.getValue("urdu.txt"))
     private val folder = NSTemporaryDirectory().toPath() / "guftagu-cards-${NSUUID().UUIDString}"
     private val file = folder / "progress.json"
     private val today = 20810L
