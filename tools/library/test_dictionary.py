@@ -56,7 +56,7 @@ def test_rude_meanings_are_labelled():
 
 def test_own_entries_are_few_and_marked():
     own = [r for r in BOOK.rows if r[3][0][0][0] == '*']
-    assert 0 < len(own) < 340
+    assert len(own) < 340     # none once a fluent speaker has checked them all
 
 
 def test_the_apps_own_texts_are_covered(tmp_path):
@@ -101,3 +101,29 @@ def test_a_mistyped_mark_stops_the_build(tmp_path):
     for row in (['کیش', 'कैश', 'cash', 'cheked'], ['کیش', 'कैश', 'cash', 'checked', 'checked']):
         with pytest.raises(SystemExit):
             d.add_ours([], {}, {**{k: [] for k in ('drop', 'mean', 'not', 'form', 'gap')}, 'loan': [row]})
+
+
+def test_the_review_sheet_shows_two_sentences_from_the_recordings(tmp_path):
+    words = tmp_path / 'words.tsv'
+    words.write_text('# t\nآرڈر\tऑर्डर\t\t*loan#order~ऑर्डर आर्डर~\t\t\n', encoding='utf8')
+    said = ['मेरा आर्डर अभी तक नहीं आया', 'ऑर्डर कर दो ज़रा', 'यह ऑर्डर मेरा नहीं है भाई', 'कुछ और बात']
+    (tmp_path / 'pack').mkdir()
+    (tmp_path / 'pack/clips.txt').write_text(''.join(f'= a.opus | en | اردو {n} | {h}\n' for n, h in enumerate(said)), encoding='utf8')
+    d.export_ours(words, tmp_path / 'sheet.tsv', tmp_path)
+    row = (tmp_path / 'sheet.tsv').read_text(encoding='utf8').splitlines()[-1].split('\t')
+    assert row[4:] == ['', '', 'ऑर्डर कर दो ज़रा / اردو 1', 'मेरा आर्डर अभी तक नहीं आया / اردو 0']
+
+
+def test_an_approved_entry_stays_checked_at_the_next_build(tmp_path, monkeypatch):
+    for name, path in (('words.tsv', FILE), ('dictionary.txt', os.path.join(d.HERE, 'dictionary.txt'))):
+        (tmp_path / name).write_text(open(path, encoding='utf8').read(), encoding='utf8')
+    monkeypatch.setattr(d, 'HERE', str(tmp_path))
+    d.export_ours(tmp_path / 'words.tsv', tmp_path / 'sheet.tsv')
+    sheet = (tmp_path / 'sheet.tsv').read_text(encoding='utf8').splitlines()
+    for i in range(1, len(sheet)):
+        c = sheet[i].split('\t'); c[4] = 'ok'; sheet[i] = '\t'.join(c)
+    (tmp_path / 'sheet.tsv').write_text('\n'.join(sheet) + '\n', encoding='utf8')
+    d.import_ours(tmp_path / 'words.tsv', tmp_path / 'sheet.tsv')
+    assert not any(r[3][0][0][0] == '*' for r in d.Book(tmp_path / 'words.tsv').rows)
+    chosen = d.choices()
+    assert [r for r in chosen['loan'] + chosen['gap'] if r[-1] != 'checked'] == []

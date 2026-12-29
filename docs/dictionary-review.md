@@ -34,4 +34,16 @@ A CSV file with one row for each line marked: the source file, line number, id, 
 - A wrong Urdu spelling of a word in the second part is corrected with a `spell | Urdu | Devanagari` line, using the Devanagari as the sheet shows it.
 - No line in `dictionary.txt` changes the Devanagari of a Wiktionary word. If one is wrong, note it on issue #104.
 
+## The sheet of unchecked entries
+
+[dictionary-ours-review.tsv](dictionary-ours-review.tsv) holds only the entries marked `*`, each with up to 2 sentences from the recordings that say it, where one does. Open it in a spreadsheet, keep it tab-separated, and put `ok` in the status column of each row whose meaning, gender and both spellings are right. Then:
+
+```sh
+python3 tools/library/dictionary.py import-ours app/src/main/assets/languages/ur/dictionary/words.tsv docs/dictionary-ours-review.tsv
+```
+
+This takes the `*` off those entries and adds `| checked` to their lines in `dictionary.txt`, so it lasts through the next build. It applies no corrections: for a row that needs one, fix its line in `dictionary.txt` as above.
+
+To make the sheet again, which clears its status and notes, unpack or download the packs listed in `library/catalog.json` into one folder, then run `python3 tools/library/dictionary.py export-ours app/src/main/assets/languages/ur/dictionary/words.tsv docs/dictionary-ours-review.tsv <folder>`.
+
 The app's marks and meanings change only after `dictionary.py build` is run again with the Wiktionary extracts and the new `words.tsv` is committed. The top of `tools/library/dictionary.py` says how.
