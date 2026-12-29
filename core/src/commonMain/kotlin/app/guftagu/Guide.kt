@@ -11,6 +11,20 @@ enum class Act(val skill: Skill) {
     WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
     TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN),
 }
+/** The three steps of a day, in order: bring back what's fading, take something new in, and use it. */
+enum class Stage { REMEMBER, TAKE_IN, USE }
+val Act.stage: Stage get() = when (this) {
+    Act.RECALL -> Stage.REMEMBER
+    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.STRIP, Act.STORY, Act.SHOW, Act.SHELF -> Stage.TAKE_IN
+    else -> Stage.USE
+}
+/** Kinds that are one format, or one way of using it, and so take turns together. */
+private fun turn(a: Act): String = when (a) {
+    Act.HEAR, Act.AGAIN -> "voices"
+    Act.READ -> "read"
+    Act.PHONEMES, Act.SI, Act.TRACK -> "hear"
+    else -> if (a.stage == Stage.USE) "say" else a.name
+}
 /**
  * Why something is on today's list, by name in the backup: [KIND] what this kind is for; [DUE] cards nearly forgotten; [GAP] days without this skill; [THEME] the theme of the day's recording; [UNIT] the learner's unit;
  * [FAST] fast speech stops them; [HARD] it was too hard before; [NEW] a kind not tried yet; [WHILE] one not done for long; [LIKED] one they nearly always finish; [PICK] a recording, chosen as [Pick] says.
@@ -37,9 +51,11 @@ object Guide {
     /** Days for which something turned down isn't offered again. Cards and reading lessons are back the next day, since each builds on the last. */
     const val COOL = 21
     /** Minutes, until there are days to go by. */
-    const val USUAL = 18
-    /** A day with three things already takes more only if they are worth this much. */
-    private const val WORTH = 2f
+    const val USUAL = 15
+    /** Minutes either side of a learner's usual time that are near enough. */
+    private const val SLACK = 3
+    /** Days unseen after which formats are all equally overdue. */
+    private const val MOST_WAIT = 30L
 
     /** Today's list: the one already made, or else a new one, to be kept with [Store.offer]. What was done stays when the rest is chosen anew. */
     fun today(content: Content, library: List<Clip>, store: Store): Agenda {
@@ -51,9 +67,20 @@ object Guide {
     /** Today's list with something else in place of [item], which isn't offered again for a while. Shorter if nothing else suits. */
     fun swap(content: Content, library: List<Clip>, store: Store, item: Item): Agenda {
         val now = today(content, library, store); store.pass(item.key); val at = now.items.indexOf(item); val rest = now.items - item
-        fun find(only: Act?, not: Act?) = compose(content, library, store, now.sign, rest, only, not).items.firstOrNull { it !in rest }
+        fun find(only: Act?, not: Act?) = compose(content, library, store, now.sign, rest, only, not, item.kind.stage).items.firstOrNull { x -> rest.none { it.key == x.key } }
         val new = if (item.kind == Act.HEAR) find(Act.HEAR, null) else find(null, item.kind) ?: find(item.kind, null)
-        return now.copy(items = if (new == null || at < 0) rest else rest.take(at) + new + rest.drop(at))
+        // "The same theme as what you took in" is no longer true once that has gone.
+        val kept = if (item.kind.stage == Stage.TAKE_IN) rest.map { if (it.cause == Cause.THEME) it.copy(cause = Cause.KIND) else it } else rest
+        return now.copy(items = if (new == null || at < 0) kept else kept.take(at) + new + kept.drop(at))
+    }
+
+    /** Today's list with one more thing at the end, once the rest is done. The same list if nothing else suits. */
+    fun more(content: Content, library: List<Clip>, store: Store): Agenda {
+        val now = today(content, library, store)
+        val step = if (now.items.lastOrNull()?.kind?.stage == Stage.TAKE_IN) Stage.USE else Stage.TAKE_IN
+        fun add(stage: Stage?) = compose(content, library, store, now.sign, now.items, stage = stage, extra = true).items.firstOrNull { it !in now.items }
+        val new = add(step) ?: add(null) ?: return now
+        return now.copy(items = now.items + new)
     }
 
     fun done(content: Content, store: Store, i: Item): Boolean {
@@ -131,7 +158,7 @@ object Guide {
     /** A little chance, the same all day: from 0 to 1. */
     private fun luck(key: String, day: Long) = (((key.hashCode() * 31L + day) * 2654435761L ushr 13) and 1023) / 1023f
 
-    private fun compose(content: Content, library: List<Clip>, store: Store, sign: String, have: List<Item>, only: Act? = null, not: Act? = null): Agenda {
+    private fun compose(content: Content, library: List<Clip>, store: Store, sign: String, have: List<Item>, only: Act? = null, not: Act? = null, stage: Stage? = null, extra: Boolean = false): Agenda {
         val today = store.day(); val set = store.settings; val past = store.past(); val aim = Ladder.aim(content, library, store); val unit = if (set.unit.isNotEmpty()) Course.now(content, library, store) else null
         val listenPhase = set.effectivePhase
         val speakPhase = set.effectiveSpeakPhase
@@ -171,7 +198,10 @@ object Guide {
                 Item(Act.HEAR, "clip:${filteredContent.clip.id}", Cause.PICK, filteredContent.why.name + if (filteredContent.interest.isEmpty()) "" else ":" + filteredContent.interest)
             }
         }
-        val theme = hear?.let { clip(content, library, it) }?.let { Course.theme(content, it) }?.takeIf { it != Course.OTHER }?.let { t -> content.course.find { it.id == t } }
+        /** The theme of something taken in, so that what follows can use it. */
+        fun themeOf(i: Item) = if (i.kind == Act.HEAR || i.kind == Act.AGAIN) clip(content, library, i)?.let { Course.theme(content, it) }?.takeIf { it != Course.OTHER }?.let { t -> content.course.find { it.id == t } }
+            else content.course.find { i.key in it.steps }
+        var theme: CourseUnit? = null
 
         // When each skill and each kind was last practised.
         fun kinds(d: Long, l: DayLog) = l.done.mapNotNull { k ->
@@ -206,7 +236,7 @@ object Guide {
             return Choice(said, score, minutes)
         }
         fun best(kind: Act, keys: List<String>): Choice? = keys.filter { !cool(it) && past[it]?.let { d -> d < today && today - d >= 3 } != false }.map { k ->
-            val on = theme != null && k in theme.steps; val mine = unit != null && k in unit.steps
+            val on = theme?.steps?.contains(k) == true; val mine = unit != null && k in unit.steps
             val local = kind in setOf(Act.CONVERSE, Act.STORY, Act.SHOW) && k !in past &&
                 Curriculum.varietyMatch(k.substringBefore(':'), k.substringAfter(':'), set.place, content.metadata)
             val fid = k.substringAfter(':')
@@ -215,7 +245,7 @@ object Guide {
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
         val out = have.toMutableList(); var time = have.sumOf { minutes(content, library, store, it) }
-        val all = buildList {
+        fun candidates() = buildList {
             // ---- Recall (Phase 2+, or Phase 1 only if prior cards are already due)
             val cards = queue(content, store); val due = cards.count { !it.isNew }
             if (cards.isNotEmpty() && (listenPhase >= 2 || due > 0)) {
@@ -379,8 +409,10 @@ object Guide {
                     add(weigh(Item(Act.SHELF, "shelf"), if (listenPhase >= 5) 1.4f else if (listenPhase == 4) 1.0f else 0.8f))
                 }
             }
-        }.filter { c -> out.none { it.kind == c.item.kind } && c.item.kind != not && (only == null || c.item.kind == only) && !cool(c.item.key) }
-            .sortedByDescending { it.score }.toMutableList()
+        }.filter { c -> out.none { it.kind == c.item.kind } && c.item.kind != not && (only == null || c.item.kind == only) && (stage == null || c.item.kind.stage == stage) && !cool(c.item.key) }
+            .sortedByDescending { it.score }
+        theme = out.firstOrNull { it.kind.stage == Stage.TAKE_IN }?.let(::themeOf)
+        var all = candidates().toMutableList()
 
         // Days 1–7 onboarding ramp (Rule R1): add at most one new activity kind per active day.
         val dayCap = when {
@@ -394,55 +426,62 @@ object Guide {
         fun cost(c: Choice) = when (c.item.kind) { Act.ASK -> 0; Act.RECALL -> minOf(c.minutes, room / 4); Act.SHOW, Act.SHELF -> minOf(c.minutes, 3); else -> c.minutes }
         fun take(c: Choice) { out += c.item; time += cost(c); all.remove(c) }
 
-        if (only != null || not != null) {
-            all.firstOrNull { it.item.kind != Act.RECALL }?.let(::take)
-        } else {
-            if (listenPhase in 1..2) {
-                // Lead with visual/story input; never force HEAR or SPEAK in Phases 1–2.
-                val primaryInput = if (listenPhase == 1 && spec <= 1) listOf(Act.WATCH, Act.BOOK) else listOf(Act.BOOK, Act.WATCH)
-                primaryInput.firstNotNullOfOrNull { kind -> all.find { it.item.kind == kind } }?.let(::take)
-                all.filter { it.item.cause == Cause.ASKED || (it.item.kind == Act.RECALL && it.score > 8) }.forEach {
-                    if (out.size < dayCap) take(it)
-                }
-            } else {
-                val voices = all.find { it.item.kind == Act.VOICES }?.takeIf { luck("voices", today) < 0.5f }
-                all.filter {
-                    (it.item.kind == Act.HEAR && voices == null) || it == voices ||
-                        (it.item.kind == Act.RECALL && it.score > 8) || (it.item.kind == Act.LIFE && it.score > 8) || it.item.cause == Cause.ASKED
-                }.forEach { if (out.size < dayCap) take(it) }
-                if (voices != null) all.removeAll { it.item.kind == Act.HEAR }
-                // Guarantee speaking only when not listenOnly, speakPhase >= 3, and past Day 1.
-                if (!listenOnly && speakPhase >= 3 && activeDays >= 1 && out.size < dayCap && out.none { it.kind.skill == Skill.SPEAK && it.kind != Act.ASK }) {
-                    all.firstOrNull { it.item.kind.skill == Skill.SPEAK && it.item.kind != Act.ASK }?.let(::take)
-                }
+        /** How many days since this format, or this way of using things, was last offered or done. */
+        fun since(k: Act) = Act.entries.filter { turn(it) == turn(k) }
+            .maxOf { maxOf(last[it] ?: 0L, store.tastes[it]?.last ?: 0L) }
+            .let { if (it == 0L) MOST_WAIT else minOf(today - it, MOST_WAIT) }
+        /** How overdue a kind is by itself: what the learner usually does comes round sooner than what they leave. */
+        fun due(k: Act) = maxOf(last[k] ?: 0L, store.tastes[k]?.last ?: 0L)
+            .let { if (it == 0L) MOST_WAIT else minOf(today - it, MOST_WAIT) } * (0.3f + (store.tastes[k] ?: Taste()).share)
+        // Least recently seen goes first. Saying, hearing and reading take turns as wholes, and then the kinds within them; in the Library each format is its own turn.
+        fun next(of: List<Choice>): Choice? = of.filter { c -> out.none { turn(it.kind) == turn(c.item.kind) } }.ifEmpty { of }
+            .maxWithOrNull(compareBy<Choice> { if (it.item.kind.stage == Stage.USE) since(it.item.kind).toFloat() else due(it.item.kind) }.thenBy { if (it.item.kind.stage == Stage.USE) luck(turn(it.item.kind), today) else 0f }.thenBy { due(it.item.kind) }.thenBy { it.score + 2 * luck(turn(it.item.kind) + it.item.kind, today) })
+        /** What can't wait: a second listen asked for today, a story due again. */
+        fun urgent(c: Choice) = c.item.cause == Cause.ASKED || c.item.kind == Act.RETELL || (c.item.kind == Act.LIFE && c.score > 8)
+        fun pick(step: Stage): Choice? {
+            val of = all.filter { it.item.kind.stage == step }
+            of.filter(::urgent).maxByOrNull { it.score }?.let { return it }
+            // Every other day, something on the theme of what was just taken in, where there is such a thing. The other days leave room for what has no theme.
+            if (step == Stage.USE && today % 2 == 0L) theme?.let { th -> next(of.filter { it.item.key in th.steps })?.takeIf { since(it.item.kind) > 1 }?.let { return it } }
+            // In the first levels, pictures come first: a recording or a story isn't forced on a beginner.
+            if (step == Stage.TAKE_IN && listenPhase in 1..2 && first) {
+                val lead = if (listenPhase == 1 && spec <= 1) listOf(Act.WATCH, Act.BOOK) else listOf(Act.BOOK, Act.WATCH)
+                lead.firstNotNullOfOrNull { k -> of.find { it.item.kind == k } }?.let { return it }
             }
-            while (out.size < dayCap) {
-                val c = all.maxByOrNull { c -> c.score - out.count { it.kind.skill == c.item.kind.skill } * 0.6f } ?: break
-                val adjusted = c.score - out.count { it.kind.skill == c.item.kind.skill } * 0.6f
-                if (out.size >= minOf(3, dayCap) && (time + cost(c) > room + 2 || adjusted < WORTH)) { all.remove(c); continue }
-                take(c)
+            return next(of)
+        }
+
+        if (only != null || not != null) {
+            all.firstOrNull()?.takeIf { stage != Stage.REMEMBER }?.let(::take)
+        } else if (extra) {
+            (all.filter(::urgent).maxByOrNull { it.score } ?: next(all.filter { it.item.kind != Act.RECALL }))?.let(::take)
+        } else {
+            // The three steps, one of each. A step with nothing for it is left out.
+            if (out.none { it.kind.stage == Stage.REMEMBER }) all.find { it.item.kind == Act.RECALL }?.let(::take)
+            if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) pick(Stage.TAKE_IN)?.let { c ->
+                take(c); theme = themeOf(c.item)
+                all = candidates().toMutableList()
+            }
+            val pictures = first && listenPhase in 1..2 // Understanding comes first: nothing to use on a beginner's first day.
+            if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < dayCap) pick(Stage.USE)?.let(::take)
+            all.filter(::urgent).forEach { if (out.size < dayCap) take(it) }
+            // Then more of the last two steps, turn about, until it makes about the time this learner gives.
+            var step = Stage.TAKE_IN
+            var missed = 0
+            while (out.size < dayCap && time < room - SLACK && missed < 2) {
+                val c = pick(step)?.takeIf { time + cost(it) <= room + SLACK }
+                if (c == null) missed++ else { take(c); missed = 0 }
+                step = if (step == Stage.TAKE_IN && !pictures) Stage.USE else Stage.TAKE_IN
             }
         }
-        val said = if (out.any { it.kind == Act.HEAR }) out else out.map { if (it.cause == Cause.THEME) it.copy(cause = Cause.KIND) else it }
-        return Agenda(today, sign, order(said))
+        val said = if (theme != null) out else out.map { if (it.cause == Cause.THEME) it.copy(cause = Cause.KIND) else it }
+        return Agenda(today, sign, if (extra || only != null || not != null) said else order(said))
     }
 
     private fun Choice.keep() = Choice(item.copy(cause = Cause.KIND, note = ""), score, minutes)
 
-    /** Session curve: warm-up → peak new input → active output → cool-down / world bridge. */
-    private fun order(l: List<Item>): List<Item> {
-        val rank = listOf(
-            // 1. Warm-up
-            Act.RECALL, Act.TRACK, Act.AGAIN, Act.PHONEMES, Act.READ,
-            // 2. Peak new input
-            Act.WATCH, Act.BOOK, Act.SI, Act.STRIP, Act.HEAR, Act.VOICES, Act.STORY, Act.REAL,
-            // 3. Active use / output
-            Act.MAKE, Act.CONVERSE, Act.TELL, Act.RETELL, Act.SPEAK, Act.LIFE,
-            // 4. Cool-down / world bridge
-            Act.SHELF, Act.SHOW, Act.TOGETHER, Act.ASK,
-        )
-        return l.sortedBy { rank.indexOf(it.kind).let { i -> if (i < 0) rank.size else i } }
-    }
+    /** Remember, then take in, then use. */
+    private fun order(l: List<Item>): List<Item> = l.sortedBy { it.kind.stage }
 
     /** A recording worth a second listen: a hard one that has rested a few days, or, for someone whom speed stops, a fast one they managed. */
     private fun again(content: Content, library: List<Clip>, store: Store, aim: Aim, cool: (String) -> Boolean): Item? {

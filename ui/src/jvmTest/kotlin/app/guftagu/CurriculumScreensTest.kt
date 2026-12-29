@@ -73,9 +73,6 @@ class CurriculumScreensTest {
         tap(content.stories[0].title); assertNoNastaliq("StoryScreen")
         back(); back()
         tab("Today"); tap("Where you are"); assertNoNastaliq("PhaseScreen")
-        tap("Open Phase 3 activities"); assertNoNastaliq("PhaseBuffetScreen P3")
-        tap("Phase 1"); assertNoNastaliq("PhaseBuffetScreen P1")
-        back()
         tap("By theme"); assertNoNastaliq("CourseScreen")
         tap(content.course[0].title); assertNoNastaliq("UnitScreen")
         env.ask(Asked(content.phrases.values.first().line, content.phrases.values.first().line))
@@ -83,29 +80,14 @@ class CurriculumScreensTest {
         assertNoNastaliq("WordPage")
     }
 
-    @Test fun `Today is algorithmically curated and opens the Phase 3 activity buffet`() = runComposeUiTest {
+    @Test fun `Today is three steps under the level it is chosen for`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(3).copy(welcomed = true) }
         show()
         assertTrue(onAllNodesWithText("Unit 1 of 13", substring = true).fetchSemanticsNodes().isEmpty())
-        onNodeWithText("Activities for Phase 3", substring = true).assertExists()
-        tap("Activities for Phase 3")
-        onNodeWithText("Pick anything that fits this phase", substring = true).assertExists()
-        onNodeWithText("New in Phase 3", substring = true).assertExists()
-        onNodeWithText("Keep using from Phases 1–2", substring = true).assertExists()
-        onNodeWithText("Practise with someone", substring = true).assertExists()
-        Phase.entries.forEach { p ->
-            assertTrue(onAllNodesWithText("Phase ${p.number}").fetchSemanticsNodes().isNotEmpty(), "Missing Phase ${p.number} chip")
-        }
-        val bad = Regex("\\b(hours?|fluency|fluent)\\b", RegexOption.IGNORE_CASE)
-        onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
-            node.config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { t ->
-                assertFalse(bad.containsMatchIn(t.text), "Forbidden P1 text on PhaseBuffetScreen: ${t.text}")
-            }
-        }
-        tap("Phase 1")
-        onNodeWithText("Videos for beginners", substring = true).assertExists()
-        assertTrue(onAllNodesWithText("Keep using from Phases", substring = true).fetchSemanticsNodes().isEmpty())
-        assertTrue(onAllNodesWithText("Real voices", substring = true).fetchSemanticsNodes().isEmpty())
+        onNodeWithText("Level 3 of 6", substring = true).assertExists()
+        onNodeWithText("Remember").assertExists()
+        onNodeWithText("Take in").assertExists()
+        assertTrue(onAllNodesWithText("Activities for", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun `PhaseScreen shows all six phases, pin and unpin, listenOnly toggle, and zero hour claims`() = runComposeUiTest {
@@ -114,7 +96,7 @@ class CurriculumScreensTest {
         tap("Where you are")
         Phase.entries.forEach { p ->
             assertTrue(onAllNodesWithText(p.title, substring = true).fetchSemanticsNodes().isNotEmpty(), "Missing title ${p.title}")
-            assertTrue(onAllNodesWithText("Phase ${p.number}: ${p.title}", substring = true).fetchSemanticsNodes().isNotEmpty(), "Missing Phase ${p.number}")
+            assertTrue(onAllNodesWithText("Level ${p.number}: ${p.title}", substring = true).fetchSemanticsNodes().isNotEmpty(), "Missing Level ${p.number}")
         }
         val bad = Regex("\\b(hours?|fluency|fluent)\\b", RegexOption.IGNORE_CASE)
         onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { node ->
@@ -129,7 +111,7 @@ class CurriculumScreensTest {
         assertTrue(store.settings.listenOnly)
 
         // Manual pin & unpin
-        tap("Jump to this phase")
+        tap("Jump to this level")
         assertTrue(store.settings.phasePinned)
         tap("Let the app move you up automatically")
         assertFalse(store.settings.phasePinned)
@@ -145,8 +127,8 @@ class CurriculumScreensTest {
         tap(orderQ); tap("Too easy"); tap("Next")
         val khanaQ = PlacementCheck.clip(content, PlacementCheck.PROBES[2]).questions.first().options[0]
         tap(khanaQ); tap("Too easy"); tap("Next")
-        onNodeWithText("We recommend Phase 4:", substring = true).assertExists()
-        tap("Start at Phase 4")
+        onNodeWithText("We recommend Level 4:", substring = true).assertExists()
+        tap("Start at Level 4")
         assertEquals(4, store.settings.effectivePhase)
         assertTrue(store.settings.placed)
         assertTrue(store.finished.isEmpty())

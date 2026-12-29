@@ -52,7 +52,7 @@ class NavigationTest {
     @Test fun `someone new is welcomed and then comes home`() = runComposeUiTest {
         show()
         assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
         assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 

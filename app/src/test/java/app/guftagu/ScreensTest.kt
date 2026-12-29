@@ -29,7 +29,7 @@ class ScreensTest {
         tap("Next"); shot("welcome-1")
         tap("Next"); shot("welcome-2")
         ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled()
-        tap("Phase 4: Deep life sharing"); tap("Next"); shot("welcome-3")
+        tap("Level 4: Deep life sharing"); tap("Next"); shot("welcome-3")
         tap("Next"); shot("welcome-4")
         tap("No, don't share"); tap("Start") }
 
@@ -298,10 +298,6 @@ class ScreensTest {
 
     @Test fun courseLeadsToday() {
         assertFalse(has("Unit 1 of 13")); shot("today-course")
-        tap("Activities for Phase"); shot("phase-buffet")
-        assertTrue(has("Pick anything that fits this phase"))
-        tap("Phase 1"); assertTrue(has("Videos for beginners")); assertFalse(has("Real voices"))
-        back()
         tap("Where you are"); tap("By theme"); shot("course")
         tap("Come in, sit down"); shot("unit"); assertTrue(has("An unexpected guest")); assertTrue(has("Calling a restaurant"))
         tap("Phrases"); assertTrue(has("Please come in, have a seat.") || has("aaiye")); shot("unit-phrases")
@@ -357,7 +353,7 @@ class ScreensTest {
     @Test fun questionsForPeopleWhoHaveTheApp() {
         ui.runOnUiThread { app.store.update { it.copy(phase = 0, level = 0, newPerDay = 12, placesOff = setOf("Hyderabad")) }; app.store.finish("story:nawab") }; ui.waitForIdle()
         assertTrue(has("Make it yours")); tap("Answer them"); assertFalse("no skipping out of it here", has("Skip the questions")); tap("Mostly Hindi"); tap("Next")
-        tap("Not now"); tap("Next"); tap("Phase 1: Here and now"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games", substring = true) and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
+        tap("Not now"); tap("Next"); tap("Level 1: Here and now"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games", substring = true) and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
         val s = app.store.settings; assertEquals(1, s.effectivePhase); assertEquals(1, s.effectiveSpectrum); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
         assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
         assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("नमस्ते")); shot("today-hindi")
@@ -368,7 +364,7 @@ class ScreensTest {
     @Test fun aDayWithInterruptions() {
         ui.runOnUiThread { for (d in 20806L..20809L) app.store.days[d] = DayLog(reviews = 1, seconds = 900); app.store.memory["e01:L"] = Memory(1.0, 5.0, 20809L, 20810L); app.today = { 20810 } }; ui.activityRule.scenario.recreate(); ui.waitForIdle()   // a day with a story; they come every other day
         tap("Start today's practice"); assertTrue(has("Show meaning")); tap("Show meaning"); tap("Good"); back()
-        assertTrue("back between tasks; some days have four", has("0 of 6 done") || has("0 of 5 done") || has("0 of 4 done")); shot("day"); tap("Something else instead"); assertFalse(has("Recall"))
+        assertTrue("back between tasks; some days have four", has("0 of 6 done") || has("0 of 5 done") || has("0 of 4 done") || has("0 of 3 done")); shot("day"); tap("Something else instead"); assertFalse(has("Recall"))
         val swapped = app.store.offer!!.items.first(); assertNotEquals(Act.RECALL, swapped.kind)
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals("still past recall after turning the phone", swapped, app.store.offer!!.items.first()); tap("Begin"); assertFalse(has("Something else instead")); back()
         // What they turn down goes, something of another kind comes, and it's the same after they come back.

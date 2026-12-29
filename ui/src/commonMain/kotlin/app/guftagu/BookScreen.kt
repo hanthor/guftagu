@@ -121,7 +121,7 @@ import kotlin.random.Random
         val group = all.filter { Curriculum.watchPhase(it, env.content.metadata) == ph }
             .sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
         if (group.isNotEmpty()) {
-            Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Text(tr("Level %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             group.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }
         }
     }

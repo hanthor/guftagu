@@ -194,7 +194,7 @@ val PRACTISE = listOf(
                         { if (spec in Curriculum.showRegister(it.id, env.content.metadata)) 0 else 1 },
                     ))
                 if (group.isNotEmpty()) {
-                    Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+                    Text(tr("Level %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
                     group.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
                 }
             }
