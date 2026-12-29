@@ -33,8 +33,11 @@ class ScreensTest {
         tap("Next"); shot("welcome-4")
         tap("No, don't share"); tap("Start") }
 
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
     private fun tap(text: String) {
-        val node = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst()
+        val tab = text in listOf("Today", "Library", "Practise", "You")
+        val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction())
+        val node = if (tab) all.onLast() else all.onFirst()
         runCatching { node.performScrollTo() }
         node.performClick(); ui.waitForIdle()
     }
@@ -77,7 +80,7 @@ class ScreensTest {
     }
 
     @Test fun conversation() {
-        tap("Library"); tap("Conversations"); shot("library")
+        tap("Practise"); tap("Conversations"); shot("library")
         tap("An unexpected guest"); shot("talk-turn")
         val turns = app.content.dialogues[0].turns
         turns.forEachIndexed { i, t ->
@@ -113,7 +116,7 @@ class ScreensTest {
         tap("Finish"); assertTrue("clip:dar" in app.store.finished)
         assertEquals(Heard(Felt.HARD, 1, 2), app.store.heard["dar"])
         assertTrue("back to the theme, not the start", has("Search by word or title")); back(); assertTrue("back among the themes", has("By theme")); back()
-        tap("Profile"); assertTrue(has("0:19"))
+        tap("You"); assertTrue(has("0:19"))
         tap("Library"); tap("Real voices"); tap("Whole conversations"); tap("Haggling for fish"); tap("Skip ahead"); tap("Answer the questions")
         tap("1,200"); tap("100 rupees"); tap("To come to the shop"); tap("Build it up"); tap("Show me the words"); shot("clip-call")
         assertTrue(has("Fish-seller"))
@@ -137,7 +140,7 @@ class ScreensTest {
         tap("Next place"); assertTrue(has("2 of 2")); assertTrue(has("what came just before")); tap("Show me the words"); assertTrue("the line before as well", has("qaabu rahe") && has("qaabu pa chuka")); shot("stuck-meaning"); tap("On to longer pieces")
         assertTrue(has("The whole recording")); tap("I followed that"); tap("Finish")
         val want = mapOf(Stop.FAST to 1, Stop.MEANING to 1); assertEquals(want, app.store.heard.getValue("dar").stops); assertEquals(want, Store(app.store.export()) {}.heard.getValue("dar").stops)
-        back(); tap("Profile"); assertFalse("too little to tell", has("What stops you"))
+        back(); tap("You"); assertFalse("too little to tell", has("What stops you"))
         app.store.rate("x", Felt.HARD, 1, 2, 1, mapOf(Stop.FAST to 4)); assertEquals(listOf(Stop.FAST to 5, Stop.MEANING to 1), app.store.stops())
         ui.waitForIdle(); ui.onNodeWithText("What stops you in recordings").performScrollTo(); assertTrue(has("Mostly speed")); shot("stuck-progress")
     }
@@ -173,7 +176,7 @@ class ScreensTest {
     }
 
     @Test fun sharingShowsEverythingFirst() {
-        tap("Profile"); assertFalse(has("Share how it's going"))
+        tap("You"); assertFalse(has("Share how it's going"))
         ui.runOnUiThread { app.store.rate("dar", Felt.EASY, 2, 2) }
         tap("Share how it's going"); assertTrue(has("dar easy 2/2 -")); assertNull(org.robolectric.Shadows.shadowOf(app).nextStartedActivity); shotDialog("share")
         ui.onNode(hasText("Share") and hasClickAction()).performClick(); ui.waitForIdle()
@@ -267,26 +270,26 @@ class ScreensTest {
     }
 
     @Test fun learnToReadNastaliq() {
-        tap("Reading"); tap("نستعلیق"); shot("read-nastaliq"); tap("Breath and hamza"); shot("read-nastaliq-letters"); tap("Start reading")
+        tap("Practise"); tap("Learn to read"); tap("نستعلیق"); shot("read-nastaliq"); tap("Breath and hamza"); shot("read-nastaliq-letters"); tap("Start reading")
         assertEquals("3 letters, 16 words and one repeat", 20, readThrough(app.content.lessons.getValue(Script.NASTALIQ)[6], "read-nastaliq"))
         assertTrue(has("with 1 to look at again")); assertTrue("script:6" in app.store.finished); shot("read-nastaliq-end")
         tap("Finish"); assertTrue(has("1 tricky words come first")); tap("Mixed practice"); assertTrue(has("What does this say?"))
     }
 
     @Test fun learnToReadDevanagari() {
-        tap("Reading"); tap("देवनागरी"); shot("read-devanagari"); tap("Short i, long ee"); shot("read-devanagari-letters"); tap("Start reading")
+        tap("Practise"); tap("Learn to read"); tap("देवनागरी"); shot("read-devanagari"); tap("Short i, long ee"); shot("read-devanagari-letters"); tap("Start reading")
         assertEquals("7 letters, 16 words and one repeat", 24, readThrough(app.content.lessons.getValue(Script.DEVANAGARI)[2], "read-devanagari"))
         assertTrue("deva:2" in app.store.finished); tap("Finish")
         tap("All the letters"); tap("ज़"); shot("read-chart")
     }
 
     @Test fun answersComeInTheScriptYouRead() {
-        tap("Reading"); assertTrue(has("Leave both off if you're learning both.")); shot("reads-none")
+        tap("Practise"); tap("Learn to read"); assertTrue(has("Leave both off if you're learning both.")); shot("reads-none")
         ui.onAllNodes(hasText("देवनागरी") and hasClickAction())[1].performClick(); ui.waitForIdle()
         assertTrue(app.store.settings.readsHi)
         tap("Boats and dots"); assertTrue(has("बात")); assertFalse(has("baat")); shot("reads-devanagari-lesson"); tap("Start reading"); tap("Skip writing"); assertFalse(has("naana"))
         ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
-        tap("Profile"); assertTrue(has("Reading lessons are off"))
+        tap("You"); assertTrue(has("Reading lessons are off"))
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction())[1].performScrollTo().performClick(); ui.waitForIdle()
         assertTrue(has("You're learning Nastaliq. Lessons give the answers in Devanagari."))
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("reads-both")
@@ -308,13 +311,13 @@ class ScreensTest {
 
     @Test fun writingModelsFit() {
         for ((script, name, n) in listOf(Triple(Script.NASTALIQ, "نستعلیق", 1), Triple(Script.NASTALIQ, "نستعلیق", 5), Triple(Script.DEVANAGARI, "देवनागरी", 3))) {
-            if (has("Namaste") || has("Aadaab")) tap("Reading"); tap(name); val l = app.content.lessons.getValue(script)[n]; tap("${n + 1}. ${l.title}"); tap("Start reading"); shot("model-$script-$n")
+            if (has("Namaste") || has("Aadaab")) { tap("Practise"); tap("Learn to read") }; tap(name); val l = app.content.lessons.getValue(script)[n]; tap("${n + 1}. ${l.title}"); tap("Start reading"); shot("model-$script-$n")
             ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle()
         }
     }
 
     @Test fun assignmentOutside() {
-        tap("Library"); tap("Out in the world"); shot("shows"); tap("Urdu Bagh"); shot("show"); tap("Open it")
+        tap("Library"); tap("Shows and podcasts"); shot("shows"); tap("Urdu Bagh"); shot("show"); tap("Open it")
         val sent = org.robolectric.Shadows.shadowOf(app).nextStartedActivity
         assertEquals(android.content.Intent.ACTION_VIEW, sent.action); assertEquals(app.content.shows.first { it.id == "urdubagh" }.url, sent.dataString)
         tap("I've listened"); assertTrue(has("Question 1 of 4")); shot("show-question"); repeat(4) { tap("Next") }
@@ -323,7 +326,7 @@ class ScreensTest {
 
     @Test fun readWholeLines() {
         ui.runOnUiThread { app.content.lessons.getValue(Script.DEVANAGARI).take(9).forEach { app.store.finish(it.id) } }
-        tap("Reading"); tap("देवनागरी"); assertTrue(has("Four lines made only of letters")); tap("Read whole lines"); shot("read-line")
+        tap("Practise"); tap("Learn to read"); tap("देवनागरी"); assertTrue(has("Four lines made only of letters")); tap("Read whole lines"); shot("read-line")
         repeat(4) { i ->
             tap("Check")
             if (i == 2) tap("Next line") else { tap("Read it again"); tap("I've read it"); tap("Read it again"); tap("I've read it"); if (i == 3) shot("read-line-open"); tap("Next line") }
@@ -332,12 +335,12 @@ class ScreensTest {
     }
 
     @Test fun speakingAndProgress() {
-        tap("Library"); tap("Speaking"); tap("Describe an ordinary day"); shot("topic")
+        tap("Practise"); tap("Speaking"); tap("Things to talk about"); tap("Describe an ordinary day"); shot("topic")
         repeat(2) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
-        tap("Phrases")
+        tap("Library"); tap("Phrases")
         shot("phrases"); tap("Sher-o-shayari"); shot("deck")
         repeat(2) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
-        tap("Profile"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
+        tap("You"); shot("progress"); tap("karti hoon"); tap("Roman"); tap("देवनागरी"); tap("Urdu")
         assertTrue(app.store.settings.feminine); assertTrue("one script stays on", app.store.settings.showUr)
         assertFalse(app.store.settings.showRo)
         tap("Reminders"); shot("nudges-off"); tap("Turn on the usual set"); assertEquals(Nudges.ON, app.store.settings.nudges); shot("nudges")
@@ -358,7 +361,7 @@ class ScreensTest {
         val s = app.store.settings; assertEquals(1, s.effectivePhase); assertEquals(1, s.effectiveSpectrum); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)
         assertEquals("their own number of phrases stays", 12, s.newPerDay); assertEquals(setOf("Hyderabad"), s.placesOff); assertTrue("story:nawab" in app.store.finished)
         assertFalse(has("Make it yours")); assertFalse(has("Learn to read")); assertTrue(has("नमस्ते")); shot("today-hindi")
-        tap("Profile"); tap("Level, reading, place and interests"); assertTrue(has("Where on the Hindi–Urdu spectrum?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script") || has("Where you are"))
+        tap("You"); tap("Level, reading, place and interests"); assertTrue(has("Where on the Hindi–Urdu spectrum?")); tap("Next"); tap("Yes, a little each day"); back(); back(); tap("Today"); assertTrue(has("Learn to read: Hindi script") || has("Where you are"))
     }
 
     /** Leaving one out, stopping halfway, turning the phone, and carrying on. */
@@ -394,12 +397,12 @@ class ScreensTest {
 
     /** Someone picks Ayodhya, gets its recordings, and then hears it more than other places but not only. */
     @Test fun choosingAPlaceBeforeItsRecordingsAreHere() {
-        offerPlaces(); tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }
+        offerPlaces(); tap("You"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }
         assertTrue(has("Which place do you want to hear most?")); tap("Ayodhya"); assertEquals("Ayodhya", app.store.settings.place)
         assertTrue(has("not on your phone yet")); ui.onNode(hasText("Download ·", substring = true) and hasClickAction()).performScrollTo(); shot("place-pick"); back()
         back(); back(); back(); tap("Today"); assertTrue(has("Voices from Ayodhya"))
         shot("today-place"); tap("Not now"); assertFalse(has("Voices from Ayodhya"))
-        tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download ·"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
+        tap("You"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; tap("Download ·"); ui.waitUntil(5000) { app.packs.installed.size == 1 && !app.downloads.running }; ui.waitForIdle()
         assertFalse(has("not on your phone yet")); assertEquals(listOf("up"), app.packs.installed.map { it.id }); shot("place-here"); repeat(4) { back() }
         // The next days: one from Ayodhya, and why.
         ui.runOnUiThread { app.content.clips.take(3).forEach { app.store.finished["clip:${it.id}"] = 1L }; app.today = { 20004L } }; ui.waitForIdle()
@@ -424,7 +427,7 @@ class ScreensTest {
 
     /** An interest with little to offer says so, and one with nothing isn't offered. */
     @Test fun thinInterestsSaySo() {
-        tap("Profile"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; assertFalse("held back until they're checked", has("Faith and festivals")); tap("Love and marriage")
+        tap("You"); tap("Level, reading, place and interests"); repeat(3) { tap("Next") }; assertFalse("held back until they're checked", has("Faith and festivals")); tap("Love and marriage")
         assertTrue(has("Love and marriage: only")); shot("interest-thin"); tap("Food"); assertFalse(has("Food: only"))
     }
 }

@@ -73,8 +73,8 @@ data class FeedbackNote(
             if (route.isEmpty()) {
                 val home = when (tab) {
                     0 -> "today"
-                    1 -> "reading"
-                    2 -> "library"
+                    1 -> "library"
+                    2 -> "practise"
                     else -> "progress"
                 }
                 return FeedbackTarget("app", home)

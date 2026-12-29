@@ -47,7 +47,8 @@ class LifeTest {
         scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle()
     }
     @After fun close() = scenario.close()
-    private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
+    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
@@ -61,7 +62,7 @@ class LifeTest {
     private fun file(id: Int) = File(app.noBackupFilesDir, "mine/day/$id.m4a")
 
     @Test fun aStoryThreeMonthsLater() {
-        tap("Library"); tap("Speaking"); tap("Three stories from your life"); assertEquals(3, ui.onAllNodesWithText("Not told yet").fetchSemanticsNodes().size); shot("stories")
+        tap("Practise"); tap("Speaking"); tap("Three stories from your life"); assertEquals(3, ui.onAllNodesWithText("Not told yet").fetchSemanticsNodes().size); shot("stories")
         tap("story from your childhood"); shot("tell"); speak("one"); assertEquals("life-child", app.store.told.getValue(1).round); assertTrue(has("In three months you can tell it again")); assertFalse(has("Tell it again")); shot("told")
         back(); assertTrue(has("Tell it again in 90 days")); tap("story from your childhood"); assertTrue("until then it opens what they said", has("Listen back")); back(); back()
         tap("Today"); day++; scenario.recreate(); ui.waitForIdle(); assertFalse("not the next day", has("Say it again")); assertFalse(has("Three months on"))
@@ -71,7 +72,7 @@ class LifeTest {
     }
 
     @Test fun askingSomeone() {
-        tap("Library"); tap("Speaking"); tap("Ask someone about their life"); shot("ask"); tap("ordinary day of yours"); assertTrue(has("phir kya hua?")); assertTrue(has("Ask before you record")); shot("ask-one")
+        tap("Practise"); tap("Speaking"); tap("Ask someone about their life"); shot("ask"); tap("ordinary day of yours"); assertTrue(has("phir kya hua?")); assertTrue(has("Ask before you record")); shot("ask-one")
         tap("I've talked to them"); ui.onNode(hasText("Save it") and hasClickAction()).assertIsNotEnabled()
         ui.onAllNodes(hasSetTextAction())[0].performScrollTo().performTextInput("subah paanch baje uthte hain"); ui.onAllNodes(hasSetTextAction())[1].performScrollTo().performTextInput("unki dukaan"); shot("ask-after"); tap("Save it")
         assertTrue(has("What you learned")); assertTrue(has("You wanted to ask next")); assertTrue(has("unki dukaan")); shot("ask-list"); assertTrue("ask" in app.store.log().done)
@@ -81,7 +82,7 @@ class LifeTest {
 
     @Test fun nothingInEnglish() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; scenario.close(); scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle()
-            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Three stories from your life"); shot("only-stories-$hi"); back(); tap("Ask someone about their life"); shot("only-ask-$hi")
+            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Practise"); tap("Speaking"); shot("only-speaking-$hi"); tap("Three stories from your life"); shot("only-stories-$hi"); back(); tap("Ask someone about their life"); shot("only-ask-$hi")
             Asking.OPENERS[1].second.let { l -> t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap(if (hi) l.hi else l.ur) }; shot("only-one-$hi"); tap("I've talked to them"); shot("only-after-$hi") }
     }
 }

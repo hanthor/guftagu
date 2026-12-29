@@ -317,7 +317,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         } else {
             Greeting(env, "شاباش!", "शाबाश!", 44, Modifier.fillMaxWidth())
             Text(tr("That's today's practice."), style = MaterialTheme.typography.headlineSmall)
-            Quiet("Come back tomorrow, or carry on with anything in the Library.")
+            Quiet("Come back tomorrow, or carry on in the Library or Practise.")
         }
     }
 }
@@ -400,7 +400,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
         if (left.isEmpty()) ShelfEntry(env, open)
         Entry(tr("Activities for Phase %d", curPhase.number), null, tr(curPhase.summary), false) { open("buffet:${curPhase.number}") }
-        Quiet("Want more? Everything is in the Library.")
+        Quiet("Want more? Take something in from the Library, or try it in Practise.")
     }
 }
 
@@ -490,7 +490,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     val open = env.phone.opener { json -> if (json != null) pending = json else message = "Couldn't open that file." }
     Box(modifier.fillMaxSize()) {
     Tab(Modifier.fillMaxSize()) {
-        Text(tr("Profile"), style = MaterialTheme.typography.headlineMedium)
+        Text(tr("You"), style = MaterialTheme.typography.headlineMedium)
         val month = (s.day() - 29..s.day()).map { s.log(it) }
         val reviews = month.sumOf { it.reviews }
         Panel {
