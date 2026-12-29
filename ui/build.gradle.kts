@@ -74,4 +74,4 @@ tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach {
 tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn("jvmTest") }
 
 // So that the check on every push, which comes here from :core's tests, goes through the real app as well.
-tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(":iosApp:iosUiTest") }
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { finalizedBy(":iosApp:iosSimulatorArm64Test", ":iosApp:iosUiTest") }

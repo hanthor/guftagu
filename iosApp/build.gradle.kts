@@ -19,7 +19,17 @@ kotlin {
         jvmTest.dependencies {
             implementation(kotlin("test-junit"))
         }
+        iosTest.dependencies {
+            implementation(kotlin("test"))
+        }
     }
+}
+// Where the content is. A simulator passes on only what begins with SIMCTL_CHILD_, without that beginning.
+tasks.withType<org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest>().configureEach {
+    val app = rootProject.file("app/src/main")
+    inputs.files(rootProject.fileTree("app/src/main/assets")).withPathSensitivity(PathSensitivity.RELATIVE)
+    environment("SIMCTL_CHILD_APP", app.path)
+    testLogging.exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 }
 tasks.named<Test>("jvmTest") {
     val plist = file("iosApp/Info.plist")
@@ -34,11 +44,15 @@ tasks.named<Test>("jvmTest") {
 }
 
 // The app's framework is linked, and its UI tests run, after :core's tests have freed their simulator. Neither after those failed, so that the log ends with why.
-tasks.matching { it.name == "linkDebugFrameworkIosSimulatorArm64" || it.name == "iosUiTest" }.configureEach {
+tasks.matching { it.name == "linkDebugFrameworkIosSimulatorArm64" || it.name == "iosSimulatorArm64Test" || it.name == "iosUiTest" }.configureEach {
     mustRunAfter(":core:iosSimulatorShutdown")
     val graph = gradle.taskGraph
     onlyIf("The core tests didn't fail") { graph.allTasks.none { it.path == ":core:iosSimulatorArm64Test" && it.state.failure != null } }
 }
+
+// What the app does with its notifications, in a test of its own. After the :ui tests, which free their simulator before the app's UI tests need one.
+tasks.matching { it.name == "iosSimulatorArm64Test" }.configureEach { mustRunAfter(":ui:iosSimulatorArm64Test") }
+tasks.matching { it.name == "iosUiTest" }.configureEach { mustRunAfter("iosSimulatorArm64Test") }
 
 // The real app's UI tests (iosAppUITests), on a simulator. The check on every push gets them after the :ui tests; see ui/build.gradle.kts.
 tasks.register<Exec>("iosUiTest") {

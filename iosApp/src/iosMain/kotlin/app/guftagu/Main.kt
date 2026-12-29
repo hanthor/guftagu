@@ -14,9 +14,14 @@ import platform.Foundation.*
 import platform.UIKit.UIApplicationDidEnterBackgroundNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UIKit.UIViewController
+import platform.UserNotifications.UNNotificationResponse
+import platform.UserNotifications.UNUserNotificationCenter
+import platform.UserNotifications.UNUserNotificationCenterDelegateProtocol
 import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
+import platform.darwin.NSObject
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
+import platform.darwin.dispatch_get_main_queue
 
 /** The whole app, for Swift to put on screen. */
 fun mainViewController(): UIViewController = App.run {
@@ -27,12 +32,34 @@ fun mainViewController(): UIViewController = App.run {
     }
 }
 
+/**
+ * Makes the app hear what the learner presses in a notification. Swift calls it before the app has finished launching, so that it also runs when
+ * iOS starts the app in the background to deliver a button press, with no screen. Calling it again changes nothing.
+ */
+fun setUpNotifications() {
+    if (notices != null) return
+    notices = Notices().also { UNUserNotificationCenter.currentNotificationCenter().delegate = it }
+}
+
+/** The phone keeps its delegate only weakly, so the app holds it. It is the only one: whatever else the notifications need plugs in here. */
+private var notices: Notices? = null
+
+private class Notices : NSObject(), UNUserNotificationCenterDelegateProtocol {
+    private val cards = CardAnswers({ App.content }, { App.store }, { App.store.settings.let { Tongue(App.words, it.urduOnly, it.appInHi, it.hindiFirst) } }, { App.pictures.attachment(it) })
+
+    override fun userNotificationCenter(center: UNUserNotificationCenter, didReceiveNotificationResponse: UNNotificationResponse, withCompletionHandler: () -> Unit) {
+        dispatch_async(dispatch_get_main_queue()) { cards.answered(didReceiveNotificationResponse, withCompletionHandler) }
+    }
+}
+
 /** What lives as long as the app, however often its screens are made. */
 private object App {
     private val language = LanguageFolder { text("assets/${Language.folder()}/$it") }
     val content get() = language.content
     val words get() = language.words
     val dictionary get() = language.dictionary
+    /** Draws the lines of phrase cards. Made when the first one is needed. */
+    val pictures by lazy { PhrasePicture(bundled("noto_nastaliq.ttf")) }
     val fonts = Fonts(FontFamily(font("noto_nastaliq")), FontFamily(font("mukta"), font("mukta_bold", FontWeight.Bold)))
     /** The phone's own backup takes this along. */
     val store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json")

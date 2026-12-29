@@ -110,10 +110,10 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
+- **In the app now:** the notification delegate. `PhoneApp.swift` calls `setUpNotifications()` in `willFinishLaunchingWithOptions`, so it also runs when iOS starts the app in the background to deliver a button press. The delegate passes the press to `PhraseNotice.answered`, and the mark is saved before the phone's completion handler is called. It is the app's only notification delegate; A3.3 and A3.1 plug into it. `CardAnswersTest` checks that a mark counts once and is on disk, and that a second mark or a card already answered in the app changes nothing. It runs with `:core:iosSimulatorArm64Test`, as the other iPhone tests do.
 - **Still to do,** once the iPhone app plans its notifications (A3.1):
-  - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures.
-  - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
-  - Try it all in the running app.
+  - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures, and call `replan()` after a mark.
+  - Try it all in the running app. **Pressing a button on a real notification hasn't been tried on an iPhone or a simulator.**
 
 **A3.3 A line to answer.** *Size M*
 - As a learner, I can type a reply in the notification and see a good answer.
