@@ -8,7 +8,12 @@ data class Line(val ur: String, val hi: String, val ro: String, val en: String, 
     private companion object { val GENDERED = Regex("\\{([^/}]*)/([^}]*)\\}") }
 }
 
-data class Phrase(val id: String, val deck: String, val line: Line)
+data class Phrase(val id: String, val deck: String, val line: Line) {
+    private var ranked: Pair<Map<String, Int>, Int>? = null
+    /** The place in [common] of its rarest word, as said to a man. Kept, since splitting text into words is slow on an iPhone. */
+    internal fun maxRank(common: Map<String, Int>): Int = ranked?.takeIf { it.first === common }?.second
+        ?: (common.scored(line.forSpeaker(false)).maxOfOrNull { it.second } ?: 0).also { ranked = common to it }
+}
 data class Deck(val id: String, val title: String, val ur: String, val sub: String, val phrases: List<Phrase>)
 data class Reply(val quality: Char, val line: Line)
 data class Turn(val partner: Line, val goal: String, val replies: List<Reply>) {
@@ -19,8 +24,10 @@ data class Dialogue(val id: String, val title: String, val ur: String, val sub: 
 data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
                  val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>, /** Whose story it is, or null for the app's own. */ val credit: Credit? = null) {
-    /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
-    fun load(common: Map<String, Int>) = lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }
+    private var loaded: Pair<Map<String, Int>, Int>? = null
+    /** How much there is to take in: its words, with every different one that isn't common counted four times more. Kept, as [Phrase.maxRank] is. */
+    fun load(common: Map<String, Int>): Int = loaded?.takeIf { it.first === common }?.second
+        ?: lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }.also { loaded = common to it }
 }
 /** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual.
  * An [old] tale belongs to nobody: we tell it in our own words, and only its drawing, by [cover], comes from the book at [url]. */

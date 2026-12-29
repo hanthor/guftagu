@@ -69,22 +69,20 @@ object Curriculum {
     }
 
     /** Max word rank in common.txt for the masculine form of a phrase. */
-    fun phraseMaxRank(phrase: Phrase, common: Map<String, Int>): Int =
-        common.scored(phrase.line.forSpeaker(false)).maxOfOrNull { it.second } ?: 0
+    fun phraseMaxRank(phrase: Phrase, common: Map<String, Int>): Int = phrase.maxRank(common)
 
     /** Phase 2–5 placement for phrases (Phase 1 has no phrase decks on Today). */
     fun phrasePhase(phrase: Phrase, common: Map<String, Int>, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         if (phrase.deck in DIALOGUE_IDS) return dialoguePhase(phrase.deck, meta)
         meta.of("deck", phrase.deck)?.let { if (it.phase in 1..6) return it.phase }
-        val maxRank = phraseMaxRank(phrase, common)
         return when (phrase.deck) {
             "register", "poetry", "hindi_register", "dohe" -> 5
             "survival", "daily", "kitchen", "shopping", "travel", "health_care" -> 2
             "work_tech", "storytelling", "verbs_flow", "fillers", "family_life", "pak_daily", "hindi_daily" -> 3
             "society" -> 4
-            "tehzeeb", "shishtachar", "opinion" -> if (maxRank < 1500) 3 else 4
+            "tehzeeb", "shishtachar", "opinion" -> if (phraseMaxRank(phrase, common) < 1500) 3 else 4
             "idioms" -> 4
-            "shehar", "connect", "grammar", "feelings" -> if (maxRank < 1000) 2 else 3
+            "shehar", "connect", "grammar", "feelings" -> if (phraseMaxRank(phrase, common) < 1000) 2 else 3
             else -> 3
         }
     }
