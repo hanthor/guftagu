@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -26,7 +28,8 @@ kotlin {
         binaries.executable()
     }
     iosArm64()
-    iosSimulatorArm64()
+    // Only the tests are optimised: unoptimised, they run so slowly on a simulator that the check on every push runs out of time.
+    iosSimulatorArm64 { binaries.getTest(NativeBuildType.DEBUG).optimized = true }
     // What both phones share but a browser can't do, such as unpacking downloads, goes in phoneMain.
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate { common { group("phone") { withJvm(); group("ios") { withIos() } } } }
