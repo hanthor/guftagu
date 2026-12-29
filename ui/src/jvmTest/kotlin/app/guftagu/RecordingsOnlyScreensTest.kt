@@ -68,16 +68,17 @@ class RecordingsOnlyScreensTest {
 
     @Test fun `every tab opens, and shows nothing that needs a course`() = runComposeUiTest {
         open()
-        absent("Reading", "Where you are", "Activities for Phase", "Practise with someone", "Start today's practice", "Aadaab", "voice yet")
+        absent("Learn to read", "Where you are", "Activities for Phase", "Practise with someone", "Start today's practice", "Aadaab", "voice yet")
         onNodeWithText("Test recording").assertExists()
         tap("Library")
-        onNodeWithText("Real voices").assertExists(); onNodeWithText("My words").assertExists(); onNodeWithText("Next for you").assertExists()
-        absent("Conversations", "Stories", "Speaking", "Phrases", "Out in the world", "stories")
+        onNodeWithText("Real voices").assertExists(); onNodeWithText("Next for you").assertExists()
+        absent("Conversations", "Stories", "Speaking", "Phrases", "Shows and podcasts", "stories")
         tap("Real voices")
         onNodeWithText("All recordings").assertExists()
         absent("By theme", "One question, several voices")
         tap("All recordings"); onNodeWithText("Test recording").assertExists(); back()
-        tap("Profile")
+        tap("Practise"); onNodeWithText("My words").assertExists(); absent("Conversations", "Speaking", "Learn to read", "Together")
+        tap("You")
         onNodeWithText("Days in a row").assertExists()
         absent("Phrases met", "A teacher who speaks", "I can already read", "Level, reading", "Reminders", "Hindi first", "Pratham")
     }
@@ -85,7 +86,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `a level chosen from Progress takes the place of a stored phase`() = runComposeUiTest {
         store.update { it.withPhase(6) }
         open()
-        tap("Profile"); tap("Level"); tap("Just starting")
+        tap("You"); tap("Level"); tap("Just starting")
         assertEquals(1, store.settings.effectivePhase)
     }
 
@@ -96,7 +97,7 @@ class RecordingsOnlyScreensTest {
         tap("Just starting")
         assertEquals(1, store.settings.level); assertEquals(4, store.settings.newPerDay)
         back(); absent("How well do you speak now?")
-        tap("Profile"); tap("Level"); tap("Getting by")
+        tap("You"); tap("Level"); tap("Getting by")
         assertEquals(2, store.settings.level); assertEquals(8, store.settings.newPerDay)
         back(); onNodeWithText("Getting by").assertExists()
     }
@@ -104,7 +105,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `a place is asked next to the level where downloads offer towns`() = runComposeUiTest {
         downloads = object : Downloading by NoDownloads { override val towns = listOf("Test Town" to 3) }
         open()
-        tap("Profile"); tap("Level and place")
+        tap("You"); tap("Level and place")
         onNodeWithText("Which place do you want to hear most?").assertExists()
         tap("Test Town")
         assertEquals("Test Town", store.settings.place)
@@ -112,7 +113,7 @@ class RecordingsOnlyScreensTest {
 
     @Test fun `Progress shows the language's own credits, with their links`() = runComposeUiTest {
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("About the recordings").assertExists()
         onNodeWithText("Test data: made-up recordings credit.").assertExists()
         onNodeWithText("Test data: made-up word help credit.").assertExists()
@@ -125,21 +126,21 @@ class RecordingsOnlyScreensTest {
     @Test fun `a language without credit lines shows none, and no one else's`() = runComposeUiTest {
         credited = false
         open()
-        tap("Profile")
+        tap("You")
         absent("About the recordings", "made-up", "IndicVoices", "StoryWeaver", "Global Storybooks")
     }
 
     @Test fun `No English hides the credits`() = runComposeUiTest {
         store.update { it.copy(urduOnly = true) }
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("Credits and licences appear here in English", substring = true).assertExists()
         absent("made-up", "IndicVoices")
     }
 
     @Test fun `settings name the Bengali voice and how to get one`() = runComposeUiTest {
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("No Bengali voice installed.").assertExists()
         onNodeWithText("No Bengali voice yet").assertExists()
         onNodeWithText("Install the Bengali voice", substring = true).assertExists()
@@ -149,7 +150,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `settings say when the Bengali voice is in use`() = runComposeUiTest {
         speaker = object : Speaking by Mute { override val voice = Voice.BENGALI; override val available = true }
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("Using the phone's Bengali voice.").assertExists()
         absent("Urdu or Hindi", "Urdu voice", "Hindi voice", "voice yet")
     }
@@ -160,7 +161,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `settings offer help when the Bengali voice did not play`() = runComposeUiTest {
         speaker = unplayed
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("The voice isn't ready").assertExists()
         onNodeWithText("Install the Bengali voice", substring = true).assertExists()
         onNodeWithText("Check again").assertExists()
@@ -200,7 +201,7 @@ class RecordingsOnlyScreensTest {
         tap("Recall"); tap("Show meaning"); tap("Good")
         assertEquals(1, store.log().reviews)
         onNodeWithText("That's all for now").assertExists()
-        tap("Back to today"); tap("Library"); tap("My words"); tap("porikkha")
+        tap("Back to today"); tap("Practise"); tap("My words"); tap("porikkha")
         onNodeWithText("A word you kept").assertExists()
     }
 
@@ -238,10 +239,10 @@ class RecordingsOnlyScreensTest {
         store.rate("t1", Felt.HARD, 0, 0, stops = mapOf(Stop.WORD to 6))
         repeat(40) { store.words["لفظ${2500 + it}"] = Known(-4f, 1, day) }
         open()
-        tap("Library"); tap("My words")
+        tap("Practise"); tap("My words")
         onNodeWithText("Press and hold any word", substring = true).assertExists()
         absent("story", "phrase")
-        back(); tap("Profile")
+        back(); tap("You")
         onNodeWithText("Mostly new words", substring = true).assertExists()
         onNodeWithText("Learning now").assertExists()
         onNodeWithText("New words a day").assertExists()
@@ -251,7 +252,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `advice about unclear meaning does not send to what is hidden`() = runComposeUiTest {
         store.rate("t1", Felt.HARD, 0, 0, stops = mapOf(Stop.MEANING to 6))
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("Mostly the meaning", substring = true).assertExists()
         absent("Several voices")
     }
@@ -259,7 +260,7 @@ class RecordingsOnlyScreensTest {
     @Test fun `No English can still be turned off where a backup left it on`() = runComposeUiTest {
         store.update { it.copy(urduOnly = true) }
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("No English").assertExists()
     }
 
@@ -364,7 +365,7 @@ class RecordingsOnlyScreensTest {
         back(); tap("Library"); tap("Search")
         onNode(hasSetTextAction()).performTextInput("পরীক্ষা"); waitForIdle()
         onNode(hasText("পরীক্ষা") and hasClickAction() and hasSetTextAction().not()).performClick(); waitForIdle()
-        tap("Keep this word"); back(); back(); tap("My words")
+        tap("Keep this word"); back(); back(); tap("Practise"); tap("My words")
         onNodeWithText("পরীক্ষা").assertExists()
     }
 
@@ -375,7 +376,7 @@ class RecordingsOnlyScreensTest {
         store.words[learnt] = Known(-4f, 1, day)
         repeat(40) { store.words["لفظ${2501 + it}"] = Known(-4f, 1, day) }
         open()
-        tap("Profile")
+        tap("You")
         onNodeWithText("Learning now").assertExists()
         onNode(hasText("ছোট") and hasClickAction()).assertExists()
     }

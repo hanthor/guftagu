@@ -31,79 +31,135 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 
-/** The learner's own words, as a part of the Library. */
+/** The learner's own words, as a part of Practise. */
 const val MINE = "words"
-/** A part of the Library: its drawing has the same name as its [id]. */
-private class Room(val id: String, val title: String, val sub: String)
-/** The first stands across the whole page. */
-private val ROOMS = listOf(
-    Room("voices", "Real voices", ""), Room("talks", "Conversations", "You take one side"), Room("stories", "Stories", "To hear and to read"), Room("speaking", "Speaking", "Tell it in your own words"),
-    Room("phrases", "Phrases", "Ready to use, by subject"), Room(MINE, "My words", ""), Room("world", "Out in the world", "Shows and videos"),
+
+/** One tile, leading to a part with the same [id], or to a page of its own if [route] is set. */
+class Room(val id: String, val title: String, val picture: String, val route: String? = null)
+
+/**
+ * Everything there is has one home here: what to take in is in the Library, and what to do is in Practise.
+ * A new kind of content or activity joins one of these, or a part of one, rather than getting a way in of its own.
+ */
+val LIBRARY = listOf(
+    Room("voices", "Real voices", "voices"), Room("films", "Videos", "world"), Room("books", "Picture books", "rain"), Room("strips", "Everyday scenes", "bazaar", "strips"),
+    Room("stories", "Stories", "stories"), Room("world", "Shows and podcasts", "city"), Room("phrases", "Phrases", "phrases"), Room("dictionary", "Dictionary", "language", "look"),
+)
+val PRACTISE = listOf(
+    Room(MINE, "My words", "words"), Room("talks", "Conversations", "talks"), Room("speaking", "Speaking", "speaking"),
+    Room("reading", "Learn to read", "poetry"), Room("ear", "By ear", "calls"), Room("together", "Together", "friends"),
 )
 
-/** The way in to everything there is, all in sight at once, or the part of it that is open. */
-@OptIn(ExperimentalComposeUiApi::class)
+/** The way in to everything to take in, or the part of it that is open. */
 @Composable fun Library(env: Env, modifier: Modifier, open: (String) -> Unit) {
     Teach(env, "library")
-    // The front page keeps its place while a part is open.
+    Parted(env, modifier, open) { LibraryFront(env, modifier, open) }
+}
+
+/** The way in to everything to do, or the part of it that is open. */
+@Composable fun Practise(env: Env, modifier: Modifier, open: (String) -> Unit) = Parted(env, modifier, open) { PractiseFront(env, modifier, open) }
+
+/** A front page, or the part opened from it. The front page keeps its place while a part is open. */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable private fun Parted(env: Env, modifier: Modifier, open: (String) -> Unit, front: @Composable () -> Unit) {
     val held = rememberSaveableStateHolder()
     held.SaveableStateProvider(env.part ?: "") {
         env.part?.let { id ->
             val leave = { env.part = null; held.removeState(id) }
             BackHandler { leave() }
             Box(modifier) { PartScreen(env, id, open, leave) }
-        } ?: Front(env, modifier, open)
+        } ?: front()
     }
 }
 
-@Composable private fun Front(env: Env, modifier: Modifier, open: (String) -> Unit) {
+@Composable private fun Rooms(env: Env, rooms: List<Room>, open: (String) -> Unit, sub: @Composable (Room) -> String) = Tiles(rooms) { r, m ->
+    Tile(env, r.picture, r.title, null, sub(r), false, m, 1.75f) { r.route?.let(open) ?: run { env.part = r.id } }
+}
+
+@Composable private fun LibraryFront(env: Env, modifier: Modifier, open: (String) -> Unit) {
     Column(modifier) {
         SearchBar(if (env.course) "Search words, voices and stories" else "Search by word or title") { open("look") }
         Tab(Modifier) {
             if (env.downloads.running) DownloadBar(env, open)
             val library = env.library
             val built = env.clipsBuiltIn
-            val wide = ROOMS[0]
-            Wide(env, wide.id, wide.title, count(built.size + library.size), false) { env.part = wide.id }
-            Tiles(ROOMS.drop(1).filter { env.course || it.id == MINE }) { p, m ->
-                Tile(env, p.id, p.title, null, if (p.id != MINE) tr(p.sub) else if (env.store.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", env.store.kept.size), false, m, 1.75f) { env.part = p.id }
+            val c = env.content
+            // Without a course there are only recordings, and the search above.
+            Rooms(env, LIBRARY.filter { env.course || it.id == "voices" }, open) { r ->
+                when (r.id) {
+                    "voices" -> count(built.size + library.size)
+                    "films" -> tr("Videos: %d", c.watch.size + c.silentVideos.size)
+                    "books" -> tr("Books: %d", c.books.size)
+                    "strips" -> tr("Scenes: %d", c.strips.size)
+                    "stories" -> tr("Stories: %d", c.allStories.size)
+                    "world" -> tr("Shows: %d", c.shows.size)
+                    "phrases" -> tr("Phrases: %d", c.decks.sumOf { it.phrases.size })
+                    else -> tr("Look up any word")
+                }
             }
-            if (env.course) Entry("By theme", null, tr("%d everyday themes to explore anytime", env.content.course.size), false, Pic(env, "welcome")) { open("course") }
-            val aim = env.aim
-            rememberUpNext(env, library, built, aim).firstOrNull()?.let {
-                Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-                Voice(env, it, open, aim, pictured = true)
+            if (env.course) Entry("By theme", null, tr("%d everyday themes to explore anytime", c.course.size), false, Pic(env, "welcome")) { open("course") }
+            else {
+                val aim = env.aim
+                rememberUpNext(env, library, built, aim).firstOrNull()?.let {
+                    Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+                    Voice(env, it, open, aim, pictured = true)
+                }
             }
         }
     }
 }
 
-/** One part of the Library, by its id. */
-@Composable fun PartScreen(env: Env, id: String, open: (String) -> Unit, back: () -> Unit) = Page(ROOMS.first { it.id == id }.title, env, back = back) {
+@Composable private fun PractiseFront(env: Env, modifier: Modifier, open: (String) -> Unit) = Tab(modifier) {
     val s = env.store
+    Text(tr("Practise"), style = MaterialTheme.typography.headlineMedium)
+    // Recall always has its place here, whether or not Today asks for it.
+    val queue = Guide.queue(env.content, s); val new = queue.count { it.isNew }
+    if (env.course || queue.isNotEmpty()) Entry("Recall", null, when { queue.isEmpty() -> tr("Nothing is due"); queue.size == new -> tr("%d phrases to meet", new); else -> tr("%d to review, %d new", queue.size - new, new) }, false) { open("review") }
+    Rooms(env, PRACTISE.filter { env.course || it.id == MINE }, open) { r ->
+        when (r.id) {
+            MINE -> if (s.kept.isEmpty()) tr("The ones you keep") else tr("Kept: %d", s.kept.size)
+            "talks" -> tr("You take one side")
+            "speaking" -> tr("Tell it in your own words")
+            "reading" -> tr("A few letters at a time")
+            "ear" -> tr("Listen closely, then choose")
+            else -> tr("With somebody beside you")
+        }
+    }
+}
+
+/** One part of the Library or of Practise, by its id. */
+@Composable fun PartScreen(env: Env, id: String, open: (String) -> Unit, back: () -> Unit) = Page((LIBRARY + PRACTISE).first { it.id == id }.title, env, back = back) {
+    val s = env.store
+    @Composable fun heading(text: String) = Text(tr(text), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     when (id) {
         "voices" -> Voices(env, open)
         MINE -> MyWords(env, open)
         "talks" -> Tiles(env.content.dialogues) { d, m -> "talk:${d.id}".let { Tile(env, Art.of(it), d.title, d.ur, tr(d.sub), it in s.finished, m) { open(it) } } }
         "speaking" -> {
             TellCard(env, open)
-            Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
-            BarrierEntry(env, open)
+            heading("Step by step")
+            Entry("Routines", null, tr("Do it, say it, then teach it"), false, Pic(env, "chai")) { open("routines") }
+            heading("In your own words")
+            Entry("Things to talk about", null, tr("A question, and your own answer"), false, Pic(env, "speaking")) { open("things") }
             Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
             SketchEntry(env, open)
             Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
             InterviewsEntry(env, open)
+            if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false, Pic(env, "voices")) { open("rounds") }
+            heading("From real phone calls")
             RealEntries(env, open)
-            MakeEntry(env, open)
-            Text(tr("Things to talk about"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-            Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
-            env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in s.finished, Pic(env, Art.of("topic:$i"))) { open("topic:$i") } }
+            SprintsEntry(env, open)
         }
+        "reading" -> ReadingLessons(env, open)
+        "ear" -> { PhonemesEntry(env, open); StructuredInputEntry(env, open) }
+        "together" -> {
+            Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
+            BarrierEntry(env, open)
+            Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
+        }
+        "books" -> Books(env, open)
         "stories" -> {
             @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
-            // Beginners need them first; the others still find them at the end.
-            val early = s.settings.effectivePhase <= 2
-            if (early) { Books(env, open); StripsEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open); Text(tr("Short stories"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge) }
             shelf(env.content.stories) { tr(it.sub) }
             if (env.content.bridge.isNotEmpty()) {
                 Text(tr("Familiar stories (Phase 3A)"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
@@ -116,21 +172,21 @@ private val ROOMS = listOf(
             Text(tr("Old tales, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Quiet("From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.")
             shelf(env.content.fables) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
-            if (!early) { Books(env, open); StripsEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
         }
         "phrases" -> Tiles(env.content.decks) { d, m ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
             Tile(env, Art.of("deck:${d.id}"), d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size, m) { open("deck:${d.id}") }
         }
-        "world" -> {
-            val spec = s.settings.effectiveSpectrum
-            Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+        "films" -> {
             WatchEntry(env, open)
             SilentVideosEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
-            SprintsEntry(env, open)
+        }
+        "world" -> {
+            val spec = s.settings.effectiveSpectrum
+            Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
             val place = s.settings.place
-            listOf(4, 5, 6).forEach { ph ->
+            (1..6).forEach { ph ->
                 val p = Phase.of(ph)
                 val group = env.content.shows.filter { Curriculum.showPhase(it.id, env.content.metadata) == ph }
                     .sortedWith(compareBy(

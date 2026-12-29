@@ -56,7 +56,7 @@ class StoreShots {
         tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); shot(3, "questions"); tap("Trees")
         tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); shot(4, "read"); back(); back(); back()
         tap("Conversations"); tap("An unexpected guest"); tap("Show replies"); shot(5, "talk"); back(); back()
-        tap("Reading"); shot(6, "reading"); tap("Today")
+        tap("Practise"); tap("Learn to read"); shot(6, "reading"); tap("Today")
         tap("Where you are"); shot(7, "phase")
     }
 }

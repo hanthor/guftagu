@@ -46,12 +46,11 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     if (nastaliq) Urdu(text, 20, modifier) else Text(text, modifier, style = MaterialTheme.typography.bodyLarge)
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun ReadingTab(env: Env, modifier: Modifier, open: (String) -> Unit) = Tab(modifier) {
+@Composable fun ReadingLessons(env: Env, open: (String) -> Unit) {
     val s = env.store
     val script = env.script
     Teach(env, "reading")
     val lessons = env.content.lessons.getValue(script)
-    Text(tr("Learn to read"), style = MaterialTheme.typography.headlineMedium)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         Script.entries.forEachIndexed { i, x -> SegmentedButton(script == x, { env.script = x }, SegmentedButtonDefaults.itemShape(i, Script.entries.size), Modifier.heightIn(min = 56.dp)) {
             if (x == Script.NASTALIQ) Urdu("نستعلیق", 17) else Text("देवनागरी", fontFamily = Mukta, fontSize = 17.sp) } }

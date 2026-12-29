@@ -43,7 +43,8 @@ class MakeTest {
     }
     @After fun close() = scenario.close()
     private fun open() { scenario = ActivityScenario.launch(MainActivity::class.java); ui.waitForIdle() }
-    private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
+    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
@@ -54,7 +55,7 @@ class MakeTest {
             (n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()).forEach { assertFalse("$name shows \"$it\"", Regex("[A-Za-z{}\\[\\]]").containsMatchIn(it)) } }
     }
 
-    private fun chai() { tap("Library"); tap("Speaking"); tap("Make chai") }
+    private fun chai() { tap("Practise"); tap("Speaking"); tap("Routines"); tap("Make chai") }
 
     @Test fun doingIt() {
         open(); chai(); assertTrue(has(m.needs.en)); shot("start"); tap("Do it as you're told")
