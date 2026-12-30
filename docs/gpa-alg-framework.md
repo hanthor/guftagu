@@ -2,6 +2,8 @@
 
 **Status:** Active framework specification backed by the runnable audit and content-fitting CLI in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py).
 
+**Where the content stands against its goals:** [goals.md](goals.md), measured from the content and checked by the tests. The counts and statuses further down were written by hand and go stale.
+
 Related docs: [Research & product rules](approaches.md) · [Phases, placement and the learning ramp](curriculum-ramp.md) · [Phase 1 & 2 content spec](phase1-phase2-content.md) · [Practise with someone](practise-with-someone.md) · [Nurturer pairing & private life stories](nurturer-pairing.md) · [Visual Lexicon spec](visual-lexicon-spec.md) · [Multi-language expansion](multi-language.md).
 
 > **Sources & Rule P1 note:** Every principle, sub-phase, and activity description here is written in our own words as a synthesis of public Growing Participator Approach (GPA) concepts and Automatic Language Growth (ALG) / mainstream SLA mechanisms (linked in [approaches.md](approaches.md)). No copyrighted guide text or drawings belong in this repository. All hour blocks and vocabulary bands below are **internal curriculum-authoring and audit benchmarks only** — under Rule P1, learner-facing UI never displays hour countdowns or promises fluency.
