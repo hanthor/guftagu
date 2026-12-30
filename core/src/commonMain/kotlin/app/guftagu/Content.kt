@@ -125,7 +125,7 @@ private fun needIndex(size: Int): Int {
     return (size - 1 - skip).coerceAtLeast(0)
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
-data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
+data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false, /** How hard it likely is and whether it leans Hindi or Urdu, for levels 3 to 5. */ val notes: List<String> = emptyList()) {
     /** Its video, if it is one on YouTube. */
     val video get() = YouTube.read(url)?.video
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
@@ -345,9 +345,17 @@ class Content(read: (String) -> String) {
             Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet())
         }
 
+        private val SHOW_HARD = mapOf(
+            "easy" to "Likely easier: read aloud for young children",
+            "read" to "Likely middling: a story told or read aloud",
+            "talk" to "Likely harder: people talking at their own speed",
+            "formal" to "Likely hard: formal or bookish words",
+        )
+        private val SHOW_LEAN = mapOf("hi" to "Leans Hindi", "ur" to "Leans Urdu", "both" to "Both Hindi and Urdu", "?" to "Hindi or Urdu: not checked")
+
         private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
             val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
+            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one", listOfNotNull(SHOW_HARD[h.getOrNull(6)], SHOW_LEAN[h.getOrNull(7)])) }
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

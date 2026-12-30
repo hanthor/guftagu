@@ -1577,9 +1577,10 @@ async function videos() {
   page({ title: tr('Clips from YouTube') }, h('h2', {}, tr('Learn from any video on YouTube')), quiet('Paste a link. Then keep the sentences you like.'),
     h('form', { class: 'panel', onsubmit: e => { e.preventDefault(); const l = web.video(text.value); if (l) go(`/videos?v=${l.id}&t=${l.at}`); else wrong.classList.remove('hide') } }, h('label', {}, tr('Link to a video'), text), wrong, h('button', { class: 'main' }, tr('Go to this video'))),
     scenes.length > 0 && [h('h2', {}, tr('Your clips')), h('ul', { class: 'list' }, scenes.map(c => h('li', {}, h('a', { class: 'card', href: `/videos?v=${c.video}&t=${Math.floor(c.from)}` }, h('b', {}, c.title), span(c), own(c.ask || c.note)))))],
+    quiet('How hard each one is, is our guess from what it is. Nobody here has listened to judge.'),
     PHASES.slice(3, 6).map(([num, title]) => {
       const list = web.shows().filter(v => v.phase === +num).sort((a, b) => (b.matches ? 1 : 0) - (a.matches ? 1 : 0))
-      return list.length > 0 && [h('h2', {}, tr('Level %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub)))))]
+      return list.length > 0 && [h('h2', {}, tr('Level %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub), v.notes && h('span', { class: 'quiet' }, v.notes)))))]
     }).filter(Boolean))
 }
 /** One video. Nothing of it is asked for until the learner taps the button that says who will see it. */
@@ -1625,7 +1626,7 @@ async function video(id, at) {
     quiet("Guftagu uses YouTube API Services. By playing a video you agree to YouTube's terms."), h('div', { class: 'row' }, out(tr("YouTube's terms"), web.terms), out(tr("Google's privacy policy"), web.google)))
   first.disabled = last.disabled = true; draw()
   const slow = web.watching().find(v => v.video === id)
-  page({ title: show?.title || slow?.title || web.scenes(id)[0]?.title || tr('A video from YouTube'), back: slow ? '/watching' : '/videos', ...slow && { bottom: button(tr("I've watched it"), () => { web.finished('watch', id); go('/watching') }, 'main') } }, show && h('p', {}, show.sub), offer, slow && quiet("If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier."), rest, quiet("The video isn't ours, nobody here has checked it, and it may be taken down one day."))
+  page({ title: show?.title || slow?.title || web.scenes(id)[0]?.title || tr('A video from YouTube'), back: slow ? '/watching' : '/videos', ...slow && { bottom: button(tr("I've watched it"), () => { web.finished('watch', id); go('/watching') }, 'main') } }, show && h('p', {}, show.sub), show?.notes && quiet(show.notes), offer, slow && quiet("If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier."), rest, quiet("The video isn't ours, nobody here has checked it, and it may be taken down one day."))
   root.querySelector('.top').after(box)
 }
 

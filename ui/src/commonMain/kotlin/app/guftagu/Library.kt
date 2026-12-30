@@ -196,12 +196,13 @@ val PRACTISE = listOf(
         "world" -> {
             val spec = s.settings.effectiveSpectrum; val place = s.settings.place; val meta = env.content.metadata
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
+            Quiet("How hard each one is, is our guess from what it is. Nobody here has listened to judge.")
             // The learner's own place and way of speaking come first within each level.
             val shows = env.content.shows.sortedWith(compareBy(
                 { if (Curriculum.varietyMatch("show", it.id, place, meta)) 0 else 1 },
                 { if (spec in Curriculum.showRegister(it.id, meta)) 0 else 1 },
             ))
-            Listing(env, shows.map { w -> "show:${w.id}".let { Listed(it, it, w.title, null, tr(w.sub), Curriculum.showPhase(w.id, meta)) } }, open)
+            Listing(env, shows.map { w -> "show:${w.id}".let { Listed(it, it, w.title, null, (listOf(w.sub) + w.notes).map { tr(it) }.joinToString(" · "), Curriculum.showPhase(w.id, meta)) } }, open)
         }
     }
 }

@@ -141,6 +141,13 @@ test('a clip from a video is marked, kept, played and removed', async t => {
   await p.tap1('Remove this clip'); await p.tap1('Remove'); assert.equal(await p.getByText('वे चाय बेचते हैं।').count(), 0)
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).scenes), [])
 })
+test('each show on the video page says how hard it likely is and which way it leans', async t => {
+  const p = await person(t); await tube(p); await begin(p); await p.goto(U + '/videos')
+  await p.getByText('How hard each one is, is our guess from what it is. Nobody here has listened to judge.').waitFor()
+  await p.locator('.list a', { hasText: 'A tale from Lucknow' }).getByText('Likely middling: a story told or read aloud · Leans Urdu').waitFor()
+  await p.locator('.list a', { hasText: 'Small home, big dreams' }).getByText('Likely harder: people talking at their own speed · Leans Hindi').waitFor(); await p.shot('59-shows', true)
+  await p.locator('.list a', { hasText: 'A tale from Lucknow' }).click(); await p.getByText('Likely middling: a story told or read aloud · Leans Urdu').waitFor()
+})
 test("a video that can't be played here says so, in Urdu too, on a small phone", async t => {
   const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.locator('.list a').first().waitFor(); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
   await p.locator('.list a').first().click(); await p.locator('.panel .main').click(); await p.locator('[role=alert] b').waitFor(); await p.shot('65-no-video', true); assert.deepEqual(await latin(p), [])

@@ -194,3 +194,14 @@ def test_metadata_manifest_single_source_of_truth():
     assert entries['talk:upi_shop']['phase'] == 2
     assert entries['talk:upi_shop']['register'] == range(0, 5)
 
+
+
+def test_show_tables_mirror_the_metadata():
+    _, entries, _ = ramp_audit.parse_metadata()
+    shows = {k.split(':', 1)[1]: v for k, v in entries.items() if k.startswith('show:')}
+    assert shows
+    for sid, meta in shows.items():
+        assert (sid, ramp_audit.show_phase(sid)) == (sid, meta['phase'])
+        # The older shows' registers are only in the metadata.
+        if sid not in ('neelesh', 'teacher', 'lyricist', 'shabana'):
+            assert (sid, ramp_audit.show_register(sid)) == (sid, meta['register'])
