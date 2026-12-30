@@ -122,8 +122,6 @@ class UrduOnlyTest {
 
     @Test fun course() {
         tap("Where you are"); look("phase")
-        tap("By theme"); look("course")
-        app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back() }
     }
 
     @Test fun placeSwitch() {

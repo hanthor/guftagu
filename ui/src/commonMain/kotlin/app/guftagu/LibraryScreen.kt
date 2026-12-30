@@ -271,6 +271,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     var length by rememberSaveable { mutableIntStateOf(-1) }
     var place by rememberSaveable { mutableStateOf("") }
     var fresh by rememberSaveable { mutableStateOf(false) }
+    var level by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
     val unit = env.content.course.find { it.id == theme }
     val library = env.library; val built = env.clipsBuiltIn
@@ -285,9 +286,10 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     val every = remember(library, built) { built + library }; val search = env.finding(every, asked)
     val found by produceState<List<Finding>?>(null, search, all, query) { value = if (query.isBlank()) null else search?.let { withContext(slowly) { val here = all.mapTo(HashSet()) { it.id }; it.find(query).filter { f -> f.clip.id in here } } } }
     val lines = if (asked) found?.associate { it.clip.id to it.line } else null
-    val base = remember(all, found, asked, length, fresh, finished) {
+    val levels = remember(all) { all.associate { it.id to Curriculum.clipPhase(it, env.content.common, env.content.pace) } }
+    val base = remember(all, found, asked, length, level, fresh, finished) {
         (if (asked) found.orEmpty().map { it.clip } else all)
-            .filter { (length < 0 || band(it) == length) && (!fresh || "clip:${it.id}" !in finished) }
+            .filter { (level == 0 || levels[it.id] == level) && (length < 0 || band(it) == length) && (!fresh || "clip:${it.id}" !in finished) }
     }
     val placeCounts = remember(base) { base.groupingBy(::from).eachCount() }
     val shown = remember(base, place) { if (place.isEmpty()) base else base.filter { from(it) == place } }
@@ -298,7 +300,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
             .distinct()
             .sortedWith(compareByDescending<String> { placeCounts[it] ?: 0 }.thenBy { it })
     }
-    val hasFilter = place.isNotEmpty() || length >= 0 || fresh
+    val hasFilter = place.isNotEmpty() || length >= 0 || level > 0 || fresh
     Page(if (theme.isEmpty()) "All recordings" else unit?.title ?: "Everything else", env, list = {
         item {
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(tr("Search by word or title")) }, singleLine = true,
@@ -308,6 +310,8 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(fresh, { fresh = !fresh }, { Text(tr("Not heard yet")) })
                 LENGTHS.forEachIndexed { i, (l, _) -> if (all.any { band(it) == i }) FilterChip(length == i, { length = if (length == i) -1 else i }, { Text(tr(l)) }) }
+                // In the same row, so the recordings stay near the top of a small screen.
+                levels.values.distinct().sorted().takeIf { env.course && it.size > 1 }?.forEach { n -> FilterChip(level == n, { level = if (level == n) 0 else n }, { Text(tr("Level %d", n)) }) }
             }
         }
         if (places.size > 1) item {
@@ -327,7 +331,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
                         if (place.isNotEmpty() && base.isNotEmpty()) {
                             FilledTonalButton({ place = "" }) { Text(tr("Show all places") + " · ${base.size}") }
                         }
-                        TextButton({ place = ""; length = -1; fresh = false }) { Text(tr("Clear filters")) }
+                        TextButton({ place = ""; length = -1; level = 0; fresh = false }) { Text(tr("Clear filters")) }
                     }
                 }
             }

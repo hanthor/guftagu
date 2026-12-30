@@ -163,6 +163,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun saveSprint(state: SprintState) { sprint = state; save() }
     /** What Today offers, once the learner has seen it; how often they do each kind; and what they turned down, with the day. See [Guide]. */
     var offer by mutableStateOf<Agenda?>(null); private set
+    /** What has been opened, by its route, with the day: the lists mark what is started and not finished. */
+    val begun = mutableStateMapOf<String, Long>()
+    fun begin(key: String) { if (key !in begun) { begun[key] = today(); save() } }
     val tastes = mutableStateMapOf<Act, Taste>()
     val passed = mutableStateMapOf<String, Long>()
     /** What is known of single words, by how they are written in common.txt; see [Lexicon]. [lexicon] counts its changes. */
@@ -365,7 +368,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         } },
     ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
-            if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
+            if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
+            if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
         if (more.isEmpty() && words.isEmpty() && sprint.isEmpty) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
@@ -404,6 +408,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             )
         }
         other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
+        other.begun.forEach { (k, day) -> begun[k] = minOf(begun[k] ?: day, day) }
         other.scriptMisses.forEach { (k, n) -> scriptMisses[k] = maxOf(scriptMisses[k] ?: 0, n) }
         other.heard.forEach { (k, h) -> if (k !in heard) heard[k] = h }
         other.kept.forEach { (k, v) -> if (k !in kept) kept[k] = v }
@@ -484,6 +489,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
+        val beg = o["begun"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
         val spr = o["sprint"]?.jsonObject?.run {
             val rats = get("ratings")?.jsonObject.orEmpty().mapNotNull { (k, v) ->
@@ -504,6 +510,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         sprint = spr
         offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
+        begun.clear(); begun.putAll(beg)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
         heard.clear(); heard.putAll(his)

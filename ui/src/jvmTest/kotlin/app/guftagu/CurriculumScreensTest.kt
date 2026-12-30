@@ -73,8 +73,6 @@ class CurriculumScreensTest {
         tap(content.stories[0].title); assertNoNastaliq("StoryScreen")
         back(); back()
         tab("Today"); tap("Where you are"); assertNoNastaliq("PhaseScreen")
-        tap("By theme"); assertNoNastaliq("CourseScreen")
-        tap(content.course[0].title); assertNoNastaliq("UnitScreen")
         env.ask(Asked(content.phrases.values.first().line, content.phrases.values.first().line))
         waitForIdle()
         assertNoNastaliq("WordPage")

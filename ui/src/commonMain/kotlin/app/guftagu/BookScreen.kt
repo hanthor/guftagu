@@ -21,9 +21,8 @@ import kotlin.random.Random
 
 /** The picture books, as covers, the easiest first. */
 @Composable fun Books(env: Env, open: (String) -> Unit) {
-    Text(tr("Picture books, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Quiet("Read by a person. You can follow them before you know much, because the pictures tell you what the words mean.")
-    Tiles(env.content.books) { b, m -> "book:${b.id}".let { Tile(env, it, b.title, b.ur, tr(b.sub), it in env.store.finished, m) { open(it) } } }
+    Listing(env, env.content.books.map { b -> "book:${b.id}".let { Listed(it, it, b.title, b.ur, tr(b.sub), Curriculum.bookPhase(b.id, env.content.metadata)) } }, open)
 }
 
 /** A picture book: first its pictures and its voice, then "Which picture?" by ear, and only then its words. */
@@ -116,15 +115,9 @@ import kotlin.random.Random
     Quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by.")
     Text(tr("Next for you"), style = MaterialTheme.typography.titleLarge)
     Entry(next.title, null, "\u2066${next.length} · ${next.by}\u2069", false, Pic(env, "world")) { open("watch:${next.video}") }
-    listOf(1, 2, 3).forEach { ph ->
-        val p = Phase.of(ph)
-        val group = all.filter { Curriculum.watchPhase(it, env.content.metadata) == ph }
-            .sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
-        if (group.isNotEmpty()) {
-            Text(tr("Level %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-            group.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }
-        }
-    }
+    // Those in the learner's own way of speaking come first within each level.
+    Listing(env, all.sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
+        .map { w -> Listed("watch:${w.video}", "world", w.title, null, "\u2066${w.length} · ${w.by}\u2069", Curriculum.watchPhase(w, env.content.metadata)) }, open)
 }
 
 /** One of them. YouTube is asked for nothing until the learner taps. */

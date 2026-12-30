@@ -107,14 +107,18 @@ class Search(val docs: List<Doc>) {
         private const val NONE = 1000; private const val SHORT = 3
         /** Through [clips], each found as a [Finding.clip]. */
         fun clips(clips: List<Clip>) = Search(clips.map { c -> Doc("clip:${c.id}", listOfNotNull(c.title, c.sub, c.name?.en, c.name?.ur, c.name?.hi, c.name?.ro), c.segments.map { it.line }, c) })
-        /** Through the app's own conversations, stories, phrases, topics and shows. */
+        /** Through the app's own conversations, stories, phrases, topics, shows, books, scenes and videos. */
         fun own(c: Content, feminine: Boolean): Search {
             fun List<Line>.said() = map { it.forSpeaker(feminine) }
             return Search(c.dialogues.map { d -> Doc("talk:${d.id}", listOf(d.title, d.ur, d.sub), d.turns.flatMap { listOf(it.partner, it.best.line) }.said()) } +
                 c.allStories.map { d -> Doc("story:${d.id}", listOf(d.title, d.ur, d.sub), d.lines.said()) } +
                 c.decks.map { d -> Doc("deck:${d.id}", listOf(d.title, d.ur, d.sub), d.phrases.map { it.line }.said()) } +
                 c.topics.mapIndexed { i, t -> Doc("topic:$i", t.line.forSpeaker(feminine).let { listOf(it.en, it.ur, it.hi, it.ro) }, emptyList()) } +
-                c.shows.map { w -> Doc("show:${w.id}", listOf(w.title, w.sub), emptyList()) })
+                c.shows.map { w -> Doc("show:${w.id}", listOf(w.title, w.sub), emptyList()) } +
+                c.books.map { b -> Doc("book:${b.id}", listOf(b.title, b.ur, b.sub), b.leaves.map { it.line }.said()) } +
+                c.strips.map { s -> Doc("strip:${s.id}", listOf(s.title), emptyList()) } +
+                c.watch.map { w -> Doc("watch:${w.video}", listOf(w.title, w.by), emptyList()) } +
+                c.silentVideos.map { v -> Doc("silent:${v.id}", listOf(v.title), emptyList()) })
         }
 
         private inline fun cut(s: String, word: (Int, Int) -> Unit) {
