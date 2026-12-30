@@ -3603,3 +3603,8 @@ A minute about something | کسی بات پر ایک منٹ | किसी ब�
 For the person who already speaks the language | اس کے لیے جسے زبان پہلے سے آتی ہے | उसके लिए जिसे ज़बान पहले से आती है
 Come back tomorrow, or carry on in the Library or Practise. | کل پھر آئیے، یا کتب خانے یا مشق میں جاری رکھیے۔ | कल फिर आइए, या कुतुबख़ाने या मश्क़ में जारी रखिए।
 Want more? Take something in from the Library, or try it in Practise. | اور چاہیے؟ کتب خانے سے کچھ سنیے، یا مشق میں آزمائیے۔ | और चाहिए? कुतुबख़ाने से कुछ सुनिए, या मश्क़ में आज़माइए।
+# The web version's four tabs.
+Sections | حصے | हिस्से
+Choose a theme | موضوع چنیے | विषय चुनिए
+The pictures tell you what the words mean | تصویریں بتاتی ہیں کہ لفظوں کا کیا مطلب ہے | तस्वीरें बताती हैं कि लफ़्ज़ों का क्या मतलब है
+Four pictures to put in order | چار تصویریں ترتیب میں لگائیے | चार तस्वीरें तरतीब में लगाइए

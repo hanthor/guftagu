@@ -52,7 +52,7 @@ test('the first screen turns to Hindi or Urdu at once, without waiting for the r
 })
 
 test('themes, and searching in any script', async t => {
-  const p = await person(t); await begin(p); await p.goto(U); await p.locator('a[href^="/theme/"]').first().waitFor()
+  const p = await person(t); await begin(p); await p.goto(U + '/all'); await p.getByText('Choose a theme').click()
   await p.locator('a[href="/theme/food"]').click(); await p.locator('main li').first().waitFor(); await p.shot('30-theme', true)
   // All of them at once, the shortest first.
   const many = async () => parseInt(await p.locator('[role=status]').first().textContent()), whole = await many(); assert.equal(await p.locator('main li').count(), whole); if (packs) assert.ok(whole > 100, `${whole}`)
@@ -124,7 +124,7 @@ test("the Android app's backup goes in and comes out whole", async t => {
   await p.goto(U); await p.getByText('4 heard').waitFor(); await p.shot('52-home-after-backup')
 })
 test('a clip from a video is marked, kept, played and removed', async t => {
-  const p = await person(t); await tube(p); await begin(p); await p.goto(U); await p.getByText('Clips from YouTube').click()
+  const p = await person(t); await tube(p); await begin(p); await p.goto(U + '/library/videos'); await p.getByText('Clips from YouTube').click()
   await p.getByLabel('Link to a video').fill('https://example.com/x'); await p.tap1('Go to this video'); await p.getByText("That isn't a link to one video on YouTube.").waitFor(); await p.shot('60-videos', true)
   await p.getByLabel('Link to a video').fill('https://youtu.be/abcdefghijk?t=40'); await p.tap1('Go to this video'); await p.getByText('Nothing comes from YouTube until you tap.').waitFor(); await p.shot('61-video', true)
   assert.deepEqual(p.tube, [], 'nothing is asked of YouTube before the tap')
@@ -292,7 +292,7 @@ test('a learner hears several people answer a question, records an answer and he
   await edit('**/t/round*.txt', (x, id) => x.replaceAll(real, id).replace('Woman, 18-30', new Map(more).get(id)).replace(/^#.*$/m, `$&\n@ ${ask} | ${ask}`))
   await edit('**/audio/round*.ogg')
   await begin(p, /^Very comfortable/)
-  await p.getByRole('link', { name: 'Back' }).click(); await p.getByRole('link', { name: /^One question, several voices/ }).click(); await p.shot('90-speaking')
+  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^One question, several voices/ }).click(); await p.shot('90-speaking')
   await p.locator('main a.card').first().click(); await p.shot('91-question'); await p.tap1('Listen to the first')
   let voices = 1
   for (; ; voices++) {
@@ -313,4 +313,18 @@ test('a learner hears several people answer a question, records an answer and he
   const url = await take.getAttribute('src'); await p.evaluate(() => { window.gone = []; const was = URL.revokeObjectURL; URL.revokeObjectURL = u => { gone.push(u); was(u) } })
   await p.getByRole('link', { name: 'Back' }).click(); await p.locator('main a.card').first().waitFor()
   assert.deepEqual(await p.evaluate(() => gone), [url])
+})
+
+test('four tabs, and everything has its home in one of them', async t => {
+  const p = await person(t); await begin(p); await p.goto(U)
+  const tabs = p.getByRole('navigation'), tab = name => tabs.getByRole('link', { name, exact: true }).click()
+  for (const step of ['Take in', 'Use it']) await p.getByRole('heading', { name: step, exact: true }).waitFor()
+  await tab('Library'); await p.waitForURL('**/library'); await p.getByRole('heading', { name: 'Library', level: 1 }).waitFor()
+  for (const [name, at] of [['Real voices', '/all'], ['Videos', '/library/videos'], ['Picture books', '/books'], ['Everyday scenes', '/strips'], ['Stories', '/stories']]) assert.equal(await p.getByRole('link', { name: new RegExp('^' + name) }).getAttribute('href'), at)
+  await p.shot('210-library', true)
+  await tab('Practise'); await p.waitForURL('**/practise'); await p.shot('211-practise', true)
+  for (const [name, at] of [['My words', '/words'], ['Conversations', '/talks'], ['Speaking', '/practise/speaking'], ['Learn to read', '/reading'], ['By ear', '/practise/ear'], ['Together', '/practise/together']]) assert.equal(await p.getByRole('link', { name: new RegExp('^' + name) }).getAttribute('href'), at)
+  await tab('You'); await p.waitForURL('**/you'); assert.equal(await tabs.locator('[aria-current]').innerText(), 'You')
+  // A page opened by its address leads back to the part it belongs to.
+  for (const [at, home] of [['/talks', '/practise'], ['/phonemes', '/practise/ear'], ['/books', '/library'], ['/watching', '/library/videos'], ['/studio', '/practise/speaking']]) { await p.goto(U + at); assert.equal(await p.getByRole('link', { name: 'Back', exact: true }).getAttribute('href'), home, at) }
 })
