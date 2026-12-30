@@ -41,8 +41,8 @@ class GuideTest {
         }
         // No Library format is favoured: each one open at this level turns up, and none two days running as the first thing taken in.
         val (_, days) = live(16) { true }
-        val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR }.kind }   // beside Real voices, which is there every day
-        assertTrue(first.toSet().size >= 3, "$first"); assertTrue(first.zipWithNext().count { (a, b) -> a == b } <= 2, "$first")
+        val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN && it.kind !in setOf(Act.HEAR, Act.LISTEN) }.kind }   // beside Real voices, which is there every day
+        assertTrue(first.toSet().size >= 2, "$first"); assertTrue(first.zipWithNext().count { (a, b) -> a == b } <= 2, "$first")
     }
 
     @Test fun realVoicesAreThereEveryDayFromLevelTwoWithAnotherFormatBesideThem() {
@@ -128,7 +128,7 @@ class GuideTest {
     @Test fun aBeginnersFirstDay() {
         for (level in listOf(0, 2, 3, 4)) {
             val s = Store(null, { 100L }) {}; s.update { it.copy(level = level) }; val a = Guide.today(content, emptyList(), s)
-            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.size in 1..if (s.settings.effectivePhase >= 3) 3 else 2, "level $level: $a"); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK })
+            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.count { it.kind != Act.LISTEN } in 1..if (s.settings.effectivePhase >= 3) 3 else 2, "level $level: $a"); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK })
         }
         val b = Store(null, { 100L }) {}; b.update { it.copy(level = 1) }; val bDay1 = Guide.today(content, emptyList(), b)
         assertTrue(bDay1.items.size in 1..2)

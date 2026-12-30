@@ -3795,3 +3795,13 @@ Nothing to answer. Press start and let people talk; stop whenever you like. | ک
 You've listened here for %d min. | آپ نے یہاں %d منٹ سنا ہے۔ | आपने यहाँ %d मिनट सुना है।
 You've listened here for %d h %d min. | آپ نے یہاں %d گھنٹے %d منٹ سنا ہے۔ | आपने यहाँ %d घंटे %d मिनट सुना है।
 %d recordings are waiting, %d min in all. | %d ریکارڈنگیں باقی ہیں، کل %d منٹ۔ | %d रिकॉर्डिंगें बाक़ी हैं, कुल %d मिनट।
+Ten minutes of people talking. Walk or cook while it plays. | دس منٹ لوگوں کی باتیں۔ چلتے پھرتے یا کھانا پکاتے سنیے۔ | दस मिनट लोगों की बातें। चलते-फिरते या खाना पकाते सुनिए।
+That's today's listening. Carry on as long as you like. | آج کا سننا ہو گیا۔ جب تک چاہیں سنتے رہیے۔ | आज का सुनना हो गया। जब तक चाहें सुनते रहिए।
+BookBox Hindi | بُک باکس ہندی | बुकबॉक्स हिंदी
+BookBox Urdu | بُک باکس اردو | बुकबॉक्स उर्दू
+Comprehensible Hindi | کمپری ہینسبل ہندی | कॉम्प्रिहेंसिबल हिंदी
+bonsaipropaganda | بونسائی پروپیگنڈا | बोनसाई प्रोपेगैंडा
+Easy Urdu Stories | آسان اردو کہانیاں | आसान उर्दू कहानियाँ
+Bolti Kitabain | بولتی کتابیں | बोलती किताबें
+Taleem-ki-Dunya | تعلیم کی دنیا | तालीम की दुनिया
+NCERT Urdu | این سی ای آر ٹی اردو | एनसीईआरटी उर्दू

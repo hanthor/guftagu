@@ -114,10 +114,10 @@ import kotlin.random.Random
     val next = Watch.next(all, done, env.settings.level, env.settings.effectivePhase, spec, env.content.metadata)
     Quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by.")
     Text(tr("Next for you"), style = MaterialTheme.typography.titleLarge)
-    Entry(next.title, null, "\u2066${next.length} · ${next.by}\u2069", false, Pic(env, "world")) { open("watch:${next.video}") }
+    Entry(next.title, null, "\u2066${next.length}\u2069 · " + tr(next.by), false, Pic(env, "world")) { open("watch:${next.video}") }
     // Those in the learner's own way of speaking come first within each level.
     Listing(env, all.sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
-        .map { w -> Listed("watch:${w.video}", "world", w.title, null, "\u2066${w.length} · ${w.by}\u2069", Curriculum.watchPhase(w, env.content.metadata)) }, open)
+        .map { w -> Listed("watch:${w.video}", "world", w.title, null, "\u2066${w.length}\u2069 · " + tr(w.by), Curriculum.watchPhase(w, env.content.metadata)) }, open)
 }
 
 /** One of them. YouTube is asked for nothing until the learner taps. */

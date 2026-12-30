@@ -91,7 +91,7 @@ private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library + env.p
     if (queue.isEmpty()) { Page(Flow.NAME, env) { Quiet(if (env.packs.loaded) "Nothing at your level is here yet. Get more recordings from the Library." else "One moment…") }; return }
     val now = run.clip.takeIf { run.name == Flow.NAME && !run.over }
     Page(Flow.NAME, env, bottom = {
-        if (now == null) Primary("Start listening", Icons.Filled.PlayArrow) { s.finish("shelf"); play { run.start(queue, name = Flow.NAME, ended = s::played) } }
+        if (now == null) Primary("Start listening", Icons.Filled.PlayArrow) { play { run.start(queue, name = Flow.NAME, ended = s::played) } }
         else {
             Primary(if (run.on) "Pause" else "Carry on") { if (run.on) run.pause() else play(run::play) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -109,6 +109,7 @@ private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library + env.p
             if (run.over && run.name == Flow.NAME) { Text(tr("That's everything at your level for now."), style = MaterialTheme.typography.titleLarge); TextButton({ run.stop(); round++ }) { Text(tr("Start over")) } }
             Text(tr("Nothing to answer. Press start and let people talk; stop whenever you like."), style = MaterialTheme.typography.bodyLarge)
         }
+        if (s.finished[Flow.ITEM] == s.day()) Quiet("That's today's listening. Carry on as long as you like.")
         val minutes = s.listened / 60
         if (minutes > 0) Quiet(if (minutes < 60) tr("You've listened here for %d min.", minutes) else tr("You've listened here for %d h %d min.", minutes / 60, minutes % 60))
         val left = queue.sumOf { it.seconds.toDouble() } / 60

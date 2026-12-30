@@ -9,13 +9,13 @@ enum class Act(val skill: Skill) {
     BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK),
     LIFE(Skill.SPEAK), ASK(Skill.SPEAK),
     WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
-    TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN),
+    TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN), LISTEN(Skill.LISTEN),
 }
 /** The three steps of a day, in order: bring back what's fading, take something new in, and use it. */
 enum class Stage { REMEMBER, TAKE_IN, USE }
 val Act.stage: Stage get() = when (this) {
     Act.RECALL -> Stage.REMEMBER
-    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.STRIP, Act.STORY, Act.SHOW, Act.SHELF -> Stage.TAKE_IN
+    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.STRIP, Act.STORY, Act.SHOW, Act.SHELF, Act.LISTEN -> Stage.TAKE_IN
     else -> Stage.USE
 }
 /** Kinds that are one format, or one way of using it, and so take turns together. */
@@ -103,7 +103,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE, Act.TELL -> 4; Act.VOICES -> 8; Act.ASK -> 10
-        Act.WATCH -> 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.SI -> 5; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5
+        Act.WATCH -> content.watch.find { "watch:${it.video}" == i.key }?.minutes ?: 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.SI -> 5; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5; Act.LISTEN -> Flow.GOAL
         Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
@@ -113,15 +113,18 @@ object Guide {
     /** How long this learner usually practises, in minutes. */
     fun usual(store: Store): Int {
         val today = store.day()
-        val l = store.days.filter { (d, l) -> d in today - 28 until today && l.active && l.seconds > 60 }.values.map { it.seconds / 60 }.sorted()
+        val l = store.days.filter { (d, l) -> d in today - 28 until today && l.active && l.seconds - l.listened > 60 }.values.map { (it.seconds - it.listened) / 60 }.sorted()
         return if (l.size < 3) USUAL else l[l.size / 2].coerceIn(10, 40)
     }
+
+    /** How many reviews a day holds for someone with this much time. */
+    fun reviews(store: Store) = (usual(store) * 2).coerceIn(15, Queue.MAX_REVIEWS)
 
     fun queue(content: Content, store: Store) = store.settings.let {
         Queue.build(
             content, store.memory, store.playedDialogues(), store.log().fresh, it.newPerDay, store.day(),
             unit = it.unit, level = it.level, kept = store.kept, scenes = store.scenes,
-            phase = it.effectivePhase, speakPhase = it.effectiveSpeakPhase, listenOnly = it.listenOnly, spectrum = it.effectiveSpectrum,
+            phase = it.effectivePhase, speakPhase = it.effectiveSpeakPhase, listenOnly = it.listenOnly, spectrum = it.effectiveSpectrum, reviews = reviews(store), reviewed = store.log().let { l -> l.reviews - l.fresh },
         )
     }
 
@@ -170,7 +173,10 @@ object Guide {
         val stretchDay = today % 8 == 7L
         val twins = Cuts.heard(content.clips + library, past)
         fun unheard(c: Clip) = "clip:${c.id}" !in past && c.id !in twins
-        fun cool(key: String) = store.passed[key]?.let { today - it < if (key == "review" || Script.entries.any { s -> key.startsWith(s.id + ":") }) 1 else COOL } == true
+        fun cool(key: String) = store.passed[key]?.let { today - it < if (key == "review" || key == Flow.ITEM || Script.entries.any { s -> key.startsWith(s.id + ":") }) 1 else COOL } == true
+
+        /** Heard so lately that offering it again would only be repeating. */
+        fun tooSoon(c: Clip) = past["clip:${c.id}"]?.let { today - it in 1 until Flow.REST } == true
 
         // Choose a real clip only in Phases 2–6; Phase 2 limits to Phase 2 short/easy clips.
         val hear: Item? = have.find { it.kind == Act.HEAR } ?: run {
@@ -179,7 +185,7 @@ object Guide {
                 val easyPool = (content.clips + library).filter { !it.held && it.seconds >= Content.SHORT && Curriculum.clipPhase(it, content.common, content.pace) == 2 && !cool("clip:${it.id}") }
                 val fresh = easyPool.filter(::unheard)
                 val chosen = fresh.minByOrNull { aim.miss(it) } ?: easyPool.minByOrNull { past["clip:${it.id}"] ?: twins[it.id] ?: 0L }
-                chosen?.let { Item(Act.HEAR, "clip:${it.id}", Cause.PICK, Why.LEVEL.name) }
+                chosen?.takeUnless(::tooSoon)?.let { Item(Act.HEAR, "clip:${it.id}", Cause.PICK, Why.LEVEL.name) }
             } else {
                 val maxClipPhase = (listenPhase + if (stretchDay) 1 else 0).coerceAtMost(5)
                 val libPool = library.filter { Curriculum.clipPhase(it, content.common, content.pace) <= maxClipPhase }.ifEmpty { library }
@@ -198,7 +204,8 @@ object Guide {
                 } else {
                     Course.choose(content, libPool, store, unit)
                 }
-                Item(Act.HEAR, "clip:${filteredContent.clip.id}", Cause.PICK, filteredContent.why.name + if (filteredContent.interest.isEmpty()) "" else ":" + filteredContent.interest)
+                if (tooSoon(filteredContent.clip)) null
+                else Item(Act.HEAR, "clip:${filteredContent.clip.id}", Cause.PICK, filteredContent.why.name + if (filteredContent.interest.isEmpty()) "" else ":" + filteredContent.interest)
             }
         }
         /** The theme of something taken in, so that what follows can use it. */
@@ -214,7 +221,7 @@ object Guide {
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
                 "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES; "si" -> Act.SI
                 "form", "keep", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
-                "show" -> Act.SHOW; "shelf" -> Act.SHELF
+                "show" -> Act.SHOW; "shelf" -> Act.SHELF; "flow", "listened" -> Act.LISTEN
                 "deva", "script" -> Act.READ; else -> null
             }
         } + (if (l.reviews > 0) listOf(Act.RECALL) else emptyList()) +
@@ -234,24 +241,25 @@ object Guide {
             val k = item.kind; val gap = gap(k.skill); val since = last[k]?.let { (today - it).toInt() }; val taste = store.tastes[k] ?: Taste()
             val rest = if (taste.last == 0L) 4 else minOf(today - taste.last, 4).toInt()
             val score = (if (own > 2) own else own * (0.4f + 0.7f * taste.share)) + (minOf(gap, 4) / 4f + 1.2f * rest / 4) * (0.3f + 0.8f * taste.share) + 0.6f * taste.share + 0.6f * luck(k.name, today)
-            val said = if (item.cause != Cause.KIND) item else if (first) item else if (gap >= 3 && k.skill != Skill.WORDS) item.copy(cause = Cause.GAP, note = "$gap")
+            val said = if (item.cause != Cause.KIND) item else if (first) item else if (gap >= 3 && k.skill != Skill.WORDS && !(listenOnly && k.skill == Skill.SPEAK) && last.keys.any { it.skill == k.skill }) item.copy(cause = Cause.GAP, note = "$gap")
             else if (since == null) item.copy(cause = Cause.NEW) else if (since >= 7) item.copy(cause = Cause.WHILE) else if (taste.offered >= 5 && taste.share > 0.8f && luck(k.name + "liked", today) < 0.3f) item.copy(cause = Cause.LIKED) else item
             return Choice(said, score, minutes)
         }
-        fun best(kind: Act, keys: List<String>): Choice? = keys.filter { !cool(it) && past[it]?.let { d -> d < today && today - d >= 3 } != false }.map { k ->
+        fun best(kind: Act, keys: List<String>): Choice? = keys.filter { !cool(it) && past[it]?.let { d -> d < today && today - d >= 3 } != false }
+            .let { open -> open.filter { it !in past }.ifEmpty { open } }.map { k ->
             val on = theme?.steps?.contains(k) == true; val mine = unit != null && k in unit.steps
             val local = kind in setOf(Act.CONVERSE, Act.STORY, Act.SHOW) && k !in past &&
                 Curriculum.varietyMatch(k.substringBefore(':'), k.substringAfter(':'), set.place, content.metadata)
             val fid = k.substringAfter(':')
             val frameBoost = if (kind == Act.REAL && (store.finished["need-frame:$fid"] ?: -1L) > (past[k] ?: -1L)) 1.2f else 0f
-            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 150f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + frameBoost + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
+            Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 60f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + frameBoost + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
-        val out = have.toMutableList(); var time = have.sumOf { minutes(content, library, store, it) }
+        val out = have.toMutableList(); var time = have.sumOf { if (it.kind == Act.LISTEN) 0 else minutes(content, library, store, it) }
         fun candidates() = buildList {
             // ---- Recall (Phase 2+, or Phase 1 only if prior cards are already due)
             val cards = queue(content, store); val due = cards.count { !it.isNew }
-            if (cards.isNotEmpty() && (listenPhase >= 2 || due > 0)) {
+            if (cards.isNotEmpty() && !listenOnly && (listenPhase >= 2 || due > 0)) {
                 val own = if (due > 0) 9f else if (listenPhase == 2) 1.1f else if (first) 8.5f else 1.0f
                 add(weigh(if (due > 0) Item(Act.RECALL, "review", Cause.DUE, "$due") else Item(Act.RECALL, "review"), own))
             }
@@ -460,6 +468,19 @@ object Guide {
         } else if (extra) {
             (all.filter(::urgent).maxByOrNull { it.score } ?: next(all.filter { it.item.kind != Act.RECALL }))?.let(::take)
         } else {
+            // Real speech first, and enough of it: recordings one after another, or videos where there aren't enough new ones.
+            // A beginner's first days grow a video at a time; nobody who can already talk is given one on their very first.
+            val videos = if (first && listenPhase >= 3) 0 else if (activeDays < 3) 1 else if (listenPhase == 1) Flow.VIDEOS else if (usual(store) >= 20) 2 else (today % 2).toInt()
+            val listening = listening(content, library, store, listenPhase, spec, past, out, videos, ::cool)
+            // It can be heard while walking or cooking, so it takes nothing from the time for the rest.
+            listening.forEach { out += it }
+            val own = out.filter { it.kind == Act.LISTEN || it.kind == Act.WATCH }.toSet()
+            // A beginner's videos in the first days are among the day's few things; otherwise listening is beside them.
+            val cap = dayCap + if (first || listenPhase <= 2 && activeDays < 3) own.count { it.kind == Act.LISTEN } else own.size
+            // Past the first two levels, a video standing in for recordings is also the day's other format. Beginners still get a book beside it.
+            val beside = if (listenPhase <= 2) own else own.filter { it.kind == Act.LISTEN }.toSet()
+            if (out.any { it.kind == Act.LISTEN }) all.removeAll { it.item.kind == Act.SHELF }
+            all.removeAll { c -> own.any { it.kind == c.item.kind } }
             // The three steps, one of each. A step with nothing for it is left out.
             if (out.none { it.kind.stage == Stage.REMEMBER }) all.find { it.item.kind == Act.RECALL }?.let(::take)
             val pictures = first && listenPhase in 1..2 // Understanding comes first: nothing to use on a beginner's first day.
@@ -468,21 +489,22 @@ object Guide {
                 if (c == null) return
                 take(c); if (theme != null) return
                 // Choosing again costs as much as choosing did, so only where there is now a theme to follow.
-                theme = themeOf(c.item); if (theme != null) all = candidates().toMutableList()
+                theme = themeOf(c.item); if (theme != null) all = candidates().filterNot { x -> own.any { it.kind == x.item.kind } || x.item.kind == Act.SHELF && own.any { it.kind == Act.LISTEN } }.toMutableList()
             }
             // What was asked for comes first, even on a day with little room.
-            all.filter { urgent(it) && it.item.kind.stage == Stage.TAKE_IN }.maxByOrNull { it.score }?.let { if (out.size < dayCap) takeIn(it) }
+            all.filter { urgent(it) && it.item.kind.stage == Stage.TAKE_IN }.maxByOrNull { it.score }?.let { if (out.size < cap) takeIn(it) }
             // Real people are on the list every day, from the level where they can be heard.
-            if (!pictures && out.none { it.kind == Act.HEAR } && out.size < MOST) takeIn(all.find { it.item.kind == Act.HEAR })
-            if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) takeIn(pick(Stage.TAKE_IN))
-            if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < dayCap) pick(Stage.USE)?.let(::take)
+            if (!pictures && out.none { it.kind == Act.HEAR } && out.size - own.size < MOST) takeIn(all.find { it.item.kind == Act.HEAR })
+            if (out.none { it.kind.stage == Stage.TAKE_IN && it !in beside } && out.size < cap) takeIn(pick(Stage.TAKE_IN))
+            if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < cap) pick(Stage.USE)?.let(::take)
             // Beside the recording, another format has its turn: a story, a book, a video, a show.
-            if (out.any { it.kind == Act.HEAR } && out.none { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR } && out.size < dayCap) takeIn(pick(Stage.TAKE_IN))
-            all.filter(::urgent).forEach { if (out.size < dayCap) take(it) }
+            if (out.any { it.kind == Act.HEAR } && out.none { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR && it !in beside } && out.size < cap) takeIn(pick(Stage.TAKE_IN))
+            all.filter(::urgent).forEach { if (out.size < cap) take(it) }
             // Then more of the last two steps, turn about, until it makes about the time this learner gives.
-            var step = Stage.TAKE_IN
+            // With listening on the list, the time that is left goes to using what was heard first.
+            var step = if (own.isNotEmpty() && !pictures) Stage.USE else Stage.TAKE_IN
             var missed = 0
-            while (out.size < dayCap && time < room - SLACK && missed < 2) {
+            while (out.size < cap && time < room - SLACK && missed < 2) {
                 val c = pick(step)?.takeIf { time + cost(it) <= room + SLACK }
                 if (c == null) missed++ else { take(c); missed = 0 }
                 step = if (step == Stage.TAKE_IN && !pictures) Stage.USE else Stage.TAKE_IN
@@ -496,6 +518,25 @@ object Guide {
 
     /** Remember, then take in, then use. */
     private fun order(l: List<Item>): List<Item> = l.sortedBy { it.kind.stage }
+
+    /**
+     * What brings the day up to [Flow.GOAL] minutes of real speech, beside what [have] holds. From [Flow.LEVEL] that is [Flow], while there is enough not yet heard.
+     * Otherwise it is videos not yet watched, the learner's own level and side of the spectrum first: slow talk about what can be seen is much the same in Hindi and Urdu.
+     * With no videos left either, it is [Flow] again with what has been heard.
+     */
+    private fun listening(content: Content, library: List<Clip>, store: Store, phase: Int, spec: Int, past: Map<String, Long>, have: List<Item>, most: Int, cool: (String) -> Boolean): List<Item> {
+        if (have.any { it.kind == Act.LISTEN }) return emptyList()
+        val queue = if (cool(Flow.ITEM)) emptyList() else Flow.queue(content.clips + library, content, store, phase)
+        fun enough(l: List<Clip>) = l.sumOf { it.seconds.toDouble() } >= Flow.GOAL * 60
+        val flow = listOf(Item(Act.LISTEN, Flow.ITEM))
+        if (enough(queue.filter { "clip:${it.id}" !in past && Flow.key(it) !in past })) return flow
+        var left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
+        val videos = content.watch.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && "watch:${it.video}" !in past && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
+            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { spec !in Curriculum.watchRegister(it, content.metadata) }, { phase - Curriculum.watchPhase(it, content.metadata) }))
+        val out = mutableListOf<Item>()
+        for (v in videos) { if (left <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); left -= v.minutes }
+        return out.ifEmpty { if (enough(queue)) flow else emptyList() }
+    }
 
     /** A recording worth a second listen: a hard one that has rested a few days, or, for someone whom speed stops, a fast one they managed. */
     private fun again(content: Content, library: List<Clip>, store: Store, aim: Aim, cool: (String) -> Boolean): Item? {

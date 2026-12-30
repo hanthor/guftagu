@@ -41,6 +41,21 @@ class ShelfTest {
         fun pass(seconds: Float) { var left = seconds; while (playing && left > 0) { val n = minOf(left, to - position); position += n; left -= n; if (position >= to) { playing = false; end() } } }
     }
 
+    @Test fun keepListeningPlaysWhatIsNewAtTheLevelFirst() {
+        val content = Content { testFiles.getValue(it) }
+        val l = listOf(clip("short", 10f), clip("mid", 30f), clip("long", 60f), clip("held", 30f, held = true), clip("hard", 30f), clip("old", 30f))
+        store.rate("hard", Felt.HARD, 1, 3); store.finish("clip:old"); day += 1
+        fun ids(level: Int) = Flow.queue(l + l, content, store, level).map { it.id }
+        assertEquals(emptyList(), ids(1))
+        assertEquals(listOf("short", "mid", "old"), ids(2), "a step above, once the level's own are through")
+        assertEquals(listOf("mid", "short", "long", "old"), ids(3))
+        store.played(l[1]); assertEquals(listOf("short", "long", "old", "mid"), ids(3))
+        assertEquals(listOf("old"), Shelf.all(l, store).map { it.id }, "only listening doesn't put it on the shelf")
+        store.addListening(Flow.GOAL * 60); assertTrue(Flow.ITEM in store.log().done)
+        val other = Store(null, { day }) {}; other.merge(store.export())
+        assertEquals(Flow.GOAL * 60, other.listened); assertEquals(Flow.GOAL * 60, other.log().listened)
+    }
+
     @Test fun itPlaysThroughByItself() {
         val t = Tape(); var heard = 0; val r = ShelfRun(t) { heard += it }; var told = 0; r.changed = { told++ }
         val l = listOf(clip("a", 10.4f), clip("b", 20.4f), clip("c", 30.4f))
