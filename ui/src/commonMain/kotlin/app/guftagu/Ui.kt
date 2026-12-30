@@ -138,7 +138,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
         privateLibrary.clearEphemeral()
     }
     /** The mix playing on the listening shelf, if any. */
-    val shelf = ShelfRun(clips, store::addTime)
+    val shelf: ShelfRun = ShelfRun(clips) { if (shelf.name == Flow.NAME) store.addListening(it) else store.addTime(it) }
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     val finder = Finder()

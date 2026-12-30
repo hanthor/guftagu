@@ -72,3 +72,48 @@ private fun shelved(env: Env) = Shelf.all(env.clipsBuiltIn + env.library + env.p
         } }
     }
 }
+
+/** The way in to [Flow], from the level where there are recordings to follow. */
+@Composable fun FlowEntry(env: Env, open: (String) -> Unit) {
+    if (env.settings.effectivePhase >= Flow.LEVEL && (env.clipsBuiltIn.isNotEmpty() || env.library.isNotEmpty()))
+        Entry(Flow.NAME, null, tr("Recordings at your level, one after another, until you stop"), false) { open("flow") }
+}
+
+/** One button, then recording after recording. Leaving the page stops them; locking the phone doesn't, where the phone can carry on. */
+@Composable fun FlowScreen(env: Env, open: (String) -> Unit) {
+    val s = env.store; val run = env.shelf
+    // Settled on opening and on each new start, so that nothing changes under the learner while it plays.
+    var round by remember { mutableIntStateOf(0) }
+    val queue = remember(round, env.packs.loaded) { Flow.queue(env.clipsBuiltIn + env.library, env.content, s) }
+    DisposableEffect(Unit) { onDispose { run.stop() } }
+    LaunchedEffect(run.on, env.clips.playing) { if (run.on && !env.clips.playing) run.pause() }
+    fun play(act: () -> Unit) { env.speaker.stop(); env.phone.carry(run); act() }
+    if (queue.isEmpty()) { Page(Flow.NAME, env) { Quiet(if (env.packs.loaded) "Nothing at your level is here yet. Get more recordings from the Library." else "One moment…") }; return }
+    val now = run.clip.takeIf { run.name == Flow.NAME && !run.over }
+    Page(Flow.NAME, env, bottom = {
+        if (now == null) Primary("Start listening", Icons.Filled.PlayArrow) { s.finish("shelf"); play { run.start(queue, name = Flow.NAME, ended = s::played) } }
+        else {
+            Primary(if (run.on) "Pause" else "Carry on") { if (run.on) run.pause() else play(run::play) }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton({ play(run::back) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Text(tr("Go back")) }
+                OutlinedButton({ play(run::next) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Text(tr("Skip")) }
+            }
+        }
+    }) {
+        if (now != null) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            Text(called(now), style = MaterialTheme.typography.titleLarge)
+            Quiet(who(now) + " · " + tr(now.sub))
+            LinearProgressIndicator({ (run.position / now.seconds).coerceIn(0f, 1f) }, Modifier.fillMaxWidth().height(8.dp),
+                color = MaterialTheme.colorScheme.secondary, trackColor = MaterialTheme.colorScheme.surfaceContainerHighest, drawStopIndicator = {})
+        } else {
+            if (run.over && run.name == Flow.NAME) { Text(tr("That's everything at your level for now."), style = MaterialTheme.typography.titleLarge); TextButton({ run.stop(); round++ }) { Text(tr("Start over")) } }
+            Text(tr("Nothing to answer. Press start and let people talk; stop whenever you like."), style = MaterialTheme.typography.bodyLarge)
+        }
+        val minutes = s.listened / 60
+        if (minutes > 0) Quiet(if (minutes < 60) tr("You've listened here for %d min.", minutes) else tr("You've listened here for %d h %d min.", minutes / 60, minutes % 60))
+        val left = queue.sumOf { it.seconds.toDouble() } / 60
+        Quiet(tr("%d recordings are waiting, %d min in all.", queue.size, left.toInt()))
+        if (now == null && left < 30 && env.downloads.left.isNotEmpty()) OutlinedButton({ open("places") }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Get more recordings")) }
+        Quiet(if (env.phone.carries) "You can lock the phone and it plays on. Going back to another page stops it." else "Keep this page open while you listen.")
+    }
+}

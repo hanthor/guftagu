@@ -3776,3 +3776,12 @@ Topsy turvy | الٹا پلٹا | उल्टा-पुल्टा
 Lost and found | کھویا اور پایا | खोया और पाया
 Veeru goes to the circus | ویرو سرکس چلا | वीरू सर्कस चला
 Singing in the rain | بارش میں گانا | बारिश में गाना
+Keep listening | سنتے رہیے | सुनते रहिए
+Recordings at your level, one after another, until you stop | آپ کی سطح کی ریکارڈنگیں، ایک کے بعد ایک، جب تک آپ نہ روکیں | आपकी सतह की रिकॉर्डिंगें, एक के बाद एक, जब तक आप न रोकें
+Nothing at your level is here yet. Get more recordings from the Library. | آپ کی سطح کی کوئی چیز ابھی یہاں نہیں۔ کتب خانے سے اور ریکارڈنگیں لیجیے۔ | आपकी सतह की कोई चीज़ अभी यहाँ नहीं। कुतुबख़ाने से और रिकॉर्डिंगें लीजिए।
+That's everything at your level for now. | فی الحال آپ کی سطح کا سب کچھ سن لیا۔ | फ़िलहाल आपकी सतह का सब कुछ सुन लिया।
+Start over | شروع سے چلائیے | शुरू से चलाइए
+Nothing to answer. Press start and let people talk; stop whenever you like. | کسی بات کا جواب نہیں دینا۔ شروع دبائیے اور لوگوں کو بولنے دیجیے، جب چاہیں روک دیجیے۔ | किसी बात का जवाब नहीं देना। शुरू दबाइए और लोगों को बोलने दीजिए, जब चाहें रोक दीजिए।
+You've listened here for %d min. | آپ نے یہاں %d منٹ سنا ہے۔ | आपने यहाँ %d मिनट सुना है।
+You've listened here for %d h %d min. | آپ نے یہاں %d گھنٹے %d منٹ سنا ہے۔ | आपने यहाँ %d घंटे %d मिनट सुना है।
+%d recordings are waiting, %d min in all. | %d ریکارڈنگیں باقی ہیں، کل %d منٹ۔ | %d रिकॉर्डिंगें बाक़ी हैं, कुल %d मिनट।

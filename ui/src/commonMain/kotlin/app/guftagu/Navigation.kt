@@ -119,6 +119,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     "shelf" -> ShelfScreen(env)
+                    "flow" -> FlowScreen(env, go)
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
