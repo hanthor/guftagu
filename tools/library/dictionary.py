@@ -550,21 +550,44 @@ def sample(path, folder, n, seed=7):
     for w in random.Random(seed).sample(words, n):
         r = book.find(*w); print(w[0], w[1], '→', f'{r[0][1]} | ' + ' '.join(r[0][3][r[1]][:1]) + ': ' + '; '.join(r[0][3][r[1]][1:4]) if r else 'NOTHING')
 
-def examples(folder, entries):
-    """For each set of spellings in Devanagari, up to 2 sentences from the recordings that say one: the shortest of at least 4 words."""
+# Read by eye: after these words of a headword, the phrases in which the recordings say another one, though no spelling shows it.
+OTHER_WORD = {'साइड': ('वेब साइड',), 'शोज़': ('या शोज़ या चप्पल',), 'डील': ('डील कंपनी',), 'क्लिक': ('बर्ड क्लिक',), 'टाई': ('टाई टूल्स',), 'हमल': ('नक़्ल व हमल', 'हमल व नक़्ल')}
+def examples(folder, rows, wanted):
+    """For each of these rows of words.tsv, up to 2 sentences from the recordings that say it: the shortest of at least 4 words,
+    those with its own Urdu spelling first. Devanagari alone is not enough: the transcripts are misspelt and words are spelt alike."""
     said = sorted({(len(hi_words(h)), h, u) for kind, u, h in lines(folder) if kind == 'pack'})
-    out = [[] for _ in entries]; want = collections.defaultdict(list)
-    for i, spellings in enumerate(entries):
-        for k in spellings: want[k].append(i)
+    spelt = []; claimed = collections.Counter(); heads = collections.Counter()
+    for c in rows:
+        parts = [p.split('~') for p in c[3].split('|')]
+        head = ur_key(c[0]), hi_key(c[1]); heads[head] += 1
+        us = {head[0], *(k for p in parts for k in p[2].split())} - {''}
+        spelt.append((head, us, {head[1], *(k.lstrip('!') for p in parts for k in p[1].split())}))
+        claimed.update({u.replace(' ', '') for u in us})
+    exact, close = ([[] for _ in wanted] for _ in range(2)); want = collections.defaultdict(list)
+    for i, n in enumerate(wanted):
+        head, us, hs = spelt[n]
+        if heads[head] > 1: continue   # another row is written the same in both scripts, so a sentence may say that one
+        skip = [f' {" ".join(hi_words(x))} ' for x in OTHER_WORD.get(rows[n][1], ())]
+        for k in hs: want[k].append((i, head[1], {u.replace(' ', '') for u in us}, skip))
+    def variant(a, b): return bones(a) == bones(b) and apart(a, b) == 1 and a.count('ھ') == b.count('ھ')
     for n, h, u in said:
         if n < 4: continue
-        for i in {i for w in hi_words(h) for i in want.get(w, ())}:
-            if len(out[i]) < 2: out[i].append(f'{h} / {u}')
-    return out
+        found = {}; line = f' {" ".join(hi_words(h))} '
+        for uw, hw in match(ur_words(u), hi_words(h)):
+            uw = uw.replace(' ', '')
+            for w in hw.split():
+                for i, head, us, skip in want.get(w, ()):
+                    if any(x in line for x in skip): continue
+                    # An Urdu spelling that another row has too does not tell short vowels or doubled letters apart.
+                    if uw in us and (w == head or claimed[uw] == 1): found[i] = exact
+                    elif not claimed[uw] and any(variant(uw, x) for x in us): found.setdefault(i, close)
+        for i, to in found.items():
+            if len(to[i]) < 2: to[i].append(f'{h} / {u}')
+    return [(a + b)[:2] for a, b in zip(exact, close)]
 
 def export_ours(path, out_path, folder=None):
     """Export all unchecked ('*' / ours) entries from words.tsv to a reviewable TSV sheet."""
-    rows = []; spellings = []
+    rows = []; every = []; wanted = []
     with open(path, encoding='utf8') as fh:
         for line in fh:
             if not line.strip() or line.startswith('#'):
@@ -572,15 +595,16 @@ def export_ours(path, out_path, folder=None):
             cols = line.rstrip('\n').split('\t')
             if len(cols) < 4:
                 continue
+            every.append(cols)
             if any(p.split('~')[0].split('#')[0].startswith('*') for p in cols[3].split('|')):
                 pos_gloss = cols[3].split('~')[0]
                 rows.append([*cols[:3], pos_gloss, '', ''])
-                spellings.append({hi_key(cols[1]), *(k.lstrip('!') for p in cols[3].split('|') for k in p.split('~')[1].split())})
+                wanted.append(len(every) - 1)
     count = len(rows)
     head = ['# ur', 'hi', 'ro', 'pos_and_glosses', 'status(ok/fix)', 'notes']
     if folder:
         head += ['example1', 'example2']
-        for row, found in zip(rows, examples(folder, spellings)): row += found + [''] * (2 - len(found))
+        for row, found in zip(rows, examples(folder, every, wanted)): row += found + [''] * (2 - len(found))
     note = '# Example sentences are from IndicVoices (AI4Bharat, CC BY 4.0).\n' if folder else ''
     with open(out_path, 'w', encoding='utf8') as out:
         out.write(note + ''.join('\t'.join(r) + '\n' for r in [head, *rows]))

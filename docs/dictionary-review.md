@@ -36,7 +36,7 @@ A CSV file with one row for each line marked: the source file, line number, id, 
 
 ## The sheet of unchecked entries
 
-[dictionary-ours-review.tsv](dictionary-ours-review.tsv) holds only the entries marked `*`, each with up to 2 sentences from the recordings that say it, where one does. Open it in a spreadsheet, keep it tab-separated, and put `ok` in the status column of each row whose meaning, gender and both spellings are right. Then:
+[dictionary-ours-review.tsv](dictionary-ours-review.tsv) holds only the entries marked `*`, each with up to 2 sentences from the recordings that say it, where one does. The sentences are found by spelling, and the transcripts have mistakes, so one may still use another word: judge the entry, not the sentence. A row has none where no sentence says it, or where the spelling cannot tell it from another word. Open it in a spreadsheet, keep it tab-separated, and put `ok` in the status column of each row whose meaning, gender and both spellings are right. Then:
 
 ```sh
 python3 tools/library/dictionary.py import-ours app/src/main/assets/languages/ur/dictionary/words.tsv docs/dictionary-ours-review.tsv
@@ -46,4 +46,4 @@ This takes the `*` off those entries and adds `| checked` to their lines in `dic
 
 To make the sheet again, which clears its status and notes, unpack or download the packs listed in `library/catalog.json` into one folder, then run `python3 tools/library/dictionary.py export-ours app/src/main/assets/languages/ur/dictionary/words.tsv docs/dictionary-ours-review.tsv <folder>`.
 
-The app's marks and meanings change only after `dictionary.py build` is run again with the Wiktionary extracts and the new `words.tsv` is committed. The top of `tools/library/dictionary.py` says how.
+Commit both `words.tsv` and `dictionary.txt` after an import. For the rows approved that is enough. A correction made in `dictionary.txt` reaches the app only after `dictionary.py build` is run again with the Wiktionary extracts and the new `words.tsv` is committed. The top of `tools/library/dictionary.py` says how.
