@@ -32,29 +32,7 @@ import kotlin.random.Random
 @Composable fun StripsListScreen(env: Env, open: (String) -> Unit) = Page("Everyday situations", env) {
     LaunchedEffect(Unit) { env.told = null }
     Quiet("Listen first, put the four pictures in order, then read along.")
-    Tiles(env.content.strips) { st, m ->
-        val done = "strip:${st.id}" in env.store.finished
-        Surface(
-            onClick = { open("strip:${st.id}") },
-            modifier = m,
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        ) {
-            Column {
-                Box {
-                    Photo(env, st.cover, Modifier.fillMaxWidth().aspectRatio(1f))
-                    if (done) Icon(
-                        Icons.Filled.Check,
-                        tr("Done"),
-                        Modifier.align(Alignment.TopEnd).padding(8.dp).size(22.dp),
-                        MaterialTheme.colorScheme.secondary,
-                    )
-                }
-                Text(tr(st.title), Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
-            }
-        }
-    }
+    Listing(env, env.content.strips.map { st -> Listed("strip:${st.id}", st.cover, st.title, null, "", Curriculum.stripPhase(st.id, env.content.metadata)) }, open)
     OutlinedButton({ open(TOGETHER) }, Modifier.fillMaxWidth()) {
         Text(tr("Practise with someone"))
     }

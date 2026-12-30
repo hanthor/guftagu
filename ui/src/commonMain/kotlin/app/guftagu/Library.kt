@@ -97,8 +97,7 @@ val PRACTISE = listOf(
                     else -> tr("Look up any word")
                 }
             }
-            if (env.course) Entry("By theme", null, tr("%d everyday themes to explore anytime", c.course.size), false, Pic(env, "welcome")) { open("course") }
-            else {
+            if (!env.course) {
                 val aim = env.aim
                 rememberUpNext(env, library, built, aim).firstOrNull()?.let {
                     Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
@@ -134,7 +133,7 @@ val PRACTISE = listOf(
     when (id) {
         "voices" -> Voices(env, open)
         MINE -> MyWords(env, open)
-        "talks" -> Tiles(env.content.dialogues) { d, m -> "talk:${d.id}".let { Tile(env, Art.of(it), d.title, d.ur, tr(d.sub), it in s.finished, m) { open(it) } } }
+        "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
         "speaking" -> {
             TellCard(env, open)
             heading("Step by step")
@@ -159,45 +158,33 @@ val PRACTISE = listOf(
         }
         "books" -> Books(env, open)
         "stories" -> {
-            @Composable fun shelf(list: List<Story>, sub: @Composable (Story) -> String) = Tiles(list) { d, m -> "story:${d.id}".let { Tile(env, it, d.title, d.ur, sub(d), it in s.finished, m) { open(it) } } }
-            shelf(env.content.stories) { tr(it.sub) }
-            if (env.content.bridge.isNotEmpty()) {
-                Text(tr("Familiar stories (Phase 3A)"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-                Quiet("Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.")
-                shelf(env.content.bridge) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
-            }
-            Text(tr("Longer stories, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-            Quiet("Written for children, and good reading for learners. They come from Pratham Books.")
-            shelf(env.content.longer) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
-            Text(tr("Old tales, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-            Quiet("From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.")
-            shelf(env.content.fables) { tr(it.sub) + " · " + tr("Sentences: %d", it.lines.size) }
+            val c = env.content
+            @Composable fun shelf(list: List<Story>, kind: String) = list.map { d -> "story:${d.id}".let { Listed(it, it, d.title, d.ur, if (kind == "Short stories") tr(d.sub) else tr(d.sub) + " · " + tr("Sentences: %d", d.lines.size), Curriculum.storyPhase(d, c.common, c.metadata), kind) } }
+            Listing(env, shelf(c.stories, "Short stories") + shelf(c.bridge, "Familiar stories") + shelf(c.longer, "Longer stories") + shelf(c.fables, "Old tales"), open, mapOf(
+                "Familiar stories" to "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.",
+                "Longer stories" to "Written for children, and good reading for learners. They come from Pratham Books.",
+                "Old tales" to "From the Panchatantra and later tellings of it, known from India to Persia and beyond. We tell them in our own words.",
+            ))
         }
-        "phrases" -> Tiles(env.content.decks) { d, m ->
+        "phrases" -> Listing(env, env.content.decks.map { d ->
             val met = d.phrases.count { "${it.id}:L" in s.memory }
-            Tile(env, Art.of("deck:${d.id}"), d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size), met == d.phrases.size, m) { open("deck:${d.id}") }
-        }
+            "deck:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub) + " · " + tr("Met %d of %d", met, d.phrases.size)) }
+        }, open, done = { key -> env.content.decks.first { "deck:${it.id}" == key }.phrases.all { "${it.id}:L" in s.memory } },
+            started = { key -> env.content.decks.first { "deck:${it.id}" == key }.phrases.any { "${it.id}:L" in s.memory } })
         "films" -> {
             WatchEntry(env, open)
             SilentVideosEntry(env, open)
             Entry("Clips from YouTube", null, s.scenes.size.let { if (it == 0) tr("Keep sentences from any video, and practise them") else tr("Clips kept: %d", it) }, false, Pic(env, "world")) { open("videos") }
         }
         "world" -> {
-            val spec = s.settings.effectiveSpectrum
+            val spec = s.settings.effectiveSpectrum; val place = s.settings.place; val meta = env.content.metadata
             Quiet("Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.")
-            val place = s.settings.place
-            (1..6).forEach { ph ->
-                val p = Phase.of(ph)
-                val group = env.content.shows.filter { Curriculum.showPhase(it.id, env.content.metadata) == ph }
-                    .sortedWith(compareBy(
-                        { if (Curriculum.varietyMatch("show", it.id, place, env.content.metadata)) 0 else 1 },
-                        { if (spec in Curriculum.showRegister(it.id, env.content.metadata)) 0 else 1 },
-                    ))
-                if (group.isNotEmpty()) {
-                    Text(tr("Level %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-                    group.forEach { w -> "show:${w.id}".let { Entry(w.title, null, tr(w.sub), it in s.finished, Pic(env, Art.of(it))) { open(it) } } }
-                }
-            }
+            // The learner's own place and way of speaking come first within each level.
+            val shows = env.content.shows.sortedWith(compareBy(
+                { if (Curriculum.varietyMatch("show", it.id, place, meta)) 0 else 1 },
+                { if (spec in Curriculum.showRegister(it.id, meta)) 0 else 1 },
+            ))
+            Listing(env, shows.map { w -> "show:${w.id}".let { Listed(it, it, w.title, null, tr(w.sub), Curriculum.showPhase(w.id, meta)) } }, open)
         }
     }
 }
@@ -277,9 +264,9 @@ private val LocalAlone = compositionLocalOf { false }
 /** What a page is about, across its top. */
 @Composable fun Banner(env: Env, picture: String) = Picture(env, picture, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(if (covered(env, picture)) 1.4f else 1.65f).clip(RoundedCornerShape(18.dp)))
 
-private fun cover(env: Env, picture: String) = picture.substringAfter(':').let { id -> env.content.books.find { "book:${it.id}" == picture }?.cover ?: "covers/$id.jpg" }
+private fun cover(env: Env, picture: String) = if (picture.endsWith(".jpg")) picture else picture.substringAfter(':').let { id -> env.content.books.find { "book:${it.id}" == picture }?.cover ?: "covers/$id.jpg" }
 /** Whether [picture] is a story or a book that came with a cover. */
-private fun covered(env: Env, picture: String) = picture.startsWith("book:") || (picture.startsWith("story:") && picture.substringAfter(':') in env.content.taleIds)
+private fun covered(env: Env, picture: String) = picture.endsWith(".jpg") || picture.startsWith("book:") || (picture.startsWith("story:") && picture.substringAfter(':') in env.content.taleIds)
 
 /** A picture from the assets, filling its place. [says] is for a screen reader. */
 @Composable fun Photo(env: Env, file: String, modifier: Modifier, says: String? = null) {

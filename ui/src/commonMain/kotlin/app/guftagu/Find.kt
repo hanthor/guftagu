@@ -36,12 +36,13 @@ class Finder {
 
 /** What a search found. [voices] is null until the recordings have been read through. */
 private class Got(val q: String, val words: List<Hit>, val close: Boolean, val voices: List<Finding>?, val own: List<Finding>) {
-    val phrases = own.filter { it.doc.id.startsWith("deck:") }; val stories = own - phrases.toSet()
+    val phrases = own.filter { it.doc.id.startsWith("deck:") }; val seen = own.filter { it.doc.id.substringBefore(':') in PICTURED }; val stories = own - phrases.toSet() - seen.toSet()
     val none get() = words.isEmpty() && own.isEmpty() && voices.isNullOrEmpty()
-    fun count(kind: Int) = when (kind) { WORDS -> words.size; VOICES -> voices.orEmpty().size; STORIES -> stories.size; else -> phrases.size }
+    fun count(kind: Int) = when (kind) { WORDS -> words.size; VOICES -> voices.orEmpty().size; STORIES -> stories.size; SEEN -> seen.size; else -> phrases.size }
 }
-private const val ALL = 0; private const val WORDS = 1; private const val VOICES = 2; private const val STORIES = 3; private const val PHRASES = 4
-private val KINDS = listOf(WORDS to "Words", VOICES to "Real voices", STORIES to "Stories and talks", PHRASES to "Phrases")
+private const val ALL = 0; private const val WORDS = 1; private const val VOICES = 2; private const val STORIES = 3; private const val PHRASES = 4; private const val SEEN = 5
+private val PICTURED = setOf("book", "strip", "watch", "silent")
+private val KINDS = listOf(WORDS to "Words", VOICES to "Real voices", STORIES to "Stories and talks", PHRASES to "Phrases", SEEN to "Books and videos")
 
 /** Words worth a search, that people in the recordings say often. A few are offered each day. */
 val TRIES = "चाय बारिश शादी सफ़र बाज़ार दोस्त खाना गर्मी बचपन गाँव शहर मौसम किताब गाना फ़िल्म क्रिकेट डॉक्टर पैसा नौकरी कपड़ा घर सड़क नदी मेला".split(' ')
@@ -174,7 +175,7 @@ private fun Env.oneScript() = settings.let { s -> val ro = s.roman && !s.readsHi
 @Composable private fun OwnFound(env: Env, f: Finding, go: (String) -> Unit) = Panel(onClick = { go(f.doc.id) }) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         val id = f.doc.id
-        Thumb(env, if (id.startsWith("story:")) id else Art.of(id))
+        Thumb(env, if (id.startsWith("story:") || id.startsWith("book:")) id else Art.of(id))
         Text(if (id.startsWith("topic:")) env.gist(env.you(env.content.topics[id.substringAfter(':').toInt()].line)) else tr(f.doc.titles[0]), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         if (id in env.store.finished) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
     }

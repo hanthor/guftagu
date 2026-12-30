@@ -2227,6 +2227,15 @@ destination | وہ جگہ جہاں پہنچنا ہو | वह जगह जह�
 # Phases, spectrum slider, placement check, and expanded Today cards
 Namaste! | نمستے! | नमस्ते!
 Where you are | آپ کہاں ہیں | आप कहाँ हैं
+All levels | سب مرحلے | सब चरण
+For your level | آپ کے مرحلے کے لیے | आपके चरण के लिए
+Any level | کوئی بھی مرحلہ | कोई भी चरण
+Started | شروع کیا ہوا | शुरू किया हुआ
+New to you | آپ کے لیے نیا | आपके लिए नया
+Familiar stories | جانی پہچانی کہانیاں | जानी-पहचानी कहानियाँ
+Longer stories | لمبی کہانیاں | लंबी कहानियाँ
+Old tales | پرانی کہانیاں | पुरानी कहानियाँ
+Books and videos | کتابیں اور ویڈیو | किताबें और वीडियो
 Level %d of 6 | مرحلہ %d، ۶ میں سے | चरण %d, 6 में से
 Remember | یاد کریں | याद करें
 Take in | سنیں اور دیکھیں | सुनें और देखें
