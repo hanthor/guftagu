@@ -2,6 +2,8 @@ package app.guftagu
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onAllNodesWithText
@@ -35,7 +37,10 @@ class PlacePickerTest {
     private fun ComposeUiTest.settings() {
         val env = Env(content, store, Mute, Deaf, NoTape, NoClips, towns, packs, NoPost, FakePhone(), lazy { Dictionary("", "") }, { it() }, {})
         setContent { CompositionLocalProvider(LocalTongue provides Tongue(Words(""), false, false)) { GuftaguTheme(Fonts(FontFamily.Default, FontFamily.Default), false) { ProgressTab(env, Modifier) {} } } }
+        waitForIdle(); openSettings()
     }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
     private fun ComposeUiTest.has(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
 
     // Settings has one place selector, the chips under "Focus variety". [onNodeWithText] fails if there are two.

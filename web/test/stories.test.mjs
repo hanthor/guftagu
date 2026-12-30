@@ -48,7 +48,7 @@ test('a conversation: hear, answer, compare, and once more as a woman', async t 
   await p.locator('button.reply', { hasText: 'तशरीफ़' }).click(); await p.getByText('Compare them all').waitFor(); await p.shot('124-talk-compared', true); await p.tap1('Continue')
   let turns = 1; for (;;) { turns++; await p.tap1("I've said it. Show replies"); while (await p.locator('.bottom button').isDisabled()) await p.locator('button.reply').first().click(); const last = await p.locator('.bottom button').innerText(); await p.locator('.bottom button').click(); if (last === 'End the conversation') break }
   assert.match(await p.locator('h2').first().innerText(), new RegExp(`^\\d+ of ${turns} replies in full Lucknow style$`)); assert.equal(await p.locator('.say').count(), 2 * turns); await p.shot('125-talk-end', true)
-  await p.tap1('Hear the whole conversation'); await p.locator('.say.now').waitFor(); await p.tap1('Play it again'); await p.getByRole('button', { name: 'karti hoon' }).click(); await p.goto(U + '/you'); assert.equal(await p.getByRole('button', { name: 'karti hoon' }).getAttribute('aria-pressed'), 'true'); await p.shot('126-settings', true)
+  await p.tap1('Hear the whole conversation'); await p.locator('.say.now').waitFor(); await p.tap1('Play it again'); await p.getByRole('button', { name: 'karti hoon' }).click(); await p.you(); assert.equal(await p.getByRole('button', { name: 'karti hoon' }).getAttribute('aria-pressed'), 'true'); await p.shot('126-settings', true)
 })
 
 for (const [who, tick, lang] of [['Hindi', /Hindi letters|हिन्दी के/, 'hi'], ['Urdu', /Urdu letters|اردو کے/, 'ur']]) test(`stories and conversations with ${who} only have no English anywhere`, async t => {
@@ -86,7 +86,7 @@ test('a slow voice that tells of no words is not cut off in a long line', async 
 test('each speaker gets the Urdu voice that suits them', async t => {
   const uzma = 'Microsoft Uzma Online (Natural) - Urdu (Pakistan)', asad = 'Microsoft Asad Online (Natural) - Urdu (Pakistan)', salman = 'Microsoft Salman Online (Natural) - Urdu (India)'
   for (const [voices, want] of [[[uzma, asad], [[asad, 1], [uzma, 1]]], [[uzma, salman], [[salman, 1], [uzma, 1]]], [[salman], [[salman, 1], [salman, 1.25]]]]) {
-    const p = await person(t, SCREEN); await speaks(p, voices.map(n => [n, 'ur-PK', true])); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByRole('button', { name: 'karti hoon' }).click()
+    const p = await person(t, SCREEN); await speaks(p, voices.map(n => [n, 'ur-PK', true])); await knows(p, /^Comfortable/, [/Hindi letters/]); await p.you(); await p.getByRole('button', { name: 'karti hoon' }).click()
     await p.goto(U + '/talk/mehmaan'); await p.waitForFunction(() => window.said.length === 1); await p.tap1("I've said it. Show replies"); await p.locator('button.reply').first().click(); await p.waitForFunction(() => window.said.length === 2)
     assert.deepEqual(await p.evaluate(() => window.said.map(s => [s[0], s[2]])), want, voices.join())
   }
@@ -108,7 +108,7 @@ test('stories and conversations in the dark, with large text, on a small phone',
 })
 
 test('the simpler words for a word can be heard, too', async t => {
-  const p = await person(t); await speaks(p); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
+  const p = await person(t); await speaks(p); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
   await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); const list = p.locator('main > .panel'); assert.ok(await list.count() > 2); await p.evaluate(() => { window.said.length = 0 })
   const simple = await list.first().locator('.t').nth(1).innerText(); await list.first().getByRole('button', { name: 'सुनिए' }).click(); await p.waitForFunction(() => window.said.length === 1); assert.equal(await p.evaluate(() => window.said[0][1]), simple)
   // And on a word's own page.
@@ -118,7 +118,7 @@ test('the simpler words for a word can be heard, too', async t => {
 
 /** A story read by someone with No English, whose browser has a voice on the device and one that works online. */
 async function onlineLeft(t, far, how) {
-  const p = await person(t, how); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false, far]]); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
+  const p = await person(t, how); await speaks(p, [['Lekha', 'hi-IN', true], ['Far', 'hi-IN', false, far]]); await begin(p, /^Comfortable/, [/Hindi letters/]); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang === 'hi')
   await p.goto(U + '/story/nawab'); await p.locator('.bottom button').click(); await p.locator('.say').first().waitFor(); return p
 }
 /** Taps [listen], sees that nothing goes out before the note about it is in sight, and that the next tap plays. */

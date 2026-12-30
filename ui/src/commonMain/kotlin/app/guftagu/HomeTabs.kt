@@ -540,184 +540,185 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 })
             }
         }
-        Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
-        if (env.course) {
-            Text(tr("Learning path"), style = MaterialTheme.typography.titleMedium)
-            Entry("Where you are", null, tr("Level %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
-            Panel {
-                Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
-                SpectrumPicker(env)
-                Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Variety.entries.forEach { v ->
-                        FilterChip(
-                            selected = s.settings.place.equals(v.place, ignoreCase = true),
-                            onClick = { choosePlace(env, v.place) },
-                            label = { Text(tr(v.label)) },
-                        )
-                    }
-                }
-                PakistanNote(env)
-                val visibleInterests = Course.INTERESTS.keys.filter { it in s.settings.interests || env.packs.labels.count(it) > 0 }
-                if (visibleInterests.isNotEmpty()) {
-                    Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.titleMedium)
-                    Quiet("Choose up to three, or none.")
+        Fold("Settings") {
+            if (env.course) {
+                Text(tr("Learning path"), style = MaterialTheme.typography.titleMedium)
+                Entry("Where you are", null, tr("Level %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
+                Panel {
+                    Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
+                    SpectrumPicker(env)
+                    Text(tr("Focus variety"), style = MaterialTheme.typography.titleMedium)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        visibleInterests.forEach { k ->
-                            val on = k in s.settings.interests
-                            val n = env.packs.labels.count(k)
+                        Variety.entries.forEach { v ->
                             FilterChip(
-                                selected = on,
-                                onClick = { s.update { it.copy(interests = if (on) it.interests - k else it.interests + k) } },
-                                label = { Text(tr(k) + if (n > 0) " · $n" else "") },
-                                enabled = on || s.settings.interests.size < 3,
+                                selected = s.settings.place.equals(v.place, ignoreCase = true),
+                                onClick = { choosePlace(env, v.place) },
+                                label = { Text(tr(v.label)) },
                             )
                         }
                     }
-                    Course.INTERESTS.keys.filter { it in s.settings.interests }.forEach { k ->
-                        val n = env.packs.labels.count(k)
-                        if (n < Course.THIN) Quiet(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n))
+                    PakistanNote(env)
+                    val visibleInterests = Course.INTERESTS.keys.filter { it in s.settings.interests || env.packs.labels.count(it) > 0 }
+                    if (visibleInterests.isNotEmpty()) {
+                        Text(tr("What do you like to talk about?"), style = MaterialTheme.typography.titleMedium)
+                        Quiet("Choose up to three, or none.")
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            visibleInterests.forEach { k ->
+                                val on = k in s.settings.interests
+                                val n = env.packs.labels.count(k)
+                                FilterChip(
+                                    selected = on,
+                                    onClick = { s.update { it.copy(interests = if (on) it.interests - k else it.interests + k) } },
+                                    label = { Text(tr(k) + if (n > 0) " · $n" else "") },
+                                    enabled = on || s.settings.interests.size < 3,
+                                )
+                            }
+                        }
+                        Course.INTERESTS.keys.filter { it in s.settings.interests }.forEach { k ->
+                            val n = env.packs.labels.count(k)
+                            if (n < Course.THIN) Quiet(tr("%s: only %d recordings so far, so you'll soon have heard them.", tr(k), n))
+                        }
                     }
                 }
+                SprintsEntry(env, route)
+                Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
+                Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
+            } else {
+                Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
             }
-            SprintsEntry(env, route)
-            Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
-            Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
-        } else {
-            Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }
-        }
-        Text(tr("Practice & voice"), style = MaterialTheme.typography.titleMedium)
-        Panel {
-            Text(tr(if (env.course) "New phrases and words a day" else "New words a day"), style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
-            if (env.course) {
-                Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium)
-                Quiet("Hindi and Urdu verbs change with who is speaking.")
-                GenderPicker(s)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(tr("Listening-only start"), style = MaterialTheme.typography.titleMedium)
-                        Quiet("Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.")
-                    }
-                    Switch(s.settings.listenOnly, { on -> s.update { it.copy(listenOnly = on) } }, Modifier.padding(start = 12.dp))
-                }
-                TeacherSwitch(env)
-                // The choice is between the Hindi voice and the Urdu one.
-                Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
-                }
-                VoiceInUse(env)
-                Quiet("The Hindi voice usually pronounces better, even Urdu words.")
-                if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
-            } else if (Voice.bengali(env.content.language.voices)) {
-                Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
-                // Today has no help without a course, so a voice that didn't play gets it here, and isn't said to be in use.
-                if (!env.speaker.silent) VoiceInUse(env)
-                if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
-            }
-        }
-        if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
-        Text(tr("Reading & display"), style = MaterialTheme.typography.titleMedium)
-        Panel {
-            Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium)
-            ScriptPicker(s)
-            if (env.course) {
-                ReadsPicker(env)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(tr("Show scene pictures"), style = MaterialTheme.typography.titleMedium)
-                        Quiet("Illustrations for stories, conversations and recordings.")
-                    }
-                    Switch(s.settings.scenePics, { on -> s.update { it.copy(scenePics = on) } }, Modifier.padding(start = 12.dp).testTag("scene_pics"))
-                }
-            }
-            // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
-            if (env.course || s.settings.urduOnly) {
-                HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                UrduOnlySwitch(s)
-            }
-        }
-        Text(tr("Content & backup"), style = MaterialTheme.typography.titleMedium)
-        if (env.course && (env.downloads.towns.isNotEmpty() || env.packs.installed.isNotEmpty())) {
-            Entry("Get more recordings", null, tr("%d installed", env.packs.clips.size + env.content.clips.size), false) { route("places") }
-        }
-        Panel {
-            Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
-            Quiet(env.phone.cloudBackupHint)
-            if (env.phone.canLinkCloudBackup) {
-                val linked = env.phone.linkedBackupName
-                if (linked == null) {
-                    OutlinedButton({ linkCloud("guftagu-backup.json") }) { Text(tr(env.phone.cloudLinkLabel)) }
-                } else {
-                    Fact("Linked cloud backup", linked)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton({
-                            message = if (env.phone.syncCloudBackup(s.export())) "Cloud backup synced." else "Couldn't sync that file. Try linking it again."
-                        }) { Text(tr("Sync now")) }
-                        OutlinedButton({
-                            val json = env.phone.readCloudBackup()
-                            if (json != null) pending = json else message = "Couldn't open that file."
-                        }) { Text(tr("Restore from cloud")) }
-                        TextButton({ env.phone.unlinkCloudBackup(); message = "Cloud backup unlinked." }) { Text(tr("Unlink")) }
-                    }
-                }
-            }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
-                OutlinedButton({ open() }) { Text(tr("Restore")) }
-                if (s.kept.isNotEmpty()) OutlinedButton({ env.phone.share(s.exportWordsCsv()) }) { Text(tr("Export words")) }
-            }
-        }
-        message?.let { Quiet(it) }
-        Text(tr("Feedback & about"), style = MaterialTheme.typography.titleMedium)
-        if (s.heard.keys.any { !isPrivateClipId(it) }) Panel {
-            Text(tr("Help improve the recordings"), style = MaterialTheme.typography.titleMedium)
-            Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")
-            OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
-        }
-        if (env.post.open) {
+            Text(tr("Practice & voice"), style = MaterialTheme.typography.titleMedium)
             Panel {
-                Text(tr("Send feedback"), style = MaterialTheme.typography.titleMedium)
-                Quiet("Spot a typo, bad audio, or an idea? Tell us in a tap, with no account.")
-                OutlinedButton({ showFeedback = true; feedbackSent = false }) { Text(tr("Send feedback")) }
-                if (env.post.votes.notesLeft > 0) Quiet("Saved — will send when online.")
-                else if (feedbackSent) Quiet("Thanks — your feedback was sent.")
-            }
-        }
-        VotesPanel(env)
-        Panel {
-            Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
-            Quiet("No account, no ads of our own and no tracking. The full policy opens in your browser.")
-            TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
-        }
-        if (env.course) Panel {
-            Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
-            if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
-            else Text(buildAnnotatedString {
-                append("From ")
-                withLink(LinkAnnotation.Url("https://huggingface.co/datasets/ai4bharat/IndicVoices")) { append("IndicVoices by AI4Bharat") }
-                append(", used under ")
-                withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
-                append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.\n\nThe longer stories are from ")
-                withLink(LinkAnnotation.Url("https://storyweaver.org.in")) { append("Pratham Books' StoryWeaver") }
-                append(", under the same licence. Each one names its writer and translators, and says what was changed.\n\nThe picture books are from ")
-                withLink(LinkAnnotation.Url("https://globalstorybooks.net")) { append("Global Storybooks") }
-                append(" and the African Storybook, each under the Creative Commons licence it names. Urdu by Samrina Sana, read aloud by Sadia Shad.")
-            }, style = MaterialTheme.typography.bodyMedium)
-            if (!env.settings.urduOnly) FromWiktionary()
-        }
-        else listOfNotNull(env.content.language.recordings, env.content.language.words).takeIf { it.isNotEmpty() }?.let { from -> Panel {
-            Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
-            if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
-            else from.forEach { c ->
-                Text(c.text, style = MaterialTheme.typography.bodyMedium)
-                Row {
-                    TextButton({ runCatching { links.openUri(c.url) } }) { Text("Source") }
-                    TextButton({ runCatching { links.openUri(c.licenceUrl) } }) { Text("Licence") }
+                Text(tr(if (env.course) "New phrases and words a day" else "New words a day"), style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(0, 4, 8, 12, 20).forEach { n -> FilterChip(s.settings.newPerDay == n, { s.update { it.copy(newPerDay = n) } }, { Text("$n") }) } }
+                if (env.course) {
+                    Text(tr("About myself I say"), style = MaterialTheme.typography.titleMedium)
+                    Quiet("Hindi and Urdu verbs change with who is speaking.")
+                    GenderPicker(s)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(tr("Listening-only start"), style = MaterialTheme.typography.titleMedium)
+                            Quiet("Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.")
+                        }
+                        Switch(s.settings.listenOnly, { on -> s.update { it.copy(listenOnly = on) } }, Modifier.padding(start = 12.dp))
+                    }
+                    TeacherSwitch(env)
+                    // The choice is between the Hindi voice and the Urdu one.
+                    Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("auto" to "Hindi first", "ur" to "Urdu first").forEach { (v, l) -> FilterChip((s.settings.voice == "ur") == (v == "ur"), { s.update { it.copy(voice = v) }; env.speaker.choose() }, { Text(tr(l)) }) }
+                    }
+                    VoiceInUse(env)
+                    Quiet("The Hindi voice usually pronounces better, even Urdu words.")
+                    if (env.speaker.voice == Voice.NONE) VoiceHelp(env)
+                } else if (Voice.bengali(env.content.language.voices)) {
+                    Text(tr("Voice"), style = MaterialTheme.typography.titleMedium)
+                    // Today has no help without a course, so a voice that didn't play gets it here, and isn't said to be in use.
+                    if (!env.speaker.silent) VoiceInUse(env)
+                    if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
                 }
             }
-        } }
+            if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
+            Text(tr("Reading & display"), style = MaterialTheme.typography.titleMedium)
+            Panel {
+                Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium)
+                ScriptPicker(s)
+                if (env.course) {
+                    ReadsPicker(env)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(tr("Show scene pictures"), style = MaterialTheme.typography.titleMedium)
+                            Quiet("Illustrations for stories, conversations and recordings.")
+                        }
+                        Switch(s.settings.scenePics, { on -> s.update { it.copy(scenePics = on) } }, Modifier.padding(start = 12.dp).testTag("scene_pics"))
+                    }
+                }
+                // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
+                if (env.course || s.settings.urduOnly) {
+                    HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                    UrduOnlySwitch(s)
+                }
+            }
+            Text(tr("Content & backup"), style = MaterialTheme.typography.titleMedium)
+            if (env.course && (env.downloads.towns.isNotEmpty() || env.packs.installed.isNotEmpty())) {
+                Entry("Get more recordings", null, tr("%d installed", env.packs.clips.size + env.content.clips.size), false) { route("places") }
+            }
+            Panel {
+                Text(tr("Backup"), style = MaterialTheme.typography.titleMedium)
+                Quiet(env.phone.cloudBackupHint)
+                if (env.phone.canLinkCloudBackup) {
+                    val linked = env.phone.linkedBackupName
+                    if (linked == null) {
+                        OutlinedButton({ linkCloud("guftagu-backup.json") }) { Text(tr(env.phone.cloudLinkLabel)) }
+                    } else {
+                        Fact("Linked cloud backup", linked)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton({
+                                message = if (env.phone.syncCloudBackup(s.export())) "Cloud backup synced." else "Couldn't sync that file. Try linking it again."
+                            }) { Text(tr("Sync now")) }
+                            OutlinedButton({
+                                val json = env.phone.readCloudBackup()
+                                if (json != null) pending = json else message = "Couldn't open that file."
+                            }) { Text(tr("Restore from cloud")) }
+                            TextButton({ env.phone.unlinkCloudBackup(); message = "Cloud backup unlinked." }) { Text(tr("Unlink")) }
+                        }
+                    }
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton({ save("guftagu-backup.json") }) { Text(tr("Save backup")) }
+                    OutlinedButton({ open() }) { Text(tr("Restore")) }
+                    if (s.kept.isNotEmpty()) OutlinedButton({ env.phone.share(s.exportWordsCsv()) }) { Text(tr("Export words")) }
+                }
+            }
+            message?.let { Quiet(it) }
+            Text(tr("Feedback & about"), style = MaterialTheme.typography.titleMedium)
+            if (s.heard.keys.any { !isPrivateClipId(it) }) Panel {
+                Text(tr("Help improve the recordings"), style = MaterialTheme.typography.titleMedium)
+                Quiet("You can send the makers, or anyone else, how the recordings went for you. You'll see everything in it first.")
+                OutlinedButton({ report = true }) { Text(tr("Share how it's going")) }
+            }
+            if (env.post.open) {
+                Panel {
+                    Text(tr("Send feedback"), style = MaterialTheme.typography.titleMedium)
+                    Quiet("Spot a typo, bad audio, or an idea? Tell us in a tap, with no account.")
+                    OutlinedButton({ showFeedback = true; feedbackSent = false }) { Text(tr("Send feedback")) }
+                    if (env.post.votes.notesLeft > 0) Quiet("Saved — will send when online.")
+                    else if (feedbackSent) Quiet("Thanks — your feedback was sent.")
+                }
+            }
+            VotesPanel(env)
+            Panel {
+                Text(tr("Privacy"), style = MaterialTheme.typography.titleMedium)
+                Quiet("No account, no ads of our own and no tracking. The full policy opens in your browser.")
+                TextButton({ if (runCatching { links.openUri(PRIVACY) }.isFailure) message = "Nothing on this phone could open that link." }) { Text(tr("Privacy policy")) }
+            }
+            if (env.course) Panel {
+                Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
+                if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
+                else Text(buildAnnotatedString {
+                    append("From ")
+                    withLink(LinkAnnotation.Url("https://huggingface.co/datasets/ai4bharat/IndicVoices")) { append("IndicVoices by AI4Bharat") }
+                    append(", used under ")
+                    withLink(LinkAnnotation.Url("https://creativecommons.org/licenses/by/4.0/")) { append("CC BY 4.0") }
+                    append(". Shortened, cleaned of noise and compressed. Transcripts lightly corrected; Devanagari, roman and English added for this app.\n\nThe longer stories are from ")
+                    withLink(LinkAnnotation.Url("https://storyweaver.org.in")) { append("Pratham Books' StoryWeaver") }
+                    append(", under the same licence. Each one names its writer and translators, and says what was changed.\n\nThe picture books are from ")
+                    withLink(LinkAnnotation.Url("https://globalstorybooks.net")) { append("Global Storybooks") }
+                    append(" and the African Storybook, each under the Creative Commons licence it names. Urdu by Samrina Sana, read aloud by Sadia Shad.")
+                }, style = MaterialTheme.typography.bodyMedium)
+                if (!env.settings.urduOnly) FromWiktionary()
+            }
+            else listOfNotNull(env.content.language.recordings, env.content.language.words).takeIf { it.isNotEmpty() }?.let { from -> Panel {
+                Text(tr("About the recordings"), style = MaterialTheme.typography.titleMedium)
+                if (env.settings.urduOnly) Quiet("Credits and licences appear here in English when No English is off.")
+                else from.forEach { c ->
+                    Text(c.text, style = MaterialTheme.typography.bodyMedium)
+                    Row {
+                        TextButton({ runCatching { links.openUri(c.url) } }) { Text("Source") }
+                        TextButton({ runCatching { links.openUri(c.licenceUrl) } }) { Text("Licence") }
+                    }
+                }
+            } }
+        }
     }
     if (showFeedback && env.post.open) {
         FeedbackOverlay(env, FeedbackTarget("app", "progress"), onDismiss = { showFeedback = false }, onSent = { feedbackSent = true })
@@ -751,6 +752,18 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         }, dismissButton = { TextButton({ pending = null }) { Text(tr("Keep current")) } }, title = { Text(tr("Replace progress?")) },
             text = { Text(tr("Merge combines both devices and keeps your current settings. Replace overwrites everything on this phone.")) })
     }
+}
+
+/** Shut until asked for, so that You opens on how the learner is getting on. */
+@Composable private fun Fold(title: String, content: @Composable ColumnScope.() -> Unit) {
+    var open by rememberSaveable(title) { mutableStateOf(false) }
+    OutlinedCard({ open = !open }, Modifier.fillMaxWidth().testTag(if (open) "fold_open" else "fold_shut")) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(tr(title), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            Text(if (open) "−" else "+", style = MaterialTheme.typography.titleLarge)
+        }
+    }
+    if (open) Column(verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }
 
 /** With large text the value goes to a line of its own, so that the label isn't squeezed until its words break. */

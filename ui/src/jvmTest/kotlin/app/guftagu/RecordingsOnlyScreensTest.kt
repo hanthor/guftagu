@@ -62,7 +62,9 @@ class RecordingsOnlyScreensTest {
             }
         }
     }
-    private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+    private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle(); if (text == "You") openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
     private fun ComposeUiTest.back() { onAllNodesWithContentDescription("Back").onLast().performClick(); waitForIdle() }
     private fun ComposeUiTest.absent(vararg texts: String) = texts.forEach { onAllNodesWithText(it, substring = true).assertCountEquals(0) }
 

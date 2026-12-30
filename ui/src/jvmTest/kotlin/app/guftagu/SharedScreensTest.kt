@@ -45,7 +45,9 @@ class SharedScreensTest {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
             GuftaguTheme(fonts, dark) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { Surface(color = MaterialTheme.colorScheme.background) { screen() } } }
         }
-    }
+    }.also { waitForIdle(); openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
     private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
 
     /** Goes over one screen in both themes with text half as large again. [last] stands at its end and must be reachable, inside the screen's width. */

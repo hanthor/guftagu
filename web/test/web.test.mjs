@@ -101,7 +101,7 @@ test('what is kept plays without the internet', async t => {
   await p.goto(U + '/all?q=paani'); await p.locator('main li').first().waitFor()
   const other = id === 'dar' ? 'order' : 'dar'
   await p.goto(U + '/r/' + other); await p.tap1('Play'); await p.getByText("You're offline, and this one isn't kept in this browser.").waitFor(); await p.shot('42-offline-not-kept')
-  await c.setOffline(false); await p.goto(U + '/you'); await p.getByText(/^1 recording · /).waitFor(); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
+  await c.setOffline(false); await p.you(); await p.getByText(/^1 recording · /).waitFor(); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
 })
 
 test('the short ones of a theme can be kept together', { skip: !packs }, async t => {
@@ -111,7 +111,7 @@ test('the short ones of a theme can be kept together', { skip: !packs }, async t
 })
 
 test("the Android app's backup goes in and comes out whole", async t => {
-  const p = await person(t); const android = join(TOP, 'core/src/commonTest/data/backup-1.10.json'); await begin(p); await p.goto(U + '/you'); await p.getByText('Backup', { exact: true }).waitFor(); await p.shot('50-settings', true)
+  const p = await person(t); const android = join(TOP, 'core/src/commonTest/data/backup-1.10.json'); await begin(p); await p.you(); await p.getByText('Backup', { exact: true }).waitFor(); await p.shot('50-settings', true)
   const put = async f => { await p.locator('input[type=file]').setInputFiles(f); await p.shot('51-replace'); await p.tap1('Replace') }
   const take = async () => { const [d] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')]); assert.equal(d.suggestedFilename(), 'guftagu-backup.json'); return readFileSync(await d.path(), 'utf8') }
   const mine = await take(); await put({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') }); await p.getByText("That file isn't a Guftagu backup. Nothing was changed.").waitFor(); assert.deepEqual(JSON.parse(await take()), JSON.parse(mine))
@@ -142,12 +142,12 @@ test('a clip from a video is marked, kept, played and removed', async t => {
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).scenes), [])
 })
 test("a video that can't be played here says so, in Urdu too, on a small phone", async t => {
-  const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.locator('.list a').first().waitFor(); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
+  const p = await person(t, SMALL); await tube(p, 150); await begin(p); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/videos'); await p.locator('.list a').first().waitFor(); await p.shot('64-videos-no-english', true); assert.deepEqual(await latin(p), [])
   await p.locator('.list a').first().click(); await p.locator('.panel .main').click(); await p.locator('[role=alert] b').waitFor(); await p.shot('65-no-video', true); assert.deepEqual(await latin(p), [])
   assert.equal(await p.locator('iframe').count(), 0); assert.match(await p.locator('.panel a').first().getAttribute('href'), /^https:\/\/www\.youtube\.com\/watch\?v=/)
 })
 test('no English shows while a page loads, for those who chose none', async t => {
-  const p = await person(t); await begin(p); await p.goto(U + '/you'); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en')
+  const p = await person(t); await begin(p); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en')
   // The core comes only when let go, as on a slow connection. Nothing may answer in its place.
   await p.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k) })
   let go; const held = new Promise(r => { go = r }); await p.context().route(/\/a\/core-/, async r => { await held; await r.continue() })
@@ -246,7 +246,7 @@ test("a downloaded recording's word times come with its text, are kept with it a
   await looked(p); await p.goto(U + '/r/' + id); await looked(p)
   await p.getByRole('button', { name: /^Keep for offline/ }).click(); await p.getByText('Kept. They play without the internet.').waitFor(); await c.setOffline(true)
   await text(p, id); await p.locator('.say .icon').first().click(); await p.locator('.say.now .said').first().waitFor(); right(lines, await p.evaluate(() => seen(2))); await p.shot('82-word-offline')
-  await c.setOffline(false); await p.goto(U + '/you'); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
+  await c.setOffline(false); await p.you(); await p.tap1('Remove them all'); await p.getByText('Keep a recording, or a whole theme').waitFor()
   assert.deepEqual(await p.evaluate(async () => (await (await caches.open('kept')).keys()).map(r => r.url)), [])
 })
 
