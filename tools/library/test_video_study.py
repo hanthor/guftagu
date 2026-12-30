@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -126,3 +127,13 @@ def test_batch_cmd_filters_by_phase():
     assert '# Phase 4' in p4
     assert '6tOKy90Udv0' in p4
     assert '# Phase 1' not in p4
+
+
+def test_study_sheet_lists_20_distinct_known_videos():
+    path = os.path.join(video_study.ROOT, 'docs/video-study-sheet.md')
+    with open(path, encoding='utf8') as f:
+        rows = [line for line in f if re.match(r'\| \d \|', line)]
+    assert len(rows) == 20
+    ids = [video_study.extract_youtube_id(re.search(r'\((https://[^)]+)\)', r).group(1)) for r in rows]
+    assert len(set(ids)) == 20
+    assert set(ids) <= video_study.known_video_ids()
