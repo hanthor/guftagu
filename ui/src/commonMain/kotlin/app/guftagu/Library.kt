@@ -126,6 +126,37 @@ val PRACTISE = listOf(
     }
 }
 
+/**
+ * The ways of speaking, each at the level where it starts, laid out as [Listing] does: what is at the learner's level first, then the rest by level,
+ * so nothing is out of sight. Telling about the day heads the page for anyone who can hold a conversation.
+ */
+@Composable private fun Speaking(env: Env, open: (String) -> Unit) {
+    @Composable fun heading(text: String) = Text(text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+    val level = env.settings.effectiveSpeakPhase
+    val ways = buildList<Pair<Int, @Composable () -> Unit>> {
+        if (level < 3) add(3 to { TellCard(env, open) })
+        add(2 to { Entry("Routines", null, tr("Do it, say it, then teach it"), false, Pic(env, "chai")) { open("routines") } })
+        add(3 to { Entry("Things to talk about", null, tr("A question, and your own answer"), false, Pic(env, "speaking")) { open("things") } })
+        if (env.packs.installed.isNotEmpty()) add(3 to { Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false, Pic(env, "voices")) { open("rounds") } })
+        add(3 to { RealEntries(env, open) })
+        add(4 to { Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") } })
+        add(4 to { SketchEntry(env, open) })
+        add(4 to { Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") } })
+        env.content.interviews.minOfOrNull { it.phase }?.let { add(it to { InterviewsEntry(env, open) }) }
+        add(4 to { SayingsEntry(env, open) })
+        add(6 to { SprintsEntry(env, open) })
+    }
+    if (level >= 3) TellCard(env, open)
+    val levels = ways.map { it.first }.distinct().sorted()
+    val mine = levels.lastOrNull { it <= level } ?: levels.first()
+    heading(tr("For your level"))
+    ways.filter { it.first == mine }.forEach { it.second() }
+    (levels - mine).forEach { n ->
+        heading(tr("Level %d: %s", n, tr(Phase.of(n).title)))
+        ways.filter { it.first == n }.forEach { it.second() }
+    }
+}
+
 /** One part of the Library or of Practise, by its id. */
 @Composable fun PartScreen(env: Env, id: String, open: (String) -> Unit, back: () -> Unit) = Page((LIBRARY + PRACTISE).first { it.id == id }.title, env, back = back) {
     val s = env.store
@@ -134,21 +165,7 @@ val PRACTISE = listOf(
         "voices" -> Voices(env, open)
         MINE -> MyWords(env, open)
         "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
-        "speaking" -> {
-            TellCard(env, open)
-            heading("Step by step")
-            Entry("Routines", null, tr("Do it, say it, then teach it"), false, Pic(env, "chai")) { open("routines") }
-            heading("In your own words")
-            Entry("Things to talk about", null, tr("A question, and your own answer"), false, Pic(env, "speaking")) { open("things") }
-            Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") }
-            SketchEntry(env, open)
-            Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") }
-            InterviewsEntry(env, open)
-            if (env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false, Pic(env, "voices")) { open("rounds") }
-            heading("From real phone calls")
-            RealEntries(env, open)
-            SprintsEntry(env, open)
-        }
+        "speaking" -> Speaking(env, open)
         "reading" -> ReadingLessons(env, open)
         "ear" -> { PhonemesEntry(env, open); StructuredInputEntry(env, open) }
         "together" -> {

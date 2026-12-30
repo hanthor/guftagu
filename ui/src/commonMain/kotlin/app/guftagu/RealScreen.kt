@@ -19,6 +19,10 @@ private const val SAYING = "A proverb for the moment"
 @Composable fun RealEntries(env: Env, open: (String) -> Unit) {
     Entry(KEEP, null, tr("Short phrases from real phone calls, for when you'd otherwise fall silent"), false, Pic(env, "calls")) { open("keep") }
     Entry(TEN, null, tr("Hear one form in lines people really said, then tell something with it"), false, Pic(env, "voices")) { open("forms") }
+}
+
+/** Kept apart, since it comes a level after the other two from real calls. */
+@Composable fun SayingsEntry(env: Env, open: (String) -> Unit) {
     Entry(SAYING, null, tr("Six moments, and what people say in them"), false, Pic(env, "poetry")) { open("sayings") }
 }
 
