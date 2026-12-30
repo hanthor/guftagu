@@ -24,6 +24,8 @@ data class PhaseStatus(
  */
 object PhaseEngine {
     const val SNOOZE_DAYS = 7L
+    /** Days of practice before a beginner is offered the second level: understanding takes longer than a few books. */
+    const val FIRST_DAYS = 14
 
     /**
      * Computes receptive [Ability] from all meaningful comprehension signals:
@@ -125,7 +127,7 @@ object PhaseEngine {
         val showsDone = content.shows.count { "show:${it.id}" in store.finished }
 
         return when (current) {
-            1 -> (ph1Books >= 4 && (watchL1 >= 5 || togetherCount >= 3)) || comfClips(2) >= 2
+            1 -> store.days.values.count { it.active } >= FIRST_DAYS && ((ph1Books >= 4 && (watchL1 >= 12 || togetherCount >= 3)) || comfClips(2) >= 5)
             2 -> (ph2Books >= 3 || fablesDone >= 3) && comfClips(2) >= 5 && able.words >= 1100f
             3 -> comfClips(3, 20f) >= 10 && ph3Stories >= 3 && able.words >= 2100f &&
                 (listenOnly || dialoguesDone >= 2 || retellsDone >= 1)

@@ -16,7 +16,9 @@ object Queue {
      */
     fun build(content: Content, memory: Map<String, Memory>, playedDialogues: Set<String>, introducedToday: Int,
               newPerDay: Int, today: Long, random: Random = Random(today), unit: String = "", level: Int = 0, kept: Map<String, Kept> = emptyMap(), scenes: Map<String, Scene> = emptyMap(),
-              phase: Int = 0, speakPhase: Int = 0, listenOnly: Boolean = false, spectrum: Int = -1): List<Card> {
+              phase: Int = 0, speakPhase: Int = 0, listenOnly: Boolean = false, spectrum: Int = -1,
+              /** The day's share of reviews, and how many have been done. The rest wait for another day. */
+              reviews: Int = MAX_REVIEWS, reviewed: Int = 0): List<Card> {
         val suppressSpeak = listenOnly || (phase in 1..2 && speakPhase in 0..2 && phase != 0)
         val due = memory.filter { it.value.due <= today }.entries
             .sortedBy { Fsrs.recall(it.value, today) }
@@ -26,19 +28,22 @@ object Queue {
                 val p = k.substringBefore(':').let { content.phrases[it] ?: kept[it]?.phrase ?: scenes[it]?.phrase } ?: return@mapNotNull null
                 Card(p, mode, false)
             }
-        val opened = if (suppressSpeak) emptyList() else memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
+        val load = memory.values.count { it.due <= today || it.last == today && it.reps > 1 }
+        val opened = if (suppressSpeak || load > reviews) emptyList() else memory.entries.filter { it.key.endsWith(":L") && it.value.last < today }.mapNotNull { (k, _) ->
             val p = content.phrases[k.substringBefore(':')] ?: return@mapNotNull null
             Card(p, Mode.SPEAK, false).takeIf { it.key !in memory }
         }
         // Never show both sides of one phrase on the same day: one gives away the other.
-        val reviews = (due + opened).distinctBy { it.phrase.id }
+        val again = (due + opened).distinctBy { it.phrase.id }
             .filter { c -> Mode.entries.none { m -> m != c.mode && memory["${c.phrase.id}:${m.tag}"]?.last == today } }
-            .take(MAX_REVIEWS).shuffled(random)
-        val room = (newPerDay - introducedToday).coerceAtLeast(0)
+            .take((reviews - reviewed).coerceAtLeast(0)).shuffled(random)
+        // New cards wait while reviews pile up. What was reviewed today still counts, so that doing them doesn't bring new ones out.
+        val day = if (load > reviews) 0 else if (load > reviews * 3 / 4) newPerDay / 2 else newPerDay
+        val room = (day - introducedToday).coerceAtLeast(0)
         val phrases = if (phase == 1) emptyList() else newPhrases(content, memory, playedDialogues, unit, level, phase, spectrum).take(room)
         val own = kept.values.map { it.day to Card(it.phrase, Mode.WORD, true) } + scenes.values.map { it.day to Card(it.phrase, Mode.SCENE, true) }
         val words = own.filter { (day, c) -> c.key !in memory && day < today }.sortedWith(compareBy({ it.first }, { it.second.phrase.id })).map { it.second }.take(maxOf((room * 3 + 3) / 4, room - phrases.size))
-        return weave(reviews, words + phrases.take(room - words.size).map { Card(it, Mode.LISTEN, true) })
+        return weave(again, words + phrases.take(room - words.size).map { Card(it, Mode.LISTEN, true) })
     }
 
     /** At [level] 1 or 2 each unit starts with the phrases made of the commonest words. When [phase] is set (2..6), filters by phase and [spectrum]. */

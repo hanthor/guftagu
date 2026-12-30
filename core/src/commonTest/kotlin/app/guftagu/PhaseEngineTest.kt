@@ -121,14 +121,15 @@ class PhaseEngineTest {
         s.update { Settings().withPhase(1) }
         // Complete enough Phase 1 books and videos on Day 1.
         content.books.take(4).forEach { s.finish("book:${it.id}") }
-        content.watch.take(5).forEach { s.finish("watch:${it.video}") }
+        repeat(PhaseEngine.FIRST_DAYS - 1) { day = 100L + it; s.finish("story:before") }; day = 200L
+        content.watch.take(12).forEach { s.finish("watch:${it.video}") }
         val firstCheck = PhaseEngine.status(content, library, s, record = true)
         assertTrue(firstCheck.readyNow)
         assertNull(firstCheck.readyFor, "needs 2 distinct active days before prompting")
 
         // Day 2: hysteresis satisfied -> offer appears.
         day++
-        s.finish("watch:${content.watch[5].video}")
+        s.finish("watch:${content.watch[12].video}")
         val secondCheck = PhaseEngine.status(content, library, s, record = true)
         assertEquals(Phase.BUILDING_STORIES, secondCheck.readyFor)
 

@@ -136,7 +136,7 @@ data class Settings(
         )
     }
 }
-data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet()) {
+data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet(), val listened: Int = 0) {
     val active get() = reviews > 0 || done.isNotEmpty()
 }
 
@@ -293,7 +293,15 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
 
     /** A recording has played to its end in [Flow]. */
     fun played(clip: Clip) { finished[Flow.key(clip)] = today(); save() }
-    fun addListening(seconds: Int) { if (seconds > 0) { listened += seconds; addTime(seconds) } }
+    fun addListening(seconds: Int) {
+        if (seconds <= 0) return
+        listened += seconds; addTime(seconds)
+        val l = log().let { it.copy(listened = it.listened + seconds) }
+        days[today()] = l
+        // A minute makes it a day of practice; [Flow.GOAL] of them finish Today's listening.
+        if (l.listened >= 60 && "listened" !in l.done) finish("listened")
+        if (l.listened >= Flow.GOAL * 60 && Flow.ITEM !in l.done) finish(Flow.ITEM) else save()
+    }
 
     /** [finished], with recordings that are [away] counted as done long from now: never offered again, and never holding up a unit. */
     fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE } +
@@ -348,7 +356,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun export(): String = json(
         "version" to 1,
         "memory" to JsonObject(memory.mapValues { (_, m) -> array(listOf(m.stability, m.difficulty, m.last, m.due, m.reps, m.lapses)) }),
-        "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
+        "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)).let { o -> if (l.listened == 0) o else JsonObject(o + ("l" to JsonPrimitive(l.listened))) } }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
         "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays).let { o -> if (h.again == null) o else JsonObject(o + ("again" to JsonPrimitive(h.again))) }.let { if (h.stops.isEmpty()) it else JsonObject(it + ("stops" to JsonObject(h.stops.entries.associate { (k, n) -> k.name to JsonPrimitive(n) }))) } }),
@@ -416,6 +424,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 maxOf(cur.fresh, l.fresh),
                 maxOf(cur.seconds, l.seconds),
                 cur.done + l.done,
+                maxOf(cur.listened, l.listened),
             )
         }
         other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
@@ -465,7 +474,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = Json.parseToJsonElement(json).jsonObject
         val mem = o.at("memory").jsonObject.mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Memory(it[0].double, it[1].double, it[2].long, it[3].long, it[4].int, it[5].int) } }
         val log = o.at("days").jsonObject.entries.associate { (k, v) -> k.toLong() to v.jsonObject.run {
-            DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet()) } }
+            DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet(), get("l")?.jsonPrimitive?.int ?: 0) } }
         val fin = o.at("finished").jsonObject.mapValues { it.value.jsonPrimitive.long }
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
         val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {

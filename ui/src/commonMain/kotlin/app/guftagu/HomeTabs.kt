@@ -242,7 +242,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.RETELL -> told?.let { task("Say it again", null, env.gist(env.about(it)), "You talked about this last time. Tell it once more, and then hear both.") }
             Act.LIFE -> Life.STORIES.find { it.id == id }?.let { task("Three months on", null, env.gist(env.you(it.line)), "You've told this story before. Tell it again, then hear how you told it then.") }
             Act.ASK -> task("Ask someone about their life", null, "A friend, a neighbour, a relative", "You're there to listen: one question, and then only about what they mention.")
-            Act.WATCH -> c.watch.find { it.video == id }?.let { task("Videos for beginners", it.title, "\u2066${it.length} · ${it.by}\u2069", "Slow talk about what you can see, almost without English") }
+            Act.WATCH -> c.watch.find { it.video == id }?.let { task("Videos for beginners", it.title, "\u2066${it.length}\u2069 · " + tr(it.by), "Slow talk about what you can see, almost without English") }
             Act.TOGETHER -> task("Practise with someone", null, "A teacher, a friend or a relative beside you, and the app between you", "Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
             Act.MAKE -> {
                 val (routineId, part) = if (i.key.startsWith("chai:")) "chai" to id else id.substringBefore(':') to id.substringAfter(':')
@@ -261,6 +261,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.TRACK -> task("Words that shrink away", null, "Your kept words in real lines", "Hear them in real lines, and take out each one as it gets easy")
             Act.TELL -> Telling.PROMPTS.find { it.id == id }?.let { task("Tell me about it", null, env.gist(env.you(it.line)), "A minute or two is enough. Listen back and keep what helps.") }
             Act.SHOW -> c.shows.find { it.id == id }?.let { task("Out in the world", it.title, it.sub, "Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it.") }
+            Act.LISTEN -> task(Flow.NAME, null, "Recordings at your level, one after another, until you stop", "Ten minutes of people talking. Walk or cook while it plays.")
             Act.SHELF -> task("Your listening shelf", null, "What you've already worked through, one after another", "These are yours already, so just listen. Walk, cook or rest, and let the words come round again.")
         }?.let { t -> cause(env, i)?.let { Task(i, t.kind, t.name, t.sub, it, t.minutes, t.done) } ?: t }
     }
