@@ -60,6 +60,13 @@ class ShelfTest {
 
     @Test fun notBeforeThereIsSomethingToHear() { open(2); tap("Library"); tap("Real voices"); assertFalse(has("Your listening shelf")) }
 
+    @Test fun keepListening() {
+        open(0); tap("Library"); tap("Real voices"); tap("Keep listening"); shot("keep"); tap("Start listening")
+        val run = app.shelf!!; val first = run.clip!!; assertTrue(run.on); pass(100); assertTrue("goes on by itself", run.at > 0)
+        assertTrue(app.store.finished.containsKey(Flow.key(first))); assertFalse(app.store.finished.containsKey("clip:${first.id}"))
+        tap("Pause"); assertTrue(has("You've listened here for"))
+    }
+
     @Test fun onTheScreen() {
         open(5); shelf(); assertTrue(has("You can lock the phone")); assertTrue(has("Heard 2 days ago")); shot("start"); tap("Start listening")
         assertTrue(has("1 of 5")); scenario.onActivity { assertTrue(it.env.shelf.on) }; pass(2); shot("playing")

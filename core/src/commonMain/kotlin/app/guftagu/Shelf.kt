@@ -6,6 +6,7 @@ import kotlin.random.Random
 
 /** Recordings the learner has worked through, to hear again without looking at the phone. */
 object Shelf {
+    const val NAME = "Your listening shelf"
     /** Fewer than this is no shelf yet. */
     const val FEWEST = 3
     /** Days for which a recording counts as recent, and comes in every mix there's room for. After that it comes less and less. */
@@ -30,6 +31,27 @@ object Shelf {
     }
 }
 
+/** New listening for as long as the learner likes: whole recordings at their level, one after another. */
+object Flow {
+    /** The name it goes by, on the screen and outside the app. */
+    const val NAME = "Keep listening"
+    /** Real recordings start at this level; before it there's nothing to follow without pictures. */
+    const val LEVEL = 2
+    /** Marks a recording played through here. It isn't "finished": nothing was asked about it, so it stays off the shelf. */
+    fun key(clip: Clip) = "on:${clip.id}"
+
+    /** All that suits [level], in the order to play it: what's new before what has been heard, and the learner's own level before the easier ones. */
+    fun queue(clips: List<Clip>, content: Content, store: Store, level: Int = store.settings.effectivePhase): List<Clip> {
+        if (level < LEVEL) return emptyList()
+        val at = clips.filter { !it.held && it.id !in store.away && it.seconds >= Content.SHORT && store.heard[it.id]?.felt != Felt.HARD }
+            .distinctBy { it.id }.map { it to Curriculum.clipPhase(it, content.common, content.pace) }.filter { it.second <= level }
+        fun last(c: Clip) = listOfNotNull(store.finished[key(c)], store.finished["clip:${c.id}"]).maxOrNull()
+        val dice = Random(store.day())
+        // Shuffled first, so that one speaker or pack doesn't come all in a row; then the longest unheard leads.
+        return at.sortedBy { it.first.id }.shuffled(dice).sortedWith(compareBy({ last(it.first) ?: Long.MIN_VALUE }, { -it.second })).map { it.first }
+    }
+}
+
 /** Plays a mix through, one recording after another. It needs no screen, so a phone can keep it going when it's locked. [heard] gets the seconds listened to. */
 class ShelfRun(private val player: Playing, private val heard: (Int) -> Unit) {
     var list by mutableStateOf(emptyList<Clip>()); private set
@@ -39,6 +61,10 @@ class ShelfRun(private val player: Playing, private val heard: (Int) -> Unit) {
     /** Whether the whole mix has been played. */
     var over by mutableStateOf(false); private set
     val clip get() = list.getOrNull(at)
+    /** What is being played, as the phone names it outside the app. */
+    var name = Shelf.NAME; private set
+    /** Told each recording that has played to its end. */
+    private var ended: (Clip) -> Unit = {}
     /** Seconds into [clip]. */
     val position get() = clip.let { if (on && it != null && player.on(it)) player.position else from }
     /** Called after each change, for what the phone shows outside the app. */
@@ -48,13 +74,13 @@ class ShelfRun(private val player: Playing, private val heard: (Int) -> Unit) {
     private var owed = 0f
     init { player.onFail = { if (on) go(at + 1) } }
 
-    fun start(mix: List<Clip>, first: Int = 0) { halt(); list = mix; over = mix.isEmpty(); go(first) }
+    fun start(mix: List<Clip>, first: Int = 0, name: String = Shelf.NAME, ended: (Clip) -> Unit = {}) { halt(); this.name = name; this.ended = ended; list = mix; over = mix.isEmpty(); go(first) }
 
     fun play() {
         val c = clip ?: return
         if (over) { over = false; at = 0; from = 0f; return play() }
         on = true; began = from
-        player.play(c, from) { from = c.seconds; go(at + 1) }
+        player.play(c, from) { from = c.seconds; ended(c); go(at + 1) }
         when {
             // The phone won't allow sound now: it waits here, to be carried on later.
             player.refused -> { on = false; player.stop(); changed() }
