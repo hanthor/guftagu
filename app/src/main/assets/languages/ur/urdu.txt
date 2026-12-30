@@ -3809,3 +3809,40 @@ Easy Urdu Stories | آسان اردو کہانیاں | आसान उर्द
 Bolti Kitabain | بولتی کتابیں | बोलती किताबें
 Taleem-ki-Dunya | تعلیم کی دنیا | तालीम की दुनिया
 NCERT Urdu | این سی ای آر ٹی اردو | एनसीईआरटी उर्दू
+
+# Titles of Pratham Books stories read by Books That Speak.
+The greedy mouse | لالچی چوہے جی | लालची चूहे जी
+My fish! No, my fish! | میری مچھلی! نہیں، میری مچھلی! | मेरी मछली! नहीं, मेरी मछली!
+Rain, rain falls | برسا بادل | बरसा बादल
+Nelson the magician | جادوگر نیلسن | जादूगर नेल्सन
+Nikka's truck comes home | گھر آیا نکّا کا ٹرک | घर आया निक्का का ट्रक
+Laundry day | کپڑے دھونے کا دن | कपड़े धोने का दिन
+Nana and I | نانا اور میں | नाना और मैं
+When will Amma be back? | امّاں گھر کب لوٹیں گی؟ | अम्मा घर कब लौटेंगी?
+The doll Bommakka made | بومکّا نے گڑیا بنائی | बोमक्का ने गुड़िया बनाई
+Mummy's glasses | ممّی کا چشمہ | मम्मी का चश्मा
+Where do the groceries go? | رسوئی کا سامان کہاں جائے گا؟ | रसोई का सामान कहाँ जाएगा?
+The most important work of all | سب سے ضروری کام | सबसे ज़रूरी काम
+When we are home | گھر کی یاد | घर की याद
+Chop, chop, sizzle | رسوئی گھر میں پیٹرن | रसोईघर में पैटर्न
+The imperial tunnel | شہنشاہی سرنگ | शहंशाही सुरंग
+What would you like to drink? | آپ کیا پئیں گے؟ | आप क्या पिएँगे?
+Tell me, what is a drone? | آخر ڈرون ہے کیا؟ | आख़िर ड्रोन है क्या?
+Paint day, plant day | اوی آج کیا کرے گا؟ | अवि आज क्या करेगा?
+A change of heart | نیت بدل گئی | नीयत बदल गई
+My red T-shirt | میری لال ٹی شرٹ | मेरी लाल टी-शर्ट
+What shall we sing in the rain? | بارش میں کیا گائیں؟ | बारिश में क्या गाएँ?
+When a forest wakes up | جاگا جنگل | जागा जंगल
+The essay notebook | مضمون کی کاپی | निबंध की कॉपी
+Bani | بانی | बानी
+Angry Akku | اکّو کو غصہ آیا | अक्कू को ग़ुस्सा आया
+The scrap collector | کباڑی والا | कबाड़ीवाला
+Srinivas learns to laugh | شرینواس نے ہنسنا سیکھا | श्रीनिवास ने हँसना सीखा
+Get down, Rocky | نیچے اتر جا راکی | नीचे उतर जा रॉकी
+A big sneeze | ہاچھو! | हाच्छू!
+The cat and the rat's feast | بلّیوں کی دعوت | बिल्लियों की दावत
+Lassi or falooda? | لسّی یا فالودہ؟ | लस्सी या फ़ालूदा?
+The rabbit's long ears | خرگوش کے لمبے کان | ख़रगोश के लंबे कान
+A grain of lentil | دال کا دانہ | दाल का दाना
+A mouse in the house | گھر میں چوہا | घर में चूहा
+Books That Speak | بکس دیٹ اسپیک | बुक्स दैट स्पीक

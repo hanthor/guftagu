@@ -69,7 +69,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 48 | Partial | `Together.THINGS` (48 drawings + nouns) | Scale to 12 progressive packs (~360–450 items), 2-then-+1 cadence, sequential Talking Picture Dictionary, solo `PointScreen` |
 | 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 32 | Partial | `Together.COMMANDS` (32 commands incl. negative & two-step) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
-| 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 159 videos (93 P1 + 66 P2; plus 112 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
+| 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
 | 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 18 | **Built** | `Together.RESCUE` (16), `Together.HELLOS` (2) | — |
 | 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 6 | **Built** | `phonemes.txt` (6 contrast packs, 48 minimal pairs), `PhonemesScreen`, Web `/phonemes` | Optional *Spot That Sound* sentence tap & *Ear→Script* dictation |
 | 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 5 | **Built** | `structured_input.txt` (5 sets, 40 items, 25 vector scenes), `StructuredInputScreen`, Web `/si` | Optional 2-phone paired photo-deck sync |
