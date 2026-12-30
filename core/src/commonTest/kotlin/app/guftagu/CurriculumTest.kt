@@ -47,7 +47,7 @@ class CurriculumTest {
         assertEquals(3, Curriculum.realPhase("talk", "you")); assertEquals(3, Curriculum.realPhase("form", "hum")); assertEquals(4, Curriculum.realPhase("form", "mereko"))
         content.topics.indices.forEach { i -> assertTrue(Curriculum.topicPhase(i) in 3..4) }
         content.shows.forEach { w ->
-            assertTrue(Curriculum.showPhase(w.id) in 4..6, "show:${w.id}")
+            assertTrue(Curriculum.showPhase(w.id) in 3..6, "show:${w.id}")
             val reg = Curriculum.showRegister(w.id)
             assertTrue(!reg.isEmpty() && reg.first in 0..4 && reg.last in 0..4, "show:${w.id}")
         }
@@ -161,6 +161,16 @@ class CurriculumTest {
             val group = content.shows.filter { Curriculum.showPhase(it.id) == ph }
             assertTrue(group.any { 0 in Curriculum.showRegister(it.id) }, "shows phase $ph needs R0")
             assertTrue(group.any { 4 in Curriculum.showRegister(it.id) }, "shows phase $ph needs R4")
+        }
+    }
+
+    @Test fun showShelvesForLevelsThreeToFive() {
+        val words = Words(testFiles.getValue("urdu.txt"))
+        for (ph in 3..5) {
+            val shelf = content.shows.filter { Curriculum.showPhase(it.id, content.metadata) == ph }
+            assertTrue(shelf.any { "Leans Hindi" in it.notes }, "level $ph needs a show that leans Hindi")
+            assertTrue(shelf.any { "Leans Urdu" in it.notes }, "level $ph needs a show that leans Urdu")
+            shelf.forEach { w -> assertEquals(2, w.notes.size, "${w.id} needs notes"); w.notes.forEach { assertTrue(it in words, "no translation for $it") } }
         }
     }
 }

@@ -197,7 +197,8 @@ object Curriculum {
     fun showPhase(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): Int {
         meta.of("show", id)?.let { if (it.phase in 1..6) return it.phase }
         return when (id) {
-            "storyjam", "qissa", "taxi", "hyderabadi", "qalai", "neelesh", "veena", "sitaar", "sarangi", "ibtedai" -> 4
+            "qissa", "taxi", "hyderabadi", "qalai", "neelesh", "veena", "sitaar" -> 4
+            "storyjam", "sarangi", "ibtedai" -> 3
             "karachi", "jyoti", "nawab", "urdunama", "duniya", "dinbhar", "puliyabaazi", "malhar", "khayal", "lallantop", "bbcurdu" -> 5
             "humtv", "vivechana", "urdubagh", "teacher", "lyricist", "shabana", "kahanisuno", "abhivyakti", "rekhtaroom" -> 6
             else -> 5

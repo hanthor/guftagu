@@ -150,7 +150,7 @@ topic:10 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | revi
 topic:11 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
 
 # ---- External shows and podcasts (24)
-show:storyjam | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:storyjam | 3 | 3A | 0..4 | Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:qissa | 4 | 4 | 2..4 | Lucknow | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:taxi | 4 | 4 | 0..4 | Mumbai | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:hyderabadi | 4 | 4 | 2..4 | Hyderabad | walk_of_life_tours_4 | solo_input,world_bridge | external |
@@ -281,8 +281,8 @@ tale:abhi | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A
 tale:rani | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | On her first day of school, Rani feels brave until Mother stops at the gate; a friendly teacher and Mother's promise help her run inside.
 tale:wohwala | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | Anil keeps demanding things at the market until every stallholder says no — then Amma flips the trick and helps him pick a brown puppy.
 tale:gharjana | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A girl hurries straight home from school through crowded lanes and shops, determined to hug her father before he leaves for afternoon work.
-show:sarangi | 4 | 4 | 0..2 | NorthIndia,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
-show:ibtedai | 4 | 4 | 2..4 | Lucknow,Delhi,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:sarangi | 3 | 3A | 0..2 | NorthIndia,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:ibtedai | 3 | 3A | 2..4 | Lucknow,Delhi,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:lallantop | 5 | 5 | 0..2 | NorthIndia,Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:bbcurdu | 5 | 5 | 2..4 | Pakistan,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:abhivyakti | 6 | 6 | 0..2 | NorthIndia,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |

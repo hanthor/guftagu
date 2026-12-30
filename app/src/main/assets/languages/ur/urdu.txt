@@ -3606,3 +3606,12 @@ Choose a theme | موضوع چنیے | विषय चुनिए
 The pictures tell you what the words mean | تصویریں بتاتی ہیں کہ لفظوں کا کیا مطلب ہے | तस्वीरें बताती हैं कि लफ़्ज़ों का क्या मतलब है
 Four pictures to put in order | چار تصویریں ترتیب میں لگائیے | चार तस्वीरें तरतीब में लगाइए
 More places | اور جگہیں | और जगहें
+# How hard a show is, and which way it leans
+How hard each one is, is our guess from what it is. Nobody here has listened to judge. | کون سی کتنی مشکل ہے، یہ اس کی قسم دیکھ کر ہمارا اندازہ ہے۔ یہاں کسی نے سن کر نہیں پرکھا۔ | कौन सी कितनी मुश्किल है, यह उसकी क़िस्म देखकर हमारा अंदाज़ा है। यहाँ किसी ने सुनकर नहीं परखा।
+Likely easier: read aloud for young children | شاید آسان: چھوٹے بچوں کے لیے پڑھ کر سنایا گیا | शायद आसान: छोटे बच्चों के लिए पढ़कर सुनाया गया
+Likely middling: a story told or read aloud | شاید درمیانی: سنائی یا پڑھی گئی کہانی | शायद दरमियानी: सुनाई या पढ़ी गई कहानी
+Likely harder: people talking at their own speed | شاید ذرا مشکل: لوگ اپنی عام رفتار سے بولتے ہیں | शायद ज़रा मुश्किल: लोग अपनी आम रफ़्तार से बोलते हैं
+Likely hard: formal or bookish words | شاید مشکل: رسمی یا کتابی الفاظ | शायद मुश्किल: रस्मी या किताबी अल्फ़ाज़
+Leans Hindi | ہندی کی طرف جھکاؤ | हिंदी की तरफ़ झुकाव
+Leans Urdu | اردو کی طرف جھکاؤ | उर्दू की तरफ़ झुकाव
+Hindi or Urdu: not checked | ہندی یا اردو: جانچا نہیں گیا | हिंदी या उर्दू: जाँचा नहीं गया
