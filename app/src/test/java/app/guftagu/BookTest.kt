@@ -57,7 +57,7 @@ class BookTest {
     @Test fun aWholeBook() {
         app.store.update { it.withSpectrum(3) }
         val b = app.content.books[0]
-        tap("Library"); tap("Picture books"); assertTrue(has("Picture books, the easiest first")); shot("shelf"); tap(b.title)
+        tap("Library"); tap("Picture books"); assertTrue(has("For your level")); shot("shelf"); tap(b.title)
         fun plays(l: Leaf) = ui.activity.env.clips.on(b.clip, l.start)
         assertTrue("it reads at once", plays(b.leaves[0])); assertFalse("no words yet", has(b.leaves[0].line.ur)); shot("first")
         tap("Next page"); assertTrue(plays(b.leaves[1])); tap("Show the words"); assertTrue(has(b.leaves[1].line.en)); shot("words"); tap("Hide the words"); assertFalse(has(b.leaves[1].line.en))
@@ -70,7 +70,7 @@ class BookTest {
             if (ui.onAllNodes(hasText("Now see the words") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) tap("Now see the words") else tap("Next")
         }
         assertTrue(has("You found $right of $asked by ear")); shot("text"); ui.onNodeWithText("Written by", substring = true).performScrollTo(); shot("credit")
-        assertTrue("book:${b.id}" !in app.store.finished); tap("Finish"); assertTrue("book:${b.id}" in app.store.finished); assertTrue(app.store.words.isNotEmpty()); assertTrue(has("Picture books, the easiest first"))
+        assertTrue("book:${b.id}" !in app.store.finished); tap("Finish"); assertTrue("book:${b.id}" in app.store.finished); assertTrue(app.store.words.isNotEmpty()); assertTrue(has("For your level"))
     }
 
     @Test fun everyPictureOpens() {

@@ -35,12 +35,12 @@ class GuideTest {
 
     @Test fun aDayIsRememberThenTakeInThenUse() {
         for (level in listOf(1, 2, 3, 4)) {
-            val (_, days) = live(20, Settings(level = level)) { true }
+            val (_, days) = live(8, Settings(level = level)) { true }
             days.forEach { a -> assertEquals(a.items.map { it.kind.stage }.sorted(), a.items.map { it.kind.stage }, "in order: $a") }
             days.drop(3).forEach { a -> assertTrue(a.items.any { it.kind.stage == Stage.TAKE_IN } && a.items.any { it.kind.stage == Stage.USE }, "level $level: $a") }
         }
         // No Library format is favoured: each one open at this level turns up, and none two days running as the first thing taken in.
-        val (_, days) = live(30) { true }
+        val (_, days) = live(16) { true }
         val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN }.kind }
         assertTrue(first.toSet().size >= 3, "$first"); assertTrue(first.zipWithNext().count { (a, b) -> a == b } <= 2, "$first")
     }

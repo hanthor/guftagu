@@ -460,7 +460,8 @@ object Guide {
             if (out.none { it.kind.stage == Stage.REMEMBER }) all.find { it.item.kind == Act.RECALL }?.let(::take)
             if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) pick(Stage.TAKE_IN)?.let { c ->
                 take(c); theme = themeOf(c.item)
-                all = candidates().toMutableList()
+                // Choosing again costs as much as choosing did, so only where there is now a theme to follow.
+                if (theme != null) all = candidates().toMutableList()
             }
             val pictures = first && listenPhase in 1..2 // Understanding comes first: nothing to use on a beginner's first day.
             if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < dayCap) pick(Stage.USE)?.let(::take)

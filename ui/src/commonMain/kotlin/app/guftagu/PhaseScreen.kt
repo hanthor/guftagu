@@ -79,5 +79,4 @@ import androidx.compose.ui.unit.dp
     }
 
     Quiet("No app replaces real people. Practise with friends, family, or a helper whenever you can.")
-    Entry("By theme", null, tr("%d everyday themes to explore anytime", env.content.course.size), false) { open("course") }
 }

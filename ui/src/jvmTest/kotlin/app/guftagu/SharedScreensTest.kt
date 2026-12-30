@@ -63,7 +63,7 @@ class SharedScreensTest {
     } }
 
     @Test fun `Progress holds up small, with large text, light and dark`() = holdsUp("progress", "Meanings from") { ProgressTab(env, Modifier) {} }
-    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "By theme") { Library(env, Modifier) {} }
+    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "Dictionary") { Library(env, Modifier) {} }
     @Test fun `Practise holds up small, with large text, light and dark`() = holdsUp("practise", "With somebody beside you") { Practise(env, Modifier) {} }
     @Test fun `themes hold up small, with large text, light and dark`() = holdsUp("themes", "All recordings") { PartScreen(env, "voices", {}) {} }
     @Test fun `stories hold up small, with large text, light and dark`() = holdsUp("stories", content.tales.last().title) { PartScreen(env, "stories", {}) {} }
@@ -298,17 +298,25 @@ class SharedScreensTest {
         assertEquals("play(5.0,9.5)", phone.calls.last())
     }
 
-    @Test fun `watching and world screens group videos across Phases 1 to 6`() = runComposeUiTest {
-        show { WatchingScreen(env) {} }
-        listOf(1, 2, 3).forEach { ph ->
-            val p = Phase.of(ph)
-            onNodeWithText("Level ${p.number}: ${p.title}").assertExists()
-        }
+    @Test fun `lists put the learner's level first and keep the rest in sight`() = runComposeUiTest {
+        store.update { Settings().withPhase(5).copy(welcomed = true) }
         show { PartScreen(env, "world", {}, {}) }
-        listOf(4, 5, 6).forEach { ph ->
-            val p = Phase.of(ph)
-            onNodeWithText("Level ${p.number}: ${p.title}").assertExists()
-        }
+        onNodeWithText("For your level").assertExists()
+        listOf(4, 6).forEach { onNodeWithText("Level $it: ${Phase.of(it).title}").assertExists() }
+        assertTrue(onAllNodesWithText("Level 5: ${Phase.of(5).title}").fetchSemanticsNodes().isEmpty(), "their own level is the first section")
+        onNodeWithText("Level 4").performClick(); waitForIdle()
+        assertTrue(onAllNodesWithText("For your level").fetchSemanticsNodes().isEmpty())
+        onNodeWithText("All levels").performClick(); waitForIdle()
+        onNodeWithText("For your level").assertExists()
+    }
+
+    @Test fun `what has been opened is marked, and can be left out`() = runComposeUiTest {
+        store.update { Settings().withPhase(3).copy(welcomed = true) }
+        store.begin("story:${content.stories[0].id}")
+        show { PartScreen(env, "stories", {}, {}) }
+        onAllNodesWithText("Started", substring = true).onFirst().assertExists()
+        onNodeWithText("New to you").performClick(); waitForIdle()
+        assertTrue(onAllNodesWithText("Started", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun `WordPage shows Hindi-Urdu twins by slider and opens tapped twin`() = runComposeUiTest {

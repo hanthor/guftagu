@@ -89,6 +89,8 @@ import androidx.compose.ui.unit.LayoutDirection
         else {
             BackHandler { env.back() }
             val arg = route.substringAfter(':', "")
+            // What has been opened and not finished is marked as started in the lists.
+            LaunchedEffect(route) { if (route.substringBefore(':') in BEGINNABLE) env.store.begin(route) }
             held.SaveableStateProvider(trail) {
                 when (route.substringBefore(':')) {
                     "review" -> ReviewScreen(env)
@@ -105,8 +107,6 @@ import androidx.compose.ui.unit.LayoutDirection
                     "videos" -> VideosScreen(env, go)
                     "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
                     "scene" -> SceneScreen(env, arg)
-                    "course" -> CourseScreen(env, go)
-                    "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                     "word" -> WordScreen(env, arg)
                     "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                     "library", "all" -> LibraryScreen(env, arg, go)
@@ -165,6 +165,8 @@ import androidx.compose.ui.unit.LayoutDirection
         }
     } }
 }
+
+private val BEGINNABLE = setOf("talk", "story", "book", "strip", "show", "watch", "silent")
 
 @Composable fun Home(env: Env, open: (String) -> Unit) {
     Scaffold(bottomBar = {
