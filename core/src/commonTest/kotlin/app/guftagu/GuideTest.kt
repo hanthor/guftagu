@@ -41,8 +41,17 @@ class GuideTest {
         }
         // No Library format is favoured: each one open at this level turns up, and none two days running as the first thing taken in.
         val (_, days) = live(16) { true }
-        val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN }.kind }
+        val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR }.kind }   // beside Real voices, which is there every day
         assertTrue(first.toSet().size >= 3, "$first"); assertTrue(first.zipWithNext().count { (a, b) -> a == b } <= 2, "$first")
+    }
+
+    @Test fun realVoicesAreThereEveryDayFromLevelTwoWithAnotherFormatBesideThem() {
+        for (level in 2..6) {
+            val (_, days) = live(12, Settings().withPhase(level)) { true }
+            days.drop(3).forEach { a -> assertTrue(a.items.any { it.kind == Act.HEAR }, "level $level: $a"); assertTrue(a.items.any { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR }, "level $level, another format: $a") }
+        }
+        val (_, first) = live(12, Settings().withPhase(1)) { true }
+        assertTrue(first.all { a -> a.items.none { it.kind == Act.HEAR } }, "not at level 1")
     }
 
     @Test fun nothingDueMeansNoRememberStepRatherThanATickedOne() {
@@ -68,10 +77,8 @@ class GuideTest {
     }
 
     @Test fun somethingElseIsReallySomethingElse() {
-        // Real voices takes its turn among the formats, so live on until a day has a recording.
         var day = 100L; val s = Store(null, { day }) {}; s.update { Settings(level = 3) }
-        fun recording() = Guide.today(content, library, s).items.any { it.kind == Act.HEAR }
-        while (day < 105 || !recording()) { val x = Guide.today(content, library, s); s.offer(x); x.items.forEach { s.act(it) }; s.addTime(900); day++ }
+        while (day < 105) { val x = Guide.today(content, library, s); s.offer(x); x.items.forEach { s.act(it) }; s.addTime(900); day++ }
         val a = Guide.today(content, library, s); s.offer(a); val i = a.items.last { it.kind != Act.RECALL && it.kind != Act.HEAR }
         val b = Guide.swap(content, library, s, i); assertTrue(b.items.none { it.key == i.key }); assertEquals(a.items - i, b.items.filter { it in a.items }); assertTrue(b.items.none { it.kind == i.kind })
         val h = a.items.first { it.kind == Act.HEAR }; s.offer(b); val c = Guide.swap(content, library, s, h); val n = c.items.first { it.kind == Act.HEAR }; assertNotEquals(h.key, n.key); s.offer(c)
