@@ -70,7 +70,9 @@ class WebFolderTest {
         assertEquals(rows, web.all("").rows.length as Int)
         // And what a phone does, from a folder that has everything.
         val folder = testFiles + ("dictionary/words.tsv" to "")
-        web(folder).opened()
-        assertEquals(Language.parse(testFiles.getValue("language.txt")).course, true)
+        val phone = web(folder)
+        phone.opened()
+        assertEquals(rows, phone.all("").rows.length as Int)
+        assertTrue(phone.hasPhrases() && phone.stories().size > 0)
     }
 }
