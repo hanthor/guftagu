@@ -1096,7 +1096,7 @@ function watching() {
   page({ title: tr('Videos for beginners') }, quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by."), h('h2', {}, tr('Next for you')), h('ul', { class: 'list' }, clipCard(web.toWatch())),
     PHASES.slice(0, 3).map(([num, title]) => {
       const list = all.filter(w => w.phase === +num).sort((a, b) => (b.matches ? 1 : 0) - (a.matches ? 1 : 0))
-      return list.length > 0 && [h('h2', {}, tr('Phase %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(clipCard))]
+      return list.length > 0 && [h('h2', {}, tr('Level %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(clipCard))]
     }).filter(Boolean))
 }
 /** The credit that a story's licence asks for, with a link to the original. */
@@ -1518,7 +1518,7 @@ async function videos() {
     scenes.length > 0 && [h('h2', {}, tr('Your clips')), h('ul', { class: 'list' }, scenes.map(c => h('li', {}, h('a', { class: 'card', href: `/videos?v=${c.video}&t=${Math.floor(c.from)}` }, h('b', {}, c.title), span(c), own(c.ask || c.note)))))],
     PHASES.slice(3, 6).map(([num, title]) => {
       const list = web.shows().filter(v => v.phase === +num).sort((a, b) => (b.matches ? 1 : 0) - (a.matches ? 1 : 0))
-      return list.length > 0 && [h('h2', {}, tr('Phase %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub)))))]
+      return list.length > 0 && [h('h2', {}, tr('Level %d: %s', +num, tr(title))), h('ul', { class: 'list' }, list.map(v => h('li', {}, h('a', { class: 'card', href: `/videos?v=${v.video}` }, h('b', {}, v.title), h('span', { class: 'quiet' }, v.sub)))))]
     }).filter(Boolean))
 }
 /** One video. Nothing of it is asked for until the learner taps the button that says who will see it. */
@@ -1593,9 +1593,9 @@ function you() {
     h('section', { class: 'panel soft' },
       h('h3', {}, tr('Your learning')),
       h('p', {}, [tr('%d days in a row', streak), tr('%d heard', heard), tr('Kept: %d', wordsKept)].join(' · ')),
-      phaseRow && quiet('Phase %d: %s', +phaseRow[0], tr(phaseRow[1]))),
+      phaseRow && quiet('Level %d: %s', +phaseRow[0], tr(phaseRow[1]))),
     h('section', { class: 'panel' }, h('h3', {}, tr('Learning path')), h('h4', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? ''),
-      h('h4', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Phase %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
+      h('h4', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Level %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
       h('h4', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Practice & voice')),
       h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: s.listenOnly, onchange: e => { web.listenOnly(e.target.checked); again() } }), h('span', {}, h('b', {}, tr('Listening-only start')), h('br'), h('span', { class: 'quiet' }, tr('Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library.')))),

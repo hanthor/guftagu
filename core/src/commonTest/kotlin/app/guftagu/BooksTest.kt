@@ -34,7 +34,7 @@ class BooksTest {
     /** Beginners in Phases 1–2 are given books in order; Phases 3+ are not. */
     @Test fun todayBringsThemToBeginners() {
         for (phase in 1..5) { var day = 100L; val s = Store(null, { day }) {}; s.update { it.withPhase(phase) }; val got = mutableListOf<String>()
-            repeat(30) { val a = Guide.today(content, emptyList(), s); s.offer(a); a.items.forEach { i -> if (i.kind == Act.BOOK) { got += i.key; s.finish(i.key) } }; s.addTime(600); day++ }
+            repeat(30) { val a = Guide.today(content, emptyList(), s); s.offer(a); a.items.forEach { i -> if (i.kind == Act.BOOK) got += i.key; s.finish(i.key) }; s.addTime(600); day++ }
             println("phase $phase: $got"); val new = got.distinct()
             if (phase == 1) assertTrue(new.size >= 5, "phase 1: $new")
             else if (phase == 2) assertTrue(new.size >= 3, "phase 2: $new")

@@ -302,12 +302,12 @@ class SharedScreensTest {
         show { WatchingScreen(env) {} }
         listOf(1, 2, 3).forEach { ph ->
             val p = Phase.of(ph)
-            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
+            onNodeWithText("Level ${p.number}: ${p.title}").assertExists()
         }
         show { PartScreen(env, "world", {}, {}) }
         listOf(4, 5, 6).forEach { ph ->
             val p = Phase.of(ph)
-            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
+            onNodeWithText("Level ${p.number}: ${p.title}").assertExists()
         }
     }
 

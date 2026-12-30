@@ -25,11 +25,40 @@ class GuideTest {
 
     @Test fun aDayIsVariedAndNoTwoWeeksAreAlike() {
         val (s, days) = live(30) { true }
-        days.drop(4).forEach { a -> assertTrue(a.items.size in 3..Guide.MOST, "$a"); assertEquals(a.items.size, a.items.map { it.kind }.toSet().size); assertTrue(a.items.any { it.kind.skill == Skill.LISTEN } && a.items.any { it.kind.skill == Skill.SPEAK }, "$a") }
+        days.drop(4).forEach { a -> assertTrue(a.items.size in 3..Guide.MOST, "$a"); assertEquals(a.items.size, a.items.map { it.kind }.toSet().size); assertTrue(a.items.any { it.kind.stage == Stage.TAKE_IN } && a.items.any { it.kind.stage == Stage.USE }, "$a"); assertEquals(a.items.filter { it.kind == Act.RECALL }, a.items.take(a.items.count { it.kind == Act.RECALL }), "$a") }
+        days.drop(4).windowed(3).forEach { w -> assertTrue(w.any { a -> a.items.any { it.kind.stage == Stage.USE && it.kind != Act.READ } }, "speaking has its turn: $w") }
         println(days.joinToString("\n") { a -> a.items.joinToString(" ") { it.kind.name + if (it.cause == Cause.KIND) "" else "(" + it.cause.name + it.note + ")" } })
         val shapes = days.drop(4).map { a -> a.items.map { it.kind } }; assertTrue(shapes.toSet().size >= 10, "${shapes.toSet().size} shapes"); assertTrue(shapes.zipWithNext().count { (a, b) -> a == b } <= 4)
-        val new = days.mapNotNull { a -> a.items.find { it.kind == Act.HEAR }?.key }; assertEquals(new.size, new.toSet().size, "never one twice"); assertTrue(new.size >= 20)
+        val new = days.mapNotNull { a -> a.items.find { it.kind == Act.HEAR }?.key }; assertEquals(new.size, new.toSet().size, "never one twice"); assertTrue(new.size >= 6, "$new")
         val kinds = days.flatMap { it.items }.map { it.kind }.toSet(); assertTrue(kinds.containsAll(setOf(Act.RECALL, Act.HEAR, Act.STORY, Act.CONVERSE, Act.SPEAK, Act.ASK)), "$kinds"); assertTrue(s.tastes.getValue(Act.HEAR).share > 0.8f)
+    }
+
+    @Test fun aDayIsRememberThenTakeInThenUse() {
+        for (level in listOf(1, 2, 3, 4)) {
+            val (_, days) = live(20, Settings(level = level)) { true }
+            days.forEach { a -> assertEquals(a.items.map { it.kind.stage }.sorted(), a.items.map { it.kind.stage }, "in order: $a") }
+            days.drop(3).forEach { a -> assertTrue(a.items.any { it.kind.stage == Stage.TAKE_IN } && a.items.any { it.kind.stage == Stage.USE }, "level $level: $a") }
+        }
+        // No Library format is favoured: each one open at this level turns up, and none two days running as the first thing taken in.
+        val (_, days) = live(30) { true }
+        val first = days.drop(5).map { a -> a.items.first { it.kind.stage == Stage.TAKE_IN }.kind }
+        assertTrue(first.toSet().size >= 3, "$first"); assertTrue(first.zipWithNext().count { (a, b) -> a == b } <= 2, "$first")
+    }
+
+    @Test fun nothingDueMeansNoRememberStepRatherThanATickedOne() {
+        for (level in 0..4) { val s = Store(null, { 100L }) {}; s.update { it.withPhase(level.coerceAtLeast(1)) }
+            val a = Guide.today(content, library, s); a.items.forEach { assertFalse(Guide.done(content, s, it), "$it") }
+            if (Guide.queue(content, s).isEmpty()) assertTrue(a.items.none { it.kind == Act.RECALL }) }
+    }
+
+    @Test fun thereIsAlwaysOneMore() {
+        var day = 100L; val s = Store(null, { day }) {}; s.update { Settings(level = 3) }
+        repeat(8) { val x = Guide.today(content, library, s); s.offer(x); x.items.forEach { s.act(it) }; s.addTime(900); day++ }
+        val a = Guide.today(content, library, s); s.offer(a); a.items.forEach { s.act(it) }
+        var now = a
+        repeat(2) { val b = Guide.more(content, library, s); assertEquals(now.items.size + 1, b.items.size, "$b"); assertEquals(now.items, b.items.dropLast(1), "added at the end"); s.offer(b); s.act(b.items.last()); assertEquals(b, Guide.today(content, library, s)); now = b }
+        var last = now; repeat(60) { val b = Guide.more(content, library, s); s.offer(b); last = b }
+        assertEquals(last, Guide.more(content, library, s), "and it stops when nothing else suits")
     }
 
     @Test fun theListStaysAllDayAndDoneIsDone() {
@@ -39,7 +68,11 @@ class GuideTest {
     }
 
     @Test fun somethingElseIsReallySomethingElse() {
-        val (s, _) = live(5) { true }; val a = Guide.today(content, library, s); s.offer(a); val i = a.items.last { it.kind != Act.RECALL && it.kind != Act.HEAR }
+        // Real voices takes its turn among the formats, so live on until a day has a recording.
+        var day = 100L; val s = Store(null, { day }) {}; s.update { Settings(level = 3) }
+        fun recording() = Guide.today(content, library, s).items.any { it.kind == Act.HEAR }
+        while (day < 105 || !recording()) { val x = Guide.today(content, library, s); s.offer(x); x.items.forEach { s.act(it) }; s.addTime(900); day++ }
+        val a = Guide.today(content, library, s); s.offer(a); val i = a.items.last { it.kind != Act.RECALL && it.kind != Act.HEAR }
         val b = Guide.swap(content, library, s, i); assertTrue(b.items.none { it.key == i.key }); assertEquals(a.items - i, b.items.filter { it in a.items }); assertTrue(b.items.none { it.kind == i.kind })
         val h = a.items.first { it.kind == Act.HEAR }; s.offer(b); val c = Guide.swap(content, library, s, h); val n = c.items.first { it.kind == Act.HEAR }; assertNotEquals(h.key, n.key); s.offer(c)
         assertEquals("clip:" + Course.plan(content, library, s).clip.id, n.key, "the day's recording is the swapped one")
@@ -62,7 +95,7 @@ class GuideTest {
         repeat(50) { d -> val a = Guide.today(content, library, s); val clip = (content.clips + library).find { c -> a.items.any { it.key == "clip:${c.id}" && it.kind == Act.HEAR } }; s.offer(a)
             a.items.forEach { i -> seen += i.cause; val n = i.note.toIntOrNull() ?: 0
                 when (i.cause) {
-                    Cause.THEME -> assertTrue(i.key in content.course.first { it.id == Course.theme(content, clip!!) }.steps); Cause.UNIT -> assertTrue(i.key in Course.now(content, library, s)!!.steps)
+                    Cause.THEME -> assertTrue(a.items.filter { it.kind.stage == Stage.TAKE_IN }.any { t -> if (t.kind == Act.HEAR || t.kind == Act.AGAIN) i.key in content.course.first { u -> u.id == Course.theme(content, (content.clips + library).first { "clip:${it.id}" == t.key }) }.steps else content.course.any { u -> t.key in u.steps && i.key in u.steps } }, "$a"); Cause.UNIT -> assertTrue(i.key in Course.now(content, library, s)!!.steps)
                     Cause.DUE -> assertEquals(n, Guide.queue(content, s).count { !it.isNew }); Cause.NEW -> assertTrue(s.days.values.none { l -> l.done.any { it.substringBefore(':') == i.key.substringBefore(':') && it != "clip:" } } || i.kind == Act.AGAIN, "$i")
                     Cause.HARD -> assertEquals(Felt.HARD, s.heard.getValue(i.key.substringAfter(':')).felt); Cause.GAP -> assertTrue(n >= 3); else -> {} } }
             if (d % 9 < 5) a.items.forEach { s.act(it) }

@@ -83,8 +83,9 @@ class PhonemesTest {
         day3Hindi.update { it.withSpectrum(0).withPhase(1, pinned = true).copy(welcomed = true) }
         content.phonemes.filter { it.id != "urdu_sounds" }.forEach { day3Hindi.finished["phonemes:${it.id}"] = 95L }
         day3Hindi.days[95L] = DayLog(seconds = 900, done = setOf("book:hello"))
-        val day3Agenda = Guide.today(content, emptyList(), day3Hindi)
-        val repeatPack = day3Agenda.items.find { it.kind == Act.PHONEMES }
+        // Ear training takes turns with the other ways of using things, so it comes within a few days.
+        var day = 105L; val later = Store(day3Hindi.export(), { day }) {}
+        val repeatPack = (0..11).firstNotNullOfOrNull { val a = Guide.today(content, emptyList(), later); later.offer(a); a.items.find { it.kind == Act.PHONEMES }.also { a.items.forEach { later.finish(it.key) }; later.addTime(600); day++ } }
         assertNotNull(repeatPack, "Pure Hindi should repeat a 0..4 pack rather than dropping PHONEMES")
         assertNotEquals("phonemes:urdu_sounds", repeatPack.key)
     }

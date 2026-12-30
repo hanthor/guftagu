@@ -32,7 +32,7 @@ class UrduOnlyTest {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.packs.install(PacksTest.pack().inputStream())
         fun press(x: String) { ui.onAllNodes(hasText(x, substring = true) and hasClickAction()).onFirst().performClick(); ui.waitForIdle() }
-        press("Next"); press("Next"); press("Phase 4: Deep life sharing"); press("Next"); press("Next")
+        press("Next"); press("Next"); press("Level 4: Deep life sharing"); press("Next"); press("Next")
         ui.onAllNodes(isToggleable())[0].performScrollTo().performClick()
         assertTrue(app.store.settings.urduOnly)
         look("welcome"); repeat(4) { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); look("welcome-${3 - it}") }
@@ -122,9 +122,6 @@ class UrduOnlyTest {
 
     @Test fun course() {
         tap("Where you are"); look("phase")
-        tapText(ur("Open Phase %d activities").replace("%d", "${app.store.settings.effectivePhase}")); look("phase-buffet")
-        Phase.entries.forEach { p -> tapText(ur("Phase %d").replace("%d", "${p.number}")); look("buffet-${p.number}") }
-        back()
         tap("By theme"); look("course")
         app.content.course.forEach { u -> tapText("${u.index + 1}. " + ur(u.title)); look("unit-${u.id}"); back() }
     }

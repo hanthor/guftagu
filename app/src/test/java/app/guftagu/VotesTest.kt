@@ -31,7 +31,7 @@ class VotesTest {
     @Before fun start() {
         slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.post.send = { url, body -> asked += url to body; code to if (url.endsWith("summary")) summary else "{}" }
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
     }
     /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
     private fun tap(text: String, tab: Boolean = text in listOf("Today", "Library", "Practise", "You")) { val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
@@ -112,7 +112,7 @@ class VotesTest {
 
     /** Opt-out at the start: Start is enabled right away, full details open from "See what is sent", and votes only begin after Start. */
     @Test fun askedInTheWelcome() {
-        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); shot("welcome")
+        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); shot("welcome")
         ui.onNode(hasText("Start") and hasClickAction()).assertIsEnabled()
         assertFalse(app.post.votes.on)
         tap("See what is sent"); assertTrue(has("From now on, for each recording you hear")); shot("welcome-sent"); tap("No, thank you")
@@ -127,7 +127,7 @@ class VotesTest {
         app.store.update { Settings() }
         scenario.recreate(); ui.waitForIdle()
         ui.runOnUiThread { app.votesAt = "https://votes.test" }
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next")
         tap("Start"); until { app.post.votes.on }
 
         tap("You")

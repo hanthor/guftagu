@@ -64,7 +64,9 @@ class StructuredInputTest {
         day3.update { it.withSpectrum(0).withPhase(1, pinned = true).copy(welcomed = true) }
         day3.days[100L] = DayLog(seconds = 900, done = setOf("book:hello"))
         day3.days[101L] = DayLog(seconds = 900, done = setOf("phonemes:retro_dental"))
-        val siItem = Guide.today(content, emptyList(), day3).items.find { it.kind == Act.SI }
+        // Ear training takes turns with the other ways of using things, so it comes within a few days.
+        var day = 102L; val later = Store(day3.export(), { day }) {}
+        val siItem = (0..3).firstNotNullOfOrNull { val a = Guide.today(content, emptyList(), later); later.offer(a); a.items.find { it.kind == Act.SI }.also { a.items.forEach { later.finish(it.key) }; later.addTime(600); day++ } }
         assertNotNull(siItem, "Phase 1 Day 3+ schedules Act.SI")
         val set = content.structuredInput.first { "si:${it.id}" == siItem.key }
         assertEquals(1, Curriculum.siPhase(set, content.metadata))

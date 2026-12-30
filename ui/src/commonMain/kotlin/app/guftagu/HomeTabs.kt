@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
                 at == 2 && first -> set.phase > 0 || set.level > 0
                 else -> true
             }) { if (at == last) { if (share && gives) env.post.yes(); if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
-            if (at == 0 && first) TextButton(done, Modifier.fillMaxWidth()) { Text(tr("Skip the questions")) }
+            if (at == 0 && first) TextButton({ if (set.phase == 0 && set.level == 0) answer { it.withPhase(1) }; done() }, Modifier.fillMaxWidth()) { Text(tr("Skip the questions")) }
         }
     }) { pad -> key(at) { Tab(Modifier.padding(pad)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -91,7 +91,7 @@ import androidx.compose.ui.unit.dp
             2 -> {
                 Text(tr("Where are you starting from?"), style = MaterialTheme.typography.headlineSmall)
                 Phase.entries.forEach { p ->
-                    Pick(set.phase == p.number, tr("Phase %d: %s", p.number, tr(p.title)), p.canDo) {
+                    Pick(set.phase == p.number, tr("Level %d: %s", p.number, tr(p.title)), p.canDo) {
                         answer { it.withPhase(p.number, pinned = false) }
                     }
                 }
@@ -273,7 +273,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         Cause.PICK -> env.clip(i.key.substringAfter(':'))?.let { c -> Why.entries.find { it.name == i.note.substringBefore(':') }?.let { tr("Why this one?") + " " + reason(env, Pick(c, it, i.note.substringAfter(':', ""))) } }
         Cause.DUE -> if (n == 1) tr("One phrase is about to slip away.") else tr("%d phrases are about to slip away.", n)
         Cause.GAP -> if (i.kind.skill == Skill.SPEAK) tr("You haven't spoken aloud for %d days.", n) else if (i.kind.skill == Skill.READ) tr("You haven't read anything for %d days.", n) else tr("You haven't listened for %d days.", n)
-        Cause.THEME -> tr("It's on the same theme as today's recording.")
+        Cause.THEME -> tr("It's on the same theme as what you took in today.")
         Cause.UNIT -> tr("It goes with the unit you're on.")
         Cause.FAST -> tr("Fast talk has often stopped you. The second time, more of it opens up.")
         Cause.ASKED -> tr("You asked to hear this again.")
@@ -302,11 +302,15 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         if (next != null) {
             Primary(if (n == 0) "Begin" else "Continue") { open(next.route) }
             TextButton({ s.offer(Guide.swap(env.content, env.library, s, next.item)) }, Modifier.fillMaxWidth()) { Text(tr("Something else instead")) }
-        } else Primary("Finish", onClick = env.back)
+        } else {
+            Primary("Finish", onClick = env.back)
+            OneMore(env)
+        }
     }) {
         if (next != null) {
             Quiet(tr("%d of %d done", n, all.size))
             Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+                Text(tr(stage(next.item.kind.stage)), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(tr(next.kind), style = MaterialTheme.typography.headlineSmall)
                 next.name?.let { Text(tr(it), style = MaterialTheme.typography.titleMedium) }
                 Text(tr(next.sub), style = MaterialTheme.typography.bodyLarge)
@@ -320,6 +324,16 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Quiet("Come back tomorrow, or carry on in the Library or Practise.")
         }
     }
+}
+
+/** What each of the day's three steps is called. */
+private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAKE_IN -> "Take in"; Stage.USE -> "Use it" }
+
+/** Once the day is done, there's always one more to be had, until there's nothing left that suits. */
+@Composable private fun OneMore(env: Env) {
+    val s = env.store
+    val more = remember(s.offer, s.finished.size) { Guide.more(env.content, env.library, s) }
+    if (more.items.size > (s.offer?.items?.size ?: 0)) OutlinedButton({ s.offer(more) }, Modifier.fillMaxWidth()) { Text(tr("One more")) }
 }
 
 @Composable fun Today(env: Env, modifier: Modifier, open: (String) -> Unit) {
@@ -352,10 +366,10 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         val curPhase = status.current
         val spec = Spectrum.of(set.effectiveSpectrum)
         val phaseSub = tr(spec.label) + if (set.listenOnly) " · " + tr("Listening-only") else ""
-        Entry("Where you are", null, tr("Phase %d: %s", curPhase.number, tr(curPhase.title)) + " · " + phaseSub, false) { open("phase") }
+        Entry("Where you are", null, tr("Level %d of 6", curPhase.number) + " · " + tr(curPhase.title) + " · " + phaseSub, false) { open("phase") }
         status.readyFor?.let { next ->
             Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
-                Text(tr("You're ready for Phase %d: %s", next.number, tr(next.title)), style = MaterialTheme.typography.titleMedium)
+                Text(tr("You're ready for Level %d: %s", next.number, tr(next.title)), style = MaterialTheme.typography.titleMedium)
                 Quiet(next.summary)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button({ PhaseEngine.moveUp(s, next.number) }) { Text(tr("Move up")) }
@@ -365,10 +379,15 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         }
         val left = list.filter { !it.done }
         if (left.isNotEmpty()) Primary(if (left.size == list.size) "Start today's practice" else tr("Carry on: %d left", left.size), Icons.Filled.PlayArrow) { open("day\n${left[0].route}") }
-        else Text(tr("That's today's practice."), style = MaterialTheme.typography.titleLarge)
+        else { Text(tr("That's today's practice."), style = MaterialTheme.typography.titleLarge); OneMore(env) }
         if (left.isNotEmpty()) Quiet(tr("Chosen for you today") + " · " + length(left.sumOf { it.minutes }))
-        list.forEach { t -> Step(tr(t.kind) + (t.name?.let { ": " + tr(it) } ?: ""), t.sub, t.done, t.why) { open(t.route) } }
-        if (set.phase == 0 && set.level == 0) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        var last: Stage? = null
+        list.forEach { t ->
+            if (t.item.kind.stage != last) Text(tr(stage(t.item.kind.stage)), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+            last = t.item.kind.stage
+            Step(tr(t.kind) + (t.name?.let { ": " + tr(it) } ?: ""), t.sub, t.done, t.why) { open(t.route) }
+        }
+        if (set.level <= 1 && set.place.isEmpty() && set.interests.isEmpty() && s.days.size < 7) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Make it yours"), style = MaterialTheme.typography.titleMedium)
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }
@@ -399,7 +418,6 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         // Early on, somebody beside you helps more than anything the app can do alone.
         if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
         if (left.isEmpty()) ShelfEntry(env, open)
-        Entry(tr("Activities for Phase %d", curPhase.number), null, tr(curPhase.summary), false) { open("buffet:${curPhase.number}") }
         Quiet("Want more? Take something in from the Library, or try it in Practise.")
     }
 }
@@ -525,7 +543,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
         Text(tr("Settings"), style = MaterialTheme.typography.titleLarge)
         if (env.course) {
             Text(tr("Learning path"), style = MaterialTheme.typography.titleMedium)
-            Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
+            Entry("Where you are", null, tr("Level %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { route("phase") }
             Panel {
                 Text(tr("Where on the Hindi–Urdu spectrum?"), style = MaterialTheme.typography.titleMedium)
                 SpectrumPicker(env)

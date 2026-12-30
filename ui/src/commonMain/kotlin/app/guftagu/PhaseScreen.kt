@@ -22,18 +22,17 @@ import androidx.compose.ui.unit.dp
     val spec = Spectrum.of(set.effectiveSpectrum)
 
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Text(tr("Phase %d: %s", current.number, tr(current.title)), style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Level %d: %s", current.number, tr(current.title)), style = MaterialTheme.typography.headlineSmall)
         Text(tr(current.summary), style = MaterialTheme.typography.bodyLarge)
         Quiet(spec.label)
         if (set.effectiveSpeakPhase < current.number) {
-            Quiet(tr("Listening-only") + " · " + tr("Phase %d: %s", set.effectiveSpeakPhase, tr(Phase.of(set.effectiveSpeakPhase).title)))
+            Quiet(tr("Listening-only") + " · " + tr("Level %d: %s", set.effectiveSpeakPhase, tr(Phase.of(set.effectiveSpeakPhase).title)))
         }
         if (set.phasePinned) {
             TextButton({ s.update { it.copy(phasePinned = false) } }, contentPadding = PaddingValues(0.dp)) {
                 Text(tr("Let the app move you up automatically"))
             }
         }
-        Button({ open("buffet:${current.number}") }) { Text(tr("Open Phase %d activities", current.number)) }
     }
 
     val hasAny = status.booksDone > 0 || status.watchDone > 0 || status.storiesDone > 0 || status.talksDone > 0 || status.clipsDone > 0
@@ -65,16 +64,15 @@ import androidx.compose.ui.unit.dp
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(tr("Phase %d: %s", p.number, tr(p.title)), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("Level %d: %s", p.number, tr(p.title)), style = MaterialTheme.typography.titleMedium)
                     Quiet(p.canDo)
                     Quiet(p.summary)
                 }
                 if (here) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 8.dp), MaterialTheme.colorScheme.secondary)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton({ open("buffet:${p.number}") }) { Text(tr("Open Phase %d activities", p.number)) }
                 if (!here) TextButton({ s.update { it.withPhase(p.number, pinned = true) } }) {
-                    Text(tr("Jump to this phase"))
+                    Text(tr("Jump to this level"))
                 }
             }
         }

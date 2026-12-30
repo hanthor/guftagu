@@ -104,17 +104,17 @@ Which way would you like to lean? | आप किस ओर अधिक झु�
 No English | बिना अंग्रेज़ी के
 No English and no roman letters anywhere | कहीं भी अंग्रेज़ी या रोमन अक्षर नहीं
 Where you are | आप कहाँ हैं
-Phase %d | चरण %d
-Phase %d: %s | चरण %d: %s
-From Phase %d | चरण %d से
-You're ready for Phase %d: %s | आप चरण %d के लिए तैयार हैं: %s
+Level %d | चरण %d
+Level %d: %s | चरण %d: %s
+From Level %d | चरण %d से
+You're ready for Level %d: %s | आप चरण %d के लिए तैयार हैं: %s
 Move up | आगे बढ़ें
 Stay here a bit longer | अभी यहीं रहें
-Jump to this phase | इस चरण पर जाएँ
+Jump to this level | इस चरण पर जाएँ
 Let the app move you up automatically | ऐप को अपने आप आगे बढ़ाने दें
 Check by ear (2–3 min) | सुनकर जाँचें (2–3 मिनट)
 Skip — start here | छोड़ें — यहीं से शुरू करें
-Start at Phase %d | चरण %d से शुरू करें
+Start at Level %d | चरण %d से शुरू करें
 Listening-only start | केवल सुनने से शुरुआत
 Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library. | शुरू में केवल सुनें और समझें — आज के पेज पर बोलने या कार्ड का अभ्यास नहीं होगा। लाइब्रेरी में सब खुला रहेगा।
 Listening-only | केवल सुनना
@@ -147,7 +147,7 @@ Real recordings finished | पूरी की गई असली रिकॉ�
 Longest real clip | सबसे लंबी असली रिकॉर्डिंग
 No app replaces real people. Practise with friends, family, or a helper whenever you can. | कोई भी ऐप असली लोगों की जगह नहीं ले सकता। जब भी मौका मिले, दोस्तों, परिवार या किसी मददगार के साथ अभ्यास करें।
 Here's a good starting place for you. | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
-We recommend Phase %d: %s | हम चरण %d का सुझाव देते हैं: %s
+We recommend Level %d: %s | हम चरण %d का सुझाव देते हैं: %s
 We won't mark any lessons or recordings as done. | हम किसी भी पाठ या रिकॉर्डिंग को पूरा चिह्नित नहीं करेंगे।
 Everyday basics | रोज़मर्रा की बातचीत
 High-frequency everyday lines for getting started | शुरुआत के लिए सबसे काम आने वाले वाक्य
