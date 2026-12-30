@@ -14,7 +14,8 @@ private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as Stri
  */
 @JsExport
 class Web(read: (String) -> String, index: String, labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
-    private val content = Content(read)
+    private val folder = LanguageFolder(read)
+    private val content = folder.content
     private val store = Store(saved, { today().toLong() }, persist)
     private var words = Words("")
     private val named = Labels(labels)
@@ -44,6 +45,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val tongue get() = Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst)
     /** Takes in urdu.txt and optional natural hindi.txt overrides for No English and meanings. */
     fun tongues(file: String, hindi: String = "") { words = Words(file, hindi) }
+    /** Opens what [read] holds of the language's own folder, as the phone apps do: its screen words, which a language without a course has none of, and its word help. Urdu and Hindi's come later, through [tongues] and [book]. */
+    fun opened() { words = folder.words; book = folder.dictionary.value }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
