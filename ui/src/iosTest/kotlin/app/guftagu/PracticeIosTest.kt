@@ -88,7 +88,7 @@ class PracticeIosTest {
     @Test fun aStoryAndBack() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
     @Test fun aScriptLessonAndBack() = visit("Start reading", "All the letters") { tab("Practise"); tap("Learn to read"); tap("1. ") }
     @Test fun speakingAtLengthAndBack() = visit("Start round 1", "Tell the same story three times") { tab("Practise"); tap("Speaking"); tap("Things to talk about"); tap(content.topics[0].line.en) }
-    @Test fun tellingAboutTheDayAndBack() = visit("A minute or two is enough", "In your own words") { tab("Practise"); tap("Speaking"); tap("Start talking") }
+    @Test fun tellingAboutTheDayAndBack() = visit("A minute or two is enough", "Things to talk about") { tab("Practise"); tap("Speaking"); tap("Start talking") }
 
     @Test fun aCardIsAnsweredAndRemembered() = runComposeUiTest {
         welcomed(); show(); tap("Recall"); assertEquals(0, store.memory.size)
