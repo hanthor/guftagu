@@ -42,7 +42,8 @@ data class Taste(val offered: Int = 0, val done: Int = 0, val last: Long = 0) {
 
 /**
  * Puts the day together along the six-phase ALG/GPA ramp and five-stop Hindi–Urdu spectrum.
- * Honors Rule R1 (Days 1–7 onboarding adds at most one new activity kind per day),
+ * Honors Rule R1 by adding to the day a little at a time, except that someone who starts at level 3 or above
+ * has all three steps from the first day, since they can already say something,
  * Rule R3 (understanding before speaking), Rule R4 (listenOnly suppresses production on Today only),
  * and Rule R7 (TELL rotates through varied prompts).
  */
@@ -356,7 +357,7 @@ object Guide {
             }
 
             // ---- Dialogues (Phase 3+, speakPhase >= 3, not listenOnly)
-            if (!listenOnly && speakPhase >= 3 && activeDays >= 2) {
+            if (!listenOnly && speakPhase >= 3) {
                 val pool = content.dialogues.filter { Curriculum.dialoguePhase(it.id, content.metadata) <= speakPhase && spec in Curriculum.dialogueRegister(it.id, content.metadata) }
                 best(Act.CONVERSE, pool.map { "talk:${it.id}" })?.let(::add)
             }
@@ -414,8 +415,9 @@ object Guide {
         theme = out.firstOrNull { it.kind.stage == Stage.TAKE_IN }?.let(::themeOf)
         var all = candidates().toMutableList()
 
-        // Days 1–7 onboarding ramp (Rule R1): add at most one new activity kind per active day.
+        // The first days grow by one thing at a time (Rule R1). Someone who already speaks has all three steps at once.
         val dayCap = when {
+            activeDays == 0 && listenPhase >= 3 && speakPhase >= 3 && !listenOnly -> 3
             activeDays == 0 -> 2
             activeDays == 1 -> 3
             activeDays == 2 -> 4

@@ -61,6 +61,14 @@ class GuideTest {
         assertTrue(Guide.today(content, library, s).items.any { it.kind == Act.HEAR })
     }
 
+    @Test fun fromLevelThreeTheFirstDayHasAllThreeSteps() {
+        for (level in 1..6) {
+            val (_, days) = live(1, Settings().withPhase(level)) { true }
+            val stages = days[0].items.map { it.kind.stage }.toSet()
+            if (level >= 3) assertEquals(Stage.entries.toSet(), stages, "level $level: ${days[0]}") else assertFalse(Stage.USE in stages, "level $level: ${days[0]}")
+        }
+    }
+
     @Test fun nothingDueMeansNoRememberStepRatherThanATickedOne() {
         for (level in 0..4) { val s = Store(null, { 100L }) {}; s.update { it.withPhase(level.coerceAtLeast(1)) }
             val a = Guide.today(content, library, s); a.items.forEach { assertFalse(Guide.done(content, s, it), "$it") }
@@ -120,7 +128,7 @@ class GuideTest {
     @Test fun aBeginnersFirstDay() {
         for (level in listOf(0, 2, 3, 4)) {
             val s = Store(null, { 100L }) {}; s.update { it.copy(level = level) }; val a = Guide.today(content, emptyList(), s)
-            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.size in 1..2); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK })
+            assertEquals(Act.RECALL, a.items[0].kind); assertTrue(a.items.size in 1..if (s.settings.effectivePhase >= 3) 3 else 2, "level $level: $a"); assertTrue(a.items.none { it.kind == Act.SPEAK || it.kind == Act.ASK })
         }
         val b = Store(null, { 100L }) {}; b.update { it.copy(level = 1) }; val bDay1 = Guide.today(content, emptyList(), b)
         assertTrue(bDay1.items.size in 1..2)
