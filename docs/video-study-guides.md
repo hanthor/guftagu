@@ -38,6 +38,8 @@ Entries live in [`app/src/main/assets/languages/ur/video-questions.txt`](../app/
 
 ## Authoring workflow
 
+[The video study sheet](video-study-sheet.md) lists the first 20 videos to review.
+
 Use [`tools/library/video_study.py`](../tools/library/video_study.py) offline with captions you export locally:
 
 1. **Print `yt-dlp` subtitle commands by phase:**
