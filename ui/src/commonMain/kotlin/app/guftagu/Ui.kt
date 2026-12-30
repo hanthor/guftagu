@@ -420,6 +420,10 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
             if (!s.readsUr) FilterChip(s.effectiveLearnUr, { set(s.copy(learnUr = !s.effectiveLearnUr)) }, { Urdu("نستعلیق", 15) })
         }
     }
+    if (s.learning.isNotEmpty() && s.effectivePhase < READING) {
+        Quiet("Letters and written words start at Level 3, after plenty of listening.")
+        FilterChip(s.readEarly, { set(s.copy(readEarly = !s.readEarly)) }, { Text(tr("Show me reading now")) })
+    }
     if (s.learning.isEmpty() && !(s.readsHi && s.readsUr)) Quiet("Reading lessons are off until you pick a script above.")
     else Quiet(when (s.readsHi to s.readsUr) {
         true to false -> "You're learning Nastaliq. Lessons give the answers in Devanagari."

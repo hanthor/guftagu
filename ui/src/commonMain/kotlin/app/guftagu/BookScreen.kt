@@ -37,6 +37,9 @@ import kotlin.random.Random
     var picks by rememberSaveable { mutableStateOf("") }
     val picked = picks.split(" ").filter { it.isNotEmpty() }
     var words by rememberSaveable { mutableStateOf(false) }
+    /** Whether the whole book has been asked for, where it isn't put up unasked. */
+    var whole by rememberSaveable { mutableStateOf(false) }
+    val earFirst = env.settings.earFirst
     val pages = b.leaves.size; val all = pages + rounds.size
     val leaf = b.leaves.getOrNull(step); val round = rounds.getOrNull(step - pages); val pick = picked.getOrNull(step - pages)
     val spec = env.settings.effectiveSpectrum; val place = env.settings.place
@@ -58,7 +61,7 @@ import kotlin.random.Random
     BackHandler(step > 0) { env.clips.stop(); env.speaker.stop(); step-- }
     Page(b.title, env, step / all.toFloat(), bottom = {
         if (leaf != null) Primary(if (step < pages - 1) "Next page" else "Now find the pictures", onClick = ::on)
-        else if (round != null) Primary(if (step < all - 1) "Next" else "Now see the words", enabled = pick != null, onClick = ::on)
+        else if (round != null) Primary(if (step < all - 1 || earFirst) "Next" else "Now see the words", enabled = pick != null, onClick = ::on)
         else Primary("Finish") { val (right, wrong) = rounds.zip(picked).partition { (r, p) -> r.leaf.picture == p }
             b.keep(s, env.content.common, env.aim.words, right.map { lineOf(it.first.leaf) }, wrong.map { lineOf(it.first.leaf) }); env.back() }
     }) {
@@ -81,12 +84,14 @@ import kotlin.random.Random
                     } }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             } }
-            if (pick != null) SegmentText(env, b.clip, segOf(b.leaves.indexOf(round.leaf), round.leaf), english = true)
+            if (pick != null && !earFirst) SegmentText(env, b.clip, segOf(b.leaves.indexOf(round.leaf), round.leaf), english = true)
         } else {
             Text(tr("You found %d of %d by ear", rounds.zip(picked).count { (r, p) -> r.leaf.picture == p }, rounds.size), style = MaterialTheme.typography.titleLarge)
-            Quiet("Here is the whole book. Tap a line to hear it, and hold a word for its meaning.")
+            val read = !earFirst || whole
+            if (read) Quiet("Here is the whole book. Tap a line to hear it, and hold a word for its meaning.")
             PlayBar(env, b.clip, 0f, b.clip.seconds, "Hear the whole book", alone = false)
-            b.leaves.forEachIndexed { i, l -> SegmentText(env, b.clip, segOf(i, l), english = true) { hear(l) } }
+            if (read) b.leaves.forEachIndexed { i, l -> SegmentText(env, b.clip, segOf(i, l), english = true) { hear(l) } }
+            else TextButton({ whole = true }) { Text(tr("Show the words")) }
             WatchEntry(env, open)
             BookCredit(env, b)
         }

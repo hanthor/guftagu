@@ -130,7 +130,7 @@ object Guide {
 
     private fun sign(library: List<Clip>, store: Store) = store.settings.run {
         listOf(
-            level, lean, interests.sorted().joinToString(","), noReading, readsHi, readsUr, place,
+            level, lean, interests.sorted().joinToString(","), noReading, readEarly, readsHi, readsUr, place,
             library.isNotEmpty(), place.isNotEmpty() && library.any { Places.of(it.sub) == place },
             phase, speakPhase, listenOnly, effectiveSpectrum, effectiveLearnHi, effectiveLearnUr,
         ).joinToString("|")
@@ -265,7 +265,7 @@ object Guide {
             }
 
             // ---- Reading (spectrum-selected single script, opt-in)
-            Reading.today(content.lessons, store.finished, today, Course.scripts(content, store))?.let { s ->
+            Reading.today(content.lessons, store.finished, today, Course.scripts(content, store).takeUnless { store.settings.earFirst }.orEmpty())?.let { s ->
                 val l = content.lessons.getValue(s); val again = Reading.due(l, store.memory, today).size
                 val baseWeight = if (listenPhase == 1) 1.4f else if (last[Act.READ] == null) 2.2f else 0.8f
                 add(weigh(Item(Act.READ, if (again >= 10) "${s.id}:-1" else (l.firstOrNull { it.id !in past } ?: l.minBy { past.getValue(it.id) }).id), baseWeight + minOf(again, 10) / 20f))
@@ -273,13 +273,15 @@ object Guide {
 
             // ---- Phase 1–3 visual CI & story videos, Picture books, Everyday strips, Together helper
             if (listenPhase in 1..3 && content.watch.isNotEmpty() && (listenPhase <= 2 || !first)) {
-                val matching = content.watch.filter {
+                // While listening comes first, a video with no words on the screen is chosen before one with them.
+                val videos = if (store.settings.earFirst) content.watch.sortedBy { it.showsText } else content.watch
+                val matching = videos.filter {
                     Curriculum.watchPhase(it, content.metadata) == listenPhase &&
                         spec in Curriculum.watchRegister(it, content.metadata) &&
                         "watch:${it.video}" !in past &&
                         !cool("watch:${it.video}")
                 }
-                val fallback = content.watch.filter {
+                val fallback = videos.filter {
                     spec in Curriculum.watchRegister(it, content.metadata) &&
                         "watch:${it.video}" !in past &&
                         !cool("watch:${it.video}")
@@ -532,7 +534,7 @@ object Guide {
         if (enough(queue.filter { "clip:${it.id}" !in past && Flow.key(it) !in past })) return flow
         val left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
         val all = content.watch.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
-            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { spec !in Curriculum.watchRegister(it, content.metadata) }, { phase - Curriculum.watchPhase(it, content.metadata) }))
+            .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { spec !in Curriculum.watchRegister(it, content.metadata) }, { store.settings.earFirst && it.showsText }, { phase - Curriculum.watchPhase(it, content.metadata) }))
         fun upTo(videos: List<Watch>): List<Item> {
             val out = mutableListOf<Item>(); var minutes = left
             for (v in videos) { if (minutes <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); minutes -= v.minutes }

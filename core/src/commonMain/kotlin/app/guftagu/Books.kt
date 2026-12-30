@@ -59,6 +59,8 @@ data class Book(val id: String, val title: String, val ur: String, val sub: Stri
 
 /** A video on YouTube made for beginners, by somebody else: slow, about what can be seen, with hardly any English. Known only from what its maker calls it. [level] is 1, 2 or 3, matching Phases 1–3. */
 data class Watch(val level: Int, val video: String, val length: String, val title: String, val by: String, val register: String = "hi") {
+    /** Whether the words are written on the picture: BookBox subtitles its stories, and Books That Speak shows the book's own pages. */
+    val showsText get() = by.startsWith("BookBox") || by == "Books That Speak"
     /** How long it runs, to the whole minute above. */
     val minutes get() = length.split(":").fold(0) { t, p -> t * 60 + (p.toIntOrNull() ?: 0) }.let { maxOf(1, (it + 59) / 60) }
     companion object {

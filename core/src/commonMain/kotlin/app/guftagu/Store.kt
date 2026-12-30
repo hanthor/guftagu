@@ -24,6 +24,9 @@ import kotlinx.serialization.json.long
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
+/** The level where reading starts: the Growing Participator Approach takes it up in its third phase, and Automatic Language Growth later still. */
+const val READING = 3
+
 data class Settings(
     val showUr: Boolean = true, val showHi: Boolean = true, val showRo: Boolean = true,
     val feminine: Boolean = false, val newPerDay: Int = 8, val voice: String = "auto",
@@ -70,7 +73,9 @@ data class Settings(
     /** Whether to show optional scene illustrations for stories, conversations, and recordings. */
     val scenePics: Boolean = true,
     /** Whether the learner went through the questions at the start, rather than skipping them. */
-    val answered: Boolean = false
+    val answered: Boolean = false,
+    /** The learner's own wish to read before [READING]. */
+    val readEarly: Boolean = false,
 ) {
     val roman get() = showRo && !urduOnly
     /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
@@ -82,6 +87,8 @@ data class Settings(
     /** Effective listening phase (1..6). */
     val effectivePhase: Int get() = if (phase in 1..6) phase else Phase.fromLegacyLevel(level).number
     /** Effective speaking phase (1..6), never above [effectivePhase] (Rule R3). */
+    /** Listening comes first: at the first two levels nothing to read is put forward, unless the learner asks. */
+    val earFirst: Boolean get() = effectivePhase < READING && !readEarly
     val effectiveSpeakPhase: Int get() = (if (speakPhase in 1..6) speakPhase else if (listenOnly) 1 else effectivePhase).coerceAtMost(effectivePhase)
     val effectiveLearnHi: Boolean get() = learnHi ?: (effectiveSpectrum <= 2)
     val effectiveLearnUr: Boolean get() = learnUr ?: (effectiveSpectrum >= 3)
@@ -384,6 +391,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 if (phase > 0) put("phase", JsonPrimitive(phase))
                 if (speakPhase > 0) put("speakPhase", JsonPrimitive(speakPhase))
                 if (listenOnly) put("listenOnly", JsonPrimitive(true))
+                if (readEarly) put("readEarly", JsonPrimitive(true))
                 if (phasePinned) put("phasePinned", JsonPrimitive(true))
                 if (placed) put("placed", JsonPrimitive(true))
                 if (spectrum in 0..4) put("spectrum", JsonPrimitive(spectrum))
@@ -513,7 +521,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("listenOnly")?.jsonPrimitive?.boolean ?: false, get("phasePinned")?.jsonPrimitive?.boolean ?: false,
             get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
             get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean,
-            get("scenePics")?.jsonPrimitive?.boolean ?: true, answered = get("answered")?.jsonPrimitive?.boolean ?: false) }
+            get("scenePics")?.jsonPrimitive?.boolean ?: true, answered = get("answered")?.jsonPrimitive?.boolean ?: false,
+            readEarly = get("readEarly")?.jsonPrimitive?.boolean ?: false) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
