@@ -167,6 +167,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     var offer by mutableStateOf<Agenda?>(null); private set
     /** Seconds of whole recordings played through [Flow]; shown to the learner and nobody else. */
     var listened by mutableStateOf(0); private set
+    /** Seconds of beginner videos marked as watched, a second watching included. */
+    var watched by mutableStateOf(0); private set
     /** What has been opened, by its route, with the day: the lists mark what is started and not finished. */
     val begun = mutableStateMapOf<String, Long>()
     fun begin(key: String) { if (key !in begun) { begun[key] = today(); save() } }
@@ -285,6 +287,12 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** The names of the learner's own recordings that something still refers to. */
     fun recordings(): Set<String> = (kept.values.filter { it.own?.voice == true }.map { it.file } + told.values.map { it.file }).toSet()
 
+    /** A video marked as watched: watching one again on a later day is listening too. */
+    fun watched(video: Watch) {
+        if (finished["watch:${video.video}"] != today()) watched += video.minutes * 60
+        finish("watch:${video.video}")
+    }
+
     fun finish(id: String) {
         finished[id] = today()
         days[today()] = log().let { it.copy(done = it.done + id) }
@@ -385,7 +393,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             }
             if (extra.isEmpty()) base else JsonObject(base + extra)
         } },
-    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { all ->
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { if (watched == 0) it else JsonObject(it + ("watched" to JsonPrimitive(watched))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
@@ -451,6 +459,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             )
         }
         listened = maxOf(listened, other.listened)
+        watched = maxOf(watched, other.watched)
         looked = (looked + other.looked).distinct().take(40)
         sought = (sought + other.sought).distinct().take(40)
         save()
@@ -538,6 +547,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         kept.clear(); kept.putAll(kep)
         told.clear(); told.putAll(tol.associateBy { it.id })
         listened = o["listened"]?.jsonPrimitive?.int ?: 0
+        watched = o["watched"]?.jsonPrimitive?.int ?: 0
         looked = loo; sought = o["sought"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         scenes.clear(); scenes.putAll(sce.associateBy { it.id })
         talks.clear(); talks.putAll(tal.associateBy { it.id })

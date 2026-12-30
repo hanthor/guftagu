@@ -125,7 +125,7 @@ import kotlin.random.Random
     var w by remember { mutableStateOf<Watching?>(null) }
     LaunchedEffect(Unit) { env.told = null }
     CountTime(env.store, w?.told?.playing, 1200)
-    Page(v.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("I've watched it") { env.store.finish("watch:${v.video}"); env.back() } }) {
+    Page(v.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("I've watched it") { env.store.watched(v); env.back() } }) {
         Offer(env, v.video, 0f, w) { w = Watching(v.video, 0f) }
         Quiet("If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier.")
         w?.takeIf { it.problem == null }?.let { Quizzes(env, it); Marking(env, it, v.title) }
