@@ -60,7 +60,7 @@ class Carrier(private val outside: Outside, private val turns: Turns, private va
         if (c == null || r.over) return drop()
         if (r.on) waiting = false
         val t = tongue()
-        outside.show(Showing(t.name(c), t.say("Your listening shelf"), c.seconds, r.position, r.on))
+        outside.show(Showing(t.name(c), t.say(r.name), c.seconds, r.position, r.on))
     }
 
     private fun drop() {

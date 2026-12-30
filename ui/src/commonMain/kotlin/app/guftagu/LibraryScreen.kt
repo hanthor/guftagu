@@ -206,6 +206,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim, pictured = true) }
     if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
+    FlowEntry(env, open)
     ShelfEntry(env, open)
     val personal = env.privateLibrary.clips
     if (env.phone.canImportAudio || personal.isNotEmpty()) {
