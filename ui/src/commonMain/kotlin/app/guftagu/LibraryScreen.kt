@@ -159,7 +159,9 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
         Course.pick(env.content, env.library, unit, env.store.past(), env.store.day(), env.store.heard, aim, env.settings.interests, env.store.passed).clip
     }
     Course.ahead(first, all, aim, env.store)
-} else Course.next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in env.store.finished }, aim).take(3)
+} else Cuts.heard(all, env.store.past()).let { twins ->
+    Course.next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in env.store.finished && it.id !in twins }, aim).take(3)
+}
 
 /** Computes [upNext] synchronously for small libraries and off the main thread for large downloaded libraries, caching the latest result on [Env]. */
 @Composable internal fun rememberUpNext(env: Env, library: List<Clip>, built: List<Clip>, aim: Aim): List<Clip> {

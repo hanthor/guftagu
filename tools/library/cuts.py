@@ -91,6 +91,7 @@ def stretches(folder, round_, common, pace, pause=0.1, shortest=6.0):
             ident = 'x' + hashlib.sha1(f'{source}@{a:.2f}'.encode()).hexdigest()[:10]
             block = [f'# {ident} | {harvest.step(long)} | ' + ' | '.join([*head[2:5], f'{long:.1f}'])]
             block += [r for r in body if r.startswith('@')]
+            block.append(f'< {source}')   # so that the app doesn't offer both as new
             block += ['= ' + ' | '.join([f'{max(0, float(c[0]) - a):.2f}', f'{min(float(c[1]) - a, long):.2f}', *c[2:]]) for c in timed[i:j]]
             out.append(dict(id=ident, source=source, pack=pack, start=a, end=z, level=p, title=was['title'], into=into,
                             words=' '.join(c[2] for c in timed[i:j]), block='\n'.join(block),

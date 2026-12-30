@@ -168,6 +168,8 @@ object Guide {
         val activeDays = store.days.count { it.key < today && it.value.active }
         val first = activeDays == 0
         val stretchDay = today % 8 == 7L
+        val twins = Cuts.heard(content.clips + library, past)
+        fun unheard(c: Clip) = "clip:${c.id}" !in past && c.id !in twins
         fun cool(key: String) = store.passed[key]?.let { today - it < if (key == "review" || Script.entries.any { s -> key.startsWith(s.id + ":") }) 1 else COOL } == true
 
         // Choose a real clip only in Phases 2–6; Phase 2 limits to Phase 2 short/easy clips.
@@ -175,23 +177,23 @@ object Guide {
             if (listenPhase < 2) null
             else if (listenPhase == 2) {
                 val easyPool = (content.clips + library).filter { !it.held && it.seconds >= Content.SHORT && Curriculum.clipPhase(it, content.common, content.pace) == 2 && !cool("clip:${it.id}") }
-                val fresh = easyPool.filter { "clip:${it.id}" !in past }
-                val chosen = fresh.minByOrNull { aim.miss(it) } ?: easyPool.minByOrNull { past["clip:${it.id}"] ?: 0L }
+                val fresh = easyPool.filter(::unheard)
+                val chosen = fresh.minByOrNull { aim.miss(it) } ?: easyPool.minByOrNull { past["clip:${it.id}"] ?: twins[it.id] ?: 0L }
                 chosen?.let { Item(Act.HEAR, "clip:${it.id}", Cause.PICK, Why.LEVEL.name) }
             } else {
                 val maxClipPhase = (listenPhase + if (stretchDay) 1 else 0).coerceAtMost(5)
                 val libPool = library.filter { Curriculum.clipPhase(it, content.common, content.pace) <= maxClipPhase }.ifEmpty { library }
                 val ownPool = content.clips.filter { Curriculum.clipPhase(it, content.common, content.pace) <= maxClipPhase }
                 val phase5Fresh = if (listenPhase >= 5 && today % 2 == 0L) {
-                    libPool.filter { !it.held && it.seconds >= Content.SHORT && Curriculum.clipPhase(it, content.common, content.pace) >= 5 && "clip:${it.id}" !in past && !cool("clip:${it.id}") }
+                    libPool.filter { !it.held && it.seconds >= Content.SHORT && Curriculum.clipPhase(it, content.common, content.pace) >= 5 && unheard(it) && !cool("clip:${it.id}") }
                 } else emptyList()
                 val filteredContent = if (phase5Fresh.isNotEmpty()) {
                     Pick(phase5Fresh.minBy { aim.miss(it) }, Why.LEVEL)
                 } else if (ownPool.isNotEmpty() && ownPool.size != content.clips.size) {
                     val got = Course.pick(content, libPool, unit, past, today, store.heard, aim, set.interests, store.passed)
                     if (Curriculum.clipPhase(got.clip, content.common, content.pace) <= maxClipPhase) got
-                    else (ownPool.filter { "clip:${it.id}" !in past && !cool("clip:${it.id}") }.minByOrNull { aim.miss(it) }
-                        ?: libPool.filter { "clip:${it.id}" !in past && !cool("clip:${it.id}") }.minByOrNull { aim.miss(it) }
+                    else (ownPool.filter { unheard(it) && !cool("clip:${it.id}") }.minByOrNull { aim.miss(it) }
+                        ?: libPool.filter { unheard(it) && !cool("clip:${it.id}") }.minByOrNull { aim.miss(it) }
                         ?: got.clip).let { Pick(it, Why.LEVEL) }
                 } else {
                     Course.choose(content, libPool, store, unit)
