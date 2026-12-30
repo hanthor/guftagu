@@ -2246,6 +2246,10 @@ Level %d: %s | مرحلہ %d: %s | चरण %d: %s
 From Level %d | مرحلہ %d سے | चरण %d से
 You're ready for Level %d: %s | آپ مرحلہ %d کے لیے تیار ہیں: %s | आप चरण %d के लिए तैयार हैं: %s
 Move up | آگے بڑھیں | आगे बढ़ें
+Take the short check | چھوٹی سی جانچ کیجیے | छोटी सी जाँच कीजिए
+Level check | مرحلے کی جانچ | चरण की जाँच
+Hear it, then tap the picture. | سنیے، پھر تصویر پر انگلی رکھیے۔ | सुनिए, फिर तस्वीर पर उँगली रखिए।
+Not yet. Keep listening, and try again in a week. | ابھی نہیں۔ سنتے رہیے، اور ایک ہفتے بعد پھر کوشش کیجیے۔ | अभी नहीं। सुनते रहिए, और एक हफ़्ते बाद फिर कोशिश कीजिए।
 Stay here a bit longer | ابھی یہیں رہیں | अभी यहीं रहें
 Jump to this level | اس مرحلے پر جائیں | इस चरण पर जाएँ
 Let the app move you up automatically | ایپ کو خود آگے بڑھانے دیں | ऐप को ख़ुद आगे बढ़ाने दें

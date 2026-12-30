@@ -530,12 +530,19 @@ object Guide {
         fun enough(l: List<Clip>) = l.sumOf { it.seconds.toDouble() } >= Flow.GOAL * 60
         val flow = listOf(Item(Act.LISTEN, Flow.ITEM))
         if (enough(queue.filter { "clip:${it.id}" !in past && Flow.key(it) !in past })) return flow
-        var left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
-        val videos = content.watch.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && "watch:${it.video}" !in past && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
+        val left = Flow.GOAL - have.filter { it.kind == Act.WATCH }.sumOf { minutes(content, library, store, it) }
+        val all = content.watch.filter { Curriculum.watchPhase(it, content.metadata) <= phase + 1 && !cool("watch:${it.video}") && have.none { h -> h.key == "watch:${it.video}" } }
             .sortedWith(compareBy({ Curriculum.watchPhase(it, content.metadata) > phase }, { spec !in Curriculum.watchRegister(it, content.metadata) }, { phase - Curriculum.watchPhase(it, content.metadata) }))
-        val out = mutableListOf<Item>()
-        for (v in videos) { if (left <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); left -= v.minutes }
-        return out.ifEmpty { if (enough(queue)) flow else emptyList() }
+        fun upTo(videos: List<Watch>): List<Item> {
+            val out = mutableListOf<Item>(); var minutes = left
+            for (v in videos) { if (minutes <= 0 || out.size >= most) break; out += Item(Act.WATCH, "watch:${v.video}"); minutes -= v.minutes }
+            return out
+        }
+        val new = upTo(all.filter { "watch:${it.video}" !in past })
+        if (new.isNotEmpty()) return new
+        if (enough(queue)) return flow
+        // Nothing new is left: the videos watched longest ago come round again.
+        return upTo(all.filter { store.day() - (past["watch:${it.video}"] ?: 0L) >= Flow.REST }.sortedBy { past["watch:${it.video}"] })
     }
 
     /** A recording worth a second listen: a hard one that has rested a few days, or, for someone whom speed stops, a fast one they managed. */

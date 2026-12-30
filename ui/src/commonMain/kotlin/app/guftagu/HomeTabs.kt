@@ -373,7 +373,9 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
                 Text(tr("You're ready for Level %d: %s", next.number, tr(next.title)), style = MaterialTheme.typography.titleMedium)
                 Quiet(next.summary)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ PhaseEngine.moveUp(s, next.number) }) { Text(tr("Move up")) }
+                    // The first two moves up are earned by ear; later ones are the learner's to take.
+                    if (LevelCheck.needed(curPhase.number)) Button({ open("check:${curPhase.number}") }) { Text(tr("Take the short check")) }
+                    else Button({ PhaseEngine.moveUp(s, next.number) }) { Text(tr("Move up")) }
                     TextButton({ PhaseEngine.snooze(s, next.number) }) { Text(tr("Stay here a bit longer")) }
                 }
             }
