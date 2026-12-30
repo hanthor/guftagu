@@ -134,17 +134,22 @@ fun choosePlace(env: Env, p: String) {
     // The list is long, so the offer that follows a choice may be out of sight.
     val see = remember { BringIntoViewRequester() }; var chose by remember { mutableIntStateOf(0) }
     if (showOffer) LaunchedEffect(chose) { if (chose > 0) see.bringIntoView() }
+    var all by rememberSaveable { mutableStateOf(false) }
+    val towns = if (all || d.towns.size <= FIRST_PLACES + 2) d.towns else d.towns.filterIndexed { i, (p, _) -> i < FIRST_PLACES || p == set.place }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Pakistan is a course's Urdu; a Bengali language has no use for it.
         val abroad = if (Voice.bengali(env.content.language.voices)) emptyList() else listOf(Places.PAKISTAN to 0)
-        (listOf("" to 0) + d.towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, { choosePlace(env, p); chose++ }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
+        (listOf("" to 0) + towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, { choosePlace(env, p); chose++ }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
     }
+    if (towns.size < d.towns.size) TextButton({ all = true }) { Text(tr("More places")) }
     PakistanNote(env)
     d.towns.firstOrNull { it.first == set.place && it.second in 1 until 100 }?.let { (p, n) ->
         Quiet(tr("%s has %d recordings so far, so nearby and other places will fill in the rest.", tr(Places.shown(p)), n))
     }
     if (showOffer) Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
+
+private const val FIRST_PLACES = 8
 
 /** Up to three recordings from [all] to hear next, reusing [aim] instead of rebuilding it. */
 internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) {

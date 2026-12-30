@@ -542,7 +542,7 @@ Start | شروع کیجیے | शुरू कीजिए
 karta hoon | کرتا ہوں | करता हूँ
 karti hoon | کرتی ہوں | करती हूँ
 Aadaab! | آداب! | आदाब!
-Fifteen minutes today is plenty. | آج پندرہ منٹ بھی بہت ہیں۔ | आज पंद्रह मिनट भी बहुत हैं।
+A little every day is enough. | روز تھوڑا سا بھی کافی ہے۔ | रोज़ थोड़ा सा भी काफ़ी है।
 1 day in a row | لگاتار ایک دن | लगातार एक दिन
 %d days in a row | لگاتار %d دن | लगातार %d दिन
 Recall | یاد کیجیے | याद कीजिए
@@ -3608,3 +3608,4 @@ Sections | حصے | हिस्से
 Choose a theme | موضوع چنیے | विषय चुनिए
 The pictures tell you what the words mean | تصویریں بتاتی ہیں کہ لفظوں کا کیا مطلب ہے | तस्वीरें बताती हैं कि लफ़्ज़ों का क्या मतलब है
 Four pictures to put in order | چار تصویریں ترتیب میں لگائیے | चार तस्वीरें तरतीब में लगाइए
+More places | اور جگہیں | और जगहें
