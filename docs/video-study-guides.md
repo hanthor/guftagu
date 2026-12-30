@@ -1,12 +1,13 @@
 # Video Study Guides
 
-Guftagu attaches optional **study guides** — comprehension questions, key problem words, tricky spots, and hidden-by-default transcripts — to YouTube videos in [`watch.txt`](../app/src/main/assets/languages/ur/watch.txt) (Phases 1–3) and [`shows.txt`](../app/src/main/assets/languages/ur/shows.txt) (Phases 4–6).
+Guftagu attaches optional **study guides** — comprehension questions, key problem words, tricky spots, and hidden-by-default transcripts — to YouTube videos in [`watch.txt`](../app/src/main/assets/languages/ur/watch.txt) (Phases 1–3) and [`shows.txt`](../app/src/main/assets/languages/ur/shows.txt) (Phases 3–6).
 
 ## Phase sorting rules
 
 - **Phase 1 (`watch.txt`, `1`)** — Here and now: concrete visual vocabulary, first words, family, home, animals, and very short picture-led stories (`22` videos: `12` Hindi, `10` BookBox Urdu).
 - **Phase 2 (`watch.txt`, `2`)** — Building stories: simple daily-life narratives, comparisons, and short fables (`17` videos: `10` Hindi, `7` BookBox Urdu).
 - **Phase 3 (`watch.txt`, `3`)** — Shared stories & everyday talk: longer narrations, clinic tours, and multi-step folktales (`11` videos: `6` Hindi, `5` BookBox Urdu).
+- **Phase 3 (`shows.txt`)** — NCERT Class 2 paired audiobooks (`sarangi` / `ibtedai`).
 - **Phase 4 (`shows.txt`)** — Deep life sharing: short interviews, local stories, and NCERT Class 5 paired audiobooks (`veena` / `sitaar`).
 - **Phase 5 (`shows.txt`)** — Native to native: longer talks, news podcasts, discussions, and NCERT Class 7–8 paired readers (`malhar` / `khayal`).
 - **Phase 6 (`shows.txt`)** — Out in the world: unadapted dramas, full-length interviews, literary shows, and classic storytelling.

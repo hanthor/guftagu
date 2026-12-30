@@ -1,16 +1,16 @@
-# storyjam | StoryJam | Short stories read aloud. A gentle place to start | story | https://podcasts.apple.com/us/podcast/id1513845846 | | read | ?
-# qissa | A tale from Lucknow | A Lucknow storyteller tells a tale about greed. Video, 5 minutes | story | https://www.youtube.com/watch?v=6tOKy90Udv0 | one | read | ?
+# storyjam | StoryJam | Literary Hindi and Urdu stories read aloud, by Premchand, Chughtai and others | story | https://podcasts.apple.com/us/podcast/id1513845846 | | formal | both
+# qissa | A tale from Lucknow | A Lucknow storyteller tells a tale about greed. Video, 5 minutes | story | https://www.youtube.com/watch?v=6tOKy90Udv0 | one | read | ur
 # taxi | A Mumbai taxi driver | A driver talks about his work. Mumbai speech. Video, 3 minutes | life | https://www.youtube.com/watch?v=AkT0UAjMT00 | one | talk | ?
-# hyderabadi | What makes a Hyderabadi? | People in Hyderabad joke about themselves. Expect cheeky humour. Video, 5 minutes | talk | https://www.youtube.com/watch?v=520zmm5qVh0 | one | talk | ?
+# hyderabadi | What makes a Hyderabadi? | People in Hyderabad joke about themselves. Expect cheeky humour. Video, 5 minutes | talk | https://www.youtube.com/watch?v=520zmm5qVh0 | one | talk | ur
 # qalai | Old Delhi's last qalai-walas | The men who still coat pots with tin. One of seven films on old trades. Video, 8 minutes | life | https://www.youtube.com/watch?v=rIR-hAVQQIg | one | talk | ?
 # neelesh | Yaadon Ka Idiot Box | Warm small-town Hindi stories told by Neelesh Misra | story | https://www.youtube.com/NeeleshMisraChannel/videos | | read | hi
 # veena | Veena, NCERT Class 5 | Grade 5 Hindi textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/133 | | read | hi
 # sitaar | Sitaar, NCERT Class 5 | Grade 5 Urdu textbook stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/127 | | read | ur
 # sarangi | Sarangi, NCERT Class 2 | Grade 2 Hindi stories and poems read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/120 | | easy | hi
 # ibtedai | Ibtedai Urdu, NCERT Class 2 | Grade 2 Urdu stories and lessons read aloud by NCERT | story | https://ciet.ncert.gov.in/audio-book/8 | | easy | ur
-# karachi | Growing up in Karachi | A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | life | https://hindiurduflagship.org/interview/adeem-suhail/ | | talk | ?
-# jyoti | Small home, big dreams | Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | life | https://www.youtube.com/watch?v=kezuJTGk47Q | one | talk | ?
-# nawab | A nawab remembers Lucknow | Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | talk | https://www.youtube.com/watch?v=zB17LwdKS7s | one | talk | ?
+# karachi | Growing up in Karachi | A student talks about his city, his school days and a funny hold-up. Video, 16 minutes | life | https://hindiurduflagship.org/interview/adeem-suhail/ | | talk | ur
+# jyoti | Small home, big dreams | Jyoti shows the BBC her tiny home in Delhi. Video, 23 minutes | life | https://www.youtube.com/watch?v=kezuJTGk47Q | one | talk | hi
+# nawab | A nawab remembers Lucknow | Nawab Zafar Mir Abdullah on the city and its past. Video, 24 minutes | talk | https://www.youtube.com/watch?v=zB17LwdKS7s | one | talk | ur
 # urdunama | Urdunama | One Urdu word at a time, with the poetry it lives in | talk | https://podcasts.apple.com/us/podcast/urdunama/id1475336954 | | formal | ur
 # duniya | Duniya Jahan, BBC Hindi | One world question explained. More Hindi than Urdu | talk | https://www.bbc.com/hindi/podcasts/p05525mc | | formal | hi
 # dinbhar | Dinbhar, BBC Hindi | The day's headlines in clear Hindi news | talk | https://podcasts.apple.com/us/podcast/id1563251973 | | formal | hi

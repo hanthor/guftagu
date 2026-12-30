@@ -351,7 +351,7 @@ class Content(read: (String) -> String) {
             "talk" to "Likely harder: people talking at their own speed",
             "formal" to "Likely hard: formal or bookish words",
         )
-        private val SHOW_LEAN = mapOf("hi" to "Leans Hindi", "ur" to "Leans Urdu", "?" to "Hindi or Urdu: not checked")
+        private val SHOW_LEAN = mapOf("hi" to "Leans Hindi", "ur" to "Leans Urdu", "both" to "Both Hindi and Urdu", "?" to "Hindi or Urdu: not checked")
 
         private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
             val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }

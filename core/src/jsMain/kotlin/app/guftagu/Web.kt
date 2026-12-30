@@ -386,7 +386,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "notes" to it.notes.joinToString(" · ") { n -> tongue.say(n) }, "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }

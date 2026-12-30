@@ -1102,7 +1102,7 @@ The video isn't ours, nobody here has checked it, and it may be taken down one d
 Out in the world | باہر کی دنیا | बाहर की दुनिया
 Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it. | جب جی چاہے، یہ کام کیجیے۔ باہر کوئی اصلی پروگرام سنیے، پھر واپس آ کر سوالوں کے جواب دیجیے۔ | जब जी चाहे, यह काम कीजिए। बाहर कोई असली प्रोग्राम सुनिए, फिर वापस आकर सवालों के जवाब दीजिए।
 StoryJam | سٹوری جیم | स्टोरीजैम
-Short stories read aloud. A gentle place to start | چھوٹی کہانیاں، پڑھ کر سنائی ہوئی۔ شروع کرنے کے لیے اچھی | छोटी कहानियाँ, पढ़कर सुनाई हुई। शुरू करने के लिए अच्छी
+Literary Hindi and Urdu stories read aloud, by Premchand, Chughtai and others | پریم چند، چغتائی اور دوسرے ادیبوں کی ہندی اور اردو ادبی کہانیاں، پڑھ کر سنائی ہوئی | प्रेमचंद, चुग़ताई और दूसरे अदीबों की हिंदी और उर्दू की अदबी कहानियाँ, पढ़कर सुनाई हुई
 Urdunama | اردو نامہ | उर्दूनामा
 One Urdu word at a time, with the poetry it lives in | ہر بار ایک اردو لفظ، اور اس کی شاعری | हर बार एक उर्दू लफ़्ज़, और उसकी शायरी
 Duniya Jahan, BBC Hindi | دنیا جہان، بی بی سی ہندی | दुनिया जहान, बीबीसी हिंदी
@@ -3614,4 +3614,175 @@ Likely harder: people talking at their own speed | شاید ذرا مشکل: ل�
 Likely hard: formal or bookish words | شاید مشکل: رسمی یا کتابی الفاظ | शायद मुश्किल: रस्मी या किताबी अल्फ़ाज़
 Leans Hindi | ہندی کی طرف جھکاؤ | हिंदी की तरफ़ झुकाव
 Leans Urdu | اردو کی طرف جھکاؤ | उर्दू की तरफ़ झुकाव
+Both Hindi and Urdu | ہندی اور اردو دونوں | हिंदी और उर्दू दोनों
 Hindi or Urdu: not checked | ہندی یا اردو: جانچا نہیں گیا | हिंदी या उर्दू: जाँचा नहीं गया
+
+# Titles of videos for beginners, from Comprehensible Hindi and BookBox.
+Guess the film actor | فلمی اداکار کو پہچانیے | फ़िल्मी अभिनेता को पहचानिए
+My goals for the year | اس سال کے میرے ارادے | इस साल के मेरे इरादे
+Traffic in India | ہندوستان کا ٹریفک | भारत का ट्रैफ़िक
+The boy a monk cursed | جس لڑکے کو سادھو نے شراپ دیا | जिस लड़के को साधु ने श्राप दिया
+Easy story 1 | آسان کہانی 1 | आसान कहानी 1
+Describing photos 1 | تصویروں کا بیان 1 | तस्वीरों का बयान 1
+Very easy talk 1 | بہت آسان باتیں 1 | बहुत आसान बातें 1
+Describing photos 2 | تصویروں کا بیان 2 | तस्वीरों का बयान 2
+Describing photos 3 | تصویروں کا بیان 3 | तस्वीरों का बयान 3
+Describing photos 4 | تصویروں کا بیان 4 | तस्वीरों का बयान 4
+Very easy talk 2 | بہت آسان باتیں 2 | बहुत आसान बातें 2
+Very easy talk 3 | بہت آسان باتیں 3 | बहुत आसान बातें 3
+Very easy talk 4 | بہت آسان باتیں 4 | बहुत आसान बातें 4
+Very easy talk 5 | بہت آسان باتیں 5 | बहुत आसान बातें 5
+Easy story 2 | آسان کہانی 2 | आसान कहानी 2
+Easy story 3 | آسان کہانی 3 | आसान कहानी 3
+Very easy talk 6 | بہت آسان باتیں 6 | बहुत आसान बातें 6
+A real conversation | ایک اصلی بات چیت | एक असली बातचीत
+Very easy talk 7 | بہت آسان باتیں 7 | बहुत आसान बातें 7
+Very easy talk 8 | بہت آسان باتیں 8 | बहुत आसान बातें 8
+Very easy talk 9 | بہت آسان باتیں 9 | बहुत आसान बातें 9
+Very easy talk 10 | بہت آسان باتیں 10 | बहुत आसान बातें 10
+Easy story 4 | آسان کہانی 4 | आसान कहानी 4
+Very easy talk 11 | بہت آسان باتیں 11 | बहुत आसान बातें 11
+Very easy talk 12 | بہت آسان باتیں 12 | बहुत आसान बातें 12
+Very easy talk 13 | بہت آسان باتیں 13 | बहुत आसान बातें 13
+Very easy talk 14 | بہت آسان باتیں 14 | बहुत आसान बातें 14
+Very easy talk 15 | بہت آسان باتیں 15 | बहुत आसान बातें 15
+Very easy talk 16 | بہت آسان باتیں 16 | बहुत आसान बातें 16
+Aakash has an accident | آکاش کا ایکسیڈنٹ | आकाश का ऐक्सिडेंट
+Pinki, a comic | پنکی کی کامک | पिंकी की कॉमिक
+Beginner story 1 | شروع کرنے والوں کی کہانی 1 | शुरू करने वालों की कहानी 1
+Beginner story 2 | شروع کرنے والوں کی کہانی 2 | शुरू करने वालों की कहानी 2
+Beginner story 3 | شروع کرنے والوں کی کہانی 3 | शुरू करने वालों की कहानी 3
+Beginner talk 1 | شروع کرنے والوں کی باتیں 1 | शुरू करने वालों की बातें 1
+Beginner talk 2 | شروع کرنے والوں کی باتیں 2 | शुरू करने वालों की बातें 2
+Beginner story 4 | شروع کرنے والوں کی کہانی 4 | शुरू करने वालों की कहानी 4
+Beginner talk 3 | شروع کرنے والوں کی باتیں 3 | शुरू करने वालों की बातें 3
+Beginner talk 4 | شروع کرنے والوں کی باتیں 4 | शुरू करने वालों की बातें 4
+Beginner story 5 | شروع کرنے والوں کی کہانی 5 | शुरू करने वालों की कहानी 5
+Beginner talk 5 | شروع کرنے والوں کی باتیں 5 | शुरू करने वालों की बातें 5
+Beginner talk 6 | شروع کرنے والوں کی باتیں 6 | शुरू करने वालों की बातें 6
+Beginner talk 7 | شروع کرنے والوں کی باتیں 7 | शुरू करने वालों की बातें 7
+Beginner talk 8 | شروع کرنے والوں کی باتیں 8 | शुरू करने वालों की बातें 8
+Beginner talk 9 | شروع کرنے والوں کی باتیں 9 | शुरू करने वालों की बातें 9
+Fun activities | دلچسپ سرگرمیاں | दिलचस्प गतिविधियाँ
+The basics you need | بنیادی باتیں | बुनियादी बातें
+Beginner talk 10 | شروع کرنے والوں کی باتیں 10 | शुरू करने वालों की बातें 10
+Beginner story 6 | شروع کرنے والوں کی کہانی 6 | शुरू करने वालों की कहानी 6
+Beginner story 7 | شروع کرنے والوں کی کہانی 7 | शुरू करने वालों की कहानी 7
+Beginner talk 11 | شروع کرنے والوں کی باتیں 11 | शुरू करने वालों की बातें 11
+Beginner story 8 | شروع کرنے والوں کی کہانی 8 | शुरू करने वालों की कहानी 8
+Everyday expressions | روزمرہ کے محاورے | रोज़मर्रा के मुहावरे
+Questions and answers | سوال اور جواب | सवाल और जवाब
+On Hindi Day | ہندی دوس پر | हिंदी दिवस पर
+Slow talk 1 | دھیمی باتیں 1 | धीमी बातें 1
+Longer story 1 | لمبی کہانی 1 | लंबी कहानी 1
+My journals | میری ڈائریاں | मेरी डायरियाँ
+Slow talk 2 | دھیمی باتیں 2 | धीमी बातें 2
+A Spider-Man film | اسپائیڈر مین کی ایک فلم | स्पाइडर-मैन की एक फ़िल्म
+A true story | ایک سچی کہانی | एक सच्ची कहानी
+About India | ہندوستان کے بارے میں | भारत के बारे में
+Slow talk 3 | دھیمی باتیں 3 | धीमी बातें 3
+Slow talk 4 | دھیمی باتیں 4 | धीमी बातें 4
+Slow talk 5 | دھیمی باتیں 5 | धीमी बातें 5
+Slow talk 6 | دھیمی باتیں 6 | धीमी बातें 6
+Slow talk 7 | دھیمی باتیں 7 | धीमी बातें 7
+Slow talk 8 | دھیمی باتیں 8 | धीमी बातें 8
+Slow talk 9 | دھیمی باتیں 9 | धीमी बातें 9
+Slow talk 10 | دھیمی باتیں 10 | धीमी बातें 10
+Longer story 2 | لمبی کہانی 2 | लंबी कहानी 2
+Slow talk 11 | دھیمی باتیں 11 | धीमी बातें 11
+Longer story 3 | لمبی کہانی 3 | लंबी कहानी 3
+Slow talk 12 | دھیمی باتیں 12 | धीमी बातें 12
+A listening test | سننے کا امتحان | सुनने की परीक्षा
+Slow talk 13 | دھیمی باتیں 13 | धीमी बातें 13
+Parts of the body | جسم کے حصے | शरीर के हिस्से
+Longer story 4 | لمبی کہانی 4 | लंबी कहानी 4
+A guessing game | بوجھنے کا کھیل | बूझने का खेल
+Slow talk 14 | دھیمی باتیں 14 | धीमी बातें 14
+Vegetables | سبزیاں | सब्ज़ियाँ
+Where is Waali? | والی کہاں ہے؟ | वाली कहाँ है?
+Slow talk 15 | دھیمی باتیں 15 | धीमी बातें 15
+A story about pleasure | خوشی کی ایک کہانی | ख़ुशी की एक कहानी
+Indian street food | ہندوستان کا سڑک کا کھانا | भारत का सड़क का खाना
+Poos ki raat, a famous story | پوس کی رات | पूस की रात
+My daily routine | میرا روز کا معمول | मेरी दिनचर्या
+About cricket | کرکٹ کے بارے میں | क्रिकेट के बारे में
+Winter in India | ہندوستان کی سردی | भारत की सर्दी
+What Delhi is like | دلی کیسی ہے | दिल्ली कैसी है
+Slow podcast 1 | دھیما پوڈکاسٹ 1 | धीमा पॉडकास्ट 1
+Slow podcast 2 | دھیما پوڈکاسٹ 2 | धीमा पॉडकास्ट 2
+Why I like India | مجھے ہندوستان کیوں پسند ہے | मुझे भारत क्यों पसंद है
+Slow podcast 3 | دھیما پوڈکاسٹ 3 | धीमा पॉडकास्ट 3
+Slow podcast 4 | دھیما پوڈکاسٹ 4 | धीमा पॉडकास्ट 4
+Slow podcast 5 | دھیما پوڈکاسٹ 5 | धीमा पॉडकास्ट 5
+Slow podcast 6 | دھیما پوڈکاسٹ 6 | धीमा पॉडकास्ट 6
+Slow podcast 7 | دھیما پوڈکاسٹ 7 | धीमा पॉडकास्ट 7
+The monk's new shawl | سادھو کی نئی شال | साधु की नई शाल
+The musical donkey | موسیقار گدھا | गवैया गधा
+The princess farmer | کسان شہزادی | किसान राजकुमारी
+Cricket at the zoo | چڑیا گھر میں کرکٹ | चिड़ियाघर में क्रिकेट
+Rani's first day at school | اسکول میں رانی کا پہلا دن | स्कूल में रानी का पहला दिन
+Too big! Too small! | بہت بڑا! بہت چھوٹا! | बहुत बड़ा! बहुत छोटा!
+What should Soma grow? | سوما کیا اگائے؟ | सोमा क्या उगाए?
+Pishi caught in a storm | طوفان میں پھنسی پشی | तूफ़ान में फँसी पिशी
+Vayu the wind | باد، یہ ہے ہوا | वायु, यह है हवा
+Farida plans a feast | فریدہ کی دعوت | फ़रीदा की दावत
+Satya, watch out! | ستیہ، سنبھل کے! | सत्या, संभल के!
+Gajapati Kulapati | گجپتی کلپتی | गजपति कुलपति
+The talkative tortoise | باتونی کچھوا | बातूनी कछुआ
+Timmy and Pepe | ٹمی اور پیپے | टिम्मी और पेपे
+Living together | مل جل کر جینا | मिल-जुलकर जीना
+The elves and the shoemaker | بونے اور موچی | बौने और मोची
+Cheeku and Chikootichoo | چیکو اور چکوٹیچو | चीकू और चिकूटीचू
+Cheeku and Whoop Ha Ha | چیکو اور قہقہہ | चीकू और ठहाका
+The boo in the shoe | جوتے میں بھوت | जूते में भूत
+The whispering palms | سرگوشی کرتے تاڑ | फुसफुसाते ताड़
+The little pianist | ننھا پیانو بجانے والا | नन्हा पियानो वादक
+My Car | میری گاڑی | मेरी गाड़ी
+Aaloo Maloo Kaloo | آلو مالو کالو | आलू मालू कालू
+Polar bear | برفانی ریچھ | ध्रुवीय भालू
+The kimshuka tree | کنشُک کا درخت | किंशुक का पेड़
+The first house | پہلا گھر | पहला घर
+Just the way I am | میں جیسی ہوں | मैं जैसी हूँ
+Tra's bean plant | ترا کا پودا | त्रा का पौधा
+Kanchha the rhino | ننھا گینڈا کانچھا | नन्हा गैंडा कांचा
+Who is our friend? | ہمارا دوست کون ہے؟ | हमारा दोस्त कौन है?
+The village of five poles | پانچ کھمبوں والا گاؤں | पाँच खंभों वाला गाँव
+The cicada's song | جھینگر کا گیت | झींगुर का गीत
+No water for you | تمہارے لیے پانی نہیں | तुम्हारे लिए पानी नहीं
+Priya's mask | پریا کا ماسک | प्रिया का मास्क
+Anand | آنند | आनंद
+Let's have an inside day | آج گھر کے اندر رہیں | आज घर के अंदर रहें
+The bee and the elephant | مکھی اور ہاتھی | मधुमक्खी और हाथी
+Tori the brave | بہادر توری | बहादुर तोरी
+The monster and the missing cookies | بھوت اور غائب بسکٹ | राक्षस और ग़ायब बिस्कुट
+Mr. Spout | مسٹر ٹونٹی | मिस्टर टोंटी
+Elephant goes to the city | ہاتھی شہر چلا | हाथी शहर चला
+A cloud of trash | کچرے کا بادل | कचरे का बादल
+Brushing is no fun | دانت مانجھنے میں مزہ نہیں | दाँत माँजने में मज़ा नहीं
+The seed savers | بیج بچانے والے | बीज बचाने वाले
+A book for Puchku | پچکو کے لیے کتاب | पुचकू के लिए किताब
+Don't turn the page | ورق مت پلٹیے | पन्ना मत पलटिए
+The red fairy | لال پری | लाल परी
+Lara the yellow ladybird | پیلی لیڈی برڈ لارا | पीली लेडीबर्ड लारा
+In a village by the sea | سمندر کنارے ایک گاؤں میں | समंदर किनारे एक गाँव में
+Cheenu's gift | چینو کا تحفہ | चीनू का तोहफ़ा
+Lovely | پیاری | प्यारी
+Tucket the bucket | ٹکٹ بالٹی | टकेट बाल्टी
+The wind and the sun | ہوا اور سورج | हवा और सूरज
+Cheeku and Lizzy Bizzy | چیکو اور لزی بزی | चीकू और लिज़ी बिज़ी
+Cheeku and Under Bhai | چیکو اور اوندر بھائی | चीकू और उंदर भाई
+Cheeku and Tooi | چیکو اور توئی | चीकू और तूई
+Prince Amir | شہزادہ امیر | राजकुमार अमीर
+Far-away uncle moon | چندا ماما دور کے | चंदा मामा दूर के
+Granny's peacock | نانی تیری مورنی | नानी तेरी मोरनी
+The blue jackal | نیلا گیدڑ | नीला सियार
+The river and the mountain | ندی اور پہاڑ | नदी और पहाड़
+Punyakoti the cow | گائے پنیہ کوٹی | पुण्यकोटि गाय
+Goodnight, Tinku! | شب بخیر، ٹنکو! | शुभ रात्रि, टिंकू!
+The red raincoat | لال برساتی | लाल बरसाती
+Smile please | ذرا مسکرائیے | ज़रा मुस्कुराइए
+Too many bananas | بہت سارے کیلے | बहुत सारे केले
+Topsy turvy | الٹا پلٹا | उल्टा-पुल्टा
+Lost and found | کھویا اور پایا | खोया और पाया
+Veeru goes to the circus | ویرو سرکس چلا | वीरू सर्कस चला
+Singing in the rain | بارش میں گانا | बारिश में गाना

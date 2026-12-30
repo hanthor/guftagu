@@ -147,7 +147,9 @@ class CurriculumTest {
             val r0 = ranges.count { 0 in it }
             val r4 = ranges.count { 4 in it }
             assertTrue(r0 > 0 && r4 > 0, "$kind parity missing: r0=$r0 r4=$r4")
-            assertTrue(kotlin.math.abs(r0 - r4) <= 6, "$kind parity imbalance: r0=$r0 r4=$r4")
+            // Videos are what other people have made, and there are far more for Hindi. Listing them takes nothing from Urdu, which must keep what it had.
+            if (kind == "watch") assertTrue(r4 >= 52, "Urdu videos were lost: $r4")
+            else assertTrue(kotlin.math.abs(r0 - r4) <= 6, "$kind parity imbalance: r0=$r0 r4=$r4")
         }
     }
 
@@ -172,5 +174,25 @@ class CurriculumTest {
             assertTrue(shelf.any { "Leans Urdu" in it.notes }, "level $ph needs a show that leans Urdu")
             shelf.forEach { w -> assertEquals(2, w.notes.size, "${w.id} needs notes"); w.notes.forEach { assertTrue(it in words, "no translation for $it") } }
         }
+    }
+
+    @Test fun showNotesAgreeWithTheRegisterTheAppUses() {
+        content.shows.filter { it.notes.isNotEmpty() }.forEach { w ->
+            // Both the metadata and the table used without it decide what Today offers and how the list is sorted.
+            for (reg in listOf(Curriculum.showRegister(w.id, content.metadata), Curriculum.showRegister(w.id))) {
+                when {
+                    "Leans Hindi" in w.notes -> assertEquals(0..2, reg, w.id)
+                    "Leans Urdu" in w.notes -> assertTrue(reg.first >= 2 && reg.last == 4, "${w.id}: $reg")
+                    else -> assertEquals(0..4, reg, w.id)
+                }
+            }
+        }
+    }
+
+    @Test fun literaryStoriesAreNotOnTheEasierShelves() {
+        val storyjam = content.shows.first { it.id == "storyjam" }
+        assertEquals(5, Curriculum.showPhase("storyjam", content.metadata))
+        assertEquals(5, Curriculum.showPhase("storyjam"))
+        assertEquals(listOf("Likely hard: formal or bookish words", "Both Hindi and Urdu"), storyjam.notes)
     }
 }

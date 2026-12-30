@@ -150,7 +150,7 @@ topic:10 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | revi
 topic:11 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
 
 # ---- External shows and podcasts (24)
-show:storyjam | 3 | 3A | 0..4 | Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:storyjam | 5 | 5 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:qissa | 4 | 4 | 2..4 | Lucknow | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:taxi | 4 | 4 | 0..4 | Mumbai | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:hyderabadi | 4 | 4 | 2..4 | Hyderabad | walk_of_life_tours_4 | solo_input,world_bridge | external |
@@ -159,7 +159,7 @@ show:neelesh | 4 | 4 | 0..2 | NorthIndia | walk_of_life_tours_4 | solo_input,wor
 show:veena | 4 | 4 | 0..2 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:sitaar | 4 | 4 | 2..4 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:karachi | 5 | 5 | 2..4 | Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
-show:jyoti | 5 | 5 | 0..4 | Delhi | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:jyoti | 5 | 5 | 0..2 | Delhi | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:nawab | 5 | 5 | 3..4 | Lucknow | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:urdunama | 5 | 5 | 3..4 | Lucknow,Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:duniya | 5 | 5 | 0..2 | Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |

@@ -14,7 +14,7 @@ A book goes in three steps:
 
 `books.txt` lists them, the easiest first. In it, `+` after a picture's number marks a page that can be asked about, because no other picture in the book fits it. `.` marks a picture that may only stand as a wrong answer. `tools/library/books.py` makes the recordings and pictures from copies of the two sources, and `tools/library/wordtimes.py` finds when each word is said (`book-times.txt`).
 
-**28 videos for beginners**, listed in `watch.txt` and played by YouTube's own player when tapped: 26 from [Comprehensible Hindi](https://www.youtube.com/@ComprehensibleHindi) and the two parts of the Universal Hindi Method by bonsaipropaganda. The levels are the ones their makers gave them, and shorter videos come first. Nobody here has watched them all. A person who knows the language should, and should take out any that don't fit.
+**271 videos for beginners**, about 33 hours, listed in `watch.txt` and played by YouTube's own player when tapped: [Comprehensible Hindi](https://www.youtube.com/@ComprehensibleHindi), BookBox's Hindi and Urdu stories, and a few from others. 52 are in Urdu. Levels 1–3 follow the makers' own labels, or for story videos their length. News, politics, religious stories, biographies and trailers are left out, going by their titles. Where a title didn't say what a video is about, it has a numbered one, such as "Slow talk 3". New titles' Urdu and Hindi haven't been checked by a speaker. Nobody here has watched them all. A person who knows the language should, and should take out any that don't fit.
 
 ## Checked and left out
 

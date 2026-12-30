@@ -198,8 +198,8 @@ object Curriculum {
         meta.of("show", id)?.let { if (it.phase in 1..6) return it.phase }
         return when (id) {
             "qissa", "taxi", "hyderabadi", "qalai", "neelesh", "veena", "sitaar" -> 4
-            "storyjam", "sarangi", "ibtedai" -> 3
-            "karachi", "jyoti", "nawab", "urdunama", "duniya", "dinbhar", "puliyabaazi", "malhar", "khayal", "lallantop", "bbcurdu" -> 5
+            "sarangi", "ibtedai" -> 3
+            "storyjam", "karachi", "jyoti", "nawab", "urdunama", "duniya", "dinbhar", "puliyabaazi", "malhar", "khayal", "lallantop", "bbcurdu" -> 5
             "humtv", "vivechana", "urdubagh", "teacher", "lyricist", "shabana", "kahanisuno", "abhivyakti", "rekhtaroom" -> 6
             else -> 5
         }
@@ -208,7 +208,7 @@ object Curriculum {
     fun showRegister(id: String, meta: ContentMetadata = ContentMetadata.EMPTY): IntRange {
         meta.of("show", id)?.let { return it.register }
         return when (id) {
-            "duniya", "vivechana", "dinbhar", "puliyabaazi", "neelesh", "kahanisuno", "veena", "malhar", "sarangi", "lallantop", "abhivyakti" -> 0..2
+            "duniya", "vivechana", "dinbhar", "puliyabaazi", "neelesh", "kahanisuno", "veena", "malhar", "sarangi", "lallantop", "abhivyakti", "jyoti" -> 0..2
             "urdunama", "urdubagh", "nawab", "rekhtaroom" -> 3..4
             "qissa", "hyderabadi", "karachi", "sitaar", "khayal", "ibtedai", "bbcurdu" -> 2..4
             else -> 0..4
