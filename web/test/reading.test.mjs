@@ -8,7 +8,7 @@ import { SMALL, person, speaks, dumb, inSight, large, early, announced, share, l
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')))
 
 for (const [script, name] of [['deva', 'देवनागरी'], ['script', 'نستعلیق']]) test(`a first ${script} lesson, on a small phone, goes into the backup`, async t => {
-  const p = await person(t, SMALL); await begin(p); await p.goto(U); await p.getByRole('link', { name: /^Reading/ }).click(); await p.waitForURL('**/reading')
+  const p = await person(t, SMALL); await begin(p); await p.goto(U + '/practise'); await p.getByRole('link', { name: /^Learn to read/ }).click(); await p.waitForURL('**/reading')
   await p.getByRole('button', { name }).click(); await p.getByRole('link', { name: /^1\. / }).click(); await p.waitForURL(`**/reading/${script}-0`); await p.getByRole('button', { name: 'Start reading' }).waitFor(); await p.shot(`200-${script}-letters`, true)
   // Picking the first answer every time misses many, and each missed one comes back until it's right.
   await start(p); let asked = 0
