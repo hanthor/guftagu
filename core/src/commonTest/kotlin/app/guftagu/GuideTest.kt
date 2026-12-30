@@ -54,6 +54,13 @@ class GuideTest {
         assertTrue(first.all { a -> a.items.none { it.kind == Act.HEAR } }, "not at level 1")
     }
 
+    @Test fun movingUpPartWayThroughTheFirstDayStillBringsRealVoices() {
+        val s = Store(null, { 100L }) {}; s.update { Settings().withPhase(1) }
+        val a = Guide.today(content, library, s); s.offer(a); a.items.forEach { s.act(it) }
+        s.update { it.withPhase(4) }
+        assertTrue(Guide.today(content, library, s).items.any { it.kind == Act.HEAR })
+    }
+
     @Test fun nothingDueMeansNoRememberStepRatherThanATickedOne() {
         for (level in 0..4) { val s = Store(null, { 100L }) {}; s.update { it.withPhase(level.coerceAtLeast(1)) }
             val a = Guide.today(content, library, s); a.items.forEach { assertFalse(Guide.done(content, s, it), "$it") }

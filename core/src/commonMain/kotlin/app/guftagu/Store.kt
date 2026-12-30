@@ -69,6 +69,8 @@ data class Settings(
     val learnUr: Boolean? = null,
     /** Whether to show optional scene illustrations for stories, conversations, and recordings. */
     val scenePics: Boolean = true,
+    /** Whether the learner went through the questions at the start, rather than skipping them. */
+    val answered: Boolean = false
 ) {
     val roman get() = showRo && !urduOnly
     /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
@@ -354,6 +356,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }).let { base ->
             val extra = buildMap<String, JsonElement> {
+                if (answered) put("answered", JsonPrimitive(true))
                 if (phase > 0) put("phase", JsonPrimitive(phase))
                 if (speakPhase > 0) put("speakPhase", JsonPrimitive(speakPhase))
                 if (listenOnly) put("listenOnly", JsonPrimitive(true))
@@ -483,7 +486,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("listenOnly")?.jsonPrimitive?.boolean ?: false, get("phasePinned")?.jsonPrimitive?.boolean ?: false,
             get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
             get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean,
-            get("scenePics")?.jsonPrimitive?.boolean ?: true) }
+            get("scenePics")?.jsonPrimitive?.boolean ?: true, answered = get("answered")?.jsonPrimitive?.boolean ?: false) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }

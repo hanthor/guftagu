@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.dp
             Primary(if (at == last) "Start" else "Next", enabled = when {
                 at == 2 && first -> set.phase > 0 || set.level > 0
                 else -> true
-            }) { if (at == last) { if (share && gives) env.post.yes(); if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
+            }) { if (at == last) { s.update { it.copy(answered = true) }; if (share && gives) env.post.yes(); if (offered) { if (all) d.later(gather(env)); s.update { it.copy(askedMore = true, keepUp = it.keepUp || all) } }; done() } else at++ }
             if (at == 0 && first) TextButton({ if (set.phase == 0 && set.level == 0) answer { it.withPhase(1) }; done() }, Modifier.fillMaxWidth()) { Text(tr("Skip the questions")) }
         }
     }) { pad -> key(at) { Tab(Modifier.padding(pad)) {
@@ -357,7 +357,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
                 }
                 Text(tr(greet), style = MaterialTheme.typography.headlineMedium)
                 val n = s.streak()
-                Quiet(when { n == 0 -> "Fifteen minutes today is plenty."; n == 1 -> "1 day in a row"; else -> tr("%d days in a row", n) })
+                Quiet(when { n == 0 -> "A little every day is enough."; n == 1 -> "1 day in a row"; else -> tr("%d days in a row", n) })
             }
             Greeting(env, if (hi) "نمستے" else "آداب", if (hi) "नमस्ते" else "आदाब", 32)
         }
@@ -387,7 +387,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
             last = t.item.kind.stage
             Step(tr(t.kind) + (t.name?.let { ": " + tr(it) } ?: ""), t.sub, t.done, t.why) { open(t.route) }
         }
-        if (set.level <= 1 && set.place.isEmpty() && set.interests.isEmpty() && s.days.size < 7) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        if (!set.answered && set.level <= 1 && set.place.isEmpty() && set.interests.isEmpty() && s.days.size < 7) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Make it yours"), style = MaterialTheme.typography.titleMedium)
             Text(tr("Five quick questions about your level, your reading and your interests, and Today will suit you better."), style = MaterialTheme.typography.bodyMedium)
             Button({ open("about") }) { Text(tr("Answer them")) }

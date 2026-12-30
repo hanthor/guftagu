@@ -348,7 +348,7 @@ class ScreensTest {
 
     /** Someone who had the app before the questions existed: asked once on Today, and nothing they had chosen is lost. */
     @Test fun questionsForPeopleWhoHaveTheApp() {
-        ui.runOnUiThread { app.store.update { it.copy(phase = 0, level = 0, newPerDay = 12, placesOff = setOf("Hyderabad")) }; app.store.finish("story:nawab") }; ui.waitForIdle()
+        ui.runOnUiThread { app.store.update { it.copy(phase = 0, level = 0, newPerDay = 12, placesOff = setOf("Hyderabad"), answered = false) }; app.store.finish("story:nawab") }; ui.waitForIdle()
         assertTrue(has("Make it yours")); tap("Answer them"); assertFalse("no skipping out of it here", has("Skip the questions")); tap("Mostly Hindi"); tap("Next")
         tap("Not now"); tap("Next"); tap("Level 1: Here and now"); tap("Next"); tap("Food"); tap("Health"); tap("Technology"); ui.onNode(hasText("Sport and games", substring = true) and hasClickAction()).assertIsNotEnabled(); tap("Technology"); tap("Next"); tap("Start")
         val s = app.store.settings; assertEquals(1, s.effectivePhase); assertEquals(1, s.effectiveSpectrum); assertEquals("hi", s.lean); assertEquals(setOf("Food", "Health"), s.interests); assertTrue(s.noReading); assertFalse(s.showUr)

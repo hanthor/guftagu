@@ -469,7 +469,7 @@ object Guide {
             // What was asked for comes first, even on a day with little room.
             all.filter { urgent(it) && it.item.kind.stage == Stage.TAKE_IN }.maxByOrNull { it.score }?.let { if (out.size < dayCap) takeIn(it) }
             // Real people are on the list every day, from the level where they can be heard.
-            if (!pictures && out.none { it.kind == Act.HEAR } && out.size < dayCap) takeIn(all.find { it.item.kind == Act.HEAR })
+            if (!pictures && out.none { it.kind == Act.HEAR } && out.size < MOST) takeIn(all.find { it.item.kind == Act.HEAR })
             if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) takeIn(pick(Stage.TAKE_IN))
             if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < dayCap) pick(Stage.USE)?.let(::take)
             // Beside the recording, another format has its turn: a story, a book, a video, a show.
