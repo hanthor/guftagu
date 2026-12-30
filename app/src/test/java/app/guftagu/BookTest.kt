@@ -66,10 +66,10 @@ class BookTest {
         var right = 0; var asked = 0
         while (has("Which picture is this about?")) {
             val leaf = b.leaves.first { plays(it) }; assertTrue(leaf.asked); assertFalse("not written before the pick", has(leaf.line.en)); if (asked == 0) shot("which")
-            if (answer()) right++; asked++; assertTrue(has(leaf.line.en)); assertTrue("replayed, or still on it", plays(leaf)); if (asked == 1) shot("picked")
+            if (answer()) right++; asked++; assertFalse("listening comes first at this level", has(leaf.line.en)); assertTrue("replayed, or still on it", plays(leaf)); if (asked == 1) shot("picked")
             if (ui.onAllNodes(hasText("Now see the words") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) tap("Now see the words") else tap("Next")
         }
-        assertTrue(has("You found $right of $asked by ear")); shot("text"); ui.onNodeWithText("Written by", substring = true).performScrollTo(); shot("credit")
+        assertTrue(has("You found $right of $asked by ear")); assertFalse(has(b.leaves[2].line.en)); tap("Show the words"); assertTrue(has(b.leaves[2].line.en)); shot("text"); ui.onNodeWithText("Written by", substring = true).performScrollTo(); shot("credit")
         assertTrue("book:${b.id}" !in app.store.finished); tap("Finish"); assertTrue("book:${b.id}" in app.store.finished); assertTrue(app.store.words.isNotEmpty()); assertTrue(has("For your level"))
     }
 
