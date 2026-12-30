@@ -106,7 +106,7 @@ Measured on 30 December 2026 over all 2,847 recordings in the 49 packs of `catal
 
 `python3 tools/library/cuts.py <folder of packs> --pause 0.1`
 
-It only counts; no pack changes. The pause is 0.1 seconds between the timed lines, which is 0.3 seconds of silence, as lines are padded on both sides. A stretch is at least 6 seconds, and starts and ends on words `choose.py` allows.
+Without `--out` it only counts; no pack changes. The pause is 0.1 seconds between the timed lines, which is 0.3 seconds of silence, as lines are padded on both sides. A stretch is at least 6 seconds, and starts and ends on words `choose.py` allows.
 
 | Hours, as published → after cutting | Level 2 | Level 3 | Level 4 | Level 5 |
 |---|---|---|---|---|
@@ -122,6 +122,26 @@ It only counts; no pack changes. The pause is 0.1 seconds between the timed line
 - **Calls don't move:** two speakers mean level 5 at any length.
 
 **Recommendation: cut the one-person recordings**, starting with those over 90 seconds: they give most of the gain. Cutting all the one-person ones would take levels 2 and 3 together from 3.4 to about 7 hours. Listen to a sample before publishing. These figures are an upper limit: nobody has heard whether a stretch makes sense on its own, or whether its pauses and line times are right, and each keeps the speed and clearness of its whole recording. Published packs never change, so the stretches would go in new packs, and a phone with both would hold the same sound twice unless the app or the long pack is dealt with.
+
+**The stretches can now be built as local packs**, for checking; nothing is published. This needs ffmpeg and a round name no pack has yet:
+
+`python3 tools/library/cuts.py <folder of packs> --out <new folder> --round <name>`
+
+It cuts only one-person level 5 recordings and keeps the stretches at level 2 to 4 that also pass `choose.fit`. Beside the packs it writes `cuts.tsv` (each stretch, its source, times, level and words) and `sample/`, about 30 stretches to listen to. Run on 30 December 2026 on the same 49 packs, it wrote 1,323 stretches, 7.0 hours:
+
+| Hours | Level 2 | Level 3 | Level 4 |
+|---|---|---|---|
+| Written | 1.30 | 2.25 | 3.47 |
+| Upper limit, from the table above | 1.26 | 2.57 | 4.48 |
+
+A stretch is levelled as the app would see a new recording: with no `pace.txt` entry, so speed and clearness don't count. The source's pace is not copied, as it is an average over the whole recording. With it, 140 stretches would be a level higher and 142 a level lower, which is also why level 2 can pass the limit.
+
+**Still to do, in order:**
+
+1. Listen to the sample.
+2. Publish. The new packs have no pace or word times yet, so measure them with `wordtimes.py` and `pace.py`, which may move levels. 118 stretches come from recordings in `doubts.txt` (may have been read aloud), and their new ids are not listed there.
+3. Handle the same sound being held in both a long pack and a cut pack; `cuts.tsv` records the pairs.
+4. Add stretches from the unused IndicVoices recordings. Vaani stays under #172 and #196.
 
 ## Places and their Urdu
 
