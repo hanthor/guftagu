@@ -458,13 +458,22 @@ object Guide {
         } else {
             // The three steps, one of each. A step with nothing for it is left out.
             if (out.none { it.kind.stage == Stage.REMEMBER }) all.find { it.item.kind == Act.RECALL }?.let(::take)
-            if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) pick(Stage.TAKE_IN)?.let { c ->
-                take(c); theme = themeOf(c.item)
-                // Choosing again costs as much as choosing did, so only where there is now a theme to follow.
-                if (theme != null) all = candidates().toMutableList()
-            }
             val pictures = first && listenPhase in 1..2 // Understanding comes first: nothing to use on a beginner's first day.
+            /** Takes something in, and lets what follows go with its theme. */
+            fun takeIn(c: Choice?) {
+                if (c == null) return
+                take(c); if (theme != null) return
+                // Choosing again costs as much as choosing did, so only where there is now a theme to follow.
+                theme = themeOf(c.item); if (theme != null) all = candidates().toMutableList()
+            }
+            // What was asked for comes first, even on a day with little room.
+            all.filter { urgent(it) && it.item.kind.stage == Stage.TAKE_IN }.maxByOrNull { it.score }?.let { if (out.size < dayCap) takeIn(it) }
+            // Real people are on the list every day, from the level where they can be heard.
+            if (!pictures && out.none { it.kind == Act.HEAR } && out.size < dayCap) takeIn(all.find { it.item.kind == Act.HEAR })
+            if (out.none { it.kind.stage == Stage.TAKE_IN } && out.size < dayCap) takeIn(pick(Stage.TAKE_IN))
             if (!pictures && out.none { it.kind.stage == Stage.USE } && out.size < dayCap) pick(Stage.USE)?.let(::take)
+            // Beside the recording, another format has its turn: a story, a book, a video, a show.
+            if (out.any { it.kind == Act.HEAR } && out.none { it.kind.stage == Stage.TAKE_IN && it.kind != Act.HEAR } && out.size < dayCap) takeIn(pick(Stage.TAKE_IN))
             all.filter(::urgent).forEach { if (out.size < dayCap) take(it) }
             // Then more of the last two steps, turn about, until it makes about the time this learner gives.
             var step = Stage.TAKE_IN
