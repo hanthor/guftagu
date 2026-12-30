@@ -147,7 +147,9 @@ class CurriculumTest {
             val r0 = ranges.count { 0 in it }
             val r4 = ranges.count { 4 in it }
             assertTrue(r0 > 0 && r4 > 0, "$kind parity missing: r0=$r0 r4=$r4")
-            assertTrue(kotlin.math.abs(r0 - r4) <= 6, "$kind parity imbalance: r0=$r0 r4=$r4")
+            // Videos are what other people have made, and there are far more for Hindi. Listing them takes nothing from Urdu, which must keep what it had.
+            if (kind == "watch") assertTrue(r4 >= 52, "Urdu videos were lost: $r4")
+            else assertTrue(kotlin.math.abs(r0 - r4) <= 6, "$kind parity imbalance: r0=$r0 r4=$r4")
         }
     }
 

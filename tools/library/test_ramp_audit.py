@@ -43,9 +43,9 @@ def test_subphase_and_mode_matrices():
     for sp, row in data['by_subphase_mode'].items():
         assert set(row.keys()) == set(data['modes']), f'Missing mode columns in {sp}'
     assert data['by_subphase']['1A'].get('voices', 0) == 0, 'No native clips in 1A'
-    assert data['by_subphase']['1A']['watch'] == 27
-    assert data['by_subphase']['2B']['watch'] == 22
-    assert data['by_subphase']['3B']['watch'] == 15
+    assert data['by_subphase']['1A']['watch'] == 93
+    assert data['by_subphase']['2B']['watch'] == 66
+    assert data['by_subphase']['3B']['watch'] == 112
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
     assert data['by_subphase']['1B']['structured_input'] == 3

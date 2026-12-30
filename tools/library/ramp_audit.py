@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 159 videos (93 P1 + 66 P2; plus 112 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
@@ -239,7 +239,7 @@ ARCHETYPES = [
         'subphase': '3B',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (15 videos)',
+        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (112 videos)',
         'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
     },
     {
