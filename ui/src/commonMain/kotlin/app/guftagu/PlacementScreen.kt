@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.dp
         val rec = session.placedPhase()
         val ph = Phase.of(rec)
         Page("Check by ear (2–3 min)", env, progress = 1f, bottom = {
-            Primary(tr("Start at Phase %d", rec)) {
+            Primary(tr("Start at Level %d", rec)) {
                 PlacementCheck.apply(s, rec)
                 done()
             }
@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
         }) {
             Text(tr("Here's a good starting place for you."), style = MaterialTheme.typography.headlineSmall)
             Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-                Text(tr("We recommend Phase %d: %s", ph.number, tr(ph.title)), style = MaterialTheme.typography.titleLarge)
+                Text(tr("We recommend Level %d: %s", ph.number, tr(ph.title)), style = MaterialTheme.typography.titleLarge)
                 Quiet(ph.summary)
             }
             Quiet("We won't mark any lessons or recordings as done.")

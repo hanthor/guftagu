@@ -1983,7 +1983,7 @@ One phrase is about to slip away. | ایک جملہ یاد سے نکلنے وا�
 You haven't spoken aloud for %d days. | آپ نے %d دن سے کچھ بول کر نہیں دیکھا۔ | आपने %d दिन से कुछ बोलकर नहीं देखा।
 You haven't read anything for %d days. | آپ نے %d دن سے کچھ نہیں پڑھا۔ | आपने %d दिन से कुछ नहीं पढ़ा।
 You haven't listened for %d days. | آپ نے %d دن سے کچھ نہیں سنا۔ | आपने %d दिन से कुछ नहीं सुना।
-It's on the same theme as today's recording. | یہ بھی اسی موضوع پر ہے جس پر آج کی ریکارڈنگ ہے۔ | यह भी उसी विषय पर है जिस पर आज की रिकॉर्डिंग है।
+It's on the same theme as what you took in today. | یہ اسی موضوع پر ہے جو آپ نے آج سنا یا دیکھا۔ | यह उसी विषय पर है जो आपने आज सुना या देखा।
 Fast talk has often stopped you. The second time, more of it opens up. | تیز بات پر آپ اکثر رکے ہیں۔ دوسری بار زیادہ سمجھ آتا ہے۔ | तेज़ बात पर आप अक्सर रुके हैं। दूसरी बार ज़्यादा समझ आता है।
 It was hard a few days ago. Hear how much more you catch now. | کچھ دن پہلے یہ مشکل تھی۔ دیکھیے اب کتنا زیادہ سمجھ آتا ہے۔ | कुछ दिन पहले यह मुश्किल थी। देखिए अब कितना ज़्यादा समझ आता है।
 Something you haven't tried yet. | یہ آپ نے ابھی تک نہیں آزمایا۔ | यह आपने अभी तक नहीं आज़माया।
@@ -2227,19 +2227,24 @@ destination | وہ جگہ جہاں پہنچنا ہو | वह जगह जह�
 # Phases, spectrum slider, placement check, and expanded Today cards
 Namaste! | نمستے! | नमस्ते!
 Where you are | آپ کہاں ہیں | आप कहाँ हैं
-Phase %d | مرحلہ %d | चरण %d
-Phase %d: %s | مرحلہ %d: %s | चरण %d: %s
-From Phase %d | مرحلہ %d سے | चरण %d से
-You're ready for Phase %d: %s | آپ مرحلہ %d کے لیے تیار ہیں: %s | आप चरण %d के लिए तैयार हैं: %s
+Level %d of 6 | مرحلہ %d، ۶ میں سے | चरण %d, 6 में से
+Remember | یاد کریں | याद करें
+Take in | سنیں اور دیکھیں | सुनें और देखें
+Use it | استعمال کریں | इस्तेमाल करें
+One more | ایک اور | एक और
+Level %d | مرحلہ %d | चरण %d
+Level %d: %s | مرحلہ %d: %s | चरण %d: %s
+From Level %d | مرحلہ %d سے | चरण %d से
+You're ready for Level %d: %s | آپ مرحلہ %d کے لیے تیار ہیں: %s | आप चरण %d के लिए तैयार हैं: %s
 Move up | آگے بڑھیں | आगे बढ़ें
 Stay here a bit longer | ابھی یہیں رہیں | अभी यहीं रहें
-Jump to this phase | اس مرحلے پر جائیں | इस चरण पर जाएँ
+Jump to this level | اس مرحلے پر جائیں | इस चरण पर जाएँ
 Let the app move you up automatically | ایپ کو خود آگے بڑھانے دیں | ऐप को ख़ुद आगे बढ़ाने दें
 Check by ear (2–3 min) | سن کر جانچیں (2–3 منٹ) | सुनकर जाँचें (2–3 मिनट)
 Skip — start here | چھوڑیں — یہیں سے شروع کریں | छोड़ें — यहीं से शुरू करें
-Start at Phase %d | مرحلہ %d سے شروع کریں | चरण %d से शुरू करें
+Start at Level %d | مرحلہ %d سے شروع کریں | चरण %d से शुरू करें
 Here's a good starting place for you. | آپ کے لیے یہاں سے شروع کرنا اچھا رہے گا۔ | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
-We recommend Phase %d: %s | ہم مرحلہ %d کا مشورہ دیتے ہیں: %s | हम चरण %d का मशविरा देते हैं: %s
+We recommend Level %d: %s | ہم مرحلہ %d کا مشورہ دیتے ہیں: %s | हम चरण %d का मशविरा देते हैं: %s
 We won't mark any lessons or recordings as done. | ہم کسی سبق یا ریکارڈنگ کو مکمل نہیں لکھیں گے۔ | हम किसी सबक़ या रिकॉर्डिंग को पूरा नहीं लिखेंगे।
 Listening-only start | صرف سننے سے شروعات | सिर्फ़ सुनने से शुरुआत
 Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library. | شروع میں صرف سنیں اور سمجھیں — آج والے صفحے پر بولنے یا کارڈ کی مشق نہیں ہوگی۔ کتب خانے میں سب کھلا رہے گا۔ | शुरू में सिर्फ़ सुनें और समझें — आज के पेज पर बोलने या कार्ड की मश्क़ नहीं होगी। कुतुबख़ाने में सब खुला रहेगा।
@@ -3522,9 +3527,6 @@ Show all places | تمام جگہیں دکھائیے | सभी जगहें
 Clear filters | چھاننا صاف کیجیے | फ़िल्टर हटाइए
 Only %d recordings are turned on right now. | ابھی صرف %d ریکارڈنگ چالو ہیں۔ | अभी केवल %d रिकॉर्डिंग चालू हैं।
 Turn all places on | تمام جگہیں چالو کیجیے | सभी जगहें चालू कीजिए
-Activities for Phase %d | مرحلہ %d کی سرگرمیاں | चरण %d की गतिविधियाँ
-Open Phase %d activities | مرحلہ %d کی سرگرمیاں کھولیں | चरण %d की गतिविधियाँ खोलें
-Pick anything that fits this phase. Earlier activities stay open as you grow, and Today builds your daily mix automatically. | اس مرحلے کے مطابق جو چاہیں چنیں۔ آگے بڑھنے پر پچھلی سرگرمیاں بھی کھلی رہتی ہیں، اور آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | इस चरण के अनुरूप जो चाहें चुनें। आगे बढ़ने पर पिछली गतिविधियाँ भी खुली रहती हैं, और आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
 Listen and watch | سننا اور دیکھنا | सुनना और देखना
 Words and patterns | الفاظ اور بناوٹ | शब्द और बनावट
 With someone | کسی کے ساتھ | किसी के साथ
@@ -3532,8 +3534,6 @@ Speak and tell | بولنا اور سنانا | बोलना और सुन
 Optional topic bundles — open any theme whenever you need it. Today builds your daily mix automatically. | اختیاری موضوعات — جب چاہیں کوئی بھی موضوع کھولیں۔ آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | वैकल्पिक विषय — जब चाहें कोई भी विषय खोलें। आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
 %d everyday themes to explore anytime | %d روزمرہ موضوعات، جب چاہیں دیکھیں | %d रोज़मर्रा के विषय, जब चाहें देखें
 Listening-only is on — speaking activities are optional. | صرف سننا چالو ہے — بولنے کی سرگرمیاں اختیاری ہیں۔ | सिर्फ़ सुनना चालू है — बोलने की गतिविधियाँ वैकल्पिक हैं।
-New in Phase %d | مرحلہ %d میں نیا | चरण %d में नया
-Keep using from Phases 1–%d | مرحلہ 1–%d کی جاری سرگرمیاں | चरण 1–%d की जारी गतिविधियाँ
 Profile | پروفائل | प्रोफ़ाइल
 You can change all of this in Profile. | یہ سب پروفائل میں بدل سکتے ہیں۔ | यह सब प्रोफ़ाइल में बदल सकते हैं।
 You can turn it back on in Profile. | آپ اسے پروفائل میں پھر سے چالو کر سکتے ہیں۔ | आप इसे प्रोफ़ाइल में फिर से चालू कर सकते हैं।
@@ -3566,3 +3566,31 @@ Show scene pictures | کہانی اور مکالمے کی تصویریں دکھ�
 Illustrations for stories, conversations and recordings. | کہانیوں، مکالموں اور ریکارڈنگ کے لیے تصویریں۔ | कहानियों, संवादों और रिकॉर्डिंग के लिए चित्र।
 Scene %d of %d | منظر %d از %d | दृश्य %d / %d
 Illustrative photo — not the speaker | مثالی تصویر — یہ اصل بولنے والے نہیں | प्रतीकात्मक तस्वीर — ये असली बोलने वाले नहीं
+Practise | مشق | मश्क़
+Videos | ویڈیو | वीडियो
+Picture books | تصویروں والی کتابیں | तस्वीरों वाली किताबें
+Everyday scenes | روزمرہ کے منظر | रोज़मर्रा के मंज़र
+Shows and podcasts | پروگرام اور پوڈکاسٹ | प्रोग्राम और पॉडकास्ट
+Dictionary | لغت | लुग़त
+Look up any word | کوئی بھی لفظ دیکھیے | कोई भी लफ़्ज़ देखिए
+Videos: %d | ویڈیو: %d | वीडियो: %d
+Books: %d | کتابیں: %d | किताबें: %d
+Scenes: %d | منظر: %d | मंज़र: %d
+Stories: %d | کہانیاں: %d | कहानियाँ: %d
+Shows: %d | پروگرام: %d | प्रोग्राम: %d
+Phrases: %d | جملے: %d | जुमले: %d
+By ear | کان سے | कान से
+Together | ساتھ مل کر | साथ मिलकर
+A few letters at a time | ایک بار میں چند حرف | एक बार में चंद हर्फ़
+Listen closely, then choose | غور سے سنیے، پھر چنیے | ग़ौर से सुनिए, फिर चुनिए
+With somebody beside you | کسی کے ساتھ بیٹھ کر | किसी के साथ बैठकर
+Step by step | قدم بہ قدم | क़दम-ब-क़दम
+Routines | روز کے کام | रोज़ के काम
+Do it, say it, then teach it | کیجیے، کہیے، پھر سکھائیے | कीजिए, कहिए, फिर सिखाइए
+In your own words | اپنے لفظوں میں | अपने लफ़्ज़ों में
+A question, and your own answer | ایک سوال، اور آپ کا اپنا جواب | एक सवाल, और आपका अपना जवाब
+From real phone calls | اصلی فون کالوں سے | असली फ़ोन कॉलों से
+A minute about something | کسی بات پر ایک منٹ | किसी बात पर एक मिनट
+For the person who already speaks the language | اس کے لیے جسے زبان پہلے سے آتی ہے | उसके लिए जिसे ज़बान पहले से आती है
+Come back tomorrow, or carry on in the Library or Practise. | کل پھر آئیے، یا کتب خانے یا مشق میں جاری رکھیے۔ | कल फिर आइए, या कुतुबख़ाने या मश्क़ में जारी रखिए।
+Want more? Take something in from the Library, or try it in Practise. | اور چاہیے؟ کتب خانے سے کچھ سنیے، یا مشق میں آزمائیے۔ | और चाहिए? कुतुबख़ाने से कुछ सुनिए, या मश्क़ में आज़माइए।

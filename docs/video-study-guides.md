@@ -38,6 +38,8 @@ Entries live in [`app/src/main/assets/languages/ur/video-questions.txt`](../app/
 
 ## Authoring workflow
 
+[The video study sheet](video-study-sheet.md) lists the first 20 videos to review.
+
 Use [`tools/library/video_study.py`](../tools/library/video_study.py) offline with captions you export locally:
 
 1. **Print `yt-dlp` subtitle commands by phase:**
@@ -54,7 +56,7 @@ Use [`tools/library/video_study.py`](../tools/library/video_study.py) offline wi
      --out scratch/demo_01.txt
    ```
 3. **Review carefully:** watch the clip, fix script/roman transliteration, replace `(TODO: English)`, refine `*` words and `@` spots, and add `?` / `+` / `-` comprehension questions.
-4. **Validate before committing:**
+4. **Validate before committing** (`validate` rejects a block that still has a `(TODO` cell, or whose last header field is not `name, YYYY-MM-DD`):
    ```bash
    python3 tools/library/video_study.py validate
    python3 tools/library/ramp_audit.py --full --lint --strict

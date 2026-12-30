@@ -79,7 +79,7 @@ class PersonaOnboardingTest {
         tap("Pure Hindi"); tap("Next")
         // Leaves scripts unread -> learning Devanagari only
         tap("Next")
-        tap("Phase 1: Here and now")
+        tap("Level 1: Here and now")
         ui.onNode(isToggleable()).performScrollTo().performClick(); ui.waitForIdle()
         tap("Next")
         tap("Next")
@@ -96,7 +96,7 @@ class PersonaOnboardingTest {
         assertTrue(s.effectiveLearnHi)
         assertFalse(s.effectiveLearnUr)
         assertTrue(has("Namaste!"))
-        assertTrue(has("Phase 1: Here and now"))
+        assertTrue(has("Level 1 of 6") && has("Here and now"))
         assertTrue(has("Listening-only"))
         assertTrue(has("Practise with someone"))
 
@@ -111,7 +111,7 @@ class PersonaOnboardingTest {
         ui.onAllNodes(hasText("देवनागरी") and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }
         ui.waitForIdle()
         tap("Next")
-        tap("Phase 3: Shared stories & everyday talk")
+        tap("Level 3: Shared stories & everyday talk")
         ui.onNode(isToggleable()).performScrollTo().performClick(); ui.waitForIdle()
         tap("Next")
         tap("Food"); tap("Family")
@@ -126,7 +126,7 @@ class PersonaOnboardingTest {
         assertTrue(s.readsHi)
         assertEquals(setOf("Food", "Family"), s.interests)
         assertTrue(has("Namaste!"))
-        assertTrue(has("Phase 3: Shared stories & everyday talk"))
+        assertTrue(has("Level 3 of 6") && has("Shared stories & everyday talk"))
     }
 
     @Test fun expertPureUrduNoEnglish() {
@@ -135,7 +135,7 @@ class PersonaOnboardingTest {
         ui.onAllNodes(hasText("نستعلیق") and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }
         ui.waitForIdle()
         tap("Next")
-        tap("Phase 5: Native to native")
+        tap("Level 5: Native to native")
         tap("Next")
         tap("Next")
         // First switch on step 4 is UrduOnlySwitch ("No English"), which immediately switches button text to Urdu "شروع کیجیے".

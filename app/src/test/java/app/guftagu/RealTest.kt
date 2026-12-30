@@ -49,7 +49,8 @@ class RealTest {
             lines.flatMap { listOfNotNull(it.before, it.said) }.distinctBy { it.from }.sortedBy { it.from }.joinToString("") { "= ${it.from} | ${it.to} | A: ${it.line.ur} | A: ${it.line.hi} | | \n" } }
         app.packs.install(PacksTest.pack(clips = text, all = clips.keys.toList()).inputStream())
     }
-    private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
+    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
@@ -61,13 +62,13 @@ class RealTest {
     }
 
     @Test fun nothingOnThePhoneYet() {
-        open(); tap("Library"); tap("Speaking"); shot("speaking"); tap("Keep the talk going")
+        open(); tap("Practise"); tap("Speaking"); shot("speaking"); tap("Keep the talk going")
         assertTrue(has("aren't all on your phone yet")); assertFalse("no phrase without its recording", has("Go on")); assertTrue(has("Get more recordings") || has("Download")); shot("keep-empty"); back()
         tap("Ten real lines"); assertTrue(has("aren't all on your phone yet")); assertFalse(has("How things used to be")); shot("ten-empty")
     }
 
     @Test fun aPhrase() {
-        install(real.talk.filter { it.id == "no" || it.id == "on" }); open(); tap("Library"); tap("Speaking"); tap("Keep the talk going")
+        install(real.talk.filter { it.id == "no" || it.id == "on" }); open(); tap("Practise"); tap("Speaking"); tap("Keep the talk going")
         assertTrue(has("A soft no")); assertTrue(has("4 lines")); assertFalse("no recordings for it here", has("Winding up")); assertTrue(has("aren't all on your phone yet")); shot("keep")
         tap("A soft no"); val first = real.talk.first { it.id == "no" }.lines[0]
         assertTrue(has("what was said just before")); assertFalse("heard before read", has(first.said.line.ro)); ui.onNode(hasText("Next") and hasClickAction()).assertIsNotEnabled(); shot("phrase-unheard")
@@ -78,7 +79,7 @@ class RealTest {
     }
 
     @Test fun tenLines() {
-        install(real.forms.filter { it.id == "ne" }); open(); tap("Library"); tap("Speaking"); tap("Ten real lines"); assertTrue(has("10 lines")); shot("ten")
+        install(real.forms.filter { it.id == "ne" }); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines"); assertTrue(has("10 lines")); shot("ten")
         tap("What somebody did"); val lines = real.forms.first { it.id == "ne" }.lines; assertFalse(has(lines[0].said.line.en)); assertTrue(has("Play them all")); shot("form-start")
         repeat(3) { tap("Skip ahead") }; assertTrue(has(lines[2].said.line.en)); assertFalse(has(lines[3].said.line.en)); assertTrue(has("Line 4 of 10")); shot("form-hearing")
         repeat(7) { tap("Skip ahead") }; assertFalse("noticed before told", has("the doer takes")); tap("Show me what they share"); assertTrue(has("the doer takes")); shot("form-shown")
@@ -88,20 +89,20 @@ class RealTest {
 
     /** The lines come one after another without a tap. */
     @Test fun theyPlayOn() {
-        install(real.forms.filter { it.id == "need" }); open(); tap("Library"); tap("Speaking"); tap("Ten real lines"); tap("What you should or have to do"); tap("Play them all")
+        install(real.forms.filter { it.id == "need" }); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines"); tap("What you should or have to do"); tap("Play them all")
         ui.waitUntil(20_000) { shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(200)); !has("Line 1 of") }
         assertTrue(has(real.forms.first { it.id == "need" }.lines[0].said.line.en)); shot("form-playing")
     }
 
     @Test fun aProverb() {
-        open(); tap("Library"); tap("Speaking"); tap("A proverb for the moment"); val start = real.proverbs.first { has(it.moment.en) }; assertFalse(has(start.line.ro)); shot("proverb-moment")
+        open(); tap("Practise"); tap("Speaking"); tap("A proverb for the moment"); val start = real.proverbs.first { has(it.moment.en) }; assertFalse(has(start.line.ro)); shot("proverb-moment")
         tap("What do people say?"); assertTrue(has(start.line.ro)); assertTrue(has(start.meaning.en)); assertTrue(has("Gregory M. Bruce")); shot("proverb"); tap("Another moment"); assertTrue("say:${start.id}" in app.store.finished); assertFalse(has(start.moment.en))
     }
 
     @Test fun nothingInEnglish() { org.robolectric.RuntimeEnvironment.setQualifiers("w360dp-h640dp-xhdpi"); org.robolectric.RuntimeEnvironment.setFontScale(1.5f); install(real.talk + real.forms)
         for (hi in listOf(false, true)) { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) }; if (hi) scenario.close(); open()
             fun Line.face() = if (hi) this.hi else ur
-            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Library"); tap("Speaking"); shot("only-speaking-$hi"); tap("Keep the talk going"); shot("only-keep-$hi")
+            t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Practise"); tap("Speaking"); shot("only-speaking-$hi"); tap("Keep the talk going"); shot("only-keep-$hi")
             for (s in real.talk) { tap(s.title.face()); tap("Skip ahead"); shot("only-${s.id}-$hi"); while (!has("What they said")) { if (has("Skip ahead")) tap("Skip ahead"); tap("Next") }; shot("only-${s.id}-own-$hi"); back() }
             back(); tap("Ten real lines"); shot("only-ten-$hi")
             for (f in real.forms) { tap(f.title.face()); repeat(f.lines.size) { tap("Skip ahead") }; shot("only-${f.id}-heard-$hi"); tap("Show me what they share"); shot("only-${f.id}-$hi"); ui.onAllNodesWithText(f.lines.last().said.line.face()).onFirst().performScrollTo(); shot("only-${f.id}-lines-$hi"); tap("Tell it yourself"); shot("only-${f.id}-tell-$hi"); back() }

@@ -14,12 +14,12 @@ import androidx.compose.ui.unit.dp
     val s = env.store
     Teach(env, "course")
     Quiet("Optional topic bundles — open any theme whenever you need it. Today builds your daily mix automatically.")
-    Entry("Where you are", null, tr("Phase %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { open("phase") }
+    Entry("Where you are", null, tr("Level %d: %s", s.settings.effectivePhase, tr(Phase.of(s.settings.effectivePhase).title)), false) { open("phase") }
     env.content.course.forEach { u ->
         val left = u.size() - u.done(s.memory, s.past())
         Panel(color = MaterialTheme.colorScheme.surfaceContainerLow, onClick = { open("unit:${u.id}") }) {
             Text("${u.index + 1}. ${tr(u.title)}", style = MaterialTheme.typography.titleMedium)
-            Quiet(tr("From Phase %d", Curriculum.unitEntryPhase(u.id, env.content.metadata)))
+            Quiet(tr("From Level %d", Curriculum.unitEntryPhase(u.id, env.content.metadata)))
             Quiet(u.goal)
             UnitProgress(env, u)
             if (left == 0) Quiet("Finished")

@@ -31,9 +31,10 @@ class VotesTest {
     @Before fun start() {
         slowly = kotlinx.coroutines.Dispatchers.Unconfined; app.fetch = { throw java.io.IOException("offline") }; ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
         app.post.send = { url, body -> asked += url to body; code to if (url.endsWith("summary")) summary else "{}" }
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
     }
-    private fun tap(text: String) { val n = ui.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
+    private fun tap(text: String, tab: Boolean = text in listOf("Today", "Library", "Practise", "You")) { val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) { ui.waitForIdle(); val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last(); val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
@@ -65,20 +66,20 @@ class VotesTest {
 
     /** With no address, nothing is offered and nothing is tried. */
     @Test fun withoutAServiceThereAreNoVotes() {
-        app.votesAt = ""; two(); hear(); tap("Just talking"); back(); tap("Profile"); assertTrue(has("Share how it's going")); assertFalse(has("Vote on the recordings"))
+        app.votesAt = ""; two(); hear(); tap("Just talking"); back(); tap("You"); assertTrue(has("Share how it's going")); assertFalse(has("Vote on the recordings"))
         ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertTrue(asked.isEmpty()); assertFalse(File(app.noBackupFilesDir, "votes.json").exists())
     }
 
     @Test fun fromConsentToDeletion() {
         ui.runOnUiThread { app.votesAt = "https://votes.test/" }; two(); hear(); tap("Just talking"); back(); assertTrue("nothing before yes", asked.isEmpty())
-        tap("Profile"); ui.onNodeWithText("Vote on the recordings").performScrollTo(); shot("off"); assertFalse(has("Delete what I sent"))
+        tap("You"); ui.onNodeWithText("Vote on the recordings").performScrollTo(); shot("off"); assertFalse(has("Delete what I sent"))
         tap("Vote on the recordings"); shot("consent"); listOf("From now on", "recording's number", "first answers", "level you gave", "random number", "Never your voice", "internet address").forEach { assertTrue(it, has(it)) }
         tap("No, thank you"); assertFalse(app.post.votes.on); assertTrue(asked.isEmpty())
         tap("Vote on the recordings"); tap("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; assertEquals(listOf("https://votes.test/summary" to null), asked.toList())
         assertTrue(has("One recording is set aside")); tap("Library"); tap("Real voices"); tap("And then what happened"); assertFalse("not offered", has("Mastering fear"))
         // The next recording is sent by itself.
         back(); asked.clear(); tap("Up the cliff".let { if (has(it)) it else "All recordings" }); if (has("All recordings")) tap("Up the cliff"); tap("Something's wrong"); tap("Too slow"); until { asked.isNotEmpty() && app.post.votes.left == 0 }
-        assertTrue(asked.single().second!!.contains("\"id\":\"pahaad\",\"fault\":\"slow\"")); if (!has("Vote on")) { while (!has("Profile")) back(); tap("Profile") }
+        assertTrue(asked.single().second!!.contains("\"id\":\"pahaad\",\"fault\":\"slow\"")); if (!has("Vote on")) { while (ui.onAllNodes(hasText("You") and hasClickAction()).fetchSemanticsNodes().isEmpty()) back(); tap("You") }
         assertFalse("not in a backup", Regex("\"phone\":\"(\\w+)").find(asked.single().second!!)!!.groupValues[1] in app.store.export())
         // Deleting with no connection is finished off later.
         code = 0; ui.onNodeWithText("Delete what I sent").performScrollTo(); shot("on"); tap("Delete what I sent"); assertTrue(app.post.votes.on); tap("Tap again to delete"); until { asked.size == 2 }
@@ -88,13 +89,13 @@ class VotesTest {
 
     @Test fun theServiceBeingDownChangesNothing() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }; app.post.send = { _, _ -> throw java.io.IOException("down") }
-        tap("Profile"); tap("Vote on the recordings"); tap("Yes, send them"); two(); hear(); tap("A bit stiff"); until { true }
+        tap("You"); tap("Vote on the recordings"); tap("Yes, send them"); two(); hear(); tap("A bit stiff"); until { true }
         assertEquals(1, app.post.votes.left); assertEquals(Sounded.STIFF, app.store.heard["dar"]!!.sounded); back(); tap("Today"); tap("Carry on"); assertFalse("a practice opened", has("Carry on"))
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallAndLarge() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }; two(); hear(); shot("small-sounded"); tap("Skip this"); tap("Mastering fear"); tap("Something's wrong"); shot("small-faults"); tap("Cancel"); back(); back()
-        tap("Profile"); tap("Vote on the recordings"); shot("small-consent")
+        tap("You"); tap("Vote on the recordings"); shot("small-consent")
     }
 
     /** With No English, every new text has both scripts and no Latin letters. */
@@ -102,16 +103,16 @@ class VotesTest {
         ui.runOnUiThread { app.votesAt = "https://votes.test"; app.store.update { it.copy(urduOnly = true) } }; two(); ui.waitForIdle()
         fun hi(en: String) = app.words.find(en, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: error("No Urdu for $en")
         fun look(name: String) { ui.waitForIdle(); ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.forEach { assertFalse("$name shows ${it.text}", Regex("[A-Za-z]").containsMatchIn(it.text)) }; shot("only-$name") }
-        fun go(en: String) = tap(hi(en))
+        fun go(en: String) = tap(hi(en), en in listOf("Today", "Library", "Practise", "You"))
         go("Library"); go("Real voices"); go("And then what happened"); go("Mastering fear"); go("Something's wrong with this one"); look("faults"); go("Cancel"); go("Skip ahead"); go("Answer the questions")
         app.content.clips.first { it.id == "dar" }.questions.forEach { go(it.options[0]) }; go("Build it up"); repeat(3) { go("I followed that") }; go("Finish"); look("sounded"); go("A bit stiff"); back()
-        go("Profile"); go("Vote on the recordings"); look("consent"); go("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; go("Library"); go("Real voices"); go("All recordings"); go("Up the cliff"); go("Something's wrong with this one"); go("It's cut off"); until { app.post.votes.sent }
-        back(); go("Profile"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
+        go("You"); go("Vote on the recordings"); look("consent"); go("Yes, send them"); until { app.store.crowd.hidden.isNotEmpty() }; go("Library"); go("Real voices"); go("All recordings"); go("Up the cliff"); go("Something's wrong with this one"); go("It's cut off"); until { app.post.votes.sent }
+        back(); go("You"); look("on"); go("Delete what I sent"); look("sure"); code = 0; go("Tap again to delete and stop"); look("deleting")
     }
 
     /** Opt-out at the start: Start is enabled right away, full details open from "See what is sent", and votes only begin after Start. */
     @Test fun askedInTheWelcome() {
-        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); shot("welcome")
+        val scenario = ui.activityRule.scenario; app.store.update { Settings() }; scenario.recreate(); ui.waitForIdle(); tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); shot("welcome")
         ui.onNode(hasText("Start") and hasClickAction()).assertIsEnabled()
         assertFalse(app.post.votes.on)
         tap("See what is sent"); assertTrue(has("From now on, for each recording you hear")); shot("welcome-sent"); tap("No, thank you")
@@ -126,10 +127,10 @@ class VotesTest {
         app.store.update { Settings() }
         scenario.recreate(); ui.waitForIdle()
         ui.runOnUiThread { app.votesAt = "https://votes.test" }
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next")
         tap("Start"); until { app.post.votes.on }
 
-        tap("Profile")
+        tap("You")
         ui.onNodeWithText("Vote on the recordings").performScrollTo().performClick(); ui.waitForIdle()
         assertFalse(app.post.votes.on)
 
@@ -151,7 +152,7 @@ class VotesTest {
     @Test fun feedbackSendsWithoutVotesAndInNoEnglish() {
         ui.runOnUiThread { app.votesAt = "https://votes.test" }
         assertFalse(app.post.votes.on)
-        tap("Profile")
+        tap("You")
         ui.onAllNodes(hasText("Send feedback") and hasClickAction()).onFirst().run { performScrollTo(); performClick() }; ui.waitForIdle()
         tap("Suggestion")
         ui.onNode(hasSetTextAction()).performScrollTo().performTextInput("Nice app")
