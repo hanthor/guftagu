@@ -100,6 +100,29 @@ A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hi
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
 
+## Cutting long recordings
+
+Measured on 30 December 2026 over all 2,847 recordings in the 49 packs of `catalog.json`, downloaded and checked against their hashes:
+
+`python3 tools/library/cuts.py <folder of packs> --pause 0.1`
+
+It only counts; no pack changes. The pause is 0.1 seconds between the timed lines, which is 0.3 seconds of silence, as lines are padded on both sides. A stretch is at least 6 seconds, and starts and ends on words `choose.py` allows.
+
+| Hours, as published → after cutting | Level 2 | Level 3 | Level 4 | Level 5 |
+|---|---|---|---|---|
+| Two people (620 recordings) | 0 | 0 | 0 | 10.8 → 10.8 |
+| One person, over 90 seconds (263) | 0 → 1.0 | 0 → 2.1 | 0 → 3.8 | 11.2 → 4.4 |
+| One person, level 5 for its words (571) | 0 → 0.3 | 0 → 0.4 | 0 → 0.7 | 7.0 → 5.6 |
+| Already level 2 to 4 | 1.8 | 1.6 | 7.0 | 0 |
+| **All 39.5 hours** | **1.8 → 3.1** | **1.6 → 4.2** | **7.0 → 11.5** | **29.1 → 20.8** |
+
+- **The starting figures match** the 39.5 hours, about 29 at level 5, 1.8 at level 2 and 1.6 at level 3 found before.
+- **A longer pause gives less:** after cutting, level 5 holds 21.7 hours with `--pause 0.3` and 24.7 with `0.8`.
+- **A longer shortest stretch** (`--shortest 12`) gives 2.5 hours at level 2, 4.2 at level 3 and 21.4 at level 5.
+- **Calls don't move:** two speakers mean level 5 at any length.
+
+**Recommendation: cut the one-person recordings**, starting with those over 90 seconds: they give most of the gain. Cutting all the one-person ones would take levels 2 and 3 together from 3.4 to about 7 hours. Listen to a sample before publishing. These figures are an upper limit: nobody has heard whether a stretch makes sense on its own, or whether its pauses and line times are right, and each keeps the speed and clearness of its whole recording. Published packs never change, so the stretches would go in new packs, and a phone with both would hold the same sound twice unless the app or the long pack is dealt with.
+
 ## Places and their Urdu
 
 Every pack is titled with the place its speakers are from, and **Library → Real voices → Get more recordings** has a switch for each place. A place that's off leaves Today, the course and the list, but stays on the phone. A new place needs only a pack with a new title, a line in `urdu.txt` and its name in `language.txt`.
