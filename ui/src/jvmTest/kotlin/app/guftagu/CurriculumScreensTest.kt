@@ -48,7 +48,11 @@ class CurriculumScreensTest {
     private fun ComposeUiTest.tab(name: String) {
         onAllNodes(hasText(name) and hasClickAction()).onLast().performClick()
         waitForIdle()
+        if (name == "You") openSettings()
     }
+
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
 
     private fun ComposeUiTest.back() {
         onNodeWithContentDescription("Back").performClick()

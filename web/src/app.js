@@ -1629,6 +1629,7 @@ async function video(id, at) {
   root.querySelector('.top').after(box)
 }
 
+let settingsOpen = false   // Shut until asked for, so that You opens on how the learner is getting on.
 function you() {
   const s = web.settings(), again = () => { const y = scrollY; you(); scrollTo(0, y) }
   const file = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', 'aria-label': tr('Restore'), onchange: async () => { const f = file.files[0]; file.value = ''; if (f) sure(await f.text()) } })
@@ -1655,6 +1656,7 @@ function you() {
       h('h3', {}, tr('Your learning')),
       h('p', {}, [tr('%d days in a row', streak), tr('%d heard', heard), tr('Kept: %d', wordsKept)].join(' · ')),
       phaseRow && quiet('Level %d: %s', +phaseRow[0], tr(phaseRow[1]))),
+    h('details', { id: 'settings', open: settingsOpen, ontoggle: e => { settingsOpen = e.target.open } }, h('summary', {}, tr('Settings')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Learning path')), h('h4', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? ''),
       h('h4', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Level %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
       h('h4', {}, tr('How well do you speak now?')), h('div', { class: 'row' }, LEVELS.map(([l], i) => chip(tr(l), s.level === i + 1, () => { web.level(i + 1); again() }))), quiet('A first guess is enough. The app adjusts as you go.')),
@@ -1675,7 +1677,7 @@ function you() {
           if (res.ok) { said(tr('What you sent has been deleted.')); again() }
           else said(tr('Check the connection and try again.'))
         }, 'danger'))),
-    h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), quiet('Only a YouTube video you choose to play comes from someone else.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits()))
+    h('section', { class: 'panel' }, h('h3', {}, tr('Privacy')), quiet('No account, no cookies and no tracking.'), quiet('Only a YouTube video you choose to play comes from someone else.'), out(tr('Privacy policy'), PRIVACY)), h('section', { class: 'panel' }, credits())))
 }
 const lost = () => page({ title: tr("This page isn't here") }, h('p', {}, tr('The link may be old, or the recording may have been taken out.')), link(tr('Go to the start'), '/', 'main'))
 

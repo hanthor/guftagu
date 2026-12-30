@@ -47,7 +47,9 @@ class NavigationTest {
     private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
     private fun ComposeUiTest.back() { onNodeWithContentDescription("Back").performClick(); waitForIdle() }
     /** One of the four at the bottom, which are the last on the page with their names. */
-    private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle() }
+    private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle(); if (name == "You") openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
 
     @Test fun `someone new is welcomed and then comes home`() = runComposeUiTest {
         show()

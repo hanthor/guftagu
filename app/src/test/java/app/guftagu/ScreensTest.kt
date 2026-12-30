@@ -39,8 +39,10 @@ class ScreensTest {
         val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction())
         val node = if (tab) all.onLast() else all.onFirst()
         runCatching { node.performScrollTo() }
-        node.performClick(); ui.waitForIdle()
+        node.performClick(); ui.waitForIdle(); if (tab) openSettings()
     }
+    /** Settings on You are shut until asked for. */
+    private fun openSettings() { val shut = ui.onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; ui.waitForIdle() } }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {

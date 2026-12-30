@@ -8,7 +8,7 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-pro
 test('persona: beginner Pure Hindi, Phase 1 listening-only, twin chip opens sheet', async t => {
   const p = await person(t); await day(p, 0)
   await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/you')
+  await p.you()
   await p.locator('button.chip', { hasText: 'Pure Hindi' }).click()
   await p.locator('button.chip', { hasText: 'Level 1: Here and now' }).click()
   await p.getByLabel('Listening-only start').check()
@@ -38,7 +38,7 @@ test('persona: beginner Pure Hindi, Phase 1 listening-only, twin chip opens shee
 test('persona: intermediate balanced Hindustani, Phase 3, both scripts Devanagari first', async t => {
   const p = await person(t); await day(p, 0)
   await begin(p, /^Getting by/, [/Hindi letters/, /Urdu letters/])
-  await p.goto(U + '/you')
+  await p.you()
   await p.locator('button.chip', { hasText: 'Everyday Hindustani' }).click()
   await p.locator('button.chip', { hasText: 'Level 3: Shared stories & everyday talk' }).click()
   const s = await saved(p)
@@ -67,7 +67,7 @@ test('persona: expert Pure Urdu, Phase 5, No English RTL with zero Latin and Urd
   await p.locator('.pick').nth(3).click()
   await p.locator('.bottom button').click()
   await p.waitForURL('**/r/*'); await p.locator('.play').first().waitFor()
-  await p.goto(U + '/you')
+  await p.you()
   await p.tap1('خالص اردو')
   await p.locator('button.chip', { hasText: /مرحلہ 5/ }).click()
   assert.equal(await p.evaluate(() => document.documentElement.dir), 'rtl')
@@ -96,7 +96,7 @@ test('persona: non-reading ear-first learner with live slider twin reordering wi
   assert.ok(await p.evaluate(() => window.said.length >= 1))
 
   // Switch to Pure Hindi and check first twin of पानी.
-  await p.goto(U + '/you'); await p.tap1('Pure Hindi')
+  await p.you(); await p.tap1('Pure Hindi')
   await p.goto(U + '/story/shadi'); await p.tap1('Now read it'); await p.locator('.say').first().waitFor()
   await p.locator('.say', { hasText: 'paani' }).first().click()
   await p.locator('.say.open .w', { hasText: 'paani' }).first().click()
@@ -108,6 +108,7 @@ test('persona: non-reading ear-first learner with live slider twin reordering wi
 
   // Switch slider to Pure Urdu via client-side navigation (no browser reload) and verify live worker reorder.
   await p.evaluate(() => { history.pushState({}, '', '/you'); dispatchEvent(new PopStateEvent('popstate')) })
+  await p.locator('#settings > summary').click()
   await p.tap1('Pure Urdu')
   await p.evaluate(() => { history.pushState({}, '', '/story/shadi'); dispatchEvent(new PopStateEvent('popstate')) })
   await p.tap1('Now read it'); await p.locator('.say').first().waitFor()

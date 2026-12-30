@@ -9,7 +9,7 @@ const card = p => p.getByRole('link', { name: /^Recall/ })
 const focused = p => p.evaluate(() => document.activeElement?.tagName)
 /** Changes what is stored, and opens the start page on it. */
 async function set(p, change) {
-  const s = await saved(p); change(s); await p.goto(U + '/you'); await p.getByRole('button', { name: 'Save backup' }).waitFor()
+  const s = await saved(p); change(s); await p.you(); await p.getByRole('button', { name: 'Save backup' }).waitFor()
   await p.evaluate(x => localStorage.setItem('guftagu-progress', x), JSON.stringify(s)); await p.goto(U)
 }
 /** Someone who has heard one recording on day 0, with [n] new cards a day. */
@@ -27,10 +27,10 @@ test('a phrase is met, comes back when due, and a backup carries what is known o
   await p.tap1('Show meaning'); await p.locator('main .en').waitFor(); await p.shot('recall-2-meaning'); await p.getByRole('button', { name: /^Good/ }).click()
   await p.locator('.home').waitFor(); assert.equal(await card(p).count(), 0)
   const [[key, m]] = Object.entries((await saved(p)).memory); assert.match(key, /^[^:]+:L$/); assert.ok(m[3] > m[2])
-  await p.goto(U + '/you'); const [file] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')])
+  await p.you(); const [file] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')])
 
   // Another browser, the next day, with no new cards: the other side of the phrase opens.
-  const q = await person(t); await day(q, 1); await q.goto(U + '/you'); await q.getByLabel('Restore').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: readFileSync(await file.path()) })
+  const q = await person(t); await day(q, 1); await q.you(); await q.getByLabel('Restore').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: readFileSync(await file.path()) })
   await q.tap1('Replace'); await q.getByText('Backup restored.').waitFor()
   assert.deepEqual((await saved(q)).memory[key], m)
   // As from a phone whose learner heard nothing here: what is remembered of phrases is enough.

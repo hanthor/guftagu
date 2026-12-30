@@ -44,6 +44,8 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; } .grow { flex: 1; min-width: 0; }
 .grades > button { flex: 1; flex-direction: column; gap: 0; padding-inline: .25rem; }
 .panel, .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+#settings > summary { font-size: 1.2rem; font-weight: 700; padding: .75rem 0; cursor: pointer; }
+#settings > .panel { margin-top: .75rem; }
 .panel ol { margin: 0; padding-inline-start: 1.4rem; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }

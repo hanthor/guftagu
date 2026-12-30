@@ -34,7 +34,9 @@ class VotesTest {
         tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
     }
     /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
-    private fun tap(text: String, tab: Boolean = text in listOf("Today", "Library", "Practise", "You")) { val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    private fun tap(text: String, tab: Boolean = text in listOf("Today", "Library", "Practise", "You")) { val all = ui.onAllNodes(hasText(text, substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle(); if (tab) openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun openSettings() { val shut = ui.onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; ui.waitForIdle() } }
     private fun has(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) { ui.waitForIdle(); val v = android.view.inspector.WindowInspector.getGlobalWindowViews().last(); val b = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888); ui.runOnUiThread { v.draw(Canvas(b)) }
