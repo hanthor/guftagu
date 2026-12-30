@@ -140,7 +140,7 @@ A stretch is levelled as the app would see a new recording: with no `pace.txt` e
 
 1. Listen to the sample.
 2. Publish. The new packs have no pace or word times yet, so measure them with `wordtimes.py` and `pace.py`, which may move levels. 118 stretches come from recordings in `doubts.txt` (may have been read aloud), and their new ids are not listed there.
-3. Handle the same sound being held in both a long pack and a cut pack; `cuts.tsv` records the pairs.
+3. **Handled:** the same sound held in both a long pack and a cut pack. Each stretch names its source in `clips.txt` (`< <source id>`). Once a long recording has been finished or played through, its stretches aren't offered as new; once any stretch has, the long recording isn't, while its other stretches still are. In Keep listening, new stretches of a new recording wait at the end. The Library lists and search show everything. Older app versions ignore the line, so they can still offer both.
 4. Add stretches from the unused IndicVoices recordings. Vaani stays under #172 and #196.
 
 ## Places and their Urdu

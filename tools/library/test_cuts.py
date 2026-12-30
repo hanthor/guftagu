@@ -89,7 +89,8 @@ def test_stretches_get_new_stable_ids_and_times_from_their_own_start(tmp_path):
     assert len(got) > 1 and [g['id'] for g in got] == [g['id'] for g in chosen(tmp_path, '10')]
     assert len({g['id'] for g in got} | {'x1'}) == len(got) + 1
     for g in got:
-        head, question, *lines = g['block'].split('\n')
+        head, question, source, *lines = g['block'].split('\n')
+        assert source == '< x1'
         assert head.startswith(f"# {g['id']} | ") and head.endswith(f"| Food | Delhi | Woman | {g['end'] - g['start']:.1f}")
         assert question == '@ کیا؟ | क्या?'
         assert float(lines[0].split('|')[0][1:]) <= 0.5

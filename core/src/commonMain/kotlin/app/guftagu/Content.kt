@@ -57,7 +57,9 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** A short title of its own, for a downloaded recording; [title] is then only its topic. */ val name: Line? = null, val tags: Set<String> = emptySet(),
                 /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false,
                 /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
-                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "") {
+                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "",
+                /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null,
+                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList()) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
@@ -295,7 +297,7 @@ class Content(read: (String) -> String) {
                 // On a call every text cell starts with "A: " or "B: ".
                 val speaker = if (roles.isEmpty()) -1 else p[2][0] - 'A'
                 Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }).let { if (it.ro.isEmpty()) it.copy(ro = Roman.of(it.hi)) else it })
-            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
+            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") }, cutFrom = of('<').firstOrNull()?.get(0))
         }
 
         private fun parseDecks(text: String) = blocks(text).map { (h, body) ->

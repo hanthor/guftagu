@@ -45,10 +45,15 @@ object Flow {
         if (level < LEVEL) return emptyList()
         val at = clips.filter { !it.held && it.id !in store.away && it.seconds >= Content.SHORT && store.heard[it.id]?.felt != Felt.HARD }
             .distinctBy { it.id }.map { it to Curriculum.clipPhase(it, content.common, content.pace) }.filter { it.second <= level }
-        fun last(c: Clip) = listOfNotNull(store.finished[key(c)], store.finished["clip:${c.id}"]).maxOrNull()
+        val twins = Cuts.heard(clips, store.finished)
+        fun last(c: Clip) = listOfNotNull(store.finished[key(c)], store.finished["clip:${c.id}"], twins[c.id]).maxOrNull()
         val dice = Random(store.day())
         // Shuffled first, so that one speaker or pack doesn't come all in a row; then the longest unheard leads.
-        return at.sortedBy { it.first.id }.shuffled(dice).sortedWith(compareBy({ last(it.first) ?: Long.MIN_VALUE }, { -it.second })).map { it.first }
+        val order = at.sortedBy { it.first.id }.shuffled(dice).sortedWith(compareBy({ last(it.first) ?: Long.MIN_VALUE }, { -it.second })).map { it.first }
+        // A new stretch of a new recording in the queue will have been heard by the time it comes, so it waits at the end.
+        val new = order.filter { last(it) == null }.map { it.id }.toSet()
+        val (later, first) = order.partition { it.id in new && it.cutFrom in new }
+        return first + later
     }
 }
 

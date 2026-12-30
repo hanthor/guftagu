@@ -296,7 +296,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun addListening(seconds: Int) { if (seconds > 0) { listened += seconds; addTime(seconds) } }
 
     /** [finished], with recordings that are [away] counted as done long from now: never offered again, and never holding up a unit. */
-    fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE }
+    fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE } +
+        // When one that is away was heard, for [Cuts].
+        away.mapNotNull { id -> finished["clip:$id"]?.let { d -> "on:$id" to maxOf(d, finished["on:$id"] ?: d) } }
 
     /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
     fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0, stops: Map<Stop, Int> = emptyMap(), again: Int? = null) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays, stops, again); save(); answered(id) }
