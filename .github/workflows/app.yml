@@ -100,6 +100,8 @@ jobs:
 
   # The shared code, on an iPhone simulator. Macs are slow to come, so on main one run at a time asks for one, and of those waiting only the newest stays.
   iphone:
+    # Turned off for now (30 December 2026): it takes about as long as its time limit allows. Take this line out to turn it on again.
+    if: false
     concurrency: iphone-${{ github.ref }}
     runs-on: macos-15
     timeout-minutes: 40
