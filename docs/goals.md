@@ -2,7 +2,7 @@
 
 Written by [`GoalsTest`](../core/src/jvmTest/kotlin/app/guftagu/GoalsTest.kt) from the content itself. Don't edit it: change the content, then run `GOALS_WRITE=1 gradle :core:jvmTest --tests app.guftagu.GoalsTest --rerun`. The tests fail while it is out of date.
 
-**2 of 20 goals met.**
+**3 of 20 goals met.**
 
 ## Listening at each level
 
@@ -10,8 +10,8 @@ Real people only, each recording or video counted once, at the level the app giv
 
 | Level | Goal, hours | Have | Short | Days at 10 min | Videos | Books | In the app | Packs | Urdu | Hindi | Either | Met |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 100 | 8.3 | 91.7 | 49 | 8.3 | 0.0 | 0.0 | 0.0 | 1.3 | 7.0 | 0.0 | ❌ |
-| 2 | 150 | 10.2 | 139.8 | 61 | 8.3 | 0.1 | 0.0 | 1.8 | 1.1 | 8.1 | 1.0 | ❌ |
+| 1 | 100 | 8.4 | 91.6 | 50 | 8.4 | 0.0 | 0.0 | 0.0 | 1.3 | 7.1 | 0.0 | ❌ |
+| 2 | 150 | 13.2 | 136.8 | 79 | 11.3 | 0.1 | 0.0 | 1.8 | 1.1 | 11.1 | 1.0 | ❌ |
 | 3 | 250 | 20.9 | 229.1 | 125 | 19.3 | 0.0 | 0.0 | 1.6 | 2.1 | 17.8 | 1.0 | ❌ |
 | 4 | 500 | 7.1 | 492.9 | 42 | 0.0 | 0.0 | 0.1 | 7.0 | 2.1 | 0.5 | 4.5 | ❌ |
 | 5 | 500 | 29.2 | 470.8 | 175 | 0.0 | 0.0 | 0.1 | 29.1 | 3.7 | 11.6 | 13.8 | ❌ |
@@ -20,7 +20,7 @@ Real people only, each recording or video counted once, at the level the app giv
 
 | Goal | Target | Have | Met |
 |---|---|---|---|
-| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 18.5 h | ❌ |
+| Enough to hear before level 2 (levels 1 and 2 together) | 20 h | 21.6 h | ✅ |
 | Picture book reading that works offline (levels 1 and 2) | 15 min | 9.5 min | ❌ |
 
 ## Each unit of the course
