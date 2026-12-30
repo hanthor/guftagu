@@ -58,7 +58,8 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false,
                 /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
                 /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "",
-                /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null) {
+                /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null,
+                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList()) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */

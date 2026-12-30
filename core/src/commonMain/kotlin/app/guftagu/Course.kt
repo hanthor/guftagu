@@ -100,6 +100,14 @@ object Course {
         return (listOf(first) + set(all, aim, done, store.day(), 3)).filter { "clip:${it.id}" !in store.finished && it.id !in twins && (it.id == first.id || !Cuts.same(it, first)) }.distinctBy { it.id }.take(3)
     }
 
+    /** Up to three of [all] new to the learner, for a language with no course. */
+    fun unheard(all: List<Clip>, aim: Aim, store: Store): List<Clip> {
+        val twins = Cuts.heard(all, store.past())
+        val out = mutableListOf<Clip>()
+        for (c in next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in store.finished && it.id !in twins }, aim)) if (out.size < 3 && out.none { Cuts.same(it, c) }) out += c
+        return out
+    }
+
     /** The theme for recordings that no unit covers. */
     const val OTHER = "other"
     /** The theme [clip] is listed under. */

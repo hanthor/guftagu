@@ -40,6 +40,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                     clips[p[0]] = named.on(c).also { it.needed = p[1].substringBefore("/").toInt() }; p[1].split("/").let { if (it.size == 3) content.pace[p[0]] = Pace(it[1].toFloat(), it[2].toInt()) }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
             }
         }
+        Cuts.link(clips.values).forEach { clips[it.id] = it }
     }
 
     // ---- What the learner has chosen, and the words on screen.
@@ -471,7 +472,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val others = HashMap<String, List<Clip>>()
     /** Takes in the text of many. */
     fun texts(text: String) = take(Content.clips(text))
-    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi)); searches.clear() } }
+    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi, cutInto = was.cutInto)); searches.clear() } }
 
     /** A recording to practise with. Its questions come in order, their answers shuffled. */
     fun open(id: String): dynamic {
