@@ -65,6 +65,26 @@ class WebPlay internal constructor(private val store: Store, private val content
             "finish" to { if (players == 1) store.finish(Refresh.KEY) else { store.finish("${Refresh.KEY}:${Refresh.TWO}"); store.finish(TOGETHER) } })
     }
 
+    // ---- Question words, by ear and then asked. Both need questions.txt.
+    private fun AskTile.data(): dynamic = json("ask" to ask.ordinal, "pic" to picture, "small" to small)
+    /** A round of question words by ear: step() is what is said and shown, or null at the end. */
+    fun questions(seed: Int): dynamic {
+        val run = QuestionRun(seed)
+        return json("total" to run.total, "right" to { run.right }, "progress" to { run.progress }, "hard" to { run.hard.data { Questions.words.getValue(it).data() } },
+            "step" to { run.step?.let { s -> json("showing" to s.showing, "telling" to run.telling, "ask" to s.ask.ordinal, "say" to s.say.data { it.data() }, "tiles" to s.tiles.data { it.data() }) } },
+            "tap" to { ask: Int -> run.tap(Ask.entries[ask]) }, "goOn" to { run.goOn() }, "keep" to { run.keep(store, content.common, Ladder.aim(content, library(), store).words) })
+    }
+    /** The game in which the learner asks, and with [guided] somebody beside them answers. */
+    fun askGame(seed: Int, guided: Boolean): dynamic {
+        val g = AskGame(seed, guided)
+        return json("rounds" to AskGame.ROUNDS, "progress" to { g.progress }, "counts" to { g.counts.toTypedArray() }, "all" to Ask.entries.data { g.question(it).data() },
+            "step" to { if (g.over) null else json("open" to g.open, "found" to g.found, "pointed" to g.pointed, "out" to g.out.toTypedArray(), "cards" to g.cards.indices.toList().data { c -> g.tiles(c).data { it.data() } },
+                "asks" to g.asks.data { a -> json("ask" to a.ordinal, "word" to Questions.words.getValue(a).data(), "question" to g.question(a).data(), "done" to (a in g.asked)) },
+                "asked" to g.asked.asReversed().toList().data { a -> json("question" to g.question(a).data(), "answer" to g.answer(a).data()) }) },
+            "ask" to { a: Int -> g.ask(Ask.entries[a]); (if (guided) null else g.answer(Ask.entries[a])).let { json("question" to g.question(Ask.entries[a]).data(), "answer" to it?.data()) } },
+            "point" to { c: Int -> g.point(c) }, "say" to { yes: Boolean -> g.say(yes) }, "goOn" to { g.goOn() }, "keep" to { g.keep(store) })
+    }
+
     // ---- The short checks.
     /** Which level is next, when practice says someone may be ready for it: the first two are offered after enough listening, and the later ones are there to be tried. */
     fun offer(): dynamic { val s = PhaseEngine.status(content, library(), store, record = true); val n = s.current.number; val next = s.readyFor

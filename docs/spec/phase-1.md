@@ -226,10 +226,9 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 ### P1-21 · Asking questions
 - Must: who, what, where, when, whose, how many, how and why, by ear first.
 - Must: a game in which the learner does the asking.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: app/src/main/assets/languages/ur/structured_input.txt#question_words
-- Gap: Eight questions to understand, none to ask.
+- Have: core/src/commonMain/kotlin/app/guftagu/Questions.kt#class AskGame, core/src/texts/questions.txt, core/src/commonTest/kotlin/app/guftagu/QuestionsTest.kt#allEightAreHeardOneAtATime, core/src/commonTest/kotlin/app/guftagu/QuestionsTest.kt#noOneAnswerFindsTheJourney, ui/src/commonMain/kotlin/app/guftagu/QuestionsScreen.kt, web/test/questions.test.mjs, app/src/main/assets/languages/ur/structured_input.txt#question_words
 - Source: Phase 1 guide, meetings 23 and 24
 
 ### P1-22 · Days, dates, clock and weather
