@@ -25,7 +25,7 @@ class NotifyIosTest {
     }
 
     @Test fun neverAsksForWhatTheAppDoesNotSend() {
-        store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }; store.finish("talk:mehmaan")
+        store.update { it.copy(nudges = Nudges(message = true)) }; store.finish("talk:mehmaan")
         notify.mayAsk(); assertEquals(0, phone.asked)
     }
 

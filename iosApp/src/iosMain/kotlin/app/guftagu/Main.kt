@@ -78,7 +78,7 @@ private object Plans {
     /** Draws the lines of phrase cards. Made when the first one is needed. */
     val pictures by lazy { PhrasePicture(bundled("noto_nastaliq.ttf")) }
     /** Only the kinds the app can handle when they are tapped. */
-    private val reminders = Reminders(language.content, store, language.words, kinds = Nudge.ON_IPHONE)
+    private val reminders = Reminders(language.content, store, language.words, picture = { pictures.attachment(it) }, kinds = Nudge.ON_IPHONE)
     /** A few seconds' wait lets all that a practice changes, or a run of taps on a setting, be planned once. */
     val replans = Replans(store, { reminders.replan() }) { block -> dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3_000_000_000L), dispatch_get_main_queue()) { block() } }
 }

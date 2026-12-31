@@ -30,8 +30,9 @@ class NotifyAskTest {
     @Test fun kindsThePhoneDoesNotSendAskNothing() {
         store.finish("talk:mehmaan")
         fun onIPhone() = NotifyAsk.of(store, Allowed.UNASKED, Nudge.ON_IPHONE)
-        choose(Nudges(phrases = 2, message = true)); assertEquals(NotifyAsk.WAIT, onIPhone(), "a restored Android backup")
-        choose(Nudges(weekly = true, phrases = 2)); assertEquals(NotifyAsk.NOW, onIPhone())
+        choose(Nudges(message = true)); assertEquals(NotifyAsk.WAIT, onIPhone(), "a restored Android backup")
+        choose(Nudges(phrases = 2, message = true)); assertEquals(NotifyAsk.NOW, onIPhone())
+        choose(Nudges(weekly = true, message = true)); assertEquals(NotifyAsk.NOW, onIPhone())
     }
 
     @Test fun neverAsksAgainOnceAnswered() {
