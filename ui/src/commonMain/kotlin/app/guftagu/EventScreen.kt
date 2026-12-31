@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
-private fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibrary.stories, storyRecorder.available)
+internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibrary.stories, storyRecorder.available)
 
 @Composable fun EventsEntry(env: Env, open: (String) -> Unit) {
     val all = Events.all(env.content)
@@ -57,17 +57,19 @@ private fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibrar
     val there = env.privateLibrary.story(run.story) != null
     val go: (@Composable ColumnScope.() -> Unit)? = if (next == null) null else { { Primary(next.label) { open("${Events.STEP}:${g.id}:${next.ordinal}") } } }
     Page(env.gist(g.line), env, bottom = go) {
-        Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
-        FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr("I've done this myself")) })
-        if (!run.lived) Quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")
-        EventStep.entries.forEach { st ->
+        val kind = g.list ?: ListKind.EVENTS
+        if (!Lists.own(g.id)) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
+        s.ideas[g.id]?.play?.takeIf { it.isNotEmpty() }?.let { play -> OutlinedButton({ open("${RolePlay.KIND}:$play") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Act it out with the cards first")) } }
+        if (kind == ListKind.EVENTS) FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr("I've done this myself")) })
+        if (kind == ListKind.EVENTS && !run.lived) Quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")
+        EventStep.entries.filter { it >= kind.first }.forEach { st ->
             val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size)
             // Without a recording there's nothing to go back to in the steps that work on it.
             val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
             Panel(onClick = if (st == next || over && !empty) ({ open("${Events.STEP}:${g.id}:${st.ordinal}") }) else null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${st.ordinal + 1}", Modifier.padding(end = 16.dp), style = MaterialTheme.typography.titleLarge, color = if (st == next) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                    Column(Modifier.weight(1f)) { Text(tr(st.label), style = MaterialTheme.typography.titleMedium); Quiet(st.sub) }
+                    Text("${st.ordinal - kind.first.ordinal + 1}", Modifier.padding(end = 16.dp), style = MaterialTheme.typography.titleLarge, color = if (st == next) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Column(Modifier.weight(1f)) { Text(tr(st.label), style = MaterialTheme.typography.titleMedium); Quiet(if (kind == ListKind.SITUATIONS && st == EventStep.RECORD) "Act it out together, from beginning to end." else if (kind != ListKind.EVENTS && st == EventStep.TELL) "Now you tell all of it." else st.sub) }
                     if (over && !empty) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
                 }
             }
@@ -109,7 +111,7 @@ private fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibrar
     }
 }
 
-@Composable private fun AddField(label: String, tag: String, most: Int = Events.LETTERS, add: (String) -> Unit) {
+@Composable internal fun AddField(label: String, tag: String, most: Int = Events.LETTERS, add: (String) -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(text, { text = it.take(most) }, Modifier.weight(1f).testTag(tag), textStyle = freeText(), label = { Text(tr(label)) }, singleLine = true)
@@ -142,7 +144,7 @@ private fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibrar
     var at by rememberSaveable { mutableIntStateOf(cues.size) }
     Page(EventStep.EXPAND.label, env, bottom = { Primary("Nothing is missing now", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
         Quiet("Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps.")
-        OneOf(env, g.questions + Events.BETWEEN)
+        OneOf(env, if (g.list == null) g.questions + Events.BETWEEN else g.questions)
         for (i in 0..cues.size) {
             if (cues.size < Events.MOST) {
                 if (at.coerceAtMost(cues.size) == i) key("add") { AddField("A step that was missing", "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, i, t)) }; at = i + 1 } }
@@ -193,10 +195,10 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         if (!recorder.available) Quiet("Recording isn't available on this device.")
         if (recorder.recording) {
             Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleLarge)
-            Quiet("Tap Next step as your helper goes on to it. Then you can listen a piece at a time.")
+            if (run.cues.size > 1) Quiet("Tap Next step as your helper goes on to it. Then you can listen a piece at a time.")
         } else {
-            Say(env, Events.TELL_ALL)
-            Quiet("Let your helper tell it once without recording. Then record it. You may help them remember what comes next.")
+            Say(env, Lists.whole(g.list ?: ListKind.EVENTS))
+            Quiet(if (g.list == ListKind.SITUATIONS) "Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it." else "Let your helper tell it once without recording. Then record it. You may help them remember what comes next.")
         }
         problem?.let { Quiet(it) }
         if (preview != null && !recorder.recording) {

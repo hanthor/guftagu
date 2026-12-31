@@ -7,11 +7,11 @@
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 7 | 12 | 8 |
 | [Phase 2](phase-2.md) | 6 | 7 | 1 |
-| [Phase 3](phase-3.md) | 5 | 9 | 4 |
+| [Phase 3](phase-3.md) | 6 | 9 | 3 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **34** | **52** | **20** |
+| **All** | **35** | **52** | **19** |
 
 ## What can start now
 
@@ -23,10 +23,10 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
-1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
 1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
 1. [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) (1 waits for it)
 1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
+1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 
 ### Writing and drawing
 
@@ -115,7 +115,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) | partial | code | Works with written dialogues and with an AI partner; no open version for two people. |
 | [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
-| [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |
 | [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) | partial | code | Notes after a talk exist; ideas for meeting people don't. |
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |

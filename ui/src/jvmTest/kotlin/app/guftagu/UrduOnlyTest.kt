@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, "roles", "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, "roles", "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             c.dialogues.forEach { add("talk:${it.id}") }
             c.allStories.forEach { add("story:${it.id}") }
@@ -262,6 +262,16 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             store.event(id) { EventRun(true, listOf("ایک", "دو", "تین"), listOf("نیا"), "private_1", st.ordinal) }
             go("interview:$id"); look("event $st"); go("${Events.STEP}:$id:${st.ordinal}"); look("step $st")
         }
+    }
+
+    @Test fun `the lists to draw on`() = walk {
+        welcomed(); voice = true
+        for (k in ListKind.entries) {
+            val i = Lists.idea(k, "میلہ", 1L, store.ideas.values)!!; store.list(i)
+            go("${Lists.PAGE}:${k.wire}"); look("list ${k.wire}"); go("${Events.STEP}:${i.id}"); look("steps ${k.wire}")
+            for (st in EventStep.entries.filter { it >= k.first }) { store.event(i.id) { EventRun(cues = listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("${k.wire} $st") }
+        }
+        store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
     }
 
     /** As after a backup, or a choice made before No English was turned on. */

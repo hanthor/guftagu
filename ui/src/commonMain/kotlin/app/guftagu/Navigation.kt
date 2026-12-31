@@ -167,7 +167,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "interviews" -> InterviewsListScreen(env, go)
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
                     Events.PAGE -> EventsScreen(env, go)
-                    Events.STEP -> Events.all(env.content).find { it.id == arg.substringBefore(':') }?.let { g -> EventStepScreen(env, g, EventStep.entries[arg.substringAfter(':', "0").toInt()], go) } ?: EventsScreen(env, go)
+                    Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
