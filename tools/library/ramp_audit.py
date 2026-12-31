@@ -99,7 +99,7 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'built',
-        'built_in': 'structured_input.txt (22 sets, 176 items, 157 vector scenes), StructuredInputScreen, Web /si',
+        'built_in': 'structured_input.txt (27 sets, 216 items, 189 vector scenes), StructuredInputScreen, Web /si',
         'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {

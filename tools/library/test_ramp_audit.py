@@ -48,6 +48,7 @@ def test_subphase_and_mode_matrices():
     assert data['by_subphase']['3B']['watch'] == 112
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
+    assert data['by_subphase']['1A']['structured_input'] == 5
     assert data['by_subphase']['1B']['structured_input'] == 20
     assert data['by_subphase']['2A']['structured_input'] == 2
     assert data['by_subphase']['2A']['strips'] == 12
@@ -78,7 +79,7 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['phonemic_acuity']['status'] == 'built'
     assert by_id['phonemic_acuity']['item_count'] == 6
     assert by_id['photos_pronouns_si']['status'] == 'built'
-    assert by_id['photos_pronouns_si']['item_count'] == 22
+    assert by_id['photos_pronouns_si']['item_count'] == 27
     assert by_id['barrier_info_gap']['status'] == 'built'
     assert by_id['bridge_stories_3a']['status'] == 'built'
     assert by_id['bridge_stories_3a']['item_count'] == 8
@@ -176,7 +177,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 384
+    assert md['entries'] == 389
     assert md['stories_total'] == 47
     assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']

@@ -18,7 +18,8 @@ enum class SiCategory(val wire: String) {
     MUST("must"),
     BECAUSE("because"),
     ORDER("order"),
-    RELATIVE("relative");
+    RELATIVE("relative"),
+    POLITE("polite");
 
     companion object {
         fun of(raw: String): SiCategory =

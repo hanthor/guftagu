@@ -6,13 +6,13 @@ class StructuredInputTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun setsHaveEightValidItemsAndDistinctArtKeys() {
-        assertEquals(22, content.structuredInput.size)
-        assertEquals(176, content.structuredInput.sumOf { it.items.size })
+        assertEquals(27, content.structuredInput.size)
+        assertEquals(216, content.structuredInput.sumOf { it.items.size })
         val artKeys = content.art.pictures.keys
         content.structuredInput.forEach { set ->
             assertEquals(8, set.items.size, set.id)
             assertTrue(set.title.isNotBlank() && set.sub.isNotBlank(), set.id)
-            assertEquals(0..4, set.register, set.id)
+            assertEquals(when (set.id) { "hello_namaste" -> 0..2; "hello_salaam" -> 2..4; else -> 0..4 }, set.register, set.id)
             assertTrue(set.phase in 1..2, set.id)
             set.items.forEach { item ->
                 listOf(item.line.ur, item.line.hi, item.line.ro, item.line.en).forEach { col ->
@@ -69,6 +69,45 @@ class StructuredInputTest {
                 assertTrue(right.containsAll(item.distractors), "${set.id}: ${item.target} has a picture that is never right")
             }
         }
+    }
+
+    private val polite get() = content.structuredInput.filter { it.category == SiCategory.POLITE }
+
+    /** P1-11: every politeness picture is right in one round of its set and wrong in another, so nothing but the words gives it away. */
+    @Test fun politenessComesFirstAndEveryPictureIsRightOnceAndWrongElsewhere() {
+        assertEquals(listOf("hello_namaste", "hello_salaam", "thanks_sorry", "which_you", "polite_offers"), polite.map { it.id })
+        assertEquals(polite, content.structuredInput.take(5), "politeness belongs to the first days")
+        polite.forEach { set ->
+            assertEquals(1, Curriculum.siPhase(set, content.metadata), set.id)
+            val right = set.items.map { it.target }
+            assertEquals(8, right.toSet().size, set.id)
+            assertEquals(right.toSet(), set.items.flatMap { it.distractors }.toSet(), set.id)
+        }
+        val heard = polite.flatMap { set -> set.items.map { it.line.hi } }
+        listOf("नमस्ते", "अस्सलाम अलैकुम", "ख़ुदा हाफ़िज़", "फिर मिलेंगे", "शुक्रिया", "माफ़ कीजिए", "कोई बात नहीं", "रास्ता दीजिए").forEach { word -> assertTrue(heard.any { word in it }, word) }
+    }
+
+    /** Both greetings suit a learner in the middle; nobody at either end is offered the other one's. */
+    @Test fun everyLearnerIsOfferedAGreetingThatSuitsThem() {
+        fun greetings(spectrum: Int) = polite.filter { it.id.startsWith("hello_") && spectrum in Curriculum.siRegister(it, content.metadata) }.map { it.id }
+        assertEquals(listOf("hello_namaste"), greetings(0))
+        assertEquals(listOf("hello_namaste", "hello_salaam"), greetings(2))
+        assertEquals(listOf("hello_salaam"), greetings(4))
+    }
+
+    /** A friend may be called "tu" and a child "tum", so the two never stand in one round unless the question is about something else. */
+    @Test fun theWordForYouFitsOnlyOnePicture() {
+        val set = polite.first { it.id == "which_you" }
+        val friends = setOf("pl_you_friend_m", "pl_you_friend_f", "pl_you_friend_pair"); val children = setOf("pl_you_boy", "pl_you_girl")
+        set.items.forEach { item ->
+            val word = item.line.hi.substringBefore(' ')
+            assertEquals(when (item.target) { in friends -> "तुम"; in children -> "तू"; else -> "आप" }, word, item.target)
+            if (item.target in friends) assertTrue(item.distractors.none { it in children }, item.target)
+            if (item.target in children) assertTrue(item.distractors.none { it in friends }, item.target)
+        }
+        assertEquals(setOf("आप", "तुम", "तू"), set.items.map { it.line.hi.substringBefore(' ') }.toSet())
+        // In the offers, each round has the same offer made to the other person.
+        polite.first { it.id == "polite_offers" }.items.forEach { item -> val offer = item.target.substringBeforeLast('_'); assertEquals(1, item.distractors.count { it.startsWith(offer) }, item.target) }
     }
 
     @Test fun sessionBuildsEightFourChoiceRoundsWithValidAnswerIndex() {
