@@ -38,7 +38,7 @@ class WebOwnTest {
 
     @Test fun aLongStoryGoesOnWhereItStopped() {
         val o = own(); val id = o.taleNew("parts", " My school days ", "", 5.0); assertEquals("TELL", o.tale(id).step)
-        o.taleNote(id, "the first day"); o.taleTold(id); assertEquals("HELPER", o.tale(id).step)
+        o.taleNote(id, "the first day"); o.taleTold(id); assertEquals("RECORD", o.tale(id).step)
         o.holds(arrayOf(row("private_1"))); o.taleKept(id, "private_1"); assertEquals("CLEAR", o.tale(id).step); o.taleClear(id); assertTrue(o.tale(id).goesOn as Boolean)
         o.taleOn(id); assertEquals("the first day", o.tale(id).stopped); assertEquals("private_1", o.tale(id).before.id); assertEquals(2, (own().tale(id).parts as Array<*>).size, "another visit goes on with it")
         o.untale(id); assertNull(o.tale(id)); assertEquals("", o.taleNew("parts", " ", "", 6.0)); assertNull(o.taleKind("nothing"))
