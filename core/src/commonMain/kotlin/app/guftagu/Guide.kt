@@ -92,7 +92,7 @@ object Guide {
             Act.LIFE -> store.told.values.any { it.day == today && it.round == i.key.substringAfter(':') }
             Act.TELL -> store.told.values.any { it.day == today && it.round == i.key.substringAfter(':') }
             Act.TOGETHER -> store.finished[TOGETHER] == today || store.finished.any { (k, d) -> d == today && k.startsWith("$TOGETHER:") }
-            Act.ASK -> store.talks.values.any { it.day == today }
+            Act.ASK -> store.asked(today)
             // Any new recording will do, if they went and found their own.
             Act.HEAR -> store.finished[i.key] == today || store.finished.any { (k, d) -> d == today && k.startsWith("clip:") && store.offer?.items.orEmpty().none { it.key == k } }
             else -> store.finished[i.key] == today
@@ -227,7 +227,7 @@ object Guide {
                 "deva", "script" -> Act.READ; else -> null
             }
         } + (if (l.reviews > 0) listOf(Act.RECALL) else emptyList()) +
-            (if (store.talks.values.any { it.day == d }) listOf(Act.ASK) else emptyList()) +
+            (if (store.asked(d)) listOf(Act.ASK) else emptyList()) +
             store.told.values.filter { it.day == d }.mapNotNull {
                 when {
                     it.first > 0 || Retellings.asked(it.round) != null -> Act.RETELL
