@@ -10,8 +10,8 @@ import kotlin.test.assertTrue
 class Wave7ATest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun lifePromptsAssetHasTwelvePromptsAcrossAllModes() {
-        assertEquals(12, content.lifePrompts.size)
+    @Test fun lifePromptsAssetHasPromptsAcrossAllModes() {
+        assertEquals(13, content.lifePrompts.size)
         val modes = content.lifePrompts.map { it.mode }.toSet()
         assertEquals(setOf(SketchMode.LIVE, SketchMode.FRAMES, SketchMode.MAP), modes)
         content.lifePrompts.forEach { p ->

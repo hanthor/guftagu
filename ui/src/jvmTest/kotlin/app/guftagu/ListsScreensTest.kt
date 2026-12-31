@@ -61,7 +61,7 @@ class ListsScreensTest {
     @Test fun aPlaceFromTheListToToldBack() {
         val tape = Tape(true); open(tape)
         tap("Places we both know"); write("idea", "The bus stand"); val id = store.ideas.keys.single(); marks(false, false, false); ui.onNodeWithText("This is next").assertExists()
-        tap("The bus stand"); tap("List the steps"); listOf("gate", "tea stall", "buses").forEach { write("cue", it) }; tap("That's the short version")
+        tap("The bus stand"); tap("Name what's there"); listOf("gate", "tea stall", "buses").forEach { write("cue", it) }; tap("That's the short version")
         tap("Fill in the gaps"); tap("Nothing is missing now")
         tap("Record it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording")
         asked = Lists.PAGE; ui.waitForIdle(); ui.onNodeWithText("The bus stand").assertExists(); marks(true, false, false)

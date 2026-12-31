@@ -4,4 +4,4 @@ package app.guftagu
 @OptIn(ExperimentalStdlibApi::class)
 @Suppress("DEPRECATION", "unused")
 @EagerInitialization
-private val texts = listOf("sittings.txt", "frames.txt").forEach { holdText(it, testFiles.getValue(it)) }
+private val texts = listOf("sittings.txt", "frames.txt", "alone.txt").forEach { holdText(it, testFiles.getValue(it)) }

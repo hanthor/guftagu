@@ -14,6 +14,31 @@ import androidx.compose.ui.unit.dp
     Entry("Meet new people", null, if (n == 0) tr("A few ideas at a time, for where you live") else tr("People you've met: %d", n), false, Pic(env, "welcome")) { open(Meeting.PAGE) }
 }
 
+/** Today's suggestion to find somebody to talk to: one idea about once a week, from [Meeting.FROM] on. An idea just tried stays until they leave the page. */
+@Composable internal fun MeetingCard(env: Env, open: (String) -> Unit) {
+    val s = env.store; val living = env.people.living
+    var tried by remember { mutableStateOf<String?>(null) }
+    if (tried == null && !Meeting.due(s)) return
+    if (living == null) { Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        Text(tr("Find people to talk to"), style = MaterialTheme.typography.titleMedium)
+        Quiet("From here on, people teach you most. Say where you live, and there's an idea for you each week.")
+        LivingChoice(env) {}
+        TextButton({ Meeting.later(null, s) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Not now")) }
+    }; return }
+    val idea = Meeting.suited(living, s).let { all -> all.find { it.id == tried } ?: all.first() }
+    Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+        Text(tr("Find people to talk to"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+        Text(env.gist(idea.todo), style = MaterialTheme.typography.titleMedium)
+        Quiet("You could say")
+        env.you(idea.say).let { Scripts(it, s.settings, big = false); Listen(env, it) }
+        if (tried == null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button({ Meeting.attempt(idea.id, s); tried = idea.id }) { Text(tr("I tried this")) }
+            TextButton({ env.speaker.stop(); Meeting.later(idea.id, s) }) { Text(tr("Not now")) }
+        } else { Quiet("You've tried this"); Button({ env.speaker.stop(); open("${Meeting.ONE}:0") }) { Text(tr("I met someone this way")) } }
+        TextButton({ env.speaker.stop(); open(Meeting.PAGE) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Other ideas")) }
+    }
+}
+
 /** A few ideas that suit where the learner lives, and the people they've met. */
 @Composable fun MeetingScreen(env: Env, open: (String) -> Unit) = Page("Meet new people", env, feedback = null) {
     val s = env.store; val people = env.people

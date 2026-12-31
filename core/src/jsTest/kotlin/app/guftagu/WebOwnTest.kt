@@ -86,4 +86,13 @@ class WebOwnTest {
         val again = o.told(9.0, "", -1, id); assertEquals(1, (o.telling(again).meant as Array<*>).size); o.sentencesHeard(id, 20.0); assertTrue(o.sentences(id).over as Boolean); o.sentencesAfresh(id); assertFalse(o.sentences(id).over as Boolean)
         o.sentenceNext(id, n, false); assertFalse(o.telling(id).ready as Boolean); o.unsentence(id, n); assertEquals(2, o.sounds().size); assertNull(o.sentences(99))
     }
+
+    @Test fun aTalkKnowsWhatItIsAboutAndTheStoriesInIt() {
+        val o = own(); fun talk(n: String, of: String, made: Double): dynamic { val r = row(n).asDynamic(); r.createdAt = made; r.talk = json("of" to of, "stories" to emptyArray<Any?>(), "open" to -1.0); return r }
+        o.holds(arrayOf(row("private_1"), talk("private_2", "private_1", 2.0), talk("private_3", "private_2", 3.0))); assertNull(o.discussed("private_1")); assertNull(o.discuss("private_9"))
+        assertEquals("Talk: private_1", o.discuss("private_1").name); assertEquals(1, o.talks("private_1").size); assertEquals(listOf("private_2", "private_3"), o.talksWith("private_1").toList(), "the talk about the talk has pieces of it too")
+        var t = o.discussed("private_2").talk; t = o.marked(t, "begin", 20.0, 0, ""); assertEquals(15f, t.open); t = o.marked(t, "end", 60.0, 0, ""); t = o.marked(t, "name", 0.0, 0, "The flood")
+        val r = row("private_2").asDynamic(); r.talk = t; o.holds(arrayOf(r)); val d = o.discussed("private_2"); assertNull(d.of, "what it was about is deleted, and it can still be heard"); assertEquals("The flood", d.stories[0].label); assertEquals("0:45", d.stories[0].long)
+        assertEquals(0, (o.marked(t, "drop", 0.0, 0, "").stories as Array<*>).size)
+    }
 }

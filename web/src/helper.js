@@ -12,9 +12,9 @@ export default function pages(kit, bits) {
   const say = line => h('div', { class: 'panel soft' }, scripts(line), speak(line)), trouble = () => h('p', { class: 'hide', role: 'alert' })
   const warn = (box, text) => { box.textContent = tr(text); box.classList.remove('hide') }
   /** One question at a time, so that the page stays short. */
-  function oneOf(lines) {
+  function oneOf(lines, another = tr('Another question')) {
     const box = h('div', { class: 'panel soft' }); let n = 0
-    const draw = () => box.replaceChildren(...[scripts(lines[n % lines.length]), speak(lines[n % lines.length]), lines.length > 1 && button(tr('Another question'), () => { hush(); n++; draw() })].filter(Boolean)); if (lines.length) draw()
+    const draw = () => box.replaceChildren(...[scripts(lines[n % lines.length]), speak(lines[n % lines.length]), lines.length > 1 && button(another, () => { hush(); n++; draw() })].filter(Boolean)); if (lines.length) draw()
     return lines.length > 0 && box
   }
   /** A place to write one thing and add it. */
@@ -130,41 +130,50 @@ export default function pages(kit, bits) {
       own().events().filter(a => a.all.length).map(a => [h('h2', {}, a.label), marking ? h('div', { class: 'row' }, a.all.map(e => { const c = chip(e.name, e.lived, () => { e.lived = !e.lived; own().lived(e.id, e.lived); c.setAttribute('aria-pressed', e.lived) }); return c })) : list(a.all.map(e => entry(`/events?n=${e.id}`, e.name, e.sub, e.done)))]))
     draw()
   }
+  /** Places and things the two of them both know. They go through the same steps. */
+  async function known() {
+    const mine = location.href; await Promise.all([hold(), loadGuides()]); if (mine !== location.href) return
+    const k = own().known()
+    page({ title: tr('Places and things we both know'), back: '/practise/together' }, quiet("Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your helper says about it."),
+      k.spots.map(s => [h('h2', {}, s.label), list(s.all.map(e => entry(`/events?n=${e.id}`, e.name, e.sub, e.done, e.pic)))]),
+      h('h2', {}, tr('Somewhere or something else')), quiet('Put a place or a thing of your own on your lists, and go through it in the same way.'), k.lists.map(l => link(l.label, `/lists?kind=${l.id}`, 'edge')))
+  }
   async function event(id) {
     const mine = location.href, rows = await hold(); if (mine !== location.href) return
     const e = own().event(id); if (!e) return lost()
-    const back = id.startsWith('own-') || id.startsWith('play-') ? `/lists?kind=${e.list}` : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
+    const back = id.startsWith('own-') || id.startsWith('play-') ? `/lists?kind=${e.list}` : e.known ? '/known' : '/events', [time, to] = timed(), over = step => { own().eventOver(id, step); to(() => event(id)) }; kit.leave(time)
     const open = step => step === 'TELL' ? go(`/tell?q=${encodeURIComponent(e.round)}`) : to(WAYS[step])
     /** The steps, in a box that is drawn again whenever one changes. */
     const cues = (box, draw, off = true) => box.replaceChildren(...own().event(id).cues.map((c, i) => cue(i + 1, c, off && (() => { own().uncue(id, i); draw() }))))
+    const named = step => e.steps.find(s => s.id === step).label, doing = () => e.doings.length > 0 && [h('h3', {}, tr('One of you says it, the other does it')), oneOf(e.doings, tr('Something else to do'))]
     const WAYS = {
       LIST() {
-        const box = h('div', { class: 'part' }), on = button(tr("That's the short version"), () => over('LIST'), 'main'), few = quiet('At least %d steps.', e.fewest), draw = () => { cues(box, draw); const { enough } = own().event(id); on.disabled = !enough; few.classList.toggle('hide', enough) }; draw()
-        page({ title: tr('List the steps'), back, bottom: on }, h('div', { class: 'look panel soft' }, scripts(e.ask, { big: true }), speak(e.ask)), quiet('For each step your helper tells, put down a word or two that will remind them of it, in any script.'), box, adding(tr('The next step'), e.most, t => { own().cue(id, 999, t); draw() }), few)
+        const box = h('div', { class: 'part' }), on = button(tr("That's the short version"), () => over('LIST'), 'main'), few = h('p', { class: 'quiet' }, e.says.fewest), draw = () => { cues(box, draw); const { enough } = own().event(id); on.disabled = !enough; few.classList.toggle('hide', enough) }; draw()
+        page({ title: named('LIST'), back, bottom: on }, h('div', { class: 'look panel soft' }, scripts(e.ask, { big: true }), speak(e.ask)), h('p', { class: 'quiet' }, e.says.put), box, adding(e.says.next, e.most, t => { own().cue(id, 999, t); draw() }), few)
       },
       EXPAND() {
         const box = h('div', { class: 'part' }), on = button(tr('Nothing is missing now'), () => over('EXPAND'), 'main'); let where = e.cues.length
         const draw = focus => {
           const { cues, full, enough } = own().event(id), all = []; on.disabled = !enough
           for (let i = 0; i <= cues.length; i++) {
-            if (!full) all.push(Math.min(where, cues.length) === i ? adding(tr('A step that was missing'), e.most, t => { own().cue(id, i, t); where = i + 1; draw(true) }) : button('+ ' + tr('Add a step here'), () => { where = i; draw(true) }, 'start'))
+            if (!full) all.push(Math.min(where, cues.length) === i ? adding(e.says.missing, e.most, t => { own().cue(id, i, t); where = i + 1; draw(true) }) : button('+ ' + e.says.here, () => { where = i; draw(true) }, 'start'))
             if (i < cues.length) all.push(cue(i + 1, cues[i], () => { own().uncue(id, i); if (where > i) where--; draw() }))
           }
           box.replaceChildren(...all); if (focus) box.querySelector('input')?.focus()
         }; draw()
-        page({ title: tr('Fill in the gaps'), back, bottom: on }, quiet('Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps.'), h('div', { class: 'look' }, oneOf(e.between)), box)
+        page({ title: named('EXPAND'), back, bottom: on }, h('p', { class: 'quiet' }, e.says.gaps), h('div', { class: 'look part' }, doing(), oneOf(e.between)), box)
       },
       RECORD() {
         const { cues } = own().event(id)
-        recording({ title: tr('Record it'), back, called: e.called, ask: e.whole, cues, apart: 'event', how: e.acted ? tr('Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it.') : tr('Let your helper tell it once without recording. Then record it. You may help them remember what comes next.'),
+        recording({ title: tr('Record it'), back, called: e.called, ask: e.whole, cues, apart: 'event', how: e.says.record, more: doing(),
           keep: s => { if (s) { own().eventKept(id, s); to(() => event(id)) } else go(`/tell?q=${encodeURIComponent(e.round)}`) } })
       },
       CLEAR() { clearing({ back, id, row: rows.get(e.story.id), cues: e.cues, how: "Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear.", ask: own().unclear(), over: () => over('CLEAR') }) },
       WORDS() { wording({ back, id, story: e.story.id, rows, over: () => over('WORDS') }) },
     }
     page({ title: e.name, back, bottom: e.next && button(e.nextLabel, () => open(e.next), 'main') }, !e.own && h('div', { class: 'panel soft' }, scripts(e.line), speak(e.line)), e.play && link(tr('Act it out with the cards first'), `/role/${e.play}`, 'edge'),
-      e.events && [h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: e.lived, onchange: x => own().lived(id, x.target.checked) }), h('b', {}, tr("I've done this myself"))), !e.lived && quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")],
-      e.steps.map(s => h('button', { type: 'button', class: 'pick', disabled: !s.open, 'data-step': s.id, 'aria-current': s.id === e.next ? 'step' : null, onclick: () => open(s.id) }, h('b', {}, `${s.n}. ${s.label}`), h('span', {}, s.sub), s.over && h('span', { class: 'fit' }, tr('Done')))), !e.shelved && quiet('You can stop after any step and go on another day.'))
+      (e.events || e.known) && [h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: e.lived, onchange: x => { own().lived(id, x.target.checked); x.target.closest('label').nextElementSibling.classList.toggle('hide', x.target.checked) } }), h('b', {}, e.livedLabel)), h('p', { class: 'quiet' + (e.lived ? ' hide' : '') }, e.notYet)],
+      e.steps.map(s => h('button', { type: 'button', class: 'pick', disabled: !s.open, 'data-step': s.id, 'aria-current': s.id === e.next ? 'step' : null, onclick: () => open(s.id) }, h('b', {}, `${s.n}. ${s.label}`), h('span', {}, s.sub), s.over && h('span', { class: 'fit' }, tr('Done')))), e.map && link(tr('Draw a map of it together'), `/sketches?q=${e.map}`, 'edge'), !e.shelved && quiet('You can stop after any step and go on another day.'))
   }
 
   // ---- Lists to choose from.
@@ -178,10 +187,10 @@ export default function pages(kit, bits) {
   }
   function one(kind) {
     const a = own().list(kind), draw = () => one(kind); if (!a) return lost()
-    page({ title: a.label, back: '/lists' }, quiet_(a.sub), adding(a.hint, a.most, t => { own().listAdd(kind, t, Date.now()); draw(); document.querySelector('.adding input')?.focus() }), a.events && link(tr('Choose from everyday events'), '/events', 'edge'),
+    page({ title: a.label, back: '/lists' }, quiet_(a.sub), adding(a.hint, a.most, t => { own().listAdd(kind, t, Date.now()); draw(); document.querySelector('.adding input')?.focus() }), a.events && link(tr('Choose from everyday events'), '/events', 'edge'), a.known && link(tr('Choose from places and things'), '/known', 'edge'),
       list(a.all.map(l => h('li', {}, h('div', { class: 'panel grow', 'data-idea': l.id }, h('a', { href: `/events?n=${l.id}`, dir: 'auto' }, h('b', {}, l.name)), marks(l),
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.'), tr('Remove'), () => { own().unlist(l.id); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
   }
-  return { tales, events, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
+  return { tales, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
 }
