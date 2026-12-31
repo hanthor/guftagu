@@ -2,11 +2,14 @@ package app.guftagu
 
 import kotlin.random.Random
 
-/** Three deterministic two-screen information-gap games for Phase 1B+. */
-enum class BarrierKind(val wire: String, val title: String, val sub: String) {
+/** Deterministic two-screen information-gap games for Phase 1B+. Those with a [scene] are made from halves.txt (see [Halves]). */
+enum class BarrierKind(val wire: String, val title: String, val sub: String, val scene: Boolean = false) {
     GRID16("grid16", "Sixteen pictures, secret path", "Describe four pictures in order without showing your screen"),
     BAZAAR("bazaar", "Two stalls in the bazaar", "Compare prices by talking and find the cheaper stall for four items"),
     TRAIN("train", "At the railway station", "Ask your partner for platforms and departure times"),
+    PLACE("place", "What goes where", "Say where four things go, in a room, a market or a town", scene = true),
+    DRAW("draw", "Draw what you hear", "One describes a drawing. The other draws it, and then puts it right", scene = true),
+    DIFFER("differ", "Find the three differences", "Two pictures that are nearly the same: find out by talking what differs", scene = true),
     ;
     companion object {
         fun of(wire: String): BarrierKind? = entries.find { it.wire == wire }
@@ -40,6 +43,9 @@ data class BarrierSlot(
     val choices: List<Pair<String, Line>>,
 )
 
+/** Something one side can see and tells the other. [label] is what it is about. */
+data class BarrierFact(val label: Line, val line: Line)
+
 data class BarrierBoard(
     val kind: BarrierKind,
     val seed: Int,
@@ -49,15 +55,45 @@ data class BarrierBoard(
     val slots: List<BarrierSlot>,
     val helperCue: Line,
     val learnerCue: Line,
+    /** The board of [BarrierKind.PLACE] and [BarrierKind.DIFFER], and what is on the drawing of [BarrierKind.DRAW]. */
+    val scene: HalfScene? = null,
+    val sheet: List<SheetPart> = emptyList(),
 ) {
     fun knowsSlot(role: BarrierRole, slotIndex: Int): Boolean = when (role) {
         BarrierRole.HELPER -> true
         BarrierRole.LEARNER -> false
-        BarrierRole.PEER_A -> slotIndex % 2 == 0
-        BarrierRole.PEER_B -> slotIndex % 2 == 1
+        // Neither of two players knows where the pictures differ until they have talked.
+        BarrierRole.PEER_A -> kind != BarrierKind.DIFFER && slotIndex % 2 == 0
+        BarrierRole.PEER_B -> kind != BarrierKind.DIFFER && slotIndex % 2 == 1
     }
 
     fun asksSlot(role: BarrierRole, slotIndex: Int): Boolean = !knowsSlot(role, slotIndex)
+
+    /** What [role] has to tell. Of two pictures that differ, that is all that is on their own. A learner with a helper only listens and asks. */
+    fun facts(role: BarrierRole): List<BarrierFact> =
+        if (kind == BarrierKind.DIFFER && scene != null) { if (role == BarrierRole.LEARNER) emptyList() else scene.board.places.map { BarrierFact(it.line, scene.line(scene.of(role), it)) } }
+        else slots.filter { knowsSlot(role, it.index) }.map { BarrierFact(it.label, it.detailLine) }
+
+    /** How many of [picks] are right. Which difference was found first doesn't matter. */
+    fun right(role: BarrierRole, picks: Map<Int, String>): Int { val asked = slots.filter { asksSlot(role, it.index) }
+        return if (kind == BarrierKind.DIFFER) asked.mapNotNull { picks[it.index] }.toSet().count { p -> asked.any { it.answer == p } } else asked.count { picks[it.index] == it.answer } }
+
+    /** The thing and the place that belong to a slot of [BarrierKind.PLACE]. */
+    fun thing(slotIndex: Int): Movable = scene!!.mine.entries.first { it.key.id == slots[slotIndex].answer }.value
+
+    /** What stands where on the board that [role] sees: what they know, and what they have put there. [whole] is how it should be. */
+    fun standing(role: BarrierRole, picks: Map<Int, String>, whole: Boolean = false): Map<Site, Movable> {
+        val s = scene ?: return emptyMap(); if (kind == BarrierKind.DIFFER) return s.of(role); if (whole) return s.mine
+        return slots.mapNotNull { sl -> val at = if (knowsSlot(role, sl.index)) sl.answer else picks[sl.index]; s.board.places.find { it.id == at }?.let { it to thing(sl.index) } }.toMap()
+    }
+
+    /** The drawing as far as [role] knows it, or the [whole] of it. */
+    fun drawing(role: BarrierRole, drawings: Drawings, whole: Boolean = false) =
+        ArtPicture(Drawings.colour("sky"), sheet.filterIndexed { i, _ -> whole || knowsSlot(role, i) }.flatMap { it.shapes(drawings) })
+
+    /** Marks the place [id] as different, or takes the mark away. With every difference marked, one has to go before another can come. Gives the slot and what is in it now, or null. */
+    fun mark(picks: Map<Int, String>, id: String): Pair<Int, String>? =
+        picks.entries.find { it.value == id && it.key < slots.size }?.let { it.key to "" } ?: slots.find { picks[it.index].isNullOrEmpty() }?.let { it.index to id }
 }
 
 /** Stateless URL fragment payload encoded into QR codes for zero-install browser helpers. */
@@ -115,13 +151,35 @@ object Barrier {
 
     fun effectiveSeed(seed: Int, round: Int): Int = ((seed and 0x7FFFFFFF) + round * 7919) and 0x7FFFFFFF
 
-    fun build(kind: BarrierKind, seed: Int, round: Int = 0): BarrierBoard {
+    /** Where the drawing that [role] makes is kept among the picks, as [SketchData] writes it. */
+    fun sheetOf(role: BarrierRole) = if (role == BarrierRole.PEER_B) 101 else 100
+    /** The games there are. Those with a scene need [halves]. */
+    fun kinds(halves: Halves) = BarrierKind.entries.filter { !it.scene || halves.ready }
+
+    fun build(kind: BarrierKind, seed: Int, round: Int = 0, halves: Halves = Halves.NONE): BarrierBoard {
         val eff = effectiveSeed(seed, round)
         val rng = Random(eff)
         val badgePair = Together.THINGS[eff % Together.THINGS.size]
         val badge = CheckBadge(round + 1, badgePair.first, badgePair.second)
 
+        require(!kind.scene || halves.ready) { "${kind.wire} needs halves.txt" }
+        val cues = if (kind.scene) halves.cues.getValue(kind.wire) else Line("", "", "", "") to Line("", "", "", "")
         return when (kind) {
+            BarrierKind.PLACE -> {
+                val scene = halves.arranged(eff, rng); val choices = scene.board.places.map { it.id to it.line }
+                BarrierBoard(kind, seed, round, badge, emptyList(), scene.mine.entries.mapIndexed { i, (p, t) -> BarrierSlot(i, t.line, null, p.id, p.line, scene.board.put(t, p), choices) },
+                    cues.first, cues.second, scene = scene)
+            }
+            BarrierKind.DRAW -> {
+                val sheet = halves.sheet(rng)
+                BarrierBoard(kind, seed, round, badge, emptyList(), sheet.mapIndexed { i, p -> BarrierSlot(i, p.name, null, "1", p.line, p.line, emptyList()) },
+                    cues.first, cues.second, sheet = sheet)
+            }
+            BarrierKind.DIFFER -> {
+                val scene = halves.differing(eff, rng); val b = scene.board
+                BarrierBoard(kind, seed, round, badge, emptyList(), b.places.filter { scene.mine[it] != scene.theirs[it] }.mapIndexed { i, p -> BarrierSlot(i, p.line, null, p.id, p.line, scene.line(scene.mine, p), b.places.map { it.id to it.line }) },
+                    cues.first, cues.second, scene = scene)
+            }
             BarrierKind.GRID16 -> {
                 val deck = Together.THINGS.shuffled(rng).take(16)
                 val pathIndices = deck.indices.shuffled(rng).take(4)

@@ -31,7 +31,7 @@ internal val Env.gathers get() = storyRecorder.available || phone.canImportAudio
     if (env.phone.canPair) {
         heading("From phone to phone")
         Quiet("Pair two phones once, and stories go straight from one to the other.")
-        Entry("Pair with a guide", null, tr("They send you stories from their own phone"), false, Pic(env, "calls")) { open("pair:learner") }
+        Entry("Pair with a nurturer", null, tr("They send you stories from their phone or computer"), false, Pic(env, "calls")) { open("pair:learner") }
         Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
     }
     if (env.privateLibrary.clips.isNotEmpty()) { heading("Personal recordings"); PersonalRecordings(env, open) }

@@ -27,7 +27,7 @@ test('things are put where the voice says, and stay there until they are moved',
       if (puts === 6) await p.shot('put-tray'); await place(p, at).click()
     } else if (now === 'Listen, and tap the right place' && !wrong) {
       wrong = true; await place(p, at === 1 ? 2 : 1).click()
-      assert.equal(await heading(p), 'Listen, then tap where it is'); assert.equal(await p.locator('.spot.marked').getAttribute('aria-label'), `Place ${at}`)
+      assert.equal(await heading(p), 'Listen, then tap where it is'); assert.equal(await p.locator('.spot.marked').getAttribute('aria-label'), `Place ${at}`); assert.ok((await p.locator('.spot.marked').boundingBox()).width < 60, 'a ring, not the whole board')
     } else await place(p, at).click()
   }
   assert.deepEqual(rings.slice(0, 3), [1, 2, 2], 'two places to begin with'); assert.ok(rings.every((n, i) => !i || n - rings[i - 1] <= 1), `one more at a time: ${rings}`)

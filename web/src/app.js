@@ -11,6 +11,8 @@ const root = document.getElementById('app'), reading = u => fetch(u).then(r => {
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
 const here = () => location.pathname
+// Pairing may reach addresses that no other page may (_headers), so it is loaded as a page of its own, and so is whatever comes after it.
+const paired = to => /^\/pair\/?(\?|$)/.test(to), PAIRED = paired(here())
 const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5) }
@@ -82,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +95,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|swaps|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|pair|told|topics|life|asking|askmore|sentences|tales|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -274,7 +276,8 @@ const PARTS = {
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')], ['/swaps', k('Be me for a while'), k('Hear what you could say, then say it yourself')],
-    ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')], ['/race', k('Who finds it first?'), k('Two players, the same pictures, and one voice')], ['/alone', k('Learning on your own'), k('What takes the place of a guide at your level')]]],
+    ['/cinema', k('Watch a film together'), k('Films and serials, one scene at a time')],
+    ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')], ['/race', k('Who finds it first?'), k('Two players, the same pictures, and one voice')], ['/alone', k('Learning on your own'), k('What takes the place of a helper at your level')]]],
 }
 function part(id) {
   const [title, ways] = PARTS[id] || []
@@ -290,7 +293,7 @@ async function recordings() {
     card('/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')),
     card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')), web.mine.tellings().length > 0 && card('/told', k('Recordings of you'), k('What you told, to hear again')),
     box,
-    h('section', { class: 'panel' }, h('h3', {}, tr('From phone to phone')), quiet("In the Android app, someone who speaks the language can pair their phone with yours and send you stories. This page can't do that yet."), out(tr('Get the Android app'), RELEASES)))
+    h('section', { class: 'panel' }, h('h3', {}, tr('From phone to phone')), quiet('Someone who speaks the language can send stories straight to your Android phone, from the app on theirs or from a computer.'), link(tr("Send stories to a learner's phone"), '/pair', 'edge'), out(tr('Get the Android app'), RELEASES)))
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
@@ -610,7 +613,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, load: { pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, alone: loadAlone, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames()]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, load: { pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, alone: loadAlone, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames()]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -618,7 +621,7 @@ async function mine(name) {
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null, weekLoading = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 /** What core/src/texts holds: for helper sessions, and for the forms. */
-const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadAlone = () => holds('alone')
+const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadAlone = () => holds('alone')
 /** Opens a page for a learner and a helper once its texts are here. */
 async function sitting(title, back, open) { const mine = here(); try { await loadSittings() } catch { return mine === here() && pointAgain(title, back, () => sitting(title, back, open)) } if (mine === here()) return open() }
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
@@ -644,6 +647,9 @@ const loadPhonemes = () => web.hasPhonemes() ? null : earTraining ??= reading(A.
 const loadPointing = () => web.hasPointing() ? null : pointLoading ??= reading(A.pointing).then(t => web.loadPointing(...t.split('\f'))).finally(() => { pointLoading = null })
 const loadRoutines = () => web.hasRoutines() ? null : routinesLoading ??= reading(A.commands).then(t => web.loadRoutines(t)).finally(() => { routinesLoading = null })
 const loadBoards = () => web.hasBoards() ? null : boardsLoading ??= reading(A.places).then(t => web.loadBoards(...t.split('\f'))).finally(() => { boardsLoading = null })
+/** The boards again, with what the games with a hidden half add to them. */
+let halvesLoading = null
+const loadHalves = () => web.hasHalves() ? null : halvesLoading ??= reading(A.halves).then(t => web.loadHalves(...t.split('\f'))).finally(() => { halvesLoading = null })
 const loadSi = () => web.hasSi() ? null : siLoading ??= reading(A.si).then(t => web.loadSi(t)).finally(() => { siLoading = null })
 const picture = (pic, kind) => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PICS[pic] || (kind === 'strip' ? STRIPS : BOOKS) + pic, alt: '', loading: 'lazy', onerror: e => e.target.remove() })
 const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic, c.kind), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
@@ -1456,135 +1462,11 @@ async function siSession(id) {
   leave = time; show(0)
 }
 
-// ---- Stateless two-screen Barrier information-gap games (/partner#g=...&s=...&r=...&l=...&e=...&n=...).
-function partner() {
-  const decoded = web.barrierDecode(location.hash)
-  let game = decoded?.game || 'grid16'
-  let seed = decoded?.seed ?? (Math.floor(Math.random() * 999000) + 1000)
-  let role = decoded?.role || 'learner'
-  let script = decoded?.script || (web.settings().hindiFirst ? 'hi' : 'ur')
-  let byEar = !!decoded?.byEar
-  let round = decoded?.round ?? 0
-  let symmetric = role === 'peerA' || role === 'peerB'
-  let picks = new Map(), revealed = false, revealCue = !byEar
-  const partnerOf = () => symmetric ? (role === 'peerA' ? 'peerB' : 'peerA') : 'helper'
-  const syncHash = () => history.replaceState(history.state, '', '/partner' + web.barrierEncode(game, seed, role, script, byEar, round))
-  const speakNow = line => voice.say('partner', [line], { whole: true })
-  const helperWord = (hi, ur) => script === 'ur' ? ur : hi
-  const helperTitle = () => helperWord('आधी जानकारी', 'نصف معلومات')
-  const hearLabel = () => helperWord('▶ सुनिए', '▶ سنیے')
-  const badgeText = b => `${b.badge.n} · ${b.badge.word.hi} / ${b.badge.word.ur}`
-  const imgOf = pic => pic && PICS[pic] && h('img', { src: PICS[pic], alt: '', class: 'leaf' })
-
-  voice.ready()
-  function render() {
-    const b = web.barrierBoard(game, seed, round, role)
-    const known = b.slots.filter(sl => sl.knows), asked = b.slots.filter(sl => sl.asks)
-    const isLinkHelper = decoded?.role === 'helper'
-    const isHelper = role === 'helper'
-    const nextRound = () => { round++; picks = new Map(); revealed = false; revealCue = !byEar; if (decoded) syncHash(); render(); scrollTo(0, 0) }
-    const badge = h('section', { class: 'panel soft barrier-badge' },
-      h('div', { class: 'row' },
-        imgOf(b.badge.pic),
-        h('div', { class: 'grow' },
-          h('b', { dir: 'auto' }, badgeText(b)),
-          !isLinkHelper && quiet('Check that both screens show this same picture before starting.'))))
-
-    if (isLinkHelper) {
-      const nextBtn = h('button', { type: 'button', class: 'main', onclick: nextRound }, helperWord('अगला कार्ड', 'اگلا کارڈ'))
-      const showBtn = byEar && h('button', { type: 'button', class: 'plain', onclick: () => { revealCue = !revealCue; render() } }, revealCue ? helperWord('छिपाएँ', 'چھپائیں') : helperWord('दिखाएँ', 'دکھائیں'))
-      const cuePanel = h('section', { class: 'panel' },
-        (!byEar || revealCue) && h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, b.helperCue[script]),
-        h('div', { class: 'row' }, h('button', { type: 'button', class: 'tonal', onclick: () => speakNow(b.helperCue) }, hearLabel()), showBtn))
-      const slotPanels = known.map(sl => h('section', { class: 'panel' },
-        h('div', { class: 'row' },
-          imgOf(sl.pic),
-          h('div', { class: 'grow' }, (!byEar || revealCue) && h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, sl.detail[script])),
-          h('button', { type: 'button', class: 'tonal', onclick: () => speakNow(sl.detail) }, hearLabel()))))
-      page({ title: helperTitle(), heading: false, bottom: nextBtn },
-        h('h1', { tabindex: -1, lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, helperTitle()),
-        badge, cuePanel, slotPanels)
-      document.documentElement.lang = script
-      document.documentElement.dir = script === 'ur' ? 'rtl' : 'ltr'
-      document.title = helperTitle()
-      return
-    }
-
-    const games = web.barrierGames()
-    const setup = h('details', { class: 'panel', open: !decoded },
-      h('summary', {}, tr('Choose a game')),
-      h('div', { class: 'row' }, games.map(g => chip(g.title, game === g.wire, () => { game = g.wire; round = 0; picks = new Map(); revealed = false; render() }))),
-      h('div', { class: 'row' },
-        chip(tr('One guide'), !symmetric, () => { symmetric = false; role = 'learner'; picks = new Map(); revealed = false; render() }),
-        chip(tr('Two-way (50/50)'), symmetric, () => { symmetric = true; role = 'peerA'; picks = new Map(); revealed = false; render() })),
-      h('div', { class: 'row' },
-        chip(symmetric ? tr('Side A') : tr("Learner's half"), role === 'learner' || role === 'peerA', () => { role = symmetric ? 'peerA' : 'learner'; picks = new Map(); revealed = false; render() }),
-        chip(symmetric ? tr('Side B') : tr("Guide's half"), role === 'helper' || role === 'peerB', () => { role = symmetric ? 'peerB' : 'helper'; picks = new Map(); revealed = false; render() })),
-      h('div', { class: 'row' },
-        chip('हिन्दी', script === 'hi', () => { script = 'hi'; render() }, 'hi'),
-        chip('اردو', script === 'ur', () => { script = 'ur'; render() }, 'ur'),
-        chip(tr('By ear (no reading)'), byEar, () => { byEar = !byEar; revealCue = !byEar; render() })),
-      h('div', { class: 'row' },
-        button(tr('Copy partner link'), async () => {
-          const url = location.origin + '/partner' + web.barrierEncode(game, seed, partnerOf(), script, byEar, round)
-          try { await navigator.clipboard.writeText(url); said(tr('Copied.')) } catch { said(url) }
-        }, 'edge'),
-        button(tr('New round'), () => { seed = Math.floor(Math.random() * 999000) + 1000; round = 0; picks = new Map(); revealed = false; render() })))
-
-    const knownSection = known.length > 0 && h('section', { class: 'panel soft' },
-      h('h2', {}, tr('Your half to share')),
-      h('p', { class: 't', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, b.helperCue[script]),
-      button(hearLabel(), () => speakNow(b.helperCue), 'tonal'),
-      known.map(sl => h('div', { class: 'panel' },
-        h('div', { class: 'row' },
-          imgOf(sl.pic),
-          h('div', { class: 'grow' },
-            h('p', { class: 't', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, sl.detail[script]),
-            !web.settings().only && h('p', { class: 'quiet' }, sl.detail.en)),
-          button(hearLabel(), () => speakNow(sl.detail), 'tonal')))))
-
-    const rightCount = asked.filter(sl => picks.get(sl.index) === sl.answer).length
-    const gridSection = game === 'grid16' && asked.length > 0 && h('section', { class: 'part look' },
-      h('h2', {}, tr('Ask your partner')),
-      quiet('Tap the pictures in the order your partner describes.'),
-      h('div', { class: 'whiches' }, b.tiles.map(pic => {
-        const chosenSlot = asked.find(sl => picks.get(sl.index) === pic)
-        const rightSlot = asked.find(sl => sl.answer === pic)
-        const cls = 'which' + (revealed && rightSlot && picks.get(rightSlot.index) === pic ? ' right' : revealed && chosenSlot ? ' wrong' : chosenSlot ? ' picked' : '')
-        return h('button', {
-          type: 'button',
-          class: cls,
-          disabled: revealed,
-          onclick: () => {
-            if (revealed) return
-            if (chosenSlot) { picks.delete(chosenSlot.index) }
-            else { const next = asked.find(sl => !picks.has(sl.index)); if (next) picks.set(next.index, pic) }
-            render()
-          },
-        }, imgOf(pic), chosenSlot && h('i', { 'aria-hidden': 'true' }, String(chosenSlot.index + 1)), revealed && !chosenSlot && rightSlot && h('i', { 'aria-hidden': 'true' }, String(rightSlot.index + 1)))
-      })))
-
-    const slotsSection = game !== 'grid16' && asked.length > 0 && h('section', { class: 'part' },
-      h('h2', {}, tr('Ask your partner')),
-      asked.map(sl => h('div', { class: 'panel' },
-        h('div', { class: 'row' }, imgOf(sl.pic), scripts(sl.label, { en: !web.settings().only })),
-        h('div', { class: 'row' }, sl.choices.map(ch => chip(
-          (revealed && ch.code === sl.answer ? '✓ ' : '') + ch.line[script],
-          picks.get(sl.index) === ch.code,
-          () => { if (!revealed) { picks.set(sl.index, ch.code); render() } },
-          script))),
-        revealed && h('p', { class: 'quiet', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, sl.detail[script]))))
-
-    const bottom = !revealed
-      ? button(tr('Check together'), () => { web.barrierDone(game); revealed = true; render() }, 'main')
-      : [button(tr('Next card'), nextRound, 'main'), link(tr('Go to the start'), '/', 'edge')]
-    if (!revealed && asked.length > 0 && picks.size === 0) bottom.disabled = true
-
-    page({ title: tr('Half the facts each'), back: '/', bottom },
-      badge, setup, knownSection, gridSection, slotsSection,
-      revealed && asked.length > 0 && h('section', { class: 'panel soft' }, h('h2', {}, tr('You matched %d of %d', rightCount, asked.length))))
-  }
-  render()
+// ---- Two-screen games where each side knows half (partner.js), fetched once someone opens them. The address says which: /partner#g=...&s=...&r=...&l=...&e=...&n=...
+async function partner() {
+  const at = location.href, title = tr('Half the facts each'); let open
+  try { open = (await import(A.partner)).default({ tr, quiet, page, button, link, chip, scripts, voice, said, drawn, picture: p => PICS[p], web: () => web, halves: loadHalves, sketches: () => import(A.sketches) }); if (web.barrierScene(location.hash)) await loadHalves() } catch { return at === location.href && pointAgain(title, '/', partner) }
+  if (at === location.href) open()
 }
 
 // ---- Wordless CC-BY animated shorts (Phase 3A live narration & retelling).
@@ -2183,6 +2065,15 @@ function askHere(st, audio) {
   const show = () => { const n = own.askedHere(st.id).count; count.replaceChildren(...n ? [tr('On your list from this recording: %d', n), ' ', h('a', { href: '/askmore' }, tr('What to ask more about'))] : []) }
   const look = () => { add.disabled = !(audio.currentTime > 0) }; audio.addEventListener('timeupdate', look); look(); show()
   return [audio, add, count, from && h('a', { class: 'card', href: `/askmore?n=${from.key}` }, h('b', {}, tr('This came from another story')), h('span', { class: 'quiet', dir: 'auto' }, from.source))]
+}
+/** Pairing with a learner's phone (pair.js), for whoever helps them. */
+async function pairPage() {
+  const at = here(), signal = coming.signal, m = await import(A.pair).catch(() => null)
+  if (at !== here() || signal.aborted) return
+  if (!m) return page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), pairPage, 'main'))
+  // Whoever comes here from a link has never been asked which language they read.
+  const tongue = again => !web.settings().welcomed && h('div', { class: 'row tongues', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, [['en', 'English'], ['hi', 'हिन्दी'], ['ur', 'اردو']].map(([l, name]) => chip(name, app() === l, async () => { web.reads(l === 'hi', l === 'ur', l !== 'en'); await tongues().catch(() => {}); again() }, l)))
+  m.default({ tr, quiet, page: (...a) => { const s = coming.signal; page(...a); return s }, button, chip, said, wasm: A.pairwasm, script: () => web.settings().hi || !web.settings().ur ? 'hi' : 'ur', studio: () => import(A.studio), tongue })()
 }
 async function studioPage() {
   const mine = here(), signal = coming.signal
@@ -2797,7 +2688,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return meeting()
@@ -2805,6 +2696,7 @@ function route() {
   else if (p === '/partner') return sitting(tr('Half the facts each'), '/', partner)
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
+  else if (p === '/pair') return pairPage()
   else if (p === '/sketches') return sketchesPage()
   else if (p === '/interviews') return interviewsList()
   else if (p.startsWith('/interview/')) return interviewDetail(arg)
@@ -2830,10 +2722,12 @@ function route() {
 }
 const places = new Map()   // how far down each page was, for coming back to it
 async function go(to, instead = false) {
+  if (paired(to) !== PAIRED) return location[instead ? 'replace' : 'assign'](to)
   places.set(history.state?.n ?? 0, scrollY); const n = (history.state?.n ?? 0) + (instead ? 0 : 1)
   history[instead ? 'replaceState' : 'pushState']({ n, inside: n > 0 }, '', to); await route(); scrollTo(0, 0); focus()
 }
 addEventListener('popstate', async () => { const was = drawing; await route(); scrollTo(0, places.get(history.state?.n ?? 0) || 0); if (was === '/recall') focus() })
+addEventListener('pageshow', e => { if (e.persisted && PAIRED) location.reload() })
 addEventListener('hashchange', () => { if (web && here().replace(/\/$/, '') === '/partner') partner() })
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return

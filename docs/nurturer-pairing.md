@@ -1,6 +1,6 @@
 # Nurturer pairing and private life stories
 
-**Status:** Phase 1 & Phase 2 implemented (Android); iOS paused cleanly behind shared interfaces.
+**Status:** Phase 1 & Phase 2 implemented (Android); a nurturer can also send stories [from a computer](#from-a-computer); iOS paused cleanly behind shared interfaces.
 
 This extends Stage 4 of [Practise with someone](practise-with-someone.md) ("Stories from the helper's own life") and adds a two-phone live mode. A learner and a native speaker (a nurturer — tutor, partner, friend, or relative) pair their phones once with a QR code over `iroh` P2P. The nurturer can record personal stories on their own phone, have them transcribed completely offline with `sherpa-onnx` and linked to Guftagu's dictionary, edit any misheard words, and send them directly to the learner's private listening library. Learners can also import existing audio recordings already on their own phone (for example, WhatsApp voice notes or voice recorder files) through the exact same offline transcription, script-bridging, and dictionary-linking pipeline. In Phase 2, the same paired connection drives split-role live activities so each phone shows only its own side.
 
@@ -115,6 +115,18 @@ Models are downloaded once on demand into `noBackupFilesDir/asr/` with SHA-256 v
   - Opens in `ClipScreen`: listen unseen → build up piece by piece → tap where you got stuck → read along with word-time highlighting → long-press any word for `WordPage`.
   - Adds a **"Words in this story"** linked vocabulary section built from `ScriptLink` results and offers a direct 1-tap delete button (hiding crowd fault reporting).
   - Included in `WordPage` examples (`Examples.of`) so learners hear personal voices when looking up words, and eligible for the hands-free `Shelf` once finished.
+
+## From a computer
+
+A nurturer who prefers a laptop opens `guftagu.org/pair` (`web/src/pair.js`), and needs no app. It is the nurturer's side of Phase 1 and nothing more: record or bring in a story, send it with its word clips, and see that it arrived. Several learners' phones can be on the line at once.
+
+- **The same connection.** iroh 1.7.0, the version inside `iroh-android` 2.0.0, is compiled to WebAssembly from `web/pair/`. The code, the handshake, the frames and the rules for who gets in are the ones above, so phones needed no new protocol. `pair-web.json` in the core's tests holds what the page sends, and both sides are tested against it.
+- **The phone always calls.** The page shows a code, and the learner scans it under **Pair with a nurturer → Scan QR**, or pastes the link. A code works once. Later they tap **Reconnect** while the page is open.
+- **Always through a relay.** A browser can't open a direct connection to a phone, not even on the same Wi-Fi, so every story passes one of iroh's public relays, encrypted from end to end. Those relays are free and limit how fast they pass things on, and [iroh's makers](https://docs.iroh.computer/iroh-services/relays/public) mean them for development and hobby use. If pairing from computers catches on, plan for a relay of our own or a paid one.
+- **Sound is made ready in the browser.** What browsers record can't be started from the middle on a phone, so `web/src/opus.js` turns every recording into Ogg Opus at 32 kbit/s, about 240 KB a minute, or into WAV where the browser can't make Opus.
+- **The phone does the language work.** The page sends what was typed, in one script. `ScriptLink.complete` on the phone adds the other script, the roman and the linked words.
+- **Only this page may reach the relays.** `web/src/_headers` lets `/pair`, and no other page, contact them, so moving to or from it loads the page anew. Nothing is contacted before someone taps **Connect**. The browser's key and the phones it knows are in its `localStorage`, under `guftagu-pair`.
+- **Left out:** two-phone activities (the page ends them at once and says why), sketches, taking in stories from a phone, and learners who use the web version.
 
 ## Phased delivery & verification plan
 

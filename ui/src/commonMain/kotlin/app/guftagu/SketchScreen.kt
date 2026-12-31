@@ -51,6 +51,9 @@ private val SKETCH_COLORS = listOf(
     activeColor: Int = 0,
     activeFrame: Int = 0,
     playingMs: Long = -1L,
+    ratio: Float = 4f / 3f,
+    /** What is on the sheet already, under the strokes. */
+    under: @Composable () -> Unit = {},
     onAddStroke: (SketchStroke) -> Unit = {},
     onTapPin: (SketchPin) -> Unit = {},
     onTapMap: (Float, Float) -> Unit = { _, _ -> },
@@ -71,10 +74,11 @@ private val SKETCH_COLORS = listOf(
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
-            .aspectRatio(4f / 3f)
+            .aspectRatio(ratio)
             .background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
             .border(2.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium),
     ) {
+        under()
         val cols = if (currentSketch.frameCount > 4) 3 else 2
         val rows = 2
         val drawModifier = if (!interactive) {
