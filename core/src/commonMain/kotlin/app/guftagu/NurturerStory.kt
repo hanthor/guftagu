@@ -127,6 +127,8 @@ data class PrivateStory(
     val sha256: String = "",
     val clarifications: List<WordClarification> = emptyList(),
     val sketch: SketchData? = null,
+    /** Set when this is one new word from a picture story, not a story. */
+    val newWord: NewWord? = null,
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
@@ -201,6 +203,13 @@ data class PrivateStory(
                     }
                 }))
             }
+            s.newWord?.let { w ->
+                put("newWord", buildJsonObject {
+                    put("set", w.set)
+                    put("number", w.number)
+                    put("mark", NewWords.write(listOf(w.mark)))
+                })
+            }
             s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
@@ -249,6 +258,11 @@ data class PrivateStory(
                 )
             }
             val sketch = o["sketch"]?.let { el -> SketchData.decode(el.toString()) }
+            val newWord = o["newWord"]?.jsonObject?.let { wo ->
+                val mark = NewWords.read(wo["mark"]?.jsonPrimitive?.content.orEmpty()).firstOrNull()
+                val number = wo["number"]?.jsonPrimitive?.intOrNull
+                if (mark == null || number == null) null else NewWord(wo["set"]?.jsonPrimitive?.content.orEmpty(), number, mark)
+            }
             return PrivateStory(
                 id = id,
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
@@ -265,6 +279,7 @@ data class PrivateStory(
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
                 clarifications = clars,
                 sketch = sketch,
+                newWord = newWord,
             )
         }
     }
