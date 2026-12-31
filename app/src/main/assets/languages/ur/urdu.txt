@@ -4712,6 +4712,34 @@ Your helper tells what happened, in a minute. | آپ کے مددگار ایک م
 Tell the whole story in the past | پوری کہانی ایسے سنائیے جیسے ہو چکی ہو | पूरी कहानी ऐसे सुनाइए जैसे हो चुकी हो
 Picture %d of %d | تصویر %d، کل %d میں سے | तस्वीर %d, कुल %d में से
 It is kept with your stories, to hear again. | یہ آپ کی کہانیوں کے ساتھ رہے گی، تاکہ پھر سن سکیں۔ | यह आपकी कहानियों के साथ रहेगी, ताकि फिर सुन सकें।
+Talk about the recording | ریکارڈنگ پر بات کیجیے | रिकॉर्डिंग पर बात कीजिए
+Talk about it, and record the talk | اس پر بات کیجیے، اور وہ بات بھی ریکارڈ کیجیے | इस पर बात कीजिए, और वह बात भी रिकॉर्ड कीजिए
+Talk: %s | بات چیت: %s | बातचीत: %s
+A talk about a recording | ایک ریکارڈنگ پر بات چیت | एक रिकॉर्डिंग पर बातचीत
+Stories inside | اس میں سنائی گئی کہانیاں | इसमें सुनाई गई कहानियाँ
+Stories inside: %d | اس میں کہانیاں: %d | इसमें कहानियाँ: %d
+The story at %s | وہ کہانی جو %s پر ہے | वह कहानी जो %s पर है
+Record our talk | ہماری بات چیت ریکارڈ کیجیے | हमारी बातचीत रिकॉर्ड कीजिए
+They've begun a story | وہ کوئی کہانی سنانے لگے ہیں | वे कोई कहानी सुनाने लगे हैं
+The story is over | کہانی پوری ہو گئی | कहानी पूरी हो गई
+This story is marked, so that you can hear it by itself. | اس کہانی پر نشان لگ گیا ہے، تاکہ آپ اسے الگ سے سن سکیں۔ | इस कहानी पर निशान लग गया है, ताकि आप इसे अलग से सुन सकें।
+Play it to them, stop wherever you'd like to know more, and talk. A second recording keeps all of it: their story, your questions and what they say. | انہیں یہ سنائیے، جہاں کچھ اور جاننا ہو وہاں روکیے، اور بات کیجیے۔ دوسری ریکارڈنگ میں سب کچھ رہے گا: ان کی کہانی، آپ کے سوال اور ان کے جواب۔ | उन्हें यह सुनाइए, जहाँ कुछ और जानना हो वहाँ रोकिए, और बात कीजिए। दूसरी रिकॉर्डिंग में सब कुछ रहेगा: उनकी कहानी, आपके सवाल और उनके जवाब।
+Play it out loud and not through headphones, so that it can be heard in the new recording too. | اسے ہیڈفون پر نہیں، زور سے چلائیے، تاکہ نئی ریکارڈنگ میں بھی اس کی آواز آئے۔ | इसे हेडफ़ोन पर नहीं, ज़ोर से चलाइए, ताकि नई रिकॉर्डिंग में भी इसकी आवाज़ आए।
+When they begin a story of their own, let them tell it, and tap the button below. | جب وہ اپنی کوئی کہانی سنانے لگیں تو انہیں سنانے دیجیے، اور نیچے کا بٹن دبائیے۔ | जब वे अपनी कोई कहानी सुनाने लगें तो उन्हें सुनाने दीजिए, और नीचे का बटन दबाइए।
+A recording can be half an hour long. This one is full and is kept. Start another, and go on talking. | ایک ریکارڈنگ آدھے گھنٹے تک کی ہو سکتی ہے۔ یہ پوری ہو گئی ہے اور رکھ لی گئی ہے۔ دوسری شروع کیجیے اور بات جاری رکھیے۔ | एक रिकॉर्डिंग आधे घंटे तक की हो सकती है। यह पूरी हो गई है और रख ली गई है। दूसरी शुरू कीजिए और बात जारी रखिए।
+Your talks about it | اس پر آپ کی بات چیت | इस पर आपकी बातचीत
+This talk is about it | یہ بات چیت اسی پر ہے | यह बातचीत इसी पर है
+A story begins here | یہاں سے کہانی شروع ہوتی ہے | यहाँ से कहानी शुरू होती है
+The story ends here | کہانی یہاں ختم ہوتی ہے | कहानी यहाँ ख़त्म होती है
+It begins at %s. Listen on to its end. | یہ %s پر شروع ہوتی ہے۔ آخر تک سنتے رہیے۔ | यह %s पर शुरू होती है। आख़िर तक सुनते रहिए।
+None marked yet. Where they begin a story of their own, tap “A story begins here”. | ابھی کسی پر نشان نہیں۔ جہاں وہ اپنی کوئی کہانی شروع کریں، وہاں “یہاں سے کہانی شروع ہوتی ہے” دبائیے۔ | अभी किसी पर निशान नहीं। जहाँ वे अपनी कोई कहानी शुरू करें, वहाँ “यहाँ से कहानी शुरू होती है” दबाइए।
+Begin a little earlier | تھوڑا پہلے سے شروع | थोड़ा पहले से शुरू
+End a little later | تھوڑا بعد میں ختم | थोड़ा बाद में ख़त्म
+Remove the mark | نشان ہٹائیے | निशान हटाइए
+The talk stays on this phone only, with the names you give the stories. Once you've heard it to the end, it's on your listening shelf. | یہ بات چیت اور کہانیوں کے جو نام آپ رکھیں، صرف اسی فون پر رہتے ہیں۔ آخر تک سن لیں تو یہ «آپ کی سنی ہوئی باتیں» میں آ جائے گی۔ | यह बातचीत और कहानियों के जो नाम आप रखें, सिर्फ़ इसी फ़ोन पर रहते हैं। आख़िर तक सुन लें तो यह “आपकी सुनी हुई बातें” में आ जाएगी।
+Pieces of it can still be heard in the talks you recorded about it. | اس پر جو بات چیت آپ نے ریکارڈ کی، اس میں اس کے ٹکڑے پھر بھی سنائی دیں گے۔ | इस पर जो बातचीत आपने रिकॉर्ड की, उसमें इसके टुकड़े फिर भी सुनाई देंगे।
+Delete the talks too | وہ بات چیت بھی ہٹائیں | वह बातचीत भी हटाएँ
+Delete only this | صرف یہ ہٹائیں | सिर्फ़ यह हटाएँ
 Each set for one kind of moment | ہر مجموعہ ایک طرح کے موقعے کے لیے | हर संग्रह एक तरह के मौक़े के लिए
 Do it as you hear it, then say it, then teach it. | سن کر کیجیے، پھر بولیے، پھر کسی کو سکھائیے۔ | सुनकर कीजिए, फिर बोलिए, फिर किसी को सिखाइए।
 Sets of phrases, each for one kind of moment. They come back in Recall. | جملوں کے مجموعے، ہر ایک ایک طرح کے موقعے کے لیے۔ یہ بعد میں دہرانے کے لیے واپس آتے ہیں۔ | जुमलों के संग्रह, हर एक एक तरह के मौक़े के लिए। ये बाद में दोहराने के लिए वापस आते हैं।
@@ -4732,6 +4760,9 @@ Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: |
 You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
 Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
 Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
+It will be removed from this browser. | یہ اس براؤزر سے ہٹ جائے گی۔ | यह इस ब्राउज़र से हट जाएगी।
+The talk stays in this browser only, with the names you give the stories. | یہ بات چیت اور کہانیوں کے جو نام آپ رکھیں، صرف اسی براؤزر میں رہتے ہیں۔ | यह बातचीत और कहानियों के जो नाम आप रखें, सिर्फ़ इसी ब्राउज़र में रहते हैं।
+Delete it and the talks about it | اسے اور اس پر ہوئی بات چیت کو ہٹائیں | इसे और इस पर हुई बातचीत को हटाएँ
 The big review | بڑی دہرائی | बड़ी दोहराई
 Everything you've met so far, by ear | اب تک کی سب تصویریں، سن کر | अब तक की सब तस्वीरें, सुनकर
 What you haven't heard for longest comes first. Stop whenever you like. | جو سب سے زیادہ عرصے سے نہیں سنا، وہ پہلے آتا ہے۔ جب چاہیں رک جائیے۔ | जो सबसे ज़्यादा अरसे से नहीं सुना, वह पहले आता है। जब चाहें रुक जाइए।

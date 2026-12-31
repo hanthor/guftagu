@@ -5,7 +5,7 @@ import * as tape from './tape.js'
 
 /** Makes these pages and pieces, out of those that all pages are made of (app.js) and those for recording and playing (own.js). */
 export default function pages(kit, bits) {
-  const { own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL } = bits
+  const { talkAbout, own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL } = bits
   const { tr, quiet, page, button, link, chip, scripts, speak, lost, go, timed, hush } = kit
   const PAGE = '/askmore', plain = text => h('p', { class: 'quiet', dir: 'auto' }, text), sound = (rows, r, signal, more) => play(rows.get(r.id).blob, signal, { seconds: r.seconds, ...more })
 
@@ -88,7 +88,7 @@ export default function pages(kit, bits) {
         CLEARED: () => {
           const left = h('p', { class: 'quiet', role: 'status' }), after = () => { const n = now().unclear.filter(m => !m.done).length; left.textContent = n ? tr('Still to clear up: %d', n) : ''; main.disabled = n > 0 }
           return [h('p', {}, tr("Listen on your own first, and mark each place you didn't follow. Then play them those places, and talk until it's clear.")), marks({ label: tr('Not clear here'), hint: tr("Something that wasn't clear"), after, player, gist: l.about, note: note(false), all: () => now().unclear, add: add(false),
-            beside: (m, fill) => [chip(tr('Clear now'), m.done, () => { own().spotClear(l.story, m.n, !m.done); fill() }), button(tr('Remove'), () => { own().unspot(l.story, false, m.n); fill() })] }), left, h('h3', {}, tr('Ways to ask')), says(say.clearing)] },
+            beside: (m, fill) => [chip(tr('Clear now'), m.done, () => { own().spotClear(l.story, m.n, !m.done); fill() }), button(tr('Remove'), () => { own().unspot(l.story, false, m.n); fill() })] }), left, l.answer && !l.far && talkAbout(l.answer.id), h('h3', {}, tr('Ways to ask')), says(say.clearing)] },
         WORDS: () => [quiet('New words are worth keeping. Record each one: the word, a sentence that explains it, and the word again.'), l.answer && [h('div', { class: 'look panel' }, player()), link(tr('Keep the new words'), `/studio?story=${l.answer.id}`, 'edge')]],
         LOOKED: () => [h('p', {}, tr("Listen once more, for what they mentioned and didn't explain: a person, a place, a year. Mark each one you'd like to hear about.")), quiet('Only what they brought up themselves. The rest can wait until they do.'),
           marks({ label: tr('Ask more about this'), hint: tr('Something they mentioned'), player, gist: l.about, note: note(true), all: () => now().more, add: add(true), drop: n => own().unspot(l.story, true, n) })],

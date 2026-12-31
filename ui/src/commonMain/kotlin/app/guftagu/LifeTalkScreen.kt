@@ -94,6 +94,7 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
                     FilterChip(m.done, { change { it.changeUnclear(m.copy(done = !m.done)) } }, { Text(tr("Clear now")) })
                 } }
                 clip?.let { Player(env, it, "Not clear here", more = { at -> change { x -> x.markMore(at) } }, listed = t.more("").size) { at -> change { x -> x.markUnclear(at) } } }
+                if (!t.far) TalkAbout(env, t.story, open)
                 Text(tr("Ways to ask"), style = MaterialTheme.typography.titleMedium)
                 Phrases(env, Asking.CLEARING)
                 if (clip != null) { Quiet("New words are worth keeping. Record each one: the word, a sentence that explains it, and the word again.")
@@ -161,7 +162,9 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
     }
 }
 
-@Composable internal fun Phrases(env: Env, lines: List<Line>) = lines.forEach { l -> val line = env.mine(l); Panel { Scripts(line, env.settings, big = false); Listen(env, line) } }
+@Composable internal fun Phrases(env: Env, lines: List<Line>) = lines.forEach { l -> val line = env.mine(l); Panel { Scripts(line, env.settings, big = false)
+    // The phone's voice would end up in the recording.
+    if (!env.storyRecorder.recording) Listen(env, line) } }
 
 /** For someone on another phone: what to send them, and how their recording gets here. */
 @Composable internal fun Afar(env: Env, lines: List<Line>, open: (String) -> Unit, about: String = "") {
@@ -197,7 +200,7 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
         }
         // What came from another phone, the latest first, less what this or another story already uses and what was recorded for a picture story, an everyday event or something the learner told.
         val used = env.store.lives.values.flatMap { it.recordings }.toSet() + env.store.events.values.map { it.story } + env.store.tales.values.flatMap { t -> t.parts.map { it.story } }
-        val others = lib.stories.filter { it.id !in used && it.newWord == null && it.retold == null && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
+        val others = lib.stories.filter { it.id !in used && it.newWord == null && it.retold == null && it.discussion == null && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
         if (others.isNotEmpty()) Text(tr(if (far) "Choose what they sent" else "Or choose one you have"), style = MaterialTheme.typography.titleMedium)
         else if (far) Quiet("When their recording is on this phone, it shows up here.")
         others.forEach { st -> val c = st.toClip(); Entry(c.title, null, clock(st.seconds), false) { take(st.id) } }
