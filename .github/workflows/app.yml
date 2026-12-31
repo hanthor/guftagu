@@ -201,6 +201,20 @@ jobs:
           gh release create "v$VERSION" "guftagu-$VERSION.apk" --target "$built" --title "Guftagu $VERSION" --notes-file notes.md --latest
       - if: always()
         run: rm -rf signing
+      - name: Refresh the specification's status page
+        # Pull requests leave this page alone, because every two of them would conflict on it. The release is out by now, so it doesn't matter to it if this fails.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          git fetch -q "$remote" main && git checkout -q --detach FETCH_HEAD
+          python3 tools/library/spec.py --write
+          if git diff --quiet -- docs/spec/status.md; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Bring the specification's status page up to date" docs/spec/status.md
+          git push -q "$remote" HEAD:refs/heads/main
 
   # Opens an issue when a release fails, which GitHub sends to the owner, and closes it once one works.
   tell:
