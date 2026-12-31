@@ -33,4 +33,21 @@ class WebOwnTest {
         o.recorded(id, "private_1"); o.onward(id); assertEquals("LISTEN", step()); o.spot(id, false, 3.0, ""); o.spotNote(id, false, 1, "x"); assertEquals("x", o.story(id).unclear[0].note)
         o.holds(emptyArray()); assertEquals("RECORD", step(), "deleted, or in another browser"); o.elsewhere(id); o.onward(id); assertEquals("LISTEN", step())
     }
+
+    private fun row(n: String) = json("id" to n, "title" to n, "speaker" to "", "seconds" to 9.0, "createdAt" to 1.0, "apart" to true)
+
+    @Test fun aLongStoryGoesOnWhereItStopped() {
+        val o = own(); val id = o.taleNew("parts", " My school days ", "", 5.0); assertEquals("TELL", o.tale(id).step)
+        o.taleNote(id, "the first day"); o.taleTold(id); assertEquals("HELPER", o.tale(id).step)
+        o.holds(arrayOf(row("private_1"))); o.taleKept(id, "private_1"); assertEquals("CLEAR", o.tale(id).step); o.taleClear(id); assertTrue(o.tale(id).goesOn as Boolean)
+        o.taleOn(id); assertEquals("the first day", o.tale(id).stopped); assertEquals("private_1", o.tale(id).before.id); assertEquals(2, (own().tale(id).parts as Array<*>).size, "another visit goes on with it")
+        o.untale(id); assertNull(o.tale(id)); assertEquals("", o.taleNew("parts", " ", "", 6.0)); assertNull(o.taleKind("nothing"))
+    }
+
+    @Test fun anIdeaOnAListIsRecordedClearedAndToldBack() {
+        val o = own(); o.listAdd("day", "The day at the fair", 5.0); o.listAdd("day", "The day it rained", 6.0); val first = o.lists().next.id as String
+        o.other(); assertTrue(o.lists().next.id != first); o.choose(first); assertEquals(first, own().lists().next.id)
+        listOf("we went", "we ate", "we came home").forEachIndexed { i, x -> o.cue(first, i, x) }; o.holds(arrayOf(row("private_2"))); o.eventKept(first, "private_2"); assertEquals("CLEAR", o.event(first).next); o.eventOver(first, "CLEAR")
+        assertTrue(o.event(first).there as Boolean); o.holds(emptyArray()); assertFalse(o.event(first).there as Boolean, "deleted, or in another browser"); o.unlist(first); assertNull(o.event(first))
+    }
 }

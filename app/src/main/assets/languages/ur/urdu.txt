@@ -4514,3 +4514,4 @@ Who is telling it? This stays in this browser. | کون سنا رہا ہے؟ ی�
 You told it three times | آپ نے تین بار سنا لیا | आपने तीन बार सुना लिया
 Tell each one now, and again every three months | ہر ایک ابھی سنائیے، اور پھر ہر تین مہینے بعد | हर एक अभी सुनाइए, और फिर हर तीन महीने बाद
 What you told, to hear again | جو آپ نے سنایا، پھر سے سننے کے لیے | जो आपने सुनाया, फिर से सुनने के लिए
+Record a short explanation of each word. | ہر لفظ کی چھوٹی سی وضاحت ریکارڈ کیجیے۔ | हर लफ़्ज़ की छोटी-सी वज़ाहत रिकॉर्ड कीजिए।

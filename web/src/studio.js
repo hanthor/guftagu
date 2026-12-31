@@ -59,6 +59,8 @@ export async function saveStory(story) {
     clarifications: Array.isArray(story.clarifications) ? story.clarifications : [],
     // Recorded for one activity, which has its own place for it.
     apart: story.apart || null,
+    // Where each step of it begins and ends, for hearing it a piece at a time.
+    pieces: Array.isArray(story.pieces) ? story.pieces : [],
   }
   await tx('readwrite', store => store.put(record))
   return record
