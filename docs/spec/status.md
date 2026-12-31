@@ -7,7 +7,7 @@
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
 | [Phase 1](phase-1.md) | 13 | 7 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
-| [Phase 3](phase-3.md) | 7 | 8 | 3 |
+| [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
@@ -21,7 +21,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
-1. [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 1. [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) (1 waits for it)
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
@@ -70,6 +69,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
+| [P3-05](phase-3.md#p3-05--be-me-for-a-while) | role plays | 12 | 12 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
 | [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
@@ -105,7 +105,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
-| [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) | partial | code | Works with written dialogues and with an AI partner; no open version for two people. |
 | [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |

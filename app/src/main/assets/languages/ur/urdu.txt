@@ -4308,6 +4308,18 @@ You swap parts afterwards. | بعد میں آپ دونوں کردار بدلیں
 Now the other part. Something is different this time. | اب دوسرا کردار۔ اس بار ایک بات الگ ہے۔ | अब दूसरा किरदार। इस बार एक बात अलग है।
 Give the phone to your helper. | فون اپنے مددگار کو دے دیجیے۔ | फ़ोन अपने मददगार को दे दीजिए।
 Now talk | اب بات کیجیے | अब बात कीजिए
+Be me for a while | تھوڑی دیر میری جگہ آپ | थोड़ी देर मेरी जगह आप
+Hear what you could say, then say it yourself | پہلے سنیے کہ آپ کیا کہہ سکتے ہیں، پھر خود کہیے | पहले सुनिए कि आप क्या कह सकते हैं, फिर ख़ुद कहिए
+Your helper plays you, and you play the other person. So you hear first what you could say. Then you swap. | آپ کی جگہ آپ کے مددگار ہوں گے، اور دوسرے کی جگہ آپ۔ یوں آپ پہلے سنیں گے کہ کیا کہا جا سکتا ہے۔ پھر آپ دونوں کردار بدلیں گے۔ | आपकी जगह आपके मददगार होंगे, और दूसरे की जगह आप। यूँ आप पहले सुनेंगे कि क्या कहा जा सकता है। फिर आप दोनों किरदार बदलेंगे।
+Your helper is you | آپ کی جگہ آپ کے مددگار | आपकी जगह आपके मददगार
+Now you're yourself | اب اپنی جگہ آپ خود | अब अपनी जगह आप ख़ुद
+Act it out | ناٹک کیجیے | नाटक कीजिए
+Act it out again | ناٹک پھر سے کیجیے | नाटक फिर से कीजिए
+You: %s | آپ: %s | आप: %s
+Your helper: %s | آپ کے مددگار: %s | आपके मददगार: %s
+Listen right through first. Then go back to where you were looking for a word, and ask your helper how it's said. | پہلے پوری بات سنیے۔ پھر وہاں لوٹیے جہاں آپ لفظ ڈھونڈ رہے تھے، اور مددگار سے پوچھیے کہ یہ کیسے کہتے ہیں۔ | पहले पूरी बात सुनिए। फिर वहाँ लौटिए जहाँ आप लफ़्ज़ ढूँढ रहे थे, और मददगार से पूछिए कि यह कैसे कहते हैं।
+Listen for what your helper says in your place. You can use it next time. | سنیے کہ آپ کی جگہ مددگار کیا کہتے ہیں۔ اگلی بار یہ آپ کے کام آئے گا۔ | सुनिए कि आपकी जगह मददगार क्या कहते हैं। अगली बार यह आपके काम आएगा।
+Now it's your turn. Use what you heard. Something is different this time. | اب آپ کی باری ہے۔ جو سنا ہے وہ کام میں لائیے۔ اس بار کچھ الگ ہے۔ | अब आपकी बारी है। जो सुना है वह काम में लाइए। इस बार कुछ अलग है।
 Put the phone down between you. Use the words you have, and your hands. | فون بیچ میں رکھ دیجیے۔ جو لفظ آتے ہیں ان سے اور ہاتھوں کے اشاروں سے کام لیجیے۔ | फ़ोन बीच में रख दीजिए। जो शब्द आते हैं उनसे और हाथों के इशारों से काम लीजिए।
 The learner's card | سیکھنے والے کا کارڈ | सीखने वाले का कार्ड
 Did you both get what you wanted? | کیا دونوں کو وہ ملا جو چاہیے تھا؟ | क्या दोनों को वह मिला जो चाहिए था?
