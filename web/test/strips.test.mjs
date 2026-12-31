@@ -15,7 +15,7 @@ test('Everyday situations picture strips load on Everyday scenes and complete al
   await p.getByRole('heading', { name: 'Everyday scenes' }).waitFor()
   const stripLinks = p.locator('a[href^="/strip/"]')
   await stripLinks.first().waitFor()
-  assert.equal(await stripLinks.count(), 12)
+  assert.equal(await stripLinks.count(), 57)
   await p.locator('a[href="/strip/chai_stall"]').click()
   await p.waitForURL('**/strip/chai_stall')
   for (let i = 0; i < 3; i++) await p.tap1('Next')
@@ -27,8 +27,23 @@ test('Everyday situations picture strips load on Everyday scenes and complete al
     else await p.tap1('Now see the words')
   }
   await p.getByRole('heading', { name: /You found \d+ of 4 by ear/ }).waitFor()
+  // Then what each person says, and all of it as a story.
+  await p.tap1('What would they say?')
+  while (await p.getByRole('heading', { name: 'What would they say?' }).count()) {
+    await p.tap1('Show me one way to say it')
+    await p.getByRole('heading', { name: 'One way to say it' }).waitFor()
+    if (await p.getByRole('button', { name: 'Tell it as a story' }).count()) { await p.tap1('Tell it as a story'); break }
+    await p.tap1('Next')
+  }
+  await p.getByRole('heading', { name: 'Tell it as a story' }).waitFor()
+  assert.equal(await p.locator('.whiches img').count(), 4)
+  await p.tap1('Hear it told')
   await p.tap1('Finish')
   await p.waitForURL('**/strips')
+  // Done once, it opens either of these straight away.
+  await p.locator('a[href="/strip/chai_stall"]').click()
+  await p.tap1('Tell it as a story')
+  await p.getByRole('button', { name: 'Hear it told' }).waitFor()
 })
 
 test('picture strips in Hindi-only mode on a small phone show zero Latin letters', async t => {

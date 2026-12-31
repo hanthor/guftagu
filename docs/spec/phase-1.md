@@ -205,10 +205,9 @@ More games with a hidden half: copy a drawing from a description, put furniture 
 A page of wordless strips in every meeting: meeting someone, spilling tea, being late. What would they say? Later, the learner tells the strip as a story.
 - Must: at least 57 situations of our own, in South Asian settings.
 - Must: three ways through each: listen, say what each person says, tell it as a story.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/strips.txt, core/src/commonMain/kotlin/app/guftagu/Strips.kt, ui/src/commonMain/kotlin/app/guftagu/StripScreen.kt
-- Gap: 12 of 57 situations.
+- Have: app/src/main/assets/languages/ur/strips.txt, core/src/commonMain/kotlin/app/guftagu/Strips.kt, ui/src/commonMain/kotlin/app/guftagu/StripScreen.kt, core/src/commonMain/kotlin/app/guftagu/Together.kt#STRIPS, web/src/app.js, tools/art/wordless/situations.py, core/src/commonTest/kotlin/app/guftagu/StripsAndMakeTest.kt
 - Check: strip_situations >= 57
 - Audit: pragmatic_strips
 - Source: Phase 1 guide, meetings 16–40
