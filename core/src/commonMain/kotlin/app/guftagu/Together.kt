@@ -18,6 +18,8 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
     /** What to do now, or null when the session is over. */
     val step get() = queue.firstOrNull()
     val left get() = queue.size
+    /** The pictures still to come, each once. */
+    val pages get() = queue.flatMap { it.pages }.distinct()
 
     fun tap(known: Boolean): Together {
         val s = step ?: return this

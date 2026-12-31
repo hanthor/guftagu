@@ -104,7 +104,7 @@ private object NurturerCopy {
     val learnerPeer = lib.peers.firstOrNull()
     val connected = transport.state == PeerConnectionState.CONNECTED
     val outbox = lib.outbox()
-    val myStories = lib.stories.filter { it.source == StorySource.NURTURER }
+    val myStories = lib.stories.filter { it.source == StorySource.NURTURER && it.newWord == null }
 
     Page(say(NurturerCopy.TITLE), env, bottom = {
         OutlinedButton(env.back, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
