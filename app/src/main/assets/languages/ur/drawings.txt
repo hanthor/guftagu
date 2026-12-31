@@ -266,5 +266,4 @@ navy 0 M44,10h32a5,5 0 0,1 5,5v50a5,5 0 0,1 -5,5h-32a5,5 0 0,1 -5,-5v-50a5,5 0 0
 sky 0 M43,17h34v42h-34Z
 white 0 M57,64.5a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
 white 2 M49,31L58,22M49,39L66,22
-= rp_sabzi | 2 potato + 2 onion | cream
-= rp_darzi | white shirt on table | cream
+= rp_sabzi | 2 potato + 2 tomato | cream

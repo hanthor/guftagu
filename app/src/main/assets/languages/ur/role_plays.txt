@@ -50,7 +50,7 @@
 1 کھانسی کی دوا ہے، لیکن وہ چھوٹے بچوں کے لیے نہیں ہے۔ | खाँसी की दवा है, लेकिन वह छोटे बच्चों के लिए नहीं है। | khaansi ki dawa hai, lekin woh chhote bachchon ke liye nahin hai. | You have a cough medicine, but it isn't for small children.
 2 پاس میں ایک ڈاکٹر ہیں جو دس بجے تک بیٹھتے ہیں۔ | पास में एक डॉक्टर हैं जो दस बजे तक बैठते हैं। | paas mein ek doctor hain jo das baje tak baithte hain. | There's a doctor nearby who sees people until ten.
 
-# darzi | 2 | rp_darzi | درزی کے پاس | दर्ज़ी के पास | darzi ke paas | At the tailor's
+# darzi | 2 | tailor | درزی کے پاس | दर्ज़ी के पास | darzi ke paas | At the tailor's
 @ درزی کی دکان۔ شادیوں کے دن ہیں، اور کام بہت ہے۔ | दर्ज़ी की दुकान। शादियों के दिन हैं, और काम बहुत है। | darzi ki dukaan. shaadiyon ke din hain, aur kaam bahut hai. | A tailor's shop. It's the wedding season, and there's a lot of work.
 > گاہک | गाहक | gaahak | The customer
 = آپ کو ایسے کپڑے چاہییں جو ٹھیک آئیں اور وقت پر ملیں۔ | आपको ऐसे कपड़े चाहिएँ जो ठीक आएँ और वक़्त पर मिलें। | aapko aise kapde chaahiyein jo theek aayen aur waqt par milein. | You want clothes that fit well and are ready in time.
