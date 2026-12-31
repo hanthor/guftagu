@@ -5,6 +5,10 @@ import kotlin.random.Random
 /** Focus category for a Phase 1B-2A structured input set. */
 enum class SiCategory(val wire: String) {
     PRONOUN("pronoun"),
+    OBJECT("object"),
+    RECEIVER("receiver"),
+    OWNER("owner"),
+    DROPPED("dropped"),
     NEGATION("negation"),
     SPATIAL("spatial"),
     QUESTION("question"),
@@ -14,7 +18,8 @@ enum class SiCategory(val wire: String) {
     MUST("must"),
     BECAUSE("because"),
     ORDER("order"),
-    RELATIVE("relative");
+    RELATIVE("relative"),
+    POLITE("polite");
 
     companion object {
         fun of(raw: String): SiCategory =

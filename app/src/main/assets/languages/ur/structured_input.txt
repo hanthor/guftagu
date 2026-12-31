@@ -1,3 +1,53 @@
+# hello_namaste | Hello and goodbye, with namaste | Find who says it: the bubble shows who is speaking | polite | 0..2 | 1
+= نمستے، دادی! | नमस्ते, दादी! | namaste, daadi! | Hello, Grandma! | pl_in_dadi | pl_out_dadi,pl_in_friend,pl_out_friend
+= اچھا دادی، پھر ملیں گے۔ | अच्छा दादी, फिर मिलेंगे। | achchha daadi, phir milenge. | Goodbye, Grandma, see you again. | pl_out_dadi | pl_in_dadi,pl_out_friend,pl_in_friend
+= ارے یار، نمستے! کیا حال ہے؟ | अरे यार, नमस्ते! क्या हाल है? | are yaar, namaste! kya haal hai? | Hey, hello, my friend! How are things? | pl_in_friend | pl_out_friend,pl_in_dadi,pl_guest_in
+= اچھا یار، پھر ملیں گے۔ | अच्छा यार, फिर मिलेंगे। | achchha yaar, phir milenge. | Bye, my friend, see you again. | pl_out_friend | pl_in_friend,pl_out_dadi,pl_guest_out
+= نمستے! آئیے، اندر آئیے۔ | नमस्ते! आइए, अंदर आइए। | namaste! aaiye, andar aaiye. | Hello! Come, come in. | pl_guest_in | pl_guest_out,pl_in_dadi,pl_phone
+= نمستے! پھر آئیے گا۔ | नमस्ते! फिर आइएगा। | namaste! phir aaiyega. | Goodbye! Do come again. | pl_guest_out | pl_guest_in,pl_out_friend,pl_night
+= شبھ راتری، بیٹا۔ | शुभ रात्रि, बेटा। | shubh raatri, beta. | Good night, dear. | pl_night | pl_phone,pl_out_dadi,pl_guest_out
+= ہیلو! کون بول رہا ہے؟ | हैलो! कौन बोल रहा है? | hello! kaun bol raha hai? | Hello! Who is speaking? | pl_phone | pl_night,pl_in_friend,pl_guest_in
+
+# hello_salaam | Hello and goodbye, with salaam | Find who says it: the bubble shows who is speaking | polite | 2..4 | 1
+= السلام علیکم، دادی! | अस्सलाम अलैकुम, दादी! | assalaam alaikum, daadi! | Hello, Grandma! | pl_in_dadi | pl_out_dadi,pl_in_friend,pl_out_friend
+= اچھا دادی، خدا حافظ۔ | अच्छा दादी, ख़ुदा हाफ़िज़। | achchha daadi, khuda haafiz. | Goodbye, Grandma. | pl_out_dadi | pl_in_dadi,pl_out_friend,pl_in_friend
+= سلام یار! کیا حال ہے؟ | सलाम यार! क्या हाल है? | salaam yaar! kya haal hai? | Hello, my friend! How are things? | pl_in_friend | pl_out_friend,pl_in_dadi,pl_guest_in
+= اچھا یار، خدا حافظ۔ | अच्छा यार, ख़ुदा हाफ़िज़। | achchha yaar, khuda haafiz. | Bye, my friend. | pl_out_friend | pl_in_friend,pl_out_dadi,pl_guest_out
+= السلام علیکم! آئیے، تشریف لائیے۔ | अस्सलाम अलैकुम! आइए, तशरीफ़ लाइए। | assalaam alaikum! aaiye, tashreef laaiye. | Hello! Come, please come in. | pl_guest_in | pl_guest_out,pl_in_dadi,pl_phone
+= خدا حافظ! پھر آئیے گا۔ | ख़ुदा हाफ़िज़! फिर आइएगा। | khuda haafiz! phir aaiyega. | Goodbye! Do come again. | pl_guest_out | pl_guest_in,pl_out_friend,pl_night
+= شب بخیر، بیٹا۔ | शब बख़ैर, बेटा। | shab bakhair, beta. | Good night, dear. | pl_night | pl_phone,pl_out_dadi,pl_guest_out
+= ہیلو! جی، کون بول رہا ہے؟ | हैलो! जी, कौन बोल रहा है? | hello! ji, kaun bol raha hai? | Hello! Yes, who is speaking? | pl_phone | pl_night,pl_in_friend,pl_guest_in
+
+# thanks_sorry | Thanks, sorry, excuse me | The same moment twice: which of them says it? | polite | 0..4 | 1
+= یہ لیجیے، پانی پیجیے۔ | यह लीजिए, पानी पीजिए। | ye leejiye, paani peejiye. | Here, have some water. | pl_water_give | pl_water_thank,pl_cup_fine,pl_pass_yes
+= شکریہ، بیٹی! | शुक्रिया, बेटी! | shukriya, beti! | Thank you, my dear! | pl_water_thank | pl_water_give,pl_bump_fine,pl_cup_sorry
+= ارے، معاف کیجیے! آپ کو لگی تو نہیں؟ | अरे, माफ़ कीजिए! आपको लगी तो नहीं? | are, maaf keejiye! aapko lagi to nahin? | Oh, I'm sorry! You're not hurt, are you? | pl_bump_sorry | pl_bump_fine,pl_pass_ask,pl_cup_sorry
+= کوئی بات نہیں، بھائی صاحب۔ | कोई बात नहीं, भाई साहब। | koi baat nahin, bhai saahab. | It's all right, sir. | pl_bump_fine | pl_bump_sorry,pl_cup_fine,pl_pass_yes
+= معاف کر دیجیے، دادی! کپ ٹوٹ گیا۔ | माफ़ कर दीजिए, दादी! कप टूट गया। | maaf kar deejiye, daadi! kap toot gaya. | I'm sorry, Grandma! The cup broke. | pl_cup_sorry | pl_cup_fine,pl_bump_sorry,pl_water_thank
+= کوئی بات نہیں، بیٹا۔ | कोई बात नहीं, बेटा। | koi baat nahin, beta. | Never mind, dear. | pl_cup_fine | pl_cup_sorry,pl_bump_fine,pl_water_give
+= معاف کیجیے، ذرا راستہ دیجیے۔ | माफ़ कीजिए, ज़रा रास्ता दीजिए। | maaf keejiye, zara raasta deejiye. | Excuse me, could I get past? | pl_pass_ask | pl_pass_yes,pl_bump_sorry,pl_water_give
+= جی ہاں، آ جائیے۔ | जी हाँ, आ जाइए। | ji haan, aa jaaiye. | Yes, of course, come through. | pl_pass_yes | pl_pass_ask,pl_water_thank,pl_bump_sorry
+
+# which_you | How are you? Three ways to ask | The word for "you" tells you who is being asked | polite | 0..4 | 1
+= آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you? (to an older man) | pl_you_old_man | pl_you_old_woman,pl_you_friend_m,pl_you_boy
+= آپ کیسی ہیں؟ | आप कैसी हैं? | aap kaisi hain? | How are you? (to an older woman) | pl_you_old_woman | pl_you_old_man,pl_you_friend_f,pl_you_girl
+= تم کیسے ہو؟ | तुम कैसे हो? | tum kaise ho? | How are you? (to a man who is a friend) | pl_you_friend_m | pl_you_friend_f,pl_you_old_man,pl_you_old_pair
+= تم کیسی ہو؟ | तुम कैसी हो? | tum kaisi ho? | How are you? (to a woman who is a friend) | pl_you_friend_f | pl_you_friend_m,pl_you_old_woman,pl_you_friend_pair
+= تو کیسا ہے؟ | तू कैसा है? | tu kaisa hai? | How are you? (to your own little boy) | pl_you_boy | pl_you_girl,pl_you_old_man,pl_you_old_woman
+= تو کیسی ہے؟ | तू कैसी है? | tu kaisi hai? | How are you? (to your own little girl) | pl_you_girl | pl_you_boy,pl_you_old_woman,pl_you_old_man
+= آپ دونوں کیسے ہیں؟ | आप दोनों कैसे हैं? | aap donon kaise hain? | How are you both? (to two older people) | pl_you_old_pair | pl_you_friend_pair,pl_you_old_man,pl_you_old_woman
+= تم دونوں کیسے ہو؟ | तुम दोनों कैसे हो? | tum donon kaise ho? | How are you both? (to two friends) | pl_you_friend_pair | pl_you_old_pair,pl_you_friend_m,pl_you_friend_f
+
+# polite_offers | Sit down, have some tea | The same offer to somebody older, or to a friend or a child | polite | 0..4 | 1
+= چائے پیجیے۔ | चाय पीजिए। | chaay peejiye. | Have some tea. (to an older man) | pl_tea_old | pl_tea_friend,pl_door_old,pl_seat_old
+= چائے پیو۔ | चाय पियो। | chaay piyo. | Have some tea. (to a friend) | pl_tea_friend | pl_tea_old,pl_door_friend,pl_mango_boy
+= اندر آئیے۔ | अंदर आइए। | andar aaiye. | Come in. (to an older man) | pl_door_old | pl_door_friend,pl_tea_old,pl_mango_old
+= اندر آؤ۔ | अंदर आओ। | andar aao. | Come in. (to a friend) | pl_door_friend | pl_door_old,pl_seat_girl,pl_tea_friend
+= یہاں بیٹھیے۔ | यहाँ बैठिए। | yahaan baithiye. | Sit here. (to an older woman) | pl_seat_old | pl_seat_girl,pl_mango_old,pl_door_old
+= یہاں بیٹھو۔ | यहाँ बैठो। | yahaan baitho. | Sit here. (to a child) | pl_seat_girl | pl_seat_old,pl_door_friend,pl_mango_boy
+= یہ آم لیجیے۔ | यह आम लीजिए। | ye aam leejiye. | Take this mango. (to an older woman) | pl_mango_old | pl_mango_boy,pl_seat_old,pl_tea_old
+= یہ آم لو۔ | यह आम लो। | ye aam lo. | Take this mango. (to a child) | pl_mango_boy | pl_mango_old,pl_seat_girl,pl_tea_friend
+
 # pronoun_actions | Who is doing it? | Hear who is acting and pick the matching scene | pronoun | 0..4 | 1
 = وہ کھا رہا ہے۔ | वह खा रहा है। | vo khaa raha hai. | He is eating. | si_boy_eat | si_girl_eat,si_both_eat,si_boy_drink
 = وہ کھا رہی ہے۔ | वह खा रही है। | vo khaa rahi hai. | She is eating. | si_girl_eat | si_boy_eat,si_both_eat,si_girl_drink
@@ -27,6 +77,76 @@
 = وہ گھر کی طرف جا رہا ہے۔ | वह घर की तरफ़ जा रहा है। | vo ghar ki taraf jaa raha hai. | He is going toward the house. | si_to_house | si_from_house,si_between_trees,si_both_walk
 = وہ گھر سے باہر جا رہا ہے۔ | वह घर से बाहर जा रहा है। | vo ghar se baahar jaa raha hai. | He is going out from the house. | si_from_house | si_to_house,si_door_open,si_both_walk
 = گھر دو پیڑوں کے بیچ ہے۔ | घर दो पेड़ों के बीच है। | ghar do peron ke beech hai. | The house is between two trees. | si_between_trees | si_to_house,si_from_house,home
+
+# who_speaks | I, you, we or they? | The boy in yellow is talking to the one beside him: who does he mean? | pronoun | 0..4 | 1
+= میں بیٹھا ہوں۔ | मैं बैठा हूँ। | main baitha hoon. | I am sitting. | wh_sit_me | wh_sit_you,wh_sit_us,wh_sit_them
+= تم بیٹھی ہو۔ | तुम बैठी हो। | tum baithi ho. | You are sitting. | wh_sit_you | wh_sit_me,wh_sit_us,wh_sit_them
+= ہم بیٹھے ہیں۔ | हम बैठे हैं। | ham baithe hain. | We are sitting. | wh_sit_us | wh_sit_me,wh_sit_you,wh_sit_them
+= وہ لوگ بیٹھے ہیں۔ | वे लोग बैठे हैं। | ve log baithe hain. | They are sitting. | wh_sit_them | wh_sit_me,wh_sit_you,wh_sit_us
+= میں ناچ رہا ہوں۔ | मैं नाच रहा हूँ। | main naach raha hoon. | I am dancing. | wh_dance_me | wh_dance_you,wh_dance_us,wh_dance_them
+= تم ناچ رہی ہو۔ | तुम नाच रही हो। | tum naach rahi ho. | You are dancing. | wh_dance_you | wh_dance_me,wh_dance_us,wh_dance_them
+= ہم ناچ رہے ہیں۔ | हम नाच रहे हैं। | ham naach rahe hain. | We are dancing. | wh_dance_us | wh_dance_me,wh_dance_you,wh_dance_them
+= وہ لوگ ناچ رہے ہیں۔ | वे लोग नाच रहे हैं। | ve log naach rahe hain. | They are dancing. | wh_dance_them | wh_dance_me,wh_dance_you,wh_dance_us
+
+# done_to | Who does it to whom? | The same two people both ways round: hear which of them it is done to | object | 0..4 | 1
+= لڑکا لڑکی کو بلا رہا ہے۔ | लड़का लड़की को बुला रहा है। | larka larki ko bula raha hai. | The boy is calling the girl. | wh_call_boy_girl | wh_call_girl_boy,wh_feed_boy_girl,wh_feed_girl_boy
+= لڑکی لڑکے کو بلا رہی ہے۔ | लड़की लड़के को बुला रही है। | larki larke ko bula rahi hai. | The girl is calling the boy. | wh_call_girl_boy | wh_call_boy_girl,wh_feed_boy_girl,wh_feed_girl_boy
+= لڑکی کو لڑکا کھانا کھلا رہا ہے۔ | लड़की को लड़का खाना खिला रहा है। | larki ko larka khaana khila raha hai. | The boy is feeding the girl. | wh_feed_boy_girl | wh_call_boy_girl,wh_call_girl_boy,wh_feed_girl_boy
+= لڑکے کو لڑکی کھانا کھلا رہی ہے۔ | लड़के को लड़की खाना खिला रही है। | larke ko larki khaana khila rahi hai. | The girl is feeding the boy. | wh_feed_girl_boy | wh_call_boy_girl,wh_call_girl_boy,wh_feed_boy_girl
+= آدمی لڑکے کو اٹھا رہا ہے۔ | आदमी लड़के को उठा रहा है। | aadmi larke ko utha raha hai. | The man is lifting the boy. | wh_lift_man_boy | wh_lift_boy_man,wh_bathe_man_boy,wh_bathe_boy_man
+= لڑکا آدمی کو اٹھا رہا ہے۔ | लड़का आदमी को उठा रहा है। | larka aadmi ko utha raha hai. | The boy is lifting the man. | wh_lift_boy_man | wh_lift_man_boy,wh_bathe_man_boy,wh_bathe_boy_man
+= لڑکے کو آدمی نہلا رہا ہے۔ | लड़के को आदमी नहला रहा है। | larke ko aadmi nehla raha hai. | The man is bathing the boy. | wh_bathe_man_boy | wh_lift_man_boy,wh_lift_boy_man,wh_bathe_boy_man
+= آدمی کو لڑکا نہلا رہا ہے۔ | आदमी को लड़का नहला रहा है। | aadmi ko larka nehla raha hai. | The boy is bathing the man. | wh_bathe_boy_man | wh_lift_man_boy,wh_lift_boy_man,wh_bathe_man_boy
+
+# me_or_you | Me, you, him or us? | The boy in yellow is talking: hear who the dog is looking at and who gets bitten | object | 0..4 | 1
+= کتا مجھے دیکھ رہا ہے۔ | कुत्ता मुझे देख रहा है। | kutta mujhe dekh raha hai. | The dog is looking at me. | wh_dog_me | wh_dog_you,wh_dog_him,wh_dog_us
+= کتا تمہیں دیکھ رہا ہے۔ | कुत्ता तुम्हें देख रहा है। | kutta tumhein dekh raha hai. | The dog is looking at you. | wh_dog_you | wh_dog_me,wh_dog_him,wh_dog_us
+= کتا اسے دیکھ رہا ہے۔ | कुत्ता उसे देख रहा है। | kutta use dekh raha hai. | The dog is looking at him. | wh_dog_him | wh_dog_me,wh_dog_you,wh_dog_us
+= کتا ہمیں دیکھ رہا ہے۔ | कुत्ता हमें देख रहा है। | kutta hamein dekh raha hai. | The dog is looking at us. | wh_dog_us | wh_dog_me,wh_dog_you,wh_dog_him
+= مجھے مچھر کاٹ رہا ہے۔ | मुझे मच्छर काट रहा है। | mujhe machchhar kaat raha hai. | A mosquito is biting me. | wh_bite_me | wh_bite_you,wh_bite_him,wh_bite_us
+= تمہیں مچھر کاٹ رہا ہے۔ | तुम्हें मच्छर काट रहा है। | tumhein machchhar kaat raha hai. | A mosquito is biting you. | wh_bite_you | wh_bite_me,wh_bite_him,wh_bite_us
+= اسے مچھر کاٹ رہا ہے۔ | उसे मच्छर काट रहा है। | use machchhar kaat raha hai. | A mosquito is biting him. | wh_bite_him | wh_bite_me,wh_bite_you,wh_bite_us
+= ہمیں مچھر کاٹ رہے ہیں۔ | हमें मच्छर काट रहे हैं। | hamein machchhar kaat rahe hain. | Mosquitoes are biting us. | wh_bite_us | wh_bite_me,wh_bite_you,wh_bite_him
+
+# given_to | Who is it given to? | Hear who gives and who gets it | receiver | 0..4 | 1
+= لڑکا لڑکی کو آم دے رہا ہے۔ | लड़का लड़की को आम दे रहा है। | larka larki ko aam de raha hai. | The boy is giving the girl a mango. | wh_give_mango_boy_girl | wh_give_mango_girl_boy,wh_give_book_boy_girl,wh_give_book_girl_boy
+= لڑکی لڑکے کو آم دے رہی ہے۔ | लड़की लड़के को आम दे रही है। | larki larke ko aam de rahi hai. | The girl is giving the boy a mango. | wh_give_mango_girl_boy | wh_give_mango_boy_girl,wh_give_book_boy_girl,wh_give_book_girl_boy
+= لڑکی کو لڑکا کتاب دے رہا ہے۔ | लड़की को लड़का किताब दे रहा है। | larki ko larka kitaab de raha hai. | The boy is giving the girl a book. | wh_give_book_boy_girl | wh_give_mango_boy_girl,wh_give_mango_girl_boy,wh_give_book_girl_boy
+= لڑکے کو لڑکی کتاب دے رہی ہے۔ | लड़के को लड़की किताब दे रही है। | larke ko larki kitaab de rahi hai. | The girl is giving the boy a book. | wh_give_book_girl_boy | wh_give_mango_boy_girl,wh_give_mango_girl_boy,wh_give_book_boy_girl
+= عورت مجھے چائے دے رہی ہے۔ | औरत मुझे चाय दे रही है। | aurat mujhe chaay de rahi hai. | The woman is giving me tea. | wh_tea_me | wh_tea_you,wh_tea_him,wh_tea_us
+= عورت تمہیں چائے دے رہی ہے۔ | औरत तुम्हें चाय दे रही है। | aurat tumhein chaay de rahi hai. | The woman is giving you tea. | wh_tea_you | wh_tea_me,wh_tea_him,wh_tea_us
+= عورت اسے چائے دے رہی ہے۔ | औरत उसे चाय दे रही है। | aurat use chaay de rahi hai. | The woman is giving him tea. | wh_tea_him | wh_tea_me,wh_tea_you,wh_tea_us
+= عورت ہمیں چائے دے رہی ہے۔ | औरत हमें चाय दे रही है। | aurat hamein chaay de rahi hai. | The woman is giving us tea. | wh_tea_us | wh_tea_me,wh_tea_you,wh_tea_him
+
+# whose_is_it | Whose is it? | A question and its short answer: find who it belongs to | owner | 0..4 | 1
+= یہ کس کا کتا ہے؟ لڑکے کا۔ | यह किसका कुत्ता है? लड़के का। | ye kiska kutta hai? larke ka. | Whose dog is this? The boy's. | wh_dog_boy | wh_dog_girl,wh_cat_boy,wh_cat_girl
+= یہ کس کا کتا ہے؟ لڑکی کا۔ | यह किसका कुत्ता है? लड़की का। | ye kiska kutta hai? larki ka. | Whose dog is this? The girl's. | wh_dog_girl | wh_dog_boy,wh_cat_boy,wh_cat_girl
+= یہ کس کی بلی ہے؟ لڑکے کی۔ | यह किसकी बिल्ली है? लड़के की। | ye kiski billi hai? larke ki. | Whose cat is this? The boy's. | wh_cat_boy | wh_dog_boy,wh_dog_girl,wh_cat_girl
+= یہ کس کی بلی ہے؟ لڑکی کی۔ | यह किसकी बिल्ली है? लड़की की। | ye kiski billi hai? larki ki. | Whose cat is this? The girl's. | wh_cat_girl | wh_dog_boy,wh_dog_girl,wh_cat_boy
+= یہ آدمی کا تھیلا ہے۔ | यह आदमी का थैला है। | ye aadmi ka thaila hai. | This is the man's bag. | wh_bag_man | wh_bag_woman,wh_umbrella_man,wh_umbrella_woman
+= یہ عورت کا تھیلا ہے۔ | यह औरत का थैला है। | ye aurat ka thaila hai. | This is the woman's bag. | wh_bag_woman | wh_bag_man,wh_umbrella_man,wh_umbrella_woman
+= یہ آدمی کی چھتری ہے۔ | यह आदमी की छतरी है। | ye aadmi ki chhatri hai. | This is the man's umbrella. | wh_umbrella_man | wh_bag_man,wh_bag_woman,wh_umbrella_woman
+= یہ عورت کی چھتری ہے۔ | यह औरत की छतरी है। | ye aurat ki chhatri hai. | This is the woman's umbrella. | wh_umbrella_woman | wh_bag_man,wh_bag_woman,wh_umbrella_man
+
+# mine_yours | Mine, yours, his or ours? | The boy in yellow is talking: hear whose it is | owner | 0..4 | 1
+= یہ میرا غبارہ ہے۔ | यह मेरा ग़ुब्बारा है। | ye mera ghubbaara hai. | This is my balloon. | wh_balloon_me | wh_balloon_you,wh_balloon_him,wh_balloon_us
+= یہ تمہارا غبارہ ہے۔ | यह तुम्हारा ग़ुब्बारा है। | ye tumhaara ghubbaara hai. | This is your balloon. | wh_balloon_you | wh_balloon_me,wh_balloon_him,wh_balloon_us
+= یہ اس کا غبارہ ہے۔ | यह उसका ग़ुब्बारा है। | ye uska ghubbaara hai. | This is his balloon. | wh_balloon_him | wh_balloon_me,wh_balloon_you,wh_balloon_us
+= یہ ہمارا غبارہ ہے۔ | यह हमारा ग़ुब्बारा है। | ye hamaara ghubbaara hai. | This is our balloon. | wh_balloon_us | wh_balloon_me,wh_balloon_you,wh_balloon_him
+= یہ میری پتنگ ہے۔ | यह मेरी पतंग है। | ye meri patang hai. | This is my kite. | wh_kite_me | wh_kite_you,wh_kite_him,wh_kite_us
+= یہ تمہاری پتنگ ہے۔ | यह तुम्हारी पतंग है। | ye tumhaari patang hai. | This is your kite. | wh_kite_you | wh_kite_me,wh_kite_him,wh_kite_us
+= یہ اس کی پتنگ ہے۔ | यह उसकी पतंग है। | ye uski patang hai. | This is his kite. | wh_kite_him | wh_kite_me,wh_kite_you,wh_kite_us
+= یہ ہماری پتنگ ہے۔ | यह हमारी पतंग है। | ye hamaari patang hai. | This is our kite. | wh_kite_us | wh_kite_me,wh_kite_you,wh_kite_him
+
+# left_out | Nobody says who | The boy in yellow leaves out "I" and "you", as people do: the end of the sentence tells you | dropped | 0..4 | 1
+= آم کھا رہا ہوں۔ | आम खा रहा हूँ। | aam khaa raha hoon. | (I'm) eating a mango. | wh_eat_me | wh_eat_you,wh_eat_him,wh_eat_us
+= آم کھا رہے ہو؟ | आम खा रहे हो? | aam khaa rahe ho? | (Are you) eating a mango? | wh_eat_you | wh_eat_me,wh_eat_him,wh_eat_us
+= آم کھا رہا ہے۔ | आम खा रहा है। | aam khaa raha hai. | (He's) eating a mango. | wh_eat_him | wh_eat_me,wh_eat_you,wh_eat_us
+= آم کھا رہے ہیں۔ | आम खा रहे हैं। | aam khaa rahe hain. | (We're) eating mangoes. | wh_eat_us | wh_eat_me,wh_eat_you,wh_eat_him
+= کتاب پڑھ رہا ہوں۔ | किताब पढ़ रहा हूँ। | kitaab parh raha hoon. | (I'm) reading a book. | wh_read_me | wh_read_you,wh_read_him,wh_read_us
+= کتاب پڑھ رہے ہو؟ | किताब पढ़ रहे हो? | kitaab parh rahe ho? | (Are you) reading a book? | wh_read_you | wh_read_me,wh_read_him,wh_read_us
+= کتاب پڑھ رہا ہے۔ | किताब पढ़ रहा है। | kitaab parh raha hai. | (He's) reading a book. | wh_read_him | wh_read_me,wh_read_you,wh_read_us
+= کتابیں پڑھ رہے ہیں۔ | किताबें पढ़ रहे हैं। | kitaabein parh rahe hain. | (We're) reading books. | wh_read_us | wh_read_me,wh_read_you,wh_read_him
 
 # question_words | Who, where, when, what? | Match everyday questions to the right scene | question | 0..4 | 2
 = کون کتاب پڑھ رہی ہے؟ | कौन किताब पढ़ रही है? | kaun kitaab parh rahi hai? | Who is reading a book? | si_girl_read | si_boy_eat,si_boy_sleep,si_girl_drink

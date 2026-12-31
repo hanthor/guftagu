@@ -260,6 +260,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
                 i.key.startsWith("form:") -> c.real.forms.find { it.id == id }?.let { task("Ten real lines", env.gist(it.title), "One form in real speech",
                     if (Reaches.of(env.store, listOf(id)).isEmpty()) "Hear one form in lines people really said, then tell something with it" else "You've been reaching for this one. Hear how people say it, then tell something with it.") }
+                i.key.startsWith("act:") -> c.real.acts.find { it.id == id }?.let { task("Sorry, please, would you mind", env.gist(it.title), "One thing to say, to different people", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to") }
                 else -> c.real.talk.find { it.id == id }?.let { task("Keep the talk going", env.gist(it.title), "Short phrases from real phone calls", "Short phrases from real phone calls, for when you'd otherwise fall silent") }
             }
             Act.TRACK -> task("Words that shrink away", null, "Your kept words in real lines", "Hear them in real lines, and take out each one as it gets easy")

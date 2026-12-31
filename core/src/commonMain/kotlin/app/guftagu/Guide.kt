@@ -151,7 +151,7 @@ object Guide {
         Act.DO -> content.routines.any { it.key == i.key }
         Act.PUT -> content.boards.any { it.key == i.key }
         Act.SI -> content.structuredInput.any { "si:${it.id}" == i.key }
-        Act.REAL -> i.key == "sayings" || content.real.forms.any { "form:${it.id}" == i.key } || content.real.talk.any { "keep:${it.id}" == i.key }
+        Act.REAL -> i.key == "sayings" || content.real.forms.any { "form:${it.id}" == i.key } || content.real.talk.any { "keep:${it.id}" == i.key } || content.real.acts.any { "act:${it.id}" == i.key }
         Act.VOICES -> content.prompts.find { "round:${it.id}" == i.key }?.let { p -> library.count { c -> c.ask != null && Rounds.key(c.ask.ur) in p.asked } >= Rounds.FEWEST } == true
         else -> true
     }
@@ -223,7 +223,7 @@ object Guide {
                 "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
                 "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES; "si" -> Act.SI; PointPack.KIND -> Act.POINT; Routine.KIND -> Act.DO; Board.KIND -> Act.PUT
-                "form", "keep", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
+                "form", "keep", "act", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
                 "show" -> Act.SHOW; "shelf" -> Act.SHELF; "flow", "listened" -> Act.LISTEN
                 "deva", "script" -> Act.READ; else -> null
             }
@@ -409,6 +409,7 @@ object Guide {
                         val reached = Reaches.of(store, content.real.forms.map { it.id }).map { it.form }
                         content.real.forms.filter { it.id in reached && Real.here(it, byId).size >= Real.FORM }.forEach { add("form:${it.id}") }
                         if (spec in Curriculum.realRegister("talk", content.metadata)) content.real.talk.filter { Real.here(it, byId).size >= Real.TALK }.forEach { add("keep:${it.id}") }
+                        if (listenPhase >= 4 && spec in Curriculum.realRegister("act", content.metadata)) content.real.acts.filter { Real.here(it, byId).size >= Real.ACT }.forEach { add("act:${it.id}") }
                         if (listenPhase >= 4 && spec in Curriculum.realRegister("say", content.metadata)) add("sayings")
                     }
                     best(Act.REAL, realKeys)?.let(::add)

@@ -129,7 +129,7 @@ object PhaseEngine {
         val dialoguesDone = content.dialogues.count { "talk:${it.id}" in store.finished }
         val retellsDone = store.told.values.count { it.first > 0 }
         val roundsDone = store.finished.keys.count { it.startsWith("round:") }
-        val realSetsDone = store.finished.keys.count { it.startsWith("form:") || it.startsWith("keep:") || it.startsWith("say:") || it == "sayings" }
+        val realSetsDone = store.finished.keys.count { it.startsWith("form:") || it.startsWith("keep:") || it.startsWith("act:") || it.startsWith("say:") || it == "sayings" }
         val showsDone = content.shows.count { "show:${it.id}" in store.finished }
 
         return when (current) {

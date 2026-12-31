@@ -42,7 +42,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.
 
-**Keep the talk going, and Ten real lines** (Practise, Speaking): phrases that keep a phone call moving, and up to ten lines with one form, all picked by hand from real recordings. Hear them, notice what they share, then use them yourself. **A proverb for the moment** is there too.
+**Keep the talk going, and Ten real lines** (Practise, Speaking): phrases that keep a phone call moving, and up to ten lines with one form, all picked by hand from real recordings. Hear them, notice what they share, then use them yourself. **Sorry, please, would you mind** does the same for asking, agreeing, saying no, apologising and promising, with who says it to whom. **A proverb for the moment** is there too.
 
 **Make chai** (Practise, Speaking, Routines): do it as you're told, say it as you do it, then teach somebody who gets it wrong.
 

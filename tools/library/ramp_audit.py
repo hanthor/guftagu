@@ -99,7 +99,7 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'built',
-        'built_in': 'structured_input.txt (15 sets, 120 items, 101 vector scenes), StructuredInputScreen, Web /si',
+        'built_in': 'structured_input.txt (27 sets, 216 items, 189 vector scenes), StructuredInputScreen, Web /si',
         'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {
@@ -229,8 +229,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'solo_active'],
         'status': 'built',
-        'built_in': 'real.txt (# form 14 sets, # talk 7 sets); Reach.kt offers the forms a learner tries and misses',
-        'gap_note': 'Have a native speaker hear the six newest sets.',
+        'built_in': 'real.txt (# form 14 sets, # talk 7 sets, # act 5 sets said by different people); Reach.kt offers the forms a learner tries and misses',
+        'gap_note': 'Have a native speaker hear the newest sets.',
     },
     {
         'id': 'host_stories_3b',
@@ -1779,7 +1779,7 @@ def _parse_register_arg(reg_str, kind, deck):
         rr = phrase_register(deck)
         return f'{rr.start}..{rr.stop - 1}'
     if kind == 'real':
-        rr = real_register(deck if deck in ('form', 'talk', 'say') else 'form')
+        rr = real_register(deck if deck in ('form', 'talk', 'act', 'say') else 'form')
         return f'{rr.start}..{rr.stop - 1}'
     return '0..4'
 
@@ -1920,7 +1920,7 @@ def fit_candidate(
         if phase in (2, 3) and p90_r > 4000:
             warnings.append(f'Diglossia/register alert: p90 rank is {p90_r} (>4000) for a Phase {phase} dialogue.')
     elif kind == 'real':
-        rk = deck if deck in ('form', 'talk', 'say') else 'form'
+        rk = deck if deck in ('form', 'talk', 'act', 'say') else 'form'
         phase = real_phase(rk, '')
         subphase = phase_to_subphase('real', phase, rk)
         archetype = 'cultural_talk_and_reading_5' if rk == 'say' else 'input_output_flooding_3a'
