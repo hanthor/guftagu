@@ -875,24 +875,29 @@ function smallNotes() {
 // ---- Nurturer Together mode with By ear (no reading) TTS (#199).
 async function together() {
   const mine = here(); await voice.ready(); if (mine !== here()) return
-  let byEar = false, none = false, listenOnly = web.settings().listenOnly
+  let byEar = false, none = false, busy = false, listenOnly = web.settings().listenOnly
   const top = { title: tr('Practise with someone'), back: '/' }
   const speakLine = line => voice.say('together', [line], { whole: true })
   const drawPic = (pic, alt = '') => pic && PICS[pic] && h('img', { src: PICS[pic], alt, class: 'leaf wide' })
+  const wholePic = s => s.pages[0]?.startsWith('busy/') && h('img', { src: BUSY + s.pages[0].slice(5), alt: tr('A busy picture'), class: 'leaf full' })
   function setup() {
+    const zero = h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked; if (none) busy = crowd.checked = false } })
+    // Talking about a picture asks for a few words to begin with.
+    const crowd = h('input', { type: 'checkbox', checked: busy, onchange: e => { busy = e.target.checked; if (busy) none = zero.checked = false } })
     page(top,
       h('p', {}, tr('Share one screen with a helper who speaks the language.')),
       mute() || sends(),
       h('section', { class: 'panel' },
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
-        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked } }), h('span', {}, h('b', {}, tr('Starting from zero')))),
+        h('label', { class: 'tick' }, zero, h('span', {}, h('b', {}, tr('Starting from zero')))),
+        h('label', { class: 'tick' }, crowd, h('span', {}, h('b', {}, tr('Talk about a busy picture')), h('br'), h('span', { class: 'quiet' }, tr('One crowded picture, from “where is…” to “why…”')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
       web.smallAll().length > 0 && link(tr("What you've learned about people"), '/smalltalk', 'edge'),
       // Someone who starts from zero has no small talk yet.
       button(tr('Start'), () => none ? run() : smallTalk(top, byEar, listenOnly, speakLine, run), 'main', 'play'))
   }
   function run() {
-    const plan = web.together(none, listenOnly)
+    const plan = web.together(none, listenOnly, busy)
     const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
     const [time, to] = timed()
     let reveal = false
@@ -925,7 +930,7 @@ async function together() {
         : button(tr('Next'), () => advance(true), 'main')
       page({ ...top, progress: total ? 100 * Math.max(0, done) / total : 0, bottom },
         helperBox,
-        grid || (s.pic ? drawPic(s.pic) : null),
+        grid || (s.pic ? drawPic(s.pic) : wholePic(s)),
         learnerBox)
       if (byEar) speakLine(s.helper)
     }

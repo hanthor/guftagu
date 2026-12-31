@@ -27,6 +27,25 @@ test('together mode runs with By ear (no reading) TTS and saves completion', asy
   assert.ok(done > 0, 'together completion saved')
 })
 
+test('a busy picture stays in sight while its questions go from where to why', async t => {
+  const p = await person(t, SCREEN); await begin(p, /^Just starting/, [/Hindi letters/])
+  await p.goto(U + '/together'); await p.getByLabel(/Starting from zero/).check()
+  await p.getByLabel(/Talk about a busy picture/).check()
+  assert.equal(await p.getByLabel(/Starting from zero/).isChecked(), false, 'it asks for a few words')
+  await p.getByRole('button', { name: 'Start' }).click()
+  await p.getByRole('button', { name: 'Next', exact: true }).click() // Past the small talk.
+  for (let n = 0; n < 8; n++) {
+    await p.getByText(n < 3 ? /कहाँ/ : n < 6 ? /कौन|क्या/ : /क्यों/).first().waitFor()
+    const pic = p.getByRole('img', { name: 'A busy picture' }); await pic.waitFor()
+    assert.ok(await pic.evaluate(async i => { await i.decode(); return i.naturalWidth === 960 && Math.abs(i.clientWidth / i.clientHeight - 4 / 3) < .02 }), 'the whole picture is there')
+    if (!n) { await p.shot('busy-phone'); await p.setViewportSize({ width: 1280, height: 800 })
+      const box = await pic.boundingBox(), words = await p.getByRole('heading', { name: 'For the helper' }).boundingBox(); assert.ok(words.x >= box.x + box.width, 'beside the questions on a wide screen'); await p.shot('busy-wide') }
+    await p.getByRole('button', { name: n < 3 ? 'Knew it' : 'Next' }).click()
+  }
+  await p.getByRole('heading', { name: 'Session done' }).waitFor()
+  assert.ok(await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).finished['together:busy:market']), 'the next one is another picture')
+})
+
 test('together mode has no Latin text in Hindi-only No English mode', async t => {
   const p = await person(t, SCREEN); await speaks(p); await p.goto(U)
   await p.getByRole('button', { name: 'हिन्दी', exact: true }).click()

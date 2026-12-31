@@ -128,7 +128,7 @@ MEASURES = {
     'pointing_packs': lambda: len(heads('pointing.txt')),
     'pointing_items': lambda: len({n for l in asset('pointing.txt').splitlines() if l.startswith('= ') for n in each(l.split('|')[0].strip(' ='))}),
     'rescue': lambda: listed('RESCUE'),
-    'scenes': lambda: listed('SCENES'),
+    'scenes': lambda: len(re.findall(r'^\s*BusyPicture\("', text_of('core/src/commonMain/kotlin/app/guftagu/Busy.kt'), re.M)),
     'phoneme_packs': lambda: len(heads('phonemes.txt')),
     'si_sets': lambda: len(heads('structured_input.txt')),
     'si_items': lambda: len(heads('structured_input.txt', '= ')),

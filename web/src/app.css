@@ -116,7 +116,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 @media (prefers-reduced-motion: no-preference) { .say { transition: background .15s; } }
 @media (forced-colors: active) { .say.now, .chip[aria-pressed=true] { outline: 3px solid Highlight; } .w.said { outline: 2px solid Highlight; } }
 .leaf { display: block; width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 18px; background: var(--track); align-self: center; }
-.leaf.wide { aspect-ratio: 3/2; }
+.leaf.wide { aspect-ratio: 3/2; } .leaf.full { aspect-ratio: 4/3; }
 .whiches { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); align-self: center; }
 .which { position: relative; padding: 0; border: 3px solid transparent; border-radius: 20px; background: none; } .which .leaf { width: 100%; border-radius: 16px; } .which .wide { aspect-ratio: 3 / 2; } .which.right { border-color: var(--second); } .which.wrong { border-color: var(--error); }
 .bingo { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 34rem); align-self: center; } .bingo section > div { display: grid; gap: .25rem; } .bingo .two { grid-template-columns: 1fr 1fr; } .bingo .three { grid-template-columns: repeat(3, 1fr); } .bingo button { min-height: 3.4rem; padding: 0; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); color: inherit; font-size: 1.25rem; } .bingo button[aria-pressed=true] { background: var(--second); color: var(--card); } .figure { font-size: 3rem; text-align: center; margin: 0; }
@@ -148,7 +148,7 @@ audio { width: 100%; }
    A phone on its side is as wide but too low for this, and keeps the phone's page. */
 .beside { display: none; }
 @media (min-height: 35rem) {
-  @container (min-width: 44rem) { .page > :is(.leaf, .whiches, .deeds, .board, .tray, .bingo, .scene-stage, .scene-card) { width: min(100%, 60vh); } .page > :is(.leaf.wide, .deeds, .board, .scene-stage, .scene-card) { width: min(100%, 75vh); } }
+  @container (min-width: 44rem) { .page > :is(.leaf, .whiches, .deeds, .board, .tray, .bingo, .scene-stage, .scene-card) { width: min(100%, 60vh); } .page > :is(.leaf.wide, .leaf.full, .deeds, .board, .scene-stage, .scene-card) { width: min(100%, 75vh); } }
   @container (min-width: 56rem) {
     .split > * { --tall: calc(100vh - 12.5rem); --cols: minmax(0, 3fr) minmax(20rem, 2fr); }
     .split > .page, .split > .top > div, .split > .bottom > div { max-width: 76rem; }
@@ -162,7 +162,7 @@ audio { width: 100%; }
     .split > .page > .tray { align-self: start; width: 100%; }
     .split > .page > .beside { display: block; } .split > .page > .scene-stage, .split > .page > .scene-card { display: flex; } .split .scene-inline { display: none; }
     .split > .page > .leaf, .split > .page > .front.cover { width: min(100%, var(--tall)); }
-    .split > .page > :is(.leaf.wide, .front, .board) { width: min(100%, var(--tall) * 1.5); }
+    .split > .page > :is(.leaf.wide, .front, .board) { width: min(100%, var(--tall) * 1.5); } .split > .page > .leaf.full { width: min(100%, var(--tall) * 4 / 3); }
     .split > .page > :is(.scene-stage, .scene-card) { width: min(100%, (var(--tall) - 6rem) * 1.5); } .split > .page > .front.whole { width: auto; } .split > .page > .front.whole img { max-height: var(--tall); }
     .split > .page > .sketch-canvas { width: min(100%, var(--tall) * 4 / 3); }
     .split > .page > :is(.deeds, .bingo) { width: 100%; }
