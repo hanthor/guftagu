@@ -122,7 +122,7 @@ class SharedScreensTest {
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
-            Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
+            Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Talks that stretch you", Tales.STRETCH_PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
             Triple("speaking", "A proverb for the moment", "sayings"), Triple("speaking", "Focus sprints & lifestyle", "sprints"),
         )) runComposeUiTest {
             opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened, "$part: $title")
@@ -164,7 +164,7 @@ class SharedScreensTest {
     private fun ComposeUiTest.press(label: String) { onNodeWithContentDescription(label).run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
 
     @Test fun `four things are put where the other half says`() = runComposeUiTest {
-        game("What goes where"); tap("Helper's half")
+        game("What goes where"); tap("Guide's half")
         // Which things and places these are is on the helper's half of the same phone.
         val lines = content.boards.flatMap { b -> b.things.flatMapIndexed { n, t -> b.places.mapIndexed { m, p -> Triple(b, t to n, p to m) } } }.filter { (b, t, p) -> onAllNodesWithText(b.put(t.first, p.first).read(if (env.settings.hindiFirst) "hi" else "ur")).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(4, lines.size); keep("place-helper"); tap("Learner's half"); assertTrue(here("Tap the thing, then its place"))
@@ -185,7 +185,7 @@ class SharedScreensTest {
         game("Draw what you hear"); onNodeWithText("Undo").assertIsNotEnabled()
         val sheet = onNodeWithTag("sheet"); sheet.performScrollTo(); sheet.performTouchInput { swipe(percentOffset(.2f, .3f), percentOffset(.4f, .6f), 200) }; waitForIdle(); onNodeWithText("Undo").assertIsEnabled(); keep("draw")
         val script = if (env.settings.hindiFirst) "hi" else "ur"
-        tap("Helper's half"); assertTrue(here(Line("ساتھی نے اب تک یہ بنایا ہے", "साथी ने अब तक यह बनाया है", "", "").read(script))); keep("draw-helper"); tap("Learner's half"); onNodeWithText("Undo").assertIsEnabled()
+        tap("Guide's half"); assertTrue(here(Line("ساتھی نے اب تک یہ بنایا ہے", "साथी ने अब तक यह बनाया है", "", "").read(script))); keep("draw-helper"); tap("Learner's half"); onNodeWithText("Undo").assertIsEnabled()
         tap("Check together"); assertTrue(here("You matched 0 of 4")); onAllNodes(hasClickAction() and hasText(if (script == "hi") "है" else "ہ", substring = true)).onLast().run { performScrollTo(); performClick() }; waitForIdle()
         assertTrue(here("You matched 1 of 4")); keep("draw-end"); assertTrue("barrier:draw" in env.store.finished)
     }
