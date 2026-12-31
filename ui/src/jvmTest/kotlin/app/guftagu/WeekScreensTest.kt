@@ -53,7 +53,7 @@ class WeekScreensTest {
         store.update { it.copy(level = 4) }
         mount(); go("asking"); go(Week.PAGE); assertTrue(shows("Not looked at yet")); assertFalse(shows("Could be in the language")); WeekPart.entries.forEach { assertTrue(shows(it.label)) }; shot("start")
         tap("At home"); assertTrue(shows("How is it now?")); assertFalse(shows("Small changes to try")); tap("Where I know nobody who speaks it")
-        val first = MyWeek().ideas(WeekPart.HOME, Living.FAR); first.take(3).forEach { assertTrue(shows(it.todo.en)); assertTrue(shows(it.say.forSpeaker(false).hi)) }; assertFalse(shows(first[3].todo.en)); shot("home")
+        val first = MyWeek().ideas(language.content.week, WeekPart.HOME, Living.FAR); first.take(3).forEach { assertTrue(shows(it.todo.en)); assertTrue(shows(it.say.forSpeaker(false).hi)) }; assertFalse(shows(first[3].todo.en)); shot("home")
         ui.onAllNodesWithText("I'll try this").onFirst().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle()
         assertTrue(shows("You've chosen this")); assertEquals(first[0].id, week.trying.single().idea); assertEquals(WeekHow.COULD, week.how[WeekPart.HOME])
         ui.onNodeWithTag("week-own").performTextInput("sing to the baby"); tap("I'll try my own idea"); assertEquals("sing to the baby", week.trying.first().own); assertTrue(shows("What you're trying"))
@@ -74,5 +74,5 @@ class WeekScreensTest {
         go("asking"); go("${Week.PAGE}:friends"); tap("Meet new people"); assertTrue(shows("People you've met"))
     }
 
-    @Test fun aTabletHasRoomForIt() { size = 1280 to 800; people.live(Living.NEAR); week.mark(WeekPart.MEDIA, WeekHow.LIVED); week.choose(Week.idea("home-list")!!, 98); mount(); go(Week.PAGE); assertTrue(shows("What you're trying")); shot("tablet") }
+    @Test fun aTabletHasRoomForIt() { size = 1280 to 800; people.live(Living.NEAR); week.mark(WeekPart.MEDIA, WeekHow.LIVED); week.choose(language.content.week.first { it.id == "home-list" }, 98); mount(); go(Week.PAGE); assertTrue(shows("What you're trying")); shot("tablet") }
 }

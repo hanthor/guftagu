@@ -34,3 +34,10 @@ test('it fits a laptop, and a small screen with large text and no Latin in No En
   await p.locator('main .card').first().click(); await p.locator('main .chip').nth(3).click(); await p.locator('section.panel').first().waitFor(); await fits(p, 'part'); assert.deepEqual(await latin(p), [])
   await p.locator('section.panel > button.edge').first().click(); await p.goto(U + '/week?n=1'); await p.locator('textarea').waitFor(); await large(p); await fits(p, 'change'); assert.deepEqual(await latin(p), [])
 })
+
+test('the changes are fetched only when the page is opened, and again if that failed', async t => {
+  const p = await person(t, { ...SCREEN, serviceWorkers: 'block' }); await begin(p, /^Just starting/, [/Hindi letters/]); let asked = 0
+  await p.route('**/a/week-*.txt', r => ++asked === 1 ? r.abort() : r.continue())
+  await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: 'Your week in the language' }).waitFor(); assert.equal(asked, 0)
+  await p.getByRole('link', { name: 'Your week in the language' }).click(); await p.tap1('Try again'); await p.getByRole('link', { name: 'At home' }).waitFor(); assert.equal(asked, 2)
+})

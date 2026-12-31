@@ -132,5 +132,5 @@ Asking, accepting, turning down, apologising, promising: how people here do thin
 - Status: built
 - Owner: code
 - Needs: X-14
-- Have: core/src/commonMain/kotlin/app/guftagu/Week.kt#val IDEAS, ui/src/commonMain/kotlin/app/guftagu/WeekScreen.kt, core/src/commonTest/kotlin/app/guftagu/WeekTest.kt#theWeekShowsWhatIsLivedAndWhatCouldBe, ui/src/jvmTest/kotlin/app/guftagu/WeekScreensTest.kt#theyLookAtTheirWeekAndChooseWhatToTry, web/test/week.test.mjs
+- Have: core/src/commonMain/kotlin/app/guftagu/Week.kt#class MyWeek, app/src/main/assets/languages/ur/week.txt#home-meal, ui/src/commonMain/kotlin/app/guftagu/WeekScreen.kt, core/src/commonTest/kotlin/app/guftagu/WeekTest.kt#theWeekShowsWhatIsLivedAndWhatCouldBe, ui/src/jvmTest/kotlin/app/guftagu/WeekScreensTest.kt#theyLookAtTheirWeekAndChooseWhatToTry, web/test/week.test.mjs
 - Source: Phase 4 guide, home world and host world

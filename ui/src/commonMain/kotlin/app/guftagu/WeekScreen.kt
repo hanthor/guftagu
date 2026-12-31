@@ -12,8 +12,9 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun WeekEntry(env: Env, open: (String) -> Unit) =
     Entry("Your week in the language", null, tr("Home, work, friends: small changes you choose"), false, Pic(env, "clock")) { open(Week.PAGE) }
 
+private fun weekIdea(env: Env, id: String) = env.content.week.find { it.id == id }
 /** What a change is, in our words or the learner's. */
-@Composable private fun Changed(env: Env, c: WeekChange) = Week.idea(c.idea)?.let { Text(env.gist(it.todo), style = MaterialTheme.typography.titleMedium) } ?: Written(c.own)
+@Composable private fun Changed(env: Env, c: WeekChange) = weekIdea(env, c.idea)?.let { Text(env.gist(it.todo), style = MaterialTheme.typography.titleMedium) } ?: Written(c.own)
 
 /** The parts of a week by how far each is lived in the language, and the changes the learner is trying. Nothing is counted. */
 @Composable fun WeekScreen(env: Env, open: (String) -> Unit) = Page("Your week in the language", env, feedback = null) {
@@ -48,7 +49,7 @@ import androidx.compose.ui.unit.dp
         Text(tr("Small changes to try"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         if (!week.room) full()
         // Put in order once, so that one just taken up stays where it is and none is passed over.
-        val order = rememberSaveable(living) { week.ideas(part, living).joinToString(" ") { it.id } }.split(' ').mapNotNull(Week::idea)
+        val order = rememberSaveable(living) { week.ideas(env.content.week, part, living).joinToString(" ") { it.id } }.split(' ').mapNotNull { weekIdea(env, it) }
         Meeting.few(order, turn).forEach { i -> key(i.id) { Panel {
             Text(env.gist(i.todo), style = MaterialTheme.typography.titleMedium)
             Quiet("You could say")
@@ -71,7 +72,7 @@ import androidx.compose.ui.unit.dp
 
 /** One change the learner has chosen: what to say, how it goes, and whether it has become part of the week. */
 @Composable fun WeekChangeScreen(env: Env, change: WeekChange) {
-    val week = env.week; val c = remember { change }; val idea = Week.idea(c.idea)
+    val week = env.week; val c = remember { change }; val idea = weekIdea(env, c.idea)
     var note by rememberSaveable { mutableStateOf(c.note) }
     fun keepNote() { if (note.trim() != c.note) week.note(c.id, note) }
     Page(c.part.label, env, feedback = null, bottom = {

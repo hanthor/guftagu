@@ -242,7 +242,10 @@ export default function pages(kit) {
   const ALONE = () => quiet('These notes stay on this device only, and out of every backup.')
   const changed = c => c.idea ? h('b', {}, c.idea.todo) : h('b', { dir: 'auto' }, c.own)
   const tried = all => list(all.map(c => h('li', {}, h('a', { class: 'card', href: `/week?n=${c.id}` }, h('span', { class: 'quiet' }, tr(c.part.label)), changed(c), c.note && h('span', { dir: 'auto' }, c.note)))))
-  function week() {
+  async function week() {
+    const mine = location.href; let failed = false; try { await kit.load.week() } catch { failed = true }
+    if (mine !== location.href) return
+    if (failed) return page({ title: tr('Your week in the language'), back: '/practise/speaking' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), week, 'main'))
     const q = at(), web = kit.web(); if (q.get('n')) return change(+q.get('n')); if (q.get('part')) return part(q.get('part'))
     const all = web.weekChanges(), trying = all.filter(c => !c.kept), kept = all.filter(c => c.kept)
     page({ title: tr('Your week in the language'), back: '/practise/speaking' },
