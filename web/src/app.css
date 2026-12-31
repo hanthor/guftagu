@@ -69,6 +69,7 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 button, .button { font: inherit; cursor: pointer; color: var(--primary); background: none; border: 0; border-radius: 16px; min-height: 3rem; padding: .375rem 1rem; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; text-align: center; }
 html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .main { width: 100%; min-height: 3.375rem; background: var(--primary); color: var(--on-primary); } .main:disabled { opacity: .4; cursor: default; }
+.rungs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; } .rungs button { flex-direction: column; gap: 0; min-height: 3.125rem; }
 .tonal { background: var(--second-soft); color: var(--on-second-soft); border-radius: 24px; } .edge { border: 1px solid var(--edge); } .danger { color: var(--error); }
 .icon { min-width: 3rem; padding: .5rem; border-radius: 50%; } svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; } [dir=rtl] .flip { transform: scaleX(-1); }
 .pick { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 18px; flex-direction: column; align-items: flex-start; text-align: start; gap: 0; padding: .75rem 1rem; } .pick span { font-weight: 400; color: var(--quiet); font-size: .9375rem; }

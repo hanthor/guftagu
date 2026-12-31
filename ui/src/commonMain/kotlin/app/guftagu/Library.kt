@@ -138,6 +138,7 @@ val PRACTISE = listOf(
     val level = env.settings.effectiveSpeakPhase
     val ways = buildList<Pair<Int, @Composable () -> Unit>> {
         if (level < 3) add(3 to { TellCard(env, open) })
+        if (env.content.pointing.isNotEmpty()) add(1 to { SayEntry(env, open) })
         add(2 to { Entry("Routines", null, tr("Do it, say it, then teach it"), false, Pic(env, "chai")) { open("routines") } })
         add(3 to { Entry("Things to talk about", null, tr("A question, and your own answer"), false, Pic(env, "speaking")) { open("things") } })
         if (env.packs.installed.isNotEmpty()) add(3 to { Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false, Pic(env, "voices")) { open("rounds") } })

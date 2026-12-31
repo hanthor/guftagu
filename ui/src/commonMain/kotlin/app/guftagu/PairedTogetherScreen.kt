@@ -81,9 +81,9 @@ private object LiveCopy {
         val spoken = if (session.ended || liveStep == null) {
             if (session.tale.isEmpty()) Say.THANKS else Say.TOLD
         } else {
-            session.small?.let { SmallTalk.helper(it.ask, it.again, session.listenOnly) } ?: liveStep.helper
+            session.small?.let { SmallTalk.helper(it.ask, it.again, session.listenOnly) } ?: session.together.helper!!
         }
-        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst, session.small) {
+        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst, session.small, session.together.tries) {
             if (env.speaker.available) env.speaker.say(spoken)
         }
     }
@@ -138,6 +138,7 @@ private object LiveCopy {
                         seed = seed,
                         none = none,
                         listenOnly = if (isNurturer) false else set.listenOnly,
+                        say = if (isNurturer || mode != "point") emptyList() else Sayable.things(env.store, env.content.pointing, seed),
                     )
                     env.startPairedSession(frame, roleArg)
                     transport.sendControl(frame)
@@ -446,14 +447,24 @@ private object LiveCopy {
         transport.sendControl(frame)
     }
 
+    /** Both phones count the tries. */
+    fun tried(rung: Rung) {
+        env.speaker.stop()
+        val frame = PairProtocol.ControlFrame.Tried(session.sessionId, session.stepIndex, session.together.tries.rungs.size, "${rung.mark}")
+        env.liveSession = PairedSession.apply(session, frame)
+        transport.sendControl(frame)
+    }
+
     Page(
         pageTitle,
         env,
         session.together.done.toFloat() / total,
         bottom = {
             if (isNurturer) {
-                if (!step.part.checked) {
-                    Button({ advance(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
+                if (session.together.trying) {
+                    Rungs(script, ::tried)
+                } else if (!step.part.checked || step.part == Doing.NAME) {
+                    Button({ advance(step.part != Doing.NAME || session.together.tries.best > Rung.NOT_YET) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) {
                         Helper(Say.NEXT, script, false, false)
                     }
                 } else {
@@ -482,9 +493,9 @@ private object LiveCopy {
             // ── Nurturer view: helper prompt + tips + tap mirror + panel narration ───
             Panel(color = MaterialTheme.colorScheme.primaryContainer) {
                 Text(Say.HELPER.read(script), style = MaterialTheme.typography.labelLarge)
-                Helper(step.helper, script, true)
+                Helper(session.together.helper!!, script, true)
                 Helper(SittingSay.TIPS.getValue(step.part), script, false)
-                Hear(env, step.helper, script)
+                Hear(env, session.together.helper!!, script)
             }
 
             if (step.part == Doing.POINT) {
@@ -627,7 +638,7 @@ private object LiveCopy {
             // ── Learner view: strictly learner cues only (never step.helper or its tips) ─
             Panel {
                 Text(tr("You"), style = MaterialTheme.typography.labelLarge)
-                Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
+                Text(env.gist(session.together.learner!!), style = MaterialTheme.typography.titleMedium)
                 if (step.part == Doing.MEET || session.none && step.part == Doing.TALK) {
                     Scripts(step.said, set, english = true)
                     Listen(env, step.said)

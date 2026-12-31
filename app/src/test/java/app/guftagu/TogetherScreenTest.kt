@@ -41,24 +41,27 @@ class TogetherScreenTest {
         // The first is a kite, too rare a word to be kept count of; the next is milk.
         tap("अभी नहीं")
         var n = 0; val seen = mutableSetOf<String>()
-        while (!has("Well done, both of you.")) { assertTrue(n++ < 20)
-            for ((k, name) in listOf("Listen and do it" to "do", "Say what this is" to "name", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
+        while (!has("Well done, both of you.")) { assertTrue(n++ < 20); assertFalse("nothing to say that was only met today", has("Say what this is"))
+            for ((k, name) in listOf("Listen and do it" to "do", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
             tap(if (has("Answer with the words below")) "आगे" else "हाँ, आ गया") }
-        assertEquals(3, seen.size); shot("end"); assertTrue(has("धन्यवाद")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
+        assertEquals(2, seen.size); shot("end"); assertTrue(has("धन्यवाद")); assertTrue(has("To practise again")); assertEquals(app.store.day(), app.store.finished[TOGETHER]); assertTrue(app.store.words.values.any { it.sure < 0 })
         fun shown() = ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }.map { it.text }
         val before = shown(); val words = app.store.words.toMap(); ui.activityRule.scenario.recreate(); ui.waitForIdle(); assertEquals("counted once", words, app.store.words.toMap()); assertEquals("the same words after a turn of the phone", before, shown())
         tap("Another round"); assertTrue(has("दो-तीन बार कहिए")); tap("आगे")
     }
 
+    /** Three words they knew by ear yesterday, so that today they can be asked to say them. */
+    private fun knownYesterday() = ui.runOnUiThread { for (id in listOf("chai", "water", "milk")) for (w in Content.words(Together.THINGS.first { it.first == id }.second.ur)) app.store.words[w] = Known(1f, 1, app.store.day() - 1) }
+
     @Test fun someWordsAndAnUrduReader() {
-        app.store.finish(TOGETHER); ui.waitForIdle(); tap("Practise with someone"); tap("اردو"); shot("start-urdu-helper"); assertTrue(has("آپ کو پڑھانا نہیں ہے")); tap("Start"); assertTrue(has("آپ کو چائے زیادہ پسند ہے یا کافی؟")); shot("small-urdu-helper"); tap("Next"); shot("point-urdu-helper"); repeat(5) { tap("ہاں، آ گیا") }; repeat(4) { tap("ہاں، آ گیا") }; repeat(3) { tap("ہاں، آ گیا") }
+        knownYesterday(); app.store.finish(TOGETHER); ui.waitForIdle(); tap("Practise with someone"); tap("اردو"); shot("start-urdu-helper"); assertTrue(has("آپ کو پڑھانا نہیں ہے")); tap("Start"); assertTrue(has("آپ کو چائے زیادہ پسند ہے یا کافی؟")); shot("small-urdu-helper"); tap("Next"); shot("point-urdu-helper"); repeat(5) { tap("ہاں، آ گیا") }; repeat(4) { tap("ہاں، آ گیا") }; assertTrue(has("Say what this is")); shot("name"); repeat(3) { tap("بالکل ہماری طرح"); tap("آگے") }
         shot("talk-urdu-helper"); tap("What did they ask?"); tap("آگے"); tap("آگے"); assertTrue(has("Well done"))
     }
 
     @Test fun withoutEnglish() {
-        app.store.finish(TOGETHER); app.store.update { it.copy(urduOnly = true, showUr = true, showHi = false, showRo = false, lean = "ur") }; ui.waitForIdle()
+        knownYesterday(); app.store.finish(TOGETHER); app.store.update { it.copy(urduOnly = true, showUr = true, showHi = false, showRo = false, lean = "ur") }; ui.waitForIdle()
         fun look(name: String) { shot("urdu-$name"); ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { x -> x.config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { assertFalse(it.text, latin(it.text)) } } }
-        tap("کسی کے ساتھ مشق کیجیے"); look("start"); tap("شروع"); look("small"); tap("آگے"); look("point"); repeat(5) { tap("ہاں، آ گیا") }; look("do"); repeat(4) { tap("ہاں، آ گیا") }; look("name"); repeat(3) { tap("ہاں، آ گیا") }; look("talk"); tap("آگے"); tap("آگے"); look("end"); tap("ختم"); tap("کسی کے ساتھ مشق کیجیے")
+        tap("کسی کے ساتھ مشق کیجیے"); look("start"); tap("شروع"); look("small"); tap("آگے"); look("point"); repeat(5) { tap("ہاں، آ گیا") }; look("do"); repeat(4) { tap("ہاں، آ گیا") }; look("name"); tap("ابھی نہیں"); look("name-again"); repeat(3) { tap("بالکل ہماری طرح"); tap("آگے") }; look("talk"); tap("آگے"); tap("آگے"); look("end"); tap("ختم"); tap("کسی کے ساتھ مشق کیجیے")
         tap("تصویروں سے کہانی"); look("story-start"); tap("شروع"); tap("آگے"); look("story-see"); repeat(6) { tap("آگے") }; look("story-tell"); tap("آگے"); look("story-recall"); tap("آگے"); look("story-end")
     }
 
