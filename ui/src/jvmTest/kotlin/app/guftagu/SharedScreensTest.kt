@@ -122,7 +122,7 @@ class SharedScreensTest {
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Watch a film together", Films.PAGE), Triple("together", "At the market", Market.KEY), Triple("together", "Number bingo", "bingo"), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
-            Triple("speaking", "Tell it to your helper", Tales.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
+            Triple("speaking", "Tell it to your guide", Tales.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Places and things we both know", Familiar.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
             Triple("speaking", "A proverb for the moment", "sayings"), Triple("speaking", "Focus sprints & lifestyle", "sprints"),
         )) runComposeUiTest {
             opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened, "$part: $title")
@@ -152,7 +152,7 @@ class SharedScreensTest {
     @Test fun `a helper sees where things should be, and the learner uses real ones`() = runComposeUiTest {
         val board = content.boards.first()
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { PlacesScreen(env, board) } } } }
-        onNodeWithText("With a helper").performClick(); onNodeWithText(board.needs).assertExists(); onNodeWithText("Put it there yourself, and say this.").assertExists()
+        onNodeWithText("With a guide").performClick(); onNodeWithText(board.needs).assertExists(); onNodeWithText("Put it there yourself, and say this.").assertExists()
         repeat(2) { onNodeWithText("Next").performClick() }; onNodeWithText(board.needs).assertDoesNotExist(); onNodeWithText("Say this. They point to the place.").assertExists()
         onNodeWithText("Not yet").performClick(); onNodeWithText("Next").performClick(); onNodeWithText("They got it right").performClick()
     }
@@ -164,7 +164,7 @@ class SharedScreensTest {
     private fun ComposeUiTest.press(label: String) { onNodeWithContentDescription(label).run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
 
     @Test fun `four things are put where the other half says`() = runComposeUiTest {
-        game("What goes where"); tap("Helper's half")
+        game("What goes where"); tap("Guide's half")
         // Which things and places these are is on the helper's half of the same phone.
         val lines = content.boards.flatMap { b -> b.things.flatMapIndexed { n, t -> b.places.mapIndexed { m, p -> Triple(b, t to n, p to m) } } }.filter { (b, t, p) -> onAllNodesWithText(b.put(t.first, p.first).read(if (env.settings.hindiFirst) "hi" else "ur")).fetchSemanticsNodes().isNotEmpty() }
         assertEquals(4, lines.size); keep("place-helper"); tap("Learner's half"); assertTrue(here("Tap the thing, then its place"))
@@ -185,7 +185,7 @@ class SharedScreensTest {
         game("Draw what you hear"); onNodeWithText("Undo").assertIsNotEnabled()
         val sheet = onNodeWithTag("sheet"); sheet.performScrollTo(); sheet.performTouchInput { swipe(percentOffset(.2f, .3f), percentOffset(.4f, .6f), 200) }; waitForIdle(); onNodeWithText("Undo").assertIsEnabled(); keep("draw")
         val script = if (env.settings.hindiFirst) "hi" else "ur"
-        tap("Helper's half"); assertTrue(here(Line("ساتھی نے اب تک یہ بنایا ہے", "साथी ने अब तक यह बनाया है", "", "").read(script))); keep("draw-helper"); tap("Learner's half"); onNodeWithText("Undo").assertIsEnabled()
+        tap("Guide's half"); assertTrue(here(Line("ساتھی نے اب تک یہ بنایا ہے", "साथी ने अब तक यह बनाया है", "", "").read(script))); keep("draw-helper"); tap("Learner's half"); onNodeWithText("Undo").assertIsEnabled()
         tap("Check together"); assertTrue(here("You matched 0 of 4")); onAllNodes(hasClickAction() and hasText(if (script == "hi") "है" else "ہ", substring = true)).onLast().run { performScrollTo(); performClick() }; waitForIdle()
         assertTrue(here("You matched 1 of 4")); keep("draw-end"); assertTrue("barrier:draw" in env.store.finished)
     }
@@ -200,7 +200,7 @@ class SharedScreensTest {
         env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { YesNoScreen(env) {} } } } }
         fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        onNodeWithText("With a helper").performClick(); assertTrue(here("Say this aloud. They answer, and you tap what they said."))
+        onNodeWithText("With a guide").performClick(); assertTrue(here("Say this aloud. They answer, and you tap what they said."))
         var steps = 0; var misses = 0
         while (!here("Finish")) { if (here("Next")) { misses++; assertTrue(here("Tell them how it is.")); onNodeWithText("Next").performClick() } else onNodeWithText("Yes").performClick(); assertTrue(++steps < 60, "never ends") }
         assertTrue(misses >= 4); assertTrue(YesNo.KEY in env.store.finished); onNodeWithText("Another round").performClick(); assertTrue(here("Is that true?"))
@@ -210,7 +210,7 @@ class SharedScreensTest {
         env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { RefreshScreen(env, false) {} } } } }
         fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        onNodeWithText("With a helper").performClick(); assertTrue(here("Say this aloud, then let them tap the picture."))
+        onNodeWithText("With a guide").performClick(); assertTrue(here("Say this aloud, then let them tap the picture."))
         onNodeWithText("I don't know").performClick(); assertTrue(here("Listen, then tap this picture")); assertFalse(here("I don't know"))
         onNodeWithText("Enough for now").performClick(); assertTrue(here("You found 0 of 1 by ear")); assertTrue(here("Hear these once more"))
         assertTrue(here("Still to come: ${env.store.pictures.size - 1}. They will be the first ones next time.")); assertTrue(Refresh.KEY in env.store.finished)

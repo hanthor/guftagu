@@ -36,7 +36,7 @@ test('the end of a level offers the check, and staying is as good', async t => {
   const p = await talker(t); await had(p, ['show:karachi'], 6); await p.goto(U + '/path'); await heading(p, /^Level 6/)
   const sets = ['pronoun_actions', 'who_speaks', 'done_to', 'me_or_you', 'to_from_spatial', 'hello_namaste', 'hello_salaam', 'thanks_sorry', 'which_you', 'polite_offers', 'question_words', 'negation_pairs', 'want_things', 'want_to_do', 'can_cannot', 'must_neednt', 'because_why']
   const many = (kind, n) => [...Array(n).keys()].map(i => `${kind}:${i}`)
-  await had(p, [...many('point', 12), ...many('do', 4), ...many('put', 3), ...many('watch', 12), 'book:read', 'book:count', 'book:fire', 'book:tall', ...many('phonemes', 5), ...many('strip', 10), ...sets.map(s => 'si:' + s), 'yesno', 'refresh', 'say'], 1, 3)
+  await had(p, [...many('point', 12), ...many('do', 4), ...many('put', 3), ...many('watch', 12), 'book:read', 'book:count', 'book:fire', 'book:tall', ...many('phonemes', 5), ...many('strip', 10), ...sets.map(s => 'si:' + s), 'yesno', 'refresh', 'say', ...['buy:ear', 'sell:ear', 'buy:say', 'sell:say'].map(v => 'market:' + v)], 1, 3)
   await p.goto(U + '/path'); await p.getByText("You've done what's here to do alone.").waitFor(); assert.equal(await p.locator('.path .next').count(), 0); await p.shot('path-done')
   await p.goto(U); await p.getByText("You're ready for Level 2", { exact: false }).waitFor(); await p.goto(U + '/path')
   await p.getByRole('button', { name: 'Stay here a bit longer' }).click(); await p.getByRole('link', { name: 'Take the short check' }).waitFor({ state: 'detached' }); assert.ok(await steps(p).count() > 10)

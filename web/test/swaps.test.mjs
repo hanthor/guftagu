@@ -7,12 +7,12 @@ import { talker, heading, plays, records } from './talkers.mjs'
 test('both rounds are recorded and gone through, with the helper as the learner first', async t => {
   const p = await talker(t), mine = p.locator('[data-card="learner"]'), theirs = p.locator('[data-card="helper"]'), on = p.locator('.bottom .main')
   await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /^Be me for a while/ }).click(); await heading(p, 'Be me for a while'); await p.locator('.list a').nth(11).waitFor(); await p.shot('swaps', true)
-  await p.locator('.list a[href$="n=savaari"]').click(); await p.locator('[data-round]').nth(1).waitFor(); assert.match(await p.locator('[data-round="0"]').textContent(), /You: The taxi driver.*Your helper: The passenger/); await p.shot('swap', true)
+  await p.locator('.list a[href$="n=savaari"]').click(); await p.locator('[data-round]').nth(1).waitFor(); assert.match(await p.locator('[data-round="0"]').textContent(), /You: The taxi driver.*Your guide: The passenger/); await p.shot('swap', true)
   const acts = async () => {
-    await p.tap1('Act it out'); await mine.waitFor(); assert.equal(await theirs.count(), 0); await p.shot('swap-card'); await p.tap1('Hide it and pass the phone'); await p.getByText('Give the phone to your helper.').waitFor(); assert.equal(await mine.count(), 0)
+    await p.tap1('Act it out'); await mine.waitFor(); assert.equal(await theirs.count(), 0); await p.shot('swap-card'); await p.tap1('Hide it and pass the phone'); await p.getByText('Give the phone to your guide.').waitFor(); assert.equal(await mine.count(), 0)
     await p.tap1('मेरा कार्ड दिखाइए'); await theirs.waitFor(); assert.equal(await mine.count(), 0); assert.doesNotMatch(await p.locator('body').innerText(), /[A-Za-z]/, 'the helper reads no English'); await p.shot('swap-helper'); await p.tap1('छिपाइए और शुरू कीजिए'); await heading(p, 'Now talk')
   }
-  await acts(); await records(p); await p.tap1("The learner's card"); await mine.waitFor(); await p.tap1('मददगार का कार्ड'); await theirs.waitFor(); assert.equal(await mine.count(), 0, 'one card at a time'); await p.shot('swap-recording')
+  await acts(); await records(p); await p.tap1("The learner's card"); await mine.waitFor(); await p.tap1('रहनुमा का कार्ड'); await theirs.waitFor(); assert.equal(await mine.count(), 0, 'one card at a time'); await p.shot('swap-recording')
   await p.tap1('Stop recording'); await p.tap1('Keep this recording'); await p.tap1('Clear it up'); await plays(p.locator('.look')); await p.getByLabel('A new word').fill('किराया'); await p.tap1('Add'); await p.locator('.cue', { hasText: 'किराया' }).waitFor(); await on.click()
   await p.tap1('Keep the new words'); await p.tap1('Record the explanation'); await p.waitForTimeout(500); await p.tap1('Stop recording'); await p.locator('.tape').waitFor(); await on.click()
   // Then the learner is themselves. A later visit goes on from there.

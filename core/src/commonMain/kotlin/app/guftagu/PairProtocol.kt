@@ -46,7 +46,7 @@ object PairProtocol {
         val script = params["s"].orEmpty()
         val nonce = params["c"].orEmpty()
         if (ticket.isBlank() || role !in VALID_ROLES || script !in VALID_SCRIPTS || nonce.isBlank()) return null
-        return PairUri(ticket, alias.ifBlank { role }, role, script, nonce)
+        return PairUri(ticket, guideName(alias.ifBlank { role }), role, script, nonce)
     }
 
     /** Only already-paired peers in [allowlist] or first-time callers holding the active single-use [activeNonce] pass. */
@@ -407,7 +407,7 @@ object PairProtocol {
             "HELLO" -> ControlFrame.Hello(
                 version = o["version"]?.jsonPrimitive?.intOrNull ?: PROTOCOL_VERSION,
                 role = o["role"]?.jsonPrimitive?.content.orEmpty(),
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 nonce = o["nonce"]?.jsonPrimitive?.content.orEmpty(),
                 phase = o["phase"]?.jsonPrimitive?.intOrNull ?: 1,
@@ -417,14 +417,14 @@ object PairProtocol {
                 version = o["version"]?.jsonPrimitive?.intOrNull ?: PROTOCOL_VERSION,
                 accepted = o["accepted"]?.jsonPrimitive?.booleanOrNull ?: false,
                 role = o["role"]?.jsonPrimitive?.content.orEmpty(),
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 reason = o["reason"]?.jsonPrimitive?.content.orEmpty(),
             )
             "STORY_OFFER" -> ControlFrame.StoryOffer(
                 id = o["id"]?.jsonPrimitive?.content.orEmpty(),
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                speaker = guideName(o["speaker"]?.jsonPrimitive?.content.orEmpty()),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
                 bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
@@ -488,7 +488,7 @@ object PairProtocol {
                 stepId = o["stepId"]?.jsonPrimitive?.content.orEmpty(),
                 panelPath = o["panelPath"]?.jsonPrimitive?.content.orEmpty(),
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                speaker = guideName(o["speaker"]?.jsonPrimitive?.content.orEmpty()),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
                 bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),

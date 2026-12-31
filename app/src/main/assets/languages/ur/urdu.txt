@@ -1557,7 +1557,7 @@ Try again | پھر کوشش کیجیے | फिर कोशिश कीजि�
 You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
 Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
 There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
-Reminders, and stories sent straight from a helper's phone. You can take your progress along with a backup. | یاد دہانی، اور مددگار کے فون سے سیدھی آنے والی کہانیاں۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | याद-दिहानी, और मददगार के फ़ोन से सीधी आने वाली कहानियाँ। नक़ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Reminders, and stories sent straight from a guide's phone. You can take your progress along with a backup. | یاد دہانی، اور رہنما کے فون سے سیدھی آنے والی کہانیاں۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | याद-दिहानी, और रहनुमा के फ़ोन से सीधी आने वाली कहानियाँ। नक़ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
 Cards ready: %d | دہرانے کو تیار کارڈ: %d | दोहराने को तैयार कार्ड: %d
 Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
 You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
@@ -2144,9 +2144,9 @@ Everything works the same | سب کچھ ویسے ہی چلتا ہے | सब क
 Practise with someone | کسی کے ساتھ مشق کیجیے | किसी के साथ मश्क़ कीजिए
 A teacher, a friend or a relative beside you, and the app between you | کوئی استاد، دوست یا رشتے دار ساتھ ہو، اور ایپ بیچ میں | कोई उस्ताद, दोस्त या रिश्तेदार साथ हो, और ऐप बीच में
 Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do. | کسی ایسے کے ساتھ بیٹھیے جو یہ زبان بولتا ہو: استاد، دوست یا رشتے دار۔ ایپ دونوں کو بتاتی ہے کہ کیا کرنا ہے۔ | किसी ऐसे के साथ बैठिए जो यह ज़बान बोलता हो: उस्ताद, दोस्त या रिश्तेदार। ऐप दोनों को बताती है कि क्या करना है।
-Your helper reads | آپ کے ساتھی کیا پڑھتے ہیں | आपके साथी क्या पढ़ते हैं
-Put the phone between you. It takes about 10 minutes, and your helper needs no English. | فون اپنے بیچ میں رکھیے۔ اس میں کوئی دس منٹ لگتے ہیں، اور ساتھی کو انگریزی آنا ضروری نہیں۔ | फ़ोन अपने बीच में रखिए। इसमें कोई दस मिनट लगते हैं, और साथी को अंग्रेज़ी आना ज़रूरी नहीं।
-Nothing about your helper is recorded or kept. | آپ کے ساتھی کے بارے میں کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔ | आपके साथी के बारे में कुछ भी रिकॉर्ड या महफ़ूज़ नहीं किया जाता।
+Your guide reads | آپ کے رہنما کیا پڑھیں گے؟ | आपके रहनुमा क्या पढ़ेंगे?
+Put the phone between you. It takes about 10 minutes, and your guide needs no English. | فون اپنے بیچ میں رکھیے۔ اس میں کوئی دس منٹ لگتے ہیں، اور رہنما کو انگریزی آنا ضروری نہیں۔ | फ़ोन अपने बीच में रखिए। इसमें कोई दस मिनट लगते हैं, और रहनुमा को अंग्रेज़ी आना ज़रूरी नहीं।
+Nothing about your guide is recorded or kept. | آپ کے رہنما کے بارے میں کچھ بھی ریکارڈ یا محفوظ نہیں کیا جاتا۔ | आपके रहनुमा के बारे में कुछ भी रिकॉर्ड या महफ़ूज़ नहीं किया जाता।
 Another round | ایک بار اور | एक बार और
 Well done, both of you. | آپ دونوں نے بہت اچھا کیا۔ | आप दोनों ने बहुत अच्छा किया।
 To practise again | ان کی مشق پھر کیجیے | इनकी मश्क़ फिर कीजिए
@@ -2419,7 +2419,7 @@ Pure Urdu | خالص اردو | शुद्ध उर्दू
 Nastaliq only, polished Urdu and Lucknow style | صرف نستعلیق، شائستہ اردو اور لکھنوی انداز | केवल नस्तालीक़, शाइस्ता उर्दू और लखनवी अंदाज़
 Here and now | ابھی اور یہاں | अभी और यहाँ
 I'm new, or I only recognize a few greetings and words. | میں نیا ہوں، یا بس کچھ سلام اور لفظ پہچانتا ہوں۔ | मैं नया हूँ, या बस कुछ सलाम और लफ़्ज़ पहचानता हूँ।
-Visual videos, picture books, and pointing with a helper. | تصویری ویڈیو، تصویری کتابیں، اور ساتھی کے ساتھ اشارہ کرنا۔ | तस्वीरें वाली वीडियो, चित्र किताबें, और मददगार के साथ इशारा करना।
+Visual videos, picture books, and pointing with a guide. | تصویری ویڈیو، تصویری کتابیں، اور رہنما کے ساتھ اشارہ کرنا۔ | तस्वीरें वाली वीडियो, चित्र किताबें, और रहनुमा के साथ इशारा करना।
 Building stories | کہانیاں بنانا | कहानियाँ बनाना
 I catch slow, clear talk about what I can see, and simple stories. | جو سامنے دکھتا ہو اس پر دھیمی صاف بات اور آسان کہانیاں سمجھ لیتا ہوں۔ | जो सामने दिखता हो उस पर धीमी साफ़ बात और आसान कहानियाँ समझ लेता हूँ।
 Longer picture books, fables, routines, and ultra-clear short clips. | ذرا لمبی تصویری کتابیں، کہانیاں، روز کے کام، اور بہت صاف چھوٹی ریکارڈنگ۔ | ज़रा लंबी चित्र किताबें, कहानियाँ, रोज़ के काम, और बहुत साफ़ छोटी रिकॉर्डिंग।
@@ -2440,7 +2440,7 @@ Stories finished | مکمل کہانیاں | पूरी कहानिया�
 Conversations practised | کی گئی گفتگو | की गई बातचीत
 Real recordings finished | مکمل اصلی ریکارڈنگ | पूरी असली रिकॉर्डिंग
 Longest real clip | سب سے لمبی اصلی ریکارڈنگ | सबसे लंबी असली रिकॉर्डिंग
-No app replaces real people. Practise with friends, family, or a helper whenever you can. | کوئی ایپ اصلی لوگوں کی جگہ نہیں لے سکتی۔ جب بھی موقع ملے، دوستوں، گھر والوں یا کسی مددگار کے ساتھ مشق کریں۔ | कोई ऐप असली लोगों की जगह नहीं ले सकती। जब भी मौक़ा मिले, दोस्तों, घर वालों या किसी मददगार के साथ मश्क़ करें।
+No app replaces real people. Practise with friends, family, or a guide whenever you can. | کوئی ایپ اصلی لوگوں کی جگہ نہیں لے سکتی۔ جب بھی موقع ملے، دوستوں، گھر والوں یا کسی رہنما کے ساتھ مشق کریں۔ | कोई ऐप असली लोगों की जगह नहीं ले सकती। जब भी मौक़ा मिले, दोस्तों, घर वालों या किसी रहनुमा के साथ मश्क़ करें।
 Do as you hear | سنتے ہوئے کریں | सुनते हुए करें
 Say what's happening | جو ہو رہا ہے کہیں | जो हो रहा है कहें
 Teach it | کسی کو سکھائیں | किसी को सिखाएँ
@@ -2492,9 +2492,9 @@ One crowded picture, from “where is…” to “why…” | ایک بھری ہ
 Everyday situations | روزمرہ کے حالات | रोज़मर्रा के हालात
 Nothing is recorded unless you tap Record, and any recording stays only on this phone. | جب تک آپ ریکارڈ نہ دبائیں، کچھ ریکارڈ نہیں ہوتا، اور کوئی بھی ریکارڈنگ صرف اسی فون پر رہتی ہے۔ | जब तक आप रिकॉर्ड न दबाएँ, कुछ रिकॉर्ड नहीं होता, और कोई भी रिकॉर्डिंग सिर्फ़ इसी फ़ोन पर रहती है।
 You walked through an everyday situation together. Try it again another day, or pick another one. | آپ دونوں نے مل کر ایک روزمرہ کی صورتِ حال پر بات کی۔ پھر کسی دن دوبارہ آزمائیے، یا کوئی اور چنیے۔ | आप दोनों ने मिलकर एक रोज़मर्रा के हालात पर बात की। फिर किसी दिन दोबारा आज़माइए, या कोई और चुनिए।
-Record helper | مددگار کی آواز ریکارڈ کریں | मददगार की आवाज़ रिकॉर्ड करें
+Record your guide | رہنما کی آواز ریکارڈ کریں | रहनुमा की आवाज़ रिकॉर्ड करें
 Stop recording | ریکارڈنگ روکیں | रिकॉर्डिंग रोकें
-Play helper's voice | مددگار کی آواز سنیں | मददगार की आवाज़ सुनें
+Play your guide's voice | رہنما کی آواز سنیں | रहनुमा की आवाज़ सुनें
 Delete recording | ریکارڈنگ ہٹائیں | रिकॉर्डिंग हटाएँ
 Welcoming a guest | مہمان کا استقبال | मेहमान का स्वागत
 At the chai stall | چائے کی دکان پر | चाय की दुकान पर
@@ -2580,11 +2580,11 @@ Stories go to the phone encrypted, through a relay run by the makers of iroh. Th
 This page is open in another tab. Use that one, or close it first. | یہ صفحہ ایک اور ٹیب میں کھلا ہے۔ وہی استعمال کیجیے، یا پہلے اسے بند کیجیے۔ | यह पन्ना एक और टैब में खुला है। वही इस्तेमाल कीजिए, या पहले उसे बंद कीजिए।
 That didn't connect. Check the connection and try again. | رابطہ نہیں ہو سکا۔ انٹرنیٹ دیکھ لیجیے اور پھر کوشش کیجیے۔ | जुड़ नहीं पाया। इंटरनेट देख लीजिए और फिर कोशिश कीजिए।
 Pairing needs the internet. | جوڑنے کے لیے انٹرنیٹ چاہیے۔ | जोड़ने के लिए इंटरनेट चाहिए।
-Helper | مددگار | मददगार
+Guide | رہنما | रहनुमा
 Pair their phone | ان کا فون جوڑیے | उनका फ़ोन जोड़िए
 Pair another phone | ایک اور فون جوڑیے | एक और फ़ोन जोड़िए
 On the learner's phone, open Guftagu and go to Recordings and stories. | سیکھنے والے کے فون پر گفتگو کھولیے اور ”ریکارڈنگیں اور کہانیاں“ میں جائیے۔ | सीखने वाले के फ़ोन पर गुफ़्तगू खोलिए और “रिकॉर्डिंग और कहानियाँ” में जाइए।
-Tap “Pair with a nurturer”, then “Scan QR”. | ”مددگار سے جوڑیں“ دبائیے، پھر ”کیو آر اسکین کریں“۔ | “मददगार से जोड़ें” दबाइए, फिर “क्यूआर स्कैन करें”।
+Tap “Pair with a guide”, then “Scan QR”. | ”رہنما سے جوڑیں“ دبائیے، پھر ”کیو آر اسکین کریں“۔ | “रहनुमा से जोड़ें” दबाइए, फिर “क्यूआर स्कैन करें”।
 Point the phone at this code. | فون کا کیمرا اس کوڈ کی طرف کیجیے۔ | फ़ोन का कैमरा इस कोड की ओर कीजिए।
 Pairing code | جوڑنے کا کوڈ | जोड़ने का कोड
 Not in the same place? Send them the link. They paste it under “Scan QR”. It works once, while this page is open. | ایک جگہ نہیں ہیں؟ انہیں لنک بھیجیے۔ وہ اسے ”کیو آر اسکین کریں“ کے نیچے چسپاں کریں۔ لنک ایک ہی بار چلتا ہے، جب تک یہ صفحہ کھلا ہے۔ | एक जगह नहीं हैं? उन्हें लिंक भेजिए। वे उसे “क्यूआर स्कैन करें” के नीचे चिपकाएँ। लिंक एक ही बार चलता है, जब तक यह पन्ना खुला है।
@@ -2592,8 +2592,8 @@ Learners | سیکھنے والے | सीखने वाले
 Learner %d | سیکھنے والا %d | सीखने वाला %d
 Your learner | آپ کا سیکھنے والا ساتھی | आपका सीखने वाला साथी
 Not connected | جڑا ہوا نہیں ہے | जुड़ा हुआ नहीं है
-In the app, they open “Pair with a nurturer” and tap Reconnect. | وہ ایپ میں ”مددگار سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | वे ऐप में “मददगार से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
-Tap Connect here first. Then, in the app, they open “Pair with a nurturer” and tap Reconnect. | پہلے یہاں ”جڑیں“ دبائیے۔ پھر وہ ایپ میں ”مددگار سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | पहले यहाँ “जुड़ें” दबाइए। फिर वे ऐप में “मददगार से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
+In the app, they open “Pair with a guide” and tap Reconnect. | وہ ایپ میں ”رہنما سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | वे ऐप में “रहनुमा से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
+Tap Connect here first. Then, in the app, they open “Pair with a guide” and tap Reconnect. | پہلے یہاں ”جڑیں“ دبائیے۔ پھر وہ ایپ میں ”رہنما سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | पहले यहाँ “जुड़ें” दबाइए। फिर वे ऐप में “रहनुमा से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
 %s is connected. | %s: جڑ گیا۔ | %s: जुड़ गया।
 %s left. They can tap Reconnect in the app. | %s: رابطہ ختم ہوا۔ وہ ایپ میں ”دوبارہ جڑیں“ دبا سکتے ہیں۔ | %s: जुड़ाव टूट गया। वे ऐप में “दोबारा जुड़ें” दबा सकते हैं।
 They started something for two phones. That needs the app on both. | انہوں نے دو فون والی مشق شروع کی۔ اس کے لیے دونوں کے پاس ایپ ہونی چاہیے۔ | उन्होंने दो फ़ोन वाला अभ्यास शुरू किया। उसके लिए दोनों के पास ऐप होनी चाहिए।
@@ -2615,7 +2615,7 @@ Pair two phones once, and stories go straight from one to the other. | دو فو
 They send you stories from their phone or computer | وہ اپنے فون یا کمپیوٹر سے آپ کو کہانیاں بھیجتے ہیں | वे अपने फ़ोन या कंप्यूटर से आपको कहानियाँ भेजते हैं
 Yours, and only here | آپ کی، اور صرف یہیں | आपकी, और सिर्फ़ यहीं
 Two phones | دو فون | दो फ़ोन
-Pair with a nurturer | مددگار سے جوڑیں | मददगार से जोड़ें
+Pair with a guide | رہنما سے جوڑیں | रहनुमा से जोड़ें
 Words in this story | اس کہانی کے لفظ | इस कहानी के शब्द
 This private recording will be removed from this phone. | یہ ذاتی ریکارڈنگ اس فون سے ہٹا دی جائے گی۔ | यह निजी रिकॉर्डिंग इस फ़ोन से हटा दी जाएगी।
 Disconnect | رابطہ بند کریں | जुड़ाव बंद करें
@@ -2630,7 +2630,7 @@ Pairing isn't available on this device. | اس فون پر جوڑنے کی سہ�
 Show QR | کیو آر دکھائیں | क्यूआर दिखाएँ
 Scan QR | کیو آر اسکین کریں | क्यूआर स्कैन करें
 Preparing pairing code… | جوڑنے کا کوڈ بن رہا ہے… | जोड़ने का कोड बन रहा है…
-Is your helper at a computer? Send them the page for it. Then scan the code they see there. | آپ کے مددگار کمپیوٹر پر ہیں؟ انہیں اس کا صفحہ بھیجیے۔ پھر وہاں دکھنے والا کوڈ اسکین کیجیے۔ | आपके मददगार कंप्यूटर पर हैं? उन्हें उसका पन्ना भेजिए। फिर वहाँ दिखने वाला कोड स्कैन कीजिए।
+Is your guide at a computer? Send them the page for it. Then scan the code they see there. | آپ کے رہنما کمپیوٹر پر ہیں؟ انہیں اس کا صفحہ بھیجیے۔ پھر وہاں دکھنے والا کوڈ اسکین کیجیے۔ | आपके रहनुमा कंप्यूटर पर हैं? उन्हें उसका पन्ना भेजिए। फिर वहाँ दिखने वाला कोड स्कैन कीजिए।
 Send them the page | انہیں صفحہ بھیجیے | उन्हें पन्ना भेजिए
 Copy pairing link | جوڑنے کا لنک کاپی کریں | जोड़ने का लिंक कॉपी करें
 Copied. | کاپی ہو گیا۔ | कॉपी हो गया।
@@ -2668,10 +2668,10 @@ Join live session | جاری سیشن میں شامل ہوں | चल रहे 
 Start 2-phone session | دو فون سیشن شروع کریں | दो फ़ोन सत्र शुरू करें
 Pair phones first | پہلے دونوں فون جوڑیں | पहले दोनों फ़ोन जोड़ें
 Waiting for your partner to start… | ساتھی کے شروع کرنے کا انتظار ہے… | साथी के शुरू करने का इंतज़ार है…
-Your nurturer moves to the next step. | آپ کے مددگار اگلا مرحلہ کھولتے ہیں۔ | आपके मददगार अगला चरण खोलते हैं।
+Your guide moves to the next step. | آپ کے رہنما اگلا مرحلہ کھولتے ہیں۔ | आपके रहनुमा अगला चरण खोलते हैं।
 End session | سیشن ختم کریں | सत्र समाप्त करें
 Session ended. | سیشن ختم ہوا۔ | सत्र समाप्त हुआ।
-Narration from your nurturer | مددگار کی آواز میں بیان | मददगार की आवाज़ में विवरण
+Narration from your guide | رہنما کی آواز میں بیان | रहनुमा की आवाज़ में विवरण
 Saved to Personal recordings | ذاتی ریکارڈنگ میں محفوظ ہو گیا | निजी रिकॉर्डिंग में सहेजा गया
 Choose a situation | کوئی حالت چنیں | कोई स्थिति चुनें
 # Voluntary content feedback
@@ -2728,9 +2728,9 @@ Pishi the shark | پشی شارک | पिशी शार्क
 Save a recap to Personal recordings | ذاتی ریکارڈنگ میں خلاصہ محفوظ کریں | निजी रिकॉर्डिंग में सारांश सहेजें
 Record session recap | سیشن کا خلاصہ ریکارڈ کریں | सत्र का सारांश रिकॉर्ड करें
 Session recap | سیشن کا خلاصہ | सत्र का सारांश
-Your helper | آپ کا مددگار | आपका मददगार
+Your guide | آپ کے رہنما | आपके रहनुमा
 Open in Personal recordings | ذاتی ریکارڈنگ میں کھولیں | निजी रिकॉर्डिंग में खोलें
-Session recap from your nurturer | آپ کے ساتھی کی طرف سے خلاصہ | आपके साथी की ओर से सारांश
+Session recap from your guide | آپ کے رہنما کی طرف سے خلاصہ | आपके रहनुमा की ओर से सारांश
 # Hindi-Urdu parity: decks, phrases, dialogues, stories, shows, watch, and video study guides
 Shishtachar & courtesy | ششتاچار اور ادب | शिष्टाचार और आदर
 Warm everyday Hindi manners and hospitality | روزمرہ ہندی تہذیب اور مہمان نوازی | रोज़मर्रा हिंदी शिष्टाचार और आदर-सत्कार
@@ -2934,11 +2934,11 @@ Hand over the money, thank him, and say Allah Hafiz. | پیسے دیجیے، ش�
 Return the greeting and ask how much he charges to the bazaar. | سلام کا جواب دیجیے اور بازار کا کرایہ پوچھیے۔ | सलाम का जवाब दीजिए और बाज़ार का किराया पूछिए।
 Bargain gently and ask him to take three hundred fifty instead. | نرمی سے مول بھاؤ کیجیے اور ساڑھے تین سو کا پوچھیے۔ | नरमी से मोलभाव कीजिए और साढ़े तीन सौ का पूछिए।
 Thank him and confirm you'll show the turn near the main roundabout. | شکریہ کہیے اور بتائیے کہ چوک کے پاس رکنے کو کہیں گے۔ | शुक्रिया कहिए और बताइए कि चौक के पास रुकने को कहेंगे।
-Share one screen with a helper | مددگار کے ساتھ ایک ہی اسکرین پر مشق | मददगार के साथ एक ही स्क्रीन पर अभ्यास
-Share one screen with a helper who speaks the language. | زبان جاننے والے مددگار کے ساتھ ایک ہی اسکرین پر مشق کیجیے۔ | भाषा जानने वाले मददगार के साथ एक ही स्क्रीन पर अभ्यास कीजिए।
-Speak every helper prompt aloud and hide the text. | مددگار کی ہر ہدایت بول کر سنائیں اور لکھا ہوا چھپائیں۔ | मददगार की हर बात बोलकर सुनाएँ और लिखा हुआ छुपाएँ।
+Share one screen with a guide | رہنما کے ساتھ ایک ہی اسکرین پر مشق | रहनुमा के साथ एक ही स्क्रीन पर अभ्यास
+Share one screen with a guide who speaks the language. | زبان جاننے والے رہنما کے ساتھ ایک ہی اسکرین پر مشق کیجیے۔ | भाषा जानने वाले रहनुमा के साथ एक ही स्क्रीन पर अभ्यास कीजिए।
+Speak every prompt for the guide aloud and hide the text. | رہنما کے لیے لکھی ہر بات بول کر سنائیں اور لکھا ہوا چھپائیں۔ | रहनुमा के लिए लिखी हर बात बोलकर सुनाएँ और लिखा हुआ छुपाएँ।
 Starting from zero | بالکل صفر سے شروع کریں | बिल्कुल शुरुआत से
-For the helper | مددگار کے لیے | मददगार के लिए
+For the guide | رہنما کے لیے | रहनुमा के लिए
 For you | آپ کے لیے | आपके लिए
 Knew it | پتا تھا | पता था
 Not yet | ابھی نہیں | अभी नहीं
@@ -3179,7 +3179,7 @@ Hear a sentence and tap the matching picture before seeing the words | الفا�
 Listen and tap the matching picture. | سنیے اور صحیح تصویر دبائیے۔ | सुनिए और सही तस्वीर दबाइए।
 Tap the picture that matches what you hear | جو سنیے اس کے مطابق تصویر دبائیے | जो सुनिए उसके हिसाब से तस्वीर दबाइए
 Solo | اکیلے | अकेले
-With a helper | مددگار کے ساتھ | मददगार के साथ
+With a guide | رہنما کے ساتھ | रहनुमा के साथ
 Say this aloud, then let them tap the picture. | یہ بلند آواز سے کہیے، پھر انھیں تصویر دبانے دیجیے۔ | यह ज़ोर से कहिए, फिर उन्हें तस्वीर दबाने दीजिए।
 Hear a short sentence and tap one of four scenes. | چھوٹا سا جملہ سنیے اور چار میں سے ایک تصویر دبائیے۔ | छोटा-सा वाक्य सुनिए और चार में से एक तस्वीर दबाइए।
 
@@ -3201,12 +3201,12 @@ Partner filled %d of %d | ساتھی نے %d میں سے %d بھرے | साथ
 Send voice hint | آواز میں اشارہ بھیجیں | आवाज़ में इशारा भेजें
 Play hint %d | اشارہ %d سنیں | इशारा %d सुनें
 Choose a game | ایک کھیل چنیے | एक खेल चुनिए
-One helper | ایک مددگار | एक मददगार
+One guide | ایک رہنما | एक रहनुमा
 Two-way (50/50) | دو طرفہ (50/50) | दो-तरफ़ा (50/50)
 Side A | حصہ ا | हिस्सा अ
 Learner's half | سیکھنے والے کا حصہ | सीखने वाले का हिस्सा
 Side B | حصہ ب | हिस्सा ब
-Helper's half | مددگار کا حصہ | मददगार का हिस्सा
+Guide's half | رہنما کا حصہ | रहनुमा का हिस्सा
 Hide partner QR | ساتھی کا کوڈ چھپائیں | साथी का कोड छिपाएँ
 Show partner QR | ساتھی کا کوڈ دکھائیں | साथी का कोड दिखाएँ
 New round | نیا دور | नया दौर
@@ -3244,7 +3244,7 @@ Focus this week's hints on past-tense 'ne' and whether the verb matches the pers
 Postpositions and oblique forms | حروفِ ربط اور بدلی ہوئی صورتیں | परसर्ग और बदला हुआ रूप
 Focus this week's hints on postpositions and word changes before them. | اس ہفتے کے اشارے حروفِ ربط اور ان سے پہلے لفظ کی تبدیلی پر رکھیں۔ | इस हफ़्ते के इशारे परसर्ग और उनसे पहले शब्द के बदलाव पर रखें।
 Verb aspect and compound verbs | فعل کا انداز اور مرکب فعل | क्रिया का रूप और संयुक्त क्रियाएँ
-Focus this week's hints on ongoing vs completed actions and helper verbs. | اس ہفتے کے اشارے جاری اور مکمل کام اور مددگار افعال پر رکھیں۔ | इस हफ़्ते के इशारे जारी और पूरे काम तथा सहायक क्रियाओं पर रखें।
+Focus this week's hints on ongoing vs completed actions and helping verbs. | اس ہفتے کے اشارے جاری اور مکمل کام اور مددگار افعال پر رکھیں۔ | इस हफ़्ते के इशारे जारी और पूरे काम तथा सहायक क्रियाओं पर रखें।
 Politeness and natural connectors | شائستگی اور قدرتی جوڑنے والے لفظ | शिष्टता और सहज जोड़ने वाले शब्द
 Focus this week's hints on aap/tum consistency and natural spoken connectors. | اس ہفتے کے اشارے آپ اور تم کے درست استعمال اور قدرتی جوڑنے والے لفظوں پر رکھیں۔ | इस हफ़्ते के इशारे आप और तुम के सही उपयोग और बोलचाल के सहज शब्दों पर रखें।
 Sent. | بھیج دیا گیا۔ | भेज दिया गया।
@@ -3359,7 +3359,7 @@ A gentle giant bunny responds to three cheeky forest critters | ایک نرم د
 Wordless CC-BY shorts to narrate live or retell smoothly | بغیر بات چیت والی مختصر فلمیں جنھیں آپ خود بیان کریں | बिना संवाद वाली छोटी फ़िल्में जिन्हें आप ख़ुद बयान करें
 Narrated: %d of %d | بیان کردہ: %d میں سے %d | बयान की गईं: %d में से %d
 Wordless shorts to narrate | بغیر مکالمے کی مختصر فلمیں | बिना संवाद वाली छोटी फ़िल्में
-Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a helper or recorded for yourself. | بغیر آواز کی کہانی والی مختصر فلم دیکھیں، ہر موقع پر روکیں، اور بتائیں کہ کیا ہو رہا ہے — مددگار کے ساتھ یا خود ریکارڈ کر کے۔ | बिना संवाद की छोटी फ़िल्म देखें, हर मोड़ पर रोकें, और बताएँ कि क्या हो रहा है — मददगार के साथ या ख़ुद रिकॉर्ड करके।
+Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a guide or recorded for yourself. | بغیر آواز کی کہانی والی مختصر فلم دیکھیں، ہر موقع پر روکیں، اور بتائیں کہ کیا ہو رہا ہے — رہنما کے ساتھ یا خود ریکارڈ کر کے۔ | बिना संवाद की छोटी फ़िल्म देखें, हर मोड़ पर रोकें, और बताएँ कि क्या हो रहा है — रहनुमा के साथ या ख़ुद रिकॉर्ड करके।
 I've narrated it | میں نے بیان کر دیا | मैंने बयान कर दिया
 Pause moments | رکنے کے لمحات | रुकने के पल
 Pause here to narrate what you saw, then keep watching. | یہاں روک کر جو دیکھا وہ بتائیں، پھر آگے دیکھیں۔ | यहाँ रोककर जो देखा वह बताएँ, फिर आगे देखें।
@@ -3873,27 +3873,27 @@ Grand tour | بڑا تعارفی سفر | बड़ा परिचयात्�
 Mini tour | چھوٹا تعارفی سفر | छोटा परिचयात्मक दौरा
 Lists of life | زندگی کی فہرستیں | ज़िंदगी की सूचियाँ
 Observation & gaps | مشاہدہ اور کمیاں | निरीक्षण और कमियाँ
-Guided routines, memories, tours, and field listening | معمول، یادوں، محلوں اور روزمرہ گفتگو کو سننے کے رہنما | दिनचर्या, यादों, मोहल्लों और रोज़मर्रा बातचीत को सुनने के मार्गदर्शक
+Guided routines, memories, tours, and field listening | معمول، یادوں، محلوں اور روزمرہ گفتگو کے بارے میں سوال | दिनचर्या, यादों, मोहल्लों और रोज़मर्रा बातचीत के बारे में सवाल
 Food and drink | کھانا پینا | खाना-पीना
 Errands | باہر کے کام | बाहर के काम
 Getting about | آنا جانا | आना-जाना
 Health and hair | صحت اور بال | सेहत और बाल
 With other people | لوگوں کے ساتھ | लोगों के साथ
 List the steps | موٹی موٹی باتیں | मोटी-मोटी बातें
-Your helper tells how it goes, in a few plain steps. | آپ کے مددگار تھوڑے سے لفظوں میں بتائیں گے کہ یہ کیسے ہوتا ہے۔ | आपके मददगार थोड़े से लफ़्ज़ों में बताएँगे कि यह कैसे होता है।
+Your guide tells how it goes, in a few plain steps. | آپ کے رہنما تھوڑے سے لفظوں میں بتائیں گے کہ یہ کیسے ہوتا ہے۔ | आपके रहनुमा थोड़े से लफ़्ज़ों में बताएँगे कि यह कैसे होता है।
 Fill in the gaps | بیچ کی باتیں جوڑیے | बीच की बातें जोड़िए
 Find together what happens in between, until it's all there. | مل کر ڈھونڈیے کہ بیچ میں کیا کیا ہوتا ہے، جب تک سب کچھ نہ آ جائے۔ | मिलकर ढूँढिए कि बीच में क्या-क्या होता है, जब तक सब कुछ न आ जाए।
 Record it | ریکارڈ کیجیے | रिकॉर्ड कीजिए
-Your helper tells the whole of it. | آپ کے مددگار پوری بات سنائیں گے۔ | आपके मददगार पूरी बात सुनाएँगे।
+Your guide tells the whole of it. | آپ کے رہنما پوری بات سنائیں گے۔ | आपके रहनुमा पूरी बात सुनाएँगे।
 Clear it up | سمجھ لیجیے | समझ लीजिए
 Listen a piece at a time, and ask about what you don't follow. | تھوڑا تھوڑا کر کے سنیے، اور جو سمجھ نہ آئے وہ پوچھیے۔ | थोड़ा-थोड़ा करके सुनिए, और जो समझ न आए वह पूछिए।
 Keep the new words | نئے لفظ رکھ لیجیے | नए लफ़्ज़ रख लीजिए
-Your helper explains each new word in an easy sentence. | آپ کے مددگار ہر نیا لفظ ایک آسان جملے میں سمجھائیں گے۔ | आपके मददगार हर नया लफ़्ज़ एक आसान जुमले में समझाएँगे।
+Your guide explains each new word in an easy sentence. | آپ کے رہنما ہر نیا لفظ ایک آسان جملے میں سمجھائیں گے۔ | आपके रहनुमा हर नया लफ़्ज़ एक आसान जुमले में समझाएँगे।
 Tell it back | اب آپ سنائیے | अब आप सुनाइए
 Now you tell how it goes. | اب آپ بتائیے کہ یہ کیسے ہوتا ہے۔ | अब आप बताइए कि यह कैसे होता है।
-Tell it to your helper | اپنے مددگار کو سنائیے | अपने मददगार को सुनाइए
+Tell it to your guide | اپنے رہنما کو سنائیے | अपने रहनुमा को सुनाइए
 Your stories, your weekend, a long story in parts | آپ کی کہانیاں، چھٹی کا دن، ایک لمبی کہانی حصوں میں | आपकी कहानियाँ, छुट्टी का दिन, एक लंबी कहानी हिस्सों में
-You do the talking. When you've got it all across, your helper tells the same thing their own way, and you keep the recording. | بات آپ کیجیے۔ جب پوری بات پہنچ جائے، تو آپ کے مددگار وہی بات اپنے انداز میں سنائیں گے، اور ریکارڈنگ آپ کے پاس رہے گی۔ | बात आप कीजिए। जब पूरी बात पहुँच जाए, तो आपके मददगार वही बात अपने अंदाज़ में सुनाएँगे, और रिकॉर्डिंग आपके पास रहेगी।
+You do the talking. When you've got it all across, your guide tells the same thing their own way, and you keep the recording. | بات آپ کیجیے۔ جب پوری بات پہنچ جائے، تو آپ کے رہنما وہی بات اپنے انداز میں سنائیں گے، اور ریکارڈنگ آپ کے پاس رہے گی۔ | बात आप कीजिए। जब पूरी बात पहुँच जाए, तो आपके रहनुमा वही बात अपने अंदाज़ में सुनाएँगे, और रिकॉर्डिंग आपके पास रहेगी।
 Go on with | یہ آگے بڑھائیے | यह आगे बढ़ाइए
 Something new | کچھ نیا | कुछ नया
 Told so far: %d | اب تک سنائی گئیں: %d | अब तक सुनाई गईं: %d
@@ -3913,23 +3913,23 @@ A long story, in parts | ایک لمبی کہانی، حصوں میں | एक �
 A story that goes on and on. Tell a little more of it each time you meet. | ایسی کہانی جو چلتی رہتی ہے۔ ہر ملاقات میں تھوڑی اور سنائیے۔ | ऐसी कहानी जो चलती रहती है। हर मुलाक़ात में थोड़ी और सुनाइए।
 What the story is about | کہانی کس بارے میں ہے | कहानी किस बारे में है
 What everyone is talking about | سب کس بارے میں بات کر رہے ہیں | सब किस बारे में बात कर रहे हैं
-Your helper tells you what people are discussing. Come back to it for what's new. | آپ کے مددگار بتائیں گے کہ لوگ کیا باتیں کر رہے ہیں۔ نئی خبر کے لیے پھر آئیے۔ | आपके मददगार बताएँगे कि लोग क्या बातें कर रहे हैं। नई ख़बर के लिए फिर आइए।
+Your guide tells you what people are discussing. Come back to it for what's new. | آپ کے رہنما بتائیں گے کہ لوگ کیا باتیں کر رہے ہیں۔ نئی خبر کے لیے پھر آئیے۔ | आपके रहनुमा बताएँगे कि लोग क्या बातें कर रहे हैं। नई ख़बर के लिए फिर आइए।
 What people are talking about | لوگ کس بارے میں بات کر رہے ہیں | लोग किस बारे में बात कर रहे हैं
 Stories you've heard here | کہانیاں جو آپ نے یہاں سنی ہیں | कहानियाँ जो आपने यहाँ सुनी हैं
 Or begin with one of these | یا ان میں سے کسی سے شروع کیجیے | या इनमें से किसी से शुरू कीजिए
 Begun already | جو شروع ہو چکی ہیں | जो शुरू हो चुकी हैं
 What you put down stays with your progress on this phone and in your backups. Leave out names and anything private. | جو آپ لکھتے ہیں وہ آپ کی پیش رفت کے ساتھ اسی فون پر اور آپ کے بیک اپ میں رہتا ہے۔ نام اور کوئی نجی بات نہ لکھیے۔ | जो आप लिखते हैं वह आपकी तरक़्क़ी के साथ इसी फ़ोन पर और आपके बैकअप में रहता है। नाम और कोई निजी बात न लिखिए।
 Tell it | سنائیے | सुनाइए
-Your helper tells it | آپ کے مددگار سنائیں | आपके मददगार सुनाएँ
+Your guide tells it | آپ کے رہنما سنائیں | आपके रहनुमा सुनाएँ
 Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards. | انہیں ویسے ہی سنانے دیجیے جیسے وہ کسی کو بھی سناتے۔ بیچ میں نہ روکیے۔ بعد میں پوچھ سکتے ہیں۔ | उन्हें वैसे ही सुनाने दीजिए जैसे वे किसी को भी सुनाते। बीच में न रोकिए। बाद में पूछ सकते हैं।
 What's new about it? | اس میں نیا کیا ہے؟ | इसमें नया क्या है?
 Tell the next part | اگلا حصہ سنائیے | अगला हिस्सा सुनाइए
 This story is finished. | یہ کہانی پوری ہو گئی۔ | यह कहानी पूरी हो गई।
 It stopped here: | یہاں رکی تھی: | यहाँ रुकी थी:
-Your helper's telling | مددگار کی زبانی | मददगार की ज़बानी
+Your guide's telling | رہنما کی زبانی | रहनुमा की ज़बानी
 Write down where it stopped | لکھیے کہ کہاں رکی | लिखिए कि कहाँ रुकी
 Change where it stopped | کہاں رکی تھی، یہ بدلیے | कहाँ रुकी थी, यह बदलिए
-Record your helper again | مددگار کو پھر سے ریکارڈ کیجیے | मददगार को फिर से रिकॉर्ड कीजिए
+Record your guide again | رہنما کو پھر سے ریکارڈ کیجیے | रहनुमा को फिर से रिकॉर्ड कीजिए
 Nobody talks about it any more | اب کوئی اس کی بات نہیں کرتا | अब कोई इसकी बात नहीं करता
 That was the end of the story | یہ کہانی کا آخر تھا | यह कहानी का आख़िर था
 There's more to it after all | ابھی اور بھی باقی ہے | अभी और भी बाक़ी है
@@ -3942,15 +3942,15 @@ Where you had got to | آپ کہاں تک پہنچے تھے | आप कहा�
 Hear the last part again before you go on. | آگے بڑھنے سے پہلے پچھلا حصہ پھر سے سن لیجیے۔ | आगे बढ़ने से पहले पिछला हिस्सा फिर से सुन लीजिए।
 Ask what happened, who says what, and why. Then say what you think. | پوچھیے کہ کیا ہوا، کون کیا کہتا ہے، اور کیوں۔ پھر اپنی رائے بتائیے۔ | पूछिए कि क्या हुआ, कौन क्या कहता है, और क्यों। फिर अपनी राय बताइए।
 Tell all of it, the hard parts too. Where a word is missing, find it together and go on. | پوری بات سنائیے، مشکل حصے بھی۔ جہاں لفظ نہ ملے، مل کر ڈھونڈیے اور آگے بڑھیے۔ | पूरी बात सुनाइए, मुश्किल हिस्से भी। जहाँ लफ़्ज़ न मिले, मिलकर ढूँढिए और आगे बढ़िए।
-For your helper | آپ کے مددگار کے لیے | आपके मददगार के लिए
+For your guide | آپ کے رہنما کے لیے | आपके रहनुमा के लिए
 Where did it stop today? A few words | آج کہاں رکی؟ دو چار لفظ | आज कहाँ रुकी? दो-चार लफ़्ज़
 Record myself telling it | سناتے ہوئے اپنی آواز ریکارڈ کیجیے | सुनाते हुए अपनी आवाज़ रिकॉर्ड कीजिए
 Record myself again | اپنی آواز پھر سے ریکارڈ کیجیے | अपनी आवाज़ फिर से रिकॉर्ड कीजिए
-You know what it's about: it's your own story, or one you've just talked over. Listen for how your helper says the things that were hard for you. | آپ جانتے ہیں کہ بات کیا ہے: آپ کی اپنی کہانی ہے، یا ابھی اس پر بات ہوئی ہے۔ سنیے کہ جو باتیں آپ کے لیے مشکل تھیں، مددگار انہیں کیسے کہتے ہیں۔ | आप जानते हैं कि बात क्या है: आपकी अपनी कहानी है, या अभी इस पर बात हुई है। सुनिए कि जो बातें आपके लिए मुश्किल थीं, मददगार उन्हें कैसे कहते हैं।
+You know what it's about: it's your own story, or one you've just talked over. Listen for how your guide says the things that were hard for you. | آپ جانتے ہیں کہ بات کیا ہے: آپ کی اپنی کہانی ہے، یا ابھی اس پر بات ہوئی ہے۔ سنیے کہ جو باتیں آپ کے لیے مشکل تھیں، رہنما انہیں کیسے کہتے ہیں۔ | आप जानते हैं कि बात क्या है: आपकी अपनी कहानी है, या अभी इस पर बात हुई है। सुनिए कि जो बातें आपके लिए मुश्किल थीं, रहनुमा उन्हें कैसे कहते हैं।
 When it's clear, it goes on your listening shelf. | سمجھ میں آ جائے تو یہ «آپ کی سنی ہوئی باتیں» میں چلی جاتی ہے۔ | समझ में आ जाए तो यह “आपकी सुनी हुई बातें” में चली जाती है।
 Lists to draw on | آگے کے لیے فہرستیں | आगे के लिए सूचियाँ
 Events, days, places, things and situations for the two of you | آپ دونوں کے لیے کام، دن، جگہیں، چیزیں اور موقعے | आप दोनों के लिए काम, दिन, जगहें, चीज़ें और मौक़े
-Keep these lists with your helper. Whenever something comes to mind, put it down, and you'll always have something to do together. | یہ فہرستیں اپنے مددگار کے ساتھ رکھیے۔ جب بھی کچھ یاد آئے، لکھ لیجیے۔ پھر ساتھ کرنے کو ہمیشہ کچھ نہ کچھ رہے گا۔ | ये सूचियाँ अपने मददगार के साथ रखिए। जब भी कुछ याद आए, लिख लीजिए। फिर साथ करने को हमेशा कुछ न कुछ रहेगा।
+Keep these lists with your guide. Whenever something comes to mind, put it down, and you'll always have something to do together. | یہ فہرستیں اپنے رہنما کے ساتھ رکھیے۔ جب بھی کچھ یاد آئے، لکھ لیجیے۔ پھر ساتھ کرنے کو ہمیشہ کچھ نہ کچھ رہے گا۔ | ये सूचियाँ अपने रहनुमा के साथ रखिए। जब भी कुछ याद आए, लिख लीजिए। फिर साथ करने को हमेशा कुछ न कुछ रहेगा।
 Do this next | اب یہ کیجیے | अब यह कीजिए
 This is next | اب اسی کی باری ہے | अब इसी की बारी है
 All the steps | سارے قدم | सारे क़दम
@@ -3981,10 +3981,10 @@ What you put down about it goes too. A recording of it stays. | اس کے بار
 Act it out with the cards first | پہلے کارڈوں کے ساتھ ناٹک کیجیے | पहले कार्डों के साथ नाटक कीजिए
 Act it out together, from beginning to end. | مل کر شروع سے آخر تک ناٹک کیجیے۔ | मिलकर शुरू से आख़िर तक नाटक कीजिए।
 Now you tell all of it. | اب آپ پوری بات سنائیے۔ | अब आप पूरी बात सुनाइए।
-Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it. | ایک بار بغیر ریکارڈنگ کے ناٹک کیجیے۔ مددگار آپ بنیں اور آپ دوسرے آدمی، تاکہ پہلے سن لیں کہ آپ کیا کہہ سکتے ہیں۔ پھر ریکارڈ کیجیے۔ | एक बार बिना रिकॉर्डिंग के नाटक कीजिए। मददगार आप बनें और आप दूसरे आदमी, ताकि पहले सुन लें कि आप क्या कह सकते हैं। फिर रिकॉर्ड कीजिए।
+Act it out once without recording. Your guide plays you, and you play the other person, so that you hear first what you could say. Then record it. | ایک بار بغیر ریکارڈنگ کے ناٹک کیجیے۔ رہنما آپ بنیں اور آپ دوسرے آدمی، تاکہ پہلے سن لیں کہ آپ کیا کہہ سکتے ہیں۔ پھر ریکارڈ کیجیے۔ | एक बार बिना रिकॉर्डिंग के नाटक कीजिए। रहनुमा आप बनें और आप दूसरे आदमी, ताकि पहले सुन लें कि आप क्या कह सकते हैं। फिर रिकॉर्ड कीजिए।
 Places and things we both know | جانی پہچانی جگہیں اور چیزیں | जानी-पहचानी जगहें और चीज़ें
 Your street, the market, a lock and key: talked through by someone who knows them | آپ کی گلی، بازار، تالا چابی: جاننے والے کی زبانی | आपकी गली, बाज़ार, ताला-चाबी: जानने वाले की ज़बानी
-Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your helper says about it. | کوئی جگہ چنیے جہاں آپ دونوں جا چکے ہیں، یا کوئی چیز جسے دونوں ہاتھ میں لے سکیں۔ آپ اسے پہلے سے جانتے ہیں، اس لیے مددگار کی باتیں زیادہ سمجھ میں آئیں گی۔ | कोई जगह चुनिए जहाँ आप दोनों जा चुके हैं, या कोई चीज़ जिसे दोनों हाथ में ले सकें। आप उसे पहले से जानते हैं, इसलिए मददगार की बातें ज़्यादा समझ में आएँगी।
+Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your guide says about it. | کوئی جگہ چنیے جہاں آپ دونوں جا چکے ہیں، یا کوئی چیز جسے دونوں ہاتھ میں لے سکیں۔ آپ اسے پہلے سے جانتے ہیں، اس لیے رہنما کی باتیں زیادہ سمجھ میں آئیں گی۔ | कोई जगह चुनिए जहाँ आप दोनों जा चुके हैं, या कोई चीज़ जिसे दोनों हाथ में ले सकें। आप उसे पहले से जानते हैं, इसलिए रहनुमा की बातें ज़्यादा समझ में आएँगी।
 Near home | گھر کے آس پاس | घर के आस-पास
 From one place to another | ایک جگہ سے دوسری جگہ تک | एक जगह से दूसरी जगह तक
 Things to hold and use | ہاتھ میں لینے اور چلانے کی چیزیں | हाथ में लेने और चलाने की चीज़ें
@@ -3997,18 +3997,18 @@ Put a place or a thing of your own on your lists, and go through it in the same 
 Choose from places and things | جگہوں اور چیزوں میں سے چنیے | जगहों और चीज़ों में से चुनिए
 Draw a map of it together | مل کر اس کا نقشہ بنائیے | मिलकर उसका नक़्शा बनाइए
 Name what's there | وہاں کیا کیا ہے | वहाँ क्या-क्या है
-Your helper names the big things, in the order you'd come to them. | مددگار بڑی بڑی چیزیں گنواتا ہے، جس ترتیب سے وہ سامنے آتی ہیں۔ | मददगार बड़ी-बड़ी चीज़ें गिनवाता है, जिस क्रम से वे सामने आती हैं।
+Your guide names the big things, in the order you'd come to them. | رہنما بڑی بڑی چیزیں گنواتے ہیں، جس ترتیب سے وہ سامنے آتی ہیں۔ | रहनुमा बड़ी-बड़ी चीज़ें गिनवाते हैं, जिस क्रम से वे सामने आती हैं।
 Walk through it together in words, until nothing is missing. | باتوں باتوں میں مل کر وہاں کا چکر لگائیے، جب تک کچھ نہ چھوٹے۔ | बातों-बातों में मिलकर वहाँ का चक्कर लगाइए, जब तक कुछ न छूटे।
-Your helper takes you through it, as if you were both walking there. | مددگار آپ کو وہاں لے چلتا ہے، جیسے آپ دونوں وہیں چل رہے ہوں۔ | मददगार आपको वहाँ ले चलता है, जैसे आप दोनों वहीं चल रहे हों।
-Now you take your helper through it. | اب آپ مددگار کو وہاں لے چلیے۔ | अब आप मददगार को वहाँ ले चलिए।
+Your guide takes you through it, as if you were both walking there. | رہنما آپ کو وہاں لے چلتے ہیں، جیسے آپ دونوں وہیں چل رہے ہوں۔ | रहनुमा आपको वहाँ ले चलते हैं, जैसे आप दोनों वहीं चल रहे हों।
+Now you take your guide through it. | اب آپ رہنما کو وہاں لے چلیے۔ | अब आप रहनुमा को वहाँ ले चलिए।
 Say what it's for | یہ کس کام کی ہے | यह किस काम की है
-Your helper holds it, and says what people do with it. | مددگار اسے ہاتھ میں لے کر بتاتا ہے کہ لوگ اس سے کیا کیا کرتے ہیں۔ | मददगार उसे हाथ में लेकर बताता है कि लोग उससे क्या-क्या करते हैं।
+Your guide holds it, and says what people do with it. | رہنما اسے ہاتھ میں لے کر بتاتے ہیں کہ لوگ اس سے کیا کیا کرتے ہیں۔ | रहनुमा उसे हाथ में लेकर बताते हैं कि लोग उससे क्या-क्या करते हैं।
 Try everything with it | اس سے سب کچھ کر کے دیکھیے | उससे सब कुछ करके देखिए
 Open it, turn it, put it away, and talk about it as you go. | اسے کھولیے، گھمائیے، واپس رکھیے، اور ساتھ ساتھ بات کرتے جائیے۔ | उसे खोलिए, घुमाइए, वापस रखिए, और साथ-साथ बात करते जाइए।
 Go on using it while you both talk. | باتیں کرتے ہوئے اس سے کام لیتے رہیے۔ | बातें करते हुए उससे काम लेते रहिए।
 Now you hold it and tell all about it. | اب آپ اسے ہاتھ میں لیجیے اور اس کے بارے میں سب کچھ بتائیے۔ | अब आप उसे हाथ में लीजिए और उसके बारे में सब कुछ बताइए।
-For each thing your helper names, put down a word or two that will remind them of it, in any script. | مددگار جو جو چیز بتائے، اس کے لیے کسی بھی رسم الخط میں ایک دو لفظ لکھیے جو اسے یاد دلائیں۔ | मददगार जो-जो चीज़ बताए, उसके लिए किसी भी लिपि में एक-दो शब्द लिखिए जो उसे याद दिलाएँ।
-For each thing people do with it, put down a word or two that will remind your helper, in any script. | لوگ اس سے جو جو کرتے ہیں، اس کے لیے کسی بھی رسم الخط میں ایک دو لفظ لکھیے جو مددگار کو یاد دلائیں۔ | लोग उससे जो-जो करते हैं, उसके लिए किसी भी लिपि में एक-दो शब्द लिखिए जो मददगार को याद दिलाएँ।
+For each thing your guide names, put down a word or two that will remind them of it, in any script. | رہنما جو جو چیز بتائیں، اس کے لیے کسی بھی رسم الخط میں ایک دو لفظ لکھیے جو انہیں یاد دلائیں۔ | रहनुमा जो-जो चीज़ बताएँ, उसके लिए किसी भी लिपि में एक-दो शब्द लिखिए जो उन्हें याद दिलाएँ।
+For each thing people do with it, put down a word or two that will remind your guide, in any script. | لوگ اس سے جو جو کرتے ہیں، اس کے لیے کسی بھی رسم الخط میں ایک دو لفظ لکھیے جو رہنما کو یاد دلائیں۔ | लोग उससे जो-जो करते हैं, उसके लिए किसी भी लिपि में एक-दो शब्द लिखिए जो रहनुमा को याद दिलाएँ।
 The next thing | اگلی چیز | अगली चीज़
 At least %d things. | کم سے کم %d چیزیں۔ | कम से कम %d चीज़ें।
 Go through it together and ask what is in between: what stands next to it, who is there, what you hear and smell. | مل کر پھر سے دیکھیے اور پوچھیے کہ بیچ میں کیا کیا ہے: اس کے پاس کیا ہے، وہاں کون ہے، کیسی آوازیں اور خوشبوئیں آتی ہیں۔ | मिलकर फिर से देखिए और पूछिए कि बीच में क्या-क्या है: उसके पास क्या है, वहाँ कौन है, कैसी आवाज़ें और ख़ुशबुएँ आती हैं।
@@ -4020,8 +4020,8 @@ One of you says it, the other does it | ایک کہے، دوسرا کرے | ए�
 Something else to do | کچھ اور کیجیے | कुछ और कीजिए
 How a day goes | روز کے کام کیسے ہوتے ہیں | रोज़ के काम कैसे होते हैं
 Buying bread, catching a bus: told step by step by someone who does it | روٹی خریدنا، بس پکڑنا: کرنے والے کی زبانی، ایک ایک قدم | रोटी ख़रीदना, बस पकड़ना: करने वाले की ज़बानी, एक-एक क़दम
-Guided memories, tours, and field listening | یادوں، محلوں اور روزمرہ گفتگو کو سننے کے رہنما | यादों, मोहल्लों और रोज़मर्रा बातचीत को सुनने के मार्गदर्शक
-Pick a guide to listen to real memories, work, or everyday spaces with someone who speaks the language. | زبان بولنے والے کے ساتھ اصلی یادیں، کام یا روز کی جگہیں سننے کے لیے ایک رہنما چنیں۔ | भाषा बोलने वाले के साथ असली यादें, काम या रोज़ की जगहें सुनने के लिए एक मार्गदर्शक चुनें।
+Guided memories, tours, and field listening | یادوں، محلوں اور روزمرہ گفتگو کے بارے میں سوال | यादों, मोहल्लों और रोज़मर्रा बातचीत के बारे में सवाल
+Choose what to hear about from someone who speaks the language: real memories, work or everyday places. | چنیے کہ زبان بولنے والے سے کس بارے میں سننا ہے: اصلی یادیں، کام یا روز کی جگہیں۔ | चुनिए कि भाषा बोलने वाले से किस बारे में सुनना है: असली यादें, काम या रोज़ की जगहें।
 Tap everything you've done yourself, here or anywhere else. | جو کچھ آپ نے خود کیا ہے، یہاں یا کہیں اور، اس پر ٹیپ کیجیے۔ | जो कुछ आपने ख़ुद किया है, यहाँ या कहीं और, उस पर टैप कीजिए।
 Choose something you've done yourself. Then sit down with someone who speaks the language, and let them tell you how it goes. | کوئی ایسا کام چنیے جو آپ نے خود کیا ہو۔ پھر زبان بولنے والے کسی کے ساتھ بیٹھیے، اور ان سے سنیے کہ یہ کیسے ہوتا ہے۔ | कोई ऐसा काम चुनिए जो आपने ख़ुद किया हो। फिर ज़बान बोलने वाले किसी के साथ बैठिए, और उनसे सुनिए कि यह कैसे होता है।
 Back to the list | فہرست پر واپس | सूची पर वापस
@@ -4035,7 +4035,7 @@ You can stop after any step and go on another day. | کسی بھی قدم کے �
 Another question | کوئی اور سوال | कोई और सवाल
 Add | جوڑیے | जोड़िए
 That's the short version | بس، موٹی باتیں یہی ہیں | बस, मोटी बातें यही हैं
-For each step your helper tells, put down a word or two that will remind them of it, in any script. | مددگار جو بات بتائیں، اس کے لیے ایک دو لفظ لکھ لیجیے جن سے انہیں یاد آ جائے، کسی بھی لکھائی میں۔ | मददगार जो बात बताएँ, उसके लिए एक-दो लफ़्ज़ लिख लीजिए जिनसे उन्हें याद आ जाए, किसी भी लिखाई में।
+For each step your guide tells, put down a word or two that will remind them of it, in any script. | رہنما جو بات بتائیں، اس کے لیے ایک دو لفظ لکھ لیجیے جن سے انہیں یاد آ جائے، کسی بھی لکھائی میں۔ | रहनुमा जो बात बताएँ, उसके लिए एक-दो लफ़्ज़ लिख लीजिए जिनसे उन्हें याद आ जाए, किसी भी लिखाई में।
 The next step | اگلا قدم | अगला क़दम
 At least %d steps. | کم سے کم %d قدم۔ | कम से कम %d क़दम।
 Nothing is missing now | اب کچھ نہیں چھوٹا | अब कुछ नहीं छूटा
@@ -4046,19 +4046,19 @@ Go on without a recording | ریکارڈنگ کے بغیر آگے بڑھیے | �
 Next step | اگلا قدم | अगला क़दम
 Keep this recording | یہ ریکارڈنگ رکھ لیجیے | यह रिकॉर्डिंग रख लीजिए
 Start recording | ریکارڈنگ شروع کیجیے | रिकॉर्डिंग शुरू कीजिए
-Tap Next step as your helper goes on to it. Then you can listen a piece at a time. | مددگار جیسے ہی اگلی بات پر آئیں، «اگلا قدم» پر ٹیپ کیجیے۔ پھر آپ تھوڑا تھوڑا کر کے سن سکیں گے۔ | मददगार जैसे ही अगली बात पर आएँ, “अगला क़दम” पर टैप कीजिए। फिर आप थोड़ा-थोड़ा करके सुन सकेंगे।
-Let your helper tell it once without recording. Then record it. You may help them remember what comes next. | پہلے مددگار ایک بار بغیر ریکارڈنگ کے سنائیں۔ پھر ریکارڈ کیجیے۔ آگے کی بات یاد دلانے میں آپ مدد کر سکتے ہیں۔ | पहले मददगार एक बार बग़ैर रिकॉर्डिंग के सुनाएँ। फिर रिकॉर्ड कीजिए। आगे की बात याद दिलाने में आप मदद कर सकते हैं।
+Tap Next step as your guide goes on to it. Then you can listen a piece at a time. | رہنما جیسے ہی اگلی بات پر آئیں، «اگلا قدم» پر ٹیپ کیجیے۔ پھر آپ تھوڑا تھوڑا کر کے سن سکیں گے۔ | रहनुमा जैसे ही अगली बात पर आएँ, “अगला क़दम” पर टैप कीजिए। फिर आप थोड़ा-थोड़ा करके सुन सकेंगे।
+Let your guide tell it once without recording. Then record it. You may help them remember what comes next. | پہلے رہنما ایک بار بغیر ریکارڈنگ کے سنائیں۔ پھر ریکارڈ کیجیے۔ آگے کی بات یاد دلانے میں آپ مدد کر سکتے ہیں۔ | पहले रहनुमा एक बार बग़ैर रिकॉर्डिंग के सुनाएँ। फिर रिकॉर्ड कीजिए। आगे की बात याद दिलाने में आप मदद कर सकते हैं।
 Who is speaking? | کون بول رہا ہے؟ | कौन बोल रहा है?
 It's all clear now | اب سب سمجھ آ گیا | अब सब समझ आ गया
-Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear. | پہلے پوری بات سنیے۔ پھر مددگار کے ساتھ ایک ایک حصہ سنیے، اور جہاں سمجھ نہ آئے وہاں رکیے۔ | पहले पूरी बात सुनिए। फिर मददगार के साथ एक-एक हिस्सा सुनिए, और जहाँ समझ न आए वहाँ रुकिए।
+Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear. | پہلے پوری بات سنیے۔ پھر رہنما کے ساتھ ایک ایک حصہ سنیے، اور جہاں سمجھ نہ آئے وہاں رکیے۔ | पहले पूरी बात सुनिए। फिर रहनुमा के साथ एक-एक हिस्सा सुनिए, और जहाँ समझ न आए वहाँ रुकिए।
 New words | نئے لفظ | नए लफ़्ज़
-Put down the ones you want to keep. Your helper explains them in the next step. | جو رکھنا چاہیں وہ لکھ لیجیے۔ اگلے قدم میں مددگار انہیں سمجھائیں گے۔ | जो रखना चाहें वह लिख लीजिए। अगले क़दम में मददगार उन्हें समझाएँगे।
+Put down the ones you want to keep. Your guide explains them in the next step. | جو رکھنا چاہیں وہ لکھ لیجیے۔ اگلے قدم میں رہنما انہیں سمجھائیں گے۔ | जो रखना चाहें वह लिख लीजिए। अगले क़दम में रहनुमा उन्हें समझाएँगे।
 That's all of them | بس، اتنے ہی ہیں | बस, इतने ही हैं
 No new words this time. If one comes to mind, add it here. | اس بار کوئی نیا لفظ نہیں۔ کوئی یاد آئے تو یہاں جوڑ لیجیے۔ | इस बार कोई नया लफ़्ज़ नहीं। कोई याद आए तो यहाँ जोड़ लीजिए।
 Record a short explanation of each. They will come up on your listening shelf. | ہر لفظ کا مطلب تھوڑے میں ریکارڈ کیجیے۔ یہ «آپ کی سنی ہوئی باتیں» میں آتے رہیں گے۔ | हर लफ़्ज़ का मतलब थोड़े में रिकॉर्ड कीजिए। ये “आपकी सुनी हुई बातें” में आते रहेंगे।
 Record the explanation | مطلب ریکارڈ کیجیے | मतलब रिकॉर्ड कीजिए
 Interviews & walk-of-life tours | بات چیت اور روزمرہ زندگی کی سیر | बातचीत और रोज़मर्रा ज़िंदगी की सैर
-Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language. | زبان بولنے والے کے ساتھ اصلی معمول، یادیں یا روز کی جگہیں سننے کے لیے ایک رہنما چنیں۔ | भाषा बोलने वाले के साथ असली दिनचर्या, यादें या रोज़ की जगहें सुनने के लिए एक मार्गदर्शक चुनें।
+Choose what to hear about from someone who speaks the language: real routines, memories or everyday places. | چنیے کہ زبان بولنے والے سے کس بارے میں سننا ہے: اصلی معمول، یادیں یا روز کی جگہیں۔ | चुनिए कि भाषा बोलने वाले से किस बारे में सुनना है: असली दिनचर्या, यादें या रोज़ की जगहें।
 A day in someone's work | کسی کے کام کا ایک دن | किसी के काम का एक दिन
 Pick someone whose work you often see. First ask about the whole day, then about smaller and smaller parts of it. | کسی ایسے شخص کو چنیے جس کا کام آپ اکثر دیکھتے ہیں۔ پہلے پورے دن کے بارے میں پوچھیے، پھر اس کے چھوٹے چھوٹے حصوں کے بارے میں۔ | किसी ऐसे इंसान को चुनिए जिसका काम आप अक्सर देखते हैं। पहले पूरे दिन के बारे में पूछिए, फिर उसके छोटे-छोटे हिस्सों के बारे में।
 Before you begin | شروع کرنے سے پہلے | शुरू करने से पहले
@@ -4485,23 +4485,22 @@ This card is only for you. | یہ کارڈ صرف آپ کے لیے ہے۔ | य�
 Hide it and pass the phone | چھپائیے اور فون دے دیجیے | छिपाइए और फ़ोन दे दीजिए
 We've settled it | بات بن گئی | बात बन गई
 Swap parts | کردار بدلیے | किरदार बदलिए
-The helper reads | مددگار کیا پڑھیں گے؟ | मददगार क्या पढ़ेंगे?
 Who does the learner play first? | سیکھنے والا پہلے کون بنے گا؟ | सीखने वाला पहले कौन बनेगा?
 You swap parts afterwards. | بعد میں آپ دونوں کردار بدلیں گے۔ | बाद में आप दोनों किरदार बदलेंगे।
 Now the other part. Something is different this time. | اب دوسرا کردار۔ اس بار ایک بات الگ ہے۔ | अब दूसरा किरदार। इस बार एक बात अलग है।
-Give the phone to your helper. | فون اپنے مددگار کو دے دیجیے۔ | फ़ोन अपने मददगार को दे दीजिए।
+Give the phone to your guide. | فون اپنے رہنما کو دے دیجیے۔ | फ़ोन अपने रहनुमा को दे दीजिए।
 Now talk | اب بات کیجیے | अब बात कीजिए
 Be me for a while | تھوڑی دیر میری جگہ آپ | थोड़ी देर मेरी जगह आप
 Hear what you could say, then say it yourself | پہلے سنیے کہ آپ کیا کہہ سکتے ہیں، پھر خود کہیے | पहले सुनिए कि आप क्या कह सकते हैं, फिर ख़ुद कहिए
-Your helper plays you, and you play the other person. So you hear first what you could say. Then you swap. | آپ کی جگہ آپ کے مددگار ہوں گے، اور دوسرے کی جگہ آپ۔ یوں آپ پہلے سنیں گے کہ کیا کہا جا سکتا ہے۔ پھر آپ دونوں کردار بدلیں گے۔ | आपकी जगह आपके मददगार होंगे, और दूसरे की जगह आप। यूँ आप पहले सुनेंगे कि क्या कहा जा सकता है। फिर आप दोनों किरदार बदलेंगे।
-Your helper is you | آپ کی جگہ آپ کے مددگار | आपकी जगह आपके मददगार
+Your guide plays you, and you play the other person. So you hear first what you could say. Then you swap. | آپ کی جگہ آپ کے رہنما ہوں گے، اور دوسرے کی جگہ آپ۔ یوں آپ پہلے سنیں گے کہ کیا کہا جا سکتا ہے۔ پھر آپ دونوں کردار بدلیں گے۔ | आपकी जगह आपके रहनुमा होंगे, और दूसरे की जगह आप। यूँ आप पहले सुनेंगे कि क्या कहा जा सकता है। फिर आप दोनों किरदार बदलेंगे।
+Your guide is you | آپ کی جگہ آپ کے رہنما | आपकी जगह आपके रहनुमा
 Now you're yourself | اب اپنی جگہ آپ خود | अब अपनी जगह आप ख़ुद
 Act it out | ناٹک کیجیے | नाटक कीजिए
 Act it out again | ناٹک پھر سے کیجیے | नाटक फिर से कीजिए
 You: %s | آپ: %s | आप: %s
-Your helper: %s | آپ کے مددگار: %s | आपके मददगार: %s
-Listen right through first. Then go back to where you were looking for a word, and ask your helper how it's said. | پہلے پوری بات سنیے۔ پھر وہاں لوٹیے جہاں آپ لفظ ڈھونڈ رہے تھے، اور مددگار سے پوچھیے کہ یہ کیسے کہتے ہیں۔ | पहले पूरी बात सुनिए। फिर वहाँ लौटिए जहाँ आप लफ़्ज़ ढूँढ रहे थे, और मददगार से पूछिए कि यह कैसे कहते हैं।
-Listen for what your helper says in your place. You can use it next time. | سنیے کہ آپ کی جگہ مددگار کیا کہتے ہیں۔ اگلی بار یہ آپ کے کام آئے گا۔ | सुनिए कि आपकी जगह मददगार क्या कहते हैं। अगली बार यह आपके काम आएगा।
+Your guide: %s | آپ کے رہنما: %s | आपके रहनुमा: %s
+Listen right through first. Then go back to where you were looking for a word, and ask your guide how it's said. | پہلے پوری بات سنیے۔ پھر وہاں لوٹیے جہاں آپ لفظ ڈھونڈ رہے تھے، اور رہنما سے پوچھیے کہ یہ کیسے کہتے ہیں۔ | पहले पूरी बात सुनिए। फिर वहाँ लौटिए जहाँ आप लफ़्ज़ ढूँढ रहे थे, और रहनुमा से पूछिए कि यह कैसे कहते हैं।
+Listen for what your guide says in your place. You can use it next time. | سنیے کہ آپ کی جگہ رہنما کیا کہتے ہیں۔ اگلی بار یہ آپ کے کام آئے گا۔ | सुनिए कि आपकी जगह रहनुमा क्या कहते हैं। अगली बार यह आपके काम आएगा।
 Now it's your turn. Use what you heard. Something is different this time. | اب آپ کی باری ہے۔ جو سنا ہے وہ کام میں لائیے۔ اس بار کچھ الگ ہے۔ | अब आपकी बारी है। जो सुना है वह काम में लाइए। इस बार कुछ अलग है।
 Put the phone down between you. Use the words you have, and your hands. | فون بیچ میں رکھ دیجیے۔ جو لفظ آتے ہیں ان سے اور ہاتھوں کے اشاروں سے کام لیجیے۔ | फ़ोन बीच में रख दीजिए। जो शब्द आते हैं उनसे और हाथों के इशारों से काम लीजिए।
 The learner's card | سیکھنے والے کا کارڈ | सीखने वाले का कार्ड
@@ -4516,10 +4515,10 @@ Add a word you can't point at | ایسا لفظ جو تصویر میں نہیں 
 Take away new word %d | نیا لفظ %d ہٹائیے | नया शब्द %d हटाइए
 New word %d | نیا لفظ %d | नया शब्द %d
 Words: %d | لفظ: %d | शब्द: %d
-Your helper says each new word in a sentence, and you'll hear them all again. | آپ کے مددگار ہر نیا لفظ ایک جملے میں کہیں گے، اور آپ وہ سب پھر سنیں گے۔ | आपके मददगार हर नया शब्द एक वाक्य में कहेंगे, और आप वे सब फिर सुनेंगे।
+Your guide says each new word in a sentence, and you'll hear them all again. | آپ کے رہنما ہر نیا لفظ ایک جملے میں کہیں گے، اور آپ وہ سب پھر سنیں گے۔ | आपके रहनुमा हर नया शब्द एक वाक्य में कहेंगे, और आप वे सब फिर सुनेंगे।
 Hear them and find the picture | سنیے اور تصویر ڈھونڈیے | सुनिए और तस्वीर ढूँढिए
-New words from your helper | آپ کے مددگار کے بھیجے ہوئے نئے لفظ | आपके मददगार के भेजे हुए नए शब्द
-Your helper is recording the new words. They'll come here. | آپ کے مددگار نئے لفظ ریکارڈ کر رہے ہیں۔ وہ یہاں آ جائیں گے۔ | आपके मददगार नए शब्द रिकॉर्ड कर रहे हैं। वे यहाँ आ जाएँगे।
+New words from your guide | آپ کے رہنما کے بھیجے ہوئے نئے لفظ | आपके रहनुमा के भेजे हुए नए शब्द
+Your guide is recording the new words. They'll come here. | آپ کے رہنما نئے لفظ ریکارڈ کر رہے ہیں۔ وہ یہاں آ جائیں گے۔ | आपके रहनुमा नए शब्द रिकॉर्ड कर रहे हैं। वे यहाँ आ जाएँगे।
 Listen. Which picture is it from? | سنیے۔ یہ کس تصویر کا لفظ ہے؟ | सुनिए। यह किस तस्वीर का शब्द है?
 Listen. Which number is it? | سنیے۔ یہ کون سا نمبر ہے؟ | सुनिए। यह कौन-सा नंबर है?
 Yes, that's the one. | جی، یہی ہے۔ | जी, यही है।
@@ -4537,10 +4536,10 @@ You'll be asked about it another day. It stays on this device only, and out of e
 What you've learned about people | لوگوں کے بارے میں آپ کو کیا پتا چلا | लोगों के बारे में आपको क्या पता चला
 Notes so far: %d | اب تک کے نوٹ: %d | अब तक के नोट: %d
 These notes stay on this device only, and out of every backup. | یہ نوٹ صرف اسی ڈیوائس پر رہتے ہیں، کسی بیک اپ میں نہیں جاتے۔ | ये नोट सिर्फ़ इसी डिवाइस पर रहते हैं, किसी बैकअप में नहीं जाते।
-No notes yet. Each meeting with a helper opens with a question. | ابھی کوئی نوٹ نہیں۔ مددگار کے ساتھ ہر ملاقات ایک سوال سے شروع ہوتی ہے۔ | अभी कोई नोट नहीं। मददगार के साथ हर मुलाक़ात एक सवाल से शुरू होती है।
+No notes yet. Each meeting with a guide opens with a question. | ابھی کوئی نوٹ نہیں۔ رہنما کے ساتھ ہر ملاقات ایک سوال سے شروع ہوتی ہے۔ | अभी कोई नोट नहीं। रहनुमा के साथ हर मुलाक़ात एक सवाल से शुरू होती है।
 Tap again to remove it | ہٹانے کے لیے پھر دبائیے | हटाने के लिए फिर दबाइए
 
-# meeting people beyond the helper
+# meeting people beyond the guide
 Meet new people | نئے لوگوں سے ملیے | नए लोगों से मिलिए
 A few ideas at a time, for where you live | جہاں آپ رہتے ہیں، وہاں کے لیے دو چار باتیں | जहाँ आप रहते हैं, वहाँ के लिए दो-चार सुझाव
 People you've met: %d | جن سے آپ ملے: %d | जिनसे आप मिले: %d
@@ -4562,14 +4561,14 @@ Someone you met | جن سے ملاقات ہوئی | जिनसे मुला
 Who did you meet? | آپ کس سے ملے؟ | आप किससे मिले?
 A name, or how you'll remember them | نام، یا جس سے وہ آپ کو یاد رہیں | नाम, या जिससे वे आपको याद रहें
 
-# learning without a helper
+# learning without a guide
 Learning on your own | خود سیکھنا | ख़ुद सीखना
-What takes the place of a helper at your level | آپ کے مرحلے پر مددگار کی جگہ کیا کام آتا ہے | आपके चरण में मददगार की जगह क्या काम आता है
+What takes the place of a guide at your level | آپ کے مرحلے پر رہنما کی جگہ کیا کام آتا ہے | आपके चरण में रहनुमा की जगह क्या काम आता है
 I have nobody to practise with | میرے ساتھ مشق کرنے والا کوئی نہیں | मेरे साथ अभ्यास करनेवाला कोई नहीं
-You can get through every level without a helper. Some things take another road. | آپ مددگار کے بغیر بھی ہر مرحلہ پار کر سکتے ہیں۔ بس کچھ چیزوں کا راستہ الگ ہوتا ہے۔ | आप मददगार के बिना भी हर चरण पार कर सकते हैं। बस कुछ चीज़ों का रास्ता अलग होता है।
+You can get through every level without a guide. Some things take another road. | آپ رہنما کے بغیر بھی ہر مرحلہ پار کر سکتے ہیں۔ بس کچھ چیزوں کا راستہ الگ ہوتا ہے۔ | आप रहनुमा के बिना भी हर चरण पार कर सकते हैं। बस कुछ चीज़ों का रास्ता अलग होता है।
 Today leaves out what takes two people. | جس میں دو لوگ چاہییں، وہ آج کی مشق میں نہیں آتا۔ | जिसमें दो लोग चाहिए, वह आज के अभ्यास में नहीं आता।
 You're through this level when | یہ مرحلہ تب پورا ہوتا ہے جب | यह चरण तब पूरा होता है जब
-In place of a helper | مددگار کی جگہ | मददगार की जगह
+In place of a guide | رہنما کی جگہ | रहनुमा की जगह
 Find people to talk to | بات کرنے کے لیے لوگ ڈھونڈیے | बात करने के लिए लोग ढूँढिए
 Nothing here replaces people. One person, half an hour a week, already changes a lot. | لوگوں کی جگہ کوئی چیز نہیں لے سکتی۔ ہفتے میں آدھا گھنٹہ ایک شخص کے ساتھ بھی بہت فرق ڈالتا ہے۔ | लोगों की जगह कोई चीज़ नहीं ले सकती। हफ़्ते में आधा घंटा एक व्यक्ति के साथ भी बहुत फ़र्क़ डालता है।
 I've found someone to practise with | مجھے مشق کے لیے کوئی مل گیا | मुझे अभ्यास के लिए कोई मिल गया
@@ -4622,17 +4621,17 @@ A picture story, told in the past | تصویروں کی کہانی، شروع س
 Slowly, picture by picture | آہستہ، ایک ایک تصویر | धीरे-धीरे, एक-एक तस्वीर
 Straight through | ایک ہی بار میں | एक ही बार में
 From memory | یاد سے | याद से
-Your helper tells the whole story three times, as something that happened. Then it's your turn. | آپ کے مددگار پوری کہانی تین بار سنائیں گے، جیسے وہ ہو چکی ہے۔ پھر آپ کی باری ہے۔ | आपके मददगार पूरी कहानी तीन बार सुनाएँगे, जैसे वह हो चुकी है। फिर आपकी बारी है।
-Your helper can now tell the whole story three times, as something that happened. It will come here. | آپ کے مددگار اب پوری کہانی تین بار سنا سکتے ہیں، جیسے وہ ہو چکی ہے۔ وہ یہاں آ جائے گی۔ | आपके मददगार अब पूरी कहानी तीन बार सुना सकते हैं, जैसे वह हो चुकी है। वह यहाँ आ जाएगी।
+Your guide tells the whole story three times, as something that happened. Then it's your turn. | آپ کے رہنما پوری کہانی تین بار سنائیں گے، جیسے وہ ہو چکی ہے۔ پھر آپ کی باری ہے۔ | आपके रहनुमा पूरी कहानी तीन बार सुनाएँगे, जैसे वह हो चुकी है। फिर आपकी बारी है।
+Your guide can now tell the whole story three times, as something that happened. It will come here. | آپ کے رہنما اب پوری کہانی تین بار سنا سکتے ہیں، جیسے وہ ہو چکی ہے۔ وہ یہاں آ جائے گی۔ | आपके रहनुमा अब पूरी कहानी तीन बार सुना सकते हैं, जैसे वह हो चुकी है। वह यहाँ आ जाएगी।
 Hear the story, then tell it | کہانی سنیے، پھر خود سنائیے | कहानी सुनिए, फिर ख़ुद सुनाइए
 Hear the next telling | اگلی بار کی کہانی سنیے | अगली बार की कहानी सुनिए
 Now tell it yourself | اب آپ سنائیے | अब आप सुनाइए
 You know what happens. Listen to how it's said now that it's over. | آپ جانتے ہیں کہ کیا ہوتا ہے۔ اب سنیے کہ ہو چکنے کے بعد اسے کیسے کہتے ہیں۔ | आप जानते हैं कि क्या होता है। अब सुनिए कि हो चुकने के बाद उसे कैसे कहते हैं।
 The same story, faster. Let it run, and look at the pictures. | وہی کہانی، ذرا تیز۔ اسے چلنے دیجیے اور تصویریں دیکھتے رہیے۔ | वही कहानी, ज़रा तेज़। उसे चलने दीजिए और तस्वीरें देखते रहिए।
-Your helper told this one without looking. Find each picture yourself as you listen. | یہ آپ کے مددگار نے تصویریں دیکھے بغیر سنائی۔ سنتے ہوئے ہر تصویر خود ڈھونڈیے۔ | यह आपके मददगार ने तस्वीरें देखे बिना सुनाई। सुनते हुए हर तस्वीर ख़ुद ढूँढिए।
+Your guide told this one without looking. Find each picture yourself as you listen. | یہ آپ کے رہنما نے تصویریں دیکھے بغیر سنائی۔ سنتے ہوئے ہر تصویر خود ڈھونڈیے۔ | यह आपके रहनुमा ने तस्वीरें देखे बिना सुनाई। सुनते हुए हर तस्वीर ख़ुद ढूँढिए।
 Tap a picture to hear its part. | کسی تصویر کو چھو کر اس کا حصہ سنیے۔ | किसी तस्वीर को छूकर उसका हिस्सा सुनिए।
 Your own telling | آپ کی سنائی ہوئی کہانی | आपकी सुनाई हुई कहानी
-Tell it your own way, with the words you have. It needn't sound like your helper's. | اپنے انداز میں سنائیے، جو لفظ آتے ہیں ان سے۔ مددگار جیسی ہونا ضروری نہیں۔ | अपने अंदाज़ में सुनाइए, जो शब्द आते हैं उनसे। मददगार जैसी होना ज़रूरी नहीं।
+Tell it your own way, with the words you have. It needn't sound like your guide's. | اپنے انداز میں سنائیے، جو لفظ آتے ہیں ان سے۔ رہنما جیسی ہونا ضروری نہیں۔ | अपने अंदाज़ में सुनाइए, जो शब्द आते हैं उनसे। रहनुमा जैसी होना ज़रूरी नहीं।
 ek din | ایک دن | एक दिन
 
 Number bingo | گنتی کا تمبولا | गिनती का तंबोला
@@ -4688,7 +4687,7 @@ Nine numbers, each a word of its own | نو نمبر، ہر ایک کا اپنا
 81 to 89 | 81 سے 89 تک | 81 से 89 तक
 91 to 99 | 91 سے 99 تک | 91 से 99 तक
 Sentence by sentence | ایک ایک جملہ | एक-एक जुमला
-Hear yourself with a helper, and how they'd say it | مددگار کے ساتھ اپنی ریکارڈنگ سنیے، اور یہ بھی کہ وہ کیسے کہیں گے | मददगार के साथ अपनी रिकॉर्डिंग सुनिए, और यह भी कि वे कैसे कहेंगे
+Hear yourself with a guide, and how they'd say it | رہنما کے ساتھ اپنی ریکارڈنگ سنیے، اور یہ بھی کہ وہ کیسے کہیں گے | रहनुमा के साथ अपनी रिकॉर्डिंग सुनिए, और यह भी कि वे कैसे कहेंगे
 Listen to a recording of yourself with someone who speaks the language. Stop after each sentence, and let them say it their own way. | زبان بولنے والے کسی شخص کے ساتھ اپنی ریکارڈنگ سنیے۔ ہر جملے کے بعد روکیے، اور انہیں اپنے انداز میں کہنے دیجیے۔ | ज़बान बोलने वाले किसी शख़्स के साथ अपनी रिकॉर्डिंग सुनिए। हर जुमले के बाद रोकिए, और उन्हें अपने अंदाज़ में कहने दीजिए।
 First record yourself telling something. | پہلے کچھ سناتے ہوئے اپنی آواز ریکارڈ کیجیے۔ | पहले कुछ सुनाते हुए अपनी आवाज़ रिकॉर्ड कीजिए।
 Which recording? | کون سی ریکارڈنگ؟ | कौन-सी रिकॉर्डिंग?
@@ -4705,7 +4704,7 @@ Hear each pair once more. What's the difference? | ہر جوڑی ایک بار �
 Go through it again | پھر سے ایک ایک جملہ سنیے | फिर से एक-एक जुमला सुनिए
 Listen together. If you're alone, stop where you'd say it another way now. | مل کر سنیے۔ اکیلے ہوں تو وہاں روکیے جہاں اب آپ اور طرح کہیں گے۔ | मिलकर सुनिए। अकेले हों तो वहाँ रोकिए जहाँ अब आप और तरह कहेंगे।
 Said another way | دوسرے انداز میں | दूसरे अंदाज़ में
-What your helper records stays on this phone, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private. | مددگار کی ریکارڈنگ اسی فون میں رہتی ہے، اور آپ کی ریکارڈنگ مٹانے پر مٹ جاتی ہے۔ جو آپ لکھتے ہیں وہ بیک اپ میں بھی جاتا ہے، اس لیے نام اور نجی باتیں مت لکھیے۔ | मददगार की रिकॉर्डिंग इसी फ़ोन में रहती है, और आपकी रिकॉर्डिंग मिटाने पर मिट जाती है। जो आप लिखते हैं वह बैकअप में भी जाता है, इसलिए नाम और निजी बातें मत लिखिए।
+What your guide records stays on this phone, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private. | رہنما کی ریکارڈنگ اسی فون میں رہتی ہے، اور آپ کی ریکارڈنگ مٹانے پر مٹ جاتی ہے۔ جو آپ لکھتے ہیں وہ بیک اپ میں بھی جاتا ہے، اس لیے نام اور نجی باتیں مت لکھیے۔ | रहनुमा की रिकॉर्डिंग इसी फ़ोन में रहती है, और आपकी रिकॉर्डिंग मिटाने पर मिट जाती है। जो आप लिखते हैं वह बैकअप में भी जाता है, इसलिए नाम और निजी बातें मत लिखिए।
 Hear what I said | میری بات سنیے | मेरी बात सुनिए
 Hear how they say it | ان کا انداز سنیے | उनका अंदाज़ सुनिए
 Say it like this next time | اگلی بار ایسے کہنا ہے | अगली बार ऐसे कहना है
@@ -4713,7 +4712,6 @@ Write it down | لکھ لیجیے | लिख लीजिए
 Change | بدلیے | बदलिए
 How would they say it? | وہ کیسے کہیں گے؟ | वे कैसे कहेंगे?
 Record it again | پھر سے ریکارڈ کیجیے | फिर से रिकॉर्ड कीजिए
-Record your helper | مددگار کی آواز ریکارڈ کیجیے | मददगार की आवाज़ रिकॉर्ड कीजिए
 Write it down too, if you like | چاہیں تو لکھ بھی لیجیے | चाहें तो लिख भी लीजिए
 With both written down, the app can find the forms you often miss. | دونوں لکھے ہوں تو ایپ وہ ساختیں ڈھونڈ سکتی ہے جو آپ سے اکثر چھوٹ جاتی ہیں۔ | दोनों लिखे हों तो ऐप वे साख़्तें ढूँढ सकती है जो आपसे अक्सर छूट जाती हैं।
 How they say it | وہ کیسے کہتے ہیں | वे कैसे कहते हैं
@@ -4721,7 +4719,7 @@ What's the difference? | فرق کیا ہے؟ | फ़र्क़ क्या 
 This keeps coming up | یہ بار بار سامنے آ رہا ہے | यह बार-बार सामने आ रहा है
 %d times so far. Hear how people use it. | اب تک %d بار۔ سنیے کہ لوگ اسے کیسے بولتے ہیں۔ | अब तक %d बार। सुनिए कि लोग इसे कैसे बोलते हैं।
 Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it. | زبان بولنے والے کسی شخص کے ساتھ سنیے، ہر جملے کے بعد روکیے، اور سنیے کہ وہ کیسے کہیں گے۔ | ज़बान बोलने वाले किसी शख़्स के साथ सुनिए, हर जुमले के बाद रोकिए, और सुनिए कि वे कैसे कहेंगे।
-How your helper says it is kept beside what you said. | مددگار کا انداز آپ کی بات کے ساتھ رکھا ہے۔ | मददगार का अंदाज़ आपकी बात के साथ रखा है।
+How your guide says it is kept beside what you said. | رہنما کا انداز آپ کی بات کے ساتھ رکھا ہے۔ | रहनुमा का अंदाज़ आपकी बात के साथ रखा है।
 Look at it again | پھر سے دیکھیے | फिर से देखिए
 Go through it | ایک ایک جملہ سنیے | एक-एक जुमला सुनिए
 Listen for what came more easily this time. | سنیے کہ اس بار کیا زیادہ آسانی سے آیا۔ | सुनिए कि इस बार क्या ज़्यादा आसानी से आया।
@@ -4750,7 +4748,7 @@ Sit down with someone who speaks it: a teacher, a friend, a relative. The page t
 There is no right answer: the story is yours, and you make it up as you go. | کوئی ایک صحیح جواب نہیں: کہانی آپ کی ہے، ساتھ ساتھ بناتے جائیے۔ | कोई एक सही जवाब नहीं: कहानी आपकी है, साथ-साथ बनाते जाइए।
 From your picture stories | آپ کی تصویری کہانیوں سے | आपकी तस्वीरों वाली कहानियों से
 Record the new words | نئے لفظ ریکارڈ کیجیے | नए लफ़्ज़ रिकॉर्ड कीजिए
-Your helper tells what happened, in a minute. | آپ کے مددگار ایک منٹ میں بتائیں گے کہ کیا ہوا۔ | आपके मददगार एक मिनट में बताएँगे कि क्या हुआ।
+Your guide tells what happened, in a minute. | آپ کے رہنما ایک منٹ میں بتائیں گے کہ کیا ہوا۔ | आपके रहनुमा एक मिनट में बताएँगे कि क्या हुआ।
 Tell the whole story in the past | پوری کہانی ایسے سنائیے جیسے ہو چکی ہو | पूरी कहानी ऐसे सुनाइए जैसे हो चुकी हो
 Picture %d of %d | تصویر %d، کل %d میں سے | तस्वीर %d, कुल %d में से
 It is kept with your stories, to hear again. | یہ آپ کی کہانیوں کے ساتھ رہے گی، تاکہ پھر سن سکیں۔ | यह आपकी कहानियों के साथ रहेगी, ताकि फिर सुन सकें।
@@ -4790,7 +4788,7 @@ Listen there, come back, and talk about it here. | وہاں سنیے، واپس 
 It opens outside Guftagu, in another tab. It isn't ours, and nobody here has checked every episode. | یہ گفتگو سے باہر، دوسرے ٹیب میں کھلتا ہے۔ یہ ہمارا نہیں ہے، اور ہم نے ہر قسط جانچی نہیں ہے۔ | यह गुफ़्तगू से बाहर, दूसरे टैब में खुलता है। यह हमारा नहीं है, और हमने हर क़िस्त जाँची नहीं है।
 The list stays with your progress in this browser and in your backups. Leave out names and anything private. | یہ فہرست آپ کی باقی پیش رفت کے ساتھ اسی براؤزر میں اور آپ کے بیک اپ میں رہتی ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह सूची आपकी बाक़ी प्रगति के साथ इसी ब्राउज़र में और आपके बैकअप में रहती है। नाम और निजी बातें मत लिखिए।
 Your plan for the weeks ahead, from what people told you | آنے والے ہفتوں کا منصوبہ، لوگوں کی سنائی ہوئی باتوں سے | आने वाले हफ़्तों की योजना, लोगों की सुनाई हुई बातों से
-What your helper records stays in this browser, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private. | مددگار کی ریکارڈنگ اسی براؤزر میں رہتی ہے، اور آپ کی ریکارڈنگ مٹانے پر مٹ جاتی ہے۔ جو آپ لکھتے ہیں وہ بیک اپ میں بھی جاتا ہے، اس لیے نام اور نجی باتیں مت لکھیے۔ | मददगार की रिकॉर्डिंग इसी ब्राउज़र में रहती है, और आपकी रिकॉर्डिंग मिटाने पर मिट जाती है। जो आप लिखते हैं वह बैकअप में भी जाता है, इसलिए नाम और निजी बातें मत लिखिए।
+What your guide records stays in this browser, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private. | رہنما کی ریکارڈنگ اسی براؤزر میں رہتی ہے، اور آپ کی ریکارڈنگ مٹانے پر مٹ جاتی ہے۔ جو آپ لکھتے ہیں وہ بیک اپ میں بھی جاتا ہے، اس لیے نام اور نجی باتیں مت لکھیے۔ | रहनुमा की रिकॉर्डिंग इसी ब्राउज़र में रहती है, और आपकी रिकॉर्डिंग मिटाने पर मिट जाती है। जो आप लिखते हैं वह बैकअप में भी जाता है, इसलिए नाम और निजी बातें मत लिखिए।
 Yes or no? | ہاں یا نہیں؟ | हाँ या नहीं?
 Hear a sentence about a picture you know. Is it true? | جانی پہچانی تصویر کے بارے میں ایک جملہ سنیے۔ کیا یہ سچ ہے؟ | जानी-पहचानी तस्वीर के बारे में एक वाक्य सुनिए। क्या यह सच है?
 Some sentences are true and some aren't. Only one thing is ever wrong. | کچھ جملے سچ ہیں، کچھ نہیں۔ غلطی ہمیشہ ایک ہی بات میں ہوتی ہے۔ | कुछ वाक्य सच हैं, कुछ नहीं। ग़लती हमेशा एक ही बात में होती है।
@@ -4853,7 +4851,7 @@ People talking to each other, not to you | لوگ آپس میں بات کرتے 
 Arrange, draw, find what differs | سجائیے، بنائیے، فرق ڈھونڈیے | सजाइए, बनाइए, फ़र्क़ ढूँढिए
 Three more games in which each of you has half | تین اور کھیل جن میں آدھی بات آپ کے پاس ہے، آدھی دوسرے کے پاس | तीन और खेल जिनमें आधी बात आपके पास है, आधी दूसरे के पास
 
-# Films and serials, scene by scene with a helper.
+# Films and serials, scene by scene with a guide.
 Watch a film together | ساتھ مل کر فلم دیکھیے | साथ मिलकर फ़िल्म देखिए
 Films and serials, one scene at a time | فلمیں اور ڈرامے، ایک وقت میں ایک منظر | फ़िल्में और सीरियल, एक बार में एक सीन
 Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times. | اپنے رہنما کے ساتھ بیٹھیے، یعنی زبان بولنے والے کسی شخص کے ساتھ، اور کوئی فلم یا ڈراما چنیے۔ ایک وقت میں چند منٹ کا ایک منظر لیجیے، اور اسے چار بار دیکھیے۔ | अपने रहनुमा के साथ बैठिए, यानी ज़बान बोलने वाले किसी शख़्स के साथ, और कोई फ़िल्म या सीरियल चुनिए। एक बार में कुछ मिनट का एक सीन लीजिए, और उसे चार बार देखिए।
@@ -4951,5 +4949,3 @@ Sold for %d | %d میں بکا | %d में बिका
 First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
 The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
 Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
-Your guide reads | آپ کے رہنما کیا پڑھیں گے؟ | आपके रहनुमा क्या पढ़ेंगे?
-Give the phone to your guide. | فون اپنے رہنما کو دے دیجیے۔ | फ़ोन अपने रहनुमा को दे दीजिए।

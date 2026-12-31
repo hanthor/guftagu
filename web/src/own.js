@@ -93,7 +93,7 @@ export default function pages(kit) {
         t.first && h('div', { class: 'panel' }, h('h3', {}, tr('The first time')), h('p', { class: 'quiet' }, t.first.when), was ? play(was, signal, { seconds: t.first.seconds }) : gone()),
         h('div', { class: 'panel' }, h('h3', {}, t.first ? tr('This time') : tr('What you said')), h('p', { class: 'quiet' }, t.it.when), sound || gone(), sound && [quiet('Tap one of these as you hear it.'), h('div', { class: 'row' }, slips)]),
         t.later && h('div', { class: 'panel' }, h('h3', {}, tr('When you said it again')), h('p', { class: 'quiet' }, t.later.when), next ? play(next, signal, { seconds: t.later.seconds }) : gone())),
-      marks, blob && h('div', { class: 'panel soft' }, h('h3', {}, tr('Sentence by sentence')), t.sentences === 2 ? quiet('How your helper says it is kept beside what you said.') : quiet("Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it."), link(t.over ? tr('Look at it again') : t.sentences ? tr('Go on') : tr('Go through it'), `/sentences?n=${id}`, 'tonal')),
+      marks, blob && h('div', { class: 'panel soft' }, h('h3', {}, tr('Sentence by sentence')), t.sentences === 2 ? quiet('How your guide says it is kept beside what you said.') : quiet("Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it."), link(t.over ? tr('Look at it again') : t.sentences ? tr('Go on') : tr('Go through it'), `/sentences?n=${id}`, 'tonal')),
       t.first && quiet("Listen for what came more easily this time, and for one thing you'd still say better."), t.hope && h('p', { class: 'quiet' }, t.hope),
       t.latest && mend(t.fixes, t.most, f => { own().mend(id, f); to(() => hear(id)) }),
       t.again && link(tr('Tell it again'), again, 'edge'),
@@ -250,10 +250,10 @@ export default function pages(kit) {
     const top = { title: tr('Learning on your own'), back: '/practise/together' }
     if (failed) return page(top, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), alone, 'main'))
     const web = kit.web(), s = web.settings(), a = web.standIns(), text = l => s.only ? l[s.app] : l.en
-    page(top, h('p', {}, tr('You can get through every level without a helper. Some things take another road.')),
+    page(top, h('p', {}, tr('You can get through every level without a guide. Some things take another road.')),
       s.alone ? quiet('Today leaves out what takes two people.') : button(tr('I have nobody to practise with'), () => { web.alone(true); alone() }, 'edge'),
       h('h2', {}, tr('Level %d: %s', a.level, a.title)), a.end && h('section', { class: 'panel soft' }, h('h3', {}, tr("You're through this level when")), h('p', {}, text(a.end))),
-      link(tr('See the activities'), '/path', 'edge'), h('h2', {}, tr('In place of a helper')), list(a.all.map(i => entry(i.to, tr(i.name), text(i.why)))),
+      link(tr('See the activities'), '/path', 'edge'), h('h2', {}, tr('In place of a guide')), list(a.all.map(i => entry(i.to, tr(i.name), text(i.why)))),
       h('h2', {}, tr('Find people to talk to')), quiet('Nothing here replaces people. One person, half an hour a week, already changes a lot.'), list([entry('/meeting', tr('Meet new people'), tr('A few ideas at a time, for where you live'))]),
       s.alone && button(tr("I've found someone to practise with"), () => { web.alone(false); go('/together') }, 'edge'))
   }

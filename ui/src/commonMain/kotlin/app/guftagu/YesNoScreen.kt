@@ -66,7 +66,7 @@ import kotlin.random.Random
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(!helper, { helper = false }, { Text(tr("Solo")) })
-                FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a helper")) })
+                FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a guide")) })
             }
             Look(1.5f) {
                 val label = tr("Picture %d", 1)

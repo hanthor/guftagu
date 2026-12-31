@@ -30,7 +30,7 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
     Page("Lists to draw on", env, bottom = if (next == null) null else { {
         Primary(Lists.step(next.kind, next.next ?: next.kind.first).label) { open("${Events.STEP}:${next.id}:${(next.next ?: next.kind.first).ordinal}") }
     } }) {
-        Quiet("Keep these lists with your helper. Whenever something comes to mind, put it down, and you'll always have something to do together.")
+        Quiet("Keep these lists with your guide. Whenever something comes to mind, put it down, and you'll always have something to do together.")
         if (next != null) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Do this next"), style = MaterialTheme.typography.titleMedium)
             Name(env, next)

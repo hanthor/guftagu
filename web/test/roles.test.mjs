@@ -15,13 +15,13 @@ test('two people play both parts, and neither sees the other card', async t => {
   for (const [learner, helper] of [[/half an hour/, /बंद है/], [/near the old bazaar/, /भारी है/]]) {
     await mine.getByText(learner).waitFor(); assert.equal(await theirs.count(), 0); await p.shot('role-learner')
     await p.tap1('Hide it and pass the phone')
-    await p.getByText('Give the phone to your helper.').waitFor(); assert.equal(await mine.count() + await theirs.count(), 0)
+    await p.getByText('Give the phone to your guide.').waitFor(); assert.equal(await mine.count() + await theirs.count(), 0)
     await p.tap1('मेरा कार्ड दिखाइए')
     await theirs.getByText(helper).waitFor(); assert.equal(await mine.count(), 0); await p.shot('role-helper')
     assert.doesNotMatch(await p.locator('#app, body').first().innerText(), /[A-Za-z]/, 'the helper reads no English')
     await p.tap1('छिपाइए और शुरू कीजिए')
     await p.getByText('Now talk').waitFor(); assert.equal(await mine.count() + await theirs.count(), 0); await p.shot('role-talk')
-    await p.tap1("The learner's card"); await mine.waitFor(); await p.tap1('मददगार का कार्ड'); await theirs.waitFor(); assert.equal(await mine.count(), 0, 'one card at a time')
+    await p.tap1("The learner's card"); await mine.waitFor(); await p.tap1('रहनुमा का कार्ड'); await theirs.waitFor(); assert.equal(await mine.count(), 0, 'one card at a time')
     await p.tap1("We've settled it"); await mine.waitFor(); await theirs.waitFor(); await p.shot('role-after', true)
     if (await p.getByRole('button', { name: 'Swap parts', exact: true }).count()) await p.tap1('Swap parts')
   }

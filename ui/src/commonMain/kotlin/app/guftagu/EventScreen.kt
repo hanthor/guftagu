@@ -60,7 +60,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
 @Composable fun FamiliarScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     Page("Places and things we both know", env) {
-        Quiet("Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your helper says about it.")
+        Quiet("Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your guide says about it.")
         FamiliarSpot.entries.forEach { spot ->
             Text(tr(spot.label), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
             Familiar.at(spot, env.content, s).forEach { g ->
@@ -220,7 +220,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     val script = if (env.settings.showUr && !env.settings.hindiFirst) "ur" else "hi"
     env.phone.StayAwake(recorder.recording)
     DisposableEffect(Unit) { onDispose { env.clips.stop(); if (recorder.recording) recorder.cancel() } }
-    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), title, speaker.trim().ifEmpty { "Nurturer" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds))
+    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), title, speaker.trim().ifEmpty { "Guide" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds))
     val preview = remember(staged) { staged?.let { story(it).toClip() } }
 
     Page(page, env, bottom = {
@@ -242,7 +242,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         if (!recorder.available) Quiet("Recording isn't available on this device.")
         if (recorder.recording) {
             Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleLarge)
-            if (cues.size > 1) Quiet("Tap Next step as your helper goes on to it. Then you can listen a piece at a time.")
+            if (cues.size > 1) Quiet("Tap Next step as your guide goes on to it. Then you can listen a piece at a time.")
         } else {
             Say(env, ask)
             Quiet(how)
@@ -261,7 +261,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
 }
 
 /** Listening to [story] a piece at a time and putting down new words. [how] and [ask] say what to listen for. */
-@Composable internal fun ClearUp(env: Env, g: InterviewGuide, story: PrivateStory, how: String = "Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear.", ask: List<Line> = Events.UNCLEAR, over: () -> Unit) {
+@Composable internal fun ClearUp(env: Env, g: InterviewGuide, story: PrivateStory, how: String = "Listen right through first. Then go piece by piece with your guide, and stop wherever something isn't clear.", ask: List<Line> = Events.UNCLEAR, over: () -> Unit) {
     val s = env.store
     val run = s.event(g.id)
     val clip = remember(story) { story.toClip() }
@@ -277,7 +277,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
             PlayBar(env, clip, seg.start, seg.end, alone = false)
         } }
         Text(tr("New words"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-        Quiet("Put down the ones you want to keep. Your helper explains them in the next step.")
+        Quiet("Put down the ones you want to keep. Your guide explains them in the next step.")
         run.words.forEachIndexed { i, w -> Cue(i + 1, w) { s.event(g.id) { it.copy(words = it.words - w) } } }
         if (run.words.size < Events.WORDS) AddField("A new word", "word") { t -> s.event(g.id) { it.copy(words = Events.word(it.words, t)) } }
     }

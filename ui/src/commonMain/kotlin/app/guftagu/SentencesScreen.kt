@@ -17,7 +17,7 @@ private const val NOTHING_RECORDED = "Nothing was recorded. Try again, and check
 /** Where a helper's version is recorded until it's kept. */
 private const val THEIRS = "theirs"
 
-@Composable fun SentencesEntry(env: Env, open: (String) -> Unit) = Entry(SENTENCES, null, tr("Hear yourself with a helper, and how they'd say it"), false, Pic(env, "voices")) { open(Sentences.PAGE) }
+@Composable fun SentencesEntry(env: Env, open: (String) -> Unit) = Entry(SENTENCES, null, tr("Hear yourself with a guide, and how they'd say it"), false, Pic(env, "voices")) { open(Sentences.PAGE) }
 
 /** The recordings that can be gone through. */
 @Composable fun SentencesListScreen(env: Env, open: (String) -> Unit) = Page(SENTENCES, env) {
@@ -98,7 +98,7 @@ private enum class At { HEAR, ASK, OTHER }
             Often(env, t, open)
             if (t.said.isNotEmpty()) Text(tr("Said another way"), style = MaterialTheme.typography.titleLarge)
             t.said.forEach { x -> key(x.n) { Beside(env, t, clip, x, there, { on -> change { Sentences.choose(it, x.n, on) } }, { quiet(); changing = x.n; at = At.OTHER }) { quiet(); env.voiceNote.delete(Sentences.file(t, x)); change { Sentences.drop(it, x.n) } } } }
-            Quiet("What your helper records stays on this phone, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private.")
+            Quiet("What your guide records stays on this phone, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private.")
         }
     }
 }
@@ -169,7 +169,7 @@ private enum class At { HEAR, ASK, OTHER }
                 if (!v.recording) {
                     if (v.has(t.file)) PlayPart(env, clip, x.from, x.to, "Hear what I said")
                     OutlinedButton({ env.withMic { env.speaker.stop(); env.clips.stop(); v.delete(THEIRS); fresh = 0f; failed = !v.record(THEIRS); if (!failed) since = now() } }, Modifier.heightIn(min = 48.dp)) {
-                        Icon(Icons.Filled.Mic, null); Spacer(Modifier.width(8.dp)); Text(tr(if (fresh > 0 || old) "Record it again" else "Record your helper"))
+                        Icon(Icons.Filled.Mic, null); Spacer(Modifier.width(8.dp)); Text(tr(if (fresh > 0 || old) "Record it again" else "Record your guide"))
                     }
                     if (fresh > 0 || old) PlayMine(env, if (fresh > 0) THEIRS else kept, "Hear how they say it")
                 } else Text(tr("Recording…"), style = MaterialTheme.typography.titleLarge)

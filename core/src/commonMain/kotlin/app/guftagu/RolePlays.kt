@@ -25,7 +25,7 @@ data class RolePlay(val id: String, val phase: Int, val picture: String, val tit
         val READY = Line("میرا کارڈ دکھائیے", "मेरा कार्ड दिखाइए", "mera card dikhaaiye", "Show my card")
         val SECRET = Line("یہ کارڈ صرف آپ کے لیے ہے۔", "यह कार्ड सिर्फ़ आपके लिए है।", "yeh card sirf aapke liye hai.", "This card is only for you.")
         val BEGIN = Line("چھپائیے اور شروع کیجیے", "छिपाइए और शुरू कीजिए", "chhipaaiye aur shuru keejiye", "Hide it and begin")
-        val AGAIN = Line("مددگار کا کارڈ", "मददगार का कार्ड", "madadgaar ka card", "The helper's card")
+        val AGAIN = Line("رہنما کا کارڈ", "रहनुमा का कार्ड", "rehnuma ka card", "The guide's card")
         val HIDE = Line("چھپائیے", "छिपाइए", "chhipaaiye", "Hide")
     }
 }

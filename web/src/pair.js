@@ -83,7 +83,7 @@ export default function pairing(kit) {
       const pipe = await within(10000, link.accept()), hello = pipe && await within(10000, listen(pipe, 4096)), id = link.id(); if (hello?.type !== 'HELLO') return link.close('')
       const old = me.peers.find(p => p.id === id), welcome = !!old || !!nonce && hello.nonce === nonce
       if (welcome && !old) nonce = hex(random(12))
-      await say(pipe, ack(welcome, me.name || tr('Helper'), script())); pipe.finish()
+      await say(pipe, ack(welcome, me.name || tr('Guide'), script())); pipe.finish()
       // Time for it to hear why, before the line goes.
       if (!welcome) return void setTimeout(() => link.close('unauthorized'), 1000)
       const peer = old || { id, name: '' }; peer.at = Date.now(); if (!old) me.peers.push(peer); save()
@@ -103,7 +103,7 @@ export default function pairing(kit) {
       if (going.has(s.id)) return
       going.set(s.id, 0); drawStories()
       try {
-        await send(link, { ...s, speaker: s.speaker || me.name || tr('Helper'), transcript: s.transcript || '' }, far => { going.set(s.id, far); const bar = storyBox.querySelector(`[data-id="${s.id}"] progress`); if (bar) bar.value = far })
+        await send(link, { ...s, speaker: s.speaker || me.name || tr('Guide'), transcript: s.transcript || '' }, far => { going.set(s.id, far); const bar = storyBox.querySelector(`[data-id="${s.id}"] progress`); if (bar) bar.value = far })
         me.sent[s.id] = [...new Set([...me.sent[s.id] || [], peer.id])]; save(); tell(tr('“%s” is on their phone.', s.title))
       } catch (e) { tell(e.message === 'long' ? tr('That recording is over 30 minutes.') : e.name === 'EncodingError' ? tr("This recording didn't play.") : tr("“%s” didn't arrive. Try again.", s.title)) }
       going.delete(s.id); if (!signal.aborted) drawStories()
@@ -143,14 +143,14 @@ export default function pairing(kit) {
 
     // ---- The rest of it.
     function code() {
-      const link = uri({ ticket: node.ticket(), name: me.name || tr('Helper'), script: script(), nonce }), [wide, ...dark] = qr(link), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path')
+      const link = uri({ ticket: node.ticket(), name: me.name || tr('Guide'), script: script(), nonce }), [wide, ...dark] = qr(link), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path')
       svg.setAttribute('viewBox', `-4 -4 ${wide + 8} ${wide + 8}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', tr('Pairing code')); svg.classList.add('qr')
       p.setAttribute('d', dark.map((d, i) => d ? `M${i % wide} ${Math.floor(i / wide)}h1v1h-1z` : '').join('')); svg.append(p)
       return [svg, button(tr('Copy pairing link'), async () => { try { await navigator.clipboard.writeText(link); said(tr('Copied.')) } catch { tell(link) } }, 'edge')]
     }
     function draw() {
       const known = me.peers.length > 0, ready = state === 'on'
-      if (state === 'on') codeBox.replaceChildren(h('h2', {}, known ? tr('Pair another phone') : tr('Pair their phone')), h('ol', {}, h('li', {}, tr("On the learner's phone, open Guftagu and go to Recordings and stories.")), h('li', {}, tr('Tap “Pair with a nurturer”, then “Scan QR”.')), h('li', {}, tr('Point the phone at this code.'))), ...code(), quiet('Not in the same place? Send them the link. They paste it under “Scan QR”. It works once, while this page is open.'))
+      if (state === 'on') codeBox.replaceChildren(h('h2', {}, known ? tr('Pair another phone') : tr('Pair their phone')), h('ol', {}, h('li', {}, tr("On the learner's phone, open Guftagu and go to Recordings and stories.")), h('li', {}, tr('Tap “Pair with a guide”, then “Scan QR”.')), h('li', {}, tr('Point the phone at this code.'))), ...code(), quiet('Not in the same place? Send them the link. They paste it under “Scan QR”. It works once, while this page is open.'))
       else codeBox.replaceChildren(h('h2', {}, tr('Before you connect')), h('label', {}, tr('Your name, as the learner knows you'), h('input', { type: 'text', maxlength: 32, dir: 'auto', value: me.name, oninput: e => { me.name = e.target.value.trim(); save() } })),
         h('div', { class: 'row', role: 'group', 'aria-label': tr('The script you write in') }, h('span', {}, tr('The script you write in')), [['hi', 'हिन्दी'], ['ur', 'اردو']].map(([s, name]) => chip(name, script() === s, () => { me.script = s; save(); draw() }, s))),
         button(state === 'starting' ? tr('Connecting…') : tr('Connect'), start, 'main'), quiet('Stories go to the phone encrypted, through a relay run by the makers of iroh. The relay sees your internet address and how much you send. It can’t read what you send.'))
@@ -159,7 +159,7 @@ export default function pairing(kit) {
       peerBox.replaceChildren(h('h2', {}, tr('Learners')), ...me.peers.map(p => { const on = links.get(p.id)
         return h('div', { class: 'play', 'data-peer': '' }, h('label', {}, tr('Name'), h('input', { type: 'text', maxlength: 32, dir: 'auto', value: p.name, placeholder: called(p), onchange: e => { p.name = e.target.value.trim(); save(); draw() } })),
           h('div', { class: 'row' }, h('span', { class: on ? 'fit' : 'quiet' }, on ? tr('Connected') : tr('Not connected')), on ? button(tr('Disconnect'), () => on.link.close('bye'), 'edge') : button(tr('Forget'), () => { me.peers = me.peers.filter(x => x !== p); save(); draw() }, 'edge'))) }),
-        ...links.size ? [] : [quiet(ready ? 'In the app, they open “Pair with a nurturer” and tap Reconnect.' : 'Tap Connect here first. Then, in the app, they open “Pair with a nurturer” and tap Reconnect.')])
+        ...links.size ? [] : [quiet(ready ? 'In the app, they open “Pair with a guide” and tap Reconnect.' : 'Tap Connect here first. Then, in the app, they open “Pair with a guide” and tap Reconnect.')])
       drawStories()
     }
     const signal = page({ title: tr("Pair with a learner's phone"), back: '/recordings' },

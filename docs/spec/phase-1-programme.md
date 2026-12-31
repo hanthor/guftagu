@@ -12,7 +12,7 @@ Every meeting also brings back what came before. From 16 on, each has ten minute
 | 4 | house and furniture, market goods | touch, hold; one person or several | interrupting, asking the time |
 | 5 | parts of the body, parts of animals, whose, family | | |
 | 6 | me, him, us, each other | doing things to one another | sorry, at the door |
-| 7 | the helper's family, colours, sizes; **big refresh** | | |
+| 7 | the guide's family, colours, sizes; **big refresh** | | |
 | 8 | drinks and food | give, throw and show to someone | buying |
 | 9 | clothes, tools | eat, cut, cook, use, lift; true or false | |
 | 10 | one or many, towards and from | listen, read, write, sleep; put on, take off | |
@@ -29,7 +29,7 @@ Every meeting also brings back what came before. From 16 on, each has ten minute
 | 27–28 | born, grew up, lives, speaks; rooms; where you buy things | charades | |
 | 29–30 | days, months, weather, clock | | |
 | 31–32 | can, can't, because; large numbers | pay, buy, sell | opening with day, time and weather |
-| 33–34 | seasons, paths of movement, jobs, before and after | take, bring, lead, follow | strips told as stories by the helper |
+| 33–34 | seasons, paths of movement, jobs, before and after | take, bring, lead, follow | strips told as stories by the guide |
 | 35 | likes, work, times of day, meals, directions, dates | small bodily actions | strips retold by the learner |
 | 36–37 | senses, tastes, owning, transport | after, before and while | the pair plan their own meetings |
 | 38 | not, don't, must, may; how you travel | | |

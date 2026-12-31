@@ -162,7 +162,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             val strip = STRIPS.first { it.id == id }
             val pages = (1..4).map { "strips/$id-0$it.jpg" }
             val learnerCue = if (listenOnly)
-                Line("سنیے کہ مددگار کیا بتا رہے ہیں اور لوگ کیا کہتے ہیں۔ بولنا ضروری نہیں۔", "सुनिए कि मददगार क्या बता रहे हैं और लोग क्या कहते हैं। बोलना ज़रूरी नहीं।", "suniye ke madadgaar kya bata rahe hain aur log kya kehte hain. bolna zaroori nahin.", "Listen as your helper tells what happens and what people say. You needn't speak.")
+                Line("سنیے کہ رہنما کیا بتا رہے ہیں اور لوگ کیا کہتے ہیں۔ بولنا ضروری نہیں۔", "सुनिए कि रहनुमा क्या बता रहे हैं और लोग क्या कहते हैं। बोलना ज़रूरी नहीं।", "suniye ke rehnuma kya bata rahe hain aur log kya kehte hain. bolna zaroori nahin.", "Listen as your guide tells what happens and what people say. You needn't speak.")
             else
                 Line("جو دکھے اور جو لوگ کہیں، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे और जो लोग कहें, वह कहिए। एक शब्द भी काफ़ी है।", "jo dikhe aur jo log kahen, vo kahiye. ek lafz bhi kaafi hai.", "Say what happens and what someone would say. One word is enough.")
             val seeSteps = pages.mapIndexed { i, p ->
