@@ -31,7 +31,7 @@ import platform.UniformTypeIdentifiers.UTTypeZIP
 import platform.darwin.NSObject
 
 /** The iPhone's file pickers, browser view for videos, share sheet, lock screen and settings, for the shared screens. */
-class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
+class IPhone(private val packs: Packs, private val shelf: Carrier, private val plan: () -> Unit) : Phone {
     private val fs = FileSystem.SYSTEM
     /** iOS doesn't keep its delegates. */
     private var picking: Picking? = null
@@ -103,11 +103,12 @@ class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
     override val bengaliVoiceHelp get() = Prompts.VOICE_BENGALI
     override val voiceButton get() = Prompts.SETTINGS
     /** Voices are added in the phone's settings. An app may only open its own page there. */
-    override fun installVoice() {
-        NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null) }
-    }
-    /** There are no reminders yet. */
-    override fun remind() {}
+    override fun installVoice() = openPhoneSettings()
+    override val sayFirst get() = AskPhone.sayFirst
+    override val appSettings: () -> Unit = { openPhoneSettings() }
+    /** A backup may bring other reminders or other days of practice. */
+    override fun remind() = plan()
+    override val reminds get() = Nudge.ON_IPHONE
 
     /** Puts [screen] over whatever is on top. False if there is nothing to put it over. */
     private fun show(screen: UIViewController): Boolean {
@@ -116,6 +117,11 @@ class IPhone(private val packs: Packs, private val shelf: Carrier) : Phone {
         top.presentViewController(screen, animated = true, completion = null)
         return true
     }
+}
+
+/** Opens the phone's settings for this app, where voices are added and notifications turned on. */
+internal fun openPhoneSettings() {
+    NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let { UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null) }
 }
 
 /** Hears once what was picked: a file, or null if the learner thought better of it. */

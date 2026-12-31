@@ -8,7 +8,13 @@ enum class SiCategory(val wire: String) {
     NEGATION("negation"),
     SPATIAL("spatial"),
     QUESTION("question"),
-    IFTHEN("ifthen");
+    IFTHEN("ifthen"),
+    WANT("want"),
+    CAN("can"),
+    MUST("must"),
+    BECAUSE("because"),
+    ORDER("order"),
+    RELATIVE("relative");
 
     companion object {
         fun of(raw: String): SiCategory =

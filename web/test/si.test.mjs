@@ -6,10 +6,11 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('structured input toggles Solo/Helper, plays audio, hides text until tap, and saves completion', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
+  await p.goto(U + '/practise/ear')
   await p.getByRole('link', { name: /Listen and point/ }).click()
   await p.waitForURL('**/si')
   await p.locator('a.card[href^="/si/"]').first().waitFor()
-  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 5, 'five structured input sets listed')
+  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 15, 'fifteen structured input sets listed')
   await p.getByRole('link', { name: /Who is doing it\?/ }).click()
   await p.waitForURL('**/si/pronoun_actions')
 

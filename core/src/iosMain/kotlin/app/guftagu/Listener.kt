@@ -18,7 +18,10 @@ class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear 
     private val me = turns.join { if (!closed) cancel() }
 
     /** Runs [then] if the microphone is allowed, asking if need be. Otherwise only says why not, in [problem]. */
-    fun withMic(then: () -> Unit) = allowed.microphone { ok -> if (ok) then() else problem = Trouble.MICROPHONE }
+    fun withMic(then: () -> Unit) {
+        val mine = turn
+        allowed.microphone { ok -> if (!ok) problem = Trouble.MICROPHONE else if (mine == turn) then() }
+    }
 
     override fun start(onHeard: (String) -> Unit) {
         cancel()
@@ -69,5 +72,5 @@ class Listener(private val allowed: MicLeave = AskPhone, private val gear: Gear 
         if (closed) return
         closed = true; e.close(); turns.done(me)
     }
-    override fun cancel() { turn++; listening = false; closed = false; ears?.cancel(); ears = null; turns.done(me) }
+    override fun cancel() { allowed.drop(); turn++; listening = false; closed = false; ears?.cancel(); ears = null; turns.done(me) }
 }

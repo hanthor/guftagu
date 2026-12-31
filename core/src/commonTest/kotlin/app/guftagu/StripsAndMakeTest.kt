@@ -77,11 +77,11 @@ class StripsAndMakeTest {
     }
 
     @Test fun watchListBalancesHindiAndUrduRegisters() {
-        assertEquals(64, content.watch.size)
+        assertEquals(307, content.watch.size)
         val hiVideos = content.watch.filter { it.register == "hi" }
         val urVideos = content.watch.filter { it.register == "ur" }
-        assertEquals(34, hiVideos.size)
-        assertEquals(30, urVideos.size)
+        assertEquals(255, hiVideos.size)
+        assertEquals(52, urVideos.size)
         assertEquals(0..2, Curriculum.watchRegister(hiVideos.first()))
         assertEquals(2..4, Curriculum.watchRegister(urVideos.first()))
 

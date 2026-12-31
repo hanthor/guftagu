@@ -1,0 +1,62 @@
+// Things to do on hearing them, alone (docs/spec/phase-1.md, P1-06). A routine starts with its id, title, what is in it, and what to have at hand:
+//   # book | With a book | Take it, open it and put it down | A book
+// Each command is its picture, the words, and how things stand:
+//   = do_door_open | Urdu | Hindi | Roman | English | door:open at?door 8
+// Pictures come in the order in which things are DONE, with ! before what is not to be done: "do_clap do_sit" for "before you sit down, clap".
+// "door:open" is how it leaves things, so nobody is told to open an open door. "at?door" is how things have to be before. A number is the seconds it takes, if not 5 for each thing done.
+
+# body | Up, down and around | Stand, sit, walk and stop | A chair, and room for a few steps
+= do_stand | اٹھیے | उठिए | uthiye | Stand up | seat:up
+= do_sit | بیٹھیے | बैठिए | baithiye | Sit down | seat:down move?still
+= do_clap | تالی بجائیے | ताली बजाइए | taali bajaaiye | Clap your hands | hand?down
+= do_hand_up | اپنا ہاتھ اٹھائیے | अपना हाथ उठाइए | apna haath uthaaiye | Raise your hand | hand:up
+= do_hand_down | ہاتھ نیچے کیجیے | हाथ नीचे कीजिए | haath neeche keejiye | Put your hand down | hand:down
+= do_walk | چلیے | चलिए | chaliye | Walk | move:on seat?up
+= do_stop | رکیے | रुकिए | rukiye | Stop | move:still seat?up 4
+= do_turn | پیچھے مڑیے | पीछे मुड़िए | peechhe muriye | Turn around | seat?up
+
+# head | Head, eyes and ears | Touch, look and laugh
+= do_head | اپنے سر پر ہاتھ رکھیے | अपने सर पर हाथ रखिए | apne sar par haath rakhiye | Put your hand on your head
+= do_nose | اپنی ناک چھوئیے | अपनी नाक छुइए | apni naak chhuiye | Touch your nose
+= do_ear | اپنا کان پکڑیے | अपना कान पकड़िए | apna kaan pakariye | Hold your ear
+= do_look_up | اوپر دیکھیے | ऊपर देखिए | oopar dekhiye | Look up
+= do_look_down | نیچے دیکھیے | नीचे देखिए | neeche dekhiye | Look down
+= do_mouth_open | منہ کھولیے | मुँह खोलिए | munh kholiye | Open your mouth | mouth:open
+= do_mouth_shut | منہ بند کیجیے | मुँह बंद कीजिए | munh band keejiye | Close your mouth | mouth:shut
+= do_laugh | ذرا ہنسیے | ज़रा हँसिए | zara hansiye | Laugh a little | mouth?shut
+= do_eyes | آنکھیں بند کیجیے | आँखें बंद कीजिए | aankhen band keejiye | Close your eyes
+
+# book | With a book | Take it, open it and put it down | A book
+= do_book_take | کتاب اٹھائیے | किताब उठाइए | kitaab uthaaiye | Pick up the book | book:held
+= do_book_put | کتاب نیچے رکھیے | किताब नीचे रखिए | kitaab neeche rakhiye | Put the book down | book:down
+= do_book_open | کتاب کھولیے | किताब खोलिए | kitaab kholiye | Open the book | page:open book?held
+= do_book_shut | کتاب بند کیجیے | किताब बंद कीजिए | kitaab band keejiye | Close the book | page:shut
+= do_book_read | کتاب پڑھیے | किताब पढ़िए | kitaab parhiye | Read the book | page?open book?held
+= do_book_give | مجھے کتاب دیجیے | मुझे किताब दीजिए | mujhe kitaab deejiye | Give me the book | book?held
+= do_book_head | کتاب سر پر رکھیے | किताब सर पर रखिए | kitaab sar par rakhiye | Put the book on your head | book:head page?shut 7
+
+# room | Around the room | The door, the light and the window | A room with a door, a window, a light and a chair
+= do_light_on | بتی جلائیے | बत्ती जलाइए | batti jalaaiye | Turn on the light | light:on 10
+= do_light_off | بتی بجھائیے | बत्ती बुझाइए | batti bujhaaiye | Turn off the light | light:off 10
+= do_door_go | دروازے کے پاس جائیے | दरवाज़े के पास जाइए | darwaaze ke paas jaaiye | Go to the door | at:door 8
+= do_chair_sit | کرسی پر بیٹھیے | कुर्सी पर बैठिए | kursi par baithiye | Sit on the chair | at:chair 8
+= do_door_open | دروازہ کھولیے | दरवाज़ा खोलिए | darwaaza kholiye | Open the door | door:open at?door
+= do_door_shut | دروازہ بند کیجیے | दरवाज़ा बंद कीजिए | darwaaza band keejiye | Close the door | door:shut at?door
+= do_window | کھڑکی سے باہر دیکھیے | खिड़की से बाहर देखिए | khirki se baahar dekhiye | Look out of the window | at:window 10
+
+# then | First one, then the other | Two things, in the right order | A chair
+= do_stand do_clap | اٹھیے، اور پھر تالی بجائیے | उठिए, और फिर ताली बजाइए | uthiye, aur phir taali bajaaiye | Stand up, and then clap your hands | seat:up
+= do_hand_up do_sit | ہاتھ اٹھائیے، اور پھر بیٹھیے | हाथ उठाइए, और फिर बैठिए | haath uthaaiye, aur phir baithiye | Raise your hand, and then sit down | seat:down
+= do_nose do_stand | اٹھنے سے پہلے اپنی ناک چھوئیے | उठने से पहले अपनी नाक छुइए | uthne se pehle apni naak chhuiye | Before you stand up, touch your nose | seat:up
+= do_clap do_sit | بیٹھنے سے پہلے تالی بجائیے | बैठने से पहले ताली बजाइए | baithne se pehle taali bajaaiye | Before you sit down, clap your hands | seat:down
+= do_look_up do_look_down | نیچے دیکھنے سے پہلے اوپر دیکھیے | नीचे देखने से पहले ऊपर देखिए | neeche dekhne se pehle oopar dekhiye | Before you look down, look up
+= do_clap do_turn | تالی بجانے کے بعد پیچھے مڑیے | ताली बजाने के बाद पीछे मुड़िए | taali bajaane ke baad peechhe muriye | After you clap your hands, turn around | seat?up
+= do_sit do_laugh | بیٹھنے کے بعد ذرا ہنسیے | बैठने के बाद ज़रा हँसिए | baithne ke baad zara hansiye | After you sit down, laugh a little | seat:down
+
+# dont | Do this, not that | What to do, and what to leave | A chair
+= do_stand !do_walk | اٹھیے، لیکن چلیے مت | उठिए, लेकिन चलिए मत | uthiye, lekin chaliye mat | Stand up, but don't walk | seat:up
+= do_sit !do_laugh | بیٹھیے، لیکن ہنسیے مت | बैठिए, लेकिन हँसिए मत | baithiye, lekin hansiye mat | Sit down, but don't laugh | seat:down
+= !do_clap do_head | تالی مت بجائیے، اپنے سر پر ہاتھ رکھیے | ताली मत बजाइए, अपने सर पर हाथ रखिए | taali mat bajaaiye, apne sar par haath rakhiye | Don't clap, put your hand on your head
+= !do_stand do_hand_up | اٹھیے مت، ہاتھ اٹھائیے | उठिए मत, हाथ उठाइए | uthiye mat, haath uthaaiye | Don't stand up, raise your hand | seat?down
+= !do_look_down do_look_up | نیچے مت دیکھیے، اوپر دیکھیے | नीचे मत देखिए, ऊपर देखिए | neeche mat dekhiye, oopar dekhiye | Don't look down, look up
+= do_clap do_sit !do_laugh | تالی بجانے کے بعد بیٹھیے، لیکن ہنسیے مت | ताली बजाने के बाद बैठिए, लेकिन हँसिए मत | taali bajaane ke baad baithiye, lekin hansiye mat | After you clap your hands, sit down, but don't laugh | seat:down

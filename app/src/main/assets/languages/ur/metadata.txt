@@ -126,6 +126,12 @@ real:form:can | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,s
 real:form:do | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:used | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:if | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:karke | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:waala | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:lagna | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:milna | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:jo | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:karwaana | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
 real:form:hum | 3 | 3A | 0..4 | Lucknow,NorthIndia | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:mereko | 4 | 4 | 0..4 | Delhi,Hyderabad,Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:say:river | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |
@@ -150,7 +156,7 @@ topic:10 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | revi
 topic:11 | 3 | 3C | 0..4 | Shared | expository_and_speed_3c | solo_active | reviewed |
 
 # ---- External shows and podcasts (24)
-show:storyjam | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:storyjam | 5 | 5 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:qissa | 4 | 4 | 2..4 | Lucknow | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:taxi | 4 | 4 | 0..4 | Mumbai | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:hyderabadi | 4 | 4 | 2..4 | Hyderabad | walk_of_life_tours_4 | solo_input,world_bridge | external |
@@ -159,7 +165,7 @@ show:neelesh | 4 | 4 | 0..2 | NorthIndia | walk_of_life_tours_4 | solo_input,wor
 show:veena | 4 | 4 | 0..2 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:sitaar | 4 | 4 | 2..4 | Shared,NorthIndia | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:karachi | 5 | 5 | 2..4 | Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
-show:jyoti | 5 | 5 | 0..4 | Delhi | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
+show:jyoti | 5 | 5 | 0..2 | Delhi | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:nawab | 5 | 5 | 3..4 | Lucknow | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:urdunama | 5 | 5 | 3..4 | Lucknow,Pakistan | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:duniya | 5 | 5 | 0..2 | Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
@@ -214,12 +220,88 @@ phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nur
 phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 
-# ---- Structured input sets (5)
+# ---- First words, one at a time: picture packs (51)
+point:people | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:sky | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:animals | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:wild | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:table | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:kitchen | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:desk | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:furniture | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:house | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:fruit | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:vegetables | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:face | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:body | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:family | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:colours | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:wearing | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:sizes | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:beaks | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:food | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:clothes | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:wear | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:tools | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:eating | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:moving | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:doing | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:open | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:insects | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:ten | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:count | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:teens | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:tens | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:rupees | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:prices | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:shopping | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:road | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:rides | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:places | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:outside | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:land | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:work | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:games | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n21 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n31 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n41 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n51 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n61 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n71 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n81 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:n91 | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+
+# ---- Hear it and do it: routines of commands (6)
+do:body | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:head | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:book | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:room | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:then | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:dont | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+
+# ---- Put it there: boards to put things on (3)
+put:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+put:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+put:town | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+
+# ---- Structured input sets (15)
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:question_words | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:ifthen_choices | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:want_things | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:want_to_do | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:can_cannot | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:must_neednt | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:because_why | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:if_weather | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:before_after | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:one_then_other | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:neither_both | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:one_who | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
 
 # ---- Phase 3A universally known bridge stories (8)
 story:br_hare | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A proud hare naps mid-race while a steady tortoise keeps walking and crosses the finish line first.
@@ -266,6 +348,44 @@ prompt:pet | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer
 prompt:wedding | 2 | 2C | 0..4 | Shared | personal_sketches_2c | solo_input,nurturer_1phone,nurturer_2phone | reviewed |
 interview:morning_routine | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
 interview:cooking_dish | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
+interview:sweeping | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:laundry | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:washing_dishes | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:ironing | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:gas_cylinder | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:power_cut | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:bedtime | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:making_roti | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:buying_bread | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:buying_vegetables | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:buying_milk | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:eating_out | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:street_snack | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:sweet_shop | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:tailor | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:bank_visit | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:cash_machine | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:sending_parcel | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:phone_recharge | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:flat_tyre | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:buying_clothes | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:buying_shoes | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:paying_bill | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:city_bus | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:rickshaw_ride | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:train_journey | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:taxi_by_phone | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:crossing_road | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:petrol_pump | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:asking_the_way | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:seeing_doctor | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:medicine_shop | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:haircut | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:dentist | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:visiting_home | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:wedding_guest | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:birthday | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
+interview:cinema_trip | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone | draft |
 interview:shared_outing | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
 interview:old_photo | 3 | 3A | 0..4 | Shared | scripts_and_reminiscing_3a | nurturer_1phone,nurturer_2phone,world_bridge | reviewed |
 interview:grand_workday | 4 | 4 | 0..4 | Shared | walk_of_life_tours_4 | world_bridge,solo_input,nurturer_1phone | reviewed |
@@ -281,8 +401,8 @@ tale:abhi | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A
 tale:rani | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | On her first day of school, Rani feels brave until Mother stops at the gate; a friendly teacher and Mother's promise help her run inside.
 tale:wohwala | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | Anil keeps demanding things at the market until every stallholder says no — then Amma flips the trick and helps him pick a brown puppy.
 tale:gharjana | 3 | 3B | 0..4 | Shared | host_stories_3b | solo_input | reviewed | A girl hurries straight home from school through crowded lanes and shops, determined to hug her father before he leaves for afternoon work.
-show:sarangi | 4 | 4 | 0..2 | NorthIndia,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
-show:ibtedai | 4 | 4 | 2..4 | Lucknow,Delhi,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:sarangi | 3 | 3A | 0..2 | NorthIndia,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
+show:ibtedai | 3 | 3A | 2..4 | Lucknow,Delhi,Shared | walk_of_life_tours_4 | solo_input,world_bridge | external |
 show:lallantop | 5 | 5 | 0..2 | NorthIndia,Delhi,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:bbcurdu | 5 | 5 | 2..4 | Pakistan,Shared | cultural_talk_and_reading_5 | solo_input,world_bridge | external |
 show:abhivyakti | 6 | 6 | 0..2 | NorthIndia,Shared | phase6_sprints_media_lifestyle | solo_input,world_bridge | external |
@@ -291,3 +411,17 @@ make:roti | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_
 make:table | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
 make:sabzi | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
 make:kitchen | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+
+# ---- Role-plays for two people (12; drafts until a native speaker has read them)
+role:sabzi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:savaari | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:phone | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:dawa | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:darzi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:daawat | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:padosi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:bag | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:kamra | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:milna | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:school | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:cycle | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |

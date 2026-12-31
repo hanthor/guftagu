@@ -14,7 +14,8 @@ private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as Stri
  */
 @JsExport
 class Web(read: (String) -> String, index: String, labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
-    private val content = Content(read)
+    private val folder = LanguageFolder(read)
+    private val content = folder.content
     private val store = Store(saved, { today().toLong() }, persist)
     private var words = Words("")
     private val named = Labels(labels)
@@ -33,10 +34,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 '=' -> bytes[p[0]] = p[1].toInt()
                 // The question a recording's speaker was asked, which [rounds] goes by.
                 '?' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(ask = Line(p[1], "", "", "")).also { it.needed = was.needed } }
+                // What a stretch was cut from, as in [Cuts].
+                '<' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(cutFrom = p[1]).also { it.needed = was.needed } }
                 else -> { val c = Clip(p[0], 0, p[3], p[4], p[5], p[6].toFloat(), p.drop(7), emptyList(), emptyList(), emptyList(), file = "$at/${p[0]}.ogg", fromHindi = hindi)
                     clips[p[0]] = named.on(c).also { it.needed = p[1].substringBefore("/").toInt() }; p[1].split("/").let { if (it.size == 3) content.pace[p[0]] = Pace(it[1].toFloat(), it[2].toInt()) }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
             }
         }
+        Cuts.link(clips.values).forEach { clips[it.id] = it }
     }
 
     // ---- What the learner has chosen, and the words on screen.
@@ -44,6 +48,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val tongue get() = Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst)
     /** Takes in urdu.txt and optional natural hindi.txt overrides for No English and meanings. */
     fun tongues(file: String, hindi: String = "") { words = Words(file, hindi) }
+    /** Opens what [read] holds of the language's own folder, as the phone apps do: its screen words, which a language without a course has none of, and its word help. Urdu and Hindi's come later, through [tongues] and [book]. */
+    fun opened() { words = folder.words; book = folder.dictionary.value }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
@@ -101,6 +107,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadLifePrompts(file: String) = content.lifePrompts(file)
     fun hasInterviews() = content.interviews.isNotEmpty()
     fun loadInterviews(file: String) = content.interviews(file)
+    fun hasRolePlays() = content.rolePlays.isNotEmpty()
+    fun loadRolePlays(file: String) = content.rolePlays(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()
@@ -127,8 +135,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
     fun interviews(): Array<Any?> = content.interviews.data { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
-        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished))
+        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished), "area" to (g.area?.wire ?: ""), "lived" to store.event(g.id).lived)
     }
+    /** Where everyday events happen, which the list is divided by. */
+    fun eventAreas(): Array<Any?> = EventArea.entries.data { json("id" to it.wire, "label" to it.label) }
+    fun setLived(id: String, lived: Boolean) = store.event(id) { it.copy(lived = lived) }
     fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json(
@@ -140,7 +151,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "line" to g.line.data(),
             "done" to ("interview:${g.id}" in store.finished),
             "questions" to g.questions.data { it.data() },
-            "probes" to g.probes.data { it.data() },
+            "probes" to (if (g.area == null) g.probes else Events.BETWEEN).data { it.data() },
+            "area" to (g.area?.wire ?: ""),
+            "lived" to store.event(id).lived,
         )
     }
     fun interviewDone(id: String, note: String = "") {
@@ -150,6 +163,20 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             store.talked(Talk(nextId, store.day(), "interview:$id", note.trim(), ""))
         }
     }
+    private fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+    /** Situations for two people with one screen. */
+    fun rolePlays(): Array<Any?> = content.rolePlays.data { json("id" to it.id, "title" to gist(it.title), "pic" to it.picture, "sub" to it.parts.joinToString(" · ") { p -> gist(p.who) }, "done" to (it.key in store.finished)) }
+    /** One sitting, as [RoleRun] has it. [state] is where they are, empty at the start; null when there is no such situation. The learner's side is in the app's language, and the helper's in both scripts. */
+    fun roleStep(id: String, state: String): dynamic {
+        val p = content.rolePlays.find { it.id == id } ?: return null; val run = RoleRun.of(state)
+        fun side(learner: Boolean): dynamic = json("who" to gist(run.part(p, learner).who), "gist" to run.card(p, learner).data { gist(it) }, "whoLine" to run.part(p, learner).who.data(), "card" to run.card(p, learner).data { it.data() })
+        return json("title" to gist(p.title), "titleLine" to p.title.data(), "pic" to p.picture, "scene" to gist(p.scene), "sceneLine" to p.scene.data(), "step" to run.step.name, "last" to run.last, "over" to run.over,
+            "parts" to p.parts.mapIndexed { i, r -> json("who" to gist(r.who), "go" to run.choose(i).text()) }.toTypedArray(),
+            "learner" to side(true), "helper" to side(false), "next" to run.next().text())
+    }
+    /** What the helper reads. */
+    fun roleWords(): dynamic = json("ready" to RolePlay.READY.data(), "secret" to RolePlay.SECRET.data(), "begin" to RolePlay.BEGIN.data(), "again" to RolePlay.AGAIN.data(), "hide" to RolePlay.HIDE.data())
+    fun roleDone(id: String) { content.rolePlays.find { it.id == id }?.let { store.finish(it.key) } }
     /** Phase 3A CC-BY wordless animated shorts. */
     fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
         json("id" to v.id, "video" to v.video, "title" to tongue.say(v.title), "length" to v.length, "credit" to v.credit, "sub" to tongue.say(v.sub), "done" to ("silent:${v.id}" in store.finished))
@@ -253,6 +280,57 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun phonemeDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
         val p = content.phonemes.first { it.id == id }
         p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
+    }
+    // ---- First words, one at a time (Phase 1A).
+    fun hasPointing() = content.pointing.isNotEmpty()
+    fun loadPointing(packs: String, numbers: String) = content.pointing(packs, numbers)
+    fun pointPacks() = content.pointing.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    private fun PointItem.data() = json("pic" to picture, "line" to line.data(), "say" to name().data())
+    /** Every picture met so far, in order. */
+    fun pointed() = PointPack.met(content.pointing, store).data { it.data() }
+    /** One session: step() is what to do now, or null at the end, and tap() answers it. */
+    fun pointSession(id: String, seed: Int): dynamic {
+        val p = content.pointing.find { it.id == id } ?: return null
+        val order = p.order(PointPack.done(content.pointing, store), seed); val run = PointRun(order, seed)
+        return json("title" to tongue.say(p.title), "items" to order.data { it.data() },
+            "step" to { run.step?.let { s -> json("naming" to s.naming, "pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray()) } },
+            "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
+            "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
+    // ---- The number game (Phase 1A).
+    fun numberLine(n: Int) = content.numbers.getValue(n).data()
+    fun bingo(top: Int, players: Int, seed: Int): dynamic {
+        val b = Bingo(top, players, seed)
+        return json("cards" to b.cards.map { it.toTypedArray() }.toTypedArray(), "pool" to b.pool.toTypedArray(), "size" to b.size, "called" to { b.called }, "line" to { b.called?.let { content.numbers.getValue(it).data() } }, "past" to { b.past.toTypedArray() },
+            "tap" to { player: Int, n: Int -> b.tap(player, n) }, "marks" to { player: Int -> b.marks[player].toTypedArray() }, "next" to { b.next() }, "winner" to { b.winner }, "keep" to { b.keep(store) })
+    }
+    // ---- Commands done alone (Phase 1A).
+    fun hasRoutines() = content.routines.isNotEmpty()
+    fun loadRoutines(file: String) = content.routines(file)
+    fun routines() = content.routines.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    private fun Command.data() = json("line" to line.data(), "deeds" to deeds.data { json("pic" to it.picture, "not" to it.not) }, "seconds" to seconds)
+    /** One session: step() is what to do now, or null at the end, and answer() goes on from it. */
+    fun routine(id: String, seed: Int): dynamic {
+        val r = content.routines.find { it.id == id } ?: return null
+        val back = r.back(content.routines, store, seed); val run = CommandRun(back, r.commands, seed)
+        return json("title" to tongue.say(r.title), "pic" to r.cover, "ready" to r.ready(content.routines, store).map { tongue.say(it) }.toTypedArray(), "back" to back.isNotEmpty(), "commands" to r.commands.data { it.data() },
+            "step" to { run.step?.let { s -> json("showing" to s.showing, "command" to s.command.data()) } }, "answer" to { did: Boolean -> run.answer(did) },
+            "progress" to { run.progress }, "known" to { r.commands.count { it in run.known } }, "keep" to { r.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
+    // ---- Boards to put things on by ear (Phase 1A).
+    private var boardArt: Drawings? = null
+    fun hasBoards() = boardArt != null
+    /** [file] is places.txt, and [art] what [boardDrawings] cut out for it. */
+    fun loadBoards(file: String, art: String) { content.boards(file); boardArt = Drawings(art) }
+    fun boards() = content.boards.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "done" to (it.key in store.finished)) }
+    /** One session: step() is what to do now, or null at the end, and take() answers it, as MoveRun.replay says. svg() draws the board: as it stands, or for a helper as it should be. */
+    fun boardSession(id: String, seed: Int): dynamic {
+        val b = content.boards.find { it.id == id } ?: return null; val art = boardArt ?: return null; val run = MoveRun(b, seed)
+        return json("title" to tongue.say(b.title), "needs" to tongue.say(b.needs), "count" to b.places.size,
+            "places" to b.places.data { json("id" to it.id, "x" to it.spot.x, "y" to it.spot.y) }, "things" to b.things.data { json("id" to it.id, "svg" to art.picture(it.drawn).svg()) },
+            "step" to { run.step?.let { s -> json("part" to s.part.name, "place" to s.place.id, "say" to s.say.data(), "places" to s.places.map { it.id }.toTypedArray(), "things" to s.things.map { it.id }.toTypedArray(), "at" to json(*s.at.map { (p, t) -> p.id to t.id }.toTypedArray())) } },
+            "svg" to { helped: Boolean -> b.picture(art, run.step?.let { if (helped) it.after else it.at } ?: run.now).svg() }, "now" to { run.now.entries.toList().data { (p, t) -> json("place" to p.id, "line" to b.isAt(t, p).data()) } },
+            "take" to { answer: String -> run.take(answer) }, "progress" to { run.progress }, "known" to { run.known }, "keep" to { b.keep(store, content.common, aim.words, run.knownLines, run.missedLines) })
     }
     // ---- Structured input sets (Phase 1B-2A: Listen and point).
     fun hasSi() = content.structuredInput.isNotEmpty()
@@ -383,7 +461,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "notes" to it.notes.joinToString(" · ") { n -> tongue.say(n) }, "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
@@ -466,7 +544,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val others = HashMap<String, List<Clip>>()
     /** Takes in the text of many. */
     fun texts(text: String) = take(Content.clips(text))
-    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi)); searches.clear() } }
+    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi, cutInto = was.cutInto)); searches.clear() } }
 
     /** A recording to practise with. Its questions come in order, their answers shuffled. */
     fun open(id: String): dynamic {
@@ -660,18 +738,19 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int, readings: String = ""): Array<String> {
     val rank = Common(common, readings)
     val spoken = pace.lines().filter { it.isNotBlank() }.associate { it.substringBefore(" ") to "/" + it.substringAfter(" ").replace(" ", "/") }
-    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
+    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() + c.cutFrom?.let { "\n<${c.id}|$it" }.orEmpty() }.toTypedArray()
 }
 
 /** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */
 @JsExport
 fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) -> id to rows.joinToString("") { "~$it\n" } }.toTypedArray())
 
+/** For building the web version: only the drawings that the boards in [places] are made of. */
+@JsExport
+fun boardDrawings(places: String, art: String, more: String) = Drawings.only(Board.readAll(places).flatMap { it.drawn }.toSet(), art, more)
 /** For building the web version: the app's drawings as SVG pictures, by name. */
 @JsExport
-fun drawings(art: String): dynamic { fun hex(c: Long) = "#" + (c and 0xFFFFFF).toString(16).padStart(6, '0')
-    return json(*Art(art).pictures.map { (name, p) -> name to """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><path fill="${hex(p.back)}" d="M0 0h120v80H0z"/>""" + p.shapes.joinToString("") { s ->
-        if (s.width == 0f) """<path fill="${hex(s.color)}" d="${s.path}"/>""" else """<path fill="none" stroke="${hex(s.color)}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round" d="${s.path}"/>""" } + "</svg>" }.toTypedArray()) }
+fun drawings(art: String, more: String): dynamic = json(*Art(art, more).pictures.map { (name, p) -> name to p.svg() }.toTypedArray())
 
 /** The levels a learner can choose from, with what each can do. */
 @JsExport

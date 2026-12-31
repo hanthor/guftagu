@@ -138,7 +138,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
         privateLibrary.clearEphemeral()
     }
     /** The mix playing on the listening shelf, if any. */
-    val shelf = ShelfRun(clips, store::addTime)
+    val shelf: ShelfRun = ShelfRun(Voiced(clips, speaker)) { if (shelf.name == Flow.NAME) store.addListening(it) else store.addTime(it) }
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     val finder = Finder()
@@ -148,6 +148,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
     /** Whether the phone has a page for reminders; see [Practice]. */
     var reminders = false
     val settings get() = store.settings
+    /** The script for a helper's own screens: "hi", "ur" or "ro". With No English on there are no roman letters, even where they were chosen before. */
+    val nurturerScript: String get() = privateLibrary.profile.script.takeUnless { it.isBlank() || settings.urduOnly && it == "ro" } ?: if (settings.hindiFirst) "hi" else "ur"
     /** Whether the language has a course. Without one, the screens show only what works with recordings and word help. */
     val course get() = content.language.course
     private var cachedInstalled: List<Pack>? = null
@@ -374,13 +376,19 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
 }
 
 /** Turns English and roman off everywhere, or back on. */
-@Composable fun UrduOnlySwitch(store: Store) = Row(verticalAlignment = Alignment.CenterVertically) {
+@Composable fun UrduOnlySwitch(env: Env) = Column {
+    val store = env.store
     val on = store.settings.urduOnly
-    Column(Modifier.weight(1f)) {
-        Text(tr("No English"), style = MaterialTheme.typography.titleMedium)
-        Quiet("No English and no roman letters anywhere")
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(tr("No English"), style = MaterialTheme.typography.titleMedium)
+            Quiet("No English and no roman letters anywhere")
+        }
+        Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp).testTag("no_english"))
     }
-    Switch(on, { want -> store.update { it.copy(urduOnly = want, showHi = it.showHi || want && !it.showUr) } }, Modifier.padding(start = 12.dp).testTag("no_english"))
+    // A phone words its own questions in the language chosen for the app there, which the app can't change itself.
+    val settings = env.phone.appSettings
+    if (on && settings != null) OutlinedButton(settings) { Text(tr(Prompts.SETTINGS)) }
 }
 
 /** Five labeled discrete stops along the Hindi–Urdu spectrum (0 = Pure Hindi .. 4 = Pure Urdu). */
@@ -419,6 +427,10 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
             if (!s.readsHi) FilterChip(s.effectiveLearnHi, { set(s.copy(learnHi = !s.effectiveLearnHi)) }, { Text("देवनागरी") })
             if (!s.readsUr) FilterChip(s.effectiveLearnUr, { set(s.copy(learnUr = !s.effectiveLearnUr)) }, { Urdu("نستعلیق", 15) })
         }
+    }
+    if (s.learning.isNotEmpty() && s.effectivePhase < READING) {
+        Quiet("Letters and written words start at Level 3, after plenty of listening.")
+        FilterChip(s.readEarly, { set(s.copy(readEarly = !s.readEarly)) }, { Text(tr("Show me reading now")) })
     }
     if (s.learning.isEmpty() && !(s.readsHi && s.readsUr)) Quiet("Reading lessons are off until you pick a script above.")
     else Quiet(when (s.readsHi to s.readsUr) {

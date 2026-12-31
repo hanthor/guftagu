@@ -39,27 +39,22 @@ final class AppUITests: XCTestCase {
         matching("label == %@", name).allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY } ?? element(name)
     }
 
-    /// Opens Recall from Today, scrolling to it if it is further down.
-    private func openRecall() {
-        let recall = matching("label BEGINSWITH %@", "Recall").firstMatch
-        let bottom = tab("Today").frame.minY
-        func reachable() -> Bool { recall.exists && recall.isHittable && recall.frame.midY < bottom }
-        // Slow drags that stop where they end: a fling can carry Recall past the top.
-        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)), to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
-        for _ in 0..<20 where !reachable() { from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.2) }
-        XCTAssertTrue(reachable(), "Recall can't be tapped on Today")
-        recall.tap()
-        wait(for: element("Show meaning"))
+    /// Opens the page about the learner's level from Today. It's near the top, and there for every learner.
+    private func openLevel() {
+        let card = matching("label BEGINSWITH %@", "Where you are").firstMatch
+        wait(for: card)
+        card.tap()
+        wait(for: element("Listening-only start"))
     }
 
     func testSwipingFromTheEdgeGoesBack() {
         open()
-        openRecall()
+        openLevel()
         XCTAssertFalse(element("Namaste!").exists, "Today is still there")
         let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
         edge.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
         wait(for: element("Namaste!"))
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("Show meaning"))
-        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed, "Recall is still there")
+        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element("Listening-only start"))
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 10), .completed, "the level page is still there")
     }
 }

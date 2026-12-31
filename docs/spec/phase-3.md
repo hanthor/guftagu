@@ -1,0 +1,187 @@
+# Phase 3: stories we both know
+
+**Where the learner starts:** follows simple stories with pictures. **Where they end:** follows a rich story after a little clearing up, follows explanations about familiar things, and can hold a slow conversation.
+
+The guide gives it 250 hours: 100, 75 and 75. The idea is that a learner can follow much harder speech when they already know what it's about. It comes from a story they both know, a place they both know, or a day they spent together.
+
+## 3A: familiar plots, familiar days
+
+### P3-01 · Stories known the world over
+The central activity. Pick a tale the learner knows from childhood, hear it told, clear it up, keep it.
+- Must: at least 20 such stories, from the plainest to those as long as Cinderella.
+- Must: a helper can tell and record any of them from a list of titles, in their own words.
+- Must: a story is offered when it fits: under half an hour to clear up.
+- Status: partial
+- Owner: people
+- Have: app/src/main/assets/languages/ur/bridge.txt
+- Gap: Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one.
+- Check: bridge_stories >= 20
+- Source: Phase 3 guide, bridge stories
+
+### P3-02 · How a day goes
+Buying bread, seeing a doctor, catching a train: told step by step by someone who does it, about something the learner has done too.
+- Must: at least 40 everyday events to choose from, marked when the learner has lived through them.
+- Must: six steps kept in order: list, expand, record, clear up, new words, tell it back.
+- Status: built
+- Owner: code
+- Needs: P2-03
+- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Events.kt#enum class EventStep, ui/src/commonMain/kotlin/app/guftagu/EventScreen.kt, core/src/commonTest/kotlin/app/guftagu/EventsTest.kt#theSixStepsComeInOrder, ui/src/jvmTest/kotlin/app/guftagu/EventScreensTest.kt
+- Check: routine_guides >= 40
+- Audit: scripts_and_reminiscing_3a
+- Source: Phase 3 guide, scripts of life
+
+### P3-03 · Remember when we…
+- Must: a guide for doing something together, and talking it over next time: what happened, in order, and then recorded by the helper.
+- Must: photos from the day can be used as pictures for the story.
+- Status: partial
+- Owner: code
+- Have: app/src/main/assets/languages/ur/interviews.txt#reminisce
+- Gap: Questions to ask, but no photos.
+- Audit: scripts_and_reminiscing_3a
+- Source: Phase 3 guide, reminiscing
+
+### P3-04 · Tell me what you're watching
+The helper watches a wordless film and says what is happening. The learner can't see it. Then they swap.
+- Must: at least seven short films without speech, with places to pause.
+- Must: a way for one of the two to watch and the other only to hear.
+- Status: built
+- Owner: code
+- Have: app/src/main/assets/languages/ur/silent_videos.txt, ui/src/commonMain/kotlin/app/guftagu/SilentVideoScreen.kt
+- Check: silent_videos >= 7
+- Audit: silent_cartoon_3a
+- Source: Phase 3 guide, action cartoons
+
+### P3-05 · Be me for a while
+The helper plays the learner and the learner plays the shopkeeper. So the learner hears first what they could say. Then they swap.
+- Must: at least twelve situations in two parts, helper first.
+- Must: both rounds can be recorded and cleared up.
+- Status: partial
+- Owner: code
+- Needs: P2-10
+- Have: app/src/main/assets/languages/ur/dialogues.txt, agent
+- Gap: Works with written dialogues and with an AI partner; no open version for two people.
+- Audit: role_plays_3a
+- Source: Phase 3 guide, role-plays
+
+### P3-06 · A place we both know
+- Must: walk through a familiar place in words, or talk at length about one object, then record it.
+- Status: partial
+- Owner: content
+- Needs: P3-02
+- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Sketches.kt#MAP
+- Gap: Maps can be drawn for one's own story; no guide for places or objects.
+- Source: Phase 3 guide, familiar places
+
+### P3-07 · Hear one form a lot, then use it a lot
+When a learner is reaching for a form, flood them with it.
+- Must: at least 14 forms, each with many real lines and something to tell that needs it.
+- Must: the forms offered are ones this learner tries and misses.
+- Status: built
+- Owner: content
+- Have: app/src/main/assets/languages/ur/real.txt, core/src/commonMain/kotlin/app/guftagu/Real.kt, core/src/commonMain/kotlin/app/guftagu/Reach.kt, core/src/commonTest/kotlin/app/guftagu/ReachTest.kt#todayOffersOnlyThose
+- Check: forms >= 14
+- Source: Phase 3 guide, flooding
+
+### P3-08 · Building a story by turns
+- Must: two people make up a story, a sentence each, and the helper records the whole.
+- Status: missing
+- Owner: code
+- Source: Phase 3 guide, stories made together
+
+### P3-09 · Lists to draw on
+- Must: the pair keeps lists of events, shared days, places and situations, and picks the next one from them.
+- Must: each shows what has been recorded, cleared up, and told back.
+- Status: built
+- Owner: code
+- Needs: P3-02
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#enum class ListKind, ui/src/commonMain/kotlin/app/guftagu/ListsScreen.kt#Do this next, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#eachShowsHowFarItHasGot, ui/src/jvmTest/kotlin/app/guftagu/ListsScreensTest.kt
+- Source: Phase 3 guide, planning a week
+
+## 3B: stories from here
+
+### P3-10 · Know the plot before you hear it
+Local stories become shared ones by learning what happens beforehand, in a language the learner knows.
+- Must: every local story has a short account of its plot.
+- Must: a learner can read it over several days, a part at a time, before hearing the story.
+- Status: partial
+- Owner: code
+- Have: app/src/main/assets/languages/ur/tales.txt, app/src/main/assets/languages/ur/metadata.txt
+- Gap: The plots are there; spreading them over days is not.
+- Audit: host_stories_3b
+- Source: Phase 3 guide, 3B
+
+### P3-11 · Harder a little at a time
+Twelve steps of difficulty, from wordless books through tales, films and longer stories to school subjects and ideas.
+- Must: every story, film and talk has a place on one scale.
+- Must: what is offered next follows how the last few felt.
+- Status: built
+- Owner: code
+- Have: core/src/commonMain/kotlin/app/guftagu/Ladder.kt#enum class Felt, app/src/main/assets/languages/ur/metadata.txt
+- Source: Phase 3 guide, choosing resources
+
+### P3-12 · Friends beyond the helper
+- Must: ideas for meeting people, a few at a time, that suit where the learner lives.
+- Must: a learner can note who they've met and what they'd like to ask next.
+- Status: partial
+- Owner: code
+- Have: core/src/commonMain/kotlin/app/guftagu/Life.kt#Asking, ui/src/commonMain/kotlin/app/guftagu/LifeScreen.kt
+- Gap: Notes after a talk exist; ideas for meeting people don't.
+- Source: Phase 3 guide, relationships
+
+## 3C: beyond simple stories
+
+### P3-13 · Topics I already know well
+Explanations are harder than stories, unless the subject is yours.
+- Must: a learner picks subjects they know, and is offered recordings about them, or a guide for a helper to talk about them.
+- Must: at least twelve subjects with recordings.
+- Status: partial
+- Owner: people
+- Have: app/src/main/assets/languages/ur/topics.txt, app/src/main/assets/languages/ur/voices.txt
+- Gap: Twelve subjects to speak on, and few recordings that explain.
+- Audit: expository_and_speed_3c
+- Source: Phase 3 guide, 3C, familiar topics
+
+### P3-14 · Films, books and news in short
+- Must: a helper is asked for the plot of a film or book both know, and it's recorded and cleared up.
+- Must: a guide to following one news story over several days, with links to news in Hindi and Urdu.
+- Status: partial
+- Owner: code
+- Needs: P3-09
+- Have: app/src/main/assets/languages/ur/shows.txt
+- Gap: Programmes to listen to, but no guides for plots or for news.
+- Source: Phase 3 guide, 3C
+
+### P3-15 · The same story told to a friend
+A helper tells an old story again, this time to another speaker. It's faster and looser, and the learner already knows it.
+- Must: a helper is asked to do so, and both recordings are kept side by side.
+- Status: missing
+- Owner: code
+- Needs: P2-02, P3-01
+- Source: Phase 3 guide, 3C, stories told between speakers
+
+### P3-16 · Talking more
+- Must: telling a story back, stories from life, what I did at the weekend, a long story told in parts, and what everyone is talking about.
+- Must: each ends with the helper's own telling, recorded.
+- Must: a long story remembers where it had got to.
+- Status: partial
+- Owner: code
+- Have: ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt, core/src/commonMain/kotlin/app/guftagu/Rounds.kt
+- Gap: A learner can record a telling alone; no story in parts, and no retelling by the helper.
+- Source: Phase 3 guide, 3C, getting to talk
+
+### P3-17 · Beginning to read
+Reading starts with stories already known by ear.
+- Must: both scripts can be learned a few letters at a time.
+- Must: the first things to read are stories and strips the learner has heard.
+- Status: built
+- Owner: code
+- Have: core/src/commonMain/kotlin/app/guftagu/Reading.kt, app/src/main/assets/languages/ur/readings.txt, ui/src/commonMain/kotlin/app/guftagu/ReadingScreen.kt
+- Source: Phase 3 guide, reading
+
+### P3-18 · Not only small talk
+Chatting only repeats what one can say already.
+- Must: helper sessions from Phase 3 keep a few minutes for chat and then offer an activity.
+- Status: missing
+- Owner: code
+- Needs: P2-04, P3-09
+- Source: Phase 3 guide, a warning on small talk

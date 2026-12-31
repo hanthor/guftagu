@@ -1,7 +1,10 @@
 # GPA × ALG Gap Specifications
 
 Implementation-ready specifications for every gap reported by
-`python3 tools/library/ramp_audit.py --gaps` (as of `v1.35`: **17 built / 11 partial / 0 spec / 0 missing**, `error=0, warn=40, info=0`).
+`python3 tools/library/ramp_audit.py --gaps` (as of `v1.35`: **18 built / 10 partial / 0 spec / 0 missing**, `error=0, warn=40, info=0`).
+
+The whole specification, phase by phase, is in [`docs/spec/`](spec/README.md). This page has
+the detail for some of its pieces.
 
 This document complements [`docs/gpa-alg-framework.md`](gpa-alg-framework.md),
 [`docs/phase1-phase2-content.md`](phase1-phase2-content.md), and

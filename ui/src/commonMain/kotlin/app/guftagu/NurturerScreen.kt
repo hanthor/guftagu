@@ -59,7 +59,7 @@ private object NurturerCopy {
     val lib = env.privateLibrary
     val transport = env.peerTransport
     val profile = lib.profile
-    var script by rememberSaveable(profile.script) { mutableStateOf(profile.script.ifBlank { if (env.settings.hindiFirst) "hi" else "ur" }) }
+    var script by rememberSaveable(profile.script) { mutableStateOf(env.nurturerScript) }
     var audioFirst by rememberSaveable(profile.audioFirst) { mutableStateOf(profile.audioFirst) }
     var aliasDraft by rememberSaveable(profile.alias) { mutableStateOf(profile.alias) }
     var showPrompts by rememberSaveable { mutableStateOf(false) }
@@ -76,7 +76,7 @@ private object NurturerCopy {
             Text(say(NurturerCopy.SETUP_TITLE), style = MaterialTheme.typography.headlineSmall)
             Hear(env, NurturerCopy.SETUP_INTRO, script)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman").forEach { (k, label) ->
+                listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman").filterNot { env.settings.urduOnly && it.first == "ro" }.forEach { (k, label) ->
                     FilterChip(script == k && !audioFirst, { script = k; audioFirst = false }, { Text(label) })
                 }
                 FilterChip(
@@ -104,7 +104,7 @@ private object NurturerCopy {
     val learnerPeer = lib.peers.firstOrNull()
     val connected = transport.state == PeerConnectionState.CONNECTED
     val outbox = lib.outbox()
-    val myStories = lib.stories.filter { it.source == StorySource.NURTURER }
+    val myStories = lib.stories.filter { it.source == StorySource.NURTURER && it.newWord == null && it.retold == null }
 
     Page(say(NurturerCopy.TITLE), env, bottom = {
         OutlinedButton(env.back, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -135,7 +135,7 @@ private object NurturerCopy {
                     Text(say(NurturerCopy.CONNECTING), style = MaterialTheme.typography.bodyMedium)
                 } else {
                     Button({
-                        transport.reconnect(learnerPeer, "nurturer", profile.alias, profile.script) { received ->
+                        transport.reconnect(learnerPeer, "nurturer", profile.alias, script) { received ->
                             lib.saveStory(received)
                         }
                     }) { Text(say(NurturerCopy.RECONNECT)) }

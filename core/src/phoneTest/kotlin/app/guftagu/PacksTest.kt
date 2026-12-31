@@ -42,6 +42,16 @@ class PacksTest {
         assertTrue(packs().apply { load() }.installed.isEmpty())
     }
 
+    /** A stretch is in a pack of its own, and hiding it must not lose what it was cut from. */
+    @Test fun aLongRecordingKnowsItsStretchesInOtherPacks() {
+        val p = packs().apply { add(testPack()); add(testPack(id = "cut", clips = CLIPS.replace("# xa ", "# ya ").replace("# xb ", "# yb ").replaceFirst("\n", "\n< xa\n"), sounds = listOf("ya", "yb"))) }
+        for (again in listOf(p, packs().apply { load() })) {
+            assertEquals(listOf("ya"), again.clips.single { it.id == "xa" }.cutInto)
+            assertEquals(listOf("ya"), again.heard(Settings(), setOf("ya")).single { it.id == "xa" }.cutInto)
+        }
+        p.remove("cut"); assertTrue(p.clips.all { it.cutInto.isEmpty() })
+    }
+
     @Test fun compressedPacksInstallToo() = assertEquals(2, packs().add(testPack(squeeze = true)).clips.size)
 
     /** Which script a person wrote decides which one the learner is told to doubt. */
@@ -117,9 +127,10 @@ private const val CLIPS = """# xa | 1 | Cooking | Lucknow | Woman, 18-30 | 12.0
 """
 
 /** A small pack, built by hand because there is no zip writer on an iPhone. */
-fun testPack(id: String = "test", version: Int = 1, format: Int = 1, extra: String? = null, drop: String = "", more: String = "", squeeze: Boolean = false): ByteArray {
+fun testPack(id: String = "test", version: Int = 1, format: Int = 1, extra: String? = null, drop: String = "", more: String = "", squeeze: Boolean = false, clips: String = CLIPS, sounds: List<String> = listOf("xa", "xb")): ByteArray {
     val files = linkedMapOf("pack.json" to """{"format":$format,"id":"$id","version":$version,"title":"Lucknow","credit":"Someone","source":"https://example.org","licence":"CC BY 4.0"$more}""",
-        "clips.txt" to CLIPS, "xa.ogg" to "sound xa", "xb.ogg" to "sound xb")
+        "clips.txt" to clips)
+    sounds.forEach { files["$it.ogg"] = "sound $it" }
     if (extra != null) files[extra] = "x"
     val out = Buffer(); val index = Buffer()
     val kept = files - drop

@@ -68,7 +68,7 @@ private object LiveCopy {
     val transport = env.peerTransport
     val recorder = env.storyRecorder
     val set = env.store.settings
-    val script = if (isNurturer) lib.profile.script.ifBlank { if (set.hindiFirst) "hi" else "ur" }
+    val script = if (isNurturer) env.nurturerScript
     else if (set.hindiFirst) "hi" else "ur"
     val connected = transport.state == PeerConnectionState.CONNECTED
     val session = env.liveSession
@@ -94,6 +94,9 @@ private object LiveCopy {
     var saveToLib by rememberSaveable { mutableStateOf(true) }
     var sending by remember { mutableStateOf(false) }
     var sendNote by remember { mutableStateOf<String?>(null) }
+    var wording by remember { mutableIntStateOf(0) }
+    var wordNote by remember { mutableStateOf<String?>(null) }
+    var pastNote by remember { mutableStateOf<String?>(null) }
     var meaning by remember(session?.sessionId, session?.stepIndex) { mutableStateOf(false) }
     var look by remember(session?.sessionId, session?.stepIndex) { mutableStateOf(false) }
 
@@ -198,14 +201,15 @@ private object LiveCopy {
             }
         }
         Page(pageTitle, env, bottom = {
-            Primary(if (isNurturer) nSay(LiveCopy.FINISH) else "Finish") {
+            // A recording under way isn't lost to a stray tap.
+            Primary(if (isNurturer) nSay(LiveCopy.FINISH) else "Finish", enabled = wording == 0 && !sending) {
                 env.endPairedSession(sendEnd = !session.ended)
                 env.back()
             }
             TextButton({
                 env.endPairedSession(sendEnd = false)
-                sendNote = null
-            }, Modifier.fillMaxWidth()) {
+                sendNote = null; wordNote = null; pastNote = null
+            }, Modifier.fillMaxWidth(), enabled = wording == 0 && !sending) {
                 Text(if (isNurturer) nSay(LiveCopy.ANOTHER) else tr("Another round"))
             }
         }) {
@@ -221,8 +225,52 @@ private object LiveCopy {
                     Text(nSay(LiveCopy.TO_REPEAT), style = MaterialTheme.typography.titleMedium)
                     session.together.notYet.forEach { w -> Helper(w, script, false) }
                 }
+                if (session.marks.isNotEmpty()) Panel {
+                    val saved = session.marks.mapIndexedNotNull { i, m -> session.panelAudio[NewWords.step(i + 1, m)]?.let { i + 1 to it.toClip() } }.toMap()
+                    RecordNewWords(env, session.marks, script, saved, wording, { wording = it }, busy = sending || !connected || wording < 0) { n, imp ->
+                        val word = session.marks[n - 1]
+                        val meta = PairProtocol.ControlFrame.PanelRecording(
+                            sessionId = session.sessionId, stepId = NewWords.step(n, word), panelPath = word.page,
+                            title = "${nSay(NewWordSay.ADD)} · $n", speaker = lib.profile.alias.ifBlank { nSay(Say.HELPER) },
+                            audioExt = imp.ext, bytes = imp.bytes, sha256 = "", seconds = imp.seconds, script = script,
+                            saveToLibrary = true, storyId = NewWords.id(session.sessionId, n),
+                        )
+                        sending = true; wordNote = nSay(LiveCopy.SENDING)
+                        transport.sendPanelRecording(meta, imp.stagedPath) { ok, _ ->
+                            sending = false
+                            // Only what has arrived counts as done; the rest can be recorded again.
+                            wordNote = nSay(if (ok) LiveCopy.SENT else NewWordSay.TROUBLE)
+                            if (ok) env.liveSession?.let { cur ->
+                                env.liveSession = PairedSession.withPanelAudio(cur, PanelClip(meta.storyId, meta.stepId, meta.panelPath, meta.title, meta.speaker, imp.stagedPath, imp.ext, imp.seconds, script, true))
+                            }
+                        }
+                    }
+                    wordNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
+                // The whole story in the past, three times. That is its recap too.
+                if (session.mode == "story" && recorder.available) Panel {
+                    val pages = remember(session.tale) { Together.story(session.tale).pages }
+                    val told = session.panelAudio.values.mapNotNull { c -> Retellings.sent(session.sessionId, c.stepId, c.panelPath)?.let { it.way to c.toClip() } }.toMap()
+                    RecordRetelling(env, pages, script, told, Way.entries.getOrNull(-wording - 1), { wording = if (it == null) 0 else -it.ordinal - 1 }, busy = sending || !connected || wording > 0) { way, turns, imp ->
+                        val meta = PairProtocol.ControlFrame.PanelRecording(
+                            sessionId = session.sessionId, stepId = Retellings.step(way, turns), panelPath = pages.first(),
+                            title = "${nSay(RetoldSay.NAME)} · ${way.ordinal + 1}", speaker = lib.profile.alias.ifBlank { nSay(Say.HELPER) },
+                            audioExt = imp.ext, bytes = imp.bytes, sha256 = "", seconds = imp.seconds, script = script,
+                            saveToLibrary = true, storyId = Retellings.id(session.sessionId, way),
+                        )
+                        sending = true; pastNote = nSay(LiveCopy.SENDING)
+                        transport.sendPanelRecording(meta, imp.stagedPath) { ok, _ ->
+                            sending = false
+                            pastNote = nSay(if (ok) LiveCopy.SENT else NewWordSay.TROUBLE)
+                            if (ok) env.liveSession?.let { cur ->
+                                env.liveSession = PairedSession.withPanelAudio(cur, PanelClip(meta.storyId, meta.stepId, meta.panelPath, meta.title, meta.speaker, imp.stagedPath, imp.ext, imp.seconds, script, true))
+                            }
+                        }
+                    }
+                    pastNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                }
                 val sentRecap = session.panelAudio["recap"]
-                Panel {
+                if (session.mode != "story" && wording == 0) Panel {
                     Text(nSay(LiveCopy.RECAP_TITLE), style = MaterialTheme.typography.titleMedium)
                     Helper(Say.RECAP, script, false)
                     Hear(env, Say.RECAP, script)
@@ -299,6 +347,18 @@ private object LiveCopy {
                 }
             } else {
                 Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
+                val words = NewWords.of(lib.stories, session.sessionId)
+                if (words.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text(tr("New words from your helper"), style = MaterialTheme.typography.titleMedium)
+                    Quiet(tr("Words: %d", words.size))
+                    Button({ open("${NewWords.PAGE}:${session.sessionId}") }, Modifier.fillMaxWidth()) { Text(tr("Hear them and find the picture")) }
+                } else if (session.marks.isNotEmpty()) Quiet("Your helper is recording the new words. They'll come here.")
+                val told = Retellings.of(lib.stories, session.sessionId)
+                if (told.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text(tr(RETOLD), style = MaterialTheme.typography.titleMedium)
+                    told.forEach { Quiet(it.retold!!.way.label) }
+                    Button({ open("${Retellings.PAGE}:${session.sessionId}") }, Modifier.fillMaxWidth()) { Text(tr("Hear the story, then tell it")) }
+                } else if (session.mode == "story") Quiet("Your helper can now tell the whole story three times, as something that happened. It will come here.")
                 val recap = session.panelAudio["recap"]
                 if (recap != null) {
                     Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
@@ -347,6 +407,13 @@ private object LiveCopy {
     // ── Active split-role step ──────────────────────────────────────────────────────
     val total = (session.together.done + session.together.left).coerceAtLeast(1)
     val beamed = session.panelAudio[step.id]
+
+    /** Both phones show the same numbers, whichever was tapped. */
+    fun mark(marks: List<WordMark>) {
+        val frame = PairProtocol.ControlFrame.WordMarks(session.sessionId, NewWords.write(marks))
+        env.liveSession = PairedSession.apply(session, frame)
+        transport.sendControl(frame)
+    }
 
     fun advance(known: Boolean) {
         env.speaker.stop()
@@ -441,6 +508,7 @@ private object LiveCopy {
             } else {
                 Panel {
                     if (step.picture != null) Banner(env, step.picture!!)
+                    else if (step.part == Doing.SEE) NewWordPicture(env, step.pages.single(), session.marks, script, ::mark)
                     else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], "1")
                     else step.pages.chunked(2).forEachIndexed { row, two ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -583,6 +651,8 @@ private object LiveCopy {
                     TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) {
                         Text(tr(if (step.pages.size == 1) "Show the picture" else "Show the pictures"))
                     }
+                } else if (step.part == Doing.SEE) {
+                    NewWordPicture(env, step.pages.single(), session.marks, null, ::mark)
                 } else if (step.pages.singleOrNull()?.startsWith("covers/") == true) {
                     Whole(env, step.pages[0], tr("Picture %d", 1))
                 } else {

@@ -21,13 +21,15 @@ The plan has four stages.
 
 One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name and two to talk about.
 
-**Stage 3 is a session of its own,** chosen at the start by a learner who knows a few words. It uses the pictures of six [picture books](comprehensible-input.md), five to seven pictures each, without the books' words:
+**Stage 3 is a session of its own,** chosen at the start by a learner who knows a few words. It begins with twenty stories of our own, six pictures each and no words, set in places a South Asian speaker knows: a kite in a tree, a cow in the road, a wedding next door. Then come the pictures of six [picture books](comprehensible-input.md), five to seven pictures each, without the books' words:
 
-1. For each picture the helper asks what is happening, and both say it in a line or two. There's no right answer.
+1. For each picture the helper asks what is happening, and both say it in a line or two. There's no right answer. Each picture of our own stories has two questions written for it; the books have the same two throughout.
 2. The learner tells the whole story from the pictures, and the helper listens.
 3. The learner tells it once more without them. Then the helper picks one sentence and asks how else it could be said.
 
-At the end the learner can open the book and hear how it tells the story. The stories take turns, and nothing is kept but the day each was told.
+After a book, the learner can open it and hear how it tells the story. The stories take turns, and nothing is kept but the day each was told.
+
+**To change or add a story of our own,** draw it in [`tools/art/wordless/stories.py`](../tools/art/wordless/stories.py), run `python3 tools/art/wordless/draw.py`, and write a question for each picture in [`Wordless.kt`](../core/src/commonMain/kotlin/app/guftagu/Wordless.kt). Draw our own situations, never one from a published book.
 
 **Eight old tales take turns with the six books.** Each has a single drawing, so the helper asks three things about it: what is happening, what happened before, and what will happen next. The learner then tells the whole story, and tells it again without the drawing. The tale itself is there to read afterwards.
 

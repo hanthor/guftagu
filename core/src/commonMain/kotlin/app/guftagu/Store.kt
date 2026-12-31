@@ -24,6 +24,9 @@ import kotlinx.serialization.json.long
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
+/** The level where reading starts: the Growing Participator Approach takes it up in its third phase, and Automatic Language Growth later still. */
+const val READING = 3
+
 data class Settings(
     val showUr: Boolean = true, val showHi: Boolean = true, val showRo: Boolean = true,
     val feminine: Boolean = false, val newPerDay: Int = 8, val voice: String = "auto",
@@ -69,6 +72,10 @@ data class Settings(
     val learnUr: Boolean? = null,
     /** Whether to show optional scene illustrations for stories, conversations, and recordings. */
     val scenePics: Boolean = true,
+    /** Whether the learner went through the questions at the start, rather than skipping them. */
+    val answered: Boolean = false,
+    /** The learner's own wish to read before [READING]. */
+    val readEarly: Boolean = false,
 ) {
     val roman get() = showRo && !urduOnly
     /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
@@ -80,6 +87,8 @@ data class Settings(
     /** Effective listening phase (1..6). */
     val effectivePhase: Int get() = if (phase in 1..6) phase else Phase.fromLegacyLevel(level).number
     /** Effective speaking phase (1..6), never above [effectivePhase] (Rule R3). */
+    /** Listening comes first: at the first two levels nothing to read is put forward, unless the learner asks. */
+    val earFirst: Boolean get() = effectivePhase < READING && !readEarly
     val effectiveSpeakPhase: Int get() = (if (speakPhase in 1..6) speakPhase else if (listenOnly) 1 else effectivePhase).coerceAtMost(effectivePhase)
     val effectiveLearnHi: Boolean get() = learnHi ?: (effectiveSpectrum <= 2)
     val effectiveLearnUr: Boolean get() = learnUr ?: (effectiveSpectrum >= 3)
@@ -134,7 +143,7 @@ data class Settings(
         )
     }
 }
-data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet()) {
+data class DayLog(val reviews: Int = 0, val passed: Int = 0, val fresh: Int = 0, val seconds: Int = 0, val done: Set<String> = emptySet(), val listened: Int = 0) {
     val active get() = reviews > 0 || done.isNotEmpty()
 }
 
@@ -156,13 +165,33 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val scenes = mutableStateMapOf<String, Scene>()
     /** Talks with real people, as noted afterwards, by [Talk.id]. */
     val talks = mutableStateMapOf<Int, Talk>()
+    /** Stories from people's lives being worked through step by step, by [LifeTalk.id]. */
+    val lives = mutableStateMapOf<Int, LifeTalk>()
     /** What the learner has recorded about their days, by [Telling.id]. */
     val told = mutableStateMapOf<Int, Telling>()
+    /** How far the learner and a helper have got with each everyday event, by the id of its guide; see [Events]. */
+    val events = mutableStateMapOf<String, EventRun>()
+    fun event(id: String) = events[id] ?: EventRun()
+    fun event(id: String, change: (EventRun) -> EventRun) { val e = change(event(id)); if (e == EventRun()) events.remove(id) else events[id] = e; save() }
+    /** What the pair put on their lists, by [Idea.id], and what they chose to do next, or ""; see [Lists]. */
+    val ideas = mutableStateMapOf<String, Idea>()
+    var chosen by mutableStateOf(""); private set
+    fun choose(id: String) { chosen = id; save() }
+    fun list(idea: Idea) { ideas[idea.id] = idea; save() }
+    /** Takes it off, with what was put down about it. A recording of it stays. */
+    fun unlist(id: String) { ideas.remove(id); events.remove(id); if (chosen == id) chosen = ""; save() }
     /** Phase 6 Needs Matrix, Stage A->B sprint tracker, and 90-day lifestyle habit note. */
     var sprint by mutableStateOf(SprintState()); private set
     fun saveSprint(state: SprintState) { sprint = state; save() }
     /** What Today offers, once the learner has seen it; how often they do each kind; and what they turned down, with the day. See [Guide]. */
     var offer by mutableStateOf<Agenda?>(null); private set
+    /** Seconds of whole recordings played through [Flow]; shown to the learner and nobody else. */
+    var listened by mutableStateOf(0); private set
+    /** Seconds of beginner videos marked as watched, a second watching included. */
+    var watched by mutableStateOf(0); private set
+    /** What has been opened, by its route, with the day: the lists mark what is started and not finished. */
+    val begun = mutableStateMapOf<String, Long>()
+    fun begin(key: String) { if (key !in begun) { begun[key] = today(); save() } }
     val tastes = mutableStateMapOf<Act, Taste>()
     val passed = mutableStateMapOf<String, Long>()
     /** What is known of single words, by how they are written in common.txt; see [Lexicon]. [lexicon] counts its changes. */
@@ -200,7 +229,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                     Act.RETELL -> told.values.any { it.day == old.day && it.first > 0 }
                     Act.LIFE, Act.TELL -> told.values.any { it.day == old.day && it.round == i.key.substringAfter(':') }
                     Act.TOGETHER -> did.done.any { it == TOGETHER || it.startsWith("$TOGETHER:") }
-                    Act.ASK -> talks.values.any { it.day == old.day }
+                    Act.ASK -> asked(old.day)
                     else -> i.key in did.done
                 }
                 tastes[i.kind] = Taste(t.offered + 1, t.done + if (yes) 1 else 0, old.day) }
@@ -263,6 +292,27 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         save()
     }
 
+    /** Whether the learner asked somebody about their life on day [d]: noted a talk, or took a step in a recorded one. */
+    fun asked(d: Long) = talks.values.any { it.day == d } || ASKED in log(d).done
+    /** Keeps where the learner is in somebody's story. */
+    fun live(t: LifeTalk) { if (lives[t.id] != t) { lives[t.id] = t; save() } }
+    /** Begins a story with the question [ask], or gives the one already begun with it that has no recording yet. */
+    fun beginLife(ask: String): LifeTalk = lives.values.find { it.ask == ask && it.story.isEmpty() } ?: LifeTalk((lives.keys.maxOrNull() ?: 0) + 1, today(), ask).also(::live)
+    /** Goes on from [t] to its next step, which counts as practice today. At the end what was understood is kept as a [Talk] too, with what is still to be asked. */
+    fun step(t: LifeTalk): LifeTalk {
+        val on = if (t.step != LifeStep.TELL) t.next() else {
+            val old = talks[t.talk]
+            val talk = Talk(old?.id ?: ((talks.keys.maxOrNull() ?: 0) + 1), today(), t.ask, t.sum.trim(), t.leftToAsk.map { it.note.trim() }.filter { it.isNotEmpty() }.joinToString("\n"))
+            talks[talk.id] = talk; t.next().copy(talk = talk.id)
+        }
+        lives[t.id] = on
+        // Heard whole and cleared up, they are easy listening from now on.
+        if (t.step == LifeStep.AGAIN) t.recordings.forEach { finish("clip:$it") }
+        finish(ASKED)
+        return on
+    }
+    /** Forgets the steps. The recordings stay among the learner's own, and what was noted at the end stays too. */
+    fun unlive(id: Int) { if (lives.remove(id) != null) save() }
     fun talked(t: Talk) { talks[t.id] = t; save() }
     fun untalked(id: Int) { if (talks.remove(id) != null) save() }
     /** Keeps a clip, or changes the learner's words about one. */
@@ -271,12 +321,23 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun dropScene(id: String) { val c = scenes.remove(id) ?: return; memory.remove(c.card); save() }
 
     /** Adds a telling, or replaces the one with its id. */
-    fun tell(t: Telling) { told[t.id] = t; save() }
+    fun tell(t: Telling) {
+        told[t.id] = t
+        // Telling it back is the last step of an everyday event.
+        val event = Events.of(t.round)?.let { if (it == chosen) chosen = ""; Events.key(it) }
+        if (event != null && event !in finished) finish(event) else save()
+    }
     /** Forgets a telling. One that repeated it stands alone from then on. */
     fun untell(id: Int) { told.remove(id); told.values.filter { it.first == id }.forEach { told[it.id] = it.copy(first = 0, rest = true) }; save() }
 
     /** The names of the learner's own recordings that something still refers to. */
     fun recordings(): Set<String> = (kept.values.filter { it.own?.voice == true }.map { it.file } + told.values.map { it.file }).toSet()
+
+    /** A video marked as watched: watching one again on a later day is listening too. */
+    fun watched(video: Watch) {
+        if (finished["watch:${video.video}"] != today()) watched += video.minutes * 60
+        finish("watch:${video.video}")
+    }
 
     fun finish(id: String) {
         finished[id] = today()
@@ -284,8 +345,22 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         save()
     }
 
+    /** A recording has played to its end in [Flow]. */
+    fun played(clip: Clip) { finished[Flow.key(clip)] = today(); save() }
+    fun addListening(seconds: Int) {
+        if (seconds <= 0) return
+        listened += seconds; addTime(seconds)
+        val l = log().let { it.copy(listened = it.listened + seconds) }
+        days[today()] = l
+        // A minute makes it a day of practice; [Flow.GOAL] of them finish Today's listening.
+        if (l.listened >= 60 && "listened" !in l.done) finish("listened")
+        if (l.listened >= Flow.GOAL * 60 && Flow.ITEM !in l.done) finish(Flow.ITEM) else save()
+    }
+
     /** [finished], with recordings that are [away] counted as done long from now: never offered again, and never holding up a unit. */
-    fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE }
+    fun past(): Map<String, Long> = finished + away.associate { "clip:$it" to Long.MAX_VALUE } +
+        // When one that is away was heard, for [Cuts].
+        away.mapNotNull { id -> finished["clip:$id"]?.let { d -> "on:$id" to maxOf(d, finished["on:$id"] ?: d) } }
 
     /** The latest listen replaces an earlier one, so an old "too hard" doesn't linger. */
     fun rate(id: String, felt: Felt?, right: Int, asked: Int, plays: Int = 0, stops: Map<Stop, Int> = emptyMap(), again: Int? = null) { heard[id] = Heard(felt, right, asked, heard[id]?.fault, heard[id]?.sounded, plays, stops, again); save(); answered(id) }
@@ -335,7 +410,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun export(): String = json(
         "version" to 1,
         "memory" to JsonObject(memory.mapValues { (_, m) -> array(listOf(m.stability, m.difficulty, m.last, m.due, m.reps, m.lapses)) }),
-        "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)) }),
+        "days" to JsonObject(days.entries.associate { (d, l) -> "$d" to json("r" to l.reviews, "p" to l.passed, "n" to l.fresh, "s" to l.seconds, "d" to array(l.done)).let { o -> if (l.listened == 0) o else JsonObject(o + ("l" to JsonPrimitive(l.listened))) } }),
         "finished" to JsonObject(finished.mapValues { JsonPrimitive(it.value) }),
         "misses" to JsonObject(scriptMisses.mapValues { JsonPrimitive(it.value) }),
         "heard" to JsonObject(heard.mapValues { (_, h) -> json("felt" to (h.felt?.name ?: ""), "right" to h.right, "asked" to h.asked, "fault" to (h.fault?.name ?: ""), "sounded" to (h.sounded?.name ?: ""), "plays" to h.plays).let { o -> if (h.again == null) o else JsonObject(o + ("again" to JsonPrimitive(h.again))) }.let { if (h.stops.isEmpty()) it else JsonObject(it + ("stops" to JsonObject(h.stops.entries.associate { (k, n) -> k.name to JsonPrimitive(n) }))) } }),
@@ -351,9 +426,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             "welcomed" to welcomed, "only" to urduOnly, "readsHi" to readsHi, "readsUr" to readsUr, "unit" to unit, "teacher" to teacher, "taught" to array(taught), "placesOff" to array(placesOff), "keepUp" to keepUp, "askedMore" to askedMore, "level" to level, "lean" to lean, "interests" to array(interests), "noReading" to noReading, "place" to place, "nudges" to nudges.run { json("practice" to practice, "days" to array(days), "streak" to streak,
                 "phrases" to phrases, "message" to message, "weekly" to weekly, "from" to from, "to" to to, "offered" to offered) }).let { base ->
             val extra = buildMap<String, JsonElement> {
+                if (answered) put("answered", JsonPrimitive(true))
                 if (phase > 0) put("phase", JsonPrimitive(phase))
                 if (speakPhase > 0) put("speakPhase", JsonPrimitive(speakPhase))
                 if (listenOnly) put("listenOnly", JsonPrimitive(true))
+                if (readEarly) put("readEarly", JsonPrimitive(true))
                 if (phasePinned) put("phasePinned", JsonPrimitive(true))
                 if (placed) put("placed", JsonPrimitive(true))
                 if (spectrum in 0..4) put("spectrum", JsonPrimitive(spectrum))
@@ -363,12 +440,16 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             }
             if (extra.isEmpty()) base else JsonObject(base + extra)
         } },
-    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { all ->
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (lives.isEmpty()) it else JsonObject(it + ("lives" to JsonArray(lives.values.sortedBy { t -> t.id }.map(::life)))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { if (watched == 0) it else JsonObject(it + ("watched" to JsonPrimitive(watched))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
-            if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty) all else JsonObject(
+            if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
+            if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
+        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty()) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
+                + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
+                + (if (ideas.isEmpty()) emptyList() else listOf("ideas" to JsonObject(ideas.mapValues { (_, i) -> json("kind" to i.kind.wire, "text" to i.text, "play" to i.play, "at" to i.at) })))
+                + (if (chosen.isEmpty()) emptyList() else listOf("chosen" to JsonPrimitive(chosen)))
                 + (if (sprint.isEmpty) emptyList() else listOf("sprint" to json(
                     "active" to sprint.activeDomain,
                     "ratings" to JsonObject(sprint.ratings.mapValues { (_, r) -> array(listOf(r.freq, r.imp, r.skill)) }),
@@ -401,20 +482,26 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 maxOf(cur.fresh, l.fresh),
                 maxOf(cur.seconds, l.seconds),
                 cur.done + l.done,
+                maxOf(cur.listened, l.listened),
             )
         }
         other.finished.forEach { (k, day) -> finished[k] = maxOf(finished[k] ?: day, day) }
+        other.begun.forEach { (k, day) -> begun[k] = minOf(begun[k] ?: day, day) }
         other.scriptMisses.forEach { (k, n) -> scriptMisses[k] = maxOf(scriptMisses[k] ?: 0, n) }
         other.heard.forEach { (k, h) -> if (k !in heard) heard[k] = h }
         other.kept.forEach { (k, v) -> if (k !in kept) kept[k] = v }
         other.told.forEach { (id, t) -> if (id !in told) told[id] = t }
         other.talks.forEach { (id, t) -> if (id !in talks) talks[id] = t }
+        other.lives.forEach { (id, t) -> if (id !in lives) lives[id] = t }
         other.scenes.forEach { (id, s) -> if (id !in scenes) scenes[id] = s }
         other.words.forEach { (w, k) ->
             val cur = words[w]
             if (cur == null || k.last > cur.last || (k.last == cur.last && k.met > cur.met)) words[w] = k
         }
         if (other.words.isNotEmpty()) lexicon++
+        // The one that got further, whole: its words belong to its recording.
+        other.events.forEach { (id, e) -> val cur = event(id); events[id] = (if (e.done > cur.done || cur.cues.isEmpty()) e else cur).copy(lived = cur.lived || e.lived) }
+        other.ideas.forEach { (id, i) -> if (id !in ideas) ideas[id] = i }
         if (!other.sprint.isEmpty) {
             sprint = if (sprint.isEmpty) other.sprint else sprint.copy(
                 ratings = other.sprint.ratings + sprint.ratings,
@@ -425,6 +512,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 habit = sprint.habit.ifEmpty { other.sprint.habit },
             )
         }
+        listened = maxOf(listened, other.listened)
+        watched = maxOf(watched, other.watched)
         looked = (looked + other.looked).distinct().take(40)
         sought = (sought + other.sought).distinct().take(40)
         save()
@@ -448,7 +537,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = Json.parseToJsonElement(json).jsonObject
         val mem = o.at("memory").jsonObject.mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Memory(it[0].double, it[1].double, it[2].long, it[3].long, it[4].int, it[5].int) } }
         val log = o.at("days").jsonObject.entries.associate { (k, v) -> k.toLong() to v.jsonObject.run {
-            DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet()) } }
+            DayLog(int("r"), int("p"), int("n"), int("s"), at("d").jsonArray.map { it.jsonPrimitive.content }.toSet(), get("l")?.jsonPrimitive?.int ?: 0) } }
         val fin = o.at("finished").jsonObject.mapValues { it.value.jsonPrimitive.long }
         val mis = o.at("misses").jsonObject.mapValues { it.value.jsonPrimitive.int }
         val his = o["heard"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
@@ -463,6 +552,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "", get("fixes")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()) } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         val tal = o["talks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Talk(int("id"), at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("fresh").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
+        val liv = o["lives"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { LifeTalk(int("id"), at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content,
+            LifeStep.entries.find { it.name == at("step").jsonPrimitive.content } ?: LifeStep.RECORD, at("story").jsonPrimitive.content, flag("far"), moments("unclear"), moments("more"), int("pick"), at("sum").jsonPrimitive.content, int("talk")) } }
         // The id goes into a web page, so nothing but a real one may pass.
         val sce = o["scenes"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
             Scene(at("video").jsonPrimitive.content, at("from").jsonPrimitive.float, at("to").jsonPrimitive.float, at("title").jsonPrimitive.content, at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("note").jsonPrimitive.content) } }.filter { it.valid }
@@ -478,12 +569,14 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("listenOnly")?.jsonPrimitive?.boolean ?: false, get("phasePinned")?.jsonPrimitive?.boolean ?: false,
             get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
             get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean,
-            get("scenePics")?.jsonPrimitive?.boolean ?: true) }
+            get("scenePics")?.jsonPrimitive?.boolean ?: true, answered = get("answered")?.jsonPrimitive?.boolean ?: false,
+            readEarly = get("readEarly")?.jsonPrimitive?.boolean ?: false) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }
         val tas = o["tastes"]?.jsonObject.orEmpty().mapNotNull { (k, v) -> Act.entries.find { it.name == k }?.to(v.jsonArray.map { it.jsonPrimitive.long }.let { Taste(it[0].toInt(), it[1].toInt(), it[2]) }) }.toMap()
         val pas = o["passed"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
+        val beg = o["begun"]?.jsonObject.orEmpty().mapValues { it.value.jsonPrimitive.long }
         val wor = o["words"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonArray.map { it.jsonPrimitive }.let { Known(it[0].float, it[1].int, it[2].long) } }
         val spr = o["sprint"]?.jsonObject?.run {
             val rats = get("ratings")?.jsonObject.orEmpty().mapNotNull { (k, v) ->
@@ -499,19 +592,30 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 habit = get("habit")?.jsonPrimitive?.content ?: "",
             )
         } ?: SprintState()
+        val eve = o["events"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
+            EventRun(flag("lived"), at("cues").jsonArray.map { it.jsonPrimitive.content }, at("words").jsonArray.map { it.jsonPrimitive.content }, at("story").jsonPrimitive.content, int("done").coerceIn(0, EventStep.TELL.ordinal)) } }
+        val ide = o["ideas"]?.jsonObject.orEmpty().mapNotNull { (id, v) -> v.jsonObject.run {
+            ListKind.entries.find { it.wire == at("kind").jsonPrimitive.content }?.let { id to Idea(id, it, at("text").jsonPrimitive.content, at("play").jsonPrimitive.content, at("at").jsonPrimitive.long) } } }.toMap()
+        val cho = o["chosen"]?.jsonPrimitive?.content ?: ""
         memory.clear(); memory.putAll(mem)
+        ideas.clear(); ideas.putAll(ide); chosen = cho
+        events.clear(); events.putAll(eve)
         words.clear(); words.putAll(wor); lexicon++
         sprint = spr
         offer = off; tastes.clear(); tastes.putAll(tas); passed.clear(); passed.putAll(pas)
         days.clear(); days.putAll(log)
+        begun.clear(); begun.putAll(beg)
         finished.clear(); finished.putAll(fin)
         scriptMisses.clear(); scriptMisses.putAll(mis)
         heard.clear(); heard.putAll(his)
         kept.clear(); kept.putAll(kep)
         told.clear(); told.putAll(tol.associateBy { it.id })
+        listened = o["listened"]?.jsonPrimitive?.int ?: 0
+        watched = o["watched"]?.jsonPrimitive?.int ?: 0
         looked = loo; sought = o["sought"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         scenes.clear(); scenes.putAll(sce.associateBy { it.id })
         talks.clear(); talks.putAll(tal.associateBy { it.id })
+        lives.clear(); lives.putAll(liv.associateBy { it.id })
         settings = set
     }
 
@@ -531,6 +635,11 @@ private fun array(l: Iterable<Any>) = JsonArray(l.map(::value))
 private fun json(vararg pairs: Pair<String, Any>) = JsonObject(pairs.associate { (k, v) -> k to value(v) })
 private fun lines(l: Line) = array(listOf(l.ur, l.hi, l.ro, l.en))
 private fun line(e: JsonElement) = e.jsonArray.map { it.jsonPrimitive.content }.let { Line(it[0], it[1], it[2], it[3]) }
+private fun life(t: LifeTalk) = json("id" to t.id, "day" to t.day, "ask" to t.ask, "step" to t.step.name, "story" to t.story, "far" to t.far, "unclear" to moments(t.unclear), "more" to moments(t.more), "pick" to t.pick, "sum" to t.sum, "talk" to t.talk)
+private fun moments(l: List<Moment>) = JsonArray(l.map { json("n" to it.n, "at" to it.at, "note" to it.note, "done" to it.done, "story" to it.story) })
+private fun JsonObject.moments(key: String) = at(key).jsonArray.map { v -> v.jsonObject.run { Moment(int("n"), at("at").jsonPrimitive.float, at("note").jsonPrimitive.content, flag("done"), at("story").jsonPrimitive.content) } }
+/** What [Store.finished] calls having asked somebody about their life. */
+const val ASKED = "ask"
 private fun JsonObject.at(key: String) = getValue(key)
 private fun JsonObject.int(key: String) = at(key).jsonPrimitive.int
 private fun JsonObject.flag(key: String) = at(key).jsonPrimitive.boolean

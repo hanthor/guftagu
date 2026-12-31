@@ -36,10 +36,10 @@ class NavigationTest {
 
     private fun welcomed() = store.update { it.copy(level = 2, welcomed = true) }
 
-    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, nudges: (@Composable (Env) -> Unit)? = null) = setContent {
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, nudges: (@Composable (Env) -> Unit)? = null, phone: Phone = FakePhone()) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale)) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) {
             Practice(words, fonts, asked, { asked = null }, nudges, dark) { back ->
-                Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, FakePhone(), dictionary, { it() }, back).also { env = it }
+                Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone, dictionary, { it() }, back).also { env = it }
             }
         } }
     }
@@ -47,20 +47,22 @@ class NavigationTest {
     private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
     private fun ComposeUiTest.back() { onNodeWithContentDescription("Back").performClick(); waitForIdle() }
     /** One of the four at the bottom, which are the last on the page with their names. */
-    private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle() }
+    private fun ComposeUiTest.tab(name: String) { onAllNodes(hasText(name) and hasClickAction()).onLast().performClick(); waitForIdle(); if (name == "You") openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
 
     @Test fun `someone new is welcomed and then comes home`() = runComposeUiTest {
         show()
         assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
         assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 
     @Test fun `each tab opens`() = runComposeUiTest {
         welcomed(); show(); assertTrue(has("Namaste!"))
-        tab("Reading"); assertEquals(1, env.tab); assertTrue(has("All the letters"))
-        tab("Library"); assertEquals(2, env.tab); assertTrue(has("Conversations"))
-        tab("Profile"); assertEquals(3, env.tab); assertTrue(has("Days in a row"))
+        tab("Library"); assertEquals(1, env.tab); assertTrue(has("Real voices"))
+        tab("Practise"); assertEquals(2, env.tab); assertTrue(has("Conversations"))
+        tab("You"); assertEquals(3, env.tab); assertTrue(has("Days in a row"))
         tab("Today"); assertEquals(0, env.tab); assertTrue(has("Namaste!"))
     }
 
@@ -72,13 +74,13 @@ class NavigationTest {
     }
 
     @Test fun `recall and back`() = visit("Show meaning", "Namaste!") { tap("Recall") }
-    @Test fun `a conversation and back`() = visit("Show replies", content.dialogues[1].title) { tab("Library"); tap("Conversations"); tap(content.dialogues[0].title) }
+    @Test fun `a conversation and back`() = visit("Show replies", content.dialogues[1].title) { tab("Practise"); tap("Conversations"); tap(content.dialogues[0].title) }
     @Test fun `a story and back`() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
-    @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
-    @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
-    @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
+    @Test fun `a script lesson and back`() = visit("Start reading", "All the letters") { tab("Practise"); tap("Learn to read"); tap("1. ") }
+    @Test fun `speaking at length and back`() = visit("Start round 1", "Tell the same story three times") { tab("Practise"); tap("Speaking"); tap("Things to talk about"); tap(content.topics[0].line.en) }
+    @Test fun `telling about the day and back`() = visit("A minute or two is enough", "Things to talk about") { tab("Practise"); tap("Speaking"); tap("Start talking") }
     @Test fun `a page of the Library and back`() = visit("In any script, or in English", "Real voices") { tab("Library"); onAllNodes(hasClickAction()).onFirst().performClick(); waitForIdle() }
-    @Test fun `the questions from Progress and back`() = visit("Where on the Hindi–Urdu spectrum?", "Days in a row") { tab("Profile"); tap("Level, reading, place and interests") }
+    @Test fun `the questions from Progress and back`() = visit("Where on the Hindi–Urdu spectrum?", "Days in a row") { tab("You"); tap("Level, reading, place and interests") }
 
     @Test fun `each page returns to the one beneath, as it was left`() = runComposeUiTest {
         welcomed(); show()
@@ -116,21 +118,38 @@ class NavigationTest {
         for (some in listOf(false, true)) runComposeUiTest {
             show(nudges = if (some) page else null)
             assertEquals(some, has("Shall I remind you?")); assertEquals(some, has("Choose reminders"))
-            tab("Profile"); assertEquals(some, has("Reminders"))
+            tab("You"); assertEquals(some, has("Reminders"))
             if (some) { tap("Reminders"); assertTrue(has("The reminders")) }
+        }
+    }
+
+    @Test fun `the offer and the settings promise only what the phone sends`() {
+        welcomed(); store.finish("story:khat")
+        for (kinds in listOf(Nudge.entries.toSet(), Nudge.ON_IPHONE)) runComposeUiTest {
+            store.update { it.copy(nudges = Nudges()) }
+            show(nudges = { Text("The reminders") }, phone = FakePhone(kinds))
+            val all = Nudge.PHRASE in kinds
+            assertEquals(all, has("phrase cards and lines to answer"))
+            assertEquals(!all, has("an evening word for your run of days"))
+            // A backup from another phone may have on what this one doesn't send.
+            store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }
+            tab("You"); assertTrue(has("Reminders")); assertEquals(all, has("On")); assertEquals(!all, has("Off"))
+            // The weekly summary alone is a reminder too.
+            store.update { it.copy(nudges = Nudges(weekly = true)) }
+            assertTrue(has("On")); assertFalse(has("Off"))
         }
     }
 
     @Test fun `it holds up with large text, light and dark`() = listOf(false, true).forEach { dark -> runComposeUiTest {
         welcomed(); show(dark, 1.5f)
-        listOf("Today", "Reading", "Library", "Profile").forEach { name ->
+        listOf("Today", "Library", "Practise", "You").forEach { name ->
             tab(name)
             val picture = onNodeWithTag("screen").captureToImage()
             ImageIO.write(picture.toAwtImage(), "png", File("build/screens/home-${name.lowercase()}-${if (dark) "dark" else "light"}.png").apply { parentFile.mkdirs() })
             val corner = picture.toPixelMap()[2, 2]
             assertEquals(dark, corner.red + corner.green + corner.blue < 1f, "the background of $name")
             val screen = onNodeWithTag("screen").getBoundsInRoot()
-            listOf("Today", "Reading", "Library", "Profile").forEach { other ->
+            listOf("Today", "Library", "Practise", "You").forEach { other ->
                 val at = onAllNodes(hasText(other) and hasClickAction()).onLast().assertIsDisplayed().getUnclippedBoundsInRoot()
                 assertTrue(at.left >= screen.left && at.right <= screen.right && at.bottom <= screen.bottom, "\"$other\" runs off the screen: $at")
             }

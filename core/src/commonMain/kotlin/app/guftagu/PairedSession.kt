@@ -82,6 +82,8 @@ data class PairedSessionState(
     val panelAudio: Map<String, PanelClip> = emptyMap(),
     val ended: Boolean = false,
     val endReason: String = "",
+    /** The new words marked in the pictures so far. */
+    val marks: List<WordMark> = emptyList(),
 ) {
     val step: TogetherStep? get() = together.step
     val stepIndex: Int get() = together.done
@@ -177,6 +179,11 @@ object PairedSession {
                 frame.pictureId !in curStep.among
             ) state
             else state.copy(learnerTap = frame.pictureId)
+        }
+        is PairProtocol.ControlFrame.WordMarks -> {
+            // Only while a picture is being talked about. After that the helper records them, and a number must stay with its word.
+            if (frame.sessionId != state.sessionId || state.ended || state.step?.part != Doing.SEE) state
+            else { val pages = NewWords.pages(state.step!!.pages.first()); state.copy(marks = NewWords.read(frame.marks).filter { it.page in pages }) }
         }
         is PairProtocol.ControlFrame.SessionEnd -> {
             if (frame.sessionId != state.sessionId) state

@@ -40,7 +40,7 @@ class PracticeIosTest {
     private val content = Files.content
     private val store = Store(null, { 20810 }) {}
     private val packs = Packs(Files.noPacks) { throw IOException("offline") }
-    private val tabs = listOf("Today", "Reading", "Library", "Profile")
+    private val tabs = listOf("Today", "Library", "Practise", "You")
     private lateinit var env: Env
 
     private fun welcomed() = store.update { it.copy(level = 2, welcomed = true) }
@@ -65,13 +65,13 @@ class PracticeIosTest {
     @Test fun someoneNewIsWelcomedAndThenComesHome() = runComposeUiTest {
         show()
         assertTrue(has("Where on the Hindi–Urdu spectrum?")); assertFalse(has("Namaste!"))
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("Start")
         assertTrue(store.settings.welcomed); assertEquals(4, store.settings.effectivePhase); assertTrue(has("Namaste!"))
     }
 
     @Test fun eachTabOpens() = runComposeUiTest {
         welcomed(); show(); assertTrue(has("Namaste!"))
-        for ((name, there) in listOf("Reading" to "All the letters", "Library" to "Conversations", "Profile" to "Days in a row", "Today" to "Namaste!")) {
+        for ((name, there) in listOf("Library" to "Real voices", "Practise" to "Conversations", "You" to "Days in a row", "Today" to "Namaste!")) {
             tab(name); assertEquals(tabs.indexOf(name), env.tab); assertTrue(has(there), "\"$there\" isn't on $name")
         }
     }
@@ -84,11 +84,11 @@ class PracticeIosTest {
     }
 
     @Test fun recallAndBack() = visit("Show meaning", "Namaste!") { tap("Recall") }
-    @Test fun aConversationAndBack() = visit("Show replies", content.dialogues[1].title) { tab("Library"); tap("Conversations"); tap(content.dialogues[0].title) }
+    @Test fun aConversationAndBack() = visit("Show replies", content.dialogues[1].title) { tab("Practise"); tap("Conversations"); tap(content.dialogues[0].title) }
     @Test fun aStoryAndBack() = visit("Check my understanding", content.stories[1].title) { tab("Library"); tap("Stories"); tap(content.stories[0].title) }
-    @Test fun aScriptLessonAndBack() = visit("Start reading", "All the letters") { tab("Reading"); tap("1. ") }
-    @Test fun speakingAtLengthAndBack() = visit("Start round 1", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap(content.topics[0].line.en) }
-    @Test fun tellingAboutTheDayAndBack() = visit("A minute or two is enough", "Tell the same story three times") { tab("Library"); tap("Speaking"); tap("Start talking") }
+    @Test fun aScriptLessonAndBack() = visit("Start reading", "All the letters") { tab("Practise"); tap("Learn to read"); tap("1. ") }
+    @Test fun speakingAtLengthAndBack() = visit("Start round 1", "Tell the same story three times") { tab("Practise"); tap("Speaking"); tap("Things to talk about"); tap(content.topics[0].line.en) }
+    @Test fun tellingAboutTheDayAndBack() = visit("A minute or two is enough", "Things to talk about") { tab("Practise"); tap("Speaking"); tap("Start talking") }
 
     @Test fun aCardIsAnsweredAndRemembered() = runComposeUiTest {
         welcomed(); show(); tap("Recall"); assertEquals(0, store.memory.size)

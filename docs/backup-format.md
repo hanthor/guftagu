@@ -2,9 +2,9 @@
 
 A backup is how someone moves to another phone: they save it on one and restore it on the other. There is one format, and one piece of shared code that reads and writes it: `export()` and `restore()` in [`Store.kt`](../core/src/commonMain/kotlin/app/guftagu/Store.kt). The Android app and the [web version](../web/README.md) save and restore backups with it, and keep their own progress in the same form.
 
-The iPhone app does the same, but **saving and restoring haven't been tried on an iPhone yet**. What is left to do is under [story 1.2 of the epic](iphone-epic.md#milestone-1-share-the-code-needed-by-both-tracks).
+The iPhone app does the same and sets its reminders again after a restore, but **saving and restoring haven't been tried on an iPhone yet**. Trying it is among the checks under [A2.2 of the epic](iphone-epic.md#milestone-2-practice-without-reminders).
 
-[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM, in JavaScript and on an iPhone simulator. That isn't a test of moving between two apps. `SharedTest` checks a real one from version 1.4.
+[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM and in JavaScript. [`BackupMoveTest`](../core/src/phoneTest/kotlin/app/guftagu/BackupMoveTest.kt) moves it from Android to iPhone and back on the JVM, through the shared code and files, not through either app's buttons. Both can run on an iPhone simulator too, but the iPhone CI job is turned off for now. `SharedTest` checks a real one from version 1.4.
 
 ## Version 1
 
@@ -24,6 +24,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `sought` | | The last few searches, the latest first, from 1.22. Absent when there are none |
 | `scenes` | | List of clips kept from YouTube, from 1.13: `video` (YouTube's 11-letter id), `from` and `to` (seconds), `title`, `day`, `ask` and `note` (the learner's own words, or blank). One without a real id is left out |
 | `talks` | | List of talks with real people, from 1.16: `id`, `day`, `ask` (the id of the question), `fresh` and `next` (the learner's own words, or blank). Absent when there are none |
+| `lives` | | List of stories from people's lives being worked through: `id`, `day`, `ask` (the id of the question), `step`, `story` (the recording's id on this phone, `elsewhere`, or blank), `far` (whether they send recordings from another phone), `unclear` and `more` (lists of marked places: `n`, `at` in seconds or below 0, `note`, `done`, `story`), `pick` (the `n` in `more` being asked about, or 0), `sum` (the learner's own words) and `talk` (the id in `talks`, or 0). The recordings themselves aren't in the backup. Absent when there are none |
 | `offer` | | What Today offers, from 1.25: `day`, `sign` (the answers it was made for) and `items`, a list of `[kind, key, cause, note]`. Absent until Today was opened |
 | `tastes` | | Kind of practice to `[times offered, times done, day last offered]`, from 1.25 |
 | `passed` | | What was turned down, to the day, from 1.25. Forgotten after 90 days |
@@ -36,7 +37,7 @@ A card key is an id and a letter: `:L` listen, `:P` speak, `:W` kept word, `:V` 
 
 Needed: `ur`, `hi`, `ro` (scripts shown), `f` (feminine forms), `new` (new cards a day), `voice`, `hour` (see below), `welcomed`.
 
-Optional: `only` (No English), `readsHi`, `readsUr`, `unit`, `teacher`, `taught`, `placesOff`, `keepUp`, `askedMore`, `level`, `lean`, `interests`, `noReading`, `place`, `nudges`, and (written when non-default) `phase` (1–6), `speakPhase` (1–6), `listenOnly`, `phasePinned`, `placed`, `spectrum` (0–4), `learnHi`, `learnUr`. One that is missing gets its default from `Settings`.
+Optional: `only` (No English), `readsHi`, `readsUr`, `unit`, `teacher`, `taught`, `placesOff`, `keepUp`, `askedMore`, `answered` (written when true), `level`, `lean`, `interests`, `noReading`, `place`, `nudges`, and (written when non-default) `phase` (1–6), `speakPhase` (1–6), `listenOnly`, `phasePinned`, `placed`, `spectrum` (0–4), `learnHi`, `learnUr`. One that is missing gets its default from `Settings`.
 
 `nudges` holds the reminders. If it is there, all of these must be:
 

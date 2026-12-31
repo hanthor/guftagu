@@ -1,21 +1,14 @@
 """Draws the Library's pictures: python3 tools/art/draw.py writes app/src/main/assets/languages/ur/art.txt, and with a folder also an .svg of each to look at.
 
 Each is 120 by 80. In art.txt "# name | colour" begins one, with what is behind it, and each line after is a colour, a width (0 for a filled shape) and a path.
+A mark after a colour, such as CLAY + '*', says that the shape can take another colour. The top of drawings.txt has all the marks, and how to put these drawings together in words.
+Drawings and pictures written by hand go in drawings.txt. This program doesn't touch them.
 """
 import math, sys
 from pathlib import Path
 
-NAVY, TEAL, GOLD, CLAY, CREAM, ROSE, MINT, SKY, SAND, WHITE, DARK = '1F3A4D', '2F6B5E', 'E9B44C', 'C8553D', 'FBF1DD', 'E3A18F', 'BFD8CF', 'C9DDE6', 'EBD9B4', 'FFFFFF', '14293A'
-n = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
-def circ(x, y, r, ry=None): ry = ry or r; return f'M{n(x-r)},{n(y)}a{n(r)},{n(ry)} 0 1,1 {n(2*r)},0a{n(r)},{n(ry)} 0 1,1 {n(-2*r)},0Z'
-def box(x, y, w, h, r=0):
-    if not r: return f'M{n(x)},{n(y)}h{n(w)}v{n(h)}h{n(-w)}Z'
-    return f'M{n(x+r)},{n(y)}h{n(w-2*r)}a{r},{r} 0 0,1 {r},{r}v{n(h-2*r)}a{r},{r} 0 0,1 {-r},{r}h{n(2*r-w)}a{r},{r} 0 0,1 {-r},{-r}v{n(2*r-h)}a{r},{r} 0 0,1 {r},{-r}Z'
-def poly(*p): return 'M' + 'L'.join(f'{n(x)},{n(y)}' for x, y in p) + 'Z'
-def arch(x, y, w, h): """A pointed arch standing on y+h."""; return f'M{n(x)},{n(y+h)}V{n(y+h*.45)}Q{n(x)},{n(y+h*.14)} {n(x+w/2)},{n(y)}Q{n(x+w)},{n(y+h*.14)} {n(x+w)},{n(y+h*.45)}V{n(y+h)}Z'
-def steam(x, y): return f'M{x},{y}q-4,-4 0,-8t0,-8'
-def bubble(x, y, w, h, left=True): return box(x, y, w, h, 7) + (poly((x+8, y+h-2), (x+19, y+h-2), (x+7, y+h+8)) if left else poly((x+w-19, y+h-2), (x+w-8, y+h-2), (x+w-7, y+h+8)))
-def star(x, y, r): return 'M' + 'L'.join(f'{n(x+math.sin(k*math.pi/4)*(r if k%2==0 else r*.35))},{n(y-math.cos(k*math.pi/4)*(r if k%2==0 else r*.35))}' for k in range(8)) + 'Z'
+from shapes import *
+import grammar, moves, packs
 P = {}
 def pic(name, back, *shapes): P[name] = (back, [(s if len(s) == 3 else (s[0], 0, s[1])) for s in shapes])
 
@@ -37,7 +30,6 @@ pic('bazaar', MINT, (SAND, box(0, 68, 120, 12)), (NAVY, box(18, 26, 3, 44)+box(9
 pic('health', ROSE, (CREAM, circ(60, 40, 33)), (NAVY, 3.4, 'M42,16V30Q42,44 54,44Q66,44 66,30V16M54,44V54Q54,66 67,66Q80,66 80,54V50'), (NAVY, circ(42, 15, 3)+circ(66, 15, 3)), (TEAL, circ(80, 44, 8)), (CREAM, circ(80, 44, 4)), (CLAY, 'M98,24c-3,-6 -11,-3 -9,3q2,5 9,9q7,-4 9,-9c2,-6 -6,-9 -9,-3Z'), (GOLD, box(8, 50, 16, 22, 3)), (NAVY, box(10, 45, 12, 6, 1.5)), (WHITE, box(8, 56, 16, 9)), (CLAY, box(14.7, 57, 2.6, 7)+box(12.5, 59.2, 7, 2.6)))
 pic('home', SKY, (GOLD, circ(100, 18, 8)), (MINT, 'M0,62Q30,50 60,60T120,58V80H0Z'), (CREAM, box(32, 34, 56, 38)), (CLAY, poly((24, 36), (60, 10), (96, 36))), (NAVY, box(76, 12, 6, 14)), (TEAL, arch(53, 44, 15, 28)), (GOLD, circ(64, 60, 1.3)), (NAVY, box(37, 44, 11, 11)+box(73, 44, 11, 11)), (GOLD, box(38.5, 45.5, 3.6, 3.6)+box(43, 45.5, 3.6, 3.6)+box(38.5, 50, 3.6, 3.6)+box(43, 50, 3.6, 3.6)+box(74.5, 45.5, 3.6, 3.6)+box(79, 45.5, 3.6, 3.6)+box(74.5, 50, 3.6, 3.6)+box(79, 50, 3.6, 3.6)), (CLAY, box(12, 62, 12, 11, 2)), (TEAL, circ(13, 55, 5)+circ(18, 50, 6)+circ(23, 55, 5)))
 def person(x, y, skin, hair, cloth, s=1): return [(cloth, f'M{n(x-19*s)},80V{n(y+30*s)}Q{n(x-19*s)},{n(y+15*s)} {n(x)},{n(y+15*s)}Q{n(x+19*s)},{n(y+15*s)} {n(x+19*s)},{n(y+30*s)}V80Z'), (skin, box(x-4*s, y+7*s, 8*s, 11*s, 3)), (skin, circ(x, y, 10.5*s)), (hair, f'M{n(x-11*s)},{n(y+1*s)}a{n(11*s)},{n(11*s)} 0 0,1 {n(22*s)},0q{n(-6*s)},{n(-1*s)} {n(-9*s)},{n(-6*s)}q{n(-4*s)},{n(5*s)} {n(-13*s)},{n(6*s)}Z')]
-BROWN, TAN = '8A5A3C', 'B27B54'
 pic('friends', GOLD, (CREAM, circ(60, 44, 40)), (NAVY, circ(78, 40, 13, 16)), *person(42, 36, BROWN, DARK, TEAL, 1.05), *person(78, 38, TAN, NAVY, CLAY, 1.05), (CLAY, 'M60,14c-2.500,-5 -9.500,-2.500 -7.500,2.500q1.800,4 7.500,7.500q5.700,-3.500 7.500,-7.500c2,-5 -5,-7.500 -7.500,-2.500Z'), (GOLD, 1.8, 'M70,56q8,6 16,0'))
 pic('opinion', TEAL, (CREAM, bubble(12, 10, 58, 32)), (NAVY, 2.6, 'M22,21H58M22,30H46'), (GOLD, bubble(52, 34, 56, 30, False)), (NAVY, 2.6, 'M62,44H98M62,53H84'))
 pic('language', CREAM, (SAND, circ(92, 20, 26)), (NAVY, 6.5, 'M18,36Q18,62 41,62Q64,62 63,34'), (CLAY, poly((41, 28), (47, 34), (41, 40), (35, 34))), (TEAL, poly((74, 60), (76, 50), (104, 10), (111, 15), (83, 55))), (GOLD, poly((100, 15.700), (104, 10), (111, 15), (107, 20.700))), (NAVY, poly((74, 60), (75.200, 54), (79, 56.700))), (NAVY, box(88, 58, 22, 16, 3)+box(93, 53, 12, 6, 1.5)), (GOLD, 1.6, 'M12,73Q36,67 72,73'))
@@ -113,7 +105,11 @@ pic('si_between_trees', CREAM, (SAND, box(0, 66, 120, 14)), (BROWN, box(16, 42, 
 # Weather contrast (1)
 pic('si_sun_bright', SKY, (MINT, box(0, 64, 120, 16)), (GOLD, circ(60, 34, 16)), (GOLD, 3.5, 'M60,8V14M60,54V60M34,34H40M80,34H86M42,16L46,20M78,16L74,20M42,52L46,48M78,52L74,48'), (SAND, box(0, 70, 120, 10)))
 
-def svg(name): b, s = P[name]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
+packs.add(pic)
+moves.add(pic)
+grammar.add(pic, P)
+
+def svg(name): b, s = P[name]; s = [(c[:6], w, d) for c, w, d in s]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':
     top = Path(__file__).resolve().parents[2]
     (top / 'app/src/main/assets/languages/ur/art.txt').write_text(''.join(f'# {k} | {b}\n' + ''.join(f'{c} {n(w)} {d}\n' for c, w, d in s) for k, (b, s) in P.items()))

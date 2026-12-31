@@ -1,0 +1,555 @@
+// The first words, to point at by ear (docs/spec/phase-1.md, P1-02 to P1-04). A pack starts with its id, title and what is in it. Each picture has its name in Urdu, Hindi, Roman and English.
+// After that, "many" says that speakers use the plural for it, and "doing" that it is a whole sentence and not a name.
+// @ stands for the number at the end of the picture's name, as numbers.txt has it. "number_21..29" is one line for nine pictures.
+# people | People | Who is who
+= man | آدمی | आदमी | aadmi | a man
+= woman | عورت | औरत | aurat | a woman
+= boy | لڑکا | लड़का | larka | a boy
+= girl | لڑکی | लड़की | larki | a girl
+= baby | بچہ | बच्चा | bachcha | a child
+= old_man | بوڑھا آدمی | बूढ़ा आदमी | boorha aadmi | an old man
+= old_woman | بوڑھی عورت | बूढ़ी औरत | boorhi aurat | an old woman
+= people | لوگ | लोग | log | people | many
+
+# sky | Animals and the sky | Four animals, the sun and the moon
+= cat | بلی | बिल्ली | billi | a cat
+= cow | گائے | गाय | gaay | a cow
+= bird | چڑیا | चिड़िया | chidiya | a bird
+= fish | مچھلی | मछली | machhli | a fish
+= sun | سورج | सूरज | sooraj | the sun
+= moon | چاند | चाँद | chaand | the moon
+
+# animals | Animals near people | In the street, the yard and the field
+= dog | کتا | कुत्ता | kutta | a dog
+= goat | بکری | बकरी | bakri | a goat
+= horse | گھوڑا | घोड़ा | ghora | a horse
+= buffalo | بھینس | भैंस | bhains | a buffalo
+= hen | مرغی | मुर्ग़ी | murghi | a hen
+= donkey | گدھا | गधा | gadha | a donkey
+= sheep | بھیڑ | भेड़ | bher | a sheep
+= duck | بطخ | बत्तख़ | battakh | a duck
+= mouse | چوہا | चूहा | chooha | a mouse
+= rabbit | خرگوش | ख़रगोश | khargosh | a rabbit
+= monkey | بندر | बंदर | bandar | a monkey
+= camel | اونٹ | ऊँट | oont | a camel
+
+# wild | Wild animals | Big and small, on land and in the water
+= elephant | ہاتھی | हाथी | haathi | an elephant
+= lion | شیر | शेर | sher | a lion
+= snake | سانپ | साँप | saanp | a snake
+= peacock | مور | मोर | mor | a peacock
+= parrot | طوطا | तोता | tota | a parrot
+= crow | کوا | कौआ | kavva | a crow
+= owl | الو | उल्लू | ulloo | an owl
+= tortoise | کچھوا | कछुआ | kachhua | a tortoise
+= frog | مینڈک | मेंढक | mendhak | a frog
+= crocodile | مگرمچھ | मगरमच्छ | magarmachh | a crocodile
+= deer | ہرن | हिरन | hiran | a deer
+= bear | بھالو | भालू | bhaaloo | a bear
+= fox | لومڑی | लोमड़ी | lomri | a fox
+
+# table | On the table | Things to eat, drink and eat with
+= water | پانی | पानी | paani | water
+= chai | چائے | चाय | chaai | tea
+= bread | روٹی | रोटी | roti | bread
+= rice | چاول | चावल | chaawal | rice | many
+= egg | انڈا | अंडा | anda | an egg
+= milk | دودھ | दूध | doodh | milk
+= plate | پلیٹ | प्लेट | plet | a plate
+= spoon | چمچ | चम्मच | chammach | a spoon
+
+# kitchen | In the kitchen | Things to cook and eat with
+= cup | کپ | कप | kap | a cup
+= tumbler | گلاس | गिलास | gilaas | a glass
+= bottle | بوتل | बोतल | botal | a bottle
+= pot | برتن | बर्तन | bartan | a pot
+= knife | چھری | छुरी | chhuri | a knife
+= fork | کانٹا | काँटा | kaanta | a fork
+= bowl | پیالہ | प्याला | pyaala | a bowl
+= stove | چولہا | चूल्हा | choolha | a stove
+= kettle | کیتلی | केतली | ketli | a kettle
+= griddle | توا | तवा | tava | a griddle
+= jug | جگ | जग | jag | a jug
+= tray | ٹرے | ट्रे | tre | a tray
+= rolling_pin | بیلن | बेलन | belan | a rolling pin
+= fridge | فریج | फ़्रिज | frij | a fridge
+= matches | ماچس | माचिस | maachis | matches
+
+# desk | Pen and paper | Things to read, write and talk with
+= stories | کتاب | किताब | kitaab | a book
+= pen | قلم | क़लम | qalam | a pen
+= letter | خط | ख़त | khat | a letter
+= words | کاپی | कॉपी | kaapi | a notebook
+= calls | فون | फ़ोन | fon | a phone
+= school | اسکول | स्कूल | school | a school
+
+# room | In the room | Things around you at home
+= chair | کرسی | कुर्सी | kursi | a chair
+= table | میز | मेज़ | mez | a table
+= bed | بستر | बिस्तर | bistar | a bed
+= leaving | دروازہ | दरवाज़ा | darwaaza | a door
+= world | ٹی وی | टीवी | tee-vee | a television
+= glasses | چشمہ | चश्मा | chashma | glasses
+
+# furniture | More in the room | Things to sit on, sleep on and look at
+= fan | پنکھا | पंखा | pankha | a fan
+= lamp | بتی | बत्ती | batti | a lamp
+= clock | گھڑی | घड़ी | ghari | a clock
+= pillow | تکیہ | तकिया | takiya | a pillow
+= blanket | کمبل | कंबल | kambal | a blanket
+= mirror | آئینہ | आईना | aaina | a mirror
+= curtain | پردہ | पर्दा | parda | a curtain
+= carpet | قالین | क़ालीन | qaaleen | a carpet
+= cupboard | الماری | अलमारी | almaari | a cupboard
+= sofa | صوفہ | सोफ़ा | sofa | a sofa
+= string_bed | چارپائی | चारपाई | chaarpaai | a string bed
+= vase | گلدان | गुलदान | guldaan | a vase
+= radio | ریڈیو | रेडियो | rediyo | a radio
+
+# house | Around the house | From the roof to the garden
+= window | کھڑکی | खिड़की | khirki | a window
+= wall | دیوار | दीवार | deewaar | a wall
+= roof | چھت | छत | chhat | a roof
+= stairs | سیڑھیاں | सीढ़ियाँ | seerhiyaan | stairs | many
+= tap | نل | नल | nal | a tap
+= bucket | بالٹی | बाल्टी | baalti | a bucket
+= broom | جھاڑو | झाड़ू | jhaaroo | a broom
+= soap | صابن | साबुन | saabun | soap
+= towel | تولیہ | तौलिया | tauliya | a towel
+= key | چابی | चाबी | chaabi | a key
+= lock | تالا | ताला | taala | a lock
+= bell | گھنٹی | घंटी | ghanti | a bell
+= dustbin | کوڑے دان | कूड़ेदान | koore-daan | a dustbin
+= garden | باغ | बाग़ | baagh | a garden
+
+# market | At the market | What the shops sell
+= mango | آم | आम | aam | a mango
+= apple | سیب | सेब | seb | an apple
+= onion | پیاز | प्याज़ | pyaaz | an onion
+= potato | آلو | आलू | aaloo | a potato
+= bag | بیگ | बैग | baig | a bag
+= bazaar | دکان | दुकान | dukaan | a shop
+
+# fruit | Fruit | From the fruit seller's cart
+= banana | کیلا | केला | kela | a banana
+= orange | سنترہ | संतरा | santara | an orange
+= grapes | انگور | अंगूर | angoor | grapes | many
+= watermelon | تربوز | तरबूज़ | tarbooz | a watermelon
+= lemon | لیموں | नींबू | neemboo | a lemon
+= pomegranate | انار | अनार | anaar | a pomegranate
+= guava | امرود | अमरूद | amrood | a guava
+= coconut | ناریل | नारियल | naariyal | a coconut
+= pineapple | انناس | अनानास | anannaas | a pineapple
+= fruit | پھل | फल | phal | fruit
+
+# vegetables | Vegetables | From the vegetable seller's basket
+= tomato | ٹماٹر | टमाटर | tamaatar | a tomato
+= carrot | گاجر | गाजर | gaajar | a carrot
+= chilli | مرچ | मिर्च | mirch | a chilli
+= aubergine | بینگن | बैंगन | baingan | an aubergine
+= cauliflower | گوبھی | गोभी | gobhi | a cauliflower
+= peas | مٹر | मटर | matar | peas | many
+= corn | بھٹا | भुट्टा | bhutta | corn
+= garlic | لہسن | लहसुन | lahsun | garlic
+= cucumber | کھیرا | खीरा | kheera | a cucumber
+= radish | مولی | मूली | mooli | a radish
+
+# face | The face | Eyes, ears and all the rest
+= eye | آنکھ | आँख | aankh | an eye
+= ear | کان | कान | kaan | an ear
+= nose | ناک | नाक | naak | a nose
+= mouth | منہ | मुँह | munh | a mouth
+= tooth | دانت | दाँत | daant | a tooth
+= tongue | زبان | ज़बान | zabaan | a tongue
+= hair | بال | बाल | baal | hair | many
+= face | چہرہ | चेहरा | chehra | a face
+= moustache | مونچھ | मूँछ | moonchh | a moustache
+= beard | داڑھی | दाढ़ी | daarhi | a beard
+
+# body | The body | From head to foot
+= head | سر | सर | sar | a head
+= palm | ہاتھ | हाथ | haath | a hand
+= foot | پاؤں | पाँव | paaon | a foot
+= stomach | پیٹ | पेट | pet | a stomach
+= finger | انگلی | उँगली | ungli | a finger
+= knee | گھٹنا | घुटना | ghutna | a knee
+= arm | بازو | बाज़ू | baazoo | an arm
+= leg | ٹانگ | टाँग | taang | a leg
+= thumb | انگوٹھا | अँगूठा | angootha | a thumb
+= shoulder | کندھا | कंधा | kandha | a shoulder
+= neck | گردن | गर्दन | gardan | a neck
+= spine | پیٹھ | पीठ | peeth | a back
+
+# family | The family | One household, from the grandparents down
+= mother | ماں | माँ | maan | a mother | many
+= father | باپ | बाप | baap | a father | many
+= son | بیٹا | बेटा | beta | a son
+= daughter | بیٹی | बेटी | beti | a daughter
+= grandfather | دادا | दादा | daada | a grandfather | many
+= grandmother | دادی | दादी | daadi | a grandmother | many
+= parents | ماں باپ | माँ-बाप | maan-baap | parents | many
+= brothers | بھائی | भाई | bhaai | brothers | many
+= sisters | بہنیں | बहनें | behnen | sisters | many
+= couple | میاں بیوی | मियाँ-बीवी | miyaan-beevi | a husband and wife | many
+= bride | دلہن | दुल्हन | dulhan | a bride
+= groom | دولہا | दूल्हा | doolha | a groom
+= twins | جڑواں بچے | जुड़वाँ बच्चे | jurwaan bachche | twins | many
+= family | گھر والے | घर वाले | ghar waale | a family | many
+
+# colours | Colours | Eleven balls, and only the colour is different
+= ball_red | لال گیند | लाल गेंद | laal gend | a red ball
+= ball_blue | نیلی گیند | नीली गेंद | neeli gend | a blue ball
+= ball_yellow | پیلی گیند | पीली गेंद | peeli gend | a yellow ball
+= ball_green | ہری گیند | हरी गेंद | hari gend | a green ball
+= ball_black | کالی گیند | काली गेंद | kaali gend | a black ball
+= ball_white | سفید گیند | सफ़ेद गेंद | safed gend | a white ball
+= ball_orange | نارنجی گیند | नारंगी गेंद | naarangi gend | an orange ball
+= ball_pink | گلابی گیند | गुलाबी गेंद | gulaabi gend | a pink ball
+= ball_brown | بھوری گیند | भूरी गेंद | bhoori gend | a brown ball
+= ball_purple | جامنی گیند | जामनी गेंद | jaamni gend | a purple ball
+= ball_grey | سلیٹی گیند | सलेटी गेंद | saleti gend | a grey ball
+
+# wearing | A blue cup, a blue shirt | How a colour changes with the thing it goes with
+= cup_blue | نیلا کپ | नीला कप | neela kap | a blue cup
+= shirt_blue | نیلی قمیض | नीली क़मीज़ | neeli qameez | a blue shirt
+= cup_yellow | پیلا کپ | पीला कप | peela kap | a yellow cup
+= shirt_yellow | پیلی قمیض | पीली क़मीज़ | peeli qameez | a yellow shirt
+= cup_green | ہرا کپ | हरा कप | hara kap | a green cup
+= shirt_green | ہری قمیض | हरी क़मीज़ | hari qameez | a green shirt
+= cup_black | کالا کپ | काला कप | kaala kap | a black cup
+= shirt_black | کالی قمیض | काली क़मीज़ | kaali qameez | a black shirt
+= cup_red | لال کپ | लाल कप | laal kap | a red cup
+= shirt_red | لال قمیض | लाल क़मीज़ | laal qameez | a red shirt
+= cup_white | سفید کپ | सफ़ेद कप | safed kap | a white cup
+= shirt_white | سفید قمیض | सफ़ेद क़मीज़ | safed qameez | a white shirt
+
+# sizes | Big and small | The same thing twice, but not the same size
+= box_big | بڑا ڈبا | बड़ा डिब्बा | bara dibba | a big box
+= box_small | چھوٹا ڈبا | छोटा डिब्बा | chhota dibba | a small box
+= cup_big | بڑا کپ | बड़ा कप | bara kap | a big cup
+= cup_small | چھوٹا کپ | छोटा कप | chhota kap | a small cup
+= ball_big_red | بڑی لال گیند | बड़ी लाल गेंद | bari laal gend | a big red ball
+= ball_small_red | چھوٹی لال گیند | छोटी लाल गेंद | chhoti laal gend | a small red ball
+= ball_big_blue | بڑی نیلی گیند | बड़ी नीली गेंद | bari neeli gend | a big blue ball
+= ball_small_blue | چھوٹی نیلی گیند | छोटी नीली गेंद | chhoti neeli gend | a small blue ball
+= ball_big_yellow | بڑی پیلی گیند | बड़ी पीली गेंद | bari peeli gend | a big yellow ball
+= ball_small_yellow | چھوٹی پیلی گیند | छोटी पीली गेंद | chhoti peeli gend | a small yellow ball
+= ball_big_green | بڑی ہری گیند | बड़ी हरी गेंद | bari hari gend | a big green ball
+= ball_small_green | چھوٹی ہری گیند | छोटी हरी गेंद | chhoti hari gend | a small green ball
+
+# beaks | Tails, beaks and wings | What animals have and we don't
+= tail | دم | दुम | dum | a tail
+= wing | پر | पर | par | a wing
+= horn | سینگ | सींग | seeng | horns | many
+= beak | چونچ | चोंच | chonch | a beak
+= paw | پنجہ | पंजा | panja | a paw
+= trunk | سونڈ | सूँड | soond | a trunk
+= nest | گھونسلا | घोंसला | ghonsla | a nest
+
+# food | Things to eat | Salty, sweet, hot and cold
+= food | کھانا | खाना | khaana | food
+= lentils | دال | दाल | daal | lentils
+= salt | نمک | नमक | namak | salt
+= sugar | چینی | चीनी | cheeni | sugar
+= yoghurt | دہی | दही | dahi | yoghurt
+= meat | گوشت | गोश्त | gosht | meat
+= biryani | بریانی | बिरयानी | biryaani | biryani
+= samosa | سموسے | समोसे | samose | samosas | many
+= butter | مکھن | मक्खन | makkhan | butter
+= biscuit | بسکٹ | बिस्कुट | biskut | biscuits | many
+= cake | کیک | केक | kek | a cake
+= sweets | مٹھائی | मिठाई | mithaai | sweets
+= honey | شہد | शहद | shahad | honey
+= juice | جوس | जूस | joos | juice
+= ice_cream | آئس کریم | आइसक्रीम | aais-kreem | ice cream
+
+# clothes | Clothes | Things to put on
+= shirt | قمیض | क़मीज़ | qameez | a shirt
+= trousers | پتلون | पतलून | patloon | trousers
+= shoe | جوتا | जूता | joota | a shoe
+= hat | ٹوپی | टोपी | topi | a hat
+= kurta | کرتا | कुर्ता | kurta | a kurta
+= sari | ساڑھی | साड़ी | saari | a sari
+= dupatta | دوپٹہ | दुपट्टा | dupatta | a dupatta
+= sandal | چپل | चप्पल | chappal | a sandal
+= socks | موزے | मोज़े | moze | socks | many
+= turban | پگڑی | पगड़ी | pagri | a turban
+= sweater | سویٹر | स्वेटर | swetar | a sweater
+= coat | کوٹ | कोट | kot | a coat
+= clothes | کپڑے | कपड़े | kapre | clothes | many
+
+# wear | Rings, belts and buttons | Small things to wear and carry
+= finger_ring | انگوٹھی | अँगूठी | angoothi | a ring
+= necklace | ہار | हार | haar | a necklace
+= bangles | چوڑیاں | चूड़ियाँ | chooriyaan | bangles | many
+= umbrella | چھتری | छतरी | chhatri | an umbrella
+= belt | بیلٹ | बेल्ट | belt | a belt
+= pocket | جیب | जेब | jeb | a pocket
+= button | بٹن | बटन | batan | a button
+= comb | کنگھی | कंघी | kanghi | a comb
+= handkerchief | رومال | रूमाल | roomaal | a handkerchief
+= gloves | دستانے | दस्ताने | dastaane | gloves | many
+
+# tools | Things to work with | On the desk and in the toolbox
+= paper | کاغذ | काग़ज़ | kaaghaz | paper
+= pencil | پنسل | पेंसिल | pensil | a pencil
+= eraser | ربڑ | रबर | rabar | a rubber
+= scissors | قینچی | क़ैंची | qainchi | scissors
+= newspaper | اخبار | अख़बार | akhbaar | a newspaper
+= computer | کمپیوٹر | कंप्यूटर | kampyootar | a computer
+= camera | کیمرا | कैमरा | kaimra | a camera
+= torch | ٹارچ | टॉर्च | taarch | a torch
+= hammer | ہتھوڑا | हथौड़ा | hathaura | a hammer
+= nail | کیل | कील | keel | a nail
+= saw | آری | आरी | aari | a saw
+= rope | رسی | रस्सी | rassi | a rope
+= needle | سوئی | सुई | sui | a needle
+= thread | دھاگا | धागा | dhaaga | thread
+
+# eating | He eats, she eats | Who is doing what, in whole sentences
+= si_boy_eat | لڑکا کھانا کھا رہا ہے | लड़का खाना खा रहा है | larka khaana kha raha hai | the boy is eating | doing
+= si_girl_eat | لڑکی کھانا کھا رہی ہے | लड़की खाना खा रही है | larki khaana kha rahi hai | the girl is eating | doing
+= si_boy_drink | لڑکا چائے پی رہا ہے | लड़का चाय पी रहा है | larka chaai pee raha hai | the boy is drinking tea | doing
+= si_girl_drink | لڑکی چائے پی رہی ہے | लड़की चाय पी रही है | larki chaai pee rahi hai | the girl is drinking tea | doing
+= si_both_eat | دونوں کھانا کھا رہے ہیں | दोनों खाना खा रहे हैं | donon khaana kha rahe hain | they are both eating | doing
+= si_girl_read | لڑکی کتاب پڑھ رہی ہے | लड़की किताब पढ़ रही है | larki kitaab parh rahi hai | the girl is reading a book | doing
+= si_boy_sleep | لڑکا سو رہا ہے | लड़का सो रहा है | larka so raha hai | the boy is sleeping | doing
+= si_both_walk | دونوں چل رہے ہیں | दोनों चल रहे हैं | donon chal rahe hain | they are both walking | doing
+= si_no_eat | لڑکا کھانا نہیں کھا رہا | लड़का खाना नहीं खा रहा | larka khaana nahin kha raha | the boy is not eating | doing
+= si_no_drink | لڑکا چائے نہیں پی رہا | लड़का चाय नहीं पी रहा | larka chaai nahin pee raha | the boy is not drinking tea | doing
+
+# moving | Run, jump and fall | People on the move
+= run | لڑکا دوڑ رہا ہے | लड़का दौड़ रहा है | larka daur raha hai | the boy is running | doing
+= sit | لڑکا بیٹھا ہے | लड़का बैठा है | larka baitha hai | the boy is sitting | doing
+= stand | لڑکا کھڑا ہے | लड़का खड़ा है | larka khara hai | the boy is standing | doing
+= jump | لڑکا کود رہا ہے | लड़का कूद रहा है | larka kood raha hai | the boy is jumping | doing
+= dance | لڑکی ناچ رہی ہے | लड़की नाच रही है | larki naach rahi hai | the girl is dancing | doing
+= play | لڑکا کھیل رہا ہے | लड़का खेल रहा है | larka khel raha hai | the boy is playing | doing
+= swim | لڑکا تیر رہا ہے | लड़का तैर रहा है | larka tair raha hai | the boy is swimming | doing
+= fall | لڑکا گر رہا ہے | लड़का गिर रहा है | larka gir raha hai | the boy is falling | doing
+= climb | لڑکا پیڑ پر چڑھ رہا ہے | लड़का पेड़ पर चढ़ रहा है | larka per par charh raha hai | the boy is climbing a tree | doing
+= wave | لڑکا ہاتھ ہلا رہا ہے | लड़का हाथ हिला रहा है | larka haath hila raha hai | the boy is waving | doing
+= push | لڑکا ڈبا دھکیل رہا ہے | लड़का डिब्बा धकेल रहा है | larka dibba dhakel raha hai | the boy is pushing a box | doing
+= carry | آدمی سامان لے جا رہا ہے | आदमी सामान ले जा रहा है | aadmi saamaan le ja raha hai | the man is carrying something | doing
+= si_to_house | لڑکا گھر جا رہا ہے | लड़का घर जा रहा है | larka ghar ja raha hai | the boy is going home | doing
+= si_from_house | لڑکا گھر سے آ رہا ہے | लड़का घर से आ रहा है | larka ghar se aa raha hai | the boy is coming from home | doing
+
+# doing | Cook, wash and write | What people do all day
+= cook | عورت کھانا پکا رہی ہے | औरत खाना पका रही है | aurat khaana paka rahi hai | the woman is cooking | doing
+= write | لڑکا لکھ رہا ہے | लड़का लिख रहा है | larka likh raha hai | the boy is writing | doing
+= wash | عورت کپڑے دھو رہی ہے | औरत कपड़े धो रही है | aurat kapre dho rahi hai | the woman is washing clothes | doing
+= sweep | عورت جھاڑو لگا رہی ہے | औरत झाड़ू लगा रही है | aurat jhaaroo laga rahi hai | the woman is sweeping | doing
+= drive | آدمی گاڑی چلا رہا ہے | आदमी गाड़ी चला रहा है | aadmi gaari chala raha hai | the man is driving a car | doing
+= cut | آدمی ٹماٹر کاٹ رہا ہے | आदमी टमाटर काट रहा है | aadmi tamaatar kaat raha hai | the man is cutting tomatoes | doing
+= laugh | آدمی ہنس رہا ہے | आदमी हँस रहा है | aadmi hans raha hai | the man is laughing | doing
+= cry | آدمی رو رہا ہے | आदमी रो रहा है | aadmi ro raha hai | the man is crying | doing
+= sing | عورت گا رہی ہے | औरत गा रही है | aurat ga rahi hai | the woman is singing | doing
+= listen | آدمی گانا سن رہا ہے | आदमी गाना सुन रहा है | aadmi gaana sun raha hai | the man is listening to a song | doing
+= phone_talk | عورت فون پر بات کر رہی ہے | औरत फ़ोन पर बात कर रही है | aurat fon par baat kar rahi hai | the woman is talking on the phone | doing
+= give | لڑکا لڑکی کو تحفہ دے رہا ہے | लड़का लड़की को तोहफ़ा दे रहा है | larka larki ko tohfa de raha hai | the boy is giving the girl a present | doing
+
+# open | Open or shut, full or empty | The same thing in two ways
+= si_door_open | دروازہ کھلا ہے | दरवाज़ा खुला है | darwaaza khula hai | the door is open | doing
+= si_door_closed | دروازہ بند ہے | दरवाज़ा बंद है | darwaaza band hai | the door is shut | doing
+= si_cup_full | گلاس بھرا ہے | गिलास भरा है | gilaas bhara hai | the glass is full | doing
+= si_cup_empty | گلاس خالی ہے | गिलास ख़ाली है | gilaas khaali hai | the glass is empty | doing
+= si_light_on | بتی جل رہی ہے | बत्ती जल रही है | batti jal rahi hai | the light is on | doing
+= si_light_off | بتی بند ہے | बत्ती बंद है | batti band hai | the light is off | doing
+
+# insects | Small creatures | Wings, legs and stings
+= fly | مکھی | मक्खी | makkhi | a fly
+= mosquito | مچھر | मच्छर | machchhar | a mosquito
+= ant | چیونٹی | चींटी | cheenti | an ant
+= spider | مکڑی | मकड़ी | makri | a spider
+= butterfly | تتلی | तितली | titli | a butterfly
+= bee | شہد کی مکھی | शहद की मक्खी | shahad ki makkhi | a bee
+= lizard | چھپکلی | छिपकली | chhipkali | a lizard
+= scorpion | بچھو | बिच्छू | bichchhoo | a scorpion
+
+# ten | One to ten | Apples to count by ear
+= apples_1 | @ سیب | @ सेब | @ seb | @ apple
+= apples_2..10 | @ سیب | @ सेब | @ seb | @ apples | many
+
+# count | How many? | Eggs, books and birds
+= eggs_2 | @ انڈے | @ अंडे | @ ande | @ eggs | many
+= eggs_5 | @ انڈے | @ अंडे | @ ande | @ eggs | many
+= books_3 | @ کتابیں | @ किताबें | @ kitaaben | @ books | many
+= books_6 | @ کتابیں | @ किताबें | @ kitaaben | @ books | many
+= cups_4 | @ کپ | @ कप | @ kap | @ cups | many
+= cups_7 | @ کپ | @ कप | @ kap | @ cups | many
+= birds_2 | @ چڑیاں | @ चिड़ियाँ | @ chidiyaan | @ birds | many
+= birds_9 | @ چڑیاں | @ चिड़ियाँ | @ chidiyaan | @ birds | many
+= bananas_8 | @ کیلے | @ केले | @ kele | @ bananas | many
+= bananas_10 | @ کیلے | @ केले | @ kele | @ bananas | many
+
+# teens | Eleven to twenty | Each is a word of its own
+= number_11..20 | @ | @ | @ | @
+
+# tens | Thirty to a hundred | In tens
+= number_30 | @ | @ | @ | @
+= number_40 | @ | @ | @ | @
+= number_50 | @ | @ | @ | @
+= number_60 | @ | @ | @ | @
+= number_70 | @ | @ | @ | @
+= number_80 | @ | @ | @ | @
+= number_90 | @ | @ | @ | @
+= number_100 | @ | @ | @ | @
+
+# rupees | Coins and notes | Money to pick out by ear
+= coin_1 | @ روپے کا سکہ | @ रुपये का सिक्का | @ rupaye ka sikka | a one-rupee coin
+= coin_5 | @ روپے کا سکہ | @ रुपये का सिक्का | @ rupaye ka sikka | a five-rupee coin
+= note_10 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a ten-rupee note
+= note_20 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a twenty-rupee note
+= note_50 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a fifty-rupee note
+= note_100 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a hundred-rupee note
+= note_500 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a five-hundred-rupee note
+= rupees_15 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_30 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_70 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_150 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+
+# prices | What does it cost? | The same thing at two prices, and two things at one price
+= chai_10 | چائے @ روپے کی ہے | चाय @ रुपये की है | chaai @ rupaye ki hai | the tea is @ rupees | doing
+= chai_20 | چائے @ روپے کی ہے | चाय @ रुपये की है | chaai @ rupaye ki hai | the tea is @ rupees | doing
+= cup_20 | کپ @ روپے کا ہے | कप @ रुपये का है | kap @ rupaye ka hai | the cup is @ rupees | doing
+= cup_60 | کپ @ روپے کا ہے | कप @ रुपये का है | kap @ rupaye ka hai | the cup is @ rupees | doing
+= ball_60 | گیند @ روپے کی ہے | गेंद @ रुपये की है | gend @ rupaye ki hai | the ball is @ rupees | doing
+= ball_80 | گیند @ روپے کی ہے | गेंद @ रुपये की है | gend @ rupaye ki hai | the ball is @ rupees | doing
+= book_80 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= book_150 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= book_250 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= umbrella_250 | چھتری @ روپے کی ہے | छतरी @ रुपये की है | chhatri @ rupaye ki hai | the umbrella is @ rupees | doing
+= umbrella_300 | چھتری @ روپے کی ہے | छतरी @ रुपये की है | chhatri @ rupaye ki hai | the umbrella is @ rupees | doing
+= shirt_500 | قمیض @ روپے کی ہے | क़मीज़ @ रुपये की है | qameez @ rupaye ki hai | the shirt is @ rupees | doing
+= shirt_1000 | قمیض @ روپے کی ہے | क़मीज़ @ रुपये की है | qameez @ rupaye ki hai | the shirt is @ rupees | doing
+
+# shopping | Going shopping | Money, scales and something to carry it in
+= money | پیسے | पैसे | paise | money | many
+= coin | سکہ | सिक्का | sikka | a coin
+= purse | بٹوا | बटुआ | batua | a wallet
+= basket | ٹوکری | टोकरी | tokri | a basket
+= box | ڈبا | डिब्बा | dibba | a box
+= sack | بوری | बोरी | bori | a sack
+= scales | ترازو | तराज़ू | taraazoo | scales
+= health | دوا | दवा | dawa | medicine
+= customer | گاہک | ग्राहक | graahak | a customer
+= stamp | ڈاک ٹکٹ | डाक टिकट | daak tikat | a postage stamp
+
+# road | On the road | Ways to get about, and who comes along
+= taxi | گاڑی | गाड़ी | gaari | a car
+= bus | بس | बस | bus | a bus
+= bike | سائیکل | साइकिल | saikil | a bicycle
+= farewell | ٹرین | ट्रेन | tren | a train
+= home | گھر | घर | ghar | a house
+= friends | دوست | दोस्त | dost | friends | many
+
+# rides | More ways to go | By land, by water and by air
+= rickshaw | رکشا | रिक्शा | riksha | a rickshaw
+= motorbike | موٹر سائیکل | मोटरसाइकिल | motar-saikil | a motorbike
+= truck | ٹرک | ट्रक | trak | a lorry
+= aeroplane | ہوائی جہاز | हवाई जहाज़ | havaai jahaaz | an aeroplane
+= ship | پانی کا جہاز | पानी का जहाज़ | paani ka jahaaz | a ship
+= tractor | ٹریکٹر | ट्रैक्टर | traiktar | a tractor
+= ambulance | ایمبولینس | एंबुलेंस | embulens | an ambulance
+= cart | بیل گاڑی | बैलगाड़ी | bail-gaari | an ox cart
+= wheel | پہیہ | पहिया | pahiya | a wheel
+= ticket | ٹکٹ | टिकट | tikat | a ticket
+
+# places | Around town | Places to go and to meet
+= street | سڑک | सड़क | sarak | a road
+= hospital | ہسپتال | अस्पताल | aspataal | a hospital
+= station | اسٹیشن | स्टेशन | steshan | a station
+= bank | بینک | बैंक | baink | a bank
+= mosque | مسجد | मस्जिद | masjid | a mosque
+= temple | مندر | मंदिर | mandir | a temple
+= church | گرجا گھر | गिरजाघर | girja-ghar | a church
+= park | پارک | पार्क | paark | a park
+= bridge | پل | पुल | pul | a bridge
+= post_office | ڈاک خانہ | डाकख़ाना | daak-khaana | a post office
+= airport | ہوائی اڈا | हवाई अड्डा | havaai adda | an airport
+= cinema | سنیما | सिनेमा | sinema | a cinema
+= petrol_pump | پٹرول پمپ | पेट्रोल पंप | petrol pamp | a petrol station
+= fort | قلعہ | क़िला | qila | a fort
+= city | شہر | शहर | shahar | a city
+= village | گاؤں | गाँव | gaaon | a village
+
+# outside | Out in the open | Hills, water and weather
+= river | ندی | नदी | nadi | a river
+= tale | پہاڑ | पहाड़ | pahaar | a mountain
+= nature | کشتی | कश्ती | kashti | a boat
+= rain | بارش | बारिश | baarish | rain
+= poetry | پھول | फूल | phool | a flower
+= other | پتنگ | पतंग | patang | a kite
+
+# land | Land and sky | From the stars to the stones
+= tree | پیڑ | पेड़ | per | a tree
+= leaf | پتا | पत्ता | patta | a leaf
+= grass | گھاس | घास | ghaas | grass
+= cloud | بادل | बादल | baadal | a cloud
+= star | تارا | तारा | taara | a star
+= fire | آگ | आग | aag | fire
+= stone | پتھر | पत्थर | patthar | a stone
+= sea | سمندر | समुंदर | samundar | the sea
+= lake | جھیل | झील | jheel | a lake
+= forest | جنگل | जंगल | jangal | a forest
+= desert | ریگستان | रेगिस्तान | registaan | a desert
+= field | کھیت | खेत | khet | a field
+= path | راستہ | रास्ता | raasta | a path
+= well | کنواں | कुआँ | kuaan | a well
+= ice | برف | बर्फ़ | barf | ice
+= lightning | بجلی | बिजली | bijli | lightning
+= blue_sky | آسمان | आसमान | aasmaan | the sky
+
+# work | People at work | You can tell by what they hold
+= doctor | ڈاکٹر | डॉक्टर | daaktar | a doctor
+= teacher | ٹیچر | टीचर | teechar | a teacher
+= shopkeeper | دکان دار | दुकानदार | dukaandaar | a shopkeeper
+= farmer | کسان | किसान | kisaan | a farmer
+= driver | ڈرائیور | ड्राइवर | draaivar | a driver
+= policeman | پولیس والا | पुलिसवाला | pulis-waala | a policeman
+= tailor | درزی | दर्ज़ी | darzi | a tailor
+= chef | باورچی | बावर्ची | baawarchi | a cook
+= postman | ڈاکیا | डाकिया | daakiya | a postman
+= labourer | مزدور | मज़दूर | mazdoor | a labourer
+= barber | نائی | नाई | naai | a barber
+= gardener | مالی | माली | maali | a gardener
+
+# games | Things to play with | Games, music and presents
+= ball | گیند | गेंद | gend | a ball
+= bat | بلا | बल्ला | balla | a bat
+= doll | گڑیا | गुड़िया | guriya | a doll
+= balloon | غبارہ | ग़ुब्बारा | ghubbaara | a balloon
+= swing | جھولا | झूला | jhoola | a swing
+= top | لٹو | लट्टू | lattoo | a spinning top
+= playing_cards | تاش | ताश | taash | playing cards
+= chess | شطرنج | शतरंज | shatranj | chess
+= drum | ڈھول | ढोल | dhol | a drum
+= flute | بانسری | बाँसुरी | baansuri | a flute
+= sitar | ستار | सितार | sitaar | a sitar
+= candle | موم بتی | मोमबत्ती | mombatti | a candle
+= gift | تحفہ | तोहफ़ा | tohfa | a present
+= toys | کھلونے | खिलौने | khilaune | toys | many
+
+# n21 | 21 to 29 | Nine numbers, each a word of its own
+= number_21..29 | @ | @ | @ | @
+
+# n31 | 31 to 39 | Nine numbers, each a word of its own
+= number_31..39 | @ | @ | @ | @
+
+# n41 | 41 to 49 | Nine numbers, each a word of its own
+= number_41..49 | @ | @ | @ | @
+
+# n51 | 51 to 59 | Nine numbers, each a word of its own
+= number_51..59 | @ | @ | @ | @
+
+# n61 | 61 to 69 | Nine numbers, each a word of its own
+= number_61..69 | @ | @ | @ | @
+
+# n71 | 71 to 79 | Nine numbers, each a word of its own
+= number_71..79 | @ | @ | @ | @
+
+# n81 | 81 to 89 | Nine numbers, each a word of its own
+= number_81..89 | @ | @ | @ | @
+
+# n91 | 91 to 99 | Nine numbers, each a word of its own
+= number_91..99 | @ | @ | @ | @

@@ -4,9 +4,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -67,7 +67,7 @@ import androidx.compose.ui.unit.LayoutDirection
         LaunchedEffect(asked) {
             val to = asked ?: return@LaunchedEffect
             env.asked.clear()
-            env.speaker.stop(); env.clips.stop()
+            env.speaker.stop(); env.clips.stop(); env.phone.sayFirst?.let { env.listener.cancel(); it.drop() }
             held.removeState(trail)
             if (to == "progress" || to == "profile") { env.tab = 3; trail = "" } else trail = to
             arrived()
@@ -89,6 +89,8 @@ import androidx.compose.ui.unit.LayoutDirection
         else {
             BackHandler { env.back() }
             val arg = route.substringAfter(':', "")
+            // What has been opened and not finished is marked as started in the lists.
+            LaunchedEffect(route) { if (route.substringBefore(':') in BEGINNABLE) env.store.begin(route) }
             held.SaveableStateProvider(trail) {
                 when (route.substringBefore(':')) {
                     "review" -> ReviewScreen(env)
@@ -105,8 +107,6 @@ import androidx.compose.ui.unit.LayoutDirection
                     "videos" -> VideosScreen(env, go)
                     "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
                     "scene" -> SceneScreen(env, arg)
-                    "course" -> CourseScreen(env, go)
-                    "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                     "word" -> WordScreen(env, arg)
                     "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                     "library", "all" -> LibraryScreen(env, arg, go)
@@ -119,12 +119,14 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     "shelf" -> ShelfScreen(env)
+                    "flow" -> FlowScreen(env, go)
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
                     TOGETHER -> TogetherScreen(env, go)
                     "asking" -> AskingScreen(env, go)
-                    "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
+                    "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0, go)
+                    "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)
                     "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
                     "forms" -> FormsScreen(env, go)
                     "form" -> FormScreen(env, arg, go)
@@ -139,14 +141,20 @@ import androidx.compose.ui.unit.LayoutDirection
                     "strips" -> StripsListScreen(env, go)
                     "strip" -> env.content.strips.find { it.id == arg }?.let { StripScreen(env, it) } ?: StripsListScreen(env, go)
                     "phonemes" -> if (arg.isEmpty()) PhonemesListScreen(env, go) else env.content.phonemes.find { it.id == arg }?.let { PhonemesScreen(env, it) } ?: PhonemesListScreen(env, go)
+                    PointPack.KIND -> env.content.pointing.find { it.id == arg }?.let { PointScreen(env, it) } ?: PointListScreen(env, go)
+                    Routine.KIND -> env.content.routines.find { it.id == arg }?.let { CommandScreen(env, it) } ?: CommandListScreen(env, go)
+                    Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
+                    PointPack.BOOK -> PointedScreen(env, go)
                     "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
+                    "routines" -> Page("Routines", env) { MakeEntry(env, go) }
+                    "things" -> ThingsScreen(env, go)
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> PhaseScreen(env, go)
-                    "buffet" -> PhaseBuffetScreen(env, arg.toIntOrNull() ?: env.settings.effectivePhase, go)
                     "placement" -> PlacementScreen(env)
+                    "check" -> LevelCheckScreen(env, arg.toInt())
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
                     "partner" -> BarrierScreen(env, arg)
@@ -154,30 +162,42 @@ import androidx.compose.ui.unit.LayoutDirection
                     "silent" -> env.content.silentVideos.find { it.id == arg }?.let { SilentVideoScreen(env, it) } ?: SilentVideosListScreen(env, go)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
+                    NewWords.PAGE -> NewWordsScreen(env, arg)
+                    Retellings.PAGE -> RetoldScreen(env, arg, go)
+                    Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     "sketch" -> SketchScreen(env, arg, go)
+                    "roles" -> RolePlaysScreen(env, go)
+                    Bingo.KEY -> BingoScreen(env)
+                    RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
-                    "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    Events.PAGE -> EventsScreen(env, go)
+                    Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
             }
         }
+        // Over whatever asked, which stays as it was. Going back means they won't go on, so nothing is asked.
+        env.phone.sayFirst?.let { a -> a.why?.let { why -> WhyScreen(why, a::go) { env.listener.cancel(); a.drop() } } }
     } }
 }
+
+private val BEGINNABLE = setOf("talk", "story", "book", "strip", "show", "watch", "silent")
 
 @Composable fun Home(env: Env, open: (String) -> Unit) {
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Profile" to Icons.Filled.Person).forEachIndexed { i, (label, icon) ->
-                // Reading lessons are part of a course.
-                if (i != 1 || env.course) NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
+            listOf("Today" to Icons.Filled.WbSunny, "Library" to Icons.Filled.LocalLibrary, "Practise" to Icons.Filled.RecordVoiceOver, "You" to Icons.Filled.Person).forEachIndexed { i, (label, icon) ->
+                NavigationBarItem(env.tab == i, { env.tab = i; env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->
         val m = Modifier.padding(pad).consumeWindowInsets(pad)
         val tabState = rememberSaveableStateHolder()
         tabState.SaveableStateProvider(env.tab) {
-            when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+            when (env.tab) { 0 -> Today(env, m, open); 1 -> Library(env, m, open); 2 -> Practise(env, m, open); else -> ProgressTab(env, m, open) }
         }
     }
 }

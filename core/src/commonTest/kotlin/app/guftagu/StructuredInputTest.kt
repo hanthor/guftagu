@@ -5,9 +5,9 @@ import kotlin.test.*
 class StructuredInputTest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun fiveSetsWithEightValidItemsAndDistinctArtKeys() {
-        assertEquals(5, content.structuredInput.size)
-        assertEquals(40, content.structuredInput.sumOf { it.items.size })
+    @Test fun setsHaveEightValidItemsAndDistinctArtKeys() {
+        assertEquals(15, content.structuredInput.size)
+        assertEquals(120, content.structuredInput.sumOf { it.items.size })
         val artKeys = content.art.pictures.keys
         content.structuredInput.forEach { set ->
             assertEquals(8, set.items.size, set.id)
@@ -26,6 +26,28 @@ class StructuredInputTest {
                     assertTrue(key in artKeys, "${set.id}: missing art key '$key'")
                     assertTrue(content.art.pictures.getValue(key).shapes.isNotEmpty(), "${set.id}: empty art '$key'")
                 }
+            }
+        }
+    }
+
+    /** P1-25: wanting, ability, duty, reasons, conditions, before and after, not, and "the one who", all in Phase 1. */
+    @Test fun everyPieceOfGrammarHasASetInPhaseOne() {
+        val first = content.structuredInput.filter { Curriculum.siPhase(it, content.metadata) == 1 }.groupBy { it.category }
+        listOf(SiCategory.WANT, SiCategory.CAN, SiCategory.MUST, SiCategory.BECAUSE, SiCategory.IFTHEN, SiCategory.ORDER, SiCategory.NEGATION, SiCategory.RELATIVE)
+            .forEach { assertTrue(first[it].orEmpty().isNotEmpty(), "$it") }
+    }
+
+    /** A picture that is never right, or that comes with two sentences, would give the answer away without the small words. */
+    @Test fun grammarPicturesAreEachRightOnceAndWrongElsewhere() {
+        val sets = content.structuredInput.filter { set -> set.items.any { it.target.startsWith("gr_") } }
+        assertEquals(10, sets.size)
+        val right = sets.flatMap { set -> set.items.map { it.target } }
+        assertEquals(right.size, right.toSet().size)
+        sets.forEach { set ->
+            val wrong = set.items.flatMap { it.distractors }.toSet()
+            set.items.forEach { item ->
+                assertTrue(item.target in wrong, "${set.id}: ${item.target} is only ever right")
+                assertTrue(right.containsAll(item.distractors), "${set.id}: ${item.target} has a picture that is never right")
             }
         }
     }
@@ -64,7 +86,9 @@ class StructuredInputTest {
         day3.update { it.withSpectrum(0).withPhase(1, pinned = true).copy(welcomed = true) }
         day3.days[100L] = DayLog(seconds = 900, done = setOf("book:hello"))
         day3.days[101L] = DayLog(seconds = 900, done = setOf("phonemes:retro_dental"))
-        val siItem = Guide.today(content, emptyList(), day3).items.find { it.kind == Act.SI }
+        // Ear training takes turns with the other ways of using things, so it comes within a few days.
+        var day = 102L; val later = Store(day3.export(), { day }) {}
+        val siItem = (0..3).firstNotNullOfOrNull { val a = Guide.today(content, emptyList(), later); later.offer(a); a.items.find { it.kind == Act.SI }.also { a.items.forEach { later.finish(it.key) }; later.addTime(600); day++ } }
         assertNotNull(siItem, "Phase 1 Day 3+ schedules Act.SI")
         val set = content.structuredInput.first { "si:${it.id}" == siItem.key }
         assertEquals(1, Curriculum.siPhase(set, content.metadata))

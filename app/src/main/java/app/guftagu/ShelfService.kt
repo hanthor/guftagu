@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 
 /**
  * Keeps the listening shelf playing while the phone is locked, with the phone's usual controls for sound on the lock screen.
@@ -32,6 +33,8 @@ class ShelfService : Service() {
     /** Whether the phone took the sound away for a moment, as for a call, and will give it back. */
     private var waiting = false
     private var mine = false
+    /** Keeps a locked phone from falling asleep between the lines its own voice reads. The player of recordings sees to that itself. */
+    private val awake by lazy { getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "guftagu:shelf").apply { setReferenceCounted(false) } }
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
         .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
         // Speech played softly under something else can't be followed.
@@ -79,6 +82,9 @@ class ShelfService : Service() {
             mine = sound.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
             if (!mine) { r.pause(); return }
         }
+        // For longer than it should take, in case the end never comes.
+        val c = r.clip
+        if (r.on && c?.spoken == true) awake.acquire((c.seconds * 3000).toLong() + 60_000L) else if (awake.isHeld) awake.release()
         // Paused and forgotten, it goes away by itself.
         main.removeCallbacks(rest); if (!r.on) main.postDelayed(rest, 10 * 60_000L)
         show()
@@ -86,8 +92,9 @@ class ShelfService : Service() {
 
     private fun show() {
         val r = run; val c = r?.clip; val set = app.store.settings; val t = Tongue(app.words, set.urduOnly, set.appInHi, set.hindiFirst)
-        val title = c?.let(t::name) ?: t.say("Your listening shelf")
-        session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title).putString(MediaMetadata.METADATA_KEY_ARTIST, t.say("Your listening shelf"))
+        val heading = t.say(r?.name ?: Shelf.NAME)
+        val title = c?.let(t::name) ?: heading
+        session.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, title).putString(MediaMetadata.METADATA_KEY_ARTIST, heading)
             .putLong(MediaMetadata.METADATA_KEY_DURATION, ((c?.seconds ?: 0f) * 1000).toLong()).build())
         session.setPlaybackState(PlaybackState.Builder()
             .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS)
@@ -95,7 +102,7 @@ class ShelfService : Service() {
         getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(CHANNEL, t.say("Your listening shelf"), NotificationManager.IMPORTANCE_LOW))
         fun button(icon: Int, label: String, what: String) = Notification.Action.Builder(Icon.createWithResource(this, icon), t.say(label),
             PendingIntent.getService(this, 0, Intent(this, ShelfService::class.java).setAction(what), PendingIntent.FLAG_IMMUTABLE)).build()
-        val n = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(0xFF1F3A4D.toInt()).setContentTitle(title).setContentText(t.say("Your listening shelf"))
+        val n = Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notify).setColor(0xFF1F3A4D.toInt()).setContentTitle(title).setContentText(heading)
             .setContentIntent(PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE))
             .setVisibility(Notification.VISIBILITY_PUBLIC).setOnlyAlertOnce(true).setCategory(Notification.CATEGORY_TRANSPORT)
             .addAction(button(android.R.drawable.ic_media_previous, "Go back", BACK))
@@ -110,7 +117,7 @@ class ShelfService : Service() {
 
     override fun onDestroy() {
         run?.changed = {}; run?.pause(); run = null
-        main.removeCallbacks(rest); unregisterReceiver(unplugged); if (mine) sound.abandonAudioFocusRequest(focus)
+        main.removeCallbacks(rest); unregisterReceiver(unplugged); if (mine) sound.abandonAudioFocusRequest(focus); if (awake.isHeld) awake.release()
         session.release(); stopForeground(STOP_FOREGROUND_REMOVE); super.onDestroy()
     }
 

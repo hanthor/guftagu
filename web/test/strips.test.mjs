@@ -5,13 +5,14 @@ import { IPHONE, SMALL, person, speaks, latin, begin, U } from './people.mjs'
 const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 async function knows(p, level, tick) { await begin(p, level, tick); await p.goto(U) }
 
-test('Everyday situations picture strips load on Stories and complete all 4 panels + quiz', async t => {
+test('Everyday situations picture strips load on Everyday scenes and complete all 4 panels + quiz', async t => {
   const p = await person(t, SCREEN)
   await speaks(p)
   await knows(p, /^Comfortable/, [/Hindi letters/])
-  await p.getByRole('link', { name: /^Stories/ }).click()
-  await p.waitForURL('**/stories')
-  await p.getByRole('heading', { name: 'Everyday situations' }).waitFor()
+  await p.getByRole('link', { name: 'Library' }).click()
+  await p.getByRole('link', { name: /^Everyday scenes/ }).click()
+  await p.waitForURL('**/strips')
+  await p.getByRole('heading', { name: 'Everyday scenes' }).waitFor()
   const stripLinks = p.locator('a[href^="/strip/"]')
   await stripLinks.first().waitFor()
   assert.equal(await stripLinks.count(), 12)
@@ -27,7 +28,7 @@ test('Everyday situations picture strips load on Stories and complete all 4 pane
   }
   await p.getByRole('heading', { name: /You found \d+ of 4 by ear/ }).waitFor()
   await p.tap1('Finish')
-  await p.waitForURL('**/stories')
+  await p.waitForURL('**/strips')
 })
 
 test('picture strips in Hindi-only mode on a small phone show zero Latin letters', async t => {

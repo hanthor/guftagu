@@ -99,7 +99,7 @@ def test_the_recordings_check_can_be_run_as_written():
 def test_the_lines_on_who_is_speaking_to_whom_are_to_be_heard():
     sheet = c.sheet()
     assert '(set `you`)' in sheet
-    for id in ('hum', 'mereko'):
+    for id in c.FORMS:
         assert f'(set `{id}`)' in sheet, id
         lines = texts('real.txt', '=', f'# form | {id}')
         assert len(lines) >= 9, id

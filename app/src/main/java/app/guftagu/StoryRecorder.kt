@@ -30,10 +30,19 @@ class StoryRecorder(context: Context) : StoryAudioRecorder {
     override var recording by mutableStateOf(false); private set
     override var elapsedSeconds by mutableFloatStateOf(0f); private set
 
+    override val canHold: Boolean = true
+    override var held by mutableStateOf(false); private set
+
     @Volatile private var active = false
+    @Volatile private var holding = false
     private var worker: Thread? = null
     private var wavFile: File? = null
-    private var startMs = 0L
+
+    override fun hold(on: Boolean) {
+        if (!recording) return
+        holding = on
+        held = on
+    }
 
     @SuppressLint("MissingPermission")
     override fun start(onError: (String) -> Unit): Boolean {
@@ -61,7 +70,8 @@ class StoryRecorder(context: Context) : StoryAudioRecorder {
         wavFile = targetWav
         active = true
         recording = true
-        startMs = System.currentTimeMillis()
+        holding = false
+        held = false
         elapsedSeconds = 0f
 
         worker = thread(name = "guftagu-story-rec") {
@@ -73,10 +83,11 @@ class StoryRecorder(context: Context) : StoryAudioRecorder {
                     rec.startRecording()
                     while (active) {
                         val n = rec.read(readBuf, 0, readBuf.size)
-                        if (n > 0) {
+                        // While it's held the microphone stays open, and what it hears is thrown away.
+                        if (n > 0 && !holding) {
                             out.write(readBuf, 0, n)
                             pcmBytes += n
-                            val sec = (System.currentTimeMillis() - startMs) / 1000f
+                            val sec = pcmBytes / (sampleRate * 2f)
                             main.post { elapsedSeconds = sec }
                             if (sec >= PairProtocol.MAX_AUDIO_SECONDS) active = false
                         }
@@ -102,6 +113,7 @@ class StoryRecorder(context: Context) : StoryAudioRecorder {
         val t = worker
         worker = null
         recording = false
+        held = false
         thread(name = "guftagu-story-encode") {
             t?.join(3000)
             if (!wav.isFile || wav.length() <= 44) {
@@ -126,6 +138,7 @@ class StoryRecorder(context: Context) : StoryAudioRecorder {
     override fun cancel() {
         active = false
         recording = false
+        held = false
         val old = wavFile
         wavFile = null
         worker = null

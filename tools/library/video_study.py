@@ -37,6 +37,8 @@ VTT_TIME_RE = re.compile(r'(?:(\d{1,2}):)?(\d{2}):(\d{2})\.(\d{1,3})')
 DEVA_WORD_RE = re.compile(r'[\u0900-\u0963\u0970-\u097f]+')
 UR_WORD_RE = re.compile(r'[\u0600-\u06ff]+')
 
+# "name, YYYY-MM-DD": who watched the video, and when
+REVIEWED_RE = re.compile(r'^(?!Draft\b).*[^\W\d_].*,\s*\d{4}-\d{2}-\d{2}$')
 SPOT_KINDS = {'fast', 'idiom', 'register', 'grammar', 'local', 'note'}
 
 # Mirror of core/src/commonMain/kotlin/app/guftagu/Roman.kt
@@ -441,6 +443,10 @@ def validate_text(text, allowed_videos=None):
         if gid in seen_ids:
             errors.append(f'{gid}: duplicate id')
         seen_ids.add(gid)
+        if not REVIEWED_RE.match(h[5]):
+            errors.append(f'{gid}: who watched it must be "name, YYYY-MM-DD", not "{h[5]}"')
+        if any('(TODO' in r for r in rows):
+            errors.append(f'{gid}: unfinished draft, replace every (TODO ...) cell')
         vid = extract_youtube_id(h[1])
         if not vid:
             errors.append(f'{gid}: not a YouTube video link ({h[1]})')

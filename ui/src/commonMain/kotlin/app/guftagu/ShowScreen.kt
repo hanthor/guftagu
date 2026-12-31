@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
         when (stage) {
             0 -> {
                 if (w == null) Text(tr(show.sub), style = MaterialTheme.typography.titleMedium)
+                if (w == null && show.notes.isNotEmpty()) Quiet(show.notes.map { tr(it) }.joinToString(" · "))
                 if (video != null) Offer(env, video, 0f, w) { w = Watching(video) }
                 w?.takeIf { it.problem == null }?.let { Quizzes(env, it); Marking(env, it, show.title) }
                 Text(tr(if (show.single) "Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know." else "Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know."), style = MaterialTheme.typography.bodyLarge)
