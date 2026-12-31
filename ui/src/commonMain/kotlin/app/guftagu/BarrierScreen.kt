@@ -283,7 +283,7 @@ import kotlin.random.Random
             Text(tr("Ask your partner"), style = MaterialTheme.typography.titleMedium)
             if (activeKind == BarrierKind.GRID16) {
                 Quiet("Tap the pictures in the order your partner describes.")
-                board.tiles.chunked(4).forEach { rowTiles ->
+                Look(1.2f) { board.tiles.chunked(4).forEach { rowTiles ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowTiles.forEach { pic ->
                             val chosenSlot = askedSlots.find { picks[it.index] == pic }
@@ -325,7 +325,7 @@ import kotlin.random.Random
                             }
                         }
                     }
-                }
+                } }
             } else {
                 askedSlots.forEach { sl ->
                     Panel {

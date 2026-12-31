@@ -385,7 +385,7 @@ private val SKETCH_COLORS = listOf(
             }
         }
 
-        SketchCanvas(
+        Look(4f / 3) { SketchCanvas(
             sketch = currentSketch,
             interactive = true,
             activeColor = activeColor,
@@ -409,7 +409,7 @@ private val SKETCH_COLORS = listOf(
                     pinLabel = ""
                 }
             },
-        )
+        ) }
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton({

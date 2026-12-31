@@ -99,12 +99,7 @@ import kotlin.random.Random
             listenPanel != null -> {
                 if (step == 0) Text(tr("Look at the picture and listen. You needn't know the words yet."), style = MaterialTheme.typography.bodyLarge)
                 Text(tr("%d of %d", step + 1, count), style = MaterialTheme.typography.titleMedium)
-                Photo(
-                    env,
-                    listenPanel.image,
-                    Modifier.align(Alignment.CenterHorizontally).widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)),
-                    tr("Picture %d", step + 1),
-                )
+                Look(1f) { Photo(env, listenPanel.image, Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture %d", step + 1)) }
                 Listen(env, listenPanel.line)
                 if (words || !env.speaker.audible) Panel { Scripts(listenPanel.line, s.settings, big = false, english = true) }
                 if (env.speaker.audible) TextButton({ words = !words }) {
@@ -116,42 +111,37 @@ import kotlin.random.Random
                 Text(tr("%d of %d", step - count + 1, count), style = MaterialTheme.typography.titleMedium)
                 Listen(env, quizPanel.cue)
                 if (!env.speaker.audible) Panel { Scripts(quizPanel.cue, s.settings, big = false, english = true) }
-                order.withIndex().chunked(2).forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        row.forEach { (gridPos, panelIdx) ->
-                            val candidate = strip.panels[panelIdx]
-                            val right = panelIdx == quizPanel.index
-                            val mine = pick == panelIdx
-                            val desc = tr("Picture %d", gridPos + 1)
-                            Surface(
-                                onClick = {
-                                    picks = (picked + panelIdx).joinToString(" ")
-                                    if (!right && env.speaker.audible) speak(quizPanel.cue)
-                                },
-                                modifier = Modifier.weight(1f).aspectRatio(1f).semantics { contentDescription = desc },
-                                enabled = pick == null,
-                                shape = RoundedCornerShape(18.dp),
-                                border = if (pick != null && right) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null,
-                            ) {
-                                Box {
-                                    Photo(env, candidate.image, Modifier.fillMaxSize(), null)
-                                    if (pick != null && (right || mine)) {
-                                        Surface(
-                                            Modifier.align(Alignment.TopEnd).padding(10.dp),
-                                            RoundedCornerShape(50),
-                                            if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-                                        ) {
-                                            Icon(
-                                                if (right) Icons.Filled.Check else Icons.Filled.Close,
-                                                tr(if (right) "Correct" else "Not this one"),
-                                                Modifier.padding(6.dp),
-                                            )
-                                        }
-                                    }
+                Looks(order, 1f) { gridPos, panelIdx ->
+                    val candidate = strip.panels[panelIdx]
+                    val right = panelIdx == quizPanel.index
+                    val mine = pick == panelIdx
+                    val desc = tr("Picture %d", gridPos + 1)
+                    Surface(
+                        onClick = {
+                            picks = (picked + panelIdx).joinToString(" ")
+                            if (!right && env.speaker.audible) speak(quizPanel.cue)
+                        },
+                        modifier = Modifier.weight(1f).aspectRatio(1f).semantics { contentDescription = desc },
+                        enabled = pick == null,
+                        shape = RoundedCornerShape(18.dp),
+                        border = if (pick != null && right) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null,
+                    ) {
+                        Box {
+                            Photo(env, candidate.image, Modifier.fillMaxSize(), null)
+                            if (pick != null && (right || mine)) {
+                                Surface(
+                                    Modifier.align(Alignment.TopEnd).padding(10.dp),
+                                    RoundedCornerShape(50),
+                                    if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
+                                ) {
+                                    Icon(
+                                        if (right) Icons.Filled.Check else Icons.Filled.Close,
+                                        tr(if (right) "Correct" else "Not this one"),
+                                        Modifier.padding(6.dp),
+                                    )
                                 }
                             }
                         }
-                        if (row.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
                 if (pick != null) Panel { Scripts(quizPanel.cue, s.settings, big = false, english = true) }

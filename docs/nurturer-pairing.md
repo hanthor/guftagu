@@ -109,7 +109,8 @@ Models are downloaded once on demand into `noBackupFilesDir/asr/` with SHA-256 v
 - **Switch to Learner mode:** 1-tap return to the learner experience.
 
 ### Learner library (`"Personal recordings"`)
-- Lives in `Library → Real voices` with an always-accessible **"Import a recording"** action (plus nurturer-received stories, and a subtle `"Pair with a nurturer"` entry inside `Practise with someone`).
+- Has a page of its own, **"Recordings and stories"**, a card on Today and a tile in the Library: record a story, sketch one, import a recording, pair, help someone learn, and everything kept so far. It says that all of it stays on the phone, and it's left out where the app can do none of this (the iPhone app, for now). `RecordingsScreen.kt`; on the web, `/recordings`.
+- Also lives in `Library → Real voices` with an always-accessible **"Import a recording"** action (plus nurturer-received stories, and a subtle `"Pair with a nurturer"` entry inside `Practise with someone`).
 - Both nurturer-sent stories (`source = "nurturer"`) and learner-imported recordings (`source = "import"`) are first-class `Clip`s (`private = true`), each showing its source/speaker label:
   - Opens in `ClipScreen`: listen unseen → build up piece by piece → tap where you got stuck → read along with word-time highlighting → long-press any word for `WordPage`.
   - Adds a **"Words in this story"** linked vocabulary section built from `ScriptLink` results and offers a direct 1-tap delete button (hiding crowd fault reporting).

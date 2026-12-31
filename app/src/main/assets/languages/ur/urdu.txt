@@ -2498,6 +2498,9 @@ Record or bring in a story | کہانی ریکارڈ کیجیے یا لے آئی
 Speak into the microphone, or choose a sound file | مائیک میں بولیے، یا آواز کی فائل چنیے | माइक में बोलिए, या आवाज़ की फ़ाइल चुनिए
 From phone to phone | ایک فون سے دوسرے فون تک | एक फ़ोन से दूसरे फ़ोन तक
 In the Android app, someone who speaks the language can pair their phone with yours and send you stories. This page can't do that yet. | اینڈرائڈ ایپ میں زبان بولنے والا کوئی شخص اپنا فون آپ کے فون سے جوڑ کر آپ کو کہانیاں بھیج سکتا ہے۔ اس صفحے پر یہ ابھی نہیں ہو سکتا۔ | एंड्रॉइड ऐप में भाषा बोलने वाला कोई व्यक्ति अपना फ़ोन आपके फ़ोन से जोड़कर आपको कहानियाँ भेज सकता है। इस पन्ने पर यह अभी नहीं हो सकता।
+Someone tells it, and this phone records it | کوئی سناتا ہے، اور یہ فون ریکارڈ کرتا ہے | कोई सुनाता है, और यह फ़ोन रिकॉर्ड करता है
+Pair two phones once, and stories go straight from one to the other. | دو فون ایک بار جوڑ لیجیے، پھر کہانیاں سیدھی ایک سے دوسرے تک پہنچتی ہیں۔ | दो फ़ोन एक बार जोड़ लीजिए, फिर कहानियाँ सीधी एक से दूसरे तक पहुँचती हैं।
+They send you stories from their own phone | وہ اپنے فون سے آپ کو کہانیاں بھیجتے ہیں | वे अपने फ़ोन से आपको कहानियाँ भेजते हैं
 Yours, and only here | آپ کی، اور صرف یہیں | आपकी, और सिर्फ़ यहीं
 Two phones | دو فون | दो फ़ोन
 Pair with a nurturer | مددگار سے جوڑیں | मददगार से जोड़ें

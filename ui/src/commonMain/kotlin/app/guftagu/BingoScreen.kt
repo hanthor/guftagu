@@ -105,9 +105,9 @@ import kotlin.random.Random
             } else {
                 // What was called before is said again in figures, so that whoever missed it learns it.
                 game.past.firstOrNull()?.let { Quiet(tr("The last one was %d", it)) }
-                game.cards.indices.chunked(2).forEach { pair ->
+                Look(1.5f) { game.cards.indices.chunked(2).forEach { pair ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { pair.forEach { i -> BingoCard(game, i, Modifier.weight(1f)) { n -> move("$i-$n") } }; if (pair.size == 1) Spacer(Modifier.weight(1f)) }
-                }
+                } }
             }
         }
     }
