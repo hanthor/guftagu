@@ -8,7 +8,7 @@ import math, sys
 from pathlib import Path
 
 from shapes import *
-import moves, packs
+import grammar, moves, packs
 P = {}
 def pic(name, back, *shapes): P[name] = (back, [(s if len(s) == 3 else (s[0], 0, s[1])) for s in shapes])
 
@@ -107,6 +107,7 @@ pic('si_sun_bright', SKY, (MINT, box(0, 64, 120, 16)), (GOLD, circ(60, 34, 16)),
 
 packs.add(pic)
 moves.add(pic)
+grammar.add(pic, P)
 
 def svg(name): b, s = P[name]; s = [(c[:6], w, d) for c, w, d in s]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':
