@@ -1,7 +1,8 @@
 """The pictures of "Hear it and do it" (commands.txt): one person doing each thing. draw.py writes them into art.txt with the rest."""
+from shapes import *
 
-def add(pic, circ, box, poly):
-    NAVY, TEAL, GOLD, CLAY, CREAM, ROSE, MINT, SKY, SAND, WHITE, DARK, SKIN, WOOD = '1F3A4D', '2F6B5E', 'E9B44C', 'C8553D', 'FBF1DD', 'E3A18F', 'BFD8CF', 'C9DDE6', 'EBD9B4', 'FFFFFF', '14293A', 'B27B54', '8A5A3C'
+def add(pic):
+    SKIN, WOOD = TAN, BROWN
     path = lambda *p: 'M' + 'L'.join(f'{x:g},{y:g}' for x, y in p)
     FLOOR = (SAND, box(0, 70, 120, 10))
 

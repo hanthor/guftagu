@@ -10,10 +10,9 @@ The guide lays out forty meetings, about 100 hours. In 1A (meetings 1–15) the 
 Everything in this phase rests on things that can be shown.
 - Must: a drawing of our own for every pointing item, plain enough to be told apart from the others in its pack.
 - Must: colours, sizes, numbers and positions are shown by changing or combining drawings, not by a separate drawing for each sentence.
-- Status: partial
+- Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Drawings.kt#fun picture, app/src/main/assets/languages/ur/drawings.txt, app/src/main/assets/languages/ur/art.txt, tools/art, core/src/commonTest/kotlin/app/guftagu/DrawingsTest.kt
-- Gap: Pictures can be put together, coloured and counted in words. More single drawings are needed: people, actions, the body, clothes and places come with the packs of P1-04.
 - Check: art >= 250
 - Source: Phase 1 guide, materials for meetings
 
@@ -46,11 +45,11 @@ Packs follow the subjects of meetings 1–15: people, animals, kitchen, home, ro
 - Must: at least twelve packs, in the order of the programme.
 - Must: at least 360 items across them, no more than 30 new in a pack.
 - Must: each pack brings back some items from the packs before.
-- Status: partial
+- Must: what people are doing is met in whole sentences, he and she and they apart.
+- Status: built
 - Owner: content
 - Needs: P1-01, P1-02
-- Have: app/src/main/assets/languages/ur/pointing.txt, docs/phase1-phase2-content.md
-- Gap: Seven packs with 44 pictures, all of them things. People, actions, body, family and clothes have none yet.
+- Have: app/src/main/assets/languages/ur/pointing.txt#doing, tools/art/packs.py, core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun order, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#peopleComeFirstAndPlacesLast, docs/phase1-phase2-content.md
 - Check: pointing_packs >= 12
 - Check: pointing_items >= 360
 - Audit: dirty_dozen

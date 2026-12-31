@@ -2745,7 +2745,7 @@ Play all | سب سنیے | सब सुनिए
 Listen, and point at each picture as you hear it. | سنیے، اور ہر تصویر سنتے ہی اس پر انگلی رکھیے۔ | सुनिए, और हर तस्वीर सुनते ही उस पर उँगली रखिए।
 The pictures you've learned by ear will be here. | جو تصویریں آپ سن کر پہچان لیں گے، وہ یہاں ملیں گی۔ | जो तस्वीरें आप सुनकर पहचान लेंगे, वे यहाँ मिलेंगी।
 Animals and the sky | جانور اور آسمان | जानवर और आसमान
-Six pictures to begin with | شروع کے لیے چھ تصویریں | शुरू के लिए छह तस्वीरें
+Four animals, the sun and the moon | چار جانور، سورج اور چاند | चार जानवर, सूरज और चाँद
 On the table | میز پر | मेज़ पर
 Things to eat, drink and eat with | کھانے پینے کی چیزیں اور برتن | खाने-पीने की चीज़ें और बर्तन
 In the room | کمرے میں | कमरे में
@@ -2758,6 +2758,59 @@ On the road | راستے میں | रास्ते में
 Ways to get about, and who comes along | آنے جانے کی سواریاں، اور ساتھ کون ہے | आने-जाने की सवारियाँ, और साथ कौन है
 Out in the open | کھلی جگہ میں | खुली जगह में
 Hills, water and weather | پہاڑ، پانی اور موسم | पहाड़, पानी और मौसम
+People | لوگ | लोग
+Who is who | کون کون ہے | कौन कौन है
+Animals near people | لوگوں کے آس پاس کے جانور | लोगों के आस-पास के जानवर
+In the street, the yard and the field | گلی، آنگن اور کھیت میں | गली, आँगन और खेत में
+Wild animals | جنگلی جانور | जंगली जानवर
+Big and small, on land and in the water | بڑے اور چھوٹے، زمین پر اور پانی میں | बड़े और छोटे, ज़मीन पर और पानी में
+In the kitchen | باورچی خانے میں | रसोई में
+Things to cook and eat with | پکانے اور کھانے کے برتن | पकाने और खाने के बर्तन
+More in the room | کمرے کی اور چیزیں | कमरे की और चीज़ें
+Things to sit on, sleep on and look at | بیٹھنے، سونے اور دیکھنے کی چیزیں | बैठने, सोने और देखने की चीज़ें
+Around the house | گھر کے آس پاس | घर के आस-पास
+From the roof to the garden | چھت سے باغ تک | छत से बाग़ तक
+Fruit | پھل | फल
+From the fruit seller's cart | پھل والے کے ٹھیلے سے | फल वाले के ठेले से
+From the vegetable seller's basket | سبزی والے کی ٹوکری سے | सब्ज़ी वाले की टोकरी से
+The face | چہرہ | चेहरा
+Eyes, ears and all the rest | آنکھ، کان اور باقی سب | आँख, कान और बाक़ी सब
+The body | جسم | शरीर
+From head to foot | سر سے پاؤں تک | सर से पाँव तक
+The family | گھر والے | घर वाले
+One household, from the grandparents down | ایک ہی گھر کے لوگ، دادا دادی سے بچوں تک | एक ही घर के लोग, दादा-दादी से बच्चों तक
+Tails, beaks and wings | دم، چونچ اور پر | दुम, चोंच और पर
+What animals have and we don't | جو جانوروں کے پاس ہے، ہمارے پاس نہیں | जो जानवरों के पास है, हमारे पास नहीं
+Things to eat | کھانے کی چیزیں | खाने की चीज़ें
+Salty, sweet, hot and cold | نمکین، میٹھا، گرم اور ٹھنڈا | नमकीन, मीठा, गरम और ठंडा
+Clothes | کپڑے | कपड़े
+Things to put on | پہننے کی چیزیں | पहनने की चीज़ें
+Rings, belts and buttons | انگوٹھی، بیلٹ اور بٹن | अँगूठी, बेल्ट और बटन
+Small things to wear and carry | پہننے اور ساتھ رکھنے کی چھوٹی چیزیں | पहनने और साथ रखने की छोटी चीज़ें
+Things to work with | کام کی چیزیں | काम की चीज़ें
+On the desk and in the toolbox | میز پر اور اوزاروں کے ڈبے میں | मेज़ पर और औज़ारों के डिब्बे में
+He eats, she eats | لڑکا کھاتا ہے، لڑکی کھاتی ہے | लड़का खाता है, लड़की खाती है
+Who is doing what, in whole sentences | کون کیا کر رہا ہے، پورے جملوں میں | कौन क्या कर रहा है, पूरे वाक्यों में
+Run, jump and fall | دوڑنا، کودنا اور گرنا | दौड़ना, कूदना और गिरना
+People on the move | چلتے پھرتے لوگ | चलते-फिरते लोग
+Cook, wash and write | پکانا، دھونا اور لکھنا | पकाना, धोना और लिखना
+What people do all day | لوگ دن بھر کیا کرتے ہیں | लोग दिन भर क्या करते हैं
+Open or shut, full or empty | کھلا یا بند، بھرا یا خالی | खुला या बंद, भरा या ख़ाली
+The same thing in two ways | ایک ہی چیز، دو حالتوں میں | एक ही चीज़, दो हालतों में
+Small creatures | چھوٹے جاندار | छोटे जीव
+Wings, legs and stings | پر، ٹانگیں اور ڈنک | पर, टाँगें और डंक
+Going shopping | خریداری | ख़रीदारी
+Money, scales and something to carry it in | پیسے، ترازو اور سامان رکھنے کی چیزیں | पैसे, तराज़ू और सामान रखने की चीज़ें
+More ways to go | آنے جانے کی اور سواریاں | आने-जाने की और सवारियाँ
+By land, by water and by air | زمین پر، پانی میں اور ہوا میں | ज़मीन पर, पानी में और हवा में
+Around town | شہر میں | शहर में
+Places to go and to meet | جانے اور ملنے کی جگہیں | जाने और मिलने की जगहें
+Land and sky | زمین اور آسمان | ज़मीन और आसमान
+From the stars to the stones | تاروں سے پتھروں تک | तारों से पत्थरों तक
+People at work | کام کرتے لوگ | काम करते लोग
+You can tell by what they hold | ہاتھ کی چیز سے پہچانیے | हाथ की चीज़ से पहचानिए
+Things to play with | کھیلنے کی چیزیں | खेलने की चीज़ें
+Games, music and presents | کھیل، موسیقی اور تحفے | खेल, संगीत और तोहफ़े
 
 Hear it and do it | سنیے اور کر کے دکھائیے | सुनिए और करके दिखाइए
 Stand, sit, open, close: a voice says it, and you do it. | اٹھنا، بیٹھنا، کھولنا، بند کرنا: آواز کہتی ہے، آپ کرتے ہیں۔ | उठना, बैठना, खोलना, बंद करना: आवाज़ कहती है, आप करते हैं।

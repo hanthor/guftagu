@@ -42,6 +42,8 @@ test('first words begin with two pictures, add one at a time, and join the pictu
 
   await p.goto(U + '/pointed'); await board(p).first().waitFor()
   assert.equal(await board(p).count(), 6)
+  const shape = await board(p).first().locator('img').evaluate(i => i.clientWidth / i.clientHeight)
+  assert.ok(Math.abs(shape - 1.5) < .02, `a drawing's sides are cut off: ${shape}`)
   assert.equal(await p.getByText('बिल्ली').count(), 0, 'no words until asked for')
   await p.getByRole('button', { name: 'Show the words' }).click()
   await p.getByText('बिल्ली').first().waitFor()
