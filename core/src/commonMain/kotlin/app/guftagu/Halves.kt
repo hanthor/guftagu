@@ -31,6 +31,8 @@ class Halves(text: String, private val boards: List<Board>) {
     private val rows = text.lines().filter { it.isNotBlank() && !it.startsWith("//") }.groupBy({ it[0] }, { Content.cells(it.drop(1)) })
     private fun of(mark: Char) = rows[mark].orEmpty()
     private fun line(c: List<String>, from: Int) = Line(c[from], c[from + 1], c[from + 2], c[from + 3])
+    /** What each game asks of the one who tells, and of the one who asks. */
+    val cues = of('?').associate { c -> c[0] to (line(c, 1) to line(c, 5)) }
     /** Each colour as it is said of a masculine and of a feminine thing. */
     private val colours = of('*').associate { c -> c[0] to (Line(c[1], c[2], c[3], c[0]) to Line(c[4], c[5], c[6], c[0])) }
     private val things = of('+').map { c -> Thing(c[0], c[1], gender(c[2]), c[3].split(' ').onEach { require(it in colours) { "no colour called $it" } }, line(c, 4)) }

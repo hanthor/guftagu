@@ -196,9 +196,10 @@ Speaking has a purpose when the other person can't see what you see.
 ### P1-18 · Draw it, place it, fix it
 More games with a hidden half: copy a drawing from a description, put furniture where you're told, find what's different.
 - Must: three more games on the same foundations, with a room or town to arrange and two pictures that differ.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-07, P1-17
+- Have: app/src/main/assets/languages/ur/halves.txt, core/src/commonMain/kotlin/app/guftagu/Halves.kt#class Halves, core/src/commonTest/kotlin/app/guftagu/HalvesTest.kt#twoPicturesDifferInThreePlaces, ui/src/commonMain/kotlin/app/guftagu/HalvesScreen.kt, web/src/partner.js, web/test/halves.test.mjs
 - Source: Phase 1 guide, meetings 20, 25 and 26
 
 ### P1-19 · Everyday situations in pictures

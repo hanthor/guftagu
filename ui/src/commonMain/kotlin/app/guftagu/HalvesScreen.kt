@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 private const val WIDE = Art.WIDTH / Art.HEIGHT
@@ -65,7 +66,7 @@ private const val WIDE = Art.WIDTH / Art.HEIGHT
                 Head("The drawing", WHOLE); Passing(remember(board) { board.drawing(role, drawings, whole = true) }, Modifier.fillMaxWidth().aspectRatio(WIDE).clip(RoundedCornerShape(16.dp)))
                 if (drawn.strokes.isNotEmpty()) { Head("Your drawing", MADE); Sheet(drawn, whole = false, open = false) }
             } else {
-                Look(WIDE) { Sheet(drawn, whole = false, open = true) }
+                Look(WIDE) { Box(Modifier.testTag("sheet")) { Sheet(drawn, whole = false, open = true) } }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton({ keep(drawn.strokes.dropLast(1)) }, Modifier.weight(1f), enabled = drawn.strokes.isNotEmpty()) { Text(tr("Undo")) }
                     OutlinedButton({ keep(emptyList()) }, Modifier.weight(1f), enabled = drawn.strokes.isNotEmpty()) { Text(tr("Clear")) }

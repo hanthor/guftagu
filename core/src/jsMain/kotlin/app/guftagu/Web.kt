@@ -716,11 +716,32 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 
     // ---- Stateless Barrier information-gap games (/partner).
     fun barrierGames(): Array<Any?> = BarrierKind.entries.data { k ->
-        json("wire" to k.wire, "title" to tongue.say(k.title), "sub" to tongue.say(k.sub), "done" to ("barrier:${k.wire}" in store.finished))
+        json("wire" to k.wire, "title" to tongue.say(k.title), "sub" to tongue.say(k.sub), "scene" to k.scene, "done" to ("barrier:${k.wire}" in store.finished))
+    }
+    private var halfArt: Drawings? = null
+    fun hasHalves() = halfArt != null
+    /** What the games with things to arrange, draw or tell apart take: places.txt, halves.txt, and what [halfDrawings] cut out for them. */
+    fun loadHalves(places: String, text: String, art: String) { content.halves(places, text); halfArt = Drawings(art) }
+    /** Picks written as "0:under_table", with spaces between. */
+    private fun picks(s: String) = s.split(' ').filter { ':' in it }.associate { it.substringBefore(':').toInt() to it.substringAfter(':') }
+    /** The pictures of such a game and what can be done with them, or null for the others. "whole" is how it should be, and "across" what the other side sees. */
+    private fun half(b: BarrierBoard, r: BarrierRole): dynamic {
+        val art = halfArt ?: return null; if (!b.kind.scene) return null; val scene = b.scene
+        fun other() = when (r) { BarrierRole.PEER_A -> BarrierRole.PEER_B; BarrierRole.PEER_B -> BarrierRole.PEER_A; BarrierRole.HELPER -> BarrierRole.LEARNER; BarrierRole.LEARNER -> BarrierRole.HELPER }
+        return json("spots" to (scene?.board?.places.orEmpty()).data { json("id" to it.id, "x" to it.spot.x, "y" to it.spot.y) },
+            "things" to (if (b.kind == BarrierKind.PLACE) b.slots.filter { b.asksSlot(r, it.index) } else emptyList()).data { json("slot" to it.index, "svg" to art.picture(b.thing(it.index).drawn).svg()) },
+            "standing" to { p: String -> b.standing(r, picks(p)).keys.map { it.id }.toTypedArray() },
+            "svg" to { p: String, which: String -> (if (scene == null) b.drawing(if (which == "across") other() else r, art, whole = which == "whole") else scene.board.picture(art, if (which == "across") scene.across(r) else b.standing(r, picks(p), whole = which == "whole"))).svg() },
+            "mark" to { p: String, id: String -> b.mark(picks(p), id)?.let { (slot, at) -> json("slot" to slot, "at" to at) } },
+            "right" to { p: String -> b.right(r, picks(p)) },
+            "facts" to b.facts(r).data { json("label" to it.label.data(), "line" to it.line.data()) },
+            "both" to { id: String -> scene?.let { x -> x.board.places.find { it.id == id }?.let { site -> arrayOf<dynamic>(x.line(x.of(r), site).data(), x.line(x.across(r), site).data()) } } })
     }
     fun barrierDecode(hash: String): dynamic = Barrier.decodeHash(hash)?.let {
         json("game" to it.game.wire, "seed" to it.seed, "role" to it.role.wire, "script" to it.script, "byEar" to it.byEar, "round" to it.round)
     }
+    /** Whether the game in an address needs [loadHalves]. */
+    fun barrierScene(hash: String) = Barrier.decodeHash(hash)?.game?.scene == true
     fun barrierEncode(kindWire: String, seed: Int, roleWire: String, script: String, byEar: Boolean, round: Int): String {
         val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
         val r = BarrierRole.of(roleWire) ?: BarrierRole.HELPER
@@ -729,8 +750,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun barrierBoard(kindWire: String, seed: Int, round: Int, roleWire: String): dynamic {
         val k = BarrierKind.of(kindWire) ?: BarrierKind.GRID16
         val r = BarrierRole.of(roleWire) ?: BarrierRole.LEARNER
-        val b = Barrier.build(k, seed, round)
+        val b = Barrier.build(k, seed, round, content.halves)
         return json(
+            "half" to half(b, r),
             "kind" to b.kind.wire,
             "title" to tongue.say(b.kind.title),
             "seed" to b.seed,
@@ -836,6 +858,9 @@ fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) ->
 /** For building the web version: only the drawings that the boards in [places] are made of. */
 @JsExport
 fun boardDrawings(places: String, art: String, more: String) = Drawings.only(Board.readAll(places).flatMap { it.drawn }.toSet(), art, more)
+/** The same for the games with a hidden half, which use some of those boards. */
+@JsExport
+fun halfDrawings(places: String, halves: String, art: String, more: String) = Board.readAll(places).let { b -> Drawings.only(b.flatMap { it.drawn }.toSet() + Halves(halves, b).drawn, art, more) }
 /** For building the web version: the app's drawings as SVG pictures, by name. */
 @JsExport
 fun drawings(art: String, more: String): dynamic = json(*Art(art, more).pictures.map { (name, p) -> name to p.svg() }.toTypedArray())

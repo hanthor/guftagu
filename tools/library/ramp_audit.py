@@ -109,8 +109,8 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
         'status': 'built',
-        'built_in': 'Barrier.kt (grid16, bazaar, train; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
-        'gap_note': 'Future expansion: add Town/Room placement and Spot-the-Difference visual boards.',
+        'built_in': 'Barrier.kt (grid16, bazaar, train), Halves.kt and halves.txt (place, draw, differ; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
+        'gap_note': 'Drawings and boards are generated; none of the six games has been tried by a real pair yet.',
     },
     {
         'id': 'constrained_talk_scenes',
@@ -1064,7 +1064,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'halves.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):

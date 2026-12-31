@@ -163,24 +163,22 @@ object Barrier {
         val badge = CheckBadge(round + 1, badgePair.first, badgePair.second)
 
         require(!kind.scene || halves.ready) { "${kind.wire} needs halves.txt" }
+        val cues = if (kind.scene) halves.cues.getValue(kind.wire) else Line("", "", "", "") to Line("", "", "", "")
         return when (kind) {
             BarrierKind.PLACE -> {
                 val scene = halves.arranged(eff, rng); val choices = scene.board.places.map { it.id to it.line }
                 BarrierBoard(kind, seed, round, badge, emptyList(), scene.mine.entries.mapIndexed { i, (p, t) -> BarrierSlot(i, t.line, null, p.id, p.line, scene.board.put(t, p), choices) },
-                    helperCue = Line("ساتھی کو بتائیے کہ کون سی چیز کہاں جائے گی۔ اسکرین مت دکھائیے۔", "साथी को बताइए कि कौन-सी चीज़ कहाँ जाएगी। स्क्रीन मत दिखाइए।", "saathi ko bataaiye ki kaun si cheez kahaan jaayegi. screen mat dikhaaiye.", "Tell your partner what goes where. Don't show your screen."),
-                    learnerCue = Line("پوچھیے کہ کون سی چیز کہاں جائے گی۔", "पूछिए कि कौन-सी चीज़ कहाँ जाएगी।", "poochhiye ki kaun si cheez kahaan jaayegi.", "Ask what goes where."), scene = scene)
+                    cues.first, cues.second, scene = scene)
             }
             BarrierKind.DRAW -> {
                 val sheet = halves.sheet(rng)
                 BarrierBoard(kind, seed, round, badge, emptyList(), sheet.mapIndexed { i, p -> BarrierSlot(i, p.name, null, "1", p.line, p.line, emptyList()) },
-                    helperCue = Line("بتائیے کہ تصویر میں کیا کہاں ہے، تاکہ ساتھی اسے بنا سکیں۔ پھر ان کی تصویر دیکھیے اور بتائیے کہ کیا بدلنا ہے۔", "बताइए कि तस्वीर में क्या कहाँ है, ताकि साथी उसे बना सकें। फिर उनकी तस्वीर देखिए और बताइए कि क्या बदलना है।", "bataaiye ki tasveer mein kya kahaan hai, taaki saathi use bana saken. phir unki tasveer dekhiye aur bataaiye ki kya badalna hai.", "Say what is where in the drawing, so that your partner can draw it. Then look at theirs, and say what to change."),
-                    learnerCue = Line("پوچھیے کہ تصویر میں کیا کہاں ہے، اور اسے بنائیے۔", "पूछिए कि तस्वीर में क्या कहाँ है, और उसे बनाइए।", "poochhiye ki tasveer mein kya kahaan hai, aur use banaaiye.", "Ask what is where in the drawing, and draw it."), sheet = sheet)
+                    cues.first, cues.second, sheet = sheet)
             }
             BarrierKind.DIFFER -> {
                 val scene = halves.differing(eff, rng); val b = scene.board
                 BarrierBoard(kind, seed, round, badge, emptyList(), b.places.filter { scene.mine[it] != scene.theirs[it] }.mapIndexed { i, p -> BarrierSlot(i, p.line, null, p.id, p.line, scene.line(scene.mine, p), b.places.map { it.id to it.line }) },
-                    helperCue = Line("ہماری تصویروں میں تین فرق ہیں۔ اپنی تصویر کے بارے میں بتائیے، اور ساتھی فرق ڈھونڈیں گے۔", "हमारी तस्वीरों में तीन फ़र्क़ हैं। अपनी तस्वीर के बारे में बताइए, और साथी फ़र्क़ ढूँढेंगे।", "hamaari tasveeron mein teen farq hain. apni tasveer ke baare mein bataaiye, aur saathi farq dhoondhenge.", "Our pictures differ in three places. Tell your partner about yours, and they find the differences."),
-                    learnerCue = Line("پوچھیے کہ ان کی تصویر میں کیا کہاں ہے، اور تین فرق ڈھونڈیے۔", "पूछिए कि उनकी तस्वीर में क्या कहाँ है, और तीन फ़र्क़ ढूँढिए।", "poochhiye ki unki tasveer mein kya kahaan hai, aur teen farq dhoondhiye.", "Ask what is where in their picture, and find three differences."), scene = scene)
+                    cues.first, cues.second, scene = scene)
             }
             BarrierKind.GRID16 -> {
                 val deck = Together.THINGS.shuffled(rng).take(16)

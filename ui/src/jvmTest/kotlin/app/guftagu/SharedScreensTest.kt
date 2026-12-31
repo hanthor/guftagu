@@ -157,6 +157,39 @@ class SharedScreensTest {
         onNodeWithText("Not yet").performClick(); onNodeWithText("Next").performClick(); onNodeWithText("They got it right").performClick()
     }
 
+    /** The page of a game with a hidden half, on one phone. The seed is chosen by the page, so the tests go by what it shows. */
+    private fun ComposeUiTest.game(title: String) { setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp).testTag("screen")) { Surface { BarrierScreen(env) } } } } }; tap(title) }
+    private fun ComposeUiTest.here(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+    private fun ComposeUiTest.keep(name: String) = ImageIO.write(onNodeWithTag("screen").captureToImage().toAwtImage(), "png", File("build/screens/half-$name.png").apply { parentFile.mkdirs() })
+    private fun ComposeUiTest.press(label: String) { onNodeWithContentDescription(label).run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
+
+    @Test fun `four things are put where the other half says`() = runComposeUiTest {
+        game("What goes where"); tap("Helper's half")
+        // Which things and places these are is on the helper's half of the same phone.
+        val lines = content.boards.flatMap { b -> b.things.flatMapIndexed { n, t -> b.places.mapIndexed { m, p -> Triple(b, t to n, p to m) } } }.filter { (b, t, p) -> onAllNodesWithText(b.put(t.first, p.first).read(if (env.settings.hindiFirst) "hi" else "ur")).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(4, lines.size); keep("place-helper"); tap("Learner's half"); assertTrue(here("Tap the thing, then its place"))
+        val board = lines[0].first; val order = lines.map { it.second.first }
+        // The tray has them in an order of its own, so each is tried until all four are right.
+        lines.forEachIndexed { n, (_, _, p) -> press("Picture ${n + 1}"); press("Place ${p.second + 1}") }
+        keep("place"); tap("Check together"); assertTrue(here("You matched")); keep("place-end"); assertTrue("barrier:place" in env.store.finished); assertEquals(4, order.toSet().size); assertTrue(board in content.boards)
+    }
+
+    @Test fun `places that differ are marked, and both pictures are shown at the end`() = runComposeUiTest {
+        game("Find the three differences"); onNodeWithText("Check together").assertIsNotEnabled()
+        press("Place 1"); press("Place 2"); press("Place 3"); press("Place 4"); onNodeWithContentDescription("Place 3").assertIsSelected(); onNodeWithContentDescription("Place 4").assertIsNotSelected()
+        press("Place 1"); press("Place 4"); onNodeWithContentDescription("Place 4").assertIsSelected(); keep("differ")
+        tap("Check together"); assertTrue(here("of 3")); assertTrue(here("Your partner's picture")); keep("differ-end"); assertTrue("barrier:differ" in env.store.finished)
+    }
+
+    @Test fun `a drawing is seen by the one who describes it, and compared at the end`() = runComposeUiTest {
+        game("Draw what you hear"); onNodeWithText("Undo").assertIsNotEnabled()
+        val sheet = onNodeWithTag("sheet"); sheet.performScrollTo(); sheet.performTouchInput { swipe(percentOffset(.2f, .3f), percentOffset(.4f, .6f), 200) }; waitForIdle(); onNodeWithText("Undo").assertIsEnabled(); keep("draw")
+        val script = if (env.settings.hindiFirst) "hi" else "ur"
+        tap("Helper's half"); assertTrue(here(Line("ساتھی نے اب تک یہ بنایا ہے", "साथी ने अब तक यह बनाया है", "", "").read(script))); keep("draw-helper"); tap("Learner's half"); onNodeWithText("Undo").assertIsEnabled()
+        tap("Check together"); assertTrue(here("You matched 0 of 4")); onAllNodes(hasClickAction() and hasText(if (script == "hi") "है" else "ہ", substring = true)).onLast().run { performScrollTo(); performClick() }; waitForIdle()
+        assertTrue(here("You matched 1 of 4")); keep("draw-end"); assertTrue("barrier:draw" in env.store.finished)
+    }
+
     @Test fun `yes or no waits until some pictures are known`() = runComposeUiTest {
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { YesNoScreen(env) { opened += it } } } } }
         // Only pictures from the packs that are done.
