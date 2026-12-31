@@ -395,6 +395,7 @@ class IrohTransport(
         val dur = offer.seconds.coerceAtLeast(1f)
         if (offer.saveToLibrary) {
             val newWord = NewWords.sent(offer.sessionId, offer.stepId, offer.panelPath)
+            val retold = Retellings.sent(offer.sessionId, offer.stepId, offer.panelPath)
             val savedStory = PrivateStory(
                 id = safeId,
                 title = cleanTitle,
@@ -405,7 +406,7 @@ class IrohTransport(
                 seconds = dur,
                 createdAt = System.currentTimeMillis(),
                 script = offer.script,
-                segments = if (newWord != null) emptyList() else listOf(
+                segments = if (newWord != null || retold != null) emptyList() else listOf(
                     StoryDraftSegment(
                         start = 0f,
                         end = dur,
@@ -417,6 +418,7 @@ class IrohTransport(
                 sent = true,
                 sha256 = sha,
                 newWord = newWord,
+                retold = retold,
             )
             main.post { onStoryReceived(savedStory) }
         }

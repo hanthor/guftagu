@@ -149,7 +149,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }
 
-    if (step == null) { Page("Practise with someone", env, bottom = { Primary("Finish", onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth()) { Text(tr("Another round")) } }) {
+    if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty()) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
         if (marks.isNotEmpty()) {
@@ -157,14 +157,27 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             Panel {
                 Quiet("Your helper says each new word in a sentence, and you'll hear them all again.")
                 val title = tr("New word from a picture story"); val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your helper") }
-                RecordNewWords(env, marks, reads, recorded.associate { it.newWord!!.number to it.toClip() }, wording, { wording = it }) { n, imp ->
+                RecordNewWords(env, marks, reads, recorded.associate { it.newWord!!.number to it.toClip() }, wording, { wording = it }, busy = wording < 0) { n, imp ->
                     env.privateLibrary.saveStory(PrivateStory(NewWords.id(session, n), "$title · $n", speaker, StorySource.NURTURER, imp.stagedPath, imp.ext, imp.seconds, now(), reads, emptyList(), newWord = NewWord(session, n, marks[n - 1])))
                 }
                 if (recorded.isNotEmpty() && !env.storyRecorder.recording) Primary("Hear them and find the picture") { open("${NewWords.PAGE}:$session") }
             }
         }
-        if (noteKey.isNotEmpty()) Panel { HelperVoiceNote(env, noteKey, hasNote) { hasNote = it } }
-        if (wording == 0 && (env.storyRecorder.available || savedRecapId != null)) Panel {
+        // The whole story in the past, three times, once it's finished. That is its recap too.
+        val isStory = tale.isNotEmpty() && !isStrip
+        val told = Retellings.of(env.privateLibrary.stories, session)
+        if (isStory && (env.storyRecorder.available || told.isNotEmpty())) Panel {
+            val pages = remember(tale) { Together.story(tale).pages }
+            Quiet("Your helper tells the whole story three times, as something that happened. Then it's your turn.")
+            val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your helper") }
+            val name = tr(RETOLD); val names = Way.entries.associateWith { "$name · " + tr(it.label) }
+            RecordRetelling(env, pages, reads, told.associate { it.retold!!.way to it.toClip() }, Way.entries.getOrNull(-wording - 1), { wording = if (it == null) 0 else -it.ordinal - 1 }, busy = wording > 0) { way, turns, imp ->
+                env.privateLibrary.saveStory(PrivateStory(Retellings.id(session, way), names.getValue(way), speaker, StorySource.NURTURER, imp.stagedPath, imp.ext, imp.seconds, now(), reads, emptyList(), retold = Retold(session, pages.first(), way, turns)))
+            }
+            if (told.isNotEmpty() && !env.storyRecorder.recording) Primary("Hear the story, then tell it") { open("${Retellings.PAGE}:$session") }
+        }
+        if (noteKey.isNotEmpty() && wording == 0) Panel { HelperVoiceNote(env, noteKey, hasNote) { hasNote = it } }
+        if (!isStory && wording == 0 && (env.storyRecorder.available || savedRecapId != null)) Panel {
             val recapLabel = when {
                 isStrip -> Together.STRIPS.find { it.id == stripId }?.let { tr(it.title) } ?: tr("Session recap")
                 tale.isNotEmpty() -> env.content.books.find { it.id == tale }?.title
