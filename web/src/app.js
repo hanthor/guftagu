@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|swaps|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -274,6 +274,7 @@ const PARTS = {
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')], ['/swaps', k('Be me for a while'), k('Hear what you could say, then say it yourself')],
+    ['/cinema', k('Watch a film together'), k('Films and serials, one scene at a time')],
     ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')], ['/race', k('Who finds it first?'), k('Two players, the same pictures, and one voice')], ['/alone', k('Learning on your own'), k('What takes the place of a helper at your level')]]],
 }
 function part(id) {
@@ -610,7 +611,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, load: { pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, alone: loadAlone, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames()]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), words: pointWords, load: { pictures: loadPictures, week: loadWeek, sittings: loadSittings, frames: loadFrames, films: loadFilms, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, alone: loadAlone, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames()]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -618,7 +619,7 @@ async function mine(name) {
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null, weekLoading = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 /** What core/src/texts holds: for helper sessions, and for the forms. */
-const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadAlone = () => holds('alone')
+const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames'), loadFilms = () => holds('films'), loadAlone = () => holds('alone')
 /** Opens a page for a learner and a helper once its texts are here. */
 async function sitting(title, back, open) { const mine = here(); try { await loadSittings() } catch { return mine === here() && pointAgain(title, back, () => sitting(title, back, open)) } if (mine === here()) return open() }
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
@@ -2676,7 +2677,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return meeting()
