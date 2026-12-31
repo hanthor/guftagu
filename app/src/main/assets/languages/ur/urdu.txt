@@ -4838,6 +4838,20 @@ Enough for now | ابھی اتنا کافی ہے | अभी इतना का
 Go on with the review | دہرائی جاری رکھیے | दोहराई जारी रखिए
 Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
 Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
+# the way through a level
+The same pictures, and how the story sounds once it is over. | وہی تصویریں، اور کہانی جب ہو چکی ہو تو کیسے سنائی جاتی ہے۔ | वही तस्वीरें, और कहानी जब हो चुकी हो तो कैसे सुनाई जाती है।
+Hear them again after the story, one at a time. | کہانی کے بعد انھیں ایک ایک کر کے پھر سنیے۔ | कहानी के बाद उन्हें एक-एक करके फिर सुनिए।
+See the activities | سرگرمیاں دیکھیے | गतिविधियाँ देखिए
+A tick means you've done enough of something to go on. There's more of each, and any order is fine. | نشان کا مطلب ہے کہ آگے بڑھنے کے لیے اتنا کافی ہے۔ ہر چیز میں اور بھی بہت کچھ ہے، اور ترتیب آپ کی مرضی ہے۔ | निशान का मतलब है कि आगे बढ़ने के लिए इतना काफ़ी है। हर चीज़ में और भी बहुत कुछ है, और क्रम आपकी मर्ज़ी है।
+You've done what's here to do alone. | جو کچھ یہاں اکیلے کرنے کا تھا، وہ آپ کر چکے ہیں۔ | जो कुछ यहाँ अकेले करने का था, वह आप कर चुके हैं।
+Move on when you like, or stay. Everything here stays open. | جب جی چاہے آگے بڑھیے، یا یہیں رہیے۔ یہاں کی ہر چیز کھلی رہے گی۔ | जब जी चाहे आगे बढ़िए, या यहीं रहिए। यहाँ की हर चीज़ खुली रहेगी।
+Only if you'd like to | صرف اگر جی چاہے | सिर्फ़ अगर जी चाहे
+Other levels | دوسرے مرحلے | दूसरे चरण
+Short recordings of real people | اصل لوگوں کی چھوٹی چھوٹی ریکارڈنگز | असली लोगों की छोटी-छोटी रिकॉर्डिंग
+People talking about their lives and work | لوگ اپنی زندگی اور کام کے بارے میں بتاتے ہیں | लोग अपनी ज़िंदगी और काम के बारे में बताते हैं
+People talking to each other, not to you | لوگ آپس میں بات کرتے ہیں، آپ سے نہیں | लोग आपस में बात करते हैं, आपसे नहीं
+Arrange, draw, find what differs | سجائیے، بنائیے، فرق ڈھونڈیے | सजाइए, बनाइए, फ़र्क़ ढूँढिए
+Three more games in which each of you has half | تین اور کھیل جن میں آدھی بات آپ کے پاس ہے، آدھی دوسرے کے پاس | तीन और खेल जिनमें आधी बात आपके पास है, आधी दूसरे के पास
 
 # Films and serials, scene by scene with a helper.
 Watch a film together | ساتھ مل کر فلم دیکھیے | साथ मिलकर फ़िल्म देखिए
