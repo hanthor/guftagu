@@ -47,17 +47,18 @@ private const val TITLE = "Days, the clock and the weather"
         val said = (if (face == Face.WEEK) tr(c.label) else if (face == Face.YEAR && !env.settings.urduOnly) c.name else c.label) + if (c.today) ", " + tr("Today") else ""
         if (c.label.isEmpty()) Spacer(Modifier.weight(1f)) else Surface(
             { tap(c.id) }, Modifier.weight(1f).heightIn(min = 52.dp).semantics { contentDescription = said }, enabled = on, shape = RoundedCornerShape(12.dp),
-            color = if (c.today) colours.primaryContainer else if (on) colours.surfaceContainerHigh else colours.surface,
+            color = if (c.today && (on || active.isEmpty())) colours.primaryContainer else if (on) colours.surfaceContainerHigh else colours.surface,
             border = if (mark) BorderStroke(3.dp, colours.secondary) else if (c.today) BorderStroke(2.dp, colours.primary) else if (on) BorderStroke(1.dp, colours.outline) else null,
-        ) {
+        ) { Box(contentAlignment = Alignment.Center) {
             Column(Modifier.padding(vertical = 6.dp), Arrangement.Center, Alignment.CenterHorizontally) {
                 Text(if (face == Face.WEEK) tr(c.label) else c.label, color = if (on || c.today) colours.onSurface else colours.onSurfaceVariant.copy(alpha = .6f), fontWeight = if (on) FontWeight.Bold else null, maxLines = 1, softWrap = false,
                     style = if (face == Face.WEEK) MaterialTheme.typography.labelLarge else MaterialTheme.typography.titleMedium)
                 // Someone who has no English on the screen goes by the number of the month.
                 if (face == Face.YEAR && !env.settings.urduOnly) Text(c.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, softWrap = false)
-                if (mark) Icon(Icons.Filled.Check, null, Modifier.size(16.dp), colours.secondary)
             }
-        }
+            // Over the corner, so that nothing moves when it comes.
+            if (mark) Icon(Icons.Filled.Check, null, Modifier.align(Alignment.TopEnd).padding(3.dp).size(14.dp), colours.secondary)
+        } }
     } } }
 }
 

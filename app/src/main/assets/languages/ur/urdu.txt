@@ -4900,6 +4900,7 @@ The months of the year | سال کے مہینے | साल के महीन�
 January to December | جنوری سے دسمبر تک | जनवरी से दिसंबर तक
 Dates | تاریخیں | तारीख़ें
 This month, on a calendar | یہ مہینہ، کیلنڈر پر | यह महीना, कैलेंडर पर
+Calendar | کیلنڈر | कैलेंडर
 Seven in the morning, seven in the evening | صبح کے سات، شام کے سات | सुबह के सात, शाम के सात
 The hour, and the part of the day it's in | گھنٹہ، اور دن کا کون سا حصہ | घंटा, और दिन का कौन-सा हिस्सा
 To the minute | منٹ منٹ کا حساب | मिनट-मिनट का हिसाब

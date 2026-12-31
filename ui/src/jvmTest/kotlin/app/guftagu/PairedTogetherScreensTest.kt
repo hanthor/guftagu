@@ -209,6 +209,9 @@ class PairedTogetherScreensTest {
         // Switch view to Learner phone: helper prompt MUST NOT appear
         showRole = "learner"
         ui.waitForIdle()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
         ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         ui.onNodeWithText(lStep.helper.hi).assertDoesNotExist()
@@ -272,6 +275,9 @@ class PairedTogetherScreensTest {
 
         // Learner sees beamed clip and promotes it to Personal recordings with 1 tap
         showRole = "learner"
+        ui.waitForIdle()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
@@ -364,6 +370,9 @@ class PairedTogetherScreensTest {
 
         // Learner taps the right picture -> nurturer sees सही तस्वीर
         showRole = "learner"
+        ui.waitForIdle()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()

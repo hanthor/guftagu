@@ -43,19 +43,21 @@ class SmallTalkScreensTest {
     }
     private fun go(route: String) { asked = route; ui.waitForIdle() }
     private fun tap(text: String) { ui.onAllNodes(hasText(text) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle() }
+    /** Past the date, the time and the weather, which a session at this level opens with. */
+    private fun begin() { tap("Start"); assertTrue(shows("What's it like outside?")); tap("Next") }
     private fun shows(text: String) = ui.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun shot(name: String) = System.getProperty("shots")?.let { dir -> File(dir).mkdirs()
         val w = (size.first * .75f).toInt(); val h = (size.second * .75f).toInt()
         javax.imageio.ImageIO.write(ui.onRoot().captureToImage().toAwtImage().let { it.getSubimage(0, 0, minOf(w, it.width), minOf(h, it.height)) }, "png", File(dir, "small-$name.png")) }
 
     @Test fun aNoteIsMadeAndAskedAboutAnotherDay() {
-        mount(); go(TOGETHER); assertFalse(shows("What you've learned about people")); tap("Start")
+        mount(); go(TOGETHER); assertFalse(shows("What you've learned about people")); begin()
         assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?")); assertFalse(shows("Do you like tea or coffee better?")); tap("What did they ask?"); assertTrue(shows("Do you like tea or coffee better?")); shot("ask")
         tap("Another question"); assertTrue(shows("आपका पसंदीदा रंग कौन सा है?")); ui.onNodeWithTag("smallnote").performTextInput("green, like her door"); tap("Next")
         assertTrue(shows("क्या वे समझ गए?"), "nothing to look back at yet, so the session goes on"); assertEquals(listOf(Learned("colour", 100, "green, like her door")), notes.all); assertEquals(notes.all, SmallNotes(saved).all)
         assertFalse("her door" in store.export())
 
-        today = 101; go(""); go(TOGETHER); assertTrue(shows("Notes so far: 1")); tap("Start"); assertTrue(shows("आपको कौन सा फल सबसे ज़्यादा पसंद है?"), "neither of the two used before"); tap("Next")
+        today = 101; go(""); go(TOGETHER); assertTrue(shows("Notes so far: 1")); begin(); assertTrue(shows("आपको कौन सा फल सबसे ज़्यादा पसंद है?"), "neither of the two used before"); tap("Next")
         assertTrue(shows("जवाब क्या मिला था")); assertFalse(shows("green, like her door"), "first they try to remember"); shot("again"); tap("Show my note"); assertTrue(shows("green, like her door")); tap("Next")
         assertTrue(shows("क्या वे समझ गए?")); assertEquals(1, notes.all.single().asked)
 
@@ -64,7 +66,7 @@ class SmallTalkScreensTest {
 
     @OptIn(ExperimentalTestApi::class)
     @Test fun aDrawingWillDoAndLeavingLosesNothing() {
-        size = 1280 to 800; mount(); go(TOGETHER); tap("Start"); tap("Draw it"); shot("tablet")
+        size = 1280 to 800; mount(); go(TOGETHER); begin(); tap("Draw it"); shot("tablet")
         val note = ui.onNodeWithTag("smallnote").fetchSemanticsNode().boundsInRoot; assertTrue(note.left > 300, "the drawing has the other side: $note")
         ui.onRoot().performMouseInput { moveTo(androidx.compose.ui.geometry.Offset(note.left / 2, 300f)); press(); moveBy(androidx.compose.ui.geometry.Offset(40f, 30f)); moveBy(androidx.compose.ui.geometry.Offset(40f, -30f)); release() }; ui.waitForIdle(); shot("drawn")
         go(""); assertEquals("tea", notes.all.single().ask); assertTrue(notes.all.single().drawing.isNotEmpty()); assertNotEquals("tea", SmallTalk.next(store))
@@ -81,7 +83,7 @@ class SmallTalkScreensTest {
         fun arrive() { sent.forEach { f -> helper.liveSession = PairedSession.apply(helper.liveSession!!, f) }; sent.clear() }
         var role by mutableStateOf("learner")
         ui.setContent { CompositionLocalProvider(LocalTongue provides Tongue(language.words, false, false, true)) { GuftaguTheme(fonts, false) { key(role) { PairedTogetherScreen(if (role == "learner") learner else helper, role) {} } } } }
-        ui.waitForIdle(); ui.mainClock.advanceTimeBy(500); ui.waitForIdle(); assertFalse(shows("पूछिए"), "the helper's part is on the other phone")
+        ui.waitForIdle(); ui.mainClock.advanceTimeBy(500); ui.waitForIdle(); assertFalse(shows("पूछिए"), "the helper's part is on the other phone"); assertNotNull(When.Opening.of((sent.single() as PairProtocol.ControlFrame.SmallAsk).ask)); tap("Next"); sent.removeAt(0)
         ui.onNodeWithTag("smallnote").performTextInput("only green tea"); assertEquals("tea", (sent.single() as PairProtocol.ControlFrame.SmallAsk).ask); arrive()
         tap("Next"); assertEquals("only green tea", notes.all.single().note); assertFalse(sent.any { "green" in PairProtocol.encodeFrame(it).toString() })
         role = "nurturer"; ui.waitForIdle(); assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?")); assertFalse(shows("green"))

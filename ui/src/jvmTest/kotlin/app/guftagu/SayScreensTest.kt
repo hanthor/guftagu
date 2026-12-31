@@ -81,7 +81,7 @@ class SayScreensTest {
     }
 
     @Test fun aHelperSaysHowEachTrySoundedAndHasTheLastWord() {
-        known(); mount(); go(TOGETHER); tap("Some words"); tap("Start"); tap("Next")
+        known(); mount(); go(TOGETHER); tap("Some words"); tap("Start"); tap("Next"); tap("Next")
         repeat(9) { tap("हाँ, आ गया") }
         assertTrue(shows("Say what this is")); assertTrue(shows("उनका बोलना कैसा लगा?")); assertFalse(shows("हाँ, आ गया")); shot("helper-first")
         tap("समझ में आया"); assertTrue(shows("They understood you")); assertTrue(shows("अब ज़रा और साफ़")); shot("helper-clearer")
@@ -91,5 +91,5 @@ class SayScreensTest {
         assertTrue(shows("Well done, both of you.")); assertTrue(shows("To practise again"))
     }
 
-    @Test fun aFirstSessionOnlyListens() { mount(); go(TOGETHER); tap("Some words"); tap("Start"); tap("Next"); repeat(9) { tap("हाँ, आ गया") }; assertFalse(shows("Say what this is")); assertTrue(shows("What did they ask?")) }
+    @Test fun aFirstSessionOnlyListens() { mount(); go(TOGETHER); tap("Some words"); tap("Start"); tap("Next"); tap("Next"); repeat(9) { tap("हाँ, आ गया") }; assertFalse(shows("Say what this is")); assertTrue(shows("What did they ask?")) }
 }
