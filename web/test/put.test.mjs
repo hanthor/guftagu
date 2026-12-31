@@ -23,6 +23,7 @@ test('things are put where the voice says, and stay there until they are moved',
     if (now === 'Tap the thing, then its place') {
       const thing = Object.keys(THINGS).find(k => words.includes(THINGS[k])); puts++
       await p.locator(`.tray [data-thing=${thing}]`).click(); assert.equal(await p.locator('.tray [aria-pressed=true]').getAttribute('data-thing'), thing)
+      const shown = await p.locator(`.tray [data-thing=${thing}] svg`).boundingBox(); assert.ok(shown.width > 60, `too small to see: ${shown.width}`)
       if (puts === 6) await p.shot('put-tray'); await place(p, at).click()
     } else if (now === 'Listen, and tap the right place' && !wrong) {
       wrong = true; await place(p, at === 1 ? 2 : 1).click()

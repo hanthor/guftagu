@@ -1039,7 +1039,7 @@ async function putSession(id) {
     if (helper) return page({ ...top, progress: 100 * run.progress() }, who,
       !begun && h('div', { class: 'panel' }, h('h3', {}, tr('Have ready')), h('p', {}, run.needs), quiet('Use real things. Only you look at the screen: it shows how it should be.')),
       h('div', { class: 'panel' }, s.part === 'LOOK' ? quiet('Put it there yourself, and say this.') : s.part === 'WHERE' ? quiet('Say this. They point to the place.') : quiet('Say this. They put it there.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script])),
-      board([s.place], {}, s.place, () => {}), s.part === 'LOOK' ? button(tr('Next'), () => answer('+'), 'main') : h('div', { class: 'row' }, button(tr('They got it right'), () => answer('+'), 'main'), button(tr('Not yet'), () => answer('-'))))
+      board([s.place], { [s.place]: true }, s.place, () => {}), s.part === 'LOOK' ? button(tr('Next'), () => answer('+'), 'main') : h('div', { class: 'row' }, button(tr('They got it right'), () => answer('+'), 'main'), button(tr('Not yet'), () => answer('-'))))
     page({ ...top, progress: 100 * run.progress() }, who,
       h('h2', {}, tr(s.part === 'LOOK' ? 'Listen, then tap where it is' : s.part === 'WHERE' ? 'Listen, and tap the right place' : 'Tap the thing, then its place')),
       mute ? scripts(s.say, { en: !web.settings().only }) : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
