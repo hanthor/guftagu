@@ -38,6 +38,8 @@ class TogetherScreenTest {
         tap("Practise with someone"); shot("start"); assertTrue(has("आपको पढ़ाना नहीं है")); tap("Start")
         assertTrue(has("दो-तीन बार कहिए")); assertTrue(has("Just listen")); shot("meet"); assertTrue("what to say when stuck", has("Say it again")); repeat(4) { tap("आगे") }
         assertTrue(has("इंतज़ार कीजिए")); assertFalse("no hint until asked", listOf("Show me", "Where", "Which picture", "Now find").any(::has)); shot("point"); tap("Picture 2"); shot("pointed"); tap("I'm lost"); shot("meaning"); assertTrue(has("क्या वे समझ गए?")); assertFalse(has("Knew it")); tap("अभी नहीं")
+        // The first is a kite, too rare a word to be kept count of; the next is milk.
+        tap("अभी नहीं")
         var n = 0; val seen = mutableSetOf<String>()
         while (!has("Well done, both of you.")) { assertTrue(n++ < 20)
             for ((k, name) in listOf("Listen and do it" to "do", "Say what this is" to "name", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
