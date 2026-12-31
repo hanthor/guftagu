@@ -118,6 +118,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "topic" -> TopicScreen(env, arg.toInt(), go)
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
+                    Sentences.PAGE -> arg.toIntOrNull()?.let { SentencesScreen(env, it, go) } ?: SentencesListScreen(env, go)
                     "shelf" -> ShelfScreen(env)
                     "flow" -> FlowScreen(env, go)
                     "track" -> TrackScreen(env)

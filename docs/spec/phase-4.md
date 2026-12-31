@@ -86,11 +86,10 @@ Record a story, then stop at each sentence. What did I say, how would a speaker 
 - Must: a learner marks moments in their own recording, and tells it again.
 - Must: a helper can put their own version beside a sentence.
 - Must: what comes up often leads to P3-07.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-07
-- Have: core/src/commonMain/kotlin/app/guftagu/Telling.kt#enum class Slip, ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt
-- Gap: Marking and telling again work; a helper can't add their version, and nothing follows from it.
+- Have: core/src/commonMain/kotlin/app/guftagu/Sentences.kt#fun often, core/src/commonTest/kotlin/app/guftagu/SentencesTest.kt, ui/src/commonMain/kotlin/app/guftagu/SentencesScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/SentencesScreensTest.kt, core/src/commonMain/kotlin/app/guftagu/Reach.kt
 - Source: Phase 4 guide, recording yourself
 
 ### P4-09 · Telling it to many people
