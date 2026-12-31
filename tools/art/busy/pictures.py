@@ -1,7 +1,7 @@
 """Sixteen busy pictures to talk about. They are our own, set in places a South Asian speaker knows.
 
 Each is full of people who are all up to something, and has at least two small troubles in it, so that there is a "why" to ask about. The comment says what has to be seen:
-core's Busy.kt asks about just that. Change the two together.
+core/src/texts/sittings.txt asks about just that. Change the two together.
 """
 from kit import *
 from stories import ABBU, AMMI, BABA, BOY, DADA, DADI, DIDI, GIRL, LADKI, LARKA, MAN, NANI, POST, SEW, WOMAN, YOUTH, shirt, wheel
