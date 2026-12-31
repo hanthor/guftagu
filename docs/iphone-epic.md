@@ -53,16 +53,12 @@
 - Moves: `Fsrs`, `Queue`, `Match`, `Content`, `Store`, `Words`, `Planner`, `Ladder`, `buildUp`, `heardLines`.
 - Replace what only exists on Java: `java.time`, `org.json`, `java.text.Normalizer`, `String.format`.
 - **Done when** the Android app behaves the same, its tests pass, and `CoreTest` also runs on the new target.
-- **Done:** the code is in `core/`, and its tests also run on an iPhone simulator on every push.
+- **Done:** the code is in `core/`, and its tests can also run on an iPhone simulator. The CI job that did so on every push is turned off for now.
 
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
-- **Done so far:** [the format](backup-format.md) is written down and tested in the shared code.
-- **In the iPhone app now:** it keeps its progress in a `Store` saved on the phone, and has the buttons to save and restore a backup.
-- **Still to do:**
-  - Saving and restoring are tried on an iPhone, with its file pickers.
-  - After a restore it sets its reminders again (A3.1), as Android does.
-  - A move is checked in both directions between the two apps.
+- **Done:** [the format](backup-format.md) is written down, and a move in both directions is tested on the JVM through the shared code and files, not through either app's buttons. The iPhone app keeps its progress in a `Store` saved on the phone, has the buttons to save and restore a backup, and sets its reminders again after a restore, as Android does. The iPhone CI job is turned off for now, so nothing runs on an iPhone simulator.
+- **Not tried on an iPhone:** saving and restoring with its file pickers. That is among the checks under A2.2.
 
 ## Track A: iPhone app *(recommended)*
 
@@ -71,13 +67,13 @@
 **A2.1 Project and builds.** *Size M*
 - Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
 - **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
-- **Done so far:** the app target, and a job that tests the shared code and screens on an iPhone simulator, builds the app and opens it.
+- **Done so far:** the app target, and a job that tests the shared code and screens on an iPhone simulator, builds the app and opens it. The job is turned off for now.
 - **Still to do:** the Apple account, its secrets and the workflow job. [What is ready, and the steps](iphone-release.md).
 
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
-- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, YouTube's player, with clips marked and kept from it, downloading recording packs (A2.5), and a listening shelf that plays on with the phone locked, with controls on the lock screen. It stops for headphones coming out and pauses for calls. **Locked-phone playback hasn't been tried on an iPhone.** The shared screens, with large text and dark mode, are tested on a simulator on every push. In [the real app](../iosApp/iosAppUITests/AppUITests.swift) only the back swipe from the edge is tested. **Still to do:** checking the phone's own text size and dark setting in the real app, and the checks that need real sound, microphone, playback (with the phone locked too), file pickers and share sheet. A real download hasn't been tried on an iPhone or a simulator. On the CI simulator, a built-in recording played through the app's player from the start, from the middle and slowly; [this does not show how a real iPhone behaves](iphone-recordings.md).
+- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, YouTube's player, with clips marked and kept from it, downloading recording packs (A2.5), and a listening shelf that plays on with the phone locked, with controls on the lock screen. It stops for headphones coming out and pauses for calls. **Locked-phone playback hasn't been tried on an iPhone.** The shared screens, with large text and dark mode, have tests for a simulator, in the CI job that is turned off for now. In [the real app](../iosApp/iosAppUITests/AppUITests.swift) only the back swipe from the edge is tested. **Still to do:** checking the phone's own text size and dark setting in the real app, and the checks that need real sound, microphone, playback (with the phone locked too), file pickers (including saving and restoring a backup) and share sheet. A real download hasn't been tried on an iPhone or a simulator. On the CI simulator, a built-in recording played through the app's player from the start, from the middle and slowly; [this does not show how a real iPhone behaves](iphone-recordings.md).
 - **Decided:** outside the app, a word opens only in Wiktionary. iOS has no equivalent of Android's list of apps that take a word.
 
 **A2.3 Listening, speaking, recording.** *Size M*
