@@ -1,6 +1,6 @@
 # Guftagu privacy policy
 
-Last changed: 26 December 2026
+Last changed: 31 December 2026
 
 Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no advertising of its own and no tracking. **Anonymous recording answers are opt-out during onboarding, and you can turn them off or delete what you sent anytime under Profile.**
 
@@ -11,6 +11,7 @@ Guftagu is a free app for practising Urdu and Hindi. It has no accounts, no adve
 - **The words you looked up lately,** up to 30, and your last few searches, up to 8, so that you can find them again. The dictionary is part of the app, so looking a word up there sends nothing. Clear the list on the same page.
 - **Clips you keep from YouTube videos:** which video, from when to when, and the name, question and note you wrote. The video itself is never saved. Of the videos for beginners, the app remembers which ones you marked as watched.
 - **What you note after talking to someone:** what was new to you and what to ask next. Leave out names and anything private about them.
+- **Stories people tell you about their lives.** If you go through one step by step, the app keeps where you are, the places you marked and your notes with your progress, and so in your backups. The recordings, and the name you give the person telling the story, stay in the private storage described below and are in no backup. If you tap **Send them the question**, only the question and your own note on what to ask about are handed to the app you choose.
 - **What you put down about an everyday event:** which ones you've done yourself, a word or two for each step your helper told, and the new words. Your helper's recording of it is one of the personal recordings below.
 - **What you write down about your day,** and where you marked that you got stuck.
 - **Your recorded answers.** When you tap a record button, the app records you so that you can play it back. Most are kept in the app's temporary storage, where the next one replaces them. Two kinds are kept for longer: a sentence you record for one of your words, until you change it or remove the word, and what you record under **Tell me about your day** (or keep from a speaking topic), until you delete it. The app never uploads any of them, and leaves them out of the phone's backup and of the backup file you can save.

@@ -259,7 +259,7 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'nurturer_1phone', 'ai_rehearsal'],
         'status': 'partial',
-        'built_in': 'Life.kt (Asking + 3 stories), AI sla_prepare_for_real',
+        'built_in': 'Life.kt (Asking + 3 stories), LifeTalk.kt (seven guided steps from the question to telling it back), AI sla_prepare_for_real',
         'gap_note': 'Ship Together Stage 4 + Personal recordings expansion-topic queue (Stories-to-Record chain) per docs/nurturer-pairing.md.',
     },
     {
