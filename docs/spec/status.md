@@ -6,12 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 6 | 13 | 8 |
-| [Phase 2](phase-2.md) | 3 | 10 | 1 |
+| [Phase 2](phase-2.md) | 5 | 8 | 1 |
 | [Phase 3](phase-3.md) | 4 | 10 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **29** | **57** | **20** |
+| **All** | **31** | **55** | **20** |
 
 ## What can start now
 
@@ -30,7 +30,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Writing and drawing
 
-1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (4 wait for it)
 1. [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) (2 wait for it)
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
 1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
@@ -38,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom)
 1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
+1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
 
 ### Speakers, reviewers and learners
 
@@ -102,9 +102,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) | partial | content | Conditions and negation have eight items each; the rest have none for Phase 1. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | New words aren't kept with their page. |
 | [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |
-| [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) | partial | code | Word recordings can be made while clarifying a recording, not from a picture story. |
 | [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
