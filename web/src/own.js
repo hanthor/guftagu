@@ -238,6 +238,20 @@ export default function pages(kit) {
     }
     draw()
   }
+  // ---- Learning without a helper: where the level leads, what stands in for a helper on the way, and how to look for people.
+  async function alone() {
+    const mine = location.href; let failed = false; try { await kit.load.alone() } catch { failed = true }
+    if (mine !== location.href) return
+    const top = { title: tr('Learning on your own'), back: '/practise/together' }
+    if (failed) return page(top, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), alone, 'main'))
+    const web = kit.web(), s = web.settings(), a = web.standIns(), text = l => s.only ? l[s.app] : l.en
+    page(top, h('p', {}, tr('You can get through every level without a helper. Some things take another road.')),
+      s.alone ? quiet('Today leaves out what takes two people.') : button(tr('I have nobody to practise with'), () => { web.alone(true); alone() }, 'edge'),
+      h('h2', {}, tr('Level %d: %s', a.level, a.title)), a.end && h('section', { class: 'panel soft' }, h('h3', {}, tr("You're through this level when")), h('p', {}, text(a.end))),
+      h('h2', {}, tr('In place of a helper')), list(a.all.map(i => entry(i.to, tr(i.name), text(i.why)))),
+      h('h2', {}, tr('Find people to talk to')), quiet('Nothing here replaces people. One person, half an hour a week, already changes a lot.'), list([entry('/meeting', tr('Meet new people'), tr('A few ideas at a time, for where you live'))]),
+      s.alone && button(tr("I've found someone to practise with"), () => { web.alone(false); go('/together') }, 'edge'))
+  }
   // ---- The learner's own week: which parts could be lived in the language, and small changes to try. It is kept in this browser alone, apart from their progress.
   const ALONE = () => quiet('These notes stay on this device only, and out of every backup.')
   const changed = c => c.idea ? h('b', {}, c.idea.todo) : h('b', { dir: 'auto' }, c.own)
@@ -292,5 +306,5 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  return { tell, told, topics, life, asking, askmore, week, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  return { tell, told, topics, life, asking, askmore, week, alone, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }
