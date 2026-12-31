@@ -61,6 +61,38 @@ export default function pages(kit) {
       return [t.today && quiet("That's today's listening. Carry on as long as you like."), t.so && h('p', { class: 'quiet' }, t.so), quiet('%d recordings are waiting, %d min in all.', t.count, t.minutes), quiet('Keep this page open while you listen.')] })
   }
 
+  // ---- Everything met so far, by ear: alone, with a helper, or as a game for two. RefreshRun in the core has the rules, and keeps each answer.
+  async function review(players) {
+    const two = players > 1, top = { title: tr(two ? 'Who finds it first?' : 'The big review'), back: two ? '/practise/together' : '/practise/ear' }, at = location.href
+    try { await Promise.all([kit.load.pictures(), voice.ready()]) } catch { return at === location.href && again(top.title, top.back, () => review(players)) } if (at !== location.href) return
+    const [time, to] = timed(); let run, helper = false, enough = false, over = false, told = ''
+    const start = () => { run = play().refresh(players, Math.floor(Math.random() * 2 ** 31)); enough = over = false; told = ''; show() }, say = line => voice.say('refresh', [line], { whole: true })
+    const act = f => () => to(() => { f(); show() }), score = p => `${tr('Player %d', p + 1)}: ${run.scores()[p]}`
+    const tile = (pic, n, name, right, tap) => h('button', { type: 'button', class: 'which' + (right ? ' right' : ''), 'aria-label': name, onclick: tap }, kit.tile(pic), right && h('i', { 'aria-hidden': 'true' }, '✓'))
+    function end() {
+      if (!over) { over = true; voice.stop(); run.finish(); time() }
+      const missed = run.missed(), known = run.known(), winner = run.winner(), left = run.left()
+      page({ ...top, progress: 100, bottom: two ? [button(tr('Another game'), () => to(start), 'main'), link(tr('Finish'), top.back, 'plain')] : [run.step() && button(tr('Go on with the review'), act(() => { enough = over = false; told = '' }), 'edge'), link(tr('Finish'), top.back, 'main')] },
+        two ? [h('h2', {}, winner == null ? tr("It's a draw!") : tr('Player %d wins!', winner + 1)), [0, 1].map(p => h('p', {}, score(p)))] : [h('h2', {}, tr('You found %d of %d by ear', known, known + missed.length)), left > 0 && quiet('Still to come: %d. They will be the first ones next time.', left)],
+        missed.length > 0 && [h('h3', {}, tr('Hear these once more')), kit.words(missed)])
+    }
+    function show() {
+      if (!run) return page(top, h('p', {}, tr('This is about pictures you already know. Learn a few first.')), link(tr('First words, one at a time'), '/point', 'main'))
+      const s = run.step(); if (!s || enough) return end()
+      const mute = !helper && !voice.can(), script = kit.web().settings().hindiFirst ? 'hi' : 'ur', shown = s.telling || s.finder != null, name = n => tr('Picture %d', n + 1)
+      page({ ...top, progress: 100 * run.progress(), bottom: two ? shown ? button(tr('Next'), act(() => run.goOn()), 'main') : button(tr('Nobody knows'), act(() => run.giveUp()), 'edge')
+        : [button(tr('Enough for now'), act(() => { enough = true }), 'plain'), !s.telling && button(tr("I don't know"), act(() => run.giveUp()), 'edge')] },
+        two ? !told && quiet('Put the phone between you. The first to tap the right picture wins it, and %d pictures win the game.', run.win) : h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; told = ''; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+        h('h2', {}, s.finder != null ? tr('Player %d found it', s.finder + 1) : tr(!s.telling ? 'Which one is it?' : two ? 'This is the one' : 'Listen, then tap this picture')),
+        helper ? panel(quiet('Say this aloud, then let them tap the picture.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script])) : mute ? kit.scripts(s.say, { en: !kit.web().settings().only }) : button(tr('Listen'), () => say(s.say), 'tonal', 'play'),
+        two ? h('div', { class: 'look sides' }, [0, 1].map(p => h('section', { 'aria-label': tr('Player %d', p + 1), class: s.waiting.includes(p) && !shown ? 'waits' : null }, h('h3', {}, score(p)), h('div', {}, s.board.map((pic, n) => tile(pic, n, name(n), shown && pic === s.pic, () => { run.tap(p, pic); show() })))))) 
+          : h('div', { class: 'whiches' }, s.board.map((pic, n) => tile(pic, n, name(n), s.telling && pic === s.pic, () => { if (!s.telling || pic === s.pic) act(() => run.tap(0, pic))() }))))
+      // Said again only when it's something new: after a wrong tap in a game, the other player is still listening.
+      const now = `${s.pic} ${s.say.hi}`; if (!helper && !mute && now !== told) say(s.say); told = now
+    }
+    kit.leave(time); start()
+  }
+
   // ---- The short checks.
   /** Asks what is asked on leaving [level], and gives [done] how it went. [skip] is a way out, shown at the bottom. */
   async function ask(level, { title, back, few = false, far = 0, skip = null }, done) {
@@ -128,5 +160,5 @@ export default function pages(kit) {
       h('ol', { class: 'list path' }, p.steps.map(step)),
       h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
   }
-  return { shelf, listen, check, placement, path }
+  return { shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }
 }

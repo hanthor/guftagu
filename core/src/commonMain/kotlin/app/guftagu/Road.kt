@@ -80,6 +80,8 @@ object Road {
         RoadItem("P1-12", "Practise with someone", "A teacher, a friend or a relative beside you, and the app between you", "friends", TOGETHER, "/together", 3, helper = true) { days(TOGETHER) },
         RoadItem("P1-13", "Videos for beginners", "Slow talk about what you can see, almost without English", "world", "watching", "/watching", 12) { of("watch:") },
         RoadItem("P1-13", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = false) },
+        RoadItem("P1-14", "The big review", "Everything you've met so far, by ear", "eye", Refresh.KEY, "/refresh", 2) { days(Refresh.KEY) },
+        RoadItem("P1-14", "Who finds it first?", "Two players, the same pictures, and one voice", "ear", "${Refresh.KEY}:${Refresh.TWO}", "/race", helper = true) { of("${Refresh.KEY}:${Refresh.TWO}") },
         RoadItem("P1-15", "Train your ear", "Tell tricky Hindi and Urdu sounds apart by ear", "voices", "phonemes", "/phonemes", 5) { of("phonemes:") },
         RoadItem("P1-16", "Say what you know by ear", "Up to three tries at a word, beside a speaker", "calls", Sayable.PAGE, "/say", 3, speaks = true) { days(Sayable.PAGE) },
         RoadItem("P1-17", "Half the facts each", "Each person sees half the facts on their own screen", "friends", "partner", "/partner", 3, helper = true, speaks = true) { of("barrier:") },
