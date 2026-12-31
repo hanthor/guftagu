@@ -152,6 +152,7 @@ val PRACTISE = listOf(
         add(3 to { TalesEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })
+        add(3 to { FamiliarEntry(env, open) })
         env.content.interviews.minOfOrNull { it.phase }?.let { add(it to { InterviewsEntry(env, open) }) }
         add(4 to { ActsEntry(env, open) })
         add(4 to { SayingsEntry(env, open) })
@@ -178,13 +179,15 @@ val PRACTISE = listOf(
         "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
         "speaking" -> Speaking(env, open)
         "reading" -> ReadingLessons(env, open)
-        "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); YesNoEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
+        "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); RefreshEntry(env, open); YesNoEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
         "together" -> {
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)
             BingoEntry(env, open)
+            RefreshGameEntry(env, open)
+            AloneEntry(env, open)
             Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
         }
         "books" -> Books(env, open)

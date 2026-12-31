@@ -9,7 +9,7 @@ class Wave7BTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun interviewsAssetHasGuidesOfAllKinds() {
-        assertEquals(64, content.interviews.size)
+        assertEquals(91, content.interviews.size)
         val kinds = content.interviews.map { it.kind }.toSet()
         assertEquals(InterviewKind.entries.toSet(), kinds)
         content.interviews.forEach { g ->

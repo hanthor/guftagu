@@ -138,6 +138,9 @@ internal val TAB = 960.dp
                     if (all) Quiet(if (d.metered) "You're on mobile data, so they'll wait for Wi-Fi." else "You can start right away. They arrive while you practise.")
                 }
                 Panel { Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
+                Text(tr("Is there someone to practise with?"), style = MaterialTheme.typography.titleMedium)
+                Pick(!set.alone, "Yes, or there may be", "A teacher, a friend or a relative who speaks it") { answer { it.copy(alone = false) } }
+                Pick(set.alone, "Nobody yet", "Today leaves out what takes two people.") { answer { it.copy(alone = true) } }
                 Panel { UrduOnlySwitch(env) }
                 Panel { TeacherSwitch(env) }
                 if (share) {
@@ -258,6 +261,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.DO -> c.routines.find { it.id == id }?.let { task("Hear it and do it", it.title, it.sub, "Hear a command and do it. The body remembers what the ear alone forgets.") }
             Act.PUT -> c.boards.find { it.id == id }?.let { task("Put it there", it.title, it.sub, "Hear where something goes, and put it there.") }
             Act.YESNO -> task("Yes or no?", null, "Hear a sentence about a picture you know. Is it true?", "Some sentences are true and some aren't. Only one thing is ever wrong.")
+            Act.REFRESH -> task("The big review", null, "Everything you've met so far, by ear", "What you haven't heard for longest comes first. Stop whenever you like.")
             Act.SI -> c.structuredInput.find { it.id == id }?.let { task("Listen and point", it.title, it.sub, "Hear a short sentence and tap one of four scenes.") }
             Act.REAL -> when {
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
@@ -311,6 +315,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
         if (next != null) {
             Primary(if (n == 0) "Begin" else "Continue") { open(next.route) }
             TextButton({ s.offer(Guide.swap(env.content, env.library, s, next.item)) }, Modifier.fillMaxWidth()) { Text(tr("Something else instead")) }
+            if (next.item.kind == Act.TOGETHER) NobodyButton(env, open)
         } else {
             Primary("Finish", onClick = env.back)
             OneMore(env)
@@ -430,8 +435,10 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
             val metered = env.downloads.metered; Text(tr(if (metered) "Your recordings are waiting for Wi-Fi." else "Your recordings are waiting for a connection."), style = MaterialTheme.typography.titleMedium)
             TextButton({ env.downloads.go() }) { Text(tr(if (metered) "Use mobile data" else "Try again") + " · " + size(env.downloads.queued)) }
         }
+        MeetingCard(env, open)
+        if (set.alone) AloneEntry(env, open)
         // Early on, somebody beside you helps more than anything the app can do alone.
-        if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
+        else if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
         if (env.gathers) RecordingsEntry(env, open)
         if (left.isEmpty()) ShelfEntry(env, open)
         Quiet("Want more? Take something in from the Library, or try it in Practise.")

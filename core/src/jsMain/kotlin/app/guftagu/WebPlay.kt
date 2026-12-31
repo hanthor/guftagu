@@ -52,6 +52,19 @@ class WebPlay internal constructor(private val store: Store, private val content
         override fun stop() { out.stop() }
     }
 
+    // ---- Everything met so far, by ear.
+    private fun PointItem.data(): dynamic = json("pic" to picture, "line" to line.data(), "say" to name().data())
+    /** The big review, for one or as a game for two, or null while there is too little to review. Each answer is kept at once. */
+    fun refresh(players: Int, seed: Int): dynamic {
+        val order = Refresh.order(content, store, seed); if (order.size < Refresh.FEWEST) return null
+        val run = RefreshRun(Refresh(content), order, seed, players)
+        fun kept(act: () -> Unit) { act(); run.answered?.let { Refresh.keep(store, content.common, Ladder.aim(content, library(), store).words, it, players == 1) } }
+        return json("win" to RefreshRun.WIN, "progress" to { run.progress }, "left" to { run.left }, "known" to { run.known.size }, "missed" to { run.missed.data { it.data() } }, "scores" to { run.scores.toTypedArray() }, "winner" to { run.winner },
+            "step" to { run.step?.let { s -> json("pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray(), "telling" to run.telling, "finder" to run.finder, "waiting" to run.waiting.toTypedArray()) } },
+            "tap" to { p: Int, pic: String -> kept { run.tap(p, pic) } }, "giveUp" to { kept { run.giveUp() } }, "goOn" to { kept { run.goOn() } },
+            "finish" to { if (players == 1) store.finish(Refresh.KEY) else { store.finish("${Refresh.KEY}:${Refresh.TWO}"); store.finish(TOGETHER) } })
+    }
+
     // ---- The short checks.
     /** Which level is next, when practice says someone may be ready for it: the first two are offered after enough listening, and the later ones are there to be tried. */
     fun offer(): dynamic { val s = PhaseEngine.status(content, library(), store, record = true); val n = s.current.number; val next = s.readyFor
@@ -61,7 +74,7 @@ class WebPlay internal constructor(private val store: Store, private val content
     fun moveUp(to: Int) = PhaseEngine.moveUp(store, to)
     fun snooze(to: Int) = PhaseEngine.snooze(store, to)
     /** The files that the check on leaving [level] needs. */
-    fun checks(level: Int): Array<String> = if (level <= 2) arrayOf("books") else emptyArray()
+    fun checks(level: Int): Array<String> = if (level <= 2) arrayOf("books", "sittings") else emptyArray()
     /** What is asked on leaving [level]: pictures to point at, [few] of them for a newcomer, or a recording to follow. [here] is as in [shelf]. */
     fun check(level: Int, few: Boolean, voice: Boolean, here: Array<String>?): dynamic {
         val signs = LevelCheck.signs(level, LevelCheck.tells(set))

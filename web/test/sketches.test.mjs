@@ -22,7 +22,7 @@ test('sketches lazy-loads prompts, switches modes, persists stroke + audio in In
   await p.goto(U + '/sketches')
   await p.locator('h1', { hasText: 'Sketch a life story' }).waitFor()
   await p.locator('button[data-prompt-id]').first().waitFor()
-  assert.equal(await p.locator('button[data-prompt-id]').count(), 12, 'twelve life prompts loaded')
+  assert.equal(await p.locator('button[data-prompt-id]').count(), 13, 'thirteen life prompts loaded')
   assert.ok(fetched.some(u => /life_prompts-/.test(u)), 'life_prompts.txt lazy-loaded')
   assert.ok(fetched.some(u => /sketches-/.test(u)), 'sketches.js lazy-loaded')
 

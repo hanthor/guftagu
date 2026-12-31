@@ -60,6 +60,17 @@ class WideScreensTest {
         size = 360 to 760; ui.waitForIdle(); assertTrue(at(hasText("Is that true?")).top >= at(picture).bottom); shot("${YesNo.KEY}-phone")
     }
 
+    @Test fun theBigReviewFitsTabletsAndPhones() {
+        store.meet(language.content.pointing.take(3).flatMap { it.items }.map { it.picture })
+        val both = SemanticsMatcher("both players' pictures") { n -> n.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.startsWith("Player") } }
+        mount(1280, 800); go(Refresh.KEY); assertTrue(at(hasText("Which one is it?")).left >= at(picture).right); shot(Refresh.KEY)
+        go("${Refresh.KEY}:${Refresh.TWO}"); assertTrue(at(hasText("Which one is it?")).left >= at(both).right); shot("refresh-two")
+        // Both can reach all their pictures without scrolling.
+        ui.onAllNodes(both).fetchSemanticsNodes().let { all -> assertTrue(all.size >= 6); all.forEach { assertTrue(it.positionInRoot.y + it.size.height <= 540, "${it.positionInRoot} ${it.size}") } }
+        size = 360 to 760; ui.waitForIdle(); shot("refresh-two-phone")
+        go(Refresh.KEY); shot("refresh-phone")
+    }
+
     @Test fun onATabletThePictureIsBesideTheRest() {
         mount(1280, 800)
         for ((route, words) in pages) {

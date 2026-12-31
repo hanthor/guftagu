@@ -33,9 +33,11 @@ Each recording mentions things worth asking about. They go on a list that grows,
 Clearing up a life story turns into a conversation that is worth keeping too.
 - Must: a second recording runs while the first is played and discussed.
 - Must: stories that come up inside it can be marked and heard by themselves.
-- Status: missing
+- Must: whoever told it can have it erased, with every talk that has pieces of it.
+- Status: built
 - Owner: code
 - Needs: P4-01
+- Have: core/src/commonMain/kotlin/app/guftagu/Discussions.kt#object Discussions, ui/src/commonMain/kotlin/app/guftagu/DiscussScreen.kt, core/src/commonTest/kotlin/app/guftagu/DiscussionsTest.kt#noTwoOverlap, ui/src/jvmTest/kotlin/app/guftagu/DiscussScreensTest.kt#theTalkIsRecordedWhileTheStoryPlays, web/src/discuss.js, web/test/discuss.test.mjs
 - Source: Phase 4 guide, two recorders
 
 ### P4-04 · A day in someone's work

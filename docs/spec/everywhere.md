@@ -120,11 +120,10 @@ The guides are built on a paid or willing speaker who meets the learner often. T
 Many learners won't have a helper. They need a way through every phase on their own, and a nudge towards people.
 - Must: each phase has enough to do alone to reach its closing signs by ear.
 - Must: from Phase 3 on, the app keeps suggesting ways to find people to talk to.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02, P1-06
-- Have: ui/src/commonMain/kotlin/app/guftagu/LifeScreen.kt#Ask someone about their life
-- Gap: Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin.
+- Have: core/src/commonMain/kotlin/app/guftagu/Alone.kt#object Alone, core/src/texts/alone.txt#level 6, core/src/commonMain/kotlin/app/guftagu/Meeting.kt#fun due, ui/src/commonMain/kotlin/app/guftagu/AloneScreen.kt, core/src/commonTest/kotlin/app/guftagu/AloneTest.kt#theFirstTwoLevelsCanBeLeftWithoutAHelperOrDownloads, core/src/commonTest/kotlin/app/guftagu/AloneTest.kt#fromLevelThreeTheSuggestionsToFindPeopleKeepComing, ui/src/jvmTest/kotlin/app/guftagu/AloneScreensTest.kt#fromLevelThreeTodayHasAnIdeaEachWeek, web/test/alone.test.mjs
 - Source: Phase 3 and 4 guides, relationships
 
 ### X-13 · Real voices

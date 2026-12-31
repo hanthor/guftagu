@@ -55,7 +55,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
-        "scenePics" to scenePics,
+        "scenePics" to scenePics, "alone" to alone,
         "app" to if (!urduOnly) "en" else if (appInHi) "hi" else "ur") }
     /** [level] from 1 to 4. */
     fun level(level: Int) = store.update { it.copy(level = level) }
@@ -65,6 +65,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun phase(p: Int) = store.update { it.withPhase(p, pinned = true) }
     /** Turns ALG listening-only start on or off. */
     fun listenOnly(on: Boolean) = store.update { it.copy(listenOnly = on) }
+    /** Whether they have nobody to practise with. */
+    fun alone(on: Boolean) = store.update { it.copy(alone = on) }
+    /** What stands in for a helper at the learner's level, and what shows they're through it. Needs alone.txt. */
+    fun standIns(): dynamic = set.effectivePhase.let { n -> json("level" to n, "title" to say(Phase.of(n).title, emptyArray()), "end" to Alone.end(n)?.data(), "all" to Alone.standIns(n, set.listenOnly).data { json("to" to it.web, "name" to it.name, "why" to it.why.data()) }) }
     /** Turns optional scene illustrations on or off. */
     fun scenePics(on: Boolean) = store.update { it.copy(scenePics = on) }
     /** Scene illustration beats for a story, dialogue, or recording. */
@@ -111,6 +115,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadInterviews(file: String) = content.interviews(file)
     fun hasRolePlays() = content.rolePlays.isNotEmpty()
     fun loadRolePlays(file: String) = content.rolePlays(file)
+    /** Takes in a file of core/src/texts, which has what the helper sessions or the forms need. */
+    fun hold(name: String, text: String) = holdText(name, text)
+    fun holdsIt(name: String) = holdsText(name)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()
@@ -134,15 +141,15 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun lifePrompts(): Array<Any?> = content.lifePrompts.data { p ->
         json("id" to p.id, "mode" to p.mode.wire, "title" to tongue.say(p.title), "line" to p.line.data(), "cues" to p.cues.data { it.data() })
     }
-    /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
-    fun interviews(): Array<Any?> = content.interviews.data { g ->
+    /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. Places and things have a page of their own; see `web.mine`. */
+    fun interviews(): Array<Any?> = content.interviews.filter { it.spot == null }.data { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished), "area" to (g.area?.wire ?: ""), "lived" to store.event(g.id).lived)
     }
     /** Where everyday events happen, which the list is divided by. */
     fun eventAreas(): Array<Any?> = EventArea.entries.data { json("id" to it.wire, "label" to it.label) }
     fun setLived(id: String, lived: Boolean) = store.event(id) { it.copy(lived = lived) }
-    fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
+    fun interview(id: String): dynamic = content.interviews.find { it.id == id && it.spot == null }?.let { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json(
             "id" to g.id,
@@ -288,6 +295,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun meetingIdeas() = people.living?.let { Meeting.suited(it, store) }.orEmpty().data { json("id" to it.id, "todo" to it.todo.data(), "say" to it.say.forSpeaker(set.feminine).data(), "tried" to Meeting.tried(it.id, store)) }
     fun meetingFew(all: Array<dynamic>, turn: Int) = Meeting.few(all.toList(), turn).toTypedArray()
     fun meetingTried(id: String) = Meeting.attempt(id, store)
+    /** Whether Today suggests meeting somebody. */
+    fun meetingDue() = Meeting.due(store)
+    /** Leaves an idea, or with a blank the question of where they live, for another week. */
+    fun meetingLater(id: String) = Meeting.later(id.ifEmpty { null }, store)
     fun met() = people.all.data { json("id" to it.id, "ago" to (store.day() - it.day).toInt(), "who" to it.who, "note" to it.note, "next" to it.next) }
     fun metKeep(id: Int, who: String, note: String, next: String) = people.keep(Met(id, people.all.find { it.id == id }?.day ?: store.day(), who, note, next))
     fun metForget(id: Int) = people.forget(id)
