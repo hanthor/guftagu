@@ -87,6 +87,19 @@ class TalesScreensTest {
         assertTrue(one.part.clear); tap("What's new about it?"); assertTrue(shows("what's new since last time?", part = true))
     }
 
+    @Test fun aViewIsArguedForDays() {
+        open(); assertFalse(shows("Argue for a view"), "it has a page of its own"); go(Tales.STRETCH_PAGE); listOf("Argue for a view", "Explain what you do", "Give a short talk", "A long story, in parts").forEach { assertTrue(shows(it), it) }
+        tap("Argue for a view"); tap("Exams"); tap("Tell it"); assertTrue(shows("What is your view, and why?", part = true)); assertTrue(shows("Speak for the other side", part = true)); assertTrue(shows("I believe that", part = true) || shows("mera maanna hai ki") || shows("میرا ماننا ہے کہ"))
+        tap("We've talked it over"); assertFalse(shows("Go on with the next question")); tap("Go on without a recording"); tap("Go on with the next question"); assertEquals(2, one.parts.size); assertTrue(shows("who has learnt what?", part = true))
+        go("${Tales.ONE}:${one.id}"); assertTrue(shows("Day 1")); assertTrue(shows("Day 2")); go(Tales.STRETCH_PAGE); assertTrue(shows("Subjects so far: 1")); go(Tales.PAGE); assertFalse(shows("Exams"))
+    }
+
+    @Test fun aTalkIsRecordedMarkedAndGivenAgain() {
+        open(); go(Tales.STRETCH_PAGE); tap("Give a short talk"); tap("Saving water"); tap("Tell it"); tap("Record myself talking"); assertTrue(shows("up to fifteen", part = true)); assertTrue(shows("Start talking"))
+        store.tell(Telling(1, store.day(), 400f, round = Tales.round(one))); go("${Tales.ONE}:${one.id}"); tap("Listen to yourself and mark it · 6:40"); assertTrue(shows("Listen back")); assertTrue(shows("Saving water", part = true))
+        go("${Tales.ONE}:${one.id}"); tap("Give it again"); assertTrue(shows("Last time you talked for 6:40", part = true)); assertTrue(shows("Start talking"))
+    }
+
     @Test fun aStoryHeardInTheAppIsOfferedToTellBack() {
         val st = content.allStories[0]; store.finish("story:${st.id}"); open(); tap("Tell a story back"); tap(st.title); assertEquals("story:${st.id}", one.about); assertTrue(shows(st.title))
     }

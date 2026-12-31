@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, "${Week.PAGE}:home", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, YesNo.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, "${Week.PAGE}:home", Alone.PAGE, "roles", Swaps.PAGE, Bingo.KEY, YesNo.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
@@ -304,7 +304,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         welcomed(); voice = true; store.finish("story:${content.allStories[0].id}")
         for (k in TaleKind.entries) {
             go("${Tales.PAGE}:${k.wire}"); look("tell ${k.wire}")
-            val t = Tales.new(k, "", Tales.IDEAS.getValue(k).firstOrNull()?.first ?: "story:${content.allStories[0].id}", 1L, store.tales.values)!!
+            val t = Tales.new(k, "", Tales.ideas(k).firstOrNull()?.first ?: "story:${content.allStories[0].id}", 1L, store.tales.values)!!
             for (st in TaleStep.entries.map { it.ordinal } + TaleStep.entries.size) for (n in 1..if (k.more) 2 else 1) {
                 val part = TalePart(st > 0, "گھر", if (st > 1) "private_1" else "", st > 2, 1)
                 store.tale(t.copy(parts = List(n - 1) { TalePart(true, "گھر", "private_1", true, 1) } + part)); go("${Tales.ONE}:${t.id}"); look("${k.wire} $n $st")
@@ -313,7 +313,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             if (k.more) { store.tale(store.tales.getValue(t.id).copy(over = true)); go("${Tales.ONE}:${t.id}"); look("${k.wire} over") }
             go("${Tales.ONE}:${t.id}:${Tales.SELF}"); look("${k.wire} on one's own")
         }
-        go(Tales.PAGE); press(Tales.PAGE)
+        go(Tales.PAGE); press(Tales.PAGE); go(Tales.STRETCH_PAGE); look(Tales.STRETCH_PAGE); press(Tales.STRETCH_PAGE)
     }
 
     @Test fun `one's own recording a sentence at a time`() = walk {
