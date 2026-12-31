@@ -101,7 +101,11 @@ Android only installs an update over an existing app if both were signed with th
 
 ## Releases
 
-Every push to `main` is tested. If `versionName` in `app/build.gradle.kts` has no release yet, GitHub Actions builds, signs and publishes it. To release: raise `versionName` and `versionCode` (the build stops if `versionCode` was forgotten), add a section to `CHANGELOG.md`, and push.
+**The Android app releases itself.** Every push to `main` is tested. Once a day, at 10:23 UTC, GitHub Actions looks whether the app has changed since its last release. If it has, it raises `versionName` and `versionCode`, writes the titles of the changes into `CHANGELOG.md`, and builds, signs and publishes the app. If that fails, it opens an issue here.
+
+- **To release at once:** Actions → App → Run workflow, on `main`.
+- **To write the notes or choose the number yourself:** raise `versionName` and `versionCode` in `app/build.gradle.kts`, add a section to `CHANGELOG.md`, and merge. That is published straight away.
+- Pull request titles become the release notes, so write them for the people who use the app.
 
 This needs one repository secret, `SIGNING_KEY`: `tar -C signing -cz guftagu.jks key.properties | base64 -w0`. A build signed with any other key is refused.
 

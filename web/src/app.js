@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/(all|recordings|told|topics|life|asking|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -2428,6 +2428,7 @@ async function interviewsList() {
   const groups = [
     ...web.eventAreas().map(a => [a.label, all.filter(g => g.area === a.id)]),
     [k('Shared memories'), all.filter(g => g.kind === 'reminisce')],
+    [k('A day in someone\'s work'), all.filter(g => g.kind === 'work')],
     [k('Walk-of-life tours'), all.filter(g => g.kind === 'grand_tour' || g.kind === 'mini_tour')],
     [k('Lists of life'), all.filter(g => g.kind === 'lists')],
     [k('Observation & gaps'), all.filter(g => g.kind === 'observe')],
@@ -2436,9 +2437,10 @@ async function interviewsList() {
     quiet('Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language.'),
     groups.filter(([, list]) => list.length > 0).flatMap(([heading, list]) => [
       h('h2', {}, tr(heading)),
+      list[0].kind === 'work' && quiet('Pick someone whose work you often see. First ask about the whole day, then about smaller and smaller parts of it.'),
       h('ul', { class: 'list' }, list.map(g => h('li', {}, h('a', { class: 'card', href: `/interview/${g.id}`, 'data-interview-id': g.id },
         h('b', {}, g.title),
-        h('span', { class: 'quiet' }, g.lived ? tr("You've done this yourself") : g.kindLabel),
+        (g.lived || g.kind !== 'work') && h('span', { class: 'quiet' }, g.lived ? tr("You've done this yourself") : g.kindLabel),
         g.done && h('span', { class: 'fit' }, tr('Finished')))))),
     ]))
 }
@@ -2449,7 +2451,7 @@ async function interviewDetail(id) {
   await voice.ready(); if (mine !== here()) return
   const g = web.interview(id); if (!g) return lost()
   const noteEl = h('textarea', { maxlength: '300', rows: '2', dir: 'auto', placeholder: tr('What stood out? (optional)'), 'aria-label': tr('What stood out? (optional)') })
-  const only = web.settings().only
+  const only = web.settings().only, ask = q => h('section', { class: 'panel half' }, scripts(q, { en: !only }), speak(q))
   page({
     title: g.title,
     back: '/interviews',
@@ -2458,11 +2460,11 @@ async function interviewDetail(id) {
     h('p', { class: 'quiet' }, g.kindLabel),
     h('section', { class: 'panel soft' }, scripts(g.line, { en: !only }), speak(g.line)),
     g.area && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: g.lived, onchange: e => web.setLived(g.id, e.target.checked) }), h('span', {}, h('b', {}, tr("I've done this myself")))),
-    h('h2', {}, tr('Questions to ask')),
-    g.questions.map(q => h('section', { class: 'panel' }, scripts(q, { en: !only }), speak(q))),
+    g.before.length > 0 && [h('h2', {}, tr('Before you begin')), g.before.map(ask)],
+    g.asks.length > 0 ? g.asks.map(a => [h('h2', { 'data-ask': a.id }, tr(a.label)), quiet(a.sub), a.lines.map(ask)]) : [h('h2', {}, tr('Questions to ask')), g.questions.map(ask)],
     g.probes.length > 0 && [
-      h('h2', {}, tr('Follow-up probes')),
-      g.probes.map(p => h('section', { class: 'panel' }, scripts(p, { en: !only }), speak(p))),
+      h('h2', {}, tr(g.asks.length > 0 ? 'To hear more about anything they say' : 'Follow-up probes')),
+      g.probes.map(ask),
     ],
     link(tr('Record in Studio'), '/studio', 'edge'),
     h('label', {}, tr('What stood out? (optional)'), noteEl))
