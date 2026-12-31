@@ -39,6 +39,14 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
+## Small talk to begin
+
+**Each meeting opens with a question that hasn't come up before,** from a list of sixty that starts with things a word or two will answer. The helper asks it, the learner answers and asks it back, and then notes what they learned in a few words or a drawing. Either can ask for another question. When the list is used up, the pair thinks of something they have never asked each other. Another round in the same sitting goes straight on, and someone who knows nothing yet has the hellos instead.
+
+**The learner is asked about the note later:** at a meeting from the next day on, then after a week, then after a month. They try to remember first, and can then look. With two phones, the helper sees the question on theirs.
+
+**The notes are about the helper, so they are private.** They stay on the learner's device and out of every backup. The questions and rules are in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt), and never use the id of one question for another.
+
 ## Two sides to each step
 
 - **Helper:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.

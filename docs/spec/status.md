@@ -6,12 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
 | [Phase 1](phase-1.md) | 14 | 6 | 7 |
-| [Phase 2](phase-2.md) | 7 | 6 | 1 |
+| [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **48** | **40** | **18** |
+| **All** | **49** | **40** | **17** |
 
 ## What can start now
 
@@ -20,13 +20,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
-1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 1. [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) (1 waits for it)
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
+1. [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary)
 
 ### Writing and drawing
 
@@ -96,7 +96,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling) | partial | code | A price-comparing game exists; no money, and no swapping of parts. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |

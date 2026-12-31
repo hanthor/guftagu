@@ -66,7 +66,7 @@ class WideScreensTest {
     /** A busy picture (P1-20) stays whole and in sight while its questions go by, from "where is…" to "why…", and the next round brings another. */
     @Test fun aBusyPictureIsTalkedAboutToTheEnd() {
         fun tap(text: String) { val n = ui.onAllNodes(hasText(text) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
-        mount(1280, 800); go(TOGETHER); tap("Some words"); tap("Talk about a busy picture"); shot("busy-start"); tap("Start")
+        mount(1280, 800); go(TOGETHER); tap("Some words"); tap("Talk about a busy picture"); shot("busy-start"); tap("Start"); tap("Next") // Past the small talk.
         val first = Busy.PICTURES[0]
         for ((n, ask) in first.asks.withIndex()) {
             val text = at(hasText(ask.hi, substring = true)); val pic = at(picture); assertTrue(text.left >= pic.right, "beside the picture"); assertEquals(4 / 3f, pic.width / pic.height, .02f)

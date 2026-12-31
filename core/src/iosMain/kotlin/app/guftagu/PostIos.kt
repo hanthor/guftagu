@@ -24,6 +24,12 @@ internal fun phoneVotes(): Votes {
     return Votes(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** What the learner notes about the people they talk to, in a file of its own that stays out of the phone's backup, as on Android. */
+fun phoneSmallNotes(): SmallNotes {
+    val file = outOfBackup("smalltalk") / "smalltalk.json"
+    return SmallNotes(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** Posts [body] as JSON to [url], or only reads it if there is none. Gives the status and the text, or 0 for any failure. Blocks until it's over. */
 internal fun sendVotes(url: String, body: String?): Pair<Int, String> {
     val u = NSURL.URLWithString(url)

@@ -72,6 +72,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     var tale by rememberSaveable { mutableStateOf("") }; var look by remember(taps, round) { mutableStateOf(false) }
     val isStrip = tale.startsWith("strip:"); val isBusy = tale.startsWith("${Busy.KIND}:")
     fun busy() = "${Busy.KIND}:" + Busy.next(s.finished)
+    // Each meeting opens with small talk, and another round is still the same meeting. Someone who knows nothing yet has the hellos instead.
+    var opened by rememberSaveable { mutableStateOf(false) }; val small = !none && !opened
     val stripId = tale.removePrefix("strip:")
     // Flat cache key (no '/') so optional helper audio stays on-device and outside backups.
     val noteKey = if (tale.isNotEmpty()) "together-${tale.replace(':', '-')}" else ""
@@ -102,8 +104,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     var chosen by remember(taps, round) { mutableStateOf<String?>(null) }
     fun tap(known: Boolean) { if (taps.isEmpty() && tale.isEmpty()) s.sitDown(); env.speaker.stop(); env.voiceNote.stop(); taps += if (known) '1' else '0' }
     CountTime(s, taps.length, 300)
-    LaunchedEffect(begun, taps, round, audioFirst) {
-        if (begun && audioFirst && env.speaker.available) {
+    LaunchedEffect(begun, taps, round, audioFirst, small) {
+        if (begun && !small && audioFirst && env.speaker.available) {
             env.speaker.say(step?.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
         }
     }
@@ -150,9 +152,11 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             }
             OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
         }
+        SmallNotesEntry(env, open)
         Quiet("Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }
+    if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
 
     if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (isBusy) tale = busy() else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)

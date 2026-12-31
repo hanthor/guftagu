@@ -251,6 +251,18 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun togetherDone(knew: Array<dynamic>, notYet: Array<dynamic>, tale: String = "") {
         Together(emptyList(), knew.map(::line), notYet.map(::line), 0, tale).keep(store, content.common)
     }
+    // ---- Small talk to open a meeting. The notes have a place of their own in the browser, apart from the progress, so that no backup takes them along.
+    private var small = SmallNotes()
+    fun smallNotes(saved: String?, persist: (String) -> Unit) { small = SmallNotes(saved, persist) }
+    /** The question to open with, and an older one to come after it, or null. */
+    fun smallTalk(listenOnly: Boolean): dynamic = json("ask" to asked(SmallTalk.next(store), false, listenOnly), "older" to SmallTalk.due(small.all, store.day())?.let { asked(it.ask, true, listenOnly) })
+    private fun asked(id: String, again: Boolean, listenOnly: Boolean) = json("id" to id, "line" to SmallTalk.question(id)!!.data(), "helper" to SmallTalk.helper(id, again, listenOnly)!!.data(), "learner" to SmallTalk.learner(again, listenOnly).data())
+    fun smallUsed(id: String) = SmallTalk.use(id, store)
+    /** Keeps a note. [sketch] is a drawing as [SketchData] has it, or blank. */
+    fun smallKeep(id: String, note: String, sketch: String) = small.keep(Learned(id, store.day(), note, SketchData.decode(sketch)?.strokes.orEmpty()))
+    fun smallRecalled(id: String) = small.recalled(id, store.day())
+    fun smallForget(id: String) = small.forget(id)
+    fun smallAll() = small.all.data { l -> json("id" to l.ask, "line" to SmallTalk.question(l.ask)?.data(), "note" to l.note, "sketch" to if (l.drawing.isEmpty()) "" else SketchData.encode(SketchData(strokes = l.drawing))) }
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)

@@ -44,8 +44,10 @@ When the book is finished the helper records it: in detail page by page, then fl
 Each meeting opens with a few minutes in which each learns one new thing about the other.
 - Must: a helper session opens with a question that hasn't been used before.
 - Must: the learner can note the answer in a few words or a drawing, and is asked about it later.
-- Status: missing
+- Status: built
 - Owner: code
+- Needs: X-14
+- Have: core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt#val QUESTIONS, ui/src/commonMain/kotlin/app/guftagu/SmallTalkScreen.kt, core/src/commonTest/kotlin/app/guftagu/SmallTalkTest.kt#noQuestionComesTwice, ui/src/jvmTest/kotlin/app/guftagu/SmallTalkScreensTest.kt#aNoteIsMadeAndAskedAboutAnotherDay, web/test/smalltalk.test.mjs
 - Source: Phase 2 guide, start of each meeting
 
 ### P2-05 · A short look back
