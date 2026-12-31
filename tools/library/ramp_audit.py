@@ -49,8 +49,8 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (7 packs), PointScreen, Web /point',
-        'gap_note': 'Scale to 12 progressive packs (~360-450 items).',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point',
+        'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
         'id': 'tpr_listen_do',
@@ -129,8 +129,8 @@ ARCHETYPES = [
         'subphase': '2A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
         'status': 'partial',
-        'built_in': 'Together.TALES (6 books + 8 covers)',
-        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings and 8 original 6-8 panel South Asian story arcs.',
+        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers)',
+        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings.',
     },
     {
         'id': 'pragmatic_strips',
@@ -672,6 +672,8 @@ def parse_together(lang='ur'):
         'strips': [],
         'tales_books': [],
         'tales_covers': [],
+        'tales_own': [],
+        'wordless_file_errors': [],
         'missing_strip_files': [],
         'zero_strip_files': [],
         'orphan_strip_files': [],
@@ -713,6 +715,17 @@ def parse_together(lang='ur'):
     m = re.search(r'val one = listOf\((.*?)\)', src, re.S)
     if m:
         out['tales_covers'] = re.findall(r'"([a-z]+)"', m.group(1))
+
+    # Our own wordless stories: one question, and so one picture, for each page.
+    own = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Wordless.kt')
+    wanted = set()
+    if os.path.isfile(own):
+        for sid, body in re.findall(r'^\s*WordlessStory\("([a-z]+)", listOf\((.*?)^\s*\)\),$', open(own, encoding='utf8').read(), re.S | re.M):
+            out['tales_own'].append(sid)
+            wanted |= {f'{sid}-{k:02}.jpg' for k in range(1, body.count('Line(') + 1)}
+    wordless_dir = os.path.join(assets_dir(lang), 'wordless')
+    there = {f for f in os.listdir(wordless_dir) if os.path.getsize(os.path.join(wordless_dir, f))} if os.path.isdir(wordless_dir) else set()
+    out['wordless_file_errors'] = [(f, 'Missing or empty') for f in sorted(wanted - there)] + [(f, 'Orphan') for f in sorted(there - wanted)]
 
     strips_dir = os.path.join(assets_dir(lang), 'strips')
     expected = set()
@@ -936,6 +949,10 @@ def run_lints(ctx):
         for fn in ctx['together']['orphan_strip_files']:
             add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
                      f"Orphan strip panel file not listed in Together.STRIPS: strips/{fn}")
+
+        for fn, what in ctx['together']['wordless_file_errors']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
+                     f"{what} wordless story picture: wordless/{fn}")
 
     # L06: Empty .txt asset files
     ldir = assets_dir(ctx['lang'])
@@ -1510,7 +1527,7 @@ def audit(lang='ur'):
     has_together = (lang == 'ur')
     together = parse_together(lang) if has_together else {
         'things': [], 'commands': [], 'scenes': [], 'hellos': [], 'rescue_count': 0,
-        'strips': [], 'tales_books': [], 'tales_covers': [],
+        'strips': [], 'tales_books': [], 'tales_covers': [], 'tales_own': [],
         'missing_strip_files': [], 'zero_strip_files': [], 'orphan_strip_files': [],
     }
     if has_together:
@@ -1539,7 +1556,7 @@ def audit(lang='ur'):
             by_mode['nurturer_1phone']['strips'] += 1
             by_subphase_mode['2A']['nurturer_1phone'] += 1
             arch_counts['pragmatic_strips'] += 1
-        for _ in together['tales_books'] + together['tales_covers']:
+        for _ in together['tales_own'] + together['tales_books'] + together['tales_covers']:
             by_subphase['2A']['together_tales'] += 1
             by_mode['nurturer_1phone']['together_tales'] += 1
             by_subphase_mode['2A']['nurturer_1phone'] += 1

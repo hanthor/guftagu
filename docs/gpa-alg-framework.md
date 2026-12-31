@@ -67,7 +67,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 
 | # | Sub-phase | Archetype ID | Target modes | Live `n` | Status | Built today | Top gap |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
-| 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 55 | Partial | `Together.THINGS` (48 drawings + nouns), `pointing.txt` (7 packs, 44 items, two then one more), `PointScreen`, Web `/point` | Scale to 12 progressive packs (~360–450 items) |
+| 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 82 | Partial | `Together.THINGS` (48 drawings + nouns), `pointing.txt` (34 packs, 363 items, two then one more), `PointScreen`, Web `/point` | Have a native speaker check the names, and record them |
 | 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 32 | Partial | `Together.COMMANDS` (32 commands incl. negative & two-step) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
 | 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
 | 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 18 | **Built** | `Together.RESCUE` (16), `Together.HELLOS` (2) | — |
@@ -75,7 +75,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 5 | **Built** | `structured_input.txt` (5 sets, 40 items, 25 vector scenes), `StructuredInputScreen`, Web `/si` | Optional 2-phone paired photo-deck sync |
 | 7 | `1B` | `barrier_info_gap` | `nurturer_2phone`, `ai_rehearsal` | 1 | **Built** | `Barrier.kt` (`grid16`, `bazaar`, `train`; 1-way & 2-way peer), Iroh live sync (`PairProtocol`/`IrohTransport`), `BarrierScreen`, stateless QR Web `/partner` | Future expansion: Town/Room placement & Spot-the-Difference visual boards |
 | 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | Partial | `Together.SCENES` (8), `NAME` step | Numbers Bingo/currency, Ladder of Success (≤3 pronunciation tries), tabletop spatial boards |
-| 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 14 | Partial | `Together.TALES` (6 books + 8 covers) | Step 6 past-tense nurturer story recording beamed to Personal recordings & 8 original 6–8 panel story arcs |
+| 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 34 | Partial | `Together.TALES` (20 of our own in `Wordless.kt`, 6 books, 8 covers) | Step 6 past-tense nurturer story recording beamed to Personal recordings |
 | 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 24 | Partial | `Together.STRIPS` (12) + `strips.txt` (12 solo listening/sequencing) | Expand 12 → 36 → 57 pragmatic situations in original South Asian art |
 | 11 | `2B` | `clarifying_recording_2b` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | **Built** | `StoryStudioScreen.kt` + `ClipScreen.kt` + `AndroidPrivateLibrary.kt` + Iroh `CLARIFICATION_CLIP` + Web `/studio` IndexedDB (local-only W-S-W clips) | — |
 | 12 | `2C` | `personal_sketches_2c` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 12 | **Built** | `life_prompts.txt` (12 prompts) + `Sketches.kt` + `SketchScreen.kt` + Iroh `SKETCH_BUNDLE` + Web `/sketches` IndexedDB (`live`/`frames`/`map`) | — |
@@ -129,7 +129,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 - **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.
 - **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`). Zero new `L03` spikes added by the 29 new `THINGS` and 18 new `COMMANDS`.
 - **Structural flooding (`real.txt` `# form`):** 8 sets plus 7 `# talk` repair sets and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
-- **Metadata & plot previews (`metadata.txt`):** **258** entries; **47 / 47** stories & tales carry plot previews.
+- **Metadata & plot previews (`metadata.txt`):** **285** entries; **47 / 47** stories & tales carry plot previews.
 - **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans) plus 12 solo listening/sequencing guides.
 - **13 thematic units (`course.txt`):** 4 units still have **0 checked clips** (`home`, `friends`, `language`, `farewell`); all 30 `shows.txt` entries are mapped to units.
 - **Offline Phase 1–2 book audio:** P1 = **2.55 min**, P2 = **7.00 min** (**9.55 min** combined — below the 15 min offline floor flagged by `L12`).
@@ -160,7 +160,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 | `L12_PHASE_CURVE_CLIFF` | `warn` | Flag `<3` `make.txt` routines, `0` P2 dialogues, `<15` min P1–2 offline book audio | 1 (`books.txt` 9.6 min) |
 | `L13_P1_NO_HOURS_OR_FLUENCY_PROMISE` | `error` | Scan `teacher*.txt` and `hindi.txt` for Rule P1 hour targets or fluency promises | 0 |
 | `L14_SCRIPT_ROMAN_SPLIT` | `error` | Catch mismatched formal Hindi Devanagari paired with Urdu Roman on the same line | 0 |
-| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`258` entries) |
+| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`285` entries) |
 
 **Human-review GPA & CUTE checklist** *(for rules a script cannot check automatically)*:
 - **Art purity:** Zero embedded text or speech bubbles on wordless cards, boards, strips, and story frames.
@@ -178,7 +178,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 4. **Assign mode, archetype & `listenOnly` policy:** Pick primary mode(s) from the 6 modes, one exact ID from the 28 archetypes, and `full` / `adapted` / `output_only`.
 5. **Tag register (`0..4`), run `--fit` & `--lint --strict`:** Check `p90_rank`, unknown words, diglossia alerts, and register balance before merging.
 
-**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`258` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
+**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`285` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
 
 **Copy-pasteable CLI commands:**
 ```bash

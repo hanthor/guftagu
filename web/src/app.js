@@ -910,7 +910,7 @@ async function pointList() {
       h('b', {}, p.title), h('span', { class: 'quiet' }, p.sub), p.done && h('span', { class: 'fit' }, tr('Finished')))))),
     met > 0 && h('a', { class: 'card', href: '/pointed' }, h('b', {}, tr('Your picture words')), h('span', { class: 'quiet' }, tr('Pictures: %d', met))))
 }
-const pointTile = (pic, n, cls, tap) => h('button', { type: 'button', class: 'which' + cls, 'aria-label': tr('Picture %d', n), onclick: tap }, h('img', { src: PICS[pic], alt: '', class: 'leaf' }), cls && h('i', { 'aria-hidden': 'true' }, '✓'))
+const pointTile = (pic, n, cls, tap) => h('button', { type: 'button', class: 'which' + cls, 'aria-label': tr('Picture %d', n), onclick: tap }, h('img', { src: PICS[pic], alt: '', class: 'leaf wide' }), cls && h('i', { 'aria-hidden': 'true' }, '✓'))
 /** Pictures that say their names when tapped, with the words only when asked for. */
 function pointWords(items) {
   const box = h('div', { class: 'part' }); let shown = false
