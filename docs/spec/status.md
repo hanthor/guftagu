@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
-| [Phase 1](phase-1.md) | 10 | 10 | 7 |
+| [Phase 1](phase-1.md) | 11 | 9 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
 | [Phase 3](phase-3.md) | 6 | 9 | 3 |
 | [Phase 4](phase-4.md) | 2 | 7 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **40** | **48** | **18** |
+| **All** | **41** | **47** | **18** |
 
 ## What can start now
 
@@ -32,12 +32,12 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 1. [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) (1 waits for it)
 1. [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom)
-1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
+1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 
 ### Speakers, reviewers and learners
 
@@ -54,15 +54,15 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 503 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 535 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 51 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 532 | 360 |
-| [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 15 | 10 |
+| [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 20 | 10 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
 | [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 8 | 16 |
-| [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 120 | 120 |
+| [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 160 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
@@ -86,7 +86,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
 | [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | partial | content | Doers are covered; receivers, owners and dropped pronouns are not. |
 | [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
-| [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day) | partial | content | Phrases exist in the first unit; there's no listening game about who says what to whom. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
 | [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
 | [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) | partial | code | Naming a picture works with a helper; there is no ladder, and no link to words met last time. |
