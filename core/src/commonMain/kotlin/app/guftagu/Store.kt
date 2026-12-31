@@ -173,6 +173,13 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     val events = mutableStateMapOf<String, EventRun>()
     fun event(id: String) = events[id] ?: EventRun()
     fun event(id: String, change: (EventRun) -> EventRun) { val e = change(event(id)); if (e == EventRun()) events.remove(id) else events[id] = e; save() }
+    /** What the pair put on their lists, by [Idea.id], and what they chose to do next, or ""; see [Lists]. */
+    val ideas = mutableStateMapOf<String, Idea>()
+    var chosen by mutableStateOf(""); private set
+    fun choose(id: String) { chosen = id; save() }
+    fun list(idea: Idea) { ideas[idea.id] = idea; save() }
+    /** Takes it off, with what was put down about it. A recording of it stays. */
+    fun unlist(id: String) { ideas.remove(id); events.remove(id); if (chosen == id) chosen = ""; save() }
     /** Phase 6 Needs Matrix, Stage A->B sprint tracker, and 90-day lifestyle habit note. */
     var sprint by mutableStateOf(SprintState()); private set
     fun saveSprint(state: SprintState) { sprint = state; save() }
@@ -317,7 +324,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     fun tell(t: Telling) {
         told[t.id] = t
         // Telling it back is the last step of an everyday event.
-        val event = Events.of(t.round)?.let(Events::key)
+        val event = Events.of(t.round)?.let { if (it == chosen) chosen = ""; Events.key(it) }
         if (event != null && event !in finished) finish(event) else save()
     }
     /** Forgets a telling. One that repeated it stands alone from then on. */
@@ -437,10 +444,12 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
-        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty()) all else JsonObject(
+        if (more.isEmpty() && words.isEmpty() && sprint.isEmpty && events.isEmpty() && ideas.isEmpty() && chosen.isEmpty()) all else JsonObject(
             all + more
                 + (if (words.isEmpty()) emptyList() else listOf("words" to JsonObject(words.mapValues { (_, k) -> array(listOf((k.sure * 100).toInt() / 100.0, k.met, k.last)) })))
                 + (if (events.isEmpty()) emptyList() else listOf("events" to JsonObject(events.mapValues { (_, e) -> json("lived" to e.lived, "cues" to array(e.cues), "words" to array(e.words), "story" to e.story, "done" to e.done) })))
+                + (if (ideas.isEmpty()) emptyList() else listOf("ideas" to JsonObject(ideas.mapValues { (_, i) -> json("kind" to i.kind.wire, "text" to i.text, "play" to i.play, "at" to i.at) })))
+                + (if (chosen.isEmpty()) emptyList() else listOf("chosen" to JsonPrimitive(chosen)))
                 + (if (sprint.isEmpty) emptyList() else listOf("sprint" to json(
                     "active" to sprint.activeDomain,
                     "ratings" to JsonObject(sprint.ratings.mapValues { (_, r) -> array(listOf(r.freq, r.imp, r.skill)) }),
@@ -492,6 +501,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         if (other.words.isNotEmpty()) lexicon++
         // The one that got further, whole: its words belong to its recording.
         other.events.forEach { (id, e) -> val cur = event(id); events[id] = (if (e.done > cur.done || cur.cues.isEmpty()) e else cur).copy(lived = cur.lived || e.lived) }
+        other.ideas.forEach { (id, i) -> if (id !in ideas) ideas[id] = i }
         if (!other.sprint.isEmpty) {
             sprint = if (sprint.isEmpty) other.sprint else sprint.copy(
                 ratings = other.sprint.ratings + sprint.ratings,
@@ -584,7 +594,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         } ?: SprintState()
         val eve = o["events"]?.jsonObject.orEmpty().mapValues { (_, v) -> v.jsonObject.run {
             EventRun(flag("lived"), at("cues").jsonArray.map { it.jsonPrimitive.content }, at("words").jsonArray.map { it.jsonPrimitive.content }, at("story").jsonPrimitive.content, int("done").coerceIn(0, EventStep.TELL.ordinal)) } }
+        val ide = o["ideas"]?.jsonObject.orEmpty().mapNotNull { (id, v) -> v.jsonObject.run {
+            ListKind.entries.find { it.wire == at("kind").jsonPrimitive.content }?.let { id to Idea(id, it, at("text").jsonPrimitive.content, at("play").jsonPrimitive.content, at("at").jsonPrimitive.long) } } }.toMap()
+        val cho = o["chosen"]?.jsonPrimitive?.content ?: ""
         memory.clear(); memory.putAll(mem)
+        ideas.clear(); ideas.putAll(ide); chosen = cho
         events.clear(); events.putAll(eve)
         words.clear(); words.putAll(wor); lexicon++
         sprint = spr

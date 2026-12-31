@@ -91,9 +91,10 @@ When a learner is reaching for a form, flood them with it.
 ### P3-09 · Lists to draw on
 - Must: the pair keeps lists of events, shared days, places and situations, and picks the next one from them.
 - Must: each shows what has been recorded, cleared up, and told back.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P3-02
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#enum class ListKind, ui/src/commonMain/kotlin/app/guftagu/ListsScreen.kt#Do this next, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#eachShowsHowFarItHasGot, ui/src/jvmTest/kotlin/app/guftagu/ListsScreensTest.kt
 - Source: Phase 3 guide, planning a week
 
 ## 3B: stories from here

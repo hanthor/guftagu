@@ -25,6 +25,8 @@ data class InterviewGuide(
     val probes: List<Line>,
     /** Where an everyday event happens. Only a [InterviewKind.ROUTINE] has one. */
     val area: EventArea? = null,
+    /** The list it is on, if the pair put it there themselves; see [Lists]. */
+    val list: ListKind? = null,
 )
 
 object Interviews {

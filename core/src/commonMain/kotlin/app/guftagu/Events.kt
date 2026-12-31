@@ -44,14 +44,14 @@ object Events {
     /** The event that [round] is about, if it is about one. */
     fun of(round: String) = if (round.startsWith(ROUND)) round.removePrefix(ROUND) else null
 
-    /** What to do next, or null when all is done. Without the recording it is back to making one, unless this phone [records] nothing. */
-    fun next(run: EventRun, there: Boolean, told: Boolean, records: Boolean = true): EventStep? {
-        val done = if (records && !there) minOf(run.done, EventStep.RECORD.ordinal) else run.done
+    /** What to do next, or null when all is done. Without the recording it is back to making one, unless this phone [records] nothing. Steps before [first] are left out. */
+    fun next(run: EventRun, there: Boolean, told: Boolean, records: Boolean = true, first: EventStep = EventStep.LIST): EventStep? {
+        val done = maxOf(first.ordinal, if (records && !there) minOf(run.done, EventStep.RECORD.ordinal) else run.done)
         return EventStep.entries.getOrNull(if (told && done == EventStep.TELL.ordinal) done + 1 else done)
     }
     fun next(id: String, store: Store, stories: List<PrivateStory>, records: Boolean = true): EventStep? {
         val run = store.event(id)
-        return next(run, stories.any { it.id == run.story }, store.told.values.any { it.round == round(id) }, records)
+        return next(run, stories.any { it.id == run.story }, store.told.values.any { it.round == round(id) }, records, store.ideas[id]?.kind?.first ?: EventStep.LIST)
     }
 
     /** [cues] with [text] put in before the one at [at], or at the end. */
@@ -73,11 +73,11 @@ object Events {
     }
     private const val SHORT = 1f
 
-    private fun about(g: InterviewGuide, ur: String, hi: String, ro: String, en: String) = Line("${g.line.ur}: $ur", "${g.line.hi}: $hi", "${g.line.ro}: $ro", "${g.line.en}: $en")
+    private fun about(g: InterviewGuide, what: Line) = Line("${g.line.ur}: ${what.ur}", "${g.line.hi}: ${what.hi}", "${g.line.ro}: ${what.ro}", "${g.line.en}: ${what.en}")
     /** What to say to the helper at the start. */
-    fun ask(g: InterviewGuide) = about(g, "یہ کیسے ہوتا ہے؟ پہلے بس موٹی موٹی باتیں بتائیے۔", "यह कैसे होता है? पहले बस मोटी-मोटी बातें बताइए।", "yeh kaise hota hai? pehle bas moti-moti baatein bataaiye.", "how does it go? First just the main steps.")
+    fun ask(g: InterviewGuide) = about(g, Lists.ask(g.list ?: ListKind.EVENTS))
     /** What the learner is asked at the end. */
-    fun prompt(g: InterviewGuide) = Prompt(round(g.id), about(g, "یہ کیسے ہوتا ہے؟ اب آپ شروع سے بتائیے۔", "यह कैसे होता है? अब आप शुरू से बताइए।", "yeh kaise hota hai? ab aap shuru se bataaiye.", "how does it go? Now you tell it, from the beginning."), emptySet())
+    fun prompt(g: InterviewGuide) = Prompt(round(g.id), about(g, Lists.prompt(g.list ?: ListKind.EVENTS)), emptySet())
     val TELL_ALL = Line("اب شروع سے آخر تک پوری بات سنائیے۔", "अब शुरू से आख़िर तक पूरी बात सुनाइए।", "ab shuru se aakhir tak poori baat sunaaiye.", "Now tell the whole thing from beginning to end.")
     val EXPLAIN = Line("یہ لفظ ایک آسان جملے میں سمجھائیے۔", "यह लफ़्ज़ एक आसान जुमले में समझाइए।", "yeh lafz ek aasaan jumle mein samjhaaiye.", "Explain this word in one easy sentence.")
     /** Questions that find what was left out of any event. */
