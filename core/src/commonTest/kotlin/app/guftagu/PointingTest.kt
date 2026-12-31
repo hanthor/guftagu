@@ -6,6 +6,7 @@ import kotlin.test.*
 class PointingTest {
     private val content = Content { testFiles.getValue(it) }
     private val packs = content.pointing
+    private val table = packs.first { it.id == "table" }
 
     /** Goes through a session, answering as [answer] says, and hands each step to [see]. */
     private fun play(order: List<PointItem>, seed: Int, answer: (PointStep) -> String = { it.item.picture }, see: (PointRun, PointStep) -> Unit = { _, _ -> }): PointRun {
@@ -16,8 +17,8 @@ class PointingTest {
     private fun wrong(s: PointStep) = s.board.first { it != s.item }.picture
 
     @Test fun packsAreWholeAndEachPictureComesOnce() {
-        assertTrue(packs.size >= 7)
         val all = packs.flatMap { it.items }
+        assertTrue(packs.size >= 12); assertTrue(all.size >= 360, "${all.size}")
         assertEquals(all.size, all.map { it.picture }.toSet().size)
         assertEquals(all.size, all.map { it.line.hi }.toSet().size, "two pictures with one name")
         packs.forEach { p -> assertTrue(p.items.size in 6..30, p.id) }
@@ -31,7 +32,7 @@ class PointingTest {
     }
 
     @Test fun itStartsWithTwoAndAddsOneAtATime() = repeat(40) { seed ->
-        val order = packs[1].items; var open = 0; var named = 0
+        val order = table.items; var open = 0; var named = 0
         play(order, seed) { run, s ->
             assertTrue(run.open - open <= 1, "more than one joined at once")
             if (run.open > open) { assertTrue(s.naming && s.item == order[run.open - 1], "a new picture is named first"); named++ }
@@ -54,8 +55,8 @@ class PointingTest {
 
     @Test fun someoneWhoKnowsThemAllIsSoonDone() = repeat(40) { seed ->
         var asked = 0
-        val run = play(packs[1].items, seed) { _, s -> if (!s.naming) asked++ }
-        assertEquals(packs[1].items, run.known); assertTrue(run.missed.isEmpty()); assertEquals(1f, run.progress)
+        val run = play(table.items, seed) { _, s -> if (!s.naming) asked++ }
+        assertEquals(table.items, run.known); assertTrue(run.missed.isEmpty()); assertEquals(1f, run.progress)
         assertTrue(asked in 16..45, "$asked questions")
     }
 
@@ -78,7 +79,7 @@ class PointingTest {
     }
 
     @Test fun twoMissesInARowLeaveTwoPictures() = repeat(20) { seed ->
-        val order = packs[1].items; val run = PointRun(order, seed)
+        val order = table.items; val run = PointRun(order, seed)
         while (run.open < 5 || run.step!!.naming) run.tap(run.step!!.item.picture)
         assertTrue(run.step!!.board.size > 2)
         repeat(2) { run.tap(wrong(run.step!!)); run.tap(run.step!!.item.picture) }
@@ -88,7 +89,7 @@ class PointingTest {
     @Test fun itEndsEvenIfEverythingIsMissed() {
         val run = play(packs[0].items, 3, ::wrong)
         assertTrue(run.known.isEmpty()); assertTrue(run.missed.isNotEmpty())
-        val luck = Random(8); play(packs[1].items, 9, { it.board.random(luck).picture })
+        val luck = Random(8); play(table.items, 9, { it.board.random(luck).picture })
     }
 
     @Test fun theSameTapsGiveTheSameSession() {
@@ -109,8 +110,22 @@ class PointingTest {
         assertEquals("ये दोस्त हैं।", of("friends").name(0).hi); assertEquals("These are friends.", of("friends").name(0).en)
         assertEquals("This is rice.", of("rice").name(0).en); assertEquals("चावल कहाँ हैं?", of("rice").ask(0).hi)
         assertEquals("यह चश्मा है।", of("glasses").name(0).hi); assertEquals("Where are the glasses?", of("glasses").ask(0).en)
+        assertEquals("These are people.", of("people").name(0).en); assertEquals("This is grass.", of("grass").name(0).en); assertEquals("ये माँ हैं।", of("mother").name(0).hi); assertEquals("This is a mother.", of("mother").name(0).en)
         assertEquals("Where is the sun?", of("sun").ask(0).en)
         all.forEach { i -> (0 until PointItem.WAYS).forEach { t -> i.ask(t).let { l -> assertTrue(listOf(l.ur, l.hi, l.ro, l.en).none { '@' in it || '#' in it }, "$l") } } }
+    }
+
+    @Test fun peopleComeFirstAndPlacesLast() {
+        // The subjects of meetings 1 to 15, in the order in which they come up.
+        val order = listOf("people", "animals", "kitchen", "room", "house", "market", "body", "family", "food", "clothes", "doing", "places").map { id -> packs.indexOfFirst { it.id == id } }
+        assertTrue(order.none { it < 0 }); assertEquals(order.sorted(), order)
+    }
+
+    @Test fun whatSomeoneIsDoingIsSaidInAWholeSentence() {
+        val run = packs.flatMap { it.items }.first { it.picture == "run" }
+        assertEquals(Line("لڑکا دوڑ رہا ہے۔", "लड़का दौड़ रहा है।", "larka daur raha hai.", "The boy is running."), run.name(0))
+        assertEquals("Look, the boy is running.", run.name(1).en); assertEquals("वह तस्वीर दिखाइए जिसमें लड़का दौड़ रहा है।", run.ask(1).hi)
+        assertEquals("The boy is running. Which picture is it?", run.ask(2).en); assertEquals(PointItem.WAYS, (0 until PointItem.WAYS).map { run.ask(it) }.toSet().size)
     }
 
     @Test fun whatWasFoundIsKeptAndJoinsThePictureWords() {

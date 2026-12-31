@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
-| [Phase 1](phase-1.md) | 4 | 15 | 8 |
+| [Phase 1](phase-1.md) | 6 | 13 | 8 |
 | [Phase 2](phase-2.md) | 3 | 10 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **26** | **60** | **20** |
+| **All** | **28** | **58** | **20** |
 
 ## What can start now
 
@@ -19,7 +19,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) (13 wait for it)
 1. [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) (6 wait for it)
 1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
 1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
@@ -27,17 +26,18 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
+1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
 
 ### Writing and drawing
 
 1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (10 wait for it)
-1. [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) (4 wait for it)
 1. [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) (2 wait for it)
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
 1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
 1. [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) (1 waits for it)
 1. [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom)
 1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
+1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 
 ### Speakers, reviewers and learners
 
@@ -54,15 +54,16 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 91 | 250 |
-| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 7 | 12 |
-| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 44 | 360 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 377 | 250 |
+| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 34 | 12 |
+| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 363 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
 | [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 8 | 16 |
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 40 | 120 |
+| [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
@@ -80,9 +81,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
-| [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) | partial | code | Pictures can be put together, coloured and counted in words. More single drawings are needed: people, actions, the body, clothes and places come with the packs of P1-04. |
 | [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
-| [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | partial | content | Seven packs with 44 pictures, all of them things. People, actions, body, family and clothes have none yet. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
 | [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) | partial | code | 32 commands work with a helper; none can be done alone. |
 | [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) | partial | code | Positions can be recognised in five drawings; nothing can be moved. |
@@ -103,7 +102,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) | partial | content | Conditions and negation have eight items each; the rest have none for Phase 1. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | Six books with enough pictures, and eight single drawings; new words aren't kept with their page. |
+| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | New words aren't kept with their page. |
 | [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |
 | [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) | partial | code | Word recordings can be made while clarifying a recording, not from a picture story. |
 | [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
