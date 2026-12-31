@@ -49,7 +49,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
             Text(tr("Notifications are off for Guftagu, so reminders won't appear. Allow them in the phone's app settings."), style = MaterialTheme.typography.bodyLarge)
             Button({ openPhoneSettings() }) { Text(tr("Open phone settings")) }
         }
-        if (!n.any) Primary("Turn on the usual set") { set { Nudges.ON.only(Nudge.ON_IPHONE).copy(days = it.days, from = it.from, to = it.to) } }
+        if (!n.any) Primary("Turn on the usual set") { set { it.withUsual(Nudge.ON_IPHONE) } }
         Kind("Daily reminder", "A nudge to practise, at the time you choose.", n.practice >= 0, { on -> set { it.copy(practice = if (on) 18 * 60 else -1) } }) {
             Stepper("Time", time(n.practice), { set { it.copy(practice = (it.practice + 1440 - 30) % 1440) } }, { set { it.copy(practice = (it.practice + 30) % 1440) } })
         }

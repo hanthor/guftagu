@@ -29,6 +29,10 @@ data class Nudges(val practice: Int = -1, val days: Set<Int> = (1..7).toSet(), v
     /** These settings as they work on a phone that sends only [kinds]: the others are off. */
     fun only(kinds: Set<Nudge>) = copy(practice = if (Nudge.PRACTICE in kinds) practice else -1, streak = streak && Nudge.STREAK in kinds,
         phrases = if (Nudge.PHRASE in kinds) phrases else 0, message = message && Nudge.MESSAGE in kinds, weekly = weekly && Nudge.WEEKLY in kinds)
+    /** The usual set on a phone that sends only [kinds]. Days and hours stay, and so do the other kinds, which a backup may carry to a phone that does send them. */
+    fun withUsual(kinds: Set<Nudge>) = copy(practice = if (Nudge.PRACTICE in kinds) ON.practice else practice, streak = if (Nudge.STREAK in kinds) ON.streak else streak,
+        phrases = if (Nudge.PHRASE in kinds) ON.phrases else phrases, message = if (Nudge.MESSAGE in kinds) ON.message else message,
+        weekly = if (Nudge.WEEKLY in kinds) ON.weekly else weekly, offered = true)
     companion object { val ON = Nudges(18 * 60, streak = true, phrases = 2, message = true, weekly = true, offered = true) }
 }
 

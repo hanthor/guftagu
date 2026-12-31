@@ -134,6 +134,9 @@ class NavigationTest {
             // A backup from another phone may have on what this one doesn't send.
             store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }
             tab("You"); assertTrue(has("Reminders")); assertEquals(all, has("On")); assertEquals(!all, has("Off"))
+            // The weekly summary alone is a reminder too.
+            store.update { it.copy(nudges = Nudges(weekly = true)) }
+            assertTrue(has("On")); assertFalse(has("Off"))
         }
     }
 
