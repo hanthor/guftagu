@@ -50,4 +50,16 @@ class WebOwnTest {
         listOf("we went", "we ate", "we came home").forEachIndexed { i, x -> o.cue(first, i, x) }; o.holds(arrayOf(row("private_2"))); o.eventKept(first, "private_2"); assertEquals("CLEAR", o.event(first).next); o.eventOver(first, "CLEAR")
         assertTrue(o.event(first).there as Boolean); o.holds(emptyArray()); assertFalse(o.event(first).there as Boolean, "deleted, or in another browser"); o.unlist(first); assertNull(o.event(first))
     }
+
+    @Test fun aPictureStoryIsMadeUpAndItsWordsAreFound() {
+        val o = own(); val s = o.sitting(false, 0); assertEquals(6, (s.pages as Array<*>).size); assertEquals(8, (s.steps as Array<*>).size); assertTrue(o.sitting(false, 1).tale != s.tale)
+        o.satDown(s.tale as String); assertTrue(own().sitting(false, 0).tale != s.tale, "another visit begins the next one")
+        val pages = s.pages as Array<String>; val words = arrayOf(json("number" to 1, "page" to pages[0]), json("number" to 2, "page" to pages[1]))
+        val first = o.hunt(words, 1, emptyArray()); assertTrue(first.byPage as Boolean); val again = o.hunt(words, 1, arrayOf("wrong")); assertEquals(2, again.left, "one that was missed comes back"); assertEquals(first.right, o.hunt(words, 1, arrayOf("wrong", again.right as String)).right)
+        val past = o.past(pages[2]); assertEquals(6, (past.pages as Array<*>).size); assertNull(past.mine); o.told(20.0, past.round as String, -1, 0); assertEquals("0:20", (o.past(pages[0]).mine.`when` as String).takeLast(4)); assertEquals(6, (o.ask(past.round as String, 0).pages as Array<*>).size)
+    }
+
+    @Test fun aSituationHasItsFourPictures() {
+        val s = own().sitting(true, 0); assertTrue(s.strip as Boolean); assertEquals(4, (s.pages as Array<*>).size); assertEquals("", s.from)
+    }
 }

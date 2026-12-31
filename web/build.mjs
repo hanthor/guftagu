@@ -85,6 +85,9 @@ mkdirSync(join(OUT, BUSY)); for (const f of busyFiles) copyFileSync(join(ASSETS,
 // The pictures of the Everyday situations strips (#198).
 const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
+// The pictures of our own wordless stories, to make up with a helper.
+const wordlessFiles = readdirSync(join(ASSETS, 'wordless')).filter(f => f.endsWith('.jpg')).sort(), WORDLESS = `/a/wordless-${sha(Buffer.concat(wordlessFiles.map(f => readFileSync(join(ASSETS, 'wordless', f))))).slice(0, 10)}/`
+mkdirSync(join(OUT, WORDLESS)); for (const f of wordlessFiles) copyFileSync(join(ASSETS, 'wordless', f), join(OUT, WORDLESS, f))
 // Optional watercolor scene illustrations pilot (lazy-loaded, excluded from firstFiles).
 const sceneFiles = readdirSync(join(ASSETS, 'scenes')).sort(), SCENES = `/a/scenes-${sha(Buffer.concat(sceneFiles.map(f => readFileSync(join(ASSETS, 'scenes', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, SCENES)); for (const f of sceneFiles) copyFileSync(join(ASSETS, 'scenes', f), join(OUT, SCENES, f))
@@ -104,7 +107,7 @@ put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
 put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
 put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
 put('own', 'js', await bundle(join(HERE, 'src/own.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches', 'own'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), SCENES: JSON.stringify(SCENES), BUSY: JSON.stringify(BUSY), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches', 'own'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), WORDLESS: JSON.stringify(WORDLESS), SCENES: JSON.stringify(SCENES), BUSY: JSON.stringify(BUSY), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
@@ -133,7 +136,7 @@ page('meeting.html', '/meeting', 'Meet new people · Guftagu', 'Ideas for meetin
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
 for (const [p, title, about] of [['tell', 'Tell me about your day', 'Talk for a minute or two in Hindi or Urdu, listen back, and say one thing better. The recording stays in your browser.'], ['told', 'Recordings of you', 'What you have told in Hindi and Urdu, kept only in this browser.'], ['topics', 'Things to talk about', 'Tell the same story three times in Hindi or Urdu, and hear it get easier.'],
   ['life', 'Three stories from your life', 'Three stories to tell now and again every three months, to hear how far you have come.'], ['asking', 'Ask someone about their life', 'Questions that open up a life story in Hindi or Urdu, and the way through the answer, one step at a time.'],
-  ['tales', 'Tell it to your helper', 'Tell someone a story in Hindi or Urdu, then hear them tell it their own way.'], ['events', 'How a day goes', 'Everyday things told step by step in Hindi or Urdu by someone who does them.'], ['lists', 'Lists to draw on', 'Events, days, places and situations to talk about together in Hindi and Urdu.']]) page(`${p}.html`, `/${p}`, `${title} · Guftagu`, about, title)
+  ['pictures', 'Make up a story from pictures', 'Look at pictures with someone who speaks Hindi or Urdu, and make up the story together.'], ['tales', 'Tell it to your helper', 'Tell someone a story in Hindi or Urdu, then hear them tell it their own way.'], ['events', 'How a day goes', 'Everyday things told step by step in Hindi or Urdu by someone who does them.'], ['lists', 'Lists to draw on', 'Events, days, places and situations to talk about together in Hindi and Urdu.']]) page(`${p}.html`, `/${p}`, `${title} · Guftagu`, about, title)
 page('recordings.html', '/recordings', 'Recordings and stories · Guftagu', 'Record someone you know or bring in a recording. It is stored only in this browser.', 'Recordings and stories')
 page('studio.html', '/studio', 'Private recording studio · Guftagu', 'Record or import private stories with short word clips, stored only in this browser.', 'Private recording studio')
 page('sketches.html', '/sketches', 'Sketch a life story · Guftagu', 'Draw scenes, story frames, or a quick map while recording a personal story, stored only in this browser.', 'Sketch a life story')
@@ -172,6 +175,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...said(src('own.js')), ...said(src('helper.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...said(src('own.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)

@@ -4604,3 +4604,16 @@ You told it three times | آپ نے تین بار سنا لیا | आपने �
 Tell each one now, and again every three months | ہر ایک ابھی سنائیے، اور پھر ہر تین مہینے بعد | हर एक अभी सुनाइए, और फिर हर तीन महीने बाद
 What you told, to hear again | جو آپ نے سنایا، پھر سے سننے کے لیے | जो आपने सुनाया, फिर से सुनने के लिए
 Record a short explanation of each word. | ہر لفظ کی چھوٹی سی وضاحت ریکارڈ کیجیے۔ | हर लफ़्ज़ की छोटी-सी वज़ाहत रिकॉर्ड कीजिए।
+A story in pictures, and the words are yours | تصویروں کی کہانی، لفظ آپ کے | तस्वीरों की कहानी, लफ़्ज़ आपके
+Four pictures each: what would people say? | ہر ایک میں چار تصویریں: لوگ کیا کہیں گے؟ | हर एक में चार तस्वीरें: लोग क्या कहेंगे?
+They will be removed from this browser. | یہ اس براؤزر سے ہٹ جائیں گی۔ | ये इस ब्राउज़र से हट जाएँगी।
+These recordings aren't in this browser any more. | یہ ریکارڈنگیں اب اس براؤزر میں نہیں ہیں۔ | ये रिकॉर्डिंग अब इस ब्राउज़र में नहीं हैं।
+Another one | کوئی اور | कोई और
+Sit down with someone who speaks it: a teacher, a friend, a relative. The page tells each of you what to do. | کسی ایسے شخص کے ساتھ بیٹھیے جو یہ زبان بولتا ہو: استاد، دوست یا رشتہ دار۔ یہ صفحہ دونوں کو بتائے گا کہ کیا کرنا ہے۔ | किसी ऐसे शख़्स के साथ बैठिए जो यह ज़बान बोलता हो: टीचर, दोस्त या रिश्तेदार। यह पन्ना दोनों को बताएगा कि क्या करना है।
+There is no right answer: the story is yours, and you make it up as you go. | کوئی ایک صحیح جواب نہیں: کہانی آپ کی ہے، ساتھ ساتھ بناتے جائیے۔ | कोई एक सही जवाब नहीं: कहानी आपकी है, साथ-साथ बनाते जाइए।
+From your picture stories | آپ کی تصویری کہانیوں سے | आपकी तस्वीरों वाली कहानियों से
+Record the new words | نئے لفظ ریکارڈ کیجیے | नए लफ़्ज़ रिकॉर्ड कीजिए
+Your helper tells what happened, in a minute. | آپ کے مددگار ایک منٹ میں بتائیں گے کہ کیا ہوا۔ | आपके मददगार एक मिनट में बताएँगे कि क्या हुआ।
+Tell the whole story in the past | پوری کہانی ایسے سنائیے جیسے ہو چکی ہو | पूरी कहानी ऐसे सुनाइए जैसे हो चुकी हो
+Picture %d of %d | تصویر %d، کل %d میں سے | तस्वीर %d, कुल %d में से
+It is kept with your stories, to hear again. | یہ آپ کی کہانیوں کے ساتھ رہے گی، تاکہ پھر سن سکیں۔ | यह आपकी कहानियों के साथ रहेगी, ताकि फिर सुन सकें।

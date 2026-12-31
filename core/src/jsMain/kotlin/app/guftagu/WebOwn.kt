@@ -33,7 +33,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
-        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Tales.asked(id.orEmpty(), store, content)
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id) ?: Tales.asked(id.orEmpty(), store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -45,9 +45,9 @@ class WebOwn internal constructor(private val store: Store, private val content:
         val life = prompt in Life.STORIES
         // One of the three stories is told again whenever its time comes, so its last telling is looked up here.
         val old = of ?: prompt?.takeIf { life }?.let { Life.last(store.told.values, it) }
-        val topic = prompt?.let { Topic(it.line, ANSWER) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
+        val topic = prompt?.let { Topic(it.line, if (Retellings.pages(it.id).isEmpty()) ANSWER else Retellings.HELPERS) } ?: content.topics.getOrNull(old?.topic ?: -1) ?: Telling.DAY
         return json("title" to tr(if (life) "Three stories from your life" else if (prompt != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length"),
-            "line" to you(topic.line).data(), "helpers" to topic.helpers.data { tr(it) }, "life" to life, "round" to (prompt?.id ?: ""), "topic" to (old?.topic ?: -1),
+            "line" to you(topic.line).data(), "helpers" to topic.helpers.data { tr(it) }, "life" to life, "pages" to Retellings.pages(prompt?.id).toTypedArray(), "round" to (prompt?.id ?: ""), "topic" to (old?.topic ?: -1),
             "first" to (old?.let { if (it.first > 0) it.first else it.id } ?: 0), "last" to (old?.let { clock(it.seconds) } ?: ""),
             "fixes" to (old?.let { Telling.toMend(store.told.values, it) }.orEmpty()).toTypedArray(),
             "words" to store.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3).data { face(it.word) }, "most" to Telling.MOST)
@@ -238,6 +238,43 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun eventKept(id: String, recording: String) = store.event(id) { it.copy(story = recording, done = EventStep.RECORD.ordinal + 1) }
     /** The pieces of a recording, from when each step after the first began. */
     fun pieces(starts: Array<Double>, seconds: Double): Array<Any?> = Events.pieces(starts.map { it.toFloat() }, seconds.toFloat()).data { json("from" to it.start, "to" to it.end) }
+
+    // ---- Stories and everyday situations a pair makes up from pictures.
+    /** The helper's text for a button, in the script the learner reads, and what it means. */
+    private fun Line.button(): dynamic = json("said" to name(this), "hi" to (name(this) == hi), "gist" to if (set.urduOnly) "" else en)
+    /** What to do with the next story, or everyday situation if [strip], or the one [skip] places after it. */
+    fun sitting(strip: Boolean, skip: Int): dynamic {
+        val all = if (strip) Together.STRIPS.map { it.id } else Together.TALES.map { it.first }; val next = if (strip) Together.nextStrip(store.finished) else Together.nextTale(store.finished)
+        return sat(if (strip) "strip:" + all[(all.indexOf(next) + skip).mod(all.size)] else all[(all.indexOf(next) + skip).mod(all.size)])
+    }
+    private fun sat(tale: String): dynamic {
+        val strip = tale.startsWith("strip:"); val id = tale.removePrefix("strip:"); val book = content.books.find { it.id == tale }; val old = content.fables.find { it.id == tale }
+        var now = if (strip) Together.situation(id, set.listenOnly) else Together.story(tale); val pages = now.pages; val steps = ArrayList<Any?>()
+        while (true) { val s = now.step ?: break; steps.add(json("part" to s.part.name, "helper" to s.helper.data(), "learner" to s.learner.data(), "pages" to s.pages.toTypedArray(), "tip" to SittingSay.TIPS.getValue(s.part).data())); now = now.tap(true) }
+        return json("tale" to tale, "strip" to strip, "title" to (if (strip) tr(Together.STRIPS.first { it.id == id }.title) else book?.let { tr(it.title) } ?: old?.let { tr(it.title) } ?: ""), "pages" to pages.toTypedArray(), "steps" to steps.toTypedArray(),
+            // Where the pictures come from, to see afterwards how it tells the story.
+            "from" to if (book != null) "/book/$id" else if (old != null) "/story/$id" else "", "word" to Together.ASK.data(), "thanks" to SittingSay.TOLD.data(), "most" to NewWords.MOST)
+    }
+    fun satDown(tale: String) = Together(emptyList(), tale = tale).keep(store, content.common)
+    fun recap(): dynamic = SittingSay.RECAP.data()
+    /** What the helper is told about recording the new words. */
+    fun wordSays(): dynamic = NewWordSay.let { json("title" to it.TITLE.data(), "say" to it.SAY.data(), "record" to it.RECORD.button(), "again" to it.AGAIN.button(), "stop" to it.STOP.button(), "done" to it.DONE.data()) }
+    /** Finding the new words again: [words] are the numbers and pages of those recorded, and [taps] what was chosen so far. */
+    fun hunt(words: Array<dynamic>, seed: Int, taps: Array<String>): dynamic {
+        val all = words.map { NewWord("", it.number as Int, WordMark(it.page as String)) }; val h = taps.fold(WordHunt.of(all, seed)) { x, t -> x.answer(t) }
+        return json("number" to (h.word?.number ?: 0), "right" to (h.word?.let(h::right) ?: ""), "byPage" to h.byPage, "pages" to h.pages.toTypedArray(), "done" to h.done, "left" to h.left, "found" to h.found.size)
+    }
+    fun wordsHeard(ids: Array<String>) = ids.forEach { store.finish(NewWords.key(it)) }
+    fun wordsKnown(ids: Array<String>) = ids.all { NewWords.key(it) in store.finished }
+    fun heardAll(ids: Array<String>) = ids.all { "clip:$it" in store.finished }
+    fun heardPast(id: String) = store.finish("clip:$id")
+    /** The story that [page] is from, for telling it in the past: its pages, the ways to tell it, and the learner's own last telling. */
+    fun past(page: String): dynamic = json("title" to tr(RETOLD), "pages" to NewWords.pages(page).toTypedArray(), "round" to Retellings.prompt(page).id, "mine" to Retellings.last(store.told.values, page)?.let { short(it) }, "speak" to !set.listenOnly,
+        "ways" to Way.entries.data { w -> json("id" to w.name, "label" to tr(w.label), "how" to RetoldSay.HOW.getValue(w).data(), "blind" to (w == Way.MEMORY), "slow" to (w == Way.DETAIL), "hint" to tr(when (w) {
+            Way.DETAIL -> "You know what happens. Listen to how it's said now that it's over."
+            Way.FLOW -> "The same story, faster. Let it run, and look at the pictures."
+            Way.MEMORY -> "Your helper told this one without looking. Find each picture yourself as you listen."
+        })) }, "says" to RetoldSay.let { json("title" to it.TITLE.data(), "past" to it.PAST.data(), "next" to it.NEXT.button(), "held" to it.HELD.data(), "on" to it.GO_ON.button(), "end" to it.END.button(), "done" to it.DONE.data()) })
 
     private companion object {
         val WEEK = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
