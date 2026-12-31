@@ -55,16 +55,31 @@ class TogetherTest {
     }
 
     @Test fun aStoryIsBuiltThenToldThenToldWithoutThePictures() {
-        for ((id, pages) in Together.TALES.filter { it.second.isNotEmpty() }) {
+        for ((id, pages) in Together.TALES.filter { t -> t.second.isNotEmpty() && Wordless.STORIES.none { it.id == t.first } }) {
             val book = content.books.single { it.id == id }; val l = steps(Together.story(id)); assertTrue(pages.size in 4..8, id)
             assertTrue(book.leaves.map { book.picture(it) }.containsAll(l.first { it.part == Doing.TELL }.pages), id)
             assertEquals(List(pages.size) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part }); assertEquals(l.last().pages, l.filter { it.part == Doing.SEE }.flatMap { it.pages })
         }
     }
 
+    /** Phase 2A: twenty stories of six pictures or more, with a question of its own to ask about each picture. */
+    @Test fun ourOwnStoriesHaveAQuestionForEachPicture() {
+        val own = Wordless.STORIES; assertTrue(own.size >= 20)
+        assertEquals(Together.TALES.size, Together.TALES.map { it.first }.toSet().size, "no two stories share a name")
+        for (w in own) {
+            assertTrue(w.asks.size >= 6, w.id); assertTrue(content.books.none { it.id == w.id } && content.tales.none { it.id == w.id }, w.id)
+            val l = steps(Together.story(w.id)); val pages = w.asks.indices.map { "wordless/${w.id}-0${it + 1}.jpg" }
+            assertEquals(List(w.asks.size) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part })
+            assertEquals(pages.map { listOf(it) } + listOf(pages, pages), l.map { it.pages })
+            for ((s, ask) in l.zip(w.asks)) { assertEquals(ask, s.word); assertTrue(ask.ur in s.helper.ur && ask.hi in s.helper.hi && ask.ro in s.helper.ro && ask.en in s.helper.en) }
+        }
+        for (ask in own.flatMap { it.asks }) assertTrue(ask.ur.endsWith("؟") && listOf(ask.hi, ask.ro, ask.en).all { it.endsWith("?") }, "a question, not a script: ${ask.en}")
+        assertEquals(own.sumOf { it.asks.size }, own.flatMap { it.asks }.toSet().size, "each picture has its own")
+    }
+
     /** An old tale has one drawing: they say what happens in it, what came before and what comes next. */
     @Test fun aStoryCanGrowOutOfOneDrawing() {
-        val drawn = Together.TALES.filter { it.second.isEmpty() }.map { it.first }; assertEquals(content.fables.map { it.id }.toSet(), drawn.toSet()); assertEquals("croc", Together.TALES[0].first, "a book's story comes first")
+        val drawn = Together.TALES.filter { it.second.isEmpty() }.map { it.first }; assertEquals(content.fables.map { it.id }.toSet(), drawn.toSet()); assertTrue(Together.TALES[0].second.isNotEmpty(), "a story with all its pictures comes first")
         for (id in drawn) { val l = steps(Together.story(id)); assertEquals(List(3) { Doing.SEE } + Doing.TELL + Doing.RECALL, l.map { it.part }); assertEquals(setOf(listOf("covers/$id.jpg")), l.map { it.pages }.toSet()); assertEquals(3, l.take(3).map { it.word.ur }.toSet().size) }
     }
 

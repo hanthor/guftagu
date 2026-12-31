@@ -2,22 +2,30 @@ package app.guftagu
 
 import kotlin.random.Random
 
-/** A picture and its name. [many] when speakers use the plural for it: ye chaawal hain. */
-data class PointItem(val picture: String, val line: Line, val many: Boolean = false) {
+/** A picture and its name. [many] when speakers use the plural for it: ye chaawal hain. With [doing], [line] is a whole sentence instead of a name: larka daur raha hai. */
+data class PointItem(val picture: String, val line: Line, val many: Boolean = false, val doing: Boolean = false) {
     private fun say(ur: String, hi: String, ro: String, en: String): Line {
         val the = "the " + line.en.removePrefix("a ").removePrefix("an ").removePrefix("the ")
         return Line(ur.replace("@", line.ur).replace("#", if (many) "ہیں" else "ہے"), hi.replace("@", line.hi).replace("#", if (many) "हैं" else "है"),
             ro.replace("@", line.ro).replace("#", if (many) "hain" else "hai"), en.replace("@", the).replace("#", if (manyInEnglish) "are" else "is"))
     }
     /** English counts some things differently: chashma is one, glasses are several. */
-    private val manyInEnglish get() = !line.en.startsWith("a ") && !line.en.startsWith("an ") && line.en.endsWith("s")
+    private val manyInEnglish get() = !line.en.startsWith("a ") && !line.en.startsWith("an ") && (line.en.endsWith("s") && !line.en.endsWith("ss") || line.en == "people")
+    /** What is said around a whole sentence. */
+    private fun around(ur: String, hi: String, ro: String, en: String) = Line(ur.replace("@", line.ur), hi.replace("@", line.hi), ro.replace("@", line.ro), en.replace("@", line.en).replaceFirstChar { it.uppercase() })
     /** "This is a cup." [turn] changes the wording from one time to the next. */
     fun name(turn: Int = 0): Line {
+        if (doing) return if (turn % 2 == 0) around("@۔", "@।", "@.", "@.") else around("دیکھیے، @۔", "देखिए, @।", "dekhiye, @.", "Look, @.")
         val hi = if (many) "ये" else "यह"; val ro = if (many) "ye" else "yeh"; val en = (if (manyInEnglish) "These are " else "This is ") + line.en
         return if (turn % 2 == 0) say("یہ @ #۔", "$hi @ #।", "$ro @ #.", "$en.") else say("دیکھیے، یہ @ #۔", "देखिए, $hi @ #।", "dekhiye, $ro @ #.", "Look, ${en.replaceFirstChar { it.lowercase() }}.")
     }
     /** "Where is the cup?" None of the ways to ask needs a different form of the noun, so that each fits every word. */
-    fun ask(turn: Int = 0): Line = when (turn % WAYS) {
+    fun ask(turn: Int = 0): Line = if (doing) when (turn % WAYS) {
+        0 -> around("کس تصویر میں @؟", "किस तस्वीर में @?", "kis tasveer mein @?", "Which is the picture where @?")
+        1 -> around("وہ تصویر دکھائیے جس میں @۔", "वह तस्वीर दिखाइए जिसमें @।", "vo tasveer dikhaaiye jis mein @.", "Show me the picture where @.")
+        2 -> around("@۔ یہ کون سی تصویر ہے؟", "@। यह कौन-सी तस्वीर है?", "@. yeh kaun si tasveer hai?", "@. Which picture is it?")
+        else -> around("اب وہ تصویر ڈھونڈیے جس میں @۔", "अब वह तस्वीर ढूँढिए जिसमें @।", "ab vo tasveer dhoondiye jis mein @.", "Now find the picture where @.")
+    } else when (turn % WAYS) {
         0 -> say("@ کہاں #؟", "@ कहाँ #?", "@ kahaan #?", "Where # @?")
         1 -> say("@ دکھائیے۔", "@ दिखाइए।", "@ dikhaaiye.", "Show me @.")
         2 -> say("کس تصویر میں @ #؟", "किस तस्वीर में @ #?", "kis tasveer mein @ #?", "Which picture has @?")
@@ -150,7 +158,7 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
 
         fun readAll(text: String): List<PointPack> = Content.blocks(text).map { (h, body) ->
             PointPack(h[0], h[1], h[2], body.filter { it.startsWith('=') }.map { raw ->
-                val p = Content.cells(raw.drop(1)); PointItem(p[0], Line(p[1], p[2], p[3], p[4]), p.getOrNull(5) == "many")
+                val p = Content.cells(raw.drop(1)); PointItem(p[0], Line(p[1], p[2], p[3], p[4]), p.getOrNull(5) == "many", p.getOrNull(5) == "doing")
             })
         }
 
