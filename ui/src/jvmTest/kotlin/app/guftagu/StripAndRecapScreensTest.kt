@@ -175,6 +175,47 @@ class StripAndRecapScreensTest {
         ui.waitForIdle()
     }
 
+    private fun byEar() {
+        repeat(3) { tap("Next picture") }
+        tap("Put them in order")
+        repeat(4) { i ->
+            ui.onAllNodes(hasContentDescription("Picture ", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick()
+            ui.waitForIdle()
+            tap(if (i < 3) "Next" else "Now see the story")
+        }
+    }
+
+    @Test fun soloStripGoesOnToSpeakingAndTelling() {
+        val env = makeEnv()
+        val guest = content.strips.first { it.id == "guest" }
+        var round by mutableIntStateOf(0)
+        show(env) { key(round) { StripScreen(env, guest) } }
+        byEar()
+        tap("What would they say?")
+        assertEquals(100L, env.store.finished["strip:guest"], "the listening counts as soon as it is done")
+        guest.spoken.forEachIndexed { i, _ ->
+            ui.onNodeWithText("One way to say it").assertDoesNotExist()
+            tap("Show me one way to say it")
+            ui.onNodeWithText("One way to say it").assertExists()
+            tap(if (i < guest.spoken.size - 1) "Next" else "Tell it as a story")
+        }
+        tap("Hear it told")
+        ui.onNodeWithText("Finish").assertExists()
+        // Another day it can start with the telling.
+        round = 1; ui.waitForIdle()
+        tap("Tell it as a story")
+        ui.onNodeWithText("Hear it told").assertExists()
+    }
+
+    @Test fun listeningOnlyEndsWithTheStory() {
+        val env = makeEnv(Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } })
+        show(env) { StripScreen(env, content.strips.first()) }
+        byEar()
+        ui.onNodeWithText("What would they say?").assertDoesNotExist()
+        tap("Finish")
+        assertEquals(100L, env.store.finished["strip:guest"])
+    }
+
     @Test fun soloStripCompletesAllThreeStages() {
         val env = makeEnv()
         val guest = content.strips.first { it.id == "guest" }

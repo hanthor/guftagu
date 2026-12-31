@@ -82,7 +82,7 @@ for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`
 // The busy pictures to talk about with a helper.
 const busyFiles = readdirSync(join(ASSETS, 'busy')).sort(), BUSY = `/a/busy-${sha(Buffer.concat(busyFiles.map(f => readFileSync(join(ASSETS, 'busy', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, BUSY)); for (const f of busyFiles) copyFileSync(join(ASSETS, 'busy', f), join(OUT, BUSY, f))
-// The 48 pictures of the Everyday situations strips (#198).
+// The pictures of the Everyday situations strips (#198).
 const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
 // Optional watercolor scene illustrations pilot (lazy-loaded, excluded from firstFiles).

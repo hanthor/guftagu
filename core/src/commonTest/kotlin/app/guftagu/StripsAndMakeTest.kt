@@ -40,18 +40,21 @@ class StripsAndMakeTest {
         }
     }
 
-    @Test fun twelveSoloStripsMatchTogetherAndScheduleInPhase2Only() {
+    @Test fun soloStripsMatchTogetherAndScheduleInPhase2Only() {
         val togetherIds = Together.STRIPS.map { it.id }
         assertEquals(togetherIds, content.strips.map { it.id })
         content.strips.forEach { s ->
             assertEquals(4, s.panels.size, "${s.id} should have 4 panels")
+            assertTrue(s.spoken.size >= 2, "${s.id} should have somebody speaking in two pictures or more")
             assertEquals((1..4).map { "strips/${s.id}-0$it.jpg" }, s.panels.map { it.image })
             val order = s.shuffledOrder(Random(42))
             assertEquals(listOf(0, 1, 2, 3), order.sorted())
             assertNotEquals(listOf(0, 1, 2, 3), order)
         }
 
+        assertTrue(content.strips.size >= 57)
         val guest = content.strips.first()
+        assertEquals(listOf(0, 1, 1, 1), guest.panels.map { it.says.size }, "a line belongs to the picture it is said in")
         val s = Store(null, { 100L }) {}
         guest.keep(s, content.common, 1000, guest.panels.take(2).map { it.cue }, guest.panels.drop(2).map { it.cue })
         assertEquals(100L, s.finished["strip:guest"])

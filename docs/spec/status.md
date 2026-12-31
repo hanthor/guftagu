@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 14 | 6 | 7 |
+| [Phase 1](phase-1.md) | 15 | 5 | 7 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **49** | **40** | **17** |
+| **All** | **50** | **39** | **17** |
 
 ## What can start now
 
@@ -30,7 +30,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Writing and drawing
 
-1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
@@ -60,7 +59,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 27 | 22 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
-| [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
+| [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 57 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 16 | 16 |
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 216 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
@@ -89,7 +88,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
 | [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) | partial | code | Naming a picture works with a helper; there is no ladder, and no link to words met last time. |
 | [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it) | missing | code | All of it. |
-| [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures) | partial | content | 12 of 57 situations. |
 | [P1-21 Asking questions](phase-1.md#p1-21--asking-questions) | partial | code | Eight questions to understand, none to ask. |
 | [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather) | missing | code | All of it. |
 | [P1-23 Out and about](phase-1.md#p1-23--out-and-about) | missing | code | All of it. |

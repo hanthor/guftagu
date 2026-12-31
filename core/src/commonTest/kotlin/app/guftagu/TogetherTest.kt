@@ -137,7 +137,7 @@ class TogetherTest {
     }
 
     @Test fun everydaySituationsFollowFourPanelsAndRotate() {
-        assertEquals(12, Together.STRIPS.size)
+        assertEquals(57, Together.STRIPS.size)
         for (strip in Together.STRIPS) {
             val full = steps(Together.situation(strip.id))
             assertEquals(List(4) { Doing.SEE } + Doing.TELL + Doing.RECALL, full.map { it.part })
@@ -155,6 +155,9 @@ class TogetherTest {
         }
         assertEquals(Together.STRIPS.map { it.id }, seen)
         assertTrue(Together.nextStrip(s.finished) in seen)
+        // The first few to choose from: the one that is on, then those not done yet.
+        val some = Together.someStrips(mapOf("$TOGETHER:strip:guest" to 3L), "rain").map { it.id }
+        assertEquals(8, some.size); assertEquals("rain", some.first()); assertFalse("guest" in some)
         assertTrue(s.words.isEmpty())
     }
 

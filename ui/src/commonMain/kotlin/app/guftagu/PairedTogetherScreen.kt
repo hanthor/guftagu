@@ -50,6 +50,7 @@ private object LiveCopy {
     val DIRECT = Line("وائی فائی پر سیدھا رابطہ", "वाई-फ़ाई पर सीधा जुड़ाव", "Wi-Fi par seedha judaav", "Direct on Wi-Fi")
     val RELAY = Line("محفوظ پیئر ٹو پیئر رابطہ", "सुरक्षित पीयर-टू-पीयर जुड़ाव", "Surakshit peer-to-peer judaav", "Encrypted peer-to-peer")
     val CONNECTED = Line("جڑا ہوا ہے", "जुड़ा हुआ है", "Juda hua hai", "Connected")
+    val ALL_STRIPS = Line("سب دکھائیں", "सब दिखाएँ", "sab dikhaaen", "Show all of them")
     val CHOOSE_STRIP = Line("کوئی حالت چنیں", "कोई स्थिति चुनें", "Koi sthiti chunein", "Choose a situation")
     val RECAP_TITLE = Line("آخر میں خلاصہ ریکارڈ کریں", "आख़िर में सारांश रिकॉर्ड करें", "Aakhir mein khulaasa record karein", "Record a session recap")
     val RECORD_RECAP = Line("خلاصہ ریکارڈ کر کے بھیجیں", "सारांश रिकॉर्ड करके भेजें", "Khulaasa record karke bhejein", "Record and send recap")
@@ -89,7 +90,9 @@ private object LiveCopy {
 
     var mode by rememberSaveable { mutableStateOf("point") }
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in env.store.finished) }
-    var stripId by rememberSaveable { mutableStateOf(Together.nextStrip(env.store.finished)) }
+    val firstStrip = rememberSaveable { Together.nextStrip(env.store.finished) }
+    var stripId by rememberSaveable { mutableStateOf(firstStrip) }
+    var everyStrip by rememberSaveable { mutableStateOf(false) }
     var taleId by rememberSaveable { mutableStateOf(Together.nextTale(env.store.finished)) }
     var saveToLib by rememberSaveable { mutableStateOf(true) }
     var sending by remember { mutableStateOf(false) }
@@ -173,13 +176,15 @@ private object LiveCopy {
             } else if (mode == "strip") Panel {
                 Text(if (isNurturer) nSay(LiveCopy.CHOOSE_STRIP) else tr("Choose a situation"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Together.STRIPS.forEach { st ->
+                    val some = if (everyStrip) Together.STRIPS else Together.someStrips(env.store.finished, firstStrip)
+                    some.forEach { st ->
                         FilterChip(
                             stripId == st.id,
                             { stripId = st.id },
                             { Text(if (isNurturer) st.helper.read(script).take(22) else tr(st.title)) },
                         )
                     }
+                    if (!everyStrip) TextButton({ everyStrip = true }) { Text(if (isNurturer) nSay(LiveCopy.ALL_STRIPS) else tr("Show all of them")) }
                 }
             }
 

@@ -10,7 +10,7 @@ A design specification and empirical content audit for placing every Guftagu act
 - **Backup compatibility:** [Backup format](backup-format.md).
 - **Framework, content & expansion specs:** [GPA × ALG curriculum framework & audit](gpa-alg-framework.md) · [Phase 1 & 2 content spec](phase1-phase2-content.md) · [Nurturer pairing & private life stories](nurturer-pairing.md) · [Multi-language expansion](multi-language.md).
 
-**Status:** Implemented across core, Android/iOS UI, web, MCP agent, Phase 2 survival phrase deck (`e01`..`e32`), and 12 original 4-panel `"Everyday situations"` picture strips.
+**Status:** Implemented across core, Android/iOS UI, web, MCP agent, Phase 2 survival phrase deck (`e01`..`e32`), and 57 original 4-panel `"Everyday situations"` picture strips.
 
 **Contents:** [In short](#in-short) · [1. What is disconnected today](#1-what-is-disconnected-today) · [2. The six phases (ALG × GPA)](#2-the-six-phases-alg--gpa) · [3. The Hindi–Urdu slider, scripts, and instructor language](#3-the-hindiurdu-slider-scripts-and-instructor-language) · [4. How the 6 phases and 13 thematic units work together](#4-how-the-6-phases-and-13-thematic-units-work-together) · [5. Content placement system](#5-content-placement-system) · [6. Learner placement and dynamic phase progression](#6-learner-placement-and-dynamic-phase-progression) · [7. The learning ramp and curve](#7-the-learning-ramp-and-curve) · [8. Empirical content audit and gap analysis](#8-empirical-content-audit-and-gap-analysis) · [9. Architecture and phased implementation roadmap](#9-architecture-and-phased-implementation-roadmap) · [Settled decisions](#settled-decisions)
 
