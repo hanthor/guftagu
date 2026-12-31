@@ -119,7 +119,7 @@ class SharedScreensTest {
             Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
             Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
-            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "I'm helping someone learn", "nurturer"),
+            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "Who finds it first?", "refresh:two"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
             Triple("speaking", "Tell it to your helper", Tales.PAGE), Triple("speaking", "Sentence by sentence", Sentences.PAGE), Triple("speaking", "Lists to draw on", Lists.PAGE), Triple("speaking", "How a day goes", Events.PAGE), Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"), Triple("speaking", "Sorry, please, would you mind", "acts"),
@@ -204,6 +204,28 @@ class SharedScreensTest {
         var steps = 0; var misses = 0
         while (!here("Finish")) { if (here("Next")) { misses++; assertTrue(here("Tell them how it is.")); onNodeWithText("Next").performClick() } else onNodeWithText("Yes").performClick(); assertTrue(++steps < 60, "never ends") }
         assertTrue(misses >= 4); assertTrue(YesNo.KEY in env.store.finished); onNodeWithText("Another round").performClick(); assertTrue(here("Is that true?"))
+    }
+
+    @Test fun `the big review keeps what was heard when it is left halfway`() = runComposeUiTest {
+        env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { RefreshScreen(env, false) {} } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        onNodeWithText("With a helper").performClick(); assertTrue(here("Say this aloud, then let them tap the picture."))
+        onNodeWithText("I don't know").performClick(); assertTrue(here("Listen, then tap this picture")); assertFalse(here("I don't know"))
+        onNodeWithText("Enough for now").performClick(); assertTrue(here("You found 0 of 1 by ear")); assertTrue(here("Hear these once more"))
+        assertTrue(here("Still to come: ${env.store.pictures.size - 1}. They will be the first ones next time.")); assertTrue(Refresh.KEY in env.store.finished)
+        onNodeWithText("Go on with the review").performClick(); assertTrue(here("Listen, then tap this picture"))
+    }
+
+    @Test fun `two players race for the pictures`() = runComposeUiTest {
+        env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { RefreshScreen(env, true) {} } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        fun taps(player: Int) = onAllNodes(SemanticsMatcher("player $player") { n -> n.config.getOrElse(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) { emptyList() }.any { it.startsWith("Player $player, ") } })
+        assertTrue(here("Player 1: 0")); assertTrue(here("Player 2: 0")); var steps = 0
+        // Both tap the first picture, and then go on: somebody wins some of them, and it ends.
+        while (!here("Another game")) { if (here("Next")) onNodeWithText("Next").performClick() else { taps(1 + steps % 2)[0].performClick(); if (!here("Next")) taps(2 - steps % 2)[0].performClick() }; assertTrue(++steps < 400, "never ends") }
+        assertTrue("refresh:two" in env.store.finished); assertTrue(env.store.words.isEmpty(), "a game says nothing about one learner"); onNodeWithText("Another game").performClick(); assertTrue(here("Player 1: 0"))
     }
 
     @Test fun `commands go on by themselves, with time to move`() = runComposeUiTest {

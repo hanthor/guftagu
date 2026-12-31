@@ -153,9 +153,10 @@ Our addition from the listening-first approach: plenty of speech that pictures m
 At meetings 7 and 15 everything met so far comes back in one go.
 - Must: a review by ear over every pack so far, longest unheard first.
 - Must: the same review as a two-person game.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-04
+- Have: core/src/commonMain/kotlin/app/guftagu/Refresh.kt#class RefreshRun, core/src/commonTest/kotlin/app/guftagu/RefreshTest.kt#everythingMetComesTheLongestUnheardFirst, core/src/commonTest/kotlin/app/guftagu/RefreshTest.kt#twoPlayersRaceForEachPicture, ui/src/commonMain/kotlin/app/guftagu/RefreshScreen.kt, web/test/refresh.test.mjs
 - Source: Phase 1 guide, meetings 7 and 15
 
 ## 1B: beginning to speak

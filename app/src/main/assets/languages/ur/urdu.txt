@@ -4694,3 +4694,19 @@ Your drawing | آپ کی بنائی ہوئی تصویر | आपकी बना
 Your partner's drawing so far | ساتھی نے اب تک یہ بنایا ہے | साथी ने अब तक यह बनाया है
 Tell them what to change. | انھیں بتائیے کہ کیا بدلنا ہے۔ | उन्हें बताइए कि क्या बदलना है।
 Tap what you got right. | جو صحیح بنا ہو، اسے چھوئیے۔ | जो सही बना हो, उसे छुइए।
+The big review | بڑی دہرائی | बड़ी दोहराई
+Everything you've met so far, by ear | اب تک کی سب تصویریں، سن کر | अब तक की सब तस्वीरें, सुनकर
+What you haven't heard for longest comes first. Stop whenever you like. | جو سب سے زیادہ عرصے سے نہیں سنا، وہ پہلے آتا ہے۔ جب چاہیں رک جائیے۔ | जो सबसे ज़्यादा अरसे से नहीं सुना, वह पहले आता है। जब चाहें रुक जाइए।
+Who finds it first? | پہلے کون ڈھونڈے گا؟ | पहले कौन ढूँढेगा?
+Two players, the same pictures, and one voice | دو کھلاڑی، ایک جیسی تصویریں، اور ایک آواز | दो खिलाड़ी, एक जैसी तस्वीरें, और एक आवाज़
+Put the phone between you. The first to tap the right picture wins it, and %d pictures win the game. | فون دونوں کے بیچ میں رکھیے۔ جو صحیح تصویر پہلے چھوئے، تصویر اس کی۔ جس کی %d تصویریں ہو جائیں، وہ جیتا۔ | फ़ोन दोनों के बीच में रखिए। जो सही तस्वीर पहले छुए, तस्वीर उसकी। जिसकी %d तस्वीरें हो जाएँ, वह जीता।
+Player %d found it | کھلاڑی %d نے ڈھونڈ لی | खिलाड़ी %d ने ढूँढ ली
+Player %d wins! | کھلاڑی %d کی جیت! | खिलाड़ी %d की जीत!
+It's a draw! | مقابلہ برابر رہا! | मुक़ाबला बराबर रहा!
+This is the one | یہ رہی | यह रही
+Nobody knows | کسی کو نہیں معلوم | किसी को नहीं मालूम
+I don't know | مجھے نہیں معلوم | मुझे नहीं मालूम
+Enough for now | ابھی اتنا کافی ہے | अभी इतना काफ़ी है
+Go on with the review | دہرائی جاری رکھیے | दोहराई जारी रखिए
+Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
+Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
