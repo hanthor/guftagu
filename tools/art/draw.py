@@ -1,6 +1,8 @@
 """Draws the Library's pictures: python3 tools/art/draw.py writes app/src/main/assets/languages/ur/art.txt, and with a folder also an .svg of each to look at.
 
 Each is 120 by 80. In art.txt "# name | colour" begins one, with what is behind it, and each line after is a colour, a width (0 for a filled shape) and a path.
+A mark after a colour, such as CLAY + '*', says that the shape can take another colour. The top of drawings.txt has all the marks, and how to put these drawings together in words.
+Drawings and pictures written by hand go in drawings.txt. This program doesn't touch them.
 """
 import math, sys
 from pathlib import Path
@@ -113,7 +115,7 @@ pic('si_between_trees', CREAM, (SAND, box(0, 66, 120, 14)), (BROWN, box(16, 42, 
 # Weather contrast (1)
 pic('si_sun_bright', SKY, (MINT, box(0, 64, 120, 16)), (GOLD, circ(60, 34, 16)), (GOLD, 3.5, 'M60,8V14M60,54V60M34,34H40M80,34H86M42,16L46,20M78,16L74,20M42,52L46,48M78,52L74,48'), (SAND, box(0, 70, 120, 10)))
 
-def svg(name): b, s = P[name]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
+def svg(name): b, s = P[name]; s = [(c[:6], w, d) for c, w, d in s]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':
     top = Path(__file__).resolve().parents[2]
     (top / 'app/src/main/assets/languages/ur/art.txt').write_text(''.join(f'# {k} | {b}\n' + ''.join(f'{c} {n(w)} {d}\n' for c, w, d in s) for k, (b, s) in P.items()))

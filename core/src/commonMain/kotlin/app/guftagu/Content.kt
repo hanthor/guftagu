@@ -59,7 +59,8 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
                 /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "",
                 /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null,
-                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList()) {
+                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList(),
+                /** Read by the phone's voice, a segment at a time, with no sound of its own; see [Shelf.spoken]. */ val spoken: Boolean = false) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
@@ -219,7 +220,7 @@ class Content(read: (String) -> String) {
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
     fun previewOf(story: Story): String = (metadata.of("story", story.id) ?: metadata.of("tale", story.id))?.preview.orEmpty()
     /** The Library's drawings. */
-    val art by lazy { Art(read("art.txt")) }
+    val art by lazy { Art(read("art.txt"), read("drawings.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = Common(read("common.txt"), runCatching { read("readings.txt") }.getOrDefault(""))

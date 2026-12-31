@@ -1657,7 +1657,7 @@ Mostly the meaning. Several voices on one question helps, because each answer ex
 Mostly the meaning. Hearing a line again with what came just before often settles it. | زیادہ تر مطلب پر۔ کسی سطر کو اس سے ذرا پہلے کی بات کے ساتھ دوبارہ سننے سے اکثر مطلب کھل جاتا ہے۔ | ज़्यादातर मतलब पर। किसी सतर को उससे ज़रा पहले की बात के साथ दोबारा सुनने से अक्सर मतलब खुल जाता है।
 Your listening shelf | آپ کی سنی ہوئی باتیں | आपकी सुनी हुई बातें
 What you've already worked through, one after another | جو آپ سن چکے ہیں، ایک کے بعد ایک | जो आप सुन चुके हैं, एक के बाद एक
-Nothing is here yet. Finish a few recordings first. | یہاں ابھی کچھ نہیں۔ پہلے کچھ ریکارڈنگ پوری سن لیجیے۔ | यहाँ अभी कुछ नहीं। पहले कुछ रिकॉर्डिंग पूरी सुन लीजिए।
+Nothing is here yet. What you finish listening to will come here. | یہاں ابھی کچھ نہیں۔ جو آپ پورا سن لیں گے، وہ یہاں آتا جائے گا۔ | यहाँ अभी कुछ नहीं। जो आप पूरा सुन लेंगे, वह यहाँ आता जाएगा।
 Play them again | پھر سے سنیے | फिर से सुनिए
 Pause | ذرا روکیے | ज़रा रोकिए
 Carry on | آگے چلائیے | आगे चलाइए
@@ -1670,7 +1670,8 @@ Keep this page open while you listen. | سنتے وقت یہ صفحہ کھلا �
 How long? | کتنی دیر؟ | कितनी देर?
 In this mix | اس بار کیا کیا ہے | इस बार क्या क्या है
 Another mix | کچھ اور ملا کر | कुछ और मिला कर
-Your shelf is still short. It grows with each recording you finish. | ابھی یہاں تھوڑی سی چیزیں ہیں۔ ہر ریکارڈنگ پوری کرنے پر بڑھتی جائیں گی۔ | अभी यहाँ थोड़ी सी चीज़ें हैं। हर रिकॉर्डिंग पूरी करने पर बढ़ती जाएँगी।
+Your shelf is still short. It grows with everything you finish listening to. | ابھی یہاں تھوڑی سی چیزیں ہیں۔ جو کچھ آپ پورا سنیں گے، یہاں بڑھتا جائے گا۔ | अभी यहाँ थोड़ी सी चीज़ें हैं। जो कुछ आप पूरा सुनेंगे, यहाँ बढ़ता जाएगा।
+The phone's voice | فون کی آواز | फ़ोन की आवाज़
 Heard today | آج سنی | आज सुनी
 Heard yesterday | کل سنی | कल सुनी
 Heard %d days ago | %d دن پہلے سنی | %d दिन पहले सुनी

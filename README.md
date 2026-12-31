@@ -36,7 +36,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and Practise, Speaking lists every question your downloads can answer.
 
-**Your listening shelf:** recordings you've finished play one after another while you walk or cook, recent ones most. They go on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
+**Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.
 
@@ -119,7 +119,8 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/languages/ur/`: everything in one language; Urdu, with Hindi, is the only one. `language.txt` names its scripts, phone voices and the places its recordings are from, and a test checks them against the code.
 - `app/src/main/assets/languages/ur/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
 - `app/src/main/assets/languages/ur/tales.txt`: the longer stories and the old tales, with who made each. `covers/` has their covers and drawings.
-- `app/src/main/assets/languages/ur/art.txt`: the Library's drawings. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
+- `app/src/main/assets/languages/ur/drawings.txt`: drawings written by hand, and pictures made of them in words, such as `2 small red cup on table`. Its first lines say how, and `just draw` shows them all.
+- `app/src/main/assets/languages/ur/art.txt`: the Library's drawings and more. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
 - `app/src/main/assets/languages/ur/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
 - `app/src/main/assets/languages/ur/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/languages/ur/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.

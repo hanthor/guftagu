@@ -105,7 +105,10 @@ data class WordClarification(
     val audioExt: String = "m4a",
     val seconds: Float = 0f,
     val sha256: String = "",
-)
+) {
+    /** When it was recorded, in milliseconds since 1970, which its id tells ("wsw_1767000000000_a1b2c3"), or 0. */
+    val made: Long get() = id.split('_').getOrNull(1)?.toLongOrNull() ?: 0L
+}
 
 /** A private personal story (from a paired nurturer or imported by the learner). */
 data class PrivateStory(

@@ -12,8 +12,8 @@ Everything in this phase rests on things that can be shown.
 - Must: colours, sizes, numbers and positions are shown by changing or combining drawings, not by a separate drawing for each sentence.
 - Status: partial
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Art.kt, app/src/main/assets/languages/ur/art.txt, tools/art
-- Gap: 81 drawings exist. Drawings can't yet be combined, coloured or counted from a text file.
+- Have: core/src/commonMain/kotlin/app/guftagu/Drawings.kt#fun picture, app/src/main/assets/languages/ur/drawings.txt, app/src/main/assets/languages/ur/art.txt, tools/art, core/src/commonTest/kotlin/app/guftagu/DrawingsTest.kt
+- Gap: Pictures can be put together, coloured and counted in words. More single drawings are needed: people, actions, the body, clothes and places come with the packs of P1-04.
 - Check: art >= 250
 - Source: Phase 1 guide, materials for meetings
 

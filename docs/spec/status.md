@@ -4,14 +4,14 @@
 
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
-| [Every phase](everywhere.md) | 10 | 6 | 0 |
+| [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 4 | 15 | 8 |
 | [Phase 2](phase-2.md) | 3 | 10 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **25** | **61** | **20** |
+| **All** | **26** | **60** | **20** |
 
 ## What can start now
 
@@ -20,13 +20,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) (13 wait for it)
-1. [X-05 A growing listening shelf](everywhere.md#x-05--a-growing-listening-shelf) (7 wait for it)
 1. [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) (6 wait for it)
 1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
 1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
 1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
+1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
 
 ### Writing and drawing
 
@@ -54,7 +54,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 81 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 91 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 7 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 44 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
@@ -75,13 +75,12 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | Status | Who | What is missing |
 | --- | --- | --- | --- |
-| [X-05 A growing listening shelf](everywhere.md#x-05--a-growing-listening-shelf) | partial | code | Picture packs, strips and word recordings don't join the shelf yet. |
 | [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order) | partial | code | The roadmap page describes six phases, but there is no ordered list of sessions inside one. |
 | [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) | partial | code | From Phase 3 up there is a placement probe, but no check a learner in the middle of the course is offered. |
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
-| [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) | partial | code | 81 drawings exist. Drawings can't yet be combined, coloured or counted from a text file. |
+| [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) | partial | code | Pictures can be put together, coloured and counted in words. More single drawings are needed: people, actions, the body, clothes and places come with the packs of P1-04. |
 | [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
 | [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | partial | content | Seven packs with 44 pictures, all of them things. People, actions, body, family and clothes have none yet. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |

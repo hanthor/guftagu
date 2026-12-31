@@ -14,6 +14,7 @@ import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -24,6 +25,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.ShadowTextToSpeech
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -74,6 +76,28 @@ class ShelfTest {
         val before = app.store.log().seconds; pass(400); assertTrue("time counts", app.store.log().seconds > before + 30)
         pass(3000); assertTrue(has("That's the whole mix.")); shot("over"); tap("Play them again"); assertTrue(has("1 of 5"))
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle(); scenario.onActivity { assertFalse("leaving stops it", it.env.clips.playing) }
+    }
+
+    /** From the first phase there is something to hear again: what the phone's voice reads, with the phone locked too. */
+    @Test fun picturePacksAreReadWithThePhoneLocked() {
+        ShadowTextToSpeech.reset(); ShadowTextToSpeech.addLanguageAvailability(java.util.Locale("hi", "IN"))
+        val packs = app.content.pointing.take(3); packs.forEach { app.store.finish(it.key) }
+        day += 1; scenario = ActivityScenario.launch(MainActivity::class.java)
+        val voice = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
+        scenario.onActivity { voice.onInitListener.onInit(android.speech.tts.TextToSpeech.SUCCESS) }; ui.waitForIdle()
+        shelf(); assertTrue(has("Heard yesterday")); assertTrue(has(packs[0].title)); shot("spoken")
+        // The simulated voice takes no time to say a line, so the whole mix is over at once.
+        tap("Start listening"); pass(1); val run = app.shelf!!; assertEquals(packs.map { it.key }.toSet(), run.list.map { it.id }.toSet())
+        packs.forEach { p -> assertTrue(p.id, voice.spokenTextList.containsAll(p.items.map { it.name().hi })) }
+        assertTrue(run.over); assertTrue(has("That's the whole mix."))
+        val phone = InstrumentationRegistry.getInstrumentation()
+        scenario.onActivity {
+            run.start(run.list); assertTrue(it.speaker.reading)
+            phone.callActivityOnPause(it); phone.callActivityOnStop(it)
+            assertTrue("it reads on", run.on && it.speaker.reading)
+        }
+        pass(1); assertTrue("to the end", run.over)
+        scenario.onActivity { phone.callActivityOnRestart(it); phone.callActivityOnStart(it); phone.callActivityOnResume(it) }
     }
 
     @Test fun choosingALength() {

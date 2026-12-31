@@ -35,8 +35,8 @@ class Carrier(private val outside: Outside, private val turns: Turns, private va
         run = shelf; shelf.changed = ::changed; outside.open(::hear)
     }
 
-    /** The app has gone to the background: [rest] stops what never goes on there, and [recordings] the player, which a shelf that is on still needs. */
-    fun leftApp(rest: () -> Unit, recordings: () -> Unit) { rest(); if (!on) recordings() }
+    /** The app has gone to the background: [rest] stops what never goes on there, and [sound] the player and the voice, which a shelf that is on still needs. */
+    fun leftApp(rest: () -> Unit, sound: () -> Unit) { rest(); if (!on) sound() }
 
     private fun hear(what: Signal) {
         val r = run ?: return
