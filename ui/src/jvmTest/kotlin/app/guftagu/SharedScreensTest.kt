@@ -116,7 +116,7 @@ class SharedScreensTest {
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
             Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
-            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
+            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
@@ -126,6 +126,20 @@ class SharedScreensTest {
             opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened, "$part: $title")
         }
     }
+
+    @Test fun `commands go on by themselves, with time to move`() = runComposeUiTest {
+        mainClock.autoAdvance = false
+        fun pass(ms: Long) { mainClock.advanceTimeBy(ms); waitForIdle() }
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { CommandScreen(env, content.routines.first()) } } } }
+        pass(500); onNodeWithText("Start").performClick(); pass(500)
+        onNodeWithText("Listen, watch, and do the same").assertExists(); onNodeWithText("Stand up").assertExists()
+        pass(3000); onNodeWithText("Stand up").assertExists(); pass(3000); onNodeWithText("Sit down").assertExists()
+        pass(5000); onNodeWithText("Listen, and do it.").assertExists(); onNodeWithText("Not yet").assertDoesNotExist()
+        pass(5000); onNodeWithText("This is what it was").assertExists(); onNodeWithText("Not yet").performSemanticsAction(SemanticsActions.OnClick)
+        pass(500); onNodeWithText("Listen, watch, and do the same").assertExists()
+        onNodeWithText("Pause").performClick(); pass(500); pass(60_000); onNodeWithText("Listen, watch, and do the same").assertExists(); onNodeWithText("Carry on").assertExists()
+    }
+    @Test fun `a routine of commands holds up small, with large text, light and dark`() = holdsUp("commands", "A chair") { CommandScreen(env, content.routines.first { it.id == "dont" }) }
 
     @Test fun `every question to answer aloud can be found`() = runComposeUiTest {
         show { ThingsScreen(env) { opened += it } }

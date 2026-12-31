@@ -15,7 +15,7 @@ SIDES = ('Urdu', 'Hindi', 'either')
 KINDS = [
     ('Videos', ('watch',)), ('Picture books', ('books',)), ('Recordings checked by hand', ('voices',)),
     ('Picture strips', ('strips_solo',)), ('Stories and tales', ('stories', 'tales')), ('Silent videos to tell', ('silent_videos',)),
-    ('First-word packs', ('pointing',)), ('Listen-and-point sets', ('structured_input',)), ('Sound pairs', ('phonemes',)), ('Everyday routines', ('make',)),
+    ('First-word packs', ('pointing',)), ('Routines of commands', ('commands',)), ('Listen-and-point sets', ('structured_input',)), ('Sound pairs', ('phonemes',)), ('Everyday routines', ('make',)),
     ('Conversations', ('dialogues',)), ('Role-plays for two', ('role_plays',)), ('Phrases', ('phrases',)), ('Speaking topics', ('topics',)),
     ('Real-line sets', ('real',)), ('Prompts and interview guides', ('life_prompts', 'interviews')), ('Shows outside the app', ('shows',)),
 ]

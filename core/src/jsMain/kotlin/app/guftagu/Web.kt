@@ -292,6 +292,19 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
             "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
     }
+    // ---- Commands done alone (Phase 1A).
+    fun hasRoutines() = content.routines.isNotEmpty()
+    fun loadRoutines(file: String) = content.routines(file)
+    fun routines() = content.routines.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    private fun Command.data() = json("line" to line.data(), "deeds" to deeds.data { json("pic" to it.picture, "not" to it.not) }, "seconds" to seconds)
+    /** One session: step() is what to do now, or null at the end, and answer() goes on from it. */
+    fun routine(id: String, seed: Int): dynamic {
+        val r = content.routines.find { it.id == id } ?: return null
+        val back = r.back(content.routines, store, seed); val run = CommandRun(back, r.commands, seed)
+        return json("title" to tongue.say(r.title), "pic" to r.cover, "ready" to r.ready(content.routines, store).map { tongue.say(it) }.toTypedArray(), "back" to back.isNotEmpty(), "commands" to r.commands.data { it.data() },
+            "step" to { run.step?.let { s -> json("showing" to s.showing, "command" to s.command.data()) } }, "answer" to { did: Boolean -> run.answer(did) },
+            "progress" to { run.progress }, "known" to { r.commands.count { it in run.known } }, "keep" to { r.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
     // ---- Structured input sets (Phase 1B-2A: Listen and point).
     fun hasSi() = content.structuredInput.isNotEmpty()
     fun loadSi(file: String) = content.structuredInput(file)

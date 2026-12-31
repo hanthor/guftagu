@@ -58,9 +58,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'Together.COMMANDS (32 commands incl. negative & two-step)',
-        'gap_note': 'Add 4 solo audio-guided TPR routines, temporal/negative commands, and next-day verb refreshing.',
+        'status': 'built',
+        'built_in': 'commands.txt (6 solo routines, 44 commands incl. and then, before, after & negative; the last day\'s come back first), CommandScreen, Web /do; Together.COMMANDS (32 commands)',
+        'gap_note': '',
     },
     {
         'id': 'visual_ci_input',
@@ -1062,7 +1062,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'pointing.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):
@@ -1237,6 +1237,15 @@ def audit(lang='ur'):
             expected_meta_keys.add(f'point:{h[0]}')
             m = meta_entries.get(f'point:{h[0]}')
             add('pointing', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
+
+    # commands.txt (Phase 1A commands done alone). Lines that start with // say how it is written.
+    commands_txt = read_optional('commands.txt', lang)
+    if commands_txt:
+        commands_txt = ''.join(l for l in commands_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(commands_txt):
+            expected_meta_keys.add(f'do:{h[0]}')
+            m = meta_entries.get(f'do:{h[0]}')
+            add('commands', 1, m['register'] if m else range(0, 5), '1A', ['solo_input'], 'tpr_listen_do')
 
     # structured_input.txt (Phase 1B-2A Listen and point sets)
     si_txt = read_optional('structured_input.txt', lang)
@@ -1652,6 +1661,8 @@ def audit(lang='ur'):
         p1_scan_files['pointing.txt'] = pointing_txt
     if roles_txt is not None:
         p1_scan_files['role_plays.txt'] = roles_txt
+    if commands_txt:
+        p1_scan_files['commands.txt'] = commands_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 
