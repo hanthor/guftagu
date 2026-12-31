@@ -75,9 +75,28 @@ test('on a laptop the recording stands beside its marks, and stays in sight', as
 test('no Latin letters in No English, and everything fits a small phone with large text', async t => {
   const p = await person(t, SMALL); await speaks(p); await p.goto(U); await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
   const look = async (path, name) => { if (path) await p.goto(U + path); await p.locator('h1').first().waitFor(); await p.locator('main > *').first().waitFor(); assert.deepEqual(await latin(p), [], name); await large(p); await fits(p, name) }
-  for (const [path, name] of [['/tell', 'tell'], ['/topics', 'topics'], ['/topics?n=0', 'topic'], ['/life', 'life'], ['/told', 'told'], ['/asking', 'asking'], ['/asking?q=life', 'ask']]) await look(path, name)
+  for (const [path, name] of [['/tell', 'tell'], ['/topics', 'topics'], ['/topics?n=0', 'topic'], ['/life', 'life'], ['/told', 'told'], ['/asking', 'asking'], ['/asking?q=life', 'ask'], ['/askmore', 'askmore']]) await look(path, name)
   await p.goto(U + '/tell'); await p.locator('.bottom button').click(); await p.locator('.clock', { hasText: '0:01' }).waitFor(); await p.locator('.bottom button').click(); await p.waitForURL('**/told?n=1'); await look('', 'told one')
+  await look('/sentences', 'recordings to go through'); await look('/sentences?n=1', 'sentence by sentence'); await p.locator('.bottom button').click(); await p.waitForFunction(() => document.querySelectorAll('.bottom button').length === 2); await look('', 'a sentence'); await p.locator('.bottom .edge').click(); await p.locator('textarea').first().waitFor(); await look('', 'another way')
   await p.goto(U + '/asking?q=life'); await p.locator('.panel.soft .tonal').last().click(); await p.waitForURL('**/asking?story=1'); await look('', 'story')
   await p.locator('[data-recorder] > button').last().click(); await p.locator('.bottom .main').click()
   for (const step of ['listen', 'clear', 'find']) { await look('', step); await p.locator('.bottom .main').click() }
+})
+
+test('a place tapped in a story goes on the list, and its answer opens more', async t => {
+  const p = await talker(t); await p.goto(U + '/askmore'); await p.getByText(/^Nothing here yet/).waitFor()
+  await p.goto(U + '/asking?q=day'); await p.tap1('Go step by step'); await records(p); await p.tap1('Stop recording'); await p.getByText('The recording', { exact: true }).waitFor()
+  // Straight from the studio's own player.
+  await p.goto(U + '/studio'); const add = p.getByRole('button', { name: 'Ask more about this' }); await add.waitFor(); assert.ok(await add.isDisabled(), 'nothing heard yet')
+  await p.locator('audio').evaluate(a => { a.muted = true; return a.play() }); await p.waitForFunction(() => document.querySelector('audio').currentTime > .4); await add.click(); await p.getByText('On your list from this recording: 1').waitFor()
+  await p.goto(U + '/recordings'); await p.getByRole('link', { name: /^What to ask more about/ }).click(); await heading(p, 'What to ask more about'); await p.getByText('Do this next').waitFor(); await p.shot('askmore'); await p.locator('.list a').click()
+  await heading(p, 'Ask more about this'); await p.locator('[data-spot] input').fill('पुराना पुल'); await p.shot('ask-line', true); await records(p); await p.tap1('Stop recording')
+  const clear = p.getByRole('button', { name: "It's all clear now" }); await clear.waitFor(); await plays(p.locator('.look')); await p.tap1('Not clear here'); await p.getByText('Still to clear up: 1').waitFor(); assert.ok(await clear.isDisabled()); await p.shot('ask-clear', true)
+  await p.getByRole('button', { name: 'Clear now', exact: true }).click(); await clear.click(); await p.tap1("That's all of them"); await p.reload()
+  await p.getByLabel('Something they mentioned').fill('नाव'); await p.tap1('Add it'); await p.tap1("I've looked all through it"); assert.equal(await p.locator('.tape').count(), 2, 'both to hear again'); await p.getByText('What this one opened').waitFor()
+  await p.tap1('Step before'); await p.tap1("I've looked all through it"); await p.tap1("I've heard it again"); await p.getByRole('link', { name: 'Close' }).click()
+  await p.getByRole('heading', { name: 'Finished' }).waitFor(); assert.deepEqual(await p.locator('.list b[dir]').allTextContents(), ['नाव', 'पुराना पुल']); await p.getByText('From: पुराना पुल').waitFor(); await p.shot('askmore-two', true)
+  // The recording says where it came from, and a line can be taken off.
+  await p.goto(U + '/studio'); await p.getByRole('link', { name: /^This came from another story/ }).waitFor()
+  await p.goto(U + '/askmore'); await p.locator('.list a').first().click(); await p.tap1('Take it off the list'); await p.tap1('Remove'); await heading(p, 'What to ask more about'); await p.waitForFunction(() => document.querySelectorAll('.list a').length === 1)
 })

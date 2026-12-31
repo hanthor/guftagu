@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|tales|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -265,9 +265,9 @@ const PARTS = {
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
-  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
+  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a helper, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places, things and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
@@ -292,6 +292,7 @@ async function recordings() {
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
+    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
     const saved = [...stories.filter(s => !s.about).map(s => ['/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
     if (saved.length) box.replaceChildren(h('h2', {}, tr('Saved on this device only')), h('ul', { class: 'list' }, saved.map(([to, s]) => h('li', {}, h('a', { class: 'card', href: to }, h('b', { dir: 'auto' }, s.title), s.speaker && h('span', { class: 'quiet', dir: 'auto' }, s.speaker))))))
   } catch { /* A browser that keeps nothing has nothing to list. */ }
@@ -1153,6 +1154,31 @@ async function pointSession(id) {
   leave = time; show()
 }
 
+// ---- True or false, about pictures the learner has met. YesNoRun in the core has the rules.
+async function yesNo() {
+  const mine = here(), top = { title: tr('Yes or no?'), back: '/practise/ear' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, top.back, yesNo) } if (mine !== here()) return
+  let run, helper = false; const [time, to] = timed(), speak = line => voice.say('yesno', [line], { whole: true })
+  const start = () => { run = web.yesNo(Math.floor(Math.random() * 2 ** 31)); show() }
+  function show() {
+    if (!run) return page(top, h('p', {}, tr('This is about pictures you already know. Learn a few first.')), link(tr('First words, one at a time'), '/point', 'main'))
+    const s = run.step()
+    if (!s) {
+      voice.stop(); run.keep(); time()
+      return page({ ...top, progress: 100, bottom: [button(tr('Another round'), start, 'edge'), link(tr('Finish'), top.back, 'main')] },
+        h('h2', {}, tr('You understood %d of %d', run.right(), run.total)), quiet('Tap a picture to hear it again.'), pointWords(run.items))
+    }
+    const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', words = () => scripts(s.say, { en: !web.settings().only }), answer = yes => to(() => { run.answer(yes); show() })
+    page({ ...top, progress: 100 * run.progress(), bottom: s.telling ? button(tr('Next'), () => to(() => { run.goOn(); show() }), 'main') : h('div', { class: 'either' }, button(tr('No'), () => answer(false), 'main'), button(tr('Yes'), () => answer(true), 'main')) },
+      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+      h('img', { src: PICS[s.pic], alt: tr('Picture %d', 1), class: 'leaf wide' }),
+      h('h2', {}, tr(s.telling ? 'Not quite. This is how it is:' : 'Is that true?')),
+      helper ? h('div', { class: 'panel' }, quiet(s.telling ? 'Tell them how it is.' : 'Say this aloud. They answer, and you tap what they said.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script]))
+        : mute ? words() : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
+      s.telling && !helper && !mute && button(tr('Show the words'), e => e.currentTarget.replaceWith(words())))
+    if (!helper && !mute) speak(s.say)
+  }
+  leave = time; start()
+}
 // ---- Number bingo for two to four on one screen, or for any number of people who write their own cards. Bingo in the core has the rules.
 async function bingo() {
   const mine = here(), top = { title: tr('Number bingo'), back: '/' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, '/', bingo) } if (mine !== here()) return
@@ -2130,6 +2156,13 @@ let leave = null   // what to do on the way out of a recording
 let drawing = ''   // the address of the page last asked for
 addEventListener('pagehide', () => { voice.stop(); leave?.() })
 // ---- Local-only private recording studio (IndexedDB, zero network uploads).
+/** Somebody's recording in [audio], where one tap puts the place it has reached on the list to ask more about. */
+function askHere(st, audio) {
+  const own = web.mine, count = h('p', { class: 'quiet', role: 'status' }), from = own.askedHere(st.id).origin, add = button(tr('Ask more about this'), () => { own.askHere(st.id, audio.currentTime); show() }, 'edge')
+  const show = () => { const n = own.askedHere(st.id).count; count.replaceChildren(...n ? [tr('On your list from this recording: %d', n), ' ', h('a', { href: '/askmore' }, tr('What to ask more about'))] : []) }
+  const look = () => { add.disabled = !(audio.currentTime > 0) }; audio.addEventListener('timeupdate', look); look(); show()
+  return [audio, add, count, from && h('a', { class: 'card', href: `/askmore?n=${from.key}` }, h('b', {}, tr('This came from another story')), h('span', { class: 'quiet', dir: 'auto' }, from.source))]
+}
 async function studioPage() {
   const mine = here(), signal = coming.signal
   const studio = await import(A.studio)
@@ -2198,6 +2231,7 @@ async function studioPage() {
     stopAudio()
     const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own.
     if (mine !== here() || signal.aborted) return
+    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart })))
     if (!rows.length) {
       listBox.replaceChildren(quiet('No stories saved here yet.'))
       return
@@ -2253,7 +2287,7 @@ async function studioPage() {
       return h('section', { class: 'panel', 'data-story-id': st.id },
         h('h3', {}, st.title),
         st.speaker && h('p', { class: 'quiet' }, st.speaker),
-        u && h('audio', { controls: true, src: u }),
+        u && askHere(st, h('audio', { controls: true, src: u })),
         st.transcript && h('p', { dir: 'auto' }, st.transcript),
         clarChips.length > 0 && h('div', { class: 'play' }, h('b', {}, tr('Clarifying words (Word · Sentence · Word)')), ...clarChips),
         h('details', {},
@@ -2733,7 +2767,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/askmore', '/sentences', '/tales', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()
@@ -2752,6 +2786,7 @@ function route() {
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/point') return pointList()
   else if (p.startsWith('/point/')) return pointSession(arg)
+  else if (p === '/yesno') return yesNo()
   else if (p === '/do') return doList()
   else if (p.startsWith('/do/')) return doRoutine(arg)
   else if (p === '/put') return putList()

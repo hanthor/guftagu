@@ -89,6 +89,6 @@ export function player(blob, { signal, seconds = 0, words, mark, back = 5, onEnd
   far.addEventListener('change', () => { held = false; play(far.value / 1000 * long) })
   signal.addEventListener('abort', () => { stop(); audio.removeAttribute('src'); URL.revokeObjectURL(url) })
   const me = h('div', { class: 'play tape' }, far, h('div', { class: 'row' }, main, less, time), trouble, marks)
-  Object.assign(me, { play, stop, at, watch: f => heard.add(f), on: () => on, until: () => to })
+  Object.assign(me, { play, stop, at, watch: f => heard.add(f), on: () => on, until: () => to, failed: () => failed })
   draw(); return me
 }

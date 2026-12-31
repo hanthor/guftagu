@@ -118,7 +118,7 @@ class SharedScreensTest {
             Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
             Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
             Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
-            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
+            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "First words, one at a time", "point"), Triple("ear", "Yes or no?", YesNo.KEY), Triple("ear", "Hear it and do it", "do"), Triple("ear", "Put it there", "put"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
             Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "Role-plays for two", "roles"), Triple("together", "Be me for a while", Swaps.PAGE), Triple("together", "Number bingo", "bingo"), Triple("together", "I'm helping someone learn", "nurturer"),
             Triple("speaking", "Say what you know by ear", Sayable.PAGE), Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
             Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
@@ -155,6 +155,22 @@ class SharedScreensTest {
         onNodeWithText("With a helper").performClick(); onNodeWithText(board.needs).assertExists(); onNodeWithText("Put it there yourself, and say this.").assertExists()
         repeat(2) { onNodeWithText("Next").performClick() }; onNodeWithText(board.needs).assertDoesNotExist(); onNodeWithText("Say this. They point to the place.").assertExists()
         onNodeWithText("Not yet").performClick(); onNodeWithText("Next").performClick(); onNodeWithText("They got it right").performClick()
+    }
+
+    @Test fun `yes or no waits until some pictures are known`() = runComposeUiTest {
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { YesNoScreen(env) { opened += it } } } } }
+        // Only pictures from the packs that are done.
+        onNodeWithText("Yes").assertDoesNotExist(); onNodeWithText("First words, one at a time").performClick(); assertEquals(listOf(PointPack.KIND), opened)
+    }
+
+    @Test fun `a round of yes and no goes to its end, with a helper too`() = runComposeUiTest {
+        env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { YesNoScreen(env) {} } } } }
+        fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        onNodeWithText("With a helper").performClick(); assertTrue(here("Say this aloud. They answer, and you tap what they said."))
+        var steps = 0; var misses = 0
+        while (!here("Finish")) { if (here("Next")) { misses++; assertTrue(here("Tell them how it is.")); onNodeWithText("Next").performClick() } else onNodeWithText("Yes").performClick(); assertTrue(++steps < 60, "never ends") }
+        assertTrue(misses >= 4); assertTrue(YesNo.KEY in env.store.finished); onNodeWithText("Another round").performClick(); assertTrue(here("Is that true?"))
     }
 
     @Test fun `commands go on by themselves, with time to move`() = runComposeUiTest {
