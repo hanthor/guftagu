@@ -10,6 +10,17 @@ EASY = 'روز میں صبح چائے پیتی ہوں اور کام کرتی ہ�
 COMMON = {w: i for i, w in enumerate(EASY.split())}
 
 
+@pytest.fixture(autouse=True)
+def marks(tmp_path_factory, monkeypatch):
+    """Empty lists of held and doubted recordings in place of the real ones."""
+    folder = tmp_path_factory.mktemp('marks')
+    (folder / 'titles.txt').write_text('# version 1\n', encoding='utf8')
+    (folder / 'doubts.txt').write_text('', encoding='utf8')
+    monkeypatch.setattr(cuts.titles, 'FILE', str(folder / 'titles.txt'))
+    monkeypatch.setattr(cuts.coverage, 'ASSETS', str(folder))
+    return folder
+
+
 def pack(folder, name, *clips):
     """Each clip is (id, roles, lines); a line is (start, end, speaker)."""
     text = ''
@@ -109,6 +120,16 @@ def test_two_speakers_and_recordings_below_level_5_are_not_cut(tmp_path):
     published(tmp_path, 'delhi-calls-5', ('x1', ('a', 'b'), spoken(8, 14, 1, speakers=2)))
     published(tmp_path, 'delhi-6', ('x2', (), spoken(2, 14, 1)))
     assert chosen(tmp_path) == []
+
+
+def test_held_and_doubted_recordings_are_not_cut(tmp_path, marks):
+    published(tmp_path, 'delhi-6', *[(i, (), spoken(8, 14, 1)) for i in ('x1', 'x2', 'x3', 'x4')])
+    (marks / 'titles.txt').write_text('# version 1\nx1 | art, faith! | A held one | ا | अ\nx3 | art | An ordinary one | ا | अ\n', encoding='utf8')
+    (marks / 'doubts.txt').write_text('x2\n', encoding='utf8')
+    skipped = {}
+    got = cuts.stretches(str(tmp_path), '9', COMMON, {}, skipped=skipped)
+    assert {g['source'] for g in got} == {'x3', 'x4'}   # x4 has no title line
+    assert skipped == {'held': {'x1'}, 'doubted': {'x2'}}
 
 
 def test_an_unfit_stretch_is_left_out(tmp_path):
