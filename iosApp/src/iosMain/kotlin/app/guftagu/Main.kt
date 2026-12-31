@@ -78,7 +78,7 @@ private object App {
         on(UIApplicationDidEnterBackgroundNotification) {
             // Nothing runs once the app is away, so the last change is planned now.
             Plans.replans.settle()
-            shelf.leftApp({ speaker.stop(); listener.cancel(); voiceNote.stop() }, clips::stop)
+            shelf.leftApp({ listener.cancel(); voiceNote.stop() }) { speaker.stop(); clips.stop() }
         }
         on(UIApplicationWillEnterForegroundNotification) {
             Plans.replans.now()

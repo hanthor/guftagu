@@ -36,7 +36,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and Practise, Speaking lists every question your downloads can answer.
 
-**Your listening shelf:** recordings you've finished play one after another while you walk or cook, recent ones most. They go on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
+**Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.
 
