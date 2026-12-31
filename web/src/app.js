@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -263,7 +263,7 @@ const PARTS = {
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
     ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
@@ -286,7 +286,7 @@ async function recordings() {
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
-    const saved = [...stories.map(s => ['/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
+    const saved = [...stories.filter(s => !s.about).map(s => ['/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
     if (saved.length) box.replaceChildren(h('h2', {}, tr('Saved on this device only')), h('ul', { class: 'list' }, saved.map(([to, s]) => h('li', {}, h('a', { class: 'card', href: to }, h('b', { dir: 'auto' }, s.title), s.speaker && h('span', { class: 'quiet', dir: 'auto' }, s.speaker))))))
   } catch { /* A browser that keeps nothing has nothing to list. */ }
 }
@@ -595,7 +595,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), load: { interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, load: { books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -975,7 +975,7 @@ async function together() {
     function finish() {
       web.togetherDone(knew, notYet, plan.tale || '')
       time()
-      page({ ...top, progress: 100, bottom: link(tr('Go to the start'), '/', 'main') },
+      page({ ...top, progress: 100, bottom: [link(tr('Record session recap'), '/recap', 'edge', 'mic'), link(tr('Go to the start'), '/', 'main')] },
         h('h2', {}, tr('Session done')),
         h('p', {}, tr('Knew it: %d', knew.length)),
         notYet.length > 0 && h('p', {}, tr('Not yet: %d', notYet.length)))
@@ -2102,7 +2102,7 @@ async function studioPage() {
 
   async function drawStories() {
     stopAudio()
-    const rows = await studio.listStories()
+    const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own.
     if (mine !== here() || signal.aborted) return
     if (!rows.length) {
       listBox.replaceChildren(quiet('No stories saved here yet.'))
@@ -2637,7 +2637,7 @@ function route() {
   else if (p === '/you' || p === '/profile') you()
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()

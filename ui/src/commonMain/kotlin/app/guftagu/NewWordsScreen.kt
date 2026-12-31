@@ -28,20 +28,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
-/** What the helper reads about new words. They may know no English. */
-internal object NewWordSay {
-    val MARK = Line("کوئی نیا لفظ آئے تو تصویر میں اسی جگہ چھو دیجیے۔", "कोई नया शब्द आए तो तस्वीर में उसी जगह छू दीजिए।", "koi naya lafz aae to tasveer mein usi jagah chhoo deejiye.", "When a new word comes up, tap that place in the picture.")
-    val ADD = Line("نیا لفظ", "नया शब्द", "naya lafz", "New word")
-    val TITLE = Line("آج کے نئے لفظ", "आज के नए शब्द", "aaj ke nae lafz", "Today's new words")
-    val SAY = Line("یہ نیا لفظ بولیے، پھر ایک ایسا جملہ جس سے اس کا مطلب سمجھ آ جائے، اور پھر وہی لفظ ایک بار اور۔", "यह नया शब्द बोलिए, फिर एक ऐसा वाक्य जिससे उसका मतलब समझ आ जाए, और फिर वही शब्द एक बार और।",
-        "yeh naya lafz boliye, phir ek aisa jumla jis se us ka matlab samajh aa jaae, aur phir vahi lafz ek baar aur.", "Say this new word, then a sentence that shows what it means, and then the word once more.")
-    val RECORD = Line("ریکارڈ کیجیے", "रिकॉर्ड कीजिए", "record keejiye", "Record")
-    val AGAIN = Line("پھر سے ریکارڈ کیجیے", "फिर से रिकॉर्ड कीजिए", "phir se record keejiye", "Record again")
-    val STOP = Line("ریکارڈنگ روکیے", "रिकॉर्डिंग रोकिए", "recording rokiye", "Stop recording")
-    val DONE = Line("سب لفظ ریکارڈ ہو گئے۔ شکریہ!", "सब शब्द रिकॉर्ड हो गए। धन्यवाद!", "sab lafz record ho gae. shukriya!", "All the words are recorded. Thank you!")
-    val TROUBLE = Line("ریکارڈنگ نہیں ہو سکی۔ پھر سے کوشش کیجیے۔", "रिकॉर्डिंग नहीं हो सकी। फिर से कोशिश कीजिए।", "recording nahin ho saki. phir se koshish keejiye.", "It couldn't be recorded. Please try again.")
-}
-
 /** One picture of a story with the numbers of its new words on it, each where it was tapped. */
 @Composable internal fun MarkedPage(env: Env, page: String, marks: List<Pair<Int, WordMark>>, says: String, modifier: Modifier = Modifier, onSpot: ((Float, Float) -> Unit)? = null) {
     val spot by rememberUpdatedState(onSpot)

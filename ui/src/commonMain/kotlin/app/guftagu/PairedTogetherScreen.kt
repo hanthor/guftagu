@@ -483,7 +483,7 @@ private object LiveCopy {
             Panel(color = MaterialTheme.colorScheme.primaryContainer) {
                 Text(Say.HELPER.read(script), style = MaterialTheme.typography.labelLarge)
                 Helper(step.helper, script, true)
-                Helper(TIPS.getValue(step.part), script, false)
+                Helper(SittingSay.TIPS.getValue(step.part), script, false)
                 Hear(env, step.helper, script)
             }
 
@@ -624,7 +624,7 @@ private object LiveCopy {
                 }
             }
         } else {
-            // ── Learner view: strictly learner cues only (never step.helper or TIPS) ─
+            // ── Learner view: strictly learner cues only (never step.helper or its tips) ─
             Panel {
                 Text(tr("You"), style = MaterialTheme.typography.labelLarge)
                 Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)

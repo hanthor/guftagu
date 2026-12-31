@@ -59,7 +59,7 @@ When a learner gets something wrong, the answer they get back is the right words
 - Must: helpers are told to say it right themselves and carry on, never to stop and correct.
 - Status: built
 - Owner: code
-- Have: ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt#Doing.NAME to Line, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt#Hear it again
+- Have: core/src/commonMain/kotlin/app/guftagu/HelperSays.kt#Doing.NAME to Line, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt#Hear it again
 - Source: Phase 1 guide, recasting
 
 ## How a session is put together
