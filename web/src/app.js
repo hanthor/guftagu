@@ -2219,7 +2219,8 @@ async function interviewsList() {
   if (mine !== here()) return
   const all = web.interviews()
   const groups = [
-    [k('Routines & reminiscing'), all.filter(g => g.phase === 3)],
+    ...web.eventAreas().map(a => [a.label, all.filter(g => g.area === a.id)]),
+    [k('Shared memories'), all.filter(g => g.kind === 'reminisce')],
     [k('Walk-of-life tours'), all.filter(g => g.kind === 'grand_tour' || g.kind === 'mini_tour')],
     [k('Lists of life'), all.filter(g => g.kind === 'lists')],
     [k('Observation & gaps'), all.filter(g => g.kind === 'observe')],
@@ -2230,7 +2231,7 @@ async function interviewsList() {
       h('h2', {}, tr(heading)),
       h('ul', { class: 'list' }, list.map(g => h('li', {}, h('a', { class: 'card', href: `/interview/${g.id}`, 'data-interview-id': g.id },
         h('b', {}, g.title),
-        h('span', { class: 'quiet' }, g.kindLabel),
+        h('span', { class: 'quiet' }, g.lived ? tr("You've done this yourself") : g.kindLabel),
         g.done && h('span', { class: 'fit' }, tr('Finished')))))),
     ]))
 }
@@ -2249,6 +2250,7 @@ async function interviewDetail(id) {
   },
     h('p', { class: 'quiet' }, g.kindLabel),
     h('section', { class: 'panel soft' }, scripts(g.line, { en: !only }), speak(g.line)),
+    g.area && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: g.lived, onchange: e => web.setLived(g.id, e.target.checked) }), h('span', {}, h('b', {}, tr("I've done this myself")))),
     h('h2', {}, tr('Questions to ask')),
     g.questions.map(q => h('section', { class: 'panel' }, scripts(q, { en: !only }), speak(q))),
     g.probes.length > 0 && [

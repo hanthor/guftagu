@@ -99,7 +99,7 @@ class LifeTalkScreensTest {
     @Test fun fromAnotherPhone() {
         store.live(LifeTalk(1, 100, "day")); mount(); go("lifetalk:1"); tap("They're far away"); ui.onNodeWithText("Start recording").assertDoesNotExist()
         tap("Send them the question"); assertTrue(Asking.OPENERS.first { it.first == "day" }.second.let { it.hi in shared.single() || it.ur in shared.single() }); ui.onNodeWithText("Pair the two phones").assertExists(); ui.onNodeWithText("Import a recording").assertExists()
-        assertTrue(shows("When their recording is on this phone")); lib.saveStory(story("private_9", "Mera din", 90f).copy(source = StorySource.NURTURER)); lib.saveStory(story("private_w", "Naya lafz", 5f).copy(newWord = NewWord("set", 1, WordMark("page")))); ui.waitForIdle(); assertFalse(shows("Naya lafz"), "a single word isn't a story")
+        assertTrue(shows("When their recording is on this phone")); lib.saveStory(story("private_9", "Mera din", 90f).copy(source = StorySource.NURTURER)); lib.saveStory(story("private_w", "Naya lafz", 5f).copy(newWord = NewWord("set", 1, WordMark("page")))); lib.saveStory(story("private_r", "Dobara", 30f).copy(retold = Retold("set", "page", Way.FLOW))); ui.waitForIdle(); assertFalse(shows("Naya lafz"), "a single word isn't a story"); assertFalse(shows("Dobara"), "nor is a picture story told again")
         tap("Mera din"); assertEquals("private_9", talk.story); tap("Next step"); tap("Skip ahead"); tap("Next step"); assertTrue(shows("Call them, play them each place you marked"))
     }
 

@@ -192,9 +192,9 @@ private fun asked(env: Env, t: LifeTalk) = env.gist(question(t))
             val face: @Composable RowScope.() -> Unit = { Icon(Icons.Filled.FiberManualRecord, null); Spacer(Modifier.width(8.dp)); Text(tr(if (clip == null) "Start recording" else "Record again")) }
             if (clip == null) Button(start, Modifier.fillMaxWidth().heightIn(min = 54.dp), content = face) else OutlinedButton(start, Modifier.fillMaxWidth(), content = face)
         }
-        // What came from another phone, the latest first, less what this or another story already uses and single words from a picture story.
-        val used = env.store.lives.values.flatMap { it.recordings }.toSet()
-        val others = lib.stories.filter { it.id !in used && it.newWord == null && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
+        // What came from another phone, the latest first, less what this or another story already uses and what was recorded for a picture story or an everyday event.
+        val used = env.store.lives.values.flatMap { it.recordings }.toSet() + env.store.events.values.map { it.story }
+        val others = lib.stories.filter { it.id !in used && it.newWord == null && it.retold == null && (it.source != StorySource.NURTURER || it.sent) }.sortedByDescending { it.createdAt }.take(5)
         if (others.isNotEmpty()) Text(tr(if (far) "Choose what they sent" else "Or choose one you have"), style = MaterialTheme.typography.titleMedium)
         else if (far) Quiet("When their recording is on this phone, it shows up here.")
         others.forEach { st -> val c = st.toClip(); Entry(c.title, null, clock(st.seconds), false) { take(st.id) } }

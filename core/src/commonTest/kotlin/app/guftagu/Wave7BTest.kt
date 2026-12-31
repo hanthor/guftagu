@@ -8,8 +8,8 @@ import kotlin.test.assertTrue
 class Wave7BTest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun interviewsAssetHasTwelveGuidesAcrossAllSixKinds() {
-        assertEquals(12, content.interviews.size)
+    @Test fun interviewsAssetHasGuidesOfAllSixKinds() {
+        assertEquals(50, content.interviews.size)
         val kinds = content.interviews.map { it.kind }.toSet()
         assertEquals(InterviewKind.entries.toSet(), kinds)
         content.interviews.forEach { g ->
@@ -17,7 +17,8 @@ class Wave7BTest {
             assertTrue(g.phase in 3..4, "expected phase 3 or 4 for ${g.id}")
             assertTrue(g.line.ur.isNotBlank() && g.line.hi.isNotBlank() && g.line.ro.isNotBlank() && g.line.en.isNotBlank())
             assertTrue(g.questions.size >= 4, "expected >=4 questions for ${g.id}")
-            assertTrue(g.probes.size >= 2, "expected >=2 probes for ${g.id}")
+            // An everyday event has questions of its own for what lies between; see Events.BETWEEN.
+            assertTrue(g.probes.size >= 2 || g.kind == InterviewKind.ROUTINE, "expected >=2 probes for ${g.id}")
         }
     }
 

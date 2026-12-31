@@ -168,7 +168,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "roles" -> RolePlaysScreen(env, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
-                    "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    Events.PAGE -> EventsScreen(env, go)
+                    Events.STEP -> Events.all(env.content).find { it.id == arg.substringBefore(':') }?.let { g -> EventStepScreen(env, g, EventStep.entries[arg.substringAfter(':', "0").toInt()], go) } ?: EventsScreen(env, go)
                     "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }
