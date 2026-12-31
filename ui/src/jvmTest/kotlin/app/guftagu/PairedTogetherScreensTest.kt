@@ -275,7 +275,7 @@ class PairedTogetherScreensTest {
         ui.waitForIdle()
         ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
-        ui.onNodeWithText("Narration from your nurturer").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Narration from your guide").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Save to Personal recordings").performScrollTo().performClick()
         ui.waitForIdle()
         assertEquals(1, learnerLib.stories.size)

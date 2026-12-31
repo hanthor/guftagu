@@ -86,7 +86,7 @@ class SentencesScreensTest {
         // Stopped too soon: it is still the same sentence.
         at(7f); tap("The sentence ends here"); tap("The sentence goes on"); assertEquals(6.5f, p.from); at(9f); tap("The sentence ends here"); tap("They'd say it another way")
         button("Keep it").assertIsNotEnabled(); tap("Hear what I said"); assertEquals(3.5f to 9f, p.from to p.to)
-        tap("Record your helper"); assertFalse(p.playing); tap("Stop recording"); tap("Hear how they say it"); assertEquals("theirs", tape.playing); write("mine", "main khaana khaaya"); write("theirs", "maine khaana khaaya"); tap("Keep it")
+        tap("Record your guide"); assertFalse(p.playing); tap("Stop recording"); tap("Hear how they say it"); assertEquals("theirs", tape.playing); write("mine", "main khaana khaaya"); write("theirs", "maine khaana khaaya"); tap("Keep it")
         val x = one.said.single(); assertEquals("day/1-1", Sentences.file(one, x)); assertEquals("helper", tape.files["day/1-1"]); assertFalse("theirs" in tape.files); assertTrue(x.next); assertEquals(3.5f to 9f, x.from to x.to); assertFalse(p.playing, "time to talk about it")
         assertTrue(shows("maine khaana khaaya")); assertFalse(shows("This keeps coming up")); tap("Hear how they say it"); assertEquals("day/1-1", tape.playing)
         tap("Go on listening"); assertNull(tape.playing); assertEquals(8.5f, p.from); p.finish(); ui.waitForIdle(); tap("They'd say it another way"); write("mine", "main use dekha"); write("theirs", "maine use dekha"); tap("Keep it")
@@ -101,7 +101,7 @@ class SentencesScreensTest {
 
     @Test fun withoutAMicrophoneItCanBeWritten() {
         open("told:1", works = false); tap("Go through it"); tap("Listen from the start"); at(3f); tap("The sentence ends here"); tap("They'd say it another way")
-        tap("Record your helper"); assertTrue(shows("Nothing was recorded.", part = true)); write("theirs", "bas theek hoon"); tap("Keep it"); assertEquals("bas theek hoon", one.said.single().theirs); assertEquals(0f, one.said.single().voice); assertFalse(shows("Hear how they say it"))
+        tap("Record your guide"); assertTrue(shows("Nothing was recorded.", part = true)); write("theirs", "bas theek hoon"); tap("Keep it"); assertEquals("bas theek hoon", one.said.single().theirs); assertEquals(0f, one.said.single().voice); assertFalse(shows("Hear how they say it"))
         tap("Write it down"); write("why", "shorter"); tap("Keep it"); assertEquals("shorter", one.said.single().why); assertTrue(shows("shorter")); assertEquals(3f, one.far)
         tap("Say it like this next time"); assertFalse(one.said.single().next)
         ui.onNodeWithContentDescription("Remove").performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle(); assertTrue(one.said.isEmpty()); assertEquals(3f, one.far)
@@ -109,7 +109,7 @@ class SentencesScreensTest {
 
     @Test fun theHelpersVoiceGoesWithTheRecording() {
         store.tell(Sentences.put(one, Sentence(1, 0f, 5f, 100, voice = 2f))); open("told:1"); tape.files["day/1-1"] = "helper"; tape.files["day/2"] = "other"
-        assertTrue(shows("How your helper says it is kept beside what you said.")); tap("Delete this recording"); tap("Delete"); assertEquals(setOf("day/2"), tape.files.keys.toSet()); assertTrue(store.told.isEmpty())
+        assertTrue(shows("How your guide says it is kept beside what you said.")); tap("Delete this recording"); tap("Delete"); assertEquals(setOf("day/2"), tape.files.keys.toSet()); assertTrue(store.told.isEmpty())
     }
 
     @Test fun aRecordingThatIsGoneCanStillBeRead() {

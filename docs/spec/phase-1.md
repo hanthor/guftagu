@@ -2,7 +2,7 @@
 
 **Where the learner starts:** knows nothing. **Where they end:** follows whole sentences about what they can see, has met close to a thousand words by ear, and can say short things about what is in front of them.
 
-The guide lays out forty meetings, about 100 hours. In 1A (meetings 1–15) the learner only listens, points and does. In 1B (16–40) they go on meeting new words by ear, and begin to say the ones they met before. [The programme](phase-1-programme.md) lists what the forty meetings cover.
+The phase guide lays out forty meetings, about 100 hours. In 1A (meetings 1–15) the learner only listens, points and does. In 1B (16–40) they go on meeting new words by ear, and begin to say the ones they met before. [The programme](phase-1-programme.md) lists what the forty meetings cover.
 
 ## 1A: listening, pointing and doing
 
@@ -56,7 +56,7 @@ Packs follow the subjects of meetings 1–15: people, animals, kitchen, home, ro
 
 ### P1-05 · The talking picture dictionary
 Each meeting ends by adding its pictures to one numbered set with a voice. The learner goes back to it at home, pointing as they listen.
-- Must: every item a learner has met is on one page, in the order they met it: named in a pack, by a helper, in a routine or on a board, and also when they left halfway.
+- Must: every item a learner has met is on one page, in the order they met it: named in a pack, by a guide, in a routine or on a board, and also when they left halfway.
 - Must: tapping a picture says it; "play all" goes through them in order.
 - Must: it never shows words until the learner asks.
 - Must: a picture keeps its number.
@@ -82,7 +82,7 @@ Commands come from the first meeting: stand, sit, walk, take, give, put, open. L
 ### P1-07 · Where things are, and moving them
 Things go in, on, under, beside, in front of and behind other things; the learner points at where, then puts them there.
 - Must: a board on screen (a room, a market, a town) where things can be placed by ear.
-- Must: the same board works with real objects and a helper.
+- Must: the same board works with real objects and a guide.
 - Status: built
 - Owner: code
 - Needs: P1-01
@@ -112,7 +112,7 @@ I, you, we, they; me, him, her; whose. Learnt from pictures of people doing thin
 
 ### P1-10 · Yes or no
 A true or false sentence about a picture. It is quick, and shows that the whole sentence was understood.
-- Must: true and false sentences about pictures the learner already knows, alone or with a helper.
+- Must: true and false sentences about pictures the learner already knows, alone or with a guide.
 - Must: false sentences differ in one thing only.
 - Status: built
 - Owner: code
@@ -130,7 +130,7 @@ A true or false sentence about a picture. It is quick, and shows that the whole 
 
 ### P1-12 · Ways to keep a conversation going
 Asking for a repeat, for slower speech, or for a word, in the language.
-- Must: at least twelve such lines, met early and offered at any moment in a helper session.
+- Must: at least twelve such lines, met early and offered at any moment in a guide session.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#RESCUE
@@ -173,9 +173,9 @@ Ten minutes a day on sounds a new ear mixes up.
 - Source: Phase 1 guide, sound work from meeting 16
 
 ### P1-16 · Saying it, up to three tries
-The learner says a word they know well by ear. The helper goes up a ladder: understood, clear, close to a native. Three tries at most, and then on.
+The learner says a word they know well by ear. The guide goes up a ladder: understood, clear, close to a native. Three tries at most, and then on.
 - Must: only words from an earlier session are asked for.
-- Must: no more than three tries, ending with the helper saying it.
+- Must: no more than three tries, ending with the guide saying it.
 - Must: alone, the learner records, hears themselves beside a speaker, and moves on.
 - Status: built
 - Owner: code
@@ -187,7 +187,7 @@ The learner says a word they know well by ear. The helper goes up a ladder: unde
 ### P1-17 · Games where each knows half
 Speaking has a purpose when the other person can't see what you see.
 - Must: find the picture, compare prices and ask for times, each with a hidden half.
-- Must: works across a table with one phone, on two phones, or with a helper on a web page.
+- Must: works across a table with one phone, on two phones, or with a guide on a web page.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Barrier.kt, ui/src/commonMain/kotlin/app/guftagu/BarrierScreen.kt
@@ -215,7 +215,7 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 - Source: Phase 1 guide, meetings 16–40
 
 ### P1-20 · Busy pictures to talk about
-- Must: at least 16 crowded scenes, each with the helper's questions going from "where is…" to "why…".
+- Must: at least 16 crowded scenes, each with the guide's questions going from "where is…" to "why…".
 - Status: built
 - Owner: content
 - Needs: P1-01
@@ -234,7 +234,7 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 ### P1-22 · Days, dates, clock and weather
 From meeting 31 each session opens with the day, the time and the weather.
 - Must: days, months, yesterday and tomorrow, clock times and times of day by ear, on a calendar and a clock.
-- Must: helper sessions open with today's date, time and weather.
+- Must: guide sessions open with today's date, time and weather.
 - Status: missing
 - Owner: code
 - Needs: P1-09
@@ -280,7 +280,7 @@ Short pieces of grammar understood before they're used, each through a game.
 - Source: Phase 1 guide, meetings 11, 27 and 35
 
 ### P1-27 · A plan for each meeting
-A helper and a learner open one page and have an hour laid out.
+A guide and a learner open one page and have an hour laid out.
 - Must: forty sessions in order, each with something new, something from last time, sound work and a strip.
 - Must: a missed or repeated session does no harm.
 - Must: from session 36 the pair can choose what goes in.
@@ -288,5 +288,5 @@ A helper and a learner open one page and have an hour laid out.
 - Owner: code
 - Needs: P1-04, P1-06, P1-16
 - Have: core/src/commonMain/kotlin/app/guftagu/Together.kt
-- Gap: Helper sessions are a random mix, the same shape on the first day and the fortieth.
+- Gap: Guide sessions are a random mix, the same shape on the first day and the fortieth.
 - Source: Phase 1 guide, the forty meeting plans

@@ -44,7 +44,7 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
     const draw = () => { const s = own().sitting(strip, skip)
       page({ title: top, back: HOME, bottom: [button(tr('Another one'), () => { skip++; draw() }, 'edge'), button(tr('Start'), () => sit(s, byEar), 'main', 'play')] }, s.title && h('h2', {}, s.title), h('div', { class: 'look' }, marked(s.pages[0], [], picture(1))),
         h('p', {}, tr('Sit down with someone who speaks it: a teacher, a friend, a relative. The page tells each of you what to do.')), !strip && quiet('There is no right answer: the story is yours, and you make it up as you go.'),
-        voice.can() && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
+        voice.can() && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every prompt for the guide aloud and hide the text.')))),
         !strip && words.length + told.length > 0 && [h('h2', {}, tr('From your picture stories')), list([...told.map(l => entry(`/past?of=${l[0].about.set}`, tr('A picture story, told in the past'), tape.clock(l.reduce((n, r) => n + r.seconds, 0)), own().heardAll(l.map(r => r.id)))),
           ...words.map(l => entry(`/newwords?of=${l[0].about.set}`, tr('New words from a picture story'), tr('Words: %d', l.length), own().wordsKnown(l.map(r => r.id))))])]) }
     draw()
@@ -56,7 +56,7 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
     const hear = l => voice.say('together', [l], { whole: true })
     function show(n) {
       const st = s.steps[n], now = st.pages[0], see = st.part === 'SEE', fresh = n === 0 || s.steps[n - 1].part !== st.part, look = h('div', { class: 'look part' }), tools = h('div', { class: 'part tight' }), help = h('section', { class: 'panel soft' }); let read = !byEar, seen = st.part !== 'RECALL'
-      const cues = () => help.replaceChildren(...[h('h3', {}, tr('For the helper')), read && scripts(st.helper, { big: true }), read && fresh && scripts(st.tip), h('div', { class: 'row' }, voice.can() && button(tr('Hear it again'), () => hear(st.helper), 'tonal', 'play'), byEar && button(read ? tr('Hide the words') : tr('Show the words'), () => { read = !read; cues() }))].filter(Boolean))
+      const cues = () => help.replaceChildren(...[h('h3', {}, tr('For the guide')), read && scripts(st.helper, { big: true }), read && fresh && scripts(st.tip), h('div', { class: 'row' }, voice.can() && button(tr('Hear it again'), () => hear(st.helper), 'tonal', 'play'), byEar && button(read ? tr('Hide the words') : tr('Show the words'), () => { read = !read; cues() }))].filter(Boolean))
       const add = (x, y) => { of.marks.push({ page: now, x, y }); draw() }
       const draw = () => {
         const here = of.marks.map((m, i) => [i + 1, m]).filter(([, m]) => m.page === now), room = of.marks.length < s.most
@@ -77,8 +77,8 @@ export default function pages(kit, { own, at, play, entry, list, surely, hold, t
     const way = (title, sub, act, done) => h('button', { type: 'button', class: 'pick', onclick: act }, h('b', {}, title), h('span', {}, sub), done && h('span', { class: 'fit' }, done))
     page({ title: of.strip ? of.title : tr('Make up a story from pictures'), back: HOME, progress: 100, bottom: [link(tr('Another one'), of.strip ? '/pictures?kind=strip' : '/pictures', 'edge'), link(tr('Finish'), HOME, 'main')] },
       h('h2', {}, tr('Well done, both of you.')), h('div', { class: 'look' }, say(of.thanks)),
-      of.marks.length > 0 && [way(tr('Record the new words'), tr("Your helper says each new word in a sentence, and you'll hear them all again."), () => to(() => record(of, rows, again)), words.length > 0 && tr('%d of %d', words.length, of.marks.length)), words.length > 0 && link(tr('Hear them and find the picture'), `/newwords?of=${of.set}`, 'edge')],
-      of.strip ? way(tr('Record session recap'), tr('Your helper tells what happened, in a minute.'), () => go('/recap')) : [way(tr('Tell the whole story in the past'), tr("Your helper tells the whole story three times, as something that happened. Then it's your turn."), () => to(() => retell(of, rows, again)), told.length > 0 && tr('%d of %d', told.length, 3)), told.length > 0 && link(tr('Hear the story, then tell it'), `/past?of=${of.set}`, 'edge')],
+      of.marks.length > 0 && [way(tr('Record the new words'), tr("Your guide says each new word in a sentence, and you'll hear them all again."), () => to(() => record(of, rows, again)), words.length > 0 && tr('%d of %d', words.length, of.marks.length)), words.length > 0 && link(tr('Hear them and find the picture'), `/newwords?of=${of.set}`, 'edge')],
+      of.strip ? way(tr('Record session recap'), tr('Your guide tells what happened, in a minute.'), () => go('/recap')) : [way(tr('Tell the whole story in the past'), tr("Your guide tells the whole story three times, as something that happened. Then it's your turn."), () => to(() => retell(of, rows, again)), told.length > 0 && tr('%d of %d', told.length, 3)), told.length > 0 && link(tr('Hear the story, then tell it'), `/past?of=${of.set}`, 'edge')],
       of.from && link(of.pages.length > 1 ? tr('The pictures come from a book. See how it tells the story.') : tr('The picture comes from an old tale. See how it goes.'), of.from, 'plain'))
   }
 

@@ -115,7 +115,7 @@ class WideScreensTest {
     @Test fun recordingsAndStoriesAreOneTapFromToday() {
         mount(400, 860); shot("today-400")
         ui.onNodeWithText("Recordings and stories").performScrollTo().performClick(); ui.waitForIdle()
-        for (what in listOf("Record a story", "Sketch a life story", "Import a recording", "Pair with a nurturer", "I'm helping someone learn")) ui.onNodeWithText(what).performScrollTo().assertIsDisplayed()
-        ui.onNodeWithText("Pair with a nurturer").performClick(); ui.waitForIdle(); ui.onNodeWithText("Scan this code once from the other phone. Both phones remember each other after that.").assertExists()
+        for (what in listOf("Record a story", "Sketch a life story", "Import a recording", "Pair with a guide", "I'm helping someone learn")) ui.onNodeWithText(what).performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("Pair with a guide").performClick(); ui.waitForIdle(); ui.onNodeWithText("Scan this code once from the other phone. Both phones remember each other after that.").assertExists()
     }
 }

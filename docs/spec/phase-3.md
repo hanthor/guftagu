@@ -2,19 +2,19 @@
 
 **Where the learner starts:** follows simple stories with pictures. **Where they end:** follows a rich story after a little clearing up, follows explanations about familiar things, and can hold a slow conversation.
 
-The guide gives it 250 hours: 100, 75 and 75. The idea is that a learner can follow much harder speech when they already know what it's about. It comes from a story they both know, a place they both know, or a day they spent together.
+The phase guide gives it 250 hours: 100, 75 and 75. The idea is that a learner can follow much harder speech when they already know what it's about. It comes from a story they both know, a place they both know, or a day they spent together.
 
 ## 3A: familiar plots, familiar days
 
 ### P3-01 · Stories known the world over
 The central activity. Pick a tale the learner knows from childhood, hear it told, clear it up, keep it.
 - Must: at least 20 such stories, from the plainest to those as long as Cinderella.
-- Must: a helper can tell and record any of them from a list of titles, in their own words.
+- Must: a guide can tell and record any of them from a list of titles, in their own words.
 - Must: a story is offered when it fits: under half an hour to clear up.
 - Status: partial
 - Owner: people
 - Have: app/src/main/assets/languages/ur/bridge.txt
-- Gap: Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one.
+- Gap: Eight stories, written by us and read by the phone; a guide isn't yet asked to tell one.
 - Check: bridge_stories >= 20
 - Source: Phase 3 guide, bridge stories
 
@@ -31,7 +31,7 @@ Buying bread, seeing a doctor, catching a train: told step by step by someone wh
 - Source: Phase 3 guide, scripts of life
 
 ### P3-03 · Remember when we…
-- Must: a guide for doing something together, and talking it over next time: what happened, in order, and then recorded by the helper.
+- Must: steps for doing something together, and talking it over next time: what happened, in order, and then recorded by the guide.
 - Must: photos from the day can be used as pictures for the story.
 - Status: partial
 - Owner: code
@@ -41,7 +41,7 @@ Buying bread, seeing a doctor, catching a train: told step by step by someone wh
 - Source: Phase 3 guide, reminiscing
 
 ### P3-04 · Tell me what you're watching
-The helper watches a wordless film and says what is happening. The learner can't see it. Then they swap.
+The guide watches a wordless film and says what is happening. The learner can't see it. Then they swap.
 - Must: at least seven short films without speech, with places to pause.
 - Must: a way for one of the two to watch and the other only to hear.
 - Status: built
@@ -52,8 +52,8 @@ The helper watches a wordless film and says what is happening. The learner can't
 - Source: Phase 3 guide, action cartoons
 
 ### P3-05 · Be me for a while
-The helper plays the learner and the learner plays the shopkeeper. So the learner hears first what they could say. Then they swap.
-- Must: at least twelve situations in two parts, helper first.
+The guide plays the learner and the learner plays the shopkeeper. So the learner hears first what they could say. Then they swap.
+- Must: at least twelve situations in two parts, guide first.
 - Must: both rounds can be recorded and cleared up.
 - Status: built
 - Owner: code
@@ -84,7 +84,7 @@ When a learner is reaching for a form, flood them with it.
 - Source: Phase 3 guide, flooding
 
 ### P3-08 · Building a story by turns
-- Must: two people make up a story, a sentence each, and the helper records the whole.
+- Must: two people make up a story, a sentence each, and the guide records the whole.
 - Status: missing
 - Owner: code
 - Source: Phase 3 guide, stories made together
@@ -120,7 +120,7 @@ Twelve steps of difficulty, from wordless books through tales, films and longer 
 - Have: core/src/commonMain/kotlin/app/guftagu/Ladder.kt#enum class Felt, app/src/main/assets/languages/ur/metadata.txt
 - Source: Phase 3 guide, choosing resources
 
-### P3-12 · Friends beyond the helper
+### P3-12 · Friends beyond the guide
 - Must: ideas for meeting people, a few at a time, that suit where the learner lives.
 - Must: a learner can note who they've met and what they'd like to ask next.
 - Must: notes about people stay on the device, out of every backup.
@@ -134,7 +134,7 @@ Twelve steps of difficulty, from wordless books through tales, films and longer 
 
 ### P3-13 · Topics I already know well
 Explanations are harder than stories, unless the subject is yours.
-- Must: a learner picks subjects they know, and is offered recordings about them, or a guide for a helper to talk about them.
+- Must: a learner picks subjects they know, and is offered recordings about them, or questions for a guide to talk about them.
 - Must: at least twelve subjects with recordings.
 - Status: partial
 - Owner: people
@@ -144,18 +144,18 @@ Explanations are harder than stories, unless the subject is yours.
 - Source: Phase 3 guide, 3C, familiar topics
 
 ### P3-14 · Films, books and news in short
-- Must: a helper is asked for the plot of a film or book both know, and it's recorded and cleared up.
-- Must: a guide to following one news story over several days, with links to news in Hindi and Urdu.
+- Must: a guide is asked for the plot of a film or book both know, and it's recorded and cleared up.
+- Must: steps for following one news story over several days, with links to news in Hindi and Urdu.
 - Status: partial
 - Owner: code
 - Needs: P3-09
 - Have: app/src/main/assets/languages/ur/shows.txt
-- Gap: Programmes to listen to, but no guides for plots or for news.
+- Gap: Programmes to listen to, but nothing yet for plots or for news.
 - Source: Phase 3 guide, 3C
 
 ### P3-15 · The same story told to a friend
-A helper tells an old story again, this time to another speaker. It's faster and looser, and the learner already knows it.
-- Must: a helper is asked to do so, and both recordings are kept side by side.
+A guide tells an old story again, this time to another speaker. It's faster and looser, and the learner already knows it.
+- Must: a guide is asked to do so, and both recordings are kept side by side.
 - Status: missing
 - Owner: code
 - Needs: P2-02, P3-01
@@ -163,7 +163,7 @@ A helper tells an old story again, this time to another speaker. It's faster and
 
 ### P3-16 · Talking more
 - Must: telling a story back, stories from life, what I did at the weekend, a long story told in parts, and what everyone is talking about.
-- Must: each ends with the helper's own telling, recorded.
+- Must: each ends with the guide's own telling, recorded.
 - Must: a long story remembers where it had got to.
 - Status: built
 - Owner: code
@@ -181,7 +181,7 @@ Reading starts with stories already known by ear.
 
 ### P3-18 · Not only small talk
 Chatting only repeats what one can say already.
-- Must: helper sessions from Phase 3 keep a few minutes for chat and then offer an activity.
+- Must: guide sessions from Phase 3 keep a few minutes for chat and then offer an activity.
 - Status: missing
 - Owner: code
 - Needs: P2-04, P3-09

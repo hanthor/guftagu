@@ -38,7 +38,7 @@ import androidx.compose.ui.unit.dp
 @Composable internal fun HelperButton(line: Line, script: String, onClick: () -> Unit) = Button(onClick, Modifier.fillMaxWidth().heightIn(min = 54.dp)) { Text(line.read(script)) }
 
 @Composable internal fun HelperScript(script: String, choose: (String) -> Unit) {
-    Text(tr("The helper reads"), style = MaterialTheme.typography.titleMedium)
+    Text(tr("Your guide reads"), style = MaterialTheme.typography.titleMedium)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(script == "hi", { choose("hi") }, { Text("हिन्दी") })
         FilterChip(script == "ur", { choose("ur") }, { Text("اردو") })
@@ -97,7 +97,7 @@ import androidx.compose.ui.unit.dp
                 if (run.time > 0) Quiet("Now the other part. Something is different this time.")
                 LearnerCard(env, play, run, secret = true)
             }
-            RoleStep.PASS -> Text(tr("Give the phone to your helper."), style = MaterialTheme.typography.titleLarge)
+            RoleStep.PASS -> Text(tr("Give the phone to your guide."), style = MaterialTheme.typography.titleLarge)
             RoleStep.HELPER -> HelperCard(play, run, script, secret = true)
             RoleStep.TALK -> {
                 Text(tr("Now talk"), style = MaterialTheme.typography.titleLarge)

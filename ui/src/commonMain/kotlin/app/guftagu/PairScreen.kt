@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
     val startScan = arg.endsWith(":scan")
     val lib = env.privateLibrary
     val transport = env.peerTransport
-    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Nurturer" } else "Learner"
+    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Guide" } else "Learner"
     val script = if (role == "nurturer") env.nurturerScript else if (env.settings.hindiFirst) "hi" else "ur"
     var scanTab by rememberSaveable { mutableStateOf(startScan) }
     var manualUri by rememberSaveable { mutableStateOf("") }
@@ -49,7 +49,7 @@ import androidx.compose.ui.unit.dp
     }
     val qrImage = remember(qrUri) { qrUri?.let { env.phone.qrBitmap(it, 512) } }
 
-    Page("Pair with a nurturer", env, bottom = {
+    Page("Pair with a guide", env, bottom = {
         if (transport.state == PeerConnectionState.CONNECTED) {
             OutlinedButton({ transport.stop() }, Modifier.fillMaxWidth()) { Text(tr("Disconnect")) }
         }
@@ -107,7 +107,7 @@ import androidx.compose.ui.unit.dp
             }
             // Only learners' phones can be paired with a computer: the web version sends stories, and doesn't take any.
             if (role == "learner") Panel {
-                Quiet("Is your helper at a computer? Send them the page for it. Then scan the code they see there.")
+                Quiet("Is your guide at a computer? Send them the page for it. Then scan the code they see there.")
                 OutlinedButton({ env.phone.share("https://guftagu.org/pair") }, Modifier.fillMaxWidth()) { Text(tr("Send them the page")) }
             }
         } else {

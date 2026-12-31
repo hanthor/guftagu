@@ -98,7 +98,7 @@ import kotlin.random.Random
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(!helperMode, { helperMode = false }, { Text(tr("Solo")) })
-                FilterChip(helperMode, { helperMode = true; env.speaker.stop() }, { Text(tr("With a helper")) })
+                FilterChip(helperMode, { helperMode = true; env.speaker.stop() }, { Text(tr("With a guide")) })
             }
             Text(tr("Tap the picture that matches what you hear"), style = MaterialTheme.typography.titleLarge)
             Text(tr("%d of %d", at + 1, rounds.size), style = MaterialTheme.typography.titleMedium)

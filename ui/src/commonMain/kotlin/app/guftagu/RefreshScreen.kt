@@ -81,7 +81,7 @@ import kotlin.random.Random
         if (two) { if (moves.isEmpty()) Quiet(tr("Put the phone between you. The first to tap the right picture wins it, and %d pictures win the game.", RefreshRun.WIN)) }
         else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(!helper, { helper = false }, { Text(tr("Solo")) })
-            FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a helper")) })
+            FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a guide")) })
         }
         val found = run.finder
         Text(if (found != null) tr("Player %d found it", found + 1) else tr(if (!run.telling) "Which one is it?" else if (two) "This is the one" else "Listen, then tap this picture"), style = MaterialTheme.typography.titleLarge)

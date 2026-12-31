@@ -22,7 +22,7 @@ private fun guides(env: Env) = env.content.interviews.filter { !it.stepped }
     val all = guides(env)
     val s = env.store
     Page("Interviews & walk-of-life tours", env) {
-        Quiet("Pick a guide to listen to real memories, work, or everyday spaces with someone who speaks the language.")
+        Quiet("Choose what to hear about from someone who speaks the language: real memories, work or everyday places.")
         val groups = listOf(
             "Shared memories" to all.filter { it.phase == 3 },
             InterviewKind.WORK.label to all.filter { it.kind == InterviewKind.WORK },

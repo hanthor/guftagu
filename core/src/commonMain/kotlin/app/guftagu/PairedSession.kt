@@ -18,7 +18,7 @@ data class PanelClip(
     /** Converts to a privacy-isolated [Clip] so PlayBar and ClipPlayer play it directly. */
     fun toClip(): Clip {
         val safeId = if (isPrivateClipId(id)) id else "${PRIVATE_PREFIX}$id"
-        val label = speaker.ifBlank { "Nurturer" }
+        val label = speaker.ifBlank { "Guide" }
         val cleanTitle = title.ifBlank { label }
         val dur = seconds.coerceAtLeast(1f)
         return Clip(
@@ -42,7 +42,7 @@ data class PanelClip(
 
     /** Promotes an ephemeral panel clip into a first-class [PrivateStory] for Personal recordings. */
     fun toPrivateStory(nowMs: Long, randHex: String): PrivateStory {
-        val label = speaker.ifBlank { "Nurturer" }
+        val label = speaker.ifBlank { "Guide" }
         val cleanTitle = title.ifBlank { label }
         val dur = seconds.coerceAtLeast(1f)
         return PrivateStory(
