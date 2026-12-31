@@ -131,7 +131,7 @@ class CurriculumScreensTest {
         (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work").forEach(store::finish)
         show(); tap("Where you are"); tap("See the activities"); assertTrue(has("You've done what's here to do alone.")); assertFalse(has("Take the short check"))
         store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } }.forEach(store::finish)
-        store.finish(YesNo.KEY); store.finish(Refresh.KEY); store.finish(Sayable.PAGE); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
+        store.finish(YesNo.KEY); store.finish(Refresh.KEY); store.finish(Sayable.PAGE); TradeKind.entries.forEach { store.finish("${Market.KEY}:${it.id}") }; waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
         store.days[store.day() - 1] = DayLog(done = setOf(YesNo.KEY, Refresh.KEY, Sayable.PAGE)); store.days[store.day() - 2] = DayLog(done = setOf(Sayable.PAGE)); waitForIdle()
         assertTrue(has("You've done what's here to do alone.")); assertTrue(has("Take the short check"))
         tap("Stay here a bit longer"); assertFalse(has("Take the short check")); assertEquals(1, store.settings.effectivePhase); assertTrue(has("First words, one at a time"))
