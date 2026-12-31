@@ -4524,6 +4524,44 @@ Someone you met | جن سے ملاقات ہوئی | जिनसे मुला
 Who did you meet? | آپ کس سے ملے؟ | आप किससे मिले?
 A name, or how you'll remember them | نام، یا جس سے وہ آپ کو یاد رہیں | नाम, या जिससे वे आपको याद रहें
 
+# the learner's own week in the language
+Your week in the language | آپ کا ہفتہ، اسی زبان میں | आपका हफ़्ता, इसी भाषा में
+Home, work, friends: small changes you choose | گھر، کام، دوست: چھوٹی چھوٹی تبدیلیاں، آپ کی پسند سے | घर, काम, दोस्त: छोटे-छोटे बदलाव, आपकी पसंद से
+Most of what you learn from here on comes from time with people. Open a part of your week and see what could happen in the language there. | اب سے آپ زیادہ تر لوگوں کے ساتھ وقت گزار کر سیکھیں گے۔ ہفتے کا کوئی حصہ کھولیے اور دیکھیے کہ وہاں اس زبان میں کیا کیا ہو سکتا ہے۔ | अब से आप ज़्यादातर लोगों के साथ समय बिताकर सीखेंगे। हफ़्ते का कोई हिस्सा खोलिए और देखिए कि वहाँ इस भाषा में क्या-क्या हो सकता है।
+At home | گھر میں | घर में
+Meals, chores, and whoever you live with | کھانا، گھر کے کام اور ساتھ رہنے والے | खाना, घर के काम और साथ रहनेवाले
+Work or study | کام یا پڑھائی | काम या पढ़ाई
+Colleagues, classes, breaks and lists | ساتھی، کلاسیں، وقفے اور فہرستیں | साथी, क्लासें, ब्रेक और सूचियाँ
+Free time | فرصت کا وقت | फ़ुर्सत का समय
+Sport, cooking, outings and hobbies | کھیل، کھانا پکانا، گھومنا اور شوق | खेल, खाना पकाना, घूमना और शौक़
+Friends and family | دوست اور گھر والے | दोस्त और घरवाले
+The people you see, ring and write to | جن سے آپ ملتے ہیں، فون کرتے ہیں یا جنھیں لکھتے ہیں | जिनसे आप मिलते हैं, फ़ोन करते हैं या जिन्हें लिखते हैं
+Worship, songs and special days, if they're part of your life | عبادت، گیت اور خاص دن، اگر آپ کی زندگی میں ہوں | पूजा-इबादत, गीत और ख़ास दिन, अगर आपकी ज़िंदगी में हों
+What you watch and hear | جو آپ دیکھتے اور سنتے ہیں | जो आप देखते और सुनते हैं
+News, music, films and series | خبریں، موسیقی، فلمیں اور ڈرامے | ख़बरें, संगीत, फ़िल्में और सीरियल
+Some of it is in the language already | کچھ کچھ اسی زبان میں ہوتا ہے | कुछ-कुछ इसी भाषा में होता है
+It could be in the language | اس زبان میں ہو سکتا ہے | इस भाषा में हो सकता है
+Leave this part as it is | اسے ویسا ہی رہنے دیجیے | इसे वैसा ही रहने दीजिए
+Already in the language | جو اسی زبان میں ہوتا ہے | जो इसी भाषा में होता है
+Could be in the language | جو اس زبان میں ہو سکتا ہے | जो इस भाषा में हो सकता है
+Left as it is | جسے ویسا ہی رہنے دیا | जिसे वैसा ही रहने दिया
+Not looked at yet | جو ابھی نہیں دیکھا | जो अभी नहीं देखा
+What you're trying | جو آپ آزما رہے ہیں | जो आप आज़मा रहे हैं
+Part of your week now | جو اب آپ کے ہفتے کا حصہ ہے | जो अब आपके हफ़्ते का हिस्सा है
+How is it now? | ابھی کیسا ہے؟ | अभी कैसा है?
+That's fine. You can change your mind whenever you like. | کوئی بات نہیں۔ جب چاہیں، بدل لیجیے۔ | कोई बात नहीं। जब चाहें, बदल लीजिए।
+Small changes to try | آزمانے کے لیے چھوٹی تبدیلیاں | आज़माने के लिए छोटे बदलाव
+Three at a time is plenty. When one is part of your week, or you let it go, there's room for another. | ایک وقت میں تین بہت ہیں۔ جب ایک آپ کے ہفتے کا حصہ بن جائے، یا آپ اسے چھوڑ دیں، تو دوسری کی جگہ بن جائے گی۔ | एक समय में तीन बहुत हैं। जब एक आपके हफ़्ते का हिस्सा बन जाए, या आप उसे छोड़ दें, तो दूसरे की जगह बन जाएगी।
+I'll try this | اسے آزمائیں گے | इसे आज़माएँगे
+You've chosen this | آپ نے یہ چنا ہے | आपने यह चुना है
+Or something of your own | یا اپنی کوئی بات | या अपनी कोई बात
+What you'd like to do in the language | جو آپ اس زبان میں کرنا چاہتے ہیں | जो आप इस भाषा में करना चाहते हैं
+I'll try my own idea | اپنی بات آزمائیے | अपनी बात आज़माइए
+It's part of my week now | اب یہ میرے ہفتے کا حصہ ہے | अब यह मेरे हफ़्ते का हिस्सा है
+How is it going? | کیسا چل رہا ہے؟ | कैसा चल रहा है?
+What was easy, what was hard, who was there | کیا آسان تھا، کیا مشکل، ساتھ کون تھا | क्या आसान था, क्या मुश्किल, साथ कौन था
+Let it go | اسے چھوڑ دیجیے | इसे छोड़ दीजिए
+
 # a picture story told in the past
 A picture story, told in the past | تصویروں کی کہانی، شروع سے آخر تک | तस्वीरों की कहानी, शुरू से आख़िर तक
 Slowly, picture by picture | آہستہ، ایک ایک تصویر | धीरे-धीरे, एक-एक तस्वीर

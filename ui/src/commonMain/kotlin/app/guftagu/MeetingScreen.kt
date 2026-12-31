@@ -21,9 +21,7 @@ import androidx.compose.ui.unit.dp
     var turn by rememberSaveable { mutableStateOf(0) }
     val living = people.living
     if (living == null || asking) {
-        Text(tr("Where do you live?"), style = MaterialTheme.typography.titleMedium)
-        Living.entries.forEach { l -> FilterChip(l == living, { people.live(l); turn = 0; asking = false }, { Text(tr(l.label), Modifier.padding(vertical = 12.dp)) }, Modifier.fillMaxWidth()) }
-        Quiet("It only decides which ideas you see.")
+        LivingChoice(env) { turn = 0; asking = false }
     } else {
         people.all.firstOrNull { it.next.isNotEmpty() }?.let { m -> Panel(color = MaterialTheme.colorScheme.primaryContainer, onClick = { open("${Meeting.ONE}:${m.id}") }) { Text(tr("You wanted to ask next"), style = MaterialTheme.typography.titleMedium); Quiet(m.who); Written(m.next) } }
         // Put in order once, so that one just tried stays where it is and none is passed over.
@@ -49,7 +47,15 @@ import androidx.compose.ui.unit.dp
     } } }
     OutlinedButton({ open("${Meeting.ONE}:0") }, Modifier.fillMaxWidth()) { Text(tr("Add someone")) }
     Quiet("These notes stay on this device only, and out of every backup.")
+    WeekEntry(env, open)
     Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false) { open("asking") }
+}
+
+/** Asks how near speakers live. Both the ideas for meeting people and those for the learner's week go by it. */
+@Composable internal fun LivingChoice(env: Env, chosen: () -> Unit) {
+    Text(tr("Where do you live?"), style = MaterialTheme.typography.titleMedium)
+    Living.entries.forEach { l -> FilterChip(l == env.people.living, { env.people.live(l); chosen() }, { Text(tr(l.label), Modifier.padding(vertical = 12.dp)) }, Modifier.fillMaxWidth()) }
+    Quiet("It only decides which ideas you see.")
 }
 
 /** Who somebody is and what to ask them next time. [id] is somebody noted before, or 0. */
