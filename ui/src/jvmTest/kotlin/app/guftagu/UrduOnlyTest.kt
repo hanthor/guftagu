@@ -97,7 +97,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
     /** Recordings under the ids that the hand-picked lines name, and enough answers to one question to compare them, so that those pages have something on them. */
     private fun standIns() {
         val said = "مجھے چائے پسند ہے | मुझे चाय पसंद है | | "
-        val lines = (content.real.talk + content.real.forms).flatMap { it.lines }.map { it.clip }.distinct()
+        val lines = content.real.recorded.flatMap { it.lines }.map { it.clip }.distinct()
             .joinToString("") { "# $it | 1 | Cooking | Mau | Woman, 18-30 | 600.0\n= 0.0 | 600.0 | $said\n" }
         val question = content.prompts.first().line
         val answers = listOf("ra" to "Woman, 18-30", "rb" to "Man, 30-45", "rc" to "Man, 18-30")
@@ -201,7 +201,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val c = content
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
-            addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "forms", "sayings",
+            addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
                 "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Tales.PAGE, "roles", Bingo.KEY, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
@@ -218,6 +218,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             Life.STORIES.forEach { add("life:${it.id}") }
             Asking.OPENERS.forEach { add("ask:${it.first}") }
             c.real.talk.forEach { add("keep:${it.id}") }
+            c.real.acts.forEach { add("act:${it.id}") }
             c.real.forms.forEach { add("form:${it.id}") }
             c.makes.forEach { m -> add("make:${m.id}"); listOf("do", "say", "teach").forEach { add("make:${m.id}:$it") } }
             c.strips.forEach { add("strip:${it.id}") }
@@ -236,7 +237,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             for (r in routes) { go(r); look(r) }
             go("review"); go("day")
         }
-        for (r in listOf("keep:${content.real.talk.first().id}", "form:${content.real.forms.first().id}", "round:${content.prompts.first().id}")) {
+        for (r in listOf("keep:${content.real.talk.first().id}", "act:${content.real.acts.first().id}", "form:${content.real.forms.first().id}", "round:${content.prompts.first().id}")) {
             go(r); press(r)
             go("day"); go(r)
             for (gone in listOf("These recordings aren't on the phone any more.", "One moment…")) onNodeWithText(said(gone)).assertDoesNotExist()

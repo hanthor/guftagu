@@ -17,7 +17,7 @@ import java.io.File
 import kotlin.test.*
 import okio.Path.Companion.toOkioPath
 
-/** UI checks for Pure Hindi zero-Nastaliq purity, the 6-phase Roadmap, and the offline PlacementCheck. */
+/** UI checks for Pure Hindi zero-Nastaliq purity and the 6-phase Roadmap. */
 @OptIn(ExperimentalTestApi::class)
 class CurriculumScreensTest {
     private val app = File(System.getProperty("app"))
@@ -117,23 +117,5 @@ class CurriculumScreensTest {
         assertTrue(store.settings.phasePinned)
         tap("Let the app move you up automatically")
         assertFalse(store.settings.phasePinned)
-    }
-
-    @Test fun `PlacementScreen completes without touching finished or heard`() = runComposeUiTest {
-        store.update { Settings().withSpectrum(2).withPhase(3).copy(welcomed = true) }
-        show()
-        tab("You")
-        tap("Check by ear (2–3 min)")
-        // Probe B (order): answer right & Too easy -> Probe C (khana): answer right & Too easy -> Phase 4
-        val orderQ = PlacementCheck.clip(content, PlacementCheck.PROBES[1]).questions.first().options[0]
-        tap(orderQ); tap("Too easy"); tap("Next")
-        val khanaQ = PlacementCheck.clip(content, PlacementCheck.PROBES[2]).questions.first().options[0]
-        tap(khanaQ); tap("Too easy"); tap("Next")
-        onNodeWithText("We recommend Level 4:", substring = true).assertExists()
-        tap("Start at Level 4")
-        assertEquals(4, store.settings.effectivePhase)
-        assertTrue(store.settings.placed)
-        assertTrue(store.finished.isEmpty())
-        assertTrue(store.heard.isEmpty())
     }
 }

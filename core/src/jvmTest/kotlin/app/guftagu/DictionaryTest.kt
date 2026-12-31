@@ -49,7 +49,7 @@ class DictionaryTest {
         val texts = mapOf(
             "tales" to content.tales.flatMap(::told), "stories" to content.stories.flatMap(::told),
             "make" to listOf(make.title, make.needs, make.thanks) + make.steps.flatMap { listOf(it.told, it.cue, it.doing) } + make.slips.flatMap { listOf(it.wrong, it.right) },
-            "real" to (real.talk + real.forms).flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + real.proverbs.flatMap { listOf(it.moment, it.line, it.meaning) },
+            "real" to real.recorded.flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + real.proverbs.flatMap { listOf(it.moment, it.line, it.meaning) },
             "rounds" to content.prompts.map { it.line })
         for ((name, lines) in texts) {
             val words = lines.map { it.forSpeaker(false) }.flatMap { l -> Regex("\\S+").findAll(l.ur).map { Follow.cut(l, it.range) }.filter { it.ur.any(Char::isLetter) } }

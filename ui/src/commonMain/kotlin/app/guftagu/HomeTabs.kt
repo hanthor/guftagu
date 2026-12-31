@@ -113,7 +113,7 @@ import androidx.compose.ui.unit.dp
                         Switch(split, { on -> answer { it.copy(speakPhase = if (on) (it.phase - 1).coerceAtLeast(2) else 0) } }, Modifier.padding(start = 12.dp))
                     }
                 }
-                OutlinedButton({ placing = true }, Modifier.fillMaxWidth()) { Text(tr("Check by ear (2–3 min)")) }
+                OutlinedButton({ placing = true }, Modifier.fillMaxWidth()) { Text(tr("Check by ear")) }
                 Quiet("A first guess is enough. The app adjusts as you go.")
             }
             3 -> {
@@ -260,6 +260,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
                 i.key.startsWith("form:") -> c.real.forms.find { it.id == id }?.let { task("Ten real lines", env.gist(it.title), "One form in real speech",
                     if (Reaches.of(env.store, listOf(id)).isEmpty()) "Hear one form in lines people really said, then tell something with it" else "You've been reaching for this one. Hear how people say it, then tell something with it.") }
+                i.key.startsWith("act:") -> c.real.acts.find { it.id == id }?.let { task("Sorry, please, would you mind", env.gist(it.title), "One thing to say, to different people", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to") }
                 else -> c.real.talk.find { it.id == id }?.let { task("Keep the talk going", env.gist(it.title), "Short phrases from real phone calls", "Short phrases from real phone calls, for when you'd otherwise fall silent") }
             }
             Act.TRACK -> task("Words that shrink away", null, "Your kept words in real lines", "Hear them in real lines, and take out each one as it gets easy")
@@ -378,7 +379,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
                 Quiet(next.summary)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     // The first two moves up are earned by ear; later ones are the learner's to take.
-                    if (LevelCheck.needed(curPhase.number)) Button({ open("check:${curPhase.number}") }) { Text(tr("Take the short check")) }
+                    if (LevelCheck.possible(c, env.library, s, curPhase.number)) Button({ open("check:${curPhase.number}") }) { Text(tr("Take the short check")) }
                     else Button({ PhaseEngine.moveUp(s, next.number) }) { Text(tr("Move up")) }
                     TextButton({ PhaseEngine.snooze(s, next.number) }) { Text(tr("Stay here a bit longer")) }
                 }
@@ -590,7 +591,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     }
                 }
                 SprintsEntry(env, route)
-                Entry("Check by ear (2–3 min)", null, tr("Here's a good starting place for you."), false) { route("placement") }
+                Entry("Check by ear", null, tr("Here's a good starting place for you."), false) { route("placement") }
                 Entry("Level, reading, place and interests", null, tr("Change your answers from the start"), false) { route("about") }
             } else {
                 Entry(if (env.downloads.towns.isEmpty()) "Level" else "Level and place", null, LEVELS.getOrNull(s.settings.level - 1)?.let { tr(it.first) } ?: "", false) { route("about") }

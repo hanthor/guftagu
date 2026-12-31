@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
 const val LEAD = 0.1f
 
 /** [alone] is false where a screen has several: each then minds only its own part. [word] is a moment inside it that can be started from. */
-@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, onEnd: () -> Unit = {}) {
+@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, slower: Boolean = true, onEnd: () -> Unit = {}) {
     val p = env.clips
     val mine = if (alone) p.on(clip) else p.on(clip, from) || word != null && p.on(clip, word)
     val playing = mine && p.playing
@@ -32,7 +32,7 @@ const val LEAD = 0.1f
             Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp))
             Text(tr(if (playing) "Stop" else label))
         }
-        TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
+        if (slower) TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
         if (word != null) TextButton({ env.speaker.stop(); p.play(clip, word, to, onEnd = onEnd) }) { Text(tr("From the word")) }
         Spacer(Modifier.weight(1f))
         Text(clock(to - from), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)

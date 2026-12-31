@@ -120,6 +120,11 @@ real:talk:you | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input |
 real:talk:wait | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
 real:talk:no | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
 real:talk:end | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:act:ask | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:yes | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:refuse | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:sorry | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:promise | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
 real:form:ne | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:need | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:can | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
@@ -286,10 +291,22 @@ put:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | d
 put:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 put:town | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 
-# ---- Structured input sets (15)
+# ---- Structured input sets (27)
+si:hello_namaste | 1 | 1A | 0..2 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:hello_salaam | 1 | 1A | 2..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:thanks_sorry | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:which_you | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:polite_offers | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:who_speaks | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:done_to | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:me_or_you | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:given_to | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:whose_is_it | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:mine_yours | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:left_out | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
 si:question_words | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:ifthen_choices | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:want_things | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
