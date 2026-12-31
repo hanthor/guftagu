@@ -1,7 +1,7 @@
 // Role-plays for two people beside one phone. RolePlays.kt reads them, and docs/spec/phase-2.md has the rules under P2-10.
 //   # id | phase | picture | the title in Urdu, Hindi, Roman and English
 //   @ what both of them know: the place and the moment. The picture must not give away what only one of them knows.
-//   > one of the two people, twice in each situation. The lines after it are for that person alone:
+//   > one of the two people, twice in each situation, first the one that a learner would be in real life. The lines after it are for that person alone:
 //   = what they want
 //   1 what is true for them the first time      2 what is true instead once the parts are swapped
 // Say what is wanted, never the words to say: no greeting, question or quoted line. Speak to anyone, man or woman: "aapko ... chaahiye".
