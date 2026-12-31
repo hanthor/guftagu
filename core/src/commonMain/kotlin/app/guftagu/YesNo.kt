@@ -157,6 +157,8 @@ class YesNo(packs: List<PointPack>) {
             si_light_off: si_door_closed
             si_door_closed: si_light_off
         """.trimIndent().lines().associate { l -> l.substringBefore(':') to l.substringAfter(": ").split(' ').toSet() }
+        /** Whether the name of [a] could be meant for the picture of [b] with some right, so that the two can't stand side by side when it is asked for. */
+        fun fits(a: PointItem, b: PointItem) = a.picture in SEEN[b.picture].orEmpty() || a.picture in GENERAL && b.picture in SEEN[a.picture].orEmpty()
         /** Every picture the two lists above name, for a test that each is still there. */
         internal val NAMED get() = GENERAL + SEEN.keys + SEEN.values.flatten()
 
@@ -233,6 +235,7 @@ class YesNoRun(private val rules: YesNo, private val known: List<PointItem>, see
     fun keep(store: Store, common: Map<String, Int>, words: Int) {
         rightly.forEach { Lexicon.followed(store, common, listOf(it.about.line), 0.35f) }
         wrongly.forEach { Lexicon.stopped(store, common, listOf(it.about.line), words, 0.35f) }
+        store.hear((rightly + wrongly).map { it.item.picture })
         store.finish(YesNo.KEY)
     }
 

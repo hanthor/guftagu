@@ -58,18 +58,19 @@ The helper plays the learner and the learner plays the shopkeeper. So the learne
 - Status: built
 - Owner: code
 - Needs: P2-10
-- Have: core/src/commonMain/kotlin/app/guftagu/Swaps.kt, ui/src/commonMain/kotlin/app/guftagu/SwapScreen.kt, app/src/main/assets/languages/ur/role_plays.txt, core/src/commonTest/kotlin/app/guftagu/SwapsTest.kt#theHelperPlaysTheLearnerFirst, ui/src/jvmTest/kotlin/app/guftagu/SwapScreensTest.kt#bothRoundsAreRecordedAndClearedUp, app/src/main/assets/languages/ur/dialogues.txt, agent
+- Have: core/src/commonMain/kotlin/app/guftagu/Swaps.kt, ui/src/commonMain/kotlin/app/guftagu/SwapScreen.kt, app/src/main/assets/languages/ur/role_plays.txt, core/src/commonTest/kotlin/app/guftagu/SwapsTest.kt#theHelperPlaysTheLearnerFirst, ui/src/jvmTest/kotlin/app/guftagu/SwapScreensTest.kt#bothRoundsAreRecordedAndClearedUp, web/src/swaps.js, web/test/swaps.test.mjs, app/src/main/assets/languages/ur/dialogues.txt, agent
 - Check: role_plays >= 12
 - Audit: role_plays_3a
 - Source: Phase 3 guide, role-plays
 
 ### P3-06 · A place we both know
 - Must: walk through a familiar place in words, or talk at length about one object, then record it.
-- Status: partial
+- Must: at least twelve places and ten objects to begin from, and a way to add one's own.
+- Status: built
 - Owner: content
 - Needs: P3-02
-- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Sketches.kt#MAP
-- Gap: Maps can be drawn for one's own story; no guide for places or objects.
+- Have: app/src/main/assets/languages/ur/interviews.txt#place_street, core/src/commonMain/kotlin/app/guftagu/Familiar.kt#object Familiar, core/src/commonMain/kotlin/app/guftagu/Sketches.kt#PLACE, ui/src/commonMain/kotlin/app/guftagu/EventScreen.kt#FamiliarScreen, web/src/helper.js#known, core/src/commonTest/kotlin/app/guftagu/FamiliarTest.kt, ui/src/jvmTest/kotlin/app/guftagu/EventScreensTest.kt#aThingInTheirHandsIsTalkedAboutAndRecorded, web/test/helper.test.mjs#thing_lock
+- Check: known_places >= 12
 - Source: Phase 3 guide, familiar places
 
 ### P3-07 · Hear one form a lot, then use it a lot

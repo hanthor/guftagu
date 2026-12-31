@@ -129,7 +129,7 @@ ARCHETYPES = [
         'subphase': '2A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
         'status': 'built',
-        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers), RetoldScreen (the story in the past, three times, and told back)',
+        'built_in': 'Together.TALES (20 of our own + 6 books + 8 covers), RetoldScreen (the story in the past, three times, and told back)',
         'gap_note': '',
     },
     {
@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (40 everyday events, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (40 everyday events, 15 places, 12 things, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {
@@ -219,8 +219,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles, AI sla_you_play_me',
-        'gap_note': 'The web page can be played helper first, but records nothing.',
+        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles and /swaps, AI sla_you_play_me',
+        'gap_note': '',
     },
     {
         'id': 'input_output_flooding_3a',
@@ -660,8 +660,19 @@ def phase_to_subphase(kind, phase, subtype=''):
     return str(phase)
 
 
+def held_texts(name):
+    """One of the files in core/src/texts: each part's lines, split at the bars."""
+    parts = {}
+    for l in open(os.path.join(ROOT, 'core/src/texts', name), encoding='utf8').read().splitlines():
+        if l.startswith('# '):
+            here = parts[l[2:].strip()] = []
+        elif l.strip() and not l.startswith('//'):
+            here.append([x.strip() for x in l.split('|')])
+    return parts
+
+
 def parse_together(lang='ur'):
-    """Parse Together.kt definitions and check strips/ asset files."""
+    """Parse Together.kt and the texts of helper sessions, and check strips/ asset files."""
     path = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Together.kt')
     out = {
         'things': [],
@@ -683,22 +694,11 @@ def parse_together(lang='ur'):
         return out
     src = open(path, encoding='utf8').read()
 
-    m = re.search(r'val THINGS = listOf\((.*?)\)\s*\n\s*private fun line', src, re.S)
-    if m:
-        out['things'] = [
-            {'id': tid, 'ur': ur}
-            for tid, ur in re.findall(r'"([a-z_]+)"\s+to\s+Line\("([^"]+)"', m.group(1))
-        ]
-    m = re.search(r'val COMMANDS = listOf\((.*?)\n\n', src, re.S)
-    if m:
-        out['commands'] = [
-            {'id': cid, 'ur': ur}
-            for cid, ur in re.findall(r'"([a-z_]+)"\s+to\s+\(Line\("([^"]+)"', m.group(1))
-        ]
+    texts = held_texts('sittings.txt')
+    out['things'] = [{'id': l[0], 'ur': l[1]} for l in texts['things']]
+    out['commands'] = [{'id': l[0], 'ur': l[1]} for l in texts['commands']]
     # The busy pictures: one file each.
-    busy = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Busy.kt')
-    if os.path.isfile(busy):
-        out['scenes'] = re.findall(r'^\s*BusyPicture\("([a-z]+)"', open(busy, encoding='utf8').read(), re.M)
+    out['scenes'] = [p.split()[1] for p in texts if p.startswith('busy ')]
     busy_dir = os.path.join(assets_dir(lang), 'busy')
     drawn, asked = {f for f in os.listdir(busy_dir) if os.path.getsize(os.path.join(busy_dir, f))} if os.path.isdir(busy_dir) else set(), {f'{b}.jpg' for b in out['scenes']}
     out['busy_file_errors'] = [(f, 'Missing or empty') for f in sorted(asked - drawn)] + [(f, 'Orphan') for f in sorted(drawn - asked)]
@@ -708,12 +708,7 @@ def parse_together(lang='ur'):
     m = re.search(r'val RESCUE = listOf\((.*?)\)\s*\n\s*/\*\*', src, re.S)
     if m:
         out['rescue_count'] = len(re.findall(r'line\(', m.group(1)))
-    m = re.search(r'val STRIPS = listOf\((.*?)\n\s*\)\n', src, re.S)
-    if m:
-        out['strips'] = [
-            {'id': sid, 'title': title}
-            for sid, title in re.findall(r'Strip\("([a-z_]+)",\s*"([^"]+)"', m.group(1))
-        ]
+    out['strips'] = [{'id': l[0], 'title': l[1]} for l in texts['strips']]
     m = re.search(r'val TALES = listOf\((.*?)\)\.map', src, re.S)
     if m:
         out['tales_books'] = re.findall(r'"([a-z]+)"\s+to\s+"', m.group(1))
@@ -722,12 +717,12 @@ def parse_together(lang='ur'):
         out['tales_covers'] = re.findall(r'"([a-z]+)"', m.group(1))
 
     # Our own wordless stories: one question, and so one picture, for each page.
-    own = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Wordless.kt')
     wanted = set()
-    if os.path.isfile(own):
-        for sid, body in re.findall(r'^\s*WordlessStory\("([a-z]+)", listOf\((.*?)^\s*\)\),$', open(own, encoding='utf8').read(), re.S | re.M):
+    for part, lines in texts.items():
+        if part.startswith('wordless '):
+            sid = part.split()[1]
             out['tales_own'].append(sid)
-            wanted |= {f'{sid}-{k:02}.jpg' for k in range(1, body.count('Line(') + 1)}
+            wanted |= {f'{sid}-{k:02}.jpg' for k in range(1, len(lines) + 1)}
     wordless_dir = os.path.join(assets_dir(lang), 'wordless')
     there = {f for f in os.listdir(wordless_dir) if os.path.getsize(os.path.join(wordless_dir, f))} if os.path.isdir(wordless_dir) else set()
     out['wordless_file_errors'] = [(f, 'Missing or empty') for f in sorted(wanted - there)] + [(f, 'Orphan') for f in sorted(there - wanted)]

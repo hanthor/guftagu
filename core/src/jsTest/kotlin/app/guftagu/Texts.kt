@@ -1,0 +1,7 @@
+package app.guftagu
+
+/** The browser fetches these files. The tests that all platforms share have them here before they begin. */
+@OptIn(ExperimentalStdlibApi::class)
+@Suppress("DEPRECATION", "unused")
+@EagerInitialization
+private val texts = listOf("sittings.txt", "frames.txt").forEach { holdText(it, testFiles.getValue(it)) }

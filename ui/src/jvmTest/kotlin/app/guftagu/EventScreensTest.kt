@@ -93,6 +93,20 @@ class EventScreensTest {
         tap("List the steps"); ui.onNodeWithText("That's the short version").assertIsNotEnabled()
     }
 
+    @Test fun aThingInTheirHandsIsTalkedAboutAndRecorded() {
+        val tape = Tape(true); open(tape); asked = Familiar.PAGE; ui.waitForIdle(); tap("A lock and key")
+        ui.onNodeWithText("Draw a map of it together").assertDoesNotExist(); tap("We have one here"); assertTrue(store.event("thing_lock").lived)
+        tap("Say what it's for"); listOf("open", "shut").forEach { write("cue", it) }; ui.onNodeWithText("At least 3 things.").assertExists(); write("cue", "hide"); tap("That's the short version")
+        tap("Try everything with it"); ui.onNodeWithText("Open it, then close it.").assertExists(); tap("Something else to do"); ui.onNodeWithText("Open it, then close it.").assertDoesNotExist(); tap("Nothing is missing now")
+        tap("Record it"); tap("Start recording"); ui.onNodeWithText("Open it, then close it.").assertExists(); tap("Stop recording"); tap("Keep this recording")
+        assertEquals(lib.all.single().id, store.event("thing_lock").story); tap("Clear it up"); ui.onNodeWithText("It's all clear now").assertExists()
+    }
+
+    @Test fun aPlaceTheyBothKnowCanBeDrawnAndPutOnTheirList() {
+        open(Tape(true)); asked = Familiar.PAGE; ui.waitForIdle(); tap("The park"); ui.onNodeWithText("Draw a map of it together").assertExists(); ui.onNodeWithText("Now you take your helper through it.").assertExists()
+        tap("We both know this place"); asked = "${Lists.PAGE}:place"; ui.waitForIdle(); ui.onNodeWithText("The park").assertExists(); tap("Choose from places and things"); ui.onNodeWithText("We both know this place").assertExists()
+    }
+
     @Test fun aPhoneThatCannotRecordGoesOnWithout() {
         store.event(bus.id) { EventRun(cues = listOf("a", "b", "c"), done = EventStep.RECORD.ordinal) }
         open(Tape(false)); tap("Taking a city bus"); tap("Record it"); tap("Go on without a recording"); tap("Tell it back")

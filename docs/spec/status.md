@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 18 | 3 | 6 |
+| [Phase 1](phase-1.md) | 19 | 3 | 5 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
-| [Phase 3](phase-3.md) | 9 | 6 | 3 |
-| [Phase 4](phase-4.md) | 7 | 4 | 2 |
+| [Phase 3](phase-3.md) | 10 | 5 | 3 |
+| [Phase 4](phase-4.md) | 8 | 3 | 2 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **58** | **34** | **14** |
+| **All** | **61** | **32** | **13** |
 
 ## What can start now
 
@@ -19,18 +19,17 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
-1. [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh)
 1. [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it)
 1. [P1-21 Asking questions](phase-1.md#p1-21--asking-questions)
 1. [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather)
 1. [P1-23 Out and about](phase-1.md#p1-23--out-and-about)
+1. [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling)
+1. [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out)
 
 ### Writing and drawing
 
-1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
@@ -64,11 +63,12 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
-| [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
+| [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 13 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-05](phase-3.md#p3-05--be-me-for-a-while) | role plays | 12 | 12 |
+| [P3-06](phase-3.md#p3-06--a-place-we-both-know) | known places | 15 | 12 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
 | [P4-04](phase-4.md#p4-04--a-day-in-someones-work) | walks of life | 14 | 12 |
 | [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
@@ -83,7 +83,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
-| [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
 | [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it) | missing | code | All of it. |
 | [P1-21 Asking questions](phase-1.md#p1-21--asking-questions) | partial | code | Eight questions to understand, none to ask. |
 | [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather) | missing | code | All of it. |
@@ -99,7 +98,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
-| [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |
@@ -111,7 +109,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |
 | [P4-10 Writing to someone](phase-4.md#p4-10--writing-to-someone) | missing | code | All of it. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
-| [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) | partial | code | There's a check-in for Phase 6; nothing for the phase where it matters most. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
 | [P5-02 Ten steps through a recording](phase-5.md#p5-02--ten-steps-through-a-recording) | partial | code | The app goes from gist to detail to telling it back; the summary isn't answered by a person, and long recordings aren't split over days. |
 | [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene) | partial | content | Questions exist for a few videos; no film guide. |

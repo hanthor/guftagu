@@ -216,6 +216,192 @@
 @ اس تصویر کو دیکھ کر کیا یاد آتا ہے؟ | इस तस्वीर को देखकर क्या याद आता है? | is tasveer ko dekhkar kya yaad aata hai? | What comes to mind when you look at this photo?
 * تصویر کے باہر اس وقت کیا ہو رہا تھا؟ | तस्वीर के बाहर उस वक़्त क्या हो रहा था? | tasveer ke baahar us waqt kya ho raha tha? | What was happening just outside the frame?
 * کیا آپ اس زمانے کو یاد کرتے ہیں؟ | क्या आप उस ज़माने को याद करते हैं? | kya aap us zamaane ko yaad karte hain? | Do you miss that time?
+# place_kitchen | place | 3 | The kitchen | باورچی خانہ | रसोई | rasoi | home | stove
+@ باورچی خانے کے دروازے پر کھڑے ہوں تو سامنے کیا ہے؟ | रसोई के दरवाज़े पर खड़े हों तो सामने क्या है? | rasoi ke darwaaze par khade hon to saamne kya hai? | Standing at the kitchen door, what is in front of you?
+@ چولہے کے دائیں اور بائیں کیا رکھا ہے؟ | चूल्हे के दाएँ और बाएँ क्या रखा है? | choolhe ke daayen aur baayen kya rakha hai? | What is there to the right and left of the stove?
+@ مصالحے کس ڈبے میں ہیں، اور وہ ڈبہ کہاں رہتا ہے؟ | मसाले किस डिब्बे में हैं, और वह डिब्बा कहाँ रहता है? | masaale kis dibbe mein hain, aur wah dibba kahaan rehta hai? | Which tin are the spices in, and where does it live?
+@ سب سے اوپر والے خانے میں کیا پڑا ہے؟ | सबसे ऊपर वाले ख़ाने में क्या पड़ा है? | sabse oopar waale khaane mein kya pada hai? | What is lying on the very top shelf?
+@ یہاں کس وقت سب سے زیادہ بھیڑ ہوتی ہے؟ | यहाँ किस वक़्त सबसे ज़्यादा भीड़ होती है? | yahaan kis waqt sabse zyaada bheed hoti hai? | When is it most crowded in here?
+# place_sitting_room | place | 3 | The sitting room | بیٹھک | बैठक | baithak | home | sofa
+@ اندر آتے ہی نظر کس چیز پر پڑتی ہے؟ | अंदर आते ही नज़र किस चीज़ पर पड़ती है? | andar aate hi nazar kis cheez par padti hai? | What catches your eye as you come in?
+@ دیواروں پر کیا کیا لگا ہے؟ | दीवारों पर क्या-क्या लगा है? | deewaaron par kya-kya laga hai? | What is up on the walls?
+@ کس کی کون سی جگہ ہے؟ | किसकी कौन सी जगह है? | kiski kaun si jagah hai? | Whose place is which?
+@ مہمان آئیں تو کمرے میں کیا بدلتا ہے؟ | मेहमान आएँ तो कमरे में क्या बदलता है? | mehmaan aayen to kamre mein kya badalta hai? | What changes in the room when guests come?
+@ کھڑکی سے باہر کیا دکھتا ہے؟ | खिड़की से बाहर क्या दिखता है? | khidki se baahar kya dikhta hai? | What can you see from the window?
+# place_roof | place | 3 | The roof | چھت | छत | chhat | home | roof
+@ چھت پر کہاں سے چڑھتے ہیں؟ | छत पर कहाँ से चढ़ते हैं? | chhat par kahaan se chadhte hain? | Where do you go up to the roof?
+@ وہاں کیا کیا رکھا رہتا ہے؟ | वहाँ क्या-क्या रखा रहता है? | wahaan kya-kya rakha rehta hai? | What is kept up there?
+@ چاروں طرف دیکھیں تو کیا کیا نظر آتا ہے؟ | चारों तरफ़ देखें तो क्या-क्या नज़र आता है? | chaaron taraf dekhein to kya-kya nazar aata hai? | What do you see if you look all around?
+@ گرمی کی رات اور سردی کی دوپہر میں وہاں کیا فرق ہوتا ہے؟ | गर्मी की रात और सर्दी की दोपहर में वहाँ क्या फ़र्क़ होता है? | garmi ki raat aur sardi ki dopahar mein wahaan kya farq hota hai? | How is it different up there on a summer night and a winter afternoon?
+@ پڑوسیوں سے چھت پر کیا باتیں ہوتی ہیں؟ | पड़ोसियों से छत पर क्या बातें होती हैं? | padosiyon se chhat par kya baatein hoti hain? | What do you talk about with the neighbours from the roof?
+# place_building | place | 3 | From the gate to the front door | گیٹ سے گھر کے دروازے تک | गेट से घर के दरवाज़े तक | gate se ghar ke darwaaze tak | home | stairs
+@ گیٹ پر کون ملتا ہے؟ | गेट पर कौन मिलता है? | gate par kaun milta hai? | Who do you meet at the gate?
+@ گیٹ کے اندر آ کر کس طرف مڑتے ہیں؟ | गेट के अंदर आकर किस तरफ़ मुड़ते हैं? | gate ke andar aakar kis taraf mudte hain? | Which way do you turn once you're inside the gate?
+@ سیڑھیوں پر کیا کیا رکھا ملتا ہے؟ | सीढ़ियों पर क्या-क्या रखा मिलता है? | seedhiyon par kya-kya rakha milta hai? | What do you find standing on the stairs?
+@ راستے میں کس کس کا دروازہ آتا ہے؟ | रास्ते में किस-किस का दरवाज़ा आता है? | raaste mein kis-kis ka darwaaza aata hai? | Whose doors do you pass?
+@ اپنے دروازے پر پہنچ کر کیا کرتے ہیں؟ | अपने दरवाज़े पर पहुँचकर क्या करते हैं? | apne darwaaze par pahunchkar kya karte hain? | What do you do when you reach your own door?
+# place_street | place | 3 | Our street | ہماری گلی | हमारी गली | hamaari gali | near | street
+@ گلی کہاں سے شروع ہوتی ہے، اور کہاں ختم؟ | गली कहाँ से शुरू होती है, और कहाँ ख़त्म? | gali kahaan se shuru hoti hai, aur kahaan khatm? | Where does the street begin, and where does it end?
+@ پہلا گھر کس کا ہے، اور اس کے بعد؟ | पहला घर किसका है, और उसके बाद? | pehla ghar kiska hai, aur uske baad? | Whose house is the first, and after that?
+@ صبح گلی میں کون کون آواز لگاتا ہے؟ | सुबह गली में कौन-कौन आवाज़ लगाता है? | subah gali mein kaun-kaun aawaaz lagaata hai? | Who comes calling down the street in the morning?
+@ بچے کہاں کھیلتے ہیں، اور بڑے کہاں بیٹھتے ہیں؟ | बच्चे कहाँ खेलते हैं, और बड़े कहाँ बैठते हैं? | bachche kahaan khelte hain, aur bade kahaan baithte hain? | Where do the children play, and where do the grown-ups sit?
+@ بارش میں گلی کا کیا حال ہوتا ہے؟ | बारिश में गली का क्या हाल होता है? | baarish mein gali ka kya haal hota hai? | What becomes of the street when it rains?
+# place_corner_shop | place | 3 | The shop on the corner | نکڑ کی دکان | नुक्कड़ की दुकान | nukkad ki dukaan | near | bazaar
+@ دکان کے باہر کیا کیا لٹکا رہتا ہے؟ | दुकान के बाहर क्या-क्या लटका रहता है? | dukaan ke baahar kya-kya latka rehta hai? | What hangs outside the shop?
+@ دکاندار کہاں بیٹھتا ہے، اور اس کے پیچھے کیا ہے؟ | दुकानदार कहाँ बैठता है, और उसके पीछे क्या है? | dukaandaar kahaan baithta hai, aur uske peechhe kya hai? | Where does the shopkeeper sit, and what is behind them?
+@ دودھ، انڈے اور صابن کہاں کہاں ملتے ہیں؟ | दूध, अंडे और साबुन कहाँ-कहाँ मिलते हैं? | doodh, ande aur saabun kahaan-kahaan milte hain? | Where in the shop are the milk, the eggs and the soap?
+@ لوگ وہاں سودے کے علاوہ کس لیے رکتے ہیں؟ | लोग वहाँ सौदे के अलावा किसलिए रुकते हैं? | log wahaan saude ke alaava kisliye rukte hain? | What do people stop there for, apart from shopping?
+@ ادھار کیسے لکھا جاتا ہے؟ | उधार कैसे लिखा जाता है? | udhaar kaise likha jaata hai? | How is it written down when someone will pay later?
+# place_market | place | 3 | The market we go to | ہمارا بازار | हमारा बाज़ार | hamaara baazaar | near | basket
+@ بازار میں کس طرف سے داخل ہوتے ہیں؟ | बाज़ार में किस तरफ़ से दाख़िल होते हैं? | baazaar mein kis taraf se daakhil hote hain? | Which side do you go into the market from?
+@ سبزی، کپڑے اور برتن والے کہاں کہاں ہیں؟ | सब्ज़ी, कपड़े और बर्तन वाले कहाँ-कहाँ हैं? | sabzi, kapde aur bartan waale kahaan-kahaan hain? | Where are the vegetable, cloth and pot sellers?
+@ کون سی دکان ڈھونڈنے میں مشکل ہوتی ہے؟ | कौन सी दुकान ढूँढने में मुश्किल होती है? | kaun si dukaan dhoondhne mein mushkil hoti hai? | Which shop is hard to find?
+@ وہاں کون سی خوشبو کہاں سے آتی ہے؟ | वहाँ कौन सी ख़ुशबू कहाँ से आती है? | wahaan kaun si khushboo kahaan se aati hai? | Which smells come from where?
+@ شام کو اور تہوار سے پہلے بازار کیسا لگتا ہے؟ | शाम को और त्योहार से पहले बाज़ार कैसा लगता है? | shaam ko aur tyohaar se pehle baazaar kaisa lagta hai? | What is the market like in the evening, and before a festival?
+# place_park | place | 3 | The park | پارک | पार्क | paark | near | park
+@ پارک کے گیٹ سے کون کون سے راستے نکلتے ہیں؟ | पार्क के गेट से कौन-कौन से रास्ते निकलते हैं? | paark ke gate se kaun-kaun se raaste nikalte hain? | Which paths lead off from the park gate?
+@ بینچ، پیڑ اور جھولے کہاں ہیں؟ | बेंच, पेड़ और झूले कहाँ हैं? | bench, ped aur jhoole kahaan hain? | Where are the benches, the trees and the swings?
+@ صبح سویرے وہاں کون لوگ آتے ہیں؟ | सुबह-सवेरे वहाँ कौन लोग आते हैं? | subah-savere wahaan kaun log aate hain? | Who comes there early in the morning?
+@ پارک میں کیا کرنا منع ہے، اور لوگ پھر بھی کیا کرتے ہیں؟ | पार्क में क्या करना मना है, और लोग फिर भी क्या करते हैं? | paark mein kya karna mana hai, aur log phir bhi kya karte hain? | What isn't allowed in the park, and what do people do all the same?
+@ بیٹھنے کے لیے سب سے اچھی جگہ کون سی ہے، اور کیوں؟ | बैठने के लिए सबसे अच्छी जगह कौन सी है, और क्यों? | baithne ke liye sabse achchhi jagah kaun si hai, aur kyon? | Which is the best spot to sit, and why?
+# place_eating | place | 3 | Where we go to eat | جہاں ہم کھانے جاتے ہیں | जहाँ हम खाने जाते हैं | jahaan hum khaane jaate hain | near | spoon
+@ باہر سے وہ جگہ کیسی دکھتی ہے؟ | बाहर से वह जगह कैसी दिखती है? | baahar se wah jagah kaisi dikhti hai? | What does the place look like from outside?
+@ میزیں کیسے لگی ہیں، اور ہم کہاں بیٹھتے ہیں؟ | मेज़ें कैसे लगी हैं, और हम कहाँ बैठते हैं? | mezein kaise lagi hain, aur hum kahaan baithte hain? | How are the tables set out, and where do we sit?
+@ کھانا کہاں پکتا ہے، اور کیا دکھائی دیتا ہے؟ | खाना कहाँ पकता है, और क्या दिखाई देता है? | khaana kahaan pakta hai, aur kya dikhaai deta hai? | Where is the food cooked, and what can you see of it?
+@ ہاتھ دھونے کہاں جاتے ہیں؟ | हाथ धोने कहाँ जाते हैं? | haath dhone kahaan jaate hain? | Where do you go to wash your hands?
+@ وہاں کی کون سی چیز سب مانگتے ہیں؟ | वहाँ की कौन सी चीज़ सब माँगते हैं? | wahaan ki kaun si cheez sab maangte hain? | Which of their dishes does everyone ask for?
+# place_station | place | 3 | The railway station | ریلوے اسٹیشن | रेलवे स्टेशन | railway station | near | station
+@ اسٹیشن کے باہر کیا کیا کھڑا رہتا ہے؟ | स्टेशन के बाहर क्या-क्या खड़ा रहता है? | station ke baahar kya-kya khada rehta hai? | What stands waiting outside the station?
+@ ٹکٹ کی کھڑکی سے پلیٹ فارم تک کیسے جاتے ہیں؟ | टिकट की खिड़की से प्लेटफ़ॉर्म तक कैसे जाते हैं? | ticket ki khidki se platform tak kaise jaate hain? | How do you get from the ticket window to the platform?
+@ پلیٹ فارم پر کیا کیا بکتا ہے؟ | प्लेटफ़ॉर्म पर क्या-क्या बिकता है? | platform par kya-kya bikta hai? | What is sold on the platform?
+@ لوگ انتظار کہاں اور کیسے کرتے ہیں؟ | लोग इंतज़ार कहाँ और कैसे करते हैं? | log intezaar kahaan aur kaise karte hain? | Where and how do people wait?
+@ گاڑی آتے ہی وہاں کیا بدل جاتا ہے؟ | गाड़ी आते ही वहाँ क्या बदल जाता है? | gaadi aate hi wahaan kya badal jaata hai? | What changes the moment a train comes in?
+# place_work | place | 3 | Where we work or study | جہاں ہم کام کرتے یا پڑھتے ہیں | जहाँ हम काम करते या पढ़ते हैं | jahaan hum kaam karte ya padhte hain | near | computer
+@ صبح سب سے پہلے کس جگہ سے گزرتے ہیں؟ | सुबह सबसे पहले किस जगह से गुज़रते हैं? | subah sabse pehle kis jagah se guzarte hain? | What do you walk through first in the morning?
+@ آپ کی جگہ کے آس پاس کون کون بیٹھتا ہے؟ | आपकी जगह के आस-पास कौन-कौन बैठता है? | aapki jagah ke aas-paas kaun-kaun baithta hai? | Who sits around your place?
+@ چائے یا کھانے کے لیے سب کہاں جمع ہوتے ہیں؟ | चाय या खाने के लिए सब कहाँ जमा होते हैं? | chaai ya khaane ke liye sab kahaan jama hote hain? | Where does everyone gather for tea or lunch?
+@ کس کمرے میں لوگ کم جاتے ہیں، اور کیوں؟ | किस कमरे में लोग कम जाते हैं, और क्यों? | kis kamre mein log kam jaate hain, aur kyon? | Which room do people seldom go into, and why?
+@ چھٹی کے بعد وہ جگہ کیسی ہو جاتی ہے؟ | छुट्टी के बाद वह जगह कैसी हो जाती है? | chhutti ke baad wah jagah kaisi ho jaati hai? | What is it like once everyone has gone home?
+# way_market | place | 3 | From home to the market | گھر سے بازار تک | घर से बाज़ार तक | ghar se baazaar tak | way | bag
+@ گھر سے نکل کر پہلے کس طرف جاتے ہیں؟ | घर से निकलकर पहले किस तरफ़ जाते हैं? | ghar se nikalkar pehle kis taraf jaate hain? | Which way do you go first when you leave home?
+@ پہلا موڑ کہاں آتا ہے، اور اس کی پہچان کیا ہے؟ | पहला मोड़ कहाँ आता है, और उसकी पहचान क्या है? | pehla mod kahaan aata hai, aur uski pehchaan kya hai? | Where is the first turning, and how do you know it?
+@ سڑک کہاں پار کرتے ہیں؟ | सड़क कहाँ पार करते हैं? | sadak kahaan paar karte hain? | Where do you cross the road?
+@ کوئی چھوٹا راستہ بھی ہے؟ | कोई छोटा रास्ता भी है? | koi chhota raasta bhi hai? | Is there a short cut as well?
+@ واپسی میں سامان ہو تو کیسے آتے ہیں؟ | वापसी में सामान हो तो कैसे आते हैं? | waapsi mein saamaan ho to kaise aate hain? | How do you come back if you have things to carry?
+# way_station | place | 3 | From home to the station | گھر سے اسٹیشن تک | घर से स्टेशन तक | ghar se station tak | way | rickshaw
+@ اسٹیشن جانے کے لیے سواری کہاں سے ملتی ہے؟ | स्टेशन जाने के लिए सवारी कहाँ से मिलती है? | station jaane ke liye savaari kahaan se milti hai? | Where do you find a ride to the station?
+@ راستے میں کون سی بڑی عمارتیں آتی ہیں؟ | रास्ते में कौन सी बड़ी इमारतें आती हैं? | raaste mein kaun si badi imaaratein aati hain? | Which big buildings do you pass?
+@ جام کہاں لگتا ہے؟ | जाम कहाँ लगता है? | jaam kahaan lagta hai? | Where does the traffic get stuck?
+@ جلدی ہو تو کس راستے سے جاتے ہیں؟ | जल्दी हो तो किस रास्ते से जाते हैं? | jaldi ho to kis raaste se jaate hain? | Which way do you go if you're in a hurry?
+@ کیسے پتا چلتا ہے کہ اسٹیشن آنے والا ہے؟ | कैसे पता चलता है कि स्टेशन आने वाला है? | kaise pata chalta hai ki station aane waala hai? | How do you know you're nearly at the station?
+# way_bus | place | 3 | The bus we both take | بس کا راستہ | बस का रास्ता | bas ka raasta | way | bus
+@ بس کہاں سے چلتی ہے، اور آپ کہاں سے چڑھتے ہیں؟ | बस कहाँ से चलती है, और आप कहाँ से चढ़ते हैं? | bas kahaan se chalti hai, aur aap kahaan se chadhte hain? | Where does the bus start, and where do you get on?
+@ ایک ایک کر کے کون سے اسٹاپ آتے ہیں؟ | एक-एक करके कौन से स्टॉप आते हैं? | ek-ek karke kaun se stop aate hain? | Which stops come, one after another?
+@ کہاں سب سے زیادہ لوگ اترتے ہیں؟ | कहाँ सबसे ज़्यादा लोग उतरते हैं? | kahaan sabse zyaada log utarte hain? | Where do the most people get off?
+@ کھڑکی سے دیکھنے لائق کیا ہے؟ | खिड़की से देखने लायक़ क्या है? | khidki se dekhne laayaq kya hai? | What is worth seeing from the window?
+@ سو جائیں اور اپنا اسٹاپ نکل جائے تو کہاں پہنچتے ہیں؟ | सो जाएँ और अपना स्टॉप निकल जाए तो कहाँ पहुँचते हैं? | so jaayen aur apna stop nikal jaaye to kahaan pahunchte hain? | If you fall asleep and miss your stop, where do you end up?
+# way_friend | place | 3 | The way to a friend's house | دوست کے گھر کا راستہ | दोस्त के घर का रास्ता | dost ke ghar ka raasta | way | friends
+@ پہلی بار جانے والے کو یہ راستہ کیسے سمجھاتے ہیں؟ | पहली बार जाने वाले को यह रास्ता कैसे समझाते हैं? | pehli baar jaane waale ko yeh raasta kaise samjhaate hain? | How do you explain the way to someone going for the first time?
+@ کون سی دکان یا پیڑ دیکھ کر مڑنا ہے؟ | कौन सी दुकान या पेड़ देखकर मुड़ना है? | kaun si dukaan ya ped dekhkar mudna hai? | Which shop or tree tells you to turn?
+@ لوگ اکثر کہاں بھٹک جاتے ہیں؟ | लोग अक्सर कहाँ भटक जाते हैं? | log aksar kahaan bhatak jaate hain? | Where do people often lose their way?
+@ راستہ پوچھنا ہو تو کس سے پوچھتے ہیں، اور کیا کہتے ہیں؟ | रास्ता पूछना हो तो किससे पूछते हैं, और क्या कहते हैं? | raasta poochhna ho to kisse poochhte hain, aur kya kehte hain? | If you have to ask the way, who do you ask, and what do you say?
+@ ان کا گھر باہر سے کیسے پہچانتے ہیں؟ | उनका घर बाहर से कैसे पहचानते हैं? | unka ghar baahar se kaise pehchaante hain? | How do you recognise their house from outside?
+# thing_phone | thing | 3 | A phone | فون | फ़ोन | fon | hold | calls
+@ دن بھر میں اس سے کیا کیا کام لیتے ہیں؟ | दिन भर में इससे क्या-क्या काम लेते हैं? | din bhar mein isse kya-kya kaam lete hain? | What do you use it for in the course of a day?
+@ یہ خراب ہو جائے یا گم ہو جائے تو کیا کرتے ہیں؟ | यह ख़राब हो जाए या गुम हो जाए तो क्या करते हैं? | yeh kharaab ho jaaye ya gum ho jaaye to kya karte hain? | What do you do if it breaks or gets lost?
+@ گھر میں فون پر کس بات پر جھگڑا ہوتا ہے؟ | घर में फ़ोन पर किस बात पर झगड़ा होता है? | ghar mein fon par kis baat par jhagda hota hai? | What do people at home argue about over phones?
+@ پہلے، جب یہ نہیں تھا، لوگ کیا کرتے تھے؟ | पहले, जब यह नहीं था, लोग क्या करते थे? | pehle, jab yeh nahin tha, log kya karte the? | What did people do before there were these?
+* اس کی گھنٹی بجا کر سنائیے۔ | इसकी घंटी बजाकर सुनाइए। | iski ghanti bajaakar sunaaiye. | Play me its ringtone.
+* آواز تھوڑی کم کیجیے، پھر بڑھائیے۔ | आवाज़ थोड़ी कम कीजिए, फिर बढ़ाइए। | aawaaz thodi kam keejiye, phir badhaaiye. | Turn the sound down a little, then up.
+* اس سے میری ایک تصویر کھینچیے۔ | इससे मेरी एक तस्वीर खींचिए। | isse meri ek tasveer kheenchiye. | Take a picture of me with it.
+# thing_lock | thing | 3 | A lock and key | تالا چابی | ताला-चाबी | taala-chaabi | hold | lock
+@ گھر میں تالا کس کس چیز پر لگتا ہے؟ | घर में ताला किस-किस चीज़ पर लगता है? | ghar mein taala kis-kis cheez par lagta hai? | What do you put locks on at home?
+@ چابی کس کے پاس رہتی ہے، اور دوسری کہاں ہے؟ | चाबी किसके पास रहती है, और दूसरी कहाँ है? | chaabi kiske paas rehti hai, aur doosri kahaan hai? | Who keeps the key, and where is the spare?
+@ چابی کھو جائے تو کس کو بلاتے ہیں؟ | चाबी खो जाए तो किसको बुलाते हैं? | chaabi kho jaaye to kisko bulaate hain? | Who do you send for if the key is lost?
+@ تالا خریدتے وقت کیا دیکھتے ہیں؟ | ताला ख़रीदते वक़्त क्या देखते हैं? | taala khareedte waqt kya dekhte hain? | What do you look for when you buy a lock?
+* اسے کھولیے، پھر بند کیجیے۔ | इसे खोलिए, फिर बंद कीजिए। | ise kholiye, phir band keejiye. | Open it, then close it.
+* کھینچ کر دیکھیے کہ ٹھیک سے لگا ہے یا نہیں۔ | खींचकर देखिए कि ठीक से लगा है या नहीं। | kheenchkar dekhiye ki theek se laga hai ya nahin. | Pull it to see whether it's properly shut.
+* آنکھیں بند کیجیے، اور چابی چھو کر پہچانیے۔ | आँखें बंद कीजिए, और चाबी छूकर पहचानिए। | aankhein band keejiye, aur chaabi chhookar pehchaaniye. | Close your eyes and tell the key by touch.
+# thing_umbrella | thing | 3 | An umbrella | چھتری | छतरी | chhatri | hold | umbrella
+@ بارش کے علاوہ چھتری کس کام آتی ہے؟ | बारिश के अलावा छतरी किस काम आती है? | baarish ke alaava chhatri kis kaam aati hai? | What is an umbrella good for, besides rain?
+@ تیز ہوا میں اس کا کیا ہوتا ہے؟ | तेज़ हवा में इसका क्या होता है? | tez hawa mein iska kya hota hai? | What happens to it in a strong wind?
+@ گیلی چھتری کہاں رکھتے ہیں؟ | गीली छतरी कहाँ रखते हैं? | geeli chhatri kahaan rakhte hain? | Where do you put a wet umbrella?
+@ ٹوٹ جائے تو پھینک دیتے ہیں یا ٹھیک کرواتے ہیں؟ | टूट जाए तो फेंक देते हैं या ठीक करवाते हैं? | toot jaaye to phenk dete hain ya theek karvaate hain? | If it breaks, do you throw it away or have it mended?
+* اسے کھولیے، ذرا بچ کر۔ | इसे खोलिए, ज़रा बचकर। | ise kholiye, zara bachkar. | Open it, and mind out.
+* چلیے، ہم دونوں اس کے نیچے چل کر دیکھتے ہیں۔ | चलिए, हम दोनों इसके नीचे चलकर देखते हैं। | chaliye, hum donon iske neeche chalkar dekhte hain. | Come on, let's both try walking under it.
+* اب اسے بند کر کے لپیٹ دیجیے۔ | अब इसे बंद करके लपेट दीजिए। | ab ise band karke lapet deejiye. | Now close it and roll it up.
+# thing_torch | thing | 3 | A torch | ٹارچ | टॉर्च | torch | hold | torch
+@ ٹارچ گھر میں کہاں رکھتے ہیں کہ اندھیرے میں مل جائے؟ | टॉर्च घर में कहाँ रखते हैं कि अँधेरे में मिल जाए? | torch ghar mein kahaan rakhte hain ki andhere mein mil jaaye? | Where do you keep it so that you can find it in the dark?
+@ پچھلی بار یہ کب کام آئی تھی؟ | पिछली बार यह कब काम आई थी? | pichhli baar yeh kab kaam aayi thi? | When did it last come in useful?
+@ اس کے اندر کیا کیا لگا ہے؟ | इसके अंदर क्या-क्या लगा है? | iske andar kya-kya laga hai? | What is there inside it?
+@ یہ نہ جلے تو کیا کیا کر کے دیکھتے ہیں؟ | यह न जले तो क्या-क्या करके देखते हैं? | yeh na jale to kya-kya karke dekhte hain? | What do you try if it won't light?
+* اسے جلائیے، پھر بجھائیے۔ | इसे जलाइए, फिर बुझाइए। | ise jalaaiye, phir bujhaaiye. | Switch it on, then off.
+* روشنی چھت پر ڈالیے، اب میز کے نیچے۔ | रोशनी छत पर डालिए, अब मेज़ के नीचे। | roshni chhat par daaliye, ab mez ke neeche. | Shine it on the ceiling, and now under the table.
+* پیچھے سے کھول کر سیل نکالیے۔ | पीछे से खोलकर सेल निकालिए। | peechhe se kholkar cell nikaaliye. | Open the back and take the batteries out.
+# thing_bag | thing | 3 | The bag you carry | آپ کا بیگ | आपका बैग | aapka baig | hold | bag
+@ گھر سے نکلتے وقت اس میں کیا کیا رکھتے ہیں؟ | घर से निकलते वक़्त इसमें क्या-क्या रखते हैं? | ghar se nikalte waqt ismein kya-kya rakhte hain? | What do you put in it when you leave home?
+@ کون سی چیز مہینوں سے اندر پڑی ہے؟ | कौन सी चीज़ महीनों से अंदर पड़ी है? | kaun si cheez maheenon se andar padi hai? | Which thing has been lying in there for months?
+@ کون سی چیز کبھی نہیں ملتی؟ | कौन सी चीज़ कभी नहीं मिलती? | kaun si cheez kabhi nahin milti? | Which thing can you never find in it?
+@ یہ کہاں سے پھٹتا یا ٹوٹتا ہے، اور کون سیتا ہے؟ | यह कहाँ से फटता या टूटता है, और कौन सीता है? | yeh kahaan se phatta ya tootta hai, aur kaun seeta hai? | Where does it tear or break, and who sews it up?
+* ایک ایک چیز نکال کر میز پر رکھیے۔ | एक-एक चीज़ निकालकर मेज़ पर रखिए। | ek-ek cheez nikaalkar mez par rakhiye. | Take things out one by one and put them on the table.
+* اٹھا کر دیکھیے، کتنا بھاری ہے؟ | उठाकर देखिए, कितना भारी है? | uthaakar dekhiye, kitna bhaari hai? | Pick it up: how heavy is it?
+* سب واپس رکھ دیجیے، بڑی چیز پہلے۔ | सब वापस रख दीजिए, बड़ी चीज़ पहले। | sab waapas rakh deejiye, badi cheez pehle. | Put it all back, the big things first.
+# thing_bicycle | thing | 3 | A bicycle | سائیکل | साइकिल | saikil | hold | bike
+@ اس کے کون کون سے حصے ہیں، اور ہر ایک کیا کرتا ہے؟ | इसके कौन-कौन से हिस्से हैं, और हर एक क्या करता है? | iske kaun-kaun se hisse hain, aur har ek kya karta hai? | What parts does it have, and what does each one do?
+@ سائیکل پر لوگ کیا کیا لاد کر لے جاتے ہیں؟ | साइकिल पर लोग क्या-क्या लादकर ले जाते हैं? | saikil par log kya-kya laadkar le jaate hain? | What do people load onto a bicycle and carry?
+@ پنکچر ہو جائے تو کیسے بنتا ہے؟ | पंक्चर हो जाए तो कैसे बनता है? | puncture ho jaaye to kaise banta hai? | How is a puncture mended?
+@ آپ نے چلانا کیسے سیکھا؟ | आपने चलाना कैसे सीखा? | aapne chalaana kaise seekha? | How did you learn to ride?
+* گھنٹی بجائیے۔ | घंटी बजाइए। | ghanti bajaaiye. | Ring the bell.
+* پہیہ گھمائیے، پھر بریک لگائیے۔ | पहिया घुमाइए, फिर ब्रेक लगाइए। | pahiya ghumaaiye, phir brake lagaaiye. | Spin the wheel, then put the brake on.
+* ہوا دیکھیے، کم تو نہیں؟ | हवा देखिए, कम तो नहीं? | hawa dekhiye, kam to nahin? | Check the tyres: are they a bit low?
+# thing_mirror | thing | 3 | A mirror | آئینہ | आईना | aaina | hold | mirror
+@ گھر میں آئینے کہاں کہاں لگے ہیں، اور کیوں وہیں؟ | घर में आईने कहाँ-कहाँ लगे हैं, और क्यों वहीं? | ghar mein aaine kahaan-kahaan lage hain, aur kyon wahin? | Where are there mirrors at home, and why just there?
+@ آئینے کے سامنے کون سب سے زیادہ وقت لگاتا ہے؟ | आईने के सामने कौन सबसे ज़्यादा वक़्त लगाता है? | aaine ke saamne kaun sabse zyaada waqt lagaata hai? | Who spends the longest in front of the mirror?
+@ یہ ٹوٹ جائے تو لوگ کیا کہتے ہیں؟ | यह टूट जाए तो लोग क्या कहते हैं? | yeh toot jaaye to log kya kehte hain? | What do people say if it breaks?
+@ گھر کے علاوہ آئینے کہاں کہاں کام آتے ہیں؟ | घर के अलावा आईने कहाँ-कहाँ काम आते हैं? | ghar ke alaava aaine kahaan-kahaan kaam aate hain? | Where are mirrors useful, other than at home?
+* اس میں دیکھ کر بتائیے، پیچھے کیا دکھ رہا ہے؟ | इसमें देखकर बताइए, पीछे क्या दिख रहा है? | ismein dekhkar bataaiye, peechhe kya dikh raha hai? | Look into it and tell me what you can see behind you.
+* غصے والا منہ بنائیے، اب ہنسی والا۔ | ग़ुस्से वाला मुँह बनाइए, अब हँसी वाला। | ghusse waala munh banaaiye, ab hansi waala. | Make an angry face, and now a laughing one.
+* کپڑے سے اسے صاف کر دیجیے۔ | कपड़े से इसे साफ़ कर दीजिए। | kapde se ise saaf kar deejiye. | Wipe it clean with a cloth.
+# thing_bucket | thing | 3 | A bucket and mug | بالٹی اور مگ | बाल्टी और मग | baalti aur mag | hold | bucket
+@ بالٹی سے گھر میں کون کون سے کام ہوتے ہیں؟ | बाल्टी से घर में कौन-कौन से काम होते हैं? | baalti se ghar mein kaun-kaun se kaam hote hain? | Which jobs at home need a bucket?
+@ بالٹی اور مگ سے نہاتے کیسے ہیں؟ | बाल्टी और मग से नहाते कैसे हैं? | baalti aur mag se nahaate kaise hain? | How do you bathe with a bucket and mug?
+@ پانی کم آئے تو کیا کیا بھر کر رکھتے ہیں؟ | पानी कम आए तो क्या-क्या भरकर रखते हैं? | paani kam aaye to kya-kya bharkar rakhte hain? | What do you fill and keep when water is short?
+@ لوہے کی بالٹی اچھی ہے یا پلاسٹک کی؟ | लोहे की बाल्टी अच्छी है या प्लास्टिक की? | lohe ki baalti achchhi hai ya plastic ki? | Which is better, an iron bucket or a plastic one?
+* اسے آدھا بھر دیجیے۔ | इसे आधा भर दीजिए। | ise aadha bhar deejiye. | Fill it half full.
+* اٹھا کر وہاں رکھیے، پانی نہ گرے۔ | उठाकर वहाँ रखिए, पानी न गिरे। | uthaakar wahaan rakhiye, paani na gire. | Carry it over there without spilling.
+* اب خالی کر کے الٹی رکھ دیجیے۔ | अब ख़ाली करके उलटी रख दीजिए। | ab khaali karke ulti rakh deejiye. | Now empty it and stand it upside down.
+# thing_scissors | thing | 3 | A pair of scissors | قینچی | क़ैंची | qainchi | hold | scissors
+@ گھر میں قینچی سے کیا کیا کاٹتے ہیں؟ | घर में क़ैंची से क्या-क्या काटते हैं? | ghar mein qainchi se kya-kya kaatte hain? | What do you cut with scissors at home?
+@ درزی، نائی اور مالی کی قینچی میں کیا فرق ہے؟ | दर्ज़ी, नाई और माली की क़ैंची में क्या फ़र्क़ है? | darzi, naai aur maali ki qainchi mein kya farq hai? | How do a tailor's, a barber's and a gardener's scissors differ?
+@ دھار کم ہو جائے تو کیا کرتے ہیں؟ | धार कम हो जाए तो क्या करते हैं? | dhaar kam ho jaaye to kya karte hain? | What do you do when they get blunt?
+@ قینچی کسی کو کیسے پکڑاتے ہیں؟ | क़ैंची किसी को कैसे पकड़ाते हैं? | qainchi kisi ko kaise pakdaate hain? | How do you hand someone a pair of scissors?
+* اس کاغذ کو بیچ سے کاٹیے۔ | इस काग़ज़ को बीच से काटिए। | is kaaghaz ko beech se kaatiye. | Cut this paper down the middle.
+* گول کاٹ کر دکھائیے۔ | गोल काटकर दिखाइए। | gol kaatkar dikhaaiye. | Show me how you cut a circle.
+* دوسرے ہاتھ سے کاٹ کر دیکھیے۔ | दूसरे हाथ से काटकर देखिए। | doosre haath se kaatkar dekhiye. | Try cutting with your other hand.
+# thing_stove | thing | 3 | The stove | چولہا | चूल्हा | choolha | hold | stove
+@ اس کا ہر بٹن کیا کرتا ہے؟ | इसका हर बटन क्या करता है? | iska har button kya karta hai? | What does each of its knobs do?
+@ صبح سے رات تک اس پر کیا کیا چڑھتا ہے؟ | सुबह से रात तक इस पर क्या-क्या चढ़ता है? | subah se raat tak is par kya-kya chadhta hai? | What goes on it from morning till night?
+@ دودھ ابل کر گر جائے تو کیا کرتے ہیں؟ | दूध उबलकर गिर जाए तो क्या करते हैं? | doodh ubalkar gir jaaye to kya karte hain? | What do you do if the milk boils over?
+@ بچوں کو چولہے کے پاس کیا سمجھاتے ہیں؟ | बच्चों को चूल्हे के पास क्या समझाते हैं? | bachchon ko choolhe ke paas kya samjhaate hain? | What do you tell children about being near the stove?
+* آنچ دھیمی کیجیے، اب تیز۔ | आँच धीमी कीजिए, अब तेज़। | aanch dheemi keejiye, ab tez. | Turn the flame down, and now up.
+* ہاتھ پاس لا کر دیکھیے، چھوئیے مت۔ | हाथ पास लाकर देखिए, छुइए मत। | haath paas laakar dekhiye, chhuiye mat. | Bring your hand near it, but don't touch.
+* بند کیجیے، اور دیکھیے کہ گیس بھی بند ہے۔ | बंद कीजिए, और देखिए कि गैस भी बंद है। | band keejiye, aur dekhiye ki gas bhi band hai. | Turn it off, and see that the gas is off too.
+# thing_fan | thing | 3 | A fan | پنکھا | पंखा | pankha | hold | fan
+@ سال میں پنکھا کب شروع ہوتا ہے، اور کب بند؟ | साल में पंखा कब शुरू होता है, और कब बंद? | saal mein pankha kab shuru hota hai, aur kab band? | When in the year does the fan go on, and when off?
+@ پنکھا تیز چلے یا دھیما، اس پر کون لڑتا ہے؟ | पंखा तेज़ चले या धीमा, इस पर कौन लड़ता है? | pankha tez chale ya dheema, is par kaun ladta hai? | Who argues over whether it should be fast or slow?
+@ اس میں سے آواز آنے لگے تو کیا کرتے ہیں؟ | इसमें से आवाज़ आने लगे तो क्या करते हैं? | ismein se aawaaz aane lage to kya karte hain? | What do you do if it starts making a noise?
+@ پنکھے کی صفائی کون کرتا ہے، اور کیسے؟ | पंखे की सफ़ाई कौन करता है, और कैसे? | pankhe ki safaai kaun karta hai, aur kaise? | Who cleans the fan, and how?
+* پنکھا چلائیے۔ | पंखा चलाइए। | pankha chalaaiye. | Turn the fan on.
+* ایک نمبر اور بڑھائیے۔ | एक नंबर और बढ़ाइए। | ek number aur badhaaiye. | Turn it up one more.
+* ٹھنڈ لگ رہی ہے، بند کر دیجیے۔ | ठंड लग रही है, बंद कर दीजिए। | thand lag rahi hai, band kar deejiye. | I'm getting cold, turn it off.
+# thing_clock | thing | 3 | A clock | گھڑی | घड़ी | ghadi | hold | clock
+@ گھر میں کون سا کام گھڑی دیکھ کر ہوتا ہے، اور کون سا نہیں؟ | घर में कौन सा काम घड़ी देखकर होता है, और कौन सा नहीं? | ghar mein kaun sa kaam ghadi dekhkar hota hai, aur kaun sa nahin? | What is done by the clock at home, and what isn't?
+@ گھڑی رک جائے تو کیسے پتا چلتا ہے؟ | घड़ी रुक जाए तो कैसे पता चलता है? | ghadi ruk jaaye to kaise pata chalta hai? | How do you find out that it has stopped?
+@ یہ کہاں سے آئی، کسی نے دی تھی؟ | यह कहाँ से आई, किसी ने दी थी? | yeh kahaan se aayi, kisi ne di thi? | Where did it come from? Did someone give it to you?
+@ دیر سے پہنچنا کب چلتا ہے، اور کب نہیں؟ | देर से पहुँचना कब चलता है, और कब नहीं? | der se pahunchna kab chalta hai, aur kab nahin? | When is it all right to be late, and when not?
+* اس میں ساڑھے تین بجائیے۔ | इसमें साढ़े तीन बजाइए। | ismein saadhe teen bajaaiye. | Set it to half past three.
+* پانچ منٹ آگے کر دیجیے۔ | पाँच मिनट आगे कर दीजिए। | paanch minute aage kar deejiye. | Put it five minutes forward.
+* کان لگا کر سنیے، چل رہی ہے؟ | कान लगाकर सुनिए, चल रही है? | kaan lagaakar suniye, chal rahi hai? | Put your ear to it: is it going?
 # work_rickshaw | work | 4 | A rickshaw driver's day | رکشے والے کا دن | रिक्शे वाले का दिन | rickshe waale ka din
 @ اپنے کام کا ایک عام دن بتائیے، گھر سے نکلنے سے لے کر رات کو لوٹنے تک۔ | अपने काम का एक आम दिन बताइए, घर से निकलने से लेकर रात को लौटने तक। | apne kaam ka ek aam din bataaiye, ghar se nikalne se lekar raat ko lautne tak. | Tell me about a normal working day, from leaving home to coming back at night. | wide
 @ سواری سے کرایہ کیسے طے کرتے ہیں؟ | सवारी से किराया कैसे तय करते हैं? | sawaari se kiraaya kaise tay karte hain? | How do you settle the fare with a passenger? | part
