@@ -140,11 +140,11 @@ The learner should hear people. A phone's own voice stands in only until someone
 
 ### X-14 · What people say stays theirs
 Life stories are private. The guides ask for a priest's or a doctor's discretion.
-- Must: recordings of a learner or helper stay on their phones unless they send them to each other.
+- Must: recordings of a learner or helper stay on their own devices unless they send them to each other.
 - Must: nothing about a private recording reaches votes, reports or backups without being asked for.
 - Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/NurturerStory.kt#PRIVATE_PREFIX, docs/privacy.md
+- Have: core/src/commonMain/kotlin/app/guftagu/NurturerStory.kt#PRIVATE_PREFIX, web/src/pair.js, docs/privacy.md
 - Source: Phase 4 guide, confidentiality
 
 ## The language itself

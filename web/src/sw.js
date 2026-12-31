@@ -20,6 +20,8 @@ self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting() 
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET' || u.origin !== location.origin) return
+  // Pairing may reach addresses that no other page may, which its own headers say, so it can't be the kept page.
+  if (e.request.mode === 'navigate' && u.pathname === '/pair') return e.respondWith(fetch(e.request).catch(() => caches.match('/', { cacheName: SHELL })))
   if (e.request.mode === 'navigate' && !u.pathname.includes('.')) return e.respondWith(caches.match('/', { cacheName: SHELL }).then(r => r || fetch(e.request)))
   if (u.pathname.startsWith('/a/')) return e.respondWith((async () => {
     const c = await caches.open(SHELL), had = await c.match(e.request); if (had) return had
