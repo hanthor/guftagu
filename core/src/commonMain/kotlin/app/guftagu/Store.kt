@@ -509,7 +509,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         }
         if (other.words.isNotEmpty()) lexicon++
         // The one that got further, whole: its words belong to its recording.
-        other.events.forEach { (id, e) -> val cur = event(id); events[id] = (if (e.done > cur.done || cur.cues.isEmpty()) e else cur).copy(lived = cur.lived || e.lived) }
+        other.events.forEach { (id, e) -> val cur = event(id); events[id] = (if (e.done > cur.done || cur.done == 0 && cur.cues.isEmpty()) e else cur).copy(lived = cur.lived || e.lived) }
         other.ideas.forEach { (id, i) -> if (id !in ideas) ideas[id] = i }
         // The one that got further, whole: its parts belong together.
         other.tales.forEach { (id, t) -> val cur = tales[id]; if (cur == null || t.reach > cur.reach) tales[id] = t }

@@ -3,7 +3,7 @@ package app.guftagu
 /** One of the two people in a role-play. [wants] stays the same; [news] is what only they know, one line for each time it's played. */
 data class RolePart(val who: Line, val wants: Line, val news: List<Line>)
 
-/** A situation from daily life for two people. Its cards say what each wants, never what to say. */
+/** A situation from daily life for two people. Its cards say what each wants, never what to say. The first of the [parts] is the one a learner has in real life. */
 data class RolePlay(val id: String, val phase: Int, val picture: String, val title: Line, val scene: Line, val parts: List<RolePart>) {
     val key get() = "$KIND:$id"
 
