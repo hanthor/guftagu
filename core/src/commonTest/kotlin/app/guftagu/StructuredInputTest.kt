@@ -6,8 +6,8 @@ class StructuredInputTest {
     private val content = Content { testFiles.getValue(it) }
 
     @Test fun setsHaveEightValidItemsAndDistinctArtKeys() {
-        assertEquals(15, content.structuredInput.size)
-        assertEquals(120, content.structuredInput.sumOf { it.items.size })
+        assertEquals(22, content.structuredInput.size)
+        assertEquals(176, content.structuredInput.sumOf { it.items.size })
         val artKeys = content.art.pictures.keys
         content.structuredInput.forEach { set ->
             assertEquals(8, set.items.size, set.id)
@@ -37,10 +37,29 @@ class StructuredInputTest {
             .forEach { assertTrue(first[it].orEmpty().isNotEmpty(), "$it") }
     }
 
+    /** P1-08: who does it, who it is done to, who it is given to and whose it is, and sentences that leave the pronoun out. */
+    @Test fun whoDoesItAndToWhomHasSetsInPhaseOne() {
+        val first = content.structuredInput.filter { Curriculum.siPhase(it, content.metadata) == 1 }.groupBy { it.category }
+        listOf(SiCategory.PRONOUN, SiCategory.OBJECT, SiCategory.RECEIVER, SiCategory.OWNER, SiCategory.DROPPED).forEach { assertTrue(first[it].orEmpty().isNotEmpty(), "$it") }
+        val said = setOf("میں", "تم", "ہم", "وہ")
+        first.getValue(SiCategory.DROPPED).flatMap { it.items }.forEach { item -> assertTrue(item.line.ur.split(' ').none { it in said }, item.line.ur) }
+    }
+
+    /** The other pictures of a round show the same thing with somebody else in it, so that only the words for who can decide. */
+    @Test fun onlyWhoItIsAboutChangesWithinARound() {
+        val sets = content.structuredInput.filter { set -> set.items.any { it.target.startsWith("wh_") } }
+        assertEquals(7, sets.size)
+        val pairs = setOf("done_to", "given_to", "whose_is_it")
+        sets.forEach { set -> set.items.forEach { item ->
+            val thing = item.target.split('_')[1]; val same = item.distractors.count { it.split('_')[1] == thing }
+            assertTrue(if (set.id in pairs) same >= 1 else same == 3, "${set.id}: ${item.target}")
+        } }
+    }
+
     /** A picture that is never right, or that comes with two sentences, would give the answer away without the small words. */
     @Test fun grammarPicturesAreEachRightOnceAndWrongElsewhere() {
-        val sets = content.structuredInput.filter { set -> set.items.any { it.target.startsWith("gr_") } }
-        assertEquals(10, sets.size)
+        val sets = content.structuredInput.filter { set -> set.items.any { it.target.startsWith("gr_") || it.target.startsWith("wh_") } }
+        assertEquals(17, sets.size)
         val right = sets.flatMap { set -> set.items.map { it.target } }
         assertEquals(right.size, right.toSet().size)
         sets.forEach { set ->
