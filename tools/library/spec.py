@@ -203,11 +203,11 @@ ROAD = 'core/src/commonMain/kotlin/app/guftagu/Road.kt'
 
 def path_problems(entries, road):
     """What learners would miss on the page of a level: [road] is the source of Road.kt, which lists its activities in the order of the specification."""
-    steps, aside = re.findall(r'(?:RoadStep|sets)\("(P\d-\d\d)"', road), re.findall(r'"(P\d-\d\d)" to "', road)
+    steps, aside = re.findall(r'(?:RoadItem|sets)\("(P\d-\d\d)"', road), re.findall(r'"(P\d-\d\d)" to "', road)
     order = [e.id for e in entries if e.id.startswith('P')]
     out = [f'{i}: is in {ROAD}, but not in the specification' for i in dict.fromkeys(steps + aside) if i not in order]
     out += [f'{i}: is in both ALL and ASIDE of {ROAD}' for i in dict.fromkeys(steps) if i in aside]
-    out += [f'{e.id}: learners don\'t see it in the activities of its level. Give it a RoadStep in {ROAD}, or name it in ASIDE there if it isn\'t something to open'
+    out += [f'{e.id}: learners don\'t see it in the activities of its level. Give it a RoadItem in {ROAD}, or name it in ASIDE there if it isn\'t something to open'
             for e in entries if e.id in order and e.status in ('built', 'partial') and e.id not in steps + aside]
     known = [i for i in steps if i in order]
     out += [f'{b}: stands after {a} in {ROAD}, and should come before it, as in the specification' for a, b in zip(known, known[1:]) if order.index(b) < order.index(a)]

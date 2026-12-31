@@ -73,7 +73,7 @@ def test_links_go_to_the_heading():
 
 def test_every_activity_is_on_the_way_through_its_level():
     entries, _ = read(GOOD.replace('Status: missing', 'Status: partial'))
-    road = lambda *steps, aside='': '\n'.join(f'RoadStep("{s}", "A title")' for s in steps) + aside
+    road = lambda *steps, aside='': '\n'.join(f'RoadItem("{s}", "A title")' for s in steps) + aside
     assert spec.path_problems(entries, road('P1-01', 'P1-02', 'P1-03')) == []
     assert spec.path_problems(entries, road('P1-01', 'P1-02', aside='"P1-03" to "why"')) == []
     assert ["P1-02: learners don't see it" in f for f in spec.path_problems(entries, road('P1-01', 'P1-03'))] == [True]

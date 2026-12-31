@@ -6,7 +6,7 @@ package app.guftagu
  * It counts as done after [enough] different ones, or as many days, by [count]. With 0 there is nothing to tick: it's there for whenever it suits.
  * [helper] needs somebody else and [free] is for those who want it, so the end of a level waits for neither. [speaks] is left out while someone only listens.
  */
-class RoadStep(
+class RoadItem(
     val entry: String, val title: String, val sub: String, val picture: String, private val page: String, private val web: String, val enough: Int = 1,
     val helper: Boolean = false, val speaks: Boolean = false, val free: Boolean = false, private val ids: List<String> = emptyList(), val count: Tally.() -> Int = { 0 },
 ) {
@@ -28,7 +28,7 @@ class RoadStep(
     internal companion object { const val SI = "si" }
 }
 
-/** What a learner has done, as [RoadStep.count] asks about it. The web has the names of the app's stories only once their file is there. */
+/** What a learner has done, as [RoadItem.count] asks about it. The web has the names of the app's stories only once their file is there. */
 class Tally(val content: Content, library: List<Clip>, val store: Store) {
     private val clips by lazy { (content.clips + library).associateBy { it.id } }
     private val done get() = store.finished.keys
@@ -49,12 +49,12 @@ class Tally(val content: Content, library: List<Clip>, val store: Store) {
 }
 
 /** How far a learner has got with [step]: [n] done, and whether that is [enough]. */
-class RoadMark(val step: RoadStep, val n: Int) { val enough get() = step.enough in 1..n }
+class RoadMark(val step: RoadItem, val n: Int) { val enough get() = step.enough in 1..n }
 
 /**
  * The way through each level: its activities, in the order in which docs/spec gives them, and what is done. It opens everything and forces nothing.
  *
- * A new activity joins with one [RoadStep] in [ALL], where its entry stands in the specification. An entry that is built and isn't something to open is named in [ASIDE] instead.
+ * A new activity joins with one [RoadItem] in [ALL], where its entry stands in the specification. An entry that is built and isn't something to open is named in [ASIDE] instead.
  * `just spec-write` says so when one is in neither. Titles and subtitles need their line in urdu.txt, as every text does.
  */
 object Road {
@@ -64,80 +64,80 @@ object Road {
     private val POLITE = listOf("hello_namaste", "hello_salaam", "thanks_sorry", "which_you", "polite_offers")
     private val GRAMMAR = listOf("negation_pairs", "want_things", "want_to_do", "can_cannot", "must_neednt", "because_why", "ifthen_choices", "if_weather", "before_after", "one_then_other", "neither_both", "one_who")
     private fun sets(entry: String, title: String, sub: String, picture: String, enough: Int, ids: List<String>) =
-        RoadStep(entry, title, sub, picture, "si:", "/si/", enough, ids = ids) { of(RoadStep.SI, ids) }
+        RoadItem(entry, title, sub, picture, "si:", "/si/", enough, ids = ids) { of(RoadItem.SI, ids) }
 
-    val ALL: List<RoadStep> = listOf(
+    val ALL: List<RoadItem> = listOf(
         // ---- Level 1
-        RoadStep("P1-02", "First words, one at a time", "Two pictures to begin with. Another joins when you know them by ear.", "cat", PointPack.KIND, "/point", 12) { of("point:") },
-        RoadStep("P1-05", "Your picture words", "Listen, and point at each picture as you hear it.", "words", PointPack.BOOK, "/pointed", 0),
-        RoadStep("P1-06", "Hear it and do it", "Stand, sit, open, close: a voice says it, and you do it.", "do_clap", Routine.KIND, "/do", 4) { of("do:") },
-        RoadStep("P1-07", "Put it there", "A room, a market and a town: hear where things go, and put them there.", "bazaar", Board.KIND, "/put", 3) { of("put:") },
+        RoadItem("P1-02", "First words, one at a time", "Two pictures to begin with. Another joins when you know them by ear.", "cat", PointPack.KIND, "/point", 12) { of("point:") },
+        RoadItem("P1-05", "Your picture words", "Listen, and point at each picture as you hear it.", "words", PointPack.BOOK, "/pointed", 0),
+        RoadItem("P1-06", "Hear it and do it", "Stand, sit, open, close: a voice says it, and you do it.", "do_clap", Routine.KIND, "/do", 4) { of("do:") },
+        RoadItem("P1-07", "Put it there", "A room, a market and a town: hear where things go, and put them there.", "bazaar", Board.KIND, "/put", 3) { of("put:") },
         sets("P1-07", "Where is it?", "Hear on, under, inside, near, toward, and from", "si_on_table", 1, listOf("to_from_spatial")),
         sets("P1-08", "Who is doing it?", POINT, "si_girl_read", 4, WHOM),
-        RoadStep("P1-09", "Number bingo", "Two or more people, a card each, and numbers to listen for", "number_47", Bingo.KEY, "/bingo", helper = true) { days(Bingo.KEY) },
-        RoadStep("P1-10", "Yes or no?", "Hear a sentence about a picture you know. Is it true?", "si_no_eat", YesNo.KEY, "/yesno", 2) { days(YesNo.KEY) },
+        RoadItem("P1-09", "Number bingo", "Two or more people, a card each, and numbers to listen for", "number_47", Bingo.KEY, "/bingo", helper = true) { days(Bingo.KEY) },
+        RoadItem("P1-10", "Yes or no?", "Hear a sentence about a picture you know. Is it true?", "si_no_eat", YesNo.KEY, "/yesno", 2) { days(YesNo.KEY) },
         sets("P1-11", "How are you? Three ways to ask", POINT, "pl_in_dadi", 3, POLITE),
-        RoadStep("P1-12", "Practise with someone", "A teacher, a friend or a relative beside you, and the app between you", "friends", TOGETHER, "/together", 3, helper = true) { days(TOGETHER) },
-        RoadStep("P1-13", "Videos for beginners", "Slow talk about what you can see, almost without English", "world", "watching", "/watching", 12) { of("watch:") },
-        RoadStep("P1-13", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = false) },
-        RoadStep("P1-15", "Train your ear", "Tell tricky Hindi and Urdu sounds apart by ear", "voices", "phonemes", "/phonemes", 5) { of("phonemes:") },
-        RoadStep("P1-16", "Say what you know by ear", "Up to three tries at a word, beside a speaker", "calls", Sayable.PAGE, "/say", 3, speaks = true) { days(Sayable.PAGE) },
-        RoadStep("P1-17", "Half the facts each", "Each person sees half the facts on their own screen", "friends", "partner", "/partner", 3, helper = true, speaks = true) { of("barrier:") },
-        RoadStep("P1-19", "Everyday situations", "Four pictures, listened to by ear before seeing the words", "chai", "strips", "/strips", 10) { of("strip:") },
-        RoadStep("P1-20", "A busy picture", "A teacher, a friend or a relative beside you, and the app between you", "city", TOGETHER, "/together", 3, helper = true) { of("$TOGETHER:${Busy.KIND}:") },
+        RoadItem("P1-12", "Practise with someone", "A teacher, a friend or a relative beside you, and the app between you", "friends", TOGETHER, "/together", 3, helper = true) { days(TOGETHER) },
+        RoadItem("P1-13", "Videos for beginners", "Slow talk about what you can see, almost without English", "world", "watching", "/watching", 12) { of("watch:") },
+        RoadItem("P1-13", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = false) },
+        RoadItem("P1-15", "Train your ear", "Tell tricky Hindi and Urdu sounds apart by ear", "voices", "phonemes", "/phonemes", 5) { of("phonemes:") },
+        RoadItem("P1-16", "Say what you know by ear", "Up to three tries at a word, beside a speaker", "calls", Sayable.PAGE, "/say", 3, speaks = true) { days(Sayable.PAGE) },
+        RoadItem("P1-17", "Half the facts each", "Each person sees half the facts on their own screen", "friends", "partner", "/partner", 3, helper = true, speaks = true) { of("barrier:") },
+        RoadItem("P1-19", "Everyday situations", "Four pictures, listened to by ear before seeing the words", "chai", "strips", "/strips", 10) { of("strip:") },
+        RoadItem("P1-20", "A busy picture", "A teacher, a friend or a relative beside you, and the app between you", "city", TOGETHER, "/together", 3, helper = true) { of("$TOGETHER:${Busy.KIND}:") },
         sets("P1-21", "Who, where, when, what?", "Match everyday questions to the right scene", "si_near_table", 1, listOf("question_words")),
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
 
         // ---- Level 2
-        RoadStep("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },
-        RoadStep("P2-02", RETOLD, "The same pictures, and how the story sounds once it is over.", "tale", RECORDED, "/recordings", 1, helper = true) { told("past:") },
-        RoadStep("P2-03", "New words from a picture story", "Hear them again after the story, one at a time.", "words", RECORDED, "/recordings", 6, helper = true) { of("newword:") },
-        RoadStep("P2-05", "Three stories from your life", "Tell each one now, and again every three months", "speaking", "stories3", "/life", 3, speaks = true) { told("life-") },
-        RoadStep("P2-06", "Real voices", "Short recordings of real people", "voices", "part:voices", "/all", 5) { recordings(2) },
-        RoadStep("P2-07", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = true) },
-        RoadStep("P2-08", "Old tales", "To hear and to read", "tale", "part:stories", "/stories", 3) { of("story", content.fables.map { it.id }) },
-        RoadStep("P2-09", "Routines", "Do it, say it, then teach it", "chai", "routines", "/routines", 4) { of("make:") + of("chai:") },
-        RoadStep("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
-        RoadStep("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
-        RoadStep("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
+        RoadItem("P2-01", "Make up a story from pictures", "A story in pictures, and the words are yours", "stories", TOGETHER, "/pictures", 4, helper = true) { of("$TOGETHER:", "$TOGETHER:strip:", "$TOGETHER:${Busy.KIND}:") },
+        RoadItem("P2-02", RETOLD, "The same pictures, and how the story sounds once it is over.", "tale", RECORDED, "/recordings", 1, helper = true) { told("past:") },
+        RoadItem("P2-03", "New words from a picture story", "Hear them again after the story, one at a time.", "words", RECORDED, "/recordings", 6, helper = true) { of("newword:") },
+        RoadItem("P2-05", "Three stories from your life", "Tell each one now, and again every three months", "speaking", "stories3", "/life", 3, speaks = true) { told("life-") },
+        RoadItem("P2-06", "Real voices", "Short recordings of real people", "voices", "part:voices", "/all", 5) { recordings(2) },
+        RoadItem("P2-07", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = true) },
+        RoadItem("P2-08", "Old tales", "To hear and to read", "tale", "part:stories", "/stories", 3) { of("story", content.fables.map { it.id }) },
+        RoadItem("P2-09", "Routines", "Do it, say it, then teach it", "chai", "routines", "/routines", 4) { of("make:") + of("chai:") },
+        RoadItem("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
+        RoadItem("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
+        RoadItem("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
 
         // ---- Level 3
-        RoadStep("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
-        RoadStep("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-") },
-        RoadStep("P3-03", "Shared memories", GUIDES, "friends", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("shared_outing", "old_photo")) },
-        RoadStep("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
-        RoadStep("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
-        RoadStep("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },
-        RoadStep("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
-        RoadStep("P3-09", "Lists to draw on", "Events, days, places and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
-        RoadStep("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
-        RoadStep("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
-        RoadStep("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
-        RoadStep("P3-16", "Tell it to your helper", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.parts.any { it.told } } },
-        RoadStep("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
+        RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
+        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-") },
+        RoadItem("P3-03", "Shared memories", GUIDES, "friends", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("shared_outing", "old_photo")) },
+        RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
+        RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
+        RoadItem("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },
+        RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
+        RoadItem("P3-09", "Lists to draw on", "Events, days, places and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
+        RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
+        RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
+        RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
+        RoadItem("P3-16", "Tell it to your helper", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.parts.any { it.told } } },
+        RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
         // ---- Level 4
-        RoadStep("P4-01", "Ask someone about their life", "Questions for a call to a friend or a relative", "friends", "asking", "/asking", 2, helper = true) { store.talks.size },
-        RoadStep("P4-02", "What to ask more about", "Your plan for the weeks ahead, from what people told you", "other", AskMore.PAGE, "/askmore", 3, helper = true) { store.lives.values.sumOf { l -> l.more.count { it.story.isNotEmpty() } } },
-        RoadStep("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
-        RoadStep("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
-        RoadStep("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
-        RoadStep("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
-        RoadStep("P4-08", "Sentence by sentence", "Hear yourself with a helper, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
-        RoadStep("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
-        RoadStep("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
-        RoadStep("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
+        RoadItem("P4-01", "Ask someone about their life", "Questions for a call to a friend or a relative", "friends", "asking", "/asking", 2, helper = true) { store.talks.size },
+        RoadItem("P4-02", "What to ask more about", "Your plan for the weeks ahead, from what people told you", "other", AskMore.PAGE, "/askmore", 3, helper = true) { store.lives.values.sumOf { l -> l.more.count { it.story.isNotEmpty() } } },
+        RoadItem("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
+        RoadItem("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
+        RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
+        RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
+        RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a helper, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
+        RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
+        RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
+        RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
 
         // ---- Level 5
-        RoadStep("P5-01", "Real voices", "People talking to each other, not to you", "calls", "part:voices", "/all", 8) { recordings(5) },
-        RoadStep("P5-01", "Shows and podcasts", "Listen there, come back, and talk about it here.", "world", "part:world", "/shows", 3) { shows(beyond = false) },
-        RoadStep("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
-        RoadStep("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
-        RoadStep("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
+        RoadItem("P5-01", "Real voices", "People talking to each other, not to you", "calls", "part:voices", "/all", 8) { recordings(5) },
+        RoadItem("P5-01", "Shows and podcasts", "Listen there, come back, and talk about it here.", "world", "part:world", "/shows", 3) { shows(beyond = false) },
+        RoadItem("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
+        RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
+        RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
 
         // ---- Level 6
-        RoadStep("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
-        RoadStep("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
+        RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
+        RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
     )
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
