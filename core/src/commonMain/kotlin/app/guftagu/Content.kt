@@ -211,6 +211,10 @@ class Content(read: (String) -> String) {
     var pointing = PointPack.readAll(tryTaught("pointing.txt")); private set
     /** Takes in pointing.txt later. The web version fetches it only once someone opens the packs. */
     fun pointing(text: String) { pointing = PointPack.readAll(text) }
+    /** Routines of commands to do alone, by ear. */
+    var routines = Routine.readAll(tryTaught("commands.txt")); private set
+    /** Takes in commands.txt later. The web version fetches it only once someone opens them. */
+    fun routines(text: String) { routines = Routine.readAll(text) }
     /** Phase 1B-2A structured input sets ("Listen and point"). */
     var structuredInput = StructuredInputSet.readAll(tryTaught("structured_input.txt")); private set
     /** Takes in structured_input.txt later. The web version fetches it only once someone opens Listen and point. */

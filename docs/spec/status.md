@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
-| [Phase 1](phase-1.md) | 6 | 13 | 8 |
+| [Phase 1](phase-1.md) | 7 | 12 | 8 |
 | [Phase 2](phase-2.md) | 5 | 8 | 1 |
 | [Phase 3](phase-3.md) | 4 | 10 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **31** | **55** | **20** |
+| **All** | **32** | **54** | **20** |
 
 ## What can start now
 
@@ -20,13 +20,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
-1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
 1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
 1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
 1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
+1. [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) (1 waits for it)
 
 ### Writing and drawing
 
@@ -54,7 +54,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 377 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 408 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 34 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 363 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
@@ -83,7 +83,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
 | [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
-| [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) | partial | code | 32 commands work with a helper; none can be done alone. |
 | [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) | partial | code | Positions can be recognised in five drawings; nothing can be moved. |
 | [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | partial | content | Doers are covered; receivers, owners and dropped pronouns are not. |
 | [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) | missing | code | All of it. |
