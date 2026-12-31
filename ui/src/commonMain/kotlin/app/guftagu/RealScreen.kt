@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 private const val KEEP = "Keep the talk going"
+private const val ACTS = "Sorry, please, would you mind"
 private const val TEN = "Ten real lines"
 private const val SAYING = "A proverb for the moment"
 
@@ -19,6 +20,11 @@ private const val SAYING = "A proverb for the moment"
 @Composable fun RealEntries(env: Env, open: (String) -> Unit) {
     Entry(KEEP, null, tr("Short phrases from real phone calls, for when you'd otherwise fall silent"), false, Pic(env, "calls")) { open("keep") }
     Entry(TEN, null, tr("Hear one form in lines people really said, then tell something with it"), false, Pic(env, "voices")) { open("forms") }
+}
+
+/** Later than the other phrases: here it matters who is listening. */
+@Composable fun ActsEntry(env: Env, open: (String) -> Unit) {
+    Entry(ACTS, null, tr("Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to"), false, Pic(env, "friends")) { open("acts") }
 }
 
 /** Kept apart, since it comes a level after the other two from real calls. */
@@ -65,6 +71,7 @@ private const val SAYING = "A proverb for the moment"
     }
 }
 @Composable fun KeepScreen(env: Env, open: (String) -> Unit) = Sets(env, KEEP, "What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own.", env.content.real.talk, Real.TALK, "keep", open)
+@Composable fun ActsScreen(env: Env, open: (String) -> Unit) = Sets(env, ACTS, "The same thing is said one way to a boss and another way to a friend. Hear real people do it, and notice who they're talking to. Then say it yourself to two different people.", env.content.real.acts, Real.ACT, "act", open)
 /** The forms this learner has tried for and missed come first, with what they wanted to say. The rest stay open to them below. */
 @Composable fun FormsScreen(env: Env, open: (String) -> Unit) = Page(TEN, env) {
     val here = env.heard(); val sets = env.content.real.forms
@@ -93,26 +100,28 @@ private const val SAYING = "A proverb for the moment"
 @Composable private fun Words(env: Env, s: Spoken, clip: Clip, big: Boolean, mark: IntRange? = null) =
     CompositionLocalProvider(LocalSaid provides Example(clip, remember(s, clip) { Real.segment(s, clip) })) { Scripts(s.line, env.settings, big = big, mark = mark) }
 
-/** Ways to do one thing on the phone: hear each and say it, then do it in one's own words. */
-@Composable fun PhrasesScreen(env: Env, id: String) {
+/** Ways to do one thing: hear each and say it, then do it in one's own words. An [act] also says who is talking to whom, and is then done twice, for two people. */
+@Composable fun PhrasesScreen(env: Env, id: String, act: Boolean = false) {
+    val page = if (act) ACTS else KEEP
     val s = env.store; val p = env.clips
-    val set = env.content.real.talk.find { it.id == id }
+    val set = (if (act) env.content.real.acts else env.content.real.talk).find { it.id == id }
     // Settled on opening, so that nothing changes under the learner as they go.
     val lines = remember(env.packs.loaded) { set?.let { Real.here(it, env.library.associateBy { c -> c.id }) }.orEmpty() }
-    if (set == null || lines.isEmpty()) { Gone(env, KEEP); return }
+    if (set == null || lines.isEmpty()) { Gone(env, page); return }
     var at by rememberSaveable { mutableIntStateOf(0) }
     var heard by rememberSaveable(at) { mutableStateOf(false) }
     val now = lines.getOrNull(at)
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, at, 180)
-    Page(KEEP, env, (at + 1f) / (lines.size + 1), bottom = {
+    Page(page, env, (at + 1f) / (lines.size + 1), bottom = {
         if (now != null) Primary("Next", enabled = heard || p.failed) { p.stop(); env.speaker.stop(); at++ }
-        else Primary("Done") { s.finish("keep:$id"); env.back() }
+        else Primary("Done") { s.finish(if (act) "act:$id" else "keep:$id"); env.back() }
     }) {
         Text(env.gist(set.title), style = MaterialTheme.typography.titleLarge)
         if (now != null) key(at) {
             val (l, clip) = now; val from = l.before?.from ?: l.said.from
             Quiet(tr("%d of %d", at + 1, lines.size) + " · " + tr(clip.sub))
+            if (act) Text(tr(l.who), style = MaterialTheme.typography.titleMedium)
             if (l.before != null) Quiet("You'll hear what was said just before, and then the phrase.")
             PlayBar(env, clip, from, l.said.to) { heard = true }
             if (!heard && !p.failed) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
@@ -125,12 +134,12 @@ private const val SAYING = "A proverb for the moment"
             }
         } else {
             Text(env.gist(set.notice), style = MaterialTheme.typography.bodyLarge)
-            Text(tr("Now somebody says this to you. What do you say?"), style = MaterialTheme.typography.titleMedium)
+            Text(tr(if (act) "Now it's your turn. Say it to one of them, then to the other." else "Now somebody says this to you. What do you say?"), style = MaterialTheme.typography.titleMedium)
             Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(set.task, s.settings); Listen(env, set.task) }
             Quiet("Use one of the phrases, or your own way of putting it. Then hear yourself back.")
             SayIt(env, set.task, false)
             Text(tr("What they said"), style = MaterialTheme.typography.titleMedium)
-            lines.forEach { (l, clip) -> Panel(onClick = { env.speaker.stop(); p.play(clip, l.said.from, l.said.to) }) { Words(env, l.said, clip, big = false) } }
+            lines.forEach { (l, clip) -> Panel(onClick = { env.speaker.stop(); p.play(clip, l.said.from, l.said.to) }) { if (act) Quiet(l.who); Words(env, l.said, clip, big = false) } }
         }
     }
 }

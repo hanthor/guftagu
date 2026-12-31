@@ -85,7 +85,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 16 | `3A` | `scripts_and_reminiscing_3a` | `nurturer_1phone`, `solo_input`, `world_bridge` | 42 | **Built** | `interviews.txt` (40 everyday events, 2 reminisce guides), `EventScreen` (six steps), `InterviewScreen`, Web `/interviews`, `make:chai`, `rounds.txt` | — |
 | 17 | `3A` | `silent_cartoon_3a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 7 | **Built** | `silent_videos.txt` (7 CC-BY Blender Studio shorts), `SilentVideoScreen` (YouTube consent + local narration + Iroh send), Web `/silent` | Optional helper live-transcription cues |
 | 18 | `3A` | `role_plays_3a` | `solo_active`, `ai_rehearsal`, `nurturer_1phone` | 16 | Partial | `dialogues.txt` (10), AI `sla_you_play_me` | Live unscripted reverse-then-normal role-play recording with a nurturer |
-| 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 15 | **Built** | `real.txt` (`# form` 14 sets, `# talk` 7 sets); `Reach.kt` offers the forms a learner tries and misses | Have a native speaker hear the six newest sets |
+| 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 15 | **Built** | `real.txt` (`# form` 14 sets, `# talk` 7 sets, `# act` 5 sets); `Reach.kt` offers the forms a learner tries and misses | Have a native speaker hear the six newest sets |
 | 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Partial | `stories.txt` (9), Pratham `tales.txt` (22), `watch.txt` P3 (112 videos) | Optional multi-day English plot-preview mode before first audio listen |
 | 21 | `3C` | `expository_and_speed_3c` | `solo_input`, `solo_active` | 68 | **Built** | `rounds.txt` (61 prompts), P3 `voices.txt`, concrete `topics.txt` (5) | Curated 3C expository/news/movie-plot summary prompts & native-speed retell templates |
 | 22 | `4` | `life_story_conversations_4` | `world_bridge`, `nurturer_1phone`, `ai_rehearsal` | 1 | Partial | `Life.kt` (Asking + 3 stories), AI `sla_prepare_for_real` | `Together` Stage 4 + `Personal recordings` expansion-topic queue (Stories-to-Record chain) |
@@ -128,8 +128,8 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 ### Dimension 3 — Lexical, structural, pragmatic & unit coverage
 - **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.
 - **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`). Zero new `L03` spikes added by the 29 new `THINGS` and 18 new `COMMANDS`.
-- **Structural flooding (`real.txt` `# form`):** 14 sets plus 7 `# talk` repair sets and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
-- **Metadata & plot previews (`metadata.txt`):** **377** entries; **47 / 47** stories & tales carry plot previews.
+- **Structural flooding (`real.txt` `# form`):** 14 sets plus 7 `# talk` repair sets, 5 `# act` sets (asking, agreeing, refusing, apologising, promising) and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
+- **Metadata & plot previews (`metadata.txt`):** **394** entries; **47 / 47** stories & tales carry plot previews.
 - **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans) plus 12 solo listening/sequencing guides.
 - **13 thematic units (`course.txt`):** 4 units still have **0 checked clips** (`home`, `friends`, `language`, `farewell`); all 30 `shows.txt` entries are mapped to units.
 - **Offline Phase 1–2 book audio:** P1 = **2.55 min**, P2 = **7.00 min** (**9.55 min** combined — below the 15 min offline floor flagged by `L12`).
@@ -160,7 +160,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 | `L12_PHASE_CURVE_CLIFF` | `warn` | Flag `<3` `make.txt` routines, `0` P2 dialogues, `<15` min P1–2 offline book audio | 1 (`books.txt` 9.6 min) |
 | `L13_P1_NO_HOURS_OR_FLUENCY_PROMISE` | `error` | Scan `teacher*.txt` and `hindi.txt` for Rule P1 hour targets or fluency promises | 0 |
 | `L14_SCRIPT_ROMAN_SPLIT` | `error` | Catch mismatched formal Hindi Devanagari paired with Urdu Roman on the same line | 0 |
-| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`377` entries) |
+| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`394` entries) |
 
 **Human-review GPA & CUTE checklist** *(for rules a script cannot check automatically)*:
 - **Art purity:** Zero embedded text or speech bubbles on wordless cards, boards, strips, and story frames.
@@ -178,7 +178,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 4. **Assign mode, archetype & `listenOnly` policy:** Pick primary mode(s) from the 6 modes, one exact ID from the 28 archetypes, and `full` / `adapted` / `output_only`.
 5. **Tag register (`0..4`), run `--fit` & `--lint --strict`:** Check `p90_rank`, unknown words, diglossia alerts, and register balance before merging.
 
-**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`377` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
+**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`394` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
 
 **Copy-pasteable CLI commands:**
 ```bash
@@ -210,7 +210,7 @@ python3 tools/library/ramp_audit.py --fit --kind book --visual --text "یہ ای
 
 **Completed across Waves 4–8 (autonomous app, web & content milestones):**
 - ✅ **Phase 1B–2A ear-first & pairing:** `phonemic_acuity` (PR #215), `photos_pronouns_si` (PR #216), `barrier_info_gap` via QR + Iroh & stateless Web `/partner` (PR #218), `power_tools_rescue` (16 rescue lines, PR #228).
-- ✅ **SLA upgrades & curriculum depth:** `Frames`, `Anchors`, `Track`, `Report` weekly lenses (PR #218), tap-any-word playback & 654 phrases (PR #221), `metadata.txt` (`377` entries, 47/47 previews, PR #214 / PR #228).
+- ✅ **SLA upgrades & curriculum depth:** `Frames`, `Anchors`, `Track`, `Report` weekly lenses (PR #218), tap-any-word playback & 654 phrases (PR #221), `metadata.txt` (`394` entries, 47/47 previews, PR #214 / PR #228).
 - ✅ **Phase 2B–3A workflows:** `clarifying_recording_2b` + Web `/studio` (PR #223), `personal_sketches_2c` + Web `/sketches` (PR #224), `procedural_routines` (8 `make.txt` routines, PR #228), `bridge_stories_3a` & `silent_cartoon_3a` (PR #220).
 - ✅ **Phase 3A–6 autonomy & real-world scaling:** `scripts_and_reminiscing_3a`, `walk_of_life_tours_4`, `observation_and_holes_4` (`12` `interviews.txt` guides), `phase6_sprints_media_lifestyle` (`Sprints.kt` + Web `/sprints`, PR #227), `+5` Pratham Books tales (`30`), `+14` YouTube CI videos (`64`, resolving `watch.txt` `L02`), `+6` real-world shows (`30`, PR #228).
 

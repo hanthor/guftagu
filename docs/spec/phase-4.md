@@ -111,10 +111,10 @@ The same story told to a fifth person is much better than to the first.
 ### P4-11 · Sorry, please, would you mind
 Asking, accepting, turning down, apologising, promising: how people here do things with words.
 - Must: sets of real lines for each, with who says it to whom.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/real.txt#say, app/src/main/assets/languages/ur/phrases.txt
-- Gap: A few moments covered; no variation by who is speaking.
+- Have: app/src/main/assets/languages/ur/real.txt#act, core/src/commonMain/kotlin/app/guftagu/Real.kt#val acts, ui/src/commonMain/kotlin/app/guftagu/RealScreen.kt#ActsScreen, core/src/commonTest/kotlin/app/guftagu/RealTest.kt#eachActIsSaidByDifferentPeopleToDifferentPeople, docs/lines-to-check.md
+- Check: acts >= 5
 - Source: Phase 4 guide, looking ahead to Phase 5
 
 ### P4-12 · Recordings of lives, for learners alone

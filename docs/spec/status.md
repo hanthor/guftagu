@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 12 | 8 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
 | [Phase 3](phase-3.md) | 6 | 9 | 3 |
-| [Phase 4](phase-4.md) | 2 | 7 | 4 |
+| [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **42** | **46** | **18** |
+| **All** | **43** | **45** | **18** |
 
 ## What can start now
 
@@ -30,7 +30,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Writing and drawing
 
-1. [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) (1 waits for it)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
@@ -38,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
+1. [P5-10 Reading a lot, alone](phase-5.md#p5-10--reading-a-lot-alone)
 
 ### Speakers, reviewers and learners
 
@@ -71,6 +71,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
+| [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
 
 ## Still open
@@ -124,7 +125,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) | partial | code | Marking and telling again work; a helper can't add their version, and nothing follows from it. |
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |
 | [P4-10 Writing to someone](phase-4.md#p4-10--writing-to-someone) | missing | code | All of it. |
-| [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) | partial | content | A few moments covered; no variation by who is speaking. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) | partial | code | There's a check-in for Phase 6; nothing for the phase where it matters most. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
