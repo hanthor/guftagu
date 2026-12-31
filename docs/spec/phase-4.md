@@ -9,11 +9,10 @@ Ask one open question and listen. Whatever they choose to tell is right.
 - Must: guides the learner through all the steps: record, listen alone, clear up, find what to ask more about, record that, listen again, sum up.
 - Must: reminds them to listen, and gives ways to show it in Hindi and Urdu.
 - Must: works with a helper beside them, or with recordings sent from another phone.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-06
-- Have: ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt, ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt, ui/src/commonMain/kotlin/app/guftagu/LifeScreen.kt#Ask someone about their life
-- Gap: The pieces exist apart from one another; nothing carries a learner from one step to the next.
+- Have: core/src/commonMain/kotlin/app/guftagu/LifeTalk.kt#enum class LifeStep, core/src/commonMain/kotlin/app/guftagu/Life.kt#val HEARING, ui/src/commonMain/kotlin/app/guftagu/LifeTalkScreen.kt, core/src/commonTest/kotlin/app/guftagu/LifeTalkTest.kt#everyStepInOrder, ui/src/jvmTest/kotlin/app/guftagu/LifeTalkScreensTest.kt#fromAnotherPhone
 - Audit: life_story_conversations_4
 - Source: Phase 4 guide, activity 1
 

@@ -23,6 +23,10 @@ data class InterviewGuide(
     val line: Line,
     val questions: List<Line>,
     val probes: List<Line>,
+    /** Where an everyday event happens. Only a [InterviewKind.ROUTINE] has one. */
+    val area: EventArea? = null,
+    /** The list it is on, if the pair put it there themselves; see [Lists]. */
+    val list: ListKind? = null,
 )
 
 object Interviews {
@@ -42,6 +46,7 @@ object Interviews {
             line = Line(h[4], h[5], h[6], h[3]),
             questions = questions,
             probes = probes,
+            area = if (h[1] == InterviewKind.ROUTINE.wire) EventArea.entries.find { it.wire == h.getOrNull(7) } ?: EventArea.HOME else null,
         )
     }
 }

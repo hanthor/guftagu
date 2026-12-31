@@ -143,6 +143,8 @@ val PRACTISE = listOf(
         add(4 to { Entry("Three stories from your life", null, tr("Told now and every three months, to hear how far you've come"), false, Pic(env, "stories")) { open("stories3") } })
         add(4 to { SketchEntry(env, open) })
         add(4 to { Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") } })
+        add(3 to { ListsEntry(env, open) })
+        add(3 to { EventsEntry(env, open) })
         env.content.interviews.minOfOrNull { it.phase }?.let { add(it to { InterviewsEntry(env, open) }) }
         add(4 to { SayingsEntry(env, open) })
         add(6 to { SprintsEntry(env, open) })
@@ -173,6 +175,7 @@ val PRACTISE = listOf(
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
+            BingoEntry(env, open)
             Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
         }
         "books" -> Books(env, open)

@@ -35,7 +35,7 @@ Related docs: [GPA × ALG framework & audit](gpa-alg-framework.md) · [Phase 1 &
 
 ## 3. Art craft rules (strict checklist)
 
-1. **Zero text inside pixels:** No Latin, Devanagari, Nastaliq, street signs, labels, menu text, or numerals baked into any image. Speech bubbles in *Functions* are blank white rounded ovals with a clear tail pointing at the active speaker.
+1. **Zero text inside pixels:** No Latin, Devanagari, Nastaliq, street signs, labels, menu text, or numerals baked into any image. The one exception is the number packs, where the figure on a card, a note or a price tag is what is being learnt; `Drawings.kt` writes it. Speech bubbles in *Functions* are blank white rounded ovals with a clear tail pointing at the active speaker.
 2. **Consistent character & linework style:** Clean ink-and-watercolor / warm flat-gouache South Asian editorial style matching our existing 12 `strips/*.jpg` so packs feel cohesive across all 7 sections.
 3. **High-contrast silhouettes:** Clear figure-ground separation so 4-up grids and 2×2 `POINT` screens remain instantly readable on 360 dp budget Android screens and at 1.5× font scale.
 4. **Inclusive, regionally natural details:** Diverse ages, attire (kurta-pajama, salwar-kameez, sari, shirt-trousers), everyday Indian & Pakistani settings, avoiding stereotypes or region-exclusive religious/political symbols unless a specific festival pack requests them.

@@ -105,9 +105,10 @@ I, you, we, they; me, him, her; whose. Learnt from pictures of people doing thin
 - Must: colours and sizes tell apart things that are otherwise the same.
 - Must: numbers from one to ten by ear, then to a hundred, then prices.
 - Must: a number game for two or more people.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-01, P1-02
+- Have: app/src/main/assets/languages/ur/pointing.txt#sizes, app/src/main/assets/languages/ur/numbers.txt, core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun near, core/src/commonMain/kotlin/app/guftagu/Bingo.kt#class Bingo, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#numbersGoToAHundredAndThenIntoPrices, core/src/commonTest/kotlin/app/guftagu/BingoTest.kt, ui/src/commonMain/kotlin/app/guftagu/BingoScreen.kt, web/test/bingo.test.mjs
 - Audit: constrained_talk_scenes
 - Source: Phase 1 guide, meetings 7, 12 and 13
 
@@ -267,11 +268,10 @@ The first real conversation: ask the price, bargain, pay, count the change.
 Short pieces of grammar understood before they're used, each through a game.
 - Must: sets for wanting, ability, duty, reasons, conditions, before and after, not, and "the one who…".
 - Must: each set has pictures or actions to answer with, never a blank to fill.
-- Status: partial
+- Status: built
 - Owner: content
 - Needs: P1-01
-- Have: app/src/main/assets/languages/ur/structured_input.txt#ifthen, core/src/commonMain/kotlin/app/guftagu/Frames.kt
-- Gap: Conditions and negation have eight items each; the rest have none for Phase 1.
+- Have: app/src/main/assets/languages/ur/structured_input.txt#one_who, tools/art/grammar.py, core/src/commonTest/kotlin/app/guftagu/StructuredInputTest.kt#everyPieceOfGrammarHasASetInPhaseOne, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt
 - Check: si_items >= 120
 - Source: Phase 1 guide, meetings 30–40
 

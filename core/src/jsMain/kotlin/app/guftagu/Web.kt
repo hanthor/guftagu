@@ -135,8 +135,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
     fun interviews(): Array<Any?> = content.interviews.data { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
-        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished))
+        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished), "area" to (g.area?.wire ?: ""), "lived" to store.event(g.id).lived)
     }
+    /** Where everyday events happen, which the list is divided by. */
+    fun eventAreas(): Array<Any?> = EventArea.entries.data { json("id" to it.wire, "label" to it.label) }
+    fun setLived(id: String, lived: Boolean) = store.event(id) { it.copy(lived = lived) }
     fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json(
@@ -148,7 +151,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "line" to g.line.data(),
             "done" to ("interview:${g.id}" in store.finished),
             "questions" to g.questions.data { it.data() },
-            "probes" to g.probes.data { it.data() },
+            "probes" to (if (g.area == null) g.probes else Events.BETWEEN).data { it.data() },
+            "area" to (g.area?.wire ?: ""),
+            "lived" to store.event(id).lived,
         )
     }
     fun interviewDone(id: String, note: String = "") {
@@ -278,7 +283,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     // ---- First words, one at a time (Phase 1A).
     fun hasPointing() = content.pointing.isNotEmpty()
-    fun loadPointing(file: String) = content.pointing(file)
+    fun loadPointing(packs: String, numbers: String) = content.pointing(packs, numbers)
     fun pointPacks() = content.pointing.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
     private fun PointItem.data() = json("pic" to picture, "line" to line.data(), "say" to name().data())
     /** Every picture met so far, in order. */
@@ -291,6 +296,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "step" to { run.step?.let { s -> json("naming" to s.naming, "pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray()) } },
             "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
             "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
+    // ---- The number game (Phase 1A).
+    fun numberLine(n: Int) = content.numbers.getValue(n).data()
+    fun bingo(top: Int, players: Int, seed: Int): dynamic {
+        val b = Bingo(top, players, seed)
+        return json("cards" to b.cards.map { it.toTypedArray() }.toTypedArray(), "pool" to b.pool.toTypedArray(), "size" to b.size, "called" to { b.called }, "line" to { b.called?.let { content.numbers.getValue(it).data() } }, "past" to { b.past.toTypedArray() },
+            "tap" to { player: Int, n: Int -> b.tap(player, n) }, "marks" to { player: Int -> b.marks[player].toTypedArray() }, "next" to { b.next() }, "winner" to { b.winner }, "keep" to { b.keep(store) })
     }
     // ---- Commands done alone (Phase 1A).
     fun hasRoutines() = content.routines.isNotEmpty()

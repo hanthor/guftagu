@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|partner|roles)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -256,7 +256,8 @@ const PARTS = {
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
-    ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')]]],
+    ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
+    ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')]]],
 }
 function part(id) {
   const [title, ways] = PARTS[id] || []
@@ -583,7 +584,7 @@ const shelf = () => web.hasBooks() ? null : shelving ??= reading(A.books).then(t
 /** And the everyday situation strips and phonemic acuity packs. */
 const loadStrips = () => web.hasStrips() ? null : stripping ??= reading(A.strips).then(t => web.loadStrips(t)).finally(() => { stripping = null })
 const loadPhonemes = () => web.hasPhonemes() ? null : earTraining ??= reading(A.phonemes).then(t => web.loadPhonemes(t)).finally(() => { earTraining = null })
-const loadPointing = () => web.hasPointing() ? null : pointLoading ??= reading(A.pointing).then(t => web.loadPointing(t)).finally(() => { pointLoading = null })
+const loadPointing = () => web.hasPointing() ? null : pointLoading ??= reading(A.pointing).then(t => web.loadPointing(...t.split('\f'))).finally(() => { pointLoading = null })
 const loadRoutines = () => web.hasRoutines() ? null : routinesLoading ??= reading(A.commands).then(t => web.loadRoutines(t)).finally(() => { routinesLoading = null })
 const loadBoards = () => web.hasBoards() ? null : boardsLoading ??= reading(A.places).then(t => web.loadBoards(...t.split('\f'))).finally(() => { boardsLoading = null })
 const loadSi = () => web.hasSi() ? null : siLoading ??= reading(A.si).then(t => web.loadSi(t)).finally(() => { siLoading = null })
@@ -952,6 +953,45 @@ async function pointSession(id) {
     if (!helper && !mute) speak(s.say)
   }
   leave = time; show()
+}
+
+// ---- Number bingo for two to four on one screen, or for any number of people who write their own cards. Bingo in the core has the rules.
+async function bingo() {
+  const mine = here(), top = { title: tr('Number bingo'), back: '/' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, '/', bingo) } if (mine !== here()) return
+  const [time, to] = timed(), english = { en: !web.settings().only }
+  let upto = 20, players = 2, person = false, game = null, shown = false, all = false
+  const numbers = l => h('p', { class: 't big' }, l.join(' · ')), say = line => voice.say('bingo', [line], { whole: true })
+  const pick = (label, on, set) => chip(label, on, () => { set(); setup() })
+  const start = () => { game = web.bingo(upto, players, Math.floor(Math.random() * 2 ** 31)); all = false; call() }
+  function setup() {
+    page({ ...top, bottom: button(tr('Start'), () => to(start), 'main') },
+      quiet('A number is called. Whoever has it marks it, and the first to fill a card wins.'),
+      h('h2', {}, tr('Numbers up to')), h('div', { class: 'row' }, [10, 20, 100].map(n => pick(`${n}`, upto === n, () => { upto = n }))),
+      h('h2', {}, tr('Cards')), h('div', { class: 'row' }, [2, 3, 4].map(n => pick(tr('%d on this screen', n), players === n, () => { players = n })), pick(tr('On paper'), !players, () => { players = 0 })),
+      players ? quiet('Put the phone where everyone can reach it. Each of you has a card.') : [quiet('For as many people as you like. Everyone writes a card of their own.'),
+        h('h2', {}, tr('Who calls the numbers?')), h('div', { class: 'row' }, pick(tr('The phone'), !person, () => { person = false }), pick(tr('One of us'), person, () => { person = true }))])
+  }
+  /** A new number, or the end. */
+  function call() { shown = false; draw(); if (game.called() != null && !(person && !players) && voice.can()) say(game.line()) }
+  function draw() {
+    const winner = game.winner(), n = game.called(), past = game.past()
+    if (winner != null || n == null) {
+      voice.stop(); game.keep(); time()
+      return page({ ...top, bottom: [button(tr('Another game'), () => to(start), 'main'), link(tr('Finish'), '/practise/together', 'plain')] },
+        h('h2', {}, winner != null ? tr('Player %d has a full card!', winner + 1) : tr('Every number has been called')), quiet('Tap a number to hear it again.'),
+        h('div', { class: 'row' }, game.pool.map(x => button(`${x}`, () => say(web.numberLine(x)), 'edge'))))
+    }
+    const line = game.line(), caller = person && !players
+    page({ ...top, bottom: button(tr('Next number'), () => to(() => { voice.stop(); game.next(); call() }), 'main') },
+      caller ? [quiet('Only the caller looks at the screen. Read the number out.'), h('div', { class: 'panel soft' }, h('p', { class: 'figure' }, n), scripts(line, english))]
+        : [h('h2', {}, tr('Listen. Who has it?')), voice.can() ? button(tr('Listen'), () => say(line), 'tonal', 'play') : scripts(line, english)],
+      players ? [past.length > 0 && h('p', { class: 'quiet' }, tr('The last one was %d', past[0])), h('div', { class: 'bingo' }, game.cards.map((card, i) => { const marks = game.marks(i)
+        return h('section', { 'aria-label': tr('Player %d', i + 1) }, h('h3', {}, tr('Player %d', i + 1)), h('div', { class: card.length === 4 ? 'two' : 'three' }, card.map(x => h('button', { type: 'button', 'aria-pressed': `${marks.includes(x)}`, onclick: () => { if (game.tap(i, x)) draw() } }, x)))) }))]
+        : [!past.length && h('div', { class: 'panel' }, h('h2', {}, tr('Everyone writes down %d of these numbers', game.size)), numbers(game.pool)),
+          !caller && (shown ? h('p', { class: 'figure' }, n) : button(tr('Show the number'), () => { shown = true; draw() }, 'edge')), quiet('The first with every number marked wins.'),
+          past.length > 0 && [h('div', { class: 'row' }, chip(tr('What has been called'), all, () => { all = !all; draw() })), all && numbers(past)]])
+  }
+  leave = () => { voice.stop(); time() }; setup()
 }
 
 // ---- Commands done alone (Phase 1A), hands free: the voice says it, there's time to do it, and then the picture shows what it was.
@@ -2269,7 +2309,8 @@ async function interviewsList() {
   if (mine !== here()) return
   const all = web.interviews()
   const groups = [
-    [k('Routines & reminiscing'), all.filter(g => g.phase === 3)],
+    ...web.eventAreas().map(a => [a.label, all.filter(g => g.area === a.id)]),
+    [k('Shared memories'), all.filter(g => g.kind === 'reminisce')],
     [k('Walk-of-life tours'), all.filter(g => g.kind === 'grand_tour' || g.kind === 'mini_tour')],
     [k('Lists of life'), all.filter(g => g.kind === 'lists')],
     [k('Observation & gaps'), all.filter(g => g.kind === 'observe')],
@@ -2280,7 +2321,7 @@ async function interviewsList() {
       h('h2', {}, tr(heading)),
       h('ul', { class: 'list' }, list.map(g => h('li', {}, h('a', { class: 'card', href: `/interview/${g.id}`, 'data-interview-id': g.id },
         h('b', {}, g.title),
-        h('span', { class: 'quiet' }, g.kindLabel),
+        h('span', { class: 'quiet' }, g.lived ? tr("You've done this yourself") : g.kindLabel),
         g.done && h('span', { class: 'fit' }, tr('Finished')))))),
     ]))
 }
@@ -2299,6 +2340,7 @@ async function interviewDetail(id) {
   },
     h('p', { class: 'quiet' }, g.kindLabel),
     h('section', { class: 'panel soft' }, scripts(g.line, { en: !only }), speak(g.line)),
+    g.area && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: g.lived, onchange: e => web.setLived(g.id, e.target.checked) }), h('span', {}, h('b', {}, tr("I've done this myself")))),
     h('h2', {}, tr('Questions to ask')),
     g.questions.map(q => h('section', { class: 'panel' }, scripts(q, { en: !only }), speak(q))),
     g.probes.length > 0 && [
@@ -2446,6 +2488,7 @@ function route() {
   else if (p.startsWith('/interview/')) return interviewDetail(arg)
   else if (p === '/roles') return roleList()
   else if (p.startsWith('/role/')) return rolePlay(arg)
+  else if (p === '/bingo') return bingo()
   else if (p === '/sprints') return sprintsPage()
   else if (p === '/phonemes') return phonemesList()
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)

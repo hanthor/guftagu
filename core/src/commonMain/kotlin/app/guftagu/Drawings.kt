@@ -105,7 +105,7 @@ class ThingShape(val shape: ArtShape, val paint: Boolean, val shade: Boolean, pr
     val alone by lazy { scenery || path.box.width >= Art.WIDTH - 2 }
 }
 
-/** Something that can be coloured, counted and put with other things. [places] says where others can go: "on", "in" and "under", as left, right and floor, with the ceiling too for "under". */
+/** Something that can be coloured, counted and put with other things. [places] says where others can go: "on", "in" and "under", as left, right and floor, with the ceiling too for "under". "label" is the room for a number, as left, top, right and bottom. */
 class Thing(val name: String, val back: Long, val shapes: List<ThingShape>, val places: Map<String, List<Float>>) {
     val box: ArtBox by lazy { shapes.filter { !it.alone }.ifEmpty { error("$name is nothing but scenery") }.map { s -> val w = s.shape.width / 2; s.path.box.let { ArtBox(it.left - w, it.top - w, it.right + w, it.bottom + w) } }.reduce { a, b -> a.and(b) } }
 }
@@ -127,7 +127,7 @@ class Drawings(vararg texts: String) {
             when { l[0] == '#' -> { close(); head = Content.cells(l.drop(1)) }; l[0] == '=' -> arranged += Content.cells(l.drop(1)); else -> body += l }
         }
         close()
-        arranged.forEach { a -> about(a[0]) {
+        arranged.flatMap { a -> Numbers.each(a[0]).map { name -> listOf(name) + a.drop(1).mapIndexed { i, c -> if (i == 0) c.replace("@", Numbers.of(name)?.toString() ?: "@") else c } } }.forEach { a -> about(a[0]) {
             require(NAME.matches(a[0]) && a[0] !in things && a[0] !in made) { "needs a name of its own, in small letters, digits and _" }
             made[a[0]] = picture(a[1], a.getOrNull(2)?.let(::colour))
         } }
@@ -179,7 +179,8 @@ class Drawings(vararg texts: String) {
             val size = w.firstOrNull()?.let { SIZES[it] }?.also { w.removeAt(0) } ?: NORMAL
             val colour = w.firstOrNull()?.let { TINTS[it] }?.also { w.removeAt(0) }
             val name = w.removeFirstOrNull() ?: error("\"$words\" names nothing")
-            val t = things[name] ?: error("there is no thing called \"$name\"")
+            val bare = name.substringBefore(':'); val plain = things[bare] ?: error("there is no thing called \"$bare\"")
+            val t = if (':' in name) numbered(plain, name.substringAfter(':')) else plain
             require(colour == null || t.shapes.any { it.paint }) { "$name has no shape marked * to take a colour" }
             return What(t, size, colour)
         }
@@ -192,6 +193,20 @@ class Drawings(vararg texts: String) {
         require(how in RELATIONS) { "can't tell what \"$how\" means" }
         val other = what(); require(w.isEmpty()) { "can't tell what \"${w.joinToString(" ")}\" means" }
         return Part(count, what, how, other, null)
+    }
+
+    /** [t] with a number on it, as large as there is room for. */
+    private fun numbered(t: Thing, number: String): Thing {
+        val room = t.places["label"]?.let { ArtBox(it[0], it[1], it[2], it[3]) } ?: error("${t.name} doesn't say where its \"label\" goes")
+        require(number.isNotEmpty() && number.all { it.isDigit() }) { "\"$number\" is not a number" }
+        val digits = number.map { things.getValue("digit_$it") }; val gap = 7f
+        val by = min(room.height / digits.maxOf { it.box.height }, room.width / (digits.sumOf { it.box.width.toDouble() }.toFloat() + gap * (digits.size - 1)))
+        var x = room.middle - (digits.sumOf { it.box.width.toDouble() }.toFloat() + gap * (digits.size - 1)) * by / 2; val middle = (room.top + room.bottom) / 2
+        val shapes = digits.flatMap { d ->
+            val dx = x - d.box.left * by; val dy = middle - (d.box.top + d.box.bottom) / 2 * by; x += (d.box.width + gap) * by
+            d.shapes.map { ThingShape(ArtShape(it.shape.color, it.shape.width * by, it.path.moved(by, dx, dy)), paint = false, shade = false, scenery = false, front = false) }
+        }
+        return Thing("${t.name}:$number", t.back, t.shapes + shapes, t.places)
     }
 
     /** Draws one thing [by] times its size, standing on [floor] with its middle at [x]. [front] is only what hides the things inside it, or only the rest. */
@@ -270,7 +285,7 @@ class Drawings(vararg texts: String) {
     companion object {
         private val NAME = Regex("[a-z][a-z0-9_]*"); private val MARKS = charArrayOf('*', '+', '~', '^')
         /** How many numbers each place takes. */
-        private val PLACES = mapOf("on" to 3, "in" to 3, "under" to 4)
+        private val PLACES = mapOf("on" to 3, "in" to 3, "under" to 4, "label" to 4)
         private val JOINED = mapOf("in front of" to "front", "left of" to "left", "right of" to "right")
         private val RELATIONS = setOf("on", "in", "under", "beside", "left", "right", "between", "behind", "front")
         private const val NORMAL = .8f

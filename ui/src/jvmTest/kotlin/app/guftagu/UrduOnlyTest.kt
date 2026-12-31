@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", "roles", "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, "roles", Bingo.KEY, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
@@ -251,9 +251,28 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         for (r in listOf("review", "day", "talk:${c.dialogues[0].id}", "story:${c.stories[0].id}", "story:${c.longer.last().id}", "book:${c.books[0].id}", "watching", "watch:${c.watch[0].video}", "videos",
             "scene:${store.scenes.keys.first()}", "clip:xa", "clip:xb", "clip:${c.clips[0].id}", "show:${c.shows[0].id}", "word:${store.kept.keys.first()}", "${script.id}:0", "letters:$script", "lines:$script",
             "topic:0", "tell", "told:1", "tell-prompt:${Telling.PROMPTS[0].id}", "life:${Life.STORIES[0].id}", "ask:day", "look", "shelf", "flow", "track", TOGETHER, "make:chai:teach", "strip:${c.strips[0].id}",
-            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
+            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
             go(r); press(r); env.asked.clear()
         }
+    }
+
+    @Test fun `the six steps of an everyday event`() = walk {
+        welcomed(); voice = true
+        val id = Events.all(content)[0].id
+        for (st in EventStep.entries) {
+            store.event(id) { EventRun(true, listOf("ایک", "دو", "تین"), listOf("نیا"), "private_1", st.ordinal) }
+            go("interview:$id"); look("event $st"); go("${Events.STEP}:$id:${st.ordinal}"); look("step $st")
+        }
+    }
+
+    @Test fun `the lists to draw on`() = walk {
+        welcomed(); voice = true
+        for (k in ListKind.entries) {
+            val i = Lists.idea(k, "میلہ", 1L, store.ideas.values)!!; store.list(i)
+            go("${Lists.PAGE}:${k.wire}"); look("list ${k.wire}"); go("${Events.STEP}:${i.id}"); look("steps ${k.wire}")
+            for (st in EventStep.entries.filter { it >= k.first }) { store.event(i.id) { EventRun(cues = listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("${k.wire} $st") }
+        }
+        store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
     }
 
     /** As after a backup, or a choice made before No English was turned on. */

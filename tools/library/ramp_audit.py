@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (51 packs, 532 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put',
         'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
@@ -99,7 +99,7 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'built',
-        'built_in': 'structured_input.txt (5 sets, 40 items, 25 vector scenes), StructuredInputScreen, Web /si',
+        'built_in': 'structured_input.txt (15 sets, 120 items, 101 vector scenes), StructuredInputScreen, Web /si',
         'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {
@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (4 routine/reminisce guides), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (40 everyday events, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {
@@ -259,7 +259,7 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'nurturer_1phone', 'ai_rehearsal'],
         'status': 'partial',
-        'built_in': 'Life.kt (Asking + 3 stories), AI sla_prepare_for_real',
+        'built_in': 'Life.kt (Asking + 3 stories), LifeTalk.kt (seven guided steps from the question to telling it back), AI sla_prepare_for_real',
         'gap_note': 'Ship Together Stage 4 + Personal recordings expansion-topic queue (Stories-to-Record chain) per docs/nurturer-pairing.md.',
     },
     {
@@ -1233,7 +1233,8 @@ def audit(lang='ur'):
     # pointing.txt (Phase 1A first words, alone or with a helper)
     pointing_txt = read_optional('pointing.txt', lang)
     if pointing_txt:
-        for h, _ in blocks(pointing_txt):
+        # Lines that start with // say how it is written.
+        for h, _ in blocks(re.sub(r'(?m)^//.*\n', '', pointing_txt)):
             expected_meta_keys.add(f'point:{h[0]}')
             m = meta_entries.get(f'point:{h[0]}')
             add('pointing', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
