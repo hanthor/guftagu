@@ -216,12 +216,142 @@
 @ اس تصویر کو دیکھ کر کیا یاد آتا ہے؟ | इस तस्वीर को देखकर क्या याद आता है? | is tasveer ko dekhkar kya yaad aata hai? | What comes to mind when you look at this photo?
 * تصویر کے باہر اس وقت کیا ہو رہا تھا؟ | तस्वीर के बाहर उस वक़्त क्या हो रहा था? | tasveer ke baahar us waqt kya ho raha tha? | What was happening just outside the frame?
 * کیا آپ اس زمانے کو یاد کرتے ہیں؟ | क्या आप उस ज़माने को याद करते हैं? | kya aap us zamaane ko yaad karte hain? | Do you miss that time?
-# grand_workday | grand_tour | 4 | Grand tour of a workday | ایک پورے کام کے دن کا چکر | एक पूरे काम के दिन का चक्कर | ek poore kaam ke din ka chakkar
-@ صبح کام پر پہنچ کر سب سے پہلے کیا دیکھتے ہیں؟ | सुबह काम पर पहुँचकर सबसे पहले क्या देखते हैं? | subah kaam par pahunchkar sabse pehle kya dekhte hain? | When you arrive at work, what do you check first?
-@ پورے دن میں سب سے مصروف وقت کب ہوتا ہے؟ | पूरे दिन में सबसे मसरूफ़ वक़्त कब होता है? | poore din mein sabse masroof waqt kab hota hai? | When is the busiest part of the whole day?
-@ کون کون لوگ آپ کے ساتھ کام کرتے ہیں اور ہر ایک کی کیا ذمہ داری ہے؟ | कौन-कौन लोग आपके साथ काम करते हैं और हर एक की क्या ज़िम्मेदारी है? | kaun-kaun log aapke saath kaam karte hain aur har ek ki kya zimmedaari hai? | Who works with you and what is each person responsible for?
-@ کوئی مشکل مسئلہ آئے تو اسے کیسے سلجھاتے ہیں؟ | कोई मुश्किल मसला आए तो उसे कैसे सुलझाते हैं? | koi mushkil masla aaye to use kaise suljhaate hain? | When a tough problem comes up, how do you solve it?
-@ دن ختم ہونے پر کیا احساس رہتا ہے؟ | दिन ख़त्म होने पर क्या एहसास रहता है? | din khatm hone par kya ehsaas rehta hai? | How do you feel at the end of the day?
+# work_rickshaw | work | 4 | A rickshaw driver's day | رکشے والے کا دن | रिक्शे वाले का दिन | rickshe waale ka din
+@ اپنے کام کا ایک عام دن بتائیے، گھر سے نکلنے سے لے کر رات کو لوٹنے تک۔ | अपने काम का एक आम दिन बताइए, घर से निकलने से लेकर रात को लौटने तक। | apne kaam ka ek aam din bataaiye, ghar se nikalne se lekar raat ko lautne tak. | Tell me about a normal working day, from leaving home to coming back at night. | wide
+@ سواری سے کرایہ کیسے طے کرتے ہیں؟ | सवारी से किराया कैसे तय करते हैं? | sawaari se kiraaya kaise tay karte hain? | How do you settle the fare with a passenger? | part
+@ جب سواری نہیں ملتی تو کہاں رکتے ہیں اور کیا کرتے ہیں؟ | जब सवारी नहीं मिलती तो कहाँ रुकते हैं और क्या करते हैं? | jab sawaari nahin milti to kahaan rukte hain aur kya karte hain? | When there are no passengers, where do you wait and what do you do? | part
+@ صبح رکشا نکالنے سے پہلے کیا کیا دیکھتے ہیں؟ | सुबह रिक्शा निकालने से पहले क्या-क्या देखते हैं? | subah ricksha nikaalne se pehle kya-kya dekhte hain? | What do you check before you take the rickshaw out in the morning? | part
+@ کل کی پہلی سواری سے آخری سواری تک کیا کیا ہوا؟ | कल की पहली सवारी से आख़िरी सवारी तक क्या-क्या हुआ? | kal ki pehli sawaari se aakhiri sawaari tak kya-kya hua? | What happened yesterday, from the first passenger to the last? | day
+@ مجھے اپنا رکشا دکھائیے۔ کون سی چیز کس کام آتی ہے؟ | मुझे अपना रिक्शा दिखाइए। कौन सी चीज़ किस काम आती है? | mujhe apna ricksha dikhaaiye. kaun si cheez kis kaam aati hai? | Show me your rickshaw. What is each thing for? | round
+@ کوئی سواری جو آپ کو آج تک یاد ہے؟ | कोई सवारी जो आपको आज तक याद है? | koi sawaari jo aapko aaj tak yaad hai? | Is there a passenger you still remember today? | memory
+@ جب آپ نے پہلی بار رکشا چلایا تو کیا ہوا تھا؟ | जब आपने पहली बार रिक्शा चलाया तो क्या हुआ था? | jab aapne pehli baar ricksha chalaaya to kya hua tha? | What happened the first time you drove a rickshaw? | memory
+# work_nurse | work | 4 | A nurse's day | نرس کا دن | नर्स का दिन | nurse ka din
+@ ہسپتال میں آپ کی ایک عام ڈیوٹی کیسی ہوتی ہے، شروع سے آخر تک؟ | अस्पताल में आपकी एक आम ड्यूटी कैसी होती है, शुरू से आख़िर तक? | aspataal mein aapki ek aam duty kaisi hoti hai, shuru se aakhir tak? | What is a normal shift at the hospital like, from start to finish? | wide
+@ ڈیوٹی بدلتے وقت دوسری نرس کو کیا کیا بتاتی ہیں؟ | ड्यूटी बदलते वक़्त दूसरी नर्स को क्या-क्या बताती हैं? | duty badalte waqt doosri nurse ko kya-kya bataati hain? | What do you tell the next nurse when the shift changes? | part
+@ کوئی مریض سوئی سے ڈرے تو اسے کیسے سمجھاتی ہیں؟ | कोई मरीज़ सुई से डरे तो उसे कैसे समझाती हैं? | koi mareez sui se dare to use kaise samjhaati hain? | If a patient is afraid of needles, how do you talk them round? | part
+@ رات کی ڈیوٹی میں کیا الگ ہوتا ہے؟ | रात की ड्यूटी में क्या अलग होता है? | raat ki duty mein kya alag hota hai? | What is different on a night shift? | part
+@ پچھلی ڈیوٹی پر کیا کیا ہوا؟ شروع سے بتائیے۔ | पिछली ड्यूटी पर क्या-क्या हुआ? शुरू से बताइए। | pichhli duty par kya-kya hua? shuru se bataaiye. | What happened on your last shift? Tell me from the start. | day
+@ وارڈ میں کون سی چیز کہاں رکھی ہوتی ہے؟ مجھے دکھائیے۔ | वार्ड में कौन सी चीज़ कहाँ रखी होती है? मुझे दिखाइए। | ward mein kaun si cheez kahaan rakhi hoti hai? mujhe dikhaaiye. | What is kept where on the ward? Show me. | round
+@ کوئی مریض جس کے ٹھیک ہونے پر آپ بہت خوش ہوئیں؟ | कोई मरीज़ जिसके ठीक होने पर आप बहुत ख़ुश हुईं? | koi mareez jiske theek hone par aap bahut khush huin? | Was there a patient whose recovery made you very happy? | memory
+@ آپ نے نرس بننے کا کب اور کیسے سوچا؟ | आपने नर्स बनने का कब और कैसे सोचा? | aapne nurse banne ka kab aur kaise socha? | When and how did you decide to become a nurse? | memory
+# work_shopkeeper | work | 4 | A shopkeeper's day | دکاندار کا دن | दुकानदार का दिन | dukaandaar ka din
+@ دکان کھولنے سے بند کرنے تک، ایک عام دن میں کیا کیا ہوتا ہے؟ | दुकान खोलने से बंद करने तक, एक आम दिन में क्या-क्या होता है? | dukaan kholne se band karne tak, ek aam din mein kya-kya hota hai? | From opening the shop to closing it, what happens on a normal day? | wide
+@ صبح دکان کھولتے ہی کیا کیا کرتے ہیں؟ | सुबह दुकान खोलते ही क्या-क्या करते हैं? | subah dukaan kholte hi kya-kya karte hain? | What do you do as soon as you open up in the morning? | part
+@ کوئی ادھار مانگے تو کیا کہتے ہیں؟ | कोई उधार माँगे तो क्या कहते हैं? | koi udhaar maange to kya kehte hain? | What do you say if someone asks to pay later? | part
+@ نیا مال کہاں سے آتا ہے اور اسے کیسے رکھتے ہیں؟ | नया माल कहाँ से आता है और उसे कैसे रखते हैं? | naya maal kahaan se aata hai aur use kaise rakhte hain? | Where does new stock come from, and how do you put it away? | part
+@ کل دکان پر کون کون آیا اور کیا لے گیا؟ | कल दुकान पर कौन-कौन आया और क्या ले गया? | kal dukaan par kaun-kaun aaya aur kya le gaya? | Who came to the shop yesterday, and what did they buy? | day
+@ دکان میں کون سی چیز کہاں ہے، اور وہیں کیوں رکھی ہے؟ | दुकान में कौन सी चीज़ कहाँ है, और वहीं क्यों रखी है? | dukaan mein kaun si cheez kahaan hai, aur waheen kyon rakhi hai? | What is where in the shop, and why is it kept just there? | round
+@ یہ دکان کیسے شروع ہوئی تھی؟ | यह दुकान कैसे शुरू हुई थी? | yeh dukaan kaise shuru hui thi? | How did this shop begin? | memory
+@ کوئی گاہک جس نے آپ کو بہت ہنسایا یا بہت تنگ کیا؟ | कोई ग्राहक जिसने आपको बहुत हँसाया या बहुत तंग किया? | koi gaahak jisne aapko bahut hansaaya ya bahut tang kiya? | Is there a customer who made you laugh a lot, or gave you a lot of trouble? | memory
+# work_farmer | work | 4 | A farmer's day | کسان کا دن | किसान का दिन | kisaan ka din
+@ آج کل کھیت پر آپ کا دن کیسے گزرتا ہے، صبح سے شام تک؟ | आजकल खेत पर आपका दिन कैसे गुज़रता है, सुबह से शाम तक? | aajkal khet par aapka din kaise guzarta hai, subah se shaam tak? | How does your day on the farm go at the moment, from morning to evening? | wide
+@ کھیت میں پانی کیسے دیتے ہیں؟ | खेत में पानी कैसे देते हैं? | khet mein paani kaise dete hain? | How do you water the field? | part
+@ کیسے پتا چلتا ہے کہ فصل کاٹنے کا وقت آ گیا؟ | कैसे पता चलता है कि फ़सल काटने का वक़्त आ गया? | kaise pata chalta hai ki fasal kaatne ka waqt aa gaya? | How can you tell it's time to harvest? | part
+@ فصل بیچنے کہاں جاتے ہیں، اور وہاں کیا ہوتا ہے؟ | फ़सल बेचने कहाँ जाते हैं, और वहाँ क्या होता है? | fasal bechne kahaan jaate hain, aur wahaan kya hota hai? | Where do you go to sell the crop, and what happens there? | part
+@ کل آپ کھیت پر گئے تو کیا کیا کیا؟ | कल आप खेत पर गए तो क्या-क्या किया? | kal aap khet par gaye to kya-kya kiya? | When you went to the field yesterday, what did you do? | day
+@ چلیے، مجھے اپنا کھیت دکھائیے۔ کہاں کیا لگا ہے؟ | चलिए, मुझे अपना खेत दिखाइए। कहाँ क्या लगा है? | chaliye, mujhe apna khet dikhaaiye. kahaan kya laga hai? | Come, show me your field. What is planted where? | round
+@ کون سا سال سب سے اچھا رہا، اور کون سا سب سے مشکل؟ | कौन सा साल सबसे अच्छा रहा, और कौन सा सबसे मुश्किल? | kaun sa saal sabse achha raha, aur kaun sa sabse mushkil? | Which year was the best, and which the hardest? | memory
+@ بچپن میں کھیت پر کیا کرتے تھے؟ | बचपन में खेत पर क्या करते थे? | bachpan mein khet par kya karte the? | What did you do on the farm as a child? | memory
+# work_teacher | work | 4 | A teacher's day | ٹیچر کا دن | टीचर का दिन | teacher ka din
+@ اسکول میں آپ کا ایک عام دن کیسا ہوتا ہے، پہلی گھنٹی سے چھٹی تک؟ | स्कूल में आपका एक आम दिन कैसा होता है, पहली घंटी से छुट्टी तक? | school mein aapka ek aam din kaisa hota hai, pehli ghanti se chhutti tak? | What is a normal day at school like, from the first bell to going home? | wide
+@ بچے شور کریں تو انہیں کیسے چپ کراتی ہیں؟ | बच्चे शोर करें तो उन्हें कैसे चुप कराती हैं? | bachche shor karein to unhein kaise chup karaati hain? | How do you quieten the children when they're noisy? | part
+@ آدھی چھٹی میں بچے کیا کرتے ہیں، اور آپ کیا کرتی ہیں؟ | आधी छुट्टी में बच्चे क्या करते हैं, और आप क्या करती हैं? | aadhi chhutti mein bachche kya karte hain, aur aap kya karti hain? | What do the children do at break, and what do you do? | part
+@ کسی بچے کو بات سمجھ نہ آئے تو کیا کرتی ہیں؟ | किसी बच्चे को बात समझ न आए तो क्या करती हैं? | kisi bachche ko baat samajh na aaye to kya karti hain? | What do you do when a child doesn't understand something? | part
+@ پچھلی بار اسکول میں کیا کیا ہوا؟ صبح سے بتائیے۔ | पिछली बार स्कूल में क्या-क्या हुआ? सुबह से बताइए। | pichhli baar school mein kya-kya hua? subah se bataaiye. | What happened the last time you were at school? Tell me from the morning on. | day
+@ مجھے اپنی کلاس دکھائیے۔ کون کہاں بیٹھتا ہے؟ | मुझे अपनी क्लास दिखाइए। कौन कहाँ बैठता है? | mujhe apni class dikhaaiye. kaun kahaan baithta hai? | Show me your classroom. Who sits where? | round
+@ پڑھانے کا پہلا دن کیسا تھا؟ | पढ़ाने का पहला दिन कैसा था? | padhaane ka pehla din kaisa tha? | What was your first day of teaching like? | memory
+@ کوئی بچہ جسے آپ کبھی نہیں بھولیں گی؟ | कोई बच्चा जिसे आप कभी नहीं भूलेंगी? | koi bachcha jise aap kabhi nahin bhoolengi? | Is there a child you'll never forget? | memory
+# work_tailor | work | 4 | A tailor's day | درزی کا دن | दर्ज़ी का दिन | darzi ka din
+@ آپ کا کام کا دن کیسے چلتا ہے، پہلے کپڑے سے آخری ٹانکے تک؟ | आपका काम का दिन कैसे चलता है, पहले कपड़े से आख़िरी टाँके तक? | aapka kaam ka din kaise chalta hai, pehle kapde se aakhiri taanke tak? | How does your working day go, from the first piece of cloth to the last stitch? | wide
+@ ناپ لیتے وقت کیا کیا پوچھتے ہیں؟ | नाप लेते वक़्त क्या-क्या पूछते हैं? | naap lete waqt kya-kya poochhte hain? | What do you ask while you take the measurements? | part
+@ ایک کرتا کاٹنے سے تیار ہونے تک کیا کیا کرتے ہیں؟ | एक कुरता काटने से तैयार होने तक क्या-क्या करते हैं? | ek kurta kaatne se taiyaar hone tak kya-kya karte hain? | What do you do to a kurta, from cutting it to finishing it? | part
+@ کپڑا کم پڑ جائے تو کیا کرتے ہیں؟ | कपड़ा कम पड़ जाए तो क्या करते हैं? | kapda kam pad jaaye to kya karte hain? | What do you do if there isn't enough cloth? | part
+@ عید یا دیوالی سے ایک دن پہلے دکان پر کیا کیا ہوا تھا؟ | ईद या दीवाली से एक दिन पहले दुकान पर क्या-क्या हुआ था? | eid ya diwali se ek din pehle dukaan par kya-kya hua tha? | What happened in the shop on the day before Eid or Diwali? | day
+@ یہ مشین اور یہ سامان کس کام آتا ہے؟ مجھے دکھائیے۔ | यह मशीन और यह सामान किस काम आता है? मुझे दिखाइए। | yeh machine aur yeh saamaan kis kaam aata hai? mujhe dikhaaiye. | What are this machine and these things for? Show me. | round
+@ آپ نے سلائی کس سے سیکھی، اور شروع میں کیا بگڑا؟ | आपने सिलाई किससे सीखी, और शुरू में क्या बिगड़ा? | aapne silaai kisse seekhi, aur shuru mein kya bigda? | Who taught you to sew, and what did you spoil at first? | memory
+@ کون سا جوڑا بنا کر آپ کو سب سے زیادہ خوشی ہوئی؟ | कौन सा जोड़ा बनाकर आपको सबसे ज़्यादा ख़ुशी हुई? | kaun sa joda banaakar aapko sabse zyaada khushi hui? | Which outfit were you happiest to have made? | memory
+# work_cook | work | 4 | A roadside cook's day | ڈھابے کے باورچی کا دن | ढाबे के बावर्ची का दिन | dhaabe ke baawarchi ka din
+@ ڈھابے پر آپ کا دن کیسے گزرتا ہے، چولہا جلانے سے برتن دھلنے تک؟ | ढाबे पर आपका दिन कैसे गुज़रता है, चूल्हा जलाने से बर्तन धुलने तक? | dhaabe par aapka din kaise guzarta hai, choolha jalaane se bartan dhulne tak? | How does your day at the dhaba go, from lighting the stove to the last washing-up? | wide
+@ صبح گاہک آنے سے پہلے کیا کیا تیار کرتے ہیں؟ | सुबह ग्राहक आने से पहले क्या-क्या तैयार करते हैं? | subah gaahak aane se pehle kya-kya taiyaar karte hain? | What do you get ready in the morning before customers come? | part
+@ ایک ساتھ دس لوگ کھانا مانگیں تو کیسے سنبھالتے ہیں؟ | एक साथ दस लोग खाना माँगें तो कैसे सँभालते हैं? | ek saath das log khaana maangein to kaise sambhaalte hain? | How do you manage when ten people order at once? | part
+@ دال میں تڑکا کیسے لگاتے ہیں؟ | दाल में तड़का कैसे लगाते हैं? | daal mein tadka kaise lagaate hain? | How do you put the sizzling spices into the daal? | part
+@ کل سب سے زیادہ کیا بکا؟ دن کیسا رہا؟ | कल सबसे ज़्यादा क्या बिका? दिन कैसा रहा? | kal sabse zyaada kya bika? din kaisa raha? | What sold most yesterday? How did the day go? | day
+@ مجھے اپنا کچن دکھائیے۔ کیا کہاں پکتا ہے؟ | मुझे अपना किचन दिखाइए। क्या कहाँ पकता है? | mujhe apna kitchen dikhaaiye. kya kahaan pakta hai? | Show me your kitchen. What is cooked where? | round
+@ کبھی ایسا ہوا کہ کھانا کم پڑ گیا؟ | कभी ऐसा हुआ कि खाना कम पड़ गया? | kabhi aisa hua ki khaana kam pad gaya? | Did the food ever run out? | memory
+@ سب سے پہلے آپ نے کیا پکانا سیکھا تھا؟ | सबसे पहले आपने क्या पकाना सीखा था? | sabse pehle aapne kya pakaana seekha tha? | What was the first thing you learned to cook? | memory
+# work_barber | work | 4 | A barber's day | نائی کا دن | नाई का दिन | naai ka din
+@ دکان پر آپ کا ایک عام دن کیسا ہوتا ہے؟ شروع سے بتائیے۔ | दुकान पर आपका एक आम दिन कैसा होता है? शुरू से बताइए। | dukaan par aapka ek aam din kaisa hota hai? shuru se bataaiye. | What is a normal day in your shop like? Tell me from the start. | wide
+@ کوئی کرسی پر بیٹھے تو سب سے پہلے کیا کرتے ہیں؟ | कोई कुर्सी पर बैठे तो सबसे पहले क्या करते हैं? | koi kursi par baithe to sabse pehle kya karte hain? | When someone sits in the chair, what do you do first? | part
+@ چھوٹا بچہ رونے لگے تو اس کے بال کیسے کاٹتے ہیں؟ | छोटा बच्चा रोने लगे तो उसके बाल कैसे काटते हैं? | chhota bachcha rone lage to uske baal kaise kaatte hain? | How do you cut a small child's hair when they start crying? | part
+@ بال کاٹتے وقت لوگ کیا کیا باتیں کرتے ہیں؟ | बाल काटते वक़्त लोग क्या-क्या बातें करते हैं? | baal kaatte waqt log kya-kya baatein karte hain? | What do people talk about while you cut their hair? | part
+@ پچھلے اتوار کو دکان پر کیا کیا ہوا؟ | पिछले इतवार को दुकान पर क्या-क्या हुआ? | pichhle itwaar ko dukaan par kya-kya hua? | What happened in the shop last Sunday? | day
+@ یہ ساری قینچیاں الگ الگ کیوں ہیں؟ مجھے دکھائیے۔ | ये सारी क़ैंचियाँ अलग-अलग क्यों हैं? मुझे दिखाइए। | ye saari qainchiyaan alag-alag kyon hain? mujhe dikhaaiye. | Why are all these scissors different? Show me. | round
+@ کبھی کسی کے بال غلط کٹ گئے؟ پھر کیا ہوا؟ | कभी किसी के बाल ग़लत कट गए? फिर क्या हुआ? | kabhi kisi ke baal ghalat kat gaye? phir kya hua? | Did a haircut ever go wrong? What happened then? | memory
+@ آپ کے سب سے پرانے گاہک کون ہیں؟ ان کے بارے میں بتائیے۔ | आपके सबसे पुराने ग्राहक कौन हैं? उनके बारे में बताइए। | aapke sabse puraane gaahak kaun hain? unke baare mein bataaiye. | Who is your oldest customer? Tell me about them. | memory
+# work_mason | work | 4 | A builder's day | راج مستری کا دن | राजमिस्त्री का दिन | raaj mistri ka din
+@ جہاں مکان بن رہا ہو، وہاں آپ کا دن کیسے گزرتا ہے؟ | जहाँ मकान बन रहा हो, वहाँ आपका दिन कैसे गुज़रता है? | jahaan makaan ban raha ho, wahaan aapka din kaise guzarta hai? | How does your day go where a house is being built? | wide
+@ دیوار سیدھی ہے یا نہیں، یہ کیسے دیکھتے ہیں؟ | दीवार सीधी है या नहीं, यह कैसे देखते हैं? | deewaar seedhi hai ya nahin, yeh kaise dekhte hain? | How do you check whether a wall is straight? | part
+@ مسالا کیسے بناتے ہیں؟ اس میں کیا کیا ڈالتے ہیں؟ | मसाला कैसे बनाते हैं? उसमें क्या-क्या डालते हैं? | masaala kaise banaate hain? usmein kya-kya daalte hain? | How do you make the mortar? What goes into it? | part
+@ دوپہر کا کھانا کہاں اور کس کے ساتھ کھاتے ہیں؟ | दोपहर का खाना कहाँ और किसके साथ खाते हैं? | dopahar ka khaana kahaan aur kiske saath khaate hain? | Where do you eat at midday, and with whom? | part
+@ کل کتنا کام ہوا؟ صبح سے شام تک بتائیے۔ | कल कितना काम हुआ? सुबह से शाम तक बताइए। | kal kitna kaam hua? subah se shaam tak bataaiye. | How much got done yesterday? Tell me from morning to evening. | day
+@ یہاں کون سا کمرہ کہاں بنے گا؟ مجھے ساتھ لے چلیے۔ | यहाँ कौन सा कमरा कहाँ बनेगा? मुझे साथ ले चलिए। | yahaan kaun sa kamra kahaan banega? mujhe saath le chaliye. | Which room will be where? Take me round with you. | round
+@ آپ کا بنایا ہوا کون سا مکان آپ کو سب سے زیادہ پسند ہے؟ | आपका बनाया हुआ कौन सा मकान आपको सबसे ज़्यादा पसंद है? | aapka banaaya hua kaun sa makaan aapko sabse zyaada pasand hai? | Which of the houses you've built do you like best? | memory
+@ کام پر کبھی کوئی ڈرانے والی بات ہوئی؟ | काम पर कभी कोई डराने वाली बात हुई? | kaam par kabhi koi daraane waali baat hui? | Did anything frightening ever happen at work? | memory
+# work_house_help | work | 4 | A day working in other people's homes | گھروں میں کام کرنے والی کا دن | घरों में काम करने वाली का दिन | gharon mein kaam karne waali ka din
+@ صبح سے شام تک آپ کن کن گھروں میں جاتی ہیں اور کیا کرتی ہیں؟ | सुबह से शाम तक आप किन-किन घरों में जाती हैं और क्या करती हैं? | subah se shaam tak aap kin-kin gharon mein jaati hain aur kya karti hain? | From morning to evening, which homes do you go to and what do you do? | wide
+@ کام پر آنے سے پہلے اپنے گھر میں کیا کیا کرتی ہیں؟ | काम पर आने से पहले अपने घर में क्या-क्या करती हैं? | kaam par aane se pehle apne ghar mein kya-kya karti hain? | What do you do in your own home before you come to work? | part
+@ کسی نئے گھر میں کام کیسے طے ہوتا ہے؟ | किसी नए घर में काम कैसे तय होता है? | kisi naye ghar mein kaam kaise tay hota hai? | How is the work agreed in a new home? | part
+@ چھٹی چاہیے ہو تو کیا کہتی ہیں؟ | छुट्टी चाहिए हो तो क्या कहती हैं? | chhutti chaahiye ho to kya kehti hain? | What do you say when you need a day off? | part
+@ کل کا دن کیسا رہا؟ پہلے گھر سے شروع کیجیے۔ | कल का दिन कैसा रहा? पहले घर से शुरू कीजिए। | kal ka din kaisa raha? pehle ghar se shuru kijiye. | How was yesterday? Start with the first home. | day
+@ جس راستے سے آپ روز آتی ہیں، وہ مجھے دکھائیے۔ | जिस रास्ते से आप रोज़ आती हैं, वह मुझे दिखाइए। | jis raaste se aap roz aati hain, wah mujhe dikhaaiye. | Show me the way you come every day. | round
+@ آپ نے یہ کام کب شروع کیا، اور پہلا گھر کیسا تھا؟ | आपने यह काम कब शुरू किया, और पहला घर कैसा था? | aapne yeh kaam kab shuru kiya, aur pehla ghar kaisa tha? | When did you start this work, and what was the first home like? | memory
+@ کسی گھر کی کوئی بات جو آپ کے دل کو لگی؟ | किसी घर की कोई बात जो आपके दिल को लगी? | kisi ghar ki koi baat jo aapke dil ko lagi? | Did something in one of the homes ever touch you, or hurt you? | memory
+# work_delivery | work | 4 | A delivery rider's day | سامان پہنچانے والے کا دن | सामान पहुँचाने वाले का दिन | saamaan pahunchaane waale ka din
+@ پہلے آرڈر سے آخری آرڈر تک، آپ کا ایک عام دن کیسا ہوتا ہے؟ | पहले ऑर्डर से आख़िरी ऑर्डर तक, आपका एक आम दिन कैसा होता है? | pehle order se aakhiri order tak, aapka ek aam din kaisa hota hai? | What is a normal day like, from the first order to the last? | wide
+@ پتا نہ ملے تو کیا کرتے ہیں؟ | पता न मिले तो क्या करते हैं? | pata na mile to kya karte hain? | What do you do when you can't find the address? | part
+@ دروازے پر پہنچ کر کیا کہتے ہیں؟ | दरवाज़े पर पहुँचकर क्या कहते हैं? | darwaaze par pahunchkar kya kehte hain? | What do you say when you get to the door? | part
+@ تیز بارش میں سامان کیسے بچاتے ہیں؟ | तेज़ बारिश में सामान कैसे बचाते हैं? | tez baarish mein saamaan kaise bachaate hain? | How do you keep things dry in heavy rain? | part
+@ کل کتنے آرڈر تھے؟ کون سا سب سے مشکل تھا؟ | कल कितने ऑर्डर थे? कौन सा सबसे मुश्किल था? | kal kitne order the? kaun sa sabse mushkil tha? | How many orders were there yesterday? Which was the hardest? | day
+@ فون پر آپ کو کیا کیا دکھائی دیتا ہے؟ مجھے بھی دکھائیے۔ | फ़ोन पर आपको क्या-क्या दिखाई देता है? मुझे भी दिखाइए। | phone par aapko kya-kya dikhaai deta hai? mujhe bhi dikhaaiye. | What do you see on your phone? Show me too. | round
+@ کبھی کسی نے دروازے پر آپ کو حیران کر دیا؟ | कभी किसी ने दरवाज़े पर आपको हैरान कर दिया? | kabhi kisi ne darwaaze par aapko hairaan kar diya? | Did anyone ever surprise you at the door? | memory
+@ اس کام سے پہلے آپ کیا کرتے تھے؟ | इस काम से पहले आप क्या करते थे? | is kaam se pehle aap kya karte the? | What did you do before this work? | memory
+# work_mechanic | work | 4 | A mechanic's day | گاڑیوں کے مستری کا دن | गाड़ियों के मिस्त्री का दिन | gaadiyon ke mistri ka din
+@ ورکشاپ میں آپ کا دن کیسے چلتا ہے، صبح سے رات تک؟ | वर्कशॉप में आपका दिन कैसे चलता है, सुबह से रात तक? | workshop mein aapka din kaise chalta hai, subah se raat tak? | How does your day in the workshop go, from morning to night? | wide
+@ گاڑی میں کیا خرابی ہے، یہ کیسے پتا کرتے ہیں؟ | गाड़ी में क्या ख़राबी है, यह कैसे पता करते हैं? | gaadi mein kya kharaabi hai, yeh kaise pata karte hain? | How do you find out what's wrong with a vehicle? | part
+@ تیل کیسے بدلتے ہیں؟ ایک ایک قدم بتائیے۔ | तेल कैसे बदलते हैं? एक-एक क़दम बताइए। | tel kaise badalte hain? ek-ek qadam bataaiye. | How do you change the oil? Tell me one step at a time. | part
+@ گاہک کو خرچہ زیادہ لگے تو اسے کیسے سمجھاتے ہیں؟ | ग्राहक को ख़र्चा ज़्यादा लगे तो उसे कैसे समझाते हैं? | gaahak ko kharcha zyaada lage to use kaise samjhaate hain? | If a customer finds the price too high, how do you explain it? | part
+@ کل کون کون سی گاڑیاں آئیں، اور ان میں کیا خراب تھا؟ | कल कौन-कौन सी गाड़ियाँ आईं, और उनमें क्या ख़राब था? | kal kaun-kaun si gaadiyaan aayin, aur unmein kya kharaab tha? | Which vehicles came in yesterday, and what was wrong with them? | day
+@ اپنے اوزار دکھائیے۔ سب سے زیادہ کون سا کام آتا ہے؟ | अपने औज़ार दिखाइए। सबसे ज़्यादा कौन सा काम आता है? | apne auzaar dikhaaiye. sabse zyaada kaun sa kaam aata hai? | Show me your tools. Which one do you use most? | round
+@ کوئی گاڑی جو کسی سے ٹھیک نہیں ہوئی، مگر آپ نے کر دی؟ | कोई गाड़ी जो किसी से ठीक नहीं हुई, मगर आपने कर दी? | koi gaadi jo kisi se theek nahin hui, magar aapne kar di? | Was there a vehicle nobody could mend, but you did? | memory
+@ آپ کے استاد کون تھے، اور وہ کیسے سکھاتے تھے؟ | आपके उस्ताद कौन थे, और वह कैसे सिखाते थे? | aapke ustaad kaun the, aur wah kaise sikhaate the? | Who taught you the trade, and how did they teach? | memory
+# work_homemaker | work | 4 | A day running a home | گھر سنبھالنے والی کا دن | घर सँभालने वाली का दिन | ghar sambhaalne waali ka din
+@ گھر میں سب سے پہلے اٹھنے سے سب کے سونے تک، آپ کا دن کیسا ہوتا ہے؟ | घर में सबसे पहले उठने से सबके सोने तक, आपका दिन कैसा होता है? | ghar mein sabse pehle uthne se sabke sone tak, aapka din kaisa hota hai? | From getting up first until everyone is asleep, what is your day like? | wide
+@ یہ کیسے طے کرتی ہیں کہ آج کیا پکے گا؟ | यह कैसे तय करती हैं कि आज क्या पकेगा? | yeh kaise tay karti hain ki aaj kya pakega? | How do you decide what will be cooked today? | part
+@ بچوں کو اسکول کے لیے کیسے تیار کرتی ہیں؟ | बच्चों को स्कूल के लिए कैसे तैयार करती हैं? | bachchon ko school ke liye kaise taiyaar karti hain? | How do you get the children ready for school? | part
+@ اچانک مہمان آ جائیں تو کیا کرتی ہیں؟ | अचानक मेहमान आ जाएँ तो क्या करती हैं? | achaanak mehmaan aa jaayein to kya karti hain? | What do you do when guests turn up without warning? | part
+@ کل دوپہر میں کیا کیا ہوا؟ | कल दोपहर में क्या-क्या हुआ? | kal dopahar mein kya-kya hua? | What happened yesterday afternoon? | day
+@ مجھے اپنا کچن دکھائیے۔ کس ڈبے میں کیا ہے؟ | मुझे अपना किचन दिखाइए। किस डिब्बे में क्या है? | mujhe apna kitchen dikhaaiye. kis dibbe mein kya hai? | Show me your kitchen. What is in which tin? | round
+@ اس گھر میں آپ کا پہلا دن کیسا تھا؟ | इस घर में आपका पहला दिन कैसा था? | is ghar mein aapka pehla din kaisa tha? | What was your first day in this house like? | memory
+@ گھر کی کوئی دعوت جو سب کو آج بھی یاد ہے؟ | घर की कोई दावत जो सबको आज भी याद है? | ghar ki koi daawat jo sabko aaj bhi yaad hai? | Is there a feast at home that everyone still remembers? | memory
+# work_vegetable_seller | work | 4 | A vegetable seller's day | سبزی والے کا دن | सब्ज़ी वाले का दिन | sabzi waale ka din
+@ منڈی جانے سے ٹھیلا خالی ہونے تک، آپ کا دن کیسے گزرتا ہے؟ | मंडी जाने से ठेला ख़ाली होने तक, आपका दिन कैसे गुज़रता है? | mandi jaane se thela khaali hone tak, aapka din kaise guzarta hai? | From going to the wholesale market to emptying the cart, how does your day go? | wide
+@ منڈی میں اچھی سبزی کیسے چنتے ہیں؟ | मंडी में अच्छी सब्ज़ी कैसे चुनते हैं? | mandi mein achhi sabzi kaise chunte hain? | How do you pick good vegetables at the wholesale market? | part
+@ گلی میں کیا آواز لگاتے ہیں؟ | गली में क्या आवाज़ लगाते हैं? | gali mein kya aawaaz lagaate hain? | What do you call out in the lanes? | part
+@ جو سبزی نہیں بکتی، اس کا کیا کرتے ہیں؟ | जो सब्ज़ी नहीं बिकती, उसका क्या करते हैं? | jo sabzi nahin bikti, uska kya karte hain? | What do you do with vegetables that don't sell? | part
+@ آج صبح منڈی میں کیا کیا ہوا؟ | आज सुबह मंडी में क्या-क्या हुआ? | aaj subah mandi mein kya-kya hua? | What happened at the wholesale market this morning? | day
+@ ٹھیلے پر کون سی سبزی کہاں رکھتے ہیں، اور کیوں؟ | ठेले पर कौन सी सब्ज़ी कहाँ रखते हैं, और क्यों? | thele par kaun si sabzi kahaan rakhte hain, aur kyon? | Which vegetable goes where on the cart, and why? | round
+@ کبھی ایسا دن آیا جب سب کچھ جلدی بک گیا؟ | कभी ऐसा दिन आया जब सब कुछ जल्दी बिक गया? | kabhi aisa din aaya jab sab kuchh jaldi bik gaya? | Was there ever a day when everything sold quickly? | memory
+@ اس محلے میں آپ پہلی بار کب آئے تھے؟ | इस मोहल्ले में आप पहली बार कब आए थे? | is mohalle mein aap pehli baar kab aaye the? | When did you first come to this neighbourhood? | memory
+# grand_workday | work | 4 | Any other work | کوئی اور کام | कोई और काम | koi aur kaam
+@ آپ کیا کام کرتے ہیں؟ ایک عام دن شروع سے آخر تک بتائیے۔ | आप क्या काम करते हैं? एक आम दिन शुरू से आख़िर तक बताइए। | aap kya kaam karte hain? ek aam din shuru se aakhir tak bataaiye. | What work do you do? Tell me about a normal day from start to finish. | wide
+@ صبح کام پر پہنچ کر سب سے پہلے کیا دیکھتے ہیں؟ | सुबह काम पर पहुँचकर सबसे पहले क्या देखते हैं? | subah kaam par pahunchkar sabse pehle kya dekhte hain? | When you arrive at work, what do you check first? | part
+@ پورے دن میں سب سے مصروف وقت کب ہوتا ہے؟ | पूरे दिन में सबसे मसरूफ़ वक़्त कब होता है? | poore din mein sabse masroof waqt kab hota hai? | When is the busiest part of the whole day? | part
+@ کون کون لوگ آپ کے ساتھ کام کرتے ہیں اور ہر ایک کی کیا ذمہ داری ہے؟ | कौन-कौन लोग आपके साथ काम करते हैं और हर एक की क्या ज़िम्मेदारी है? | kaun-kaun log aapke saath kaam karte hain aur har ek ki kya zimmedaari hai? | Who works with you and what is each person responsible for? | part
+@ کوئی مشکل مسئلہ آئے تو اسے کیسے سلجھاتے ہیں؟ | कोई मुश्किल मसला आए तो उसे कैसे सुलझाते हैं? | koi mushkil masla aaye to use kaise suljhaate hain? | When a tough problem comes up, how do you solve it? | part
+@ دن ختم ہونے پر کیا احساس رہتا ہے؟ | दिन ख़त्म होने पर क्या एहसास रहता है? | din khatm hone par kya ehsaas rehta hai? | How do you feel at the end of the day? | part
+@ کل کام پر کیا کیا ہوا؟ صبح سے بتائیے۔ | कल काम पर क्या-क्या हुआ? सुबह से बताइए। | kal kaam par kya-kya hua? subah se bataaiye. | What happened at work yesterday? Tell me from the morning on. | day
+@ جہاں آپ کام کرتے ہیں، وہ جگہ مجھے دکھائیے۔ | जहाँ आप काम करते हैं, वह जगह मुझे दिखाइए। | jahaan aap kaam karte hain, wah jagah mujhe dikhaaiye. | Show me the place where you work. | round
+@ اس کام کا کون سا دن آپ کبھی نہیں بھولیں گے؟ | इस काम का कौन सा दिन आप कभी नहीं भूलेंगे? | is kaam ka kaun sa din aap kabhi nahin bhoolenge? | Which day at this work will you never forget? | memory
 * اس کام میں سب سے زیادہ صبر کہاں لگتا ہے؟ | इस काम में सबसे ज़्यादा सब्र कहाँ लगता है? | is kaam mein sabse zyaada sabr kahaan lagta hai? | Where does this work take the most patience?
 * نئے لوگوں کو یہاں کون سی بات دیر سے سمجھ آتی ہے؟ | नए लोगों को यहाँ कौन सी बात देर से समझ आती है? | naye logon ko yahaan kaun si baat der se samajh aati hai? | What do newcomers take longest to understand here?
 # grand_neighborhood | grand_tour | 4 | Grand tour of a neighborhood | اپنے محلے کی ایک سیر | अपने मोहल्ले की एक सैर | apne mohalle ki ek sair

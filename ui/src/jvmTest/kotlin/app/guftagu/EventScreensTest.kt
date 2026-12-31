@@ -98,4 +98,14 @@ class EventScreensTest {
         open(Tape(false)); tap("Taking a city bus"); tap("Record it"); tap("Go on without a recording"); tap("Tell it back")
         ui.onNodeWithText("Start talking").assertExists()
     }
+
+    /** The other guides have no steps: a day in someone's work is a page of questions, from the whole day to its parts. */
+    @Test fun aDayInSomeonesWork() {
+        open(Tape(true)); asked = "interviews"; ui.waitForIdle()
+        ui.onNodeWithText("A day in someone's work").assertExists(); tap("A nurse's day")
+        val nurse = content.interviews.first { it.id == "work_nurse" }
+        (listOf("Before you begin") + WorkAsk.entries.map { it.label }).forEach { ui.onNodeWithText(it).assertExists() }
+        (Interviews.BEFORE + nurse.questions + Interviews.SMALLER).forEach { ui.onNodeWithText(it.en).assertExists() }
+        tap("Mark finished"); assertTrue(Events.key(nurse.id) in store.finished)
+    }
 }
