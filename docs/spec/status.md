@@ -6,12 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 4 | 15 | 8 |
-| [Phase 2](phase-2.md) | 3 | 10 | 1 |
+| [Phase 2](phase-2.md) | 4 | 9 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **26** | **60** | **20** |
+| **All** | **27** | **59** | **20** |
 
 ## What can start now
 
@@ -20,18 +20,18 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) (13 wait for it)
-1. [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) (6 wait for it)
 1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
 1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
 1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
+1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
 
 ### Writing and drawing
 
-1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (10 wait for it)
 1. [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) (4 wait for it)
+1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (3 wait for it)
 1. [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) (2 wait for it)
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
 1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
@@ -103,9 +103,8 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) | partial | content | Conditions and negation have eight items each; the rest have none for Phase 1. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | Six books with enough pictures, and eight single drawings; new words keep their page only once the helper has recorded them. |
+| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | Six books with enough pictures, and eight single drawings. |
 | [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |
-| [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) | partial | code | Finished word recordings are marked, but the shelf doesn't play them yet. |
 | [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |

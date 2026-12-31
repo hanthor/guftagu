@@ -61,6 +61,11 @@ class NewWordsTest {
         assertEquals(setOf(first.number), h.missed); assertEquals(setOf(1, 2, 3) - first.number, h.found)
     }
 
+    @Test fun onceWorkedThroughTheyAreOnTheShelf() {
+        val store = Store(null, { 20000L }) {}; val l = listOf(story(1), story(2)); store.finish(NewWords.key(l[0].id))
+        assertEquals(listOf(Shelved(l[0].toClip(), 20000L)), Shelf.all(l.map { it.toClip() }, store), "four seconds long, and only the one that was finished")
+    }
+
     @Test fun oneDrawingIsAskedByNumber() {
         val page = Together.story("kachhua").pages.single(); val h = WordHunt.of(listOf(NewWord("s", 1, WordMark(page)), NewWord("s", 2, WordMark(page, 0f, 0f))), 3)
         assertFalse(h.byPage); assertEquals("2", h.word.let { h.right(it!!) }); assertEquals(setOf(2), h.answer("2").found)
