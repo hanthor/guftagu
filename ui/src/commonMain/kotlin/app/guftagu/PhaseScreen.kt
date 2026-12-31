@@ -28,6 +28,11 @@ import androidx.compose.ui.unit.dp
         if (set.effectiveSpeakPhase < current.number) {
             Quiet(tr("Listening-only") + " · " + tr("Level %d: %s", set.effectiveSpeakPhase, tr(Phase.of(set.effectiveSpeakPhase).title)))
         }
+        // The first two levels wait for enough listening, so there Today offers the check. From the third on, someone may be ready long before their record shows it.
+        if (current.number in 3..LevelCheck.LAST && !PhaseEngine.snoozed(s, current.number + 1) && LevelCheck.possible(env.content, env.library, s, current.number)) {
+            Text(tr("Think you're ready for the next level?"), style = MaterialTheme.typography.titleMedium)
+            OutlinedButton({ open("check:${current.number}") }) { Text(tr("Take the short check")) }
+        }
         if (set.phasePinned) {
             TextButton({ s.update { it.copy(phasePinned = false) } }, contentPadding = PaddingValues(0.dp)) {
                 Text(tr("Let the app move you up automatically"))
@@ -55,7 +60,7 @@ import androidx.compose.ui.unit.dp
         }
     }
 
-    OutlinedButton({ open("placement") }, Modifier.fillMaxWidth()) { Text(tr("Check by ear (2–3 min)")) }
+    OutlinedButton({ open("placement") }, Modifier.fillMaxWidth()) { Text(tr("Check by ear")) }
 
     Phase.entries.forEach { p ->
         val here = p == current

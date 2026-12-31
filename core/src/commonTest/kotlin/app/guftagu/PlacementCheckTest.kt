@@ -5,69 +5,26 @@ import kotlin.test.*
 class PlacementCheckTest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun allFourProbesResolveBundledAssets() {
-        assertEquals(4, PlacementCheck.PROBES.size)
-        val a = PlacementCheck.PROBES[0]
-        assertEquals(ProbeKind.BOOK, a.kind)
-        assertEquals(2, PlacementCheck.bookRounds(PlacementCheck.book(content, a)).size)
-
-        for (p in PlacementCheck.PROBES.drop(1)) {
-            assertEquals(ProbeKind.CLIP, p.kind)
-            val clip = PlacementCheck.clip(content, p)
-            assertTrue(clip.questions.isNotEmpty(), "${p.id} clip ${clip.id} has no questions")
-        }
-        assertEquals("mol", PlacementCheck.clip(content, PlacementCheck.PROBES[3]).id)
-        assertTrue(PlacementCheck.clip(content, PlacementCheck.PROBES[3]).roles.size >= 2)
+    /** The levels tried for, and where it ends, when [can] says which checks are passed. */
+    private fun place(canDo: Int, can: (Int) -> Boolean): Pair<List<Int>, Int> {
+        val s = PlacementSession(canDo); val tried = mutableListOf<Int>()
+        while (true) { val level = s.current ?: break; tried += level; s.record(can(level)) }
+        return tried to s.placedPhase()
     }
 
-    @Test fun staircasePathsAndGentleBounds() {
-        // Can-do 1: fails A -> Phase 1
-        val s1 = PlacementSession(1)
-        assertEquals("probe-a", s1.current?.id)
-        assertNull(s1.record(passed = false, comfortable = false))
-        assertEquals(1, s1.placedPhase())
+    @Test fun goesUpWhileTheyPassAndDownWhileTheyDont() {
+        assertEquals(listOf(2) to 1, place(1) { false })
+        assertEquals(listOf(2, 3, 4) to 4, place(2) { true })
+        assertEquals(listOf(3, 4) to 3, place(3) { it <= 3 })
+        assertEquals(listOf(3, 2) to 2, place(3) { it <= 2 })
+        assertEquals(listOf(4, 3, 2) to 2, place(4) { it <= 2 })
+        assertEquals(listOf(5) to 5, place(6) { true }, "level 6 is never given")
+        assertEquals(listOf(5, 4, 3) to 1, place(5) { false })
+    }
 
-        // Can-do 2: passes A, B, C comfortably -> max 3 probes, Phase 4 (capped <= 5)
-        val s2 = PlacementSession(2)
-        assertEquals("probe-a", s2.current?.id)
-        assertEquals("probe-b", s2.record(true, true)?.id)
-        assertEquals("probe-c", s2.record(true, true)?.id)
-        assertNull(s2.record(true, true))
-        assertEquals(3, s2.history.size)
-        assertEquals(4, s2.placedPhase())
-
-        // Can-do 3: passes B, fails C -> borderline B places at 2, comfortable B places at 3
-        val s3Border = PlacementSession(3)
-        assertEquals("probe-b", s3Border.current?.id)
-        assertEquals("probe-c", s3Border.record(true, false)?.id)
-        assertNull(s3Border.record(false, false))
-        assertEquals(2, s3Border.placedPhase())
-
-        val s3Down = PlacementSession(3)
-        assertEquals("probe-a", s3Down.record(false, false)?.id)
-        assertNull(s3Down.record(true, true))
-        assertEquals(2, s3Down.placedPhase())
-
-        // Can-do 4: passes C, passes D comfortably -> Phase 5 (never 6)
-        val s4 = PlacementSession(4)
-        assertEquals("probe-c", s4.current?.id)
-        assertEquals("probe-d", s4.record(true, true)?.id)
-        assertNull(s4.record(true, true))
-        assertEquals(5, s4.placedPhase())
-
-        // Can-do 6: passes D comfortably -> still capped at Phase 5
-        val s6 = PlacementSession(6)
-        assertEquals("probe-d", s6.current?.id)
-        assertNull(s6.record(true, true))
-        assertEquals(5, s6.placedPhase())
-
-        // Can-do 5: fails D -> C -> fails C -> B -> passes B comfortably -> Phase 3
-        val s5 = PlacementSession(5)
-        assertEquals("probe-d", s5.current?.id)
-        assertEquals("probe-c", s5.record(false, false)?.id)
-        assertEquals("probe-b", s5.record(false, false)?.id)
-        assertNull(s5.record(true, true))
-        assertEquals(3, s5.placedPhase())
+    @Test fun someonePlacedAtALevelHasPassedTheCheckForIt() {
+        // Everyone who passes the check a level ends with, and no harder one, lands on the level after it, if three checks can reach it.
+        for (canDo in 2..6) for (able in 2..5) { val (tried, level) = place(canDo) { it <= able }; if (able in tried) assertEquals(able, level, "$canDo, $able") }
     }
 
     @Test fun applyNeverPollutesFinishedOrHeard() {

@@ -154,14 +154,13 @@ object PhaseEngine {
         val readyNow = readyForNext(content, library, store, able)
         val nextNum = (current.number + 1).coerceAtMost(6)
         val readyKey = "ready:$nextNum"
-        val snoozeKey = "snooze-phase:$nextNum"
         val today = store.day()
 
         if (record && readyNow && current.number < 6 && readyKey !in store.passed) {
             store.pass(readyKey)
         }
         val firstReadyDay = store.passed[readyKey]
-        val snoozed = store.passed[snoozeKey]?.let { today - it < SNOOZE_DAYS } == true
+        val snoozed = snoozed(store, nextNum)
         val activeDays = store.days.values.count { it.active }
         val showOffer = readyNow && current.number < 6 && !store.settings.phasePinned && !snoozed &&
             firstReadyDay != null && today > firstReadyDay && activeDays >= 2
@@ -187,6 +186,9 @@ object PhaseEngine {
         }
         return PhaseStatus(current, speak, if (showOffer) Phase.of(nextNum) else null, lines, readyNow, booksDone, watchDone, storiesDone, talksDone, clipsDone, longest)
     }
+
+    /** Whether they put off [nextPhase], or missed its check, in the last [SNOOZE_DAYS] days. */
+    fun snoozed(store: Store, nextPhase: Int) = store.passed["snooze-phase:$nextPhase"]?.let { store.day() - it < SNOOZE_DAYS } == true
 
     /** Snoozes the phase-up suggestion for [SNOOZE_DAYS] days. */
     fun snooze(store: Store, nextPhase: Int) {
