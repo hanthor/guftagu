@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 15 | 5 | 7 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
-| [Phase 4](phase-4.md) | 5 | 5 | 3 |
+| [Phase 4](phase-4.md) | 6 | 4 | 3 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **52** | **38** | **16** |
+| **All** | **53** | **37** | **16** |
 
 ## What can start now
 
