@@ -254,7 +254,7 @@ object Guide {
             val local = kind in setOf(Act.CONVERSE, Act.STORY, Act.SHOW) && k !in past &&
                 Curriculum.varietyMatch(k.substringBefore(':'), k.substringAfter(':'), set.place, content.metadata)
             val fid = k.substringAfter(':')
-            val frameBoost = if (kind == Act.REAL && (store.finished["need-frame:$fid"] ?: -1L) > (past[k] ?: -1L)) 1.2f else 0f
+            val frameBoost = if (kind == Act.REAL && (k.startsWith("form:") || (store.finished["need-frame:$fid"] ?: -1L) > (past[k] ?: -1L))) 1.2f else 0f
             Triple(k, (if (k in past) minOf(today - past.getValue(k), 60) / 60f else 0.6f) + (if (on) 0.5f else 0f) + (if (mine) 0.4f else 0f) + (if (local) 1.0f else 0f) + frameBoost + 0.2f * luck(k, today), if (on && !first) Cause.THEME else if (mine && !first) Cause.UNIT else Cause.KIND)
         }.maxByOrNull { it.second }?.let { (k, s, c) -> weigh(Item(kind, k, c), s) }
 
@@ -405,7 +405,9 @@ object Guide {
                 if (listenPhase >= 3) {
                     val byId = library.associateBy { it.id }
                     val realKeys = buildList {
-                        content.real.forms.filter { Real.here(it, byId).size >= Real.FORM }.forEach { add("form:${it.id}") }
+                        // Only forms they've tried for and missed; the rest wait in the Library.
+                        val reached = Reaches.of(store, content.real.forms.map { it.id }).map { it.form }
+                        content.real.forms.filter { it.id in reached && Real.here(it, byId).size >= Real.FORM }.forEach { add("form:${it.id}") }
                         if (spec in Curriculum.realRegister("talk", content.metadata)) content.real.talk.filter { Real.here(it, byId).size >= Real.TALK }.forEach { add("keep:${it.id}") }
                         if (listenPhase >= 4 && spec in Curriculum.realRegister("say", content.metadata)) add("sayings")
                     }
