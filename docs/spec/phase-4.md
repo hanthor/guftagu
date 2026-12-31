@@ -2,13 +2,13 @@
 
 **Where the learner starts:** follows a story after some clearing up. **Where they end:** knows a few people well, understands how their lives work from the inside, and can explain and discuss in turn.
 
-The guide gives it 500 hours, a third of the whole. Three activities fill most of it: life stories, everyday work, and things seen. All three make people the source, so the app's part is to prepare, record, organise and bring things back.
+The phase guide gives it 500 hours, a third of the whole. Three activities fill most of it: life stories, everyday work, and things seen. All three make people the source, so the app's part is to prepare, record, organise and bring things back.
 
 ### P4-01 · The story of a life
 Ask one open question and listen. Whatever they choose to tell is right.
-- Must: guides the learner through all the steps: record, listen alone, clear up, find what to ask more about, record that, listen again, sum up.
+- Must: leads the learner through all the steps: record, listen alone, clear up, find what to ask more about, record that, listen again, sum up.
 - Must: reminds them to listen, and gives ways to show it in Hindi and Urdu.
-- Must: works with a helper beside them, or with recordings sent from another phone.
+- Must: works with a guide beside them, or with recordings sent from another phone.
 - Status: built
 - Owner: code
 - Needs: P2-06
@@ -40,7 +40,7 @@ Clearing up a life story turns into a conversation that is worth keeping too.
 
 ### P4-04 · A day in someone's work
 A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and smaller parts of it.
-- Must: guides for the wide question, the small one, a particular day, being shown round, and memorable times.
+- Must: sets of questions: the wide one, the small one, a particular day, being shown round, and memorable times.
 - Must: at least twelve walks of life to begin from.
 - Status: built
 - Owner: content
@@ -57,7 +57,7 @@ A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and 
 - Owner: code
 - Needs: P4-02
 - Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt#LISTS
-- Gap: A guide with questions; lists can't be kept.
+- Gap: One set of questions; lists can't be kept.
 - Source: Phase 4 guide, lists of life
 
 ### P4-06 · Look closely, then talk it over
@@ -68,7 +68,7 @@ Sit at a tea stall and note everything. Describe it to someone, and find out wha
 - Status: partial
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt
-- Gap: Two guides; no notes in the app.
+- Gap: Two sets of questions; no notes in the app.
 - Audit: observation_and_holes_4
 - Source: Phase 4 guide, activity 3
 
@@ -84,7 +84,7 @@ Sit at a tea stall and note everything. Describe it to someone, and find out wha
 ### P4-08 · Hear myself, sentence by sentence
 Record a story, then stop at each sentence. What did I say, how would a speaker say it, and what's the difference?
 - Must: a learner marks moments in their own recording, and tells it again.
-- Must: a helper can put their own version beside a sentence.
+- Must: a guide can put their own version beside a sentence.
 - Must: what comes up often leads to P3-07.
 - Status: built
 - Owner: code
@@ -123,7 +123,7 @@ Asking, accepting, turning down, apologising, promising: how people here do thin
 - Owner: people
 - Have: app/src/main/assets/languages/ur/voices.txt, docs/recordings-to-check.md
 - Gap: About seven hours; four units have no checked recording at all.
-- Source: Phase 4 guide, applied to learners without a helper
+- Source: Phase 4 guide, applied to learners on their own
 
 ### P4-13 · Time with people, not only with the app
 - Must: a learner sees which parts of their week could be lived in the language: home, work, free time, friends, faith, media.

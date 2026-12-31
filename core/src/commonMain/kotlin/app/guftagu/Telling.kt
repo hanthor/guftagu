@@ -88,7 +88,7 @@ object Report {
         ASPECT_VECTORS(
             "vectors",
             "Verb aspect and compound verbs",
-            "Focus this week's hints on ongoing vs completed actions and helper verbs.",
+            "Focus this week's hints on ongoing vs completed actions and helping verbs.",
         ),
         POLITENESS_FLOW(
             "politeness",

@@ -51,7 +51,7 @@ import kotlin.random.Random
     var speaker by rememberSaveable {
         mutableStateOf(
             existing?.speaker
-                ?: if (source == StorySource.NURTURER) lib.profile.alias.ifBlank { "Nurturer" } else ""
+                ?: if (source == StorySource.NURTURER) lib.profile.alias.ifBlank { "Guide" } else ""
         )
     }
     var asrLang by rememberSaveable {
@@ -115,7 +115,7 @@ import kotlin.random.Random
         val draft = PrivateStory(
             id = id,
             title = title.ifBlank { if (source == StorySource.IMPORT) "Imported recording" else "Life story" },
-            speaker = speaker.ifBlank { if (source == StorySource.IMPORT) "Personal" else "Nurturer" },
+            speaker = speaker.ifBlank { if (source == StorySource.IMPORT) "Personal" else "Guide" },
             source = source,
             audioFile = audio.stagedPath,
             audioExt = audio.ext,

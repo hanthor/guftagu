@@ -85,7 +85,7 @@ class SwapScreensTest {
     }
 
     @Test fun noStepIsOpenTooEarly() {
-        open(); go("${Swaps.key(play)}:1:${EventStep.RECORD.ordinal}"); assertFalse(shows("Hide it and pass the phone")); assertTrue(shows("Your helper is you"))
+        open(); go("${Swaps.key(play)}:1:${EventStep.RECORD.ordinal}"); assertFalse(shows("Hide it and pass the phone")); assertTrue(shows("Your guide is you"))
         go("${Swaps.key(play)}:0:${EventStep.CLEAR.ordinal}"); assertFalse(shows("It's all clear now"))
     }
 }

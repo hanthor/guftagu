@@ -224,7 +224,7 @@ class NurturerScreensTest {
         ui.onNodeWithText("Practise").performClick()
         ui.onNodeWithText("Together").performScrollTo().performClick()
         ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
-        ui.onNodeWithText("Pair with a nurturer").performScrollTo().performClick()
+        ui.onNodeWithText("Pair with a guide").performScrollTo().performClick()
         ui.waitForIdle()
 
         ui.onNodeWithText("Copy pairing link").assertExists()

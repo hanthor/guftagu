@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
     val startScan = arg.endsWith(":scan")
     val lib = env.privateLibrary
     val transport = env.peerTransport
-    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Nurturer" } else "Learner"
+    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Guide" } else "Learner"
     val script = if (role == "nurturer") env.nurturerScript else if (env.settings.hindiFirst) "hi" else "ur"
     var scanTab by rememberSaveable { mutableStateOf(startScan) }
     var manualUri by rememberSaveable { mutableStateOf("") }
@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
     }
     val qrImage = remember(qrUri) { qrUri?.let { env.phone.qrBitmap(it, 512) } }
 
-    Page("Pair with a nurturer", env, bottom = {
+    Page("Pair with a guide", env, bottom = {
         if (transport.state == PeerConnectionState.CONNECTED) {
             OutlinedButton({ transport.stop() }, Modifier.fillMaxWidth()) { Text(tr("Disconnect")) }
         }

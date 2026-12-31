@@ -83,5 +83,5 @@ import androidx.compose.ui.unit.dp
         }
     }
 
-    Quiet("No app replaces real people. Practise with friends, family, or a helper whenever you can.")
+    Quiet("No app replaces real people. Practise with friends, family, or a guide whenever you can.")
 }

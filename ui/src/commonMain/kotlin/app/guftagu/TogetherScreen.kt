@@ -111,7 +111,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
                 FilterChip(tale.isNotEmpty() && !isStrip && !isBusy, { tale = Together.nextTale(s.finished) }, { Text(tr("Make up a story from pictures")) })
                 FilterChip(isStrip, { tale = "strip:" + Together.nextStrip(s.finished) }, { Text(tr("Everyday situations")) })
             } }
-        Panel { Text(tr("Your helper reads"), style = MaterialTheme.typography.titleMedium)
+        Panel { Text(tr("Your guide reads"), style = MaterialTheme.typography.titleMedium)
             val scriptChips = if (set.hindiFirst) listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman") else listOf("ur" to "اردو", "hi" to "हिन्दी", "ro" to "Roman")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 scriptChips.filter { !set.urduOnly || it.first != "ro" }.forEach { (k, l) -> FilterChip(reads == k && !audioFirst, { reads = k; audioFirst = false }, { Text(l) }) }
@@ -135,13 +135,13 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
                 Button({ open("paired:learner") }, Modifier.fillMaxWidth()) { Text(tr("Start 2-phone session")) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton({ open("pair:learner") }, Modifier.weight(1f)) { Text(tr("Pair with a nurturer")) }
+                OutlinedButton({ open("pair:learner") }, Modifier.weight(1f)) { Text(tr("Pair with a guide")) }
                 TextButton({ open("nurturer") }) { Text(tr("I'm helping someone learn")) }
             }
             OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
         }
         SmallNotesEntry(env, open)
-        Quiet("Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
+        Quiet("Put the phone between you. It takes about 10 minutes, and your guide needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }
     if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
@@ -152,8 +152,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         if (marks.isNotEmpty()) {
             val recorded = NewWords.of(env.privateLibrary.stories, session)
             Panel {
-                Quiet("Your helper says each new word in a sentence, and you'll hear them all again.")
-                val title = tr("New word from a picture story"); val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your helper") }
+                Quiet("Your guide says each new word in a sentence, and you'll hear them all again.")
+                val title = tr("New word from a picture story"); val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your guide") }
                 RecordNewWords(env, marks, reads, recorded.associate { it.newWord!!.number to it.toClip() }, wording, { wording = it }, busy = wording < 0) { n, imp ->
                     env.privateLibrary.saveStory(PrivateStory(NewWords.id(session, n), "$title · $n", speaker, StorySource.NURTURER, imp.stagedPath, imp.ext, imp.seconds, now(), reads, emptyList(), newWord = NewWord(session, n, marks[n - 1])))
                 }
@@ -165,8 +165,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         val told = Retellings.of(env.privateLibrary.stories, session)
         if (isStory && (env.storyRecorder.available || told.isNotEmpty())) Panel {
             val pages = remember(tale) { Together.story(tale).pages }
-            Quiet("Your helper tells the whole story three times, as something that happened. Then it's your turn.")
-            val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your helper") }
+            Quiet("Your guide tells the whole story three times, as something that happened. Then it's your turn.")
+            val speaker = env.privateLibrary.profile.alias.ifBlank { tr("Your guide") }
             val name = tr(RETOLD); val names = Way.entries.associateWith { "$name · " + tr(it.label) }
             RecordRetelling(env, pages, reads, told.associate { it.retold!!.way to it.toClip() }, Way.entries.getOrNull(-wording - 1), { wording = if (it == null) 0 else -it.ordinal - 1 }, busy = wording > 0) { way, turns, imp ->
                 env.privateLibrary.saveStory(PrivateStory(Retellings.id(session, way), names.getValue(way), speaker, StorySource.NURTURER, imp.stagedPath, imp.ext, imp.seconds, now(), reads, emptyList(), retold = Retold(session, pages.first(), way, turns)))
@@ -183,7 +183,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
                     ?: tr("Session recap")
                 else -> tr("Session recap")
             }
-            val speakerName = env.privateLibrary.profile.alias.ifBlank { tr("Your helper") }
+            val speakerName = env.privateLibrary.profile.alias.ifBlank { tr("Your guide") }
             Text(tr("Save a recap to Personal recordings"), style = MaterialTheme.typography.titleMedium)
             Helper(Say.RECAP, reads, false)
             Hear(env, Say.RECAP, reads)
@@ -330,13 +330,13 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         }) {
             Icon(if (v.recording) Icons.Filled.Stop else Icons.Filled.FiberManualRecord, null, Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
-            Text(tr(if (v.recording) "Stop recording" else "Record helper"))
+            Text(tr(if (v.recording) "Stop recording" else "Record your guide"))
         }
         if (hasNote && !v.recording) {
             FilledTonalButton({ if (playing) v.stop() else { env.speaker.stop(); env.clips.stop(); v.play(noteKey) } }) {
                 Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text(tr(if (playing) "Stop" else "Play helper's voice"))
+                Text(tr(if (playing) "Stop" else "Play your guide's voice"))
             }
             IconButton({ v.delete(noteKey); setHasNote(false) }) {
                 Icon(Icons.Filled.Delete, tr("Delete recording"))

@@ -2,14 +2,14 @@
 
 **Where the learner starts:** talks in short, broken pieces about what is in front of them. **Where they end:** follows a simple story told in the past tense, and can tell one back.
 
-The guide gives it about 150 hours: 50 with the learner leading, 75 with the helper leading, 25 on the learner's own life. Every activity leaves a recording to hear again.
+The phase guide gives it about 150 hours: 50 with the learner leading, 75 with the guide leading, 25 on the learner's own life. Every activity leaves a recording to hear again.
 
-## 2A: the learner tells, the helper helps
+## 2A: the learner tells, the guide helps
 
 ### P2-01 · A story made from wordless pictures
 Page by page, the learner says what is happening now, however roughly, and the two of them work out how to say it.
 - Must: at least 20 wordless stories of six pictures or more, with settings a South Asian speaker knows.
-- Must: the helper gets questions to ask on each page, not a script to read.
+- Must: the guide gets questions to ask on each page, not a script to read.
 - Must: new words are kept as the pair goes, with the page they came from.
 - Status: built
 - Owner: content
@@ -19,8 +19,8 @@ Page by page, the learner says what is happening now, however roughly, and the t
 - Source: Phase 2 guide, 2A
 
 ### P2-02 · The same story in the past, three times
-When the book is finished the helper records it: in detail page by page, then flowing with the pictures, then from memory.
-- Must: a helper records all three on one phone or two: the first two with the pictures in front of them, the third with the pictures put away.
+When the book is finished the guide records it: in detail page by page, then flowing with the pictures, then from memory.
+- Must: a guide records all three on one phone or two: the first two with the pictures in front of them, the third with the pictures put away.
 - Must: the recordings join the learner's shelf, tied to the story's pictures.
 - Must: the learner then tells it back.
 - Status: built
@@ -31,7 +31,7 @@ When the book is finished the helper records it: in detail page by page, then fl
 - Source: Phase 2 guide, 2A, end of the book
 
 ### P2-03 · New words, numbered, to hear again
-- Must: at the end of a session the helper records each new word in a sentence that shows its meaning.
+- Must: at the end of a session the guide records each new word in a sentence that shows its meaning.
 - Must: the learner listens and points at the page each belongs to.
 - Must: these recordings join the shelf.
 - Status: built
@@ -42,7 +42,7 @@ When the book is finished the helper records it: in detail page by page, then fl
 
 ### P2-04 · Small talk to begin
 Each meeting opens with a few minutes in which each learns one new thing about the other.
-- Must: a helper session opens with a question that hasn't been used before.
+- Must: a guide session opens with a question that hasn't been used before.
 - Must: the learner can note the answer in a few words or a drawing, and is asked about it later.
 - Status: built
 - Owner: code
@@ -56,16 +56,16 @@ Each meeting opens with a few minutes in which each learns one new thing about t
 - Status: partial
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Life.kt#object Life, core/src/commonMain/kotlin/app/guftagu/Telling.kt
-- Gap: Three stories are kept every three months; helper sessions end with a list of words only.
+- Gap: Three stories are kept every three months; guide sessions end with a list of words only.
 - Source: Phase 2 guide, 2A, debrief
 
-## 2B: the helper tells, the learner clears it up
+## 2B: the guide tells, the learner clears it up
 
 ### P2-06 · Clearing up a recording together
 The most used activity from here to the end. Play a little, stop where it isn't clear, talk until it is, go on.
 - Must: stop, go back a phrase, and mark what isn't clear, with one tap each.
 - Must: the learner keeps the talk about each word: the word, the sentence, the word again.
-- Must: works with a helper beside the learner, on another phone, or alone with the text as a last resort.
+- Must: works with a guide beside the learner, on another phone, or alone with the text as a last resort.
 - Status: built
 - Owner: code
 - Have: ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt, ui/src/commonMain/kotlin/app/guftagu/ClipScreen.kt
@@ -73,7 +73,7 @@ The most used activity from here to the end. Play a little, stop where it isn't 
 - Source: Phase 2 guide, 2B
 
 ### P2-07 · Hear the story first, then see it
-- Must: the helper tells a picture story the learner hasn't seen, first page by page in the present, later whole and in the past.
+- Must: the guide tells a picture story the learner hasn't seen, first page by page in the present, later whole and in the past.
 - Must: the learner points at the picture each part belongs to, then tells it.
 - Status: partial
 - Owner: code
@@ -103,7 +103,7 @@ Making tea, packing a bag, a morning: a chain of steps to do, then to say, then 
 - Audit: procedural_routines
 - Source: Phase 2 guide, picture sequences and acting out
 
-### P2-10 · Role-plays with a helper
+### P2-10 · Role-plays with a guide
 - Must: at least ten situations from daily life, each in two parts that can be swapped.
 - Must: prompts say what each person wants, never the words to say.
 - Status: built
@@ -124,9 +124,9 @@ Making tea, packing a bag, a morning: a chain of steps to do, then to say, then 
 ## 2C: the learner's own life
 
 ### P2-12 · My story, in drawings
-The learner tells something from their life with simple drawings. The helper tells it back in the past tense, and that recording is kept.
+The learner tells something from their life with simple drawings. The guide tells it back in the past tense, and that recording is kept.
 - Must: draw while telling, prepared frames, or one map of a place where it all happened.
-- Must: the helper's retelling is kept with the drawings.
+- Must: the guide's retelling is kept with the drawings.
 - Status: built
 - Owner: code
 - Have: app/src/main/assets/languages/ur/life_prompts.txt, core/src/commonMain/kotlin/app/guftagu/Sketches.kt, ui/src/commonMain/kotlin/app/guftagu/SketchScreen.kt
@@ -134,13 +134,13 @@ The learner tells something from their life with simple drawings. The helper tel
 - Audit: personal_sketches_2c
 - Source: Phase 2 guide, 2C
 
-### P2-13 · The helper's story too
-- Must: the helper can draw and tell in the same way, and the learner tells it back.
+### P2-13 · The guide's story too
+- Must: the guide can draw and tell in the same way, and the learner tells it back.
 - Status: partial
 - Owner: code
 - Needs: P2-12
 - Have: ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt
-- Gap: A helper can record a story, without drawings, and nothing asks the learner to tell it back.
+- Gap: A guide can record a story, without drawings, and nothing asks the learner to tell it back.
 - Source: Phase 2 guide, 2C
 
 ### P2-14 · How listeners listen

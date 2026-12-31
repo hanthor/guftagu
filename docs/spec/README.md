@@ -1,6 +1,6 @@
 # The specification
 
-What Guftagu has to do to take someone from knowing no Hindi or Urdu to living in it. It turns the six guides of the Growing Participator approach into requirements for an app, joined with the listening-first rules in [approaches.md](../approaches.md).
+What Guftagu has to do to take someone from knowing no Hindi or Urdu to living in it. It turns the six phase guides of the Growing Participator approach into requirements for an app, joined with the listening-first rules in [approaches.md](../approaches.md).
 
 | | From | To |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ What Guftagu has to do to take someone from knowing no Hindi or Urdu to living i
 
 ## When is it finished?
 
-When every entry is built. Then a learner with a helper, or alone, has something to do at every step from the first meeting to the last, in Hindi, Urdu or between them, and the content is there to fill it. Hours are counted separately in [goals.md](../goals.md), and no learner ever sees them.
+When every entry is built. Then a learner with a guide, or alone, has something to do at every step from the first meeting to the last, in Hindi, Urdu or between them, and the content is there to fill it. Hours are counted separately in [goals.md](../goals.md), and no learner ever sees them.
 
 Three kinds of work get us there, and they don't hold each other up:
 
@@ -61,8 +61,8 @@ A line or two on what happens and why.
 
 An id is never used again for something else, even if its entry goes.
 
-## Our words, not the guides'
+## Our words, not the phase guides'
 
-This repository is public, and the guides belong to their authors. Everything here is in our own words, and *Source* says where in the guides an idea comes from. Don't copy their text, tables or drawings into this repository, and draw our own situations rather than tracing theirs.
+This repository is public, and the phase guides belong to their authors. Everything here is in our own words, and *Source* says where in the guides an idea comes from. Don't copy their text, tables or drawings into this repository, and draw our own situations rather than tracing theirs.
 
-The guides are by Greg Thomson and Angela Thomson, and are [published by the authors](https://growingparticipatorapproach.wordpress.com/six-phase-programme/).
+The phase guides are by Greg Thomson and Angela Thomson, and are [published by the authors](https://growingparticipatorapproach.wordpress.com/six-phase-programme/).

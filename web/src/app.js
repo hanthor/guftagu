@@ -194,7 +194,7 @@ const card = (to, title, sub, pic) => h('a', { class: 'card' + (pic ? ' pic' : '
 /** What to use today's words in, a different one each day. */
 function use() {
   const due = web.mine.due(); if (due) return h('a', { class: 'card pic', href: `/tell?again=${due.id}` }, picture('speaking'), h('span', {}, h('b', {}, tr('Say it again')), h('span', { class: 'quiet' }, due.gist)))
-  const ways = [['/tell', k('Tell me about your day'), k('Talk for a minute or two, listen back, and get help from any AI assistant if you like.'), 'speaking'], ['/talks', k('Conversations'), k('You take one side'), 'talks'], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself'), 'voices'], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear'), 'calls'], ['/together', k('Practise with someone'), k('Share one screen with a helper'), 'friends']]
+  const ways = [['/tell', k('Tell me about your day'), k('Talk for a minute or two, listen back, and get help from any AI assistant if you like.'), 'speaking'], ['/talks', k('Conversations'), k('You take one side'), 'talks'], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself'), 'voices'], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear'), 'calls'], ['/together', k('Practise with someone'), k('Share one screen with a guide'), 'friends']]
   return card(...ways[today() % ways.length])
 }
 function home() {
@@ -218,7 +218,7 @@ function home() {
       h('h2', {}, tr('Use it')), use(), recordingsCard(),
       offers(), more.length > 0 && [h('h2', {}, tr('Next for you')), list(more)]],
     quiet('Want more? Take something in from the Library, or try it in Practise.'),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Reminders, and stories sent straight from a helper\'s phone. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Reminders, and stories sent straight from a guide\'s phone. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
 
@@ -268,7 +268,7 @@ const PARTS = {
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/refresh', k('The big review'), k("Everything you've met so far, by ear")], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a helper, and how they'd say it")],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a guide')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your guide'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a guide, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places, things and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
@@ -878,7 +878,7 @@ function smallTalk(top, byEar, listenOnly, speakLine, done) {
     const draw = async () => { const mod = await import(A.sketches).catch(() => null); if (mod && !board && note.isConnected) { board = drawingBoard(mod); put() } }
     // The drawing is a part of the page itself, so that a wide screen has it beside the rest.
     const put = () => page({ ...top, bottom: again ? button(tr('Next'), next, 'main') : [button(tr('Another question'), other, 'edge'), button(tr('Next'), next, 'main')] },
-      h('section', { class: 'panel soft' }, h('h3', {}, tr('For the helper')), helper), learner,
+      h('section', { class: 'panel soft' }, h('h3', {}, tr('For the guide')), helper), learner,
       again ? mine : h('section', { class: 'panel' }, h('h3', {}, tr('What did you learn about them?')), note, !board && button(tr('Draw it'), draw, 'edge'), quiet("You'll be asked about it another day. It stays on this device only, and out of every backup.")),
       board && board.canvas, board && h('div', { class: 'row' }, button(tr('Undo'), board.undo, 'edge'), button(tr('Clear'), board.clear, 'edge')))
     put()
@@ -889,7 +889,7 @@ function smallTalk(top, byEar, listenOnly, speakLine, done) {
 function smallNotes() {
   const all = web.smallAll()
   page({ title: tr("What you've learned about people"), back: '/together' }, quiet('These notes stay on this device only, and out of every backup.'),
-    !all.length && quiet('No notes yet. Each meeting with a helper opens with a question.'),
+    !all.length && quiet('No notes yet. Each meeting with a guide opens with a question.'),
     all.map(l => { let sure = false
       return h('section', { class: 'panel' }, l.line && scripts(l.line), noted(l), h('button', { type: 'button', class: 'plain', onclick: e => { if (sure) { web.smallForget(l.id); smallNotes() } else { sure = true; e.currentTarget.textContent = tr('Tap again to remove it') } } }, tr('Remove'))) }))
 }
@@ -947,10 +947,10 @@ async function together() {
     // Talking about a picture asks for a few words to begin with.
     const crowd = h('input', { type: 'checkbox', checked: busy, onchange: e => { busy = e.target.checked; if (busy) none = zero.checked = false } })
     page(top,
-      h('p', {}, tr('Share one screen with a helper who speaks the language.')),
+      h('p', {}, tr('Share one screen with a guide who speaks the language.')),
       mute() || sends(),
       h('section', { class: 'panel' },
-        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
+        h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every prompt for the guide aloud and hide the text.')))),
         h('label', { class: 'tick' }, zero, h('span', {}, h('b', {}, tr('Starting from zero')))),
         h('label', { class: 'tick' }, crowd, h('span', {}, h('b', {}, tr('Talk about a busy picture')), h('br'), h('span', { class: 'quiet' }, tr('One crowded picture, from “where is…” to “why…”')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
@@ -981,7 +981,7 @@ async function together() {
     function show() {
       const s = queue[0], done = total - queue.length, tries = s.tries, helper = tries?.helper() || s.helper, learner = tries?.learner() || s.learner, hideText = byEar && !reveal && voice.can()
       const helperBox = h('section', { class: 'panel soft' },
-        h('h3', {}, tr('For the helper')),
+        h('h3', {}, tr('For the guide')),
         !hideText && scripts(helper),
         h('div', { class: 'row' },
           button(tr('Hear it again'), () => speakLine(helper), 'tonal', 'play'),
@@ -1150,7 +1150,7 @@ async function pointSession(id) {
     }
     const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur'
     page({ ...top, progress: 100 * run.progress() },
-      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a guide'), helper, () => { helper = true; voice.stop(); show() })),
       h('h2', {}, tr(s.naming ? 'Listen, then tap this picture' : 'Which one is it?')),
       helper && h('div', { class: 'panel' }, quiet('Say this aloud, then let them tap the picture.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script])),
       mute ? scripts(s.say, { en: !web.settings().only }) : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
@@ -1175,7 +1175,7 @@ async function yesNo() {
     }
     const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', words = () => scripts(s.say, { en: !web.settings().only }), answer = yes => to(() => { run.answer(yes); show() })
     page({ ...top, progress: 100 * run.progress(), bottom: s.telling ? button(tr('Next'), () => to(() => { run.goOn(); show() }), 'main') : h('div', { class: 'either' }, button(tr('No'), () => answer(false), 'main'), button(tr('Yes'), () => answer(true), 'main')) },
-      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a guide'), helper, () => { helper = true; voice.stop(); show() })),
       h('img', { src: PICS[s.pic], alt: tr('Picture %d', 1), class: 'leaf wide' }),
       h('h2', {}, tr(s.telling ? 'Not quite. This is how it is:' : 'Is that true?')),
       helper ? h('div', { class: 'panel' }, quiet(s.telling ? 'Tell them how it is.' : 'Say this aloud. They answer, and you tap what they said.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script]))
@@ -1352,7 +1352,7 @@ async function putSession(id) {
       return page({ ...top, progress: 100, bottom: link(tr('Put it there'), '/put', 'main') }, h('h2', {}, tr('You found %d of %d by ear', run.known(), run.count)), quiet('Everything is in its place.'), quiet('Tap a picture to hear it again.'),
         board(now.map(n => n.place), at, null, id => speak(now.find(n => n.place === id).line)), box)
     }
-    const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', who = h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() }))
+    const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', who = h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a guide'), helper, () => { helper = true; voice.stop(); show() }))
     if (helper) return page({ ...top, progress: 100 * run.progress() }, who,
       !begun && h('div', { class: 'panel' }, h('h3', {}, tr('Have ready')), h('p', {}, run.needs), quiet('Use real things. Only you look at the screen: it shows how it should be.')),
       h('div', { class: 'panel' }, s.part === 'LOOK' ? quiet('Put it there yourself, and say this.') : s.part === 'WHERE' ? quiet('Say this. They point to the place.') : quiet('Say this. They put it there.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script])),
@@ -1402,7 +1402,7 @@ async function siSession(id) {
     next.disabled = picked == null
     const modes = h('div', { class: 'row' },
       chip(tr('Solo'), !helperMode, () => { helperMode = false; show(at) }),
-      chip(tr('With a helper'), helperMode, () => { helperMode = true; voice.stop(); show(at) }))
+      chip(tr('With a guide'), helperMode, () => { helperMode = true; voice.stop(); show(at) }))
     const controls = helperMode
       ? h('div', { class: 'panel' },
           quiet('Say this aloud, then let them tap the picture.'),
@@ -1501,11 +1501,11 @@ function partner() {
       h('summary', {}, tr('Choose a game')),
       h('div', { class: 'row' }, games.map(g => chip(g.title, game === g.wire, () => { game = g.wire; round = 0; picks = new Map(); revealed = false; render() }))),
       h('div', { class: 'row' },
-        chip(tr('One helper'), !symmetric, () => { symmetric = false; role = 'learner'; picks = new Map(); revealed = false; render() }),
+        chip(tr('One guide'), !symmetric, () => { symmetric = false; role = 'learner'; picks = new Map(); revealed = false; render() }),
         chip(tr('Two-way (50/50)'), symmetric, () => { symmetric = true; role = 'peerA'; picks = new Map(); revealed = false; render() })),
       h('div', { class: 'row' },
         chip(symmetric ? tr('Side A') : tr("Learner's half"), role === 'learner' || role === 'peerA', () => { role = symmetric ? 'peerA' : 'learner'; picks = new Map(); revealed = false; render() }),
-        chip(symmetric ? tr('Side B') : tr("Helper's half"), role === 'helper' || role === 'peerB', () => { role = symmetric ? 'peerB' : 'helper'; picks = new Map(); revealed = false; render() })),
+        chip(symmetric ? tr('Side B') : tr("Guide's half"), role === 'helper' || role === 'peerB', () => { role = symmetric ? 'peerB' : 'helper'; picks = new Map(); revealed = false; render() })),
       h('div', { class: 'row' },
         chip('हिन्दी', script === 'hi', () => { script = 'hi'; render() }, 'hi'),
         chip('اردو', script === 'ur', () => { script = 'ur'; render() }, 'ur'),
@@ -1579,7 +1579,7 @@ async function silentList() {
   const all = web.silentVideos()
   const only = web.settings().only
   page({ title: tr('Wordless shorts to narrate'), back: '/library/videos' },
-    quiet('Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a helper or recorded for yourself.'),
+    quiet('Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a guide or recorded for yourself.'),
     h('ul', { class: 'list' }, all.map(v => h('li', {}, h('a', { class: 'card', href: `/silent/${v.id}` },
       h('b', {}, v.title), h('span', { class: 'quiet' }, h('bdi', { dir: 'ltr' }, only ? v.length : `${v.length} · ${v.credit}`)), v.done && h('span', { class: 'fit' }, tr('Finished')))))))
 }
@@ -2607,7 +2607,7 @@ async function interviewsList() {
     [k('Observation & gaps'), all.filter(g => g.kind === 'observe')],
   ]
   page({ title: tr('Interviews & walk-of-life tours'), back: '/' },
-    quiet('Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language.'),
+    quiet('Choose what to hear about from someone who speaks the language: real routines, memories or everyday places.'),
     groups.filter(([, list]) => list.length > 0).flatMap(([heading, list]) => [
       h('h2', {}, tr(heading)),
       list[0].kind === 'work' && quiet('Pick someone whose work you often see. First ask about the whole day, then about smaller and smaller parts of it.'),
@@ -2666,10 +2666,10 @@ async function rolePlay(id) {
     const helperCard = secret => h('section', { class: 'panel soft', 'data-card': 'helper' }, secret && theirs(words.secret, 'p', 'quiet'), theirs(s.helper.whoLine, 'h2'), s.helper.card.map(c => theirs(c)))
     const flip = who => () => { again = again === who ? '' : who; draw() }
     const body = {
-      CHOOSE: () => [h('h2', {}, tr('The helper reads')), h('div', { class: 'row' }, chip('हिन्दी', script === 'hi', () => { script = 'hi'; draw() }, 'hi'), chip('اردو', script === 'ur', () => { script = 'ur'; draw() }, 'ur')),
+      CHOOSE: () => [h('h2', {}, tr('Your guide reads')), h('div', { class: 'row' }, chip('हिन्दी', script === 'hi', () => { script = 'hi'; draw() }, 'hi'), chip('اردو', script === 'ur', () => { script = 'ur'; draw() }, 'ur')),
         h('h2', {}, tr('Who does the learner play first?')), s.parts.map(p => button(p.who, to(p.go), 'edge')), quiet('You swap parts afterwards.')],
       LEARNER: () => [s.last && quiet('Now the other part. Something is different this time.'), learnerCard(true)],
-      PASS: () => h('h2', {}, tr('Give the phone to your helper.')),
+      PASS: () => h('h2', {}, tr('Give the phone to your guide.')),
       HELPER: () => helperCard(true),
       TALK: () => [h('h2', {}, tr('Now talk')), quiet('Put the phone down between you. Use the words you have, and your hands.'),
         again === 'learner' && learnerCard(true), again === 'helper' && helperCard(true),

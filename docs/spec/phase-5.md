@@ -2,7 +2,7 @@
 
 **Where the learner starts:** understands people who make allowances for them. **Where they end:** understands most of what speakers say to one another, and can join in.
 
-The guide gives it another 500 hours, two thirds of them clearing up 100 to 125 hours of recordings that weren't made for learners.
+The phase guide gives it another 500 hours, two thirds of them clearing up 100 to 125 hours of recordings that weren't made for learners.
 
 ### P5-01 · Speech that wasn't meant for me
 - Must: a wide range: calls, interviews, talks, comedy, drama, news, stories, at every stop from Hindi to Urdu.
@@ -35,18 +35,18 @@ Listen through once; say what you think you understood; hear a speaker's respons
 
 ### P5-04 · Films and drama, scene by scene
 Half of a film is seen rather than said, so the learner has a lot to describe.
-- Must: a guide for working through a film or serial with someone: describe, listen, clear up, ask why.
+- Must: steps for working through a film or serial with someone: describe, listen, clear up, ask why.
 - Must: at least ten films or serials with study questions.
 - Status: partial
 - Owner: content
 - Have: app/src/main/assets/languages/ur/video-questions.txt, docs/video-study-guides.md, app/src/main/assets/languages/ur/shows.txt
-- Gap: Questions exist for a few videos; no film guide.
+- Gap: Questions exist for a few videos; no steps for a whole film.
 - Source: Phase 5 guide, using ready-made material
 
 ### P5-05 · A word recording that shrinks
 New words are kept as short conversations about them. As each gets easy it is dropped, until nothing is left.
 - Must: words play in real lines, and the learner takes out the ones that are easy.
-- Must: a helper's talk about a word can be one of the recordings.
+- Must: a guide's talk about a word can be one of the recordings.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Track.kt, ui/src/commonMain/kotlin/app/guftagu/TrackScreen.kt

@@ -34,7 +34,7 @@ test('sentences about known pictures are true or not, and a miss is put right', 
 
 test('a helper says it aloud instead, beside the picture on a laptop', async t => {
   const p = await person(t, LAPTOP); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await know(p, 'colours', 'wearing', 'sizes'); await p.goto(U + '/yesno')
-  await p.getByRole('button', { name: 'With a helper' }).click(); const words = p.getByText('Say this aloud. They answer, and you tap what they said.'); await words.waitFor()
+  await p.getByRole('button', { name: 'With a guide' }).click(); const words = p.getByText('Say this aloud. They answer, and you tap what they said.'); await words.waitFor()
   const pic = await p.locator('main > img.leaf').boundingBox(), said = await words.boundingBox(); assert.ok(said.x >= pic.x + pic.width && pic.width >= 560); await p.shot('yesno-laptop')
 })
 

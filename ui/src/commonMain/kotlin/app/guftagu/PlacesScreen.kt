@@ -109,7 +109,7 @@ private const val RING = 15f
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(!helper, { helper = false }, { Text(tr("Solo")) })
-            FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a helper")) })
+            FilterChip(helper, { helper = true; env.speaker.stop() }, { Text(tr("With a guide")) })
         }
         if (helper) {
             if (answers.isEmpty()) Panel { Text(tr("Have ready"), style = MaterialTheme.typography.titleMedium); Text(tr(board.needs)); Quiet("Use real things. Only you look at the screen: it shows how it should be.") }

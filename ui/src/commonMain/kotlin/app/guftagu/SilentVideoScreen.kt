@@ -26,7 +26,7 @@ import kotlin.random.Random
 @Composable fun SilentVideosListScreen(env: Env, open: (String) -> Unit) {
     val done = env.store.finished
     Page("Wordless shorts to narrate", env) {
-        Quiet("Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a helper or recorded for yourself.")
+        Quiet("Watch a short with no dialogue, pause at each moment, and describe what is happening — live with a guide or recorded for yourself.")
         env.content.silentVideos.forEach { v ->
             Entry(
                 v.title,

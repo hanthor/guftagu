@@ -103,7 +103,7 @@ class EventScreensTest {
     }
 
     @Test fun aPlaceTheyBothKnowCanBeDrawnAndPutOnTheirList() {
-        open(Tape(true)); asked = Familiar.PAGE; ui.waitForIdle(); tap("The park"); ui.onNodeWithText("Draw a map of it together").assertExists(); ui.onNodeWithText("Now you take your helper through it.").assertExists()
+        open(Tape(true)); asked = Familiar.PAGE; ui.waitForIdle(); tap("The park"); ui.onNodeWithText("Draw a map of it together").assertExists(); ui.onNodeWithText("Now you take your guide through it.").assertExists()
         tap("We both know this place"); asked = "${Lists.PAGE}:place"; ui.waitForIdle(); ui.onNodeWithText("The park").assertExists(); tap("Choose from places and things"); ui.onNodeWithText("We both know this place").assertExists()
     }
 

@@ -364,7 +364,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
         "ways" to Way.entries.data { w -> json("id" to w.name, "label" to tr(w.label), "how" to RetoldSay.HOW.getValue(w).data(), "blind" to (w == Way.MEMORY), "slow" to (w == Way.DETAIL), "hint" to tr(when (w) {
             Way.DETAIL -> "You know what happens. Listen to how it's said now that it's over."
             Way.FLOW -> "The same story, faster. Let it run, and look at the pictures."
-            Way.MEMORY -> "Your helper told this one without looking. Find each picture yourself as you listen."
+            Way.MEMORY -> "Your guide told this one without looking. Find each picture yourself as you listen."
         })) }, "says" to RetoldSay.let { json("title" to it.TITLE.data(), "past" to it.PAST.data(), "next" to it.NEXT.button(), "held" to it.HELD.data(), "on" to it.GO_ON.button(), "end" to it.END.button(), "done" to it.DONE.data()) })
 
     private companion object {
@@ -374,4 +374,4 @@ class WebOwn internal constructor(private val store: Store, private val content:
     }
 }
 
-private val ROUNDS = listOf("Your helper is you", "Now you're yourself")
+private val ROUNDS = listOf("Your guide is you", "Now you're yourself")
