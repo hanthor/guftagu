@@ -20,14 +20,14 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun ago(day: Long): String { val n = store.day() - day; return if (n <= 0) tr("Today") else tr("%d days ago", n.toInt()) }
 
     // ---- The recordings of other people that this browser holds.
-    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean)
+    private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean, val talk: Discussion? = null)
     private var held = emptyMap<String, Held>()
     private val has = { id: String -> id in held }
     /** The same for the rules that go by stories. They only ask which there are. */
-    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, segments = emptyList()) }
-    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart}. Call it before asking about a story, and after recording or deleting one. */
+    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, createdAt = it.made.toLong(), segments = emptyList(), discussion = it.talk) }
+    /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart, talk}. Call it before asking about a story, and after recording or deleting one. */
     fun holds(rows: Array<dynamic>) {
-        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true) }.associateBy { it.id }
+        held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true, talkOf(r.talk)) }.associateBy { it.id }
     }
     private fun Held.data(): dynamic = json("id" to id, "title" to title, "speaker" to speaker, "seconds" to seconds)
 
@@ -221,6 +221,26 @@ class WebOwn internal constructor(private val store: Store, private val content:
     /** How many lines come from [recording], and the line it was itself the answer to, or null. */
     fun askedHere(recording: String): dynamic = json("count" to store.lives.values.sumOf { t -> if (recording in t.recordings) t.more(t.from(recording)).size else 0 },
         "origin" to AskMore.origin(recording, store.lives.values, has)?.let { json("key" to it.key, "source" to source(it)) })
+
+    // ---- The talk about a recording, kept in a second one that runs while the first plays. The page keeps its marks with its sound, as {of, stories, open}.
+    private fun talkOf(d: dynamic): Discussion? = if (d == null || d.of == null) null else Discussion(d.of as String, (d.stories as Array<dynamic>).map { Inner((it.from as Double).toFloat(), (it.to as Double).toFloat(), it.name as String) }, ((d.open ?: -1.0) as Double).toFloat())
+    private fun Discussion.data(): dynamic = json("of" to of, "stories" to stories.data { json("from" to it.from, "to" to it.to, "name" to it.name) }, "open" to open)
+    private fun Discussion.shown() = stories.mapIndexed { n, s -> json("n" to n, "from" to s.from, "to" to s.to, "name" to s.name, "label" to s.name.trim().ifEmpty { tr("The story at %s", clock(s.from)) }, "long" to clock(s.seconds)) }.toTypedArray()
+    private fun row(st: PrivateStory): dynamic = json("id" to st.id, "title" to st.title, "sub" to listOfNotNull(tr("A talk about a recording"), clock(st.seconds), st.discussion!!.stories.size.let { if (it > 0) tr("Stories inside: %d", it) else null }).joinToString(" · "))
+    /** What there is to go by while the recording [id] is talked about, or null if it isn't here. */
+    fun discuss(id: String): dynamic {
+        val r = held[id] ?: return null; val t = store.lives.values.sortedBy { it.id }.find { id in it.recordings }; val unclear = t?.let { it.unclear(it.from(id)) }.orEmpty()
+        return json("it" to r.data(), "name" to tr("Talk: %s", r.title).take(80), "story" to (t?.id ?: 0), "unclear" to unclear.data { it.shown() }, "left" to unclear.count { !it.done }, "inside" to (r.talk?.shown() ?: emptyArray<Any?>()), "talks" to talks(id), "most" to Discussions.MOST, "back" to LifeTalk.PHRASE)
+    }
+    /** The talks about the recording [id], and the ids of every one that has pieces of it. */
+    fun talks(id: String): Array<Any?> = Discussions.of(stories, id).data { row(it) }
+    fun talksWith(id: String): Array<String> = Discussions.all(stories, id).map { it.id }.toTypedArray()
+    /** One talk: what it is about, its marks, and the stories in it as they are shown. */
+    fun discussed(id: String): dynamic { val r = held[id] ?: return null; val d = r.talk ?: return null
+        return json("it" to r.data(), "of" to held[d.of]?.data(), "ofTalk" to (held[d.of]?.talk != null), "talk" to d.data(), "stories" to d.shown(), "back" to LifeTalk.PHRASE, "letters" to Discussion.LETTERS) }
+    /** The marks [talk] with one thing done to them, by the app's rules: a story begins or ends [at] a second, or the [n]th is named, made longer or taken off. */
+    fun marked(talk: dynamic, act: String, at: Double, n: Int, name: String): dynamic { val d = talkOf(talk)!!; val x = at.toFloat()
+        return when (act) { "begin" -> d.begin(x); "end" -> d.end(x); "name" -> d.name(n, name); "earlier" -> d.earlier(n); "later" -> d.later(n, x); "drop" -> d.drop(n); else -> d }.data() }
 
     /** What a recording is called: a line in the script the learner reads. */
     private fun name(l: Line) = you(l).let { if (set.showUr && !set.hindiFirst) it.ur else it.hi.ifEmpty { it.ur } }

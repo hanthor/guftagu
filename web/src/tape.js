@@ -23,9 +23,10 @@ export async function tidy(all) {
 export const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`
 
 /** Starts recording, for up to [most] seconds, and calls [tick] with the seconds so far. Throws if the microphone won't start.
+ * With [room] it takes in all the room hears, the browser's own playing too, which it would otherwise take out.
  * Gives a way to stop, one to hold it for a while, and [take], which comes to the recording or to null. Leaving the page, which ends [signal], stops it too. */
-export async function record({ signal, most = Infinity, tick = () => {} }) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), off = () => stream.getTracks().forEach(t => t.stop())
+export async function record({ signal, most = Infinity, tick = () => {}, room = false }) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: room ? { echoCancellation: false, noiseSuppression: false } : true }), off = () => stream.getTracks().forEach(t => t.stop())
   if (signal.aborted) { off(); return { stop() {}, hold() {}, take: Promise.resolve(null), at: () => 0 } }
   let rec; const parts = []
   try { rec = new MediaRecorder(stream) } catch (e) { off(); throw e }

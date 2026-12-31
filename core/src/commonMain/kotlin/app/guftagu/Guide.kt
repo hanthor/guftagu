@@ -132,7 +132,7 @@ object Guide {
         listOf(
             level, lean, interests.sorted().joinToString(","), noReading, readEarly, readsHi, readsUr, place,
             library.isNotEmpty(), place.isNotEmpty() && library.any { Places.of(it.sub) == place },
-            phase, speakPhase, listenOnly, effectiveSpectrum, effectiveLearnHi, effectiveLearnUr,
+            phase, speakPhase, listenOnly, effectiveSpectrum, effectiveLearnHi, effectiveLearnUr, alone,
         ).joinToString("|")
     }
 
@@ -364,7 +364,7 @@ object Guide {
                 nextStrip?.let { add(weigh(Item(Act.STRIP, "strip:${it.id}"), if (listenPhase == 2) 2.0f else 0.7f)) }
             }
 
-            if (listenPhase in 1..4 && !cool(TOGETHER) && (listenPhase == 1 && activeDays >= 2 || listenPhase == 2 && activeDays >= 1 || listenPhase in 3..4 && activeDays >= 2)) {
+            if (!set.alone && listenPhase in 1..4 && !cool(TOGETHER) && (listenPhase == 1 && activeDays >= 2 || listenPhase == 2 && activeDays >= 1 || listenPhase in 3..4 && activeDays >= 2)) {
                 add(weigh(Item(Act.TOGETHER, TOGETHER), when (listenPhase) { 1 -> 1.9f; 2 -> 1.5f; else -> 0.8f }))
             }
 

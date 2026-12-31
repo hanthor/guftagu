@@ -12,6 +12,8 @@ Add a mode in which the app leads a learner and a native speaker beside them (a 
 
 **Against leaving out object games and command drills.** [Learning from people](learning-from-people.md) left them out because the learner it describes already talks, and they are too easy for that learner. That still holds there: Today and the course don't push this mode on them. It is for a learner who can't yet: Today offers it at the first two levels, and it is never assigned. We add no silent period as a rule: the learner needn't speak in stage 1, and may.
 
+**For somebody with nobody to practise with,** this mode is not put forward at all. They say so on its first page, in the opening questions or in the web version's settings, and Today then leaves it out. A page called "Learning on your own" shows what stands in for a guide at each level ([`alone.txt`](../core/src/texts/alone.txt)), and from level 3 Today has one idea a week for finding people, guide or not.
+
 ## The stages
 
 The plan has four stages.

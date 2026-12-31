@@ -181,6 +181,7 @@ fun help(s: Stop) = when (s) {
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true; plays++ }
                 AskHere(env, clip, open)
+                TalkAbout(env, clip.id, open)
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }
@@ -371,20 +372,7 @@ fun help(s: Stop) = when (s) {
             FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
         }
     })
-    if (confirmDelete && clip.private) AlertDialog(
-        onDismissRequest = { confirmDelete = false },
-        confirmButton = {
-            TextButton({
-                confirmDelete = false
-                p.stop()
-                env.privateLibrary.delete(clip.id)
-                env.back()
-            }) { Text(tr("Delete recording")) }
-        },
-        dismissButton = { TextButton({ confirmDelete = false }) { Text(tr("Cancel")) } },
-        title = { Text(tr("Delete recording")) },
-        text = { Text(tr("This private recording will be removed from this phone.")) },
-    )
+    if (confirmDelete && clip.private) DeleteRecording(env, clip.id, { confirmDelete = false }) { env.back() }
 }
 
 /** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */

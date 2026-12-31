@@ -43,6 +43,7 @@ internal val Env.gathers get() = storyRecorder.available || phone.canImportAudio
     NewWords.sets(stories).forEach { NewWordsEntry(env, it, open) }
     Retellings.sets(stories).forEach { RetoldEntry(env, it, open) }
     env.privateLibrary.clips.filterNot { NewWords.mine(it.id) || Retellings.mine(it.id) }.forEach { c ->
+        env.privateLibrary.story(c.id)?.takeIf { it.discussion != null }?.let { DiscussedEntry(env, it, open); return@forEach }
         Entry(c.title, null, c.sub, "clip:${c.id}" in env.store.finished, Pic(env, "voices")) { open("clip:${c.id}") }
     }
 }

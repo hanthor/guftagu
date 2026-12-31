@@ -54,7 +54,7 @@ data class MeetingIdea(val id: String, val where: Set<Living>, val todo: Line, v
 
 /**
  * Ways to meet people beyond the helper, a few at a time, that suit where the learner lives.
- * Which have been tried is in [Store.begun]. That says nothing about anyone, so it goes along in a backup.
+ * Which have been tried is in [Store.begun], and which came up lately in [Store.passed]. That says nothing about anyone, so it goes along in a backup.
  */
 object Meeting {
     /** The page with the ideas and the people met. */
@@ -69,10 +69,23 @@ object Meeting {
     private const val TRIED = "meet:"
 
     fun tried(id: String, store: Store) = TRIED + id in store.begun
-    fun attempt(id: String, store: Store) = store.begin(TRIED + id)
+    fun attempt(id: String, store: Store) { store.begin(TRIED + id); store.pass(TRIED + id) }
+    /** Leaves the idea [id], or the question of where they live if it's null, for another time. */
+    fun later(id: String?, store: Store) = store.pass(TRIED + (id ?: "where"))
 
-    /** Every idea for someone who lives at [where], those not tried yet first, and then the others, the one tried longest ago leading. */
-    fun suited(where: Living, store: Store): List<MeetingIdea> = IDEAS.filter { where in it.where }.sortedBy { store.begun[TRIED + it.id] ?: Long.MIN_VALUE }
+    /**
+     * Every idea for someone who lives at [where], those that haven't come up yet first, and then the others, the one from longest ago leading.
+     * Who has no helper is told how to look for one, and not what to ask of one.
+     */
+    fun suited(where: Living, store: Store): List<MeetingIdea> = IDEAS.filter { where in it.where && it.id != if (store.settings.alone) "friend" else "helper" }
+        .sortedBy { maxOf(store.begun[TRIED + it.id] ?: Long.MIN_VALUE, store.passed[TRIED + it.id] ?: Long.MIN_VALUE) }
+
+    /** The level from which Today keeps suggesting ways to find people. */
+    const val FROM = 3
+    /** How many days Today is quiet about it after an idea was tried or left. */
+    const val REST = 7
+    /** Whether it's time for Today to suggest meeting somebody: about once a week, for good. */
+    fun due(store: Store) = store.settings.effectivePhase >= FROM && store.passed.none { (k, d) -> k.startsWith(TRIED) && store.day() - d < REST }
     /** Those of [all] on [turn], counted from 0: a few, then a few others, and round again. None comes twice in one turn. */
     fun <T> few(all: List<T>, turn: Int): List<T> = List(minOf(AT_ONCE, all.size)) { all[(turn * AT_ONCE + it) % all.size] }
 
@@ -81,6 +94,8 @@ object Meeting {
 
     /** The easiest first. An id is never used again for another idea. */
     val IDEAS: List<MeetingIdea> = listOf(
+        idea("helper", A, N, todo = Line("کسی بولنے والے سے پوچھیے کہ کیا وہ ہفتے میں آدھا گھنٹہ آپ کے ساتھ بیٹھ سکتے ہیں۔ کیا کرنا ہے، یہ ایپ دونوں کو بتاتی ہے۔", "किसी बोलनेवाले से पूछिए कि क्या वे हफ़्ते में आधा घंटा आपके साथ बैठ सकते हैं। क्या करना है, यह ऐप दोनों को बताता है।", "kisi bolne waale se poochhiye ke kya vo hafte mein aadha ghanta aap ke saath baith sakte hain. kya karna hai, yeh app donon ko bataati hai.", "Ask someone who speaks it to sit with you for half an hour a week. The app tells you both what to do."),
+            say = Line("کیا آپ ہفتے میں آدھا گھنٹہ میرے ساتھ بیٹھ سکتے ہیں؟ آپ کو پڑھانا نہیں ہے، بس بات کرنی ہے۔", "क्या आप हफ़्ते में आधा घंटा मेरे साथ बैठ सकते हैं? आपको पढ़ाना नहीं है, बस बात करनी है।", "kya aap hafte mein aadha ghanta mere saath baith sakte hain? aap ko parhaana nahin hai, bas baat karni hai.", "Could you sit with me for half an hour a week? You don't have to teach, only talk.")),
         idea("regular", A, todo = Line("ہر روز ایک ہی وقت پر ایک ہی دکان یا چائے والے کے پاس جائیے۔ جانے پہچانے چہرے سے لوگ خود بات کرتے ہیں۔", "हर रोज़ एक ही समय पर एक ही दुकान या चायवाले के पास जाइए। जाने-पहचाने चेहरे से लोग ख़ुद बात करते हैं।", "har roz ek hi waqt par ek hi dukaan ya chaaywaale ke paas jaaiye. jaane pehchaane chehre se log khud baat karte hain.", "Go to the same shop or tea stall at the same time each day. People talk to a face they know."),
             say = Line("ایک چائے دیجیے۔ آج کام کیسا چل رہا ہے؟", "एक चाय दीजिए। आज काम कैसा चल रहा है?", "ek chaay deejiye. aaj kaam kaisa chal raha hai?", "One tea, please. How is business today?")),
         idea("neighbour", A, N, todo = Line("کوئی پڑوسی فرصت میں نظر آئے تو سلام کیجیے اور بتائیے کہ آپ زبان سیکھ رہے ہیں۔", "कोई पड़ोसी फ़ुर्सत में नज़र आए तो नमस्ते कीजिए और बताइए कि आप भाषा सीख रहे हैं।", "koi parosi fursat mein nazar aae to salaam keejiye aur bataaiye ke aap zabaan seekh rahe hain.", "When a neighbour seems to have a moment, say hello and tell them you're learning."),

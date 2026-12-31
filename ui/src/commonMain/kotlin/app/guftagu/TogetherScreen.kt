@@ -141,6 +141,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
         }
         SmallNotesEntry(env, open)
+        if (!set.alone) NobodyButton(env, open)
         Quiet("Put the phone between you. It takes about 10 minutes, and your guide needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }

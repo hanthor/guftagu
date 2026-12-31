@@ -76,7 +76,7 @@ def old_words():
         for n, line in enumerate(read(path).split('\n'), 1):
             if not line.startswith(('//', '#')) and (ENGLISH.search(line) or LOCAL.search(line) and not OTHER.search(line)): faults.append(f'{path}:{n}: {line}')
     for path in tracked(*PAGES):
-        if path.endswith(('.md', '.txt')):
+        if path.endswith(('.md', '.txt')) and not path.endswith('/status.md'):  # Made from the others, by the daily release.
             for n, line in enumerate(read(path).split('\n'), 1):
                 words = re.sub(r'`[^`]*`|\]\([^)]*\)|^- Have: .*', '', line)
                 if ENGLISH.search(words) or LOCAL.search(words): faults.append(f'{path}:{n}: {line}')

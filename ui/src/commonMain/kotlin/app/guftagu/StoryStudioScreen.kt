@@ -126,6 +126,8 @@ import kotlin.random.Random
             linkedWords = linked,
             sent = if (isEdit) (existing?.sent ?: true) else source == StorySource.IMPORT,
             clarifications = clarifications.toList(),
+            sketch = existing?.sketch,
+            discussion = existing?.discussion,
         )
         val saved = lib.saveStory(draft)
         if (isImport) env.pendingImport = null

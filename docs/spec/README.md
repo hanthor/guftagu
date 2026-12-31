@@ -12,7 +12,7 @@ What Guftagu has to do to take someone from knowing no Hindi or Urdu to living i
 | [Phase 6](phase-6.md) | understanding most of it | growing by living it |
 | [Every phase](everywhere.md) | | rules that always hold |
 
-**[Where it stands today](status.md)** counts what is built and lists what can start now.
+**[Where it stands today](status.md)** counts what is built and lists what can start now. It is rewritten with each release, so it can be a day behind; `just spec` and `just next` are always current.
 
 ## When is it finished?
 
@@ -30,7 +30,7 @@ Three kinds of work get us there, and they don't hold each other up:
 2. **Build one.** The *Must* lines say when it is done. If one of them turns out wrong, change it here in the same pull request and say why.
 3. **Test it.** Each *Must* that code can check gets a test.
 4. **Say so.** Change its *Status*, point *Have* at the code and the test, and shorten or remove *Gap*.
-5. **Check.** `just spec-write` rewrites the status page and checks every claim. Then `just test`.
+5. **Check.** `just spec-check` checks every claim. Then `just test`. Leave `status.md` alone: the daily release rewrites it on main, and two pull requests that both change it would conflict.
 6. **Send one pull request** for that one piece, and begin again.
 
 An entry can be built in parts. Leave it *partial* and write what is still missing in *Gap*, so that whoever comes next can carry on.
@@ -57,7 +57,6 @@ A line or two on what happens and why.
 - *Check* counts the content. A piece whose count falls short can't be called built.
 - *Audit* names an activity in `ramp_audit.py`. A piece can't be missing if the audit calls it built.
 - *Needs* must exist and can't go round in a circle. A piece can start once everything it needs is at least partly there.
-- `status.md` must be up to date.
 
 An id is never used again for something else, even if its entry goes.
 

@@ -131,6 +131,8 @@ data class PrivateStory(
     val newWord: NewWord? = null,
     /** Set when this is a picture story told in the past, which has its pictures. */
     val retold: Retold? = null,
+    /** Set when this is a talk about another recording, which plays in it. */
+    val discussion: Discussion? = null,
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Guide" else "Personal" }
@@ -220,6 +222,7 @@ data class PrivateStory(
                     put("turns", Retellings.write(r.turns))
                 })
             }
+            s.discussion?.let { put("discussion", it.json()) }
             s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
@@ -298,6 +301,7 @@ data class PrivateStory(
                 sketch = sketch,
                 newWord = newWord,
                 retold = retold,
+                discussion = o["discussion"]?.jsonObject?.let(Discussion::of),
             )
         }
     }

@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 19 | 3 | 5 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 10 | 5 | 3 |
-| [Phase 4](phase-4.md) | 7 | 3 | 3 |
+| [Phase 4](phase-4.md) | 8 | 3 | 2 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **60** | **32** | **14** |
+| **All** | **61** | **32** | **13** |
 
 ## What can start now
 
@@ -62,7 +62,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 216 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
-| [P2-10](phase-2.md#p2-10--role-plays-with-a-guide) | role plays | 12 | 10 |
+| [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 13 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
@@ -89,30 +89,29 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-23 Out and about](phase-1.md#p1-23--out-and-about) | missing | code | All of it. |
 | [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling) | partial | code | A price-comparing game exists; no money, and no swapping of parts. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
-| [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Guide sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; guide sessions end with a list of words only. |
+| [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
+| [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |
 | [P2-11 Sounds and grammar that give trouble](phase-2.md#p2-11--sounds-and-grammar-that-give-trouble) | partial | code | Misses are counted in each game but don't choose what comes next. |
-| [P2-13 The guide's story too](phase-2.md#p2-13--the-guides-story-too) | partial | code | A guide can record a story, without drawings, and nothing asks the learner to tell it back. |
+| [P2-13 The helper's story too](phase-2.md#p2-13--the-helpers-story-too) | partial | code | A helper can record a story, without drawings, and nothing asks the learner to tell it back. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
-| [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a guide isn't yet asked to tell one. |
+| [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |
-| [P3-14 Films, books and news in short](phase-3.md#p3-14--films-books-and-news-in-short) | partial | code | Programmes to listen to, but nothing yet for plots or for news. |
+| [P3-14 Films, books and news in short](phase-3.md#p3-14--films-books-and-news-in-short) | partial | code | Programmes to listen to, but no guides for plots or for news. |
 | [P3-15 The same story told to a friend](phase-3.md#p3-15--the-same-story-told-to-a-friend) | missing | code | All of it. |
 | [P3-18 Not only small talk](phase-3.md#p3-18--not-only-small-talk) | missing | code | All of it. |
-| [P4-03 Recording the talk about the recording](phase-4.md#p4-03--recording-the-talk-about-the-recording) | missing | code | All of it. |
-| [P4-05 Lists that show how life is divided up](phase-4.md#p4-05--lists-that-show-how-life-is-divided-up) | partial | code | One set of questions; lists can't be kept. |
-| [P4-06 Look closely, then talk it over](phase-4.md#p4-06--look-closely-then-talk-it-over) | partial | code | Two sets of questions; no notes in the app. |
+| [P4-05 Lists that show how life is divided up](phase-4.md#p4-05--lists-that-show-how-life-is-divided-up) | partial | code | A guide with questions; lists can't be kept. |
+| [P4-06 Look closely, then talk it over](phase-4.md#p4-06--look-closely-then-talk-it-over) | partial | code | Two guides; no notes in the app. |
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |
 | [P4-10 Writing to someone](phase-4.md#p4-10--writing-to-someone) | missing | code | All of it. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
 | [P5-02 Ten steps through a recording](phase-5.md#p5-02--ten-steps-through-a-recording) | partial | code | The app goes from gist to detail to telling it back; the summary isn't answered by a person, and long recordings aren't split over days. |
-| [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene) | partial | content | Questions exist for a few videos; no steps for a whole film. |
+| [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene) | partial | content | Questions exist for a few videos; no film guide. |
 | [P5-06 What was really going on?](phase-5.md#p5-06--what-was-really-going-on) | missing | code | All of it. |
 | [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | A few sayings and couplets. |
 | [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches) | partial | content | Twelve subjects, none that asks for an argument or a talk. |
@@ -123,4 +122,4 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P6-03 A few weeks on one part of life](phase-6.md#p6-03--a-few-weeks-on-one-part-of-life) | partial | code | Two stages can be ticked off; they don't open the activities. |
 | [P6-04 Coming back after a long gap](phase-6.md#p6-04--coming-back-after-a-long-gap) | partial | code | Placement works for a newcomer; nothing meets someone who comes back. |
 | [P6-06 Making room in the week](phase-6.md#p6-06--making-room-in-the-week) | partial | content | A short list, for one person living abroad. |
-| [P6-07 Becoming someone's guide](phase-6.md#p6-07--becoming-someones-guide) | missing | code | All of it. |
+| [P6-07 Becoming someone's helper](phase-6.md#p6-07--becoming-someones-helper) | missing | code | All of it. |

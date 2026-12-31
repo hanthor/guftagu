@@ -107,6 +107,7 @@ private fun AskLine.marks(env: Env) = AskStep.entries.map { it.title to moment.s
                     TextButton({ change { it.dropUnclear(u.n) } }) { Text(tr("Remove")) }
                 } }
                 Words("Something that wasn't clear") { w -> change { it.markUnclear(note = w, from = here) } }
+                if (!t.far) TalkAbout(env, m.story, open)
                 Text(tr("Ways to ask"), style = MaterialTheme.typography.titleMedium)
                 Phrases(env, Asking.CLEARING)
             }
