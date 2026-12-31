@@ -177,6 +177,11 @@ narration (or self-recording) and an information-gap retell.
 2. **Two stalls in the bazaar (`bazaar`):** 4 food/market items with rupee prices across Stall A and Stall B; compare prices aloud to pick the cheaper stall.
 3. **At the railway station (`train`):** 3 city trains with platform numbers (1–6) and departure times; ask partner for missing platform numbers.
 
+**Three More (P1-18), made from `halves.txt` and the boards of `places.txt` by `Halves.kt`:**
+4. **What goes where (`place`):** four things in a room, a market or a town; the other side puts them there.
+5. **Draw what you hear (`draw`):** one side describes a drawing of four things, the other draws it, is told what to change, and compares. Between two paired phones the drawing travels as a `BarrierPick`.
+6. **Find the three differences (`differ`):** each side has its own picture of one board; a colour, a thing and a gap differ.
+
 **State Model:** `core/src/commonMain/kotlin/app/guftagu/Barrier.kt`
 - Deterministic seed exchanged in either Iroh `BarrierStart` or `#hash` fragment so both screens render the exact same board with zero image bytes transferred.
 - Supports both **one-way Helper/Learner** and **two-way symmetric `peerA` / `peerB`** (50/50 complementary known/missing slots).
