@@ -84,6 +84,8 @@ data class PairedSessionState(
     val endReason: String = "",
     /** The new words marked in the pictures so far. */
     val marks: List<WordMark> = emptyList(),
+    /** The small talk going on before the first step, if any. */
+    val small: PairProtocol.ControlFrame.SmallAsk? = null,
 ) {
     val step: TogetherStep? get() = together.step
     val stepIndex: Int get() = together.done
@@ -167,7 +169,7 @@ object PairedSession {
     fun apply(state: PairedSessionState, frame: PairProtocol.ControlFrame): PairedSessionState = when (frame) {
         is PairProtocol.ControlFrame.StepAdvance -> {
             if (frame.sessionId != state.sessionId || state.ended || frame.stepIndex != state.together.done) state
-            else state.copy(together = state.together.tap(frame.known), learnerTap = null)
+            else state.copy(together = state.together.tap(frame.known), learnerTap = null, small = null)
         }
         is PairProtocol.ControlFrame.LearnerTap -> {
             val curStep = state.together.step
@@ -179,6 +181,11 @@ object PairedSession {
                 frame.pictureId !in curStep.among
             ) state
             else state.copy(learnerTap = frame.pictureId)
+        }
+        is PairProtocol.ControlFrame.SmallAsk -> {
+            // Only to open with. A question this version doesn't know is left to the learner to ask.
+            if (frame.sessionId != state.sessionId || state.ended || state.stepIndex > 0) state
+            else state.copy(small = frame.takeIf { SmallTalk.question(it.ask) != null })
         }
         is PairProtocol.ControlFrame.WordMarks -> {
             // Only while a picture is being talked about. After that the helper records them, and a number must stay with its word.

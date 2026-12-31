@@ -49,6 +49,13 @@ class GuftaguApp : Application() {
     }
     // Lazy so cold start and users who never pair pay zero native-library cost.
     val privateLibrary by lazy { AndroidPrivateLibrary(this) }
+    /** What the learner notes about the people they talk to: about somebody else, so it stays out of every backup. */
+    val smallNotes by lazy {
+        val file = AtomicFile(File(noBackupFilesDir, "smalltalk.json"))
+        SmallNotes(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
+            runCatching { val out = file.startWrite(); try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) } }
+        }
+    }
     val peerTransport by lazy { IrohTransport(this, privateLibrary) }
     var peerTransportOverride: PeerTransport? = null
     val transcriber by lazy { SherpaTranscriber(this) }
@@ -109,6 +116,7 @@ class MainActivity : ComponentActivity() {
                     peerTransport = app.peerTransportOverride ?: app.peerTransport,
                     transcriber = app.transcriber,
                     storyRecorder = app.storyRecorder,
+                    smallNotes = app.smallNotes,
                 ).also { env = it }
             }
         }
