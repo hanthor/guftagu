@@ -90,6 +90,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     fun take(c: Char) { if (taps.isEmpty() && tale.isEmpty()) s.sitDown(); env.speaker.stop(); env.voiceNote.stop(); taps += c }
     fun tap(known: Boolean) = take(if (known) '1' else '0')
     CountTime(s, taps.length, 300)
+    // What was heard stays, however far they get.
+    LaunchedEffect(now.met) { s.meet(now.met) }
     LaunchedEffect(begun, taps, round, audioFirst, small) {
         if (begun && !small && audioFirst && env.speaker.available) {
             env.speaker.say(now.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
@@ -237,6 +239,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             recapError?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
         if (now.notYet.isNotEmpty()) Panel { Text(tr("To practise again"), style = MaterialTheme.typography.titleMedium); now.notYet.forEach { w -> Scripts(w, set, big = false); Listen(env, w) } }
+        if (now.met.isNotEmpty()) PictureBookEntry(env, open)
         if (now.knew.isNotEmpty()) Panel { Text(tr("You knew these"), style = MaterialTheme.typography.titleMedium); now.knew.forEach { Scripts(it, set, big = false) } }
         if (isStrip) {
             Together.STRIPS.find { it.id == stripId }?.let { st ->

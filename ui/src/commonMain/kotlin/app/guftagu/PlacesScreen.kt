@@ -88,6 +88,7 @@ private const val RING = 15f
     fun answer(a: String) { env.speaker.stop(); answers = "$answers $a".trim() }
 
     LaunchedEffect(board.id) { env.told = null }
+    LaunchedEffect(board.id, answers) { step?.let { s.meet(PictureBook.of(it, env.content)) } }
     LaunchedEffect(board.id, answers, helper) { if (step != null && !helper && env.speaker.audible) speak(step.say) }
     DisposableEffect(Unit) { onDispose { env.speaker.stop() } }
     CountTime(s, answers, 90)
