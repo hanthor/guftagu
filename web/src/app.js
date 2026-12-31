@@ -234,7 +234,7 @@ function library() {
     room('/books', k('Picture books'), 'rain', tr('The pictures tell you what the words mean')),
     room('/strips', k('Everyday scenes'), 'bazaar', tr('Four pictures to put in order')),
     room('/stories', k('Stories'), 'stories', tr('To hear and to read')),
-    room('/phrases', k('Phrases'), 'talks', tr('Each set for one kind of moment')), room('/shows', '/cinema', k('Shows and podcasts'), 'world', !online && tr('Needs the internet')),
+    room('/phrases', k('Phrases'), 'talks', tr('Each set for one kind of moment')), room('/shows', k('Shows and podcasts'), 'world', !online && tr('Needs the internet')),
     room('/recordings', k('Recordings and stories'), 'friends', tr('Yours, and only here'))]))
 }
 function videoRooms() {
