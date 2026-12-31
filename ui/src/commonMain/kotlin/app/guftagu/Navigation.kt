@@ -161,7 +161,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     "sketch" -> SketchScreen(env, arg, go)
                     "interviews" -> InterviewsListScreen(env, go)
-                    "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    Events.PAGE -> EventsScreen(env, go)
+                    Events.STEP -> Events.all(env.content).find { it.id == arg.substringBefore(':') }?.let { g -> EventStepScreen(env, g, EventStep.entries[arg.substringAfter(':', "0").toInt()], go) } ?: EventsScreen(env, go)
                     "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }

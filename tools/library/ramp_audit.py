@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (4 routine/reminisce guides), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (40 everyday events, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {

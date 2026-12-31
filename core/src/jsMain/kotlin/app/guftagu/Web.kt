@@ -133,8 +133,11 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
     fun interviews(): Array<Any?> = content.interviews.data { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
-        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished))
+        json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished), "area" to (g.area?.wire ?: ""), "lived" to store.event(g.id).lived)
     }
+    /** Where everyday events happen, which the list is divided by. */
+    fun eventAreas(): Array<Any?> = EventArea.entries.data { json("id" to it.wire, "label" to it.label) }
+    fun setLived(id: String, lived: Boolean) = store.event(id) { it.copy(lived = lived) }
     fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json(
@@ -146,7 +149,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "line" to g.line.data(),
             "done" to ("interview:${g.id}" in store.finished),
             "questions" to g.questions.data { it.data() },
-            "probes" to g.probes.data { it.data() },
+            "probes" to (if (g.area == null) g.probes else Events.BETWEEN).data { it.data() },
+            "area" to (g.area?.wire ?: ""),
+            "lived" to store.event(id).lived,
         )
     }
     fun interviewDone(id: String, note: String = "") {

@@ -7,11 +7,11 @@
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 4 | 15 | 8 |
 | [Phase 2](phase-2.md) | 3 | 10 | 1 |
-| [Phase 3](phase-3.md) | 3 | 11 | 4 |
+| [Phase 3](phase-3.md) | 4 | 10 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **26** | **60** | **20** |
+| **All** | **27** | **59** | **20** |
 
 ## What can start now
 
@@ -20,18 +20,18 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) (13 wait for it)
-1. [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) (6 wait for it)
-1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
 1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
 1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
+1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
+1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
 
 ### Writing and drawing
 
-1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (10 wait for it)
 1. [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) (4 wait for it)
+1. [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) (4 wait for it)
 1. [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) (2 wait for it)
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
 1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
@@ -66,7 +66,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
-| [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 2 | 40 |
+| [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 8 | 14 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
@@ -115,7 +115,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-13 The helper's story too](phase-2.md#p2-13--the-helpers-story-too) | partial | code | A helper can record a story, without drawings, and nothing asks the learner to tell it back. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
-| [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) | partial | code | Two guides for routines; the steps aren't followed through to a recording on the shelf. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
 | [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) | partial | code | Works with written dialogues and with an AI partner; no open version for two people. |
 | [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
