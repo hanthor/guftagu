@@ -4625,3 +4625,14 @@ Sets of phrases, each for one kind of moment. They come back in Recall. | جمل
 Type a word you heard, however you would spell it. | جو لفظ سنا ہو لکھیے، ہجے جیسے بھی ہوں۔ | जो लफ़्ज़ सुना हो लिखिए, हिज्जे जैसे भी हों।
 Listen there, come back, and talk about it here. | وہاں سنیے، واپس آئیے، اور یہاں اس پر بات کیجیے۔ | वहाँ सुनिए, वापस आइए, और यहाँ उस पर बात कीजिए।
 It opens outside Guftagu, in another tab. It isn't ours, and nobody here has checked every episode. | یہ گفتگو سے باہر، دوسرے ٹیب میں کھلتا ہے۔ یہ ہمارا نہیں ہے، اور ہم نے ہر قسط جانچی نہیں ہے۔ | यह गुफ़्तगू से बाहर, दूसरे टैब में खुलता है। यह हमारा नहीं है, और हमने हर क़िस्त जाँची नहीं है।
+Yes or no? | ہاں یا نہیں؟ | हाँ या नहीं?
+Hear a sentence about a picture you know. Is it true? | جانی پہچانی تصویر کے بارے میں ایک جملہ سنیے۔ کیا یہ سچ ہے؟ | जानी-पहचानी तस्वीर के बारे में एक वाक्य सुनिए। क्या यह सच है?
+Some sentences are true and some aren't. Only one thing is ever wrong. | کچھ جملے سچ ہیں، کچھ نہیں۔ غلطی ہمیشہ ایک ہی بات میں ہوتی ہے۔ | कुछ वाक्य सच हैं, कुछ नहीं। ग़लती हमेशा एक ही बात में होती है।
+This is about pictures you already know. Learn a few first. | یہ ان تصویروں کے بارے میں ہے جو آپ پہچانتے ہیں۔ پہلے کچھ تصویریں سیکھ لیجیے۔ | यह उन तस्वीरों के बारे में है जो आप पहचानते हैं। पहले कुछ तस्वीरें सीख लीजिए।
+Is that true? | کیا یہ سچ ہے؟ | क्या यह सच है?
+Yes | ہاں | हाँ
+No | نہیں | नहीं
+Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: | ऐसा नहीं। असल में यूँ है:
+You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
+Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
+Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
