@@ -1,6 +1,6 @@
 """Twenty stories told without a word, six pictures each. They are our own, set in places a South Asian speaker knows.
 
-What each picture has to show is in the comment beside it: that is what the two people talk about. Core's Wordless.kt has the questions.
+What each picture has to show is in the comment beside it: that is what the two people talk about. core/src/texts/sittings.txt has the questions.
 """
 from kit import *
 

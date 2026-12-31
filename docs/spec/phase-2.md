@@ -13,7 +13,7 @@ Page by page, the learner says what is happening now, however roughly, and the t
 - Must: new words are kept as the pair goes, with the page they came from.
 - Status: built
 - Owner: content
-- Have: core/src/commonMain/kotlin/app/guftagu/Wordless.kt#val STORIES, tools/art/wordless/stories.py, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#ourOwnStoriesHaveAQuestionForEachPicture, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt, core/src/commonMain/kotlin/app/guftagu/NewWords.kt#data class WordMark
+- Have: core/src/commonMain/kotlin/app/guftagu/Wordless.kt#val STORIES, core/src/texts/sittings.txt, tools/art/wordless/stories.py, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#ourOwnStoriesHaveAQuestionForEachPicture, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt, core/src/commonMain/kotlin/app/guftagu/NewWords.kt#data class WordMark
 - Check: wordless_stories >= 20
 - Audit: wordless_story_2a
 - Source: Phase 2 guide, 2A

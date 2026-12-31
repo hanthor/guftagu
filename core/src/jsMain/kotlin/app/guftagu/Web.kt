@@ -111,6 +111,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadInterviews(file: String) = content.interviews(file)
     fun hasRolePlays() = content.rolePlays.isNotEmpty()
     fun loadRolePlays(file: String) = content.rolePlays(file)
+    /** Takes in a file of core/src/texts, which has what the helper sessions or the forms need. */
+    fun hold(name: String, text: String) = holdText(name, text)
+    fun holdsIt(name: String) = holdsText(name)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()

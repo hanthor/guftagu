@@ -27,7 +27,7 @@ One session now takes in stages 1 and 2: five pictures to point at, four things 
 
 **A busy picture can also be a session of its own,** for a learner who knows a few words. There are sixteen: a market, a kitchen, a yard, a station, a park, a classroom, a wedding, a clinic, a river, a village, a street in the rain, a roadside café, a fair, rooftops, a house being moved and a street of trades. Each has eight questions. The first three ask where something is, so a finger is answer enough, and the helper taps whether the learner found it. Then come who, what and how many, and the last two ask why. For someone who only listens, the helper answers those themselves.
 
-To change or add one, draw it in [`tools/art/busy/pictures.py`](../tools/art/busy/pictures.py), run `python3 tools/art/busy/draw.py`, and write its questions in [`Busy.kt`](../core/src/commonMain/kotlin/app/guftagu/Busy.kt).
+To change or add one, draw it in [`tools/art/busy/pictures.py`](../tools/art/busy/pictures.py), run `python3 tools/art/busy/draw.py`, and write its questions in [`sittings.txt`](../core/src/texts/sittings.txt).
 
 **Stage 3 is a session of its own,** chosen at the start by a learner who knows a few words. It begins with twenty stories of our own, six pictures each and no words, set in places a South Asian speaker knows: a kite in a tree, a cow in the road, a wedding next door. Then come the pictures of six [picture books](comprehensible-input.md), five to seven pictures each, without the books' words:
 
@@ -37,7 +37,7 @@ To change or add one, draw it in [`tools/art/busy/pictures.py`](../tools/art/bus
 
 After a book, the learner can open it and hear how it tells the story. The stories take turns, and nothing is kept but the day each was told.
 
-**To change or add a story of our own,** draw it in [`tools/art/wordless/stories.py`](../tools/art/wordless/stories.py), run `python3 tools/art/wordless/draw.py`, and write a question for each picture in [`Wordless.kt`](../core/src/commonMain/kotlin/app/guftagu/Wordless.kt). Draw our own situations, never one from a published book.
+**To change or add a story of our own,** draw it in [`tools/art/wordless/stories.py`](../tools/art/wordless/stories.py), run `python3 tools/art/wordless/draw.py`, and write a question for each picture in [`sittings.txt`](../core/src/texts/sittings.txt). Draw our own situations, never one from a published book.
 
 **Eight old tales take turns with the six books.** Each has a single drawing, so the helper asks three things about it: what is happening, what happened before, and what will happen next. The learner then tells the whole story, and tells it again without the drawing. The tale itself is there to read afterwards.
 
@@ -49,7 +49,7 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **The learner is asked about the note later:** at a meeting from the next day on, then after a week, then after a month. They try to remember first, and can then look. With two phones, the helper sees the question on theirs.
 
-**The notes are about the helper, so they are private.** They stay on the learner's device and out of every backup. The questions and rules are in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt), and never use the id of one question for another.
+**The notes are about the helper, so they are private.** They stay on the learner's device and out of every backup. The questions are in [`sittings.txt`](../core/src/texts/sittings.txt) and the rules in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt). Never use the id of one question for another.
 
 ## Two sides to each step
 
