@@ -20,7 +20,7 @@ rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', '
 /** Writes a file under a name that changes with its content, so that browsers can keep it for good. */
 const A = {}
 function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).slice(0, 10)}.${ext}`; writeFileSync(join(OUT, p), data); A[key] = p; return p }
-const bundle = async (entry, define = {}) => (await build({ ...typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }, bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari15'], legalComments: 'none', define, nodePaths: [join(HERE, 'node_modules')], logLevel: 'error',
+const bundle = async (entry, define = {}) => (await build({ ...typeof entry === 'string' ? { entryPoints: [entry] } : { stdin: entry }, bundle: true, minify: true, write: false, format: 'esm', target: ['es2022', 'safari15'], legalComments: 'none', charset: 'utf8', define, nodePaths: [join(HERE, 'node_modules')], logLevel: 'error',
   plugins: [{ name: 'core', setup: b => b.onResolve({ filter: /^core$/ }, () => ({ path: A.core, external: true })) }] })).outputFiles[0].contents
 put('core', 'js', await bundle(CORE))
 const { lines, levels, phases, spectra, beats, drawings, boardDrawings, Web } = await import(join(OUT, A.core))
@@ -63,7 +63,9 @@ for (const [id, t] of texts) {
   for (let k = 0; k < pool.length && others.length < 3; k++, n += 7) { const o = pool[n % pool.length]; if (topics.get(o) !== topics.get(id) && !others.includes(o)) others.push(o) }
   writeFileSync(join(OUT, `t/${id}.txt`), t + spoken.get(id) + others.map(o => texts.get(o)).join(''))
 }
-put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); put('titles', 'txt', titles)
+put('index', 'txt', index.join('\n') + '\n'); put('all', 'txt', [...texts.values()].join('')); // A column at a time, because like packs well with like. Web.kt makes rows of it again.
+const titleRows = titles.split('\n').filter(l => l.trim() && l[0] !== '#').map(l => l.split('|').map(x => x.trim())); if (titleRows.some(r => r.length !== 5)) die('Each line of titles.txt has five parts.')
+put('titles', 'txt', titleRows[0].map((_, c) => titleRows.map(r => r[c]).join('\n')).join('\f'))
 
 // ---- The app's texts. Those that only other parts of the Android app use stay behind.
 const content = Object.fromEntries(['language', 'voices', 'common', 'readings', 'doubts', 'course', 'times', 'watch', 'metadata', 'scenes', 'topics'].map(f => [f + '.txt', asset(f + '.txt')]))
