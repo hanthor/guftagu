@@ -4946,3 +4946,54 @@ Say what you think and why. When your guide disagrees, answer that too. Go on fo
 Go slowly and leave nothing out. Where a word is missing, describe the thing, and ask for its name. Go on for ten minutes or more. | آہستہ آہستہ بتائیے اور کچھ نہ چھوڑیے۔ جہاں لفظ نہ ملے، چیز کا حال بتائیے اور اس کا نام پوچھیے۔ دس منٹ یا اس سے زیادہ بولیے۔ | धीरे-धीरे बताइए और कुछ न छोड़िए। जहाँ लफ़्ज़ न मिले, चीज़ का हाल बताइए और उसका नाम पूछिए। दस मिनट या उससे ज़्यादा बोलिए।
 Take a few minutes to get ready, but don't write it out. Then speak without stopping, and leave the questions for the end. | تیاری کے لیے چند منٹ لیجیے، پر سب کچھ لکھیے مت۔ پھر رکے بغیر بولیے، اور سوال آخر کے لیے رکھیے۔ | तैयारी के लिए कुछ मिनट लीजिए, पर सब कुछ लिखिए मत। फिर रुके बिना बोलिए, और सवाल आख़िर के लिए रखिए।
 Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on. | پانچ دس منٹ لیجیے، یا زیادہ سے زیادہ پندرہ۔ کوئی لفظ نہ آئے تو اسے دوسرے طریقے سے کہیے، یا انگریزی میں کہہ کر آگے بڑھیے۔ | पाँच-दस मिनट लीजिए, या ज़्यादा से ज़्यादा पंद्रह। कोई लफ़्ज़ न आए तो उसे दूसरे तरीक़े से कहिए, या अंग्रेज़ी में कहकर आगे बढ़िए।
+Days, the clock and the weather | دن، گھڑی اور موسم | दिन, घड़ी और मौसम
+Hear a day, a time or the weather, and find it on a calendar or a clock. | کوئی دن، وقت یا موسم سنیے، اور اسے کیلنڈر یا گھڑی پر ڈھونڈیے۔ | कोई दिन, वक़्त या मौसम सुनिए, और उसे कैलेंडर या घड़ी पर ढूँढिए।
+Listen, and tap what you hear. There's nothing to read or say. | سنیے، اور جو سنیں اسے چھوئیے۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | सुनिए, और जो सुनें उसे छुइए। न कुछ पढ़ना है, न बोलना।
+Listen, then tap this one | سنیے، پھر اسے چھوئیے | सुनिए, फिर इसे छुइए
+Say this aloud, then let them tap it. | یہ بلند آواز سے کہیے، پھر انھیں چھونے دیجیے۔ | यह ज़ोर से कहिए, फिर उन्हें छूने दीजिए।
+Tap one to hear it again. | دوبارہ سننے کے لیے کسی کو چھوئیے۔ | दोबारा सुनने के लिए किसी को छुइए।
+The date, the time and what it's like outside | تاریخ، وقت اور باہر کا موسم | तारीख़, वक़्त और बाहर का मौसम
+What's it like outside? | باہر موسم کیسا ہے؟ | बाहर मौसम कैसा है?
+You say what it's like outside. The app never asks where you are. | باہر کا موسم آپ بتاتے ہیں۔ ایپ کبھی نہیں پوچھتی کہ آپ کہاں ہیں۔ | बाहर का मौसम आप बताते हैं। ऐप कभी नहीं पूछता कि आप कहाँ हैं।
+Morning, noon and night | صبح، دوپہر، شام، رات | सुबह, दोपहर, शाम, रात
+Four times of day | دن کے چار وقت | दिन के चार वक़्त
+The days of the week | ہفتے کے دن | हफ़्ते के दिन
+Seven days, on a calendar | سات دن، کیلنڈر پر | सात दिन, कैलेंडर पर
+Yesterday, today, tomorrow | گزرا کل، آج، آنے والا کل | बीता कल, आज, आने वाला कल
+One word for two days: the rest of the sentence tells you which | دو دنوں کے لیے ایک ہی لفظ: کون سا دن ہے، یہ باقی جملہ بتاتا ہے | दो दिनों के लिए एक ही शब्द: कौन-सा दिन है, यह बाक़ी वाक्य बताता है
+What time is it? | کتنے بجے ہیں؟ | कितने बजे हैं?
+From one o'clock to twelve | ایک بجے سے بارہ بجے تک | एक बजे से बारह बजे तक
+Sun, rain, wind and fog | دھوپ، بارش، ہوا اور دھند | धूप, बारिश, हवा और धुंध
+Half past and quarter to | ساڑھے، سوا اور پونے | साढ़े, सवा और पौने
+Halves and quarters have words of their own | آدھے اور پاؤ گھنٹے کے اپنے لفظ ہیں | आधे और पाव घंटे के अपने शब्द हैं
+The months of the year | سال کے مہینے | साल के महीने
+January to December | جنوری سے دسمبر تک | जनवरी से दिसंबर तक
+Dates | تاریخیں | तारीख़ें
+This month, on a calendar | یہ مہینہ، کیلنڈر پر | यह महीना, कैलेंडर पर
+Calendar | کیلنڈر | कैलेंडर
+Seven in the morning, seven in the evening | صبح کے سات، شام کے سات | सुबह के सात, शाम के सात
+The hour, and the part of the day it's in | گھنٹہ، اور دن کا کون سا حصہ | घंटा, और दिन का कौन-सा हिस्सा
+To the minute | منٹ منٹ کا حساب | मिनट-मिनट का हिसाब
+Minutes past the hour, and minutes to it | کتنے منٹ ہوئے، اور کتنے باقی ہیں | कितने मिनट हुए, और कितने बाक़ी हैं
+Who, where, when, why? | کون، کہاں، کب، کیوں؟ | कौन, कहाँ, कब, क्यों?
+Somebody is going somewhere. Hear a question, and tap its answer. | کوئی کہیں جا رہا ہے۔ سوال سنیے، اور اس کے جواب کی تصویر دبائیے۔ | कोई कहीं जा रहा है। सवाल सुनिए, और उसके जवाब की तस्वीर दबाइए।
+Two question words to begin with, then one more at a time. | پہلے دو سوال، پھر ایک ایک کر کے اور۔ | पहले दो सवाल, फिर एक-एक करके और।
+Now you ask | اب آپ پوچھیے | अब आप पूछिए
+Six journeys, and one of them is meant. Ask until you know which. | چھ سفر ہیں، اور بات ایک ہی کی ہے۔ پوچھتے جائیے، جب تک پتا نہ چل جائے۔ | छह सफ़र हैं, और बात एक ही की है। पूछते जाइए, जब तक पता न चल जाए।
+No one question is enough. Listen to each answer, and see which pictures it leaves. | ایک سوال کافی نہیں۔ ہر جواب سنیے، اور دیکھیے کہ کون سی تصویریں بچتی ہیں۔ | एक सवाल काफ़ी नहीं। हर जवाब सुनिए, और देखिए कि कौन-सी तस्वीरें बचती हैं।
+Which picture is the answer? | جواب کس تصویر میں ہے؟ | जवाब किस तस्वीर में है?
+A question, and its answer | ایک سوال، اور اس کا جواب | एक सवाल, और उसका जवाब
+Not quite. This is the answer: | ایسا نہیں ہے۔ جواب یہ ہے: | ऐसा नहीं है। जवाब यह है:
+Say this aloud, and point at the pictures as you go. | یہ بول کر سنائیے، اور ساتھ ساتھ تصویروں پر انگلی رکھتے جائیے۔ | यह बोलकर सुनाइए, और साथ-साथ तस्वीरों पर उँगली रखते जाइए।
+Journey %d | سفر %d | सफ़र %d
+That's the one! | یہی ہے! | यही है!
+Is it this one? | کیا یہی ہے؟ | क्या यही है?
+Ask your guide | اپنے رہنما سے پوچھیے | अपने रहनुमा से पूछिए
+Which journey is it? Ask. | کون سا سفر ہے؟ پوچھیے۔ | कौन-सा सफ़र है? पूछिए।
+Your guide says whether it's the one. | آپ کے رہنما بتائیں گے کہ یہی ہے یا نہیں۔ | आपके रहनुमा बताएँगे कि यही है या नहीं।
+Your guide picks a journey and tells nobody. Ask in your own voice, and tap the picture once you're sure. Tap a question to hear how it's said. | آپ کے رہنما دل میں ایک سفر چن لیں اور کسی کو نہ بتائیں۔ آپ خود پوچھیے، اور جب یقین ہو جائے تو تصویر دبائیے۔ سوال کیسے کہتے ہیں، یہ سننے کے لیے اسے دبائیے۔ | आपके रहनुमा मन में एक सफ़र चुन लें और किसी को न बताएँ। आप ख़ुद पूछिए, और जब यक़ीन हो जाए तो तस्वीर दबाइए। सवाल कैसे कहते हैं, यह सुनने के लिए उसे दबाइए।
+Tap a question to hear it asked and answered. Once you're sure, tap the picture. | سوال دبائیے، تو سوال اور جواب دونوں سنائی دیں گے۔ جب یقین ہو جائے تو تصویر دبائیے۔ | सवाल दबाइए, तो सवाल और जवाब दोनों सुनाई देंगे। जब यक़ीन हो जाए तो तस्वीर दबाइए।
+Say the question aloud, then tap it to hear the answer. Once you're sure, tap the picture. | سوال خود بول کر پوچھیے، پھر اسے دبا کر جواب سنیے۔ جب یقین ہو جائے تو تصویر دبائیے۔ | सवाल ख़ुद बोलकर पूछिए, फिर उसे दबाकर जवाब सुनिए। जब यक़ीन हो जाए तो तस्वीर दबाइए।
+You found all %d by asking. | آپ نے پوچھ پوچھ کر سب %d ڈھونڈ لیے۔ | आपने पूछ-पूछकर सब %d ढूँढ लिए।
+Questions it took: %s | کتنے سوال لگے: %s | कितने सवाल लगे: %s
+Hear the questions again | سوال پھر سے سنیے | सवाल फिर से सुनिए

@@ -90,7 +90,10 @@ object Road {
         RoadItem("P1-18", "Arrange, draw, find what differs", "Three more games in which each of you has half", "si_near_table", "partner", "/partner", 3, helper = true, speaks = true) { of("barrier", BarrierKind.entries.filter { it.scene }.map { it.wire }) },
         RoadItem("P1-19", "Everyday situations", "Four pictures, listened to by ear before seeing the words", "chai", "strips", "/strips", 10) { of("strip:") },
         RoadItem("P1-20", "A busy picture", "A teacher, a friend or a relative beside you, and the app between you", "city", TOGETHER, "/together", 3, helper = true) { of("$TOGETHER:${Busy.KIND}:") },
+        RoadItem("P1-21", "Who, where, when, why?", "Somebody is going somewhere. Hear a question, and tap its answer.", "school", Questions.KEY, "/questions", 2) { days(Questions.KEY) },
         sets("P1-21", "Who, where, when, what?", "Match everyday questions to the right scene", "si_near_table", 1, listOf("question_words")),
+        RoadItem("P1-21", "Now you ask", "Six journeys, and one of them is meant. Ask until you know which.", "on_foot", Questions.GAME, "/youask", 2) { days(Questions.GAME) },
+        RoadItem("P1-22", "Days, the clock and the weather", "Hear a day, a time or the weather, and find it on a calendar or a clock.", "clock", When.KIND, "/when", 5) { of("${When.KIND}:") },
         RoadItem("P1-23", "Find the way", "Turn right, go past the bank: drive a car where the voice says.", "crossing", TownMap.KIND, "/way", 3) { of("way:") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
 

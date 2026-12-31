@@ -57,6 +57,9 @@ private object LiveCopy {
     val SETUP_GUIDE = Line("دونوں فون جڑنے کے بعد نیچے والا بٹن دبا کر سیشن شروع کریں۔", "दोनों फ़ोन जुड़ने के बाद नीचे वाला बटन दबाकर सत्र शुरू करें।", "Donon phone judne ke baad neeche waala button dabaa kar session shuru karein.", "Once both phones are connected, tap the button below to start the session.")
 }
 
+/** What opens a session, for the one who speaks the language: today, or small talk. */
+private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly: Boolean) = When.Opening.of(it.ask)?.guide(env.content.numbers, listenOnly) ?: SmallTalk.helper(it.ask, it.again, listenOnly)
+
 /**
  * Split-role live two-phone Together screen (Phase 2 of docs/nurturer-pairing.md).
  * Nurturer phone renders strictly zero-English prompts, tips, live tap feedback, and 1-tap panel narration.
@@ -81,7 +84,7 @@ private object LiveCopy {
         val spoken = if (session.ended || liveStep == null) {
             if (session.tale.isEmpty()) Say.THANKS else Say.TOLD
         } else {
-            session.small?.let { SmallTalk.helper(it.ask, it.again, session.listenOnly) } ?: session.together.helper!!
+            session.small?.let { opening(env, it, session.listenOnly) } ?: session.together.helper!!
         }
         LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst, session.small, session.together.tries) {
             if (env.speaker.available) env.speaker.say(spoken)
@@ -416,7 +419,7 @@ private object LiveCopy {
 
     // ── Small talk to open with ─────────────────────────────────────────────────────
     if (isNurturer) session.small?.let { small ->
-        SmallTalkHelper(env, pageTitle, SmallTalk.helper(small.ask, small.again, session.listenOnly)!!, script, nSay(LiveCopy.END)) { env.endPairedSession(sendEnd = true); env.back() }
+        SmallTalkHelper(env, pageTitle, opening(env, small, session.listenOnly)!!, script, nSay(LiveCopy.END)) { env.endPairedSession(sendEnd = true); env.back() }
         return
     }
     if (!isNurturer && !session.none && !opened && session.stepIndex == 0) {

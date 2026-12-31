@@ -130,9 +130,11 @@ class CurriculumScreensTest {
         // The last level has no check, and the fifth has one only for whoever is in it.
         (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work").forEach(store::finish)
         show(); tap("Where you are"); tap("See the activities"); assertTrue(has("You've done what's here to do alone.")); assertFalse(has("Take the short check"))
-        store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + maps.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } }.forEach(store::finish)
-        store.finish(YesNo.KEY); store.finish(Refresh.KEY); store.finish(Sayable.PAGE); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
-        store.days[store.day() - 1] = DayLog(done = setOf(YesNo.KEY, Refresh.KEY, Sayable.PAGE)); store.days[store.day() - 2] = DayLog(done = setOf(Sayable.PAGE)); waitForIdle()
+        store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + maps.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } + When.SETS.map { it.key } }.forEach(store::finish)
+        // What counts by days is kept under the name of its page, so a new activity of that kind is in here by itself.
+        val daily = Tally(content, emptyList(), store).let { tally -> Road.ALL.filter { it.phase == 1 && it.needed }.map { it.page(tally) } }.toSet()
+        daily.forEach(store::finish); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
+        for (ago in 1..2) store.days[store.day() - ago] = DayLog(done = daily); waitForIdle()
         assertTrue(has("You've done what's here to do alone.")); assertTrue(has("Take the short check"))
         tap("Stay here a bit longer"); assertFalse(has("Take the short check")); assertEquals(1, store.settings.effectivePhase); assertTrue(has("First words, one at a time"))
         back(); back(); back(); tab("Today"); assertFalse(has("You're ready for Level 2"))

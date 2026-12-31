@@ -254,7 +254,7 @@ class StripAndRecapScreensTest {
         val recorder = RecapRecorder()
         val env = makeEnv(lib = lib, recorder = recorder)
         show(env) { TogetherScreen(env) {} }
-        tap("Start"); tap("Next")
+        tap("Start"); tap("Next"); tap("Next")
         var steps = 0
         while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) {
             assertTrue(steps++ < 30)
@@ -354,7 +354,7 @@ class StripAndRecapScreensTest {
         val env = makeEnv(lib = lib, recorder = RecapRecorder(), clips = Heard())
         var set by mutableStateOf("")
         show(env) { if (set.isEmpty()) TogetherScreen(env) { set = it.substringAfter(':') } else NewWordsScreen(env, set) }
-        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next")
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next"); tap("Next")
         // One on the picture and one that isn't in it, then one on the next page.
         ui.onNodeWithTag(Together.story(Together.nextTale(emptyMap())).pages[0]).performScrollTo().performMouseInput { click(center) }
         tap("Add a word you can't point at"); tap("आगे")
@@ -387,7 +387,7 @@ class StripAndRecapScreensTest {
         var role by mutableStateOf("learner")
         show(nurturer) { key(role) { PairedTogetherScreen(if (role == "learner") learner else nurturer, role) {} } }
 
-        tap("Next"); tap("Add a word you can't point at")
+        tap("Next"); tap("Next"); tap("Add a word you can't point at")
         ui.runOnIdle { role = "nurturer" }; ui.waitForIdle()
         assertEquals(listOf("strips/guest-01.jpg"), nurturer.liveSession!!.marks.map { it.page })
         repeat(4) { tap("आगे") }
@@ -435,7 +435,7 @@ class StripAndRecapScreensTest {
                 else -> TellScreen(env, null, {}, Retellings.prompt(route.substringAfter(':')))
             }
         }
-        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next")
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next"); tap("Next")
         val pages = Together.story(Together.nextTale(emptyMap())).pages
         while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) tap("आगे")
         tellThreeTimes(pages.size)

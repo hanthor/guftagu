@@ -47,9 +47,17 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
+## Today comes first
+
+**From level 2 on, a session opens with the day, the date, the time and the weather,** on this month's calendar and a clock. So does a session at level 1 once the learner has done one set of "Days, the clock and the weather". The one who speaks the language asks, the learner answers by pointing or with a word, and then hears the whole answer.
+
+**The two of them say what it's like outside,** by tapping one of ten pictures. The app asks for no location and looks nothing up. With two phones, the calendar and the clock are on the learner's, and the other shows the learner's day and time, since the two may be far apart.
+
+The words are in [`when.txt`](../core/src/texts/when.txt) and the rules in [`When.kt`](../core/src/commonMain/kotlin/app/guftagu/When.kt).
+
 ## Small talk to begin
 
-**Each meeting opens with a question that hasn't come up before,** from a list of sixty that starts with things a word or two will answer. The guide asks it, the learner answers and asks it back, and then notes what they learned in a few words or a drawing. Either can ask for another question. When the list is used up, the pair thinks of something they have never asked each other. Another round in the same sitting goes straight on, and someone who knows nothing yet has the hellos instead.
+**Then comes a question that hasn't come up before,** from a list of sixty that starts with things a word or two will answer. The guide asks it, the learner answers and asks it back, and then notes what they learned in a few words or a drawing. Either can ask for another question. When the list is used up, the pair thinks of something they have never asked each other. Another round in the same sitting goes straight on, and someone who knows nothing yet has the hellos instead.
 
 **The learner is asked about the note later:** at a meeting from the next day on, then after a week, then after a month. They try to remember first, and can then look. With two phones, the guide sees the question on theirs.
 
