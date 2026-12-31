@@ -163,6 +163,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     NewWords.PAGE -> NewWordsScreen(env, arg)
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
+                    Bingo.KEY -> BingoScreen(env)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)

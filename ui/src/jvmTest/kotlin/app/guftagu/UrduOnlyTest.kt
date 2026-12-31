@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", "roles", "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", "roles", Bingo.KEY, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             c.dialogues.forEach { add("talk:${it.id}") }
             c.allStories.forEach { add("story:${it.id}") }

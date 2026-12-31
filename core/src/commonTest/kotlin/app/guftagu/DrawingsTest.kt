@@ -19,8 +19,18 @@ class DrawingsTest {
     }
 
     @Test fun nothingInAPictureIsCutOff() = testFiles.getValue("drawings.txt").lines().filter { it.startsWith("=") }.forEach { l ->
-        val name = l.drop(1).substringBefore('|').trim()
-        boxes(all.pictures.getValue(name)).forEach { b -> assertTrue(b.left >= -.1f && b.top >= -.1f && b.right <= 120.1f && b.bottom <= 80.1f, "$name: $b") }
+        Numbers.each(l.drop(1).substringBefore('|').trim()).forEach { name -> boxes(all.pictures.getValue(name)).forEach { b -> assertTrue(b.left >= -.1f && b.top >= -.1f && b.right <= 120.1f && b.bottom <= 80.1f, "$name: $b") } }
+    }
+
+    @Test fun aNumberFitsWhereItIsWritten() {
+        for (words in listOf("big card:7", "big card:100", "big red note:500", "big tag:1000")) {
+            val plain = all.picture(words.substringBefore(':')); val p = all.picture(words); val digits = p.shapes.drop(plain.shapes.size)
+            assertEquals(words.substringAfter(':').length, digits.size, words); assertEquals(plain.shapes, p.shapes.take(plain.shapes.size))
+            val paper = boxes(plain).reduce { a, b -> a.and(b) }; val b = boxes(ArtPicture(0, digits))
+            b.forEach { assertTrue(it.left > paper.left + 3 && it.right < paper.right - 3 && it.top > paper.top + 3 && it.bottom < paper.bottom - 3, "$words: $it in $paper") }
+            b.zipWithNext { x, y -> assertTrue(x.right < y.left, "$words: digits run together") }
+        }
+        assertFails { all.picture("cat:4") }; assertFails { all.picture("card:x") }
     }
 
     @Test fun thereAreAsManyAsWereAskedFor() = (1..Drawings.MOST).forEach { n ->

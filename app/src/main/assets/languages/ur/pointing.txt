@@ -1,3 +1,6 @@
+// The first words, to point at by ear (docs/spec/phase-1.md, P1-02 to P1-04). A pack starts with its id, title and what is in it. Each picture has its name in Urdu, Hindi, Roman and English.
+// After that, "many" says that speakers use the plural for it, and "doing" that it is a whole sentence and not a name.
+// @ stands for the number at the end of the picture's name, as numbers.txt has it. "number_21..29" is one line for nine pictures.
 # people | People | Who is who
 = man | آدمی | आदमी | aadmi | a man
 = woman | عورت | औरत | aurat | a woman
@@ -193,6 +196,47 @@
 = twins | جڑواں بچے | जुड़वाँ बच्चे | jurwaan bachche | twins | many
 = family | گھر والے | घर वाले | ghar waale | a family | many
 
+# colours | Colours | Eleven balls, and only the colour is different
+= ball_red | لال گیند | लाल गेंद | laal gend | a red ball
+= ball_blue | نیلی گیند | नीली गेंद | neeli gend | a blue ball
+= ball_yellow | پیلی گیند | पीली गेंद | peeli gend | a yellow ball
+= ball_green | ہری گیند | हरी गेंद | hari gend | a green ball
+= ball_black | کالی گیند | काली गेंद | kaali gend | a black ball
+= ball_white | سفید گیند | सफ़ेद गेंद | safed gend | a white ball
+= ball_orange | نارنجی گیند | नारंगी गेंद | naarangi gend | an orange ball
+= ball_pink | گلابی گیند | गुलाबी गेंद | gulaabi gend | a pink ball
+= ball_brown | بھوری گیند | भूरी गेंद | bhoori gend | a brown ball
+= ball_purple | جامنی گیند | जामनी गेंद | jaamni gend | a purple ball
+= ball_grey | سلیٹی گیند | सलेटी गेंद | saleti gend | a grey ball
+
+# wearing | A blue cup, a blue shirt | How a colour changes with the thing it goes with
+= cup_blue | نیلا کپ | नीला कप | neela kap | a blue cup
+= shirt_blue | نیلی قمیض | नीली क़मीज़ | neeli qameez | a blue shirt
+= cup_yellow | پیلا کپ | पीला कप | peela kap | a yellow cup
+= shirt_yellow | پیلی قمیض | पीली क़मीज़ | peeli qameez | a yellow shirt
+= cup_green | ہرا کپ | हरा कप | hara kap | a green cup
+= shirt_green | ہری قمیض | हरी क़मीज़ | hari qameez | a green shirt
+= cup_black | کالا کپ | काला कप | kaala kap | a black cup
+= shirt_black | کالی قمیض | काली क़मीज़ | kaali qameez | a black shirt
+= cup_red | لال کپ | लाल कप | laal kap | a red cup
+= shirt_red | لال قمیض | लाल क़मीज़ | laal qameez | a red shirt
+= cup_white | سفید کپ | सफ़ेद कप | safed kap | a white cup
+= shirt_white | سفید قمیض | सफ़ेद क़मीज़ | safed qameez | a white shirt
+
+# sizes | Big and small | The same thing twice, but not the same size
+= box_big | بڑا ڈبا | बड़ा डिब्बा | bara dibba | a big box
+= box_small | چھوٹا ڈبا | छोटा डिब्बा | chhota dibba | a small box
+= cup_big | بڑا کپ | बड़ा कप | bara kap | a big cup
+= cup_small | چھوٹا کپ | छोटा कप | chhota kap | a small cup
+= ball_big_red | بڑی لال گیند | बड़ी लाल गेंद | bari laal gend | a big red ball
+= ball_small_red | چھوٹی لال گیند | छोटी लाल गेंद | chhoti laal gend | a small red ball
+= ball_big_blue | بڑی نیلی گیند | बड़ी नीली गेंद | bari neeli gend | a big blue ball
+= ball_small_blue | چھوٹی نیلی گیند | छोटी नीली गेंद | chhoti neeli gend | a small blue ball
+= ball_big_yellow | بڑی پیلی گیند | बड़ी पीली गेंद | bari peeli gend | a big yellow ball
+= ball_small_yellow | چھوٹی پیلی گیند | छोटी पीली गेंद | chhoti peeli gend | a small yellow ball
+= ball_big_green | بڑی ہری گیند | बड़ी हरी गेंद | bari hari gend | a big green ball
+= ball_small_green | چھوٹی ہری گیند | छोटी हरी गेंद | chhoti hari gend | a small green ball
+
 # beaks | Tails, beaks and wings | What animals have and we don't
 = tail | دم | दुम | dum | a tail
 = wing | پر | पर | par | a wing
@@ -322,6 +366,63 @@
 = lizard | چھپکلی | छिपकली | chhipkali | a lizard
 = scorpion | بچھو | बिच्छू | bichchhoo | a scorpion
 
+# ten | One to ten | Apples to count by ear
+= apples_1 | @ سیب | @ सेब | @ seb | @ apple
+= apples_2..10 | @ سیب | @ सेब | @ seb | @ apples | many
+
+# count | How many? | Eggs, books and birds
+= eggs_2 | @ انڈے | @ अंडे | @ ande | @ eggs | many
+= eggs_5 | @ انڈے | @ अंडे | @ ande | @ eggs | many
+= books_3 | @ کتابیں | @ किताबें | @ kitaaben | @ books | many
+= books_6 | @ کتابیں | @ किताबें | @ kitaaben | @ books | many
+= cups_4 | @ کپ | @ कप | @ kap | @ cups | many
+= cups_7 | @ کپ | @ कप | @ kap | @ cups | many
+= birds_2 | @ چڑیاں | @ चिड़ियाँ | @ chidiyaan | @ birds | many
+= birds_9 | @ چڑیاں | @ चिड़ियाँ | @ chidiyaan | @ birds | many
+= bananas_8 | @ کیلے | @ केले | @ kele | @ bananas | many
+= bananas_10 | @ کیلے | @ केले | @ kele | @ bananas | many
+
+# teens | Eleven to twenty | Each is a word of its own
+= number_11..20 | @ | @ | @ | @
+
+# tens | Thirty to a hundred | In tens
+= number_30 | @ | @ | @ | @
+= number_40 | @ | @ | @ | @
+= number_50 | @ | @ | @ | @
+= number_60 | @ | @ | @ | @
+= number_70 | @ | @ | @ | @
+= number_80 | @ | @ | @ | @
+= number_90 | @ | @ | @ | @
+= number_100 | @ | @ | @ | @
+
+# rupees | Coins and notes | Money to pick out by ear
+= coin_1 | @ روپے کا سکہ | @ रुपये का सिक्का | @ rupaye ka sikka | a one-rupee coin
+= coin_5 | @ روپے کا سکہ | @ रुपये का सिक्का | @ rupaye ka sikka | a five-rupee coin
+= note_10 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a ten-rupee note
+= note_20 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a twenty-rupee note
+= note_50 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a fifty-rupee note
+= note_100 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a hundred-rupee note
+= note_500 | @ روپے کا نوٹ | @ रुपये का नोट | @ rupaye ka note | a five-hundred-rupee note
+= rupees_15 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_30 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_70 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+= rupees_150 | @ روپے | @ रुपये | @ rupaye | @ rupees | many
+
+# prices | What does it cost? | The same thing at two prices, and two things at one price
+= chai_10 | چائے @ روپے کی ہے | चाय @ रुपये की है | chaai @ rupaye ki hai | the tea is @ rupees | doing
+= chai_20 | چائے @ روپے کی ہے | चाय @ रुपये की है | chaai @ rupaye ki hai | the tea is @ rupees | doing
+= cup_20 | کپ @ روپے کا ہے | कप @ रुपये का है | kap @ rupaye ka hai | the cup is @ rupees | doing
+= cup_60 | کپ @ روپے کا ہے | कप @ रुपये का है | kap @ rupaye ka hai | the cup is @ rupees | doing
+= ball_60 | گیند @ روپے کی ہے | गेंद @ रुपये की है | gend @ rupaye ki hai | the ball is @ rupees | doing
+= ball_80 | گیند @ روپے کی ہے | गेंद @ रुपये की है | gend @ rupaye ki hai | the ball is @ rupees | doing
+= book_80 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= book_150 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= book_250 | کتاب @ روپے کی ہے | किताब @ रुपये की है | kitaab @ rupaye ki hai | the book is @ rupees | doing
+= umbrella_250 | چھتری @ روپے کی ہے | छतरी @ रुपये की है | chhatri @ rupaye ki hai | the umbrella is @ rupees | doing
+= umbrella_300 | چھتری @ روپے کی ہے | छतरी @ रुपये की है | chhatri @ rupaye ki hai | the umbrella is @ rupees | doing
+= shirt_500 | قمیض @ روپے کی ہے | क़मीज़ @ रुपये की है | qameez @ rupaye ki hai | the shirt is @ rupees | doing
+= shirt_1000 | قمیض @ روپے کی ہے | क़मीज़ @ रुपये की है | qameez @ rupaye ki hai | the shirt is @ rupees | doing
+
 # shopping | Going shopping | Money, scales and something to carry it in
 = money | پیسے | पैसे | paise | money | many
 = coin | سکہ | सिक्का | sikka | a coin
@@ -428,3 +529,27 @@
 = candle | موم بتی | मोमबत्ती | mombatti | a candle
 = gift | تحفہ | तोहफ़ा | tohfa | a present
 = toys | کھلونے | खिलौने | khilaune | toys | many
+
+# n21 | 21 to 29 | Nine numbers, each a word of its own
+= number_21..29 | @ | @ | @ | @
+
+# n31 | 31 to 39 | Nine numbers, each a word of its own
+= number_31..39 | @ | @ | @ | @
+
+# n41 | 41 to 49 | Nine numbers, each a word of its own
+= number_41..49 | @ | @ | @ | @
+
+# n51 | 51 to 59 | Nine numbers, each a word of its own
+= number_51..59 | @ | @ | @ | @
+
+# n61 | 61 to 69 | Nine numbers, each a word of its own
+= number_61..69 | @ | @ | @ | @
+
+# n71 | 71 to 79 | Nine numbers, each a word of its own
+= number_71..79 | @ | @ | @ | @
+
+# n81 | 81 to 89 | Nine numbers, each a word of its own
+= number_81..89 | @ | @ | @ | @
+
+# n91 | 91 to 99 | Nine numbers, each a word of its own
+= number_91..99 | @ | @ | @ | @

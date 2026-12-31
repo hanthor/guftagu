@@ -172,6 +172,7 @@ val PRACTISE = listOf(
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
+            BingoEntry(env, open)
             Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
         }
         "books" -> Books(env, open)

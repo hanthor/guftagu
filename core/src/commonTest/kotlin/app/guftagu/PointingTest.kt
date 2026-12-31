@@ -115,6 +115,43 @@ class PointingTest {
         all.forEach { i -> (0 until PointItem.WAYS).forEach { t -> i.ask(t).let { l -> assertTrue(listOf(l.ur, l.hi, l.ro, l.en).none { '@' in it || '#' in it }, "$l") } } }
     }
 
+    @Test fun onlyOnePictureEverFitsTheWords() = packs.forEach { p -> repeat(10) { seed ->
+        val order = p.order(packs, seed)
+        play(order, seed) { run, s -> if (run.open > 2) s.board.forEach { o -> assertTrue(o == s.item || !o.clashes(s.item), "${p.id}: ${s.item.line.en} and ${o.line.en}") } }
+    } }
+
+    @Test fun everyWordCounts() {
+        // Once they're known, a big red ball is asked for with a small red one and a big one in another colour beside it.
+        val order = packs.first { it.id == "sizes" }.items; var seen = 0
+        repeat(20) { seed -> play(order, seed) { run, s -> if (!s.naming && run.open == order.size && s.item.picture == "ball_big_red") {
+            seen++; val b = s.board.map { it.picture }; assertTrue(b.count { it == "ball_small_red" || it.startsWith("ball_big_") && it != "ball_big_red" } >= 2, "$b")
+        } } }
+        assertTrue(seen > 10)
+        // Two prices of one thing, and two numbers that share a digit, are the ones to mix up.
+        fun of(id: String) = packs.flatMap { it.items }.first { it.picture == id }
+        assertTrue(of("chai_10").near(of("chai_20")) > of("chai_10").near(of("book_80"))); assertTrue(of("number_47").near(of("number_45")) > of("number_47").near(of("number_12")))
+    }
+
+    @Test fun coloursAgreeWithTheThing() {
+        fun hi(id: String) = packs.flatMap { it.items }.first { it.picture == id }.line.hi
+        for (c in listOf("blue", "yellow", "green", "black")) { assertTrue(hi("ball_$c").split(' ')[0].endsWith("ी")); assertTrue(hi("shirt_$c").split(' ')[0].endsWith("ी")); assertTrue(hi("cup_$c").split(' ')[0].endsWith("ा")) }
+        assertEquals("बड़ा कप", hi("cup_big")); assertEquals("छोटी लाल गेंद", hi("ball_small_red"))
+    }
+
+    @Test fun numbersGoToAHundredAndThenIntoPrices() {
+        assertTrue((1..100).all { it in content.numbers }); val said = content.numbers.values
+        for (all in listOf(said.map { it.ur }, said.map { it.hi }, said.map { it.ro }, said.map { it.en })) { assertEquals(all.size, all.toSet().size); assertTrue(all.none { it.isBlank() }) }
+        // Every one of them can be heard and found, first as things to count and then as figures, and prices come after the numbers in them.
+        val met = packs.flatMap { it.items }.map { it.picture }
+        assertTrue((1..10).all { "apples_$it" in met }); assertTrue((11..100).all { "number_$it" in met })
+        val order = listOf("colours", "sizes", "ten", "teens", "tens", "rupees", "prices").map { id -> packs.indexOfFirst { it.id == id } }; assertEquals(order.sorted(), order); assertTrue(order[0] > 0)
+        fun of(id: String) = packs.flatMap { it.items }.first { it.picture == id }
+        assertEquals(Line("یہ سینتالیس ہے۔", "यह सैंतालीस है।", "yeh saintaalees hai.", "This is forty-seven."), of("number_47").name(0))
+        assertEquals("These are three apples.", of("apples_3").name(0).en); assertEquals("ये तीन सेब हैं।", of("apples_3").name(0).hi)
+        assertEquals("किस तस्वीर में चाय बीस रुपये की है?", of("chai_20").ask(0).hi)
+        assertEquals(listOf("number_3", "number_4"), Numbers.each("number_3..4")); assertNull(Numbers.of("cat")); assertEquals(40, Numbers.of("chai_40"))
+    }
+
     @Test fun peopleComeFirstAndPlacesLast() {
         // The subjects of meetings 1 to 15, in the order in which they come up.
         val order = listOf("people", "animals", "kitchen", "room", "house", "market", "body", "family", "food", "clothes", "doing", "places").map { id -> packs.indexOfFirst { it.id == id } }
