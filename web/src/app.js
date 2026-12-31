@@ -859,7 +859,7 @@ async function together() {
       button(tr('Start'), () => none ? run() : smallTalk(top, byEar, listenOnly, speakLine, run), 'main', 'play'))
   }
   function run() {
-    const plan = web.together(Math.floor(Math.random() * 2 ** 31), none, listenOnly)
+    const plan = web.together(none, listenOnly)
     const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
     const [time, to] = timed()
     let reveal = false
@@ -869,7 +869,7 @@ async function together() {
       if (s.checked) {
         const again = seen.has(s.word.ur)
         seen.add(s.word.ur)
-        if (!known && !again) queue.push(s)
+        if (!known && !again) queue.push(s.again ? { ...s, helper: s.again } : s) // In other words the second time.
         if (known && !again) knew.push(s.word)
         else if (!known && !again) notYet.push(s.word)
       }

@@ -225,7 +225,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
     fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
     // ---- Nurturer Together mode (#199).
-    fun together(seed: Int, none: Boolean, listenOnly: Boolean): dynamic {
+    fun together(none: Boolean, listenOnly: Boolean): dynamic {
+        val seed = store.helped; store.sitDown()
         val chosen = Together.choose(store, seed)
         val plan = Together.plan(chosen, seed, none, listenOnly)
         val steps = ArrayList<dynamic>()
@@ -237,6 +238,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 "doing" to s.part.name,
                 "checked" to s.part.checked,
                 "helper" to s.helper.data(),
+                "again" to s.again?.helper?.data(),
                 "learner" to s.learner.data(),
                 "word" to s.word.data(),
                 "pic" to (s.picture ?: ""),

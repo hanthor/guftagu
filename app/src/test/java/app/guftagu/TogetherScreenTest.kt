@@ -37,7 +37,9 @@ class TogetherScreenTest {
     @Test fun neitherKnowsTheOthersLanguage() {
         tap("Practise with someone"); shot("start"); assertTrue(has("आपको पढ़ाना नहीं है")); tap("Start")
         assertTrue(has("दो-तीन बार कहिए")); assertTrue(has("Just listen")); shot("meet"); assertTrue("what to say when stuck", has("Say it again")); repeat(4) { tap("आगे") }
-        assertTrue(has("दिखाइए")); assertFalse("no hint until asked", has("Show me")); shot("point"); tap("Picture 2"); shot("pointed"); tap("I'm lost"); shot("meaning"); assertTrue(has("क्या वे समझ गए?")); assertFalse(has("Knew it")); tap("अभी नहीं")
+        assertTrue(has("इंतज़ार कीजिए")); assertFalse("no hint until asked", listOf("Show me", "Where", "Which picture", "Now find").any(::has)); shot("point"); tap("Picture 2"); shot("pointed"); tap("I'm lost"); shot("meaning"); assertTrue(has("क्या वे समझ गए?")); assertFalse(has("Knew it")); tap("अभी नहीं")
+        // The first is a kite, too rare a word to be kept count of; the next is milk.
+        tap("अभी नहीं")
         var n = 0; val seen = mutableSetOf<String>()
         while (!has("Well done, both of you.")) { assertTrue(n++ < 20)
             for ((k, name) in listOf("Listen and do it" to "do", "Say what this is" to "name", "Answer with the words below" to "talk")) if (has(k) && seen.add(k)) shot(name)
@@ -98,12 +100,12 @@ class TogetherScreenTest {
         fun heard(text: String) = t.spokenTextList.any { text in it }
         tap("Practise with someone"); shot("voice-start"); assertTrue(has("पढ़ना न चाहें")); tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("आपको पढ़ाना नहीं है"))
         tap("Start"); shot("voice-meet"); tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("तस्वीर पर उँगली रखिए"))
-        repeat(4) { tap("आगे") }; tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("दिखाइए")); shot("voice-point"); assertEquals("only the helper's, so the learner isn't told the word", 0, ui.onAllNodesWithText("Listen", substring = false).fetchSemanticsNodes().size)
+        repeat(4) { tap("आगे") }; tap("सुनिए"); assertTrue(t.spokenTextList.toString(), heard("इंतज़ार कीजिए")); shot("voice-point"); assertEquals("only the helper's, so the learner isn't told the word", 0, ui.onAllNodesWithText("Listen", substring = false).fetchSemanticsNodes().size)
     }
 
     /** What they were told is in a file that no backup takes. */
     @Test fun aNoteFromSmallTalkStaysOnThePhone() {
-        tap("Practise with someone"); tap("Some words"); tap("Start"); ui.onNodeWithTag("smallnote").performTextInput("only green tea"); shot("small"); tap("Next"); assertTrue(has("दिखाइए"))
+        tap("Practise with someone"); tap("Some words"); tap("Start"); ui.onNodeWithTag("smallnote").performTextInput("only green tea"); shot("small"); tap("Next"); assertTrue(has("इंतज़ार कीजिए"))
         assertTrue("green tea" in File(app.noBackupFilesDir, "smalltalk.json").readText()); assertFalse("green tea" in File(app.filesDir, "progress.json").readText())
     }
 

@@ -190,7 +190,7 @@ class PersonaOnboardingTest {
         tap("Start")
         assertTrue("expected auto-TTS on first step: ${tts.spokenTextList}", heard("तस्वीर पर उँगली रखिए") || heard("दो-तीन बार कहिए"))
         repeat(4) { tap("आगे") }
-        assertTrue("expected auto-TTS on POINT step: ${tts.spokenTextList}", heard("दिखाइए"))
+        assertTrue("expected auto-TTS on POINT step: ${tts.spokenTextList}", heard("इंतज़ार कीजिए"))
 
         var steps = 0
         while (!has("Well done, both of you.") && steps++ < 25) {
@@ -259,6 +259,6 @@ class PersonaOnboardingTest {
         // Navigate to 2-phone setup screen, then start the live session and verify auto-TTS speaks step prompt
         tap("Start 2-phone session")
         tap("दो फ़ोन सत्र शुरू करें")
-        assertTrue("expected live auto-TTS prompt: ${tts.spokenTextList}", heard("दो-तीन बार कहिए") || heard("तस्वीर पर उँगली रखिए") || heard("दिखाइए"))
+        assertTrue("expected live auto-TTS prompt: ${tts.spokenTextList}", heard("दो-तीन बार कहिए") || heard("तस्वीर पर उँगली रखिए") || heard("इंतज़ार कीजिए"))
     }
 }

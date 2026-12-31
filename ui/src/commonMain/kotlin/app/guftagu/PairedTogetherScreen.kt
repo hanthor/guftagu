@@ -120,7 +120,7 @@ private object LiveCopy {
             } else {
                 Primary(if (isNurturer) nSay(LiveCopy.START) else "Start 2-phone session") {
                     val randHex = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
-                    val seed = env.store.day().toInt() * 31 + Random.nextInt(1000)
+                    val seed = env.store.helped; if (mode == "point") env.store.sitDown()
                     val chosen = when {
                         mode != "point" -> emptyList()
                         isNurturer -> PairedSession.defaultChosen(seed)
@@ -624,12 +624,11 @@ private object LiveCopy {
                 Text(tr("You"), style = MaterialTheme.typography.labelLarge)
                 Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
                 if (step.part == Doing.MEET || session.none && step.part == Doing.TALK) {
-                    Scripts(step.word, set, english = true)
-                    Listen(env, step.word)
+                    Scripts(step.said, set, english = true)
+                    Listen(env, step.said)
                 } else if (step.part != Doing.TELL && step.part != Doing.RECALL) {
                     if (meaning) {
-                        val line = if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word
-                        Scripts(line, set, big = false)
+                        Scripts(step.said, set, big = false)
                     } else {
                         TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) {
                             Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?"))
