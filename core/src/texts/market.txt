@@ -1,0 +1,103 @@
+// Buying and selling (P1-24): what each stall has, and what is said over it. See Market.kt.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+// In a line, @ is the thing and * a sum of money. [a/b/c] is said of a masculine thing, a feminine one, and of several.
+
+// A stall: its drawing, then its name as Urdu | Devanagari | roman | English. Then its goods: the drawing, m, f or p for several, the least and the most that is asked, the steps its price goes in, and the name.
+# stall fruit
+bazaar | پھل اور سبزی | फल और सब्ज़ी | phal aur sabzi | Fruit and vegetables
+mango | p | 120 | 200 | 10 | ایک کلو آم | एक किलो आम | ek kilo aam | a kilo of mangoes
+apple | p | 150 | 250 | 10 | ایک کلو سیب | एक किलो सेब | ek kilo seb | a kilo of apples
+banana | p | 40 | 80 | 5 | ایک درجن کیلے | एक दर्जन केले | ek darjan kele | a dozen bananas
+pomegranate | p | 160 | 280 | 10 | ایک کلو انار | एक किलो अनार | ek kilo anaar | a kilo of pomegranates
+tomato | p | 30 | 80 | 5 | ایک کلو ٹماٹر | एक किलो टमाटर | ek kilo tamaatar | a kilo of tomatoes
+potato | p | 25 | 50 | 5 | ایک کلو آلو | एक किलो आलू | ek kilo aaloo | a kilo of potatoes
+carrot | f | 30 | 60 | 5 | ایک کلو گاجر | एक किलो गाजर | ek kilo gaajar | a kilo of carrots
+
+# stall clothes
+kurta | کپڑے | कपड़े | kapre | Clothes
+kurta | m | 400 | 900 | 50 | کرتا | कुर्ता | kurta | the kurta
+shirt_blue | f | 300 | 800 | 50 | نیلی قمیض | नीली क़मीज़ | neeli qameez | the blue shirt
+shirt_red | f | 300 | 800 | 50 | لال قمیض | लाल क़मीज़ | laal qameez | the red shirt
+dupatta | m | 160 | 400 | 20 | دوپٹہ | दुपट्टा | dupatta | the dupatta
+hat | f | 100 | 240 | 10 | ٹوپی | टोपी | topi | the hat
+sandal | f | 200 | 450 | 50 | چپل | चप्पल | chappal | the sandals
+umbrella | f | 200 | 400 | 20 | چھتری | छतरी | chhatri | the umbrella
+
+# stall home
+pot | گھر کی چیزیں | घर की चीज़ें | ghar ki cheezen | Things for the home
+clock | f | 300 | 700 | 50 | گھڑی | घड़ी | ghari | the clock
+lock | m | 100 | 240 | 10 | تالا | ताला | taala | the lock
+broom | f | 40 | 90 | 5 | جھاڑو | झाड़ू | jhaaroo | the broom
+bowl | m | 60 | 140 | 10 | پیالہ | प्याला | pyaala | the bowl
+comb | f | 25 | 50 | 5 | کنگھی | कंघी | kanghi | the comb
+ball_red | f | 40 | 90 | 5 | لال گیند | लाल गेंद | laal gend | the red ball
+ball_blue | f | 40 | 90 | 5 | نیلی گیند | नीली गेंद | neeli gend | the blue ball
+stories | f | 120 | 280 | 10 | کتاب | किताब | kitaab | the book
+
+// Sums between the hundreds that the list of numbers doesn't have: 350 is said as "three hundred with a half".
+# sums
+ساڑھے * سو | साढ़े * सौ | saarhe * sau | * and a half hundred
+* سو | * सौ | * sau | * hundred
+
+// What the buyer says. Where there are several, any of them will do.
+# say want
+@ دے دیجیے۔ | @ दे दीजिए। | @ de deejiye. | I'd like @, please.
+کیا آپ کے پاس @ [ہے/ہے/ہیں]؟ | क्या आपके पास @ [है/है/हैं]? | kya aap ke paas @ [hai/hai/hain]? | Do you have @?
+
+# say ask
+@ کتنے [کا/کی/کے] [ہے/ہے/ہیں]؟ | @ कितने [का/की/के] [है/है/हैं]? | @ kitne [ka/ki/ke] [hai/hai/hain]? | How much for @?
+
+# say offer
+یہ تو بہت [مہنگا/مہنگی/مہنگے] [ہے/ہے/ہیں]۔ * روپے میں دے دیجیے۔ | यह तो बहुत [महँगा/महँगी/महँगे] [है/है/हैं]। * रुपये में दे दीजिए। | yeh to bahut [mehnga/mehngi/mehnge] [hai/hai/hain]. * rupaye mein de deejiye. | That's very expensive. Let me have it for * rupees.
+تھوڑا کم کیجیے۔ * روپے میں دیں گے؟ | थोड़ा कम कीजिए। * रुपये में देंगे? | thora kam keejiye. * rupaye mein denge? | Come down a little. Would you take * rupees?
+
+# say agree
+ٹھیک ہے، * روپے۔ | ठीक है, * रुपये। | theek hai, * rupaye. | All right, * rupees.
+
+# say settle
+اچھا، * روپے لے لیجیے۔ | अच्छा, * रुपये ले लीजिए। | achchha, * rupaye le leejiye. | Fine, take * rupees.
+
+# say pay
+یہ لیجیے، * روپے۔ | यह लीजिए, * रुपये। | yeh leejiye, * rupaye. | Here you are, * rupees.
+
+# say short
+سنیے، پیسے کم ہیں۔ * روپے واپس ہونے چاہییں۔ | सुनिए, पैसे कम हैं। * रुपये वापस होने चाहिए। | suniye, paise kam hain. * rupaye waapas hone chaahiye. | Excuse me, that's too little. It should be * rupees back.
+
+// What the seller says.
+# say price
+* روپے۔ | * रुपये। | * rupaye. | * rupees.
+@ * روپے [کا/کی/کے] [ہے/ہے/ہیں]۔ | @ * रुपये [का/की/के] [है/है/हैं]। | @ * rupaye [ka/ki/ke] [hai/hai/hain]. | It's * rupees for @.
+
+# say counter
+نہیں، اتنے میں نہیں۔ * روپے دے دیجیے۔ | नहीं, इतने में नहीं। * रुपये दे दीजिए। | nahin, itne mein nahin. * rupaye de deejiye. | No, not for that. Give me * rupees.
+نہیں جی۔ آپ کے لیے * روپے۔ | नहीं जी। आपके लिए * रुपये। | nahin ji. aap ke liye * rupaye. | I'm afraid not. For you, * rupees.
+
+# say accept
+ٹھیک ہے، لے لیجیے۔ | ठीक है, ले लीजिए। | theek hai, le leejiye. | All right, take it.
+چلیے، آپ کی بات مان لی۔ | चलिए, आपकी बात मान ली। | chaliye, aap ki baat maan li. | Very well, as you say.
+
+# say back
+یہ لیجیے، * روپے واپس۔ | यह लीजिए, * रुपये वापस। | yeh leejiye, * rupaye waapas. | Here you are, * rupees back.
+
+# say sorry
+معاف کیجیے! یہ لیجیے۔ | माफ़ कीजिए! यह लीजिए। | maaf keejiye! yeh leejiye. | I'm sorry! Here you are.
+
+// What the two cards say, when two people play. The buyer's third line takes a sum.
+# buyer
+گاہک | गाहक | gaahak | The customer
+آپ کو یہ دو چیزیں چاہییں۔ | आपको ये दो चीज़ें चाहिए। | aapko ye do cheezen chaahiye. | You need these two things.
+دونوں کے لیے * روپے سے زیادہ مت دیجیے۔ | दोनों के लिए * रुपये से ज़्यादा मत दीजिए। | donon ke liye * rupaye se zyaada mat deejiye. | Don't pay more than * rupees for the two.
+
+# seller
+دکاندار | दुकानदार | dukaandaar | The seller
+بڑی رقم آپ کا دام ہے۔ پہلے وہی بتائیے۔ | बड़ी रक़म आपका दाम है। पहले वही बताइए। | bari raqam aapka daam hai. pehle vahi bataaiye. | The large sum is your price. Say that one first.
+چھوٹی رقم سے کم میں مت بیچیے۔ | छोटी रक़म से कम में मत बेचिए। | chhoti raqam se kam mein mat bechiye. | Don't sell it for less than the small sum.
+
+// What to do with the phone between them, for both to read.
+# table
+گاہک کیا لے رہے ہیں؟ | गाहक क्या ले रहे हैं? | gaahak kya le rahe hain? | What is the customer buying?
+دام طے ہو جائے تو اسے چھوئیے۔ | दाम तय हो जाए तो उसे छुइए। | daam tay ho jaaye to use chhooiye. | Once you've agreed on a price, tap it.
+گاہک پیسے دیں۔ | गाहक पैसे दें। | gaahak paise den. | The customer pays.
+دکاندار باقی پیسے واپس دیں۔ | दुकानदार बाक़ी पैसे वापस दें। | dukaandaar baaqi paise waapas den. | The seller gives the change.
+پیسے پھر سے گنیے۔ | पैसे फिर से गिनिए। | paise phir se giniye. | Count the money again.
+ایک نوٹ زیادہ ہے۔ | एक नोट ज़्यादा है। | ek note zyaada hai. | One of these isn't needed.

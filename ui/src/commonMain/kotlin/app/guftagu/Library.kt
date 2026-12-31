@@ -179,13 +179,14 @@ val PRACTISE = listOf(
         "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
         "speaking" -> Speaking(env, open)
         "reading" -> ReadingLessons(env, open)
-        "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); RefreshEntry(env, open); YesNoEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
+        "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); RefreshEntry(env, open); YesNoEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open); MarketEntry(env, open) }
         "together" -> {
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)
             FilmsEntry(env, open)
+            MarketEntry(env, open)
             BingoEntry(env, open)
             RefreshGameEntry(env, open)
             AloneEntry(env, open)

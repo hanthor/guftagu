@@ -699,6 +699,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     val more by lazy { WebMore(store, content, clips) { en, args -> tongue.say(en, *args) } }
     /** Listening without stopping, and the short checks. */
     val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
+    val market by lazy { WebMarket(store, content, { aim.words }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
     val mine by lazy { WebOwn(store, content) { en, args -> tongue.say(en, *args) } }
 

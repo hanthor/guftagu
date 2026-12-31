@@ -4834,3 +4834,65 @@ About this scene | اس منظر کے بارے میں | इस सीन के 
 Tell your guide the whole story, from beginning to end, as if they hadn't seen it. | اپنے رہنما کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने रहनुमा को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
 Then talk about it | پھر اس پر بات کیجیے | फिर उस पर बात कीजिए
 We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film. | یہ سوال ہم نے ہر کہانی کے شائع شدہ خلاصوں سے لکھے ہیں، فلم دیکھتے ہوئے نہیں۔ منظر الگ ہو تو فلم کی مانیے۔ | ये सवाल हमने हर कहानी के छपे हुए सारांशों से लिखे हैं, फ़िल्म देखते हुए नहीं। सीन अलग हो तो फ़िल्म की मानिए।
+
+# P1-24: buying and selling, alone and for two
+Ask the price, bargain, pay, and count your change | دام پوچھیے، مول بھاؤ کیجیے، پیسے دیجیے اور باقی گنیے | दाम पूछिए, मोल-भाव कीजिए, पैसे दीजिए और बाक़ी गिनिए
+Hear both sides first. Then take each side in your own voice. | پہلے گاہک اور دکاندار دونوں کو سنیے۔ پھر باری باری دونوں بنیے اور خود بولیے۔ | पहले गाहक और दुकानदार दोनों को सुनिए। फिर बारी-बारी दोनों बनिए और ख़ुद बोलिए।
+Buy, by ear | سن کر خریدیے | सुनकर ख़रीदिए
+Hear the price, pay, and count your change | دام سنیے، پیسے دیجیے اور باقی گنیے | दाम सुनिए, पैसे दीजिए और बाक़ी गिनिए
+Sell, by ear | سن کر بیچیے | सुनकर बेचिए
+Hear what they want and what they offer, and give change | سنیے کہ گاہک کو کیا چاہیے اور وہ کتنا دیں گے، پھر باقی پیسے دیجیے | सुनिए कि गाहक को क्या चाहिए और वे कितना देंगे, फिर बाक़ी पैसे दीजिए
+Buy, aloud | بول کر خریدیے | बोलकर ख़रीदिए
+Ask the price and bargain in your own voice | خود دام پوچھیے اور مول بھاؤ کیجیے | ख़ुद दाम पूछिए और मोल-भाव कीजिए
+Sell, aloud | بول کر بیچیے | बोलकर बेचिए
+Name your price, and don't give in too soon | اپنا دام بتائیے، اور جلدی مت مانیے | अपना दाम बताइए, और जल्दी मत मानिए
+Buy and sell together | مل کر خریدیے اور بیچیے | मिलकर ख़रीदिए और बेचिए
+A secret card each, and money on the table. Then you swap. | دونوں کا اپنا اپنا خفیہ کارڈ، اور بیچ میں پیسے۔ پھر کردار بدلیے۔ | दोनों का अपना-अपना गुप्त कार्ड, और बीच में पैसे। फिर किरदार बदलिए।
+What do they want? | گاہک کو کیا چاہیے؟ | गाहक को क्या चाहिए?
+How much is it? | دام کتنا ہے؟ | दाम कितना है?
+How much do they offer? | گاہک کتنا دینا چاہتے ہیں؟ | गाहक कितना देना चाहते हैं?
+What is the price now? | اب دام کتنا ہے؟ | अब दाम कितना है?
+Pay for it | پیسے دیجیے | पैसे दीजिए
+Is your change right? | کیا باقی پیسے ٹھیک ہیں؟ | क्या बाक़ी पैसे ठीक हैं?
+Give them their change | باقی پیسے واپس دیجیے | बाक़ी पैसे वापस दीजिए
+Your turn to speak | اب آپ بولیے | अब आप बोलिए
+It wasn't enough | پیسے کم تھے | पैसे कम थे
+Ask what it costs. | دام پوچھیے۔ | दाम पूछिए।
+Say it's too expensive, and offer %d. | کہیے کہ بہت مہنگا ہے، اور %d کی بات کیجیے۔ | कहिए कि बहुत महँगा है, और %d की बात कीजिए।
+Agree to %d. | %d پر مان جائیے۔ | %d पर मान जाइए।
+Hand over %d, and say so. | %d دیجیے، اور بتائیے کہ کتنے ہیں۔ | %d दीजिए, और बताइए कि कितने हैं।
+Say it's too little. It should be %d. | کہیے کہ پیسے کم ہیں۔ %d ہونے چاہییں۔ | कहिए कि पैसे कम हैं। %d होने चाहिए।
+Tell them your price: %d. | اپنا دام بتائیے: %d۔ | अपना दाम बताइए: %d।
+Say no, and ask for %d. | منع کیجیے، اور %d مانگیے۔ | मना कीजिए, और %d माँगिए।
+Agree to that. | یہ بات مان لیجیے۔ | यह बात मान लीजिए।
+Give them %d back, and say so. | %d واپس دیجیے، اور بتائیے کہ کتنے ہیں۔ | %d वापस दीजिए, और बताइए कि कितने हैं।
+Say it aloud in your own way. Then hear how it can be said. | اپنے لفظوں میں بولیے۔ پھر سنیے کہ یہ بات کیسے کہی جاتی ہے۔ | अपने शब्दों में बोलिए। फिर सुनिए कि यह बात कैसे कही जाती है।
+I've said it | کہہ دیا | कह दिया
+Not that one. Listen once more. | یہ نہیں۔ ایک بار پھر سنیے۔ | यह नहीं। एक बार फिर सुनिए।
+Hand it over | پیسے دے دیجیے | पैसे दे दीजिए
+Another stall | کوئی اور دکان | कोई और दुकान
+This is what was said. Tap a line to hear it again. | یہ باتیں ہوئیں۔ کوئی جملہ پھر سننا ہو تو اسے چھوئیے۔ | ये बातें हुईं। कोई वाक्य फिर सुनना हो तो उसे छुइए।
+Price: %d | دام: %d | दाम: %d
+Your purse | آپ کا بٹوہ | आपका बटुआ
+The customer's purse | گاہک کا بٹوہ | गाहक का बटुआ
+Your till | آپ کا گلّہ | आपका गल्ला
+On the counter: %d | سامنے رکھے: %d | सामने रखे: %d
+Your change | باقی پیسے | बाक़ी पैसे
+You gave %d. The price was %d. | آپ نے %d دیے۔ دام %d تھا۔ | आपने %d दिए। दाम %d था।
+They give you %d. The price is %d. | گاہک %d دیتے ہیں۔ دام %d ہے۔ | गाहक %d देते हैं। दाम %d है।
+So it was right. | یعنی پیسے ٹھیک تھے۔ | यानी पैसे ठीक थे।
+You got only %d. | آپ کو صرف %d ملے۔ | आपको सिर्फ़ %d मिले।
+One of these isn't needed. Take it back. | ان میں سے ایک زیادہ ہے۔ اسے واپس لیجیے۔ | इनमें से एक ज़्यादा है। उसे वापस लीजिए।
+That's too much. Count again. | یہ زیادہ ہیں۔ پھر سے گنیے۔ | ये ज़्यादा हैं। फिर से गिनिए।
+That's too little. Count again. | یہ کم ہیں۔ پھر سے گنیے۔ | ये कम हैं। फिर से गिनिए।
+We've finished shopping | خریداری ہو گئی | ख़रीदारी हो गई
+Not this one after all | رہنے دیجیے، یہ نہیں | रहने दीजिए, यह नहीं
+One of you has a stall, and the other has come to buy. Bargain in your own words. The money is on the phone. | ایک کی دکان ہے، دوسرے کچھ خریدنے آئے ہیں۔ اپنے لفظوں میں مول بھاؤ کیجیے۔ پیسے فون پر ہیں۔ | एक की दुकान है, दूसरे कुछ ख़रीदने आए हैं। अपने शब्दों में मोल-भाव कीजिए। पैसे फ़ोन पर हैं।
+Now the other part, at another stall. | اب دوسرا کردار، ایک اور دکان پر۔ | अब दूसरा किरदार, एक और दुकान पर।
+How did it go? | سودا کیسا رہا؟ | सौदा कैसा रहा?
+Sold for %d | %d میں بکا | %d में बिका
+First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
+The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
+Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
+Your guide reads | آپ کے رہنما کیا پڑھیں گے؟ | आपके रहनुमा क्या पढ़ेंगे?
+Give the phone to your guide. | فون اپنے رہنما کو دے دیجیے۔ | फ़ोन अपने रहनुमा को दे दीजिए।
