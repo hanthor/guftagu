@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
-| [Phase 1](phase-1.md) | 8 | 11 | 8 |
+| [Phase 1](phase-1.md) | 9 | 11 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
 | [Phase 3](phase-3.md) | 6 | 9 | 3 |
 | [Phase 4](phase-4.md) | 2 | 7 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **38** | **49** | **19** |
+| **All** | **39** | **49** | **18** |
 
 ## What can start now
 
@@ -20,13 +20,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
-1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
 1. [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) (1 waits for it)
 1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
 1. [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) (1 waits for it)
+1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 
 ### Writing and drawing
 
@@ -54,9 +54,9 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 485 | 250 |
-| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 34 | 12 |
-| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 363 | 360 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 499 | 250 |
+| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 51 | 12 |
+| [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 532 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 15 | 10 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
@@ -86,7 +86,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
 | [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) | partial | code | Positions can be recognised in five drawings; nothing can be moved. |
 | [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | partial | content | Doers are covered; receivers, owners and dropped pronouns are not. |
-| [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) | missing | code | All of it. |
 | [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
 | [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day) | partial | content | Phrases exist in the first unit; there's no listening game about who says what to whom. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |

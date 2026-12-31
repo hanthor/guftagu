@@ -166,6 +166,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
+                    Bingo.KEY -> BingoScreen(env)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)

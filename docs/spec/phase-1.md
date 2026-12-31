@@ -106,9 +106,10 @@ I, you, we, they; me, him, her; whose. Learnt from pictures of people doing thin
 - Must: colours and sizes tell apart things that are otherwise the same.
 - Must: numbers from one to ten by ear, then to a hundred, then prices.
 - Must: a number game for two or more people.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-01, P1-02
+- Have: app/src/main/assets/languages/ur/pointing.txt#sizes, app/src/main/assets/languages/ur/numbers.txt, core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun near, core/src/commonMain/kotlin/app/guftagu/Bingo.kt#class Bingo, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#numbersGoToAHundredAndThenIntoPrices, core/src/commonTest/kotlin/app/guftagu/BingoTest.kt, ui/src/commonMain/kotlin/app/guftagu/BingoScreen.kt, web/test/bingo.test.mjs
 - Audit: constrained_talk_scenes
 - Source: Phase 1 guide, meetings 7, 12 and 13
 

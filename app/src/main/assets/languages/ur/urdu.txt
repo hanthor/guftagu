@@ -4190,3 +4190,56 @@ Tap a picture to hear its part. | کسی تصویر کو چھو کر اس کا �
 Your own telling | آپ کی سنائی ہوئی کہانی | आपकी सुनाई हुई कहानी
 Tell it your own way, with the words you have. It needn't sound like your helper's. | اپنے انداز میں سنائیے، جو لفظ آتے ہیں ان سے۔ مددگار جیسی ہونا ضروری نہیں۔ | अपने अंदाज़ में सुनाइए, जो शब्द आते हैं उनसे। मददगार जैसी होना ज़रूरी नहीं।
 ek din | ایک دن | एक दिन
+
+Number bingo | گنتی کا تمبولا | गिनती का तंबोला
+Two or more people, a card each, and numbers to listen for | دو یا زیادہ لوگ، سب کا اپنا کارڈ، اور سن کر پہچاننے کے لیے گنتی | दो या ज़्यादा लोग, सबका अपना कार्ड, और सुनकर पहचानने के लिए गिनती
+A number is called. Whoever has it marks it, and the first to fill a card wins. | ایک نمبر بولا جاتا ہے۔ جس کے پاس ہو وہ نشان لگائے، اور جس کا کارڈ پہلے بھرے وہ جیتا۔ | एक नंबर बोला जाता है। जिसके पास हो वह निशान लगाए, और जिसका कार्ड पहले भरे वह जीता।
+Numbers up to | گنتی کہاں تک؟ | गिनती कहाँ तक?
+Cards | کارڈ | कार्ड
+%d on this screen | اس اسکرین پر %d | इस स्क्रीन पर %d
+On paper | کاغذ پر | काग़ज़ पर
+Put the phone where everyone can reach it. Each of you has a card. | فون ایسی جگہ رکھیے جہاں سب کا ہاتھ پہنچے۔ سب کا اپنا اپنا کارڈ ہے۔ | फ़ोन ऐसी जगह रखिए जहाँ सबका हाथ पहुँचे। सबका अपना-अपना कार्ड है।
+For as many people as you like. Everyone writes a card of their own. | جتنے لوگ چاہیں کھیلیں۔ سب اپنا اپنا کارڈ خود لکھیں۔ | जितने लोग चाहें खेलें। सब अपना-अपना कार्ड ख़ुद लिखें।
+Who calls the numbers? | نمبر کون بولے گا؟ | नंबर कौन बोलेगा?
+The phone | فون | फ़ोन
+One of us | ہم میں سے کوئی | हम में से कोई
+Next number | اگلا نمبر | अगला नंबर
+Another game | ایک اور بازی | एक और बाज़ी
+Player %d | کھلاڑی %d | खिलाड़ी %d
+Player %d has a full card! | کھلاڑی %d کا کارڈ بھر گیا! | खिलाड़ी %d का कार्ड भर गया!
+Every number has been called | سارے نمبر بولے جا چکے ہیں | सारे नंबर बोले जा चुके हैं
+Tap a number to hear it again. | نمبر چھو کر پھر سنیے۔ | नंबर छूकर फिर सुनिए।
+Only the caller looks at the screen. Read the number out. | اسکرین صرف وہی دیکھے جو نمبر بول رہا ہے۔ نمبر زور سے پڑھیے۔ | स्क्रीन सिर्फ़ वही देखे जो नंबर बोल रहा है। नंबर ज़ोर से पढ़िए।
+Listen. Who has it? | سنیے۔ یہ کس کے پاس ہے؟ | सुनिए। यह किसके पास है?
+Everyone writes down %d of these numbers | سب ان میں سے اپنی پسند کے نمبر لکھیں: %d | सब इनमें से अपनी पसंद के नंबर लिखें: %d
+Show the number | نمبر دکھائیے | नंबर दिखाइए
+The first with every number marked wins. | جس کے سارے نمبروں پر پہلے نشان لگے وہ جیتا۔ | जिसके सारे नंबरों पर पहले निशान लगे वह जीता।
+What has been called | اب تک کے نمبر | अब तक के नंबर
+The last one was %d | پچھلا نمبر تھا: %d | पिछला नंबर था: %d
+Colours | رنگ | रंग
+Eleven balls, and only the colour is different | گیارہ گیندیں، صرف رنگ الگ | ग्यारह गेंदें, सिर्फ़ रंग अलग
+A blue cup, a blue shirt | نیلا کپ، نیلی قمیض | नीला कप, नीली क़मीज़
+How a colour changes with the thing it goes with | چیز کے ساتھ رنگ کا لفظ بھی بدلتا ہے | चीज़ के साथ रंग का शब्द भी बदलता है
+Big and small | بڑا اور چھوٹا | बड़ा और छोटा
+The same thing twice, but not the same size | چیز ایک ہی، سائز الگ | चीज़ एक ही, साइज़ अलग
+One to ten | ایک سے دس تک | एक से दस तक
+Apples to count by ear | سن کر گننے کے لیے سیب | सुनकर गिनने के लिए सेब
+How many? | کتنے؟ | कितने?
+Eggs, books and birds | انڈے، کتابیں اور چڑیاں | अंडे, किताबें और चिड़ियाँ
+Eleven to twenty | گیارہ سے بیس تک | ग्यारह से बीस तक
+Each is a word of its own | ہر ایک کا اپنا لفظ | हर एक का अपना शब्द
+Thirty to a hundred | تیس سے سو تک | तीस से सौ तक
+In tens | دس دس کر کے | दस-दस करके
+Coins and notes | سکے اور نوٹ | सिक्के और नोट
+Money to pick out by ear | سن کر پہچاننے کے لیے پیسے | सुनकर पहचानने के लिए पैसे
+What does it cost? | یہ کتنے کا ہے؟ | यह कितने का है?
+The same thing at two prices, and two things at one price | ایک چیز کے دو دام، اور دو چیزوں کا ایک دام | एक चीज़ के दो दाम, और दो चीज़ों का एक दाम
+Nine numbers, each a word of its own | نو نمبر، ہر ایک کا اپنا لفظ | नौ नंबर, हर एक का अपना शब्द
+21 to 29 | 21 سے 29 تک | 21 से 29 तक
+31 to 39 | 31 سے 39 تک | 31 से 39 तक
+41 to 49 | 41 سے 49 تک | 41 से 49 तक
+51 to 59 | 51 سے 59 تک | 51 से 59 तक
+61 to 69 | 61 سے 69 تک | 61 से 69 तक
+71 to 79 | 71 سے 79 تک | 71 से 79 तक
+81 to 89 | 81 سے 89 تک | 81 से 89 तक
+91 to 99 | 91 سے 99 تک | 91 से 99 तक

@@ -2,6 +2,16 @@ package app.guftagu
 
 import kotlin.random.Random
 
+/** The numbers, as numbers.txt has them, and the numbers at the end of pictures' names. */
+object Numbers {
+    private val RANGE = Regex("(.*_)(\\d+)\\.\\.(\\d+)")
+    fun read(text: String): Map<Int, Line> = text.lines().filter { '|' in it && !it.startsWith("//") }.associate { val c = Content.cells(it); c[0].toInt() to Line(c[1], c[2], c[3], c[4]) }
+    /** "number_21..29" is nine names, and any other is itself. */
+    fun each(name: String): List<String> = RANGE.matchEntire(name)?.destructured?.let { (start, from, to) -> (from.toInt()..to.toInt()).map { "$start$it" } } ?: listOf(name)
+    /** 40 for "chai_40", or null for a name without a number. */
+    fun of(name: String): Int? = name.substringAfterLast('_', "").toIntOrNull()
+}
+
 /** A picture and its name. [many] when speakers use the plural for it: ye chaawal hain. With [doing], [line] is a whole sentence instead of a name: larka daur raha hai. */
 data class PointItem(val picture: String, val line: Line, val many: Boolean = false, val doing: Boolean = false) {
     private fun say(ur: String, hi: String, ro: String, en: String): Line {
@@ -30,6 +40,14 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
         1 -> say("@ دکھائیے۔", "@ दिखाइए।", "@ dikhaaiye.", "Show me @.")
         2 -> say("کس تصویر میں @ #؟", "किस तस्वीर में @ #?", "kis tasveer mein @ #?", "Which picture has @?")
         else -> say("اب @ ڈھونڈیے۔", "अब @ ढूँढिए।", "ab @ dhoondiye.", "Now find @.")
+    }
+    private val words by lazy { line.hi.split(' ').toSet() }
+    /** Whether one name fits both pictures: a big red ball is a red ball too, so nobody could say which is meant. */
+    fun clashes(o: PointItem) = words.containsAll(o.words) || o.words.containsAll(words)
+    /** How easily one is taken for the other: by the words both names have, or for two numbers by the digits they share. */
+    fun near(o: PointItem): Int {
+        val a = Numbers.of(picture); val b = Numbers.of(o.picture)
+        return words.count { it in o.words } + if (a == null || b == null) 0 else (if (a / 10 == b / 10) 1 else 0) + if (a % 10 == b % 10) 1 else 0
     }
     companion object { const val WAYS = 4 }
 }
@@ -103,7 +121,13 @@ class PointRun(val order: List<PointItem>, seed: Int) {
         return named(new, (others(new, WIDEST - 1) + new).shuffled(luck))
     }
 
-    private fun others(than: PointItem, most: Int) = order.take(open).filter { it != than }.shuffled(luck).take(most)
+    /** Others to choose from. The two most like it are always there, such as the small red ball and the big blue one for the big red one, so that every word counts. */
+    private fun others(than: PointItem, most: Int): List<PointItem> {
+        val from = order.take(open).filter { it != than }.shuffled(luck)
+        val near = if (most <= LIKE) emptyList() else from.filter { it.near(than) > 0 && !it.clashes(than) }.sortedByDescending { it.near(than) }.take(LIKE)
+        // No two that one name fits. With nothing else to choose from, there still has to be a choice.
+        return (near + (from - near.toSet())).fold(emptyList<PointItem>()) { l, i -> if (l.size == most || i.clashes(than)) l else l + i }.ifEmpty { from.take(1) }
+    }
 
     private fun ask(): PointStep {
         val inPlay = order.take(open); val newest = inPlay.last()
@@ -125,6 +149,8 @@ class PointRun(val order: List<PointItem>, seed: Int) {
     companion object {
         /** The most pictures on the screen at once. */
         const val WIDEST = 6
+        /** How many of them are the ones most like the one asked for. */
+        private const val LIKE = 2
         /** Questions before another picture may join. */
         private const val EACH = 3
         /** Questions for each picture, after which the session ends however it went. */
@@ -156,9 +182,15 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
         /** The page of every picture met so far. */
         const val BOOK = "pointed"
 
-        fun readAll(text: String): List<PointPack> = Content.blocks(text).map { (h, body) ->
-            PointPack(h[0], h[1], h[2], body.filter { it.startsWith('=') }.map { raw ->
-                val p = Content.cells(raw.drop(1)); PointItem(p[0], Line(p[1], p[2], p[3], p[4]), p.getOrNull(5) == "many", p.getOrNull(5) == "doing")
+        /** The top of pointing.txt says how it is written. */
+        fun readAll(text: String, numbers: Map<Int, Line> = emptyMap()): List<PointPack> = Content.blocks(text.lines().filter { !it.startsWith("//") }.joinToString("\n")).map { (h, body) ->
+            PointPack(h[0], h[1], h[2], body.filter { it.startsWith('=') }.flatMap { raw ->
+                val p = Content.cells(raw.drop(1))
+                Numbers.each(p[0]).map { pic ->
+                    val n = if (p.drop(1).any { '@' in it }) requireNotNull(numbers[Numbers.of(pic)]) { "numbers.txt has no number for $pic" } else null
+                    fun cell(i: Int, said: String?) = if (said == null) p[i] else p[i].replace("@", said)
+                    PointItem(pic, Line(cell(1, n?.ur), cell(2, n?.hi), cell(3, n?.ro), cell(4, n?.en)), p.getOrNull(5) == "many", p.getOrNull(5) == "doing")
+                }
             })
         }
 

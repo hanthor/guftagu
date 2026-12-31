@@ -117,10 +117,16 @@ def listed(name):
     return len(re.findall(r'(?:^\s*|Line\([^()]*\), )"\w+" to ', body, re.M))
 
 
+def each(name):
+    """The pictures one line stands for: number_21..29 is nine."""
+    several = re.fullmatch(r'(.*_)(\d+)\.\.(\d+)', name)
+    return [f'{several[1]}{n}' for n in range(int(several[2]), int(several[3]) + 1)] if several else [name]
+
+
 MEASURES = {
     'art': lambda: len(heads('art.txt')) + len(heads('drawings.txt')),
     'pointing_packs': lambda: len(heads('pointing.txt')),
-    'pointing_items': lambda: len({l.split('|')[0].strip(' =') for l in asset('pointing.txt').splitlines() if l.startswith('= ')}),
+    'pointing_items': lambda: len({n for l in asset('pointing.txt').splitlines() if l.startswith('= ') for n in each(l.split('|')[0].strip(' ='))}),
     'rescue': lambda: listed('RESCUE'),
     'scenes': lambda: listed('SCENES'),
     'phoneme_packs': lambda: len(heads('phonemes.txt')),

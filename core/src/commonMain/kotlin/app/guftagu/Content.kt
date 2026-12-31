@@ -210,10 +210,12 @@ class Content(read: (String) -> String) {
     var phonemes = PhonemePack.readAll(tryTaught("phonemes.txt")); private set
     /** Takes in phonemes.txt later. The web version fetches it only once someone opens ear training. */
     fun phonemes(text: String) { phonemes = PhonemePack.readAll(text) }
+    /** How each number up to a hundred is said, and a few round ones above. */
+    var numbers = Numbers.read(tryTaught("numbers.txt")); private set
     /** Packs of pictures to point at by ear, from the very first day. */
-    var pointing = PointPack.readAll(tryTaught("pointing.txt")); private set
-    /** Takes in pointing.txt later. The web version fetches it only once someone opens the packs. */
-    fun pointing(text: String) { pointing = PointPack.readAll(text) }
+    var pointing = PointPack.readAll(tryTaught("pointing.txt"), numbers); private set
+    /** Takes in pointing.txt and numbers.txt later. The web version fetches them only once someone opens the packs or the number game. */
+    fun pointing(text: String, numbers: String) { this.numbers = Numbers.read(numbers); pointing = PointPack.readAll(text, this.numbers) }
     /** Routines of commands to do alone, by ear. */
     var routines = Routine.readAll(tryTaught("commands.txt")); private set
     /** Takes in commands.txt later. The web version fetches it only once someone opens them. */

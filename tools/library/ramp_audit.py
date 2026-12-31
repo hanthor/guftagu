@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (51 packs, 532 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point',
         'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
@@ -1233,7 +1233,8 @@ def audit(lang='ur'):
     # pointing.txt (Phase 1A first words, alone or with a helper)
     pointing_txt = read_optional('pointing.txt', lang)
     if pointing_txt:
-        for h, _ in blocks(pointing_txt):
+        # Lines that start with // say how it is written.
+        for h, _ in blocks(re.sub(r'(?m)^//.*\n', '', pointing_txt)):
             expected_meta_keys.add(f'point:{h[0]}')
             m = meta_entries.get(f'point:{h[0]}')
             add('pointing', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')

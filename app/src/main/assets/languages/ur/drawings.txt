@@ -8,6 +8,7 @@
 //   *  takes the colour that is asked for: "red cup" paints it        +  takes a darker shade of that colour
 //   ~  is scenery, left out when the thing is put with others         ^  is in front of whatever is inside the thing
 // The ground needs no mark: whatever is as wide as the picture is left out too.
+// A thing with "label left top right bottom" has room for a number, which goes after its name: tag:40, note:100. The digits are things too, from digit_0 to digit_9.
 // After the colour behind it, a thing can say where others go: "on left right floor", "in left right floor", "under left right ceiling floor".
 //
 // A PICTURE is made of things, in words, with the colour behind it after another | if it shouldn't be sky:
@@ -17,6 +18,7 @@
 // " + " puts things side by side: big red ball + small red ball
 // "at" gives the middle, the floor and the height of a thing in the picture, for a scene of many things: tree at 20 70 50 + house at 80 70 40
 // Colours to ask for: red orange yellow green blue purple pink brown black white grey.
+// "number_21..29 | big card:@" makes nine pictures, number_21 to number_29.
 // Any thing here or in art.txt can be used, and a picture's name goes wherever a drawing's name does, such as pointing.txt.
 
 # water | sky
@@ -201,6 +203,43 @@ wood 3.2 M60,34V68q0,7 -6,7t-6,-6
 navy 2.4 M60,10V4
 clay* 0 M20,42Q24,10 60,10Q96,10 100,42Q93,34 86.6,42Q80,34 73.3,42Q66,34 60,42Q53,34 46.7,42Q40,34 33.3,42Q27,34 20,42Z
 
+// ---- Numbers, and what they are written on.
+# digit_0 | cream
+navy 9 oval 60 40 16 26
+# digit_1 | cream
+navy 9 M48,25L62,14V66
+# digit_2 | cream
+navy 9 M44,30a16,16 0 0,1 32,0c0,13 -24,22 -32,36h34
+# digit_3 | cream
+navy 9 M45,19q6,-5 14,-5a13,12.5 0 0,1 0,25a14,13.5 0 0,1 0,27q-9,0 -15,-6
+# digit_4 | cream
+navy 9 M66,66V14L42,50H78
+# digit_5 | cream
+navy 9 M73,14H49L46,38q6,-5 13,-5a16,16.5 0 0,1 0,33q-9,0 -15,-6
+# digit_6 | cream
+navy 9 M70,14Q44,24 44,50a16,16 0 1,0 32,0a16,16 0 0,0 -32,0
+# digit_7 | cream
+navy 9 M43,14H76L55,66
+# digit_8 | cream
+navy 9 oval 60 27 12.5 13
+navy 9 oval 60 53 15.5 13
+# digit_9 | cream
+navy 9 M50,66Q76,56 76,30a16,16 0 1,0 -32,0a16,16 0 0,0 32,0
+# card | sky | label 24 16 96 64
+white 0 box 14,8 92,64 10
+navy 1.8 box 14,8 92,64 10
+# tag | mint | label 38 24 98 56
+gold* 0 M34,14H102a5,5 0 0,1 5,5V61a5,5 0 0,1 -5,5H34L12,40Z
+navy 1.8 M34,14H102a5,5 0 0,1 5,5V61a5,5 0 0,1 -5,5H34L12,40Z
+white 0 circle 26 40 4.5
+# note | cream | label 38 26 82 54
+teal* 0 box 8,12 104,56 4
+white 1.8 box 13,17 94,46 2
+white 0 box 32,21 56,38 8
+# rupee | sky | label 42 26 78 54
+E08A3C 0 circle 60 40 32
+gold 0 circle 60 40 27
+
 // ---- Colours: things that are otherwise the same.
 = ball_red | red ball
 = ball_orange | orange ball
@@ -260,6 +299,58 @@ clay* 0 M20,42Q24,10 60,10Q96,10 100,42Q93,34 86.6,42Q80,34 73.3,42Q66,34 60,42Q
 = ball_front_box | red ball in front of box
 = apples_on_table_3 | 3 apple on table
 
+// For the packs in pointing.txt.
+= cup_red | red cup
+= cup_yellow | yellow cup
+= cup_green | green cup
+= cup_blue | blue cup
+= cup_black | black cup
+= cup_white | white cup
+= cup_big | big cup
+= cup_small | small cup
+= ball_big_red | big red ball
+= ball_small_red | small red ball
+= ball_big_blue | big blue ball
+= ball_small_blue | small blue ball
+= ball_big_yellow | big yellow ball
+= ball_small_yellow | small yellow ball
+= ball_big_green | big green ball
+= ball_small_green | small green ball
+= eggs_2 | 2 egg
+= eggs_5 | 5 egg
+= books_3 | 3 stories
+= books_6 | 6 stories
+= cups_4 | 4 cup
+= cups_7 | 7 cup
+= birds_2 | 2 bird
+= birds_9 | 9 bird
+= bananas_8 | 8 banana
+= bananas_10 | 10 banana
+= number_11..100 | big card:@
+= coin_1 | big rupee:1
+= coin_5 | big rupee:5
+= note_10 | big orange note:10
+= note_20 | big green note:20
+= note_50 | big blue note:50
+= note_100 | big pink note:100
+= note_500 | big purple note:500
+= rupees_15 | orange note:10 at 40 41 30 + rupee:5 at 84 70 34
+= rupees_30 | orange note:10 at 40 41 30 + green note:20 at 80 74 30
+= rupees_70 | blue note:50 at 40 41 30 + green note:20 at 80 74 30
+= rupees_150 | pink note:100 at 40 41 30 + blue note:50 at 80 74 30
+= chai_10 | chai + big tag:10
+= chai_20 | chai + big tag:20
+= cup_20 | cup + big tag:20
+= cup_60 | cup + big tag:60
+= ball_60 | ball + big tag:60
+= ball_80 | ball + big tag:80
+= book_80 | stories + big tag:80
+= book_150 | stories + big tag:150
+= book_250 | stories + big tag:250
+= umbrella_250 | umbrella + big tag:250
+= umbrella_300 | umbrella + big tag:300
+= shirt_500 | shirt + big tag:500
+= shirt_1000 | shirt + big tag:1000
 // For the role-plays in role_plays.txt.
 # mobile | sand
 navy 0 M44,10h32a5,5 0 0,1 5,5v50a5,5 0 0,1 -5,5h-32a5,5 0 0,1 -5,-5v-50a5,5 0 0,1 5,-5Z
