@@ -71,25 +71,40 @@ object PhraseNotice {
         }
     }
 
+    /** What [answered] needs of the phone's notification centre, which can't be had in a test. */
+    interface Shade {
+        /** Takes the notification [id] away. */
+        fun remove(id: String)
+        /** Puts [next] in the place of the notification [id], then calls [then] on the main thread. */
+        fun replace(id: String, next: UNNotificationContent, then: () -> Unit)
+    }
+
+    private object Phone : Shade {
+        override fun remove(id: String) = UNUserNotificationCenter.currentNotificationCenter().removeDeliveredNotificationsWithIdentifiers(listOf(id))
+        override fun replace(id: String, next: UNNotificationContent, then: () -> Unit) =
+            UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(UNNotificationRequest.requestWithIdentifier(id, next, null)) {
+                // This arrives on another thread, but the phone wants its handler called on the main one.
+                dispatch_async(dispatch_get_main_queue()) { then() }
+            }
+    }
+
     /**
      * For the app's notification delegate: puts the next step in the card's place, or takes the card away if it is out of date.
      * Other notifications, taps and dismissals are left to the app. Always calls [done], the phone's completion handler, once.
      */
-    fun answered(response: UNNotificationResponse, content: Content, store: Store, t: Tongue, picture: (String) -> UNNotificationAttachment? = { null }, done: () -> Unit) {
-        val asked = response.notification.request
-        val action = response.actionIdentifier
+    fun answered(response: UNNotificationResponse, content: Content, store: Store, t: Tongue, picture: (String) -> UNNotificationAttachment? = { null }, done: () -> Unit) =
+        answered(response.notification.request, response.actionIdentifier, content, store, t, picture, Phone, done)
+
+    /** [answered] for the notification [asked] and the button [action], which a test can make without iOS's response. */
+    fun answered(asked: UNNotificationRequest, action: String, content: Content, store: Store, t: Tongue, picture: (String) -> UNNotificationAttachment? = { null }, shade: Shade, done: () -> Unit) {
         // Taps go first: a notification without buttons may have no category at all.
         if (action == UNNotificationDefaultActionIdentifier || action == UNNotificationDismissActionIdentifier || asked.content.categoryIdentifier !in steps) { done(); return }
-        val center = UNUserNotificationCenter.currentNotificationCenter()
         val next = next(asked.content.userInfo, action, content, store, t, picture)
         if (next == null) {
-            center.removeDeliveredNotificationsWithIdentifiers(listOf(asked.identifier))
+            shade.remove(asked.identifier)
             done(); return
         }
-        center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier(asked.identifier, next, null)) {
-            // This arrives on another thread, but the phone wants its handler called on the main one.
-            dispatch_async(dispatch_get_main_queue()) { done() }
-        }
+        shade.replace(asked.identifier, next, done)
     }
 
     /** The category and the card's key of a notification, each null if it has none. iOS leaves out what was never set, though its headers promise it. */

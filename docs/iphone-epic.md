@@ -106,10 +106,11 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
-- **Still to do,** now that the iPhone app plans its notifications (A3.1):
-  - Create the app's `Reminders` with `PhrasePicture(...).attachment` and with phrase cards among its `kinds`, so that the cards have their pictures. Offer them on the reminders page.
-  - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
-  - Try it all in the running app.
+- **In the app now:** the notification delegate, the app's only one. `PhoneApp.swift` calls `setUpNotifications()` as the app finishes launching, also when iOS starts it in the background to deliver a button press. The delegate passes the press to `PhraseNotice.answered`, which saves the mark, then plans again (`Replans.settle()`) before it calls the phone's completion handler. It stays dormant until phrase cards are planned.
+- **Still to do:**
+  - Create the app's `Reminders` with `PhrasePicture(...).attachment` and with `PHRASE` among its `kinds`, so that the cards have their pictures.
+  - Offer phrase cards on the reminders page.
+  - Try it all on a phone or a simulator. **Nothing here has been tried on either.** `CardAnswersTest` has not run, because the `iphone` job is turned off.
 
 **A3.3 A line to answer.** *Size M*
 - As a learner, I can type a reply in the notification and see a good answer.
