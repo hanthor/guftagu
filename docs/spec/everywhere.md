@@ -78,11 +78,10 @@ A learner can see which activities come next in their phase, and which are done,
 - Must: each phase page lists its activities in the order this specification gives them, with what is done.
 - Must: finishing a phase's activities offers the next phase's check, and never forces it.
 - Must: a learner can go back to an earlier phase's activities at any time.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02, P1-04
-- Have: ui/src/commonMain/kotlin/app/guftagu/PhaseScreen.kt, core/src/commonMain/kotlin/app/guftagu/PhaseEngine.kt
-- Gap: The roadmap page describes six phases, but there is no ordered list of sessions inside one.
+- Have: core/src/commonMain/kotlin/app/guftagu/Road.kt, core/src/commonTest/kotlin/app/guftagu/RoadTest.kt, core/src/commonMain/kotlin/app/guftagu/PhaseEngine.kt#Road.finished, ui/src/commonMain/kotlin/app/guftagu/PathScreen.kt, web/src/play.js#async function path, web/test/path.test.mjs
 - Source: every guide, order of activities
 
 ### X-09 · Know when to move on

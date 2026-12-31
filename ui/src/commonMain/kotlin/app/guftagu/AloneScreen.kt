@@ -25,7 +25,8 @@ import androidx.compose.ui.unit.dp
         Text(tr("You're through this level when"), style = MaterialTheme.typography.titleMedium)
         Text(env.gist(end), style = MaterialTheme.typography.bodyLarge)
     } }
-    Text(tr("In place of a guide"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+    OutlinedButton({ open("phase:${phase.number}") }, Modifier.fillMaxWidth()) { Text(tr("See the activities")) }
+    Text(tr("In place of a helper"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Alone.standIns(phase.number, set.listenOnly).forEach { i -> key(i.route) { Entry(i.name, null, env.gist(i.why), false) { open(i.route) } } }
     Text(tr("Find people to talk to"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Quiet("Nothing here replaces people. One person, half an hour a week, already changes a lot.")

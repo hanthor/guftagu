@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
         if (set.effectiveSpeakPhase < current.number) {
             Quiet(tr("Listening-only") + " · " + tr("Level %d: %s", set.effectiveSpeakPhase, tr(Phase.of(set.effectiveSpeakPhase).title)))
         }
+        Button({ open("phase:${current.number}") }) { Text(tr("See the activities")) }
         // The first two levels wait for enough listening, so there Today offers the check. From the third on, someone may be ready long before their record shows it.
         if (current.number in 3..LevelCheck.LAST && !PhaseEngine.snoozed(s, current.number + 1) && LevelCheck.possible(env.content, env.library, s, current.number)) {
             Text(tr("Think you're ready for the next level?"), style = MaterialTheme.typography.titleMedium)
@@ -76,6 +77,7 @@ import androidx.compose.ui.unit.dp
                 if (here) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 8.dp), MaterialTheme.colorScheme.secondary)
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!here) TextButton({ open("phase:${p.number}") }) { Text(tr("See the activities")) }
                 if (!here) TextButton({ s.update { it.withPhase(p.number, pinned = true) } }) {
                     Text(tr("Jump to this level"))
                 }
