@@ -134,7 +134,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 audio { width: 100%; }
 /* Telling something: the clock, words that may help, and a recording to move about in. */
 .clock { text-align: center; font-size: 3.5rem; line-height: 1.2; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; } .talking .clock { color: var(--primary); }
-.bit { background: var(--second-soft); color: var(--on-second-soft); border-radius: 12px; padding: .375rem .75rem; } .part.tight { gap: .125rem; } .start { justify-content: flex-start; }
+.bit { background: var(--second-soft); color: var(--on-second-soft); border-radius: 12px; padding: .375rem .75rem; } .part.tight { gap: .125rem; } .ticks { display: flex; flex-wrap: wrap; gap: .375rem; font-size: .8125rem; } .ticks .bit { padding: .125rem .5rem; } .ticks .bit:not(.on) { background: none; box-shadow: inset 0 0 0 1px var(--line); color: inherit; } .start { justify-content: flex-start; }
 .tape { gap: .5rem; } input[type=range] { width: 100%; min-height: 2rem; margin: 0; accent-color: var(--second); } input[type=file] { max-width: 100%; } label > input[type=file] { display: block; margin-top: .25rem; } .tape button:disabled, .edge:disabled, .tonal:disabled { opacity: .45; cursor: default; }
 /* Nothing is read aloud into somebody's story, and while it's told there is only listening to do. */
 .talking .listen, .talking > .danger, .talking > .play:last-child { display: none; }
