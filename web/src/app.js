@@ -607,13 +607,17 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), load: { pointing: loadPointing, routines: loadRoutines, boards: loadBoards, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, week: loadWeek, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), load: { week: loadWeek, sittings: loadSittings, frames: loadFrames, pointing: loadPointing, routines: loadRoutines, boards: loadBoards, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await Promise.all([voice.ready(), ['pictures', 'newwords', 'past'].includes(name) ? loadSittings() : name === 'forms' && loadFrames()]) } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
 let taking = null, weekLoading = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+/** What core/src/texts holds: for helper sessions, and for the forms. */
+const holding = {}, holds = name => web.holdsIt(name + '.txt') ? null : holding[name] ??= reading(A[name]).then(t => web.hold(name + '.txt', t)).finally(() => { holding[name] = null }), loadSittings = () => holds('sittings'), loadFrames = () => holds('frames')
+/** Opens a page for a learner and a helper once its texts are here. */
+async function sitting(title, back, open) { const mine = here(); try { await loadSittings() } catch { return mine === here() && pointAgain(title, back, () => sitting(title, back, open)) } if (mine === here()) return open() }
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
@@ -1222,7 +1226,7 @@ async function bingo() {
 // ---- Saying what is known by ear, up to three tries at a word. The takes are only ever in this page's memory.
 async function sayAlone() {
   const mine = here(), title = tr('Say what you know by ear'), top = { title, back: '/practise/speaking' }
-  try { await Promise.all([loadPointing(), voice.ready()]) } catch { return mine === here() && pointAgain(title, '/practise/speaking', sayAlone) } if (mine !== here()) return
+  try { await Promise.all([loadPointing(), loadSittings(), voice.ready()]) } catch { return mine === here() && pointAgain(title, '/practise/speaking', sayAlone) } if (mine !== here()) return
   const items = web.sayAlone(Math.floor(Math.random() * 2 ** 31)), MOST = web.sayMost(), [time, to] = timed()
   if (!items.length) return page({ ...top, bottom: link(tr('First words, one at a time'), '/point', 'main') }, h('h2', {}, tr('Words you know by ear come here from the next day on.')), quiet('Learn a few by ear first. Speaking is easier once you know how a word sounds.'))
   let at = 0, tries = 0, rec = null, url = null, audio = null, shown = false, problem = null, gone = false
@@ -2768,11 +2772,11 @@ function route() {
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
   else if (['/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/tales', '/swaps', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
-  else if (p === '/together') return together()
-  else if (p === '/smalltalk') return smallNotes()
+  else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
+  else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return meeting()
   else if (p.startsWith('/met/')) return metOne(+arg)
-  else if (p === '/partner') return partner()
+  else if (p === '/partner') return sitting(tr('Half the facts each'), '/', partner)
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
   else if (p === '/sketches') return sketchesPage()
