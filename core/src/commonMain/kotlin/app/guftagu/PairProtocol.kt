@@ -150,6 +150,12 @@ object PairProtocol {
             val pictureId: String,
         ) : ControlFrame()
 
+        /** The new words marked so far in a picture story, all of them each time, as [NewWords.write] has them. Either phone may mark one. */
+        data class WordMarks(
+            val sessionId: String,
+            val marks: String,
+        ) : ControlFrame()
+
         data class PanelRecording(
             val sessionId: String,
             val stepId: String,
@@ -285,6 +291,11 @@ object PairProtocol {
             put("stepIndex", frame.stepIndex)
             put("pictureId", frame.pictureId)
         }
+        is ControlFrame.WordMarks -> buildJsonObject {
+            put("type", "WORD_MARKS")
+            put("sessionId", frame.sessionId)
+            put("marks", frame.marks)
+        }
         is ControlFrame.PanelRecording -> buildJsonObject {
             put("type", "PANEL_RECORDING")
             put("sessionId", frame.sessionId)
@@ -409,6 +420,10 @@ object PairProtocol {
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 stepIndex = o["stepIndex"]?.jsonPrimitive?.intOrNull ?: -1,
                 pictureId = o["pictureId"]?.jsonPrimitive?.content.orEmpty(),
+            )
+            "WORD_MARKS" -> ControlFrame.WordMarks(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                marks = o["marks"]?.jsonPrimitive?.content.orEmpty(),
             )
             "PANEL_RECORDING" -> ControlFrame.PanelRecording(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),

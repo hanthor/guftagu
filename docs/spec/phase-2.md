@@ -11,10 +11,9 @@ Page by page, the learner says what is happening now, however roughly, and the t
 - Must: at least 20 wordless stories of six pictures or more, with settings a South Asian speaker knows.
 - Must: the helper gets questions to ask on each page, not a script to read.
 - Must: new words are kept as the pair goes, with the page they came from.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: core/src/commonMain/kotlin/app/guftagu/Wordless.kt#val STORIES, tools/art/wordless/stories.py, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#ourOwnStoriesHaveAQuestionForEachPicture, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt
-- Gap: New words aren't kept with their page.
+- Have: core/src/commonMain/kotlin/app/guftagu/Wordless.kt#val STORIES, tools/art/wordless/stories.py, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#ourOwnStoriesHaveAQuestionForEachPicture, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt, core/src/commonMain/kotlin/app/guftagu/NewWords.kt#data class WordMark
 - Check: wordless_stories >= 20
 - Audit: wordless_story_2a
 - Source: Phase 2 guide, 2A
@@ -36,11 +35,10 @@ When the book is finished the helper records it: in detail page by page, then fl
 - Must: at the end of a session the helper records each new word in a sentence that shows its meaning.
 - Must: the learner listens and points at the page each belongs to.
 - Must: these recordings join the shelf.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-01, X-05
-- Have: ui/src/commonMain/kotlin/app/guftagu/ClipScreen.kt, ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt
-- Gap: Word recordings can be made while clarifying a recording, not from a picture story.
+- Have: core/src/commonMain/kotlin/app/guftagu/NewWords.kt#object NewWords, core/src/commonMain/kotlin/app/guftagu/Shelf.kt#NewWords.mine, ui/src/commonMain/kotlin/app/guftagu/NewWordsScreen.kt#fun RecordNewWords, core/src/commonTest/kotlin/app/guftagu/NewWordsTest.kt, ui/src/jvmTest/kotlin/app/guftagu/StripAndRecapScreensTest.kt#newWordsAreNumberedRecordedAndFoundAgain
 - Source: Phase 2 guide, 2A, after each part
 
 ### P2-04 · Small talk to begin

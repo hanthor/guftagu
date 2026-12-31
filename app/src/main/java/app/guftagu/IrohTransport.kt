@@ -295,6 +295,7 @@ class IrohTransport(
                             is PairProtocol.ControlFrame.SessionStart,
                             is PairProtocol.ControlFrame.StepAdvance,
                             is PairProtocol.ControlFrame.LearnerTap,
+                            is PairProtocol.ControlFrame.WordMarks,
                             is PairProtocol.ControlFrame.SessionEnd,
                             is PairProtocol.ControlFrame.BarrierStart,
                             is PairProtocol.ControlFrame.BarrierPick,
@@ -393,6 +394,7 @@ class IrohTransport(
         val cleanTitle = offer.title.ifBlank { offer.speaker.ifBlank { "Nurturer" } }
         val dur = offer.seconds.coerceAtLeast(1f)
         if (offer.saveToLibrary) {
+            val newWord = NewWords.sent(offer.sessionId, offer.stepId, offer.panelPath)
             val savedStory = PrivateStory(
                 id = safeId,
                 title = cleanTitle,
@@ -403,7 +405,7 @@ class IrohTransport(
                 seconds = dur,
                 createdAt = System.currentTimeMillis(),
                 script = offer.script,
-                segments = listOf(
+                segments = if (newWord != null) emptyList() else listOf(
                     StoryDraftSegment(
                         start = 0f,
                         end = dur,
@@ -414,6 +416,7 @@ class IrohTransport(
                 ),
                 sent = true,
                 sha256 = sha,
+                newWord = newWord,
             )
             main.post { onStoryReceived(savedStory) }
         }

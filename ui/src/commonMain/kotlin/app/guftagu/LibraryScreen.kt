@@ -222,7 +222,8 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
         }
         Text(tr("Personal recordings"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         Quiet("Kept privately on this phone only.")
-        personal.forEach { c ->
+        NewWords.sets(env.privateLibrary.stories).forEach { NewWordsEntry(env, it, open) }
+        personal.filterNot { NewWords.mine(it.id) }.forEach { c ->
             Entry(c.title, null, c.sub, "clip:${c.id}" in s.finished, Pic(env, "voices")) { open("clip:${c.id}") }
         }
         if (env.phone.canImportAudio) {
