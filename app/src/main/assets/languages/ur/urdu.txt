@@ -4677,3 +4677,20 @@ Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: |
 You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
 Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
 Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
+
+# P1-18: arranging, drawing and finding the differences, each with a hidden half
+What goes where | کون سی چیز کہاں | कौन-सी चीज़ कहाँ
+Say where four things go, in a room, a market or a town | بتائیے کہ کمرے، بازار یا شہر میں چار چیزیں کہاں جائیں گی | बताइए कि कमरे, बाज़ार या शहर में चार चीज़ें कहाँ जाएँगी
+Draw what you hear | جو سنیں، وہ بنائیے | जो सुनें, वह बनाइए
+One describes a drawing. The other draws it, and then puts it right | ایک تصویر کے بارے میں بتائے، دوسرا اسے بنائے اور پھر ٹھیک کرے | एक तस्वीर के बारे में बताए, दूसरा उसे बनाए और फिर ठीक करे
+Find the three differences | تین فرق ڈھونڈیے | तीन फ़र्क़ ढूँढिए
+Two pictures that are nearly the same: find out by talking what differs | دو تصویریں جو تقریباً ایک جیسی ہیں: باتوں سے پتا کیجیے کہ فرق کہاں ہے | दो तस्वीरें जो लगभग एक जैसी हैं: बातों से पता कीजिए कि फ़र्क़ कहाँ है
+Draw it here or on paper. Then let your partner see it, and change what they tell you to. | یہاں یا کاغذ پر بنائیے۔ پھر ساتھی کو دکھائیے، اور جو وہ کہیں، وہ بدلیے۔ | यहाँ या काग़ज़ पर बनाइए। फिर साथी को दिखाइए, और जो वे कहें, वह बदलिए।
+This is your picture. Your partner's is different in three places. Tap those places. | یہ آپ کی تصویر ہے۔ ساتھی کی تصویر تین جگہوں پر الگ ہے۔ وہ جگہیں چھوئیے۔ | यह आपकी तस्वीर है। साथी की तस्वीर तीन जगहों पर अलग है। वे जगहें छुइए।
+Your picture | آپ کی تصویر | आपकी तस्वीर
+Your partner's picture | ساتھی کی تصویر | साथी की तस्वीर
+The drawing | اصل تصویر | असल तस्वीर
+Your drawing | آپ کی بنائی ہوئی تصویر | आपकी बनाई हुई तस्वीर
+Your partner's drawing so far | ساتھی نے اب تک یہ بنایا ہے | साथी ने अब तक यह बनाया है
+Tell them what to change. | انھیں بتائیے کہ کیا بدلنا ہے۔ | उन्हें बताइए कि क्या बदलना है।
+Tap what you got right. | جو صحیح بنا ہو، اسے چھوئیے۔ | जो सही बना हो, उसे छुइए।

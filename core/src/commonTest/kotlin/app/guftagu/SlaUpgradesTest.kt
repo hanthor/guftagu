@@ -143,13 +143,14 @@ class SlaUpgradesTest {
 
     @Test fun barrierDeterminismSymmetricSplitHashSyncAndProtocol() {
         for (kind in BarrierKind.entries) {
-            val a = Barrier.build(kind, 48291, round = 0)
-            val b = Barrier.build(kind, 48291, round = 0)
+            val a = Barrier.build(kind, 48291, round = 0, halves = content.halves)
+            val b = Barrier.build(kind, 48291, round = 0, halves = content.halves)
             assertEquals(a, b, "deterministic build for $kind")
-            val r2 = Barrier.build(kind, 48291, round = 1)
+            val r2 = Barrier.build(kind, 48291, round = 1, halves = content.halves)
             assertNotEquals(a.badge.roundNumber, r2.badge.roundNumber)
 
-            // Complementary 50/50 split for peerA / peerB.
+            // Complementary 50/50 split for peerA / peerB. Where two pictures differ, neither knows.
+            if (kind == BarrierKind.DIFFER) { a.slots.forEach { sl -> assertTrue(a.asksSlot(BarrierRole.PEER_A, sl.index) && a.asksSlot(BarrierRole.PEER_B, sl.index)) }; continue }
             a.slots.forEach { sl ->
                 assertNotEquals(a.knowsSlot(BarrierRole.PEER_A, sl.index), a.knowsSlot(BarrierRole.PEER_B, sl.index))
                 assertEquals(a.asksSlot(BarrierRole.PEER_A, sl.index), a.knowsSlot(BarrierRole.PEER_B, sl.index))
