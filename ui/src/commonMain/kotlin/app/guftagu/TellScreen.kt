@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
 private fun Env.asked(id: String?) = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: content.real.prompts.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
+    ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Retellings.asked(id)
 internal fun Env.about(t: Telling?) = you(asked(t?.round)?.line ?: (content.topics.getOrNull(t?.topic ?: -1) ?: Telling.DAY).line)
 /** "Mon · 1:20" for the past week, and how long ago for older ones. */
 @Composable private fun whenSaid(env: Env, t: Telling): String {
@@ -50,7 +51,9 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
 @Composable fun TellScreen(env: Env, again: Telling?, open: (String) -> Unit, round: Prompt? = env.asked(again?.round), words: List<Line> = emptyList()) {
     val s = env.store
     val v = env.voiceNote
-    val topic = round?.let { Topic(it.line, ANSWER) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
+    // A picture story keeps its pictures in sight.
+    val pages = remember(round) { Retellings.pages(round?.id) }
+    val topic = round?.let { Topic(it.line, if (pages.isEmpty()) ANSWER else Retellings.HELPERS) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
     val line = env.you(topic.line)
     var since by remember { mutableLongStateOf(0L) }
     var seconds by remember { mutableIntStateOf(0) }
@@ -71,7 +74,7 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
     }
     // Another app may take over the screen, which ends the recording but doesn't lose it.
     if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
-    Page(if (round in Life.STORIES) "Three stories from your life" else if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
+    Page(if (round in Life.STORIES) "Three stories from your life" else if (pages.isNotEmpty()) "Now tell it yourself" else if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
         if (running) Primary("I've finished", Icons.Filled.Stop) { stop() }
         else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = now() } } }
     }) {
@@ -81,7 +84,8 @@ private fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.seconds
             color = if (running) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline)
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
-        Quiet(if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
+        if (pages.isNotEmpty()) StoryPages(env, pages)
+        Quiet(if (pages.isNotEmpty() && again == null) "Tell it your own way, with the words you have. It needn't sound like your helper's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
         if (fixes.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr("This time, say it like this"), style = MaterialTheme.typography.titleMedium); fixes.forEach { Written(it) } }
         if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
         val mine = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)

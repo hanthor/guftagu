@@ -21,9 +21,10 @@ test('a picture book: look and listen, find the pictures by ear, then read', asy
   assert.equal((await saved(p))['book:read'], undefined); await p.tap1('Finish'); await p.waitForURL('**/books'); await p.locator('.tile', { hasText: 'I like to read' }).getByText('Finished').waitFor(); assert.ok((await saved(p))['book:read'] > 0)
 })
 
+// A book plays by itself when it opens, so its button is pressed only once the sound has moved: pressed sooner, it stops it at 0.
 test('every book opens, small and in no English', async t => {
   const p = await person(t, SMALL); await begin(p, /^Just starting/, [/Hindi letters/]); await p.you(); await p.getByLabel('No English').click(); await p.waitForFunction(() => document.documentElement.lang !== 'en'); await p.goto(U + '/books'); await p.locator('.tile').first().waitFor(); const all = await p.locator('a[href^="/book/"]').evaluateAll(l => l.map(a => a.getAttribute('href'))); assert.equal(all.length, 11); await p.shot('210-books-hi')
-  for (const [i, b] of all.entries()) { await p.goto(U + b); await p.locator('.leaf').waitFor(); await p.waitForFunction(() => document.querySelector('.leaf').naturalWidth > 0); await p.locator('.play .tonal, button.tonal').first().click(); await p.waitForFunction(() => [...document.querySelectorAll('progress')].some(x => x.value > 0 && x.value < 1)); assert.deepEqual(await latin(p), []); if (!i) await p.shot('211-book-hi') }
+  for (const [i, b] of all.entries()) { await p.goto(U + b); await p.locator('.leaf').waitFor(); await p.waitForFunction(() => document.querySelector('.leaf').naturalWidth > 0); await p.waitForFunction(() => [...document.querySelectorAll('progress')].some(x => x.value > 0 && x.value < 1)); await p.locator('.play .tonal, button.tonal').first().click(); assert.deepEqual(await latin(p), []); if (!i) await p.shot('211-book-hi') }
   await p.goto(U + '/watching'); await p.shot('212-watching-hi'); await p.goto(U + '/book/none'); await p.locator('.top h1').waitFor()
 })
 

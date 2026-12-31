@@ -6,12 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 8 | 11 | 8 |
-| [Phase 2](phase-2.md) | 6 | 7 | 1 |
-| [Phase 3](phase-3.md) | 4 | 10 | 4 |
-| [Phase 4](phase-4.md) | 1 | 8 | 4 |
+| [Phase 2](phase-2.md) | 7 | 6 | 1 |
+| [Phase 3](phase-3.md) | 6 | 9 | 3 |
+| [Phase 4](phase-4.md) | 2 | 7 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **34** | **52** | **20** |
+| **All** | **38** | **49** | **19** |
 
 ## What can start now
 
@@ -19,14 +19,14 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
-1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
-1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
-1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
 1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
 1. [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) (1 waits for it)
+1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
+1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
+1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
+1. [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) (1 waits for it)
 
 ### Writing and drawing
 
@@ -68,7 +68,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
-| [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 2 | 40 |
+| [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
@@ -101,7 +101,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling) | partial | code | A price-comparing game exists; no money, and no swapping of parts. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |
 | [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
@@ -110,12 +109,10 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-13 The helper's story too](phase-2.md#p2-13--the-helpers-story-too) | partial | code | A helper can record a story, without drawings, and nothing asks the learner to tell it back. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
-| [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) | partial | code | Two guides for routines; the steps aren't followed through to a recording on the shelf. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
 | [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) | partial | code | Works with written dialogues and with an AI partner; no open version for two people. |
 | [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
-| [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |
 | [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) | partial | code | Notes after a talk exist; ideas for meeting people don't. |
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |
@@ -123,7 +120,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-15 The same story told to a friend](phase-3.md#p3-15--the-same-story-told-to-a-friend) | missing | code | All of it. |
 | [P3-16 Talking more](phase-3.md#p3-16--talking-more) | partial | code | A learner can record a telling alone; no story in parts, and no retelling by the helper. |
 | [P3-18 Not only small talk](phase-3.md#p3-18--not-only-small-talk) | missing | code | All of it. |
-| [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) | partial | code | The pieces exist apart from one another; nothing carries a learner from one step to the next. |
 | [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) | missing | code | All of it. |
 | [P4-03 Recording the talk about the recording](phase-4.md#p4-03--recording-the-talk-about-the-recording) | missing | code | All of it. |
 | [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work) | partial | content | The kinds of question are there; few walks of life. |

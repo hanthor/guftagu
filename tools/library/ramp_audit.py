@@ -128,9 +128,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'partial',
-        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers)',
-        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings.',
+        'status': 'built',
+        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers), RetoldScreen (the story in the past, three times, and told back)',
+        'gap_note': '',
     },
     {
         'id': 'pragmatic_strips',
@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (4 routine/reminisce guides), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (40 everyday events, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {
@@ -259,7 +259,7 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'nurturer_1phone', 'ai_rehearsal'],
         'status': 'partial',
-        'built_in': 'Life.kt (Asking + 3 stories), AI sla_prepare_for_real',
+        'built_in': 'Life.kt (Asking + 3 stories), LifeTalk.kt (seven guided steps from the question to telling it back), AI sla_prepare_for_real',
         'gap_note': 'Ship Together Stage 4 + Personal recordings expansion-topic queue (Stories-to-Record chain) per docs/nurturer-pairing.md.',
     },
     {
