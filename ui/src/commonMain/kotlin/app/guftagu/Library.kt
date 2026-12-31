@@ -45,6 +45,7 @@ class Room(val id: String, val title: String, val picture: String, val route: St
 val LIBRARY = listOf(
     Room("voices", "Real voices", "voices"), Room("films", "Videos", "world"), Room("books", "Picture books", "rain"), Room("strips", "Everyday scenes", "bazaar", "strips"),
     Room("stories", "Stories", "stories"), Room("world", "Shows and podcasts", "city"), Room("phrases", "Phrases", "phrases"), Room("dictionary", "Dictionary", "language", "look"),
+    Room(RECORDINGS, "Recordings and stories", "friends", RECORDINGS),
 )
 val PRACTISE = listOf(
     Room(MINE, "My words", "words"), Room("talks", "Conversations", "talks"), Room("speaking", "Speaking", "speaking"),
@@ -79,14 +80,14 @@ val PRACTISE = listOf(
 
 @Composable private fun LibraryFront(env: Env, modifier: Modifier, open: (String) -> Unit) {
     Column(modifier) {
-        SearchBar(if (env.course) "Search words, voices and stories" else "Search by word or title") { open("look") }
+        Box(Modifier.readable(TAB)) { SearchBar(if (env.course) "Search words, voices and stories" else "Search by word or title") { open("look") } }
         Tab(Modifier) {
             if (env.downloads.running) DownloadBar(env, open)
             val library = env.library
             val built = env.clipsBuiltIn
             val c = env.content
             // Without a course there are only recordings, and the search above.
-            Rooms(env, LIBRARY.filter { env.course || it.id == "voices" }, open) { r ->
+            Rooms(env, LIBRARY.filter { if (it.id == RECORDINGS) env.gathers else env.course || it.id == "voices" }, open) { r ->
                 when (r.id) {
                     "voices" -> count(built.size + library.size)
                     "films" -> tr("Videos: %d", c.watch.size + c.silentVideos.size)
@@ -95,6 +96,7 @@ val PRACTISE = listOf(
                     "stories" -> tr("Stories: %d", c.allStories.size)
                     "world" -> tr("Shows: %d", c.shows.size)
                     "phrases" -> tr("Phrases: %d", c.decks.sumOf { it.phrases.size })
+                    RECORDINGS -> env.privateLibrary.clips.size.let { if (it == 0) tr("Yours, and only here") else count(it) }
                     else -> tr("Look up any word")
                 }
             }
@@ -287,7 +289,7 @@ private val LocalAlone = compositionLocalOf { false }
 
 @Composable fun Thumb(env: Env, picture: String) = Picture(env, picture, Modifier.padding(end = 14.dp).size(if (LocalDensity.current.fontScale < 1.3f) 72.dp else 52.dp, 54.dp).clip(RoundedCornerShape(10.dp)))
 /** What a page is about, across its top. */
-@Composable fun Banner(env: Env, picture: String) = Picture(env, picture, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(if (covered(env, picture)) 1.4f else 1.65f).clip(RoundedCornerShape(18.dp)))
+@Composable fun Banner(env: Env, picture: String) = Picture(env, picture, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(if (covered(env, picture)) 1.4f else 1.65f).clip(RoundedCornerShape(18.dp)))
 
 private fun cover(env: Env, picture: String) = if (picture.endsWith(".jpg")) picture else picture.substringAfter(':').let { id -> env.content.books.find { "book:${it.id}" == picture }?.cover ?: "covers/$id.jpg" }
 /** Whether [picture] is a story or a book that came with a cover. */
@@ -303,7 +305,7 @@ private fun covered(env: Env, picture: String) = picture.endsWith(".jpg") || pic
 @Composable fun Whole(env: Env, file: String, says: String? = null, over: @Composable BoxScope.() -> Unit = {}) {
     val image by produceState<ImageBitmap?>(null, file) { value = withContext(slowly) { env.phone.image(file) } }
     val shape = image?.let { it.width.toFloat() / it.height } ?: 1f
-    Box(Modifier.fillMaxWidth(), Alignment.Center) { Box(Modifier.widthIn(max = if (shape < 1f) 230.dp else 480.dp).fillMaxWidth().aspectRatio(shape).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize()) }; over() } }
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { Box(Modifier.widthIn(max = if (shape < 1f && !roomy()) 230.dp else pictureWidth()).fillMaxWidth().aspectRatio(shape).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize()) }; over() } }
 }
 
 /** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */

@@ -169,8 +169,8 @@ fun help(s: Stop) = when (s) {
                         value = true to withContext(slowly) { env.phone.image(scene.file) }
                     }
                     if (!scene.isRemote || !loaded.first || loaded.second != null) {
-                        Photo(env, scene.file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
-                        if (!scene.isRemote || loaded.second != null) Quiet("Illustrative photo — not the speaker")
+                        Look(1.35f) { Photo(env, scene.file, Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
+                            if (!scene.isRemote || loaded.second != null) Box(Modifier.fillMaxWidth()) { Quiet("Illustrative photo — not the speaker") } }
                     }
                 }
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)

@@ -102,6 +102,8 @@ class SharedScreensTest {
         for ((rooms, page) in listOf<Pair<List<Room>, @Composable () -> Unit>>(LIBRARY to { Library(env, Modifier) { opened += it } }, PRACTISE to { Practise(env, Modifier) { opened += it } })) runComposeUiTest {
             opened.clear(); env.part = null; show { page() }
             for (r in rooms) {
+                // Only on phones that can record, bring in or pair.
+                if (r.id == RECORDINGS && !env.gathers) { onNodeWithText(r.title).assertDoesNotExist(); continue }
                 tap(r.title)
                 if (r.route == null) assertEquals(r.id, env.part, r.title) else assertEquals(r.route, opened.last())
                 env.part = null; waitForIdle()

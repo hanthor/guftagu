@@ -60,7 +60,7 @@ import androidx.compose.ui.unit.dp
         // The helper's card stands alone, so that nothing on it is in English.
         if (run.step != RoleStep.HELPER) {
             // On a page with cards, they come first in sight.
-            if (run.step != RoleStep.LEARNER && run.step != RoleStep.AFTER) Picture(env, play.picture, Modifier.fillMaxWidth().aspectRatio(1.5f))
+            if (run.step != RoleStep.LEARNER && run.step != RoleStep.AFTER) Look(1.5f) { Picture(env, play.picture, Modifier.fillMaxWidth().aspectRatio(1.5f)) }
             Panel {
                 Text(env.gist(play.scene), style = MaterialTheme.typography.bodyLarge)
                 Text(play.scene.read(script), style = MaterialTheme.typography.bodyLarge)

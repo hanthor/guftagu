@@ -83,14 +83,7 @@ import kotlin.random.Random
             }
             if (mute) Scripts(step.say, env.settings)
             if (!mute) FilledTonalButton({ speak(step.say) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Listen")) }
-            step.board.chunked(2).forEachIndexed { row, pair ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEachIndexed { col, i ->
-                        Tile(env, i, tr("Picture %d", row * 2 + col + 1), step.naming && i == step.item, Modifier.weight(1f)) { if (!step.naming || i == step.item) taps = "$taps ${i.picture}".trim() }
-                    }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                }
-            }
+            Looks(step.board, 1.5f) { n, i -> Tile(env, i, tr("Picture %d", n + 1), step.naming && i == step.item, Modifier.weight(1f)) { if (!step.naming || i == step.item) taps = "$taps ${i.picture}".trim() } }
         }
     }
 }

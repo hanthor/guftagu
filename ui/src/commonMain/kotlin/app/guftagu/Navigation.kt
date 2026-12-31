@@ -56,7 +56,7 @@ import androidx.compose.ui.unit.LayoutDirection
         env.attachLiveTransport()
         onDispose { env.peerTransport.setLiveListener(null, null) }
     }
-    CompositionLocalProvider(
+    Measured { CompositionLocalProvider(
         LocalSpeaker provides env.speaker,
         LocalClips provides env.clips,
         LocalTongue provides Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst),
@@ -157,6 +157,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "phase" -> PhaseScreen(env, go)
                     "placement" -> PlacementScreen(env)
                     "check" -> LevelCheckScreen(env, arg.toInt())
+                    RECORDINGS -> RecordingsScreen(env, go)
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
                     "partner" -> BarrierScreen(env, arg)
@@ -185,7 +186,7 @@ import androidx.compose.ui.unit.LayoutDirection
         }
         // Over whatever asked, which stays as it was. Going back means they won't go on, so nothing is asked.
         env.phone.sayFirst?.let { a -> a.why?.let { why -> WhyScreen(why, a::go) { env.listener.cancel(); a.drop() } } }
-    } }
+    } } }
 }
 
 private val BEGINNABLE = setOf("talk", "story", "book", "strip", "show", "watch", "silent")

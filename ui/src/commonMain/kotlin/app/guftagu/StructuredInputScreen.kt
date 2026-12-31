@@ -119,41 +119,36 @@ import kotlin.random.Random
                 }
             }
 
-            round.choices.chunked(2).forEachIndexed { rowIdx, pair ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEachIndexed { colIdx, tileId ->
-                        val idx = rowIdx * 2 + colIdx
-                        val chosen = pick == idx
-                        val isRight = idx == round.answerIndex
-                        val border = when {
-                            pick >= 0 && isRight -> BorderStroke(3.dp, MaterialTheme.colorScheme.secondary)
-                            pick >= 0 && chosen -> BorderStroke(3.dp, MaterialTheme.colorScheme.error)
-                            else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            Looks(round.choices, 1.5f) { idx, tileId ->
+                val chosen = pick == idx
+                val isRight = idx == round.answerIndex
+                val border = when {
+                    pick >= 0 && isRight -> BorderStroke(3.dp, MaterialTheme.colorScheme.secondary)
+                    pick >= 0 && chosen -> BorderStroke(3.dp, MaterialTheme.colorScheme.error)
+                    else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                }
+                val label = tr("Picture %d", idx + 1)
+                Surface(
+                    onClick = {
+                        if (pick < 0) {
+                            pick = idx
+                            if (!isRight && env.speaker.audible) speak(round.promptLine)
                         }
-                        val label = tr("Picture %d", idx + 1)
-                        Surface(
-                            onClick = {
-                                if (pick < 0) {
-                                    pick = idx
-                                    if (!isRight && env.speaker.audible) speak(round.promptLine)
-                                }
-                            },
-                            modifier = Modifier.weight(1f).semantics { contentDescription = label },
-                            shape = RoundedCornerShape(16.dp),
-                            border = border,
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        ) {
-                            Box {
-                                Picture(env, tileId, Modifier.fillMaxWidth().aspectRatio(1.5f))
-                                if (pick >= 0 && (isRight || chosen)) {
-                                    Icon(
-                                        if (isRight) Icons.Filled.Check else Icons.Filled.Close,
-                                        null,
-                                        Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp),
-                                        if (isRight) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
-                                    )
-                                }
-                            }
+                    },
+                    modifier = Modifier.weight(1f).semantics { contentDescription = label },
+                    shape = RoundedCornerShape(16.dp),
+                    border = border,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                ) {
+                    Box {
+                        Picture(env, tileId, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                        if (pick >= 0 && (isRight || chosen)) {
+                            Icon(
+                                if (isRight) Icons.Filled.Check else Icons.Filled.Close,
+                                null,
+                                Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp),
+                                if (isRight) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
+                            )
                         }
                     }
                 }

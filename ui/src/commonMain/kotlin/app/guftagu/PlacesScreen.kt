@@ -44,7 +44,7 @@ import kotlin.random.Random
 
 /** The board with things [at] their places. Each of [open] is a ring to tap, and [marked] stands out. */
 @Composable private fun BoardView(env: Env, board: Board, at: Map<Site, Movable>, open: List<Site>, marked: Site? = null, tap: (Site) -> Unit = {}) =
-    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(Art.WIDTH / Art.HEIGHT).clip(RoundedCornerShape(16.dp))) {
+    Look(Art.WIDTH / Art.HEIGHT) { BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(Art.WIDTH / Art.HEIGHT).clip(RoundedCornerShape(16.dp))) {
         val unit = maxWidth / Art.WIDTH
         Passing(remember(board, at) { board.picture(env.content.art.drawings, at) }, Modifier.fillMaxSize())
         open.forEach { p ->
@@ -54,7 +54,7 @@ import kotlin.random.Random
             Box(Modifier.offset(unit * p.spot.x - size / 2, unit * p.spot.y - size / 2).size(size).clip(CircleShape)
                 .background(Color.White.copy(alpha = if (p in at) 0f else .35f)).border(ring, CircleShape).clickable(role = Role.Button) { tap(p) }.semantics { contentDescription = label })
         }
-    }
+    } }
 
 /** How wide a ring is, on a board 120 wide. Places stand at least this far apart. */
 private const val RING = 15f

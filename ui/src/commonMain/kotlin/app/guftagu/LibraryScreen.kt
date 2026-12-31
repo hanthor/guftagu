@@ -208,29 +208,11 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
     FlowEntry(env, open)
     ShelfEntry(env, open)
-    val personal = env.privateLibrary.clips
-    if (env.phone.canImportAudio || personal.isNotEmpty()) {
-        var importError by remember { mutableStateOf<String?>(null) }
-        val pickAudio = env.phone.audioPicker { imp, err ->
-            if (imp != null) {
-                importError = null
-                env.pendingImport = imp
-                open("studio:import")
-            } else if (!err.isNullOrBlank()) {
-                importError = err
-            }
-        }
+    if (env.phone.canImportAudio || env.privateLibrary.clips.isNotEmpty()) {
         Text(tr("Personal recordings"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         Quiet("Kept privately on this phone only.")
-        NewWords.sets(env.privateLibrary.stories).forEach { NewWordsEntry(env, it, open) }
-        Retellings.sets(env.privateLibrary.stories).forEach { RetoldEntry(env, it, open) }
-        personal.filterNot { NewWords.mine(it.id) || Retellings.mine(it.id) }.forEach { c ->
-            Entry(c.title, null, c.sub, "clip:${c.id}" in s.finished, Pic(env, "voices")) { open("clip:${c.id}") }
-        }
-        if (env.phone.canImportAudio) {
-            OutlinedButton(pickAudio, Modifier.fillMaxWidth()) { Text(tr("Import a recording")) }
-        }
-        importError?.let { Quiet(it) }
+        PersonalRecordings(env, open)
+        ImportButton(env, open)
     }
     // Themes are the course's units. Group once instead of sorting per unit.
     if (env.course) {

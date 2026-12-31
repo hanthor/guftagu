@@ -67,23 +67,21 @@ import kotlin.random.Random
     }) {
         if (leaf != null) {
             if (step == 0) Text(tr("Look at the picture and listen. You needn't know the words yet."), style = MaterialTheme.typography.bodyLarge)
-            Photo(env, b.picture(leaf), Modifier.align(Alignment.CenterHorizontally).widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture"))
+            Look(1f) { Photo(env, b.picture(leaf), Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture")) }
             PlayBar(env, b.clip, leaf.start, leaf.end, "Hear it again", alone = false)
             if (words) SegmentText(env, b.clip, segOf(step, leaf), english = true)
             TextButton({ words = !words }) { Text(tr(if (words) "Hide the words" else "Show the words")) }
         } else if (round != null) {
             Text(tr("Which picture is this about?"), style = MaterialTheme.typography.titleLarge)
             PlayBar(env, b.clip, round.leaf.start, round.leaf.end, "Hear it again", alone = false)
-            round.among.withIndex().chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { (i, l) -> val right = l == round.leaf; val mine = pick == l.picture
+            Looks(round.among, 1f) { i, l -> val right = l == round.leaf; val mine = pick == l.picture
                     Surface({ picks = (picked + l.picture).joinToString(" "); if (!right) hear(round.leaf) }, Modifier.weight(1f).aspectRatio(1f), enabled = pick == null, shape = RoundedCornerShape(18.dp),
                         border = if (pick != null && right) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null) {
                         Box { Photo(env, b.picture(l), Modifier.fillMaxSize(), tr("Picture %d", i + 1))
                             if (pick != null && (right || mine)) Surface(Modifier.align(Alignment.TopEnd).padding(10.dp), RoundedCornerShape(50), if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer) {
                                 Icon(if (right) Icons.Filled.Check else Icons.Filled.Close, tr(if (right) "Correct" else "Not this one"), Modifier.padding(6.dp)) } }
-                    } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            } }
+                    }
+            }
             if (pick != null && !earFirst) SegmentText(env, b.clip, segOf(b.leaves.indexOf(round.leaf), round.leaf), english = true)
         } else {
             Text(tr("You found %d of %d by ear", rounds.zip(picked).count { (r, p) -> r.leaf.picture == p }, rounds.size), style = MaterialTheme.typography.titleLarge)

@@ -89,29 +89,24 @@ internal data class Checked(val right: Int, val asked: Int, val little: Boolean 
                 Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Hear it again"))
             }
         }
-        round.pictures.chunked(2).forEachIndexed { row, two ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                two.forEachIndexed { i, pic ->
-                    val answer = pic == round.answer
-                    val mine = pick == pic
-                    val label = tr("Picture %d", row * 2 + i + 1)
-                    Surface(
-                        Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(18.dp))
-                            .clickable(enabled = pick == null) { pick = pic; if (answer) right++ }.semantics { contentDescription = label },
-                        RoundedCornerShape(18.dp),
-                        border = if (pick != null && answer) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null,
-                    ) {
-                        Box {
-                            // A book's page is a photograph among the assets; a word has a drawing.
-                            if (pic.endsWith(".jpg")) Photo(env, pic, Modifier.fillMaxSize()) else Picture(env, pic, Modifier.fillMaxSize())
-                            if (pick != null && (answer || mine)) Surface(
-                                Modifier.align(Alignment.TopEnd).padding(10.dp), RoundedCornerShape(50),
-                                if (answer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-                            ) { Icon(if (answer) Icons.Filled.Check else Icons.Filled.Close, tr(if (answer) "Correct" else "Not this one"), Modifier.padding(6.dp)) }
-                        }
-                    }
+        Looks(round.pictures, 1f) { i, pic ->
+            val answer = pic == round.answer
+            val mine = pick == pic
+            val label = tr("Picture %d", i + 1)
+            Surface(
+                Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(18.dp))
+                    .clickable(enabled = pick == null) { pick = pic; if (answer) right++ }.semantics { contentDescription = label },
+                RoundedCornerShape(18.dp),
+                border = if (pick != null && answer) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null,
+            ) {
+                Box {
+                    // A book's page is a photograph among the assets; a word has a drawing.
+                    if (pic.endsWith(".jpg")) Photo(env, pic, Modifier.fillMaxSize()) else Picture(env, pic, Modifier.fillMaxSize())
+                    if (pick != null && (answer || mine)) Surface(
+                        Modifier.align(Alignment.TopEnd).padding(10.dp), RoundedCornerShape(50),
+                        if (answer) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
+                    ) { Icon(if (answer) Icons.Filled.Check else Icons.Filled.Close, tr(if (answer) "Correct" else "Not this one"), Modifier.padding(6.dp)) }
                 }
-                if (two.size == 1) Spacer(Modifier.weight(1f))
             }
         }
     }

@@ -97,7 +97,7 @@ private const val LOOK = 3500L
             FilterChip(words, { words = !words }, { Text(tr("Show the words")) })
             routine.commands.forEach { c -> Panel(onClick = { env.clips.stop(); env.speaker.say(c.line) }) { Deeds(env, c); if (words || !env.speaker.audible) Scripts(c.line, env.settings, big = false) } }
         } else if (!begun) {
-            Picture(env, routine.cover, Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(16.dp)))
+            Look(1.5f) { Picture(env, routine.cover, Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(16.dp))) }
             Text(tr("Listen, and do it."), style = MaterialTheme.typography.titleLarge)
             Quiet("Put the phone where you can hear it and see it. A new command comes with its picture. After that, do it when you hear it, and the picture follows.")
             val ready = remember(routine.id) { routine.ready(all, s) }
@@ -106,7 +106,7 @@ private const val LOOK = 3500L
         } else {
             Text(tr(if (step.showing) "Listen, watch, and do the same" else if (shown) "This is what it was" else "Listen, and do it."), style = MaterialTheme.typography.titleLarge)
             // The place of the picture is kept, so that the buttons stay where they are.
-            if (shown) Deeds(env, step.command) else Surface(Modifier.fillMaxWidth().aspectRatio(1.5f), RoundedCornerShape(16.dp), MaterialTheme.colorScheme.secondaryContainer) {}
+            Look(1.5f) { if (shown) Deeds(env, step.command) else Surface(Modifier.fillMaxWidth().aspectRatio(1.5f), RoundedCornerShape(16.dp), MaterialTheme.colorScheme.secondaryContainer) {} }
             if (!env.speaker.audible) Scripts(step.command.line, env.settings)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (env.speaker.audible) FilledTonalButton({ seen = false; going = true; again++ }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Listen")) }

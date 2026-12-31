@@ -30,8 +30,10 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 
+/** The widest the four tabs get. Their pictures stand side by side, so they may be wider than a page. */
+internal val TAB = 960.dp
 @Composable fun Tab(modifier: Modifier, body: @Composable ColumnScope.() -> Unit) =
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).readable(TAB).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
 
 /** A few questions, one to a page, that set the starting level and what Today offers. Nothing here is a test, and all of it can be changed later. */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
@@ -429,6 +431,7 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         // Early on, somebody beside you helps more than anything the app can do alone.
         if (set.effectivePhase in 1..2 && list.none { it.item.kind == Act.TOGETHER }) Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), s.finished[TOGETHER] == s.day()) { open(TOGETHER) }
+        if (env.gathers) RecordingsEntry(env, open)
         if (left.isEmpty()) ShelfEntry(env, open)
         Quiet("Want more? Take something in from the Library, or try it in Practise.")
     }

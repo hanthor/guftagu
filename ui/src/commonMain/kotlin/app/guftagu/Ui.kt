@@ -1,6 +1,7 @@
 package app.guftagu
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import kotlinx.coroutines.delay
@@ -26,6 +27,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.ParentDataModifier
+import androidx.compose.ui.layout.Placeable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -40,6 +44,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.time.Clock
@@ -473,6 +480,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable fun Page(title: String, env: Env, progress: Float? = null, bottom: (@Composable ColumnScope.() -> Unit)? = null, list: (LazyListScope.() -> Unit)? = null, at: LazyListState = rememberLazyListState(), back: (() -> Unit)? = null, /** Stays in sight, above what scrolls, or beside it on a phone held sideways. */ top: (@Composable () -> Unit)? = null, feedback: FeedbackTarget? = LocalFeedbackTarget.current, body: @Composable ColumnScope.() -> Unit = {}) {
+    if (LocalRoom.current == null) return Measured { Page(title, env, progress, bottom, list, at, back, top, feedback, body) }
     val scroll = rememberScrollState()
     var words by remember(env.told) { mutableStateOf(false) }
     var sentNotice by remember { mutableStateOf(false) }
@@ -482,6 +490,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     val pinned = remember { movableContentOf<(@Composable () -> Unit)?> { it?.invoke() } }
     val sideways = top != null && list == null && sideways()
     val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    val tablet = tablet(); val side = remember { Side() }
     LaunchedEffect(sentNotice) {
         if (sentNotice) {
             kotlinx.coroutines.delay(4000)
@@ -514,13 +523,14 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
                 }
             },
             // While the learner types under something pinned, every bit of height counts.
-            bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) },
+            bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Under(tablet, side) { Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) } },
         ) { pad ->
-            if (list != null) LazyColumn(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list)
+            if (list != null) Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding(), Alignment.TopCenter) { LazyColumn(Modifier.fillMaxHeight().then(if (tablet) Modifier.widthIn(max = READABLE) else Modifier).fillMaxWidth(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list) }
             else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
                 Box(Modifier.weight(1.1f)) { pinned(top) }
                 Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }
-            } else Column(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
+            } else if (tablet) Sided(side, scroll, Modifier.padding(pad).consumeWindowInsets(pad).imePadding(), body)
+            else Column(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp), content = body)
         }
         if (feedbackOpen && showFeedback) {
             FeedbackOverlay(env, feedback, onDismiss = { feedbackOpen = false }, onSent = { sentNotice = true })
@@ -528,8 +538,87 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
     }
 }
 
-/** Whether the window is wide but too low for anything to be pinned above the page. */
-@Composable fun sideways() = LocalWindowInfo.current.containerSize.let { it.width > it.height && it.height < with(LocalDensity.current) { 600.dp.toPx() } }
+/** Whether what is pinned goes beside the page: the window is wide, and either too low for anything above the page or a tablet's, with room for both. */
+@Composable fun sideways() = room().let { (w, h) -> w > h && h < TABLET } || roomy()
+
+/** The size of what the app is in, once [Measured]. */
+private val LocalRoom = compositionLocalOf<Pair<Dp, Dp>?> { null }
+/** Lets all that is in it know how much room there is, which is less than the window's where the app has only part of it. */
+@Composable fun Measured(content: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) { CompositionLocalProvider(LocalRoom provides (maxWidth to maxHeight)) { content() } }
+@Composable private fun room() = LocalRoom.current ?: LocalWindowInfo.current.containerSize.let { with(LocalDensity.current) { it.width.toDp() to it.height.toDp() } }
+private val TABLET = 600.dp
+/** The widest a page of text and buttons gets. */
+private val READABLE = 720.dp
+/** Whether the window is large both ways, as on a tablet. A phone is not, on its side or upright. */
+@Composable fun tablet() = room().let { (w, h) -> minOf(w, h) >= TABLET }
+/** Whether there is room for a large picture with the rest of the page beside it. */
+@Composable fun roomy() = room().let { (w, h) -> w > h && w >= 840.dp && h >= TABLET }
+/** How wide a picture may get. On a phone it's never that wide, and on a tablet more is lent to it. */
+@Composable fun pictureWidth() = if (tablet()) READABLE else 480.dp
+
+/** Keeps something readable on a tablet, in the middle. */
+@Composable fun Modifier.readable(most: Dp = READABLE) = if (tablet()) fillMaxWidth().wrapContentWidth().widthIn(max = most).fillMaxWidth() else this
+
+/** What a page on a tablet knows about its pictures: how high they may be, or null where nothing goes beside anything, and how many [Look]s are up. */
+private class Side { var tall by mutableStateOf<Dp?>(null); var looks by mutableIntStateOf(0) }
+private val LocalSide = compositionLocalOf<Side?> { null }
+private object Looked : ParentDataModifier { override fun Density.modifyParentData(parentData: Any?) = Looked }
+
+/**
+ * The pictures of an activity, which are what the page is about. On a tablet held sideways they take one side of the page and stay in sight, with all else beside them;
+ * anywhere else they stand where they are. Only what is directly in a [Page] can go to the side. [ratio] is the width of it all to its height, so that it's never too high to be seen whole.
+ */
+@Composable fun Look(ratio: Float, gap: Dp = 14.dp, content: @Composable ColumnScope.() -> Unit) {
+    val side = LocalSide.current; val tall = side?.tall
+    if (tall != null) DisposableEffect(side) { side.looks++; onDispose { side.looks-- } }
+    Column(if (tall == null) Modifier.fillMaxWidth() else Looked.then(Modifier.widthIn(max = tall * ratio)), Arrangement.spacedBy(gap), Alignment.CenterHorizontally, content)
+}
+
+/** The rows of a grid of pictures, two to a row and three from the fifth on where they are at the side. [shape] is the width of one to its height. */
+@Composable fun <T> Looks(items: List<T>, shape: Float, gap: Dp = 12.dp, one: @Composable RowScope.(Int, T) -> Unit) {
+    val across = if (roomy() && items.size > 4) 3 else if (roomy() && items.size == 1) 1 else 2
+    Look(across * shape / ((items.size + across - 1) / across).coerceAtLeast(1), if (roomy()) gap else 14.dp) {
+        items.withIndex().chunked(across).forEach { row -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+            row.forEach { (i, x) -> one(i, x) }
+            repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
+        } }
+    }
+}
+
+private val GUTTER = 32.dp
+private val WIDEST = 1240.dp
+/** A page on a tablet: in the middle and no wider than reads well, or with its [Look]s on one side and all else on the other. */
+@Composable private fun Sided(side: Side, scroll: ScrollState, modifier: Modifier, body: @Composable ColumnScope.() -> Unit) = BoxWithConstraints(modifier.fillMaxSize()) {
+    val tall = if (roomy()) (maxHeight - 32.dp).coerceAtLeast(200.dp) else null
+    SideEffect { side.tall = tall }
+    // Only for the scope that a page's body is written in.
+    CompositionLocalProvider(LocalSide provides side) { Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp)) {
+        val here = this
+        Layout({ here.body() }) { all, c ->
+            val gap = 14.dp.roundToPx(); val apart = tall != null && all.any { it.parentData == Looked }
+            val whole = minOf(c.maxWidth, (if (apart) WIDEST else READABLE).roundToPx()); val gutter = if (apart) GUTTER.roundToPx() else 0
+            val left = if (apart) (whole - gutter) * 3 / 5 else 0; val right = whole - gutter - left; val from = (c.maxWidth - whole) / 2
+            val (looks, rest) = all.map { m -> (apart && m.parentData == Looked).let { l -> l to m.measure(Constraints(maxWidth = if (l) left else right)) } }.partition { it.first }
+            fun high(l: List<Pair<Boolean, Placeable>>) = l.sumOf { it.second.height } + gap * (l.size - 1).coerceAtLeast(0)
+            val seen = high(looks); val height = maxOf(seen, high(rest))
+            layout(c.maxWidth, height) {
+                var y = 0; rest.forEach { (_, p) -> p.placeRelative(from + left + gutter, y); y += p.height + gap }
+                // The picture stays where it is while the rest goes by.
+                y = scroll.value.coerceIn(0, height - seen); looks.forEach { (_, p) -> p.placeRelative(from + (left - p.width) / 2, y); y += p.height + gap }
+            }
+        }
+    } }
+}
+
+/** Keeps the buttons at the foot of a page under what they belong to. */
+@Composable private fun Under(tablet: Boolean, side: Side, content: @Composable () -> Unit) {
+    if (!tablet) return content()
+    val apart = side.looks > 0 && side.tall != null
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { Row(Modifier.widthIn(max = (if (apart) WIDEST else READABLE) + 32.dp)) {
+        // The page has 16 at its edges, and so do the buttons.
+        if (apart) Spacer(Modifier.weight(3f).padding(start = 16.dp)); Box(Modifier.weight(2f)) { content() }
+    } }
+}
 
 @Composable fun Panel(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.surfaceContainerLow, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(18.dp)

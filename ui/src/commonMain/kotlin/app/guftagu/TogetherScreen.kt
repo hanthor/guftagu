@@ -264,6 +264,22 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         tale.isNotEmpty() -> FeedbackTarget("together", tale)
         else -> FeedbackTarget("together", "point")
     }
+    /** What they look at: part of the learner's own card, or beside both cards on a tablet. */
+    val wide = roomy()
+    val pictures: @Composable ColumnScope.() -> Unit = {
+        if (step.part == Doing.POINT) step.among.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { two.forEachIndexed { i, pic ->
+            val shape = RoundedCornerShape(14.dp); val label = tr("Picture %d", row * 2 + i + 1); val right = pic == step.picture
+            // Once they have pointed, the right one is shown, whichever they chose.
+            val edge = if (chosen == null) null else if (right) MaterialTheme.colorScheme.primary else if (pic == chosen) MaterialTheme.colorScheme.error else null
+            Surface(Modifier.weight(1f).aspectRatio(1.5f).clip(shape).clickable(enabled = chosen == null) { chosen = pic }.semantics { contentDescription = label; selected = pic == chosen }, shape, border = edge?.let { BorderStroke(4.dp, it) }) { Picture(env, pic, Modifier.fillMaxSize()) }
+        } } } else if (step.picture != null) Banner(env, step.picture!!)
+        if (step.part == Doing.RECALL && !look) Unit
+        else if (step.part == Doing.SEE) NewWordPicture(env, step.pages.single(), marks, null) { marked = NewWords.write(it) }
+        else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], tr("Picture %d", 1))
+        else step.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
+            if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
+    }
     Page("Practise with someone", env, now.done.toFloat() / total, bottom = {
         if (!step.part.checked) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
             Helper(Say.TAP, reads, false)
@@ -273,6 +289,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             }
         }
     }, feedback = activeFeedback) {
+        if (wide && (step.among.isNotEmpty() && step.part == Doing.POINT || step.picture != null || step.pages.isNotEmpty() && (step.part != Doing.RECALL || look)))
+            Look(if (step.part == Doing.SEE) .85f else if (step.picture != null && step.part != Doing.POINT || step.among.size > 2) 1.5f else if (step.pages.isEmpty()) 3f else 1f, 8.dp, pictures)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(Say.HELPER.read(reads), style = MaterialTheme.typography.labelLarge)
             Helper(step.helper, reads, true)
@@ -284,18 +302,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             // What they are to say themselves, and for a new word its meaning too. Elsewhere the meaning waits until they ask, so that they listen first.
             if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.word, set, english = true); Listen(env, step.word) }
             else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
-            if (step.part == Doing.POINT) step.among.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { two.forEachIndexed { i, pic ->
-                val shape = RoundedCornerShape(14.dp); val label = tr("Picture %d", row * 2 + i + 1); val right = pic == step.picture
-                // Once they have pointed, the right one is shown, whichever they chose.
-                val edge = if (chosen == null) null else if (right) MaterialTheme.colorScheme.primary else if (pic == chosen) MaterialTheme.colorScheme.error else null
-                Surface(Modifier.weight(1f).aspectRatio(1.5f).clip(shape).clickable(enabled = chosen == null) { chosen = pic }.semantics { contentDescription = label; selected = pic == chosen }, shape, border = edge?.let { BorderStroke(4.dp, it) }) { Picture(env, pic, Modifier.fillMaxSize()) }
-            } } } else if (step.picture != null) Banner(env, step.picture!!)
+            if (!wide) pictures()
             if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (step.pages.size == 1) "Show the picture" else "Show the pictures")) }
-            else if (step.part == Doing.SEE) NewWordPicture(env, step.pages.single(), marks, null) { marked = NewWords.write(it) }
-            else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], tr("Picture %d", 1))
-            else step.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
-                if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
             if (step.part == Doing.SEE) {
                 Quiet("To ask for a word:"); Scripts(Together.ASK, set, big = false, english = true); Listen(env, Together.ASK)
                 if (noteKey.isNotEmpty()) HelperVoiceNote(env, noteKey, hasNote) { hasNote = it }
