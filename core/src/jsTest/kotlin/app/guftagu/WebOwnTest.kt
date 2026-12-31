@@ -15,7 +15,7 @@ class WebOwnTest {
     @Test fun aTellingIsKeptMarkedAndToldAgain() {
         val o = own(); assertNull(o.ask("nothing", 0)); assertNull(o.ask("", 7))
         assertEquals("day/1", o.nextFile()); assertEquals(1, o.told(0.4, "", -1, 0)); o.mark(1, 0.3, "STUCK"); o.mend(1, arrayOf(" a ", "a", "b", "c"))
-        val again = o.ask("", 1); assertEquals(1, again.first); assertEquals(listOf("a", "b"), (again.fixes as Array<String>).toList())
+        val again = o.ask("", 1); assertEquals(1, again.first); assertEquals(listOf("a", "b"), (again.fixes as Array<dynamic>).map { it.text as String })
         today += 1; assertEquals(1, o.due().id); assertEquals(2, o.told(500.0, "", -1, 1)); assertNull(o.due())
         // Another visit reads the same back.
         val t = own().telling(2); assertEquals(180f, t.it.seconds); assertEquals(1, t.first.id); assertTrue(t.latest as Boolean); assertFalse(own().telling(1).latest as Boolean); assertNull(own().telling(3))
@@ -61,5 +61,21 @@ class WebOwnTest {
 
     @Test fun aSituationHasItsFourPictures() {
         val s = own().sitting(true, 0); assertTrue(s.strip as Boolean); assertEquals(4, (s.pages as Array<*>).size); assertEquals("", s.from)
+    }
+
+    @Test fun aTapWhileListeningGoesOnTheList() {
+        val o = own(); o.holds(arrayOf(row("private_1"), row("private_2"))); assertEquals(0, o.asks().size)
+        o.askHere("private_1", 3.0); assertEquals(1, o.askedHere("private_1").count); val key = o.asks()[0].asDynamic().key as String; val l = o.line(key)
+        assertEquals("private_1", l.source, "begun by a tap, it goes by the recording"); assertNull(o.story(l.story as Int).line); assertEquals("RECORDED", l.step)
+        o.askAnswer(key, "private_2"); o.askOver(key, "HEARD"); assertEquals("CLEARED", o.line(key).step, "only the step it is at"); o.askOver(key, "CLEARED"); assertEquals("WORDS", o.line(key).step); o.askBack(key); assertEquals("CLEARED", o.line(key).step)
+        o.askHere("private_2", 4.0); assertEquals(1, (o.line(key).more as Array<*>).size); assertEquals(key, o.askedHere("private_2").origin.key); assertNull(o.askedHere("private_1").origin); assertNull(o.line("9:9"))
+    }
+
+    @Test fun aSentenceIsSaidAnotherWay() {
+        val o = own(); val id = o.told(20.0, "", -1, 0); val n = o.sentences(id).n as Int
+        o.sentence(id, n, 0.0, 5.0, "", "", "", 0.0); assertEquals(0, (o.sentences(id).said as Array<*>).size, "no version to go by"); o.sentence(id, n, 0.0, 5.0, "", "", "", 2.0)
+        val x = o.sentences(id).said[0]; assertEquals(x.file, x.sound.file); assertTrue(x.next as Boolean); assertEquals(2, o.sounds().size); assertEquals(2, o.soundsOf(id).size); assertTrue(o.telling(id).ready as Boolean)
+        val again = o.told(9.0, "", -1, id); assertEquals(1, (o.telling(again).meant as Array<*>).size); o.sentencesHeard(id, 20.0); assertTrue(o.sentences(id).over as Boolean); o.sentencesAfresh(id); assertFalse(o.sentences(id).over as Boolean)
+        o.sentenceNext(id, n, false); assertFalse(o.telling(id).ready as Boolean); o.unsentence(id, n); assertEquals(2, o.sounds().size); assertNull(o.sentences(99))
     }
 }

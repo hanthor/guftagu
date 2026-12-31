@@ -360,6 +360,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
             "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
     }
+    /** A round of true and false about the pictures met so far, or null while there are too few: step() is what is said, or null at the end. */
+    fun yesNo(seed: Int): dynamic {
+        val run = YesNoRun(YesNo(content.pointing), YesNo.known(content, store), seed); if (run.total == 0) return null
+        return json("total" to run.total, "items" to run.items.data { it.data() }, "right" to { run.right }, "progress" to { run.progress },
+            "step" to { run.step?.let { c -> json("pic" to c.item.picture, "telling" to run.telling, "say" to (if (run.telling) c.truth else c.say).data()) } },
+            "answer" to { yes: Boolean -> run.answer(yes) }, "goOn" to { run.goOn() }, "keep" to { run.keep(store, content.common, aim.words) })
+    }
     // ---- The number game (Phase 1A).
     fun numberLine(n: Int) = content.numbers.getValue(n).data()
     fun bingo(top: Int, players: Int, seed: Int): dynamic {

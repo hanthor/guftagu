@@ -5,6 +5,8 @@ import * as tape from './tape.js'
 import helper from './helper.js'
 import more from './more.js'
 import listening from './play.js'
+import asks from './asks.js'
+import beside from './sentences.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -18,6 +20,8 @@ export default function pages(kit) {
   const written = text => h('p', { dir: 'auto' }, text)
   const chips = all => h('div', { class: 'row' }, all.map(t => h('span', { class: 'bit', dir: 'auto' }, t)))
   const entry = (to, title, sub, done, pic) => h('li', {}, h('a', { class: 'card' + (pic ? ' pic' : ''), href: to }, pic && picture(pic), h('span', { class: 'part tight' }, h('b', { dir: 'auto' }, title), sub && h('span', { class: 'quiet' }, sub), done && h('span', { class: 'fit' }, tr('Finished')))))
+  /** What someone means to say better: what they wrote, and what a helper said, to hear. */
+  const meant = (all, signal) => all.map(m => { const box = h('div', { class: 'play' }, m.text && written(m.text)); if (m.sound) tape.find(m.sound).then(b => { if (b && !signal.aborted) box.append(play(b, signal, { seconds: m.sound.seconds })) }); return box })
   const list = rows => h('ul', { class: 'list' }, rows)
   /** A button that asks once more before it does something that can't be undone. */
   function surely(label, ask, yes, act) {
@@ -53,7 +57,7 @@ export default function pages(kit) {
     page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
       h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), count, problem),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
-      a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), a.fixes.map(written)),
+      a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), meant(a.fixes, signal)),
       a.words.length > 0 && [h('h3', {}, tr('Your words, if they fit')), chips(a.words)],
       h('h3', {}, tr('Useful along the way')), chips(a.helpers),
       quiet('The recording stays in this browser until you delete it.'))
@@ -63,7 +67,7 @@ export default function pages(kit) {
   async function told() {
     const mine = location.href; await texts(); if (mine !== location.href) return
     const n = +at().get('n'); if (n) return hear(n)
-    const all = own().tellings(); tape.tidy(all)
+    const all = own().tellings(); tape.tidy(own().sounds())
     page({ title: tr('Recordings of you'), back: '/recordings' }, all.length ? quiet("They stay in this browser until you delete them, and a backup of your progress doesn't hold them.") : quiet('Nothing here yet.'),
       list(all.map(t => entry(`/told?n=${t.id}`, t.gist, t.when + (t.again ? ' · ' + tr('told again') : '')))), link(tr('Tell me about your day'), '/tell', 'tonal', 'mic'))
   }
@@ -79,18 +83,19 @@ export default function pages(kit) {
       marks.replaceChildren(...own().telling(id).marks.map(m => h('div', { class: 'row' }, h('button', { type: 'button', class: 'grow start', disabled: !sound, onclick: () => sound.play(Math.max(0, m.at - 3)) }, icon('play'), m.label), button(tr('Remove'), () => { own().unmark(id, m.n); draw() }))))
     }
     draw(); slips.forEach(b => { b.disabled = true })
-    const write = button(tr('Write down what I said'), () => to(() => put(id, blob)), t.latest && t.fixes.length ? 'edge' : 'main')
-    page({ title: tr('Listen back'), back: '/told', progress: 33, bottom: t.latest && t.fixes.length ? [link(tr('Tell it again'), again, 'main', 'mic'), write] : write },
+    const write = button(tr('Write down what I said'), () => to(() => put(id, blob)), t.latest && t.ready ? 'edge' : 'main')
+    page({ title: tr('Listen back'), back: '/told', progress: 33, bottom: t.latest && t.ready ? [link(tr('Tell it again'), again, 'main', 'mic'), write] : write },
       h('p', {}, h('b', { dir: 'auto' }, t.it.gist)),
-      t.meant.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('What you meant to say better')), t.meant.map(written), quiet('Listen for it below, the first time and this time.')),
+      t.meant.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('What you meant to say better')), meant(t.meant, signal), quiet('Listen for it below, the first time and this time.')),
       h('div', { class: 'look part' },
         t.first && h('div', { class: 'panel' }, h('h3', {}, tr('The first time')), h('p', { class: 'quiet' }, t.first.when), was ? play(was, signal, { seconds: t.first.seconds }) : gone()),
         h('div', { class: 'panel' }, h('h3', {}, t.first ? tr('This time') : tr('What you said')), h('p', { class: 'quiet' }, t.it.when), sound || gone(), sound && [quiet('Tap one of these as you hear it.'), h('div', { class: 'row' }, slips)]),
         t.later && h('div', { class: 'panel' }, h('h3', {}, tr('When you said it again')), h('p', { class: 'quiet' }, t.later.when), next ? play(next, signal, { seconds: t.later.seconds }) : gone())),
-      marks, t.first && quiet("Listen for what came more easily this time, and for one thing you'd still say better."), t.hope && h('p', { class: 'quiet' }, t.hope),
+      marks, blob && h('div', { class: 'panel soft' }, h('h3', {}, tr('Sentence by sentence')), t.sentences === 2 ? quiet('How your helper says it is kept beside what you said.') : quiet("Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it."), link(t.over ? tr('Look at it again') : t.sentences ? tr('Go on') : tr('Go through it'), `/sentences?n=${id}`, 'tonal')),
+      t.first && quiet("Listen for what came more easily this time, and for one thing you'd still say better."), t.hope && h('p', { class: 'quiet' }, t.hope),
       t.latest && mend(t.fixes, t.most, f => { own().mend(id, f); to(() => hear(id)) }),
       t.again && link(tr('Tell it again'), again, 'edge'),
-      surely(tr('Delete this recording'), tr('What you wrote down for it goes too.'), tr('Delete'), async () => { await tape.drop(t.it.file).catch(() => {}); own().untell(id); go('/told', true) }))
+      surely(tr('Delete this recording'), tr('What you wrote down for it goes too.'), tr('Delete'), async () => { await Promise.all(own().soundsOf(id).map(x => tape.drop(x.file).catch(() => {}))); own().untell(id); go('/told', true) }))
   }
   /** One or two things to say better, between one telling and the next. */
   function mend(fixes, most, save) {
@@ -161,7 +166,7 @@ export default function pages(kit) {
     const a = own().asking()
     page({ title: tr('Ask someone about their life'), back: '/practise/speaking' }, h('p', {}, tr("Call an old friend, a neighbour or a relative. Ask one question, then ask only about what they mention. You're there to listen.")),
       a.next && h('div', { class: 'panel soft' }, h('h3', {}, tr('You wanted to ask next')), written(a.next)),
-      a.going.length > 0 && [h('h2', {}, tr('Carry on with a story')), list(a.going.map(t => entry(`/asking?story=${t.id}`, t.gist, t.sub)))],
+      moreEntry(), a.going.length > 0 && [h('h2', {}, tr('Carry on with a story')), list(a.going.map(t => entry(`/asking?story=${t.id}`, t.gist, t.sub)))],
       a.done.length > 0 && [h('h2', {}, tr("Stories you've been told")), list(a.done.map(t => entry(`/asking?story=${t.id}`, t.gist, t.sub, true)))],
       h('h2', {}, tr('Pick a question')), list(a.openers.map(o => entry(`/asking?q=${o.id}`, o.gist, '', o.done))),
       a.learned.length > 0 && [h('h2', {}, tr('What you learned')), a.learned.map(t => h('div', { class: 'panel' }, h('p', { class: 'quiet' }, t.ago), t.gist && h('h3', {}, t.gist), t.fresh && written(t.fresh), t.next && [quiet('To ask next'), written(t.next)], link(tr('Change it'), `/asking?q=${t.ask}&n=${t.id}`)))])
@@ -183,85 +188,48 @@ export default function pages(kit) {
   const PRIVATE = () => quiet('This stays with your progress in this browser and in your backups. Leave out names and anything private.')
   const says = lines => lines.map(l => h('div', { class: 'panel' }, scripts(l), speak(l)))
 
+  const { askmore, moreEntry, hearing, marks, recorder, send, spots } = asks(kit, { own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL })
+
   /** One story from somebody's life, from the first question to telling it back to them. Whatever is done on it is kept at once, so that it can be left at any step. */
   async function story(id) {
     const mine = location.href; let rows = await hold(); if (mine !== location.href) return
     if (!own().story(id)) return lost()
-    const say = own().phrases(); let who = null
+    const say = own().phrases()
     async function draw() {
       const s = own().story(id), signal = kit.signal(), [time, to] = timed(), blob = rows.get(s.story?.id)?.blob; kit.leave(time)
-      const next = () => own().story(id), problem = h('p', { class: 'hide', role: 'alert' }), wrong = t => { problem.textContent = tr(t); problem.classList.remove('hide') }
+      const next = () => own().story(id), problem = h('p', { class: 'hide', role: 'alert' })
       let listening = s.step === 'LISTEN' && !!blob
       const main = button(s.step === 'TELL' ? tr('Finish') : tr('Next step'), () => { own().onward(id); to(draw) }, 'main'), skip = button(tr('Skip ahead'), () => { listening = false; look() }), later = button(tr("I'll ask them another day"), () => { own().later(id); to(draw) })
       const look = () => { const ready = next().ready; main.disabled = !ready || listening; skip.classList.toggle('hide', !listening); later.classList.toggle('hide', s.step !== 'MORE' || ready) }; look()
       const player = (label, act) => blob ? play(blob, signal, { seconds: s.story.seconds, back: s.back, mark: label && { label, act }, onEnd: () => { listening = false; look() } }) : null
 
-      // The marked places, which can be played with what is around them, and named.
-      function spots(all, more, beside, tapePlayer) {
-        return all.map(m => {
-          const hear = m.placed && tapePlayer && h('button', { type: 'button', class: 'edge', 'aria-label': `${tr('Play')} ${m.clock}` }, icon('play'), m.clock); if (hear) hear.addEventListener('click', () => tapePlayer.play(m.from, m.to))
-          return h('div', { class: 'panel', 'data-spot': m.n }, h('div', { class: 'row' }, hear, h('span', { class: 'grow' }), beside(m)), h('label', {}, tr('What is it about?'), h('input', { type: 'text', dir: 'auto', maxlength: 200, value: m.note, oninput: e => own().spotNote(id, more, m.n, e.target.value) })))
-        })
-      }
-      /** The recording with a button that marks a place, the places marked, and a way to add one in words. */
-      function marking(more, label, hint, after) {
-        const box = h('div', { class: 'part' }), words = h('input', { type: 'text', dir: 'auto', maxlength: 200 }), list = () => more ? next().more : next().unclear
-        const p = player(label, at => { own().spot(id, more, at, ''); fill() })
-        const fill = () => { box.replaceChildren(...spots(list(), more, m => button(tr('Delete'), () => { own().unspot(id, more, m.n); fill() }), p)); after?.() }; fill()
-        return [h('div', { class: 'look panel' }, h('p', {}, h('b', {}, s.gist)), p || quiet("Play it wherever you kept it, and note here what you'd mark.")), box,
-          h('form', { class: 'play', onsubmit: e => { e.preventDefault(); if (words.value.trim()) { own().spot(id, more, -1, words.value.trim()); words.value = ''; fill() } } }, h('label', {}, hint, words), h('button', { class: 'edge' }, tr('Add it')))]
-      }
-      /** How to listen, and small words that show it. While somebody is talking this is all there is to read. */
-      const hearing = () => h('div', { class: 'panel soft' }, h('h3', {}, tr("You're there to listen")), h('p', {}, tr("Look at them, nod, and let a silence be. Don't correct, and don't tell your own story yet.")), h('div', { class: 'replies' }, say.hearing.map(l => h('div', { class: 'row' }, h('div', { class: 'grow' }, scripts(l)), speak(l)))))
-      const send = (lines, about = '') => h('div', { class: 'panel' }, lines.slice(1).map(l => scripts(l)), button(tr('Send them the question'), () => pass([about.trim(), ...lines.map(l => kit.web().settings().hindiFirst ? l.hi : l.ur)].filter(Boolean).join('\n\n')), 'tonal', 'share'))
-      /** Gets a recording for this step: made here, sent by whoever told it, or kept somewhere else. */
-      function getting(have, elsewhere) {
-        const box = h('div', { class: 'part', 'data-recorder': '' }), name = h('input', { type: 'text', maxlength: 40, dir: 'auto', value: who ?? s.story?.speaker ?? '', oninput: () => { who = name.value } }), file = h('input', { type: 'file', accept: 'audio/*,.opus,.m4a,.amr' }); let busy = false
-        const save = async (b, seconds) => {
-          const it = { id: `private_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`, title: next().name, speaker: name.value.trim(), script: kit.web().settings().hindiFirst ? 'hi' : 'ur', blob: b, mimeType: b.type, seconds, createdAt: Date.now() }
-          try { await (await kit.studio()).saveStory(it) } catch { return wrong(FULL) }
-          rows = await hold(); own().recorded(id, it.id); if (!signal.aborted) to(draw)
-        }
-        file.addEventListener('change', () => { const f = file.files[0]; if (f) save(f, 0) })
-        async function start() {
-          if (busy) return; busy = true; hush(); tape.hush(); const count = h('p', { class: 'clock', role: 'timer' }, '0:00'); let rec
-          try { rec = await tape.record({ signal, tick: t => { count.textContent = tape.clock(t) } }) } catch { busy = false; return wrong(FAILED) }
-          talking(true); main.disabled = true; later.classList.add('hide'); box.replaceChildren(h('p', { role: 'status' }, tr('Recording…')), count, button(tr('Stop recording'), rec.stop, 'main', 'stop')); box.scrollIntoView({ block: 'nearest' })
-          // Somebody's story is kept even if the page is left before Stop.
-          const take = await rec.take; if (take) await save(take.blob, take.seconds); else if (!signal.aborted) { busy = false; talking(false); idle(); wrong(NOTHING) }
-        }
-        function idle() {
-          const free = next().free
-          box.replaceChildren(...[have && h('div', { class: 'panel' }, h('h3', {}, tr('The recording')), play(rows.get(have.id).blob, signal, { seconds: have.seconds })),
-            !s.far && [h('label', {}, tr('Who is telling it? This stays in this browser.'), name), button(have ? tr('Record again') : tr('Start recording'), start, have ? 'edge' : 'main', 'mic')],
-            free.length > 0 && [h('h3', {}, s.far ? tr('Choose what they sent') : tr('Or choose one you have')), free.map(r => h('button', { type: 'button', class: 'pick', dir: 'auto', onclick: () => { own().recorded(id, r.id); to(draw) } }, r.title, h('span', {}, [r.speaker, r.seconds ? tape.clock(r.seconds) : ''].filter(Boolean).join(' · '))))],
-            h('label', {}, tr('Import a recording'), file), problem,
-            elsewhere ? quiet("You have it outside the app. Play it there, and note here in words what you'd mark.") : !have && button(tr("I have it outside the app, or they'd rather not be recorded"), () => { own().elsewhere(id); to(draw) })].flat(9).filter(Boolean))
-        }
-        idle(); return box
-      }
-      const heard = () => s.recordings.map(r => h('div', { class: 'panel' }, h('h3', { dir: 'auto' }, r.title), play(rows.get(r.id).blob, signal, { seconds: r.seconds })))
-      const question = () => h('div', { class: 'panel soft' }, scripts(s.line, { big: true }), speak(s.line))
+      const note = more => (n, text) => own().spotNote(id, more, n, text)
+      const marking = (more, label, hint, after) => marks({ label, hint, after, player, gist: s.gist, note: note(more), all: () => more ? next().more : next().unclear, add: (at, text) => own().spot(id, more, at, text), drop: n => own().unspot(id, more, n) })
+      const getting = (have, elsewhere) => recorder({ signal, rows, have, elsewhere, far: s.far, teller: s.story?.speaker, now: next, problem, began: () => { main.disabled = true; later.classList.add('hide') },
+        keep: async r => { rows = await hold(); own().recorded(id, r); if (!signal.aborted) to(draw) }, outside: () => { own().elsewhere(id); to(draw) } })
+      const heard = tap => s.recordings.map(r => { const count = h('p', { class: 'quiet', role: 'status' }), show = () => { const n = own().askedHere(r.id).count; count.textContent = n ? tr('On your list from this recording: %d', n) : '' }; if (tap) show()
+        return h('div', { class: 'panel' }, h('h3', { dir: 'auto' }, r.title), play(rows.get(r.id).blob, signal, { seconds: r.seconds, mark: tap && { label: tr('Ask more about this'), act: x => { own().askHere(r.id, x); show() } } }), count) })
+      const question = () => s.line && h('div', { class: 'panel soft' }, scripts(s.line, { big: true }), speak(s.line))
       const steps = {
         RECORD: () => [h('p', {}, tr('One question, and then the story is theirs. Whatever they choose to tell is right.')),
           h('div', { class: 'row' }, chip(tr("They're here with me"), !s.far, () => { own().far(id, false); draw() }), chip(tr("They're far away"), s.far, () => { own().far(id, true); draw() })),
-          h('div', { class: 'look part' }, question(), !s.far && hearing()), s.far ? send([s.line, say.sendMe]) : h('div', { class: 'panel' }, quiet('Ask before you record anyone.'), scripts(say.mayI), speak(say.mayI)), getting(s.story, s.elsewhere)],
+          h('div', { class: 'look part' }, question(), !s.far && hearing(say)), s.far ? send([s.line, say.sendMe].filter(Boolean)) : h('div', { class: 'panel' }, quiet('Ask before you record anyone.'), scripts(say.mayI), speak(say.mayI)), getting(s.story, s.elsewhere)],
         LISTEN: () => [h('p', {}, tr("Hear it right through first. Then hear it again, and mark each place you didn't follow. You'll ask them about those.")), marking(false, tr('Not clear here'), tr("Something that wasn't clear"))],
         CLEAR: () => {
           const left = h('p', { class: 'quiet' }), box = h('div', { class: 'part' }), p = player(tr('Not clear here'), at => { own().spot(id, false, at, ''); fill() })
           const fill = () => { const n = next(); left.textContent = !n.unclear.length ? tr("You marked nothing. Play it through together all the same, and stop wherever you'd like to know more.") : n.leftUnclear ? tr('Still to clear up: %d', n.leftUnclear) : tr('Everything you marked is clear now.')
-            box.replaceChildren(...spots(n.unclear, false, m => chip(tr('Clear now'), m.done, () => { own().spotClear(id, m.n, !m.done); fill() }), p)) }; fill()
+            box.replaceChildren(...spots(n.unclear, note(false), m => chip(tr('Clear now'), m.done, () => { own().spotClear(id, m.n, !m.done); fill() }), p)) }; fill()
           return [h('p', {}, s.far ? tr("Call them, play them each place you marked, and talk until it's clear.") : tr("Play them each place you marked, and talk until it's clear.")), left, h('div', { class: 'look panel' }, h('p', {}, h('b', {}, s.gist)), p || quiet("Play it wherever you kept it, and note here what you'd mark.")), box, h('h3', {}, tr('Ways to ask')), says(say.clearing),
             blob && [quiet('New words are worth keeping. Record each one: the word, a sentence that explains it, and the word again.'), link(tr('Keep the new words'), `/studio?story=${s.story.id}`, 'edge')]]
         },
         FIND: () => { const none = quiet('With nothing marked, the next step is to listen again.')
           return [h('p', {}, tr("Listen once more, for what they mentioned and didn't explain: a person, a place, a year. Mark each one you'd like to hear about.")), quiet('Only what they brought up themselves. The rest can wait until they do.'), marking(true, tr('Ask more about this'), tr('Something they mentioned'), () => none.classList.toggle('hide', next().left.length > 0)), none] },
         MORE: () => { const p = player(), open = [...s.left, s.picked].filter((m, i, all) => m && all.findIndex(x => x?.n === m.n) === i)
-          return [h('p', {}, tr('Choose one thing they mentioned, and ask about that alone.')), h('div', { class: 'look part' }, p && h('div', { class: 'panel' }, h('p', {}, h('b', {}, s.gist)), p), !s.far && s.picked && hearing()), spots(open, true, m => chip(tr('Ask about this'), m.n === s.pick, () => { own().pick(id, m.n); draw() }), p),
+          return [h('p', {}, tr('Choose one thing they mentioned, and ask about that alone.')), h('div', { class: 'look part' }, p && h('div', { class: 'panel' }, h('p', {}, h('b', {}, s.gist)), p), !s.far && s.picked && hearing(say)), spots(open, note(true), m => chip(tr('Ask about this'), m.n === s.pick, () => { own().pick(id, m.n); draw() }), p),
             s.picked && [s.far ? send([say.mention, say.sendMe], s.picked.note) : says(say.mentioned), getting(s.answer, s.answerElsewhere)]] },
-        AGAIN: () => [h('p', {}, tr("Now that it's clear, hear all of it again without stopping. Notice how much more you follow.")), s.recordings.length ? h('div', { class: 'look part' }, heard()) : quiet('Play it wherever you kept it.')],
+        AGAIN: () => [h('p', {}, tr("Now that it's clear, hear all of it again without stopping. Notice how much more you follow.")), s.recordings.length ? h('div', { class: 'look part' }, heard(true)) : quiet('Play it wherever you kept it.')],
         TELL: () => [h('p', {}, s.far ? tr("Call them, or send them a message, and tell them their story as you understood it. They'll put right what you missed.") : tr("Tell them their story as you understood it. They'll put right what you missed.")), h('div', { class: 'look part' }, says(say.understood)), h('h2', {}, tr('What did you understand?')), typed(tr('A few words are enough'), s.sum, v => { own().sum(id, v); look() }), PRIVATE()],
-        DONE: () => [h('div', { class: 'look part' }, question(), heard()), s.sum && written(s.sum), s.left.length > 0 && [h('h3', {}, tr('Still to ask about: %d', s.left.length)), s.left.filter(m => m.note.trim()).map(m => written(m.note))]],
+        DONE: () => [h('div', { class: 'look part' }, question(), heard()), s.sum && written(s.sum), s.left.length > 0 && [h('h3', {}, tr('Still to ask about: %d', s.left.length)), s.left.filter(m => m.note.trim()).map(m => written(m.note))], moreEntry()],
       }
       const body = steps[s.step]()
       page({ title: s.title, back: '/asking', progress: s.done ? null : 100 * (s.n - 1) / s.of, bottom: s.done ? [s.left.length > 0 && button(tr('Ask about something else'), () => { own().another(id); to(draw) }, 'edge'), link(tr('Close'), '/asking', 'main')].filter(Boolean) : [skip, later, main] },
@@ -321,5 +289,5 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  return { tell, told, topics, life, asking, week, ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  return { tell, told, topics, life, asking, askmore, week, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }

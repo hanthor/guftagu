@@ -155,6 +155,7 @@ page('phonemes.html', '/phonemes', 'Train your ear · Guftagu', 'Tell tricky Hin
 for (const p of web.phonemes()) page(`phonemes/${p.id}.html`, `/phonemes/${p.id}`, `${p.title} · Guftagu`, `${p.cue} Minimal-pair ear training in Hindi and Urdu.`, p.title)
 page('point.html', '/point', 'First words · Guftagu', 'Your first Hindi and Urdu words by ear: two pictures to begin with, then one more at a time.', 'First words, one at a time')
 for (const p of web.pointPacks()) page(`point/${p.id}.html`, `/point/${p.id}`, `${p.title} · Guftagu`, `${p.sub}. First Hindi and Urdu words by ear, one at a time.`, p.title)
+page('yesno.html', '/yesno', 'Yes or no? · Guftagu', 'Hear a sentence in Hindi or Urdu about a picture you know, and say whether it is true.', 'Yes or no?')
 page('do.html', '/do', 'Hear it and do it · Guftagu', 'Hindi and Urdu commands to hear and act out on your own, two to begin with, then one more at a time.', 'Hear it and do it')
 for (const r of web.routines()) page(`do/${r.id}.html`, `/do/${r.id}`, `${r.title} · Guftagu`, `${r.sub}. Hindi and Urdu commands to hear and act out on your own.`, r.title)
 page('put.html', '/put', 'Put it there · Guftagu', 'Hear in Hindi and Urdu where things go, in a room, a market and a town, and put them there.', 'Put it there')
@@ -180,6 +181,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...said(src('own.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('more.js')), ...said(src('play.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...said(src('own.js')), ...said(src('asks.js')), ...said(src('sentences.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('more.js')), ...said(src('play.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)
