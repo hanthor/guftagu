@@ -112,7 +112,7 @@ Move up | आगे बढ़ें
 Stay here a bit longer | अभी यहीं रहें
 Jump to this level | इस चरण पर जाएँ
 Let the app move you up automatically | ऐप को अपने आप आगे बढ़ाने दें
-Check by ear (2–3 min) | सुनकर जाँचें (2–3 मिनट)
+Check by ear | सुनकर जाँचें
 Skip — start here | छोड़ें — यहीं से शुरू करें
 Start at Level %d | चरण %d से शुरू करें
 Listening-only start | केवल सुनने से शुरुआत

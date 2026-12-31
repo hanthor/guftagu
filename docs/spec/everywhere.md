@@ -90,10 +90,9 @@ Each phase ends with things a learner can do, not with a number of hours.
 - Must: moving from Phase 1 to 2 and 2 to 3 is offered after a short check by ear.
 - Must: the later phases are offered after signs the guides name: following a story after a little clarifying, retelling it, following two speakers.
 - Must: a learner who arrives knowing some of the language is placed by the same signs.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/LevelCheck.kt, core/src/commonMain/kotlin/app/guftagu/PlacementCheck.kt
-- Gap: From Phase 3 up there is a placement probe, but no check a learner in the middle of the course is offered.
+- Have: core/src/commonMain/kotlin/app/guftagu/LevelCheck.kt#enum class Sign, core/src/commonMain/kotlin/app/guftagu/PlacementCheck.kt#PlacementSession, ui/src/commonMain/kotlin/app/guftagu/LevelCheckScreen.kt#FollowIt, core/src/jvmTest/kotlin/app/guftagu/LevelCheckTest.kt#everyLevelButTheLastEndsWithItsOwnSign, core/src/commonTest/kotlin/app/guftagu/PlacementCheckTest.kt, ui/src/jvmTest/kotlin/app/guftagu/LevelChecksScreenTest.kt
 - Source: every guide, readiness signs
 
 ### X-10 · Hours kept for planning only

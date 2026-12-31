@@ -4,14 +4,14 @@
 
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
-| [Every phase](everywhere.md) | 11 | 5 | 0 |
+| [Every phase](everywhere.md) | 12 | 4 | 0 |
 | [Phase 1](phase-1.md) | 10 | 10 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
 | [Phase 3](phase-3.md) | 6 | 9 | 3 |
 | [Phase 4](phase-4.md) | 2 | 7 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **40** | **48** | **18** |
+| **All** | **41** | **47** | **18** |
 
 ## What can start now
 
@@ -20,13 +20,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
-1. [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) (1 waits for it)
 1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
 1. [P3-05 Be me for a while](phase-3.md#p3-05--be-me-for-a-while) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 1. [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) (1 waits for it)
+1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 
 ### Writing and drawing
 
@@ -78,7 +78,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | Entry | Status | Who | What is missing |
 | --- | --- | --- | --- |
 | [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order) | partial | code | The roadmap page describes six phases, but there is no ordered list of sessions inside one. |
-| [X-09 Know when to move on](everywhere.md#x-09--know-when-to-move-on) | partial | code | From Phase 3 up there is a placement probe, but no check a learner in the middle of the course is offered. |
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |

@@ -19,7 +19,7 @@ A design specification and empirical content audit for placing every Guftagu act
 ## In short
 
 1. **Make Phases 1–6 visible as a plain-language roadmap** ("where you are now"), while keeping the 13 thematic units in [`course.txt`](../app/src/main/assets/languages/ur/course.txt) as horizontal threads feeding content into the right phases. Under Rule P1, phases name the kind of input and interaction that fits today — never an hour target, never a promise of fluency, and never claiming the app replaces live people.
-2. **Place learners gently and update automatically.** Onboarding offers six plain-language can-do choices plus an optional 2–3 minute offline adaptive audio placement check (starting one step below the learner's ceiling). Multi-signal progression advances phases smoothly as real evidence builds, with manual override anytime.
+2. **Place learners gently and update automatically.** Onboarding offers six plain-language can-do choices plus an optional check by ear, with the same checks that learners take on the way up. Multi-signal progression advances phases smoothly as real evidence builds, with manual override anytime.
 3. **Default to listening-first in Phase 1, with an optional ALG "Listening-only start" toggle.** Strict ALG learners can turn off speaking and production prompts on Today while keeping the entire Library open (Rule R4).
 4. **Fix clip difficulty before placing clips.** Raw 95th-percentile rank in [`Clip.need()`](../core/src/commonMain/kotlin/app/guftagu/Content.kt#L57-L60) over-scores tiny clips (e.g., 7.2s `pahaad` scores harder than 152.6s two-speaker `mol`) and ignores multi-speaker overlap. Smoothing short clips and adding a multi-speaker multiplier fixes the ranking.
 5. **Bring all built activities onto the ramp.** Nine built activities (`Watch`, `Together`, `Make`, `Track`, `Real`, `Tell`, `Life` starts, `Show`, `Shelf`) are currently absent from Today's [`Guide.kt`](../core/src/commonMain/kotlin/app/guftagu/Guide.kt).
@@ -274,26 +274,21 @@ Order the opening questions so the **Hindi–Urdu slider comes first** (or right
   - `learnHi: Boolean = true`, `learnUr: Boolean = false` (derived on missing field from `spectrum` and `readsHi`/`readsUr`)
 - Keep `Settings.level` written alongside `phase` (`1→1`, `2→1`, `3→2`, `4→3`, `5→4`, `6→4`) and `Settings.lean` written alongside `spectrum` (`0..1→"hi"`, `2→""`, `3..4→"ur"`) so older builds, `Votes.kt`, and backups stay valid.
 
-### 6.2 Onboarding Step 2 — Optional 2–3 minute offline adaptive audio placement check
+### 6.2 Onboarding Step 2: an optional check by ear
 
-Offered right after the can-do question (clearly labelled **"Check by ear (2–3 min)"** with a prominent **"Skip — start here"** button). Uses **100% already-bundled offline assets** (`books/` + `voices/`) with text hidden (Rule R2) and zero English required inside the audio prompts:
+Offered right after the can-do question, as **"Check by ear"**, with a **"Skip — start here"** button on every page. It uses recordings that come with the app, and shows no words until something has been heard whole (Rule R2). `PlacementCheck` gives a newcomer the same checks that `LevelCheck` gives someone moving up:
 
-| Probe | Boundary tested | Bundled asset | Task |
-|---|---|---|---|
-| **Probe A** | Phase 1 vs. 2 | 2 pages from `book:read` / `book:tall` | Hear a page, tap 1 of 4 pictures (no text, no English) |
-| **Probe B** | Phase 2 vs. 3 | `voices:order` (7.9s) or `voices:machhli` (13.7s) | Listen with hidden text, 1 gist question + self-rating (`EASY`/`RIGHT`/`HARD`) |
-| **Probe C** | Phase 3 vs. 4 | ~18s slice of `voices:khana` or `voices:chulha` | Listen with hidden text, 1 comprehension question + self-rating |
-| **Probe D** | Phase 4 vs. 5–6 | ~20s slice of `voices:salan` or `voices:mol` (2-speaker call) | Listen with hidden text, 1 comprehension question + self-rating |
+| To start at | They show that they can | With |
+|---|---|---|
+| **Level 2** | point at what they hear | 5 everyday words in the phone's voice, or pages of the level 1 picture books; 4 right |
+| **Level 3** | point at what they hear | 5 pages of the level 2 picture books; 4 right |
+| **Level 4** | follow a story after a little clarifying, and tell it back | `voices:chulha` or `voices:chadhna` |
+| **Level 5** | follow two speakers after a little clarifying | `voices:mol`, or a downloaded call |
 
-*(Register note: All 14 currently bundled `voices.txt` recordings and all 11 `books.txt` recordings are Urdu-archive / Urdu-read, though `khana`, `chulha`, `order`, `read`, and `tall` are largely shared everyday speech. Adding checked Hindi-archive placement clips is flagged in §8.2 so `spectrum = 0..1` learners get register-matched probes too.)*
+**The order:** start with the check for the level they picked (level 2 for *I'm new*, level 5 for the last two). Go up while they pass and down while they don't, and stop when it turns, or after three. They start at the highest level whose check they passed, or at level 1. Level 6 is always earned or chosen by hand.
 
-**Staircase rules:**
-- Start at the probe matching the learner's can-do pick (3–4 probes total, never more than 4).
-  - Can-do 1–2 → start at Probe A; pass → B; pass → C.
-  - Can-do 3 → start at Probe B; miss → A; pass → C.
-  - Can-do 4 → start at Probe C; miss → B; pass → D.
-  - Can-do 5–6 → start at Probe D; miss → C; miss again → B.
-- **Gentle placement (`docs/learning-review.md` §4):** Place the learner **one step below their ceiling** (the highest probe comfortably passed, minus one step if borderline/hard — capped at floor Phase 1, ceiling Phase 5 so Phase 6 is always earned or manually selected).
+*(All bundled recordings are from the Urdu archive, though much of their speech is shared. Checked Hindi recordings are flagged in §8.2.)*
+
 - **Clean state:** Seed `Ability.at` to the gentle bottom of that phase's word band (e.g., Phase 1: 350, Phase 2: 750, Phase 3: 1,400, Phase 4: 2,400, Phase 5: 3,800, Phase 6: 5,200) **without** writing fake entries into `store.finished` or `store.heard`.
 
 ### 6.3 Multi-signal dynamic phase progression (`PhaseEngine`)
@@ -316,6 +311,8 @@ Offered right after the can-do question (clearly labelled **"Check by ear (2–3
 | **5 → 6** | ≥ 10 two-speaker calls / Phase 5 clips rated `EASY`/`RIGHT` (≥ 90s comfortable length) **AND** `Ability.words >= 4,800` **AND** ≥ 2 `Show`s completed |
 
 **The first two moves up are earned by ear.** Level 2 is offered only after 20 hours of videos and *Keep listening* (never shown as a count), and at about ten minutes a day that is four months. Videos watched again on a later day count, so a learner who runs out of new ones can still get there ([goals.md](goals.md) shows how much there is). Leaving level 1 or 2 then takes a short check, `LevelCheck`: ten things heard and pointed at, eight right. Level 1 asks everyday words in the phone's voice, or picture-book pages without one; level 2 asks picture-book pages read by a person. Missing it holds the offer for a week. The learner can still change level by hand.
+
+**The later moves are earned by the signs the guides name.** Leaving level 3 takes following a story after a little clarifying, and telling it back: hear it whole, go over it a line at a time with the words opened for no more than half the lines, hear it again, answer every question, then tell it aloud and tick the parts told, two in three. Someone who only listens, or speaks below level 3, isn't asked to tell. Leaving level 4 takes following two speakers in the same way. Leaving level 5 takes following them at once, with nothing to go over. Today offers these after the criteria above, and *Where you are* offers them at any time from level 3, since someone may be ready long before their record shows it. A recording used in one check isn't used in the next if there is another.
 
 **Listening before reading.** The Growing Participator Approach takes up [reading in earnest in its third phase](https://growingparticipatorapproach.wordpress.com/an-idealized-program-six-phases-of-super-charged-activities/), and Brown's Automatic Language Growth began it [after about 400 hours](https://bradonomics.com/brown-autobiography/). So at levels 1 and 2 (`Settings.earFirst`) Today offers no letter lessons, a picture book ends without putting its words up, and videos without words on the screen are chosen first. Words can still be asked for with a tap, lessons stay open in the Library, and *Show me reading now* turns this off. Subtitles that are part of a video can't be hidden.
 

@@ -2321,10 +2321,25 @@ Take the short check | چھوٹی سی جانچ کیجیے | छोटी सी
 Level check | مرحلے کی جانچ | चरण की जाँच
 Hear it, then tap the picture. | سنیے، پھر تصویر پر انگلی رکھیے۔ | सुनिए, फिर तस्वीर पर उँगली रखिए।
 Not yet. Keep listening, and try again in a week. | ابھی نہیں۔ سنتے رہیے، اور ایک ہفتے بعد پھر کوشش کیجیے۔ | अभी नहीं। सुनते रहिए, और एक हफ़्ते बाद फिर कोशिश कीजिए।
+Think you're ready for the next level? | کیا آپ اگلے مرحلے کے لیے تیار ہیں؟ | क्या आप अगले चरण के लिए तैयार हैं?
+Listen right through, without the words. After that you can go over it. | پورا سنیے، بغیر لکھے ہوئے الفاظ کے۔ اس کے بعد آپ اسے دوبارہ دیکھ سکتے ہیں۔ | पूरा सुनिए, लिखे हुए शब्दों के बिना। इसके बाद आप इसे दोबारा देख सकते हैं।
+Listen right through, without the words. The questions come straight after. | پورا سنیے، بغیر لکھے ہوئے الفاظ کے۔ اس کے فوراً بعد سوال ہیں۔ | पूरा सुनिए, लिखे हुए शब्दों के बिना। इसके फ़ौरन बाद सवाल हैं।
+Two people are talking to each other, not to you. | دو لوگ آپس میں بات کر رہے ہیں، آپ سے نہیں۔ | दो लोग आपस में बात कर रहे हैं, आपसे नहीं।
+Go over it | دوبارہ دیکھیے | दोबारा देखिए
+One line at a time. Look at the words only where you lost the thread. | ایک وقت میں ایک جملہ۔ الفاظ صرف وہاں دیکھیے جہاں بات سمجھ میں نہ آئی ہو۔ | एक बार में एक जुमला। शब्द सिर्फ़ वहाँ देखिए जहाँ बात समझ में न आई हो।
+Hear it all again | پورا پھر سنیے | पूरा फिर सुनिए
+Once more, from start to end. Then come the questions. | ایک بار اور، شروع سے آخر تک۔ پھر سوال ہیں۔ | एक बार और, शुरू से आख़िर तक। फिर सवाल हैं।
+Now tell it back, out loud, in your own words. | اب یہی بات بول کر اپنے لفظوں میں سنائیے۔ | अब यही बात बोलकर अपने शब्दों में सुनाइए।
+Record it if you'd like to hear yourself. The recording is deleted when you leave. | خود کو سننا ہو تو ریکارڈ کیجیے۔ یہاں سے جاتے ہی ریکارڈنگ مٹ جائے گی۔ | ख़ुद को सुनना हो तो रिकॉर्ड कीजिए। यहाँ से जाते ही रिकॉर्डिंग मिट जाएगी।
+I've told it | میں نے سنا دیا | मैंने सुना दिया
+Hear yourself | خود کو سنیے | ख़ुद को सुनिए
+Tick each part you told. If someone is with you, let them do it. | جو جو حصہ آپ نے سنایا، اس پر نشان لگائیے۔ کوئی ساتھ ہو تو ان سے لگوائیے۔ | जो-जो हिस्सा आपने सुनाया, उस पर निशान लगाइए। कोई साथ हो तो उनसे लगवाइए।
+You followed it, but telling it back is still hard. Tell a few stories back, and try again in a week. | بات آپ سمجھ گئے، لیکن اسے سنانا ابھی مشکل ہے۔ کچھ کہانیاں سن کر سنائیے، اور ایک ہفتے بعد پھر کوشش کیجیے۔ | बात आप समझ गए, लेकिन उसे सुनाना अभी मुश्किल है। कुछ कहानियाँ सुनकर सुनाइए, और एक हफ़्ते बाद फिर कोशिश कीजिए।
+You needed the words for much of it. Keep listening, and try again in a week. | کافی جگہ آپ کو الفاظ دیکھنے پڑے۔ سنتے رہیے، اور ایک ہفتے بعد پھر کوشش کیجیے۔ | काफ़ी जगह आपको शब्द देखने पड़े। सुनते रहिए, और एक हफ़्ते बाद फिर कोशिश कीजिए।
 Stay here a bit longer | ابھی یہیں رہیں | अभी यहीं रहें
 Jump to this level | اس مرحلے پر جائیں | इस चरण पर जाएँ
 Let the app move you up automatically | ایپ کو خود آگے بڑھانے دیں | ऐप को ख़ुद आगे बढ़ाने दें
-Check by ear (2–3 min) | سن کر جانچیں (2–3 منٹ) | सुनकर जाँचें (2–3 मिनट)
+Check by ear | سن کر جانچیں | सुनकर जाँचें
 Skip — start here | چھوڑیں — یہیں سے شروع کریں | छोड़ें — यहीं से शुरू करें
 Start at Level %d | مرحلہ %d سے شروع کریں | चरण %d से शुरू करें
 Here's a good starting place for you. | آپ کے لیے یہاں سے شروع کرنا اچھا رہے گا۔ | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
