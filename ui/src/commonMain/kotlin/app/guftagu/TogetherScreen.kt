@@ -27,7 +27,7 @@ internal val TIPS = mapOf(
     Doing.MEET to Line("وہ یہ لفظ پہلی بار سن رہے ہیں۔ آرام سے، مسکرا کر۔", "वे यह शब्द पहली बार सुन रहे हैं। आराम से, मुस्कुराकर।", "vo yeh lafz pehli baar sun rahe hain. aaraam se, muskura kar.", "They are hearing this word for the first time. Take it easy, with a smile."),
     Doing.POINT to Line("عام رفتار سے بولیے، ایک ایک لفظ توڑ کر نہیں۔ ترجمہ مت کیجیے۔", "आम रफ़्तार से बोलिए, एक-एक शब्द तोड़कर नहीं। अनुवाद मत कीजिए।", "aam raftaar se boliye, ek ek lafz tor kar nahin. tarjuma mat keejiye.", "Speak at a normal speed, not word by word. Don't translate."),
     Doing.DO to Line("انھیں سوچنے کا وقت دیجیے۔ غلطی ہو تو بس دوبارہ کہیے۔", "उन्हें सोचने का समय दीजिए। ग़लती हो तो बस दोबारा कहिए।", "unhen sochne ka waqt deejiye. ghalti ho to bas dobaara kahiye.", "Give them time to think. If they get it wrong, just say it again."),
-    Doing.NAME to Line("غلط بولیں تو ٹوکیے مت، بس صحیح لفظ خود بول دیجیے۔", "ग़लत बोलें तो टोकिए मत, बस सही शब्द ख़ुद बोल दीजिए।", "ghalat bolen to tokiye mat, bas sahi lafz khud bol deejiye.", "If they say it wrong, don't stop them. Just say the right word yourself."),
+    Doing.NAME to Line("غلط بولیں تو ٹوکیے مت، بس صحیح لفظ خود بول دیجیے۔ تین بار کافی ہے۔", "ग़लत बोलें तो टोकिए मत, बस सही शब्द ख़ुद बोल दीजिए। तीन बार काफ़ी है।", "ghalat bolen to tokiye mat, bas sahi lafz khud bol deejiye. teen baar kaafi hai.", "If they say it wrong, don't stop them. Just say the right word yourself. Three tries are enough."),
     Doing.TALK to Line("زیادہ سنیے، کم بولیے۔ وہ اٹکیں تو ایک لفظ دے دیجیے۔", "ज़्यादा सुनिए, कम बोलिए। वे अटकें तो एक शब्द दे दीजिए।", "zyaada suniye, kam boliye. vo atken to ek lafz de deejiye.", "Listen more than you speak. If they get stuck, give them one word."),
     Doing.SEE to Line("یہ کہانی آپ دونوں کی ہے، جیسی چاہیں بنائیے۔ کوئی ایک صحیح جواب نہیں۔", "यह कहानी आप दोनों की है, जैसी चाहें बनाइए। कोई एक सही जवाब नहीं।", "yeh kahaani aap donon ki hai, jaisi chaahen banaaiye. koi ek sahi jawaab nahin.", "This story belongs to you both: make of it what you like. There is no one right answer."),
     Doing.TELL to Line("بیچ میں ٹوکیے مت۔ وہ اٹکیں تو ایک لفظ دے دیجیے۔", "बीच में टोकिए मत। वे अटकें तो एक शब्द दे दीजिए।", "beech mein tokiye mat. vo atken to ek lafz de deejiye.", "Don't stop them on the way. If they get stuck, give them one word."),
@@ -42,6 +42,7 @@ internal object Say {
     val HEAR = Line("پڑھنا نہ چاہیں تو اسپیکر دبا کر سن لیجیے:", "पढ़ना न चाहें तो स्पीकर दबाकर सुन लीजिए:", "parhna na chaahen to speaker daba kar sun leejiye:", "If you'd rather not read, tap the speaker and listen:")
     val HELPER = Line("آپ، جو زبان جانتے ہیں", "आप, जो भाषा जानते हैं", "aap, jo zabaan jaante hain", "You, who know the language")
     val TAP = Line("آپ دبائیے: کیا وہ سمجھ گئے؟", "आप दबाइए: क्या वे समझ गए?", "aap dabaaiye: kya vo samajh gaye?", "You tap: did they understand?")
+    val SOUND = Line("آپ دبائیے: ان کا بولنا کیسا لگا؟", "आप दबाइए: उनका बोलना कैसा लगा?", "aap dabaaiye: un ka bolna kaisa laga?", "You tap: how did it sound?")
     val YES = Line("ہاں، آ گیا", "हाँ, आ गया", "haan, aa gaya", "Yes, got it"); val NO = Line("ابھی نہیں", "अभी नहीं", "abhi nahin", "Not yet"); val NEXT = Line("آگے", "आगे", "aage", "Next")
     val LISTEN = Line("سنیے", "सुनिए", "suniye", "Listen")
     val THANKS = Line("شکریہ! آپ کے ساتھ دس منٹ بات کرنا کسی کتاب سے بہتر ہے۔ جو لفظ ابھی نہیں آئے، وہ نیچے لکھے ہیں۔ انھیں باتوں باتوں میں پھر کہیے گا۔", "धन्यवाद! आपके साथ दस मिनट बात करना किसी किताब से बेहतर है। जो शब्द अभी नहीं आए, वे नीचे लिखे हैं। उन्हें बातों-बातों में फिर कहिएगा।",
@@ -92,21 +93,23 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     }
     // Kept as it was through a turn of the phone and what it teaches.
     val seed = rememberSaveable(round) { s.helped }; val about = rememberSaveable(round) { Together.choose(s, seed).joinToString(" ") }
-    val plan = remember(about, none, tale, set.listenOnly) {
+    val say = rememberSaveable(round) { Sayable.things(s, env.content.pointing, seed).joinToString(" ") }
+    val plan = remember(about, say, none, tale, set.listenOnly) {
         when {
-            tale.isEmpty() -> Together.plan(about.split(" "), seed, none, listenOnly = set.listenOnly)
+            tale.isEmpty() -> Together.plan(about.split(" "), seed, none, listenOnly = set.listenOnly, say = say.split(" "))
             tale.startsWith("strip:") -> Together.situation(tale.removePrefix("strip:"), listenOnly = set.listenOnly)
             isBusy -> Busy.session(tale.substringAfter(':'), listenOnly = set.listenOnly)
             else -> Together.story(tale)
         }
     }
-    val now = remember(plan, taps) { taps.fold(plan) { t, c -> t.tap(c == '1') } }; val step = now.step
+    val now = remember(plan, taps) { taps.fold(plan) { t, c -> t.take(c) } }; val step = now.step
     var chosen by remember(taps, round) { mutableStateOf<String?>(null) }
-    fun tap(known: Boolean) { if (taps.isEmpty() && tale.isEmpty()) s.sitDown(); env.speaker.stop(); env.voiceNote.stop(); taps += if (known) '1' else '0' }
+    fun take(c: Char) { if (taps.isEmpty() && tale.isEmpty()) s.sitDown(); env.speaker.stop(); env.voiceNote.stop(); taps += c }
+    fun tap(known: Boolean) = take(if (known) '1' else '0')
     CountTime(s, taps.length, 300)
     LaunchedEffect(begun, taps, round, audioFirst, small) {
         if (begun && !small && audioFirst && env.speaker.available) {
-            env.speaker.say(step?.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
+            env.speaker.say(now.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
         }
     }
     if (step == null) LaunchedEffect(round) { if (!kept) { kept = true; now.keep(s, env.content.common) } }
@@ -291,7 +294,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
     }
     Page("Practise with someone", env, now.done.toFloat() / total, bottom = {
-        if (!step.part.checked) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
+        if (now.trying) Rungs(reads) { take(it.mark) } else if (!step.part.checked || step.part == Doing.NAME) Button({ tap(true) }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Helper(Say.NEXT, reads, false, false) } else {
             Helper(Say.TAP, reads, false)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ tap(false) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Helper(Say.NO, reads, false, false) }
@@ -303,13 +306,13 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             Look(if (step.part == Doing.SEE) .85f else if (step.picture != null && step.part != Doing.POINT || step.among.size > 2) 1.5f else if (step.pages.isEmpty()) 3f else if (isBusy || step.whole) 4 / 3f else 1f, 8.dp, pictures)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(Say.HELPER.read(reads), style = MaterialTheme.typography.labelLarge)
-            Helper(step.helper, reads, true)
+            Helper(now.helper!!, reads, true)
             // Somebody who only listens is told about the picture, so there's nothing to wait for.
-            if (!(isBusy && set.listenOnly && step.part == Doing.TALK) && (now.done == 0 || plan.let { p -> taps.dropLast(1).fold(p) { t, c -> t.tap(c == '1') }.step?.part != step.part })) Helper(TIPS.getValue(step.part), reads, false)
-            Hear(env, step.helper, reads)
+            if (!(isBusy && set.listenOnly && step.part == Doing.TALK) && (now.done == 0 || plan.let { p -> taps.dropLast(1).fold(p) { t, c -> t.take(c) }.step?.part != step.part })) Helper(TIPS.getValue(step.part), reads, false)
+            Hear(env, now.helper!!, reads)
         }
         Panel {
-            Text(tr("You"), style = MaterialTheme.typography.labelLarge); Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
+            Text(tr("You"), style = MaterialTheme.typography.labelLarge); Text(env.gist(now.learner!!), style = MaterialTheme.typography.titleMedium)
             // What they are to say themselves, and for a new word its meaning too. Elsewhere the meaning waits until they ask, so that they listen first.
             if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.said, set, english = true); Listen(env, step.said) }
             else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(step.said, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
@@ -358,6 +361,16 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
 
 /** [Listen] for the helper, in their own language. */
 @Composable internal fun Hear(env: Env, l: Line, reads: String) { if (env.speaker.available) FilledTonalButton({ env.speaker.say(l) }) { Icon(Icons.AutoMirrored.Filled.VolumeUp, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Helper(Say.LISTEN, reads, false, false) } }
+
+/** The helper's four answers to a try at a word, two to a row, or one under the other where the letters are large. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable internal fun Rungs(reads: String, tap: (Rung) -> Unit) {
+    Helper(Say.SOUND, reads, false)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) 1 else 2) {
+        Rung.entries.forEach { r -> if (r == Rung.NOT_YET) OutlinedButton({ tap(r) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Helper(r.label, reads, false, false) }
+            else FilledTonalButton({ tap(r) }, Modifier.weight(1f).heightIn(min = 50.dp)) { Helper(r.label, reads, false, false) } }
+    }
+}
 
 @Composable internal fun Helper(l: Line, reads: String, big: Boolean, wide: Boolean = true) = when (reads) {
     "ur" -> Urdu(l.ur, if (big) 24 else 18, if (wide) Modifier.fillMaxWidth() else Modifier)

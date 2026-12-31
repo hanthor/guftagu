@@ -74,7 +74,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 6 | **Built** | `phonemes.txt` (6 contrast packs, 48 minimal pairs), `PhonemesScreen`, Web `/phonemes` | Optional *Spot That Sound* sentence tap & *Ear→Script* dictation |
 | 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 5 | **Built** | `structured_input.txt` (27 sets, 216 items, 189 vector scenes), `StructuredInputScreen`, Web `/si` | Optional 2-phone paired photo-deck sync |
 | 7 | `1B` | `barrier_info_gap` | `nurturer_2phone`, `ai_rehearsal` | 1 | **Built** | `Barrier.kt` (`grid16`, `bazaar`, `train`; 1-way & 2-way peer), Iroh live sync (`PairProtocol`/`IrohTransport`), `BarrierScreen`, stateless QR Web `/partner` | Future expansion: Town/Room placement & Spot-the-Difference visual boards |
-| 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | Partial | `Together.SCENES` (8), `NAME` step | Numbers Bingo/currency, Ladder of Success (≤3 pronunciation tries), tabletop spatial boards |
+| 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | **Built** | `Busy.PICTURES` (16), `NAME` step with at most three tries (`Tries.kt`), `SayScreen`, Web `/say`; `Bingo` and prices; `places.txt` (3 boards) | Native check of the new lines |
 | 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 34 | **Built** | `Together.TALES` (20 of our own in `Wordless.kt`, 6 books, 8 covers), `RetoldScreen` (the story in the past, three times, and told back) | — |
 | 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 114 | Built | `Together.STRIPS` (57) + `strips.txt` (57 to listen to, say and tell alone) | Hindi and Urdu lines are drafts for a native speaker to read |
 | 11 | `2B` | `clarifying_recording_2b` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | **Built** | `StoryStudioScreen.kt` + `ClipScreen.kt` + `AndroidPrivateLibrary.kt` + Iroh `CLARIFICATION_CLIP` + Web `/studio` IndexedDB (local-only W-S-W clips) | — |
@@ -123,7 +123,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 *(Interactive runtime tools such as `BarrierScreen` / Web `/partner` and `StoryStudioScreen` / Web `/studio` operate across `nurturer_2phone` and `1B`/`2B` independently of static text-item counts above.)*
 
 ### Dimension 2 — 28-archetype scorecard
-**Summary (`28` total):** `built=17` · `partial=11` · `spec=0` · `missing=0`.
+**Summary (`28` total):** `built=22` · `partial=6` · `spec=0` · `missing=0`.
 
 ### Dimension 3 — Lexical, structural, pragmatic & unit coverage
 - **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.

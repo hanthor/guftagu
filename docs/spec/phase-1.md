@@ -175,11 +175,10 @@ The learner says a word they know well by ear. The helper goes up a ladder: unde
 - Must: only words from an earlier session are asked for.
 - Must: no more than three tries, ending with the helper saying it.
 - Must: alone, the learner records, hears themselves beside a speaker, and moves on.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#NAME
-- Gap: Naming a picture works with a helper; there is no ladder, and no link to words met last time.
+- Have: core/src/commonMain/kotlin/app/guftagu/Tries.kt#object Sayable, core/src/commonMain/kotlin/app/guftagu/Together.kt#NAME, core/src/commonTest/kotlin/app/guftagu/TriesTest.kt, ui/src/commonMain/kotlin/app/guftagu/SayScreen.kt, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt#fun Rungs, web/test/say.test.mjs
 - Audit: constrained_talk_scenes
 - Source: Phase 1 guide, meetings 16 on
 

@@ -118,9 +118,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['nurturer_1phone', 'solo_active'],
-        'status': 'partial',
-        'built_in': 'Busy.PICTURES (16, eight questions each from where to why), NAME step',
-        'gap_note': 'Add Numbers Bingo/currency, Ladder of Success (max 3 pronunciation tries), and tabletop room/market spatial boards.',
+        'status': 'built',
+        'built_in': 'Busy.PICTURES (16, eight questions each from where to why), NAME step with at most three tries (Tries.kt), SayScreen, Web /say; Bingo and prices; places.txt (3 boards)',
+        'gap_note': '',
     },
     {
         'id': 'wordless_story_2a',

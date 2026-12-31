@@ -92,6 +92,11 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
                     is PairProtocol.ControlFrame.SessionStart -> {
                         val role = if (frame.hostRole == "nurturer") "learner" else "nurturer"
                         liveSession = PairedSession.start(frame, role)
+                        // The helper's phone can't know what the learner knows, so the learner's says which words to ask for.
+                        if (role == "learner" && frame.mode == "point" && !settings.listenOnly) Sayable.things(store, content.pointing, frame.seed).takeIf { it.isNotEmpty() }?.let {
+                            val say = PairProtocol.ControlFrame.SayWords(frame.sessionId, it)
+                            liveSession = PairedSession.apply(liveSession!!, say); peerTransport.sendControl(say)
+                        }
                     }
                     is PairProtocol.ControlFrame.BarrierStart -> {
                         val localRole = if (frame.symmetric) {

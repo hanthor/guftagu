@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 15 | 5 | 7 |
+| [Phase 1](phase-1.md) | 16 | 4 | 7 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **50** | **39** | **17** |
+| **All** | **51** | **38** | **17** |
 
 ## What can start now
 
@@ -19,7 +19,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 1. [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) (1 waits for it)
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
@@ -27,6 +26,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 1. [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary)
+1. [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no)
 
 ### Writing and drawing
 
@@ -86,7 +86,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
 | [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
-| [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) | partial | code | Naming a picture works with a helper; there is no ladder, and no link to words met last time. |
 | [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it) | missing | code | All of it. |
 | [P1-21 Asking questions](phase-1.md#p1-21--asking-questions) | partial | code | Eight questions to understand, none to ask. |
 | [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather) | missing | code | All of it. |
