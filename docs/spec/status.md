@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 18 | 3 | 6 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 10 | 5 | 3 |
-| [Phase 4](phase-4.md) | 6 | 4 | 3 |
+| [Phase 4](phase-4.md) | 7 | 3 | 3 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **58** | **33** | **15** |
+| **All** | **59** | **32** | **15** |
 
 ## What can start now
 
@@ -19,7 +19,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 1. [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh)
@@ -27,6 +26,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-21 Asking questions](phase-1.md#p1-21--asking-questions)
 1. [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather)
 1. [P1-23 Out and about](phase-1.md#p1-23--out-and-about)
+1. [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling)
 
 ### Writing and drawing
 
@@ -111,7 +111,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |
 | [P4-10 Writing to someone](phase-4.md#p4-10--writing-to-someone) | missing | code | All of it. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
-| [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) | partial | code | There's a check-in for Phase 6; nothing for the phase where it matters most. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
 | [P5-02 Ten steps through a recording](phase-5.md#p5-02--ten-steps-through-a-recording) | partial | code | The app goes from gist to detail to telling it back; the summary isn't answered by a person, and long recordings aren't split over days. |
 | [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene) | partial | content | Questions exist for a few videos; no film guide. |

@@ -58,7 +58,7 @@ The helper plays the learner and the learner plays the shopkeeper. So the learne
 - Status: built
 - Owner: code
 - Needs: P2-10
-- Have: core/src/commonMain/kotlin/app/guftagu/Swaps.kt, ui/src/commonMain/kotlin/app/guftagu/SwapScreen.kt, app/src/main/assets/languages/ur/role_plays.txt, core/src/commonTest/kotlin/app/guftagu/SwapsTest.kt#theHelperPlaysTheLearnerFirst, ui/src/jvmTest/kotlin/app/guftagu/SwapScreensTest.kt#bothRoundsAreRecordedAndClearedUp, app/src/main/assets/languages/ur/dialogues.txt, agent
+- Have: core/src/commonMain/kotlin/app/guftagu/Swaps.kt, ui/src/commonMain/kotlin/app/guftagu/SwapScreen.kt, app/src/main/assets/languages/ur/role_plays.txt, core/src/commonTest/kotlin/app/guftagu/SwapsTest.kt#theHelperPlaysTheLearnerFirst, ui/src/jvmTest/kotlin/app/guftagu/SwapScreensTest.kt#bothRoundsAreRecordedAndClearedUp, web/src/swaps.js, web/test/swaps.test.mjs, app/src/main/assets/languages/ur/dialogues.txt, agent
 - Check: role_plays >= 12
 - Audit: role_plays_3a
 - Source: Phase 3 guide, role-plays

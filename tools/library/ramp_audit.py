@@ -219,8 +219,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles, AI sla_you_play_me',
-        'gap_note': 'The web page can be played helper first, but records nothing.',
+        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles and /swaps, AI sla_you_play_me',
+        'gap_note': '',
     },
     {
         'id': 'input_output_flooding_3a',

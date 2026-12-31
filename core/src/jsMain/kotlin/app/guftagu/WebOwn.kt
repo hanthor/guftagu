@@ -292,8 +292,10 @@ class WebOwn internal constructor(private val store: Store, private val content:
             "steps" to EventStep.entries.filter { it >= kind.first }.data { st -> val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size); val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
                 json("id" to st.name, "n" to st.ordinal - kind.first.ordinal + 1, "label" to tr(Lists.step(kind, st).label), "sub" to tr(Lists.step(kind, st).sub), "over" to (over && !empty), "open" to (st == next || over && !empty)) },
             "ask" to Events.ask(g).data(), "cues" to run.cues.toTypedArray(), "enough" to (run.cues.size >= Events.FEWEST), "full" to (run.cues.size >= Events.MOST), "fewest" to Events.FEWEST, "most" to Events.LETTERS, "between" to Lists.between(g).data { it.data() },
-            "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "room" to (run.words.size < Events.WORDS), "explain" to Events.EXPLAIN.data(), "round" to Events.round(id))
+            "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "round" to Events.round(id))
     }
+    /** The new words from the recording of an event, or of a round someone acted out. */
+    fun newWords(id: String): dynamic = store.event(id).words.let { json("all" to it.toTypedArray(), "room" to (it.size < Events.WORDS), "most" to Events.LETTERS, "explain" to Events.EXPLAIN.data()) }
     fun unclear(): Array<Any?> = Events.UNCLEAR.data { it.data() }
     fun lived(id: String, on: Boolean) = store.event(id) { it.copy(lived = on) }
     fun cue(id: String, at: Int, text: String) = store.event(id) { it.copy(cues = Events.put(it.cues, at, text)) }
@@ -305,6 +307,28 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun eventKept(id: String, recording: String) = store.event(id) { it.copy(story = recording, done = EventStep.RECORD.ordinal + 1) }
     /** The pieces of a recording, from when each step after the first began. */
     fun pieces(starts: Array<Double>, seconds: Double): Array<Any?> = Events.pieces(starts.map { it.toFloat() }, seconds.toFloat()).data { json("from" to it.start, "to" to it.end) }
+
+    // ---- "Be me for a while": the helper plays the learner first, and then they swap.
+    private fun played(id: String) = content.rolePlays.find { it.id == id }
+    private fun label(st: EventStep) = tr(if (st == EventStep.RECORD) "Act it out" else st.label)
+    /** Every situation, with what the pair is in the middle of first. Call it once the role-plays are loaded. */
+    fun swaps(): Array<Any?> = content.rolePlays.map { p -> val done = Swaps.key(p) in store.finished; Triple(p, done, !done && (0 until RolePlay.TIMES).any { store.event(Swaps.id(p, it)).done > 0 }) }.sortedByDescending { it.third }.data { (p, done, begun) ->
+        json("id" to p.id, "name" to gist(p.title), "pic" to p.picture, "done" to done, "sub" to (Swaps.round(p, store, stories)?.takeIf { begun }?.let { tr("Next: %s", tr(ROUNDS[it])) } ?: p.parts.joinToString(" · ") { gist(it.who) })) }
+    /** One situation with its two rounds. `at` is the round they are at, or -1 when both are over, and `start` is where the cards of a round begin, for `web.roleStep`. */
+    fun swap(id: String): dynamic {
+        val p = played(id) ?: return null; val at = Swaps.round(p, store, stories)
+        return json("name" to gist(p.title), "pic" to p.picture, "scene" to gist(p.scene), "called" to name(p.title), "whole" to Lists.whole(ListKind.SITUATIONS).data(), "at" to (at ?: -1), "rounds" to ROUNDS.withIndex().toList().data { (i, title) ->
+            val key = Swaps.id(p, i); val run = store.event(key); val there = run.story in held; val next = Swaps.next(p, i, store, stories); val start = Swaps.start(i)
+            json("n" to i, "id" to key, "label" to tr(title), "you" to gist(start.part(p, true).who), "helper" to gist(start.part(p, false).who), "ask" to Swaps.ASK[i].data(), "start" to start.text(), "done" to (next == null), "next" to (next?.name ?: ""), "nextLabel" to (next?.let(::label) ?: ""), "story" to held[run.story]?.data(),
+                // What is done can be done again.
+                "again" to Swaps.STEPS.filter { st -> (if (next == null) run.done > 0 else st < next) && (st == EventStep.RECORD || there) && (st != EventStep.WORDS || run.words.isNotEmpty()) }.data { json("id" to it.name, "label" to tr(if (it == EventStep.RECORD) "Act it out again" else it.label)) }) })
+    }
+    /** For the learner's own round, where what matters is what they couldn't say. */
+    fun better(): Array<Any?> = Swaps.BETTER.data { it.data() }
+    /** A round was acted out and kept as [recording], or not recorded if that is empty. */
+    fun swapKept(id: String, round: Int, recording: String) { val p = played(id) ?: return; if (recording.isEmpty()) Swaps.unrecorded(p, round, store, stories) else Swaps.recorded(p, round, recording, store) }
+    fun swapOver(id: String, round: Int, step: String) { val p = played(id) ?: return; val st = EventStep.valueOf(step)
+        if (st == EventStep.CLEAR) store.event(Swaps.id(p, round)).story.takeIf { it in held }?.let { store.finish("clip:$it") }; Swaps.done(p, round, st, store, stories) }
 
     // ---- Stories and everyday situations a pair makes up from pictures.
     /** The helper's text for a button, in the script the learner reads, and what it means. */
@@ -349,3 +373,5 @@ class WebOwn internal constructor(private val store: Store, private val content:
         val ANSWER = listOf("hamaare yahaan to", "mere khayaal se", "ek baar yeh hua ki", "zyaada tar")
     }
 }
+
+private val ROUNDS = listOf("Your helper is you", "Now you're yourself")
