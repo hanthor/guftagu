@@ -38,8 +38,8 @@ class Tally(val content: Content, library: List<Clip>, val store: Store) {
     fun of(kind: String, ids: Collection<String>) = ids.count { "$kind:$it" in done }
     /** On how many days [key] was finished. */
     fun days(key: String) = store.days.values.count { key in it.done }
-    /** How many different questions whose name begins with [start] the learner has answered at length. */
-    fun told(start: String) = store.told.values.map { it.round }.filter { it.startsWith(start) }.distinct().size
+    /** How many different questions whose name begins with [start] the learner has answered at length, leaving out those that begin with one of [not]. */
+    fun told(start: String, vararg not: String) = store.told.values.map { it.round }.filter { r -> r.startsWith(start) && not.none { r.startsWith(it) } }.distinct().size
     /** Books heard of the second level, or of the first. */
     fun books(second: Boolean) = done.count { it.startsWith("book:") && (Curriculum.bookPhase(it.substringAfter(':'), content.metadata) > 1) == second }
     /** Recordings of real people heard that are of level [phase]. */
@@ -105,13 +105,14 @@ object Road {
 
         // ---- Level 3
         RoadItem("P3-01", "Familiar stories", "Well-known tales retold in everyday Hindi and Urdu, so you already know the plot before listening.", "tale", "part:stories", "/stories", 4) { of("story", content.bridge.map { it.id }) },
-        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-") },
+        RoadItem("P3-02", "How a day goes", "Buying bread, catching a bus: told step by step by someone who does it", "bazaar", Events.PAGE, "/events", 3, helper = true) { told("event-", "event-place_", "event-way_", "event-thing_") },
         RoadItem("P3-03", "Shared memories", GUIDES, "friends", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("shared_outing", "old_photo")) },
         RoadItem("P3-04", "Wordless shorts to narrate", "Wordless CC-BY shorts to narrate live or retell smoothly", "world", "silents", "/silent", 3, speaks = true) { of("silent:") },
         RoadItem("P3-05", "Be me for a while", "Hear what you could say, then say it yourself", "speaking", Swaps.PAGE, "/swaps", 3, helper = true, speaks = true) { of("${Swaps.ONE}:") },
         RoadItem("P3-05", "Conversations", "You take one side", "talks", "part:talks", "/talks", 4, speaks = true) { of("talk:") },
+        RoadItem("P3-06", "Places and things we both know", "Your street, the market, a lock and key: talked through by someone who knows them", "lamp", Familiar.PAGE, "/known", 3, helper = true) { listOf("place", "way", "thing").sumOf { of("interview:${it}_") } },
         RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
-        RoadItem("P3-09", "Lists to draw on", "Events, days, places and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
+        RoadItem("P3-09", "Lists to draw on", "Events, days, places, things and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
@@ -146,7 +147,7 @@ object Road {
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02", "P1-24" to "a game of P1-17 so far",
         "P2-04" to "opens each session with a helper", "P2-11" to "how the next game is chosen", "P2-13" to "the helper's own page",
-        "P3-06" to "the map in P2-12 so far", "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
+        "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
         "P5-02" to "how each recording is worked through", "P5-04" to "questions beside a few videos so far", "P5-08" to "the subjects of P3-13 so far", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",

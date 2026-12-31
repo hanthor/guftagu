@@ -59,6 +59,13 @@ class RoadTest {
         }
     }
 
+    @Test fun aPlaceBothKnowIsNoDay() {
+        val s = store(3); val g = Familiar.all(content).first(); val e = Events.all(content).first { it.spot == null }
+        s.tell(Telling(1, day, 60f, round = Events.round(g.id))); assertEquals(listOf(0, 1), listOf("P3-02", "P3-06").map { id -> s.road(3).single { it.step.entry == id }.n })
+        s.tell(Telling(2, day, 60f, round = Events.round(e.id))); assertEquals(listOf(1, 1), listOf("P3-02", "P3-06").map { id -> s.road(3).single { it.step.entry == id }.n })
+        assertTrue(Familiar.all(content).all { it.id.substringBefore('_') in listOf("place", "way", "thing") })
+    }
+
     @Test fun theOfferForcesNothing() {
         val s = store(1); s.doAll(1); assertEquals(2, PhaseEngine.status(content, others, s, record = true).readyFor?.number); assertEquals(1, s.settings.effectivePhase)
         PhaseEngine.snooze(s, 2); assertNull(PhaseEngine.status(content, others, s).readyFor); day += PhaseEngine.SNOOZE_DAYS; assertNotNull(PhaseEngine.status(content, others, s).readyFor)

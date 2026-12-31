@@ -4,6 +4,9 @@ package app.guftagu
 enum class InterviewKind(val wire: String, val label: String) {
     ROUTINE("routine", "Firsthand routines"),
     REMINISCE("reminisce", "Shared memories"),
+    /** A place the learner and the helper both know, and something they can both hold; see [Familiar]. */
+    PLACE("place", "Places we both know"),
+    THING("thing", "Things around us"),
     WORK("work", "A day in someone's work"),
     GRAND_TOUR("grand_tour", "Grand tour"),
     MINI_TOUR("mini_tour", "Mini tour"),
@@ -35,16 +38,23 @@ data class InterviewGuide(
     val probes: List<Line>,
     /** Where an everyday event happens. Only a [InterviewKind.ROUTINE] has one. */
     val area: EventArea? = null,
-    /** The list it is on, if the pair put it there themselves; see [Lists]. */
+    /** The list it belongs on, if it is about a place or a thing, or the pair put it there themselves; see [Lists]. */
     val list: ListKind? = null,
     /** What sort of question each of [questions] is. Only a [InterviewKind.WORK] has them. */
     val asks: List<WorkAsk> = emptyList(),
+    /** Where a place or a thing is found; only those have one. */
+    val spot: FamiliarSpot? = null,
+    /** The drawing that goes with it, or "". */
+    val picture: String = "",
 ) {
+    /** Whether it is gone through in the steps of [Events], rather than asked straight from its page. */
+    val stepped get() = kind == InterviewKind.ROUTINE || spot != null
     /** The questions about someone's work, sort by sort. Empty for any other guide. */
     val byAsk: List<Pair<WorkAsk, List<Line>>> get() = asks.zip(questions).groupBy({ it.first }, { it.second }).toList().sortedBy { it.first }
     /** What to ask about whatever they answer. */
     val after: List<Line> get() = when (kind) {
         InterviewKind.ROUTINE -> Events.BETWEEN
+        InterviewKind.PLACE, InterviewKind.THING -> Lists.questions(list ?: ListKind.PLACES)
         InterviewKind.WORK -> Interviews.SMALLER + probes
         else -> probes
     }
@@ -83,6 +93,9 @@ object Interviews {
             probes = probes,
             area = if (h[1] == InterviewKind.ROUTINE.wire) EventArea.entries.find { it.wire == h.getOrNull(7) } ?: EventArea.HOME else null,
             asks = if (h[1] == InterviewKind.WORK.wire) rows.map { r -> WorkAsk.entries.first { it.wire == r.getOrNull(4) } } else emptyList(),
+            list = when (h[1]) { InterviewKind.PLACE.wire -> ListKind.PLACES; InterviewKind.THING.wire -> ListKind.THINGS; else -> null },
+            spot = if (h[1] == InterviewKind.PLACE.wire || h[1] == InterviewKind.THING.wire) FamiliarSpot.entries.first { it.wire == h.getOrNull(7) } else null,
+            picture = h.getOrNull(8).orEmpty(),
         )
     }
 }

@@ -49,19 +49,48 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
     }
 }
 
+@Composable fun FamiliarEntry(env: Env, open: (String) -> Unit) {
+    val all = Familiar.all(env.content)
+    if (all.isEmpty()) return
+    val done = all.count { Events.key(it.id) in env.store.finished }
+    Entry("Places and things we both know", null, if (done > 0) tr("Finished: %d of %d", done, all.size) else tr("Your street, the market, a lock and key: talked through by someone who knows them"), done == all.size, Pic(env, "lamp")) { open(Familiar.PAGE) }
+}
+
+/** Every place and thing there is, by where it's found. */
+@Composable fun FamiliarScreen(env: Env, open: (String) -> Unit) {
+    val s = env.store
+    Page("Places and things we both know", env) {
+        Quiet("Choose a place you've both been to, or something you can both hold. You know it already, so you'll follow more of what your helper says about it.")
+        FamiliarSpot.entries.forEach { spot ->
+            Text(tr(spot.label), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Familiar.at(spot, env.content, s).forEach { g ->
+                val run = s.event(g.id); val next = env.next(g)
+                Entry(env.gist(g.line), null, if (run.done > 0 && next != null) tr("Next: %s", tr(Lists.step(g.list!!, next).label)) else if (run.lived) tr(Familiar.lived(g.list!!)) else "", Events.key(g.id) in s.finished, Pic(env, g.picture)) { open("interview:${g.id}") }
+            }
+        }
+        Text(tr("Somewhere or something else"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+        Quiet("Put a place or a thing of your own on your lists, and go through it in the same way.")
+        listOf(ListKind.PLACES, ListKind.THINGS).forEach { k -> OutlinedButton({ open("${Lists.PAGE}:${k.wire}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr(k.hint)) } }
+    }
+}
+
 /** One event and its six steps. A step opens once the one before it is done, and one that is done can be gone back to. */
 @Composable fun EventScreen(env: Env, g: InterviewGuide, open: (String) -> Unit) {
     val s = env.store
     val run = s.event(g.id)
     val next = env.next(g)
     val there = env.privateLibrary.story(run.story) != null
-    val go: (@Composable ColumnScope.() -> Unit)? = if (next == null) null else { { Primary(next.label) { open("${Events.STEP}:${g.id}:${next.ordinal}") } } }
+    val go: (@Composable ColumnScope.() -> Unit)? = if (next == null) null else { { Primary(Lists.step(g.list ?: ListKind.EVENTS, next).label) { open("${Events.STEP}:${g.id}:${next.ordinal}") } } }
     Page(env.gist(g.line), env, bottom = go) {
         val kind = g.list ?: ListKind.EVENTS
         if (!Lists.own(g.id)) Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(g.line, s.settings); Listen(env, g.line) }
         s.ideas[g.id]?.play?.takeIf { it.isNotEmpty() }?.let { play -> OutlinedButton({ open("${RolePlay.KIND}:$play") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Act it out with the cards first")) } }
         if (kind == ListKind.EVENTS) FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr("I've done this myself")) })
         if (kind == ListKind.EVENTS && !run.lived) Quiet("It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another.")
+        if (g.spot != null) {
+            FilterChip(run.lived, { s.event(g.id) { it.copy(lived = !run.lived) } }, { Text(tr(Familiar.lived(kind))) })
+            if (!run.lived) Quiet(Familiar.notYet(kind))
+        }
         EventStep.entries.filter { it >= kind.first }.forEach { st ->
             val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size)
             // Without a recording there's nothing to go back to in the steps that work on it.
@@ -69,11 +98,12 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
             Panel(onClick = if (st == next || over && !empty) ({ open("${Events.STEP}:${g.id}:${st.ordinal}") }) else null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("${st.ordinal - kind.first.ordinal + 1}", Modifier.padding(end = 16.dp), style = MaterialTheme.typography.titleLarge, color = if (st == next) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                    Column(Modifier.weight(1f)) { Text(tr(st.label), style = MaterialTheme.typography.titleMedium); Quiet(if (kind == ListKind.SITUATIONS && st == EventStep.RECORD) "Act it out together, from beginning to end." else if (kind != ListKind.EVENTS && st == EventStep.TELL) "Now you tell all of it." else st.sub) }
+                    Column(Modifier.weight(1f)) { val say = Lists.step(kind, st); Text(tr(say.label), style = MaterialTheme.typography.titleMedium); Quiet(say.sub) }
                     if (over && !empty) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)
                 }
             }
         }
+        if (kind == ListKind.PLACES) OutlinedButton({ open("sketch:${Sketches.PLACE}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Draw a map of it together")) }
         if (there && (next == null || next > EventStep.CLEAR)) Quiet("The recording is on your listening shelf now.")
         else Quiet("You can stop after any step and go on another day.")
     }
@@ -102,12 +132,12 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
 @Composable internal fun Say(env: Env, line: Line) = Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(line, env.settings, big = false); Listen(env, line) }
 
 /** One question at a time, so that the page stays short. */
-@Composable internal fun OneOf(env: Env, questions: List<Line>) {
+@Composable internal fun OneOf(env: Env, questions: List<Line>, another: String = "Another question", aloud: Boolean = true) {
     var at by rememberSaveable { mutableIntStateOf(0) }
     val q = questions.getOrNull(at % questions.size.coerceAtLeast(1)) ?: return
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-        Scripts(q, env.settings, big = false); Listen(env, q)
-        if (questions.size > 1) TextButton({ env.speaker.stop(); at++ }) { Text(tr("Another question")) }
+        Scripts(q, env.settings, big = false); if (aloud) Listen(env, q)
+        if (questions.size > 1) TextButton({ env.speaker.stop(); at++ }) { Text(tr(another)) }
     }
 }
 
@@ -128,31 +158,42 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
 @Composable private fun ListSteps(env: Env, g: InterviewGuide, over: () -> Unit) {
     val s = env.store
     val cues = s.event(g.id).cues
-    Page(EventStep.LIST.label, env, bottom = { Primary("That's the short version", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
+    val kind = g.list ?: ListKind.EVENTS; val words = Lists.words(kind)
+    Page(Lists.step(kind, EventStep.LIST).label, env, bottom = { Primary("That's the short version", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
         Say(env, Events.ask(g))
-        Quiet("For each step your helper tells, put down a word or two that will remind them of it, in any script.")
+        Quiet(words.put)
         cues.forEachIndexed { i, c -> Cue(i + 1, c) { s.event(g.id) { it.copy(cues = it.cues.filterIndexed { n, _ -> n != i }) } } }
-        AddField("The next step", "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, it.cues.size, t)) } }
-        if (cues.size < Events.FEWEST) Quiet(tr("At least %d steps.", Events.FEWEST))
+        AddField(words.next, "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, it.cues.size, t)) } }
+        if (cues.size < Events.FEWEST) Quiet(tr(words.fewest, Events.FEWEST))
     }
 }
 
 @Composable private fun FillIn(env: Env, g: InterviewGuide, over: () -> Unit) {
     val s = env.store
     val cues = s.event(g.id).cues
+    val kind = g.list ?: ListKind.EVENTS; val words = Lists.words(kind)
     // Where the next one goes in.
     var at by rememberSaveable { mutableIntStateOf(cues.size) }
-    Page(EventStep.EXPAND.label, env, bottom = { Primary("Nothing is missing now", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
-        Quiet("Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps.")
-        OneOf(env, if (g.list == null) g.questions + Events.BETWEEN else g.questions)
+    Page(Lists.step(kind, EventStep.EXPAND).label, env, bottom = { Primary("Nothing is missing now", enabled = cues.size >= Events.FEWEST, onClick = over) }) {
+        Quiet(words.gaps)
+        // Beside the list on a tablet, where they stay in sight as it grows.
+        Look(1f) { Doing(env, g); OneOf(env, Lists.between(g)) }
         for (i in 0..cues.size) {
             if (cues.size < Events.MOST) {
-                if (at.coerceAtMost(cues.size) == i) key("add") { AddField("A step that was missing", "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, i, t)) }; at = i + 1 } }
-                else TextButton({ at = i }, Modifier.testTag("add_$i")) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Add a step here")) }
+                if (at.coerceAtMost(cues.size) == i) key("add") { AddField(words.missing, "cue") { t -> s.event(g.id) { it.copy(cues = Events.put(it.cues, i, t)) }; at = i + 1 } }
+                else TextButton({ at = i }, Modifier.testTag("add_$i")) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(words.here)) }
             }
             cues.getOrNull(i)?.let { c -> Cue(i + 1, c) { s.event(g.id) { it.copy(cues = it.cues.filterIndexed { n, _ -> n != i }) }; if (at > i) at-- } }
         }
     }
+}
+
+/** Things to do with what the pair is holding, one at a time. Either of them may say it, and the other does it. */
+@Composable private fun Doing(env: Env, g: InterviewGuide) {
+    if (g.kind != InterviewKind.THING) return
+    Text(tr("One of you says it, the other does it"), style = MaterialTheme.typography.titleMedium)
+    // The phone would talk over what is being recorded.
+    OneOf(env, g.probes, "Something else to do", aloud = !env.storyRecorder.recording)
 }
 
 private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
@@ -160,8 +201,8 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
 @Composable private fun RecordEvent(env: Env, g: InterviewGuide) {
     val s = env.store
     RecordHelper(env, EventStep.RECORD.label, if (env.settings.showUr && !env.settings.hindiFirst) g.line.ur else g.line.hi, Lists.whole(g.list ?: ListKind.EVENTS),
-        if (g.list == ListKind.SITUATIONS) "Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it." else "Let your helper tell it once without recording. Then record it. You may help them remember what comes next.",
-        s.event(g.id).cues, { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }) { kept ->
+        Lists.words(g.list ?: ListKind.EVENTS).record,
+        s.event(g.id).cues, { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }, more = { Doing(env, g) }) { kept ->
         // A new recording has to be cleared up from the start.
         s.event(g.id) { it.copy(story = kept.id, done = EventStep.RECORD.ordinal + 1) }; env.back()
     }
