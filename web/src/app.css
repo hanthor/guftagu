@@ -169,7 +169,7 @@ audio { width: 100%; }
     .split > .page .panel > .row > .leaf { width: 8rem; }
     /* Pages of cards, and the four pictures of a scene at its end. */
     .broad > .page, .broad > .top > div { max-width: 72rem; }
-    .broad > .page { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-content: start; } .broad > .page > :not(.card) { grid-column: 1 / -1; }
+    .broad > .page { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-content: start; } .broad > .page > :not(.card, .half) { grid-column: 1 / -1; }
     .broad .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); } .broad .list > li { display: flex; } .broad .list > li > .card { flex: 1; min-width: 0; }
     .broad .tiles { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } .broad .whiches { width: 100%; grid-template-columns: repeat(4, 1fr); }
     .scenes { display: grid; grid-template-columns: 1fr 1fr; }

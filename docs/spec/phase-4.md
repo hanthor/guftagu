@@ -41,10 +41,10 @@ Clearing up a life story turns into a conversation that is worth keeping too.
 A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and smaller parts of it.
 - Must: guides for the wide question, the small one, a particular day, being shown round, and memorable times.
 - Must: at least twelve walks of life to begin from.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Interviews.kt#GRAND_TOUR
-- Gap: The kinds of question are there; few walks of life.
+- Have: app/src/main/assets/languages/ur/interviews.txt#work_rickshaw, core/src/commonMain/kotlin/app/guftagu/Interviews.kt#enum class WorkAsk, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt#byAsk, core/src/commonTest/kotlin/app/guftagu/Wave7BTest.kt#aDayInSomeonesWorkIsAskedAboutFromTheWholeToItsParts, web/test/wave7b.test.mjs#work_nurse
+- Check: walks_of_life >= 12
 - Audit: walk_of_life_tours_4
 - Source: Phase 4 guide, activity 2
 
