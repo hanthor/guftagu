@@ -11,7 +11,7 @@
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **46** | **42** | **18** |
+| **All** | **47** | **41** | **18** |
 
 ## What can start now
 
