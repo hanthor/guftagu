@@ -84,11 +84,10 @@ Commands come from the first meeting: stand, sit, walk, take, give, put, open. L
 Things go in, on, under, beside, in front of and behind other things; the learner points at where, then puts them there.
 - Must: a board on screen (a room, a market, a town) where things can be placed by ear.
 - Must: the same board works with real objects and a helper.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-01
-- Have: app/src/main/assets/languages/ur/structured_input.txt#to_from_spatial
-- Gap: Positions can be recognised in five drawings; nothing can be moved.
+- Have: app/src/main/assets/languages/ur/places.txt, core/src/commonMain/kotlin/app/guftagu/Places.kt#class MoveRun, core/src/commonTest/kotlin/app/guftagu/PlacesTest.kt#thingsStayWhereTheyArePutUntilTheyAreMoved, ui/src/commonMain/kotlin/app/guftagu/PlacesScreen.kt, web/test/put.test.mjs, app/src/main/assets/languages/ur/structured_input.txt#to_from_spatial
 - Source: Phase 1 guide, meetings 2–4 and 18–22
 
 ### P1-08 · Who is doing it, and to whom

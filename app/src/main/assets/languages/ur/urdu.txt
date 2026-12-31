@@ -2909,6 +2909,27 @@ A chair | ایک کرسی | एक कुर्सी
 Do this, not that | یہ کیجیے، وہ نہیں | यह कीजिए, वह नहीं
 What to do, and what to leave | کیا کرنا ہے، اور کیا نہیں | क्या करना है, और क्या नहीं
 
+Put it there | وہاں رکھیے | वहाँ रखिए
+A room, a market and a town: hear where things go, and put them there. | کمرہ، بازار اور شہر: سنیے کہ چیز کہاں جائے گی، اور وہیں رکھیے۔ | कमरा, बाज़ार और शहर: सुनिए कि चीज़ कहाँ जाएगी, और वहीं रखिए।
+Hear where something goes, and put it there. | سنیے کہ چیز کہاں جائے گی، اور وہیں رکھیے۔ | सुनिए कि चीज़ कहाँ जाएगी, और वहीं रखिए।
+Listen, and put things where the voice says. There's nothing to read or say. | سنیے، اور جہاں آواز کہے، چیز وہیں رکھیے۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | सुनिए, और जहाँ आवाज़ कहे, चीज़ वहीं रखिए। न कुछ पढ़ना है, न बोलना।
+Listen, then tap where it is | سنیے، پھر جہاں چیز رکھی ہے وہاں چھوئیے | सुनिए, फिर जहाँ चीज़ रखी है वहाँ छुइए
+Listen, and tap the right place | سنیے، اور صحیح جگہ چھوئیے | सुनिए, और सही जगह छुइए
+Tap the thing, then its place | پہلے چیز کو چھوئیے، پھر اس کی جگہ کو | पहले चीज़ को छुइए, फिर उसकी जगह को
+Place %d | جگہ %d | जगह %d
+Use real things. Only you look at the screen: it shows how it should be. | اصلی چیزیں لیجیے۔ اسکرین صرف آپ دیکھیے: اس پر دکھایا گیا ہے کہ چیز کہاں ہونی چاہیے۔ | असली चीज़ें लीजिए। स्क्रीन सिर्फ़ आप देखिए: उस पर दिखाया गया है कि चीज़ कहाँ होनी चाहिए।
+Put it there yourself, and say this. | خود وہاں رکھیے، اور یہ کہیے۔ | ख़ुद वहाँ रखिए, और यह कहिए।
+Say this. They point to the place. | یہ کہیے۔ وہ جگہ پر اشارہ کریں گے۔ | यह कहिए। वे जगह की तरफ़ इशारा करेंगे।
+Say this. They put it there. | یہ کہیے۔ وہ چیز وہاں رکھیں گے۔ | यह कहिए। वे चीज़ वहाँ रखेंगे।
+They got it right | انہوں نے صحیح کیا | उन्होंने सही किया
+Everything is in its place. | سب چیزیں اپنی جگہ پر ہیں۔ | सब चीज़ें अपनी जगह पर हैं।
+On the table, under the chair, inside the box | میز پر، کرسی کے نیچے، ڈبے کے اندر | मेज़ पर, कुर्सी के नीचे, डिब्बे के अंदर
+A table, a chair, a box, a ball, a cup, a hat and a shoe | میز، کرسی، ڈبا، گیند، کپ، ٹوپی اور جوتا | मेज़, कुर्सी, डिब्बा, गेंद, कप, टोपी और जूता
+On the barrow, behind the sack, inside the basket | ٹھیلے پر، بوری کے پیچھے، ٹوکری کے اندر | ठेले पर, बोरी के पीछे, टोकरी के अंदर
+A tray or a table for the barrow, a basket, a sack or a bag, an apple, a banana, an onion and a potato | ٹھیلے کی جگہ ٹرے یا میز، ٹوکری، بوری یا تھیلا، سیب، کیلا، پیاز اور آلو | ठेले की जगह ट्रे या मेज़, टोकरी, बोरी या थैला, सेब, केला, प्याज़ और आलू
+On the bridge, in front of the school, under the tree | پل پر، اسکول کے سامنے، پیڑ کے نیچے | पुल पर, स्कूल के सामने, पेड़ के नीचे
+Toy cars, or pieces of paper with a car, a bus, a bicycle and a motorbike drawn on them, and boxes and cups for the bridge, the school, the house and the tree | کھلونا گاڑیاں، یا کاغذ کے ٹکڑے جن پر گاڑی، بس، سائیکل اور موٹر سائیکل بنی ہو، اور پل، اسکول، گھر اور پیڑ کی جگہ ڈبے اور کپ | खिलौना गाड़ियाँ, या काग़ज़ के टुकड़े जिन पर गाड़ी, बस, साइकिल और मोटरसाइकिल बनी हो, और पुल, स्कूल, घर और पेड़ की जगह डिब्बे और कप
+
 Listen and point | سنیں اور اشارہ کریں | सुनें और इशारा करें
 Who is doing it? | کون کر رہا ہے؟ | कौन कर रहा है?
 Hear who is acting and pick the matching scene | سنیے کون کیا کر رہا ہے اور صحیح تصویر چنیے | सुनिए कौन क्या कर रहा है और सही तस्वीर चुनिए

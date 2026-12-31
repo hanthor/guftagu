@@ -358,3 +358,34 @@ sky 0 M43,17h34v42h-34Z
 white 0 M57,64.5a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
 white 2 M49,31L58,22M49,39L66,22
 = rp_sabzi | 2 potato + 2 tomato | cream
+
+// For the boards in places.txt.
+# car | sand
+clay* 0 poly 40,40 48,24 74,24 86,40
+clay* 0 box 20,38 82,20 6
+sky 0 poly 46,39 51,28 60,28 60,39
+sky 0 poly 64,39 64,28 72,28 79,39
+dark 0 circle 38 58 9
+dark 0 circle 84 58 9
+sand 0 circle 38 58 4
+sand 0 circle 84 58 4
+# house | mint
+cream 0 box 32,36 56,34
+clay* 0 poly 24,38 60,10 96,38
+teal 0 box 53,48 14,22
+navy 0 box 37,44 11,11
+navy 0 box 73,44 11,11
+# barrow | sky
+wood 3 M26,22V46M94,22V46
+clay 0 poly 18,24 24,8 96,8 102,24
+cream 0 poly 38,24 41,8 55,8 54,24
+cream 0 poly 66,24 65,8 79,8 82,24
+tan 0 box 18,44 84,7
+wood 2 box 18,44 84,7
+wood 3 circle 30 62 9
+wood 3 circle 90 62 9
+wood 1.6 M30,53v18M21,62h18M90,53v18M81,62h18
+# low_bridge | mint
+sand 0 M8,30H112V72H96Q96,44 60,44Q24,44 24,72H8Z
+wood 2 M8,30H112M8,72V20M112,72V20
+wood 2 M8,20H112M28,20V30M60,20V30M92,20V30

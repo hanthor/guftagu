@@ -317,6 +317,21 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "step" to { run.step?.let { s -> json("showing" to s.showing, "command" to s.command.data()) } }, "answer" to { did: Boolean -> run.answer(did) },
             "progress" to { run.progress }, "known" to { r.commands.count { it in run.known } }, "keep" to { r.keep(store, content.common, aim.words, run.known, run.missed) })
     }
+    // ---- Boards to put things on by ear (Phase 1A).
+    private var boardArt: Drawings? = null
+    fun hasBoards() = boardArt != null
+    /** [file] is places.txt, and [art] what [boardDrawings] cut out for it. */
+    fun loadBoards(file: String, art: String) { content.boards(file); boardArt = Drawings(art) }
+    fun boards() = content.boards.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "done" to (it.key in store.finished)) }
+    /** One session: step() is what to do now, or null at the end, and take() answers it, as MoveRun.replay says. svg() draws the board: as it stands, or for a helper as it should be. */
+    fun boardSession(id: String, seed: Int): dynamic {
+        val b = content.boards.find { it.id == id } ?: return null; val art = boardArt ?: return null; val run = MoveRun(b, seed)
+        return json("title" to tongue.say(b.title), "needs" to tongue.say(b.needs), "count" to b.places.size,
+            "places" to b.places.data { json("id" to it.id, "x" to it.spot.x, "y" to it.spot.y) }, "things" to b.things.data { json("id" to it.id, "svg" to art.picture(it.drawn).svg()) },
+            "step" to { run.step?.let { s -> json("part" to s.part.name, "place" to s.place.id, "say" to s.say.data(), "places" to s.places.map { it.id }.toTypedArray(), "things" to s.things.map { it.id }.toTypedArray(), "at" to json(*s.at.map { (p, t) -> p.id to t.id }.toTypedArray())) } },
+            "svg" to { helped: Boolean -> b.picture(art, run.step?.let { if (helped) it.after else it.at } ?: run.now).svg() }, "now" to { run.now.entries.toList().data { (p, t) -> json("place" to p.id, "line" to b.isAt(t, p).data()) } },
+            "take" to { answer: String -> run.take(answer) }, "progress" to { run.progress }, "known" to { run.known }, "keep" to { b.keep(store, content.common, aim.words, run.knownLines, run.missedLines) })
+    }
     // ---- Structured input sets (Phase 1B-2A: Listen and point).
     fun hasSi() = content.structuredInput.isNotEmpty()
     fun loadSi(file: String) = content.structuredInput(file)
@@ -730,6 +745,9 @@ fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int, r
 @JsExport
 fun beats(times: String): dynamic = json(*Times.parse(times).map { (id, rows) -> id to rows.joinToString("") { "~$it\n" } }.toTypedArray())
 
+/** For building the web version: only the drawings that the boards in [places] are made of. */
+@JsExport
+fun boardDrawings(places: String, art: String, more: String) = Drawings.only(Board.readAll(places).flatMap { it.drawn }.toSet(), art, more)
 /** For building the web version: the app's drawings as SVG pictures, by name. */
 @JsExport
 fun drawings(art: String, more: String): dynamic = json(*Art(art, more).pictures.map { (name, p) -> name to p.svg() }.toTypedArray())

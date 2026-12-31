@@ -143,6 +143,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "phonemes" -> if (arg.isEmpty()) PhonemesListScreen(env, go) else env.content.phonemes.find { it.id == arg }?.let { PhonemesScreen(env, it) } ?: PhonemesListScreen(env, go)
                     PointPack.KIND -> env.content.pointing.find { it.id == arg }?.let { PointScreen(env, it) } ?: PointListScreen(env, go)
                     Routine.KIND -> env.content.routines.find { it.id == arg }?.let { CommandScreen(env, it) } ?: CommandListScreen(env, go)
+                    Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
                     PointPack.BOOK -> PointedScreen(env, go)
                     "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
