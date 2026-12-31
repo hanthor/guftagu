@@ -309,6 +309,8 @@ class IrohTransport(
                     }
                 }
             }
+            // The other side has gone: a laptop's page is closed far more often than the app. Unless a new connection took its place, say so.
+            if (connection === conn) stop()
         }
     }
 

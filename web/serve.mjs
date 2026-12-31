@@ -1,4 +1,4 @@
-// Serves public/ the way Cloudflare does: /all finds all.html, unknown addresses get 404.html, _headers apply, text is compressed, and there are no byte ranges.
+// Serves public/ the way Cloudflare does: /all finds all.html, unknown addresses get 404.html, _headers apply (a later rule's header takes the place of an earlier one's, which needs a line with ! there), text is compressed, and there are no byte ranges.
 //   node serve.mjs [port]
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
@@ -6,8 +6,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { extname, join, normalize } from 'node:path'
 import { brotliCompressSync, constants } from 'node:zlib'
 const OUT = join(import.meta.dirname, 'public')
-const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ogg': 'audio/ogg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
-const rules = []; for (const l of readFileSync(join(OUT, '_headers'), 'utf8').split('\n').filter(Boolean)) if (l[0] === '/') rules.push([l, []]); else rules.at(-1)[1].push([l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()])
+const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ogg': 'audio/ogg', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm' }
+const rules = []; for (const l of readFileSync(join(OUT, '_headers'), 'utf8').split('\n').filter(Boolean)) if (l[0] === '/') rules.push([l, []]); else if (l.trim()[0] !== '!') rules.at(-1)[1].push([l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()])
 const squeezed = new Map()
 export function serve(port = 0) {
   const s = createServer(async (q, r) => {

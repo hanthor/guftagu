@@ -1,5 +1,6 @@
 package app.guftagu
 
+import kotlinx.serialization.json.*
 import kotlin.test.*
 
 class PairProtocolTest {
@@ -96,5 +97,22 @@ class PairProtocolTest {
         assertEquals("nurturer", clip.source)
         assertTrue(isPrivateClipId(clip.id))
         assertEquals("/tmp/a.m4a", clip.file)
+    }
+
+    /** pair-web.json is what the web version says to a phone: web/test/pair.test.mjs checks that. */
+    @Test fun readsWhatTheWebVersionSends() {
+        val web = Json.parseToJsonElement(testFiles.getValue("pair-web.json")).jsonObject
+        fun frame(name: String) = PairProtocol.decodeFrame(web.getValue(name).toString())
+        assertEquals(PairProtocol.PairUri("endpointabc", "नानी", "nurturer", "hi", "0a1b"), PairProtocol.parsePairUri(web.getValue("uri").jsonPrimitive.content))
+        assertEquals(PairProtocol.ControlFrame.HelloAck(accepted = true, role = "nurturer", alias = "नानी", script = "hi"), frame("ack"))
+        assertEquals(PairProtocol.ControlFrame.HelloAck(accepted = false, role = "nurturer", alias = "नानी", script = "hi", reason = "unauthorized"), frame("refused"))
+        assertEquals(PairProtocol.ControlFrame.StoryOffer("private_1_abcdef", "चाय", "नानी", "ogg", 8060L, "aa", 2.94f, "hi", 1798751716002L), frame("offer"))
+        assertEquals(PairProtocol.ControlFrame.ClarificationClip("private_1_abcdef", "wsw_1_abcdef", "चाय", 1L, 900L, "ogg", 8060L, "bb", 2.94f), frame("clip"))
+        assertEquals(PairProtocol.ControlFrame.SessionEnd("sess_1", "done"), frame("end"))
+        assertEquals(PairProtocol.ControlFrame.StoryAccept("private_1_abcdef", false, "browser"), frame("no"))
+        assertEquals(
+            PrivateStory("private_1_abcdef", "चाय", "नानी", StorySource.NURTURER, "", "ogg", 2.94f, 1798751716002L, "hi", listOf(StoryDraftSegment(0f, 2.94f, "", "यह चाय है।", "")), sha256 = "aa"),
+            PrivateStory.decode(web.getValue("story").toString()),
+        )
     }
 }
