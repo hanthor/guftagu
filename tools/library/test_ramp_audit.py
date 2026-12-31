@@ -48,6 +48,7 @@ def test_subphase_and_mode_matrices():
     assert data['by_subphase']['3B']['watch'] == 112
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
+    assert data['by_subphase']['1A']['structured_input'] == 5
     assert data['by_subphase']['1B']['structured_input'] == 13
     assert data['by_subphase']['2A']['structured_input'] == 2
     assert data['by_subphase']['2A']['strips'] == 12
@@ -78,7 +79,7 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['phonemic_acuity']['status'] == 'built'
     assert by_id['phonemic_acuity']['item_count'] == 6
     assert by_id['photos_pronouns_si']['status'] == 'built'
-    assert by_id['photos_pronouns_si']['item_count'] == 15
+    assert by_id['photos_pronouns_si']['item_count'] == 20
     assert by_id['barrier_info_gap']['status'] == 'built'
     assert by_id['bridge_stories_3a']['status'] == 'built'
     assert by_id['bridge_stories_3a']['item_count'] == 8

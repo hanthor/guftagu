@@ -291,7 +291,12 @@ put:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | d
 put:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 put:town | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 
-# ---- Structured input sets (15)
+# ---- Structured input sets (20)
+si:hello_namaste | 1 | 1A | 0..2 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:hello_salaam | 1 | 1A | 2..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:thanks_sorry | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:which_you | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:polite_offers | 1 | 1A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
