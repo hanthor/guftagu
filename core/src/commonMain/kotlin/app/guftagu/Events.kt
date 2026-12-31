@@ -75,9 +75,9 @@ object Events {
 
     private fun about(g: InterviewGuide, what: Line) = Line("${g.line.ur}: ${what.ur}", "${g.line.hi}: ${what.hi}", "${g.line.ro}: ${what.ro}", "${g.line.en}: ${what.en}")
     /** What to say to the helper at the start. */
-    fun ask(g: InterviewGuide) = about(g, Lists.ask(g.list ?: ListKind.EVENTS))
+    fun ask(g: InterviewGuide) = about(g, if (g.spot == FamiliarSpot.WAY) Lists.WAY else Lists.ask(g.list ?: ListKind.EVENTS))
     /** What the learner is asked at the end. */
-    fun prompt(g: InterviewGuide) = Prompt(round(g.id), about(g, Lists.prompt(g.list ?: ListKind.EVENTS)), emptySet())
+    fun prompt(g: InterviewGuide) = Prompt(round(g.id), about(g, if (g.spot == FamiliarSpot.WAY) Lists.WAY_BACK else Lists.prompt(g.list ?: ListKind.EVENTS)), emptySet())
     val TELL_ALL = Line("اب شروع سے آخر تک پوری بات سنائیے۔", "अब शुरू से आख़िर तक पूरी बात सुनाइए।", "ab shuru se aakhir tak poori baat sunaaiye.", "Now tell the whole thing from beginning to end.")
     val EXPLAIN = Line("یہ لفظ ایک آسان جملے میں سمجھائیے۔", "यह लफ़्ज़ एक आसान जुमले में समझाइए।", "yeh lafz ek aasaan jumle mein samjhaaiye.", "Explain this word in one easy sentence.")
     /** Questions that find what was left out of any event. */
