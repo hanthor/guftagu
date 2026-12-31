@@ -57,7 +57,7 @@ data class FeedbackNote(
         private val VALID_SURFACES = setOf("android", "ios", "web")
         private val PRIVATE_ROUTES = setOf(
             "nurturer", "pair", "paired", "studio", "recordings", "tell", "told", "life",
-            "ask", "asking", "lifetalk", AskMore.PAGE, AskMore.ONE, "video", "videos", "scene", "tell-prompt",
+            "ask", "asking", "lifetalk", AskMore.PAGE, AskMore.ONE, Discussions.PAGE, Discussions.ONE, "video", "videos", "scene", "tell-prompt",
             Events.STEP, Swaps.ONE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.ONE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Retellings.PAGE, Retellings.TELL,
         )
 
