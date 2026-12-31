@@ -159,6 +159,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "silent" -> env.content.silentVideos.find { it.id == arg }?.let { SilentVideoScreen(env, it) } ?: SilentVideosListScreen(env, go)
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
+                    NewWords.PAGE -> NewWordsScreen(env, arg)
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)

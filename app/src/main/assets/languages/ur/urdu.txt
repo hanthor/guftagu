@@ -3947,3 +3947,24 @@ Put the phone down between you. Use the words you have, and your hands. | فون
 The learner's card | سیکھنے والے کا کارڈ | सीखने वाले का कार्ड
 Did you both get what you wanted? | کیا دونوں کو وہ ملا جو چاہیے تھا؟ | क्या दोनों को वह मिला जो चाहिए था?
 Here are both cards. Talk about what was hard to say. | یہ رہے دونوں کارڈ۔ جو کہنا مشکل لگا، اس پر بات کیجیے۔ | ये रहे दोनों कार्ड। जो कहना मुश्किल लगा, उस पर बात कीजिए।
+
+# new words from a picture story
+New words from a picture story | تصویری کہانی کے نئے لفظ | तस्वीरों की कहानी के नए शब्द
+New word from a picture story | تصویری کہانی کا نیا لفظ | तस्वीरों की कहानी का नया शब्द
+A new word? Tap where it is in the picture, and it gets a number. | کوئی نیا لفظ؟ تصویر میں اس کی جگہ چھوئیے، اسے ایک نمبر مل جائے گا۔ | कोई नया शब्द? तस्वीर में उसकी जगह छुइए, उसे एक नंबर मिल जाएगा।
+Add a word you can't point at | ایسا لفظ جو تصویر میں نہیں | ऐसा शब्द जो तस्वीर में नहीं
+Take away new word %d | نیا لفظ %d ہٹائیے | नया शब्द %d हटाइए
+New word %d | نیا لفظ %d | नया शब्द %d
+Words: %d | لفظ: %d | शब्द: %d
+Your helper says each new word in a sentence, and you'll hear them all again. | آپ کے مددگار ہر نیا لفظ ایک جملے میں کہیں گے، اور آپ وہ سب پھر سنیں گے۔ | आपके मददगार हर नया शब्द एक वाक्य में कहेंगे, और आप वे सब फिर सुनेंगे।
+Hear them and find the picture | سنیے اور تصویر ڈھونڈیے | सुनिए और तस्वीर ढूँढिए
+New words from your helper | آپ کے مددگار کے بھیجے ہوئے نئے لفظ | आपके मददगार के भेजे हुए नए शब्द
+Your helper is recording the new words. They'll come here. | آپ کے مددگار نئے لفظ ریکارڈ کر رہے ہیں۔ وہ یہاں آ جائیں گے۔ | आपके मददगार नए शब्द रिकॉर्ड कर रहे हैं। वे यहाँ आ जाएँगे।
+Listen. Which picture is it from? | سنیے۔ یہ کس تصویر کا لفظ ہے؟ | सुनिए। यह किस तस्वीर का शब्द है?
+Listen. Which number is it? | سنیے۔ یہ کون سا نمبر ہے؟ | सुनिए। यह कौन-सा नंबर है?
+Yes, that's the one. | جی، یہی ہے۔ | जी, यही है।
+It was the marked one. Listen once more. | یہ نشان والی تھی۔ ایک بار اور سنیے۔ | यह निशान वाली थी। एक बार और सुनिए।
+Here they are in the order they came up. Tap a picture to hear its word again. | یہ اسی ترتیب میں ہیں جس میں آئے تھے۔ لفظ پھر سننے کے لیے تصویر چھوئیے۔ | ये उसी क्रम में हैं जिसमें आए थे। शब्द फिर सुनने के लिए तस्वीर छुइए।
+These recordings aren't on this phone any more. | یہ ریکارڈنگ اب اس فون پر نہیں ہیں۔ | ये रिकॉर्डिंग अब इस फ़ोन पर नहीं हैं।
+Delete these recordings | یہ ریکارڈنگ مٹائیے | ये रिकॉर्डिंग मिटाइए
+They will be removed from this phone. | یہ اس فون سے ہٹا دی جائیں گی۔ | ये इस फ़ोन से हटा दी जाएँगी।
