@@ -175,6 +175,47 @@ class StripAndRecapScreensTest {
         ui.waitForIdle()
     }
 
+    private fun byEar() {
+        repeat(3) { tap("Next picture") }
+        tap("Put them in order")
+        repeat(4) { i ->
+            ui.onAllNodes(hasContentDescription("Picture ", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick()
+            ui.waitForIdle()
+            tap(if (i < 3) "Next" else "Now see the story")
+        }
+    }
+
+    @Test fun soloStripGoesOnToSpeakingAndTelling() {
+        val env = makeEnv()
+        val guest = content.strips.first { it.id == "guest" }
+        var round by mutableIntStateOf(0)
+        show(env) { key(round) { StripScreen(env, guest) } }
+        byEar()
+        tap("What would they say?")
+        assertEquals(100L, env.store.finished["strip:guest"], "the listening counts as soon as it is done")
+        guest.spoken.forEachIndexed { i, _ ->
+            ui.onNodeWithText("One way to say it").assertDoesNotExist()
+            tap("Show me one way to say it")
+            ui.onNodeWithText("One way to say it").assertExists()
+            tap(if (i < guest.spoken.size - 1) "Next" else "Tell it as a story")
+        }
+        tap("Hear it told")
+        ui.onNodeWithText("Finish").assertExists()
+        // Another day it can start with the telling.
+        round = 1; ui.waitForIdle()
+        tap("Tell it as a story")
+        ui.onNodeWithText("Hear it told").assertExists()
+    }
+
+    @Test fun listeningOnlyEndsWithTheStory() {
+        val env = makeEnv(Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } })
+        show(env) { StripScreen(env, content.strips.first()) }
+        byEar()
+        ui.onNodeWithText("What would they say?").assertDoesNotExist()
+        tap("Finish")
+        assertEquals(100L, env.store.finished["strip:guest"])
+    }
+
     @Test fun soloStripCompletesAllThreeStages() {
         val env = makeEnv()
         val guest = content.strips.first { it.id == "guest" }
@@ -213,7 +254,7 @@ class StripAndRecapScreensTest {
         val recorder = RecapRecorder()
         val env = makeEnv(lib = lib, recorder = recorder)
         show(env) { TogetherScreen(env) {} }
-        tap("Start")
+        tap("Start"); tap("Next")
         var steps = 0
         while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) {
             assertTrue(steps++ < 30)
@@ -313,7 +354,7 @@ class StripAndRecapScreensTest {
         val env = makeEnv(lib = lib, recorder = RecapRecorder(), clips = Heard())
         var set by mutableStateOf("")
         show(env) { if (set.isEmpty()) TogetherScreen(env) { set = it.substringAfter(':') } else NewWordsScreen(env, set) }
-        tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next")
         // One on the picture and one that isn't in it, then one on the next page.
         ui.onNodeWithTag(Together.story(Together.nextTale(emptyMap())).pages[0]).performScrollTo().performMouseInput { click(center) }
         tap("Add a word you can't point at"); tap("आगे")
@@ -346,7 +387,7 @@ class StripAndRecapScreensTest {
         var role by mutableStateOf("learner")
         show(nurturer) { key(role) { PairedTogetherScreen(if (role == "learner") learner else nurturer, role) {} } }
 
-        tap("Add a word you can't point at")
+        tap("Next"); tap("Add a word you can't point at")
         ui.runOnIdle { role = "nurturer" }; ui.waitForIdle()
         assertEquals(listOf("strips/guest-01.jpg"), nurturer.liveSession!!.marks.map { it.page })
         repeat(4) { tap("आगे") }
@@ -394,7 +435,7 @@ class StripAndRecapScreensTest {
                 else -> TellScreen(env, null, {}, Retellings.prompt(route.substringAfter(':')))
             }
         }
-        tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start"); tap("Next")
         val pages = Together.story(Together.nextTale(emptyMap())).pages
         while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) tap("आगे")
         tellThreeTimes(pages.size)

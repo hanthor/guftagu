@@ -68,9 +68,10 @@ def _head(k, mood, back):
     if st == 'plaits': out += dot(-24, 8, 5, fill=k['over'])
     return out
 
-def person(k, x, y, pose='stand', d=1, mood='happy', a=None, b=None, lean=0, feet=None, back=False, seat=56, nod=0, turn=0):
+def person(k, x, y, pose='stand', d=1, mood='happy', a=None, b=None, lean=0, feet=None, back=False, seat=56, nod=0, turn=0, apart=False):
     """[k] is a look. (x, y) is the ground below the hips, [d] 1 for facing right and -1 for left. [a] is where the far hand is, [b] the near one.
-    [seat] is how high they sit, and [turn] tips the whole figure over, as for lying down."""
+    [seat] is how high they sit, and [turn] tips the whole figure over, as for lying down.
+    [apart] keeps the legs of someone facing left from crossing; the first stories were drawn without it."""
     u = k['s']; w = k['wear']; long = w in ('sari', 'skirt'); hem = {'kurta': 52, 'kameez': 56, 'shirt': 8, 'vest': 8, 'frock': 40}.get(w, 0)
     hip = (x, y - 92 * u)
     f1, f2 = (x - 9 * u, y), (x + 11 * u, y)
@@ -80,6 +81,7 @@ def person(k, x, y, pose='stand', d=1, mood='happy', a=None, b=None, lean=0, fee
     if pose == 'sit': hip = (x, y - seat * u); f1, f2 = (x + 44 * d * u, y), (x + 58 * d * u, y)
     if pose == 'floor': hip = (x, y - 16 * u)
     if pose == 'squat': hip = (x, y - 34 * u); f1, f2 = (x + 8 * d * u, y), (x + 24 * d * u, y)
+    if apart and d < 0 and pose in ('stand', 'walk'): f1, f2 = f2, f1
     if feet: f1, f2 = feet
     t = math.radians(lean) * d; up = (math.sin(t), -math.cos(t)); right = (math.cos(t), math.sin(t))
     on = lambda px, py: (hip[0] + (px * right[0] + py * up[0]) * u, hip[1] + (px * right[1] + py * up[1]) * u)

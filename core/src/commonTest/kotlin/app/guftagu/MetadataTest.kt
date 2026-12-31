@@ -37,7 +37,7 @@ class MetadataTest {
         val actual = meta.byKey.keys.filterNot { it.startsWith("watch:") }.toSet()
         assertEquals(emptySet(), expected - actual, "missing metadata entries")
         assertEquals(emptySet(), actual - expected, "orphan metadata entries")
-        assertEquals(394, actual.size)
+        assertEquals(439, actual.size)
 
         meta.byKey.values.forEach { m ->
             assertTrue(m.phase in 0..6, m.key)

@@ -138,9 +138,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2A',
         'target_modes': ['solo_input', 'solo_active', 'nurturer_1phone', 'nurturer_2phone'],
-        'status': 'partial',
-        'built_in': 'Together.STRIPS (12) + strips.txt (12 solo listening/sequencing)',
-        'gap_note': 'Expand 12 -> 36 -> 57 pragmatic situations in original South Asian art.',
+        'status': 'built',
+        'built_in': 'Together.STRIPS (57) + strips.txt (57 to listen to, say and tell alone)',
+        'gap_note': 'Hindi and Urdu lines are drafts for a native speaker to read.',
     },
     {
         'id': 'clarifying_recording_2b',

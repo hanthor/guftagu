@@ -1,5 +1,6 @@
 package app.guftagu
 
+import kotlin.random.Random
 import kotlin.test.*
 
 class TogetherTest {
@@ -46,8 +47,55 @@ class TogetherTest {
     @Test fun theHelpersTapsMoveThroughTheSessionAndWhatWasMissedComesBackOnce() {
         val (a, b, c) = steps(plan(store(), 1))
         var s = Together(listOf(a, b, c)).tap(false).tap(true).tap(true)
-        assertEquals(a, s.step); s = s.tap(false); assertNull(s.step); assertSame(s, s.tap(true))
+        assertEquals(a.again, s.step); assertEquals(a.id, s.step!!.id); s = s.tap(false); assertNull(s.step); assertSame(s, s.tap(true))
         assertEquals(listOf(b.word, c.word), s.knew); assertEquals(listOf(a.word), s.notYet)
+    }
+
+    /** What the helper is to say, with nothing filled in wrong: each word comes inside a sentence. */
+    @Test fun eachWordComesInAWholeSentence() {
+        for (seed in 0..60) for (none in listOf(true, false)) for (first in steps(plan(store(), seed, none)).filter { it.part != Doing.TALK }) for (s in listOfNotNull(first, first.again)) {
+            val l = s.said
+            assertTrue(l.ur.last() in "۔؟" && l.hi.last() in "।?" && l.ro.last() in ".?" && l.en.last() in ".?", "$l")
+            assertTrue(listOf(l.ur, l.hi, l.ro, l.en).none { '@' in it || '#' in it || ' ' !in it && s.part != Doing.DO }, "$l")
+            assertTrue(l.ur in s.helper.ur && l.hi in s.helper.hi && l.ro in s.helper.ro && l.en in s.helper.en, s.helper.en)
+            if (s.part != Doing.DO) assertTrue(s.word.ur in l.ur && s.word.hi in l.hi, "$l")
+        }
+    }
+
+    @Test fun theWordsAroundItChange() {
+        val ids = Together.THINGS.map { it.first }; val does = Together.COMMANDS.map { it.first }
+        for (seed in 0..60) for (none in listOf(true, false)) {
+            val chosen = ids.shuffled(Random(seed)).take(5) + does.shuffled(Random(seed)).take(4)
+            val now = steps(Together.plan(chosen, seed, none)).associateBy { it.id }; val next = steps(Together.plan(chosen, seed + 1, none)).associateBy { it.id }
+            // From one session to the next, whether or not it came back in between, and from the first try to the second.
+            for ((id, s) in now) { if (s.part == Doing.TALK) continue
+                if (s.part.checked) assertNotEquals(s.helper, s.again!!.helper)
+                val n = next[id] ?: continue
+                for (a in listOfNotNull(s, s.again)) for (b in listOfNotNull(n, n.again)) assertNotEquals(a.helper, b.helper, id) }
+            // Nor is one thing after another asked for in the same way.
+            fun frame(s: TogetherStep) = s.said.hi.replace(s.word.hi, "@").replace("हैं", "है")
+            now.values.filter { it.part == Doing.POINT }.zipWithNext { a, b -> assertNotEquals(frame(a), frame(b)) }
+        }
+    }
+
+    @Test fun theSentencesAgreeWithTheThing() {
+        // The same things are plural here as in the picture packs.
+        val packs = content.pointing.flatMap { it.items }.associateBy { it.picture }
+        val seen = (0..220).flatMap { steps(plan(store(), it, none = true)) }.filter { it.part != Doing.DO && it.part != Doing.TALK }.flatMap { listOfNotNull(it, it.again) }
+        for (s in seen) { val i = packs[s.picture!!] ?: continue
+            assertTrue(s.said in (0 until PointItem.WAYS).flatMap { listOf(i.name(it), i.ask(it)) }, "${s.said}") }
+        assertEquals(setOf("friends", "rice"), Together.THINGS.map { it.first }.filter { packs[it]?.many == true }.toSet())
+        val friends = seen.filter { it.picture == "friends" && it.part == Doing.NAME }.map { it.helper.hi }
+        assertTrue(friends.isNotEmpty() && friends.all { "ये कौन हैं?" in it && "ये दोस्त हैं।" in it }, "$friends")
+        fun what(i: PointItem) = (0 until PointItem.WAYS).map { i.what(it) }
+        assertEquals("ये क्या हैं?", what(packs.getValue("rice"))[0].hi); assertEquals("What are these?", what(packs.getValue("glasses"))[0].en); assertEquals("Look, what is this?", what(packs.getValue("cat"))[1].en)
+        assertEquals("یہ کیا ہے؟", what(packs.getValue("cat"))[0].ur)
+    }
+
+    /** The count that turns the wording is kept, and goes with a backup. */
+    @Test fun sessionsAreCounted() {
+        val s = store(); assertEquals(0, s.helped); s.sitDown(); s.sitDown()
+        assertEquals(2, Store(s.export(), { 100L }) {}.helped); val o = store(); assertEquals(0, o.helped)
     }
 
     @Test fun aWordKnownOnTheSecondTryIsStillNotYetKnown() {
@@ -89,7 +137,7 @@ class TogetherTest {
     }
 
     @Test fun everydaySituationsFollowFourPanelsAndRotate() {
-        assertEquals(12, Together.STRIPS.size)
+        assertEquals(57, Together.STRIPS.size)
         for (strip in Together.STRIPS) {
             val full = steps(Together.situation(strip.id))
             assertEquals(List(4) { Doing.SEE } + Doing.TELL + Doing.RECALL, full.map { it.part })
@@ -107,6 +155,9 @@ class TogetherTest {
         }
         assertEquals(Together.STRIPS.map { it.id }, seen)
         assertTrue(Together.nextStrip(s.finished) in seen)
+        // The first few to choose from: the one that is on, then those not done yet.
+        val some = Together.someStrips(mapOf("$TOGETHER:strip:guest" to 3L), "rain").map { it.id }
+        assertEquals(8, some.size); assertEquals("rain", some.first()); assertFalse("guest" in some)
         assertTrue(s.words.isEmpty())
     }
 

@@ -68,6 +68,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
     /** The story or strip ("strip:<id>") they build from pictures, or empty for pointing, doing and naming. */
     var tale by rememberSaveable { mutableStateOf("") }; var look by remember(taps, round) { mutableStateOf(false) }
+    // Each meeting opens with small talk, and another round is still the same meeting. Someone who knows nothing yet has the hellos instead.
+    var opened by rememberSaveable { mutableStateOf(false) }; val small = !none && !opened
     val isStrip = tale.startsWith("strip:")
     val stripId = tale.removePrefix("strip:")
     // Flat cache key (no '/') so optional helper audio stays on-device and outside backups.
@@ -85,8 +87,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             if (env.storyRecorder.recording) env.storyRecorder.cancel()
         }
     }
-    // Kept as it was, past midnight, a turn of the phone and what it teaches.
-    val seed = rememberSaveable(round) { s.day().toInt() * 31 + round }; val about = rememberSaveable(round) { Together.choose(s, seed).joinToString(" ") }
+    // Kept as it was through a turn of the phone and what it teaches.
+    val seed = rememberSaveable(round) { s.helped }; val about = rememberSaveable(round) { Together.choose(s, seed).joinToString(" ") }
     val plan = remember(about, none, tale, set.listenOnly) {
         when {
             tale.isEmpty() -> Together.plan(about.split(" "), seed, none, listenOnly = set.listenOnly)
@@ -96,10 +98,10 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     }
     val now = remember(plan, taps) { taps.fold(plan) { t, c -> t.tap(c == '1') } }; val step = now.step
     var chosen by remember(taps, round) { mutableStateOf<String?>(null) }
-    fun tap(known: Boolean) { env.speaker.stop(); env.voiceNote.stop(); taps += if (known) '1' else '0' }
+    fun tap(known: Boolean) { if (taps.isEmpty() && tale.isEmpty()) s.sitDown(); env.speaker.stop(); env.voiceNote.stop(); taps += if (known) '1' else '0' }
     CountTime(s, taps.length, 300)
-    LaunchedEffect(begun, taps, round, audioFirst) {
-        if (begun && audioFirst && env.speaker.available) {
+    LaunchedEffect(begun, taps, round, audioFirst, small) {
+        if (begun && !small && audioFirst && env.speaker.available) {
             env.speaker.say(step?.helper ?: if (tale.isEmpty()) Say.THANKS else Say.TOLD)
         }
     }
@@ -145,9 +147,11 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             }
             OutlinedButton({ open("partner") }, Modifier.fillMaxWidth()) { Text(tr("Half the facts each")) }
         }
+        SmallNotesEntry(env, open)
         Quiet("Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
         Quiet("Nothing is recorded unless you tap Record, and any recording stays only on this phone.")
     }; return }
+    if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
 
     if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
@@ -300,8 +304,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         Panel {
             Text(tr("You"), style = MaterialTheme.typography.labelLarge); Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
             // What they are to say themselves, and for a new word its meaning too. Elsewhere the meaning waits until they ask, so that they listen first.
-            if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.word, set, english = true); Listen(env, step.word) }
-            else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
+            if (step.part == Doing.MEET || none && step.part == Doing.TALK) { Scripts(step.said, set, english = true); Listen(env, step.said) }
+            else if (step.part != Doing.TELL && step.part != Doing.RECALL) { if (meaning) Scripts(step.said, set, big = false) else TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?")) } }
             if (!wide) pictures()
             if (step.part == Doing.RECALL && !look) TextButton({ look = true }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (step.pages.size == 1) "Show the picture" else "Show the pictures")) }
             if (step.part == Doing.SEE) {

@@ -35,6 +35,14 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
+## Small talk to begin
+
+**Each meeting opens with a question that hasn't come up before,** from a list of sixty that starts with things a word or two will answer. The helper asks it, the learner answers and asks it back, and then notes what they learned in a few words or a drawing. Either can ask for another question. When the list is used up, the pair thinks of something they have never asked each other. Another round in the same sitting goes straight on, and someone who knows nothing yet has the hellos instead.
+
+**The learner is asked about the note later:** at a meeting from the next day on, then after a week, then after a month. They try to remember first, and can then look. With two phones, the helper sees the question on theirs.
+
+**The notes are about the helper, so they are private.** They stay on the learner's device and out of every backup. The questions and rules are in [`SmallTalk.kt`](../core/src/commonMain/kotlin/app/guftagu/SmallTalk.kt), and never use the id of one question for another.
+
 ## Two sides to each step
 
 - **Helper:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.
@@ -42,6 +50,8 @@ After a book, the learner can open it and hear how it tells the story. The stori
 - **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
 
 After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word, talking about a picture and telling a story have only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
+
+Words always come inside short whole sentences, and those change. There are four ways to ask for a picture, to ask what it is and to give a command, and two ways to name a picture. A word uses two of the four in one session and the other two in the next, and whatever comes back after **not yet** comes back in other words. The app counts the sessions for this (`Store.helped`), so on the web it works too.
 
 ## Tips for the helper
 
@@ -56,7 +66,7 @@ One at a time, each time the kind of step changes:
 - Hearing the story: don't stop the learner on the way.
 - Hearing it again: let the learner try to say it better first, then tell them how you would.
 
-**Twelve original four-panel everyday situations** (`Everyday situations`, `strips/<id>-01..04.jpg`) sit alongside the stories for learners who know some words. Each wordless strip covers a common South Asian moment — welcoming a guest, at the chai stall, asking the way, in the market, spilling tea, borrowing something, taking an auto, at the pharmacy, when the power goes out, caught in the rain, the wrong order, and saying goodbye. The pair walks panel by panel (panel 1 gives an opening cue for the helper; panels 2–4 ask what happens next and what people would say), then retells with and without the pictures. When `listenOnly` is enabled, speaking steps (`NAME`, `TALK`, `TELL`, `RECALL`) are skipped so the helper simply narrates and models natural speech.
+**Fifty-seven original four-panel everyday situations** (`Everyday situations`, `strips/<id>-01..04.jpg`) sit alongside the stories for learners who know some words. Each wordless strip covers a common South Asian moment — welcoming a guest, at the chai stall, asking the way, in the market, spilling tea, borrowing something, taking an auto, at the pharmacy, when the power goes out, caught in the rain, the wrong order, saying goodbye, being late for work, giving up a seat, a wrong number, at the tailor's, a wedding, and many more. The first few to choose from are the ones the pair hasn't done yet; the rest are one tap away. The pair walks panel by panel (panel 1 gives an opening cue for the helper; panels 2–4 ask what happens next and what people would say), then retells with and without the pictures. When `listenOnly` is enabled, speaking steps (`NAME`, `TALK`, `TELL`, `RECALL`) are skipped so the helper simply narrates and models natural speech.
 
 ## What is stored
 

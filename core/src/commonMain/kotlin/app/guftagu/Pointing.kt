@@ -41,6 +41,17 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
         2 -> say("کس تصویر میں @ #؟", "किस तस्वीर में @ #?", "kis tasveer mein @ #?", "Which picture has @?")
         else -> say("اب @ ڈھونڈیے۔", "अब @ ढूँढिए।", "ab @ dhoondiye.", "Now find @.")
     }
+    /** "What is this?", or for people, "Who is this?" */
+    fun what(turn: Int = 0, who: Boolean = false): Line {
+        val hi = if (many) "ये" else "यह"; val ro = if (many) "ye" else "yeh"; val en = (if (who) "who " else "what ") + if (manyInEnglish) "are these?" else "is this?"
+        fun q(ur: String, h: String, r: String, e: String) = say("${ur}یہ ${if (who) "کون" else "کیا"} #؟", "$h$hi ${if (who) "कौन" else "क्या"} #?", "$r$ro ${if (who) "kaun" else "kya"} #?", (e + en).replaceFirstChar { it.uppercase() })
+        return when (turn % WAYS) {
+            0 -> q("", "", "", "")
+            1 -> q("دیکھیے، ", "देखिए, ", "dekhiye, ", "Look, ")
+            2 -> q("بتائیے، ", "बताइए, ", "bataaiye, ", "Tell me, ")
+            else -> q("اچھا، ", "अच्छा, ", "achchha, ", "Okay, ")
+        }
+    }
     private val words by lazy { line.hi.split(' ').toSet() }
     /** Whether one name fits both pictures: a big red ball is a red ball too, so nobody could say which is meant. */
     fun clashes(o: PointItem) = words.containsAll(o.words) || o.words.containsAll(words)

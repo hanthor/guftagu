@@ -38,7 +38,10 @@ import kotlin.random.Random
     }
 }
 
-/** Three-stage ALG solo strip flow: listen unseen (0..3), sequence re-worded cues (4..7), then read along (8). */
+/**
+ * Three ways through a strip. By ear: listen unseen (0..3), sequence re-worded cues (4..7), then read along (8). Then say what each person says, a picture at a time,
+ * and last tell all of it as a story. Someone who has done it before can go straight to either; with listening only, there is nothing to say.
+ */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable fun StripScreen(env: Env, strip: SoloStrip) {
     val s = env.store
@@ -53,11 +56,31 @@ import kotlin.random.Random
     val listenPanel = strip.panels.getOrNull(step)
     val quizPanel = strip.panels.getOrNull(step - count)
     val pick = picked.getOrNull(step - count)
+    val saying = if (s.settings.listenOnly) emptyList() else strip.spoken
+    val sayFrom = allSteps + 1
+    val tellAt = sayFrom + saying.size
+    val sayPanel = if (step >= sayFrom) saying.getOrNull(step - sayFrom) else null
+    var shown by rememberSaveable(strip.id, step) { mutableStateOf(false) }
+    var jumped by rememberSaveable(strip.id) { mutableIntStateOf(-1) }
+    val done = remember(strip.id) { "strip:${strip.id}" in s.finished }
+    var kept by rememberSaveable(strip.id) { mutableStateOf(false) }
+
+    /** What was followed by ear counts once, and as soon as the pictures are done. */
+    fun keep() {
+        if (kept) return
+        kept = true
+        val pairs = strip.panels.zip(picked)
+        val right = pairs.filter { (p, idx) -> p.index == idx }.map { it.first.cue }
+        val wrong = pairs.filter { (p, idx) -> p.index != idx }.map { it.first.cue }
+        strip.keep(s, env.content.common, env.aim.words, right, wrong)
+    }
+    fun jump(to: Int) { env.speaker.stop(); jumped = to; step = to }
 
     fun speak(line: Line) {
         env.clips.stop()
         env.speaker.say(line)
     }
+    fun speak(lines: List<Line>) = lines.forEachIndexed { i, l -> if (i == 0) speak(l) else env.speaker.say(l, after = true) }
 
     LaunchedEffect(strip.id) { env.told = null }
     LaunchedEffect(strip.id, step) {
@@ -69,12 +92,12 @@ import kotlin.random.Random
     }
     DisposableEffect(Unit) { onDispose { env.speaker.stop() } }
     CountTime(s, step, 90)
-    BackHandler(step > 0) { env.speaker.stop(); step-- }
+    BackHandler(step > 0) { env.speaker.stop(); if (step == jumped) { jumped = -1; step = 0 } else step-- }
 
     Page(
         strip.title,
         env,
-        step / allSteps.toFloat(),
+        step / (if (saying.isEmpty()) allSteps else tellAt).toFloat(),
         bottom = {
             when {
                 listenPanel != null -> Primary(if (step < count - 1) "Next picture" else "Put them in order") {
@@ -85,13 +108,15 @@ import kotlin.random.Random
                     env.speaker.stop()
                     step++
                 }
-                else -> Primary("Finish") {
-                    val pairs = strip.panels.zip(picked)
-                    val right = pairs.filter { (p, idx) -> p.index == idx }.map { it.first.cue }
-                    val wrong = pairs.filter { (p, idx) -> p.index != idx }.map { it.first.cue }
-                    strip.keep(s, env.content.common, env.aim.words, right, wrong)
-                    env.back()
+                step == allSteps && saying.isNotEmpty() -> {
+                    Primary("What would they say?") { env.speaker.stop(); keep(); step++ }
+                    TextButton({ keep(); env.back() }, Modifier.fillMaxWidth()) { Text(tr("Finish")) }
                 }
+                step == allSteps -> Primary("Finish") { keep(); env.back() }
+                sayPanel != null && !shown -> Primary("Show me one way to say it") { shown = true; if (env.speaker.audible) speak(sayPanel.says) }
+                sayPanel != null -> Primary(if (step < tellAt - 1) "Next" else "Tell it as a story") { env.speaker.stop(); step++ }
+                !shown -> Primary("Hear it told") { shown = true; if (env.speaker.audible) speak(strip.panels.map { it.line }) }
+                else -> Primary("Finish") { env.back() }
             }
         },
     ) {
@@ -104,6 +129,11 @@ import kotlin.random.Random
                 if (words || !env.speaker.audible) Panel { Scripts(listenPanel.line, s.settings, big = false, english = true) }
                 if (env.speaker.audible) TextButton({ words = !words }) {
                     Text(tr(if (words) "Hide the words" else "Show the words"))
+                }
+                if (step == 0 && done && saying.isNotEmpty()) {
+                    Quiet("You've done this one. Go straight to:")
+                    OutlinedButton({ jump(sayFrom) }, Modifier.fillMaxWidth()) { Text(tr("What would they say?")) }
+                    OutlinedButton({ jump(tellAt) }, Modifier.fillMaxWidth()) { Text(tr("Tell it as a story")) }
                 }
             }
             quizPanel != null -> {
@@ -145,6 +175,22 @@ import kotlin.random.Random
                     }
                 }
                 if (pick != null) Panel { Scripts(quizPanel.cue, s.settings, big = false, english = true) }
+            }
+            sayPanel != null -> {
+                Text(tr("What would they say?"), style = MaterialTheme.typography.titleLarge)
+                Text(tr("%d of %d", step - sayFrom + 1, saying.size), style = MaterialTheme.typography.titleMedium)
+                Look(1f) { Photo(env, sayPanel.image, Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture %d", sayPanel.index + 1)) }
+                if (!shown) Quiet("Look at the picture and say it aloud. Then compare.") else {
+                    Text(tr("One way to say it"), style = MaterialTheme.typography.titleMedium)
+                    sayPanel.says.forEach { l -> Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(l, s.settings, big = false, english = true); Listen(env, l) } }
+                }
+                SayIt(env, sayPanel.says.reduce { a, b -> Line("${a.ur} ${b.ur}", "${a.hi} ${b.hi}", "${a.ro} ${b.ro}", "${a.en} ${b.en}") }, shown)
+            }
+            step >= tellAt && saying.isNotEmpty() -> {
+                Text(tr("Tell it as a story"), style = MaterialTheme.typography.titleLarge)
+                Quiet("Look at the four pictures and tell what happened, in your own words.")
+                Looks(strip.panels, 1f) { i, p -> Photo(env, p.image, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture %d", i + 1)) }
+                if (shown) strip.panels.forEach { p -> Panel(onClick = { speak(p.line) }) { Scripts(p.line, s.settings, big = false, english = true) } }
             }
             else -> {
                 val matched = strip.panels.zip(picked).count { (p, idx) -> p.index == idx }

@@ -50,6 +50,7 @@ private object LiveCopy {
     val DIRECT = Line("وائی فائی پر سیدھا رابطہ", "वाई-फ़ाई पर सीधा जुड़ाव", "Wi-Fi par seedha judaav", "Direct on Wi-Fi")
     val RELAY = Line("محفوظ پیئر ٹو پیئر رابطہ", "सुरक्षित पीयर-टू-पीयर जुड़ाव", "Surakshit peer-to-peer judaav", "Encrypted peer-to-peer")
     val CONNECTED = Line("جڑا ہوا ہے", "जुड़ा हुआ है", "Juda hua hai", "Connected")
+    val ALL_STRIPS = Line("سب دکھائیں", "सब दिखाएँ", "sab dikhaaen", "Show all of them")
     val CHOOSE_STRIP = Line("کوئی حالت چنیں", "कोई स्थिति चुनें", "Koi sthiti chunein", "Choose a situation")
     val RECAP_TITLE = Line("آخر میں خلاصہ ریکارڈ کریں", "आख़िर में सारांश रिकॉर्ड करें", "Aakhir mein khulaasa record karein", "Record a session recap")
     val RECORD_RECAP = Line("خلاصہ ریکارڈ کر کے بھیجیں", "सारांश रिकॉर्ड करके भेजें", "Khulaasa record karke bhejein", "Record and send recap")
@@ -80,16 +81,18 @@ private object LiveCopy {
         val spoken = if (session.ended || liveStep == null) {
             if (session.tale.isEmpty()) Say.THANKS else Say.TOLD
         } else {
-            liveStep.helper
+            session.small?.let { SmallTalk.helper(it.ask, it.again, session.listenOnly) } ?: liveStep.helper
         }
-        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst) {
+        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst, session.small) {
             if (env.speaker.available) env.speaker.say(spoken)
         }
     }
 
     var mode by rememberSaveable { mutableStateOf("point") }
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in env.store.finished) }
-    var stripId by rememberSaveable { mutableStateOf(Together.nextStrip(env.store.finished)) }
+    val firstStrip = rememberSaveable { Together.nextStrip(env.store.finished) }
+    var stripId by rememberSaveable { mutableStateOf(firstStrip) }
+    var everyStrip by rememberSaveable { mutableStateOf(false) }
     var taleId by rememberSaveable { mutableStateOf(Together.nextTale(env.store.finished)) }
     var saveToLib by rememberSaveable { mutableStateOf(true) }
     var sending by remember { mutableStateOf(false) }
@@ -109,6 +112,8 @@ private object LiveCopy {
     }
 
     val pageTitle = if (isNurturer) nSay(LiveCopy.TITLE) else "Two phones"
+    // Whether this meeting has had its small talk; another round doesn't begin it again.
+    var opened by rememberSaveable { mutableStateOf(false) }
 
     // ── Setup state (before SessionStart) ───────────────────────────────────────────
     if (session == null) {
@@ -118,7 +123,7 @@ private object LiveCopy {
             } else {
                 Primary(if (isNurturer) nSay(LiveCopy.START) else "Start 2-phone session") {
                     val randHex = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
-                    val seed = env.store.day().toInt() * 31 + Random.nextInt(1000)
+                    val seed = env.store.helped; if (mode == "point") env.store.sitDown()
                     val chosen = when {
                         mode != "point" -> emptyList()
                         isNurturer -> PairedSession.defaultChosen(seed)
@@ -171,13 +176,15 @@ private object LiveCopy {
             } else if (mode == "strip") Panel {
                 Text(if (isNurturer) nSay(LiveCopy.CHOOSE_STRIP) else tr("Choose a situation"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Together.STRIPS.forEach { st ->
+                    val some = if (everyStrip) Together.STRIPS else Together.someStrips(env.store.finished, firstStrip)
+                    some.forEach { st ->
                         FilterChip(
                             stripId == st.id,
                             { stripId = st.id },
                             { Text(if (isNurturer) st.helper.read(script).take(22) else tr(st.title)) },
                         )
                     }
+                    if (!everyStrip) TextButton({ everyStrip = true }) { Text(if (isNurturer) nSay(LiveCopy.ALL_STRIPS) else tr("Show all of them")) }
                 }
             }
 
@@ -404,6 +411,20 @@ private object LiveCopy {
         return
     }
 
+    // ── Small talk to open with ─────────────────────────────────────────────────────
+    if (isNurturer) session.small?.let { small ->
+        SmallTalkHelper(env, pageTitle, SmallTalk.helper(small.ask, small.again, session.listenOnly)!!, script, nSay(LiveCopy.END)) { env.endPairedSession(sendEnd = true); env.back() }
+        return
+    }
+    if (!isNurturer && !session.none && !opened && session.stepIndex == 0) {
+        SmallTalkScreen(env, pageTitle, null, listenOnly = session.listenOnly, changed = { ask, again ->
+            val frame = PairProtocol.ControlFrame.SmallAsk(session.sessionId, ask, again)
+            env.liveSession = env.liveSession?.let { PairedSession.apply(it, frame) }
+            transport.sendControl(frame)
+        }) { opened = true }
+        return
+    }
+
     // ── Active split-role step ──────────────────────────────────────────────────────
     val total = (session.together.done + session.together.left).coerceAtLeast(1)
     val beamed = session.panelAudio[step.id]
@@ -608,12 +629,11 @@ private object LiveCopy {
                 Text(tr("You"), style = MaterialTheme.typography.labelLarge)
                 Text(env.gist(step.learner), style = MaterialTheme.typography.titleMedium)
                 if (step.part == Doing.MEET || session.none && step.part == Doing.TALK) {
-                    Scripts(step.word, set, english = true)
-                    Listen(env, step.word)
+                    Scripts(step.said, set, english = true)
+                    Listen(env, step.said)
                 } else if (step.part != Doing.TELL && step.part != Doing.RECALL) {
                     if (meaning) {
-                        val line = if (step.part == Doing.DO) Together.COMMANDS.first { "do:${it.first}" == step.id }.second.second else step.word
-                        Scripts(line, set, big = false)
+                        Scripts(step.said, set, big = false)
                     } else {
                         TextButton({ meaning = true }, contentPadding = PaddingValues(0.dp)) {
                             Text(tr(if (!step.part.checked) "What did they ask?" else "I'm lost: what does it mean?"))

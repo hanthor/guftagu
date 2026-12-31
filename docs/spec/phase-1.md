@@ -33,11 +33,10 @@ This is the heart of Phase 1. A session starts with two pictures. The learner he
 The learner hears "this is a cup", "where is the cup?" and "show me the cup" from the start.
 - Must: every item is met inside short sentences that change from one time to the next.
 - Must: gender and number agree in every sentence.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun ask, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#sentencesAgreeWithTheNoun
-- Gap: The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence.
+- Have: core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun ask, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#sentencesAgreeWithTheNoun, core/src/commonMain/kotlin/app/guftagu/Together.kt#private fun ways, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#theWordsAroundItChange
 - Source: Phase 1 guide, meetings 1–3
 
 ### P1-04 · Twelve packs to the first few hundred words
@@ -206,10 +205,9 @@ More games with a hidden half: copy a drawing from a description, put furniture 
 A page of wordless strips in every meeting: meeting someone, spilling tea, being late. What would they say? Later, the learner tells the strip as a story.
 - Must: at least 57 situations of our own, in South Asian settings.
 - Must: three ways through each: listen, say what each person says, tell it as a story.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/strips.txt, core/src/commonMain/kotlin/app/guftagu/Strips.kt, ui/src/commonMain/kotlin/app/guftagu/StripScreen.kt
-- Gap: 12 of 57 situations.
+- Have: app/src/main/assets/languages/ur/strips.txt, core/src/commonMain/kotlin/app/guftagu/Strips.kt, ui/src/commonMain/kotlin/app/guftagu/StripScreen.kt, core/src/commonMain/kotlin/app/guftagu/Together.kt#STRIPS, web/src/app.js, tools/art/wordless/situations.py, core/src/commonTest/kotlin/app/guftagu/StripsAndMakeTest.kt
 - Check: strip_situations >= 57
 - Audit: pragmatic_strips
 - Source: Phase 1 guide, meetings 16–40

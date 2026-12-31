@@ -6,7 +6,7 @@ import * as off from './offline.js'
 import { watch } from './tube.js'
 import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
-const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -764,13 +764,16 @@ function bookCredit(c) {
 async function strip(id) {
   const mine = here(); try { await loadStrips() } catch { return mine === here() && page({ title: tr('Everyday scenes'), back: '/strips' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => strip(id), 'main')) } if (mine !== here()) return
   const s = web.strip(id, Math.floor(Math.random() * 2 ** 31)); if (!s) return lost()
-  const { title } = s.card, top = { title, back: '/strips', tools: share(title, here()) }, count = s.panels.length, all = count * 2, picked = [], [time, to] = timed(); let words = false
+  const { title } = s.card, top = { title, back: '/strips', tools: share(title, here()) }, count = s.panels.length, all = count * 2, picked = [], [time, to] = timed(); let words = false, kept = false
+  // With listening only, there is nothing to say.
+  const spoken = web.settings().listenOnly ? [] : s.panels.map((p, i) => ({ ...p, i })).filter(p => p.says.length)
   const speakLine = line => voice.say('strip', [line], { whole: true })
   const look = (i, alt = '') => h('img', { src: STRIPS + s.panels[i].pic, alt, class: 'leaf' }), said = line => h('div', { class: 'panel' }, scripts(line))
   function listen(i) {
     const p = s.panels[i], box = h('div', { class: 'part' }), draw = () => box.replaceChildren(...[words && said(p.line), button(words ? tr('Hide the words') : tr('Show the words'), () => { words = !words; draw() }, 'plain')].filter(Boolean)); draw()
     page({ ...top, progress: 100 * i / all, bottom: [i > 0 && button(tr('Back'), () => to(() => listen(i - 1)), 'edge'), button(i < count - 1 ? tr('Next') : tr('Now find the pictures'), () => to(() => i < count - 1 ? listen(i + 1) : quiz(0)), 'main')] },
-      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i, tr('Picture %d', i + 1)), button(tr('Hear it again'), () => speakLine(p.line), 'tonal'), box)
+      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i, tr('Picture %d', i + 1)), button(tr('Hear it again'), () => speakLine(p.line), 'tonal'), box,
+      i === 0 && s.done && spoken.length > 0 && h('div', { class: 'panel' }, quiet("You've done this one. Go straight to:"), button(tr('What would they say?'), () => to(() => say(0)), 'edge'), button(tr('Tell it as a story'), () => to(tell), 'edge')))
     speakLine(p.line)
   }
   function quiz(n) {
@@ -785,11 +788,88 @@ async function strip(id) {
   }
   function whole() {
     const right = s.order.filter((target, n) => picked[n] === target), wrong = s.order.filter(i => !right.includes(i))
-    page({ ...top, progress: 100, bottom: button(tr('Finish'), () => { web.stripped(id, right, wrong); go('/strips') }, 'main') },
+    const keep = () => { if (!kept) { kept = true; web.stripped(id, right, wrong) } }, done = cls => button(tr('Finish'), () => { keep(); go('/strips') }, cls)
+    page({ ...top, progress: 100 * all / (all + spoken.length), bottom: spoken.length ? [done('edge'), button(tr('What would they say?'), () => { keep(); to(() => say(0)) }, 'main')] : done('main') },
       h('h2', {}, tr('You found %d of %d by ear', right.length, count)),
       h('div', { class: 'scenes' }, s.panels.map((p, i) => h('div', { class: 'panel' }, look(i, tr('Picture %d', i + 1)), scripts(p.line), button(tr('Hear it again'), () => speakLine(p.line), 'plain')))))
   }
+  /** What each person says, a picture at a time: the learner first, then one way to say it. */
+  function say(n) {
+    const p = spoken[n], after = h('div', { class: 'part', role: 'status' })
+    const next = button(n < spoken.length - 1 ? tr('Next') : tr('Tell it as a story'), () => to(() => n < spoken.length - 1 ? say(n + 1) : tell()), 'main')
+    const show = button(tr('Show me one way to say it'), () => {
+      show.replaceWith(next); after.replaceChildren(h('h3', {}, tr('One way to say it')), ...p.says.map(said), button(tr('Hear it again'), () => voice.say('strip', p.says, { whole: true }), 'tonal')); voice.say('strip', p.says, { whole: true })
+    }, 'main')
+    page({ ...top, progress: 100 * (all + n) / (all + spoken.length), bottom: show }, h('h2', {}, tr('What would they say?')), look(p.i, tr('Picture %d', p.i + 1)), quiet('Look at the picture and say it aloud. Then compare.'), after)
+  }
+  /** All four pictures, for the learner to tell, and then to hear told. */
+  function tell() {
+    const after = h('div', { class: 'part', role: 'status' }), lines = s.panels.map(p => p.line)
+    const show = button(tr('Hear it told'), () => {
+      show.replaceWith(button(tr('Finish'), () => go('/strips'), 'main')); after.replaceChildren(...lines.map(said), button(tr('Hear it again'), () => voice.say('strip', lines, { whole: true }), 'tonal')); voice.say('strip', lines, { whole: true })
+    }, 'main')
+    page({ ...top, progress: 100, bottom: show }, h('h2', {}, tr('Tell it as a story')), quiet('Look at the four pictures and tell what happened, in your own words.'),
+      h('div', { class: 'whiches' }, s.panels.map((_, i) => h('div', { class: 'which' }, look(i, tr('Picture %d', i + 1))))), after)
+  }
   leave = time; listen(0)
+}
+
+// ---- Small talk to open a meeting, and the notes from it. They stay in this browser, and in no backup.
+/** A place to draw. Gives the canvas and what to call to undo, clear, and read it as text. */
+function drawingBoard(mod) {
+  const canvas = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' }); let strokes = [], draft = null
+  const paint = () => mod.renderSketchCanvas(canvas, { mode: 'live', strokes }, -1, { draftStroke: draft })
+  const at = e => { const r = canvas.getBoundingClientRect(), part = (v, n) => Math.max(0, Math.min(1, v / Math.max(1, n))); return [part(e.clientX - r.left, r.width), part(e.clientY - r.top, r.height)] }
+  const end = () => { if (draft) strokes = [...strokes, draft]; draft = null; paint() }
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture?.(e.pointerId); draft = { color: 0, frame: 0, atMs: 0, points: [at(e)] }; paint() })
+  canvas.addEventListener('pointermove', e => { if (draft) { draft.points.push(at(e)); paint() } })
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); paint()
+  return { canvas, undo() { strokes = strokes.slice(0, -1); paint() }, clear() { strokes = []; paint() }, text: () => strokes.length ? JSON.stringify({ mode: 'live', strokes }) : '' }
+}
+/** What was noted: the words, and the drawing once its code is there. */
+function noted(l) {
+  const box = h('div', { class: 'play' }, l.note && h('p', { dir: 'auto' }, l.note))
+  if (l.sketch) import(A.sketches).then(m => { const c = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' }); m.renderSketchCanvas(c, JSON.parse(l.sketch), -1); box.append(c) }).catch(() => {})
+  return box
+}
+/** Opens a meeting: a new question for both, whose answer is noted, then an older one if one is due. */
+function smallTalk(top, byEar, listenOnly, speakLine, done) {
+  const { ask: first, older } = web.smallTalk(listenOnly)
+  function show(q, again) {
+    let reveal = false, board = null
+    const [time] = timed()
+    const hidden = () => byEar && !reveal && voice.can()
+    const note = h('textarea', { rows: '2', maxlength: '200', dir: 'auto', 'aria-label': tr('What did you learn about them?'), placeholder: tr('A few words') })
+    const keep = () => { const text = note.value.trim(), sketch = board?.text() || ''; if (!again && (text || sketch)) { web.smallUsed(q.id); web.smallKeep(q.id, text, sketch) } }
+    // What was noted stays, though they left without going on.
+    leave = () => { keep(); time() }
+    const next = () => { keep(); time(); if (again) web.smallRecalled(q.id); else web.smallUsed(q.id); leave = null; if (!again && older) show(older, true); else done() }
+    const other = () => { time(); web.smallUsed(q.id); leave = null; show(web.smallTalk(listenOnly).ask, false) }
+    const helper = h('div', { class: 'play' }), learner = h('div', { class: 'play' }), mine = h('div', { class: 'play' })
+    const cues = () => {
+      helper.replaceChildren(...[!hidden() && scripts(q.helper), h('div', { class: 'row' }, button(tr('Hear it again'), () => speakLine(q.helper), 'tonal', 'play'),
+        byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; cues() }, 'plain'))].filter(Boolean))
+      learner.replaceChildren(...(hidden() ? [] : [h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(q.learner))]))
+    }
+    cues()
+    if (again) mine.append(button(tr('Show my note'), () => { const l = web.smallAll().find(x => x.id === q.id); mine.replaceChildren(l ? noted(l) : '') }, 'edge'))
+    const draw = async () => { const mod = await import(A.sketches).catch(() => null); if (mod && !board && note.isConnected) { board = drawingBoard(mod); put() } }
+    // The drawing is a part of the page itself, so that a wide screen has it beside the rest.
+    const put = () => page({ ...top, bottom: again ? button(tr('Next'), next, 'main') : [button(tr('Another question'), other, 'edge'), button(tr('Next'), next, 'main')] },
+      h('section', { class: 'panel soft' }, h('h3', {}, tr('For the helper')), helper), learner,
+      again ? mine : h('section', { class: 'panel' }, h('h3', {}, tr('What did you learn about them?')), note, !board && button(tr('Draw it'), draw, 'edge'), quiet("You'll be asked about it another day. It stays on this device only, and out of every backup.")),
+      board && board.canvas, board && h('div', { class: 'row' }, button(tr('Undo'), board.undo, 'edge'), button(tr('Clear'), board.clear, 'edge')))
+    put()
+    if (byEar) speakLine(q.helper)
+  }
+  show(first, false)
+}
+function smallNotes() {
+  const all = web.smallAll()
+  page({ title: tr("What you've learned about people"), back: '/together' }, quiet('These notes stay on this device only, and out of every backup.'),
+    !all.length && quiet('No notes yet. Each meeting with a helper opens with a question.'),
+    all.map(l => { let sure = false
+      return h('section', { class: 'panel' }, l.line && scripts(l.line), noted(l), h('button', { type: 'button', class: 'plain', onclick: e => { if (sure) { web.smallForget(l.id); smallNotes() } else { sure = true; e.currentTarget.textContent = tr('Tap again to remove it') } } }, tr('Remove'))) }))
 }
 
 // ---- Nurturer Together mode with By ear (no reading) TTS (#199).
@@ -807,10 +887,12 @@ async function together() {
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked } }), h('span', {}, h('b', {}, tr('Starting from zero')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
-      button(tr('Start'), () => run(), 'main', 'play'))
+      web.smallAll().length > 0 && link(tr("What you've learned about people"), '/smalltalk', 'edge'),
+      // Someone who starts from zero has no small talk yet.
+      button(tr('Start'), () => none ? run() : smallTalk(top, byEar, listenOnly, speakLine, run), 'main', 'play'))
   }
   function run() {
-    const plan = web.together(Math.floor(Math.random() * 2 ** 31), none, listenOnly)
+    const plan = web.together(none, listenOnly)
     const queue = [...plan.steps], knew = [], notYet = [], seen = new Set(), total = queue.length
     const [time, to] = timed()
     let reveal = false
@@ -820,7 +902,7 @@ async function together() {
       if (s.checked) {
         const again = seen.has(s.word.ur)
         seen.add(s.word.ur)
-        if (!known && !again) queue.push(s)
+        if (!known && !again) queue.push(s.again ? { ...s, helper: s.again } : s) // In other words the second time.
         if (known && !again) knew.push(s.word)
         else if (!known && !again) notYet.push(s.word)
       }
@@ -2512,6 +2594,7 @@ function route() {
   else if (p === '/speaking') return speaking()
   else if (['/tell', '/told', '/topics', '/life', '/asking'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
+  else if (p === '/smalltalk') return smallNotes()
   else if (p === '/partner') return partner()
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
@@ -2559,7 +2642,7 @@ history.scrollRestoration = 'manual'
 const saved = store.get(SAVED), loaded = (async () => {
   const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
   let full = false
-  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } })
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json))
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()

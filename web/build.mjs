@@ -79,7 +79,7 @@ for (const p of new Set(['stories', 'talks', ...Object.keys(drawn), ...told.map(
 const leaves = readdirSync(join(ASSETS, 'books')).sort(), BOOKS = `/a/books-${sha(Buffer.concat(leaves.map(f => readFileSync(join(ASSETS, 'books', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, BOOKS)); for (const f of leaves) copyFileSync(join(ASSETS, 'books', f), join(OUT, BOOKS, f))
 for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`), join(OUT, `audio/book-${c.id}.ogg`))
-// The 48 pictures of the Everyday situations strips (#198).
+// The pictures of the Everyday situations strips (#198).
 const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
 // Optional watercolor scene illustrations pilot (lazy-loaded, excluded from firstFiles).
@@ -124,6 +124,7 @@ for (const [p, name] of [['speaking', 'Speaking'], ['ear', 'By ear'], ['together
 page('books.html', '/books', 'Picture books · Guftagu', 'Picture books read aloud in Hindi and Urdu, for beginners.', 'Picture books'); page('strips.html', '/strips', 'Everyday scenes · Guftagu', 'Four-panel picture situations in everyday Hindi and Urdu.', 'Everyday scenes')
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')
+page('smalltalk.html', '/smalltalk', 'What you\'ve learned about people · Guftagu', 'Your own notes from talking to people, stored only in this browser.', 'What you\'ve learned about people')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
 for (const [p, title, about] of [['tell', 'Tell me about your day', 'Talk for a minute or two in Hindi or Urdu, listen back, and say one thing better. The recording stays in your browser.'], ['told', 'Recordings of you', 'What you have told in Hindi and Urdu, kept only in this browser.'], ['topics', 'Things to talk about', 'Tell the same story three times in Hindi or Urdu, and hear it get easier.'],
   ['life', 'Three stories from your life', 'Three stories to tell now and again every three months, to hear how far you have come.'], ['asking', 'Ask someone about their life', 'Questions that open up a life story in Hindi or Urdu, and the way through the answer, one step at a time.']]) page(`${p}.html`, `/${p}`, `${title} · Guftagu`, about, title)

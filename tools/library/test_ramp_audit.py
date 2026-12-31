@@ -51,8 +51,8 @@ def test_subphase_and_mode_matrices():
     assert data['by_subphase']['1A']['structured_input'] == 5
     assert data['by_subphase']['1B']['structured_input'] == 20
     assert data['by_subphase']['2A']['structured_input'] == 2
-    assert data['by_subphase']['2A']['strips'] == 12
-    assert data['by_subphase']['2A']['strips_solo'] == 12
+    assert data['by_subphase']['2A']['strips'] == 57
+    assert data['by_subphase']['2A']['strips_solo'] == 57
     assert data['summary']['rounds_count'] == 61
     assert data['summary']['video_guides_count'] == 0
 
@@ -73,7 +73,7 @@ def test_all_28_archetypes_accounted_for():
     assert by_id['dirty_dozen']['item_count'] == 102
     assert by_id['tpr_listen_do']['status'] == 'built'
     assert by_id['tpr_listen_do']['item_count'] == 38
-    assert by_id['pragmatic_strips']['item_count'] == 24
+    assert by_id['pragmatic_strips']['item_count'] == 114
     assert by_id['power_tools_rescue']['status'] == 'built'
     assert by_id['procedural_routines']['status'] == 'built'
     assert by_id['phonemic_acuity']['status'] == 'built'
@@ -177,7 +177,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 394
+    assert md['entries'] == 439
     assert md['stories_total'] == 47
     assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']

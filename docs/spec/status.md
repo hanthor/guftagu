@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 12 | 8 | 7 |
-| [Phase 2](phase-2.md) | 7 | 6 | 1 |
+| [Phase 1](phase-1.md) | 14 | 6 | 7 |
+| [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **46** | **42** | **18** |
+| **All** | **49** | **40** | **17** |
 
 ## What can start now
 
@@ -19,18 +19,17 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
-1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
 1. [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) (1 waits for it)
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
+1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
+1. [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary)
 
 ### Writing and drawing
 
-1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
@@ -38,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
 1. [P5-10 Reading a lot, alone](phase-5.md#p5-10--reading-a-lot-alone)
+1. [P6-06 Making room in the week](phase-6.md#p6-06--making-room-in-the-week)
 
 ### Speakers, reviewers and learners
 
@@ -60,7 +60,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 27 | 22 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
-| [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
+| [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 57 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 8 | 16 |
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 216 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
@@ -83,14 +83,12 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
-| [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
 | [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
 | [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
 | [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) | partial | code | Naming a picture works with a helper; there is no ladder, and no link to words met last time. |
 | [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it) | missing | code | All of it. |
-| [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures) | partial | content | 12 of 57 situations. |
 | [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about) | partial | content | Eight scenes, most with little in them. |
 | [P1-21 Asking questions](phase-1.md#p1-21--asking-questions) | partial | code | Eight questions to understand, none to ask. |
 | [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather) | missing | code | All of it. |
@@ -98,7 +96,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling) | partial | code | A price-comparing game exists; no money, and no swapping of parts. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |

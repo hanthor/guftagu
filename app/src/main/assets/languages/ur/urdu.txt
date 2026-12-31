@@ -2487,6 +2487,56 @@ When the power goes out | بجلی جانے پر | बिजली जाने 
 Caught in the rain | بارش میں پھنسنا | बारिश में फँसना
 The wrong order | غلط آرڈر | ग़लत ऑर्डर
 Saying goodbye | الوداع کہنا | अलविदा कहना
+Late for work | دفتر میں دیر ہو گئی | दफ़्तर में देर हो गई
+Giving up a seat | بس میں جگہ دینا | बस में जगह देना
+A wrong number | غلط نمبر | ग़लत नंबर
+Locked out | چابی اندر رہ گئی | चाबी अंदर रह गई
+Buying a train ticket | ٹرین کا ٹکٹ لینا | ट्रेन का टिकट लेना
+Which platform? | گاڑی کہاں سے جائے گی؟ | गाड़ी कहाँ से जाएगी?
+At the tailor's | درزی کی دکان پر | दर्ज़ी की दुकान पर
+At the barber's | نائی کی دکان پر | नाई की दुकान पर
+The gas runs out | گیس ختم ہو گئی | गैस ख़त्म हो गई
+Water from above | اوپر سے پانی گرا | ऊपर से पानी गिरा
+The exam | امتحان | इम्तिहान
+At a wedding | شادی میں | शादी में
+Have some more | تھوڑا اور لیجیے | थोड़ा और लीजिए
+A birthday surprise | سالگرہ | सालगिरह
+A new baby | گھر میں بچی آئی | घर में बच्ची आई
+Visiting a sick friend | بیمار دوست سے ملنا | बीमार दोस्त से मिलना
+The wrong slippers | چپلیں بدل گئیں | चप्पलें बदल गईं
+A wet floor | گیلا فرش | गीला फ़र्श
+A heavy load | بھاری سامان | भारी सामान
+Who will pay? | پیسے کون دے گا؟ | पैसे कौन देगा?
+Afraid of a dog | کتے سے ڈر | कुत्ते से डर
+Too loud at night | رات کو شور | रात को शोर
+Pushing in | لائن میں آگے گھسنا | लाइन में आगे घुसना
+No change | چھٹے نہیں ہیں | छुट्टे नहीं हैं
+The broken phone | فون ٹوٹ گیا | फ़ोन टूट गया
+Can I borrow a pen? | قلم مانگنا | क़लम माँगना
+The dropped purse | گرا ہوا بٹوا | गिरा हुआ बटुआ
+A flat tyre | سائیکل کا پنکچر | साइकिल का पंक्चर
+Too spicy! | بہت مرچ ہے! | बहुत मिर्च है!
+Something is missing | نمک کم ہے | नमक कम है
+Would you take our picture? | ہماری تصویر کھینچ دیں گے؟ | हमारी तस्वीर खींच देंगे?
+Meet my friend | میری سہیلی سے ملو | मेरी सहेली से मिलो
+After many years | برسوں بعد ملے | बरसों बाद मिले
+It's so hot | بہت گرمی ہے | बहुत गर्मी है
+Time to get up | اٹھو، صبح ہو گئی | उठो, सुबह हो गई
+Forgotten homework | کاپی گھر پر رہ گئی | कॉपी घर पर रह गई
+Rain on the washing | کپڑے باہر ہیں اور بارش | कपड़े बाहर हैं और बारिश
+A parcel for next door | پڑوسی کا پارسل | पड़ोसी का पार्सल
+What a lovely kurta | کتنا اچھا کرتا! | कितना अच्छा कुर्ता!
+It's mine! | یہ میرا ہے! | यह मेरा है!
+First day at school | اسکول کا پہلا دن | स्कूल का पहला दिन
+A bedtime story | سونے سے پہلے کہانی | सोने से पहले कहानी
+Can you hear me? | آواز نہیں آ رہی | आवाज़ नहीं आ रही
+What would they say? | یہاں لوگ کیا کہیں گے؟ | यहाँ लोग क्या कहेंगे?
+Look at the picture and say it aloud. Then compare. | تصویر دیکھ کر زور سے بولیے۔ پھر ملا کر دیکھیے۔ | तस्वीर देखकर ज़ोर से बोलिए। फिर मिलाकर देखिए।
+Tell it as a story | اسے کہانی کی طرح سنائیے | इसे कहानी की तरह सुनाइए
+Look at the four pictures and tell what happened, in your own words. | چاروں تصویریں دیکھیے اور اپنے لفظوں میں بتائیے کہ کیا ہوا۔ | चारों तस्वीरें देखिए और अपने लफ़्ज़ों में बताइए कि क्या हुआ।
+Hear it told | کہانی سنیے | कहानी सुनिए
+You've done this one. Go straight to: | یہ ہو چکا ہے۔ سیدھے یہاں جائیے: | यह हो चुका है। सीधे यहाँ जाइए:
+Show all of them | سب دکھائیں | सब दिखाएँ
 
 # Nurturer pairing and personal recordings
 I'm helping someone learn | میں کسی کو سیکھنے میں مدد کر رہا ہوں | मैं किसी को सीखने में मदद कर रहा हूँ
@@ -4345,6 +4395,17 @@ Here they are in the order they came up. Tap a picture to hear its word again. |
 These recordings aren't on this phone any more. | یہ ریکارڈنگ اب اس فون پر نہیں ہیں۔ | ये रिकॉर्डिंग अब इस फ़ोन पर नहीं हैं।
 Delete these recordings | یہ ریکارڈنگ مٹائیے | ये रिकॉर्डिंग मिटाइए
 They will be removed from this phone. | یہ اس فون سے ہٹا دی جائیں گی۔ | ये इस फ़ोन से हटा दी जाएँगी।
+
+# small talk to open a meeting
+What did you learn about them? | آپ کو ان کے بارے میں کیا پتا چلا؟ | आपको उनके बारे में क्या पता चला?
+A few words | دو چار لفظ | दो-चार शब्द
+Draw it | تصویر بنائیے | तस्वीर बनाइए
+You'll be asked about it another day. It stays on this device only, and out of every backup. | کسی اور دن آپ سے اس کے بارے میں پوچھا جائے گا۔ یہ صرف اسی ڈیوائس پر رہتا ہے، کسی بیک اپ میں نہیں جاتا۔ | किसी और दिन आपसे इसके बारे में पूछा जाएगा। यह सिर्फ़ इसी डिवाइस पर रहता है, किसी बैकअप में नहीं जाता।
+What you've learned about people | لوگوں کے بارے میں آپ کو کیا پتا چلا | लोगों के बारे में आपको क्या पता चला
+Notes so far: %d | اب تک کے نوٹ: %d | अब तक के नोट: %d
+These notes stay on this device only, and out of every backup. | یہ نوٹ صرف اسی ڈیوائس پر رہتے ہیں، کسی بیک اپ میں نہیں جاتے۔ | ये नोट सिर्फ़ इसी डिवाइस पर रहते हैं, किसी बैकअप में नहीं जाते।
+No notes yet. Each meeting with a helper opens with a question. | ابھی کوئی نوٹ نہیں۔ مددگار کے ساتھ ہر ملاقات ایک سوال سے شروع ہوتی ہے۔ | अभी कोई नोट नहीं। मददगार के साथ हर मुलाक़ात एक सवाल से शुरू होती है।
+Tap again to remove it | ہٹانے کے لیے پھر دبائیے | हटाने के लिए फिर दबाइए
 
 # a picture story told in the past
 A picture story, told in the past | تصویروں کی کہانی، شروع سے آخر تک | तस्वीरों की कहानी, शुरू से आख़िर तक

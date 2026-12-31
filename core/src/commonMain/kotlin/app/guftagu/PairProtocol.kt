@@ -156,6 +156,13 @@ object PairProtocol {
             val marks: String,
         ) : ControlFrame()
 
+        /** The small talk that opens the session: the id of a question of [SmallTalk], for the first time or [again]. Blank once it's over. What was answered never leaves the learner's phone. */
+        data class SmallAsk(
+            val sessionId: String,
+            val ask: String,
+            val again: Boolean = false,
+        ) : ControlFrame()
+
         data class PanelRecording(
             val sessionId: String,
             val stepId: String,
@@ -296,6 +303,12 @@ object PairProtocol {
             put("sessionId", frame.sessionId)
             put("marks", frame.marks)
         }
+        is ControlFrame.SmallAsk -> buildJsonObject {
+            put("type", "SMALL_ASK")
+            put("sessionId", frame.sessionId)
+            put("ask", frame.ask)
+            put("again", frame.again)
+        }
         is ControlFrame.PanelRecording -> buildJsonObject {
             put("type", "PANEL_RECORDING")
             put("sessionId", frame.sessionId)
@@ -424,6 +437,11 @@ object PairProtocol {
             "WORD_MARKS" -> ControlFrame.WordMarks(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 marks = o["marks"]?.jsonPrimitive?.content.orEmpty(),
+            )
+            "SMALL_ASK" -> ControlFrame.SmallAsk(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                ask = o["ask"]?.jsonPrimitive?.content.orEmpty(),
+                again = o["again"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
             "PANEL_RECORDING" -> ControlFrame.PanelRecording(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
