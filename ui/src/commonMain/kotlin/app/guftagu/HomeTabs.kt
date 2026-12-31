@@ -402,8 +402,10 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
-            val offer = if (env.phone.reminds.containsAll(listOf(Nudge.PHRASE, Nudge.MESSAGE))) "A daily nudge, phrase cards and lines to answer, right in your notifications."
-                else "A daily nudge, an evening word for your run of days and a summary of the week."
+            val kinds = env.phone.reminds
+            val offer = if (Nudge.PHRASE !in kinds) "A daily nudge, an evening word for your run of days and a summary of the week."
+                else if (Nudge.MESSAGE in kinds) "A daily nudge, phrase cards and lines to answer, right in your notifications."
+                else "A daily nudge, phrase cards, an evening word for your run of days and a summary of the week."
             Text(tr(offer), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button({ open("nudges") }) { Text(tr("Choose reminders")) }

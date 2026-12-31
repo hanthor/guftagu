@@ -125,19 +125,41 @@ class NavigationTest {
 
     @Test fun `the offer and the settings promise only what the phone sends`() {
         welcomed(); store.finish("story:khat")
-        for (kinds in listOf(Nudge.entries.toSet(), Nudge.ON_IPHONE)) runComposeUiTest {
+        assertTrue(Nudge.PHRASE in Nudge.ON_IPHONE); assertFalse(Nudge.MESSAGE in Nudge.ON_IPHONE)
+        for (kinds in listOf(Nudge.entries.toSet(), Nudge.ON_IPHONE, Nudge.ON_IPHONE - Nudge.PHRASE)) runComposeUiTest {
             store.update { it.copy(nudges = Nudges()) }
             show(nudges = { Text("The reminders") }, phone = FakePhone(kinds))
-            val all = Nudge.PHRASE in kinds
-            assertEquals(all, has("phrase cards and lines to answer"))
-            assertEquals(!all, has("an evening word for your run of days"))
+            val cards = Nudge.PHRASE in kinds
+            val lines = Nudge.MESSAGE in kinds
+            assertEquals(lines, has("phrase cards and lines to answer"))
+            assertEquals(cards && !lines, has("A daily nudge, phrase cards, an evening word for your run of days"))
+            assertEquals(!cards, has("A daily nudge, an evening word for your run of days"))
             // A backup from another phone may have on what this one doesn't send.
-            store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }
-            tab("You"); assertTrue(has("Reminders")); assertEquals(all, has("On")); assertEquals(!all, has("Off"))
+            store.update { it.copy(nudges = Nudges(message = true)) }
+            tab("You"); assertTrue(has("Reminders")); assertEquals(lines, has("On")); assertEquals(!lines, has("Off"))
+            store.update { it.copy(nudges = Nudges(phrases = 2)) }
+            assertEquals(cards, has("On")); assertEquals(!cards, has("Off"))
             // The weekly summary alone is a reminder too.
             store.update { it.copy(nudges = Nudges(weekly = true)) }
             assertTrue(has("On")); assertFalse(has("Off"))
         }
+    }
+
+    @Test fun `phrase cards are chosen on the iPhone's reminders page`() = runComposeUiTest {
+        var changes = 0
+        welcomed()
+        show(nudges = { RemindersPage(it, Allowed.GRANTED, { changes++ }, {}) }, phone = FakePhone(Nudge.ON_IPHONE))
+        tab("You"); tap("Reminders")
+        assertTrue(has("Phrase cards")); assertFalse(has("Times a day"))
+        fun press(node: SemanticsNodeInteraction) { node.performScrollTo().performClick(); waitForIdle() }
+        // The daily reminder's switch comes first. It is off, so the first stepper on the page is that of the cards.
+        val cards = { onAllNodes(isToggleable())[1] }
+        press(cards()); assertEquals(2, store.settings.nudges.phrases); assertTrue(has("Times a day")); assertEquals(1, changes)
+        repeat(5) { press(onAllNodesWithContentDescription("More").onFirst()) }
+        assertEquals(6, store.settings.nudges.phrases)
+        repeat(6) { press(onAllNodesWithContentDescription("Less").onFirst()) }
+        assertEquals(1, store.settings.nudges.phrases)
+        press(cards()); assertEquals(0, store.settings.nudges.phrases); assertFalse(has("Times a day"))
     }
 
     @Test fun `it holds up with large text, light and dark`() = listOf(false, true).forEach { dark -> runComposeUiTest {

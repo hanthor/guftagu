@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /**
- * The iPhone's page for reminders, as Android's, with the kinds the app can plan: the daily reminder, the evening word and the weekly summary.
+ * The iPhone's page for reminders, as Android's, with the kinds the app can plan: the daily reminder, phrase cards, the evening word and the weekly summary.
  * [allowed] is what the phone lets the app do; if it was refused, the page says how to turn them on, with [openSettings]. [changed] hears of each choice.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
     // What a backup from another phone has on beyond these is kept, but counts for nothing here.
     val n = s.settings.nudges.only(Nudge.ON_IPHONE)
     fun set(f: (Nudges) -> Nudges) {
-        // Phrase cards and lines to answer can't be chosen here, and stay as they are.
+        // Lines to answer can't be chosen here, and stay as they are.
         s.update { it.copy(nudges = f(it.nudges).copy(offered = true)) }
         changed()
     }
@@ -41,6 +41,9 @@ import androidx.compose.ui.unit.dp
         if (!n.any) Primary("Turn on the usual set") { set { it.withUsual(Nudge.ON_IPHONE) } }
         Kind("Daily reminder", "A nudge to practise, at the time you choose.", n.practice >= 0, { on -> set { it.copy(practice = if (on) 18 * 60 else -1) } }) {
             Stepper("Time", time(n.practice), { set { it.copy(practice = (it.practice + 1440 - 30) % 1440) } }, { set { it.copy(practice = (it.practice + 30) % 1440) } })
+        }
+        Kind("Phrase cards", "Cards you're due to review. See the meaning and mark them without opening the app.", n.phrases > 0, { on -> set { it.copy(phrases = if (on) 2 else 0) } }) {
+            Stepper("Times a day", "${n.phrases}", { set { it.copy(phrases = maxOf(1, it.phrases - 1)) } }, { set { it.copy(phrases = minOf(6, it.phrases + 1)) } })
         }
         Kind("Keep the run going", "An evening word when a run of days is about to end.", n.streak, { on -> set { it.copy(streak = on) } })
         Kind("Weekly summary", "How the week went, on Sunday evening.", n.weekly, { on -> set { it.copy(weekly = on) } })

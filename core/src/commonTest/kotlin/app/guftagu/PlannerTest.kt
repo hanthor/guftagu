@@ -30,7 +30,7 @@ class PlannerTest {
 
     @Test fun theUsualSetLeavesWhatThePhoneDoesNotSend() {
         val restored = Nudges(phrases = 4, message = true, days = setOf(2), from = 10, to = 19)
-        assertEquals(restored.copy(practice = 18 * 60, streak = true, weekly = true, offered = true), restored.withUsual(Nudge.ON_IPHONE))
+        assertEquals(restored.copy(practice = 18 * 60, streak = true, phrases = 2, weekly = true, offered = true), restored.withUsual(Nudge.ON_IPHONE))
         assertEquals(Nudges.ON.copy(days = setOf(2), from = 10, to = 19), restored.withUsual(Nudge.entries.toSet()))
     }
 
