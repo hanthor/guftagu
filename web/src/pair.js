@@ -109,7 +109,8 @@ export default function pairing(kit) {
       going.delete(s.id); if (!signal.aborted) drawStories()
     }
     async function look() {
-      try { studio ??= await kit.studio(); rows = (await studio.listStories()).filter(s => s.blob && !s.about && SAFE.test(s.id)) } catch { rows = [] }
+      // Not what was recorded for one activity, such as a talk about somebody's story: that never leaves this browser.
+      try { studio ??= await kit.studio(); rows = (await studio.listStories()).filter(s => s.blob && !s.apart && SAFE.test(s.id)) } catch { rows = [] }
       if (!signal.aborted) drawStories()
     }
     function drawStories() {

@@ -22,6 +22,10 @@ test('a story can be recorded on the pairing page before anyone is connected', a
   await p.tap1('Save'); await p.getByText('Give it a title first.').waitFor(); await p.getByPlaceholder('Story title').fill('Tea'); await p.tap1('Save')
   await p.locator('[data-id^=private_]', { hasText: 'Tea' }).waitFor(); assert.equal(await p.getByRole('button', { name: /^Send/ }).count(), 0)
   await p.shot('pair-phone', true); await p.setViewportSize(SMALL.viewport); await large(p); await fits(p, 'pairing with large text')
+  // The same recording, had it been a talk about somebody's story, which the privacy policy says never leaves the browser.
+  await p.evaluate(() => new Promise((ok, no) => { const open = indexedDB.open('guftagu-private-studio'); open.onerror = no; open.onsuccess = () => {
+    const t = open.result.transaction('stories', 'readwrite'), s = t.objectStore('stories'), all = s.getAll(); all.onsuccess = () => all.result.forEach(r => s.put({ ...r, apart: 'talk' })); t.oncomplete = () => { open.result.close(); ok() } } }))
+  await p.reload(); await p.getByText('No stories saved here yet.').waitFor(); assert.equal(await p.locator('[data-id^=private_]').count(), 0)
 })
 
 test('a helper who comes straight to the page can have it in Hindi or Urdu, with no English', async t => {
