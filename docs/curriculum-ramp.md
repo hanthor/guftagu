@@ -237,7 +237,7 @@ Small curated files should carry an explicit phase tag (and optional `register: 
 | `Together` (`Together.kt`) | Zero-beginner (`none`) + Stage 1A/1B (meet, point, do, hello) → **Phase 1**; Stage 2 (name, picture scenes) → **Phase 1–2**; Stage 3 (wordless book/tale stories) → **Phase 2**; Stage 4 (helper's life stories, backlog) → **Phase 4** | Matches GPA Phases 1–4 directly; helper script follows `spectrum` |
 | `make.txt` | `chai` → **Phase 2** (future routines tagged 2–3, `0..4`) | Procedural action-and-speech routine (GPA 2) |
 | `dialogues.txt` | `makaan`, `bazaar`, `train`, `doctor` → **Phase 3** (`0..4`); `mehmaan` (`2..4`), `dost` (`1..4`), `rukhsat` (`2..4`) → **Phase 4** | Everyday errands vs. *tehzeeb*, *tum* intimacy, and three-round farewells |
-| `real.txt` | `form` (`ne`, `need`, `can`, `do`, `used`, `if`) → **Phase 3** (`0..4`); `talk` (`greet`, `on`, `again`, `wait`, `no`, `end`) → **Phase 3–4** (`1..4`); `say` (6 proverbs) → **Phase 4–5** (`2..4`) | Grammar flooding (GPA 3), discourse repair, cultural idioms |
+| `real.txt` | `form` (`ne`, `need`, `can`, `do`, `used`, `if`, `karke`, `waala`, `lagna`, `milna`, `jo`, `karwaana`) → **Phase 3** (`0..4`); `talk` (`greet`, `on`, `again`, `wait`, `no`, `end`) → **Phase 3–4** (`1..4`); `say` (6 proverbs) → **Phase 4–5** (`2..4`) | Grammar flooding (GPA 3), discourse repair, cultural idioms |
 | `topics.txt` | Concrete personal (`0`, `2`, `6`, `10`, `11`) → **Phase 3** (`0..4`); reflective/abstract/persuasive (`1`, `3`, `4`, `5`, `7`, `8`, `9`) → **Phase 4–5** (`0..4`) | Concrete narration vs. counterfactuals, explanation, and debate |
 | `shows.txt` | `sarangi`, `ibtedai` → **Phase 3**; `qissa`, `taxi`, `hyderabadi`, `qalai` → **Phase 4**; `storyjam`, `karachi`, `jyoti`, `nawab`, `urdunama`, `duniya` → **Phase 5**; `humtv`, `vivechana`, `urdubagh`, `teacher`, `lyricist`, `shabana` → **Phase 6** *(with `register`: `duniya`/`vivechana`/`jyoti` `0..2`, `urdunama`/`urdubagh`/`nawab` `3..4`, rest `0..4`/`1..4`)* | Length, dialect speed, register, and literacy density |
 | `agent/activities.json` | `sla_you_play_me`, `sla_half_the_facts` → **Phase 3**; `sla_say_it_better`, `sla_find_the_holes`, `sla_prepare_for_real` → **Phase 4**; `sla_talk_it_through`, `sla_real_call` → **Phase 5** | Rehearsal/info-gap → deep story/gap finding → massaging native speech |
@@ -445,7 +445,7 @@ All figures below were measured directly from `app/src/main/assets/languages/ur/
 4. **Phase 3–4 structural gaps:**
    - Create a varied prompt bank for `TELL` (Rule R7) covering odd moments, people, places, processes, and errands.
    - Build `Together` Stage 4 (the helper's own stories, per [`practise-with-someone.md`](practise-with-someone.md)).
-   - Add 4–6 more `Ten real lines` forms (e.g., *kar ke*, *wala*, *lagna*, *milna*, *hone laga*, passive/ability).
+   - *Done:* six more `Ten real lines` forms (*karke*, *waala*, *lagna*, *milna*, *jo*, *karwaana*).
    - Add checked recordings for the 4 units that currently have zero (`home`, `friends`, `language`, `farewell`) and native recordings for `welcome` and `friends`.
 5. **Phase 6:**
    - Build **"What do you need most?"** situation-priority card (`approaches.md:359`) so advanced learners can tilt Today toward the situations that matter most and go worst.
