@@ -1,5 +1,17 @@
 # Changes
 
+## 1.37
+
+- **Four tabs: Today, Library, Practise, You.** Each activity has one home (#243). Today goes in three steps: remember, take in, use it (#244). It brings ten minutes of new speech a day (#273), and real voices every day from level 2 (#256).
+- **Listening first.** You earn levels 2 and 3 by ear: twenty hours of listening, then a short check (#275). Levels 1 and 2 have 36 new graded stories (#276). *Keep listening* plays recordings at your level one after another (#271), and everything you have finished is on the listening shelf (#287).
+- **Hundreds of new pictures to learn from.** 34 packs with 363 things to point at (#289), twenty stories without words (#288), 57 everyday situations (#313), sixteen busy pictures to talk about (#312), and boards where you put things where the voice says (#299).
+- **Grammar by ear.** Listen-and-point sets for *want, can, must, because, if* and more (#295), for who does what to whom (#302), and for hello, thanks, sorry and the three ways to say *you* (#301). Colours, sizes, numbers to a hundred, prices and number bingo (#297). Six routines of commands to hear and do (#293).
+- **Tell more.** How a day goes, in six steps (#291), a life story, step by step (#292), and a picture story told in the past (#296). Keep lists of events, days, places and situations to draw on (#298), and let one story lead to ten more (#315). The app offers the forms you try and miss (#290).
+- **More to do with a helper.** Twelve role-plays for two people with one phone (#294). The helper plays you first (#310). Meetings open with small talk (#311), and helpers say whole sentences that change (#309). Tell your helper a story, and keep their own telling of it (#305). Hear how people ask, agree, say no, apologise and promise (#303).
+- **Know when to move up.** Before every level up to the sixth, a check by what you can do (#304).
+- **Tablets.** Picture activities use the whole width, and recordings and stories have a place of their own (#308).
+- **Releases now come by themselves,** once a day when the app has changed.
+
 ## 1.36
 
 - **Faster Library tab (#230):** cached reading-adjusted ranks on `Clip.need`/`ranks`, added O(1) `taleIds` cover lookup, replaced eager `Aim.known` prefix sets with memoized `hasKnownPrefix`, cached `Aim.load` and deduplicated `PhaseEngine.ability` inputs, cached `library`/`aim`/parsed SVG paths/`lastUpNext` on `Env`, added a 64-entry decoded-image `LruCache`, warmed `content.art` off-main, preserved tab state across switches, moved large-library `upNext` off-main, and grouped `Voices` themes in a single pass.

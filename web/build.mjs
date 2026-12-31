@@ -131,7 +131,8 @@ page('smalltalk.html', '/smalltalk', 'What you\'ve learned about people · Gufta
 page('meeting.html', '/meeting', 'Meet new people · Guftagu', 'Ideas for meeting people who speak Hindi or Urdu, for where you live, and something to say.', 'Meet new people')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
 for (const [p, title, about] of [['tell', 'Tell me about your day', 'Talk for a minute or two in Hindi or Urdu, listen back, and say one thing better. The recording stays in your browser.'], ['told', 'Recordings of you', 'What you have told in Hindi and Urdu, kept only in this browser.'], ['topics', 'Things to talk about', 'Tell the same story three times in Hindi or Urdu, and hear it get easier.'],
-  ['life', 'Three stories from your life', 'Three stories to tell now and again every three months, to hear how far you have come.'], ['asking', 'Ask someone about their life', 'Questions that open up a life story in Hindi or Urdu, and the way through the answer, one step at a time.']]) page(`${p}.html`, `/${p}`, `${title} · Guftagu`, about, title)
+  ['life', 'Three stories from your life', 'Three stories to tell now and again every three months, to hear how far you have come.'], ['asking', 'Ask someone about their life', 'Questions that open up a life story in Hindi or Urdu, and the way through the answer, one step at a time.'],
+  ['tales', 'Tell it to your helper', 'Tell someone a story in Hindi or Urdu, then hear them tell it their own way.'], ['events', 'How a day goes', 'Everyday things told step by step in Hindi or Urdu by someone who does them.'], ['lists', 'Lists to draw on', 'Events, days, places and situations to talk about together in Hindi and Urdu.']]) page(`${p}.html`, `/${p}`, `${title} · Guftagu`, about, title)
 page('recordings.html', '/recordings', 'Recordings and stories · Guftagu', 'Record someone you know or bring in a recording. It is stored only in this browser.', 'Recordings and stories')
 page('studio.html', '/studio', 'Private recording studio · Guftagu', 'Record or import private stories with short word clips, stored only in this browser.', 'Private recording studio')
 page('sketches.html', '/sketches', 'Sketch a life story · Guftagu', 'Draw scenes, story frames, or a quick map while recording a personal story, stored only in this browser.', 'Sketch a life story')
@@ -170,6 +171,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...said(src('own.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...said(src('own.js')), ...said(src('helper.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)

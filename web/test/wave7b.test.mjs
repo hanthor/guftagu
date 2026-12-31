@@ -14,7 +14,7 @@ test('interviews lazy-loads guides, marks morning_routine finished with note, an
   await p.goto(U + '/interviews')
   await p.locator('h1', { hasText: 'Interviews & walk-of-life tours' }).waitFor()
   await p.locator('a[data-interview-id]').first().waitFor()
-  assert.equal(await p.locator('a[data-interview-id]').count(), 50, 'every guide loaded, everyday events included')
+  assert.equal(await p.locator('a[data-interview-id]').count(), 64, 'every guide loaded, everyday events included')
   assert.ok(fetched.some(u => /interviews-/.test(u)), 'interviews.txt lazy-loaded')
 
   await p.locator('a[data-interview-id="morning_routine"]').click()
@@ -30,6 +30,17 @@ test('interviews lazy-loads guides, marks morning_routine finished with note, an
   await doneCard.getByText("You've done this yourself").waitFor()
   await p.reload()
   await p.locator('a[data-interview-id="morning_routine"]').getByText('Finished').waitFor()
+})
+
+test("a day in someone's work goes from the whole day to its parts", async t => {
+  const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Getting by/, [/Hindi letters/])
+  await p.goto(U + '/interviews')
+  await p.locator('h2', { hasText: "A day in someone's work" }).waitFor()
+  await p.locator('a[data-interview-id="work_nurse"]').click()
+  await p.locator('h2', { hasText: 'Before you begin' }).waitFor()
+  assert.deepEqual(await p.locator('h2[data-ask]').evaluateAll(l => l.map(e => e.dataset.ask)), ['wide', 'part', 'day', 'round', 'memory'])
+  await p.getByRole('button', { name: 'Mark finished' }).click()
+  await p.locator('a[data-interview-id="work_nurse"]').getByText('Finished').waitFor()
 })
 
 test('sprints rates domain, tracks Stage A/B, finishes sprint, logs check-in, persists, and fits small screen', async t => {
@@ -86,6 +97,9 @@ test('interviews and sprints have zero Latin text in Hindi-only No English mode'
   await p.waitForURL('**/interview/morning_routine')
   await p.locator('h2').first().waitFor()
   assert.deepEqual(await latin(p), [], 'interview detail has no Latin')
+  await p.goto(U + '/interview/work_nurse')
+  await p.locator('h2[data-ask]').first().waitFor()
+  assert.deepEqual(await latin(p), [], 'a day of work has no Latin')
 
   await p.goto(U + '/sprints')
   await p.locator('section[data-domain-id]').first().waitFor()

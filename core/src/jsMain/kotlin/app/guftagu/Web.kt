@@ -151,7 +151,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             "line" to g.line.data(),
             "done" to ("interview:${g.id}" in store.finished),
             "questions" to g.questions.data { it.data() },
-            "probes" to (if (g.area == null) g.probes else Events.BETWEEN).data { it.data() },
+            "asks" to g.byAsk.data { (ask, lines) -> json("id" to ask.wire, "label" to ask.label, "sub" to ask.sub, "lines" to lines.data { it.data() }) },
+            "before" to g.before.data { it.data() },
+            "probes" to g.after.data { it.data() },
             "area" to (g.area?.wire ?: ""),
             "lived" to store.event(id).lived,
         )

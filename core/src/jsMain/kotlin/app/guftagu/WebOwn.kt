@@ -23,6 +23,8 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private class Held(val id: String, val title: String, val speaker: String, val seconds: Float, val made: Double, /** Recorded for one activity, so not one to choose for another. */ val apart: Boolean)
     private var held = emptyMap<String, Held>()
     private val has = { id: String -> id in held }
+    /** The same for the rules that go by stories. They only ask which there are. */
+    private val stories get() = held.values.map { PrivateStory(it.id, it.title, it.speaker, StorySource.IMPORT, "", seconds = it.seconds, segments = emptyList()) }
     /** Says which recordings are here now, as {id, title, speaker, seconds, createdAt, apart}. Call it before asking about a story, and after recording or deleting one. */
     fun holds(rows: Array<dynamic>) {
         held = rows.map { r -> Held(r.id as String, (r.title ?: "") as String, (r.speaker ?: "") as String, ((r.seconds ?: 0.0) as Double).toFloat(), (r.createdAt ?: 0.0) as Double, r.apart == true) }.associateBy { it.id }
@@ -31,6 +33,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
 
     // ---- Telling something oneself.
     private fun asked(id: String?): Prompt? = content.prompts.find { it.id == id } ?: Life.STORIES.find { it.id == id } ?: Telling.PROMPTS.find { it.id == id }
+        ?: Events.of(id.orEmpty())?.let { e -> Lists.guide(e, store, content) }?.let(Events::prompt) ?: Tales.asked(id.orEmpty(), store, content)
     private fun about(t: Telling): Line = you((asked(t.round)?.line) ?: (content.topics.getOrNull(t.topic) ?: Telling.DAY).line)
     private fun whenSaid(t: Telling) = store.day().let { today -> (if (today - t.day in 1..6) tr(WEEK[((t.day + 3) % 7).toInt()]) else ago(t.day)) + " · " + clock(t.seconds) }
     private fun short(t: Telling): dynamic = json("id" to t.id, "day" to t.day.toDouble(), "seconds" to t.seconds, "file" to t.file, "gist" to gist(about(t)), "when" to whenSaid(t), "again" to (t.first > 0))
@@ -85,7 +88,9 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun report(id: Int, lens: String): String { val t = store.told[id] ?: return ""
         return Report.of(t, about(t), set, store.kept.values, say, Report.FeedbackLens.entries.find { it.wire == lens } ?: Report.lensFor(t.day, set, t.text)) }
     /** Something told on an earlier day that is worth telling again now, or null. */
-    fun due(): dynamic = (Telling.again(store.told.values, store.day()))?.let { json("id" to it.id, "gist" to gist(about(it))) }
+    fun due(): dynamic = (Telling.again(store.told.values, store.day()))?.let { json("id" to it.id, "gist" to if (it.round.isEmpty() || asked(it.round) != null) gist(about(it)) else "") }
+    /** What was told about, by the ids of the questions, for the page to know which texts it needs here. */
+    fun rounds(): Array<String> = store.told.values.map { it.round }.distinct().toTypedArray()
 
     // ---- Things to talk about.
     fun topics(): Array<Any?> = content.topics.mapIndexed { i, t -> json("n" to i, "gist" to gist(t.line), "ro" to if (set.urduOnly) "" else t.line.ro, "done" to ("topic:$i" in store.finished), "pic" to Art.of("topic:$i")) }.toTypedArray()
@@ -120,7 +125,8 @@ class WebOwn internal constructor(private val store: Store, private val content:
     // ---- One story from somebody's life, a step at a time.
     private fun question(t: LifeTalk) = opener(t.ask) ?: Asking.OPENERS.first().second
     fun begin(ask: String) = store.beginLife(ask).id
-    private fun Moment.data(): dynamic = json("n" to n, "at" to at, "placed" to placed, "clock" to if (placed) clock(at) else "", "from" to (at - LifeTalk.BEFORE).coerceAtLeast(0f), "to" to at + LifeTalk.AFTER, "note" to note, "done" to done, "story" to story)
+    /** A place in a later recording, which a backup from a phone may hold, is shown as a note alone: these pages play the first one. */
+    private fun Moment.data(): dynamic = json("n" to n, "at" to at, "placed" to (placed && from.isEmpty()), "clock" to if (placed && from.isEmpty()) clock(at) else "", "from" to (at - LifeTalk.BEFORE).coerceAtLeast(0f), "to" to at + LifeTalk.AFTER, "note" to note, "done" to done, "story" to story)
     /** The recordings to choose from: the latest, less what this or another story, event or tale already uses. */
     private fun free(): List<Held> {
         val used = store.lives.values.flatMap { it.recordings }.toSet() + store.events.values.map { it.story } + store.tales.values.flatMap { t -> t.parts.map { it.story } }
@@ -129,7 +135,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun story(id: Int): dynamic {
         val kept = store.lives[id] ?: return null; val t = kept.copy(step = kept.at(has)); val picked = t.picked; val line = question(t)
         return json("id" to t.id, "step" to t.step.name, "title" to tr(t.step.title), "n" to t.step.ordinal + 1, "of" to LifeStep.WAY.size, "done" to t.done, "ready" to t.ready(has), "far" to t.far, "line" to line.data(), "gist" to gist(line), "sum" to t.sum,
-            "story" to (held[t.story]?.data()), "elsewhere" to (t.story == LifeTalk.ELSEWHERE), "unclear" to t.unclear.data { it.data() }, "more" to t.more.data { it.data() }, "left" to t.leftToAsk.data { it.data() }, "leftUnclear" to t.leftUnclear,
+            "story" to (held[t.story]?.data()), "elsewhere" to (t.story == LifeTalk.ELSEWHERE), "unclear" to t.unclear("").data { it.data() }, "more" to t.more("").data { it.data() }, "left" to t.leftToAsk.data { it.data() }, "leftUnclear" to t.leftUnclear,
             "pick" to t.pick, "picked" to picked?.data(), "answer" to picked?.let { held[it.story]?.data() }, "answerElsewhere" to (picked?.story == LifeTalk.ELSEWHERE),
             // What the next recording will be called.
             "name" to ((picked?.note?.trim()?.takeIf { t.step == LifeStep.MORE && it.isNotEmpty() } ?: gist(if (t.step == LifeStep.MORE) Asking.MENTIONED.first() else line)).take(80)),
@@ -155,6 +161,83 @@ class WebOwn internal constructor(private val store: Store, private val content:
     private fun spotted(id: Int, more: Boolean, n: Int, f: (Moment) -> Moment) = live(id) { t -> (if (more) t.more else t.unclear).find { it.n == n }?.let(f)?.let { if (more) t.changeMore(it) else t.changeUnclear(it) } ?: t }
     fun unspot(id: Int, more: Boolean, n: Int) = live(id) { if (more) it.dropMore(n) else it.dropUnclear(n) }
     fun unlive(id: Int) = store.unlive(id)
+
+    /** What a recording is called: a line in the script the learner reads. */
+    private fun name(l: Line) = you(l).let { if (set.showUr && !set.hindiFirst) it.ur else it.hi.ifEmpty { it.ur } }
+
+    // ---- Telling a helper something at length, a part at a time.
+    private fun titled(t: Tale) = Tales.story(t, content)?.let { tr(it.title) } ?: Tales.title(t, content)?.let(::gist) ?: tr(t.kind.label)
+    private fun row(t: Tale): dynamic {
+        val next = Tales.next(t, stories); val stopped = if (t.stopped.isNotEmpty()) tr("It stopped at: %s", t.stopped) else ""
+        return json("id" to t.id, "name" to titled(t), "done" to Tales.done(t, stories), "sub" to (if (t.kind.more && t.parts.size > 1) tr("Part %d", t.parts.size) + " · " else "") +
+            if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(next.label)) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done"))
+    }
+    fun tales(): dynamic { val all = store.tales.values; return json("going" to Tales.open(all, stories).take(3).data { row(it) },
+        "kinds" to TaleKind.entries.data { k -> val n = all.count { it.kind == k }; json("id" to k.wire, "label" to tr(k.label), "sub" to if (n > 0) tr("Told so far: %d", n) else tr(k.sub), "pic" to k.picture) }) }
+    fun taleKind(id: String): dynamic = TaleKind.entries.find { it.wire == id }?.let { k ->
+        json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Tales.LETTERS, "all" to store.tales.values.filter { it.kind == k }.sortedByDescending { it.at }.data { row(it) },
+            "heard" to (if (k == TaleKind.BACK) Tales.heard(content, store).take(6) else emptyList()).data { (about, st) -> json("about" to about, "name" to tr(st.title)) }, "ideas" to Tales.IDEAS.getValue(k).data { (about, l) -> json("about" to about, "name" to gist(l)) })
+    }
+    /** Begins something to tell, in the pair's own words or about something from the app. Gives its id, or "" if there was nothing to go by. */
+    fun taleNew(kind: String, text: String, about: String, now: Double): String = TaleKind.entries.find { it.wire == kind }?.let { Tales.new(it, text, about, now.toLong(), store.tales.values) }?.also { store.tale(it) }?.id ?: ""
+    fun tale(id: String): dynamic {
+        val t = store.tales[id] ?: return null; val next = Tales.next(t, stories); val at = t.parts.lastIndex; val prompt = Tales.prompt(t, content); val title = titled(t)
+        val called = Tales.title(t, content)?.let(::name)?.ifEmpty { title } ?: title
+        return json("name" to title, "kind" to t.kind.wire, "label" to tr(t.kind.label), "more" to t.kind.more, "over" to t.over, "goesOn" to Tales.goesOn(t, stories), "done" to Tales.done(t, stories), "step" to (next?.name ?: ""), "next" to (next?.let { tr(it.label) } ?: ""),
+            "parts" to t.parts.mapIndexed { i, p -> json("n" to i + 1, "told" to p.told, "whole" to (p.told && (i < at || next == null)), "when" to ago(p.day), "note" to p.note, "story" to held[p.story]?.data(), "clear" to p.clear, "mine" to Tales.mine(t, i, store.told.values)?.let { short(it) }) }.toTypedArray(),
+            "stopped" to t.stopped, "before" to Tales.before(t, stories)?.let { held[it.id]?.data() }, "prompt" to prompt?.let { you(it.line).data() }, "round" to Tales.round(t), "help" to Tales.help(t.kind).data(), "retell" to Tales.retell(t.kind).data(),
+            "called" to if (t.parts.size > 1) "$called · ${t.parts.size}" else called, "most" to Tales.LETTERS)
+    }
+    fun taleNote(id: String, note: String) = store.part(id) { it.copy(note = note.trim().take(Tales.LETTERS)) }
+    fun taleTold(id: String) = store.part(id) { it.copy(told = true, day = if (it.told) it.day else store.day()) }
+    /** The helper has told it too, as [recording], or without one if that is "". */
+    fun taleKept(id: String, recording: String) = store.part(id) { if (recording.isEmpty()) it.copy(clear = true) else it.copy(story = recording, clear = false) }
+    fun taleClear(id: String) { store.tales[id]?.part?.story?.takeIf { it in held }?.let { store.finish("clip:$it") }; store.part(id) { it.copy(clear = true) } }
+    fun taleOn(id: String) { store.tales[id]?.let { if (Tales.goesOn(it, stories)) store.tale(Tales.goOn(it)) } }
+    fun taleOver(id: String, over: Boolean) { store.tales[id]?.let { store.tale(it.copy(over = over)) } }
+    fun untale(id: String) = store.untale(id)
+
+    // ---- Everyday events, and the lists a pair keeps to choose from.
+    private fun row(l: OnList): dynamic = json("id" to l.id, "name" to if (Lists.own(l.id)) l.guide.line.en else gist(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr((l.next ?: l.kind.first).label),
+        "marks" to listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).data { (label, done) -> json("label" to tr(label), "done" to done, "said" to tr(label) + ": " + tr(if (done) "Done" else "Not yet")) })
+    private fun listed() = Lists.all(content, store, stories)
+    fun lists(): dynamic { val all = listed(); val next = Lists.next(all, store.chosen)
+        return json("next" to next.firstOrNull()?.let(::row), "others" to (next.size > 1), "kinds" to ListKind.entries.data { k -> val here = all.filter { it.kind == k }
+            json("id" to k.wire, "label" to tr(k.label), "sub" to if (here.isEmpty()) tr(k.sub) else tr("On the list: %d", here.size) + " · " + tr("Told back: %d", here.count { it.told }), "pic" to k.picture) }) }
+    /** Offers another thing than the one that is next. */
+    fun other() { val all = listed(); val now = Lists.next(all, store.chosen).firstOrNull() ?: return; val order = Lists.next(all, ""); store.choose(order[(order.indexOfFirst { it.id == now.id } + 1) % order.size].id) }
+    fun choose(id: String) = store.choose(id)
+    fun list(id: String): dynamic = ListKind.entries.find { it.wire == id }?.let { k -> val all = listed()
+        json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Lists.LETTERS, "events" to (k == ListKind.EVENTS), "next" to (Lists.next(all, store.chosen).firstOrNull()?.id ?: ""), "all" to all.filter { it.kind == k }.sortedBy { it.told }.data { row(it) },
+            "plays" to (if (k == ListKind.SITUATIONS) content.rolePlays.filter { p -> store.ideas.values.none { it.play == p.id } } else emptyList()).data { json("id" to it.id, "name" to gist(it.title)) }) }
+    fun listAdd(kind: String, text: String, now: Double) { val k = ListKind.entries.find { it.wire == kind } ?: return
+        Lists.idea(k, text, now.toLong(), store.ideas.values)?.let { i -> store.list(i); if (k == ListKind.EVENTS) store.event(i.id) { it.copy(lived = true) } } }
+    fun listPlay(id: String, now: Double) { content.rolePlays.find { it.id == id }?.let { store.list(Lists.idea(it, now.toLong())) } }
+    fun unlist(id: String) = store.unlist(id)
+
+    fun events(): Array<Any?> = EventArea.entries.data { a -> json("label" to tr(a.label), "all" to Events.all(content).filter { it.area == a }.sortedBy { g -> store.event(g.id).let { if (it.done > 0 && Events.key(g.id) !in store.finished) 0 else if (it.lived) 1 else 2 } }.data { g ->
+        val run = store.event(g.id); val next = Events.next(g.id, store, stories)
+        json("id" to g.id, "name" to gist(g.line), "lived" to run.lived, "done" to (Events.key(g.id) in store.finished), "sub" to if (run.done > 0 && next != null) tr("Next: %s", tr(next.label)) else if (run.lived) tr("You've done this yourself") else "") }) }
+    fun event(id: String): dynamic {
+        val g = Lists.guide(id, store, content) ?: return null; val run = store.event(id); val next = Events.next(id, store, stories); val there = run.story in held; val kind = g.list ?: ListKind.EVENTS
+        return json("name" to if (Lists.own(id)) g.line.en else gist(g.line), "own" to Lists.own(id), "line" to g.line.data(), "list" to (g.list?.wire ?: ""), "play" to (store.ideas[id]?.play ?: ""), "events" to (kind == ListKind.EVENTS), "acted" to (kind == ListKind.SITUATIONS), "lived" to run.lived,
+            "there" to there, "story" to held[run.story]?.data(), "next" to (next?.name ?: ""), "nextLabel" to (next?.let { tr(it.label) } ?: ""), "shelved" to (there && (next == null || next > EventStep.CLEAR)),
+            "steps" to EventStep.entries.filter { it >= kind.first }.data { st -> val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size); val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
+                json("id" to st.name, "n" to st.ordinal - kind.first.ordinal + 1, "label" to tr(st.label), "sub" to tr(if (kind == ListKind.SITUATIONS && st == EventStep.RECORD) "Act it out together, from beginning to end." else if (kind != ListKind.EVENTS && st == EventStep.TELL) "Now you tell all of it." else st.sub), "over" to (over && !empty), "open" to (st == next || over && !empty)) },
+            "ask" to Events.ask(g).data(), "cues" to run.cues.toTypedArray(), "enough" to (run.cues.size >= Events.FEWEST), "full" to (run.cues.size >= Events.MOST), "fewest" to Events.FEWEST, "most" to Events.LETTERS, "between" to (if (g.list == null) g.questions + Events.BETWEEN else g.questions).data { it.data() },
+            "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "room" to (run.words.size < Events.WORDS), "explain" to Events.EXPLAIN.data(), "round" to Events.round(id))
+    }
+    fun unclear(): Array<Any?> = Events.UNCLEAR.data { it.data() }
+    fun lived(id: String, on: Boolean) = store.event(id) { it.copy(lived = on) }
+    fun cue(id: String, at: Int, text: String) = store.event(id) { it.copy(cues = Events.put(it.cues, at, text)) }
+    fun uncue(id: String, at: Int) = store.event(id) { it.copy(cues = it.cues.filterIndexed { n, _ -> n != at }) }
+    fun newWord(id: String, text: String) = store.event(id) { it.copy(words = Events.word(it.words, text)) }
+    fun unword(id: String, word: String) = store.event(id) { it.copy(words = it.words - word) }
+    fun eventOver(id: String, step: String) { val st = EventStep.valueOf(step); if (st == EventStep.CLEAR) store.event(id).story.takeIf { it in held }?.let { store.finish("clip:$it") }; store.event(id) { it.copy(done = maxOf(it.done, st.ordinal + 1)) } }
+    /** A new recording has to be cleared up from the start. */
+    fun eventKept(id: String, recording: String) = store.event(id) { it.copy(story = recording, done = EventStep.RECORD.ordinal + 1) }
+    /** The pieces of a recording, from when each step after the first began. */
+    fun pieces(starts: Array<Double>, seconds: Double): Array<Any?> = Events.pieces(starts.map { it.toFloat() }, seconds.toFloat()).data { json("from" to it.start, "to" to it.end) }
 
     private companion object {
         val WEEK = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")

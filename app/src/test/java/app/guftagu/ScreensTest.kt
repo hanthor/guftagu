@@ -168,7 +168,7 @@ class ScreensTest {
         ui.waitUntil(5000) { app.downloads.left.isNotEmpty() }; ui.waitForIdle()
         ui.onNodeWithText("Choose places").performScrollTo(); shot("today-more"); tap("Library"); shot("voices-empty"); tap("Real voices"); tap("Get more recordings"); shot("places-built-in")
         ui.waitUntil(5000) { app.downloads.left.size == 3 }; shot("places-empty")
-        tap("Download everything"); ui.waitUntil(5000) { app.packs.installed.size == 1 }; ui.waitForIdle()
+        tap("Download everything"); ui.waitUntil(5000) { app.packs.installed.size == 1 && app.downloads.queued.size == 2 }; ui.waitForIdle()
         assertTrue(has("4 to go")); shot("places-loading"); back(); assertTrue(has("Downloading recordings")); assertTrue("usable at once", has("What's cooking")); shot("voices-loading")
         hold.countDown(); ui.waitUntil(5000) { !app.downloads.running }; ui.waitForIdle()
         assertEquals(3, app.packs.installed.size); tap("Get more recordings"); assertTrue(has("You have every recording")); shot("places-full")

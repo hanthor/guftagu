@@ -8,8 +8,9 @@ data class Mark(val at: Float, val slip: Slip)
  * A minute or two of the learner talking, recorded and kept until they delete it. [topic] is the number of a speaking topic, or -1 for their day or for a question others answered, whose id is [round].
  * [text] is what they said, written down; [byPhone] when the phone's speech recognition helped. [first] is the telling this one repeats, or 0. [rest] when they'd rather not say it again.
  * [fixes] are the one or two things they want to say better next time, as they would say them.
+ * [said] are the sentences a speaker would put another way, and [far] is how many seconds have been gone through to find them; see [Sentences].
  */
-data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: Int = -1, val marks: List<Mark> = emptyList(), val text: String = "", val byPhone: Boolean = false, val first: Int = 0, val rest: Boolean = false, val round: String = "", val fixes: List<String> = emptyList()) {
+data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: Int = -1, val marks: List<Mark> = emptyList(), val text: String = "", val byPhone: Boolean = false, val first: Int = 0, val rest: Boolean = false, val round: String = "", val fixes: List<String> = emptyList(), val said: List<Sentence> = emptyList(), val far: Float = 0f) {
     /** The name under which the recording is stored. */
     val file get() = "day/$id"
     fun count(s: Slip) = marks.count { it.slip == s }
@@ -22,7 +23,7 @@ data class Telling(val id: Int, val day: Long, val seconds: Float, val topic: In
         /** [t] with everything told again of the same story, in order. */
         fun chain(all: Collection<Telling>, t: Telling): List<Telling> { val root = if (t.first > 0) t.first else t.id; return all.filter { it.id == root || it.first == root }.sortedBy { it.id } }
         /** What the learner last meant to say better in the story of [t]; with [before], as it was when they told [t]. */
-        fun toMend(all: Collection<Telling>, t: Telling, before: Boolean = false): List<String> = chain(all, t).filter { !before || it.id < t.id }.lastOrNull { it.fixes.isNotEmpty() }?.fixes.orEmpty()
+        fun toMend(all: Collection<Telling>, t: Telling, before: Boolean = false): List<String> = chain(all, t).let { Sentences.meant(it, t, before) }?.let { l -> l.fixes + l.said.filter { it.next && it.theirs.isNotEmpty() }.map { it.theirs } }.orEmpty()
         val DAY = Topic(Line("آج آپ کا دن کیسا رہا؟ شروع سے سنائیے۔", "आज आपका दिन कैसा रहा? शुरू से सुनाइए।", "aaj aapka din kaisa raha? shuru se sunaaiye.", "How was your day? Tell me from the beginning."),
             listOf("subah-subah", "uske baad", "itne mein", "mazedaar baat yeh thi ki", "aakhir mein"))
 

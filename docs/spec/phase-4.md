@@ -42,10 +42,10 @@ Clearing up a life story turns into a conversation that is worth keeping too.
 A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and smaller parts of it.
 - Must: guides for the wide question, the small one, a particular day, being shown round, and memorable times.
 - Must: at least twelve walks of life to begin from.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Interviews.kt#GRAND_TOUR
-- Gap: The kinds of question are there; few walks of life.
+- Have: app/src/main/assets/languages/ur/interviews.txt#work_rickshaw, core/src/commonMain/kotlin/app/guftagu/Interviews.kt#enum class WorkAsk, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt#byAsk, core/src/commonTest/kotlin/app/guftagu/Wave7BTest.kt#aDayInSomeonesWorkIsAskedAboutFromTheWholeToItsParts, web/test/wave7b.test.mjs#work_nurse
+- Check: walks_of_life >= 12
 - Audit: walk_of_life_tours_4
 - Source: Phase 4 guide, activity 2
 
@@ -86,11 +86,10 @@ Record a story, then stop at each sentence. What did I say, how would a speaker 
 - Must: a learner marks moments in their own recording, and tells it again.
 - Must: a helper can put their own version beside a sentence.
 - Must: what comes up often leads to P3-07.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P3-07
-- Have: core/src/commonMain/kotlin/app/guftagu/Telling.kt#enum class Slip, ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt
-- Gap: Marking and telling again work; a helper can't add their version, and nothing follows from it.
+- Have: core/src/commonMain/kotlin/app/guftagu/Sentences.kt#fun often, core/src/commonTest/kotlin/app/guftagu/SentencesTest.kt, ui/src/commonMain/kotlin/app/guftagu/SentencesScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/SentencesScreensTest.kt, core/src/commonMain/kotlin/app/guftagu/Reach.kt
 - Source: Phase 4 guide, recording yourself
 
 ### P4-09 · Telling it to many people

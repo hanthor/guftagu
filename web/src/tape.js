@@ -26,7 +26,7 @@ export const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).pa
  * Gives a way to stop, and [take], which comes to the recording or to null. Leaving the page, which ends [signal], stops it too. */
 export async function record({ signal, most = Infinity, tick = () => {} }) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), off = () => stream.getTracks().forEach(t => t.stop())
-  if (signal.aborted) { off(); return { stop() {}, take: Promise.resolve(null) } }
+  if (signal.aborted) { off(); return { stop() {}, take: Promise.resolve(null), at: () => 0 } }
   let rec; const parts = []
   try { rec = new MediaRecorder(stream) } catch (e) { off(); throw e }
   const awake = await navigator.wakeLock?.request('screen').catch(() => null)
@@ -41,7 +41,7 @@ export async function record({ signal, most = Infinity, tick = () => {} }) {
   })
   signal.addEventListener('abort', stop)
   if (signal.aborted) off(); else rec.start(5000)
-  return { stop, take }
+  return { stop, take, at: so }
 }
 
 let playing = null   // the one player that sounds

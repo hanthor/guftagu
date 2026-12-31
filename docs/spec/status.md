@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 15 | 5 | 7 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 9 | 6 | 3 |
-| [Phase 4](phase-4.md) | 4 | 6 | 3 |
+| [Phase 4](phase-4.md) | 6 | 4 | 3 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **52** | **38** | **16** |
+| **All** | **54** | **36** | **16** |
 
 ## What can start now
 
@@ -20,18 +20,17 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Code
 
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
-1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 1. [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary)
 1. [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no)
 1. [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh)
+1. [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it)
 
 ### Writing and drawing
 
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
-1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
@@ -71,6 +70,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-05](phase-3.md#p3-05--be-me-for-a-while) | role plays | 12 | 12 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
+| [P4-04](phase-4.md#p4-04--a-day-in-someones-work) | walks of life | 14 | 12 |
 | [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
 
@@ -110,10 +110,8 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-15 The same story told to a friend](phase-3.md#p3-15--the-same-story-told-to-a-friend) | missing | code | All of it. |
 | [P3-18 Not only small talk](phase-3.md#p3-18--not-only-small-talk) | missing | code | All of it. |
 | [P4-03 Recording the talk about the recording](phase-4.md#p4-03--recording-the-talk-about-the-recording) | missing | code | All of it. |
-| [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work) | partial | content | The kinds of question are there; few walks of life. |
 | [P4-05 Lists that show how life is divided up](phase-4.md#p4-05--lists-that-show-how-life-is-divided-up) | partial | code | A guide with questions; lists can't be kept. |
 | [P4-06 Look closely, then talk it over](phase-4.md#p4-06--look-closely-then-talk-it-over) | partial | code | Two guides; no notes in the app. |
-| [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) | partial | code | Marking and telling again work; a helper can't add their version, and nothing follows from it. |
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |
 | [P4-10 Writing to someone](phase-4.md#p4-10--writing-to-someone) | missing | code | All of it. |
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |

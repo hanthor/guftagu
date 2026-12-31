@@ -1,11 +1,15 @@
 name: App
 
-# Tests every push and pull request. When versionName in app/build.gradle.kts has no release yet, a push to main publishes one.
+# Tests every push and pull request. Once a day, if the app has changed since its last release, publishes the next version; "Run workflow" on main does that at once.
+# A push to main also publishes a versionName in app/build.gradle.kts that was raised by hand and has no release yet.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # Early morning in Chicago, afternoon in India. Not on the hour, when GitHub is busiest and may skip runs.
+    - cron: '23 10 * * *'
 
 permissions:
   contents: read
@@ -22,10 +26,12 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       release: ${{ steps.version.outputs.release }}
+      raise: ${{ steps.version.outputs.raise }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # tools/release.py compares with the last release.
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 21 }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -41,26 +47,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(sed -n 's/.*versionName = "\([0-9.]*\)".*/\1/p' app/build.gradle.kts)
-          test -n "$version"
-          release=false
-          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
-            tags=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name')
-            grep -qxF "v$version" <<< "$tags" || release=true
-            # Android and Obtainium can only install an update whose versionCode is higher.
-            last=$(grep -m1 '^v[0-9]' <<< "$tags" || true)
-            if $release && [ -n "$last" ]; then
-              code() { sed -n 's/.*versionCode = \([0-9]*\).*/\1/p'; }
-              new=$(code < app/build.gradle.kts)
-              old=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/build.gradle.kts?ref=$last" -H 'Accept: application/vnd.github.raw' | code)
-              if [ "$new" -le "$old" ]; then echo "::error::versionCode is $new, but $last already has $old. Raise it."; exit 1; fi
-            fi
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "release=$release" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF" != refs/heads/main ] || [ "$GITHUB_EVENT_NAME" = pull_request ]; then echo "release=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          next=--next
+          if [ "$GITHUB_EVENT_NAME" = push ]; then next=; fi
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name')
+          python tools/release.py plan $next <<< "$tags" | tee -a "$GITHUB_OUTPUT"
 
   # The voting service, in Cloudflare's own runtime. A release doesn't wait for it, since the app works without it.
   votes:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -76,6 +71,7 @@ jobs:
 
   # The web version, gone through in Chromium with the app's own recordings and one small pack, and the shared code in JavaScript. A release doesn't wait for it.
   web:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -147,6 +143,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Raise the version
+        if: needs.test.outputs.raise == 'true'
+        run: |
+          python3 tools/release.py raise "$VERSION"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm "Release $VERSION" app/build.gradle.kts CHANGELOG.md
       - name: Unpack the signing key
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
@@ -174,12 +178,51 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          RAISED: ${{ needs.test.outputs.raise }}
         run: |
           # Another run may have published this version, or a later one, since the tests looked.
           last=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           if [ "$(printf '%s\n' "$last" "v$VERSION" | sort -V | tail -1)" = "$last" ]; then echo "::notice::$last is already out."; exit 0; fi
+          built=$(git rev-parse HEAD)
+          if [ "$RAISED" = true ]; then
+            # The raised version goes to main first: if anything after this fails, the next push or daily run publishes it.
+            remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+            for try in 1 2 3 4 5; do
+              git push -q "$remote" HEAD:refs/heads/main && break
+              if [ "$try" = 5 ]; then echo "::error::Could not put $VERSION on main."; exit 1; fi
+              # Something was merged during the build. It goes in the next release.
+              git fetch -q "$remote" main && git checkout -q --detach FETCH_HEAD && git cherry-pick "$built"
+            done
+            # The release points at exactly what was built.
+            git push -q --force "$remote" "$built:refs/tags/v$VERSION"
+          fi
           awk -v h="## $VERSION" '$0 == h {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
           printf '\nTo install, open `guftagu-%s.apk` on your phone (Android 8 or later). It updates earlier versions and keeps your progress.\n' "$VERSION" >> notes.md
-          gh release create "v$VERSION" "guftagu-$VERSION.apk" --target "$GITHUB_SHA" --title "Guftagu $VERSION" --notes-file notes.md --latest
+          gh release create "v$VERSION" "guftagu-$VERSION.apk" --target "$built" --title "Guftagu $VERSION" --notes-file notes.md --latest
       - if: always()
         run: rm -rf signing
+
+  # Opens an issue when a release fails, which GitHub sends to the owner, and closes it once one works.
+  tell:
+    needs: [test, release]
+    if: >-
+      always() && github.ref == 'refs/heads/main' && !cancelled()
+      && (needs.release.result == 'success' || needs.release.result == 'failure' || (github.event_name == 'schedule' && needs.test.result == 'failure'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RESULT: ${{ needs.release.result }}
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="The Android app was not released"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number,title | jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          text="People still get the version before it. What went wrong: $LINK"
+          if [ "$RESULT" = success ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "It worked again: $LINK"; fi
+          elif [ -n "$open" ]; then gh issue comment "$open" --body "$text"
+          else gh issue create --title "$title" --body "$text"; fi
