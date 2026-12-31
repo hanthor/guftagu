@@ -24,6 +24,7 @@ A backup is one JSON object in UTF-8. The order of keys doesn't matter. A **day*
 | `sought` | | The last few searches, the latest first, from 1.22. Absent when there are none |
 | `scenes` | | List of clips kept from YouTube, from 1.13: `video` (YouTube's 11-letter id), `from` and `to` (seconds), `title`, `day`, `ask` and `note` (the learner's own words, or blank). One without a real id is left out |
 | `talks` | | List of talks with real people, from 1.16: `id`, `day`, `ask` (the id of the question), `fresh` and `next` (the learner's own words, or blank). Absent when there are none |
+| `lives` | | List of stories from people's lives being worked through: `id`, `day`, `ask` (the id of the question), `step`, `story` (the recording's id on this phone, `elsewhere`, or blank), `far` (whether they send recordings from another phone), `unclear` and `more` (lists of marked places: `n`, `at` in seconds or below 0, `note`, `done`, `story`), `pick` (the `n` in `more` being asked about, or 0), `sum` (the learner's own words) and `talk` (the id in `talks`, or 0). The recordings themselves aren't in the backup. Absent when there are none |
 | `offer` | | What Today offers, from 1.25: `day`, `sign` (the answers it was made for) and `items`, a list of `[kind, key, cause, note]`. Absent until Today was opened |
 | `tastes` | | Kind of practice to `[times offered, times done, day last offered]`, from 1.25 |
 | `passed` | | What was turned down, to the day, from 1.25. Forgotten after 90 days |

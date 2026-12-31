@@ -23,6 +23,7 @@ data class Talk(val id: Int, val day: Long, val ask: String, val fresh: String =
 /** Questions that open up somebody's life. After one of them, the learner asks only about what the other person mentions. */
 object Asking {
     val OPENERS = listOf(
+        "life" to Line("اپنی زندگی کی کہانی سنائیے۔ جہاں سے جی چاہے شروع کیجیے۔", "अपनी ज़िंदगी की कहानी सुनाइए। जहाँ से जी चाहे शुरू कीजिए।", "apni zindagi ki kahaani sunaaiye. jahaan se ji chaahe shuru keejiye.", "Tell me the story of your life. Start wherever you like."),
         "day" to Line("آپ کا ایک عام دن کیسے گزرتا ہے؟ صبح سے بتائیے۔", "आपका एक आम दिन कैसे गुज़रता है? सुबह से बताइए।", "aapka ek aam din kaise guzarta hai? subah se bataaiye.", "How does an ordinary day of yours go? Start from the morning."),
         "street" to Line("بچپن میں آپ کا محلہ کیسا تھا؟", "बचपन में आपका मोहल्ला कैसा था?", "bachpan mein aapka mohalla kaisa tha?", "What was your neighbourhood like in your childhood?"),
         "weddings" to Line("آپ کے خاندان میں شادیاں کیسے ہوتی ہیں؟", "आपके ख़ानदान में शादियाँ कैसे होती हैं?", "aapke khaandaan mein shaadiyaan kaise hoti hain?", "How are weddings done in your family?"),
@@ -36,4 +37,32 @@ object Asking {
         Line("ذرا اور بتائیے۔", "ज़रा और बताइए।", "zara aur bataaiye.", "Tell me a little more."),
         Line("اس کا کیا مطلب ہوتا ہے؟", "उसका क्या मतलब होता है?", "uska kya matlab hota hai?", "What does that mean?"),
         Line("ایسا کیوں؟", "ऐसा क्यों?", "aisa kyon?", "Why is that?"))
+    /** Asked before a recording is made. */
+    val MAY_I = Line("کیا میں اسے ریکارڈ کر لوں، تاکہ پھر سے سن سکوں؟", "क्या मैं इसे रिकॉर्ड कर लूँ, ताकि फिर से सुन सकूँ?", "kya main ise record kar loon, taaki phir se sun sakoon?", "May I record this, so that I can listen to it again?")
+    /** Sent with the question to someone who answers from another phone. */
+    val SEND_ME = Line("اس کا جواب ریکارڈ کر کے مجھے بھیج دیجیے۔ جتنی لمبی بات کرنا چاہیں، کیجیے۔", "इसका जवाब रिकॉर्ड करके मुझे भेज दीजिए। जितनी लंबी बात करना चाहें, कीजिए।", "iska jawaab record karke mujhe bhej deejiye. jitni lambi baat karna chaahein, keejiye.", "Please record your answer and send it to me. Talk for as long as you like.")
+    /** Small words that show you're listening, without taking the turn. */
+    val HEARING = listOf(
+        Line("جی۔", "जी।", "ji.", "Yes, go on."),
+        Line("اچھا!", "अच्छा!", "achchha!", "Oh, I see!"),
+        Line("پھر؟", "फिर?", "phir?", "And then?"),
+        Line("واقعی؟", "वाक़ई?", "waaqai?", "Really?"),
+        Line("ارے واہ!", "अरे वाह!", "are waah!", "How lovely!"),
+        Line("میں سن {رہا/رہی} ہوں۔", "मैं सुन {रहा/रही} हूँ।", "main sun {raha/rahi} hoon.", "I'm listening."))
+    /** For a place in the recording that wasn't clear. */
+    val CLEARING = listOf(
+        Line("یہاں آپ نے کیا کہا تھا؟", "यहाँ आपने क्या कहा था?", "yahaan aapne kya kaha tha?", "What did you say here?"),
+        Line("یہ بات مجھے سمجھ نہیں آئی۔", "यह बात मुझे समझ नहीं आई।", "yeh baat mujhe samajh nahin aai.", "I didn't understand this."),
+        Line("اس کا کیا مطلب ہے؟ کوئی مثال دیجیے۔", "इसका क्या मतलब है? कोई मिसाल दीजिए।", "iska kya matlab hai? koi misaal deejiye.", "What does this mean? Give me an example."),
+        Line("اب بات سمجھ آ گئی۔", "अब बात समझ आ गई।", "ab baat samajh aa gai.", "Now I understand."))
+    /** For something they mentioned in passing. */
+    val MENTIONED = listOf(
+        Line("آپ نے اس کا ذکر کیا تھا۔ اس کے بارے میں اور بتائیے۔", "आपने इसका ज़िक्र किया था। इसके बारे में और बताइए।", "aapne iska zikr kiya tha. iske baare mein aur bataaiye.", "You mentioned this. Tell me more about it."),
+        Line("اس وقت وہاں اور کون تھا؟", "उस वक़्त वहाँ और कौन था?", "us waqt wahaan aur kaun tha?", "Who else was there then?"))
+    /** For telling somebody their own story back. */
+    val UNDERSTOOD = listOf(
+        Line("میں بتاؤں کہ میں کیا {سمجھا/سمجھی}؟", "मैं बताऊँ कि मैं क्या {समझा/समझी}?", "main bataaoon ki main kya {samjha/samjhi}?", "Shall I tell you what I understood?"),
+        Line("کیا میں نے ٹھیک سمجھا؟", "क्या मैंने ठीक समझा?", "kya maine theek samjha?", "Did I get it right?"),
+        Line("کچھ رہ گیا ہو تو بتائیے۔", "कुछ रह गया हो तो बताइए।", "kuchh reh gaya ho to bataaiye.", "Tell me if I left something out."),
+        Line("اپنی کہانی سنانے کا بہت شکریہ۔", "अपनी कहानी सुनाने का बहुत शुक्रिया।", "apni kahaani sunaane ka bahut shukriya.", "Thank you so much for telling me your story."))
 }
