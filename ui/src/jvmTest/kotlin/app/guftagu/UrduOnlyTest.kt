@@ -206,6 +206,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
+            add(TownMap.KIND); c.maps.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
             c.allStories.forEach { add("story:${it.id}") }
             c.books.forEach { add("book:${it.id}") }

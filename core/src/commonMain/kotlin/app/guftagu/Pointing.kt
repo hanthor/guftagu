@@ -188,9 +188,9 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
     val key get() = "$KIND:$id"
     val cover get() = items.first().picture
 
-    /** This pack's pictures, with two from the packs already [done] mixed in once a few are known. */
+    /** This pack's pictures, with two from the packs already [done] mixed in once a few are known. A plain ball would never come with the coloured ones: its name fits them all. */
     fun order(done: List<PointPack>, seed: Int): List<PointItem> {
-        val old = done.filter { it.id != id }.flatMap { it.items }.filter { o -> items.none { it.picture == o.picture } }.shuffled(Random(seed)).take(2)
+        val old = done.filter { it.id != id }.flatMap { it.items }.filter { o -> items.none { it.picture == o.picture || it.clashes(o) } }.shuffled(Random(seed)).take(2)
         return items.toMutableList().apply { old.forEachIndexed { n, o -> add(minOf(3 + 2 * n, size), o) } }
     }
 

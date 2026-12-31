@@ -232,6 +232,10 @@ class Content(read: (String) -> String) {
     var boards = Board.readAll(tryTaught("places.txt")); private set
     /** Takes in places.txt later. The web version fetches it only once someone opens them. */
     fun boards(text: String) { boards = Board.readAll(text) }
+    /** Maps to find the way on by ear. */
+    var maps = TownMap.readAll(tryTaught("maps.txt")); private set
+    /** Takes in maps.txt later. The web version fetches it only once someone opens them. */
+    fun maps(text: String) { maps = TownMap.readAll(text) }
     /** What the games with a hidden half are made of. */
     var halves = Halves(tryTaught("halves.txt"), boards); private set
     /** Takes in halves.txt later, and places.txt with it. The web version fetches them only once someone opens the games. */
