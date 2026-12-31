@@ -160,8 +160,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        speaker.stop(); listener.cancel(); voiceNote.stop()
-        if (!::env.isInitialized || !env.shelf.on) clips.stop()
+        listener.cancel(); voiceNote.stop()
+        if (!::env.isInitialized || !env.shelf.on) { speaker.stop(); clips.stop() }
         if (::env.isInitialized && env.peerTransport.state == PeerConnectionState.LISTENING) env.peerTransport.stop()
     }
 }

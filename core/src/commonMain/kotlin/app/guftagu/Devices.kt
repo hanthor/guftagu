@@ -19,6 +19,13 @@ interface Speaking {
     fun sayAll(lines: List<Line>, slow: Boolean = false, after: Boolean = false)
     /** An instruction from the teacher. [then] runs when it has been said, unless something else cuts in. */
     fun teach(line: Line, then: (() -> Unit)? = null)
+    /** Whether [read] is reading, until it ends or anything stops it. */
+    val reading: Boolean get() = false
+    /**
+     * Reads [lines] through for the listening shelf, which goes on with the phone locked. [step] gets the index of each line as it begins.
+     * [over] gets true after the last, or false if the voice gives out, and nothing if it is stopped. Returns false, having done nothing, if the phone won't allow sound now.
+     */
+    fun read(lines: List<Line>, step: (Int) -> Unit = {}, over: (whole: Boolean) -> Unit): Boolean = false
     fun stop()
 }
 

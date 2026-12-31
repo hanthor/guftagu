@@ -17,6 +17,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 
 /**
  * Keeps the listening shelf playing while the phone is locked, with the phone's usual controls for sound on the lock screen.
@@ -32,6 +33,8 @@ class ShelfService : Service() {
     /** Whether the phone took the sound away for a moment, as for a call, and will give it back. */
     private var waiting = false
     private var mine = false
+    /** Keeps a locked phone from falling asleep between the lines its own voice reads. The player of recordings sees to that itself. */
+    private val awake by lazy { getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "guftagu:shelf").apply { setReferenceCounted(false) } }
     private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
         .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
         // Speech played softly under something else can't be followed.
@@ -79,6 +82,9 @@ class ShelfService : Service() {
             mine = sound.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
             if (!mine) { r.pause(); return }
         }
+        // For longer than it should take, in case the end never comes.
+        val c = r.clip
+        if (r.on && c?.spoken == true) awake.acquire((c.seconds * 3000).toLong() + 60_000L) else if (awake.isHeld) awake.release()
         // Paused and forgotten, it goes away by itself.
         main.removeCallbacks(rest); if (!r.on) main.postDelayed(rest, 10 * 60_000L)
         show()
@@ -111,7 +117,7 @@ class ShelfService : Service() {
 
     override fun onDestroy() {
         run?.changed = {}; run?.pause(); run = null
-        main.removeCallbacks(rest); unregisterReceiver(unplugged); if (mine) sound.abandonAudioFocusRequest(focus)
+        main.removeCallbacks(rest); unregisterReceiver(unplugged); if (mine) sound.abandonAudioFocusRequest(focus); if (awake.isHeld) awake.release()
         session.release(); stopForeground(STOP_FOREGROUND_REMOVE); super.onDestroy()
     }
 

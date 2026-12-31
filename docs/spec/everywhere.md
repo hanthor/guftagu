@@ -47,11 +47,10 @@ Every recording the learner has worked through is kept and heard again, later th
 - Must: finished recordings, recordings from a helper, and word recordings all join one shelf.
 - Must: the shelf plays with the screen off, recent ones most often and old ones now and then.
 - Must: it plays anything the learner has finished in any phase, including Phase 1 picture packs.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Shelf.kt, ui/src/commonMain/kotlin/app/guftagu/ShelfScreen.kt
-- Gap: Picture packs, strips and word recordings don't join the shelf yet.
+- Have: core/src/commonMain/kotlin/app/guftagu/Shelf.kt#object Shelf, core/src/commonMain/kotlin/app/guftagu/Shelf.kt#class Voiced, ui/src/commonMain/kotlin/app/guftagu/ShelfScreen.kt, core/src/commonTest/kotlin/app/guftagu/ShelfTest.kt#whateverWasFinishedInAnyPhaseIsOnIt, app/src/test/java/app/guftagu/ShelfTest.kt#picturePacksAreReadWithThePhoneLocked
 - Source: every guide, listening again
 
 ### X-06 · Helped to say it, not marked down

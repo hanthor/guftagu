@@ -113,6 +113,13 @@ class PhoneSoundTest {
         call { speaker.playing == 0 }
         assertFalse(voice.loud)
     }
+    @Test fun aCallStopsWhatIsReadForTheShelf() {
+        val steps = mutableListOf<Int>()
+        assertTrue(speaker.read(listOf(line, line), { steps += it }) { fail("It didn't end") }); settle()
+        assertEquals(listOf(0), steps); call { speaker.reading }
+        assertFalse(voice.loud)
+        assertTrue(note.record("say")); assertFalse(speaker.read(listOf(line)) {}); assertTrue(note.recording)
+    }
     @Test fun aCallStopsARecordingThatPlays() { clips.play(clip); call { clips.playing }; assertFalse(phone.tape.running) }
     @Test fun aCallStopsTheLearnersOwnRecording() { note.play("say"); call { note.playing == "say" }; assertFalse(phone.tape.running) }
     @Test fun aCallStopsRecording() { assertTrue(note.record("say")); call { note.recording }; assertFalse(phone.tape.running); assertFalse(turns.recording) }
