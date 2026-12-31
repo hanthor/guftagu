@@ -11,7 +11,7 @@
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **41** | **47** | **18** |
+| **All** | **42** | **46** | **18** |
 
 ## What can start now
 
@@ -37,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
 1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
+1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
 
 ### Speakers, reviewers and learners
 
