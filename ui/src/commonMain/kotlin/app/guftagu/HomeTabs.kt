@@ -261,6 +261,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.DO -> c.routines.find { it.id == id }?.let { task("Hear it and do it", it.title, it.sub, "Hear a command and do it. The body remembers what the ear alone forgets.") }
             Act.PUT -> c.boards.find { it.id == id }?.let { task("Put it there", it.title, it.sub, "Hear where something goes, and put it there.") }
             Act.YESNO -> task("Yes or no?", null, "Hear a sentence about a picture you know. Is it true?", "Some sentences are true and some aren't. Only one thing is ever wrong.")
+            Act.REFRESH -> task("The big review", null, "Everything you've met so far, by ear", "What you haven't heard for longest comes first. Stop whenever you like.")
             Act.SI -> c.structuredInput.find { it.id == id }?.let { task("Listen and point", it.title, it.sub, "Hear a short sentence and tap one of four scenes.") }
             Act.REAL -> when {
                 i.key == "sayings" -> task("A proverb for the moment", null, "Six moments, and what people say in them", "Hear what people say in everyday moments.")
