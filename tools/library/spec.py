@@ -132,6 +132,7 @@ MEASURES = {
     'life_prompts': lambda: len(heads('life_prompts.txt')),
     'bridge_stories': lambda: len(heads('bridge.txt')),
     'routine_guides': lambda: sum('| routine |' in h for h in heads('interviews.txt')),
+    'role_plays': lambda: len(heads('role_plays.txt')),
     'silent_videos': lambda: len(heads('silent_videos.txt')),
     'forms': lambda: len(heads('real.txt', '# form')),
     'shows': lambda: len(heads('shows.txt')),
