@@ -126,6 +126,12 @@ real:form:can | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,s
 real:form:do | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:used | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:if | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
+real:form:karke | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:waala | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:lagna | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:milna | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:jo | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:form:karwaana | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
 real:form:hum | 3 | 3A | 0..4 | Lucknow,NorthIndia | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:mereko | 4 | 4 | 0..4 | Delhi,Hyderabad,Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:say:river | 4 | 4 | 0..4 | Shared | cultural_talk_and_reading_5 | solo_input | reviewed |

@@ -442,6 +442,700 @@ Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-c
 
 ## Ten real lines
 
+### One thing, then another (set `karke`)
+
+#### Line 1
+
+Recording x63e75273fc, "On the phone to a cricketer", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 84.06 to 86.82 seconds
+- Urdu: ٹھیک ہے، آپ سے مل کر بہت ہی اچھا لگا۔
+- Devanagari: ठीक है, आपसे मिल कर बहुत ही अच्छा लगा।
+- Roman: theek hai, aapse mil kar bahut hi achha laga.
+- English: All right, it was very nice meeting you.
+- Verdict:
+
+#### Line 2
+
+Recording x1218df341f, "See the work, then the rate", pack `uttar-pradesh-hindi-easy-4` (Uttar Pradesh)
+
+- Time: 0.25 to 4.16 seconds
+- Urdu: ٹھیک ہے بھیا، آپ آ کر میرے گھر آفس میں دیکھ لیجیے ایک بار۔
+- Devanagari: ठीक है भैया, आप आ कर मेरे घर ऑफ़िस में देख लीजिए एक बार।
+- Roman: theek hai bhaiya, aap aa kar mere ghar office mein dekh leejiye ek baar.
+- English: All right, brother, come to my home office and have a look some time.
+- Verdict:
+
+#### Line 3
+
+Recording x35a161ff59, "Bulk pens, scissors and tape", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 103.26 to 107.07 seconds
+- Urdu: سر، آپ ایک بار ٹوٹل بل کر کے بتائیے، پھر ہم سر آپ کو بتاتے ہیں۔
+- Devanagari: सर, आप एक बार टोटल बिल कर के बताइए, फिर हम सर आपको बताते हैं।
+- Roman: sir, aap ek baar total bill kar ke bataaiye, phir hum sir aapko bataate hain.
+- English: Sir, add up the whole bill and tell me, and then I'll let you know, sir.
+- Verdict:
+
+#### Line 4
+
+Recording x32a3b3099f, "Bring the clothes to my shop", pack `uttar-pradesh-easy-4` (Uttar Pradesh)
+
+- Time: 4.86 to 8.10 seconds
+- Urdu: ہاں، ٹھیک ہے، میری دکان پہ آئیے آپ کپڑے لے کے۔
+- Devanagari: हाँ, ठीक है, मेरी दुकान पे आइए आप कपड़े ले के।
+- Roman: haan, theek hai, meri dukaan pe aaiye aap kapde le ke.
+- English: Yes, all right, bring the clothes and come to my shop.
+- Verdict:
+
+#### Line 5
+
+Recording x6969939673, "A bouquet of jasmine", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 69.85 to 73.47 seconds
+- Urdu: جی، ٹھیک ہے، تو سر، پیسہ آپ آ کر دیں گے یا آن لائن پے کریں گے؟
+- Devanagari: जी, ठीक है, तो सर, पैसा आप आ कर देंगे या ऑनलाइन पे करेंगे?
+- Roman: ji, theek hai, to sir, paisa aap aa kar denge ya online pay karenge?
+- English: Yes, fine. So sir, will you come and give the money, or pay online?
+- Verdict:
+
+#### Line 6
+
+Recording x16bc1500e4, "Making vegetables and dal at home", pack `uttar-pradesh-hindi-easy-4` (Uttar Pradesh)
+
+- Time: 0.25 to 3.11 seconds
+- Urdu: مسالہ ڈال کر کے اس کی بھی سبزی بنا لیتی ہوں۔
+- Devanagari: मसाला डाल कर के उसकी भी सब्ज़ी बना लेती हूँ।
+- Roman: masaala daal kar ke uski bhi sabzi bana leti hoon.
+- English: I put in spices and make a dish out of that too. (a woman speaking)
+- Verdict:
+
+#### Line 7
+
+Recording xc7457103a2, "A live wire at home", pack `bihar` (Bihar)
+
+- Time: 128.06 to 130.63 seconds
+- Urdu: ہاں، تو وہ دیکھ کے پھر بتائیں گے نا۔
+- Devanagari: हाँ, तो वह देख के फिर बताएँगे ना।
+- Roman: haan, to woh dekh ke phir bataayenge na.
+- English: Yes, so we'll look at it and then tell you.
+- Verdict:
+
+#### Line 8
+
+Recording xaafa6f5fef, "Which friend wanted his tax done?", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 23.48 to 27.59 seconds
+- Urdu: ٹھیک ہے، میں اس سے پوچھ کے آپ کی دکان پہ آ جاؤں، آپ کی شاپ پہ آ جاؤں گا میں۔
+- Devanagari: ठीक है, मैं उससे पूछ के आपकी दुकान पे आ जाऊँ, आपकी शॉप पे आ जाऊँगा मैं।
+- Roman: theek hai, main usse poochh ke aapki dukaan pe aa jaaoon, aapki shop pe aa jaaoonga main.
+- English: All right, I'll ask them and then come to your shop. (a man speaking)
+- Verdict:
+
+#### Line 9
+
+Recording x99e258f8c1, "Climbing hills in Shimla", pack `lucknow-2-2` (Lucknow)
+
+- Time: 96.92 to 102.90 seconds
+- Urdu: بہت مزہ آیا، پھر ہم لوگ وہاں شملہ سے گھوم کر کے واپس اپنے گھر آ گئے۔
+- Devanagari: बहुत मज़ा आया, फिर हम लोग वहाँ शिमला से घूम कर के वापस अपने घर आ गए।
+- Roman: bahut maza aaya, phir hum log wahaan Shimla se ghoom kar ke waapas apne ghar aa gaye.
+- English: It was great fun. Then we finished our trip to Shimla and came back home.
+- Verdict:
+
+#### Line 10
+
+Recording x6b2f522307, "Good and bad sides of TV", pack `hyderabad` (Hyderabad)
+
+- Time: 90.39 to 93.21 seconds
+- Urdu: سب ساتھ بیٹھ کر ٹیلی ویژن دیکھتے ہیں۔
+- Devanagari: सब साथ बैठ कर टेलीविज़न देखते हैं।
+- Roman: sab saath baith kar television dekhte hain.
+- English: Everyone sits together and watches television.
+- Verdict:
+
+### Which one, and who (set `waala`)
+
+#### Line 1
+
+Recording x853ff6b1fa, "Buying fish for curry and frying", pack `bihar-easy-4` (Bihar)
+
+- Time: 0.25 to 3.52 seconds
+- Urdu: ہیلو سر، مچھلی والے سے بات ہو رہی ہے؟
+- Devanagari: हैलो सर, मछली वाले से बात हो रही है?
+- Roman: hello sir, machhli waale se baat ho rahi hai?
+- English: Hello sir, am I speaking to the fish seller?
+- Verdict:
+
+#### Line 2
+
+Recording x46e245f252, "Pink sari at a fixed price", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 53.93 to 55.89 seconds
+- Urdu: پنک والی ساڑی چار سو کی ہے۔
+- Devanagari: पिंक वाली साड़ी चार सौ की है।
+- Roman: pink waali saadi chaar sau ki hai.
+- English: The pink sari is four hundred.
+- Verdict:
+
+#### Said just before line 2
+
+Recording x46e245f252, "Pink sari at a fixed price", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 48.08 to 52.09 seconds
+- Urdu: ہاں، تو ہم کو مطلب پنک والی ساڑی، کتنے کی ہے؟
+- Devanagari: हाँ, तो हम को मतलब पिंक वाली साड़ी, कितने की है?
+- Roman: haan, to hum ko matlab pink waali saadi, kitne ki hai?
+- English: Yes, so I, I mean the pink sari, how much is it?
+- Verdict:
+
+#### Line 3
+
+Recording xba26bf64e6, "Lunch for five people", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 118.36 to 120.23 seconds
+- Urdu: اس میں ڈیڑھ سو والی پلیٹ بھی ہے۔
+- Devanagari: इसमें डेढ़ सौ वाली प्लेट भी है।
+- Roman: ismein dedh sau waali plate bhi hai.
+- English: There's a plate for a hundred and fifty too.
+- Verdict:
+
+#### Line 4
+
+Recording x92b7bf513b, "Fruit packed and sent home", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 27.03 to 29.51 seconds
+- Urdu: ٹھیک، ٹھیک، تو ہم آپ کا پینتالیس والا پیک کر دیں؟
+- Devanagari: ठीक, ठीक, तो हम आपका पैंतालीस वाला पैक कर दें?
+- Roman: theek, theek, to hum aapka paintaalees waala pack kar den?
+- English: Fine, fine, so shall we pack the forty-five rupee one for you?
+- Verdict:
+
+#### Line 5
+
+Recording x525ba49da8, "You left my car dirty", pack `bihar` (Bihar)
+
+- Time: 8.79 to 12.80 seconds
+- Urdu: جی، الحمد للہ، کیا آپ کار دھونے والے بول رہے ہیں؟
+- Devanagari: जी, अलहम्दुलिल्लाह, क्या आप कार धोने वाले बोल रहे हैं?
+- Roman: ji, alhamdulillah, kya aap car dhone waale bol rahe hain?
+- English: Yes, thank God. Is this the car wash speaking?
+- Verdict:
+
+#### Line 6
+
+Recording x8250b3c0e3, "You said ten minutes", pack `uttar-pradesh-easy-4` (Uttar Pradesh)
+
+- Time: 6.59 to 9.06 seconds
+- Urdu: نہیں، ہمارے وہاں کوئی نہیں ہے لینے آنے والا۔
+- Devanagari: नहीं, हमारे वहाँ कोई नहीं है लेने आने वाला।
+- Roman: nahin, hamaare wahaan koi nahin hai lene aane waala.
+- English: No, there's nobody at our place who could come and get it.
+- Verdict:
+
+#### Line 7
+
+Recording x43d0dc1e77, "Cranes on the lake", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 75.90 to 78.85 seconds
+- Urdu: ہم لوگ تو دیہات میں رہنے والے ہیں۔
+- Devanagari: हम लोग तो देहात में रहने वाले हैं।
+- Roman: hum log to dehaat mein rehne waale hain.
+- English: We're country people.
+- Verdict:
+
+#### Line 8
+
+Recording x7242f9664f, "Talking to students from abroad", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Time: 0.25 to 5.31 seconds
+- Urdu: میں علی گڑھ شہر کی رہنے والی ہوں، اور میرے شہر میں بہت سارے لوگ آتے ہیں۔
+- Devanagari: मैं अलीगढ़ शहर की रहने वाली हूँ, और मेरे शहर में बहुत सारे लोग आते हैं।
+- Roman: main Aligarh shehr ki rehne waali hoon, aur mere shehr mein bahut saare log aate hain.
+- English: I'm from the city of Aligarh, and lots of people come to my city. (a woman speaking)
+- Verdict:
+
+#### Line 9
+
+Recording xa7de9ed5ed, "When was the delivery due?", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 7.83 to 9.15 seconds
+- Urdu: آج ہونے والا تھا۔
+- Devanagari: आज होने वाला था।
+- Roman: aaj hone waala tha.
+- English: It was going to happen today.
+- Verdict:
+
+#### Line 10
+
+Recording x6b2f522307, "Good and bad sides of TV", pack `hyderabad` (Hyderabad)
+
+- Time: 129.08 to 130.98 seconds
+- Urdu: جو کہ میں بتانے والی ہوں۔
+- Devanagari: जो कि मैं बताने वाली हूँ।
+- Roman: jo ki main bataane waali hoon.
+- English: Which I'm about to tell you. (a woman speaking)
+- Verdict:
+
+### It takes, it seems, it feels (set `lagna`)
+
+#### Line 1
+
+Recording x1d9c2516ae, "I need to get there quickly", pack `madhya-pradesh-hindi-easy-4` (Madhya Pradesh)
+
+- Time: 0.25 to 3.11 seconds
+- Urdu: ہاں بھیا، کتنا سمے لگے گا یہاں سے جانے میں؟
+- Devanagari: हाँ भैया, कितना समय लगेगा यहाँ से जाने में?
+- Roman: haan bhaiya, kitna samay lagega yahaan se jaane mein?
+- English: Yes, brother, how long will it take to go from here?
+- Verdict:
+
+#### Line 2
+
+Recording x69d553220f, "I'll come in half an hour", pack `madhya-pradesh-hindi-easy-4` (Madhya Pradesh)
+
+- Time: 10.52 to 12.03 seconds
+- Urdu: میرے کو آدھا گھنٹہ لگ جائے گا۔
+- Devanagari: मेरे को आधा घंटा लग जाएगा।
+- Roman: mere ko aadha ghanta lag jaayega.
+- English: It'll take me half an hour.
+- Verdict:
+
+#### Line 3
+
+Recording x3418a4f862, "Design stitching costs extra", pack `uttar-pradesh-hindi-easy-4` (Uttar Pradesh)
+
+- Time: 6.60 to 9.23 seconds
+- Urdu: ہاں، اس کا الگ سے پیسہ لگتا ہے۔
+- Devanagari: हाँ, उसका अलग से पैसा लगता है।
+- Roman: haan, uska alag se paisa lagta hai.
+- English: Yes, that costs extra.
+- Verdict:
+
+#### Line 4
+
+Recording xe456ed7ee3, "It takes four or five days", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 5.24 to 8.61 seconds
+- Urdu: ہاں، تین دن تو نہیں، چار پانچ دن تو کم سے کم لگتا ہی ہے۔
+- Devanagari: हाँ, तीन दिन तो नहीं, चार पाँच दिन तो कम से कम लगता ही है।
+- Roman: haan, teen din to nahin, chaar paanch din to kam se kam lagta hi hai.
+- English: Well, not three days. It does take four or five days at least.
+- Verdict:
+
+#### Line 5
+
+Recording xa3f61c8c68, "Two thousand rupees per person", pack `uttar-pradesh-easy-4` (Uttar Pradesh)
+
+- Time: 6.76 to 11.55 seconds
+- Urdu: سر، اس میں تو کچھ زیادہ مہنگا لگ رہا ہے، کار کا بتا دیں گے؟
+- Devanagari: सर, इसमें तो कुछ ज़्यादा महँगा लग रहा है, कार का बता देंगे?
+- Roman: sir, ismein to kuchh zyaada mehnga lag raha hai, car ka bata denge?
+- English: Sir, this seems a bit too expensive. Could you tell me about a car?
+- Verdict:
+
+#### Line 6
+
+Recording x68fdbc100c, "Flowers fall when you speak", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Time: 24.63 to 28.68 seconds
+- Urdu: اردو میں شاعری بھی ہوتی ہے، جو کہ بہت پیاری لگتی ہے۔
+- Devanagari: उर्दू में शायरी भी होती है, जो कि बहुत प्यारी लगती है।
+- Roman: Urdu mein shaayari bhi hoti hai, jo ki bahut pyaari lagti hai.
+- English: There's poetry in Urdu too, which sounds very lovely.
+- Verdict:
+
+#### Line 7
+
+Recording xcadd3bbcaa, "Learning to sing takes practice", pack `uttar-pradesh-hindi-2` (Uttar Pradesh)
+
+- Time: 230.27 to 232.83 seconds
+- Urdu: ہمیں سننا اچھا لگتا ہے بھوجپوری گانا۔
+- Devanagari: हमें सुनना अच्छा लगता है भोजपुरी गाना।
+- Roman: humein sunna achha lagta hai Bhojpuri gaana.
+- English: I like listening to Bhojpuri songs.
+- Verdict:
+
+#### Line 8
+
+Recording xf92296ee43, "Scared of water and swimming", pack `delhi-easy-4` (Delhi)
+
+- Time: 9.68 to 15.12 seconds
+- Urdu: تو میرا بہت من کرتا تھا، پر مجھے ڈر لگتا تھا، کہیں میں ڈوب نہ جاؤں کہیں۔
+- Devanagari: तो मेरा बहुत मन करता था, पर मुझे डर लगता था, कहीं मैं डूब न जाऊँ कहीं।
+- Roman: to mera bahut man karta tha, par mujhe dar lagta tha, kahin main doob na jaaoon kahin.
+- English: So I really wanted to, but I was afraid I might drown.
+- Verdict:
+
+#### Line 9
+
+Recording x1440bae6b6, "I like it, book one", pack `delhi-easy-4` (Delhi)
+
+- Time: 0.25 to 3.63 seconds
+- Urdu: مجھے یہ اچھا لگا، تو آپ یہ ایک میرا بک کر دیجیے۔
+- Devanagari: मुझे यह अच्छा लगा, तो आप यह एक मेरा बुक कर दीजिए।
+- Roman: mujhe yeh achha laga, to aap yeh ek mera book kar deejiye.
+- English: I like this one, so please book one for me.
+- Verdict:
+
+#### Line 10
+
+Recording xef1d31c6bd, "New dishes during lockdown", pack `lucknow-2-2` (Lucknow)
+
+- Time: 77.63 to 82.17 seconds
+- Urdu: ہم نے انڈا رول بنایا، وہ بھی بہت ہی اچھا لگا۔
+- Devanagari: हमने अंडा रोल बनाया, वह भी बहुत ही अच्छा लगा।
+- Roman: humne anda roll banaaya, woh bhi bahut hi achha laga.
+- English: I made egg rolls, and they were really good too.
+- Verdict:
+
+### Getting it, finding it (set `milna`)
+
+#### Line 1
+
+Recording x084cf23238, "My brother gave me your number", pack `bihar-easy-4` (Bihar)
+
+- Time: 7.64 to 9.06 seconds
+- Urdu: یہ نمبر آپ کو کہاں سے ملا؟
+- Devanagari: यह नंबर आपको कहाँ से मिला?
+- Roman: yeh number aapko kahaan se mila?
+- English: Where did you get this number?
+- Verdict:
+
+#### Line 2
+
+Recording xac865997f9, "Message received, when will you come", pack `delhi-easy-4` (Delhi)
+
+- Time: 2.27 to 4.58 seconds
+- Urdu: ہاں ہاں، میسج تو ملا ہے مجھے۔
+- Devanagari: हाँ हाँ, मैसेज तो मिला है मुझे।
+- Roman: haan haan, message to mila hai mujhe.
+- English: Yes, yes, I did get the message.
+- Verdict:
+
+#### Line 3
+
+Recording xef25eba9a0, "Computer work and a headache", pack `madhya-pradesh-hindi-easy-4` (Madhya Pradesh)
+
+- Time: 6.87 to 11.17 seconds
+- Urdu: سر، وہ میں نے کھا لیے ہیں، لیکن آرام نہیں مل رہا ہے۔
+- Devanagari: सर, वो मैंने खा लिए हैं, लेकिन आराम नहीं मिल रहा है।
+- Roman: sir, wo maine kha liye hain, lekin aaraam nahin mil raha hai.
+- English: Sir, I've taken them, but I'm not getting any relief.
+- Verdict:
+
+#### Line 4
+
+Recording xc553ae44d8, "Land to build a house", pack `bihar` (Bihar)
+
+- Time: 28.27 to 30.98 seconds
+- Urdu: وقت نہیں ملا۔
+- Devanagari: वक़्त नहीं मिला।
+- Roman: waqt nahin mila.
+- English: I didn't get the time.
+- Verdict:
+
+#### Line 5
+
+Recording x3f36e46e9a, "Is there any malai kofta left?", pack `delhi` (Delhi)
+
+- Time: 75.90 to 78.37 seconds
+- Urdu: جی، مٹن کی تو نہیں ملتی یہاں پہ۔
+- Devanagari: जी, मटन की तो नहीं मिलती यहाँ पे।
+- Roman: ji, mutton ki to nahin milti yahaan pe.
+- English: No, you can't get the mutton one here.
+- Verdict:
+
+#### Line 6
+
+Recording x26dd88a23f, "This tea is terrible!", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 177.66 to 180.61 seconds
+- Urdu: بس میڈم، پانچ منٹ کے اندر آپ کو چائے مل جائے گی۔
+- Devanagari: बस मैडम, पाँच मिनट के अंदर आपको चाय मिल जाएगी।
+- Roman: bas madam, paanch minute ke andar aapko chaay mil jaayegi.
+- English: Just a moment, madam, you'll get your tea within five minutes.
+- Verdict:
+
+#### Line 7
+
+Recording x5a51707fdc, "Tiger park trip clashes with exams", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 32.24 to 36.21 seconds
+- Urdu: لیکن میم، ایسا تو کچھ نوٹس ہم کو ملا نہیں تھا، بچے لوگ تو بتائے ہی نہیں ہم کو۔
+- Devanagari: लेकिन मैम, ऐसा तो कुछ नोटिस हमको मिला नहीं था, बच्चे लोग तो बताए ही नहीं हमको।
+- Roman: lekin ma'am, aisa to kuchh notice humko mila nahin tha, bachche log to bataaye hi nahin humko.
+- English: But ma'am, we never got any such notice. The children didn't even tell us.
+- Verdict:
+
+#### Line 8
+
+Recording x631aff853d, "Please help me leave school quickly", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Time: 86.17 to 87.87 seconds
+- Urdu: وہ آپ کو دو دن میں ملے گا۔
+- Devanagari: वह आपको दो दिन में मिलेगा।
+- Roman: woh aapko do din mein milega.
+- English: You'll get it in two days.
+- Verdict:
+
+#### Said just before line 8
+
+Recording x631aff853d, "Please help me leave school quickly", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Time: 82.62 to 85.38 seconds
+- Urdu: تو میم، وہ مجھے کب تک مل جائے گا؟
+- Devanagari: तो मैम, वह मुझे कब तक मिल जाएगा?
+- Roman: to ma'am, woh mujhe kab tak mil jaayega?
+- English: So ma'am, by when will I get it?
+- Verdict:
+
+#### Line 9
+
+Recording x9e6a69d0bb, "The art shops near us", pack `delhi` (Delhi)
+
+- Time: 6.20 to 9.83 seconds
+- Urdu: ان کے پاس ہاتھ سے بنا ہوا سامان بھی ملتا ہے۔
+- Devanagari: उनके पास हाथ से बना हुआ सामान भी मिलता है।
+- Roman: unke paas haath se bana hua saamaan bhi milta hai.
+- English: You can get handmade things from them too.
+- Verdict:
+
+#### Line 10
+
+Recording xb9d6a50ada, "I'm looking for a job", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 36.84 to 40.07 seconds
+- Urdu: تو میڈم، جیسے سیلری الری کتنی ملے گی میڈم؟
+- Devanagari: तो मैडम, जैसे सैलरी उलरी कितनी मिलेगी मैडम?
+- Roman: to madam, jaise salary ulri kitni milegi madam?
+- English: So madam, what about the salary and all that, how much will I get, madam?
+- Verdict:
+
+### The one that (set `jo`)
+
+#### Line 1
+
+Recording x710de004aa, "Sewing and knitting in the village", pack `uttar-pradesh-hindi-easy-4` (Uttar Pradesh)
+
+- Time: 9.83 to 12.61 seconds
+- Urdu: جو ملتا ہے، وہ لے لیتی ہوں۔
+- Devanagari: जो मिलता है, वो ले लेती हूँ।
+- Roman: jo milta hai, wo le leti hoon.
+- English: I take whatever I can get. (a woman speaking)
+- Verdict:
+
+#### Line 2
+
+Recording x803b4e5572, "Is my address right?", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 19.26 to 21.54 seconds
+- Urdu: جی جی، میں نے جو لوکیشن ڈالی ہے، وہ صحیح ہے۔
+- Devanagari: जी जी, मैंने जो लोकेशन डाली है, वह सही है।
+- Roman: ji ji, maine jo location daali hai, woh sahi hai.
+- English: Yes, yes, the location I put in is right.
+- Verdict:
+
+#### Line 3
+
+Recording x0606c853b2, "The famous sweet shop", pack `bihar` (Bihar)
+
+- Time: 14.36 to 19.23 seconds
+- Urdu: مجھے کچھ مٹھائی، جو فیمس ہے آپ کے یہاں کی، وہ خاص مٹھائی چاہیے۔
+- Devanagari: मुझे कुछ मिठाई, जो फ़ेमस है आपके यहाँ की, वह ख़ास मिठाई चाहिए।
+- Roman: mujhe kuchh mithaai, jo famous hai aapke yahaan ki, woh khaas mithaai chaahiye.
+- English: I want some sweets, the special ones that your place is famous for.
+- Verdict:
+
+#### Line 4
+
+Recording x14df59bdf3, "A bed and sofa, ready when?", pack `bihar` (Bihar)
+
+- Time: 35.96 to 39.01 seconds
+- Urdu: ہم کو جو سب سے زیادہ مہنگا ہو، ہم کو وہی چاہیے۔
+- Devanagari: हमको जो सबसे ज़्यादा महँगा हो, हमको वही चाहिए।
+- Roman: humko jo sabse zyaada mehnga ho, humko wahi chaahiye.
+- English: Whichever is the most expensive, that's the one I want.
+- Verdict:
+
+#### Line 5
+
+Recording x3c345149ad, "A place on the main road", pack `delhi-easy-4` (Delhi)
+
+- Time: 10.03 to 14.29 seconds
+- Urdu: کوئی نہیں جی، آپ کی پسند ہماری پسند، آپ کو جو چاہیے وہی دلوائیں گے جی آپ کو۔
+- Devanagari: कोई नहीं जी, आपकी पसंद हमारी पसंद, आपको जो चाहिए वही दिलवाएँगे जी आपको।
+- Roman: koi nahin ji, aapki pasand hamaari pasand, aapko jo chaahiye wahi dilwaayenge ji aapko.
+- English: Not to worry, your choice is our choice. We'll get you just what you want.
+- Verdict:
+
+#### Line 6
+
+Recording x330b2401e3, "We've run out of gas", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 132.92 to 136.45 seconds
+- Urdu: ٹھیک ہے، وہ پرانا جو خالی ہو گیا ہے، اس کو بھی لے کے چلے جائیں۔
+- Devanagari: ठीक है, वह पुराना जो ख़ाली हो गया है, उसको भी ले के चले जाएँ।
+- Roman: theek hai, woh puraana jo khaali ho gaya hai, usko bhi le ke chale jaayen.
+- English: All right, and please take away the old one that's empty as well.
+- Verdict:
+
+#### Line 7
+
+Recording x5ef3bc5f24, "A price for a welding machine", pack `lucknow-2-2` (Lucknow)
+
+- Time: 122.76 to 126.58 seconds
+- Urdu: تو آئیے، آپ میری شاپ پہ دیکھ لیجیے، جو آپ کو اچھی لگے وہ آپ لے لیجیے۔
+- Devanagari: तो आइए, आप मेरी शॉप पे देख लीजिए, जो आपको अच्छी लगे वह आप ले लीजिए।
+- Roman: to aaiye, aap meri shop pe dekh leejiye, jo aapko achhi lage woh aap le leejiye.
+- English: So come and have a look in my shop, and take the one you like.
+- Verdict:
+
+#### Line 8
+
+Recording xab66d0f69a, "Today's price for carrots and tomatoes", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 115.64 to 120.13 seconds
+- Urdu: ہمارا ایڈریس تو وہی ہے، منڈی سمیتی کے پیچھے جو گلی جا رہی ہے، وہاں پہ ہماری دکان ہے۔
+- Devanagari: हमारा एड्रेस तो वही है, मंडी समिति के पीछे जो गली जा रही है, वहाँ पे हमारी दुकान है।
+- Roman: hamaara address to wahi hai, mandi samiti ke peechhe jo gali ja rahi hai, wahaan pe hamaari dukaan hai.
+- English: Our address is the same. Our shop is in the lane that runs behind the market committee.
+- Verdict:
+
+#### Line 9
+
+Recording xef25eba9a0, "Computer work and a headache", pack `madhya-pradesh-hindi-easy-4` (Madhya Pradesh)
+
+- Time: 3.61 to 8.10 seconds
+- Urdu: جی، جو آپ کی دوائیاں لکھی ہوئی تھیں، وہ آپ لے رہے ہیں؟
+- Devanagari: जी, जो आपकी दवाइयाँ लिखी हुई थीं, वो आप ले रहे हैं?
+- Roman: ji, jo aapki dawaaiyaan likhi hui thin, wo aap le rahe hain?
+- English: Yes, are you taking the medicines that were prescribed for you?
+- Verdict:
+
+#### Line 10
+
+Recording x2bb54cea5b, "Summer power cuts", pack `lucknow-2-2` (Lucknow)
+
+- Time: 5.14 to 9.05 seconds
+- Urdu: جو بجلی آتی ہے، وہ تقریباً بیس سے بائیس گھنٹے آتی ہے۔
+- Devanagari: जो बिजली आती है, वह तक़रीबन बीस से बाईस घंटे आती है।
+- Roman: jo bijli aati hai, woh taqreeban bees se baais ghante aati hai.
+- English: The electricity we get is on for about twenty to twenty-two hours.
+- Verdict:
+
+### Having it done (set `karwaana`)
+
+#### Line 1
+
+Recording xfafe9e7a1e, "Twelve blouses before the wedding", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 2.95 to 6.63 seconds
+- Urdu: میم، ہمیں بلاؤز سلوانا ہے۔
+- Devanagari: मैम, हमें ब्लाउज़ सिलवाना है।
+- Roman: ma'am, humein blouse silwaana hai.
+- English: Ma'am, I want to have a blouse stitched.
+- Verdict:
+
+#### Line 2
+
+Recording x14d669e797, "Getting the car serviced", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 0.25 to 4.07 seconds
+- Urdu: سر، وہ مجھے میری گاڑی کی سروس کروانی ہے سر۔
+- Devanagari: सर, वह मुझे मेरी गाड़ी की सर्विस करवानी है सर।
+- Roman: sir, woh mujhe meri gaadi ki service karwaani hai sir.
+- English: Sir, I want to have my car serviced, sir.
+- Verdict:
+
+#### Line 3
+
+Recording x7912103f7f, "Water bottles for the wedding guests", pack `lucknow-2-1` (Lucknow)
+
+- Time: 36.06 to 39.78 seconds
+- Urdu: تو ہم لوگ کنٹینر منگواتے ہیں۔
+- Devanagari: तो हम लोग कंटेनर मँगवाते हैं।
+- Roman: to hum log container mangwaate hain.
+- English: So we have containers brought.
+- Verdict:
+
+#### Line 4
+
+Recording xc4d16b1ef3, "Wood for a double bed", pack `uttar-pradesh-3-2` (Uttar Pradesh)
+
+- Time: 28.47 to 31.24 seconds
+- Urdu: مجھے ایک ڈبل بیڈ بنوانا ہے۔
+- Devanagari: मुझे एक डबल बेड बनवाना है।
+- Roman: mujhe ek double bed banwaana hai.
+- English: I want to have a double bed made.
+- Verdict:
+
+#### Line 5
+
+Recording x087b06e69f, "How long does a facial take?", pack `lucknow-2-2` (Lucknow)
+
+- Time: 71.87 to 74.44 seconds
+- Urdu: آپ کون کون سا میک اپ کروانا چاہیں گی؟
+- Devanagari: आप कौन-कौन सा मेकअप करवाना चाहेंगी?
+- Roman: aap kaun-kaun sa makeup karwaana chaahengi?
+- English: Which kinds of make-up would you like to have done? (to a woman)
+- Verdict:
+
+#### Line 6
+
+Recording x39283b9024, "What's the delivery charge?", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 4.38 to 9.54 seconds
+- Urdu: تو ڈلیور آپ کروا دو گے، یا آنا پڑے گا؟
+- Devanagari: तो डिलीवर आप करवा दोगे, या आना पड़ेगा?
+- Roman: to deliver aap karwa doge, ya aana padega?
+- English: So will you have it delivered, or will I have to come?
+- Verdict:
+
+#### Line 7
+
+Recording x92b7bf513b, "Fruit packed and sent home", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 6.05 to 9.39 seconds
+- Urdu: بھائی، ہم کو کچھ یہ فروٹ پیک کروانا تھا، اس ٹائم ہو جائیں گے کیا؟
+- Devanagari: भाई, हमको कुछ यह फ़्रूट पैक करवाना था, इस टाइम हो जाएँगे क्या?
+- Roman: bhai, humko kuchh yeh fruit pack karwaana tha, is time ho jaayenge kya?
+- English: Brother, I wanted to have some fruit packed. Can it be done now?
+- Verdict:
+
+#### Line 8
+
+Recording x3cd382f428, "Bus or train to Haridwar?", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 120.73 to 123.78 seconds
+- Urdu: نہیں، تو آپ کو کیمرہ، آپ کو کیمرہ لگوانا چاہیے گاڑی پر۔
+- Devanagari: नहीं, तो आपको कैमरा, आपको कैमरा लगवाना चाहिए गाड़ी पर।
+- Roman: nahin, to aapko camera, aapko camera lagwaana chaahiye gaadi par.
+- English: No, then you should have a camera, you should have a camera put on the car.
+- Verdict:
+
+#### Line 9
+
+Recording xd3d1cb7d18, "Please wash my muddy car", pack `bihar` (Bihar)
+
+- Time: 98.35 to 100.06 seconds
+- Urdu: ٹھیک ہے، بھجوا دیجیے۔
+- Devanagari: ठीक है, भिजवा दीजिए।
+- Roman: theek hai, bhijwa deejiye.
+- English: All right, have it sent over.
+- Verdict:
+
+#### Line 10
+
+Recording x694a6baed5, "Broken bicycle, missed days at work", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 10.62 to 13.76 seconds
+- Urdu: تو سائیکل بنوا لینا چاہیے تھا نا، پیسہ کس لیے دیتے ہیں؟
+- Devanagari: तो साइकिल बनवा लेना चाहिए था ना, पैसा किसलिए देते हैं?
+- Roman: to cycle banwa lena chaahiye tha na, paisa kisliye dete hain?
+- English: Then you should have had the bicycle mended. What do we give you money for?
+- Verdict:
+
 ### "hum" for "I" (set `hum`)
 
 #### Line 1
