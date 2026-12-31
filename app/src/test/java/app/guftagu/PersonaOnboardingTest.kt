@@ -247,7 +247,7 @@ class PersonaOnboardingTest {
         // Continue WITHOUT typing an alias
         tap("आगे बढ़ें")
         assertTrue(app.privateLibrary.profile.audioFirst)
-        assertEquals("मददगार", app.privateLibrary.profile.alias)
+        assertEquals("रहनुमा", app.privateLibrary.profile.alias)
 
         // Pair via pasted remote video-call link
         tap("क्यूआर स्कैन करें")

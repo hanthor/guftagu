@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-private val ROUNDS = listOf("Your helper is you", "Now you're yourself")
+private val ROUNDS = listOf("Your guide is you", "Now you're yourself")
 private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" else step.label
 
 @Composable fun SwapsEntry(env: Env, open: (String) -> Unit) {
@@ -22,7 +22,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
 
 /** Every situation there is. What the pair is in the middle of leads. */
 @Composable fun SwapsScreen(env: Env, open: (String) -> Unit) = Page("Be me for a while", env) {
-    Quiet("Your helper plays you, and you play the other person. So you hear first what you could say. Then you swap.")
+    Quiet("Your guide plays you, and you play the other person. So you hear first what you could say. Then you swap.")
     val s = env.store
     fun begun(r: RolePlay) = Swaps.key(r) !in s.finished && (0 until RolePlay.TIMES).any { s.event(Swaps.id(r, it)).done > 0 }
     env.content.rolePlays.sortedByDescending(::begun).forEach { r ->
@@ -53,7 +53,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
                     if (step == null) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.size(20.dp), MaterialTheme.colorScheme.secondary)
                 }
                 val (you, helper) = Swaps.start(round).let { it.part(play, true) to it.part(play, false) }
-                Text(tr("You: %s", env.gist(you.who))); Text(tr("Your helper: %s", env.gist(helper.who)))
+                Text(tr("You: %s", env.gist(you.who))); Text(tr("Your guide: %s", env.gist(helper.who)))
                 if (round == at && step == EventStep.RECORD) Say(env, Swaps.ASK[round])
                 if (story != null) PlayBar(env, remember(story) { story.toClip() })
                 // What is done can be done again.
@@ -79,7 +79,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
         at != null && round > at && next != null || next != null && step > next || step != EventStep.RECORD && story == null -> SwapScreen(env, play, open)
         step == EventStep.RECORD -> PlayRound(env, play, round)
         step == EventStep.CLEAR -> if (round == 0) ClearUp(env, Swaps.guide(play, round), story!!, over = over)
-            else ClearUp(env, Swaps.guide(play, round), story!!, "Listen right through first. Then go back to where you were looking for a word, and ask your helper how it's said.", Swaps.BETTER, over)
+            else ClearUp(env, Swaps.guide(play, round), story!!, "Listen right through first. Then go back to where you were looking for a word, and ask your guide how it's said.", Swaps.BETTER, over)
         else -> EventWords(env, Swaps.guide(play, round), story!!, over)
     }
 }
@@ -110,7 +110,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
         }
     }) {
         when (run.step) {
-            RoleStep.PASS -> Text(tr("Give the phone to your helper."), style = MaterialTheme.typography.titleLarge)
+            RoleStep.PASS -> Text(tr("Give the phone to your guide."), style = MaterialTheme.typography.titleLarge)
             // The helper's card stands alone, so that nothing on it is in English.
             RoleStep.HELPER -> {
                 Text(play.scene.read(script), style = MaterialTheme.typography.bodyLarge)
@@ -118,7 +118,7 @@ private fun label(step: EventStep) = if (step == EventStep.RECORD) "Act it out" 
                 HelperCard(play, run, script, secret = true)
             }
             else -> {
-                Text(tr(if (round == 0) "Listen for what your helper says in your place. You can use it next time." else "Now it's your turn. Use what you heard. Something is different this time."), style = MaterialTheme.typography.bodyLarge)
+                Text(tr(if (round == 0) "Listen for what your guide says in your place. You can use it next time." else "Now it's your turn. Use what you heard. Something is different this time."), style = MaterialTheme.typography.bodyLarge)
                 LearnerCard(env, play, run, secret = true)
                 HelperScript(script) { script = it }
             }

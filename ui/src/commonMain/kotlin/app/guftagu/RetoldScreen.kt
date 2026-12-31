@@ -126,7 +126,7 @@ import androidx.compose.ui.unit.dp
         Quiet(when (told.way) {
             Way.DETAIL -> "You know what happens. Listen to how it's said now that it's over."
             Way.FLOW -> "The same story, faster. Let it run, and look at the pictures."
-            Way.MEMORY -> "Your helper told this one without looking. Find each picture yourself as you listen."
+            Way.MEMORY -> "Your guide told this one without looking. Find each picture yourself as you listen."
         })
         PlayBar(env, clip)
         if (told.way != Way.MEMORY) MarkedPage(env, pages[now], emptyList(), tr("Picture %d", now + 1))

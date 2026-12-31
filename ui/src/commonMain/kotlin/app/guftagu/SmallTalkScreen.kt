@@ -105,7 +105,7 @@ import kotlinx.coroutines.delay
 @Composable fun SmallNotesScreen(env: Env) = Page("What you've learned about people", env) {
     var sure by remember { mutableStateOf("") }
     Quiet("These notes stay on this device only, and out of every backup.")
-    if (env.smallNotes.all.isEmpty()) Quiet("No notes yet. Each meeting with a helper opens with a question.")
+    if (env.smallNotes.all.isEmpty()) Quiet("No notes yet. Each meeting with a guide opens with a question.")
     env.smallNotes.all.forEach { l -> key(l.ask) { Panel {
         Text(SmallTalk.question(l.ask)?.let(env::gist).orEmpty(), style = MaterialTheme.typography.titleMedium)
         Noted(l)

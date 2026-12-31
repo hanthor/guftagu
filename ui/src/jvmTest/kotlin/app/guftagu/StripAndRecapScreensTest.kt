@@ -323,7 +323,7 @@ class StripAndRecapScreensTest {
 
         ui.runOnIdle { role = "learner" }
         ui.waitForIdle()
-        ui.onNodeWithText("Session recap from your nurturer").assertIsDisplayed()
+        ui.onNodeWithText("Session recap from your guide").assertIsDisplayed()
         ui.onNodeWithText("Saved to Personal recordings").assertIsDisplayed()
     }
 
@@ -398,7 +398,7 @@ class StripAndRecapScreensTest {
         assertEquals(NewWord("sess_words_1", 1, WordMark("strips/guest-01.jpg")), learnerLib.stories.single().newWord)
 
         ui.runOnIdle { role = "learner" }; ui.waitForIdle()
-        ui.onNodeWithText("New words from your helper").performScrollTo().assertIsDisplayed()
+        ui.onNodeWithText("New words from your guide").performScrollTo().assertIsDisplayed()
     }
 
     private fun assertNoLatin() = ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()

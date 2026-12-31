@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
                 if (next) Text(tr("Next"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                 Text(tr(m.step.title), style = MaterialTheme.typography.titleMedium)
                 Quiet(m.step.sub)
-                val notes = listOfNotNull(tr("With a helper").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough })
+                val notes = listOfNotNull(tr("With a guide").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough })
                 if (notes.isNotEmpty()) Text(notes.joinToString(" · "), style = MaterialTheme.typography.labelLarge)
             }
             if (m.enough) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.padding(start = 12.dp).size(20.dp), MaterialTheme.colorScheme.secondary)

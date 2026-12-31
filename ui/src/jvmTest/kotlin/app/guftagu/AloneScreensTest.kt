@@ -52,13 +52,13 @@ class AloneScreensTest {
         store.update { it.withPhase(1) }; mount(); assertTrue(shows("Practise with someone")); go(TOGETHER); shot("asked")
         tap("I have nobody to practise with"); assertTrue(store.settings.alone); assertTrue(shows("You're through this level when")); assertTrue(shows(Alone.end(1)!!.en)); Alone.standIns(1).forEach { assertTrue(shows(it.name)); assertTrue(shows(it.why.en)) }; shot("level1")
         go("progress"); ui.onAllNodesWithText("Today").onLast().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle()
-        assertFalse(shows("Practise with someone")); assertFalse(shows("Find people to talk to")); tap("Learning on your own"); tap("I've found someone to practise with"); assertFalse(store.settings.alone); assertTrue(shows("Your helper reads"))
+        assertFalse(shows("Practise with someone")); assertFalse(shows("Find people to talk to")); tap("Learning on your own"); tap("I've found someone to practise with"); assertFalse(store.settings.alone); assertTrue(shows("Your guide reads"))
     }
 
     @Test fun everythingThatStandsInForAHelperOpens() {
         store.update { it.copy(alone = true) }; mount()
-        for (level in 1..6) { store.update { it.withPhase(level) }; go(Alone.PAGE); assertTrue(shows("In place of a helper"), "level $level"); if (level > 1) shot("level$level")
-            for (i in Alone.standIns(level)) { go(Alone.PAGE); tap(i.name); assertFalse(shows("In place of a helper"), i.route); go("asking") } }
+        for (level in 1..6) { store.update { it.withPhase(level) }; go(Alone.PAGE); assertTrue(shows("In place of a guide"), "level $level"); if (level > 1) shot("level$level")
+            for (i in Alone.standIns(level)) { go(Alone.PAGE); tap(i.name); assertFalse(shows("In place of a guide"), i.route); go("asking") } }
     }
 
     @Test fun fromLevelThreeTodayHasAnIdeaEachWeek() {

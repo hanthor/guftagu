@@ -14,8 +14,8 @@ test('structured input toggles Solo/Helper, plays audio, hides text until tap, a
   await p.getByRole('link', { name: /Who is doing it\?/ }).click()
   await p.waitForURL('**/si/pronoun_actions')
 
-  // Toggle With a helper on -> shows helper prompt, then back to Solo -> hides text.
-  await p.getByRole('button', { name: 'With a helper' }).click()
+  // Toggle With a guide on -> shows helper prompt, then back to Solo -> hides text.
+  await p.getByRole('button', { name: 'With a guide' }).click()
   await p.getByText('Say this aloud, then let them tap the picture.').waitFor()
   await p.getByRole('button', { name: 'Solo' }).click()
   assert.equal(await p.getByText('Say this aloud, then let them tap the picture.').count(), 0)

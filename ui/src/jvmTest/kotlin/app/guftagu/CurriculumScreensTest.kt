@@ -100,7 +100,7 @@ class CurriculumScreensTest {
         show(); tap("Where you are"); tap("See the activities")
         val road = Road.of(1, Tally(content, emptyList(), store)); val names = road.map { it.step.title }
         val at = names.map { n -> onAllNodes(hasText(n) and hasClickAction()).onFirst().fetchSemanticsNode().positionInRoot.y }
-        assertEquals(at.sorted(), at); assertTrue(has("Finished: 3 of 12")); assertTrue(has("With a helper")); assertFalse(has("Take the short check"))
+        assertEquals(at.sorted(), at); assertTrue(has("Finished: 3 of 12")); assertTrue(has("With a guide")); assertFalse(has("Take the short check"))
         onNode(hasText("Next") and hasText("Hear it and do it")).assertExists()
         // An earlier or a later level is a tap away, and so is what is in it.
         tap("Level 2"); assertTrue(has("Old tales")); assertFalse(has("Next")); tap("Old tales"); assertTrue(has(content.fables[0].title)); back(); assertTrue(has("Role-plays for two"))
@@ -122,7 +122,7 @@ class CurriculumScreensTest {
     @Test fun `whoever has no helper finds what stands in for one, and the way back`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
         show(); tap("Where you are"); tap("See the activities"); assertFalse(has("Learning on your own"))
-        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a helper")); tap("See the activities"); assertTrue(has("First words, one at a time"))
+        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a guide")); tap("See the activities"); assertTrue(has("First words, one at a time"))
     }
 
     @Test fun `the end of a level offers the check and forces nothing`() = runComposeUiTest {
