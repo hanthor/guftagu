@@ -288,7 +288,7 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 
 ### 6.2 Construction Frame Proceduralization (Phase 3+ Only)
 - **Strict ALG Phase 1–2 gate:** Declarative notices and contrast checks never appear in Phases 1–2 (`StructuredInput.kt` remains purely referential).
-- **`Frames.kt` (8 Hindustani frames):** `ne`, `need`, `can`, `do`, `used`, `if`, `you`, `hum`, each with **4 meaning-forced audio-first discrimination items** (no textbook fill-in-the-blank clozes).
+- **`Frames.kt` and `frames.txt` (8 Hindustani frames):** `ne`, `need`, `can`, `do`, `used`, `if`, `you`, `hum`, each with **4 meaning-forced audio-first discrimination items** (no textbook fill-in-the-blank clozes).
 - **Diagnostic breakdown:** Adds `Stop.FRAME` (*"How the sentence was put"*) in `ClipScreen` (`What stopped you?`), marks `need-frame:<id>` for a `+1.2f` Today boost on `Act.REAL`, and renders a collapsible `"Why this form?"` card on Stage 5 for Phase 3+ learners.
 - **Interleaved contrast in `FormScreen`:** After 10 flooded audio lines, plays 4 mixed audio-first meaning/intent contrast cards before free speaking.
 
