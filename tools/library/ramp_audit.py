@@ -229,8 +229,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'solo_active'],
         'status': 'built',
-        'built_in': 'real.txt (# form 8 sets, # talk 7 sets)',
-        'gap_note': 'Add 4-6 more high-friction forms (kar ke, wala, lagna, milna, hone laga) and tie floods to learner output struggles.',
+        'built_in': 'real.txt (# form 14 sets, # talk 7 sets); Reach.kt offers the forms a learner tries and misses',
+        'gap_note': 'Have a native speaker hear the six newest sets.',
     },
     {
         'id': 'host_stories_3b',
