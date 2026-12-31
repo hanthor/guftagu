@@ -3,6 +3,8 @@
 import { h, icon } from './dom.js'
 import * as tape from './tape.js'
 import helper from './helper.js'
+import more from './more.js'
+import listening from './play.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -27,7 +29,7 @@ export default function pages(kit) {
   // ---- Telling something, and listening back.
   /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
   async function texts(more = '') {
-    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales]].flat().filter(Boolean)
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales], all.some(r => r.startsWith('form-')) && [load.real]].flat().filter(Boolean)
     await Promise.all(need.map(f => f())).catch(() => {})
   }
   const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
@@ -48,7 +50,7 @@ export default function pages(kit) {
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.round.startsWith('form-') ? '/forms' : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
       h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), count, problem),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), a.fixes.map(written)),
@@ -319,5 +321,5 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  return { tell, told, topics, life, asking, week, ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  return { tell, told, topics, life, asking, week, ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }

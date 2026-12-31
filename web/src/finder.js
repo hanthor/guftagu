@@ -7,14 +7,16 @@ async function start(files, saved) {
   web = new Web(n => parts[n] || '', index, titles, saved, () => 0, () => {}); web.texts(all); web.loadTalks(dialogues); web.loadStories(stories); web.loadBridge(bridge); web.tales(tales)
 }
 let started, book
-onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry, spectrum } }) => {
+const dictionary = dict => book ??= text(dict).then(t => web.book(t)).catch(e => { book = null; throw e })
+onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry, spectrum, look } }) => {
   try {
     if (files) { started = start(files, saved); await started; return postMessage({ n, got: true }) }
     if (entry) {   // only what a word's sheet needs, the first time one is opened
-      await started; await (book ??= text(dict).then(t => web.book(t)).catch(e => { book = null; throw e }))
+      await started; await dictionary(dict)
       if (spectrum !== undefined) web.spectrum(spectrum)
       return postMessage({ n, got: web.entry(entry) })
     }
+    if (look !== undefined) { await started; await dictionary(dict); return postMessage({ n, got: web.look(look) }) }
     await started
     postMessage({ n, got: told !== undefined ? web.findTold(told) : find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known) })
   } catch (e) { postMessage({ n, failed: String(e) }) }
