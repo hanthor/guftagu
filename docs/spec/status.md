@@ -7,11 +7,11 @@
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
 | [Phase 1](phase-1.md) | 19 | 3 | 5 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
-| [Phase 3](phase-3.md) | 9 | 6 | 3 |
+| [Phase 3](phase-3.md) | 10 | 5 | 3 |
 | [Phase 4](phase-4.md) | 7 | 3 | 3 |
 | [Phase 5](phase-5.md) | 3 | 6 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **60** | **32** | **14** |
+| **All** | **61** | **31** | **14** |
 
 ## What can start now
 
@@ -30,7 +30,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Writing and drawing
 
-1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
 1. [P5-10 Reading a lot, alone](phase-5.md#p5-10--reading-a-lot-alone)
@@ -63,11 +62,12 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
-| [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
+| [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 13 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 40 | 40 |
 | [P3-04](phase-3.md#p3-04--tell-me-what-youre-watching) | silent videos | 7 | 7 |
 | [P3-05](phase-3.md#p3-05--be-me-for-a-while) | role plays | 12 | 12 |
+| [P3-06](phase-3.md#p3-06--a-place-we-both-know) | known places | 15 | 12 |
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
 | [P4-04](phase-4.md#p4-04--a-day-in-someones-work) | walks of life | 14 | 12 |
 | [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
@@ -98,7 +98,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
 | [P3-01 Stories known the world over](phase-3.md#p3-01--stories-known-the-world-over) | partial | people | Eight stories, written by us and read by the phone; a helper isn't yet asked to tell one. |
 | [P3-03 Remember when we…](phase-3.md#p3-03--remember-when-we) | partial | code | Questions to ask, but no photos. |
-| [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know) | partial | content | Maps can be drawn for one's own story; no guide for places or objects. |
 | [P3-08 Building a story by turns](phase-3.md#p3-08--building-a-story-by-turns) | missing | code | All of it. |
 | [P3-10 Know the plot before you hear it](phase-3.md#p3-10--know-the-plot-before-you-hear-it) | partial | code | The plots are there; spreading them over days is not. |
 | [P3-13 Topics I already know well](phase-3.md#p3-13--topics-i-already-know-well) | partial | people | Twelve subjects to speak on, and few recordings that explain. |

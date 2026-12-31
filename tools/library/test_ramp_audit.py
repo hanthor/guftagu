@@ -177,7 +177,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 453
+    assert md['entries'] == 481
     assert md['stories_total'] == 47
     assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']

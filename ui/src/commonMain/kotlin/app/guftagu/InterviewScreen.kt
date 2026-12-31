@@ -7,8 +7,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** All but the everyday events, which have a page of their own; see [EventsScreen]. */
-private fun guides(env: Env) = env.content.interviews.filter { it.kind != InterviewKind.ROUTINE }
+/** All but those that go step by step, which have pages of their own; see [EventsScreen] and [FamiliarScreen]. */
+private fun guides(env: Env) = env.content.interviews.filter { !it.stepped }
 
 @Composable fun InterviewsEntry(env: Env, open: (String) -> Unit) {
     val all = guides(env)

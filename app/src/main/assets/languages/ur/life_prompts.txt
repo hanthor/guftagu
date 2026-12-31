@@ -30,6 +30,10 @@
 @ سب سے پہلے کس دکان پر گئے؟ | सबसे पहले किस दुकान पर गए? | sabse pehle kis dukaan par gaye? | Which shop did you visit first?
 @ وہاں کیا خریدا؟ | वहाँ क्या ख़रीदा? | wahaan kya khareeda? | What did you buy there?
 @ راستے میں کس سے ملے؟ | रास्ते में किससे मिले? | raaste mein kisse mile? | Who did you meet on the way?
+# place | map | A place we both know | ایک جگہ جو ہم دونوں جانتے ہیں | एक जगह जो हम दोनों जानते हैं | ek jagah jo hum donon jaante hain
+@ بیچ میں کیا ہے؟ | बीच में क्या है? | beech mein kya hai? | What is in the middle?
+@ آنے جانے کا راستہ کدھر ہے؟ | आने-जाने का रास्ता किधर है? | aane-jaane ka raasta kidhar hai? | Where is the way in and out?
+@ اس کے آس پاس کیا کیا ہے؟ | उसके आस-पास क्या-क्या है? | uske aas-paas kya-kya hai? | What is all around it?
 # powercut | frames | Evening without electricity | بجلی چلی جانے کی شام | बिजली चली जाने की शाम | bijli chali jaane ki shaam
 @ لائٹ کب گئی؟ | लाइट कब गई? | light kab gayi? | When did the lights go out?
 @ سب نے کیا کیا؟ | सबने क्या किया? | sabne kya kiya? | What did everyone do?

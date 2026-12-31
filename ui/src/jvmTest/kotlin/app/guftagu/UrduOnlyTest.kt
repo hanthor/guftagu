@@ -202,8 +202,9 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, "${Week.PAGE}:home", Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4", "roles", Swaps.PAGE, Bingo.KEY, YesNo.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Familiar.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, SmallTalk.PAGE, Meeting.PAGE, "${Meeting.ONE}:0", Week.PAGE, "${Week.PAGE}:home", "roles", Swaps.PAGE, Bingo.KEY, YesNo.KEY, Refresh.KEY, "${Refresh.KEY}:${Refresh.TWO}", Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
+            addAll(listOf(Films.PAGE, "${Films.PAGE}:piku", "${Films.PAGE}:piku:0", "${Films.PAGE}:piku:4"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
             c.allStories.forEach { add("story:${it.id}") }
@@ -264,6 +265,16 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             store.event(id) { EventRun(true, listOf("ایک", "دو", "تین"), listOf("نیا"), "private_1", st.ordinal) }
             go("interview:$id"); look("event $st"); go("${Events.STEP}:$id:${st.ordinal}"); look("step $st")
         }
+    }
+
+    @Test fun `a place and a thing they both know`() = walk {
+        welcomed(); voice = true
+        go(Familiar.PAGE); press(Familiar.PAGE)
+        for (id in listOf("place_street", "way_bus", "thing_lock")) for (st in EventStep.entries) {
+            store.event(id) { EventRun(false, listOf("ایک", "دو", "تین"), listOf("نیا"), "private_1", st.ordinal) }
+            go("interview:$id"); look("$id $st"); go("${Events.STEP}:$id:${st.ordinal}"); look("$id step $st")
+        }
+        go(Familiar.PAGE); look("known, begun"); go("sketch:${Sketches.PLACE}"); look("its map")
     }
 
     @Test fun `the lists to draw on`() = walk {
