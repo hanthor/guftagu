@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -265,7 +265,7 @@ const PARTS = {
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
-  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
+  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a helper, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
@@ -1153,6 +1153,31 @@ async function pointSession(id) {
   leave = time; show()
 }
 
+// ---- True or false, about pictures the learner has met. YesNoRun in the core has the rules.
+async function yesNo() {
+  const mine = here(), top = { title: tr('Yes or no?'), back: '/practise/ear' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, top.back, yesNo) } if (mine !== here()) return
+  let run, helper = false; const [time, to] = timed(), speak = line => voice.say('yesno', [line], { whole: true })
+  const start = () => { run = web.yesNo(Math.floor(Math.random() * 2 ** 31)); show() }
+  function show() {
+    if (!run) return page(top, h('p', {}, tr('This is about pictures you already know. Learn a few first.')), link(tr('First words, one at a time'), '/point', 'main'))
+    const s = run.step()
+    if (!s) {
+      voice.stop(); run.keep(); time()
+      return page({ ...top, progress: 100, bottom: [button(tr('Another round'), start, 'edge'), link(tr('Finish'), top.back, 'main')] },
+        h('h2', {}, tr('You understood %d of %d', run.right(), run.total)), quiet('Tap a picture to hear it again.'), pointWords(run.items))
+    }
+    const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', words = () => scripts(s.say, { en: !web.settings().only }), answer = yes => to(() => { run.answer(yes); show() })
+    page({ ...top, progress: 100 * run.progress(), bottom: s.telling ? button(tr('Next'), () => to(() => { run.goOn(); show() }), 'main') : h('div', { class: 'either' }, button(tr('No'), () => answer(false), 'main'), button(tr('Yes'), () => answer(true), 'main')) },
+      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+      h('img', { src: PICS[s.pic], alt: tr('Picture %d', 1), class: 'leaf wide' }),
+      h('h2', {}, tr(s.telling ? 'Not quite. This is how it is:' : 'Is that true?')),
+      helper ? h('div', { class: 'panel' }, quiet(s.telling ? 'Tell them how it is.' : 'Say this aloud. They answer, and you tap what they said.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script]))
+        : mute ? words() : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
+      s.telling && !helper && !mute && button(tr('Show the words'), e => e.currentTarget.replaceWith(words())))
+    if (!helper && !mute) speak(s.say)
+  }
+  leave = time; start()
+}
 // ---- Number bingo for two to four on one screen, or for any number of people who write their own cards. Bingo in the core has the rules.
 async function bingo() {
   const mine = here(), top = { title: tr('Number bingo'), back: '/' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, '/', bingo) } if (mine !== here()) return
@@ -2759,6 +2784,7 @@ function route() {
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/point') return pointList()
   else if (p.startsWith('/point/')) return pointSession(arg)
+  else if (p === '/yesno') return yesNo()
   else if (p === '/do') return doList()
   else if (p.startsWith('/do/')) return doRoutine(arg)
   else if (p === '/put') return putList()
