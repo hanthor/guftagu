@@ -2,9 +2,9 @@ package app.guftagu
 
 /** What a learner and a helper do with one scene, in this order. */
 enum class FilmStep(val label: String, val sub: String) {
-    LOOK("Watch with the sound off", "Tell your helper everything you can see: who is there, where they are, what they do. Ask for the words you're missing."),
+    LOOK("Watch with the sound off", "Tell your guide everything you can see: who is there, where they are, what they do. Ask for the words you're missing."),
     HEAR("Now with the sound", "Watch it again, without subtitles. Say what you understood before you ask."),
-    CLEAR("Clear it up", "Go back, a little at a time. Your helper says each hard part slowly, or in easier words."),
+    CLEAR("Clear it up", "Go back, a little at a time. Your guide says each hard part slowly, or in easier words."),
     WHY("Ask why", "Now ask about what nobody says in the film: customs, feelings, jokes."),
 }
 enum class FilmKind(val label: String) { FILM("Film"), SHORT("Short film"), SERIAL("Serial") }

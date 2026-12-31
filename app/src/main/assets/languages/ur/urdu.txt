@@ -4735,12 +4735,12 @@ Hear these once more | انھیں ایک بار اور سنیے | इन्ह�
 # Films and serials, scene by scene with a helper.
 Watch a film together | ساتھ مل کر فلم دیکھیے | साथ मिलकर फ़िल्म देखिए
 Films and serials, one scene at a time | فلمیں اور ڈرامے، ایک وقت میں ایک منظر | फ़िल्में और सीरियल, एक बार में एक सीन
-Sit down with someone who speaks the language and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times. | زبان بولنے والے کسی شخص کے ساتھ بیٹھیے اور کوئی فلم یا ڈراما چنیے۔ ایک وقت میں چند منٹ کا ایک منظر لیجیے، اور اسے چار بار دیکھیے۔ | ज़बान बोलने वाले किसी शख़्स के साथ बैठिए और कोई फ़िल्म या सीरियल चुनिए। एक बार में कुछ मिनट का एक सीन लीजिए, और उसे चार बार देखिए।
+Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times. | اپنے رہنما کے ساتھ بیٹھیے، یعنی زبان بولنے والے کسی شخص کے ساتھ، اور کوئی فلم یا ڈراما چنیے۔ ایک وقت میں چند منٹ کا ایک منظر لیجیے، اور اسے چار بار دیکھیے۔ | अपने रहनुमा के साथ बैठिए, यानी ज़बान बोलने वाले किसी शख़्स के साथ, और कोई फ़िल्म या सीरियल चुनिए। एक बार में कुछ मिनट का एक सीन लीजिए, और उसे चार बार देखिए।
 Watch with the sound off | آواز بند کر کے دیکھیے | आवाज़ बंद करके देखिए
-Tell your helper everything you can see: who is there, where they are, what they do. Ask for the words you're missing. | جو کچھ نظر آئے، اپنے مددگار کو بتائیے: کون ہے، کہاں ہے، کیا کر رہا ہے۔ جو لفظ نہ آئے، پوچھیے۔ | जो कुछ नज़र आए, अपने मददगार को बताइए: कौन है, कहाँ है, क्या कर रहा है। जो लफ़्ज़ न आए, पूछिए।
+Tell your guide everything you can see: who is there, where they are, what they do. Ask for the words you're missing. | جو کچھ نظر آئے، اپنے رہنما کو بتائیے: کون ہے، کہاں ہے، کیا کر رہا ہے۔ جو لفظ نہ آئے، پوچھیے۔ | जो कुछ नज़र आए, अपने रहनुमा को बताइए: कौन है, कहाँ है, क्या कर रहा है। जो लफ़्ज़ न आए, पूछिए।
 Now with the sound | اب آواز کے ساتھ | अब आवाज़ के साथ
 Watch it again, without subtitles. Say what you understood before you ask. | پھر سے دیکھیے، نیچے لکھے ترجمے کے بغیر۔ پوچھنے سے پہلے بتائیے کہ آپ کیا سمجھے۔ | फिर से देखिए, नीचे लिखे अनुवाद के बिना। पूछने से पहले बताइए कि आप क्या समझे।
-Go back, a little at a time. Your helper says each hard part slowly, or in easier words. | تھوڑا تھوڑا کر کے پیچھے جائیے۔ مددگار ہر مشکل حصہ آہستہ یا آسان لفظوں میں کہے۔ | थोड़ा-थोड़ा करके पीछे जाइए। मददगार हर मुश्किल हिस्सा धीरे या आसान लफ़्ज़ों में कहे।
+Go back, a little at a time. Your guide says each hard part slowly, or in easier words. | تھوڑا تھوڑا کر کے پیچھے جائیے۔ رہنما ہر مشکل حصہ آہستہ یا آسان لفظوں میں کہے۔ | थोड़ा-थोड़ा करके पीछे जाइए। रहनुमा हर मुश्किल हिस्सा धीरे या आसान लफ़्ज़ों में कहे।
 Ask why | وجہ پوچھیے | वजह पूछिए
 Now ask about what nobody says in the film: customs, feelings, jokes. | اب وہ پوچھیے جو فلم میں کوئی نہیں کہتا: رواج، احساس، مذاق۔ | अब वह पूछिए जो फ़िल्म में कोई नहीं कहता: रिवाज, एहसास, मज़ाक़।
 One or two scenes are plenty for a sitting. Stop the film whenever there's something to say. | ایک نشست میں ایک دو منظر کافی ہیں۔ جب کچھ کہنا ہو، فلم روک لیجیے۔ | एक बैठक में एक-दो सीन काफ़ी हैं। जब कुछ कहना हो, फ़िल्म रोक लीजिए।
@@ -4766,6 +4766,6 @@ When you've seen it all | جب پوری دیکھ لیں | जब पूरी �
 Tell the whole story, and talk about it | پوری کہانی سنائیے، اور اس پر بات کیجیے | पूरी कहानी सुनाइए, और उस पर बात कीजिए
 Finished with this scene | یہ منظر ہو گیا | यह सीन हो गया
 About this scene | اس منظر کے بارے میں | इस सीन के बारे में
-Tell your helper the whole story, from beginning to end, as if they hadn't seen it. | اپنے مددگار کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने मददगार को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
+Tell your guide the whole story, from beginning to end, as if they hadn't seen it. | اپنے رہنما کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने रहनुमा को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
 Then talk about it | پھر اس پر بات کیجیے | फिर उस पर बात कीजिए
 We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film. | یہ سوال ہم نے ہر کہانی کے شائع شدہ خلاصوں سے لکھے ہیں، فلم دیکھتے ہوئے نہیں۔ منظر الگ ہو تو فلم کی مانیے۔ | ये सवाल हमने हर कहानी के छपे हुए सारांशों से लिखे हैं, फ़िल्म देखते हुए नहीं। सीन अलग हो तो फ़िल्म की मानिए।

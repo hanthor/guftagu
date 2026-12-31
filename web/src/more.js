@@ -140,7 +140,7 @@ export default function pages(kit, { at, entry, list }) {
     if (mine !== location.href) return
     if (failed) return page({ title: tr('Watch a film together'), back: '/practise/together' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), cinema, 'main'))
     const steps = more().filmSteps()
-    if (!id) return page({ title: tr('Watch a film together'), back: '/practise/together' }, quiet('Sit down with someone who speaks the language and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times.'),
+    if (!id) return page({ title: tr('Watch a film together'), back: '/practise/together' }, quiet('Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times.'),
       panel(...steps.flatMap((s, i) => [h('h3', {}, `${i + 1}. ${s.title}`), small(s.sub)])), quiet("One or two scenes are plenty for a sitting. Stop the film whenever there's something to say."),
       more().films().flatMap(g => [h('h2', {}, g.heading), list(g.films.map(f => entry(`/cinema?n=${f.id}`, f.title, `${f.sub} ${f.facts}`, f.done)))]),
       quiet('We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film.'))
@@ -153,7 +153,7 @@ export default function pages(kit, { at, entry, list }) {
       list([...f.scenes.map((s, i) => entry(`${here}&s=${i}`, tr('Scene %d', i + 1), s.named ? s.gist : '', s.done)), entry(`${here}&s=${last}`, tr("When you've seen it all"), tr('Tell the whole story, and talk about it'), f.done)]))
     const over = key => { more().finish(key); go(here) }
     if (n === last) return page({ title: tr("When you've seen it all"), back: here, bottom: button(tr('Finish'), () => over(f.key), 'main') }, small(f.title),
-      h('h3', {}, tr("Tell your helper the whole story, from beginning to end, as if they hadn't seen it.")), h('h2', {}, tr('Then talk about it')), f.whole.map(asked), studio())
+      h('h3', {}, tr("Tell your guide the whole story, from beginning to end, as if they hadn't seen it.")), h('h2', {}, tr('Then talk about it')), f.whole.map(asked), studio())
     const s = f.scenes[n]; if (!s) return lost()
     page({ title: tr('Scene %d', n + 1), back: here, bottom: button(tr('Finished with this scene'), () => over(s.key), 'main') }, small(f.title), panel(...said(s.title)),
       steps.flatMap((step, i) => [h('h2', {}, `${i + 1}. ${step.title}`), small(step.sub), s.steps[i].ask && [quiet('About this scene'), asked(s.steps[i].ask)], quiet('You could say'), s.steps[i].say.map(asked)].flat()), studio())

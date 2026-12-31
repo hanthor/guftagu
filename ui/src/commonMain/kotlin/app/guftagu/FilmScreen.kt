@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 
 /** How it goes, and the films and serials there are questions for. */
 @Composable fun FilmsScreen(env: Env, open: (String) -> Unit) = Page("Watch a film together", env) {
-    Quiet("Sit down with someone who speaks the language and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times.")
+    Quiet("Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times.")
     Panel { FilmStep.entries.forEachIndexed { i, step -> Text("${i + 1}. ${tr(step.label)}", style = MaterialTheme.typography.titleMedium); Quiet(step.sub) } }
     Quiet("One or two scenes are plenty for a sitting. Stop the film whenever there's something to say.")
     Films.shelves(env.store.settings).forEach { (heading, films) ->
@@ -66,7 +66,7 @@ import androidx.compose.ui.unit.dp
 /** For when the film is over: the story told back, and what to talk about. */
 @Composable fun FilmWholeScreen(env: Env, film: Film, open: (String) -> Unit) = Page("When you've seen it all", env, bottom = { Primary("Finish") { env.speaker.stop(); env.store.finish(film.key); env.back() } }) {
     Quiet(env.gist(film.title))
-    Text(tr("Tell your helper the whole story, from beginning to end, as if they hadn't seen it."), style = MaterialTheme.typography.titleMedium)
+    Text(tr("Tell your guide the whole story, from beginning to end, as if they hadn't seen it."), style = MaterialTheme.typography.titleMedium)
     Heading("Then talk about it")
     film.whole.forEach { Asked(env, it) }
     OutlinedButton({ open("studio:record") }, Modifier.fillMaxWidth()) { Text(tr("Record in Studio")) }
