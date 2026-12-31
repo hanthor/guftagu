@@ -106,10 +106,10 @@ Making tea, packing a bag, a morning: a chain of steps to do, then to say, then 
 ### P2-10 · Role-plays with a helper
 - Must: at least ten situations from daily life, each in two parts that can be swapped.
 - Must: prompts say what each person wants, never the words to say.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/dialogues.txt
-- Gap: Dialogues are written out and spoken by the phone; nothing is open enough for two people.
+- Have: app/src/main/assets/languages/ur/role_plays.txt, core/src/commonMain/kotlin/app/guftagu/RolePlays.kt, core/src/commonTest/kotlin/app/guftagu/RolePlaysTest.kt#cardsNeverGiveTheWordsToSay, ui/src/commonMain/kotlin/app/guftagu/RolePlayScreen.kt, web/test/roles.test.mjs
+- Check: role_plays >= 10
 - Source: Phase 2 guide, extra activities
 
 ### P2-11 · Sounds and grammar that give trouble

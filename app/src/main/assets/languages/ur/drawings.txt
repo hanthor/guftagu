@@ -259,3 +259,12 @@ clay* 0 M20,42Q24,10 60,10Q96,10 100,42Q93,34 86.6,42Q80,34 73.3,42Q66,34 60,42Q
 = ball_behind_box | red ball behind box
 = ball_front_box | red ball in front of box
 = apples_on_table_3 | 3 apple on table
+
+// For the role-plays in role_plays.txt.
+# mobile | sand
+navy 0 M44,10h32a5,5 0 0,1 5,5v50a5,5 0 0,1 -5,5h-32a5,5 0 0,1 -5,-5v-50a5,5 0 0,1 5,-5Z
+sky 0 M43,17h34v42h-34Z
+white 0 M57,64.5a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
+white 2 M49,31L58,22M49,39L66,22
+= rp_sabzi | 2 potato + 2 onion | cream
+= rp_darzi | white shirt on table | cream

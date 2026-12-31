@@ -219,8 +219,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
         'status': 'partial',
-        'built_in': 'dialogues.txt (10), AI sla_you_play_me',
-        'gap_note': 'Add live unscripted reverse-then-normal role-play recording with a nurturer.',
+        'built_in': 'dialogues.txt (10), role_plays.txt (12 for two people), RolePlayScreen, Web /roles, AI sla_you_play_me',
+        'gap_note': 'Role-plays for two people can be played in both parts. Add the reverse order (helper first) and recording.',
     },
     {
         'id': 'input_output_flooding_3a',
@@ -1045,12 +1045,12 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'pointing.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
-            if '|' not in line or line.startswith('#') or (fn != 'interviews.txt' and line.startswith('@')):
+            if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):
                 continue
-            cleaned = line[1:] if fn == 'interviews.txt' and line[:1] in ('@', '*') else line
+            cleaned = line[1:] if (fn == 'interviews.txt' and line[:1] in ('@', '*')) or fn == 'role_plays.txt' else line
             parts = [c.strip() for c in cleaned.split('|')]
             for i in range(len(parts) - 2):
                 hi_col, ro_col = parts[i + 1], parts[i + 2].lower()
@@ -1322,6 +1322,14 @@ def audit(lang='ur'):
             )
             arch = (m['archetype'] or default_arch) if m else default_arch
             add('interviews', ph, reg_range, sp, modes, arch)
+
+    # role_plays.txt (situations for two people, each card saying what one of them wants)
+    roles_txt = read_optional('role_plays.txt', lang)
+    if roles_txt:
+        for h, _body in blocks(re.sub(r'(?m)^//.*\n', '', roles_txt)):
+            expected_meta_keys.add(f'role:{h[0]}')
+            m = meta_entries.get(f'role:{h[0]}')
+            add('role_plays', m['phase'] if m else int(h[1]), m['register'] if m else range(0, 5), (m and m['subphase']) or '2C', (m and m['modes']) or ['nurturer_1phone'], 'role_plays_3a')
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)
@@ -1625,6 +1633,8 @@ def audit(lang='ur'):
         p1_scan_files['structured_input.txt'] = si_txt
     if pointing_txt is not None:
         p1_scan_files['pointing.txt'] = pointing_txt
+    if roles_txt is not None:
+        p1_scan_files['role_plays.txt'] = roles_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 

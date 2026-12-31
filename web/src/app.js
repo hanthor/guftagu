@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed)$/], ['/practise/together', /^\/(together|partner)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed)$/], ['/practise/together', /^\/(together|partner|roles)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -255,7 +255,8 @@ const PARTS = {
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')],
-    ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')]]],
+    ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
+    ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')]]],
 }
 function part(id) {
   const [title, ways] = PARTS[id] || []
@@ -564,7 +565,7 @@ function recorder(signal) {
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
@@ -573,6 +574,7 @@ const loadBridge = () => web.hasBridge() ? null : bridgeLoading ??= reading(A.br
 const loadSilentVideos = () => web.hasSilentVideos() ? null : silentLoading ??= reading(A.silent_videos).then(t => web.loadSilentVideos(t)).finally(() => { silentLoading = null })
 const loadLifePrompts = () => web.hasLifePrompts() ? null : lifePromptsLoading ??= reading(A.life_prompts).then(t => web.loadLifePrompts(t)).finally(() => { lifePromptsLoading = null })
 const loadInterviews = () => web.hasInterviews() ? null : interviewsLoading ??= reading(A.interviews).then(t => web.loadInterviews(t)).finally(() => { interviewsLoading = null })
+const loadRoles = () => web.hasRolePlays() ? null : rolesLoading ??= reading(A.role_plays).then(t => web.loadRolePlays(t)).finally(() => { rolesLoading = null })
 const loadRounds = () => web.hasRounds() ? null : roundsLoading ??= reading(A.rounds).then(t => web.loadRounds(t)).finally(() => { roundsLoading = null })
 const loadShows = () => web.hasShows() ? null : showsLoading ??= reading(A.shows).then(t => web.loadShows(t)).finally(() => { showsLoading = null })
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
@@ -2204,6 +2206,50 @@ async function interviewDetail(id) {
     h('label', {}, tr('What stood out? (optional)'), noteEl))
 }
 
+// ---- Role-plays for two people with one screen. RoleRun in the core says where they are.
+const rolesAgain = (back, go) => page({ title: tr('Role-plays for two'), back }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), go, 'main'))
+async function roleList() {
+  const mine = here(); try { await loadRoles() } catch { return mine === here() && rolesAgain('/', roleList) } if (mine !== here()) return
+  page({ title: tr('Role-plays for two'), back: '/' },
+    quiet("Each of you gets a card that says what you want. Keep it secret, and talk until you've settled it."),
+    h('ul', { class: 'list' }, web.rolePlays().map(r => h('li', {}, h('a', { class: 'card', href: `/role/${r.id}`, 'data-role': r.id },
+      h('b', {}, r.title), h('span', { class: 'quiet' }, r.sub), r.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+async function rolePlay(id) {
+  const mine = here(); try { await loadRoles() } catch { return mine === here() && rolesAgain('/roles', () => rolePlay(id)) } if (mine !== here()) return
+  if (!web.roleStep(id, '')) return lost()
+  const words = web.roleWords(); let state = '', script = web.settings().hindiFirst ? 'hi' : 'ur', again = ''
+  // What the helper reads is in their own script, with no English.
+  const theirs = (line, tag = 'p', cls = '') => h(tag, { lang: script, dir: script === 'ur' ? 'rtl' : 'ltr', class: cls }, line[script])
+  const finish = () => { web.roleDone(id); go('/roles') }
+  function draw(moved) {
+    const s = web.roleStep(id, state), to = next => () => { state = next; again = ''; draw(true) }
+    const helperButton = (line, act, cls) => { const b = button(line[script], act, cls); b.lang = script; return b }
+    const learnerCard = secret => h('section', { class: 'panel soft', 'data-card': 'learner' }, secret && quiet('This card is only for you.'), h('h2', {}, s.learner.who), s.learner.gist.map(g => h('p', {}, g)))
+    const helperCard = secret => h('section', { class: 'panel soft', 'data-card': 'helper' }, secret && theirs(words.secret, 'p', 'quiet'), theirs(s.helper.whoLine, 'h2'), s.helper.card.map(c => theirs(c)))
+    const flip = who => () => { again = again === who ? '' : who; draw() }
+    const body = {
+      CHOOSE: () => [h('h2', {}, tr('The helper reads')), h('div', { class: 'row' }, chip('हिन्दी', script === 'hi', () => { script = 'hi'; draw() }, 'hi'), chip('اردو', script === 'ur', () => { script = 'ur'; draw() }, 'ur')),
+        h('h2', {}, tr('Who does the learner play first?')), s.parts.map(p => button(p.who, to(p.go), 'edge')), quiet('You swap parts afterwards.')],
+      LEARNER: () => [s.last && quiet('Now the other part. Something is different this time.'), learnerCard(true)],
+      PASS: () => h('h2', {}, tr('Give the phone to your helper.')),
+      HELPER: () => helperCard(true),
+      TALK: () => [h('h2', {}, tr('Now talk')), quiet('Put the phone down between you. Use the words you have, and your hands.'),
+        again === 'learner' && learnerCard(true), again === 'helper' && helperCard(true),
+        button(again === 'learner' ? tr('Hide') : tr("The learner's card"), flip('learner'), 'edge'), helperButton(again === 'helper' ? words.hide : words.again, flip('helper'), 'edge')],
+      AFTER: () => [h('h2', {}, tr('Did you both get what you wanted?')), quiet('Here are both cards. Talk about what was hard to say.'), learnerCard(), helperCard()],
+    }[s.step]()
+    const bottom = {
+      LEARNER: () => button(tr('Hide it and pass the phone'), to(s.next), 'main'), PASS: () => helperButton(words.ready, to(s.next), 'main'), HELPER: () => helperButton(words.begin, to(s.next), 'main'),
+      TALK: () => button(tr("We've settled it"), to(s.next), 'main'), AFTER: () => s.last ? button(tr('Finish'), finish, 'main') : [button(tr('Swap parts'), to(s.next), 'main'), button(tr('Finish'), finish, 'plain')],
+    }[s.step]?.()
+    page({ title: s.step === 'HELPER' ? s.titleLine[script] : s.title, back: '/roles', bottom },
+      s.step !== 'HELPER' && [!s.step.match(/LEARNER|AFTER/) && PICS[s.pic] && h('img', { src: PICS[s.pic], alt: '', class: 'leaf wide' }), h('section', { class: 'panel' }, h('p', {}, s.scene), theirs(s.sceneLine))], body)
+    if (moved) { scrollTo(0, 0); focus() }
+  }
+  draw()
+}
+
 // ---- Phase 6 Needs Matrix, Stage A -> B sprints, and 90-day lifestyle check-in.
 function sprintsPage() {
   let expandedId = ''
@@ -2295,6 +2341,8 @@ function route() {
   else if (p === '/sketches') return sketchesPage()
   else if (p === '/interviews') return interviewsList()
   else if (p.startsWith('/interview/')) return interviewDetail(arg)
+  else if (p === '/roles') return roleList()
+  else if (p.startsWith('/role/')) return rolePlay(arg)
   else if (p === '/sprints') return sprintsPage()
   else if (p === '/phonemes') return phonemesList()
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
