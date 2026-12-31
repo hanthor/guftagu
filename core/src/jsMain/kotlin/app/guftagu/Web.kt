@@ -107,6 +107,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadLifePrompts(file: String) = content.lifePrompts(file)
     fun hasInterviews() = content.interviews.isNotEmpty()
     fun loadInterviews(file: String) = content.interviews(file)
+    fun hasRolePlays() = content.rolePlays.isNotEmpty()
+    fun loadRolePlays(file: String) = content.rolePlays(file)
     fun hasRounds() = content.prompts.isNotEmpty()
     fun loadRounds(file: String) = content.prompts(file)
     fun hasPhrases() = content.decks.isNotEmpty()
@@ -161,6 +163,20 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
             store.talked(Talk(nextId, store.day(), "interview:$id", note.trim(), ""))
         }
     }
+    private fun gist(l: Line) = if (!set.urduOnly) l.en else if (set.appInHi) l.hi else l.ur
+    /** Situations for two people with one screen. */
+    fun rolePlays(): Array<Any?> = content.rolePlays.data { json("id" to it.id, "title" to gist(it.title), "pic" to it.picture, "sub" to it.parts.joinToString(" · ") { p -> gist(p.who) }, "done" to (it.key in store.finished)) }
+    /** One sitting, as [RoleRun] has it. [state] is where they are, empty at the start; null when there is no such situation. The learner's side is in the app's language, and the helper's in both scripts. */
+    fun roleStep(id: String, state: String): dynamic {
+        val p = content.rolePlays.find { it.id == id } ?: return null; val run = RoleRun.of(state)
+        fun side(learner: Boolean): dynamic = json("who" to gist(run.part(p, learner).who), "gist" to run.card(p, learner).data { gist(it) }, "whoLine" to run.part(p, learner).who.data(), "card" to run.card(p, learner).data { it.data() })
+        return json("title" to gist(p.title), "titleLine" to p.title.data(), "pic" to p.picture, "scene" to gist(p.scene), "sceneLine" to p.scene.data(), "step" to run.step.name, "last" to run.last, "over" to run.over,
+            "parts" to p.parts.mapIndexed { i, r -> json("who" to gist(r.who), "go" to run.choose(i).text()) }.toTypedArray(),
+            "learner" to side(true), "helper" to side(false), "next" to run.next().text())
+    }
+    /** What the helper reads. */
+    fun roleWords(): dynamic = json("ready" to RolePlay.READY.data(), "secret" to RolePlay.SECRET.data(), "begin" to RolePlay.BEGIN.data(), "again" to RolePlay.AGAIN.data(), "hide" to RolePlay.HIDE.data())
+    fun roleDone(id: String) { content.rolePlays.find { it.id == id }?.let { store.finish(it.key) } }
     /** Phase 3A CC-BY wordless animated shorts. */
     fun silentVideos(): Array<Any?> = content.silentVideos.data { v ->
         json("id" to v.id, "video" to v.video, "title" to tongue.say(v.title), "length" to v.length, "credit" to v.credit, "sub" to tongue.say(v.sub), "done" to ("silent:${v.id}" in store.finished))

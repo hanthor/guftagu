@@ -373,3 +373,17 @@ make:roti | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_
 make:table | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
 make:sabzi | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
 make:kitchen | 2 | 2C | 0..4 | Shared | procedural_routines | solo_active,nurturer_1phone | reviewed |
+
+# ---- Role-plays for two people (12; drafts until a native speaker has read them)
+role:sabzi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:savaari | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:phone | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:dawa | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:darzi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:daawat | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:padosi | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:bag | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:kamra | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:milna | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:school | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |
+role:cycle | 2 | 2C | 0..4 | Shared | role_plays_3a | nurturer_1phone | draft |

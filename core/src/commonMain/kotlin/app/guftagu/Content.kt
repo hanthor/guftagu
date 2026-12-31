@@ -171,6 +171,9 @@ class Content(read: (String) -> String) {
     /** Phase 3A-4 structured interviews, walk-of-life tours, and observation guides. Lazy-loaded on Web. */
     var interviews = Interviews.read(tryTaught("interviews.txt")); private set
     fun interviews(text: String) { interviews = Interviews.read(text) }
+    /** Situations from daily life for two people to act out. The web version fetches them only once someone opens the role-plays. */
+    var rolePlays = RolePlay.readAll(tryTaught("role_plays.txt")); private set
+    fun rolePlays(text: String) { rolePlays = RolePlay.readAll(text) }
     /** Optional watercolor scene illustrations anchored to stories, dialogues, and clips. */
     val sceneArt = SceneArt.read(tryTaught("scenes.txt"))
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
