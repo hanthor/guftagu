@@ -19,26 +19,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
-/** What the learner's side calls a helper's telling of a picture story. */
-internal const val RETOLD = "A picture story, told in the past"
-
-/** What the helper reads about telling the finished story. They may know no English. */
-internal object RetoldSay {
-    val NAME = Line("تصویروں کی کہانی", "तस्वीरों की कहानी", "tasveeron ki kahaani", "The story of the pictures")
-    val TITLE = Line("اب پوری کہانی آپ سنائیے، تین بار", "अब पूरी कहानी आप सुनाइए, तीन बार", "ab poori kahaani aap sunaaiye, teen baar", "Now you tell the whole story, three times")
-    val PAST = Line("ایسے سنائیے جیسے یہ سب ہو چکا ہے: «وہ گیا، اس نے دیکھا…»", "ऐसे सुनाइए जैसे यह सब हो चुका है: “वह गया, उसने देखा…”", "aise sunaaiye jaise yeh sab ho chuka hai: \"vo gaya, us ne dekha…\"", "Tell it as something that has already happened: \"He went, he saw…\"")
-    val HOW = mapOf(
-        Way.DETAIL to Line("پہلی بار: ایک ایک تصویر پر رکیے اور وہ سب کچھ بتائیے جس پر آپ دونوں نے بات کی تھی۔", "पहली बार: एक-एक तस्वीर पर रुकिए और वह सब कुछ बताइए जिस पर आप दोनों ने बात की थी।", "pehli baar: ek ek tasveer par rukiye aur vo sab kuchh bataaiye jis par aap donon ne baat ki thi.", "The first time: stop at each picture, and tell everything the two of you talked about."),
-        Way.FLOW to Line("دوسری بار: تصویریں دیکھتے ہوئے پوری کہانی بغیر رکے سنائیے، جیسے کسی دوست کو سناتے ہیں۔", "दूसरी बार: तस्वीरें देखते हुए पूरी कहानी बिना रुके सुनाइए, जैसे किसी दोस्त को सुनाते हैं।", "doosri baar: tasveeren dekhte hue poori kahaani baghair ruke sunaaiye, jaise kisi dost ko sunaate hain.", "The second time: look at the pictures and tell the whole story without stopping, as you would to a friend."),
-        Way.MEMORY to Line("تیسری بار: تصویریں دیکھے بغیر سنائیے، جیسی کہانی یاد ہو۔ کچھ رہ جائے تو کوئی بات نہیں۔", "तीसरी बार: तस्वीरें देखे बिना सुनाइए, जैसी कहानी याद हो। कुछ रह जाए तो कोई बात नहीं।", "teesri baar: tasveeren dekhe baghair sunaaiye, jaisi kahaani yaad ho. kuchh reh jaae to koi baat nahin.", "The third time: tell it without the pictures, as you remember it. It doesn't matter if you leave something out."))
-    val NEXT = Line("اگلی تصویر", "अगली तस्वीर", "agli tasveer", "Next picture")
-    val HELD = Line("ریکارڈنگ رکی ہوئی ہے۔ اس تصویر میں کیا کیا ہوا تھا، پہلے مل کر یاد کیجیے۔", "रिकॉर्डिंग रुकी हुई है। इस तस्वीर में क्या-क्या हुआ था, पहले मिलकर याद कीजिए।", "recording ruki hui hai. is tasveer mein kya kya hua tha, pehle mil kar yaad keejiye.", "The recording is on hold. First remember together what happened in this picture.")
-    val GO_ON = Line("آگے ریکارڈ کیجیے", "आगे रिकॉर्ड कीजिए", "aage record keejiye", "Carry on recording")
-    val END = Line("کہانی پوری ہوئی", "कहानी पूरी हुई", "kahaani poori hui", "The story is finished")
-    val HUSH = Line("بند کیجیے", "बंद कीजिए", "band keejiye", "Stop")
-    val DONE = Line("تینوں بار کی کہانی ریکارڈ ہو گئی۔ شکریہ! اب ان کی باری ہے: ان سے کہانی سنیے، اور غلطیاں مت گنیے۔", "तीनों बार की कहानी रिकॉर्ड हो गई। धन्यवाद! अब उनकी बारी है: उनसे कहानी सुनिए, और ग़लतियाँ मत गिनिए।", "teenon baar ki kahaani record ho gai. shukriya! ab un ki baari hai: un se kahaani suniye, aur ghaltiyaan mat giniye.", "All three tellings are recorded. Thank you! Now it's their turn: listen to their story, and don't count the mistakes.")
-}
-
 /** All the pictures of a story, small enough to see together. A tap on one that [starts] somewhere goes there. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable internal fun StoryPages(env: Env, pages: List<String>, now: Int = -1, starts: (Int) -> Boolean = { false }, go: (Int) -> Unit = {}) {

@@ -59,6 +59,8 @@ export async function saveStory(story) {
     clarifications: Array.isArray(story.clarifications) ? story.clarifications : [],
     // Recorded for one activity, which has its own place for it.
     apart: story.apart || null,
+    // What it is of a picture story: a new word or a telling, of which sitting, and where in the pictures.
+    about: story.about || null,
     // Where each step of it begins and ends, for hearing it a piece at a time.
     pieces: Array.isArray(story.pieces) ? story.pieces : [],
   }

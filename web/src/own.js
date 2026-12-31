@@ -48,8 +48,8 @@ export default function pages(kit) {
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
-      h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), count, problem),
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.pages.length ? '/pictures' : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
+      h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), a.pages.length > 0 && h('div', { class: 'whiches' }, a.pages.map((p, i) => h('div', { class: 'which' }, h('img', { src: kit.image(p), alt: tr('Picture %d', i + 1), class: 'leaf' })))), count, problem),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), a.fixes.map(written)),
       a.words.length > 0 && [h('h3', {}, tr('Your words, if they fit')), chips(a.words)],

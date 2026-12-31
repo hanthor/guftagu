@@ -23,25 +23,27 @@ export async function tidy(all) {
 export const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`
 
 /** Starts recording, for up to [most] seconds, and calls [tick] with the seconds so far. Throws if the microphone won't start.
- * Gives a way to stop, and [take], which comes to the recording or to null. Leaving the page, which ends [signal], stops it too. */
+ * Gives a way to stop, one to hold it for a while, and [take], which comes to the recording or to null. Leaving the page, which ends [signal], stops it too. */
 export async function record({ signal, most = Infinity, tick = () => {} }) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true }), off = () => stream.getTracks().forEach(t => t.stop())
-  if (signal.aborted) { off(); return { stop() {}, take: Promise.resolve(null), at: () => 0 } }
+  if (signal.aborted) { off(); return { stop() {}, hold() {}, take: Promise.resolve(null), at: () => 0 } }
   let rec; const parts = []
   try { rec = new MediaRecorder(stream) } catch (e) { off(); throw e }
   const awake = await navigator.wakeLock?.request('screen').catch(() => null)
-  const since = performance.now(), so = () => (performance.now() - since) / 1000, stop = () => { if (rec.state !== 'inactive') rec.stop() }
+  let since = performance.now(), held = 0; const so = () => ((held || performance.now()) - since) / 1000, stop = () => { if (rec.state !== 'inactive') rec.stop() }
   // Closing the tab would lose somebody's story, so the browser asks first.
-  const hold = e => e.preventDefault(); addEventListener('beforeunload', hold)
+  const ask = e => e.preventDefault(); addEventListener('beforeunload', ask)
   const beat = setInterval(() => { tick(so()); if (so() >= most) stop() }, 200)
   const take = new Promise(ok => {
     rec.ondataavailable = e => { if (e.data.size) parts.push(e.data) }
-    rec.onstop = () => { const seconds = so(); clearInterval(beat); off(); awake?.release().catch(() => {}); removeEventListener('beforeunload', hold); signal.removeEventListener('abort', stop)
+    rec.onstop = () => { const seconds = so(); clearInterval(beat); off(); awake?.release().catch(() => {}); removeEventListener('beforeunload', ask); signal.removeEventListener('abort', stop)
       ok(parts.length ? { blob: new Blob(parts, { type: rec.mimeType || 'audio/webm' }), seconds: Math.min(seconds, most) } : null) }
   })
   signal.addEventListener('abort', stop)
   if (signal.aborted) off(); else rec.start(5000)
-  return { stop, take, at: so }
+  /** Waits, and goes on. What is said meanwhile isn't recorded, and doesn't count. */
+  function hold(on) { if (rec.state === 'inactive' || on === !!held) return; if (on) { held = performance.now(); rec.pause() } else { since += performance.now() - held; held = 0; rec.resume() } }
+  return { stop, take, hold, at: so }
 }
 
 let playing = null   // the one player that sounds

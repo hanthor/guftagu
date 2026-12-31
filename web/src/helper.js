@@ -2,9 +2,11 @@
 // The rules are the app's (WebOwn in the core), and every recording stays in this browser (studio.js).
 import { h, icon } from './dom.js'
 import * as tape from './tape.js'
+import pictures from './pictures.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those for recording and playing (own.js). */
-export default function pages(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) {
+export default function pages(kit, bits) {
+  const { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL } = bits
   const { tr, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, hush } = kit
   const say = line => h('div', { class: 'panel soft' }, scripts(line), speak(line)), trouble = () => h('p', { class: 'hide', role: 'alert' })
   const warn = (box, text) => { box.textContent = tr(text); box.classList.remove('hide') }
@@ -175,5 +177,5 @@ export default function pages(kit, { own, at, play, entry, list, surely, written
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.'), tr('Remove'), () => { own().unlist(l.id); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
   }
-  return { tales, events, lists }
+  return { tales, events, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }) }
 }
