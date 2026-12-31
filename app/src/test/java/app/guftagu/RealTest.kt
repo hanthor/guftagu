@@ -49,8 +49,8 @@ class RealTest {
             lines.flatMap { listOfNotNull(it.before, it.said) }.distinctBy { it.from }.sortedBy { it.from }.joinToString("") { "= ${it.from} | ${it.to} | A: ${it.line.ur} | A: ${it.line.hi} | | \n" } }
         app.packs.install(PacksTest.pack(clips = text, all = clips.keys.toList()).inputStream())
     }
-    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
-    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. A short title can stand inside another button's words, so it's matched [whole] too. */
+    private fun tap(k: String, whole: Boolean = false) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab && !whole) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
@@ -87,6 +87,14 @@ class RealTest {
         assertEquals("form-ne", app.store.told.getValue(1).round); assertTrue("form:ne" in app.store.finished); assertTrue("the telling knows its question", has("What did you buy or make lately?")); shot("form-told")
     }
 
+    /** What the learner tried for and missed comes first, with what they wanted to say, until they've been through its lines. */
+    @Test fun whatTheyReachForComesFirst() {
+        fun top(k: String) = ui.onAllNodesWithText(k, substring = true).onFirst().fetchSemanticsNode().positionInRoot.y
+        install(real.forms); app.store.tell(Telling(1, app.store.day(), 60f, fixes = listOf("ghar jaakar soya"))); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines")
+        assertTrue(has("You've been reaching for these")); assertTrue(has("ghar jaakar soya")); assertTrue(top("One thing, then another") < top("The other forms")); assertTrue(top("The other forms") < top("What somebody did")); shot("forms-reached")
+        back(); app.store.finish("form:karke"); tap("Ten real lines"); assertFalse(has("You've been reaching for these")); assertTrue(has("will come first here")); shot("forms-none")
+    }
+
     /** The lines come one after another without a tap. */
     @Test fun theyPlayOn() {
         install(real.forms.filter { it.id == "need" }); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines"); tap("What you should or have to do"); tap("Play them all")
@@ -105,7 +113,7 @@ class RealTest {
             t = { k -> app.words.find(k, hi, app.store.settings.hindiFirst) ?: k }; tap("Practise"); tap("Speaking"); shot("only-speaking-$hi"); tap("Keep the talk going"); shot("only-keep-$hi")
             for (s in real.talk) { tap(s.title.face()); tap("Skip ahead"); shot("only-${s.id}-$hi"); while (!has("What they said")) { if (has("Skip ahead")) tap("Skip ahead"); tap("Next") }; shot("only-${s.id}-own-$hi"); back() }
             back(); tap("Ten real lines"); shot("only-ten-$hi")
-            for (f in real.forms) { tap(f.title.face()); repeat(f.lines.size) { tap("Skip ahead") }; shot("only-${f.id}-heard-$hi"); tap("Show me what they share"); shot("only-${f.id}-$hi"); ui.onAllNodesWithText(f.lines.last().said.line.face()).onFirst().performScrollTo(); shot("only-${f.id}-lines-$hi"); tap("Tell it yourself"); shot("only-${f.id}-tell-$hi"); back() }
+            for (f in real.forms) { tap(f.title.face(), whole = true); repeat(f.lines.size) { tap("Skip ahead") }; shot("only-${f.id}-heard-$hi"); tap("Show me what they share"); shot("only-${f.id}-$hi"); ui.onAllNodesWithText(f.lines.last().said.line.face()).onFirst().performScrollTo(); shot("only-${f.id}-lines-$hi"); tap("Tell it yourself"); shot("only-${f.id}-tell-$hi"); back() }
             back(); tap("A proverb for the moment"); repeat(6) { shot("only-moment$it-$hi"); tap("What do people say?"); shot("only-proverb$it-$hi"); tap("Another moment") }; back() }
     }
 }

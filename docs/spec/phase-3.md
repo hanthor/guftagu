@@ -77,10 +77,9 @@ The helper plays the learner and the learner plays the shopkeeper. So the learne
 When a learner is reaching for a form, flood them with it.
 - Must: at least 14 forms, each with many real lines and something to tell that needs it.
 - Must: the forms offered are ones this learner tries and misses.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/real.txt, core/src/commonMain/kotlin/app/guftagu/Real.kt
-- Gap: Eight forms; the learner chooses for themselves.
+- Have: app/src/main/assets/languages/ur/real.txt, core/src/commonMain/kotlin/app/guftagu/Real.kt, core/src/commonMain/kotlin/app/guftagu/Reach.kt, core/src/commonTest/kotlin/app/guftagu/ReachTest.kt#todayOffersOnlyThose
 - Check: forms >= 14
 - Source: Phase 3 guide, flooding
 
