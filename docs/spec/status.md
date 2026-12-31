@@ -11,7 +11,7 @@
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **46** | **42** | **18** |
+| **All** | **47** | **41** | **18** |
 
 ## What can start now
 
@@ -26,6 +26,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
+1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 
 ### Writing and drawing
 
