@@ -12,6 +12,7 @@ class MetadataTest {
             content.strips.forEach { add("strip:${it.id}") }
             content.phonemes.forEach { add("phoneme:${it.id}") }
             content.pointing.forEach { add(it.key) }
+            content.routines.forEach { add(it.key) }
             content.structuredInput.forEach { add("si:${it.id}") }
             content.makes.forEach { add("make:${it.id}") }
             content.stories.forEach { add("story:${it.id}") }
@@ -33,7 +34,7 @@ class MetadataTest {
         val actual = meta.byKey.keys.filterNot { it.startsWith("watch:") }.toSet()
         assertEquals(emptySet(), expected - actual, "missing metadata entries")
         assertEquals(emptySet(), actual - expected, "orphan metadata entries")
-        assertEquals(323, actual.size)
+        assertEquals(329, actual.size)
 
         meta.byKey.values.forEach { m ->
             assertTrue(m.phase in 0..6, m.key)
