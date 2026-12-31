@@ -58,11 +58,11 @@ class TalesScreensTest {
     private fun tap(text: String) { ui.onAllNodes(hasText(text) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle() }
     private fun shows(text: String, part: Boolean = false) = ui.onAllNodesWithText(text, substring = part).fetchSemanticsNodes().isNotEmpty()
     private fun begin(text: String) { ui.onNodeWithTag("tale").performTextInput(text); ui.onNodeWithContentDescription("Add").performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle() }
-    private fun helper() { tap("Your helper tells it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording") }
+    private fun helper() { tap("Your guide tells it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording") }
     private val one get() = store.tales.values.single()
 
     @Test fun aLongStoryGoesOnFromWhereItStopped() {
-        open(); tap("A long story, in parts"); begin("My grandmother"); assertFalse(shows("Your helper tells it"), "first the learner tells it")
+        open(); tap("A long story, in parts"); begin("My grandmother"); assertFalse(shows("Your guide tells it"), "first the learner tells it")
         tap("Tell it"); ui.onNodeWithTag("note").performTextInput("she sells the house"); tap("I've told it"); assertEquals("she sells the house", one.part.note)
         assertFalse(shows("Tell the next part")); helper(); assertEquals(lib.all.single().id, one.part.story); assertEquals("My grandmother", lib.all.single().title)
         tap("Clear it up"); tap("It's all clear now"); assertTrue("clip:${lib.all.single().id}" in store.finished, "on the listening shelf")
@@ -83,7 +83,7 @@ class TalesScreensTest {
     }
 
     @Test fun whatPeopleTalkAboutIsComeBackTo() {
-        open(Tape(false)); tap("What everyone is talking about"); tap("Rising prices"); tap("Tell it"); tap("We've talked it over"); tap("Your helper tells it"); tap("Go on without a recording")
+        open(Tape(false)); tap("What everyone is talking about"); tap("Rising prices"); tap("Tell it"); tap("We've talked it over"); tap("Your guide tells it"); tap("Go on without a recording")
         assertTrue(one.part.clear); tap("What's new about it?"); assertTrue(shows("what's new since last time?", part = true))
     }
 

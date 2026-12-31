@@ -1,6 +1,6 @@
 # Rules that hold in every phase
 
-What the six guides ask for from the first meeting to the last, as things the app has to do. The [README](README.md) says how to read an entry and how to work through them.
+What the six phase guides ask for from the first meeting to the last, as things the app has to do. The [README](README.md) says how to read an entry and how to work through them.
 
 ## How a learner meets the language
 
@@ -26,7 +26,7 @@ Writing gets between a beginner and the sounds. The ear goes first.
 ### X-03 · The language explains the language
 Meaning comes from pictures, actions and other words of the language. English is a last resort, kept short.
 - Must: the whole app works in "No English" mode, with no Latin letters on screen.
-- Must: a helper who knows no English can run every shared activity.
+- Must: a guide who knows no English can run every shared activity.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Words.kt, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt#internal object Say
@@ -44,7 +44,7 @@ A strong first meeting followed by many light ones is enough. The learner isn't 
 
 ### X-05 · A growing listening shelf
 Every recording the learner has worked through is kept and heard again, later the same day, that week and months later.
-- Must: finished recordings, recordings from a helper, and word recordings all join one shelf.
+- Must: finished recordings, recordings from a guide, and word recordings all join one shelf.
 - Must: the shelf plays with the screen off, recent ones most often and old ones now and then.
 - Must: it plays anything the learner has finished in any phase, including Phase 1 picture packs.
 - Status: built
@@ -56,7 +56,7 @@ Every recording the learner has worked through is kept and heard again, later th
 ### X-06 · Helped to say it, not marked down
 When a learner gets something wrong, the answer they get back is the right words said naturally.
 - Must: a wrong answer replays the right sentence and lets the learner go on.
-- Must: helpers are told to say it right themselves and carry on, never to stop and correct.
+- Must: guides are told to say it right themselves and carry on, never to stop and correct.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/HelperSays.kt#Doing.NAME to Line, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt#Hear it again
@@ -65,7 +65,7 @@ When a learner gets something wrong, the answer they get back is the right words
 ## How a session is put together
 
 ### X-07 · One next thing to do
-The guides hand a learner a plan for each meeting. The app does the same: open it, and the next useful thing is there.
+The phase guides hand a learner a plan for each meeting. The app does the same: open it, and the next useful thing is there.
 - Must: Today offers a short mix that fits the phase, what was done lately, and the time the learner has.
 - Must: Today draws on every built activity for the learner's phase.
 - Status: built
@@ -87,7 +87,7 @@ A learner can see which activities come next in their phase, and which are done,
 ### X-09 · Know when to move on
 Each phase ends with things a learner can do, not with a number of hours.
 - Must: moving from Phase 1 to 2 and 2 to 3 is offered after a short check by ear.
-- Must: the later phases are offered after signs the guides name: following a story after a little clarifying, retelling it, following two speakers.
+- Must: the later phases are offered after signs the phase guides name: following a story after a little clarifying, retelling it, following two speakers.
 - Must: a learner who arrives knowing some of the language is placed by the same signs.
 - Status: built
 - Owner: code
@@ -95,7 +95,7 @@ Each phase ends with things a learner can do, not with a number of hours.
 - Source: every guide, readiness signs
 
 ### X-10 · Hours kept for planning only
-The guides suggest 100, 150, 250, 500 and 500 hours. We use them to see how much material is missing and never show them to a learner.
+The phase guides suggest 100, 150, 250, 500 and 500 hours. We use them to see how much material is missing and never show them to a learner.
 - Must: no learner page shows an hour target, a word target or a promise of fluency.
 - Must: `docs/goals.md` measures what we have against those hours on every test run.
 - Status: built
@@ -105,18 +105,18 @@ The guides suggest 100, 150, 250, 500 and 500 hours. We use them to see how much
 
 ## People
 
-### X-11 · A helper beside the learner
-The guides are built on a paid or willing speaker who meets the learner often. The app has to make that person's work easy.
-- Must: a helper can start with no reading beforehand and no English, in Hindi or Urdu, or by ear alone.
+### X-11 · A guide beside the learner
+The phase guides are built on a paid or willing speaker who meets the learner often. The app has to make that person's work easy.
+- Must: a guide can start with no reading beforehand and no English, in Hindi or Urdu, or by ear alone.
 - Must: every activity marked for two people works on one shared phone.
 - Must: activities where the two must not see each other's screen work on two phones.
 - Status: built
 - Owner: code
 - Have: ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt, ui/src/commonMain/kotlin/app/guftagu/PairedTogetherScreen.kt, ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt
-- Source: every guide, the helper's role
+- Source: every phase guide, on the speaker's part
 
 ### X-12 · A learner with nobody near
-Many learners won't have a helper. They need a way through every phase on their own, and a nudge towards people.
+Many learners won't have a guide. They need a way through every phase on their own, and a nudge towards people.
 - Must: each phase has enough to do alone to reach its closing signs by ear.
 - Must: from Phase 3 on, the app keeps suggesting ways to find people to talk to.
 - Status: built
@@ -137,8 +137,8 @@ The learner should hear people. A phone's own voice stands in only until someone
 - Source: Phase 1 guide, recordings for home
 
 ### X-14 · What people say stays theirs
-Life stories are private. The guides ask for a priest's or a doctor's discretion.
-- Must: recordings of a learner or helper stay on their own devices unless they send them to each other.
+Life stories are private. The phase guides ask for a priest's or a doctor's discretion.
+- Must: recordings of a learner or guide stay on their own devices unless they send them to each other.
 - Must: nothing about a private recording reaches votes, reports or backups without being asked for.
 - Status: built
 - Owner: code
@@ -148,7 +148,7 @@ Life stories are private. The guides ask for a priest's or a doctor's discretion
 ## The language itself
 
 ### X-15 · Hindi, Urdu and everything between
-The guides assume one community. Ours has two scripts and one spoken middle ground.
+The phase guides assume one community. Ours has two scripts and one spoken middle ground.
 - Must: every activity works at each of the five stops between Hindi and Urdu.
 - Must: words that differ by community follow the learner's choice.
 - Must: every new line has Devanagari, Urdu script, roman and English, and a check that they agree.

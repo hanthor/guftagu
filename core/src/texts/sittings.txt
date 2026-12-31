@@ -1,4 +1,4 @@
-// What a learner and a helper do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, and small talk.
+// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, and small talk.
 // Lines go Urdu | Devanagari | roman | English, after an id where there is one. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
 
 # things

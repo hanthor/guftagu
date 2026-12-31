@@ -88,7 +88,7 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
         if (pages.isNotEmpty()) StoryPages(env, pages)
-        Quiet(if (pages.isNotEmpty() && again == null) "Tell it your own way, with the words you have. It needn't sound like your helper's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else if (long) "Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on." else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
+        Quiet(if (pages.isNotEmpty() && again == null) "Tell it your own way, with the words you have. It needn't sound like your guide's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else if (long) "Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on." else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
         if (meant != null) Meant(env, meant, "This time, say it like this", hear = !running)
         if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
         val mine = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)
@@ -173,7 +173,7 @@ private const val TELL = "tell"
         }
         if (there) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
             Text(tr(SENTENCES), style = MaterialTheme.typography.titleMedium)
-            Quiet(if (t.said.isEmpty()) "Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it." else "How your helper says it is kept beside what you said.")
+            Quiet(if (t.said.isEmpty()) "Listen with someone who speaks the language, stop after each sentence, and hear how they'd say it." else "How your guide says it is kept beside what you said.")
             Button({ p.stop(); open("${Sentences.PAGE}:${t.id}") }) { Text(tr(if (Sentences.over(t)) "Look at it again" else if (t.far > 0) "Go on" else "Go through it")) }
         }
         if (first != null) Quiet("Listen for what came more easily this time, and for one thing you'd still say better.")

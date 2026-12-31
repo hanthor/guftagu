@@ -47,7 +47,7 @@ test('on a laptop the pictures are beside the rest, for one and for two', async 
     await p.goto(U + at); const words = p.getByRole('heading', { name: 'Which one is it?' }); await words.waitFor(); await p.shot(at.slice(1) + '-laptop')
     const pics = await p.locator('main > ' + what).boundingBox(), said = await words.boundingBox(); assert.ok(said.x >= pics.x + pics.width); assert.ok(pics.y + pics.height <= 800 && pics.width >= 480, JSON.stringify(pics))
   }
-  await p.goto(U + '/refresh'); await p.getByRole('button', { name: 'With a helper' }).click(); await p.getByText('Say this aloud, then let them tap the picture.').waitFor()
+  await p.goto(U + '/refresh'); await p.getByRole('button', { name: 'With a guide' }).click(); await p.getByText('Say this aloud, then let them tap the picture.').waitFor()
 })
 
 test('the big review has no Latin text in No English mode', async t => {

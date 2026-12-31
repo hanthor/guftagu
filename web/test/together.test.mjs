@@ -13,7 +13,7 @@ test('together mode runs with By ear (no reading) TTS and saves completion', asy
   await p.getByLabel(/Starting from zero/).check()
   await p.getByLabel(/Listening-only start/).check()
   await p.getByRole('button', { name: 'Start' }).click()
-  await p.getByRole('heading', { name: 'For the helper' }).waitFor()
+  await p.getByRole('heading', { name: 'For the guide' }).waitFor()
   await p.waitForFunction(() => window.said.length >= 1)
   assert.equal(await p.getByRole('heading', { name: 'For you' }).count(), 0, 'learner cue hidden in By ear mode')
   await p.getByRole('button', { name: 'Show the words' }).click()
@@ -39,7 +39,7 @@ test('a busy picture stays in sight while its questions go from where to why', a
     const pic = p.getByRole('img', { name: 'A busy picture' }); await pic.waitFor()
     assert.ok(await pic.evaluate(async i => { await i.decode(); return i.naturalWidth === 960 && Math.abs(i.clientWidth / i.clientHeight - 4 / 3) < .02 }), 'the whole picture is there')
     if (!n) { await p.shot('busy-phone'); await p.setViewportSize({ width: 1280, height: 800 })
-      const box = await pic.boundingBox(), words = await p.getByRole('heading', { name: 'For the helper' }).boundingBox(); assert.ok(words.x >= box.x + box.width, 'beside the questions on a wide screen'); await p.shot('busy-wide') }
+      const box = await pic.boundingBox(), words = await p.getByRole('heading', { name: 'For the guide' }).boundingBox(); assert.ok(words.x >= box.x + box.width, 'beside the questions on a wide screen'); await p.shot('busy-wide') }
     await p.getByRole('button', { name: n < 3 ? 'Knew it' : 'Next' }).click()
   }
   await p.getByRole('heading', { name: 'Session done' }).waitFor()

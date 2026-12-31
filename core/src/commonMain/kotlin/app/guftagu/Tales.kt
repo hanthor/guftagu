@@ -6,14 +6,14 @@ enum class TaleKind(val wire: String, val label: String, val sub: String, val hi
     LIFE("life", "A story from my life", "Something that happened to you. Get all the way through it, however hard it gets.", "Something that happened to me", "speaking"),
     WEEKEND("weekend", "What I did at the weekend", "Or yesterday, if it wasn't like every other day. Tell every little thing.", "What was special about it", "chai"),
     PARTS("parts", "A long story, in parts", "A story that goes on and on. Tell a little more of it each time you meet.", "What the story is about", "books", more = true),
-    NEWS("news", "What everyone is talking about", "Your helper tells you what people are discussing. Come back to it for what's new.", "What people are talking about", "bazaar", more = true),
+    NEWS("news", "What everyone is talking about", "Your guide tells you what people are discussing. Come back to it for what's new.", "What people are talking about", "bazaar", more = true),
     VIEW("view", "Argue for a view", "Say what you think and defend it, while your guide takes the other side.", "Something you have a firm view on", "opinion", more = true, stretch = true),
     WORK("work", "Explain what you do", "Your work, what you studied, or what you love doing, to someone who knows nothing about it.", "What you'll explain", "language", more = true, stretch = true),
     TALK("talk", "Give a short talk", "Five minutes on your feet, and questions at the end.", "What your talk is about", "speaking", more = true, stretch = true)
 }
 
 /** What is done with each part, always in this order. */
-enum class TaleStep(val label: String) { TELL("Tell it"), RECORD("Your helper tells it"), CLEAR("Clear it up") }
+enum class TaleStep(val label: String) { TELL("Tell it"), RECORD("Your guide tells it"), CLEAR("Clear it up") }
 
 /** One sitting: whether it was [told], a few words on where it stopped in [note], the id of the helper's recording in [story], and whether that is [clear] now. [day] is when it was told. */
 data class TalePart(val told: Boolean = false, val note: String = "", val story: String = "", val clear: Boolean = false, val day: Long = 0)

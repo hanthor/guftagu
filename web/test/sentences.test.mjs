@@ -14,7 +14,7 @@ test('a helper says a sentence another way, and it is there when the learner tel
   const p = await talker(t); await p.goto(U + '/sentences'); await p.getByText('First record yourself telling something.').waitFor()
   await tells(p, 3); await p.getByRole('link', { name: 'Go through it' }).click(); await heading(p, 'Sentence by sentence'); await p.shot('sentences'); await stops(p, 'Listen from the start'); await p.shot('sentences-ask')
   await p.tap1("They'd say it another way"); const keep = p.getByRole('button', { name: 'Keep it' }); assert.ok(await keep.isDisabled(), 'nothing to keep yet')
-  await records(p, 'Record your helper'); await p.tap1('Stop recording'); await p.getByLabel('How they say it', { exact: true }).fill('मैं बाज़ार गई थी'); await p.shot('sentences-version', true); await keep.click()
+  await records(p, 'Record your guide'); await p.tap1('Stop recording'); await p.getByLabel('How they say it', { exact: true }).fill('मैं बाज़ार गई थी'); await p.shot('sentences-version', true); await keep.click()
   await p.locator('[data-sentence]').waitFor(); await p.shot('sentences-pair', true); assert.deepEqual(await kept(p), ['day/1', 'day/1-1']); assert.equal(await p.getByRole('button', { name: 'Say it like this next time' }).getAttribute('aria-pressed'), 'true')
   // Another visit goes on from the same place, to the end.
   await p.reload(); await p.tap1('Go on listening'); await p.getByText('Do people here say it like that?').waitFor({ timeout: 15000 }); await p.tap1('Yes, just like that'); await p.getByText("That's the whole recording.").waitFor(); await plays(p.locator('[data-sentence]'))

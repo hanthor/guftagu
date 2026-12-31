@@ -82,7 +82,7 @@ export default function pages(kit) {
       const mute = !helper && !voice.can(), script = kit.web().settings().hindiFirst ? 'hi' : 'ur', shown = s.telling || s.finder != null, name = n => tr('Picture %d', n + 1)
       page({ ...top, progress: 100 * run.progress(), bottom: two ? shown ? button(tr('Next'), act(() => run.goOn()), 'main') : button(tr('Nobody knows'), act(() => run.giveUp()), 'edge')
         : [button(tr('Enough for now'), act(() => { enough = true }), 'plain'), !s.telling && button(tr("I don't know"), act(() => run.giveUp()), 'edge')] },
-        two ? !told && quiet('Put the phone between you. The first to tap the right picture wins it, and %d pictures win the game.', run.win) : h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; told = ''; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+        two ? !told && quiet('Put the phone between you. The first to tap the right picture wins it, and %d pictures win the game.', run.win) : h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; told = ''; show() }), chip(tr('With a guide'), helper, () => { helper = true; voice.stop(); show() })),
         h('h2', {}, s.finder != null ? tr('Player %d found it', s.finder + 1) : tr(!s.telling ? 'Which one is it?' : two ? 'This is the one' : 'Listen, then tap this picture')),
         helper ? panel(quiet('Say this aloud, then let them tap the picture.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script])) : mute ? kit.scripts(s.say, { en: !kit.web().settings().only }) : button(tr('Listen'), () => say(s.say), 'tonal', 'play'),
         two ? h('div', { class: 'look sides' }, [0, 1].map(p => h('section', { 'aria-label': tr('Player %d', p + 1), class: s.waiting.includes(p) && !shown ? 'waits' : null }, h('h3', {}, score(p)), h('div', {}, s.board.map((pic, n) => tile(pic, n, name(n), shown && pic === s.pic, () => { run.tap(p, pic); show() })))))) 
@@ -157,7 +157,7 @@ export default function pages(kit) {
     page({ title, back }, h('p', { class: 'quiet' }, p.canDo),
       p.finished && soft(h('h2', {}, tr("You've done what's here to do alone.")), p.offer && [h('p', {}, tr('Move on when you like, or stay. Everything here stays open.')), h('div', { class: 'row' }, link(tr('Take the short check'), '/check', 'tonal'), button(tr('Stay here a bit longer'), () => { play().snooze(n + 1); path() }))]),
       quiet("A tick means you've done enough of something to go on. There's more of each, and any order is fine."),
-      h('ol', { class: 'list path' }, p.steps.map(step)), p.alone && h('a', { class: 'card', href: '/alone' }, h('b', {}, tr('Learning on your own')), h('span', { class: 'quiet' }, tr('What takes the place of a helper at your level'))),
+      h('ol', { class: 'list path' }, p.steps.map(step)), p.alone && h('a', { class: 'card', href: '/alone' }, h('b', {}, tr('Learning on your own')), h('span', { class: 'quiet' }, tr('What takes the place of a guide at your level'))),
       h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
   }
   return { shelf, listen, check, placement, refresh: () => review(1), race: () => review(2), path }

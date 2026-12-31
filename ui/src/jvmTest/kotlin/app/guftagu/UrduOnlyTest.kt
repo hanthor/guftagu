@@ -326,7 +326,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
 
     /** As after a backup, or a choice made before No English was turned on. */
     @Test fun `a helper who had chosen roman letters is shown none`() {
-        privateLibrary = object : PrivateLibrary by NoPrivateLibrary { override val profile = NurturerProfile("مددگار", "ro", true) }
+        privateLibrary = object : PrivateLibrary by NoPrivateLibrary { override val profile = NurturerProfile("رہنما", "ro", true) }
         walk {
             welcomed()
             for (r in listOf("nurturer", "pair:nurturer", "paired:nurturer", "studio:record:0", "sketch")) { go(r); look(r) }
