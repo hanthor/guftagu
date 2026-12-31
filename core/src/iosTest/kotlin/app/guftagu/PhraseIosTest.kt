@@ -5,7 +5,7 @@ import kotlin.test.*
 
 /**
  * A phrase card in an iPhone notification. Tests have no app around them, so nothing here may ask for the phone's notification centre.
- * That leaves [PhraseNotice.answered] untested: iOS alone can make the response it takes.
+ * iOS alone can make the response [PhraseNotice.answered] takes, so [CardAnswersTest] tries the form of it that takes the request and the button.
  */
 class PhraseIosTest {
     private val content = Content { testFiles.getValue(it) }
