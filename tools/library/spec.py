@@ -118,7 +118,7 @@ def listed(name):
 
 
 MEASURES = {
-    'art': lambda: len(heads('art.txt')),
+    'art': lambda: len(heads('art.txt')) + len(heads('drawings.txt')),
     'pointing_packs': lambda: len(heads('pointing.txt')),
     'pointing_items': lambda: len({l.split('|')[0].strip(' =') for l in asset('pointing.txt').splitlines() if l.startswith('= ')}),
     'rescue': lambda: listed('RESCUE'),

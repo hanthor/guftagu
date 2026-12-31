@@ -219,7 +219,7 @@ class Content(read: (String) -> String) {
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
     fun previewOf(story: Story): String = (metadata.of("story", story.id) ?: metadata.of("tale", story.id))?.preview.orEmpty()
     /** The Library's drawings. */
-    val art by lazy { Art(read("art.txt")) }
+    val art by lazy { Art(read("art.txt"), read("drawings.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = Common(read("common.txt"), runCatching { read("readings.txt") }.getOrDefault(""))

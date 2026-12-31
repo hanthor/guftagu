@@ -119,7 +119,8 @@ Recording packs are published separately; see [LIBRARY.md](LIBRARY.md).
 - `app/src/main/assets/languages/ur/`: everything in one language; Urdu, with Hindi, is the only one. `language.txt` names its scripts, phone voices and the places its recordings are from, and a test checks them against the code.
 - `app/src/main/assets/languages/ur/*.txt`: all teaching content, as plain `Urdu | Devanagari | roman | English | note` lines. `{raha/rahi}` marks masculine/feminine forms. Keep phrase ids stable, since saved progress refers to them.
 - `app/src/main/assets/languages/ur/tales.txt`: the longer stories and the old tales, with who made each. `covers/` has their covers and drawings.
-- `app/src/main/assets/languages/ur/art.txt`: the Library's drawings. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
+- `app/src/main/assets/languages/ur/drawings.txt`: drawings written by hand, and pictures made of them in words, such as `2 small red cup on table`. Its first lines say how, and `just draw` shows them all.
+- `app/src/main/assets/languages/ur/art.txt`: the Library's drawings and more. It is generated: change `tools/art/draw.py` and run it. `Art.kt` in `core/` says which drawing stands for what.
 - `app/src/main/assets/languages/ur/course.txt`: the units. A test checks that every phrase, recording, conversation, story and speaking topic has exactly one place.
 - `app/src/main/assets/languages/ur/devanagari.txt`, `script.txt`: the reading lessons. `# title | tip`, then letters as `glyph=roman~other script=note`, then twelve words as `word,other script,roman`. A test checks that every word uses only letters already taught.
 - `app/src/main/assets/languages/ur/voices*`: the recordings and their timed transcripts. These are generated: edit `tools/voices/voices.src.txt`, then run `tools/voices/build.py`.

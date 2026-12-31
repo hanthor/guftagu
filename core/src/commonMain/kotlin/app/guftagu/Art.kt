@@ -3,17 +3,21 @@ package app.guftagu
 /** A filled path, or a line of [width] along it if that isn't 0. */
 data class ArtShape(val color: Long, val width: Float, val path: String)
 /** A drawing 120 wide and 80 high, on [back]. */
-data class ArtPicture(val back: Long, val shapes: List<ArtShape>)
-
-/** The app's own drawings by name, from art.txt, which tools/art/draw.py writes. */
-class Art(text: String) {
-    val pictures: Map<String, ArtPicture> = Content.blocks(text).associate { (h, body) ->
-        h[0] to ArtPicture(color(h[1]), body.map { l -> l.split(' ', limit = 3).let { (c, w, d) -> ArtShape(color(c), w.toFloat(), d) } })
+data class ArtPicture(val back: Long, val shapes: List<ArtShape>) {
+    fun svg(): String {
+        fun hex(c: Long) = "#" + (c and 0xFFFFFF).toString(16).padStart(6, '0')
+        return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><path fill="${hex(back)}" d="M0 0h120v80H0z"/>""" + shapes.joinToString("") { s ->
+            if (s.width == 0f) """<path fill="${hex(s.color)}" d="${s.path}"/>""" else """<path fill="none" stroke="${hex(s.color)}" stroke-width="${ArtPath.n(s.width)}" stroke-linecap="round" stroke-linejoin="round" d="${s.path}"/>""" } + "</svg>"
     }
+}
+
+/** The app's own drawings by name: from art.txt, which tools/art/draw.py writes, and from drawings.txt, which is written by hand. */
+class Art(vararg texts: String) {
+    val drawings = Drawings(*texts)
+    val pictures: Map<String, ArtPicture> = drawings.pictures
 
     companion object {
         const val WIDTH = 120f; const val HEIGHT = 80f
-        private fun color(hex: String) = 0xFF000000 or hex.toLong(16)
 
         /** Which drawing stands for what in the Library, as "kind:id". Themes have drawings of their own names. */
         private val FOR = mapOf(
