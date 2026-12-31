@@ -46,6 +46,6 @@ test('it stands beside the picture on a laptop, and fits a small screen with lar
   const p = await person(t, SMALL); await speaks(p); await p.goto(U)
   await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
   await found(p, 1, await packs(p)); await p.goto(U + '/say'); await p.locator('main img.leaf').waitFor(); await large(p); await fits(p, 'say alone'); assert.deepEqual(await latin(p), [])
-  await p.goto(U + '/together'); await p.locator('main button.main').click(); await p.locator('.bottom button.main').click(); for (let n = 0; n < 9; n++) await p.locator('.bottom button.main').click()
+  await p.goto(U + '/together'); await p.locator('main button.main').click(); await p.locator('.calendar').waitFor(); for (let n = 0; n < 11; n++) await p.locator('.bottom button.main').click()
   await p.locator('.rungs').waitFor(); await large(p); await fits(p, 'the rungs'); assert.deepEqual(await latin(p), []); await p.shot('say-small')
 })

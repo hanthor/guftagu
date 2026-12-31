@@ -235,10 +235,12 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 ### P1-22 · Days, dates, clock and weather
 From meeting 31 each session opens with the day, the time and the weather.
 - Must: days, months, yesterday and tomorrow, clock times and times of day by ear, on a calendar and a clock.
-- Must: helper sessions open with today's date, time and weather.
-- Status: missing
+- Must: helper sessions open with today's date, time and weather, once the learner has done one of these sets, and always from level 2. The meetings begin this at the 31st, so a first session doesn't.
+- Must: the two people say what the weather is. The app asks for no location and looks nothing up.
+- Status: built
 - Owner: code
 - Needs: P1-09
+- Have: core/src/texts/when.txt, core/src/commonMain/kotlin/app/guftagu/When.kt#fun opens, ui/src/commonMain/kotlin/app/guftagu/WhenScreen.kt#TodayOpening, web/src/days.js, core/src/commonTest/kotlin/app/guftagu/WhenTest.kt, ui/src/jvmTest/kotlin/app/guftagu/WhenScreensTest.kt, web/test/when.test.mjs
 - Source: Phase 1 guide, meetings 28–34
 
 ### P1-23 · Out and about
