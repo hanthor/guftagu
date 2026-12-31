@@ -136,3 +136,42 @@ audio { width: 100%; }
 .tabs a { flex: 1; min-width: 4.5rem; display: flex; flex-direction: column; align-items: center; padding: .25rem; border-radius: 12px; text-decoration: none; color: var(--quiet); font-size: .875rem; }
 .tabs a[aria-current] { background: var(--second-soft); color: var(--on-second-soft); font-weight: 700; }
 @container (max-width: 17rem) { .tabs { position: static; } }
+.scenes { display: flex; flex-direction: column; gap: .875rem; }
+/* Tablets and laptops. The picture takes one side and stays in sight, and what to press, hear and read is beside it. On a tablet held upright it only grows.
+   A phone on its side is as wide but too low for this, and keeps the phone's page. */
+.beside { display: none; }
+@media (min-height: 35rem) {
+  @container (min-width: 44rem) { .page > :is(.leaf, .whiches, .deeds, .board, .tray, .bingo, .scene-stage, .scene-card) { width: min(100%, 60vh); } .page > :is(.leaf.wide, .deeds, .board, .scene-stage, .scene-card) { width: min(100%, 75vh); } }
+  @container (min-width: 56rem) {
+    .split > * { --tall: calc(100vh - 12.5rem); --cols: minmax(0, 3fr) minmax(20rem, 2fr); }
+    .split > .page, .split > .top > div, .split > .bottom > div { max-width: 76rem; }
+    .split > .page, .split > .bottom > div { width: 100%; display: grid; grid-template-columns: var(--cols); column-gap: 2rem; }
+    /* The picture spans every row. The last one takes up what it needs, so the others stay close together. */
+    .split > .page { grid-template-rows: repeat(60, auto) 1fr; row-gap: 0; align-items: start; }
+    .split > .page > * { grid-column: 2; margin-bottom: .875rem; } .split > .bottom > div > * { grid-column: 2; }
+    .split > .page > :is(.look, .leaf, .whiches, .deeds, .board, .bingo, .front, .sketch-canvas) { grid-column: 1; grid-row: 1 / -1; position: sticky; top: 5.5rem; align-self: start; justify-self: center; margin: 0; }
+    /* Two buttons share the side, so that they leave the picture its height. */
+    .split > .bottom > div:has(> :nth-child(2):last-child) { grid-template-columns: minmax(0, 3fr) minmax(9.5rem, 1fr) minmax(9.5rem, 1fr); column-gap: .5rem; } .split > .bottom > div > :first-child:nth-last-child(2) { margin-inline-start: 1rem; } .split > .bottom > div > :nth-child(2):last-child { grid-column: 3; }
+    .split > .page > .tray { align-self: start; width: 100%; }
+    .split > .page > .beside { display: block; } .split > .page > .scene-stage, .split > .page > .scene-card { display: flex; } .split .scene-inline { display: none; }
+    .split > .page > .leaf, .split > .page > .front.cover { width: min(100%, var(--tall)); }
+    .split > .page > :is(.leaf.wide, .front, .board) { width: min(100%, var(--tall) * 1.5); }
+    .split > .page > :is(.scene-stage, .scene-card) { width: min(100%, (var(--tall) - 6rem) * 1.5); } .split > .page > .front.whole { width: auto; } .split > .page > .front.whole img { max-height: var(--tall); }
+    .split > .page > .sketch-canvas { width: min(100%, var(--tall) * 4 / 3); }
+    .split > .page > :is(.deeds, .bingo) { width: 100%; }
+    /* As large as lets every picture be seen at once: one or two in a row, four in two rows, more in threes. */
+    .split .whiches { --shape: 1; width: 100%; } .split .whiches:has(.wide) { --shape: 1.5; }
+    .split > .page > .whiches:has(> :only-child) { grid-template-columns: 1fr; width: min(100%, var(--tall) * var(--shape)); }
+    .split > .page > .whiches:has(> :nth-child(3)) { width: min(100%, var(--tall) * var(--shape)); }
+    .split > .page > .whiches:has(> :nth-child(5)) { grid-template-columns: repeat(3, 1fr); width: min(100%, var(--tall) * var(--shape) * 1.5); }
+    .split > .page > .whiches:has(> :nth-child(7)) { width: min(100%, var(--tall) * var(--shape)); }
+    .split > .page > .look { width: 100%; } .split .look .whiches:has(> :nth-child(9)) { grid-template-columns: repeat(4, 1fr); width: min(100%, var(--tall) - 5rem); }
+    .split > .page .panel > .row > .leaf { width: 8rem; }
+    /* Pages of cards, and the four pictures of a scene at its end. */
+    .broad > .page, .broad > .top > div { max-width: 72rem; }
+    .broad > .page { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-content: start; } .broad > .page > :not(.card) { grid-column: 1 / -1; }
+    .broad .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); } .broad .list > li { display: flex; } .broad .list > li > .card { flex: 1; min-width: 0; }
+    .broad .tiles { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } .broad .whiches { width: 100%; grid-template-columns: repeat(4, 1fr); }
+    .scenes { display: grid; grid-template-columns: 1fr 1fr; }
+  }
+}
