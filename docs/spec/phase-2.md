@@ -13,8 +13,9 @@ Page by page, the learner says what is happening now, however roughly, and the t
 - Must: new words are kept as the pair goes, with the page they came from.
 - Status: partial
 - Owner: content
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#TALES, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt
-- Gap: Six books with enough pictures, and eight single drawings; new words aren't kept with their page.
+- Have: core/src/commonMain/kotlin/app/guftagu/Wordless.kt#val STORIES, tools/art/wordless/stories.py, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#ourOwnStoriesHaveAQuestionForEachPicture, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt
+- Gap: New words aren't kept with their page.
+- Check: wordless_stories >= 20
 - Audit: wordless_story_2a
 - Source: Phase 2 guide, 2A
 

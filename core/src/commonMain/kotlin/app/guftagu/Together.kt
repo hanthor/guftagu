@@ -142,10 +142,10 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             Line("پوچھیے: «${l.ur}» جو وہ کہیں، اسی پر آگے بات کیجیے۔", "पूछिए: “${l.hi}” जो वे कहें, उसी पर आगे बात कीजिए।", "poochhiye: \"${l.ro}\" jo vo kahen, usi par aage baat keejiye.", "Ask: \"${l.en}\" Then talk about whatever they say."),
             Line("جتنا کہہ سکیں کہیے۔ ایک لفظ بھی کافی ہے۔", "जितना कह सकें कहिए। एक शब्द भी काफ़ी है।", "jitna keh saken kahiye. ek lafz bhi kaafi hai.", "Say as much as you can. One word is enough."), l, id)
 
-        /** Picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
+        /** The stories to make up from pictures, each with its pages: first our own ([Wordless]), then picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
         val TALES = listOf("croc" to "02 03 04 05 06", "read" to "02 04 06 08 09", "tall" to "03 04 05 06 08 09 10", "fruit" to "02 03 04 06 11 12 13", "tom" to "02 04 05 08 11 12 13", "hippo" to "02 04 05 07 08 09").map { (id, p) -> id to p.split(" ") }
             // Between them, old tales with one drawing each: what led to it and what follows is for the two of them to say.
-            .let { books -> val one = listOf("kachhua", "kuan", "khoonti", "bagla", "mendhak", "gauraiya", "chaal", "oont").map { it to emptyList<String>() }; books.take(2) + one[0] + books[2] + one[1] + books[3] + one[2] + books[4] + one[3] + books[5] + one.drop(4) }
+            .let { books -> val one = listOf("kachhua", "kuan", "khoonti", "bagla", "mendhak", "gauraiya", "chaal", "oont").map { it to emptyList<String>() }; Wordless.STORIES.map { it.id to it.pages } + books.take(2) + one[0] + books[2] + one[1] + books[3] + one[2] + books[4] + one[3] + books[5] + one.drop(4) }
         /** To ask for a word in the middle of a story. */
         val ASK = line("اسے کیا کہتے ہیں؟", "इसे क्या कहते हैं?", "ise kya kehte hain?", "What is this called?")
         private val NOW = Line("یہاں کیا ہو رہا ہے؟", "यहाँ क्या हो रहा है?", "yahaan kya ho raha hai?", "What is happening here?")
@@ -209,9 +209,10 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
 
         /** A story built by the two of them: first what happens in each picture, then all of it, and then once more without the pictures. */
         fun story(tale: String): Together {
-            val pages = TALES.first { it.first == tale }.second.map { "books/$tale-$it.jpg" }
+            val asks = Wordless.STORIES.find { it.id == tale }?.asks
+            val pages = TALES.first { it.first == tale }.second.map { "${if (asks != null) "wordless" else "books"}/$tale-$it.jpg" }
             if (pages.isEmpty()) return drawn(tale)
-            return Together(pages.mapIndexed { i, p -> val q = if (i == 0) NOW else THEN
+            return Together(pages.mapIndexed { i, p -> val q = asks?.get(i) ?: if (i == 0) NOW else THEN
                 TogetherStep("see:$tale:$i", Doing.SEE, Line("پوچھیے: «${q.ur}» پھر آپ بھی ایک دو جملوں میں بتائیے۔", "पूछिए: “${q.hi}” फिर आप भी एक-दो वाक्यों में बताइए।", "poochhiye: \"${q.ro}\" phir aap bhi ek do jumlon mein bataaiye.", "Ask: \"${q.en}\" Then say it yourself too, in a line or two."),
                     Line("جو دکھے، وہ کہیے۔ ایک لفظ بھی کافی ہے۔", "जो दिखे, वह कहिए। एक शब्द भी काफ़ी है।", "jo dikhe, vo kahiye. ek lafz bhi kaafi hai.", "Say what you see. One word is enough."), q, pages = listOf(p)) } +
                 TogetherStep("tell:$tale", Doing.TELL, Line("اب وہ پوری کہانی سنائیں گے۔ آپ بس سنیے۔", "अब वे पूरी कहानी सुनाएँगे। आप बस सुनिए।", "ab vo poori kahaani sunaayenge. aap bas suniye.", "Now they will tell the whole story. You just listen."),

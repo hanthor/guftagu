@@ -126,6 +126,7 @@ MEASURES = {
     'phoneme_packs': lambda: len(heads('phonemes.txt')),
     'si_sets': lambda: len(heads('structured_input.txt')),
     'si_items': lambda: len(heads('structured_input.txt', '= ')),
+    'wordless_stories': lambda: len(re.findall(r'^\s*WordlessStory\("', text_of('core/src/commonMain/kotlin/app/guftagu/Wordless.kt'), re.M)),
     'strip_situations': lambda: len(heads('strips.txt')),
     'make_routines': lambda: len(heads('make.txt')),
     'life_prompts': lambda: len(heads('life_prompts.txt')),
