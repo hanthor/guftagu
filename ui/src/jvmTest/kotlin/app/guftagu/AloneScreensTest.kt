@@ -52,7 +52,7 @@ class AloneScreensTest {
         store.update { it.withPhase(1) }; mount(); assertTrue(shows("Practise with someone")); go(TOGETHER); shot("asked")
         tap("I have nobody to practise with"); assertTrue(store.settings.alone); assertTrue(shows("You're through this level when")); assertTrue(shows(Alone.end(1)!!.en)); Alone.standIns(1).forEach { assertTrue(shows(it.name)); assertTrue(shows(it.why.en)) }; shot("level1")
         go("progress"); ui.onAllNodesWithText("Today").onLast().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle()
-        assertFalse(shows("Practise with someone")); assertFalse(shows("Find people to talk to")); tap("Learning on your own"); tap("I've found someone to practise with"); assertFalse(store.settings.alone); assertTrue(shows("Your helper reads"))
+        assertFalse(shows("Practise with someone")); assertFalse(shows("Find people to talk to")); tap("Learning on your own"); tap("I've found someone to practise with"); assertFalse(store.settings.alone); assertTrue(shows("Your guide reads"))
     }
 
     @Test fun everythingThatStandsInForAHelperOpens() {
