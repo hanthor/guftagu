@@ -119,7 +119,7 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['nurturer_1phone', 'solo_active'],
         'status': 'partial',
-        'built_in': 'Together.SCENES (8), NAME step',
+        'built_in': 'Busy.PICTURES (16, eight questions each from where to why), NAME step',
         'gap_note': 'Add Numbers Bingo/currency, Ladder of Success (max 3 pronunciation tries), and tabletop room/market spatial boards.',
     },
     {
@@ -674,6 +674,7 @@ def parse_together(lang='ur'):
         'tales_covers': [],
         'tales_own': [],
         'wordless_file_errors': [],
+        'busy_file_errors': [],
         'missing_strip_files': [],
         'zero_strip_files': [],
         'orphan_strip_files': [],
@@ -688,15 +689,19 @@ def parse_together(lang='ur'):
             {'id': tid, 'ur': ur}
             for tid, ur in re.findall(r'"([a-z_]+)"\s+to\s+Line\("([^"]+)"', m.group(1))
         ]
-    m = re.search(r'val COMMANDS = listOf\((.*?)\n\s*val SCENES', src, re.S)
+    m = re.search(r'val COMMANDS = listOf\((.*?)\n\n', src, re.S)
     if m:
         out['commands'] = [
             {'id': cid, 'ur': ur}
             for cid, ur in re.findall(r'"([a-z_]+)"\s+to\s+\(Line\("([^"]+)"', m.group(1))
         ]
-    m = re.search(r'val SCENES = listOf\((.*?)\n\s*/\*\*', src, re.S)
-    if m:
-        out['scenes'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
+    # The busy pictures: one file each.
+    busy = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Busy.kt')
+    if os.path.isfile(busy):
+        out['scenes'] = re.findall(r'^\s*BusyPicture\("([a-z]+)"', open(busy, encoding='utf8').read(), re.M)
+    busy_dir = os.path.join(assets_dir(lang), 'busy')
+    drawn, asked = {f for f in os.listdir(busy_dir) if os.path.getsize(os.path.join(busy_dir, f))} if os.path.isdir(busy_dir) else set(), {f'{b}.jpg' for b in out['scenes']}
+    out['busy_file_errors'] = [(f, 'Missing or empty') for f in sorted(asked - drawn)] + [(f, 'Orphan') for f in sorted(drawn - asked)]
     m = re.search(r'val HELLOS = listOf\((.*?)\n\s*private fun meet', src, re.S)
     if m:
         out['hellos'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
@@ -953,6 +958,8 @@ def run_lints(ctx):
         for fn, what in ctx['together']['wordless_file_errors']:
             add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
                      f"{what} wordless story picture: wordless/{fn}")
+        for fn, what in ctx['together']['busy_file_errors']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '1B', fn, f"{what} busy picture: busy/{fn}")
 
     # L06: Empty .txt asset files
     ldir = assets_dir(ctx['lang'])

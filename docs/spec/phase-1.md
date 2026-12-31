@@ -216,11 +216,10 @@ A page of wordless strips in every meeting: meeting someone, spilling tea, being
 
 ### P1-20 · Busy pictures to talk about
 - Must: at least 16 crowded scenes, each with the helper's questions going from "where is…" to "why…".
-- Status: partial
+- Status: built
 - Owner: content
 - Needs: P1-01
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#SCENES
-- Gap: Eight scenes, most with little in them.
+- Have: core/src/commonMain/kotlin/app/guftagu/Busy.kt#PICTURES, tools/art/busy/pictures.py, core/src/commonTest/kotlin/app/guftagu/BusyTest.kt
 - Check: scenes >= 16
 - Source: Phase 1 guide, meetings 27–40
 

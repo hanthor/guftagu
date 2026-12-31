@@ -79,6 +79,9 @@ for (const p of new Set(['stories', 'talks', ...Object.keys(drawn), ...told.map(
 const leaves = readdirSync(join(ASSETS, 'books')).sort(), BOOKS = `/a/books-${sha(Buffer.concat(leaves.map(f => readFileSync(join(ASSETS, 'books', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, BOOKS)); for (const f of leaves) copyFileSync(join(ASSETS, 'books', f), join(OUT, BOOKS, f))
 for (const c of web.books()) copyFileSync(join(ASSETS, `voices/book-${c.id}.ogg`), join(OUT, `audio/book-${c.id}.ogg`))
+// The busy pictures to talk about with a helper.
+const busyFiles = readdirSync(join(ASSETS, 'busy')).sort(), BUSY = `/a/busy-${sha(Buffer.concat(busyFiles.map(f => readFileSync(join(ASSETS, 'busy', f))))).slice(0, 10)}/`
+mkdirSync(join(OUT, BUSY)); for (const f of busyFiles) copyFileSync(join(ASSETS, 'busy', f), join(OUT, BUSY, f))
 // The 48 pictures of the Everyday situations strips (#198).
 const stripFiles = readdirSync(join(ASSETS, 'strips')).sort(), STRIPS = `/a/strips-${sha(Buffer.concat(stripFiles.map(f => readFileSync(join(ASSETS, 'strips', f))))).slice(0, 10)}/`
 mkdirSync(join(OUT, STRIPS)); for (const f of stripFiles) copyFileSync(join(ASSETS, 'strips', f), join(OUT, STRIPS, f))
@@ -100,7 +103,7 @@ const files = ['core', 'content', 'index', 'titles', 'urdu', 'hindi', 'all', 'di
 put('finder', 'js', await bundle(join(HERE, 'src/finder.js')))
 put('studio', 'js', await bundle(join(HERE, 'src/studio.js')))
 put('sketches', 'js', await bundle(join(HERE, 'src/sketches.js')))
-put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), SCENES: JSON.stringify(SCENES), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
+put('app', 'js', await bundle(join(HERE, 'src/app.js'), { A: JSON.stringify(Object.fromEntries([...files, 'finder', 'studio', 'sketches'].map(f => [f, A[f]]))), EARLY: JSON.stringify(EARLY), LEVELS: JSON.stringify(levels()), PHASES: JSON.stringify(phases()), SPECTRA: JSON.stringify(spectra()), PICS: JSON.stringify(PICS), BOOKS: JSON.stringify(BOOKS), STRIPS: JSON.stringify(STRIPS), SCENES: JSON.stringify(SCENES), BUSY: JSON.stringify(BUSY), WORDS: String([A.all, A.dict].reduce((n, f) => n + gzipSync(readFileSync(join(OUT, f))).length, 0)) }))
 for (const f of ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'preview.png']) copyFileSync(join(HERE, 'pictures', f), join(OUT, 'a', f))
 writeFileSync(join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: 'Guftagu', short_name: 'Guftagu', id: '/', start_url: '/', scope: '/', display: 'standalone', background_color: '#faf6ee', theme_color: '#1f3a4d', description: 'Real people talking in everyday Hindi and Urdu',
   icons: [{ src: '/a/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/a/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/a/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }))
