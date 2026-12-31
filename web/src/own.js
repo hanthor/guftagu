@@ -7,6 +7,7 @@ import more from './more.js'
 import listening from './play.js'
 import asks from './asks.js'
 import beside from './sentences.js'
+import discussing from './discuss.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -158,7 +159,7 @@ export default function pages(kit) {
 
   // ---- Asking somebody about their life.
   /** Has the core know which of other people's recordings are here. */
-  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart }))); return new Map(rows.map(r => [r.id, r])) }
+  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); return new Map(rows.map(r => [r.id, r])) }
   async function asking() {
     const q = at(), mine = location.href; if (q.get('story')) return story(+q.get('story'))
     if (q.get('q')) return ask(q.get('q'), +q.get('n') || 0)
@@ -188,7 +189,10 @@ export default function pages(kit) {
   const PRIVATE = () => quiet('This stays with your progress in this browser and in your backups. Leave out names and anything private.')
   const says = lines => lines.map(l => h('div', { class: 'panel' }, scripts(l), speak(l)))
 
-  const { askmore, moreEntry, hearing, marks, recorder, send, spots } = asks(kit, { own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL })
+  /** The way from the recording [id] to talking about it with a second recording on, and the talks there are. Call hold() first. */
+  const talkAbout = id => { const all = own().talks(id); return [link(tr('Talk about it, and record the talk'), `/discuss?n=${id}`, 'edge', 'mic'), all.length > 0 && list(all.map(t => entry(`/discussed?n=${t.id}`, t.title, t.sub)))] }
+
+  const { askmore, moreEntry, hearing, marks, recorder, send, spots } = asks(kit, { talkAbout, own, at, play, entry, list, surely, written, hold, pass, talking, says, FAILED, NOTHING, FULL })
 
   /** One story from somebody's life, from the first question to telling it back to them. Whatever is done on it is kept at once, so that it can be left at any step. */
   async function story(id) {
@@ -219,7 +223,7 @@ export default function pages(kit) {
           const left = h('p', { class: 'quiet' }), box = h('div', { class: 'part' }), p = player(tr('Not clear here'), at => { own().spot(id, false, at, ''); fill() })
           const fill = () => { const n = next(); left.textContent = !n.unclear.length ? tr("You marked nothing. Play it through together all the same, and stop wherever you'd like to know more.") : n.leftUnclear ? tr('Still to clear up: %d', n.leftUnclear) : tr('Everything you marked is clear now.')
             box.replaceChildren(...spots(n.unclear, note(false), m => chip(tr('Clear now'), m.done, () => { own().spotClear(id, m.n, !m.done); fill() }), p)) }; fill()
-          return [h('p', {}, s.far ? tr("Call them, play them each place you marked, and talk until it's clear.") : tr("Play them each place you marked, and talk until it's clear.")), left, h('div', { class: 'look panel' }, h('p', {}, h('b', {}, s.gist)), p || quiet("Play it wherever you kept it, and note here what you'd mark.")), box, h('h3', {}, tr('Ways to ask')), says(say.clearing),
+          return [h('p', {}, s.far ? tr("Call them, play them each place you marked, and talk until it's clear.") : tr("Play them each place you marked, and talk until it's clear.")), left, h('div', { class: 'look panel' }, h('p', {}, h('b', {}, s.gist)), p || quiet("Play it wherever you kept it, and note here what you'd mark.")), box, blob && !s.far && talkAbout(s.story.id), h('h3', {}, tr('Ways to ask')), says(say.clearing),
             blob && [quiet('New words are worth keeping. Record each one: the word, a sentence that explains it, and the word again.'), link(tr('Keep the new words'), `/studio?story=${s.story.id}`, 'edge')]]
         },
         FIND: () => { const none = quiet('With nothing marked, the next step is to listen again.')
@@ -292,5 +296,5 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  return { tell, told, topics, life, asking, askmore, week, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  return { tell, told, topics, life, asking, askmore, week, ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }
