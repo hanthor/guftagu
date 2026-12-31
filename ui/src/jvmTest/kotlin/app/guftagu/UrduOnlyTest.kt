@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Tales.PAGE, "roles", Bingo.KEY, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Tales.PAGE, "roles", Swaps.PAGE, Bingo.KEY, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
@@ -229,7 +229,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             (1..6).forEach { add("check:$it") }
             c.silentVideos.forEach { add("silent:${it.id}") }
             c.interviews.forEach { add("interview:${it.id}") }
-            c.rolePlays.forEach { add(it.key) }
+            c.rolePlays.forEach { add(it.key); add(Swaps.key(it)) }
             c.decks.forEach { add("deck:${it.id}") }
         }
         for (hears in listOf(false, true)) {
@@ -274,6 +274,18 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             for (st in EventStep.entries.filter { it >= k.first }) { store.event(i.id) { EventRun(cues = listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("${k.wire} $st") }
         }
         store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
+    }
+
+    @Test fun `a helper who plays the learner`() = walk {
+        welcomed(); voice = true
+        val r = content.rolePlays[0]
+        for (round in 0..1) for (st in Swaps.STEPS) {
+            store.event(Swaps.id(r, round)) { EventRun(words = listOf("نیا"), story = "private_1", done = st.ordinal) }
+            go(Swaps.PAGE); look("swaps $round $st"); go(Swaps.key(r)); look("swap $round $st")
+            go("${Swaps.key(r)}:$round:${st.ordinal}"); look("swap step $round $st"); press("${Swaps.key(r)}:$round:${st.ordinal}")
+            store.event(Swaps.id(r, round)) { EventRun(story = "private_1", done = 5) }
+        }
+        go(Swaps.key(r)); look("swap over")
     }
 
     @Test fun `what is told to a helper`() = walk {
