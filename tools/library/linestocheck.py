@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes docs/lines-to-check.md, the sheet for checking by ear the "Keep the talk going" phrases, the lines on "hum" and "mere ko", and the chai lesson:
+"""Writes docs/lines-to-check.md, the sheet for checking by ear the "Keep the talk going" phrases, the newer "Ten real lines" sets, and the chai lesson:
 python3 tools/library/linestocheck.py"""
 import json
 import pathlib
@@ -10,7 +10,7 @@ ASSETS, SHEET = ROOT / 'app/src/main/assets/languages/ur', ROOT / 'docs/lines-to
 CORE_TESTS = 'core/src/commonTest/kotlin/app/guftagu'
 SCRIPTS = ('Urdu', 'Devanagari', 'Roman', 'English')
 # The "Ten real lines" sets on the sheet.
-FORMS = ('hum', 'mereko')
+FORMS = ('hum', 'mereko', 'karke', 'waala', 'lagna', 'milna', 'jo', 'karwaana')
 
 INTRO = """# Lines waiting to be checked by ear
 
