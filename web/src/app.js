@@ -753,13 +753,16 @@ function bookCredit(c) {
 async function strip(id) {
   const mine = here(); try { await loadStrips() } catch { return mine === here() && page({ title: tr('Everyday scenes'), back: '/strips' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => strip(id), 'main')) } if (mine !== here()) return
   const s = web.strip(id, Math.floor(Math.random() * 2 ** 31)); if (!s) return lost()
-  const { title } = s.card, top = { title, back: '/strips', tools: share(title, here()) }, count = s.panels.length, all = count * 2, picked = [], [time, to] = timed(); let words = false
+  const { title } = s.card, top = { title, back: '/strips', tools: share(title, here()) }, count = s.panels.length, all = count * 2, picked = [], [time, to] = timed(); let words = false, kept = false
+  // With listening only, there is nothing to say.
+  const spoken = web.settings().listenOnly ? [] : s.panels.map((p, i) => ({ ...p, i })).filter(p => p.says.length)
   const speakLine = line => voice.say('strip', [line], { whole: true })
   const look = (i, alt = '') => h('img', { src: STRIPS + s.panels[i].pic, alt, class: 'leaf' }), said = line => h('div', { class: 'panel' }, scripts(line))
   function listen(i) {
     const p = s.panels[i], box = h('div', { class: 'part' }), draw = () => box.replaceChildren(...[words && said(p.line), button(words ? tr('Hide the words') : tr('Show the words'), () => { words = !words; draw() }, 'plain')].filter(Boolean)); draw()
     page({ ...top, progress: 100 * i / all, bottom: [i > 0 && button(tr('Back'), () => to(() => listen(i - 1)), 'edge'), button(i < count - 1 ? tr('Next') : tr('Now find the pictures'), () => to(() => i < count - 1 ? listen(i + 1) : quiz(0)), 'main')] },
-      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i, tr('Picture %d', i + 1)), button(tr('Hear it again'), () => speakLine(p.line), 'tonal'), box)
+      i === 0 && h('p', {}, tr("Look at the picture and listen. You needn't know the words yet.")), look(i, tr('Picture %d', i + 1)), button(tr('Hear it again'), () => speakLine(p.line), 'tonal'), box,
+      i === 0 && s.done && spoken.length > 0 && h('div', { class: 'panel' }, quiet("You've done this one. Go straight to:"), button(tr('What would they say?'), () => to(() => say(0)), 'edge'), button(tr('Tell it as a story'), () => to(tell), 'edge')))
     speakLine(p.line)
   }
   function quiz(n) {
@@ -774,9 +777,28 @@ async function strip(id) {
   }
   function whole() {
     const right = s.order.filter((target, n) => picked[n] === target), wrong = s.order.filter(i => !right.includes(i))
-    page({ ...top, progress: 100, bottom: button(tr('Finish'), () => { web.stripped(id, right, wrong); go('/strips') }, 'main') },
+    const keep = () => { if (!kept) { kept = true; web.stripped(id, right, wrong) } }, done = cls => button(tr('Finish'), () => { keep(); go('/strips') }, cls)
+    page({ ...top, progress: 100 * all / (all + spoken.length), bottom: spoken.length ? [done('edge'), button(tr('What would they say?'), () => { keep(); to(() => say(0)) }, 'main')] : done('main') },
       h('h2', {}, tr('You found %d of %d by ear', right.length, count)),
       h('div', { class: 'scenes' }, s.panels.map((p, i) => h('div', { class: 'panel' }, look(i, tr('Picture %d', i + 1)), scripts(p.line), button(tr('Hear it again'), () => speakLine(p.line), 'plain')))))
+  }
+  /** What each person says, a picture at a time: the learner first, then one way to say it. */
+  function say(n) {
+    const p = spoken[n], after = h('div', { class: 'part', role: 'status' })
+    const next = button(n < spoken.length - 1 ? tr('Next') : tr('Tell it as a story'), () => to(() => n < spoken.length - 1 ? say(n + 1) : tell()), 'main')
+    const show = button(tr('Show me one way to say it'), () => {
+      show.replaceWith(next); after.replaceChildren(h('h3', {}, tr('One way to say it')), ...p.says.map(said), button(tr('Hear it again'), () => voice.say('strip', p.says, { whole: true }), 'tonal')); voice.say('strip', p.says, { whole: true })
+    }, 'main')
+    page({ ...top, progress: 100 * (all + n) / (all + spoken.length), bottom: show }, h('h2', {}, tr('What would they say?')), look(p.i, tr('Picture %d', p.i + 1)), quiet('Look at the picture and say it aloud. Then compare.'), after)
+  }
+  /** All four pictures, for the learner to tell, and then to hear told. */
+  function tell() {
+    const after = h('div', { class: 'part', role: 'status' }), lines = s.panels.map(p => p.line)
+    const show = button(tr('Hear it told'), () => {
+      show.replaceWith(button(tr('Finish'), () => go('/strips'), 'main')); after.replaceChildren(...lines.map(said), button(tr('Hear it again'), () => voice.say('strip', lines, { whole: true }), 'tonal')); voice.say('strip', lines, { whole: true })
+    }, 'main')
+    page({ ...top, progress: 100, bottom: show }, h('h2', {}, tr('Tell it as a story')), quiet('Look at the four pictures and tell what happened, in your own words.'),
+      h('div', { class: 'whiches' }, s.panels.map((_, i) => h('div', { class: 'which' }, look(i, tr('Picture %d', i + 1))))), after)
   }
   leave = time; listen(0)
 }

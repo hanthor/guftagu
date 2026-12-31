@@ -76,7 +76,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 7 | `1B` | `barrier_info_gap` | `nurturer_2phone`, `ai_rehearsal` | 1 | **Built** | `Barrier.kt` (`grid16`, `bazaar`, `train`; 1-way & 2-way peer), Iroh live sync (`PairProtocol`/`IrohTransport`), `BarrierScreen`, stateless QR Web `/partner` | Future expansion: Town/Room placement & Spot-the-Difference visual boards |
 | 8 | `1B` | `constrained_talk_scenes` | `nurturer_1phone`, `solo_active` | 8 | Partial | `Together.SCENES` (8), `NAME` step | Numbers Bingo/currency, Ladder of Success (≤3 pronunciation tries), tabletop spatial boards |
 | 9 | `2A` | `wordless_story_2a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 34 | **Built** | `Together.TALES` (20 of our own in `Wordless.kt`, 6 books, 8 covers), `RetoldScreen` (the story in the past, three times, and told back) | — |
-| 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 24 | Partial | `Together.STRIPS` (12) + `strips.txt` (12 solo listening/sequencing) | Expand 12 → 36 → 57 pragmatic situations in original South Asian art |
+| 10 | `2A` | `pragmatic_strips` | `solo_input`, `solo_active`, `nurturer_1phone`, `nurturer_2phone` | 114 | Built | `Together.STRIPS` (57) + `strips.txt` (57 to listen to, say and tell alone) | Hindi and Urdu lines are drafts for a native speaker to read |
 | 11 | `2B` | `clarifying_recording_2b` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 0 | **Built** | `StoryStudioScreen.kt` + `ClipScreen.kt` + `AndroidPrivateLibrary.kt` + Iroh `CLARIFICATION_CLIP` + Web `/studio` IndexedDB (local-only W-S-W clips) | — |
 | 12 | `2C` | `personal_sketches_2c` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 12 | **Built** | `life_prompts.txt` (12 prompts) + `Sketches.kt` + `SketchScreen.kt` + Iroh `SKETCH_BUNDLE` + Web `/sketches` IndexedDB (`live`/`frames`/`map`) | — |
 | 13 | `2C` | `procedural_routines` | `solo_active`, `nurturer_1phone` | 8 | **Built** | `make.txt` (8 routines: `chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`) | — |
@@ -130,7 +130,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 - **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`). Zero new `L03` spikes added by the 29 new `THINGS` and 18 new `COMMANDS`.
 - **Structural flooding (`real.txt` `# form`):** 14 sets plus 7 `# talk` repair sets, 5 `# act` sets (asking, agreeing, refusing, apologising, promising) and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
 - **Metadata & plot previews (`metadata.txt`):** **394** entries; **47 / 47** stories & tales carry plot previews.
-- **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans) plus 12 solo listening/sequencing guides.
+- **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 57 × 4-panel JPGs (228 files verified non-empty, 0 orphans) plus 57 solo guides to listen to, say and tell.
 - **13 thematic units (`course.txt`):** 4 units still have **0 checked clips** (`home`, `friends`, `language`, `farewell`); all 30 `shows.txt` entries are mapped to units.
 - **Offline Phase 1–2 book audio:** P1 = **2.55 min**, P2 = **7.00 min** (**9.55 min** combined — below the 15 min offline floor flagged by `L12`).
 
@@ -216,5 +216,5 @@ python3 tools/library/ramp_audit.py --fit --kind book --visual --text "یہ ای
 
 **Remaining operator / native-speaker audio & expansion items (not blockers to using the full framework):**
 1. **Offline audio & unit clips (`L02`, `L09`, `L12`):** Record Hindi-voiced Phase 1 mini-books (`R0–R1`) to raise offline P1–2 audio above 15 min, and record checked native clips for `home`, `friends`, `language`, `farewell`, and `R0–R1`/`R4` ends of `voices.txt`.
-2. **Long-term content expansion:** Scale `dirty_dozen` beyond 48 items, add 12→36→57 `pragmatic_strips`, author `video-questions.txt` study guides, harvest Project Vaani voices, and native-review the 327 unchecked dictionary entries (`docs/dictionary-ours-review.tsv`) and `L07` stories/tales.
+2. **Long-term content expansion:** Scale `dirty_dozen` beyond 48 items, author `video-questions.txt` study guides, harvest Project Vaani voices, and native-review the 327 unchecked dictionary entries (`docs/dictionary-ours-review.tsv`) and `L07` stories/tales.
 3. **Additional workflow polish:** `Together` Stage 4 expansion queue, live reverse-then-normal role-play recording, and post-clip 5-lens cultural prompts.

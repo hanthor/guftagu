@@ -220,8 +220,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadStrips(file: String) = content.strips(file)
     fun strips() = content.strips.data { card(it) }
     fun strip(id: String, seed: Int): dynamic { val s = content.strips.find { it.id == id } ?: return null
-        return json("card" to card(s),
-            "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data()) },
+        return json("card" to card(s), "done" to ("strip:$id" in store.finished),
+            "panels" to s.panels.data { json("index" to it.index, "pic" to it.image.removePrefix("strips/"), "line" to it.line.data(), "cue" to it.cue.data(), "says" to it.says.data { l -> l.data() }) },
             "order" to s.shuffledOrder(kotlin.random.Random(seed)).toTypedArray()) }
     fun stripped(id: String, right: Array<Int>, wrong: Array<Int>) { val s = content.strips.first { it.id == id }; s.keep(store, content.common, aim.words, right.map { s.panels[it].line }, wrong.map { s.panels[it].line }) }
     // ---- Nurturer Together mode (#199).
