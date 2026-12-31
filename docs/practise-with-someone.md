@@ -19,7 +19,11 @@ The plan has four stages.
 3. **Retell a story from pictures.**
 4. **Stories from the helper's own life.**
 
-One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name, and a busy picture with two questions about it.
+One session now takes in stages 1 and 2: five pictures to point at, four things to do, up to three pictures to name, and a busy picture with two questions about it.
+
+**Only words from an earlier day are named.** The learner has to have known them by ear on a day before today, in a session or in the picture packs, so a first session has none. After each try the helper taps how it came out: **not yet**, **I understood**, **it was clear** or **just as we say it**. The app then tells the helper what to say before the next try. There are three tries at most, and fewer if one was just right. The helper says the word once more, and that word is done for the day: it isn't repeated at the end. The rules are in [`Tries.kt`](../core/src/commonMain/kotlin/app/guftagu/Tries.kt).
+
+**The same can be done alone,** under Speaking in the Library. The learner sees a picture, records the word, hears themselves and then a speaker, and tries again or goes on, with the same limit of three. The app doesn't judge how it sounded.
 
 **A busy picture can also be a session of its own,** for a learner who knows a few words. There are sixteen: a market, a kitchen, a yard, a station, a park, a classroom, a wedding, a clinic, a river, a village, a street in the rain, a roadside café, a fair, rooftops, a house being moved and a street of trades. Each has eight questions. The first three ask where something is, so a finger is answer enough, and the helper taps whether the learner found it. Then come who, what and how many, and the last two ask why. For someone who only listens, the helper answers those themselves.
 
@@ -37,7 +41,7 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 **Eight old tales take turns with the six books.** Each has a single drawing, so the helper asks three things about it: what is happening, what happened before, and what will happen next. The learner then tells the whole story, and tells it again without the drawing. The tale itself is there to read afterwards.
 
-**A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, three to name, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
+**A learner who knows nothing yet** gets a session of their own: four pictures they meet first, with the word and its meaning, then those same four to point at, three things to do, and a first hello and name instead of a picture to talk about. A few phrases to say when stuck stay on screen. This is the default for someone at the first level until they have done one session.
 
 ## Small talk to begin
 
@@ -53,7 +57,7 @@ After a book, the learner can open it and hear how it tells the story. The stori
 - The helper may know no English at all, so their introduction, tips, buttons and thanks are in Hindi or Urdu too, never in the app's language.
 - **Learner:** what to do, in the app's language. It doesn't give away the word being listened for.
 
-After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word, talking about a picture and telling a story have only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
+After each step of pointing or doing, the helper taps **knew it** or **not yet**, and after naming, how it came out. Meeting a word, talking about a picture and telling a story have only **Next**. Each word marked not yet in pointing or doing gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
 
 Words always come inside short whole sentences, and those change. There are four ways to ask for a picture, to ask what it is and to give a command, and two ways to name a picture. A word uses two of the four in one session and the other two in the next, and whatever comes back after **not yet** comes back in other words. The app counts the sessions for this (`Store.helped`), so on the web it works too.
 
@@ -64,7 +68,7 @@ One at a time, each time the kind of step changes:
 - Meeting a word: take it easy, with a smile.
 - Pointing: speak at a normal speed, not word by word. Don't translate.
 - Doing: give the learner time to think. After a slip, just say it again.
-- Naming: after a slip, don't stop the learner; say the right word yourself.
+- Naming: after a slip, don't stop the learner; say the right word yourself. Three tries are enough.
 - Talking: listen more than you speak. If the learner gets stuck, give one word.
 - Building a story: it belongs to you both, and there's no one right answer.
 - Hearing the story: don't stop the learner on the way.
