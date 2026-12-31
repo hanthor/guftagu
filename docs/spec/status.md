@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 6 | 13 | 8 |
 | [Phase 2](phase-2.md) | 3 | 10 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
-| [Phase 4](phase-4.md) | 1 | 8 | 4 |
+| [Phase 4](phase-4.md) | 2 | 7 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **28** | **58** | **20** |
+| **All** | **29** | **57** | **20** |
 
 ## What can start now
 
@@ -22,11 +22,11 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) (6 wait for it)
 1. [P3-02 How a day goes](phase-3.md#p3-02--how-a-day-goes) (5 wait for it)
 1. [P1-06 Hear it and do it](phase-1.md#p1-06--hear-it-and-do-it) (3 wait for it)
-1. [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) (3 wait for it)
 1. [P1-07 Where things are, and moving them](phase-1.md#p1-07--where-things-are-and-moving-them) (2 wait for it)
 1. [P1-09 Colours, sizes, numbers and money](phase-1.md#p1-09--colours-sizes-numbers-and-money) (2 wait for it)
 1. [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) (2 wait for it)
 1. [P3-09 Lists to draw on](phase-3.md#p3-09--lists-to-draw-on) (2 wait for it)
+1. [P3-16 Talking more](phase-3.md#p3-16--talking-more) (2 wait for it)
 
 ### Writing and drawing
 
@@ -128,7 +128,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-15 The same story told to a friend](phase-3.md#p3-15--the-same-story-told-to-a-friend) | missing | code | All of it. |
 | [P3-16 Talking more](phase-3.md#p3-16--talking-more) | partial | code | A learner can record a telling alone; no story in parts, and no retelling by the helper. |
 | [P3-18 Not only small talk](phase-3.md#p3-18--not-only-small-talk) | missing | code | All of it. |
-| [P4-01 The story of a life](phase-4.md#p4-01--the-story-of-a-life) | partial | code | The pieces exist apart from one another; nothing carries a learner from one step to the next. |
 | [P4-02 One story opens ten more](phase-4.md#p4-02--one-story-opens-ten-more) | missing | code | All of it. |
 | [P4-03 Recording the talk about the recording](phase-4.md#p4-03--recording-the-talk-about-the-recording) | missing | code | All of it. |
 | [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work) | partial | content | The kinds of question are there; few walks of life. |
