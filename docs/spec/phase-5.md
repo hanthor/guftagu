@@ -37,10 +37,10 @@ Listen through once; say what you think you understood; hear a speaker's respons
 Half of a film is seen rather than said, so the learner has a lot to describe.
 - Must: a guide for working through a film or serial with someone: describe, listen, clear up, ask why.
 - Must: at least ten films or serials with study questions.
-- Status: partial
+- Check: film_guides >= 10
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/video-questions.txt, docs/video-study-guides.md, app/src/main/assets/languages/ur/shows.txt
-- Gap: Questions exist for a few videos; no film guide.
+- Have: core/src/texts/films.txt, core/src/commonMain/kotlin/app/guftagu/Films.kt#enum class FilmStep, core/src/commonTest/kotlin/app/guftagu/FilmsTest.kt, ui/src/commonMain/kotlin/app/guftagu/FilmScreen.kt, web/src/more.js#async function cinema, docs/film-guides.md
 - Source: Phase 5 guide, using ready-made material
 
 ### P5-05 · A word recording that shrinks

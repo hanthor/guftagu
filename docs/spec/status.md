@@ -9,9 +9,9 @@
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 9 | 6 | 3 |
 | [Phase 4](phase-4.md) | 7 | 3 | 3 |
-| [Phase 5](phase-5.md) | 2 | 7 | 2 |
+| [Phase 5](phase-5.md) | 3 | 6 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **58** | **33** | **15** |
+| **All** | **59** | **32** | **15** |
 
 ## What can start now
 
@@ -31,7 +31,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Writing and drawing
 
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
-1. [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene)
 1. [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches)
 1. [P5-09 The right way of speaking for the moment](phase-5.md#p5-09--the-right-way-of-speaking-for-the-moment)
 1. [P5-10 Reading a lot, alone](phase-5.md#p5-10--reading-a-lot-alone)
@@ -72,6 +71,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-07](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) | forms | 14 | 14 |
 | [P4-04](phase-4.md#p4-04--a-day-in-someones-work) | walks of life | 14 | 12 |
 | [P4-11](phase-4.md#p4-11--sorry-please-would-you-mind) | acts | 5 | 5 |
+| [P5-04](phase-5.md#p5-04--films-and-drama-scene-by-scene) | film guides | 14 | 10 |
 | [P6-05](phase-6.md#p6-05--radio-television-and-books-as-company) | shows | 30 | 30 |
 
 ## Still open
@@ -114,7 +114,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P4-12 Recordings of lives, for learners alone](phase-4.md#p4-12--recordings-of-lives-for-learners-alone) | partial | people | About seven hours; four units have no checked recording at all. |
 | [P5-01 Speech that wasn't meant for me](phase-5.md#p5-01--speech-that-wasnt-meant-for-me) | partial | people | About 29 hours, nearly all phone calls or outside programmes. |
 | [P5-02 Ten steps through a recording](phase-5.md#p5-02--ten-steps-through-a-recording) | partial | code | The app goes from gist to detail to telling it back; the summary isn't answered by a person, and long recordings aren't split over days. |
-| [P5-04 Films and drama, scene by scene](phase-5.md#p5-04--films-and-drama-scene-by-scene) | partial | content | Questions exist for a few videos; no film guide. |
 | [P5-06 What was really going on?](phase-5.md#p5-06--what-was-really-going-on) | missing | code | All of it. |
 | [P5-07 Things everyone here knows](phase-5.md#p5-07--things-everyone-here-knows) | partial | people | A few sayings and couplets. |
 | [P5-08 Talking that stretches](phase-5.md#p5-08--talking-that-stretches) | partial | content | Twelve subjects, none that asks for an argument or a talk. |

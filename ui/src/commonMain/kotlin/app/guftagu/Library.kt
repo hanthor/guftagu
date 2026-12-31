@@ -184,6 +184,7 @@ val PRACTISE = listOf(
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)
+            FilmsEntry(env, open)
             BingoEntry(env, open)
             Entry("I'm helping someone learn", null, tr("For the person who already speaks the language"), false, Pic(env, "welcome")) { open("nurturer") }
         }

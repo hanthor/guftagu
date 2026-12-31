@@ -1,0 +1,366 @@
+// Films and serials to go through scene by scene with someone who speaks the language (Films.kt).
+// Lines go Urdu | Devanagari | roman | English, after what they are. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// "steps" has what a learner can say to their helper at each step: look, hear, clear and why.
+// A film has: fact | year | film, short or serial | hi or ur | minutes, or episodes, or nothing if no source says | "first" if those are only its first season;
+//   title, by (who directed it), about, care (what to know before choosing it, if anything), where | the place in three scripts | address | free, paid, app or see;
+//   then its scenes in order, each with a question for looking, hearing and asking why; and "whole" for when it is over.
+// Everything is in our own words: never copy lines or pictures from a film. The scenes come from published accounts of each plot (docs/film-guides.md), so say only what a source says happens, and ask about the rest.
+
+# steps
+look | یہ لوگ ابھی کیا کر رہے ہیں؟ | ये लोग अभी क्या कर रहे हैं? | ye log abhi kya kar rahe hain? | What are these people doing now?
+look | اس چیز کو کیا کہتے ہیں؟ | इस चीज़ को क्या कहते हैं? | is cheez ko kya kehte hain? | What is this thing called?
+look | آپ یہ بات کیسے کہیں گے؟ | आप यह बात कैसे कहेंगे? | aap yeh baat kaise kahenge? | How would you say this?
+hear | ذرا روکیے۔ میری سمجھ میں یہ آیا۔ | ज़रा रोकिए। मेरी समझ में यह आया। | zara rokiye. meri samajh mein yeh aaya. | Stop a moment. This is what I understood.
+hear | کیا میں نے صحیح سمجھا؟ | क्या मैंने सही समझा? | kya main ne sahi samjha? | Did I understand it right?
+clear | یہ حصہ پھر سے چلائیے۔ | यह हिस्सा फिर से चलाइए। | yeh hissa phir se chalaaiye. | Play this part again.
+clear | انہوں نے یہاں کیا کہا؟ آہستہ آہستہ کہیے۔ | उन्होंने यहाँ क्या कहा? धीरे-धीरे कहिए। | unhon ne yahaan kya kaha? dheere dheere kahiye. | What did they say here? Say it slowly.
+clear | یہی بات آسان لفظوں میں کیسے کہتے ہیں؟ | यही बात आसान लफ़्ज़ों में कैसे कहते हैं? | yahi baat aasaan lafzon mein kaise kehte hain? | How do you say the same thing in easy words?
+why | یہاں لوگ ایسا کیوں کرتے ہیں؟ | यहाँ लोग ऐसा क्यों करते हैं? | yahaan log aisa kyon karte hain? | Why do people here do that?
+why | اصل زندگی میں بھی ایسا ہوتا ہے، یا صرف فلموں میں؟ | असल ज़िंदगी में भी ऐसा होता है, या सिर्फ़ फ़िल्मों में? | asal zindagi mein bhi aisa hota hai, ya sirf filmon mein? | Does this happen in real life too, or only in films?
+why | آپ کے ساتھ یا کسی جاننے والے کے ساتھ کبھی ایسا ہوا ہے؟ | आपके साथ या किसी जानने वाले के साथ कभी ऐसा हुआ है? | aap ke saath ya kisi jaanne waale ke saath kabhi aisa hua hai? | Has this ever happened to you, or to someone you know?
+
+# film juice
+fact | 2017 | short | hi | 15
+title | جوس | जूस | Juice | Juice
+by | نیرج گھیوان | नीरज घेवान | Neeraj Ghaywan | Neeraj Ghaywan
+about | گرمی کی شام، گھر میں مہمان۔ مرد بیٹھک میں ہیں اور عورتیں باورچی خانے میں۔ | गर्मी की शाम, घर में मेहमान। मर्द बैठक में हैं और औरतें रसोई में। | garmi ki shaam, ghar mein mehmaan. mard baithak mein hain aur aurtein rasoi mein. | A hot evening with guests in the house. The men are in the sitting room, and the women are in the kitchen.
+where | یوٹیوب | यूट्यूब | YouTube | https://www.youtube.com/watch?v=R-Sk7fQGIjE | free
+scene | مہمان آ چکے ہیں | मेहमान आ चुके हैं | mehmaan aa chuke hain | The guests are here
+look | کون کہاں بیٹھا ہے؟ کمرے میں کیا کیا رکھا ہے؟ | कौन कहाँ बैठा है? कमरे में क्या-क्या रखा है? | kaun kahaan baitha hai? kamre mein kya kya rakha hai? | Who is sitting where? What is there in the room?
+hear | مرد کن باتوں پر ہنس رہے ہیں؟ | मर्द किन बातों पर हँस रहे हैं? | mard kin baaton par hans rahe hain? | What are the men laughing about?
+why | مرد اور عورتیں الگ الگ کیوں بیٹھے ہیں؟ | मर्द और औरतें अलग-अलग क्यों बैठे हैं? | mard aur aurtein alag alag kyon baithe hain? | Why are the men and the women sitting apart?
+scene | باورچی خانے میں | रसोई में | rasoi mein | In the kitchen
+look | باورچی خانے میں کون کیا کر رہا ہے؟ گرمی کیسے نظر آتی ہے؟ | रसोई में कौन क्या कर रहा है? गर्मी कैसे नज़र आती है? | rasoi mein kaun kya kar raha hai? garmi kaise nazar aati hai? | Who is doing what in the kitchen? How can you see the heat?
+hear | عورتیں بچوں اور نوکری کے بارے میں کیا کہتی ہیں؟ | औरतें बच्चों और नौकरी के बारे में क्या कहती हैं? | aurtein bachchon aur naukri ke baare mein kya kehti hain? | What do the women say about children and jobs?
+why | منجو کو کون سی بات بری لگتی ہے؟ آپ کو کیسے پتا چلا؟ | मंजू को कौन सी बात बुरी लगती है? आपको कैसे पता चला? | Manju ko kaun si baat buri lagti hai? aap ko kaise pata chala? | What bothers Manju? How can you tell?
+scene | منجو جوس کا گلاس لے کر آتی ہے | मंजू जूस का गिलास लेकर आती है | Manju joos ka gilaas le kar aati hai | Manju comes in with a glass of juice
+look | منجو ایک ایک کر کے کیا کرتی ہے؟ | मंजू एक-एक करके क्या करती है? | Manju ek ek kar ke kya karti hai? | What does Manju do, one thing after another?
+hear | جب وہ بیٹھتی ہے تو کمرے کی آوازوں کا کیا ہوتا ہے؟ | जब वह बैठती है तो कमरे की आवाज़ों का क्या होता है? | jab wah baithti hai to kamre ki aawaazon ka kya hota hai? | What happens to the sounds in the room when she sits down?
+why | اس کا یہاں بیٹھنا اتنی بڑی بات کیوں ہے؟ | उसका यहाँ बैठना इतनी बड़ी बात क्यों है? | us ka yahaan baithna itni badi baat kyon hai? | Why is it such a big thing that she sits here?
+whole | آپ کے خیال میں مہمانوں کے جانے کے بعد کیا ہوا ہوگا؟ | आपके ख़याल में मेहमानों के जाने के बाद क्या हुआ होगा? | aap ke khayaal mein mehmaanon ke jaane ke baad kya hua hoga? | What do you think happened after the guests left?
+whole | جن گھروں کو آپ جانتے ہیں، وہاں گھر کا کام کون کرتا ہے؟ | जिन घरों को आप जानते हैं, वहाँ घर का काम कौन करता है? | jin gharon ko aap jaante hain, wahaan ghar ka kaam kaun karta hai? | In the homes you know, who does the housework?
+
+# film malgudi
+fact | 1986 | serial | hi |
+title | مالگڑی ڈیز | मालगुडी डेज़ | Malgudi Days | Malgudi Days
+by | شنکر ناگ | शंकर नाग | Shankar Nag | Shankar Nag
+about | ایک چھوٹے سے شہر کے لوگ۔ ہر قسط بیس پچیس منٹ کی ہے، اور زیادہ تر اپنے آپ میں پوری کہانی ہے۔ | एक छोटे से शहर के लोग। हर क़िस्त बीस-पच्चीस मिनट की है, और ज़्यादातर अपने आप में पूरी कहानी है। | ek chhote se shahar ke log. har qist bees-pachchees minute ki hai, aur zyaadatar apne aap mein poori kahaani hai. | The people of a small town. Each episode takes twenty to twenty-five minutes, and most are whole stories.
+where | جسٹ واچ | जस्टवॉच | JustWatch | https://www.justwatch.com/in/tv-show/malgudi-days | see
+scene | «اے ہیرو»: سوامی کو دفتر میں اکیلے سونا ہے | 'ए हीरो': स्वामी को दफ़्तर में अकेले सोना है | "A Hero": Swami ko daftar mein akele sona hai | "A Hero": Swami has to sleep alone in the office
+look | دفتر رات کو کیسا لگتا ہے؟ سوامی کیا کیا کرتا ہے؟ | दफ़्तर रात को कैसा लगता है? स्वामी क्या-क्या करता है? | daftar raat ko kaisa lagta hai? Swami kya kya karta hai? | What does the office look like at night? What does Swami do?
+hear | اسے وہاں کیوں سونا پڑا؟ گھر میں کس نے کیا کہا؟ | उसे वहाँ क्यों सोना पड़ा? घर में किसने क्या कहा? | use wahaan kyon sona pada? ghar mein kis ne kya kaha? | Why did he have to sleep there? Who said what at home?
+why | لوگ اسے بہادر کہتے ہیں۔ کیا وہ واقعی بہادر ہے؟ | लोग उसे बहादुर कहते हैं। क्या वह वाक़ई बहादुर है? | log use bahaadur kehte hain. kya wah waaqai bahaadur hai? | People call him brave. Is he really?
+scene | «ڈاکیا»: تھانپا خط بانٹتا ہے | 'डाकिया': थानप्पा ख़त बाँटता है | "Daakiya": Thanappa khat baantta hai | "The Missing Mail": Thanappa brings the letters
+look | لوگ ڈاکیے سے کیسے ملتے ہیں؟ اسے کہاں بٹھاتے ہیں؟ | लोग डाकिये से कैसे मिलते हैं? उसे कहाँ बिठाते हैं? | log daakiye se kaise milte hain? use kahaan bithaate hain? | How do people greet the postman? Where do they have him sit?
+hear | وہ کون سی خبر دیر سے دیتا ہے؟ | वह कौन सी ख़बर देर से देता है? | wah kaun si khabar der se deta hai? | Which news does he hold back?
+why | کیا اس نے ٹھیک کیا؟ آپ ہوتے تو کیا کرتے؟ | क्या उसने ठीक किया? आप होते तो क्या करते? | kya us ne theek kiya? aap hote to kya karte? | Did he do right? What would you have done?
+scene | «انجن ٹربل»: انعام میں سڑک بنانے کا انجن | 'इंजन ट्रबल': इनाम में सड़क बनाने का इंजन | "Engine Trouble": inaam mein sadak banaane ka injan | "Engine Trouble": a road engine for a prize
+look | انجن کیسا ہے؟ اسے ہلانے کے لیے لوگ کیا کیا کرتے ہیں؟ | इंजन कैसा है? उसे हिलाने के लिए लोग क्या-क्या करते हैं? | injan kaisa hai? use hilaane ke liye log kya kya karte hain? | What is the engine like? What do people try, to move it?
+hear | وہ لوگوں سے کیا کیا کہتا ہے، تاکہ کوئی انجن لے جائے؟ | वह लोगों से क्या-क्या कहता है, ताकि कोई इंजन ले जाए? | wah logon se kya kya kehta hai, taaki koi injan le jaaye? | What does he say to people so that somebody takes the engine away?
+why | انعام مصیبت کیسے بن گیا؟ | इनाम मुसीबत कैसे बन गया? | inaam museebat kaise ban gaya? | How did a prize turn into trouble?
+whole | اس شہر میں آپ کس سے ملنا چاہیں گے؟ کیوں؟ | इस शहर में आप किससे मिलना चाहेंगे? क्यों? | is shahar mein aap kis se milna chaahenge? kyon? | Whom in this town would you like to meet? Why?
+whole | کیا آپ کے محلے میں بھی کوئی ایسا ہے جو سب کی خبر رکھتا ہو؟ | क्या आपके मोहल्ले में भी कोई ऐसा है जो सबकी ख़बर रखता हो? | kya aap ke mohalle mein bhi koi aisa hai jo sab ki khabar rakhta ho? | Is there someone in your neighbourhood too who knows everyone's news?
+
+# film gullak
+fact | 2019 | serial | hi | 5 | first
+title | گلک | गुल्लक | Gullak | Gullak
+by | امرت راج گپتا | अमृत राज गुप्ता | Amrit Raj Gupta | Amrit Raj Gupta
+about | مشرا خاندان کی چھوٹی چھوٹی باتیں، جو گھر کی گلک سناتی ہے۔ | मिश्रा परिवार की छोटी-छोटी बातें, जो घर की गुल्लक सुनाती है। | Mishra parivaar ki chhoti chhoti baatein, jo ghar ki gullak sunaati hai. | The small doings of the Mishra family, told by the piggy bank in their house.
+where | سونی لِو | सोनी लिव | SonyLIV | https://www.sonyliv.com/shows/gullak-1700000659/season/1 | paid
+scene | پہلی قسط: امّاں اور انّو کی بحث | पहली क़िस्त: अम्माँ और अन्नू की बहस | pehli qist: ammaan aur Annu ki behas | Episode 1: Annu argues with his mother
+look | گھر میں کیا کیا نظر آتا ہے؟ کون کس کام میں لگا ہے؟ | घर में क्या-क्या नज़र आता है? कौन किस काम में लगा है? | ghar mein kya kya nazar aata hai? kaun kis kaam mein laga hai? | What can you see in the house? Who is busy with what?
+hear | ماں انّو سے کس بات پر ناراض ہے؟ | माँ अन्नू से किस बात पर नाराज़ है? | maan Annu se kis baat par naaraaz hai? | What is his mother cross with Annu about?
+why | یہ لڑائی ہے، یا پیار جتانے کا طریقہ؟ | यह लड़ाई है, या प्यार जताने का तरीक़ा? | yeh ladaai hai, ya pyaar jataane ka tareeqa? | Is this a quarrel, or a way of showing love?
+scene | تیسری قسط: اتوار کی صبح | तीसरी क़िस्त: इतवार की सुबह | teesri qist: itwaar ki subah | Episode 3: Sunday morning
+look | اتوار کی صبح گھر کے سب لوگ کیا کر رہے ہیں؟ | इतवार की सुबह घर के सब लोग क्या कर रहे हैं? | itwaar ki subah ghar ke sab log kya kar rahe hain? | What is everyone in the house doing on Sunday morning?
+hear | ہر ایک اس دن سے کیا چاہتا ہے؟ | हर एक इस दिन से क्या चाहता है? | har ek is din se kya chaahta hai? | What does each of them want from the day?
+why | اتوار کو خاص بنانا اتنا مشکل کیوں ہے؟ | इतवार को ख़ास बनाना इतना मुश्किल क्यों है? | itwaar ko khaas banaana itna mushkil kyon hai? | Why is it so hard to make Sunday special?
+scene | پانچویں قسط: راکھی کا دن | पाँचवीं क़िस्त: राखी का दिन | paanchveen qist: raakhi ka din | Episode 5: the day of Raksha Bandhan
+look | تہوار کی تیاری میں ماں کیا کیا کرتی ہے؟ اس کی طبیعت کیسی لگتی ہے؟ | त्योहार की तैयारी में माँ क्या-क्या करती है? उसकी तबीयत कैसी लगती है? | tyohaar ki taiyaari mein maan kya kya karti hai? us ki tabeeyat kaisi lagti hai? | What does the mother do to get ready for the festival? How does she seem to be feeling?
+hear | انّو کون سی بات چھپانا چاہتا ہے؟ | अन्नू कौन सी बात छिपाना चाहता है? | Annu kaun si baat chhipaana chaahta hai? | What does Annu want to hide?
+why | گھر والے اسے معاف کیوں کر دیتے ہیں؟ | घर वाले उसे माफ़ क्यों कर देते हैं? | ghar waale use maaf kyon kar dete hain? | Why does the family forgive him?
+whole | کہانی گلک کیوں سناتی ہے، گھر کا کوئی آدمی کیوں نہیں؟ | कहानी गुल्लक क्यों सुनाती है, घर का कोई आदमी क्यों नहीं? | kahaani gullak kyon sunaati hai, ghar ka koi aadmi kyon nahin? | Why does the piggy bank tell the story, and not someone in the family?
+whole | اس گھر کی کون سی بات آپ کو اپنے گھر کی یاد دلاتی ہے؟ | इस घर की कौन सी बात आपको अपने घर की याद दिलाती है? | is ghar ki kaun si baat aap ko apne ghar ki yaad dilaati hai? | What in this house reminds you of your own?
+
+# film panchayat
+fact | 2020 | serial | hi | 8 | first
+title | پنچایت | पंचायत | Panchayat | Panchayat
+by | دیپک کمار مشرا | दीपक कुमार मिश्रा | Deepak Kumar Mishra | Deepak Kumar Mishra
+about | شہر کے ابھیشیک کو گاؤں کے پنچایت دفتر میں نوکری ملتی ہے، اور وہ وہاں سے نکلنا چاہتا ہے۔ | शहर के अभिषेक को गाँव के पंचायत दफ़्तर में नौकरी मिलती है, और वह वहाँ से निकलना चाहता है। | shahar ke Abhishek ko gaaon ke panchaayat daftar mein naukri milti hai, aur wah wahaan se nikalna chaahta hai. | Abhishek, from the city, gets a job in a village council office, and wants to get out of there.
+care | اس میں شراب، سگریٹ اور گالیاں بھی ہیں۔ | इसमें शराब, सिगरेट और गालियाँ भी हैं। | is mein sharaab, sigaret aur gaaliyaan bhi hain. | It has drinking, smoking and strong language.
+where | پرائم ویڈیو | प्राइम वीडियो | Prime Video | https://www.primevideo.com/detail/Panchayat/0N4QKSZQ96OTBB0ARD4J92HM8U | paid
+scene | پہلی قسط: ابھیشیک پھولیرا پہنچتا ہے | पहली क़िस्त: अभिषेक फुलेरा पहुँचता है | pehli qist: Abhishek Phulera pahunchta hai | Episode 1: Abhishek arrives in Phulera
+look | گاؤں اور دفتر کیسے ہیں؟ ابھیشیک کے چہرے پر کیا نظر آتا ہے؟ | गाँव और दफ़्तर कैसे हैं? अभिषेक के चेहरे पर क्या नज़र आता है? | gaaon aur daftar kaise hain? Abhishek ke chehre par kya nazar aata hai? | What are the village and the office like? What can you see on Abhishek's face?
+hear | دفتر کیوں نہیں کھل رہا؟ | दफ़्तर क्यों नहीं खुल रहा? | daftar kyon nahin khul raha? | Why won't the office open?
+why | اسے یہ نوکری پسند نہیں، پھر بھی وہ کیوں آیا؟ | उसे यह नौकरी पसंद नहीं, फिर भी वह क्यों आया? | use yeh naukri pasand nahin, phir bhi wah kyon aaya? | He doesn't like this job, so why did he come?
+scene | دوسری قسط: وہ پیڑ جس سے سب ڈرتے ہیں | दूसरी क़िस्त: वह पेड़ जिससे सब डरते हैं | doosri qist: wah ped jis se sab darte hain | Episode 2: the tree that everyone fears
+look | پیڑ کے پاس جاتے ہوئے لوگ کیا کرتے ہیں؟ | पेड़ के पास जाते हुए लोग क्या करते हैं? | ped ke paas jaate hue log kya karte hain? | What do people do as they go near the tree?
+hear | لوگ پیڑ کی کیا کہانی سناتے ہیں؟ | लोग पेड़ की क्या कहानी सुनाते हैं? | log ped ki kya kahaani sunaate hain? | What story do people tell about the tree?
+why | پردھان وہاں بتی کیوں لگوانا چاہتے ہیں؟ | प्रधान वहाँ बत्ती क्यों लगवाना चाहते हैं? | pradhaan wahaan batti kyon lagwaana chaahte hain? | Why does the village head want a light put there?
+scene | تیسری قسط: گھومنے والی کرسی | तीसरी क़िस्त: घूमने वाली कुर्सी | teesri qist: ghoomne waali kursi | Episode 3: the chair that turns
+look | نئی کرسی کیسی ہے؟ باقی لوگ کس پر بیٹھے ہیں؟ | नई कुर्सी कैसी है? बाक़ी लोग किस पर बैठे हैं? | nayi kursi kaisi hai? baaqi log kis par baithe hain? | What is the new chair like? What are the others sitting on?
+hear | پردھان کرسی کے بارے میں کیا کہتے ہیں، اور کیا نہیں کہتے؟ | प्रधान कुर्सी के बारे में क्या कहते हैं, और क्या नहीं कहते? | pradhaan kursi ke baare mein kya kehte hain, aur kya nahin kehte? | What does the village head say about the chair, and what does he not say?
+why | ایک کرسی سے اتنا فرق کیوں پڑتا ہے؟ | एक कुर्सी से इतना फ़र्क़ क्यों पड़ता है? | ek kursi se itna farq kyon padta hai? | Why does one chair matter so much?
+scene | آٹھویں قسط: جھنڈا کون لہرائے گا؟ | आठवीं क़िस्त: झंडा कौन फहराएगा? | aathveen qist: jhanda kaun phehraayega? | Episode 8: who will raise the flag?
+look | جھنڈے کے پاس کون کون کھڑا ہے؟ منجو دیوی کیسی لگ رہی ہیں؟ | झंडे के पास कौन-कौन खड़ा है? मंजू देवी कैसी लग रही हैं? | jhande ke paas kaun kaun khada hai? Manju Devi kaisi lag rahi hain? | Who is standing by the flag? How does Manju Devi seem?
+hear | جھگڑا کس بات پر ہے؟ | झगड़ा किस बात पर है? | jhagda kis baat par hai? | What is the dispute about?
+why | منجو دیوی کا جھنڈا لہرانا کیوں اہم ہے؟ | मंजू देवी का झंडा फहराना क्यों अहम है? | Manju Devi ka jhanda phehraana kyon aham hai? | Why does it matter that Manju Devi raises the flag?
+whole | آپ کے خیال میں گاؤں اصل میں کون چلاتا ہے؟ | आपके ख़याल में गाँव असल में कौन चलाता है? | aap ke khayaal mein gaaon asal mein kaun chalaata hai? | Who really runs the village, do you think?
+whole | کیا آپ پھولیرا میں رہ سکتے ہیں؟ آپ کو کیا اچھا لگے گا، اور کیا نہیں؟ | क्या आप फुलेरा में रह सकते हैं? आपको क्या अच्छा लगेगा, और क्या नहीं? | kya aap Phulera mein reh sakte hain? aap ko kya achchha lagega, aur kya nahin? | Could you live in Phulera? What would you like, and what not?
+
+# film lunchbox
+fact | 2013 | film | hi | 105
+title | لنچ باکس | लंचबॉक्स | The Lunchbox | The Lunchbox
+by | رتیش بترا | रितेश बत्रा | Ritesh Batra | Ritesh Batra
+about | ممبئی میں کھانے کا ڈبا غلط آدمی کے پاس پہنچ جاتا ہے، اور دو اجنبی ایک دوسرے کو خط لکھنے لگتے ہیں۔ | मुंबई में खाने का डिब्बा ग़लत आदमी के पास पहुँच जाता है, और दो अजनबी एक-दूसरे को ख़त लिखने लगते हैं। | Mumbai mein khaane ka dabba ghalat aadmi ke paas pahunch jaata hai, aur do ajnabi ek doosre ko khat likhne lagte hain. | In Mumbai a lunch tin reaches the wrong man, and two strangers begin to write to each other.
+where | جسٹ واچ | जस्टवॉच | JustWatch | https://www.justwatch.com/in/movie/the-lunchbox | see
+scene | اِلا کھانا بنا کر ڈبا بھیجتی ہے | इला खाना बनाकर डिब्बा भेजती है | Ila khaana bana kar dabba bhejti hai | Ila cooks, and sends the tin
+look | کھانا کیسے بنتا ہے، ڈبے میں کیسے رکھا جاتا ہے، اور شہر میں کیسے پہنچتا ہے؟ | खाना कैसे बनता है, डिब्बे में कैसे रखा जाता है, और शहर में कैसे पहुँचता है? | khaana kaise banta hai, dabbe mein kaise rakha jaata hai, aur shahar mein kaise pahunchta hai? | How is the food cooked and packed, and how does it cross the city?
+hear | پڑوسن آنٹی اِلا کو کیا مشورہ دیتی ہیں؟ | पड़ोसन आंटी इला को क्या मशविरा देती हैं? | padosan aunty Ila ko kya mashwara deti hain? | What advice does the woman next door give Ila?
+why | وہ اس کھانے پر اتنی محنت کیوں کر رہی ہے؟ | वह इस खाने पर इतनी मेहनत क्यों कर रही है? | wah is khaane par itni mehnat kyon kar rahi hai? | Why is she taking so much trouble over this meal?
+scene | ساجن ڈبا کھولتے ہیں | साजन डिब्बा खोलते हैं | Saajan dabba kholte hain | Saajan opens the tin
+look | ساجن کیسے کھاتے ہیں؟ ان کے چہرے پر کیا بدلتا ہے؟ | साजन कैसे खाते हैं? उनके चेहरे पर क्या बदलता है? | Saajan kaise khaate hain? un ke chehre par kya badalta hai? | How does Saajan eat? What changes in his face?
+hear | پہلے خط میں کیا لکھا ہے؟ جواب کیسا ہے؟ | पहले ख़त में क्या लिखा है? जवाब कैसा है? | pehle khat mein kya likha hai? jawaab kaisa hai? | What is in the first letter? What is the answer like?
+why | لوگ اجنبیوں کو وہ باتیں کیوں بتا دیتے ہیں جو گھر میں نہیں کہتے؟ | लोग अजनबियों को वे बातें क्यों बता देते हैं जो घर में नहीं कहते? | log ajnabiyon ko ve baatein kyon bata dete hain jo ghar mein nahin kehte? | Why do people tell strangers what they don't say at home?
+scene | دفتر میں شیخ | दफ़्तर में शेख़ | daftar mein Shaikh | Shaikh at the office
+look | ساجن شیخ کے ساتھ شروع میں کیسے پیش آتے ہیں؟ بعد میں کیا بدلتا ہے؟ | साजन शेख़ के साथ शुरू में कैसे पेश आते हैं? बाद में क्या बदलता है? | Saajan Shaikh ke saath shuru mein kaise pesh aate hain? baad mein kya badalta hai? | How does Saajan treat Shaikh at first? What changes later?
+hear | شیخ اپنے بارے میں کیا بتاتا ہے؟ | शेख़ अपने बारे में क्या बताता है? | Shaikh apne baare mein kya bataata hai? | What does Shaikh tell about himself?
+why | ساجن کا دل اس کے لیے نرم کیوں ہو جاتا ہے؟ | साजन का दिल उसके लिए नरम क्यों हो जाता है? | Saajan ka dil us ke liye narm kyon ho jaata hai? | Why does Saajan's heart soften towards him?
+scene | اِلا ریستوراں میں انتظار کرتی ہے | इला रेस्तराँ में इंतज़ार करती है | Ila restoraan mein intezaar karti hai | Ila waits in the restaurant
+look | انتظار کرتے ہوئے اِلا کیا کیا کرتی ہے؟ | इंतज़ार करते हुए इला क्या-क्या करती है? | intezaar karte hue Ila kya kya karti hai? | What does Ila do while she waits?
+hear | بعد میں ساجن اپنے خط میں کیا سچ بتاتے ہیں؟ | बाद में साजन अपने ख़त में क्या सच बताते हैं? | baad mein Saajan apne khat mein kya sach bataate hain? | What does Saajan admit in his letter afterwards?
+why | وہ اس کی میز تک کیوں نہیں گئے؟ | वे उसकी मेज़ तक क्यों नहीं गए? | ve us ki mez tak kyon nahin gaye? | Why didn't he go up to her table?
+whole | آخری منظر کے بعد کیا ہوا ہوگا؟ اپنی طرف سے کہانی پوری کیجیے۔ | आख़िरी सीन के बाद क्या हुआ होगा? अपनी तरफ़ से कहानी पूरी कीजिए। | aakhiri scene ke baad kya hua hoga? apni taraf se kahaani poori keejiye. | What happened after the last scene? Finish the story your own way.
+whole | کھانا وہ کون سی بات کہہ سکتا ہے جو لفظ نہیں کہہ سکتے؟ | खाना वह कौन सी बात कह सकता है जो लफ़्ज़ नहीं कह सकते? | khaana wah kaun si baat keh sakta hai jo lafz nahin keh sakte? | What can a meal say that words can't?
+
+# film vinglish
+fact | 2012 | film | hi | 134
+title | انگلش ونگلش | इंग्लिश विंग्लिश | English Vinglish | English Vinglish
+by | گوری شندے | गौरी शिंदे | Gauri Shinde | Gauri Shinde
+about | ششی کی انگریزی پر گھر والے ہنستے ہیں۔ نیویارک میں وہ چپکے سے انگریزی سیکھنے لگتی ہے۔ | शशि की अंग्रेज़ी पर घर वाले हँसते हैं। न्यूयॉर्क में वह चुपके से अंग्रेज़ी सीखने लगती है। | Shashi ki angrezi par ghar waale hanste hain. New York mein wah chupke se angrezi seekhne lagti hai. | Shashi's family laughs at her English. In New York she quietly starts to learn it.
+where | جسٹ واچ | जस्टवॉच | JustWatch | https://www.justwatch.com/in/movie/english-vinglish | see
+scene | پونے میں ششی کا گھر | पुणे में शशि का घर | Pune mein Shashi ka ghar | Shashi's home in Pune
+look | ششی گھر میں کیا کیا کرتی ہے؟ لڈو کیسے بنتے ہیں؟ | शशि घर में क्या-क्या करती है? लड्डू कैसे बनते हैं? | Shashi ghar mein kya kya karti hai? laddoo kaise bante hain? | What does Shashi do at home? How are the laddoos made?
+hear | گھر والے کس بات پر ہنستے ہیں؟ | घर वाले किस बात पर हँसते हैं? | ghar waale kis baat par hanste hain? | What does the family laugh at?
+why | یہ مذاق ششی کو کیوں چبھتا ہے؟ | यह मज़ाक़ शशि को क्यों चुभता है? | yeh mazaaq Shashi ko kyon chubhta hai? | Why does this joke hurt Shashi?
+scene | نیویارک کی کافی شاپ | न्यूयॉर्क की कॉफ़ी शॉप | New York ki coffee shop | The coffee shop in New York
+look | ایک ایک کر کے بتائیے: ششی کے ساتھ یہاں کیا ہوتا ہے؟ | एक-एक करके बताइए: शशि के साथ यहाँ क्या होता है? | ek ek kar ke bataaiye: Shashi ke saath yahaan kya hota hai? | Tell it step by step: what happens to Shashi here?
+hear | اس سے کیا پوچھا جاتا ہے، اور وہ کہاں اٹک جاتی ہے؟ | उससे क्या पूछा जाता है, और वह कहाँ अटक जाती है? | us se kya poochha jaata hai, aur wah kahaan atak jaati hai? | What is she asked, and where does she get stuck?
+why | کیا قصور ششی کا ہے، یا کسی اور کا؟ | क्या क़ुसूर शशि का है, या किसी और का? | kya qusoor Shashi ka hai, ya kisi aur ka? | Is Shashi at fault, or someone else?
+scene | انگریزی کی کلاس | अंग्रेज़ी की क्लास | angrezi ki class | The English class
+look | کلاس میں کون کون ہے؟ ہر ایک کے بارے میں ایک بات بتائیے۔ | क्लास में कौन-कौन है? हर एक के बारे में एक बात बताइए। | class mein kaun kaun hai? har ek ke baare mein ek baat bataaiye. | Who is in the class? Tell one thing about each.
+hear | یہ لوگ کہاں کہاں سے آئے ہیں؟ | ये लोग कहाँ-कहाँ से आए हैं? | ye log kahaan kahaan se aaye hain? | Where do these people come from?
+why | ششی کلاس کی بات گھر والوں سے کیوں چھپاتی ہے؟ | शशि क्लास की बात घर वालों से क्यों छिपाती है? | Shashi class ki baat ghar waalon se kyon chhipaati hai? | Why does Shashi hide the class from her family?
+scene | شادی میں ششی بولتی ہے | शादी में शशि बोलती है | shaadi mein Shashi bolti hai | Shashi speaks at the wedding
+look | جب ششی بولتی ہے تو اس کے شوہر اور بیٹی کے چہرے دیکھیے۔ کیا نظر آتا ہے؟ | जब शशि बोलती है तो उसके पति और बेटी के चेहरे देखिए। क्या नज़र आता है? | jab Shashi bolti hai to us ke pati aur beti ke chehre dekhiye. kya nazar aata hai? | Watch her husband's and her daughter's faces as Shashi speaks. What do you see?
+hear | وہ خاندان کے بارے میں کیا کہتی ہے؟ اپنی زبان میں بتائیے۔ | वह परिवार के बारे में क्या कहती है? अपनी ज़बान में बताइए। | wah parivaar ke baare mein kya kehti hai? apni zabaan mein bataaiye. | What does she say about family? Tell it in your language.
+why | اس دن کے بعد گھر میں کیا بدلے گا؟ | इस दिन के बाद घर में क्या बदलेगा? | is din ke baad ghar mein kya badlega? | What will change at home after this day?
+whole | نئی زبان بولتے ہوئے آپ کو کب شرم آئی؟ پھر کیا ہوا؟ | नई ज़बान बोलते हुए आपको कब शर्म आई? फिर क्या हुआ? | nayi zabaan bolte hue aap ko kab sharm aayi? phir kya hua? | When did you feel embarrassed speaking a new language? What happened then?
+whole | یہاں اچھی انگریزی سے لوگوں کو کیا ملتا ہے، اور کیا کھو جاتا ہے؟ | यहाँ अच्छी अंग्रेज़ी से लोगों को क्या मिलता है, और क्या खो जाता है? | yahaan achchhi angrezi se logon ko kya milta hai, aur kya kho jaata hai? | What does good English bring people here, and what gets lost?
+
+# film piku
+fact | 2015 | film | hi | 122
+title | پیکو | पीकू | Piku | Piku
+by | شوجیت سرکار | शूजित सरकार | Shoojit Sircar | Shoojit Sircar
+about | پیکو اپنے ضدی باپ کے ساتھ گاڑی میں دہلی سے کولکاتا جاتی ہے۔ | पीकू अपने ज़िद्दी पिता के साथ गाड़ी में दिल्ली से कोलकाता जाती है। | Piku apne ziddi pita ke saath gaadi mein Dilli se Kolkata jaati hai. | Piku travels from Delhi to Kolkata by car with her stubborn father.
+care | آخر میں ایک موت ہوتی ہے۔ | आख़िर में एक मौत होती है। | aakhir mein ek maut hoti hai. | Someone dies near the end.
+where | جسٹ واچ | जस्टवॉच | JustWatch | https://www.justwatch.com/in/movie/piku | see
+scene | دہلی کا گھر | दिल्ली का घर | Dilli ka ghar | The house in Delhi
+look | باپ اور بیٹی کا دن کیسے گزرتا ہے؟ گھر میں اور کون ہے؟ | बाप और बेटी का दिन कैसे गुज़रता है? घर में और कौन है? | baap aur beti ka din kaise guzarta hai? ghar mein aur kaun hai? | How do father and daughter spend the day? Who else is in the house?
+hear | والد کو کس بیماری کی فکر ہے؟ سب لوگ اس پر کیا کہتے ہیں؟ | पिता को किस बीमारी की फ़िक्र है? सब लोग इस पर क्या कहते हैं? | pita ko kis beemaari ki fikr hai? sab log is par kya kehte hain? | What illness worries the father? What does everyone say about it?
+why | پیکو کو غصہ آتا ہے، پھر بھی وہ ساتھ رہتی ہے۔ کیوں؟ | पीकू को ग़ुस्सा आता है, फिर भी वह साथ रहती है। क्यों? | Piku ko ghussa aata hai, phir bhi wah saath rehti hai. kyon? | Piku gets angry, and still she stays with him. Why?
+scene | رانا کے ساتھ سڑک پر | राणा के साथ सड़क पर | Rana ke saath sadak par | On the road with Rana
+look | گاڑی میں کیا کیا رکھا گیا؟ کون کہاں بیٹھا ہے؟ | गाड़ी में क्या-क्या रखा गया? कौन कहाँ बैठा है? | gaadi mein kya kya rakha gaya? kaun kahaan baitha hai? | What was packed into the car? Who sits where?
+hear | گاڑی میں رکھے چاقو پر کیا بحث ہوتی ہے؟ | गाड़ी में रखे चाक़ू पर क्या बहस होती है? | gaadi mein rakhe chaaqu par kya behas hoti hai? | What is the argument about the knife in the car?
+why | رانا خود گاڑی چلانے کیوں آیا؟ | राणा ख़ुद गाड़ी चलाने क्यों आया? | Rana khud gaadi chalaane kyon aaya? | Why did Rana come to drive himself?
+scene | کولکاتا کا پرانا گھر | कोलकाता का पुराना घर | Kolkata ka puraana ghar | The old house in Kolkata
+look | یہ گھر دہلی والے گھر سے کیسے الگ ہے؟ | यह घर दिल्ली वाले घर से कैसे अलग है? | yeh ghar Dilli waale ghar se kaise alag hai? | How is this house different from the one in Delhi?
+hear | گھر کون بیچنا چاہتا ہے، اور کون نہیں؟ | घर कौन बेचना चाहता है, और कौन नहीं? | ghar kaun bechna chaahta hai, aur kaun nahin? | Who wants to sell the house, and who doesn't?
+why | پیکو کا ارادہ کیوں بدلتا ہے؟ | पीकू का इरादा क्यों बदलता है? | Piku ka iraada kyon badalta hai? | Why does Piku change her mind?
+scene | بھاشکور سائیکل پر نکل جاتے ہیں | भास्कर साइकिल पर निकल जाते हैं | Bhashkor cycle par nikal jaate hain | Bhashkor goes off on a bicycle
+look | راستے میں وہ کیا کیا دیکھتے ہیں؟ ان کا چہرہ کیسا ہے؟ | रास्ते में वे क्या-क्या देखते हैं? उनका चेहरा कैसा है? | raaste mein ve kya kya dekhte hain? un ka chehra kaisa hai? | What does he see on the way? What is his face like?
+hear | واپس آنے پر گھر والے ان سے کیا کہتے ہیں؟ | वापस आने पर घर वाले उनसे क्या कहते हैं? | waapas aane par ghar waale un se kya kehte hain? | What does the family say to him when he gets back?
+why | وہ بتائے بغیر اکیلے کیوں گئے؟ | वे बिना बताए अकेले क्यों गए? | ve bina bataaye akele kyon gaye? | Why did he go alone, without telling anyone?
+whole | جن خاندانوں کو آپ جانتے ہیں، وہاں بوڑھے ماں باپ کا خیال کون رکھتا ہے؟ | जिन परिवारों को आप जानते हैं, वहाँ बूढ़े माँ-बाप का ख़याल कौन रखता है? | jin parivaaron ko aap jaante hain, wahaan boodhe maan-baap ka khayaal kaun rakhta hai? | In the families you know, who looks after ageing parents?
+whole | پیکو نے کیا چھوڑا، اور اسے کیا ملا؟ | पीकू ने क्या छोड़ा, और उसे क्या मिला? | Piku ne kya chhoda, aur use kya mila? | What did Piku give up, and what did she get?
+
+# film zamin
+fact | 1953 | film | hi | 120
+title | دو بیگھہ زمین | दो बीघा ज़मीन | Do Bigha Zamin | Do Bigha Zamin
+by | بمل رائے | बिमल रॉय | Bimal Roy | Bimal Roy
+about | کسان شمبھو اپنی تھوڑی سی زمین بچانے کے لیے کلکتہ میں رکشا کھینچتا ہے۔ | किसान शंभू अपनी थोड़ी सी ज़मीन बचाने के लिए कलकत्ते में रिक्शा खींचता है। | kisaan Shambhu apni thodi si zameen bachaane ke liye Kalkatte mein riksha kheenchta hai. | Shambhu, a farmer, pulls a rickshaw in Calcutta to save his small piece of land.
+care | یہ دکھ بھری کہانی ہے، اور ایک عورت پر حملہ بھی ہوتا ہے۔ | यह दुख भरी कहानी है, और एक औरत पर हमला भी होता है। | yeh dukh bhari kahaani hai, aur ek aurat par hamla bhi hota hai. | It is a sad story, and a woman is attacked in it.
+where | شیمارو می | शेमारू मी | ShemarooMe | https://www.shemaroome.com/movies/do-bigha-zamin | paid
+scene | زمیندار کو زمین چاہیے | ज़मींदार को ज़मीन चाहिए | zameendaar ko zameen chaahiye | The landlord wants the land
+look | شمبھو اور زمیندار کے کپڑے، گھر اور کھڑے ہونے کا انداز کیسا ہے؟ | शंभू और ज़मींदार के कपड़े, घर और खड़े होने का अंदाज़ कैसा है? | Shambhu aur zameendaar ke kapde, ghar aur khade hone ka andaaz kaisa hai? | What are Shambhu's and the landlord's clothes, houses and ways of standing like?
+hear | شمبھو کے حساب سے کتنا قرض ہے، اور منشی کے حساب سے کتنا؟ | शंभू के हिसाब से कितना क़र्ज़ है, और मुंशी के हिसाब से कितना? | Shambhu ke hisaab se kitna qarz hai, aur munshi ke hisaab se kitna? | How much does Shambhu think he owes, and how much does the clerk say?
+why | شمبھو زمین کیوں نہیں بیچتا؟ | शंभू ज़मीन क्यों नहीं बेचता? | Shambhu zameen kyon nahin bechta? | Why won't Shambhu sell the land?
+scene | باپ بیٹا کلکتہ میں | बाप-बेटा कलकत्ते में | baap-beta Kalkatte mein | Father and son in Calcutta
+look | گاؤں سے آئے آدمی کو یہ شہر کیسا لگتا ہوگا؟ جو نظر آئے، بتائیے۔ | गाँव से आए आदमी को यह शहर कैसा लगता होगा? जो नज़र आए, बताइए। | gaaon se aaye aadmi ko yeh shahar kaisa lagta hoga? jo nazar aaye, bataaiye. | How must this city seem to a man from a village? Tell what you see.
+hear | باپ اور بیٹے کو کون سا کام ملتا ہے؟ کون مدد کرتا ہے؟ | बाप और बेटे को कौन सा काम मिलता है? कौन मदद करता है? | baap aur bete ko kaun sa kaam milta hai? kaun madad karta hai? | What work do father and son find? Who helps them?
+why | لوگ ان سے روکھے کیوں ہیں؟ | लोग उनसे रूखे क्यों हैं? | log un se rookhe kyon hain? | Why are people cold to them?
+scene | رکشا کی دوڑ | रिक्शे की दौड़ | rikshe ki daud | The rickshaw race
+look | دوڑ کا حال ایسے سنائیے جیسے ریڈیو پر سناتے ہیں۔ | दौड़ का हाल ऐसे सुनाइए जैसे रेडियो पर सुनाते हैं। | daud ka haal aise sunaaiye jaise radio par sunaate hain. | Describe the race as if you were on the radio.
+hear | شمبھو کو تیز دوڑنے کے لیے کیا کہا جاتا ہے؟ | शंभू को तेज़ दौड़ने के लिए क्या कहा जाता है? | Shambhu ko tez daudne ke liye kya kaha jaata hai? | What is Shambhu told, to make him run faster?
+why | خطرہ ہے، پھر بھی وہ رکتا کیوں نہیں؟ | ख़तरा है, फिर भी वह रुकता क्यों नहीं? | khatra hai, phir bhi wah rukta kyon nahin? | It's dangerous, so why doesn't he stop?
+scene | وہ زمین دیکھنے لوٹتے ہیں | वे ज़मीन देखने लौटते हैं | ve zameen dekhne lautte hain | They come back to see the land
+look | کھیت کی جگہ اب کیا ہے؟ تینوں کیسے کھڑے ہیں؟ | खेत की जगह अब क्या है? तीनों कैसे खड़े हैं? | khet ki jagah ab kya hai? teenon kaise khade hain? | What stands where the field was? How do the three of them stand?
+hear | چوکیدار شمبھو کو کیوں روکتا ہے؟ | चौकीदार शंभू को क्यों रोकता है? | chaukidaar Shambhu ko kyon rokta hai? | Why does the guard stop Shambhu?
+why | اسے ایک مٹھی مٹی کیوں چاہیے تھی؟ | उसे एक मुट्ठी मिट्टी क्यों चाहिए थी? | use ek mutthi mitti kyon chaahiye thi? | Why did he want a handful of earth?
+whole | قصور کس کا ہے: زمیندار کا، قانون کا، یا کسی اور کا؟ | क़ुसूर किसका है: ज़मींदार का, क़ानून का, या किसी और का? | qusoor kis ka hai: zameendaar ka, qaanoon ka, ya kisi aur ka? | Whose fault is it: the landlord's, the law's, or someone else's?
+whole | کیا آج بھی لوگ ایسے گاؤں چھوڑ کر شہر آتے ہیں؟ کسی کا قصہ سنائیے۔ | क्या आज भी लोग ऐसे गाँव छोड़कर शहर आते हैं? किसी का क़िस्सा सुनाइए। | kya aaj bhi log aise gaaon chhod kar shahar aate hain? kisi ka qissa sunaaiye. | Do people still leave the village for the city like this? Tell someone's story.
+
+# film sunochanda
+fact | 2018 | serial | ur | 30 | first
+title | سنو چندا | सुनो चंदा | Suno Chanda | Suno Chanda
+by | احسن تالش | अहसन तालिश | Ahson Talish | Ahson Talish
+about | جیا اور ارسل کا نکاح ہو چکا ہے، مگر دونوں رخصتی نہیں چاہتے۔ ہنسی مذاق والا ڈراما۔ | जिया और अर्सल का निकाह हो चुका है, मगर दोनों रुख़सती नहीं चाहते। हँसी-मज़ाक़ वाला ड्रामा। | Jiya aur Arsal ka nikaah ho chuka hai, magar donon rukhsati nahin chaahte. hansi-mazaaq waala drama. | Jiya and Arsal are already married on paper, but neither wants to begin living together. A comedy.
+where | ہم ٹی وی | हम टीवी | Hum TV | https://www.hum.tv/suno-chanda-episode-1/ | free
+scene | پہلی قسط: ایک گھر، بہت سے لوگ | पहली क़िस्त: एक घर, बहुत से लोग | pehli qist: ek ghar, bahut se log | Episode 1: one house, many people
+look | گھر میں کون کون رہتا ہے؟ کون کس کا کیا لگتا ہے؟ | घर में कौन-कौन रहता है? कौन किसका क्या लगता है? | ghar mein kaun kaun rehta hai? kaun kis ka kya lagta hai? | Who lives in the house? How are they related?
+hear | جیا اور ارسل کس بات پر لڑتے ہیں؟ | जिया और अर्सल किस बात पर लड़ते हैं? | Jiya aur Arsal kis baat par ladte hain? | What do Jiya and Arsal quarrel about?
+why | بی جان کو رخصتی کی جلدی کیوں ہے؟ | बी जान को रुख़सती की जल्दी क्यों है? | Bi Jaan ko rukhsati ki jaldi kyon hai? | Why is Bi Jaan in a hurry for the couple to live together?
+scene | شیری لندن سے آتا ہے | शेरी लंदन से आता है | Sherry London se aata hai | Sherry arrives from London
+look | مہمان کا استقبال کیسے ہوتا ہے؟ | मेहमान का इस्तक़बाल कैसे होता है? | mehmaan ka istiqbaal kaise hota hai? | How is the guest welcomed?
+hear | شیری جیا سے کیا کہتا ہے، اور ارسل سے کیا؟ | शेरी जिया से क्या कहता है, और अर्सल से क्या? | Sherry Jiya se kya kehta hai, aur Arsal se kya? | What does Sherry say to Jiya, and what to Arsal?
+why | ارسل کو جلن کیوں ہوتی ہے، جب وہ خود رخصتی نہیں چاہتا؟ | अर्सल को जलन क्यों होती है, जब वह ख़ुद रुख़सती नहीं चाहता? | Arsal ko jalan kyon hoti hai, jab wah khud rukhsati nahin chaahta? | Why is Arsal jealous, when he doesn't want the marriage himself?
+scene | بڑوں میں جھگڑا | बड़ों में झगड़ा | badon mein jhagda | The parents fall out
+look | کون کس کی طرف ہے؟ چہروں سے کیسے پتا چلتا ہے؟ | कौन किसकी तरफ़ है? चेहरों से कैसे पता चलता है? | kaun kis ki taraf hai? chehron se kaise pata chalta hai? | Who is on whose side? How do their faces show it?
+hear | ہر گھر کو دوسرے کے بارے میں کیا بتایا گیا ہے؟ | हर घर को दूसरे के बारे में क्या बताया गया है? | har ghar ko doosre ke baare mein kya bataaya gaya hai? | What has each household been told about the other?
+why | جیا اور ارسل نے غلط فہمی کیوں پھیلائی؟ | जिया और अर्सल ने ग़लतफ़हमी क्यों फैलाई? | Jiya aur Arsal ne ghalat-fahmi kyon phailaayi? | Why did Jiya and Arsal spread misunderstandings?
+scene | شادی کی تیاری | शादी की तैयारी | shaadi ki taiyaari | Getting ready for the wedding
+look | کیا کیا سج رہا ہے؟ کپڑے اور زیور کیسے ہیں؟ | क्या-क्या सज रहा है? कपड़े और ज़ेवर कैसे हैं? | kya kya saj raha hai? kapde aur zewar kaise hain? | What is being decorated? What are the clothes and jewellery like?
+hear | دونوں ایک دوسرے سے کیا وعدہ کرتے ہیں؟ | दोनों एक-दूसरे से क्या वादा करते हैं? | donon ek doosre se kya waada karte hain? | What do the two promise each other?
+why | انہیں پیار کی بات کہنا مشکل کیوں لگتا ہے؟ | उन्हें प्यार की बात कहना मुश्किल क्यों लगता है? | unhein pyaar ki baat kehna mushkil kyon lagta hai? | Why do they find it hard to say that they love each other?
+whole | آپ کو سب سے زیادہ کس کی بات پر ہنسی آئی؟ وہ بات سمجھائیے۔ | आपको सबसे ज़्यादा किसकी बात पर हँसी आई? वह बात समझाइए। | aap ko sab se zyaada kis ki baat par hansi aayi? wah baat samjhaaiye. | Who made you laugh most? Explain what was funny.
+whole | یہاں شادی کے کون سے فیصلے بڑے کرتے ہیں، اور کون سے لڑکا لڑکی خود؟ | यहाँ शादी के कौन से फ़ैसले बड़े करते हैं, और कौन से लड़का-लड़की ख़ुद? | yahaan shaadi ke kaun se faisle bade karte hain, aur kaun se ladka-ladki khud? | Which decisions about a marriage do the elders make here, and which do the couple make?
+
+# film kabhimain
+fact | 2024 | serial | ur | 34
+title | کبھی میں کبھی تم | कभी मैं कभी तुम | Kabhi Main Kabhi Tum | Kabhi Main Kabhi Tum
+by | بدر محمود | बदर महमूद | Badar Mehmood | Badar Mehmood
+about | عین وقت پر رشتہ ٹوٹتا ہے، اور شرجینہ کی شادی دولہا کے چھوٹے بھائی مصطفیٰ سے ہو جاتی ہے۔ | ऐन वक़्त पर रिश्ता टूटता है, और शरजीना की शादी दूल्हे के छोटे भाई मुस्तफ़ा से हो जाती है। | ain waqt par rishta toot-ta hai, aur Sharjeena ki shaadi doolhe ke chhote bhaai Mustafa se ho jaati hai. | The match breaks off at the last moment, and Sharjeena marries the groom's younger brother, Mustafa.
+care | کہانی میں ایک حمل ضائع ہوتا ہے۔ | कहानी में एक गर्भ गिर जाता है। | kahaani mein ek haml zaaya hota hai. | A pregnancy is lost in the story.
+where | یوٹیوب | यूट्यूब | YouTube | https://www.youtube.com/watch?v=MyLZnzEcnG8 | free
+scene | شادی سے پہلے سب کچھ بدل جاتا ہے | शादी से पहले सब कुछ बदल जाता है | shaadi se pehle sab kuchh badal jaata hai | Everything changes before the wedding
+look | گھر میں کیا تیاری ہے؟ خبر سن کر کس کا چہرہ کیسا ہو جاتا ہے؟ | घर में क्या तैयारी है? ख़बर सुनकर किसका चेहरा कैसा हो जाता है? | ghar mein kya taiyaari hai? khabar sun kar kis ka chehra kaisa ho jaata hai? | What is being got ready at home? How do the faces change at the news?
+hear | عدیل کیا وجہ بتاتا ہے؟ کیا یہی اصل وجہ ہے؟ | अदील क्या वजह बताता है? क्या यही असल वजह है? | Adeel kya wajah bataata hai? kya yahi asal wajah hai? | What reason does Adeel give? Is it the real one?
+why | شرجینہ خود مصطفیٰ سے شادی کی بات کیوں کرتی ہے؟ | शरजीना ख़ुद मुस्तफ़ा से शादी की बात क्यों करती है? | Sharjeena khud Mustafa se shaadi ki baat kyon karti hai? | Why does Sharjeena herself ask Mustafa to marry her?
+scene | سسرال میں پہلے دن | ससुराल में पहले दिन | sasuraal mein pehle din | The first days with his family
+look | شرجینہ اور مصطفیٰ ایک دوسرے کے سامنے کیسے رہتے ہیں؟ | शरजीना और मुस्तफ़ा एक-दूसरे के सामने कैसे रहते हैं? | Sharjeena aur Mustafa ek doosre ke saamne kaise rehte hain? | How do Sharjeena and Mustafa behave around each other?
+hear | ساس شرجینہ سے کیسے بات کرتی ہیں، اور سسر کیسے؟ | सास शरजीना से कैसे बात करती हैं, और ससुर कैसे? | saas Sharjeena se kaise baat karti hain, aur sasur kaise? | How does her mother-in-law speak to Sharjeena, and how does her father-in-law?
+why | ماں کو رباب زیادہ پسند کیوں ہے؟ | माँ को रुबाब ज़्यादा पसंद क्यों है? | maan ko Rubaab zyaada pasand kyon hai? | Why does the mother like Rubaab more?
+scene | کرائے کا چھوٹا سا گھر | किराये का छोटा सा घर | kiraaye ka chhota sa ghar | A small rented house
+look | نئے گھر میں کیا ہے، اور کیا نہیں ہے؟ | नए घर में क्या है, और क्या नहीं है? | naye ghar mein kya hai, aur kya nahin hai? | What is there in the new house, and what is missing?
+hear | دونوں پیسوں کی بات کیسے کرتے ہیں؟ | दोनों पैसों की बात कैसे करते हैं? | donon paison ki baat kaise karte hain? | How do the two of them talk about money?
+why | انہوں نے ماں باپ کا گھر کیوں چھوڑا؟ | उन्होंने माँ-बाप का घर क्यों छोड़ा? | unhon ne maan-baap ka ghar kyon chhoda? | Why did they leave his parents' house?
+scene | مصطفیٰ کا کام چل پڑتا ہے | मुस्तफ़ा का काम चल पड़ता है | Mustafa ka kaam chal padta hai | Mustafa's work takes off
+look | مصطفیٰ کے دن اب کیسے گزرتے ہیں؟ گھر میں کیا بدلا ہے؟ | मुस्तफ़ा के दिन अब कैसे गुज़रते हैं? घर में क्या बदला है? | Mustafa ke din ab kaise guzarte hain? ghar mein kya badla hai? | How does Mustafa spend his days now? What has changed at home?
+hear | شرجینہ کو کس بات کی شکایت ہے؟ | शरजीना को किस बात की शिकायत है? | Sharjeena ko kis baat ki shikaayat hai? | What does Sharjeena complain about?
+why | کیا دونوں اپنی اپنی جگہ صحیح ہیں؟ | क्या दोनों अपनी-अपनी जगह सही हैं? | kya donon apni apni jagah sahi hain? | Are they both right in their own way?
+whole | ماں باپ نے دونوں بھائیوں میں کیا فرق کیا؟ کیا یہ عام بات ہے؟ | माँ-बाप ने दोनों भाइयों में क्या फ़र्क़ किया? क्या यह आम बात है? | maan-baap ne donon bhaaiyon mein kya farq kiya? kya yeh aam baat hai? | How did the parents treat the two brothers differently? Is that common?
+whole | اچھا شوہر یا اچھی بیوی یہاں کسے کہتے ہیں؟ | अच्छा पति या अच्छी पत्नी यहाँ किसे कहते हैं? | achchha shauhar ya achchhi biwi yahaan kise kehte hain? | What do people here mean by a good husband or a good wife?
+
+# film parizaad
+fact | 2021 | serial | ur | 29
+title | پری زاد | परीज़ाद | Parizaad | Parizaad
+by | شہزاد کشمیری | शहज़ाद कश्मीरी | Shahzad Kashmiri | Shahzad Kashmiri
+about | غریب اور شرمیلا شاعر پری زاد، جس کی شکل پر سب ہنستے ہیں، ایک دن بہت امیر ہو جاتا ہے۔ | ग़रीब और शर्मीला शायर परीज़ाद, जिसकी शक्ल पर सब हँसते हैं, एक दिन बहुत अमीर हो जाता है। | ghareeb aur sharmeela shaayar Parizaad, jis ki shakl par sab hanste hain, ek din bahut ameer ho jaata hai. | Parizaad, a poor and shy poet whose looks everyone laughs at, one day becomes very rich.
+care | کہانی میں قتل اور خودکشی ہے۔ | कहानी में क़त्ल और ख़ुदकुशी है। | kahaani mein qatl aur khudkushi hai. | There is murder and suicide in the story.
+where | ہم ٹی وی | हम टीवी | Hum TV | https://hum.tv/parizaad-episode-1/ | free
+scene | پہلی قسطیں: گھر اور کالج | पहली क़िस्तें: घर और कॉलेज | pehli qistein: ghar aur college | The first episodes: home and college
+look | لوگ پری زاد کو کیسے دیکھتے ہیں؟ وہ خود کیسے چلتا اور بیٹھتا ہے؟ | लोग परीज़ाद को कैसे देखते हैं? वह ख़ुद कैसे चलता और बैठता है? | log Parizaad ko kaise dekhte hain? wah khud kaise chalta aur baithta hai? | How do people look at Parizaad? How does he himself walk and sit?
+hear | لوگ اس کے نام پر کیا کہتے ہیں؟ | लोग उसके नाम पर क्या कहते हैं? | log us ke naam par kya kehte hain? | What do people say about his name?
+why | اس نام کا مطلب کیا ہے، اور لوگ ہنستے کیوں ہیں؟ | इस नाम का मतलब क्या है, और लोग हँसते क्यों हैं? | is naam ka matlab kya hai, aur log hanste kyon hain? | What does the name mean, and why do people laugh?
+scene | سب کے سامنے تھپڑ | सबके सामने थप्पड़ | sab ke saamne thappad | A slap in front of everyone
+look | وہاں کون کون کھڑا ہے؟ کون بیچ میں آتا ہے، اور کون نہیں؟ | वहाँ कौन-कौन खड़ा है? कौन बीच में आता है, और कौन नहीं? | wahaan kaun kaun khada hai? kaun beech mein aata hai, aur kaun nahin? | Who is standing there? Who steps in, and who doesn't?
+hear | پری زاد پر کیا الزام لگا ہے؟ | परीज़ाद पर क्या इल्ज़ाम लगा है? | Parizaad par kya ilzaam laga hai? | What is Parizaad accused of?
+why | اس کی بات کوئی کیوں نہیں سنتا؟ | उसकी बात कोई क्यों नहीं सुनता? | us ki baat koi kyon nahin sunta? | Why does nobody listen to him?
+scene | کراچی میں بہروز کریم کے ہاں | कराची में बहरोज़ करीम के यहाँ | Karachi mein Behroze Karim ke haan | Working for Behroze Karim in Karachi
+look | گھر کیسا ہے؟ نوکر اور محافظ بہروز کے سامنے کیسے کھڑے ہوتے ہیں؟ | घर कैसा है? नौकर और मुहाफ़िज़ बहरोज़ के सामने कैसे खड़े होते हैं? | ghar kaisa hai? naukar aur muhaafiz Behroze ke saamne kaise khade hote hain? | What is the house like? How do the servants and guards stand before Behroze?
+hear | پری زاد کو کیا کام دیا جاتا ہے؟ | परीज़ाद को क्या काम दिया जाता है? | Parizaad ko kya kaam diya jaata hai? | What job is Parizaad given?
+why | بہروز اس پر بھروسا کیوں کرتا ہے؟ | बहरोज़ उस पर भरोसा क्यों करता है? | Behroze us par bharosa kyon karta hai? | Why does Behroze trust him?
+scene | دولت آتے ہی رشتہ دار آ جاتے ہیں | दौलत आते ही रिश्तेदार आ जाते हैं | daulat aate hi rishtedaar aa jaate hain | With the money come the relatives
+look | اب گھر والے اس سے کیسے ملتے ہیں؟ پہلے کیسے ملتے تھے؟ | अब घर वाले उससे कैसे मिलते हैं? पहले कैसे मिलते थे? | ab ghar waale us se kaise milte hain? pehle kaise milte the? | How does the family greet him now? How did they before?
+hear | اب لوگ اسے «آپ» کہتے ہیں یا «تم»؟ اور کیا کہہ کر بلاتے ہیں؟ | अब लोग उसे 'आप' कहते हैं या 'तुम'? और क्या कहकर बुलाते हैं? | ab log use "aap" kehte hain ya "tum"? aur kya keh kar bulaate hain? | Do people say "aap" to him now, or "tum"? And what do they call him?
+why | کون بدلا ہے: پری زاد، یا دنیا؟ | कौन बदला है: परीज़ाद, या दुनिया? | kaun badla hai: Parizaad, ya duniya? | Who has changed: Parizaad, or the world?
+whole | پری زاد نے دولت کیوں چھوڑ دی؟ آپ ہوتے تو کیا کرتے؟ | परीज़ाद ने दौलत क्यों छोड़ दी? आप होते तो क्या करते? | Parizaad ne daulat kyon chhod di? aap hote to kya karte? | Why did Parizaad leave his wealth? What would you have done?
+whole | یہاں رشتہ کرتے وقت شکل اور پیسے کو کتنا دیکھا جاتا ہے؟ | यहाँ रिश्ता करते वक़्त शक्ल और पैसे को कितना देखा जाता है? | yahaan rishta karte waqt shakl aur paise ko kitna dekha jaata hai? | How much do looks and money count here when a match is made?
+
+# film humsafar
+fact | 2011 | serial | ur | 23
+title | ہم سفر | हमसफ़र | Humsafar | Humsafar
+by | سرمد سلطان کھوسٹ | सरमद सुल्तान खूसट | Sarmad Sultan Khoosat | Sarmad Sultan Khoosat
+about | خرد اور اشعر کی شادی گھر والے کرا دیتے ہیں۔ پیار ہوتا ہے، پھر ایک جھوٹ انہیں الگ کر دیتا ہے۔ | ख़िरद और अशर की शादी घर वाले करा देते हैं। प्यार होता है, फिर एक झूठ उन्हें अलग कर देता है। | Khirad aur Ashar ki shaadi ghar waale kara dete hain. pyaar hota hai, phir ek jhooth unhein alag kar deta hai. | Their families have Khirad and Ashar marry. They fall in love, and then a lie parts them.
+care | کہانی میں سخت بیماری اور خودکشی ہے۔ | कहानी में सख़्त बीमारी और ख़ुदकुशी है। | kahaani mein sakht beemaari aur khudkushi hai. | There is serious illness and suicide in the story.
+where | یوٹیوب | यूट्यूब | YouTube | https://www.youtube.com/watch?v=iQYGN1_4p08 | free
+scene | خرد اور اس کی امّی کراچی آتی ہیں | ख़िरद और उसकी अम्मी कराची आती हैं | Khirad aur us ki ammi Karachi aati hain | Khirad and her mother come to Karachi
+look | حیدرآباد کا گھر اور کراچی کا گھر: کیا کیا الگ ہے؟ | हैदराबाद का घर और कराची का घर: क्या-क्या अलग है? | Hyderabad ka ghar aur Karachi ka ghar: kya kya alag hai? | The house in Hyderabad and the house in Karachi: what is different?
+hear | بھائی بہن بیماری کی بات کیسے کرتے ہیں؟ | भाई-बहन बीमारी की बात कैसे करते हैं? | bhaai-behan beemaari ki baat kaise karte hain? | How do brother and sister talk about the illness?
+why | بصیرت کو اپنی بہن کے سامنے شرمندگی کیوں ہے؟ | बसीरत को अपनी बहन के सामने शर्मिंदगी क्यों है? | Baseerat ko apni behan ke saamne sharmindagi kyon hai? | Why does Baseerat feel ashamed before his sister?
+scene | نکاح | निकाह | nikaah | The nikah
+look | نکاح میں ایک ایک کر کے کیا ہوتا ہے؟ دولہا دلہن کیسے لگ رہے ہیں؟ | निकाह में एक-एक करके क्या होता है? दूल्हा-दुल्हन कैसे लग रहे हैं? | nikaah mein ek ek kar ke kya hota hai? doolha-dulhan kaise lag rahe hain? | What happens at the nikah, step by step? How do the bride and groom seem?
+hear | اشعر کو کس نے منایا، اور خرد کو کس نے؟ کیا کہہ کر؟ | अशर को किसने मनाया, और ख़िरद को किसने? क्या कहकर? | Ashar ko kis ne manaaya, aur Khirad ko kis ne? kya keh kar? | Who talked Ashar into it, and who Khirad? What did they say?
+why | دونوں نے انکار کیوں نہیں کیا؟ | दोनों ने इनकार क्यों नहीं किया? | donon ne inkaar kyon nahin kiya? | Why did neither of them refuse?
+scene | رات کو گھر سے باہر | रात को घर से बाहर | raat ko ghar se baahar | Out of the house at night
+look | خرد کے پاس کیا ہے؟ باہر کیسا ہے؟ وہ کیا کرتی ہے؟ | ख़िरद के पास क्या है? बाहर कैसा है? वह क्या करती है? | Khirad ke paas kya hai? baahar kaisa hai? wah kya karti hai? | What does Khirad have with her? What is it like outside? What does she do?
+hear | فریدہ خرد پر کیا الزام لگاتی ہیں؟ | फ़रीदा ख़िरद पर क्या इल्ज़ाम लगाती हैं? | Fareeda Khirad par kya ilzaam lagaati hain? | What does Farida accuse Khirad of?
+why | اشعر نے خرد سے خود کیوں نہیں پوچھا؟ | अशर ने ख़िरद से ख़ुद क्यों नहीं पूछा? | Ashar ne Khirad se khud kyon nahin poochha? | Why didn't Ashar ask Khirad himself?
+scene | چار سال بعد خرد لوٹتی ہے | चार साल बाद ख़िरद लौटती है | chaar saal baad Khirad lautti hai | Khirad comes back after four years
+look | خرد میں کیا بدلا ہے؟ کپڑے، آواز، کھڑے ہونے کا انداز؟ | ख़िरद में क्या बदला है? कपड़े, आवाज़, खड़े होने का अंदाज़? | Khirad mein kya badla hai? kapde, aawaaz, khade hone ka andaaz? | What has changed in Khirad? Her clothes, her voice, the way she stands?
+hear | وہ اشعر سے کیا مانگتی ہے؟ | वह अशर से क्या माँगती है? | wah Ashar se kya maangti hai? | What does she ask Ashar for?
+why | وہ اپنے لیے کچھ کیوں نہیں مانگتی؟ | वह अपने लिए कुछ क्यों नहीं माँगती? | wah apne liye kuchh kyon nahin maangti? | Why does she ask for nothing for herself?
+whole | آپ خرد کی جگہ ہوتے تو کیا اشعر کو معاف کرتے؟ | आप ख़िरद की जगह होते तो क्या अशर को माफ़ करते? | aap Khirad ki jagah hote to kya Ashar ko maaf karte? | In Khirad's place, would you have forgiven Ashar?
+whole | ساس اور بہو کے رشتے کے بارے میں لوگ یہاں کیا کہتے ہیں؟ | सास और बहू के रिश्ते के बारे में लोग यहाँ क्या कहते हैं? | saas aur bahu ke rishte ke baare mein log yahaan kya kehte hain? | What do people here say about a wife and her mother-in-law?
+
+# film tanhaiyaan
+fact | 1985 | serial | ur |
+title | تنہائیاں | तन्हाइयाँ | Tanhaiyaan | Tanhaiyaan
+by | شہزاد خلیل | शहज़ाद ख़लील | Shahzad Khalil | Shahzad Khalil
+about | دو بہنیں ماں باپ کو کھو کر کراچی میں خالہ کے پاس رہتی ہیں۔ بڑی بہن اپنا پرانا گھر واپس لینا چاہتی ہے۔ | दो बहनें माँ-बाप को खोकर कराची में ख़ाला के पास रहती हैं। बड़ी बहन अपना पुराना घर वापस लेना चाहती है। | do behnein maan-baap ko kho kar Karachi mein khaala ke paas rehti hain. badi behan apna puraana ghar waapas lena chaahti hai. | Two sisters who have lost their parents live with their aunt in Karachi. The elder wants to get their old house back.
+care | شروع میں ماں باپ کی موت ہوتی ہے۔ | शुरू में माँ-बाप की मौत होती है। | shuru mein maan-baap ki maut hoti hai. | The parents die at the beginning.
+where | پی ٹی وی فلکس | पीटीवी फ़्लिक्स | PTVFLIX | https://apps.apple.com/us/app/id6444230994 | app
+scene | خالہ کے گھر بری خبر آتی ہے | ख़ाला के घर बुरी ख़बर आती है | khaala ke ghar buri khabar aati hai | Bad news comes to the aunt's house
+look | خبر سے پہلے گھر کیسا ہے، اور بعد میں کیسا؟ | ख़बर से पहले घर कैसा है, और बाद में कैसा? | khabar se pehle ghar kaisa hai, aur baad mein kaisa? | What is the house like before the news, and what after it?
+hear | خبر کون دیتا ہے، اور کیسے؟ | ख़बर कौन देता है, और कैसे? | khabar kaun deta hai, aur kaise? | Who breaks the news, and how?
+why | زارا کے لیے وہ پرانا گھر اتنا ضروری کیوں ہے؟ | ज़ारा के लिए वह पुराना घर इतना ज़रूरी क्यों है? | Zara ke liye wah puraana ghar itna zaroori kyon hai? | Why does that old house matter so much to Zara?
+scene | ثانیہ اور قباچہ | सानिया और क़बाचा | Saniya aur Qabaacha | Sanya and "Qabacha"
+look | ثانیہ اسے کیسے تنگ کرتی ہے؟ اس کا چہرہ کیسا ہو جاتا ہے؟ | सानिया उसे कैसे तंग करती है? उसका चेहरा कैसा हो जाता है? | Saniya use kaise tang karti hai? us ka chehra kaisa ho jaata hai? | How does Sanya tease him? What does his face do?
+hear | وہ ایک دوسرے سے کیسے بات کرتے ہیں؟ کون سی بات مذاق ہے؟ | वे एक-दूसरे से कैसे बात करते हैं? कौन सी बात मज़ाक़ है? | ve ek doosre se kaise baat karte hain? kaun si baat mazaaq hai? | How do they talk to each other? Which parts are jokes?
+why | یہاں کس سے ایسا مذاق کیا جا سکتا ہے، اور کس سے نہیں؟ | यहाँ किससे ऐसा मज़ाक़ किया जा सकता है, और किससे नहीं? | yahaan kis se aisa mazaaq kiya ja sakta hai, aur kis se nahin? | Whom can you tease like this here, and whom not?
+scene | زارا خالی گھر میں | ज़ारा ख़ाली घर में | Zara khaali ghar mein | Zara in the empty house
+look | زارا کہاں کہاں جاتی ہے اور کن چیزوں کو دیکھتی ہے؟ | ज़ारा कहाँ-कहाँ जाती है और किन चीज़ों को देखती है? | Zara kahaan kahaan jaati hai aur kin cheezon ko dekhti hai? | Where does Zara go, and what does she look at?
+hear | اس منظر میں کون سی آوازیں سنائی دیتی ہیں؟ | इस सीन में कौन सी आवाज़ें सुनाई देती हैं? | is scene mein kaun si aawaazein sunaayi deti hain? | What sounds can you hear in this scene?
+why | گھر مل گیا، پھر بھی وہ خوش کیوں نہیں؟ | घर मिल गया, फिर भी वह ख़ुश क्यों नहीं? | ghar mil gaya, phir bhi wah khush kyon nahin? | She has the house, so why isn't she happy?
+scene | آخری منظر: دعوت میں زین آتا ہے | आख़िरी सीन: दावत में ज़ैन आता है | aakhiri scene: daawat mein Zain aata hai | The last scene: Zain comes to the party
+look | زارا اور زین کچھ نہیں کہتے۔ ان کے چہرے کیا کہتے ہیں؟ | ज़ारा और ज़ैन कुछ नहीं कहते। उनके चेहरे क्या कहते हैं? | Zara aur Zain kuchh nahin kehte. un ke chehre kya kehte hain? | Zara and Zain say nothing. What do their faces say?
+hear | دعوت کا شور کب رکتا ہے، اور کب لوٹتا ہے؟ | दावत का शोर कब रुकता है, और कब लौटता है? | daawat ka shor kab rukta hai, aur kab laut-ta hai? | When does the noise of the party stop, and when does it come back?
+why | لکھنے والی نے یہاں لفظ کیوں نہیں رکھے؟ | लिखने वाली ने यहाँ लफ़्ज़ क्यों नहीं रखे? | likhne waali ne yahaan lafz kyon nahin rakhe? | Why did the writer put no words here?
+whole | مکان گھر کب بنتا ہے؟ | मकान घर कब बनता है? | makaan ghar kab banta hai? | When does a house become a home?
+whole | آپ کس بہن جیسے ہیں: زارا یا ثانیہ؟ کیسے؟ | आप किस बहन जैसे हैं: ज़ारा या सानिया? कैसे? | aap kis behan jaise hain: Zara ya Saniya? kaise? | Which sister are you like: Zara or Sanya? How?
+
+# film dhoopkinare
+fact | 1987 | serial | ur | 13
+title | دھوپ کنارے | धूप किनारे | Dhoop Kinare | Dhoop Kinare
+by | ساحرہ کاظمی | साहिरा काज़मी | Sahira Kazmi | Sahira Kazmi
+about | کراچی کا ایک اسپتال، ہنس مکھ نئی ڈاکٹر زویا، اور سنجیدہ ڈاکٹر احمر۔ | कराची का एक अस्पताल, हँसमुख नई डॉक्टर ज़ोया, और संजीदा डॉक्टर अहमर। | Karachi ka ek aspataal, hansmukh nayi doctor Zoya, aur sanjeeda doctor Ahmer. | A hospital in Karachi, the cheerful new doctor Zoya, and the serious Dr Ahmer.
+where | پی ٹی وی فلکس | पीटीवी फ़्लिक्स | PTVFLIX | https://apps.apple.com/us/app/id6444230994 | app
+scene | زویا ڈاکٹر نہیں بننا چاہتی | ज़ोया डॉक्टर नहीं बनना चाहती | Zoya doctor nahin banna chaahti | Zoya doesn't want to be a doctor
+look | باپ بیٹی ایک دوسرے کے ساتھ کیسے ہیں؟ | बाप-बेटी एक-दूसरे के साथ कैसे हैं? | baap-beti ek doosre ke saath kaise hain? | How are father and daughter with each other?
+hear | زویا بچنے کے لیے کیا کیا کہتی ہے؟ | ज़ोया बचने के लिए क्या-क्या कहती है? | Zoya bachne ke liye kya kya kehti hai? | What does Zoya say to get out of it?
+why | آخر وہ مان کیوں جاتی ہے؟ | आख़िर वह मान क्यों जाती है? | aakhir wah maan kyon jaati hai? | Why does she agree in the end?
+scene | اسپتال میں ڈاکٹر احمر | अस्पताल में डॉक्टर अहमर | aspataal mein Doctor Ahmer | Dr Ahmer at the hospital
+look | اسپتال میں کون کیا کر رہا ہے؟ زویا باقی ڈاکٹروں سے کیسے الگ لگتی ہے؟ | अस्पताल में कौन क्या कर रहा है? ज़ोया बाक़ी डॉक्टरों से कैसे अलग लगती है? | aspataal mein kaun kya kar raha hai? Zoya baaqi doctoron se kaise alag lagti hai? | Who is doing what in the hospital? How does Zoya seem different from the other doctors?
+hear | احمر زویا کو کس بات پر ٹوکتے ہیں؟ | अहमर ज़ोया को किस बात पर टोकते हैं? | Ahmer Zoya ko kis baat par tokte hain? | What does Ahmer tell Zoya off for?
+why | کیا وہ زیادہ سختی کرتے ہیں؟ | क्या वे ज़्यादा सख़्ती करते हैं? | kya ve zyaada sakhti karte hain? | Is he too hard on her?
+scene | بابا کا پرانا گھر | बाबा का पुराना घर | baaba ka puraana ghar | Baba's old house
+look | گھر کس حال میں ہے؟ احمر وہاں کیا کرتے ہیں؟ | घर किस हाल में है? अहमर वहाँ क्या करते हैं? | ghar kis haal mein hai? Ahmer wahaan kya karte hain? | What state is the house in? What does Ahmer do there?
+hear | احمر اپنے وکیل سے کیا چاہتے ہیں؟ | अहमर अपने वकील से क्या चाहते हैं? | Ahmer apne vakeel se kya chaahte hain? | What does Ahmer want his lawyer to do?
+why | گھر کی بات سے انہیں دکھ کیوں ہوتا ہے؟ | घर की बात से उन्हें दुख क्यों होता है? | ghar ki baat se unhein dukh kyon hota hai? | Why does the matter of the house hurt him?
+scene | زویا انتظار کر رہی ہے | ज़ोया इंतज़ार कर रही है | Zoya intezaar kar rahi hai | Zoya is waiting
+look | دونوں کہاں ملتے ہیں؟ پہلے کون دیکھتا ہے، پھر کیا ہوتا ہے؟ | दोनों कहाँ मिलते हैं? पहले कौन देखता है, फिर क्या होता है? | donon kahaan milte hain? pehle kaun dekhta hai, phir kya hota hai? | Where do the two meet? Who looks first, and what happens then?
+hear | وہ کون سی بات سیدھی نہیں کہتے؟ | वे कौन सी बात सीधी नहीं कहते? | ve kaun si baat seedhi nahin kehte? | What do they not say straight out?
+why | احمر ملک چھوڑ کر کیوں جا رہے تھے؟ | अहमर मुल्क छोड़कर क्यों जा रहे थे? | Ahmer mulk chhod kar kyon ja rahe the? | Why was Ahmer going to leave the country?
+whole | ماں باپ بچوں کو ڈاکٹر کیوں بنانا چاہتے ہیں؟ | माँ-बाप बच्चों को डॉक्टर क्यों बनाना चाहते हैं? | maan-baap bachchon ko doctor kyon banaana chaahte hain? | Why do parents want their children to become doctors?
+whole | پرانے ڈرامے آج کے ڈراموں سے کیسے الگ ہیں؟ آپ کو کون سے پسند ہیں؟ | पुराने ड्रामे आज के ड्रामों से कैसे अलग हैं? आपको कौन से पसंद हैं? | puraane drame aaj ke dramon se kaise alag hain? aap ko kaun se pasand hain? | How are old serials different from today's? Which do you like?

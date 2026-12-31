@@ -2,6 +2,8 @@
 
 Guftagu attaches optional **study guides** — comprehension questions, key problem words, tricky spots, and hidden-by-default transcripts — to YouTube videos in [`watch.txt`](../app/src/main/assets/languages/ur/watch.txt) (Phases 1–3) and [`shows.txt`](../app/src/main/assets/languages/ur/shows.txt) (Phases 3–6).
 
+Feature films and serials work differently: see [Films and serials, scene by scene](film-guides.md).
+
 ## Phase sorting rules
 
 - **Phase 1 (`watch.txt`, `1`)** — Here and now: concrete visual vocabulary, first words, family, home, animals, and very short picture-led stories (`22` videos: `12` Hindi, `10` BookBox Urdu).

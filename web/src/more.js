@@ -132,5 +132,31 @@ export default function pages(kit, { at, entry, list }) {
         n === last ? h('h2', {}, tr('Tell the whole thing again in one minute')) : [quiet('Question %d of %d', n, s.questions.length), panel(...said(s.questions[n - 1])), quiet('Answer aloud, in two or three sentences.')], recorder(kit.signal()))
     step(0)
   }
-  return { phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
+  // ---- Films and serials outside the site, one scene at a time with a helper.
+  const asked = l => panel(...said(l)), outside = f => h('a', { class: 'button edge', href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.place)
+  const studio = () => h('a', { class: 'button edge', href: '/studio' }, tr('Record in Studio'))
+  async function cinema() {
+    const q = at(), id = q.get('n'), mine = location.href; let failed = false; try { await kit.load.films() } catch { failed = true }
+    if (mine !== location.href) return
+    if (failed) return page({ title: tr('Watch a film together'), back: '/practise/together' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), cinema, 'main'))
+    const steps = more().filmSteps()
+    if (!id) return page({ title: tr('Watch a film together'), back: '/practise/together' }, quiet('Sit down with someone who speaks the language and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times.'),
+      panel(...steps.flatMap((s, i) => [h('h3', {}, `${i + 1}. ${s.title}`), small(s.sub)])), quiet("One or two scenes are plenty for a sitting. Stop the film whenever there's something to say."),
+      more().films().flatMap(g => [h('h2', {}, g.heading), list(g.films.map(f => entry(`/cinema?n=${f.id}`, f.title, `${f.sub} ${f.facts}`, f.done)))]),
+      quiet('We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film.'))
+    const f = more().film(id); if (!f) return lost()
+    const here = `/cinema?n=${f.id}`, n = q.has('s') ? Number(q.get('s')) : null, last = f.scenes.length
+    if (n === null) return page({ title: f.title, back: '/cinema', bottom: h('a', { class: 'button main', href: `${here}&s=${f.next}` }, tr('Next: %s', f.next < last ? f.scenes[f.next].gist : tr("When you've seen it all"))) },
+      small(f.facts), small(f.by), panel(...said(f.about)), f.care && panel(h('h3', {}, tr('Before you choose it')), h('p', {}, f.care)),
+      h('h2', {}, tr('Where to watch')), outside(f), quiet("It opens outside Guftagu, and it isn't ours. We last checked on %s. What you can watch depends on your country.", f.checked),
+      h('h2', {}, tr('Scene by scene')), quiet('Find each scene together. The names of later scenes stay hidden, so as not to give the story away.'),
+      list([...f.scenes.map((s, i) => entry(`${here}&s=${i}`, tr('Scene %d', i + 1), s.named ? s.gist : '', s.done)), entry(`${here}&s=${last}`, tr("When you've seen it all"), tr('Tell the whole story, and talk about it'), f.done)]))
+    const over = key => { more().finish(key); go(here) }
+    if (n === last) return page({ title: tr("When you've seen it all"), back: here, bottom: button(tr('Finish'), () => over(f.key), 'main') }, small(f.title),
+      h('h3', {}, tr("Tell your helper the whole story, from beginning to end, as if they hadn't seen it.")), h('h2', {}, tr('Then talk about it')), f.whole.map(asked), studio())
+    const s = f.scenes[n]; if (!s) return lost()
+    page({ title: tr('Scene %d', n + 1), back: here, bottom: button(tr('Finished with this scene'), () => over(s.key), 'main') }, small(f.title), panel(...said(s.title)),
+      steps.flatMap((step, i) => [h('h2', {}, `${i + 1}. ${step.title}`), small(step.sub), s.steps[i].ask && [quiet('About this scene'), asked(s.steps[i].ask)], quiet('You could say'), s.steps[i].say.map(asked)].flat()), studio())
+  }
+  return { cinema, phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
 }
