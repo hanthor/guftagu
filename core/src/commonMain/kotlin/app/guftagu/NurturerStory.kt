@@ -129,6 +129,8 @@ data class PrivateStory(
     val sketch: SketchData? = null,
     /** Set when this is one new word from a picture story, not a story. */
     val newWord: NewWord? = null,
+    /** Set when this is a picture story told in the past, which has its pictures. */
+    val retold: Retold? = null,
 ) {
     fun toClip(): Clip {
         val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
@@ -210,6 +212,14 @@ data class PrivateStory(
                     put("mark", NewWords.write(listOf(w.mark)))
                 })
             }
+            s.retold?.let { r ->
+                put("retold", buildJsonObject {
+                    put("set", r.set)
+                    put("page", r.page)
+                    put("way", r.way.name.lowercase())
+                    put("turns", Retellings.write(r.turns))
+                })
+            }
             s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
@@ -263,6 +273,11 @@ data class PrivateStory(
                 val number = wo["number"]?.jsonPrimitive?.intOrNull
                 if (mark == null || number == null) null else NewWord(wo["set"]?.jsonPrimitive?.content.orEmpty(), number, mark)
             }
+            val retold = o["retold"]?.jsonObject?.let { ro ->
+                val way = Way.entries.find { it.name.lowercase() == ro["way"]?.jsonPrimitive?.content }
+                val page = ro["page"]?.jsonPrimitive?.content.orEmpty()
+                if (way == null || page.isEmpty()) null else Retold(ro["set"]?.jsonPrimitive?.content.orEmpty(), page, way, Retellings.read(ro["turns"]?.jsonPrimitive?.content.orEmpty()))
+            }
             return PrivateStory(
                 id = id,
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
@@ -280,6 +295,7 @@ data class PrivateStory(
                 clarifications = clars,
                 sketch = sketch,
                 newWord = newWord,
+                retold = retold,
             )
         }
     }
@@ -403,7 +419,12 @@ object NoStoryTranscriber : StoryTranscriber {
 interface StoryAudioRecorder {
     val available: Boolean
     val recording: Boolean
+    /** How long the recording is so far, without the time it was [held]. */
     val elapsedSeconds: Float
+    /** Whether a recording can be held for a while and then carried on. */
+    val canHold: Boolean get() = false
+    val held: Boolean get() = false
+    fun hold(on: Boolean) {}
     fun start(onError: (String) -> Unit): Boolean
     fun stop(onDone: (Result<AudioImport>) -> Unit)
     fun cancel()
