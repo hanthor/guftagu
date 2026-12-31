@@ -91,14 +91,14 @@ private const val LOOK = 3500L
         }
     }) {
         if (step == null) {
-            Text(tr("You did %d of %d by ear", routine.commands.count { it in run.known }, routine.commands.size), style = MaterialTheme.typography.headlineSmall)
+            Text(tr("You did %d of %d by ear", routine.commands.count { it in run.known }, routine.commands.size), style = MaterialTheme.typography.titleLarge)
             Quiet("Tap a picture to hear it again.")
             var words by rememberSaveable { mutableStateOf(false) }
             FilterChip(words, { words = !words }, { Text(tr("Show the words")) })
             routine.commands.forEach { c -> Panel(onClick = { env.clips.stop(); env.speaker.say(c.line) }) { Deeds(env, c); if (words || !env.speaker.audible) Scripts(c.line, env.settings, big = false) } }
         } else if (!begun) {
             Picture(env, routine.cover, Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(16.dp)))
-            Text(tr("Listen, and do it."), style = MaterialTheme.typography.headlineSmall)
+            Text(tr("Listen, and do it."), style = MaterialTheme.typography.titleLarge)
             Quiet("Put the phone where you can hear it and see it. A new command comes with its picture. After that, do it when you hear it, and the picture follows.")
             val ready = remember(routine.id) { routine.ready(all, s) }
             if (ready.isNotEmpty()) Panel { Text(tr("Have ready"), style = MaterialTheme.typography.titleMedium); ready.forEach { Text(tr(it)) } }

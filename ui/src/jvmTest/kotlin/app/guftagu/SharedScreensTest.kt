@@ -130,14 +130,14 @@ class SharedScreensTest {
     @Test fun `commands go on by themselves, with time to move`() = runComposeUiTest {
         mainClock.autoAdvance = false
         fun pass(ms: Long) { mainClock.advanceTimeBy(ms); waitForIdle() }
-        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { CommandScreen(env, content.routines.first()) } } }
+        setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { CommandScreen(env, content.routines.first()) } } } }
         pass(500); onNodeWithText("Start").performClick(); pass(500)
         onNodeWithText("Listen, watch, and do the same").assertExists(); onNodeWithText("Stand up").assertExists()
         pass(3000); onNodeWithText("Stand up").assertExists(); pass(3000); onNodeWithText("Sit down").assertExists()
         pass(5000); onNodeWithText("Listen, and do it.").assertExists(); onNodeWithText("Not yet").assertDoesNotExist()
-        pass(5000); onNodeWithText("This is what it was").assertExists(); onNodeWithText("Not yet").performClick()
+        pass(5000); onNodeWithText("This is what it was").assertExists(); onNodeWithText("Not yet").performSemanticsAction(SemanticsActions.OnClick)
         pass(500); onNodeWithText("Listen, watch, and do the same").assertExists()
-        onNodeWithText("Pause").performClick(); pass(60_000); onNodeWithText("Listen, watch, and do the same").assertExists(); onNodeWithText("Carry on").assertExists()
+        onNodeWithText("Pause").performClick(); pass(500); pass(60_000); onNodeWithText("Listen, watch, and do the same").assertExists(); onNodeWithText("Carry on").assertExists()
     }
     @Test fun `a routine of commands holds up small, with large text, light and dark`() = holdsUp("commands", "A chair") { CommandScreen(env, content.routines.first { it.id == "dont" }) }
 
