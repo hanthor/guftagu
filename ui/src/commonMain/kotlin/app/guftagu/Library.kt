@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -167,7 +168,7 @@ val PRACTISE = listOf(
         "talks" -> Listing(env, env.content.dialogues.map { d -> "talk:${d.id}".let { Listed(it, it, d.title, d.ur, tr(d.sub), Curriculum.dialoguePhase(d.id, env.content.metadata)) } }, open)
         "speaking" -> Speaking(env, open)
         "reading" -> ReadingLessons(env, open)
-        "ear" -> { PointEntry(env, open); CommandEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
+        "ear" -> { PointEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open) }
         "together" -> {
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             BarrierEntry(env, open)
@@ -309,7 +310,11 @@ private fun covered(env: Env, picture: String) = picture.endsWith(".jpg") || pic
         return
     }
     val art = remember(picture) { env.content.art.pictures.let { it[if (':' in picture) Art.of(picture) else picture] ?: it.getValue(Course.OTHER) } }
-    val shapes = remember(art) { env.paths(art) }
+    Drawn(art, remember(art) { env.paths(art) }, modifier)
+}
+
+/** A drawing, given its [shapes] ready to paint. */
+@Composable fun Drawn(art: ArtPicture, shapes: List<Pair<ArtShape, Path>>, modifier: Modifier) {
     Canvas(modifier.clip(RoundedCornerShape(0.dp)).background(Color(art.back))) {
         val by = max(size.width / Art.WIDTH, size.height / Art.HEIGHT)
         withTransform({ translate((size.width - Art.WIDTH * by) / 2, (size.height - Art.HEIGHT * by) / 2); scale(by, by, Offset.Zero) }) {

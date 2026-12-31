@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put',
         'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
@@ -1062,7 +1062,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):
@@ -1246,6 +1246,15 @@ def audit(lang='ur'):
             expected_meta_keys.add(f'do:{h[0]}')
             m = meta_entries.get(f'do:{h[0]}')
             add('commands', 1, m['register'] if m else range(0, 5), '1A', ['solo_input'], 'tpr_listen_do')
+
+    # places.txt (Phase 1A boards to put things on, alone or with a helper)
+    places_txt = read_optional('places.txt', lang)
+    if places_txt:
+        places_txt = ''.join(l for l in places_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(places_txt):
+            expected_meta_keys.add(f'put:{h[0]}')
+            m = meta_entries.get(f'put:{h[0]}')
+            add('places', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
 
     # structured_input.txt (Phase 1B-2A Listen and point sets)
     si_txt = read_optional('structured_input.txt', lang)
@@ -1663,6 +1672,8 @@ def audit(lang='ur'):
         p1_scan_files['role_plays.txt'] = roles_txt
     if commands_txt:
         p1_scan_files['commands.txt'] = commands_txt
+    if places_txt:
+        p1_scan_files['places.txt'] = places_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 

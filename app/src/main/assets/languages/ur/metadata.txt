@@ -258,6 +258,11 @@ do:room | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 do:then | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 do:dont | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 
+# ---- Put it there: boards to put things on (3)
+put:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+put:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+put:town | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+
 # ---- Structured input sets (5)
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |

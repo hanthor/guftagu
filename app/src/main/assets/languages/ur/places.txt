@@ -1,0 +1,67 @@
+// Boards where things are put by ear, alone or with real things and a helper (docs/spec/phase-1.md, P1-07).
+// A board begins with its id, title, what is in it, what to have at hand with a helper, and a drawing for lists:
+//   # room | In the room | Under the table, inside the box | A table, a chair and a box | ball_under_table
+// Then come, in the order in which they're met:
+//   ! رکھیے | रखिए | rakhiye | Put                                what is said for putting a thing there
+//   ~ sand 0 box 0,50 120,30                                      a shape behind everything, as in drawings.txt
+//   + table | 26 50 24                                            what stands on the board: a thing from drawings.txt or art.txt, its middle, floor and height
+//   - under table | میز کے نیچے | मेज़ के नीचे | mez ke neeche | under the table | 26 50 11      a place, and where a thing put there stands
+//   = red ball | گیند | गेंद | gend | the ball                       a thing to put somewhere, first as it is drawn
+// The board is 120 wide and 80 high. Places stand at least 15 apart, so that a finger can tell them from each other.
+
+# room | In the room | On the table, under the chair, inside the box | A table, a chair, a box, a ball, a cup, a hat and a shoe | ball_under_table
+! رکھیے | रखिए | rakhiye | Put
+~ cream 0 box 0,0 120,80
+~ sand 0 box 0,40 120,40
++ table | 27 50 25
++ box | 91 57 20
++ chair | 46 77 30
+- on table | میز پر | मेज़ पर | mez par | on the table | 27 26 13
+- under table | میز کے نیچے | मेज़ के नीचे | mez ke neeche | under the table | 27 50 12
+- in box | ڈبے کے اندر | डिब्बे के अंदर | dibbe ke andar | inside the box | 89 47 16
+- front box | ڈبے کے سامنے | डिब्बे के सामने | dibbe ke saamne | in front of the box | 92 76 13
+- behind box | ڈبے کے پیچھے | डिब्बे के पीछे | dibbe ke peechhe | behind the box | 107 41 14
+- beside box | ڈبے کی بغل میں | डिब्बे की बग़ल में | dibbe ki baghal mein | beside the box | 65 57 13
+- on chair | کرسی پر | कुर्सी पर | kursi par | on the chair | 48 63 12
+- under chair | کرسی کے نیچے | कुर्सी के नीचे | kursi ke neeche | under the chair | 47 77 9
+= red ball | گیند | गेंद | gend | the ball
+= blue cup | کپ | कप | kap | the cup
+= hat | ٹوپی | टोपी | topi | the hat
+= shoe | جوتا | जूता | joota | the shoe
+
+# market | At the market | On the barrow, behind the sack, inside the basket | A tray or a table for the barrow, a basket, a sack or a bag, an apple, a banana, an onion and a potato | bazaar
+! رکھیے | रखिए | rakhiye | Put
+~ mint 0 box 0,0 120,80
+~ sand 0 box 0,42 120,38
++ barrow | 31 52 34
++ basket | 92 54 26
++ sack | 58 78 26
+- in basket | ٹوکری کے اندر | टोकरी के अंदर | tokri ke andar | inside the basket | 92 46 14
+- on barrow | ٹھیلے پر | ठेले पर | thele par | on the barrow | 31 33 12
+- behind sack | بوری کے پیچھے | बोरी के पीछे | bori ke peechhe | behind the sack | 64 56 13
+- under barrow | ٹھیلے کے نیچے | ठेले के नीचे | thele ke neeche | under the barrow | 31 53 10
+- front basket | ٹوکری کے سامنے | टोकरी के सामने | tokri ke saamne | in front of the basket | 95 74 13
+- beside sack | بوری کی بغل میں | बोरी की बग़ल में | bori ki baghal mein | beside the sack | 33 78 13
+= apple | سیب | सेब | seb | the apple
+= banana | کیلا | केला | kela | the banana
+= onion | پیاز | प्याज़ | pyaaz | the onion
+= potato | آلو | आलू | aaloo | the potato
+
+# town | Around town | On the bridge, in front of the school, under the tree | Toy cars, or pieces of paper with a car, a bus, a bicycle and a motorbike drawn on them, and boxes and cups for the bridge, the school, the house and the tree | bridge
+! کھڑی کیجیے | खड़ी कीजिए | khari keejiye | Park
+~ sky 0 box 0,0 120,80
+~ 9DC08B 0 box 0,34 120,46
++ school | 27 42 34
++ house | 92 40 32
++ tree | 101 78 33
++ low_bridge | 46 78 24
+- front school | اسکول کے سامنے | स्कूल के सामने | school ke saamne | in front of the school | 27 50 12
+- on low_bridge | پل پر | पुल पर | pul par | on the bridge | 46 58 11
+- under low_bridge | پل کے نیچے | पुल के नीचे | pul ke neeche | under the bridge | 46 78 11
+- beside house | گھر کی بغل میں | घर की बग़ल में | ghar ki baghal mein | beside the house | 66 41 11
+- under tree | پیڑ کے نیچے | पेड़ के नीचे | per ke neeche | under the tree | 101 78 11
+- front house | گھر کے سامنے | घर के सामने | ghar ke saamne | in front of the house | 90 47 11
+= car | گاڑی | गाड़ी | gaari | the car
+= bus | بس | बस | bus | the bus
+= bike | سائیکل | साइकिल | saikil | the bicycle
+= motorbike | موٹر سائیکل | मोटरसाइकिल | motar-saikil | the motorbike

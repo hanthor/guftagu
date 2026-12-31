@@ -160,6 +160,15 @@ class Drawings(vararg texts: String) {
         return ArtPicture(back ?: colour("sky"), shapes)
     }
 
+    /** Shapes that belong to no thing, such as a wall and a floor. */
+    fun shapes(lines: List<String>): List<ArtShape> = lines.map { shape(it).shape }
+
+    /** One thing, such as "red ball", with its middle at [x], standing on [floor], at most [high] high and [wide] wide. [front] is only what hides the things inside it, or only the rest. */
+    fun standing(words: String, x: Float, floor: Float, high: Float, wide: Float = Art.WIDTH, front: Boolean? = null): List<ArtShape> {
+        val p = part(words); require(p.count == 1 && p.how == null && p.at == null) { "\"$words\" should be one thing" }
+        return buildList { draw(p.what, x, floor, fit(p.what.thing, wide, high), this, front) }
+    }
+
     /** A thing with its size and colour. */
     private class What(val thing: Thing, val size: Float, val colour: Long?)
     private class Part(val count: Int, val what: What, val how: String?, val other: What?, val at: List<Float>?)
@@ -268,6 +277,15 @@ class Drawings(vararg texts: String) {
         private val SIZES = mapOf("big" to 1f, "small" to .4f)
         const val MOST = 20
         private const val EDGE = 6f; private const val GAP = 3f; private const val FLOOR = 74f; private const val OUTLINE = 1.4f
+
+        /** Only the things called [names], cut out of [texts], for a page that has no use for the rest. */
+        fun only(names: Set<String>, vararg texts: String): String = buildList {
+            var on = false
+            texts.flatMap { it.lines() }.filter { it.isNotBlank() && !it.startsWith("//") }.forEach { l ->
+                if (l[0] == '#') on = Content.cells(l.drop(1))[0] in names else if (l[0] == '=') on = false
+                if (on) add(l)
+            }
+        }.joinToString("\n")
 
         /** The colours a thing can be asked for in. They are the plain ones, far enough apart to be told from each other. */
         val TINTS = mapOf("red" to 0xFFD0342C, "orange" to 0xFFF0862B, "yellow" to 0xFFF7D63E, "green" to 0xFF3E9B4F, "blue" to 0xFF2F66C4, "purple" to 0xFF7D4FA8,

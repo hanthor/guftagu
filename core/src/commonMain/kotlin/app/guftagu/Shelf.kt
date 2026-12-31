@@ -47,13 +47,14 @@ object Shelf {
         }
     }
 
-    /** What the phone's voice reads: picture packs, commands, strips, short sentences to point at, things to make, stories and conversations. */
+    /** What the phone's voice reads: picture packs, commands, places, strips, short sentences to point at, things to make, stories and conversations. */
     private fun read(content: Content, store: Store): List<Shelved> {
         val feminine = store.settings.feminine
         fun item(key: String, title: String, kind: String, lines: () -> List<Line>) = store.finished[key]?.let { Shelved(spoken(key, title, kind, lines().map { l -> l.forSpeaker(feminine) }), it) }
         return listOf(
             content.pointing.map { p -> item(p.key, p.title, "First words, one at a time") { p.items.map { it.name() } } },
             content.routines.map { r -> item(r.key, r.title, "Hear it and do it") { r.commands.map { it.line } } },
+            content.boards.map { b -> item(b.key, b.title, "Put it there") { b.lines } },
             content.strips.map { st -> item("strip:${st.id}", st.title, "Everyday situations") { st.panels.map { it.line } } },
             content.structuredInput.map { x -> item("si:${x.id}", x.title, "Listen and point") { x.items.map { it.line } } },
             content.makes.map { m -> item(m.finishKey("do"), m.label, "Routines") { m.steps.map { it.told } } },
