@@ -108,7 +108,7 @@ private const val TITLE = "Days, the clock and the weather"
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(!guide, { guide = false }, { Text(tr("Solo")) })
-                FilterChip(guide, { guide = true; env.speaker.stop() }, { Text(tr("With a helper")) })
+                FilterChip(guide, { guide = true; env.speaker.stop() }, { Text(tr("With a guide")) })
             }
             Text(tr(if (step.naming) "Listen, then tap this one" else "Which one is it?"), style = MaterialTheme.typography.titleLarge)
             if (guide) Panel(color = MaterialTheme.colorScheme.primaryContainer) {

@@ -362,20 +362,20 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
                 Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
                 val words = NewWords.of(lib.stories, session.sessionId)
                 if (words.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
-                    Text(tr("New words from your helper"), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("New words from your guide"), style = MaterialTheme.typography.titleMedium)
                     Quiet(tr("Words: %d", words.size))
                     Button({ open("${NewWords.PAGE}:${session.sessionId}") }, Modifier.fillMaxWidth()) { Text(tr("Hear them and find the picture")) }
-                } else if (session.marks.isNotEmpty()) Quiet("Your helper is recording the new words. They'll come here.")
+                } else if (session.marks.isNotEmpty()) Quiet("Your guide is recording the new words. They'll come here.")
                 val told = Retellings.of(lib.stories, session.sessionId)
                 if (told.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
                     Text(tr(RETOLD), style = MaterialTheme.typography.titleMedium)
                     told.forEach { Quiet(it.retold!!.way.label) }
                     Button({ open("${Retellings.PAGE}:${session.sessionId}") }, Modifier.fillMaxWidth()) { Text(tr("Hear the story, then tell it")) }
-                } else if (session.mode == "story") Quiet("Your helper can now tell the whole story three times, as something that happened. It will come here.")
+                } else if (session.mode == "story") Quiet("Your guide can now tell the whole story three times, as something that happened. It will come here.")
                 val recap = session.panelAudio["recap"]
                 if (recap != null) {
                     Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
-                        Text(tr("Session recap from your nurturer"), style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Session recap from your guide"), style = MaterialTheme.typography.titleMedium)
                         PlayBar(env, recap.toClip(), label = "Play")
                         if (recap.savedToLibrary) {
                             Quiet("Saved to Personal recordings")
@@ -487,7 +487,7 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
                     Text(nSay(LiveCopy.END))
                 }
             } else {
-                Quiet("Your nurturer moves to the next step.")
+                Quiet("Your guide moves to the next step.")
                 OutlinedButton({ env.endPairedSession(sendEnd = true); env.back() }, Modifier.fillMaxWidth()) {
                     Text(tr("End session"))
                 }
@@ -575,7 +575,7 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
                                     sendNote = nSay(LiveCopy.SENDING)
                                     val randHex = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToString("")
                                     val panelTitle = step.word.read(script).ifBlank { nSay(LiveCopy.TITLE) }
-                                    val speakerName = lib.profile.alias.ifBlank { "Nurturer" }
+                                    val speakerName = lib.profile.alias.ifBlank { "Guide" }
                                     val storyId = if (saveToLib) PrivateStory.newId(now(), randHex) else "${PRIVATE_PREFIX}ephem_$randHex"
                                     val meta = PairProtocol.ControlFrame.PanelRecording(
                                         sessionId = session.sessionId,
@@ -712,7 +712,7 @@ private fun opening(env: Env, it: PairProtocol.ControlFrame.SmallAsk, listenOnly
             // Beamed panel narration card on Learner phone
             if (beamed != null) {
                 Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
-                    Text(tr("Narration from your nurturer"), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("Narration from your guide"), style = MaterialTheme.typography.titleMedium)
                     PlayBar(env, beamed.toClip(), label = "Play")
                     if (beamed.savedToLibrary) {
                         Quiet("Saved to Personal recordings")

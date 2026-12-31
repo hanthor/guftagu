@@ -248,7 +248,7 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.LIFE -> Life.STORIES.find { it.id == id }?.let { task("Three months on", null, env.gist(env.you(it.line)), "You've told this story before. Tell it again, then hear how you told it then.") }
             Act.ASK -> task("Ask someone about their life", null, "A friend, a neighbour, a relative", "You're there to listen: one question, and then only about what they mention.")
             Act.WATCH -> c.watch.find { it.video == id }?.let { task("Videos for beginners", it.title, "\u2066${it.length}\u2069 · " + tr(it.by), "Slow talk about what you can see, almost without English") }
-            Act.TOGETHER -> task("Practise with someone", null, "A teacher, a friend or a relative beside you, and the app between you", "Put the phone between you. It takes about 10 minutes, and your helper needs no English.")
+            Act.TOGETHER -> task("Practise with someone", null, "A teacher, a friend or a relative beside you, and the app between you", "Put the phone between you. It takes about 10 minutes, and your guide needs no English.")
             Act.MAKE -> {
                 val (routineId, part) = if (i.key.startsWith("chai:")) "chai" to id else id.substringBefore(':') to id.substringAfter(':')
                 val m = c.make(routineId)
@@ -262,6 +262,8 @@ private class Task(val item: Item, val kind: String, val name: String?, val sub:
             Act.PUT -> c.boards.find { it.id == id }?.let { task("Put it there", it.title, it.sub, "Hear where something goes, and put it there.") }
             Act.WHEN -> When.find(id)?.let { task("Days, the clock and the weather", it.title, it.sub, "Hear a day, a time or the weather, and find it on a calendar or a clock.") }
             Act.YESNO -> task("Yes or no?", null, "Hear a sentence about a picture you know. Is it true?", "Some sentences are true and some aren't. Only one thing is ever wrong.")
+            Act.QUESTIONS -> if (i.key == Questions.GAME) task("Now you ask", null, "Six journeys, and one of them is meant. Ask until you know which.", "No one question is enough. Listen to each answer, and see which pictures it leaves.")
+                else task("Who, where, when, why?", null, "Somebody is going somewhere. Hear a question, and tap its answer.", "Two question words to begin with, then one more at a time.")
             Act.REFRESH -> task("The big review", null, "Everything you've met so far, by ear", "What you haven't heard for longest comes first. Stop whenever you like.")
             Act.SI -> c.structuredInput.find { it.id == id }?.let { task("Listen and point", it.title, it.sub, "Hear a short sentence and tap one of four scenes.") }
             Act.REAL -> when {

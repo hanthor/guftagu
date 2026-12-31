@@ -83,8 +83,8 @@ class SmallTalkScreensTest {
         fun arrive() { sent.forEach { f -> helper.liveSession = PairedSession.apply(helper.liveSession!!, f) }; sent.clear() }
         var role by mutableStateOf("learner")
         ui.setContent { CompositionLocalProvider(LocalTongue provides Tongue(language.words, false, false, true)) { GuftaguTheme(fonts, false) { key(role) { PairedTogetherScreen(if (role == "learner") learner else helper, role) {} } } } }
-        ui.waitForIdle(); ui.mainClock.advanceTimeBy(500); ui.waitForIdle(); assertFalse(shows("पूछिए"), "the helper's part is on the other phone"); assertNotNull(When.Opening.of((sent.single() as PairProtocol.ControlFrame.SmallAsk).ask)); tap("Next"); sent.removeAt(0)
-        ui.onNodeWithTag("smallnote").performTextInput("only green tea"); assertEquals("tea", (sent.single() as PairProtocol.ControlFrame.SmallAsk).ask); arrive()
+        ui.waitForIdle(); ui.mainClock.advanceTimeBy(500); ui.waitForIdle(); assertFalse(shows("पूछिए"), "the helper's part is on the other phone"); assertNotNull(When.Opening.of((sent.single() as PairProtocol.ControlFrame.SmallAsk).ask)); sent.clear()
+        tap("Next"); ui.mainClock.advanceTimeBy(500); ui.waitForIdle(); ui.onNodeWithTag("smallnote").performTextInput("only green tea"); assertEquals("tea", (sent.single() as PairProtocol.ControlFrame.SmallAsk).ask); arrive()
         tap("Next"); assertEquals("only green tea", notes.all.single().note); assertFalse(sent.any { "green" in PairProtocol.encodeFrame(it).toString() })
         role = "nurturer"; ui.waitForIdle(); assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?")); assertFalse(shows("green"))
         arrive(); ui.waitForIdle(); assertFalse(shows("गपशप")); assertTrue(shows("दरवाज़े पर मेहमान आया है।"))

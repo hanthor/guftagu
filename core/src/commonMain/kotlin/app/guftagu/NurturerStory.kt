@@ -41,7 +41,7 @@ data class PeerInfo(
                 val o = el.jsonObject
                 PeerInfo(
                     id = o["id"]?.jsonPrimitive?.content.orEmpty(),
-                    alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                    alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                     role = o["role"]?.jsonPrimitive?.content ?: "learner",
                     script = o["script"]?.jsonPrimitive?.content ?: "hi",
                     ticket = o["ticket"]?.jsonPrimitive?.content.orEmpty(),
@@ -67,7 +67,7 @@ data class NurturerProfile(
         fun decode(raw: String): NurturerProfile = runCatching {
             val o = Json.parseToJsonElement(raw).jsonObject
             NurturerProfile(
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 audioFirst = o["audioFirst"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
@@ -135,7 +135,7 @@ data class PrivateStory(
     val discussion: Discussion? = null,
 ) {
     fun toClip(): Clip {
-        val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
+        val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Guide" else "Personal" }
         val cleanTitle = title.ifBlank { label }
         return Clip(
             id = id,
@@ -281,10 +281,12 @@ data class PrivateStory(
                 val page = ro["page"]?.jsonPrimitive?.content.orEmpty()
                 if (way == null || page.isEmpty()) null else Retold(ro["set"]?.jsonPrimitive?.content.orEmpty(), page, way, Retellings.read(ro["turns"]?.jsonPrimitive?.content.orEmpty()))
             }
+            val title = o["title"]?.jsonPrimitive?.content.orEmpty(); val speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty()
             return PrivateStory(
                 id = id,
-                title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                // One without a title was called after its speaker.
+                title = if (title == speaker) guideName(title) else title,
+                speaker = guideName(speaker),
                 source = StorySource.fromWire(o["source"]?.jsonPrimitive?.content ?: "nurturer"),
                 audioFile = o["audioFile"]?.jsonPrimitive?.content.orEmpty(),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",

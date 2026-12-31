@@ -18,14 +18,14 @@ import androidx.compose.ui.unit.dp
 @Composable private fun standing(env: Env, t: Tale): String {
     val stories = env.privateLibrary.stories
     val next = Tales.next(t, stories)
-    val at = if (t.kind.more && t.parts.size > 1) tr("Part %d", t.parts.size) + " · " else ""
+    val at = if (t.kind.more && t.parts.size > 1) tr(if (t.kind.stretch) "Day %d" else "Part %d", t.parts.size) + " · " else ""
     val stopped = if (t.stopped.isNotEmpty()) tr("It stopped at: %s", t.stopped) else ""
     return at + if (next == TaleStep.TELL && stopped.isNotEmpty()) stopped else if (next != null) tr("Next: %s", tr(next.label)) else if (Tales.goesOn(t, stories)) stopped.ifEmpty { tr("Ready to go on") } else tr("Done")
 }
 
 @Composable fun TalesEntry(env: Env, open: (String) -> Unit) {
     val now = Tales.open(env.store.tales.values, env.privateLibrary.stories).firstOrNull()
-    Entry("Tell it to your helper", null, if (now != null) titled(env, now) + " · " + standing(env, now) else tr("Your stories, your weekend, a long story in parts"), false, Pic(env, "stories")) { open(Tales.PAGE) }
+    Entry("Tell it to your guide", null, if (now != null) titled(env, now) + " · " + standing(env, now) else tr("Your stories, your weekend, a long story in parts"), false, Pic(env, "stories")) { open(Tales.PAGE) }
 }
 
 @Composable private fun OneTale(env: Env, t: Tale, open: (String) -> Unit) {
@@ -33,25 +33,48 @@ import androidx.compose.ui.unit.dp
     Entry(name, null, standing(env, t), Tales.done(t, env.privateLibrary.stories)) { open("${Tales.ONE}:${t.id}") }
 }
 
-/** The five things to tell, and above them whatever was begun and can be gone on with. */
+/** The things to tell, and above them whatever was begun and can be gone on with. */
 @Composable fun TalesScreen(env: Env, open: (String) -> Unit) {
-    val all = env.store.tales.values
+    val all = env.store.tales.values.filter { !it.kind.stretch }
     val going = Tales.open(all, env.privateLibrary.stories)
-    Page("Tell it to your helper", env) {
-        Quiet("You do the talking. When you've got it all across, your helper tells the same thing their own way, and you keep the recording.")
+    Page("Tell it to your guide", env) {
+        Quiet("You do the talking. When you've got it all across, your guide tells the same thing their own way, and you keep the recording.")
         if (going.isNotEmpty()) {
             Text(tr("Go on with"), style = MaterialTheme.typography.titleLarge)
             going.take(3).forEach { OneTale(env, it, open) }
             Text(tr("Something new"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         }
-        TaleKind.entries.forEach { k ->
-            val n = all.count { it.kind == k }
-            Entry(k.label, null, if (n > 0) tr("Told so far: %d", n) else tr(k.sub), false, Pic(env, k.picture)) { open("${Tales.PAGE}:${k.wire}") }
+        TaleKind.entries.filter { !it.stretch }.forEach { OneKind(env, it, open) }
+    }
+}
+@Composable private fun OneKind(env: Env, k: TaleKind, open: (String) -> Unit) {
+    val n = env.store.tales.values.count { it.kind == k }
+    Entry(k.label, null, if (n > 0) tr(if (k.stretch) "Subjects so far: %d" else "Told so far: %d", n) else tr(k.sub), false, Pic(env, k.picture)) { open("${Tales.PAGE}:${k.wire}") }
+}
+
+/** What is on the page of talking that stretches: arguing, explaining, giving a talk, and the long story, which is also among the things to tell. */
+private fun Env.stretching() = store.tales.values.filter { it.kind.stretch || it.kind == TaleKind.PARTS }
+
+@Composable fun StretchEntry(env: Env, open: (String) -> Unit) {
+    val now = Tales.open(env.stretching(), env.privateLibrary.stories).firstOrNull()
+    Entry("Talks that stretch you", null, if (now != null) titled(env, now) + " · " + standing(env, now) else tr("Argue for a view, explain your work, give a short talk"), false, Pic(env, "opinion")) { open(Tales.STRETCH_PAGE) }
+}
+
+/** Longer talk about the same subjects for days on end. */
+@Composable fun StretchScreen(env: Env, open: (String) -> Unit) {
+    val going = Tales.open(env.stretching(), env.privateLibrary.stories)
+    Page("Talks that stretch you", env) {
+        Quiet("Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them.")
+        if (going.isNotEmpty()) {
+            Text(tr("Go on with"), style = MaterialTheme.typography.titleLarge)
+            going.take(3).forEach { OneTale(env, it, open) }
+            Text(tr("Something new"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         }
+        (TaleKind.entries.filter { it.stretch } + TaleKind.PARTS).forEach { OneKind(env, it, open) }
     }
 }
 
-/** One of the five: what there is already, and ways to begin something. */
+/** One of them: what there is already, and ways to begin something. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun TaleKindScreen(env: Env, kind: TaleKind, open: (String) -> Unit) {
     val s = env.store
@@ -61,7 +84,7 @@ import androidx.compose.ui.unit.dp
         Quiet(kind.sub)
         AddField(kind.hint, "tale", Tales.LETTERS) { begin(it) }
         val heard = if (kind == TaleKind.BACK) Tales.heard(env.content, s).take(6) else emptyList()
-        val ideas = Tales.IDEAS.getValue(kind)
+        val ideas = Tales.ideas(kind)
         if (heard.isNotEmpty()) Text(tr("Stories you've heard here"), style = MaterialTheme.typography.titleMedium)
         else if (ideas.isNotEmpty()) Text(tr("Or begin with one of these"), style = MaterialTheme.typography.titleMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -108,28 +131,34 @@ import androidx.compose.ui.unit.dp
     val news = t.kind == TaleKind.NEWS
     Page(titled(env, t), env, bottom = if (next == null && !goesOn) null else { {
         if (next != null) Primary(next.label) { open("${Tales.ONE}:${t.id}:${next.ordinal}") }
-        else Primary(if (news) "What's new about it?" else "Tell the next part") { env.clips.stop(); s.tale(Tales.goOn(t)); open("${Tales.ONE}:${t.id}:${TaleStep.TELL.ordinal}") }
+        else Primary(if (news) "What's new about it?" else if (t.kind.stretch) "Go on with the next question" else "Tell the next part") { env.clips.stop(); s.tale(Tales.goOn(t)); open("${Tales.ONE}:${t.id}:${TaleStep.TELL.ordinal}") }
     } }) {
         Quiet(t.kind.label)
-        if (t.over) Quiet("This story is finished.")
+        if (t.over) Quiet(if (t.kind.stretch) "You've finished with this subject." else "This story is finished.")
         // The one they are at comes first.
         t.parts.withIndex().reversed().forEach { (i, p) -> Panel(color = if (i == t.parts.lastIndex && next != null) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow) {
             val whole = p.told && (i < t.parts.lastIndex || next == null)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (t.kind.more) tr("Part %d", i + 1) else titled(env, t), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Text(if (t.kind.stretch) tr("Day %d", i + 1) else if (t.kind.more) tr("Part %d", i + 1) else titled(env, t), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (whole) Icon(Icons.Filled.CheckCircle, tr("Done"), Modifier.size(20.dp), MaterialTheme.colorScheme.secondary)
             }
+            if (t.kind.stretch) Quiet(env.gist(env.you(Tales.question(t, i))))
             if (p.told) (s.day() - p.day).let { Quiet(if (it <= 0) tr("Today") else tr("%d days ago", it)) }
             if (p.note.isNotEmpty()) { Quiet("It stopped here:"); Written(p.note) }
-            stories.find { it.id == p.story }?.let { st -> val c = remember(st) { st.toClip() }; Quiet(tr("Your helper's telling") + " · " + c.who); PlayBar(env, c) }
-            Tales.mine(t, i, s.told.values)?.let { m -> TextButton({ open("told:${m.id}") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Your own telling") + " · " + clock(m.seconds)) } }
+            stories.find { it.id == p.story }?.let { st -> val c = remember(st) { st.toClip() }; Quiet(tr("Your guide's telling") + " · " + c.who); PlayBar(env, c) }
+            Tales.mine(t, i, s.told.values)?.let { m ->
+                TextButton({ open("told:${m.id}") }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (t.kind.stretch) "Listen to yourself and mark it" else "Your own telling") + " · " + clock(m.seconds)) }
+                if (t.kind.stretch) OutlinedButton({ env.clips.stop(); open("tell:${m.id}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Mic, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Give it again")) }
+            }
             if (!p.told) Quiet("Not told yet")
             else if (i == t.parts.lastIndex) FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (t.kind == TaleKind.PARTS) TextButton({ open("${Tales.ONE}:${t.id}:${TaleStep.TELL.ordinal}") }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (p.note.isEmpty()) "Write down where it stopped" else "Change where it stopped")) }
-                if (stories.any { it.id == p.story }) TextButton({ open("${Tales.ONE}:${t.id}:${TaleStep.RECORD.ordinal}") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Record your helper again")) }
+                if (stories.any { it.id == p.story }) TextButton({ open("${Tales.ONE}:${t.id}:${TaleStep.RECORD.ordinal}") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Record your guide again")) }
             }
         } }
-        if (goesOn) OutlinedButton({ s.tale(t.copy(over = true)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr(if (news) "Nobody talks about it any more" else "That was the end of the story")) }
+        // A guide who would rather not be recorded holds nothing up.
+        if (t.kind.stretch && next == TaleStep.RECORD) TextButton({ s.part(t.id) { it.copy(clear = true) } }) { Text(tr("Go on without a recording")) }
+        if (goesOn) OutlinedButton({ s.tale(t.copy(over = true)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr(if (news) "Nobody talks about it any more" else if (t.kind.stretch) "We've finished with this subject" else "That was the end of the story")) }
         if (t.over) OutlinedButton({ s.tale(t.copy(over = false)) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("There's more to it after all")) }
         if (Tales.done(t, stories) || goesOn) Quiet("Now tell it to someone else too. It gets better every time.")
         TextButton({ going = true }) { Text(tr("Remove")) }
@@ -152,8 +181,8 @@ import androidx.compose.ui.unit.dp
     // What is typed is kept even if they leave without saying that they're done.
     fun put() { if (note.trim() != s.tales[t.id]?.part?.note) s.part(t.id) { it.copy(note = note.trim()) } }
     DisposableEffect(Unit) { onDispose { if (s.tales[t.id] != null) put() } }
-    Page(if (news) "Talk it over" else TaleStep.TELL.label, env, bottom = {
-        Primary(if (news) "We've talked it over" else "I've told it") { env.clips.stop(); s.part(t.id) { it.copy(told = true, note = note.trim(), day = if (it.told) it.day else s.day()) }; env.back() }
+    Page(if (t.kind.stretch) t.kind.label else if (news) "Talk it over" else TaleStep.TELL.label, env, bottom = {
+        Primary(if (news || t.kind == TaleKind.VIEW) "We've talked it over" else "I've told it") { env.clips.stop(); s.part(t.id) { it.copy(told = true, note = note.trim(), day = if (it.told) it.day else s.day()) }; env.back() }
     }) {
         if (t.parts.size > 1 && (t.stopped.isNotEmpty() || before != null)) Panel(color = MaterialTheme.colorScheme.secondaryContainer) {
             Text(tr("Where you had got to"), style = MaterialTheme.typography.titleMedium)
@@ -161,12 +190,14 @@ import androidx.compose.ui.unit.dp
             if (before != null) { Quiet("Hear the last part again before you go on."); PlayBar(env, remember(before) { before.toClip() }) }
         }
         prompt?.let { Say(env, env.you(it.line)) }
-        Quiet(if (news) "Ask what happened, who says what, and why. Then say what you think." else "Tell all of it, the hard parts too. Where a word is missing, find it together and go on.")
-        Text(tr("For your helper"), style = MaterialTheme.typography.titleMedium)
+        Quiet(Tales.how(t.kind))
+        val ways = Tales.ways(t.kind)
+        if (ways.isNotEmpty()) { Text(tr("Useful along the way"), style = MaterialTheme.typography.titleMedium); Chips(ways.map { env.face(env.you(it)) }) }
+        Text(tr("For your guide"), style = MaterialTheme.typography.titleMedium)
         Say(env, Tales.help(t.kind))
         if (t.kind == TaleKind.PARTS) OutlinedTextField(note, { note = it.take(Tales.LETTERS) }, Modifier.fillMaxWidth().testTag("note"), textStyle = freeText(), label = { Text(tr("Where did it stop today? A few words")) })
-        if (prompt != null) OutlinedButton({ put(); open("${Tales.ONE}:${t.id}:${Tales.SELF}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Mic, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(if (mine == null) "Record myself telling it" else "Record myself again")) }
-        if (mine != null) Entry("Your own telling", null, clock(mine.seconds), true) { open("told:${mine.id}") }
+        if (prompt != null) OutlinedButton({ put(); open("${Tales.ONE}:${t.id}:${Tales.SELF}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Icon(Icons.Filled.Mic, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr(if (mine != null) "Record myself again" else if (t.kind.stretch) "Record myself talking" else "Record myself telling it")) }
+        if (mine != null) Entry(if (t.kind.stretch) "Listen to yourself and mark it" else "Your own telling", null, clock(mine.seconds), true) { open("told:${mine.id}") }
     }
 }
 
@@ -176,7 +207,7 @@ import androidx.compose.ui.unit.dp
     val clip = remember(story) { story.toClip() }
     DisposableEffect(Unit) { onDispose { env.clips.stop() } }
     Page(TaleStep.CLEAR.label, env, bottom = { Primary("It's all clear now") { env.clips.stop(); s.finish(Shelf.key(clip)); s.part(t.id) { it.copy(clear = true) }; env.back() } }) {
-        Quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your helper says the things that were hard for you.")
+        Quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your guide says the things that were hard for you.")
         Panel { Text(tr("The whole recording"), style = MaterialTheme.typography.titleMedium); PlayBar(env, clip) }
         OneOf(env, Events.UNCLEAR)
         Quiet("When it's clear, it goes on your listening shelf.")

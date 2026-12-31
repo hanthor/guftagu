@@ -191,7 +191,7 @@ private val PICKS = listSaver<Map<Int, String>, String>({ m -> m.flatMap { (k, v
                                                 stepId = "barrier:${activeRound}",
                                                 panelPath = "",
                                                 title = activeKind.title,
-                                                speaker = env.privateLibrary.profile.alias.ifBlank { "Helper" },
+                                                speaker = env.privateLibrary.profile.alias.ifBlank { "Guide" },
                                                 audioExt = imp.ext,
                                                 bytes = 0L,
                                                 sha256 = "",
@@ -233,12 +233,12 @@ private val PICKS = listSaver<Map<Int, String>, String>({ m -> m.flatMap { (k, v
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(!symmetric, { symmetric = false }, { Text(tr("One helper")) })
+                    FilterChip(!symmetric, { symmetric = false }, { Text(tr("One guide")) })
                     FilterChip(symmetric, { symmetric = true }, { Text(tr("Two-way (50/50)")) })
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(localView == BarrierRole.LEARNER.wire, { localView = BarrierRole.LEARNER.wire }, { Text(if (symmetric) tr("Side A") else tr("Learner's half")) })
-                    FilterChip(localView == BarrierRole.HELPER.wire, { localView = BarrierRole.HELPER.wire }, { Text(if (symmetric) tr("Side B") else tr("Helper's half")) })
+                    FilterChip(localView == BarrierRole.HELPER.wire, { localView = BarrierRole.HELPER.wire }, { Text(if (symmetric) tr("Side B") else tr("Guide's half")) })
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(helperScript == "hi", { helperScript = "hi" }, { Text("हिन्दी") })

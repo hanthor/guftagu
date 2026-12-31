@@ -14,7 +14,7 @@ test('someone with nobody to practise with says so, and sees what stands in for 
   await p.goto(U + '/'); await p.getByRole('link', { name: 'Learning on your own' }).waitFor(); assert.equal(await p.getByRole('link', { name: 'Practise with someone' }).count(), 0); assert.equal(await p.getByText('Find people to talk to').count(), 0, 'not at the first level')
   // Every one of them leads somewhere, at every level.
   for (let n = 1; n <= 6; n++) {
-    await level(p, n); await p.goto(U + '/alone'); await p.getByText('In place of a helper').waitFor()
+    await level(p, n); await p.goto(U + '/alone'); await p.getByText('In place of a guide').waitFor()
     for (const to of await p.locator('main ul a').evaluateAll(a => a.map(x => x.getAttribute('href')))) { await p.goto(U + to); await p.locator('main h1, .top h1').first().waitFor(); assert.equal(await p.getByText("This page isn't here").count(), 0, to) }
   }
   await p.goto(U + '/alone'); await p.tap1("I've found someone to practise with"); await p.waitForURL('**/together'); assert.ok(!(await progress(p)).settings.alone)
@@ -31,7 +31,7 @@ test('from level three Today has an idea for finding people, about once a week',
 })
 
 test('it fits a laptop, and a small screen with large text and no Latin in No English', async t => {
-  const l = await person(t, LAPTOP); await begin(l, /^Just starting/, [/Hindi letters/]); await l.goto(U + '/alone'); await l.getByText('In place of a helper').waitFor(); await l.shot('alone-laptop')
+  const l = await person(t, LAPTOP); await begin(l, /^Just starting/, [/Hindi letters/]); await l.goto(U + '/alone'); await l.getByText('In place of a guide').waitFor(); await l.shot('alone-laptop')
   const p = await person(t, SMALL); await speaks(p); await p.goto(U)
   await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
   await p.goto(U + '/alone'); await p.locator('main ul a').first().waitFor(); await large(p); await fits(p, 'alone'); assert.deepEqual(await latin(p), [])

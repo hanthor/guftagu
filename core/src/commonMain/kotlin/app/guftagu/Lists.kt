@@ -109,11 +109,11 @@ object Lists {
 
     /** What [step] is called for something of this [kind]. */
     fun step(kind: ListKind, step: EventStep): StepWords = when (kind to step) {
-        ListKind.PLACES to EventStep.LIST -> StepWords("Name what's there", "Your helper names the big things, in the order you'd come to them.")
+        ListKind.PLACES to EventStep.LIST -> StepWords("Name what's there", "Your guide names the big things, in the order you'd come to them.")
         ListKind.PLACES to EventStep.EXPAND -> StepWords(step.label, "Walk through it together in words, until nothing is missing.")
-        ListKind.PLACES to EventStep.RECORD -> StepWords(step.label, "Your helper takes you through it, as if you were both walking there.")
-        ListKind.PLACES to EventStep.TELL -> StepWords(step.label, "Now you take your helper through it.")
-        ListKind.THINGS to EventStep.LIST -> StepWords("Say what it's for", "Your helper holds it, and says what people do with it.")
+        ListKind.PLACES to EventStep.RECORD -> StepWords(step.label, "Your guide takes you through it, as if you were both walking there.")
+        ListKind.PLACES to EventStep.TELL -> StepWords(step.label, "Now you take your guide through it.")
+        ListKind.THINGS to EventStep.LIST -> StepWords("Say what it's for", "Your guide holds it, and says what people do with it.")
         ListKind.THINGS to EventStep.EXPAND -> StepWords("Try everything with it", "Open it, turn it, put it away, and talk about it as you go.")
         ListKind.THINGS to EventStep.RECORD -> StepWords(step.label, "Go on using it while you both talk.")
         ListKind.THINGS to EventStep.TELL -> StepWords(step.label, "Now you hold it and tell all about it.")
@@ -121,17 +121,17 @@ object Lists {
         else -> StepWords(step.label, if (kind != ListKind.EVENTS && step == EventStep.TELL) "Now you tell all of it." else step.sub)
     }
     fun words(kind: ListKind) = when (kind) {
-        ListKind.PLACES -> CueWords("For each thing your helper names, put down a word or two that will remind them of it, in any script.", "The next thing", "At least %d things.",
+        ListKind.PLACES -> CueWords("For each thing your guide names, put down a word or two that will remind them of it, in any script.", "The next thing", "At least %d things.",
             "Go through it together and ask what is in between: what stands next to it, who is there, what you hear and smell.", "Something that was missing", "Add something here", STEPS.record)
-        ListKind.THINGS -> CueWords("For each thing people do with it, put down a word or two that will remind your helper, in any script.", "The next thing", "At least %d things.",
+        ListKind.THINGS -> CueWords("For each thing people do with it, put down a word or two that will remind your guide, in any script.", "The next thing", "At least %d things.",
             "Keep it in your hands. One of you does something with it, and you both talk about what happens. One small thing can fill an hour.", "Something that was missing", "Add something here",
             "Both of you talk this time, and keep using it. Ask straight away about words you don't know: the answers are worth recording too.")
-        ListKind.SITUATIONS -> STEPS.copy(record = "Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it.")
+        ListKind.SITUATIONS -> STEPS.copy(record = "Act it out once without recording. Your guide plays you, and you play the other person, so that you hear first what you could say. Then record it.")
         ListKind.EVENTS, ListKind.DAYS -> STEPS
     }
-    private val STEPS = CueWords("For each step your helper tells, put down a word or two that will remind them of it, in any script.", "The next step", "At least %d steps.",
+    private val STEPS = CueWords("For each step your guide tells, put down a word or two that will remind them of it, in any script.", "The next step", "At least %d steps.",
         "Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps.", "A step that was missing", "Add a step here",
-        "Let your helper tell it once without recording. Then record it. You may help them remember what comes next.")
+        "Let your guide tell it once without recording. Then record it. You may help them remember what comes next.")
 
     private val QUESTIONS = mapOf(
         ListKind.EVENTS to Events.BETWEEN,

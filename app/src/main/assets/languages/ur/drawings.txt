@@ -241,6 +241,44 @@ E08A3C 0 circle 60 40 32
 gold 0 circle 60 40 27
 
 // ---- Colours: things that are otherwise the same.
+
+// Four times of day over the same hills, for asking when (questions.txt). There is no house, since home is a place to go to.
+# morning | FBE3C0
+gold 0 circle 60 52 17
+gold 3 M60,29v-7M43,35l-5,-5M77,35l5,-5M36,49h-7M84,49h7
+navy 1.8 M88,20q4,-5 8,0q4,-5 8,0M18,24q3,-4 6,0q3,-4 6,0
+mint 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+8FBF7F 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# noon | 9FD0EA
+gold 0 circle 60 24 14
+gold 3 M60,6v-4M60,42v5M42,24h-6M78,24h6M47,11l-4,-4M73,37l4,4M73,11l4,-4M47,37l-4,4
+white 0 M90,30a6,6 0 0,1 11,-3a5,5 0 0,1 7,7h-20a4,4 0 0,1 2,-4Z
+8FBF7F 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+5E9E6A 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# evening | E8946A
+C7506A 0 M0,42h120v30h-120Z
+F7C548 0 circle 60 53 16
+F7D9A0 0 M6,36h34v2.5h-34ZM78,30h30v2.5h-30Z
+7A4A5A 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+4A3346 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# night | navy
+cream 0 M66,10a16,16 0 1,0 9,28a13,13 0 1,1 -9,-28Z
+white 0 M28,14h2.5v2.5h-2.5ZM90,12h2.5v2.5h-2.5ZM104,28h2.5v2.5h-2.5ZM14,32h2.5v2.5h-2.5ZM40,40h2.5v2.5h-2.5ZM94,42h2.5v2.5h-2.5Z
+2B4B60 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+dark 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+// Footprints along a path, for going on foot.
+# on_foot | 8FBF7F
+sand 0 M0,80L34,0H78L112,80Z
+wood 0 oval 42 66 5 8
+wood 0 oval 41 53.5 4 3
+wood 0 oval 70 50 4.5 7
+wood 0 oval 71 39 3.5 2.6
+wood 0 oval 46 33 3.6 5.6
+wood 0 oval 46 24.5 2.8 2
+wood 0 oval 65 19 2.8 4.4
+wood 0 oval 66 12 2.2 1.6
+
+= amount_2..5 | big card:@
 = ball_red | red ball
 = ball_orange | orange ball
 = ball_yellow | yellow ball

@@ -2,7 +2,7 @@
 
 **Where the learner starts:** understands people who make allowances for them. **Where they end:** understands most of what speakers say to one another, and can join in.
 
-The guide gives it another 500 hours, two thirds of them clearing up 100 to 125 hours of recordings that weren't made for learners.
+The phase guide gives it another 500 hours, two thirds of them clearing up 100 to 125 hours of recordings that weren't made for learners.
 
 ### P5-01 · Speech that wasn't meant for me
 - Must: a wide range: calls, interviews, talks, comedy, drama, news, stories, at every stop from Hindi to Urdu.
@@ -35,7 +35,7 @@ Listen through once; say what you think you understood; hear a speaker's respons
 
 ### P5-04 · Films and drama, scene by scene
 Half of a film is seen rather than said, so the learner has a lot to describe.
-- Must: a guide for working through a film or serial with someone: describe, listen, clear up, ask why.
+- Must: steps for working through a film or serial with someone: describe, listen, clear up, ask why.
 - Must: at least ten films or serials with study questions.
 - Check: film_guides >= 10
 - Status: built
@@ -46,7 +46,7 @@ Half of a film is seen rather than said, so the learner has a lot to describe.
 ### P5-05 · A word recording that shrinks
 New words are kept as short conversations about them. As each gets easy it is dropped, until nothing is left.
 - Must: words play in real lines, and the learner takes out the ones that are easy.
-- Must: a helper's talk about a word can be one of the recordings.
+- Must: a guide's talk about a word can be one of the recordings.
 - Status: built
 - Owner: code
 - Have: core/src/commonMain/kotlin/app/guftagu/Track.kt, ui/src/commonMain/kotlin/app/guftagu/TrackScreen.kt
@@ -77,11 +77,11 @@ Jokes, sayings, songs, heroes, scandals and old quarrels that people mention wit
 Twenty to thirty minutes in every session: argue for a view, explain one's work, give a short talk, go on with a long story.
 - Must: at least 24 prompts across these kinds, with a choice of subjects to return to for days.
 - Must: a talk can be recorded, marked, and given again.
-- Status: partial
+- Check: stretch_subjects >= 24
+- Status: built
 - Owner: content
 - Needs: P3-16, P4-08
-- Have: app/src/main/assets/languages/ur/topics.txt, app/src/main/assets/languages/ur/teacher.txt
-- Gap: Twelve subjects, none that asks for an argument or a talk.
+- Have: core/src/texts/stretch.txt, core/src/commonMain/kotlin/app/guftagu/Tales.kt#val stretch, core/src/commonTest/kotlin/app/guftagu/StretchTest.kt#eachSubjectHasSomethingNewToSayForDays, ui/src/commonMain/kotlin/app/guftagu/TalesScreen.kt#fun StretchScreen, ui/src/jvmTest/kotlin/app/guftagu/TalesScreensTest.kt#aTalkIsRecordedMarkedAndGivenAgain, web/src/helper.js#async function stretch
 - Source: Phase 5 guide, talking activities
 
 ### P5-09 · The right way of speaking for the moment

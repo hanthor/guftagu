@@ -58,11 +58,11 @@ class TalesScreensTest {
     private fun tap(text: String) { ui.onAllNodes(hasText(text) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle() }
     private fun shows(text: String, part: Boolean = false) = ui.onAllNodesWithText(text, substring = part).fetchSemanticsNodes().isNotEmpty()
     private fun begin(text: String) { ui.onNodeWithTag("tale").performTextInput(text); ui.onNodeWithContentDescription("Add").performSemanticsAction(SemanticsActions.OnClick); ui.waitForIdle() }
-    private fun helper() { tap("Your helper tells it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording") }
+    private fun helper() { tap("Your guide tells it"); tap("Start recording"); tap("Stop recording"); tap("Keep this recording") }
     private val one get() = store.tales.values.single()
 
     @Test fun aLongStoryGoesOnFromWhereItStopped() {
-        open(); tap("A long story, in parts"); begin("My grandmother"); assertFalse(shows("Your helper tells it"), "first the learner tells it")
+        open(); tap("A long story, in parts"); begin("My grandmother"); assertFalse(shows("Your guide tells it"), "first the learner tells it")
         tap("Tell it"); ui.onNodeWithTag("note").performTextInput("she sells the house"); tap("I've told it"); assertEquals("she sells the house", one.part.note)
         assertFalse(shows("Tell the next part")); helper(); assertEquals(lib.all.single().id, one.part.story); assertEquals("My grandmother", lib.all.single().title)
         tap("Clear it up"); tap("It's all clear now"); assertTrue("clip:${lib.all.single().id}" in store.finished, "on the listening shelf")
@@ -83,8 +83,21 @@ class TalesScreensTest {
     }
 
     @Test fun whatPeopleTalkAboutIsComeBackTo() {
-        open(Tape(false)); tap("What everyone is talking about"); tap("Rising prices"); tap("Tell it"); tap("We've talked it over"); tap("Your helper tells it"); tap("Go on without a recording")
+        open(Tape(false)); tap("What everyone is talking about"); tap("Rising prices"); tap("Tell it"); tap("We've talked it over"); tap("Your guide tells it"); tap("Go on without a recording")
         assertTrue(one.part.clear); tap("What's new about it?"); assertTrue(shows("what's new since last time?", part = true))
+    }
+
+    @Test fun aViewIsArguedForDays() {
+        open(); assertFalse(shows("Argue for a view"), "it has a page of its own"); go(Tales.STRETCH_PAGE); listOf("Argue for a view", "Explain what you do", "Give a short talk", "A long story, in parts").forEach { assertTrue(shows(it), it) }
+        tap("Argue for a view"); tap("Exams"); tap("Tell it"); assertTrue(shows("What is your view, and why?", part = true)); assertTrue(shows("Speak for the other side", part = true)); assertTrue(shows("I believe that", part = true) || shows("mera maanna hai ki") || shows("میرا ماننا ہے کہ"))
+        tap("We've talked it over"); assertFalse(shows("Go on with the next question")); tap("Go on without a recording"); tap("Go on with the next question"); assertEquals(2, one.parts.size); assertTrue(shows("who has learnt what?", part = true))
+        go("${Tales.ONE}:${one.id}"); assertTrue(shows("Day 1")); assertTrue(shows("Day 2")); go(Tales.STRETCH_PAGE); assertTrue(shows("Subjects so far: 1")); go(Tales.PAGE); assertFalse(shows("Exams"))
+    }
+
+    @Test fun aTalkIsRecordedMarkedAndGivenAgain() {
+        open(); go(Tales.STRETCH_PAGE); tap("Give a short talk"); tap("Saving water"); tap("Tell it"); tap("Record myself talking"); assertTrue(shows("up to fifteen", part = true)); assertTrue(shows("Start talking"))
+        store.tell(Telling(1, store.day(), 400f, round = Tales.round(one))); go("${Tales.ONE}:${one.id}"); tap("Listen to yourself and mark it · 6:40"); assertTrue(shows("Listen back")); assertTrue(shows("Saving water", part = true))
+        go("${Tales.ONE}:${one.id}"); tap("Give it again"); assertTrue(shows("Last time you talked for 6:40", part = true)); assertTrue(shows("Start talking"))
     }
 
     @Test fun aStoryHeardInTheAppIsOfferedToTellBack() {

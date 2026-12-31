@@ -8,11 +8,11 @@ enum class EventArea(val wire: String, val label: String) {
 
 /** What is done with one everyday event, always in this order. */
 enum class EventStep(val label: String, val sub: String) {
-    LIST("List the steps", "Your helper tells how it goes, in a few plain steps."),
+    LIST("List the steps", "Your guide tells how it goes, in a few plain steps."),
     EXPAND("Fill in the gaps", "Find together what happens in between, until it's all there."),
-    RECORD("Record it", "Your helper tells the whole of it."),
+    RECORD("Record it", "Your guide tells the whole of it."),
     CLEAR("Clear it up", "Listen a piece at a time, and ask about what you don't follow."),
-    WORDS("Keep the new words", "Your helper explains each new word in an easy sentence."),
+    WORDS("Keep the new words", "Your guide explains each new word in an easy sentence."),
     TELL("Tell it back", "Now you tell how it goes.")
 }
 

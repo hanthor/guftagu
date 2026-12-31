@@ -39,7 +39,7 @@ test('things are put where the voice says, and stay there until they are moved',
 
 test('a helper reads the words, sees how it should be, and says how it went', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
-  await p.goto(U + '/put/room'); await p.getByRole('button', { name: 'With a helper' }).click()
+  await p.goto(U + '/put/room'); await p.getByRole('button', { name: 'With a guide' }).click()
   await p.getByText(/^A table, a chair, a box/).waitFor(); await p.getByText('गेंद मेज़ पर है।').waitFor()
   for (let n = 0; n < 2; n++) await p.getByRole('button', { name: 'Next', exact: true }).click()
   await p.getByText('Say this. They point to the place.').waitFor(); assert.equal(await p.locator('.spot').count(), 1); await p.shot('put-helper')

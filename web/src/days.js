@@ -37,7 +37,7 @@ export default function days(kit) {
       const s = run.step(); if (!s) return end()
       const mute = !guide && !voice.can(), l = script()
       page({ ...top, progress: 100 * run.progress() },
-        h('div', { class: 'row' }, chip(tr('Solo'), !guide, () => { guide = false; show() }), chip(tr('With a helper'), guide, () => { guide = true; voice.stop(); show() })),
+        h('div', { class: 'row' }, chip(tr('Solo'), !guide, () => { guide = false; show() }), chip(tr('With a guide'), guide, () => { guide = true; voice.stop(); show() })),
         h('h2', {}, tr(s.naming ? 'Listen, then tap this one' : 'Which one is it?')),
         guide && h('div', { class: 'panel' }, quiet('Say this aloud, then let them tap it.'), h('p', { class: 't big', lang: l, dir: l === 'ur' ? 'rtl' : 'ltr' }, s.say[l])),
         mute ? scripts(s.say, english()) : button(tr('Listen'), () => say('when', [s.say]), 'tonal', 'play'),
@@ -69,7 +69,7 @@ export default function days(kit) {
     const now = () => play().whenToday(minute, outside, listenOnly), hidden = () => byEar && !reveal && voice.can()
     function draw() { const t = now()
       page({ ...top, bottom: button(tr('Next'), () => { time(); kit.leave(null); done() }, 'main') },
-        h('section', { class: 'panel soft' }, h('h3', {}, tr('For the helper')), !hidden() && scripts(t.guide, english()), h('div', { class: 'row' }, button(tr('Hear it again'), () => speakLine(now().guide), 'tonal', 'play'),
+        h('section', { class: 'panel soft' }, h('h3', {}, tr('For the guide')), !hidden() && scripts(t.guide, english()), h('div', { class: 'row' }, button(tr('Hear it again'), () => speakLine(now().guide), 'tonal', 'play'),
           byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; draw() }, 'plain'))),
         !hidden() && h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(t.learner, english()), words ? t.facts.map(l => scripts(l, english())) : button(tr('Show the words'), () => { words = true; draw() }, 'plain')),
         pointing(t, outside, id => { const from = id || outside; outside = id; back(from, draw); if (id && byEar) speakLine(now().facts.at(-1)) }))

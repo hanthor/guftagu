@@ -100,7 +100,7 @@ class CurriculumScreensTest {
         show(); tap("Where you are"); tap("See the activities")
         val road = Road.of(1, Tally(content, emptyList(), store)); val names = road.map { it.step.title }
         val at = names.map { n -> onAllNodes(hasText(n) and hasClickAction()).onFirst().fetchSemanticsNode().positionInRoot.y }
-        assertEquals(at.sorted(), at); assertTrue(has("Finished: 3 of 12")); assertTrue(has("With a helper")); assertFalse(has("Take the short check"))
+        assertEquals(at.sorted(), at); assertTrue(has("Finished: 3 of 12")); assertTrue(has("With a guide")); assertFalse(has("Take the short check"))
         onNode(hasText("Next") and hasText("Hear it and do it")).assertExists()
         // An earlier or a later level is a tap away, and so is what is in it.
         tap("Level 2"); assertTrue(has("Old tales")); assertFalse(has("Next")); tap("Old tales"); assertTrue(has(content.fables[0].title)); back(); assertTrue(has("Role-plays for two"))
@@ -122,7 +122,7 @@ class CurriculumScreensTest {
     @Test fun `whoever has no helper finds what stands in for one, and the way back`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
         show(); tap("Where you are"); tap("See the activities"); assertFalse(has("Learning on your own"))
-        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a helper")); tap("See the activities"); assertTrue(has("First words, one at a time"))
+        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a guide")); tap("See the activities"); assertTrue(has("First words, one at a time"))
     }
 
     @Test fun `the end of a level offers the check and forces nothing`() = runComposeUiTest {
@@ -130,9 +130,9 @@ class CurriculumScreensTest {
         // The last level has no check, and the fifth has one only for whoever is in it.
         (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work").forEach(store::finish)
         show(); tap("Where you are"); tap("See the activities"); assertTrue(has("You've done what's here to do alone.")); assertFalse(has("Take the short check"))
-        store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } }.forEach(store::finish)
-        store.finish(YesNo.KEY); store.finish(Refresh.KEY); store.finish(Sayable.PAGE); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
-        store.days[store.day() - 1] = DayLog(done = setOf(YesNo.KEY, Refresh.KEY, Sayable.PAGE)); store.days[store.day() - 2] = DayLog(done = setOf(Sayable.PAGE)); waitForIdle()
+        store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } + When.SETS.map { it.key } }.forEach(store::finish)
+        listOf(YesNo.KEY, Refresh.KEY, Questions.KEY, Questions.GAME, Sayable.PAGE).forEach(store::finish); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
+        store.days[store.day() - 1] = DayLog(done = setOf(YesNo.KEY, Refresh.KEY, Questions.KEY, Questions.GAME, Sayable.PAGE)); store.days[store.day() - 2] = DayLog(done = setOf(Sayable.PAGE)); waitForIdle()
         assertTrue(has("You've done what's here to do alone.")); assertTrue(has("Take the short check"))
         tap("Stay here a bit longer"); assertFalse(has("Take the short check")); assertEquals(1, store.settings.effectivePhase); assertTrue(has("First words, one at a time"))
         back(); back(); back(); tab("Today"); assertFalse(has("You're ready for Level 2"))

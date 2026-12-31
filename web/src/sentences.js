@@ -44,7 +44,7 @@ export default function pages(kit, bits) {
         : [say(s.how), quiet("Listen together. If you're alone, stop where you'd say it another way now.")], player.failed() && h('p', { class: 'quiet', role: 'alert' }, tr("This recording didn't play.")))
       put(foot, !s.over ? button(s.far ? tr('Go on listening') : tr('Listen from the start'), goOn, 'main', 'play') : s.ready ? link(tr('Tell it again'), `/tell?again=${id}`, 'main', 'mic') : link(tr('Finish'), back, 'main'))
       put(below, s.often.length > 0 && [h('h2', {}, tr('This keeps coming up')), list(s.often.map(o => entry(`/forms?n=${o.id}`, o.gist, tr('%d times so far. Hear how people use it.', o.times))))], s.said.length > 0 && h('h2', {}, tr('Said another way')), s.said.map(x => pair(s, x)),
-        quiet('What your helper records stays in this browser, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private.'))
+        quiet('What your guide records stays in this browser, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private.'))
     }
     /** How a speaker says it, to hear and to read. */
     const theirs = x => [sounds.get(x.n) && h('div', { class: 'play', role: 'group', 'aria-label': tr('Hear how they say it') }, quiet('Hear how they say it'), play(sounds.get(x.n), signal, { seconds: x.sound?.seconds })), x.theirs && written(x.theirs)]
@@ -75,7 +75,7 @@ export default function pages(kit, bits) {
       }
       function show() {
         const sound = take?.blob ?? had(); look()
-        put(voice, rec ? [h('p', { role: 'status' }, tr('Recording…')), count] : [h('div', { class: 'row' }, part(x.from, x.to, tr('Hear what I said')), button(sound ? tr('Record it again') : tr('Record your helper'), record, 'edge', 'mic')), sound && h('div', { class: 'panel' }, h('h3', {}, tr('Hear how they say it')), play(sound, signal, { seconds: take?.seconds ?? x.sound?.seconds }))])
+        put(voice, rec ? [h('p', { role: 'status' }, tr('Recording…')), count] : [h('div', { class: 'row' }, part(x.from, x.to, tr('Hear what I said')), button(sound ? tr('Record it again') : tr('Record your guide'), record, 'edge', 'mic')), sound && h('div', { class: 'panel' }, h('h3', {}, tr('Hear how they say it')), play(sound, signal, { seconds: take?.seconds ?? x.sound?.seconds }))])
         put(foot, rec ? button(tr('Stop recording'), () => rec.stop(), 'main', 'stop') : [keep, button(tr('Cancel'), () => leave(!changing))])
       }
       put(stage, h('h2', {}, tr('How would they say it?')), say(s.say), voice, problem); show()

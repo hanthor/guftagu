@@ -74,7 +74,7 @@ class WhenScreensTest {
     @Test fun clocksAndTheWeatherArePictures() {
         mount(); go("when:halves"); assertTrue(heard.last().ro.contains("saarhe chaar baje hain")); tap("Picture 1"); assertTrue(heard.last().ro.contains("saarhe saat baje hain")); shot("halves")
         go("when:weather"); assertTrue("धूप" in heard.last().hi); tap("Picture 1"); assertTrue("बारिश" in heard.last().hi); shot("weather")
-        tap("With a helper"); assertTrue(shows("Say this aloud, then let them tap it.")); assertTrue(shows("बारिश"))
+        tap("With a guide"); assertTrue(shows("Say this aloud, then let them tap it.")); assertTrue(shows("बारिश"))
         go("when:daytimes"); shot("daytimes")
         go(When.KIND); assertTrue(shows("Half past and quarter to")); shot("list")
         size = 1280 to 800; go("when:dates"); shot("dates-tablet"); go("when:today"); shot("today-tablet")

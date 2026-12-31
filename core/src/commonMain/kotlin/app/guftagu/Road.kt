@@ -90,7 +90,9 @@ object Road {
         RoadItem("P1-18", "Arrange, draw, find what differs", "Three more games in which each of you has half", "si_near_table", "partner", "/partner", 3, helper = true, speaks = true) { of("barrier", BarrierKind.entries.filter { it.scene }.map { it.wire }) },
         RoadItem("P1-19", "Everyday situations", "Four pictures, listened to by ear before seeing the words", "chai", "strips", "/strips", 10) { of("strip:") },
         RoadItem("P1-20", "A busy picture", "A teacher, a friend or a relative beside you, and the app between you", "city", TOGETHER, "/together", 3, helper = true) { of("$TOGETHER:${Busy.KIND}:") },
+        RoadItem("P1-21", "Who, where, when, why?", "Somebody is going somewhere. Hear a question, and tap its answer.", "school", Questions.KEY, "/questions", 2) { days(Questions.KEY) },
         sets("P1-21", "Who, where, when, what?", "Match everyday questions to the right scene", "si_near_table", 1, listOf("question_words")),
+        RoadItem("P1-21", "Now you ask", "Six journeys, and one of them is meant. Ask until you know which.", "on_foot", Questions.GAME, "/youask", 2) { days(Questions.GAME) },
         RoadItem("P1-22", "Days, the clock and the weather", "Hear a day, a time or the weather, and find it on a calendar or a clock.", "clock", When.KIND, "/when", 5) { of("${When.KIND}:") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
 
@@ -120,7 +122,7 @@ object Road {
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
-        RoadItem("P3-16", "Tell it to your helper", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.parts.any { it.told } } },
+        RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 
         // ---- Level 4
@@ -131,7 +133,7 @@ object Road {
         RoadItem("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
         RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
-        RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a helper, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
+        RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -143,6 +145,7 @@ object Road {
         RoadItem("P5-04", "Watch a film together", "Films and serials, one scene at a time", "poetry", Films.PAGE, "/cinema", 4, helper = true) { scenes() },
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
+        RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
 
         // ---- Level 6
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
@@ -152,10 +155,10 @@ object Road {
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02", "P1-24" to "a game of P1-17 so far",
-        "P2-04" to "opens each session with a helper", "P2-11" to "how the next game is chosen", "P2-13" to "the helper's own page",
+        "P2-04" to "opens each session with a guide", "P2-11" to "how the next game is chosen", "P2-13" to "the guide's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-08" to "the subjects of P3-13 so far", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",
     )
 

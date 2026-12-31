@@ -2,7 +2,7 @@
 
 **Where the learner starts:** understands most of what goes on around them. **Where they end:** they don't. Growth carries on for as long as they take part.
 
-There are no set hours. The guide's worry is people who stopped too soon, or who live beside the language and not in it. The app steps back here, and helps when asked.
+There are no set hours. The phase guide's worry is people who stopped too soon, or who live beside the language and not in it. The app steps back here, and helps when asked.
 
 ### P6-01 · Am I still growing?
 - Must: a check every three months: do I follow most of what I hear, and do I hear enough of it?
@@ -24,7 +24,7 @@ Situations rated by how often they come up, how much they matter, and how well o
 - Source: Phase 6 guide, needs
 
 ### P6-03 · A few weeks on one part of life
-The car mechanic, the hairdresser, a wedding speech. Learner first, then helper, then the real thing.
+The car mechanic, the hairdresser, a wedding speech. Learner first, then guide, then the real thing.
 - Must: a plan for one situation: words, the steps of it, a role-play in both parts, going there, talking it over.
 - Must: it uses activities from earlier phases and doesn't repeat them.
 - Status: partial
@@ -63,7 +63,7 @@ The car mechanic, the hairdresser, a wedding speech. Learner first, then helper,
 - Gap: A short list, for one person living abroad.
 - Source: Phase 6 guide, a hundred waking hours
 
-### P6-07 · Becoming someone's helper
+### P6-07 · Becoming someone's guide
 A learner this far on knows what helped.
 - Must: they can lend a hand to a newer learner, and invite speakers to record.
 - Status: missing

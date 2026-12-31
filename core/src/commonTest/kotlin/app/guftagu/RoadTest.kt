@@ -19,7 +19,7 @@ class RoadTest {
         (c.pointing.map { it.key } + c.routines.map { it.key } + c.boards.map { it.key } + When.SETS.map { it.key } + c.structuredInput.map { "si:${it.id}" } + c.watch.map { "watch:${it.video}" } + c.books.map { "book:${it.id}" } + c.phonemes.map { "phonemes:${it.id}" } +
             c.strips.map { "strip:${it.id}" } + c.allStories.map { "story:${it.id}" } + c.dialogues.map { "talk:${it.id}" } + c.silentVideos.map { "silent:${it.id}" } + c.topics.indices.map { "topic:$it" } + c.shows.map { "show:${it.id}" } +
             (c.clips + others).map { "clip:${it.id}" } + listOf("make:ghar:1", "make:ghar:2", "chai:1", "chai:2", "sprint:work") + (0..5).flatMap { listOf("form:$it", "act:$it", "keep:$it", "say:$it") }).forEach(::finish)
-        repeat(3) { day++; listOf(YesNo.KEY, Refresh.KEY, Sayable.PAGE, "tell").forEach(::finish) }
+        repeat(3) { day++; listOf(YesNo.KEY, Refresh.KEY, Questions.KEY, Questions.GAME, Sayable.PAGE, "tell").forEach(::finish) }
         (Life.STORIES.map { it.id } + "").forEachIndexed { i, r -> tell(Telling(i + 1, day, 60f, round = r)) }
     }
 
@@ -69,6 +69,11 @@ class RoadTest {
     @Test fun aFilmCountsByItsScenes() {
         val s = store(5); val film = Films.all.first(); s.finish(film.key(0)); s.finish(film.key(1)); s.finish("${Films.PAGE}:${film.id}")
         assertEquals(2, s.road(5).single { it.step.entry == "P5-04" }.n)
+    }
+
+    @Test fun aLongerTalkCountsAtLevelFiveOnly() {
+        val s = store(5); s.tale(Tales.new(TaleKind.VIEW, "", "zoos", 1L, emptyList())!!.copy(parts = listOf(TalePart(told = true))))
+        assertEquals(1, s.road(5).single { it.step.entry == "P5-08" }.n); assertEquals(0, s.road(3).single { it.step.entry == "P3-16" }.n)
     }
 
     @Test fun theOfferForcesNothing() {
