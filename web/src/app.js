@@ -6,7 +6,7 @@ import * as off from './offline.js'
 import { watch } from './tube.js'
 import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
-const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|tales|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -258,11 +258,13 @@ const PARTS = {
     ['/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')], ['/life', k('Three stories from your life'), k('Tell each one now, and again every three months')], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself')],
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
+    ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
+    ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
     ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')]]],
@@ -593,7 +595,7 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio) }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), load: { interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
@@ -870,6 +872,42 @@ function smallNotes() {
     !all.length && quiet('No notes yet. Each meeting with a helper opens with a question.'),
     all.map(l => { let sure = false
       return h('section', { class: 'panel' }, l.line && scripts(l.line), noted(l), h('button', { type: 'button', class: 'plain', onclick: e => { if (sure) { web.smallForget(l.id); smallNotes() } else { sure = true; e.currentTarget.textContent = tr('Tap again to remove it') } } }, tr('Remove'))) }))
+}
+
+// ---- Meeting people: a few ideas that suit where the learner lives, and whom they've met, kept in this browser alone.
+let ideas = null, ideasAt = 0
+function meeting(asking = false) {
+  const livings = web.livings(), living = livings.find(l => l.on), met = web.met(), wanted = met.find(m => m.next)
+  // Put in order once for each place, so that one just tried stays where it is and none is passed over.
+  if (living && ideas?.for !== living.id) { ideas = { for: living.id, all: web.meetingIdeas() }; ideasAt = 0 }
+  const idea = i => h('section', { class: 'panel' }, web.settings().only ? scripts(i.todo) : h('p', {}, h('b', {}, i.todo.en)), quiet('You could say'), scripts(i.say),
+    h('div', { class: 'row' }, voice.can() && button(tr('Listen'), () => voice.say('meeting', [i.say], { whole: true }), 'tonal', 'play'),
+      i.tried ? link(tr('I met someone this way'), '/met/0', 'edge') : button(tr('I tried this'), () => { web.meetingTried(i.id); i.tried = true; meeting() }, 'edge')), i.tried && quiet("You've tried this"))
+  page({ title: tr('Meet new people'), back: '/practise/speaking' },
+    living && !asking ? [
+      wanted && h('section', { class: 'panel soft' }, h('h3', {}, tr('You wanted to ask next')), h('p', { class: 'quiet', dir: 'auto' }, wanted.who), h('p', { dir: 'auto' }, wanted.next)),
+      web.meetingFew(ideas.all, ideasAt).map(idea),
+      button(tr('Other ideas'), () => { voice.stop(); ideasAt++; meeting() }, 'edge'), button(tr('I live somewhere else'), () => { voice.stop(); meeting(true) }, 'plain'),
+      quiet("Meet somewhere public at first, and tell a friend where you'll be.")]
+      : [h('h2', {}, tr('Where do you live?')), h('div', { class: 'part' }, livings.map(l => button(tr(l.label), () => { web.live(l.id); meeting() }, 'edge'))), quiet('It only decides which ideas you see.')],
+    h('h2', {}, tr("People you've met")),
+    met.map(m => h('section', { class: 'panel' }, h('p', { class: 'quiet' }, m.ago > 0 ? tr('%d days ago', m.ago) : tr('Today')), h('h3', { dir: 'auto' }, m.who), m.note && h('p', { dir: 'auto' }, m.note),
+      m.next && [quiet('To ask next'), h('p', { dir: 'auto' }, m.next)], link(tr('Change it'), '/met/' + m.id, 'edge'))),
+    link(tr('Add someone'), '/met/0', 'edge'), quiet('These notes stay on this device only, and out of every backup.'),
+    card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')))
+}
+/** Who somebody is, and what to ask them next time. [id] is somebody noted before, or 0. */
+function metOne(id) {
+  const old = web.met().find(m => m.id === id); if (id && !old) return lost()
+  const field = (label, hint, rows, most, value) => { const box = h(rows > 1 ? 'textarea' : 'input', { rows: rows > 1 ? rows : null, maxlength: most, dir: 'auto', placeholder: tr(hint) }); box.value = value || ''; return [box, h('label', { class: 'part' }, h('b', {}, tr(label)), box)] }
+  const [who, a] = field(k('Who did you meet?'), k("A name, or how you'll remember them"), 1, 80, old?.who), [note, b] = field(k('What did you learn about them?'), k('A few words'), 2, 500, old?.note),
+    [next, c] = field(k('What will you ask next time?'), k("Something they mentioned and you'd like to hear more of"), 2, 500, old?.next)
+  const save = button(tr('Save it'), () => { if (who.value.trim()) { web.metKeep(id, who.value, note.value, next.value); go('/meeting') } }, 'main')
+  const ready = () => { save.disabled = !who.value.trim() }
+  who.addEventListener('input', ready); ready()
+  let sure = false
+  page({ title: tr('Someone you met'), back: '/meeting', bottom: save }, a, b, c, quiet('These notes stay on this device only, and out of every backup.'),
+    old && h('button', { type: 'button', class: 'plain', onclick: e => { if (sure) { web.metForget(id); go('/meeting') } else { sure = true; e.currentTarget.textContent = tr('Tap again to remove it') } } }, tr('Remove')))
 }
 
 // ---- Nurturer Together mode with By ear (no reading) TTS (#199).
@@ -2513,7 +2551,7 @@ async function interviewDetail(id) {
   },
     h('p', { class: 'quiet' }, g.kindLabel),
     h('section', { class: 'panel soft' }, scripts(g.line, { en: !only }), speak(g.line)),
-    g.area && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: g.lived, onchange: e => web.setLived(g.id, e.target.checked) }), h('span', {}, h('b', {}, tr("I've done this myself")))),
+    g.area && h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: g.lived, onchange: e => web.setLived(g.id, e.target.checked) }), h('span', {}, h('b', {}, tr("I've done this myself")))), g.area && link(tr('Go step by step'), `/events?n=${g.id}`, 'tonal'),
     g.before.length > 0 && [h('h2', {}, tr('Before you begin')), g.before.map(ask)],
     g.asks.length > 0 ? g.asks.map(a => [h('h2', { 'data-ask': a.id }, tr(a.label)), quiet(a.sub), a.lines.map(ask)]) : [h('h2', {}, tr('Questions to ask')), g.questions.map(ask)],
     g.probes.length > 0 && [
@@ -2654,9 +2692,11 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/tell', '/told', '/topics', '/life', '/asking'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
+  else if (p === '/meeting') return meeting()
+  else if (p.startsWith('/met/')) return metOne(+arg)
   else if (p === '/partner') return partner()
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
@@ -2704,7 +2744,7 @@ history.scrollRestoration = 'manual'
 const saved = store.get(SAVED), loaded = (async () => {
   const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
   let full = false
-  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json))
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json)); web.people(store.get(PEOPLE), json => store.set(PEOPLE, json))
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()

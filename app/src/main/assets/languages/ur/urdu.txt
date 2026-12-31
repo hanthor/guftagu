@@ -4458,6 +4458,28 @@ These notes stay on this device only, and out of every backup. | یہ نوٹ ص�
 No notes yet. Each meeting with a helper opens with a question. | ابھی کوئی نوٹ نہیں۔ مددگار کے ساتھ ہر ملاقات ایک سوال سے شروع ہوتی ہے۔ | अभी कोई नोट नहीं। मददगार के साथ हर मुलाक़ात एक सवाल से शुरू होती है।
 Tap again to remove it | ہٹانے کے لیے پھر دبائیے | हटाने के लिए फिर दबाइए
 
+# meeting people beyond the helper
+Meet new people | نئے لوگوں سے ملیے | नए लोगों से मिलिए
+A few ideas at a time, for where you live | جہاں آپ رہتے ہیں، وہاں کے لیے دو چار باتیں | जहाँ आप रहते हैं, वहाँ के लिए दो-चार सुझाव
+People you've met: %d | جن سے آپ ملے: %d | जिनसे आप मिले: %d
+People you've met | جن سے آپ ملے | जिनसे आप मिले
+Where do you live? | آپ کہاں رہتے ہیں؟ | आप कहाँ रहते हैं?
+Where most people speak the language | جہاں زیادہ تر لوگ یہ زبان بولتے ہیں | जहाँ ज़्यादातर लोग यह भाषा बोलते हैं
+Where some people speak the language | جہاں کچھ لوگ یہ زبان بولتے ہیں | जहाँ कुछ लोग यह भाषा बोलते हैं
+Where I know nobody who speaks it | جہاں مجھے کوئی بولنے والا معلوم نہیں | जहाँ मुझे कोई बोलनेवाला मालूम नहीं
+It only decides which ideas you see. | اس سے صرف یہ طے ہوتا ہے کہ آپ کو کون سی تجویزیں دکھائی جائیں۔ | इससे सिर्फ़ यह तय होता है कि आपको कौन से सुझाव दिखाए जाएँ।
+You could say | آپ کہہ سکتے ہیں | आप कह सकते हैं
+I tried this | میں نے یہ کر لیا | मैंने यह कर लिया
+You've tried this | آپ یہ کر چکے ہیں | आप यह कर चुके हैं
+I met someone this way | اس طرح کسی سے ملاقات ہوئی | इस तरह किसी से मुलाक़ात हुई
+Other ideas | دوسری تجویزیں | दूसरे सुझाव
+I live somewhere else | میرا گھر کہیں اور ہے | मेरा घर कहीं और है
+Meet somewhere public at first, and tell a friend where you'll be. | پہلی بار کسی کھلی جگہ ملیے جہاں اور لوگ بھی ہوں، اور کسی دوست کو بتا دیجیے کہ آپ کہاں ہوں گے۔ | पहली बार किसी खुली जगह मिलिए जहाँ और लोग भी हों, और किसी दोस्त को बता दीजिए कि आप कहाँ होंगे।
+Add someone | کسی کا نام لکھیے | किसी का नाम लिखिए
+Someone you met | جن سے ملاقات ہوئی | जिनसे मुलाक़ात हुई
+Who did you meet? | آپ کس سے ملے؟ | आप किससे मिले?
+A name, or how you'll remember them | نام، یا جس سے وہ آپ کو یاد رہیں | नाम, या जिससे वे आपको याद रहें
+
 # a picture story told in the past
 A picture story, told in the past | تصویروں کی کہانی، شروع سے آخر تک | तस्वीरों की कहानी, शुरू से आख़िर तक
 Slowly, picture by picture | آہستہ، ایک ایک تصویر | धीरे-धीरे, एक-एक तस्वीर
@@ -4581,3 +4603,4 @@ Who is telling it? This stays in this browser. | کون سنا رہا ہے؟ ی�
 You told it three times | آپ نے تین بار سنا لیا | आपने तीन बार सुना लिया
 Tell each one now, and again every three months | ہر ایک ابھی سنائیے، اور پھر ہر تین مہینے بعد | हर एक अभी सुनाइए, और फिर हर तीन महीने बाद
 What you told, to hear again | جو آپ نے سنایا، پھر سے سننے کے لیے | जो आपने सुनाया, फिर से सुनने के लिए
+Record a short explanation of each word. | ہر لفظ کی چھوٹی سی وضاحت ریکارڈ کیجیے۔ | हर लफ़्ज़ की छोटी-सी वज़ाहत रिकॉर्ड कीजिए।

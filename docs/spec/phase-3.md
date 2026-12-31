@@ -122,10 +122,11 @@ Twelve steps of difficulty, from wordless books through tales, films and longer 
 ### P3-12 · Friends beyond the helper
 - Must: ideas for meeting people, a few at a time, that suit where the learner lives.
 - Must: a learner can note who they've met and what they'd like to ask next.
-- Status: partial
+- Must: notes about people stay on the device, out of every backup.
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Life.kt#Asking, ui/src/commonMain/kotlin/app/guftagu/LifeScreen.kt
-- Gap: Notes after a talk exist; ideas for meeting people don't.
+- Needs: X-14
+- Have: core/src/commonMain/kotlin/app/guftagu/Meeting.kt#val IDEAS, ui/src/commonMain/kotlin/app/guftagu/MeetingScreen.kt, core/src/commonTest/kotlin/app/guftagu/MeetingTest.kt#aFewIdeasAtATimeForWhereTheyLive, ui/src/jvmTest/kotlin/app/guftagu/MeetingScreensTest.kt#someoneMetIsNotedWithWhatToAskNext, web/test/meeting.test.mjs
 - Source: Phase 3 guide, relationships
 
 ## 3C: beyond simple stories

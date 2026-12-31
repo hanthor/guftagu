@@ -136,6 +136,7 @@ audio { width: 100%; }
 .tape { gap: .5rem; } input[type=range] { width: 100%; min-height: 2rem; margin: 0; accent-color: var(--second); } input[type=file] { max-width: 100%; } label > input[type=file] { display: block; margin-top: .25rem; } .tape button:disabled, .edge:disabled, .tonal:disabled { opacity: .45; cursor: default; }
 /* Nothing is read aloud into somebody's story, and while it's told there is only listening to do. */
 .talking .listen, .talking > .danger, .talking > .play:last-child { display: none; }
+.pick:disabled { opacity: .55; cursor: default; } .pick[aria-current] { border: 2px solid var(--second); } .fit { color: var(--second); font-size: .9375rem; } .row > input[type=text] { flex: 1; min-width: 8rem; width: auto; } .cue { border-radius: 12px; padding: .125rem .75rem; } .cue > b { min-width: 1.5rem; color: var(--quiet); } .cue.now { background: var(--second-soft); color: var(--on-second-soft); } .pieces { display: flex; flex-direction: column; gap: .5rem; }
 .replies > .row { flex-wrap: nowrap; } pre { margin: 0; white-space: pre-wrap; font: inherit; } .panel.soft .tonal { align-self: flex-start; }
 .sketch-canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; border: 2px solid var(--edge); background: var(--card); touch-action: none; display: block; }
 .scene-stage { display: flex; flex-direction: column; gap: .5rem; align-items: center; }

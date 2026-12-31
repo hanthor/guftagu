@@ -1,20 +1,8 @@
 // The learner's own talking, and stories from other people's lives. None of what is recorded may leave the browser.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { IPHONE, LAPTOP, SMALL, person, speaks, latin, begin, large, fits, inSight, U } from './people.mjs'
-
-/** Someone at the right level, whose browser sends nothing. */
-async function talker(t, how = IPHONE) {
-  const p = await person(t, how), sent = []; p.on('request', r => { if (!['GET', 'HEAD'].includes(r.method())) sent.push(`${r.method()} ${r.url()}`) })
-  t.after(() => assert.deepEqual(sent, [])); await speaks(p); await begin(p, /^Comfortable/, [/Hindi letters/]); return p
-}
-const heading = (p, text) => p.locator('h1', { hasText: text }).waitFor()
-/** Talks for a little over a second. */
-async function talks(p, start = 'Start talking') { await p.tap1(start); await p.locator('.clock', { hasText: '0:01' }).waitFor(); await p.tap1("I've finished") }
-/** Plays what is in [box] until it has got somewhere. */
-async function plays(box) { await box.getByRole('button', { name: 'Play', exact: true }).first().click(); await box.locator('time', { hasText: /^0:01/ }).first().waitFor() }
-/** Records somebody for a little over a second. */
-async function records(p, name = 'Start recording') { await p.tap1(name); await p.locator('.clock', { hasText: '0:01' }).waitFor() }
+import { LAPTOP, SMALL, person, speaks, latin, large, fits, inSight, U } from './people.mjs'
+import { talker, heading, talks, plays, records } from './talkers.mjs'
 
 test('someone tells about their day, listens back, mends one thing and tells it again', async t => {
   const p = await talker(t); await p.goto(U + '/practise/speaking'); await p.getByRole('link', { name: /^Tell me about your day/ }).click(); await heading(p, 'Tell me about your day')
