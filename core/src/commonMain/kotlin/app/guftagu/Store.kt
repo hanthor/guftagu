@@ -317,9 +317,27 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         }
         lives[t.id] = on
         // Heard whole and cleared up, they are easy listening from now on.
-        if (t.step == LifeStep.AGAIN) t.recordings.forEach { finish("clip:$it") }
+        if (t.step == LifeStep.AGAIN) {
+            t.recordings.forEach { finish("clip:$it") }
+            // A line counts as heard again only once it was cleared up.
+            lives[t.id] = on.copy(more = on.more.map { if (AskStep.CLEARED in it.did) it.copy(did = it.did + AskStep.HEARD) else it })
+        }
         finish(ASKED)
-        return on
+        return lives.getValue(t.id)
+    }
+    /** Puts the place [at] in [recording] on the list to ask more about. A recording that belongs to no story yet begins one, with no question of ours. */
+    fun askMore(recording: String, at: Float) {
+        val t = lives.values.sortedBy { it.id }.find { recording in it.recordings } ?: LifeTalk((lives.keys.maxOrNull() ?: 0) + 1, today(), "", LifeStep.LISTEN, recording)
+        live(t.markMore(at, from = t.from(recording)))
+    }
+    /** Keeps [recording] as what they told about line [n] of story [id]. */
+    fun answer(id: Int, n: Int, recording: String) { lives[id]?.let { live(it.answered(n, recording)); finish(ASKED) } }
+    /** Line [n] of story [id] has been through [f]. Once heard again it's easy listening. */
+    fun follow(id: Int, n: Int, f: AskStep) {
+        val t = lives[id] ?: return; val m = t.more.find { it.n == n } ?: return
+        live(t.changeMore(m.copy(did = m.did + f)))
+        if (f == AskStep.HEARD && m.story != LifeTalk.ELSEWHERE) finish("clip:${m.story}")
+        finish(ASKED)
     }
     /** Forgets the steps. The recordings stay among the learner's own, and what was noted at the end stays too. */
     fun unlive(id: Int) { if (lives.remove(id) != null) save() }
@@ -659,8 +677,10 @@ private fun json(vararg pairs: Pair<String, Any>) = JsonObject(pairs.associate {
 private fun lines(l: Line) = array(listOf(l.ur, l.hi, l.ro, l.en))
 private fun line(e: JsonElement) = e.jsonArray.map { it.jsonPrimitive.content }.let { Line(it[0], it[1], it[2], it[3]) }
 private fun life(t: LifeTalk) = json("id" to t.id, "day" to t.day, "ask" to t.ask, "step" to t.step.name, "story" to t.story, "far" to t.far, "unclear" to moments(t.unclear), "more" to moments(t.more), "pick" to t.pick, "sum" to t.sum, "talk" to t.talk)
-private fun moments(l: List<Moment>) = JsonArray(l.map { json("n" to it.n, "at" to it.at, "note" to it.note, "done" to it.done, "story" to it.story) })
-private fun JsonObject.moments(key: String) = at(key).jsonArray.map { v -> v.jsonObject.run { Moment(int("n"), at("at").jsonPrimitive.float, at("note").jsonPrimitive.content, flag("done"), at("story").jsonPrimitive.content) } }
+private fun moments(l: List<Moment>) = JsonArray(l.map { m -> JsonObject(json("n" to m.n, "at" to m.at, "note" to m.note, "done" to m.done, "story" to m.story) +
+    (if (m.from.isEmpty()) emptyMap() else json("from" to m.from)) + (if (m.did.isEmpty()) emptyMap() else json("did" to array(m.did.sorted().map { it.name })))) })
+private fun JsonObject.moments(key: String) = at(key).jsonArray.map { v -> v.jsonObject.run { Moment(int("n"), at("at").jsonPrimitive.float, at("note").jsonPrimitive.content, flag("done"), at("story").jsonPrimitive.content,
+    get("from")?.jsonPrimitive?.content ?: "", get("did")?.jsonArray.orEmpty().mapNotNull { d -> AskStep.entries.find { it.name == d.jsonPrimitive.content } }.toSet()) } }
 /** What [Store.finished] calls having asked somebody about their life. */
 const val ASKED = "ask"
 private fun JsonObject.at(key: String) = getValue(key)

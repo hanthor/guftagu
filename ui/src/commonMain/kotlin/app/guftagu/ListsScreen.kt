@@ -35,7 +35,7 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
             Text(tr("Do this next"), style = MaterialTheme.typography.titleMedium)
             Name(env, next)
             Quiet(next.kind.label)
-            Marks(next)
+            Marks(next.marks)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton({ open("${Events.STEP}:${next.id}") }) { Text(tr("All the steps")) }
                 val order = Lists.next(all, "")
@@ -74,7 +74,7 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
                 Column(Modifier.weight(1f)) { Name(env, l) }
                 IconButton({ if (l.begun || l.told) going = l.id else s.unlist(l.id) }) { Icon(Icons.Filled.Close, tr("Remove")) }
             }
-            Marks(l)
+            Marks(l.marks)
             if (l.id == next?.id) Text(tr("This is next"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             else if (!l.told) TextButton({ s.choose(l.id) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Do this next")) }
         } }
@@ -92,10 +92,12 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
 
 @Composable private fun Name(env: Env, l: OnList) = if (Lists.own(l.id)) Written(l.guide.line.en) else Text(env.gist(l.guide.line), style = MaterialTheme.typography.titleMedium)
 
-/** Whether it has been recorded, cleared up and told back, each with a tick or an empty ring. */
+private val OnList.marks get() = listOf("Recorded" to recorded, "Cleared up" to cleared, "Told back" to told)
+
+/** How far something has got, each step with a tick or an empty ring. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable private fun Marks(l: OnList) = FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-    listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).forEach { (label, done) ->
+@Composable internal fun Marks(marks: List<Pair<String, Boolean>>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    marks.forEach { (label, done) ->
         val said = tr(label) + ": " + tr(if (done) "Done" else "Not yet")
         Row(Modifier.clearAndSetSemantics { contentDescription = said }, verticalAlignment = Alignment.CenterVertically) {
             Icon(if (done) Icons.Filled.CheckCircle else Icons.Filled.RadioButtonUnchecked, null, Modifier.size(18.dp), if (done) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline)

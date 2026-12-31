@@ -1788,6 +1788,24 @@ Clear it up together | مل کر سمجھیے | मिलकर समझिए
 Find what to ask more about | دیکھیے کہ اور کیا پوچھنا ہے | देखिए कि और क्या पूछना है
 Record more about one thing | ایک بات پر اور ریکارڈ کیجیے | एक बात पर और रिकॉर्ड कीजिए
 Listen to it all again | سب کچھ پھر سے سنیے | सब कुछ फिर से सुनिए
+Looked over for more | اور باتیں ڈھونڈ لیں | और बातें ढूँढ लीं
+Heard again | پھر سے سن لیا | फिर से सुन लिया
+On your list from this recording: %d | اس ریکارڈنگ سے فہرست میں: %d | इस रिकॉर्डिंग से सूची में: %d
+Something they said at %s | %s پر کہی گئی بات | %s पर कही गई बात
+What to ask more about | جن باتوں پر اور پوچھنا ہے | जिन बातों पर और पूछना है
+Being worked through: %d | ان پر کام جاری ہے: %d | इन पर काम जारी है: %d
+This came from another story | یہ ایک اور کہانی سے نکلی | यह एक और कहानी से निकली
+Ask only about what they brought up | صرف وہی پوچھیے جس کا ذکر انہوں نے کیا | सिर्फ़ वही पूछिए जिसका ज़िक्र उन्होंने किया
+Each story mentions things that open the next one. Take one line at a time. This is your plan for the weeks ahead. | ہر کہانی میں ایسی باتیں آتی ہیں جن سے اگلی کہانی کھلتی ہے۔ ایک وقت میں ایک بات لیجیے۔ آنے والے ہفتوں کے لیے یہی آپ کا منصوبہ ہے۔ | हर कहानी में ऐसी बातें आती हैं जिनसे अगली कहानी खुलती है। एक वक़्त में एक बात लीजिए। आने वाले हफ़्तों के लिए यही आपकी योजना है।
+Nothing here yet. While you listen to somebody's recording, tap “Ask more about this” wherever they mention something you'd like to hear about. | ابھی یہاں کچھ نہیں۔ کسی کی ریکارڈنگ سنتے ہوئے، جہاں وہ کوئی ایسی بات چھیڑیں جس کے بارے میں آپ اور سننا چاہیں، وہاں “اس پر اور پوچھنا ہے” دبائیے۔ | अभी यहाँ कुछ नहीं। किसी की रिकॉर्डिंग सुनते हुए, जहाँ वे कोई ऐसी बात छेड़ें जिसके बारे में आप और सुनना चाहें, वहाँ “इस पर और पूछना है” दबाइए।
+The list stays with your progress on this phone and in your backups. Leave out names and anything private. | یہ فہرست آپ کی باقی پیش رفت کے ساتھ اس فون پر اور آپ کے بیک اپ میں رہتی ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह सूची आपकी बाक़ी प्रगति के साथ इस फ़ोन पर और आपके बैकअप में रहती है। नाम और निजी बातें मत लिखिए।
+From: %s | کہاں سے: %s | कहाँ से: %s
+I've looked all through it | پوری ریکارڈنگ دیکھ لی | पूरी रिकॉर्डिंग देख ली
+I've heard it again | پھر سے سن لیا | फिर से सुन लिया
+Ask about this alone, and then let them talk. | بس اسی کے بارے میں پوچھیے، پھر انہیں بولنے دیجیے۔ | बस इसी के बारे में पूछिए, फिर उन्हें बोलने दीजिए।
+Listen on your own first, and mark each place you didn't follow. Then play them those places, and talk until it's clear. | پہلے اکیلے میں سنیے، اور جو جگہ سمجھ نہ آئے، اس پر نشان لگائیے۔ پھر وہی جگہیں انہیں سنائیے، اور بات کیجیے جب تک سمجھ نہ آ جائے۔ | पहले अकेले में सुनिए, और जो जगह समझ न आए, उस पर निशान लगाइए। फिर वही जगहें उन्हें सुनाइए, और बात कीजिए जब तक समझ न आ जाए।
+What this one opened | اس سے جو باتیں نکلیں | इससे जो बातें निकलीं
+Take it off the list | فہرست سے ہٹا دیجیے | सूची से हटा दीजिए
 Tell them what you understood | انہیں بتائیے کہ آپ کیا سمجھے | उन्हें बताइए कि आप क्या समझे
 Record their answer and get to know it, one step at a time: listen, clear it up, ask for more, and tell it back. | ان کا جواب ریکارڈ کیجیے اور ایک ایک قدم آگے بڑھیے: سنیے، سمجھیے، اور پوچھیے، اور پھر انہیں سنائیے۔ | उनका जवाब रिकॉर्ड कीजिए और एक-एक क़दम आगे बढ़िए: सुनिए, समझिए, और पूछिए, और फिर उन्हें सुनाइए।
 Go step by step | قدم بہ قدم چلیے | क़दम-ब-क़दम चलिए
@@ -4517,3 +4535,19 @@ Listen with someone who speaks the language, stop after each sentence, and hear 
 How your helper says it is kept beside what you said. | مددگار کا انداز آپ کی بات کے ساتھ رکھا ہے۔ | मददगार का अंदाज़ आपकी बात के साथ रखा है।
 Look at it again | پھر سے دیکھیے | फिर से देखिए
 Go through it | ایک ایک جملہ سنیے | एक-एक जुमला सुनिए
+Listen for what came more easily this time. | سنیے کہ اس بار کیا زیادہ آسانی سے آیا۔ | सुनिए कि इस बार क्या ज़्यादा आसानी से आया।
+Place in the recording | ریکارڈنگ میں جگہ | रिकॉर्डिंग में जगह
+The marks and notes go. The recordings stay in the private recording studio. | نشان اور نوٹ مٹ جائیں گے۔ ریکارڈنگ نجی ریکارڈنگ اسٹوڈیو میں رہے گی۔ | निशान और नोट मिट जाएँगे। रिकॉर्डिंग निजी रिकॉर्डिंग स्टूडियो में रहेगी।
+The recording stays in this browser until you delete it. | ریکارڈنگ اسی براؤزر میں رہے گی، جب تک آپ اسے نہ مٹائیں۔ | रिकॉर्डिंग इसी ब्राउज़र में रहेगी, जब तक आप उसे न मिटाएँ।
+The recordings stay in this browser until you delete them. If you change browsers or clear this one, they don't come along. | ریکارڈنگ اسی براؤزر میں رہتی ہیں جب تک آپ نہ مٹائیں۔ براؤزر بدلیں گے یا اس کا ڈیٹا مٹائیں گے تو یہ ساتھ نہیں آئیں گی۔ | रिकॉर्डिंग इसी ब्राउज़र में रहती हैं जब तक आप न मिटाएँ। ब्राउज़र बदलेंगे या इसका डेटा मिटाएँगे तो ये साथ नहीं आएँगी।
+These stay in this page only, and go when you leave. | یہ صرف اسی صفحے میں رہتی ہیں، اور صفحہ چھوڑتے ہی مٹ جاتی ہیں۔ | ये सिर्फ़ इसी पन्ने में रहती हैं, और पन्ना छोड़ते ही मिट जाती हैं।
+They stay in this browser until you delete them, and a backup of your progress doesn't hold them. | یہ اسی براؤزر میں رہتی ہیں جب تک آپ نہ مٹائیں، اور آپ کی پیش رفت کے بیک اپ میں نہیں جاتیں۔ | ये इसी ब्राउज़र में रहती हैं जब तक आप न मिटाएँ, और आपकी तरक़्क़ी के बैकअप में नहीं जातीं।
+This browser couldn't keep the recording. Private windows don't, and there may be no room left. | یہ براؤزر ریکارڈنگ نہیں رکھ پایا۔ پرائیویٹ ونڈو میں ایسا نہیں ہوتا، یا شاید جگہ نہیں بچی۔ | यह ब्राउज़र रिकॉर्डिंग नहीं रख पाया। प्राइवेट विंडो में ऐसा नहीं होता, या शायद जगह नहीं बची।
+This recording didn't play. | یہ ریکارڈنگ نہیں چلی۔ | यह रिकॉर्डिंग नहीं चली।
+This recording isn't in this browser. | یہ ریکارڈنگ اس براؤزر میں نہیں ہے۔ | यह रिकॉर्डिंग इस ब्राउज़र में नहीं है।
+This stays with your progress in this browser and in your backups. Leave out names and anything private. | یہ آپ کی باقی مشق کے ساتھ اسی براؤزر میں اور بیک اپ میں رہتا ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह आपकी बाक़ी मश्क़ के साथ इसी ब्राउज़र में और बैकअप में रहता है। नाम और निजी बातें मत लिखिए।
+What you wrote down here goes for good. | جو آپ نے یہاں لکھا ہے، وہ ہمیشہ کے لیے مٹ جائے گا۔ | जो आपने यहाँ लिखा है, वह हमेशा के लिए मिट जाएगा।
+Who is telling it? This stays in this browser. | کون سنا رہا ہے؟ یہ نام اسی براؤزر میں رہتا ہے۔ | कौन सुना रहा है? यह नाम इसी ब्राउज़र में रहता है।
+You told it three times | آپ نے تین بار سنا لیا | आपने तीन बार सुना लिया
+Tell each one now, and again every three months | ہر ایک ابھی سنائیے، اور پھر ہر تین مہینے بعد | हर एक अभी सुनाइए, और फिर हर तीन महीने बाद
+What you told, to hear again | جو آپ نے سنایا، پھر سے سننے کے لیے | जो आपने सुनाया, फिर से सुनने के लिए

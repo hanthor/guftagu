@@ -60,12 +60,51 @@ class LifeTalkTest {
         val s = store(); assertFalse(s.asked(100)); s.beginLife("life"); assertFalse(s.asked(100), "opening it isn't asking"); s.step(s.lives.getValue(1).recorded("a")); assertTrue(s.asked(100)); assertFalse(s.asked(99))
     }
 
+    /** A line of the list goes through its steps by itself, and what is marked in its recording makes new lines tied to it. */
+    @Test fun aListThatGrows() {
+        val s = store(); s.live(LifeTalk(1, 100, "life", LifeStep.DONE, "a").markMore(5f).markMore(note = "the river"))
+        fun lines() = AskMore.all(s.lives.values, all)
+        fun first() = s.lives.getValue(1).more.first { it.n == 1 }
+        assertEquals(listOf(AskStep.RECORDED, AskStep.RECORDED), lines().map { it.next }); assertFalse(s.asked(100))
+        s.answer(1, 1, "b"); assertTrue(s.asked(100)); assertEquals(AskStep.CLEARED, lines()[0].next); assertEquals("1:1", lines()[0].key, "what was begun comes first")
+        assertEquals(listOf(true, false, false, false, false), AskStep.entries.map { first().state(it, all) })
+        s.askMore("b", 9f); s.askMore("b", 9.5f); val child = s.lives.getValue(1).more.single { it.from == "b" }; assertEquals(9f, child.at, "a double tap marks once")
+        val l = AskMore.find("1:${child.n}", s.lives, all)!!; assertEquals("b", l.from); assertEquals(1, l.parent?.n); assertEquals("a", lines()[0].from); assertEquals(1, AskMore.origin("b", s.lives.values, all)?.moment?.n); assertNull(AskMore.origin("a", s.lives.values, all))
+        s.askMore("a", 9f); assertEquals(4, s.lives.getValue(1).more.size, "the same moment of another recording is another place"); assertEquals(1, s.lives.size)
+        for (f in AskStep.AFTER) { assertEquals(f, first().next(all)); s.follow(1, 1, f) }
+        assertNull(first().next(all)); assertEquals("1:1", lines().last().key, "finished lines come last"); assertTrue("clip:b" in s.finished)
+        assertNull(first().next { false }, "what was done stays done"); assertNull(AskMore.find("1:99", s.lives, all)); assertNull(AskMore.find("", s.lives, all))
+    }
+
+    @Test fun anAnswerRecordedAgain() {
+        val t = LifeTalk(1, 100, "life", LifeStep.DONE, "a", more = listOf(Moment(1, 5f, story = "b", did = setOf(AskStep.CLEARED)), Moment(2, 3f, from = "b"), Moment(3, 4f, story = "c", from = "b"), Moment(4, note = "a well", from = "b")), unclear = listOf(Moment(1, 2f, from = "b"), Moment(2, 2f)))
+        val again = t.answered(1, "d"); assertEquals(Moment(1, 5f, story = "d"), again.more[0]); assertEquals(listOf(Moment(3, story = "c", from = "d"), Moment(4, note = "a well", from = "d")), again.more.drop(1)); assertEquals(listOf(Moment(2, 2f)), again.unclear)
+        assertEquals(t, t.answered(1, "b")); assertEquals(t, t.answered(9, "d")); assertEquals(1, t.leftUnclear, "the lines' own places wait on their own pages")
+        assertEquals(listOf(Moment(2, 2f)), t.dropMore(1).unclear); assertEquals(3, t.dropMore(1).more.size, "the lines it opened stay")
+        assertEquals(AskStep.RECORDED, t.more[0].next { false }, "a backup on another phone has no recordings")
+        // Two kept outside the app don't share their marks.
+        val out = t.answered(2, LifeTalk.ELSEWHERE).answered(4, LifeTalk.ELSEWHERE); assertEquals(2, listOf(2, 4).map { n -> out.more.first { it.n == n }.place }.toSet().size)
+        assertEquals("c", t.recorded("z").more.first { it.n == 3 }.story)
+    }
+
+    @Test fun aRecordingWithNoQuestion() {
+        val s = store(); s.askMore("p", 4f); s.askMore("p", 20f); val t = s.lives.values.single(); assertEquals("", t.ask); assertEquals(LifeStep.LISTEN, t.at(all)); assertEquals(2, t.more("").size); assertEquals("p", t.story)
+    }
+
+    @Test fun theListIsKept() {
+        val s = store(); s.live(LifeTalk(1, 100, "life", LifeStep.AGAIN, "a", more = listOf(Moment(1, 5f, story = "b", did = setOf(AskStep.CLEARED, AskStep.WORDS)), Moment(2, 3f, story = "c", from = "b"))))
+        assertEquals(s.lives.toMap(), Store(s.export(), { 100L }) {}.lives.toMap())
+        val on = s.step(s.lives.getValue(1)); assertEquals(on, s.lives[1]); assertTrue(AskStep.HEARD in on.more[0].did); assertTrue(on.more[1].did.isEmpty(), "not cleared up yet, so there is more to hear")
+        // From before the list had states.
+        assertFalse("\"did\"" in store().also { it.live(LifeTalk(1, 100, "life", more = listOf(Moment(1, 5f)))) }.export())
+    }
+
     @Test fun phrasesInBothScripts() {
-        val words = Words(testFiles.getValue("urdu.txt")); LifeStep.entries.forEach { st -> assertNotNull(words.find(st.title, false), st.title); assertNotNull(words.find(st.title, true), st.title) }
+        val words = Words(testFiles.getValue("urdu.txt")); (LifeStep.entries.map { it.title } + AskStep.entries.map { it.title }).forEach { st -> assertNotNull(words.find(st, false), st); assertNotNull(words.find(st, true), st) }
         val lines = Asking.HEARING + Asking.CLEARING + Asking.MENTIONED + Asking.UNDERSTOOD + Asking.MAY_I + Asking.SEND_ME; assertTrue(Asking.HEARING.size >= 5)
         for (l in lines) for (f in listOf(true, false)) l.forSpeaker(f).let { listOf(it.ur, it.hi, it.ro, it.en).forEach { x -> assertTrue(x.isNotBlank() && '{' !in x, x) }
             assertTrue(it.ur.none { c -> c in 'a'..'z' || c in '\u0900'..'\u097F' }, it.ur); assertTrue(it.hi.none { c -> c in 'a'..'z' || c in '\u0600'..'\u06FF' }, it.hi); assertTrue(it.ro.none { c -> c > '\u007F' }, it.ro) }
     }
 
-    @Test fun neverSentAsFeedback() = assertNull(FeedbackNote.targetForRoute("lifetalk:1"))
+    @Test fun neverSentAsFeedback() = listOf("lifetalk:1", AskMore.PAGE, "${AskMore.ONE}:1:1").forEach { assertNull(FeedbackNote.targetForRoute(it), it) }
 }
