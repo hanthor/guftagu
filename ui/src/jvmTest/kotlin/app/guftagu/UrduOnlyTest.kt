@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, "roles", Bingo.KEY, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Tales.PAGE, "roles", Bingo.KEY, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
@@ -274,6 +274,22 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             for (st in EventStep.entries.filter { it >= k.first }) { store.event(i.id) { EventRun(cues = listOf("ایک", "دو", "تین"), story = "private_1", done = st.ordinal) }; go("${Events.STEP}:${i.id}:${st.ordinal}"); look("${k.wire} $st") }
         }
         store.list(Lists.idea(content.rolePlays[0], 2L)); go("${Events.STEP}:play-${content.rolePlays[0].id}"); look("a role-play on the list"); go(Lists.PAGE); press(Lists.PAGE)
+    }
+
+    @Test fun `what is told to a helper`() = walk {
+        welcomed(); voice = true; store.finish("story:${content.allStories[0].id}")
+        for (k in TaleKind.entries) {
+            go("${Tales.PAGE}:${k.wire}"); look("tell ${k.wire}")
+            val t = Tales.new(k, "", Tales.IDEAS.getValue(k).firstOrNull()?.first ?: "story:${content.allStories[0].id}", 1L, store.tales.values)!!
+            for (st in TaleStep.entries.map { it.ordinal } + TaleStep.entries.size) for (n in 1..if (k.more) 2 else 1) {
+                val part = TalePart(st > 0, "گھر", if (st > 1) "private_1" else "", st > 2, 1)
+                store.tale(t.copy(parts = List(n - 1) { TalePart(true, "گھر", "private_1", true, 1) } + part)); go("${Tales.ONE}:${t.id}"); look("${k.wire} $n $st")
+                if (st < TaleStep.entries.size) { go("${Tales.ONE}:${t.id}:$st"); look("${k.wire} $n step $st") }
+            }
+            if (k.more) { store.tale(store.tales.getValue(t.id).copy(over = true)); go("${Tales.ONE}:${t.id}"); look("${k.wire} over") }
+            go("${Tales.ONE}:${t.id}:${Tales.SELF}"); look("${k.wire} on one's own")
+        }
+        go(Tales.PAGE); press(Tales.PAGE)
     }
 
     /** As after a backup, or a choice made before No English was turned on. */

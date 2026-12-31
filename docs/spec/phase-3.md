@@ -163,10 +163,9 @@ A helper tells an old story again, this time to another speaker. It's faster and
 - Must: telling a story back, stories from life, what I did at the weekend, a long story told in parts, and what everyone is talking about.
 - Must: each ends with the helper's own telling, recorded.
 - Must: a long story remembers where it had got to.
-- Status: partial
+- Status: built
 - Owner: code
-- Have: ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt, core/src/commonMain/kotlin/app/guftagu/Rounds.kt
-- Gap: A learner can record a telling alone; no story in parts, and no retelling by the helper.
+- Have: core/src/commonMain/kotlin/app/guftagu/Tales.kt#enum class TaleKind, ui/src/commonMain/kotlin/app/guftagu/TalesScreen.kt#Where you had got to, core/src/commonTest/kotlin/app/guftagu/TalesTest.kt#aLongStoryRemembersWhereItHadGotTo, core/src/commonTest/kotlin/app/guftagu/TalesTest.kt#eachEndsWithTheHelpersOwnTelling, ui/src/jvmTest/kotlin/app/guftagu/TalesScreensTest.kt, ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt
 - Source: Phase 3 guide, 3C, getting to talk
 
 ### P3-17 · Beginning to read
