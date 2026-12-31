@@ -161,6 +161,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     NewWords.PAGE -> NewWordsScreen(env, arg)
+                    Retellings.PAGE -> RetoldScreen(env, arg, go)
+                    Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
