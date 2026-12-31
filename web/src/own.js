@@ -2,6 +2,7 @@
 // The rules are the app's (WebOwn in the core). The sound stays in this browser (tape.js, studio.js).
 import { h, icon } from './dom.js'
 import * as tape from './tape.js'
+import helper from './helper.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js). */
 export default function pages(kit) {
@@ -24,7 +25,14 @@ export default function pages(kit) {
   async function pass(text) { try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); said(tr('Copied.')) } } catch { /* They changed their mind. */ } }
 
   // ---- Telling something, and listening back.
-  function tell() {
+  /** Has here the texts that what was told is about: an everyday event, or something told to a helper. */
+  async function texts(more = '') {
+    const all = [more, ...own().rounds()], { load } = kit, need = [all.some(r => r.startsWith('event-')) && [load.interviews, load.roles], all.some(r => r.startsWith('tale-')) && [load.stories, load.bridge, load.tales]].flat().filter(Boolean)
+    await Promise.all(need.map(f => f())).catch(() => {})
+  }
+  const talking = on => document.querySelector('main')?.classList.toggle('talking', on)
+  async function tell() {
+    const mine = location.href; await texts(at().get('q') || ''); if (mine !== location.href) return
     const q = at(), a = own().ask(q.get('q') || '', +q.get('again') || 0); if (!a) return lost()
     const signal = kit.signal(), [time] = timed(), count = h('p', { class: 'clock', role: 'timer' }, '0:00'), problem = h('p', { class: 'hide', role: 'alert' }); let rec = null, busy = false
     const main = button(tr('Start talking'), () => rec ? rec.stop() : start(), 'main', 'mic')
@@ -32,15 +40,15 @@ export default function pages(kit) {
     async function start() {
       if (busy) return; busy = true; hush(); tape.hush(); problem.classList.add('hide')
       try { rec = await tape.record({ signal, most: a.most, tick: s => { count.textContent = tape.clock(s) } }) } catch { busy = false; return wrong(FAILED) }
-      busy = false; main.replaceChildren(icon('stop'), tr("I've finished")); page_().classList.add('talking')
+      busy = false; main.replaceChildren(icon('stop'), tr("I've finished")); talking(true)
       const take = await rec.take; rec = null; if (signal.aborted) return
-      page_().classList.remove('talking'); main.replaceChildren(icon('mic'), tr('Start talking')); count.textContent = '0:00'
+      talking(false); main.replaceChildren(icon('mic'), tr('Start talking')); count.textContent = '0:00'
       if (!take) return wrong(NOTHING)
       try { await tape.keep(own().nextFile(), take, kit.today()) } catch { return wrong(FULL) }
       if (!signal.aborted) go(`/told?n=${own().told(take.seconds, a.round, a.topic, a.first)}`, true)
     }
     kit.leave(time)
-    page({ title: a.title, back: a.life ? '/life' : a.round ? '/topics' : '/', bottom: main },
+    page({ title: a.title, back: a.life ? '/life' : a.round.startsWith('event-') ? `/events?n=${a.round.slice(6)}` : a.round.startsWith('tale-') ? `/tales?n=${a.round.split('-')[1]}` : a.round ? '/topics' : '/', bottom: main },
       h('div', { class: 'look part' }, h('div', { class: 'panel soft' }, scripts(a.line, { big: true }), speak(a.line)), count, problem),
       a.last ? quiet('Last time you talked for %s. Tell it again, as if to someone new.', a.last) : quiet("A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on."),
       a.fixes.length > 0 && h('div', { class: 'panel soft' }, h('h3', {}, tr('This time, say it like this')), a.fixes.map(written)),
@@ -48,10 +56,10 @@ export default function pages(kit) {
       h('h3', {}, tr('Useful along the way')), chips(a.helpers),
       quiet('The recording stays in this browser until you delete it.'))
   }
-  const page_ = () => document.querySelector('main')
 
   /** Everything told so far. */
   async function told() {
+    const mine = location.href; await texts(); if (mine !== location.href) return
     const n = +at().get('n'); if (n) return hear(n)
     const all = own().tellings(); tape.tidy(all)
     page({ title: tr('Recordings of you'), back: '/recordings' }, all.length ? quiet("They stay in this browser until you delete them, and a backup of your progress doesn't hold them.") : quiet('Nothing here yet.'),
@@ -127,7 +135,7 @@ export default function pages(kit) {
       const main = button(tr('Start round %d', round + 1), async () => {
         if (rec) return rec.stop(); if (busy) return; busy = true; hush(); tape.hush(); problem.classList.add('hide')
         try { rec = await tape.record({ signal, most: most(), tick: show }) } catch { busy = false; problem.textContent = tr(FAILED); return problem.classList.remove('hide') }
-        main.replaceChildren(icon('stop'), tr("I've finished")); page_().classList.add('talking'); against.replaceChildren()
+        main.replaceChildren(icon('stop'), tr("I've finished")); talking(true); against.replaceChildren()
         const take = await rec.take; if (signal.aborted) return
         // With nothing to hear there is nothing to mend.
         takes[round] = take; mending = round === 0 && !!take; round++; to(draw)
@@ -216,9 +224,9 @@ export default function pages(kit) {
         async function start() {
           if (busy) return; busy = true; hush(); tape.hush(); const count = h('p', { class: 'clock', role: 'timer' }, '0:00'); let rec
           try { rec = await tape.record({ signal, tick: t => { count.textContent = tape.clock(t) } }) } catch { busy = false; return wrong(FAILED) }
-          page_().classList.add('talking'); main.disabled = true; later.classList.add('hide'); box.replaceChildren(h('p', { role: 'status' }, tr('Recording…')), count, button(tr('Stop recording'), rec.stop, 'main', 'stop')); box.scrollIntoView({ block: 'nearest' })
+          talking(true); main.disabled = true; later.classList.add('hide'); box.replaceChildren(h('p', { role: 'status' }, tr('Recording…')), count, button(tr('Stop recording'), rec.stop, 'main', 'stop')); box.scrollIntoView({ block: 'nearest' })
           // Somebody's story is kept even if the page is left before Stop.
-          const take = await rec.take; if (take) await save(take.blob, take.seconds); else if (!signal.aborted) { busy = false; page_().classList.remove('talking'); idle(); wrong(NOTHING) }
+          const take = await rec.take; if (take) await save(take.blob, take.seconds); else if (!signal.aborted) { busy = false; talking(false); idle(); wrong(NOTHING) }
         }
         function idle() {
           const free = next().free
@@ -260,5 +268,5 @@ export default function pages(kit) {
     }
     draw()
   }
-  return { tell, told, topics, life, asking }
+  return { tell, told, topics, life, asking, ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }
