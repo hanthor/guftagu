@@ -31,6 +31,13 @@ tasks.named<Test>("jvmTest") {
     val properties = rootProject.file("gradle.properties")
     inputs.file(properties)
     systemProperty("properties", properties.path)
+    // RemindersWordsTest reads the reminders page and its Urdu and Hindi.
+    val reminders = file("src/iosMain/kotlin/app/guftagu/RemindersScreen.kt")
+    inputs.file(reminders).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("reminders", reminders.path)
+    val urdu = rootProject.file("app/src/main/assets/languages/ur/urdu.txt")
+    inputs.file(urdu).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("urdu", urdu.path)
     // UiTestsSetupTest reads how Xcode is set up.
     inputs.files("iosApp.xcodeproj/project.pbxproj", "iosApp.xcodeproj/xcshareddata/xcschemes/iosApp.xcscheme", fileTree("iosAppUITests"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
