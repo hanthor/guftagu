@@ -81,9 +81,9 @@ private object LiveCopy {
         val spoken = if (session.ended || liveStep == null) {
             if (session.tale.isEmpty()) Say.THANKS else Say.TOLD
         } else {
-            liveStep.helper
+            session.small?.let { SmallTalk.helper(it.ask, it.again, session.listenOnly) } ?: liveStep.helper
         }
-        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst) {
+        LaunchedEffect(session.sessionId, session.stepIndex, session.ended, lib.profile.audioFirst, session.small) {
             if (env.speaker.available) env.speaker.say(spoken)
         }
     }
@@ -112,6 +112,8 @@ private object LiveCopy {
     }
 
     val pageTitle = if (isNurturer) nSay(LiveCopy.TITLE) else "Two phones"
+    // Whether this meeting has had its small talk; another round doesn't begin it again.
+    var opened by rememberSaveable { mutableStateOf(false) }
 
     // ── Setup state (before SessionStart) ───────────────────────────────────────────
     if (session == null) {
@@ -406,6 +408,20 @@ private object LiveCopy {
                 }
             }
         }
+        return
+    }
+
+    // ── Small talk to open with ─────────────────────────────────────────────────────
+    if (isNurturer) session.small?.let { small ->
+        SmallTalkHelper(env, pageTitle, SmallTalk.helper(small.ask, small.again, session.listenOnly)!!, script, nSay(LiveCopy.END)) { env.endPairedSession(sendEnd = true); env.back() }
+        return
+    }
+    if (!isNurturer && !session.none && !opened && session.stepIndex == 0) {
+        SmallTalkScreen(env, pageTitle, null, listenOnly = session.listenOnly, changed = { ask, again ->
+            val frame = PairProtocol.ControlFrame.SmallAsk(session.sessionId, ask, again)
+            env.liveSession = env.liveSession?.let { PairedSession.apply(it, frame) }
+            transport.sendControl(frame)
+        }) { opened = true }
         return
     }
 

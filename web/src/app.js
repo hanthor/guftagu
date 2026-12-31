@@ -6,7 +6,7 @@ import * as off from './offline.js'
 import { watch } from './tube.js'
 import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
-const SAVED = 'guftagu-progress', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -803,6 +803,64 @@ async function strip(id) {
   leave = time; listen(0)
 }
 
+// ---- Small talk to open a meeting, and the notes from it. They stay in this browser, and in no backup.
+/** A place to draw. Gives the canvas and what to call to undo, clear, and read it as text. */
+function drawingBoard(mod) {
+  const canvas = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' }); let strokes = [], draft = null
+  const paint = () => mod.renderSketchCanvas(canvas, { mode: 'live', strokes }, -1, { draftStroke: draft })
+  const at = e => { const r = canvas.getBoundingClientRect(), part = (v, n) => Math.max(0, Math.min(1, v / Math.max(1, n))); return [part(e.clientX - r.left, r.width), part(e.clientY - r.top, r.height)] }
+  const end = () => { if (draft) strokes = [...strokes, draft]; draft = null; paint() }
+  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture?.(e.pointerId); draft = { color: 0, frame: 0, atMs: 0, points: [at(e)] }; paint() })
+  canvas.addEventListener('pointermove', e => { if (draft) { draft.points.push(at(e)); paint() } })
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); paint()
+  return { canvas, undo() { strokes = strokes.slice(0, -1); paint() }, clear() { strokes = []; paint() }, text: () => strokes.length ? JSON.stringify({ mode: 'live', strokes }) : '' }
+}
+/** What was noted: the words, and the drawing once its code is there. */
+function noted(l) {
+  const box = h('div', { class: 'play' }, l.note && h('p', { dir: 'auto' }, l.note))
+  if (l.sketch) import(A.sketches).then(m => { const c = h('canvas', { class: 'sketch-canvas', width: '640', height: '480' }); m.renderSketchCanvas(c, JSON.parse(l.sketch), -1); box.append(c) }).catch(() => {})
+  return box
+}
+/** Opens a meeting: a new question for both, whose answer is noted, then an older one if one is due. */
+function smallTalk(top, byEar, listenOnly, speakLine, done) {
+  const { ask: first, older } = web.smallTalk(listenOnly)
+  function show(q, again) {
+    let reveal = false, board = null
+    const [time] = timed()
+    const hidden = () => byEar && !reveal && voice.can()
+    const note = h('textarea', { rows: '2', maxlength: '200', dir: 'auto', 'aria-label': tr('What did you learn about them?'), placeholder: tr('A few words') })
+    const keep = () => { const text = note.value.trim(), sketch = board?.text() || ''; if (!again && (text || sketch)) { web.smallUsed(q.id); web.smallKeep(q.id, text, sketch) } }
+    // What was noted stays, though they left without going on.
+    leave = () => { keep(); time() }
+    const next = () => { keep(); time(); if (again) web.smallRecalled(q.id); else web.smallUsed(q.id); leave = null; if (!again && older) show(older, true); else done() }
+    const other = () => { time(); web.smallUsed(q.id); leave = null; show(web.smallTalk(listenOnly).ask, false) }
+    const helper = h('div', { class: 'play' }), learner = h('div', { class: 'play' }), mine = h('div', { class: 'play' })
+    const cues = () => {
+      helper.replaceChildren(...[!hidden() && scripts(q.helper), h('div', { class: 'row' }, button(tr('Hear it again'), () => speakLine(q.helper), 'tonal', 'play'),
+        byEar && voice.can() && button(reveal ? tr('Hide the words') : tr('Show the words'), () => { reveal = !reveal; cues() }, 'plain'))].filter(Boolean))
+      learner.replaceChildren(...(hidden() ? [] : [h('section', { class: 'panel' }, h('h3', {}, tr('For you')), scripts(q.learner))]))
+    }
+    cues()
+    if (again) mine.append(button(tr('Show my note'), () => { const l = web.smallAll().find(x => x.id === q.id); mine.replaceChildren(l ? noted(l) : '') }, 'edge'))
+    const draw = async () => { const mod = await import(A.sketches).catch(() => null); if (mod && !board && note.isConnected) { board = drawingBoard(mod); put() } }
+    // The drawing is a part of the page itself, so that a wide screen has it beside the rest.
+    const put = () => page({ ...top, bottom: again ? button(tr('Next'), next, 'main') : [button(tr('Another question'), other, 'edge'), button(tr('Next'), next, 'main')] },
+      h('section', { class: 'panel soft' }, h('h3', {}, tr('For the helper')), helper), learner,
+      again ? mine : h('section', { class: 'panel' }, h('h3', {}, tr('What did you learn about them?')), note, !board && button(tr('Draw it'), draw, 'edge'), quiet("You'll be asked about it another day. It stays on this device only, and out of every backup.")),
+      board && board.canvas, board && h('div', { class: 'row' }, button(tr('Undo'), board.undo, 'edge'), button(tr('Clear'), board.clear, 'edge')))
+    put()
+    if (byEar) speakLine(q.helper)
+  }
+  show(first, false)
+}
+function smallNotes() {
+  const all = web.smallAll()
+  page({ title: tr("What you've learned about people"), back: '/together' }, quiet('These notes stay on this device only, and out of every backup.'),
+    !all.length && quiet('No notes yet. Each meeting with a helper opens with a question.'),
+    all.map(l => { let sure = false
+      return h('section', { class: 'panel' }, l.line && scripts(l.line), noted(l), h('button', { type: 'button', class: 'plain', onclick: e => { if (sure) { web.smallForget(l.id); smallNotes() } else { sure = true; e.currentTarget.textContent = tr('Tap again to remove it') } } }, tr('Remove'))) }))
+}
+
 // ---- Nurturer Together mode with By ear (no reading) TTS (#199).
 async function together() {
   const mine = here(); await voice.ready(); if (mine !== here()) return
@@ -818,7 +876,9 @@ async function together() {
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: byEar, onchange: e => { byEar = e.target.checked } }), h('span', {}, h('b', {}, tr('By ear (no reading)')), h('br'), h('span', { class: 'quiet' }, tr('Speak every helper prompt aloud and hide the text.')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: none, onchange: e => { none = e.target.checked } }), h('span', {}, h('b', {}, tr('Starting from zero')))),
         h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: listenOnly, onchange: e => { listenOnly = e.target.checked } }), h('span', {}, h('b', {}, tr('Listening-only start'))))),
-      button(tr('Start'), () => run(), 'main', 'play'))
+      web.smallAll().length > 0 && link(tr("What you've learned about people"), '/smalltalk', 'edge'),
+      // Someone who starts from zero has no small talk yet.
+      button(tr('Start'), () => none ? run() : smallTalk(top, byEar, listenOnly, speakLine, run), 'main', 'play'))
   }
   function run() {
     const plan = web.together(none, listenOnly)
@@ -2519,6 +2579,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/together') return together()
+  else if (p === '/smalltalk') return smallNotes()
   else if (p === '/partner') return partner()
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
@@ -2566,7 +2627,7 @@ history.scrollRestoration = 'manual'
 const saved = store.get(SAVED), loaded = (async () => {
   const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
   let full = false
-  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } })
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json))
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()
