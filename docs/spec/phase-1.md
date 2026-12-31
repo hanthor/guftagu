@@ -124,10 +124,9 @@ A true or false sentence about a picture. It is quick, and shows that the whole 
 ### P1-11 · Being polite from the first day
 - Must: hello, goodbye, thanks, sorry and excuse me by ear, matched to who is speaking to whom and when.
 - Must: the choice between the ways of saying "you" is met in situations.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#HELLOS, app/src/main/assets/languages/ur/course.txt
-- Gap: Phrases exist in the first unit; there's no listening game about who says what to whom.
+- Have: app/src/main/assets/languages/ur/structured_input.txt#thanks_sorry, app/src/main/assets/languages/ur/structured_input.txt#which_you, tools/art/polite.py, core/src/commonTest/kotlin/app/guftagu/StructuredInputTest.kt#theWordForYouFitsOnlyOnePicture, core/src/commonMain/kotlin/app/guftagu/Together.kt#HELLOS
 - Source: Phase 1 guide, meetings 1, 3, 4 and 6
 
 ### P1-12 · Ways to keep a conversation going

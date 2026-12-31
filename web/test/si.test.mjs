@@ -10,7 +10,7 @@ test('structured input toggles Solo/Helper, plays audio, hides text until tap, a
   await p.getByRole('link', { name: /Listen and point/ }).click()
   await p.waitForURL('**/si')
   await p.locator('a.card[href^="/si/"]').first().waitFor()
-  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 15, 'fifteen structured input sets listed')
+  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 20, 'twenty structured input sets listed')
   await p.getByRole('link', { name: /Who is doing it\?/ }).click()
   await p.waitForURL('**/si/pronoun_actions')
 

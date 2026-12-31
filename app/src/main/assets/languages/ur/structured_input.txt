@@ -1,3 +1,53 @@
+# hello_namaste | Hello and goodbye, with namaste | Find who says it: the bubble shows who is speaking | polite | 0..2 | 1
+= نمستے، دادی! | नमस्ते, दादी! | namaste, daadi! | Hello, Grandma! | pl_in_dadi | pl_out_dadi,pl_in_friend,pl_out_friend
+= اچھا دادی، پھر ملیں گے۔ | अच्छा दादी, फिर मिलेंगे। | achchha daadi, phir milenge. | Goodbye, Grandma, see you again. | pl_out_dadi | pl_in_dadi,pl_out_friend,pl_in_friend
+= ارے یار، نمستے! کیا حال ہے؟ | अरे यार, नमस्ते! क्या हाल है? | are yaar, namaste! kya haal hai? | Hey, hello, my friend! How are things? | pl_in_friend | pl_out_friend,pl_in_dadi,pl_guest_in
+= اچھا یار، پھر ملیں گے۔ | अच्छा यार, फिर मिलेंगे। | achchha yaar, phir milenge. | Bye, my friend, see you again. | pl_out_friend | pl_in_friend,pl_out_dadi,pl_guest_out
+= نمستے! آئیے، اندر آئیے۔ | नमस्ते! आइए, अंदर आइए। | namaste! aaiye, andar aaiye. | Hello! Come, come in. | pl_guest_in | pl_guest_out,pl_in_dadi,pl_phone
+= نمستے! پھر آئیے گا۔ | नमस्ते! फिर आइएगा। | namaste! phir aaiyega. | Goodbye! Do come again. | pl_guest_out | pl_guest_in,pl_out_friend,pl_night
+= شبھ راتری، بیٹا۔ | शुभ रात्रि, बेटा। | shubh raatri, beta. | Good night, dear. | pl_night | pl_phone,pl_out_dadi,pl_guest_out
+= ہیلو! کون بول رہا ہے؟ | हैलो! कौन बोल रहा है? | hello! kaun bol raha hai? | Hello! Who is speaking? | pl_phone | pl_night,pl_in_friend,pl_guest_in
+
+# hello_salaam | Hello and goodbye, with salaam | Find who says it: the bubble shows who is speaking | polite | 2..4 | 1
+= السلام علیکم، دادی! | अस्सलाम अलैकुम, दादी! | assalaam alaikum, daadi! | Hello, Grandma! | pl_in_dadi | pl_out_dadi,pl_in_friend,pl_out_friend
+= اچھا دادی، خدا حافظ۔ | अच्छा दादी, ख़ुदा हाफ़िज़। | achchha daadi, khuda haafiz. | Goodbye, Grandma. | pl_out_dadi | pl_in_dadi,pl_out_friend,pl_in_friend
+= سلام یار! کیا حال ہے؟ | सलाम यार! क्या हाल है? | salaam yaar! kya haal hai? | Hello, my friend! How are things? | pl_in_friend | pl_out_friend,pl_in_dadi,pl_guest_in
+= اچھا یار، خدا حافظ۔ | अच्छा यार, ख़ुदा हाफ़िज़। | achchha yaar, khuda haafiz. | Bye, my friend. | pl_out_friend | pl_in_friend,pl_out_dadi,pl_guest_out
+= السلام علیکم! آئیے، تشریف لائیے۔ | अस्सलाम अलैकुम! आइए, तशरीफ़ लाइए। | assalaam alaikum! aaiye, tashreef laaiye. | Hello! Come, please come in. | pl_guest_in | pl_guest_out,pl_in_dadi,pl_phone
+= خدا حافظ! پھر آئیے گا۔ | ख़ुदा हाफ़िज़! फिर आइएगा। | khuda haafiz! phir aaiyega. | Goodbye! Do come again. | pl_guest_out | pl_guest_in,pl_out_friend,pl_night
+= شب بخیر، بیٹا۔ | शब बख़ैर, बेटा। | shab bakhair, beta. | Good night, dear. | pl_night | pl_phone,pl_out_dadi,pl_guest_out
+= ہیلو! جی، کون بول رہا ہے؟ | हैलो! जी, कौन बोल रहा है? | hello! ji, kaun bol raha hai? | Hello! Yes, who is speaking? | pl_phone | pl_night,pl_in_friend,pl_guest_in
+
+# thanks_sorry | Thanks, sorry, excuse me | The same moment twice: which of them says it? | polite | 0..4 | 1
+= یہ لیجیے، پانی پیجیے۔ | यह लीजिए, पानी पीजिए। | ye leejiye, paani peejiye. | Here, have some water. | pl_water_give | pl_water_thank,pl_cup_fine,pl_pass_yes
+= شکریہ، بیٹی! | शुक्रिया, बेटी! | shukriya, beti! | Thank you, my dear! | pl_water_thank | pl_water_give,pl_bump_fine,pl_cup_sorry
+= ارے، معاف کیجیے! آپ کو لگی تو نہیں؟ | अरे, माफ़ कीजिए! आपको लगी तो नहीं? | are, maaf keejiye! aapko lagi to nahin? | Oh, I'm sorry! You're not hurt, are you? | pl_bump_sorry | pl_bump_fine,pl_pass_ask,pl_cup_sorry
+= کوئی بات نہیں، بھائی صاحب۔ | कोई बात नहीं, भाई साहब। | koi baat nahin, bhai saahab. | It's all right, sir. | pl_bump_fine | pl_bump_sorry,pl_cup_fine,pl_pass_yes
+= معاف کر دیجیے، دادی! کپ ٹوٹ گیا۔ | माफ़ कर दीजिए, दादी! कप टूट गया। | maaf kar deejiye, daadi! kap toot gaya. | I'm sorry, Grandma! The cup broke. | pl_cup_sorry | pl_cup_fine,pl_bump_sorry,pl_water_thank
+= کوئی بات نہیں، بیٹا۔ | कोई बात नहीं, बेटा। | koi baat nahin, beta. | Never mind, dear. | pl_cup_fine | pl_cup_sorry,pl_bump_fine,pl_water_give
+= معاف کیجیے، ذرا راستہ دیجیے۔ | माफ़ कीजिए, ज़रा रास्ता दीजिए। | maaf keejiye, zara raasta deejiye. | Excuse me, could I get past? | pl_pass_ask | pl_pass_yes,pl_bump_sorry,pl_water_give
+= جی ہاں، آ جائیے۔ | जी हाँ, आ जाइए। | ji haan, aa jaaiye. | Yes, of course, come through. | pl_pass_yes | pl_pass_ask,pl_water_thank,pl_bump_sorry
+
+# which_you | How are you? Three ways to ask | The word for "you" tells you who is being asked | polite | 0..4 | 1
+= آپ کیسے ہیں؟ | आप कैसे हैं? | aap kaise hain? | How are you? (to an older man) | pl_you_old_man | pl_you_old_woman,pl_you_friend_m,pl_you_boy
+= آپ کیسی ہیں؟ | आप कैसी हैं? | aap kaisi hain? | How are you? (to an older woman) | pl_you_old_woman | pl_you_old_man,pl_you_friend_f,pl_you_girl
+= تم کیسے ہو؟ | तुम कैसे हो? | tum kaise ho? | How are you? (to a man who is a friend) | pl_you_friend_m | pl_you_friend_f,pl_you_old_man,pl_you_old_pair
+= تم کیسی ہو؟ | तुम कैसी हो? | tum kaisi ho? | How are you? (to a woman who is a friend) | pl_you_friend_f | pl_you_friend_m,pl_you_old_woman,pl_you_friend_pair
+= تو کیسا ہے؟ | तू कैसा है? | tu kaisa hai? | How are you? (to your own little boy) | pl_you_boy | pl_you_girl,pl_you_old_man,pl_you_old_woman
+= تو کیسی ہے؟ | तू कैसी है? | tu kaisi hai? | How are you? (to your own little girl) | pl_you_girl | pl_you_boy,pl_you_old_woman,pl_you_old_man
+= آپ دونوں کیسے ہیں؟ | आप दोनों कैसे हैं? | aap donon kaise hain? | How are you both? (to two older people) | pl_you_old_pair | pl_you_friend_pair,pl_you_old_man,pl_you_old_woman
+= تم دونوں کیسے ہو؟ | तुम दोनों कैसे हो? | tum donon kaise ho? | How are you both? (to two friends) | pl_you_friend_pair | pl_you_old_pair,pl_you_friend_m,pl_you_friend_f
+
+# polite_offers | Sit down, have some tea | The same offer to somebody older, or to a friend or a child | polite | 0..4 | 1
+= چائے پیجیے۔ | चाय पीजिए। | chaay peejiye. | Have some tea. (to an older man) | pl_tea_old | pl_tea_friend,pl_door_old,pl_seat_old
+= چائے پیو۔ | चाय पियो। | chaay piyo. | Have some tea. (to a friend) | pl_tea_friend | pl_tea_old,pl_door_friend,pl_mango_boy
+= اندر آئیے۔ | अंदर आइए। | andar aaiye. | Come in. (to an older man) | pl_door_old | pl_door_friend,pl_tea_old,pl_mango_old
+= اندر آؤ۔ | अंदर आओ। | andar aao. | Come in. (to a friend) | pl_door_friend | pl_door_old,pl_seat_girl,pl_tea_friend
+= یہاں بیٹھیے۔ | यहाँ बैठिए। | yahaan baithiye. | Sit here. (to an older woman) | pl_seat_old | pl_seat_girl,pl_mango_old,pl_door_old
+= یہاں بیٹھو۔ | यहाँ बैठो। | yahaan baitho. | Sit here. (to a child) | pl_seat_girl | pl_seat_old,pl_door_friend,pl_mango_boy
+= یہ آم لیجیے۔ | यह आम लीजिए। | ye aam leejiye. | Take this mango. (to an older woman) | pl_mango_old | pl_mango_boy,pl_seat_old,pl_tea_old
+= یہ آم لو۔ | यह आम लो। | ye aam lo. | Take this mango. (to a child) | pl_mango_boy | pl_mango_old,pl_seat_girl,pl_tea_friend
+
 # pronoun_actions | Who is doing it? | Hear who is acting and pick the matching scene | pronoun | 0..4 | 1
 = وہ کھا رہا ہے۔ | वह खा रहा है। | vo khaa raha hai. | He is eating. | si_boy_eat | si_girl_eat,si_both_eat,si_boy_drink
 = وہ کھا رہی ہے۔ | वह खा रही है। | vo khaa rahi hai. | She is eating. | si_girl_eat | si_boy_eat,si_both_eat,si_girl_drink
