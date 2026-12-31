@@ -530,7 +530,7 @@ private object LiveCopy {
                 Panel {
                     if (step.picture != null) Banner(env, step.picture!!)
                     else if (step.part == Doing.SEE) NewWordPicture(env, step.pages.single(), session.marks, script, ::mark)
-                    else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], "1")
+                    else if (step.whole) Whole(env, step.pages[0], "1")
                     else step.pages.chunked(2).forEachIndexed { row, two ->
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             two.forEachIndexed { i, p ->
@@ -673,7 +673,7 @@ private object LiveCopy {
                     }
                 } else if (step.part == Doing.SEE) {
                     NewWordPicture(env, step.pages.single(), session.marks, null, ::mark)
-                } else if (step.pages.singleOrNull()?.startsWith("covers/") == true) {
+                } else if (step.whole) {
                     Whole(env, step.pages[0], tr("Picture %d", 1))
                 } else {
                     step.pages.chunked(2).forEachIndexed { row, two ->

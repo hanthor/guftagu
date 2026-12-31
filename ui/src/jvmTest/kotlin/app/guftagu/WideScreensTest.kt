@@ -63,6 +63,21 @@ class WideScreensTest {
         for (route in listOf("talk:${language.content.dialogues[0].id}", "story:${language.content.stories[0].id}", "do:${language.content.routines[0].id}", "role:${language.content.rolePlays[0].id}", Bingo.KEY, "sketch", RECORDINGS, TOGETHER)) { go(route); shot(route.replace(':', '-')) }
     }
 
+    /** A busy picture (P1-20) stays whole and in sight while its questions go by, from "where is…" to "why…", and the next round brings another. */
+    @Test fun aBusyPictureIsTalkedAboutToTheEnd() {
+        fun tap(text: String) { val n = ui.onAllNodes(hasText(text) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+        mount(1280, 800); go(TOGETHER); tap("Some words"); tap("Talk about a busy picture"); shot("busy-start"); tap("Start"); tap("Next") // Past the small talk.
+        val first = Busy.PICTURES[0]
+        for ((n, ask) in first.asks.withIndex()) {
+            val text = at(hasText(ask.hi, substring = true)); val pic = at(picture); assertTrue(text.left >= pic.right, "beside the picture"); assertEquals(4 / 3f, pic.width / pic.height, .02f)
+            if (n == 0) { shot("busy-where"); size = 400 to 860; ui.waitForIdle(); ui.onAllNodes(picture).onFirst().performScrollTo(); shot("busy-phone"); size = 1280 to 800; ui.waitForIdle() }
+            if (n == first.asks.lastIndex) shot("busy-why")
+            tap(if (n < 3) "हाँ, आ गया" else "आगे")
+        }
+        ui.onNodeWithText("Well done, both of you.").assertExists(); assertTrue("$TOGETHER:busy:${first.id}" in store.finished); shot("busy-end")
+        tap("Another round"); ui.onNodeWithText(Busy.PICTURES[1].asks[0].hi, substring = true).assertExists()
+    }
+
     @Test fun uprightAndOnPhonesThereIsOneColumn() {
         mount(800, 1020)
         for ((w, h) in listOf(800 to 1020, 400 to 860, 900 to 420)) {

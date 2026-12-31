@@ -19,7 +19,11 @@ The plan has four stages.
 3. **Retell a story from pictures.**
 4. **Stories from the helper's own life.**
 
-One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name and two to talk about.
+One session now takes in stages 1 and 2: five pictures to point at, four things to do, three of the same pictures to name, and a busy picture with two questions about it.
+
+**A busy picture can also be a session of its own,** for a learner who knows a few words. There are sixteen: a market, a kitchen, a yard, a station, a park, a classroom, a wedding, a clinic, a river, a village, a street in the rain, a roadside café, a fair, rooftops, a house being moved and a street of trades. Each has eight questions. The first three ask where something is, so a finger is answer enough, and the helper taps whether the learner found it. Then come who, what and how many, and the last two ask why. For someone who only listens, the helper answers those themselves.
+
+To change or add one, draw it in [`tools/art/busy/pictures.py`](../tools/art/busy/pictures.py), run `python3 tools/art/busy/draw.py`, and write its questions in [`Busy.kt`](../core/src/commonMain/kotlin/app/guftagu/Busy.kt).
 
 **Stage 3 is a session of its own,** chosen at the start by a learner who knows a few words. It begins with twenty stories of our own, six pictures each and no words, set in places a South Asian speaker knows: a kite in a tree, a cow in the road, a wedding next door. Then come the pictures of six [picture books](comprehensible-input.md), five to seven pictures each, without the books' words:
 
@@ -76,4 +80,4 @@ Only words on the app's [common-word list](../app/src/main/assets/common.txt) ar
 
 ## Still to do
 
-Stage 4; more pictures. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.
+Stage 4. A native speaker should check the Hindi and Urdu lines, and a real pair should try it: so far only automated walk-throughs have.

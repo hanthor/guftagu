@@ -54,6 +54,8 @@ internal object Say {
         "At the end, record a one-minute recap — tell today's words or story in everyday speech.",
     )
 }
+/** Whether its one picture is shown in its own shape, and not cut to a square. */
+internal val TogetherStep.whole get() = pages.singleOrNull()?.let { it.startsWith("covers/") || it.startsWith("${Busy.KIND}/") } == true
 internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi; else -> ro }
 
 /** A session with somebody who speaks the language: the phone lies between the two, and tells each what to do. */
@@ -66,11 +68,12 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     var round by rememberSaveable { mutableIntStateOf(0) }; var taps by rememberSaveable { mutableStateOf("") }; var begun by rememberSaveable { mutableStateOf(false) }; var kept by rememberSaveable { mutableStateOf(false) }
     // Someone who only just began may not know a single word.
     var none by rememberSaveable { mutableStateOf(set.effectivePhase == 1 && TOGETHER !in s.finished) }; var meaning by remember(taps, round) { mutableStateOf(false) }
-    /** The story or strip ("strip:<id>") they build from pictures, or empty for pointing, doing and naming. */
+    /** The story, strip ("strip:<id>") or busy picture ("busy:<id>") they talk about, or empty for pointing, doing and naming. */
     var tale by rememberSaveable { mutableStateOf("") }; var look by remember(taps, round) { mutableStateOf(false) }
+    val isStrip = tale.startsWith("strip:"); val isBusy = tale.startsWith("${Busy.KIND}:")
+    fun busy() = "${Busy.KIND}:" + Busy.next(s.finished)
     // Each meeting opens with small talk, and another round is still the same meeting. Someone who knows nothing yet has the hellos instead.
     var opened by rememberSaveable { mutableStateOf(false) }; val small = !none && !opened
-    val isStrip = tale.startsWith("strip:")
     val stripId = tale.removePrefix("strip:")
     // Flat cache key (no '/') so optional helper audio stays on-device and outside backups.
     val noteKey = if (tale.isNotEmpty()) "together-${tale.replace(':', '-')}" else ""
@@ -93,6 +96,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         when {
             tale.isEmpty() -> Together.plan(about.split(" "), seed, none, listenOnly = set.listenOnly)
             tale.startsWith("strip:") -> Together.situation(tale.removePrefix("strip:"), listenOnly = set.listenOnly)
+            isBusy -> Busy.session(tale.substringAfter(':'), listenOnly = set.listenOnly)
             else -> Together.story(tale)
         }
     }
@@ -102,7 +106,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     CountTime(s, taps.length, 300)
     LaunchedEffect(begun, taps, round, audioFirst, small) {
         if (begun && !small && audioFirst && env.speaker.available) {
-            env.speaker.say(step?.helper ?: if (tale.isEmpty()) Say.THANKS else Say.TOLD)
+            env.speaker.say(step?.helper ?: if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD)
         }
     }
     if (step == null) LaunchedEffect(round) { if (!kept) { kept = true; now.keep(s, env.content.common) } }
@@ -115,7 +119,8 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         if (!none) Panel { Text(tr("What shall we do?"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(tale.isEmpty(), { tale = "" }, { Text(tr("Point, do and name")) })
-                FilterChip(tale.isNotEmpty() && !isStrip, { tale = Together.nextTale(s.finished) }, { Text(tr("Make up a story from pictures")) })
+                FilterChip(isBusy, { tale = busy() }, { Text(tr("Talk about a busy picture")) })
+                FilterChip(tale.isNotEmpty() && !isStrip && !isBusy, { tale = Together.nextTale(s.finished) }, { Text(tr("Make up a story from pictures")) })
                 FilterChip(isStrip, { tale = "strip:" + Together.nextStrip(s.finished) }, { Text(tr("Everyday situations")) })
             } }
         Panel { Text(tr("Your helper reads"), style = MaterialTheme.typography.titleMedium)
@@ -153,9 +158,9 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
     }; return }
     if (small) { SmallTalkScreen(env, "Practise with someone", reads, audioFirst) { opened = true }; return }
 
-    if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
+    if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (isBusy) tale = busy() else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
-        Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty()) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
+        Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
         if (marks.isNotEmpty()) {
             val recorded = NewWords.of(env.privateLibrary.stories, session)
             Panel {
@@ -168,7 +173,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             }
         }
         // The whole story in the past, three times, once it's finished. That is its recap too.
-        val isStory = tale.isNotEmpty() && !isStrip
+        val isStory = tale.isNotEmpty() && !isStrip && !isBusy
         val told = Retellings.of(env.privateLibrary.stories, session)
         if (isStory && (env.storyRecorder.available || told.isNotEmpty())) Panel {
             val pages = remember(tale) { Together.story(tale).pages }
@@ -184,6 +189,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         if (!isStory && wording == 0 && (env.storyRecorder.available || savedRecapId != null)) Panel {
             val recapLabel = when {
                 isStrip -> Together.STRIPS.find { it.id == stripId }?.let { tr(it.title) } ?: tr("Session recap")
+                isBusy -> tr("A busy picture")
                 tale.isNotEmpty() -> env.content.books.find { it.id == tale }?.title
                     ?: env.content.tales.find { it.id == tale }?.title
                     ?: tr("Session recap")
@@ -259,7 +265,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             Text(tr("The picture comes from an old tale. See how it goes."), style = MaterialTheme.typography.bodyLarge)
             Entry(t.title, if (set.showUr) t.ur else null, tr(t.sub), "story:$tale" in s.finished, Pic(env, "story:$tale")) { open("story:$tale") }
             StoryCredit(env, t.credit!!)
-        } ?: run { if (tale.isEmpty()) Quiet("The app remembers which words you knew, and brings the others back.") }
+        } ?: run { if (tale.isEmpty() || isBusy) Quiet("The app remembers which words you knew, and brings the others back.") }
     }; return }
 
     val total = now.done + now.left
@@ -279,7 +285,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         } } } else if (step.picture != null) Banner(env, step.picture!!)
         if (step.part == Doing.RECALL && !look) Unit
         else if (step.part == Doing.SEE) NewWordPicture(env, step.pages.single(), marks, null) { marked = NewWords.write(it) }
-        else if (step.pages.singleOrNull()?.startsWith("covers/") == true) Whole(env, step.pages[0], tr("Picture %d", 1))
+        else if (step.whole) Whole(env, step.pages[0], tr("Picture %d", 1))
         else step.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             two.forEachIndexed { i, p -> Photo(env, p, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), tr("Picture %d", row * 2 + i + 1)) }
             if (two.size == 1 && step.pages.size > 1) Spacer(Modifier.weight(1f)) } }
@@ -294,11 +300,12 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
         }
     }, feedback = activeFeedback) {
         if (wide && (step.among.isNotEmpty() && step.part == Doing.POINT || step.picture != null || step.pages.isNotEmpty() && (step.part != Doing.RECALL || look)))
-            Look(if (step.part == Doing.SEE) .85f else if (step.picture != null && step.part != Doing.POINT || step.among.size > 2) 1.5f else if (step.pages.isEmpty()) 3f else 1f, 8.dp, pictures)
+            Look(if (step.part == Doing.SEE) .85f else if (step.picture != null && step.part != Doing.POINT || step.among.size > 2) 1.5f else if (step.pages.isEmpty()) 3f else if (isBusy || step.whole) 4 / 3f else 1f, 8.dp, pictures)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(Say.HELPER.read(reads), style = MaterialTheme.typography.labelLarge)
             Helper(step.helper, reads, true)
-            if (now.done == 0 || plan.let { p -> taps.dropLast(1).fold(p) { t, c -> t.tap(c == '1') }.step?.part != step.part }) Helper(TIPS.getValue(step.part), reads, false)
+            // Somebody who only listens is told about the picture, so there's nothing to wait for.
+            if (!(isBusy && set.listenOnly && step.part == Doing.TALK) && (now.done == 0 || plan.let { p -> taps.dropLast(1).fold(p) { t, c -> t.tap(c == '1') }.step?.part != step.part })) Helper(TIPS.getValue(step.part), reads, false)
             Hear(env, step.helper, reads)
         }
         Panel {
