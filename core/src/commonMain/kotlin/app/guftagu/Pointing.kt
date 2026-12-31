@@ -52,6 +52,14 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
             else -> q("اچھا، ", "अच्छा, ", "achchha, ", "Okay, ")
         }
     }
+    /** Something to answer with yes or no: "This is a cup.", "Is this a cup?", "Look, this is a cup." What isn't happening is only ever stated, since yes and no are muddling after such a question. */
+    fun claim(turn: Int = 0): Line = when (turn % 3) {
+        1 -> if (!doing) { val hi = if (many) "ये" else "यह"; val ro = if (many) "ye" else "yeh"
+            say("کیا یہ @ #؟", "क्या $hi @ #?", "kya $ro @ #?", (if (manyInEnglish) "Are these " else "Is this ") + line.en + "?")
+        } else if ("नहीं" in line.hi) name(0) else around("کیا @؟", "क्या @?", "kya @?", ASKED.matchEntire(line.en)!!.destructured.let { (who, be, what) -> "$be $who $what?" })
+        2 -> name(1)
+        else -> name(0)
+    }
     private val words by lazy { line.hi.split(' ').toSet() }
     /** Whether one name fits both pictures: a big red ball is a red ball too, so nobody could say which is meant. */
     fun clashes(o: PointItem) = words.containsAll(o.words) || o.words.containsAll(words)
@@ -60,7 +68,11 @@ data class PointItem(val picture: String, val line: Line, val many: Boolean = fa
         val a = Numbers.of(picture); val b = Numbers.of(o.picture)
         return words.count { it in o.words } + if (a == null || b == null) 0 else (if (a / 10 == b / 10) 1 else 0) + if (a % 10 == b % 10) 1 else 0
     }
-    companion object { const val WAYS = 4 }
+    companion object {
+        const val WAYS = 4
+        /** "The boy | is | eating." */
+        private val ASKED = Regex("(the \\w+|they) (is|are) (.+)")
+    }
 }
 
 /** What to do now: tap the picture being [naming] named, or find the one asked for among [board]. */

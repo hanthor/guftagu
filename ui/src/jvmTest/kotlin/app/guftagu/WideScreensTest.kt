@@ -54,6 +54,12 @@ class WideScreensTest {
     private val picture = SemanticsMatcher("a picture") { n -> n.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { it.startsWith("Picture") || it.startsWith("Place 1") } }
     private val pages = listOf("si:who_speaks" to "Tap the picture that matches what you hear", "point:sky" to "Listen, then tap this picture", "put:room" to "Listen, then tap where it is", "book:${language.content.books[0].id}" to "Look at the picture and listen. You needn't know the words yet.", "strip:${language.content.strips[0].id}" to "Look at the picture and listen. You needn't know the words yet.")
 
+    @Test fun yesOrNoHasItsPictureBesideTheSentence() {
+        language.content.pointing.take(3).forEach { store.finish(it.key) }
+        mount(1280, 800); go(YesNo.KEY); val pic = at(picture); assertTrue(at(hasText("Is that true?")).left >= pic.right); shot(YesNo.KEY)
+        size = 360 to 760; ui.waitForIdle(); assertTrue(at(hasText("Is that true?")).top >= at(picture).bottom); shot("${YesNo.KEY}-phone")
+    }
+
     @Test fun onATabletThePictureIsBesideTheRest() {
         mount(1280, 800)
         for ((route, words) in pages) {

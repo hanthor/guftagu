@@ -4601,3 +4601,14 @@ Your helper tells what happened, in a minute. | آپ کے مددگار ایک م
 Tell the whole story in the past | پوری کہانی ایسے سنائیے جیسے ہو چکی ہو | पूरी कहानी ऐसे सुनाइए जैसे हो चुकी हो
 Picture %d of %d | تصویر %d، کل %d میں سے | तस्वीर %d, कुल %d में से
 It is kept with your stories, to hear again. | یہ آپ کی کہانیوں کے ساتھ رہے گی، تاکہ پھر سن سکیں۔ | यह आपकी कहानियों के साथ रहेगी, ताकि फिर सुन सकें।
+Yes or no? | ہاں یا نہیں؟ | हाँ या नहीं?
+Hear a sentence about a picture you know. Is it true? | جانی پہچانی تصویر کے بارے میں ایک جملہ سنیے۔ کیا یہ سچ ہے؟ | जानी-पहचानी तस्वीर के बारे में एक वाक्य सुनिए। क्या यह सच है?
+Some sentences are true and some aren't. Only one thing is ever wrong. | کچھ جملے سچ ہیں، کچھ نہیں۔ غلطی ہمیشہ ایک ہی بات میں ہوتی ہے۔ | कुछ वाक्य सच हैं, कुछ नहीं। ग़लती हमेशा एक ही बात में होती है।
+This is about pictures you already know. Learn a few first. | یہ ان تصویروں کے بارے میں ہے جو آپ پہچانتے ہیں۔ پہلے کچھ تصویریں سیکھ لیجیے۔ | यह उन तस्वीरों के बारे में है जो आप पहचानते हैं। पहले कुछ तस्वीरें सीख लीजिए।
+Is that true? | کیا یہ سچ ہے؟ | क्या यह सच है?
+Yes | ہاں | हाँ
+No | نہیں | नहीं
+Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: | ऐसा नहीं। असल में यूँ है:
+You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
+Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
+Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।

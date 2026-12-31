@@ -114,9 +114,10 @@ I, you, we, they; me, him, her; whose. Learnt from pictures of people doing thin
 A true or false sentence about a picture. It is quick, and shows that the whole sentence was understood.
 - Must: true and false sentences about pictures the learner already knows, alone or with a helper.
 - Must: false sentences differ in one thing only.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-02, P1-03
+- Have: core/src/commonMain/kotlin/app/guftagu/YesNo.kt#class YesNoRun, core/src/commonTest/kotlin/app/guftagu/YesNoTest.kt#falseSentencesDifferInOneThing, ui/src/commonMain/kotlin/app/guftagu/YesNoScreen.kt, web/test/yesno.test.mjs
 - Source: Phase 1 guide, meetings 9 and 10
 
 ### P1-11 · Being polite from the first day

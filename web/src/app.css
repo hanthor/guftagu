@@ -41,6 +41,7 @@ progress { appearance: none; border: 0; background: var(--track); border-radius:
 progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; } progress::-webkit-progress-value { background: var(--second); border-radius: 4px; } progress::-moz-progress-bar { background: var(--second); border-radius: 4px; }
 .bottom { position: sticky; bottom: 0; background: var(--back); border-top: 1px solid var(--line); }
 .bottom > div { max-width: 42rem; margin: 0 auto; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: .25rem; }
+.either { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .quiet { color: var(--quiet); font-size: .9375rem; }
 .mark { display: flex; justify-content: space-between; align-items: center; color: var(--primary); font-weight: 700; font-size: 2rem; line-height: 1.6; } .mark [lang=ur] { font-weight: 400; line-height: 1.9; }
 .home .mark { flex: 1; font-size: 1.5rem; justify-content: flex-start; gap: 1rem; padding-top: .5rem; }

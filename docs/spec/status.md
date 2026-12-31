@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 15 | 5 | 7 |
+| [Phase 1](phase-1.md) | 16 | 5 | 6 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 9 | 6 | 3 |
 | [Phase 4](phase-4.md) | 6 | 4 | 3 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **54** | **36** | **16** |
+| **All** | **55** | **36** | **15** |
 
 ## What can start now
 
@@ -24,9 +24,9 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
 1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 1. [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary)
-1. [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no)
 1. [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh)
 1. [P1-18 Draw it, place it, fix it](phase-1.md#p1-18--draw-it-place-it-fix-it)
+1. [P1-21 Asking questions](phase-1.md#p1-21--asking-questions)
 
 ### Writing and drawing
 
@@ -83,7 +83,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
-| [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
 | [P1-14 A big refresh](phase-1.md#p1-14--a-big-refresh) | missing | code | All of it. |
 | [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) | partial | code | Naming a picture works with a helper; there is no ladder, and no link to words met last time. |
