@@ -87,6 +87,14 @@ class RealTest {
         assertEquals("form-ne", app.store.told.getValue(1).round); assertTrue("form:ne" in app.store.finished); assertTrue("the telling knows its question", has("What did you buy or make lately?")); shot("form-told")
     }
 
+    /** What the learner tried for and missed comes first, with what they wanted to say, until they've been through its lines. */
+    @Test fun whatTheyReachForComesFirst() {
+        fun top(k: String) = ui.onAllNodesWithText(k, substring = true).onFirst().fetchSemanticsNode().positionInRoot.y
+        install(real.forms); app.store.tell(Telling(1, app.store.day(), 60f, fixes = listOf("ghar jaakar soya"))); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines")
+        assertTrue(has("You've been reaching for these")); assertTrue(has("ghar jaakar soya")); assertTrue(top("One thing, then another") < top("The other forms")); assertTrue(top("The other forms") < top("What somebody did")); shot("forms-reached")
+        back(); app.store.finish("form:karke"); tap("Ten real lines"); assertFalse(has("You've been reaching for these")); assertTrue(has("will come first here")); shot("forms-none")
+    }
+
     /** The lines come one after another without a tap. */
     @Test fun theyPlayOn() {
         install(real.forms.filter { it.id == "need" }); open(); tap("Practise"); tap("Speaking"); tap("Ten real lines"); tap("What you should or have to do"); tap("Play them all")

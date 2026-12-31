@@ -65,7 +65,27 @@ private const val SAYING = "A proverb for the moment"
     }
 }
 @Composable fun KeepScreen(env: Env, open: (String) -> Unit) = Sets(env, KEEP, "What people really say on the phone to answer a greeting, get someone to go on, or put them off kindly. Hear them, then use your own.", env.content.real.talk, Real.TALK, "keep", open)
-@Composable fun FormsScreen(env: Env, open: (String) -> Unit) = Sets(env, TEN, "Up to ten people use the same form, each in their own way. Hear them all, notice what they share, then tell something that needs it.", env.content.real.forms, Real.FORM, "form", open)
+/** The forms this learner has tried for and missed come first, with what they wanted to say. The rest stay open to them below. */
+@Composable fun FormsScreen(env: Env, open: (String) -> Unit) = Page(TEN, env) {
+    val here = env.heard(); val sets = env.content.real.forms
+    val reached = Reaches.of(env.store, sets.map { it.id }).mapNotNull { r -> sets.find { it.id == r.form }?.let { it to r } }
+    Text(tr("Up to ten people use the same form, each in their own way. Hear them all, notice what they share, then tell something that needs it."), style = MaterialTheme.typography.bodyLarge)
+    if (!env.packs.loaded) { Quiet("One moment…"); return@Page }
+    fun ready(s: RealSet) = Real.here(s, here).size >= Real.FORM
+    @Composable fun entry(s: RealSet, sub: String) = Entry(env.gist(s.title), null, sub, "form:${s.id}" in env.store.finished) { open("form:${s.id}") }
+    if (reached.isEmpty()) {
+        Quiet("The forms you try for and miss will come first here. To find them, talk for a minute, listen back, and write one thing you'd say better.")
+        TextButton({ open("tell") }) { Text(tr("Tell me about your day")) }
+    } else Text(tr("You've been reaching for these"), style = MaterialTheme.typography.titleLarge)
+    // What they reach for is worth fetching before anything else.
+    Missing(env, reached.map { it.first }.filterNot(::ready).ifEmpty { sets }, Real.FORM, open)
+    reached.filter { ready(it.first) }.forEach { (s, r) ->
+        entry(s, if (r.said.isEmpty()) tr("This stopped you while you were listening.") else if (env.settings.urduOnly) tr("%d lines", Real.here(s, here).size) else tr("You wanted to say:") + " " + r.said)
+    }
+    val others = sets.filter { s -> ready(s) && reached.none { it.first == s } }
+    if (reached.isNotEmpty() && others.isNotEmpty()) Text(tr("The other forms"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+    others.forEach { s -> entry(s, tr("%d lines", Real.here(s, here).size)) }
+}
 
 @Composable private fun Gone(env: Env, title: String) = Page(title, env) { Quiet(if (env.packs.loaded) "These recordings aren't on the phone any more." else "One moment…") }
 
