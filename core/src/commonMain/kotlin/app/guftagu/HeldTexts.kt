@@ -17,5 +17,10 @@ internal class HeldTexts(name: String) {
 /** The line whose Urdu is the piece at [at], with the other scripts and the English after it. */
 internal fun List<String>.line(at: Int) = Line(this[at], this[at + 1], this[at + 2], this[at + 3])
 
+/** Whether that file is here. On a phone it always is. */
+internal expect fun holdsText(name: String): Boolean
+
 /** What a learner and a helper do together. */
 internal val SITTINGS by lazy { HeldTexts("sittings.txt") }
+/** Subjects to argue, explain and give talks about. */
+internal val STRETCH by lazy { HeldTexts("stretch.txt") }

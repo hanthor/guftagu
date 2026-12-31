@@ -71,6 +71,11 @@ class RoadTest {
         assertEquals(2, s.road(5).single { it.step.entry == "P5-04" }.n)
     }
 
+    @Test fun aLongerTalkCountsAtLevelFiveOnly() {
+        val s = store(5); s.tale(Tales.new(TaleKind.VIEW, "", "zoos", 1L, emptyList())!!.copy(parts = listOf(TalePart(told = true))))
+        assertEquals(1, s.road(5).single { it.step.entry == "P5-08" }.n); assertEquals(0, s.road(3).single { it.step.entry == "P3-16" }.n)
+    }
+
     @Test fun theOfferForcesNothing() {
         val s = store(1); s.doAll(1); assertEquals(2, PhaseEngine.status(content, others, s, record = true).readyFor?.number); assertEquals(1, s.settings.effectivePhase)
         PhaseEngine.snooze(s, 2); assertNull(PhaseEngine.status(content, others, s).readyFor); day += PhaseEngine.SNOOZE_DAYS; assertNotNull(PhaseEngine.status(content, others, s).readyFor)

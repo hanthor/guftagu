@@ -12,15 +12,15 @@ class TalesTest {
     private fun Store.through(id: String, note: String = "", day: Long = 1L) { val st = story("private_$id-${tales.getValue(id).parts.size}").id; part(id) { TalePart(true, note, st, true, day) } }
 
     @Test fun thereAreFiveThingsToTell() {
-        assertEquals(5, TaleKind.entries.size); assertEquals(listOf(TaleKind.PARTS, TaleKind.NEWS), TaleKind.entries.filter { it.more })
+        assertEquals(5, TaleKind.entries.count { !it.stretch }); assertEquals(listOf(TaleKind.PARTS, TaleKind.NEWS), TaleKind.entries.filter { it.more && !it.stretch })
         val s = Store(null, { 1L }) {}
-        assertEquals(5, TaleKind.entries.map { s.new(it) }.distinct().size, "begun in one moment, and still apart")
+        assertEquals(TaleKind.entries.size, TaleKind.entries.map { s.new(it) }.distinct().size, "begun in one moment, and still apart")
         assertNull(Tales.new(TaleKind.LIFE, "  ", "", 1L, emptyList()))
-        for (k in TaleKind.entries) for ((id, line) in Tales.IDEAS.getValue(k)) {
+        for (k in TaleKind.entries) for ((id, line) in Tales.ideas(k)) {
             val t = Tales.new(k, "", id, 1L, emptyList())!!; assertEquals(line, Tales.title(t, content)); assertTrue(Tales.prompt(t, content)!!.line.ur.startsWith(line.ur))
         }
-        assertEquals(5, TaleKind.entries.map { Tales.ask(it, 0) }.distinct().size)
-        assertNull(FeedbackNote.targetForRoute("${Tales.ONE}:1")); assertNull(FeedbackNote.targetForRoute(Tales.PAGE))
+        assertEquals(TaleKind.entries.size, TaleKind.entries.map { Tales.ask(it, 0) }.distinct().size)
+        assertNull(FeedbackNote.targetForRoute("${Tales.ONE}:1")); assertNull(FeedbackNote.targetForRoute(Tales.PAGE)); assertNull(FeedbackNote.targetForRoute(Tales.STRETCH_PAGE))
     }
 
     @Test fun eachEndsWithTheHelpersOwnTelling() {

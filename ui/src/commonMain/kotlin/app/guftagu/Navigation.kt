@@ -188,6 +188,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.stepped) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
                     Events.PAGE -> EventsScreen(env, go)
                     Familiar.PAGE -> FamiliarScreen(env, go)
+                    Tales.STRETCH_PAGE -> StretchScreen(env, go)
                     Tales.PAGE -> TaleKind.entries.find { it.wire == arg }?.let { TaleKindScreen(env, it, go) } ?: TalesScreen(env, go)
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
                     SmallTalk.PAGE -> SmallNotesScreen(env)
