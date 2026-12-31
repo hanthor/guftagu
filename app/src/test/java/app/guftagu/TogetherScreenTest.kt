@@ -57,11 +57,23 @@ class TogetherScreenTest {
         app.store.finish(TOGETHER); app.store.update { it.copy(urduOnly = true, showUr = true, showHi = false, showRo = false, lean = "ur") }; ui.waitForIdle()
         fun look(name: String) { shot("urdu-$name"); ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { x -> x.config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { assertFalse(it.text, latin(it.text)) } } }
         tap("کسی کے ساتھ مشق کیجیے"); look("start"); tap("شروع"); look("point"); repeat(5) { tap("ہاں، آ گیا") }; look("do"); repeat(4) { tap("ہاں، آ گیا") }; look("name"); repeat(3) { tap("ہاں، آ گیا") }; look("talk"); tap("آگے"); tap("آگے"); look("end"); tap("ختم"); tap("کسی کے ساتھ مشق کیجیے")
-        tap("تصویروں سے کہانی"); look("story-start"); tap("شروع"); look("story-see"); repeat(5) { tap("آگے") }; look("story-tell"); tap("آگے"); look("story-recall"); tap("آگے"); look("story-end")
+        tap("تصویروں سے کہانی"); look("story-start"); tap("شروع"); look("story-see"); repeat(6) { tap("آگے") }; look("story-tell"); tap("آگے"); look("story-recall"); tap("آگے"); look("story-end")
     }
 
+    /** Our own stories come first: six pictures, and something to ask about each. */
+    @Test fun aStoryOfOurOwn() {
+        tap("Practise with someone"); tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        assertTrue(has("माँ बेटी को क्या दे रही हैं?")); shot("own-see"); tap("What did they ask?"); assertTrue(has("What is the mother giving her daughter?")); tap("आगे")
+        assertTrue(has("बेंच पर कौन बैठा है?")); repeat(5) { tap("आगे") }
+        assertTrue(has("Now tell the whole story")); assertEquals(6, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("own-tell"); tap("आगे"); tap("आगे")
+        assertTrue(has("Well done")); assertTrue("$TOGETHER:tray" in app.store.finished)
+    }
+
+    /** As if they had told all of our own stories, and [more]. */
+    private fun told(vararg more: String) = ui.runOnUiThread { (Wordless.STORIES.map { it.id } + more).forEach { app.store.finish("$TOGETHER:$it") } }
+
     @Test fun aStoryFromPictures() {
-        tap("Practise with someone"); assertFalse("not before they know a few words", has("Make up a story from pictures")); tap("Some words"); tap("Make up a story from pictures"); shot("story-start"); tap("Start")
+        told(); tap("Practise with someone"); assertFalse("not before they know a few words", has("Make up a story from pictures")); tap("Some words"); tap("Make up a story from pictures"); shot("story-start"); tap("Start")
         assertTrue(has("यहाँ क्या हो रहा है?")); assertTrue(has("Say what you see")); assertTrue(has("To ask for a word:")); shot("story-see"); tap("What did they ask?"); assertTrue(has("What is happening here?")); tap("आगे")
         assertTrue(has("फिर क्या हुआ?")); repeat(4) { tap("आगे") }
         assertTrue(has("Now tell the whole story")); assertEquals(5, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("story-tell"); tap("आगे")
@@ -73,7 +85,7 @@ class TogetherScreenTest {
 
     /** An old tale gives one drawing, and is there to read afterwards. */
     @Test fun aStoryFromOneDrawing() {
-        ui.runOnUiThread { listOf("croc", "read").forEach { app.store.finish("$TOGETHER:$it") } }; tap("Practise with someone"); tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        told("croc", "read"); tap("Practise with someone"); tap("Some words"); tap("Make up a story from pictures"); tap("Start")
         assertTrue(has("यहाँ क्या हो रहा है?")); shot("drawing-see"); tap("आगे"); assertTrue(has("इससे पहले क्या हुआ होगा?")); assertTrue(has("Say what you think")); tap("आगे"); assertTrue(has("अब आगे क्या होगा?")); tap("आगे")
         assertTrue(has("what came first")); assertEquals(1, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); shot("drawing-tell"); tap("आगे")
         assertEquals(0, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("Show the picture"); assertEquals(1, ui.onAllNodesWithContentDescription("Picture", substring = true).fetchSemanticsNodes().size); tap("आगे")
