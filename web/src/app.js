@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|tales|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|tales|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -264,7 +264,8 @@ const PARTS = {
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
-    ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
+    ['/lists', k('Lists to draw on'), k('Events, days, places, things and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
+    ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
     ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')]]],
@@ -2236,7 +2237,8 @@ async function sketchesPage() {
   const stopRec = () => { if (activeRec && activeRec.state !== 'inactive') { try { activeRec.stop() } catch {} } activeRec = null; activeStream?.getTracks().forEach(t => t.stop()); activeStream = null }
   signal.addEventListener('abort', () => { stopRec(); revokeAll() })
 
-  let selectedPrompt = prompts[0] || null
+  const asked = new URLSearchParams(location.search).get('q')
+  let selectedPrompt = prompts.find(p => p.id === asked) || prompts[0] || null
   let mode = selectedPrompt?.mode || 'live'
   let activeColor = 0, activeFrame = 0, frameCount = 4
   let strokes = [], pins = [], draftStroke = null
@@ -2637,7 +2639,7 @@ function route() {
   else if (p === '/you' || p === '/profile') you()
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()

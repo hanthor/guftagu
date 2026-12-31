@@ -19,16 +19,16 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
 @Composable fun ListsEntry(env: Env, open: (String) -> Unit) {
     val all = env.listed()
     val next = Lists.next(all, env.store.chosen).firstOrNull()
-    Entry("Lists to draw on", null, if (next != null) tr("Next: %s", env.gist(next.guide.line)) else tr("Events, days, places and situations for the two of you"), false, Pic(env, "friends")) { open(Lists.PAGE) }
+    Entry("Lists to draw on", null, if (next != null) tr("Next: %s", env.gist(next.guide.line)) else tr("Events, days, places, things and situations for the two of you"), false, Pic(env, "friends")) { open(Lists.PAGE) }
 }
 
-/** The four lists, and above them the one thing to do next. */
+/** The lists, and above them the one thing to do next. */
 @Composable fun ListsScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     val all = env.listed()
     val next = Lists.next(all, s.chosen).firstOrNull()
     Page("Lists to draw on", env, bottom = if (next == null) null else { {
-        Primary((next.next ?: next.kind.first).label) { open("${Events.STEP}:${next.id}:${(next.next ?: next.kind.first).ordinal}") }
+        Primary(Lists.step(next.kind, next.next ?: next.kind.first).label) { open("${Events.STEP}:${next.id}:${(next.next ?: next.kind.first).ordinal}") }
     } }) {
         Quiet("Keep these lists with your helper. Whenever something comes to mind, put it down, and you'll always have something to do together.")
         if (next != null) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
@@ -68,6 +68,7 @@ private fun Env.listed() = Lists.all(content, store, privateLibrary.stories, sto
             }
         }
         if (kind == ListKind.EVENTS) OutlinedButton({ open(Events.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Choose from everyday events")) }
+        if (kind == ListKind.PLACES || kind == ListKind.THINGS) OutlinedButton({ open(Familiar.PAGE) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Choose from places and things")) }
         // What is left to do comes first.
         all.sortedBy { it.told }.forEach { l -> Panel(onClick = { open("${Events.STEP}:${l.id}") }) {
             Row(verticalAlignment = Alignment.CenterVertically) {

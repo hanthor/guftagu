@@ -198,7 +198,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun untale(id: String) = store.untale(id)
 
     // ---- Everyday events, and the lists a pair keeps to choose from.
-    private fun row(l: OnList): dynamic = json("id" to l.id, "name" to if (Lists.own(l.id)) l.guide.line.en else gist(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr((l.next ?: l.kind.first).label),
+    private fun row(l: OnList): dynamic = json("id" to l.id, "name" to if (Lists.own(l.id)) l.guide.line.en else gist(l.guide.line), "told" to l.told, "begun" to l.begun, "list" to tr(l.kind.label), "step" to (l.next ?: l.kind.first).name, "next" to tr(Lists.step(l.kind, l.next ?: l.kind.first).label),
         "marks" to listOf("Recorded" to l.recorded, "Cleared up" to l.cleared, "Told back" to l.told).data { (label, done) -> json("label" to tr(label), "done" to done, "said" to tr(label) + ": " + tr(if (done) "Done" else "Not yet")) })
     private fun listed() = Lists.all(content, store, stories)
     fun lists(): dynamic { val all = listed(); val next = Lists.next(all, store.chosen)
@@ -208,7 +208,7 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun other() { val all = listed(); val now = Lists.next(all, store.chosen).firstOrNull() ?: return; val order = Lists.next(all, ""); store.choose(order[(order.indexOfFirst { it.id == now.id } + 1) % order.size].id) }
     fun choose(id: String) = store.choose(id)
     fun list(id: String): dynamic = ListKind.entries.find { it.wire == id }?.let { k -> val all = listed()
-        json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Lists.LETTERS, "events" to (k == ListKind.EVENTS), "next" to (Lists.next(all, store.chosen).firstOrNull()?.id ?: ""), "all" to all.filter { it.kind == k }.sortedBy { it.told }.data { row(it) },
+        json("label" to tr(k.label), "sub" to tr(k.sub), "hint" to tr(k.hint), "most" to Lists.LETTERS, "events" to (k == ListKind.EVENTS), "known" to (k == ListKind.PLACES || k == ListKind.THINGS), "next" to (Lists.next(all, store.chosen).firstOrNull()?.id ?: ""), "all" to all.filter { it.kind == k }.sortedBy { it.told }.data { row(it) },
             "plays" to (if (k == ListKind.SITUATIONS) content.rolePlays.filter { p -> store.ideas.values.none { it.play == p.id } } else emptyList()).data { json("id" to it.id, "name" to gist(it.title)) }) }
     fun listAdd(kind: String, text: String, now: Double) { val k = ListKind.entries.find { it.wire == kind } ?: return
         Lists.idea(k, text, now.toLong(), store.ideas.values)?.let { i -> store.list(i); if (k == ListKind.EVENTS) store.event(i.id) { it.copy(lived = true) } } }
@@ -218,13 +218,20 @@ class WebOwn internal constructor(private val store: Store, private val content:
     fun events(): Array<Any?> = EventArea.entries.data { a -> json("label" to tr(a.label), "all" to Events.all(content).filter { it.area == a }.sortedBy { g -> store.event(g.id).let { if (it.done > 0 && Events.key(g.id) !in store.finished) 0 else if (it.lived) 1 else 2 } }.data { g ->
         val run = store.event(g.id); val next = Events.next(g.id, store, stories)
         json("id" to g.id, "name" to gist(g.line), "lived" to run.lived, "done" to (Events.key(g.id) in store.finished), "sub" to if (run.done > 0 && next != null) tr("Next: %s", tr(next.label)) else if (run.lived) tr("You've done this yourself") else "") }) }
+    /** Every place and thing the pair may both know, by where it's found, and the two lists for more of them. */
+    fun known(): dynamic = json("spots" to FamiliarSpot.entries.data { p -> json("label" to tr(p.label), "all" to Familiar.at(p, content, store).data { g ->
+        val run = store.event(g.id); val next = Events.next(g.id, store, stories)
+        json("id" to g.id, "name" to gist(g.line), "pic" to g.picture, "done" to (Events.key(g.id) in store.finished), "sub" to if (run.done > 0 && next != null) tr("Next: %s", tr(Lists.step(g.list!!, next).label)) else if (run.lived) tr(Familiar.lived(g.list!!)) else "") }) },
+        "lists" to listOf(ListKind.PLACES, ListKind.THINGS).data { json("id" to it.wire, "label" to tr(it.hint)) })
     fun event(id: String): dynamic {
-        val g = Lists.guide(id, store, content) ?: return null; val run = store.event(id); val next = Events.next(id, store, stories); val there = run.story in held; val kind = g.list ?: ListKind.EVENTS
-        return json("name" to if (Lists.own(id)) g.line.en else gist(g.line), "own" to Lists.own(id), "line" to g.line.data(), "list" to (g.list?.wire ?: ""), "play" to (store.ideas[id]?.play ?: ""), "events" to (kind == ListKind.EVENTS), "acted" to (kind == ListKind.SITUATIONS), "lived" to run.lived,
-            "there" to there, "story" to held[run.story]?.data(), "next" to (next?.name ?: ""), "nextLabel" to (next?.let { tr(it.label) } ?: ""), "shelved" to (there && (next == null || next > EventStep.CLEAR)),
+        val g = Lists.guide(id, store, content) ?: return null; val run = store.event(id); val next = Events.next(id, store, stories); val there = run.story in held; val kind = g.list ?: ListKind.EVENTS; val words = Lists.words(kind)
+        return json("name" to if (Lists.own(id)) g.line.en else gist(g.line), "own" to Lists.own(id), "line" to g.line.data(), "list" to (g.list?.wire ?: ""), "play" to (store.ideas[id]?.play ?: ""), "events" to (kind == ListKind.EVENTS), "known" to (g.spot != null), "livedLabel" to tr(if (g.spot != null) Familiar.lived(kind) else "I've done this myself"),
+            "notYet" to tr(if (g.spot != null) Familiar.notYet(kind) else "It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another."), "map" to if (kind == ListKind.PLACES) Sketches.PLACE else "", "doings" to (if (g.kind == InterviewKind.THING) g.probes else emptyList()).data { it.data() },
+            "says" to json("put" to tr(words.put), "next" to tr(words.next), "fewest" to tr(words.fewest, Events.FEWEST), "gaps" to tr(words.gaps), "missing" to tr(words.missing), "here" to tr(words.here), "record" to tr(words.record)), "lived" to run.lived,
+            "there" to there, "story" to held[run.story]?.data(), "next" to (next?.name ?: ""), "nextLabel" to (next?.let { tr(Lists.step(kind, it).label) } ?: ""), "shelved" to (there && (next == null || next > EventStep.CLEAR)),
             "steps" to EventStep.entries.filter { it >= kind.first }.data { st -> val over = st.ordinal < (next?.ordinal ?: EventStep.entries.size); val empty = !there && (st == EventStep.CLEAR || st == EventStep.WORDS)
-                json("id" to st.name, "n" to st.ordinal - kind.first.ordinal + 1, "label" to tr(st.label), "sub" to tr(if (kind == ListKind.SITUATIONS && st == EventStep.RECORD) "Act it out together, from beginning to end." else if (kind != ListKind.EVENTS && st == EventStep.TELL) "Now you tell all of it." else st.sub), "over" to (over && !empty), "open" to (st == next || over && !empty)) },
-            "ask" to Events.ask(g).data(), "cues" to run.cues.toTypedArray(), "enough" to (run.cues.size >= Events.FEWEST), "full" to (run.cues.size >= Events.MOST), "fewest" to Events.FEWEST, "most" to Events.LETTERS, "between" to (if (g.list == null) g.questions + Events.BETWEEN else g.questions).data { it.data() },
+                json("id" to st.name, "n" to st.ordinal - kind.first.ordinal + 1, "label" to tr(Lists.step(kind, st).label), "sub" to tr(Lists.step(kind, st).sub), "over" to (over && !empty), "open" to (st == next || over && !empty)) },
+            "ask" to Events.ask(g).data(), "cues" to run.cues.toTypedArray(), "enough" to (run.cues.size >= Events.FEWEST), "full" to (run.cues.size >= Events.MOST), "fewest" to Events.FEWEST, "most" to Events.LETTERS, "between" to Lists.between(g).data { it.data() },
             "whole" to Lists.whole(kind).data(), "called" to name(g.line), "words" to run.words.toTypedArray(), "room" to (run.words.size < Events.WORDS), "explain" to Events.EXPLAIN.data(), "round" to Events.round(id))
     }
     fun unclear(): Array<Any?> = Events.UNCLEAR.data { it.data() }

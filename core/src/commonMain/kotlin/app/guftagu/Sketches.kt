@@ -129,6 +129,8 @@ data class SketchData(
 
 object Sketches {
     const val MAX_SKETCH_JSON_BYTES = 256 * 1024
+    /** The prompt for a map of a place the pair both know; see [Familiar]. */
+    const val PLACE = "place"
 
     fun readPrompts(text: String): List<LifePrompt> = Content.blocks(text).mapNotNull { (h, body) ->
         if (h.size < 6) return@mapNotNull null
