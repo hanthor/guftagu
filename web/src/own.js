@@ -252,7 +252,7 @@ export default function pages(kit) {
     page(top, h('p', {}, tr('You can get through every level without a guide. Some things take another road.')),
       s.alone ? quiet('Today leaves out what takes two people.') : button(tr('I have nobody to practise with'), () => { web.alone(true); alone() }, 'edge'),
       h('h2', {}, tr('Level %d: %s', a.level, a.title)), a.end && h('section', { class: 'panel soft' }, h('h3', {}, tr("You're through this level when")), h('p', {}, text(a.end))),
-      link(tr('See the activities'), '/path', 'edge'), h('h2', {}, tr('In place of a helper')), list(a.all.map(i => entry(i.to, tr(i.name), text(i.why)))),
+      link(tr('See the activities'), '/path', 'edge'), h('h2', {}, tr('In place of a guide')), list(a.all.map(i => entry(i.to, tr(i.name), text(i.why)))),
       h('h2', {}, tr('Find people to talk to')), quiet('Nothing here replaces people. One person, half an hour a week, already changes a lot.'), list([entry('/meeting', tr('Meet new people'), tr('A few ideas at a time, for where you live'))]),
       s.alone && button(tr("I've found someone to practise with"), () => { web.alone(false); go('/together') }, 'edge'))
   }
