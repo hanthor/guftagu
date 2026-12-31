@@ -39,28 +39,32 @@ import kotlin.random.Random
 }
 
 /** A drawing made for this moment only, so that it isn't kept with those that are used again. */
-@Composable private fun Passing(art: ArtPicture, modifier: Modifier) =
+@Composable internal fun Passing(art: ArtPicture, modifier: Modifier) =
     Drawn(art, remember(art) { art.shapes.map { it to PathParser().parsePathString(it.path).toPath() } }, modifier)
 
 /** The board with things [at] their places. Each of [open] is a ring to tap, and [marked] stands out. */
 @Composable private fun BoardView(env: Env, board: Board, at: Map<Site, Movable>, open: List<Site>, marked: Site? = null, tap: (Site) -> Unit = {}) =
-    Look(Art.WIDTH / Art.HEIGHT) { BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(Art.WIDTH / Art.HEIGHT).clip(RoundedCornerShape(16.dp))) {
+    Look(Art.WIDTH / Art.HEIGHT) { BoardRings(env, board, at, open, setOfNotNull(marked), tap = tap) }
+
+/** The same without a place of its own on the page. Those [amiss] are marked as wrong. */
+@Composable internal fun BoardRings(env: Env, board: Board, at: Map<Site, Movable>, open: List<Site>, marked: Set<Site> = emptySet(), amiss: Set<Site> = emptySet(), tap: ((Site) -> Unit)? = null) =
+    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(Art.WIDTH / Art.HEIGHT).clip(RoundedCornerShape(16.dp))) {
         val unit = maxWidth / Art.WIDTH
         Passing(remember(board, at) { board.picture(env.content.art.drawings, at) }, Modifier.fillMaxSize())
         open.forEach { p ->
             val label = tr("Place %d", board.places.indexOf(p) + 1); val size = unit * RING
             // On the drawing, which has the same colours in the dark.
-            val ring = if (p == marked) BorderStroke(4.dp, Color(0xFF2F6B5E)) else BorderStroke(2.dp, Color(0xFF1F3A4D).copy(alpha = if (p in at) 0f else .55f))
+            val ring = if (p in amiss) BorderStroke(4.dp, Color(0xFFB3261E)) else if (p in marked) BorderStroke(4.dp, Color(0xFF2F6B5E)) else BorderStroke(2.dp, Color(0xFF1F3A4D).copy(alpha = if (p in at) 0f else .55f))
             Box(Modifier.offset(unit * p.spot.x - size / 2, unit * p.spot.y - size / 2).size(size).clip(CircleShape)
-                .background(Color.White.copy(alpha = if (p in at) 0f else .35f)).border(ring, CircleShape).clickable(role = Role.Button) { tap(p) }.semantics { contentDescription = label })
+                .background(Color.White.copy(alpha = if (p in at) 0f else .35f)).border(ring, CircleShape).then(if (tap == null) Modifier else Modifier.clickable(role = Role.Button) { tap(p) }.semantics { contentDescription = label; selected = p in marked }))
         }
-    } }
+    }
 
 /** How wide a ring is, on a board 120 wide. Places stand at least this far apart. */
 private const val RING = 15f
 
 /** What there is to put somewhere, with the one in hand marked. */
-@Composable private fun Tray(env: Env, things: List<Movable>, held: Movable?, pick: (Movable) -> Unit) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+@Composable internal fun Tray(env: Env, things: List<Movable>, held: Movable?, pick: (Movable) -> Unit) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     things.forEachIndexed { n, t ->
         val label = tr("Picture %d", n + 1)
         Surface(onClick = { pick(t) }, modifier = Modifier.weight(1f).semantics { contentDescription = label; selected = t == held }, shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -68,7 +72,7 @@ private const val RING = 15f
             Passing(remember(t) { env.content.art.drawings.picture(t.drawn) }, Modifier.fillMaxWidth().aspectRatio(1.25f))
         }
     }
-    repeat(4 - things.size) { Spacer(Modifier.weight(1f)) }
+    repeat((4 - things.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
 }
 
 /** A session with one board: [MoveRun] decides what comes, and this page shows and says it. With a helper, real things are moved, and the screen is for the helper. */

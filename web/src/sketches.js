@@ -88,8 +88,8 @@ export function renderSketchCanvas(canvas, sketch, playingMs = -1, options = {})
   if (!ctx || !sketch) return
   const w = canvas.width, h = canvas.height
   ctx.clearRect(0, 0, w, h)
-  ctx.fillStyle = '#fffdf8'
-  ctx.fillRect(0, 0, w, h)
+  // Over a picture there is no paper of its own.
+  if (!options.bare) { ctx.fillStyle = '#fffdf8'; ctx.fillRect(0, 0, w, h) }
 
   const mode = sketch.mode || 'live'
   const frameCount = Math.max(4, Math.min(6, Number(sketch.frameCount) || 4))
