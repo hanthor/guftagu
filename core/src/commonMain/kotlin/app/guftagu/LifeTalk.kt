@@ -15,12 +15,25 @@ enum class LifeStep(val title: String) {
     companion object { val WAY = entries - DONE }
 }
 
+/** What is done with each thing they mentioned, in this order. */
+enum class AskStep(val title: String) {
+    RECORDED("Recorded"), CLEARED("Cleared up"), WORDS("New words"), LOOKED("Looked over for more"), HEARD("Heard again");
+    companion object { val AFTER = entries - RECORDED }
+}
+
 /**
  * A place in the recording, or something in the learner's own words where [at] is below 0. [n] tells it from the others in the same talk.
- * [done] is whether it has been cleared up, and [story] the recording that came from asking more about it.
+ * [done] is whether it has been cleared up, and [story] the recording that came from asking more about it. [from] is the recording it was marked in, blank for the one the talk began with,
+ * and [did] what has been done with [story] since.
  */
-data class Moment(val n: Int, val at: Float = NOWHERE, val note: String = "", val done: Boolean = false, val story: String = "") {
+data class Moment(val n: Int, val at: Float = NOWHERE, val note: String = "", val done: Boolean = false, val story: String = "", val from: String = "", val did: Set<AskStep> = emptySet()) {
     val placed get() = at >= 0
+    /** What marks made in its recording have as [from]. Several can be kept outside the app, so those go by their line. */
+    val place get() = if (story == LifeTalk.ELSEWHERE) "$story:$n" else story
+    /** What to do with it next, or null when all of it is done. One whose recording isn't here is asked about again. */
+    fun next(has: (String) -> Boolean): AskStep? = when { did.containsAll(AskStep.AFTER) -> null; !recorded(has) -> AskStep.RECORDED; else -> AskStep.AFTER.first { it !in did } }
+    fun recorded(has: (String) -> Boolean) = story == LifeTalk.ELSEWHERE || story.isNotEmpty() && has(story)
+    fun state(f: AskStep, has: (String) -> Boolean) = if (f == AskStep.RECORDED) next(has) == null || recorded(has) else f in did && (next(has) == null || recorded(has))
     companion object { const val NOWHERE = -1f }
 }
 
@@ -37,7 +50,12 @@ data class LifeTalk(val id: Int, val day: Long, val ask: String, val step: LifeS
     val expansions get() = more.map { it.story }.filter { it.isNotEmpty() }
     /** Every recording in it that the app holds. */
     val recordings get() = (listOf(story) + expansions).filter { it.isNotEmpty() && it != ELSEWHERE }
-    val leftUnclear get() = unclear.count { !it.done }
+    val leftUnclear get() = unclear("").count { !it.done }
+    /** What was marked in the recording [from], or in the first one if that is blank. */
+    fun unclear(from: String) = unclear.filter { it.from == from }
+    fun more(from: String) = more.filter { it.from == from }
+    /** How a place marked in [recording] says where it is from: the first one is blank, so that it can be recorded again. */
+    fun from(recording: String) = if (recording == story) "" else recording
     /** What was mentioned and hasn't been asked about yet. */
     val leftToAsk get() = more.filter { it.story.isEmpty() }
 
@@ -67,20 +85,31 @@ data class LifeTalk(val id: Int, val day: Long, val ask: String, val step: LifeS
     /** One story opens others: from the end, on to something else they mentioned. */
     fun another(): LifeTalk = copy(step = LifeStep.FIND, pick = 0)
 
-    private fun List<Moment>.with(at: Float, note: String) = if (at >= 0 && any { it.placed && it.at in at - NEAR..at + NEAR }) this
-        else (this + Moment((maxOfOrNull { it.n } ?: 0) + 1, at, note)).sortedBy { if (it.placed) it.at else Float.MAX_VALUE }
-    /** Marks a place. A second tap in the same breath marks nothing new. */
-    fun markUnclear(at: Float = Moment.NOWHERE, note: String = "") = copy(unclear = unclear.with(at, note))
-    fun markMore(at: Float = Moment.NOWHERE, note: String = "") = copy(more = more.with(at, note))
+    private fun List<Moment>.with(at: Float, note: String, from: String) = if (at >= 0 && any { it.from == from && it.placed && it.at in at - NEAR..at + NEAR }) this
+        else (this + Moment((maxOfOrNull { it.n } ?: 0) + 1, at, note, from = from)).sortedBy { if (it.placed) it.at else Float.MAX_VALUE }
+    /** Marks a place in the first recording, or in [from]. A second tap in the same breath marks nothing new. */
+    fun markUnclear(at: Float = Moment.NOWHERE, note: String = "", from: String = "") = copy(unclear = unclear.with(at, note, from))
+    fun markMore(at: Float = Moment.NOWHERE, note: String = "", from: String = "") = copy(more = more.with(at, note, from))
     fun changeUnclear(m: Moment) = copy(unclear = unclear.map { if (it.n == m.n) m else it })
     fun changeMore(m: Moment) = copy(more = more.map { if (it.n == m.n) m else it })
     fun dropUnclear(n: Int) = copy(unclear = unclear.filter { it.n != n })
-    fun dropMore(n: Int) = copy(more = more.filter { it.n != n }, pick = if (pick == n) 0 else pick)
+    /** Takes a line off, with what was marked as unclear in its recording. The lines that recording opened stay. */
+    fun dropMore(n: Int) = copy(unclear = more.find { it.n == n && it.place.isNotEmpty() }?.let { m -> unclear.filter { it.from != m.place } } ?: unclear, more = more.filter { it.n != n }, pick = if (pick == n) 0 else pick)
+    /** Keeps [recording] as what they told about line [n]. Places marked in an earlier answer mean nothing in a new one, but what was already recorded about them stays. */
+    fun answered(n: Int, recording: String): LifeTalk { 
+        val line = more.find { it.n == n } ?: return this
+        if (line.story == recording) return this
+        val new = line.copy(story = recording, did = emptySet())
+        fun moved(l: List<Moment>) = l.map { if (it.from == line.place) it.copy(from = new.place) else it }
+        return (if (line.story.isEmpty()) this else unplaced(line.place).let { it.copy(unclear = moved(it.unclear), more = moved(it.more)) }).changeMore(new)
+    }
+    private fun unplaced(from: String) = copy(unclear = unclear.filter { it.from != from || !it.placed },
+        more = more.filter { it.from != from || !it.placed || it.story.isNotEmpty() }.map { if (it.from == from) it.copy(at = Moment.NOWHERE) else it })
     /** Keeps [recording] as the answer for the step it was made in. A new answer to the opening question makes the places marked in the old one mean nothing. */
     fun recorded(recording: String): LifeTalk = when {
-        step == LifeStep.MORE -> picked?.let { changeMore(it.copy(story = recording)) } ?: this
+        step == LifeStep.MORE -> answered(pick, recording)
         recording == story -> this
-        else -> copy(step = LifeStep.RECORD, story = recording, unclear = unclear.filter { !it.placed }, more = more.filter { !it.placed })
+        else -> unplaced("").copy(step = LifeStep.RECORD, story = recording)
     }
 
     companion object {
@@ -93,4 +122,30 @@ data class LifeTalk(val id: Int, val day: Long, val ask: String, val step: LifeS
         /** How far one tap goes back: about a phrase. */
         const val PHRASE = 5f
     }
+}
+
+/** One line of the list to ask more about: something [talk] brought up, and how far the learner has got with it. */
+data class AskLine(val talk: LifeTalk, val moment: Moment, val next: AskStep?) {
+    val key get() = "${talk.id}:${moment.n}"
+    /** The recording it was mentioned in. */
+    val from get() = moment.from.ifEmpty { talk.story }
+    /** The line that recording was the answer to, if it isn't the one the story began with. */
+    val parent get() = if (moment.from.isEmpty()) null else talk.more.find { it.place == moment.from }
+}
+
+/** The list that grows out of the recordings, across every story. It is what to do in the weeks ahead. */
+object AskMore {
+    const val PAGE = "askmore"
+    const val ONE = "askline"
+
+    /** What to go on with first: recordings that are waiting to be worked through, then what hasn't been asked about, each in the order it came up, and at the end what is finished. */
+    fun all(lives: Collection<LifeTalk>, has: (String) -> Boolean): List<AskLine> =
+        lives.sortedBy { it.id }.flatMap { t -> t.more.sortedBy { it.n }.map { AskLine(t, it, it.next(has)) } }.sortedBy { when (it.next) { null -> 2; AskStep.RECORDED -> 1; else -> 0 } }
+    fun find(key: String, lives: Map<Int, LifeTalk>, has: (String) -> Boolean): AskLine? {
+        val t = lives[key.substringBefore(':').toIntOrNull()] ?: return null
+        return t.more.find { it.n == key.substringAfter(':', "").toIntOrNull() }?.let { AskLine(t, it, it.next(has)) }
+    }
+    /** The line that [recording] came from, if it came from one. */
+    fun origin(recording: String, lives: Collection<LifeTalk>, has: (String) -> Boolean): AskLine? =
+        lives.firstNotNullOfOrNull { t -> t.more.find { it.story == recording }?.let { AskLine(t, it, it.next(has)) } }
 }

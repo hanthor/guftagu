@@ -114,6 +114,26 @@ class LifeTalkScreensTest {
         tap("Remove these steps"); tap("Remove"); assertTrue(store.lives.isEmpty())
     }
 
+    @Test fun oneStoryOpensMore() {
+        lib.saveStory(story("private_1", "First", 60f)); store.live(LifeTalk(1, 100, "life", LifeStep.LISTEN, "private_1")); mount(); go("lifetalk:1")
+        ui.onNode(hasText("Ask more about this") and hasClickAction()).assertIsNotEnabled(); tap("Play"); player.position = 30f; tap("Ask more about this"); assertTrue(player.playing, "marking doesn't stop the story"); assertEquals(30f, talk.more.single().at); assertTrue(talk.unclear.isEmpty()); assertTrue(shows("On your list from this recording: 1"))
+        go("asking"); tap("What to ask more about"); assertTrue(shows("Ask only about what they brought up")); assertTrue(shows("From: Tell me the story of your life.")); ui.onAllNodesWithContentDescription("Recorded: Not yet").assertCountEquals(1)
+        tap("Something they said at 0:30"); assertTrue(shows("Only what they brought up themselves.")); write("What is it about?", "the mela"); tap("Start recording"); tap("Stop recording")
+        val answer = lib.all.last(); assertEquals("the mela", answer.title); assertEquals(answer.id, talk.more.single().story); ui.onNodeWithContentDescription("Recorded: Done").assertExists()
+        tap("Play"); player.position = 10f; tap("Not clear here"); tap("Ask more about this"); assertEquals(answer.id, talk.unclear.single().from); assertEquals(answer.id, talk.more.single { it.at == 10f }.from)
+        ui.onNodeWithText("It's all clear now").assertIsNotEnabled(); tap("Clear now"); tap("It's all clear now"); ui.onNodeWithContentDescription("Cleared up: Done").assertExists()
+        ui.onNodeWithText("Keep the new words").assertExists(); tap("That's all of them"); tap("Step before"); ui.onNodeWithContentDescription("New words: Not yet").assertExists(); tap("That's all of them"); tap("I've looked all through it"); assertTrue(shows("What this one opened")); tap("I've heard it again")
+        AskStep.entries.forEach { ui.onNodeWithContentDescription("${it.title}: Done").assertExists() }
+        tap("Something they said at 0:10"); assertTrue(shows("From: the mela")); tap("0:10"); assertEquals(answer.id, player.what.first, "it plays the recording it was said in")
+        tap("Take it off the list"); tap("Remove"); assertEquals(1, talk.more.size)
+        go("clip:${answer.id}"); assertTrue(shows("This came from another story")); assertTrue(shows("Tell me the story of your life."))
+    }
+
+    @Test fun fromAnyPersonalRecording() {
+        lib.saveStory(story("private_9", "Nani's well", 60f)); mount(); go(AskMore.PAGE); assertTrue(shows("Nothing here yet.")); go("clip:private_9"); assertFalse(shows("This came from another story"))
+        tap("Play"); player.position = 12f; tap("Ask more about this"); assertEquals("private_9", talk.story); assertEquals(12f, talk.more.single().at); go(AskMore.PAGE); assertTrue(shows("From: Nani's well")); go("asking"); assertTrue(shows("Nani's well"))
+    }
+
     @Test fun nothingInEnglish() {
         lib.saveStory(story("private_1", "کہانی", 60f)); val latin = Regex("[A-Za-z]")
         store.update { it.copy(urduOnly = true, showHi = true, readsHi = true, showUr = false, showRo = false) }; mount()
@@ -123,6 +143,11 @@ class LifeTalkScreensTest {
             assertEquals(emptyList(), said.filter { latin.containsMatchIn(it) || '{' in it }, "$st, far $far")
         }
         go("asking"); assertFalse(shows("Step"))
+        fun english(at: String) = assertEquals(emptyList(), ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.filter { latin.containsMatchIn(it) || '{' in it }, at)
+        go(AskMore.PAGE); english("the list")
+        for (n in 0..AskStep.AFTER.size) { store.live(LifeTalk(1, 100, "life", LifeStep.DONE, "private_1", more = listOf(Moment(1, 9f, story = if (n == 0) "" else "private_2", did = AskStep.AFTER.take(maxOf(0, n - 1)).toSet()), Moment(2, 9f, from = "private_2")), unclear = listOf(Moment(1, 5f, from = "private_2"))))
+            if (n == 1) lib.saveStory(story("private_2", "میلا", 60f)); go("day"); go("${AskMore.ONE}:1:1"); english("a line, step $n") }
+        store.live(talk.changeMore(talk.more[0].copy(did = AskStep.AFTER.toSet()))); go("day"); go("${AskMore.ONE}:1:1"); english("a finished line")
     }
 
     private fun story(id: String, title: String, seconds: Float) = PrivateStory(id, title, "Naani", StorySource.IMPORT, "/tmp/$id.m4a", "m4a", seconds, segments = listOf(StoryDraftSegment(0f, seconds, "", "", "")))

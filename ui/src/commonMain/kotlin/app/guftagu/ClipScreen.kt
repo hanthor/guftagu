@@ -180,6 +180,7 @@ fun help(s: Stop) = when (s) {
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true; plays++ }
+                AskHere(env, clip, open)
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }
@@ -210,6 +211,7 @@ fun help(s: Stop) = when (s) {
                     else -> "Longer pieces now. Hold the thread from start to end."
                 })
                 PlayBar(env, clip, clip.segments[r.first].start, clip.segments[r.last].end)
+                AskHere(env, clip)
                 if (!shown && anchors.isNotEmpty()) {
                     if (!anchorsShown) TextButton({ anchorsShown = true }) { Text(tr("Key words first")) }
                     else Panel {
@@ -290,6 +292,7 @@ fun help(s: Stop) = when (s) {
             else -> {
                 ScriptPicker(s)
                 PlayBar(env, clip, label = "Read along") { plays++ }
+                AskHere(env, clip)
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
                     else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
