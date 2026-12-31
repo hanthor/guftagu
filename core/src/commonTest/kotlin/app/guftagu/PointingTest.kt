@@ -165,10 +165,10 @@ class PointingTest {
         assertEquals("The boy is running. Which picture is it?", run.ask(2).en); assertEquals(PointItem.WAYS, (0 until PointItem.WAYS).map { run.ask(it) }.toSet().size)
     }
 
-    @Test fun whatWasFoundIsKeptAndJoinsThePictureWords() {
-        val store = Store(null, { 25L }) {}; assertTrue(PointPack.met(packs, store).isEmpty())
+    @Test fun whatWasFoundIsKept() {
+        val store = Store(null, { 25L }) {}
         packs[0].keep(store, content.common, 500, packs[0].items.drop(1), packs[0].items.take(1))
-        assertEquals(25L, store.finished["point:${packs[0].id}"]); assertEquals(packs[0].items, PointPack.met(packs, store))
+        assertEquals(25L, store.finished["point:${packs[0].id}"])
         assertEquals(packs[1], PointPack.next(packs, store, 25L))
         packs.drop(1).forEach { store.finish(it.key) }
         assertNull(PointPack.next(packs, store, 26L)); assertEquals(packs[0], PointPack.next(packs, store, 28L))

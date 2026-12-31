@@ -81,8 +81,8 @@ function feedbackModal(target, onSent) {
 }
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
-const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|tales|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -213,12 +213,12 @@ function home() {
   page({ title: 'Guftagu', back: null, heading: mark }, cant(),
     heard > 0 && h('p', { class: 'quiet' }, [tr('%d heard', heard), streak === 1 ? tr('1 day in a row') : streak > 1 && tr('%d days in a row', streak)].filter(Boolean).join(' · ')),
     !online ? [offlineHome(), remember] : [
-      remember,
+      levelOffer(), remember,
       pick && [h('h2', {}, tr('Take in')), h('section', { class: 'panel soft' }, h('h3', {}, t.done ? tr("You've done today's. One more?") : tr("Today's recording")), h('p', {}, h('b', {}, pick.name)), h('p', { class: 'quiet' }, [pick.time, pick.who, pick.place].join(' · ')), pick === t && h('p', { class: 'quiet' }, why(n)), link(tr('Listen'), `/r/${pick.id}`, 'main', 'play'))],
       h('h2', {}, tr('Use it')), use(), recordingsCard(),
       offers(), more.length > 0 && [h('h2', {}, tr('Next for you')), list(more)]],
     quiet('Want more? Take something in from the Library, or try it in Practise.'),
-    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Speaking practice and reminders. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
+    h('section', { class: 'panel' }, h('h3', {}, tr('There is more in the Android app')), quiet('Reminders, and stories sent straight from a helper\'s phone. You can take your progress along with a backup.'), out(tr('Get the Android app'), RELEASES)),
     credits())
 }
 
@@ -227,12 +227,14 @@ const room = (to, title, pic, sub) => h('li', {}, h('a', { class: 'card tile', h
 const rooms = list => h('ul', { class: 'tiles two' }, list)
 function library() {
   const online = navigator.onLine, total = web.all('').rows.length
-  page({ title: tr('Library'), back: null }, link(tr('Search by word or title'), '/all', 'edge'), rooms([
+  page({ title: tr('Library'), back: null }, h('div', { class: 'row' }, link(tr('Search by word or title'), '/all', 'edge'), link(tr('Look up a word'), '/look', 'edge')),
+    web.play.flows() && card('/listen', k('Keep listening'), k('Recordings at your level, one after another, until you stop')), web.play.shelved(voice.can()) && card('/shelf', k('Your listening shelf'), k("What you've already worked through, one after another")), rooms([
     room('/all', k('Real voices'), 'voices', count(total)),
     room('/library/videos', k('Videos'), 'world', !online && tr('Needs the internet')),
     room('/books', k('Picture books'), 'rain', tr('The pictures tell you what the words mean')),
     room('/strips', k('Everyday scenes'), 'bazaar', tr('Four pictures to put in order')),
     room('/stories', k('Stories'), 'stories', tr('To hear and to read')),
+    room('/phrases', k('Phrases'), 'talks', tr('Each set for one kind of moment')), room('/shows', k('Shows and podcasts'), 'world', !online && tr('Needs the internet')),
     room('/recordings', k('Recordings and stories'), 'friends', tr('Yours, and only here'))]))
 }
 function videoRooms() {
@@ -256,14 +258,16 @@ function practise() {
 const PARTS = {
   speaking: [k('Speaking'), [['/say', k('Say what you know by ear'), k('Up to three tries at a word, beside a speaker')], ['/tell', k('Tell me about your day'), k('Talk for a minute or two, listen back, and get help from any AI assistant if you like.')], ['/topics', k('Things to talk about'), k('A question, and your own answer')],
     ['/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')], ['/life', k('Three stories from your life'), k('Tell each one now, and again every three months')], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself')],
+    ['/calls', k('Keep the talk going'), k("Short phrases from real phone calls, for when you'd otherwise fall silent")], ['/acts', k('Sorry, please, would you mind'), k("Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to")],
+    ['/forms', k('Ten real lines'), k('Hear one form in lines people really said, then tell something with it')], ['/sayings', k('A proverb for the moment'), k('Six moments, and what people say in them')], ['/routines', k('Routines'), k('Do it as you hear it, then say it, then teach it.')],
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
-  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
+  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/yesno', k('Yes or no?'), k('Hear a sentence about a picture you know. Is it true?')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
-  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')],
+  together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a helper, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
@@ -272,7 +276,8 @@ const PARTS = {
 function part(id) {
   const [title, ways] = PARTS[id] || []
   if (!title) return lost()
-  page({ title: tr(title), back: '/practise' }, ways.map(w => card(...w)))
+  const mine = id === 'ear' && web.hasPictures() && ['/pointed', k('Your picture words'), k('Listen, and point at each picture as you hear it.')]
+  page({ title: tr(title), back: '/practise' }, (mine ? [ways[0], mine, ...ways.slice(1)] : ways).map(w => card(...w)))
 }
 /** The one place for what people say to each other: recording, bringing in, and finding again. All of it stays in this browser. */
 async function recordings() {
@@ -286,9 +291,15 @@ async function recordings() {
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
+    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
     const saved = [...stories.filter(s => !s.about).map(s => ['/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
     if (saved.length) box.replaceChildren(h('h2', {}, tr('Saved on this device only')), h('ul', { class: 'list' }, saved.map(([to, s]) => h('li', {}, h('a', { class: 'card', href: to }, h('b', { dir: 'auto' }, s.title), s.speaker && h('span', { class: 'quiet', dir: 'auto' }, s.speaker))))))
   } catch { /* A browser that keeps nothing has nothing to list. */ }
+}
+/** What Today offers once practice says someone may be ready for the next level. */
+function levelOffer() {
+  const o = web.play.offer(); if (!o.ready) return null; const n = web.play.level(o.next)
+  return h('section', { class: 'panel soft' }, h('h3', {}, tr("You're ready for Level %d: %s", n.number, n.title)), h('p', { class: 'quiet' }, n.summary), h('div', { class: 'row' }, link(tr('Take the short check'), '/check', 'tonal'), button(tr('Stay here a bit longer'), () => { web.play.snooze(o.next); home() })))
 }
 const recordingsCard = () => card('/recordings', k('Recordings and stories'), k('Record someone you know, or bring in what you have'), 'voices')
 const recallCard = () => { const n = web.recallDue(); return n > 0 && h('a', { class: 'card', href: '/recall' }, h('b', {}, tr('Recall')), h('span', { class: 'quiet' }, tr('Cards ready: %d', n))) }
@@ -595,13 +606,13 @@ function recorder(signal) {
 let ownPages = null
 async function mine(name) {
   const at = location.href
-  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, load: { books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio), image: p => { const [at, name] = p.split('/'); return at === 'books' ? BOOKS + name : at === 'strips' ? STRIPS + name : at === 'wordless' ? WORDLESS + name : PICS['cover-' + name.replace('.jpg', '')] }, bar, recorder, sheet, ask, dict: new URL(A.dict, location).href, fetched, here: () => navigator.onLine ? null : [...off.kept], name: id => web.has(id) ? web.row(id).name : null, tile: p => h('img', { src: PICS[p] || BOOKS + p.replace('books/', ''), alt: '', class: PICS[p] ? 'leaf wide' : 'leaf' }), load: { pointing: loadPointing, routines: loadRoutines, boards: loadBoards, strips: loadStrips, si: loadSi, talks: loadTalks, real: loadReal, makes: loadMakes, phrases: loadPhrases, shows: loadShows, books: shelf, interviews: loadInterviews, roles: loadRoles, stories: loadStories, bridge: loadBridge, tales } }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
   if (at === location.href) return ownPages[name]()
 }
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+let taking = null, realLoading = null, makesLoading = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, boardsLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, rolesLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
@@ -613,6 +624,8 @@ const loadInterviews = () => web.hasInterviews() ? null : interviewsLoading ??= 
 const loadRoles = () => web.hasRolePlays() ? null : rolesLoading ??= reading(A.role_plays).then(t => web.loadRolePlays(t)).finally(() => { rolesLoading = null })
 const loadRounds = () => web.hasRounds() ? null : roundsLoading ??= reading(A.rounds).then(t => web.loadRounds(t)).finally(() => { roundsLoading = null })
 const loadShows = () => web.hasShows() ? null : showsLoading ??= reading(A.shows).then(t => web.loadShows(t)).finally(() => { showsLoading = null })
+const loadReal = () => web.more.hasReal() ? null : realLoading ??= reading(A.real).then(t => web.more.loadReal(t)).finally(() => { realLoading = null })
+const loadMakes = () => web.more.hasMakes() ? null : makesLoading ??= reading(A.make).then(t => web.more.loadMakes(t)).finally(() => { makesLoading = null })
 const tales = () => web.hasTales() ? null : taking ??= reading(A.tales).then(t => web.tales(t)).finally(() => { taking = null })
 /** And the picture books. */
 const shelf = () => web.hasBooks() ? null : shelving ??= reading(A.books).then(t => web.shelf(t)).finally(() => { shelving = null })
@@ -946,6 +959,7 @@ async function together() {
     function advance(known) {
       const s = queue.shift()
       if (!s) return finish()
+      if (s.meets) web.meet(s.meets) // Kept however far they get.
       if (s.checked) {
         const same = w => w.ur === s.word.ur, again = s.tries ? notYet.some(same) : seen.has(s.word.ur)
         seen.add(s.word.ur)
@@ -985,7 +999,8 @@ async function together() {
       page({ ...top, progress: 100, bottom: [link(tr('Record session recap'), '/recap', 'edge', 'mic'), link(tr('Go to the start'), '/', 'main')] },
         h('h2', {}, tr('Session done')),
         h('p', {}, tr('Knew it: %d', knew.length)),
-        notYet.length > 0 && h('p', {}, tr('Not yet: %d', notYet.length)))
+        notYet.length > 0 && h('p', {}, tr('Not yet: %d', notYet.length)),
+        web.hasPictures() && link(tr('Your picture words'), '/pointed', 'edge'))
     }
     leave = time; show()
   }
@@ -1066,7 +1081,7 @@ async function phonemeSession(id) {
 // ---- First words, one at a time (Phase 1A). The app's own rules decide what comes next.
 const pointAgain = (title, back, go) => page({ title, back }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), go, 'main'))
 async function pointList() {
-  const mine = here(), title = tr('First words, one at a time'); try { await loadPointing() } catch { return mine === here() && pointAgain(title, '/', pointList) } if (mine !== here()) return
+  const mine = here(), title = tr('First words, one at a time'); try { await loadPictures() } catch { return mine === here() && pointAgain(title, '/', pointList) } if (mine !== here()) return
   const met = web.pointed().length
   page({ title, back: '/' },
     quiet("Listen, and tap the picture. There's nothing to read or say."),
@@ -1074,7 +1089,7 @@ async function pointList() {
       h('b', {}, p.title), h('span', { class: 'quiet' }, p.sub), p.done && h('span', { class: 'fit' }, tr('Finished')))))),
     met > 0 && h('a', { class: 'card', href: '/pointed' }, h('b', {}, tr('Your picture words')), h('span', { class: 'quiet' }, tr('Pictures: %d', met))))
 }
-const pointTile = (pic, n, cls, tap) => h('button', { type: 'button', class: 'which' + cls, 'aria-label': tr('Picture %d', n), onclick: tap }, h('img', { src: PICS[pic], alt: '', class: 'leaf wide' }), cls && h('i', { 'aria-hidden': 'true' }, '✓'))
+const pointTile = (pic, n, cls, tap, numbered) => h('button', { type: 'button', class: 'which' + cls, 'aria-label': tr('Picture %d', n), onclick: tap }, h('img', { src: PICS[pic], alt: '', class: 'leaf wide', loading: numbered ? 'lazy' : null }), numbered && h('span', { class: 'number', 'aria-hidden': 'true' }, n), cls && h('i', { 'aria-hidden': 'true' }, '✓'))
 /** Pictures that say their names when tapped, with the words only when asked for. */
 function pointWords(items) {
   const box = h('div', { class: 'part' }); let shown = false
@@ -1083,11 +1098,35 @@ function pointWords(items) {
     h('div', { class: 'whiches' }, items.map((i, n) => h('div', {}, pointTile(i.pic, n + 1, '', () => voice.say('pointed', [i.say], { whole: true })), shown && scripts(i.line, { en: !web.settings().only })))))
   draw(); return box
 }
+/** What the learner's picture words take: the packs and routines, and the boards for someone who finished one before each picture was kept by itself. */
+const loadPictures = () => Promise.all([loadPointing(), loadRoutines(), web.pointedBoards() && loadBoards()])
+/** Every picture met so far, numbered in the order it was met. No word is shown until it is asked for. */
 async function pointed() {
-  const mine = here(), title = tr('Your picture words'); try { await loadPointing() } catch { return mine === here() && pointAgain(title, '/point', pointed) } if (mine !== here()) return
-  const items = web.pointed()
-  if (!items.length) return page({ title, back: '/point' }, quiet("The pictures you've learned by ear will be here."), link(tr('First words, one at a time'), '/point', 'main'))
-  page({ title, back: '/point' }, quiet('Listen, and point at each picture as you hear it.'), pointWords(items))
+  const mine = here(), title = tr('Your picture words'); try { await Promise.all([loadPictures(), voice.ready()]) } catch { return mine === here() && pointAgain(title, '/point', pointed) } if (mine !== here()) return
+  const items = web.pointed(), mute = !voice.can(), foot = h('div', { class: 'part' }); let shown = false, last = -1, now = -1
+  if (!items.length) return page({ title, back: '/point' }, quiet('Every picture you meet will be here, in the order you met it.'), link(tr('First words, one at a time'), '/point', 'main'))
+  // Its own name for each way of listening, so that one picture said by itself isn't taken for going through them.
+  const play = n => voice.say('pictures', items.slice(n).map(i => i.say), { first: n, whole: true })
+  const boxes = items.map((i, n) => h('div', {}, pointTile(i.pic, n + 1, '', () => { last = n; if (mute) return draw(); foots(false); voice.say('pointed', [i.say], { whole: true }) }, true)))
+  const words = items.map(() => null)
+  function draw() {
+    items.forEach((i, n) => { const on = shown || mute && n === last
+      if (on && !words[n]) boxes[n].append(words[n] = scripts(i.line, { en: !web.settings().only })); else if (!on && words[n]) { words[n].remove(); words[n] = null } })
+  }
+  let drawn = null
+  // Drawn only when it changes, since the voice tells of every word.
+  const foots = going => { const is = going || last; if (is === drawn) return; drawn = is; foot.replaceChildren(...going ? [button(tr('Stop'), () => voice.stop(), 'main', 'stop')]
+    : [button(tr('Play all'), () => play(0), 'main', 'play'), last > 0 && button(tr('Go on from picture %d', last + 1), () => play(last), 'plain')].filter(Boolean)) }
+  const show = h('div', { class: 'row' }), chips = () => show.replaceChildren(chip(tr('Show the words'), shown, () => { shown = !shown; chips(); draw() })); chips()
+  page({ title, back: '/point', bottom: mute ? null : foot }, sends(), quiet(mute ? "Tap a picture to see what it's called." : 'Listen, and point at each picture as you hear it.'), show, h('div', { class: 'whiches' }, boxes))
+  voice.watch(p => {
+    const going = p.id === 'pictures' && (p.state === 'loading' || p.state === 'playing'), at = going && p.state === 'playing' ? p.line : -1
+    if (at !== now) {
+      boxes[now]?.firstChild.classList.remove('right'); now = at
+      if (now >= 0) { last = now; const b = boxes[now].firstChild, q = b.getBoundingClientRect(); b.classList.add('right'); if (q.top < 100 || q.bottom > innerHeight - 170) b.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+    }
+    foots(going)
+  }, view.signal)
 }
 async function pointSession(id) {
   const mine = here(); try { await loadPointing() } catch { return mine === here() && pointAgain(tr('First words, one at a time'), '/point', () => pointSession(id)) } if (mine !== here()) return
@@ -1114,6 +1153,31 @@ async function pointSession(id) {
   leave = time; show()
 }
 
+// ---- True or false, about pictures the learner has met. YesNoRun in the core has the rules.
+async function yesNo() {
+  const mine = here(), top = { title: tr('Yes or no?'), back: '/practise/ear' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, top.back, yesNo) } if (mine !== here()) return
+  let run, helper = false; const [time, to] = timed(), speak = line => voice.say('yesno', [line], { whole: true })
+  const start = () => { run = web.yesNo(Math.floor(Math.random() * 2 ** 31)); show() }
+  function show() {
+    if (!run) return page(top, h('p', {}, tr('This is about pictures you already know. Learn a few first.')), link(tr('First words, one at a time'), '/point', 'main'))
+    const s = run.step()
+    if (!s) {
+      voice.stop(); run.keep(); time()
+      return page({ ...top, progress: 100, bottom: [button(tr('Another round'), start, 'edge'), link(tr('Finish'), top.back, 'main')] },
+        h('h2', {}, tr('You understood %d of %d', run.right(), run.total)), quiet('Tap a picture to hear it again.'), pointWords(run.items))
+    }
+    const mute = !helper && !voice.can(), script = web.settings().hindiFirst ? 'hi' : 'ur', words = () => scripts(s.say, { en: !web.settings().only }), answer = yes => to(() => { run.answer(yes); show() })
+    page({ ...top, progress: 100 * run.progress(), bottom: s.telling ? button(tr('Next'), () => to(() => { run.goOn(); show() }), 'main') : h('div', { class: 'either' }, button(tr('No'), () => answer(false), 'main'), button(tr('Yes'), () => answer(true), 'main')) },
+      h('div', { class: 'row' }, chip(tr('Solo'), !helper, () => { helper = false; show() }), chip(tr('With a helper'), helper, () => { helper = true; voice.stop(); show() })),
+      h('img', { src: PICS[s.pic], alt: tr('Picture %d', 1), class: 'leaf wide' }),
+      h('h2', {}, tr(s.telling ? 'Not quite. This is how it is:' : 'Is that true?')),
+      helper ? h('div', { class: 'panel' }, quiet(s.telling ? 'Tell them how it is.' : 'Say this aloud. They answer, and you tap what they said.'), h('p', { class: 't big', lang: script, dir: script === 'ur' ? 'rtl' : 'ltr' }, s.say[script]))
+        : mute ? words() : button(tr('Listen'), () => speak(s.say), 'tonal', 'play'),
+      s.telling && !helper && !mute && button(tr('Show the words'), e => e.currentTarget.replaceWith(words())))
+    if (!helper && !mute) speak(s.say)
+  }
+  leave = time; start()
+}
 // ---- Number bingo for two to four on one screen, or for any number of people who write their own cards. Bingo in the core has the rules.
 async function bingo() {
   const mine = here(), top = { title: tr('Number bingo'), back: '/' }; try { await loadPointing() } catch { return mine === here() && pointAgain(top.title, '/', bingo) } if (mine !== here()) return
@@ -1261,7 +1325,7 @@ async function putList() {
 /** A drawing made just now. It goes into the page itself, since pictures may only come from files. */
 const drawn = svg => { const s = document.importNode(new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement, true); s.setAttribute('aria-hidden', 'true'); return s }
 async function putSession(id) {
-  const mine = here(); try { await loadBoards() } catch { return mine === here() && pointAgain(tr('Put it there'), '/put', () => putSession(id)) } if (mine !== here()) return
+  const mine = here(); try { await Promise.all([loadBoards(), loadPointing()]) } catch { return mine === here() && pointAgain(tr('Put it there'), '/put', () => putSession(id)) } if (mine !== here()) return
   const run = web.boardSession(id, Math.floor(Math.random() * 2 ** 31)); if (!run) return lost()
   const top = { title: run.title, back: '/put' }, [time, to] = timed(); let helper = false, held = null, begun = false
   const speak = line => voice.say('put', [line], { whole: true })
@@ -2059,7 +2123,8 @@ function you() {
     h('section', { class: 'panel soft' },
       h('h3', {}, tr('Your learning')),
       h('p', {}, [tr('%d days in a row', streak), tr('%d heard', heard), tr('Kept: %d', wordsKept)].join(' · ')),
-      phaseRow && quiet('Level %d: %s', +phaseRow[0], tr(phaseRow[1]))),
+      phaseRow && quiet('Level %d: %s', +phaseRow[0], tr(phaseRow[1])),
+      web.play.offer().try && h('p', {}, tr("Think you're ready for the next level?")), h('div', { class: 'row' }, web.play.offer().try && link(tr('Take the short check'), '/check', 'edge'), link(tr('Check by ear'), '/placement', 'edge'))),
     h('details', { id: 'settings', open: settingsOpen, ontoggle: e => { settingsOpen = e.target.open } }, h('summary', {}, tr('Settings')),
     h('section', { class: 'panel' }, h('h3', {}, tr('Learning path')), h('h4', {}, tr('Where on the Hindi–Urdu spectrum?')), h('div', { class: 'row' }, SPECTRA.map(([stop, label]) => chip(tr(label), s.spectrum === +stop, () => { web.spectrum(+stop); again() }))), quiet(SPECTRA.find(([stop]) => +stop === s.spectrum)?.[2] ?? ''),
       h('h4', {}, tr('Where are you starting from?')), h('div', { class: 'row' }, PHASES.map(([num, title]) => chip(tr('Level %d: %s', +num, tr(title)), s.phase === +num, () => { web.phase(+num); again() }))),
@@ -2090,6 +2155,13 @@ let leave = null   // what to do on the way out of a recording
 let drawing = ''   // the address of the page last asked for
 addEventListener('pagehide', () => { voice.stop(); leave?.() })
 // ---- Local-only private recording studio (IndexedDB, zero network uploads).
+/** Somebody's recording in [audio], where one tap puts the place it has reached on the list to ask more about. */
+function askHere(st, audio) {
+  const own = web.mine, count = h('p', { class: 'quiet', role: 'status' }), from = own.askedHere(st.id).origin, add = button(tr('Ask more about this'), () => { own.askHere(st.id, audio.currentTime); show() }, 'edge')
+  const show = () => { const n = own.askedHere(st.id).count; count.replaceChildren(...n ? [tr('On your list from this recording: %d', n), ' ', h('a', { href: '/askmore' }, tr('What to ask more about'))] : []) }
+  const look = () => { add.disabled = !(audio.currentTime > 0) }; audio.addEventListener('timeupdate', look); look(); show()
+  return [audio, add, count, from && h('a', { class: 'card', href: `/askmore?n=${from.key}` }, h('b', {}, tr('This came from another story')), h('span', { class: 'quiet', dir: 'auto' }, from.source))]
+}
 async function studioPage() {
   const mine = here(), signal = coming.signal
   const studio = await import(A.studio)
@@ -2158,6 +2230,7 @@ async function studioPage() {
     stopAudio()
     const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own.
     if (mine !== here() || signal.aborted) return
+    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart })))
     if (!rows.length) {
       listBox.replaceChildren(quiet('No stories saved here yet.'))
       return
@@ -2213,7 +2286,7 @@ async function studioPage() {
       return h('section', { class: 'panel', 'data-story-id': st.id },
         h('h3', {}, st.title),
         st.speaker && h('p', { class: 'quiet' }, st.speaker),
-        u && h('audio', { controls: true, src: u }),
+        u && askHere(st, h('audio', { controls: true, src: u })),
         st.transcript && h('p', { dir: 'auto' }, st.transcript),
         clarChips.length > 0 && h('div', { class: 'play' }, h('b', {}, tr('Clarifying words (Word · Sentence · Word)')), ...clarChips),
         h('details', {},
@@ -2692,7 +2765,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/askmore', '/sentences', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()
@@ -2711,6 +2784,7 @@ function route() {
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/point') return pointList()
   else if (p.startsWith('/point/')) return pointSession(arg)
+  else if (p === '/yesno') return yesNo()
   else if (p === '/do') return doList()
   else if (p.startsWith('/do/')) return doRoutine(arg)
   else if (p === '/put') return putList()

@@ -56,14 +56,14 @@ Packs follow the subjects of meetings 1–15: people, animals, kitchen, home, ro
 
 ### P1-05 · The talking picture dictionary
 Each meeting ends by adding its pictures to one numbered set with a voice. The learner goes back to it at home, pointing as they listen.
-- Must: every item a learner has met is on one page, in the order they met it.
+- Must: every item a learner has met is on one page, in the order they met it: named in a pack, by a helper, in a routine or on a board, and also when they left halfway.
 - Must: tapping a picture says it; "play all" goes through them in order.
 - Must: it never shows words until the learner asks.
-- Status: partial
+- Must: a picture keeps its number.
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: ui/src/commonMain/kotlin/app/guftagu/PointScreen.kt#PointedScreen, core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun met
-- Gap: It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it.
+- Have: core/src/commonMain/kotlin/app/guftagu/PictureBook.kt#fun items, core/src/commonTest/kotlin/app/guftagu/PictureBookTest.kt#aPackLeftHalfwayJoinsWithWhatWasNamedAndNothingElse, ui/src/commonMain/kotlin/app/guftagu/PictureBookScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/PictureBookScreenTest.kt#theVoiceGoesThroughThemAllAndThePageKeepsUp, web/test/point.test.mjs
 - Source: Phase 1 guide, end of every meeting from 1 on
 
 ### P1-06 · Hear it and do it
@@ -114,9 +114,10 @@ I, you, we, they; me, him, her; whose. Learnt from pictures of people doing thin
 A true or false sentence about a picture. It is quick, and shows that the whole sentence was understood.
 - Must: true and false sentences about pictures the learner already knows, alone or with a helper.
 - Must: false sentences differ in one thing only.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-02, P1-03
+- Have: core/src/commonMain/kotlin/app/guftagu/YesNo.kt#class YesNoRun, core/src/commonTest/kotlin/app/guftagu/YesNoTest.kt#falseSentencesDifferInOneThing, ui/src/commonMain/kotlin/app/guftagu/YesNoScreen.kt, web/test/yesno.test.mjs
 - Source: Phase 1 guide, meetings 9 and 10
 
 ### P1-11 · Being polite from the first day

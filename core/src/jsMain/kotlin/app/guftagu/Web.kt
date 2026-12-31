@@ -244,6 +244,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 "word" to s.word.data(),
                 "tries" to if (s.part == Doing.NAME) ladder(s.said) else null,
                 "pic" to (s.picture ?: ""),
+                "meets" to s.named,
                 "among" to s.among.toTypedArray(),
                 "pages" to s.pages.toTypedArray(),
             ))
@@ -324,16 +325,26 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun loadPointing(packs: String, numbers: String) = content.pointing(packs, numbers)
     fun pointPacks() = content.pointing.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
     private fun PointItem.data() = json("pic" to picture, "line" to line.data(), "say" to name().data())
-    /** Every picture met so far, in order. */
-    fun pointed() = PointPack.met(content.pointing, store).data { it.data() }
+    /** Every picture met so far, in order. The packs and routines have to be here, and the boards too where [pointedBoards] says so. */
+    fun pointed() = PictureBook.items(content, store).data { it.data() }
+    fun hasPictures() = store.pictures.isNotEmpty()
+    fun pointedBoards() = store.pictures.any { "${Board.KIND}:" in it }
+    fun meet(picture: String) = store.meet(picture)
     /** One session: step() is what to do now, or null at the end, and tap() answers it. */
     fun pointSession(id: String, seed: Int): dynamic {
         val p = content.pointing.find { it.id == id } ?: return null
         val order = p.order(PointPack.done(content.pointing, store), seed); val run = PointRun(order, seed)
         return json("title" to tongue.say(p.title), "items" to order.data { it.data() },
-            "step" to { run.step?.let { s -> json("naming" to s.naming, "pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray()) } },
+            "step" to { run.step?.let { s -> store.meet(PictureBook.of(s)); json("naming" to s.naming, "pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray()) } },
             "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
             "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
+    /** A round of true and false about the pictures met so far, or null while there are too few: step() is what is said, or null at the end. */
+    fun yesNo(seed: Int): dynamic {
+        val run = YesNoRun(YesNo(content.pointing), YesNo.known(content, store), seed); if (run.total == 0) return null
+        return json("total" to run.total, "items" to run.items.data { it.data() }, "right" to { run.right }, "progress" to { run.progress },
+            "step" to { run.step?.let { c -> json("pic" to c.item.picture, "telling" to run.telling, "say" to (if (run.telling) c.truth else c.say).data()) } },
+            "answer" to { yes: Boolean -> run.answer(yes) }, "goOn" to { run.goOn() }, "keep" to { run.keep(store, content.common, aim.words) })
     }
     // ---- The number game (Phase 1A).
     fun numberLine(n: Int) = content.numbers.getValue(n).data()
@@ -352,7 +363,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val r = content.routines.find { it.id == id } ?: return null
         val back = r.back(content.routines, store, seed); val run = CommandRun(back, r.commands, seed)
         return json("title" to tongue.say(r.title), "pic" to r.cover, "ready" to r.ready(content.routines, store).map { tongue.say(it) }.toTypedArray(), "back" to back.isNotEmpty(), "commands" to r.commands.data { it.data() },
-            "step" to { run.step?.let { s -> json("showing" to s.showing, "command" to s.command.data()) } }, "answer" to { did: Boolean -> run.answer(did) },
+            "step" to { run.step?.let { s -> store.meet(PictureBook.of(s)); json("showing" to s.showing, "command" to s.command.data()) } }, "answer" to { did: Boolean -> run.answer(did) },
             "progress" to { run.progress }, "known" to { r.commands.count { it in run.known } }, "keep" to { r.keep(store, content.common, aim.words, run.known, run.missed) })
     }
     // ---- Boards to put things on by ear (Phase 1A).
@@ -366,7 +377,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val b = content.boards.find { it.id == id } ?: return null; val art = boardArt ?: return null; val run = MoveRun(b, seed)
         return json("title" to tongue.say(b.title), "needs" to tongue.say(b.needs), "count" to b.places.size,
             "places" to b.places.data { json("id" to it.id, "x" to it.spot.x, "y" to it.spot.y) }, "things" to b.things.data { json("id" to it.id, "svg" to art.picture(it.drawn).svg()) },
-            "step" to { run.step?.let { s -> json("part" to s.part.name, "place" to s.place.id, "say" to s.say.data(), "places" to s.places.map { it.id }.toTypedArray(), "things" to s.things.map { it.id }.toTypedArray(), "at" to json(*s.at.map { (p, t) -> p.id to t.id }.toTypedArray())) } },
+            "step" to { run.step?.let { s -> store.meet(PictureBook.of(s, content)); json("part" to s.part.name, "place" to s.place.id, "say" to s.say.data(), "places" to s.places.map { it.id }.toTypedArray(), "things" to s.things.map { it.id }.toTypedArray(), "at" to json(*s.at.map { (p, t) -> p.id to t.id }.toTypedArray())) } },
             "svg" to { helped: Boolean -> b.picture(art, run.step?.let { if (helped) it.after else it.at } ?: run.now).svg() }, "now" to { run.now.entries.toList().data { (p, t) -> json("place" to p.id, "line" to b.isAt(t, p).data()) } },
             "take" to { answer: String -> run.take(answer) }, "progress" to { run.progress }, "known" to { run.known }, "keep" to { b.keep(store, content.common, aim.words, run.knownLines, run.missedLines) })
     }
@@ -620,6 +631,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val parts = file.split('\u000C')
         book = Dictionary(parts[0], parts.getOrElse(1) { "" })
     }
+    /** Words for what was [typed] in any script or in English, the likeliest first, or those spelled much like it when [close]. Null until the dictionary is here. */
+    fun look(typed: String): dynamic { val b = book ?: return null; val hits = b.search(typed, 40)
+        return json("close" to hits.isEmpty(), "words" to hits.ifEmpty { b.close(typed) }.data { json("line" to it.found.head.line.data(), "gloss" to (it.gloss ?: ""), "kind" to it.found.part.called) }) }
     /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
     fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
         val tw = b.twinsOf(f.head, set.effectiveSpectrum, 4)
@@ -644,6 +658,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 
+    /** Phrases, sayings, routines, and lines picked from the recordings. */
+    val more by lazy { WebMore(store, content, clips) { en, args -> tongue.say(en, *args) } }
+    /** Listening without stopping, and the short checks. */
+    val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
     val mine by lazy { WebOwn(store, content) { en, args -> tongue.say(en, *args) } }
 

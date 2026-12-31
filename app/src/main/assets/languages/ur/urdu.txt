@@ -1557,7 +1557,7 @@ Try again | پھر کوشش کیجیے | फिर कोशिश कीजि�
 You've done today's. One more? | آج کی سن چکے۔ ایک اور؟ | आज की सुन चुके। एक और?
 Today's recording | آج کی ریکارڈنگ | आज की रिकॉर्डिंग
 There is more in the Android app | اینڈرائڈ ایپ میں اور بھی بہت کچھ ہے | एंड्रॉइड ऐप में और भी बहुत कुछ है
-Speaking practice and reminders. You can take your progress along with a backup. | بولنے کی مشق اور یاد دہانی۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | बोलने की मश्क़ और याद-दहानी। नक़्ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
+Reminders, and stories sent straight from a helper's phone. You can take your progress along with a backup. | یاد دہانی، اور مددگار کے فون سے سیدھی آنے والی کہانیاں۔ نقل کے ساتھ آپ کی ترقی بھی وہاں جا سکتی ہے۔ | याद-दिहानी, और मददगार के फ़ोन से सीधी आने वाली कहानियाँ। नक़ल के साथ आपकी तरक़्क़ी भी वहाँ जा सकती है।
 Cards ready: %d | دہرانے کو تیار کارڈ: %d | दोहराने को तैयार कार्ड: %d
 Get the Android app | اینڈرائڈ ایپ لیجیے | एंड्रॉइड ऐप लीजिए
 You're offline. These are the recordings you kept. | ابھی انٹرنیٹ نہیں ہے۔ یہ وہ ریکارڈنگ ہیں جو آپ نے رکھی ہیں۔ | अभी इंटरनेट नहीं है। ये वो रिकॉर्डिंग हैं जो आपने रखी हैं।
@@ -2942,7 +2942,9 @@ Your picture words | آپ کے تصویری لفظ | आपके तस्व�
 Pictures: %d | تصویریں: %d | तस्वीरें: %d
 Play all | سب سنیے | सब सुनिए
 Listen, and point at each picture as you hear it. | سنیے، اور ہر تصویر سنتے ہی اس پر انگلی رکھیے۔ | सुनिए, और हर तस्वीर सुनते ही उस पर उँगली रखिए।
-The pictures you've learned by ear will be here. | جو تصویریں آپ سن کر پہچان لیں گے، وہ یہاں ملیں گی۔ | जो तस्वीरें आप सुनकर पहचान लेंगे, वे यहाँ मिलेंगी।
+Every picture you meet will be here, in the order you met it. | جو تصویر بھی آپ کے سامنے آئے گی، وہ یہاں ملے گی، اسی ترتیب سے۔ | जो तस्वीर भी आपके सामने आएगी, वह यहाँ मिलेगी, उसी क्रम से।
+Go on from picture %d | تصویر %d سے آگے سنیے | तस्वीर %d से आगे सुनिए
+Tap a picture to see what it's called. | تصویر دبائیے، اس کا نام دکھائی دے گا۔ | तस्वीर दबाइए, उसका नाम दिखाई देगा।
 Animals and the sky | جانور اور آسمان | जानवर और आसमान
 Four animals, the sun and the moon | چار جانور، سورج اور چاند | चार जानवर, सूरज और चाँद
 On the table | میز پر | मेज़ पर
@@ -4645,3 +4647,23 @@ The talk stays on this phone only, with the names you give the stories. Once you
 Pieces of it can still be heard in the talks you recorded about it. | اس پر جو بات چیت آپ نے ریکارڈ کی، اس میں اس کے ٹکڑے پھر بھی سنائی دیں گے۔ | इस पर जो बातचीत आपने रिकॉर्ड की, उसमें इसके टुकड़े फिर भी सुनाई देंगे।
 Delete the talks too | وہ بات چیت بھی ہٹائیں | वह बातचीत भी हटाएँ
 Delete only this | صرف یہ ہٹائیں | सिर्फ़ यह हटाएँ
+Each set for one kind of moment | ہر مجموعہ ایک طرح کے موقعے کے لیے | हर संग्रह एक तरह के मौक़े के लिए
+Do it as you hear it, then say it, then teach it. | سن کر کیجیے، پھر بولیے، پھر کسی کو سکھائیے۔ | सुनकर कीजिए, फिर बोलिए, फिर किसी को सिखाइए।
+Sets of phrases, each for one kind of moment. They come back in Recall. | جملوں کے مجموعے، ہر ایک ایک طرح کے موقعے کے لیے۔ یہ بعد میں دہرانے کے لیے واپس آتے ہیں۔ | जुमलों के संग्रह, हर एक एक तरह के मौक़े के लिए। ये बाद में दोहराने के लिए वापस आते हैं।
+Type a word you heard, however you would spell it. | جو لفظ سنا ہو لکھیے، ہجے جیسے بھی ہوں۔ | जो लफ़्ज़ सुना हो लिखिए, हिज्जे जैसे भी हों।
+Listen there, come back, and talk about it here. | وہاں سنیے، واپس آئیے، اور یہاں اس پر بات کیجیے۔ | वहाँ सुनिए, वापस आइए, और यहाँ उस पर बात कीजिए।
+It opens outside Guftagu, in another tab. It isn't ours, and nobody here has checked every episode. | یہ گفتگو سے باہر، دوسرے ٹیب میں کھلتا ہے۔ یہ ہمارا نہیں ہے، اور ہم نے ہر قسط جانچی نہیں ہے۔ | यह गुफ़्तगू से बाहर, दूसरे टैब में खुलता है। यह हमारा नहीं है, और हमने हर क़िस्त जाँची नहीं है।
+The list stays with your progress in this browser and in your backups. Leave out names and anything private. | یہ فہرست آپ کی باقی پیش رفت کے ساتھ اسی براؤزر میں اور آپ کے بیک اپ میں رہتی ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह सूची आपकी बाक़ी प्रगति के साथ इसी ब्राउज़र में और आपके बैकअप में रहती है। नाम और निजी बातें मत लिखिए।
+Your plan for the weeks ahead, from what people told you | آنے والے ہفتوں کا منصوبہ، لوگوں کی سنائی ہوئی باتوں سے | आने वाले हफ़्तों की योजना, लोगों की सुनाई हुई बातों से
+What your helper records stays in this browser, and goes when you delete your own recording. What you write is in your backups too, so leave out names and anything private. | مددگار کی ریکارڈنگ اسی براؤزر میں رہتی ہے، اور آپ کی ریکارڈنگ مٹانے پر مٹ جاتی ہے۔ جو آپ لکھتے ہیں وہ بیک اپ میں بھی جاتا ہے، اس لیے نام اور نجی باتیں مت لکھیے۔ | मददगार की रिकॉर्डिंग इसी ब्राउज़र में रहती है, और आपकी रिकॉर्डिंग मिटाने पर मिट जाती है। जो आप लिखते हैं वह बैकअप में भी जाता है, इसलिए नाम और निजी बातें मत लिखिए।
+Yes or no? | ہاں یا نہیں؟ | हाँ या नहीं?
+Hear a sentence about a picture you know. Is it true? | جانی پہچانی تصویر کے بارے میں ایک جملہ سنیے۔ کیا یہ سچ ہے؟ | जानी-पहचानी तस्वीर के बारे में एक वाक्य सुनिए। क्या यह सच है?
+Some sentences are true and some aren't. Only one thing is ever wrong. | کچھ جملے سچ ہیں، کچھ نہیں۔ غلطی ہمیشہ ایک ہی بات میں ہوتی ہے۔ | कुछ वाक्य सच हैं, कुछ नहीं। ग़लती हमेशा एक ही बात में होती है।
+This is about pictures you already know. Learn a few first. | یہ ان تصویروں کے بارے میں ہے جو آپ پہچانتے ہیں۔ پہلے کچھ تصویریں سیکھ لیجیے۔ | यह उन तस्वीरों के बारे में है जो आप पहचानते हैं। पहले कुछ तस्वीरें सीख लीजिए।
+Is that true? | کیا یہ سچ ہے؟ | क्या यह सच है?
+Yes | ہاں | हाँ
+No | نہیں | नहीं
+Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: | ऐसा नहीं। असल में यूँ है:
+You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
+Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
+Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
