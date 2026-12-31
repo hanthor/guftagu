@@ -158,6 +158,8 @@ for (const p of web.phonemes()) page(`phonemes/${p.id}.html`, `/phonemes/${p.id}
 page('point.html', '/point', 'First words · Guftagu', 'Your first Hindi and Urdu words by ear: two pictures to begin with, then one more at a time.', 'First words, one at a time')
 for (const p of web.pointPacks()) page(`point/${p.id}.html`, `/point/${p.id}`, `${p.title} · Guftagu`, `${p.sub}. First Hindi and Urdu words by ear, one at a time.`, p.title)
 page('yesno.html', '/yesno', 'Yes or no? · Guftagu', 'Hear a sentence in Hindi or Urdu about a picture you know, and say whether it is true.', 'Yes or no?')
+page('refresh.html', '/refresh', 'The big review · Guftagu', 'Everything you have met so far in Hindi or Urdu comes back by ear, the longest unheard first.', 'The big review')
+page('race.html', '/race', 'Who finds it first? · Guftagu', 'A game for two on one screen: hear a word in Hindi or Urdu, and be the first to tap its picture.', 'Who finds it first?')
 page('do.html', '/do', 'Hear it and do it · Guftagu', 'Hindi and Urdu commands to hear and act out on your own, two to begin with, then one more at a time.', 'Hear it and do it')
 for (const r of web.routines()) page(`do/${r.id}.html`, `/do/${r.id}`, `${r.title} · Guftagu`, `${r.sub}. Hindi and Urdu commands to hear and act out on your own.`, r.title)
 page('put.html', '/put', 'Put it there · Guftagu', 'Hear in Hindi and Urdu where things go, in a room, a market and a town, and put them there.', 'Put it there')

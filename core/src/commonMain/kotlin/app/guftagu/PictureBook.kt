@@ -20,6 +20,7 @@ object PictureBook {
 
     /** Things to do that have one picture. "Sit down, and then clap" is made of two that are here already. */
     private fun deeds(routines: List<Routine>) = routines.flatMap { it.commands }.mapNotNull(::deed)
+    fun deeds(routine: Routine) = deeds(listOf(routine))
     private fun deed(c: Command) = c.deeds.singleOrNull()?.takeIf { !it.not }?.let { PointItem(it.picture, c.line, doing = true) }
 
     // What each kind of step names, or null when it asks for something met before.
