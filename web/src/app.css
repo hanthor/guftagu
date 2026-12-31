@@ -195,3 +195,5 @@ audio { width: 100%; }
     .scenes { display: grid; grid-template-columns: 1fr 1fr; }
   }
 }
+/* The code a phone scans is dark on white whatever the colours of the page. */
+svg.qr { width: min(18rem, 100%); height: auto; background: #fff; fill: #000; border-radius: 12px; align-self: center; shape-rendering: crispEdges; }
