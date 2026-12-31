@@ -104,14 +104,14 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - Plan again when the app opens, when practice is done, when settings change, and when iOS allows a background refresh.
 - **Done when** practising cancels that day's reminder and streak word, days off and quiet hours hold, and someone who stops opening the app hears less and less.
 - **Built, in the shared code:** `Notices.ahead` plans up to 64 notifications, and `Reminders.replan()` sets them.
-- **Still to do:** the app doesn't create `Reminders` or call it yet, so **the iPhone app sends no reminders**.
+- **In the app now:** it makes one `Reminders` for as long as it lives and plans the daily reminder, the evening word and the weekly summary again when it opens or comes forward, a few seconds after practice or settings change (`Replans`, so that other saves plan nothing), just before it goes to the background, after a backup is restored or merged, and when iOS allows a background refresh (`BGAppRefreshTask`, registered in `PhoneApp.swift`). Settings, Reminders offers those three kinds, the days and the hours. Phrase cards and lines to answer are left out of the plan until A3.2 and A3.3 handle them, even in a restored Android backup. **Not tried on an iPhone yet:** notifications arriving, and iOS running the refresh.
 
 **A3.2 Phrase cards in the notification.** *Size M*
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
-- **Still to do,** once the iPhone app plans its notifications (A3.1):
-  - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures.
+- **Still to do,** now that the iPhone app plans its notifications (A3.1):
+  - Create the app's `Reminders` with `PhrasePicture(...).attachment` and with phrase cards among its `kinds`, so that the cards have their pictures. Offer them on the reminders page.
   - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
   - Try it all in the running app.
 
@@ -119,12 +119,13 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - As a learner, I can type a reply in the notification and see a good answer.
 - **Done when** all three scripts are judged as on Android, and nothing I typed is stored or sent.
 - **Built, in the shared code:** the question, its buttons and the answer (`LineNotice`).
-- **Still to do:** pass what the learner types from the notification delegate to `LineNotice.answered`, and try it in the running app.
+- **Still to do:** pass what the learner types from the notification delegate to `LineNotice.answered`, plan this kind (add it to the app's `kinds`) and offer it on the reminders page, and try it in the running app.
 
 **A3.4 Asking permission.** *Size S*
 - iOS asks only once, so ask after the first finished practice, and only when the learner chooses reminders.
 - **Done when** refusing leaves a clear way to turn them on later.
-- **Built, in the shared code:** the rule for when to ask (`NotifyAsk`). **Still to do:** the app doesn't use it or ask yet.
+- **Built, in the shared code:** the rule for when to ask (`NotifyAsk`).
+- **In the app now:** `Notify` asks when the learner leaves a page after practising and when they change reminders, only while the rule says so. If the phone's answer was no, the reminders page says so and opens the app's page in the phone's settings. **Not tried on an iPhone yet.**
 
 ### Milestone 4: Release
 

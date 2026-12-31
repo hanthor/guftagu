@@ -45,10 +45,12 @@ internal fun NSCalendar.parts(at: LocalDateTime): NSDateComponents {
 /**
  * Keeps the iPhone's waiting notifications in step with the learner's practice.
  * [picture] draws the line of a phrase card, as [PhrasePicture.attachment] does; it may return null.
+ * Only [kinds] are planned, so that a kind the app can't yet handle when it is tapped isn't set.
  */
 class Reminders(private val content: Content, private val store: Store, private val words: Words,
                 private val calendar: () -> NSCalendar = { NSCalendar.currentCalendar },
-                private val picture: (String) -> UNNotificationAttachment? = { null }, centre: () -> NoticeCentre = { PhoneCentre() }) {
+                private val picture: (String) -> UNNotificationAttachment? = { null }, private val kinds: Set<Nudge> = Notices.KINDS,
+                centre: () -> NoticeCentre = { PhoneCentre() }) {
     private val centre by lazy(centre)
 
     /**
@@ -61,7 +63,7 @@ class Reminders(private val content: Content, private val store: Store, private 
     @OptIn(ExperimentalTime::class)
     fun replan(now: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())) {
         val t = store.settings.let { Tongue(words, it.urduOnly, it.appInHi, it.hindiFirst) }
-        val plan = Notices.ahead(content, store, t, now)
+        val plan = Notices.ahead(content, store, t, now, kinds = kinds)
         // Even with no reminders on: a card may still be showing.
         centre.register(PhraseNotice.categories(t) + LineNotice.category(t))
         centre.clearWaiting()

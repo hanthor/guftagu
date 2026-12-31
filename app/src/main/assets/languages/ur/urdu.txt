@@ -909,6 +909,7 @@ Show me one now | ابھی ایک دکھائیے | अभी एक दिखा
 Open phone settings | فون کی سیٹنگ کھولیے | फ़ोन की सेटिंग खोलिए
 Turn on the usual set | عام یاددہانیاں چالو کیجیے | आम याददिहानियाँ चालू कीजिए
 What's waiting today, with a button to start and one to be asked again in an hour. | آج کیا کیا باقی ہے۔ وہیں سے شروع کیجیے، یا ایک گھنٹے بعد پھر پوچھا جائے۔ | आज क्या-क्या बाक़ी है। वहीं से शुरू कीजिए, या एक घंटे बाद फिर पूछा जाए।
+A nudge to practise, at the time you choose. | آپ کے چنے ہوئے وقت پر مشق کی یاددہانی۔ | आपके चुने हुए वक़्त पर मश्क़ की याददिहानी।
 Cards you're due to review. See the meaning and mark them without opening the app. | جو جملے دہرانے ہیں۔ ایپ کھولے بغیر مطلب دیکھیے اور بتائیے کہ یاد تھا یا نہیں۔ | जो जुमले दोहराने हैं। ऐप खोले बग़ैर मतलब देखिए और बताइए कि याद था या नहीं।
 Someone says something to you once a day. Write back in the notification, then see a good answer. | دن میں ایک بار کوئی آپ سے کچھ کہتا ہے۔ وہیں جواب لکھیے، پھر ایک اچھا جواب دیکھیے۔ | दिन में एक बार कोई आपसे कुछ कहता है। वहीं जवाब लिखिए, फिर एक अच्छा जवाब देखिए।
 An evening word when a run of days is about to end. | سلسلہ ٹوٹنے کو ہو تو شام کو ایک بات۔ | सिलसिला टूटने को हो तो शाम को एक बात।
@@ -927,6 +928,7 @@ Less | کم | कम
 More | زیادہ | ज़्यादा
 Shall I remind you? | کیا آپ کو یاد دلایا جائے؟ | क्या आपको याद दिलाया जाए?
 A daily nudge, phrase cards and lines to answer, right in your notifications. | روز کی یاددہانی، جملوں کے کارڈ اور جواب دینے کو باتیں، سیدھے آپ کی اطلاعوں میں۔ | रोज़ की याददिहानी, जुमलों के कार्ड और जवाब देने को बातें, सीधे आपकी इत्तिलाओं में।
+A daily nudge, an evening word for your run of days and a summary of the week. | روز کی یاددہانی، لگاتار دنوں کے لیے شام کی ایک بات اور ہفتے کا خلاصہ۔ | रोज़ की याददिहानी, लगातार दिनों के लिए शाम की एक बात और हफ़्ते का ख़ुलासा।
 Choose reminders | یاددہانیاں چنیے | याददिहानियाँ चुनिए
 No, thank you | جی نہیں، شکریہ | जी नहीं, शुक्रिया
 # Learning to read

@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 
 // A phone, sound and downloads that do nothing, for the screens' tests on the JVM and on an iPhone simulator.
 
-internal class FakePhone : Phone {
+internal class FakePhone(override val reminds: Set<Nudge> = Nudge.entries.toSet()) : Phone {
     /** The player's answer, and what it was told to do. */
     var answer = "\"0,-1,0,0,0\""; val calls = mutableListOf<String>(); override var plays = true
     @Composable override fun Player(w: Watching, page: String, modifier: Modifier) { Box(modifier); LaunchedEffect(w) { w.run = { call, back -> if (call == YouTube.ASK) back(answer) else calls += call }; w.look() } }

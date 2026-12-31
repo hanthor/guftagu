@@ -177,6 +177,13 @@ class SharedScreensTest {
         phone.file = null; tap("Restore"); onNodeWithText("Couldn't open that file.").assertExists()
     }
 
+    @Test fun `a backup merged in plans the reminders anew`() = runComposeUiTest {
+        show { ProgressTab(env, Modifier) {} }
+        tap("Save backup")
+        tap("Restore"); tap("Merge"); onNodeWithText("Backup merged.").assertExists()
+        assertEquals(1, phone.reminded)
+    }
+
     @Test fun `a cloud backup file can be linked, synced, restored and unlinked`() = runComposeUiTest {
         phone.canLinkCloudBackup = true
         show { ProfileTab(env, Modifier) {} }

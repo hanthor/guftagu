@@ -36,10 +36,10 @@ class NavigationTest {
 
     private fun welcomed() = store.update { it.copy(level = 2, welcomed = true) }
 
-    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, nudges: (@Composable (Env) -> Unit)? = null) = setContent {
+    private fun ComposeUiTest.show(dark: Boolean = false, scale: Float = 1f, nudges: (@Composable (Env) -> Unit)? = null, phone: Phone = FakePhone()) = setContent {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale)) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) {
             Practice(words, fonts, asked, { asked = null }, nudges, dark) { back ->
-                Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, FakePhone(), dictionary, { it() }, back).also { env = it }
+                Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone, dictionary, { it() }, back).also { env = it }
             }
         } }
     }
@@ -120,6 +120,23 @@ class NavigationTest {
             assertEquals(some, has("Shall I remind you?")); assertEquals(some, has("Choose reminders"))
             tab("You"); assertEquals(some, has("Reminders"))
             if (some) { tap("Reminders"); assertTrue(has("The reminders")) }
+        }
+    }
+
+    @Test fun `the offer and the settings promise only what the phone sends`() {
+        welcomed(); store.finish("story:khat")
+        for (kinds in listOf(Nudge.entries.toSet(), Nudge.ON_IPHONE)) runComposeUiTest {
+            store.update { it.copy(nudges = Nudges()) }
+            show(nudges = { Text("The reminders") }, phone = FakePhone(kinds))
+            val all = Nudge.PHRASE in kinds
+            assertEquals(all, has("phrase cards and lines to answer"))
+            assertEquals(!all, has("an evening word for your run of days"))
+            // A backup from another phone may have on what this one doesn't send.
+            store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }
+            tab("You"); assertTrue(has("Reminders")); assertEquals(all, has("On")); assertEquals(!all, has("Off"))
+            // The weekly summary alone is a reminder too.
+            store.update { it.copy(nudges = Nudges(weekly = true)) }
+            assertTrue(has("On")); assertFalse(has("Off"))
         }
     }
 
