@@ -621,6 +621,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 
+    /** The learner's own talking and other people's stories. */
+    val mine by lazy { WebOwn(store, content) { en, args -> tongue.say(en, *args) } }
+
     // ---- Speaking report lenses & zero-network report generator.
     fun feedbackLenses(): Array<Any?> {
         val active = Report.lensFor(store.day(), set)

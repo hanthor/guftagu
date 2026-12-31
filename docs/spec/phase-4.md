@@ -22,9 +22,10 @@ Each recording mentions things worth asking about. They go on a list that grows,
 - Must: each line shows its state: recorded, cleared up, new words, looked over for more, heard again.
 - Must: a recording made from a line is tied to the one it came from.
 - Must: the learner is reminded to ask only about what the person brought up.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P4-01
+- Have: core/src/commonMain/kotlin/app/guftagu/LifeTalk.kt#object AskMore, ui/src/commonMain/kotlin/app/guftagu/AskMoreScreen.kt, core/src/commonTest/kotlin/app/guftagu/LifeTalkTest.kt#aListThatGrows, ui/src/jvmTest/kotlin/app/guftagu/LifeTalkScreensTest.kt#oneStoryOpensMore
 - Audit: life_story_conversations_4
 - Source: Phase 4 guide, activity 1, steps 4 and 5
 
