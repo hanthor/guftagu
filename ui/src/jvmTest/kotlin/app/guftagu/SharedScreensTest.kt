@@ -45,7 +45,9 @@ class SharedScreensTest {
         CompositionLocalProvider(LocalDensity provides Density(1f, scale), LocalTongue provides tongue) {
             GuftaguTheme(fonts, dark) { Box(Modifier.requiredSize(360.dp, 640.dp).testTag("screen")) { Surface(color = MaterialTheme.colorScheme.background) { screen() } } }
         }
-    }
+    }.also { waitForIdle(); openSettings() }
+    /** Settings on You are shut until asked for. */
+    private fun ComposeUiTest.openSettings() { val shut = onAllNodesWithTag("fold_shut"); if (shut.fetchSemanticsNodes().isNotEmpty()) { shut.onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() } }
     private fun ComposeUiTest.tap(text: String) { onAllNodes(hasText(text) and hasClickAction()).onFirst().run { runCatching { performScrollTo() }; performClick() }; waitForIdle() }
 
     /** Goes over one screen in both themes with text half as large again. [last] stands at its end and must be reachable, inside the screen's width. */
@@ -63,7 +65,8 @@ class SharedScreensTest {
     } }
 
     @Test fun `Progress holds up small, with large text, light and dark`() = holdsUp("progress", "Meanings from") { ProgressTab(env, Modifier) {} }
-    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "Next for you") { Library(env, Modifier) {} }
+    @Test fun `the Library holds up small, with large text, light and dark`() = holdsUp("library", "Dictionary") { Library(env, Modifier) {} }
+    @Test fun `Practise holds up small, with large text, light and dark`() = holdsUp("practise", "With somebody beside you") { Practise(env, Modifier) {} }
     @Test fun `themes hold up small, with large text, light and dark`() = holdsUp("themes", "All recordings") { PartScreen(env, "voices", {}) {} }
     @Test fun `stories hold up small, with large text, light and dark`() = holdsUp("stories", content.tales.last().title) { PartScreen(env, "stories", {}) {} }
     @Test fun `Recall holds up small, with large text, light and dark`() = holdsUp("recall", "Show meaning") { ReviewScreen(env) }
@@ -95,17 +98,39 @@ class SharedScreensTest {
         onNodeWithText("You're on mobile data.").assertIsDisplayed()
     }
 
-    @Test fun `the Library leads to each kind of practice`() = runComposeUiTest {
-        show { Library(env, Modifier) { opened += it } }
-        val rooms = listOf("Real voices", "Conversations", "Stories", "Speaking", "Phrases", "My words", "Out in the world").map { tap(it); env.part.also { env.part = null; waitForIdle() } }
-        assertEquals(7, rooms.filterNotNull().distinct().size)
+    @Test fun `the Library and Practise lead to everything there is`() {
+        for ((rooms, page) in listOf<Pair<List<Room>, @Composable () -> Unit>>(LIBRARY to { Library(env, Modifier) { opened += it } }, PRACTISE to { Practise(env, Modifier) { opened += it } })) runComposeUiTest {
+            opened.clear(); env.part = null; show { page() }
+            for (r in rooms) {
+                tap(r.title)
+                if (r.route == null) assertEquals(r.id, env.part, r.title) else assertEquals(r.route, opened.last())
+                env.part = null; waitForIdle()
+            }
+        }
     }
 
-    @Test fun `each part of the Library leads to its practice`() {
-        for ((part, title, to) in listOf(Triple("talks", content.dialogues[0].title, "talk:${content.dialogues[0].id}"), Triple("stories", content.stories[0].title, "story:${content.stories[0].id}"),
-            Triple("phrases", content.decks[0].title, "deck:${content.decks[0].id}"), Triple("speaking", "Make chai", "chai"), Triple("world", content.shows[0].title, "show:${content.shows[0].id}"))) runComposeUiTest {
-            opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened)
+    /** Each activity has one home. Adding one means adding it here, so that none is left with no way in. */
+    @Test fun `each part leads to its practice`() {
+        val c = content
+        for ((part, title, to) in listOf(
+            Triple("talks", c.dialogues[0].title, "talk:${c.dialogues[0].id}"), Triple("stories", c.stories[0].title, "story:${c.stories[0].id}"),
+            Triple("phrases", c.decks[0].title, "deck:${c.decks[0].id}"), Triple("books", c.books[0].title, "book:${c.books[0].id}"),
+            Triple("films", "Videos for beginners", "watching"), Triple("films", "Wordless shorts to narrate", "silents"), Triple("films", "Clips from YouTube", "videos"),
+            Triple("world", c.shows[0].title, "show:${c.shows[0].id}"), Triple("ear", "Train your ear", "phonemes"), Triple("ear", "Listen and point", "si"),
+            Triple("together", "Practise with someone", TOGETHER), Triple("together", "Half the facts each", "partner"), Triple("together", "I'm helping someone learn", "nurturer"),
+            Triple("speaking", "Start talking", "tell"), Triple("speaking", "Routines", "routines"), Triple("speaking", "Things to talk about", "things"),
+            Triple("speaking", "Three stories from your life", "stories3"), Triple("speaking", "Sketch a life story", "sketch"), Triple("speaking", "Ask someone about their life", "asking"),
+            Triple("speaking", "Interviews & walk-of-life tours", "interviews"), Triple("speaking", "Keep the talk going", "keep"), Triple("speaking", "Ten real lines", "forms"),
+            Triple("speaking", "A proverb for the moment", "sayings"), Triple("speaking", "Focus sprints & lifestyle", "sprints"),
+        )) runComposeUiTest {
+            opened.clear(); show { PartScreen(env, part, { opened += it }) {} }; tap(title); assertEquals(listOf(to), opened, "$part: $title")
         }
+    }
+
+    @Test fun `every question to answer aloud can be found`() = runComposeUiTest {
+        show { ThingsScreen(env) { opened += it } }
+        for (p in Telling.PROMPTS) tap(env.gist(env.you(p.line)))
+        assertEquals(Telling.PROMPTS.map { "tell-prompt:${it.id}" }, opened)
     }
 
     @Test fun `a longer story names who made it, in every mode`() {
@@ -275,17 +300,25 @@ class SharedScreensTest {
         assertEquals("play(5.0,9.5)", phone.calls.last())
     }
 
-    @Test fun `watching and world screens group videos across Phases 1 to 6`() = runComposeUiTest {
-        show { WatchingScreen(env) {} }
-        listOf(1, 2, 3).forEach { ph ->
-            val p = Phase.of(ph)
-            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
-        }
+    @Test fun `lists put the learner's level first and keep the rest in sight`() = runComposeUiTest {
+        store.update { Settings().withPhase(5).copy(welcomed = true) }
         show { PartScreen(env, "world", {}, {}) }
-        listOf(4, 5, 6).forEach { ph ->
-            val p = Phase.of(ph)
-            onNodeWithText("Phase ${p.number}: ${p.title}").assertExists()
-        }
+        onNodeWithText("For your level").assertExists()
+        listOf(4, 6).forEach { onNodeWithText("Level $it: ${Phase.of(it).title}").assertExists() }
+        assertTrue(onAllNodesWithText("Level 5: ${Phase.of(5).title}").fetchSemanticsNodes().isEmpty(), "their own level is the first section")
+        onNodeWithText("Level 4").performClick(); waitForIdle()
+        assertTrue(onAllNodesWithText("For your level").fetchSemanticsNodes().isEmpty())
+        onNodeWithText("All levels").performClick(); waitForIdle()
+        onNodeWithText("For your level").assertExists()
+    }
+
+    @Test fun `what has been opened is marked, and can be left out`() = runComposeUiTest {
+        store.update { Settings().withPhase(3).copy(welcomed = true) }
+        store.begin("story:${content.stories[0].id}")
+        show { PartScreen(env, "stories", {}, {}) }
+        onAllNodesWithText("Started", substring = true).onFirst().assertExists()
+        onNodeWithText("New to you").performClick(); waitForIdle()
+        assertTrue(onAllNodesWithText("Started", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun `WordPage shows Hindi-Urdu twins by slider and opens tapped twin`() = runComposeUiTest {

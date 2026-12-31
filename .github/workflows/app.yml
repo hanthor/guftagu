@@ -23,16 +23,18 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       release: ${{ steps.version.outputs.release }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 21 }
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '3.13' }
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:jvmTest :ui:jvmTest testDebugUnitTest
       - run: pip install -q -r agent/requirements.txt pytest numpy && python -m pytest -q agent tools/library
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with: { name: test-reports, path: "*/build/reports/tests" }
       - id: version
@@ -64,8 +66,10 @@ jobs:
     defaults:
       run: { working-directory: votes }
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with: { node-version: 22 }
       - run: npm ci
       - run: npm test
@@ -75,12 +79,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with: { gradle-version: '8.14.3' }
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with: { node-version: 22 }
       - run: gradle :core:jsNodeTest :core:compileProductionExecutableKotlinJs
       - run: npm ci && npx playwright install --with-deps chromium
@@ -88,21 +94,25 @@ jobs:
       - run: node packs.mjs ../dist lucknow && node build.mjs --few && npm test
         working-directory: web
         env: { SHOTS: shots }
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with: { name: web-screens, path: web/shots }
 
   # The shared code, on an iPhone simulator. Macs are slow to come, so on main one run at a time asks for one, and of those waiting only the newest stays.
   iphone:
+    # Turned off for now (30 December 2026): it takes about as long as its time limit allows. Take this line out to turn it on again.
+    if: false
     concurrency: iphone-${{ github.ref }}
     runs-on: macos-15
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         # Macs there have no Temurin ready, and its server turned them away on 24 December 2026.
         with: { distribution: microsoft, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with: { gradle-version: '8.14.3' }
       - run: gradle :core:iosSimulatorArm64Test
       # The app itself: builds, opens and leaves a picture of its first screen.
@@ -118,7 +128,7 @@ jobs:
           xcrun simctl io "$phone" screenshot iphone.png
           # It is still running, so it didn't crash.
           xcrun simctl spawn "$phone" launchctl list | grep app.guftagu
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: { name: iphone-screen, path: iphone.png, if-no-files-found: ignore }
 
@@ -134,7 +144,9 @@ jobs:
     env:
       VERSION: ${{ needs.test.outputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Unpack the signing key
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
@@ -145,13 +157,13 @@ jobs:
           fi
           mkdir -p signing
           base64 -d <<< "$SIGNING_KEY" | tar -xz -C signing guftagu.jks key.properties
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with: { distribution: temurin, java-version: 21 }
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with: { gradle-version: '8.14.3' }
       - run: gradle assembleRelease bundleRelease
       # For uploading to Google Play by hand; phones can't install it.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: "guftagu-${{ needs.test.outputs.version }}-play", path: app/build/outputs/bundle/release/app-release.aab }
       - name: Check the signature
         run: |

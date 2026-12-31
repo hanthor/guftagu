@@ -50,7 +50,7 @@ class TrackTest {
         if (app.store.settings.urduOnly) ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes().forEach { n ->
             (n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()).forEach { assertFalse("$name shows \"$it\"", Regex("[A-Za-z{}]").containsMatchIn(it)) } }
     }
-    private fun track() { tap("Library"); tap("My words"); tap("Words that shrink away") }
+    private fun track() { tap("Practise"); tap("My words"); tap("Words that shrink away") }
 
     @Test fun untilItIsEmpty() {
         val words = keep(3); open(); track(); assertTrue(has("3 words you kept")); shot("start"); tap("Start listening")

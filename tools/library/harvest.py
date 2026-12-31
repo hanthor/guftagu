@@ -412,9 +412,9 @@ def solid(r):
         runs[-1].append(s)
     return r._replace(segments=max(runs, key=lambda x: x[-1][1] - x[0][0] if x else 0))
 
-def write(clips, pack, title, nastaliq_made, out, dataset='indicvoices', as_said=False):
+def write(clips, pack, title, nastaliq_made, out, dataset='indicvoices', as_said=False, say={}):
     """Writes clips, each (seconds, id, text, sound file), as one pack, or several if it would be too big.
-    [as_said]: the text is the dataset's own, with no second script made from it."""
+    [as_said]: the text is the dataset's own, with no second script made from it. [say]: what pack.json says instead, such as its credit."""
     clips.sort(); parts = [[]]; size = 0
     for c in clips:
         n = os.path.getsize(c[3])
@@ -427,7 +427,7 @@ def write(clips, pack, title, nastaliq_made, out, dataset='indicvoices', as_said
         ident = pack + (f'-{i+1}' if len(parts) > 1 else ''); path = f'{out}/{ident}.zip'
         info = {'format': FORMAT, 'id': ident, 'version': 1, 'title': title, 'clips': len(part), 'minutes': round(sum(c[0] for c in part) / 60),
                 'credit': credit, 'source': source, 'licence': 'CC BY 4.0', 'licenceUrl': 'https://creativecommons.org/licenses/by/4.0/',
-                'changes': joined + 'Shortened, cleaned of noise and compressed.' + made}
+                'changes': joined + 'Shortened, cleaned of noise and compressed.' + made, **say}
         with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as zf:
             zf.writestr('pack.json', json.dumps(info, ensure_ascii=False, indent=1)); zf.writestr('clips.txt', '\n'.join(c[2] for c in part) + '\n')
             for c in part: zf.write(c[3], c[1] + os.path.splitext(c[3])[1])

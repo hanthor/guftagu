@@ -5,6 +5,8 @@
   dictionary.py check <out.tsv> <folder of packs>      how much it covers of the recordings and of each of the app's own texts
   dictionary.py finds <out.tsv> <folder of packs>      words and their headwords, for DictionaryTest: the app must find the same ones
   dictionary.py sample <out.tsv> <folder of packs> 50  random words from the recordings, to read by eye
+  dictionary.py export-ours <words.tsv> <sheet.tsv> [folder of packs]   the unchecked (*) entries, with up to 2 sentences from the recordings
+  dictionary.py import-ours <words.tsv> <sheet.tsv>   takes the * off the entries the sheet marks ok, here and in dictionary.txt
 
 The two .jsonl files are the extracts at https://kaikki.org/dictionary/Hindi/ and /Urdu/ (made with wiktextract from the English Wiktionary, CC BY-SA 4.0).
 Apart from the small words of grammar, which dictionary.txt puts plainly, and the words Wiktionary lacks, which dictionary.txt
@@ -548,10 +550,44 @@ def sample(path, folder, n, seed=7):
     for w in random.Random(seed).sample(words, n):
         r = book.find(*w); print(w[0], w[1], '→', f'{r[0][1]} | ' + ' '.join(r[0][3][r[1]][:1]) + ': ' + '; '.join(r[0][3][r[1]][1:4]) if r else 'NOTHING')
 
-def export_ours(path, out_path):
+# Read by eye: after these words of a headword, the phrases in which the recordings say another one, though no spelling shows it.
+OTHER_WORD = {'साइड': ('वेब साइड',), 'शोज़': ('या शोज़ या चप्पल',), 'डील': ('डील कंपनी',), 'क्लिक': ('बर्ड क्लिक',), 'टाई': ('टाई टूल्स',), 'हमल': ('नक़्ल व हमल', 'हमल व नक़्ल')}
+def examples(folder, rows, wanted):
+    """For each of these rows of words.tsv, up to 2 sentences from the recordings that say it: the shortest of at least 4 words,
+    those with its own Urdu spelling first. Devanagari alone is not enough: the transcripts are misspelt and words are spelt alike."""
+    said = sorted({(len(hi_words(h)), h, u) for kind, u, h in lines(folder) if kind == 'pack'})
+    spelt = []; claimed = collections.Counter(); heads = collections.Counter()
+    for c in rows:
+        parts = [p.split('~') for p in c[3].split('|')]
+        head = ur_key(c[0]), hi_key(c[1]); heads[head] += 1
+        us = {head[0], *(k for p in parts for k in p[2].split())} - {''}
+        spelt.append((head, us, {head[1], *(k.lstrip('!') for p in parts for k in p[1].split())}))
+        claimed.update({u.replace(' ', '') for u in us})
+    exact, close = ([[] for _ in wanted] for _ in range(2)); want = collections.defaultdict(list)
+    for i, n in enumerate(wanted):
+        head, us, hs = spelt[n]
+        if heads[head] > 1: continue   # another row is written the same in both scripts, so a sentence may say that one
+        skip = [f' {" ".join(hi_words(x))} ' for x in OTHER_WORD.get(rows[n][1], ())]
+        for k in hs: want[k].append((i, head[1], {u.replace(' ', '') for u in us}, skip))
+    def variant(a, b): return bones(a) == bones(b) and apart(a, b) == 1 and a.count('ھ') == b.count('ھ')
+    for n, h, u in said:
+        if n < 4: continue
+        found = {}; line = f' {" ".join(hi_words(h))} '
+        for uw, hw in match(ur_words(u), hi_words(h)):
+            uw = uw.replace(' ', '')
+            for w in hw.split():
+                for i, head, us, skip in want.get(w, ()):
+                    if any(x in line for x in skip): continue
+                    # An Urdu spelling that another row has too does not tell short vowels or doubled letters apart.
+                    if uw in us and (w == head or claimed[uw] == 1): found[i] = exact
+                    elif not claimed[uw] and any(variant(uw, x) for x in us): found.setdefault(i, close)
+        for i, to in found.items():
+            if len(to[i]) < 2: to[i].append(f'{h} / {u}')
+    return [(a + b)[:2] for a, b in zip(exact, close)]
+
+def export_ours(path, out_path, folder=None):
     """Export all unchecked ('*' / ours) entries from words.tsv to a reviewable TSV sheet."""
-    count = 0
-    rows = ['# ur\thi\tro\tpos_and_glosses\tstatus(ok/fix)\tnotes']
+    rows = []; every = []; wanted = []
     with open(path, encoding='utf8') as fh:
         for line in fh:
             if not line.strip() or line.startswith('#'):
@@ -559,16 +595,23 @@ def export_ours(path, out_path):
             cols = line.rstrip('\n').split('\t')
             if len(cols) < 4:
                 continue
+            every.append(cols)
             if any(p.split('~')[0].split('#')[0].startswith('*') for p in cols[3].split('|')):
                 pos_gloss = cols[3].split('~')[0]
-                rows.append(f'{cols[0]}\t{cols[1]}\t{cols[2]}\t{pos_gloss}\t\t')
-                count += 1
+                rows.append([*cols[:3], pos_gloss, '', ''])
+                wanted.append(len(every) - 1)
+    count = len(rows)
+    head = ['# ur', 'hi', 'ro', 'pos_and_glosses', 'status(ok/fix)', 'notes']
+    if folder:
+        head += ['example1', 'example2']
+        for row, found in zip(rows, examples(folder, every, wanted)): row += found + [''] * (2 - len(found))
+    note = '# Example sentences are from IndicVoices (AI4Bharat, CC BY 4.0).\n' if folder else ''
     with open(out_path, 'w', encoding='utf8') as out:
-        out.write('\n'.join(rows) + '\n')
+        out.write(note + ''.join('\t'.join(r) + '\n' for r in [head, *rows]))
     print(f'Exported {count} unchecked (*) entries to {out_path}')
 
 def import_ours(words_path, review_path):
-    """Strip '*' from words.tsv entries marked ok/verified in the review sheet."""
+    """Strip '*' from words.tsv entries marked ok/verified in the review sheet, and mark their lines of dictionary.txt checked, so the next build keeps them so."""
     approved = set()
     with open(review_path, encoding='utf8') as rf:
         for line in rf:
@@ -602,6 +645,21 @@ def import_ours(words_path, review_path):
     with open(words_path, 'w', encoding='utf8') as wf:
         wf.writelines(out_lines)
     print(f'Verified and stripped * from {changed} entries in {words_path}')
+    mark_checked(approved)
+
+def mark_checked(approved):
+    """Adds "| checked" to the loan and gap lines of dictionary.txt for these (Urdu, Devanagari) headwords."""
+    keys = [(ur_key(u), hi_key(h)) for u, h in approved]
+    path = os.path.join(HERE, 'dictionary.txt'); out = []; marked = 0
+    with open(path, encoding='utf8') as f:
+        for line in f:
+            c = [x.strip() for x in line.split('|')]
+            if c[0] in ('loan', 'gap') and c[-1] != 'checked':
+                ur, hi = ({key(x) for x in cell.split(',')} for key, cell in zip((ur_key, hi_key), c[1:3]))
+                if any(u in ur and h in hi for u, h in keys): line = line.rstrip('\n') + ' | checked\n'; marked += 1
+            out.append(line)
+    with open(path, 'w', encoding='utf8') as f: f.writelines(out)
+    print(f'Marked {marked} lines checked in {path}')
 
 if __name__ == '__main__':
     what, *rest = sys.argv[1:] or ['']

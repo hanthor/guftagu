@@ -26,7 +26,7 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level, kept = s.kept, scenes = s.scenes)) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level, kept = s.kept, scenes = s.scenes, reviews = Guide.reviews(s), reviewed = s.log().let { it.reviews - it.fresh })) }
     }
     var answered by remember { mutableIntStateOf(0) }
     /** A word now known well enough for a sentence of the learner's own. */

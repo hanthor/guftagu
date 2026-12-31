@@ -71,12 +71,13 @@ enum class Fit { EASY, RIGHT, STRETCH, HARD }
 
 /** Which recording to suggest next: the built-in ladder first, then library recordings that keep getting longer. */
 object Ladder {
-    fun next(builtIn: List<Clip>, library: List<Clip>, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(), aim: Aim = Aim(goal(library, finished, heard))): Clip {
+    fun next(builtIn: List<Clip>, library: List<Clip>, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(), aim: Aim = Aim(goal(library, finished, heard)), twins: Map<String, Long> = Cuts.heard(builtIn + library, finished)): Clip {
         fun at(c: Clip) = finished["clip:${c.id}"]
         (builtIn + library).firstOrNull { at(it) == today }?.let { return it }
+        fun new(c: Clip) = at(c) == null && c.id !in twins
         // If none suits, short ones first.
-        builtIn.filter { at(it) == null }.let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds * 1.5f + 20f * aim.load(it) / aim.words } }?.let { return it }
-        return library.filter { at(it) == null }.minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: 0L }
+        builtIn.filter(::new).let { l -> l.filter(aim::suits).minByOrNull { it.seconds } ?: l.minByOrNull { it.seconds * 1.5f + 20f * aim.load(it) / aim.words } }?.let { return it }
+        return library.filter(::new).minByOrNull(aim::miss) ?: (builtIn + library).minBy { at(it) ?: twins[it.id] ?: 0L }
     }
     /** The aim for this learner today. The phase they gave is where it starts; books, videos, stories, and recordings move it. Every eighth day reaches further, unless [reach] is off. */
     fun aim(content: Content, library: List<Clip>, store: Store, reach: Boolean = true): Aim {

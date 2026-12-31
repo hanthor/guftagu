@@ -4,9 +4,9 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -89,6 +89,8 @@ import androidx.compose.ui.unit.LayoutDirection
         else {
             BackHandler { env.back() }
             val arg = route.substringAfter(':', "")
+            // What has been opened and not finished is marked as started in the lists.
+            LaunchedEffect(route) { if (route.substringBefore(':') in BEGINNABLE) env.store.begin(route) }
             held.SaveableStateProvider(trail) {
                 when (route.substringBefore(':')) {
                     "review" -> ReviewScreen(env)
@@ -105,8 +107,6 @@ import androidx.compose.ui.unit.LayoutDirection
                     "videos" -> VideosScreen(env, go)
                     "video" -> VideoScreen(env, arg.substringBefore('@'), arg.substringAfter('@').toInt())
                     "scene" -> SceneScreen(env, arg)
-                    "course" -> CourseScreen(env, go)
-                    "unit" -> UnitScreen(env, env.content.course.first { it.id == arg }, go)
                     "word" -> WordScreen(env, arg)
                     "phrases" -> env.content.course.first { it.id == arg }.let { u -> DeckScreen(env, Deck(u.id, u.title, "", u.goal, u.phrases.map { env.content.phrases.getValue(it) })) }
                     "library", "all" -> LibraryScreen(env, arg, go)
@@ -119,6 +119,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "tell" -> TellScreen(env, env.store.told[arg.toIntOrNull()], go)
                     "told" -> ToldScreen(env, arg.toInt(), go)
                     "shelf" -> ShelfScreen(env)
+                    "flow" -> FlowScreen(env, go)
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
@@ -143,10 +144,12 @@ import androidx.compose.ui.unit.LayoutDirection
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
                     "tellings" -> TellingsScreen(env, go)
+                    "routines" -> Page("Routines", env) { MakeEntry(env, go) }
+                    "things" -> ThingsScreen(env, go)
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> PhaseScreen(env, go)
-                    "buffet" -> PhaseBuffetScreen(env, arg.toIntOrNull() ?: env.settings.effectivePhase, go)
                     "placement" -> PlacementScreen(env)
+                    "check" -> LevelCheckScreen(env, arg.toInt())
                     "nurturer" -> NurturerScreen(env, go)
                     "pair" -> PairScreen(env, arg.ifEmpty { "learner" }, go)
                     "partner" -> BarrierScreen(env, arg)
@@ -165,19 +168,20 @@ import androidx.compose.ui.unit.LayoutDirection
     } }
 }
 
+private val BEGINNABLE = setOf("talk", "story", "book", "strip", "show", "watch", "silent")
+
 @Composable fun Home(env: Env, open: (String) -> Unit) {
     Scaffold(bottomBar = {
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            listOf("Today" to Icons.Filled.WbSunny, "Reading" to Icons.AutoMirrored.Filled.MenuBook, "Library" to Icons.Filled.LocalLibrary, "Profile" to Icons.Filled.Person).forEachIndexed { i, (label, icon) ->
-                // Reading lessons are part of a course.
-                if (i != 1 || env.course) NavigationBarItem(env.tab == i, { env.tab = i; if (i == 2) env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
+            listOf("Today" to Icons.Filled.WbSunny, "Library" to Icons.Filled.LocalLibrary, "Practise" to Icons.Filled.RecordVoiceOver, "You" to Icons.Filled.Person).forEachIndexed { i, (label, icon) ->
+                NavigationBarItem(env.tab == i, { env.tab = i; env.part = null }, { Icon(icon, null) }, label = { Text(tr(label)) })
             }
         }
     }) { pad ->
         val m = Modifier.padding(pad).consumeWindowInsets(pad)
         val tabState = rememberSaveableStateHolder()
         tabState.SaveableStateProvider(env.tab) {
-            when (env.tab) { 0 -> Today(env, m, open); 1 -> ReadingTab(env, m, open); 2 -> Library(env, m, open); else -> ProgressTab(env, m, open) }
+            when (env.tab) { 0 -> Today(env, m, open); 1 -> Library(env, m, open); 2 -> Practise(env, m, open); else -> ProgressTab(env, m, open) }
         }
     }
 }

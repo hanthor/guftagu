@@ -66,9 +66,11 @@ object Reading {
 
     /** [word] among three that look most like it and neither read nor sound the same. */
     fun lookAlikes(word: ScriptWord, script: Script, all: List<ScriptWord>, random: Random = Random): List<ScriptWord> {
-        val mine = word.written(script)
+        val mine = word.written(script); val signs = mine.toSet()
+        // Each is scored once, not at every comparison of the sort, which is slow on an iPhone.
         val near = all.shuffled(random).distinctBy { it.ur }.distinctBy { it.hi }.distinctBy { it.ro }.filter { it.ur != word.ur && it.hi != word.hi && it.ro != word.ro }
-            .sortedByDescending { o -> o.written(script).let { it.toSet().intersect(mine.toSet()).size - abs(it.length - mine.length) } }
+            .map { o -> o to o.written(script).let { it.toSet().intersect(signs).size - abs(it.length - mine.length) } }
+            .sortedByDescending { it.second }.map { it.first }
         return (near.take(3) + word).shuffled(random)
     }
 

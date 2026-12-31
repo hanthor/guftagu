@@ -138,7 +138,7 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
         privateLibrary.clearEphemeral()
     }
     /** The mix playing on the listening shelf, if any. */
-    val shelf = ShelfRun(clips, store::addTime)
+    val shelf: ShelfRun = ShelfRun(clips) { if (shelf.name == Flow.NAME) store.addListening(it) else store.addTime(it) }
     /** Where the learner is in the home tabs, kept while a practice screen is open. */
     var tab by mutableIntStateOf(0)
     val finder = Finder()
@@ -419,6 +419,10 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
             if (!s.readsHi) FilterChip(s.effectiveLearnHi, { set(s.copy(learnHi = !s.effectiveLearnHi)) }, { Text("देवनागरी") })
             if (!s.readsUr) FilterChip(s.effectiveLearnUr, { set(s.copy(learnUr = !s.effectiveLearnUr)) }, { Urdu("نستعلیق", 15) })
         }
+    }
+    if (s.learning.isNotEmpty() && s.effectivePhase < READING) {
+        Quiet("Letters and written words start at Level 3, after plenty of listening.")
+        FilterChip(s.readEarly, { set(s.copy(readEarly = !s.readEarly)) }, { Text(tr("Show me reading now")) })
     }
     if (s.learning.isEmpty() && !(s.readsHi && s.readsUr)) Quiet("Reading lessons are off until you pick a script above.")
     else Quiet(when (s.readsHi to s.readsUr) {

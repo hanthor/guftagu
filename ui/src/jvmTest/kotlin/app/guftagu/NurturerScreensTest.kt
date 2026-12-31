@@ -221,8 +221,8 @@ class NurturerScreensTest {
         val transport = FakePeerTransport(lib)
         mount(store = store, lib = lib, transport = transport)
 
-        ui.onNodeWithText("Library").performClick()
-        ui.onNodeWithText("Speaking").performClick()
+        ui.onNodeWithText("Practise").performClick()
+        ui.onNodeWithText("Together").performScrollTo().performClick()
         ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
         ui.onNodeWithText("Pair with a nurturer").performScrollTo().performClick()
         ui.waitForIdle()

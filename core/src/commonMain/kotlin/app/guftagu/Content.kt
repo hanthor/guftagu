@@ -8,7 +8,12 @@ data class Line(val ur: String, val hi: String, val ro: String, val en: String, 
     private companion object { val GENDERED = Regex("\\{([^/}]*)/([^}]*)\\}") }
 }
 
-data class Phrase(val id: String, val deck: String, val line: Line)
+data class Phrase(val id: String, val deck: String, val line: Line) {
+    private var ranked: Pair<Map<String, Int>, Int>? = null
+    /** The place in [common] of its rarest word, as said to a man. Kept, since splitting text into words is slow on an iPhone. */
+    internal fun maxRank(common: Map<String, Int>): Int = ranked?.takeIf { it.first === common }?.second
+        ?: (common.scored(line.forSpeaker(false)).maxOfOrNull { it.second } ?: 0).also { ranked = common to it }
+}
 data class Deck(val id: String, val title: String, val ur: String, val sub: String, val phrases: List<Phrase>)
 data class Reply(val quality: Char, val line: Line)
 data class Turn(val partner: Line, val goal: String, val replies: List<Reply>) {
@@ -19,8 +24,10 @@ data class Dialogue(val id: String, val title: String, val ur: String, val sub: 
 data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
                  val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>, /** Whose story it is, or null for the app's own. */ val credit: Credit? = null) {
-    /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
-    fun load(common: Map<String, Int>) = lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }
+    private var loaded: Pair<Map<String, Int>, Int>? = null
+    /** How much there is to take in: its words, with every different one that isn't common counted four times more. Kept, as [Phrase.maxRank] is. */
+    fun load(common: Map<String, Int>): Int = loaded?.takeIf { it.first === common }?.second
+        ?: lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }.also { loaded = common to it }
 }
 /** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual.
  * An [old] tale belongs to nobody: we tell it in our own words, and only its drawing, by [cover], comes from the book at [url]. */
@@ -50,7 +57,9 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** A short title of its own, for a downloaded recording; [title] is then only its topic. */ val name: Line? = null, val tags: Set<String> = emptySet(),
                 /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false,
                 /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
-                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "") {
+                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "",
+                /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null,
+                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList()) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
@@ -118,7 +127,7 @@ private fun needIndex(size: Int): Int {
     return (size - 1 - skip).coerceAtLeast(0)
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
-data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
+data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false, /** How hard it likely is and whether it leans Hindi or Urdu, for levels 3 to 5. */ val notes: List<String> = emptyList()) {
     /** Its video, if it is one on YouTube. */
     val video get() = YouTube.read(url)?.video
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
@@ -288,7 +297,7 @@ class Content(read: (String) -> String) {
                 // On a call every text cell starts with "A: " or "B: ".
                 val speaker = if (roles.isEmpty()) -1 else p[2][0] - 'A'
                 Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }).let { if (it.ro.isEmpty()) it.copy(ro = Roman.of(it.hi)) else it })
-            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
+            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") }, cutFrom = of('<').firstOrNull()?.get(0))
         }
 
         private fun parseDecks(text: String) = blocks(text).map { (h, body) ->
@@ -338,9 +347,17 @@ class Content(read: (String) -> String) {
             Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet())
         }
 
+        private val SHOW_HARD = mapOf(
+            "easy" to "Likely easier: read aloud for young children",
+            "read" to "Likely middling: a story told or read aloud",
+            "talk" to "Likely harder: people talking at their own speed",
+            "formal" to "Likely hard: formal or bookish words",
+        )
+        private val SHOW_LEAN = mapOf("hi" to "Leans Hindi", "ur" to "Leans Urdu", "both" to "Both Hindi and Urdu", "?" to "Hindi or Urdu: not checked")
+
         private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
             val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
+            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one", listOfNotNull(SHOW_HARD[h.getOrNull(6)], SHOW_LEAN[h.getOrNull(7)])) }
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

@@ -16,7 +16,7 @@ const html = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 
 const CORE = join(TOP, 'core/build/compileSync/js/main/productionExecutable/kotlin/guftagu-core.mjs')
 if (!existsSync(CORE)) die('Build the shared code first: gradle :core:compileProductionExecutableKotlinJs')
-rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'story', 'talk', 'reading', 'book', 'strip', 'phonemes', 'si', 'silent', 'interview', 'audio']) mkdirSync(join(OUT, d), { recursive: true })
+rmSync(OUT, { recursive: true, force: true }); for (const d of ['a', 'r', 't', 'theme', 'story', 'talk', 'reading', 'book', 'strip', 'phonemes', 'si', 'silent', 'interview', 'audio', 'library', 'practise']) mkdirSync(join(OUT, d), { recursive: true })
 /** Writes a file under a name that changes with its content, so that browsers can keep it for good. */
 const A = {}
 function put(key, ext, data, name = key) { const p = `/a/${name}-${sha(data).slice(0, 10)}.${ext}`; writeFileSync(join(OUT, p), data); A[key] = p; return p }
@@ -117,6 +117,10 @@ function page(file, path, title, about, heading = title) {
 page('index.html', '/', 'Guftagu: real people talking Hindi and Urdu', ABOUT, 'Guftagu')
 page('404.html', '/', 'Guftagu', ABOUT); page('all.html', '/all', 'All recordings · Guftagu', ABOUT); page('videos.html', '/videos', 'Clips from YouTube · Guftagu', 'Keep sentences from any video, and practise them'); page('you.html', '/you', 'Profile · Guftagu', ABOUT); page('profile.html', '/profile', 'Profile · Guftagu', ABOUT); page('words.html', '/words', 'My words · Guftagu', ABOUT); page('recall.html', '/recall', 'Recall · Guftagu', ABOUT)
 for (const t of web.themes()) page(`theme/${t.id}.html`, `/theme/${t.id}`, `${t.title} · Guftagu`, `${t.count} recordings of real people talking in everyday Hindi and Urdu. Listen first, then read along.`, t.title)
+page('library.html', '/library', 'Library · Guftagu', 'Real voices, videos, picture books and stories in everyday Hindi and Urdu.', 'Library'); page('library/videos.html', '/library/videos', 'Videos · Guftagu', ABOUT, 'Videos')
+page('practise.html', '/practise', 'Practise · Guftagu', 'Conversations, speaking, reading and listening practice in Hindi and Urdu.', 'Practise')
+for (const [p, name] of [['speaking', 'Speaking'], ['ear', 'By ear'], ['together', 'Together']]) page(`practise/${p}.html`, `/practise/${p}`, `${name} · Guftagu`, ABOUT, name)
+page('books.html', '/books', 'Picture books · Guftagu', 'Picture books read aloud in Hindi and Urdu, for beginners.', 'Picture books'); page('strips.html', '/strips', 'Everyday scenes · Guftagu', 'Four-panel picture situations in everyday Hindi and Urdu.', 'Everyday scenes')
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')

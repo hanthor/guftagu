@@ -2,6 +2,8 @@
 
 **Status:** Active framework specification backed by the runnable audit and content-fitting CLI in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py).
 
+**Where the content stands against its goals:** [goals.md](goals.md), measured from the content and checked by the tests. The counts and statuses further down were written by hand and go stale.
+
 Related docs: [Research & product rules](approaches.md) · [Phases, placement and the learning ramp](curriculum-ramp.md) · [Phase 1 & 2 content spec](phase1-phase2-content.md) · [Practise with someone](practise-with-someone.md) · [Nurturer pairing & private life stories](nurturer-pairing.md) · [Visual Lexicon spec](visual-lexicon-spec.md) · [Multi-language expansion](multi-language.md).
 
 > **Sources & Rule P1 note:** Every principle, sub-phase, and activity description here is written in our own words as a synthesis of public Growing Participator Approach (GPA) concepts and Automatic Language Growth (ALG) / mainstream SLA mechanisms (linked in [approaches.md](approaches.md)). No copyrighted guide text or drawings belong in this repository. All hour blocks and vocabulary bands below are **internal curriculum-authoring and audit benchmarks only** — under Rule P1, learner-facing UI never displays hour countdowns or promises fluency.
@@ -30,7 +32,7 @@ Guftagu shows learners **six plain-language phases** ([curriculum-ramp.md](curri
 - **Comprehension ahead of speech (Rule R3):** `listenPhase` and `speakPhase` track separately; `speakPhase` never exceeds `listenPhase`.
 - **Two-day hysteresis & no silent demotions:** Readiness signals hold across multiple active days before Today offers a gentle move-up card; tough weeks lower intra-phase load instead of pushing learners backward.
 - **No learner-facing hour meters:** Internal GPA benchmarks (100 / 150 / 250 / 500 / 500 blocks, ~8 new words/hr, ~5–10 new words/min) guide *authors, audio selection, and Day-5 infusion warnings* — never learner countdowns.
-- **Phase activity buffets & algorithmic Today:** `Today` is algorithmically curated per phase, spectrum, and estimated ability (no competing default unit card); each Phase `1–6` opens a cumulative compounding Activity Buffet (`PhaseBuffet` — showing `New in Phase N` above compact `Keep using from Phases 1–(N-1)` entries) so earlier GPA activities stay open as you grow; the 13 `course.txt` topics remain available as optional `"By theme"` bundles.
+- **Three-step `Today`, six levels:** `Today` is Remember (due cards), Take in (one Library format, least recently seen first) and Use it (saying, hearing and reading take turns), chosen per level, spectrum and estimated ability, with no competing default unit card. The six phases are called levels on screen. Every activity stays in its one place in the Library or Practise, so earlier ones stay open as you grow; the 13 `course.txt` topics remain available as optional `"By theme"` bundles.
 
 ---
 
@@ -67,7 +69,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 48 | Partial | `Together.THINGS` (48 drawings + nouns) | Scale to 12 progressive packs (~360–450 items), 2-then-+1 cadence, sequential Talking Picture Dictionary, solo `PointScreen` |
 | 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 32 | Partial | `Together.COMMANDS` (32 commands incl. negative & two-step) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
-| 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
+| 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
 | 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 18 | **Built** | `Together.RESCUE` (16), `Together.HELLOS` (2) | — |
 | 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 6 | **Built** | `phonemes.txt` (6 contrast packs, 48 minimal pairs), `PhonemesScreen`, Web `/phonemes` | Optional *Spot That Sound* sentence tap & *Ear→Script* dictation |
 | 6 | `1B` | `photos_pronouns_si` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 5 | **Built** | `structured_input.txt` (5 sets, 40 items, 25 vector scenes), `StructuredInputScreen`, Web `/si` | Optional 2-phone paired photo-deck sync |
@@ -84,7 +86,7 @@ IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library
 | 17 | `3A` | `silent_cartoon_3a` | `nurturer_1phone`, `nurturer_2phone`, `solo_input` | 7 | **Built** | `silent_videos.txt` (7 CC-BY Blender Studio shorts), `SilentVideoScreen` (YouTube consent + local narration + Iroh send), Web `/silent` | Optional helper live-transcription cues |
 | 18 | `3A` | `role_plays_3a` | `solo_active`, `ai_rehearsal`, `nurturer_1phone` | 16 | Partial | `dialogues.txt` (10), AI `sla_you_play_me` | Live unscripted reverse-then-normal role-play recording with a nurturer |
 | 19 | `3A` | `input_output_flooding_3a` | `solo_input`, `solo_active` | 15 | **Built** | `real.txt` (`# form` 8 sets, `# talk` 7 sets) | Add 4–6 more high-friction forms (*kar ke*, *wala*, *lagna*, *milna*, *hone laga*) |
-| 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Partial | `stories.txt` (9), Pratham `tales.txt` (22), `watch.txt` P3 (15 videos) | Optional multi-day English plot-preview mode before first audio listen |
+| 20 | `3B` | `host_stories_3b` | `solo_input` | 46 | Partial | `stories.txt` (9), Pratham `tales.txt` (22), `watch.txt` P3 (112 videos) | Optional multi-day English plot-preview mode before first audio listen |
 | 21 | `3C` | `expository_and_speed_3c` | `solo_input`, `solo_active` | 68 | **Built** | `rounds.txt` (61 prompts), P3 `voices.txt`, concrete `topics.txt` (5) | Curated 3C expository/news/movie-plot summary prompts & native-speed retell templates |
 | 22 | `4` | `life_story_conversations_4` | `world_bridge`, `nurturer_1phone`, `ai_rehearsal` | 1 | Partial | `Life.kt` (Asking + 3 stories), AI `sla_prepare_for_real` | `Together` Stage 4 + `Personal recordings` expansion-topic queue (Stories-to-Record chain) |
 | 23 | `4` | `walk_of_life_tours_4` | `world_bridge`, `solo_input`, `nurturer_1phone` | 22 | **Built** | `interviews.txt` (6 Grand/Mini-Tour & Lists guides), `InterviewScreen`, Web `/interviews`, `shows.txt`, P4 `voices.txt` (6) | Checked clips for `home`, `friends`, `language`, and `farewell` units |

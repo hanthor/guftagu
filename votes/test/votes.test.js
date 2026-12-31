@@ -127,6 +127,8 @@ test('limits: one phone, new phones and everything, each day', async () => {
 });
 
 test('one network is slowed down, over the whole of its IPv6 block', async () => {
+  // The counter starts again on each minute of the clock, so all of this has to fall within one.
+  const left = 60000 - (Date.now() % 60000); if (left < 10000) await new Promise((r) => setTimeout(r, left + 100));
   const from = async (ip) => (await call('delete', { phone: phone() }, { ip })).status; const seen = [];
   for (let i = 0; i < 30; i++) seen.push(await from(`2001:db8:1:2::${i.toString(16)}`));
   assert.ok(seen.includes(429)); assert.equal(await from('2001:db8:1:2:aaaa:bbbb:cccc:1'), 429, 'however it is written'); assert.equal(await from('2001:db8:1:3::1'), 200);

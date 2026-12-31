@@ -58,7 +58,7 @@ object Notices {
             val away = store.days.filterValues { it.active }.keys.maxOrNull()?.let { day - it } ?: 0
             val streak = store.streak(day)
             (if (away >= 4) t.say("Good to see you. Shall we start gently?") else if (streak >= 2) t.say("%d days in a row. Ready for today?", streak) else t.say("Time for a little guftagu")) to
-                t.say("Fifteen minutes today is plenty.")
+                t.say("A little every day is enough.")
         }
         Nudge.STREAK -> t.say("%d days in a row", store.streak(day)) to t.say("One phrase is enough to keep it going.")
         Nudge.WEEKLY -> {

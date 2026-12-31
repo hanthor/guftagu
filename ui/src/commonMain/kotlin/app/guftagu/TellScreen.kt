@@ -244,3 +244,11 @@ private const val TELL = "tell"
     else Quiet("They stay on this phone until you delete them, and phone backups leave them out.")
     all.forEach { t -> Entry(env.gist(env.about(t)), null, whenSaid(env, t) + if (t.first > 0) " · " + tr("told again") else "", false) { open("told:${t.id}") } }
 }
+
+/** Every question there is to answer aloud: the topics to tell three times, and the short prompts. */
+@Composable fun ThingsScreen(env: Env, open: (String) -> Unit) = Page("Things to talk about", env) {
+    Quiet("Tell the same story three times, each time with less time. Fluency comes from the repetition.")
+    env.content.topics.forEachIndexed { i, t -> Entry(env.gist(env.you(t.line)), null, if (env.settings.urduOnly) "" else t.line.ro, "topic:$i" in env.store.finished, Pic(env, Art.of("topic:$i"))) { open("topic:$i") } }
+    Text(tr("A minute about something"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
+    Telling.PROMPTS.forEach { p -> Entry(env.gist(env.you(p.line)), null, "", "tell-prompt:${p.id}" in env.store.finished, Pic(env, "speaking")) { open("tell-prompt:${p.id}") } }
+}

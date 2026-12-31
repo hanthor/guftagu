@@ -40,7 +40,7 @@ The library gives quantity. Checked recordings give each unit its backbone. Prom
 
 At least 3 checked recordings that climb in length, 30 library recordings with 5 or more in each length band, a conversation, a story, a speaking topic and 10 phrases.
 
-See what's missing at any time:
+`just count` counts what there is at each level and on each topic, and `just goals` shows the scorecard. [goals.md](goals.md) shows which units, and which levels, meet their goals. For what's missing by length of recording:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
@@ -99,6 +99,49 @@ A download runs at 12 to 16 MB a second, so `v3` took 77 minutes and the four Hi
 **Some interests stay thin.** By the tags in [the learning review](learning-review.md#6-what-you-want-to-talk-about), love and marriage has only 29 recordings the app can offer, against 528 for work and study. Religion wasn't harvested, because it needs a person's check.
 
 [LIBRARY.md](../LIBRARY.md#where-the-recordings-can-come-from) compares the other sources.
+
+## Cutting long recordings
+
+Measured on 30 December 2026 over all 2,847 recordings in the 49 packs of `catalog.json`, downloaded and checked against their hashes:
+
+`python3 tools/library/cuts.py <folder of packs> --pause 0.1`
+
+Without `--out` it only counts; no pack changes. The pause is 0.1 seconds between the timed lines, which is 0.3 seconds of silence, as lines are padded on both sides. A stretch is at least 6 seconds, and starts and ends on words `choose.py` allows.
+
+| Hours, as published → after cutting | Level 2 | Level 3 | Level 4 | Level 5 |
+|---|---|---|---|---|
+| Two people (620 recordings) | 0 | 0 | 0 | 10.8 → 10.8 |
+| One person, over 90 seconds (263) | 0 → 1.0 | 0 → 2.1 | 0 → 3.8 | 11.2 → 4.4 |
+| One person, level 5 for its words (571) | 0 → 0.3 | 0 → 0.4 | 0 → 0.7 | 7.0 → 5.6 |
+| Already level 2 to 4 | 1.8 | 1.6 | 7.0 | 0 |
+| **All 39.5 hours** | **1.8 → 3.1** | **1.6 → 4.2** | **7.0 → 11.5** | **29.1 → 20.8** |
+
+- **The starting figures match** the 39.5 hours, about 29 at level 5, 1.8 at level 2 and 1.6 at level 3 found before.
+- **A longer pause gives less:** after cutting, level 5 holds 21.7 hours with `--pause 0.3` and 24.7 with `0.8`.
+- **A longer shortest stretch** (`--shortest 12`) gives 2.5 hours at level 2, 4.2 at level 3 and 21.4 at level 5.
+- **Calls don't move:** two speakers mean level 5 at any length.
+
+**Recommendation: cut the one-person recordings**, starting with those over 90 seconds: they give most of the gain. Cutting all the one-person ones would take levels 2 and 3 together from 3.4 to about 7 hours. Listen to a sample before publishing. These figures are an upper limit: nobody has heard whether a stretch makes sense on its own, or whether its pauses and line times are right, and each keeps the speed and clearness of its whole recording. Published packs never change, so the stretches would go in new packs, and a phone with both would hold the same sound twice unless the app or the long pack is dealt with.
+
+**The stretches can now be built as local packs**, for checking; nothing is published. This needs ffmpeg and a round name no pack has yet:
+
+`python3 tools/library/cuts.py <folder of packs> --out <new folder> --round <name>`
+
+It cuts only one-person level 5 recordings and keeps the stretches at level 2 to 4 that also pass `choose.fit`. Beside the packs it writes `cuts.tsv` (each stretch, its source, times, level and words) and `sample/`, about 30 stretches to listen to. Run on 30 December 2026 on the same 49 packs, it wrote 1,323 stretches, 7.0 hours:
+
+| Hours | Level 2 | Level 3 | Level 4 |
+|---|---|---|---|
+| Written | 1.30 | 2.25 | 3.47 |
+| Upper limit, from the table above | 1.26 | 2.57 | 4.48 |
+
+A stretch is levelled as the app would see a new recording: with no `pace.txt` entry, so speed and clearness don't count. The source's pace is not copied, as it is an average over the whole recording. With it, 140 stretches would be a level higher and 142 a level lower, which is also why level 2 can pass the limit.
+
+**Still to do, in order:**
+
+1. Listen to the sample.
+2. Publish. The new packs have no pace or word times yet, so measure them with `wordtimes.py` and `pace.py`, which may move levels. 118 stretches come from recordings in `doubts.txt` (may have been read aloud), and their new ids are not listed there.
+3. **Handled:** the same sound held in both a long pack and a cut pack. Each stretch names its source in `clips.txt` (`< <source id>`). Once a long recording has been finished or played through, its stretches aren't offered as new; once any stretch has, the long recording isn't, while its other stretches still are. In Keep listening, new stretches of a new recording wait at the end. The Library lists and search show everything. Older app versions ignore the line, so they can still offer both.
+4. Add stretches from the unused IndicVoices recordings. Vaani stays under #172 and #196.
 
 ## Places and their Urdu
 
@@ -187,7 +230,7 @@ The maker plans to ask NCERT whether the licence on the recordings holds.
 
 **Suggested way:** first keep each language's files in a folder of its own with a short settings file (name, scripts, voices, places), with Urdu as the only one, so nothing changes for learners. Then try one more language with recordings, word help and levels only, and no course. Punjabi or Bengali would show whether the split holds. Do this after the word help and levels in [the learning review](learning-review.md), so they are built once, for any language.
 
-The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. The screens the phones share now open such a language too. They show its recordings, word help, kept words, Recall and progress, and leave out what needs a course, including reading lessons, the questions at the start, the teacher and reminders. Only made-up test data does so far, and the web version doesn't open it. Before a real Bengali or Punjabi one ships, it needs:
+The code now opens a recordings-only language: its `language.txt` has a `parts` line without `course`, and then the shared content opens with only `voices.txt`, `times.txt`, `pace.txt`, `common.txt` and `doubts.txt` beside it, and its word help reads `dictionary/words.tsv`. The screens the phones share now open such a language too. They show its recordings, word help, kept words, Recall and progress, and leave out what needs a course, including reading lessons, the questions at the start, the teacher and reminders. Only made-up test data does so far. The web version's shared loader (`Web.kt`) now tolerates such a folder too, on invented data only: a missing course file or screen-word file doesn't throw, and `Web.opened()` reads the folder's screen words and `dictionary/words.tsv` as the phones do. Before a real Bengali or Punjabi one ships, it needs:
 
 - IndicVoices recordings, harvested and checked. [The harvest tool](../LIBRARY.md#bengali-recordings) can now make Bengali packs, and a language folder from them, but it has only been run on invented test data: no real Bengali recording has been harvested, downloaded or checked. A Bengali speaker needs to review the word lists its filters go by.
 - Word help. It is still to be written, and needs a Bengali speaker's review: `harvest.py language` writes a `dictionary/words.tsv` with only a heading.
@@ -196,7 +239,7 @@ The code now opens a recordings-only language: its `language.txt` has a `parts` 
 - Phone voices. A language whose `voices` in `language.txt` are Bengali is now read by the phone's Bengali voice, from the Bengali script, and never by a Hindi or Urdu one. The iPhone uses a man's or woman's voice where there is one. Android can only tell from a voice's name, and no Bengali names are known to the app: unless the name gives the gender, the usual voice is taken for a woman's, so it is only made deeper for a man's lines and reads women's lines unchanged. Settings says which voice is in use, or how to get one, also when a voice didn't play. No real phone's Bengali voice has been listened to, speech check doesn't listen in Bengali, and a Punjabi voice isn't chosen yet.
 - A way for a learner to choose the language.
 - Its own words on the screens. The questions at the start are still asked only with a course, but Today and Progress now take a learner's level, and a place where downloads offer towns. `language.txt` may give credits for the recordings and the word help (`recordings credit` and `words credit`, each with its text, source address and licence address), which Progress shows. A real language still needs its own credit lines written and checked. These screens' words are in English, or in Urdu and Hindi's with No English: none are in the language itself.
-- The web loader, and choosing a language. The Android and iPhone apps now open a language's folder through one shared loader, which does without `urdu.txt` and `hindi.txt` when the language has no course. A language with a course still needs `urdu.txt`, and every language needs `dictionary/words.tsv`. Only tests have opened a recordings-only folder this way: both apps still open Urdu and Hindi's, carry no other, and have no way to choose one. The web build still reads every course file.
+- The web loader, and choosing a language. The Android and iPhone apps now open a language's folder through one shared loader, which does without `urdu.txt` and `hindi.txt` when the language has no course. A language with a course still needs `urdu.txt`, and every language needs `dictionary/words.tsv`. Only tests have opened a recordings-only folder this way: both apps still open Urdu and Hindi's, carry no other, and have no way to choose one. The web version's loader has the same tolerance, proven on invented Bengali-style rows in `WebFolderTest`, but `web/build.mjs` still reads every Urdu course file and builds no other site. Serving a real Bengali site, harvesting real recordings, word help, the language chooser and listening to phone voices are still not done.
 
 ## Marking each word
 

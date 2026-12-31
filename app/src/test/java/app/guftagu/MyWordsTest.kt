@@ -37,7 +37,8 @@ class MyWordsTest {
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         ui.runOnUiThread { app.store.update { it.copy(welcomed = true, level = 3) } }; ui.waitForIdle()
     }
-    private fun tap(k: String) { val n = ui.onAllNodes(hasText(t(k), substring = true) and hasClickAction()).onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
+    /** The four at the bottom are matched in full: "Practise with someone" and "You take one side" are not them. */
+    private fun tap(k: String) { val tab = k in listOf("Today", "Library", "Practise", "You"); val all = ui.onAllNodes(hasText(t(k), substring = !tab) and hasClickAction()); val n = if (tab) all.onLast() else all.onFirst(); runCatching { n.performScrollTo() }; n.performClick(); ui.waitForIdle() }
     private fun has(k: String) = ui.onAllNodesWithText(t(k), substring = true).fetchSemanticsNodes().isNotEmpty()
     private fun back() { ui.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }; ui.waitForIdle() }
     private fun shot(name: String) {
@@ -66,7 +67,7 @@ class MyWordsTest {
         app.content.clips.first { it.id == "dar" }.questions.forEach { tap(it.options[0]) }; tap("Build it up"); while (!has("Read along")) tap("I followed that") }
 
     @Test fun aWordFromHoldToOwnSentence() {
-        tap("Library"); tap("My words"); assertTrue(has("No words yet")); shot("empty")
+        tap("Practise"); tap("My words"); assertTrue(has("No words yet")); shot("empty")
         openDar(); val dar = app.content.clips.first { it.id == "dar" }
         // A word that others on the phone say as well.
         val (seg, word) = dar.segments.flatMap { s -> s.line.ro.split(" ").map { s to it.trim(',', '.', '?', '!') } }.first { (s, w) -> w.length > 3 && Follow.cut(s.line, Follow.range(s.line.ro, s.line.ur, s.line.ro.indexOf(w))!!).let { c ->
@@ -91,7 +92,7 @@ class MyWordsTest {
         day++; recallToWord(); assertTrue(has("kal maine ____ dekha")); assertFalse(has("Hear my sentence")); shot("recall-3"); tap("Give me a hint"); assertTrue(has("my meaning")); tap("Show the word"); assertTrue(has("kal maine $word dekha")); assertTrue(has("Hear my sentence")); shot("recall-3-open"); tap("Good")
         assertFalse("asked for once", has("Use this word to say")); finishRecall()
 
-        tap("Library"); tap("My words"); assertTrue(has("Comes back in")); tap(word); assertTrue(has("kal maine $word dekha")); shot("page-own"); tap("Change it"); tap("Leave out the recording"); tap("Keep my sentence"); assertFalse("the recording is gone", file.exists()); assertFalse(app.store.kept.values.single().own!!.voice)
+        tap("Practise"); tap("My words"); assertTrue(has("Comes back in")); tap(word); assertTrue(has("kal maine $word dekha")); shot("page-own"); tap("Change it"); tap("Leave out the recording"); tap("Keep my sentence"); assertFalse("the recording is gone", file.exists()); assertFalse(app.store.kept.values.single().own!!.voice)
         tap("Remove this word"); shot("remove"); tap("Cancel"); tap("Remove this word"); ui.onNode(hasText("Remove") and hasClickAction()).performClick(); ui.waitForIdle(); assertTrue(app.store.kept.isEmpty()); assertTrue(has("No words yet")); assertFalse(k.card in app.store.memory)
     }
 
@@ -102,14 +103,14 @@ class MyWordsTest {
         val k = Kept(Line("قسطنطنیہ", "क़ुस्तुनतुनिया", "qustuntuniya", ""), Line("یہ قسطنطنیہ ہے۔", "यह क़ुस्तुनतुनिया है।", "yeh qustuntuniya hai.", ""), day)
         ui.runOnUiThread { app.store.keep(k) }; day++; tap("Library"); tap("Real voices"); back(); tap("Today"); recallToWord()
         assertTrue("no voice, so the text is there", has("yeh qustuntuniya hai")); tap("Show meaning"); assertTrue(has("The app has no meaning for this word yet")); shot("unknown"); tap("Good"); finishRecall()
-        tap("Library"); tap("My words"); tap("qustuntuniya"); shot("unknown-page"); tap("In another app")
+        tap("Practise"); tap("My words"); tap("qustuntuniya"); shot("unknown-page"); tap("In another app")
         val sent = shadowOf(app).nextStartedActivity; assertEquals(Intent.ACTION_CHOOSER, sent.action); @Suppress("DEPRECATION") val inner = sent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
         assertEquals("only the word goes", setOf(Intent.EXTRA_PROCESS_TEXT, Intent.EXTRA_PROCESS_TEXT_READONLY), inner.extras!!.keySet()); assertEquals("قسطنطنیہ", inner.getStringExtra(Intent.EXTRA_PROCESS_TEXT))
     }
 
     @Test fun wordListsAndPackGone() {
         tap("Library"); tap("Stories"); tap("The train and"); tap("Check my understanding"); back(); tap("The train and"); tap("Keep this word"); assertEquals(1, app.store.kept.size); assertTrue(has("Kept in My words."))
-        back(); back(); tap("My words"); shot("from-list"); assertTrue("its meaning shows", has(app.content.stories[0].vocab[0].en) || has(app.content.stories.first { it.title.startsWith("The train and") }.vocab[0].en))
+        back(); back(); tap("Practise"); tap("My words"); shot("from-list"); assertTrue("its meaning shows", has(app.content.stories[0].vocab[0].en) || has(app.content.stories.first { it.title.startsWith("The train and") }.vocab[0].en))
         // The recording it came from has since been removed.
         ui.runOnUiThread { app.store.keep(Kept(Line("زندگی", "ज़िंदगी", "zindagi", ""), Line("زندگی اچھی ہے", "ज़िंदगी अच्छी है", "zindagi achhi hai", ""), day, "gone", 3f)) }; day++
         ui.waitForIdle(); tap("zindagi"); assertTrue(has("zindagi achhi hai")); assertFalse(has("Play"))
@@ -117,12 +118,12 @@ class MyWordsTest {
 
     @Test fun nothingInEnglish() {
         ui.runOnUiThread { app.store.update { it.copy(urduOnly = true) } }; t = { k -> app.words.find(k, app.store.settings.appInHi, app.store.settings.hindiFirst) ?: k }
-        tap("Library"); tap("My words"); shot("only-empty"); back(); tap("Phrases"); ui.waitForIdle(); tap(app.content.decks[0].title); hold("तशरीफ़"); shot("only-dialog"); tap("Keep this word"); tap("Show it in simple words"); shot("only-dialog-kept"); tap("See my words"); shot("only-list"); tap("तशरीफ़"); shot("only-page")
+        tap("Practise"); tap("My words"); shot("only-empty"); back(); tap("Library"); tap("Phrases"); ui.waitForIdle(); tap(app.content.decks[0].title); hold("तशरीफ़"); shot("only-dialog"); tap("Keep this word"); tap("Show it in simple words"); shot("only-dialog-kept"); tap("See my words"); shot("only-list"); tap("तशरीफ़"); shot("only-page")
         tap("On Wiktionary"); assertTrue(shadowOf(app).nextStartedActivity.dataString!!.startsWith("https://ur.wiktionary.org/")); tap("Make a sentence"); shot("only-own"); back(); assertTrue("back at the word", has("Where you met it")); tap("Remove this word"); shot("only-remove"); tap("Cancel"); back(); back(); back()
         day++; tap("Today"); recallToWord(); shot("only-recall"); tap("Show meaning"); shot("only-recall-open"); tap("Good")
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {
-        val l = app.content.phrases.getValue("t01").line; ui.runOnUiThread { app.store.keep(Kept(Line("تشریف", "तशरीफ़", "tashreef", ""), l, day)) }; day++; tap("Library"); tap("My words"); shot("small-list"); tap("tashreef"); shot("small-page"); back(); back(); tap("Today"); recallToWord(); shot("small-recall"); tap("Show meaning"); shot("small-recall-open")
+        val l = app.content.phrases.getValue("t01").line; ui.runOnUiThread { app.store.keep(Kept(Line("تشریف", "तशरीफ़", "tashreef", ""), l, day)) }; day++; tap("Practise"); tap("My words"); shot("small-list"); tap("tashreef"); shot("small-page"); back(); back(); tap("Today"); recallToWord(); shot("small-recall"); tap("Show meaning"); shot("small-recall-open")
     }
 }

@@ -62,7 +62,7 @@ class TellTest {
 
     @Test fun aDayToldTwice() {
         app.store.keep(Kept(Line("مصروف", "मसरूफ़", "masroof", ""), Line("میں مصروف تھا", "", "", ""), day))
-        tap("Library"); tap("Speaking"); shot("library"); tap("Start talking"); shot("start"); assertTrue(has("masroof")); speak("one")
+        tap("Practise"); tap("Speaking"); shot("library"); tap("Start talking"); shot("start"); assertTrue(has("masroof")); speak("one")
         assertEquals("one", file(1).readText()); assertFalse("moved, not copied", File(app.cacheDir, "tell.m4a").exists()); assertTrue("tell" in app.store.log().done)
         assertTrue(has("Listen back")); shot("listen"); ui.onNode(hasText("I got stuck") and hasClickAction()).assertIsNotEnabled()
         tap("Play"); org.robolectric.shadows.ShadowLooper.idleMainLooper(4, java.util.concurrent.TimeUnit.SECONDS); ui.waitForIdle()
@@ -87,13 +87,13 @@ class TellTest {
         assertEquals(1, app.store.told.getValue(2).first); assertTrue(has("The first time")); assertTrue(has("This time")); assertEquals(2, ui.onAllNodes(hasText("Play") and hasClickAction()).fetchSemanticsNodes().size); shot("both")
         back(); day++; scenario.recreate(); ui.waitForIdle(); assertFalse("offered once", has("Say it again")); day--; scenario.recreate(); ui.waitForIdle()
 
-        tap("Library"); tap("Speaking"); tap("Recordings of you"); shot("list"); assertTrue(has("told again")); ui.onAllNodes(hasText("How was your day", substring = true) and hasClickAction()).onLast().performClick(); ui.waitForIdle(); assertTrue(has("When you said it again"))
+        tap("Practise"); tap("Speaking"); tap("Recordings of you"); shot("list"); assertTrue(has("told again")); ui.onAllNodes(hasText("How was your day", substring = true) and hasClickAction()).onLast().performClick(); ui.waitForIdle(); assertTrue(has("When you said it again"))
         tap("Delete this recording"); shot("delete"); ui.onNode(hasText("Delete") and hasClickAction()).performClick(); ui.waitForIdle()
         assertFalse(file(1).exists()); assertTrue(file(2).exists()); assertEquals(setOf(2), app.store.told.keys.toSet()); assertTrue("back at the list", has("Recordings of you"))
     }
 
     @Test fun oneFixBetween() {
-        tap("Library"); tap("Speaking"); tap("Start talking"); speak("one"); assertTrue(has("Say one thing better")); ui.onNode(hasText("Save it") and hasClickAction()).assertIsNotEnabled(); assertFalse("not without a fix on the same day", has("Tell it again"))
+        tap("Practise"); tap("Speaking"); tap("Start talking"); speak("one"); assertTrue(has("Say one thing better")); ui.onNode(hasText("Save it") and hasClickAction()).assertIsNotEnabled(); assertFalse("not without a fix on the same day", has("Tell it again"))
         tap("Look up a word"); back(); assertTrue(has("Listen back"))
         fun write(x: String) { ui.onNode(hasSetTextAction()).performScrollTo().performTextInput(x); tap("Save it") }
         write("main pahuncha hi tha"); assertEquals(listOf("main pahuncha hi tha"), app.store.told.getValue(1).fixes); shot("mend-one"); write("मसरूफ़ था"); assertTrue("two is enough", ui.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isEmpty()); shot("mend")
@@ -105,7 +105,7 @@ class TellTest {
     }
 
     @Test fun whenItDoesNotGoSmoothly() {
-        tap("Library"); tap("Speaking"); tap("Start talking"); tap("Start talking"); tap("I've finished"); assertTrue(has("Nothing was recorded")); assertTrue(app.store.told.isEmpty()); shot("nothing")
+        tap("Practise"); tap("Speaking"); tap("Start talking"); tap("Start talking"); tap("I've finished"); assertTrue(has("Nothing was recorded")); assertTrue(app.store.told.isEmpty()); shot("nothing")
         // A call comes in while talking: what was said is kept.
         tap("Start talking"); File(app.cacheDir, "tell.m4a").writeText("x"); scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED); scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
         ui.waitUntil(5000) { org.robolectric.shadows.ShadowLooper.idleMainLooper(300, java.util.concurrent.TimeUnit.MILLISECONDS); has("Listen back") }; assertEquals(1, app.store.told.size)
@@ -115,7 +115,7 @@ class TellTest {
     }
 
     @Test fun fromASpeakingTopic() {
-        tap("Library"); tap("Speaking"); tap("Describe an ordinary day")
+        tap("Practise"); tap("Speaking"); tap("Things to talk about"); tap("Describe an ordinary day")
         assertTrue("no clock unless they want one", has("0:00")); assertFalse(has("until the clock runs out")); shot("topic-start")
         tap("Against the clock"); assertTrue(has("2:00")); assertTrue(has("until the clock runs out")); tap("Against the clock"); assertTrue(has("0:00"))
         fun round(i: Int) { tap("Start round $i"); File(app.cacheDir, "round${i - 1}.m4a").writeText("r$i"); tap("I've finished") }
@@ -129,11 +129,11 @@ class TellTest {
 
     @Test fun nothingInEnglish() {
         app.store.update { it.copy(urduOnly = true) }; app.store.keep(Kept(Line("مصروف", "मसरूफ़", "masroof", ""), Line("میں مصروف تھا", "मैं मसरूफ़ था", "", ""), day)); t = { k -> app.words.find(k, true, app.store.settings.hindiFirst) ?: k }
-        ui.waitForIdle(); tap("Library"); tap("Speaking"); shot("only-library"); tap("Start talking"); shot("only-start"); speak("x"); shot("only-listen"); tap("Write down what I said"); shot("only-write"); ui.onNode(hasSetTextAction()).performTextInput("आज छुट्टी थी"); tap("Make a report"); shot("only-report"); tap("Copy"); shot("only-copied")
+        ui.waitForIdle(); tap("Practise"); tap("Speaking"); shot("only-library"); tap("Start talking"); shot("only-start"); speak("x"); shot("only-listen"); tap("Write down what I said"); shot("only-write"); ui.onNode(hasSetTextAction()).performTextInput("आज छुट्टी थी"); tap("Make a report"); shot("only-report"); tap("Copy"); shot("only-copied")
         back(); back(); tap("Delete this recording"); shot("only-delete"); tap("Cancel"); back(); tap("Recordings of you"); shot("only-list"); back(); day++; scenario.recreate(); ui.waitForIdle(); shot("only-today"); tap("Say it again"); shot("only-again"); speak("y"); shot("only-both")
     }
 
     @Test @Config(qualifiers = "w360dp-h640dp-night-xhdpi", fontScale = 1.5f) fun smallDarkLarge() {
-        tap("Library"); tap("Speaking"); shot("small-library"); tap("Start talking"); shot("small-start"); speak("x"); shot("small-listen"); tap("Write down what I said"); ui.onNode(hasSetTextAction()).performTextInput("aaj chhutti thi"); shot("small-write"); tap("Make a report"); shot("small-report")
+        tap("Practise"); tap("Speaking"); shot("small-library"); tap("Start talking"); shot("small-start"); speak("x"); shot("small-listen"); tap("Write down what I said"); ui.onNode(hasSetTextAction()).performTextInput("aaj chhutti thi"); shot("small-write"); tap("Make a report"); shot("small-report")
     }
 }

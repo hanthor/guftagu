@@ -26,7 +26,7 @@ class StoreShots {
     @Before fun ready() {
         assumeTrue(System.getenv("GUFTAGU_SHOTS") != null)
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(60_000, 0) }
-        tap("Next"); tap("Next"); tap("Phase 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
+        tap("Next"); tap("Next"); tap("Level 4: Deep life sharing"); tap("Next"); tap("Next"); tap("No, don't share"); tap("Start")
         ui.runOnUiThread {
             val s = app.store; val today = s.day()
             for (d in 1L..5L) s.days[today - d] = DayLog(20, 17, 4, 900, setOf("x"))
@@ -56,7 +56,7 @@ class StoreShots {
         tap("Skip ahead"); tap("Answer the questions"); tap("Some fears never leave"); shot(3, "questions"); tap("Trees")
         tap("Build it up"); tap("I followed that"); tap("I followed that"); tap("I followed that"); tap("Just right"); shot(4, "read"); back(); back(); back()
         tap("Conversations"); tap("An unexpected guest"); tap("Show replies"); shot(5, "talk"); back(); back()
-        tap("Reading"); shot(6, "reading"); tap("Today")
+        tap("Practise"); tap("Learn to read"); shot(6, "reading"); tap("Today")
         tap("Where you are"); shot(7, "phase")
     }
 }

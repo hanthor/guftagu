@@ -28,6 +28,7 @@ class PhaseEngineTest {
             Act.TELL -> { tell(Telling((told.keys.maxOrNull() ?: 0) + 1, day(), 40f, round = i.key.substringAfter(':'))); finish("tell") }
             Act.LIFE -> { tell(Telling((told.keys.maxOrNull() ?: 0) + 1, day(), 60f, round = i.key.substringAfter(':'))); finish("tell") }
             Act.TOGETHER -> finish(TOGETHER)
+            Act.WATCH -> watched(content.watch.first { it.video == i.key.substringAfter(':') })
             Act.ASK -> talked(Talk((talks.keys.maxOrNull() ?: 0) + 1, day(), "day"))
             else -> finish(i.key)
         }
@@ -53,13 +54,14 @@ class PhaseEngineTest {
 
     @Test fun archetype1PureHindiListenOnlyPhase1() {
         val init = Settings().withSpectrum(0).withPhase(1).copy(listenOnly = true, noReading = true)
-        val (s, days) = simulate(60, init)
+        // Long enough to hear the twenty hours that the second level asks for, at about ten minutes a day.
+        val (s, days) = simulate(200, init)
         assertEquals(0, s.settings.effectiveSpectrum)
         assertEquals(listOf(Script.DEVANAGARI), s.settings.learning)
         assertTrue(Course.scripts(content, s).isEmpty())
         assertTrue(Settings().withSpectrum(0).copy(readsHi = true).learning.isEmpty())
         assertFalse(s.settings.showUr)
-        // Zero speaking activities or :P cards throughout all 60 days while listenOnly is on.
+        // Zero speaking activities or :P cards throughout while listenOnly is on.
         val speakActs = setOf(Act.CONVERSE, Act.SPEAK, Act.TELL, Act.RETELL, Act.LIFE, Act.ASK)
         days.forEach { a ->
             assertTrue(a.items.none { it.kind in speakActs }, "listenOnly leaked speak act: $a")
@@ -121,14 +123,16 @@ class PhaseEngineTest {
         s.update { Settings().withPhase(1) }
         // Complete enough Phase 1 books and videos on Day 1.
         content.books.take(4).forEach { s.finish("book:${it.id}") }
-        content.watch.take(5).forEach { s.finish("watch:${it.video}") }
+        repeat(PhaseEngine.FIRST_DAYS - 1) { day = 100L + it; s.finish("story:before") }; day = 200L
+        content.watch.take(12).forEach { s.finish("watch:${it.video}") }
+        s.addListening(PhaseEngine.FIRST_LISTENING)
         val firstCheck = PhaseEngine.status(content, library, s, record = true)
         assertTrue(firstCheck.readyNow)
         assertNull(firstCheck.readyFor, "needs 2 distinct active days before prompting")
 
         // Day 2: hysteresis satisfied -> offer appears.
         day++
-        s.finish("watch:${content.watch[5].video}")
+        s.finish("watch:${content.watch[12].video}")
         val secondCheck = PhaseEngine.status(content, library, s, record = true)
         assertEquals(Phase.BUILDING_STORIES, secondCheck.readyFor)
 

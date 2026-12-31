@@ -123,7 +123,7 @@ class NoticesTest {
 
     @Test fun wordingIsTrueOnTheDayItAppears() {
         val plan = ahead(learner(0, 1, 2), night)
-        plan.on(1, Nudge.PRACTICE).run { assertEquals("3 days in a row. Ready for today?", title); assertEquals("Fifteen minutes today is plenty.", body); assertEquals(date(1).atTime(18, 0), at) }
+        plan.on(1, Nudge.PRACTICE).run { assertEquals("3 days in a row. Ready for today?", title); assertEquals("A little every day is enough.", body); assertEquals(date(1).atTime(18, 0), at) }
         assertEquals("Time for a little guftagu", plan.on(2, Nudge.PRACTICE).title, "the run is over by then")
         assertEquals("Time for a little guftagu", plan.on(3, Nudge.PRACTICE).title)
         assertEquals("Good to see you. Shall we start gently?", plan.on(6, Nudge.PRACTICE).title)

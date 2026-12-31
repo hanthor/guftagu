@@ -19,15 +19,15 @@ test('a kept word comes back the next day, and a backup carries it', async t => 
   const before = await saved(), [card] = Object.keys(before.memory)
   assert.match(card, /^w-.+:W$/); assert.ok(before.memory[card][3] > before.memory[card][2] + 1)
 
-  await p.goto(U + '/you'); const [file] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')])
+  await p.you(); const [file] = await Promise.all([p.waitForEvent('download'), p.tap1('Save backup')])
   const backup = readFileSync(await file.path())
-  const q = await person(t); await day(q, 1); await q.goto(U + '/you'); await q.getByLabel('Restore').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: backup })
+  const q = await person(t); await day(q, 1); await q.you(); await q.getByLabel('Restore').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: backup })
   await q.tap1('Replace'); await q.getByText('Backup restored.').waitFor(); await q.goto(U + '/words'); await q.getByText(/^Comes back in \d+ days$/).waitFor()
   await q.getByRole('button', { name: 'Remove this word' }).click(); await q.tap1('Remove'); await q.getByText('No words yet').waitFor()
 })
 
 /** How many new cards a day: phrases share Recall with words, so a test about words allows as many as it has words. */
-const newADay = async (p, n) => { await p.goto(U + '/you'); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(n => { const s = JSON.parse(localStorage.getItem('guftagu-progress')); s.settings.new = n; localStorage.setItem('guftagu-progress', JSON.stringify(s)) }, n) }
+const newADay = async (p, n) => { await p.you(); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(n => { const s = JSON.parse(localStorage.getItem('guftagu-progress')); s.settings.new = n; localStorage.setItem('guftagu-progress', JSON.stringify(s)) }, n) }
 /** A backup with one word, kept from the first line of a recording on day 0. */
 let made
 function oneWord(t) {
@@ -42,7 +42,7 @@ function oneWord(t) {
 async function having(t, change = () => {}, n = 1, before) {
   const s = JSON.parse(await oneWord(t)), p = await person(t); await before?.(p); await day(p, n)
   const [id] = Object.keys(s.kept); s.settings.new = 1; change(s, s.kept[id], id)
-  await p.goto(U + '/you'); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(x => localStorage.setItem('guftagu-progress', x), JSON.stringify(s)); await p.goto(U + '/words'); await p.locator('h1').waitFor()
+  await p.you(); await p.getByRole('button', { name: 'Save backup' }).waitFor(); await p.evaluate(x => localStorage.setItem('guftagu-progress', x), JSON.stringify(s)); await p.goto(U + '/words'); await p.locator('h1').waitFor()
   p.saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress'))); p.id = id
   return p
 }

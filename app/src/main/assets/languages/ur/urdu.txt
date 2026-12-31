@@ -542,7 +542,7 @@ Start | شروع کیجیے | शुरू कीजिए
 karta hoon | کرتا ہوں | करता हूँ
 karti hoon | کرتی ہوں | करती हूँ
 Aadaab! | آداب! | आदाब!
-Fifteen minutes today is plenty. | آج پندرہ منٹ بھی بہت ہیں۔ | आज पंद्रह मिनट भी बहुत हैं।
+A little every day is enough. | روز تھوڑا سا بھی کافی ہے۔ | रोज़ थोड़ा सा भी काफ़ी है।
 1 day in a row | لگاتار ایک دن | लगातार एक दिन
 %d days in a row | لگاتار %d دن | लगातार %d दिन
 Recall | یاد کیجیے | याद कीजिए
@@ -1102,7 +1102,7 @@ The video isn't ours, nobody here has checked it, and it may be taken down one d
 Out in the world | باہر کی دنیا | बाहर की दुनिया
 Assignments for when you're ready. Listen to a real show elsewhere, then come back and answer questions about it. | جب جی چاہے، یہ کام کیجیے۔ باہر کوئی اصلی پروگرام سنیے، پھر واپس آ کر سوالوں کے جواب دیجیے۔ | जब जी चाहे, यह काम कीजिए। बाहर कोई असली प्रोग्राम सुनिए, फिर वापस आकर सवालों के जवाब दीजिए।
 StoryJam | سٹوری جیم | स्टोरीजैम
-Short stories read aloud. A gentle place to start | چھوٹی کہانیاں، پڑھ کر سنائی ہوئی۔ شروع کرنے کے لیے اچھی | छोटी कहानियाँ, पढ़कर सुनाई हुई। शुरू करने के लिए अच्छी
+Literary Hindi and Urdu stories read aloud, by Premchand, Chughtai and others | پریم چند، چغتائی اور دوسرے ادیبوں کی ہندی اور اردو ادبی کہانیاں، پڑھ کر سنائی ہوئی | प्रेमचंद, चुग़ताई और दूसरे अदीबों की हिंदी और उर्दू की अदबी कहानियाँ, पढ़कर सुनाई हुई
 Urdunama | اردو نامہ | उर्दूनामा
 One Urdu word at a time, with the poetry it lives in | ہر بار ایک اردو لفظ، اور اس کی شاعری | हर बार एक उर्दू लफ़्ज़, और उसकी शायरी
 Duniya Jahan, BBC Hindi | دنیا جہان، بی بی سی ہندی | दुनिया जहान, बीबीसी हिंदी
@@ -1983,7 +1983,7 @@ One phrase is about to slip away. | ایک جملہ یاد سے نکلنے وا�
 You haven't spoken aloud for %d days. | آپ نے %d دن سے کچھ بول کر نہیں دیکھا۔ | आपने %d दिन से कुछ बोलकर नहीं देखा।
 You haven't read anything for %d days. | آپ نے %d دن سے کچھ نہیں پڑھا۔ | आपने %d दिन से कुछ नहीं पढ़ा।
 You haven't listened for %d days. | آپ نے %d دن سے کچھ نہیں سنا۔ | आपने %d दिन से कुछ नहीं सुना।
-It's on the same theme as today's recording. | یہ بھی اسی موضوع پر ہے جس پر آج کی ریکارڈنگ ہے۔ | यह भी उसी विषय पर है जिस पर आज की रिकॉर्डिंग है।
+It's on the same theme as what you took in today. | یہ اسی موضوع پر ہے جو آپ نے آج سنا یا دیکھا۔ | यह उसी विषय पर है जो आपने आज सुना या देखा।
 Fast talk has often stopped you. The second time, more of it opens up. | تیز بات پر آپ اکثر رکے ہیں۔ دوسری بار زیادہ سمجھ آتا ہے۔ | तेज़ बात पर आप अक्सर रुके हैं। दूसरी बार ज़्यादा समझ आता है।
 It was hard a few days ago. Hear how much more you catch now. | کچھ دن پہلے یہ مشکل تھی۔ دیکھیے اب کتنا زیادہ سمجھ آتا ہے۔ | कुछ दिन पहले यह मुश्किल थी। देखिए अब कितना ज़्यादा समझ आता है।
 Something you haven't tried yet. | یہ آپ نے ابھی تک نہیں آزمایا۔ | यह आपने अभी तक नहीं आज़माया।
@@ -2227,19 +2227,37 @@ destination | وہ جگہ جہاں پہنچنا ہو | वह जगह जह�
 # Phases, spectrum slider, placement check, and expanded Today cards
 Namaste! | نمستے! | नमस्ते!
 Where you are | آپ کہاں ہیں | आप कहाँ हैं
-Phase %d | مرحلہ %d | चरण %d
-Phase %d: %s | مرحلہ %d: %s | चरण %d: %s
-From Phase %d | مرحلہ %d سے | चरण %d से
-You're ready for Phase %d: %s | آپ مرحلہ %d کے لیے تیار ہیں: %s | आप चरण %d के लिए तैयार हैं: %s
+All levels | سب مرحلے | सब चरण
+For your level | آپ کے مرحلے کے لیے | आपके चरण के लिए
+Any level | کوئی بھی مرحلہ | कोई भी चरण
+Started | شروع کیا ہوا | शुरू किया हुआ
+New to you | آپ کے لیے نیا | आपके लिए नया
+Familiar stories | جانی پہچانی کہانیاں | जानी-पहचानी कहानियाँ
+Longer stories | لمبی کہانیاں | लंबी कहानियाँ
+Old tales | پرانی کہانیاں | पुरानी कहानियाँ
+Books and videos | کتابیں اور ویڈیو | किताबें और वीडियो
+Level %d of 6 | مرحلہ %d، ۶ میں سے | चरण %d, 6 में से
+Remember | یاد کریں | याद करें
+Take in | سنیں اور دیکھیں | सुनें और देखें
+Use it | استعمال کریں | इस्तेमाल करें
+One more | ایک اور | एक और
+Level %d | مرحلہ %d | चरण %d
+Level %d: %s | مرحلہ %d: %s | चरण %d: %s
+From Level %d | مرحلہ %d سے | चरण %d से
+You're ready for Level %d: %s | آپ مرحلہ %d کے لیے تیار ہیں: %s | आप चरण %d के लिए तैयार हैं: %s
 Move up | آگے بڑھیں | आगे बढ़ें
+Take the short check | چھوٹی سی جانچ کیجیے | छोटी सी जाँच कीजिए
+Level check | مرحلے کی جانچ | चरण की जाँच
+Hear it, then tap the picture. | سنیے، پھر تصویر پر انگلی رکھیے۔ | सुनिए, फिर तस्वीर पर उँगली रखिए।
+Not yet. Keep listening, and try again in a week. | ابھی نہیں۔ سنتے رہیے، اور ایک ہفتے بعد پھر کوشش کیجیے۔ | अभी नहीं। सुनते रहिए, और एक हफ़्ते बाद फिर कोशिश कीजिए।
 Stay here a bit longer | ابھی یہیں رہیں | अभी यहीं रहें
-Jump to this phase | اس مرحلے پر جائیں | इस चरण पर जाएँ
+Jump to this level | اس مرحلے پر جائیں | इस चरण पर जाएँ
 Let the app move you up automatically | ایپ کو خود آگے بڑھانے دیں | ऐप को ख़ुद आगे बढ़ाने दें
 Check by ear (2–3 min) | سن کر جانچیں (2–3 منٹ) | सुनकर जाँचें (2–3 मिनट)
 Skip — start here | چھوڑیں — یہیں سے شروع کریں | छोड़ें — यहीं से शुरू करें
-Start at Phase %d | مرحلہ %d سے شروع کریں | चरण %d से शुरू करें
+Start at Level %d | مرحلہ %d سے شروع کریں | चरण %d से शुरू करें
 Here's a good starting place for you. | آپ کے لیے یہاں سے شروع کرنا اچھا رہے گا۔ | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
-We recommend Phase %d: %s | ہم مرحلہ %d کا مشورہ دیتے ہیں: %s | हम चरण %d का मशविरा देते हैं: %s
+We recommend Level %d: %s | ہم مرحلہ %d کا مشورہ دیتے ہیں: %s | हम चरण %d का मशविरा देते हैं: %s
 We won't mark any lessons or recordings as done. | ہم کسی سبق یا ریکارڈنگ کو مکمل نہیں لکھیں گے۔ | हम किसी सबक़ या रिकॉर्डिंग को पूरा नहीं लिखेंगे।
 Listening-only start | صرف سننے سے شروعات | सिर्फ़ सुनने से शुरुआत
 Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library. | شروع میں صرف سنیں اور سمجھیں — آج والے صفحے پر بولنے یا کارڈ کی مشق نہیں ہوگی۔ کتب خانے میں سب کھلا رہے گا۔ | शुरू में सिर्फ़ सुनें और समझें — आज के पेज पर बोलने या कार्ड की मश्क़ नहीं होगी। कुतुबख़ाने में सब खुला रहेगा।
@@ -3522,9 +3540,6 @@ Show all places | تمام جگہیں دکھائیے | सभी जगहें
 Clear filters | چھاننا صاف کیجیے | फ़िल्टर हटाइए
 Only %d recordings are turned on right now. | ابھی صرف %d ریکارڈنگ چالو ہیں۔ | अभी केवल %d रिकॉर्डिंग चालू हैं।
 Turn all places on | تمام جگہیں چالو کیجیے | सभी जगहें चालू कीजिए
-Activities for Phase %d | مرحلہ %d کی سرگرمیاں | चरण %d की गतिविधियाँ
-Open Phase %d activities | مرحلہ %d کی سرگرمیاں کھولیں | चरण %d की गतिविधियाँ खोलें
-Pick anything that fits this phase. Earlier activities stay open as you grow, and Today builds your daily mix automatically. | اس مرحلے کے مطابق جو چاہیں چنیں۔ آگے بڑھنے پر پچھلی سرگرمیاں بھی کھلی رہتی ہیں، اور آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | इस चरण के अनुरूप जो चाहें चुनें। आगे बढ़ने पर पिछली गतिविधियाँ भी खुली रहती हैं, और आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
 Listen and watch | سننا اور دیکھنا | सुनना और देखना
 Words and patterns | الفاظ اور بناوٹ | शब्द और बनावट
 With someone | کسی کے ساتھ | किसी के साथ
@@ -3532,8 +3547,6 @@ Speak and tell | بولنا اور سنانا | बोलना और सुन
 Optional topic bundles — open any theme whenever you need it. Today builds your daily mix automatically. | اختیاری موضوعات — جب چاہیں کوئی بھی موضوع کھولیں۔ آج کا صفحہ روزانہ خود آپ کے لیے مشق چنتا ہے۔ | वैकल्पिक विषय — जब चाहें कोई भी विषय खोलें। आज का पन्ना रोज़ अपने आप आपके लिए अभ्यास चुनता है।
 %d everyday themes to explore anytime | %d روزمرہ موضوعات، جب چاہیں دیکھیں | %d रोज़मर्रा के विषय, जब चाहें देखें
 Listening-only is on — speaking activities are optional. | صرف سننا چالو ہے — بولنے کی سرگرمیاں اختیاری ہیں۔ | सिर्फ़ सुनना चालू है — बोलने की गतिविधियाँ वैकल्पिक हैं।
-New in Phase %d | مرحلہ %d میں نیا | चरण %d में नया
-Keep using from Phases 1–%d | مرحلہ 1–%d کی جاری سرگرمیاں | चरण 1–%d की जारी गतिविधियाँ
 Profile | پروفائل | प्रोफ़ाइल
 You can change all of this in Profile. | یہ سب پروفائل میں بدل سکتے ہیں۔ | यह सब प्रोफ़ाइल में बदल सकते हैं।
 You can turn it back on in Profile. | آپ اسے پروفائل میں پھر سے چالو کر سکتے ہیں۔ | आप इसे प्रोफ़ाइल में फिर से चालू कर सकते हैं।
@@ -3566,3 +3579,272 @@ Show scene pictures | کہانی اور مکالمے کی تصویریں دکھ�
 Illustrations for stories, conversations and recordings. | کہانیوں، مکالموں اور ریکارڈنگ کے لیے تصویریں۔ | कहानियों, संवादों और रिकॉर्डिंग के लिए चित्र।
 Scene %d of %d | منظر %d از %d | दृश्य %d / %d
 Illustrative photo — not the speaker | مثالی تصویر — یہ اصل بولنے والے نہیں | प्रतीकात्मक तस्वीर — ये असली बोलने वाले नहीं
+Practise | مشق | मश्क़
+Videos | ویڈیو | वीडियो
+Picture books | تصویروں والی کتابیں | तस्वीरों वाली किताबें
+Everyday scenes | روزمرہ کے منظر | रोज़मर्रा के मंज़र
+Shows and podcasts | پروگرام اور پوڈکاسٹ | प्रोग्राम और पॉडकास्ट
+Dictionary | لغت | लुग़त
+Look up any word | کوئی بھی لفظ دیکھیے | कोई भी लफ़्ज़ देखिए
+Videos: %d | ویڈیو: %d | वीडियो: %d
+Books: %d | کتابیں: %d | किताबें: %d
+Scenes: %d | منظر: %d | मंज़र: %d
+Stories: %d | کہانیاں: %d | कहानियाँ: %d
+Shows: %d | پروگرام: %d | प्रोग्राम: %d
+Phrases: %d | جملے: %d | जुमले: %d
+By ear | کان سے | कान से
+Together | ساتھ مل کر | साथ मिलकर
+A few letters at a time | ایک بار میں چند حرف | एक बार में चंद हर्फ़
+Listen closely, then choose | غور سے سنیے، پھر چنیے | ग़ौर से सुनिए, फिर चुनिए
+With somebody beside you | کسی کے ساتھ بیٹھ کر | किसी के साथ बैठकर
+Routines | روز کے کام | रोज़ के काम
+Do it, say it, then teach it | کیجیے، کہیے، پھر سکھائیے | कीजिए, कहिए, फिर सिखाइए
+A question, and your own answer | ایک سوال، اور آپ کا اپنا جواب | एक सवाल, और आपका अपना जवाब
+A minute about something | کسی بات پر ایک منٹ | किसी बात पर एक मिनट
+For the person who already speaks the language | اس کے لیے جسے زبان پہلے سے آتی ہے | उसके लिए जिसे ज़बान पहले से आती है
+Come back tomorrow, or carry on in the Library or Practise. | کل پھر آئیے، یا کتب خانے یا مشق میں جاری رکھیے۔ | कल फिर आइए, या कुतुबख़ाने या मश्क़ में जारी रखिए।
+Want more? Take something in from the Library, or try it in Practise. | اور چاہیے؟ کتب خانے سے کچھ سنیے، یا مشق میں آزمائیے۔ | और चाहिए? कुतुबख़ाने से कुछ सुनिए, या मश्क़ में आज़माइए।
+# The web version's four tabs.
+Sections | حصے | हिस्से
+Choose a theme | موضوع چنیے | विषय चुनिए
+The pictures tell you what the words mean | تصویریں بتاتی ہیں کہ لفظوں کا کیا مطلب ہے | तस्वीरें बताती हैं कि लफ़्ज़ों का क्या मतलब है
+Four pictures to put in order | چار تصویریں ترتیب میں لگائیے | चार तस्वीरें तरतीब में लगाइए
+More places | اور جگہیں | और जगहें
+# How hard a show is, and which way it leans
+How hard each one is, is our guess from what it is. Nobody here has listened to judge. | کون سی کتنی مشکل ہے، یہ اس کی قسم دیکھ کر ہمارا اندازہ ہے۔ یہاں کسی نے سن کر نہیں پرکھا۔ | कौन सी कितनी मुश्किल है, यह उसकी क़िस्म देखकर हमारा अंदाज़ा है। यहाँ किसी ने सुनकर नहीं परखा।
+Likely easier: read aloud for young children | شاید آسان: چھوٹے بچوں کے لیے پڑھ کر سنایا گیا | शायद आसान: छोटे बच्चों के लिए पढ़कर सुनाया गया
+Likely middling: a story told or read aloud | شاید درمیانی: سنائی یا پڑھی گئی کہانی | शायद दरमियानी: सुनाई या पढ़ी गई कहानी
+Likely harder: people talking at their own speed | شاید ذرا مشکل: لوگ اپنی عام رفتار سے بولتے ہیں | शायद ज़रा मुश्किल: लोग अपनी आम रफ़्तार से बोलते हैं
+Likely hard: formal or bookish words | شاید مشکل: رسمی یا کتابی الفاظ | शायद मुश्किल: रस्मी या किताबी अल्फ़ाज़
+Leans Hindi | ہندی کی طرف جھکاؤ | हिंदी की तरफ़ झुकाव
+Leans Urdu | اردو کی طرف جھکاؤ | उर्दू की तरफ़ झुकाव
+Both Hindi and Urdu | ہندی اور اردو دونوں | हिंदी और उर्दू दोनों
+Hindi or Urdu: not checked | ہندی یا اردو: جانچا نہیں گیا | हिंदी या उर्दू: जाँचा नहीं गया
+
+# Titles of videos for beginners, from Comprehensible Hindi and BookBox.
+Guess the film actor | فلمی اداکار کو پہچانیے | फ़िल्मी अभिनेता को पहचानिए
+My goals for the year | اس سال کے میرے ارادے | इस साल के मेरे इरादे
+Traffic in India | ہندوستان کا ٹریفک | भारत का ट्रैफ़िक
+The boy a monk cursed | جس لڑکے کو سادھو نے شراپ دیا | जिस लड़के को साधु ने श्राप दिया
+Easy story 1 | آسان کہانی 1 | आसान कहानी 1
+Describing photos 1 | تصویروں کا بیان 1 | तस्वीरों का बयान 1
+Very easy talk 1 | بہت آسان باتیں 1 | बहुत आसान बातें 1
+Describing photos 2 | تصویروں کا بیان 2 | तस्वीरों का बयान 2
+Describing photos 3 | تصویروں کا بیان 3 | तस्वीरों का बयान 3
+Describing photos 4 | تصویروں کا بیان 4 | तस्वीरों का बयान 4
+Very easy talk 2 | بہت آسان باتیں 2 | बहुत आसान बातें 2
+Very easy talk 3 | بہت آسان باتیں 3 | बहुत आसान बातें 3
+Very easy talk 4 | بہت آسان باتیں 4 | बहुत आसान बातें 4
+Very easy talk 5 | بہت آسان باتیں 5 | बहुत आसान बातें 5
+Easy story 2 | آسان کہانی 2 | आसान कहानी 2
+Easy story 3 | آسان کہانی 3 | आसान कहानी 3
+Very easy talk 6 | بہت آسان باتیں 6 | बहुत आसान बातें 6
+A real conversation | ایک اصلی بات چیت | एक असली बातचीत
+Very easy talk 7 | بہت آسان باتیں 7 | बहुत आसान बातें 7
+Very easy talk 8 | بہت آسان باتیں 8 | बहुत आसान बातें 8
+Very easy talk 9 | بہت آسان باتیں 9 | बहुत आसान बातें 9
+Very easy talk 10 | بہت آسان باتیں 10 | बहुत आसान बातें 10
+Easy story 4 | آسان کہانی 4 | आसान कहानी 4
+Very easy talk 11 | بہت آسان باتیں 11 | बहुत आसान बातें 11
+Very easy talk 12 | بہت آسان باتیں 12 | बहुत आसान बातें 12
+Very easy talk 13 | بہت آسان باتیں 13 | बहुत आसान बातें 13
+Very easy talk 14 | بہت آسان باتیں 14 | बहुत आसान बातें 14
+Very easy talk 15 | بہت آسان باتیں 15 | बहुत आसान बातें 15
+Very easy talk 16 | بہت آسان باتیں 16 | बहुत आसान बातें 16
+Aakash has an accident | آکاش کا ایکسیڈنٹ | आकाश का ऐक्सिडेंट
+Pinki, a comic | پنکی کی کامک | पिंकी की कॉमिक
+Beginner story 1 | شروع کرنے والوں کی کہانی 1 | शुरू करने वालों की कहानी 1
+Beginner story 2 | شروع کرنے والوں کی کہانی 2 | शुरू करने वालों की कहानी 2
+Beginner story 3 | شروع کرنے والوں کی کہانی 3 | शुरू करने वालों की कहानी 3
+Beginner talk 1 | شروع کرنے والوں کی باتیں 1 | शुरू करने वालों की बातें 1
+Beginner talk 2 | شروع کرنے والوں کی باتیں 2 | शुरू करने वालों की बातें 2
+Beginner story 4 | شروع کرنے والوں کی کہانی 4 | शुरू करने वालों की कहानी 4
+Beginner talk 3 | شروع کرنے والوں کی باتیں 3 | शुरू करने वालों की बातें 3
+Beginner talk 4 | شروع کرنے والوں کی باتیں 4 | शुरू करने वालों की बातें 4
+Beginner story 5 | شروع کرنے والوں کی کہانی 5 | शुरू करने वालों की कहानी 5
+Beginner talk 5 | شروع کرنے والوں کی باتیں 5 | शुरू करने वालों की बातें 5
+Beginner talk 6 | شروع کرنے والوں کی باتیں 6 | शुरू करने वालों की बातें 6
+Beginner talk 7 | شروع کرنے والوں کی باتیں 7 | शुरू करने वालों की बातें 7
+Beginner talk 8 | شروع کرنے والوں کی باتیں 8 | शुरू करने वालों की बातें 8
+Beginner talk 9 | شروع کرنے والوں کی باتیں 9 | शुरू करने वालों की बातें 9
+Fun activities | دلچسپ سرگرمیاں | दिलचस्प गतिविधियाँ
+The basics you need | بنیادی باتیں | बुनियादी बातें
+Beginner talk 10 | شروع کرنے والوں کی باتیں 10 | शुरू करने वालों की बातें 10
+Beginner story 6 | شروع کرنے والوں کی کہانی 6 | शुरू करने वालों की कहानी 6
+Beginner story 7 | شروع کرنے والوں کی کہانی 7 | शुरू करने वालों की कहानी 7
+Beginner talk 11 | شروع کرنے والوں کی باتیں 11 | शुरू करने वालों की बातें 11
+Beginner story 8 | شروع کرنے والوں کی کہانی 8 | शुरू करने वालों की कहानी 8
+Everyday expressions | روزمرہ کے محاورے | रोज़मर्रा के मुहावरे
+Questions and answers | سوال اور جواب | सवाल और जवाब
+On Hindi Day | ہندی دوس پر | हिंदी दिवस पर
+Slow talk 1 | دھیمی باتیں 1 | धीमी बातें 1
+Longer story 1 | لمبی کہانی 1 | लंबी कहानी 1
+My journals | میری ڈائریاں | मेरी डायरियाँ
+Slow talk 2 | دھیمی باتیں 2 | धीमी बातें 2
+A Spider-Man film | اسپائیڈر مین کی ایک فلم | स्पाइडर-मैन की एक फ़िल्म
+A true story | ایک سچی کہانی | एक सच्ची कहानी
+About India | ہندوستان کے بارے میں | भारत के बारे में
+Slow talk 3 | دھیمی باتیں 3 | धीमी बातें 3
+Slow talk 4 | دھیمی باتیں 4 | धीमी बातें 4
+Slow talk 5 | دھیمی باتیں 5 | धीमी बातें 5
+Slow talk 6 | دھیمی باتیں 6 | धीमी बातें 6
+Slow talk 7 | دھیمی باتیں 7 | धीमी बातें 7
+Slow talk 8 | دھیمی باتیں 8 | धीमी बातें 8
+Slow talk 9 | دھیمی باتیں 9 | धीमी बातें 9
+Slow talk 10 | دھیمی باتیں 10 | धीमी बातें 10
+Longer story 2 | لمبی کہانی 2 | लंबी कहानी 2
+Slow talk 11 | دھیمی باتیں 11 | धीमी बातें 11
+Longer story 3 | لمبی کہانی 3 | लंबी कहानी 3
+Slow talk 12 | دھیمی باتیں 12 | धीमी बातें 12
+A listening test | سننے کا امتحان | सुनने की परीक्षा
+Slow talk 13 | دھیمی باتیں 13 | धीमी बातें 13
+Parts of the body | جسم کے حصے | शरीर के हिस्से
+Longer story 4 | لمبی کہانی 4 | लंबी कहानी 4
+A guessing game | بوجھنے کا کھیل | बूझने का खेल
+Slow talk 14 | دھیمی باتیں 14 | धीमी बातें 14
+Vegetables | سبزیاں | सब्ज़ियाँ
+Where is Waali? | والی کہاں ہے؟ | वाली कहाँ है?
+Slow talk 15 | دھیمی باتیں 15 | धीमी बातें 15
+A story about pleasure | خوشی کی ایک کہانی | ख़ुशी की एक कहानी
+Indian street food | ہندوستان کا سڑک کا کھانا | भारत का सड़क का खाना
+Poos ki raat, a famous story | پوس کی رات | पूस की रात
+My daily routine | میرا روز کا معمول | मेरी दिनचर्या
+About cricket | کرکٹ کے بارے میں | क्रिकेट के बारे में
+Winter in India | ہندوستان کی سردی | भारत की सर्दी
+What Delhi is like | دلی کیسی ہے | दिल्ली कैसी है
+Slow podcast 1 | دھیما پوڈکاسٹ 1 | धीमा पॉडकास्ट 1
+Slow podcast 2 | دھیما پوڈکاسٹ 2 | धीमा पॉडकास्ट 2
+Why I like India | مجھے ہندوستان کیوں پسند ہے | मुझे भारत क्यों पसंद है
+Slow podcast 3 | دھیما پوڈکاسٹ 3 | धीमा पॉडकास्ट 3
+Slow podcast 4 | دھیما پوڈکاسٹ 4 | धीमा पॉडकास्ट 4
+Slow podcast 5 | دھیما پوڈکاسٹ 5 | धीमा पॉडकास्ट 5
+Slow podcast 6 | دھیما پوڈکاسٹ 6 | धीमा पॉडकास्ट 6
+Slow podcast 7 | دھیما پوڈکاسٹ 7 | धीमा पॉडकास्ट 7
+The monk's new shawl | سادھو کی نئی شال | साधु की नई शाल
+The musical donkey | موسیقار گدھا | गवैया गधा
+The princess farmer | کسان شہزادی | किसान राजकुमारी
+Cricket at the zoo | چڑیا گھر میں کرکٹ | चिड़ियाघर में क्रिकेट
+Rani's first day at school | اسکول میں رانی کا پہلا دن | स्कूल में रानी का पहला दिन
+Too big! Too small! | بہت بڑا! بہت چھوٹا! | बहुत बड़ा! बहुत छोटा!
+What should Soma grow? | سوما کیا اگائے؟ | सोमा क्या उगाए?
+Pishi caught in a storm | طوفان میں پھنسی پشی | तूफ़ान में फँसी पिशी
+Vayu the wind | باد، یہ ہے ہوا | वायु, यह है हवा
+Farida plans a feast | فریدہ کی دعوت | फ़रीदा की दावत
+Satya, watch out! | ستیہ، سنبھل کے! | सत्या, संभल के!
+Gajapati Kulapati | گجپتی کلپتی | गजपति कुलपति
+The talkative tortoise | باتونی کچھوا | बातूनी कछुआ
+Timmy and Pepe | ٹمی اور پیپے | टिम्मी और पेपे
+Living together | مل جل کر جینا | मिल-जुलकर जीना
+The elves and the shoemaker | بونے اور موچی | बौने और मोची
+Cheeku and Chikootichoo | چیکو اور چکوٹیچو | चीकू और चिकूटीचू
+Cheeku and Whoop Ha Ha | چیکو اور قہقہہ | चीकू और ठहाका
+The boo in the shoe | جوتے میں بھوت | जूते में भूत
+The whispering palms | سرگوشی کرتے تاڑ | फुसफुसाते ताड़
+The little pianist | ننھا پیانو بجانے والا | नन्हा पियानो वादक
+My Car | میری گاڑی | मेरी गाड़ी
+Aaloo Maloo Kaloo | آلو مالو کالو | आलू मालू कालू
+Polar bear | برفانی ریچھ | ध्रुवीय भालू
+The kimshuka tree | کنشُک کا درخت | किंशुक का पेड़
+The first house | پہلا گھر | पहला घर
+Just the way I am | میں جیسی ہوں | मैं जैसी हूँ
+Tra's bean plant | ترا کا پودا | त्रा का पौधा
+Kanchha the rhino | ننھا گینڈا کانچھا | नन्हा गैंडा कांचा
+Who is our friend? | ہمارا دوست کون ہے؟ | हमारा दोस्त कौन है?
+The village of five poles | پانچ کھمبوں والا گاؤں | पाँच खंभों वाला गाँव
+The cicada's song | جھینگر کا گیت | झींगुर का गीत
+No water for you | تمہارے لیے پانی نہیں | तुम्हारे लिए पानी नहीं
+Priya's mask | پریا کا ماسک | प्रिया का मास्क
+Anand | آنند | आनंद
+Let's have an inside day | آج گھر کے اندر رہیں | आज घर के अंदर रहें
+The bee and the elephant | مکھی اور ہاتھی | मधुमक्खी और हाथी
+Tori the brave | بہادر توری | बहादुर तोरी
+The monster and the missing cookies | بھوت اور غائب بسکٹ | राक्षस और ग़ायब बिस्कुट
+Mr. Spout | مسٹر ٹونٹی | मिस्टर टोंटी
+Elephant goes to the city | ہاتھی شہر چلا | हाथी शहर चला
+A cloud of trash | کچرے کا بادل | कचरे का बादल
+Brushing is no fun | دانت مانجھنے میں مزہ نہیں | दाँत माँजने में मज़ा नहीं
+The seed savers | بیج بچانے والے | बीज बचाने वाले
+A book for Puchku | پچکو کے لیے کتاب | पुचकू के लिए किताब
+Don't turn the page | ورق مت پلٹیے | पन्ना मत पलटिए
+The red fairy | لال پری | लाल परी
+Lara the yellow ladybird | پیلی لیڈی برڈ لارا | पीली लेडीबर्ड लारा
+In a village by the sea | سمندر کنارے ایک گاؤں میں | समंदर किनारे एक गाँव में
+Cheenu's gift | چینو کا تحفہ | चीनू का तोहफ़ा
+Lovely | پیاری | प्यारी
+Tucket the bucket | ٹکٹ بالٹی | टकेट बाल्टी
+The wind and the sun | ہوا اور سورج | हवा और सूरज
+Cheeku and Lizzy Bizzy | چیکو اور لزی بزی | चीकू और लिज़ी बिज़ी
+Cheeku and Under Bhai | چیکو اور اوندر بھائی | चीकू और उंदर भाई
+Cheeku and Tooi | چیکو اور توئی | चीकू और तूई
+Prince Amir | شہزادہ امیر | राजकुमार अमीर
+Far-away uncle moon | چندا ماما دور کے | चंदा मामा दूर के
+Granny's peacock | نانی تیری مورنی | नानी तेरी मोरनी
+The blue jackal | نیلا گیدڑ | नीला सियार
+The river and the mountain | ندی اور پہاڑ | नदी और पहाड़
+Punyakoti the cow | گائے پنیہ کوٹی | पुण्यकोटि गाय
+Goodnight, Tinku! | شب بخیر، ٹنکو! | शुभ रात्रि, टिंकू!
+The red raincoat | لال برساتی | लाल बरसाती
+Smile please | ذرا مسکرائیے | ज़रा मुस्कुराइए
+Too many bananas | بہت سارے کیلے | बहुत सारे केले
+Topsy turvy | الٹا پلٹا | उल्टा-पुल्टा
+Lost and found | کھویا اور پایا | खोया और पाया
+Veeru goes to the circus | ویرو سرکس چلا | वीरू सर्कस चला
+Singing in the rain | بارش میں گانا | बारिश में गाना
+Keep listening | سنتے رہیے | सुनते रहिए
+Recordings at your level, one after another, until you stop | آپ کی سطح کی ریکارڈنگیں، ایک کے بعد ایک، جب تک آپ نہ روکیں | आपकी सतह की रिकॉर्डिंगें, एक के बाद एक, जब तक आप न रोकें
+Nothing at your level is here yet. Get more recordings from the Library. | آپ کی سطح کی کوئی چیز ابھی یہاں نہیں۔ کتب خانے سے اور ریکارڈنگیں لیجیے۔ | आपकी सतह की कोई चीज़ अभी यहाँ नहीं। कुतुबख़ाने से और रिकॉर्डिंगें लीजिए।
+That's everything at your level for now. | فی الحال آپ کی سطح کا سب کچھ سن لیا۔ | फ़िलहाल आपकी सतह का सब कुछ सुन लिया।
+Start over | شروع سے چلائیے | शुरू से चलाइए
+Nothing to answer. Press start and let people talk; stop whenever you like. | کسی بات کا جواب نہیں دینا۔ شروع دبائیے اور لوگوں کو بولنے دیجیے، جب چاہیں روک دیجیے۔ | किसी बात का जवाब नहीं देना। शुरू दबाइए और लोगों को बोलने दीजिए, जब चाहें रोक दीजिए।
+You've listened here for %d min. | آپ نے یہاں %d منٹ سنا ہے۔ | आपने यहाँ %d मिनट सुना है।
+You've listened here for %d h %d min. | آپ نے یہاں %d گھنٹے %d منٹ سنا ہے۔ | आपने यहाँ %d घंटे %d मिनट सुना है।
+%d recordings are waiting, %d min in all. | %d ریکارڈنگیں باقی ہیں، کل %d منٹ۔ | %d रिकॉर्डिंगें बाक़ी हैं, कुल %d मिनट।
+Ten minutes of people talking. Walk or cook while it plays. | دس منٹ لوگوں کی باتیں۔ چلتے پھرتے یا کھانا پکاتے سنیے۔ | दस मिनट लोगों की बातें। चलते-फिरते या खाना पकाते सुनिए।
+That's today's listening. Carry on as long as you like. | آج کا سننا ہو گیا۔ جب تک چاہیں سنتے رہیے۔ | आज का सुनना हो गया। जब तक चाहें सुनते रहिए।
+BookBox Hindi | بُک باکس ہندی | बुकबॉक्स हिंदी
+BookBox Urdu | بُک باکس اردو | बुकबॉक्स उर्दू
+Comprehensible Hindi | کمپری ہینسبل ہندی | कॉम्प्रिहेंसिबल हिंदी
+bonsaipropaganda | بونسائی پروپیگنڈا | बोनसाई प्रोपेगैंडा
+Easy Urdu Stories | آسان اردو کہانیاں | आसान उर्दू कहानियाँ
+Bolti Kitabain | بولتی کتابیں | बोलती किताबें
+Taleem-ki-Dunya | تعلیم کی دنیا | तालीम की दुनिया
+NCERT Urdu | این سی ای آر ٹی اردو | एनसीईआरटी उर्दू
+
+# Titles of Pratham Books stories read by Books That Speak.
+The greedy mouse | لالچی چوہے جی | लालची चूहे जी
+My fish! No, my fish! | میری مچھلی! نہیں، میری مچھلی! | मेरी मछली! नहीं, मेरी मछली!
+Rain, rain falls | برسا بادل | बरसा बादल
+Nelson the magician | جادوگر نیلسن | जादूगर नेल्सन
+Nikka's truck comes home | گھر آیا نکّا کا ٹرک | घर आया निक्का का ट्रक
+Laundry day | کپڑے دھونے کا دن | कपड़े धोने का दिन
+Nana and I | نانا اور میں | नाना और मैं
+When will Amma be back? | امّاں گھر کب لوٹیں گی؟ | अम्मा घर कब लौटेंगी?
+The doll Bommakka made | بومکّا نے گڑیا بنائی | बोमक्का ने गुड़िया बनाई
+Mummy's glasses | ممّی کا چشمہ | मम्मी का चश्मा
+Where do the groceries go? | رسوئی کا سامان کہاں جائے گا؟ | रसोई का सामान कहाँ जाएगा?
+The most important work of all | سب سے ضروری کام | सबसे ज़रूरी काम
+When we are home | گھر کی یاد | घर की याद
+Chop, chop, sizzle | رسوئی گھر میں پیٹرن | रसोईघर में पैटर्न
+The imperial tunnel | شہنشاہی سرنگ | शहंशाही सुरंग
+What would you like to drink? | آپ کیا پئیں گے؟ | आप क्या पिएँगे?
+Tell me, what is a drone? | آخر ڈرون ہے کیا؟ | आख़िर ड्रोन है क्या?
+Paint day, plant day | اوی آج کیا کرے گا؟ | अवि आज क्या करेगा?
+A change of heart | نیت بدل گئی | नीयत बदल गई
+My red T-shirt | میری لال ٹی شرٹ | मेरी लाल टी-शर्ट
+What shall we sing in the rain? | بارش میں کیا گائیں؟ | बारिश में क्या गाएँ?
+When a forest wakes up | جاگا جنگل | जागा जंगल
+The essay notebook | مضمون کی کاپی | निबंध की कॉपी
+Bani | بانی | बानी
+Angry Akku | اکّو کو غصہ آیا | अक्कू को ग़ुस्सा आया
+The scrap collector | کباڑی والا | कबाड़ीवाला
+Srinivas learns to laugh | شرینواس نے ہنسنا سیکھا | श्रीनिवास ने हँसना सीखा
+Get down, Rocky | نیچے اتر جا راکی | नीचे उतर जा रॉकी
+A big sneeze | ہاچھو! | हाच्छू!
+The cat and the rat's feast | بلّیوں کی دعوت | बिल्लियों की दावत
+Lassi or falooda? | لسّی یا فالودہ؟ | लस्सी या फ़ालूदा?
+The rabbit's long ears | خرگوش کے لمبے کان | ख़रगोश के लंबे कान
+A grain of lentil | دال کا دانہ | दाल का दाना
+A mouse in the house | گھر میں چوہا | घर में चूहा
+Books That Speak | بکس دیٹ اسپیک | बुक्स दैट स्पीक
+Letters and written words start at Level 3, after plenty of listening. | حروف اور لکھے ہوئے لفظ مرحلہ 3 سے شروع ہوتے ہیں، خوب سننے کے بعد۔ | अक्षर और लिखे हुए शब्द चरण 3 से शुरू होते हैं, ख़ूब सुनने के बाद।
+Show me reading now | پڑھنا ابھی دکھائیے | पढ़ना अभी दिखाइए

@@ -14,7 +14,8 @@ private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as Stri
  */
 @JsExport
 class Web(read: (String) -> String, index: String, labels: String, saved: String?, today: () -> Double, persist: (String) -> Unit) {
-    private val content = Content(read)
+    private val folder = LanguageFolder(read)
+    private val content = folder.content
     private val store = Store(saved, { today().toLong() }, persist)
     private var words = Words("")
     private val named = Labels(labels)
@@ -33,10 +34,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
                 '=' -> bytes[p[0]] = p[1].toInt()
                 // The question a recording's speaker was asked, which [rounds] goes by.
                 '?' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(ask = Line(p[1], "", "", "")).also { it.needed = was.needed } }
+                // What a stretch was cut from, as in [Cuts].
+                '<' -> clips[p[0]]?.let { was -> clips[p[0]] = was.copy(cutFrom = p[1]).also { it.needed = was.needed } }
                 else -> { val c = Clip(p[0], 0, p[3], p[4], p[5], p[6].toFloat(), p.drop(7), emptyList(), emptyList(), emptyList(), file = "$at/${p[0]}.ogg", fromHindi = hindi)
                     clips[p[0]] = named.on(c).also { it.needed = p[1].substringBefore("/").toInt() }; p[1].split("/").let { if (it.size == 3) content.pace[p[0]] = Pace(it[1].toFloat(), it[2].toInt()) }; bytes[p[0]] = p[2].toInt(); pack[p[0]] = title }
             }
         }
+        Cuts.link(clips.values).forEach { clips[it.id] = it }
     }
 
     // ---- What the learner has chosen, and the words on screen.
@@ -44,6 +48,8 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val tongue get() = Tongue(words, set.urduOnly, set.appInHi, set.hindiFirst)
     /** Takes in urdu.txt and optional natural hindi.txt overrides for No English and meanings. */
     fun tongues(file: String, hindi: String = "") { words = Words(file, hindi) }
+    /** Opens what [read] holds of the language's own folder, as the phone apps do: its screen words, which a language without a course has none of, and its word help. Urdu and Hindi's come later, through [tongues] and [book]. */
+    fun opened() { words = folder.words; book = folder.dictionary.value }
     fun say(en: String, args: Array<Any>) = tongue.say(en, *args)
     fun settings(): dynamic = set.run { json("ur" to showUr, "hi" to showHi, "ro" to roman, "only" to urduOnly, "level" to level, "readsHi" to readsHi, "readsUr" to readsUr, "welcomed" to welcomed, "woman" to feminine,
         "phase" to effectivePhase, "speakPhase" to effectiveSpeakPhase, "listenOnly" to listenOnly, "spectrum" to effectiveSpectrum, "hindiFirst" to hindiFirst,
@@ -383,7 +389,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun outside(video: String, at: Int) = YouTube.watch(video, at.toFloat())
     fun problem(n: Int) = YouTube.problem(n)?.let { tongue.say(it) }
     /** The app's shows that are one video. */
-    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
+    fun shows() = content.shows.filter { it.video != null }.data { json("video" to it.video, "key" to it.title, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "notes" to it.notes.joinToString(" · ") { n -> tongue.say(n) }, "phase" to Curriculum.showPhase(it.id, content.metadata), "matches" to (set.effectiveSpectrum in Curriculum.showRegister(it.id, content.metadata))) }
     /** The clips the learner kept, from one [video] or, if it's empty, from all, the latest first. */
     fun scenes(video: String) = store.scenes.values.filter { video.isEmpty() || it.video == video }.sortedWith(compareBy({ -it.day }, { it.video }, { it.from }))
         .data { json("id" to it.id, "video" to it.video, "from" to it.from, "to" to it.to, "title" to tongue.say(it.title), "named" to if (it.title == UNNAMED) "" else it.title, "ask" to it.ask, "note" to it.note) }
@@ -466,7 +472,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val others = HashMap<String, List<Clip>>()
     /** Takes in the text of many. */
     fun texts(text: String) = take(Content.clips(text))
-    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi)); searches.clear() } }
+    private fun take(l: List<Clip>) = l.forEach { c -> clips[c.id]?.let { was -> clips[c.id] = named.on(c.copy(file = was.file, fromHindi = was.fromHindi, cutInto = was.cutInto)); searches.clear() } }
 
     /** A recording to practise with. Its questions come in order, their answers shuffled. */
     fun open(id: String): dynamic {
@@ -660,7 +666,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
 fun lines(clips: String, common: String, pace: String, bytes: (String) -> Int, readings: String = ""): Array<String> {
     val rank = Common(common, readings)
     val spoken = pace.lines().filter { it.isNotBlank() }.associate { it.substringBefore(" ") to "/" + it.substringAfter(" ").replace(" ", "/") }
-    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() }.toTypedArray()
+    return Content.clips(clips).filter { it.seconds >= Content.SHORT }.map { c -> "#" + (listOf(c.id, "${c.need(rank)}${spoken[c.id] ?: ""}", "${bytes(c.id)}", c.title, c.sub, c.who, "${c.seconds}") + c.roles).joinToString("|") + c.ask?.let { "\n?${c.id}|${it.ur}" }.orEmpty() + c.cutFrom?.let { "\n<${c.id}|$it" }.orEmpty() }.toTypedArray()
 }
 
 /** For building the web version: a pack's file of word times as lines to add to each recording's text, by its id. Versions from before word times pass over them. */

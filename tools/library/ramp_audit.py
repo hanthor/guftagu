@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
@@ -239,7 +239,7 @@ ARCHETYPES = [
         'subphase': '3B',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (15 videos)',
+        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (112 videos)',
         'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
     },
     {
@@ -559,15 +559,17 @@ def topic_phase(idx):
 
 
 def show_phase(sid):
-    if sid in ('storyjam', 'qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar', 'sarangi', 'ibtedai'):
+    if sid in ('sarangi', 'ibtedai'):
+        return 3
+    if sid in ('qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar'):
         return 4
-    if sid in ('karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal', 'lallantop', 'bbcurdu'):
+    if sid in ('storyjam', 'karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal', 'lallantop', 'bbcurdu'):
         return 5
     return 6
 
 
 def show_register(sid):
-    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar', 'sarangi', 'lallantop', 'abhivyakti'):
+    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar', 'sarangi', 'lallantop', 'abhivyakti', 'jyoti'):
         return range(0, 3)
     if sid in ('urdunama', 'urdubagh', 'nawab', 'rekhtaroom'):
         return range(3, 5)
@@ -1434,6 +1436,7 @@ def audit(lang='ur'):
                 sp = (m['subphase'] or phase_to_subphase('show', ph)) if m else phase_to_subphase('show', ph)
                 modes = (m['modes'] or ['solo_input', 'world_bridge']) if m else ['solo_input', 'world_bridge']
                 default_arch = {
+                    3: 'walk_of_life_tours_4',
                     4: 'walk_of_life_tours_4',
                     5: 'cultural_talk_and_reading_5',
                     6: 'phase6_sprints_media_lifestyle',
