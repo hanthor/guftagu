@@ -128,9 +128,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'partial',
-        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers)',
-        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings.',
+        'status': 'built',
+        'built_in': 'Together.TALES (20 of our own in Wordless.kt + 6 books + 8 covers), RetoldScreen (the story in the past, three times, and told back)',
+        'gap_note': '',
     },
     {
         'id': 'pragmatic_strips',

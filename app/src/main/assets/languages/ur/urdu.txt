@@ -4090,3 +4090,21 @@ Here they are in the order they came up. Tap a picture to hear its word again. |
 These recordings aren't on this phone any more. | یہ ریکارڈنگ اب اس فون پر نہیں ہیں۔ | ये रिकॉर्डिंग अब इस फ़ोन पर नहीं हैं।
 Delete these recordings | یہ ریکارڈنگ مٹائیے | ये रिकॉर्डिंग मिटाइए
 They will be removed from this phone. | یہ اس فون سے ہٹا دی جائیں گی۔ | ये इस फ़ोन से हटा दी जाएँगी।
+
+# a picture story told in the past
+A picture story, told in the past | تصویروں کی کہانی، شروع سے آخر تک | तस्वीरों की कहानी, शुरू से आख़िर तक
+Slowly, picture by picture | آہستہ، ایک ایک تصویر | धीरे-धीरे, एक-एक तस्वीर
+Straight through | ایک ہی بار میں | एक ही बार में
+From memory | یاد سے | याद से
+Your helper tells the whole story three times, as something that happened. Then it's your turn. | آپ کے مددگار پوری کہانی تین بار سنائیں گے، جیسے وہ ہو چکی ہے۔ پھر آپ کی باری ہے۔ | आपके मददगार पूरी कहानी तीन बार सुनाएँगे, जैसे वह हो चुकी है। फिर आपकी बारी है।
+Your helper can now tell the whole story three times, as something that happened. It will come here. | آپ کے مددگار اب پوری کہانی تین بار سنا سکتے ہیں، جیسے وہ ہو چکی ہے۔ وہ یہاں آ جائے گی۔ | आपके मददगार अब पूरी कहानी तीन बार सुना सकते हैं, जैसे वह हो चुकी है। वह यहाँ आ जाएगी।
+Hear the story, then tell it | کہانی سنیے، پھر خود سنائیے | कहानी सुनिए, फिर ख़ुद सुनाइए
+Hear the next telling | اگلی بار کی کہانی سنیے | अगली बार की कहानी सुनिए
+Now tell it yourself | اب آپ سنائیے | अब आप सुनाइए
+You know what happens. Listen to how it's said now that it's over. | آپ جانتے ہیں کہ کیا ہوتا ہے۔ اب سنیے کہ ہو چکنے کے بعد اسے کیسے کہتے ہیں۔ | आप जानते हैं कि क्या होता है। अब सुनिए कि हो चुकने के बाद उसे कैसे कहते हैं।
+The same story, faster. Let it run, and look at the pictures. | وہی کہانی، ذرا تیز۔ اسے چلنے دیجیے اور تصویریں دیکھتے رہیے۔ | वही कहानी, ज़रा तेज़। उसे चलने दीजिए और तस्वीरें देखते रहिए।
+Your helper told this one without looking. Find each picture yourself as you listen. | یہ آپ کے مددگار نے تصویریں دیکھے بغیر سنائی۔ سنتے ہوئے ہر تصویر خود ڈھونڈیے۔ | यह आपके मददगार ने तस्वीरें देखे बिना सुनाई। सुनते हुए हर तस्वीर ख़ुद ढूँढिए।
+Tap a picture to hear its part. | کسی تصویر کو چھو کر اس کا حصہ سنیے۔ | किसी तस्वीर को छूकर उसका हिस्सा सुनिए।
+Your own telling | آپ کی سنائی ہوئی کہانی | आपकी सुनाई हुई कहानी
+Tell it your own way, with the words you have. It needn't sound like your helper's. | اپنے انداز میں سنائیے، جو لفظ آتے ہیں ان سے۔ مددگار جیسی ہونا ضروری نہیں۔ | अपने अंदाज़ में सुनाइए, जो शब्द आते हैं उनसे। मददगार जैसी होना ज़रूरी नहीं।
+ek din | ایک دن | एक दिन

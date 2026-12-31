@@ -20,14 +20,13 @@ Page by page, the learner says what is happening now, however roughly, and the t
 
 ### P2-02 · The same story in the past, three times
 When the book is finished the helper records it: in detail page by page, then flowing with the pictures, then from memory.
-- Must: a helper records all three on one phone or two, with the pictures in front of them.
+- Must: a helper records all three on one phone or two: the first two with the pictures in front of them, the third with the pictures put away.
 - Must: the recordings join the learner's shelf, tied to the story's pictures.
 - Must: the learner then tells it back.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-01
-- Have: ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt, core/src/commonMain/kotlin/app/guftagu/PairedSession.kt#data class PanelClip
-- Gap: One line can be recorded for one picture; there's no whole-story recording from a picture story.
+- Have: core/src/commonMain/kotlin/app/guftagu/Retellings.kt#object Retellings, ui/src/commonMain/kotlin/app/guftagu/RetoldScreen.kt#fun RecordRetelling, ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt#Retellings.pages, core/src/commonTest/kotlin/app/guftagu/RetellingsTest.kt, ui/src/jvmTest/kotlin/app/guftagu/StripAndRecapScreensTest.kt#aFinishedStoryIsToldThreeTimesHeardAndToldBack
 - Audit: wordless_story_2a
 - Source: Phase 2 guide, 2A, end of the book
 
