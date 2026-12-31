@@ -14,8 +14,12 @@ import platform.Foundation.*
 import platform.UIKit.UIApplicationDidEnterBackgroundNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.UIKit.UIViewController
+import platform.UserNotifications.UNNotificationResponse
+import platform.UserNotifications.UNUserNotificationCenter
+import platform.UserNotifications.UNUserNotificationCenterDelegateProtocol
 import platform.darwin.DISPATCH_QUEUE_PRIORITY_DEFAULT
 import platform.darwin.DISPATCH_TIME_NOW
+import platform.darwin.NSObject
 import platform.darwin.dispatch_after
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_global_queue
@@ -32,6 +36,34 @@ fun mainViewController(): UIViewController = App.run {
     }
 }
 
+/**
+ * Makes the app hear what the learner presses in a notification. Swift calls it before the app has finished launching, so that it also runs when
+ * iOS starts the app in the background to deliver a button press, with no screen. Calling it again changes nothing.
+ */
+fun setUpNotifications() {
+    if (noticeDelegate != null) return
+    noticeDelegate = NoticeDelegate().also { UNUserNotificationCenter.currentNotificationCenter().delegate = it }
+}
+
+/** The phone keeps its delegate only weakly, so the app holds it. It is the only one: whatever else the notifications need plugs in here. */
+private var noticeDelegate: NoticeDelegate? = null
+
+/** Uses [Plans], not [App], because a press may wake the app with no screen, where nothing should go to the network. */
+private class NoticeDelegate : NSObject(), UNUserNotificationCenterDelegateProtocol {
+    private val cards = CardAnswers({ Plans.language.content }, { Plans.store },
+        { Plans.store.settings.let { Tongue(Plans.language.words, it.urduOnly, it.appInHi, it.hindiFirst) } }, { Plans.pictures.attachment(it) })
+
+    override fun userNotificationCenter(center: UNUserNotificationCenter, didReceiveNotificationResponse: UNNotificationResponse, withCompletionHandler: () -> Unit) {
+        dispatch_async(dispatch_get_main_queue()) {
+            cards.answered(didReceiveNotificationResponse) {
+                // Once the phone is told, it may suspend the app, so what a mark changes is planned first.
+                Plans.replans.settle()
+                withCompletionHandler()
+            }
+        }
+    }
+}
+
 /** Plans the reminders again, as iOS allows for a background refresh. Swift calls it when the app has been woken with no screen, so it must not need one. */
 fun refreshReminders() = Plans.replans.now()
 
@@ -43,6 +75,8 @@ private object Plans {
     val language = LanguageFolder { text("assets/${Language.folder()}/$it") }
     /** The phone's own backup takes this along. */
     val store: Store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json", saved = { replans.saved() })
+    /** Draws the lines of phrase cards. Made when the first one is needed. */
+    val pictures by lazy { PhrasePicture(bundled("noto_nastaliq.ttf")) }
     /** Only the kinds the app can handle when they are tapped. */
     private val reminders = Reminders(language.content, store, language.words, kinds = Nudge.ON_IPHONE)
     /** A few seconds' wait lets all that a practice changes, or a run of taps on a setting, be planned once. */

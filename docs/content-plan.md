@@ -127,7 +127,7 @@ Without `--out` it only counts; no pack changes. The pause is 0.1 seconds betwee
 
 `python3 tools/library/cuts.py <folder of packs> --out <new folder> --round <name>`
 
-It cuts only one-person level 5 recordings and keeps the stretches at level 2 to 4 that also pass `choose.fit`. Beside the packs it writes `cuts.tsv` (each stretch, its source, times, level and words) and `sample/`, about 30 stretches to listen to. Run on 30 December 2026 on the same 49 packs, it wrote 1,323 stretches, 7.0 hours:
+It cuts only one-person level 5 recordings, leaving out any that is held for a person's check (a `!` tag in `library/titles.txt`) or listed in `doubts.txt` (may have been read aloud), as a stretch's new id would lose that mark. It keeps the stretches at level 2 to 4 that also pass `choose.fit`. Beside the packs it writes `cuts.tsv` (each stretch, its source, times, level and words) and `sample/`, about 30 stretches to listen to. Run on 30 December 2026 on the same 49 packs, it wrote 1,323 stretches, 7.0 hours. These, and the figures below, were counted before held and doubted recordings were left out:
 
 | Hours | Level 2 | Level 3 | Level 4 |
 |---|---|---|---|
@@ -139,7 +139,7 @@ A stretch is levelled as the app would see a new recording: with no `pace.txt` e
 **Still to do, in order:**
 
 1. Listen to the sample.
-2. Publish. The new packs have no pace or word times yet, so measure them with `wordtimes.py` and `pace.py`, which may move levels. 118 stretches come from recordings in `doubts.txt` (may have been read aloud), and their new ids are not listed there.
+2. Publish. The new packs have no pace or word times yet, so measure them with `wordtimes.py` and `pace.py`, which may move levels. Build them with the current `cuts.py`, which makes no stretches from held or doubted recordings.
 3. **Handled:** the same sound held in both a long pack and a cut pack. Each stretch names its source in `clips.txt` (`< <source id>`). Once a long recording has been finished or played through, its stretches aren't offered as new; once any stretch has, the long recording isn't, while its other stretches still are. In Keep listening, new stretches of a new recording wait at the end. The Library lists and search show everything. Older app versions ignore the line, so they can still offer both.
 4. Add stretches from the unused IndicVoices recordings. Vaani stays under #172 and #196.
 

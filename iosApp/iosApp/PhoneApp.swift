@@ -17,9 +17,11 @@ private struct Screens: UIViewControllerRepresentable {
     func updateUIViewController(_ controller: UIViewController, context: Context) {}
 }
 
-/// Registers the background refresh, which iOS needs done before the app has finished launching.
+/// Registers the background refresh and starts hearing the buttons of notifications, both of which iOS needs done before the app has finished
+/// launching. That way they also work when iOS starts the app in the background with no screen.
 private final class Delegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        MainKt.setUpNotifications()
         BGTaskScheduler.shared.register(forTaskWithIdentifier: Refresh.identifier, using: .main) { task in Refresh.run(task as! BGAppRefreshTask) }
         // iOS decides whether and when to run it, so it is asked for each time the app goes away.
         NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { _ in Refresh.schedule() }

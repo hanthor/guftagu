@@ -12,10 +12,13 @@ keeps its recording's pace and number of speakers. A recording in several packs 
 --out writes, for one-person level 5 recordings only, the stretches that come out at level 2 to 4 as new recordings, which have no pace of
 their own, and that pass choose.fit. With the packs go cuts.tsv, listing each stretch and what it was cut from, and sample/, about 30
 of them to listen to. Nothing is published.
+
+A recording that is held back for a person's check (a "!" tag in library/titles.txt) or may have been read aloud (doubts.txt) is not cut
+for --out: a stretch has a new id, so it would lose that mark. The measurement still counts these recordings.
 """
 import argparse, collections, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import choose, coverage, harvest, ramp_audit
+import choose, coverage, harvest, ramp_audit, titles
 
 GROUPS = ('two speakers', 'over 90 seconds', 'other level 5', 'levels 2 to 4')
 
@@ -66,8 +69,11 @@ def measure(found, common, pace, pause=0.1, shortest=6.0):
         out[group][1].update(cut(seconds, lines, speakers, common, pace.get(ident), pack, pause, shortest)[0] if p == 5 else {p: seconds})
     return out
 
-def stretches(folder, round_, common, pace, pause=0.1, shortest=6.0):
-    """The new recordings to write, without their sound."""
+def stretches(folder, round_, common, pace, pause=0.1, shortest=6.0, skipped=None):
+    """The new recordings to write, without their sound. [skipped] gets the ids left out as 'held' and as 'doubted'."""
+    skipped = {} if skipped is None else skipped
+    marked = {'held': {i for i, p in titles.read().items() if titles.waits(p)}, 'doubted': set(coverage.rows('doubts.txt'))}
+    for why in marked: skipped[why] = set()
     info, rows = {}, {}
     for path in sorted(glob.glob(f'{folder}/*.zip')):
         with zipfile.ZipFile(path) as z:
@@ -79,6 +85,9 @@ def stretches(folder, round_, common, pace, pause=0.1, shortest=6.0):
     out = []
     for source, pack, seconds, speakers, lines in clips(folder):
         if speakers >= 2 or level(seconds, lines, speakers, common, pace.get(source), pack) < 5: continue
+        why = [w for w, ids in marked.items() if source in ids]
+        for w in why: skipped[w].add(source)
+        if why: continue
         head, body = rows[pack, source]
         timed = [ramp_audit.cells(r[1:]) for r in body if r.startswith('=')]
         was = info[pack]
@@ -148,9 +157,11 @@ def main():
     for name, (before, after) in [*got.items(), ('all', total)]:
         print(f'{name:<18}' + ''.join(f'{f"{before[p] / 3600:.1f} -> {after[p] / 3600:.1f}":>15}' for p in (2, 3, 4, 5)))
     if not o.out: return
-    made = write(o.packs, o.out, stretches(o.packs, o.round, common, pace, o.pause, o.shortest))
+    skipped = {}
+    made = write(o.packs, o.out, stretches(o.packs, o.round, common, pace, o.pause, o.shortest, skipped))
     limit = sum((got[g][1] for g in ('over 90 seconds', 'other level 5')), collections.Counter())
     print(f'{len(made)} stretches written to {o.out}. Hours written, with the upper limit measured above for one-person level 5 recordings')
+    print(f'Source recordings skipped: {len(skipped["held"])} held for a check, {len(skipped["doubted"])} doubted (one can be both). The upper limit still includes them.')
     for p in (2, 3, 4): print(f'level {p}: {sum(g["end"] - g["start"] for g in made if g["level"] == p) / 3600:.2f} of {limit[p] / 3600:.2f}')
 
 if __name__ == '__main__': main()
