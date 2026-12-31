@@ -306,6 +306,7 @@ private val SKETCH_COLORS = listOf(
             sketch = currentSketch,
         )
         val saved = lib.saveStory(story)
+        env.store.finish("${Road.SKETCH}:${prompt?.id ?: "own"}")
         if (sendNow && transport.state == PeerConnectionState.CONNECTED) {
             busy = true
             transport.sendStory(saved) { ok, err ->

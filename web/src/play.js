@@ -116,5 +116,17 @@ export default function pages(kit) {
       : page({ title, back: '/you', progress: 100, bottom: [button(tr('Start at Level %d', s.placed), () => { s.apply(); go('/') }, 'main'), skip] }, h('h2', { role: 'status' }, tr("Here's a good starting place for you.")), known(s.placed), quiet("We won't mark any lessons or recordings as done."))
     next()
   }
-  return { shelf, listen, check, placement }
+  /** The activities of one level in order, with what is done. Every level is open at any time, and the check at the end is an offer. */
+  async function path() {
+    if (!kit.web().settings().welcomed) return go('/')
+    const at = location.href, n = Math.min(6, Math.max(1, Math.trunc(+new URLSearchParams(location.search).get('level')) || play().offer().level)), title = tr('Level %d: %s', n, play().level(n).title), back = '/you'
+    if (play().pathFiles(n).length) { page({ title, back }, quiet('One moment…')); await Promise.allSettled(play().pathFiles(n).map(x => kit.load[x]())); if (at !== location.href) return }
+    const p = play().path(n), step = s => h('li', {}, h('a', { class: 'card pic' + (s.next ? ' next' : ''), href: s.to }, picture(s.pic), h('span', {}, s.next && h('span', { class: 'quiet' }, tr('Next')), h('b', {}, s.title), h('span', { class: 'quiet' }, s.sub), s.notes && h('span', { class: 'quiet' }, s.notes)), s.done && h('span', { class: 'tick-done', role: 'img', 'aria-label': tr('Done') }, '✓')))
+    page({ title, back }, h('p', { class: 'quiet' }, p.canDo),
+      p.finished && soft(h('h2', {}, tr("You've done what's here to do alone.")), p.offer && [h('p', {}, tr('Move on when you like, or stay. Everything here stays open.')), h('div', { class: 'row' }, link(tr('Take the short check'), '/check', 'tonal'), button(tr('Stay here a bit longer'), () => { play().snooze(n + 1); path() }))]),
+      quiet("A tick means you've done enough of something to go on. There's more of each, and any order is fine."),
+      h('ol', { class: 'list path' }, p.steps.map(step)),
+      h('h2', {}, tr('Other levels')), h('div', { class: 'row' }, [1, 2, 3, 4, 5, 6].filter(x => x !== n).map(x => link(tr('Level %d', x), `/path?level=${x}`, 'edge'))))
+  }
+  return { shelf, listen, check, placement, path }
 }

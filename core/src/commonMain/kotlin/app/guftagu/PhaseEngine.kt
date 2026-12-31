@@ -162,8 +162,9 @@ object PhaseEngine {
         val firstReadyDay = store.passed[readyKey]
         val snoozed = snoozed(store, nextNum)
         val activeDays = store.days.values.count { it.active }
-        val showOffer = readyNow && current.number < 6 && !store.settings.phasePinned && !snoozed &&
-            firstReadyDay != null && today > firstReadyDay && activeDays >= 2
+        // Sustained practice says so, or everything on the way through this level has been done.
+        val showOffer = current.number < 6 && !store.settings.phasePinned && !snoozed &&
+            (readyNow && firstReadyDay != null && today > firstReadyDay && activeDays >= 2 || Road.finished(Road.of(current.number, Tally(content, library, store))))
 
         val clips = (content.clips + library).associateBy { it.id }
         val booksDone = content.books.count { "book:${it.id}" in store.finished }

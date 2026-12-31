@@ -159,7 +159,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "routines" -> Page("Routines", env) { MakeEntry(env, go) }
                     "things" -> ThingsScreen(env, go)
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
-                    "phase" -> PhaseScreen(env, go)
+                    "phase" -> arg.toIntOrNull()?.let { PathScreen(env, Phase.of(it), go) } ?: PhaseScreen(env, go)
+                    "part" -> PartScreen(env, arg, go, env.back)
                     "placement" -> PlacementScreen(env)
                     "check" -> LevelCheckScreen(env, arg.toInt())
                     RECORDINGS -> RecordingsScreen(env, go)

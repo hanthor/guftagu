@@ -67,6 +67,7 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 .say.mine { margin-inline-start: 1.5rem; background: var(--primary-soft); color: var(--on-primary-soft); } .say.mine.now { background: var(--second-soft); color: var(--on-second-soft); } .say.mute { padding-inline-start: 1rem; }
 .asks .w { cursor: pointer; }
 .list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.path { margin: 0; padding: 0; } .path .next { background: var(--primary-soft); color: var(--on-primary-soft); border-color: var(--second); } .path .next .quiet { color: inherit; } .path .card > .tick-done { flex: none; color: var(--second); font-weight: 700; }
 button, .button { font: inherit; cursor: pointer; color: var(--primary); background: none; border: 0; border-radius: 16px; min-height: 3rem; padding: .375rem 1rem; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; text-align: center; }
 html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .main { width: 100%; min-height: 3.375rem; background: var(--primary); color: var(--on-primary); } .main:disabled { opacity: .4; cursor: default; }
