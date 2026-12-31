@@ -20,7 +20,7 @@ import kotlin.random.Random
     Entry("Yes or no?", null, tr("Hear a sentence about a picture you know. Is it true?"), YesNo.KEY in env.store.finished, Pic(env, "cat")) { open(YesNo.KEY) }
 }
 
-/** Sentences about pictures from the packs that are done, some true and some not. [YesNoRun] decides what comes, and this page shows and says it. */
+/** Sentences about pictures the learner has met, some true and some not. [YesNoRun] decides what comes, and this page shows and says it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun YesNoScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
@@ -28,7 +28,7 @@ import kotlin.random.Random
     var answers by rememberSaveable { mutableStateOf("") }
     var helper by rememberSaveable { mutableStateOf(false) }
     // What is known is taken once for each round, since finishing it changes the store.
-    val known = remember(seed) { PointPack.met(env.content.pointing, s) }
+    val known = remember(seed) { YesNo.known(env.content, s) }
     val rules = remember { YesNo(env.content.pointing) }
     val run = remember(seed, answers) { YesNoRun.replay(rules, known, seed, answers) }
     val step = run.step; val say = step?.let { if (run.telling) it.truth else it.say }

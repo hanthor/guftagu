@@ -160,8 +160,13 @@ class YesNo(packs: List<PointPack>) {
         /** Every picture the two lists above name, for a test that each is still there. */
         internal val NAMED get() = GENERAL + SEEN.keys + SEEN.values.flatten()
 
-        /** It joins the day once a few packs are done, and again after three days. */
-        fun due(packs: List<PointPack>, store: Store, today: Long) = PointPack.done(packs, store).size >= 3 && store.finished[KEY].let { it == null || today - it >= 3 }
+        /** The pictures the learner knows that have a name in pointing.txt, wherever they were met. */
+        fun known(content: Content, store: Store): List<PointItem> { val met = PictureBook.items(content, store).map { it.picture }.toSet(); return content.pointing.flatMap { it.items }.filter { it.picture in met } }
+
+        /** How many pictures there should be before the day suggests it: about three packs. */
+        private const val ENOUGH = 20
+        /** It joins the day once enough pictures are known, and again after three days. */
+        fun due(content: Content, store: Store, today: Long) = known(content, store).size >= ENOUGH && store.finished[KEY].let { it == null || today - it >= 3 }
     }
 }
 

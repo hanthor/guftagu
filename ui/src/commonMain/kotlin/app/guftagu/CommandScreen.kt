@@ -68,6 +68,7 @@ private const val LOOK = 3500L
     fun next(did: Boolean) { env.speaker.stop(); answers += if (did) '1' else '0' }
 
     LaunchedEffect(routine.id) { env.told = null }
+    LaunchedEffect(routine.id, answers, begun) { if (begun) step?.let { s.meet(PictureBook.of(it)) } }
     LaunchedEffect(routine.id, answers, going, longer, again) {
         if (step == null || !going) return@LaunchedEffect
         if (!seen) {

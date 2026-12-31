@@ -202,7 +202,7 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
 
     companion object {
         const val KIND = "point"
-        /** The page of every picture met so far. */
+        /** The page of every picture met so far; see [PictureBook]. */
         const val BOOK = "pointed"
 
         /** The top of pointing.txt says how it is written. */
@@ -218,8 +218,6 @@ data class PointPack(val id: String, val title: String, val sub: String, val ite
         }
 
         fun done(packs: List<PointPack>, store: Store) = packs.filter { it.key in store.finished }
-        /** The learner's own picture dictionary: everything from the packs they've finished, in the order in which they met it. */
-        fun met(packs: List<PointPack>, store: Store): List<PointItem> = done(packs, store).flatMap { it.items }.distinctBy { it.picture }
         /** What to do next: the first pack not done yet, or else the one done longest ago, if that is three days or more. */
         fun next(packs: List<PointPack>, store: Store, today: Long, skip: (String) -> Boolean = { false }): PointPack? = packs.filter { !skip(it.key) }.let { p ->
             p.firstOrNull { it.key !in store.finished } ?: p.filter { today - store.finished.getValue(it.key) >= 3 }.minByOrNull { store.finished.getValue(it.key) }

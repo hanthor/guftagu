@@ -2942,7 +2942,9 @@ Your picture words | آپ کے تصویری لفظ | आपके तस्व�
 Pictures: %d | تصویریں: %d | तस्वीरें: %d
 Play all | سب سنیے | सब सुनिए
 Listen, and point at each picture as you hear it. | سنیے، اور ہر تصویر سنتے ہی اس پر انگلی رکھیے۔ | सुनिए, और हर तस्वीर सुनते ही उस पर उँगली रखिए।
-The pictures you've learned by ear will be here. | جو تصویریں آپ سن کر پہچان لیں گے، وہ یہاں ملیں گی۔ | जो तस्वीरें आप सुनकर पहचान लेंगे, वे यहाँ मिलेंगी।
+Every picture you meet will be here, in the order you met it. | جو تصویر بھی آپ کے سامنے آئے گی، وہ یہاں ملے گی، اسی ترتیب سے۔ | जो तस्वीर भी आपके सामने आएगी, वह यहाँ मिलेगी, उसी क्रम से।
+Go on from picture %d | تصویر %d سے آگے سنیے | तस्वीर %d से आगे सुनिए
+Tap a picture to see what it's called. | تصویر دبائیے، اس کا نام دکھائی دے گا۔ | तस्वीर दबाइए, उसका नाम दिखाई देगा।
 Animals and the sky | جانور اور آسمان | जानवर और आसमान
 Four animals, the sun and the moon | چار جانور، سورج اور چاند | चार जानवर, सूरज और चाँद
 On the table | میز پر | मेज़ पर

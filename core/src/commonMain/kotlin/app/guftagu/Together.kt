@@ -8,14 +8,19 @@ enum class Doing(val checked: Boolean = false) { MEET, POINT(true), DO(true), NA
 
 /** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at, and [pages] the pictures of a story.
  * [said] is the whole sentence the word comes in, and [again] the same step in other words, for when it comes back. */
-data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList(), val pages: List<String> = emptyList(), val said: Line = word, val again: TogetherStep? = null)
+data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList(), val pages: List<String> = emptyList(), val said: Line = word, val again: TogetherStep? = null) {
+    /** The picture whose name is heard in this step, if any. */
+    val named get() = picture.takeIf { part == Doing.MEET || part == Doing.POINT || part == Doing.NAME }
+}
 
 /**
  * A session for a learner and a helper who share one phone, as set out in docs/practise-with-someone.md. The helper taps whether the learner knew each step;
  * one they didn't comes back once, at the end, in other words. A word to say has its three tries at once instead, see [Tries]. Nothing is kept about the helper.
  * The helper may know no English, and the learner none of the language: all the helper needs is in Hindi and Urdu, and a learner who knows nothing yet meets each word before it is asked for.
  */
-data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "", val tries: Tries = Tries()) {
+data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "", val tries: Tries = Tries(),
+    /** The pictures whose names have been heard so far, for [PictureBook]. */
+    val met: List<String> = emptyList()) {
     /** What to do now, or null when the session is over. */
     val step get() = queue.firstOrNull()
     val left get() = queue.size
@@ -37,12 +42,12 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
     fun tap(known: Boolean): Together {
         val s = step ?: return this
         // Meeting a word or talking about a picture is neither right nor wrong.
-        if (!s.part.checked) return copy(queue = queue.drop(1), done = done + 1)
+        if (!s.part.checked) return copy(queue = queue.drop(1), done = done + 1, met = met + listOfNotNull(s.named))
         // Only the first try says whether the word is known.
         val again = s.word in notYet
         return copy(tries = Tries(), queue = queue.drop(1) + if (!known && !again && s.part != Doing.NAME) listOf(s.again ?: s) else emptyList(),
             // One they pointed at and then couldn't say is still to be practised.
-            knew = if (!known) knew - s.word else if (!again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1)
+            knew = if (!known) knew - s.word else if (!again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1, met = met + listOfNotNull(s.named))
     }
 
     companion object {

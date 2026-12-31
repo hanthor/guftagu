@@ -164,7 +164,7 @@ class SharedScreensTest {
     }
 
     @Test fun `a round of yes and no goes to its end, with a helper too`() = runComposeUiTest {
-        content.pointing.take(3).forEach { env.store.finish(it.key) }
+        env.store.meet(content.pointing.take(3).flatMap { it.items }.map { it.picture })
         setContent { CompositionLocalProvider(LocalDensity provides Density(1f), LocalTongue provides Tongue(words, false, false)) { GuftaguTheme(fonts, false) { Box(Modifier.requiredSize(360.dp, 760.dp)) { YesNoScreen(env) {} } } } }
         fun here(text: String) = onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         onNodeWithText("With a helper").performClick(); assertTrue(here("Say this aloud. They answer, and you tap what they said."))

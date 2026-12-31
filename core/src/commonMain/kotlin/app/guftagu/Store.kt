@@ -199,6 +199,10 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
     /** How many sessions of pointing, doing and naming with a helper have been begun, so that the next one puts things in other words; see [Together.plan]. */
     var helped by mutableStateOf(0); private set
     fun sitDown() { helped++; save() }
+    /** The pictures the learner has met, by name and in order; see [PictureBook]. One entry may instead be the keys of what was finished on one day, from before they were kept here. */
+    var pictures by mutableStateOf(emptyList<String>()); private set
+    fun meet(picture: String?) = meet(listOfNotNull(picture))
+    fun meet(all: List<String>) { val new = all.distinct() - pictures.toSet(); if (new.isNotEmpty()) { pictures = pictures + new; save() } }
     /** What has been opened, by its route, with the day: the lists mark what is started and not finished. */
     val begun = mutableStateMapOf<String, Long>()
     fun begin(key: String) { if (key !in begun) { begun[key] = today(); save() } }
@@ -469,7 +473,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             }
             if (extra.isEmpty()) base else JsonObject(base + extra)
         } },
-    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (lives.isEmpty()) it else JsonObject(it + ("lives" to JsonArray(lives.values.sortedBy { t -> t.id }.map(::life)))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { if (watched == 0) it else JsonObject(it + ("watched" to JsonPrimitive(watched))) }.let { if (helped == 0) it else JsonObject(it + ("helped" to JsonPrimitive(helped))) }.let { all ->
+    ).let { if (talks.isEmpty()) it else JsonObject(it + ("talks" to JsonArray(talks.values.sortedBy { t -> t.id }.map { t -> json("id" to t.id, "day" to t.day, "ask" to t.ask, "fresh" to t.fresh, "next" to t.next) }))) }.let { if (lives.isEmpty()) it else JsonObject(it + ("lives" to JsonArray(lives.values.sortedBy { t -> t.id }.map(::life)))) }.let { if (sought.isEmpty()) it else JsonObject(it + ("sought" to array(sought))) }.let { if (listened == 0) it else JsonObject(it + ("listened" to JsonPrimitive(listened))) }.let { if (watched == 0) it else JsonObject(it + ("watched" to JsonPrimitive(watched))) }.let { if (helped == 0) it else JsonObject(it + ("helped" to JsonPrimitive(helped))) }.let { if (pictures.isEmpty()) it else JsonObject(it + ("pictures" to array(pictures))) }.let { all ->
         val o = offer; val more = listOfNotNull(o?.let { "offer" to json("day" to it.day, "sign" to it.sign, "items" to JsonArray(it.items.map { i -> array(listOf(i.kind.name, i.key, i.cause.name, i.note)) })) },
             if (tastes.isEmpty()) null else "tastes" to JsonObject(tastes.entries.associate { (k, t) -> k.name to array(listOf(t.offered, t.done, t.last)) }), if (passed.isEmpty()) null else "passed" to JsonObject(passed.mapValues { JsonPrimitive(it.value) }),
             if (begun.isEmpty()) null else "begun" to JsonObject(begun.mapValues { JsonPrimitive(it.value) }))
@@ -653,6 +657,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         listened = o["listened"]?.jsonPrimitive?.int ?: 0
         watched = o["watched"]?.jsonPrimitive?.int ?: 0
         helped = o["helped"]?.jsonPrimitive?.int ?: 0
+        // Before they were kept, only what was finished tells which pictures were met.
+        pictures = o["pictures"]?.jsonArray?.map { it.jsonPrimitive.content }
+            ?: fin.entries.filter { it.key.substringBefore(':') in setOf(PointPack.KIND, Routine.KIND, Board.KIND) && ':' in it.key }.groupBy({ it.value }, { it.key }).entries.sortedBy { it.key }.map { it.value.sorted().joinToString(" ") }
         looked = loo; sought = o["sought"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         scenes.clear(); scenes.putAll(sce.associateBy { it.id })
         talks.clear(); talks.putAll(tal.associateBy { it.id })

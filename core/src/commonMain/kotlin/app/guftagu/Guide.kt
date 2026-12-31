@@ -337,8 +337,8 @@ object Guide {
                 Board.next(content.boards, store, today, ::cool)?.let { add(weigh(Item(Act.PUT, it.key), if (listenPhase == 1) 3.8f else 1.5f)) }
             }
 
-            // True or false, about pictures from the packs they've done.
-            if (listenPhase == 1 && !cool(YesNo.KEY) && YesNo.due(content.pointing, store, today)) add(weigh(Item(Act.YESNO, YesNo.KEY), 3.6f))
+            // True or false, about pictures they've met.
+            if (listenPhase == 1 && !cool(YesNo.KEY) && YesNo.due(content, store, today)) add(weigh(Item(Act.YESNO, YesNo.KEY), 3.6f))
 
             if (listenPhase in 1..2 && activeDays >= 2 && content.structuredInput.isNotEmpty()) {
                 val regMatched = content.structuredInput.filter { spec in Curriculum.siRegister(it, content.metadata) }

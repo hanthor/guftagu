@@ -150,7 +150,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Routine.KIND -> env.content.routines.find { it.id == arg }?.let { CommandScreen(env, it) } ?: CommandListScreen(env, go)
                     Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
                     YesNo.KEY -> YesNoScreen(env, go)
-                    PointPack.BOOK -> PointedScreen(env, go)
+                    PointPack.BOOK -> PictureBookScreen(env, go)
                     Sayable.PAGE -> SayScreen(env, go)
                     "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)

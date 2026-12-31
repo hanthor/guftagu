@@ -74,11 +74,16 @@ class YesNoTest {
         all.forEach { i -> repeat(3) { t -> val l = i.claim(t); listOf(l.ur, l.hi, l.ro, l.en).forEach { assertTrue('@' !in it && '#' !in it, it) } } }
     }
 
-    @Test fun itJoinsTheDayOnceThreePacksAreDone() {
+    @Test fun picturesMetAnywhereCount() {
+        val store = Store(null, { 100L }) {}; assertEquals(emptyList(), YesNo.known(content, store))
+        store.meet(packs[0].items.map { it.picture } + "cat" + "do_stand"); assertEquals(packs[0].items + item("cat"), YesNo.known(content, store))
+    }
+
+    @Test fun itJoinsTheDayOnceEnoughPicturesAreKnown() {
         var day = 100L; val store = Store(null, { day }) {}
         store.update { it.withSpectrum(2).withPhase(1, pinned = true).copy(welcomed = true) }
-        packs.take(2).forEach { store.finish(it.key) }; assertFalse(YesNo.due(packs, store, day)); store.finish(packs[2].key); assertTrue(YesNo.due(packs, store, day)); day++
+        store.meet(all.take(19).map { it.picture }); assertFalse(YesNo.due(content, store, day)); store.meet(all[19].picture); assertTrue(YesNo.due(content, store, day)); day++
         val met = (0..6).any { val a = Guide.today(content, emptyList(), store); store.offer(a); val k = a.items.any { it.kind == Act.YESNO }; a.items.forEach { store.finish(it.key) }; store.addTime(600); day++; k }
-        assertTrue(met); val run = YesNoRun(rules, all, 1); run.keep(store, content.common, 100); assertFalse(YesNo.due(packs, store, day)); assertTrue(YesNo.due(packs, store, day + 3))
+        assertTrue(met); val run = YesNoRun(rules, all, 1); run.keep(store, content.common, 100); assertFalse(YesNo.due(content, store, day)); assertTrue(YesNo.due(content, store, day + 3))
     }
 }
