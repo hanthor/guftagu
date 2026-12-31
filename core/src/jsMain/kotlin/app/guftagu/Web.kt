@@ -278,6 +278,27 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun met() = people.all.data { json("id" to it.id, "ago" to (store.day() - it.day).toInt(), "who" to it.who, "note" to it.note, "next" to it.next) }
     fun metKeep(id: Int, who: String, note: String, next: String) = people.keep(Met(id, people.all.find { it.id == id }?.day ?: store.day(), who, note, next))
     fun metForget(id: Int) = people.forget(id)
+    // ---- The learner's own week, which has a place of its own in the browser as well.
+    private var week = MyWeek()
+    fun week(saved: String?, persist: (String) -> Unit) { week = MyWeek(saved, persist) }
+    private fun weekPartOf(id: String) = WeekPart.entries.find { it.wire == id }
+    private fun WeekPart.data(): dynamic = json("id" to wire, "label" to label, "about" to about, "pic" to pic, "how" to week.how[this]?.wire)
+    private fun WeekIdea.data(): dynamic = json("id" to id, "todo" to todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "say" to say.forSpeaker(set.feminine).data())
+    fun weekPart(id: String): dynamic = weekPartOf(id)?.data()
+    /** The parts of the week by what the learner said of each, with those not looked at yet before those left as they are. */
+    fun weekParts() = listOf(WeekHow.LIVED, WeekHow.COULD, null, WeekHow.OUT).data { h -> json("heading" to (h?.heading ?: "Not looked at yet"), "parts" to week.parts(h).data { it.data() }) }
+    fun weekHows() = WeekHow.entries.toList().data { json("id" to it.wire, "label" to it.label) }
+    fun weekMark(part: String, how: String) { week.mark(weekPartOf(part) ?: return, WeekHow.entries.find { it.wire == how } ?: return) }
+    /** What there is to take up, or none until the learner has said where they live. */
+    fun weekIdeas(part: String) = weekPartOf(part)?.let { p -> people.living?.let { week.ideas(p, it) } }.orEmpty().data { it.data() }
+    fun weekRoom() = week.room
+    fun weekHas(idea: String) = week.has(idea)
+    fun weekChoose(idea: String) = Week.idea(idea)?.let { week.choose(it, store.day()) } == true
+    fun weekChooseOwn(part: String, own: String) = weekPartOf(part)?.let { week.choose(it, own, store.day()) } == true
+    fun weekChanges() = week.changes.data { c -> json("id" to c.id, "ago" to (store.day() - c.day).toInt(), "part" to c.part.data(), "idea" to Week.idea(c.idea)?.data(), "own" to c.own, "kept" to c.kept, "note" to c.note) }
+    fun weekNote(id: Int, text: String) = week.note(id, text)
+    fun weekKeep(id: Int) = week.keep(id)
+    fun weekDrop(id: Int) = week.drop(id)
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)

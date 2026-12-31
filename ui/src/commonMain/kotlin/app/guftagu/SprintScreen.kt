@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 
 /** Phase 6 Needs Matrix, Stage A -> B domain sprint tracker, and 90-day lifestyle check-in. */
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun SprintScreen(env: Env) {
+@Composable fun SprintScreen(env: Env, open: (String) -> Unit) {
     val s = env.store
     val state = s.sprint
     val ranked = Sprints.ranked(state)
@@ -127,6 +127,7 @@ import androidx.compose.ui.unit.dp
         }
 
         Text(tr("Living in the language"), style = MaterialTheme.typography.titleLarge)
+        WeekEntry(env, open)
         Panel {
             val status = if (lastCheckin == null) tr("No check-in logged yet.") else tr("Last check-in: %d days ago", (today - lastCheckin).toInt())
             Quiet(status)

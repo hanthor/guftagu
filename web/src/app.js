@@ -6,7 +6,7 @@ import * as off from './offline.js'
 import { watch } from './tube.js'
 import { FEEDBACK_TAGS, targetForPath, submitFeedback, flushFeedback, hasSentFeedback, queuedFeedbackCount, deleteFeedback } from './feedback.js'
 
-const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
+const SAVED = 'guftagu-progress', SMALL = 'guftagu-smalltalk', PEOPLE = 'guftagu-people', WEEK = 'guftagu-week', RELEASES = 'https://github.com/hanthor/guftagu/releases/latest', PRIVACY = 'https://github.com/hanthor/guftagu/blob/main/docs/privacy.md#the-web-version'
 const root = document.getElementById('app'), reading = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text() })
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|interviews|sprints|tell|topics|life|asking|meeting|met|week)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -259,6 +259,7 @@ const PARTS = {
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/meeting', k('Meet new people'), k('A few ideas at a time, for where you live')],
+    ['/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
   ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/put', k('Put it there'), k('A room, a market and a town: hear where things go, and put them there.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
@@ -894,7 +895,7 @@ function meeting(asking = false) {
     met.map(m => h('section', { class: 'panel' }, h('p', { class: 'quiet' }, m.ago > 0 ? tr('%d days ago', m.ago) : tr('Today')), h('h3', { dir: 'auto' }, m.who), m.note && h('p', { dir: 'auto' }, m.note),
       m.next && [quiet('To ask next'), h('p', { dir: 'auto' }, m.next)], link(tr('Change it'), '/met/' + m.id, 'edge'))),
     link(tr('Add someone'), '/met/0', 'edge'), quiet('These notes stay on this device only, and out of every backup.'),
-    card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')))
+    card('/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')), card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')))
 }
 /** Who somebody is, and what to ask them next time. [id] is somebody noted before, or 0. */
 function metOne(id) {
@@ -2598,7 +2599,7 @@ function sprintsPage() {
         stepList('B', st.stageB),
         h('label', {}, tr('Recurring gaps to work on'), gapEl),
         button(tr('Finish sprint'), () => { web.finishSprint(active.id); render() }, 'main')),
-      h('h2', {}, tr('Living in the language')),
+      h('h2', {}, tr('Living in the language')), card('/week', k('Your week in the language'), k('Home, work, friends: small changes you choose')),
       h('section', { class: 'panel' },
         h('p', { class: 'quiet' }, statusText),
         st.checkinDue && quiet('Time for a gentle check-in on your everyday habits.'),
@@ -2637,7 +2638,7 @@ function route() {
   else if (p === '/you' || p === '/profile') you()
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/week', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()
@@ -2689,7 +2690,7 @@ history.scrollRestoration = 'manual'
 const saved = store.get(SAVED), loaded = (async () => {
   const [core, content, index, titles] = await Promise.all([import('core'), reading(A.content), reading(A.index), reading(A.titles), off.look().catch(() => {})]), parts = JSON.parse(content)
   let full = false
-  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json)); web.people(store.get(PEOPLE), json => store.set(PEOPLE, json))
+  web = new core.Web(n => parts[n] || '', index, titles, saved, today, json => { if (!store.set(SAVED, json) && !full) { full = true; said(tr("This browser isn't saving your progress. Private windows don't.")) } }); web.smallNotes(store.get(SMALL), json => store.set(SMALL, json)); web.people(store.get(PEOPLE), json => store.set(PEOPLE, json)); web.week(store.get(WEEK), json => store.set(WEEK, json))
   if (!web.settings().welcomed && !saved) web.reads(first.hi, first.ur, first.app !== 'en')
   await tongues()
 })()

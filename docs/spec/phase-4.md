@@ -128,8 +128,9 @@ Asking, accepting, turning down, apologising, promising: how people here do thin
 ### P4-13 · Time with people, not only with the app
 - Must: a learner sees which parts of their week could be lived in the language: home, work, free time, friends, faith, media.
 - Must: small changes to try, chosen by them, with no score.
-- Status: partial
+- Must: what they note about their week stays on the device, out of every backup.
+- Status: built
 - Owner: code
-- Have: core/src/commonMain/kotlin/app/guftagu/Sprints.kt
-- Gap: There's a check-in for Phase 6; nothing for the phase where it matters most.
+- Needs: X-14
+- Have: core/src/commonMain/kotlin/app/guftagu/Week.kt#val IDEAS, ui/src/commonMain/kotlin/app/guftagu/WeekScreen.kt, core/src/commonTest/kotlin/app/guftagu/WeekTest.kt#theWeekShowsWhatIsLivedAndWhatCouldBe, ui/src/jvmTest/kotlin/app/guftagu/WeekScreensTest.kt#theyLookAtTheirWeekAndChooseWhatToTry, web/test/week.test.mjs
 - Source: Phase 4 guide, home world and host world
