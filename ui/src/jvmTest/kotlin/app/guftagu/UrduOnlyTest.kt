@@ -252,7 +252,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         for (r in listOf("review", "day", "talk:${c.dialogues[0].id}", "story:${c.stories[0].id}", "story:${c.longer.last().id}", "book:${c.books[0].id}", "watching", "watch:${c.watch[0].video}", "videos",
             "scene:${store.scenes.keys.first()}", "clip:xa", "clip:xb", "clip:${c.clips[0].id}", "show:${c.shows[0].id}", "word:${store.kept.keys.first()}", "${script.id}:0", "letters:$script", "lines:$script",
             "topic:0", "tell", "told:1", "tell-prompt:${Telling.PROMPTS[0].id}", "life:${Life.STORIES[0].id}", "ask:day", "look", "shelf", "flow", "track", TOGETHER, "make:chai:teach", "strip:${c.strips[0].id}",
-            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
+            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
             go(r); press(r); env.asked.clear()
         }
     }
