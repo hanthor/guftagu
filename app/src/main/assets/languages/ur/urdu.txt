@@ -3557,9 +3557,64 @@ Mini tour | چھوٹا تعارفی سفر | छोटा परिचयात�
 Lists of life | زندگی کی فہرستیں | ज़िंदगी की सूचियाँ
 Observation & gaps | مشاہدہ اور کمیاں | निरीक्षण और कमियाँ
 Guided routines, memories, tours, and field listening | معمول، یادوں، محلوں اور روزمرہ گفتگو کو سننے کے رہنما | दिनचर्या, यादों, मोहल्लों और रोज़मर्रा बातचीत को सुनने के मार्गदर्शक
+Food and drink | کھانا پینا | खाना-पीना
+Errands | باہر کے کام | बाहर के काम
+Getting about | آنا جانا | आना-जाना
+Health and hair | صحت اور بال | सेहत और बाल
+With other people | لوگوں کے ساتھ | लोगों के साथ
+List the steps | موٹی موٹی باتیں | मोटी-मोटी बातें
+Your helper tells how it goes, in a few plain steps. | آپ کے مددگار تھوڑے سے لفظوں میں بتائیں گے کہ یہ کیسے ہوتا ہے۔ | आपके मददगार थोड़े से लफ़्ज़ों में बताएँगे कि यह कैसे होता है।
+Fill in the gaps | بیچ کی باتیں جوڑیے | बीच की बातें जोड़िए
+Find together what happens in between, until it's all there. | مل کر ڈھونڈیے کہ بیچ میں کیا کیا ہوتا ہے، جب تک سب کچھ نہ آ جائے۔ | मिलकर ढूँढिए कि बीच में क्या-क्या होता है, जब तक सब कुछ न आ जाए।
+Record it | ریکارڈ کیجیے | रिकॉर्ड कीजिए
+Your helper tells the whole of it. | آپ کے مددگار پوری بات سنائیں گے۔ | आपके मददगार पूरी बात सुनाएँगे।
+Clear it up | سمجھ لیجیے | समझ लीजिए
+Listen a piece at a time, and ask about what you don't follow. | تھوڑا تھوڑا کر کے سنیے، اور جو سمجھ نہ آئے وہ پوچھیے۔ | थोड़ा-थोड़ा करके सुनिए, और जो समझ न आए वह पूछिए।
+Keep the new words | نئے لفظ رکھ لیجیے | नए लफ़्ज़ रख लीजिए
+Your helper explains each new word in an easy sentence. | آپ کے مددگار ہر نیا لفظ ایک آسان جملے میں سمجھائیں گے۔ | आपके मददगार हर नया लफ़्ज़ एक आसान जुमले में समझाएँगे।
+Tell it back | اب آپ سنائیے | अब आप सुनाइए
+Now you tell how it goes. | اب آپ بتائیے کہ یہ کیسے ہوتا ہے۔ | अब आप बताइए कि यह कैसे होता है।
+How a day goes | روز کے کام کیسے ہوتے ہیں | रोज़ के काम कैसे होते हैं
+Buying bread, catching a bus: told step by step by someone who does it | روٹی خریدنا، بس پکڑنا: کرنے والے کی زبانی، ایک ایک قدم | रोटी ख़रीदना, बस पकड़ना: करने वाले की ज़बानी, एक-एक क़दम
+Guided memories, tours, and field listening | یادوں، محلوں اور روزمرہ گفتگو کو سننے کے رہنما | यादों, मोहल्लों और रोज़मर्रा बातचीत को सुनने के मार्गदर्शक
+Pick a guide to listen to real memories, work, or everyday spaces with someone who speaks the language. | زبان بولنے والے کے ساتھ اصلی یادیں، کام یا روز کی جگہیں سننے کے لیے ایک رہنما چنیں۔ | भाषा बोलने वाले के साथ असली यादें, काम या रोज़ की जगहें सुनने के लिए एक मार्गदर्शक चुनें।
+Tap everything you've done yourself, here or anywhere else. | جو کچھ آپ نے خود کیا ہے، یہاں یا کہیں اور، اس پر ٹیپ کیجیے۔ | जो कुछ आपने ख़ुद किया है, यहाँ या कहीं और, उस पर टैप कीजिए।
+Choose something you've done yourself. Then sit down with someone who speaks the language, and let them tell you how it goes. | کوئی ایسا کام چنیے جو آپ نے خود کیا ہو۔ پھر زبان بولنے والے کسی کے ساتھ بیٹھیے، اور ان سے سنیے کہ یہ کیسے ہوتا ہے۔ | कोई ऐसा काम चुनिए जो आपने ख़ुद किया हो। फिर ज़बान बोलने वाले किसी के साथ बैठिए, और उनसे सुनिए कि यह कैसे होता है।
+Back to the list | فہرست پر واپس | सूची पर वापस
+Mark what you've done yourself | جو خود کیا ہے، اس پر نشان لگائیے | जो ख़ुद किया है, उस पर निशान लगाइए
+Next: %s | آگے: %s | आगे: %s
+You've done this yourself | یہ آپ نے خود کیا ہے | यह आपने ख़ुद किया है
+I've done this myself | یہ میں نے خود کیا ہے | यह मैंने ख़ुद किया है
+It's much easier to follow when you've been through it. If you haven't yet, go and do it first, or choose another. | جو کام خود کیا ہو، اس کی بات سمجھنا بہت آسان ہوتا ہے۔ ابھی نہیں کیا تو پہلے کر آئیے، یا کوئی اور چنیے۔ | जो काम ख़ुद किया हो, उसकी बात समझना बहुत आसान होता है। अभी नहीं किया तो पहले कर आइए, या कोई और चुनिए।
+The recording is on your listening shelf now. | ریکارڈنگ اب «آپ کی سنی ہوئی باتیں» میں ہے۔ | रिकॉर्डिंग अब “आपकी सुनी हुई बातें” में है।
+You can stop after any step and go on another day. | کسی بھی قدم کے بعد رک سکتے ہیں، اور کسی اور دن آگے بڑھ سکتے ہیں۔ | किसी भी क़दम के बाद रुक सकते हैं, और किसी और दिन आगे बढ़ सकते हैं।
+Another question | کوئی اور سوال | कोई और सवाल
+Add | جوڑیے | जोड़िए
+That's the short version | بس، موٹی باتیں یہی ہیں | बस, मोटी बातें यही हैं
+For each step your helper tells, put down a word or two that will remind them of it, in any script. | مددگار جو بات بتائیں، اس کے لیے ایک دو لفظ لکھ لیجیے جن سے انہیں یاد آ جائے، کسی بھی لکھائی میں۔ | मददगार जो बात बताएँ, उसके लिए एक-दो लफ़्ज़ लिख लीजिए जिनसे उन्हें याद आ जाए, किसी भी लिखाई में।
+The next step | اگلا قدم | अगला क़दम
+At least %d steps. | کم سے کم %d قدم۔ | कम से कम %d क़दम।
+Nothing is missing now | اب کچھ نہیں چھوٹا | अब कुछ नहीं छूटा
+Go through it together and ask what happens in between: who is there, what they say, what you hold in your hand. Even something short can grow to twenty steps. | مل کر شروع سے دیکھیے اور پوچھیے کہ بیچ میں کیا ہوتا ہے: کون ہوتا ہے، کیا کہتا ہے، ہاتھ میں کیا ہوتا ہے۔ چھوٹی سی بات کے بھی بیس قدم بن سکتے ہیں۔ | मिलकर शुरू से देखिए और पूछिए कि बीच में क्या होता है: कौन होता है, क्या कहता है, हाथ में क्या होता है। छोटी सी बात के भी बीस क़दम बन सकते हैं।
+A step that was missing | جو قدم چھوٹ گیا تھا | जो क़दम छूट गया था
+Add a step here | یہاں ایک قدم جوڑیے | यहाँ एक क़दम जोड़िए
+Go on without a recording | ریکارڈنگ کے بغیر آگے بڑھیے | रिकॉर्डिंग के बग़ैर आगे बढ़िए
+Next step | اگلا قدم | अगला क़दम
+Keep this recording | یہ ریکارڈنگ رکھ لیجیے | यह रिकॉर्डिंग रख लीजिए
+Start recording | ریکارڈنگ شروع کیجیے | रिकॉर्डिंग शुरू कीजिए
+Tap Next step as your helper goes on to it. Then you can listen a piece at a time. | مددگار جیسے ہی اگلی بات پر آئیں، «اگلا قدم» پر ٹیپ کیجیے۔ پھر آپ تھوڑا تھوڑا کر کے سن سکیں گے۔ | मददगार जैसे ही अगली बात पर आएँ, “अगला क़दम” पर टैप कीजिए। फिर आप थोड़ा-थोड़ा करके सुन सकेंगे।
+Let your helper tell it once without recording. Then record it. You may help them remember what comes next. | پہلے مددگار ایک بار بغیر ریکارڈنگ کے سنائیں۔ پھر ریکارڈ کیجیے۔ آگے کی بات یاد دلانے میں آپ مدد کر سکتے ہیں۔ | पहले मददगार एक बार बग़ैर रिकॉर्डिंग के सुनाएँ। फिर रिकॉर्ड कीजिए। आगे की बात याद दिलाने में आप मदद कर सकते हैं।
+Who is speaking? | کون بول رہا ہے؟ | कौन बोल रहा है?
+It's all clear now | اب سب سمجھ آ گیا | अब सब समझ आ गया
+Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear. | پہلے پوری بات سنیے۔ پھر مددگار کے ساتھ ایک ایک حصہ سنیے، اور جہاں سمجھ نہ آئے وہاں رکیے۔ | पहले पूरी बात सुनिए। फिर मददगार के साथ एक-एक हिस्सा सुनिए, और जहाँ समझ न आए वहाँ रुकिए।
+New words | نئے لفظ | नए लफ़्ज़
+Put down the ones you want to keep. Your helper explains them in the next step. | جو رکھنا چاہیں وہ لکھ لیجیے۔ اگلے قدم میں مددگار انہیں سمجھائیں گے۔ | जो रखना चाहें वह लिख लीजिए। अगले क़दम में मददगार उन्हें समझाएँगे।
+That's all of them | بس، اتنے ہی ہیں | बस, इतने ही हैं
+No new words this time. If one comes to mind, add it here. | اس بار کوئی نیا لفظ نہیں۔ کوئی یاد آئے تو یہاں جوڑ لیجیے۔ | इस बार कोई नया लफ़्ज़ नहीं। कोई याद आए तो यहाँ जोड़ लीजिए।
+Record a short explanation of each. They will come up on your listening shelf. | ہر لفظ کا مطلب تھوڑے میں ریکارڈ کیجیے۔ یہ «آپ کی سنی ہوئی باتیں» میں آتے رہیں گے۔ | हर लफ़्ज़ का मतलब थोड़े में रिकॉर्ड कीजिए। ये “आपकी सुनी हुई बातें” में आते रहेंगे।
+Record the explanation | مطلب ریکارڈ کیجیے | मतलब रिकॉर्ड कीजिए
 Interviews & walk-of-life tours | بات چیت اور روزمرہ زندگی کی سیر | बातचीत और रोज़मर्रा ज़िंदगी की सैर
 Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language. | زبان بولنے والے کے ساتھ اصلی معمول، یادیں یا روز کی جگہیں سننے کے لیے ایک رہنما چنیں۔ | भाषा बोलने वाले के साथ असली दिनचर्या, यादें या रोज़ की जगहें सुनने के लिए एक मार्गदर्शक चुनें।
-Routines & reminiscing | معمول اور یادیں | दिनचर्या और यादें
 Walk-of-life tours | زندگی کے مختلف پہلوؤں کی سیر | ज़िंदगी के अलग-अलग पहलुओं की सैर
 Mark finished | مکمل نشان زد کریں | पूरा चिह्नित करें
 Questions to ask | پوچھنے کے سوال | पूछने के सवाल

@@ -7,21 +7,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+/** All but the everyday events, which have a page of their own; see [EventsScreen]. */
+private fun guides(env: Env) = env.content.interviews.filter { it.kind != InterviewKind.ROUTINE }
+
 @Composable fun InterviewsEntry(env: Env, open: (String) -> Unit) {
-    val all = env.content.interviews
+    val all = guides(env)
     if (all.isEmpty()) return
     val done = all.count { "interview:${it.id}" in env.store.finished }
-    val sub = if (done > 0) tr("Finished: %d of %d", done, all.size) else tr("Guided routines, memories, tours, and field listening")
+    val sub = if (done > 0) tr("Finished: %d of %d", done, all.size) else tr("Guided memories, tours, and field listening")
     Entry("Interviews & walk-of-life tours", null, sub, done == all.size, Pic(env, "friends")) { open("interviews") }
 }
 
 @Composable fun InterviewsListScreen(env: Env, open: (String) -> Unit) {
-    val all = env.content.interviews
+    val all = guides(env)
     val s = env.store
     Page("Interviews & walk-of-life tours", env) {
-        Quiet("Pick a guide to listen to real routines, memories, or everyday spaces with someone who speaks the language.")
+        Quiet("Pick a guide to listen to real memories, work, or everyday spaces with someone who speaks the language.")
         val groups = listOf(
-            "Routines & reminiscing" to all.filter { it.phase == 3 },
+            "Shared memories" to all.filter { it.phase == 3 },
             "Walk-of-life tours" to all.filter { it.kind == InterviewKind.GRAND_TOUR || it.kind == InterviewKind.MINI_TOUR },
             "Lists of life" to all.filter { it.kind == InterviewKind.LISTS },
             "Observation & gaps" to all.filter { it.kind == InterviewKind.OBSERVE },
