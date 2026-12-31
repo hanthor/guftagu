@@ -1,0 +1,57 @@
+# sky | Animals and the sky | Six pictures to begin with
+= cat | بلی | बिल्ली | billi | a cat
+= cow | گائے | गाय | gaay | a cow
+= bird | چڑیا | चिड़िया | chidiya | a bird
+= fish | مچھلی | मछली | machhli | a fish
+= sun | سورج | सूरज | sooraj | the sun
+= moon | چاند | चाँद | chaand | the moon
+
+# table | On the table | Things to eat, drink and eat with
+= water | پانی | पानी | paani | water
+= chai | چائے | चाय | chaai | tea
+= bread | روٹی | रोटी | roti | bread
+= rice | چاول | चावल | chaawal | rice | many
+= egg | انڈا | अंडा | anda | an egg
+= milk | دودھ | दूध | doodh | milk
+= plate | پلیٹ | प्लेट | plet | a plate
+= spoon | چمچ | चम्मच | chammach | a spoon
+
+# room | In the room | Things around you at home
+= chair | کرسی | कुर्सी | kursi | a chair
+= table | میز | मेज़ | mez | a table
+= bed | بستر | बिस्तर | bistar | a bed
+= leaving | دروازہ | दरवाज़ा | darwaaza | a door
+= world | ٹی وی | टीवी | tee-vee | a television
+= glasses | چشمہ | चश्मा | chashma | glasses
+
+# market | At the market | What the shops sell
+= mango | آم | आम | aam | a mango
+= apple | سیب | सेब | seb | an apple
+= onion | پیاز | प्याज़ | pyaaz | an onion
+= potato | آلو | आलू | aaloo | a potato
+= bag | بیگ | बैग | baig | a bag
+= bazaar | دکان | दुकान | dukaan | a shop
+
+# desk | Pen and paper | Things to read, write and talk with
+= stories | کتاب | किताब | kitaab | a book
+= pen | قلم | क़लम | qalam | a pen
+= letter | خط | ख़त | khat | a letter
+= words | کاپی | कॉपी | kaapi | a notebook
+= calls | فون | फ़ोन | fon | a phone
+= school | اسکول | स्कूल | school | a school
+
+# road | On the road | Ways to get about, and who comes along
+= taxi | گاڑی | गाड़ी | gaari | a car
+= bus | بس | बस | bus | a bus
+= bike | سائیکل | साइकिल | saikil | a bicycle
+= farewell | ٹرین | ट्रेन | tren | a train
+= home | گھر | घर | ghar | a house
+= friends | دوست | दोस्त | dost | friends | many
+
+# outside | Out in the open | Hills, water and weather
+= river | ندی | नदी | nadi | a river
+= tale | پہاڑ | पहाड़ | pahaar | a mountain
+= nature | کشتی | कश्ती | kashti | a boat
+= rain | بارش | बारिश | baarish | rain
+= poetry | پھول | फूल | phool | a flower
+= other | پتنگ | पतंग | patang | a kite

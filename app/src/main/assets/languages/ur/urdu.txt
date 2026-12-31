@@ -2732,6 +2732,32 @@ Everyday stops vs. deeper throat or fricative Urdu sounds marked with a dot. | �
 Short vs. long vowels and doubles | چھوٹی، لمبی اور دوہری آوازیں | छोटी, लंबी और दोहरी आवाज़ें
 Holding a vowel or consonant twice as long changes the word completely. | آواز کو دوگنا کھینچنے یا دہرانے سے لفظ کا مطلب بدل جاتا ہے۔ | आवाज़ को दुगना खींचने या दोहराने से शब्द का मतलब बदल जाता है।
 
+First words, one at a time | پہلے لفظ، ایک ایک کر کے | पहले शब्द, एक-एक करके
+Two pictures to begin with. Another joins when you know them by ear. | شروع میں دو تصویریں۔ سن کر پہچان لیں تو ایک اور آتی ہے۔ | शुरू में दो तस्वीरें। सुनकर पहचान लें तो एक और आती है।
+Listen, and tap the picture. There's nothing to read or say. | سنیے اور تصویر چھوئیے۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | सुनिए और तस्वीर छुइए। न कुछ पढ़ना है, न बोलना।
+Listen, then tap this picture | سنیے، پھر یہ تصویر چھوئیے | सुनिए, फिर यह तस्वीर छुइए
+Which one is it? | یہ کون سی ہے؟ | यह कौन-सी है?
+Tap a picture to hear it again. | تصویر چھو کر پھر سنیے۔ | तस्वीर छूकर फिर सुनिए।
+Your picture words | آپ کے تصویری لفظ | आपके तस्वीरों वाले शब्द
+Pictures: %d | تصویریں: %d | तस्वीरें: %d
+Play all | سب سنیے | सब सुनिए
+Listen, and point at each picture as you hear it. | سنیے، اور ہر تصویر سنتے ہی اس پر انگلی رکھیے۔ | सुनिए, और हर तस्वीर सुनते ही उस पर उँगली रखिए।
+The pictures you've learned by ear will be here. | جو تصویریں آپ سن کر پہچان لیں گے، وہ یہاں ملیں گی۔ | जो तस्वीरें आप सुनकर पहचान लेंगे, वे यहाँ मिलेंगी।
+Animals and the sky | جانور اور آسمان | जानवर और आसमान
+Six pictures to begin with | شروع کے لیے چھ تصویریں | शुरू के लिए छह तस्वीरें
+On the table | میز پر | मेज़ पर
+Things to eat, drink and eat with | کھانے پینے کی چیزیں اور برتن | खाने-पीने की चीज़ें और बर्तन
+In the room | کمرے میں | कमरे में
+Things around you at home | گھر میں آس پاس کی چیزیں | घर में आस-पास की चीज़ें
+At the market | بازار میں | बाज़ार में
+What the shops sell | دکانوں پر کیا ملتا ہے | दुकानों पर क्या मिलता है
+Pen and paper | قلم اور کاغذ | क़लम और काग़ज़
+Things to read, write and talk with | پڑھنے، لکھنے اور بات کرنے کی چیزیں | पढ़ने, लिखने और बात करने की चीज़ें
+On the road | راستے میں | रास्ते में
+Ways to get about, and who comes along | آنے جانے کی سواریاں، اور ساتھ کون ہے | आने-जाने की सवारियाँ, और साथ कौन है
+Out in the open | کھلی جگہ میں | खुली जगह में
+Hills, water and weather | پہاڑ، پانی اور موسم | पहाड़, पानी और मौसम
+
 Listen and point | سنیں اور اشارہ کریں | सुनें और इशारा करें
 Who is doing it? | کون کر رہا ہے؟ | कौन कर रहा है?
 Hear who is acting and pick the matching scene | سنیے کون کیا کر رہا ہے اور صحیح تصویر چنیے | सुनिए कौन क्या कर रहा है और सही तस्वीर चुनिए

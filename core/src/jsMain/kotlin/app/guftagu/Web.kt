@@ -260,6 +260,22 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val p = content.phonemes.first { it.id == id }
         p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
     }
+    // ---- First words, one at a time (Phase 1A).
+    fun hasPointing() = content.pointing.isNotEmpty()
+    fun loadPointing(file: String) = content.pointing(file)
+    fun pointPacks() = content.pointing.data { json("id" to it.id, "title" to tongue.say(it.title), "sub" to tongue.say(it.sub), "pic" to it.cover, "done" to (it.key in store.finished)) }
+    private fun PointItem.data() = json("pic" to picture, "line" to line.data(), "say" to name().data())
+    /** Every picture met so far, in order. */
+    fun pointed() = PointPack.met(content.pointing, store).data { it.data() }
+    /** One session: step() is what to do now, or null at the end, and tap() answers it. */
+    fun pointSession(id: String, seed: Int): dynamic {
+        val p = content.pointing.find { it.id == id } ?: return null
+        val order = p.order(PointPack.done(content.pointing, store), seed); val run = PointRun(order, seed)
+        return json("title" to tongue.say(p.title), "items" to order.data { it.data() },
+            "step" to { run.step?.let { s -> json("naming" to s.naming, "pic" to s.item.picture, "say" to s.say.data(), "board" to s.board.map { it.picture }.toTypedArray()) } },
+            "tap" to { pic: String -> run.tap(pic) }, "progress" to { run.progress }, "known" to { run.known.size },
+            "keep" to { p.keep(store, content.common, aim.words, run.known, run.missed) })
+    }
     // ---- Structured input sets (Phase 1B-2A: Listen and point).
     fun hasSi() = content.structuredInput.isNotEmpty()
     fun loadSi(file: String) = content.structuredInput(file)

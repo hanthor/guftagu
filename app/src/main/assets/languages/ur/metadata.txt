@@ -214,6 +214,15 @@ phoneme:nasal_vowels | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nur
 phoneme:urdu_sounds | 1 | 1B | 2..4 | Lucknow,Pakistan | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 phoneme:length_doubles | 1 | 1B | 0..4 | Shared | phonemic_acuity | solo_input,nurturer_1phone | reviewed |
 
+# ---- First words, one at a time: picture packs (7)
+point:sky | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:table | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:room | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:market | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:desk | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:road | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+point:outside | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
+
 # ---- Structured input sets (5)
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |

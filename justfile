@@ -29,3 +29,15 @@ audit:
 test:
     {{gradle}} :core:jvmTest :ui:jvmTest testDebugUnitTest
     python3 -m pytest -q agent tools/library
+
+# How far each phase of the specification has come
+spec:
+    @python3 tools/library/spec.py
+
+# What to build next: just next, or just next code, content or people
+next owner="code":
+    @python3 tools/library/spec.py --next --owner {{owner}}
+
+# Rewrite docs/spec/status.md after changing the specification or the content
+spec-write:
+    @python3 tools/library/spec.py --write && python3 tools/library/spec.py --check

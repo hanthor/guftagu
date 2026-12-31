@@ -49,8 +49,8 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns)',
-        'gap_note': 'Scale to 12 progressive packs (~360-450 items), add 2-then-+1 cadence, sequential Talking Picture Dictionary, and solo PointScreen.',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (7 packs), PointScreen, Web /point',
+        'gap_note': 'Scale to 12 progressive packs (~360-450 items).',
     },
     {
         'id': 'tpr_listen_do',
@@ -1045,7 +1045,7 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
             if '|' not in line or line.startswith('#') or (fn != 'interviews.txt' and line.startswith('@')):
@@ -1212,6 +1212,14 @@ def audit(lang='ur'):
             modes = (m['modes'] or ['solo_input', 'nurturer_1phone']) if m else ['solo_input', 'nurturer_1phone']
             arch = (m['archetype'] or 'phonemic_acuity') if m else 'phonemic_acuity'
             add('phonemes', ph, reg_range, sp, modes, arch)
+
+    # pointing.txt (Phase 1A first words, alone or with a helper)
+    pointing_txt = read_optional('pointing.txt', lang)
+    if pointing_txt:
+        for h, _ in blocks(pointing_txt):
+            expected_meta_keys.add(f'point:{h[0]}')
+            m = meta_entries.get(f'point:{h[0]}')
+            add('pointing', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
 
     # structured_input.txt (Phase 1B-2A Listen and point sets)
     si_txt = read_optional('structured_input.txt', lang)
@@ -1615,6 +1623,8 @@ def audit(lang='ur'):
         p1_scan_files['phonemes.txt'] = phonemes_txt
     if si_txt is not None:
         p1_scan_files['structured_input.txt'] = si_txt
+    if pointing_txt is not None:
+        p1_scan_files['pointing.txt'] = pointing_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 
