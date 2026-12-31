@@ -10,11 +10,14 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 /**
- * The first minutes of a meeting: a new question for both, whose answer the learner notes, and then an older one, if one is due.
+ * The first minutes of a meeting: today's date, time and weather, then a new question for both, whose answer the learner notes, and then an older one, if one is due.
  * [reads] is how the helper reads, or null when they have a phone of their own. It is then told what is being asked through [changed]: the question, and whether it comes again; blank at the end.
  */
 @Composable internal fun SmallTalkScreen(env: Env, title: String, reads: String?, audioFirst: Boolean = false, listenOnly: Boolean = env.settings.listenOnly, changed: (String, Boolean) -> Unit = { _, _ -> }, done: () -> Unit) {
     val s = env.store; val notes = env.smallNotes
+    // Before anything else, what day it is.
+    var today by rememberSaveable { mutableStateOf(When.opens(s) && env.content.numbers.isNotEmpty()) }
+    if (today) return TodayOpening(env, title, reads, audioFirst, listenOnly, { changed(it, false) }) { today = false }
     var ask by rememberSaveable { mutableStateOf(SmallTalk.next(s)) }
     // Chosen before anything is noted today.
     val older = rememberSaveable { SmallTalk.due(notes.all, s.day())?.ask ?: "" }

@@ -158,7 +158,7 @@ object PairProtocol {
             val marks: String,
         ) : ControlFrame()
 
-        /** The small talk that opens the session: the id of a question of [SmallTalk], for the first time or [again]. Blank once it's over. What was answered never leaves the learner's phone. */
+        /** The small talk that opens the session: the id of a question of [SmallTalk], or of today's date, time and weather ([When.Opening]), for the first time or [again]. Blank once it's over. What was answered never leaves the learner's phone. */
         data class SmallAsk(
             val sessionId: String,
             val ask: String,

@@ -8,14 +8,14 @@ enum class Act(val skill: Skill) {
     RECALL(Skill.WORDS), READ(Skill.READ), AGAIN(Skill.LISTEN), HEAR(Skill.LISTEN), VOICES(Skill.LISTEN),
     BOOK(Skill.LISTEN), STORY(Skill.READ), CONVERSE(Skill.SPEAK), SPEAK(Skill.SPEAK), RETELL(Skill.SPEAK),
     LIFE(Skill.SPEAK), ASK(Skill.SPEAK),
-    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), POINT(Skill.LISTEN), DO(Skill.LISTEN), PUT(Skill.LISTEN), YESNO(Skill.LISTEN), REFRESH(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
+    WATCH(Skill.LISTEN), TOGETHER(Skill.LISTEN), MAKE(Skill.SPEAK), STRIP(Skill.LISTEN), PHONEMES(Skill.LISTEN), POINT(Skill.LISTEN), DO(Skill.LISTEN), PUT(Skill.LISTEN), WHEN(Skill.LISTEN), YESNO(Skill.LISTEN), REFRESH(Skill.LISTEN), SI(Skill.LISTEN), REAL(Skill.WORDS),
     TRACK(Skill.WORDS), TELL(Skill.SPEAK), SHOW(Skill.LISTEN), SHELF(Skill.LISTEN), LISTEN(Skill.LISTEN),
 }
 /** The three steps of a day, in order: bring back what's fading, take something new in, and use it. */
 enum class Stage { REMEMBER, TAKE_IN, USE }
 val Act.stage: Stage get() = when (this) {
     Act.RECALL -> Stage.REMEMBER
-    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.POINT, Act.DO, Act.PUT, Act.YESNO, Act.REFRESH, Act.STRIP, Act.STORY, Act.SHOW, Act.SHELF, Act.LISTEN -> Stage.TAKE_IN
+    Act.HEAR, Act.AGAIN, Act.WATCH, Act.BOOK, Act.POINT, Act.DO, Act.PUT, Act.WHEN, Act.YESNO, Act.REFRESH, Act.STRIP, Act.STORY, Act.SHOW, Act.SHELF, Act.LISTEN -> Stage.TAKE_IN
     else -> Stage.USE
 }
 /** Kinds that are one format, or one way of using it, and so take turns together. */
@@ -103,7 +103,7 @@ object Guide {
     fun minutes(content: Content, library: List<Clip>, store: Store, i: Item): Int = when (i.kind) {
         Act.RECALL -> queue(content, store).let { q -> (q.count { !it.isNew } / 7f + q.count { it.isNew } / 3f).roundToInt().coerceIn(1, 8) }
         Act.READ -> 4; Act.CONVERSE -> 3; Act.SPEAK -> 7; Act.RETELL, Act.LIFE, Act.TELL -> 4; Act.VOICES -> 8; Act.ASK -> 10
-        Act.WATCH -> content.watch.find { "watch:${it.video}" == i.key }?.minutes ?: 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.SI -> 5; Act.YESNO -> 4; Act.REFRESH -> 8; Act.POINT, Act.DO, Act.PUT -> 6; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5; Act.LISTEN -> Flow.GOAL
+        Act.WATCH -> content.watch.find { "watch:${it.video}" == i.key }?.minutes ?: 5; Act.TOGETHER -> 10; Act.MAKE -> 5; Act.STRIP -> 5; Act.PHONEMES -> 6; Act.SI -> 5; Act.YESNO -> 4; Act.REFRESH -> 8; Act.POINT, Act.DO, Act.PUT, Act.WHEN -> 6; Act.REAL -> 5; Act.TRACK -> 4; Act.SHOW -> 6; Act.SHELF -> 5; Act.LISTEN -> Flow.GOAL
         Act.BOOK -> content.books.find { "book:${it.id}" == i.key }?.let { 2 + (it.clip.seconds * 2.5f / 60).roundToInt() } ?: 4
         Act.STORY -> content.allStories.find { "story:${it.id}" == i.key }?.let { (it.lines.size / 4f).roundToInt().coerceIn(3, 8) } ?: 4
         Act.HEAR -> clip(content, library, i)?.let { 2 + (it.seconds * 4 / 60).roundToInt() } ?: 3
@@ -149,6 +149,7 @@ object Guide {
         Act.PHONEMES -> content.phonemes.any { "phonemes:${it.id}" == i.key }
         Act.POINT -> content.pointing.any { it.key == i.key }
         Act.DO -> content.routines.any { it.key == i.key }
+        Act.WHEN -> When.SETS.any { it.key == i.key }
         Act.PUT -> content.boards.any { it.key == i.key }
         Act.SI -> content.structuredInput.any { "si:${it.id}" == i.key }
         Act.REAL -> i.key == "sayings" || content.real.forms.any { "form:${it.id}" == i.key } || content.real.talk.any { "keep:${it.id}" == i.key } || content.real.acts.any { "act:${it.id}" == i.key }
@@ -222,7 +223,7 @@ object Guide {
                 "clip" -> Act.HEAR; "round" -> Act.VOICES; "story" -> Act.STORY; "book" -> Act.BOOK
                 "talk" -> Act.CONVERSE; "topic" -> Act.SPEAK
                 "tell-prompt" -> Act.TELL; "life" -> Act.LIFE
-                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES; "si" -> Act.SI; PointPack.KIND -> Act.POINT; Routine.KIND -> Act.DO; Board.KIND -> Act.PUT; YesNo.KEY -> Act.YESNO; Refresh.KEY -> Act.REFRESH
+                "watch" -> Act.WATCH; "together" -> Act.TOGETHER; "chai", "make" -> Act.MAKE; "strip" -> Act.STRIP; "phonemes" -> Act.PHONEMES; "si" -> Act.SI; PointPack.KIND -> Act.POINT; Routine.KIND -> Act.DO; Board.KIND -> Act.PUT; When.KIND -> Act.WHEN; YesNo.KEY -> Act.YESNO; Refresh.KEY -> Act.REFRESH
                 "form", "keep", "act", "say", "sayings" -> Act.REAL; "track" -> Act.TRACK
                 "show" -> Act.SHOW; "shelf" -> Act.SHELF; "flow", "listened" -> Act.LISTEN
                 "deva", "script" -> Act.READ; else -> null
@@ -336,6 +337,9 @@ object Guide {
             if (listenPhase in 1..2 && (if (listenPhase == 1) PointPack.done(content.pointing, store).size >= 2 else content.boards.any { it.key !in past })) {
                 Board.next(content.boards, store, today, ::cool)?.let { add(weigh(Item(Act.PUT, it.key), if (listenPhase == 1) 3.8f else 1.5f)) }
             }
+
+            // Days, the clock and the weather, once the first packs have gone well.
+            if (content.numbers.isNotEmpty() && (listenPhase == 2 || listenPhase == 1 && PointPack.done(content.pointing, store).size >= 4)) When.next(store, today, ::cool)?.let { add(weigh(Item(Act.WHEN, it.key), if (listenPhase == 1) 3.5f else 1.7f)) }
 
             // True or false, about pictures they've met.
             if (listenPhase == 1 && !cool(YesNo.KEY) && YesNo.due(content, store, today)) add(weigh(Item(Act.YESNO, YesNo.KEY), 3.6f))
