@@ -47,6 +47,8 @@ After a book, the learner can open it and hear how it tells the story. The stori
 
 After each step of pointing, doing or naming, the helper taps **knew it** or **not yet**. Meeting a word, talking about a picture and telling a story have only **Next**. Each word marked not yet gets one repeat at the end, of the step where it was first missed. Only the first try counts towards what the learner knows.
 
+Words always come inside short whole sentences, and those change. There are four ways to ask for a picture, to ask what it is and to give a command, and two ways to name a picture. A word uses two of the four in one session and the other two in the next, and whatever comes back after **not yet** comes back in other words. The app counts the sessions for this (`Store.helped`), so on the web it works too.
+
 ## Tips for the helper
 
 One at a time, each time the kind of step changes:

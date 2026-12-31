@@ -6,12 +6,13 @@ import kotlin.random.Random
  * In a story: to say what happens in one picture, to tell it all from the pictures, and to tell it again without them. Only when [checked] does the helper say whether they knew it. */
 enum class Doing(val checked: Boolean = false) { MEET, POINT(true), DO(true), NAME(true), TALK, SEE, TELL, RECALL }
 
-/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at, and [pages] the pictures of a story. */
-data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList(), val pages: List<String> = emptyList())
+/** One thing to do with somebody beside you: what the [helper] reads and hears, what the [learner] is told, the [word] it rests on, and the drawing it is about, or null for a command. [among] are the drawings to point at, and [pages] the pictures of a story.
+ * [said] is the whole sentence the word comes in, and [again] the same step in other words, for when it comes back. */
+data class TogetherStep(val id: String, val part: Doing, val helper: Line, val learner: Line, val word: Line, val picture: String? = null, val among: List<String> = emptyList(), val pages: List<String> = emptyList(), val said: Line = word, val again: TogetherStep? = null)
 
 /**
  * A session for a learner and a helper who share one phone, as set out in docs/practise-with-someone.md. The helper taps whether the learner knew each step;
- * one they didn't comes back once, at the end. Nothing is kept about the helper.
+ * one they didn't comes back once, at the end, in other words. Nothing is kept about the helper.
  * The helper may know no English, and the learner none of the language: all the helper needs is in Hindi and Urdu, and a learner who knows nothing yet meets each word before it is asked for.
  */
 data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "") {
@@ -27,7 +28,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
         if (!s.part.checked) return copy(queue = queue.drop(1), done = done + 1)
         // Only the first try says whether the word is known.
         val again = s.word in notYet
-        return copy(queue = queue.drop(1) + if (!known && !again) listOf(s) else emptyList(),
+        return copy(queue = queue.drop(1) + if (!known && !again) listOf(s.again ?: s) else emptyList(),
             knew = if (known && !again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1)
     }
 
@@ -82,7 +83,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "come" to (Line("آنا", "आना", "aana", "to come") to line("ذرا پاس آئیے", "ज़रा पास आइए", "zara paas aaiye", "Come a little closer")),
             "go" to (Line("جانا", "जाना", "jaana", "to go") to line("اٹھیے اور دروازے کے پاس جائیے", "उठिए और दरवाज़े के पास जाइए", "uthiye aur darwaaze ke paas jaaiye", "Stand up and go near the door")),
             "take" to (Line("لینا", "लेना", "lena", "to take") to line("یہ چیز لیجیے", "यह चीज़ लीजिए", "yeh cheez leejiye", "Take this")),
-            "keep" to (Line("رکھنا", "रखना", "rakhna", "to put down") to line("اب اسے نیچے رکھیے", "अब इसे नीचे रखिए", "ab ise neeche rakhiye", "Now put it down")),
+            "keep" to (Line("رکھنا", "रखना", "rakhna", "to put down") to line("اسے نیچے رکھیے", "इसे नीचे रखिए", "ise neeche rakhiye", "Put it down")),
             "drink" to (Line("پینا", "पीना", "peena", "to drink") to line("پانی پینے کا اشارہ کیجیے", "पानी पीने का इशारा कीजिए", "paani peene ka ishaara keejiye", "Pretend to drink water")),
             "eat" to (Line("کھانا", "खाना", "khaana", "to eat") to line("کھانا کھانے کا اشارہ کیجیے", "खाना खाने का इशारा कीजिए", "khaana khaane ka ishaara keejiye", "Pretend to eat food")),
             "write" to (Line("لکھنا", "लिखना", "likhna", "to write") to line("ہوا میں اپنا نام لکھیے", "हवा में अपना नाम लिखिए", "hawa mein apna naam likhiye", "Write your name in the air")),
@@ -112,23 +113,50 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
             "salaam" to Line("ہیلو! آپ کیسے ہیں؟", "हैलो! आप कैसे हैं?", "hello! aap kaise hain?", "Hello! How are you?") to line("میں ٹھیک ہوں", "मैं ठीक हूँ", "main theek hoon", "I'm fine"),
             "naam" to Line("آپ کا نام کیا ہے؟", "आपका नाम क्या है?", "aap ka naam kya hai?", "What is your name?") to line("میرا نام … ہے", "मेरा नाम … है", "mera naam … hai", "My name is …"))
 
-        private fun meet(id: String, w: Line) = TogetherStep("meet:$id", Doing.MEET,
-            Line("تصویر پر انگلی رکھیے اور کہیے: «${w.ur}»۔ دو تین بار کہیے۔", "तस्वीर पर उँगली रखिए और कहिए: “${w.hi}”। दो-तीन बार कहिए।", "tasveer par ungli rakhiye aur kahiye: \"${w.ro}\". do teen baar kahiye.", "Point at the picture and say: \"${w.en}\". Say it two or three times."),
-            Line("سنیے۔ چاہیں تو ساتھ بولیے۔", "सुनिए। चाहें तो साथ बोलिए।", "suniye. chaahen to saath boliye.", "Just listen. Say it along if you like."), w, id)
+        private fun meet(id: String, turn: Int): TogetherStep { val i = item(id); val a = i.name(turn); val b = i.name(turn + 1)
+            return TogetherStep("meet:$id", Doing.MEET,
+                Line("تصویر پر انگلی رکھیے اور کہیے: «${a.ur}» پھر: «${b.ur}» دو تین بار کہیے۔", "तस्वीर पर उँगली रखिए और कहिए: “${a.hi}” फिर: “${b.hi}” दो-तीन बार कहिए।", "tasveer par ungli rakhiye aur kahiye: \"${a.ro}\" phir: \"${b.ro}\" do teen baar kahiye.", "Point at the picture and say: \"${a.en}\" Then: \"${b.en}\" Say it two or three times."),
+                Line("سنیے۔ چاہیں تو ساتھ بولیے۔", "सुनिए। चाहें तो साथ बोलिए।", "suniye. chaahen to saath boliye.", "Just listen. Say it along if you like."), i.line, id, said = a) }
         private fun hello(id: String, l: Line, answer: Line) = TogetherStep("talk:$id", Doing.TALK,
             Line("پوچھیے: «${l.ur}» وہ جواب دیں گے: «${answer.ur}»۔ پھر وہ آپ سے یہی پوچھیں۔", "पूछिए: “${l.hi}” वे जवाब देंगे: “${answer.hi}”। फिर वे आपसे यही पूछें।", "poochhiye: \"${l.ro}\" vo jawaab denge: \"${answer.ro}\". phir vo aap se yahi poochhen.", "Ask: \"${l.en}\" They will answer: \"${answer.en}\" Then they ask you the same."),
             Line("جواب دیجیے، پھر یہی سوال پوچھیے۔", "जवाब दीजिए, फिर यही सवाल पूछिए।", "jawaab deejiye, phir yahi sawaal poochhiye.", "Answer with the words below. Then ask the same question back."), answer)
 
-        private fun point(id: String, w: Line, luck: Random, from: List<String> = THINGS.map { it.first }) = TogetherStep("point:$id", Doing.POINT,
-            Line("کہیے: «${w.ur} دکھائیے۔» پھر انتظار کیجیے۔", "कहिए: “${w.hi} दिखाइए।” फिर इंतज़ार कीजिए।", "kahiye: \"${w.ro} dikhaaiye.\" phir intezaar keejiye.", "Say: \"Show me ${w.en}.\" Then wait."),
-            Line("سنیے اور تصویر پر انگلی رکھیے۔ بولنا ضروری نہیں۔", "सुनिए और तस्वीर पर उँगली रखिए। बोलना ज़रूरी नहीं।", "suniye aur tasveer par ungli rakhiye. bolna zaroori nahin.", "Listen, then tap the picture. You needn't speak."),
-            w, id, (from.filter { it != id }.shuffled(luck).take(3) + id).shuffled(luck))
-        private fun command(id: String, w: Line, l: Line) = TogetherStep("do:$id", Doing.DO,
-            Line("کہیے: «${l.ur}۔» ضرورت ہو تو خود کر کے دکھائیے۔", "कहिए: “${l.hi}।” ज़रूरत हो तो ख़ुद करके दिखाइए।", "kahiye: \"${l.ro}.\" zaroorat ho to khud kar ke dikhaaiye.", "Say: \"${l.en}.\" Show it yourself if you need to."),
-            Line("سنیے اور ویسا ہی کیجیے۔ بولنا ضروری نہیں۔", "सुनिए और वैसा ही कीजिए। बोलना ज़रूरी नहीं।", "suniye aur vaisa hi keejiye. bolna zaroori nahin.", "Listen and do it. You needn't speak."), w)
-        private fun name(id: String, w: Line) = TogetherStep("name:$id", Doing.NAME,
-            Line("تصویر دکھا کر پوچھیے: «یہ کیا ہے؟» جواب: ${w.ur}۔", "तस्वीर दिखाकर पूछिए: “यह क्या है?” जवाब: ${w.hi}।", "tasveer dikha kar poochhiye: \"yeh kya hai?\" jawaab: ${w.ro}.", "Show the picture and ask: \"What is this?\" The answer: ${w.en}."),
-            Line("بتائیے کہ یہ کیا ہے۔", "बताइए कि यह क्या है।", "bataaiye ke yeh kya hai.", "Say what this is."), w, id)
+        /** Those of [THINGS] that speakers use the plural for, as pointing.txt has it. */
+        private val MANY = setOf("friends", "rice")
+        private fun item(id: String) = PointItem(id, THINGS.first { it.first == id }.second, id in MANY)
+        /** Which wording each of [ids] gets, and the one for when it comes back. No two in a row are alike.
+         * There are four, and a word has two of them in one session and the other two in the next: [turn] goes up by one each time. */
+        private fun ways(ids: List<String>, all: List<String>, turn: Int): List<Pair<Int, Int>> = ids.fold(emptyList()) { l, id ->
+            val a = (2 * turn + all.indexOf(id)).mod(PointItem.WAYS); val b = (a + 1) % PointItem.WAYS
+            l + if (l.lastOrNull()?.first == a) b to a else a to b }
+        /** [step] in the first of two wordings, with the second kept for when it comes back. */
+        private fun worded(ways: Pair<Int, Int>, step: (Int) -> TogetherStep) = step(ways.first).copy(again = step(ways.second))
+
+        private fun point(id: String, way: Int, among: List<String>): TogetherStep { val i = item(id); val q = i.ask(way)
+            return TogetherStep("point:$id", Doing.POINT,
+                Line("کہیے: «${q.ur}» پھر انتظار کیجیے۔", "कहिए: “${q.hi}” फिर इंतज़ार कीजिए।", "kahiye: \"${q.ro}\" phir intezaar keejiye.", "Say: \"${q.en}\" Then wait."),
+                Line("سنیے اور تصویر پر انگلی رکھیے۔ بولنا ضروری نہیں۔", "सुनिए और तस्वीर पर उँगली रखिए। बोलना ज़रूरी नहीं।", "suniye aur tasveer par ungli rakhiye. bolna zaroori nahin.", "Listen, then tap the picture. You needn't speak."),
+                i.line, id, among, said = q) }
+        private fun points(ids: List<String>, turn: Int, luck: Random, from: List<String> = THINGS.map { it.first }) = ids.zip(ways(ids, THINGS.map { it.first }, turn)) { id, w ->
+            val among = (from.filter { it != id }.shuffled(luck).take(3) + id).shuffled(luck); worded(w) { point(id, it, among) } }
+        /** "Stand up", "Now stand up". */
+        private fun told(l: Line, way: Int): Line { val en = l.en.replaceFirstChar { it.lowercase() }
+            return when (way) {
+                0 -> Line("${l.ur}۔", "${l.hi}।", "${l.ro}.", "${l.en}.")
+                1 -> Line("اچھا، ${l.ur}۔", "अच्छा, ${l.hi}।", "achchha, ${l.ro}.", "Okay, $en.")
+                2 -> Line("اب ${l.ur}۔", "अब ${l.hi}।", "ab ${l.ro}.", "Now $en.")
+                else -> Line("اچھا، اب ${l.ur}۔", "अच्छा, अब ${l.hi}।", "achchha, ab ${l.ro}.", "Okay, now $en.")
+            } }
+        private fun command(id: String, w: Line, line: Line, way: Int): TogetherStep { val l = told(line, way)
+            return TogetherStep("do:$id", Doing.DO,
+                Line("کہیے: «${l.ur}» ضرورت ہو تو خود کر کے دکھائیے۔", "कहिए: “${l.hi}” ज़रूरत हो तो ख़ुद करके दिखाइए।", "kahiye: \"${l.ro}\" zaroorat ho to khud kar ke dikhaaiye.", "Say: \"${l.en}\" Show it yourself if you need to."),
+                Line("سنیے اور ویسا ہی کیجیے۔ بولنا ضروری نہیں۔", "सुनिए और वैसा ही कीजिए। बोलना ज़रूरी नहीं।", "suniye aur vaisa hi keejiye. bolna zaroori nahin.", "Listen and do it. You needn't speak."), w, said = l) }
+        private fun commands(does: List<Pair<String, Pair<Line, Line>>>, turn: Int) = does.zip(ways(does.map { it.first }, COMMANDS.map { it.first }, turn)) { (id, c), w -> worded(w) { command(id, c.first, c.second, it) } }
+        private fun name(id: String, way: Int): TogetherStep { val i = item(id); val q = i.what(way, who = id == "friends"); val a = i.name()
+            return TogetherStep("name:$id", Doing.NAME,
+                Line("تصویر دکھا کر پوچھیے: «${q.ur}» جواب: «${a.ur}» ایک لفظ بھی کافی ہے۔", "तस्वीर दिखाकर पूछिए: “${q.hi}” जवाब: “${a.hi}” एक शब्द भी काफ़ी है।", "tasveer dikha kar poochhiye: \"${q.ro}\" jawaab: \"${a.ro}\" ek lafz bhi kaafi hai.", "Show the picture and ask: \"${q.en}\" The answer: \"${a.en}\" One word is enough."),
+                Line("بتائیے کہ یہ کیا ہے۔", "बताइए कि यह क्या है।", "bataaiye ke yeh kya hai.", "Say what this is."), i.line, id, said = a) }
+        private fun names(ids: List<String>, turn: Int) = ids.zip(ways(ids, THINGS.map { it.first }, turn)) { id, w -> worded(w) { name(id, it) } }
 
         /** The stories to make up from pictures, each with its pages: first our own ([Wordless]), then picture books whose pictures tell a story by themselves, the plainest first, with the pages that carry it. The book's own words stay out of the session: this story is the pair's. */
         val TALES = listOf("croc" to "02 03 04 05 06", "read" to "02 04 06 08 09", "tall" to "03 04 05 06 08 09 10", "fruit" to "02 03 04 06 11 12 13", "tom" to "02 04 05 08 11 12 13", "hippo" to "02 04 05 07 08 09").map { (id, p) -> id to p.split(" ") }
@@ -230,15 +258,16 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
 
         /** The session about what was [chosen]: pictures to point at, things to do, some of the same pictures to name, and a busy picture with two questions about it.
          * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting.
+         * [seed] also turns the wording: with a [seed] one higher, every sentence about a picture or a thing to do is another one.
          * When [listenOnly] is true, speaking steps (NAME, TALK) are left out. */
         fun plan(chosen: List<String>, seed: Int, none: Boolean = false, listenOnly: Boolean = false): Together {
-            val luck = Random(seed); val things = THINGS.filter { it.first in chosen.take(POINTS) }.sortedBy { chosen.indexOf(it.first) }; val does = chosen.drop(POINTS).map { id -> COMMANDS.first { it.first == id } }
-            if (none) { val four = things.take(4); val ids = four.map { it.first }
-                val input = four.map { (id, w) -> meet(id, w) } + four.shuffled(luck).map { (id, w) -> point(id, w, luck, ids) } + does.take(3).map { (id, c) -> command(id, c.first, c.second) }
-                val output = if (listenOnly) emptyList() else four.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }
+            val luck = Random(seed); val things = chosen.take(POINTS).filter { id -> THINGS.any { it.first == id } }; val does = chosen.drop(POINTS).map { id -> COMMANDS.first { it.first == id } }
+            if (none) { val four = things.take(4)
+                val input = four.map { meet(it, seed) } + points(four.shuffled(luck), seed, luck, four) + commands(does.take(3), seed)
+                val output = if (listenOnly) emptyList() else names(four.shuffled(luck).take(NAMES), seed) + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }
                 return Together(input + output) }
-            val input = things.map { (id, w) -> point(id, w, luck) } + does.map { (id, c) -> command(id, c.first, c.second) }
-            val output = if (listenOnly) emptyList() else things.shuffled(luck).take(NAMES).map { (id, w) -> name(id, w) } + Busy.taste(Busy.PICTURES.random(luck), luck)
+            val input = points(things, seed, luck) + commands(does, seed)
+            val output = if (listenOnly) emptyList() else names(things.shuffled(luck).take(NAMES), seed) + Busy.taste(Busy.PICTURES.random(luck), luck)
             return Together(input + output)
         }
     }

@@ -55,11 +55,11 @@ The helper watches a wordless film and says what is happening. The learner can't
 The helper plays the learner and the learner plays the shopkeeper. So the learner hears first what they could say. Then they swap.
 - Must: at least twelve situations in two parts, helper first.
 - Must: both rounds can be recorded and cleared up.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-10
-- Have: app/src/main/assets/languages/ur/dialogues.txt, agent
-- Gap: Works with written dialogues and with an AI partner; no open version for two people.
+- Have: core/src/commonMain/kotlin/app/guftagu/Swaps.kt, ui/src/commonMain/kotlin/app/guftagu/SwapScreen.kt, app/src/main/assets/languages/ur/role_plays.txt, core/src/commonTest/kotlin/app/guftagu/SwapsTest.kt#theHelperPlaysTheLearnerFirst, ui/src/jvmTest/kotlin/app/guftagu/SwapScreensTest.kt#bothRoundsAreRecordedAndClearedUp, app/src/main/assets/languages/ur/dialogues.txt, agent
+- Check: role_plays >= 12
 - Audit: role_plays_3a
 - Source: Phase 3 guide, role-plays
 
