@@ -91,7 +91,7 @@ mkdirSync(join(OUT, SCENES)); for (const f of sceneFiles) copyFileSync(join(ASSE
 
 // ---- Styles, fonts and scripts.
 let css = src('app.css')
-for (const f of ['mukta-latin', 'mukta-bold-latin', 'mukta-deva', 'mukta-bold-deva', 'nastaliq']) css = css.replace(`{${f}}`, put(f, 'woff2', readFileSync(join(HERE, `fonts/${f}.woff2`))))
+for (const f of ['mukta-latin', 'mukta-bold-latin', 'mukta-deva', 'mukta-bold-deva', 'nastaliq', 'nastaliq-hello']) css = css.replace(`{${f}}`, put(f, 'woff2', readFileSync(join(HERE, `fonts/${f}.woff2`))))
 put('css', 'css', (await build({ stdin: { contents: css, loader: 'css' }, minify: true, write: false })).outputFiles[0].contents, 'app')
 const hindiWord = new Map(asset('hindi.txt').split('\n').filter(l => l.includes('|') && l[0] !== '#').map(l => { const [en, hi] = l.split('|').map(x => x.trim()); return [en, hi] }))
 const word = new Map(asset('urdu.txt').split('\n').filter(l => l.includes('|') && l[0] !== '#').map(l => { const [en, ur, hi] = l.split('|').map(x => x.trim()); return [en, [ur, hindiWord.get(en) ?? hi]] }))

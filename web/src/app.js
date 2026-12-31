@@ -162,7 +162,7 @@ const list = rows => h('ul', { class: 'list' }, rows.map(r => row(r)))
 function welcome(step = 0) {
   const turn = at => { if (web) web.reads(first.hi, first.ur, first.app !== 'en'); tongues().catch(() => {}); welcome(at) }, say = a => { Object.assign(first, { app: a, hi: a === 'hi', ur: a === 'ur' }); turn(0) }
   const mark = h('p', { class: 'mark', 'aria-hidden': 'true' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
-  if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
+  if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row tongues', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
     mark, h('p', {}, tr('Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account.')), cant(), h('h1', { tabindex: -1 }, tr('How well do you speak now?')),
     LEVELS.map(([name, sub], i) => h('button', { type: 'button', class: 'pick', onclick: () => { first.level = i + 1; welcome(1); scrollTo(0, 0); focus() } }, tr(name), h('span', {}, tr(sub)))))
   else {

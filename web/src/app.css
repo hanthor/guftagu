@@ -3,6 +3,7 @@
 @font-face { font-family: Mukta; src: url("{mukta-bold-latin}") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0-8FF, U+2000-20FF, U+2190-27FF; }
 @font-face { font-family: Mukta; src: url("{mukta-deva}") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+900-97F, U+200C-200D, U+25CC; }
 @font-face { font-family: Mukta; src: url("{mukta-bold-deva}") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+900-97F, U+200C-200D, U+25CC; }
+@font-face { font-family: Hello; src: url("{nastaliq-hello}") format("woff2"); font-display: swap; }
 @font-face { font-family: Nastaliq; src: url("{nastaliq}") format("woff2"); font-display: swap; }
 :root { color-scheme: light dark;
   --primary: #1f3a4d; --on-primary: #fff; --primary-soft: #dce7ed; --on-primary-soft: #14293a; --second: #2f6b5e; --second-soft: #d9eae4; --on-second-soft: #123b32;
@@ -20,6 +21,8 @@ h1:focus { outline: none; }
 a { color: var(--primary); }
 :lang(hi), :lang(en) { font-family: Mukta, "Noto Sans Devanagari", system-ui, sans-serif; }
 :lang(ur) { font-family: Nastaliq, "Noto Nastaliq Urdu", Mukta, serif; line-height: 2.15; }
+/* These hold only the words that are in the small font (fonts.py), which spares everyone else the whole one on a first visit. */
+:is(.mark, .tongues) [lang=ur], .try[lang=ur] { font-family: Hello, Nastaliq, "Noto Nastaliq Urdu", serif; }
 /* What stands in Urdu script in the app itself is set smaller, because the letters are tall and slope. */
 html:lang(ur) body { font-size: 1rem; line-height: 2.1; } html:lang(ur) h1 { font-size: 1.35rem; line-height: 2; } html:lang(ur) h2, html:lang(ur) h3 { line-height: 2; }
 #app { container-type: inline-size; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; } #app > main { flex: 1; width: 100%; }
