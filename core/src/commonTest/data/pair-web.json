@@ -1,0 +1,10 @@
+{
+  "uri": "guftagu://pair/v1?t=endpointabc&n=%E0%A4%A8%E0%A4%BE%E0%A4%A8%E0%A5%80&r=nurturer&s=hi&c=0a1b",
+  "ack": { "type": "HELLO_ACK", "version": 1, "accepted": true, "role": "nurturer", "alias": "नानी", "script": "hi", "reason": "" },
+  "refused": { "type": "HELLO_ACK", "version": 1, "accepted": false, "role": "nurturer", "alias": "नानी", "script": "hi", "reason": "unauthorized" },
+  "offer": { "type": "STORY_OFFER", "id": "private_1_abcdef", "title": "चाय", "speaker": "नानी", "audioExt": "ogg", "bytes": 8060, "sha256": "aa", "seconds": 2.94, "script": "hi", "createdAt": 1798751716002 },
+  "story": { "id": "private_1_abcdef", "title": "चाय", "speaker": "नानी", "source": "nurturer", "audioFile": "", "audioExt": "ogg", "seconds": 2.94, "createdAt": 1798751716002, "script": "hi", "sent": true, "sha256": "aa", "segments": [{ "start": 0, "end": 2.94, "ur": "", "hi": "यह चाय है।", "ro": "", "beats": "" }], "linkedWords": [] },
+  "clip": { "type": "CLARIFICATION_CLIP", "storyId": "private_1_abcdef", "clarificationId": "wsw_1_abcdef", "word": "चाय", "startMs": 1, "endMs": 900, "audioExt": "ogg", "bytes": 8060, "sha256": "bb", "seconds": 2.94 },
+  "end": { "type": "SESSION_END", "sessionId": "sess_1", "reason": "done" },
+  "no": { "type": "STORY_ACCEPT", "id": "private_1_abcdef", "accepted": false, "reason": "browser" }
+}
