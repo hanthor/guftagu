@@ -293,10 +293,10 @@ private fun covered(env: Env, picture: String) = picture.endsWith(".jpg") || pic
 }
 
 /** The whole of a picture from the assets, in its own shape. A tall one is narrower, so that something is left of the screen. */
-@Composable fun Whole(env: Env, file: String, says: String? = null) {
+@Composable fun Whole(env: Env, file: String, says: String? = null, over: @Composable BoxScope.() -> Unit = {}) {
     val image by produceState<ImageBitmap?>(null, file) { value = withContext(slowly) { env.phone.image(file) } }
     val shape = image?.let { it.width.toFloat() / it.height } ?: 1f
-    Box(Modifier.fillMaxWidth(), Alignment.Center) { Box(Modifier.widthIn(max = if (shape < 1f) 230.dp else 480.dp).fillMaxWidth().aspectRatio(shape).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize()) } } }
+    Box(Modifier.fillMaxWidth(), Alignment.Center) { Box(Modifier.widthIn(max = if (shape < 1f) 230.dp else 480.dp).fillMaxWidth().aspectRatio(shape).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceContainerHighest)) { image?.let { Image(it, says, Modifier.matchParentSize()) }; over() } }
 }
 
 /** A drawing by its name, or what stands for an item such as "story:khat". It fills its place, and says nothing to a screen reader: the title beside it does. */

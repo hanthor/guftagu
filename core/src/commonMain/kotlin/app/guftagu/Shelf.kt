@@ -22,7 +22,7 @@ object Shelf {
     const val WORD = "A new word"
 
     /** What finishing the recording [c] is kept under. */
-    fun key(c: Clip) = "clip:${c.id}"
+    fun key(c: Clip) = if (NewWords.mine(c.id)) NewWords.key(c.id) else "clip:${c.id}"
 
     /**
      * All that is on it, whatever phase it is from. [clips] are the recordings, the learner's private ones too, and [stories] those private ones with the words explained in them.
