@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/recordings', /^\/(sketches|studio)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/(all|recordings|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/(all|recordings|told|topics|life|asking|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -162,7 +162,7 @@ const list = rows => h('ul', { class: 'list' }, rows.map(r => row(r)))
 function welcome(step = 0) {
   const turn = at => { if (web) web.reads(first.hi, first.ur, first.app !== 'en'); tongues().catch(() => {}); welcome(at) }, say = a => { Object.assign(first, { app: a, hi: a === 'hi', ur: a === 'ur' }); turn(0) }
   const mark = h('p', { class: 'mark', 'aria-hidden': 'true' }, h('span', { lang: 'hi' }, 'गुफ़्तगू'), h('span', { lang: 'ur', dir: 'rtl' }, 'گفتگو'))
-  if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
+  if (step === 0) page({ title: 'Guftagu', heading: false }, h('div', { class: 'row tongues', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, chip('English', first.app === 'en', () => say('en'), 'en'), chip('हिन्दी', first.app === 'hi', () => say('hi'), 'hi'), chip('اردو', first.app === 'ur', () => say('ur'), 'ur')),
     mark, h('p', {}, tr('Hear real people talk in everyday Hindi and Urdu, and understand a little more each day. Free, with no account.')), cant(), h('h1', { tabindex: -1 }, tr('How well do you speak now?')),
     LEVELS.map(([name, sub], i) => h('button', { type: 'button', class: 'pick', onclick: () => { first.level = i + 1; welcome(1); scrollTo(0, 0); focus() } }, tr(name), h('span', {}, tr(sub)))))
   else {
@@ -193,7 +193,8 @@ function broken() { page({ title: 'Guftagu', heading: false }, h('h1', {}, tr("G
 const card = (to, title, sub, pic) => h('a', { class: 'card' + (pic ? ' pic' : ''), href: to }, pic && picture(pic), pic ? h('span', {}, h('b', {}, tr(title)), h('span', { class: 'quiet' }, tr(sub))) : [h('b', {}, tr(title)), h('span', { class: 'quiet' }, tr(sub))])
 /** What to use today's words in, a different one each day. */
 function use() {
-  const ways = [['/talks', k('Conversations'), k('You take one side'), 'talks'], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself'), 'voices'], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear'), 'calls'], ['/together', k('Practise with someone'), k('Share one screen with a helper'), 'friends']]
+  const due = web.mine.due(); if (due) return h('a', { class: 'card pic', href: `/tell?again=${due.id}` }, picture('speaking'), h('span', {}, h('b', {}, tr('Say it again')), h('span', { class: 'quiet' }, due.gist)))
+  const ways = [['/tell', k('Tell me about your day'), k('Talk for a minute or two, listen back, and get help from any AI assistant if you like.'), 'speaking'], ['/talks', k('Conversations'), k('You take one side'), 'talks'], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself'), 'voices'], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear'), 'calls'], ['/together', k('Practise with someone'), k('Share one screen with a helper'), 'friends']]
   return card(...ways[today() % ways.length])
 }
 function home() {
@@ -253,7 +254,8 @@ function practise() {
     room('/practise/together', k('Together'), 'friends', tr('With somebody beside you'))]))
 }
 const PARTS = {
-  speaking: [k('Speaking'), [['/say', k('Say what you know by ear'), k('Up to three tries at a word, beside a speaker')], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself')],
+  speaking: [k('Speaking'), [['/say', k('Say what you know by ear'), k('Up to three tries at a word, beside a speaker')], ['/tell', k('Tell me about your day'), k('Talk for a minute or two, listen back, and get help from any AI assistant if you like.')], ['/topics', k('Things to talk about'), k('A question, and your own answer')],
+    ['/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')], ['/life', k('Three stories from your life'), k('Tell each one now, and again every three months')], ['/speaking', k('One question, several voices'), k('Hear people answer, then record yourself')],
     ['/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')],
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
@@ -276,6 +278,7 @@ async function recordings() {
   page({ title: tr('Recordings and stories'), back: '/' }, quiet('Saved on this browser only. Never uploaded.'),
     card('/studio', k('Record or bring in a story'), k('Speak into the microphone, or choose a sound file')),
     card('/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')),
+    card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')), web.mine.tellings().length > 0 && card('/told', k('Recordings of you'), k('What you told, to hear again')),
     box,
     h('section', { class: 'panel' }, h('h3', {}, tr('From phone to phone')), quiet("In the Android app, someone who speaks the language can pair their phone with yours and send you stories. This page can't do that yet."), out(tr('Get the Android app'), RELEASES)))
   try {
@@ -584,6 +587,14 @@ function recorder(signal) {
   sound.watch(p => { if (p.state === 'loading' || p.state === 'playing') { stop(); box.querySelector('audio')?.pause() } }, signal)
   signal.addEventListener('abort', () => { stop(); if (url) URL.revokeObjectURL(url) })
   draw(); return box
+}
+
+/** The learner's own talking and other people's stories (own.js), fetched once someone opens a page of them. */
+let ownPages = null
+async function mine(name) {
+  const at = location.href
+  try { ownPages ??= (await import(A.own)).default({ tr, k, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, said, hush, sound, voice, today, web: () => web, signal: () => coming.signal, leave: f => { leave = f }, studio: () => import(A.studio) }); await voice.ready() } catch { return at === location.href && page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), () => mine(name), 'main')) }
+  if (at === location.href) return ownPages[name]()
 }
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
@@ -2224,6 +2235,9 @@ async function studioPage() {
     h('h2', {}, tr('Saved on this device only')),
     listBox)
   await drawStories()
+  // Coming from the steps of somebody's story, to keep the new words in it.
+  const wanted = new URLSearchParams(location.search).get('story'), found = wanted && listBox.querySelector(`[data-story-id="${CSS.escape(wanted)}"]`)
+  if (found) { found.querySelector('details').open = true; setTimeout(() => found.scrollIntoView()) }
 }
 
 // ---- Local-only sketch-anchored personal life stories (IndexedDB, zero network uploads).
@@ -2638,6 +2652,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
+  else if (['/tell', '/told', '/topics', '/life', '/asking'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/partner') return partner()

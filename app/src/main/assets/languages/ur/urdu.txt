@@ -4514,3 +4514,19 @@ Nine numbers, each a word of its own | نو نمبر، ہر ایک کا اپنا
 71 to 79 | 71 سے 79 تک | 71 से 79 तक
 81 to 89 | 81 سے 89 تک | 81 से 89 तक
 91 to 99 | 91 سے 99 تک | 91 से 99 तक
+Listen for what came more easily this time. | سنیے کہ اس بار کیا زیادہ آسانی سے آیا۔ | सुनिए कि इस बार क्या ज़्यादा आसानी से आया।
+Place in the recording | ریکارڈنگ میں جگہ | रिकॉर्डिंग में जगह
+The marks and notes go. The recordings stay in the private recording studio. | نشان اور نوٹ مٹ جائیں گے۔ ریکارڈنگ نجی ریکارڈنگ اسٹوڈیو میں رہے گی۔ | निशान और नोट मिट जाएँगे। रिकॉर्डिंग निजी रिकॉर्डिंग स्टूडियो में रहेगी।
+The recording stays in this browser until you delete it. | ریکارڈنگ اسی براؤزر میں رہے گی، جب تک آپ اسے نہ مٹائیں۔ | रिकॉर्डिंग इसी ब्राउज़र में रहेगी, जब तक आप उसे न मिटाएँ।
+The recordings stay in this browser until you delete them. If you change browsers or clear this one, they don't come along. | ریکارڈنگ اسی براؤزر میں رہتی ہیں جب تک آپ نہ مٹائیں۔ براؤزر بدلیں گے یا اس کا ڈیٹا مٹائیں گے تو یہ ساتھ نہیں آئیں گی۔ | रिकॉर्डिंग इसी ब्राउज़र में रहती हैं जब तक आप न मिटाएँ। ब्राउज़र बदलेंगे या इसका डेटा मिटाएँगे तो ये साथ नहीं आएँगी।
+These stay in this page only, and go when you leave. | یہ صرف اسی صفحے میں رہتی ہیں، اور صفحہ چھوڑتے ہی مٹ جاتی ہیں۔ | ये सिर्फ़ इसी पन्ने में रहती हैं, और पन्ना छोड़ते ही मिट जाती हैं।
+They stay in this browser until you delete them, and a backup of your progress doesn't hold them. | یہ اسی براؤزر میں رہتی ہیں جب تک آپ نہ مٹائیں، اور آپ کی پیش رفت کے بیک اپ میں نہیں جاتیں۔ | ये इसी ब्राउज़र में रहती हैं जब तक आप न मिटाएँ, और आपकी तरक़्क़ी के बैकअप में नहीं जातीं।
+This browser couldn't keep the recording. Private windows don't, and there may be no room left. | یہ براؤزر ریکارڈنگ نہیں رکھ پایا۔ پرائیویٹ ونڈو میں ایسا نہیں ہوتا، یا شاید جگہ نہیں بچی۔ | यह ब्राउज़र रिकॉर्डिंग नहीं रख पाया। प्राइवेट विंडो में ऐसा नहीं होता, या शायद जगह नहीं बची।
+This recording didn't play. | یہ ریکارڈنگ نہیں چلی۔ | यह रिकॉर्डिंग नहीं चली।
+This recording isn't in this browser. | یہ ریکارڈنگ اس براؤزر میں نہیں ہے۔ | यह रिकॉर्डिंग इस ब्राउज़र में नहीं है।
+This stays with your progress in this browser and in your backups. Leave out names and anything private. | یہ آپ کی باقی مشق کے ساتھ اسی براؤزر میں اور بیک اپ میں رہتا ہے۔ نام اور نجی باتیں مت لکھیے۔ | यह आपकी बाक़ी मश्क़ के साथ इसी ब्राउज़र में और बैकअप में रहता है। नाम और निजी बातें मत लिखिए।
+What you wrote down here goes for good. | جو آپ نے یہاں لکھا ہے، وہ ہمیشہ کے لیے مٹ جائے گا۔ | जो आपने यहाँ लिखा है, वह हमेशा के लिए मिट जाएगा।
+Who is telling it? This stays in this browser. | کون سنا رہا ہے؟ یہ نام اسی براؤزر میں رہتا ہے۔ | कौन सुना रहा है? यह नाम इसी ब्राउज़र में रहता है।
+You told it three times | آپ نے تین بار سنا لیا | आपने तीन बार सुना लिया
+Tell each one now, and again every three months | ہر ایک ابھی سنائیے، اور پھر ہر تین مہینے بعد | हर एक अभी सुनाइए, और फिर हर तीन महीने बाद
+What you told, to hear again | جو آپ نے سنایا، پھر سے سننے کے لیے | जो आपने सुनाया, फिर से सुनने के लिए
