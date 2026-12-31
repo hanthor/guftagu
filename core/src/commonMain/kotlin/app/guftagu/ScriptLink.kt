@@ -330,5 +330,13 @@ object ScriptLink {
         return seen.values.sortedWith(compareByDescending<LinkedWord> { it.isNew }.thenByDescending { it.rank })
     }
 
+    /** [story] with its other script, its roman and its words filled in, when it came from somewhere that can't do that: the web version sends only what was typed. */
+    fun complete(story: PrivateStory, dict: Dictionary?, common: Map<String, Int>, knownThreshold: Int): PrivateStory {
+        fun half(s: StoryDraftSegment) = s.beats.isEmpty() && s.ro.isBlank() && s.ur.isBlank() != s.hi.isBlank()
+        if (story.linkedWords.isNotEmpty() || story.segments.none(::half)) return story
+        val segments = story.segments.map { if (half(it)) buildSegment(it.start, it.end, it.hi.ifBlank { it.ur }, if (it.hi.isBlank()) "ur" else "hi", dict = dict) else it }
+        return story.copy(segments = segments, linkedWords = analyze(segments, dict, common, knownThreshold))
+    }
+
     private fun hiToTokFallback(urTok: String, dict: Dictionary?): String = urWordToHi(urTok, dict)
 }

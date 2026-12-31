@@ -11,3 +11,6 @@
   Cache-Control: public, max-age=3600
 /sw.js
   Cache-Control: no-cache
+/pair
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self' blob: data:; connect-src 'self' blob: https://guftagu-votes.trogdor30001.workers.dev https://dns.iroh.link https://use1-1.relay.n0.iroh.link wss://use1-1.relay.n0.iroh.link https://usw1-1.relay.n0.iroh.link wss://usw1-1.relay.n0.iroh.link https://euc1-1.relay.n0.iroh.link wss://euc1-1.relay.n0.iroh.link https://aps1-1.relay.n0.iroh.link wss://aps1-1.relay.n0.iroh.link; manifest-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
