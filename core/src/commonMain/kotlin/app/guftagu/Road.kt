@@ -122,6 +122,7 @@ object Road {
         // ---- Level 4
         RoadItem("P4-01", "Ask someone about their life", "Questions for a call to a friend or a relative", "friends", "asking", "/asking", 2, helper = true) { store.talks.size },
         RoadItem("P4-02", "What to ask more about", "Your plan for the weeks ahead, from what people told you", "other", AskMore.PAGE, "/askmore", 3, helper = true) { store.lives.values.sumOf { l -> l.more.count { it.story.isNotEmpty() } } },
+        RoadItem("P4-03", "Talk about the recording", "Talk about it, and record the talk", "talks", RECORDED, "/recordings", 0, helper = true),
         RoadItem("P4-04", "A day in someone's work", GUIDES, "city", "interviews", "/interviews", 3, helper = true) { of("interview:work_") + of("interview:grand_workday") },
         RoadItem("P4-05", "Lists of life", GUIDES, "tale", "interviews", "/interviews", 1, helper = true) { of("interview:lists_") },
         RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },

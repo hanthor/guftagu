@@ -130,6 +130,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)
                     AskMore.PAGE -> AskMoreScreen(env, go)
                     AskMore.ONE -> AskLineScreen(env, arg, go)
+                    Discussions.PAGE -> DiscussScreen(env, arg, go)
+                    Discussions.ONE -> DiscussedScreen(env, arg, go)
                     "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
                     "acts" -> ActsScreen(env, go)
                     "act" -> PhrasesScreen(env, arg, act = true)

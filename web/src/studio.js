@@ -61,6 +61,8 @@ export async function saveStory(story) {
     apart: story.apart || null,
     // What it is of a picture story: a new word or a telling, of which sitting, and where in the pictures.
     about: story.about || null,
+    // Set when it is a talk about another recording: which one, and the stories told inside it.
+    talk: story.talk || null,
     // Where each step of it begins and ends, for hearing it a piece at a time.
     pieces: Array.isArray(story.pieces) ? story.pieces : [],
   }
