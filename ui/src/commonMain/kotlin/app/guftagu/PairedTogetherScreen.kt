@@ -197,6 +197,8 @@ private object LiveCopy {
         return
     }
 
+    if (!isNurturer) LaunchedEffect(session.together.met) { env.store.meet(session.together.met) }
+
     // ── Completed or ended state ────────────────────────────────────────────────────
     val step = session.step
     if (step == null || session.ended) {

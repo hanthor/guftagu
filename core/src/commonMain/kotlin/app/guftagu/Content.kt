@@ -196,10 +196,15 @@ class Content(read: (String) -> String) {
     fun prompts(text: String) { prompts = parsePrompts(text) }
 
     /** Lines picked by hand from the recordings, to practise with. */
-    val real = Real(taught("real.txt"))
+    var real = Real(taught("real.txt")); private set
+    /** Takes in real.txt later. The web version fetches it only once someone opens what is practised with it. */
+    fun real(text: String) { real = Real(text) }
 
-    /** Everyday procedural routines, to do, say and teach. Read when opened: the web version comes without them. */
-    val makes by lazy { Make.readAll(tryTaught("make.txt")) }
+    /** Everyday procedural routines, to do, say and teach. Read when opened. */
+    val makes: List<Make> get() = made ?: Make.readAll(tryTaught("make.txt")).also { made = it }
+    private var made: List<Make>? = null
+    /** Takes in make.txt later. The web version fetches it only once someone opens them. */
+    fun makes(text: String) { made = Make.readAll(text) }
     val make get() = makes.first()
     fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
     /** Four-panel wordless everyday situations for solo listening and sequencing. */
