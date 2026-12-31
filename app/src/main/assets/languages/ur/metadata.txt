@@ -223,6 +223,14 @@ point:desk | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone |
 point:road | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 point:outside | 1 | 1A | 0..4 | Shared | dirty_dozen | solo_input,nurturer_1phone | draft |
 
+# ---- Hear it and do it: routines of commands (6)
+do:body | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:head | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:book | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:room | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:then | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+do:dont | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
+
 # ---- Structured input sets (5)
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |

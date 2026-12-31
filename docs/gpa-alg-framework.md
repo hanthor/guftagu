@@ -63,12 +63,12 @@ Every Guftagu asset, interactive activity, prompt, or future pack sits on **four
 
 ## 3. Complete 28-archetype GPA × ALG activity registry
 
-IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py) **1:1**. Counts (`n=`) reflect primary non-double-counted assignments from the live audit run for `v1.35` (`built=17, partial=11, spec=0, missing=0`).
+IDs below match `ARCHETYPES` in [`tools/library/ramp_audit.py`](../tools/library/ramp_audit.py) **1:1**. Counts (`n=`) reflect primary non-double-counted assignments from the live audit run for `v1.35` (`built=18, partial=10, spec=0, missing=0`).
 
 | # | Sub-phase | Archetype ID | Target modes | Live `n` | Status | Built today | Top gap |
 | --- | --- | --- | --- | ---: | --- | --- | --- |
 | 1 | `1A` | `dirty_dozen` | `solo_input`, `nurturer_1phone`, `nurturer_2phone` | 55 | Partial | `Together.THINGS` (48 drawings + nouns), `pointing.txt` (7 packs, 44 items, two then one more), `PointScreen`, Web `/point` | Scale to 12 progressive packs (~360–450 items) |
-| 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 32 | Partial | `Together.COMMANDS` (32 commands incl. negative & two-step) | 4 solo audio-guided TPR routines, temporal/negative commands, next-day verb refresh |
+| 2 | `1A` | `tpr_listen_do` | `solo_input`, `nurturer_1phone` | 38 | **Built** | `commands.txt` (6 solo routines, 44 commands incl. *and then*, *before*, *after* & negative; the last day's come back first), `CommandScreen`, Web `/do`; `Together.COMMANDS` (32 commands) | Native check of the new lines |
 | 3 | `1A` | `visual_ci_input` | `solo_input` | 60 | Partial | `watch.txt` P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), `books.txt` (11 books) | 0 Hindi-voiced Phase 1 book audio tracks (`R0–R1`); add South-Asia-native mini-books |
 | 4 | `1B` | `power_tools_rescue` | `solo_active`, `nurturer_1phone` | 18 | **Built** | `Together.RESCUE` (16), `Together.HELLOS` (2) | — |
 | 5 | `1B` | `phonemic_acuity` | `solo_input`, `nurturer_1phone` | 6 | **Built** | `phonemes.txt` (6 contrast packs, 48 minimal pairs), `PhonemesScreen`, Web `/phonemes` | Optional *Spot That Sound* sentence tap & *Ear→Script* dictation |
@@ -129,7 +129,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 - **Phase 1 concrete domains (`Together.kt`):** `body_actions` (19), `food_drink` (15), `home_objects` (13), `spatial_numbers` (13), `weather_nature_health` (10), `transport_places` (9), `people_social` (3). Total: **48** drawings + **32** commands + **2** greetings + **16** rescue lines.
 - **Missing from `common.txt` (6,000 adult speech forms):** 5 unique Phase 1 words — دروازہ (`leaving`/`door`), پتنگ (`other`), تالی (`clap`), کان (`ear`), ہنسنا (`laugh`). Zero new `L03` spikes added by the 29 new `THINGS` and 18 new `COMMANDS`.
 - **Structural flooding (`real.txt` `# form`):** 8 sets plus 7 `# talk` repair sets and 6 `# say` proverbs; **8** `make.txt` procedural routines (`chai`, `nimbu`, `pack`, `morning`, `roti`, `table`, `sabzi`, `kitchen`).
-- **Metadata & plot previews (`metadata.txt`):** **258** entries; **47 / 47** stories & tales carry plot previews.
+- **Metadata & plot previews (`metadata.txt`):** **264** entries; **47 / 47** stories & tales carry plot previews.
 - **Pragmatic strips (`Together.STRIPS` + `strips.txt`):** 12 × 4-panel JPGs (48 files verified non-empty, 0 orphans) plus 12 solo listening/sequencing guides.
 - **13 thematic units (`course.txt`):** 4 units still have **0 checked clips** (`home`, `friends`, `language`, `farewell`); all 30 `shows.txt` entries are mapped to units.
 - **Offline Phase 1–2 book audio:** P1 = **2.55 min**, P2 = **7.00 min** (**9.55 min** combined — below the 15 min offline floor flagged by `L12`).
@@ -160,7 +160,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 | `L12_PHASE_CURVE_CLIFF` | `warn` | Flag `<3` `make.txt` routines, `0` P2 dialogues, `<15` min P1–2 offline book audio | 1 (`books.txt` 9.6 min) |
 | `L13_P1_NO_HOURS_OR_FLUENCY_PROMISE` | `error` | Scan `teacher*.txt` and `hindi.txt` for Rule P1 hour targets or fluency promises | 0 |
 | `L14_SCRIPT_ROMAN_SPLIT` | `error` | Catch mismatched formal Hindi Devanagari paired with Urdu Roman on the same line | 0 |
-| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`258` entries) |
+| `L15_METADATA_COVERAGE` | `error` | Verify `metadata.txt` covers all cataloged content items and story previews | 0 (`264` entries) |
 
 **Human-review GPA & CUTE checklist** *(for rules a script cannot check automatically)*:
 - **Art purity:** Zero embedded text or speech bubbles on wordless cards, boards, strips, and story frames.
@@ -178,7 +178,7 @@ Running `python3 tools/library/ramp_audit.py --full` audits the live repo across
 4. **Assign mode, archetype & `listenOnly` policy:** Pick primary mode(s) from the 6 modes, one exact ID from the 28 archetypes, and `full` / `adapted` / `output_only`.
 5. **Tag register (`0..4`), run `--fit` & `--lint --strict`:** Check `p90_rank`, unknown words, diglossia alerts, and register balance before merging.
 
-**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`258` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
+**Declarative metadata convention:** Existing repo text files stay backward-compatible without parser churn, and `metadata.txt` (`264` entries) provides unified phase, register, variety, and plot-preview metadata. Future languages pass `--lang <code>`.
 
 **Copy-pasteable CLI commands:**
 ```bash
@@ -210,11 +210,11 @@ python3 tools/library/ramp_audit.py --fit --kind book --visual --text "یہ ای
 
 **Completed across Waves 4–8 (autonomous app, web & content milestones):**
 - ✅ **Phase 1B–2A ear-first & pairing:** `phonemic_acuity` (PR #215), `photos_pronouns_si` (PR #216), `barrier_info_gap` via QR + Iroh & stateless Web `/partner` (PR #218), `power_tools_rescue` (16 rescue lines, PR #228).
-- ✅ **SLA upgrades & curriculum depth:** `Frames`, `Anchors`, `Track`, `Report` weekly lenses (PR #218), tap-any-word playback & 654 phrases (PR #221), `metadata.txt` (`258` entries, 47/47 previews, PR #214 / PR #228).
+- ✅ **SLA upgrades & curriculum depth:** `Frames`, `Anchors`, `Track`, `Report` weekly lenses (PR #218), tap-any-word playback & 654 phrases (PR #221), `metadata.txt` (`264` entries, 47/47 previews, PR #214 / PR #228).
 - ✅ **Phase 2B–3A workflows:** `clarifying_recording_2b` + Web `/studio` (PR #223), `personal_sketches_2c` + Web `/sketches` (PR #224), `procedural_routines` (8 `make.txt` routines, PR #228), `bridge_stories_3a` & `silent_cartoon_3a` (PR #220).
 - ✅ **Phase 3A–6 autonomy & real-world scaling:** `scripts_and_reminiscing_3a`, `walk_of_life_tours_4`, `observation_and_holes_4` (`12` `interviews.txt` guides), `phase6_sprints_media_lifestyle` (`Sprints.kt` + Web `/sprints`, PR #227), `+5` Pratham Books tales (`30`), `+14` YouTube CI videos (`64`, resolving `watch.txt` `L02`), `+6` real-world shows (`30`, PR #228).
 
 **Remaining operator / native-speaker audio & expansion items (not blockers to using the full framework):**
 1. **Offline audio & unit clips (`L02`, `L09`, `L12`):** Record Hindi-voiced Phase 1 mini-books (`R0–R1`) to raise offline P1–2 audio above 15 min, and record checked native clips for `home`, `friends`, `language`, `farewell`, and `R0–R1`/`R4` ends of `voices.txt`.
-2. **Long-term content expansion:** Scale `dirty_dozen` beyond 48 items, add 4 solo TPR routines & 12→36→57 `pragmatic_strips`, author `video-questions.txt` study guides, harvest Project Vaani voices, and native-review the 327 unchecked dictionary entries (`docs/dictionary-ours-review.tsv`) and `L07` stories/tales.
+2. **Long-term content expansion:** Scale `dirty_dozen` beyond 48 items, add 12→36→57 `pragmatic_strips`, author `video-questions.txt` study guides, harvest Project Vaani voices, and native-review the 327 unchecked dictionary entries (`docs/dictionary-ours-review.tsv`) and `L07` stories/tales.
 3. **Additional workflow polish:** Step 6 past-tense nurturer story recordings into `Personal recordings`, `Together` Stage 4 expansion queue, live reverse-then-normal role-play recording, and post-clip 5-lens cultural prompts.

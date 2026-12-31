@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips)/],
-  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed)$/], ['/practise/together', /^\/(together|partner)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/practise/speaking', /^\/(speaking|sketches|interviews|sprints|studio)$/], ['/practise/ear', /^\/(phonemes|si|point|pointed|do)$/], ['/practise/together', /^\/(together|partner)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -252,7 +252,7 @@ const PARTS = {
     ['/interviews', k('Interviews & walk-of-life tours'), k('Guided routines, memories, tours, and field listening')],
     ['/studio', k('Private recording studio'), k('Record or import local stories with word clips, kept only in this browser')],
     ['/sprints', k('Focus sprints & lifestyle'), k('Rate real-life domains and track two-stage sprints')]]],
-  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
+  ear: [k('By ear'), [['/point', k('First words, one at a time'), k('Two pictures to begin with. Another joins when you know them by ear.')], ['/do', k('Hear it and do it'), k('Stand, sit, open, close: a voice says it, and you do it.')], ['/phonemes', k('Train your ear'), k('Tell tricky Hindi and Urdu sounds apart by ear')],
     ['/si', k('Listen and point'), k('Hear a sentence and tap the matching picture before seeing the words')]]],
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')]]],
@@ -564,7 +564,7 @@ function recorder(signal) {
 
 // ---- Stories and conversations, read by the browser's voice, as the phone's does in the Android app.
 /** Has the longer stories here. They're only fetched once someone wants one. */
-let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
+let taking = null, shelving = null, stripping = null, earTraining = null, siLoading = null, pointLoading = null, routinesLoading = null, storiesLoading = null, bridgeLoading = null, silentLoading = null, lifePromptsLoading = null, interviewsLoading = null, roundsLoading = null, showsLoading = null, phrasesLoading = null, talksLoading = null, lessonsLoading = null
 const loadPhrases = () => web.hasPhrases() ? null : phrasesLoading ??= reading(A.phrases).then(t => web.loadPhrases(t)).finally(() => { phrasesLoading = null })
 const loadTalks = () => web.hasTalks() ? null : talksLoading ??= reading(A.dialogues).then(t => web.loadTalks(t)).finally(() => { talksLoading = null })
 const loadLessons = () => web.hasLessons() ? null : lessonsLoading ??= reading(A.lessons).then(t => { const [d, s] = t.split('\f'); web.loadLessons(d, s || '') }).finally(() => { lessonsLoading = null })
@@ -582,6 +582,7 @@ const shelf = () => web.hasBooks() ? null : shelving ??= reading(A.books).then(t
 const loadStrips = () => web.hasStrips() ? null : stripping ??= reading(A.strips).then(t => web.loadStrips(t)).finally(() => { stripping = null })
 const loadPhonemes = () => web.hasPhonemes() ? null : earTraining ??= reading(A.phonemes).then(t => web.loadPhonemes(t)).finally(() => { earTraining = null })
 const loadPointing = () => web.hasPointing() ? null : pointLoading ??= reading(A.pointing).then(t => web.loadPointing(t)).finally(() => { pointLoading = null })
+const loadRoutines = () => web.hasRoutines() ? null : routinesLoading ??= reading(A.commands).then(t => web.loadRoutines(t)).finally(() => { routinesLoading = null })
 const loadSi = () => web.hasSi() ? null : siLoading ??= reading(A.si).then(t => web.loadSi(t)).finally(() => { siLoading = null })
 const picture = (pic, kind) => (PICS[pic] || pic.endsWith('.jpg')) && h('img', { src: PICS[pic] || (kind === 'strip' ? STRIPS : BOOKS) + pic, alt: '', loading: 'lazy', onerror: e => e.target.remove() })
 const tile = c => h('li', {}, h('a', { class: 'card tile' + (/^cover-|jpg$/.test(c.pic) ? ' cover' : ''), href: `/${c.kind}/${c.id}` }, picture(c.pic, c.kind), h('b', {}, c.title), c.ur && h('span', { lang: 'ur', dir: 'rtl' }, c.ur), h('span', { class: 'quiet' }, [c.sub, c.more].filter(Boolean).join(' · ')), c.done && h('span', { class: 'fit' }, tr('Finished'))))
@@ -948,6 +949,58 @@ async function pointSession(id) {
     if (!helper && !mute) speak(s.say)
   }
   leave = time; show()
+}
+
+// ---- Commands done alone (Phase 1A), hands free: the voice says it, there's time to do it, and then the picture shows what it was.
+async function doList() {
+  const mine = here(), title = tr('Hear it and do it'); try { await loadRoutines() } catch { return mine === here() && pointAgain(title, '/', doList) } if (mine !== here()) return
+  page({ title, back: '/' }, quiet("On your own, and on your feet. There's nothing to read or say."),
+    h('ul', { class: 'list' }, web.routines().map(r => h('li', {}, h('a', { class: 'card', href: `/do/${r.id}` }, h('b', {}, r.title), h('span', { class: 'quiet' }, r.sub), r.done && h('span', { class: 'fit' }, tr('Finished')))))))
+}
+/** The pictures of a command, in the order in which things are done, with a cross over what is not to be done. */
+const deeds = c => h('div', { class: 'deeds' }, c.deeds.map((d, n) => h('div', { class: 'which' + (d.not ? ' wrong not' : ''), role: 'img', 'aria-label': tr(d.not ? 'Picture %d: not this' : 'Picture %d', n + 1) }, h('img', { src: PICS[d.pic], alt: '', class: 'leaf' }), d.not && h('i', { 'aria-hidden': 'true' }, '✕'))))
+async function doRoutine(id) {
+  const mine = here(); try { await loadRoutines() } catch { return mine === here() && pointAgain(tr('Hear it and do it'), '/do', () => doRoutine(id)) } if (mine !== here()) return
+  const run = web.routine(id, Math.floor(Math.random() * 2 ** 31)); if (!run) return lost()
+  const LOOK = 3500, top = { title: run.title, back: '/do' }, [time, to] = timed(), english = { en: !web.settings().only }
+  let timer, going = true, longer = false, seen = false, awake = null
+  const stay = on => { if (on) navigator.wakeLock?.request('screen').then(l => { awake ? l.release() : awake = l }, () => {}); else { awake?.release(); awake = null } }
+  const still = () => { clearTimeout(timer); voice.stop() }
+  const next = did => { still(); to(() => { run.answer(did); seen = false; show() }) }
+  /** [aloud] says the command. */
+  function show(aloud = true) {
+    clearTimeout(timer)
+    const s = run.step()
+    if (!s) {
+      run.keep(); time(); stay(false); let words = false; const box = h('div', { class: 'part' })
+      const draw = () => box.replaceChildren(h('div', { class: 'row' }, chip(tr('Show the words'), words, () => { words = !words; draw() })), ...run.commands.map(c => h('div', { class: 'part' }, h('button', { type: 'button', class: 'plain', 'aria-label': tr('Listen'), onclick: () => voice.say('do', [c.line], { whole: true }) }, deeds(c)), (words || !voice.can()) && scripts(c.line, english))))
+      draw(); return page({ ...top, progress: 100, bottom: link(tr('Hear it and do it'), '/do', 'main') }, h('h2', {}, tr('You did %d of %d by ear', run.known(), run.commands.length)), quiet('Tap a picture to hear it again.'), box)
+    }
+    const c = s.command, shown = s.showing || seen, words = h('div', {}), read = () => words.replaceChildren(scripts(c.line, english))
+    page({ ...top, progress: 100 * run.progress(), bottom: button(tr(going ? 'Pause' : 'Carry on'), () => { going = !going; still(); show(going) }, 'main') },
+      h('h2', {}, tr(s.showing ? 'Listen, watch, and do the same' : shown ? 'This is what it was' : 'Listen, and do it.')),
+      shown ? deeds(c) : h('div', { class: 'deeds' }, h('div', { class: 'blank' })), words,
+      h('div', { class: 'row' }, voice.can() && button(tr('Listen'), () => { still(); seen = false; going = true; show() }, 'tonal', 'play'),
+        !shown && button(tr('Show the picture'), () => { still(); seen = true; show(false) }),
+        shown && !s.showing && button(tr('Not yet'), () => next(false)), button(tr('Next'), () => next(true))),
+      h('div', { class: 'row' }, chip(tr('More time to move'), longer, () => { longer = !longer; still(); show() })))
+    if (!voice.can()) read()
+    if (!going) return
+    const after = () => { timer = setTimeout(() => next(true), LOOK) }
+    if (seen) return after()
+    let heard = false
+    const wait = () => { if (heard) return; heard = true; timer = setTimeout(() => { if (s.showing) return next(true); seen = true; show(false) }, c.seconds * (longer ? 2000 : 1000)) }
+    if (!aloud || !voice.can()) return wait()
+    voice.say('do', [c.line], { whole: true, onEnd: wait })
+    voice.watch(n => { if (n.id === 'do' && n.state === 'failed') { read(); wait() } }, view.signal)
+  }
+  leave = () => { still(); stay(false); time() }
+  page({ ...top, bottom: button(tr('Start'), () => { stay(true); to(show) }, 'main') },
+    h('div', { class: 'deeds' }, h('div', { class: 'which' }, h('img', { src: PICS[run.pic], alt: '', class: 'leaf' }))), h('h2', {}, tr('Listen, and do it.')),
+    quiet('Put the phone where you can hear it and see it. A new command comes with its picture. After that, do it when you hear it, and the picture follows.'),
+    mute(), sends(),
+    run.ready.length > 0 && h('div', { class: 'panel' }, h('h3', {}, tr('Have ready')), run.ready.map(r => h('p', {}, r))),
+    run.back && quiet('What you did last time comes back first.'))
 }
 
 // ---- Structured input sets (Phase 1B-2A: Listen and point).
@@ -2300,6 +2353,8 @@ function route() {
   else if (p.startsWith('/phonemes/')) return phonemeSession(arg)
   else if (p === '/point') return pointList()
   else if (p.startsWith('/point/')) return pointSession(arg)
+  else if (p === '/do') return doList()
+  else if (p.startsWith('/do/')) return doRoutine(arg)
   else if (p === '/pointed') return pointed()
   else if (p === '/si') return siList()
   else if (p.startsWith('/si/')) return siSession(arg)

@@ -6,6 +6,7 @@ Drawings and pictures written by hand go in drawings.txt. This program doesn't t
 """
 import math, sys
 from pathlib import Path
+import moves
 
 NAVY, TEAL, GOLD, CLAY, CREAM, ROSE, MINT, SKY, SAND, WHITE, DARK = '1F3A4D', '2F6B5E', 'E9B44C', 'C8553D', 'FBF1DD', 'E3A18F', 'BFD8CF', 'C9DDE6', 'EBD9B4', 'FFFFFF', '14293A'
 n = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
@@ -114,6 +115,8 @@ pic('si_between_trees', CREAM, (SAND, box(0, 66, 120, 14)), (BROWN, box(16, 42, 
 
 # Weather contrast (1)
 pic('si_sun_bright', SKY, (MINT, box(0, 64, 120, 16)), (GOLD, circ(60, 34, 16)), (GOLD, 3.5, 'M60,8V14M60,54V60M34,34H40M80,34H86M42,16L46,20M78,16L74,20M42,52L46,48M78,52L74,48'), (SAND, box(0, 70, 120, 10)))
+
+moves.add(pic, circ, box, poly)
 
 def svg(name): b, s = P[name]; s = [(c[:6], w, d) for c, w, d in s]; return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><rect width="120" height="80" fill="#{b}"/>' + ''.join(f'<path d="{d}" ' + (f'fill="none" stroke="#{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' if w else f'fill="#{c}"/>') for c, w, d in s) + '</svg>'
 if __name__ == '__main__':

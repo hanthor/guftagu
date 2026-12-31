@@ -74,11 +74,10 @@ Commands come from the first meeting: stand, sit, walk, take, give, put, open. L
 - Must: a routine starts with two commands and adds one at a time.
 - Must: later routines use "and then", "before", "after" and "don't".
 - Must: yesterday's actions come back first.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#COMMANDS, app/src/main/assets/languages/ur/make.txt
-- Gap: 32 commands work with a helper; none can be done alone.
+- Have: app/src/main/assets/languages/ur/commands.txt, core/src/commonMain/kotlin/app/guftagu/Commands.kt#class CommandRun, core/src/commonTest/kotlin/app/guftagu/CommandsTest.kt#yesterdaysCommandsComeBackFirst, ui/src/commonMain/kotlin/app/guftagu/CommandScreen.kt, web/test/do.test.mjs, core/src/commonMain/kotlin/app/guftagu/Together.kt#COMMANDS
 - Audit: tpr_listen_do
 - Source: Phase 1 guide, meetings 1–15
 
