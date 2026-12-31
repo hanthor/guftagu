@@ -8,8 +8,8 @@ import kotlin.test.assertTrue
 class Wave7BTest {
     private val content = Content { testFiles.getValue(it) }
 
-    @Test fun interviewsAssetHasGuidesOfAllSixKinds() {
-        assertEquals(50, content.interviews.size)
+    @Test fun interviewsAssetHasGuidesOfAllKinds() {
+        assertEquals(64, content.interviews.size)
         val kinds = content.interviews.map { it.kind }.toSet()
         assertEquals(InterviewKind.entries.toSet(), kinds)
         content.interviews.forEach { g ->
@@ -18,8 +18,23 @@ class Wave7BTest {
             assertTrue(g.line.ur.isNotBlank() && g.line.hi.isNotBlank() && g.line.ro.isNotBlank() && g.line.en.isNotBlank())
             assertTrue(g.questions.size >= 4, "expected >=4 questions for ${g.id}")
             // An everyday event has questions of its own for what lies between; see Events.BETWEEN.
-            assertTrue(g.probes.size >= 2 || g.kind == InterviewKind.ROUTINE, "expected >=2 probes for ${g.id}")
+            assertTrue(g.after.size >= 2, "expected >=2 probes for ${g.id}")
         }
+    }
+
+    @Test fun aDayInSomeonesWorkIsAskedAboutFromTheWholeToItsParts() {
+        val work = content.interviews.filter { it.kind == InterviewKind.WORK }
+        assertTrue(work.size >= 13, "twelve walks of life, and a guide for any other")
+        work.forEach { g ->
+            assertEquals(WorkAsk.entries.toList(), g.byAsk.map { it.first }, "every sort of question for ${g.id}, in order")
+            assertEquals(WorkAsk.WIDE, g.asks.first())
+            assertEquals(g.questions.size, g.byAsk.sumOf { it.second.size })
+            assertTrue(g.byAsk.first { it.first == WorkAsk.PART }.second.size >= 3, "small parts for ${g.id}")
+            assertTrue(g.before.isNotEmpty())
+            assertTrue(g.after.containsAll(Interviews.SMALLER))
+        }
+        assertEquals(work.size, work.map { it.byAsk.first().second.first().en }.toSet().size, "each asks about the day in its own words")
+        assertTrue(content.interviews.filter { it.kind != InterviewKind.WORK }.all { it.asks.isEmpty() && it.before.isEmpty() })
     }
 
     @Test fun sprintsRankingActiveDomainAndCheckinDueWork() {

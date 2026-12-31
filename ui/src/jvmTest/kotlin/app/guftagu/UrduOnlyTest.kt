@@ -202,7 +202,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         val scripts = Script.entries.filter { c.lessons[it].orEmpty().isNotEmpty() }
         val routes = buildList {
             addAll(listOf("review", "day", "about", "nudges", "watching", "videos", "library", "all", "look", "places", "tell", "shelf", RECORDINGS, "flow", "track", "stories3", TOGETHER, "asking", "keep", "acts", "forms", "sayings",
-                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Tales.PAGE, SmallTalk.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Sayable.PAGE, "sprints",
+                "chai", "strips", "phonemes", "si", "rounds", "tellings", "routines", "things", "phase", "placement", "nurturer", "pair", "partner", "silents", "paired", "studio", "sketch", "interviews", Events.PAGE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, SmallTalk.PAGE, "roles", Swaps.PAGE, Bingo.KEY, Sayable.PAGE, "sprints",
                 "word:${store.kept.keys.first()}", "scene:${store.scenes.keys.first()}", "told:1", "tell:1", "clip:xa", "clip:xb"))
             add(Board.KIND); c.boards.forEach { add(it.key) }
             c.dialogues.forEach { add("talk:${it.id}") }
@@ -252,7 +252,7 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
         for (r in listOf("review", "day", "talk:${c.dialogues[0].id}", "story:${c.stories[0].id}", "story:${c.longer.last().id}", "book:${c.books[0].id}", "watching", "watch:${c.watch[0].video}", "videos",
             "scene:${store.scenes.keys.first()}", "clip:xa", "clip:xb", "clip:${c.clips[0].id}", "show:${c.shows[0].id}", "word:${store.kept.keys.first()}", "${script.id}:0", "letters:$script", "lines:$script",
             "topic:0", "tell", "told:1", "tell-prompt:${Telling.PROMPTS[0].id}", "life:${Life.STORIES[0].id}", "ask:day", "look", "shelf", "flow", "track", TOGETHER, "make:chai:teach", "strip:${c.strips[0].id}",
-            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
+            "phonemes:${c.phonemes[0].id}", "si:${c.structuredInput[0].id}", "placement", "check:2", "phase", "nurturer", "sketch", "silent:${c.silentVideos[0].id}", "interview:${c.interviews.first { it.kind != InterviewKind.ROUTINE }.id}", "interview:${c.interviews.first { it.kind == InterviewKind.WORK }.id}", Events.PAGE, "interview:${c.interviews[0].id}", "sprints", "deck:${c.decks[0].id}")) {
             go(r); press(r); env.asked.clear()
         }
     }
@@ -302,6 +302,15 @@ abstract class UrduOnlyWalk(private val devanagari: Boolean) {
             go("${Tales.ONE}:${t.id}:${Tales.SELF}"); look("${k.wire} on one's own")
         }
         go(Tales.PAGE); press(Tales.PAGE)
+    }
+
+    @Test fun `one's own recording a sentence at a time`() = walk {
+        welcomed(); voice = true; val t = Telling(1, day, 20f); go(Sentences.PAGE); look("sentences, none yet")
+        store.tell(t); go(Sentences.PAGE); look("sentences"); go("${Sentences.PAGE}:1"); look("sentences, begun"); press("${Sentences.PAGE}:1")
+        for (far in listOf(5f, 20f)) for (voice in listOf(0f, 2f)) {
+            store.tell((1..3).fold(t) { x, n -> Sentences.put(x, Sentence(n, n * 2f, n * 2f + 2, day, "मैं घर गया", if (n == 1) "मैंने कहा" else "उसने कहा", "ने", voice)) }.copy(far = far))
+            go("${Sentences.PAGE}:1"); look("sentences $far $voice"); press("${Sentences.PAGE}:1"); go("told:1"); look("told with sentences $far $voice"); go("tell:1"); look("tell with sentences $far $voice")
+        }
     }
 
     /** As after a backup, or a choice made before No English was turned on. */

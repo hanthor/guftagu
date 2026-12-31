@@ -4,7 +4,8 @@ package app.guftagu
 data class Reach(val form: String, val said: String, val times: Int, val day: Long)
 
 /**
- * Finds the forms of real.txt that a learner reaches for: each line they write as something to say better ([Telling.fixes]) is one they tried to say and couldn't.
+ * Finds the forms of real.txt that a learner reaches for: each line they write as something to say better ([Telling.fixes]) is one they tried to say and couldn't,
+ * and so is each sentence that a speaker would put another way ([Telling.said]).
  * Forms from [Frames] that stopped them while listening come after those. Working through a form's real lines settles what came before it.
  */
 object Reaches {
@@ -54,11 +55,14 @@ object Reaches {
     /** The forms used in [text], which may be in any script. */
     fun uses(text: String): Set<String> { val p = plain(text); return FORMS.filterValues { l -> l.any { it.containsMatchIn(p) } }.keys }
 
+    private class Miss(val of: Telling, val said: String, val day: Long, val forms: Set<String>)
     /** What [store]'s learner tried for and missed since they last worked through that form, the most often missed first. Only [forms] count. */
     fun of(store: Store, forms: Collection<String>): List<Reach> {
-        fun open(form: String, t: Telling): Boolean { val done = store.finished["form:$form"] ?: return true; return t.day > done || t.day == done && t.round == "form-$form" }
-        val missed = store.told.values.flatMap { t -> t.fixes.flatMap { f -> uses(f).filter { it in forms && open(it, t) }.map { Triple(it, f, t) } } }
-        val tried = missed.groupBy { it.first }.map { (form, l) -> val last = l.maxBy { it.third.id }; Reach(form, last.second, l.size, last.third.day) }
+        fun open(form: String, t: Telling, day: Long): Boolean { val done = store.finished["form:$form"] ?: return true; return day > done || day == done && t.round == "form-$form" }
+        // A sentence may be gone through long after it was said, and written down as a thing to mend as well; it still counts once.
+        val missed = store.told.values.flatMap { t -> (t.fixes.map { Miss(t, it, t.day, uses(it)) } + t.said.filter { it.theirs !in t.fixes }.map { Miss(t, it.theirs, maxOf(t.day, it.day), Sentences.missed(it)) })
+            .flatMap { m -> m.forms.filter { it in forms && open(it, t, m.day) }.map { it to m } } }
+        val tried = missed.groupBy({ it.first }, { it.second }).map { (form, l) -> val last = l.maxWith(compareBy({ it.of.id }, { it.day })); Reach(form, last.said, l.size, last.day) }
             .sortedWith(compareBy({ -it.times }, { -it.day }, { it.form }))
         val heard = forms.filter { f -> tried.none { it.form == f } }.mapNotNull { f -> store.finished["need-frame:$f"]?.takeIf { it > (store.finished["form:$f"] ?: -1L) }?.let { Reach(f, "", 1, it) } }
         return tried + heard.sortedWith(compareBy({ -it.day }, { it.form }))

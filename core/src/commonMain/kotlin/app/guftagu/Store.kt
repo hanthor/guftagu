@@ -355,11 +355,11 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         val event = Events.of(t.round)?.let { if (it == chosen) chosen = ""; Events.key(it) }
         if (event != null && event !in finished) finish(event) else save()
     }
-    /** Forgets a telling. One that repeated it stands alone from then on. */
+    /** Forgets a telling. Its recordings, [Sentences.files], are for whoever calls this to delete. One that repeated it stands alone from then on. */
     fun untell(id: Int) { told.remove(id); told.values.filter { it.first == id }.forEach { told[it.id] = it.copy(first = 0, rest = true) }; save() }
 
     /** The names of the learner's own recordings that something still refers to. */
-    fun recordings(): Set<String> = (kept.values.filter { it.own?.voice == true }.map { it.file } + told.values.map { it.file }).toSet()
+    fun recordings(): Set<String> = (kept.values.filter { it.own?.voice == true }.map { it.file } + told.values.flatMap(Sentences::files)).toSet()
 
     /** A video marked as watched: watching one again on a later day is listening too. */
     fun watched(video: Watch) {
@@ -445,7 +445,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
         "kept" to JsonObject(kept.mapValues { (_, k) -> json("word" to lines(k.word), "line" to lines(k.line), "day" to k.day, "clip" to k.clip, "at" to k.at, "meaning" to k.meaning,
             "own" to (k.own?.let { json("text" to it.text, "voice" to it.voice, "day" to it.day) } ?: json())) }),
         "told" to JsonArray(told.values.sortedBy { it.id }.map { t -> json("id" to t.id, "day" to t.day, "seconds" to t.seconds, "topic" to t.topic, "text" to t.text, "phone" to t.byPhone, "first" to t.first, "rest" to t.rest,
-            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) }.let { if (t.fixes.isEmpty()) it else JsonObject(it + ("fixes" to array(t.fixes))) } }),
+            "marks" to JsonArray(t.marks.map { json("at" to it.at, "slip" to it.slip.name) })).let { if (t.round.isEmpty()) it else JsonObject(it + ("round" to JsonPrimitive(t.round))) }.let { if (t.fixes.isEmpty()) it else JsonObject(it + ("fixes" to array(t.fixes))) }.let { if (t.far == 0f && t.said.isEmpty()) it else JsonObject(it + ("far" to JsonPrimitive(t.far)) + ("said" to JsonArray(t.said.map { x ->
+                json("n" to x.n, "from" to x.from, "to" to x.to, "day" to x.day, "mine" to x.mine, "theirs" to x.theirs, "why" to x.why, "voice" to x.voice, "next" to x.next) }))) } }),
         "looked" to array(looked),
         "scenes" to JsonArray(scenes.values.sortedWith(compareBy({ it.day }, { it.id })).map { json("video" to it.video, "from" to it.from, "to" to it.to, "title" to it.title, "day" to it.day, "ask" to it.ask, "note" to it.note) }),
         "settings" to settings.run { json("ur" to showUr, "hi" to showHi, "ro" to showRo, "f" to feminine, "new" to newPerDay, "voice" to voice,
@@ -582,7 +583,9 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 at("own").jsonObject.takeIf { it.isNotEmpty() }?.run { Own(at("text").jsonPrimitive.content, flag("voice"), at("day").jsonPrimitive.long) }) } }
         val tol = o["told"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run {
             Telling(int("id"), at("day").jsonPrimitive.long, at("seconds").jsonPrimitive.float, int("topic"), at("marks").jsonArray.mapNotNull { m -> m.jsonObject.run { Slip.entries.find { it.name == at("slip").jsonPrimitive.content }?.let { Mark(at("at").jsonPrimitive.float, it) } } },
-                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "", get("fixes")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()) } }
+                at("text").jsonPrimitive.content, flag("phone"), int("first"), flag("rest"), get("round")?.jsonPrimitive?.content ?: "", get("fixes")?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty(),
+                get("said")?.jsonArray.orEmpty().map { x -> x.jsonObject.run { Sentence(int("n"), at("from").jsonPrimitive.float, at("to").jsonPrimitive.float, at("day").jsonPrimitive.long, at("mine").jsonPrimitive.content, at("theirs").jsonPrimitive.content, at("why").jsonPrimitive.content, at("voice").jsonPrimitive.float, flag("next")) } },
+                get("far")?.jsonPrimitive?.float ?: 0f) } }
         val loo = o["looked"]?.jsonArray.orEmpty().map { it.jsonPrimitive.content }
         val tal = o["talks"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { Talk(int("id"), at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content, at("fresh").jsonPrimitive.content, at("next").jsonPrimitive.content) } }
         val liv = o["lives"]?.jsonArray.orEmpty().map { v -> v.jsonObject.run { LifeTalk(int("id"), at("day").jsonPrimitive.long, at("ask").jsonPrimitive.content,

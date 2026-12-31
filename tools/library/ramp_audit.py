@@ -269,7 +269,7 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'solo_input', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'interviews.txt (6 Grand/Mini-Tour & Lists guides), InterviewScreen, Web /interviews, shows.txt, voices.txt P4 (6)',
+        'built_in': 'interviews.txt (14 walks of life and one for any other work, 3 Grand/Mini-Tour & 2 Lists guides), InterviewScreen, Web /interviews, shows.txt, voices.txt P4 (6)',
         'gap_note': 'Checked clips for home, friends, language, and farewell units remain future audio additions.',
     },
     {
