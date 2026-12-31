@@ -2942,7 +2942,9 @@ Your picture words | آپ کے تصویری لفظ | आपके तस्व�
 Pictures: %d | تصویریں: %d | तस्वीरें: %d
 Play all | سب سنیے | सब सुनिए
 Listen, and point at each picture as you hear it. | سنیے، اور ہر تصویر سنتے ہی اس پر انگلی رکھیے۔ | सुनिए, और हर तस्वीर सुनते ही उस पर उँगली रखिए।
-The pictures you've learned by ear will be here. | جو تصویریں آپ سن کر پہچان لیں گے، وہ یہاں ملیں گی۔ | जो तस्वीरें आप सुनकर पहचान लेंगे, वे यहाँ मिलेंगी।
+Every picture you meet will be here, in the order you met it. | جو تصویر بھی آپ کے سامنے آئے گی، وہ یہاں ملے گی، اسی ترتیب سے۔ | जो तस्वीर भी आपके सामने आएगी, वह यहाँ मिलेगी, उसी क्रम से।
+Go on from picture %d | تصویر %d سے آگے سنیے | तस्वीर %d से आगे सुनिए
+Tap a picture to see what it's called. | تصویر دبائیے، اس کا نام دکھائی دے گا۔ | तस्वीर दबाइए, उसका नाम दिखाई देगा।
 Animals and the sky | جانور اور آسمان | जानवर और आसमान
 Four animals, the sun and the moon | چار جانور، سورج اور چاند | चार जानवर, सूरज और चाँद
 On the table | میز پر | मेज़ पर
@@ -3012,6 +3014,22 @@ Things to play with | کھیلنے کی چیزیں | खेलने की च�
 Games, music and presents | کھیل، موسیقی اور تحفے | खेल, संगीत और तोहफ़े
 
 Hear it and do it | سنیے اور کر کے دکھائیے | सुनिए और करके दिखाइए
+Say what you know by ear | جو سن کر پہچانتے ہیں، وہ بولیے | जो सुनकर पहचानते हैं, वह बोलिए
+Up to three tries at a word, beside a speaker | ہر لفظ کے لیے تین کوششیں، ایک بولنے والے کی آواز کے ساتھ | हर शब्द के लिए तीन कोशिशें, एक बोलने वाले की आवाज़ के साथ
+Words you know by ear come here from the next day on. | جو لفظ آپ سن کر پہچانتے ہیں، وہ اگلے دن سے یہاں آئیں گے۔ | जो शब्द आप सुनकर पहचानते हैं, वे अगले दिन से यहाँ आएँगे।
+Learn a few by ear first. Speaking is easier once you know how a word sounds. | پہلے کچھ لفظ سن کر سیکھیے۔ جب معلوم ہو کہ لفظ کیسا سنائی دیتا ہے تو بولنا آسان ہوتا ہے۔ | पहले कुछ शब्द सुनकर सीखिए। जब पता हो कि शब्द कैसा सुनाई देता है तो बोलना आसान होता है।
+How did it sound? | بولنا کیسا لگا؟ | बोलना कैसा लगा?
+Skip this one | اسے چھوڑ دیجیے | इसे छोड़ दीजिए
+That's enough speaking for now | ابھی کے لیے اتنا بولنا کافی ہے | अभी के लिए इतना बोलना काफ़ी है
+What is this? Say it aloud. | یہ کیا ہے؟ بول کر بتائیے۔ | यह क्या है? बोलकर बताइए।
+Try %d of %d | کوشش %d، کل %d | कोशिश %d, कुल %d
+That was the third try. On to the next one. | یہ تیسری کوشش تھی۔ اب اگلے پر چلیے۔ | यह तीसरी कोशिश थी। अब अगले पर चलिए।
+You, and then a speaker | پہلے آپ، پھر بولنے والا | पहले आप, फिर बोलने वाला
+Hear both | دونوں سنیے | दोनों सुनिए
+Only you | صرف آپ | सिर्फ़ आप
+Only the speaker | صرف بولنے والا | सिर्फ़ बोलने वाला
+I've forgotten it. Let me hear it. | بھول گئے؟ پہلے سن لیجیے۔ | भूल गए? पहले सुन लीजिए।
+Your tries are deleted when you leave this page. | یہ صفحہ چھوڑتے ہی آپ کی ریکارڈنگ مٹ جاتی ہے۔ | यह पन्ना छोड़ते ही आपकी रिकॉर्डिंग मिट जाती है।
 Stand, sit, open, close: a voice says it, and you do it. | اٹھنا، بیٹھنا، کھولنا، بند کرنا: آواز کہتی ہے، آپ کرتے ہیں۔ | उठना, बैठना, खोलना, बंद करना: आवाज़ कहती है, आप करते हैं।
 On your own, and on your feet. There's nothing to read or say. | اکیلے، اور اٹھ کر۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | अकेले, और उठकर। न कुछ पढ़ना है, न बोलना।
 Hear a command and do it. The body remembers what the ear alone forgets. | سنیے اور ویسا ہی کیجیے۔ جو صرف سن کر بھول جاتے ہیں، وہ کر کے یاد رہتا ہے۔ | सुनिए और वैसा ही कीजिए। जो सिर्फ़ सुनकर भूल जाते हैं, वह करके याद रहता है।

@@ -136,6 +136,8 @@ object PairProtocol {
             val seed: Int = 0,
             val none: Boolean = false,
             val listenOnly: Boolean = false,
+            /** What the learner is to name, when they are the one who starts; see [SayWords]. */
+            val say: List<String> = emptyList(),
         ) : ControlFrame()
 
         data class StepAdvance(
@@ -161,6 +163,20 @@ object PairProtocol {
             val sessionId: String,
             val ask: String,
             val again: Boolean = false,
+        ) : ControlFrame()
+
+        /** The learner's answer to a session the helper started: the pictures they know from an earlier one, to be named in this one. */
+        data class SayWords(
+            val sessionId: String,
+            val say: List<String>,
+        ) : ControlFrame()
+
+        /** How a try at a word sounded to the helper: [rung] is a [Rung.mark], and [number] counts the tries before it. */
+        data class Tried(
+            val sessionId: String,
+            val stepIndex: Int,
+            val number: Int,
+            val rung: String,
         ) : ControlFrame()
 
         data class PanelRecording(
@@ -285,6 +301,7 @@ object PairProtocol {
             put("seed", frame.seed)
             put("none", frame.none)
             put("listenOnly", frame.listenOnly)
+            put("say", frame.say.joinToString(" "))
         }
         is ControlFrame.StepAdvance -> buildJsonObject {
             put("type", "STEP_ADVANCE")
@@ -308,6 +325,18 @@ object PairProtocol {
             put("sessionId", frame.sessionId)
             put("ask", frame.ask)
             put("again", frame.again)
+        }
+        is ControlFrame.SayWords -> buildJsonObject {
+            put("type", "SAY_WORDS")
+            put("sessionId", frame.sessionId)
+            put("say", frame.say.joinToString(" "))
+        }
+        is ControlFrame.Tried -> buildJsonObject {
+            put("type", "TRIED")
+            put("sessionId", frame.sessionId)
+            put("stepIndex", frame.stepIndex)
+            put("number", frame.number)
+            put("rung", frame.rung)
         }
         is ControlFrame.PanelRecording -> buildJsonObject {
             put("type", "PANEL_RECORDING")
@@ -423,6 +452,7 @@ object PairProtocol {
                 seed = o["seed"]?.jsonPrimitive?.intOrNull ?: 0,
                 none = o["none"]?.jsonPrimitive?.booleanOrNull ?: false,
                 listenOnly = o["listenOnly"]?.jsonPrimitive?.booleanOrNull ?: false,
+                say = o["say"]?.jsonPrimitive?.contentOrNull.orEmpty().split(' ').filter { it.isNotEmpty() },
             )
             "STEP_ADVANCE" -> ControlFrame.StepAdvance(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
@@ -442,6 +472,16 @@ object PairProtocol {
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 ask = o["ask"]?.jsonPrimitive?.content.orEmpty(),
                 again = o["again"]?.jsonPrimitive?.booleanOrNull ?: false,
+            )
+            "SAY_WORDS" -> ControlFrame.SayWords(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                say = o["say"]?.jsonPrimitive?.content.orEmpty().split(' ').filter { it.isNotEmpty() },
+            )
+            "TRIED" -> ControlFrame.Tried(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                stepIndex = o["stepIndex"]?.jsonPrimitive?.intOrNull ?: -1,
+                number = o["number"]?.jsonPrimitive?.intOrNull ?: -1,
+                rung = o["rung"]?.jsonPrimitive?.content.orEmpty(),
             )
             "PANEL_RECORDING" -> ControlFrame.PanelRecording(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),

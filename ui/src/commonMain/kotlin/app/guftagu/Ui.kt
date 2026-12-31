@@ -94,6 +94,11 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
                     is PairProtocol.ControlFrame.SessionStart -> {
                         val role = if (frame.hostRole == "nurturer") "learner" else "nurturer"
                         liveSession = PairedSession.start(frame, role)
+                        // The helper's phone can't know what the learner knows, so the learner's says which words to ask for.
+                        if (role == "learner" && frame.mode == "point" && !settings.listenOnly) Sayable.things(store, content.pointing, frame.seed).takeIf { it.isNotEmpty() }?.let {
+                            val say = PairProtocol.ControlFrame.SayWords(frame.sessionId, it)
+                            liveSession = PairedSession.apply(liveSession!!, say); peerTransport.sendControl(say)
+                        }
                     }
                     is PairProtocol.ControlFrame.BarrierStart -> {
                         val localRole = if (frame.symmetric) {
@@ -528,7 +533,7 @@ fun Settings.own(l: Line) = showUr || l.hi.isBlank() && !(roman && l.ro.isNotBla
             // While the learner types under something pinned, every bit of height counts.
             bottomBar = { if (bottom != null && !sideways && !(top != null && typing)) Under(tablet, side) { Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = bottom) } },
         ) { pad ->
-            if (list != null) Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding(), Alignment.TopCenter) { LazyColumn(Modifier.fillMaxHeight().then(if (tablet) Modifier.widthIn(max = READABLE) else Modifier).fillMaxWidth(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list) }
+            if (list != null) Box(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxWidth(), Alignment.TopCenter) { LazyColumn(Modifier.fillMaxHeight().then(if (tablet) Modifier.widthIn(max = READABLE) else Modifier).fillMaxWidth(), at, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = list) }
             else if (sideways) Row(Modifier.padding(pad).consumeWindowInsets(pad).imePadding().fillMaxSize()) {
                 Box(Modifier.weight(1.1f)) { pinned(top) }
                 Column(Modifier.weight(1f).verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) { body(); if (bottom != null) bottom() }

@@ -69,6 +69,7 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 button, .button { font: inherit; cursor: pointer; color: var(--primary); background: none; border: 0; border-radius: 16px; min-height: 3rem; padding: .375rem 1rem; font-weight: 700; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; text-decoration: none; text-align: center; }
 html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .main { width: 100%; min-height: 3.375rem; background: var(--primary); color: var(--on-primary); } .main:disabled { opacity: .4; cursor: default; }
+.rungs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; } .rungs button { flex-direction: column; gap: 0; min-height: 3.125rem; }
 .tonal { background: var(--second-soft); color: var(--on-second-soft); border-radius: 24px; } .edge { border: 1px solid var(--edge); } .danger { color: var(--error); }
 .icon { min-width: 3rem; padding: .5rem; border-radius: 50%; } svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; } [dir=rtl] .flip { transform: scaleX(-1); }
 .pick { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 18px; flex-direction: column; align-items: flex-start; text-align: start; gap: 0; padding: .75rem 1rem; } .pick span { font-weight: 400; color: var(--quiet); font-size: .9375rem; }
@@ -127,6 +128,7 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 .board { position: relative; width: min(100%, 34rem); align-self: center; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; } .board svg { display: block; width: 100%; height: 100%; }
 .spot { position: absolute; width: 12.5%; min-width: 0; min-height: 0; aspect-ratio: 1; padding: 0; transform: translate(-50%, -50%); border: 2px solid #1f3a4d8c; border-radius: 50%; background: #ffffff59; } .spot.taken { border-color: transparent; background: none; } .spot.marked { border: 4px solid #2f6b5e; }
 .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: min(100%, 34rem); align-self: center; } .tray .which { padding: 0; } .tray .which svg { display: block; flex: none; width: 100%; height: auto; border-radius: 16px; }
+.which .number { position: absolute; top: .5rem; inset-inline-start: .5rem; min-width: 2rem; padding: .125rem .5rem; border-radius: 12px; background: var(--card); color: var(--text); font-weight: 600; }
 .which i { position: absolute; top: .5rem; inset-inline-end: .5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--second-soft); color: var(--on-second-soft); } .which.wrong i { background: var(--error-soft); color: var(--on-error-soft); }
 audio { width: 100%; }
 /* Telling something: the clock, words that may help, and a recording to move about in. */

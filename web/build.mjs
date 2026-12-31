@@ -131,6 +131,7 @@ page('books.html', '/books', 'Picture books · Guftagu', 'Picture books read alo
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')
 page('smalltalk.html', '/smalltalk', 'What you\'ve learned about people · Guftagu', 'Your own notes from talking to people, stored only in this browser.', 'What you\'ve learned about people')
+page('say.html', '/say', 'Say what you know by ear · Guftagu', 'Say Hindi and Urdu words you know by ear, up to three tries each, and hear yourself beside a speaker. The recording never leaves the page.', 'Say what you know by ear')
 page('meeting.html', '/meeting', 'Meet new people · Guftagu', 'Ideas for meeting people who speak Hindi or Urdu, for where you live, and something to say.', 'Meet new people')
 page('week.html', '/week', 'Your week in the language · Guftagu', 'See which parts of your week could be lived in Hindi or Urdu, and choose small changes to try.', 'Your week in the language')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')

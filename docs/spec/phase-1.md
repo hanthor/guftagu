@@ -56,14 +56,14 @@ Packs follow the subjects of meetings 1–15: people, animals, kitchen, home, ro
 
 ### P1-05 · The talking picture dictionary
 Each meeting ends by adding its pictures to one numbered set with a voice. The learner goes back to it at home, pointing as they listen.
-- Must: every item a learner has met is on one page, in the order they met it.
+- Must: every item a learner has met is on one page, in the order they met it: named in a pack, by a helper, in a routine or on a board, and also when they left halfway.
 - Must: tapping a picture says it; "play all" goes through them in order.
 - Must: it never shows words until the learner asks.
-- Status: partial
+- Must: a picture keeps its number.
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: ui/src/commonMain/kotlin/app/guftagu/PointScreen.kt#PointedScreen, core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun met
-- Gap: It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it.
+- Have: core/src/commonMain/kotlin/app/guftagu/PictureBook.kt#fun items, core/src/commonTest/kotlin/app/guftagu/PictureBookTest.kt#aPackLeftHalfwayJoinsWithWhatWasNamedAndNothingElse, ui/src/commonMain/kotlin/app/guftagu/PictureBookScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/PictureBookScreenTest.kt#theVoiceGoesThroughThemAllAndThePageKeepsUp, web/test/point.test.mjs
 - Source: Phase 1 guide, end of every meeting from 1 on
 
 ### P1-06 · Hear it and do it
@@ -175,11 +175,10 @@ The learner says a word they know well by ear. The helper goes up a ladder: unde
 - Must: only words from an earlier session are asked for.
 - Must: no more than three tries, ending with the helper saying it.
 - Must: alone, the learner records, hears themselves beside a speaker, and moves on.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#NAME
-- Gap: Naming a picture works with a helper; there is no ladder, and no link to words met last time.
+- Have: core/src/commonMain/kotlin/app/guftagu/Tries.kt#object Sayable, core/src/commonMain/kotlin/app/guftagu/Together.kt#NAME, core/src/commonTest/kotlin/app/guftagu/TriesTest.kt, ui/src/commonMain/kotlin/app/guftagu/SayScreen.kt, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt#fun Rungs, web/test/say.test.mjs
 - Audit: constrained_talk_scenes
 - Source: Phase 1 guide, meetings 16 on
 
