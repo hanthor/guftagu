@@ -4,8 +4,8 @@
   python3 tools/library/spec.py            how far each phase has come
   python3 tools/library/spec.py --next     the next pieces that can be started, most useful first
   python3 tools/library/spec.py --show P1-02
-  python3 tools/library/spec.py --write    rewrite docs/spec/status.md
-  python3 tools/library/spec.py --check    exit 1 if a claim doesn't hold or status.md is out of date (CI runs this through pytest)
+  python3 tools/library/spec.py --write    rewrite docs/spec/status.md, which the daily release does on main; pull requests leave it alone
+  python3 tools/library/spec.py --check    exit 1 if a claim doesn't hold (CI runs this through pytest)
 
 docs/spec/README.md says how an entry is written.
 """
@@ -224,7 +224,7 @@ def tally(entries):
 
 def status_page(entries):
     out = ['# Where the specification stands', '',
-           '*Written by `just spec-write`. Don\'t edit it by hand: change the entry, then run that again.*', '',
+           '*Written on main with each release, so it can be a day behind. Leave it out of pull requests. `just spec` and `just next` say how things stand now.*', '',
            '| | Built | Partly | Missing |', '| --- | ---: | ---: | ---: |']
     rows = tally(entries)
     out += [f'| [{name}]({file}) | {b} | {p} | {m} |' for name, file, b, p, m in rows]
@@ -252,11 +252,7 @@ def archetypes():
 
 def check():
     entries, faults = load()
-    faults = faults + problems(entries, archetypes())
-    path = os.path.join(ROOT, FOLDER, 'status.md')
-    if not faults and (not os.path.exists(path) or text_of(f'{FOLDER}/status.md') != status_page(entries)):
-        faults.append('docs/spec/status.md is out of date: run "just spec-write"')
-    return faults
+    return faults + problems(entries, archetypes())
 
 
 def main(argv=None):

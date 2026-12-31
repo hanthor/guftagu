@@ -76,6 +76,8 @@ data class Settings(
     val answered: Boolean = false,
     /** The learner's own wish to read before [READING]. */
     val readEarly: Boolean = false,
+    /** Whether the learner has nobody to practise with, so that nothing which takes two is put forward; see [Alone]. */
+    val alone: Boolean = false,
 ) {
     val roman get() = showRo && !urduOnly
     /** Alias for [urduOnly] reflecting immersion mode in either Hindi or Urdu. Keeps JSON key "only" for backups. */
@@ -469,6 +471,7 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
                 if (speakPhase > 0) put("speakPhase", JsonPrimitive(speakPhase))
                 if (listenOnly) put("listenOnly", JsonPrimitive(true))
                 if (readEarly) put("readEarly", JsonPrimitive(true))
+                if (alone) put("alone", JsonPrimitive(true))
                 if (phasePinned) put("phasePinned", JsonPrimitive(true))
                 if (placed) put("placed", JsonPrimitive(true))
                 if (spectrum in 0..4) put("spectrum", JsonPrimitive(spectrum))
@@ -618,7 +621,8 @@ class Store(initial: String?, private val today: () -> Long = ::deviceDay, priva
             get("placed")?.jsonPrimitive?.boolean ?: false, get("spectrum")?.jsonPrimitive?.int ?: -1,
             get("learnHi")?.jsonPrimitive?.boolean, get("learnUr")?.jsonPrimitive?.boolean,
             get("scenePics")?.jsonPrimitive?.boolean ?: true, answered = get("answered")?.jsonPrimitive?.boolean ?: false,
-            readEarly = get("readEarly")?.jsonPrimitive?.boolean ?: false) }
+            readEarly = get("readEarly")?.jsonPrimitive?.boolean ?: false,
+            alone = get("alone")?.jsonPrimitive?.boolean ?: false) }
         // A kind or a cause from a later version is left out.
         val off = o["offer"]?.jsonObject?.run { Agenda(at("day").jsonPrimitive.long, at("sign").jsonPrimitive.content, at("items").jsonArray.map { i -> i.jsonArray.map { it.jsonPrimitive.content } }
             .mapNotNull { (k, key, c, n) -> Item(Act.entries.find { it.name == k } ?: return@mapNotNull null, key, Cause.entries.find { it.name == c } ?: Cause.KIND, n) }) }

@@ -4520,6 +4520,23 @@ Someone you met | جن سے ملاقات ہوئی | जिनसे मुला
 Who did you meet? | آپ کس سے ملے؟ | आप किससे मिले?
 A name, or how you'll remember them | نام، یا جس سے وہ آپ کو یاد رہیں | नाम, या जिससे वे आपको याद रहें
 
+# learning without a helper
+Learning on your own | خود سیکھنا | ख़ुद सीखना
+What takes the place of a helper at your level | آپ کے مرحلے پر مددگار کی جگہ کیا کام آتا ہے | आपके चरण में मददगार की जगह क्या काम आता है
+I have nobody to practise with | میرے ساتھ مشق کرنے والا کوئی نہیں | मेरे साथ अभ्यास करनेवाला कोई नहीं
+You can get through every level without a helper. Some things take another road. | آپ مددگار کے بغیر بھی ہر مرحلہ پار کر سکتے ہیں۔ بس کچھ چیزوں کا راستہ الگ ہوتا ہے۔ | आप मददगार के बिना भी हर चरण पार कर सकते हैं। बस कुछ चीज़ों का रास्ता अलग होता है।
+Today leaves out what takes two people. | جس میں دو لوگ چاہییں، وہ آج کی مشق میں نہیں آتا۔ | जिसमें दो लोग चाहिए, वह आज के अभ्यास में नहीं आता।
+You're through this level when | یہ مرحلہ تب پورا ہوتا ہے جب | यह चरण तब पूरा होता है जब
+In place of a helper | مددگار کی جگہ | मददगार की जगह
+Find people to talk to | بات کرنے کے لیے لوگ ڈھونڈیے | बात करने के लिए लोग ढूँढिए
+Nothing here replaces people. One person, half an hour a week, already changes a lot. | لوگوں کی جگہ کوئی چیز نہیں لے سکتی۔ ہفتے میں آدھا گھنٹہ ایک شخص کے ساتھ بھی بہت فرق ڈالتا ہے۔ | लोगों की जगह कोई चीज़ नहीं ले सकती। हफ़्ते में आधा घंटा एक व्यक्ति के साथ भी बहुत फ़र्क़ डालता है।
+I've found someone to practise with | مجھے مشق کے لیے کوئی مل گیا | मुझे अभ्यास के लिए कोई मिल गया
+From here on, people teach you most. Say where you live, and there's an idea for you each week. | اب سے آپ سب سے زیادہ لوگوں سے سیکھیں گے۔ بتائیے کہ آپ کہاں رہتے ہیں، تو ہر ہفتے آپ کے لیے ایک تجویز ہوگی۔ | अब से आप सबसे ज़्यादा लोगों से सीखेंगे। बताइए कि आप कहाँ रहते हैं, तो हर हफ़्ते आपके लिए एक सुझाव होगा।
+Is there someone to practise with? | کیا مشق کے لیے کوئی ساتھ ہے؟ | क्या अभ्यास के लिए कोई साथ है?
+Yes, or there may be | جی، یا شاید ہو | जी, या शायद हो
+A teacher, a friend or a relative who speaks it | کوئی استاد، دوست یا رشتہ دار جو یہ زبان بولتا ہو | कोई टीचर, दोस्त या रिश्तेदार जो यह भाषा बोलता हो
+Nobody yet | ابھی کوئی نہیں | अभी कोई नहीं
+
 # the learner's own week in the language
 Your week in the language | آپ کا ہفتہ، اسی زبان میں | आपका हफ़्ता, इसी भाषा में
 Home, work, friends: small changes you choose | گھر، کام، دوست: چھوٹی چھوٹی تبدیلیاں، آپ کی پسند سے | घर, काम, दोस्त: छोटे-छोटे बदलाव, आपकी पसंद से
