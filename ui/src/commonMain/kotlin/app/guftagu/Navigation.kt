@@ -125,7 +125,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
                     TOGETHER -> TogetherScreen(env, go)
                     "asking" -> AskingScreen(env, go)
-                    "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0)
+                    "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0, go)
+                    "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)
                     "keep" -> if (arg.isEmpty()) KeepScreen(env, go) else PhrasesScreen(env, arg)
                     "forms" -> FormsScreen(env, go)
                     "form" -> FormScreen(env, arg, go)
@@ -161,12 +162,17 @@ import androidx.compose.ui.unit.LayoutDirection
                     "paired" -> PairedTogetherScreen(env, arg.ifEmpty { "learner" }, go)
                     "studio" -> StoryStudioScreen(env, arg.ifEmpty { "record" }, go)
                     NewWords.PAGE -> NewWordsScreen(env, arg)
+                    Retellings.PAGE -> RetoldScreen(env, arg, go)
+                    Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
-                    "interview" -> env.content.interviews.find { it.id == arg }?.let { InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.kind == InterviewKind.ROUTINE) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
+                    Events.PAGE -> EventsScreen(env, go)
+                    Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
+                    Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }

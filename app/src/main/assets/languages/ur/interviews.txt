@@ -1,17 +1,207 @@
-# morning_routine | routine | 3 | A morning routine | صبح کا عام معمول | सुबह का आम रूटीन | subah ka aam routine
+# morning_routine | routine | 3 | A morning routine | صبح کا عام معمول | सुबह का आम रूटीन | subah ka aam routine | home
 @ آپ صبح سب سے پہلے کیا کرتے ہیں؟ | आप सुबह सबसे पहले क्या करते हैं? | aap subah sabse pehle kya karte hain? | What is the very first thing you do in the morning?
 @ ناشتے میں عام طور پر کیا بنتا ہے؟ | नाश्ते में आमतौर पर क्या बनता है? | naashte mein aamtaur par kya banta hai? | What is usually made for breakfast?
 @ گھر سے نکلنے سے پہلے کون کون سے کام نبٹاتے ہیں؟ | घर से निकलने से पहले कौन-कौन से काम निपटाते हैं? | ghar se nikalne se pehle kaun-kaun se kaam nibtaate hain? | Which tasks do you wrap up before heading out?
 @ اگر کوئی دن دیر سے شروع ہو تو کیا بدلتا ہے؟ | अगर कोई दिन देर से शुरू हो तो क्या बदलता है? | agar koi din der se shuru ho to kya badalta hai? | What changes if a day starts late?
 * پھر اس کے بعد کیا ہوتا ہے؟ | फिर इसके बाद क्या होता है? | phir iske baad kya hota hai? | What happens right after that?
 * کیا یہ بچپن میں بھی ایسا ہی تھا؟ | क्या यह बचपन में भी ऐसा ही था? | kya yeh bachpan mein bhi aisa hi tha? | Was it like that when you were young too?
-# cooking_dish | routine | 3 | How a favorite dish is cooked | کوئی خاص ڈش کیسے بنتی ہے | कोई ख़ास डिश कैसे बनती है | koi khaas dish kaise banti hai
+# cooking_dish | routine | 3 | How a favorite dish is cooked | کوئی خاص ڈش کیسے بنتی ہے | कोई ख़ास डिश कैसे बनती है | koi khaas dish kaise banti hai | food
 @ اس کھانے کے لیے کون سی چیزیں چاہیے ہوتی ہیں؟ | इस खाने के लिए कौन सी चीज़ें चाहिए होती हैं? | is khaane ke liye kaun si cheezein chaahiye hoti hain? | What ingredients do you need for this dish?
 @ سب سے پہلے کیا تیار کرتے ہیں؟ | सबसे पहले क्या तैयार करते हैं? | sabse pehle kya taiyaar karte hain? | What do you prepare first?
 @ مصالحہ بھوننے کا صحیح انداز کیا ہے؟ | मसाला भूनने का सही अंदाज़ क्या है? | masaala bhoonne ka sahi andaaz kya hai? | What is the right way to cook the spices?
 @ کیسے پتا چلتا ہے کہ کھانا بالکل تیار ہے؟ | कैसे पता चलता है कि खाना बिल्कुल तैयार है? | kaise pata chalta hai ki khaana bilkul taiyaar hai? | How do you know when it is completely ready?
 * اس میں لوگ اکثر کیا غلطی کر دیتے ہیں؟ | इसमें लोग अक्सर क्या ग़लती कर देते हैं? | ismein log aksar kya ghalti kar dete hain? | What mistake do people often make?
 * آپ نے یہ کس سے سیکھا تھا؟ | आपने यह किससे सीखा था? | aapne yeh kisse seekha tha? | Who did you learn this from?
+# sweeping | routine | 3 | Sweeping and mopping the floor | جھاڑو اور پونچھا | झाड़ू और पोंछा | jhaadu aur ponchha | home
+@ جھاڑو کہاں سے شروع کرتے ہیں؟ | झाड़ू कहाँ से शुरू करते हैं? | jhaadu kahaan se shuru karte hain? | Where do you start sweeping?
+@ کمرے کی چیزوں کا کیا کرتے ہیں؟ | कमरे की चीज़ों का क्या करते हैं? | kamre ki cheezon ka kya karte hain? | What do you do with the things in the room?
+@ پونچھے کے پانی میں کیا ڈالتے ہیں؟ | पोंछे के पानी में क्या डालते हैं? | ponchhe ke paani mein kya daalte hain? | What do you put in the mopping water?
+@ فرش گیلا ہو اور کوئی آ جائے تو کیا کہتے ہیں؟ | फ़र्श गीला हो और कोई आ जाए तो क्या कहते हैं? | farsh geela ho aur koi aa jaaye to kya kehte hain? | What do you say if the floor is wet and someone comes in?
+# laundry | routine | 3 | Washing clothes | کپڑے دھونا | कपड़े धोना | kapde dhona | home
+@ کون سے کپڑے الگ رکھتے ہیں؟ | कौन से कपड़े अलग रखते हैं? | kaun se kapde alag rakhte hain? | Which clothes do you keep apart?
+@ کپڑے ہاتھ سے دھوتے ہیں یا مشین میں؟ | कपड़े हाथ से धोते हैं या मशीन में? | kapde haath se dhote hain ya machine mein? | Do you wash clothes by hand or in a machine?
+@ داغ لگا ہو تو کیا کرتے ہیں؟ | दाग़ लगा हो तो क्या करते हैं? | daagh laga ho to kya karte hain? | What do you do if there's a stain?
+@ کپڑے کہاں سکھاتے ہیں، اور بارش آ جائے تو؟ | कपड़े कहाँ सुखाते हैं, और बारिश आ जाए तो? | kapde kahaan sukhaate hain, aur baarish aa jaaye to? | Where do you dry them, and what if it rains?
+# washing_dishes | routine | 3 | Washing the dishes | برتن دھونا | बर्तन धोना | bartan dhona | home
+@ دھونے سے پہلے بچے ہوئے کھانے کا کیا کرتے ہیں؟ | धोने से पहले बचे हुए खाने का क्या करते हैं? | dhone se pehle bache hue khaane ka kya karte hain? | What do you do with leftover food before washing up?
+@ پہلے گلاس دھوتے ہیں یا بڑے برتن؟ | पहले गिलास धोते हैं या बड़े बर्तन? | pehle gilaas dhote hain ya bade bartan? | Do you wash the glasses first, or the big pots?
+@ جلا ہوا برتن کیسے صاف ہوتا ہے؟ | जला हुआ बर्तन कैसे साफ़ होता है? | jala hua bartan kaise saaf hota hai? | How does a burnt pot get clean?
+@ دھلے ہوئے برتن کہاں رکھتے ہیں؟ | धुले हुए बर्तन कहाँ रखते हैं? | dhule hue bartan kahaan rakhte hain? | Where do you put the clean dishes?
+# ironing | routine | 3 | Ironing clothes | کپڑے استری کرنا | कपड़े इस्तरी करना | kapde istari karna | home
+@ استری گرم ہوئی یا نہیں، کیسے پتا چلتا ہے؟ | इस्तरी गरम हुई या नहीं, कैसे पता चलता है? | istari garam hui ya nahin, kaise pata chalta hai? | How do you know whether the iron is hot?
+@ کرتے میں پہلے کون سا حصہ استری کرتے ہیں؟ | कुरते में पहले कौन सा हिस्सा इस्तरी करते हैं? | kurte mein pehle kaun sa hissa istari karte hain? | Which part of a kurta do you iron first?
+@ کپڑا بہت سوکھ گیا ہو تو کیا کرتے ہیں؟ | कपड़ा बहुत सूख गया हो तो क्या करते हैं? | kapda bahut sookh gaya ho to kya karte hain? | What do you do if the cloth has got too dry?
+@ باہر استری والے کو کپڑے کیسے دیتے ہیں؟ | बाहर इस्तरी वाले को कपड़े कैसे देते हैं? | baahar istari waale ko kapde kaise dete hain? | How do you give clothes to the ironing man outside?
+# gas_cylinder | routine | 3 | When the gas cylinder runs out | گیس کا سلنڈر بدلنا | गैस का सिलेंडर बदलना | gas ka cylinder badalna | home
+@ کیسے پتا چلتا ہے کہ گیس ختم ہو رہی ہے؟ | कैसे पता चलता है कि गैस ख़त्म हो रही है? | kaise pata chalta hai ki gas khatm ho rahi hai? | How can you tell the gas is running out?
+@ نیا سلنڈر کیسے منگواتے ہیں؟ | नया सिलेंडर कैसे मँगवाते हैं? | naya cylinder kaise mangwaate hain? | How do you order a new cylinder?
+@ سلنڈر لانے والا دروازے پر کیا کرتا ہے؟ | सिलेंडर लाने वाला दरवाज़े पर क्या करता है? | cylinder laane waala darwaaze par kya karta hai? | What does the delivery man do at the door?
+@ سلنڈر لگانے کے بعد کیا دیکھتے ہیں؟ | सिलेंडर लगाने के बाद क्या देखते हैं? | cylinder lagaane ke baad kya dekhte hain? | What do you check after fitting it?
+# power_cut | routine | 3 | When the power goes out | جب بجلی چلی جائے | जब बिजली चली जाए | jab bijli chali jaaye | home
+@ بجلی جاتے ہی سب سے پہلے کیا کرتے ہیں؟ | बिजली जाते ही सबसे पहले क्या करते हैं? | bijli jaate hi sabse pehle kya karte hain? | What do you do first when the power goes?
+@ کیسے پتا کرتے ہیں کہ صرف آپ کے گھر کی گئی ہے یا سب کی؟ | कैसे पता करते हैं कि सिर्फ़ आपके घर की गई है या सबकी? | kaise pata karte hain ki sirf aapke ghar ki gayi hai ya sabki? | How do you find out whether it's only your house or everyone's?
+@ اندھیرے میں گھر والے کیا کرتے رہتے ہیں؟ | अँधेरे में घर वाले क्या करते रहते हैं? | andhere mein ghar waale kya karte rehte hain? | What does the family do in the dark?
+@ بجلی واپس آنے پر کیا ہوتا ہے؟ | बिजली वापस आने पर क्या होता है? | bijli waapas aane par kya hota hai? | What happens when the power comes back?
+# bedtime | routine | 3 | The end of the day | سونے سے پہلے | सोने से पहले | sone se pehle | home
+@ رات کے کھانے کے بعد کیا کیا ہوتا ہے؟ | रात के खाने के बाद क्या-क्या होता है? | raat ke khaane ke baad kya-kya hota hai? | What happens after the evening meal?
+@ سونے سے پہلے گھر میں کیا کیا بند کرتے ہیں؟ | सोने से पहले घर में क्या-क्या बंद करते हैं? | sone se pehle ghar mein kya-kya band karte hain? | What do you shut or switch off before sleeping?
+@ اگلے دن کے لیے کیا تیار رکھتے ہیں؟ | अगले दिन के लिए क्या तैयार रखते हैं? | agle din ke liye kya taiyaar rakhte hain? | What do you get ready for the next day?
+@ نیند نہ آئے تو کیا کرتے ہیں؟ | नींद न आए तो क्या करते हैं? | neend na aaye to kya karte hain? | What do you do if you can't sleep?
+# making_roti | routine | 3 | Making roti | روٹی بنانا | रोटी बनाना | roti banaana | food
+@ آٹا کیسے گوندھتے ہیں؟ | आटा कैसे गूँधते हैं? | aata kaise goondhte hain? | How do you knead the dough?
+@ آٹا کتنی دیر رکھتے ہیں؟ | आटा कितनी देर रखते हैं? | aata kitni der rakhte hain? | How long do you leave the dough?
+@ روٹی بیلتے وقت کیا دھیان رکھتے ہیں؟ | रोटी बेलते वक़्त क्या ध्यान रखते हैं? | roti belte waqt kya dhyaan rakhte hain? | What do you take care of while rolling it out?
+@ روٹی کب پلٹتے ہیں؟ | रोटी कब पलटते हैं? | roti kab palatte hain? | When do you turn the roti over?
+# buying_bread | routine | 3 | Buying bread | روٹی یا نان خریدنا | रोटी या नान ख़रीदना | roti ya naan khareedna | food
+@ کس وقت جاتے ہیں کہ روٹی تازہ ملے؟ | किस वक़्त जाते हैं कि रोटी ताज़ा मिले? | kis waqt jaate hain ki roti taaza mile? | What time do you go to get it fresh?
+@ دکان پر بھیڑ ہو تو اپنی باری کیسے آتی ہے؟ | दुकान पर भीड़ हो तो अपनी बारी कैसे आती है? | dukaan par bheed ho to apni baari kaise aati hai? | If the shop is crowded, how does your turn come?
+@ کیا کہہ کر مانگتے ہیں؟ | क्या कहकर माँगते हैं? | kya kehkar maangte hain? | What do you say to ask for it?
+@ گرم روٹی گھر تک کیسے لاتے ہیں؟ | गरम रोटी घर तक कैसे लाते हैं? | garam roti ghar tak kaise laate hain? | How do you carry hot bread home?
+# buying_vegetables | routine | 3 | Buying vegetables | سبزی خریدنا | सब्ज़ी ख़रीदना | sabzi khareedna | food
+@ سبزی تازہ ہے یا نہیں، کیسے دیکھتے ہیں؟ | सब्ज़ी ताज़ा है या नहीं, कैसे देखते हैं? | sabzi taaza hai ya nahin, kaise dekhte hain? | How do you see whether the vegetables are fresh?
+@ دام کیسے پوچھتے ہیں؟ | दाम कैसे पूछते हैं? | daam kaise poochhte hain? | How do you ask the price?
+@ سبزی والا سبزی کیسے تولتا ہے؟ | सब्ज़ी वाला सब्ज़ी कैसे तौलता है? | sabzi waala sabzi kaise taulta hai? | How does the vegetable seller weigh them?
+@ ساتھ میں مفت کیا مانگ لیتے ہیں؟ | साथ में मुफ़्त क्या माँग लेते हैं? | saath mein muft kya maang lete hain? | What do you ask him to throw in for free?
+# buying_milk | routine | 3 | Getting the milk | دودھ لانا | दूध लाना | doodh laana | food
+@ دودھ گھر پر آتا ہے یا لینے جاتے ہیں؟ | दूध घर पर आता है या लेने जाते हैं? | doodh ghar par aata hai ya lene jaate hain? | Does the milk come to the house, or do you go for it?
+@ دودھ کس چیز میں لیتے ہیں؟ | दूध किस चीज़ में लेते हैं? | doodh kis cheez mein lete hain? | What do you take the milk in?
+@ گھر لا کر دودھ کا کیا کرتے ہیں؟ | घर लाकर दूध का क्या करते हैं? | ghar laakar doodh ka kya karte hain? | What do you do with the milk once it's home?
+@ دودھ پھٹ جائے تو کیا کرتے ہیں؟ | दूध फट जाए तो क्या करते हैं? | doodh phat jaaye to kya karte hain? | What do you do if the milk goes off?
+# eating_out | routine | 3 | Eating at a restaurant | باہر کھانا کھانا | बाहर खाना खाना | baahar khaana khaana | food
+@ اندر جا کر کہاں بیٹھتے ہیں؟ | अंदर जाकर कहाँ बैठते हैं? | andar jaakar kahaan baithte hain? | Where do you sit when you go in?
+@ کیا منگوانا ہے، یہ کون طے کرتا ہے؟ | क्या मँगवाना है, यह कौन तय करता है? | kya mangwaana hai, yeh kaun tay karta hai? | Who decides what to order?
+@ کھانا آنے تک کیا کرتے ہیں؟ | खाना आने तक क्या करते हैं? | khaana aane tak kya karte hain? | What do you do until the food comes?
+@ پیسے کون دیتا ہے، اور اس پر کیا بات ہوتی ہے؟ | पैसे कौन देता है, और इस पर क्या बात होती है? | paise kaun deta hai, aur is par kya baat hoti hai? | Who pays, and what gets said about it?
+# street_snack | routine | 3 | Eating at a street stall | ٹھیلے پر کچھ کھانا | ठेले पर कुछ खाना | thele par kuchh khaana | food
+@ ٹھیلا کیسے چنتے ہیں؟ | ठेला कैसे चुनते हैं? | thela kaise chunte hain? | How do you choose a stall?
+@ مرچ کم یا زیادہ کیسے کرواتے ہیں؟ | मिर्च कम या ज़्यादा कैसे करवाते हैं? | mirch kam ya zyaada kaise karwaate hain? | How do you get it made more or less spicy?
+@ آپ کے سامنے وہ کیا کیا ملاتا ہے؟ | आपके सामने वह क्या-क्या मिलाता है? | aapke saamne woh kya-kya milaata hai? | What does he mix together in front of you?
+@ کھانے کے بعد ہاتھ اور پلیٹ کا کیا کرتے ہیں؟ | खाने के बाद हाथ और प्लेट का क्या करते हैं? | khaane ke baad haath aur plate ka kya karte hain? | What do you do about your hands and the plate afterwards?
+# sweet_shop | routine | 3 | Buying sweets to take somewhere | مٹھائی خریدنا | मिठाई ख़रीदना | mithaai khareedna | food
+@ مٹھائی کب کب لے کر جاتے ہیں؟ | मिठाई कब-कब लेकर जाते हैं? | mithaai kab-kab lekar jaate hain? | On what occasions do you take sweets?
+@ لینے سے پہلے چکھتے ہیں کیا؟ | लेने से पहले चखते हैं क्या? | lene se pehle chakhte hain kya? | Do you taste before you buy?
+@ ڈبے میں کیا کیا رکھواتے ہیں؟ | डिब्बे में क्या-क्या रखवाते हैं? | dibbe mein kya-kya rakhwaate hain? | What do you have put in the box?
+@ وہاں پہنچ کر مٹھائی کیسے دیتے ہیں؟ | वहाँ पहुँचकर मिठाई कैसे देते हैं? | wahaan pahunchkar mithaai kaise dete hain? | How do you hand over the sweets when you arrive?
+# tailor | routine | 3 | Having clothes made by a tailor | درزی سے کپڑے سلوانا | दर्ज़ी से कपड़े सिलवाना | darzi se kapde silwaana | errands
+@ کپڑا لے کر جاتے ہیں یا وہیں سے لیتے ہیں؟ | कपड़ा लेकर जाते हैं या वहीं से लेते हैं? | kapda lekar jaate hain ya wahin se lete hain? | Do you bring the cloth, or get it there?
+@ درزی ناپ کیسے لیتا ہے؟ | दर्ज़ी नाप कैसे लेता है? | darzi naap kaise leta hai? | How does the tailor take measurements?
+@ کیسا چاہیے، یہ کیسے سمجھاتے ہیں؟ | कैसा चाहिए, यह कैसे समझाते हैं? | kaisa chaahiye, yeh kaise samjhaate hain? | How do you explain what you want?
+@ کپڑے ٹھیک نہ بیٹھیں تو کیا ہوتا ہے؟ | कपड़े ठीक न बैठें तो क्या होता है? | kapde theek na baithein to kya hota hai? | What happens if they don't fit?
+# bank_visit | routine | 3 | A visit to the bank | بینک کا کام | बैंक का काम | bank ka kaam | errands
+@ گھر سے کون سے کاغذ لے کر نکلتے ہیں؟ | घर से कौन से काग़ज़ लेकर निकलते हैं? | ghar se kaun se kaaghaz lekar nikalte hain? | Which papers do you take from home?
+@ اندر جا کر کس سے پوچھتے ہیں؟ | अंदर जाकर किससे पूछते हैं? | andar jaakar kisse poochhte hain? | Who do you ask when you go in?
+@ فارم میں کیا کیا لکھنا پڑتا ہے؟ | फ़ॉर्म में क्या-क्या लिखना पड़ता है? | form mein kya-kya likhna padta hai? | What do you have to write on the form?
+@ کوئی کاغذ کم ہو تو کیا کہتے ہیں؟ | कोई काग़ज़ कम हो तो क्या कहते हैं? | koi kaaghaz kam ho to kya kehte hain? | What do they say if a paper is missing?
+# cash_machine | routine | 3 | Taking money from a cash machine | مشین سے پیسے نکالنا | मशीन से पैसे निकालना | machine se paise nikaalna | errands
+@ مشین میں کارڈ ڈالنے کے بعد کیا کیا کرتے ہیں؟ | मशीन में कार्ड डालने के बाद क्या-क्या करते हैं? | machine mein card daalne ke baad kya-kya karte hain? | What do you do after putting in the card?
+@ پیچھے کوئی کھڑا ہو تو کیا دھیان رکھتے ہیں؟ | पीछे कोई खड़ा हो तो क्या ध्यान रखते हैं? | peechhe koi khada ho to kya dhyaan rakhte hain? | What are you careful about if someone is standing behind you?
+@ پیسے گنتے ہیں یا سیدھے رکھ لیتے ہیں؟ | पैसे गिनते हैं या सीधे रख लेते हैं? | paise ginte hain ya seedhe rakh lete hain? | Do you count the money, or put it straight away?
+@ مشین میں پیسے نہ ہوں تو کیا کرتے ہیں؟ | मशीन में पैसे न हों तो क्या करते हैं? | machine mein paise na hon to kya karte hain? | What do you do if the machine has no money?
+# sending_parcel | routine | 3 | Sending a parcel | پارسل بھیجنا | पार्सल भेजना | parcel bhejna | errands
+@ سامان کیسے باندھتے ہیں؟ | सामान कैसे बाँधते हैं? | saamaan kaise baandhte hain? | How do you pack it up?
+@ اوپر کیا کیا لکھتے ہیں؟ | ऊपर क्या-क्या लिखते हैं? | oopar kya-kya likhte hain? | What do you write on it?
+@ وہاں بیٹھا آدمی کیا کیا پوچھتا ہے؟ | वहाँ बैठा आदमी क्या-क्या पूछता है? | wahaan baitha aadmi kya-kya poochhta hai? | What does the man at the counter ask?
+@ کیسے پتا چلتا ہے کہ پارسل پہنچ گیا؟ | कैसे पता चलता है कि पार्सल पहुँच गया? | kaise pata chalta hai ki parcel pahunch gaya? | How do you know the parcel has arrived?
+# phone_recharge | routine | 3 | Topping up a phone | فون ریچارج کرنا | फ़ोन रिचार्ज करना | phone recharge karna | errands
+@ کیسے پتا چلتا ہے کہ پیسے ختم ہو گئے؟ | कैसे पता चलता है कि पैसे ख़त्म हो गए? | kaise pata chalta hai ki paise khatm ho gaye? | How do you know your credit has run out?
+@ دکان پر جاتے ہیں یا فون سے ہی کرتے ہیں؟ | दुकान पर जाते हैं या फ़ोन से ही करते हैं? | dukaan par jaate hain ya phone se hi karte hain? | Do you go to a shop, or do it on the phone?
+@ دکان والے کو کیا کیا بتاتے ہیں؟ | दुकान वाले को क्या-क्या बताते हैं? | dukaan waale ko kya-kya bataate hain? | What do you tell the shopkeeper?
+@ پیسے کٹ جائیں اور ریچارج نہ ہو تو؟ | पैसे कट जाएँ और रिचार्ज न हो तो? | paise kat jaayein aur recharge na ho to? | What if the money goes and there's no top-up?
+# flat_tyre | routine | 3 | Getting a puncture mended | پنکچر لگوانا | पंचर लगवाना | puncture lagwaana | errands
+@ پنکچر کا پتا کیسے چلتا ہے؟ | पंचर का पता कैसे चलता है? | puncture ka pata kaise chalta hai? | How do you find out you have a puncture?
+@ گاڑی دکان تک کیسے لے جاتے ہیں؟ | गाड़ी दुकान तक कैसे ले जाते हैं? | gaadi dukaan tak kaise le jaate hain? | How do you get the vehicle to the shop?
+@ پنکچر والا سوراخ کیسے ڈھونڈتا ہے؟ | पंचर वाला सुराख़ कैसे ढूँढता है? | puncture waala suraakh kaise dhoondhta hai? | How does the puncture man find the hole?
+@ جب تک کام ہوتا ہے، آپ کیا کرتے ہیں؟ | जब तक काम होता है, आप क्या करते हैं? | jab tak kaam hota hai, aap kya karte hain? | What do you do while the work is going on?
+# buying_clothes | routine | 3 | Buying clothes | کپڑے خریدنا | कपड़े ख़रीदना | kapde khareedna | errands
+@ دکان والا بٹھا کر کیا کیا دکھاتا ہے؟ | दुकान वाला बिठाकर क्या-क्या दिखाता है? | dukaan waala bithaakar kya-kya dikhaata hai? | What does the shopkeeper show you once you've sat down?
+@ رنگ پسند نہ آئے تو کیا کہتے ہیں؟ | रंग पसंद न आए तो क्या कहते हैं? | rang pasand na aaye to kya kehte hain? | What do you say if you don't like the colour?
+@ دام کم کیسے کرواتے ہیں؟ | दाम कम कैसे करवाते हैं? | daam kam kaise karwaate hain? | How do you get the price down?
+@ کچھ لیے بغیر کیسے نکلتے ہیں؟ | कुछ लिए बग़ैर कैसे निकलते हैं? | kuchh liye baghair kaise nikalte hain? | How do you leave without buying anything?
+# buying_shoes | routine | 3 | Buying shoes | جوتے خریدنا | जूते ख़रीदना | joote khareedna | errands
+@ ناپ کیسے بتاتے ہیں؟ | नाप कैसे बताते हैं? | naap kaise bataate hain? | How do you say your size?
+@ پہن کر کیا کیا دیکھتے ہیں؟ | पहनकर क्या-क्या देखते हैं? | pehankar kya-kya dekhte hain? | What do you check when you try them on?
+@ جوتا تنگ ہو تو کیا کہتے ہیں؟ | जूता तंग हो तो क्या कहते हैं? | joota tang ho to kya kehte hain? | What do you say if the shoe is tight?
+@ پرانے جوتوں کا کیا کرتے ہیں؟ | पुराने जूतों का क्या करते हैं? | puraane jooton ka kya karte hain? | What do you do with the old shoes?
+# paying_bill | routine | 3 | Paying the electricity bill | بجلی کا بل بھرنا | बिजली का बिल भरना | bijli ka bill bharna | errands
+@ بل کیسے آتا ہے؟ | बिल कैसे आता है? | bill kaise aata hai? | How does the bill come?
+@ بل آنے پر سب سے پہلے کیا دیکھتے ہیں؟ | बिल आने पर सबसे पहले क्या देखते हैं? | bill aane par sabse pehle kya dekhte hain? | What do you look at first when it comes?
+@ پیسے کہاں اور کیسے بھرتے ہیں؟ | पैसे कहाँ और कैसे भरते हैं? | paise kahaan aur kaise bharte hain? | Where and how do you pay?
+@ بل بہت زیادہ آ جائے تو کیا کرتے ہیں؟ | बिल बहुत ज़्यादा आ जाए तो क्या करते हैं? | bill bahut zyaada aa jaaye to kya karte hain? | What do you do if the bill is far too high?
+# city_bus | routine | 3 | Taking a city bus | شہر کی بس میں | शहर की बस में | shehr ki bas mein | travel
+@ کیسے پتا چلتا ہے کہ کون سی بس لینی ہے؟ | कैसे पता चलता है कि कौन सी बस लेनी है? | kaise pata chalta hai ki kaun si bas leni hai? | How do you know which bus to take?
+@ بس میں بھیڑ ہو تو کیسے چڑھتے ہیں؟ | बस में भीड़ हो तो कैसे चढ़ते हैं? | bas mein bheed ho to kaise chadhte hain? | How do you get on if the bus is crowded?
+@ ٹکٹ کس سے اور کیسے لیتے ہیں؟ | टिकट किससे और कैसे लेते हैं? | ticket kisse aur kaise lete hain? | Who do you get a ticket from, and how?
+@ اترنے سے پہلے کیا کرتے ہیں؟ | उतरने से पहले क्या करते हैं? | utarne se pehle kya karte hain? | What do you do before getting off?
+# rickshaw_ride | routine | 3 | Taking a rickshaw | رکشے سے جانا | रिक्शे से जाना | rickshe se jaana | travel
+@ رکشا کیسے روکتے ہیں؟ | रिक्शा कैसे रोकते हैं? | ricksha kaise rokte hain? | How do you stop a rickshaw?
+@ بیٹھنے سے پہلے کیا طے کرتے ہیں؟ | बैठने से पहले क्या तय करते हैं? | baithne se pehle kya tay karte hain? | What do you settle before getting in?
+@ راستہ کیسے بتاتے ہیں؟ | रास्ता कैसे बताते हैं? | raasta kaise bataate hain? | How do you tell him the way?
+@ چھٹے نہ ہوں تو کیا ہوتا ہے؟ | छुट्टे न हों तो क्या होता है? | chhutte na hon to kya hota hai? | What happens if there's no change?
+# train_journey | routine | 3 | Catching a train | ریل کا سفر | रेल का सफ़र | rel ka safar | travel
+@ سفر سے ایک دن پہلے کیا کیا تیاری ہوتی ہے؟ | सफ़र से एक दिन पहले क्या-क्या तैयारी होती है? | safar se ek din pehle kya-kya taiyaari hoti hai? | What gets done the day before a journey?
+@ اسٹیشن پہنچ کر کیا کیا دیکھتے ہیں؟ | स्टेशन पहुँचकर क्या-क्या देखते हैं? | station pahunchkar kya-kya dekhte hain? | What do you look for at the station?
+@ اپنی جگہ پر کوئی اور بیٹھا ہو تو؟ | अपनी जगह पर कोई और बैठा हो तो? | apni jagah par koi aur baitha ho to? | What if someone else is in your seat?
+@ راستے میں وقت کیسے گزرتا ہے؟ | रास्ते में वक़्त कैसे गुज़रता है? | raaste mein waqt kaise guzarta hai? | How does the time pass on the way?
+# taxi_by_phone | routine | 3 | Calling a taxi by phone | فون سے ٹیکسی بلانا | फ़ोन से टैक्सी बुलाना | phone se taxi bulaana | travel
+@ ٹیکسی کیسے بلاتے ہیں؟ | टैक्सी कैसे बुलाते हैं? | taxi kaise bulaate hain? | How do you call a taxi?
+@ ڈرائیور فون کرے تو کیا بتاتے ہیں؟ | ड्राइवर फ़ोन करे तो क्या बताते हैं? | driver phone kare to kya bataate hain? | What do you tell the driver if he rings?
+@ کیسے پہچانتے ہیں کہ یہی گاڑی ہے؟ | कैसे पहचानते हैं कि यही गाड़ी है? | kaise pehchaante hain ki yahi gaadi hai? | How do you know it's the right car?
+@ اترتے وقت کیا کیا کرتے ہیں؟ | उतरते वक़्त क्या-क्या करते हैं? | utarte waqt kya-kya karte hain? | What do you do as you get out?
+# crossing_road | routine | 3 | Crossing a busy road | سڑک پار کرنا | सड़क पार करना | sadak paar karna | travel
+@ کھڑے ہو کر کیا دیکھتے ہیں؟ | खड़े होकर क्या देखते हैं? | khade hokar kya dekhte hain? | What do you look at while you stand there?
+@ گاڑیاں نہ رکیں تو کیا کرتے ہیں؟ | गाड़ियाँ न रुकें तो क्या करते हैं? | gaadiyaan na rukein to kya karte hain? | What do you do if the cars won't stop?
+@ ہاتھ سے کیا اشارہ کرتے ہیں؟ | हाथ से क्या इशारा करते हैं? | haath se kya ishaara karte hain? | What sign do you make with your hand?
+@ ساتھ میں بچہ یا کوئی بزرگ ہو تو کیا بدلتا ہے؟ | साथ में बच्चा या कोई बुज़ुर्ग हो तो क्या बदलता है? | saath mein bachcha ya koi buzurg ho to kya badalta hai? | What changes if a child or an elderly person is with you?
+# petrol_pump | routine | 3 | Filling up with petrol | پیٹرول بھروانا | पेट्रोल भरवाना | petrol bharwaana | travel
+@ پمپ پر گاڑی کہاں لگاتے ہیں؟ | पंप पर गाड़ी कहाँ लगाते हैं? | pump par gaadi kahaan lagaate hain? | Where do you pull up at the pump?
+@ کتنا چاہیے، کیسے بتاتے ہیں؟ | कितना चाहिए, कैसे बताते हैं? | kitna chaahiye, kaise bataate hain? | How do you say how much you want?
+@ بھرتے وقت کیا دھیان سے دیکھتے ہیں؟ | भरते वक़्त क्या ध्यान से देखते हैं? | bharte waqt kya dhyaan se dekhte hain? | What do you watch closely while it's being filled?
+@ ہوا کہاں اور کیسے بھرواتے ہیں؟ | हवा कहाँ और कैसे भरवाते हैं? | hawa kahaan aur kaise bharwaate hain? | Where and how do you get air put in?
+# asking_the_way | routine | 3 | Finding a house you've never been to | نیا پتا ڈھونڈنا | नया पता ढूँढना | naya pata dhoondhna | travel
+@ راستہ کس سے پوچھتے ہیں؟ | रास्ता किससे पूछते हैं? | raasta kisse poochhte hain? | Who do you ask for the way?
+@ بات کیسے شروع کرتے ہیں؟ | बात कैसे शुरू करते हैं? | baat kaise shuru karte hain? | How do you begin?
+@ لوگ راستہ بتاتے وقت کن چیزوں کا نام لیتے ہیں؟ | लोग रास्ता बताते वक़्त किन चीज़ों का नाम लेते हैं? | log raasta bataate waqt kin cheezon ka naam lete hain? | What things do people mention when they give directions?
+@ پھر بھی گھر نہ ملے تو کیا کرتے ہیں؟ | फिर भी घर न मिले तो क्या करते हैं? | phir bhi ghar na mile to kya karte hain? | What do you do if you still can't find the house?
+# seeing_doctor | routine | 3 | Seeing a doctor | ڈاکٹر کو دکھانا | डॉक्टर को दिखाना | doctor ko dikhaana | care
+@ پہنچ کر سب سے پہلے کیا کرتے ہیں؟ | पहुँचकर सबसे पहले क्या करते हैं? | pahunchkar sabse pehle kya karte hain? | What do you do first when you get there?
+@ ڈاکٹر کیا کیا پوچھتے ہیں؟ | डॉक्टर क्या-क्या पूछते हैं? | doctor kya-kya poochhte hain? | What does the doctor ask?
+@ ڈاکٹر کیسے دیکھتے ہیں کہ کیا ہوا ہے؟ | डॉक्टर कैसे देखते हैं कि क्या हुआ है? | doctor kaise dekhte hain ki kya hua hai? | How does the doctor find out what's wrong?
+@ وہاں سے نکل کر کہاں جاتے ہیں؟ | वहाँ से निकलकर कहाँ जाते हैं? | wahaan se nikalkar kahaan jaate hain? | Where do you go when you leave?
+# medicine_shop | routine | 3 | Getting medicine | دوا لینا | दवा लेना | dawa lena | care
+@ پرچی دکھاتے ہیں یا خود بتاتے ہیں؟ | पर्ची दिखाते हैं या ख़ुद बताते हैं? | parchi dikhaate hain ya khud bataate hain? | Do you show a prescription, or say it yourself?
+@ دکان والا دوا دیتے وقت کیا سمجھاتا ہے؟ | दुकान वाला दवा देते वक़्त क्या समझाता है? | dukaan waala dawa dete waqt kya samjhaata hai? | What does the shopkeeper explain as he gives it to you?
+@ وہ دوا نہ ملے تو کیا ہوتا ہے؟ | वह दवा न मिले तो क्या होता है? | woh dawa na mile to kya hota hai? | What happens if they don't have that medicine?
+@ گھر پر دوا کب اور کیسے کھاتے ہیں؟ | घर पर दवा कब और कैसे खाते हैं? | ghar par dawa kab aur kaise khaate hain? | When and how do you take it at home?
+# haircut | routine | 3 | Getting a haircut | بال کٹوانا | बाल कटवाना | baal katwaana | care
+@ اپنی باری آنے تک کیا کرتے ہیں؟ | अपनी बारी आने तक क्या करते हैं? | apni baari aane tak kya karte hain? | What do you do until your turn comes?
+@ کیسے بال رکھنے ہیں، یہ کیسے بتاتے ہیں؟ | कैसे बाल रखने हैं, यह कैसे बताते हैं? | kaise baal rakhne hain, yeh kaise bataate hain? | How do you say what kind of cut you want?
+@ بال کاٹتے وقت کیا باتیں ہوتی ہیں؟ | बाल काटते वक़्त क्या बातें होती हैं? | baal kaatte waqt kya baatein hoti hain? | What do you talk about during the haircut?
+@ بال زیادہ کٹ جائیں تو کیا کہتے ہیں؟ | बाल ज़्यादा कट जाएँ तो क्या कहते हैं? | baal zyaada kat jaayein to kya kehte hain? | What do you say if too much gets cut off?
+# dentist | routine | 3 | Going to the dentist | دانت دکھانے جانا | दाँत दिखाने जाना | daant dikhaane jaana | care
+@ دانت میں درد ہو تو پہلے گھر پر کیا کرتے ہیں؟ | दाँत में दर्द हो तो पहले घर पर क्या करते हैं? | daant mein dard ho to pehle ghar par kya karte hain? | What do you first do at home for toothache?
+@ کرسی پر بٹھا کر ڈاکٹر کیا کہتے ہیں؟ | कुर्सी पर बिठाकर डॉक्टर क्या कहते हैं? | kursi par bithaakar doctor kya kehte hain? | What does the dentist say once you're in the chair?
+@ درد ہو تو کیسے بتاتے ہیں؟ | दर्द हो तो कैसे बताते हैं? | dard ho to kaise bataate hain? | How do you let them know if it hurts?
+@ اس کے بعد کیا کھا سکتے ہیں اور کیا نہیں؟ | इसके बाद क्या खा सकते हैं और क्या नहीं? | iske baad kya kha sakte hain aur kya nahin? | What can you eat afterwards, and what not?
+# visiting_home | routine | 3 | Visiting someone's home | کسی کے گھر جانا | किसी के घर जाना | kisi ke ghar jaana | people
+@ جانے سے پہلے بتاتے ہیں یا ایسے ہی چلے جاتے ہیں؟ | जाने से पहले बताते हैं या ऐसे ही चले जाते हैं? | jaane se pehle bataate hain ya aise hi chale jaate hain? | Do you let them know, or just go?
+@ دروازے پر کیا کیا ہوتا ہے؟ | दरवाज़े पर क्या-क्या होता है? | darwaaze par kya-kya hota hai? | What happens at the door?
+@ کھانے کو کچھ دیں تو کیا کہتے ہیں؟ | खाने को कुछ दें तो क्या कहते हैं? | khaane ko kuchh dein to kya kehte hain? | What do you say when they offer you something to eat?
+@ جانے کی بات کیسے کرتے ہیں؟ | जाने की बात कैसे करते हैं? | jaane ki baat kaise karte hain? | How do you bring up leaving?
+# wedding_guest | routine | 3 | Going to a wedding | شادی میں جانا | शादी में जाना | shaadi mein jaana | people
+@ کیا پہننا ہے، یہ کیسے طے ہوتا ہے؟ | क्या पहनना है, यह कैसे तय होता है? | kya pehanna hai, yeh kaise tay hota hai? | How is it decided what to wear?
+@ وہاں پہنچ کر پہلے کس سے ملتے ہیں؟ | वहाँ पहुँचकर पहले किससे मिलते हैं? | wahaan pahunchkar pehle kisse milte hain? | Who do you greet first when you arrive?
+@ تحفہ یا پیسے کیسے دیتے ہیں؟ | तोहफ़ा या पैसे कैसे देते हैं? | tohfa ya paise kaise dete hain? | How do you give a present or money?
+@ کھانا کب اور کیسے ہوتا ہے؟ | खाना कब और कैसे होता है? | khaana kab aur kaise hota hai? | When and how is the food served?
+# birthday | routine | 3 | A birthday at home | گھر پر سالگرہ | घर पर सालगिरह | ghar par saalgirah | people
+@ ایک دن پہلے کیا کیا کرتے ہیں؟ | एक दिन पहले क्या-क्या करते हैं? | ek din pehle kya-kya karte hain? | What do you do the day before?
+@ کس کس کو بلاتے ہیں؟ | किस-किस को बुलाते हैं? | kis-kis ko bulaate hain? | Who do you invite?
+@ کیک کاٹتے وقت کیا ہوتا ہے؟ | केक काटते वक़्त क्या होता है? | cake kaatte waqt kya hota hai? | What happens when the cake is cut?
+@ سب کے جانے کے بعد کیا کرتے ہیں؟ | सबके जाने के बाद क्या करते हैं? | sabke jaane ke baad kya karte hain? | What do you do after everyone has gone?
+# cinema_trip | routine | 3 | Going to see a film | فلم دیکھنے جانا | फ़िल्म देखने जाना | film dekhne jaana | people
+@ کون سی فلم دیکھنی ہے، یہ کیسے طے ہوتا ہے؟ | कौन सी फ़िल्म देखनी है, यह कैसे तय होता है? | kaun si film dekhni hai, yeh kaise tay hota hai? | How do you settle which film to see?
+@ ٹکٹ کیسے لیتے ہیں؟ | टिकट कैसे लेते हैं? | ticket kaise lete hain? | How do you get the tickets?
+@ اندھیرے میں اپنی جگہ کیسے ڈھونڈتے ہیں؟ | अँधेरे में अपनी जगह कैसे ढूँढते हैं? | andhere mein apni jagah kaise dhoondhte hain? | How do you find your seat in the dark?
+@ فلم کے بعد کیا باتیں ہوتی ہیں؟ | फ़िल्म के बाद क्या बातें होती हैं? | film ke baad kya baatein hoti hain? | What do you talk about after the film?
 # shared_outing | reminisce | 3 | Remembering a shared outing | ایک ساتھ گزرا کوئی دن | एक साथ गुज़रा कोई दिन | ek saath guzra koi din
 @ اس دن ہم سب سے پہلے کہاں پہنچے تھے؟ | उस दिन हम सबसे पहले कहाँ पहुँचे थे? | us din hum sabse pehle kahaan pahunche the? | Where did we arrive first that day?
 @ وہاں کا ماحول کیسا تھا؟ | वहाँ का माहौल कैसा था? | wahaan ka maahaul kaisa tha? | What was the atmosphere like there?

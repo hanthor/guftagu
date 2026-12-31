@@ -22,11 +22,10 @@ The central activity. Pick a tale the learner knows from childhood, hear it told
 Buying bread, seeing a doctor, catching a train: told step by step by someone who does it, about something the learner has done too.
 - Must: at least 40 everyday events to choose from, marked when the learner has lived through them.
 - Must: six steps kept in order: list, expand, record, clear up, new words, tell it back.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P2-03
-- Have: app/src/main/assets/languages/ur/interviews.txt, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt
-- Gap: Two guides for routines; the steps aren't followed through to a recording on the shelf.
+- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Events.kt#enum class EventStep, ui/src/commonMain/kotlin/app/guftagu/EventScreen.kt, core/src/commonTest/kotlin/app/guftagu/EventsTest.kt#theSixStepsComeInOrder, ui/src/jvmTest/kotlin/app/guftagu/EventScreensTest.kt
 - Check: routine_guides >= 40
 - Audit: scripts_and_reminiscing_3a
 - Source: Phase 3 guide, scripts of life
@@ -92,9 +91,10 @@ When a learner is reaching for a form, flood them with it.
 ### P3-09 · Lists to draw on
 - Must: the pair keeps lists of events, shared days, places and situations, and picks the next one from them.
 - Must: each shows what has been recorded, cleared up, and told back.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P3-02
+- Have: core/src/commonMain/kotlin/app/guftagu/Lists.kt#enum class ListKind, ui/src/commonMain/kotlin/app/guftagu/ListsScreen.kt#Do this next, core/src/commonTest/kotlin/app/guftagu/ListsTest.kt#eachShowsHowFarItHasGot, ui/src/jvmTest/kotlin/app/guftagu/ListsScreensTest.kt
 - Source: Phase 3 guide, planning a week
 
 ## 3B: stories from here

@@ -41,8 +41,11 @@ private class RecapRecorder : StoryAudioRecorder {
     override val available = true
     override var recording by mutableStateOf(false)
     override var elapsedSeconds by mutableFloatStateOf(0f)
+    override val canHold = true
+    override var held by mutableStateOf(false)
+    override fun hold(on: Boolean) { held = on; if (!on) elapsedSeconds += 5f }
     override fun start(onError: (String) -> Unit): Boolean {
-        recording = true
+        recording = true; held = false
         elapsedSeconds = 5f
         return true
     }
@@ -113,6 +116,7 @@ private class RecapTransport(private val targetLib: RecapMemoryLibrary) : PeerTr
                     segments = emptyList(),
                     sent = true,
                     newWord = NewWords.sent(meta.sessionId, meta.stepId, meta.panelPath),
+                    retold = Retellings.sent(meta.sessionId, meta.stepId, meta.panelPath),
                 ),
             )
         }
@@ -354,5 +358,94 @@ class StripAndRecapScreensTest {
 
         ui.runOnIdle { role = "learner" }; ui.waitForIdle()
         ui.onNodeWithText("New words from your helper").performScrollTo().assertIsDisplayed()
+    }
+
+    private fun assertNoLatin() = ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()
+        .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }
+        .forEach { assertFalse(Regex("[A-Za-z]").containsMatchIn(it.text), "The helper sees Latin letters: ${it.text}") }
+
+    /** Records all three tellings, turning every picture in the first two. The third has none to turn. */
+    private fun tellThreeTimes(pages: Int, check: () -> Unit = {}) {
+        // Slowly: the recording waits at each new picture until they have talked it over.
+        tap("रिकॉर्ड कीजिए"); check()
+        repeat(pages - 1) { tap("अगली तस्वीर"); check(); tap("आगे रिकॉर्ड कीजिए") }
+        ui.onAllNodesWithText("अगली तस्वीर").assertCountEquals(0); tap("कहानी पूरी हुई")
+        tap("रिकॉर्ड कीजिए"); repeat(pages - 1) { tap("अगली तस्वीर"); ui.onAllNodesWithText("आगे रिकॉर्ड कीजिए").assertCountEquals(0) }; tap("कहानी पूरी हुई")
+        tap("रिकॉर्ड कीजिए"); ui.onAllNodesWithText("अगली तस्वीर").assertCountEquals(0); check(); tap("कहानी पूरी हुई")
+    }
+
+    /** Plays nothing, but stands where it is told to. */
+    private class Placed : Playing by NoClips {
+        var clip by mutableStateOf<Clip?>(null); override var position by mutableFloatStateOf(0f)
+        override val playing get() = clip != null
+        override fun on(clip: Clip) = this.clip?.id == clip.id
+        override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { this.clip = clip; position = from }
+        override fun stop() { clip = null }
+    }
+
+    @Test fun aFinishedStoryIsToldThreeTimesHeardAndToldBack() {
+        val lib = RecapMemoryLibrary(); val player = Placed()
+        val env = makeEnv(lib = lib, recorder = RecapRecorder(), clips = player)
+        var route by mutableStateOf("")
+        show(env) {
+            when (route.substringBefore(':')) {
+                "" -> TogetherScreen(env) { route = it }
+                Retellings.PAGE -> RetoldScreen(env, route.substringAfter(':')) { route = it }
+                else -> TellScreen(env, null, {}, Retellings.prompt(route.substringAfter(':')))
+            }
+        }
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        val pages = Together.story(Together.nextTale(emptyMap())).pages
+        while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) tap("आगे")
+        tellThreeTimes(pages.size)
+        assertEquals(Way.entries.toList(), lib.stories.map { it.retold!!.way }); assertTrue(lib.stories.all { it.retold!!.page == pages[0] })
+        assertEquals(List(pages.size - 1) { 5f * (it + 1) }, lib.stories[0].retold!!.turns, "the time it was held isn't counted")
+        assertEquals(pages.size - 1, lib.stories[1].retold!!.turns.size); assertEquals(emptyList(), lib.stories[2].retold!!.turns)
+
+        tap("Hear the story, then tell it"); tap("Play")
+        ui.onNodeWithTag(pages[0]).assertExists()
+        ui.runOnIdle { player.position = 11f }; ui.waitForIdle()
+        ui.onNodeWithTag(pages[2]).assertExists(); ui.onNodeWithTag(pages[0]).assertDoesNotExist()
+        tap("Picture 2"); assertEquals(5f, player.position)
+        tap("Hear the next telling"); tap("Hear the next telling")
+        ui.onNodeWithTag(pages[0]).assertDoesNotExist()
+        tap("Now tell it yourself")
+        assertTrue(lib.stories.all { "clip:${it.id}" in env.store.finished })
+        assertEquals(3, Shelf.all(lib.clips, env.store).size)
+        ui.onNodeWithContentDescription("Picture 1").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun aLearnerWhoOnlyListensIsNotAskedToTell() {
+        val lib = RecapMemoryLibrary(); val page = Together.story("croc").pages[0]
+        lib.saveStory(PrivateStory(Retellings.id("s", Way.FLOW), "x", "Dadi", StorySource.NURTURER, "/tmp/x.m4a", seconds = 9f, segments = emptyList(), retold = Retold("s", page, Way.FLOW)))
+        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true, level = 2, listenOnly = true) } }
+        val env = makeEnv(store, lib)
+        show(env) { RetoldScreen(env, "s") {} }
+        ui.onAllNodesWithText("Now tell it yourself").assertCountEquals(0); tap("Finish")
+        assertEquals(1, Shelf.all(lib.clips, store).size)
+    }
+
+    @Test fun theStoryGoesFromTheHelpersPhoneToTheLearners() {
+        val nurturerLib = RecapMemoryLibrary(); val learnerLib = RecapMemoryLibrary()
+        val nurturerTransport = RecapTransport(nurturerLib); val learnerTransport = RecapTransport(learnerLib)
+        nurturerTransport.peer = learnerTransport; learnerTransport.peer = nurturerTransport
+        val nurturer = makeEnv(lib = nurturerLib, transport = nurturerTransport, recorder = RecapRecorder()); val learner = makeEnv(lib = learnerLib, transport = learnerTransport)
+        nurturer.attachLiveTransport(); learner.attachLiveTransport()
+        val start = PairProtocol.ControlFrame.SessionStart("sess_past_1", "nurturer", "story", "croc")
+        nurturer.startPairedSession(start, "nurturer"); learner.startPairedSession(start, "learner")
+        repeat(nurturer.liveSession!!.together.left) { i ->
+            val on = PairProtocol.ControlFrame.StepAdvance("sess_past_1", i, true)
+            nurturer.liveSession = PairedSession.apply(nurturer.liveSession!!, on); learner.liveSession = PairedSession.apply(learner.liveSession!!, on)
+        }
+        var role by mutableStateOf("nurturer"); var opened = ""
+        show(nurturer) { key(role) { PairedTogetherScreen(if (role == "learner") learner else nurturer, role) { opened = it } } }
+        val pages = Together.story("croc").pages
+        tellThreeTimes(pages.size, ::assertNoLatin); assertNoLatin()
+        ui.onNodeWithText("तीनों बार", substring = true).assertExists()
+        assertEquals(Way.entries.map { Retellings.id("sess_past_1", it) }, learnerLib.stories.map { it.id })
+        assertEquals(pages.size - 1, learnerLib.stories[0].retold!!.turns.size)
+
+        ui.runOnIdle { role = "learner" }; ui.waitForIdle()
+        tap("Hear the story, then tell it"); assertEquals("past:sess_past_1", opened)
     }
 }
