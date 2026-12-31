@@ -38,6 +38,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Role-plays for two** (Practise, Together): twelve situations from daily life for a learner and a helper with one phone, such as a ride from the station or a lost bag. Each reads a secret card that says what they want, never what to say. They talk until it's settled, then swap parts, and something is different. In **Be me for a while** the helper plays the learner first, so the learner hears what they could say, and then plays themselves. Both rounds can be recorded and gone through, in the app and in the browser.
 
+**At the market** (Practise, Ear training and Together): ask what something costs, bargain, pay with notes and coins of our own drawing, and count the change. Someone alone hears both sides first, then takes each side aloud. Two people each read a secret card, bargain in their own words with the money on the screen between them, and swap parts, in the app and in the browser.
+
 **Watch a film together** (Practise, Together): fourteen films and serials to go through with a helper, eight in Hindi and six in Urdu, each with three or four scenes and a question for each step. The learner first says what they see with the sound off, then what they understood with it on, clears up the rest with the helper, and asks why. The films open outside Guftagu. [How it was made, and what is unchecked](docs/film-guides.md).
 
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
