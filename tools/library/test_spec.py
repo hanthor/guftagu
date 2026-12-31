@@ -74,3 +74,14 @@ def test_what_most_waits_for_comes_first():
 
 def test_links_go_to_the_heading():
     assert read(GOOD)[0][0].link == 'phase-1.md#p1-01--one'
+
+
+def test_every_activity_is_on_the_way_through_its_level():
+    entries, _ = read(GOOD.replace('Status: missing', 'Status: partial'))
+    road = lambda *steps, aside='': '\n'.join(f'RoadItem("{s}", "A title")' for s in steps) + aside
+    assert spec.path_problems(entries, road('P1-01', 'P1-02', 'P1-03')) == []
+    assert spec.path_problems(entries, road('P1-01', 'P1-02', aside='"P1-03" to "why"')) == []
+    assert ["P1-02: learners don't see it" in f for f in spec.path_problems(entries, road('P1-01', 'P1-03'))] == [True]
+    assert ['P1-02: stands after P1-03' in f for f in spec.path_problems(entries, road('P1-01', 'P1-03', 'P1-02'))] == [True]
+    assert 'not in the specification' in spec.path_problems(entries, road('P1-01', 'P1-02', 'P1-03', 'P1-09'))[0]
+    assert 'both ALL and ASIDE' in spec.path_problems(entries, road('P1-01', 'P1-02', 'P1-03', aside='"P1-03" to "why"'))[0]
