@@ -7,7 +7,7 @@ import swaps from './swaps.js'
 
 /** Makes these pages, out of the pieces that all pages are made of (app.js) and those for recording and playing (own.js). */
 export default function pages(kit, bits) {
-  const { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL } = bits
+  const { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL } = bits
   const { tr, quiet, page, button, link, chip, scripts, speak, picture, lost, go, timed, hush } = kit
   const say = line => h('div', { class: 'panel soft' }, scripts(line), speak(line)), trouble = () => h('p', { class: 'hide', role: 'alert' })
   const warn = (box, text) => { box.textContent = tr(text); box.classList.remove('hide') }
@@ -75,7 +75,7 @@ export default function pages(kit, bits) {
   }
 
   // ---- Telling a helper something at length.
-  const TALES = '/tales', loadTales = () => Promise.all(['stories', 'bridge', 'tales'].map(x => kit.load[x]()))
+  const TALES = '/tales', STRETCH = '/stretch', loadTales = () => Promise.all(['stories', 'bridge', 'tales', 'stretch'].map(x => kit.load[x]()))
   async function tales() {
     const q = at(), mine = location.href; await Promise.all([hold(), loadTales()]); if (mine !== location.href) return
     if (q.get('n')) return tale(q.get('n')); if (q.get('kind')) return taleKind(q.get('kind'))
@@ -83,41 +83,49 @@ export default function pages(kit, bits) {
     page({ title: tr('Tell it to your helper'), back: '/practise/together' }, quiet("You do the talking. When you've got it all across, your helper tells the same thing their own way, and you keep the recording."),
       a.going.length > 0 && [h('h2', {}, tr('Go on with')), list(a.going.map(t => entry(`/tales?n=${t.id}`, t.name, t.sub))), h('h2', {}, tr('Something new'))], list(a.kinds.map(x => entry(`/tales?kind=${x.id}`, x.label, x.sub, false, x.pic))))
   }
+  /** Longer talk about the same subjects for days on end: arguing, explaining, giving a talk, and the long story. */
+  async function stretch() {
+    const mine = location.href; await Promise.all([hold(), loadTales()]); if (mine !== location.href) return
+    const a = own().stretch()
+    page({ title: tr('Talks that stretch you'), back: '/practise/together' }, quiet('Give this twenty or thirty minutes each time you meet. Keep two or three subjects going, and come back to them for days: each day has a new question about them.'),
+      a.going.length > 0 && [h('h2', {}, tr('Go on with')), list(a.going.map(t => entry(`/tales?n=${t.id}`, t.name, t.sub))), h('h2', {}, tr('Something new'))], list(a.kinds.map(x => entry(`/tales?kind=${x.id}`, x.label, x.sub, false, x.pic))))
+  }
   function taleKind(kind) {
     const a = own().taleKind(kind); if (!a) return lost()
     const begin = (text, about = '') => { const id = own().taleNew(kind, text, about, Date.now()); if (id) go(`/tales?n=${id}`) }, some = [...a.heard, ...a.ideas]
-    page({ title: a.label, back: TALES }, quiet_(a.sub), adding(a.hint, a.most, t => begin(t)), a.heard.length ? h('h3', {}, tr("Stories you've heard here")) : some.length > 0 && h('h3', {}, tr('Or begin with one of these')),
+    page({ title: a.label, back: a.stretch ? STRETCH : TALES }, quiet_(a.sub), adding(a.hint, a.most, t => begin(t)), a.heard.length ? h('h3', {}, tr("Stories you've heard here")) : some.length > 0 && h('h3', {}, tr('Or begin with one of these')),
       h('div', { class: 'row' }, some.map(x => button(x.name, () => begin('', x.about), 'chip'))), a.all.length > 0 && [h('h2', {}, tr('Begun already')), list(a.all.map(t => entry(`/tales?n=${t.id}`, t.name, t.sub, t.done)))], PRIVATE())
   }
   const quiet_ = text => h('p', { class: 'quiet' }, text)
   async function tale(id) {
     const mine = location.href, rows = await hold(); if (mine !== location.href) return
     const t = own().tale(id); if (!t) return lost()
+    const TOP = t.stretch ? STRETCH : TALES
     const signal = kit.signal(), [time, to] = timed(), again = () => tale(id), step = f => to(f), news = t.kind === 'news', sound = r => r && rows.get(r.id)?.blob && play(rows.get(r.id).blob, signal, { seconds: r.seconds }); kit.leave(time)
     const WAYS = { TELL: () => tellPart(id), RECORD: record, CLEAR: clear }
-    function record() { recording({ title: tr('Your helper tells it'), back: TALES, called: t.called, ask: t.retell, how: tr("Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards."), apart: 'tale', keep: s => { own().taleKept(id, s); step(again) } }) }
+    function record() { recording({ title: tr('Your helper tells it'), back: TOP, called: t.called, ask: t.retell, how: tr("Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards."), apart: 'tale', keep: s => { own().taleKept(id, s); step(again) } }) }
     function clear() {
       const signal = kit.signal(), s = t.parts.at(-1).story
-      page({ title: tr('Clear it up'), back: TALES, bottom: button(tr("It's all clear now"), () => { own().taleClear(id); step(again) }, 'main') }, quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your helper says the things that were hard for you."),
+      page({ title: tr('Clear it up'), back: TOP, bottom: button(tr("It's all clear now"), () => { own().taleClear(id); step(again) }, 'main') }, quiet("You know what it's about: it's your own story, or one you've just talked over. Listen for how your helper says the things that were hard for you."),
         h('div', { class: 'look panel' }, h('h3', {}, tr('The whole recording')), play(rows.get(s.id).blob, signal, { seconds: s.seconds })), oneOf(own().unclear()))
     }
-    const parts = t.parts.map((p, i) => h('div', { class: 'panel' + (i === t.parts.length - 1 && t.step ? ' soft' : ''), 'data-part': p.n }, h('div', { class: 'row' }, h('h3', { class: 'grow', dir: 'auto' }, t.more ? tr('Part %d', p.n) : t.name), p.whole && h('span', { class: 'fit' }, tr('Done'))),
-      p.told ? quiet_(p.when) : quiet('Not told yet'), p.note && [quiet('It stopped here:'), written(p.note)], p.story && [quiet_([tr("Your helper's telling"), p.story.speaker].filter(Boolean).join(' · ')), sound(p.story)], p.mine && link(`${tr('Your own telling')} · ${p.mine.when}`, `/told?n=${p.mine.id}`),
+    const parts = t.parts.map((p, i) => h('div', { class: 'panel' + (i === t.parts.length - 1 && t.step ? ' soft' : ''), 'data-part': p.n }, h('div', { class: 'row' }, h('h3', { class: 'grow', dir: 'auto' }, t.stretch ? tr('Day %d', p.n) : t.more ? tr('Part %d', p.n) : t.name), p.whole && h('span', { class: 'fit' }, tr('Done'))),
+      p.ask && quiet_(p.ask), p.told ? quiet_(p.when) : quiet('Not told yet'), p.note && [quiet('It stopped here:'), written(p.note)], p.story && [quiet_([tr("Your helper's telling"), p.story.speaker].filter(Boolean).join(' · ')), sound(p.story)], p.mine && [link(`${t.stretch ? tr('Listen to yourself and mark it') : tr('Your own telling')} · ${p.mine.when}`, `/told?n=${p.mine.id}`), t.stretch && link(tr('Give it again'), `/tell?again=${p.mine.id}`, 'edge', 'mic')],
       i === t.parts.length - 1 && p.told && h('div', { class: 'row' }, t.kind === 'parts' && button(p.note ? tr('Change where it stopped') : tr('Write down where it stopped'), () => step(WAYS.TELL)), p.story && button(tr('Record your helper again'), () => step(record))))).reverse()
-    page({ title: t.name, back: TALES, bottom: t.step ? button(t.next, () => step(WAYS[t.step]), 'main') : t.goesOn && button(news ? tr("What's new about it?") : tr('Tell the next part'), () => { own().taleOn(id); step(() => tellPart(id)) }, 'main') },
-      quiet_(t.label), t.over && quiet('This story is finished.'), parts, t.goesOn && button(news ? tr('Nobody talks about it any more') : tr('That was the end of the story'), () => { own().taleOver(id, true); step(again) }, 'edge'), t.over && button(tr("There's more to it after all"), () => { own().taleOver(id, false); step(again) }, 'edge'),
-      (t.done || t.goesOn) && quiet('Now tell it to someone else too. It gets better every time.'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TALES, true) }))
+    page({ title: t.name, back: TOP, bottom: t.step ? button(t.next, () => step(WAYS[t.step]), 'main') : t.goesOn && button(news ? tr("What's new about it?") : t.stretch ? tr('Go on with the next question') : tr('Tell the next part'), () => { own().taleOn(id); step(() => tellPart(id)) }, 'main') },
+      quiet_(t.label), t.over && (t.stretch ? quiet("You've finished with this subject.") : quiet('This story is finished.')), parts, t.goesOn && button(news ? tr('Nobody talks about it any more') : t.stretch ? tr("We've finished with this subject") : tr('That was the end of the story'), () => { own().taleOver(id, true); step(again) }, 'edge'), t.over && button(tr("There's more to it after all"), () => { own().taleOver(id, false); step(again) }, 'edge'),
+      (t.done || t.goesOn) && quiet('Now tell it to someone else too. It gets better every time.'), surely(tr('Remove'), tr('What you put down about it goes. The recordings stay.'), tr('Remove'), () => { own().untale(id); go(TOP, true) }))
   }
   /** The learner tells it, face to face. Recording themselves is up to them. */
   async function tellPart(id) {
     const mine = location.href, rows = await hold(); if (mine !== location.href) return
     const t = own().tale(id), signal = kit.signal(), [time, to] = timed(), news = t.kind === 'news', now = t.parts.at(-1), before = t.before && rows.get(t.before.id)?.blob; kit.leave(time)
-    page({ title: news ? tr('Talk it over') : tr('Tell it'), back: TALES, bottom: button(news ? tr("We've talked it over") : tr("I've told it"), () => { own().taleTold(id); to(() => tale(id)) }, 'main') },
+    page({ title: t.stretch ? t.label : news ? tr('Talk it over') : tr('Tell it'), back: t.stretch ? STRETCH : TALES, bottom: button(news || t.kind === 'view' ? tr("We've talked it over") : tr("I've told it"), () => { own().taleTold(id); to(() => tale(id)) }, 'main') },
       h('div', { class: 'look part' }, t.prompt && h('div', { class: 'panel soft' }, scripts(t.prompt, { big: true }), speak(t.prompt)),
         t.parts.length > 1 && (t.stopped || before) && h('div', { class: 'panel' }, h('h3', {}, tr('Where you had got to')), t.stopped && written(t.stopped), before && [quiet('Hear the last part again before you go on.'), play(before, signal, { seconds: t.before.seconds })])),
-      news ? quiet('Ask what happened, who says what, and why. Then say what you think.') : quiet('Tell all of it, the hard parts too. Where a word is missing, find it together and go on.'), h('h3', {}, tr('For your helper')), say(t.help),
+      quiet_(t.how), t.ways.length > 0 && [h('h3', {}, tr('Useful along the way')), chips(t.ways)], h('h3', {}, tr('For your helper')), say(t.help),
       t.kind === 'parts' && h('label', {}, tr('Where did it stop today? A few words'), h('input', { type: 'text', dir: 'auto', maxlength: t.most, value: now.note, oninput: e => own().taleNote(id, e.target.value) })),
-      link(now.mine ? tr('Record myself again') : tr('Record myself telling it'), `/tell?q=${encodeURIComponent(t.round)}`, 'edge', 'mic'), now.mine && link(`${tr('Your own telling')} · ${now.mine.when}`, `/told?n=${now.mine.id}`))
+      link(now.mine ? tr('Record myself again') : t.stretch ? tr('Record myself talking') : tr('Record myself telling it'), `/tell?q=${encodeURIComponent(t.round)}`, 'edge', 'mic'), now.mine && link(`${t.stretch ? tr('Listen to yourself and mark it') : tr('Your own telling')} · ${now.mine.when}`, `/told?n=${now.mine.id}`))
   }
 
   // ---- Everyday events, a step at a time.
@@ -192,5 +200,5 @@ export default function pages(kit, bits) {
         h('div', { class: 'row' }, l.id === a.next ? h('b', { class: 'grow' }, tr('This is next')) : h('span', { class: 'grow' }, !l.told && button(tr('Do this next'), () => { own().choose(l.id); draw() })), l.begun || l.told ? surely(tr('Remove'), tr('What you put down about it goes too. A recording of it stays.'), tr('Remove'), () => { own().unlist(l.id); draw() }) : button(tr('Remove'), () => { own().unlist(l.id); draw() })))))),
       a.plays.length > 0 && [h('h3', {}, tr('Tap one to put it on the list')), h('div', { class: 'row' }, a.plays.map(p => button(p.name, () => { own().listPlay(p.id, Date.now()); draw() }, 'chip')))], PRIVATE())
   }
-  return { tales, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
+  return { tales, stretch, events, known, lists, ...pictures(kit, { ...bits, say, trouble, warn, recording }), ...swaps(kit, { ...bits, say, recording, clearing, wording }) }
 }

@@ -18,6 +18,14 @@ test('a long story is told in parts, and the helper tells each one too', async t
   await p.tap1('Remove'); await p.locator('.panel .danger').click(); await heading(p, 'Tell it to your helper'); assert.equal(await p.getByText('Go on with').count(), 0)
 })
 
+test('a view is argued for days, and a talk is recorded, marked and given again', async t => {
+  const p = await talker(t); await p.goto(U + '/practise/together'); await p.getByRole('link', { name: /^Talks that stretch you/ }).click(); await heading(p, 'Talks that stretch you'); await p.shot('stretch', true)
+  await p.getByRole('link', { name: /^Argue for a view/ }).click(); await heading(p, 'Argue for a view'); await p.shot('stretch-views', true); await p.tap1('Exams'); await heading(p, 'Exams'); await p.tap1('Tell it'); await p.getByText('Speak for the other side', { exact: false }).waitFor(); await p.shot('stretch-view', true); await p.tap1("We've talked it over")
+  await p.tap1('Your helper tells it'); await p.tap1('Go on without a recording'); await p.tap1('Go on with the next question'); await p.getByText('who has learnt what?', { exact: false }).first().waitFor(); await p.goto(U + '/tales'); await heading(p, 'Tell it to your helper'); assert.equal(await p.getByText('Exams').count(), 0, 'it is on its own page')
+  await p.goto(U + '/stretch'); await p.getByRole('link', { name: /^Exams · ?|^Exams/ }).waitFor(); await p.getByRole('link', { name: /^Give a short talk/ }).click(); await p.tap1('Saving water'); await p.tap1('Tell it'); await p.getByRole('link', { name: 'Record myself talking' }).click(); await p.getByText('up to fifteen', { exact: false }).waitFor(); await p.shot('stretch-record', true); await talks(p); await heading(p, 'Listen back')
+  await p.goto(U + '/stretch'); await p.getByRole('link', { name: /^Saving water/ }).click(); await p.shot('stretch-day', true); await p.getByRole('link', { name: 'Give it again' }).click(); await p.getByText(/^Last time you talked for/).waitFor(); await talks(p); await heading(p, 'Listen back'); await p.getByText('The first time').waitFor()
+})
+
 test('an everyday event goes through its six steps, and is told back', async t => {
   const p = await talker(t); await p.goto(U + '/events'); await heading(p, 'How a day goes'); await p.tap1("Mark what you've done yourself"); await p.locator('.chip').first().click(); await p.tap1('Back to the list'); await p.getByText("You've done this yourself").first().waitFor(); await p.locator('.list a').first().click()
   await p.locator('.bottom button').click(); await heading(p, 'List the steps'); const on = p.locator('.bottom .main'); assert.ok(await on.isDisabled()); for (const x of ['जागना', 'चाय', 'नहाना']) await adds(p, 'The next step', x); await p.shot('event-steps'); await on.click()
@@ -53,7 +61,8 @@ test('on a laptop the steps stay beside the recording', async t => {
 test('no Latin letters in No English, and it all fits a small phone with large text', async t => {
   const p = await person(t, SMALL); await speaks(p); await p.goto(U); await p.getByRole('button', { name: 'हिन्दी', exact: true }).click(); await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
   const look = async (path, name) => { if (path) await p.goto(U + path); await p.locator('h1:not(.mark h1)').first().waitFor(); await p.locator('main > *:visible').nth(1).waitFor(); assert.deepEqual(await latin(p), [], name); await large(p); await fits(p, name) }
-  for (const x of ['/tales', '/tales?kind=life', '/tales?kind=news', '/lists', '/lists?kind=role', '/lists?kind=event', '/events', '/known', '/events?n=way_bus', '/events?n=thing_lock', '/lists?kind=thing', '/events?n=morning_routine']) await look(x, x)
+  for (const x of ['/tales', '/tales?kind=life', '/tales?kind=news', '/stretch', '/tales?kind=view', '/tales?kind=parts', '/lists', '/lists?kind=role', '/lists?kind=event', '/events', '/known', '/events?n=way_bus', '/events?n=thing_lock', '/lists?kind=thing', '/events?n=morning_routine']) await look(x, x)
   await p.locator('.bottom button').click(); for (const x of ['एक', 'दो', 'तीन']) { await p.locator('.adding input').fill(x); await p.locator('.adding button').click() } await look('', 'steps'); await p.locator('.bottom button').click(); await p.locator('.bottom button').click(); await look('', 'gaps'); await p.locator('.bottom button').click(); await p.locator('.bottom button').click(); await look('', 'record')
   await p.goto(U + '/tales?kind=life'); await p.locator('main .chip').first().click(); await look('', 'tale'); await p.locator('.bottom button').click(); await look('', 'tell')
+  for (const kind of ['view', 'work', 'talk']) { await p.goto(U + `/tales?kind=${kind}`); await p.locator('main .chip').first().click(); await look('', kind); await p.locator('.bottom button').click(); await look('', `${kind}, telling`) }
 })

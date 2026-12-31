@@ -77,11 +77,11 @@ Jokes, sayings, songs, heroes, scandals and old quarrels that people mention wit
 Twenty to thirty minutes in every session: argue for a view, explain one's work, give a short talk, go on with a long story.
 - Must: at least 24 prompts across these kinds, with a choice of subjects to return to for days.
 - Must: a talk can be recorded, marked, and given again.
-- Status: partial
+- Check: stretch_subjects >= 24
+- Status: built
 - Owner: content
 - Needs: P3-16, P4-08
-- Have: app/src/main/assets/languages/ur/topics.txt, app/src/main/assets/languages/ur/teacher.txt
-- Gap: Twelve subjects, none that asks for an argument or a talk.
+- Have: core/src/texts/stretch.txt, core/src/commonMain/kotlin/app/guftagu/Tales.kt#val stretch, core/src/commonTest/kotlin/app/guftagu/StretchTest.kt#eachSubjectHasSomethingNewToSayForDays, ui/src/commonMain/kotlin/app/guftagu/TalesScreen.kt#fun StretchScreen, ui/src/jvmTest/kotlin/app/guftagu/TalesScreensTest.kt#aTalkIsRecordedMarkedAndGivenAgain, web/src/helper.js#async function stretch
 - Source: Phase 5 guide, talking activities
 
 ### P5-09 · The right way of speaking for the moment

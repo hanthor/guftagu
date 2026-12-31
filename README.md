@@ -40,6 +40,8 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **Watch a film together** (Practise, Together): fourteen films and serials to go through with a helper, eight in Hindi and six in Urdu, each with three or four scenes and a question for each step. The learner first says what they see with the sound off, then what they understood with it on, clears up the rest with the helper, and asks why. The films open outside Guftagu. [How it was made, and what is unchecked](docs/film-guides.md).
 
+**Talks that stretch you** (Practise, Speaking; Together on the web): argue for a view, explain your work, give a short talk or go on with a long story. There are eight subjects of each kind, or bring your own. You come back to one for days, with a new question each day, and can record yourself for up to fifteen minutes, mark it, and give it again.
+
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
 **Words that shrink away:** your kept words go round and round in real lines. Take each one out as it gets easy, until none are left.

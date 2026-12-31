@@ -55,6 +55,9 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
     val pages = remember(round) { Retellings.pages(round?.id) }
     val topic = round?.let { Topic(it.line, if (pages.isEmpty()) ANSWER else Retellings.HELPERS) } ?: env.content.topics.getOrNull(again?.topic ?: -1) ?: Telling.DAY
     val line = env.you(topic.line)
+    val most = remember(round) { Tales.most(round?.id.orEmpty(), s) }; val long = most > Telling.MOST
+    // What holds such talk together, for one of the longer subjects.
+    val ways = if (long) Tales.ways(s.tales[round!!.id.split('-')[1]]!!.kind) else emptyList()
     var since by remember { mutableLongStateOf(0L) }
     var seconds by remember { mutableIntStateOf(0) }
     var failed by remember { mutableStateOf(false) }
@@ -65,15 +68,15 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
     DisposableEffect(Unit) { onDispose { v.stop() } }
     LaunchedEffect(Unit) { if (round == null) env.teach("tell"); if (env.teaching) env.speaker.say(line, after = true) }
     fun stop() {
-        val long = (now() - since) / 1000f; since = 0
+        val took = (now() - since) / 1000f; since = 0
         v.stopRecording()
         val id = (s.told.keys.maxOrNull() ?: 0) + 1
-        val t = Telling(id, s.day(), long.coerceIn(1f, Telling.MOST.toFloat()), again?.topic ?: -1, first = again?.let { if (it.first > 0) it.first else it.id } ?: 0, round = round?.id ?: "")
+        val t = Telling(id, s.day(), took.coerceIn(1f, most.toFloat()), again?.topic ?: -1, first = again?.let { if (it.first > 0) it.first else it.id } ?: 0, round = round?.id ?: "")
         if (!v.keep(TELL, t.file)) { failed = true; return }
         s.tell(t); s.finish("tell"); env.back(); open("told:$id")
     }
     // Another app may take over the screen, which ends the recording but doesn't lose it.
-    if (running) LaunchedEffect(Unit) { while (v.recording && seconds < Telling.MOST) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
+    if (running) LaunchedEffect(Unit) { while (v.recording && seconds < most) { delay(200); seconds = ((now() - since) / 1000).toInt() }; stop() }
     Page(if (round in Life.STORIES) "Three stories from your life" else if (pages.isNotEmpty()) "Now tell it yourself" else if (round != null) "Now you" else if (topic === Telling.DAY) "Tell me about your day" else "Speak at length", env, bottom = {
         if (running) Primary("I've finished", Icons.Filled.Stop) { stop() }
         else Primary("Start talking", Icons.Filled.Mic) { env.withMic { env.speaker.stop(); v.delete(TELL); failed = !v.record(TELL); if (!failed) { seconds = 0; since = now() } } }
@@ -85,13 +88,13 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
         if (failed) Quiet("Nothing was recorded. Try again, and check that no other app is using the microphone.")
         if (running) Panel { Scripts(line, s.settings, big = false) }
         if (pages.isNotEmpty()) StoryPages(env, pages)
-        Quiet(if (pages.isNotEmpty() && again == null) "Tell it your own way, with the words you have. It needn't sound like your helper's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
+        Quiet(if (pages.isNotEmpty() && again == null) "Tell it your own way, with the words you have. It needn't sound like your helper's." else if (again != null) tr("Last time you talked for %s. Tell it again, as if to someone new.", clock(again.seconds)) else if (long) "Take five or ten minutes, or up to fifteen. If you don't know a word, say it another way, or say it in English and go on." else "A minute or two is enough. If you don't know a word, say it another way, or say it in English and go on.")
         if (meant != null) Meant(env, meant, "This time, say it like this", hear = !running)
         if (words.isNotEmpty()) { Text(tr("Words the others used"), style = MaterialTheme.typography.titleMedium); Chips(words.map(env::face)) }
         val mine = s.kept.values.sortedWith(compareBy({ -it.day }, { it.id })).take(3)
         if (mine.isNotEmpty()) { Text(tr("Your words, if they fit"), style = MaterialTheme.typography.titleMedium); Chips(mine.map { env.face(it.word) }) }
         Text(tr("Useful along the way"), style = MaterialTheme.typography.titleMedium)
-        Chips(topic.helpers.map { tr(it) })
+        Chips(if (long) ways.map { env.face(env.you(it)) } else topic.helpers.map { tr(it) })
         Quiet("The recording stays on this phone until you delete it.")
     }
 }
@@ -106,12 +109,12 @@ internal fun Env.clip(t: Telling) = Clip("mine-${t.id}", 0, "", "", "", t.second
 /** Ways into an answer. */
 private val ANSWER = listOf("hamaare yahaan to", "mere khayaal se", "ek baar yeh hua ki", "zyaada tar")
 /** A word as the learner reads it. */
-private fun Env.face(w: Line) = if (settings.roman) w.ro.ifEmpty { w.hi } else if (settings.appInHi) w.hi else w.ur
+internal fun Env.face(w: Line) = if (settings.roman) w.ro.ifEmpty { w.hi } else if (settings.appInHi) w.hi else w.ur
 /** Where talk is recorded until it's kept. */
 private const val TELL = "tell"
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable private fun Chips(all: List<String>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+@Composable internal fun Chips(all: List<String>) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
     all.forEach { Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) { Text(it, Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.bodyMedium) } }
 }
 
