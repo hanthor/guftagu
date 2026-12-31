@@ -44,6 +44,8 @@ class Tally(val content: Content, library: List<Clip>, val store: Store) {
     fun books(second: Boolean) = done.count { it.startsWith("book:") && (Curriculum.bookPhase(it.substringAfter(':'), content.metadata) > 1) == second }
     /** Recordings of real people heard that are of level [phase]. */
     fun recordings(phase: Int) = done.count { k -> k.startsWith("clip:") && clips[k.substringAfter(':')]?.let { Curriculum.clipPhase(it, content.common, content.pace) == phase } == true }
+    /** Scenes of films gone through with a helper. A whole film has a name of its own, without the scene. */
+    fun scenes() = done.count { it.startsWith("${Films.PAGE}:") && it.count { c -> c == ':' } == 2 }
     /** Programmes heard, up to the fifth level or beyond it. */
     fun shows(beyond: Boolean) = done.count { it.startsWith("show:") && (Curriculum.showPhase(it.substringAfter(':'), content.metadata) > 5) == beyond }
 }
@@ -137,6 +139,7 @@ object Road {
         RoadItem("P5-01", "Real voices", "People talking to each other, not to you", "calls", "part:voices", "/all", 8) { recordings(5) },
         RoadItem("P5-01", "Shows and podcasts", "Listen there, come back, and talk about it here.", "world", "part:world", "/shows", 3) { shows(beyond = false) },
         RoadItem("P5-03", "Recordings and stories", "Record someone you know, or bring in what you have", "friends", RECORDED, "/recordings", 0),
+        RoadItem("P5-04", "Watch a film together", "Films and serials, one scene at a time", "poetry", Films.PAGE, "/cinema", 4, helper = true) { scenes() },
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
 
@@ -151,7 +154,7 @@ object Road {
         "P2-04" to "opens each session with a helper", "P2-11" to "how the next game is chosen", "P2-13" to "the helper's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-04" to "questions beside a few videos so far", "P5-08" to "the subjects of P3-13 so far", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through", "P5-08" to "the subjects of P3-13 so far", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",
     )
 

@@ -72,4 +72,15 @@ class WebMore internal constructor(private val store: Store, private val content
     fun shows(): Array<Any?> = content.shows.filter { it.video == null }.sortedBy { Curriculum.showPhase(it.id, content.metadata) }.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "done" to done("show:${it.id}")) }
     fun show(id: String): dynamic = content.shows.find { it.id == id && it.video == null }?.let { s ->
         json("title" to tr(s.title), "sub" to tr(s.sub), "url" to s.url, "single" to s.single, "notes" to s.notes.joinToString(" · ") { tr(it) }, "questions" to s.questions(store.day()).data { it.data() }) }
+
+    // ---- Films and serials outside the app, scene by scene with a helper.
+    private fun facts(f: Film) = listOfNotNull(f.year.toString(), tr(f.kind.label), f.length?.let { (text, n) -> tr(text, n) }).joinToString(" · ")
+    fun filmSteps(): Array<Any?> = FilmStep.entries.data { json("title" to tr(it.label), "sub" to tr(it.sub)) }
+    fun films(): Array<Any?> = Films.shelves(set).data { (heading, films) -> json("heading" to tr(heading), "films" to films.data { f -> json("id" to f.id, "title" to gist(f.title), "sub" to gist(f.about), "facts" to facts(f), "done" to done(f.key)) }) }
+    fun film(id: String): dynamic = Films.find(id)?.let { f ->
+        json("id" to f.id, "key" to f.key, "title" to gist(f.title), "facts" to facts(f), "by" to tr("Directed by %s", gist(f.by)), "about" to f.about.data(), "care" to f.care?.let { gist(it) }, "url" to f.url, "place" to gist(f.place) + " · " + tr(f.access.label), "checked" to Films.CHECKED,
+            "done" to done(f.key), "next" to (f.next(store.finished.keys) ?: f.scenes.size), "whole" to f.whole.data { you(it).data() },
+            "scenes" to f.scenes.indices.toList().data { i -> val s = f.scenes[i]
+                json("key" to f.key(i), "title" to s.title.data(), "gist" to gist(s.title), "named" to f.named(i, store.finished.keys), "done" to done(f.key(i)),
+                    "steps" to FilmStep.entries.data { step -> json("ask" to s.ask(step)?.let { you(it).data() }, "say" to Films.say(step).data { you(it).data() }) }) }) }
 }

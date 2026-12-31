@@ -66,6 +66,11 @@ class RoadTest {
         assertTrue(Familiar.all(content).all { it.id.substringBefore('_') in listOf("place", "way", "thing") })
     }
 
+    @Test fun aFilmCountsByItsScenes() {
+        val s = store(5); val film = Films.all.first(); s.finish(film.key(0)); s.finish(film.key(1)); s.finish("${Films.PAGE}:${film.id}")
+        assertEquals(2, s.road(5).single { it.step.entry == "P5-04" }.n)
+    }
+
     @Test fun theOfferForcesNothing() {
         val s = store(1); s.doAll(1); assertEquals(2, PhaseEngine.status(content, others, s, record = true).readyFor?.number); assertEquals(1, s.settings.effectivePhase)
         PhaseEngine.snooze(s, 2); assertNull(PhaseEngine.status(content, others, s).readyFor); day += PhaseEngine.SNOOZE_DAYS; assertNotNull(PhaseEngine.status(content, others, s).readyFor)

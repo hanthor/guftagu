@@ -145,6 +145,7 @@ MEASURES = {
     'acts': lambda: len(heads('real.txt', '# act')),
     'forms': lambda: len(heads('real.txt', '# form')),
     'shows': lambda: len(heads('shows.txt')),
+    'film_guides': lambda: len(re.findall(r'^# film ', text_of('core/src/texts/films.txt'), re.M)),
 }
 CHECK = re.compile(r'^(\w+) >= (\d+)$')
 
