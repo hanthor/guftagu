@@ -397,7 +397,9 @@ private fun stage(s: Stage) = when (s) { Stage.REMEMBER -> "Remember"; Stage.TAK
         }
         if (env.reminders && !s.settings.nudges.offered && s.settings.nudges.practice < 0 && s.days.isNotEmpty()) Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Shall I remind you?"), style = MaterialTheme.typography.titleMedium)
-            Text(tr("A daily nudge, phrase cards and lines to answer, right in your notifications."), style = MaterialTheme.typography.bodyMedium)
+            val offer = if (env.phone.reminds.containsAll(listOf(Nudge.PHRASE, Nudge.MESSAGE))) "A daily nudge, phrase cards and lines to answer, right in your notifications."
+                else "A daily nudge, an evening word for your run of days and a summary of the week."
+            Text(tr(offer), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button({ open("nudges") }) { Text(tr("Choose reminders")) }
                 TextButton({ s.update { it.copy(nudges = it.nudges.copy(offered = true)) } }) { Text(tr("No, thank you")) }
@@ -620,7 +622,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                     if (env.speaker.voice == Voice.NONE || env.speaker.silent) VoiceHelp(env)
                 }
             }
-            if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.practice < 0 && Planner.mostADay(s.settings.nudges) == 0) "Off" else "On"), false) { route("nudges") }
+            if (env.reminders) Entry("Reminders", null, tr(if (s.settings.nudges.only(env.phone.reminds).any) "On" else "Off"), false) { route("nudges") }
             Text(tr("Reading & display"), style = MaterialTheme.typography.titleMedium)
             Panel {
                 Text(tr("Show the words in"), style = MaterialTheme.typography.titleMedium)
@@ -745,7 +747,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
     pending?.let { json ->
         AlertDialog({ pending = null }, confirmButton = {
             TextButton({
-                message = runCatching { s.merge(json) }.fold({ "Backup merged." }, { "That file isn't a Guftagu backup. Nothing was changed." })
+                message = runCatching { s.merge(json) }.fold({ env.phone.remind(); "Backup merged." }, { "That file isn't a Guftagu backup. Nothing was changed." })
                 pending = null
             }) { Text(tr("Merge")) }
             TextButton({

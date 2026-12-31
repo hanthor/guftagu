@@ -24,6 +24,11 @@ class NotifyIosTest {
         store.finish("talk:mehmaan"); notify.mayAsk(); assertEquals(1, phone.asked)
     }
 
+    @Test fun neverAsksForWhatTheAppDoesNotSend() {
+        store.update { it.copy(nudges = Nudges(phrases = 2, message = true)) }; store.finish("talk:mehmaan")
+        notify.mayAsk(); assertEquals(0, phone.asked)
+    }
+
     @Test fun asksOnceAndPlansWhenAnswered() {
         store.update { it.copy(nudges = Nudges.ON) }; store.finish("talk:mehmaan")
         var heard = 0

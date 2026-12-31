@@ -32,8 +32,10 @@ private class PhonePermission : NoticePermission {
 /**
  * Asks the phone's permission for notifications at the right time, once: an iPhone shows its question only the first time.
  * [answered] is called after the learner has answered it, to plan with the new permission.
+ * Reminders of other [kinds] than the app sends are no reason to ask.
  */
-class Notify(private val store: Store, private val permission: NoticePermission = PhonePermission(), private val answered: () -> Unit) {
+class Notify(private val store: Store, private val permission: NoticePermission = PhonePermission(), private val kinds: Set<Nudge> = Nudge.ON_IPHONE,
+             private val answered: () -> Unit) {
     private var asking = false
 
     /** Tells [heard] what the learner has allowed. */
@@ -44,7 +46,7 @@ class Notify(private val store: Store, private val permission: NoticePermission 
      * [then] is called after the learner has answered.
      */
     fun mayAsk(then: () -> Unit = {}) = permission.allowed { allowed ->
-        if (asking || NotifyAsk.of(store, allowed) != NotifyAsk.NOW) return@allowed
+        if (asking || NotifyAsk.of(store, allowed, kinds) != NotifyAsk.NOW) return@allowed
         asking = true
         permission.request { asking = false; answered(); then() }
     }

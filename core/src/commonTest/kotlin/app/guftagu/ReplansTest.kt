@@ -23,6 +23,17 @@ class ReplansTest {
         assertEquals(1, plans); assertTrue(queue.isEmpty())
     }
 
+    @Test fun timeThatChangesTheWeeksMinutesIsPlanned() {
+        replans.now()
+        store.finish("talk:mehmaan"); replans.saved()
+        store.addTime(120); replans.saved()
+        replans.settle()
+        assertEquals(2, plans)
+        // The minutes come after the plan was made.
+        store.addTime(60); replans.saved(); moment(); moment()
+        assertEquals(3, plans)
+    }
+
     @Test fun manyChangesAreOnePlanAMomentLater() {
         replans.now()
         store.update { it.copy(nudges = Nudges.ON) }; replans.saved()

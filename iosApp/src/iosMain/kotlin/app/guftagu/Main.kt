@@ -43,8 +43,8 @@ private object Plans {
     val language = LanguageFolder { text("assets/${Language.folder()}/$it") }
     /** The phone's own backup takes this along. */
     val store: Store = storeIn((NSSearchPathForDirectoriesInDomains(NSApplicationSupportDirectory, NSUserDomainMask, true).first() as String).toPath() / "progress.json", saved = { replans.saved() })
-    /** Only the kinds the app can handle when they are tapped. Phrase cards and lines to answer come with their handling (A3.2, A3.3), and a restored backup may have them on. */
-    private val reminders = Reminders(language.content, store, language.words, kinds = setOf(Nudge.PRACTICE, Nudge.STREAK, Nudge.WEEKLY))
+    /** Only the kinds the app can handle when they are tapped. */
+    private val reminders = Reminders(language.content, store, language.words, kinds = Nudge.ON_IPHONE)
     /** A few seconds' wait lets all that a practice changes, or a run of taps on a setting, be planned once. */
     val replans = Replans(store, { reminders.replan() }) { block -> dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3_000_000_000L), dispatch_get_main_queue()) { block() } }
 }

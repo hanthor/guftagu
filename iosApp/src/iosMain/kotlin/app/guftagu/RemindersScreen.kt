@@ -20,7 +20,8 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun RemindersScreen(env: Env, notify: Notify) {
     val s = env.store
-    val n = s.settings.nudges
+    // What a backup from another phone has on beyond these is kept, but counts for nothing here.
+    val n = s.settings.nudges.only(Nudge.ON_IPHONE)
     var allowed by remember { mutableStateOf(Allowed.GRANTED) }
     fun check() = notify.allowed { allowed = it }
     LaunchedEffect(Unit) { check() }
@@ -30,7 +31,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
         onDispose { NSNotificationCenter.defaultCenter.removeObserver(watch) }
     }
     fun set(f: (Nudges) -> Nudges) {
-        // Phrase cards and lines to answer can't be chosen here, and stay off.
+        // Phrase cards and lines to answer can't be chosen here, and stay as they are.
         s.update { it.copy(nudges = f(it.nudges).copy(offered = true)) }
         notify.mayAsk { check() }
     }
@@ -48,8 +49,8 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
             Text(tr("Notifications are off for Guftagu, so reminders won't appear. Allow them in the phone's app settings."), style = MaterialTheme.typography.bodyLarge)
             Button({ openPhoneSettings() }) { Text(tr("Open phone settings")) }
         }
-        if (n.practice < 0 && !n.streak && !n.weekly) Primary("Turn on the usual set") { set { Nudges.ON.copy(days = it.days, from = it.from, to = it.to, phrases = 0, message = false) } }
-        Kind("Daily reminder", "What's waiting today, with a button to start and one to be asked again in an hour.", n.practice >= 0, { on -> set { it.copy(practice = if (on) 18 * 60 else -1) } }) {
+        if (!n.any) Primary("Turn on the usual set") { set { Nudges.ON.only(Nudge.ON_IPHONE).copy(days = it.days, from = it.from, to = it.to) } }
+        Kind("Daily reminder", "A nudge to practise, at the time you choose.", n.practice >= 0, { on -> set { it.copy(practice = if (on) 18 * 60 else -1) } }) {
             Stepper("Time", time(n.practice), { set { it.copy(practice = (it.practice + 1440 - 30) % 1440) } }, { set { it.copy(practice = (it.practice + 30) % 1440) } })
         }
         Kind("Keep the run going", "An evening word when a run of days is about to end.", n.streak, { on -> set { it.copy(streak = on) } })
@@ -68,7 +69,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
             Stepper("Until", time(n.to * 60), { set { it.copy(to = maxOf(it.from + 4, it.to - 1)) } }, { set { it.copy(to = minOf(23, it.to + 1)) } })
             Quiet("The daily reminder comes at its own time.")
         }
-        Quiet(tr("At most %d a day. Fewer when you've already practised, and fewer still if you're away for a while.", Planner.mostADay(n.copy(phrases = 0, message = false))))
+        Quiet(tr("At most %d a day. Fewer when you've already practised, and fewer still if you're away for a while.", Planner.mostADay(n)))
     }
 }
 

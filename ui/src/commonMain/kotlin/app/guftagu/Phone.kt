@@ -40,8 +40,10 @@ interface Phone {
     val voiceButton: String get() = "Install a voice"
     /** Leads to where voices are installed, or as near to it as the phone allows. */
     fun installVoice()
-    /** Sets the reminders anew, after a backup has replaced the settings. */
+    /** Sets the reminders anew, after a backup has replaced the settings or added to the practice. */
     fun remind()
+    /** The kinds of reminder this phone sends; the screens promise no others. */
+    val reminds: Set<Nudge> get() = Nudge.entries.toSet()
     /** Whether this phone supports QR + iroh peer-to-peer pairing. */
     val canPair: Boolean get() = false
     /** Whether this phone supports importing local audio files. */
