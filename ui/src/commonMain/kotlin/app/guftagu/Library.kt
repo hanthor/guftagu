@@ -146,6 +146,7 @@ val PRACTISE = listOf(
         add(4 to { SketchEntry(env, open) })
         add(4 to { Entry("Ask someone about their life", null, tr("Questions for a call to a friend or a relative"), false, Pic(env, "friends")) { open("asking") } })
         add(4 to { SentencesEntry(env, open) })
+        add(3 to { MeetingEntry(env, open) })
         add(3 to { TalesEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })

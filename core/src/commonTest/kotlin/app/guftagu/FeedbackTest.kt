@@ -19,7 +19,7 @@ class FeedbackTest {
 
         // Private recordings & nurturer/user-content routes return null
         assertNull(FeedbackNote.targetForRoute("clip:private_1234_abcd"))
-        for (r in listOf("nurturer", "pair:learner", "paired:nurturer", "studio:import", "tell", "told:1", "life:home", "ask:x:0", "asking", "video:abc@0", "videos", "scene:1")) {
+        for (r in listOf("nurturer", "pair:learner", "paired:nurturer", "studio:import", "tell", "told:1", "life:home", "ask:x:0", "asking", "meeting", "met:1", "video:abc@0", "videos", "scene:1")) {
             assertNull(FeedbackNote.targetForRoute(r), "should block $r")
         }
     }

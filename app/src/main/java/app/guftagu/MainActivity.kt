@@ -50,9 +50,13 @@ class GuftaguApp : Application() {
     // Lazy so cold start and users who never pair pay zero native-library cost.
     val privateLibrary by lazy { AndroidPrivateLibrary(this) }
     /** What the learner notes about the people they talk to: about somebody else, so it stays out of every backup. */
-    val smallNotes by lazy {
-        val file = AtomicFile(File(noBackupFilesDir, "smalltalk.json"))
-        SmallNotes(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
+    val smallNotes by lazy { apart("smalltalk.json") { saved, write -> SmallNotes(saved, write) } }
+    /** Whom the learner has met, kept in the same way. */
+    val people by lazy { apart("people.json") { saved, write -> People(saved, write) } }
+    /** Something kept in a file of its own that no backup takes: what the file holds, and how to write it. */
+    private fun <T> apart(name: String, make: (String?, (String) -> Unit) -> T): T {
+        val file = AtomicFile(File(noBackupFilesDir, name))
+        return make(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
             runCatching { val out = file.startWrite(); try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) } }
         }
     }
@@ -117,6 +121,7 @@ class MainActivity : ComponentActivity() {
                     transcriber = app.transcriber,
                     storyRecorder = app.storyRecorder,
                     smallNotes = app.smallNotes,
+                    people = app.people,
                 ).also { env = it }
             }
         }

@@ -75,7 +75,8 @@ class Env(val content: Content, val store: Store, val speaker: Speaking, val lis
           val peerTransport: PeerTransport = NoPeerTransport,
           val transcriber: StoryTranscriber = NoStoryTranscriber,
           val storyRecorder: StoryAudioRecorder = NoStoryAudioRecorder,
-          val smallNotes: SmallNotes = SmallNotes()) {
+          val smallNotes: SmallNotes = SmallNotes(),
+          val people: People = People()) {
     /** Staged imported audio waiting for review in [StoryStudioScreen]. */
     var pendingImport by mutableStateOf<AudioImport?>(null)
     /** Active Phase 2 split-role paired Together session, if any. */
