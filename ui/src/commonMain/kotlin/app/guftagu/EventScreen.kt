@@ -92,7 +92,7 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
         step == EventStep.LIST -> ListSteps(env, g, over)
         step == EventStep.EXPAND -> FillIn(env, g, over)
         step == EventStep.RECORD -> RecordEvent(env, g)
-        step == EventStep.CLEAR -> ClearUp(env, g, story!!, over)
+        step == EventStep.CLEAR -> ClearUp(env, g, story!!, over = over)
         step == EventStep.WORDS -> EventWords(env, g, story!!, over)
         else -> TellScreen(env, null, open, Events.prompt(g))
     }
@@ -167,8 +167,8 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     }
 }
 
-/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. */
-@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, keep: (PrivateStory) -> Unit) {
+/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. [more] is shown below that, while recording too. */
+@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, more: @Composable () -> Unit = {}, keep: (PrivateStory) -> Unit) {
     val lib = env.privateLibrary
     val recorder = env.storyRecorder
     var staged by remember { mutableStateOf<AudioImport?>(null) }
@@ -211,6 +211,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
             PlayBar(env, preview)
             OutlinedTextField(speaker, { speaker = it.take(40) }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("Who is speaking?")) }, singleLine = true)
         }
+        more()
         cues.forEachIndexed { i, c ->
             if (recorder.recording && i == starts.size) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Cue(i + 1, c) } else Cue(i + 1, c)
         }
@@ -218,15 +219,16 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     }
 }
 
-@Composable private fun ClearUp(env: Env, g: InterviewGuide, story: PrivateStory, over: () -> Unit) {
+/** Listening to [story] a piece at a time and putting down new words. [how] and [ask] say what to listen for. */
+@Composable internal fun ClearUp(env: Env, g: InterviewGuide, story: PrivateStory, how: String = "Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear.", ask: List<Line> = Events.UNCLEAR, over: () -> Unit) {
     val s = env.store
     val run = s.event(g.id)
     val clip = remember(story) { story.toClip() }
     DisposableEffect(Unit) { onDispose { env.clips.stop() } }
     Page(EventStep.CLEAR.label, env, bottom = { Primary("It's all clear now") { s.finish(Shelf.key(clip)); over() } }) {
-        Quiet("Listen right through first. Then go piece by piece with your helper, and stop wherever something isn't clear.")
+        Quiet(how)
         Panel { Text(tr("The whole recording"), style = MaterialTheme.typography.titleMedium); PlayBar(env, clip, alone = false) }
-        OneOf(env, Events.UNCLEAR)
+        OneOf(env, ask)
         // The cues say what a piece is about only if there is one for each.
         val named = run.cues.size == clip.segments.size
         if (clip.segments.size > 1) clip.segments.forEachIndexed { i, seg -> Panel {
@@ -240,7 +242,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     }
 }
 
-@Composable private fun EventWords(env: Env, g: InterviewGuide, story: PrivateStory, over: () -> Unit) {
+@Composable internal fun EventWords(env: Env, g: InterviewGuide, story: PrivateStory, over: () -> Unit) {
     val s = env.store
     val lib = env.privateLibrary
     val recorder = env.storyRecorder
