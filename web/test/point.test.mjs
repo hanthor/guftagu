@@ -1,0 +1,58 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { IPHONE, person, speaks, latin, begin, U } from './people.mjs'
+
+const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
+const board = p => p.locator('.whiches button.which')
+const heading = p => p.locator('main h2').first().innerText()
+
+/** Taps the marked picture while one is being named, and otherwise tries pictures one after another. Says how many pictures were on the page at each step. */
+async function through(p, end) {
+  const sizes = []
+  for (let n = 0; n < 200; n++) {
+    if (await end.count()) return sizes
+    sizes.push(await board(p).count())
+    const marked = p.locator('.whiches button.right')
+    if (await marked.count()) { await marked.click(); continue }
+    // What was just said tells which one is right, as it would by ear.
+    const said = await p.evaluate(() => window.said.at(-1))
+    const pics = await board(p).locator('img').evaluateAll(l => l.map(i => i.getAttribute('src')))
+    const at = pics.findIndex(s => Object.entries(NAMES).some(([pic, name]) => s.includes(`art-${pic}`) && JSON.stringify(said).includes(name)))
+    assert.ok(at >= 0, `no picture for ${JSON.stringify(said)}`)
+    await board(p).nth(at).click()
+  }
+  assert.fail('the session never ended')
+}
+const NAMES = { cat: 'बिल्ली', cow: 'गाय', bird: 'चिड़िया', fish: 'मछली', sun: 'सूरज', moon: 'चाँद' }
+
+test('first words begin with two pictures, add one at a time, and join the picture words', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
+  await p.goto(U + '/practise/ear')
+  await p.getByRole('link', { name: /First words, one at a time/ }).click(); await p.waitForURL('**/point')
+  await p.getByRole('link', { name: /Animals and the sky/ }).click(); await p.waitForURL('**/point/sky')
+  await board(p).first().waitFor()
+  assert.equal(await heading(p), 'Listen, then tap this picture')
+  const done = p.getByRole('heading', { name: 'You found 6 of 6 by ear' })
+  const sizes = await through(p, done)
+  assert.deepEqual(sizes.slice(0, 3), [1, 2, 2], 'one is named, then the other, and then one of the two is asked for')
+  assert.ok(sizes.every((n, i) => i === 0 || n - sizes[i - 1] <= 1), `never more than one new picture at a time: ${sizes}`)
+  assert.equal(Math.max(...sizes), 6)
+  const finished = await p.evaluate(() => JSON.parse(localStorage.getItem('guftagu-progress')).finished['point:sky'])
+  assert.ok(finished > 0, 'the session is kept')
+
+  await p.goto(U + '/pointed'); await board(p).first().waitFor()
+  assert.equal(await board(p).count(), 6)
+  assert.equal(await p.getByText('बिल्ली').count(), 0, 'no words until asked for')
+  await p.getByRole('button', { name: 'Show the words' }).click()
+  await p.getByText('बिल्ली').first().waitFor()
+})
+
+test('first words have no Latin text in No English mode', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await p.goto(U)
+  await p.getByRole('button', { name: 'हिन्दी', exact: true }).click()
+  await p.locator('.pick').nth(2).click(); await p.locator('.bottom button').click(); await p.waitForURL('**/r/*')
+  for (const at of ['/point', '/pointed', '/point/sky']) {
+    await p.goto(U + at); await p.locator(at === '/point/sky' ? 'button.which' : 'main .card, main .button').first().waitFor()
+    assert.deepEqual(await latin(p), [], at)
+  }
+})

@@ -140,6 +140,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     "strips" -> StripsListScreen(env, go)
                     "strip" -> env.content.strips.find { it.id == arg }?.let { StripScreen(env, it) } ?: StripsListScreen(env, go)
                     "phonemes" -> if (arg.isEmpty()) PhonemesListScreen(env, go) else env.content.phonemes.find { it.id == arg }?.let { PhonemesScreen(env, it) } ?: PhonemesListScreen(env, go)
+                    PointPack.KIND -> env.content.pointing.find { it.id == arg }?.let { PointScreen(env, it) } ?: PointListScreen(env, go)
+                    PointPack.BOOK -> PointedScreen(env, go)
                     "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)

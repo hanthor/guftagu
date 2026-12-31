@@ -1,0 +1,136 @@
+# Phase 4: deep into people's lives
+
+**Where the learner starts:** follows a story after some clearing up. **Where they end:** knows a few people well, understands how their lives work from the inside, and can explain and discuss in turn.
+
+The guide gives it 500 hours, a third of the whole. Three activities fill most of it: life stories, everyday work, and things seen. All three make people the source, so the app's part is to prepare, record, organise and bring things back.
+
+### P4-01 · The story of a life
+Ask one open question and listen. Whatever they choose to tell is right.
+- Must: guides the learner through all the steps: record, listen alone, clear up, find what to ask more about, record that, listen again, sum up.
+- Must: reminds them to listen, and gives ways to show it in Hindi and Urdu.
+- Must: works with a helper beside them, or with recordings sent from another phone.
+- Status: partial
+- Owner: code
+- Needs: P2-06
+- Have: ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt, ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt, ui/src/commonMain/kotlin/app/guftagu/LifeScreen.kt#Ask someone about their life
+- Gap: The pieces exist apart from one another; nothing carries a learner from one step to the next.
+- Audit: life_story_conversations_4
+- Source: Phase 4 guide, activity 1
+
+### P4-02 · One story opens ten more
+Each recording mentions things worth asking about. They go on a list that grows, and it's the plan for the weeks ahead.
+- Must: while listening, one tap adds a moment to the list "ask more about this".
+- Must: each line shows its state: recorded, cleared up, new words, looked over for more, heard again.
+- Must: a recording made from a line is tied to the one it came from.
+- Must: the learner is reminded to ask only about what the person brought up.
+- Status: missing
+- Owner: code
+- Needs: P4-01
+- Audit: life_story_conversations_4
+- Source: Phase 4 guide, activity 1, steps 4 and 5
+
+### P4-03 · Recording the talk about the recording
+Clearing up a life story turns into a conversation that is worth keeping too.
+- Must: a second recording runs while the first is played and discussed.
+- Must: stories that come up inside it can be marked and heard by themselves.
+- Status: missing
+- Owner: code
+- Needs: P4-01
+- Source: Phase 4 guide, two recorders
+
+### P4-04 · A day in someone's work
+A driver, a nurse, a shopkeeper: "tell me about a normal day". Then smaller and smaller parts of it.
+- Must: guides for the wide question, the small one, a particular day, being shown round, and memorable times.
+- Must: at least twelve walks of life to begin from.
+- Status: partial
+- Owner: content
+- Have: app/src/main/assets/languages/ur/interviews.txt, core/src/commonMain/kotlin/app/guftagu/Interviews.kt#GRAND_TOUR
+- Gap: The kinds of question are there; few walks of life.
+- Audit: walk_of_life_tours_4
+- Source: Phase 4 guide, activity 2
+
+### P4-05 · Lists that show how life is divided up
+"What else do people do after supper?" "What do you call all of these?"
+- Must: a learner can start a list from something heard, add to it with several people, and ask for its name.
+- Must: ways in which things belong together: kinds, parts, steps, reasons, uses, causes, places.
+- Status: partial
+- Owner: code
+- Needs: P4-02
+- Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt#LISTS
+- Gap: A guide with questions; lists can't be kept.
+- Source: Phase 4 guide, lists of life
+
+### P4-06 · Look closely, then talk it over
+Sit at a tea stall and note everything. Describe it to someone, and find out what it meant.
+- Must: quick notes in the field, by voice, text, drawing or photo.
+- Must: describe first and explain nothing; then the other person says what was going on, recorded.
+- Must: a reminder to ask a second and third person.
+- Status: partial
+- Owner: code
+- Have: core/src/commonMain/kotlin/app/guftagu/Interviews.kt, ui/src/commonMain/kotlin/app/guftagu/InterviewScreen.kt
+- Gap: Two guides; no notes in the app.
+- Audit: observation_and_holes_4
+- Source: Phase 4 guide, activity 3
+
+### P4-07 · Finding what I can't say
+- Must: a wordless film or a full picture to describe in every detail, marking each gap.
+- Must: gaps become things to ask a person about.
+- Status: built
+- Owner: code
+- Have: ui/src/commonMain/kotlin/app/guftagu/SilentVideoScreen.kt, agent
+- Audit: observation_and_holes_4
+- Source: Phase 4 guide, when words come too slowly
+
+### P4-08 · Hear myself, sentence by sentence
+Record a story, then stop at each sentence. What did I say, how would a speaker say it, and what's the difference?
+- Must: a learner marks moments in their own recording, and tells it again.
+- Must: a helper can put their own version beside a sentence.
+- Must: what comes up often leads to P3-07.
+- Status: partial
+- Owner: code
+- Needs: P3-07
+- Have: core/src/commonMain/kotlin/app/guftagu/Telling.kt#enum class Slip, ui/src/commonMain/kotlin/app/guftagu/TellScreen.kt
+- Gap: Marking and telling again work; a helper can't add their version, and nothing follows from it.
+- Source: Phase 4 guide, recording yourself
+
+### P4-09 · Telling it to many people
+The same story told to a fifth person is much better than to the first.
+- Must: a story can be marked as told, to whom and when, and is suggested again.
+- Must: other people's stories are suggested only with their names left out, and never if they're private.
+- Status: missing
+- Owner: code
+- Needs: P3-16
+- Source: Phase 4 guide, ways to talk a lot
+
+### P4-10 · Writing to someone
+- Must: a journal in either script, written to a real person, with room for their answer.
+- Status: missing
+- Owner: code
+- Needs: P3-17
+- Source: Phase 4 guide, writing
+
+### P4-11 · Sorry, please, would you mind
+Asking, accepting, turning down, apologising, promising: how people here do things with words.
+- Must: sets of real lines for each, with who says it to whom.
+- Status: partial
+- Owner: content
+- Have: app/src/main/assets/languages/ur/real.txt#say, app/src/main/assets/languages/ur/phrases.txt
+- Gap: A few moments covered; no variation by who is speaking.
+- Source: Phase 4 guide, looking ahead to Phase 5
+
+### P4-12 · Recordings of lives, for learners alone
+- Must: at least 100 hours of people talking about their lives and work, with checked text, across all thirteen units.
+- Status: partial
+- Owner: people
+- Have: app/src/main/assets/languages/ur/voices.txt, docs/recordings-to-check.md
+- Gap: About seven hours; four units have no checked recording at all.
+- Source: Phase 4 guide, applied to learners without a helper
+
+### P4-13 · Time with people, not only with the app
+- Must: a learner sees which parts of their week could be lived in the language: home, work, free time, friends, faith, media.
+- Must: small changes to try, chosen by them, with no score.
+- Status: partial
+- Owner: code
+- Have: core/src/commonMain/kotlin/app/guftagu/Sprints.kt
+- Gap: There's a check-in for Phase 6; nothing for the phase where it matters most.
+- Source: Phase 4 guide, home world and host world
