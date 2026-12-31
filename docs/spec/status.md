@@ -6,21 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 6 | 13 | 8 |
-<<<<<<< HEAD
-| [Phase 2](phase-2.md) | 3 | 10 | 1 |
+| [Phase 2](phase-2.md) | 5 | 8 | 1 |
 | [Phase 3](phase-3.md) | 4 | 10 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **29** | **57** | **20** |
-=======
-| [Phase 2](phase-2.md) | 5 | 8 | 1 |
-| [Phase 3](phase-3.md) | 3 | 11 | 4 |
-| [Phase 4](phase-4.md) | 1 | 8 | 4 |
-| [Phase 5](phase-5.md) | 2 | 7 | 2 |
-| [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **30** | **56** | **20** |
->>>>>>> origin/main
+| **All** | **31** | **55** | **20** |
 
 ## What can start now
 
@@ -46,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
+1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 
 ### Speakers, reviewers and learners
 
