@@ -41,6 +41,24 @@ test('together mode has no Latin text in Hindi-only No English mode', async t =>
   assert.deepEqual(await latin(p), [], 'together active step has no Latin')
 })
 
+test('what was missed comes back in other words, and so does the next session', async t => {
+  const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
+  const session = async () => {
+    await p.goto(U + '/together'); await p.getByLabel(/Listening-only start/).check(); await p.getByRole('button', { name: 'Start' }).click()
+    const helper = p.locator('section.panel.soft'), asked = []
+    for (let first = true; ; first = false) {
+      await Promise.race([helper.waitFor(), p.getByRole('heading', { name: 'Session done' }).waitFor()])
+      if (!await helper.count()) return asked
+      asked.push(await helper.innerText())
+      await p.getByRole('button', { name: first ? 'Not yet' : 'Knew it' }).click()
+    }
+  }
+  const one = await session(), two = await session()
+  assert.equal(one.length, 10, 'nine things, and the first again')
+  assert.equal(new Set(one).size, 10, 'the first came back in other words')
+  assert.ok(!two.some(x => one.includes(x)), 'nothing is said as it was last time')
+})
+
 const byEar = async p => {
   await p.goto(U + '/together')
   await p.getByLabel(/By ear \(no reading\)/).check()

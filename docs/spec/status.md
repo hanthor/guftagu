@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 12 | 4 | 0 |
-| [Phase 1](phase-1.md) | 12 | 8 | 7 |
+| [Phase 1](phase-1.md) | 13 | 7 | 7 |
 | [Phase 2](phase-2.md) | 7 | 6 | 1 |
 | [Phase 3](phase-3.md) | 8 | 7 | 3 |
 | [Phase 4](phase-4.md) | 3 | 6 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **46** | **42** | **18** |
+| **All** | **47** | **41** | **18** |
 
 ## What can start now
 
@@ -19,7 +19,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Code
 
-1. [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) (1 waits for it)
 1. [P1-16 Saying it, up to three tries](phase-1.md#p1-16--saying-it-up-to-three-tries) (1 waits for it)
 1. [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) (1 waits for it)
 1. [P3-12 Friends beyond the helper](phase-3.md#p3-12--friends-beyond-the-helper) (1 waits for it)
@@ -27,6 +26,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P4-08 Hear myself, sentence by sentence](phase-4.md#p4-08--hear-myself-sentence-by-sentence) (1 waits for it)
 1. [P4-13 Time with people, not only with the app](phase-4.md#p4-13--time-with-people-not-only-with-the-app) (1 waits for it)
 1. [X-08 A path through the phases, in order](everywhere.md#x-08--a-path-through-the-phases-in-order)
+1. [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near)
 
 ### Writing and drawing
 
@@ -83,7 +83,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
-| [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |
 | [P1-10 Yes or no](phase-1.md#p1-10--yes-or-no) | missing | code | All of it. |
 | [P1-13 Videos and picture books that explain themselves](phase-1.md#p1-13--videos-and-picture-books-that-explain-themselves) | partial | people | 9.6 of 15 offline minutes; no Hindi voice on the easiest books. |
