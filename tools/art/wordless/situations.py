@@ -126,7 +126,7 @@ strip('tailor',
     [TAILOR(), chair(200, 440), p(DADA, 200, 440, 'sit', mood='worry', a=(290, 330), b=(284, 336)), machine(260, 440), path('M270,342q40,-14 84,2l6,22h-94Z', CLAY), p(MAN, 90, 440, mood='calm')],
     [TAILOR(), mirror(340, 430, 110, 250), p(dict(MAN, wear='kurta', top=CLAY, legs=CREAM), 230, 440, mood='grin', a=(290, 290), b=(170, 300)), p(DADA, 90, 440, mood='grin', b=(150, 290))])
 
-CLINIC = lambda: wall('#DCE8E2') + box(50, 60, 90, 90, WHITE, 6) + flat(86, 74, 18, 62, CLAY) + flat(64, 96, 62, 18, CLAY)
+CLINIC = lambda: wall('#DCE8E2') + box(50, 60, 90, 90, WHITE, 6) + flat(86, 74, 18, 62, TEAL) + flat(64, 96, 62, 18, TEAL)
 strip('doctor',
     [wall('#E6C6A8'), window(330, 60), abed(BOY, 40, 440, 290, 'sad', GOLD), p(AMMI, 250, 450, d=-1, mood='worry', a=(164, 330), lean=18), path('M66,316q-10,-12 0,-22t0,-22', w=3, ink=CLAY)],
     [CLINIC(), bench(190, 440, 130), p(BOY, 260, 440, 'sit', seat=66, mood='worry', d=-1), p(NURSE, 130, 440, mood='happy', a=(222, 330), b=(170, 340)), path('M140,262q10,60 60,64l26,4', w=4), oval(230, 330, 8, fill=GREY), p(AMMI, 390, 440, d=-1, mood='worry', a=(320, 330))],
