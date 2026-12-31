@@ -119,6 +119,12 @@ class CurriculumScreensTest {
         }
     }
 
+    @Test fun `whoever has no helper finds what stands in for one, and the way back`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
+        show(); tap("Where you are"); tap("See the activities"); assertFalse(has("Learning on your own"))
+        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a helper")); tap("See the activities"); assertTrue(has("First words, one at a time"))
+    }
+
     @Test fun `the end of a level offers the check and forces nothing`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(6).copy(welcomed = true) }
         // The last level has no check, and the fifth has one only for whoever is in it.

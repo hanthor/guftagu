@@ -42,6 +42,6 @@ spec:
 next owner="code":
     @python3 tools/library/spec.py --next --owner {{owner}}
 
-# Rewrite docs/spec/status.md after changing the specification or the content
-spec-write:
-    @python3 tools/library/spec.py --write && python3 tools/library/spec.py --check
+# Whether everything the specification claims is so
+spec-check:
+    @python3 tools/library/spec.py --check

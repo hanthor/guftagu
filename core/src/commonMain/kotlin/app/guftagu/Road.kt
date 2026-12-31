@@ -55,7 +55,7 @@ class RoadMark(val step: RoadItem, val n: Int) { val enough get() = step.enough 
  * The way through each level: its activities, in the order in which docs/spec gives them, and what is done. It opens everything and forces nothing.
  *
  * A new activity joins with one [RoadItem] in [ALL], where its entry stands in the specification. An entry that is built and isn't something to open is named in [ASIDE] instead.
- * `just spec-write` says so when one is in neither. Titles and subtitles need their line in urdu.txt, as every text does.
+ * `just spec-check` says so when one is in neither. Titles and subtitles need their line in urdu.txt, as every text does.
  */
 object Road {
     private const val POINT = "Hear a sentence and tap the matching picture before seeing the words"

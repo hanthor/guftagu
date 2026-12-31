@@ -37,6 +37,11 @@ def test_the_specification_holds():
     assert spec.check() == []
 
 
+def test_the_status_page_can_be_written():
+    page = spec.status_page(spec.load()[0])
+    assert page.startswith('# Where the specification stands') and '| **All** |' in page
+
+
 def test_every_phase_has_entries():
     assert all(sum(row[2:]) for row in spec.tally(spec.load()[0]))
 

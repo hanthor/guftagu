@@ -29,6 +29,9 @@ object PhaseEngine {
     /** Seconds of listening before the second level is offered. Not shown to the learner (Rule P1). */
     const val FIRST_LISTENING = 20 * 3600
 
+    /** Videos of the second level that show as much as easy recordings do before the third is offered. */
+    const val SECOND_VIDEOS = 20
+
     /** Seconds of videos and Keep listening heard. Videos watched before they were counted count once each. */
     fun listening(content: Content, store: Store): Int =
         store.listened + maxOf(store.watched, content.watch.filter { "watch:${it.video}" in store.finished }.sumOf { it.minutes * 60 })
@@ -123,6 +126,7 @@ object PhaseEngine {
         val ph1Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 1 && "book:${it.id}" in store.finished }
         val ph2Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 2 && "book:${it.id}" in store.finished }
         val watchL1 = content.watch.count { Curriculum.watchPhase(it, content.metadata) == 1 && "watch:${it.video}" in store.finished }
+        val watchL2 = content.watch.count { Curriculum.watchPhase(it, content.metadata) == 2 && "watch:${it.video}" in store.finished }
         val togetherCount = store.finished.keys.count { it == TOGETHER || it.startsWith("$TOGETHER:") }
         val fablesDone = content.fables.count { "story:${it.id}" in store.finished }
         val ph3Stories = content.allStories.count { Curriculum.storyPhase(it, content.common, content.metadata) == 3 && "story:${it.id}" in store.finished }
@@ -134,7 +138,8 @@ object PhaseEngine {
 
         return when (current) {
             1 -> store.days.values.count { it.active } >= FIRST_DAYS && listening(content, store) >= FIRST_LISTENING && ((ph1Books >= 4 && (watchL1 >= 12 || togetherCount >= 3)) || comfClips(2) >= 5)
-            2 -> (ph2Books >= 3 || fablesDone >= 3) && comfClips(2) >= 5 && able.words >= 1100f
+            // Only one easy recording comes with the app, so without downloads the videos of this level say as much. The check before moving up has the last word.
+            2 -> (ph2Books >= 3 || fablesDone >= 3) && (comfClips(2) >= 5 && able.words >= 1100f || watchL2 >= SECOND_VIDEOS)
             3 -> comfClips(3, 20f) >= 10 && ph3Stories >= 3 && able.words >= 2100f &&
                 (listenOnly || dialoguesDone >= 2 || retellsDone >= 1)
             4 -> comfClips(4, 45f) >= 15 && able.words >= 3400f && (roundsDone >= 2 || realSetsDone >= 3)

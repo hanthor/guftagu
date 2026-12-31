@@ -27,6 +27,11 @@ test('every activity leads to its page', async t => {
   for (const [href, name] of to) { await p.goto(U + href); await p.waitForFunction(() => !['', 'Guftagu'].includes(document.querySelector('h1')?.textContent ?? ''), null, { timeout: 8000 }).catch(() => {}); const h1 = await p.locator('h1').first().textContent(); assert.ok(h1 !== lost && h1 !== 'Guftagu', `${name} (${href}) opened ${h1}`) }
 })
 
+test('whoever has no helper finds what stands in for one, and the way back', async t => {
+  const p = await talker(t); await p.goto(U + '/path'); await steps(p).first().waitFor(); assert.equal(await p.getByRole('link', { name: /^Learning on your own/ }).count(), 0)
+  await p.goto(U + '/alone'); await p.tap1('I have nobody to practise with'); await p.getByRole('link', { name: 'See the activities' }).click(); await p.getByRole('link', { name: /^Learning on your own/ }).click(); await heading(p, 'Learning on your own')
+})
+
 test('the end of a level offers the check, and staying is as good', async t => {
   const p = await talker(t); await had(p, ['show:karachi'], 6); await p.goto(U + '/path'); await heading(p, /^Level 6/)
   const sets = ['pronoun_actions', 'who_speaks', 'done_to', 'me_or_you', 'to_from_spatial', 'hello_namaste', 'hello_salaam', 'thanks_sorry', 'which_you', 'polite_offers', 'question_words', 'negation_pairs', 'want_things', 'want_to_do', 'can_cannot', 'must_neednt', 'because_why']

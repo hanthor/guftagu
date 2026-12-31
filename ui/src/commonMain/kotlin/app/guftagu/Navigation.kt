@@ -163,7 +163,6 @@ import androidx.compose.ui.unit.LayoutDirection
                     "things" -> ThingsScreen(env, go)
                     "tell-prompt" -> Telling.PROMPTS.first { it.id == arg }.let { p -> TellScreen(env, null, go, p) }
                     "phase" -> arg.toIntOrNull()?.let { PathScreen(env, Phase.of(it), go) } ?: PhaseScreen(env, go)
-                    "part" -> PartScreen(env, arg, go, env.back)
                     "placement" -> PlacementScreen(env)
                     "check" -> LevelCheckScreen(env, arg.toInt())
                     RECORDINGS -> RecordingsScreen(env, go)
@@ -191,6 +190,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
                     SmallTalk.PAGE -> SmallNotesScreen(env)
                     Meeting.PAGE -> MeetingScreen(env, go)
+                    Alone.PAGE -> AloneScreen(env, go)
+                    "part" -> PartScreen(env, arg, go, env.back)
                     Meeting.ONE -> MetScreen(env, arg.toIntOrNull() ?: 0)
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)

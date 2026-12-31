@@ -76,7 +76,7 @@ class WebPlay internal constructor(private val store: Store, private val content
     /** The activities of level [n] in order, with what is done. */
     fun path(n: Int): dynamic {
         val tally = Tally(content, library(), store); val road = Road.of(n, tally, web = true); val here = set.effectivePhase == n; val next = if (here) Road.next(road) else null; val finished = Road.finished(road)
-        return json("canDo" to tr(Phase.of(n).canDo), "finished" to finished, "offer" to (finished && here && n <= LevelCheck.LAST && !PhaseEngine.snoozed(store, n + 1)),
+        return json("canDo" to tr(Phase.of(n).canDo), "finished" to finished, "alone" to (set.alone && road.any { it.step.helper }), "offer" to (finished && here && n <= LevelCheck.LAST && !PhaseEngine.snoozed(store, n + 1)),
             "steps" to road.data { m -> json("title" to tr(m.step.title), "sub" to tr(m.step.sub), "pic" to m.step.picture, "to" to m.step.web(tally), "done" to m.enough, "next" to (m === next),
                 "notes" to listOfNotNull(tr("With a helper").takeIf { m.step.helper }, tr("Only if you'd like to").takeIf { m.step.free }, tr("Finished: %d of %d", m.n, m.step.enough).takeIf { m.n > 0 && !m.enough }).joinToString(" · ")) })
     }
