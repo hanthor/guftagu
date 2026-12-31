@@ -327,11 +327,11 @@ test('four tabs, and everything has its home in one of them', async t => {
   const tabs = p.getByRole('navigation'), tab = name => tabs.getByRole('link', { name, exact: true }).click()
   for (const step of ['Take in', 'Use it']) await p.getByRole('heading', { name: step, exact: true }).waitFor()
   await tab('Library'); await p.waitForURL('**/library'); await p.getByRole('heading', { name: 'Library', level: 1 }).waitFor()
-  for (const [name, at] of [['Real voices', '/all'], ['Videos', '/library/videos'], ['Picture books', '/books'], ['Everyday scenes', '/strips'], ['Stories', '/stories']]) assert.equal(await p.getByRole('link', { name: new RegExp('^' + name) }).getAttribute('href'), at)
+  for (const [name, at] of [['Real voices', '/all'], ['Videos', '/library/videos'], ['Picture books', '/books'], ['Everyday scenes', '/strips'], ['Stories', '/stories'], ['Recordings and stories', '/recordings']]) assert.equal(await p.getByRole('link', { name: new RegExp('^' + name) }).getAttribute('href'), at)
   await p.shot('210-library', true)
   await tab('Practise'); await p.waitForURL('**/practise'); await p.shot('211-practise', true)
   for (const [name, at] of [['My words', '/words'], ['Conversations', '/talks'], ['Speaking', '/practise/speaking'], ['Learn to read', '/reading'], ['By ear', '/practise/ear'], ['Together', '/practise/together']]) assert.equal(await p.getByRole('link', { name: new RegExp('^' + name) }).getAttribute('href'), at)
   await tab('You'); await p.waitForURL('**/you'); assert.equal(await tabs.locator('[aria-current]').innerText(), 'You')
   // A page opened by its address leads back to the part it belongs to.
-  for (const [at, home] of [['/talks', '/practise'], ['/phonemes', '/practise/ear'], ['/books', '/library'], ['/watching', '/library/videos'], ['/studio', '/practise/speaking']]) { await p.goto(U + at); assert.equal(await p.getByRole('link', { name: 'Back', exact: true }).getAttribute('href'), home, at) }
+  for (const [at, home] of [['/talks', '/practise'], ['/phonemes', '/practise/ear'], ['/books', '/library'], ['/watching', '/library/videos'], ['/studio', '/recordings'], ['/sketches', '/recordings'], ['/recordings', '/']]) { await p.goto(U + at); assert.equal(await p.getByRole('link', { name: 'Back', exact: true }).getAttribute('href'), home, at) }
 })
