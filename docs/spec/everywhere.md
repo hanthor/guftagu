@@ -138,8 +138,8 @@ The learner should hear people. A phone's own voice stands in only until someone
 - Source: Phase 1 guide, recordings for home
 
 ### X-14 · What people say stays theirs
-Life stories are private. The guides ask for a priest's or a doctor's discretion.
-- Must: recordings of a learner or helper stay on their own devices unless they send them to each other.
+Life stories are private. The phase guides ask for a priest's or a doctor's discretion.
+- Must: recordings of a learner or guide stay on their own devices unless they send them to each other.
 - Must: nothing about a private recording reaches votes, reports or backups without being asked for.
 - Status: built
 - Owner: code

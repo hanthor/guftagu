@@ -107,7 +107,7 @@ import androidx.compose.ui.unit.dp
             }
             // Only learners' phones can be paired with a computer: the web version sends stories, and doesn't take any.
             if (role == "learner") Panel {
-                Quiet("Is your helper at a computer? Send them the page for it. Then scan the code they see there.")
+                Quiet("Is your guide at a computer? Send them the page for it. Then scan the code they see there.")
                 OutlinedButton({ env.phone.share("https://guftagu.org/pair") }, Modifier.fillMaxWidth()) { Text(tr("Send them the page")) }
             }
         } else {

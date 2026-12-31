@@ -2580,11 +2580,11 @@ Stories go to the phone encrypted, through a relay run by the makers of iroh. Th
 This page is open in another tab. Use that one, or close it first. | یہ صفحہ ایک اور ٹیب میں کھلا ہے۔ وہی استعمال کیجیے، یا پہلے اسے بند کیجیے۔ | यह पन्ना एक और टैब में खुला है। वही इस्तेमाल कीजिए, या पहले उसे बंद कीजिए।
 That didn't connect. Check the connection and try again. | رابطہ نہیں ہو سکا۔ انٹرنیٹ دیکھ لیجیے اور پھر کوشش کیجیے۔ | जुड़ नहीं पाया। इंटरनेट देख लीजिए और फिर कोशिश कीजिए।
 Pairing needs the internet. | جوڑنے کے لیے انٹرنیٹ چاہیے۔ | जोड़ने के लिए इंटरनेट चाहिए।
-Helper | مددگار | मददगार
+Guide | رہنما | रहनुमा
 Pair their phone | ان کا فون جوڑیے | उनका फ़ोन जोड़िए
 Pair another phone | ایک اور فون جوڑیے | एक और फ़ोन जोड़िए
 On the learner's phone, open Guftagu and go to Recordings and stories. | سیکھنے والے کے فون پر گفتگو کھولیے اور ”ریکارڈنگیں اور کہانیاں“ میں جائیے۔ | सीखने वाले के फ़ोन पर गुफ़्तगू खोलिए और “रिकॉर्डिंग और कहानियाँ” में जाइए।
-Tap “Pair with a nurturer”, then “Scan QR”. | ”مددگار سے جوڑیں“ دبائیے، پھر ”کیو آر اسکین کریں“۔ | “मददगार से जोड़ें” दबाइए, फिर “क्यूआर स्कैन करें”।
+Tap “Pair with a guide”, then “Scan QR”. | ”رہنما سے جوڑیں“ دبائیے، پھر ”کیو آر اسکین کریں“۔ | “रहनुमा से जोड़ें” दबाइए, फिर “क्यूआर स्कैन करें”।
 Point the phone at this code. | فون کا کیمرا اس کوڈ کی طرف کیجیے۔ | फ़ोन का कैमरा इस कोड की ओर कीजिए।
 Pairing code | جوڑنے کا کوڈ | जोड़ने का कोड
 Not in the same place? Send them the link. They paste it under “Scan QR”. It works once, while this page is open. | ایک جگہ نہیں ہیں؟ انہیں لنک بھیجیے۔ وہ اسے ”کیو آر اسکین کریں“ کے نیچے چسپاں کریں۔ لنک ایک ہی بار چلتا ہے، جب تک یہ صفحہ کھلا ہے۔ | एक जगह नहीं हैं? उन्हें लिंक भेजिए। वे उसे “क्यूआर स्कैन करें” के नीचे चिपकाएँ। लिंक एक ही बार चलता है, जब तक यह पन्ना खुला है।
@@ -2592,8 +2592,8 @@ Learners | سیکھنے والے | सीखने वाले
 Learner %d | سیکھنے والا %d | सीखने वाला %d
 Your learner | آپ کا سیکھنے والا ساتھی | आपका सीखने वाला साथी
 Not connected | جڑا ہوا نہیں ہے | जुड़ा हुआ नहीं है
-In the app, they open “Pair with a nurturer” and tap Reconnect. | وہ ایپ میں ”مددگار سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | वे ऐप में “मददगार से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
-Tap Connect here first. Then, in the app, they open “Pair with a nurturer” and tap Reconnect. | پہلے یہاں ”جڑیں“ دبائیے۔ پھر وہ ایپ میں ”مددگار سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | पहले यहाँ “जुड़ें” दबाइए। फिर वे ऐप में “मददगार से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
+In the app, they open “Pair with a guide” and tap Reconnect. | وہ ایپ میں ”رہنما سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | वे ऐप में “रहनुमा से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
+Tap Connect here first. Then, in the app, they open “Pair with a guide” and tap Reconnect. | پہلے یہاں ”جڑیں“ دبائیے۔ پھر وہ ایپ میں ”رہنما سے جوڑیں“ کھولیں اور ”دوبارہ جڑیں“ دبائیں۔ | पहले यहाँ “जुड़ें” दबाइए। फिर वे ऐप में “रहनुमा से जोड़ें” खोलें और “दोबारा जुड़ें” दबाएँ।
 %s is connected. | %s: جڑ گیا۔ | %s: जुड़ गया।
 %s left. They can tap Reconnect in the app. | %s: رابطہ ختم ہوا۔ وہ ایپ میں ”دوبارہ جڑیں“ دبا سکتے ہیں۔ | %s: जुड़ाव टूट गया। वे ऐप में “दोबारा जुड़ें” दबा सकते हैं।
 They started something for two phones. That needs the app on both. | انہوں نے دو فون والی مشق شروع کی۔ اس کے لیے دونوں کے پاس ایپ ہونی چاہیے۔ | उन्होंने दो फ़ोन वाला अभ्यास शुरू किया। उसके लिए दोनों के पास ऐप होनी चाहिए।
@@ -2630,7 +2630,7 @@ Pairing isn't available on this device. | اس فون پر جوڑنے کی سہ�
 Show QR | کیو آر دکھائیں | क्यूआर दिखाएँ
 Scan QR | کیو آر اسکین کریں | क्यूआर स्कैन करें
 Preparing pairing code… | جوڑنے کا کوڈ بن رہا ہے… | जोड़ने का कोड बन रहा है…
-Is your helper at a computer? Send them the page for it. Then scan the code they see there. | آپ کے مددگار کمپیوٹر پر ہیں؟ انہیں اس کا صفحہ بھیجیے۔ پھر وہاں دکھنے والا کوڈ اسکین کیجیے۔ | आपके मददगार कंप्यूटर पर हैं? उन्हें उसका पन्ना भेजिए। फिर वहाँ दिखने वाला कोड स्कैन कीजिए।
+Is your guide at a computer? Send them the page for it. Then scan the code they see there. | آپ کے رہنما کمپیوٹر پر ہیں؟ انہیں اس کا صفحہ بھیجیے۔ پھر وہاں دکھنے والا کوڈ اسکین کیجیے۔ | आपके रहनुमा कंप्यूटर पर हैं? उन्हें उसका पन्ना भेजिए। फिर वहाँ दिखने वाला कोड स्कैन कीजिए।
 Send them the page | انہیں صفحہ بھیجیے | उन्हें पन्ना भेजिए
 Copy pairing link | جوڑنے کا لنک کاپی کریں | जोड़ने का लिंक कॉपी करें
 Copied. | کاپی ہو گیا۔ | कॉपी हो गया।
@@ -4837,7 +4837,7 @@ Go on with the review | دہرائی جاری رکھیے | दोहराई �
 Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
 Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
 
-# Films and serials, scene by scene with a helper.
+# Films and serials, scene by scene with a guide.
 Watch a film together | ساتھ مل کر فلم دیکھیے | साथ मिलकर फ़िल्म देखिए
 Films and serials, one scene at a time | فلمیں اور ڈرامے، ایک وقت میں ایک منظر | फ़िल्में और सीरियल, एक बार में एक सीन
 Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times. | اپنے رہنما کے ساتھ بیٹھیے، یعنی زبان بولنے والے کسی شخص کے ساتھ، اور کوئی فلم یا ڈراما چنیے۔ ایک وقت میں چند منٹ کا ایک منظر لیجیے، اور اسے چار بار دیکھیے۔ | अपने रहनुमा के साथ बैठिए, यानी ज़बान बोलने वाले किसी शख़्स के साथ, और कोई फ़िल्म या सीरियल चुनिए। एक बार में कुछ मिनट का एक सीन लीजिए, और उसे चार बार देखिए।

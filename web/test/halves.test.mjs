@@ -39,7 +39,7 @@ test('one draws what the other describes, changes it, and compares', async t => 
   await p.waitForTimeout(300); assert.equal(await ink(), 0); await line(.1, .2, .3, .4); const one = await ink(); assert.ok(one > 0); await line(.6, .2, .8, .4); assert.ok(await ink() > one)
   await p.getByRole('button', { name: 'Undo' }).click(); assert.equal(await ink(), one); await p.shot('halves-draw')
   // Across the table, the one who describes it sees what has been drawn so far.
-  await p.locator('summary').click(); await p.getByRole('button', { name: "Helper's half" }).click(); await p.getByText("Your partner's drawing so far").waitFor(); assert.equal((await facts(p)).length, 4); assert.equal(await p.locator('.board').count(), 2); await p.shot('halves-draw-helper')
+  await p.locator('summary').click(); await p.getByRole('button', { name: "Guide's half" }).click(); await p.getByText("Your partner's drawing so far").waitFor(); assert.equal((await facts(p)).length, 4); assert.equal(await p.locator('.board').count(), 2); await p.shot('halves-draw-helper')
   await p.locator('summary').click(); await p.getByRole('button', { name: "Learner's half" }).click(); await p.waitForTimeout(200); assert.equal(await ink(), one, 'the drawing is still there')
   await p.getByRole('button', { name: 'Check together' }).click(); await p.getByText('You matched 0 of 4').waitFor(); await p.locator('main .row > .chip[lang=hi]').last().click(); await p.getByText('You matched 1 of 4').waitFor(); await p.shot('halves-draw-end')
   assert.ok(await done(p, 'draw') > 0)

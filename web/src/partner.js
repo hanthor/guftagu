@@ -136,11 +136,11 @@ export default function pages(kit) {
           game = g.wire; round = 0; fresh(); render()
         }))),
         h('div', { class: 'row' },
-          chip(tr('One helper'), !symmetric, () => { symmetric = false; role = 'learner'; fresh(); render() }),
+          chip(tr('One guide'), !symmetric, () => { symmetric = false; role = 'learner'; fresh(); render() }),
           chip(tr('Two-way (50/50)'), symmetric, () => { symmetric = true; role = 'peerA'; fresh(); render() })),
         h('div', { class: 'row' },
           chip(symmetric ? tr('Side A') : tr("Learner's half"), role === 'learner' || role === 'peerA', () => turn(symmetric ? 'peerA' : 'learner')),
-          chip(symmetric ? tr('Side B') : tr("Helper's half"), role === 'helper' || role === 'peerB', () => turn(symmetric ? 'peerB' : 'helper'))),
+          chip(symmetric ? tr('Side B') : tr("Guide's half"), role === 'helper' || role === 'peerB', () => turn(symmetric ? 'peerB' : 'helper'))),
         h('div', { class: 'row' },
           chip('हिन्दी', script === 'hi', () => { script = 'hi'; render() }, 'hi'),
           chip('اردو', script === 'ur', () => { script = 'ur'; render() }, 'ur'),
