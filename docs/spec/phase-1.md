@@ -33,11 +33,10 @@ This is the heart of Phase 1. A session starts with two pictures. The learner he
 The learner hears "this is a cup", "where is the cup?" and "show me the cup" from the start.
 - Must: every item is met inside short sentences that change from one time to the next.
 - Must: gender and number agree in every sentence.
-- Status: partial
+- Status: built
 - Owner: code
 - Needs: P1-02
-- Have: core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun ask, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#sentencesAgreeWithTheNoun
-- Gap: The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence.
+- Have: core/src/commonMain/kotlin/app/guftagu/Pointing.kt#fun ask, core/src/commonTest/kotlin/app/guftagu/PointingTest.kt#sentencesAgreeWithTheNoun, core/src/commonMain/kotlin/app/guftagu/Together.kt#private fun ways, core/src/commonTest/kotlin/app/guftagu/TogetherTest.kt#theWordsAroundItChange
 - Source: Phase 1 guide, meetings 1–3
 
 ### P1-04 · Twelve packs to the first few hundred words
