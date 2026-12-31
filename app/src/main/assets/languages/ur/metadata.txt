@@ -120,6 +120,11 @@ real:talk:you | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input |
 real:talk:wait | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
 real:talk:no | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
 real:talk:end | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input | reviewed |
+real:act:ask | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:yes | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:refuse | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:sorry | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
+real:act:promise | 4 | 4 | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | draft |
 real:form:ne | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:need | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |
 real:form:can | 3 | 3A | 0..4 | Shared | input_output_flooding_3a | solo_input,solo_active | reviewed |

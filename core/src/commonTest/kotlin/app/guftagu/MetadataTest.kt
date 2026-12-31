@@ -26,6 +26,7 @@ class MetadataTest {
             content.dialogues.forEach { add("talk:${it.id}") }
             content.decks.forEach { add("deck:${it.id}") }
             content.real.talk.forEach { add("real:talk:${it.id}") }
+            content.real.acts.forEach { add("real:act:${it.id}") }
             content.real.forms.forEach { add("real:form:${it.id}") }
             content.real.proverbs.forEach { add("real:say:${it.id}") }
             content.topics.indices.forEach { add("topic:$it") }
@@ -36,7 +37,7 @@ class MetadataTest {
         val actual = meta.byKey.keys.filterNot { it.startsWith("watch:") }.toSet()
         assertEquals(emptySet(), expected - actual, "missing metadata entries")
         assertEquals(emptySet(), actual - expected, "orphan metadata entries")
-        assertEquals(377, actual.size)
+        assertEquals(382, actual.size)
 
         meta.byKey.values.forEach { m ->
             assertTrue(m.phase in 0..6, m.key)
@@ -72,6 +73,7 @@ class MetadataTest {
             assertEquals(Curriculum.phraseRegister(p.deck), Curriculum.phraseRegister(p.deck, meta), "phrase reg ${p.deck}")
         }
         content.real.talk.forEach { assertEquals(Curriculum.realPhase("talk", it.id), Curriculum.realPhase("talk", it.id, meta)) }
+        content.real.acts.forEach { assertEquals(Curriculum.realPhase("act", it.id), Curriculum.realPhase("act", it.id, meta)) }
         content.real.forms.forEach { assertEquals(Curriculum.realPhase("form", it.id), Curriculum.realPhase("form", it.id, meta)) }
         content.real.proverbs.forEach { assertEquals(Curriculum.realPhase("say", it.id), Curriculum.realPhase("say", it.id, meta)) }
         content.topics.indices.forEach { i ->

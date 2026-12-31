@@ -8,6 +8,8 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 
 **Phrases.** Download the recordings first: every pack named below, or "Download everything" on the "Get more recordings" page. Then open Library, Speaking, "Keep the talk going" and the set. The phrases come in the order given here. Press play on each. Where something was said just before, you hear that first, and "Just the phrase" repeats the phrase alone. At the end of a set, tap any phrase to hear it again. To hear the whole recording, search for its title.
 
+**Sorry, please, would you mind.** The same way, under Library, Speaking, "Sorry, please, would you mind". Each line also says who is speaking to whom: we read that from the transcript, so say if it sounds wrong.
+
 **Ten real lines.** With the recordings downloaded, open Library, Speaking, "Ten real lines" and the set. Press "Play them all": the lines come in the order given here.
 
 **Chai lesson.** On a phone with an Urdu or Hindi voice, open Library, Speaking, "Make chai". Listen to the two lines on that page, then go through all three rounds. Press "Show me one way to say it" and the listen button where a line is only spoken on a tap.
@@ -17,6 +19,7 @@ This sheet is made by `tools/library/linestocheck.py`. Don't edit it by hand. Co
 ## For whoever corrects or removes a line
 
 - **A phrase** is in [`app/src/main/assets/languages/ur/real.txt`](../app/src/main/assets/languages/ur/real.txt). Its line begins with `=`: recording number, start, end, pack, then the four texts. A line beginning with `<` under it is what was said just before: start, end, the four texts. Correct the text or the times there. To remove a phrase, delete its `=` line and the `<` line under it, if it has one. To remove only what was said before, delete the `<` line.
+- **A line of "Sorry, please, would you mind"** is there too, with who says it to whom in English at the end. The same words are in `urdu.txt`, translated. `RealTest.kt` wants at least 7 lines in each of these sets.
 - **A line of a "Ten real lines" set** is in the same file and written the same way, with the word that shows the form in brackets in the Urdu. `RealTest.kt` wants 9 or 10 lines in each of these sets.
 - **A chai line** is in [`app/src/main/assets/languages/ur/make.txt`](../app/src/main/assets/languages/ur/make.txt). Correct the text there. To remove a step, delete its `=`, `~` and `+` lines together; to remove a slip, its `!` and `-` lines.
 
@@ -438,6 +441,727 @@ Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-c
 - Devanagari: जाकर चेंज तो कर।
 - Roman: jaakar change to kar.
 - English: Go and get it changed, will you. (tu, the bare stem)
+- Verdict:
+
+## Sorry, please, would you mind
+
+### Asking for something (set `ask`)
+
+#### Line 1
+
+Recording x63e75273fc, "On the phone to a cricketer", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: A fan, to a famous cricketer
+- Time: 73.21 to 76.35 seconds
+- Urdu: کیا سر، آپ اپنا قیمتی سمے ہم کو دس منٹ دیں گے؟
+- Devanagari: क्या सर, आप अपना क़ीमती समय हमको दस मिनट देंगे?
+- Roman: kya sir, aap apna qeemti samay humko das minute denge?
+- English: Sir, would you give us ten minutes of your valuable time?
+- Verdict:
+
+#### Line 2
+
+Recording x5a51707fdc, "Tiger park trip clashes with exams", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: A parent, to the head teacher
+- Time: 16.28 to 18.95 seconds
+- Urdu: تو ہم کو چھٹی چاہیے تھا، چار دن کے لیے، میم۔
+- Devanagari: तो हमको छुट्टी चाहिए था, चार दिन के लिए, मैम।
+- Roman: to humko chhutti chaahiye tha, chaar din ke liye, ma'am.
+- English: So we wanted some leave, ma'am, for four days. (the standard is "chaahiye thi")
+- Verdict:
+
+#### Said just before line 2
+
+Recording x5a51707fdc, "Tiger park trip clashes with exams", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 10.40 to 14.43 seconds
+- Urdu: پیلی بھیت ہم لوگ، میم، مطلب گھومنے جا رہے ہیں، ٹائیگر ریزرو پارک۔
+- Devanagari: पीलीभीत हम लोग, मैम, मतलब घूमने जा रहे हैं, टाइगर रिज़र्व पार्क।
+- Roman: Pilibhit hum log, ma'am, matlab ghoomne ja rahe hain, tiger reserve park.
+- English: We're going to Pilibhit, ma'am, I mean for a trip, to the tiger reserve.
+- Verdict:
+
+#### Line 3
+
+Recording xb22d8b87ef, "Leaving college when Papa moves", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Who: A teacher, to a student
+- Time: 35.40 to 43.04 seconds
+- Urdu: کیا مینیج نہیں ہو سکتا ہے کہ تم یہیں رک جاؤ؟ کیا تمہاری ممی یہاں پہ نہیں رک سکتی ہیں؟
+- Devanagari: क्या मैनेज नहीं हो सकता है कि तुम यहीं रुक जाओ? क्या तुम्हारी मम्मी यहाँ पे नहीं रुक सकती हैं?
+- Roman: kya manage nahin ho sakta hai ki tum yahin ruk jaao? kya tumhaari mummy yahaan pe nahin ruk sakti hain?
+- English: Couldn't you manage to stay on here? Couldn't your mum stay here?
+- Verdict:
+
+#### Line 4
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Who: A customer, to a beautician
+- Time: 30.10 to 32.17 seconds
+- Urdu: میم، تھوڑا سا کم کر دیجیے۔
+- Devanagari: मैम, थोड़ा सा कम कर दीजिए।
+- Roman: ma'am, thoda sa kam kar deejiye.
+- English: Ma'am, please bring it down a little.
+- Verdict:
+
+#### Said just before line 4
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Time: 26.65 to 29.60 seconds
+- Urdu: نو میم، یہ نہیں ہوتا ہے اتنے تک میں۔
+- Devanagari: नो मैम, यह नहीं होता है इतने तक में।
+- Roman: no ma'am, yeh nahin hota hai itne tak mein.
+- English: No ma'am, it can't be done for that much.
+- Verdict:
+
+#### Line 5
+
+Recording x330b2401e3, "We've run out of gas", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Who: A customer, to the man who brings the gas
+- Time: 48.63 to 50.62 seconds
+- Urdu: تھوڑا جلدی کوشش کریے۔
+- Devanagari: थोड़ा जल्दी कोशिश करिए।
+- Roman: thoda jaldi koshish kariye.
+- English: Do try to be a bit quick.
+- Verdict:
+
+#### Said just before line 5
+
+Recording x330b2401e3, "We've run out of gas", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 38.99 to 47.36 seconds
+- Urdu: ارے بھائی، تھوڑا کوشش کریے گا، کیونکہ ہمارے گھر کل مہمان آنے والا ہے، سمسیا ہو جائے گا، اس لیے آپ
+- Devanagari: अरे भाई, थोड़ा कोशिश करिएगा, क्योंकि हमारे घर कल मेहमान आने वाला है, समस्या हो जाएगा, इसलिए आप
+- Roman: are bhai, thoda koshish kariyega, kyonki hamaare ghar kal mehmaan aane waala hai, samasya ho jaayega, isliye aap
+- English: Oh, brother, please do try, because we have a guest coming tomorrow and it'll be a problem, so...
+- Verdict:
+
+#### Line 6
+
+Recording xe0bad9d41d, "Three shirts are missing", pack `bihar` (Bihar)
+
+- Who: A customer, to the laundry
+- Time: 125.43 to 129.73 seconds
+- Urdu: نہیں میم، تھوڑا جلدی بتا دیجیے نا، مجھے ضرورت ہے کپڑے کی۔
+- Devanagari: नहीं मैम, थोड़ा जल्दी बता दीजिए ना, मुझे ज़रूरत है कपड़े की।
+- Roman: nahin ma'am, thoda jaldi bata deejiye na, mujhe zaroorat hai kapde ki.
+- English: No ma'am, please let me know a bit sooner, I need the clothes.
+- Verdict:
+
+#### Line 7
+
+Recording x26dd88a23f, "This tea is terrible!", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: An unhappy customer, to a tea seller
+- Time: 145.50 to 147.20 seconds
+- Urdu: اچھی بنانا دوسری چائے۔
+- Devanagari: अच्छी बनाना दूसरी चाय।
+- Roman: achhi banaana doosri chaay.
+- English: Make the second tea a good one.
+- Verdict:
+
+#### Line 8
+
+Recording x5fa4d47bf5, "Two friends compare their colleges", pack `bihar-hindi-calls-5` (Bihar)
+
+- Who: A friend, to a friend
+- Time: 173.63 to 176.29 seconds
+- Urdu: جا کر سر سے ملو، پرنسپل سے آپ بولو۔
+- Devanagari: जाकर सर से मिलो, प्रिंसिपल से आप बोलो।
+- Roman: jaakar sir se milo, principal se aap bolo.
+- English: Go and see sir, tell the principal.
+- Verdict:
+
+### Saying yes (set `yes`)
+
+#### Line 1
+
+Recording x63e75273fc, "On the phone to a cricketer", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: A famous cricketer, to a fan
+- Time: 76.95 to 80.48 seconds
+- Urdu: ضرور دیں گے بھائی، جب آپ اتنے بڑے فین ہیں تو کیوں نہیں دیں گے آپ کو اپنا سمے؟
+- Devanagari: ज़रूर देंगे भाई, जब आप इतने बड़े फ़ैन हैं तो क्यों नहीं देंगे आपको अपना समय?
+- Roman: zaroor denge bhai, jab aap itne bade fan hain to kyon nahin denge aapko apna samay?
+- English: Of course we will, brother. When you're such a big fan, why wouldn't we give you our time?
+- Verdict:
+
+#### Said just before line 1
+
+Recording x63e75273fc, "On the phone to a cricketer", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 73.21 to 76.35 seconds
+- Urdu: کیا سر، آپ اپنا قیمتی سمے ہم کو دس منٹ دیں گے؟
+- Devanagari: क्या सर, आप अपना क़ीमती समय हमको दस मिनट देंगे?
+- Roman: kya sir, aap apna qeemti samay humko das minute denge?
+- English: Sir, would you give us ten minutes of your valuable time?
+- Verdict:
+
+#### Line 2
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Who: A beautician, to a customer
+- Time: 62.40 to 64.35 seconds
+- Urdu: جی ٹھیک ہے، ٹھیک ہے، کر دیں گے۔
+- Devanagari: जी ठीक है, ठीक है, कर देंगे।
+- Roman: ji theek hai, theek hai, kar denge.
+- English: Yes, all right, all right, we'll do it.
+- Verdict:
+
+#### Said just before line 2
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Time: 54.59 to 59.46 seconds
+- Urdu: نہیں، تھوڑا سا کم کر دیجیے، بس اٹھارہ لے لیجیے، کر دیجیے۔
+- Devanagari: नहीं, थोड़ा सा कम कर दीजिए, बस अठारह ले लीजिए, कर दीजिए।
+- Roman: nahin, thoda sa kam kar deejiye, bas athaarah le leejiye, kar deejiye.
+- English: No, bring it down a little, just take eighteen, please do.
+- Verdict:
+
+#### Line 3
+
+Recording xce2faeb525, "Heels, or flat sandals?", pack `lucknow-2-2` (Lucknow)
+
+- Who: A shopkeeper, to a customer
+- Time: 53.34 to 57.54 seconds
+- Urdu: اچھا ہاں، مل جائے گا، کیوں نہیں؟ کب آئیں گی آپ لینے؟
+- Devanagari: अच्छा हाँ, मिल जाएगा, क्यों नहीं? कब आएँगी आप लेने?
+- Roman: achha haan, mil jaayega, kyon nahin? kab aayengi aap lene?
+- English: Yes, you'll get them, why not? When will you come for them?
+- Verdict:
+
+#### Said just before line 3
+
+Recording xce2faeb525, "Heels, or flat sandals?", pack `lucknow-2-2` (Lucknow)
+
+- Time: 48.83 to 52.93 seconds
+- Urdu: مجھے ایک چپل چاہیے، اور ایک سینڈل چاہیے، اور ایک شوز چاہیے۔
+- Devanagari: मुझे एक चप्पल चाहिए, और एक सैंडल चाहिए, और एक शूज़ चाहिए।
+- Roman: mujhe ek chappal chaahiye, aur ek sandal chaahiye, aur ek shoes chaahiye.
+- English: I want a pair of slippers, a pair of sandals and a pair of shoes.
+- Verdict:
+
+#### Line 4
+
+Recording xb22d8b87ef, "Leaving college when Papa moves", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Who: A teacher, to a student
+- Time: 74.95 to 78.05 seconds
+- Urdu: چلو بیٹا، دیکھتے ہیں، دیکھنا پڑے گا۔
+- Devanagari: चलो बेटा, देखते हैं, देखना पड़ेगा।
+- Roman: chalo beta, dekhte hain, dekhna padega.
+- English: All right, child, let's see, we'll have to see.
+- Verdict:
+
+#### Line 5
+
+Recording x27b3e5b0f7, "When and where can we meet?", pack `madhya-pradesh-hindi-easy-4` (Madhya Pradesh)
+
+- Who: A shopkeeper, to a customer
+- Time: 0.25 to 5.41 seconds
+- Urdu: سر، بالکل سر، کریں گے سر۔ آپ ہمارے بڑے بھیا جیسے ہو، تو تھوڑا بہت تو دیکھ لیں گے ہم آپ کے لیے۔
+- Devanagari: सर, बिल्कुल सर, करेंगे सर। आप हमारे बड़े भैया जैसे हो, तो थोड़ा-बहुत तो देख लेंगे हम आपके लिए।
+- Roman: sir, bilkul sir, karenge sir. aap hamaare bade bhaiya jaise ho, to thoda-bahut to dekh lenge hum aapke liye.
+- English: Sir, of course sir, we'll do it. You're like an elder brother to us, so we'll manage a little something for you.
+- Verdict:
+
+#### Line 6
+
+Recording x0d4e5d9ff2, "Time off school for a wedding", pack `delhi` (Delhi)
+
+- Who: A teacher, to a parent
+- Time: 88.09 to 94.02 seconds
+- Urdu: اچھا اچھا، چلو بہتر ہے۔ اگر آپ پورا کرا سکتی ہیں تو ٹھیک ہے، آپ لے لیجیے چھٹی۔
+- Devanagari: अच्छा अच्छा, चलो बेहतर है। अगर आप पूरा करा सकती हैं तो ठीक है, आप ले लीजिए छुट्टी।
+- Roman: achha achha, chalo behtar hai. agar aap poora kara sakti hain to theek hai, aap le leejiye chhutti.
+- English: I see, very well then. If you can get it all finished, then fine, take the leave.
+- Verdict:
+
+#### Line 7
+
+Recording xf9e58107d6, "Where to hand over the parcel", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Who: A delivery man, to a customer
+- Time: 90.00 to 95.92 seconds
+- Urdu: ٹھیک ہے، تو آپ چارج دینے کے لیے ویسے ریڈی ہیں تو میں آ جاتا ہوں پھر۔ میرے کو کوئی اشو نہیں آنے میں۔
+- Devanagari: ठीक है, तो आप चार्ज देने के लिए वैसे रेडी हैं तो मैं आ जाता हूँ फिर। मेरे को कोई इशू नहीं आने में।
+- Roman: theek hai, to aap charge dene ke liye waise ready hain to main aa jaata hoon phir. mere ko koi issue nahin aane mein.
+- English: All right, if you're ready to pay the charge then I'll come. I've no problem with coming.
+- Verdict:
+
+#### Said just before line 7
+
+Recording xf9e58107d6, "Where to hand over the parcel", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Time: 87.47 to 89.81 seconds
+- Urdu: ہاں، تو تھوڑا بہت چارج لے لینا۔
+- Devanagari: हाँ, तो थोड़ा बहुत चार्ज ले लेना।
+- Roman: haan, to thoda bahut charge le lena.
+- English: Yes, so take a small charge.
+- Verdict:
+
+#### Line 8
+
+Recording xc79c51c2ae, "The medicine isn't helping", pack `lucknow` (Lucknow)
+
+- Who: A doctor, to a patient
+- Time: 59.39 to 62.63 seconds
+- Urdu: کوئی بات نہیں، کل ہی آپ آ جائیے، جیسی آپ کی مرضی ہو۔
+- Devanagari: कोई बात नहीं, कल ही आप आ जाइए, जैसी आपकी मर्ज़ी हो।
+- Roman: koi baat nahin, kal hi aap aa jaaiye, jaisi aapki marzi ho.
+- English: Never mind, come tomorrow, just as you like.
+- Verdict:
+
+#### Said just before line 8
+
+Recording xc79c51c2ae, "The medicine isn't helping", pack `lucknow` (Lucknow)
+
+- Time: 51.82 to 58.61 seconds
+- Urdu: تو اس وقت تو ابھی ہم نہیں آ سکتے ہیں۔ کل پانچ بجے ہوگا تو صبح میں آ جائیں گے۔
+- Devanagari: तो इस वक़्त तो अभी हम नहीं आ सकते हैं। कल पाँच बजे होगा तो सुबह में आ जाएँगे।
+- Roman: to is waqt to abhi hum nahin aa sakte hain. kal paanch baje hoga to subah mein aa jaayenge.
+- English: Well, we can't come right now. If it's open at five tomorrow, we'll come in the morning.
+- Verdict:
+
+### Turning it down (set `refuse`)
+
+#### Line 1
+
+Recording xb22d8b87ef, "Leaving college when Papa moves", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Who: A student, to a teacher
+- Time: 43.01 to 46.42 seconds
+- Urdu: نہیں رک سکتی میم، کیونکہ ہمیں پاپا کے ساتھ ہی جانا پڑے گا۔
+- Devanagari: नहीं रुक सकती मैम, क्योंकि हमें पापा के साथ ही जाना पड़ेगा।
+- Roman: nahin ruk sakti ma'am, kyonki humein papa ke saath hi jaana padega.
+- English: She can't stay, ma'am, because we'll have to go with Papa.
+- Verdict:
+
+#### Said just before line 1
+
+Recording xb22d8b87ef, "Leaving college when Papa moves", pack `madhya-pradesh-hindi-calls-5` (Madhya Pradesh)
+
+- Time: 35.40 to 43.04 seconds
+- Urdu: کیا مینیج نہیں ہو سکتا ہے کہ تم یہیں رک جاؤ؟ کیا تمہاری ممی یہاں پہ نہیں رک سکتی ہیں؟
+- Devanagari: क्या मैनेज नहीं हो सकता है कि तुम यहीं रुक जाओ? क्या तुम्हारी मम्मी यहाँ पे नहीं रुक सकती हैं?
+- Roman: kya manage nahin ho sakta hai ki tum yahin ruk jaao? kya tumhaari mummy yahaan pe nahin ruk sakti hain?
+- English: Couldn't you manage to stay on here? Couldn't your mum stay here?
+- Verdict:
+
+#### Line 2
+
+Recording x5a51707fdc, "Tiger park trip clashes with exams", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: The head teacher, to a parent
+- Time: 67.81 to 69.85 seconds
+- Urdu: نہیں میم، ایسا نہیں ہو سکتا ہے نا۔
+- Devanagari: नहीं मैम, ऐसा नहीं हो सकता है ना।
+- Roman: nahin ma'am, aisa nahin ho sakta hai na.
+- English: No ma'am, that can't be done, you see.
+- Verdict:
+
+#### Said just before line 2
+
+Recording x5a51707fdc, "Tiger park trip clashes with exams", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 64.09 to 67.23 seconds
+- Urdu: تو میم، آپ کچھ، مطلب، دیکھ کر کے ایڈجسٹ کر لیجیے۔
+- Devanagari: तो मैम, आप कुछ, मतलब, देख करके एडजस्ट कर लीजिए।
+- Roman: to ma'am, aap kuchh, matlab, dekh karke adjust kar leejiye.
+- English: Then ma'am, please see if you can, I mean, adjust something.
+- Verdict:
+
+#### Line 3
+
+Recording x71f9df842e, "Skipping school to see tigers", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Who: The head teacher, to a parent
+- Time: 29.15 to 35.17 seconds
+- Urdu: چھٹی تو ابھی نہیں دے پاؤں گا آپ کو۔ ابھی تو پڑھائی چل رہی ہے، چھٹی کیسے دے پاؤں گا آپ کو؟
+- Devanagari: छुट्टी तो अभी नहीं दे पाऊँगा आपको। अभी तो पढ़ाई चल रही है, छुट्टी कैसे दे पाऊँगा आपको?
+- Roman: chhutti to abhi nahin de paaoonga aapko. abhi to padhaai chal rahi hai, chhutti kaise de paaoonga aapko?
+- English: I won't be able to give you leave just now. Lessons are going on, so how could I give you leave?
+- Verdict:
+
+#### Said just before line 3
+
+Recording x71f9df842e, "Skipping school to see tigers", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 23.96 to 27.87 seconds
+- Urdu: تو بچوں، جی، بچوں کی مجھے چار دن کی چھٹی چاہیے تھا سر۔
+- Devanagari: तो बच्चों, जी, बच्चों की मुझे चार दिन की छुट्टी चाहिए था सर।
+- Roman: to bachchon, ji, bachchon ki mujhe chaar din ki chhutti chaahiye tha sir.
+- English: So the children, yes, I wanted four days' leave for the children, sir.
+- Verdict:
+
+#### Line 4
+
+Recording x3836275ba3, "Not even one day off school", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: A teacher, to a parent
+- Time: 18.11 to 20.55 seconds
+- Urdu: نہیں، ایک دن کا بھی چھٹی نہیں مل پائے گا۔
+- Devanagari: नहीं, एक दिन का भी छुट्टी नहीं मिल पाएगा।
+- Roman: nahin, ek din ka bhi chhutti nahin mil paayega.
+- English: No, not even one day's leave is possible. (the standard is "ek din ki bhi chhutti nahin mil paayegi")
+- Verdict:
+
+#### Said just before line 4
+
+Recording x3836275ba3, "Not even one day off school", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 13.21 to 17.60 seconds
+- Urdu: تو سر، اگر ہو سکتا ہے تو دے دیجیے، مطلب دو دن کا ہی دے دیجیے پھر۔
+- Devanagari: तो सर, अगर हो सकता है तो दे दीजिए, मतलब दो दिन का ही दे दीजिए फिर।
+- Roman: to sir, agar ho sakta hai to de deejiye, matlab do din ka hi de deejiye phir.
+- English: Then sir, if it's possible please give it, I mean just two days then.
+- Verdict:
+
+#### Line 5
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Who: A beautician, to a customer
+- Time: 89.53 to 92.77 seconds
+- Urdu: نہیں میم، نہیں ہو پائے گا، کیونکہ میرے سب بک ہیں نا۔
+- Devanagari: नहीं मैम, नहीं हो पाएगा, क्योंकि मेरे सब बुक हैं ना।
+- Roman: nahin ma'am, nahin ho paayega, kyonki mere sab book hain na.
+- English: No ma'am, it won't be possible, because all mine are booked, you see.
+- Verdict:
+
+#### Said just before line 5
+
+Recording x83a47f7520, "What do make-up and facials cost?", pack `lucknow` (Lucknow)
+
+- Time: 84.22 to 87.81 seconds
+- Urdu: اب اگر ضرورت ہمیں آج ہے، پارٹی میں آج جانا ہے تو؟
+- Devanagari: अब अगर ज़रूरत हमें आज है, पार्टी में आज जाना है तो?
+- Roman: ab agar zaroorat humein aaj hai, party mein aaj jaana hai to?
+- English: But what if we need it today, if the party is today?
+- Verdict:
+
+#### Line 6
+
+Recording x330b2401e3, "We've run out of gas", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Who: The man who brings the gas, to a customer
+- Time: 16.57 to 21.06 seconds
+- Urdu: جی، پہنچا تو سکتے ہیں، پر ابھی ٹائم لگے گا اب آپ کے گھر آنے کے لیے ہمیں۔
+- Devanagari: जी, पहुँचा तो सकते हैं, पर अभी टाइम लगेगा अब आपके घर आने के लिए हमें।
+- Roman: ji, pahuncha to sakte hain, par abhi time lagega ab aapke ghar aane ke liye humein.
+- English: Yes, we can bring it, but it'll take us time now to get to your house.
+- Verdict:
+
+#### Said just before line 6
+
+Recording x330b2401e3, "We've run out of gas", pack `uttar-pradesh` (Uttar Pradesh)
+
+- Time: 14.17 to 15.97 seconds
+- Urdu: گیس لا کے پہنچا سکتے ہیں؟
+- Devanagari: गैस ला के पहुँचा सकते हैं?
+- Roman: gas la ke pahuncha sakte hain?
+- English: Can you bring the gas over?
+- Verdict:
+
+#### Line 7
+
+Recording xf28bdc7b78, "A birthday cake with no eggs", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: A baker, to a customer
+- Time: 171.44 to 177.40 seconds
+- Urdu: دو سو گرام گجھیا نہیں مل پائے گا۔ کم سے کم آپ کو ایک کلو دینا ہوگا۔
+- Devanagari: दो सौ ग्राम गुझिया नहीं मिल पाएगा। कम से कम आपको एक किलो देना होगा।
+- Roman: do sau gram gujhiya nahin mil paayega. kam se kam aapko ek kilo dena hoga.
+- English: Two hundred grams of gujhiya isn't possible. We'd have to give you at least a kilo.
+- Verdict:
+
+#### Said just before line 7
+
+Recording xf28bdc7b78, "A birthday cake with no eggs", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 169.98 to 171.59 seconds
+- Urdu: دو سو گرام گجھیا۔
+- Devanagari: दो सौ ग्राम गुझिया।
+- Roman: do sau gram gujhiya.
+- English: Two hundred grams of gujhiya.
+- Verdict:
+
+### Saying sorry (set `sorry`)
+
+#### Line 1
+
+Recording x1003504a2b, "Not allowed in the exam", pack `delhi` (Delhi)
+
+- Who: A student, to the head teacher
+- Time: 111.54 to 114.87 seconds
+- Urdu: جی جی، بالکل، آئندہ ایسی غلطی نہیں ہوگی۔
+- Devanagari: जी जी, बिल्कुल, आइंदा ऐसी ग़लती नहीं होगी।
+- Roman: ji ji, bilkul, aainda aisi ghalti nahin hogi.
+- English: Yes, yes, certainly, I won't make that mistake again.
+- Verdict:
+
+#### Line 2
+
+Recording x694a6baed5, "Broken bicycle, missed days at work", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: A worker, to the boss
+- Time: 5.82 to 8.87 seconds
+- Urdu: سر، سائیکل خراب تھی، اس لیے آ نہیں پائے۔
+- Devanagari: सर, साइकिल ख़राब थी, इसलिए आ नहीं पाए।
+- Roman: sir, cycle kharaab thi, isliye aa nahin paaye.
+- English: Sir, my bicycle was broken, so I couldn't come.
+- Verdict:
+
+#### Said just before line 2
+
+Recording x694a6baed5, "Broken bicycle, missed days at work", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 1.59 to 4.87 seconds
+- Urdu: بولنا ہے کہ، مطلب، اتنا دن آتے کیوں نہیں ہو؟ کہاں گئے تھے اتنے دن؟
+- Devanagari: बोलना है कि, मतलब, इतना दिन आते क्यों नहीं हो? कहाँ गए थे इतने दिन?
+- Roman: bolna hai ki, matlab, itna din aate kyon nahin ho? kahaan gaye the itne din?
+- English: What I want to say is, I mean, why haven't you come for so long? Where were you all these days?
+- Verdict:
+
+#### Line 3
+
+Recording xe09ab9f642, "No water for days", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: The water office, to a customer
+- Time: 146.50 to 149.06 seconds
+- Urdu: ٹھیک ہے میم، سوری میم، ابھی ہم کروا دے
+- Devanagari: ठीक है मैम, सॉरी मैम, अभी हम करवा दे
+- Roman: theek hai ma'am, sorry ma'am, abhi hum karwa de
+- English: All right ma'am, sorry ma'am, we'll get it done now...
+- Verdict:
+
+#### Line 4
+
+Recording x26dd88a23f, "This tea is terrible!", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: A tea seller, to a customer
+- Time: 104.31 to 109.03 seconds
+- Urdu: ٹھیک ہے میڈم، ہاں، سوری۔ ہم آپ کو دوسری چائے بنا کر دے رہے ہیں، اچھی سی، اچھی چائے۔
+- Devanagari: ठीक है मैडम, हाँ, सॉरी। हम आपको दूसरी चाय बनाकर दे रहे हैं, अच्छी सी, अच्छी चाय।
+- Roman: theek hai madam, haan, sorry. hum aapko doosri chaay banaakar de rahe hain, achhi si, achhi chaay.
+- English: All right madam, yes, sorry. We're making you another tea, a nice one, a good tea.
+- Verdict:
+
+#### Said just before line 4
+
+Recording x26dd88a23f, "This tea is terrible!", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Time: 102.11 to 103.62 seconds
+- Urdu: چائے ٹھیک نہیں ہے آپ کی۔
+- Devanagari: चाय ठीक नहीं है आपकी।
+- Roman: chaay theek nahin hai aapki.
+- English: Your tea isn't right.
+- Verdict:
+
+#### Line 5
+
+Recording xb915308e9f, "Bargaining at the computer shop", pack `delhi-easy-4` (Delhi)
+
+- Who: A shopkeeper, to a customer
+- Time: 0.25 to 4.45 seconds
+- Urdu: نہیں سر، میں آپ سے معافی چاہوں گا سر، یہ کمپنی کی اپنی پالیسی ہوتی ہے۔
+- Devanagari: नहीं सर, मैं आपसे माफ़ी चाहूँगा सर, यह कंपनी की अपनी पॉलिसी होती है।
+- Roman: nahin sir, main aapse maafi chaahoonga sir, yeh company ki apni policy hoti hai.
+- English: No sir, I must beg your pardon, sir, this is the company's own policy.
+- Verdict:
+
+#### Line 6
+
+Recording x525ba49da8, "You left my car dirty", pack `bihar` (Bihar)
+
+- Who: A car washer, to a customer
+- Time: 47.29 to 53.02 seconds
+- Urdu: اچھا، اچھا سے آئیے گا نا، ٹھیک سے ایک بار دھل جائے گا۔ لڑکن غلطی تو کیا ہے۔
+- Devanagari: अच्छा, अच्छा से आइएगा ना, ठीक से एक बार धुल जाएगा। लड़कन ग़लती तो किया है।
+- Roman: achha, achha se aaiyega na, theek se ek baar dhul jaayega. ladkan ghalti to kiya hai.
+- English: All right, do come, it'll get one proper wash. The boys did make a mistake. (said this way in Bihar)
+- Verdict:
+
+#### Line 7
+
+Recording x83cb50a961, "Why wasn't it finished?", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Who: Someone late with their work, to the person waiting for it
+- Time: 2.45 to 7.61 seconds
+- Urdu: ارے، وہ ایسے ہی بیچ میں کوئی پریشانی آ گئی تھی، تو اس وجہ سے نہیں ہو پایا پورا۔
+- Devanagari: अरे, वह ऐसे ही बीच में कोई परेशानी आ गई थी, तो उस वजह से नहीं हो पाया पूरा।
+- Roman: are, woh aise hi beech mein koi pareshaani aa gayi thi, to us wajah se nahin ho paaya poora.
+- English: Oh, some trouble just came up in the middle, so that's why it couldn't be finished.
+- Verdict:
+
+#### Said just before line 7
+
+Recording x83cb50a961, "Why wasn't it finished?", pack `rajasthan-hindi-easy-4` (Rajasthan)
+
+- Time: 0.25 to 1.60 seconds
+- Urdu: اب تک کیا کر رہے تھے آپ؟
+- Devanagari: अब तक क्या कर रहे थे आप?
+- Roman: ab tak kya kar rahe the aap?
+- English: What were you doing until now?
+- Verdict:
+
+### Giving your word (set `promise`)
+
+#### Line 1
+
+Recording x95b71492ed, "Two days off without telling me", pack `uttar-pradesh-3-1` (Uttar Pradesh)
+
+- Who: A cleaner, to the boss
+- Time: 109.50 to 111.68 seconds
+- Urdu: ٹھیک ہے، ان شاء اللہ میں آئندہ خیال رکھوں گا۔
+- Devanagari: ठीक है, इंशा अल्लाह मैं आइंदा ख़याल रखूँगा।
+- Roman: theek hai, insha Allah main aainda khayaal rakhoonga.
+- English: All right, God willing I'll be careful from now on.
+- Verdict:
+
+#### Line 2
+
+Recording xce2faeb525, "Heels, or flat sandals?", pack `lucknow-2-2` (Lucknow)
+
+- Who: A customer, to a shopkeeper
+- Time: 112.09 to 114.47 seconds
+- Urdu: نہیں نہیں، میں کل پکا ضرور آؤں گی۔
+- Devanagari: नहीं नहीं, मैं कल पक्का ज़रूर आऊँगी।
+- Roman: nahin nahin, main kal pakka zaroor aaoongi.
+- English: No, no, I'll definitely come tomorrow, for sure.
+- Verdict:
+
+#### Said just before line 2
+
+Recording xce2faeb525, "Heels, or flat sandals?", pack `lucknow-2-2` (Lucknow)
+
+- Time: 104.89 to 110.82 seconds
+- Urdu: نہیں نہیں، پھر دیکھ لیجیے، کیا پتہ پھر یہاں پہ کنفیوز ہو جائیں گی۔ ویسے بتا دیں گے تو پھر کیا پتہ آپ نہ آ پائیں تو۔
+- Devanagari: नहीं नहीं, फिर देख लीजिए, क्या पता फिर यहाँ पे कन्फ़्यूज़ हो जाएँगी। वैसे बता देंगे तो फिर क्या पता आप न आ पाईं तो।
+- Roman: nahin nahin, phir dekh leejiye, kya pata phir yahaan pe confuse ho jaayengi. waise bata denge to phir kya pata aap na aa paayin to.
+- English: No, no, look at them then, who knows, you may get confused here. And if we tell you now, who knows, you might not make it.
+- Verdict:
+
+#### Line 3
+
+Recording x26dd88a23f, "This tea is terrible!", pack `uttar-pradesh-hindi` (Uttar Pradesh)
+
+- Who: A tea seller, to a customer
+- Time: 177.66 to 180.61 seconds
+- Urdu: بس میڈم، پانچ منٹ کے اندر آپ کو چائے مل جائے گی۔
+- Devanagari: बस मैडम, पाँच मिनट के अंदर आपको चाय मिल जाएगी।
+- Roman: bas madam, paanch minute ke andar aapko chaay mil jaayegi.
+- English: Just a moment madam, you'll have your tea within five minutes.
+- Verdict:
+
+#### Line 4
+
+Recording x694a6baed5, "Broken bicycle, missed days at work", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: A worker, to the boss
+- Time: 135.42 to 139.04 seconds
+- Urdu: کل سر، نو، نو بجے، نو بجے صبح میں پہنچ جائیں گے ہم۔
+- Devanagari: कल सर, नौ, नौ बजे, नौ बजे सुबह में पहुँच जाएँगे हम।
+- Roman: kal sir, nau, nau baje, nau baje subah mein pahunch jaayenge hum.
+- English: Tomorrow, sir, nine, at nine, at nine in the morning I'll be there.
+- Verdict:
+
+#### Said just before line 4
+
+Recording x694a6baed5, "Broken bicycle, missed days at work", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Time: 132.71 to 134.72 seconds
+- Urdu: کل، کل کب سے آؤ گے؟
+- Devanagari: कल, कल कब से आओगे?
+- Roman: kal, kal kab se aaoge?
+- English: Tomorrow, from when will you come tomorrow?
+- Verdict:
+
+#### Line 5
+
+Recording xe0bad9d41d, "Three shirts are missing", pack `bihar` (Bihar)
+
+- Who: The laundry, to a customer
+- Time: 143.84 to 146.69 seconds
+- Urdu: ٹھیک ہے، ٹھیک ہے، آپ گھبرائیے نہیں، بتا دیں گے۔
+- Devanagari: ठीक है, ठीक है, आप घबराइए नहीं, बता देंगे।
+- Roman: theek hai, theek hai, aap ghabraaiye nahin, bata denge.
+- English: All right, all right, don't worry, we'll let you know.
+- Verdict:
+
+#### Said just before line 5
+
+Recording xe0bad9d41d, "Three shirts are missing", pack `bihar` (Bihar)
+
+- Time: 139.07 to 141.54 seconds
+- Urdu: ٹھیک ہے میم، بتا دیجیے گا۔
+- Devanagari: ठीक है मैम, बता दीजिएगा।
+- Roman: theek hai ma'am, bata deejiyega.
+- English: All right ma'am, please do let me know.
+- Verdict:
+
+#### Line 6
+
+Recording xe440704bec, "Basmati rice and home delivery", pack `uttar-pradesh-hindi-calls-5` (Uttar Pradesh)
+
+- Who: A shopkeeper, to a customer
+- Time: 15.41 to 22.92 seconds
+- Urdu: میں، یہاں سب ایک دم اچھی چیز ملتی ہے، برانڈڈ چیز ملتی ہے۔ کوئی بھی چیز میں اگر آپ کو ملاوٹ ملی تو ترنت میرا نام بدل دینا۔
+- Devanagari: मैं, यहाँ सब एकदम अच्छी चीज़ मिलती है, ब्रांडेड चीज़ मिलती है। कोई भी चीज़ में अगर आपको मिलावट मिली तो तुरंत मेरा नाम बदल देना।
+- Roman: main, yahaan sab ekdam achhi cheez milti hai, branded cheez milti hai. koi bhi cheez mein agar aapko milaawat mili to turant mera naam badal dena.
+- English: Everything you get here is really good, all branded. If you find anything mixed in with any of it, you can change my name on the spot.
+- Verdict:
+
+#### Line 7
+
+Recording x516b82232b, "Strange noise from the front wheel", pack `uttar-pradesh-calls-5` (Uttar Pradesh)
+
+- Who: A mechanic, to a customer
+- Time: 125.82 to 129.73 seconds
+- Urdu: پریشان، پریشان نہ ہوں آپ، بالکل صحیح کام ہوگا۔
+- Devanagari: परेशान, परेशान न हों आप, बिल्कुल सही काम होगा।
+- Roman: pareshaan, pareshaan na hon aap, bilkul sahi kaam hoga.
+- English: Don't, don't worry, the job will be done just right.
+- Verdict:
+
+#### Said just before line 7
+
+Recording x516b82232b, "Strange noise from the front wheel", pack `uttar-pradesh-calls-5` (Uttar Pradesh)
+
+- Time: 120.83 to 125.50 seconds
+- Urdu: لمبا سفر ہے صاحب، لمبا سفر ہے میرا۔ بیچ میں دقت نہ آئے کچھ بھی۔
+- Devanagari: लंबा सफ़र है साहब, लंबा सफ़र है मेरा। बीच में दिक़्क़त न आए कुछ भी।
+- Roman: lamba safar hai saahab, lamba safar hai mera. beech mein diqqat na aaye kuchh bhi.
+- English: It's a long journey, sir, I have a long journey. I don't want any trouble on the way.
+- Verdict:
+
+#### Line 8
+
+Recording xd82fc26b33, "Transfer certificate needed by tomorrow", pack `uttar-pradesh-calls-5` (Uttar Pradesh)
+
+- Who: The head teacher, to a student
+- Time: 24.23 to 30.13 seconds
+- Urdu: ہاں بتائیے، اگر ہمارے حق میں ہوگا تو ہم ضرور آپ کی پرابلم سالو کر لیں گے، ان شاء اللہ۔
+- Devanagari: हाँ बताइए, अगर हमारे हक़ में होगा तो हम ज़रूर आपकी प्रॉब्लम सॉल्व कर लेंगे, इंशा अल्लाह।
+- Roman: haan bataaiye, agar hamaare haq mein hoga to hum zaroor aapki problem solve kar lenge, insha Allah.
+- English: Yes, tell me, if it's in our power we'll certainly solve your problem, God willing.
+- Verdict:
+
+#### Said just before line 8
+
+Recording xd82fc26b33, "Transfer certificate needed by tomorrow", pack `uttar-pradesh-calls-5` (Uttar Pradesh)
+
+- Time: 19.69 to 23.22 seconds
+- Urdu: میم، مجھے ایک پرابلم ہو گئی ہے جو آپ پلیز سالو کر دیں۔
+- Devanagari: मैम, मुझे एक प्रॉब्लम हो गई है जो आप प्लीज़ सॉल्व कर दें।
+- Roman: ma'am, mujhe ek problem ho gayi hai jo aap please solve kar den.
+- English: Ma'am, I have a problem, please could you solve it.
 - Verdict:
 
 ## Ten real lines
