@@ -180,6 +180,6 @@ writeFileSync(join(OUT, 'sw.js'), await bundle(join(HERE, 'src/sw.js'), { FILES:
 copyFileSync(join(HERE, 'src/_headers'), join(OUT, '_headers'))
 
 // ---- Checks.
-const need = [...said(app), ...said(src('own.js')), ...said(src('asks.js')), ...said(src('sentences.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('more.js')), ...said(src('play.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
+const need = [...said(app), ...said(src('own.js')), ...said(src('asks.js')), ...said(src('sentences.js')), ...said(src('discuss.js')), ...said(src('helper.js')), ...said(src('pictures.js')), ...said(src('more.js')), ...said(src('play.js')), ...levels().flat(), ...phases().flatMap(p => p.slice(1)), ...spectra().flatMap(s => s.slice(1))], none = [...new Set(need.filter(k => !word.has(k) && k !== 'Roman'))]
 if (none.length) die('These texts have no line in urdu.txt:\n' + none.join('\n'))
 console.log(`${ids.length} recordings, ${readdirSync(join(OUT, 'audio')).length} sound files, for ${SITE}`)

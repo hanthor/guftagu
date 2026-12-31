@@ -8,10 +8,10 @@
 | [Phase 1](phase-1.md) | 18 | 3 | 6 |
 | [Phase 2](phase-2.md) | 8 | 6 | 0 |
 | [Phase 3](phase-3.md) | 9 | 6 | 3 |
-| [Phase 4](phase-4.md) | 6 | 4 | 3 |
+| [Phase 4](phase-4.md) | 7 | 4 | 2 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **57** | **34** | **15** |
+| **All** | **58** | **34** | **14** |
 
 ## What can start now
 
@@ -106,7 +106,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P3-14 Films, books and news in short](phase-3.md#p3-14--films-books-and-news-in-short) | partial | code | Programmes to listen to, but no guides for plots or for news. |
 | [P3-15 The same story told to a friend](phase-3.md#p3-15--the-same-story-told-to-a-friend) | missing | code | All of it. |
 | [P3-18 Not only small talk](phase-3.md#p3-18--not-only-small-talk) | missing | code | All of it. |
-| [P4-03 Recording the talk about the recording](phase-4.md#p4-03--recording-the-talk-about-the-recording) | missing | code | All of it. |
 | [P4-05 Lists that show how life is divided up](phase-4.md#p4-05--lists-that-show-how-life-is-divided-up) | partial | code | A guide with questions; lists can't be kept. |
 | [P4-06 Look closely, then talk it over](phase-4.md#p4-06--look-closely-then-talk-it-over) | partial | code | Two guides; no notes in the app. |
 | [P4-09 Telling it to many people](phase-4.md#p4-09--telling-it-to-many-people) | missing | code | All of it. |

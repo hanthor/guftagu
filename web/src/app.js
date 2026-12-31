@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -291,8 +291,8 @@ async function recordings() {
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
-    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
-    const saved = [...stories.filter(s => !s.about).map(s => ['/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
+    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
+    const saved = [...stories.filter(s => !s.about).map(s => [s.talk ? `/discussed?n=${s.id}` : '/studio', s]), ...drawn.map(s => ['/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
     if (saved.length) box.replaceChildren(h('h2', {}, tr('Saved on this device only')), h('ul', { class: 'list' }, saved.map(([to, s]) => h('li', {}, h('a', { class: 'card', href: to }, h('b', { dir: 'auto' }, s.title), s.speaker && h('span', { class: 'quiet', dir: 'auto' }, s.speaker))))))
   } catch { /* A browser that keeps nothing has nothing to list. */ }
 }
@@ -2228,14 +2228,15 @@ async function studioPage() {
 
   async function drawStories() {
     stopAudio()
-    const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own.
+    const rows = (await studio.listStories()).filter(s => !s.about) // What is of a picture story is on a page of its own, and so is a talk about a recording.
     if (mine !== here() || signal.aborted) return
-    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart })))
-    if (!rows.length) {
+    web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk })))
+    const told = rows.filter(s => !s.talk)
+    if (!told.length) {
       listBox.replaceChildren(quiet('No stories saved here yet.'))
       return
     }
-    listBox.replaceChildren(...rows.map(st => {
+    listBox.replaceChildren(...told.map(st => {
       const u = st.blob ? URL.createObjectURL(st.blob) : ''
       if (u) urls.push(u)
       const clarWord = h('input', { type: 'text', maxlength: '40', 'aria-label': tr('Word to clarify'), placeholder: tr('Word to clarify') })
@@ -2303,8 +2304,16 @@ async function studioPage() {
               await studio.addClarification(st.id, { word: w, blob: clarBlob, mimeType: clarBlob.type || 'audio/webm' })
               drawStories()
             }, 'tonal'))),
-        button(tr('Delete story'), async () => { await studio.deleteStory(st.id); drawStories() }, 'danger'))
+        u && [link(tr('Talk about it, and record the talk'), `/discuss?n=${st.id}`, 'edge', 'mic'), web.mine.talks(st.id).map(t => h('a', { class: 'card', href: `/discussed?n=${t.id}` }, h('b', { dir: 'auto' }, t.title), h('span', { class: 'quiet' }, t.sub)))],
+        removing(st.id))
     }))
+  }
+
+  /** The button that deletes a recording. Talks about it have pieces of it in them, so where there are any it asks whether they go too. */
+  function removing(id) {
+    const box = h('div', { class: 'play' }), gone = async all => { for (const x of [...all ? web.mine.talksWith(id) : [], id]) await studio.deleteStory(x); drawStories() }
+    const still = () => box.replaceChildren(button(tr('Delete story'), () => web.mine.talksWith(id).length ? box.replaceChildren(h('div', { class: 'panel' }, h('p', {}, tr('Pieces of it can still be heard in the talks you recorded about it.')), h('div', { class: 'row' }, button(tr('Delete the talks too'), () => gone(true), 'danger'), button(tr('Delete only this'), () => gone(false), 'danger'), button(tr('Cancel'), still)))) : gone(false), 'danger'))
+    still(); return box
   }
 
   const hiChip = chip('हिन्दी', draftScript === 'hi', () => { draftScript = 'hi'; hiChip.setAttribute('aria-pressed', 'true'); urChip.setAttribute('aria-pressed', 'false') }, 'hi')
@@ -2765,7 +2774,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/askmore', '/sentences', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/askmore', '/sentences', '/discuss', '/discussed', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()

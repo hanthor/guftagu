@@ -4667,3 +4667,6 @@ Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: |
 You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
 Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
 Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
+It will be removed from this browser. | یہ اس براؤزر سے ہٹ جائے گی۔ | यह इस ब्राउज़र से हट जाएगी।
+The talk stays in this browser only, with the names you give the stories. | یہ بات چیت اور کہانیوں کے جو نام آپ رکھیں، صرف اسی براؤزر میں رہتے ہیں۔ | यह बातचीत और कहानियों के जो नाम आप रखें, सिर्फ़ इसी ब्राउज़र में रहते हैं।
+Delete it and the talks about it | اسے اور اس پر ہوئی بات چیت کو ہٹائیں | इसे और इस पर हुई बातचीत को हटाएँ
