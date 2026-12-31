@@ -30,8 +30,9 @@ Three kinds of work get us there, and they don't hold each other up:
 2. **Build one.** The *Must* lines say when it is done. If one of them turns out wrong, change it here in the same pull request and say why.
 3. **Test it.** Each *Must* that code can check gets a test.
 4. **Say so.** Change its *Status*, point *Have* at the code and the test, and shorten or remove *Gap*.
-5. **Check.** `just spec-check` checks every claim. Then `just test`. Leave `status.md` alone: the daily release rewrites it on main, and two pull requests that both change it would conflict.
-6. **Send one pull request** for that one piece, and begin again.
+5. **Show it to learners.** Something to open gets a `RoadItem` in [Road.kt](../../core/src/commonMain/kotlin/app/guftagu/Road.kt), which puts it on the page of its level in the app and on the web. Anything else is named in `ASIDE` there, with the reason. The next step fails when an entry is in neither.
+6. **Check.** `just spec-check` checks every claim. Then `just test`. Leave `status.md` alone: the daily release rewrites it on main, and two pull requests that both change it would conflict.
+7. **Send one pull request** for that one piece, and begin again.
 
 An entry can be built in parts. Leave it *partial* and write what is still missing in *Gap*, so that whoever comes next can carry on.
 
