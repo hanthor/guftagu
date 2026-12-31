@@ -21,6 +21,8 @@ object Lexicon {
     /** Days for which a word met and not yet known counts as being learnt. */
     const val FRESH = 45
 
+    /** What still speaks for or against a word today. */
+    fun sure(k: Known, today: Long) = signs(k, today)
     private fun signs(k: Known, today: Long) = k.sure * 0.5f.pow((today - k.last).coerceAtLeast(0) / HALF)
     /** How likely someone who knows about [words] words is to know the one at [rank], with [k] to go by. */
     fun chance(rank: Int, words: Int, k: Known?, today: Long): Float = 1 / (1 + exp(-(2 * ln((words + 1f) / (rank + 1)) + (k?.let { signs(it, today) } ?: 0f))))

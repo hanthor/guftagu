@@ -297,6 +297,8 @@ class IrohTransport(
                             is PairProtocol.ControlFrame.LearnerTap,
                             is PairProtocol.ControlFrame.WordMarks,
                             is PairProtocol.ControlFrame.SmallAsk,
+                            is PairProtocol.ControlFrame.SayWords,
+                            is PairProtocol.ControlFrame.Tried,
                             is PairProtocol.ControlFrame.SessionEnd,
                             is PairProtocol.ControlFrame.BarrierStart,
                             is PairProtocol.ControlFrame.BarrierPick,

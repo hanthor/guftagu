@@ -6,8 +6,10 @@ import kotlin.test.*
 class TogetherTest {
     private val content = Content { testFiles.getValue(it) }
     private val drawings = content.art.pictures.keys
+    /** As if these were known from an earlier session. */
+    private val SAY = listOf("chai", "friends", "rice")
     private fun store() = Store(null, { 100L }) {}
-    private fun plan(s: Store, seed: Int, none: Boolean = false) = Together.plan(Together.choose(s, seed), seed, none)
+    private fun plan(s: Store, seed: Int, none: Boolean = false) = Together.plan(Together.choose(s, seed), seed, none, say = SAY)
     /** A session's steps, as they come if all goes well. */
     private fun steps(t: Together): List<TogetherStep> = generateSequence(t) { it.tap(true) }.takeWhile { it.step != null }.map { it.step!! }.toList()
 
@@ -35,12 +37,12 @@ class TogetherTest {
 
     @Test fun pointingComesBeforeSpeaking() {
         val l = steps(plan(store(), 5)); assertEquals(l.map { it.part }.sorted(), l.map { it.part }); assertEquals(setOf(Doing.POINT, Doing.DO, Doing.NAME, Doing.TALK), l.map { it.part }.toSet())
-        assertTrue(l.filter { it.part == Doing.NAME }.all { n -> l.any { it.part == Doing.POINT && it.picture == n.picture } }, "named only after it was heard"); assertNotEquals(l, steps(plan(store(), 6)))
+        assertEquals(SAY, l.filter { it.part == Doing.NAME }.map { it.picture }); assertNotEquals(l, steps(plan(store(), 6)))
     }
 
     @Test fun someoneWhoKnowsNothingMeetsEachWordFirst() {
         for (seed in 0..30) { val l = steps(plan(store(), seed, none = true)); assertEquals(listOf(Doing.MEET, Doing.POINT, Doing.DO, Doing.NAME, Doing.TALK), l.map { it.part }.distinct()); val met = l.filter { it.part == Doing.MEET }.map { it.picture!! }.toSet(); assertEquals(4, met.size)
-            l.filter { it.part == Doing.POINT || it.part == Doing.NAME }.forEach { assertTrue(it.picture in met); assertTrue(met.containsAll(it.among)) } }
+            l.filter { it.part == Doing.POINT }.forEach { assertTrue(it.picture in met); assertTrue(met.containsAll(it.among)) } }
         val t = plan(store(), 1, none = true).tap(true); assertEquals(emptyList(), t.knew, "hearing a word once isn't knowing it")
     }
 

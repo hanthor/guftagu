@@ -151,6 +151,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Board.KIND -> env.content.boards.find { it.id == arg }?.let { PlacesScreen(env, it) } ?: PlacesListScreen(env, go)
                     YesNo.KEY -> YesNoScreen(env, go)
                     PointPack.BOOK -> PointedScreen(env, go)
+                    Sayable.PAGE -> SayScreen(env, go)
                     "si" -> if (arg.isEmpty()) StructuredInputListScreen(env, go) else env.content.structuredInput.find { it.id == arg }?.let { StructuredInputScreen(env, it) } ?: StructuredInputListScreen(env, go)
                     "round" -> RoundScreen(env, arg, go)
                     "rounds" -> RoundsScreen(env, go)
