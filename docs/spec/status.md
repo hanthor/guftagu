@@ -54,7 +54,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 81 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 91 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 7 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 44 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
@@ -81,7 +81,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [X-12 A learner with nobody near](everywhere.md#x-12--a-learner-with-nobody-near) | partial | code | Phase 1 has only seven picture packs and no commands to do alone, and the suggestions for finding people are thin. |
 | [X-13 Real voices](everywhere.md#x-13--real-voices) | partial | people | Speakers have yet to record most Phase 1 and 2 lines. |
 | [X-16 A native speaker checks our words](everywhere.md#x-16--a-native-speaker-checks-our-words) | partial | people | The review sheets exist; hundreds of lines still wait for a reviewer. |
-| [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) | partial | code | 81 drawings exist. Drawings can't yet be combined, coloured or counted from a text file. |
+| [P1-01 Pictures worth pointing at](phase-1.md#p1-01--pictures-worth-pointing-at) | partial | code | Pictures can be put together, coloured and counted in words. More single drawings are needed: people, actions, the body, clothes and places come with the packs of P1-04. |
 | [P1-03 Whole sentences, not lone words](phase-1.md#p1-03--whole-sentences-not-lone-words) | partial | code | The picture packs use two ways to name and four to ask. Helper sessions still use one fixed sentence. |
 | [P1-04 Twelve packs to the first few hundred words](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | partial | content | Seven packs with 44 pictures, all of them things. People, actions, body, family and clothes have none yet. |
 | [P1-05 The talking picture dictionary](phase-1.md#p1-05--the-talking-picture-dictionary) | partial | code | It holds what comes from finished packs. Words met with a helper or in a pack left halfway don't join it. |

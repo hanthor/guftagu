@@ -25,6 +25,10 @@ goals-packs folder:
 audit:
     python3 tools/library/ramp_audit.py --full
 
+# Look at every drawing after changing drawings.txt or art.txt: writes build/drawings.html
+draw:
+    DRAWINGS_PAGE="$(pwd)/build/drawings.html" {{gradle}} :core:jvmTest --tests app.guftagu.DrawingsSheet --rerun
+
 # The tests CI runs on the app and the tools
 test:
     {{gradle}} :core:jvmTest :ui:jvmTest testDebugUnitTest
