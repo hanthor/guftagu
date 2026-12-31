@@ -2877,6 +2877,35 @@ You can tell by what they hold | ہاتھ کی چیز سے پہچانیے | ह�
 Things to play with | کھیلنے کی چیزیں | खेलने की चीज़ें
 Games, music and presents | کھیل، موسیقی اور تحفے | खेल, संगीत और तोहफ़े
 
+Hear it and do it | سنیے اور کر کے دکھائیے | सुनिए और करके दिखाइए
+Stand, sit, open, close: a voice says it, and you do it. | اٹھنا، بیٹھنا، کھولنا، بند کرنا: آواز کہتی ہے، آپ کرتے ہیں۔ | उठना, बैठना, खोलना, बंद करना: आवाज़ कहती है, आप करते हैं।
+On your own, and on your feet. There's nothing to read or say. | اکیلے، اور اٹھ کر۔ نہ کچھ پڑھنا ہے، نہ بولنا۔ | अकेले, और उठकर। न कुछ पढ़ना है, न बोलना।
+Hear a command and do it. The body remembers what the ear alone forgets. | سنیے اور ویسا ہی کیجیے۔ جو صرف سن کر بھول جاتے ہیں، وہ کر کے یاد رہتا ہے۔ | सुनिए और वैसा ही कीजिए। जो सिर्फ़ सुनकर भूल जाते हैं, वह करके याद रहता है।
+Put the phone where you can hear it and see it. A new command comes with its picture. After that, do it when you hear it, and the picture follows. | فون ایسی جگہ رکھیے جہاں سے وہ سنائی اور دکھائی دے۔ نئی بات تصویر کے ساتھ آتی ہے۔ اس کے بعد سنتے ہی کیجیے، تصویر بعد میں آئے گی۔ | फ़ोन ऐसी जगह रखिए जहाँ से वह सुनाई और दिखाई दे। नई बात तस्वीर के साथ आती है। उसके बाद सुनते ही कीजिए, तस्वीर बाद में आएगी।
+Have ready | یہ پاس رکھیے | यह पास रखिए
+What you did last time comes back first. | پہلے وہ جو آپ نے پچھلی بار کیا تھا۔ | पहले वह जो आपने पिछली बार किया था।
+Listen, watch, and do the same | سنیے، دیکھیے، اور ایسا ہی کیجیے | सुनिए, देखिए, और ऐसा ही कीजिए
+This is what it was | یہ کرنا تھا | यह करना था
+More time to move | کرنے کے لیے زیادہ وقت | करने के लिए ज़्यादा वक़्त
+You did %d of %d by ear | آپ نے سن کر کیے: %d، کل: %d | आपने सुनकर किए: %d, कुल: %d
+Picture %d: not this | تصویر %d: یہ نہیں | तस्वीर %d: यह नहीं
+Up, down and around | اوپر، نیچے اور آس پاس | ऊपर, नीचे और आस-पास
+Stand, sit, walk and stop | اٹھنا، بیٹھنا، چلنا اور رکنا | उठना, बैठना, चलना और रुकना
+A chair, and room for a few steps | ایک کرسی، اور چند قدم چلنے کی جگہ | एक कुर्सी, और कुछ क़दम चलने की जगह
+Head, eyes and ears | سر، آنکھیں اور کان | सर, आँखें और कान
+Touch, look and laugh | چھونا، دیکھنا اور ہنسنا | छूना, देखना और हँसना
+With a book | کتاب کے ساتھ | किताब के साथ
+Take it, open it and put it down | اٹھانا، کھولنا اور نیچے رکھنا | उठाना, खोलना और नीचे रखना
+A book | ایک کتاب | एक किताब
+Around the room | کمرے میں ادھر ادھر | कमरे में इधर-उधर
+The door, the light and the window | دروازہ، بتی اور کھڑکی | दरवाज़ा, बत्ती और खिड़की
+A room with a door, a window, a light and a chair | ایک کمرہ جس میں دروازہ، کھڑکی، بتی اور کرسی ہو | एक कमरा जिसमें दरवाज़ा, खिड़की, बत्ती और कुर्सी हो
+First one, then the other | پہلے ایک، پھر دوسرا | पहले एक, फिर दूसरा
+Two things, in the right order | دو کام، صحیح ترتیب سے | दो काम, सही क्रम से
+A chair | ایک کرسی | एक कुर्सी
+Do this, not that | یہ کیجیے، وہ نہیں | यह कीजिए, वह नहीं
+What to do, and what to leave | کیا کرنا ہے، اور کیا نہیں | क्या करना है, और क्या नहीं
+
 Listen and point | سنیں اور اشارہ کریں | सुनें और इशारा करें
 Who is doing it? | کون کر رہا ہے؟ | कौन कर रहा है?
 Hear who is acting and pick the matching scene | سنیے کون کیا کر رہا ہے اور صحیح تصویر چنیے | सुनिए कौन क्या कर रहा है और सही तस्वीर चुनिए
