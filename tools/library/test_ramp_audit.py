@@ -69,7 +69,7 @@ def test_all_28_archetypes_accounted_for():
         assert a['subphase'] in data['subphases']
     assert by_id['native_massaging_and_words_5']['item_count'] > 0
     assert by_id['input_output_flooding_3a']['item_count'] > 0
-    assert by_id['dirty_dozen']['item_count'] == 55
+    assert by_id['dirty_dozen']['item_count'] == 82
     assert by_id['tpr_listen_do']['item_count'] == 32
     assert by_id['pragmatic_strips']['item_count'] == 24
     assert by_id['power_tools_rescue']['status'] == 'built'
@@ -175,7 +175,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 258
+    assert md['entries'] == 285
     assert md['stories_total'] == 47
     assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']

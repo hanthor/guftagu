@@ -49,8 +49,8 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (7 packs), PointScreen, Web /point',
-        'gap_note': 'Scale to 12 progressive packs (~360-450 items).',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (34 packs, 363 items), PointScreen, Web /point',
+        'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
         'id': 'tpr_listen_do',
