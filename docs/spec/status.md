@@ -5,13 +5,13 @@
 | | Built | Partly | Missing |
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
-| [Phase 1](phase-1.md) | 7 | 12 | 8 |
+| [Phase 1](phase-1.md) | 8 | 11 | 8 |
 | [Phase 2](phase-2.md) | 6 | 7 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **32** | **54** | **20** |
+| **All** | **33** | **53** | **20** |
 
 ## What can start now
 
@@ -31,13 +31,13 @@ Each list is in order: first what the most other pieces wait for, then the earli
 ### Writing and drawing
 
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
-1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
 1. [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) (1 waits for it)
 1. [P1-08 Who is doing it, and to whom](phase-1.md#p1-08--who-is-doing-it-and-to-whom)
 1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
 1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
+1. [P4-04 A day in someone's work](phase-4.md#p4-04--a-day-in-someones-work)
 
 ### Speakers, reviewers and learners
 
@@ -54,15 +54,15 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 409 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 485 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 34 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 363 | 360 |
-| [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
+| [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 15 | 10 |
 | [P1-12](phase-1.md#p1-12--ways-to-keep-a-conversation-going) | rescue | 16 | 12 |
 | [P1-15](phase-1.md#p1-15--ear-training-every-day) | phoneme packs | 6 | 6 |
 | [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 8 | 16 |
-| [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 40 | 120 |
+| [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 120 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
@@ -99,7 +99,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-22 Days, dates, clock and weather](phase-1.md#p1-22--days-dates-clock-and-weather) | missing | code | All of it. |
 | [P1-23 Out and about](phase-1.md#p1-23--out-and-about) | missing | code | All of it. |
 | [P1-24 Buying and selling](phase-1.md#p1-24--buying-and-selling) | partial | code | A price-comparing game exists; no money, and no swapping of parts. |
-| [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) | partial | content | Conditions and negation have eight items each; the rest have none for Phase 1. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
 | [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |

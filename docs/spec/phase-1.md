@@ -268,11 +268,10 @@ The first real conversation: ask the price, bargain, pay, count the change.
 Short pieces of grammar understood before they're used, each through a game.
 - Must: sets for wanting, ability, duty, reasons, conditions, before and after, not, and "the one who…".
 - Must: each set has pictures or actions to answer with, never a blank to fill.
-- Status: partial
+- Status: built
 - Owner: content
 - Needs: P1-01
-- Have: app/src/main/assets/languages/ur/structured_input.txt#ifthen, core/src/commonMain/kotlin/app/guftagu/Frames.kt
-- Gap: Conditions and negation have eight items each; the rest have none for Phase 1.
+- Have: app/src/main/assets/languages/ur/structured_input.txt#one_who, tools/art/grammar.py, core/src/commonTest/kotlin/app/guftagu/StructuredInputTest.kt#everyPieceOfGrammarHasASetInPhaseOne, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt
 - Check: si_items >= 120
 - Source: Phase 1 guide, meetings 30–40
 

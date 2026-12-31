@@ -258,12 +258,22 @@ do:room | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 do:then | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 do:dont | 1 | 1A | 0..4 | Shared | tpr_listen_do | solo_input | draft |
 
-# ---- Structured input sets (5)
+# ---- Structured input sets (15)
 si:pronoun_actions | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:negation_pairs | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:to_from_spatial | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:question_words | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
 si:ifthen_choices | 2 | 2A | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | reviewed |
+si:want_things | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:want_to_do | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:can_cannot | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:must_neednt | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:because_why | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:if_weather | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:before_after | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:one_then_other | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:neither_both | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
+si:one_who | 1 | 1B | 0..4 | Shared | photos_pronouns_si | solo_input,nurturer_1phone | draft |
 
 # ---- Phase 3A universally known bridge stories (8)
 story:br_hare | 3 | 3A | 0..4 | Shared | bridge_stories_3a | solo_input,nurturer_1phone | reviewed | A proud hare naps mid-race while a steady tortoise keeps walking and crosses the finish line first.

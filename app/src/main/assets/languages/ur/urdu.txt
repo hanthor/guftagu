@@ -2852,6 +2852,26 @@ Who, where, when, what? | کون، کہاں، کب، کیا؟ | कौन, क�
 Match everyday questions to the right scene | روزمرہ کے سوالوں کو صحیح تصویر سے ملائیے | रोज़मर्रा के सवालों को सही तस्वीर से मिलाइए
 If this, then that | اگر یہ، تو وہ | अगर यह, तो वह
 Follow simple if-then choices by ear | سن کر آسان شرطوں والے انتخاب کیجیے | सुनकर आसान शर्तों वाले चुनाव कीजिए
+Wants it or has it? | چاہیے یا پاس ہے؟ | चाहिए या पास है?
+Hear who wants a thing and who already has it | سنیے کہ کسے چیز چاہیے اور کس کے پاس پہلے سے ہے | सुनिए कि किसे चीज़ चाहिए और किसके पास पहले से है
+Wants to, or is doing it? | چاہتا ہے یا کر رہا ہے؟ | चाहता है या कर रहा है?
+Tell a wish from something that is happening now | خواہش اور ابھی ہوتے کام میں فرق پہچانیے | इच्छा और अभी होते काम में फ़र्क़ पहचानिए
+Can they or can't they? | کر سکتے ہیں یا نہیں؟ | कर सकते हैं या नहीं?
+Hear who is able to do something and who isn't | سنیے کہ کون کر سکتا ہے اور کون نہیں | सुनिए कि कौन कर सकता है और कौन नहीं
+Does it have to be done? | کیا یہ کرنا ہے؟ | क्या यह करना है?
+Hear what somebody has to do and what they needn't | سنیے کہ کیا کرنا ہے اور کس کی ضرورت نہیں | सुनिए कि क्या करना है और किसकी ज़रूरत नहीं
+Why is that? | ایسا کیوں ہے؟ | ऐसा क्यों है?
+The same thing for two reasons: listen for the reason | ایک ہی بات کی دو وجہیں: وجہ سنیے | एक ही बात की दो वजहें: वजह सुनिए
+If it rains, if it's sunny | بارش ہوئی تو، دھوپ نکلی تو | बारिश हुई तो, धूप निकली तो
+Hear both halves: the weather, and what follows | دونوں حصے سنیے: موسم، اور پھر کیا ہوگا | दोनों हिस्से सुनिए: मौसम, और फिर क्या होगा
+Before or after? | پہلے یا بعد میں؟ | पहले या बाद में?
+One dot comes first, two dots come next | ایک نقطہ پہلے، دو نقطے بعد میں | एक बिंदी पहले, दो बिंदियाँ बाद में
+First this, then that | پہلے یہ، پھر وہ | पहले यह, फिर वह
+Follow two things in the order they happened | دو کام اسی ترتیب میں سمجھیے جس میں ہوئے | दो काम उसी क्रम में समझिए जिसमें हुए
+Both, one or neither? | دونوں، ایک یا کوئی نہیں؟ | दोनों, एक या कोई नहीं?
+Hear what somebody has and what they don't | سنیے کہ کسی کے پاس کیا ہے اور کیا نہیں | सुनिए कि किसी के पास क्या है और क्या नहीं
+The one who… | وہ جو… | वह जो…
+Two people in each picture: find what the right one has | ہر تصویر میں دو لوگ ہیں: سنیے کہ چیز کس کے پاس ہے | हर तस्वीर में दो लोग हैं: सुनिए कि चीज़ किसके पास है
 Hear a sentence and tap the matching picture before seeing the words | الفاظ دیکھنے سے پہلے جملہ سنیے اور صحیح تصویر دبائیے | शब्द देखने से पहले वाक्य सुनिए और सही तस्वीर दबाइए
 Listen and tap the matching picture. | سنیے اور صحیح تصویر دبائیے۔ | सुनिए और सही तस्वीर दबाइए।
 Tap the picture that matches what you hear | جو سنیے اس کے مطابق تصویر دبائیے | जो सुनिए उसके हिसाब से तस्वीर दबाइए
