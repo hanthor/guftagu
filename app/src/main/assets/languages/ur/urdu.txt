@@ -929,6 +929,7 @@ More | زیادہ | ज़्यादा
 Shall I remind you? | کیا آپ کو یاد دلایا جائے؟ | क्या आपको याद दिलाया जाए?
 A daily nudge, phrase cards and lines to answer, right in your notifications. | روز کی یاددہانی، جملوں کے کارڈ اور جواب دینے کو باتیں، سیدھے آپ کی اطلاعوں میں۔ | रोज़ की याददिहानी, जुमलों के कार्ड और जवाब देने को बातें, सीधे आपकी इत्तिलाओं में।
 A daily nudge, an evening word for your run of days and a summary of the week. | روز کی یاددہانی، لگاتار دنوں کے لیے شام کی ایک بات اور ہفتے کا خلاصہ۔ | रोज़ की याददिहानी, लगातार दिनों के लिए शाम की एक बात और हफ़्ते का ख़ुलासा।
+A daily nudge, phrase cards, an evening word for your run of days and a summary of the week. | روز کی یاددہانی، جملوں کے کارڈ، لگاتار دنوں کے لیے شام کی ایک بات اور ہفتے کا خلاصہ۔ | रोज़ की याददिहानी, जुमलों के कार्ड, लगातार दिनों के लिए शाम की एक बात और हफ़्ते का ख़ुलासा।
 Choose reminders | یاددہانیاں چنیے | याददिहानियाँ चुनिए
 No, thank you | جی نہیں، شکریہ | जी नहीं, शुक्रिया
 # Learning to read

@@ -54,14 +54,14 @@ internal fun playerSetup() = WKWebViewConfiguration().apply {
 }
 
 /** Where a page may lead: on in the player, out of the app, or nowhere. */
-internal enum class Way { ON, OUT, NOWHERE }
+internal enum class Route { ON, OUT, NOWHERE }
 
 /** Decides about a way to [url]. [main] is whether it would replace the whole page, or null if it asks for a new window. [first] is true until our own page has begun to load. */
 internal fun way(url: String, main: Boolean?, first: Boolean) = when {
-    main == false -> Way.ON
-    main == true && first && url.trimEnd('/') == YouTube.APP -> Way.ON
-    url.startsWith("https://", ignoreCase = true) -> Way.OUT
-    else -> Way.NOWHERE
+    main == false -> Route.ON
+    main == true && first && url.trimEnd('/') == YouTube.APP -> Route.ON
+    url.startsWith("https://", ignoreCase = true) -> Route.OUT
+    else -> Route.NOWHERE
 }
 
 private class Guard : NSObject(), WKNavigationDelegateProtocol, WKUIDelegateProtocol {
@@ -72,9 +72,9 @@ private class Guard : NSObject(), WKNavigationDelegateProtocol, WKUIDelegateProt
     /** Whether the player may go on to [url]. If not, it opens outside or not at all. */
     private fun lets(url: NSURL?, main: Boolean?): Boolean {
         val way = way(url?.absoluteString ?: "", main, first)
-        if (way == Way.ON && main == true) first = false
-        if (way == Way.OUT) UIApplication.sharedApplication.openURL(url!!, emptyMap<Any?, Any>(), null)
-        return way == Way.ON
+        if (way == Route.ON && main == true) first = false
+        if (way == Route.OUT) UIApplication.sharedApplication.openURL(url!!, emptyMap<Any?, Any>(), null)
+        return way == Route.ON
     }
 
     override fun webView(webView: WKWebView, decidePolicyForNavigationAction: WKNavigationAction, decisionHandler: (WKNavigationActionPolicy) -> Unit) = decisionHandler(

@@ -13,8 +13,8 @@ enum class Nudge {
     PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY;
 
     companion object {
-        /** What the iPhone app sends. Phrase cards and lines to answer come with their handling (A3.2, A3.3), and a restored backup may have them on. */
-        val ON_IPHONE = setOf(PRACTICE, STREAK, WEEKLY)
+        /** What the iPhone app sends. Lines to answer come with their handling (A3.3), and a restored backup may have them on. */
+        val ON_IPHONE = setOf(PRACTICE, STREAK, PHRASE, WEEKLY)
     }
 }
 
