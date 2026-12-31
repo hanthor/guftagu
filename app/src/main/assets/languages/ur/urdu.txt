@@ -3677,6 +3677,64 @@ Keep the new words | نئے لفظ رکھ لیجیے | नए लफ़्ज़
 Your helper explains each new word in an easy sentence. | آپ کے مددگار ہر نیا لفظ ایک آسان جملے میں سمجھائیں گے۔ | आपके मददगार हर नया लफ़्ज़ एक आसान जुमले में समझाएँगे।
 Tell it back | اب آپ سنائیے | अब आप सुनाइए
 Now you tell how it goes. | اب آپ بتائیے کہ یہ کیسے ہوتا ہے۔ | अब आप बताइए कि यह कैसे होता है।
+Tell it to your helper | اپنے مددگار کو سنائیے | अपने मददगार को सुनाइए
+Your stories, your weekend, a long story in parts | آپ کی کہانیاں، چھٹی کا دن، ایک لمبی کہانی حصوں میں | आपकी कहानियाँ, छुट्टी का दिन, एक लंबी कहानी हिस्सों में
+You do the talking. When you've got it all across, your helper tells the same thing their own way, and you keep the recording. | بات آپ کیجیے۔ جب پوری بات پہنچ جائے، تو آپ کے مددگار وہی بات اپنے انداز میں سنائیں گے، اور ریکارڈنگ آپ کے پاس رہے گی۔ | बात आप कीजिए। जब पूरी बात पहुँच जाए, तो आपके मददगार वही बात अपने अंदाज़ में सुनाएँगे, और रिकॉर्डिंग आपके पास रहेगी।
+Go on with | یہ آگے بڑھائیے | यह आगे बढ़ाइए
+Something new | کچھ نیا | कुछ नया
+Told so far: %d | اب تک سنائی گئیں: %d | अब तक सुनाई गईं: %d
+Part %d | حصہ %d | हिस्सा %d
+It stopped at: %s | یہاں رکی تھی: %s | यहाँ रुकी थी: %s
+Ready to go on | آگے سنانے کے لیے تیار | आगे सुनाने के लिए तैयार
+Tell a story back | کہانی واپس سنائیے | कहानी वापस सुनाइए
+A story you've both heard. Tell it in your own words, with the new ones you met in it. | ایک کہانی جو آپ دونوں نے سنی ہے۔ اسے اپنے لفظوں میں سنائیے، اور اس کے نئے لفظ بھی کام میں لائیے۔ | एक कहानी जो आप दोनों ने सुनी है। उसे अपने लफ़्ज़ों में सुनाइए, और उसके नए लफ़्ज़ भी काम में लाइए।
+Another story you've both heard | کوئی اور کہانی جو آپ دونوں نے سنی ہے | कोई और कहानी जो आप दोनों ने सुनी है
+A story from my life | میری زندگی کی ایک کہانی | मेरी ज़िंदगी की एक कहानी
+Something that happened to you. Get all the way through it, however hard it gets. | آپ کے ساتھ ہوئی کوئی بات۔ کتنی ہی مشکل لگے، آخر تک سنائیے۔ | आपके साथ हुई कोई बात। कितनी ही मुश्किल लगे, आख़िर तक सुनाइए।
+Something that happened to me | میرے ساتھ ہوئی کوئی بات | मेरे साथ हुई कोई बात
+What I did at the weekend | چھٹی کے دن کیا کیا ہوا | छुट्टी के दिन क्या-क्या हुआ
+Or yesterday, if it wasn't like every other day. Tell every little thing. | یا کل، اگر وہ روز جیسا دن نہیں تھا۔ ہر چھوٹی بات بتائیے۔ | या कल, अगर वह रोज़ जैसा दिन नहीं था। हर छोटी बात बताइए।
+What was special about it | اس میں خاص کیا تھا | उसमें ख़ास क्या था
+A long story, in parts | ایک لمبی کہانی، حصوں میں | एक लंबी कहानी, हिस्सों में
+A story that goes on and on. Tell a little more of it each time you meet. | ایسی کہانی جو چلتی رہتی ہے۔ ہر ملاقات میں تھوڑی اور سنائیے۔ | ऐसी कहानी जो चलती रहती है। हर मुलाक़ात में थोड़ी और सुनाइए।
+What the story is about | کہانی کس بارے میں ہے | कहानी किस बारे में है
+What everyone is talking about | سب کس بارے میں بات کر رہے ہیں | सब किस बारे में बात कर रहे हैं
+Your helper tells you what people are discussing. Come back to it for what's new. | آپ کے مددگار بتائیں گے کہ لوگ کیا باتیں کر رہے ہیں۔ نئی خبر کے لیے پھر آئیے۔ | आपके मददगार बताएँगे कि लोग क्या बातें कर रहे हैं। नई ख़बर के लिए फिर आइए।
+What people are talking about | لوگ کس بارے میں بات کر رہے ہیں | लोग किस बारे में बात कर रहे हैं
+Stories you've heard here | کہانیاں جو آپ نے یہاں سنی ہیں | कहानियाँ जो आपने यहाँ सुनी हैं
+Or begin with one of these | یا ان میں سے کسی سے شروع کیجیے | या इनमें से किसी से शुरू कीजिए
+Begun already | جو شروع ہو چکی ہیں | जो शुरू हो चुकी हैं
+What you put down stays with your progress on this phone and in your backups. Leave out names and anything private. | جو آپ لکھتے ہیں وہ آپ کی پیش رفت کے ساتھ اسی فون پر اور آپ کے بیک اپ میں رہتا ہے۔ نام اور کوئی نجی بات نہ لکھیے۔ | जो आप लिखते हैं वह आपकी तरक़्क़ी के साथ इसी फ़ोन पर और आपके बैकअप में रहता है। नाम और कोई निजी बात न लिखिए।
+Tell it | سنائیے | सुनाइए
+Your helper tells it | آپ کے مددگار سنائیں | आपके मददगार सुनाएँ
+Let them say it the way they'd say it to anyone. Don't stop them. You can ask about it afterwards. | انہیں ویسے ہی سنانے دیجیے جیسے وہ کسی کو بھی سناتے۔ بیچ میں نہ روکیے۔ بعد میں پوچھ سکتے ہیں۔ | उन्हें वैसे ही सुनाने दीजिए जैसे वे किसी को भी सुनाते। बीच में न रोकिए। बाद में पूछ सकते हैं।
+What's new about it? | اس میں نیا کیا ہے؟ | इसमें नया क्या है?
+Tell the next part | اگلا حصہ سنائیے | अगला हिस्सा सुनाइए
+This story is finished. | یہ کہانی پوری ہو گئی۔ | यह कहानी पूरी हो गई।
+It stopped here: | یہاں رکی تھی: | यहाँ रुकी थी:
+Your helper's telling | مددگار کی زبانی | मददगार की ज़बानी
+Write down where it stopped | لکھیے کہ کہاں رکی | लिखिए कि कहाँ रुकी
+Change where it stopped | کہاں رکی تھی، یہ بدلیے | कहाँ रुकी थी, यह बदलिए
+Record your helper again | مددگار کو پھر سے ریکارڈ کیجیے | मददगार को फिर से रिकॉर्ड कीजिए
+Nobody talks about it any more | اب کوئی اس کی بات نہیں کرتا | अब कोई इसकी बात नहीं करता
+That was the end of the story | یہ کہانی کا آخر تھا | यह कहानी का आख़िर था
+There's more to it after all | ابھی اور بھی باقی ہے | अभी और भी बाक़ी है
+Now tell it to someone else too. It gets better every time. | اب یہ کسی اور کو بھی سنائیے۔ ہر بار اور اچھی ہوتی ہے۔ | अब यह किसी और को भी सुनाइए। हर बार और अच्छी होती है।
+Remove this? | یہ ہٹا دیں؟ | यह हटा दें?
+What you put down about it goes. The recordings stay. | اس کے بارے میں جو لکھا ہے وہ ہٹ جائے گا۔ ریکارڈنگ رہیں گی۔ | इसके बारे में जो लिखा है वह हट जाएगा। रिकॉर्डिंग रहेंगी।
+Talk it over | بات چیت کیجیے | बातचीत कीजिए
+We've talked it over | بات چیت ہو گئی | बातचीत हो गई
+I've told it | سنا دی | सुना दी
+Where you had got to | آپ کہاں تک پہنچے تھے | आप कहाँ तक पहुँचे थे
+Hear the last part again before you go on. | آگے بڑھنے سے پہلے پچھلا حصہ پھر سے سن لیجیے۔ | आगे बढ़ने से पहले पिछला हिस्सा फिर से सुन लीजिए।
+Ask what happened, who says what, and why. Then say what you think. | پوچھیے کہ کیا ہوا، کون کیا کہتا ہے، اور کیوں۔ پھر اپنی رائے بتائیے۔ | पूछिए कि क्या हुआ, कौन क्या कहता है, और क्यों। फिर अपनी राय बताइए।
+Tell all of it, the hard parts too. Where a word is missing, find it together and go on. | پوری بات سنائیے، مشکل حصے بھی۔ جہاں لفظ نہ ملے، مل کر ڈھونڈیے اور آگے بڑھیے۔ | पूरी बात सुनाइए, मुश्किल हिस्से भी। जहाँ लफ़्ज़ न मिले, मिलकर ढूँढिए और आगे बढ़िए।
+For your helper | آپ کے مددگار کے لیے | आपके मददगार के लिए
+Where did it stop today? A few words | آج کہاں رکی؟ دو چار لفظ | आज कहाँ रुकी? दो-चार लफ़्ज़
+Record myself telling it | سناتے ہوئے اپنی آواز ریکارڈ کیجیے | सुनाते हुए अपनी आवाज़ रिकॉर्ड कीजिए
+Record myself again | اپنی آواز پھر سے ریکارڈ کیجیے | अपनी आवाज़ फिर से रिकॉर्ड कीजिए
+You know what it's about: it's your own story, or one you've just talked over. Listen for how your helper says the things that were hard for you. | آپ جانتے ہیں کہ بات کیا ہے: آپ کی اپنی کہانی ہے، یا ابھی اس پر بات ہوئی ہے۔ سنیے کہ جو باتیں آپ کے لیے مشکل تھیں، مددگار انہیں کیسے کہتے ہیں۔ | आप जानते हैं कि बात क्या है: आपकी अपनी कहानी है, या अभी इस पर बात हुई है। सुनिए कि जो बातें आपके लिए मुश्किल थीं, मददगार उन्हें कैसे कहते हैं।
+When it's clear, it goes on your listening shelf. | سمجھ میں آ جائے تو یہ «آپ کی سنی ہوئی باتیں» میں چلی جاتی ہے۔ | समझ में आ जाए तो यह “आपकी सुनी हुई बातें” में चली जाती है।
 Lists to draw on | آگے کے لیے فہرستیں | आगे के लिए सूचियाँ
 Events, days, places and situations for the two of you | آپ دونوں کے لیے کام، دن، جگہیں اور موقعے | आप दोनों के लिए काम, दिन, जगहें और मौक़े
 Keep these lists with your helper. Whenever something comes to mind, put it down, and you'll always have something to do together. | یہ فہرستیں اپنے مددگار کے ساتھ رکھیے۔ جب بھی کچھ یاد آئے، لکھ لیجیے۔ پھر ساتھ کرنے کو ہمیشہ کچھ نہ کچھ رہے گا۔ | ये सूचियाँ अपने मददगार के साथ रखिए। जब भी कुछ याद आए, लिख लीजिए। फिर साथ करने को हमेशा कुछ न कुछ रहेगा।

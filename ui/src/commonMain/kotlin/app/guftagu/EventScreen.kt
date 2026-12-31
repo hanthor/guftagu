@@ -99,10 +99,10 @@ internal fun Env.next(g: InterviewGuide) = Events.next(g.id, store, privateLibra
 }
 
 /** A line to say to the helper, or for them to read. */
-@Composable private fun Say(env: Env, line: Line) = Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(line, env.settings, big = false); Listen(env, line) }
+@Composable internal fun Say(env: Env, line: Line) = Panel(color = MaterialTheme.colorScheme.primaryContainer) { Scripts(line, env.settings, big = false); Listen(env, line) }
 
 /** One question at a time, so that the page stays short. */
-@Composable private fun OneOf(env: Env, questions: List<Line>) {
+@Composable internal fun OneOf(env: Env, questions: List<Line>) {
     var at by rememberSaveable { mutableIntStateOf(0) }
     val q = questions.getOrNull(at % questions.size.coerceAtLeast(1)) ?: return
     Panel(color = MaterialTheme.colorScheme.primaryContainer) {
@@ -159,9 +159,18 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
 
 @Composable private fun RecordEvent(env: Env, g: InterviewGuide) {
     val s = env.store
+    RecordHelper(env, EventStep.RECORD.label, if (env.settings.showUr && !env.settings.hindiFirst) g.line.ur else g.line.hi, Lists.whole(g.list ?: ListKind.EVENTS),
+        if (g.list == ListKind.SITUATIONS) "Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it." else "Let your helper tell it once without recording. Then record it. You may help them remember what comes next.",
+        s.event(g.id).cues, { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }) { kept ->
+        // A new recording has to be cleared up from the start.
+        s.event(g.id) { it.copy(story = kept.id, done = EventStep.RECORD.ordinal + 1) }; env.back()
+    }
+}
+
+/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. */
+@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, keep: (PrivateStory) -> Unit) {
     val lib = env.privateLibrary
     val recorder = env.storyRecorder
-    val run = s.event(g.id)
     var staged by remember { mutableStateOf<AudioImport?>(null) }
     // When each step after the first began, in seconds.
     val starts = remember { mutableStateListOf<Float>() }
@@ -170,22 +179,19 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     val script = if (env.settings.showUr && !env.settings.hindiFirst) "ur" else "hi"
     env.phone.StayAwake(recorder.recording)
     DisposableEffect(Unit) { onDispose { env.clips.stop(); if (recorder.recording) recorder.cancel() } }
-    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), if (script == "ur") g.line.ur else g.line.hi, speaker.trim().ifEmpty { "Nurturer" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds))
+    fun story(a: AudioImport) = PrivateStory(PrivateStory.newId(now(), hex()), title, speaker.trim().ifEmpty { "Nurturer" }, StorySource.NURTURER, a.stagedPath, a.ext, a.seconds.coerceAtLeast(1f), now(), script, Events.pieces(starts, a.seconds))
     val preview = remember(staged) { staged?.let { story(it).toClip() } }
 
-    Page(EventStep.RECORD.label, env, bottom = {
+    Page(page, env, bottom = {
         val a = staged
         when {
-            !recorder.available -> Primary("Go on without a recording") { s.event(g.id) { it.copy(done = maxOf(it.done, EventStep.TELL.ordinal)) }; env.back() }
+            !recorder.available -> Primary("Go on without a recording") { without() }
             recorder.recording -> {
-                if (starts.size < run.cues.lastIndex) OutlinedButton({ starts += recorder.elapsedSeconds }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Next step")) }
+                if (starts.size < cues.lastIndex) OutlinedButton({ starts += recorder.elapsedSeconds }, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Next step")) }
                 Primary("Stop recording", Icons.Filled.Stop) { recorder.stop { r -> r.onSuccess { staged = it; problem = null }.onFailure { problem = "Nothing was recorded. Try again, and check that no other app is using the microphone." } } }
             }
             else -> {
-                if (a != null) Primary("Keep this recording") {
-                    // A new recording has to be cleared up from the start.
-                    val kept = lib.saveStory(story(a)); s.event(g.id) { it.copy(story = kept.id, done = EventStep.RECORD.ordinal + 1) }; env.back()
-                }
+                if (a != null) Primary("Keep this recording") { keep(lib.saveStory(story(a))) }
                 val again = { env.withMic { env.clips.stop(); env.speaker.stop(); starts.clear(); staged = null; problem = null; recorder.start { problem = "Nothing was recorded. Try again, and check that no other app is using the microphone." } } }
                 if (a == null) Primary("Start recording", Icons.Filled.FiberManualRecord, onClick = again)
                 else OutlinedButton(again, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Record again")) }
@@ -195,17 +201,17 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
         if (!recorder.available) Quiet("Recording isn't available on this device.")
         if (recorder.recording) {
             Text(tr("Recording…") + " " + clock(recorder.elapsedSeconds), style = MaterialTheme.typography.titleLarge)
-            if (run.cues.size > 1) Quiet("Tap Next step as your helper goes on to it. Then you can listen a piece at a time.")
+            if (cues.size > 1) Quiet("Tap Next step as your helper goes on to it. Then you can listen a piece at a time.")
         } else {
-            Say(env, Lists.whole(g.list ?: ListKind.EVENTS))
-            Quiet(if (g.list == ListKind.SITUATIONS) "Act it out once without recording. Your helper plays you, and you play the other person, so that you hear first what you could say. Then record it." else "Let your helper tell it once without recording. Then record it. You may help them remember what comes next.")
+            Say(env, ask)
+            Quiet(how)
         }
         problem?.let { Quiet(it) }
         if (preview != null && !recorder.recording) {
             PlayBar(env, preview)
             OutlinedTextField(speaker, { speaker = it.take(40) }, Modifier.fillMaxWidth(), textStyle = freeText(), label = { Text(tr("Who is speaking?")) }, singleLine = true)
         }
-        run.cues.forEachIndexed { i, c ->
+        cues.forEachIndexed { i, c ->
             if (recorder.recording && i == starts.size) Panel(color = MaterialTheme.colorScheme.secondaryContainer) { Cue(i + 1, c) } else Cue(i + 1, c)
         }
         Quiet("The recording stays on this phone until you delete it.")

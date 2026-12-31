@@ -58,7 +58,7 @@ data class FeedbackNote(
         private val PRIVATE_ROUTES = setOf(
             "nurturer", "pair", "paired", "studio", "tell", "told", "life",
             "ask", "asking", "lifetalk", "video", "videos", "scene", "tell-prompt",
-            Events.STEP, Lists.PAGE, Retellings.PAGE, Retellings.TELL,
+            Events.STEP, Lists.PAGE, Tales.PAGE, Tales.ONE, Retellings.PAGE, Retellings.TELL,
         )
 
         /** Personal recordings, nurturer pairing, and user-private notes never allow remote feedback. */
