@@ -51,6 +51,14 @@ class WebOwnTest {
         assertTrue(o.event(first).there as Boolean); o.holds(emptyArray()); assertFalse(o.event(first).there as Boolean, "deleted, or in another browser"); o.unlist(first); assertNull(o.event(first))
     }
 
+    @Test fun theHelperPlaysTheLearnerFirstAndThenTheySwap() {
+        val o = own(); val all = o.swaps(); assertTrue(all.size >= 12); val id = all[3].asDynamic().id as String; fun round(n: Int): dynamic = o.swap(id).rounds[n]
+        assertEquals(0, o.swap(id).at); assertEquals("RECORD", round(0).next); assertEquals(round(0).you, round(1).helper, "they swap"); assertNull(o.swap("nothing"))
+        o.holds(arrayOf(row("private_1"))); o.swapKept(id, 0, "private_1"); assertEquals("CLEAR", round(0).next); assertEquals(id, own().swaps()[0].asDynamic().id, "what they are in the middle of leads")
+        o.newWord(round(0).id as String, "kiraya"); o.swapOver(id, 0, "CLEAR"); assertEquals("WORDS", round(0).next); o.swapOver(id, 0, "WORDS"); assertEquals(1, o.swap(id).at); assertEquals(3, (round(0).again as Array<*>).size)
+        o.swapKept(id, 1, ""); assertEquals(-1, own().swap(id).at); assertTrue(own().swaps().first { it.asDynamic().id == id }.asDynamic().done as Boolean)
+    }
+
     @Test fun aPictureStoryIsMadeUpAndItsWordsAreFound() {
         val o = own(); val s = o.sitting(false, 0); assertEquals(6, (s.pages as Array<*>).size); assertEquals(8, (s.steps as Array<*>).size); assertTrue(o.sitting(false, 1).tale != s.tale)
         o.satDown(s.tale as String); assertTrue(own().sitting(false, 0).tale != s.tale, "another visit begins the next one")

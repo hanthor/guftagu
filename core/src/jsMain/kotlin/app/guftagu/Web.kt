@@ -6,6 +6,8 @@ import kotlin.js.json
 
 private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en)
 private fun <T> List<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
+/** The titles as a table again. The site sends them a column at a time, which packs a fifth smaller. */
+private fun rows(table: String): String { val columns = table.split('\u000c').map { it.split('\n') }; return if (columns.size < 2) table else columns[0].indices.joinToString("\n") { i -> columns.joinToString("|") { it[i] } } }
 private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
 
 /**
@@ -18,7 +20,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private val content = folder.content
     private val store = Store(saved, { today().toLong() }, persist)
     private var words = Words("")
-    private val named = Labels(labels)
+    private val named = Labels(rows(labels))
     /** Every recording by its id, the app's own first. Those from packs have no lines until their text is here. */
     private val clips = LinkedHashMap<String, Clip>()
     private val pack = HashMap<String, String>(); private val bytes = HashMap<String, Int>(); private val own = content.clips.map { it.id }.toSet()

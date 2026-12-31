@@ -36,7 +36,7 @@ Both install the same signed app, so you can switch between them and keep your p
 
 **One question, several voices:** three to five people answer the same everyday question, one after another. You say whether each says much the same as the others or something different, see the words they shared, and then record your own answer. It comes up on Today now and then, and Practise, Speaking lists every question your downloads can answer.
 
-**Role-plays for two** (Practise, Together): twelve situations from daily life for a learner and a helper with one phone, such as a ride from the station or a lost bag. Each reads a secret card that says what they want, never what to say. They talk until it's settled, then swap parts, and something is different.
+**Role-plays for two** (Practise, Together): twelve situations from daily life for a learner and a helper with one phone, such as a ride from the station or a lost bag. Each reads a secret card that says what they want, never what to say. They talk until it's settled, then swap parts, and something is different. In **Be me for a while** the helper plays the learner first, so the learner hears what they could say, and then plays themselves. Both rounds can be recorded and gone through, in the app and in the browser.
 
 **Your listening shelf:** what you've finished, from first picture packs to long recordings, plays one after another while you walk or cook, recent ones most. It goes on with the phone locked, with pause and skip on the lock screen. On iPhone this hasn't been tried on a real phone yet.
 
