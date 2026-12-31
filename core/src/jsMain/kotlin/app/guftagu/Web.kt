@@ -141,15 +141,15 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun lifePrompts(): Array<Any?> = content.lifePrompts.data { p ->
         json("id" to p.id, "mode" to p.mode.wire, "title" to tongue.say(p.title), "line" to p.line.data(), "cues" to p.cues.data { it.data() })
     }
-    /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. */
-    fun interviews(): Array<Any?> = content.interviews.data { g ->
+    /** Phase 3A–4 structured interview, reminiscing, tour, and observation guides. Places and things have a page of their own; see `web.mine`. */
+    fun interviews(): Array<Any?> = content.interviews.filter { it.spot == null }.data { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json("id" to g.id, "kind" to g.kind.wire, "kindLabel" to tongue.say(g.kind.label), "phase" to g.phase, "title" to title, "line" to g.line.data(), "done" to ("interview:${g.id}" in store.finished), "area" to (g.area?.wire ?: ""), "lived" to store.event(g.id).lived)
     }
     /** Where everyday events happen, which the list is divided by. */
     fun eventAreas(): Array<Any?> = EventArea.entries.data { json("id" to it.wire, "label" to it.label) }
     fun setLived(id: String, lived: Boolean) = store.event(id) { it.copy(lived = lived) }
-    fun interview(id: String): dynamic = content.interviews.find { it.id == id }?.let { g ->
+    fun interview(id: String): dynamic = content.interviews.find { it.id == id && it.spot == null }?.let { g ->
         val title = if (!set.urduOnly) g.line.en else if (set.appInHi) g.line.hi else g.line.ur
         json(
             "id" to g.id,

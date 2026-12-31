@@ -152,6 +152,7 @@ val PRACTISE = listOf(
         add(3 to { TalesEntry(env, open) })
         add(3 to { ListsEntry(env, open) })
         add(3 to { EventsEntry(env, open) })
+        add(3 to { FamiliarEntry(env, open) })
         env.content.interviews.minOfOrNull { it.phase }?.let { add(it to { InterviewsEntry(env, open) }) }
         add(4 to { ActsEntry(env, open) })
         add(4 to { SayingsEntry(env, open) })

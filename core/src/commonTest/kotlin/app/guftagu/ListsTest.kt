@@ -10,13 +10,13 @@ class ListsTest {
     private fun Store.rows(records: Boolean = true) = Lists.all(content, this, stories, records)
     private fun Store.next() = Lists.next(rows(), chosen).map { it.id }
 
-    @Test fun thePairKeepsFourLists() {
+    @Test fun thePairKeepsFiveLists() {
         val s = Store(null, { 1L }) {}
         val own = ListKind.entries.map { s.add(it, " ${it.wire} ") }
-        assertEquals(4, own.map { it.id }.distinct().size, "put down in one moment, and still apart"); assertEquals("day", own[1].text)
+        assertEquals(5, own.map { it.id }.distinct().size, "put down in one moment, and still apart"); assertEquals("day", own[1].text)
         assertNull(Lists.idea(ListKind.DAYS, "DAY", 2L, s.ideas.values)); assertNull(Lists.idea(ListKind.DAYS, "  ", 2L, s.ideas.values)); assertNotNull(Lists.idea(ListKind.PLACES, "day", 2L, s.ideas.values))
         s.event("city_bus") { it.copy(lived = true) }; s.list(Lists.idea(content.rolePlays[0], 3L))
-        assertEquals(listOf(2, 1, 1, 2), ListKind.entries.map { k -> s.rows().count { it.kind == k } })
+        assertEquals(listOf(2, 1, 1, 1, 2), ListKind.entries.map { k -> s.rows().count { it.kind == k } })
         assertEquals(content.rolePlays[0].title, s.rows().last().guide.line)
         s.unlist("city_bus"); own.forEach { s.unlist(it.id) }; assertEquals(ListKind.SITUATIONS, s.rows().single().kind)
         s.list(Idea("play-gone", ListKind.SITUATIONS, "", "gone", 4L)); assertEquals(1, s.rows().size, "a role-play that isn't in the app any more")
@@ -61,7 +61,7 @@ class ListsTest {
     @Test fun eachKindAsksInItsOwnWay() {
         val s = Store(null, { 1L }) {}
         val guides = ListKind.entries.map { k -> Lists.guide(s.add(k, "x").id, s, content)!! }
-        assertEquals(4, guides.map { Events.prompt(it).line.hi }.distinct().size); assertTrue(guides.all { Events.prompt(it).line.ur.startsWith("x: ") })
+        assertEquals(5, guides.map { Events.prompt(it).line.hi }.distinct().size); assertTrue(guides.all { Events.prompt(it).line.ur.startsWith("x: ") })
         assertTrue(guides.filter { it.list != ListKind.SITUATIONS }.all { it.questions.size >= 4 })
         assertNull(FeedbackNote.targetForRoute("${Lists.PAGE}:day")); assertNull(FeedbackNote.targetForRoute("${Events.STEP}:${guides[0].id}"))
     }
