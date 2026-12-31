@@ -1,0 +1,109 @@
+@file:OptIn(ExperimentalJsExport::class)
+package app.guftagu
+
+import kotlin.js.json
+import kotlin.random.Random
+
+/** What the web version sees of listening without stopping, and of the checks that say which level suits. Like [Web], it has no rules of its own. */
+@JsExport
+class WebPlay internal constructor(private val store: Store, private val content: Content, private val library: () -> List<Clip>, private val say: (String, Array<Any>) -> String) {
+    private val set get() = store.settings
+    private fun tr(en: String, vararg args: Any) = say(en, arrayOf(*args))
+    private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en" to en, "man" to man)
+    private fun <T> Collection<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
+    private fun ago(day: Long) = when (val n = (store.day() - day).toInt()) { 0 -> tr("Heard today"); 1 -> tr("Heard yesterday"); else -> tr("Heard %d days ago", n) }
+
+    // ---- What has been worked through, and new recordings one after another.
+    /** The files the shelf needs, by the names the page knows them by, for what has been finished. */
+    fun wants(voice: Boolean): Array<String> = KINDS.filter { (kind, _) -> (voice || kind == "book") && store.finished.keys.any { it.startsWith("$kind:") } }.flatMap { it.second }.distinct().toTypedArray()
+    /** Whether there is enough on it to show the way in. */
+    fun shelved(voice: Boolean) = store.finished.keys.count { k -> val kind = k.substringBefore(':'); kind == "clip" || kind == "book" || voice && KINDS.any { it.first == kind } } >= Shelf.FEWEST
+    fun lengths(): Array<Int> = Shelf.LENGTHS.toTypedArray()
+    private fun item(c: Clip, day: Long?): dynamic = json("id" to c.id, "title" to tr(c.title), "sub" to tr(c.sub), "who" to if (c.spoken) "" else c.who.split(", ").joinToString(" · ") { if (it[0].isDigit()) "\u2066$it\u2069" else tr(it) }, "seconds" to c.seconds, "time" to clock(c.seconds), "heard" to day?.let(::ago))
+    private var drawn = emptyList<Clip>()
+    /** A mix for so many [minutes]. [here] are the recordings that can be played now, or null for all of them. */
+    fun shelf(minutes: Int, turn: Int, voice: Boolean, here: Array<String>?): dynamic {
+        val all = Shelf.all((content.clips + library()).filter { here == null || it.id in here }, store, content, emptyList(), voice).filter { here == null || it.clip.spoken || it.id in here }
+        val mix = if (all.isEmpty()) emptyList() else Shelf.mix(all, store, minutes, turn); drawn = mix.map { it.clip }
+        return json("items" to mix.data { item(it.clip, it.day) }, "more" to (mix.size < all.size), "choose" to (all.sumOf { it.clip.seconds.toDouble() } > Shelf.LENGTHS[0] * 60), "short" to (mix.sumOf { it.clip.seconds.toDouble() } < minutes * 45))
+    }
+    /** What to hear next at this level, one after another. */
+    fun flow(here: Array<String>?): dynamic {
+        drawn = Flow.queue((content.clips + library()).filter { here == null || it.id in here }, content, store); val minutes = store.listened / 60
+        return json("count" to drawn.size, "minutes" to (drawn.sumOf { it.seconds.toDouble() } / 60).toInt(), "today" to (store.finished[Flow.ITEM] == store.day()), "so" to if (minutes == 0) "" else if (minutes < 60) tr("You've listened here for %d min.", minutes) else tr("You've listened here for %d h %d min.", minutes / 60, minutes % 60))
+    }
+    /** Whether real recordings suit this level yet. */
+    fun flows() = set.effectivePhase >= Flow.LEVEL
+    /** Plays what [shelf] or [flow] gave last, with [out], the page's player. */
+    fun run(out: dynamic, flowing: Boolean): WebRun { val mix = drawn; return WebRun(ShelfRun(Out(out), store::addListening), mix, if (flowing) Flow.NAME else Shelf.NAME, { if (flowing) store.played(it) }) { item(it, null) }.also { if (!flowing) store.finish("shelf") } }
+
+    /** The page's player, as [ShelfRun] knows players. */
+    private class Out(private val out: dynamic) : Playing {
+        private var now: Clip? = null; private var since = 0f
+        override val playing: Boolean get() = out.playing() as Boolean
+        override val position: Float get() = now?.let { c -> if (c.spoken) c.segments.getOrNull(out.line() as Int)?.start ?: since else out.at() as Float } ?: 0f
+        override val failed: Boolean get() = false
+        override var onFail: () -> Unit = {}
+            set(value) { field = value; out.failed = value }
+        override fun on(clip: Clip) = now?.id == clip.id
+        override fun on(clip: Clip, from: Float) = on(clip) && since == from
+        override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { now = clip; since = from
+            if (clip.spoken) { val first = clip.segments.indexOfLast { it.start <= from }.coerceAtLeast(0); out.read(clip.segments.drop(first).map { val l = it.line; json("ur" to l.ur, "hi" to l.hi, "ro" to l.ro, "man" to l.man) }.toTypedArray(), first, onEnd) } else out.play(clip.id, from, to, onEnd) }
+        override fun stop() { out.stop() }
+    }
+
+    // ---- The short checks.
+    /** Which level is next, when practice says someone may be ready for it: the first two are offered after enough listening, and the later ones are there to be tried. */
+    fun offer(): dynamic { val s = PhaseEngine.status(content, library(), store, record = true); val n = s.current.number; val next = s.readyFor
+        return json("level" to n, "ready" to (next != null), "try" to (n in 3..LevelCheck.LAST && !PhaseEngine.snoozed(store, n + 1)), "next" to (n + 1).coerceAtMost(6)) }
+    private fun Phase.data(): dynamic = json("number" to number, "title" to tr(title), "summary" to tr(summary))
+    fun level(n: Int): dynamic = Phase.of(n).data()
+    fun moveUp(to: Int) = PhaseEngine.moveUp(store, to)
+    fun snooze(to: Int) = PhaseEngine.snooze(store, to)
+    /** The files that the check on leaving [level] needs. */
+    fun checks(level: Int): Array<String> = if (level <= 2) arrayOf("books") else emptyArray()
+    /** What is asked on leaving [level]: pictures to point at, [few] of them for a newcomer, or a recording to follow. [here] is as in [shelf]. */
+    fun check(level: Int, few: Boolean, voice: Boolean, here: Array<String>?): dynamic {
+        val signs = LevelCheck.signs(level, LevelCheck.tells(set))
+        if (Sign.PICTURES in signs) return json("rounds" to LevelCheck.rounds(content, level, voice, Random(store.day())).take(if (few) PlacementCheck.ROUNDS else LevelCheck.ROUNDS).data { r ->
+            json("pictures" to r.pictures.toTypedArray(), "right" to r.pictures.indexOf(r.answer), "word" to r.word?.data(), "clip" to r.clip?.id, "from" to r.from, "to" to r.to) })
+        // The words of the packs' recordings come only once one is wanted, and none that is here has fewer than a few lines.
+        val all = library().filter { here == null || it.id in here }.map { c -> if (c.segments.isEmpty()) c.copy(segments = List(4) { Segment(0f, 0f, 0, Line("", "", "", "")) }) else c }
+        val clip = LevelCheck.clip(content, all, store, level) ?: return null; LevelCheck.used(store, clip)
+        return json("id" to clip.id, "seconds" to clip.seconds, "sub" to tr(clip.sub), "two" to (clip.roles.size > 1), "clarifies" to LevelCheck.clarifies(level), "tells" to (Sign.RETELL in signs))
+    }
+    /** How it went: [right] of [asked], with [opened] of [lines] looked at, and [told] of them told back, or -1 if that wasn't asked. */
+    fun checked(right: Int, asked: Int, opened: Int, lines: Int, told: Int): dynamic { val little = LevelCheck.little(opened, lines); val followed = LevelCheck.passed(right, asked) && little; val back = told < 0 || LevelCheck.toldBack(told, lines)
+        return json("right" to right, "asked" to asked, "followed" to followed, "passed" to (followed && back), "why" to tr(when { followed -> "You followed it, but telling it back is still hard. Tell a few stories back, and try again in a week."; !little -> "You needed the words for much of it. Keep listening, and try again in a week."; else -> "Not yet. Keep listening, and try again in a week." })) }
+    /** Finds where a newcomer should start. */
+    fun placing(): WebPlacing = WebPlacing(PlacementSession(set.effectivePhase)) { PlacementCheck.apply(store, it) }
+
+    private companion object {
+        val KINDS = listOf("book" to listOf("books"), "point" to listOf("pointing"), "do" to listOf("routines"), "put" to listOf("boards"), "strip" to listOf("strips"), "si" to listOf("si"), "chai" to listOf("makes"), "make" to listOf("makes"), "story" to listOf("stories", "bridge", "tales"), "talk" to listOf("talks"))
+    }
+}
+
+/** A mix being played. */
+@JsExport
+class WebRun internal constructor(private val run: ShelfRun, private val mix: List<Clip>, private val name: String, private val ended: (Clip) -> Unit, private val item: (Clip) -> dynamic) {
+    fun watch(f: () -> Unit) { run.changed = f }
+    fun start(first: Int) = run.start(mix, first, name, ended)
+    fun play() = run.play()
+    fun pause() = run.pause()
+    fun next() = run.next()
+    fun back() = run.back()
+    fun stop() = run.stop()
+    /** Something else may have stopped the sound. */
+    fun check() { if (run.on && !run.sounding) run.pause() }
+    fun now(): dynamic = json("at" to run.at, "of" to mix.size, "on" to run.on, "over" to run.over, "item" to run.clip?.let(item), "far" to (run.clip?.let { (run.position / it.seconds).coerceIn(0f, 1f) } ?: 0f), "ahead" to mix.getOrNull(run.at + 1)?.takeIf { !it.spoken }?.id)
+}
+
+@JsExport
+class WebPlacing internal constructor(private val session: PlacementSession, private val put: (Int) -> Unit) {
+    /** The level being tried for now, or 0 at the end. */
+    val level get() = session.current ?: 0
+    val far get() = session.done / PlacementSession.MOST.toDouble()
+    val placed get() = session.placedPhase()
+    fun record(passed: Boolean) { session.record(passed) }
+    fun apply() = put(placed)
+}

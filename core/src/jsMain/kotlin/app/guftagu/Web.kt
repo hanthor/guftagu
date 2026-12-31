@@ -610,6 +610,9 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
         val parts = file.split('\u000C')
         book = Dictionary(parts[0], parts.getOrElse(1) { "" })
     }
+    /** Words for what was [typed] in any script or in English, the likeliest first, or those spelled much like it when [close]. Null until the dictionary is here. */
+    fun look(typed: String): dynamic { val b = book ?: return null; val hits = b.search(typed, 40)
+        return json("close" to hits.isEmpty(), "words" to hits.ifEmpty { b.close(typed) }.data { json("line" to it.found.head.line.data(), "gloss" to (it.gloss ?: ""), "kind" to it.found.part.called) }) }
     /** A word's entry in the dictionary, or null. Rude meanings go last there, and [rude] says if that's all there is. */
     fun entry(word: dynamic): dynamic { val b = book; val w = line(word); val f = b?.find(w) ?: return null
         val tw = b.twinsOf(f.head, set.effectiveSpectrum, 4)
@@ -634,6 +637,10 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** Recordings on [theme] whose title or words hold [query]: their ids, each with the line it was found in, if any. Needs the text of them all. */
     fun find(theme: String, query: String): Array<Any?> = searches.getOrPut(theme) { Search.clips(about(theme)) }.find(query).data { json("id" to it.clip.id, "line" to it.line?.data()) }
 
+    /** Phrases, sayings, routines, and lines picked from the recordings. */
+    val more by lazy { WebMore(store, content, clips) { en, args -> tongue.say(en, *args) } }
+    /** Listening without stopping, and the short checks. */
+    val play by lazy { WebPlay(store, content, { library }) { en, args -> tongue.say(en, *args) } }
     /** The learner's own talking and other people's stories. */
     val mine by lazy { WebOwn(store, content) { en, args -> tongue.say(en, *args) } }
 
