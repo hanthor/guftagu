@@ -68,7 +68,7 @@ private object LiveCopy {
     val transport = env.peerTransport
     val recorder = env.storyRecorder
     val set = env.store.settings
-    val script = if (isNurturer) lib.profile.script.ifBlank { if (set.hindiFirst) "hi" else "ur" }
+    val script = if (isNurturer) env.nurturerScript
     else if (set.hindiFirst) "hi" else "ur"
     val connected = transport.state == PeerConnectionState.CONNECTED
     val session = env.liveSession

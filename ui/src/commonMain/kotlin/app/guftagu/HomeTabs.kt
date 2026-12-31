@@ -136,7 +136,7 @@ import androidx.compose.ui.unit.dp
                     if (all) Quiet(if (d.metered) "You're on mobile data, so they'll wait for Wi-Fi." else "You can start right away. They arrive while you practise.")
                 }
                 Panel { Text(tr("When I speak about myself, I say"), style = MaterialTheme.typography.titleMedium); GenderPicker(s) }
-                Panel { UrduOnlySwitch(s) }
+                Panel { UrduOnlySwitch(env) }
                 Panel { TeacherSwitch(env) }
                 if (share) {
                     Text(tr("Share how recordings go for you?"), style = MaterialTheme.typography.titleMedium)
@@ -640,7 +640,7 @@ fun issue(s: Store) = "https://github.com/hanthor/guftagu/issues/new?title=" + e
                 // The app's own words are in Urdu and Hindi. One left on, as by a backup, can still be turned off.
                 if (env.course || s.settings.urduOnly) {
                     HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                    UrduOnlySwitch(s)
+                    UrduOnlySwitch(env)
                 }
             }
             Text(tr("Content & backup"), style = MaterialTheme.typography.titleMedium)

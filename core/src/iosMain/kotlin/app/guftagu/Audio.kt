@@ -42,13 +42,23 @@ interface MicLeave {
     val canRecord: Boolean
     fun microphone(answer: (Boolean) -> Unit)
     fun speech(answer: (Boolean) -> Unit)
+    /** Forgets a request that still waits for the learner to read why. */
+    fun drop() {}
 }
 
 /** iOS ends an app that asks without NSMicrophoneUsageDescription and NSSpeechRecognitionUsageDescription in its Info.plist. */
 object AskPhone : MicLeave {
     override val canRecord get() = AVAudioSession.sharedInstance().recordPermission == AVAudioSessionRecordPermissionGranted
-    override fun microphone(answer: (Boolean) -> Unit) = AVAudioSession.sharedInstance().requestRecordPermission { ok -> onMain { answer(ok) } }
-    override fun speech(answer: (Boolean) -> Unit) = SFSpeechRecognizer.requestAuthorization { s ->
-        onMain { answer(s == SFSpeechRecognizerAuthorizationStatus.SFSpeechRecognizerAuthorizationStatusAuthorized) }
+    /** What the screens show before iOS asks for the first time. */
+    val sayFirst = SayFirst()
+    override fun drop() = sayFirst.drop()
+    override fun microphone(answer: (Boolean) -> Unit) = sayFirst.before(AVAudioSession.sharedInstance().recordPermission == AVAudioSessionRecordPermissionUndetermined, why("NSMicrophoneUsageDescription")) {
+        AVAudioSession.sharedInstance().requestRecordPermission { ok -> onMain { answer(ok) } }
     }
+    override fun speech(answer: (Boolean) -> Unit) = sayFirst.before(SFSpeechRecognizer.authorizationStatus() == SFSpeechRecognizerAuthorizationStatus.SFSpeechRecognizerAuthorizationStatusNotDetermined, why("NSSpeechRecognitionUsageDescription")) {
+        SFSpeechRecognizer.requestAuthorization { s ->
+            onMain { answer(s == SFSpeechRecognizerAuthorizationStatus.SFSpeechRecognizerAuthorizationStatusAuthorized) }
+        }
+    }
+    private fun why(key: String) = Prompts.reasons.getValue(key)
 }

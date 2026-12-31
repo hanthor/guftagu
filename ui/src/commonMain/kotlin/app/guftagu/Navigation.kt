@@ -67,7 +67,7 @@ import androidx.compose.ui.unit.LayoutDirection
         LaunchedEffect(asked) {
             val to = asked ?: return@LaunchedEffect
             env.asked.clear()
-            env.speaker.stop(); env.clips.stop()
+            env.speaker.stop(); env.clips.stop(); env.phone.sayFirst?.let { env.listener.cancel(); it.drop() }
             held.removeState(trail)
             if (to == "progress" || to == "profile") { env.tab = 3; trail = "" } else trail = to
             arrived()
@@ -165,6 +165,8 @@ import androidx.compose.ui.unit.LayoutDirection
                 }
             }
         }
+        // Over whatever asked, which stays as it was. Going back means they won't go on, so nothing is asked.
+        env.phone.sayFirst?.let { a -> a.why?.let { why -> WhyScreen(why, a::go) { env.listener.cancel(); a.drop() } } }
     } }
 }
 
