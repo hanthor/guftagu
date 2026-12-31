@@ -57,6 +57,8 @@ export async function saveStory(story) {
     seconds: Number(story.seconds) || 0,
     createdAt: Number(story.createdAt) || Date.now(),
     clarifications: Array.isArray(story.clarifications) ? story.clarifications : [],
+    // Recorded for one activity, which has its own place for it.
+    apart: story.apart || null,
   }
   await tx('readwrite', store => store.put(record))
   return record

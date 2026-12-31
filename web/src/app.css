@@ -126,6 +126,13 @@ dialog .foot:has(.notes:not(:empty)) { flex-wrap: wrap; } dialog .notes:not(:emp
 .tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; width: min(100%, 34rem); align-self: center; } .tray .which { padding: 0; } .tray .which svg { display: block; flex: none; width: 100%; height: auto; border-radius: 16px; }
 .which i { position: absolute; top: .5rem; inset-inline-end: .5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-weight: 700; background: var(--second-soft); color: var(--on-second-soft); } .which.wrong i { background: var(--error-soft); color: var(--on-error-soft); }
 audio { width: 100%; }
+/* Telling something: the clock, words that may help, and a recording to move about in. */
+.clock { text-align: center; font-size: 3.5rem; line-height: 1.2; font-weight: 700; color: var(--quiet); font-variant-numeric: tabular-nums; } .talking .clock { color: var(--primary); }
+.bit { background: var(--second-soft); color: var(--on-second-soft); border-radius: 12px; padding: .375rem .75rem; } .part.tight { gap: .125rem; } .start { justify-content: flex-start; }
+.tape { gap: .5rem; } input[type=range] { width: 100%; min-height: 2rem; margin: 0; accent-color: var(--second); } input[type=file] { max-width: 100%; } label > input[type=file] { display: block; margin-top: .25rem; } .tape button:disabled, .edge:disabled, .tonal:disabled { opacity: .45; cursor: default; }
+/* Nothing is read aloud into somebody's story, and while it's told there is only listening to do. */
+.talking .listen, .talking > .danger, .talking > .play:last-child { display: none; }
+.replies > .row { flex-wrap: nowrap; } pre { margin: 0; white-space: pre-wrap; font: inherit; } .panel.soft .tonal { align-self: flex-start; }
 .sketch-canvas { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; border: 2px solid var(--edge); background: var(--card); touch-action: none; display: block; }
 .scene-stage { display: flex; flex-direction: column; gap: .5rem; align-items: center; }
 .scene-card { display: flex; flex-direction: column; gap: .35rem; align-items: center; text-align: center; }
