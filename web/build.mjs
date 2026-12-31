@@ -127,6 +127,7 @@ page('books.html', '/books', 'Picture books · Guftagu', 'Picture books read alo
 page('speaking.html', '/speaking', 'One question, several voices · Guftagu', 'Hear several people answer one question, then record your own answer and play it back.', 'One question, several voices')
 page('together.html', '/together', 'Practise with someone · Guftagu', 'Share one screen with a helper. Turn on By ear (no reading) to hear every prompt spoken aloud.', 'Practise with someone')
 page('smalltalk.html', '/smalltalk', 'What you\'ve learned about people · Guftagu', 'Your own notes from talking to people, stored only in this browser.', 'What you\'ve learned about people')
+page('meeting.html', '/meeting', 'Meet new people · Guftagu', 'Ideas for meeting people who speak Hindi or Urdu, for where you live, and something to say.', 'Meet new people')
 page('partner.html', '/partner', 'Half the facts each · Guftagu', 'Each person sees half the facts on their own screen, with no login or install.', 'Half the facts each')
 page('recordings.html', '/recordings', 'Recordings and stories · Guftagu', 'Record someone you know or bring in a recording. It is stored only in this browser.', 'Recordings and stories')
 page('studio.html', '/studio', 'Private recording studio · Guftagu', 'Record or import private stories with short word clips, stored only in this browser.', 'Private recording studio')

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
     Text(tr("Call an old friend, a neighbour or a relative. Ask one question, then ask only about what they mention. You're there to listen."), style = MaterialTheme.typography.bodyLarge)
     s.talks.values.filter { it.next.isNotEmpty() }.maxByOrNull { it.id }?.let { Panel(color = MaterialTheme.colorScheme.primaryContainer) { Text(tr("You wanted to ask next"), style = MaterialTheme.typography.titleMedium); Written(it.next) } }
     LifeTalks(env, open)
+    MeetingEntry(env, open)
     Text(tr("Pick a question"), style = MaterialTheme.typography.titleMedium)
     Asking.OPENERS.forEach { (id, l) -> Entry(env.gist(l), null, "", s.talks.values.any { it.ask == id }) { open("ask:$id") } }
     if (s.talks.isNotEmpty()) Text(tr("What you learned"), style = MaterialTheme.typography.titleMedium)
@@ -38,7 +39,7 @@ import androidx.compose.ui.unit.dp
         TextButton({ open("ask:${t.ask}:${t.id}") }, contentPadding = PaddingValues(0.dp)) { Text(tr("Change it")) }
     } }
 }
-@Composable private fun ago(env: Env, day: Long) = when (val n = (env.store.day() - day).toInt()) { 0 -> tr("Today"); else -> tr("%d days ago", n) }
+@Composable internal fun ago(env: Env, day: Long) = when (val n = (env.store.day() - day).toInt()) { 0 -> tr("Today"); else -> tr("%d days ago", n) }
 
 /** One question: how to ask it, and afterwards what came of it. [id] is an earlier talk to change, or 0. */
 @OptIn(ExperimentalLayoutApi::class)

@@ -180,6 +180,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Tales.PAGE -> TaleKind.entries.find { it.wire == arg }?.let { TaleKindScreen(env, it, go) } ?: TalesScreen(env, go)
                     Tales.ONE -> if (arg.endsWith(":${Tales.SELF}")) env.store.tales[arg.substringBefore(':')]?.let { Tales.prompt(it, env.content) }?.let { TellScreen(env, null, go, it) } ?: TalesScreen(env, go) else TaleScreen(env, arg.substringBefore(':'), TaleStep.entries.getOrNull(arg.substringAfter(':', "").toIntOrNull() ?: -1), go)
                     SmallTalk.PAGE -> SmallNotesScreen(env)
+                    Meeting.PAGE -> MeetingScreen(env, go)
+                    Meeting.ONE -> MetScreen(env, arg.toIntOrNull() ?: 0)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env)

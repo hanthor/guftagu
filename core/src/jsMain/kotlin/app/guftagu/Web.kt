@@ -263,6 +263,19 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun smallRecalled(id: String) = small.recalled(id, store.day())
     fun smallForget(id: String) = small.forget(id)
     fun smallAll() = small.all.data { l -> json("id" to l.ask, "line" to SmallTalk.question(l.ask)?.data(), "note" to l.note, "sketch" to if (l.drawing.isEmpty()) "" else SketchData.encode(SketchData(strokes = l.drawing))) }
+    // ---- Meeting people. Whom the learner has met has a place of its own in the browser too.
+    private var people = People()
+    fun people(saved: String?, persist: (String) -> Unit) { people = People(saved, persist) }
+    /** Where the learner may live, and which they chose; blank until they have. */
+    fun livings() = Living.entries.toList().data { json("id" to it.wire, "label" to it.label, "on" to (it == people.living)) }
+    fun live(id: String) = people.live(Living.entries.find { it.wire == id })
+    /** The ideas that suit, or none until the learner has said where they live. */
+    fun meetingIdeas() = people.living?.let { Meeting.suited(it, store) }.orEmpty().data { json("id" to it.id, "todo" to it.todo.data(), "say" to it.say.forSpeaker(set.feminine).data(), "tried" to Meeting.tried(it.id, store)) }
+    fun meetingFew(all: Array<dynamic>, turn: Int) = Meeting.few(all.toList(), turn).toTypedArray()
+    fun meetingTried(id: String) = Meeting.attempt(id, store)
+    fun met() = people.all.data { json("id" to it.id, "ago" to (store.day() - it.day).toInt(), "who" to it.who, "note" to it.note, "next" to it.next) }
+    fun metKeep(id: Int, who: String, note: String, next: String) = people.keep(Met(id, people.all.find { it.id == id }?.day ?: store.day(), who, note, next))
+    fun metForget(id: Int) = people.forget(id)
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)
