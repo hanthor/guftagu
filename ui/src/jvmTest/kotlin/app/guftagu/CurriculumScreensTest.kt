@@ -92,6 +92,52 @@ class CurriculumScreensTest {
         assertTrue(onAllNodesWithText("Activities for", substring = true).fetchSemanticsNodes().isEmpty())
     }
 
+    private fun ComposeUiTest.has(text: String) = onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+
+    @Test fun `each level's page lists its activities in order, with what is done and what comes next`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
+        content.pointing.take(3).forEach { store.finish(it.key) }
+        show(); tap("Where you are"); tap("See the activities")
+        val road = Road.of(1, Tally(content, emptyList(), store)); val names = road.map { it.step.title }
+        val at = names.map { n -> onAllNodes(hasText(n) and hasClickAction()).onFirst().fetchSemanticsNode().positionInRoot.y }
+        assertEquals(at.sorted(), at); assertTrue(has("Finished: 3 of 12")); assertTrue(has("With a helper")); assertFalse(has("Take the short check"))
+        onNode(hasText("Next") and hasText("Hear it and do it")).assertExists()
+        // An earlier or a later level is a tap away, and so is what is in it.
+        tap("Level 2"); assertTrue(has("Old tales")); assertFalse(has("Next")); tap("Old tales"); assertTrue(has(content.fables[0].title)); back(); assertTrue(has("Role-plays for two"))
+    }
+
+    @Test fun `every activity on the way opens a page`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
+        show(); tap("Where you are"); tap("See the activities")
+        val tally = Tally(content, emptyList(), store)
+        // This phone can't record or pair, so it has no page for recordings.
+        Road.ALL.filter { it.page(tally) != RECORDINGS }.map { it.phase to it }.distinctBy { it.second.page(tally) }.groupBy({ it.first }, { it.second }).forEach { (level, steps) ->
+            if (level > 1) tap("Level $level")
+            steps.forEach { step ->
+                tap(step.title); assertFalse(has("Other levels"), "${step.title} opens nothing"); back(); assertTrue(has("Other levels"), step.title)
+            }
+        }
+    }
+
+    @Test fun `whoever has no helper finds what stands in for one, and the way back`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(1).copy(welcomed = true) }
+        show(); tap("Where you are"); tap("See the activities"); assertFalse(has("Learning on your own"))
+        store.update { it.copy(alone = true) }; waitForIdle(); tap("Learning on your own"); assertTrue(has("In place of a helper")); tap("See the activities"); assertTrue(has("First words, one at a time"))
+    }
+
+    @Test fun `the end of a level offers the check and forces nothing`() = runComposeUiTest {
+        store.update { Settings().withSpectrum(2).withPhase(6).copy(welcomed = true) }
+        // The last level has no check, and the fifth has one only for whoever is in it.
+        (content.shows.map { "show:${it.id}" } + content.clips.map { "clip:${it.id}" } + (0..5).map { "say:$it" } + "sprint:work").forEach(store::finish)
+        show(); tap("Where you are"); tap("See the activities"); assertTrue(has("You've done what's here to do alone.")); assertFalse(has("Take the short check"))
+        store.update { it.withPhase(1) }; content.run { pointing.map { it.key } + routines.map { it.key } + boards.map { it.key } + structuredInput.map { "si:${it.id}" } + watch.map { "watch:${it.video}" } + books.map { "book:${it.id}" } + phonemes.map { "phonemes:${it.id}" } + strips.map { "strip:${it.id}" } }.forEach(store::finish)
+        store.finish(YesNo.KEY); store.finish(Refresh.KEY); store.finish(Sayable.PAGE); waitForIdle(); tap("Level 1"); assertFalse(has("You've done what's here"))
+        store.days[store.day() - 1] = DayLog(done = setOf(YesNo.KEY, Refresh.KEY, Sayable.PAGE)); store.days[store.day() - 2] = DayLog(done = setOf(Sayable.PAGE)); waitForIdle()
+        assertTrue(has("You've done what's here to do alone.")); assertTrue(has("Take the short check"))
+        tap("Stay here a bit longer"); assertFalse(has("Take the short check")); assertEquals(1, store.settings.effectivePhase); assertTrue(has("First words, one at a time"))
+        back(); back(); back(); tab("Today"); assertFalse(has("You're ready for Level 2"))
+    }
+
     @Test fun `PhaseScreen shows all six phases, pin and unpin, listenOnly toggle, and zero hour claims`() = runComposeUiTest {
         store.update { Settings().withSpectrum(2).withPhase(3).copy(welcomed = true) }
         show()
