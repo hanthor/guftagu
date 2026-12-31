@@ -61,7 +61,7 @@ class WebPlay internal constructor(private val store: Store, private val content
     fun moveUp(to: Int) = PhaseEngine.moveUp(store, to)
     fun snooze(to: Int) = PhaseEngine.snooze(store, to)
     /** The files that the check on leaving [level] needs. */
-    fun checks(level: Int): Array<String> = if (level <= 2) arrayOf("books") else emptyArray()
+    fun checks(level: Int): Array<String> = if (level <= 2) arrayOf("books", "sittings") else emptyArray()
     /** What is asked on leaving [level]: pictures to point at, [few] of them for a newcomer, or a recording to follow. [here] is as in [shelf]. */
     fun check(level: Int, few: Boolean, voice: Boolean, here: Array<String>?): dynamic {
         val signs = LevelCheck.signs(level, LevelCheck.tells(set))
