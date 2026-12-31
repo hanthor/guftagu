@@ -104,6 +104,8 @@ class IPhone(private val packs: Packs, private val shelf: Carrier, private val p
     override val voiceButton get() = Prompts.SETTINGS
     /** Voices are added in the phone's settings. An app may only open its own page there. */
     override fun installVoice() = openPhoneSettings()
+    override val sayFirst get() = AskPhone.sayFirst
+    override val appSettings: () -> Unit = { openPhoneSettings() }
     /** A backup may bring other reminders or other days of practice. */
     override fun remind() = plan()
     override val reminds get() = Nudge.ON_IPHONE

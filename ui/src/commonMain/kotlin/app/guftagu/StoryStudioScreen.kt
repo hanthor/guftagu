@@ -43,7 +43,7 @@ import kotlin.random.Random
         mutableStateOf(
             existing?.title
                 ?: promptIdx?.let { NurturerPrompts.PROMPTS.getOrNull(it) }?.let { p ->
-                    when (lib.profile.script) { "ur" -> p.ur; "ro" -> p.ro; else -> p.hi }.take(40)
+                    when (env.nurturerScript) { "ur" -> p.ur; "ro" -> p.ro; else -> p.hi }.take(40)
                 }
                 ?: staged?.displayName?.substringBeforeLast('.').orEmpty()
         )

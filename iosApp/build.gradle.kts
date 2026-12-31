@@ -32,7 +32,7 @@ tasks.named<Test>("jvmTest") {
     inputs.file(properties)
     systemProperty("properties", properties.path)
     // RemindersWordsTest reads the reminders page and its Urdu and Hindi.
-    val reminders = file("src/iosMain/kotlin/app/guftagu/RemindersScreen.kt")
+    val reminders = rootProject.file("ui/src/commonMain/kotlin/app/guftagu/RemindersPage.kt")
     inputs.file(reminders).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("reminders", reminders.path)
     val urdu = rootProject.file("app/src/main/assets/languages/ur/urdu.txt")

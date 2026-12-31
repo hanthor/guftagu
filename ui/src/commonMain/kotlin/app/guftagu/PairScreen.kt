@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
     val lib = env.privateLibrary
     val transport = env.peerTransport
     val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Nurturer" } else "Learner"
-    val script = if (role == "nurturer") lib.profile.script else if (env.settings.hindiFirst) "hi" else "ur"
+    val script = if (role == "nurturer") env.nurturerScript else if (env.settings.hindiFirst) "hi" else "ur"
     var scanTab by rememberSaveable { mutableStateOf(startScan) }
     var manualUri by rememberSaveable { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }

@@ -20,6 +20,8 @@ internal class FakePhone(override val reminds: Set<Nudge> = Nudge.entries.toSet(
     override fun lookUp(word: String) = null
     override var voiceHelp = super.voiceHelp; override var voiceButton = super.voiceButton
     override fun installVoice() {}
+    override var appSettings: (() -> Unit)? = null
+    override var sayFirst: SayFirst? = null
     override fun remind() { reminded++ }
     override var canLinkCloudBackup = false
     var cloudName by mutableStateOf<String?>(null)
