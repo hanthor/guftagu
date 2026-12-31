@@ -232,6 +232,10 @@ class Content(read: (String) -> String) {
     var boards = Board.readAll(tryTaught("places.txt")); private set
     /** Takes in places.txt later. The web version fetches it only once someone opens them. */
     fun boards(text: String) { boards = Board.readAll(text) }
+    /** What the games with a hidden half are made of. */
+    var halves = Halves(tryTaught("halves.txt"), boards); private set
+    /** Takes in halves.txt later, and places.txt with it. The web version fetches them only once someone opens the games. */
+    fun halves(places: String, text: String) { if (boards.isEmpty()) boards(places); halves = Halves(text, boards) }
     /** Phase 1B-2A structured input sets ("Listen and point"). */
     var structuredInput = StructuredInputSet.readAll(tryTaught("structured_input.txt")); private set
     /** Takes in structured_input.txt later. The web version fetches it only once someone opens Listen and point. */

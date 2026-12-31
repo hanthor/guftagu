@@ -182,6 +182,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     RolePlay.KIND -> env.content.rolePlays.find { it.id == arg }?.let { RolePlayScreen(env, it) } ?: RolePlaysScreen(env, go)
                     Swaps.PAGE -> SwapsScreen(env, go)
                     Swaps.ONE -> arg.split(':').let { a -> env.content.rolePlays.find { it.id == a[0] }?.let { r -> if (a.size == 3) SwapStepScreen(env, r, a[1].toInt(), EventStep.entries[a[2].toInt()], go) else SwapScreen(env, r, go) } } ?: SwapsScreen(env, go)
+                    Films.PAGE -> arg.split(':').let { a -> Films.find(a[0])?.let { f -> a.getOrNull(1)?.toIntOrNull().let { n -> if (n == null) FilmScreen(env, f, go) else if (n in f.scenes.indices) FilmSceneScreen(env, f, n, go) else FilmWholeScreen(env, f, go) } } } ?: FilmsScreen(env, go)
                     "interviews" -> InterviewsListScreen(env, go)
                     "interview" -> env.content.interviews.find { it.id == arg }?.let { if (it.stepped) EventScreen(env, it, go) else InterviewScreen(env, it, go) } ?: InterviewsListScreen(env, go)
                     Events.PAGE -> EventsScreen(env, go)

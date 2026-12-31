@@ -4802,6 +4802,23 @@ Not quite. This is how it is: | ایسا نہیں۔ اصل میں یوں ہے: |
 You understood %d of %d | %d سمجھ میں آئے، کل %d | %d समझ में आए, कुल %d
 Say this aloud. They answer, and you tap what they said. | یہ بلند آواز سے کہیے۔ وہ جواب دیں، اور جو کہیں، وہ دبائیے۔ | यह ज़ोर से कहिए। वे जवाब दें, और जो कहें, वह दबाइए।
 Tell them how it is. | انھیں بتائیے کہ اصل میں کیا ہے۔ | उन्हें बताइए कि असल में क्या है।
+
+# P1-18: arranging, drawing and finding the differences, each with a hidden half
+What goes where | کون سی چیز کہاں | कौन-सी चीज़ कहाँ
+Say where four things go, in a room, a market or a town | بتائیے کہ کمرے، بازار یا شہر میں چار چیزیں کہاں جائیں گی | बताइए कि कमरे, बाज़ार या शहर में चार चीज़ें कहाँ जाएँगी
+Draw what you hear | جو سنیں، وہ بنائیے | जो सुनें, वह बनाइए
+One describes a drawing. The other draws it, and then puts it right | ایک تصویر کے بارے میں بتائے، دوسرا اسے بنائے اور پھر ٹھیک کرے | एक तस्वीर के बारे में बताए, दूसरा उसे बनाए और फिर ठीक करे
+Find the three differences | تین فرق ڈھونڈیے | तीन फ़र्क़ ढूँढिए
+Two pictures that are nearly the same: find out by talking what differs | دو تصویریں جو تقریباً ایک جیسی ہیں: باتوں سے پتا کیجیے کہ فرق کہاں ہے | दो तस्वीरें जो लगभग एक जैसी हैं: बातों से पता कीजिए कि फ़र्क़ कहाँ है
+Draw it here or on paper. Then let your partner see it, and change what they tell you to. | یہاں یا کاغذ پر بنائیے۔ پھر ساتھی کو دکھائیے، اور جو وہ کہیں، وہ بدلیے۔ | यहाँ या काग़ज़ पर बनाइए। फिर साथी को दिखाइए, और जो वे कहें, वह बदलिए।
+This is your picture. Your partner's is different in three places. Tap those places. | یہ آپ کی تصویر ہے۔ ساتھی کی تصویر تین جگہوں پر الگ ہے۔ وہ جگہیں چھوئیے۔ | यह आपकी तस्वीर है। साथी की तस्वीर तीन जगहों पर अलग है। वे जगहें छुइए।
+Your picture | آپ کی تصویر | आपकी तस्वीर
+Your partner's picture | ساتھی کی تصویر | साथी की तस्वीर
+The drawing | اصل تصویر | असल तस्वीर
+Your drawing | آپ کی بنائی ہوئی تصویر | आपकी बनाई हुई तस्वीर
+Your partner's drawing so far | ساتھی نے اب تک یہ بنایا ہے | साथी ने अब तक यह बनाया है
+Tell them what to change. | انھیں بتائیے کہ کیا بدلنا ہے۔ | उन्हें बताइए कि क्या बदलना है।
+Tap what you got right. | جو صحیح بنا ہو، اسے چھوئیے۔ | जो सही बना हो, उसे छुइए।
 It will be removed from this browser. | یہ اس براؤزر سے ہٹ جائے گی۔ | यह इस ब्राउज़र से हट जाएगी।
 The talk stays in this browser only, with the names you give the stories. | یہ بات چیت اور کہانیوں کے جو نام آپ رکھیں، صرف اسی براؤزر میں رہتے ہیں۔ | यह बातचीत और कहानियों के जो नाम आप रखें, सिर्फ़ इसी ब्राउज़र में रहते हैं।
 Delete it and the talks about it | اسے اور اس پر ہوئی بات چیت کو ہٹائیں | इसे और इस पर हुई बातचीत को हटाएँ
@@ -4821,3 +4838,41 @@ Enough for now | ابھی اتنا کافی ہے | अभी इतना का
 Go on with the review | دہرائی جاری رکھیے | दोहराई जारी रखिए
 Still to come: %d. They will be the first ones next time. | ابھی باقی: %d۔ اگلی بار یہی پہلے آئیں گی۔ | अभी बाक़ी: %d। अगली बार यही पहले आएँगी।
 Hear these once more | انھیں ایک بار اور سنیے | इन्हें एक बार और सुनिए
+
+# Films and serials, scene by scene with a helper.
+Watch a film together | ساتھ مل کر فلم دیکھیے | साथ मिलकर फ़िल्म देखिए
+Films and serials, one scene at a time | فلمیں اور ڈرامے، ایک وقت میں ایک منظر | फ़िल्में और सीरियल, एक बार में एक सीन
+Sit down with your guide, someone who speaks the language, and choose a film or a serial. Take one scene of a few minutes at a time, and go through it four times. | اپنے رہنما کے ساتھ بیٹھیے، یعنی زبان بولنے والے کسی شخص کے ساتھ، اور کوئی فلم یا ڈراما چنیے۔ ایک وقت میں چند منٹ کا ایک منظر لیجیے، اور اسے چار بار دیکھیے۔ | अपने रहनुमा के साथ बैठिए, यानी ज़बान बोलने वाले किसी शख़्स के साथ, और कोई फ़िल्म या सीरियल चुनिए। एक बार में कुछ मिनट का एक सीन लीजिए, और उसे चार बार देखिए।
+Watch with the sound off | آواز بند کر کے دیکھیے | आवाज़ बंद करके देखिए
+Tell your guide everything you can see: who is there, where they are, what they do. Ask for the words you're missing. | جو کچھ نظر آئے، اپنے رہنما کو بتائیے: کون ہے، کہاں ہے، کیا کر رہا ہے۔ جو لفظ نہ آئے، پوچھیے۔ | जो कुछ नज़र आए, अपने रहनुमा को बताइए: कौन है, कहाँ है, क्या कर रहा है। जो लफ़्ज़ न आए, पूछिए।
+Now with the sound | اب آواز کے ساتھ | अब आवाज़ के साथ
+Watch it again, without subtitles. Say what you understood before you ask. | پھر سے دیکھیے، نیچے لکھے ترجمے کے بغیر۔ پوچھنے سے پہلے بتائیے کہ آپ کیا سمجھے۔ | फिर से देखिए, नीचे लिखे अनुवाद के बिना। पूछने से पहले बताइए कि आप क्या समझे।
+Go back, a little at a time. Your guide says each hard part slowly, or in easier words. | تھوڑا تھوڑا کر کے پیچھے جائیے۔ رہنما ہر مشکل حصہ آہستہ یا آسان لفظوں میں کہے۔ | थोड़ा-थोड़ा करके पीछे जाइए। रहनुमा हर मुश्किल हिस्सा धीरे या आसान लफ़्ज़ों में कहे।
+Ask why | وجہ پوچھیے | वजह पूछिए
+Now ask about what nobody says in the film: customs, feelings, jokes. | اب وہ پوچھیے جو فلم میں کوئی نہیں کہتا: رواج، احساس، مذاق۔ | अब वह पूछिए जो फ़िल्म में कोई नहीं कहता: रिवाज, एहसास, मज़ाक़।
+One or two scenes are plenty for a sitting. Stop the film whenever there's something to say. | ایک نشست میں ایک دو منظر کافی ہیں۔ جب کچھ کہنا ہو، فلم روک لیجیے۔ | एक बैठक में एक-दो सीन काफ़ी हैं। जब कुछ कहना हो, फ़िल्म रोक लीजिए।
+In Hindi | ہندی میں | हिन्दी में
+In Urdu | اردو میں | उर्दू में
+Film | فلم | फ़िल्म
+Short film | مختصر فلم | छोटी फ़िल्म
+Serial | ڈراما | सीरियल
+Episodes: %d | قسطیں: %d | क़िस्तें: %d
+Episodes in the first season: %d | پہلے سیزن کی قسطیں: %d | पहले सीज़न की क़िस्तें: %d
+Directed by %s | ہدایت کار: %s | निर्देशन: %s
+Before you choose it | چننے سے پہلے | चुनने से पहले
+Where to watch | کہاں دیکھیں | कहाँ देखें
+Free to watch | دیکھنا مفت ہے | देखना मुफ़्त है
+With a subscription | سبسکرپشن کے ساتھ | सब्सक्रिप्शन के साथ
+In a free app | ایک مفت ایپ میں | एक मुफ़्त ऐप में
+See who has it where you are | دیکھیے آپ کے ملک میں کس کے پاس ہے | देखिए आपके देश में किसके पास है
+It opens outside Guftagu, and it isn't ours. We last checked on %s. What you can watch depends on your country. | یہ گفتگو سے باہر کھلتا ہے، اور ہمارا نہیں ہے۔ ہم نے آخری بار %s کو دیکھا تھا۔ آپ کیا دیکھ سکتے ہیں، یہ آپ کے ملک پر ہے۔ | यह गुफ़्तगू से बाहर खुलता है, और हमारा नहीं है। हमने आख़िरी बार %s को देखा था। आप क्या देख सकते हैं, यह आपके देश पर है।
+Scene by scene | ایک ایک منظر | एक-एक सीन
+Find each scene together. The names of later scenes stay hidden, so as not to give the story away. | ہر منظر مل کر ڈھونڈیے۔ آگے کے مناظر کے نام چھپے رہتے ہیں، تاکہ کہانی پہلے سے نہ کھلے۔ | हर सीन मिलकर ढूँढिए। आगे के सीन के नाम छिपे रहते हैं, ताकि कहानी पहले से न खुले।
+Scene %d | منظر %d | सीन %d
+When you've seen it all | جب پوری دیکھ لیں | जब पूरी देख लें
+Tell the whole story, and talk about it | پوری کہانی سنائیے، اور اس پر بات کیجیے | पूरी कहानी सुनाइए, और उस पर बात कीजिए
+Finished with this scene | یہ منظر ہو گیا | यह सीन हो गया
+About this scene | اس منظر کے بارے میں | इस सीन के बारे में
+Tell your guide the whole story, from beginning to end, as if they hadn't seen it. | اپنے رہنما کو شروع سے آخر تک پوری کہانی سنائیے، جیسے انھوں نے دیکھی ہی نہ ہو۔ | अपने रहनुमा को शुरू से आख़िर तक पूरी कहानी सुनाइए, जैसे उन्होंने देखी ही न हो।
+Then talk about it | پھر اس پر بات کیجیے | फिर उस पर बात कीजिए
+We wrote these questions from published accounts of each story, not while watching. If a scene is different, trust the film. | یہ سوال ہم نے ہر کہانی کے شائع شدہ خلاصوں سے لکھے ہیں، فلم دیکھتے ہوئے نہیں۔ منظر الگ ہو تو فلم کی مانیے۔ | ये सवाल हमने हर कहानी के छपे हुए सारांशों से लिखे हैं, फ़िल्म देखते हुए नहीं। सीन अलग हो तो फ़िल्म की मानिए।

@@ -185,6 +185,7 @@ val PRACTISE = listOf(
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)
+            FilmsEntry(env, open)
             BingoEntry(env, open)
             RefreshGameEntry(env, open)
             AloneEntry(env, open)
