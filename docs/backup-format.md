@@ -2,9 +2,9 @@
 
 A backup is how someone moves to another phone: they save it on one and restore it on the other. There is one format, and one piece of shared code that reads and writes it: `export()` and `restore()` in [`Store.kt`](../core/src/commonMain/kotlin/app/guftagu/Store.kt). The Android app and the [web version](../web/README.md) save and restore backups with it, and keep their own progress in the same form.
 
-The iPhone app does the same, but **saving and restoring haven't been tried on an iPhone yet**. What is left to do is under [story 1.2 of the epic](iphone-epic.md#milestone-1-share-the-code-needed-by-both-tracks).
+The iPhone app does the same and sets its reminders again after a restore, but **saving and restoring haven't been tried on an iPhone yet**. Trying it is among the checks under [A2.2 of the epic](iphone-epic.md#milestone-2-practice-without-reminders).
 
-[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM, in JavaScript and on an iPhone simulator. That isn't a test of moving between two apps. `SharedTest` checks a real one from version 1.4.
+[`backup-1.11.json`](../core/src/commonTest/data/backup-1.11.json) is a complete example. `BackupTest` checks the shared code against it on the JVM and in JavaScript. [`BackupMoveTest`](../core/src/phoneTest/kotlin/app/guftagu/BackupMoveTest.kt) moves it from Android to iPhone and back on the JVM, through the shared code and files, not through either app's buttons. Both can run on an iPhone simulator too, but the iPhone CI job is turned off for now. `SharedTest` checks a real one from version 1.4.
 
 ## Version 1
 
