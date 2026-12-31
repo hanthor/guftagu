@@ -6,12 +6,12 @@
 | --- | ---: | ---: | ---: |
 | [Every phase](everywhere.md) | 11 | 5 | 0 |
 | [Phase 1](phase-1.md) | 7 | 12 | 8 |
-| [Phase 2](phase-2.md) | 5 | 8 | 1 |
+| [Phase 2](phase-2.md) | 6 | 7 | 1 |
 | [Phase 3](phase-3.md) | 3 | 11 | 4 |
 | [Phase 4](phase-4.md) | 1 | 8 | 4 |
 | [Phase 5](phase-5.md) | 2 | 7 | 2 |
 | [Phase 6](phase-6.md) | 2 | 4 | 1 |
-| **All** | **31** | **55** | **20** |
+| **All** | **32** | **54** | **20** |
 
 ## What can start now
 
@@ -30,7 +30,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 ### Writing and drawing
 
-1. [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) (2 wait for it)
 1. [P3-07 Hear one form a lot, then use it a lot](phase-3.md#p3-07--hear-one-form-a-lot-then-use-it-a-lot) (2 wait for it)
 1. [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) (1 waits for it)
 1. [P4-11 Sorry, please, would you mind](phase-4.md#p4-11--sorry-please-would-you-mind) (1 waits for it)
@@ -38,6 +37,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 1. [P1-11 Being polite from the first day](phase-1.md#p1-11--being-polite-from-the-first-day)
 1. [P1-19 Everyday situations in pictures](phase-1.md#p1-19--everyday-situations-in-pictures)
 1. [P1-20 Busy pictures to talk about](phase-1.md#p1-20--busy-pictures-to-talk-about)
+1. [P3-06 A place we both know](phase-3.md#p3-06--a-place-we-both-know)
 
 ### Speakers, reviewers and learners
 
@@ -54,7 +54,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 
 | Entry | What | Have | Needed |
 | --- | --- | ---: | ---: |
-| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 408 | 250 |
+| [P1-01](phase-1.md#p1-01--pictures-worth-pointing-at) | art | 409 | 250 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing packs | 34 | 12 |
 | [P1-04](phase-1.md#p1-04--twelve-packs-to-the-first-few-hundred-words) | pointing items | 363 | 360 |
 | [P1-08](phase-1.md#p1-08--who-is-doing-it-and-to-whom) | si sets | 5 | 10 |
@@ -65,6 +65,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 40 | 120 |
 | [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
+| [P2-10](phase-2.md#p2-10--role-plays-with-a-helper) | role plays | 12 | 10 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
 | [P3-02](phase-3.md#p3-02--how-a-day-goes) | routine guides | 2 | 40 |
@@ -106,7 +107,6 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P2-05 A short look back](phase-2.md#p2-05--a-short-look-back) | partial | code | Three stories are kept every three months; helper sessions end with a list of words only. |
 | [P2-07 Hear the story first, then see it](phase-2.md#p2-07--hear-the-story-first-then-see-it) | partial | code | Strips can be put in order by ear; longer stories can't, and nothing moves from present to past. |
 | [P2-08 Easy stories with a voice](phase-2.md#p2-08--easy-stories-with-a-voice) | partial | people | Eight fables at this level; few recordings by people. |
-| [P2-10 Role-plays with a helper](phase-2.md#p2-10--role-plays-with-a-helper) | partial | content | Dialogues are written out and spoken by the phone; nothing is open enough for two people. |
 | [P2-11 Sounds and grammar that give trouble](phase-2.md#p2-11--sounds-and-grammar-that-give-trouble) | partial | code | Misses are counted in each game but don't choose what comes next. |
 | [P2-13 The helper's story too](phase-2.md#p2-13--the-helpers-story-too) | partial | code | A helper can record a story, without drawings, and nothing asks the learner to tell it back. |
 | [P2-14 How listeners listen](phase-2.md#p2-14--how-listeners-listen) | partial | people | Small words from phone calls are there; nothing to watch. |
