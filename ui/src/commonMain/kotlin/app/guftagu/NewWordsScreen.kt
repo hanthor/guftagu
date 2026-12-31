@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -143,11 +144,14 @@ private val DOT = 30.dp
     LaunchedEffect(taps) { if (word != null && chosen == null) play(word.number) }
     DisposableEffect(Unit) { onDispose { p.stop() } }
     CountTime(s, taps, 90)
+    // Each question, and the end, from the top: the last answer may have been far down.
+    val top = rememberLazyListState()
+    LaunchedEffect(taps) { top.scrollToItem(0) }
 
     Page("New words from a picture story", env, hunt.done.toFloat() / (hunt.done + hunt.left), bottom = {
         if (word == null) Primary("Finish") { p.stop(); words.forEach { s.finish(NewWords.key(it.id)) }; env.back() }
         else Primary("Next", enabled = chosen != null) { p.stop(); taps = "$taps\n${chosen!!}".trim() }
-    }) {
+    }, at = top) {
         if (word == null) {
             Text(tr("You found %d of %d by ear", hunt.found.size, words.size), style = MaterialTheme.typography.headlineSmall)
             Quiet("Here they are in the order they came up. Tap a picture to hear its word again.")
@@ -160,6 +164,7 @@ private val DOT = 30.dp
             val right = hunt.right(word); val clip = clips.getValue(word.number)
             Text(tr(if (hunt.byPage) "Listen. Which picture is it from?" else "Listen. Which number is it?"), style = MaterialTheme.typography.titleLarge)
             key(taps) { PlayBar(env, clip, label = "Play again") }
+            chosen?.let { Quiet(if (it == right) "Yes, that's the one." else "It was the marked one. Listen once more.") }
             fun choose(c: String) { if (chosen == null) { chosen = c; if (c != right) play(word.number) } }
             // The numbers would give it away, so they wait for the answer.
             if (hunt.byPage) hunt.pages.chunked(2).forEachIndexed { row, two -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -175,7 +180,6 @@ private val DOT = 30.dp
                     FilterChip(chosen == "$n" || chosen != null && "$n" == right, { choose("$n") }, { Text("$n") }, Modifier.semantics { contentDescription = label })
                 } }
             }
-            chosen?.let { Quiet(if (it == right) "Yes, that's the one." else "It was the marked one. Listen once more.") }
         }
     }
     if (sure) AlertDialog({ sure = false }, title = { Text(tr("Delete these recordings")) }, text = { Text(tr("They will be removed from this phone.")) },

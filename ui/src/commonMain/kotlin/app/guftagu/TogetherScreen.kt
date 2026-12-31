@@ -242,7 +242,7 @@ internal fun Line.read(script: String) = when (script) { "ur" -> ur; "hi" -> hi;
             Text(tr("The picture comes from an old tale. See how it goes."), style = MaterialTheme.typography.bodyLarge)
             Entry(t.title, if (set.showUr) t.ur else null, tr(t.sub), "story:$tale" in s.finished, Pic(env, "story:$tale")) { open("story:$tale") }
             StoryCredit(env, t.credit!!)
-        } ?: Quiet("The app remembers which words you knew, and brings the others back.")
+        } ?: run { if (tale.isEmpty()) Quiet("The app remembers which words you knew, and brings the others back.") }
     }; return }
 
     val total = now.done + now.left

@@ -302,6 +302,8 @@ class StripAndRecapScreensTest {
         override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { last = clip.id }
     }
 
+    // With the mouse, as the taps are: a touch goes to wherever the mouse was last.
+    @OptIn(ExperimentalTestApi::class)
     @Test fun newWordsAreNumberedRecordedAndFoundAgain() {
         val lib = RecapMemoryLibrary()
         val env = makeEnv(lib = lib, recorder = RecapRecorder(), clips = Heard())
@@ -309,7 +311,7 @@ class StripAndRecapScreensTest {
         show(env) { if (set.isEmpty()) TogetherScreen(env) { set = it.substringAfter(':') } else NewWordsScreen(env, set) }
         tap("Some words"); tap("Make up a story from pictures"); tap("Start")
         // One on the picture and one that isn't in it, then one on the next page.
-        ui.onNodeWithTag(Together.story(Together.nextTale(emptyMap())).pages[0]).performScrollTo().performTouchInput { click(center) }
+        ui.onNodeWithTag(Together.story(Together.nextTale(emptyMap())).pages[0]).performScrollTo().performMouseInput { click(center) }
         tap("Add a word you can't point at"); tap("आगे")
         tap("Add a word you can't point at"); tap("Add a word you can't point at"); tap("Take away new word 4")
         while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) tap("आगे")
