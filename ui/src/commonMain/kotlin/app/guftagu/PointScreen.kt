@@ -89,7 +89,7 @@ import kotlin.random.Random
 }
 
 /** Pictures that say their names when tapped. The words are shown only when asked for. */
-@Composable private fun PictureWords(env: Env, items: List<PointItem>) {
+@Composable internal fun PictureWords(env: Env, items: List<PointItem>) {
     var shown by rememberSaveable { mutableStateOf(false) }
     val lines = remember(items) { items.map { it.name() } }
     val playing = env.speaker.playing

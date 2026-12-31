@@ -12,15 +12,27 @@ data class TogetherStep(val id: String, val part: Doing, val helper: Line, val l
 
 /**
  * A session for a learner and a helper who share one phone, as set out in docs/practise-with-someone.md. The helper taps whether the learner knew each step;
- * one they didn't comes back once, at the end, in other words. Nothing is kept about the helper.
+ * one they didn't comes back once, at the end, in other words. A word to say has its three tries at once instead, see [Tries]. Nothing is kept about the helper.
  * The helper may know no English, and the learner none of the language: all the helper needs is in Hindi and Urdu, and a learner who knows nothing yet meets each word before it is asked for.
  */
-data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "") {
+data class Together(private val queue: List<TogetherStep>, val knew: List<Line> = emptyList(), val notYet: List<Line> = emptyList(), val done: Int = 0, val tale: String = "", val tries: Tries = Tries()) {
     /** What to do now, or null when the session is over. */
     val step get() = queue.firstOrNull()
     val left get() = queue.size
     /** The pictures still to come, each once. */
     val pages get() = queue.flatMap { it.pages }.distinct()
+    /** What the helper reads and the learner is told now, which changes with each try at a word. */
+    val helper get() = step?.let { tries.helper(it.said) ?: it.helper }
+    val learner get() = step?.let { tries.learner ?: it.learner }
+    /** Whether the helper is to say how a try at a word sounded. */
+    val trying get() = step?.part == Doing.NAME && !tries.over
+
+    /** The helper heard a try at the word to be named. */
+    fun tried(r: Rung) = if (trying) copy(tries = tries.tried(r)) else this
+    /** Goes on from a word that has had its tries. */
+    fun said() = if (step?.part == Doing.NAME && tries.over) tap(tries.best > Rung.NOT_YET) else this
+    /** One tap as text: a [Rung.mark], '1' for what was known or is done with, '0' for what was not. */
+    fun take(c: Char) = Rung.entries.find { it.mark == c }?.let(::tried) ?: if (tries.over) said() else tap(c == '1')
 
     fun tap(known: Boolean): Together {
         val s = step ?: return this
@@ -28,12 +40,13 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
         if (!s.part.checked) return copy(queue = queue.drop(1), done = done + 1)
         // Only the first try says whether the word is known.
         val again = s.word in notYet
-        return copy(queue = queue.drop(1) + if (!known && !again) listOf(s.again ?: s) else emptyList(),
-            knew = if (known && !again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1)
+        return copy(tries = Tries(), queue = queue.drop(1) + if (!known && !again && s.part != Doing.NAME) listOf(s.again ?: s) else emptyList(),
+            // One they pointed at and then couldn't say is still to be practised.
+            knew = if (!known) knew - s.word else if (!again && s.word !in knew) knew + s.word else knew, notYet = if (!known && !again) notYet + s.word else notYet, done = done + 1)
     }
 
     companion object {
-        private const val POINTS = 5; private const val DOES = 4; private const val NAMES = 3
+        private const val POINTS = 5; private const val DOES = 4; internal const val NAMES = 3
 
         /** Drawings that show one plain thing, and its name. */
         val THINGS = listOf(
@@ -123,7 +136,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
 
         /** Those of [THINGS] that speakers use the plural for, as pointing.txt has it. */
         private val MANY = setOf("friends", "rice")
-        private fun item(id: String) = PointItem(id, THINGS.first { it.first == id }.second, id in MANY)
+        internal fun item(id: String) = PointItem(id, THINGS.first { it.first == id }.second, id in MANY)
         /** Which wording each of [ids] gets, and the one for when it comes back. No two in a row are alike.
          * There are four, and a word has two of them in one session and the other two in the next: [turn] goes up by one each time. */
         private fun ways(ids: List<String>, all: List<String>, turn: Int): List<Pair<Int, Int>> = ids.fold(emptyList()) { l, id ->
@@ -307,18 +320,26 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
 
         /** The session about what was [chosen]: pictures to point at, things to do, some of the same pictures to name, and a busy picture with two questions about it.
          * Someone who knows [none] of the language meets four pictures first, is asked only about those, and ends with a greeting.
+         * [say] are the things to name, which they know from an earlier session: see [Sayable.things]. What is new today is only listened to.
          * [seed] also turns the wording: with a [seed] one higher, every sentence about a picture or a thing to do is another one.
          * When [listenOnly] is true, speaking steps (NAME, TALK) are left out. */
-        fun plan(chosen: List<String>, seed: Int, none: Boolean = false, listenOnly: Boolean = false): Together {
+        fun plan(chosen: List<String>, seed: Int, none: Boolean = false, listenOnly: Boolean = false, say: List<String> = emptyList()): Together {
             val luck = Random(seed); val things = chosen.take(POINTS).filter { id -> THINGS.any { it.first == id } }; val does = chosen.drop(POINTS).map { id -> COMMANDS.first { it.first == id } }
             if (none) { val four = things.take(4)
                 val input = four.map { meet(it, seed) } + points(four.shuffled(luck), seed, luck, four) + commands(does.take(3), seed)
-                val output = if (listenOnly) emptyList() else names(four.shuffled(luck).take(NAMES), seed) + HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }
-                return Together(input + output) }
+                val output = if (listenOnly) emptyList() else HELLOS.map { (q, answer) -> hello(q.first, q.second, answer) }
+                return Together(input + output).saying(if (listenOnly) emptyList() else say, seed) }
             val input = points(things, seed, luck) + commands(does, seed)
-            val output = if (listenOnly) emptyList() else names(things.shuffled(luck).take(NAMES), seed) + Busy.taste(Busy.PICTURES.random(luck), luck)
-            return Together(input + output)
+            val output = if (listenOnly) emptyList() else Busy.taste(Busy.PICTURES.random(luck), luck)
+            return Together(input + output).saying(if (listenOnly) emptyList() else say, seed)
         }
+    }
+
+    /** The same session with [ids] to name, before the talking at the end and in place of any it had. Those that aren't in [THINGS] are left out. */
+    fun saying(ids: List<String>, seed: Int): Together {
+        val names = names(ids.distinct().filter { id -> THINGS.any { it.first == id } }.take(NAMES), seed); val rest = queue.filter { it.part != Doing.NAME }
+        val at = rest.indexOfFirst { it.part == Doing.TALK }.let { if (it < 0) rest.size else it }
+        return copy(queue = rest.take(at) + names + rest.drop(at))
     }
 
     /** Tells [store] what the learner knew, for [Lexicon]. A person beside them saw it, so it counts for more than a guess from a recording. */
