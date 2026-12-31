@@ -63,6 +63,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-19](phase-1.md#p1-19--everyday-situations-in-pictures) | strip situations | 12 | 57 |
 | [P1-20](phase-1.md#p1-20--busy-pictures-to-talk-about) | scenes | 8 | 16 |
 | [P1-25](phase-1.md#p1-25--can-must-want-because-if) | si items | 40 | 120 |
+| [P2-01](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | wordless stories | 20 | 20 |
 | [P2-09](phase-2.md#p2-09--how-things-are-done) | make routines | 8 | 8 |
 | [P2-12](phase-2.md#p2-12--my-story-in-drawings) | life prompts | 12 | 12 |
 | [P3-01](phase-3.md#p3-01--stories-known-the-world-over) | bridge stories | 8 | 20 |
@@ -101,7 +102,7 @@ Each list is in order: first what the most other pieces wait for, then the earli
 | [P1-25 Can, must, want, because, if](phase-1.md#p1-25--can-must-want-because-if) | partial | content | Conditions and negation have eight items each; the rest have none for Phase 1. |
 | [P1-26 Acting it out](phase-1.md#p1-26--acting-it-out) | missing | code | All of it. |
 | [P1-27 A plan for each meeting](phase-1.md#p1-27--a-plan-for-each-meeting) | missing | code | Helper sessions are a random mix, the same shape on the first day and the fortieth. |
-| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | Six books with enough pictures, and eight single drawings; new words aren't kept with their page. |
+| [P2-01 A story made from wordless pictures](phase-2.md#p2-01--a-story-made-from-wordless-pictures) | partial | content | New words aren't kept with their page. |
 | [P2-02 The same story in the past, three times](phase-2.md#p2-02--the-same-story-in-the-past-three-times) | partial | code | One line can be recorded for one picture; there's no whole-story recording from a picture story. |
 | [P2-03 New words, numbered, to hear again](phase-2.md#p2-03--new-words-numbered-to-hear-again) | partial | code | Word recordings can be made while clarifying a recording, not from a picture story. |
 | [P2-04 Small talk to begin](phase-2.md#p2-04--small-talk-to-begin) | missing | code | All of it. |

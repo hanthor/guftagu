@@ -18,6 +18,13 @@ class CoversTest {
         assertNull(phone.image("covers/none.jpg"))
     }
 
+    @Test fun eachWordlessPictureOpens() {
+        val app = ApplicationProvider.getApplicationContext<GuftaguApp>(); val phone = AndroidPhone(app, app.packs)
+        val expected = Wordless.STORIES.flatMap { s -> s.pages.map { "${s.id}-$it.jpg" } }.toSet()
+        expected.forEach { f -> val img = phone.image("wordless/$f"); assertNotNull(f, img); assertEquals(f, 480, img!!.width) }
+        assertEquals("none left over", expected, app.assets.list("${Language.folder()}/wordless")!!.toSet())
+    }
+
     @Test fun eachStripOpens() {
         val app = ApplicationProvider.getApplicationContext<GuftaguApp>(); val phone = AndroidPhone(app, app.packs)
         val expected = Together.STRIPS.flatMap { s -> (1..4).map { "${s.id}-0$it.jpg" } }.toSet()
