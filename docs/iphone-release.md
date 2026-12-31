@@ -8,6 +8,8 @@ The app opens the same practice screens as Android and keeps its progress on the
 
 **Builds aren't for learners yet,** because of what is missing and because downloading, the video player, edge swipe, file pickers, share sheet, microphone, sound and locked-phone playback haven't been tried on an iPhone. For now a build is for trying those, and for checking that sending one works.
 
+**The `iphone` CI job is off** for now, because it takes about as long as its time limit. So no completed CI run has built the Swift background-refresh code in `PhoneApp.swift`, or run the app's UI tests with it. Before a build goes to learners, build the app in Xcode and try the reminders. The `testflight` job below needs the `iphone` job, so it won't run until that is on again.
+
 ## What Apple checks after the upload
 
 Apple refuses an app that uses [certain APIs](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api) without giving a reason. The reasons are in `iosApp/iosApp/PrivacyInfo.xcprivacy`, for file details, the time since the phone started, and free space. It also lists the data that the optional votes and YouTube's player collect. **Update that file** when our code or a library starts to use another API on the list, or when the app starts to collect other data.
