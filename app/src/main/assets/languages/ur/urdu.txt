@@ -2443,6 +2443,13 @@ I'm helping someone learn | میں کسی کو سیکھنے میں مدد کر �
 Personal recordings | ذاتی ریکارڈنگیں | निजी रिकॉर्डिंग
 Kept privately on this phone only. | یہ صرف اسی فون پر محفوظ رہتی ہیں۔ | यह केवल इसी फ़ोन पर निजी रखी जाती है।
 Import a recording | ریکارڈنگ شامل کریں | रिकॉर्डिंग लाएँ
+Recordings and stories | ریکارڈنگیں اور کہانیاں | रिकॉर्डिंग और कहानियाँ
+Record someone you know, or bring in what you have | کسی جاننے والے کو ریکارڈ کیجیے، یا جو پاس ہے وہ لے آئیے | किसी जानने वाले को रिकॉर्ड कीजिए, या जो पास है वह ले आइए
+Record or bring in a story | کہانی ریکارڈ کیجیے یا لے آئیے | कहानी रिकॉर्ड कीजिए या ले आइए
+Speak into the microphone, or choose a sound file | مائیک میں بولیے، یا آواز کی فائل چنیے | माइक में बोलिए, या आवाज़ की फ़ाइल चुनिए
+From phone to phone | ایک فون سے دوسرے فون تک | एक फ़ोन से दूसरे फ़ोन तक
+In the Android app, someone who speaks the language can pair their phone with yours and send you stories. This page can't do that yet. | اینڈرائڈ ایپ میں زبان بولنے والا کوئی شخص اپنا فون آپ کے فون سے جوڑ کر آپ کو کہانیاں بھیج سکتا ہے۔ اس صفحے پر یہ ابھی نہیں ہو سکتا۔ | एंड्रॉइड ऐप में भाषा बोलने वाला कोई व्यक्ति अपना फ़ोन आपके फ़ोन से जोड़कर आपको कहानियाँ भेज सकता है। इस पन्ने पर यह अभी नहीं हो सकता।
+Yours, and only here | آپ کی، اور صرف یہیں | आपकी, और सिर्फ़ यहीं
 Two phones | دو فون | दो फ़ोन
 Pair with a nurturer | مددگار سے جوڑیں | मददगार से जोड़ें
 Words in this story | اس کہانی کے لفظ | इस कहानी के शब्द
