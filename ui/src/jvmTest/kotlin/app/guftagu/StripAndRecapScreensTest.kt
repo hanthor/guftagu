@@ -112,6 +112,7 @@ private class RecapTransport(private val targetLib: RecapMemoryLibrary) : PeerTr
                     script = meta.script,
                     segments = emptyList(),
                     sent = true,
+                    newWord = NewWords.sent(meta.sessionId, meta.stepId, meta.panelPath),
                 ),
             )
         }
@@ -139,6 +140,7 @@ class StripAndRecapScreensTest {
         lib: PrivateLibrary = NoPrivateLibrary,
         transport: PeerTransport = NoPeerTransport,
         recorder: StoryAudioRecorder = NoStoryAudioRecorder,
+        clips: Playing = NoClips,
     ): Env {
         val phone = object : Phone {
             override val canPair = true
@@ -152,7 +154,7 @@ class StripAndRecapScreensTest {
             override fun installVoice() {}
             override fun remind() {}
         }
-        return Env(content, store, Mute, Deaf, NoTape, NoClips, NoDownloads, packs, NoPost, phone, dictionary, { it() }, {}, lib, transport, NoStoryTranscriber, recorder)
+        return Env(content, store, Mute, Deaf, NoTape, clips, NoDownloads, packs, NoPost, phone, dictionary, { it() }, {}, lib, transport, NoStoryTranscriber, recorder)
     }
 
     private fun show(env: Env, body: @Composable () -> Unit) = ui.setContent {
@@ -278,5 +280,77 @@ class StripAndRecapScreensTest {
         ui.waitForIdle()
         ui.onNodeWithText("Session recap from your nurturer").assertIsDisplayed()
         ui.onNodeWithText("Saved to Personal recordings").assertIsDisplayed()
+    }
+
+    /** Goes through every word on [NewWordsScreen], always right, and gives the pages in the order they were asked. */
+    private fun findAll(env: Env, set: String): List<Int> {
+        val words = NewWords.of(env.privateLibrary.stories, set).map { it.newWord!! }; val pages = NewWords.pages(words.first().mark.page)
+        val asked = mutableListOf<Int>()
+        repeat(words.size) {
+            // The right page isn't known from the screen, so each is tried by the clip that is playing.
+            val n = (env.clips as Heard).last.substringAfterLast('_').toInt(); asked += n
+            tap("Picture ${pages.indexOf(words.first { it.number == n }.mark.page) + 1}")
+            ui.onNodeWithText("Yes, that's the one.").performScrollTo().assertIsDisplayed()
+            tap("Next")
+        }
+        return asked
+    }
+
+    /** Remembers what was played last. */
+    private class Heard : Playing by NoClips {
+        var last = ""
+        override fun play(clip: Clip, from: Float, to: Float, slow: Boolean, onEnd: () -> Unit) { last = clip.id }
+    }
+
+    @Test fun newWordsAreNumberedRecordedAndFoundAgain() {
+        val lib = RecapMemoryLibrary()
+        val env = makeEnv(lib = lib, recorder = RecapRecorder(), clips = Heard())
+        var set by mutableStateOf("")
+        show(env) { if (set.isEmpty()) TogetherScreen(env) { set = it.substringAfter(':') } else NewWordsScreen(env, set) }
+        tap("Some words"); tap("Make up a story from pictures"); tap("Start")
+        // One on the picture and one that isn't in it, then one on the next page.
+        ui.onNodeWithTag(Together.story(Together.nextTale(emptyMap())).pages[0]).performScrollTo().performTouchInput { click(center) }
+        tap("Add a word you can't point at"); tap("आगे")
+        tap("Add a word you can't point at"); tap("Add a word you can't point at"); tap("Take away new word 4")
+        while (ui.onAllNodesWithText("Well done, both of you.").fetchSemanticsNodes().isEmpty()) tap("आगे")
+        repeat(3) { i ->
+            tap("रिकॉर्ड कीजिए")
+            ui.onAllNodesWithText("Record session recap").assertCountEquals(0)
+            tap("रिकॉर्डिंग रोकिए"); assertEquals(i + 1, lib.stories.size)
+        }
+        val pages = Together.story(Together.nextTale(emptyMap())).pages
+        assertEquals(listOf(pages[0], pages[0], pages[1]), lib.stories.map { it.newWord!!.mark.page })
+        assertTrue(lib.stories[0].newWord!!.mark.spotted); assertFalse(lib.stories[1].newWord!!.mark.spotted)
+        tap("Hear them and find the picture")
+        assertEquals(setOf(1, 2, 3), findAll(env, set).toSet())
+        ui.onNodeWithText("You found 3 of 3 by ear").assertIsDisplayed()
+        tap("Finish")
+        assertTrue(lib.stories.all { NewWords.key(it.id) in env.store.finished })
+        assertTrue(env.store.finished.keys.none { it.startsWith("clip:") }, "a few seconds don't count as a recording heard")
+    }
+
+    @Test fun newWordsGoFromTheHelpersPhoneToTheLearners() {
+        val nurturerLib = RecapMemoryLibrary(); val learnerLib = RecapMemoryLibrary()
+        val nurturerTransport = RecapTransport(nurturerLib); val learnerTransport = RecapTransport(learnerLib)
+        nurturerTransport.peer = learnerTransport; learnerTransport.peer = nurturerTransport
+        val nurturer = makeEnv(lib = nurturerLib, transport = nurturerTransport, recorder = RecapRecorder()); val learner = makeEnv(lib = learnerLib, transport = learnerTransport)
+        nurturer.attachLiveTransport(); learner.attachLiveTransport()
+        val start = PairProtocol.ControlFrame.SessionStart("sess_words_1", "nurturer", "strip", "guest", listenOnly = true)
+        nurturer.startPairedSession(start, "nurturer"); learner.startPairedSession(start, "learner")
+        var role by mutableStateOf("learner")
+        show(nurturer) { key(role) { PairedTogetherScreen(if (role == "learner") learner else nurturer, role) {} } }
+
+        tap("Add a word you can't point at")
+        ui.runOnIdle { role = "nurturer" }; ui.waitForIdle()
+        assertEquals(listOf("strips/guest-01.jpg"), nurturer.liveSession!!.marks.map { it.page })
+        repeat(4) { tap("आगे") }
+        tap("रिकॉर्ड कीजिए"); tap("रिकॉर्डिंग रोकिए")
+        ui.onAllNodes(SemanticsMatcher("any") { true }, useUnmergedTree = true).fetchSemanticsNodes()
+            .flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty() }
+            .forEach { assertFalse(Regex("[A-Za-z]").containsMatchIn(it.text), "The helper sees Latin letters: ${it.text}") }
+        assertEquals(NewWord("sess_words_1", 1, WordMark("strips/guest-01.jpg")), learnerLib.stories.single().newWord)
+
+        ui.runOnIdle { role = "learner" }; ui.waitForIdle()
+        ui.onNodeWithText("New words from your helper").performScrollTo().assertIsDisplayed()
     }
 }

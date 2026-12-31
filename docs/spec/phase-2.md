@@ -14,7 +14,7 @@ Page by page, the learner says what is happening now, however roughly, and the t
 - Status: partial
 - Owner: content
 - Have: core/src/commonMain/kotlin/app/guftagu/Together.kt#TALES, ui/src/commonMain/kotlin/app/guftagu/TogetherScreen.kt
-- Gap: Six books with enough pictures, and eight single drawings; new words aren't kept with their page.
+- Gap: Six books with enough pictures, and eight single drawings; new words keep their page only once the helper has recorded them.
 - Audit: wordless_story_2a
 - Source: Phase 2 guide, 2A
 
@@ -38,8 +38,8 @@ When the book is finished the helper records it: in detail page by page, then fl
 - Status: partial
 - Owner: code
 - Needs: P2-01, X-05
-- Have: ui/src/commonMain/kotlin/app/guftagu/ClipScreen.kt, ui/src/commonMain/kotlin/app/guftagu/StoryStudioScreen.kt
-- Gap: Word recordings can be made while clarifying a recording, not from a picture story.
+- Have: core/src/commonMain/kotlin/app/guftagu/NewWords.kt#object NewWords, ui/src/commonMain/kotlin/app/guftagu/NewWordsScreen.kt#fun RecordNewWords, core/src/commonTest/kotlin/app/guftagu/NewWordsTest.kt, ui/src/jvmTest/kotlin/app/guftagu/StripAndRecapScreensTest.kt#newWordsAreNumberedRecordedAndFoundAgain
+- Gap: Finished word recordings are marked, but the shelf doesn't play them yet.
 - Source: Phase 2 guide, 2A, after each part
 
 ### P2-04 · Small talk to begin
