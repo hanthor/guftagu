@@ -40,7 +40,7 @@ The library gives quantity. Checked recordings give each unit its backbone. Prom
 
 At least 3 checked recordings that climb in length, 30 library recordings with 5 or more in each length band, a conversation, a story, a speaking topic and 10 phrases.
 
-[goals.md](goals.md) shows which units, and which levels, meet their goals. For what's missing by length of recording:
+`just count` counts what there is at each level and on each topic, and `just goals` shows the scorecard. [goals.md](goals.md) shows which units, and which levels, meet their goals. For what's missing by length of recording:
 
 `python3 tools/library/coverage.py <folder of packs>`
 
