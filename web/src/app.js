@@ -82,7 +82,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|yesno|do|put)$/], ['/practise/together', /^\/(together|smalltalk|partner|roles|bingo|tales|swaps|events|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +93,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|swaps|events|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -271,7 +271,7 @@ const PARTS = {
   together: [k('Together'), [['/together', k('Practise with someone'), k('Share one screen with a helper')], ['/pictures', k('Make up a story from pictures'), k('A story in pictures, and the words are yours')], ['/pictures?kind=strip', k('Everyday situations'), k('Four pictures each: what would people say?')], ['/tales', k('Tell it to your helper'), k('Your stories, your weekend, a long story in parts')], ['/sentences', k('Sentence by sentence'), k("Hear yourself with a helper, and how they'd say it")],
     ['/lists', k('Lists to draw on'), k('Events, days, places and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
-    ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')],
+    ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')], ['/swaps', k('Be me for a while'), k('Hear what you could say, then say it yourself')],
     ['/bingo', k('Number bingo'), k('Two or more people, a card each, and numbers to listen for')]]],
 }
 function part(id) {
@@ -2767,7 +2767,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/tales', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
+  else if (['/tell', '/told', '/topics', '/life', '/asking', '/week', '/askmore', '/sentences', '/tales', '/swaps', '/events', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/shelf', '/listen', '/check', '/placement'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return together()
   else if (p === '/smalltalk') return smallNotes()
   else if (p === '/meeting') return meeting()
