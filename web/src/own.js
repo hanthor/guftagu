@@ -238,5 +238,59 @@ export default function pages(kit) {
     }
     draw()
   }
-  return { tell, told, topics, life, asking, askmore, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
+  // ---- The learner's own week: which parts could be lived in the language, and small changes to try. It is kept in this browser alone, apart from their progress.
+  const ALONE = () => quiet('These notes stay on this device only, and out of every backup.')
+  const changed = c => c.idea ? h('b', {}, c.idea.todo) : h('b', { dir: 'auto' }, c.own)
+  const tried = all => list(all.map(c => h('li', {}, h('a', { class: 'card', href: `/week?n=${c.id}` }, h('span', { class: 'quiet' }, tr(c.part.label)), changed(c), c.note && h('span', { dir: 'auto' }, c.note)))))
+  async function week() {
+    const mine = location.href; let failed = false; try { await kit.load.week() } catch { failed = true }
+    if (mine !== location.href) return
+    if (failed) return page({ title: tr('Your week in the language'), back: '/practise/speaking' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), week, 'main'))
+    const q = at(), web = kit.web(); if (q.get('n')) return change(+q.get('n')); if (q.get('part')) return part(q.get('part'))
+    const all = web.weekChanges(), trying = all.filter(c => !c.kept), kept = all.filter(c => c.kept)
+    page({ title: tr('Your week in the language'), back: '/practise/speaking' },
+      h('p', {}, tr('Most of what you learn from here on comes from time with people. Open a part of your week and see what could happen in the language there.')),
+      trying.length > 0 && [h('h2', {}, tr("What you're trying")), tried(trying)],
+      web.weekParts().map(g => g.parts.length > 0 && [h('h2', {}, tr(g.heading)), list(g.parts.map(p => entry(`/week?part=${p.id}`, tr(p.label), tr(p.about), false, p.pic)))]),
+      kept.length > 0 && [h('h2', {}, tr('Part of your week now')), tried(kept)], ALONE())
+  }
+  /** One part of the week: how it is now, and a few small changes to choose from. */
+  function part(id) {
+    const web = kit.web(); if (!web.weekPart(id)) return lost()
+    // Put in order once, so that one just taken up stays where it is and none is passed over.
+    let order = web.weekIdeas(id), turn = 0, own = '', asking = false
+    // Drawn again in place after a choice, with the keyboard still where it was.
+    const redo = act => () => { const all = () => [...document.querySelectorAll('main button')], n = all().indexOf(document.activeElement); hush(); act(); draw(); all()[n]?.focus({ preventScroll: true }) }
+    const idea = i => h('section', { class: 'panel' }, h('b', {}, i.todo), quiet('You could say'), scripts(i.say), speak(i.say),
+      web.weekHas(i.id) ? quiet("You've chosen this") : h('button', { type: 'button', class: 'edge', disabled: !web.weekRoom(), onclick: redo(() => web.weekChoose(i.id)) }, tr("I'll try this")))
+    function ideas() {
+      const mine = web.weekChanges().filter(c => !c.kept && c.part.id === id), add = button(tr("I'll try my own idea"), redo(() => { if (web.weekChooseOwn(id, own)) own = '' }), 'edge'), look = () => { add.disabled = !own.trim() || !web.weekRoom() }; look()
+      return [h('h2', {}, tr('Small changes to try')), !web.weekRoom() && quiet("Three at a time is plenty. When one is part of your week, or you let it go, there's room for another."),
+        web.meetingFew(order, turn).map(idea), order.length > 3 && button(tr('Other ideas'), redo(() => { turn++ }), 'edge'),
+        h('h2', {}, tr('Or something of your own')), typed(tr("What you'd like to do in the language"), own, v => { own = v; look() }, { maxlength: 500, rows: 2 }), add,
+        mine.length > 0 && [h('h2', {}, tr("What you're trying")), tried(mine)], id === 'friends' && list([entry('/meeting', tr('Meet new people'), tr('A few ideas at a time, for where you live'))]),
+        button(tr('I live somewhere else'), redo(() => { asking = true }), 'plain')]
+    }
+    function draw() {
+      const p = web.weekPart(id), livings = web.livings()
+      page({ title: tr(p.label), back: '/week' }, h('p', { class: 'quiet' }, tr(p.about)), h('h2', {}, tr('How is it now?')),
+        h('div', { class: 'part', role: 'group', 'aria-label': tr('How is it now?') }, web.weekHows().map(w => chip(tr(w.label), w.id === p.how, redo(() => web.weekMark(id, w.id))))),
+        p.how === 'out' ? quiet("That's fine. You can change your mind whenever you like.") : !asking && livings.some(l => l.on) ? ideas()
+          : [h('h2', {}, tr('Where do you live?')), h('div', { class: 'part' }, livings.map(l => chip(tr(l.label), l.on, redo(() => { web.live(l.id); order = web.weekIdeas(id); turn = 0; asking = false })))), quiet('It only decides which ideas you see.')],
+        ALONE())
+    }
+    draw()
+  }
+  /** One change the learner has chosen: what to say, how it goes, and whether it has become part of the week. */
+  function change(id) {
+    const web = kit.web(), c = web.weekChanges().find(c => c.id === id); if (!c) return lost()
+    let note = c.note; const leave = act => () => { if (note.trim() !== c.note) web.weekNote(id, note); act?.(); go('/week') }
+    page({ title: tr(c.part.label), back: '/week', bottom: [button(tr('Save it'), leave(), 'main'), !c.kept && button(tr("It's part of my week now"), leave(() => web.weekKeep(id)), 'plain')] },
+      h('section', { class: 'panel soft' }, changed(c), h('p', { class: 'quiet' }, c.ago > 0 ? tr('%d days ago', c.ago) : tr('Today'))),
+      c.idea && [quiet('You could say'), says([c.idea.say])],
+      h('h2', {}, tr('How is it going?')), typed(tr('What was easy, what was hard, who was there'), note, v => { note = v }, { maxlength: 500 }), ALONE(),
+      button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
+  }
+
+  return { tell, told, topics, life, asking, askmore, week, ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...more(kit, { at, entry, list }), ...listening(kit), ...helper(kit, { own, at, play, entry, list, surely, written, hold, PRIVATE, talking, FAILED, NOTHING, FULL }) }
 }
