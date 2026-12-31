@@ -209,6 +209,8 @@ class PairedTogetherScreensTest {
         // Switch view to Learner phone: helper prompt MUST NOT appear
         showRole = "learner"
         ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
         ui.onNodeWithText(lStep.helper.hi).assertDoesNotExist()
         ui.onNodeWithText(lStep.learner.en).assertIsDisplayed()
 
@@ -270,6 +272,8 @@ class PairedTogetherScreensTest {
 
         // Learner sees beamed clip and promotes it to Personal recordings with 1 tap
         showRole = "learner"
+        ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         ui.onNodeWithText("Narration from your nurturer").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Save to Personal recordings").performScrollTo().performClick()
@@ -360,6 +364,8 @@ class PairedTogetherScreensTest {
 
         // Learner taps the right picture -> nurturer sees सही तस्वीर
         showRole = "learner"
+        ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         val rightIdx = step0.among.indexOf(step0.picture) + 1
         ui.onNodeWithContentDescription("Picture $rightIdx").performScrollTo().performClick()

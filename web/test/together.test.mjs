@@ -45,6 +45,7 @@ test('what was missed comes back in other words, and so does the next session', 
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/])
   const session = async () => {
     await p.goto(U + '/together'); await p.getByLabel(/Listening-only start/).check(); await p.getByRole('button', { name: 'Start' }).click()
+    await p.getByRole('button', { name: 'Next', exact: true }).click() // Past the small talk.
     const helper = p.locator('section.panel.soft'), asked = []
     for (let first = true; ; first = false) {
       await Promise.race([helper.waitFor(), p.getByRole('heading', { name: 'Session done' }).waitFor()])
