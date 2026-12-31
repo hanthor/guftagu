@@ -94,11 +94,10 @@ Things go in, on, under, beside, in front of and behind other things; the learne
 I, you, we, they; me, him, her; whose. Learnt from pictures of people doing things, not from tables.
 - Must: sets for the doer, the one it is done to, the one it is given to, and the owner.
 - Must: sentences that leave the pronoun out, as speakers do.
-- Status: partial
+- Status: built
 - Owner: content
-- Have: app/src/main/assets/languages/ur/structured_input.txt#pronoun_actions, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt
-- Gap: Doers are covered; receivers, owners and dropped pronouns are not.
-- Check: si_sets >= 10
+- Have: app/src/main/assets/languages/ur/structured_input.txt#left_out, tools/art/whom.py, core/src/commonTest/kotlin/app/guftagu/StructuredInputTest.kt#whoDoesItAndToWhomHasSetsInPhaseOne, ui/src/commonMain/kotlin/app/guftagu/StructuredInputScreen.kt
+- Check: si_sets >= 22
 - Source: Phase 1 guide, meetings 1, 6, 8 and 19
 
 ### P1-09 · Colours, sizes, numbers and money
