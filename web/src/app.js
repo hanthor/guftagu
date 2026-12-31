@@ -11,6 +11,8 @@ const root = document.getElementById('app'), reading = u => fetch(u).then(r => {
 const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v); return true } catch { return false } } }
 let web = null, words = false, view = new AbortController(), coming = new AbortController(), finder = null, install = null
 const here = () => location.pathname
+// Pairing may reach addresses that no other page may (_headers), so it is loaded as a page of its own, and so is whatever comes after it.
+const paired = to => /^\/pair\/?(\?|$)/.test(to), PAIRED = paired(here())
 const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true
 const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5) }
@@ -82,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|studio|told|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|askmore|sentences|sayings|routines|calls|acts|forms)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|point|pointed|refresh|yesno|do|put)$/], ['/practise/together', /^\/(together|alone|smalltalk|partner|roles|bingo|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -93,7 +95,7 @@ function tabs() {
 /** What goes on one side of a tablet or a laptop, with the rest of the page beside it. On a phone it stays where it stands among the rest. */
 const LOOK = ['.look', '.leaf', '.whiches', '.deeds', '.board', '.bingo', '.front', '.sketch-canvas'].map(c => ':scope > main > ' + c).join()
 /** Pages of cards, which stand side by side where there's room. */
-const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|told|topics|life|asking|askmore|sentences|tales|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
+const BROAD = /^\/(library|practise|theme)(\/|$)|^\/interview\/|^\/(all|recordings|pair|told|topics|life|asking|askmore|sentences|tales|swaps|cinema|events|known|lists|watching|silent|books|strips|stories|talks|interviews|roles|point|pointed|do|put|phonemes|si|phrases|look|shows|routines|calls|acts|forms)$/
 /** Puts a page on screen. [bottom] stays in reach of the thumb. */
 function page({ title, back = '/', progress = null, tools, bottom, heading }, ...body) {
   view.abort(); view = coming; coming = new AbortController(); document.getElementById('word')?.remove()
@@ -291,7 +293,7 @@ async function recordings() {
     card('/sketches', k('Sketch a life story'), k('Draw scenes, boxes, or a quick map while recording a personal story')),
     card('/asking', k('Ask someone about their life'), k('Questions for a call to a friend or a relative')), web.mine.tellings().length > 0 && card('/told', k('Recordings of you'), k('What you told, to hear again')),
     box,
-    h('section', { class: 'panel' }, h('h3', {}, tr('From phone to phone')), quiet("In the Android app, someone who speaks the language can pair their phone with yours and send you stories. This page can't do that yet."), out(tr('Get the Android app'), RELEASES)))
+    h('section', { class: 'panel' }, h('h3', {}, tr('From phone to phone')), quiet('Someone who speaks the language can send stories straight to your Android phone, from the app on theirs or from a computer.'), link(tr("Send stories to a learner's phone"), '/pair', 'edge'), out(tr('Get the Android app'), RELEASES)))
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
@@ -2064,6 +2066,15 @@ function askHere(st, audio) {
   const look = () => { add.disabled = !(audio.currentTime > 0) }; audio.addEventListener('timeupdate', look); look(); show()
   return [audio, add, count, from && h('a', { class: 'card', href: `/askmore?n=${from.key}` }, h('b', {}, tr('This came from another story')), h('span', { class: 'quiet', dir: 'auto' }, from.source))]
 }
+/** Pairing with a learner's phone (pair.js), for whoever helps them. */
+async function pairPage() {
+  const at = here(), signal = coming.signal, m = await import(A.pair).catch(() => null)
+  if (at !== here() || signal.aborted) return
+  if (!m) return page({ title: 'Guftagu' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), pairPage, 'main'))
+  // Whoever comes here from a link has never been asked which language they read.
+  const tongue = again => !web.settings().welcomed && h('div', { class: 'row tongues', role: 'group', 'aria-label': 'Language · भाषा · زبان' }, [['en', 'English'], ['hi', 'हिन्दी'], ['ur', 'اردو']].map(([l, name]) => chip(name, app() === l, async () => { web.reads(l === 'hi', l === 'ur', l !== 'en'); await tongues().catch(() => {}); again() }, l)))
+  m.default({ tr, quiet, page: (...a) => { const s = coming.signal; page(...a); return s }, button, chip, said, wasm: A.pairwasm, script: () => web.settings().hi || !web.settings().ur ? 'hi' : 'ur', studio: () => import(A.studio), tongue })()
+}
 async function studioPage() {
   const mine = here(), signal = coming.signal
   const studio = await import(A.studio)
@@ -2685,6 +2696,7 @@ function route() {
   else if (p === '/partner') return sitting(tr('Half the facts each'), '/', partner)
   else if (p === '/recordings') return recordings()
   else if (p === '/studio') return studioPage()
+  else if (p === '/pair') return pairPage()
   else if (p === '/sketches') return sketchesPage()
   else if (p === '/interviews') return interviewsList()
   else if (p.startsWith('/interview/')) return interviewDetail(arg)
@@ -2710,10 +2722,12 @@ function route() {
 }
 const places = new Map()   // how far down each page was, for coming back to it
 async function go(to, instead = false) {
+  if (paired(to) !== PAIRED) return location[instead ? 'replace' : 'assign'](to)
   places.set(history.state?.n ?? 0, scrollY); const n = (history.state?.n ?? 0) + (instead ? 0 : 1)
   history[instead ? 'replaceState' : 'pushState']({ n, inside: n > 0 }, '', to); await route(); scrollTo(0, 0); focus()
 }
 addEventListener('popstate', async () => { const was = drawing; await route(); scrollTo(0, places.get(history.state?.n ?? 0) || 0); if (was === '/recall') focus() })
+addEventListener('pageshow', e => { if (e.persisted && PAIRED) location.reload() })
 addEventListener('hashchange', () => { if (web && here().replace(/\/$/, '') === '/partner') partner() })
 addEventListener('click', e => {
   const a = e.target.closest?.('a[href]'); if (!a || a.target || a.hasAttribute('download') || a.origin !== location.origin || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return

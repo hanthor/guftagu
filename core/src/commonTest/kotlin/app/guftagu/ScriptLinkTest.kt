@@ -51,4 +51,19 @@ class ScriptLinkTest {
         assertTrue(bazaar.isNew)
         assertEquals(bazaar.ur, linked.first().ur, "new words should sort first")
     }
+
+    @Test fun completesAStoryThatCameInOneScript() {
+        fun story(vararg s: StoryDraftSegment) = PrivateStory("private_1_ab", "चाय", "नानी", StorySource.NURTURER, "", seconds = 5f, segments = s.toList())
+        val common = mapOf("یہ" to 0, "چائے" to 1, "بازار" to 50)
+        fun done(s: PrivateStory) = ScriptLink.complete(s, sampleDict, common, 10)
+
+        val hi = done(story(StoryDraftSegment(0f, 5f, "", "यह चाय बाज़ार", "")))
+        assertEquals("यह चाय बाज़ार", hi.segments.single().hi)
+        assertTrue("چائے" in hi.segments.single().ur); assertTrue(hi.segments.single().ro.isNotBlank()); assertEquals(5f, hi.segments.single().end)
+        assertEquals("بازار", hi.linkedWords.first().ur)
+        assertTrue("चाय" in done(story(StoryDraftSegment(0f, 5f, "چائے", "", ""))).segments.single().hi)
+
+        // Nothing written, a title that a phone sent for a short recording, or a story that a phone completed already.
+        for (s in listOf(story(StoryDraftSegment(0f, 5f, "", "", "")), story(StoryDraftSegment(0f, 5f, "", "", "Chai")), hi)) assertEquals(s, done(s))
+    }
 }
