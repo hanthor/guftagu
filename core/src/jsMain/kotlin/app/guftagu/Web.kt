@@ -288,7 +288,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     private fun weekIdea(id: String) = content.week.find { it.id == id }
     private fun weekPartOf(id: String) = WeekPart.entries.find { it.wire == id }
     private fun WeekPart.data(): dynamic = json("id" to wire, "label" to label, "about" to about, "pic" to pic, "how" to week.how[this]?.wire)
-    private fun WeekIdea.data(): dynamic = json("id" to id, "todo" to todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "say" to say.forSpeaker(set.feminine).data())
+    private fun WeekIdea.data(): dynamic = json("id" to id, "todo" to gist(todo), "say" to say.forSpeaker(set.feminine).data(), "where" to making?.where?.label, "start" to making?.start?.let(::gist))
     fun weekPart(id: String): dynamic = weekPartOf(id)?.data()
     /** The parts of the week by what the learner said of each, with those not looked at yet before those left as they are. */
     fun weekParts() = listOf(WeekHow.LIVED, WeekHow.COULD, null, WeekHow.OUT).data { h -> json("heading" to (h?.heading ?: "Not looked at yet"), "parts" to week.parts(h).data { it.data() }) }
@@ -297,6 +297,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     /** What there is to take up, or none until the learner has said where they live. */
     fun weekIdeas(part: String) = weekPartOf(part)?.let { p -> people.living?.let { week.ideas(content.week, p, it) } }.orEmpty().data { it.data() }
     fun weekRoom() = week.room
+    /** Whose week there is to be more room in, and where in it. */
+    fun roomFor() = RoomFor.entries.toList().data { json("id" to it.wire, "label" to it.label, "on" to (it == week.whose)) }
+    fun roomIn() = RoomIn.entries.toList().data { json("id" to it.wire, "label" to it.label) }
+    fun roomMake(whose: String) { week.makeRoom(RoomFor.entries.find { it.wire == whose } ?: return) }
+    /** The bigger changes for them, [at] one place or with a blank anywhere. None until they've said whose week it is and where they live. */
+    fun roomIdeas(at: String) = week.whose?.let { w -> people.living?.let { week.making(content.week, w, RoomIn.entries.find { it.wire == at }, it) } }.orEmpty().data { it.data() }
+    fun roomPass(idea: String) = week.pass(idea)
     fun weekHas(idea: String) = week.has(idea)
     fun weekChoose(idea: String) = weekIdea(idea)?.let { week.choose(it, store.day()) } == true
     fun weekChooseOwn(part: String, own: String) = weekPartOf(part)?.let { week.choose(it, own, store.day()) } == true
@@ -304,6 +311,27 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun weekNote(id: Int, text: String) = week.note(id, text)
     fun weekKeep(id: Int) = week.keep(id)
     fun weekDrop(id: Int) = week.drop(id)
+    // ---- The groups the learner belongs to, which have a place of their own in the browser as well. What to try needs groups.txt.
+    private var groups = MyGroups()
+    fun groups(saved: String?, persist: (String) -> Unit) { groups = MyGroups(saved, persist) }
+    private fun GroupIdea.data(): dynamic = json("id" to id, "todo" to todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "say" to say.forSpeaker(set.feminine).data())
+    private fun GroupKind.data(): dynamic = json("id" to id, "label" to label, "about" to about, "pic" to pic)
+    fun groupKinds() = Groups.kinds.data { it.data() }
+    fun groupKind(id: String): dynamic = Groups.kind(id)?.data()
+    /** How to find a group of this kind, or nothing until the learner has said where they live. */
+    fun groupFind(kind: String) = people.living?.let { at -> Groups.kind(kind)?.let { Groups.ways(it, at) } }.orEmpty().data { it.data() }
+    fun groupJoin(kind: String, name: String): Int = groups.join(kind, name, store.day()) ?: 0
+    fun myGroups() = groups.all.data { it.data() }
+    fun myGroup(id: Int): dynamic = groups.all.find { it.id == id }?.data()
+    private fun MyGroup.data(): dynamic = json("id" to id, "name" to name, "label" to (Groups.kind(kind)?.label ?: "Join a group"), "at" to at.wire, "step" to at.label, "about" to at.about, "done" to done.toTypedArray(),
+        "next" to Groups.next(this, set.listenOnly)?.let { json("id" to it.wire, "ask" to it.onward) }, "visits" to visits.data { v -> json("ago" to (store.day() - v.day).toInt(), "step" to v.at.label, "note" to v.note) })
+    fun groupIdeas(id: Int) = groups.all.find { it.id == id }?.let { Groups.ideas(it) }.orEmpty().data { it.data() }
+    fun groupSteps() = Joining.entries.toList().data { json("id" to it.wire, "label" to it.label) }
+    fun groupMove(id: Int, to: String) { groups.move(id, Joining.entries.find { it.wire == to } ?: return) }
+    fun groupTried(id: Int, idea: String) = groups.tried(id, idea)
+    fun groupWent(id: Int, note: String) = groups.went(id, store.day(), note)
+    fun groupUnvisit(id: Int, n: Int) = groups.unvisit(id, n)
+    fun groupLeave(id: Int) = groups.leave(id)
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)
