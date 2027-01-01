@@ -1,0 +1,573 @@
+// What a learner and a guide do together: things to point at and name, things to do, everyday situations, busy pictures, stories without words, small talk, what comes after it, and a look back at the end.
+// Lines go Urdu | Devanagari | roman | English, after an id where there is one. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# things
+chai | چائے | चाय | chaai | tea
+home | گھر | घर | ghar | a house
+rain | بارش | बारिश | baarish | rain
+food | کھانا | खाना | khaana | food
+letter | خط | ख़त | khat | a letter
+taxi | گاڑی | गाड़ी | gaari | a car
+bazaar | دکان | दुकान | dukaan | a shop
+friends | دوست | दोस्त | dost | friends
+farewell | ٹرین | ट्रेन | tren | a train
+calls | فون | फ़ोन | fon | a phone
+stories | کتاب | किताब | kitaab | a book
+world | ٹی وی | टीवी | tee-vee | a television
+poetry | پھول | फूल | phool | a flower
+leaving | دروازہ | दरवाज़ा | darwaaza | a door
+nature | کشتی | कश्ती | kashti | a boat
+tale | پہاڑ | पहाड़ | pahaar | a mountain
+health | دوا | दवा | dawa | medicine
+other | پتنگ | पतंग | patang | a kite
+words | کاپی | कॉपी | kaapi | a notebook
+water | پانی | पानी | paani | water
+milk | دودھ | दूध | doodh | milk
+bread | روٹی | रोटी | roti | bread
+rice | چاول | चावल | chaawal | rice
+fruit | پھل | फल | phal | fruit
+mango | آم | आम | aam | a mango
+apple | سیب | सेब | seb | an apple
+potato | آلو | आलू | aaloo | a potato
+onion | پیاز | प्याज़ | pyaaz | an onion
+egg | انڈا | अंडा | anda | an egg
+plate | پلیٹ | प्लेट | plet | a plate
+spoon | چمچ | चम्मच | chammach | a spoon
+pot | برتن | बर्तन | bartan | a pot
+table | میز | मेज़ | mez | a table
+chair | کرسی | कुर्सी | kursi | a chair
+bed | بستر | बिस्तर | bistar | a bed
+bag | بیگ | बैग | baig | a bag
+glasses | چشمہ | चश्मा | chashma | glasses
+pen | قلم | क़लम | qalam | a pen
+sun | سورج | सूरज | sooraj | the sun
+moon | چاند | चाँद | chaand | the moon
+bus | بس | बस | bus | a bus
+bike | سائیکل | साइकिल | saikil | a bicycle
+bird | چڑیا | चिड़िया | chidiya | a bird
+fish | مچھلی | मछली | machhli | a fish
+cat | بلی | बिल्ली | billi | a cat
+cow | گائے | गाय | gaay | a cow
+river | ندی | नदी | nadi | a river
+school | اسکول | स्कूल | school | a school
+
+# commands
+stand | اٹھنا | उठना | uthna | to stand up | اٹھیے | उठिए | uthiye | Stand up
+sit | بیٹھنا | बैठना | baithna | to sit down | بیٹھیے | बैठिए | baithiye | Sit down
+hand | ہاتھ | हाथ | haath | a hand | اپنا ہاتھ اٹھائیے | अपना हाथ उठाइए | apna haath uthaaiye | Raise your hand
+eyes | آنکھیں | आँखें | aankhen | eyes | آنکھیں بند کیجیے | आँखें बंद कीजिए | aankhen band keejiye | Close your eyes
+clap | تالی | ताली | taali | a clap | تالی بجائیے | ताली बजाइए | taali bajaaiye | Clap your hands
+door | دروازہ | दरवाज़ा | darwaaza | a door | دروازے کی طرف دیکھیے | दरवाज़े की तरफ़ देखिए | darwaaze ki taraf dekhiye | Look at the door
+head | سر | सर | sar | a head | اپنے سر پر ہاتھ رکھیے | अपने सर पर हाथ रखिए | apne sar par haath rakhiye | Put your hand on your head
+ear | کان | कान | kaan | an ear | اپنا کان پکڑیے | अपना कान पकड़िए | apna kaan pakariye | Hold your ear
+laugh | ہنسنا | हँसना | hansna | to laugh | ذرا ہنسیے | ज़रा हँसिए | zara hansiye | Laugh a little
+above | اوپر | ऊपर | oopar | up | اوپر دیکھیے | ऊपर देखिए | oopar dekhiye | Look up
+below | نیچے | नीचे | neeche | down | نیچے دیکھیے | नीचे देखिए | neeche dekhiye | Look down
+right | دائیں | दाएँ | daaen | right | دائیں ہاتھ سے اشارہ کیجیے | दाएँ हाथ से इशारा कीजिए | daaen haath se ishaara keejiye | Point with your right hand
+three | تین | तीन | teen | three | تین انگلیاں دکھائیے | तीन उँगलियाँ दिखाइए | teen ungliyaan dikhaaiye | Show three fingers
+phone | دینا | देना | dena | to give | مجھے کوئی چیز دیجیے | मुझे कोई चीज़ दीजिए | mujhe koi cheez deejiye | Give me something
+left | بائیں | बाएँ | baaen | left | بائیں طرف دیکھیے | बाएँ तरफ़ देखिए | baaen taraf dekhiye | Look to the left
+two | دو | दो | do | two | دو انگلیاں دکھائیے اور تالی بجائیے | दो उँगलियाँ दिखाइए और ताली बजाइए | do ungliyaan dikhaaiye aur taali bajaaiye | Show two fingers and clap
+five | پانچ | पाँच | paanch | five | پانچ انگلیاں دکھائیے | पाँच उँगलियाँ दिखाइए | paanch ungliyaan dikhaaiye | Show five fingers
+ten | دس | दस | das | ten | دس تک گنیے | दस तक गिनिए | das tak giniye | Count to ten
+front | سامنے | सामने | saamne | in front | سامنے دیکھیے، پیچھے مت دیکھیے | सामने देखिए, पीछे मत देखिए | saamne dekhiye, peechhe mat dekhiye | Look ahead, don't look back
+back | پیچھے | पीछे | peechhe | behind | ذرا پیچھے دیکھیے | ज़रा पीछे देखिए | zara peechhe dekhiye | Look behind you
+inside | اندر | अंदर | andar | inside | ہاتھ اندر رکھیے | हाथ अंदर रखिए | haath andar rakhiye | Put your hand inside
+outside | باہر | बाहर | baahar | outside | باہر کی طرف اشارہ کیجیے | बाहर की तरफ़ इशारा कीजिए | baahar ki taraf ishaara keejiye | Point toward the outside
+walk | چلنا | चलना | chalna | to walk | تھوڑا آگے چلیے اور رکیے | थोड़ा आगे चलिए और रुकिए | thoda aage chaliye aur rukiye | Walk forward a little and stop
+stop | رکنا | रुकना | rukna | to stop | وہیں رکیے، ہلیے مت | वहीं रुकिए, हिलिए मत | waheen rukiye, hiliye mat | Stop right there, don't move
+come | آنا | आना | aana | to come | ذرا پاس آئیے | ज़रा पास आइए | zara paas aaiye | Come a little closer
+go | جانا | जाना | jaana | to go | اٹھیے اور دروازے کے پاس جائیے | उठिए और दरवाज़े के पास जाइए | uthiye aur darwaaze ke paas jaaiye | Stand up and go near the door
+take | لینا | लेना | lena | to take | یہ چیز لیجیے | यह चीज़ लीजिए | yeh cheez leejiye | Take this
+keep | رکھنا | रखना | rakhna | to put down | اسے نیچے رکھیے | इसे नीचे रखिए | ise neeche rakhiye | Put it down
+drink | پینا | पीना | peena | to drink | پانی پینے کا اشارہ کیجیے | पानी पीने का इशारा कीजिए | paani peene ka ishaara keejiye | Pretend to drink water
+eat | کھانا | खाना | khaana | to eat | کھانا کھانے کا اشارہ کیجیے | खाना खाने का इशारा कीजिए | khaana khaane ka ishaara keejiye | Pretend to eat food
+write | لکھنا | लिखना | likhna | to write | ہوا میں اپنا نام لکھیے | हवा में अपना नाम लिखिए | hawa mein apna naam likhiye | Write your name in the air
+sleep | سونا | सोना | sona | to sleep | آنکھیں بند کر کے سونے کا اشارہ کیجیے، ہنسیے مت | आँखें बंद करके सोने का इशारा कीजिए, हँसिए मत | aankhen band karke sone ka ishaara keejiye, hansiye mat | Close your eyes and pretend to sleep, don't laugh
+
+# strips
+guest | Welcoming a guest | دروازے پر مہمان آیا ہے۔ میزبان کیا کہے گا؟ | दरवाज़े पर मेहमान आया है। घर वाला क्या कहेगा? | darwaaze par mehmaan aaya hai. mezbaan kya kahega? | A guest has arrived at the door. What would the host say?
+chai_stall | At the chai stall | چائے والے سے چائے کیسے مانگیں گے؟ | चाय वाले से चाय कैसे माँगेंगे? | chaay waale se chaay kaise maangenge? | How would you ask the chai seller for tea?
+directions | Asking the way | راستہ پوچھنے والا کیا کہے گا؟ | रास्ता पूछने वाला क्या कहेगा? | raasta poochhne waala kya kahega? | What would the person asking for directions say?
+bazaar | In the market | دکان پر دام کیسے پوچھیں گے؟ | दुकान पर दाम कैसे पूछेंगे? | dukaan par daam kaise poochhenge? | How would you ask the price at the shop?
+spill | Spilling tea | چائے گر گئی ہے۔ اب دونوں کیا کہیں گے؟ | चाय गिर गई है। अब दोनों क्या कहेंगे? | chaay gir gayi hai. ab donon kya kahenge? | The tea just spilled. What would both people say?
+borrow | Borrowing something | پڑوسی سے کچھ مانگتے وقت کیا کہیں گے؟ | पड़ोसी से कुछ माँगते समय क्या कहेंगे? | padosi se kuchh maangte waqt kya kahenge? | What would you say when borrowing something from a neighbour?
+auto | Taking an auto | آٹو والے سے کرایہ اور جگہ کیسے پوچھیں گے؟ | ऑटो वाले से किराया और जगह कैसे पूछेंगे? | auto waale se kiraaya aur jagah kaise poochhenge? | How would you ask the auto driver about the destination and fare?
+pharmacy | At the pharmacy | دوائی کی دکان پر کیا پوچھیں گے؟ | दवाई की दुकान पर क्या पूछेंगे? | dawaai ki dukaan par kya poochhenge? | What would you ask at the pharmacy?
+powercut | When the power goes out | بجلی چلی گئی ہے۔ گھر میں لوگ کیا کہیں گے؟ | बिजली चली गई है। घर में लोग क्या कहेंगे? | bijli chali gayi hai. ghar mein log kya kahenge? | The power just went out. What would people at home say?
+rain | Caught in the rain | اچانک بارش شروع ہو گئی۔ اب کیا کہیں گے؟ | अचानक बारिश शुरू हो गई। अब क्या कहेंगे? | achaanak baarish shuru ho gayi. ab kya kahenge? | It suddenly started raining. What would someone say now?
+wrong_order | The wrong order | غلط کھانا آ گیا ہے۔ نرمی سے کیسے بتائیں گے؟ | ग़लत खाना आ गया है। नरमी से कैसे बताएँगे? | ghalat khaana aa gaya hai. narmi se kaise bataayenge? | The wrong food arrived. How would you mention it politely?
+farewell | Saying goodbye | اب جانے کا وقت ہے۔ الوداع کیسے کہیں گے؟ | अब जाने का समय है। विदा कैसे लेंगे? | ab jaane ka waqt hai. alvida kaise kahenge? | It is time to leave. How would you say goodbye?
+late | Late for work | گھڑی میں نو بج گئے ہیں۔ یہ آدمی اب کیا کہے گا؟ | घड़ी में नौ बज गए हैं। यह आदमी अब क्या कहेगा? | ghadi mein nau baj gaye hain. yeh aadmi ab kya kahega? | It is nine already. What would this man say now?
+bus_seat | Giving up a seat | بس میں دادی کھڑی ہیں۔ یہ لڑکا ان سے کیا کہے گا؟ | बस में दादी खड़ी हैं। यह लड़का उनसे क्या कहेगा? | bas mein daadi khadi hain. yeh ladka un se kya kahega? | An old lady is standing on the bus. What would this young man say to her?
+wrong_number | A wrong number | فون بج رہا ہے۔ یہ عورت فون اٹھا کر کیا کہے گی؟ | फ़ोन बज रहा है। यह औरत फ़ोन उठाकर क्या कहेगी? | phone baj raha hai. yeh aurat phone utha kar kya kahegi? | The phone is ringing. What would this woman say when she picks it up?
+lost_key | Locked out | دروازہ بند ہے اور چابی نہیں مل رہی۔ یہ عورت کیا کہے گی؟ | दरवाज़ा बंद है और चाबी नहीं मिल रही। यह औरत क्या कहेगी? | darwaaza band hai aur chaabi nahin mil rahi. yeh aurat kya kahegi? | The door is locked and the key can't be found. What would this woman say?
+ticket | Buying a train ticket | یہ آدمی ٹرین سے جانا چاہتا ہے۔ ٹکٹ والے سے کیا کہے گا؟ | यह आदमी ट्रेन से जाना चाहता है। टिकट वाले से क्या कहेगा? | yeh aadmi train se jaana chaahta hai. ticket waale se kya kahega? | This man wants to go by train. What would he say to the ticket clerk?
+platform | Which platform? | اس لڑکی کو اپنی گاڑی نہیں مل رہی۔ وہ کس سے کیا پوچھے گی؟ | इस लड़की को अपनी गाड़ी नहीं मिल रही। वह किससे क्या पूछेगी? | is ladki ko apni gaadi nahin mil rahi. vo kis se kya poochhegi? | This girl can't find her train. Whom would she ask, and what?
+tailor | At the tailor's | درزی ناپ لے رہا ہے۔ گاہک اس سے کیا کہے گا؟ | दर्ज़ी नाप ले रहा है। ग्राहक उससे क्या कहेगा? | darzi naap le raha hai. gaahak us se kya kahega? | The tailor is taking measurements. What would the customer say to him?
+doctor | At the doctor's | بچے کی طبیعت ٹھیک نہیں ہے۔ ماں ڈاکٹر کو کیا بتائے گی؟ | बच्चे की तबीयत ठीक नहीं है। माँ डॉक्टर को क्या बताएगी? | bachche ki tabiyat theek nahin hai. maan doctor ko kya bataayegi? | The child isn't well. What would the mother tell the doctor?
+barber | At the barber's | یہ آدمی بال کٹوانے آیا ہے۔ وہ نائی سے کیا کہے گا؟ | यह आदमी बाल कटवाने आया है। वह नाई से क्या कहेगा? | yeh aadmi baal katwaane aaya hai. vo naai se kya kahega? | This man has come for a haircut. What would he say to the barber?
+cylinder | The gas runs out | کھانا پک رہا تھا اور آگ بجھ گئی۔ یہ عورت کیا کہے گی؟ | खाना पक रहा था और आग बुझ गई। यह औरत क्या कहेगी? | khaana pak raha tha aur aag bujh gayi. yeh aurat kya kahegi? | The food was cooking and the flame went out. What would this woman say?
+splash | Water from above | اوپر سے پانی گر گیا۔ دونوں کیا کہیں گے؟ | ऊपर से पानी गिर गया। दोनों क्या कहेंगे? | oopar se paani gir gaya. donon kya kahenge? | Water came down from above. What would they both say?
+exam | The exam | آج لڑکی کا امتحان ہے۔ ماں اس سے کیا کہے گی؟ | आज लड़की का इम्तिहान है। माँ उससे क्या कहेगी? | aaj ladki ka imtihaan hai. maan us se kya kahegi? | The girl has an exam today. What would her mother say to her?
+wedding | At a wedding | آج شادی ہے۔ مہمان دولہا اور دلہن سے کیا کہیں گے؟ | आज शादी है। मेहमान दूल्हा और दुल्हन से क्या कहेंगे? | aaj shaadi hai. mehmaan doolha aur dulhan se kya kahenge? | There is a wedding today. What would the guests say to the bride and groom?
+more_food | Have some more | دادی اور کھانا دے رہی ہیں، مگر پیٹ بھر گیا ہے۔ مہمان کیا کہے گا؟ | दादी और खाना दे रही हैं, मगर पेट भर गया है। मेहमान क्या कहेगा? | daadi aur khaana de rahi hain, magar pet bhar gaya hai. mehmaan kya kahega? | The grandmother is serving more, but the guest is full. What would the guest say?
+birthday | A birthday surprise | آج کسی کی سالگرہ ہے۔ سب مل کر کیا کہیں گے؟ | आज किसी की सालगिरह है। सब मिलकर क्या कहेंगे? | aaj kisi ki saalgirah hai. sab mil kar kya kahenge? | It's somebody's birthday today. What would everyone say together?
+new_baby | A new baby | ایک بچی پیدا ہوئی ہے۔ لوگ اس کی ماں سے کیا کہیں گے؟ | एक बच्ची पैदा हुई है। लोग उसकी माँ से क्या कहेंगे? | ek bachchi paida hui hai. log us ki maan se kya kahenge? | A baby girl has been born. What would people say to her mother?
+sick_friend | Visiting a sick friend | دوست بیمار ہے۔ یہ لڑکا اس سے مل کر کیا کہے گا؟ | दोस्त बीमार है। यह लड़का उससे मिलकर क्या कहेगा? | dost beemaar hai. yeh ladka us se mil kar kya kahega? | His friend is ill. What would this boy say when he sees him?
+shoes | The wrong slippers | یہ آدمی کسی اور کی چپلیں پہن کر جا رہا ہے۔ لوگ کیا کہیں گے؟ | यह आदमी किसी और की चप्पलें पहनकर जा रहा है। लोग क्या कहेंगे? | yeh aadmi kisi aur ki chappalen pehen kar ja raha hai. log kya kahenge? | This man is leaving in somebody else's slippers. What would people say?
+slip | A wet floor | لڑکی گر گئی ہے۔ پاس کھڑا آدمی کیا کہے گا؟ | लड़की गिर गई है। पास खड़ा आदमी क्या कहेगा? | ladki gir gayi hai. paas khada aadmi kya kahega? | The girl has fallen. What would the man beside her say?
+heavy_bag | A heavy load | بوڑھی عورت کا سامان بھاری ہے۔ یہ لڑکا کیا کہے گا؟ | बूढ़ी औरत का सामान भारी है। यह लड़का क्या कहेगा? | boodhi aurat ka saamaan bhaari hai. yeh ladka kya kahega? | The old woman's load is heavy. What would this young man say?
+bill | Who will pay? | دونوں دوست پیسے دینا چاہتے ہیں۔ وہ ایک دوسرے سے کیا کہیں گے؟ | दोनों दोस्त पैसे देना चाहते हैं। वे एक-दूसरे से क्या कहेंगे? | donon dost paise dena chaahte hain. vo ek-doosre se kya kahenge? | Both friends want to pay. What would they say to each other?
+dog_scare | Afraid of a dog | کتا بھونک رہا ہے اور لڑکی ڈر گئی ہے۔ کتے کا مالک کیا کہے گا؟ | कुत्ता भौंक रहा है और लड़की डर गई है। कुत्ते का मालिक क्या कहेगा? | kutta bhaunk raha hai aur ladki dar gayi hai. kutte ka maalik kya kahega? | The dog is barking, and the girl is scared. What would the dog's owner say?
+noise | Too loud at night | رات ہے اور پڑوسی کے گھر سے شور آ رہا ہے۔ یہ آدمی کیا کہے گا؟ | रात है और पड़ोसी के घर से शोर आ रहा है। यह आदमी क्या कहेगा? | raat hai aur padosi ke ghar se shor aa raha hai. yeh aadmi kya kahega? | It is night, and there is noise from the neighbour's. What would this man say?
+queue | Pushing in | یہ آدمی لائن توڑ کر آگے آ گیا۔ پیچھے والی عورت کیا کہے گی؟ | यह आदमी लाइन तोड़कर आगे आ गया। पीछे वाली औरत क्या कहेगी? | yeh aadmi line tod kar aage aa gaya. peechhe waali aurat kya kahegi? | This man has pushed in at the front. What would the woman behind say?
+change | No change | اس آدمی کے پاس صرف بڑا نوٹ ہے۔ دکان والا کیا کہے گا؟ | इस आदमी के पास सिर्फ़ बड़ा नोट है। दुकान वाला क्या कहेगा? | is aadmi ke paas sirf bada note hai. dukaan waala kya kahega? | This man only has a big note. What would the shopkeeper say?
+broken_phone | The broken phone | فون گر کر ٹوٹ گیا ہے۔ یہ لڑکی کیا کہے گی؟ | फ़ोन गिरकर टूट गया है। यह लड़की क्या कहेगी? | phone gir kar toot gaya hai. yeh ladki kya kahegi? | The phone has fallen and broken. What would this girl say?
+borrow_pen | Can I borrow a pen? | لڑکے کا قلم نہیں چل رہا۔ وہ ساتھ والی لڑکی سے کیا کہے گا؟ | लड़के का क़लम नहीं चल रहा। वह साथ वाली लड़की से क्या कहेगा? | ladke ka qalam nahin chal raha. vo saath waali ladki se kya kahega? | The boy's pen won't write. What would he say to the girl beside him?
+purse | The dropped purse | اس عورت کا بٹوا گر گیا ہے۔ لڑکا کیا کہے گا؟ | इस औरत का बटुआ गिर गया है। लड़का क्या कहेगा? | is aurat ka batua gir gaya hai. ladka kya kahega? | This woman has dropped her purse. What would the boy say?
+puncture | A flat tyre | سائیکل کا پہیا خراب ہو گیا ہے۔ یہ آدمی دکان والے سے کیا کہے گا؟ | साइकिल का पहिया ख़राब हो गया है। यह आदमी दुकान वाले से क्या कहेगा? | cycle ka pahiya kharaab ho gaya hai. yeh aadmi dukaan waale se kya kahega? | The bicycle has a flat tyre. What would this man say to the repairman?
+too_spicy | Too spicy! | کھانے میں بہت مرچ ہے۔ یہ لڑکا کیا کہے گا؟ | खाने में बहुत मिर्च है। यह लड़का क्या कहेगा? | khaane mein bahut mirch hai. yeh ladka kya kahega? | The food is full of chilli. What would this young man say?
+no_salt | Something is missing | کھانے میں نمک نہیں ہے، اور ابو نے بہت پیار سے پکایا ہے۔ سب کیا کہیں گے؟ | खाने में नमक नहीं है, और अब्बू ने बहुत प्यार से पकाया है। सब क्या कहेंगे? | khaane mein namak nahin hai, aur abbu ne bahut pyaar se pakaaya hai. sab kya kahenge? | There is no salt in the food, and Dad cooked it with so much love. What would they say?
+photo | Would you take our picture? | ان لوگوں کو سب کی تصویر چاہیے۔ وہ اس آدمی سے کیا کہیں گے؟ | इन लोगों को सबकी तस्वीर चाहिए। वे इस आदमी से क्या कहेंगे? | in logon ko sab ki tasveer chaahiye. vo is aadmi se kya kahenge? | These people want a picture with everyone in it. What would they say to this man?
+introduce | Meet my friend | یہ دونوں پہلی بار مل رہی ہیں۔ وہ کیا کہیں گی؟ | ये दोनों पहली बार मिल रही हैं। वे क्या कहेंगी? | ye donon pehli baar mil rahi hain. vo kya kahengi? | These two are meeting for the first time. What would they say?
+old_friend | After many years | دو پرانے دوست برسوں بعد ملے ہیں۔ وہ کیا کہیں گے؟ | दो पुराने दोस्त बरसों बाद मिले हैं। वे क्या कहेंगे? | do puraane dost barson baad mile hain. vo kya kahenge? | Two old friends have met after many years. What would they say?
+too_hot | It's so hot | کمرے میں بہت گرمی ہے۔ یہ لوگ کیا کہیں گے؟ | कमरे में बहुत गर्मी है। ये लोग क्या कहेंगे? | kamre mein bahut garmi hai. ye log kya kahenge? | It is very hot in the room. What would these people say?
+wake_up | Time to get up | صبح ہو گئی ہے، مگر لڑکا سو رہا ہے۔ ماں کیا کہے گی؟ | सुबह हो गई है, मगर लड़का सो रहा है। माँ क्या कहेगी? | subah ho gayi hai, magar ladka so raha hai. maan kya kahegi? | It is morning, but the boy is asleep. What would his mother say?
+homework | Forgotten homework | لڑکا اپنی کاپی گھر بھول آیا ہے۔ وہ ٹیچر سے کیا کہے گا؟ | लड़का अपनी कॉपी घर भूल आया है। वह टीचर से क्या कहेगा? | ladka apni kaapi ghar bhool aaya hai. vo teacher se kya kahega? | The boy has left his notebook at home. What would he say to the teacher?
+washing | Rain on the washing | بارش آ رہی ہے اور کپڑے باہر ہیں۔ پڑوسن کیا کہے گی؟ | बारिश आ रही है और कपड़े बाहर हैं। पड़ोसन क्या कहेगी? | baarish aa rahi hai aur kapde baahar hain. padosan kya kahegi? | Rain is coming, and the washing is outside. What would the neighbour say?
+parcel | A parcel for next door | یہ پارسل اس عورت کا نہیں ہے۔ وہ کیا کہے گی؟ | यह पार्सल इस औरत का नहीं है। वह क्या कहेगी? | yeh parcel is aurat ka nahin hai. vo kya kahegi? | This parcel isn't for this woman. What would she say?
+hawker | No, thank you | اس عورت کو شال نہیں چاہیے۔ وہ بیچنے والے سے کیا کہے گی؟ | इस औरत को शॉल नहीं चाहिए। वह बेचने वाले से क्या कहेगी? | is aurat ko shawl nahin chaahiye. vo bechne waale se kya kahegi? | This woman doesn't want a shawl. What would she say to the seller?
+compliment | What a lovely kurta | سہیلی نے نیا کرتا پہنا ہے۔ یہ لڑکی کیا کہے گی؟ | सहेली ने नया कुर्ता पहना है। यह लड़की क्या कहेगी? | saheli ne naya kurta pehna hai. yeh ladki kya kahegi? | Her friend is wearing a new kurta. What would this girl say?
+quarrel | It's mine! | دونوں بچے ایک ہی کھلونا چاہتے ہیں۔ وہ کیا کہیں گے؟ | दोनों बच्चे एक ही खिलौना चाहते हैं। वे क्या कहेंगे? | donon bachche ek hi khilauna chaahte hain. vo kya kahenge? | Both children want the same toy. What would they say?
+first_day | First day at school | بچی پہلی بار اسکول آئی ہے اور رو رہی ہے۔ ماں کیا کہے گی؟ | बच्ची पहली बार स्कूल आई है और रो रही है। माँ क्या कहेगी? | bachchi pehli baar school aayi hai aur ro rahi hai. maan kya kahegi? | The little girl is at school for the first time, and she is crying. What would her mother say?
+goodnight | A bedtime story | لڑکے کو نیند نہیں آ رہی۔ وہ دادی سے کیا کہے گا؟ | लड़के को नींद नहीं आ रही। वह दादी से क्या कहेगा? | ladke ko neend nahin aa rahi. vo daadi se kya kahega? | The boy can't sleep. What would he say to his grandmother?
+bad_line | Can you hear me? | فون پر آواز صاف نہیں آ رہی۔ یہ عورت کیا کہے گی؟ | फ़ोन पर आवाज़ साफ़ नहीं आ रही। यह औरत क्या कहेगी? | phone par aawaaz saaf nahin aa rahi. yeh aurat kya kahegi? | She can't hear well on the phone. What would this woman say?
+
+// A cow stands in the road, and a dog has the baker's bread.
+# busy market
+گائے کہاں ہے؟ | गाय कहाँ है? | gaay kahaan hai? | Where is the cow?
+بلی کہاں سو رہی ہے؟ | बिल्ली कहाँ सो रही है? | billi kahaan so rahi hai? | Where is the cat sleeping?
+غبارے کہاں ہیں؟ | ग़ुब्बारे कहाँ हैं? | ghubbaare kahaan hain? | Where are the balloons?
+ٹھیلے پر کون سے پھل ہیں؟ | ठेले पर कौन-से फल हैं? | thele par kaun se phal hain? | Which fruits are on the cart?
+سر پر بوری کون لے جا رہا ہے؟ | सिर पर बोरी कौन ले जा रहा है? | sar par bori kaun le ja raha hai? | Who is carrying a sack on his head?
+دکان پر کھڑی عورت کیا کہہ رہی ہوگی؟ | दुकान पर खड़ी औरत क्या कह रही होगी? | dukaan par khari aurat kya keh rahi hogi? | What might the woman at the shop be saying?
+بس کیوں رکی ہوئی ہے؟ | बस क्यों रुकी हुई है? | bas kyon ruki hui hai? | Why has the bus stopped?
+یہ آدمی کتے کے پیچھے کیوں بھاگ رہا ہے؟ | यह आदमी कुत्ते के पीछे क्यों भाग रहा है? | yeh aadmi kutte ke peechhe kyon bhaag raha hai? | Why is this man running after the dog?
+
+// The milk boils over, and the cat has the fish.
+# busy kitchen
+بلی کہاں بیٹھی ہے؟ | बिल्ली कहाँ बैठी है? | billi kahaan baithi hai? | Where is the cat sitting?
+کتاب کہاں ہے؟ | किताब कहाँ है? | kitaab kahaan hai? | Where is the book?
+پیاز کہاں رکھے ہیں؟ | प्याज़ कहाँ रखे हैं? | pyaaz kahaan rakhe hain? | Where are the onions?
+روٹی کون بنا رہا ہے؟ | रोटी कौन बना रहा है? | roti kaun bana raha hai? | Who is making the bread?
+اسٹول پر کھڑا لڑکا کیا کرنا چاہتا ہے؟ | स्टूल पर खड़ा लड़का क्या करना चाहता है? | stool par khara larka kya karna chaahta hai? | What does the boy on the stool want to do?
+بچے نے آٹے کا کیا کیا؟ | बच्चे ने आटे का क्या किया? | bachche ne aate ka kya kiya? | What has the baby done with the flour?
+باپ کیوں رو رہا ہے؟ | बाप क्यों रो रहा है? | baap kyon ro raha hai? | Why is the father crying?
+دودھ کیوں ابل کر گر رہا ہے؟ | दूध क्यों उबलकर गिर रहा है? | doodh kyon ubal kar gir raha hai? | Why is the milk boiling over?
+
+// A boy up a tree with his ladder on the ground, and a goat with a shirt.
+# busy yard
+مرغی کہاں ہے؟ | मुर्ग़ी कहाँ है? | murghi kahaan hai? | Where is the hen?
+بالٹی کہاں ہے؟ | बाल्टी कहाँ है? | baalti kahaan hai? | Where is the bucket?
+لڑکا کہاں بیٹھا ہے؟ | लड़का कहाँ बैठा है? | larka kahaan baitha hai? | Where is the boy sitting?
+چارپائی پر کون سو رہا ہے؟ | चारपाई पर कौन सो रहा है? | chaarpaai par kaun so raha hai? | Who is asleep on the cot?
+رسی کے ساتھ لڑکی کیا کر رہی ہے؟ | रस्सी के साथ लड़की क्या कर रही है? | rassi ke saath larki kya kar rahi hai? | What is the girl doing with the rope?
+درخت پر کتنے آم ہیں؟ | पेड़ पर कितने आम हैं? | per par kitne aam hain? | How many mangoes are on the tree?
+لال ساڑی والی عورت کیوں چلا رہی ہے؟ | लाल साड़ी वाली औरत क्यों चिल्ला रही है? | laal saari waali aurat kyon chilla rahi hai? | Why is the woman in the red sari shouting?
+لڑکا نیچے کیوں نہیں آ سکتا؟ | लड़का नीचे क्यों नहीं आ सकता? | larka neeche kyon nahin aa sakta? | Why can't the boy come down?
+
+// The train is leaving without a man, and a monkey is at somebody's banana.
+# busy station
+گھڑی کہاں ہے؟ | घड़ी कहाँ है? | ghari kahaan hai? | Where is the clock?
+کتا کہاں سو رہا ہے؟ | कुत्ता कहाँ सो रहा है? | kutta kahaan so raha hai? | Where is the dog sleeping?
+بندر کہاں بیٹھا ہے؟ | बंदर कहाँ बैठा है? | bandar kahaan baitha hai? | Where is the monkey sitting?
+چائے کون بیچ رہا ہے؟ | चाय कौन बेच रहा है? | chaai kaun bech raha hai? | Who is selling tea?
+قلی کے سر پر کتنے بیگ ہیں؟ | क़ुली के सिर पर कितने बैग हैं? | quli ke sar par kitne baig hain? | How many bags are on the porter's head?
+بندر نے کیا لیا ہے؟ | बंदर ने क्या लिया है? | bandar ne kya liya hai? | What has the monkey taken?
+یہ آدمی کیوں بھاگ رہا ہے؟ | यह आदमी क्यों भाग रहा है? | yeh aadmi kyon bhaag raha hai? | Why is this man running?
+چھوٹا لڑکا کیوں رو رہا ہے؟ | छोटा लड़का क्यों रो रहा है? | chhota larka kyon ro raha hai? | Why is the little boy crying?
+
+// The dog has the cricket ball, and an ice cream is on the grass.
+# busy park
+گیند کہاں ہے؟ | गेंद कहाँ है? | gend kahaan hai? | Where is the ball?
+پتنگ کہاں ہے؟ | पतंग कहाँ है? | patang kahaan hai? | Where is the kite?
+پانی کہاں ہے؟ | पानी कहाँ है? | paani kahaan hai? | Where is the water?
+جھولے پر کون بیٹھا ہے؟ | झूले पर कौन बैठा है? | jhoole par kaun baitha hai? | Who is on the swing?
+بچے کیا کھیل رہے ہیں؟ | बच्चे क्या खेल रहे हैं? | bachche kya khel rahe hain? | What are the children playing?
+بینچ پر بیٹھے لوگ کیسے لگ رہے ہیں؟ | बेंच पर बैठे लोग कैसे लग रहे हैं? | bench par baithe log kaise lag rahe hain? | How do the people on the bench look?
+سب کتے کے پیچھے کیوں بھاگ رہے ہیں؟ | सब कुत्ते के पीछे क्यों भाग रहे हैं? | sab kutte ke peechhe kyon bhaag rahe hain? | Why is everyone running after the dog?
+ہرے کپڑوں والی چھوٹی لڑکی کیوں رو رہی ہے؟ | हरे कपड़ों वाली छोटी लड़की क्यों रो रही है? | hare kapron waali chhoti larki kyon ro rahi hai? | Why is the little girl in green crying?
+
+// All that the teacher hasn't seen.
+# busy school
+کوا کہاں ہے؟ | कौवा कहाँ है? | kawwa kahaan hai? | Where is the crow?
+بلی کہاں ہے؟ | बिल्ली कहाँ है? | billi kahaan hai? | Where is the cat?
+دروازہ کہاں ہے؟ | दरवाज़ा कहाँ है? | darwaaza kahaan hai? | Where is the door?
+کون سو رہا ہے؟ | कौन सो रहा है? | kaun so raha hai? | Who is asleep?
+ٹیچر بورڈ پر کیا بنا رہی ہیں؟ | टीचर बोर्ड पर क्या बना रही हैं? | teechar bord par kya bana rahi hain? | What is the teacher drawing on the board?
+کوے کو کون روٹی دے رہا ہے؟ | कौवे को कौन रोटी दे रहा है? | kawwe ko kaun roti de raha hai? | Who is giving the crow some bread?
+میز پر پانی کیوں ہے؟ | मेज़ पर पानी क्यों है? | mez par paani kyon hai? | Why is there water on the table?
+یہ لڑکا دیر سے کیوں آیا ہوگا؟ | यह लड़का देर से क्यों आया होगा? | yeh larka der se kyon aaya hoga? | Why might this boy have come late?
+
+// An uncle asleep in all that noise, and somebody under the table.
+# busy wedding
+دلہن کہاں ہے؟ | दुल्हन कहाँ है? | dulhan kahaan hai? | Where is the bride?
+ڈھول کہاں ہے؟ | ढोल कहाँ है? | dhol kahaan hai? | Where is the drum?
+بکری کہاں ہے؟ | बकरी कहाँ है? | bakri kahaan hai? | Where is the goat?
+تصویر کون کھینچ رہا ہے؟ | तस्वीर कौन खींच रहा है? | tasveer kaun kheench raha hai? | Who is taking a photo?
+کتنے لوگ ناچ رہے ہیں؟ | कितने लोग नाच रहे हैं? | kitne log naach rahe hain? | How many people are dancing?
+میز کے نیچے لڑکا کیا کر رہا ہے؟ | मेज़ के नीचे लड़का क्या कर रहा है? | mez ke neeche larka kya kar raha hai? | What is the boy doing under the table?
+دادی کیوں رو رہی ہیں؟ | दादी क्यों रो रही हैं? | daadi kyon ro rahi hain? | Why is the grandmother crying?
+کرسی پر بیٹھا آدمی کیوں سو گیا؟ | कुर्सी पर बैठा आदमी क्यों सो गया? | kursi par baitha aadmi kyon so gaya? | Why has the man on the chair fallen asleep?
+
+// The needle is ready, and one patient is under the bench.
+# busy clinic
+ڈاکٹر کہاں ہیں؟ | डॉक्टर कहाँ हैं? | doctor kahaan hain? | Where is the doctor?
+چھوٹا بچہ کہاں بیٹھا ہے؟ | छोटा बच्चा कहाँ बैठा है? | chhota bachcha kahaan baitha hai? | Where is the baby sitting?
+دوائیں کہاں رکھی ہیں؟ | दवाएँ कहाँ रखी हैं? | dawaaen kahaan rakhi hain? | Where are the medicines kept?
+کس کے پاؤں پر پٹی ہے؟ | किसके पाँव पर पट्टी है? | kis ke paaon par patti hai? | Whose foot has a bandage on it?
+ڈاکٹر کے ہاتھ میں کیا ہے؟ | डॉक्टर के हाथ में क्या है? | doctor ke haath mein kya hai? | What is in the doctor's hand?
+پگڑی والے بابا کو کیا تکلیف ہوگی؟ | पगड़ी वाले बाबा को क्या तकलीफ़ होगी? | pagri waale baaba ko kya takleef hogi? | What might be troubling the old man in the turban?
+لڑکا بینچ کے نیچے کیوں چھپا ہے؟ | लड़का बेंच के नीचे क्यों छिपा है? | larka bench ke neeche kyon chhupa hai? | Why is the boy hiding under the bench?
+کاغذ کیوں اڑ رہے ہیں؟ | काग़ज़ क्यों उड़ रहे हैं? | kaaghaz kyon ur rahe hain? | Why are the papers flying about?
+
+// A man in the water, a buffalo that likes it there, and a shoe on a line.
+# busy river
+بھینس کہاں ہے؟ | भैंस कहाँ है? | bhains kahaan hai? | Where is the buffalo?
+ٹوپی کہاں ہے؟ | टोपी कहाँ है? | topi kahaan hai? | Where is the hat?
+سائیکل کہاں ہے؟ | साइकिल कहाँ है? | saikil kahaan hai? | Where is the bicycle?
+بڑی کشتی میں کون کون بیٹھا ہے؟ | बड़ी कश्ती में कौन-कौन बैठा है? | bari kashti mein kaun kaun baitha hai? | Who is sitting in the big boat?
+لڑکے کو مچھلی کی جگہ کیا ملا؟ | लड़के को मछली की जगह क्या मिला? | larke ko machhli ki jagah kya mila? | What did the boy get instead of a fish?
+یہ دونوں عورتیں کیا کر رہی ہیں؟ | ये दोनों औरतें क्या कर रही हैं? | ye donon auraten kya kar rahi hain? | What are these two women doing?
+یہ آدمی پانی میں کیوں گرا ہوگا؟ | यह आदमी पानी में क्यों गिरा होगा? | yeh aadmi paani mein kyon gira hoga? | Why might this man have fallen into the water?
+بھینس باہر کیوں نہیں آنا چاہتی؟ | भैंस बाहर क्यों नहीं आना चाहती? | bhains baahar kyon nahin aana chaahti? | Why doesn't the buffalo want to come out?
+
+// A tractor in the mud, a goat on the roof, and birds at the grain.
+# busy village
+بکری کہاں کھڑی ہے؟ | बकरी कहाँ खड़ी है? | bakri kahaan khari hai? | Where is the goat standing?
+کنواں کہاں ہے؟ | कुआँ कहाँ है? | kuaan kahaan hai? | Where is the well?
+چڑیاں کہاں ہیں؟ | चिड़ियाँ कहाँ हैं? | chiriyaan kahaan hain? | Where are the birds?
+گائے کا دودھ کون نکال رہا ہے؟ | गाय का दूध कौन निकाल रहा है? | gaay ka doodh kaun nikaal raha hai? | Who is milking the cow?
+ٹریکٹر کو کتنے لوگ دھکا دے رہے ہیں؟ | ट्रैक्टर को कितने लोग धक्का दे रहे हैं? | traiktar ko kitne log dhakka de rahe hain? | How many people are pushing the tractor?
+ٹریکٹر پر بیٹھا آدمی کیا کر رہا ہے؟ | ट्रैक्टर पर बैठा आदमी क्या कर रहा है? | traiktar par baitha aadmi kya kar raha hai? | What is the man on the tractor doing?
+کنویں کے پاس لڑکی کیوں رو رہی ہے؟ | कुएँ के पास लड़की क्यों रो रही है? | kuen ke paas larki kyon ro rahi hai? | Why is the girl by the well crying?
+ٹریکٹر آگے کیوں نہیں جا رہا؟ | ट्रैक्टर आगे क्यों नहीं जा रहा? | traiktar aage kyon nahin ja raha? | Why isn't the tractor moving?
+
+// Everyone under one awning, and an umbrella for a goat.
+# busy rain
+گاڑی کہاں ہے؟ | गाड़ी कहाँ है? | gaari kahaan hai? | Where is the car?
+بلی کہاں ہے؟ | बिल्ली कहाँ है? | billi kahaan hai? | Where is the cat?
+مینڈک کہاں ہے؟ | मेंढक कहाँ है? | mendhak kahaan hai? | Where is the frog?
+پانی میں کون ناچ رہا ہے؟ | पानी में कौन नाच रहा है? | paani mein kaun naach raha hai? | Who is dancing in the water?
+لڑکی نے کاغذ سے کیا بنایا ہے؟ | लड़की ने काग़ज़ से क्या बनाया है? | larki ne kaaghaz se kya banaaya hai? | What has the girl made out of paper?
+دکان میں کیا بک رہا ہے؟ | दुकान में क्या बिक रहा है? | dukaan mein kya bik raha hai? | What is being sold in the shop?
+سفید کپڑوں والا آدمی کیوں ناراض ہے؟ | सफ़ेद कपड़ों वाला आदमी क्यों नाराज़ है? | safed kapron waala aadmi kyon naaraaz hai? | Why is the man in white clothes angry?
+بابا چھتری بکری کے اوپر کیوں پکڑے ہوئے ہیں؟ | बाबा छतरी बकरी के ऊपर क्यों पकड़े हुए हैं? | baaba chhatri bakri ke oopar kyon pakre hue hain? | Why is the old man holding the umbrella over the goat?
+
+// A waiter in the air, a fly in the soup, and a secret under the table.
+# busy cafe
+کتا کہاں ہے؟ | कुत्ता कहाँ है? | kutta kahaan hai? | Where is the dog?
+آگ کہاں جل رہی ہے؟ | आग कहाँ जल रही है? | aag kahaan jal rahi hai? | Where is the fire burning?
+ٹرک کہاں کھڑا ہے؟ | ट्रक कहाँ खड़ा है? | trak kahaan khara hai? | Where is the lorry?
+ٹرک میں کون سو رہا ہے؟ | ट्रक में कौन सो रहा है? | trak mein kaun so raha hai? | Who is asleep in the lorry?
+لڑکا چپکے سے کیا کر رہا ہے؟ | लड़का चुपके से क्या कर रहा है? | larka chupke se kya kar raha hai? | What is the boy secretly doing?
+داڑھی والے آدمی کے سوپ میں کیا ہے؟ | दाढ़ी वाले आदमी के सूप में क्या है? | daarhi waale aadmi ke soop mein kya hai? | What is in the bearded man's soup?
+ٹرے والا آدمی کیوں گر گیا؟ | ट्रे वाला आदमी क्यों गिर गया? | tre waala aadmi kyon gir gaya? | Why did the man with the tray fall?
+دکان دار لال قمیض والے سے کیوں ناراض ہے؟ | दुकानदार लाल क़मीज़ वाले से क्यों नाराज़ है? | dukaandaar laal qameez waale se kyon naaraaz hai? | Why is the owner angry with the man in the red shirt?
+
+// A lost boy, and parents who look the other way.
+# busy fair
+بڑا جھولا کہاں ہے؟ | बड़ा झूला कहाँ है? | bara jhoola kahaan hai? | Where is the big wheel?
+مٹھائی کہاں مل رہی ہے؟ | मिठाई कहाँ मिल रही है? | mithaai kahaan mil rahi hai? | Where are the sweets being sold?
+پولیس والا کہاں ہے؟ | पुलिस वाला कहाँ है? | pulis waala kahaan hai? | Where is the policeman?
+کندھوں پر کون بیٹھا ہے؟ | कंधों पर कौन बैठा है? | kandhon par kaun baitha hai? | Who is sitting on somebody's shoulders?
+ہوا میں کتنے غبارے ہیں؟ | हवा में कितने ग़ुब्बारे हैं? | hawa mein kitne ghubbaare hain? | How many balloons are in the air?
+بابا کی داڑھی میں کیا لگا ہے؟ | बाबा की दाढ़ी में क्या लगा है? | baaba ki daarhi mein kya laga hai? | What is stuck in the old man's beard?
+یہ لڑکا کیوں رو رہا ہے؟ | यह लड़का क्यों रो रहा है? | yeh larka kyon ro raha hai? | Why is this boy crying?
+غبارے والا کیوں اچھل رہا ہے؟ | ग़ुब्बारे वाला क्यों उछल रहा है? | ghubbaare waala kyon uchhal raha hai? | Why is the balloon seller jumping?
+
+// Kites, a monkey with a shirt, and a kite among the pickles.
+# busy roofs
+سورج کہاں ہے؟ | सूरज कहाँ है? | sooraj kahaan hai? | Where is the sun?
+بندر کہاں ہے؟ | बंदर कहाँ है? | bandar kahaan hai? | Where is the monkey?
+اچار کہاں رکھا ہے؟ | अचार कहाँ रखा है? | achaar kahaan rakha hai? | Where is the pickle?
+پتنگ کون کون اڑا رہا ہے؟ | पतंग कौन-कौन उड़ा रहा है? | patang kaun kaun ura raha hai? | Who is flying a kite?
+پڑوسنیں ایک دوسرے کو کیا دے رہی ہیں؟ | पड़ोसिनें एक-दूसरे को क्या दे रही हैं? | parosanen ek doosre ko kya de rahi hain? | What are the neighbours passing each other?
+کھڑکی والے آدمی نے کیا کہا ہوگا؟ | खिड़की वाले आदमी ने क्या कहा होगा? | khirki waale aadmi ne kya kaha hoga? | What might the man at the window have said?
+لال ساڑی والی عورت بندر سے کیوں ناراض ہے؟ | लाल साड़ी वाली औरत बंदर से क्यों नाराज़ है? | laal saari waali aurat bandar se kyon naaraaz hai? | Why is the woman in the red sari angry with the monkey?
+دادی کیوں چلا رہی ہیں؟ | दादी क्यों चिल्ला रही हैं? | daadi kyon chilla rahi hain? | Why is the grandmother shouting?
+
+// A sofa too big for its door, and a cat that isn't lost at all.
+# busy moving
+بلی کہاں ہے؟ | बिल्ली कहाँ है? | billi kahaan hai? | Where is the cat?
+کرسی کہاں رکھی ہے؟ | कुर्सी कहाँ रखी है? | kursi kahaan rakhi hai? | Where is the chair?
+پودا کہاں ہے؟ | पौधा कहाँ है? | paudha kahaan hai? | Where is the plant?
+چائے کون لایا ہے؟ | चाय कौन लाया है? | chaai kaun laaya hai? | Who has brought tea?
+گدے کے اوپر لڑکا کیا کر رہا ہے؟ | गद्दे के ऊपर लड़का क्या कर रहा है? | gadde ke oopar larka kya kar raha hai? | What is the boy doing above the mattress?
+ڈبے سے کیا کیا گرا ہے؟ | डिब्बे से क्या-क्या गिरा है? | dibbe se kya kya gira hai? | What has fallen out of the box?
+صوفہ اندر کیوں نہیں جا رہا؟ | सोफ़ा अंदर क्यों नहीं जा रहा? | sofa andar kyon nahin ja raha? | Why won't the sofa go in?
+چھوٹی لڑکی کیوں رو رہی ہے؟ | छोटी लड़की क्यों रो रही है? | chhoti larki kyon ro rahi hai? | Why is the little girl crying?
+
+// A barber who watches the match, and a tailor who sews himself to a shirt.
+# busy trades
+ٹی وی کہاں ہے؟ | टीवी कहाँ है? | tee-vee kahaan hai? | Where is the television?
+مرغی کہاں بیٹھی ہے؟ | मुर्ग़ी कहाँ बैठी है? | murghi kahaan baithi hai? | Where is the hen sitting?
+درزی کہاں ہے؟ | दर्ज़ी कहाँ है? | darzi kahaan hai? | Where is the tailor?
+سائیکل کون ٹھیک کر رہا ہے؟ | साइकिल कौन ठीक कर रहा है? | saikil kaun theek kar raha hai? | Who is mending the bicycle?
+موچی کے پاس کتنی چپلیں ہیں؟ | मोची के पास कितनी चप्पलें हैं? | mochi ke paas kitni chappalen hain? | How many slippers does the cobbler have?
+یہ عورت مٹی سے کیا بنا رہی ہے؟ | यह औरत मिट्टी से क्या बना रही है? | yeh aurat mitti se kya bana rahi hai? | What is this woman making out of clay?
+نائی نے بال غلط کیوں کاٹے؟ | नाई ने बाल ग़लत क्यों काटे? | naai ne baal ghalat kyon kaate? | Why did the barber cut the hair wrong?
+سیڑھی پر کھڑا آدمی کیوں ڈر رہا ہے؟ | सीढ़ी पर खड़ा आदमी क्यों डर रहा है? | seerhi par khara aadmi kyon dar raha hai? | Why is the man on the ladder frightened?
+
+// Three cups of tea set out for a father, and none arrives.
+# wordless tray
+ماں بیٹی کو کیا دے رہی ہیں؟ یہ چائے کس کے لیے ہوگی؟ | माँ बेटी को क्या दे रही हैं? यह चाय किसके लिए होगी? | maan beti ko kya de rahi hain? yeh chaai kis ke liye hogi? | What is the mother giving her daughter? Who might the tea be for?
+بینچ پر کون بیٹھا ہے؟ لڑکی کیا کر رہی ہے؟ | बेंच पर कौन बैठा है? लड़की क्या कर रही है? | bench par kaun baitha hai? larki kya kar rahi hai? | Who is sitting on the bench? What is the girl doing?
+یہ آدمی کیا کام کرتا ہے؟ اب ٹرے میں کتنی چائے ہے؟ | यह आदमी क्या काम करता है? अब ट्रे में कितनी चाय है? | yeh aadmi kya kaam karta hai? ab tre mein kitni chaai hai? | What work does this man do? How much tea is on the tray now?
+دادی کیسی لگ رہی ہیں؟ اب ٹرے میں کیا بچا ہے؟ | दादी कैसी लग रही हैं? अब ट्रे में क्या बचा है? | daadi kaisi lag rahi hain? ab tre mein kya bacha hai? | How does the grandmother look? What is left on the tray now?
+باپ کس چیز کا انتظار کر رہا ہے؟ لڑکی کیا سوچ رہی ہے؟ | बाप किस चीज़ का इंतज़ार कर रहा है? लड़की क्या सोच रही है? | baap kis cheez ka intezaar kar raha hai? larki kya soch rahi hai? | What is the father waiting for? What is the girl thinking?
+اب دونوں مل کر کیا کر رہے ہیں؟ چائے کیسے بنتی ہے؟ | अब दोनों मिलकर क्या कर रहे हैं? चाय कैसे बनती है? | ab donon mil kar kya kar rahe hain? chaai kaise banti hai? | What are the two doing together now? How is tea made?
+
+// A dog takes one slipper, and its owner finds out why.
+# wordless slipper
+یہ آدمی کہاں جا رہا ہے؟ دروازے کے باہر کیا رکھا ہے؟ | यह आदमी कहाँ जा रहा है? दरवाज़े के बाहर क्या रखा है? | yeh aadmi kahaan ja raha hai? darwaaze ke baahar kya rakha hai? | Where is this man going? What is lying outside the door?
+کتے کے منہ میں کیا ہے؟ وہ اسے کہاں لے جا رہا ہے؟ | कुत्ते के मुँह में क्या है? वह उसे कहाँ ले जा रहा है? | kutte ke munh mein kya hai? vo use kahaan le ja raha hai? | What is in the dog's mouth? Where is it taking it?
+آدمی حیران کیوں ہے؟ وہ کیا کہہ رہا ہے؟ | आदमी हैरान क्यों है? वह क्या कह रहा है? | aadmi hairaan kyon hai? vo kya keh raha hai? | Why is the man surprised? What is he saying?
+وہ کہاں دیکھ رہا ہے؟ آپ ہوتے تو کہاں ڈھونڈتے؟ | वह कहाँ देख रहा है? आप होते तो कहाँ ढूँढते? | vo kahaan dekh raha hai? aap hote to kahaan dhoondte? | Where is he looking? Where would you look?
+یہاں کون کون سو رہا ہے؟ چپل کہاں ہے؟ | यहाँ कौन-कौन सो रहा है? चप्पल कहाँ है? | yahaan kaun kaun so raha hai? chappal kahaan hai? | Who is asleep here? Where is the slipper?
+اب دوسری چپل کہاں ہے؟ آدمی نے ایسا کیوں کیا؟ | अब दूसरी चप्पल कहाँ है? आदमी ने ऐसा क्यों किया? | ab doosri chappal kahaan hai? aadmi ne aisa kyon kiya? | Where is the other slipper now? Why did the man do that?
+
+// A hole in a basket, and a goat behind it.
+# wordless mangoes
+لڑکا بازار سے کیا لے رہا ہے؟ ٹوکری کو غور سے دیکھیے، کیا دکھتا ہے؟ | लड़का बाज़ार से क्या ले रहा है? टोकरी को ध्यान से देखिए, क्या दिखता है? | larka baazaar se kya le raha hai? tokri ko ghaur se dekhiye, kya dikhta hai? | What is the boy getting at the market? Look closely at the basket: what do you see?
+ٹوکری کہاں رکھی ہے؟ نیچے کیا گر رہا ہے؟ | टोकरी कहाँ रखी है? नीचे क्या गिर रहा है? | tokri kahaan rakhi hai? neeche kya gir raha hai? | Where is the basket? What is falling down?
+لڑکے کے پیچھے کون آ رہا ہے؟ وہ کیا کھا رہی ہے؟ | लड़के के पीछे कौन आ रहा है? वह क्या खा रही है? | larke ke peechhe kaun aa raha hai? vo kya kha rahi hai? | Who is coming behind the boy? What is she eating?
+بکری اب کیسی لگ رہی ہے؟ ٹوکری میں کتنے آم بچے ہیں؟ | बकरी अब कैसी लग रही है? टोकरी में कितने आम बचे हैं? | bakri ab kaisi lag rahi hai? tokri mein kitne aam bache hain? | How does the goat look now? How many mangoes are left in the basket?
+دادی حیران کیوں ہیں؟ لڑکا کیا کہہ رہا ہوگا؟ | दादी हैरान क्यों हैं? लड़का क्या कह रहा होगा? | daadi hairaan kyon hain? larka kya keh raha hoga? | Why is the grandmother surprised? What might the boy be saying?
+دروازے پر کون کھڑا ہے؟ سب ہنس کیوں رہے ہیں؟ | दरवाज़े पर कौन खड़ा है? सब हँस क्यों रहे हैं? | darwaaze par kaun khara hai? sab hans kyon rahe hain? | Who is standing at the door? Why is everybody laughing?
+
+// A kite in a tree, and a monkey who won't give it back.
+# wordless kite
+بچے کیا کر رہے ہیں؟ آج ہوا کیسی ہوگی؟ | बच्चे क्या कर रहे हैं? आज हवा कैसी होगी? | bachche kya kar rahe hain? aaj hawa kaisi hogi? | What are the children doing? What might the wind be like today?
+پتنگ کہاں ہے؟ بچے اب کیا کریں گے؟ | पतंग कहाँ है? बच्चे अब क्या करेंगे? | patang kahaan hai? bachche ab kya karenge? | Where is the kite? What will the children do now?
+لڑکا کیا کر رہا ہے؟ کیا اس کا ہاتھ وہاں تک پہنچتا ہے؟ | लड़का क्या कर रहा है? क्या उसका हाथ वहाँ तक पहुँचता है? | larka kya kar raha hai? kya us ka haath wahaan tak pahunchta hai? | What is the boy doing? Does his hand reach that far?
+درخت پر کون بیٹھا ہے؟ اس کے ہاتھ میں کیا ہے؟ | पेड़ पर कौन बैठा है? उसके हाथ में क्या है? | per par kaun baitha hai? us ke haath mein kya hai? | Who is sitting in the tree? What is in its hand?
+لڑکی کیا دکھا رہی ہے؟ وہ کیا چاہتی ہے؟ | लड़की क्या दिखा रही है? वह क्या चाहती है? | larki kya dikha rahi hai? vo kya chaahti hai? | What is the girl holding up? What does she want?
+اب پتنگ کہاں ہے؟ بندر کیا کر رہا ہے؟ | अब पतंग कहाँ है? बंदर क्या कर रहा है? | ab patang kahaan hai? bandar kya kar raha hai? | Where is the kite now? What is the monkey doing?
+
+// One umbrella, and more and more people under it.
+# wordless umbrella
+موسم کیسا ہے؟ لڑکی کے ہاتھ میں کیا ہے؟ | मौसम कैसा है? लड़की के हाथ में क्या है? | mausam kaisa hai? larki ke haath mein kya hai? | What is the weather like? What is in the girl's hand?
+درخت کے نیچے کون کھڑا ہے؟ ان کا حال کیسا ہے؟ | पेड़ के नीचे कौन खड़ा है? उनका हाल कैसा है? | per ke neeche kaun khara hai? un ka haal kaisa hai? | Who is standing under the tree? How are they doing?
+اب چھتری کے نیچے کون کون ہے؟ وہ کیا باتیں کر رہے ہوں گے؟ | अब छतरी के नीचे कौन-कौन है? वे क्या बातें कर रहे होंगे? | ab chhatri ke neeche kaun kaun hai? vo kya baaten kar rahe honge? | Who is under the umbrella now? What might they be talking about?
+اور کون آ گیا؟ کیا سب کے لیے جگہ ہے؟ | और कौन आ गया? क्या सबके लिए जगह है? | aur kaun aa gaya? kya sab ke liye jagah hai? | Who else has come? Is there room for everyone?
+لڑکی کہاں ہے؟ وہ خوش کیوں ہے؟ | लड़की कहाँ है? वह ख़ुश क्यों है? | larki kahaan hai? vo khush kyon hai? | Where is the girl? Why is she happy?
+اب آسمان کیسا ہے؟ سب مل کر کیا کر رہے ہیں؟ | अब आसमान कैसा है? सब मिलकर क्या कर रहे हैं? | ab aasmaan kaisa hai? sab mil kar kya kar rahe hain? | What is the sky like now? What are they all doing together?
+
+// A cow sits down in the road, and nobody can move her.
+# wordless cow
+یہ کون سی جگہ ہے؟ گائے کہاں بیٹھی ہے؟ | यह कौन सी जगह है? गाय कहाँ बैठी है? | yeh kaun si jagah hai? gaai kahaan baithi hai? | What place is this? Where is the cow sitting?
+گائے کے پیچھے کیا کیا کھڑا ہے؟ وہ آگے کیوں نہیں جا رہے؟ | गाय के पीछे क्या-क्या खड़ा है? वे आगे क्यों नहीं जा रहे? | gaai ke peechhe kya kya khara hai? vo aage kyon nahin ja rahe? | What is standing behind the cow? Why don't they go on?
+ڈرائیور کیا کر رہا ہے؟ گائے کو کیسا لگ رہا ہے؟ | ड्राइवर क्या कर रहा है? गाय को कैसा लग रहा है? | draaivar kya kar raha hai? gaai ko kaisa lag raha hai? | What is the driver doing? How does the cow feel about it?
+یہ دونوں کیا کر رہے ہیں؟ کیا گائے اٹھے گی؟ | ये दोनों क्या कर रहे हैं? क्या गाय उठेगी? | ye donon kya kar rahe hain? kya gaai uthegi? | What are these two doing? Will the cow get up?
+لڑکی کیا لائی ہے؟ اب کیا ہوگا؟ | लड़की क्या लाई है? अब क्या होगा? | larki kya laai hai? ab kya hoga? | What has the girl brought? What will happen now?
+گائے کہاں جا رہی ہے؟ بس کے لوگ کیا کہہ رہے ہوں گے؟ | गाय कहाँ जा रही है? बस के लोग क्या कह रहे होंगे? | gaai kahaan ja rahi hai? bas ke log kya keh rahe honge? | Where is the cow going? What might the people on the bus be saying?
+
+// A man misses the bus, and still gets there first.
+# wordless bus
+یہ آدمی کیوں دوڑ رہا ہے؟ وہ کیا چلّا رہا ہے؟ | यह आदमी क्यों दौड़ रहा है? वह क्या चिल्ला रहा है? | yeh aadmi kyon daur raha hai? vo kya chilla raha hai? | Why is this man running? What is he shouting?
+بس کہاں ہے؟ آدمی کو کیسا لگ رہا ہے؟ | बस कहाँ है? आदमी को कैसा लग रहा है? | bas kahaan hai? aadmi ko kaisa lag raha hai? | Where is the bus? How does the man feel?
+وہ کس چیز پر بیٹھا ہے؟ موسم کیسا ہے؟ | वह किस चीज़ पर बैठा है? मौसम कैसा है? | vo kis cheez par baitha hai? mausam kaisa hai? | What is he sitting on? What is the weather like?
+یہ کون آیا؟ دونوں ایک دوسرے سے کیا کہہ رہے ہیں؟ | यह कौन आया? दोनों एक-दूसरे से क्या कह रहे हैं? | yeh kaun aaya? donon ek doosre se kya keh rahe hain? | Who has come? What are the two saying to each other?
+اب دونوں کیسے جا رہے ہیں؟ آگے کون بیٹھا ہے؟ | अब दोनों कैसे जा रहे हैं? आगे कौन बैठा है? | ab donon kaise ja rahe hain? aage kaun baitha hai? | How are the two travelling now? Who is sitting in front?
+بس کو کیا ہوا ہے؟ اب پہلے کون پہنچے گا؟ | बस को क्या हुआ है? अब पहले कौन पहुँचेगा? | bas ko kya hua hai? ab pehle kaun pahunchega? | What has happened to the bus? Who will get there first now?
+
+// A girl learns to ride, and takes her grandfather along.
+# wordless cycle
+دادا کیا لائے ہیں؟ لڑکی کو کیسا لگ رہا ہے؟ | दादा क्या लाए हैं? लड़की को कैसा लग रहा है? | daada kya laae hain? larki ko kaisa lag raha hai? | What has the grandfather brought? How does the girl feel?
+لڑکی کیا سیکھ رہی ہے؟ دادا کیا کر رہے ہیں؟ | लड़की क्या सीख रही है? दादा क्या कर रहे हैं? | larki kya seekh rahi hai? daada kya kar rahe hain? | What is the girl learning? What is the grandfather doing?
+لڑکی کیوں رو رہی ہے؟ دادا کیا کہیں گے؟ | लड़की क्यों रो रही है? दादा क्या कहेंगे? | larki kyon ro rahi hai? daada kya kahenge? | Why is the girl crying? What will the grandfather say?
+دادا کیا لگا رہے ہیں؟ چوٹ کہاں لگی ہے؟ | दादा क्या लगा रहे हैं? चोट कहाँ लगी है? | daada kya laga rahe hain? chot kahaan lagi hai? | What is the grandfather putting on? Where is she hurt?
+اب سائیکل کون پکڑ رہا ہے؟ کیا لڑکی کو معلوم ہے؟ | अब साइकिल कौन पकड़ रहा है? क्या लड़की को मालूम है? | ab saikil kaun pakar raha hai? kya larki ko maaloom hai? | Who is holding the bicycle now? Does the girl know?
+اب پیچھے کون بیٹھا ہے؟ دادا کو ڈر کیوں لگ رہا ہے؟ | अब पीछे कौन बैठा है? दादा को डर क्यों लग रहा है? | ab peechhe kaun baitha hai? daada ko dar kyon lag raha hai? | Who is sitting behind now? Why is the grandfather scared?
+
+// A ball through a window.
+# wordless cricket
+بچے کون سا کھیل کھیل رہے ہیں؟ گیند کون پھینک رہا ہے؟ | बच्चे कौन सा खेल खेल रहे हैं? गेंद कौन फेंक रहा है? | bachche kaun sa khel khel rahe hain? gend kaun phenk raha hai? | What game are the children playing? Who is throwing the ball?
+گیند کہاں گئی؟ بچے کیا کہہ رہے ہیں؟ | गेंद कहाँ गई? बच्चे क्या कह रहे हैं? | gend kahaan gai? bachche kya keh rahe hain? | Where has the ball gone? What are the children saying?
+کون چھپ رہا ہے؟ کون نہیں چھپ رہا؟ | कौन छिप रहा है? कौन नहीं छिप रहा? | kaun chhip raha hai? kaun nahin chhip raha? | Who is hiding? Who isn't hiding?
+باہر کون آیا ہے؟ اس کے ہاتھ میں کیا ہے؟ | बाहर कौन आया है? उसके हाथ में क्या है? | baahar kaun aaya hai? us ke haath mein kya hai? | Who has come out? What is in his hand?
+لڑکا کیا دے رہا ہے؟ وہ آدمی سے کیا کہہ رہا ہے؟ | लड़का क्या दे रहा है? वह आदमी से क्या कह रहा है? | larka kya de raha hai? vo aadmi se kya keh raha hai? | What is the boy offering? What is he saying to the man?
+اب بلّا کس کے ہاتھ میں ہے؟ آدمی کا غصہ کہاں گیا؟ | अब बल्ला किसके हाथ में है? आदमी का ग़ुस्सा कहाँ गया? | ab balla kis ke haath mein hai? aadmi ka ghussa kahaan gaya? | Who has the bat now? Where did the man's anger go?
+
+// A mango stone, and a lifetime.
+# wordless seed
+لڑکی کیا کھا رہی ہے؟ اس کا مزہ کیسا ہوگا؟ | लड़की क्या खा रही है? उसका मज़ा कैसा होगा? | larki kya kha rahi hai? us ka maza kaisa hoga? | What is the girl eating? What might it taste like?
+وہ مٹی میں کیا رکھ رہی ہے؟ وہ ایسا کیوں کر رہی ہے؟ | वह मिट्टी में क्या रख रही है? वह ऐसा क्यों कर रही है? | vo mitti mein kya rakh rahi hai? vo aisa kyon kar rahi hai? | What is she putting in the soil? Why is she doing that?
+لڑکی کیا ڈال رہی ہے؟ مٹی میں کچھ نظر آتا ہے؟ | लड़की क्या डाल रही है? मिट्टी में कुछ नज़र आता है? | larki kya daal rahi hai? mitti mein kuchh nazar aata hai? | What is the girl pouring? Can you see anything in the soil?
+مٹی سے کیا نکلا ہے؟ لڑکی کیا کر رہی ہے؟ | मिट्टी से क्या निकला है? लड़की क्या कर रही है? | mitti se kya nikla hai? larki kya kar rahi hai? | What has come up out of the soil? What is the girl doing?
+یہ عورت کون ہے؟ کتنے سال گزر گئے ہوں گے؟ | यह औरत कौन है? कितने साल गुज़र गए होंगे? | yeh aurat kaun hai? kitne saal guzar gae honge? | Who is this woman? How many years might have passed?
+درخت پر کیا لگا ہے؟ یہ دونوں کون ہیں؟ | पेड़ पर क्या लगा है? ये दोनों कौन हैं? | per par kya laga hai? ye donon kaun hain? | What is growing on the tree? Who are these two?
+
+// A man fishes, and catches everything else first.
+# wordless fishing
+یہ آدمی کہاں بیٹھا ہے؟ وہ کیا پکڑنا چاہتا ہے؟ | यह आदमी कहाँ बैठा है? वह क्या पकड़ना चाहता है? | yeh aadmi kahaan baitha hai? vo kya pakarna chaahta hai? | Where is this man sitting? What does he want to catch?
+پانی سے کیا نکلا؟ کیا وہ یہی چاہتا تھا؟ | पानी से क्या निकला? क्या वह यही चाहता था? | paani se kya nikla? kya vo yahi chaahta tha? | What came out of the water? Is that what he wanted?
+اب کیا نکلا ہے؟ آدمی کو غصہ کیوں آ رہا ہے؟ | अब क्या निकला है? आदमी को ग़ुस्सा क्यों आ रहा है? | ab kya nikla hai? aadmi ko ghussa kyon aa raha hai? | What has come out now? Why is the man getting angry?
+پانی میں کیا ہو سکتا ہے؟ آدمی کیا کر رہا ہے؟ | पानी में क्या हो सकता है? आदमी क्या कर रहा है? | paani mein kya ho sakta hai? aadmi kya kar raha hai? | What could be in the water? What is the man doing?
+آدمی کہاں گیا؟ آپ کو کیا نظر آ رہا ہے؟ | आदमी कहाँ गया? आपको क्या नज़र आ रहा है? | aadmi kahaan gaya? aap ko kya nazar aa raha hai? | Where did the man go? What can you see?
+اس کے سر پر کیا ہے؟ اب وہ کیا کرے گا؟ | उसके सर पर क्या है? अब वह क्या करेगा? | us ke sar par kya hai? ab vo kya karega? | What is on his head? What will he do now?
+
+// A father's first rotis.
+# wordless roti
+کھانا کون بنا رہا ہے؟ بچے کیسے لگ رہے ہیں؟ | खाना कौन बना रहा है? बच्चे कैसे लग रहे हैं? | khaana kaun bana raha hai? bachche kaise lag rahe hain? | Who is cooking? How do the children look?
+روٹی کیسی بنی ہے؟ بچے کیوں ہنس رہے ہیں؟ | रोटी कैसी बनी है? बच्चे क्यों हँस रहे हैं? | roti kaisi bani hai? bachche kyon hans rahe hain? | How did the roti turn out? Why are the children laughing?
+یہ دھواں کہاں سے آ رہا ہے؟ روٹی کو کیا ہوا؟ | यह धुआँ कहाँ से आ रहा है? रोटी को क्या हुआ? | yeh dhuaan kahaan se aa raha hai? roti ko kya hua? | Where is this smoke coming from? What happened to the roti?
+کھڑکی پر کون ہے؟ وہ کیا لے جا رہا ہے؟ | खिड़की पर कौन है? वह क्या ले जा रहा है? | khirki par kaun hai? vo kya le ja raha hai? | Who is at the window? What is it taking away?
+دروازے پر کون آیا ہے؟ وہ کیا لائی ہیں؟ | दरवाज़े पर कौन आया है? वे क्या लाई हैं? | darwaaze par kaun aaya hai? vo kya laai hain? | Who has come to the door? What has she brought?
+سب کیا کر رہے ہیں؟ باپ نے کیا سیکھا؟ | सब क्या कर रहे हैं? बाप ने क्या सीखा? | sab kya kar rahe hain? baap ne kya seekha? | What is everyone doing? What has the father learned?
+
+// The light goes out, and the evening gets better.
+# wordless lights
+گھر میں کون کون ہے؟ وہ کیا کھا رہے ہیں؟ | घर में कौन-कौन है? वे क्या खा रहे हैं? | ghar mein kaun kaun hai? vo kya kha rahe hain? | Who is at home? What are they eating?
+اچانک کیا ہوا؟ سب کیا کہہ رہے ہوں گے؟ | अचानक क्या हुआ? सब क्या कह रहे होंगे? | achaanak kya hua? sab kya keh rahe honge? | What happened all of a sudden? What might everyone be saying?
+دادی کے ہاتھ میں کیا ہے؟ بچے اب کیسے ہیں؟ | दादी के हाथ में क्या है? बच्चे अब कैसे हैं? | daadi ke haath mein kya hai? bachche ab kaise hain? | What is in the grandmother's hands? How are the children now?
+دیوار پر کیا نظر آ رہا ہے؟ دادی یہ کیسے بنا رہی ہیں؟ | दीवार पर क्या नज़र आ रहा है? दादी यह कैसे बना रही हैं? | deewaar par kya nazar aa raha hai? daadi yeh kaise bana rahi hain? | What can you see on the wall? How is the grandmother making it?
+بچوں نے کون سے جانور بنائے ہیں؟ آپ بھی کوئی بنا سکتے ہیں؟ | बच्चों ने कौन से जानवर बनाए हैं? आप भी कोई बना सकते हैं? | bachchon ne kaun se jaanwar banaae hain? aap bhi koi bana sakte hain? | Which animals have the children made? Can you make one too?
+لڑکا کیا کر رہا ہے؟ وہ ایسا کیوں کر رہا ہے؟ | लड़का क्या कर रहा है? वह ऐसा क्यों कर रहा है? | larka kya kar raha hai? vo aisa kyon kar raha hai? | What is the boy doing? Why is he doing that?
+
+// A goat eats a letter before it is read.
+# wordless letter
+گھر پر کون آیا ہے؟ وہ عورت کو کیا دے رہا ہے؟ | घर पर कौन आया है? वह औरत को क्या दे रहा है? | ghar par kaun aaya hai? vo aurat ko kya de raha hai? | Who has come to the house? What is he giving the woman?
+خط کہاں رکھا ہے؟ عورت کہاں جا رہی ہے؟ | ख़त कहाँ रखा है? औरत कहाँ जा रही है? | khat kahaan rakha hai? aurat kahaan ja rahi hai? | Where is the letter? Where is the woman going?
+بکری کیا کر رہی ہے؟ خط میں کیا لکھا ہوگا؟ | बकरी क्या कर रही है? ख़त में क्या लिखा होगा? | bakri kya kar rahi hai? khat mein kya likha hoga? | What is the goat doing? What might the letter have said?
+عورت اندر سے کیا لائی ہے؟ وہ کیا چلّا رہی ہے؟ | औरत अंदर से क्या लाई है? वह क्या चिल्ला रही है? | aurat andar se kya laai hai? vo kya chilla rahi hai? | What has the woman brought from inside? What is she shouting?
+عورت کیوں رو رہی ہے؟ دور سے کون آ رہا ہے؟ | औरत क्यों रो रही है? दूर से कौन आ रहा है? | aurat kyon ro rahi hai? door se kaun aa raha hai? | Why is the woman crying? Who is coming from far away?
+یہ دونوں کون ہیں؟ اب بتائیے، خط میں کیا لکھا تھا؟ | ये दोनों कौन हैं? अब बताइए, ख़त में क्या लिखा था? | ye donon kaun hain? ab bataaiye, khat mein kya likha tha? | Who are these two? Now say: what was in the letter?
+
+// A girl is lost at a fair.
+# wordless fair
+یہ لوگ کہاں آئے ہیں؟ یہاں کیا کیا ہے؟ | ये लोग कहाँ आए हैं? यहाँ क्या-क्या है? | ye log kahaan aae hain? yahaan kya kya hai? | Where have these people come? What is there here?
+لڑکی کیا دیکھ رہی ہے؟ اس کے ماں باپ کہاں ہیں؟ | लड़की क्या देख रही है? उसके माँ-बाप कहाँ हैं? | larki kya dekh rahi hai? us ke maan baap kahaan hain? | What is the girl looking at? Where are her parents?
+لڑکی کے آس پاس کون ہے؟ وہ کیوں رو رہی ہے؟ | लड़की के आस-पास कौन है? वह क्यों रो रही है? | larki ke aas paas kaun hai? vo kyon ro rahi hai? | Who is around the girl? Why is she crying?
+لڑکی کہاں بیٹھی ہے؟ غبارے والے نے ایسا کیوں کیا؟ | लड़की कहाँ बैठी है? ग़ुब्बारे वाले ने ऐसा क्यों किया? | larki kahaan baithi hai? ghubbaare waale ne aisa kyon kiya? | Where is the girl sitting? Why did the balloon seller do that?
+لڑکی کو کون نظر آ رہا ہے؟ ماں باپ کیا کہہ رہے ہیں؟ | लड़की को कौन नज़र आ रहा है? माँ-बाप क्या कह रहे हैं? | larki ko kaun nazar aa raha hai? maan baap kya keh rahe hain? | Who can the girl see? What are her parents saying?
+اب سب کیسے ہیں؟ لڑکی کے ہاتھ میں کیا ہے؟ | अब सब कैसे हैं? लड़की के हाथ में क्या है? | ab sab kaise hain? larki ke haath mein kya hai? | How is everyone now? What is in the girl's hand?
+
+// A woman looks everywhere for her key.
+# wordless key
+یہ عورت کہاں سے آ رہی ہوگی؟ دروازے پر کیا لگا ہے؟ | यह औरत कहाँ से आ रही होगी? दरवाज़े पर क्या लगा है? | yeh aurat kahaan se aa rahi hogi? darwaaze par kya laga hai? | Where might this woman be coming from? What is there on the door?
+وہ تھیلے میں کیا ڈھونڈ رہی ہے؟ وہ چیز کہاں ہے؟ | वह थैले में क्या ढूँढ रही है? वह चीज़ कहाँ है? | vo thaile mein kya dhoond rahi hai? vo cheez kahaan hai? | What is she looking for in the bag? Where is that thing?
+زمین پر کیا کیا گرا ہے؟ آپ کے تھیلے میں کیا کیا ہوتا ہے؟ | ज़मीन पर क्या-क्या गिरा है? आपके थैले में क्या-क्या होता है? | zameen par kya kya gira hai? aap ke thaile mein kya kya hota hai? | What has fallen on the ground? What do you keep in your bag?
+لڑکا کہاں سے اندر جا رہا ہے؟ عورت اس سے کیا کہہ رہی ہے؟ | लड़का कहाँ से अंदर जा रहा है? औरत उससे क्या कह रही है? | larka kahaan se andar ja raha hai? aurat us se kya keh rahi hai? | How is the boy getting in? What is the woman saying to him?
+لڑکا کیا دکھا رہا ہے؟ عورت کیا سوچ رہی ہے؟ | लड़का क्या दिखा रहा है? औरत क्या सोच रही है? | larka kya dikha raha hai? aurat kya soch rahi hai? | What is the boy showing her? What is the woman thinking?
+اب دونوں کیا کر رہے ہیں؟ کیا آپ کے ساتھ بھی کبھی ایسا ہوا ہے؟ | अब दोनों क्या कर रहे हैं? क्या आपके साथ भी कभी ऐसा हुआ है? | ab donon kya kar rahe hain? kya aap ke saath bhi kabhi aisa hua hai? | What are the two doing now? Has this ever happened to you?
+
+// A bird nests in a man's bicycle basket.
+# wordless nest
+یہ آدمی کہاں جا رہا ہوگا؟ سائیکل کے آگے کیا لگا ہے؟ | यह आदमी कहाँ जा रहा होगा? साइकिल के आगे क्या लगा है? | yeh aadmi kahaan ja raha hoga? saikil ke aage kya laga hai? | Where might this man be going? What is there at the front of the bicycle?
+ٹوکری میں کون بیٹھا ہے؟ اس کے نیچے کیا ہے؟ | टोकरी में कौन बैठा है? उसके नीचे क्या है? | tokri mein kaun baitha hai? us ke neeche kya hai? | Who is sitting in the basket? What is underneath?
+آج وہ پیدل کیوں جا رہا ہے؟ اسے کیسا لگ رہا ہے؟ | आज वह पैदल क्यों जा रहा है? उसे कैसा लग रहा है? | aaj vo paidal kyon ja raha hai? use kaisa lag raha hai? | Why is he going on foot today? How does he feel?
+وہ چھتری کس کے لیے پکڑے کھڑا ہے؟ یہ آدمی کیسا ہے؟ | वह छतरी किसके लिए पकड़े खड़ा है? यह आदमी कैसा है? | vo chhatri kis ke liye pakre khara hai? yeh aadmi kaisa hai? | Who is he holding the umbrella for? What kind of man is he?
+اب گھونسلے میں کون ہے؟ چڑیا کیا کر رہی ہے؟ | अब घोंसले में कौन है? चिड़िया क्या कर रही है? | ab ghonsle mein kaun hai? chiriya kya kar rahi hai? | Who is in the nest now? What is the bird doing?
+چڑیاں کہاں جا رہی ہیں؟ آدمی ان سے کیا کہہ رہا ہے؟ | चिड़ियाँ कहाँ जा रही हैं? आदमी उनसे क्या कह रहा है? | chiriyaan kahaan ja rahi hain? aadmi un se kya keh raha hai? | Where are the birds going? What is the man saying to them?
+
+// One shirt, and all that becomes of it.
+# wordless shirt
+اس کی قمیض کیسی ہے؟ وہ کہاں جا رہا ہوگا؟ | उसकी क़मीज़ कैसी है? वह कहाँ जा रहा होगा? | us ki qameez kaisi hai? vo kahaan ja raha hoga? | What is his shirt like? Where might he be going?
+قمیض کو کیا ہوا؟ وہ کس چیز میں پھنس گئی؟ | क़मीज़ को क्या हुआ? वह किस चीज़ में फँस गई? | qameez ko kya hua? vo kis cheez mein phans gai? | What happened to the shirt? What did it get caught on?
+یہ آدمی کیا کام کرتا ہے؟ وہ بڑی قمیض سے کیا بنا رہا ہے؟ | यह आदमी क्या काम करता है? वह बड़ी क़मीज़ से क्या बना रहा है? | yeh aadmi kya kaam karta hai? vo bari qameez se kya bana raha hai? | What work does this man do? What is he making from the big shirt?
+قمیض اب کون پہن رہا ہے؟ کچھ سال بعد کیا ہوا؟ | क़मीज़ अब कौन पहन रहा है? कुछ साल बाद क्या हुआ? | qameez ab kaun pehan raha hai? kuchh saal baad kya hua? | Who is wearing the shirt now? What happened a few years later?
+ماں نے قمیض سے کیا بنایا؟ اس میں کیا رکھیں گے؟ | माँ ने क़मीज़ से क्या बनाया? उसमें क्या रखेंगे? | maan ne qameez se kya banaaya? us mein kya rakhenge? | What did the mother make from the shirt? What will they keep in it?
+لڑکی کے ہاتھ میں کیا ہے؟ اس کے کپڑے کہاں سے آئے؟ | लड़की के हाथ में क्या है? उसके कपड़े कहाँ से आए? | larki ke haath mein kya hai? us ke kapre kahaan se aae? | What is in the girl's hands? Where did its clothes come from?
+
+// A noisy wedding next door.
+# wordless drum
+کیا وقت ہوا ہوگا؟ آدمی کیا کر رہا ہے؟ | क्या समय हुआ होगा? आदमी क्या कर रहा है? | kya waqt hua hoga? aadmi kya kar raha hai? | What time might it be? What is the man doing?
+آواز کہاں سے آ رہی ہے؟ آدمی کو کیسا لگ رہا ہے؟ | आवाज़ कहाँ से आ रही है? आदमी को कैसा लग रहा है? | aawaaz kahaan se aa rahi hai? aadmi ko kaisa lag raha hai? | Where is the sound coming from? How does the man feel?
+وہ کس کے دروازے پر کھڑا ہے؟ وہ کیا کہے گا؟ | वह किसके दरवाज़े पर खड़ा है? वह क्या कहेगा? | vo kis ke darwaaze par khara hai? vo kya kahega? | Whose door is he standing at? What will he say?
+اندر کیا ہو رہا ہے؟ یہ لوگ اس سے کیا کہہ رہے ہیں؟ | अंदर क्या हो रहा है? ये लोग उससे क्या कह रहे हैं? | andar kya ho raha hai? ye log us se kya keh rahe hain? | What is going on inside? What are these people saying to him?
+اب آدمی کیا کر رہا ہے؟ اس کا غصہ کہاں گیا؟ | अब आदमी क्या कर रहा है? उसका ग़ुस्सा कहाँ गया? | ab aadmi kya kar raha hai? us ka ghussa kahaan gaya? | What is the man doing now? Where did his anger go?
+اب ڈھول کون بجا رہا ہے؟ کھڑکی میں کون ہے، اور وہ کیا کہہ رہا ہے؟ | अब ढोल कौन बजा रहा है? खिड़की में कौन है, और वह क्या कह रहा है? | ab dhol kaun baja raha hai? khirki mein kaun hai, aur vo kya keh raha hai? | Who is playing the drum now? Who is at the window, and what is he saying?
+
+// Two people with the same case.
+# wordless bags
+یہ دونوں کہاں بیٹھے ہیں؟ ان کے بیگ کیسے ہیں؟ | ये दोनों कहाँ बैठे हैं? उनके बैग कैसे हैं? | ye donon kahaan baithe hain? un ke baig kaise hain? | Where are these two sitting? What are their bags like?
+دونوں کو جلدی کیوں ہے؟ کس نے کس کا بیگ اٹھایا؟ | दोनों को जल्दी क्यों है? किसने किसका बैग उठाया? | donon ko jaldi kyon hai? kis ne kis ka baig uthaaya? | Why are they in a hurry? Who picked up whose bag?
+بیگ میں سے کیا کیا نکلا؟ عورت کیا سوچ رہی ہے؟ | बैग में से क्या-क्या निकला? औरत क्या सोच रही है? | baig mein se kya kya nikla? aurat kya soch rahi hai? | What came out of the bag? What is the woman thinking?
+اس کو بیگ میں کیا ملا؟ اب وہ کیا کرے گا؟ | उसको बैग में क्या मिला? अब वह क्या करेगा? | us ko baig mein kya mila? ab vo kya karega? | What did he find in the bag? What will he do now?
+دونوں کہاں واپس آئے ہیں؟ وہ دوڑ کیوں رہے ہیں؟ | दोनों कहाँ वापस आए हैं? वे दौड़ क्यों रहे हैं? | donon kahaan waapas aae hain? vo daur kyon rahe hain? | Where have the two come back to? Why are they running?
+اب دونوں کیا کر رہے ہیں؟ وہ کیا باتیں کر رہے ہوں گے؟ | अब दोनों क्या कर रहे हैं? वे क्या बातें कर रहे होंगे? | ab donon kya kar rahe hain? vo kya baaten kar rahe honge? | What are the two doing now? What might they be talking about?
+
+# small talk
+tea | آپ کو چائے زیادہ پسند ہے یا کافی؟ | आपको चाय ज़्यादा पसंद है या कॉफ़ी? | aap ko chaay zyaada pasand hai ya coffee? | Do you like tea or coffee better?
+colour | آپ کا پسندیدہ رنگ کون سا ہے؟ | आपका पसंदीदा रंग कौन सा है? | aap ka pasandeeda rang kaun sa hai? | What is your favourite colour?
+fruit | آپ کو کون سا پھل سب سے زیادہ پسند ہے؟ | आपको कौन सा फल सबसे ज़्यादा पसंद है? | aap ko kaun sa phal sab se zyaada pasand hai? | Which fruit do you like most?
+breakfast | آج آپ نے ناشتے میں کیا کھایا؟ | आज आपने नाश्ते में क्या खाया? | aaj aap ne naashte mein kya khaaya? | What did you have for breakfast today?
+early | آپ صبح کتنے بجے اٹھتے ہیں؟ | आप सुबह कितने बजे उठते हैं? | aap subah kitne baje uthte hain? | What time do you get up in the morning?
+sweet | آپ کو میٹھا زیادہ پسند ہے یا نمکین؟ | आपको मीठा ज़्यादा पसंद है या नमकीन? | aap ko meetha zyaada pasand hai ya namkeen? | Do you prefer sweet things or salty ones?
+animal | آپ کو کون سا جانور اچھا لگتا ہے؟ | आपको कौन सा जानवर अच्छा लगता है? | aap ko kaun sa jaanwar achchha lagta hai? | Which animal do you like?
+season | آپ کو کون سا موسم اچھا لگتا ہے؟ | आपको कौन सा मौसम अच्छा लगता है? | aap ko kaun sa mausam achchha lagta hai? | Which season do you like?
+siblings | آپ کتنے بھائی بہن ہیں؟ | आप कितने भाई-बहन हैं? | aap kitne bhaai behen hain? | How many brothers and sisters are you?
+day | آپ کو ہفتے کا کون سا دن سب سے اچھا لگتا ہے؟ | आपको हफ़्ते का कौन सा दिन सबसे अच्छा लगता है? | aap ko hafte ka kaun sa din sab se achchha lagta hai? | Which day of the week do you like best?
+sleep | آپ رات کو جلدی سوتے ہیں یا دیر سے؟ | आप रात को जल्दी सोते हैं या देर से? | aap raat ko jaldi sote hain ya der se? | Do you go to bed early or late?
+town | آپ کو گاؤں زیادہ پسند ہے یا شہر؟ | आपको गाँव ज़्यादा पसंद है या शहर? | aap ko gaaon zyaada pasand hai ya shahar? | Do you like the village or the city better?
+tongues | آپ کو کون کون سی زبانیں آتی ہیں؟ | आपको कौन-कौन सी भाषाएँ आती हैं? | aap ko kaun kaun si zabaanen aati hain? | Which languages do you know?
+walk | آپ کو پیدل چلنا پسند ہے؟ کہاں؟ | आपको पैदल चलना पसंद है? कहाँ? | aap ko paidal chalna pasand hai? kahaan? | Do you like walking? Where?
+songs | آپ کو کس کے گانے پسند ہیں؟ | आपको किसके गाने पसंद हैं? | aap ko kis ke gaane pasand hain? | Whose songs do you like?
+sport | آپ کو کون سا کھیل دیکھنا پسند ہے؟ | आपको कौन सा खेल देखना पसंद है? | aap ko kaun sa khel dekhna pasand hai? | Which sport do you like to watch?
+never | کون سی چیز آپ بالکل نہیں کھاتے؟ | कौन सी चीज़ आप बिल्कुल नहीं खाते? | kaun si cheez aap bilkul nahin khaate? | What do you never eat?
+cook | آپ کے ہاتھ کا کون سا کھانا سب سے اچھا ہوتا ہے؟ | आपके हाथ का कौन सा खाना सबसे अच्छा होता है? | aap ke haath ka kaun sa khaana sab se achchha hota hai? | Which dish do you cook best?
+childhood | آپ کا بچپن کہاں گزرا؟ | आपका बचपन कहाँ गुज़रा? | aap ka bachpan kahaan guzra? | Where did you spend your childhood?
+window | آپ کی کھڑکی سے کیا دکھائی دیتا ہے؟ | आपकी खिड़की से क्या दिखाई देता है? | aap ki khirki se kya dikhaai deta hai? | What can you see from your window?
+bought | آپ نے پچھلی بار بازار سے کیا خریدا؟ | आपने पिछली बार बाज़ार से क्या ख़रीदा? | aap ne pichhli baar baazaar se kya khareeda? | What did you buy the last time you were at the market?
+film | آپ نے آخری فلم کون سی دیکھی؟ | आपने आख़िरी फ़िल्म कौन सी देखी? | aap ne aakhiri film kaun si dekhi? | Which film did you see last?
+first | صبح اٹھ کر آپ سب سے پہلے کیا کرتے ہیں؟ | सुबह उठकर आप सबसे पहले क्या करते हैं? | subah uth kar aap sab se pehle kya karte hain? | What is the first thing you do in the morning?
+evening | شام کو آپ کا وقت کیسے گزرتا ہے؟ | शाम को आपका समय कैसे गुज़रता है? | shaam ko aap ka waqt kaise guzarta hai? | How do you spend your evenings?
+sunday | پچھلے اتوار کو آپ نے کیا کیا؟ | पिछले इतवार को आपने क्या किया? | pichhle itwaar ko aap ne kya kiya? | What did you do last Sunday?
+street | آپ کی گلی میں کیا کیا ہے؟ | आपकी गली में क्या-क्या है? | aap ki gali mein kya kya hai? | What is there in your street?
+call | آپ سب سے زیادہ فون پر کس سے بات کرتے ہیں؟ | आप सबसे ज़्यादा फ़ोन पर किससे बात करते हैं? | aap sab se zyaada fon par kis se baat karte hain? | Who do you talk to most on the phone?
+subject | اسکول میں آپ کو کون سا مضمون پسند تھا؟ | स्कूल में आपको कौन सा विषय पसंद था? | school mein aap ko kaun sa mazmoon pasand tha? | Which subject did you like at school?
+games | بچپن میں آپ کون سے کھیل کھیلتے تھے؟ | बचपन में आप कौन से खेल खेलते थे? | bachpan mein aap kaun se khel khelte the? | What games did you play as a child?
+corner | گھر میں آپ کی پسندیدہ جگہ کون سی ہے؟ | घर में आपकी पसंदीदा जगह कौन सी है? | ghar mein aap ki pasandeeda jagah kaun si hai? | What is your favourite spot at home?
+famous | آپ کے شہر کا کون سا کھانا مشہور ہے؟ | आपके शहर का कौन सा खाना मशहूर है? | aap ke shahar ka kaun sa khaana mashhoor hai? | Which food is your town known for?
+cycle | آپ کو سائیکل چلانا کس نے سکھایا؟ | आपको साइकिल चलाना किसने सिखाया? | aap ko saikil chalaana kis ne sikhaaya? | Who taught you to ride a bicycle?
+plant | کیا آپ نے کبھی کوئی پودا لگایا ہے؟ کون سا؟ | क्या आपने कभी कोई पौधा लगाया है? कौन सा? | kya aap ne kabhi koi pauda lagaaya hai? kaun sa? | Have you ever planted anything? What was it?
+pet | کیا آپ نے کبھی کوئی جانور پالا ہے؟ | क्या आपने कभी कोई जानवर पाला है? | kya aap ne kabhi koi jaanwar paala hai? | Have you ever kept an animal?
+hands | آپ اپنے ہاتھ سے کیا کیا بنا لیتے ہیں؟ | आप अपने हाथ से क्या-क्या बना लेते हैं? | aap apne haath se kya kya bana lete hain? | What can you make with your own hands?
+lately | آج کل آپ کیا پڑھ یا دیکھ رہے ہیں؟ | आजकल आप क्या पढ़ या देख रहे हैं? | aaj kal aap kya parh ya dekh rahe hain? | What are you reading or watching these days?
+holiday | کل چھٹی ہو تو آپ کیا کریں گے؟ | कल छुट्टी हो तो आप क्या करेंगे? | kal chhutti ho to aap kya karenge? | If tomorrow were a day off, what would you do?
+guests | گھر میں مہمان آئیں تو آپ انھیں کیا کھلاتے ہیں؟ | घर में मेहमान आएँ तो आप उन्हें क्या खिलाते हैं? | ghar mein mehmaan aaen to aap unhen kya khilaate hain? | What do you serve when guests come?
+festival | آپ کو کون سا تہوار سب سے اچھا لگتا ہے؟ | आपको कौन सा त्योहार सबसे अच्छा लगता है? | aap ko kaun sa tyohaar sab se achchha lagta hai? | Which festival do you like best?
+rest | تھکے ہوئے ہوں تو آپ کو کس چیز سے آرام ملتا ہے؟ | थके हुए हों तो आपको किस चीज़ से आराम मिलता है? | thake hue hon to aap ko kis cheez se aaraam milta hai? | What helps you rest when you are tired?
+stories | بچپن میں آپ کو کہانیاں کون سناتا تھا؟ | बचपन में आपको कहानियाँ कौन सुनाता था? | bachpan mein aap ko kahaaniyaan kaun sunaata tha? | Who told you stories when you were a child?
+journey | آپ کا سب سے لمبا سفر کون سا تھا؟ | आपका सबसे लंबा सफ़र कौन सा था? | aap ka sab se lamba safar kaun sa tha? | What was your longest journey?
+name | آپ کا نام کس نے رکھا تھا؟ | आपका नाम किसने रखा था? | aap ka naam kis ne rakha tha? | Who chose your name?
+learn | آپ کون سی نئی چیز سیکھنا چاہتے ہیں؟ | आप कौन सी नई चीज़ सीखना चाहते हैं? | aap kaun si nayi cheez seekhna chaahte hain? | What new thing would you like to learn?
+gift | آپ کو ملا ہوا سب سے اچھا تحفہ کون سا تھا؟ | आपको मिला हुआ सबसे अच्छा तोहफ़ा कौन सा था? | aap ko mila hua sab se achchha tohfa kaun sa tha? | What is the best present you were ever given?
+laugh | آپ کو کس بات پر بہت ہنسی آتی ہے؟ | आपको किस बात पर बहुत हँसी आती है? | aap ko kis baat par bahut hansi aati hai? | What makes you laugh a lot?
+teacher | آپ کو اپنا کون سا استاد سب سے زیادہ یاد ہے؟ | आपको अपना कौन सा अध्यापक सबसे ज़्यादा याद है? | aap ko apna kaun sa ustaad sab se zyaada yaad hai? | Which of your teachers do you remember best?
+become | بچپن میں آپ بڑے ہو کر کیا بننا چاہتے تھے؟ | बचपन में आप बड़े होकर क्या बनना चाहते थे? | bachpan mein aap bare ho kar kya banna chaahte the? | As a child, what did you want to be when you grew up?
+fear | بچپن میں آپ کو کس چیز سے ڈر لگتا تھا؟ | बचपन में आपको किस चीज़ से डर लगता था? | bachpan mein aap ko kis cheez se dar lagta tha? | What were you afraid of as a child?
+news | اس ہفتے کی کوئی اچھی خبر سنائیے، کیا ہوا؟ | इस हफ़्ते की कोई अच्छी ख़बर सुनाइए, क्या हुआ? | is hafte ki koi achchhi khabar sunaaiye, kya hua? | Tell me some good news from this week. What happened?
+work | آپ جو کام کرتے ہیں، اس میں سب سے اچھی بات کیا ہے؟ | आप जो काम करते हैं, उसमें सबसे अच्छी बात क्या है? | aap jo kaam karte hain, us mein sab se achchhi baat kya hai? | What is the best thing about the work you do?
+changed | آپ کا شہر پہلے سے کتنا بدل گیا ہے؟ | आपका शहर पहले से कितना बदल गया है? | aap ka shahar pehle se kitna badal gaya hai? | How much has your town changed?
+return | آپ کس جگہ بار بار جانا چاہتے ہیں؟ کیوں؟ | आप किस जगह बार-बार जाना चाहते हैं? क्यों? | aap kis jagah baar baar jaana chaahte hain? kyon? | Which place do you want to go back to again and again? Why?
+oldest | آپ کے گھر کی سب سے پرانی چیز کون سی ہے؟ | आपके घर की सबसे पुरानी चीज़ कौन सी है? | aap ke ghar ki sab se puraani cheez kaun si hai? | What is the oldest thing in your home?
+smell | کون سی خوشبو آپ کو گھر کی یاد دلاتی ہے؟ | कौन सी ख़ुशबू आपको घर की याद दिलाती है? | kaun si khushboo aap ko ghar ki yaad dilaati hai? | Which smell reminds you of home?
+photo | آپ کی پسندیدہ تصویر میں کون کون ہے؟ | आपकी पसंदीदा तस्वीर में कौन-कौन है? | aap ki pasandeeda tasveer mein kaun kaun hai? | Who is in your favourite photo?
+lost | کیا آپ کی کوئی کھوئی ہوئی چیز کبھی واپس ملی ہے؟ | क्या आपकी कोई खोई हुई चीज़ कभी वापस मिली है? | kya aap ki koi khoi hui cheez kabhi waapas mili hai? | Have you ever got back something you had lost?
+habit | آپ کی کون سی عادت پر گھر والے ہنستے ہیں؟ | आपकी कौन सी आदत पर घर वाले हँसते हैं? | aap ki kaun si aadat par ghar waale hanste hain? | Which of your habits does your family laugh about?
+advice | آپ کو کس کی کون سی بات ہمیشہ یاد رہتی ہے؟ | आपको किसकी कौन सी बात हमेशा याद रहती है? | aap ko kis ki kaun si baat hamesha yaad rehti hai? | What did somebody once tell you that you always remember?
+company | کسی مشہور شخص کے ساتھ چائے پینی ہو تو آپ کس کو چنیں گے؟ | किसी मशहूर शख़्स के साथ चाय पीनी हो तो आप किसको चुनेंगे? | kisi mashhoor shakhs ke saath chaay peeni ho to aap kis ko chunenge? | If you could have tea with a famous person, who would you choose?
+
+# look back
+guide | اب پانچ منٹ کے لیے آپ دونوں جس زبان میں چاہیں بات کر سکتے ہیں۔ بتائیے کہ آج انھوں نے کیا اچھا کیا۔ پھر پوچھیے کہ وہ کیا کہنا چاہتے تھے اور نہیں کہہ پائے، اور وہ بات کہہ کر سنائیے۔ قاعدے سمجھانے کی ضرورت نہیں۔ | अब पाँच मिनट के लिए आप दोनों जिस भाषा में चाहें बात कर सकते हैं। बताइए कि आज इन्होंने क्या अच्छा किया। फिर पूछिए कि ये क्या कहना चाहते थे और नहीं कह पाए, और वह बात कहकर सुनाइए। नियम समझाने की ज़रूरत नहीं। | ab paanch minute ke liye aap donon jis zabaan mein chaahen baat kar sakte hain. bataaiye ke aaj inhon ne kya achchha kiya. phir poochhiye ke ye kya kehna chaahte the aur nahin keh paae, aur vo baat keh kar sunaaiye. qaaide samjhaane ki zaroorat nahin. | For the next five minutes the two of you may talk in any language you like. Say what they did well today. Then ask what they wanted to say and couldn't, and say it for them to hear. There's no need to explain rules.
+well | آج کیا اچھا رہا؟ | आज क्या अच्छा रहा? | aaj kya achchha raha? | What went well today?
+stuck | کون سی بات کہنی تھی مگر کہی نہیں گئی؟ | कौन सी बात कहनी थी मगर कही नहीं गई? | kaun si baat kehni thi magar kahi nahin gai? | What did you want to say, and couldn't?
+next | اگلی بار کیا کریں؟ | अगली बार क्या करें? | agli baar kya karen? | What shall we do next time?
+
+# after chat
+guide | گپ شپ تو اچھی رہی۔ مگر گپ شپ میں یہ زیادہ تر وہی کہتے ہیں جو انھیں پہلے سے آتا ہے۔ اب نیچے سے کوئی ایک کام مل کر چنیے۔ اسے کرتے کرتے باتیں نکل آئیں تو نکلنے دیجیے۔ | गपशप तो अच्छी रही। मगर गपशप में ये ज़्यादातर वही कहते हैं जो इन्हें पहले से आता है। अब नीचे से कोई एक काम मिलकर चुनिए। उसे करते-करते बातें निकल आएँ तो निकलने दीजिए। | gapshap to achchhi rahi. magar gapshap mein ye zyaadatar vahi kehte hain jo inhen pehle se aata hai. ab neeche se koi ek kaam mil kar chuniye. use karte karte baaten nikal aaen to nikalne deejiye. | That was a good chat. But in a chat they mostly say what they can say already. Now choose one of the things below together. If doing it sets you both talking, let it.
+two | گپ شپ تو اچھی رہی۔ اب وہ اپنے فون پر دیکھ رہے ہیں کہ آگے کیا کریں۔ مل کر طے کیجیے۔ اگر کوئی اور کام چنا جائے تو اس کے لیے ان کا فون ہی کافی ہے۔ | गपशप तो अच्छी रही। अब वे अपने फ़ोन पर देख रहे हैं कि आगे क्या करें। मिलकर तय कीजिए। अगर कोई और काम चुना जाए तो उसके लिए उनका फ़ोन ही काफ़ी है। | gapshap to achchhi rahi. ab ve apne fon par dekh rahe hain ke aage kya karen. mil kar tay keejiye. agar koi aur kaam chuna jaae to us ke liye un ka fon hi kaafi hai. | That was a good chat. They're now looking on their phone for what to do next. Decide together. If it's something else, their phone alone is enough for it.

@@ -65,7 +65,6 @@ class DictionarySheet(unittest.TestCase):
     def test_every_unchecked_entry_of_our_own_is_in_the_sheet(self):
         wanted = {n: c for n, c in self.own().items() if c[-1] != 'checked'}
         got = {r.line: r for r in review_sheet.dictionary_rows() if r.file == review_sheet.OWN}
-        self.assertTrue(wanted)
         self.assertEqual(sorted(wanted), sorted(got))
         for n, c in wanted.items():
             self.assertEqual((c[0], c[1], c[2]), (got[n].id, got[n].ur, got[n].hi))

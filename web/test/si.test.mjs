@@ -6,15 +6,16 @@ const SCREEN = { ...IPHONE, viewport: { width: 390, height: 844 } }
 
 test('structured input toggles Solo/Helper, plays audio, hides text until tap, and saves completion', async t => {
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Just starting/, [/Hindi letters/]); await p.goto(U)
+  await p.goto(U + '/practise/ear')
   await p.getByRole('link', { name: /Listen and point/ }).click()
   await p.waitForURL('**/si')
   await p.locator('a.card[href^="/si/"]').first().waitFor()
-  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 5, 'five structured input sets listed')
+  assert.equal(await p.locator('a.card[href^="/si/"]').count(), 27, 'twenty-seven structured input sets listed')
   await p.getByRole('link', { name: /Who is doing it\?/ }).click()
   await p.waitForURL('**/si/pronoun_actions')
 
-  // Toggle With a helper on -> shows helper prompt, then back to Solo -> hides text.
-  await p.getByRole('button', { name: 'With a helper' }).click()
+  // Toggle With a guide on -> shows helper prompt, then back to Solo -> hides text.
+  await p.getByRole('button', { name: 'With a guide' }).click()
   await p.getByText('Say this aloud, then let them tap the picture.').waitFor()
   await p.getByRole('button', { name: 'Solo' }).click()
   assert.equal(await p.getByText('Say this aloud, then let them tap the picture.').count(), 0)

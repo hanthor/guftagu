@@ -7,8 +7,9 @@ import okio.SYSTEM
 /**
  * The learner's progress, kept in [file]. A write cut short leaves the last one whole. If what is there can't be read, the learner starts anew,
  * and the old file is moved to a name of its own before anything is written, so that it can still be rescued.
+ * [saved] is called after each write, on the thread that changed something.
  */
-fun storeIn(file: Path, today: () -> Long = ::deviceDay): Store {
+fun storeIn(file: Path, saved: () -> Unit = {}, today: () -> Long = ::deviceDay): Store {
     val fs = FileSystem.SYSTEM
     val folder = file.parent!!
     val name = file.name.removeSuffix(".json")
@@ -21,7 +22,7 @@ fun storeIn(file: Path, today: () -> Long = ::deviceDay): Store {
             spoilt = false
         }
         replace(file, json)
-    } }.also { spoilt = if (text == null) fs.exists(file) else it.unread }
+    }; saved() }.also { spoilt = if (text == null) fs.exists(file) else it.unread }
 }
 
 /** Writes [text] to [file]. If that is cut short, what was there stays whole. */

@@ -49,6 +49,30 @@ class GuftaguApp : Application() {
     }
     // Lazy so cold start and users who never pair pay zero native-library cost.
     val privateLibrary by lazy { AndroidPrivateLibrary(this) }
+    /** What the learner notes about the people they talk to: about somebody else, so it stays out of every backup. */
+    val smallNotes by lazy { apart("smalltalk.json") { saved, write -> SmallNotes(saved, write) } }
+    /** Whom the learner has met, kept in the same way. */
+    val people by lazy { apart("people.json") { saved, write -> People(saved, write) } }
+    /** What the learner notes about their own week, kept in the same way. */
+    val week by lazy { apart("week.json") { saved, write -> MyWeek(saved, write) } }
+    /** Which stories may be told to others and who has heard them, kept in the same way. */
+    val passed by lazy { apart("passed.json") { saved, write -> PassedOn(saved, write) } }
+    /** The groups the learner belongs to, kept in the same way. */
+    val groups by lazy { apart("groups.json") { saved, write -> MyGroups(saved, write) } }
+    /** What the learner noted while they watched something, kept in the same way. */
+    val sights by lazy { apart("noticing.json") { saved, write -> Sights(saved, write) } }
+    /** Which photos belong to which shared day, kept in the same way, and the photos themselves. */
+    val photos by lazy { apart("photos.json") { saved, write -> DayPhotos(saved, write) } }
+    val photoFiles by lazy { PhotoFiles(File(noBackupFilesDir, "photos")) }
+    /** The learner's journal, each page written to somebody, kept in the same way. */
+    val journal by lazy { apart("journal.json") { saved, write -> MyJournal(saved, write) } }
+    /** Something kept in a file of its own that no backup takes: what the file holds, and how to write it. */
+    private fun <T> apart(name: String, make: (String?, (String) -> Unit) -> T): T {
+        val file = AtomicFile(File(noBackupFilesDir, name))
+        return make(runCatching { file.readFully().decodeToString() }.getOrNull()) { json ->
+            runCatching { val out = file.startWrite(); try { out.write(json.encodeToByteArray()); file.finishWrite(out) } catch (e: Exception) { file.failWrite(out) } }
+        }
+    }
     val peerTransport by lazy { IrohTransport(this, privateLibrary) }
     var peerTransportOverride: PeerTransport? = null
     val transcriber by lazy { SherpaTranscriber(this) }
@@ -109,6 +133,14 @@ class MainActivity : ComponentActivity() {
                     peerTransport = app.peerTransportOverride ?: app.peerTransport,
                     transcriber = app.transcriber,
                     storyRecorder = app.storyRecorder,
+                    smallNotes = app.smallNotes,
+                    people = app.people,
+                    week = app.week,
+                    passed = app.passed,
+                    groups = app.groups,
+                    journal = app.journal,
+                    photos = app.photos,
+                    sights = app.sights,
                 ).also { env = it }
             }
         }
@@ -160,8 +192,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        speaker.stop(); listener.cancel(); voiceNote.stop()
-        if (!::env.isInitialized || !env.shelf.on) clips.stop()
+        listener.cancel(); voiceNote.stop()
+        if (!::env.isInitialized || !env.shelf.on) { speaker.stop(); clips.stop() }
         if (::env.isInitialized && env.peerTransport.state == PeerConnectionState.LISTENING) env.peerTransport.stop()
     }
 }

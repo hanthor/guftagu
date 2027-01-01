@@ -95,8 +95,18 @@ object Course {
     }
 
     /** Up to three to go on with, new to the learner: [first], today's, and then the best of [all]. */
-    fun ahead(first: Clip, all: List<Clip>, aim: Aim, store: Store): List<Clip> =
-        (listOf(first) + set(all, aim, store.past(), store.day(), 3)).filter { "clip:${it.id}" !in store.finished }.distinctBy { it.id }.take(3)
+    fun ahead(first: Clip, all: List<Clip>, aim: Aim, store: Store): List<Clip> {
+        val done = store.past(); val twins = Cuts.heard(all, done)
+        return (listOf(first) + set(all, aim, done, store.day(), 3)).filter { "clip:${it.id}" !in store.finished && it.id !in twins && (it.id == first.id || !Cuts.same(it, first)) }.distinctBy { it.id }.take(3)
+    }
+
+    /** Up to three of [all] new to the learner, for a language with no course. */
+    fun unheard(all: List<Clip>, aim: Aim, store: Store): List<Clip> {
+        val twins = Cuts.heard(all, store.past())
+        val out = mutableListOf<Clip>()
+        for (c in next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in store.finished && it.id !in twins }, aim)) if (out.size < 3 && out.none { Cuts.same(it, c) }) out += c
+        return out
+    }
 
     /** The theme for recordings that no unit covers. */
     const val OTHER = "other"
@@ -120,7 +130,8 @@ object Course {
     fun pick(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(),
              aim: Aim = Aim(Ladder.goal(library, finished, heard)), interests: Set<String> = emptySet(), passed: Map<String, Long> = emptyMap()): Pick {
         fun cool(c: Clip) = passed["clip:${c.id}"]?.let { today - it < Guide.COOL } == true
-        fun fresh(c: Clip) = "clip:${c.id}" !in finished && !cool(c)
+        val twins = Cuts.heard(content.clips + library, finished)
+        fun fresh(c: Clip) = "clip:${c.id}" !in finished && c.id !in twins && !cool(c)
         (content.clips + library).firstOrNull { finished["clip:${it.id}"] == today }?.let { return Pick(it, Why.LEVEL) }
         val open = library.filter { !it.held && it.seconds >= Content.SHORT }
         if (today % 3 == 0L) (content.clips + open).filter { c -> !cool(c) && heard[c.id]?.let { it.felt == Felt.HARD && it.fault == null && it.sounded != Sounded.READ } == true && aim.suits(c) && finished["clip:${c.id}"]?.let { today - it >= REST } == true }
@@ -149,7 +160,7 @@ object Course {
         // Better one that suits them again, after a rest, than a new one that doesn't.
         (content.clips + open).filter { !cool(it) && aim.suits(it) && finished["clip:${it.id}"]?.let { d -> today - d >= REST } == true }.minWithOrNull(compareBy({ heard[it.id]?.sounded == Sounded.READ }, { finished.getValue("clip:${it.id}") }))?.let { return Pick(it, Why.REST) }
         next(open.filter(::fresh), aim).firstOrNull()?.let { return Pick(it, Why.NEAREST) }
-        return Ladder.next(content.clips, open, finished, today, heard, aim).let { Pick(it, if (fresh(it)) Why.NEAREST else Why.REST) }
+        return Ladder.next(content.clips, open, finished, today, heard, aim, twins).let { Pick(it, if (fresh(it)) Why.NEAREST else Why.REST) }
     }
     fun clip(content: Content, library: List<Clip>, unit: CourseUnit?, finished: Map<String, Long>, today: Long, heard: Map<String, Heard> = emptyMap(),
              aim: Aim = Aim(Ladder.goal(library, finished, heard)), interests: Set<String> = emptySet()) = pick(content, library, unit, finished, today, heard, aim, interests).clip
@@ -160,10 +171,11 @@ object Course {
      */
     fun set(from: List<Clip>, aim: Aim, finished: Map<String, Long>, today: Long, size: Int = 10): List<Clip> {
         val now = from.filter { finished["clip:${it.id}"] == today }.take(size)
-        val open = from.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in finished }.sortedBy { aim.miss(it) }
+        val twins = Cuts.heard(from, finished)
+        val open = from.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in finished && it.id !in twins }.sortedBy { aim.miss(it) }
         val out = now.toMutableList()
         fun add(l: List<Clip>, most: Int, same: Int = 2) { for (c in l) { if (out.size >= most) return
-            if (c !in out && out.none { it.name != null && it.name.en == c.name?.en } && (c.ask == null || out.count { it.ask == c.ask } < same)) out += c } }
+            if (c !in out && out.none { Cuts.same(it, c) } && out.none { it.name != null && it.name.en == c.name?.en } && (c.ask == null || out.count { it.ask == c.ask } < same)) out += c } }
         add(open.filter { aim.near(it) && aim.suits(it) }, maxOf(size / 2, now.size)); add(open, size); add(open, size, size)
         return out.sortedBy { aim.load(it).toFloat() / aim.words + it.seconds / aim.seconds }
     }

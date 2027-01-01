@@ -8,6 +8,7 @@ test('Stories renders Phase 3A Familiar stories shelf and opens bridge story', a
   const p = await person(t, SCREEN); await speaks(p); await begin(p, /^Getting by/, [/Hindi letters/]); await p.goto(U)
   const fetchedBridge = []
   p.on('response', r => { if (/\/a\/bridge-.*\.txt/.test(r.url())) fetchedBridge.push(r.url()) })
+  await p.getByRole('link', { name: 'Library' }).click()
   await p.getByRole('link', { name: /^Stories/ }).click()
   await p.waitForURL('**/stories')
   await p.getByRole('heading', { name: 'Familiar stories (Phase 3A)' }).waitFor()

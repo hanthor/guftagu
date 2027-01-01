@@ -6,6 +6,8 @@ export const FEEDBACK_ENDPOINT = 'https://guftagu-votes.trogdor30001.workers.dev
 const PHONE_KEY = 'guftagu-feedback-phone'
 const QUEUE_KEY = 'guftagu-feedback-queue'
 const SENT_KEY = 'guftagu-feedback-sent'
+/** What they said of the activities (ratings.js). It goes with the random ID, and is deleted with it. */
+export const RATINGS_KEY = 'guftagu-activity-votes'
 const MAX_NOTE = 1000
 const MAX_TAGS = 4
 const MAX_TARGET = 120
@@ -18,7 +20,7 @@ const FEEDBACK_KINDS = new Set([
 const FEEDBACK_APPS = new Set(['en', 'hi', 'ur'])
 const FEEDBACK_SURFACES = new Set(['android', 'ios', 'web'])
 const PRIVATE_SEGS = new Set([
-  'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'tell', 'told', 'life', 'ask', 'asking',
+  'remember', 'photos', 'remembered', 'noticing', 'explained', 'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'theirs', 'friend', 'smalltalk', 'meeting', 'met', 'week', 'room', 'passon', 'weeks', 'lifelists', 'lifelist', 'writing', 'groups', 'news', 'behind', 'askfriend', 'steps', 'tell', 'told', 'life', 'ask', 'asking', 'lifetalk', 'discuss', 'lookback', 'afterchat', 'minutes', 'discussed',
 ])
 
 export const FEEDBACK_TAGS = [
@@ -67,6 +69,8 @@ export function targetForPath(pathname, search = '') {
     if (q) return q.toLowerCase().includes('private_') ? null : { kind: 'round', target: q.slice(0, MAX_TARGET) }
     return { kind: 'page', target: 'speaking' }
   }
+  // Which text it is about, so that a slip in it can be found.
+  if (head === 'reads') { const n = new URLSearchParams(search || '').get('n'); return { kind: 'page', target: (n ? `reads:${n}` : 'reads').slice(0, MAX_TARGET) } }
   return { kind: 'page', target: head.slice(0, 40) }
 }
 
@@ -115,6 +119,7 @@ function writeQueue(storage, items) {
 }
 
 export const hasSentFeedback = (storage = defaultStorage()) => readKey(storage, SENT_KEY) === '1'
+export const markSent = (storage = defaultStorage()) => writeKey(storage, SENT_KEY, '1')
 export const queuedFeedbackCount = (storage = defaultStorage()) => readQueue(storage).length
 
 /** Flushes queued offline feedback entries sequentially. */
@@ -188,6 +193,7 @@ export async function deleteFeedback({ storage = defaultStorage(), fetchImpl = g
   if (!id || !/^[0-9a-f]{32}$/.test(id)) {
     dropKey(storage, QUEUE_KEY)
     dropKey(storage, SENT_KEY)
+    dropKey(storage, RATINGS_KEY)
     return { ok: true, deleted: false }
   }
   if (!fetchImpl) return { ok: false, deleted: false }
@@ -201,6 +207,7 @@ export async function deleteFeedback({ storage = defaultStorage(), fetchImpl = g
     dropKey(storage, PHONE_KEY)
     dropKey(storage, QUEUE_KEY)
     dropKey(storage, SENT_KEY)
+    dropKey(storage, RATINGS_KEY)
     return { ok: true, deleted: true }
   } catch {
     return { ok: false, deleted: false }

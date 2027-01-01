@@ -6,7 +6,7 @@ import androidx.compose.ui.Modifier
 
 // A phone, sound and downloads that do nothing, for the screens' tests on the JVM and on an iPhone simulator.
 
-internal class FakePhone : Phone {
+internal class FakePhone(override val reminds: Set<Nudge> = Nudge.entries.toSet()) : Phone {
     /** The player's answer, and what it was told to do. */
     var answer = "\"0,-1,0,0,0\""; val calls = mutableListOf<String>(); override var plays = true
     @Composable override fun Player(w: Watching, page: String, modifier: Modifier) { Box(modifier); LaunchedEffect(w) { w.run = { call, back -> if (call == YouTube.ASK) back(answer) else calls += call }; w.look() } }
@@ -20,7 +20,14 @@ internal class FakePhone : Phone {
     override fun lookUp(word: String) = null
     override var voiceHelp = super.voiceHelp; override var voiceButton = super.voiceButton
     override fun installVoice() {}
+    override var appSettings: (() -> Unit)? = null
+    override var sayFirst: SayFirst? = null
     override fun remind() { reminded++ }
+    /** The photos the learner picks next, or none on a phone that can't add any, and the copies deleted since. */
+    var picked: List<String>? = null; val droppedPhotos = mutableListOf<String>()
+    override val canAddPhotos: Boolean get() = picked != null
+    @Composable override fun photoPicker(room: Int, done: (List<String>, Boolean) -> Unit): () -> Unit = { done(picked.orEmpty(), false) }
+    override fun dropPhotos(names: Collection<String>) { droppedPhotos += names }
     override var canLinkCloudBackup = false
     var cloudName by mutableStateOf<String?>(null)
     var cloudDay by mutableLongStateOf(0L)

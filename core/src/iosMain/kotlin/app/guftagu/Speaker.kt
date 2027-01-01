@@ -40,6 +40,10 @@ class Speaker(
     /** The instruction being spoken, and what to do once it has been. */
     private var lesson: Line? = null
     private var next: (() -> Unit)? = null
+    /** What to tell whoever had something read through for the listening shelf. */
+    private class Read(val step: (Int) -> Unit, val over: (Boolean) -> Unit)
+    private var read by mutableStateOf<Read?>(null)
+    override val reading get() = read != null
 
     /** A line given to the voice; [index] is -1 for an instruction. */
     private class Said(val utterance: AVSpeechUtterance, val line: Line, val text: String, val index: Int)
@@ -50,7 +54,7 @@ class Speaker(
     private val news = object : NSObject(), AVSpeechSynthesizerDelegateProtocol {
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didStartSpeechUtterance: AVSpeechUtterance) =
-            onMain { find(didStartSpeechUtterance)?.let { at = null; if (it.index >= 0) playing = it.index } }
+            onMain { find(didStartSpeechUtterance)?.let { at = null; if (it.index >= 0) { playing = it.index; read?.step?.invoke(it.index) } } }
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didFinishSpeechUtterance: AVSpeechUtterance) =
             onMain { find(didFinishSpeechUtterance)?.let(::finished) }
@@ -73,7 +77,7 @@ class Speaker(
     private fun finished(said: Said) {
         queue = queue - said
         at = null
-        if (said.index >= 0) playing = -1
+        if (said.index >= 0) { playing = -1; if (queue.isEmpty()) read?.let { read = null; it.over(true) } }
         else { lesson = null; next.also { next = null }?.invoke() }
     }
 
@@ -96,8 +100,20 @@ class Speaker(
     override fun sayAll(lines: List<Line>, slow: Boolean, after: Boolean) {
         if (!available || turns.recording) return
         if (!after || lesson == null) stop()
+        read = null
         if (!sound()) return
         lines.forEachIndexed { i, l -> speak(l, i, l.man, slow, pause = lines.size > 1) }
+    }
+
+    /** Unlike the rest, this is heard with the silent switch on and the phone locked, as recordings on the shelf are. */
+    override fun read(lines: List<Line>, step: (Int) -> Unit, over: (Boolean) -> Unit): Boolean {
+        if (turns.recording) return false
+        stop()
+        if (!turns.play(carried = true)) return false
+        if (!available || lines.isEmpty()) { over(false); return true }
+        read = Read(step, over)
+        lines.forEachIndexed { i, l -> speak(l, i, l.man, slow = false, pause = i < lines.lastIndex) }
+        return true
     }
 
     private fun sound() = turns.play().also { silent = !it }
@@ -115,7 +131,7 @@ class Speaker(
     }
 
     override fun stop() {
-        queue = emptyList(); playing = -1; at = null; lesson = null; next = null
+        queue = emptyList(); playing = -1; at = null; lesson = null; next = null; read = null
         synthesizer.stopSpeakingAtBoundary(AVSpeechBoundary.AVSpeechBoundaryImmediate)
     }
 }

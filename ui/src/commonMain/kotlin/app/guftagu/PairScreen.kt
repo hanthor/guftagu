@@ -17,18 +17,21 @@ import androidx.compose.ui.unit.dp
     val startScan = arg.endsWith(":scan")
     val lib = env.privateLibrary
     val transport = env.peerTransport
-    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Nurturer" } else "Learner"
-    val script = if (role == "nurturer") lib.profile.script else if (env.settings.hindiFirst) "hi" else "ur"
+    val alias = if (role == "nurturer") lib.profile.alias.ifBlank { "Guide" } else "Learner"
+    val script = if (role == "nurturer") env.nurturerScript else if (env.settings.hindiFirst) "hi" else "ur"
     var scanTab by rememberSaveable { mutableStateOf(startScan) }
     var manualUri by rememberSaveable { mutableStateOf("") }
     var note by remember { mutableStateOf<String?>(null) }
 
+    val book by rememberUpdatedState(env.book())
+    // What comes from a browser has only the script it was typed in.
+    val receive = { received: PrivateStory -> lib.saveStory(ScriptLink.complete(received, book, env.content.common, env.aim.words)); Unit }
+
+    // Again after a connection has ended, so that the page always has a code to show.
+    LaunchedEffect(role, alias, script, transport.state) {
+        if (transport.available && transport.state == PeerConnectionState.IDLE) transport.startListening(role, alias, script, receive)
+    }
     DisposableEffect(role, alias, script) {
-        if (transport.available && transport.state == PeerConnectionState.IDLE) {
-            transport.startListening(role, alias, script) { received ->
-                lib.saveStory(received)
-            }
-        }
         onDispose {
             // Keep active connected sessions alive when navigating to Nurturer Home; drop idle listeners.
             if (transport.state != PeerConnectionState.CONNECTED) {
@@ -46,7 +49,7 @@ import androidx.compose.ui.unit.dp
     }
     val qrImage = remember(qrUri) { qrUri?.let { env.phone.qrBitmap(it, 512) } }
 
-    Page("Pair with a nurturer", env, bottom = {
+    Page("Pair with a guide", env, bottom = {
         if (transport.state == PeerConnectionState.CONNECTED) {
             OutlinedButton({ transport.stop() }, Modifier.fillMaxWidth()) { Text(tr("Disconnect")) }
         }
@@ -102,13 +105,18 @@ import androidx.compose.ui.unit.dp
                 }
                 Quiet("Scan this code once from the other phone. Both phones remember each other after that.")
             }
+            // Only learners' phones can be paired with a computer: the web version sends stories, and doesn't take any.
+            if (role == "learner") Panel {
+                Quiet("Is your guide at a computer? Send them the page for it. Then scan the code they see there.")
+                OutlinedButton({ env.phone.share("https://guftagu.org/pair") }, Modifier.fillMaxWidth()) { Text(tr("Send them the page")) }
+            }
         } else {
             Panel {
                 if (env.phone.canPair) {
                     env.phone.QrScanner(
                         onScanned = { scanned ->
                             if (PairProtocol.parsePairUri(scanned) != null) {
-                                transport.connectWithUri(scanned, role, alias, script) { received -> lib.saveStory(received) }
+                                transport.connectWithUri(scanned, role, alias, script, receive)
                                 note = null
                             } else {
                                 note = "That isn't a Guftagu pairing code."
@@ -128,7 +136,7 @@ import androidx.compose.ui.unit.dp
                 Button(
                     onClick = {
                         if (PairProtocol.parsePairUri(manualUri) != null) {
-                            transport.connectWithUri(manualUri.trim(), role, alias, script) { received -> lib.saveStory(received) }
+                            transport.connectWithUri(manualUri.trim(), role, alias, script, receive)
                             note = null
                         } else {
                             note = "That isn't a Guftagu pairing code."
@@ -151,7 +159,7 @@ import androidx.compose.ui.unit.dp
                             Quiet(peer.role)
                         }
                         TextButton({
-                            transport.reconnect(peer, role, alias, script) { received -> lib.saveStory(received) }
+                            transport.reconnect(peer, role, alias, script, receive)
                         }) { Text(tr("Reconnect")) }
                         TextButton({ lib.removePeer(peer.id) }) { Text(tr("Forget")) }
                     }

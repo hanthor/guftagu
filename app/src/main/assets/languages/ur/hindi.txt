@@ -104,17 +104,17 @@ Which way would you like to lean? | आप किस ओर अधिक झु�
 No English | बिना अंग्रेज़ी के
 No English and no roman letters anywhere | कहीं भी अंग्रेज़ी या रोमन अक्षर नहीं
 Where you are | आप कहाँ हैं
-Phase %d | चरण %d
-Phase %d: %s | चरण %d: %s
-From Phase %d | चरण %d से
-You're ready for Phase %d: %s | आप चरण %d के लिए तैयार हैं: %s
+Level %d | चरण %d
+Level %d: %s | चरण %d: %s
+From Level %d | चरण %d से
+You're ready for Level %d: %s | आप चरण %d के लिए तैयार हैं: %s
 Move up | आगे बढ़ें
 Stay here a bit longer | अभी यहीं रहें
-Jump to this phase | इस चरण पर जाएँ
+Jump to this level | इस चरण पर जाएँ
 Let the app move you up automatically | ऐप को अपने आप आगे बढ़ाने दें
-Check by ear (2–3 min) | सुनकर जाँचें (2–3 मिनट)
+Check by ear | सुनकर जाँचें
 Skip — start here | छोड़ें — यहीं से शुरू करें
-Start at Phase %d | चरण %d से शुरू करें
+Start at Level %d | चरण %d से शुरू करें
 Listening-only start | केवल सुनने से शुरुआत
 Just listen and understand at first, with no speaking or flashcard drills on Today. Everything stays open in the Library. | शुरू में केवल सुनें और समझें — आज के पेज पर बोलने या कार्ड का अभ्यास नहीं होगा। लाइब्रेरी में सब खुला रहेगा।
 Listening-only | केवल सुनना
@@ -145,22 +145,22 @@ Stories finished | पूरी की गई कहानियाँ
 Conversations practised | की गई बातचीत
 Real recordings finished | पूरी की गई असली रिकॉर्डिंग
 Longest real clip | सबसे लंबी असली रिकॉर्डिंग
-No app replaces real people. Practise with friends, family, or a helper whenever you can. | कोई भी ऐप असली लोगों की जगह नहीं ले सकता। जब भी मौका मिले, दोस्तों, परिवार या किसी मददगार के साथ अभ्यास करें।
+No app replaces real people. Practise with friends, family, or a guide whenever you can. | कोई भी ऐप असली लोगों की जगह नहीं ले सकता। जब भी मौका मिले, दोस्तों, परिवार या किसी रहनुमा के साथ अभ्यास करें।
 Here's a good starting place for you. | आपके लिए यहाँ से शुरू करना अच्छा रहेगा।
-We recommend Phase %d: %s | हम चरण %d का सुझाव देते हैं: %s
+We recommend Level %d: %s | हम चरण %d का सुझाव देते हैं: %s
 We won't mark any lessons or recordings as done. | हम किसी भी पाठ या रिकॉर्डिंग को पूरा चिह्नित नहीं करेंगे।
 Everyday basics | रोज़मर्रा की बातचीत
 High-frequency everyday lines for getting started | शुरुआत के लिए सबसे काम आने वाले वाक्य
 When the power goes out | बिजली चली गई
 Nothing is recorded unless you tap Record, and any recording stays only on this phone. | जब तक आप रिकॉर्ड न दबाएँ, कुछ रिकॉर्ड नहीं होता, और कोई भी रिकॉर्डिंग केवल इसी फ़ोन पर रहती है।
-Record helper | मददगार की आवाज़ रिकॉर्ड करें
+Record your guide | रहनुमा की आवाज़ रिकॉर्ड करें
 Stop recording | रिकॉर्डिंग रोकें
-Play helper's voice | मददगार की आवाज़ सुनें
+Play your guide's voice | रहनुमा की आवाज़ सुनें
 Delete recording | रिकॉर्डिंग हटाएँ
 Personal recordings | निजी रिकॉर्डिंग
 Import a recording | रिकॉर्डिंग जोड़ें
 Two phones | दो फ़ोन
-Pair with a nurturer | मददगार से जोड़ें
+Pair with a guide | रहनुमा से जोड़ें
 Words in this story | इस कहानी के शब्द
 I'm helping someone learn | मैं किसी को सीखने में मदद कर रहा हूँ
 Kept privately on this phone only. | यह केवल इसी फ़ोन पर निजी रहती है।
@@ -180,10 +180,10 @@ Join live session | चल रहे सत्र में जुड़ें
 Start 2-phone session | दो फ़ोन सत्र शुरू करें
 Pair phones first | पहले दोनों फ़ोन जोड़ें
 Waiting for your partner to start… | साथी के शुरू करने का इंतज़ार है…
-Your nurturer moves to the next step. | आपके मददगार अगला चरण खोलते हैं।
+Your guide moves to the next step. | आपके रहनुमा अगला चरण खोलते हैं।
 End session | सत्र समाप्त करें
 Session ended. | सत्र समाप्त हुआ।
-Narration from your nurturer | मददगार की आवाज़ में विवरण
+Narration from your guide | रहनुमा की आवाज़ में विवरण
 Saved to Personal recordings | निजी रिकॉर्डिंग में सहेजा गया
 Choose a situation | कोई स्थिति चुनें
 Send feedback | राय भेजें
@@ -252,9 +252,9 @@ Pishi the shark | पिशी शार्क
 Save a recap to Personal recordings | निजी रिकॉर्डिंग में सारांश सहेजें
 Record session recap | सत्र का सारांश रिकॉर्ड करें
 Session recap | सत्र का सारांश
-Your helper | आपका मददगार
+Your guide | आपके रहनुमा
 Open in Personal recordings | निजी रिकॉर्डिंग में खोलें
-Session recap from your nurturer | आपके साथी की ओर से सारांश
+Session recap from your guide | आपके रहनुमा की ओर से सारांश
 Practise with someone | किसी के साथ अभ्यास करें
 Everyday routine in short steps | छोटे चरणों में रोज़मर्रा का काम
 Next | आगे

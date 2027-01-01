@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,11 +21,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
+/** Keeps what was tapped and drawn when the phone is turned. */
+private val PICKS = listSaver<Map<Int, String>, String>({ m -> m.flatMap { (k, v) -> listOf("$k", v) } }, { l -> l.chunked(2).associate { (k, v) -> k.toInt() to v } })
+
 /** Library entry card leading into two-screen Barrier information-gap games. */
 @Composable fun BarrierEntry(env: Env, open: (String) -> Unit) {
-    val done = BarrierKind.entries.count { "barrier:${it.wire}" in env.store.finished }
-    val sub = if (done == 0) tr("Two screens over Iroh or a QR link — no account needed") else tr("Played: %d of %d", done, BarrierKind.entries.size)
-    Entry("Half the facts each", null, sub, done == BarrierKind.entries.size, Pic(env, "friends")) { open("partner") }
+    val all = Barrier.kinds(env.content.halves); val done = all.count { "barrier:${it.wire}" in env.store.finished }
+    val sub = if (done == 0) tr("Two screens over Iroh or a QR link — no account needed") else tr("Played: %d of %d", done, all.size)
+    Entry("Half the facts each", null, sub, done == all.size, Pic(env, "friends")) { open("partner") }
 }
 
 /**
@@ -48,13 +52,14 @@ import kotlin.random.Random
     var helperScript by rememberSaveable { mutableStateOf(if (set.hindiFirst) "hi" else "ur") }
     var byEar by rememberSaveable { mutableStateOf(false) }
     var localView by rememberSaveable { mutableStateOf(BarrierRole.LEARNER.wire) }
-    var localPicks by remember(seed, round, kindWire) { mutableStateOf<Map<Int, String>>(emptyMap()) }
-    var localRevealed by remember(seed, round, kindWire) { mutableStateOf(false) }
+    var localPicks by rememberSaveable(seed, round, kindWire, stateSaver = PICKS) { mutableStateOf<Map<Int, String>>(emptyMap()) }
+    var localRevealed by rememberSaveable(seed, round, kindWire) { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
     var showQr by rememberSaveable { mutableStateOf(false) }
     var hintNote by remember { mutableStateOf<String?>(null) }
 
-    val activeKind = live?.kind ?: (BarrierKind.of(kindWire) ?: BarrierKind.GRID16)
+    val kinds = Barrier.kinds(env.content.halves)
+    val activeKind = (live?.kind ?: BarrierKind.of(kindWire)).takeIf { it in kinds } ?: BarrierKind.GRID16
     val activeSeed = live?.seed ?: seed
     val activeRound = live?.round ?: round
     val activeSymmetric = live?.symmetric ?: symmetric
@@ -62,8 +67,8 @@ import kotlin.random.Random
         activeSymmetric -> if (localView == BarrierRole.HELPER.wire || localView == BarrierRole.PEER_B.wire) BarrierRole.PEER_B else BarrierRole.PEER_A
         else -> if (localView == BarrierRole.HELPER.wire) BarrierRole.HELPER else BarrierRole.LEARNER
     }
-    val board = remember(activeKind, activeSeed, activeRound) { Barrier.build(activeKind, activeSeed, activeRound) }
-    val picks = live?.myPicks ?: localPicks
+    val board = remember(activeKind, activeSeed, activeRound) { Barrier.build(activeKind, activeSeed, activeRound, env.content.halves) }
+    val picks = (live?.myPicks ?: localPicks).filterValues { it.isNotEmpty() }
     val peerPicks = live?.peerPicks.orEmpty()
     val revealed = live?.revealed ?: localRevealed
 
@@ -77,7 +82,8 @@ import kotlin.random.Random
     val qrBitmap = remember(partnerUrl, showQr) { if (showQr) env.phone.qrBitmap(partnerUrl, 512) else null }
 
     fun pickSlot(slotIndex: Int, choice: String) {
-        if (revealed) return
+        // What was drawn is compared once the drawing is uncovered.
+        if (revealed && activeKind != BarrierKind.DRAW) return
         if (live != null) {
             val frame = PairProtocol.ControlFrame.BarrierPick(live.sessionId, live.round, slotIndex, choice, live.localRole.wire)
             env.liveBarrier = BarrierSync.apply(live, frame)
@@ -123,14 +129,14 @@ import kotlin.random.Random
 
     val askCount = board.slots.count { board.asksSlot(activeRole, it.index) }
     val filledCount = board.slots.count { board.asksSlot(activeRole, it.index) && it.index in picks }
-    val rightCount = board.slots.count { board.asksSlot(activeRole, it.index) && picks[it.index] == it.answer }
+    val rightCount = board.right(activeRole, picks)
 
     Page(
         if (isZeroEnglish) partnerLine(Line("نصف معلومات", "आधी जानकारी", "aadhi jaankaari", "Half the facts each")) else "Half the facts each",
         env,
         bottom = {
             if (!revealed) {
-                if (askCount > 0) Primary("Check together", enabled = filledCount > 0) { revealRound() }
+                if (askCount > 0) Primary("Check together", enabled = filledCount > 0 || activeKind == BarrierKind.DRAW) { revealRound() }
                 else Primary("Next card") { nextRound() }
             } else {
                 Primary("Next card") { nextRound() }
@@ -171,7 +177,7 @@ import kotlin.random.Random
                 } else {
                     val peerAskCount = board.slots.count { !board.asksSlot(activeRole, it.index) }
                     Text(tr("Synced live"), style = MaterialTheme.typography.titleMedium)
-                    if (peerAskCount > 0) Quiet(tr("Partner filled %d of %d", peerPicks.size, peerAskCount))
+                    if (peerAskCount > 0) Quiet(tr("Partner filled %d of %d", board.slots.count { !peerPicks[it.index].isNullOrEmpty() }, peerAskCount))
                     // 1-tap voice hint over Iroh
                     val rec = env.storyRecorder
                     if (rec.available) {
@@ -185,7 +191,7 @@ import kotlin.random.Random
                                                 stepId = "barrier:${activeRound}",
                                                 panelPath = "",
                                                 title = activeKind.title,
-                                                speaker = env.privateLibrary.profile.alias.ifBlank { "Helper" },
+                                                speaker = env.privateLibrary.profile.alias.ifBlank { "Guide" },
                                                 audioExt = imp.ext,
                                                 bytes = 0L,
                                                 sha256 = "",
@@ -222,17 +228,17 @@ import kotlin.random.Random
             Panel {
                 Text(tr("Choose a game"), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    BarrierKind.entries.forEach { k ->
+                    kinds.forEach { k ->
                         FilterChip(activeKind == k, { kindWire = k.wire; round = 0; localPicks = emptyMap(); localRevealed = false }, { Text(tr(k.title)) })
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(!symmetric, { symmetric = false }, { Text(tr("One helper")) })
+                    FilterChip(!symmetric, { symmetric = false }, { Text(tr("One guide")) })
                     FilterChip(symmetric, { symmetric = true }, { Text(tr("Two-way (50/50)")) })
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(localView == BarrierRole.LEARNER.wire, { localView = BarrierRole.LEARNER.wire }, { Text(if (symmetric) tr("Side A") else tr("Learner's half")) })
-                    FilterChip(localView == BarrierRole.HELPER.wire, { localView = BarrierRole.HELPER.wire }, { Text(if (symmetric) tr("Side B") else tr("Helper's half")) })
+                    FilterChip(localView == BarrierRole.HELPER.wire, { localView = BarrierRole.HELPER.wire }, { Text(if (symmetric) tr("Side B") else tr("Guide's half")) })
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(helperScript == "hi", { helperScript = "hi" }, { Text("हिन्दी") })
@@ -256,6 +262,11 @@ import kotlin.random.Random
             }
         }
 
+        if (activeKind.scene) {
+            // On one phone, both halves are in the same picks. Between two, the other's drawing comes with theirs.
+            val across = Barrier.sheetOf(partnerRole.takeIf { activeSymmetric } ?: BarrierRole.LEARNER)
+            HalfScreen(env, board, activeRole, picks, if (live != null) peerPicks[across] else picks[across], revealed, byEar, helperScript, ::pickSlot)
+        } else {
         // Known facts (shown to Helper or to the 50% known slots of peerA / peerB)
         val knownSlots = board.slots.filter { board.knowsSlot(activeRole, it.index) }
         if (knownSlots.isNotEmpty()) {
@@ -283,7 +294,7 @@ import kotlin.random.Random
             Text(tr("Ask your partner"), style = MaterialTheme.typography.titleMedium)
             if (activeKind == BarrierKind.GRID16) {
                 Quiet("Tap the pictures in the order your partner describes.")
-                board.tiles.chunked(4).forEach { rowTiles ->
+                Look(1.2f) { board.tiles.chunked(4).forEach { rowTiles ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         rowTiles.forEach { pic ->
                             val chosenSlot = askedSlots.find { picks[it.index] == pic }
@@ -325,7 +336,7 @@ import kotlin.random.Random
                             }
                         }
                     }
-                }
+                } }
             } else {
                 askedSlots.forEach { sl ->
                     Panel {
@@ -351,6 +362,8 @@ import kotlin.random.Random
                     }
                 }
             }
+        }
+
         }
 
         if (revealed && askCount > 0) {

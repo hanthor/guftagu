@@ -1,119 +1,777 @@
 # guest | Welcoming a guest
-= دروازے پر گھنٹی بجی ہے۔ گھر والا دروازہ کھول کر مہمان کو دیکھ کر مسکراتا ہے۔ | दरवाज़े पर घंटी बजी है। घर वाला दरवाज़ा खोलकर मेहमान को देखकर मुस्कुराता है। | darwaaze par ghanti baji hai. ghar waala darwaaza khol kar mehmaan ko dekh kar muskuraata hai. | The doorbell rings. The host opens the door and smiles at the guest.
-~ کوئی گھر آیا ہے، میزبان خوش ہو کر استقبال کر رہا ہے۔ | कोई घर आया है, घर वाला ख़ुश होकर स्वागत कर रहा है। | koi ghar aaya hai, mezbaan khush ho kar swaagat kar raha hai. | Someone has arrived at the house, and the host happily greets them.
+= مہمان دروازے پر کھڑا ہے اور گھنٹی بجا رہا ہے۔ | मेहमान दरवाज़े पर खड़ा है और घंटी बजा रहा है। | mehmaan darwaaze par khada hai aur ghanti baja raha hai. | The guest is standing at the door, ringing the bell.
+~ کوئی گھر آیا ہے اور دروازہ ابھی بند ہے۔ | कोई घर आया है और दरवाज़ा अभी बंद है। | koi ghar aaya hai aur darwaaza abhi band hai. | Someone has come to the house, and the door is still shut.
 = میزبان ہاتھ جوڑ کر یا آداب کر کے مہمان کو اندر آنے کے لیے کہتا ہے۔ | घर वाला हाथ जोड़कर या आदाब करके मेहमान को अंदर आने के लिए कहता है। | mezbaan haath jod kar ya aadaab karke mehmaan ko andar aane ke liye kehta hai. | The host greets politely and invites the guest to come inside.
 ~ وہ انھیں بڑے ادب سے گھر کے اندر بلا رہا ہے۔ | वह उन्हें बड़े अदब से घर के अंदर बुला रहा है। | vo unhen bade adab se ghar ke andar bula raha hai. | They are politely calling the guest into the home.
-= مہمان کمرے میں آ کر بیٹھ جاتا ہے اور دونوں حال چال پوچھتے ہیں۔ | मेहमान कमरे में आकर बैठ जाता है और दोनों हाल-चाल पूछते हैं। | mehmaan kamre mein aa kar baith jaata hai aur donon haal-chaal poochhte hain. | The guest sits in the room and both ask how the other is doing.
-~ دونوں آرام سے بیٹھ کر ایک دوسرے کی خیریت پوچھ رہے ہیں۔ | दोनों आराम से बैठकर एक-दूसरे का हाल-चाल पूछ रहे हैं। | donon aaraam se baith kar ek doosre ki khairiyat poochh rahe hain. | Both are seated comfortably, asking after each other.
-= گھر والا ٹرے میں پانی اور چائے لا کر مہمان کو پیش کرتا ہے۔ | घर वाला ट्रे में पानी और चाय लाकर मेहमान को पेश करता है। | ghar waala tre mein paani aur chaai la kar mehmaan ko pesh karta hai. | The host brings water and tea on a tray and offers it to the guest.
-~ مہمان کی خاطر داری کے لیے گرم چائے اور پانی آ گیا ہے۔ | मेहमान के आदर-सत्कार के लिए गरम चाय और पानी आ गया है। | mehmaan ki khaatirdaari ke liye garam chaai aur paani aa gaya hai. | Warm tea and water have arrived as hospitality for the guest.
++ آئیے، آئیے! اندر آئیے۔ | आइए, आइए! अंदर आइए। | aaiye, aaiye! andar aaiye. | Come in, come in!
+= مہمان بیٹھ جاتا ہے اور گھر والا ٹرے میں چائے لاتا ہے۔ | मेहमान बैठ जाता है और घर वाला ट्रे में चाय लाता है। | mehmaan baith jaata hai aur ghar waala tre mein chaai laata hai. | The guest sits down, and the host brings tea on a tray.
+~ گھر والے کے ہاتھ میں ٹرے ہے اور مہمان چائے لے رہا ہے۔ | घर वाले के हाथ में ट्रे है और मेहमान चाय ले रहा है। | ghar waale ke haath mein tre hai aur mehmaan chaai le raha hai. | The host has a tray in his hands, and the guest is taking some tea.
++ لیجیے، چائے پیجیے۔ | लीजिए, चाय पीजिए। | leejiye, chaai peejiye. | Here, have some tea.
+= دونوں چائے پیتے ہیں اور ایک دوسرے کا حال پوچھتے ہیں۔ | दोनों चाय पीते हैं और एक-दूसरे का हाल पूछते हैं। | donon chaai peete hain aur ek doosre ka haal poochhte hain. | They both drink tea and ask how the other is doing.
+~ دونوں آرام سے بیٹھ کر باتیں کر رہے ہیں۔ | दोनों आराम से बैठकर बातें कर रहे हैं। | donon aaraam se baith kar baaten kar rahe hain. | Both are sitting comfortably and talking.
++ گھر میں سب کیسے ہیں؟ | घर में सब कैसे हैं? | ghar mein sab kaise hain? | How is everyone at home?
 
 # chai_stall | At the chai stall
 = ایک آدمی سڑک کنارے چائے کی دکان کے پاس رک جاتا ہے۔ | एक आदमी सड़क किनारे चाय की दुकान के पास रुक जाता है। | ek aadmi sadak kinaare chaai ki dukaan ke paas ruk jaata hai. | A man stops beside a roadside chai stall.
 ~ راستے میں چلتے ہوئے وہ ٹھیلے پر چائے پینے آیا ہے۔ | रास्ते में चलते हुए वह ठेले पर चाय पीने आया है। | raaste mein chalte hue vo thele par chaai peene aaya hai. | Walking along the road, he has come to the stall for tea.
-= وہ چائے والے سے کہتا ہے: ایک کڑک ادرک والی چائے دے دیجیے۔ | वह चाय वाले से कहता है: एक कड़क अदरक वाली चाय दे दीजिए। | vo chaai waale se kehta hai: ek kadak adrak waali chaai de deejiye. | He asks the chai seller for one strong ginger tea.
+= وہ چائے والے سے کہتا ہے: دو کڑک چائے دے دیجیے۔ | वह चाय वाले से कहता है: दो कड़क चाय दे दीजिए। | vo chaai waale se kehta hai: do kadak chaai de deejiye. | He asks the chai seller for two strong teas.
 ~ گاہک دکاندار کو اپنا آرڈر بتا رہا ہے۔ | ग्राहक दुकानदार को अपना ऑर्डर बता रहा है। | gaahak dukaandaar ko apna order bata raha hai. | The customer is giving his order to the seller.
++ دو کڑک چائے دے دیجیے۔ | दो कड़क चाय दे दीजिए। | do kadak chaai de deejiye. | Two strong teas, please.
 = چائے والا پتیلی سے چھان کر گرم چائے کپ میں ڈال رہا ہے۔ | चाय वाला पतीली से छानकर गरम चाय कप में डाल रहा है। | chaai waala pateeli se chhaan kar garam chaai kap mein daal raha hai. | The chai seller strains steaming tea from the pot into a cup.
 ~ بھاپ اڑتی ہوئی چائے گلاس میں نکالی جا رہی ہے۔ | भाप उड़ती हुई चाय गिलास में निकाली जा रही है। | bhaap udti hui chaai gilaas mein nikaali ja rahi hai. | Steaming hot tea is being poured into the cup.
-= گاہک پیسے دے کر چائے لیتا ہے اور خوشی سے پہلا گھونٹ بھرتا ہے۔ | ग्राहक पैसे देकर चाय लेता है और ख़ुशी से पहला घूँट भरता है। | gaahak paise de kar chaai leta hai aur khushi se pehla ghoont bharta hai. | The customer pays, takes the tea, and happily takes the first sip.
-~ چائے ہاتھ میں آ گئی ہے اور اب وہ اس کا مزہ لے رہا ہے۔ | चाय हाथ में आ गई है और अब वह उसका मज़ा ले रहा है। | chaai haath mein aa gayi hai aur ab vo us ka maza le raha hai. | He has the tea in hand and is now enjoying it.
+= گاہک پیسے دیتا ہے اور چائے والا اسے چائے دیتا ہے۔ | गाहक पैसे देता है और चाय वाला उसे चाय देता है। | gaahak paise deta hai aur chaai waala use chaai deta hai. | The customer pays, and the chai seller hands him the tea.
+~ چائے تیار ہے اور گاہک خوشی سے لے رہا ہے۔ | चाय तैयार है और गाहक ख़ुशी से ले रहा है। | chaai taiyaar hai aur gaahak khushi se le raha hai. | The tea is ready, and the customer is glad to take it.
++ کتنے پیسے ہوئے؟ | कितने पैसे हुए? | kitne paise hue? | How much is that?
 
 # directions | Asking the way
 = ایک مسافر ہاتھ میں نقشہ یا فون لیے سڑک پر کچھ ڈھونڈ رہا ہے۔ | एक मुसाफ़िर हाथ में नक़्शा या फ़ोन लिए सड़क पर कुछ ढूँढ रहा है। | ek musaafir haath mein naqsha ya phone liye sadak par kuchh dhoondh raha hai. | A traveller stands on the street holding a map or phone, looking for the way.
 ~ لگتا ہے وہ راستہ بھٹک گیا ہے اور جگہ تلاش کر رہا ہے۔ | लगता है वह रास्ता भटक गया है और जगह तलाश कर रहा है। | lagta hai vo raasta bhatak gaya hai aur jagah talaash kar raha hai. | It looks like they lost their way and are searching for the place.
 = وہ ایک مقامی آدمی سے رک کر راستہ پوچھتا ہے۔ | वह एक स्थानीय आदमी से रुककर रास्ता पूछता है। | vo ek sthaaniya aadmi se ruk kar raasta poochhta hai. | They stop a local passer-by to ask for directions.
 ~ مسافر سامنے کھڑے آدمی سے مدد مانگ رہا ہے۔ | मुसाफ़िर सामने खड़े आदमी से मदद माँग रहा है। | musaafir saamne khade aadmi se madad maang raha hai. | The traveller is asking the person nearby for help.
++ بھائی صاحب، اسٹیشن کہاں ہے؟ | भाई साहब, स्टेशन कहाँ है? | bhai saahab, station kahaan hai? | Excuse me, where is the station?
 = وہ آدمی ہاتھ سے اشارہ کر کے بتاتا ہے: سیدھے جا کر دائیں مڑ جائیے۔ | वह आदमी हाथ से इशारा करके बताता है: सीधे जाकर दाएँ मुड़ जाइए। | vo aadmi haath se ishaara kar ke bataata hai: seedhe ja kar daaen mud jaaiye. | The local points and explains: go straight and turn right.
 ~ دوسرا آدمی انگلی دکھا کر صحیح گلی سمجھا رہا ہے۔ | दूसरा आदमी उँगली दिखाकर सही गली समझा रहा है। | doosra aadmi ungli dikha kar sahi gali samjha raha hai. | The other person points to show the right turn.
++ سیدھے جا کر دائیں مڑ جائیے۔ | सीधे जाकर दाएँ मुड़ जाइए। | seedhe ja kar daaen mud jaaiye. | Go straight and turn right.
 = مسافر شکریہ کہہ کر بتائے ہوئے راستے پر چل پڑتا ہے۔ | मुसाफ़िर शुक्रिया कहकर बताए हुए रास्ते पर चल पड़ता है। | musaafir shukriya keh kar bataaye hue raaste par chal padta hai. | The traveller thanks them and sets off down the pointed street.
 ~ اب اسے راستہ مل گیا ہے اور وہ آگے بڑھ رہا ہے۔ | अब उसे रास्ता मिल गया है और वह आगे बढ़ रहा है। | ab use raasta mil gaya hai aur vo aage badh raha hai. | Now they know the way and continue walking on.
++ بہت شکریہ! | बहुत शुक्रिया! | bahut shukriya! | Thank you very much!
 
 # bazaar | In the market
 = بازار میں رنگ برنگی سبزیوں اور پھلوں کی دکان سجی ہوئی ہے۔ | बाज़ार में रंग-बिरंगी सब्ज़ियों और फलों की दुकान सजी हुई है। | bazaar mein rang-birangi sabziyon aur phalon ki dukaan saji hui hai. | A colourful stall of fresh fruit and vegetables sits in the market.
-~ خریدار تازہ ٹماٹر اور آم دیکھ کر رک جاتی ہے۔ | ख़रीदार ताज़ा टमाटर और आम देखकर रुक जाती है। | khareedaar taaza tamaatar aur aam dekh kar ruk jaati hai. | A shopper stops to look at the fresh tomatoes and mangoes.
-= خریدار دکاندار سے پوچھتی ہے: یہ آم کتنے روپے کلو ہیں؟ | ख़रीदार दुकानदार से पूछती है: ये आम कितने रुपये किलो हैं? | khareedaar dukaandaar se poochhti hai: ye aam kitne rupaye kilo hain? | The shopper asks the seller how much the mangoes are per kilo.
-~ وہ چیزوں کا دام جاننے کے لیے بات کر رہی ہے۔ | वह चीज़ों का दाम जानने के लिए बात कर रही है। | vo cheezon ka daam jaanne ke liye baat kar rahi hai. | She is speaking with the shopkeeper to find out the price.
-= دکاندار ترازو پر پھل تول کر تھیلی میں رکھ دیتا ہے۔ | दुकानदार तराज़ू पर फल तौलकर थैली में रख देता है। | dukaandaar taraazoo par phal taul kar thaili mein rakh deta hai. | The seller weighs the fruit on the scale and puts it in a bag.
-~ وزن ناپ کر سامان پیک کیا جا رہا ہے۔ | वज़न नापकर सामान पैक किया जा रहा है। | wazan naap kar saamaan pack kiya ja raha hai. | The produce is being weighed and packed up.
-= خریدار پیسے دے کر تھیلا اٹھاتی ہے اور گھر چل پڑتی ہے۔ | ख़रीदार पैसे देकर थैला उठाती है और घर चल पड़ती है। | khareedaar paise de kar thaila uthaati hai aur ghar chal padti hai. | The shopper pays, picks up the bag, and heads home.
-~ خریداری پوری ہو گئی اور وہ سامان لے کر لوٹ رہی ہے۔ | ख़रीदारी पूरी हो गई और वह सामान लेकर लौट रही है। | khareedaari poori ho gayi aur vo saamaan le kar laut rahi hai. | The shopping is done and she is heading back with her bag.
+~ خریدار تازہ ٹماٹر دیکھ کر رک جاتی ہے۔ | ख़रीदार ताज़ा टमाटर देखकर रुक जाती है। | khareedaar taaza tamaatar dekh kar ruk jaati hai. | A shopper stops to look at the fresh tomatoes.
+= خریدار دام پوچھتی ہے اور دکاندار ٹماٹر تول رہا ہے۔ | ख़रीदार दाम पूछती है और दुकानदार टमाटर तौल रहा है। | khareedaar daam poochhti hai aur dukaandaar tamaatar taul raha hai. | The shopper asks the price, and the seller is weighing tomatoes.
+~ دکاندار کے پاس ترازو ہے اور وہ ہاتھ سے دام بتا رہا ہے۔ | दुकानदार के पास तराज़ू है और वह हाथ से दाम बता रहा है। | dukaandaar ke paas taraazoo hai aur vo haath se daam bata raha hai. | The seller has a pair of scales, and he shows the price with his hand.
++ ٹماٹر کتنے روپے کلو ہیں؟ | टमाटर कितने रुपये किलो हैं? | tamaatar kitne rupaye kilo hain? | How much are the tomatoes per kilo?
++ پچاس روپے کلو۔ | पचास रुपये किलो। | pachaas rupaye kilo. | Fifty rupees a kilo.
+= خریدار کو دام زیادہ لگتا ہے اور وہ چار انگلیاں دکھاتی ہے۔ | ख़रीदार को दाम ज़्यादा लगता है और वह चार उँगलियाँ दिखाती है। | khareedaar ko daam zyaada lagta hai aur vo chaar ungliyaan dikhaati hai. | The shopper finds that too much, and she holds up four fingers.
+~ وہ ہنس کر کم دام مانگ رہی ہے۔ | वह हँसकर कम दाम माँग रही है। | vo hans kar kam daam maang rahi hai. | She smiles and asks for a lower price.
++ چالیس میں دے دیجیے۔ | चालीस में दे दीजिए। | chaalees mein de deejiye. | Let me have them for forty.
+= دکاندار مان جاتا ہے اور ٹماٹر اس کے تھیلے میں ڈال دیتا ہے۔ | दुकानदार मान जाता है और टमाटर उसके थैले में डाल देता है। | dukaandaar maan jaata hai aur tamaatar us ke thaile mein daal deta hai. | The seller agrees and puts the tomatoes in her bag.
+~ اب ٹماٹر خریدار کے تھیلے میں ہیں۔ | अब टमाटर ख़रीदार के थैले में हैं। | ab tamaatar khareedaar ke thaile mein hain. | Now the tomatoes are in the shopper's bag.
++ اچھا، لے لیجیے۔ | अच्छा, ले लीजिए। | achchha, le leejiye. | All right, take them.
 
 # spill | Spilling tea
 = دونوں دوست میز پر بیٹھے باتیں کر رہے ہیں اور سامنے چائے رکھی ہے۔ | दोनों दोस्त मेज़ पर बैठे बातें कर रहे हैं और सामने चाय रखी है। | donon dost mez par baithe baaten kar rahe hain aur saamne chaai rakhi hai. | Two friends sit chatting at a table with cups of tea in front of them.
 ~ چائے کی پیالیاں میز پر دھری ہیں اور ماحول خوشگوار ہے۔ | चाय की प्यालियाँ मेज़ पर धरी हैं और माहौल ख़ुशगवार है। | chaai ki pyaaliyaan mez par dhari hain aur maahaul khushgawaar hai. | Cups of tea sit on the table in a relaxed moment.
 = بات کرتے ہوئے ہاتھ لگ جاتا ہے اور پیالی الٹ کر چائے گر جاتی ہے۔ | बात करते हुए हाथ लग जाता है और प्याली उलटकर चाय गिर जाती है। | baat karte hue haath lag jaata hai aur pyaali ulat kar chaai gir jaati hai. | While gesturing, a hand bumps the cup and tea spills across the table.
 ~ غلطی سے کپ ہل گیا اور گرم چائے میز پر پھیل گئی ہے۔ | ग़लती से कप हिल गया और गरम चाय मेज़ पर फैल गई है। | ghalti se kap hil gaya aur garam chaai mez par phail gayi hai. | By accident the cup tipped over and hot tea spread everywhere.
-= گرنے والا گھبرا کر معافی مانگتا ہے: ارے، معاف کیجیے! | गिराने वाला घबराकर माफ़ी माँगता है: अरे, माफ़ कीजिए! | giraane waala ghabra kar maafi maangta hai: are, maaf keejiye! | The one who knocked it apologizes awkwardly, looking embarrassed.
-~ اسے بہت شرمندگی ہو رہی ہے اور وہ معافی مانگ رہا ہے۔ | उसे बहुत शर्मिंदगी हो रही है और वह माफ़ी माँग रहा है। | use bahut sharmindagi ho rahi hai aur vo maafi maang raha hai. | He feels very embarrassed and is saying sorry.
-= دوست مسکرا کر کہتا ہے کوئی بات نہیں، اور دونوں کپڑے سے میز صاف کرتے ہیں۔ | दोस्त मुस्कुराकर कहता है कोई बात नहीं, और दोनों कपड़े से मेज़ साफ़ करते हैं। | dost muskura kar kehta hai koi baat nahin, aur donon kapde se mez saaf karte hain. | The friend smiles saying it is fine, and both wipe the table clean together.
-~ اب ناراضگی نہیں، دونوں مل کر گیلی جگہ پونچھ رہے ہیں۔ | अब नाराज़गी नहीं, दोनों मिलकर गीली जगह पोंछ रहे हैं। | ab naaraazgi nahin, donon mil kar geeli jagah ponchh rahe hain. | No one is upset, and together they wipe away the spill.
++ ارے! چائے گر گئی! | अरे! चाय गिर गई! | are! chaai gir gayi! | Oh no! The tea has spilled!
+= گرانے والا معافی مانگتا ہے اور میز صاف کرتا ہے۔ | गिराने वाला माफ़ी माँगता है और मेज़ साफ़ करता है। | giraane waala maafi maangta hai aur mez saaf karta hai. | The one who spilled it says sorry and wipes the table.
+~ میز پر چائے پھیلی ہے اور وہ کپڑے سے صاف کر رہا ہے۔ | मेज़ पर चाय फैली है और वह कपड़े से साफ़ कर रहा है। | mez par chaai phaili hai aur vo kapde se saaf kar raha hai. | There is tea all over the table, and he is cleaning it up with a cloth.
++ معاف کیجیے، غلطی ہو گئی۔ | माफ़ कीजिए, ग़लती हो गई। | maaf keejiye, ghalti ho gayi. | I'm sorry, that was my mistake.
+= دوست مسکرا کر کہتی ہے کہ کوئی بات نہیں۔ | दोस्त मुस्कुराकर कहती है कि कोई बात नहीं। | dost muskura kar kehti hai ke koi baat nahin. | His friend smiles and says it doesn't matter.
+~ اب میز صاف ہے اور دونوں پھر مسکرا رہے ہیں۔ | अब मेज़ साफ़ है और दोनों फिर मुस्कुरा रहे हैं। | ab mez saaf hai aur donon phir muskura rahe hain. | Now the table is clean, and they are both smiling again.
++ کوئی بات نہیں۔ | कोई बात नहीं। | koi baat nahin. | It doesn't matter.
 
 # borrow | Borrowing something
 = کھانے کا وقت ہے لیکن رسوئی میں چینی یا نمک ختم ہو گیا ہے۔ | खाने का वक़्त है लेकिन रसोई में चीनी या नमक ख़त्म हो गया है। | khaane ka waqt hai lekin rasoi mein cheeni ya namak khatm ho gaya hai. | It is cooking time, and the jar in the kitchen is completely empty.
 ~ خالی ڈبہ دیکھ کر اسے پڑوسی کی یاد آتی ہے۔ | खाली डिब्बा देखकर उसे पड़ोसी की याद आती है। | khaali dibba dekh kar use padosi ki yaad aati hai. | Seeing the empty tin, they think of asking their neighbour.
++ ارے، چینی ختم ہو گئی! | अरे, चीनी ख़त्म हो गई! | are, cheeni khatm ho gayi! | Oh, we're out of sugar!
 = وہ پڑوسی کے دروازے پر دستک دے کر پیار سے کچھ مانگتی ہے۔ | वह पड़ोसी के दरवाज़े पर दस्तक देकर प्यार से कुछ माँगती है। | vo padosi ke darwaaze par dastak de kar pyaar se kuchh maangti hai. | She knocks on the neighbour's door and politely asks to borrow a little.
 ~ پڑوسی سے تھوڑی سی مدد مانگی جا رہی ہے۔ | पड़ोसी से थोड़ी सी मदद माँगी जा रही है। | padosi se thodi si madad maangi ja rahi hai. | She is politely requesting a small favour from her neighbour.
 = پڑوسی خوشی سے کٹوری میں چینی لا کر اس کے ہاتھ میں دے دیتی ہے۔ | पड़ोसी ख़ुशी से कटोरी में चीनी लाकर उसके हाथ में दे देती है। | padosi khushi se katori mein cheeni la kar us ke haath mein de deti hai. | The neighbour gladly hands over a bowl of sugar.
 ~ ہمسایہ مسکرا کر مدد کے لیے سامان دے رہا ہے۔ | पड़ोसी मुस्कुराकर मदद के लिए सामान दे रहा है। | padosi muskura kar madad ke liye saamaan de raha hai. | Smiling, the neighbour passes over what is needed.
-= اگلے دن وہ کٹوری بھر کر واپس کرتی ہے اور دل سے شکریہ ادا کرتی ہے۔ | अगले दिन वह कटोरी भरकर वापस करती है और दिल से शुक्रिया अदा करती है। | agle din vo katori bhar kar waapas karti hai aur dil se shukriya ada karti hai. | The next day she returns the bowl refilled and thanks them warmly.
-~ اب ادھار چکایا جا رہا ہے اور دوستی اور پکی ہو گئی ہے۔ | अब उधार लौटाया जा रहा है और दोस्ती और पक्की हो गई है। | ab udhaar lautaaya ja raha hai aur dosti aur pakki ho gayi hai. | The favour is returned and their friendship grows warmer.
++ کیا تھوڑی چینی ملے گی؟ | क्या थोड़ी चीनी मिलेगी? | kya thodi cheeni milegi? | Could I have a little sugar?
++ ہاں، ہاں، لے لو۔ | हाँ, हाँ, ले लो। | haan, haan, le lo. | Yes, of course, take some.
+= اگلے دن وہ شکریہ کہنے آتی ہے اور ساتھ میں لڈو لاتی ہے۔ | अगले दिन वह शुक्रिया कहने आती है और साथ में लड्डू लाती है। | agle din vo shukriya kehne aati hai aur saath mein laddoo laati hai. | The next day she comes to say thank you and brings laddoos.
+~ پڑوسن مٹھائی دیکھ کر بہت خوش ہے۔ | पड़ोसन मिठाई देखकर बहुत ख़ुश है। | padosan mithaai dekh kar bahut khush hai. | The neighbour is very happy to see the sweets.
++ یہ آپ کے لیے ہیں۔ | ये आपके लिए हैं। | ye aap ke liye hain. | These are for you.
 
 # auto | Taking an auto
 = سڑک کے کنارے کھڑے ہو کر ایک مسافر آٹو کو ہاتھ دے کر روکتا ہے۔ | सड़क के किनारे खड़े होकर एक मुसाफ़िर ऑटो को हाथ देकर रोकता है। | sadak ke kinaare khade ho kar ek musaafir auto ko haath de kar rokta hai. | Standing at the kerb, a passenger waves down an auto-rickshaw.
 ~ وہ کہیں جانے کے لیے سواری تلاش کر رہا ہے۔ | वह कहीं जाने के लिए सवारी तलाश कर रहा है। | vo kahin jaane ke liye sawaari talaash kar raha hai. | He is hailing a ride to get across town.
++ آٹو! رکیے! | ऑटो! रुकिए! | auto! rukiye! | Auto! Stop!
 = مسافر ڈرائیور سے پوچھتا ہے: اسٹیشن چلیں گے؟ کرایہ کتنا ہوگا؟ | मुसाफ़िर ड्राइवर से पूछता है: स्टेशन चलेंगे? किराया कितना होगा? | musaafir driver se poochhta hai: station chalenge? kiraaya kitna hoga? | The passenger asks if they will go to the station and how much the fare will be.
 ~ دونوں کے بیچ جانے کی جگہ اور کرایے پر بات ہو رہی ہے۔ | दोनों के बीच जाने की जगह और किराये पर बात हो रही है। | donon ke beech jaane ki jagah aur kiraaye par baat ho rahi hai. | Both are agreeing on the destination and fare before setting off.
++ اسٹیشن چلیں گے؟ | स्टेशन चलेंगे? | station chalenge? | Will you go to the station?
++ ہاں، سو روپے لگیں گے۔ | हाँ, सौ रुपये लगेंगे। | haan, sau rupaye lagenge. | Yes, that'll be a hundred rupees.
 = کرایہ طے ہونے پر مسافر پیچھے بیٹھ جاتا ہے اور آٹو چل پڑتا ہے۔ | किराया तय होने पर मुसाफ़िर पीछे बैठ जाता है और ऑटो चल पड़ता है। | kiraaya tay hone par musaafir peechhe baith jaata hai aur auto chal padta hai. | Once the fare is agreed, the passenger hops in and the auto pulls away.
 ~ وہ گلیوں سے ہوتے ہوئے منزل کی طرف بڑھ رہے ہیں۔ | वह गलियों से होते हुए मंज़िल की तरफ़ बढ़ रहे हैं। | vo galiyon se hote hue manzil ki taraf badh rahe hain. | They are weaving through the streets toward the destination.
-= اسٹیشن پہنچ کر مسافر پیسے دیتا ہے اور سامان لے کر اتر جاتا ہے۔ | स्टेशन पहुँचकर मुसाफ़िर पैसे देता है और सामान लेकर उतर जाता है। | station pahunch kar musaafir paise deta hai aur saamaan le kar utar jaata hai. | At the station the passenger pays, takes his bag, and steps out.
+= وہاں پہنچ کر مسافر اتر جاتا ہے اور پیسے دیتا ہے۔ | वहाँ पहुँचकर मुसाफ़िर उतर जाता है और पैसे देता है। | wahaan pahunch kar musaafir utar jaata hai aur paise deta hai. | When they get there, the passenger gets out and pays.
 ~ سفر ختم ہوا اور کرایہ ادا کیا جا رہا ہے۔ | सफ़र ख़त्म हुआ और किराया अदा किया जा रहा है। | safar khatm hua aur kiraaya ada kiya ja raha hai. | The ride has ended and the fare is being handed over.
++ یہ لیجیے۔ شکریہ! | यह लीजिए। शुक्रिया! | yeh leejiye. shukriya! | Here you are. Thank you!
 
 # pharmacy | At the pharmacy
 = ایک آدمی کو ہلکا سر درد یا کھانسی ہے اور وہ دوا کی دکان پر جاتا ہے۔ | एक आदमी को हल्का सिरदर्द या खाँसी है और वह दवा की दुकान पर जाता है। | ek aadmi ko halka sirdard ya khaansi hai aur vo dawa ki dukaan par jaata hai. | A man feels unwell with a headache or cough and heads to the pharmacy.
 ~ طبیعت ٹھیک نہ ہونے کی وجہ سے وہ میڈیکل اسٹور پر آیا ہے۔ | तबीयत ठीक न होने की वजह से वह मेडिकल स्टोर पर आया है। | tabiyat theek na hone ki wajah se vo medical store par aaya hai. | Not feeling well, he has come to the medical shop.
 = وہ دکاندار سے اپنی تکلیف بتا کر دوائی مانگتا ہے۔ | वह दुकानदार से अपनी तकलीफ़ बताकर दवाई माँगता है। | vo dukaandaar se apni takleef bata kar dawaai maangta hai. | He describes how he feels and asks the pharmacist for medicine.
 ~ کاؤنٹر پر کھڑے آدمی کو بتایا جا رہا ہے کہ مسئلہ کیا ہے۔ | काउंटर पर खड़े आदमी को बताया जा रहा है कि मसला क्या है। | counter par khade aadmi ko bataaya ja raha hai ke masla kya hai. | He is explaining the symptoms to the person behind the counter.
++ مجھے زکام ہے۔ کوئی دوائی ہے؟ | मुझे ज़ुकाम है। कोई दवाई है? | mujhe zukaam hai. koi dawaai hai? | I have a cold. Do you have anything for it?
 = دکاندار دوا کا پتہ نکال کر بتاتا ہے: دن میں دو بار کھانی ہے۔ | दुकानदार दवा का पत्ता निकालकर बताता है: दिन में दो बार खानी है। | dukaandaar dawa ka patta nikaal kar bataata hai: din mein do baar khaani hai. | The pharmacist hands over the strip and explains to take it twice a day.
 ~ دکاندار انگلیوں سے خوراک اور وقت سمجھا رہا ہے۔ | दुकानदार उँगलियों से ख़ुराक और वक़्त समझा रहा है। | dukaandaar ungliyon se khuraak aur waqt samjha raha hai. | The shopkeeper uses his fingers to explain the dose and timing.
++ دن میں دو بار لیجیے۔ | दिन में दो बार लीजिए। | din mein do baar leejiye. | Take it twice a day.
 = وہ پیسے دے کر دوائی بیگ میں رکھتا ہے اور سکون سے باہر نکلتا ہے۔ | वह पैसे देकर दवाई बैग में रखता है और सुकून से बाहर निकलता है। | vo paise de kar dawaai bag mein rakhta hai aur sukoon se baahar nikalta hai. | He pays, puts the medicine away, and leaves relieved.
 ~ دوائی مل گئی ہے اور اب وہ آرام کرنے گھر جا رہا ہے۔ | दवाई मिल गई है और अब वह आराम करने घर जा रहा है। | dawaai mil gayi hai aur ab vo aaraam karne ghar ja raha hai. | He has the medicine and is heading home to rest.
++ شکریہ! | शुक्रिया! | shukriya! | Thank you!
 
 # powercut | When the power goes out
-= شام کا وقت ہے، پورا گھر پنکھے اور بتی کے نیچے بیٹھا ہے۔ | शाम का वक़्त है, पूरा घर पंखे और बत्ती के नीचे बैठा है। | shaam ka waqt hai, poora ghar pankhe aur batti ke neeche baitha hai. | It is evening, and the family sits together under the fan and lights.
-~ گھر میں روشنی ہے اور سب آرام سے بیٹھے ہیں۔ | घर में रोशनी है और सब आराम से बैठे हैं। | ghar mein roshni hai aur sab aaraam se baithe hain. | The house is bright and everyone is relaxing indoors.
+= شام کا وقت ہے۔ ماں اور بچہ ساتھ بیٹھے کتاب پڑھ رہے ہیں۔ | शाम का वक़्त है। माँ और बच्चा साथ बैठे किताब पढ़ रहे हैं। | shaam ka waqt hai. maan aur bachcha saath baithe kitaab padh rahe hain. | It is evening. A mother and child are sitting together, reading a book.
+~ کمرے میں روشنی ہے اور پنکھا چل رہا ہے۔ | कमरे में रोशनी है और पंखा चल रहा है। | kamre mein roshni hai aur pankha chal raha hai. | The room is bright, and the fan is running.
 = اچانک بجلی چلی جاتی ہے، پنکھا رک جاتا ہے اور اندھیرا چھا جاتا ہے۔ | अचानक बिजली चली जाती है, पंखा रुक जाता है और अँधेरा छा जाता है। | achaanak bijli chali jaati hai, pankha ruk jaata hai aur andhera chha jaata hai. | Suddenly the power cuts out, the fan stops, and the room turns dark.
 ~ پورے کمرے کی بتی گل ہو گئی ہے اور سب چونک جاتے ہیں۔ | पूरे कमरे की बत्ती गुल हो गई है और सब चौंक जाते हैं। | poore kamre ki batti gul ho gayi hai aur sab chaunk jaate hain. | The lights go completely dark and everyone looks up in surprise.
++ ارے، بجلی چلی گئی! | अरे, बिजली चली गई! | are, bijli chali gayi! | Oh, the power's gone!
 = کوئی جلدی سے فون کی ٹارچ یا موم بتی جلا کر روشنی کرتا ہے۔ | कोई जल्दी से फ़ोन की टॉर्च या मोमबत्ती जलाकर रोशनी करता है। | koi jaldi se phone ki torch ya mombatti jala kar roshni karta hai. | Someone quickly lights a candle or turns on a phone flashlight.
 ~ اندھیرے میں چھوٹی سی روشنی جلائی جا رہی ہے۔ | अँधेरे में छोटी सी रोशनी जलाई जा रही है। | andhere mein chhoti si roshni jalaai ja rahi hai. | A small light is lit to push back the darkness.
-= سب کھڑکی کے پاس بیٹھ کر ہوا میں باتیں کرتے ہیں، جب تک بجلی نہ آئے۔ | सब खिड़की के पास बैठकर हवा में बातें करते हैं, जब तक बिजली न आए। | sab khidki ke paas baith kar hawa mein baaten karte hain, jab tak bijli na aaye. | Everyone sits by the window catching the breeze and chatting until the power returns.
-~ لوگ گھبرانے کے بجائے مل بیٹھ کر وقت گزار رہے ہیں۔ | लोग घबराने के बजाय मिल-बैठकर वक़्त गुज़ार रहे हैं। | log ghabraane ke bajaaye mil-baith kar waqt guzaar rahe hain. | Instead of worrying, everyone passes the time chatting together.
++ ڈرو مت، موم بتی جلا لیتے ہیں۔ | डरो मत, मोमबत्ती जला लेते हैं। | daro mat, mombatti jala lete hain. | Don't be afraid, let's light a candle.
+= سب باہر بیٹھ کر ہاتھ کے پنکھوں سے ہوا کرتے ہیں اور باتیں کرتے ہیں۔ | सब बाहर बैठकर हाथ के पंखों से हवा करते हैं और बातें करते हैं। | sab baahar baith kar haath ke pankhon se hawa karte hain aur baaten karte hain. | Everyone sits outside, cooling themselves with hand fans and chatting.
+~ چاند نکلا ہے اور گھر کے لوگ باہر بیٹھے ہیں۔ | चाँद निकला है और घर के लोग बाहर बैठे हैं। | chaand nikla hai aur ghar ke log baahar baithe hain. | The moon is out, and the family is sitting outside.
++ باہر کتنی اچھی ہوا ہے! | बाहर कितनी अच्छी हवा है! | baahar kitni achchhi hawa hai! | What a lovely breeze out here!
 
 # rain | Caught in the rain
-= آسمان پر کالے بادل چھا جاتے ہیں اور تیز ہوا چلنے لگتی ہے۔ | आसमान पर काले बादल छा जाते हैं और तेज़ हवा चलने लगती है। | aasmaan par kaale baadal chha jaate hain aur tez hawa chalne lagti hai. | Dark clouds gather overhead and a brisk wind begins to blow.
+= وہ گھر جا رہا ہے اور آسمان پر کالے بادل آ رہے ہیں۔ | वह घर जा रहा है और आसमान पर काले बादल आ रहे हैं। | vo ghar ja raha hai aur aasmaan par kaale baadal aa rahe hain. | He is on his way home, and dark clouds are coming.
 ~ موسم اچانک بدل گیا ہے اور بارش آنے ہی والی ہے۔ | मौसम अचानक बदल गया है और बारिश आने ही वाली है। | mausam achaanak badal gaya hai aur baarish aane hi waali hai. | The weather shifts suddenly and rain is about to fall.
-= اچانک موسلادھار بارش شروع ہوتی ہے اور وہ دکان کے چھپّر کے نیچے دوڑ کر کھڑا ہوتا ہے۔ | अचानक मूसलाधार बारिश शुरू होती है और वह दुकान के छप्पर के नीचे दौड़कर खड़ा होता है। | achaanak mooslaadhaar baarish shuru hoti hai aur vo dukaan ke chhappar ke neeche daud kar khada hota hai. | Heavy rain pours down and he dashes under a shop awning.
-~ بھیگنے سے بچنے کے لیے وہ ایک دکان کے نیچے پناہ لے رہا ہے۔ | भीगने से बचने के लिए वह एक दुकान के नीचे आसरा ले रहा है। | bheegne se bachne ke liye vo ek dukaan ke neeche panaah le raha hai. | He takes shelter beneath a shop roof to stay dry.
-= وہاں پہلے سے کھڑے لوگ بارش کے بارے میں ہنس کر باتیں کرتے ہیں۔ | वहाँ पहले से खड़े लोग बारिश के बारे में हँसकर बातें करते हैं। | wahaan pehle se khade log baarish ke baare mein hans kar baaten karte hain. | People already waiting there smile and chat about the sudden downpour.
-~ بارش تھمنے کا انتظار کرتے ہوئے اجنبی بھی بات کرنے لگتے ہیں۔ | बारिश थमने का इंतज़ार करते हुए अजनबी भी बात करने लगते हैं। | baarish thamne ka intezaar karte hue ajnabi bhi baat karne lagte hain. | Waiting for the shower to pass, strangers strike up a friendly chat.
-= کچھ دیر بعد بارش ہلکی ہو جاتی ہے اور وہ چھتری کھول کر گھر جاتا ہے۔ | कुछ देर बाद बारिश हल्की हो जाती है और वह छतरी खोलकर घर जाता है। | kuchh der baad baarish halki ho jaati hai aur vo chhatri khol kar ghar jaata hai. | Soon the rain eases and he opens his umbrella to head home.
-~ بادل چھٹنے لگے ہیں اور وہ آگے کی طرف چل پڑا ہے۔ | बादल छँटने लगे हैं और वह आगे की तरफ़ चल पड़ा है। | baadal chhatne lage hain aur vo aage ki taraf chal pada hai. | The rain is letting up and he sets back off on his way.
+= اچانک تیز بارش شروع ہوتی ہے اور وہ سر پر تھیلا رکھ کر بھاگتا ہے۔ | अचानक तेज़ बारिश शुरू होती है और वह सिर पर थैला रखकर भागता है। | achaanak tez baarish shuru hoti hai aur vo sir par thaila rakh kar bhaagta hai. | Suddenly heavy rain begins, and he runs with his bag over his head.
+~ وہ پورا بھیگ رہا ہے اور سڑک پر اکیلا دوڑ رہا ہے۔ | वह पूरा भीग रहा है और सड़क पर अकेला दौड़ रहा है। | vo poora bheeg raha hai aur sadak par akela daud raha hai. | He is getting soaked, running along the road alone.
++ ارے، کتنی تیز بارش ہے! | अरे, कितनी तेज़ बारिश है! | are, kitni tez baarish hai! | Oh, what heavy rain!
+= وہ دوڑ کر ایک دکان کے پاس پہنچتا ہے، جہاں ایک بوڑھی عورت کھڑی ہے۔ | वह दौड़कर एक दुकान के पास पहुँचता है, जहाँ एक बूढ़ी औरत खड़ी है। | vo daud kar ek dukaan ke paas pahunchta hai, jahaan ek boodhi aurat khadi hai. | He runs up to a shop, where an old woman is standing.
+~ دکان کے نیچے پہلے سے کوئی کھڑا ہے اور وہ ابھی پہنچا ہے۔ | दुकान के नीचे पहले से कोई खड़ा है और वह अभी पहुँचा है। | dukaan ke neeche pehle se koi khada hai aur vo abhi pahuncha hai. | Somebody is already standing under the shop roof, and he has only just got there.
++ یہاں آ جائیے! | यहाँ आ जाइए! | yahaan aa jaaiye! | Come under here!
+= دونوں ساتھ کھڑے بارش کو دیکھتے ہیں اور ہنس کر باتیں کرتے ہیں۔ | दोनों साथ खड़े बारिश को देखते हैं और हँसकर बातें करते हैं। | donon saath khade baarish ko dekhte hain aur hans kar baaten karte hain. | The two stand together, watch the rain, and laugh and talk.
+~ اب وہ بھیگ نہیں رہا اور بارش رکنے کا انتظار کر رہا ہے۔ | अब वह भीग नहीं रहा और बारिश रुकने का इंतज़ार कर रहा है। | ab vo bheeg nahin raha aur baarish rukne ka intezaar kar raha hai. | He isn't getting wet any more, and he is waiting for the rain to stop.
++ یہ بارش کب رکے گی؟ | यह बारिश कब रुकेगी? | yeh baarish kab rukegi? | When will this rain stop?
 
 # wrong_order | The wrong order
-= ایک عورت ڈھابے یا کیفے میں بیٹھ کر اپنے کھانے کا انتظار کر رہی ہے۔ | एक औरत ढाबे या कैफ़े में बैठकर अपने खाने का इंतज़ार कर रही है। | ek aurat dhaabe ya cafe mein baith kar apne khaane ka intezaar kar rahi hai. | A woman sits at a small cafe waiting for her meal.
-~ اس نے آرڈر دے دیا ہے اور میز پر کھانا آنے والا ہے۔ | उसने ऑर्डर दे दिया है और मेज़ पर खाना आने वाला है। | us ne order de diya hai aur mez par khaana aane waala hai. | She has placed her order and is waiting for the dish.
-= ویٹر پلیٹ لا کر رکھتا ہے، مگر یہ وہ نہیں جو اس نے منگوایا تھا۔ | वेटर प्लेट लाकर रखता है, मगर यह वह नहीं जो उसने मँगवाया था। | waiter plate la kar rakhta hai, magar yeh vo nahin jo us ne mangwaaya tha. | The waiter sets down a plate, but it is not what she ordered.
+= ایک آدمی ہوٹل میں بیٹھ کر کھانا منگوا رہا ہے۔ | एक आदमी होटल में बैठकर खाना मँगवा रहा है। | ek aadmi hotel mein baith kar khaana mangwa raha hai. | A man is sitting in a restaurant, ordering a meal.
+~ میز ابھی خالی ہے اور وہ بتا رہا ہے کہ کیا کھانا ہے۔ | मेज़ अभी ख़ाली है और वह बता रहा है कि क्या खाना है। | mez abhi khaali hai aur vo bata raha hai ke kya khaana hai. | The table is still empty, and he is saying what he wants to eat.
++ میرے لیے دال اور روٹی لائیے۔ | मेरे लिए दाल और रोटी लाइए। | mere liye daal aur roti laaiye. | Bring me daal and roti, please.
+= ویٹر چاول لا کر رکھتا ہے، مگر اس نے چاول نہیں منگوائے تھے۔ | वेटर चावल लाकर रखता है, मगर उसने चावल नहीं मँगवाए थे। | waiter chaawal la kar rakhta hai, magar us ne chaawal nahin mangwaaye the. | The waiter puts down rice, but he hadn't ordered rice.
 ~ پلیٹ دیکھتے ہی اسے پتا چلتا ہے کہ کھانا بدل گیا ہے۔ | प्लेट देखते ही उसे पता चलता है कि खाना बदल गया है। | plate dekhte hi use pata chalta hai ke khaana badal gaya hai. | One look at the plate tells her the dishes got mixed up.
-= وہ نرمی سے ویٹر کو بلا کر بتاتی ہے: معاف کیجیے، میں نے کچھ اور کہا تھا۔ | वह नरमी से वेटर को बुलाकर बताती है: माफ़ कीजिए, मैंने कुछ और कहा था। | vo narmi se waiter ko bula kar bataati hai: maaf keejiye, main ne kuchh aur kaha tha. | She politely waves the waiter over and mentions the mix-up gently.
-~ بغیر غصے کے وہ اپنی صحیح ڈش یاد دلا رہی ہے۔ | बिना ग़ुस्से के वह अपनी सही डिश याद दिला रही है। | bina ghusse ke vo apni sahi dish yaad dila rahi hai. | Calmly and kindly, she reminds him what she had ordered.
-= ویٹر معذرت کر کے صحیح پلیٹ لے آتا ہے اور دونوں مسکرا دیتے ہیں۔ | वेटर माफ़ी माँगकर सही प्लेट ले आता है और दोनों मुस्कुरा देते हैं। | waiter maafi maang kar sahi plate le aata hai aur donon muskura dete hain. | The waiter apologizes, brings the right dish, and both smile.
+= وہ نرمی سے ویٹر کو بتاتا ہے کہ یہ اس کا کھانا نہیں ہے۔ | वह नरमी से वेटर को बताता है कि यह उसका खाना नहीं है। | vo narmi se waiter ko bataata hai ke yeh us ka khaana nahin hai. | He politely tells the waiter that this isn't his food.
+~ وہ ہاتھ سے منع کر رہا ہے، مگر غصہ نہیں ہے۔ | वह हाथ से मना कर रहा है, मगर ग़ुस्सा नहीं है। | vo haath se mana kar raha hai, magar ghussa nahin hai. | He is refusing it with his hand, but he isn't angry.
++ معاف کیجیے، میں نے روٹی منگوائی تھی۔ | माफ़ कीजिए, मैंने रोटी मँगवाई थी। | maaf keejiye, main ne roti mangwaai thi. | Excuse me, I ordered roti.
+= ویٹر معافی مانگتا ہے اور دال اور روٹی لے آتا ہے۔ | वेटर माफ़ी माँगता है और दाल और रोटी ले आता है। | waiter maafi maangta hai aur daal aur roti le aata hai. | The waiter says sorry and brings daal and roti.
 ~ اب میز پر صحیح کھانا آ گیا ہے اور سب خوش ہیں۔ | अब मेज़ पर सही खाना आ गया है और सब ख़ुश हैं। | ab mez par sahi khaana aa gaya hai aur sab khush hain. | Now the right meal is on the table and everyone is happy.
++ معاف کیجیے! یہ رہا آپ کا کھانا۔ | माफ़ कीजिए! यह रहा आपका खाना। | maaf keejiye! yeh raha aap ka khaana. | I'm sorry! Here is your food.
 
 # farewell | Saying goodbye
-= شام ڈھل رہی ہے اور دوستوں کی محفل اب ختم ہونے والی ہے۔ | शाम ढल रही है और दोस्तों की मुलाक़ात अब ख़त्म होने वाली है। | shaam dhal rahi hai aur doston ki mehfil ab khatm hone waali hai. | Evening is drawing in and the friends' visit is wrapping up.
-~ گھر جانے کا وقت ہو گیا ہے اور مہمان کھڑے ہوتے ہیں۔ | घर जाने का वक़्त हो गया है और मेहमान खड़े होते हैं। | ghar jaane ka waqt ho gaya hai aur mehmaan khade hote hain. | It is time to head home, so the guests rise to leave.
-= مہمان میزبان سے گلے مل کر یا ہاتھ جوڑ کر ودا لیتے ہیں۔ | मेहमान मेज़बान से गले मिलकर या हाथ जोड़कर विदा लेते हैं। | mehmaan mezbaan se gale mil kar ya haath jod kar vida lete hain. | The guests hug or fold their hands politely to say goodbye.
-~ دروازے پر سب ایک دوسرے کو خدا حافظ اور نمستے کہہ رہے ہیں۔ | दरवाज़े पर सब एक-दूसरे को नमस्ते और ख़ुदा हाफ़िज़ कह रहे हैं। | darwaaze par sab ek doosre ko namaste aur khuda haafiz keh rahe hain. | By the doorway everyone exchanges warm farewells.
-= میزبان باہر تک چھوڑنے آتا ہے اور کہتا ہے: پہنچ کر فون کرنا! | घर वाला बाहर तक छोड़ने आता है और कहता है: पहुँचकर फ़ोन करना! | mezbaan baahar tak chhodne aata hai aur kehta hai: pahunch kar phone karna! | The host walks them outside and reminds them to call once home.
-~ وہ اپنا خیال رکھنے اور خیریت بتانے کی تاکید کر رہا ہے۔ | वह अपना ख़याल रखने और हाल-चाल बताने की बात कह रहा है। | vo apna khayaal rakhne aur khairiyat bataane ki baat keh raha hai. | He urges them to take care and let him know they arrived safely.
-= مہمان ہاتھ ہلاتے ہوئے چل پڑتے ہیں اور کہتے ہیں: جلد پھر ملیں گے! | मेहमान हाथ हिलाते हुए चल पड़ते हैं और कहते हैं: जल्द फिर मिलेंगे! | mehmaan haath hilaate hue chal padte hain aur kehte hain: jald phir milenge! | The guests wave as they head off, promising to meet again soon.
-~ وہ دور سے ہاتھ ہلا کر آخری بار سلام کر رہے ہیں۔ | वह दूर से हाथ हिलाकर आख़िरी बार सलाम कर रहे हैं। | vo door se haath hila kar aakhiri baar salaam kar rahe hain. | They wave from down the lane in one last friendly goodbye.
+= شام ہو گئی ہے اور مہمان گھر جانے کے لیے اٹھتا ہے۔ | शाम हो गई है और मेहमान घर जाने के लिए उठता है। | shaam ho gayi hai aur mehmaan ghar jaane ke liye uthta hai. | It is evening, and the guest gets up to go home.
+~ ایک آدمی بیٹھا ہے اور دوسرا جانے کی بات کر رہا ہے۔ | एक आदमी बैठा है और दूसरा जाने की बात कर रहा है। | ek aadmi baitha hai aur doosra jaane ki baat kar raha hai. | One man is sitting, and the other is talking about leaving.
++ اچھا، اب میں چلتا ہوں۔ | अच्छा, अब मैं चलता हूँ। | achchha, ab main chalta hoon. | Well, I'll be going now.
+= گھر والا اسے روکتا ہے اور کہتا ہے کہ چائے پی کر جاؤ۔ | घर वाला उसे रोकता है और कहता है कि चाय पीकर जाओ। | ghar waala use rokta hai aur kehta hai ke chaai pi kar jaao. | The host stops him and tells him to have some tea first.
+~ گھر والا بیٹھے بیٹھے ہاتھ اٹھا کر منع کر رہا ہے۔ | घर वाला बैठे-बैठे हाथ उठाकर मना कर रहा है। | ghar waala baithe-baithe haath utha kar mana kar raha hai. | The host raises his hand from his seat to say no.
++ ارے، چائے تو پی کر جاؤ! | अरे, चाय तो पीकर जाओ! | are, chaai to pi kar jaao! | Oh, do have some tea before you go!
+= دونوں دروازے پر کھڑے چائے پیتے ہیں اور ہنستے ہیں۔ | दोनों दरवाज़े पर खड़े चाय पीते हैं और हँसते हैं। | donon darwaaze par khade chaai peete hain aur hanste hain. | The two stand at the door, drinking tea and laughing.
+~ دونوں کے ہاتھ میں چائے ہے اور دروازہ کھلا ہے۔ | दोनों के हाथ में चाय है और दरवाज़ा खुला है। | donon ke haath mein chaai hai aur darwaaza khula hai. | They both have tea in their hands, and the door is open.
+= مہمان ہاتھ ہلاتے ہوئے باہر نکلتا ہے۔ | मेहमान हाथ हिलाते हुए बाहर निकलता है। | mehmaan haath hilaate hue baahar nikalta hai. | The guest waves as he goes out.
+~ اب گھر والا پیچھے کھڑا ہے اور مہمان سڑک پر ہے۔ | अब घर वाला पीछे खड़ा है और मेहमान सड़क पर है। | ab ghar waala peechhe khada hai aur mehmaan sadak par hai. | Now the host is standing at the back, and the guest is on the street.
++ پھر آنا! خدا حافظ! | फिर आना! ख़ुदा हाफ़िज़! | phir aana! khuda haafiz! | Come again! Goodbye!
+
+# late | Late for work
+= آدمی کی آنکھ دیر سے کھلتی ہے۔ گھڑی میں نو بج گئے ہیں۔ | आदमी की आँख देर से खुलती है। घड़ी में नौ बज गए हैं। | aadmi ki aankh der se khulti hai. ghadi mein nau baj gaye hain. | The man wakes up late. The clock says nine.
+~ وہ ابھی پلنگ پر ہے اور گھڑی دیکھ کر گھبرا گیا ہے۔ | वह अभी पलंग पर है और घड़ी देखकर घबरा गया है। | vo abhi palang par hai aur ghadi dekh kar ghabra gaya hai. | He is still in bed, and the clock gives him a fright.
++ ارے! نو بج گئے! | अरे! नौ बज गए! | are! nau baj gaye! | Oh no! It's nine o'clock!
+= وہ دوڑ کر آتا ہے، لیکن بس اس کے سامنے چلی جاتی ہے۔ | वह दौड़कर आता है, लेकिन बस उसके सामने चली जाती है। | vo daud kar aata hai, lekin bas us ke saamne chali jaati hai. | He comes running, but the bus leaves in front of him.
+~ سڑک پر بس چھوٹ گئی اور وہ پیچھے بھاگ رہا ہے۔ | सड़क पर बस छूट गई और वह पीछे भाग रहा है। | sadak par bas chhoot gayi aur vo peechhe bhaag raha hai. | On the road he has missed the bus and is running after it.
++ رکیے! رکیے! | रुकिए! रुकिए! | rukiye! rukiye! | Stop! Stop!
+= دفتر میں مالک گھڑی دکھاتے ہیں اور وہ معافی مانگتا ہے۔ | दफ़्तर में मालिक घड़ी दिखाते हैं और वह माफ़ी माँगता है। | daftar mein maalik ghadi dikhaate hain aur vo maafi maangta hai. | At the office the boss points to the clock, and he says he is sorry.
+~ مالک ناراض ہیں اور آدمی بتا رہا ہے کہ دیر کیوں ہوئی۔ | मालिक नाराज़ हैं और आदमी बता रहा है कि देर क्यों हुई। | maalik naaraaz hain aur aadmi bata raha hai ke der kyon hui. | The boss is annoyed, and the man explains why he is late.
++ معاف کیجیے، مجھے دیر ہو گئی۔ میری بس چھوٹ گئی تھی۔ | माफ़ कीजिए, मुझे देर हो गई। मेरी बस छूट गई थी। | maaf keejiye, mujhe der ho gayi. meri bas chhoot gayi thi. | I'm sorry I'm late. I missed my bus.
+= مالک مان جاتے ہیں اور وہ میز پر بیٹھ کر کام شروع کرتا ہے۔ | मालिक मान जाते हैं और वह मेज़ पर बैठकर काम शुरू करता है। | maalik maan jaate hain aur vo mez par baith kar kaam shuru karta hai. | The boss lets it go, and he sits down at his desk and starts work.
+~ اب وہ اپنی کرسی پر بیٹھا لکھ رہا ہے۔ | अब वह अपनी कुर्सी पर बैठा लिख रहा है। | ab vo apni kursi par baitha likh raha hai. | Now he is sitting in his chair, writing.
++ کوئی بات نہیں، لیکن کل وقت پر آئیے گا۔ | कोई बात नहीं, लेकिन कल वक़्त पर आइएगा। | koi baat nahin, lekin kal waqt par aaiyega. | Never mind, but come on time tomorrow.
+
+# bus_seat | Giving up a seat
+= ایک لڑکا بس میں کھڑکی کے پاس آرام سے بیٹھا ہے۔ | एक लड़का बस में खिड़की के पास आराम से बैठा है। | ek ladka bas mein khidki ke paas aaraam se baitha hai. | A young man is sitting comfortably by the window in a bus.
+~ اسے اچھی جگہ مل گئی ہے اور وہ باہر دیکھ رہا ہے۔ | उसे अच्छी जगह मिल गई है और वह बाहर देख रहा है। | use achchhi jagah mil gayi hai aur vo baahar dekh raha hai. | He has a good seat, and he is looking outside.
+= ایک بوڑھی عورت بس میں آتی ہے، مگر کوئی جگہ خالی نہیں ہے۔ | एक बूढ़ी औरत बस में आती है, मगर कोई जगह ख़ाली नहीं है। | ek boodhi aurat bas mein aati hai, magar koi jagah khaali nahin hai. | An old woman gets on, but no seat is free.
+~ وہ تھکی ہوئی ہے اور اسے کھڑا رہنا پڑ رہا ہے۔ | वह थकी हुई है और उसे खड़ा रहना पड़ रहा है। | vo thaki hui hai aur use khada rehna pad raha hai. | She is tired, and she has to stand.
+= لڑکا فوراً کھڑا ہوتا ہے اور اسے اپنی جگہ دیتا ہے۔ | लड़का फ़ौरन खड़ा होता है और उसे अपनी जगह देता है। | ladka fauran khada hota hai aur use apni jagah deta hai. | The young man gets up at once and gives her his seat.
+~ وہ ہاتھ سے خالی جگہ دکھا رہا ہے۔ | वह हाथ से ख़ाली जगह दिखा रहा है। | vo haath se khaali jagah dikha raha hai. | He is pointing to the empty seat with his hand.
++ آپ یہاں بیٹھ جائیے۔ | आप यहाँ बैठ जाइए। | aap yahaan baith jaaiye. | Please sit here.
+= بوڑھی عورت بیٹھ جاتی ہے اور اسے دعا دیتی ہے۔ | बूढ़ी औरत बैठ जाती है और उसे दुआ देती है। | boodhi aurat baith jaati hai aur use dua deti hai. | The old woman sits down and gives him her blessing.
+~ اب لڑکا کھڑا ہے اور وہ آرام سے بیٹھی ہے۔ | अब लड़का खड़ा है और वह आराम से बैठी है। | ab ladka khada hai aur vo aaraam se baithi hai. | Now he is standing, and she is sitting in comfort.
++ جیتے رہو، بیٹا! | जीते रहो, बेटा! | jeete raho, beta! | Bless you, son!
+
+# wrong_number | A wrong number
+= گھر میں فون بجتا ہے اور ایک عورت فون اٹھاتی ہے۔ | घर में फ़ोन बजता है और एक औरत फ़ोन उठाती है। | ghar mein phone bajta hai aur ek aurat phone uthaati hai. | The phone rings at home, and a woman picks it up.
+~ گھنٹی کی آواز سن کر وہ فون پر بات شروع کرتی ہے۔ | घंटी की आवाज़ सुनकर वह फ़ोन पर बात शुरू करती है। | ghanti ki aawaaz sun kar vo phone par baat shuru karti hai. | She hears it ring and starts to talk on the phone.
++ ہیلو، کون بول رہا ہے؟ | हैलो, कौन बोल रहा है? | hello, kaun bol raha hai? | Hello, who is speaking?
+= دوسری طرف ایک آدمی ہے۔ وہ اپنے دوست سلیم کو پوچھتا ہے۔ | दूसरी तरफ़ एक आदमी है। वह अपने दोस्त सलीम को पूछता है। | doosri taraf ek aadmi hai. vo apne dost Saleem ko poochhta hai. | At the other end is a man. He asks for his friend Saleem.
+~ ایک آدمی بازار سے فون کر رہا ہے۔ اسے سلیم چاہیے۔ | एक आदमी बाज़ार से फ़ोन कर रहा है। उसे सलीम चाहिए। | ek aadmi bazaar se phone kar raha hai. use Saleem chaahiye. | A man is calling from the market. He wants Saleem.
++ کیا سلیم گھر پر ہے؟ | क्या सलीम घर पर है? | kya Saleem ghar par hai? | Is Saleem at home?
+= عورت حیران ہے، کیونکہ اس کے گھر میں کوئی سلیم نہیں ہے۔ | औरत हैरान है, क्योंकि उसके घर में कोई सलीम नहीं है। | aurat hairaan hai, kyonki us ke ghar mein koi Saleem nahin hai. | The woman is puzzled, because there is no Saleem in her house.
+~ وہ ہاتھ ہلا کر کہتی ہے کہ نمبر غلط ہے۔ | वह हाथ हिलाकर कहती है कि नंबर ग़लत है। | vo haath hila kar kehti hai ke number ghalat hai. | She waves her hand and says the number is wrong.
++ یہاں کوئی سلیم نہیں ہے۔ یہ غلط نمبر ہے۔ | यहाँ कोई सलीम नहीं है। यह ग़लत नंबर है। | yahaan koi Saleem nahin hai. yeh ghalat number hai. | There's no Saleem here. This is the wrong number.
+= آدمی نمبر پھر سے دیکھتا ہے، شرماتا ہے اور معافی مانگتا ہے۔ | आदमी नंबर फिर से देखता है, शर्माता है और माफ़ी माँगता है। | aadmi number phir se dekhta hai, sharmaata hai aur maafi maangta hai. | The man looks at the number again, is embarrassed and says he is sorry.
+~ اب اسے اپنی غلطی سمجھ آ گئی ہے۔ | अब उसे अपनी ग़लती समझ आ गई है। | ab use apni ghalti samajh aa gayi hai. | Now he has seen his mistake.
++ اوہ، معاف کیجیے! | ओह, माफ़ कीजिए! | oh, maaf keejiye! | Oh, I'm sorry!
+
+# lost_key | Locked out
+= ایک عورت اپنے دروازے پر کھڑی ہے اور بیگ میں چابی ڈھونڈ رہی ہے۔ | एक औरत अपने दरवाज़े पर खड़ी है और बैग में चाबी ढूँढ रही है। | ek aurat apne darwaaze par khadi hai aur bag mein chaabi dhoondh rahi hai. | A woman stands at her door, looking for the key in her bag.
+~ دروازہ بند ہے اور بیگ میں چابی نہیں ہے۔ | दरवाज़ा बंद है और बैग में चाबी नहीं है। | darwaaza band hai aur bag mein chaabi nahin hai. | The door is locked, and the key isn't in the bag.
++ ارے، میری چابی کہاں گئی؟ | अरे, मेरी चाबी कहाँ गई? | are, meri chaabi kahaan gayi? | Oh, where has my key gone?
+= وہ کھڑکی سے اندر دیکھتی ہے۔ چابی میز پر رکھی ہے۔ | वह खिड़की से अंदर देखती है। चाबी मेज़ पर रखी है। | vo khidki se andar dekhti hai. chaabi mez par rakhi hai. | She looks in through the window. The key is on the table.
+~ اب اسے پتا چلا کہ چابی گھر کے اندر ہے۔ | अब उसे पता चला कि चाबी घर के अंदर है। | ab use pata chala ke chaabi ghar ke andar hai. | Now she knows that the key is inside the house.
++ وہ رہی چابی! | वह रही चाबी! | vo rahi chaabi! | There's the key!
+= وہ باہر بیٹھ کر اپنے شوہر کو فون کرتی ہے۔ | वह बाहर बैठकर अपने शौहर को फ़ोन करती है। | vo baahar baith kar apne shauhar ko phone karti hai. | She sits outside and phones her husband.
+~ وہ فون پر مدد مانگ رہی ہے۔ | वह फ़ोन पर मदद माँग रही है। | vo phone par madad maang rahi hai. | She is asking for help on the phone.
++ چابی اندر رہ گئی ہے۔ آپ کب آئیں گے؟ | चाबी अंदर रह गई है। आप कब आएँगे? | chaabi andar reh gayi hai. aap kab aaenge? | The key is inside. When are you coming?
+= شوہر دوسری چابی لے کر آتا ہے اور دونوں ہنستے ہیں۔ | शौहर दूसरी चाबी लेकर आता है और दोनों हँसते हैं। | shauhar doosri chaabi le kar aata hai aur donon hanste hain. | Her husband comes with the other key, and they both laugh.
+~ اب وہ اکیلی نہیں ہے اور دروازہ کھل جائے گا۔ | अब वह अकेली नहीं है और दरवाज़ा खुल जाएगा। | ab vo akeli nahin hai aur darwaaza khul jaayega. | She isn't alone any more, and the door will open.
++ یہ لو، دوسری چابی! | यह लो, दूसरी चाबी! | yeh lo, doosri chaabi! | Here you are, the other key!
+
+# ticket | Buying a train ticket
+= اسٹیشن پر لائن لگی ہے اور ایک آدمی سب سے پیچھے کھڑا ہے۔ | स्टेशन पर लाइन लगी है और एक आदमी सबसे पीछे खड़ा है। | station par line lagi hai aur ek aadmi sab se peechhe khada hai. | There is a line at the station, and a man is standing at the very end.
+~ وہ ٹکٹ کے لیے اپنی باری کا انتظار کر رہا ہے۔ | वह टिकट के लिए अपनी बारी का इंतज़ार कर रहा है। | vo ticket ke liye apni baari ka intezaar kar raha hai. | He is waiting for his turn to get a ticket.
+= اس کی باری آتی ہے اور وہ دو ٹکٹ مانگتا ہے۔ | उसकी बारी आती है और वह दो टिकट माँगता है। | us ki baari aati hai aur vo do ticket maangta hai. | His turn comes, and he asks for two tickets.
+~ وہ دو انگلیاں دکھا کر کھڑکی والے سے بات کر رہا ہے۔ | वह दो उँगलियाँ दिखाकर खिड़की वाले से बात कर रहा है। | vo do ungliyaan dikha kar khidki waale se baat kar raha hai. | He holds up two fingers as he talks to the man at the window.
++ لکھنؤ کے دو ٹکٹ دے دیجیے۔ | लखनऊ के दो टिकट दे दीजिए। | Lucknow ke do ticket de deejiye. | Two tickets to Lucknow, please.
+= ٹکٹ والا دام بتاتا ہے اور آدمی پیسے دیتا ہے۔ | टिकट वाला दाम बताता है और आदमी पैसे देता है। | ticket waala daam bataata hai aur aadmi paise deta hai. | The clerk tells him the price, and the man pays.
+~ آدمی کے ہاتھ میں پیسے ہیں۔ | आदमी के हाथ में पैसे हैं। | aadmi ke haath mein paise hain. | The man has money in his hand.
++ چار سو روپے ہوئے۔ | चार सौ रुपये हुए। | chaar sau rupaye hue. | That's four hundred rupees.
+= وہ دونوں ٹکٹ اپنی بیوی کو دکھاتا ہے اور دونوں خوش ہیں۔ | वह दोनों टिकट अपनी बीवी को दिखाता है और दोनों ख़ुश हैं। | vo donon ticket apni biwi ko dikhaata hai aur donon khush hain. | He shows the two tickets to his wife, and they are both happy.
+~ ٹکٹ مل گئے اور اب دونوں ساتھ جائیں گے۔ | टिकट मिल गए और अब दोनों साथ जाएँगे। | ticket mil gaye aur ab donon saath jaayenge. | They have the tickets, and now they will go together.
++ ٹکٹ مل گئے! | टिकट मिल गए! | ticket mil gaye! | We've got the tickets!
+
+# platform | Which platform?
+= ایک لڑکی سامان لے کر اسٹیشن پر آتی ہے اور ادھر اُدھر دیکھتی ہے۔ | एक लड़की सामान लेकर स्टेशन पर आती है और इधर-उधर देखती है। | ek ladki saamaan le kar station par aati hai aur idhar-udhar dekhti hai. | A girl comes to the station with her luggage and looks this way and that.
+~ اسے نہیں پتا کہ کہاں جانا ہے۔ | उसे नहीं पता कि कहाँ जाना है। | use nahin pata ke kahaan jaana hai. | She doesn't know where to go.
+= وہ سامان اٹھانے والے سے گاڑی کے بارے میں پوچھتی ہے۔ | वह सामान उठाने वाले से गाड़ी के बारे में पूछती है। | vo saamaan uthaane waale se gaadi ke baare mein poochhti hai. | She asks a porter about the train.
+~ اسے ایک آدمی ملا ہے جو اسٹیشن پر کام کرتا ہے۔ | उसे एक आदमी मिला है जो स्टेशन पर काम करता है। | use ek aadmi mila hai jo station par kaam karta hai. | She has found a man who works at the station.
++ بھائی صاحب، دلی والی گاڑی کہاں سے جائے گی؟ | भाई साहब, दिल्ली वाली गाड़ी कहाँ से जाएगी? | bhai saahab, Dilli waali gaadi kahaan se jaayegi? | Excuse me, where does the Delhi train leave from?
+= وہ تین انگلیاں دکھاتا ہے اور کہتا ہے کہ جلدی کیجیے۔ | वह तीन उँगलियाँ दिखाता है और कहता है कि जल्दी कीजिए। | vo teen ungliyaan dikhaata hai aur kehta hai ke jaldi keejiye. | He holds up three fingers and tells her to hurry.
+~ آدمی بتا رہا ہے کہ گاڑی تین نمبر سے جائے گی۔ | आदमी बता रहा है कि गाड़ी तीन नंबर से जाएगी। | aadmi bata raha hai ke gaadi teen number se jaayegi. | The man is telling her that the train leaves from number three.
++ تین نمبر سے۔ جلدی کیجیے! | तीन नंबर से। जल्दी कीजिए! | teen number se. jaldi keejiye! | From number three. Hurry!
+= لڑکی گاڑی میں بیٹھ گئی ہے اور کھڑکی سے ہاتھ ہلاتی ہے۔ | लड़की गाड़ी में बैठ गई है और खिड़की से हाथ हिलाती है। | ladki gaadi mein baith gayi hai aur khidki se haath hilaati hai. | The girl is on the train and waves from the window.
+~ اسے گاڑی مل گئی اور گاڑی چلنے والی ہے۔ | उसे गाड़ी मिल गई और गाड़ी चलने वाली है। | use gaadi mil gayi aur gaadi chalne waali hai. | She caught the train, and it is about to leave.
++ بہت شکریہ، بھائی صاحب! | बहुत शुक्रिया, भाई साहब! | bahut shukriya, bhai saahab! | Thank you so much!
+
+# tailor | At the tailor's
+= ایک آدمی نیا کرتا سلوانے آیا ہے اور درزی اس کا ناپ لے رہا ہے۔ | एक आदमी नया कुर्ता सिलवाने आया है और दर्ज़ी उसका नाप ले रहा है। | ek aadmi naya kurta silwaane aaya hai aur darzi us ka naap le raha hai. | A man has come to have a new kurta made, and the tailor is measuring him.
+~ درزی کے ہاتھ میں فیتہ ہے۔ | दर्ज़ी के हाथ में फ़ीता है। | darzi ke haath mein feeta hai. | The tailor has a tape in his hand.
++ آستین تھوڑی لمبی رکھیے۔ | आस्तीन थोड़ी लंबी रखिए। | aasteen thodi lambi rakhiye. | Make the sleeves a little long.
+= کچھ دن بعد وہ کرتا پہن کر دیکھتا ہے، لیکن وہ بہت چھوٹا ہے۔ | कुछ दिन बाद वह कुर्ता पहनकर देखता है, लेकिन वह बहुत छोटा है। | kuchh din baad vo kurta pehen kar dekhta hai, lekin vo bahut chhota hai. | A few days later he tries on the kurta, but it is much too small.
+~ آدمی شیشے کے سامنے کھڑا ہے اور حیران ہے۔ | आदमी शीशे के सामने खड़ा है और हैरान है। | aadmi sheeshe ke saamne khada hai aur hairaan hai. | The man is standing in front of the mirror, and he is surprised.
++ ارے، یہ تو بہت چھوٹا ہے! | अरे, यह तो बहुत छोटा है! | are, yeh to bahut chhota hai! | Oh, this is far too small!
+= درزی معافی مانگتا ہے اور کرتا ٹھیک کرنے بیٹھ جاتا ہے۔ | दर्ज़ी माफ़ी माँगता है और कुर्ता ठीक करने बैठ जाता है। | darzi maafi maangta hai aur kurta theek karne baith jaata hai. | The tailor says sorry and sits down to put the kurta right.
+~ اب وہ مشین پر پھر سے سل رہا ہے۔ | अब वह मशीन पर फिर से सिल रहा है। | ab vo machine par phir se sil raha hai. | Now he is sewing it again on his machine.
++ فکر نہ کیجیے، میں ٹھیک کر دوں گا۔ | फ़िक्र न कीजिए, मैं ठीक कर दूँगा। | fikr na keejiye, main theek kar doonga. | Don't worry, I'll put it right.
+= اب کرتا بالکل ٹھیک ہے اور دونوں خوش ہیں۔ | अब कुर्ता बिलकुल ठीक है और दोनों ख़ुश हैं। | ab kurta bilkul theek hai aur donon khush hain. | Now the kurta is just right, and they are both happy.
+~ آدمی نیا کرتا پہن کر مسکرا رہا ہے۔ | आदमी नया कुर्ता पहनकर मुस्कुरा रहा है। | aadmi naya kurta pehen kar muskura raha hai. | The man is smiling in his new kurta.
++ واہ! اب بالکل ٹھیک ہے۔ | वाह! अब बिलकुल ठीक है। | waah! ab bilkul theek hai. | Lovely! Now it's just right.
+
+# doctor | At the doctor's
+= بچہ پلنگ پر لیٹا ہے اور ماں اس کے ماتھے پر ہاتھ رکھتی ہے۔ | बच्चा पलंग पर लेटा है और माँ उसके माथे पर हाथ रखती है। | bachcha palang par leta hai aur maan us ke maathe par haath rakhti hai. | The child is lying in bed, and his mother puts her hand on his forehead.
+~ ماں دیکھ رہی ہے کہ بچے کو بخار ہے۔ | माँ देख रही है कि बच्चे को बुख़ार है। | maan dekh rahi hai ke bachche ko bukhaar hai. | The mother can tell that he has a fever.
++ تمھیں تو بخار ہے! | तुम्हें तो बुख़ार है! | tumhen to bukhaar hai! | You've got a fever!
+= وہ ڈاکٹر کے پاس جاتے ہیں اور ڈاکٹر بچے کو دیکھتی ہے۔ | वे डॉक्टर के पास जाते हैं और डॉक्टर बच्चे को देखती है। | vo doctor ke paas jaate hain aur doctor bachche ko dekhti hai. | They go to the doctor, and she examines the child.
+~ ڈاکٹر اس کے دل کی آواز سن رہی ہے۔ | डॉक्टर उसके दिल की आवाज़ सुन रही है। | doctor us ke dil ki aawaaz sun rahi hai. | The doctor is listening to his heart.
++ بخار کب سے ہے؟ | बुख़ार कब से है? | bukhaar kab se hai? | How long has he had the fever?
++ کل رات سے۔ | कल रात से। | kal raat se. | Since last night.
+= ڈاکٹر دوا دیتی ہے اور بتاتی ہے کہ کب دینی ہے۔ | डॉक्टर दवा देती है और बताती है कि कब देनी है। | doctor dawa deti hai aur bataati hai ke kab deni hai. | The doctor gives them medicine and says when to give it.
+~ ماں کے ہاتھ میں دوا کی بوتل آ گئی ہے۔ | माँ के हाथ में दवा की बोतल आ गई है। | maan ke haath mein dawa ki botal aa gayi hai. | The mother has the bottle of medicine in her hand now.
++ یہ دوا دن میں تین بار دیجیے۔ | यह दवा दिन में तीन बार दीजिए। | yeh dawa din mein teen baar deejiye. | Give him this medicine three times a day.
+= کچھ دن بعد بچہ ٹھیک ہے اور گیند سے کھیل رہا ہے۔ | कुछ दिन बाद बच्चा ठीक है और गेंद से खेल रहा है। | kuchh din baad bachcha theek hai aur gend se khel raha hai. | A few days later the child is well and is playing with a ball.
+~ بخار اتر گیا اور وہ باہر دوڑ رہا ہے۔ | बुख़ार उतर गया और वह बाहर दौड़ रहा है। | bukhaar utar gaya aur vo baahar daud raha hai. | The fever has gone, and he is running about outside.
++ امی، دیکھو! | अम्मी, देखो! | ammi, dekho! | Mum, look!
+
+# barber | At the barber's
+= ایک آدمی نائی کی کرسی پر بیٹھا ہے۔ اس کے بال بڑے ہیں۔ | एक आदमी नाई की कुर्सी पर बैठा है। उसके बाल बड़े हैं। | ek aadmi naai ki kursi par baitha hai. us ke baal bade hain. | A man is sitting in the barber's chair. His hair is long.
+~ وہ ہاتھ سے دکھا رہا ہے کہ بال کتنے کاٹنے ہیں۔ | वह हाथ से दिखा रहा है कि बाल कितने काटने हैं। | vo haath se dikha raha hai ke baal kitne kaatne hain. | He is showing with his hand how much to cut.
++ بال تھوڑے چھوٹے کر دیجیے۔ | बाल थोड़े छोटे कर दीजिए। | baal thode chhote kar deejiye. | Make it a little shorter, please.
+= نائی باتیں کرتا جاتا ہے اور بال کاٹتا جاتا ہے۔ | नाई बातें करता जाता है और बाल काटता जाता है। | naai baaten karta jaata hai aur baal kaatta jaata hai. | The barber talks and talks, and cuts and cuts.
+~ بال نیچے گر رہے ہیں اور نائی مزے سے بول رہا ہے۔ | बाल नीचे गिर रहे हैं और नाई मज़े से बोल रहा है। | baal neeche gir rahe hain aur naai maze se bol raha hai. | Hair is falling to the floor, and the barber is chatting happily.
+= آدمی شیشہ دیکھتا ہے۔ سر پر ایک بھی بال نہیں ہے! | आदमी शीशा देखता है। सिर पर एक भी बाल नहीं है! | aadmi sheesha dekhta hai. sir par ek bhi baal nahin hai! | The man looks in the mirror. There isn't one hair on his head!
+~ کام ختم ہو گیا اور آدمی چلّا رہا ہے۔ | काम ख़त्म हो गया और आदमी चिल्ला रहा है। | kaam khatm ho gaya aur aadmi chilla raha hai. | The job is done, and the man is shouting.
++ ارے! میں نے کہا تھا تھوڑے چھوٹے! | अरे! मैंने कहा था थोड़े छोटे! | are! main ne kaha tha thode chhote! | Hey! I said a little shorter!
+= وہ ٹوپی پہن کر گھر آتا ہے، مگر اس کی بیٹی ہنس پڑتی ہے۔ | वह टोपी पहनकर घर आता है, मगर उसकी बेटी हँस पड़ती है। | vo topi pehen kar ghar aata hai, magar us ki beti hans padti hai. | He comes home in a cap, but his daughter bursts out laughing.
+~ گھر پر اس نے ٹوپی سے سر چھپا لیا ہے۔ | घर पर उसने टोपी से सिर छुपा लिया है। | ghar par us ne topi se sir chhupa liya hai. | At home he has hidden his head under a cap.
++ ابو، آپ کے بال کہاں گئے؟ | अब्बू, आपके बाल कहाँ गए? | abbu, aap ke baal kahaan gaye? | Dad, where did your hair go?
+
+# cylinder | The gas runs out
+= ایک عورت کھانا پکا رہی ہے اور اچانک آگ بجھ جاتی ہے۔ | एक औरत खाना पका रही है और अचानक आग बुझ जाती है। | ek aurat khaana paka rahi hai aur achaanak aag bujh jaati hai. | A woman is cooking, and suddenly the flame goes out.
+~ چولہے میں آگ نہیں ہے اور کھانا ابھی کچا ہے۔ | चूल्हे में आग नहीं है और खाना अभी कच्चा है। | choolhe mein aag nahin hai aur khaana abhi kachha hai. | There is no flame on the stove, and the food is still raw.
++ ارے، گیس ختم ہو گئی! | अरे, गैस ख़त्म हो गई! | are, gas khatm ho gayi! | Oh, the gas has run out!
+= وہ فون کر کے نیا سلنڈر منگواتی ہے۔ | वह फ़ोन करके नया सिलेंडर मँगवाती है। | vo phone kar ke naya cylinder mangwaati hai. | She phones and orders a new cylinder.
+~ وہ دکان والے سے فون پر بات کر رہی ہے۔ | वह दुकान वाले से फ़ोन पर बात कर रही है। | vo dukaan waale se phone par baat kar rahi hai. | She is talking to the shop on the phone.
++ ایک سلنڈر بھیج دیجیے، جلدی! | एक सिलेंडर भेज दीजिए, जल्दी! | ek cylinder bhej deejiye, jaldi! | Please send a cylinder, quickly!
+= ایک آدمی بھاری سلنڈر اٹھا کر دروازے پر آتا ہے۔ | एक आदमी भारी सिलेंडर उठाकर दरवाज़े पर आता है। | ek aadmi bhaari cylinder utha kar darwaaze par aata hai. | A man comes to the door carrying a heavy cylinder.
+~ سلنڈر اس کے کندھے پر ہے۔ | सिलेंडर उसके कंधे पर है। | cylinder us ke kandhe par hai. | The cylinder is on his shoulder.
++ سلنڈر کہاں رکھوں؟ | सिलेंडर कहाँ रखूँ? | cylinder kahaan rakhoon? | Where shall I put the cylinder?
+= آگ پھر جل رہی ہے اور عورت اس آدمی کو پانی دیتی ہے۔ | आग फिर जल रही है और औरत उस आदमी को पानी देती है। | aag phir jal rahi hai aur aurat us aadmi ko paani deti hai. | The flame is burning again, and the woman gives the man some water.
+~ کام ہو گیا اور اب وہ پانی پی سکتا ہے۔ | काम हो गया और अब वह पानी पी सकता है। | kaam ho gaya aur ab vo paani pi sakta hai. | The job is done, and now he can have a drink of water.
++ لیجیے، پانی پیجیے۔ | लीजिए, पानी पीजिए। | leejiye, paani peejiye. | Here, have some water.
+
+# splash | Water from above
+= ایک عورت چھت پر اپنے پودوں کو پانی دے رہی ہے۔ | एक औरत छत पर अपने पौधों को पानी दे रही है। | ek aurat chhat par apne paudhon ko paani de rahi hai. | A woman is watering her plants on the roof.
+~ اوپر پھول ہیں اور نیچے سے ایک آدمی آ رہا ہے۔ | ऊपर फूल हैं और नीचे से एक आदमी आ रहा है। | oopar phool hain aur neeche se ek aadmi aa raha hai. | There are flowers up above, and a man is coming along below.
+= پانی نیچے گرتا ہے اور وہ آدمی پورا بھیگ جاتا ہے۔ | पानी नीचे गिरता है और वह आदमी पूरा भीग जाता है। | paani neeche girta hai aur vo aadmi poora bheeg jaata hai. | The water comes down, and the man gets soaked.
+~ آدمی کے سر پر پانی گر رہا ہے۔ | आदमी के सिर पर पानी गिर रहा है। | aadmi ke sir par paani gir raha hai. | Water is falling on the man's head.
++ ارے، یہ کیا! | अरे, यह क्या! | are, yeh kya! | Hey, what's this!
+= آدمی غصے سے اوپر دیکھتا ہے اور عورت معافی مانگتی ہے۔ | आदमी ग़ुस्से से ऊपर देखता है और औरत माफ़ी माँगती है। | aadmi ghusse se oopar dekhta hai aur aurat maafi maangti hai. | The man looks up angrily, and the woman says she is sorry.
+~ عورت اوپر سے ہاتھ جوڑ رہی ہے۔ | औरत ऊपर से हाथ जोड़ रही है। | aurat oopar se haath jod rahi hai. | The woman is folding her hands up there.
++ معاف کیجیے! میں نے آپ کو دیکھا نہیں۔ | माफ़ कीजिए! मैंने आपको देखा नहीं। | maaf keejiye! main ne aap ko dekha nahin. | I'm so sorry! I didn't see you.
+= وہ نیچے آ کر اسے تولیہ اور گرم چائے دیتی ہے۔ | वह नीचे आकर उसे तौलिया और गरम चाय देती है। | vo neeche aa kar use tauliya aur garam chaai deti hai. | She comes down and gives him a towel and hot tea.
+~ اب آدمی کا غصہ چلا گیا ہے اور وہ چائے پی رہا ہے۔ | अब आदमी का ग़ुस्सा चला गया है और वह चाय पी रहा है। | ab aadmi ka ghussa chala gaya hai aur vo chaai pi raha hai. | The man isn't angry any more, and he is drinking tea.
++ کوئی بات نہیں۔ چائے بہت اچھی ہے! | कोई बात नहीं। चाय बहुत अच्छी है! | koi baat nahin. chaai bahut achchhi hai! | It's all right. The tea is very good!
+
+# exam | The exam
+= لڑکی امتحان دینے جا رہی ہے اور ماں اسے میٹھا کھلاتی ہے۔ | लड़की इम्तिहान देने जा रही है और माँ उसे मीठा खिलाती है। | ladki imtihaan dene ja rahi hai aur maan use meetha khilaati hai. | The girl is off to her exam, and her mother gives her something sweet.
+~ گھر سے نکلنے سے پہلے ماں اسے دعا دیتی ہے۔ | घर से निकलने से पहले माँ उसे दुआ देती है। | ghar se nikalne se pehle maan use dua deti hai. | Before she leaves home, her mother wishes her well.
++ آرام سے لکھنا، بیٹی! | आराम से लिखना, बेटी! | aaraam se likhna, beti! | Take your time and write well, dear!
+= لڑکی میز پر بیٹھی سوالوں کے جواب لکھ رہی ہے۔ | लड़की मेज़ पर बैठी सवालों के जवाब लिख रही है। | ladki mez par baithi sawaalon ke jawaab likh rahi hai. | The girl is sitting at a desk, writing the answers.
+~ وہ سوچ رہی ہے اور سامنے گھڑی چل رہی ہے۔ | वह सोच रही है और सामने घड़ी चल रही है। | vo soch rahi hai aur saamne ghadi chal rahi hai. | She is thinking, and the clock in front of her is ticking.
+= کچھ ہفتے بعد وہ فون دیکھتی ہے اور خوشی سے اچھل پڑتی ہے۔ | कुछ हफ़्ते बाद वह फ़ोन देखती है और ख़ुशी से उछल पड़ती है। | kuchh hafte baad vo phone dekhti hai aur khushi se uchhal padti hai. | Some weeks later she looks at her phone and jumps for joy.
+~ نتیجہ آ گیا ہے اور نتیجہ بہت اچھا ہے۔ | नतीजा आ गया है और नतीजा बहुत अच्छा है। | nateeja aa gaya hai aur nateeja bahut achchha hai. | The result has come, and it's a very good one.
++ میں پاس ہو گئی! | मैं पास हो गई! | main paas ho gayi! | I passed!
+= سب مٹھائی کھاتے ہیں اور اسے مبارکباد دیتے ہیں۔ | सब मिठाई खाते हैं और उसे मुबारकबाद देते हैं। | sab mithaai khaate hain aur use mubaarakbaad dete hain. | Everybody eats sweets and congratulates her.
+~ اب پورا گھر مٹھائی کھا رہا ہے۔ | अब पूरा घर मिठाई खा रहा है। | ab poora ghar mithaai kha raha hai. | Now the whole family is eating sweets.
++ مبارک ہو! | मुबारक हो! | mubaarak ho! | Congratulations!
+
+# wedding | At a wedding
+= مہمان اچھے کپڑے پہن کر شادی میں آتے ہیں۔ | मेहमान अच्छे कपड़े पहनकर शादी में आते हैं। | mehmaan achchhe kapde pehen kar shaadi mein aate hain. | The guests come to the wedding in their best clothes.
+~ وہ ہاتھ میں تحفہ لے کر دروازے سے اندر آ رہے ہیں۔ | वे हाथ में तोहफ़ा लेकर दरवाज़े से अंदर आ रहे हैं। | vo haath mein tohfa le kar darwaaze se andar aa rahe hain. | They are coming in at the gate with a present.
+= وہ دولہا اور دلہن سے ملتے ہیں اور تحفہ دیتے ہیں۔ | वे दूल्हा और दुल्हन से मिलते हैं और तोहफ़ा देते हैं। | vo doolha aur dulhan se milte hain aur tohfa dete hain. | They meet the bride and groom and give the present.
+~ دولہا اور دلہن ساتھ بیٹھے ہیں۔ | दूल्हा और दुल्हन साथ बैठे हैं। | doolha aur dulhan saath baithe hain. | The bride and groom are sitting together.
++ شادی مبارک ہو! | शादी मुबारक हो! | shaadi mubaarak ho! | Congratulations on your wedding!
+= پھر سب کھانا کھاتے ہیں اور کھانا بہت اچھا ہے۔ | फिर सब खाना खाते हैं और खाना बहुत अच्छा है। | phir sab khaana khaate hain aur khaana bahut achchha hai. | Then everybody eats, and the food is very good.
+~ مہمانوں کے ہاتھوں میں پلیٹیں ہیں۔ | मेहमानों के हाथों में प्लेटें हैं। | mehmaanon ke haathon mein pletein hain. | The guests have plates in their hands.
++ کھانا بہت مزیدار ہے! | खाना बहुत मज़ेदार है! | khaana bahut mazedaar hai! | The food is delicious!
+= آخر میں ڈھول بجتا ہے اور سب ناچتے ہیں۔ | आख़िर में ढोल बजता है और सब नाचते हैं। | aakhir mein dhol bajta hai aur sab naachte hain. | At the end somebody plays the drum, and everybody dances.
+~ مہمان اور دلہن سب مل کر ناچ رہے ہیں۔ | मेहमान और दुल्हन सब मिलकर नाच रहे हैं। | mehmaan aur dulhan sab mil kar naach rahe hain. | The guests and the bride are all dancing together.
++ آؤ، تم بھی ناچو! | आओ, तुम भी नाचो! | aao, tum bhi naacho! | Come on, dance with us!
+
+# more_food | Have some more
+= دادی نے بہت کھانا پکایا ہے اور مہمان کھانا شروع کرتا ہے۔ | दादी ने बहुत खाना पकाया है और मेहमान खाना शुरू करता है। | daadi ne bahut khaana pakaaya hai aur mehmaan khaana shuru karta hai. | The grandmother has cooked a lot, and the guest starts to eat.
+~ مہمان کی پلیٹ میں پہلی روٹی آئی ہے۔ | मेहमान की प्लेट में पहली रोटी आई है। | mehmaan ki plate mein pehli roti aayi hai. | The first roti has come to the guest's plate.
++ لیجیے، کھائیے! | लीजिए, खाइए! | leejiye, khaaiye! | Here, eat!
+= وہ کھا لیتا ہے، مگر دادی اور روٹیاں رکھ دیتی ہیں۔ | वह खा लेता है, मगर दादी और रोटियाँ रख देती हैं। | vo kha leta hai, magar daadi aur rotiyaan rakh deti hain. | He eats it up, but the grandmother puts more rotis on his plate.
+~ اب اس کی پلیٹ میں بہت ساری روٹیاں ہیں۔ | अब उसकी प्लेट में बहुत सारी रोटियाँ हैं। | ab us ki plate mein bahut saari rotiyaan hain. | Now there are a great many rotis on his plate.
++ تھوڑا اور لیجیے نا! | थोड़ा और लीजिए ना! | thoda aur leejiye na! | Do have a little more!
+= اس کا پیٹ بھر گیا ہے اور وہ ہاتھ سے منع کرتا ہے۔ | उसका पेट भर गया है और वह हाथ से मना करता है। | us ka pet bhar gaya hai aur vo haath se mana karta hai. | He is full, and he says no with his hands.
+~ وہ اور نہیں کھا سکتا۔ | वह और नहीं खा सकता। | vo aur nahin kha sakta. | He can't eat any more.
++ بس، بس! میرا پیٹ بھر گیا۔ | बस, बस! मेरा पेट भर गया। | bas, bas! mera pet bhar gaya. | That's enough, really! I'm full.
+= تب دادی مٹھائی لاتی ہیں اور وہ ہنس کر ایک لے لیتا ہے۔ | तब दादी मिठाई लाती हैं और वह हँसकर एक ले लेता है। | tab daadi mithaai laati hain aur vo hans kar ek le leta hai. | Then the grandmother brings sweets, and he laughs and takes one.
+~ مٹھائی دیکھ کر مہمان پھر سے کھانے لگتا ہے۔ | मिठाई देखकर मेहमान फिर से खाने लगता है। | mithaai dekh kar mehmaan phir se khaane lagta hai. | When he sees the sweets, the guest starts to eat again.
++ اچھا، بس ایک! | अच्छा, बस एक! | achchha, bas ek! | All right, just one!
+
+# birthday | A birthday surprise
+= بھائی اور ماں چپ چاپ کمرہ سجا رہے ہیں۔ | भाई और माँ चुपचाप कमरा सजा रहे हैं। | bhai aur maan chup-chaap kamra saja rahe hain. | The brother and the mother are quietly decorating the room.
+~ میز پر کیک ہے اور کمرے میں غبارے ہیں۔ لڑکی ابھی نہیں آئی۔ | मेज़ पर केक है और कमरे में ग़ुब्बारे हैं। लड़की अभी नहीं आई। | mez par cake hai aur kamre mein ghubbaare hain. ladki abhi nahin aayi. | There is a cake on the table, and there are balloons in the room. The girl isn't here yet.
++ جلدی کرو، وہ آ رہی ہے! | जल्दी करो, वह आ रही है! | jaldi karo, vo aa rahi hai! | Hurry up, she's coming!
+= لڑکی دروازہ کھولتی ہے اور حیران رہ جاتی ہے۔ | लड़की दरवाज़ा खोलती है और हैरान रह जाती है। | ladki darwaaza kholti hai aur hairaan reh jaati hai. | The girl opens the door and is amazed.
+~ وہ دروازے پر کھڑی ہے اور سب اسے دیکھ کر خوش ہیں۔ | वह दरवाज़े पर खड़ी है और सब उसे देखकर ख़ुश हैं। | vo darwaaze par khadi hai aur sab use dekh kar khush hain. | She is standing at the door, and everyone is happy to see her.
++ سالگرہ مبارک! | सालगिरह मुबारक! | saalgirah mubaarak! | Happy birthday!
+= وہ کیک کے پاس آ کر موم بتیاں بجھاتی ہے۔ | वह केक के पास आकर मोमबत्तियाँ बुझाती है। | vo cake ke paas aa kar mombattiyaan bujhaati hai. | She comes to the cake and blows out the candles.
+~ وہ زور سے پھونک مار رہی ہے۔ | वह ज़ोर से फूँक मार रही है। | vo zor se phoonk maar rahi hai. | She is blowing hard.
+= پھر وہ اپنا تحفہ کھولتی ہے۔ اندر ایک پتنگ ہے۔ | फिर वह अपना तोहफ़ा खोलती है। अंदर एक पतंग है। | phir vo apna tohfa kholti hai. andar ek patang hai. | Then she opens her present. Inside is a kite.
+~ لڑکی کے ہاتھ میں نئی پتنگ ہے۔ | लड़की के हाथ में नई पतंग है। | ladki ke haath mein nayi patang hai. | The girl has a new kite in her hands.
++ شکریہ! مجھے یہی چاہیے تھی۔ | शुक्रिया! मुझे यही चाहिए थी। | shukriya! mujhe yahi chaahiye thi. | Thank you! This is just what I wanted.
+
+# new_baby | A new baby
+= ایک عورت کو فون پر اچھی خبر ملتی ہے۔ | एक औरत को फ़ोन पर अच्छी ख़बर मिलती है। | ek aurat ko phone par achchhi khabar milti hai. | A woman gets good news on the phone.
+~ وہ فون کان پر لگائے خوشی سے ہنس رہی ہے۔ | वह फ़ोन कान पर लगाए ख़ुशी से हँस रही है। | vo phone kaan par lagaaye khushi se hans rahi hai. | She has the phone at her ear and is laughing with joy.
++ لڑکی ہوئی ہے؟ مبارک ہو! | लड़की हुई है? मुबारक हो! | ladki hui hai? mubaarak ho! | It's a girl? Congratulations!
+= وہ پھل لے کر اپنی سہیلی سے ملنے جاتی ہے۔ | वह फल लेकर अपनी सहेली से मिलने जाती है। | vo phal le kar apni saheli se milne jaati hai. | She takes some fruit and goes to see her friend.
+~ سہیلی پلنگ پر ہے اور بچی اس کے پاس سو رہی ہے۔ | सहेली पलंग पर है और बच्ची उसके पास सो रही है। | saheli palang par hai aur bachchi us ke paas so rahi hai. | Her friend is in bed, and the baby is asleep beside her.
+= وہ بچی کو گود میں لیتی ہے۔ | वह बच्ची को गोद में लेती है। | vo bachchi ko god mein leti hai. | She takes the baby in her arms.
+~ اب بچی مہمان کے ہاتھوں میں ہے۔ | अब बच्ची मेहमान के हाथों में है। | ab bachchi mehmaan ke haathon mein hai. | Now the baby is in the visitor's arms.
++ کتنی پیاری ہے! | कितनी प्यारी है! | kitni pyaari hai! | How lovely she is!
+= وہ نام پوچھتی ہے۔ بچی کے ماں باپ دونوں الگ نام بتاتے ہیں! | वह नाम पूछती है। बच्ची के माँ-बाप दोनों अलग नाम बताते हैं! | vo naam poochhti hai. bachchi ke maan-baap donon alag naam bataate hain! | She asks the name. The baby's mother and father each say a different one!
+~ باپ بھی آ گیا ہے اور اب نام کی بات ہو رہی ہے۔ | बाप भी आ गया है और अब नाम की बात हो रही है। | baap bhi aa gaya hai aur ab naam ki baat ho rahi hai. | The father is here too, and now they are talking about names.
++ اس کا نام کیا رکھا ہے؟ | इसका नाम क्या रखा है? | is ka naam kya rakha hai? | What have you named her?
++ ابھی سوچ رہے ہیں۔ | अभी सोच रहे हैं। | abhi soch rahe hain. | We're still thinking.
+
+# sick_friend | Visiting a sick friend
+= لڑکا کھیلنے آتا ہے، مگر اس کا دوست آج نہیں آیا۔ | लड़का खेलने आता है, मगर उसका दोस्त आज नहीं आया। | ladka khelne aata hai, magar us ka dost aaj nahin aaya. | A boy comes to play, but his friend hasn't come today.
+~ وہ گیند لے کر اکیلا کھڑا ہے۔ | वह गेंद लेकर अकेला खड़ा है। | vo gend le kar akela khada hai. | He is standing alone with his ball.
+= وہ دوست کے گھر جاتا ہے اور اس کی ماں دروازہ کھولتی ہے۔ | वह दोस्त के घर जाता है और उसकी माँ दरवाज़ा खोलती है। | vo dost ke ghar jaata hai aur us ki maan darwaaza kholti hai. | He goes to his friend's house, and his friend's mother opens the door.
+~ لڑکا دروازے پر ہے اور ہاتھ میں پھل لایا ہے۔ | लड़का दरवाज़े पर है और हाथ में फल लाया है। | ladka darwaaze par hai aur haath mein phal laaya hai. | The boy is at the door, and he has brought fruit.
++ سلام آنٹی! کیا علی گھر پر ہے؟ | सलाम आंटी! क्या अली घर पर है? | salaam aunty! kya Ali ghar par hai? | Hello, Auntie! Is Ali at home?
+= دوست پلنگ پر لیٹا ہے۔ وہ اس کا حال پوچھتا ہے۔ | दोस्त पलंग पर लेटा है। वह उसका हाल पूछता है। | dost palang par leta hai. vo us ka haal poochhta hai. | His friend is lying in bed. He asks how he is.
+~ بیمار دوست اسے دیکھ کر خوش ہو گیا ہے۔ | बीमार दोस्त उसे देखकर ख़ुश हो गया है। | beemaar dost use dekh kar khush ho gaya hai. | The sick friend is happy to see him.
++ اب طبیعت کیسی ہے؟ | अब तबीयत कैसी है? | ab tabiyat kaisi hai? | How are you feeling now?
++ پہلے سے ٹھیک ہوں۔ | पहले से ठीक हूँ। | pehle se theek hoon. | Better than before.
+= دونوں پلنگ پر بیٹھ کر تاش کھیلتے ہیں اور خوب ہنستے ہیں۔ | दोनों पलंग पर बैठकर ताश खेलते हैं और ख़ूब हँसते हैं। | donon palang par baith kar taash khelte hain aur khoob hanste hain. | The two sit on the bed, play cards and laugh a lot.
+~ اب بیمار دوست اٹھ کر بیٹھ گیا ہے اور کھیل رہا ہے۔ | अब बीमार दोस्त उठकर बैठ गया है और खेल रहा है। | ab beemaar dost uth kar baith gaya hai aur khel raha hai. | Now the sick friend is sitting up and playing.
++ جلدی ٹھیک ہو جاؤ! | जल्दी ठीक हो जाओ! | jaldi theek ho jaao! | Get well soon!
+
+# shoes | The wrong slippers
+= دعوت ختم ہوئی اور ایک آدمی باہر آ کر چپلیں پہنتا ہے۔ | दावत ख़त्म हुई और एक आदमी बाहर आकर चप्पलें पहनता है। | daavat khatm hui aur ek aadmi baahar aa kar chappalen pehenta hai. | The party is over, and a man comes out and puts on slippers.
+~ دروازے کے باہر بہت ساری چپلیں رکھی ہیں۔ | दरवाज़े के बाहर बहुत सारी चप्पलें रखी हैं। | darwaaze ke baahar bahut saari chappalen rakhi hain. | A lot of slippers are lying outside the door.
+= وہ سڑک پر چل پڑتا ہے۔ دوسرا آدمی ننگے پاؤں اس کے پیچھے بھاگتا ہے۔ | वह सड़क पर चल पड़ता है। दूसरा आदमी नंगे पाँव उसके पीछे भागता है। | vo sadak par chal padta hai. doosra aadmi nange paaon us ke peechhe bhaagta hai. | He sets off down the road. Another man runs after him in bare feet.
+~ پیچھے سے کوئی زور سے آواز دے رہا ہے۔ | पीछे से कोई ज़ोर से आवाज़ दे रहा है। | peechhe se koi zor se aawaaz de raha hai. | Somebody behind him is calling out loudly.
++ سنیے! یہ میری چپلیں ہیں! | सुनिए! ये मेरी चप्पलें हैं! | suniye! ye meri chappalen hain! | Excuse me! Those are my slippers!
+= پہلا آدمی نیچے دیکھتا ہے اور اپنی غلطی سمجھ جاتا ہے۔ | पहला आदमी नीचे देखता है और अपनी ग़लती समझ जाता है। | pehla aadmi neeche dekhta hai aur apni ghalti samajh jaata hai. | The first man looks down and sees his mistake.
+~ دونوں ساتھ کھڑے ہیں اور ایک کے پاؤں میں غلط چپلیں ہیں۔ | दोनों साथ खड़े हैं और एक के पाँव में ग़लत चप्पलें हैं। | donon saath khade hain aur ek ke paaon mein ghalat chappalen hain. | The two are standing together, and one has the wrong slippers on.
++ ارے، معاف کیجیے! دونوں ایک جیسی ہیں۔ | अरे, माफ़ कीजिए! दोनों एक जैसी हैं। | are, maaf keejiye! donon ek jaisi hain. | Oh, I'm sorry! They look the same.
+= وہ چپلیں واپس دیتا ہے اور دونوں ہنس پڑتے ہیں۔ | वह चप्पलें वापस देता है और दोनों हँस पड़ते हैं। | vo chappalen waapas deta hai aur donon hans padte hain. | He gives the slippers back, and they both burst out laughing.
+~ اب چپلیں اپنے مالک کے ہاتھ میں ہیں۔ | अब चप्पलें अपने मालिक के हाथ में हैं। | ab chappalen apne maalik ke haath mein hain. | Now the slippers are in their owner's hands.
++ کوئی بات نہیں، ہو جاتا ہے۔ | कोई बात नहीं, हो जाता है। | koi baat nahin, ho jaata hai. | Never mind, it happens.
+
+# slip | A wet floor
+= ایک آدمی پانی سے فرش صاف کر رہا ہے۔ | एक आदमी पानी से फ़र्श साफ़ कर रहा है। | ek aadmi paani se farsh saaf kar raha hai. | A man is washing the floor with water.
+~ فرش گیلا ہے اور بالٹی میں پانی ہے۔ | फ़र्श गीला है और बाल्टी में पानी है। | farsh geela hai aur baalti mein paani hai. | The floor is wet, and there is water in the bucket.
+= ایک لڑکی پھل لے کر آتی ہے اور پھسل کر گر جاتی ہے۔ | एक लड़की फल लेकर आती है और फिसलकर गिर जाती है। | ek ladki phal le kar aati hai aur phisal kar gir jaati hai. | A girl comes along with fruit, slips and falls.
+~ اس کا پاؤں پھسل گیا اور پھل ادھر اُدھر گر گئے۔ | उसका पाँव फिसल गया और फल इधर-उधर गिर गए। | us ka paaon phisal gaya aur phal idhar-udhar gir gaye. | Her foot slipped, and the fruit went everywhere.
++ آہ! | आह! | aah! | Ouch!
+= آدمی جلدی سے آ کر اس کی طرف ہاتھ بڑھاتا ہے۔ | आदमी जल्दी से आकर उसकी तरफ़ हाथ बढ़ाता है। | aadmi jaldi se aa kar us ki taraf haath badhaata hai. | The man comes quickly and holds out his hand to her.
+~ وہ اسے اٹھنے میں مدد دے رہا ہے۔ | वह उसे उठने में मदद दे रहा है। | vo use uthne mein madad de raha hai. | He is helping her get up.
++ چوٹ تو نہیں لگی؟ | चोट तो नहीं लगी? | chot to nahin lagi? | You're not hurt, are you?
++ نہیں، میں ٹھیک ہوں۔ | नहीं, मैं ठीक हूँ। | nahin, main theek hoon. | No, I'm all right.
+= دونوں مل کر پھل ٹوکری میں واپس رکھتے ہیں۔ | दोनों मिलकर फल टोकरी में वापस रखते हैं। | donon mil kar phal tokri mein waapas rakhte hain. | Together they put the fruit back in the basket.
+~ لڑکی اب کھڑی ہے اور ٹوکری پھر بھر گئی ہے۔ | लड़की अब खड़ी है और टोकरी फिर भर गई है। | ladki ab khadi hai aur tokri phir bhar gayi hai. | The girl is on her feet now, and the basket is full again.
++ آگے دھیان سے چلیے۔ | आगे ध्यान से चलिए। | aage dhyaan se chaliye. | Mind how you go.
+
+# heavy_bag | A heavy load
+= ایک بوڑھی عورت بھاری بوری اٹھانے کی کوشش کر رہی ہے۔ | एक बूढ़ी औरत भारी बोरी उठाने की कोशिश कर रही है। | ek boodhi aurat bhaari bori uthaane ki koshish kar rahi hai. | An old woman is trying to lift a heavy sack.
+~ بوری بہت بھاری ہے اور وہ اکیلی ہے۔ | बोरी बहुत भारी है और वह अकेली है। | bori bahut bhaari hai aur vo akeli hai. | The sack is very heavy, and she is alone.
++ اف، کتنی بھاری ہے! | उफ़, कितनी भारी है! | uff, kitni bhaari hai! | Oof, it's so heavy!
+= ایک لڑکا رکتا ہے اور پوچھتا ہے کہ مدد چاہیے یا نہیں۔ | एक लड़का रुकता है और पूछता है कि मदद चाहिए या नहीं। | ek ladka rukta hai aur poochhta hai ke madad chaahiye ya nahin. | A young man stops and asks whether she needs help.
+~ لڑکا بوری کی طرف ہاتھ دکھا رہا ہے۔ | लड़का बोरी की तरफ़ हाथ दिखा रहा है। | ladka bori ki taraf haath dikha raha hai. | The young man is pointing to the sack.
++ لائیے، میں اٹھا لیتا ہوں۔ | लाइए, मैं उठा लेता हूँ। | laaiye, main utha leta hoon. | Here, let me carry it.
+= لڑکا بوری کندھے پر رکھ کر اس کے ساتھ چلتا ہے۔ | लड़का बोरी कंधे पर रखकर उसके साथ चलता है। | ladka bori kandhe par rakh kar us ke saath chalta hai. | The young man puts the sack on his shoulder and walks along with her.
+~ دونوں ساتھ ساتھ گھر کی طرف جا رہے ہیں۔ | दोनों साथ-साथ घर की तरफ़ जा रहे हैं। | donon saath-saath ghar ki taraf ja rahe hain. | They are walking towards her house side by side.
++ میرا گھر وہ سامنے ہے۔ | मेरा घर वह सामने है। | mera ghar vo saamne hai. | My house is just over there.
+= گھر پہنچ کر وہ لڑکے کو آم دیتی ہے۔ | घर पहुँचकर वह लड़के को आम देती है। | ghar pahunch kar vo ladke ko aam deti hai. | When they get home, she gives the young man a mango.
+~ بوری اب نیچے رکھی ہے اور لڑکے کے ہاتھ میں آم ہے۔ | बोरी अब नीचे रखी है और लड़के के हाथ में आम है। | bori ab neeche rakhi hai aur ladke ke haath mein aam hai. | The sack is on the ground now, and the young man has a mango in his hand.
++ شکریہ بیٹا! یہ لو، آم کھاؤ۔ | शुक्रिया बेटा! यह लो, आम खाओ। | shukriya beta! yeh lo, aam khaao. | Thank you, son! Here, have a mango.
+
+# bill | Who will pay?
+= دو دوست ہوٹل میں بیٹھے کھانا کھا رہے ہیں۔ | दो दोस्त होटल में बैठे खाना खा रहे हैं। | do dost hotel mein baithe khaana kha rahe hain. | Two friends are sitting in a restaurant, eating.
+~ میز پر کھانا ہے اور دونوں مزے سے باتیں کر رہے ہیں۔ | मेज़ पर खाना है और दोनों मज़े से बातें कर रहे हैं। | mez par khaana hai aur donon maze se baaten kar rahe hain. | There is food on the table, and they are chatting happily.
+= کھانا ختم ہوتا ہے اور ہوٹل والا بل لاتا ہے۔ | खाना ख़त्म होता है और होटल वाला बिल लाता है। | khaana khatm hota hai aur hotel waala bill laata hai. | The meal ends, and the waiter brings the bill.
+~ پلیٹیں خالی ہیں اور میز کے پاس تیسرا آدمی کھڑا ہے۔ | प्लेटें ख़ाली हैं और मेज़ के पास तीसरा आदमी खड़ा है। | pletein khaali hain aur mez ke paas teesra aadmi khada hai. | The plates are empty, and a third man is standing by the table.
++ یہ لیجیے، آپ کا بل۔ | यह लीजिए, आपका बिल। | yeh leejiye, aap ka bill. | Here you are, your bill.
+= دونوں ایک ساتھ بل پکڑ لیتے ہیں۔ دونوں پیسے دینا چاہتے ہیں! | दोनों एक साथ बिल पकड़ लेते हैं। दोनों पैसे देना चाहते हैं! | donon ek saath bill pakad lete hain. donon paise dena chaahte hain! | They both grab the bill at once. Both of them want to pay!
+~ ایک کاغذ ہے اور اسے دو ہاتھ کھینچ رہے ہیں۔ | एक काग़ज़ है और उसे दो हाथ खींच रहे हैं। | ek kaaghaz hai aur use do haath kheench rahe hain. | There is one piece of paper, and two hands are pulling at it.
++ آج میں دوں گا۔ | आज मैं दूँगा। | aaj main doonga. | I'll pay today.
++ نہیں، نہیں، میں دوں گا! | नहीं, नहीं, मैं दूँगा! | nahin, nahin, main doonga! | No, no, I will!
+= ایک دوست پیسے دیتا ہے اور دوسرا ہنس کر مان جاتا ہے۔ | एक दोस्त पैसे देता है और दूसरा हँसकर मान जाता है। | ek dost paise deta hai aur doosra hans kar maan jaata hai. | One friend pays, and the other laughs and gives in.
+~ ہوٹل والے کو پیسے مل رہے ہیں۔ | होटल वाले को पैसे मिल रहे हैं। | hotel waale ko paise mil rahe hain. | The waiter is getting his money.
++ اچھا، اگلی بار میں دوں گا۔ | अच्छा, अगली बार मैं दूँगा। | achchha, agli baar main doonga. | All right, next time I'll pay.
+
+# dog_scare | Afraid of a dog
+= ایک لڑکی اسکول سے گھر جا رہی ہے۔ آگے ایک کتا سو رہا ہے۔ | एक लड़की स्कूल से घर जा रही है। आगे एक कुत्ता सो रहा है। | ek ladki school se ghar ja rahi hai. aage ek kutta so raha hai. | A girl is walking home from school. Ahead, a dog is asleep.
+~ لڑکی نے ابھی کتے کو نہیں دیکھا۔ | लड़की ने अभी कुत्ते को नहीं देखा। | ladki ne abhi kutte ko nahin dekha. | The girl hasn't seen the dog yet.
+= کتا اٹھ کر بھونکنے لگتا ہے اور لڑکی ڈر جاتی ہے۔ | कुत्ता उठकर भौंकने लगता है और लड़की डर जाती है। | kutta uth kar bhaunkne lagta hai aur ladki dar jaati hai. | The dog gets up and starts to bark, and the girl is scared.
+~ لڑکی چلّا رہی ہے اور پیچھے ہٹ رہی ہے۔ | लड़की चिल्ला रही है और पीछे हट रही है। | ladki chilla rahi hai aur peechhe hat rahi hai. | The girl is screaming and backing away.
++ بچاؤ! | बचाओ! | bachaao! | Help!
+= کتے کا مالک آتا ہے اور کہتا ہے کہ ڈرو مت۔ | कुत्ते का मालिक आता है और कहता है कि डरो मत। | kutte ka maalik aata hai aur kehta hai ke daro mat. | The dog's owner comes and tells her not to be afraid.
+~ اب ایک آدمی کتے کے پاس کھڑا ہے اور کتا چپ ہے۔ | अब एक आदमी कुत्ते के पास खड़ा है और कुत्ता चुप है। | ab ek aadmi kutte ke paas khada hai aur kutta chup hai. | Now a man is standing by the dog, and the dog is quiet.
++ ڈرو مت، یہ کاٹتا نہیں۔ | डरो मत, यह काटता नहीं। | daro mat, yeh kaatta nahin. | Don't be afraid, it doesn't bite.
+= لڑکی کتے کے سر پر ہاتھ پھیرتی ہے۔ | लड़की कुत्ते के सिर पर हाथ फेरती है। | ladki kutte ke sir par haath pherti hai. | The girl strokes the dog's head.
+~ اب ڈر ختم ہو گیا اور دونوں دوست بن گئے۔ | अब डर ख़त्म हो गया और दोनों दोस्त बन गए। | ab dar khatm ho gaya aur donon dost ban gaye. | The fear is gone now, and the two have made friends.
++ اس کا نام کیا ہے؟ | इसका नाम क्या है? | is ka naam kya hai? | What's its name?
+
+# noise | Too loud at night
+= رات کا وقت ہے اور ایک لڑکا زور سے گانے سن رہا ہے۔ | रात का वक़्त है और एक लड़का ज़ोर से गाने सुन रहा है। | raat ka waqt hai aur ek ladka zor se gaane sun raha hai. | It is night, and a young man is playing songs very loudly.
+~ لڑکا اپنے کمرے میں ناچ رہا ہے۔ | लड़का अपने कमरे में नाच रहा है। | ladka apne kamre mein naach raha hai. | The young man is dancing in his room.
+= ساتھ والے گھر میں ایک آدمی کو نیند نہیں آ رہی۔ | साथ वाले घर में एक आदमी को नींद नहीं आ रही। | saath waale ghar mein ek aadmi ko neend nahin aa rahi. | In the house next door, a man can't sleep.
+~ وہ پلنگ پر ہے اور اس نے کانوں پر ہاتھ رکھ لیے ہیں۔ | वह पलंग पर है और उसने कानों पर हाथ रख लिए हैं। | vo palang par hai aur us ne kaanon par haath rakh liye hain. | He is in bed, and he has put his hands over his ears.
++ اف، کتنا شور ہے! | उफ़, कितना शोर है! | uff, kitna shor hai! | Oh, what a noise!
+= وہ جا کر لڑکے سے کہتا ہے کہ آواز کم کرے۔ | वह जाकर लड़के से कहता है कि आवाज़ कम करे। | vo ja kar ladke se kehta hai ke aawaaz kam kare. | He goes and asks the young man to turn it down.
+~ دونوں دروازے پر کھڑے بات کر رہے ہیں۔ | दोनों दरवाज़े पर खड़े बात कर रहे हैं। | donon darwaaze par khade baat kar rahe hain. | The two are standing at the door, talking.
++ آواز ذرا کم کر دیجیے۔ | आवाज़ ज़रा कम कर दीजिए। | aawaaz zara kam kar deejiye. | Could you turn it down a little?
++ معاف کیجیے، مجھے پتا نہیں تھا۔ | माफ़ कीजिए, मुझे पता नहीं था। | maaf keejiye, mujhe pata nahin tha. | I'm sorry, I didn't know.
+= اب کوئی شور نہیں ہے اور آدمی آرام سے سو رہا ہے۔ | अब कोई शोर नहीं है और आदमी आराम से सो रहा है। | ab koi shor nahin hai aur aadmi aaraam se so raha hai. | There is no noise now, and the man is sleeping peacefully.
+~ رات چپ ہے، چاند نکلا ہے اور اس کی آنکھیں بند ہیں۔ | रात चुप है, चाँद निकला है और उसकी आँखें बंद हैं। | raat chup hai, chaand nikla hai aur us ki aankhen band hain. | The night is quiet, the moon is out, and his eyes are closed.
+
+# queue | Pushing in
+= دکان پر لوگ لائن میں کھڑے اپنی باری کا انتظار کر رہے ہیں۔ | दुकान पर लोग लाइन में खड़े अपनी बारी का इंतज़ार कर रहे हैं। | dukaan par log line mein khade apni baari ka intezaar kar rahe hain. | People are standing in line at a shop, waiting for their turn.
+~ سب ایک کے پیچھے ایک کھڑے ہیں۔ | सब एक के पीछे एक खड़े हैं। | sab ek ke peechhe ek khade hain. | Everyone is standing one behind the other.
+= ایک آدمی آتا ہے اور سب سے آگے کھڑا ہو جاتا ہے۔ | एक आदमी आता है और सबसे आगे खड़ा हो जाता है। | ek aadmi aata hai aur sab se aage khada ho jaata hai. | A man comes and stands right at the front.
+~ لوگ اسے دیکھ کر ناراض ہیں۔ | लोग उसे देखकर नाराज़ हैं। | log use dekh kar naaraaz hain. | People are annoyed when they see him.
++ جلدی سے ایک کلو چینی دے دو! | जल्दी से एक किलो चीनी दे दो! | jaldi se ek kilo cheeni de do! | Quick, give me a kilo of sugar!
+= ایک عورت اس سے کہتی ہے کہ لائن پیچھے سے شروع ہوتی ہے۔ | एक औरत उससे कहती है कि लाइन पीछे से शुरू होती है। | ek aurat us se kehti hai ke line peechhe se shuru hoti hai. | A woman tells him that the line starts at the back.
+~ وہ ہاتھ سے لائن کا آخری حصہ دکھا رہی ہے۔ | वह हाथ से लाइन का आख़िरी हिस्सा दिखा रही है। | vo haath se line ka aakhiri hissa dikha rahi hai. | She is pointing to the end of the line.
++ بھائی صاحب، لائن پیچھے ہے۔ | भाई साहब, लाइन पीछे है। | bhai saahab, line peechhe hai. | Excuse me, the line is back there.
+= آدمی شرما کر سب سے پیچھے جا کر کھڑا ہو جاتا ہے۔ | आदमी शर्माकर सबसे पीछे जाकर खड़ा हो जाता है। | aadmi sharma kar sab se peechhe ja kar khada ho jaata hai. | The man is embarrassed and goes to stand at the very back.
+~ اب وہ آدمی آخر میں ہے اور عورت سب سے آگے ہے۔ | अब वह आदमी आख़िर में है और औरत सबसे आगे है। | ab vo aadmi aakhir mein hai aur aurat sab se aage hai. | Now the man is last, and the woman is first.
++ معاف کیجیے، میں نے دیکھا نہیں۔ | माफ़ कीजिए, मैंने देखा नहीं। | maaf keejiye, main ne dekha nahin. | I'm sorry, I didn't notice.
+
+# change | No change
+= ایک آدمی دکان سے کیلے خرید رہا ہے۔ | एक आदमी दुकान से केले ख़रीद रहा है। | ek aadmi dukaan se kele khareed raha hai. | A man is buying bananas at a shop.
+~ دکان والا اسے کیلے دے رہا ہے۔ | दुकान वाला उसे केले दे रहा है। | dukaan waala use kele de raha hai. | The shopkeeper is handing him the bananas.
++ کیلے کتنے کے ہوئے؟ | केले कितने के हुए? | kele kitne ke hue? | How much are the bananas?
+= وہ بڑا نوٹ دیتا ہے، مگر دکان والے کے پاس چھٹے نہیں ہیں۔ | वह बड़ा नोट देता है, मगर दुकान वाले के पास छुट्टे नहीं हैं। | vo bada note deta hai, magar dukaan waale ke paas chhutte nahin hain. | He holds out a big note, but the shopkeeper has no change.
+~ دکان والا خالی ہاتھ دکھا رہا ہے۔ | दुकान वाला ख़ाली हाथ दिखा रहा है। | dukaan waala khaali haath dikha raha hai. | The shopkeeper is showing his empty hands.
++ میرے پاس چھٹے نہیں ہیں۔ | मेरे पास छुट्टे नहीं हैं। | mere paas chhutte nahin hain. | I don't have any change.
+= وہ چائے والے کے پاس جا کر چھٹے مانگتا ہے۔ | वह चाय वाले के पास जाकर छुट्टे माँगता है। | vo chaai waale ke paas ja kar chhutte maangta hai. | He goes to the tea seller and asks for change.
+~ اب وہ دوسری دکان پر ہے، جہاں چائے بن رہی ہے۔ | अब वह दूसरी दुकान पर है, जहाँ चाय बन रही है। | ab vo doosri dukaan par hai, jahaan chaai ban rahi hai. | Now he is at another shop, where tea is being made.
++ کیا پانچ سو کے چھٹے ملیں گے؟ | क्या पाँच सौ के छुट्टे मिलेंगे? | kya paanch sau ke chhutte milenge? | Do you have change for five hundred?
+= وہ لوٹ کر پیسے دیتا ہے اور کیلے لے کر خوش ہے۔ | वह लौटकर पैसे देता है और केले लेकर ख़ुश है। | vo laut kar paise deta hai aur kele le kar khush hai. | He comes back, pays, and is happy with his bananas.
+~ دکان والے کو چھوٹے پیسے مل گئے۔ | दुकान वाले को छोटे पैसे मिल गए। | dukaan waale ko chhote paise mil gaye. | The shopkeeper has got small money.
++ یہ لیجیے، پورے پیسے۔ | यह लीजिए, पूरे पैसे। | yeh leejiye, poore paise. | Here you are, the exact money.
+
+# broken_phone | The broken phone
+= ایک لڑکی چل رہی ہے اور اس کا فون ہاتھ سے گر جاتا ہے۔ | एक लड़की चल रही है और उसका फ़ोन हाथ से गिर जाता है। | ek ladki chal rahi hai aur us ka phone haath se gir jaata hai. | A girl is walking, and her phone falls from her hand.
+~ فون ابھی ہوا میں ہے اور وہ اسے پکڑنا چاہتی ہے۔ | फ़ोन अभी हवा में है और वह उसे पकड़ना चाहती है। | phone abhi hawa mein hai aur vo use pakadna chaahti hai. | The phone is still in the air, and she is trying to catch it.
++ ہائے، میرا فون! | हाय, मेरा फ़ोन! | haaye, mera phone! | Oh no, my phone!
+= وہ فون اٹھاتی ہے۔ شیشہ ٹوٹ گیا ہے۔ | वह फ़ोन उठाती है। शीशा टूट गया है। | vo phone uthaati hai. sheesha toot gaya hai. | She picks the phone up. The glass is broken.
+~ وہ بہت اداس ہے اور فون کو دیکھ رہی ہے۔ | वह बहुत उदास है और फ़ोन को देख रही है। | vo bahut udaas hai aur phone ko dekh rahi hai. | She is very sad, and she is looking at the phone.
++ یہ تو ٹوٹ گیا! | यह तो टूट गया! | yeh to toot gaya! | It's broken!
+= وہ فون ٹھیک کرنے والے کے پاس جاتی ہے۔ | वह फ़ोन ठीक करने वाले के पास जाती है। | vo phone theek karne waale ke paas jaati hai. | She goes to the man who repairs phones.
+~ دکان پر ایک آدمی ٹوٹا ہوا فون دیکھ رہا ہے۔ | दुकान पर एक आदमी टूटा हुआ फ़ोन देख रहा है। | dukaan par ek aadmi toota hua phone dekh raha hai. | At the shop, a man is looking at the broken phone.
++ یہ کب تک ٹھیک ہوگا؟ | यह कब तक ठीक होगा? | yeh kab tak theek hoga? | When will it be ready?
++ کل شام تک۔ | कल शाम तक। | kal shaam tak. | By tomorrow evening.
+= اگلے دن فون ٹھیک ہے اور وہ اپنی سہیلی سے بات کرتی ہے۔ | अगले दिन फ़ोन ठीक है और वह अपनी सहेली से बात करती है। | agle din phone theek hai aur vo apni saheli se baat karti hai. | The next day the phone works, and she talks to her friend.
+~ اب وہ پھر فون پر ہنس رہی ہے۔ | अब वह फिर फ़ोन पर हँस रही है। | ab vo phir phone par hans rahi hai. | Now she is laughing on the phone again.
++ ہاں، اب ٹھیک ہو گیا! | हाँ, अब ठीक हो गया! | haan, ab theek ho gaya! | Yes, it's working now!
+
+# borrow_pen | Can I borrow a pen?
+= اسکول میں ایک لڑکا لکھ رہا ہے، لیکن اس کا قلم نہیں چل رہا۔ | स्कूल में एक लड़का लिख रहा है, लेकिन उसका क़लम नहीं चल रहा। | school mein ek ladka likh raha hai, lekin us ka qalam nahin chal raha. | At school a boy is writing, but his pen won't work.
+~ وہ اپنے قلم کو دیکھ کر پریشان ہے۔ | वह अपने क़लम को देखकर परेशान है। | vo apne qalam ko dekh kar pareshaan hai. | He is looking at his pen, and he is worried.
++ ارے، یہ چل کیوں نہیں رہا؟ | अरे, यह चल क्यों नहीं रहा? | are, yeh chal kyon nahin raha? | Hey, why won't this write?
+= وہ ساتھ بیٹھی لڑکی سے قلم مانگتا ہے۔ | वह साथ बैठी लड़की से क़लम माँगता है। | vo saath baithi ladki se qalam maangta hai. | He asks the girl sitting beside him for a pen.
+~ لڑکا اس کی طرف خالی ہاتھ بڑھا رہا ہے۔ | लड़का उसकी तरफ़ ख़ाली हाथ बढ़ा रहा है। | ladka us ki taraf khaali haath badha raha hai. | The boy is holding out his empty hand to her.
++ کیا تمھارے پاس ایک اور قلم ہے؟ | क्या तुम्हारे पास एक और क़लम है? | kya tumhaare paas ek aur qalam hai? | Do you have another pen?
+= لڑکی اپنے بیگ سے دوسرا قلم نکال کر دیتی ہے۔ | लड़की अपने बैग से दूसरा क़लम निकालकर देती है। | ladki apne bag se doosra qalam nikaal kar deti hai. | The girl takes another pen out of her bag and gives it to him.
+~ لڑکی کے ہاتھ میں ایک قلم ہے اور لڑکا خوش ہے۔ | लड़की के हाथ में एक क़लम है और लड़का ख़ुश है। | ladki ke haath mein ek qalam hai aur ladka khush hai. | The girl has a pen in her hand, and the boy is happy.
++ ہاں، یہ لو۔ | हाँ, यह लो। | haan, yeh lo. | Yes, here you are.
+= اسکول کے بعد وہ قلم واپس کرتا ہے۔ | स्कूल के बाद वह क़लम वापस करता है। | school ke baad vo qalam waapas karta hai. | After school he gives the pen back.
+~ دونوں باہر کھڑے ہیں اور گھر جانے والے ہیں۔ | दोनों बाहर खड़े हैं और घर जाने वाले हैं। | donon baahar khade hain aur ghar jaane waale hain. | The two are standing outside, about to go home.
++ شکریہ! یہ رہا تمھارا قلم۔ | शुक्रिया! यह रहा तुम्हारा क़लम। | shukriya! yeh raha tumhaara qalam. | Thanks! Here's your pen.
+
+# purse | The dropped purse
+= بازار میں ایک عورت کا بٹوا گر جاتا ہے۔ | बाज़ार में एक औरत का बटुआ गिर जाता है। | bazaar mein ek aurat ka batua gir jaata hai. | In the market, a woman's purse falls.
+~ عورت آگے جا رہی ہے اور اسے کچھ پتا نہیں۔ | औरत आगे जा रही है और उसे कुछ पता नहीं। | aurat aage ja rahi hai aur use kuchh pata nahin. | The woman is walking on, and she hasn't noticed a thing.
+= ایک لڑکا بٹوا اٹھاتا ہے۔ اس میں بہت پیسے ہیں۔ | एक लड़का बटुआ उठाता है। उसमें बहुत पैसे हैं। | ek ladka batua uthaata hai. us mein bahut paise hain. | A boy picks the purse up. There is a lot of money in it.
+~ لڑکا نیچے بیٹھ کر بٹوے کو دیکھ رہا ہے۔ | लड़का नीचे बैठकर बटुए को देख रहा है। | ladka neeche baith kar batue ko dekh raha hai. | The boy is crouching down, looking at the purse.
++ یہ کس کا ہے؟ | यह किसका है? | yeh kis ka hai? | Whose is this?
+= وہ بھاگ کر عورت کو آواز دیتا ہے۔ | वह भागकर औरत को आवाज़ देता है। | vo bhaag kar aurat ko aawaaz deta hai. | He runs and calls out to the woman.
+~ لڑکا دوڑ رہا ہے اور بٹوا اوپر اٹھا کر دکھا رہا ہے۔ | लड़का दौड़ रहा है और बटुआ ऊपर उठाकर दिखा रहा है। | ladka daud raha hai aur batua oopar utha kar dikha raha hai. | The boy is running, and he is holding the purse up high.
++ آنٹی! آپ کا بٹوا گر گیا! | आंटी! आपका बटुआ गिर गया! | aunty! aap ka batua gir gaya! | Auntie! You dropped your purse!
+= عورت بٹوا لے کر اس کا شکریہ ادا کرتی ہے۔ | औरत बटुआ लेकर उसका शुक्रिया अदा करती है। | aurat batua le kar us ka shukriya ada karti hai. | The woman takes the purse and thanks him.
+~ اب بٹوا عورت کے ہاتھ میں ہے اور دونوں مسکرا رہے ہیں۔ | अब बटुआ औरत के हाथ में है और दोनों मुस्कुरा रहे हैं। | ab batua aurat ke haath mein hai aur donon muskura rahe hain. | Now the purse is in the woman's hand, and they are both smiling.
++ بہت شکریہ، بیٹا! تم بہت اچھے ہو۔ | बहुत शुक्रिया, बेटा! तुम बहुत अच्छे हो। | bahut shukriya, beta! tum bahut achchhe ho. | Thank you so much, dear! You're very kind.
+
+# puncture | A flat tyre
+= ایک آدمی سائیکل پر جا رہا ہے اور اچانک ہوا نکل جاتی ہے۔ | एक आदमी साइकिल पर जा रहा है और अचानक हवा निकल जाती है। | ek aadmi cycle par ja raha hai aur achaanak hawa nikal jaati hai. | A man is riding his bicycle, and suddenly the air goes out.
+~ وہ رک کر پہیے کو دیکھ رہا ہے۔ | वह रुककर पहिये को देख रहा है। | vo ruk kar pahiye ko dekh raha hai. | He has stopped, and he is looking at the wheel.
++ ارے، ہوا نکل گئی! | अरे, हवा निकल गई! | are, hawa nikal gayi! | Oh, it's gone flat!
+= وہ سائیکل لے کر ٹھیک کرنے والے کے پاس جاتا ہے۔ | वह साइकिल लेकर ठीक करने वाले के पास जाता है। | vo cycle le kar theek karne waale ke paas jaata hai. | He takes the bicycle to a repairman.
+~ سڑک کے کنارے ایک آدمی اپنے سامان کے ساتھ بیٹھا ہے۔ | सड़क के किनारे एक आदमी अपने सामान के साथ बैठा है। | sadak ke kinaare ek aadmi apne saamaan ke saath baitha hai. | A man is sitting at the roadside with his tools.
++ بھائی، پنکچر ہو گیا ہے۔ | भाई, पंक्चर हो गया है। | bhai, puncture ho gaya hai. | Hello, I've got a puncture.
+= دکان والا پہیا پانی میں ڈال کر دیکھتا ہے کہ ہوا کہاں سے نکل رہی ہے۔ | दुकान वाला पहिया पानी में डालकर देखता है कि हवा कहाँ से निकल रही है। | dukaan waala pahiya paani mein daal kar dekhta hai ke hawa kahaan se nikal rahi hai. | The repairman puts the tyre in water to see where the air is coming out.
+~ پہیا سائیکل سے الگ ہے اور پانی میں ہے۔ | पहिया साइकिल से अलग है और पानी में है। | pahiya cycle se alag hai aur paani mein hai. | The wheel is off the bicycle and in the water.
++ بس، پانچ منٹ لگیں گے۔ | बस, पाँच मिनट लगेंगे। | bas, paanch minute lagenge. | It'll only take five minutes.
+= سائیکل ٹھیک ہو گئی اور وہ ہاتھ ہلا کر چل پڑتا ہے۔ | साइकिल ठीक हो गई और वह हाथ हिलाकर चल पड़ता है। | cycle theek ho gayi aur vo haath hila kar chal padta hai. | The bicycle is mended, and he waves and rides off.
+~ آدمی پھر سائیکل پر بیٹھا ہے۔ | आदमी फिर साइकिल पर बैठा है। | aadmi phir cycle par baitha hai. | The man is back on his bicycle.
++ شکریہ، بھائی! | शुक्रिया, भाई! | shukriya, bhai! | Thank you!
+
+# too_spicy | Too spicy!
+= ایک لڑکا اپنے دوست کے گھر کھانا کھانے بیٹھتا ہے۔ | एक लड़का अपने दोस्त के घर खाना खाने बैठता है। | ek ladka apne dost ke ghar khaana khaane baithta hai. | A young man sits down to eat at his friend's house.
+~ لڑکا خوش ہے اور پہلی بار یہ سبزی کھا رہا ہے۔ | लड़का ख़ुश है और पहली बार यह सब्ज़ी खा रहा है। | ladka khush hai aur pehli baar yeh sabzi kha raha hai. | The young man is happy, and he is trying this dish for the first time.
++ واہ، دیکھنے میں بہت اچھا ہے! | वाह, देखने में बहुत अच्छा है! | waah, dekhne mein bahut achchha hai! | Oh, it looks very good!
+= اس کا منہ جل جاتا ہے اور آنکھوں میں آنسو آ جاتے ہیں۔ | उसका मुँह जल जाता है और आँखों में आँसू आ जाते हैं। | us ka munh jal jaata hai aur aankhon mein aansu aa jaate hain. | His mouth burns, and tears come to his eyes.
+~ سبزی میں بہت مرچ تھی اور وہ چلّا رہا ہے۔ | सब्ज़ी में बहुत मिर्च थी और वह चिल्ला रहा है। | sabzi mein bahut mirch thi aur vo chilla raha hai. | There was a lot of chilli in the dish, and he is shouting.
++ آہ! بہت مرچ ہے! پانی! | आह! बहुत मिर्च है! पानी! | aah! bahut mirch hai! paani! | Ah! It's so hot! Water!
+= دوست اسے دہی دیتا ہے، پانی نہیں۔ | दोस्त उसे दही देता है, पानी नहीं। | dost use dahi deta hai, paani nahin. | His friend gives him yoghurt, not water.
+~ دوست کے ہاتھ میں ایک کٹوری ہے۔ | दोस्त के हाथ में एक कटोरी है। | dost ke haath mein ek katori hai. | His friend has a small bowl in his hand.
++ پانی نہیں، دہی کھاؤ۔ | पानी नहीं, दही खाओ। | paani nahin, dahi khaao. | Not water, have some yoghurt.
+= اب وہ ٹھیک ہے اور دونوں خوب ہنستے ہیں۔ | अब वह ठीक है और दोनों ख़ूब हँसते हैं। | ab vo theek hai aur donon khoob hanste hain. | Now he is all right, and they both have a good laugh.
+~ لڑکا دہی کھا رہا ہے اور اس کا منہ اب نہیں جل رہا۔ | लड़का दही खा रहा है और उसका मुँह अब नहीं जल रहा। | ladka dahi kha raha hai aur us ka munh ab nahin jal raha. | The young man is eating yoghurt, and his mouth isn't burning any more.
++ اب آرام آیا! | अब आराम आया! | ab aaraam aaya! | That's better!
+
+# no_salt | Something is missing
+= آج ابو نے کھانا پکایا ہے اور وہ بہت خوش ہیں۔ | आज अब्बू ने खाना पकाया है और वह बहुत ख़ुश हैं। | aaj abbu ne khaana pakaaya hai aur vo bahut khush hain. | Today Dad has cooked, and he is very pleased.
+~ وہ چولہے کے پاس کھڑے کھانا بنا رہے ہیں۔ | वह चूल्हे के पास खड़े खाना बना रहे हैं। | vo choolhe ke paas khade khaana bana rahe hain. | He is standing at the stove, cooking.
++ آج میں پکاؤں گا! | आज मैं पकाऊँगा! | aaj main pakaaoonga! | Today I'm cooking!
+= سب پہلا لقمہ لیتے ہیں اور ایک دوسرے کو دیکھتے ہیں۔ | सब पहला लुक़मा लेते हैं और एक-दूसरे को देखते हैं। | sab pehla luqma lete hain aur ek doosre ko dekhte hain. | They all take the first bite and look at one another.
+~ بچوں کے چہرے عجیب ہیں، مگر کوئی کچھ نہیں بولتا۔ | बच्चों के चेहरे अजीब हैं, मगर कोई कुछ नहीं बोलता। | bachchon ke chehre ajeeb hain, magar koi kuchh nahin bolta. | The children's faces look odd, but nobody says anything.
++ کیسا بنا ہے؟ | कैसा बना है? | kaisa bana hai? | How is it?
+= بیٹی پیار سے بتاتی ہے کہ نمک کم ہے۔ | बेटी प्यार से बताती है कि नमक कम है। | beti pyaar se bataati hai ke namak kam hai. | His daughter tells him kindly that it needs salt.
+~ وہ انگلیوں سے دکھا رہی ہے کہ تھوڑا سا چاہیے۔ | वह उँगलियों से दिखा रही है कि थोड़ा सा चाहिए। | vo ungliyon se dikha rahi hai ke thoda sa chaahiye. | She is showing with her fingers that it needs just a little.
++ بہت اچھا ہے، بس نمک تھوڑا کم ہے۔ | बहुत अच्छा है, बस नमक थोड़ा कम है। | bahut achchha hai, bas namak thoda kam hai. | It's very good, it just needs a little salt.
+= ابو ہنس کر نمک ڈالتے ہیں اور سب مزے سے کھاتے ہیں۔ | अब्बू हँसकर नमक डालते हैं और सब मज़े से खाते हैं। | abbu hans kar namak daalte hain aur sab maze se khaate hain. | Dad laughs and adds salt, and they all enjoy the meal.
+~ اب کھانے میں نمک ہے اور سب خوش ہیں۔ | अब खाने में नमक है और सब ख़ुश हैं। | ab khaane mein namak hai aur sab khush hain. | Now there is salt in the food, and everyone is happy.
++ ارے، میں نمک بھول گیا! | अरे, मैं नमक भूल गया! | are, main namak bhool gaya! | Oh, I forgot the salt!
+
+# photo | Would you take our picture?
+= ایک گھر کے لوگ تاج محل دیکھنے آئے ہیں۔ | एक घर के लोग ताजमहल देखने आए हैं। | ek ghar ke log Taj Mahal dekhne aaye hain. | A family has come to see the Taj Mahal.
+~ ماں، باپ اور بیٹی پہلی بار یہاں آئے ہیں۔ | माँ, बाप और बेटी पहली बार यहाँ आए हैं। | maan, baap aur beti pehli baar yahaan aaye hain. | Mother, father and daughter are here for the first time.
++ واہ، کتنا سندر ہے! | वाह, कितना सुंदर है! | waah, kitna sundar hai! | Oh, how beautiful it is!
+= وہ ایک آدمی سے کہتے ہیں کہ ان کی تصویر کھینچ دے۔ | वे एक आदमी से कहते हैं कि उनकी तस्वीर खींच दे। | vo ek aadmi se kehte hain ke un ki tasveer kheench de. | They ask a man to take their picture.
+~ باپ اس آدمی کو اپنا فون دے رہا ہے۔ | बाप उस आदमी को अपना फ़ोन दे रहा है। | baap us aadmi ko apna phone de raha hai. | The father is giving the man his phone.
++ کیا آپ ہماری ایک تصویر کھینچ دیں گے؟ | क्या आप हमारी एक तस्वीर खींच देंगे? | kya aap hamaari ek tasveer kheench denge? | Would you take a picture of us?
+= وہ آدمی فون اٹھا کر کہتا ہے کہ سب مسکرائیے۔ | वह आदमी फ़ोन उठाकर कहता है कि सब मुस्कुराइए। | vo aadmi phone utha kar kehta hai ke sab muskuraaiye. | The man holds up the phone and tells everyone to smile.
+~ تینوں ساتھ کھڑے ہیں اور تصویر کھینچی جا رہی ہے۔ | तीनों साथ खड़े हैं और तस्वीर खींची जा रही है। | teenon saath khade hain aur tasveer kheenchi ja rahi hai. | The three are standing together, and the picture is being taken.
++ سب مسکرائیے! | सब मुस्कुराइए! | sab muskuraaiye! | Smile, everyone!
+= وہ تصویر دیکھتے ہیں اور ہنس پڑتے ہیں۔ ان کے پیچھے ایک گائے ہے! | वे तस्वीर देखते हैं और हँस पड़ते हैं। उनके पीछे एक गाय है! | vo tasveer dekhte hain aur hans padte hain. un ke peechhe ek gaay hai! | They look at the picture and burst out laughing. There's a cow behind them!
+~ گائے بنا پوچھے ان کے ساتھ آ گئی ہے۔ | गाय बिना पूछे उनके साथ आ गई है। | gaay bina poochhe un ke saath aa gayi hai. | The cow has joined them without asking.
++ ایک اور کھینچ دیجیے! | एक और खींच दीजिए! | ek aur kheench deejiye! | Take one more, please!
+
+# introduce | Meet my friend
+= دو سہیلیاں باغ میں چل رہی ہیں اور سامنے سے ایک اور لڑکی آتی ہے۔ | दो सहेलियाँ बाग़ में चल रही हैं और सामने से एक और लड़की आती है। | do saheliyaan baagh mein chal rahi hain aur saamne se ek aur ladki aati hai. | Two friends are walking in the park, and another girl comes towards them.
+~ دور سے ایک لڑکی ہاتھ ہلا رہی ہے۔ | दूर से एक लड़की हाथ हिला रही है। | door se ek ladki haath hila rahi hai. | A girl is waving from far away.
++ ارے، وہ ثنا ہے! | अरे, वह सना है! | are, vo Sana hai! | Oh, that's Sana!
+= بیچ والی لڑکی دونوں کو ملواتی ہے۔ | बीच वाली लड़की दोनों को मिलवाती है। | beech waali ladki donon ko milwaati hai. | The girl in the middle introduces the other two.
+~ وہ ہاتھ سے اپنی سہیلی کی طرف دکھا رہی ہے۔ | वह हाथ से अपनी सहेली की तरफ़ दिखा रही है। | vo haath se apni saheli ki taraf dikha rahi hai. | She is pointing to her friend with her hand.
++ ثنا، یہ میری سہیلی مینا ہے۔ | सना, यह मेरी सहेली मीना है। | Sana, yeh meri saheli Meena hai. | Sana, this is my friend Meena.
+= دونوں ہاتھ ملاتی ہیں اور نام پوچھتی ہیں۔ | दोनों हाथ मिलाती हैं और नाम पूछती हैं। | donon haath milaati hain aur naam poochhti hain. | The two shake hands and ask each other's names.
+~ دو نئی سہیلیاں پہلی بار ہاتھ ملا رہی ہیں۔ | दो नई सहेलियाँ पहली बार हाथ मिला रही हैं। | do nayi saheliyaan pehli baar haath mila rahi hain. | Two new friends are shaking hands for the first time.
++ آپ سے مل کر خوشی ہوئی۔ | आपसे मिलकर ख़ुशी हुई। | aap se mil kar khushi hui. | Nice to meet you.
++ مجھے بھی۔ | मुझे भी। | mujhe bhi. | You too.
+= اب تینوں ساتھ بیٹھ کر چائے پی رہی ہیں۔ | अब तीनों साथ बैठकर चाय पी रही हैं। | ab teenon saath baith kar chaai pi rahi hain. | Now the three of them are sitting and drinking tea together.
+~ تینوں کے ہاتھ میں چائے ہے اور باتیں ختم نہیں ہوتیں۔ | तीनों के हाथ में चाय है और बातें ख़त्म नहीं होतीं। | teenon ke haath mein chaai hai aur baaten khatm nahin hoteen. | All three have tea in their hands, and there is no end to the talk.
+
+# old_friend | After many years
+= دو آدمی سڑک پر ایک دوسرے کے پاس سے نکلتے ہیں۔ | दो आदमी सड़क पर एक-दूसरे के पास से निकलते हैं। | do aadmi sadak par ek doosre ke paas se nikalte hain. | Two men pass each other in the street.
+~ دونوں الگ طرف جا رہے ہیں اور کسی نے کسی کو نہیں دیکھا۔ | दोनों अलग तरफ़ जा रहे हैं और किसी ने किसी को नहीं देखा। | donon alag taraf ja rahe hain aur kisi ne kisi ko nahin dekha. | They are going different ways, and neither has seen the other.
+= ایک رک کر دیکھتا ہے۔ یہ چہرہ وہ جانتا ہے! | एक रुककर देखता है। यह चेहरा वह जानता है! | ek ruk kar dekhta hai. yeh chehra vo jaanta hai! | One stops and looks. He knows this face!
+~ دونوں مڑ کر حیرانی سے دیکھ رہے ہیں۔ | दोनों मुड़कर हैरानी से देख रहे हैं। | donon mud kar hairaani se dekh rahe hain. | Both have turned round and are looking in surprise.
++ ارے، تم روی ہو نا؟ | अरे, तुम रवि हो ना? | are, tum Ravi ho na? | Hey, you're Ravi, aren't you?
+= دونوں گلے ملتے ہیں۔ وہ بچپن کے دوست ہیں۔ | दोनों गले मिलते हैं। वे बचपन के दोस्त हैं। | donon gale milte hain. vo bachpan ke dost hain. | They hug. They are friends from childhood.
+~ اب دونوں بہت پاس ہیں اور خوشی سے ہنس رہے ہیں۔ | अब दोनों बहुत पास हैं और ख़ुशी से हँस रहे हैं। | ab donon bahut paas hain aur khushi se hans rahe hain. | Now they are very close, and they are laughing with joy.
++ کتنے سال ہو گئے! | कितने साल हो गए! | kitne saal ho gaye! | It's been so many years!
+= پھر وہ چائے پر بیٹھ کر پرانی باتیں یاد کرتے ہیں۔ | फिर वे चाय पर बैठकर पुरानी बातें याद करते हैं। | phir vo chaai par baith kar puraani baaten yaad karte hain. | Then they sit over tea and remember old times.
+~ میز پر چائے ہے اور دونوں بیٹھے باتیں کر رہے ہیں۔ | मेज़ पर चाय है और दोनों बैठे बातें कर रहे हैं। | mez par chaai hai aur donon baithe baaten kar rahe hain. | There is tea on the table, and the two of them are sitting and talking.
++ تم تو بالکل نہیں بدلے! | तुम तो बिलकुल नहीं बदले! | tum to bilkul nahin badle! | You haven't changed a bit!
+
+# too_hot | It's so hot
+= کمرے میں سب بیٹھے ہیں اور سب کو بہت گرمی لگ رہی ہے۔ | कमरे में सब बैठे हैं और सबको बहुत गर्मी लग रही है। | kamre mein sab baithe hain aur sab ko bahut garmi lag rahi hai. | Everyone is sitting in the room, and they are all very hot.
+~ پنکھا بند ہے اور کھڑکی بھی بند ہے۔ | पंखा बंद है और खिड़की भी बंद है। | pankha band hai aur khidki bhi band hai. | The fan is off, and the window is shut too.
++ اف، کتنی گرمی ہے! | उफ़, कितनी गर्मी है! | uff, kitni garmi hai! | Oh, it's so hot!
+= ایک لڑکا اٹھتا ہے اور پنکھا چلاتا ہے۔ | एक लड़का उठता है और पंखा चलाता है। | ek ladka uthta hai aur pankha chalaata hai. | A boy gets up and switches on the fan.
+~ لڑکے کا ہاتھ بٹن پر ہے۔ | लड़के का हाथ बटन पर है। | ladke ka haath button par hai. | The boy's hand is on the switch.
++ پنکھا چلا دوں؟ | पंखा चला दूँ? | pankha chala doon? | Shall I put the fan on?
++ ہاں، ضرور! | हाँ, ज़रूर! | haan, zaroor! | Yes, please do!
+= عورت کھڑکی بھی کھول دیتی ہے اور ہوا اندر آتی ہے۔ | औरत खिड़की भी खोल देती है और हवा अंदर आती है। | aurat khidki bhi khol deti hai aur hawa andar aati hai. | The woman opens the window too, and the breeze comes in.
+~ وہ کھڑکی کے پاس کھڑی ہے اور باہر آسمان دکھ رہا ہے۔ | वह खिड़की के पास खड़ी है और बाहर आसमान दिख रहा है। | vo khidki ke paas khadi hai aur baahar aasmaan dikh raha hai. | She is standing by the window, and the sky can be seen outside.
++ کھڑکی بھی کھول دیتی ہوں۔ | खिड़की भी खोल देती हूँ। | khidki bhi khol deti hoon. | I'll open the window too.
+= اب ٹھنڈی ہوا آ رہی ہے اور سب خوش ہیں۔ | अब ठंडी हवा आ रही है और सब ख़ुश हैं। | ab thandi hawa aa rahi hai aur sab khush hain. | Now there is a cool breeze, and everyone is happy.
+~ پنکھا چل رہا ہے، کھڑکی کھلی ہے اور سب آرام سے بیٹھے ہیں۔ | पंखा चल रहा है, खिड़की खुली है और सब आराम से बैठे हैं। | pankha chal raha hai, khidki khuli hai aur sab aaraam se baithe hain. | The fan is running, the window is open, and they are all sitting in comfort.
++ آہ، کتنا اچھا لگ رہا ہے! | आह, कितना अच्छा लग रहा है! | aah, kitna achchha lag raha hai! | Ah, that feels so good!
+
+# wake_up | Time to get up
+= صبح ہے اور ماں اپنے بیٹے کو جگا رہی ہے۔ | सुबह है और माँ अपने बेटे को जगा रही है। | subah hai aur maan apne bete ko jaga rahi hai. | It is morning, and a mother is waking her son.
+~ کھڑکی سے سورج دکھ رہا ہے اور لڑکا ابھی سو رہا ہے۔ | खिड़की से सूरज दिख रहा है और लड़का अभी सो रहा है। | khidki se sooraj dikh raha hai aur ladka abhi so raha hai. | The sun can be seen through the window, and the boy is still asleep.
++ اٹھو بیٹا، صبح ہو گئی۔ | उठो बेटा, सुबह हो गई। | utho beta, subah ho gayi. | Get up, dear, it's morning.
+= لڑکا اٹھنا نہیں چاہتا۔ وہ چادر میں چھپ جاتا ہے۔ | लड़का उठना नहीं चाहता। वह चादर में छुप जाता है। | ladka uthna nahin chaahta. vo chaadar mein chhup jaata hai. | The boy doesn't want to get up. He hides under the sheet.
+~ اس کا سر اب نہیں دکھ رہا۔ | उसका सिर अब नहीं दिख रहा। | us ka sir ab nahin dikh raha. | His head can't be seen any more.
++ بس پانچ منٹ اور! | बस पाँच मिनट और! | bas paanch minute aur! | Just five more minutes!
+= ماں گھڑی دکھاتی ہے۔ اسکول کی دیر ہو رہی ہے! | माँ घड़ी दिखाती है। स्कूल की देर हो रही है! | maan ghadi dikhaati hai. school ki der ho rahi hai! | His mother points to the clock. He is late for school!
+~ لڑکا گھڑی دیکھ کر اچھل پڑا ہے۔ | लड़का घड़ी देखकर उछल पड़ा है। | ladka ghadi dekh kar uchhal pada hai. | The boy has jumped up at the sight of the clock.
++ آٹھ بج گئے! دیر ہو رہی ہے! | आठ बज गए! देर हो रही है! | aath baj gaye! der ho rahi hai! | It's eight o'clock! You're late!
+= لڑکا بیگ لے کر بھاگتا ہے، مگر پاؤں میں ایک ہی جوتا ہے۔ | लड़का बैग लेकर भागता है, मगर पाँव में एक ही जूता है। | ladka bag le kar bhaagta hai, magar paaon mein ek hi joota hai. | The boy runs off with his bag, but he has only one shoe on.
+~ دوسرا جوتا ماں کے ہاتھ میں ہے۔ | दूसरा जूता माँ के हाथ में है। | doosra joota maan ke haath mein hai. | The other shoe is in his mother's hand.
++ رکو! تمھارا جوتا! | रुको! तुम्हारा जूता! | ruko! tumhaara joota! | Wait! Your shoe!
+
+# homework | Forgotten homework
+= ٹیچر سب بچوں کی کاپیاں دیکھ رہی ہے۔ | टीचर सब बच्चों की कॉपियाँ देख रही है। | teacher sab bachchon ki kaapiyaan dekh rahi hai. | The teacher is looking at all the children's notebooks.
+~ ایک لڑکی ٹیچر کو اپنی کاپی دے رہی ہے۔ | एक लड़की टीचर को अपनी कॉपी दे रही है। | ek ladki teacher ko apni kaapi de rahi hai. | A girl is giving the teacher her notebook.
++ سب اپنی کاپی دکھاؤ۔ | सब अपनी कॉपी दिखाओ। | sab apni kaapi dikhaao. | Show me your notebooks, everyone.
+= ایک لڑکا بیگ میں ڈھونڈتا ہے، مگر اس کی کاپی نہیں ہے۔ | एक लड़का बैग में ढूँढता है, मगर उसकी कॉपी नहीं है। | ek ladka bag mein dhoondhta hai, magar us ki kaapi nahin hai. | A boy looks in his bag, but his notebook isn't there.
+~ لڑکا نیچے بیٹھا ہے اور بیگ خالی ہے۔ | लड़का नीचे बैठा है और बैग ख़ाली है। | ladka neeche baitha hai aur bag khaali hai. | The boy is down on the floor, and the bag is empty.
++ میری کاپی کہاں ہے؟ | मेरी कॉपी कहाँ है? | meri kaapi kahaan hai? | Where's my notebook?
+= وہ ٹیچر کو سچ بتاتا ہے اور ٹیچر کل لانے کو کہتی ہے۔ | वह टीचर को सच बताता है और टीचर कल लाने को कहती है। | vo teacher ko sach bataata hai aur teacher kal laane ko kehti hai. | He tells the teacher the truth, and she tells him to bring it tomorrow.
+~ لڑکا سر جھکائے ٹیچر کے سامنے کھڑا ہے۔ | लड़का सिर झुकाए टीचर के सामने खड़ा है। | ladka sir jhukaaye teacher ke saamne khada hai. | The boy is standing before the teacher with his head down.
++ میں کاپی گھر پر بھول آیا۔ | मैं कॉपी घर पर भूल आया। | main kaapi ghar par bhool aaya. | I left my notebook at home.
++ اچھا، کل ضرور لانا۔ | अच्छा, कल ज़रूर लाना। | achchha, kal zaroor laana. | All right, be sure to bring it tomorrow.
+= اگلے دن وہ کاپی لاتا ہے اور ٹیچر خوش ہوتی ہے۔ | अगले दिन वह कॉपी लाता है और टीचर ख़ुश होती है। | agle din vo kaapi laata hai aur teacher khush hoti hai. | The next day he brings the notebook, and the teacher is pleased.
+~ آج لڑکا ہنس کر اپنی کاپی دکھا رہا ہے۔ | आज लड़का हँसकर अपनी कॉपी दिखा रहा है। | aaj ladka hans kar apni kaapi dikha raha hai. | Today the boy is smiling and showing his notebook.
++ شاباش! | शाबाश! | shaabaash! | Well done!
+
+# washing | Rain on the washing
+= دھوپ نکلی ہے اور ایک عورت کپڑے سکھا رہی ہے۔ | धूप निकली है और एक औरत कपड़े सुखा रही है। | dhoop nikli hai aur ek aurat kapde sukha rahi hai. | The sun is out, and a woman is hanging clothes out to dry.
+~ آسمان صاف ہے اور رسی پر گیلے کپڑے ہیں۔ | आसमान साफ़ है और रस्सी पर गीले कपड़े हैं। | aasmaan saaf hai aur rassi par geele kapde hain. | The sky is clear, and there are wet clothes on the line.
+= تھوڑی دیر بعد کالے بادل آتے ہیں اور پڑوسن آواز دیتی ہے۔ | थोड़ी देर बाद काले बादल आते हैं और पड़ोसन आवाज़ देती है। | thodi der baad kaale baadal aate hain aur padosan aawaaz deti hai. | A little later dark clouds come, and the neighbour calls out.
+~ پڑوسن اوپر آسمان کی طرف ہاتھ دکھا رہی ہے۔ | पड़ोसन ऊपर आसमान की तरफ़ हाथ दिखा रही है। | padosan oopar aasmaan ki taraf haath dikha rahi hai. | The neighbour is pointing up at the sky.
++ بارش آ رہی ہے! کپڑے اتار لو! | बारिश आ रही है! कपड़े उतार लो! | baarish aa rahi hai! kapde utaar lo! | Rain's coming! Take the washing in!
+= بارش شروع ہو گئی اور دونوں جلدی جلدی کپڑے اتارتی ہیں۔ | बारिश शुरू हो गई और दोनों जल्दी-जल्दी कपड़े उतारती हैं। | baarish shuru ho gayi aur donon jaldi-jaldi kapde utaarti hain. | It has started to rain, and the two of them quickly take the clothes down.
+~ دونوں عورتیں بھیگ رہی ہیں اور ان کے ہاتھوں میں کپڑے ہیں۔ | दोनों औरतें भीग रही हैं और उनके हाथों में कपड़े हैं। | donon auraten bheeg rahi hain aur un ke haathon mein kapde hain. | Both women are getting wet, and they have clothes in their arms.
++ جلدی کرو، جلدی! | जल्दी करो, जल्दी! | jaldi karo, jaldi! | Hurry, hurry!
+= اب کپڑے گھر کے اندر ہیں اور دونوں چائے پی رہی ہیں۔ | अब कपड़े घर के अंदर हैं और दोनों चाय पी रही हैं। | ab kapde ghar ke andar hain aur donon chaai pi rahi hain. | Now the clothes are inside the house, and the two are drinking tea.
+~ باہر بارش ہو رہی ہے، مگر رسی اب کمرے میں ہے۔ | बाहर बारिश हो रही है, मगर रस्सी अब कमरे में है। | baahar baarish ho rahi hai, magar rassi ab kamre mein hai. | It is raining outside, but the line is in the room now.
++ اچھا ہوا، تم نے بتا دیا! | अच्छा हुआ, तुमने बता दिया! | achchha hua, tum ne bata diya! | It's a good thing you told me!
+
+# parcel | A parcel for next door
+= ایک آدمی دروازے پر پارسل لے کر آتا ہے۔ | एक आदमी दरवाज़े पर पार्सल लेकर आता है। | ek aadmi darwaaze par parcel le kar aata hai. | A man comes to the door with a parcel.
+~ آدمی کے ہاتھ میں بڑا ڈبہ ہے اور عورت نے دروازہ کھولا ہے۔ | आदमी के हाथ में बड़ा डिब्बा है और औरत ने दरवाज़ा खोला है। | aadmi ke haath mein bada dibba hai aur aurat ne darwaaza khola hai. | The man has a big box in his hands, and a woman has opened the door.
++ آپ کا پارسل آیا ہے۔ | आपका पार्सल आया है। | aap ka parcel aaya hai. | There's a parcel for you.
+= عورت ڈبے پر نام پڑھتی ہے۔ یہ اس کا نام نہیں ہے۔ | औरत डिब्बे पर नाम पढ़ती है। यह उसका नाम नहीं है। | aurat dibbe par naam padhti hai. yeh us ka naam nahin hai. | The woman reads the name on the box. It isn't her name.
+~ ڈبہ اب عورت کے پاس ہے اور وہ سوچ میں ہے۔ | डिब्बा अब औरत के पास है और वह सोच में है। | dibba ab aurat ke paas hai aur vo soch mein hai. | The woman has the box now, and she is puzzled.
++ یہ تو میرا نہیں ہے۔ | यह तो मेरा नहीं है। | yeh to mera nahin hai. | This isn't mine.
+= وہ ہاتھ سے ساتھ والا گھر دکھاتی ہے۔ | वह हाथ से साथ वाला घर दिखाती है। | vo haath se saath waala ghar dikhaati hai. | She points to the house next door.
+~ آدمی کے پاس پھر ڈبہ ہے اور وہ اس طرف دیکھ رہا ہے۔ | आदमी के पास फिर डिब्बा है और वह उस तरफ़ देख रहा है। | aadmi ke paas phir dibba hai aur vo us taraf dekh raha hai. | The man has the box again, and he is looking that way.
++ یہ ساتھ والے گھر کا ہے۔ | यह साथ वाले घर का है। | yeh saath waale ghar ka hai. | It's for the house next door.
+= ساتھ والے گھر کے دادا پارسل لے کر بہت خوش ہیں۔ | साथ वाले घर के दादा पार्सल लेकर बहुत ख़ुश हैं। | saath waale ghar ke daada parcel le kar bahut khush hain. | The old man next door is very happy to get his parcel.
+~ اب پارسل صحیح آدمی کو مل گیا۔ | अब पार्सल सही आदमी को मिल गया। | ab parcel sahi aadmi ko mil gaya. | Now the parcel has reached the right person.
++ جی ہاں، یہ میرا ہے! | जी हाँ, यह मेरा है! | ji haan, yeh mera hai! | Yes, this is mine!
+
+# hawker | No, thank you
+= سڑک پر ایک آدمی ایک عورت کو شال دکھاتا ہے۔ | सड़क पर एक आदमी एक औरत को शॉल दिखाता है। | sadak par ek aadmi ek aurat ko shawl dikhaata hai. | In the street a man shows a woman a shawl.
+~ آدمی شال بیچ رہا ہے اور عورت بس دیکھ رہی ہے۔ | आदमी शॉल बेच रहा है और औरत बस देख रही है। | aadmi shawl bech raha hai aur aurat bas dekh rahi hai. | The man is selling shawls, and the woman is just looking.
++ شال لے لیجیے، بہت اچھی ہے! | शॉल ले लीजिए, बहुत अच्छी है! | shawl le leejiye, bahut achchhi hai! | Buy a shawl, it's very good!
+= عورت پیار سے منع کرتی ہے اور چل پڑتی ہے۔ | औरत प्यार से मना करती है और चल पड़ती है। | aurat pyaar se mana karti hai aur chal padti hai. | The woman says no nicely and walks off.
+~ وہ ہاتھ ہلا کر کہہ رہی ہے کہ نہیں چاہیے۔ | वह हाथ हिलाकर कह रही है कि नहीं चाहिए। | vo haath hila kar keh rahi hai ke nahin chaahiye. | She is waving her hand to say she doesn't want it.
++ نہیں، شکریہ۔ مجھے نہیں چاہیے۔ | नहीं, शुक्रिया। मुझे नहीं चाहिए। | nahin, shukriya. mujhe nahin chaahiye. | No, thank you. I don't need one.
+= آدمی اس کے پیچھے بھاگتا ہے اور دام کم کرتا ہے۔ | आदमी उसके पीछे भागता है और दाम कम करता है। | aadmi us ke peechhe bhaagta hai aur daam kam karta hai. | The man runs after her and lowers the price.
+~ بیچنے والا پیچھے سے آواز دے رہا ہے۔ | बेचने वाला पीछे से आवाज़ दे रहा है। | bechne waala peechhe se aawaaz de raha hai. | The seller is calling from behind.
++ رکیے! آپ کے لیے آدھے دام میں! | रुकिए! आपके लिए आधे दाम में! | rukiye! aap ke liye aadhe daam mein! | Wait! Half price for you!
+= عورت ہنستی ہے اور ایک شال خرید لیتی ہے۔ | औरत हँसती है और एक शॉल ख़रीद लेती है। | aurat hansti hai aur ek shawl khareed leti hai. | The woman laughs and buys a shawl.
+~ اب شال عورت کے کندھوں پر ہے اور آدمی کو پیسے مل گئے۔ | अब शॉल औरत के कंधों पर है और आदमी को पैसे मिल गए। | ab shawl aurat ke kandhon par hai aur aadmi ko paise mil gaye. | Now the shawl is on the woman's shoulders, and the man has his money.
++ اچھا، ایک دے دیجیے۔ | अच्छा, एक दे दीजिए। | achchha, ek de deejiye. | All right, give me one.
+
+# compliment | What a lovely kurta
+= ایک لڑکی نیا کرتا پہن کر شیشہ دیکھتی ہے۔ | एक लड़की नया कुर्ता पहनकर शीशा देखती है। | ek ladki naya kurta pehen kar sheesha dekhti hai. | A girl puts on her new kurta and looks in the mirror.
+~ لڑکی اکیلی ہے اور اپنے کپڑے دیکھ کر خوش ہے۔ | लड़की अकेली है और अपने कपड़े देखकर ख़ुश है। | ladki akeli hai aur apne kapde dekh kar khush hai. | The girl is alone, and she is pleased with her clothes.
+= باہر اس کی سہیلی کو یہ کرتا بہت اچھا لگتا ہے۔ | बाहर उसकी सहेली को यह कुर्ता बहुत अच्छा लगता है। | baahar us ki saheli ko yeh kurta bahut achchha lagta hai. | Outside, her friend likes the kurta very much.
+~ سہیلی ہاتھ اٹھا کر کرتے کی تعریف کر رہی ہے۔ | सहेली हाथ उठाकर कुर्ते की तारीफ़ कर रही है। | saheli haath utha kar kurte ki taareef kar rahi hai. | Her friend throws up her hands and praises the kurta.
++ کتنا اچھا کرتا ہے! کہاں سے لیا؟ | कितना अच्छा कुर्ता है! कहाँ से लिया? | kitna achchha kurta hai! kahaan se liya? | What a lovely kurta! Where did you get it?
++ شکریہ! پاس والے بازار سے۔ | शुक्रिया! पास वाले बाज़ार से। | shukriya! paas waale bazaar se. | Thank you! From the market near here.
+= سہیلی دکان پر جاتی ہے اور وہی کرتا مانگتی ہے۔ | सहेली दुकान पर जाती है और वही कुर्ता माँगती है। | saheli dukaan par jaati hai aur wahi kurta maangti hai. | The friend goes to the shop and asks for the same kurta.
+~ دکان میں بہت سے کپڑے لٹکے ہیں۔ | दुकान में बहुत से कपड़े लटके हैं। | dukaan mein bahut se kapde latke hain. | A lot of clothes are hanging in the shop.
++ مجھے بھی یہی چاہیے! | मुझे भी यही चाहिए! | mujhe bhi yahi chaahiye! | I want one just like it!
+= اگلے دن دونوں ایک جیسے کپڑے پہن کر ملتی ہیں اور ہنس پڑتی ہیں۔ | अगले दिन दोनों एक जैसे कपड़े पहनकर मिलती हैं और हँस पड़ती हैं। | agle din donon ek jaise kapde pehen kar milti hain aur hans padti hain. | The next day they meet in the same clothes and burst out laughing.
+~ اب دونوں کا کرتا ایک ہی رنگ کا ہے۔ | अब दोनों का कुर्ता एक ही रंग का है। | ab donon ka kurta ek hi rang ka hai. | Now their kurtas are the same colour.
++ اب ہم بہنیں لگتی ہیں! | अब हम बहनें लगती हैं! | ab hum behnen lagti hain! | Now we look like sisters!
+
+# quarrel | It's mine!
+= بھائی اور بہن ایک ہی گاڑی کے لیے لڑ رہے ہیں۔ | भाई और बहन एक ही गाड़ी के लिए लड़ रहे हैं। | bhai aur behen ek hi gaadi ke liye lad rahe hain. | A brother and sister are fighting over the same toy car.
+~ دونوں گاڑی کو اپنی طرف کھینچ رہے ہیں۔ | दोनों गाड़ी को अपनी तरफ़ खींच रहे हैं। | donon gaadi ko apni taraf kheench rahe hain. | Each is pulling the car towards themself.
++ یہ میری ہے! | यह मेरी है! | yeh meri hai! | It's mine!
++ نہیں، میری ہے! | नहीं, मेरी है! | nahin, meri hai! | No, it's mine!
+= گاڑی ٹوٹ جاتی ہے اور دونوں رونے لگتے ہیں۔ | गाड़ी टूट जाती है और दोनों रोने लगते हैं। | gaadi toot jaati hai aur donon rone lagte hain. | The car breaks, and they both start to cry.
+~ گاڑی کا پہیا الگ پڑا ہے۔ | गाड़ी का पहिया अलग पड़ा है। | gaadi ka pahiya alag pada hai. | One wheel of the car is lying by itself.
++ دیکھو، تم نے توڑ دی! | देखो, तुमने तोड़ दी! | dekho, tum ne tod di! | Look, you broke it!
+= دادا آ کر گاڑی ٹھیک کرتے ہیں اور سمجھاتے ہیں کہ لڑو مت۔ | दादा आकर गाड़ी ठीक करते हैं और समझाते हैं कि लड़ो मत। | daada aa kar gaadi theek karte hain aur samjhaate hain ke lado mat. | Their grandfather comes, mends the car, and tells them not to fight.
+~ دادا بیچ میں بیٹھے ہیں اور بچے دیکھ رہے ہیں۔ | दादा बीच में बैठे हैं और बच्चे देख रहे हैं। | daada beech mein baithe hain aur bachche dekh rahe hain. | The grandfather is sitting in the middle, and the children are watching.
++ لڑو مت۔ مل کر کھیلو۔ | लड़ो मत। मिलकर खेलो। | lado mat. mil kar khelo. | Don't fight. Play together.
+= اب دونوں مل کر گاڑی سے کھیل رہے ہیں۔ | अब दोनों मिलकर गाड़ी से खेल रहे हैं। | ab donon mil kar gaadi se khel rahe hain. | Now the two are playing with the car together.
+~ ایک گاڑی چلاتا ہے اور دوسری اسے پکڑتی ہے۔ | एक गाड़ी चलाता है और दूसरी उसे पकड़ती है। | ek gaadi chalaata hai aur doosri use pakadti hai. | One sends the car off, and the other catches it.
++ اب میری طرف بھیجو! | अब मेरी तरफ़ भेजो! | ab meri taraf bhejo! | Now send it to me!
+
+# first_day | First day at school
+= اسکول کا پہلا دن ہے۔ بچی ماں کا ہاتھ نہیں چھوڑتی۔ | स्कूल का पहला दिन है। बच्ची माँ का हाथ नहीं छोड़ती। | school ka pehla din hai. bachchi maan ka haath nahin chhodti. | It is the first day of school. The little girl won't let go of her mother's hand.
+~ بچی اسکول کے باہر ماں کے پاس رو رہی ہے۔ | बच्ची स्कूल के बाहर माँ के पास रो रही है। | bachchi school ke baahar maan ke paas ro rahi hai. | The girl is crying beside her mother outside the school.
++ مجھے نہیں جانا! | मुझे नहीं जाना! | mujhe nahin jaana! | I don't want to go!
+= ٹیچر نیچے بیٹھ کر اس سے پیار سے بات کرتی ہے۔ | टीचर नीचे बैठकर उससे प्यार से बात करती है। | teacher neeche baith kar us se pyaar se baat karti hai. | The teacher crouches down and talks to her kindly.
+~ ٹیچر کے ہاتھ میں ایک گیند ہے اور بچی چپ ہو گئی ہے۔ | टीचर के हाथ में एक गेंद है और बच्ची चुप हो गई है। | teacher ke haath mein ek gend hai aur bachchi chup ho gayi hai. | The teacher has a ball in her hand, and the girl has stopped crying.
++ آؤ، ساتھ کھیلتے ہیں۔ | आओ, साथ खेलते हैं। | aao, saath khelte hain. | Come on, let's play.
+= تھوڑی دیر بعد بچی دوسرے بچوں کے ساتھ کھیل رہی ہے۔ | थोड़ी देर बाद बच्ची दूसरे बच्चों के साथ खेल रही है। | thodi der baad bachchi doosre bachchon ke saath khel rahi hai. | A little later the girl is playing with the other children.
+~ ماں وہاں نہیں ہے اور بچی خوش ہے۔ | माँ वहाँ नहीं है और बच्ची ख़ुश है। | maan wahaan nahin hai aur bachchi khush hai. | Her mother isn't there, and the girl is happy.
++ میری طرف پھینکو! | मेरी तरफ़ फेंको! | meri taraf phenko! | Throw it to me!
+= ماں لینے آتی ہے، مگر اب بچی گھر نہیں جانا چاہتی! | माँ लेने आती है, मगर अब बच्ची घर नहीं जाना चाहती! | maan lene aati hai, magar ab bachchi ghar nahin jaana chaahti! | Her mother comes to fetch her, but now the girl doesn't want to go home!
+~ ماں بلا رہی ہے اور بچی ہاتھ سے منع کر رہی ہے۔ | माँ बुला रही है और बच्ची हाथ से मना कर रही है। | maan bula rahi hai aur bachchi haath se mana kar rahi hai. | Her mother is calling, and the girl is waving no.
++ چلو، گھر چلیں۔ | चलो, घर चलें। | chalo, ghar chalen. | Come on, let's go home.
++ ابھی نہیں، امی! | अभी नहीं, अम्मी! | abhi nahin, ammi! | Not yet, Mummy!
+
+# goodnight | A bedtime story
+= رات ہے، مگر لڑکے کو نیند نہیں آ رہی۔ وہ دادی کو بلاتا ہے۔ | रात है, मगर लड़के को नींद नहीं आ रही। वह दादी को बुलाता है। | raat hai, magar ladke ko neend nahin aa rahi. vo daadi ko bulaata hai. | It is night, but the boy can't sleep. He calls his grandmother.
+~ لڑکا پلنگ پر بیٹھا ہے اور دادی دروازے سے آ رہی ہیں۔ | लड़का पलंग पर बैठा है और दादी दरवाज़े से आ रही हैं। | ladka palang par baitha hai aur daadi darwaaze se aa rahi hain. | The boy is sitting up in bed, and his grandmother is coming in at the door.
++ دادی، ایک کہانی سنائیے! | दादी, एक कहानी सुनाइए! | daadi, ek kahaani sunaaiye! | Grandma, tell me a story!
+= دادی اس کے پاس بیٹھ کر شیر کی کہانی سناتی ہیں۔ | दादी उसके पास बैठकर शेर की कहानी सुनाती हैं। | daadi us ke paas baith kar sher ki kahaani sunaati hain. | His grandmother sits beside him and tells him a story about a lion.
+~ دادی کے ہاتھ اوپر ہیں اور لڑکا مزے سے سن رہا ہے۔ | दादी के हाथ ऊपर हैं और लड़का मज़े से सुन रहा है। | daadi ke haath oopar hain aur ladka maze se sun raha hai. | The grandmother's hands are in the air, and the boy is enjoying it.
++ ایک جنگل میں ایک شیر تھا۔ | एक जंगल में एक शेर था। | ek jangal mein ek sher tha. | Once there was a lion in a forest.
+= کہانی سناتے سناتے دادی خود سو جاتی ہیں! | कहानी सुनाते-सुनाते दादी ख़ुद सो जाती हैं! | kahaani sunaate-sunaate daadi khud so jaati hain! | In the middle of the story the grandmother falls asleep herself!
+~ دادی کی آنکھیں بند ہیں، مگر لڑکا جاگ رہا ہے۔ | दादी की आँखें बंद हैं, मगर लड़का जाग रहा है। | daadi ki aankhen band hain, magar ladka jaag raha hai. | The grandmother's eyes are closed, but the boy is awake.
++ پھر کیا ہوا، دادی؟ | फिर क्या हुआ, दादी? | phir kya hua, daadi? | What happened then, Grandma?
+= لڑکا دادی کو چادر دیتا ہے اور بتی بجھاتا ہے۔ | लड़का दादी को चादर देता है और बत्ती बुझाता है। | ladka daadi ko chaadar deta hai aur batti bujhaata hai. | The boy covers his grandmother with a sheet and turns out the light.
+~ اب دادی پلنگ پر ہیں اور لڑکا پاس کھڑا ہے۔ | अब दादी पलंग पर हैं और लड़का पास खड़ा है। | ab daadi palang par hain aur ladka paas khada hai. | Now the grandmother is in the bed, and the boy is standing by it.
++ سو جائیے، دادی۔ | सो जाइए, दादी। | so jaaiye, daadi. | Sleep well, Grandma.
+
+# bad_line | Can you hear me?
+= ایک عورت اپنے بیٹے کو فون کرتی ہے، مگر آواز نہیں آتی۔ | एक औरत अपने बेटे को फ़ोन करती है, मगर आवाज़ नहीं आती। | ek aurat apne bete ko phone karti hai, magar aawaaz nahin aati. | A woman phones her son, but she can't hear anything.
+~ وہ گھر میں ہے اور فون کو حیرانی سے دیکھ رہی ہے۔ | वह घर में है और फ़ोन को हैरानी से देख रही है। | vo ghar mein hai aur phone ko hairaani se dekh rahi hai. | She is at home, looking at her phone in surprise.
++ ہیلو؟ ہیلو؟ آواز نہیں آ رہی! | हैलो? हैलो? आवाज़ नहीं आ रही! | hello? hello? aawaaz nahin aa rahi! | Hello? Hello? I can't hear you!
+= دوسری طرف بیٹا شہر میں زور سے بول رہا ہے۔ | दूसरी तरफ़ बेटा शहर में ज़ोर से बोल रहा है। | doosri taraf beta shehar mein zor se bol raha hai. | At the other end, her son is speaking loudly in the city.
+~ لڑکے کے آس پاس بڑے گھر اور گاڑیاں ہیں۔ | लड़के के आसपास बड़े घर और गाड़ियाँ हैं। | ladke ke aas-paas bade ghar aur gaadiyaan hain. | There are tall buildings and cars around the young man.
++ امی، میں بول رہا ہوں! | अम्मी, मैं बोल रहा हूँ! | ammi, main bol raha hoon! | Mum, it's me!
+= عورت فون لے کر چھت پر چڑھ جاتی ہے۔ | औरत फ़ोन लेकर छत पर चढ़ जाती है। | aurat phone le kar chhat par chadh jaati hai. | The woman takes the phone and climbs up to the roof.
+~ وہ اب سیڑھی پر ہے اور فون اوپر اٹھا رہی ہے۔ | वह अब सीढ़ी पर है और फ़ोन ऊपर उठा रही है। | vo ab seedhi par hai aur phone oopar utha rahi hai. | She is on the ladder now, holding the phone up high.
++ اب آواز آ رہی ہے؟ | अब आवाज़ आ रही है? | ab aawaaz aa rahi hai? | Can you hear me now?
+= اب دونوں کو آواز صاف آ رہی ہے اور وہ خوش ہیں۔ | अब दोनों को आवाज़ साफ़ आ रही है और वे ख़ुश हैं। | ab donon ko aawaaz saaf aa rahi hai aur vo khush hain. | Now they can both hear clearly, and they are happy.
+~ ماں چھت پر بیٹھی ہے اور آرام سے بات کر رہی ہے۔ | माँ छत पर बैठी है और आराम से बात कर रही है। | maan chhat par baithi hai aur aaraam se baat kar rahi hai. | The mother is sitting on the roof, chatting in comfort.
++ ہاں بیٹا، اب آ رہی ہے۔ کیسے ہو؟ | हाँ बेटा, अब आ रही है। कैसे हो? | haan beta, ab aa rahi hai. kaise ho? | Yes, dear, now I can. How are you?

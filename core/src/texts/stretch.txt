@@ -1,0 +1,208 @@
+// Talking at length about one subject for days: arguing for a view, explaining what one does, and giving a short talk (Tales.kt, the kinds that stretch).
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// The part named after a kind has what is said for all of it: "ask" the first day, "then" on the days after for a subject of the learner's own, "again" once the questions are used up,
+//   "help" and "retell" for the guide, and "way" for words that hold such talk together.
+// A subject has: its kind and an id, then its name, and under that a question for each of the days that follow.
+// What is told is kept by its id, and by the number of the day: never rename an id, and add questions at the end.
+
+# view
+ask | آپ کی کیا رائے ہے، اور کیوں؟ | आपकी क्या राय है, और क्यों? | aapki kya raay hai, aur kyon? | What is your view, and why?
+then | جو لوگ یہ نہیں مانتے، وہ کیا کہتے ہیں؟ آپ انہیں کیا جواب دیں گے؟ | जो लोग यह नहीं मानते, वे क्या कहते हैं? आप उन्हें क्या जवाब देंगे? | jo log yeh nahin maante, ve kya kehte hain? aap unhein kya jawaab denge? | What do people who disagree say? How would you answer them?
+then | اپنی زندگی سے ایک مثال دیجیے جس سے آپ کی بات ثابت ہو۔ | अपनी ज़िंदगी से एक मिसाल दीजिए जिससे आपकी बात साबित हो। | apni zindagi se ek misaal deejiye jisse aapki baat saabit ho. | Give an example from your own life that proves your point.
+then | کیا آپ کی رائے ہمیشہ سے یہی تھی؟ کس بات سے بدل سکتی ہے؟ | क्या आपकी राय हमेशा से यही थी? किस बात से बदल सकती है? | kya aapki raay hamesha se yahi thi? kis baat se badal sakti hai? | Have you always thought so? What could change your mind?
+again | اب پوری بات شروع سے کہیے، جیسے کسی نئے آدمی کو منا رہے ہوں۔ | अब पूरी बात शुरू से कहिए, जैसे किसी नए आदमी को मना रहे हों। | ab poori baat shuru se kahiye, jaise kisi naye aadmi ko mana rahe hon. | Now say all of it from the beginning, as if you were winning over someone new.
+help | آپ دوسری طرف سے بولیے، چاہے ان کی بات آپ کو ٹھیک لگے۔ بار بار پوچھیے: کیوں؟ اور اگر ایسا نہ ہو تو؟ | आप दूसरी तरफ़ से बोलिए, चाहे उनकी बात आपको ठीक लगे। बार-बार पूछिए: क्यों? और अगर ऐसा न हो तो? | aap doosri taraf se boliye, chaahe unki baat aapko theek lage. baar-baar poochhiye: kyon? aur agar aisa na ho to? | Speak for the other side, even if you agree with them. Keep asking: why? And what if it isn't so?
+retell | اب بتائیے، اس بارے میں آپ کی اپنی رائے کیا ہے، اور کیوں؟ | अब बताइए, इस बारे में आपकी अपनी राय क्या है, और क्यों? | ab bataaiye, is baare mein aapki apni raay kya hai, aur kyon? | Now tell us: what is your own view of this, and why?
+way | میرا ماننا ہے کہ | मेरा मानना है कि | mera maanna hai ki | I believe that
+way | آپ کی بات ٹھیک ہے، لیکن | आपकी बात ठीक है, लेकिन | aapki baat theek hai, lekin | you have a point, but
+way | ایک تو یہ کہ، اور دوسرے یہ کہ | एक तो यह कि, और दूसरे यह कि | ek to yeh ki, aur doosre yeh ki | for one thing, and for another
+way | مان لیجیے کہ | मान लीजिए कि | maan leejiye ki | suppose that
+way | اس کا مطلب یہ نہیں کہ | इसका मतलब यह नहीं कि | iska matlab yeh nahin ki | that doesn't mean that
+way | پھر بھی | फिर भी | phir bhi | even so
+
+# work
+ask | شروع سے سمجھائیے، جیسے سننے والے نے اس کا نام بھی نہ سنا ہو۔ | शुरू से समझाइए, जैसे सुनने वाले ने इसका नाम भी न सुना हो। | shuru se samjhaaiye, jaise sunne waale ne iska naam bhi na suna ho. | Explain it from the beginning, as if your listener had never even heard of it.
+then | اس کا سب سے مشکل حصہ کون سا ہے؟ ایک ایک قدم کر کے بتائیے۔ | इसका सबसे मुश्किल हिस्सा कौन-सा है? एक-एक क़दम करके बताइए। | iska sabse mushkil hissa kaun-sa hai? ek-ek qadam karke bataaiye. | What is the hardest part of it? Take us through it step by step.
+then | لوگ اس کے بارے میں کیا غلط سمجھتے ہیں؟ اصل بات کیا ہے؟ | लोग इसके बारे में क्या ग़लत समझते हैं? असल बात क्या है? | log iske baare mein kya ghalat samajhte hain? asal baat kya hai? | What do people get wrong about it? How is it really?
+then | آپ کے ملک میں اور یہاں اس میں کیا فرق ہے؟ | आपके मुल्क में और यहाँ इसमें क्या फ़र्क़ है? | aapke mulk mein aur yahaan ismein kya farq hai? | How does it differ between your country and here?
+again | اب پوری بات پھر سے سمجھائیے، پہلے سے آسان لفظوں میں۔ | अब पूरी बात फिर से समझाइए, पहले से आसान लफ़्ज़ों में। | ab poori baat phir se samjhaaiye, pehle se aasaan lafzon mein. | Now explain all of it again, in easier words than before.
+help | جہاں بات سمجھ میں نہ آئے، وہیں روک کر پوچھیے۔ اس کام کے لفظ بھی بتائیے۔ | जहाँ बात समझ में न आए, वहीं रोककर पूछिए। इस काम के लफ़्ज़ भी बताइए। | jahaan baat samajh mein na aaye, wahin rok kar poochhiye. is kaam ke lafz bhi bataaiye. | Wherever something isn't clear, stop them and ask. Give them the words that belong to this work, too.
+retell | اب یہی بات آپ سمجھائیے، جیسے گھر میں کسی کو بتا رہے ہوں۔ | अब यही बात आप समझाइए, जैसे घर में किसी को बता रहे हों। | ab yahi baat aap samjhaaiye, jaise ghar mein kisi ko bata rahe hon. | Now you explain the same thing, as if you were telling someone at home.
+way | یوں سمجھیے کہ | यूँ समझिए कि | yoon samajhiye ki | think of it like this
+way | مثال کے طور پر | मिसाल के तौर पर | misaal ke taur par | for example
+way | سب سے پہلے | सबसे पहले | sabse pehle | first of all
+way | اس کے لیے ضروری ہے کہ | इसके लिए ज़रूरी है कि | iske liye zaroori hai ki | for that, it is necessary that
+way | جسے ہم کہتے ہیں | जिसे हम कहते हैं | jise ham kehte hain | which we call
+way | آسان لفظوں میں | आसान लफ़्ज़ों में | aasaan lafzon mein | in simple words
+
+# talk
+ask | پانچ منٹ کھڑے ہو کر بولیے۔ پہلے بتائیے کہ آپ کس بارے میں بولیں گے۔ | पाँच मिनट खड़े होकर बोलिए। पहले बताइए कि आप किस बारे में बोलेंगे। | paanch minute khade ho kar boliye. pehle bataaiye ki aap kis baare mein bolenge. | Stand up and speak for five minutes. Begin by saying what you will talk about.
+then | آج صرف ایک بات چنیے اور اسے کھول کر بتائیے۔ | आज सिर्फ़ एक बात चुनिए और उसे खोलकर बताइए। | aaj sirf ek baat chuniye aur use khol kar bataaiye. | Choose just one point today, and go into it in detail.
+then | اس میں ایک کہانی یا ایک سچا واقعہ جوڑیے۔ | इसमें एक कहानी या एक सच्चा वाक़िआ जोड़िए। | ismein ek kahaani ya ek sachcha waaqia jodiye. | Add a story to it, or something that really happened.
+then | سننے والوں کے تین سوال سوچیے، اور ان کے جواب دیجیے۔ | सुनने वालों के तीन सवाल सोचिए, और उनके जवाब दीजिए। | sunne waalon ke teen sawaal sochiye, aur unke jawaab deejiye. | Think of three questions your listeners might ask, and answer them.
+again | اب پوری تقریر پھر سے کیجیے، کسی نئے سننے والے کے لیے۔ | अब पूरी तक़रीर फिर से कीजिए, किसी नए सुनने वाले के लिए। | ab poori taqreer phir se keejiye, kisi naye sunne waale ke liye. | Now give the whole talk again, for someone who hasn't heard it.
+help | بیچ میں مت روکیے۔ جو بات سمجھ میں نہ آئے، اسے یاد رکھیے اور آخر میں پوچھیے۔ | बीच में मत रोकिए। जो बात समझ में न आए, उसे याद रखिए और आख़िर में पूछिए। | beech mein mat rokiye. jo baat samajh mein na aaye, use yaad rakhiye aur aakhir mein poochhiye. | Don't stop them in the middle. Remember whatever wasn't clear, and ask at the end.
+retell | اب اسی بات پر آپ بولیے، جیسے بہت سے لوگ سن رہے ہوں۔ | अब इसी बात पर आप बोलिए, जैसे बहुत-से लोग सुन रहे हों। | ab isi baat par aap boliye, jaise bahut-se log sun rahe hon. | Now you speak on the same subject, as if many people were listening.
+way | آج میں بات {کروں گا/کروں گی} | आज मैं बात {करूँगा/करूँगी} | aaj main baat {karoonga/karoongi} | today I will talk about
+way | پہلی بات یہ ہے کہ | पहली बात यह है कि | pehli baat yeh hai ki | the first point is that
+way | اب آتے ہیں اس بات پر کہ | अब आते हैं इस बात पर कि | ab aate hain is baat par ki | now we come to the point that
+way | آپ نے دیکھا ہوگا کہ | आपने देखा होगा कि | aapne dekha hoga ki | you will have noticed that
+way | آخر میں بس یہ کہنا ہے کہ | आख़िर में बस यह कहना है कि | aakhir mein bas yeh kehna hai ki | in the end I only want to say that
+way | سننے کا شکریہ | सुनने का शुक्रिया | sunne ka shukriya | thank you for listening
+
+# view phones
+بچوں کے ہاتھ میں فون | बच्चों के हाथ में फ़ोन | bachchon ke haath mein phone | Phones in children's hands
+کس عمر سے بچے کو اپنا فون ملنا چاہیے؟ اس سے پہلے کیوں نہیں؟ | किस उम्र से बच्चे को अपना फ़ोन मिलना चाहिए? उससे पहले क्यों नहीं? | kis umr se bachche ko apna phone milna chaahiye? usse pehle kyon nahin? | At what age should a child get a phone of their own? Why not sooner?
+فون سے بچوں کو کیا فائدہ ہوتا ہے؟ یہ مان کر بھی آپ کی رائے وہی ہے؟ | फ़ोन से बच्चों को क्या फ़ायदा होता है? यह मानकर भी आपकी राय वही है? | phone se bachchon ko kya faayda hota hai? yeh maan kar bhi aapki raay wahi hai? | What good do phones do children? Granting that, is your view still the same?
+گھر میں کون سا اصول ہونا چاہیے، اور کیا بڑے بھی اسے مانیں؟ | घर में कौन-सा उसूल होना चाहिए, और क्या बड़े भी उसे मानें? | ghar mein kaun-sa usool hona chaahiye, aur kya bade bhi use maanein? | What should the rule be at home, and should the grown-ups keep it too?
+
+# view family
+سب کا ایک گھر میں رہنا | सबका एक घर में रहना | sabka ek ghar mein rehna | The whole family under one roof
+اس سے بوڑھوں اور بچوں کو کیا ملتا ہے؟ اور بہو کو؟ | इससे बूढ़ों और बच्चों को क्या मिलता है? और बहू को? | isse boodhon aur bachchon ko kya milta hai? aur bahu ko? | What do the old and the children gain from it? And the daughter-in-law?
+جھگڑا ہو جائے تو کیا کرنا چاہیے؟ الگ ہو جانا کب ٹھیک ہے؟ | झगड़ा हो जाए तो क्या करना चाहिए? अलग हो जाना कब ठीक है? | jhagda ho jaaye to kya karna chaahiye? alag ho jaana kab theek hai? | What should be done when there is a quarrel? When is it right to move apart?
+آپ کے ملک میں لوگ کیسے رہتے ہیں؟ دونوں میں سے کون سا طریقہ بہتر ہے؟ | आपके मुल्क में लोग कैसे रहते हैं? दोनों में से कौन-सा तरीक़ा बेहतर है? | aapke mulk mein log kaise rehte hain? donon mein se kaun-sa tareeqa behtar hai? | How do people live in your country? Which of the two ways is better?
+
+# view exams
+امتحان | इम्तिहान | imtihaan | Exams
+امتحان نہ ہو تو کیسے پتا چلے گا کہ کس نے کیا سیکھا؟ | इम्तिहान न हो तो कैसे पता चलेगा कि किसने क्या सीखा? | imtihaan na ho to kaise pata chalega ki kisne kya seekha? | Without exams, how would anyone know who has learnt what?
+جو بچہ امتحان سے ڈرتا ہے، اس کے لیے کیا ہونا چاہیے؟ | जो बच्चा इम्तिहान से डरता है, उसके लिए क्या होना चाहिए? | jo bachcha imtihaan se darta hai, uske liye kya hona chaahiye? | What should there be for a child who is afraid of exams?
+اگر سکول آپ کے ہاتھ میں ہوتا تو آپ کیا بدلتے؟ | अगर स्कूल आपके हाथ में होता तो आप क्या बदलते? | agar school aapke haath mein hota to aap kya badalte? | If the school were in your hands, what would you change?
+
+# view weddings
+شادی پر بہت خرچ کرنا | शादी पर बहुत ख़र्च करना | shaadi par bahut kharch karna | Spending a lot on a wedding
+لوگ قرض لے کر بھی بڑی شادی کیوں کرتے ہیں؟ | लोग क़र्ज़ लेकर भी बड़ी शादी क्यों करते हैं? | log qarz le kar bhi badi shaadi kyon karte hain? | Why do people have a big wedding even if it means borrowing?
+خوشی میں سب کو بلانا ہو تو کم خرچ میں کیسے ہو؟ | ख़ुशी में सबको बुलाना हो तो कम ख़र्च में कैसे हो? | khushi mein sabko bulaana ho to kam kharch mein kaise ho? | If everyone is to share in the joy, how can it be done for less?
+یہ فیصلہ کس کا ہونا چاہیے: دولہا دلہن کا، یا گھر والوں کا؟ | यह फ़ैसला किसका होना चाहिए: दूल्हा-दुल्हन का, या घर वालों का? | yeh faisla kiska hona chaahiye: doolha-dulhan ka, ya ghar waalon ka? | Whose decision should it be: the couple's, or the family's?
+
+# view cars
+شہر کے بیچ میں گاڑیاں | शहर के बीच में गाड़ियाँ | shehar ke beech mein gaadiyaan | Cars in the middle of a city
+گاڑیاں بند ہو جائیں تو دکان والوں اور بوڑھوں کا کیا ہوگا؟ | गाड़ियाँ बंद हो जाएँ तो दुकान वालों और बूढ़ों का क्या होगा? | gaadiyaan band ho jaayein to dukaan waalon aur boodhon ka kya hoga? | If cars were kept out, what would happen to the shopkeepers and the old?
+لوگ بس اور میٹرو سے کیوں نہیں جاتے؟ کیا بدلنا ہوگا؟ | लोग बस और मेट्रो से क्यों नहीं जाते? क्या बदलना होगा? | log bas aur metro se kyon nahin jaate? kya badalna hoga? | Why don't people go by bus and metro? What would have to change?
+جس شہر کو آپ اچھی طرح جانتے ہیں، وہاں یہ کیسے ہو سکتا ہے؟ | जिस शहर को आप अच्छी तरह जानते हैं, वहाँ यह कैसे हो सकता है? | jis shehar ko aap achchhi tarah jaante hain, wahaan yeh kaise ho sakta hai? | How could it be done in a city you know well?
+
+# view eating
+گھر کا کھانا یا باہر کا | घर का खाना या बाहर का | ghar ka khaana ya baahar ka | Eating at home or eating out
+جس کے پاس پکانے کا وقت نہ ہو، وہ کیا کرے؟ | जिसके पास पकाने का वक़्त न हो, वह क्या करे? | jiske paas pakaane ka waqt na ho, woh kya kare? | What should someone do who has no time to cook?
+گھر میں کھانا کس کو پکانا چاہیے؟ کیا سب کی باری ہو؟ | घर में खाना किसको पकाना चाहिए? क्या सबकी बारी हो? | ghar mein khaana kisko pakaana chaahiye? kya sabki baari ho? | Who should do the cooking at home? Should everyone take a turn?
+سڑک کے ٹھیلے کا کھانا: مزہ یا خطرہ؟ | सड़क के ठेले का खाना: मज़ा या ख़तरा? | sadak ke thele ka khaana: maza ya khatra? | Food from a street cart: a pleasure or a danger?
+
+# view zoos
+چڑیا گھر | चिड़ियाघर | chidiyaghar | Zoos
+بچے جانور اور کہاں دیکھیں گے؟ کیا فلم کافی ہے؟ | बच्चे जानवर और कहाँ देखेंगे? क्या फ़िल्म काफ़ी है? | bachche jaanwar aur kahaan dekhenge? kya film kaafi hai? | Where else will children see animals? Is a film enough?
+جو جانور جنگل میں ختم ہو رہے ہیں، ان کا کیا کیا جائے؟ | जो जानवर जंगल में ख़त्म हो रहे हैं, उनका क्या किया जाए? | jo jaanwar jangal mein khatm ho rahe hain, unka kya kiya jaaye? | What should be done about animals that are dying out in the wild?
+جانور کی آزادی بڑی ہے یا انسان کی خوشی؟ | जानवर की आज़ादी बड़ी है या इंसान की ख़ुशी? | jaanwar ki aazaadi badi hai ya insaan ki khushi? | Which matters more: an animal's freedom, or people's enjoyment?
+
+# view money
+پیسہ یا پسند کا کام | पैसा या पसंद का काम | paisa ya pasand ka kaam | Money, or work you love
+جس پر گھر کا بوجھ ہو، کیا وہ بھی پسند کا کام چن سکتا ہے؟ | जिस पर घर का बोझ हो, क्या वह भी पसंद का काम चुन सकता है? | jis par ghar ka bojh ho, kya woh bhi pasand ka kaam chun sakta hai? | Can someone with a family to support also choose the work they love?
+شوق کو کام بنا لیں تو کیا شوق بچتا ہے؟ | शौक़ को काम बना लें तो क्या शौक़ बचता है? | shauq ko kaam bana lein to kya shauq bachta hai? | If you turn what you enjoy into a job, does the enjoyment last?
+ایک نوجوان آپ سے پوچھے کہ کیا کروں، تو آپ کیا کہیں گے؟ | एक नौजवान आपसे पूछे कि क्या करूँ, तो आप क्या कहेंगे? | ek naujawaan aapse poochhe ki kya karoon, to aap kya kahenge? | If a young person asked you what to do, what would you say?
+
+# work day
+میرا کام | मेरा काम | mera kaam | My work
+کام کا ایک دن شروع سے آخر تک بتائیے۔ کیا کس کے بعد ہوتا ہے، اور کیوں؟ | काम का एक दिन शुरू से आख़िर तक बताइए। क्या किसके बाद होता है, और क्यों? | kaam ka ek din shuru se aakhir tak bataaiye. kya kiske baad hota hai, aur kyon? | Describe one working day from beginning to end. What comes after what, and why?
+آپ کس کس کے ساتھ کام کرتے ہیں؟ کون کس کی بات مانتا ہے؟ | आप किस-किस के साथ काम करते हैं? कौन किसकी बात मानता है? | aap kis-kis ke saath kaam karte hain? kaun kiski baat maanta hai? | Who do you work with? Who listens to whom?
+کون سا دن سب سے اچھا گزرتا ہے، اور کون سا سب سے برا؟ | कौन-सा दिन सबसे अच्छा गुज़रता है, और कौन-सा सबसे बुरा? | kaun-sa din sabse achchha guzarta hai, aur kaun-sa sabse bura? | What makes a really good day, and what makes the worst?
+
+# work studied
+جو میں نے پڑھا ہے | जो मैंने पढ़ा है | jo main ne padha hai | What I studied
+اس کا ایک بڑا سوال بتائیے جس پر لوگ آج بھی بحث کرتے ہیں۔ | इसका एक बड़ा सवाल बताइए जिस पर लोग आज भी बहस करते हैं। | iska ek bada sawaal bataaiye jis par log aaj bhi behes karte hain. | Tell us one big question in it that people still argue about.
+اس میں سے کیا بات روز کی زندگی میں کام آتی ہے؟ | इसमें से क्या बात रोज़ की ज़िंदगी में काम आती है? | ismein se kya baat roz ki zindagi mein kaam aati hai? | What in it is of use in everyday life?
+دس سال کا بچہ پوچھے تو یہی بات کیسے سمجھائیں گے؟ | दस साल का बच्चा पूछे तो यही बात कैसे समझाएँगे? | das saal ka bachcha poochhe to yahi baat kaise samjhaayenge? | If a ten-year-old asked, how would you explain the same thing?
+
+# work tool
+ایک چیز جس کے بغیر میرا کام نہیں چلتا | एक चीज़ जिसके बग़ैर मेरा काम नहीं चलता | ek cheez jiske baghair mera kaam nahin chalta | One thing I can't work without
+یہ کن حصوں سے بنی ہے، اور ہر حصہ کیا کرتا ہے؟ | यह किन हिस्सों से बनी है, और हर हिस्सा क्या करता है? | yeh kin hisson se bani hai, aur har hissa kya karta hai? | What parts is it made of, and what does each part do?
+اسے چلانا کسی کو سکھائیے، ایک ایک قدم کر کے۔ | इसे चलाना किसी को सिखाइए, एक-एक क़दम करके। | ise chalaana kisi ko sikhaaiye, ek-ek qadam karke. | Teach someone to use it, step by step.
+جب یہ نہیں تھی تو لوگ کیا کرتے تھے؟ | जब यह नहीं थी तो लोग क्या करते थे? | jab yeh nahin thi to log kya karte the? | What did people do before it existed?
+
+# work learning
+یہ کام کیسے سیکھا جاتا ہے | यह काम कैसे सीखा जाता है | yeh kaam kaise seekha jaata hai | How this work is learnt
+نئے لوگ سب سے زیادہ کون سی غلطی کرتے ہیں؟ | नए लोग सबसे ज़्यादा कौन-सी ग़लती करते हैं? | naye log sabse zyaada kaun-si ghalti karte hain? | What mistake do beginners make most?
+کتاب سے کیا سیکھ سکتے ہیں، اور کیا صرف ہاتھ سے آتا ہے؟ | किताब से क्या सीख सकते हैं, और क्या सिर्फ़ हाथ से आता है? | kitaab se kya seekh sakte hain, aur kya sirf haath se aata hai? | What can be learnt from a book, and what comes only by doing it?
+آپ کو کس نے سکھایا؟ ان کا طریقہ کیا تھا؟ | आपको किसने सिखाया? उनका तरीक़ा क्या था? | aapko kisne sikhaaya? unka tareeqa kya tha? | Who taught you? What was their way of doing it?
+
+# work hobby
+میرا شوق | मेरा शौक़ | mera shauq | What I love doing
+جس نے کبھی نہ کیا ہو، وہ کہاں سے شروع کرے؟ کیا کیا چاہیے؟ | जिसने कभी न किया हो, वह कहाँ से शुरू करे? क्या-क्या चाहिए? | jisne kabhi na kiya ho, woh kahaan se shuru kare? kya-kya chaahiye? | Where should someone begin who has never done it? What do they need?
+اچھا اور بہت اچھا: دونوں میں فرق کیسے پہچانتے ہیں؟ | अच्छा और बहुत अच्छा: दोनों में फ़र्क़ कैसे पहचानते हैं? | achchha aur bahut achchha: donon mein farq kaise pehchaante hain? | How do you tell the good from the very good?
+لوگ پوچھیں کہ اس سے کیا ملتا ہے، تو آپ کیا کہتے ہیں؟ | लोग पूछें कि इससे क्या मिलता है, तो आप क्या कहते हैं? | log poochhein ki isse kya milta hai, to aap kya kehte hain? | When people ask what you get out of it, what do you say?
+
+# work trouble
+جب کام بگڑ جائے | जब काम बिगड़ जाए | jab kaam bigad jaaye | When work goes wrong
+سب سے پہلے کیا دیکھتے ہیں؟ گڑبڑ کہاں ہے، یہ کیسے پتا چلتا ہے؟ | सबसे पहले क्या देखते हैं? गड़बड़ कहाँ है, यह कैसे पता चलता है? | sabse pehle kya dekhte hain? gadbad kahaan hai, yeh kaise pata chalta hai? | What do you look at first? How do you find out where the trouble is?
+ایک بار کا قصہ سنائیے جب سب کچھ الٹا ہو گیا۔ | एक बार का क़िस्सा सुनाइए जब सब कुछ उलटा हो गया। | ek baar ka qissa sunaaiye jab sab kuchh ulta ho gaya. | Tell us about a time when everything went wrong.
+غلطی کس کی تھی، اور اب وہ کیسے روکی جاتی ہے؟ | ग़लती किसकी थी, और अब वह कैसे रोकी जाती है? | ghalti kiski thi, aur ab woh kaise roki jaati hai? | Whose mistake was it, and how is it prevented now?
+
+# work people
+میرا کام کن لوگوں کے لیے ہے | मेरा काम किन लोगों के लिए है | mera kaam kin logon ke liye hai | Who my work is for
+وہ آپ کے پاس کیا لے کر آتے ہیں، اور کیا لے کر جاتے ہیں؟ | वे आपके पास क्या लेकर आते हैं, और क्या लेकर जाते हैं? | ve aapke paas kya le kar aate hain, aur kya le kar jaate hain? | What do they bring to you, and what do they take away?
+کوئی ناراض ہو جائے تو اس سے کیسے بات کرتے ہیں؟ | कोई नाराज़ हो जाए तो उससे कैसे बात करते हैं? | koi naaraaz ho jaaye to usse kaise baat karte hain? | When someone is angry, how do you talk to them?
+اگر یہ کام کوئی نہ کرے تو لوگوں کا کیا ہوگا؟ | अगर यह काम कोई न करे तो लोगों का क्या होगा? | agar yeh kaam koi na kare to logon ka kya hoga? | What would become of people if nobody did this work?
+
+# work future
+میرا کام کیسے بدل رہا ہے | मेरा काम कैसे बदल रहा है | mera kaam kaise badal raha hai | How my work is changing
+بیس سال پہلے یہ کیسے ہوتا تھا؟ | बीस साल पहले यह कैसे होता था? | bees saal pehle yeh kaise hota tha? | How was it done twenty years ago?
+کون سا حصہ مشین کر سکتی ہے، اور کون سا نہیں؟ | कौन-सा हिस्सा मशीन कर सकती है, और कौन-सा नहीं? | kaun-sa hissa machine kar sakti hai, aur kaun-sa nahin? | Which part can a machine do, and which not?
+کیا آپ اپنے بچوں کو یہی کام کرنے کو کہیں گے؟ کیوں؟ | क्या आप अपने बच्चों को यही काम करने को कहेंगे? क्यों? | kya aap apne bachchon ko yahi kaam karne ko kahenge? kyon? | Would you tell your children to do this work? Why?
+
+# talk road
+سڑک پر محفوظ رہنا | सड़क पर महफ़ूज़ रहना | sadak par mehfooz rehna | Staying safe on the road
+آج صرف پیدل چلنے والوں کی بات کیجیے: انہیں کیا کرنا چاہیے، اور گاڑی والوں کو؟ | आज सिर्फ़ पैदल चलने वालों की बात कीजिए: उन्हें क्या करना चाहिए, और गाड़ी वालों को? | aaj sirf paidal chalne waalon ki baat keejiye: unhein kya karna chaahiye, aur gaadi waalon ko? | Talk only about people on foot today: what should they do, and what should drivers do?
+سڑک پر ہوا کوئی سچا واقعہ سنائیے، اور یہ کہ اس سے کیا سیکھا۔ | सड़क पर हुआ कोई सच्चा वाक़िआ सुनाइए, और यह कि उससे क्या सीखा। | sadak par hua koi sachcha waaqia sunaaiye, aur yeh ki usse kya seekha. | Tell of something that really happened on the road, and what was learnt from it.
+کوئی کہے کہ یہاں ایسے ہی چلتا ہے، تو آپ کیا جواب دیں گے؟ | कोई कहे कि यहाँ ऐसे ही चलता है, तो आप क्या जवाब देंगे? | koi kahe ki yahaan aise hi chalta hai, to aap kya jawaab denge? | If somebody says that's just how it is here, what will you answer?
+
+# talk water
+پانی بچانا | पानी बचाना | paani bachaana | Saving water
+گھر میں پانی سب سے زیادہ کہاں بہتا ہے؟ ایک ایک جگہ لیجیے۔ | घर में पानी सबसे ज़्यादा कहाँ बहता है? एक-एक जगह लीजिए। | ghar mein paani sabse zyaada kahaan behta hai? ek-ek jagah leejiye. | Where in the home is most water lost? Take one place at a time.
+جس محلے میں پانی کم آتا ہے، وہاں کی ایک صبح کا حال سنائیے۔ | जिस मोहल्ले में पानी कम आता है, वहाँ की एक सुबह का हाल सुनाइए। | jis mohalle mein paani kam aata hai, wahaan ki ek subah ka haal sunaaiye. | Describe a morning in a neighbourhood where water is short.
+میرے اکیلے کے بچانے سے کیا ہوگا؟ اس سوال کا جواب دیجیے۔ | मेरे अकेले के बचाने से क्या होगा? इस सवाल का जवाब दीजिए। | mere akele ke bachaane se kya hoga? is sawaal ka jawaab deejiye. | "What difference will it make if I save some?" Answer that question.
+
+# talk sleep
+اچھی نیند | अच्छी नींद | achchhi neend | A good night's sleep
+سونے سے پہلے کا ایک گھنٹہ کیسا ہونا چاہیے؟ | सोने से पहले का एक घंटा कैसा होना चाहिए? | sone se pehle ka ek ghanta kaisa hona chaahiye? | What should the hour before bed be like?
+ایک رات کا قصہ سنائیے جب نیند نہیں آئی۔ اگلا دن کیسا گزرا؟ | एक रात का क़िस्सा सुनाइए जब नींद नहीं आई। अगला दिन कैसा गुज़रा? | ek raat ka qissa sunaaiye jab neend nahin aayi. agla din kaisa guzra? | Tell of a night when sleep wouldn't come. How was the next day?
+جو رات کو کام کرتے ہیں، انہیں آپ کیا مشورہ دیں گے؟ | जो रात को काम करते हैं, उन्हें आप क्या मशविरा देंगे? | jo raat ko kaam karte hain, unhein aap kya mashvira denge? | What advice would you give people who work at night?
+
+# talk town
+میرا شہر، کسی مہمان کے لیے | मेरा शहर, किसी मेहमान के लिए | mera shehar, kisi mehmaan ke liye | My town, for a visitor
+مہمان کے پاس ایک ہی دن ہے۔ صبح سے رات تک کہاں کہاں لے جائیں گے؟ | मेहमान के पास एक ही दिन है। सुबह से रात तक कहाँ-कहाँ ले जाएँगे? | mehmaan ke paas ek hi din hai. subah se raat tak kahaan-kahaan le jaayenge? | Your visitor has only one day. Where will you take them, from morning till night?
+اس شہر کی ایک پرانی بات سنائیے جو کتابوں میں نہیں ملتی۔ | इस शहर की एक पुरानी बात सुनाइए जो किताबों में नहीं मिलती। | is shehar ki ek puraani baat sunaaiye jo kitaabon mein nahin milti. | Tell something old about this town that isn't in the books.
+مہمان پوچھے کہ یہاں کیا اچھا نہیں ہے، تو سچ سچ بتائیے۔ | मेहमान पूछे कि यहाँ क्या अच्छा नहीं है, तो सच-सच बताइए। | mehmaan poochhe ki yahaan kya achchha nahin hai, to sach-sach bataaiye. | If your visitor asks what isn't good here, answer honestly.
+
+# talk person
+ایک شخص جسے سب کو جاننا چاہیے | एक शख़्स जिसे सबको जानना चाहिए | ek shakhs jise sabko jaanna chaahiye | Someone everyone should know about
+ان کی زندگی کا وہ دن بتائیے جس نے سب کچھ بدل دیا۔ | उनकी ज़िंदगी का वह दिन बताइए जिसने सब कुछ बदल दिया। | unki zindagi ka woh din bataaiye jisne sab kuchh badal diya. | Describe the day in their life that changed everything.
+لوگ ان کے خلاف کیا کہتے ہیں؟ کیا وہ بات ٹھیک ہے؟ | लोग उनके ख़िलाफ़ क्या कहते हैं? क्या वह बात ठीक है? | log unke khilaaf kya kehte hain? kya woh baat theek hai? | What do people say against them? Is it fair?
+آج کوئی ان سے کیا سیکھ سکتا ہے؟ | आज कोई उनसे क्या सीख सकता है? | aaj koi unse kya seekh sakta hai? | What can someone today learn from them?
+
+# talk language
+نئی زبان سیکھنا | नई ज़बान सीखना | nayi zabaan seekhna | Learning a new language
+پہلے تین مہینے کیسے گزارنے چاہئیں؟ کیا کیا کریں، اور کیا نہیں؟ | पहले तीन महीने कैसे गुज़ारने चाहिए? क्या-क्या करें, और क्या नहीं? | pehle teen maheene kaise guzaarne chaahiye? kya-kya karein, aur kya nahin? | How should the first three months be spent? What should one do, and what not?
+اپنی ایک غلطی کا قصہ سنائیے، اور یہ کہ لوگوں نے کیا کہا۔ | अपनी एक ग़लती का क़िस्सा सुनाइए, और यह कि लोगों ने क्या कहा। | apni ek ghalti ka qissa sunaaiye, aur yeh ki logon ne kya kaha. | Tell the story of a mistake you made, and what people said.
+کوئی کہے کہ میری عمر نکل گئی، تو آپ کیا کہیں گے؟ | कोई कहे कि मेरी उम्र निकल गई, तो आप क्या कहेंगे? | koi kahe ki meri umr nikal gayi, to aap kya kahenge? | If somebody says they're too old for it, what will you say?
+
+# talk food
+میرے ملک کا کھانا | मेरे मुल्क का खाना | mere mulk ka khaana | The food of my country
+صبح، دوپہر اور رات کو لوگ کیا کھاتے ہیں؟ گرمی اور سردی میں کیا بدلتا ہے؟ | सुबह, दोपहर और रात को लोग क्या खाते हैं? गर्मी और सर्दी में क्या बदलता है? | subah, dopahar aur raat ko log kya khaate hain? garmi aur sardi mein kya badalta hai? | What do people eat morning, noon and night? What changes between summer and winter?
+ایک ایسی ڈش لیجیے جس کے پیچھے کوئی کہانی ہو۔ | एक ऐसी डिश लीजिए जिसके पीछे कोई कहानी हो। | ek aisi dish leejiye jiske peechhe koi kahaani ho. | Take a dish that has a story behind it.
+یہاں کے لوگوں کو کیا پسند آئے گا، اور کیا عجیب لگے گا؟ | यहाँ के लोगों को क्या पसंद आएगा, और क्या अजीब लगेगा? | yahaan ke logon ko kya pasand aayega, aur kya ajeeb lagega? | What would people here enjoy, and what would seem strange to them?
+
+# talk invention
+ایک ایجاد جس نے زندگی بدل دی | एक ईजाद जिसने ज़िंदगी बदल दी | ek eejaad jisne zindagi badal di | An invention that changed our lives
+اس سے پہلے ایک عام دن کیسا ہوتا تھا؟ | इससे पहले एक आम दिन कैसा होता था? | isse pehle ek aam din kaisa hota tha? | What was an ordinary day like before it?
+یہ کس نے بنائی، اور لوگ شروع میں اس پر ہنسے یا ڈرے؟ | यह किसने बनाई, और लोग शुरू में इस पर हँसे या डरे? | yeh kisne banaayi, aur log shuru mein is par hanse ya dare? | Who made it, and did people laugh at it at first, or fear it?
+اس سے نقصان بھی ہوا ہے کیا؟ سننے والا پوچھے تو کیا کہیں گے؟ | इससे नुक़सान भी हुआ है क्या? सुनने वाला पूछे तो क्या कहेंगे? | isse nuqsaan bhi hua hai kya? sunne waala poochhe to kya kahenge? | Has it done harm as well? What will you say if a listener asks?
+
+# parts journey
+ایک لمبے سفر کی کہانی | एक लंबे सफ़र की कहानी | ek lambe safar ki kahaani | The story of a long journey
+
+# parts festival
+ایک تہوار یا شادی، پہلے دن سے آخری دن تک | एक त्योहार या शादी, पहले दिन से आख़िरी दिन तक | ek tyohaar ya shaadi, pehle din se aakhiri din tak | A festival or a wedding, from the first day to the last
+
+# parts elders
+میرے دادا دادی یا نانا نانی کا زمانہ | मेरे दादा-दादी या नाना-नानी का ज़माना | mere daada-daadi ya naana-naani ka zamaana | The days of my grandparents
+
+# parts invented
+ایک کہانی جو ہم مل کر بنائیں گے | एक कहानी जो हम मिलकर बनाएँगे | ek kahaani jo ham mil kar banaayenge | A story the two of us will make up

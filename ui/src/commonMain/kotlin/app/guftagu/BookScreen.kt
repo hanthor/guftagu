@@ -21,9 +21,8 @@ import kotlin.random.Random
 
 /** The picture books, as covers, the easiest first. */
 @Composable fun Books(env: Env, open: (String) -> Unit) {
-    Text(tr("Picture books, the easiest first"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     Quiet("Read by a person. You can follow them before you know much, because the pictures tell you what the words mean.")
-    Tiles(env.content.books) { b, m -> "book:${b.id}".let { Tile(env, it, b.title, b.ur, tr(b.sub), it in env.store.finished, m) { open(it) } } }
+    Listing(env, env.content.books.map { b -> "book:${b.id}".let { Listed(it, it, b.title, b.ur, tr(b.sub), Curriculum.bookPhase(b.id, env.content.metadata)) } }, open)
 }
 
 /** A picture book: first its pictures and its voice, then "Which picture?" by ear, and only then its words. */
@@ -38,6 +37,9 @@ import kotlin.random.Random
     var picks by rememberSaveable { mutableStateOf("") }
     val picked = picks.split(" ").filter { it.isNotEmpty() }
     var words by rememberSaveable { mutableStateOf(false) }
+    /** Whether the whole book has been asked for, where it isn't put up unasked. */
+    var whole by rememberSaveable { mutableStateOf(false) }
+    val earFirst = env.settings.earFirst
     val pages = b.leaves.size; val all = pages + rounds.size
     val leaf = b.leaves.getOrNull(step); val round = rounds.getOrNull(step - pages); val pick = picked.getOrNull(step - pages)
     val spec = env.settings.effectiveSpectrum; val place = env.settings.place
@@ -59,35 +61,35 @@ import kotlin.random.Random
     BackHandler(step > 0) { env.clips.stop(); env.speaker.stop(); step-- }
     Page(b.title, env, step / all.toFloat(), bottom = {
         if (leaf != null) Primary(if (step < pages - 1) "Next page" else "Now find the pictures", onClick = ::on)
-        else if (round != null) Primary(if (step < all - 1) "Next" else "Now see the words", enabled = pick != null, onClick = ::on)
+        else if (round != null) Primary(if (step < all - 1 || earFirst) "Next" else "Now see the words", enabled = pick != null, onClick = ::on)
         else Primary("Finish") { val (right, wrong) = rounds.zip(picked).partition { (r, p) -> r.leaf.picture == p }
             b.keep(s, env.content.common, env.aim.words, right.map { lineOf(it.first.leaf) }, wrong.map { lineOf(it.first.leaf) }); env.back() }
     }) {
         if (leaf != null) {
             if (step == 0) Text(tr("Look at the picture and listen. You needn't know the words yet."), style = MaterialTheme.typography.bodyLarge)
-            Photo(env, b.picture(leaf), Modifier.align(Alignment.CenterHorizontally).widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture"))
+            Look(1f) { Photo(env, b.picture(leaf), Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(18.dp)), tr("Picture")) }
             PlayBar(env, b.clip, leaf.start, leaf.end, "Hear it again", alone = false)
             if (words) SegmentText(env, b.clip, segOf(step, leaf), english = true)
             TextButton({ words = !words }) { Text(tr(if (words) "Hide the words" else "Show the words")) }
         } else if (round != null) {
             Text(tr("Which picture is this about?"), style = MaterialTheme.typography.titleLarge)
             PlayBar(env, b.clip, round.leaf.start, round.leaf.end, "Hear it again", alone = false)
-            round.among.withIndex().chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { (i, l) -> val right = l == round.leaf; val mine = pick == l.picture
+            Looks(round.among, 1f) { i, l -> val right = l == round.leaf; val mine = pick == l.picture
                     Surface({ picks = (picked + l.picture).joinToString(" "); if (!right) hear(round.leaf) }, Modifier.weight(1f).aspectRatio(1f), enabled = pick == null, shape = RoundedCornerShape(18.dp),
                         border = if (pick != null && right) BorderStroke(5.dp, MaterialTheme.colorScheme.secondary) else null) {
                         Box { Photo(env, b.picture(l), Modifier.fillMaxSize(), tr("Picture %d", i + 1))
                             if (pick != null && (right || mine)) Surface(Modifier.align(Alignment.TopEnd).padding(10.dp), RoundedCornerShape(50), if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer) {
                                 Icon(if (right) Icons.Filled.Check else Icons.Filled.Close, tr(if (right) "Correct" else "Not this one"), Modifier.padding(6.dp)) } }
-                    } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            } }
-            if (pick != null) SegmentText(env, b.clip, segOf(b.leaves.indexOf(round.leaf), round.leaf), english = true)
+                    }
+            }
+            if (pick != null && !earFirst) SegmentText(env, b.clip, segOf(b.leaves.indexOf(round.leaf), round.leaf), english = true)
         } else {
             Text(tr("You found %d of %d by ear", rounds.zip(picked).count { (r, p) -> r.leaf.picture == p }, rounds.size), style = MaterialTheme.typography.titleLarge)
-            Quiet("Here is the whole book. Tap a line to hear it, and hold a word for its meaning.")
+            val read = !earFirst || whole
+            if (read) Quiet("Here is the whole book. Tap a line to hear it, and hold a word for its meaning.")
             PlayBar(env, b.clip, 0f, b.clip.seconds, "Hear the whole book", alone = false)
-            b.leaves.forEachIndexed { i, l -> SegmentText(env, b.clip, segOf(i, l), english = true) { hear(l) } }
+            if (read) b.leaves.forEachIndexed { i, l -> SegmentText(env, b.clip, segOf(i, l), english = true) { hear(l) } }
+            else TextButton({ whole = true }) { Text(tr("Show the words")) }
             WatchEntry(env, open)
             BookCredit(env, b)
         }
@@ -115,16 +117,10 @@ import kotlin.random.Random
     val next = Watch.next(all, done, env.settings.level, env.settings.effectivePhase, spec, env.content.metadata)
     Quiet("People on YouTube made these for learners. They talk slowly about what they show or draw. Don't look words up: watch the pictures, and let the rest go by.")
     Text(tr("Next for you"), style = MaterialTheme.typography.titleLarge)
-    Entry(next.title, null, "\u2066${next.length} · ${next.by}\u2069", false, Pic(env, "world")) { open("watch:${next.video}") }
-    listOf(1, 2, 3).forEach { ph ->
-        val p = Phase.of(ph)
-        val group = all.filter { Curriculum.watchPhase(it, env.content.metadata) == ph }
-            .sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
-        if (group.isNotEmpty()) {
-            Text(tr("Phase %d: %s", p.number, tr(p.title)), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
-            group.forEach { w -> Entry(w.title, null, "\u2066${w.length} · ${w.by}\u2069", "watch:${w.video}" in done) { open("watch:${w.video}") } }
-        }
-    }
+    Entry(next.title, null, "\u2066${next.length}\u2069 · " + tr(next.by), false, Pic(env, "world")) { open("watch:${next.video}") }
+    // Those in the learner's own way of speaking come first within each level.
+    Listing(env, all.sortedBy { if (spec in Curriculum.watchRegister(it, env.content.metadata)) 0 else 1 }
+        .map { w -> Listed("watch:${w.video}", "world", w.title, null, "\u2066${w.length}\u2069 · " + tr(w.by), Curriculum.watchPhase(w, env.content.metadata)) }, open)
 }
 
 /** One of them. YouTube is asked for nothing until the learner taps. */
@@ -132,7 +128,7 @@ import kotlin.random.Random
     var w by remember { mutableStateOf<Watching?>(null) }
     LaunchedEffect(Unit) { env.told = null }
     CountTime(env.store, w?.told?.playing, 1200)
-    Page(v.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("I've watched it") { env.store.finish("watch:${v.video}"); env.back() } }) {
+    Page(v.title, env, top = w?.let { { Player(env, it) } }, bottom = { Primary("I've watched it") { env.store.watched(v); env.back() } }) {
         Offer(env, v.video, 0f, w) { w = Watching(v.video, 0f) }
         Quiet("If you followed most of it, it's right for you. If not, watch it again another day: the second time is much easier.")
         w?.takeIf { it.problem == null }?.let { Quizzes(env, it); Marking(env, it, v.title) }

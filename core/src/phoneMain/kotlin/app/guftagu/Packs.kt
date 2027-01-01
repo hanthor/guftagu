@@ -60,7 +60,12 @@ class Packs(private val dir: Path, /** The word times that came with the app for
     }
 
     private fun clear(p: Path) { runCatching { fs.deleteRecursively(p) } }
-    private fun refresh() { installed = folders().filter { !it.name.startsWith(".") }.sorted().mapNotNull { runCatching { read(it) }.getOrNull() } }
+    private fun refresh() { installed = linked(folders().filter { !it.name.startsWith(".") }.sorted().mapNotNull { runCatching { read(it) }.getOrNull() }) }
+    /** A stretch and what it was cut from may be in different packs. */
+    private fun linked(packs: List<Pack>): List<Pack> {
+        val clips = Cuts.link(packs.flatMap { it.clips }).associateBy { it.id }
+        return packs.map { p -> p.copy(clips = p.clips.map { clips.getValue(it.id) }) }
+    }
 
     private fun read(folder: Path): Pack {
         val o = Json.parseToJsonElement(fs.read(folder / "pack.json") { readUtf8() }).jsonObject

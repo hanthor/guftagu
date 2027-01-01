@@ -57,7 +57,7 @@ class BookTest {
     @Test fun aWholeBook() {
         app.store.update { it.withSpectrum(3) }
         val b = app.content.books[0]
-        tap("Library"); tap("Stories"); assertTrue(has("Picture books, the easiest first")); shot("shelf"); tap(b.title)
+        tap("Library"); tap("Picture books"); assertTrue(has("For your level")); shot("shelf"); tap(b.title)
         fun plays(l: Leaf) = ui.activity.env.clips.on(b.clip, l.start)
         assertTrue("it reads at once", plays(b.leaves[0])); assertFalse("no words yet", has(b.leaves[0].line.ur)); shot("first")
         tap("Next page"); assertTrue(plays(b.leaves[1])); tap("Show the words"); assertTrue(has(b.leaves[1].line.en)); shot("words"); tap("Hide the words"); assertFalse(has(b.leaves[1].line.en))
@@ -66,11 +66,11 @@ class BookTest {
         var right = 0; var asked = 0
         while (has("Which picture is this about?")) {
             val leaf = b.leaves.first { plays(it) }; assertTrue(leaf.asked); assertFalse("not written before the pick", has(leaf.line.en)); if (asked == 0) shot("which")
-            if (answer()) right++; asked++; assertTrue(has(leaf.line.en)); assertTrue("replayed, or still on it", plays(leaf)); if (asked == 1) shot("picked")
+            if (answer()) right++; asked++; assertFalse("listening comes first at this level", has(leaf.line.en)); assertTrue("replayed, or still on it", plays(leaf)); if (asked == 1) shot("picked")
             if (ui.onAllNodes(hasText("Now see the words") and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) tap("Now see the words") else tap("Next")
         }
-        assertTrue(has("You found $right of $asked by ear")); shot("text"); ui.onNodeWithText("Written by", substring = true).performScrollTo(); shot("credit")
-        assertTrue("book:${b.id}" !in app.store.finished); tap("Finish"); assertTrue("book:${b.id}" in app.store.finished); assertTrue(app.store.words.isNotEmpty()); assertTrue(has("Picture books, the easiest first"))
+        assertTrue(has("You found $right of $asked by ear")); assertFalse(has(b.leaves[2].line.en)); tap("Show the words"); assertTrue(has(b.leaves[2].line.en)); shot("text"); ui.onNodeWithText("Written by", substring = true).performScrollTo(); shot("credit")
+        assertTrue("book:${b.id}" !in app.store.finished); tap("Finish"); assertTrue("book:${b.id}" in app.store.finished); assertTrue(app.store.words.isNotEmpty()); assertTrue(has("For your level"))
     }
 
     @Test fun everyPictureOpens() {
@@ -83,14 +83,14 @@ class BookTest {
 
     @Test fun videosForBeginners() {
         val all = app.content.watch
-        tap("Library"); tap("Out in the world"); tap("Videos for beginners"); assertTrue(has("Next for you")); shot("videos"); tap(all[0].title); assertTrue(has("YouTube will see your visit")); shot("video")
+        tap("Library"); tap("Videos"); tap("Videos for beginners"); assertTrue(has("Next for you")); shot("videos"); tap(all[0].title); assertTrue(has("YouTube will see your visit")); shot("video")
         tap("I've watched it"); assertTrue("watch:${all[0].video}" in app.store.finished); assertTrue(has(all[1].title)); back(); assertTrue(has("Watched: 1 of ${all.size}"))
     }
 
     @Test fun withNoEnglish() { for (hi in listOf(true, false)) {
         only = hi; ui.runOnUiThread { app.store.update { it.copy(urduOnly = true, showHi = hi, readsHi = hi, readsUr = !hi, showUr = !hi, showRo = false) } }; ui.waitForIdle()
-        tap("Library"); tap("Stories"); shot("only-$hi-shelf"); tap(app.content.books[2].title); shot("only-$hi-first"); repeat(app.content.books[2].leaves.size - 1) { tap("Next page") }; tap("Now find the pictures"); shot("only-$hi-which"); answer(); shot("only-$hi-picked")
-        repeat(app.content.books[2].leaves.size + 6) { back() }; tap("Library"); if (!has("Out in the world")) back(); tap("Out in the world"); tap("Videos for beginners"); shot("only-$hi-videos"); repeat(2) { back() }
+        tap("Library"); tap("Picture books"); shot("only-$hi-shelf"); tap(app.content.books[2].title); shot("only-$hi-first"); repeat(app.content.books[2].leaves.size - 1) { tap("Next page") }; tap("Now find the pictures"); shot("only-$hi-which"); answer(); shot("only-$hi-picked")
+        repeat(app.content.books[2].leaves.size + 6) { back() }; tap("Library"); if (!has("Videos")) back(); tap("Videos"); tap("Videos for beginners"); shot("only-$hi-videos"); repeat(2) { back() }
     } }
 
     /** The simpler words for a line can be heard, like every other line. */

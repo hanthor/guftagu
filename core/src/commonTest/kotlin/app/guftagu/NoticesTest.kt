@@ -54,6 +54,17 @@ class NoticesTest {
         assertTrue(ahead(learner(0, n = Nudges()), night).isEmpty(), "nothing when all are off")
     }
 
+    @Test fun onlyTheKindsAskedForAreSet() {
+        val busy = learner(0, 1, n = Nudges.ON.copy(phrases = 6))
+        val wanted = setOf(Nudge.PRACTICE, Nudge.STREAK, Nudge.WEEKLY)
+        val plan = Notices.ahead(content, busy, busy.settings.let { Tongue(words, it.urduOnly, it.appInHi) }, morning, kinds = wanted)
+        assertTrue(Nudge.PHRASE in ahead(busy).map { it.kind })
+        assertEquals(wanted, plan.map { it.kind }.toSet())
+        // What was left out takes none of the places.
+        val others = ahead(busy).filter { it.kind in wanted }
+        assertEquals(others.map { it.id }, plan.take(others.size).map { it.id })
+    }
+
     @Test fun messagesTakeNoPlaces() {
         val busy = learner(0, 1, n = Nudges.ON.copy(phrases = 6))
         val plan = ahead(busy)
@@ -112,7 +123,7 @@ class NoticesTest {
 
     @Test fun wordingIsTrueOnTheDayItAppears() {
         val plan = ahead(learner(0, 1, 2), night)
-        plan.on(1, Nudge.PRACTICE).run { assertEquals("3 days in a row. Ready for today?", title); assertEquals("Fifteen minutes today is plenty.", body); assertEquals(date(1).atTime(18, 0), at) }
+        plan.on(1, Nudge.PRACTICE).run { assertEquals("3 days in a row. Ready for today?", title); assertEquals("A little every day is enough.", body); assertEquals(date(1).atTime(18, 0), at) }
         assertEquals("Time for a little guftagu", plan.on(2, Nudge.PRACTICE).title, "the run is over by then")
         assertEquals("Time for a little guftagu", plan.on(3, Nudge.PRACTICE).title)
         assertEquals("Good to see you. Shall we start gently?", plan.on(6, Nudge.PRACTICE).title)

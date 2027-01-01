@@ -1,0 +1,50 @@
+name: Pairing
+
+# Pairs the web page with a stand-in for a learner's phone, through a relay on the same machine. Only when something it is made of changes, since the stand-in takes minutes to compile.
+on:
+  pull_request:
+    paths:
+      - web/pair/**
+      - web/src/pair.js
+      - web/src/opus.js
+      - web/src/studio.js
+      - web/src/tape.js
+      - web/src/_headers
+      - web/serve.mjs
+      - web/build.mjs
+      - .github/workflows/pairing.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pairing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with: { gradle-version: '8.14.3' }
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with: { node-version: 22 }
+      - run: gradle :core:compileProductionExecutableKotlinJs
+      - run: npm ci && npx playwright install --with-deps chromium && node build.mjs --few
+        working-directory: web
+      - run: cargo build --locked --manifest-path web/pair/phone/Cargo.toml
+      # What the page runs is kept compiled in web/pair/made. This only sees that its source still compiles.
+      - run: rustup target add wasm32-unknown-unknown && cargo check --locked --target wasm32-unknown-unknown --manifest-path web/pair/Cargo.toml
+      - run: node --test pair/pair.e2e.mjs
+        working-directory: web
+        env: { SHOTS: shots }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with: { name: pairing-screens, path: web/shots }

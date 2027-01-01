@@ -24,6 +24,48 @@ internal fun phoneVotes(): Votes {
     return Votes(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
 }
 
+/** What the learner notes about the people they talk to, in a file of its own that stays out of the phone's backup, as on Android. */
+fun phoneSmallNotes(): SmallNotes {
+    val file = outOfBackup("smalltalk") / "smalltalk.json"
+    return SmallNotes(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** Whom the learner has met, kept in the same way. */
+fun phonePeople(): People {
+    val file = outOfBackup("people") / "people.json"
+    return People(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** What the learner notes about their own week, kept in the same way. */
+fun phoneWeek(): MyWeek {
+    val file = outOfBackup("week") / "week.json"
+    return MyWeek(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** Which stories may be told to others and who has heard them, kept in the same way. */
+fun phonePassed(): PassedOn {
+    val file = outOfBackup("passed") / "passed.json"
+    return PassedOn(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** The groups the learner belongs to, kept in the same way. */
+fun phoneGroups(): MyGroups {
+    val file = outOfBackup("groups") / "groups.json"
+    return MyGroups(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** The learner's journal, each page written to somebody, kept in the same way. */
+fun phoneJournal(): MyJournal {
+    val file = outOfBackup("journal") / "journal.json"
+    return MyJournal(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
+/** What the learner noted while they watched something, kept in the same way. */
+fun phoneSights(): Sights {
+    val file = outOfBackup("noticing") / "noticing.json"
+    return Sights(runCatching { FileSystem.SYSTEM.read(file) { readUtf8() } }.getOrNull()) { json -> runCatching { replace(file, json) } }
+}
+
 /** Posts [body] as JSON to [url], or only reads it if there is none. Gives the status and the text, or 0 for any failure. Blocks until it's over. */
 internal fun sendVotes(url: String, body: String?): Pair<Int, String> {
     val u = NSURL.URLWithString(url)

@@ -53,16 +53,12 @@
 - Moves: `Fsrs`, `Queue`, `Match`, `Content`, `Store`, `Words`, `Planner`, `Ladder`, `buildUp`, `heardLines`.
 - Replace what only exists on Java: `java.time`, `org.json`, `java.text.Normalizer`, `String.format`.
 - **Done when** the Android app behaves the same, its tests pass, and `CoreTest` also runs on the new target.
-- **Done:** the code is in `core/`, and its tests also run on an iPhone simulator on every push.
+- **Done:** the code is in `core/`, and its tests can also run on an iPhone simulator. The CI job that did so on every push is turned off for now.
 
 **1.2 One backup format.** *Size S*
 - **Done when** a backup made on Android restores on the new app, and the other way round, with reminders, streak and card dates unchanged. This is how someone moves between phones.
-- **Done so far:** [the format](backup-format.md) is written down and tested in the shared code.
-- **In the iPhone app now:** it keeps its progress in a `Store` saved on the phone, and has the buttons to save and restore a backup.
-- **Still to do:**
-  - Saving and restoring are tried on an iPhone, with its file pickers.
-  - After a restore it sets its reminders again (A3.1), as Android does.
-  - A move is checked in both directions between the two apps.
+- **Done:** [the format](backup-format.md) is written down, and a move in both directions is tested on the JVM through the shared code and files, not through either app's buttons. The iPhone app keeps its progress in a `Store` saved on the phone, has the buttons to save and restore a backup, and sets its reminders again after a restore, as Android does. The iPhone CI job is turned off for now, so nothing runs on an iPhone simulator.
+- **Not tried on an iPhone:** saving and restoring with its file pickers. That is among the checks under A2.2.
 
 ## Track A: iPhone app *(recommended)*
 
@@ -71,13 +67,13 @@
 **A2.1 Project and builds.** *Size M*
 - Compose Multiplatform app target, built and tested on a Mac runner in GitHub Actions.
 - **Done when** each push to `main` is tested on both platforms and a version bump sends a build to TestFlight.
-- **Done so far:** the app target, and a job that tests the shared code and screens on an iPhone simulator, builds the app and opens it.
+- **Done so far:** the app target, and a job that tests the shared code and screens on an iPhone simulator, builds the app and opens it. The job is turned off for now.
 - **Still to do:** the Apple account, its secrets and the workflow job. [What is ready, and the steps](iphone-release.md).
 
 **A2.2 Screens.** *Size L*
 - As a learner, I can do every kind of practice I can on Android.
 - **Done when** recall, conversations, stories, script, speaking, Library and Progress work, the back swipe works, and large text and dark mode hold up.
-- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, YouTube's player, with clips marked and kept from it, downloading recording packs (A2.5), and a listening shelf that plays on with the phone locked, with controls on the lock screen. It stops for headphones coming out and pauses for calls. **Locked-phone playback hasn't been tried on an iPhone.** The shared screens, with large text and dark mode, are tested on a simulator on every push. In [the real app](../iosApp/iosAppUITests/AppUITests.swift) only the back swipe from the edge is tested. **Still to do:** checking the phone's own text size and dark setting in the real app, and the checks that need real sound, microphone, playback (with the phone locked too), file pickers and share sheet. A real download hasn't been tried on an iPhone or a simulator. On the CI simulator, a built-in recording played through the app's player from the start, from the middle and slowly; [this does not show how a real iPhone behaves](iphone-recordings.md).
+- **In the app now:** the shared screens, with progress saved on the phone, the optional votes, help with voices that speaks of the iPhone's own settings, YouTube's player, with clips marked and kept from it, downloading recording packs (A2.5), and a listening shelf that plays on with the phone locked, with controls on the lock screen. It stops for headphones coming out and pauses for calls. **Locked-phone playback hasn't been tried on an iPhone.** The shared screens, with large text and dark mode, have tests for a simulator, in the CI job that is turned off for now. In [the real app](../iosApp/iosAppUITests/AppUITests.swift) only the back swipe from the edge is tested. **Still to do:** checking the phone's own text size and dark setting in the real app, and the checks that need real sound, microphone, playback (with the phone locked too), file pickers (including saving and restoring a backup) and share sheet. A real download hasn't been tried on an iPhone or a simulator. On the CI simulator, a built-in recording played through the app's player from the start, from the middle and slowly; [this does not show how a real iPhone behaves](iphone-recordings.md).
 - **Decided:** outside the app, a word opens only in Wiktionary. iOS has no equivalent of Android's list of apps that take a word.
 
 **A2.3 Listening, speaking, recording.** *Size M*
@@ -89,7 +85,7 @@
 - **Done when** the "no Latin letter anywhere" test passes on iPhone in both scripts, including permission messages, which iOS shows in the app's own words.
 - **Permission messages follow iOS, not Guftagu.** iOS shows them in the language [it has chosen for the app](https://developer.apple.com/library/archive/qa/qa1828/_index.html): the first of the phone's preferred languages that the app supports, or the one picked for Guftagu in the phone's settings. It reads them from that language's [`InfoPlist.strings`](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/AboutInformationPropertyListFiles.html). It knows nothing of Guftagu's Urdu-only or script setting, so someone with an English phone would see an English message in Urdu-only mode.
 - **Recommended:** ship `en`, `ur` and `hi` (Devanagari) versions, made from `Prompts.kt` and `urdu.txt`. Just before iOS asks, show the same reason on our own screen, in the script the learner chose. Set [`UIPrefersShowingLanguageSettings`](https://developer.apple.com/videos/play/wwdc2024/10185/) so that the phone's settings always offer a language for Guftagu, and when Urdu only is turned on, offer a button that opens them. Don't try to change the app's iOS language from inside the app.
-- **In the app now:** the `en`, `ur` and `hi` messages, and the language setting. **Still to do:** the reason on our own screen just before iOS asks, the button that opens the phone's settings when Urdu only is turned on, and the walk through every iPhone screen in both scripts.
+- **In the app now:** the `en`, `ur` and `hi` messages, the language setting, the reason on our own screen just before iOS asks, the button that opens the phone's settings when No English is on, and [a walk in both scripts](../ui/src/jvmTest/kotlin/app/guftagu/UrduOnlyTest.kt) that fails on any Latin letter shown or read out. The walk runs on the JVM over the shared screens, with stand-ins for the iPhone's sound, settings and downloads. **It has not been run on an iPhone or a simulator, because the iPhone CI job is turned off,** and the iPhone code for the reason and the button hasn't been compiled for iOS. It doesn't go through two phones connected to each other.
 
 **A2.5 Recording packs.** *Size M*
 - **Done when** packs download from the same `catalog.json`, are checked by SHA-256, can be added from Files, and can be removed.
@@ -104,27 +100,26 @@ An iPhone doesn't run our code at the moment a timed notification appears. Andro
 - Plan again when the app opens, when practice is done, when settings change, and when iOS allows a background refresh.
 - **Done when** practising cancels that day's reminder and streak word, days off and quiet hours hold, and someone who stops opening the app hears less and less.
 - **Built, in the shared code:** `Notices.ahead` plans up to 64 notifications, and `Reminders.replan()` sets them.
-- **Still to do:** the app doesn't create `Reminders` or call it yet, so **the iPhone app sends no reminders**.
+- **In the app now:** it makes one `Reminders` for as long as it lives and plans the daily reminder, phrase cards (with their pictures), the evening word and the weekly summary again when it opens or comes forward, a few seconds after practice or settings change (`Replans`, so that other saves plan nothing), just before it goes to the background, after a backup is restored or merged, and when iOS allows a background refresh (`BGAppRefreshTask`, registered in `PhoneApp.swift`). Settings, Reminders and the offer on Today offer those four kinds, and the page sets the days and the hours. Lines to answer are left out of the plan until A3.3 handles them, even in a restored Android backup. **Not tried on a phone or simulator yet:** notifications arriving, and iOS running the refresh. The iOS code is not compiled by CI while the `iphone` job is turned off.
 
 **A3.2 Phrase cards in the notification.** *Size M*
 - As a learner, I can see a phrase in Nastaliq, reveal its meaning and mark Again, Hard or Good without opening the app.
 - **Done when** the mark counts once in the spaced repetition, and a card already answered in the app isn't counted again.
 - **Built, in the shared code:** the same wording as on Android, the buttons, a mark that counts once, and the picture of the line in Nastaliq (`PhraseNotice` and `PhrasePicture`). `Reminders.replan()` schedules the cards with their pictures, registers the buttons in the app's language, and takes away cards already answered in the app.
-- **Still to do,** once the iPhone app plans its notifications (A3.1):
-  - Create `Reminders` in the app with `PhrasePicture(...).attachment`, so that the cards have their pictures.
-  - Pass what the learner taps from the notification delegate to `PhraseNotice.answered`, and call `replan()` after a mark.
-  - Try it all in the running app.
+- **In the app now:** the notification delegate, the app's only one. `PhoneApp.swift` calls `setUpNotifications()` as the app finishes launching, also when iOS starts it in the background to deliver a button press. The delegate passes the press to `PhraseNotice.answered`, which saves the mark, then plans again (`Replans.settle()`) before it calls the phone's completion handler. The app plans phrase cards with their pictures, and offers them on the reminders page (one to six times a day) and in the offer on Today.
+- **Still to do:** try it all on a phone or a simulator. **Nothing here has been tried on either.** The iOS code is not compiled by CI while the `iphone` job is turned off, and `CardAnswersTest` has not run.
 
 **A3.3 A line to answer.** *Size M*
 - As a learner, I can type a reply in the notification and see a good answer.
 - **Done when** all three scripts are judged as on Android, and nothing I typed is stored or sent.
 - **Built, in the shared code:** the question, its buttons and the answer (`LineNotice`).
-- **Still to do:** pass what the learner types from the notification delegate to `LineNotice.answered`, and try it in the running app.
+- **Still to do:** pass what the learner types from the notification delegate to `LineNotice.answered`, plan this kind (add it to the app's `kinds`) and offer it on the reminders page, and try it in the running app.
 
 **A3.4 Asking permission.** *Size S*
 - iOS asks only once, so ask after the first finished practice, and only when the learner chooses reminders.
 - **Done when** refusing leaves a clear way to turn them on later.
-- **Built, in the shared code:** the rule for when to ask (`NotifyAsk`). **Still to do:** the app doesn't use it or ask yet.
+- **Built, in the shared code:** the rule for when to ask (`NotifyAsk`).
+- **In the app now:** `Notify` asks when the learner leaves a page after practising and when they change reminders, only while the rule says so. If the phone's answer was no, the reminders page says so and opens the app's page in the phone's settings. **Not tried on an iPhone yet.**
 
 ### Milestone 4: Release
 

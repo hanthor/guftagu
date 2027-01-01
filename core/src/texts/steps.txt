@@ -1,0 +1,91 @@
+// Ten steps through a recording (TenSteps.kt; docs/spec/phase-5.md, P5-02). Each step has a part for a learner with a guide and one for a learner alone.
+// "do" is what to do, and "say" something to say or to ask while doing it, each as Urdu | Devanagari | roman | English.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# guide choose
+do | ایسی ریکارڈنگ چنیے جس میں لوگ آپس میں بات کر رہے ہوں، آپ سے نہیں۔ اپنے رہنما سے کہیے کہ وہ کسی دوست کے ساتھ بات کریں اور ریکارڈ کر لیں۔ | ऐसी रिकॉर्डिंग चुनिए जिसमें लोग आपस में बात कर रहे हों, आपसे नहीं। अपने रहनुमा से कहिए कि वे किसी दोस्त के साथ बात करें और रिकॉर्ड कर लें। | aisi recording chuniye jismein log aapas mein baat kar rahe hon, aapse nahin. apne rehnuma se kahiye ke woh kisi dost ke saath baat karein aur record kar lein. | Pick one in which people talk to each other, and not to you. You can ask your guide to talk with a friend and record it.
+say | کیا آپ کسی دوست سے بات کرتے ہوئے اسے ریکارڈ کر سکتے ہیں؟ جس پر آج کل سب بات کر رہے ہیں، اسی پر۔ | क्या आप किसी दोस्त से बात करते हुए उसे रिकॉर्ड कर सकते हैं? जिस पर आजकल सब बात कर रहे हैं, उसी पर। | kya aap kisi dost se baat karte hue use record kar sakte hain? jis par aajkal sab baat kar rahe hain, usi par. | Could you record yourself talking with a friend? About whatever everyone is talking about these days.
+
+# alone choose
+do | ایسی ریکارڈنگ چنیے جس میں لوگ آپس میں بات کر رہے ہوں، آپ سے نہیں۔ جس بات میں آپ کو دلچسپی ہے، وہیں سے شروع کیجیے۔ | ऐसी रिकॉर्डिंग चुनिए जिसमें लोग आपस में बात कर रहे हों, आपसे नहीं। जिस बात में आपको दिलचस्पी है, वहीं से शुरू कीजिए। | aisi recording chuniye jismein log aapas mein baat kar rahe hon, aapse nahin. jis baat mein aapko dilchaspi hai, wahin se shuru keejiye. | Pick one in which people talk to each other, and not to you. Begin with something that interests you.
+
+# guide listen
+do | رہنما کے ساتھ بیٹھنے سے پہلے اکیلے سنیے۔ بیچ میں مت روکیے، چاہے بہت کچھ چھوٹ جائے۔ | रहनुमा के साथ बैठने से पहले अकेले सुनिए। बीच में मत रोकिए, चाहे बहुत कुछ छूट जाए। | rehnuma ke saath baithne se pehle akele suniye. beech mein mat rokiye, chaahe bahut kuchh chhoot jaaye. | Listen by yourself, before you sit down with your guide. Don't stop it, even if a lot goes past you.
+do | کون بول رہا ہے، کس بارے میں، اور انہیں کیسا لگ رہا ہے؟ | कौन बोल रहा है, किस बारे में, और उन्हें कैसा लग रहा है? | kaun bol raha hai, kis baare mein, aur unhein kaisa lag raha hai? | Who is talking, about what, and how do they feel about it?
+
+# alone listen
+do | شروع سے آخر تک سنیے۔ بیچ میں مت روکیے، چاہے بہت کچھ چھوٹ جائے۔ | शुरू से आख़िर तक सुनिए। बीच में मत रोकिए, चाहे बहुत कुछ छूट जाए। | shuru se aakhir tak suniye. beech mein mat rokiye, chaahe bahut kuchh chhoot jaaye. | Listen from beginning to end. Don't stop it, even if a lot goes past you.
+do | کون بول رہا ہے، کس بارے میں، اور انہیں کیسا لگ رہا ہے؟ | कौन बोल रहा है, किस बारे में, और उन्हें कैसा लग रहा है? | kaun bol raha hai, kis baare mein, aur unhein kaisa lag raha hai? | Who is talking, about what, and how do they feel about it?
+
+# guide say
+do | رہنما کو بتائیے کہ آپ کو کیا سمجھ آیا۔ جہاں پکا نہیں، وہاں اندازہ لگائیے اور کہہ دیجیے کہ یہ اندازہ ہے۔ | रहनुमा को बताइए कि आपको क्या समझ आया। जहाँ पक्का नहीं, वहाँ अंदाज़ा लगाइए और कह दीजिए कि यह अंदाज़ा है। | rehnuma ko bataaiye ke aapko kya samajh aaya. jahaan pakka nahin, wahaan andaaza lagaaiye aur keh deejiye ke yeh andaaza hai. | Tell your guide what you understood. Where you aren't sure, guess, and say that it's a guess.
+say | مجھے لگتا ہے کہ وہ اس بارے میں بات کر رہے تھے۔ | मुझे लगता है कि वे इस बारे में बात कर रहे थे। | mujhe lagta hai ke woh is baare mein baat kar rahe the. | I think this is what they were talking about.
+say | یہ حصہ مجھے ٹھیک سے سمجھ نہیں آیا۔ | यह हिस्सा मुझे ठीक से समझ नहीं आया। | yeh hissa mujhe theek se samajh nahin aaya. | I didn't quite understand this part.
+
+# alone say
+do | اونچی آواز میں بتائیے کہ آپ کو کیا سمجھ آیا، جیسے کسی دوست کو بتا رہے ہوں۔ جہاں پکا نہیں، وہاں اندازہ لگائیے۔ | ऊँची आवाज़ में बताइए कि आपको क्या समझ आया, जैसे किसी दोस्त को बता रहे हों। जहाँ पक्का नहीं, वहाँ अंदाज़ा लगाइए। | oonchi aawaaz mein bataaiye ke aapko kya samajh aaya, jaise kisi dost ko bata rahe hon. jahaan pakka nahin, wahaan andaaza lagaaiye. | Say aloud what you understood, as if you were telling a friend. Where you aren't sure, guess.
+do | اسے ریکارڈ کر لیجیے، تاکہ آخر میں آپ سن سکیں کہ کتنا فرق آیا۔ | इसे रिकॉर्ड कर लीजिए, ताकि आख़िर में आप सुन सकें कि कितना फ़र्क़ आया। | ise record kar leejiye, taake aakhir mein aap sun sakein ke kitna farq aaya. | Record it, so that at the end you can hear how far you've come.
+
+# guide answer
+do | رہنما کو ریکارڈنگ سنائیے۔ پھر وہ آسان لفظوں میں بتائیں کہ اس میں کیا ہے، اور آپ نے کیا ٹھیک سمجھا۔ ان کا جواب ریکارڈ کیجیے، تاکہ بعد میں پھر سن سکیں۔ | रहनुमा को रिकॉर्डिंग सुनाइए। फिर वे आसान लफ़्ज़ों में बताएँ कि उसमें क्या है, और आपने क्या ठीक समझा। उनका जवाब रिकॉर्ड कीजिए, ताकि बाद में फिर सुन सकें। | rehnuma ko recording sunaaiye. phir woh aasaan lafzon mein bataaein ke usmein kya hai, aur aapne kya theek samjha. unka jawaab record keejiye, taake baad mein phir sun sakein. | Play the recording to your guide. Then they tell you in easy words what is in it, and what you got right. Record their answer, to hear again later.
+say | میں نے کیا ٹھیک سمجھا، اور کیا نہیں؟ | मैंने क्या ठीक समझा, और क्या नहीं? | main ne kya theek samjha, aur kya nahin? | What did I get right, and what not?
+say | آپ کو سب سے اہم بات کون سی لگی؟ | आपको सबसे अहम बात कौन-सी लगी? | aapko sabse aham baat kaun-si lagi? | What seemed most important to you?
+
+# alone answer
+do | پہلے وہ سنیے جو آپ نے کہا تھا۔ پھر ریکارڈنگ ایک بار اور سنیے، اور دیکھیے کہ کون سا اندازہ ٹھیک نکلا۔ | पहले वह सुनिए जो आपने कहा था। फिर रिकॉर्डिंग एक बार और सुनिए, और देखिए कि कौन-सा अंदाज़ा ठीक निकला। | pehle woh suniye jo aapne kaha tha. phir recording ek baar aur suniye, aur dekhiye ke kaun-sa andaaza theek nikla. | First hear what you said. Then listen to the recording once more, and see which guesses hold.
+do | اگر لکھا ہوا موجود ہے تو آخر میں اسے کھول کر دیکھیے۔ جو بات اب الگ لگتی ہے، وہ لکھ لیجیے۔ | अगर लिखा हुआ मौजूद है तो आख़िर में उसे खोलकर देखिए। जो बात अब अलग लगती है, वह लिख लीजिए। | agar likha hua maujood hai to aakhir mein use kholkar dekhiye. jo baat ab alag lagti hai, woh likh leejiye. | If its words are written down, open them last. Put down whatever looks different to you now.
+
+# guide clear
+do | ایک دو جملے سنیے، روکیے، اور جو صاف نہ ہو وہ پوچھیے۔ رہنما اسے آہستہ اور صاف دہرائیں۔ | एक-दो जुमले सुनिए, रोकिए, और जो साफ़ न हो वह पूछिए। रहनुमा उसे धीरे और साफ़ दोहराएँ। | ek do jumle suniye, rokiye, aur jo saaf na ho woh poochhiye. rehnuma use dheere aur saaf dohraaein. | Listen to a sentence or two, stop, and ask about whatever isn't clear. Your guide says it again, slowly and clearly.
+do | پہلے اکیلے سن کر نشان لگا لیجیے، پھر ساتھ بیٹھ کر ہر نشان پر رکیے۔ | पहले अकेले सुनकर निशान लगा लीजिए, फिर साथ बैठकर हर निशान पर रुकिए। | pehle akele sunkar nishaan laga leejiye, phir saath baithkar har nishaan par rukiye. | You can mark the places on your own first, and then stop at each one together.
+say | یہاں انہوں نے کیا کہا؟ آہستہ سے کہیے۔ | यहाँ उन्होंने क्या कहा? धीरे से कहिए। | yahaan unhonne kya kaha? dheere se kahiye. | What did they say here? Say it slowly, please.
+say | لفظ سمجھ آ رہے ہیں، پر بات نہیں۔ ان کا مطلب کیا ہے؟ | लफ़्ज़ समझ आ रहे हैं, पर बात नहीं। उनका मतलब क्या है? | lafz samajh aa rahe hain, par baat nahin. unka matlab kya hai? | I understand the words, but not the point. What do they mean?
+
+# alone clear
+do | ایک دو جملے سنیے اور روکیے۔ جو صاف نہ ہو اسے دو تین بار سنیے۔ اکثر اتنا ہی کافی ہوتا ہے۔ | एक-दो जुमले सुनिए और रोकिए। जो साफ़ न हो उसे दो-तीन बार सुनिए। अक्सर इतना ही काफ़ी होता है। | ek do jumle suniye aur rokiye. jo saaf na ho use do teen baar suniye. aksar itna hi kaafi hota hai. | Listen to a sentence or two, and stop. Hear what isn't clear two or three times. Often that's all it takes.
+do | جو پھر بھی صاف نہ ہو، اس پر نشان لگائیے اور آگے بڑھیے۔ بعد کی بات سے پہلے والی اکثر کھل جاتی ہے۔ | जो फिर भी साफ़ न हो, उस पर निशान लगाइए और आगे बढ़िए। बाद की बात से पहले वाली अक्सर खुल जाती है। | jo phir bhi saaf na ho, us par nishaan lagaaiye aur aage barhiye. baad ki baat se pehle waali aksar khul jaati hai. | Mark what still isn't clear, and go on. What comes later often explains it.
+
+# guide words
+do | ہر نئے لفظ پر رہنما سے تھوڑی بات کیجیے، اور وہ چھوٹی سی بات ریکارڈ کر لیجیے۔ یہ ریکارڈنگیں بعد میں سنتے رہیے۔ | हर नए लफ़्ज़ पर रहनुमा से थोड़ी बात कीजिए, और वह छोटी-सी बात रिकॉर्ड कर लीजिए। ये रिकॉर्डिंगें बाद में सुनते रहिए। | har naye lafz par rehnuma se thodi baat keejiye, aur woh chhoti-si baat record kar leejiye. yeh recordingein baad mein sunte rahiye. | Talk with your guide a little about each new word, and record that small talk. Keep listening to these later.
+say | یہ لفظ کب بولتے ہیں؟ کوئی مثال دیجیے۔ | यह लफ़्ज़ कब बोलते हैं? कोई मिसाल दीजिए। | yeh lafz kab bolte hain? koi misaal deejiye. | When do people use this word? Give me an example.
+say | کیا گھر میں بھی یہی کہتے ہیں؟ | क्या घर में भी यही कहते हैं? | kya ghar mein bhi yahi kehte hain? | Do you say the same at home?
+
+# alone words
+do | دوبارہ سنیے، اور ہر نئے لفظ پر نشان لگائیے۔ سب نہیں، بس وہ جو بار بار آئیں یا جن کے بغیر بات نہ کھلے۔ | दोबारा सुनिए, और हर नए लफ़्ज़ पर निशान लगाइए। सब नहीं, बस वे जो बार-बार आएँ या जिनके बिना बात न खुले। | dobaara suniye, aur har naye lafz par nishaan lagaaiye. sab nahin, bas woh jo baar baar aaein ya jinke bina baat na khule. | Listen again, and mark new words. Not all of them: only those that keep coming back, or that the meaning hangs on.
+do | لفظ ڈھونڈیے، دیکھیے کہ اور لوگ اسے کیسے بولتے ہیں، اور اسے اپنے لفظوں میں رکھ لیجیے۔ | लफ़्ज़ ढूँढिए, देखिए कि और लोग उसे कैसे बोलते हैं, और उसे अपने लफ़्ज़ों में रख लीजिए। | lafz dhoondhiye, dekhiye ke aur log use kaise bolte hain, aur use apne lafzon mein rakh leejiye. | Look the word up, hear how other people say it, and keep it with your words.
+
+# guide notice
+do | ایک بار پھر سنیے۔ کہاں لفظ سمجھ آتے ہیں، پر یہ نہیں کہ وہ ایسا کیوں کہہ رہے ہیں؟ کوئی رسم، کوئی جگہ، کوئی نام، جسے وہ سمجھائے بغیر آگے بڑھ گئے؟ | एक बार फिर सुनिए। कहाँ लफ़्ज़ समझ आते हैं, पर यह नहीं कि वे ऐसा क्यों कह रहे हैं? कोई रस्म, कोई जगह, कोई नाम, जिसे वे समझाए बिना आगे बढ़ गए? | ek baar phir suniye. kahaan lafz samajh aate hain, par yeh nahin ke woh aisa kyon keh rahe hain? koi rasm, koi jagah, koi naam, jise woh samjhaaye bina aage barh gaye? | Listen once more. Where do you know the words and still not see why they say it? A custom, a place, a name that they don't explain?
+
+# alone notice
+do | ایک بار پھر سنیے۔ کہاں لفظ سمجھ آتے ہیں، پر یہ نہیں کہ وہ ایسا کیوں کہہ رہے ہیں؟ کوئی رسم، کوئی جگہ، کوئی نام، جسے وہ سمجھائے بغیر آگے بڑھ گئے؟ | एक बार फिर सुनिए। कहाँ लफ़्ज़ समझ आते हैं, पर यह नहीं कि वे ऐसा क्यों कह रहे हैं? कोई रस्म, कोई जगह, कोई नाम, जिसे वे समझाए बिना आगे बढ़ गए? | ek baar phir suniye. kahaan lafz samajh aate hain, par yeh nahin ke woh aisa kyon keh rahe hain? koi rasm, koi jagah, koi naam, jise woh samjhaaye bina aage barh gaye? | Listen once more. Where do you know the words and still not see why they say it? A custom, a place, a name that they don't explain?
+
+# guide expand
+do | ایک ایک بات لیجیے اور رہنما سے کہیے کہ اس کے بارے میں اور بتائیں۔ بیچ میں مت ٹوکیے۔ جو پتا چلے، وہ نیچے لکھ لیجیے۔ | एक-एक बात लीजिए और रहनुमा से कहिए कि उसके बारे में और बताएँ। बीच में मत टोकिए। जो पता चले, वह नीचे लिख लीजिए। | ek ek baat leejiye aur rehnuma se kahiye ke uske baare mein aur bataaein. beech mein mat tokiye. jo pata chale, woh neeche likh leejiye. | Take one at a time, and ask your guide to tell you more about it. Let them talk. Put down below what you find out.
+say | اس کے بارے میں اور بتائیے۔ | इसके बारे में और बताइए। | iske baare mein aur bataaiye. | Tell me more about this.
+say | یہاں یہ کیسے ہوتا ہے؟ شروع سے بتائیے۔ | यहाँ यह कैसे होता है? शुरू से बताइए। | yahaan yeh kaise hota hai? shuru se bataaiye. | How does this go here? Tell me from the beginning.
+say | یہ بات یہاں سب کو معلوم ہوتی ہے؟ | यह बात यहाँ सबको मालूम होती है? | yeh baat yahaan sabko maaloom hoti hai? | Is this something everybody here knows?
+
+# alone expand
+do | ہر بات کو ہندی یا اردو میں ڈھونڈیے: کوئی تصویر، کوئی ویڈیو، کوئی چھوٹا سا مضمون۔ جو پتا چلے، وہ نیچے لکھ لیجیے۔ | हर बात को हिन्दी या उर्दू में ढूँढिए: कोई तस्वीर, कोई वीडियो, कोई छोटा-सा लेख। जो पता चले, वह नीचे लिख लीजिए। | har baat ko Hindi ya Urdu mein dhoondhiye: koi tasveer, koi video, koi chhota-sa mazmoon. jo pata chale, woh neeche likh leejiye. | Look each one up in Hindi or Urdu: a picture, a video, a short article. Put down below what you find out.
+do | جو بات کوئی انسان ہی سمجھا سکتا ہے، اسے کھلا چھوڑ دیجیے۔ وہ یہیں رہے گی، جب تک کوئی ملے جس سے پوچھ سکیں۔ | जो बात कोई इंसान ही समझा सकता है, उसे खुला छोड़ दीजिए। वह यहीं रहेगी, जब तक कोई मिले जिससे पूछ सकें। | jo baat koi insaan hi samjha sakta hai, use khula chhod deejiye. woh yahin rahegi, jab tak koi mile jisse poochh sakein. | Leave open what only a person can explain. It stays here until you meet somebody to ask.
+
+# guide ask
+do | اگر دل کرے تو آگے پوچھیے: کیا رہنما کے ساتھ بھی کبھی ایسا ہوا ہے؟ کیا وہ اپنا کوئی قصہ سنائیں گے؟ یہ قدم چھوڑ بھی سکتے ہیں۔ | अगर दिल करे तो आगे पूछिए: क्या रहनुमा के साथ भी कभी ऐसा हुआ है? क्या वे अपना कोई क़िस्सा सुनाएँगे? यह क़दम छोड़ भी सकते हैं। | agar dil kare to aage poochhiye: kya rehnuma ke saath bhi kabhi aisa hua hai? kya woh apna koi qissa sunaaenge? yeh qadam chhod bhi sakte hain. | If you feel like it, ask on: has something like this happened to your guide too? Will they tell you about it? You can also leave this step out.
+say | کیا آپ کے ساتھ بھی کبھی ایسا ہوا ہے؟ | क्या आपके साथ भी कभी ऐसा हुआ है? | kya aapke saath bhi kabhi aisa hua hai? | Has anything like this ever happened to you?
+say | جو لوگ یہ کرتے ہیں، ان کا دن کیسا ہوتا ہے؟ | जो लोग यह करते हैं, उनका दिन कैसा होता है? | jo log yeh karte hain, unka din kaisa hota hai? | What is a day like for people who do this?
+say | اس طرح کی اور کون کون سی چیزیں ہوتی ہیں؟ | इस तरह की और कौन-कौन सी चीज़ें होती हैं? | is tarah ki aur kaun kaun si cheezein hoti hain? | What other things of this kind are there?
+
+# alone ask
+do | اگر یہ لوگ سامنے بیٹھے ہوتے تو آپ ان سے کیا پوچھتے؟ تین سوال اونچی آواز میں پوچھیے۔ یہ قدم چھوڑ بھی سکتے ہیں۔ | अगर ये लोग सामने बैठे होते तो आप उनसे क्या पूछते? तीन सवाल ऊँची आवाज़ में पूछिए। यह क़दम छोड़ भी सकते हैं। | agar yeh log saamne baithe hote to aap unse kya poochhte? teen sawaal oonchi aawaaz mein poochhiye. yeh qadam chhod bhi sakte hain. | If these people were sitting here, what would you ask them? Ask three questions aloud. You can also leave this step out.
+say | پھر کیا ہوا؟ | फिर क्या हुआ? | phir kya hua? | What happened then?
+say | آپ کو اس وقت کیسا لگا؟ | आपको उस वक़्त कैसा लगा? | aapko us waqt kaisa laga? | How did you feel at that moment?
+
+# guide tell
+do | اب رہنما کو پوری بات شروع سے سنائیے۔ جہاں اٹکیں، وہ ایک لفظ سے مدد کریں اور پھر آپ کو آگے بڑھنے دیں۔ | अब रहनुमा को पूरी बात शुरू से सुनाइए। जहाँ अटकें, वे एक लफ़्ज़ से मदद करें और फिर आपको आगे बढ़ने दें। | ab rehnuma ko poori baat shuru se sunaaiye. jahaan atkein, woh ek lafz se madad karein aur phir aapko aage barhne dein. | Now tell your guide all of it from the beginning. Where you get stuck they help with a word, and then let you go on.
+do | اسی شام ایک بار پوری ریکارڈنگ پھر سنیے۔ | उसी शाम एक बार पूरी रिकॉर्डिंग फिर सुनिए। | usi shaam ek baar poori recording phir suniye. | The same evening, hear the whole recording once more.
+say | میں شروع سے {سناتا/سناتی} ہوں۔ جہاں غلط ہو، بتا دیجیے۔ | मैं शुरू से {सुनाता/सुनाती} हूँ। जहाँ ग़लत हो, बता दीजिए। | main shuru se {sunaata/sunaati} hoon. jahaan ghalat ho, bata deejiye. | I'll tell it from the beginning. Tell me where it's wrong.
+
+# alone tell
+do | اب پوری بات شروع سے سنائیے، جیسے کسی ایسے دوست کو جس نے یہ سنی ہی نہیں۔ اسے ریکارڈ کیجیے۔ | अब पूरी बात शुरू से सुनाइए, जैसे किसी ऐसे दोस्त को जिसने यह सुनी ही नहीं। इसे रिकॉर्ड कीजिए। | ab poori baat shuru se sunaaiye, jaise kisi aise dost ko jisne yeh suni hi nahin. ise record keejiye. | Now tell all of it from the beginning, as if to a friend who hasn't heard it. Record it.
+do | پھر اسے اس کے ساتھ سنیے جو آپ نے پہلے دن کہا تھا۔ اور آخر میں ایک بار پوری ریکارڈنگ سنیے۔ | फिर इसे उसके साथ सुनिए जो आपने पहले दिन कहा था। और आख़िर में एक बार पूरी रिकॉर्डिंग सुनिए। | phir ise uske saath suniye jo aapne pehle din kaha tha. aur aakhir mein ek baar poori recording suniye. | Then hear it beside what you said at first. And at the very end, hear the whole recording once more.

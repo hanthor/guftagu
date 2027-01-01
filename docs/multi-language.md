@@ -28,7 +28,7 @@ These are the concrete places coupled to Hindi and Urdu today. Knowing the exact
 | `core/.../Sound.kt` (`Voice`, `Cast`, `hearing`) & `app/.../Speech.kt` (`Speaker`, `Listener`) | Hardcoded `URDU`/`HINDI` and `hi-IN`/`ur-IN`/`ur-PK` | TTS/ASR locale lookup should come from `language.txt` |
 | `core/.../Roman.kt` & planned `ScriptLink.kt` | Devanagari-only romanization & Hindi↔Urdu conversion | Single-script languages need a no-op converter; other scripts need their own rules |
 | `core/.../Dictionary.kt` & `Content.words()` | Hardcoded Arabic, Devanagari, and Bengali Unicode ranges + `urKey`/`hiKey` | Tokenization and normalization must be pluggable per language |
-| `core/.../Together.kt` & `ui/.../TogetherScreen.kt` | Hardcoded Hindi/Urdu `THINGS`, `COMMANDS`, `SCENES`, `STRIPS`, `TIPS`, and `Say` | Moving these into asset files unlocks every new language with zero Kotlin edits |
+| `core/.../Together.kt` & `ui/.../TogetherScreen.kt` | Hindi/Urdu `THINGS`, `COMMANDS`, `Busy.PICTURES` and `STRIPS`, in `core/src/texts/sittings.txt` but the same for every language, and hardcoded `TIPS` and `Say` | Moving these into asset files unlocks every new language with zero Kotlin edits |
 | `ui/.../Ui.kt` (`Fonts`, `Urdu()`, RTL check) & `core/.../Words.kt` | Fixed `Nastaliq`/`Mukta` fonts and `urdu.txt` / `hindi.txt` filenames | Needs per-script font lookup and generic immersion string filenames |
 | `core/.../Store.kt` & `app/.../MainActivity.kt` | Single `progress.json` and `filesDir/packs/` root | Multi-language learners need isolated progress, packs, peers, and stories per language |
 

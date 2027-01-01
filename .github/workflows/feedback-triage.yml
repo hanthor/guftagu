@@ -26,11 +26,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
+      # Public totals, so this works without the secret below.
+      - name: List what people would improve or drop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then python3 tools/library/activity_votes.py; exit 0; fi
+          gh label create feedback-trend --color d93f0b --description "Quorum-backed feedback trend across multiple learners" --force
+          python3 tools/library/activity_votes.py --apply
       - name: Run feedback triage
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           GUFTAGU_TRIAGE_TOKEN: ${{ secrets.GUFTAGU_TRIAGE_TOKEN }}

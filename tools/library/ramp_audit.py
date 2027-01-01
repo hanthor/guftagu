@@ -49,8 +49,8 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns)',
-        'gap_note': 'Scale to 12 progressive packs (~360-450 items), add 2-then-+1 cadence, sequential Talking Picture Dictionary, and solo PointScreen.',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (60 packs, 627 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put; maps.txt (3 maps to find the way on), WayScreen, Web /way',
+        'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {
         'id': 'tpr_listen_do',
@@ -58,9 +58,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'Together.COMMANDS (32 commands incl. negative & two-step)',
-        'gap_note': 'Add 4 solo audio-guided TPR routines, temporal/negative commands, and next-day verb refreshing.',
+        'status': 'built',
+        'built_in': 'commands.txt (6 solo routines, 44 commands incl. and then, before, after & negative; the last day\'s come back first), CommandScreen, Web /do; Together.COMMANDS (32 commands)',
+        'gap_note': '',
     },
     {
         'id': 'visual_ci_input',
@@ -69,7 +69,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input'],
         'status': 'partial',
-        'built_in': 'watch.txt P1–2: 49 videos (27 P1 + 22 P2; plus 15 P3), books.txt (11 books)',
+        'built_in': 'watch.txt P1–2: 195 videos (95 P1 + 100 P2; plus 112 P3), books.txt (11 books)',
         'gap_note': '0 Hindi-voiced Phase 1 book audio tracks (R0-R1); add South-Asia-native mini-books.',
     },
     {
@@ -99,7 +99,7 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'built',
-        'built_in': 'structured_input.txt (5 sets, 40 items, 25 vector scenes), StructuredInputScreen, Web /si',
+        'built_in': 'structured_input.txt (27 sets, 216 items, 189 vector scenes), StructuredInputScreen, Web /si',
         'gap_note': '2-phone paired photo-deck sync remains a future enhancement.',
     },
     {
@@ -109,8 +109,8 @@ ARCHETYPES = [
         'subphase': '1B',
         'target_modes': ['nurturer_2phone', 'ai_rehearsal'],
         'status': 'built',
-        'built_in': 'Barrier.kt (grid16, bazaar, train; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
-        'gap_note': 'Future expansion: add Town/Room placement and Spot-the-Difference visual boards.',
+        'built_in': 'Barrier.kt (grid16, bazaar, train), Halves.kt and halves.txt (place, draw, differ; 1-way & 2-way peer), Iroh live sync (PairProtocol/IrohTransport), BarrierScreen, stateless QR Web /partner',
+        'gap_note': 'Drawings and boards are generated; none of the six games has been tried by a real pair yet.',
     },
     {
         'id': 'constrained_talk_scenes',
@@ -118,9 +118,9 @@ ARCHETYPES = [
         'phase': 1,
         'subphase': '1B',
         'target_modes': ['nurturer_1phone', 'solo_active'],
-        'status': 'partial',
-        'built_in': 'Together.SCENES (8), NAME step',
-        'gap_note': 'Add Numbers Bingo/currency, Ladder of Success (max 3 pronunciation tries), and tabletop room/market spatial boards.',
+        'status': 'built',
+        'built_in': 'Busy.PICTURES (16, eight questions each from where to why), NAME step with at most three tries (Tries.kt), SayScreen, Web /say; Bingo and prices; places.txt (3 boards)',
+        'gap_note': '',
     },
     {
         'id': 'wordless_story_2a',
@@ -128,9 +128,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2A',
         'target_modes': ['nurturer_1phone', 'nurturer_2phone', 'solo_input'],
-        'status': 'partial',
-        'built_in': 'Together.TALES (6 books + 8 covers)',
-        'gap_note': 'Add Step 6 past-tense nurturer story recording beamed to Personal recordings and 8 original 6-8 panel South Asian story arcs.',
+        'status': 'built',
+        'built_in': 'Together.TALES (20 of our own + 6 books + 8 covers), RetoldScreen (the story in the past, three times, and told back)',
+        'gap_note': '',
     },
     {
         'id': 'pragmatic_strips',
@@ -138,9 +138,9 @@ ARCHETYPES = [
         'phase': 2,
         'subphase': '2A',
         'target_modes': ['solo_input', 'solo_active', 'nurturer_1phone', 'nurturer_2phone'],
-        'status': 'partial',
-        'built_in': 'Together.STRIPS (12) + strips.txt (12 solo listening/sequencing)',
-        'gap_note': 'Expand 12 -> 36 -> 57 pragmatic situations in original South Asian art.',
+        'status': 'built',
+        'built_in': 'Together.STRIPS (57) + strips.txt (57 to listen to, say and tell alone)',
+        'gap_note': 'Hindi and Urdu lines are drafts for a native speaker to read.',
     },
     {
         'id': 'clarifying_recording_2b',
@@ -199,7 +199,7 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['nurturer_1phone', 'solo_input', 'world_bridge'],
         'status': 'built',
-        'built_in': 'interviews.txt (4 routine/reminisce guides), InterviewScreen, Web /interviews, make:chai, rounds.txt',
+        'built_in': 'interviews.txt (43 everyday events, 15 places, 12 things, 2 reminisce guides), EventScreen (six steps), InterviewScreen, Web /interviews, make:chai, rounds.txt',
         'gap_note': '',
     },
     {
@@ -218,9 +218,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3A',
         'target_modes': ['solo_active', 'ai_rehearsal', 'nurturer_1phone'],
-        'status': 'partial',
-        'built_in': 'dialogues.txt (10), AI sla_you_play_me',
-        'gap_note': 'Add live unscripted reverse-then-normal role-play recording with a nurturer.',
+        'status': 'built',
+        'built_in': 'dialogues.txt (10), role_plays.txt (18 for two people), RolePlayScreen, SwapScreen (helper first, both rounds recorded), Web /roles and /swaps, AI sla_you_play_me',
+        'gap_note': '',
     },
     {
         'id': 'input_output_flooding_3a',
@@ -229,8 +229,8 @@ ARCHETYPES = [
         'subphase': '3A',
         'target_modes': ['solo_input', 'solo_active'],
         'status': 'built',
-        'built_in': 'real.txt (# form 8 sets, # talk 7 sets)',
-        'gap_note': 'Add 4-6 more high-friction forms (kar ke, wala, lagna, milna, hone laga) and tie floods to learner output struggles.',
+        'built_in': 'real.txt (# form 14 sets, # talk 7 sets, # act 5 sets said by different people); Reach.kt offers the forms a learner tries and misses',
+        'gap_note': 'Have a native speaker hear the newest sets.',
     },
     {
         'id': 'host_stories_3b',
@@ -238,9 +238,9 @@ ARCHETYPES = [
         'phase': 3,
         'subphase': '3B',
         'target_modes': ['solo_input'],
-        'status': 'partial',
-        'built_in': 'stories.txt (9), Pratham tales.txt (22), watch.txt P3 (15 videos)',
-        'gap_note': 'Add optional multi-day English plot-preview mode before first audio listen so unfamiliar local stories act as true shared stories.',
+        'status': 'built',
+        'built_in': 'stories.txt (9), tales.txt (30), watch.txt P3 (112 videos), core/src/texts/plots.txt (39 plots)',
+        'gap_note': '',
     },
     {
         'id': 'expository_and_speed_3c',
@@ -259,8 +259,8 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'nurturer_1phone', 'ai_rehearsal'],
         'status': 'partial',
-        'built_in': 'Life.kt (Asking + 3 stories), AI sla_prepare_for_real',
-        'gap_note': 'Ship Together Stage 4 + Personal recordings expansion-topic queue (Stories-to-Record chain) per docs/nurturer-pairing.md.',
+        'built_in': 'Life.kt (Asking + 3 stories), LifeTalk.kt (seven guided steps from the question to telling it back, and a growing list of what to ask more about), AI sla_prepare_for_real',
+        'gap_note': 'Ship Together Stage 4 per docs/nurturer-pairing.md.',
     },
     {
         'id': 'walk_of_life_tours_4',
@@ -269,7 +269,7 @@ ARCHETYPES = [
         'subphase': '4',
         'target_modes': ['world_bridge', 'solo_input', 'nurturer_1phone'],
         'status': 'built',
-        'built_in': 'interviews.txt (6 Grand/Mini-Tour & Lists guides), InterviewScreen, Web /interviews, shows.txt, voices.txt P4 (6)',
+        'built_in': 'interviews.txt (14 walks of life and one for any other work, 3 Grand/Mini-Tour & 2 Lists guides), InterviewScreen, Web /interviews, shows.txt, voices.txt P4 (6)',
         'gap_note': 'Checked clips for home, friends, language, and farewell units remain future audio additions.',
     },
     {
@@ -309,8 +309,8 @@ ARCHETYPES = [
         'subphase': '5',
         'target_modes': ['solo_input', 'solo_active', 'world_bridge'],
         'status': 'partial',
-        'built_in': 'real.txt (# say 6 proverbs), shows.txt P5 (9), phrases.txt (register/poetry/hindi_register/dohe), Reading/Dictionary',
-        'gap_note': 'Add post-clip 5-lens cultural discussion prompts, humor/allusion pack, serialized epic storytelling, and adult P5 reading corpus.',
+        'built_in': 'real.txt (# say 6 proverbs), shows.txt P5 (9), phrases.txt (register/poetry/hindi_register/dohe), reads.txt (54 graded texts for adults), Reading/Dictionary',
+        'gap_note': 'Add post-clip 5-lens cultural discussion prompts, humor/allusion pack, and serialized epic storytelling.',
     },
     {
         'id': 'phase6_sprints_media_lifestyle',
@@ -559,15 +559,17 @@ def topic_phase(idx):
 
 
 def show_phase(sid):
-    if sid in ('storyjam', 'qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar', 'sarangi', 'ibtedai'):
+    if sid in ('sarangi', 'ibtedai'):
+        return 3
+    if sid in ('qissa', 'taxi', 'hyderabadi', 'qalai', 'neelesh', 'veena', 'sitaar'):
         return 4
-    if sid in ('karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal', 'lallantop', 'bbcurdu'):
+    if sid in ('storyjam', 'karachi', 'jyoti', 'nawab', 'urdunama', 'duniya', 'dinbhar', 'puliyabaazi', 'malhar', 'khayal', 'lallantop', 'bbcurdu'):
         return 5
     return 6
 
 
 def show_register(sid):
-    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar', 'sarangi', 'lallantop', 'abhivyakti'):
+    if sid in ('duniya', 'vivechana', 'dinbhar', 'puliyabaazi', 'neelesh', 'kahanisuno', 'veena', 'malhar', 'sarangi', 'lallantop', 'abhivyakti', 'jyoti'):
         return range(0, 3)
     if sid in ('urdunama', 'urdubagh', 'nawab', 'rekhtaroom'):
         return range(3, 5)
@@ -658,8 +660,19 @@ def phase_to_subphase(kind, phase, subtype=''):
     return str(phase)
 
 
+def held_texts(name):
+    """One of the files in core/src/texts: each part's lines, split at the bars."""
+    parts = {}
+    for l in open(os.path.join(ROOT, 'core/src/texts', name), encoding='utf8').read().splitlines():
+        if l.startswith('# '):
+            here = parts[l[2:].strip()] = []
+        elif l.strip() and not l.startswith('//'):
+            here.append([x.strip() for x in l.split('|')])
+    return parts
+
+
 def parse_together(lang='ur'):
-    """Parse Together.kt definitions and check strips/ asset files."""
+    """Parse Together.kt and the texts of helper sessions, and check strips/ asset files."""
     path = os.path.join(ROOT, 'core/src/commonMain/kotlin/app/guftagu/Together.kt')
     out = {
         'things': [],
@@ -670,6 +683,9 @@ def parse_together(lang='ur'):
         'strips': [],
         'tales_books': [],
         'tales_covers': [],
+        'tales_own': [],
+        'wordless_file_errors': [],
+        'busy_file_errors': [],
         'missing_strip_files': [],
         'zero_strip_files': [],
         'orphan_strip_files': [],
@@ -678,39 +694,38 @@ def parse_together(lang='ur'):
         return out
     src = open(path, encoding='utf8').read()
 
-    m = re.search(r'val THINGS = listOf\((.*?)\)\s*\n\s*private fun line', src, re.S)
-    if m:
-        out['things'] = [
-            {'id': tid, 'ur': ur}
-            for tid, ur in re.findall(r'"([a-z_]+)"\s+to\s+Line\("([^"]+)"', m.group(1))
-        ]
-    m = re.search(r'val COMMANDS = listOf\((.*?)\n\s*val SCENES', src, re.S)
-    if m:
-        out['commands'] = [
-            {'id': cid, 'ur': ur}
-            for cid, ur in re.findall(r'"([a-z_]+)"\s+to\s+\(Line\("([^"]+)"', m.group(1))
-        ]
-    m = re.search(r'val SCENES = listOf\((.*?)\n\s*/\*\*', src, re.S)
-    if m:
-        out['scenes'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
+    texts = held_texts('sittings.txt')
+    out['things'] = [{'id': l[0], 'ur': l[1]} for l in texts['things']]
+    out['commands'] = [{'id': l[0], 'ur': l[1]} for l in texts['commands']]
+    # The busy pictures: one file each.
+    out['scenes'] = [p.split()[1] for p in texts if p.startswith('busy ')]
+    busy_dir = os.path.join(assets_dir(lang), 'busy')
+    drawn, asked = {f for f in os.listdir(busy_dir) if os.path.getsize(os.path.join(busy_dir, f))} if os.path.isdir(busy_dir) else set(), {f'{b}.jpg' for b in out['scenes']}
+    out['busy_file_errors'] = [(f, 'Missing or empty') for f in sorted(asked - drawn)] + [(f, 'Orphan') for f in sorted(drawn - asked)]
     m = re.search(r'val HELLOS = listOf\((.*?)\n\s*private fun meet', src, re.S)
     if m:
         out['hellos'] = re.findall(r'"([a-z_]+)"\s+to\s+Line\(', m.group(1))
     m = re.search(r'val RESCUE = listOf\((.*?)\)\s*\n\s*/\*\*', src, re.S)
     if m:
         out['rescue_count'] = len(re.findall(r'line\(', m.group(1)))
-    m = re.search(r'val STRIPS = listOf\((.*?)\n\s*\)\n', src, re.S)
-    if m:
-        out['strips'] = [
-            {'id': sid, 'title': title}
-            for sid, title in re.findall(r'Strip\("([a-z_]+)",\s*"([^"]+)"', m.group(1))
-        ]
+    out['strips'] = [{'id': l[0], 'title': l[1]} for l in texts['strips']]
     m = re.search(r'val TALES = listOf\((.*?)\)\.map', src, re.S)
     if m:
         out['tales_books'] = re.findall(r'"([a-z]+)"\s+to\s+"', m.group(1))
     m = re.search(r'val one = listOf\((.*?)\)', src, re.S)
     if m:
         out['tales_covers'] = re.findall(r'"([a-z]+)"', m.group(1))
+
+    # Our own wordless stories: one question, and so one picture, for each page.
+    wanted = set()
+    for part, lines in texts.items():
+        if part.startswith('wordless '):
+            sid = part.split()[1]
+            out['tales_own'].append(sid)
+            wanted |= {f'{sid}-{k:02}.jpg' for k in range(1, len(lines) + 1)}
+    wordless_dir = os.path.join(assets_dir(lang), 'wordless')
+    there = {f for f in os.listdir(wordless_dir) if os.path.getsize(os.path.join(wordless_dir, f))} if os.path.isdir(wordless_dir) else set()
+    out['wordless_file_errors'] = [(f, 'Missing or empty') for f in sorted(wanted - there)] + [(f, 'Orphan') for f in sorted(there - wanted)]
 
     strips_dir = os.path.join(assets_dir(lang), 'strips')
     expected = set()
@@ -935,6 +950,12 @@ def run_lints(ctx):
             add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
                      f"Orphan strip panel file not listed in Together.STRIPS: strips/{fn}")
 
+        for fn, what in ctx['together']['wordless_file_errors']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '2A', fn,
+                     f"{what} wordless story picture: wordless/{fn}")
+        for fn, what in ctx['together']['busy_file_errors']:
+            add_lint('L05_STRIP_ASSETS_COMPLETE', 'error', '1B', fn, f"{what} busy picture: busy/{fn}")
+
     # L06: Empty .txt asset files
     ldir = assets_dir(ctx['lang'])
     if os.path.isdir(ldir):
@@ -1043,12 +1064,12 @@ def run_lints(ctx):
         ('स्वास्थ्य', 'sehat'), ('चिकित्सक', 'doctor'), ('दवाइयाँ', 'adwiyaat'),
         ('क्रिया', 'fel'),
     )
-    for fn in ('strips.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt'):
+    for fn in ('strips.txt', 'pointing.txt', 'commands.txt', 'places.txt', 'maps.txt', 'halves.txt', 'phonemes.txt', 'structured_input.txt', 'shows.txt', 'real.txt', 'books.txt', 'dialogues.txt', 'stories.txt', 'bridge.txt', 'silent_videos.txt', 'life_prompts.txt', 'interviews.txt', 'make.txt', 'role_plays.txt'):
         txt = read_optional(fn) or ''
         for idx, line in enumerate(txt.splitlines(), 1):
-            if '|' not in line or line.startswith('#') or (fn != 'interviews.txt' and line.startswith('@')):
+            if '|' not in line or (line.startswith('#') and fn != 'role_plays.txt') or (fn not in ('interviews.txt', 'role_plays.txt') and line.startswith('@')):
                 continue
-            cleaned = line[1:] if fn == 'interviews.txt' and line[:1] in ('@', '*') else line
+            cleaned = line[1:] if (fn == 'interviews.txt' and line[:1] in ('@', '*')) or fn == 'role_plays.txt' else line
             parts = [c.strip() for c in cleaned.split('|')]
             for i in range(len(parts) - 2):
                 hi_col, ro_col = parts[i + 1], parts[i + 2].lower()
@@ -1211,6 +1232,43 @@ def audit(lang='ur'):
             arch = (m['archetype'] or 'phonemic_acuity') if m else 'phonemic_acuity'
             add('phonemes', ph, reg_range, sp, modes, arch)
 
+    # pointing.txt (Phase 1A first words, alone or with a helper)
+    pointing_txt = read_optional('pointing.txt', lang)
+    if pointing_txt:
+        # Lines that start with // say how it is written.
+        for h, _ in blocks(re.sub(r'(?m)^//.*\n', '', pointing_txt)):
+            expected_meta_keys.add(f'point:{h[0]}')
+            m = meta_entries.get(f'point:{h[0]}')
+            add('pointing', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
+
+    # commands.txt (Phase 1A commands done alone). Lines that start with // say how it is written.
+    commands_txt = read_optional('commands.txt', lang)
+    if commands_txt:
+        commands_txt = ''.join(l for l in commands_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(commands_txt):
+            expected_meta_keys.add(f'do:{h[0]}')
+            m = meta_entries.get(f'do:{h[0]}')
+            add('commands', 1, m['register'] if m else range(0, 5), '1A', ['solo_input'], 'tpr_listen_do')
+
+    # places.txt (Phase 1A boards to put things on, alone or with a helper)
+    places_txt = read_optional('places.txt', lang)
+    if places_txt:
+        places_txt = ''.join(l for l in places_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(places_txt):
+            expected_meta_keys.add(f'put:{h[0]}')
+            m = meta_entries.get(f'put:{h[0]}')
+            add('places', 1, m['register'] if m else range(0, 5), '1A', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
+
+    # maps.txt (Phase 1B maps to find the way on, alone or with a guide)
+    maps_txt = read_optional('maps.txt', lang)
+    if maps_txt:
+        # The lines above the first map are what is said on every map.
+        maps_txt = ''.join(l for l in maps_txt.splitlines(True) if not l.startswith('//'))
+        for h, _ in blocks(maps_txt[maps_txt.index('# '):]):
+            expected_meta_keys.add(f'way:{h[0]}')
+            m = meta_entries.get(f'way:{h[0]}')
+            add('maps', 1, m['register'] if m else range(0, 5), '1B', ['solo_input', 'nurturer_1phone'], 'dirty_dozen')
+
     # structured_input.txt (Phase 1B-2A Listen and point sets)
     si_txt = read_optional('structured_input.txt', lang)
     if si_txt:
@@ -1312,6 +1370,14 @@ def audit(lang='ur'):
             )
             arch = (m['archetype'] or default_arch) if m else default_arch
             add('interviews', ph, reg_range, sp, modes, arch)
+
+    # role_plays.txt (situations for two people, each card saying what one of them wants)
+    roles_txt = read_optional('role_plays.txt', lang)
+    if roles_txt:
+        for h, _body in blocks(re.sub(r'(?m)^//.*\n', '', roles_txt)):
+            expected_meta_keys.add(f'role:{h[0]}')
+            m = meta_entries.get(f'role:{h[0]}')
+            add('role_plays', m['phase'] if m else int(h[1]), m['register'] if m else range(0, 5), (m and m['subphase']) or '2C', (m and m['modes']) or ['nurturer_1phone'], 'role_plays_3a')
 
     # tales.txt
     tales_txt = read_optional('tales.txt', lang)
@@ -1434,6 +1500,7 @@ def audit(lang='ur'):
                 sp = (m['subphase'] or phase_to_subphase('show', ph)) if m else phase_to_subphase('show', ph)
                 modes = (m['modes'] or ['solo_input', 'world_bridge']) if m else ['solo_input', 'world_bridge']
                 default_arch = {
+                    3: 'walk_of_life_tours_4',
                     4: 'walk_of_life_tours_4',
                     5: 'cultural_talk_and_reading_5',
                     6: 'phase6_sprints_media_lifestyle',
@@ -1499,7 +1566,7 @@ def audit(lang='ur'):
     has_together = (lang == 'ur')
     together = parse_together(lang) if has_together else {
         'things': [], 'commands': [], 'scenes': [], 'hellos': [], 'rescue_count': 0,
-        'strips': [], 'tales_books': [], 'tales_covers': [],
+        'strips': [], 'tales_books': [], 'tales_covers': [], 'tales_own': [],
         'missing_strip_files': [], 'zero_strip_files': [], 'orphan_strip_files': [],
     }
     if has_together:
@@ -1528,7 +1595,7 @@ def audit(lang='ur'):
             by_mode['nurturer_1phone']['strips'] += 1
             by_subphase_mode['2A']['nurturer_1phone'] += 1
             arch_counts['pragmatic_strips'] += 1
-        for _ in together['tales_books'] + together['tales_covers']:
+        for _ in together['tales_own'] + together['tales_books'] + together['tales_covers']:
             by_subphase['2A']['together_tales'] += 1
             by_mode['nurturer_1phone']['together_tales'] += 1
             by_subphase_mode['2A']['nurturer_1phone'] += 1
@@ -1612,6 +1679,16 @@ def audit(lang='ur'):
         p1_scan_files['phonemes.txt'] = phonemes_txt
     if si_txt is not None:
         p1_scan_files['structured_input.txt'] = si_txt
+    if pointing_txt is not None:
+        p1_scan_files['pointing.txt'] = pointing_txt
+    if roles_txt is not None:
+        p1_scan_files['role_plays.txt'] = roles_txt
+    if commands_txt:
+        p1_scan_files['commands.txt'] = commands_txt
+    if places_txt:
+        p1_scan_files['places.txt'] = places_txt
+    if maps_txt:
+        p1_scan_files['maps.txt'] = maps_txt
     if interviews_txt is not None:
         p1_scan_files['interviews.txt'] = interviews_txt
 
@@ -1716,7 +1793,7 @@ def _parse_register_arg(reg_str, kind, deck):
         rr = phrase_register(deck)
         return f'{rr.start}..{rr.stop - 1}'
     if kind == 'real':
-        rr = real_register(deck if deck in ('form', 'talk', 'say') else 'form')
+        rr = real_register(deck if deck in ('form', 'talk', 'act', 'say') else 'form')
         return f'{rr.start}..{rr.stop - 1}'
     return '0..4'
 
@@ -1857,7 +1934,7 @@ def fit_candidate(
         if phase in (2, 3) and p90_r > 4000:
             warnings.append(f'Diglossia/register alert: p90 rank is {p90_r} (>4000) for a Phase {phase} dialogue.')
     elif kind == 'real':
-        rk = deck if deck in ('form', 'talk', 'say') else 'form'
+        rk = deck if deck in ('form', 'talk', 'act', 'say') else 'form'
         phase = real_phase(rk, '')
         subphase = phase_to_subphase('real', phase, rk)
         archetype = 'cultural_talk_and_reading_5' if rk == 'say' else 'input_output_flooding_3a'

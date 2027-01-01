@@ -1,0 +1,346 @@
+// Small changes that let an ordinary week be lived in the language (docs/spec/phase-4.md, P4-13), the easiest first in each part of the week.
+// Each starts with its id, the part of the week, and where it suits: among, near or far from people who speak it.
+//   # home-meal | home | among near far
+// Then what to do, and something to say along the way, both as Urdu | Hindi | Roman | English. {he/she} is for a man or a woman speaking.
+// An id is never used again for another change, and none is taken away: somebody may be trying it.
+
+# home-meal | home | among near far
+= ہر روز ایک کھانا ایسا رکھیے جس میں سب بس یہی زبان بولیں۔ | हर रोज़ एक खाना ऐसा रखिए जिसमें सब बस यही भाषा बोलें। | har roz ek khaana aisa rakhiye jis mein sab bas yahi zabaan bolen. | Choose one meal a day at which everyone speaks only the language.
+= کھانا تیار ہے، سب آ جائیے۔ | खाना तैयार है, सब आ जाइए। | khaana taiyaar hai, sab aa jaaiye. | Food's ready, come along everyone.
+
+# home-aloud | home | among near far
+= کھانا پکاتے یا صفائی کرتے ہوئے، جو کر رہے ہوں اسے بول کر بتائیے۔ | खाना पकाते या सफ़ाई करते हुए, जो कर रहे हों उसे बोलकर बताइए। | khaana pakaate ya safaai karte hue, jo kar rahe hon use bol kar bataaiye. | While you cook or tidy up, say aloud what you're doing.
+= اب میں پیاز کاٹ {رہا/رہی} ہوں۔ | अब मैं प्याज़ काट {रहा/रही} हूँ। | ab main pyaaz kaat {raha/rahi} hoon. | Now I'm chopping the onions.
+
+# home-list | home | among near far
+= گھر کے سامان کی فہرست اسی زبان میں لکھ کر باورچی خانے میں لگائیے۔ | घर के सामान की सूची इसी भाषा में लिखकर रसोई में लगाइए। | ghar ke saamaan ki fehrist isi zabaan mein likh kar baawarchi khaane mein lagaaiye. | Keep the shopping list in the kitchen in the language.
+= دودھ ختم ہو گیا ہے، لکھ دیجیے۔ | दूध ख़त्म हो गया है, लिख दीजिए। | doodh khatm ho gaya hai, likh deejiye. | The milk has run out, please write it down.
+
+# home-door | home | among
+= جو لوگ روز گھر پر یا عمارت میں آتے ہیں، جیسے چوکیدار یا سبزی والے، ان سے دو منٹ بات کیجیے۔ | जो लोग रोज़ घर पर या इमारत में आते हैं, जैसे चौकीदार या सब्ज़ीवाले, उनसे दो मिनट बात कीजिए। | jo log roz ghar par ya imaarat mein aate hain, jaise chaukidaar ya sabzi waale, un se do minute baat keejiye. | Talk for two minutes with someone who comes to the house or the building every day, such as the guard or the vegetable seller.
+= آج آپ کا دن کیسا رہا؟ | आज आपका दिन कैसा रहा? | aaj aap ka din kaisa raha? | How was your day today?
+
+# home-guest | home | among near
+= ہفتے میں ایک بار کسی بولنے والے کو گھر بلائیے، اور جب تک وہ رہیں، یہی زبان بولیے۔ | हफ़्ते में एक बार किसी बोलनेवाले को घर बुलाइए, और जब तक वे रहें, यही भाषा बोलिए। | hafte mein ek baar kisi bolne waale ko ghar bulaaiye, aur jab tak vo rahen, yahi zabaan boliye. | Once a week, have a speaker round, and keep to the language until they leave.
+= آج ہم گھر میں بس آپ کی زبان بولیں گے۔ | आज हम घर में बस आपकी भाषा बोलेंगे। | aaj ham ghar mein bas aap ki zabaan bolenge. | Today we'll speak only your language in the house.
+
+# home-dishes | home | near far
+= برتن دھوتے وقت کسی بولنے والے کو فون کیجیے، ہر ہفتے اسی دن۔ | बर्तन धोते समय किसी बोलनेवाले को फ़ोन कीजिए, हर हफ़्ते उसी दिन। | bartan dhote waqt kisi bolne waale ko fon keejiye, har hafte usi din. | Ring a speaker while you wash the dishes, on the same day each week.
+= میں برتن دھو {رہا/رہی} ہوں۔ آپ کیا کر رہے ہیں؟ | मैं बर्तन धो {रहा/रही} हूँ। आप क्या कर रहे हैं? | main bartan dho {raha/rahi} hoon. aap kya kar rahe hain? | I'm washing the dishes. What are you doing?
+
+# work-lunch | work | among near
+= ہفتے میں ایک دن دوپہر کا کھانا ان کے ساتھ کھائیے جو یہ زبان بولتے ہیں۔ | हफ़्ते में एक दिन दोपहर का खाना उनके साथ खाइए जो यह भाषा बोलते हैं। | hafte mein ek din dopahar ka khaana un ke saath khaaiye jo yeh zabaan bolte hain. | Once a week, have lunch with the people who speak it.
+= میرے لیے زبان مت بدلیے، میں سمجھ {لوں گا/لوں گی}۔ | मेरे लिए भाषा मत बदलिए, मैं समझ {लूँगा/लूँगी}। | mere liye zabaan mat badaliye, main samajh {loonga/loongi}. | Don't change language for me, I'll follow.
+
+# work-first | work | among near
+= کام پر کسی ایک شخص کے ساتھ ہر بات چیت کے پہلے پانچ منٹ اسی زبان میں رکھیے۔ | काम पर किसी एक व्यक्ति के साथ हर बातचीत के पहले पाँच मिनट इसी भाषा में रखिए। | kaam par kisi ek shakhs ke saath har baatcheet ke pehle paanch minute isi zabaan mein rakhiye. | With one person at work, keep the first five minutes of every talk in the language.
+= کام سے پہلے یہ بتائیے، چھٹی کیسی رہی؟ | काम से पहले यह बताइए, छुट्टी कैसी रही? | kaam se pehle yeh bataaiye, chhutti kaisi rahi? | Before we start work, tell me, how was your day off?
+
+# work-todo | work | among near far
+= دن بھر کے کاموں کی فہرست اسی زبان میں لکھیے۔ | दिन भर के कामों की सूची इसी भाषा में लिखिए। | din bhar ke kaamon ki fehrist isi zabaan mein likhiye. | Write your list of things to do for the day in the language.
+= آج مجھے تین کام کرنے ہیں۔ | आज मुझे तीन काम करने हैं। | aaj mujhe teen kaam karne hain. | I have three things to do today.
+
+# work-term | work | among near far
+= ہر روز کسی بولنے والے سے اپنے کام کا ایک لفظ پوچھیے، سامنے یا پیغام میں۔ | हर रोज़ किसी बोलनेवाले से अपने काम का एक शब्द पूछिए, सामने या मैसेज में। | har roz kisi bolne waale se apne kaam ka ek lafz poochhiye, saamne ya paighaam mein. | Each day, ask a speaker for one word from your work, in person or in a message.
+= آپ اپنے کام میں اسے کیا کہتے ہیں؟ | आप अपने काम में इसे क्या कहते हैं? | aap apne kaam mein ise kya kehte hain? | What do you call this in your work?
+
+# work-sitin | work | among
+= کسی ایسی میٹنگ یا کلاس میں بیٹھیے جو اسی زبان میں ہو، چاہے بس سننے کے لیے۔ | किसी ऐसी मीटिंग या क्लास में बैठिए जो इसी भाषा में हो, चाहे बस सुनने के लिए। | kisi aisi meeting ya class mein baithiye jo isi zabaan mein ho, chaahe bas sunne ke liye. | Sit in on a meeting or a class held in the language, even if only to listen.
+= کیا میں بس سننے کے لیے بیٹھ {سکتا/سکتی} ہوں؟ | क्या मैं बस सुनने के लिए बैठ {सकता/सकती} हूँ? | kya main bas sunne ke liye baith {sakta/sakti} hoon? | May I sit in, just to listen?
+
+# work-break | work | near far
+= کام کے بیچ کا ایک وقفہ اس زبان کی کوئی ریکارڈنگ سننے کے لیے رکھیے۔ | काम के बीच का एक ब्रेक इस भाषा की कोई रिकॉर्डिंग सुनने के लिए रखिए। | kaam ke beech ka ek waqfa is zabaan ki koi recording sunne ke liye rakhiye. | Keep one break in the working day for hearing a recording in the language.
+= چلیے، پانچ منٹ آرام کرتے ہیں۔ | चलिए, पाँच मिनट आराम करते हैं। | chaliye, paanch minute aaraam karte hain. | Come on, let's rest for five minutes.
+
+# work-field | work | among near far
+= اپنے کام یا پڑھائی کے بارے میں اسی زبان میں کوئی چھوٹی سی چیز پڑھیے یا سنیے۔ | अपने काम या पढ़ाई के बारे में इसी भाषा में कोई छोटी सी चीज़ पढ़िए या सुनिए। | apne kaam ya parhaai ke baare mein isi zabaan mein koi chhoti si cheez parhiye ya suniye. | Read or hear something short in the language about your own work or studies.
+= میں اسی کے بارے میں پڑھ {رہا/رہی} ہوں۔ | मैं इसी के बारे में पढ़ {रहा/रही} हूँ। | main isi ke baare mein parh {raha/rahi} hoon. | I'm reading about just this.
+
+# free-sport | free | among near
+= جو کھیل آپ پہلے سے کھیلتے ہیں، اسے اب ان کے ساتھ کھیلیے جو یہ زبان بولتے ہیں۔ | जो खेल आप पहले से खेलते हैं, उसे अब उनके साथ खेलिए जो यह भाषा बोलते हैं। | jo khel aap pehle se khelte hain, use ab un ke saath kheliye jo yeh zabaan bolte hain. | Take a game or a sport you already play, and play it with people who speak the language.
+= کیا آپ کو ایک اور کھلاڑی چاہیے؟ | क्या आपको एक और खिलाड़ी चाहिए? | kya aap ko ek aur khilaari chaahiye? | Do you need one more player?
+
+# free-recipe | free | among near far
+= ہفتے میں ایک بار اسی زبان کی کوئی ترکیب پڑھ کر یا دیکھ کر کھانا بنائیے۔ | हफ़्ते में एक बार इसी भाषा की कोई रेसिपी पढ़कर या देखकर खाना बनाइए। | hafte mein ek baar isi zabaan ki koi tarkeeb parh kar ya dekh kar khaana banaaiye. | Once a week, cook from a recipe or a video in the language.
+= اس میں کتنا نمک ڈالنا ہے؟ | इसमें कितना नमक डालना है? | is mein kitna namak daalna hai? | How much salt goes in this?
+
+# free-lesson | free | among near
+= جو کام آپ ہمیشہ سے سیکھنا چاہتے تھے، جیسے گانا یا سلائی، اسے اسی زبان کے استاد سے سیکھیے۔ | जो काम आप हमेशा से सीखना चाहते थे, जैसे गाना या सिलाई, उसे इसी भाषा के उस्ताद से सीखिए। | jo kaam aap hamesha se seekhna chaahte the, jaise gaana ya silaai, use isi zabaan ke ustaad se seekhiye. | Learn something you've always wanted to, such as singing or sewing, from someone who teaches it in the language.
+= میں شروع سے سیکھنا {چاہتا/چاہتی} ہوں۔ | मैं शुरू से सीखना {चाहता/चाहती} हूँ। | main shuru se seekhna {chaahta/chaahti} hoon. | I want to learn from the beginning.
+
+# free-errand | free | among near
+= جو کام آپ اکیلے کرتے ہیں، جیسے بازار جانا، اس میں کسی بولنے والے کو ساتھ لے لیجیے۔ | जो काम आप अकेले करते हैं, जैसे बाज़ार जाना, उसमें किसी बोलनेवाले को साथ ले लीजिए। | jo kaam aap akele karte hain, jaise baazaar jaana, us mein kisi bolne waale ko saath le leejiye. | Take a speaker along on something you usually do alone, such as going to the market.
+= میں بازار جا {رہا/رہی} ہوں، آپ بھی چلیں گے؟ | मैं बाज़ार जा {रहा/रही} हूँ, आप भी चलेंगे? | main baazaar ja {raha/rahi} hoon, aap bhi chalenge? | I'm going to the market, will you come too?
+
+# free-hobby | free | among near far
+= اپنے شوق کے بارے میں اس زبان میں ڈھونڈیے: کوئی ویڈیو، کوئی صفحہ یا کوئی گروپ۔ | अपने शौक़ के बारे में इस भाषा में ढूँढिए: कोई वीडियो, कोई पेज या कोई ग्रुप। | apne shauq ke baare mein is zabaan mein dhoondhiye: koi video, koi page ya koi group. | Look for your hobby in the language: a video, a page or a group.
+= یہ کیسے بنتا ہے؟ | यह कैसे बनता है? | yeh kaise banta hai? | How is this made?
+
+# free-walk | free | among near far
+= ٹہلتے وقت اس زبان کی کوئی ریکارڈنگ سنیے، اور پھر جو سمجھ میں آیا وہ خود کو سنائیے۔ | टहलते समय इस भाषा की कोई रिकॉर्डिंग सुनिए, और फिर जो समझ में आया वह ख़ुद को सुनाइए। | tahalte waqt is zabaan ki koi recording suniye, aur phir jo samajh mein aaya vo khud ko sunaaiye. | Hear a recording in the language on a walk, then tell yourself what you understood.
+= انھوں نے کہا کہ وہ گاؤں میں رہتے تھے۔ | उन्होंने कहा कि वे गाँव में रहते थे। | unhon ne kaha ke vo gaaon mein rehte the. | They said they used to live in a village.
+
+# friends-one | friends | among near
+= کوئی ایک دوست چنیے جس کے ساتھ آپ بس یہی زبان بولیں گے، اور انھیں بتا دیجیے۔ | कोई एक दोस्त चुनिए जिसके साथ आप बस यही भाषा बोलेंगे, और उन्हें बता दीजिए। | koi ek dost chuniye jis ke saath aap bas yahi zabaan bolenge, aur unhen bata deejiye. | Choose one friend with whom you'll speak only the language, and tell them so.
+= آج سے ہم بس آپ کی زبان میں بات کریں گے۔ | आज से हम बस आपकी भाषा में बात करेंगे। | aaj se ham bas aap ki zabaan mein baat karenge. | From today we'll talk only in your language.
+
+# friends-text | friends | among near far
+= کسی ایک دوست کو اب سے اسی زبان میں لکھیے، چاہے ایک ہی جملہ ہو۔ | किसी एक दोस्त को अब से इसी भाषा में लिखिए, चाहे एक ही वाक्य हो। | kisi ek dost ko ab se isi zabaan mein likhiye, chaahe ek hi jumla ho. | From now on, write to one friend in the language, even if it's a single sentence.
+= آج آپ کی یاد آئی۔ کیا حال ہے؟ | आज आपकी याद आई। क्या हाल है? | aaj aap ki yaad aai. kya haal hai? | I thought of you today. How are things?
+
+# friends-along | friends | among near
+= اپنے ملک کے دوستوں کے ساتھ باہر جائیں تو کسی بولنے والے کو بھی بلائیے۔ | अपने देश के दोस्तों के साथ बाहर जाएँ तो किसी बोलनेवाले को भी बुलाइए। | apne mulk ke doston ke saath baahar jaaen to kisi bolne waale ko bhi bulaaiye. | When you go out with friends from your own country, ask a speaker along.
+= ہم سب کھانے جا رہے ہیں، آپ بھی آئیے۔ | हम सब खाने जा रहे हैं, आप भी आइए। | ham sab khaane ja rahe hain, aap bhi aaiye. | We're all going out to eat, do come too.
+
+# friends-yes | friends | among near
+= کوئی بلائے تو ہاں کہیے، اور دن ان کے حساب سے گزاریے، اپنے حساب سے نہیں۔ | कोई बुलाए तो हाँ कहिए, और दिन उनके हिसाब से गुज़ारिए, अपने हिसाब से नहीं। | koi bulaae to haan kahiye, aur din un ke hisaab se guzaariye, apne hisaab se nahin. | Say yes when somebody invites you, and spend the day their way rather than yours.
+= ضرور، میں {آؤں گا/آؤں گی}۔ کیا کچھ لے کر آؤں؟ | ज़रूर, मैं {आऊँगा/आऊँगी}। क्या कुछ लेकर आऊँ? | zaroor, main {aaoonga/aaoongi}. kya kuchh le kar aaoon? | Of course I'll come. Shall I bring something?
+
+# friends-voice | friends | near far
+= کسی بولنے والے کے ساتھ ہر روز ایک صوتی پیغام کا لین دین کیجیے: کیا دیکھا، کیا کھایا۔ | किसी बोलनेवाले के साथ हर रोज़ एक वॉइस मैसेज का लेन-देन कीजिए: क्या देखा, क्या खाया। | kisi bolne waale ke saath har roz ek voice message ka len den keejiye: kya dekha, kya khaaya. | Swap one voice message a day with a speaker: what you saw, what you ate.
+= آج میں نے ایک نئی چیز کھائی۔ | आज मैंने एक नई चीज़ खाई। | aaj main ne ek nai cheez khaai. | Today I ate something new.
+
+# friends-learner | friends | among near far
+= کسی اور سیکھنے والے کے ساتھ ہر ہفتے آدھا گھنٹہ بس یہی زبان بولیے۔ | किसी और सीखनेवाले के साथ हर हफ़्ते आधा घंटा बस यही भाषा बोलिए। | kisi aur seekhne waale ke saath har hafte aadha ghanta bas yahi zabaan boliye. | Speak only the language for half an hour a week with another learner.
+= غلطی ہو جائے تو کوئی بات نہیں۔ | ग़लती हो जाए तो कोई बात नहीं। | ghalti ho jaae to koi baat nahin. | It doesn't matter if we make mistakes.
+
+# friends-ask | friends | among near far
+= جن سے پچھلی بار بات ہوئی تھی، انھیں فون کیجیے اور ان کی بتائی ہوئی کسی بات کا حال پوچھیے۔ | जिनसे पिछली बार बात हुई थी, उन्हें फ़ोन कीजिए और उनकी बताई हुई किसी बात का हाल पूछिए। | jin se pichhli baar baat hui thi, unhen fon keejiye aur un ki bataai hui kisi baat ka haal poochhiye. | Ring the person you last talked to, and ask how something they told you about has turned out.
+= آپ نے پچھلی بار جو بتایا تھا، اس کا کیا ہوا؟ | आपने पिछली बार जो बताया था, उसका क्या हुआ? | aap ne pichhli baar jo bataaya tha, us ka kya hua? | What happened about what you told me last time?
+
+# faith-gather | faith | among near
+= اگر آپ عبادت کے لیے جاتے ہیں تو مہینے میں ایک بار وہاں جائیے جہاں سب کچھ اسی زبان میں ہو۔ | अगर आप पूजा या प्रार्थना के लिए जाते हैं तो महीने में एक बार वहाँ जाइए जहाँ सब कुछ इसी भाषा में हो। | agar aap ibaadat ke liye jaate hain to maheene mein ek baar vahaan jaaiye jahaan sab kuchh isi zabaan mein ho. | If you go to worship, go once a month where it's all in the language.
+= یہاں لوگ کس وقت آتے ہیں؟ | यहाँ लोग किस समय आते हैं? | yahaan log kis waqt aate hain? | What time do people come here?
+
+# faith-verse | faith | among near far
+= جو دعا یا گیت آپ کو پہلے سے یاد ہے، اسے اس زبان میں بھی یاد کیجیے۔ | जो दुआ या गीत आपको पहले से याद है, उसे इस भाषा में भी याद कीजिए। | jo dua ya geet aap ko pehle se yaad hai, use is zabaan mein bhi yaad keejiye. | Take a prayer or a hymn you know by heart, and learn it in the language too.
+= یہ دعا آپ کی زبان میں کیسے پڑھتے ہیں؟ | यह दुआ आपकी भाषा में कैसे पढ़ते हैं? | yeh dua aap ki zabaan mein kaise parhte hain? | How do you say this prayer in your language?
+
+# faith-festival | faith | among near far
+= کسی سے پوچھیے کہ ان کے گھر میں کوئی تہوار کیسے منایا جاتا ہے۔ | किसी से पूछिए कि उनके घर में कोई त्योहार कैसे मनाया जाता है। | kisi se poochhiye ke un ke ghar mein koi tyohaar kaise manaaya jaata hai. | Ask somebody how a festival is kept in their home.
+= آپ کے گھر میں یہ دن کیسے مناتے ہیں؟ | आपके घर में यह दिन कैसे मनाते हैं? | aap ke ghar mein yeh din kaise manaate hain? | How do you celebrate this day in your home?
+
+# faith-song | faith | among near far
+= ہر ہفتے ایک قوالی، بھجن یا کوئی اور مذہبی گیت سنیے اور اس کا مطلب معلوم کیجیے۔ | हर हफ़्ते एक क़व्वाली, भजन या कोई और धार्मिक गीत सुनिए और उसका मतलब मालूम कीजिए। | har hafte ek qawwali, bhajan ya koi aur mazhabi geet suniye aur us ka matlab maaloom keejiye. | Each week, hear a qawwali, a bhajan or another song of faith, and find out what it says.
+= اس گیت کا مطلب کیا ہے؟ | इस गीत का मतलब क्या है? | is geet ka matlab kya hai? | What does this song mean?
+
+# faith-serve | faith | among near
+= کسی عبادت گاہ میں جہاں سب مل کر کھانا بناتے یا صفائی کرتے ہوں، ہاتھ بٹائیے۔ | किसी मंदिर, गुरुद्वारे या दरगाह में जहाँ सब मिलकर खाना बनाते या सफ़ाई करते हों, हाथ बँटाइए। | kisi ibaadatgaah mein jahaan sab mil kar khaana banaate ya safaai karte hon, haath bataaiye. | Help out at a place of worship where people cook or clean together.
+= میرے لیے کیا کام ہے؟ | मेरे लिए क्या काम है? | mere liye kya kaam hai? | What is there for me to do?
+
+# faith-hope | faith | among near far
+= کسی بولنے والے دوست سے ہر ہفتے پوچھیے کہ انھیں کس بات سے ہمت ملی، اور اپنی بات بھی بتائیے۔ | किसी बोलनेवाले दोस्त से हर हफ़्ते पूछिए कि उन्हें किस बात से हिम्मत मिली, और अपनी बात भी बताइए। | kisi bolne waale dost se har hafte poochhiye ke unhen kis baat se himmat mili, aur apni baat bhi bataaiye. | Each week, ask a friend who speaks it what gave them strength, and tell them what gave you some.
+= اس ہفتے آپ کو کس بات سے ہمت ملی؟ | इस हफ़्ते आपको किस बात से हिम्मत मिली? | is hafte aap ko kis baat se himmat mili? | What gave you strength this week?
+
+# media-news | media | among near far
+= ہر روز کی خبریں سب سے پہلے اسی زبان میں سنیے، چاہے بس سرخیاں ہوں۔ | हर रोज़ की ख़बरें सबसे पहले इसी भाषा में सुनिए, चाहे बस सुर्ख़ियाँ हों। | har roz ki khabren sab se pehle isi zabaan mein suniye, chaahe bas surkhiyaan hon. | Hear the day's news in the language first, even if it's only the headlines.
+= آج کی سب سے بڑی خبر کیا ہے؟ | आज की सबसे बड़ी ख़बर क्या है? | aaj ki sab se bari khabar kya hai? | What's the biggest news today?
+
+# media-songs | media | among near far
+= کوئی ایک سفر یا کام چنیے جس میں آپ بس اسی زبان کے گانے سنیں گے۔ | कोई एक सफ़र या काम चुनिए जिसमें आप बस इसी भाषा के गाने सुनेंगे। | koi ek safar ya kaam chuniye jis mein aap bas isi zabaan ke gaane sunenge. | Choose one journey or chore during which you'll play only songs in the language.
+= یہ گانا کس نے گایا ہے؟ | यह गाना किसने गाया है? | yeh gaana kis ne gaaya hai? | Who sang this song?
+
+# media-series | media | among near far
+= اس زبان کا کوئی ایک ڈراما چنیے اور ہر شام اس کی ایک قسط دیکھیے۔ | इस भाषा का कोई एक सीरियल चुनिए और हर शाम उसकी एक कड़ी देखिए। | is zabaan ka koi ek drama chuniye aur har shaam us ki ek qist dekhiye. | Choose one series in the language, and watch an episode every evening.
+= آپ کے خیال میں آگے کیا ہوگا؟ | आपके ख़याल में आगे क्या होगा? | aap ke khayaal mein aage kya hoga? | What do you think will happen next?
+
+# media-subtitles | media | among near far
+= فلم کے پہلے دس منٹ سب ٹائٹل کے بغیر دیکھیے، یا سب ٹائٹل اسی زبان میں رکھیے۔ | फ़िल्म के पहले दस मिनट सबटाइटल के बिना देखिए, या सबटाइटल इसी भाषा में रखिए। | film ke pehle das minute subtitle ke baghair dekhiye, ya subtitle isi zabaan mein rakhiye. | Watch the first ten minutes of a film without subtitles, or with them in the language.
+= ایک منٹ، یہ بات پھر سے سنتے ہیں۔ | एक मिनट, यह बात फिर से सुनते हैं। | ek minute, yeh baat phir se sunte hain. | One moment, let's hear that again.
+
+# media-match | media | among near
+= میچ، فلم یا ڈراما وہاں دیکھیے جہاں دوسرے لوگ بھی ساتھ دیکھ رہے ہوں۔ | मैच, फ़िल्म या सीरियल वहाँ देखिए जहाँ दूसरे लोग भी साथ देख रहे हों। | match, film ya drama vahaan dekhiye jahaan doosre log bhi saath dekh rahe hon. | Watch a match, a film or a series where other people are watching too.
+= اب تک کیا ہوا؟ | अब तक क्या हुआ? | ab tak kya hua? | What's happened so far?
+
+# media-childhood | media | among near far
+= کسی سے پوچھیے کہ وہ بچپن میں کیا دیکھتے یا سنتے تھے، پھر وہی چیز ڈھونڈ کر دیکھیے۔ | किसी से पूछिए कि वे बचपन में क्या देखते या सुनते थे, फिर वही चीज़ ढूँढकर देखिए। | kisi se poochhiye ke vo bachpan mein kya dekhte ya sunte the, phir vahi cheez dhoondh kar dekhiye. | Ask someone what they watched or listened to as a child, then find it and try it yourself.
+= بچپن میں آپ کیا دیکھتے تھے؟ | बचपन में आप क्या देखते थे? | bachpan mein aap kya dekhte the? | What did you watch as a child?
+
+// ---- Making room (docs/spec/phase-6.md, P6-06): changes that take a whole hour, or that several people agree on.
+// They have a fourth cell for whose week it is: one, family or team. The second cell may also be "study" here.
+// Between what to do and what to say comes a third line, the first step towards it.
+
+# one-evening | home | among near far | one
+= ہفتے کی ایک شام پوری کی پوری اسی زبان کو دیجیے: کھانا پکانا، گانے، پیغام، پڑھنا، سب کچھ۔ | हफ़्ते की एक शाम पूरी की पूरी इसी भाषा को दीजिए: खाना पकाना, गाने, मैसेज, पढ़ना, सब कुछ। | hafte ki ek shaam poori ki poori isi zabaan ko deejiye: khaana pakaana, gaane, paighaam, parhna, sab kuchh. | Give one whole evening a week to the language: cooking, songs, messages, reading, everything.
+= ابھی دن طے کیجیے اور کیلنڈر میں لکھ لیجیے۔ | अभी दिन तय कीजिए और कैलेंडर में लिख लीजिए। | abhi din tay keejiye aur calendar mein likh leejiye. | Settle on the day now, and put it in your calendar.
+= آج شام میں کوئی اور کام نہیں {کروں گا/کروں گی}۔ | आज शाम मैं कोई और काम नहीं {करूँगा/करूँगी}। | aaj shaam main koi aur kaam nahin {karoonga/karoongi}. | I won't do anything else this evening.
+
+# one-share | home | among near | one
+= ایسے کسی شخص کے ساتھ رہیے جو گھر میں یہی زبان بولتا ہو: کمرہ کرائے پر لیجیے، یا دیجیے۔ | ऐसे किसी व्यक्ति के साथ रहिए जो घर में यही भाषा बोलता हो: कमरा किराए पर लीजिए, या दीजिए। | aise kisi shakhs ke saath rahiye jo ghar mein yahi zabaan bolta ho: kamra kiraae par leejiye, ya deejiye. | Live with someone who speaks it at home: rent a room from them, or let one to them.
+= جاننے والوں میں سے دو لوگوں کو بتائیے کہ آپ ڈھونڈ رہے ہیں۔ | जाननेवालों में से दो लोगों को बताइए कि आप ढूँढ रहे हैं। | jaanne waalon mein se do logon ko bataaiye ke aap dhoondh rahe hain. | Tell two people you know that you're looking.
+= کیا آپ کسی کو جانتے ہیں جسے کمرہ چاہیے؟ | क्या आप किसी को जानते हैं जिसे कमरा चाहिए? | kya aap kisi ko jaante hain jise kamra chaahiye? | Do you know anyone who needs a room?
+
+# one-phone | home | among near far | one
+= اپنے فون اور کمپیوٹر کی زبان بدل کر یہی کر دیجیے۔ | अपने फ़ोन और कंप्यूटर की भाषा बदलकर यही कर दीजिए। | apne fon aur computer ki zabaan badal kar yahi kar deejiye. | Switch your phone and your computer over to the language.
+= پہلے ایک دن کے لیے فون پر آزمائیے، اور یاد رکھیے کہ واپس کیسے بدلتے ہیں۔ | पहले एक दिन के लिए फ़ोन पर आज़माइए, और याद रखिए कि वापस कैसे बदलते हैं। | pehle ek din ke liye fon par aazmaaiye, aur yaad rakhiye ke vaapas kaise badalte hain. | Try it on your phone for a day first, and remember how to change it back.
+= میں نے اپنے فون کی زبان بدل دی ہے۔ | मैंने अपने फ़ोन की भाषा बदल दी है। | main ne apne fon ki zabaan badal di hai. | I've changed the language on my phone.
+
+# one-desk | work | among near | one
+= ہفتے میں ایک صبح وہاں بیٹھ کر کام کیجیے جہاں آس پاس یہی زبان بولی جاتی ہو۔ | हफ़्ते में एक सुबह वहाँ बैठकर काम कीजिए जहाँ आसपास यही भाषा बोली जाती हो। | hafte mein ek subah vahaan baith kar kaam keejiye jahaan aas paas yahi zabaan boli jaati ho. | One morning a week, take your work somewhere the people around you speak the language.
+= ایک جگہ ڈھونڈیے اور ایک بار جا کر دیکھیے۔ | एक जगह ढूँढिए और एक बार जाकर देखिए। | ek jagah dhoondhiye aur ek baar ja kar dekhiye. | Find one place, and go once to see what it's like.
+= کیا میں یہاں بیٹھ کر کام کر {سکتا/سکتی} ہوں؟ | क्या मैं यहाँ बैठकर काम कर {सकता/सकती} हूँ? | kya main yahaan baith kar kaam kar {sakta/sakti} hoon? | May I sit here and work?
+
+# one-trade | work | among near far | one
+= کسی ایسے شخص سے ہر ہفتے آدھا گھنٹہ بات کیجیے جو آپ ہی جیسا کام کرتا ہو، سامنے یا فون پر۔ | किसी ऐसे व्यक्ति से हर हफ़्ते आधा घंटा बात कीजिए जो आप ही जैसा काम करता हो, सामने या फ़ोन पर। | kisi aise shakhs se har hafte aadha ghanta baat keejiye jo aap hi jaisa kaam karta ho, saamne ya fon par. | Talk for half an hour every week with someone who does the same kind of work as you, in person or by phone.
+= تین باتیں لکھ لیجیے جو آپ ان کے کام کے بارے میں جاننا چاہتے ہیں۔ | तीन बातें लिख लीजिए जो आप उनके काम के बारे में जानना चाहते हैं। | teen baaten likh leejiye jo aap un ke kaam ke baare mein jaanna chaahte hain. | Write down three things you'd like to know about their work.
+= کیا اس ہفتے آپ کے پاس آدھا گھنٹہ ہوگا؟ | क्या इस हफ़्ते आपके पास आधा घंटा होगा? | kya is hafte aap ke paas aadha ghanta hoga? | Would you have half an hour this week?
+
+# one-notes | work | among near far | one
+= ہر دن کے کام کے آخری دس منٹ میں، اسی زبان میں لکھیے کہ کیا ہوا اور کل کیا کرنا ہے۔ | हर दिन के काम के आख़िरी दस मिनट में, इसी भाषा में लिखिए कि क्या हुआ और कल क्या करना है। | har din ke kaam ke aakhiri das minute mein, isi zabaan mein likhiye ke kya hua aur kal kya karna hai. | In the last ten minutes of each working day, write in the language what got done and what comes tomorrow.
+= آج تین لائنوں سے شروع کیجیے۔ | आज तीन लाइनों से शुरू कीजिए। | aaj teen laainon se shuru keejiye. | Begin today, with three lines.
+= باقی کام کل کے لیے چھوڑتے ہیں۔ | बाक़ी काम कल के लिए छोड़ते हैं। | baaqi kaam kal ke liye chhorte hain. | Let's leave the rest of the work for tomorrow.
+
+# one-course | study | among near | one
+= کوئی ایسا کورس کیجیے جو بولنے والوں کے لیے ہو، نہ کہ زبان سیکھنے والوں کے لیے: فوٹوگرافی، سلائی، ابتدائی طبی امداد۔ | कोई ऐसा कोर्स कीजिए जो बोलनेवालों के लिए हो, न कि भाषा सीखनेवालों के लिए: फ़ोटोग्राफ़ी, सिलाई, प्राथमिक चिकित्सा। | koi aisa course keejiye jo bolne waalon ke liye ho, na ke zabaan seekhne waalon ke liye: photography, silaai, ibtidaai tibbi imdaad. | Take a course meant for speakers and not for language learners: photography, sewing, first aid.
+= پوچھیے کہ کیا آپ پہلے ایک کلاس میں بیٹھ کر دیکھ سکتے ہیں۔ | पूछिए कि क्या आप पहले एक क्लास में बैठकर देख सकते हैं। | poochhiye ke kya aap pehle ek class mein baith kar dekh sakte hain. | Ask whether you can sit in on one class first.
+= کیا اس کورس میں ابھی جگہ ہے؟ | क्या इस कोर्स में अभी जगह है? | kya is course mein abhi jagah hai? | Is there still a place on this course?
+
+# one-lectures | study | among near far | one
+= انٹرنیٹ پر کسی ایسے مضمون کے سبق ڈھونڈیے جو آپ کو پسند ہو، اور ہفتے میں دو سبق دیکھیے۔ | इंटरनेट पर किसी ऐसे विषय के पाठ ढूँढिए जो आपको पसंद हो, और हफ़्ते में दो पाठ देखिए। | internet par kisi aise mazmoon ke sabaq dhoondhiye jo aap ko pasand ho, aur hafte mein do sabaq dekhiye. | Find lessons online, in the language, on a subject you like, and watch two a week.
+= تین لوگوں کے سبق کے پہلے پانچ منٹ دیکھیے، پھر ایک چن لیجیے۔ | तीन लोगों के पाठ के पहले पाँच मिनट देखिए, फिर एक चुन लीजिए। | teen logon ke sabaq ke pehle paanch minute dekhiye, phir ek chun leejiye. | Watch the first five minutes of three people's lessons, then pick one.
+= یہ حصہ مجھے پھر سے دیکھنا ہے۔ | यह हिस्सा मुझे फिर से देखना है। | yeh hissa mujhe phir se dekhna hai. | I need to watch this part again.
+
+# one-read | study | among near far | one
+= کسی بولنے والے کے ساتھ ہر ہفتے ایک ہی چیز پڑھیے، الگ الگ، اور پھر اس پر بات کیجیے۔ | किसी बोलनेवाले के साथ हर हफ़्ते एक ही चीज़ पढ़िए, अलग-अलग, और फिर उस पर बात कीजिए। | kisi bolne waale ke saath har hafte ek hi cheez parhiye, alag alag, aur phir us par baat keejiye. | Each week, read the same thing as someone who speaks the language, each on your own, and then talk about it.
+= ان سے کہیے کہ پہلی بار وہ کوئی چھوٹی سی چیز چنیں۔ | उनसे कहिए कि पहली बार वे कोई छोटी सी चीज़ चुनें। | un se kahiye ke pehli baar vo koi chhoti si cheez chunen. | Ask them to choose something short for the first time.
+= آپ کہاں تک پہنچے؟ | आप कहाँ तक पहुँचे? | aap kahaan tak pahunche? | How far have you got?
+
+# one-halfday | friends | among near | one
+= ہفتے کا آدھا دن خالی رکھیے، بس لوگوں سے ملنے کے لیے، کسی اور کام کے بغیر۔ | हफ़्ते का आधा दिन ख़ाली रखिए, बस लोगों से मिलने के लिए, किसी और काम के बिना। | hafte ka aadha din khaali rakhiye, bas logon se milne ke liye, kisi aur kaam ke baghair. | Keep half a day a week free for seeing people, and for nothing else.
+= اس ہفتے کے لیے ایک شخص سوچیے اور انھیں ابھی پیغام بھیجیے۔ | इस हफ़्ते के लिए एक व्यक्ति सोचिए और उन्हें अभी मैसेज भेजिए। | is hafte ke liye ek shakhs sochiye aur unhen abhi paighaam bhejiye. | Think of one person for this week, and send them a message now.
+= ہفتے کو میں خالی ہوں۔ کیا میں آپ کے ہاں آ جاؤں؟ | शनिवार को मैं ख़ाली हूँ। क्या मैं आपके यहाँ आ जाऊँ? | hafte ko main khaali hoon. kya main aap ke haan aa jaaoon? | I'm free on Saturday. Shall I come over?
+
+# one-club | friends | among near far | one
+= کسی ایسے گروپ میں شامل ہوئیے جو ہر ہفتے ملتا ہو اور آپس میں یہی زبان بولتا ہو۔ قریب نہ ہو تو آن لائن ڈھونڈیے۔ | किसी ऐसे ग्रुप में शामिल होइए जो हर हफ़्ते मिलता हो और आपस में यही भाषा बोलता हो। पास में न हो तो ऑनलाइन ढूँढिए। | kisi aise group mein shaamil hoiye jo har hafte milta ho aur aapas mein yahi zabaan bolta ho. qareeb na ho to online dhoondhiye. | Join a group that meets every week and speaks the language among themselves. If there's none nearby, look online.
+= پہلی بار بس جائیے اور سنیے۔ بولنا ضروری نہیں۔ | पहली बार बस जाइए और सुनिए। बोलना ज़रूरी नहीं। | pehli baar bas jaaiye aur suniye. bolna zaroori nahin. | The first time, just go and listen. You don't have to speak.
+= میں یہاں پہلی بار {آیا/آئی} ہوں۔ | मैं यहाँ पहली बार {आया/आई} हूँ। | main yahaan pehli baar {aaya/aai} hoon. | It's my first time here.
+
+# one-stay | friends | among near far | one
+= سال میں ایک دو بار کچھ دن وہاں رہیے جہاں سب یہی زبان بولتے ہوں، ہو سکے تو کسی گھرانے کے ساتھ۔ | साल में एक-दो बार कुछ दिन वहाँ रहिए जहाँ सब यही भाषा बोलते हों, हो सके तो किसी परिवार के साथ। | saal mein ek do baar kuchh din vahaan rahiye jahaan sab yahi zabaan bolte hon, ho sake to kisi gharaane ke saath. | Once or twice a year, spend a few days where everyone speaks the language, with a family if you can.
+= کسی دوست سے پوچھیے کہ ان کے رشتے دار کہاں رہتے ہیں اور وہاں کیا دیکھنے کو ہے۔ | किसी दोस्त से पूछिए कि उनके रिश्तेदार कहाँ रहते हैं और वहाँ क्या देखने को है। | kisi dost se poochhiye ke un ke rishtedaar kahaan rehte hain aur vahaan kya dekhne ko hai. | Ask a friend where their relatives live, and what there is to see there.
+= کیا وہاں ٹھہرنے کی کوئی جگہ ہے؟ | क्या वहाँ ठहरने की कोई जगह है? | kya vahaan theharne ki koi jagah hai? | Is there somewhere to stay there?
+
+# family-guest | home | among near | family
+= گھر میں ایک اصول بنائیے: جب کوئی بولنے والا ساتھ بیٹھا ہو، تو گھر والے آپس میں بھی یہی زبان بولیں۔ | घर में एक नियम बनाइए: जब कोई बोलनेवाला साथ बैठा हो, तो घरवाले आपस में भी यही भाषा बोलें। | ghar mein ek usool banaaiye: jab koi bolne waala saath baitha ho, to ghar waale aapas mein bhi yahi zabaan bolen. | Make it a rule at home: when someone who speaks the language is with you, the family uses it with each other too.
+= اگلے مہمان کے آنے سے پہلے سب سے اس پر بات کیجیے۔ | अगले मेहमान के आने से पहले सबसे इस पर बात कीजिए। | agle mehmaan ke aane se pehle sab se is par baat keejiye. | Talk it over with everyone before your next guest comes.
+= ایسے بولیے کہ ہمارے مہمان بھی سمجھیں۔ | ऐसे बोलिए कि हमारे मेहमान भी समझें। | aise boliye ke hamaare mehmaan bhi samjhen. | Say it so that our guests understand too.
+
+# family-kitchen | home | among near far | family
+= گھر کا ایک کمرہ چنیے، جیسے باورچی خانہ، جہاں سب بس یہی زبان بولیں۔ | घर का एक कमरा चुनिए, जैसे रसोई, जहाँ सब बस यही भाषा बोलें। | ghar ka ek kamra chuniye, jaise baawarchi khaana, jahaan sab bas yahi zabaan bolen. | Choose one room, such as the kitchen, in which everyone speaks only the language.
+= کمرہ بچوں کو چننے دیجیے، اور دروازے پر ایک کاغذ لگا دیجیے۔ | कमरा बच्चों को चुनने दीजिए, और दरवाज़े पर एक काग़ज़ लगा दीजिए। | kamra bachchon ko chunne deejiye, aur darvaaze par ek kaaghaz laga deejiye. | Let the children pick the room, and put a sign on the door.
+= یاد ہے نا، یہاں ہم کون سی زبان بولتے ہیں؟ | याद है न, यहाँ हम कौन सी भाषा बोलते हैं? | yaad hai na, yahaan ham kaun si zabaan bolte hain? | You remember which language we speak in here, don't you?
+
+# family-bedtime | home | among near far | family
+= بچوں کو سونے سے پہلے ہر رات اسی زبان میں ایک کہانی سنائیے، یا ساتھ مل کر سنیے۔ | बच्चों को सोने से पहले हर रात इसी भाषा में एक कहानी सुनाइए, या साथ मिलकर सुनिए। | bachchon ko sone se pehle har raat isi zabaan mein ek kahaani sunaaiye, ya saath mil kar suniye. | Every night before the children sleep, tell them a story in the language, or hear one together.
+= ایسی تصویروں والی کتاب سے شروع کیجیے جس کی کہانی وہ پہلے سے جانتے ہیں۔ | ऐसी तस्वीरोंवाली किताब से शुरू कीजिए जिसकी कहानी वे पहले से जानते हैं। | aisi tasveeron waali kitaab se shuru keejiye jis ki kahaani vo pehle se jaante hain. | Begin with a picture book whose story they already know.
+= آج کون سی کہانی سنیں گے؟ | आज कौन सी कहानी सुनेंगे? | aaj kaun si kahaani sunenge? | Which story shall we hear today?
+
+# family-day | work | among near far | family
+= ہفتے میں ایک بار ہر کوئی گھر والوں کو اپنے کام یا اسکول کی کوئی بات اسی زبان میں بتائے۔ | हफ़्ते में एक बार हर कोई घरवालों को अपने काम या स्कूल की कोई बात इसी भाषा में बताए। | hafte mein ek baar har koi ghar waalon ko apne kaam ya school ki koi baat isi zabaan mein bataae. | Once a week, have each of you tell the family something about work or school in the language.
+= پہلے آپ بولیے، بس تین جملے۔ | पहले आप बोलिए, बस तीन वाक्य। | pehle aap boliye, bas teen jumle. | Go first yourself, with just three sentences.
+= آج آپ نے کام پر کیا کیا؟ | आज आपने काम पर क्या किया? | aaj aap ne kaam par kya kiya? | What did you do at work today?
+
+# family-chores | work | among near far | family
+= ہر اتوار کو دس منٹ بیٹھ کر ہفتے بھر کے گھر کے کام اسی زبان میں بانٹیے۔ | हर इतवार को दस मिनट बैठकर हफ़्ते भर के घर के काम इसी भाषा में बाँटिए। | har itvaar ko das minute baith kar hafte bhar ke ghar ke kaam isi zabaan mein baantiye. | Every Sunday, sit down for ten minutes and share out the week's housework in the language.
+= سارے کام ایک کاغذ پر لکھیے، ہر ایک کے ساتھ ایک تصویر۔ | सारे काम एक काग़ज़ पर लिखिए, हर एक के साथ एक तस्वीर। | saare kaam ek kaaghaz par likhiye, har ek ke saath ek tasveer. | Write all the jobs on a sheet of paper, each with a picture.
+= اس ہفتے برتن کون دھوئے گا؟ | इस हफ़्ते बर्तन कौन धोएगा? | is hafte bartan kaun dhoega? | Who'll wash the dishes this week?
+
+# family-visit | work | among near | family
+= مہینے میں ایک بار سب مل کر کسی جاننے والے کا کام دیکھنے جائیے: دکان، کھیت، بیکری۔ | महीने में एक बार सब मिलकर किसी जाननेवाले का काम देखने जाइए: दुकान, खेत, बेकरी। | maheene mein ek baar sab mil kar kisi jaanne waale ka kaam dekhne jaaiye: dukaan, khet, bakery. | Once a month, go together to see someone you know at work: a shop, a farm, a bakery.
+= کسی ایک سے پوچھیے کہ کون سا وقت ان کے لیے آسان ہے۔ | किसी एक से पूछिए कि कौन सा समय उनके लिए आसान है। | kisi ek se poochhiye ke kaun sa waqt un ke liye aasaan hai. | Ask one of them what time would be easy for them.
+= کیا بچے آپ کا کام دیکھ سکتے ہیں؟ | क्या बच्चे आपका काम देख सकते हैं? | kya bachche aap ka kaam dekh sakte hain? | May the children watch you work?
+
+# family-learn | study | among near far | family
+= بڑے اور بچے ساتھ سیکھیے، ہفتے میں کئی بار، تھوڑی تھوڑی دیر۔ | बड़े और बच्चे साथ सीखिए, हफ़्ते में कई बार, थोड़ी-थोड़ी देर। | bare aur bachche saath seekhiye, hafte mein kai baar, thori thori der. | Learn together, grown-ups and children, a little at a time and several times a week.
+= کسی ایسے کھیل سے شروع کیجیے جس میں بس سن کر تصویر دکھانی ہو۔ سب سے چھوٹا بھی کھیل سکے گا۔ | किसी ऐसे खेल से शुरू कीजिए जिसमें बस सुनकर तस्वीर दिखानी हो। सबसे छोटा भी खेल सकेगा। | kisi aise khel se shuru keejiye jis mein bas sun kar tasveer dikhaani ho. sab se chhota bhi khel sakega. | Begin with a game in which you only listen and point at pictures. Even the youngest can play.
+= شاباش! اب آپ کی باری۔ | शाबाश! अब आपकी बारी। | shaabaash! ab aap ki baari. | Well done! Now it's your turn.
+
+# family-teacher | study | among near far | family
+= بچے جو بھی شوق سے سیکھنا چاہیں، جیسے ڈرائنگ یا طبلہ، اس کے لیے ایسا استاد ڈھونڈیے جو یہی زبان بولے، سامنے یا آن لائن۔ | बच्चे जो भी शौक़ से सीखना चाहें, जैसे ड्रॉइंग या तबला, उसके लिए ऐसा उस्ताद ढूँढिए जो यही भाषा बोले, सामने या ऑनलाइन। | bachche jo bhi shauq se seekhna chaahen, jaise drawing ya tabla, us ke liye aisa ustaad dhoondhiye jo yahi zabaan bole, saamne ya online. | Whatever your children would love to learn, such as drawing or the tabla, find a teacher who speaks the language, in person or online.
+= ہر بچے سے پوچھیے کہ اسے کیا سیکھنا ہے۔ | हर बच्चे से पूछिए कि उसे क्या सीखना है। | har bachche se poochhiye ke use kya seekhna hai. | Ask each child what they want to learn.
+= بچے ڈرائنگ سیکھنا چاہتے ہیں۔ | बच्चे ड्रॉइंग सीखना चाहते हैं। | bachche drawing seekhna chaahte hain. | The children want to learn drawing.
+
+# family-homework | study | among near | family
+= ہفتے میں ایک دن بچے پڑوس کے بچوں کے ساتھ بیٹھ کر اسکول کا کام کریں، اور پھر کھیلیں۔ | हफ़्ते में एक दिन बच्चे पड़ोस के बच्चों के साथ बैठकर स्कूल का काम करें, और फिर खेलें। | hafte mein ek din bachche paros ke bachchon ke saath baith kar school ka kaam karen, aur phir khelen. | One day a week, have the children do their homework with the neighbours' children, and then play.
+= پہلے ایک بچے کو بلائیے، اور ان کے ماں باپ کو بھی چائے پر۔ | पहले एक बच्चे को बुलाइए, और उनके माँ-बाप को भी चाय पर। | pehle ek bachche ko bulaaiye, aur un ke maan baap ko bhi chaai par. | Ask one child first, and their parents for tea as well.
+= پہلے اسکول کا کام، پھر کھیل۔ | पहले स्कूल का काम, फिर खेल। | pehle school ka kaam, phir khel. | Homework first, then play.
+
+# family-friends | friends | among near | family
+= کسی ایک گھرانے سے دوستی کیجیے اور باری باری ملیے: ایک بار ان کے گھر، ایک بار آپ کے۔ | किसी एक परिवार से दोस्ती कीजिए और बारी-बारी मिलिए: एक बार उनके घर, एक बार आपके। | kisi ek gharaane se dosti keejiye aur baari baari miliye: ek baar un ke ghar, ek baar aap ke. | Make friends with one family, and take turns: once at their home, once at yours.
+= بڑی دعوت نہیں، بس چائے پر بلائیے۔ | बड़ी दावत नहीं, बस चाय पर बुलाइए। | bari daavat nahin, bas chaai par bulaaiye. | Not a big dinner: just ask them for tea.
+= اتوار کو چائے پر آئیے، سب کو لے کر۔ | इतवार को चाय पर आइए, सबको लेकर। | itvaar ko chaai par aaiye, sab ko le kar. | Come for tea on Sunday, and bring everyone.
+
+# family-video | friends | among near far | family
+= ہر ہفتے اسی دن کسی گھرانے کو ویڈیو کال کیجیے، اور بچے ایک دوسرے کو کچھ دکھائیں۔ | हर हफ़्ते उसी दिन किसी परिवार को वीडियो कॉल कीजिए, और बच्चे एक-दूसरे को कुछ दिखाएँ। | har hafte usi din kisi gharaane ko video call keejiye, aur bachche ek doosre ko kuchh dikhaaen. | Have a video call with another family on the same day every week, and let the children show each other something.
+= پہلی کال بس پندرہ منٹ کی رکھیے۔ | पहली कॉल बस पंद्रह मिनट की रखिए। | pehli call bas pandrah minute ki rakhiye. | Keep the first call to just a quarter of an hour.
+= انھیں اپنی بنائی ہوئی تصویر دکھائیے۔ | उन्हें अपनी बनाई हुई तस्वीर दिखाइए। | unhen apni banaai hui tasveer dikhaaiye. | Show them the picture you made.
+
+# family-film | friends | among near far | family
+= ہفتے میں ایک رات سب مل کر اسی زبان کی فلم دیکھیے، اور کوئی دوست مل سکے تو اسے بھی بلائیے۔ | हफ़्ते में एक रात सब मिलकर इसी भाषा की फ़िल्म देखिए, और कोई दोस्त मिल सके तो उसे भी बुलाइए। | hafte mein ek raat sab mil kar isi zabaan ki film dekhiye, aur koi dost mil sake to use bhi bulaaiye. | One night a week, watch a film in the language together, and ask a friend along when you can.
+= پہلی فلم بچوں کی ہو، اور آدھی ہی دیکھیے۔ | पहली फ़िल्म बच्चों की हो, और आधी ही देखिए। | pehli film bachchon ki ho, aur aadhi hi dekhiye. | Make the first one a children's film, and watch only half.
+= آج فلم چننے کی باری کس کی ہے؟ | आज फ़िल्म चुनने की बारी किसकी है? | aaj film chunne ki baari kis ki hai? | Whose turn is it to choose the film today?
+
+# team-supper | home | among near far | team
+= ہفتے میں ایک بار ساتھ کام کرنے والے کسی ایک کے گھر کھانا کھائیں، اور دروازے کے اندر بس یہی زبان ہو۔ | हफ़्ते में एक बार साथ काम करनेवाले किसी एक के घर खाना खाएँ, और दरवाज़े के अंदर बस यही भाषा हो। | hafte mein ek baar saath kaam karne waale kisi ek ke ghar khaana khaaen, aur darvaaze ke andar bas yahi zabaan ho. | Once a week, eat together at the home of someone on the team, with only the language once you're through the door.
+= پہلی بار سب کو اپنے گھر بلائیے، اور کھانا سادہ رکھیے۔ | पहली बार सबको अपने घर बुलाइए, और खाना सादा रखिए। | pehli baar sab ko apne ghar bulaaiye, aur khaana saada rakhiye. | Have everyone at your place the first time, and keep the food simple.
+= جوتے باہر، اور انگریزی بھی باہر۔ | जूते बाहर, और अंग्रेज़ी भी बाहर। | joote baahar, aur angrezi bhi baahar. | Shoes outside, and English outside too.
+
+# team-cook | home | among near far | team
+= مہینے میں ایک بار ساتھ مل کر کھانا بنائیے: ایک شخص ترکیب پڑھے، باقی سن کر کریں۔ | महीने में एक बार साथ मिलकर खाना बनाइए: एक व्यक्ति रेसिपी पढ़े, बाक़ी सुनकर करें। | maheene mein ek baar saath mil kar khaana banaaiye: ek shakhs tarkeeb parhe, baaqi sun kar karen. | Once a month, cook together: one of you reads the recipe out, and the others listen and do it.
+= کوئی ایسی چیز چنیے جو سب نے پہلے بنائی ہو۔ | कोई ऐसी चीज़ चुनिए जो सबने पहले बनाई हो। | koi aisi cheez chuniye jo sab ne pehle banaai ho. | Choose something everyone has made before.
+= اب اس میں کیا ڈالنا ہے؟ | अब इसमें क्या डालना है? | ab is mein kya daalna hai? | What goes in now?
+
+# team-stay | home | among near | team
+= ہر کوئی ایک چھٹی کا دن کسی الگ گھرانے کے ساتھ گزارے، اور پھر باقیوں کو بتائے کہ کیا دیکھا۔ | हर कोई एक छुट्टी का दिन किसी अलग परिवार के साथ गुज़ारे, और फिर बाक़ियों को बताए कि क्या देखा। | har koi ek chhutti ka din kisi alag gharaane ke saath guzaare, aur phir baaqiyon ko bataae ke kya dekha. | Have each of you spend a day off with a different family, and then tell the others what it was like.
+= ساتھ کام کرنے والے کسی مقامی شخص سے پوچھیے کہ کسے مہمان اچھے لگیں گے۔ | साथ काम करनेवाले किसी स्थानीय व्यक्ति से पूछिए कि किसे मेहमान अच्छे लगेंगे। | saath kaam karne waale kisi maqaami shakhs se poochhiye ke kise mehmaan achchhe lagenge. | Ask a local colleague who would enjoy having a guest.
+= بتائیے، ان کے گھر دن کیسا گزرا؟ | बताइए, उनके घर दिन कैसा गुज़रा? | bataaiye, un ke ghar din kaisa guzra? | Tell us, how was the day at their home?
+
+# team-room | work | among near | team
+= مل کر طے کیجیے: کمرے میں ایک بھی شخص ایسا ہو جو آپ کی دوسری زبان نہ جانتا ہو، تو سب یہی زبان بولیں گے۔ | मिलकर तय कीजिए: कमरे में एक भी व्यक्ति ऐसा हो जो आपकी दूसरी भाषा न जानता हो, तो सब यही भाषा बोलेंगे। | mil kar tay keejiye: kamre mein ek bhi shakhs aisa ho jo aap ki doosri zabaan na jaanta ho, to sab yahi zabaan bolenge. | Agree on this: if even one person in the room doesn't know your other language, everybody speaks this one.
+= اگلی میٹنگ میں اس پر بات کیجیے، اور پہلے مقامی ساتھیوں کی رائے سنیے۔ | अगली मीटिंग में इस पर बात कीजिए, और पहले स्थानीय साथियों की राय सुनिए। | agli meeting mein is par baat keejiye, aur pehle maqaami saathiyon ki raae suniye. | Bring it up at the next meeting, and hear what your local colleagues think first.
+= یہ بات اس طرح کہیے کہ سب کی سمجھ میں آئے۔ | यह बात इस तरह कहिए कि सबकी समझ में आए। | yeh baat is tarah kahiye ke sab ki samajh mein aae. | Please say that in a way everyone can follow.
+
+# team-opening | work | among near far | team
+= ہر میٹنگ کے پہلے دس منٹ اسی زبان میں رکھیے، اور ہر مہینے پانچ منٹ بڑھائیے۔ | हर मीटिंग के पहले दस मिनट इसी भाषा में रखिए, और हर महीने पाँच मिनट बढ़ाइए। | har meeting ke pehle das minute isi zabaan mein rakhiye, aur har maheene paanch minute barhaaiye. | Hold the first ten minutes of every meeting in the language, and add five minutes each month.
+= پہلے سے بانٹ لیجیے کہ کون کیا بتائے گا، تاکہ سب تیاری کر سکیں۔ | पहले से बाँट लीजिए कि कौन क्या बताएगा, ताकि सब तैयारी कर सकें। | pehle se baant leejiye ke kaun kya bataaega, taake sab taiyaari kar saken. | Share out beforehand who'll talk about what, so that everyone can prepare.
+= آج کون شروع کرے گا؟ | आज कौन शुरू करेगा? | aaj kaun shuru karega? | Who'll begin today?
+
+# team-chat | work | among near far | team
+= سب کے لیے فون پر ایک ایسا گروپ بنائیے جس میں بس اسی زبان میں لکھا اور بولا جائے۔ | सबके लिए फ़ोन पर एक ऐसा ग्रुप बनाइए जिसमें बस इसी भाषा में लिखा और बोला जाए। | sab ke liye fon par ek aisa group banaaiye jis mein bas isi zabaan mein likha aur bola jaae. | Start a group chat for the team in which you write and speak only the language.
+= ہر کوئی ایک تصویر بھیجے اور اس کے نیچے ایک جملہ لکھے۔ | हर कोई एक तस्वीर भेजे और उसके नीचे एक वाक्य लिखे। | har koi ek tasveer bheje aur us ke neeche ek jumla likhe. | Have everyone send a photo with one sentence under it.
+= یہ آج صبح کی تصویر ہے۔ | यह आज सुबह की तस्वीर है। | yeh aaj subah ki tasveer hai. | This is a photo from this morning.
+
+# team-newcomer | work | among near far | team
+= کوئی نیا ساتھی ابھی نہ سمجھتا ہو تو سب کی زبان مت بدلیے۔ کوئی ایک ان کے پاس بیٹھ کر آہستہ سے بتاتا رہے۔ | कोई नया साथी अभी न समझता हो तो सबकी भाषा मत बदलिए। कोई एक उनके पास बैठकर धीरे से बताता रहे। | koi naya saathi abhi na samajhta ho to sab ki zabaan mat badaliye. koi ek un ke paas baith kar aahista se bataata rahe. | If someone new can't follow yet, don't change the language for everyone. Let one person sit beside them and explain quietly.
+= باری باندھ لیجیے، تاکہ یہ کام ہر بار ایک ہی شخص نہ کرے۔ | बारी बाँध लीजिए, ताकि यह काम हर बार एक ही व्यक्ति न करे। | baari baandh leejiye, taake yeh kaam har baar ek hi shakhs na kare. | Take turns, so that it isn't always the same person.
+= میں آپ کو ساتھ ساتھ {بتاتا رہوں گا/بتاتی رہوں گی}۔ | मैं आपको साथ-साथ {बताता रहूँगा/बताती रहूँगी}। | main aap ko saath saath {bataata rahoonga/bataati rahoongi}. | I'll explain it to you as we go along.
+
+# team-expert | study | among near far | team
+= مہینے میں ایک بار کسی بولنے والے سے کہیے کہ وہ آپ سب کو اپنے کام یا ہنر کی کوئی چیز سکھائیں، سامنے یا ویڈیو پر۔ | महीने में एक बार किसी बोलनेवाले से कहिए कि वे आप सबको अपने काम या हुनर की कोई चीज़ सिखाएँ, सामने या वीडियो पर। | maheene mein ek baar kisi bolne waale se kahiye ke vo aap sab ko apne kaam ya hunar ki koi cheez sikhaaen, saamne ya video par. | Once a month, ask a speaker to teach you all something from their work or their craft, in person or by video.
+= ان سے پوچھیے کہ انھیں کس چیز کے بارے میں بتانا اچھا لگتا ہے۔ | उनसे पूछिए कि उन्हें किस चीज़ के बारे में बताना अच्छा लगता है। | un se poochhiye ke unhen kis cheez ke baare mein bataana achchha lagta hai. | Ask them what they enjoy telling people about.
+= ہمیں بھی یہ کرنا سکھائیے۔ | हमें भी यह करना सिखाइए। | hamen bhi yeh karna sikhaaiye. | Teach us how to do this too.
+
+# team-hours | study | among near far | team
+= ہفتے میں دو بار کام کے وقت میں سے ایک گھنٹہ نکالیے اور سب ساتھ سیکھیے۔ | हफ़्ते में दो बार काम के समय में से एक घंटा निकालिए और सब साथ सीखिए। | hafte mein do baar kaam ke waqt mein se ek ghanta nikaaliye aur sab saath seekhiye. | Twice a week, take an hour out of working time and learn together.
+= دونوں گھنٹے ابھی سب کے کیلنڈر میں ڈال دیجیے، کسی اور میٹنگ کی طرح۔ | दोनों घंटे अभी सबके कैलेंडर में डाल दीजिए, किसी और मीटिंग की तरह। | donon ghante abhi sab ke calendar mein daal deejiye, kisi aur meeting ki tarah. | Put both hours in everyone's calendar now, like any other meeting.
+= کام بعد میں، پہلے یہ ایک گھنٹہ۔ | काम बाद में, पहले यह एक घंटा। | kaam baad mein, pehle yeh ek ghanta. | Work can wait, this hour comes first.
+
+# team-same | study | among near far | team
+= ہر ہفتے سب ایک ہی ریکارڈنگ یا خبر سنیں، اور پھر دس منٹ اس پر بات کریں۔ | हर हफ़्ते सब एक ही रिकॉर्डिंग या ख़बर सुनें, और फिर दस मिनट उस पर बात करें। | har hafte sab ek hi recording ya khabar sunen, aur phir das minute us par baat karen. | Each week, have everyone hear the same recording or news story, and then talk about it for ten minutes.
+= دو منٹ کی کوئی آسان سی ریکارڈنگ چنیے۔ | दो मिनट की कोई आसान सी रिकॉर्डिंग चुनिए। | do minute ki koi aasaan si recording chuniye. | Choose an easy one, two minutes long.
+= آپ کو اس میں کون سی بات دلچسپ لگی؟ | आपको इसमें कौन सी बात दिलचस्प लगी? | aap ko is mein kaun si baat dilchasp lagi? | What did you find interesting in it?
+
+# team-outing | friends | among near | team
+= مہینے میں ایک بار ساتھیوں اور ان کے گھر والوں کے ساتھ کہیں جائیے: میچ، میلہ، پکنک۔ | महीने में एक बार साथियों और उनके घरवालों के साथ कहीं जाइए: मैच, मेला, पिकनिक। | maheene mein ek baar saathiyon aur un ke ghar waalon ke saath kaheen jaaiye: match, mela, picnic. | Once a month, go somewhere with your colleagues and their families: a match, a fair, a picnic.
+= جگہ کسی مقامی ساتھی کو چننے دیجیے۔ | जगह किसी स्थानीय साथी को चुनने दीजिए। | jagah kisi maqaami saathi ko chunne deejiye. | Let a local colleague choose the place.
+= اس بار کہاں چلیں؟ | इस बार कहाँ चलें? | is baar kahaan chalen? | Where shall we go this time?
+
+# team-pairs | friends | among near far | team
+= دو دو کی جوڑیاں بنائیے۔ ہر جوڑی ہفتے میں ایک بار کسی بولنے والے دوست سے ملے یا اسے فون کرے۔ | दो-दो की जोड़ियाँ बनाइए। हर जोड़ी हफ़्ते में एक बार किसी बोलनेवाले दोस्त से मिले या उसे फ़ोन करे। | do do ki joriyaan banaaiye. har jori hafte mein ek baar kisi bolne waale dost se mile ya use fon kare. | Form pairs. Once a week, each pair meets or rings a friend who speaks the language.
+= پرچیاں نکال کر جوڑیاں بنائیے، اور ہر مہینے بدلیے۔ | पर्चियाँ निकालकर जोड़ियाँ बनाइए, और हर महीने बदलिए। | parchiyaan nikaal kar joriyaan banaaiye, aur har maheene badaliye. | Draw names for the pairs, and change them every month.
+= آج ہم دونوں آپ سے بات کرنا چاہتے ہیں۔ | आज हम दोनों आपसे बात करना चाहते हैं। | aaj ham donon aap se baat karna chaahte hain. | Today the two of us would like to talk to you.
+
+# team-game | friends | among near far | team
+= ہفتے میں ایک بار کھانے کے وقفے میں اسی زبان میں کوئی کھیل کھیلیے: تاش، کیرم، لوڈو۔ | हफ़्ते में एक बार खाने के ब्रेक में इसी भाषा में कोई खेल खेलिए: ताश, कैरम, लूडो। | hafte mein ek baar khaane ke waqfe mein isi zabaan mein koi khel kheliye: taash, carrom, ludo. | Once a week, play a game over lunch in the language: cards, carrom, ludo.
+= کسی بولنے والے سے کہیے کہ پہلی بار وہ کھیل سمجھائیں، اور ان کے لفظ لکھ لیجیے۔ | किसी बोलनेवाले से कहिए कि पहली बार वे खेल समझाएँ, और उनके शब्द लिख लीजिए। | kisi bolne waale se kahiye ke pehli baar vo khel samjhaaen, aur un ke lafz likh leejiye. | Ask a speaker to explain the game the first time, and note down the words they use.
+= چال چلیے، ہم سب انتظار کر رہے ہیں۔ | चाल चलिए, हम सब इंतज़ार कर रहे हैं। | chaal chaliye, ham sab intazaar kar rahe hain. | Make your move, we're all waiting.

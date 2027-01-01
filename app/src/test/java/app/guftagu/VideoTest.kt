@@ -68,7 +68,7 @@ class VideoTest {
 
     /** Keeps a clip from a listed video, and meets it again the next day. */
     private fun journey() {
-        tap("Library"); tap("Out in the world"); shot("shows"); tap("A Mumbai taxi driver"); shot("offer")
+        tap("Library"); tap("Shows and podcasts"); shot("shows"); tap("A Mumbai taxi driver"); shot("offer")
         assertTrue("nothing is loaded yet", players().isEmpty()); assertTrue(has("Nothing comes from YouTube until you tap. Then its own player opens here, and YouTube and Google learn your internet address and what you watch. They may show ads."))
         tap("Watch it here. YouTube will see your visit")
         val web = players().single(); val s = shadowOf(web); val loaded = s.lastLoadDataWithBaseURL
@@ -99,7 +99,7 @@ class VideoTest {
     @Test fun keepingAClipAndMeetingItAgain() = journey()
 
     @Test fun ownLinks() {
-        tap("Library"); tap("Out in the world"); tap("Clips from YouTube"); shot("own-empty")
+        tap("Library"); tap("Videos"); tap("Clips from YouTube"); shot("own-empty")
         ui.onNodeWithText("Go to this video").assertIsNotEnabled()
         type("Link to a video", "https://www.youtube.com/@HUMTV"); assertTrue(has("That isn't a link to one video on YouTube.")); ui.onNodeWithText("Go to this video").assertIsNotEnabled(); shot("own-wrong")
         type("Link to a video", "https://youtu.be/abcDEF123_-?t=1m30s"); tap("Go to this video"); assertTrue(players().isEmpty()); assertTrue(has("A video from YouTube"))
@@ -112,7 +112,7 @@ class VideoTest {
     }
 
     @Test fun whenItDoesNotWork() {
-        tap("Library"); tap("Out in the world"); tap("A tale from Lucknow"); tap("Watch it here"); player("0,-1,0,0,-1")
+        tap("Library"); tap("Shows and podcasts"); tap("A tale from Lucknow"); tap("Watch it here"); player("0,-1,0,0,-1")
         assertTrue(has("YouTube didn't answer.")); assertTrue("a broken player isn't left there", players().isEmpty()); shot("offline")
         tap("Try again"); player("1,-1,0,0,150"); assertTrue(has("YouTube won't play this video here.")); tap("Try again"); player("1,-1,0,0,100"); assertTrue(has("YouTube won't play this video here.")); assertFalse(has("Try again")); assertFalse(has("Start here")); shot("refused")
         tap("Open it on YouTube instead"); shadowOf(app).nextStartedActivity.let { assertEquals(Intent.ACTION_VIEW, it.action); assertEquals("https://www.youtube.com/watch?v=6tOKy90Udv0", it.dataString) }
@@ -121,7 +121,7 @@ class VideoTest {
 
     /** A tap on the player's own logo or on an ad opens outside; the player's inner pages stay where they are; anything odd goes nowhere. */
     @Test fun linksInThePlayerOpenOutside() {
-        tap("Library"); tap("Out in the world"); tap("A tale from Lucknow"); tap("Watch it here")
+        tap("Library"); tap("Shows and podcasts"); tap("A tale from Lucknow"); tap("Watch it here")
         val web = players().single(); val client = shadowOf(web).webViewClient
         fun go(url: String, main: Boolean) = client.shouldOverrideUrlLoading(web, object : WebResourceRequest {
             override fun getUrl() = Uri.parse(url); override fun isForMainFrame() = main; override fun isRedirect() = false; override fun hasGesture() = true; override fun getMethod() = "GET"; override fun getRequestHeaders() = emptyMap<String, String>() })
@@ -136,7 +136,7 @@ class VideoTest {
     @Test fun withoutEnglishInHindi() { ui.runOnUiThread { app.store.update { it.copy(urduOnly = true, readsHi = true) } }; ui.waitForIdle(); only = true; journey(); clipsList() }
     @Test fun withoutEnglishInUrdu() { ui.runOnUiThread { app.store.update { it.copy(urduOnly = true, readsUr = true, showHi = false) } }; ui.waitForIdle(); only = false; journey(); clipsList() }
     private fun clipsList() {
-        back(); tap("Library"); tap("Out in the world"); tap("Clips from YouTube"); shot("list"); ui.onAllNodes(hasText("वो कहाँ", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("one")
+        back(); tap("Library"); tap("Videos"); tap("Clips from YouTube"); shot("list"); ui.onAllNodes(hasText("वो कहाँ", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick(); ui.waitForIdle(); shot("one")
         tap("Play the clip. YouTube will see your visit"); player("0,-1,0,0,-1"); shot("one-offline"); tap("Try again"); player("1,-1,0,0,101"); shot("one-refused"); tap("Remove this clip")
     }
 }

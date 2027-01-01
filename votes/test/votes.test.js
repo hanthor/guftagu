@@ -18,7 +18,7 @@ before(async () => {
   ids = (await db.prepare('SELECT id FROM recordings WHERE built = 0 ORDER BY id').all()).results.map((r) => r.id);
 });
 after(() => server.close());
-beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days', 'feedback_reporters', 'feedback_signals'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
+beforeEach(async () => { await db.batch(['votes', 'phones', 'days', 'summary', 'checked', 'fitted', 'wishes', 'feedback', 'feedback_days', 'feedback_reporters', 'feedback_signals', 'activity_votes', 'activity_days', 'activity_totals'].map((t) => db.prepare(`DELETE FROM ${t}`))); });
 
 const phone = () => randomBytes(16).toString('hex');
 /** Each call comes from a network of its own unless told otherwise. */
@@ -127,6 +127,8 @@ test('limits: one phone, new phones and everything, each day', async () => {
 });
 
 test('one network is slowed down, over the whole of its IPv6 block', async () => {
+  // The counter starts again on each minute of the clock, so all of this has to fall within one.
+  const left = 60000 - (Date.now() % 60000); if (left < 10000) await new Promise((r) => setTimeout(r, left + 100));
   const from = async (ip) => (await call('delete', { phone: phone() }, { ip })).status; const seen = [];
   for (let i = 0; i < 30; i++) seen.push(await from(`2001:db8:1:2::${i.toString(16)}`));
   assert.ok(seen.includes(429)); assert.equal(await from('2001:db8:1:2:aaaa:bbbb:cccc:1'), 429, 'however it is written'); assert.equal(await from('2001:db8:1:3::1'), 200);
@@ -152,4 +154,12 @@ test('feedback accepts tags and free text, enforces privacy/limits/CORS, and is 
   await call('delete', { phone: a });
   assert.equal(await rows('feedback'), 1);
   assert.equal((await db.prepare('SELECT note FROM feedback').first()).note, 'Helpful!');
+});
+
+test('votes on activities work on the real database, reasons and all', async () => {
+  const p = phone(), id = 'P1-10:yesno';
+  assert.equal((await call('activities', { phone: p, activities: [{ id, vote: 'drop', why: ['dull', 'too_long'], done: 2 }] })).status, 200);
+  assert.deepEqual((await (await call('activities', null, { method: 'GET' })).json()).activities, { [id]: { keep: 0, improve: 0, drop: 1, tried: 1, why: { dull: 1, too_long: 1 }, advice: null } });
+  await call('delete', { phone: p }); await db.prepare('DELETE FROM activity_totals').run();
+  assert.deepEqual((await (await call('activities', null, { method: 'GET' })).json()).activities, {});
 });

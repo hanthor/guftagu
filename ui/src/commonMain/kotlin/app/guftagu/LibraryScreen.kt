@@ -134,17 +134,22 @@ fun choosePlace(env: Env, p: String) {
     // The list is long, so the offer that follows a choice may be out of sight.
     val see = remember { BringIntoViewRequester() }; var chose by remember { mutableIntStateOf(0) }
     if (showOffer) LaunchedEffect(chose) { if (chose > 0) see.bringIntoView() }
+    var all by rememberSaveable { mutableStateOf(false) }
+    val towns = if (all || d.towns.size <= FIRST_PLACES + 2) d.towns else d.towns.filterIndexed { i, (p, _) -> i < FIRST_PLACES || p == set.place }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // Pakistan is a course's Urdu; a Bengali language has no use for it.
         val abroad = if (Voice.bengali(env.content.language.voices)) emptyList() else listOf(Places.PAKISTAN to 0)
-        (listOf("" to 0) + d.towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, { choosePlace(env, p); chose++ }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
+        (listOf("" to 0) + towns + abroad).forEach { (p, n) -> FilterChip(set.place == p, { choosePlace(env, p); chose++ }, { Text(if (p.isEmpty()) tr("Anywhere") else tr(Places.shown(p)) + if (n > 0) " · $n" else "", Modifier.padding(vertical = 10.dp)) }) }
     }
+    if (towns.size < d.towns.size) TextButton({ all = true }) { Text(tr("More places")) }
     PakistanNote(env)
     d.towns.firstOrNull { it.first == set.place && it.second in 1 until 100 }?.let { (p, n) ->
         Quiet(tr("%s has %d recordings so far, so nearby and other places will fill in the rest.", tr(Places.shown(p)), n))
     }
     if (showOffer) Box(Modifier.bringIntoViewRequester(see)) { PlaceOffer(env) }
 }
+
+private const val FIRST_PLACES = 8
 
 /** Up to three recordings from [all] to hear next, reusing [aim] instead of rebuilding it. */
 internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.course) {
@@ -154,7 +159,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
         Course.pick(env.content, env.library, unit, env.store.past(), env.store.day(), env.store.heard, aim, env.settings.interests, env.store.passed).clip
     }
     Course.ahead(first, all, aim, env.store)
-} else Course.next(all.filter { !it.held && it.seconds >= Content.SHORT && "clip:${it.id}" !in env.store.finished }, aim).take(3)
+} else Course.unheard(all, aim, env.store)
 
 /** Computes [upNext] synchronously for small libraries and off the main thread for large downloaded libraries, caching the latest result on [Env]. */
 @Composable internal fun rememberUpNext(env: Env, library: List<Clip>, built: List<Clip>, aim: Aim): List<Clip> {
@@ -201,28 +206,13 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     if (next.isNotEmpty()) Text(tr("Next for you"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
     next.forEach { Voice(env, it, open, aim, pictured = true) }
     if (env.course && env.packs.installed.isNotEmpty()) Entry("One question, several voices", null, tr("Hear how different people answer it, then answer it yourself"), false) { open("rounds") }
+    FlowEntry(env, open)
     ShelfEntry(env, open)
-    val personal = env.privateLibrary.clips
-    if (env.phone.canImportAudio || personal.isNotEmpty()) {
-        var importError by remember { mutableStateOf<String?>(null) }
-        val pickAudio = env.phone.audioPicker { imp, err ->
-            if (imp != null) {
-                importError = null
-                env.pendingImport = imp
-                open("studio:import")
-            } else if (!err.isNullOrBlank()) {
-                importError = err
-            }
-        }
+    if (env.phone.canImportAudio || env.privateLibrary.clips.isNotEmpty()) {
         Text(tr("Personal recordings"), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleLarge)
         Quiet("Kept privately on this phone only.")
-        personal.forEach { c ->
-            Entry(c.title, null, c.sub, "clip:${c.id}" in s.finished, Pic(env, "voices")) { open("clip:${c.id}") }
-        }
-        if (env.phone.canImportAudio) {
-            OutlinedButton(pickAudio, Modifier.fillMaxWidth()) { Text(tr("Import a recording")) }
-        }
-        importError?.let { Quiet(it) }
+        PersonalRecordings(env, open)
+        ImportButton(env, open)
     }
     // Themes are the course's units. Group once instead of sorting per unit.
     if (env.course) {
@@ -271,6 +261,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     var length by rememberSaveable { mutableIntStateOf(-1) }
     var place by rememberSaveable { mutableStateOf("") }
     var fresh by rememberSaveable { mutableStateOf(false) }
+    var level by rememberSaveable { mutableIntStateOf(0) }
     var query by rememberSaveable { mutableStateOf("") }
     val unit = env.content.course.find { it.id == theme }
     val library = env.library; val built = env.clipsBuiltIn
@@ -285,9 +276,10 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
     val every = remember(library, built) { built + library }; val search = env.finding(every, asked)
     val found by produceState<List<Finding>?>(null, search, all, query) { value = if (query.isBlank()) null else search?.let { withContext(slowly) { val here = all.mapTo(HashSet()) { it.id }; it.find(query).filter { f -> f.clip.id in here } } } }
     val lines = if (asked) found?.associate { it.clip.id to it.line } else null
-    val base = remember(all, found, asked, length, fresh, finished) {
+    val levels = remember(all) { all.associate { it.id to Curriculum.clipPhase(it, env.content.common, env.content.pace) } }
+    val base = remember(all, found, asked, length, level, fresh, finished) {
         (if (asked) found.orEmpty().map { it.clip } else all)
-            .filter { (length < 0 || band(it) == length) && (!fresh || "clip:${it.id}" !in finished) }
+            .filter { (level == 0 || levels[it.id] == level) && (length < 0 || band(it) == length) && (!fresh || "clip:${it.id}" !in finished) }
     }
     val placeCounts = remember(base) { base.groupingBy(::from).eachCount() }
     val shown = remember(base, place) { if (place.isEmpty()) base else base.filter { from(it) == place } }
@@ -298,7 +290,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
             .distinct()
             .sortedWith(compareByDescending<String> { placeCounts[it] ?: 0 }.thenBy { it })
     }
-    val hasFilter = place.isNotEmpty() || length >= 0 || fresh
+    val hasFilter = place.isNotEmpty() || length >= 0 || level > 0 || fresh
     Page(if (theme.isEmpty()) "All recordings" else unit?.title ?: "Everything else", env, list = {
         item {
             OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(), label = { Text(tr("Search by word or title")) }, singleLine = true,
@@ -308,6 +300,8 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(fresh, { fresh = !fresh }, { Text(tr("Not heard yet")) })
                 LENGTHS.forEachIndexed { i, (l, _) -> if (all.any { band(it) == i }) FilterChip(length == i, { length = if (length == i) -1 else i }, { Text(tr(l)) }) }
+                // In the same row, so the recordings stay near the top of a small screen.
+                levels.values.distinct().sorted().takeIf { env.course && it.size > 1 }?.forEach { n -> FilterChip(level == n, { level = if (level == n) 0 else n }, { Text(tr("Level %d", n)) }) }
             }
         }
         if (places.size > 1) item {
@@ -327,7 +321,7 @@ internal fun upNext(env: Env, all: List<Clip>, aim: Aim): List<Clip> = if (env.c
                         if (place.isNotEmpty() && base.isNotEmpty()) {
                             FilledTonalButton({ place = "" }) { Text(tr("Show all places") + " · ${base.size}") }
                         }
-                        TextButton({ place = ""; length = -1; fresh = false }) { Text(tr("Clear filters")) }
+                        TextButton({ place = ""; length = -1; level = 0; fresh = false }) { Text(tr("Clear filters")) }
                     }
                 }
             }

@@ -1,5 +1,76 @@
 # Changes
 
+## 1.38
+
+- A day in someone's work: fourteen walks of life to ask about (#316)
+- Go through your own recording sentence by sentence, and hear how your helper would say it (#317)
+- Tell a helper a story in parts, record how a day goes, and keep lists, on the web (#320)
+- Get ideas for meeting new people where you live, and note who you've met (#318)
+- Make up stories from pictures with a helper, on the web (#322)
+- Saying a word in up to three tries, with a helper or alone (#321)
+- See and hear every picture you've met, in one numbered set (#324)
+- Phrases, word look-up, real phone lines, listening without stopping and level checks, on the web (#323)
+- Yes or no: hear a sentence about a picture you know, and say whether it's true (#327)
+- On the web: a list of what to ask people more about, and your own recording sentence by sentence (#328)
+- See which parts of your week could be in the language, and choose small changes to try (#326)
+- Quicker first visit on the web: the words for helper sessions come when a page needs them (#332)
+- A big review: every picture you've met comes back by ear, alone or as a race for two (#333)
+- Talk through the places and things you and your helper both know (#329)
+- Record your talk about somebody's story, and hear the stories inside it by themselves (#325)
+- Learn without a helper: Today adapts to you, with a weekly idea for finding people to talk to (#336)
+- Three new games for two: say what goes where, draw what you hear, and find the differences (#334)
+- Watch a film together: fourteen films and serials to go through scene by scene with a helper (#337)
+- Send stories from a computer to a learner's phone (#331)
+- See what to do next at each level, and what you've done (#335)
+- The person you practise with is now your guide (rehnuma), not your helper (#338)
+- Talks that stretch you: argue for a view, explain your work, give a short talk (#339)
+- Now you ask: question words by ear, and a game where your questions find the answer (#340)
+- Learn days, dates, the time and the weather, and open each session with today (#341)
+- Find the way across a map by ear, and learn the words for shops, rooms, traffic and jobs (#342)
+- Go to the market: ask the price, bargain, pay and count your change (#343)
+- Hear the sounds and sentences you miss most again, until you have them (#344)
+- Find the way: keep the whole map in view when the directions are written out (#348)
+- Play charades with your guide: act it out, and say what's happening (#345)
+- Hear a picture story before you see it, then find each part and tell it yourself (#346)
+- One thing, four ways: say it to a child, a friend, an elder and an official (#347)
+- Forty sessions with a guide: open one page and have an hour laid out for the two of you (#349)
+- Join a group: find people who do what you like, listen first, then help, then talk (#350)
+- Make room in your week for the language: ideas for you, your family or your team, one at a time (#351)
+- End a session with your guide by looking back together, and hear how far you've come (#352)
+- Tell the same story to many people, and pass on other people's only with leave (#353)
+- Something to read: 54 letters, stories, jokes and news for grown-ups, with any word a tap away (#354)
+- Make up a story by turns with your guide, a sentence each, and hear them tell all of it (#355)
+- Hear a story your guide drew from their own life, then tell it back (#356)
+- Remember a day you shared with your guide, with your own photos (#357)
+- Make the web's first visit a seventh lighter (#360)
+- Know the plot of a story before you hear it: read what happens, a little each day (#358)
+- Ask your guide for the plot of a film or book, and follow one news story for days (#359)
+- After a few minutes of chat with your guide, something to do together (#361)
+- Hear your guide tell a story you know to a friend, beside the way they told it to you (#362)
+- Write to someone in Hindi or Urdu: a private journal with room for their answer (#363)
+- Make lists of everyday life with the people around you, and ask what they call them (#364)
+- Note what you see at a tea stall or a bus stop, then find out from several people what it meant (#365)
+- Vote on each activity: keep it, improve it or drop it, and see what everyone thinks (#366)
+- At the market: see which prices the customer can't pay (#367)
+- Am I still growing? Two things to ask yourself every three months, and what would help (#368)
+- Be someone's guide: help a newer learner with what helped you, and ask speakers to record (#369)
+- Coming back after a long break: see what you can still follow, and six sessions to get going again (#370)
+- A few weeks on one part of life: one real situation, from its words to talking it over (#371)
+- What was really going on? Talk a recording over, and ask a friend the rest (#373)
+- Ten steps through a recording, over several days if it's long, with a guide or alone (#372)
+
+## 1.37
+
+- **Four tabs: Today, Library, Practise, You.** Each activity has one home (#243). Today goes in three steps: remember, take in, use it (#244). It brings ten minutes of new speech a day (#273), and real voices every day from level 2 (#256).
+- **Listening first.** You earn levels 2 and 3 by ear: twenty hours of listening, then a short check (#275). Levels 1 and 2 have 36 new graded stories (#276). *Keep listening* plays recordings at your level one after another (#271), and everything you have finished is on the listening shelf (#287).
+- **Hundreds of new pictures to learn from.** 34 packs with 363 things to point at (#289), twenty stories without words (#288), 57 everyday situations (#313), sixteen busy pictures to talk about (#312), and boards where you put things where the voice says (#299).
+- **Grammar by ear.** Listen-and-point sets for *want, can, must, because, if* and more (#295), for who does what to whom (#302), and for hello, thanks, sorry and the three ways to say *you* (#301). Colours, sizes, numbers to a hundred, prices and number bingo (#297). Six routines of commands to hear and do (#293).
+- **Tell more.** How a day goes, in six steps (#291), a life story, step by step (#292), and a picture story told in the past (#296). Keep lists of events, days, places and situations to draw on (#298), and let one story lead to ten more (#315). The app offers the forms you try and miss (#290).
+- **More to do with a helper.** Twelve role-plays for two people with one phone (#294). The helper plays you first (#310). Meetings open with small talk (#311), and helpers say whole sentences that change (#309). Tell your helper a story, and keep their own telling of it (#305). Hear how people ask, agree, say no, apologise and promise (#303).
+- **Know when to move up.** Before every level up to the sixth, a check by what you can do (#304).
+- **Tablets.** Picture activities use the whole width, and recordings and stories have a place of their own (#308).
+- **Releases now come by themselves,** once a day when the app has changed.
+
 ## 1.36
 
 - **Faster Library tab (#230):** cached reading-adjusted ranks on `Clip.need`/`ranks`, added O(1) `taleIds` cover lookup, replaced eager `Aim.known` prefix sets with memoized `hasKnownPrefix`, cached `Aim.load` and deduplicated `PhaseEngine.ability` inputs, cached `library`/`aim`/parsed SVG paths/`lastUpNext` on `Env`, added a 64-entry decoded-image `LruCache`, warmed `content.art` off-main, preserved tab state across switches, moved large-library `upNext` off-main, and grouped `Voices` themes in a single pass.

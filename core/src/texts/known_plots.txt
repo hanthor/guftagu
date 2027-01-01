@@ -1,0 +1,41 @@
+// Films and books whose plot a guide can tell, because both of them know it (Lists.kt, ListKind.PLOTS; docs/spec/phase-3.md, P3-14). Only the titles are here: the guide tells the plot from memory.
+// Each line has an id and the title, as Urdu | Devanagari | roman | English. The id is kept with what the pair did, so never change one or use it again for something else.
+// The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+
+# here
+sholay | شعلے | शोले | sholay | Sholay
+lagaan | لگان | लगान | lagaan | Lagaan
+idiots | تھری ایڈیٹس | थ्री इडियट्स | three idiots | 3 Idiots
+ddlj | دل والے دلہنیا لے جائیں گے | दिलवाले दुल्हनिया ले जाएँगे | dilwaale dulhaniya le jaayenge | Dilwale Dulhania Le Jayenge
+azam | مغل اعظم | मुग़ल-ए-आज़म | mughal-e-azam | Mughal-e-Azam
+mother | مدر انڈیا | मदर इंडिया | mother india | Mother India
+dangal | دنگل | दंगल | dangal | Dangal
+bajrangi | بجرنگی بھائی جان | बजरंगी भाईजान | bajrangi bhaijaan | Bajrangi Bhaijaan
+maula | مولا جٹ | मौला जट्ट | maula jatt | Maula Jatt
+khuda | خدا کے لیے | ख़ुदा के लिए | khuda ke liye | Khuda Kay Liye
+
+# world
+titanic | ٹائٹینک | टाइटैनिक | titanic | Titanic
+lion | دی لائن کنگ | द लायन किंग | the lion king | The Lion King
+nemo | فائنڈنگ نیمو | फ़ाइंडिंग नीमो | finding nemo | Finding Nemo
+dinosaurs | جراسک پارک | जुरासिक पार्क | jurassic park | Jurassic Park
+alone | ہوم الون | होम अलोन | home alone | Home Alone
+spider | سپائیڈر مین | स्पाइडर-मैन | spider-man | Spider-Man
+snow | فروزن | फ़्रोज़न | frozen | Frozen
+toys | ٹوائے سٹوری | टॉय स्टोरी | toy story | Toy Story
+mouse | ٹام اینڈ جیری | टॉम एंड जेरी | tom and jerry | Tom and Jerry
+modern | چارلی چیپلن کی کوئی فلم | चार्ली चैपलिन की कोई फ़िल्म | charlie chaplin ki koi film | A Charlie Chaplin film
+
+# book
+potter | ہیری پوٹر | हैरी पॉटर | harry potter | Harry Potter
+alladin | الہ دین اور جادو کا چراغ | अलादीन और जादुई चिराग़ | aladdin aur jaadu ka chiraagh | Aladdin and the Magic Lamp
+alibaba | علی بابا اور چالیس چور | अली बाबा और चालीस चोर | ali baba aur chaalees chor | Ali Baba and the Forty Thieves
+alice | ایلس عجائبات کی دنیا میں | एलिस अजूबों की दुनिया में | alice ajoobon ki duniya mein | Alice in Wonderland
+juliet | رومیو اور جولیٹ | रोमियो और जूलियट | romeo aur juliet | Romeo and Juliet
+holmes | شرلاک ہومز کی کوئی کہانی | शरलॉक होम्स की कोई कहानी | sherlock holmes ki koi kahaani | A Sherlock Holmes story
+eighty | اسی دن میں دنیا کا سفر | अस्सी दिन में दुनिया का सफ़र | assi din mein duniya ka safar | Around the World in Eighty Days
+mowgli | موگلی، جنگل کا لڑکا | मोगली, जंगल का लड़का | mowgli, jungle ka ladka | The Jungle Book
+heer | ہیر رانجھا | हीर राँझा | heer raanjha | Heer Ranjha
+umrao | امراؤ جان ادا | उमराव जान अदा | umrao jaan ada | Umrao Jaan Ada
+godan | گئودان | गोदान | godaan | Godaan
+eidgah | عیدگاہ | ईदगाह | eidgaah | Idgah

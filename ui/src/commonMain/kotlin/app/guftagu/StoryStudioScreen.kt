@@ -43,7 +43,7 @@ import kotlin.random.Random
         mutableStateOf(
             existing?.title
                 ?: promptIdx?.let { NurturerPrompts.PROMPTS.getOrNull(it) }?.let { p ->
-                    when (lib.profile.script) { "ur" -> p.ur; "ro" -> p.ro; else -> p.hi }.take(40)
+                    when (env.nurturerScript) { "ur" -> p.ur; "ro" -> p.ro; else -> p.hi }.take(40)
                 }
                 ?: staged?.displayName?.substringBeforeLast('.').orEmpty()
         )
@@ -51,7 +51,7 @@ import kotlin.random.Random
     var speaker by rememberSaveable {
         mutableStateOf(
             existing?.speaker
-                ?: if (source == StorySource.NURTURER) lib.profile.alias.ifBlank { "Nurturer" } else ""
+                ?: if (source == StorySource.NURTURER) lib.profile.alias.ifBlank { "Guide" } else ""
         )
     }
     var asrLang by rememberSaveable {
@@ -115,7 +115,7 @@ import kotlin.random.Random
         val draft = PrivateStory(
             id = id,
             title = title.ifBlank { if (source == StorySource.IMPORT) "Imported recording" else "Life story" },
-            speaker = speaker.ifBlank { if (source == StorySource.IMPORT) "Personal" else "Nurturer" },
+            speaker = speaker.ifBlank { if (source == StorySource.IMPORT) "Personal" else "Guide" },
             source = source,
             audioFile = audio.stagedPath,
             audioExt = audio.ext,
@@ -126,6 +126,9 @@ import kotlin.random.Random
             linkedWords = linked,
             sent = if (isEdit) (existing?.sent ?: true) else source == StorySource.IMPORT,
             clarifications = clarifications.toList(),
+            sketch = existing?.sketch,
+            discussion = existing?.discussion,
+            friend = existing?.friend.orEmpty(),
         )
         val saved = lib.saveStory(draft)
         if (isImport) env.pendingImport = null

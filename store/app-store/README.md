@@ -40,7 +40,7 @@ What to tick in all, for the votes and the player together:
 
 | Data type | From | Purposes | Linked to the learner | Tracking |
 |---|---|---|---|---|
-| Other user content | Votes | App functionality, analytics | Yes | No |
+| Other user content | Votes, on recordings and on activities | App functionality, analytics | Yes | No |
 | Product interaction | Votes, YouTube | App functionality, analytics, third-party advertising | Yes | No |
 | Device ID | Votes, YouTube | App functionality, analytics, third-party advertising | Yes | No |
 | Coarse location | YouTube | App functionality, analytics, third-party advertising | Yes | No |

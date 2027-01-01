@@ -1,0 +1,205 @@
+// Role-plays for two people beside one phone. RolePlays.kt reads them, and docs/spec/phase-2.md has the rules under P2-10.
+//   # id | phase | picture | the title in Urdu, Hindi, Roman and English
+//   @ what both of them know: the place and the moment. The picture must not give away what only one of them knows.
+//   > one of the two people, twice in each situation, first the one that a learner would be in real life. The lines after it are for that person alone:
+//   = what they want
+//   1 what is true for them the first time      2 what is true instead once the parts are swapped
+// Say what is wanted, never the words to say: no greeting, question or quoted line. Speak to anyone, man or woman: "aapko ... chaahiye".
+
+# sabzi | 2 | rp_sabzi | سبزی خریدنا | सब्ज़ी ख़रीदना | sabzi khareedna | Buying vegetables
+@ سڑک کے کنارے سبزی کی دکان۔ شام ہو رہی ہے۔ | सड़क के किनारे सब्ज़ी की दुकान। शाम हो रही है। | sadak ke kinaare sabzi ki dukaan. shaam ho rahi hai. | A vegetable stall by the road. It's getting dark.
+> گاہک | गाहक | gaahak | The customer
+= آپ کو آج رات کے کھانے کے لیے سبزی چاہیے، اور پیسے بھی بچانے ہیں۔ | आपको आज रात के खाने के लिए सब्ज़ी चाहिए, और पैसे भी बचाने हैं। | aapko aaj raat ke khaane ke liye sabzi chaahiye, aur paise bhi bachaane hain. | You need vegetables for tonight's dinner, without spending much.
+1 گھر پر چار مہمان آ رہے ہیں۔ آپ کے پاس صرف دو سو روپے ہیں۔ | घर पर चार मेहमान आ रहे हैं। आपके पास सिर्फ़ दो सौ रुपए हैं। | ghar par chaar mehmaan aa rahe hain. aapke paas sirf do sau rupaye hain. | Four guests are coming. You have only 200 rupees.
+2 کھانا صرف آپ کے لیے ہے۔ آپ کے پاس پانچ سو کا ایک ہی نوٹ ہے۔ | खाना सिर्फ़ आपके लिए है। आपके पास पाँच सौ का एक ही नोट है। | khaana sirf aapke liye hai. aapke paas paanch sau ka ek hi note hai. | Dinner is only for you. All you have is one 500-rupee note.
+> سبزی والا | सब्ज़ी वाला | sabzi waala | The vegetable seller
+= آپ کو گھر جانے سے پہلے زیادہ سے زیادہ سبزی بیچنی ہے۔ | आपको घर जाने से पहले ज़्यादा से ज़्यादा सब्ज़ी बेचनी है। | aapko ghar jaane se pehle zyaada se zyaada sabzi bechni hai. | You want to sell as much as you can before you go home.
+1 پیاز ختم ہو گئی ہے۔ آلو بہت ہیں، اور آج سستے ہیں۔ | प्याज़ ख़त्म हो गई है। आलू बहुत हैं, और आज सस्ते हैं। | pyaaz khatm ho gayi hai. aaloo bahut hain, aur aaj saste hain. | The onions are finished. There are plenty of potatoes, and they're cheap today.
+2 ٹماٹر کل تک خراب ہو جائیں گے۔ آپ کے پاس کھلے پیسے نہیں ہیں۔ | टमाटर कल तक ख़राब हो जाएँगे। आपके पास खुले पैसे नहीं हैं। | tamaatar kal tak kharaab ho jaayenge. aapke paas khule paise nahin hain. | The tomatoes won't last until tomorrow. You have no change.
+
+# savaari | 2 | taxi | اسٹیشن سے سواری | स्टेशन से सवारी | station se savaari | A ride from the station
+@ اسٹیشن کے باہر۔ گرمی بہت ہے، اور صرف ایک ٹیکسی کھڑی ہے۔ | स्टेशन के बाहर। गर्मी बहुत है, और सिर्फ़ एक टैक्सी खड़ी है। | station ke baahar. garmi bahut hai, aur sirf ek taxi khadi hai. | Outside the station. It's very hot, and only one taxi is waiting.
+> مسافر | मुसाफ़िर | musaafir | The passenger
+= آپ کو صحیح کرائے میں پرانے بازار پہنچنا ہے۔ | आपको सही किराए में पुराने बाज़ार पहुँचना है। | aapko sahi kiraaye mein puraane baazaar pahunchna hai. | You want to get to the old bazaar for a fair price.
+1 آدھے گھنٹے میں وہاں کوئی آپ کا انتظار کرے گا۔ | आधे घंटे में वहाँ कोई आपका इंतज़ार करेगा। | aadhe ghante mein wahaan koi aapka intezaar karega. | Someone will be waiting for you there in half an hour.
+2 آپ کو کوئی جلدی نہیں، لیکن سامان بہت بھاری ہے۔ | आपको कोई जल्दी नहीं, लेकिन सामान बहुत भारी है। | aapko koi jaldi nahin, lekin saamaan bahut bhaari hai. | You're in no hurry, but your luggage is very heavy.
+> ٹیکسی والا | टैक्सी वाला | taxi waala | The taxi driver
+= آپ کو اچھا کرایہ چاہیے، لیکن خالی ٹیکسی لے کر نہیں لوٹنا۔ | आपको अच्छा किराया चाहिए, लेकिन ख़ाली टैक्सी लेकर नहीं लौटना। | aapko achchha kiraaya chaahiye, lekin khaali taxi lekar nahin lautna. | You want a good fare, but you don't want to go back empty.
+1 سیدھا راستہ آج بند ہے۔ دوسرا راستہ بہت لمبا ہے۔ | सीधा रास्ता आज बंद है। दूसरा रास्ता बहुत लंबा है। | seedha raasta aaj band hai. doosra raasta bahut lamba hai. | The straight road is closed today. The other way is very long.
+2 آپ کا گھر پرانے بازار کے پاس ہے، اور آپ کو اب گھر ہی جانا ہے۔ | आपका घर पुराने बाज़ार के पास है, और आपको अब घर ही जाना है। | aapka ghar puraane baazaar ke paas hai, aur aapko ab ghar hi jaana hai. | Your home is near the old bazaar, and you're going home now anyway.
+
+# phone | 2 | mobile | فون خراب ہو گیا | फ़ोन ख़राब हो गया | phone kharaab ho gaya | The phone has stopped working
+@ فون کی چھوٹی سی دکان۔ دکان تھوڑی دیر میں بند ہوگی۔ | फ़ोन की छोटी सी दुकान। दुकान थोड़ी देर में बंद होगी। | phone ki chhoti si dukaan. dukaan thodi der mein band hogi. | A small phone shop. It will close soon.
+> گاہک | गाहक | gaahak | The customer
+= آپ کو اپنا فون جلد سے جلد ٹھیک چاہیے۔ | आपको अपना फ़ोन जल्द से जल्द ठीक चाहिए। | aapko apna phone jald se jald theek chaahiye. | You want your phone working again as soon as possible.
+1 فون صبح پانی میں گر گیا تھا۔ آپ کی ساری تصویریں اسی میں ہیں۔ | फ़ोन सुबह पानी में गिर गया था। आपकी सारी तस्वीरें इसी में हैं। | phone subah paani mein gir gaya tha. aapki saari tasveerein isi mein hain. | It fell in water this morning. All your photos are on it.
+2 فون چلتا ہے، لیکن اس میں آواز نہیں آتی۔ کل صبح آپ کو سفر پر جانا ہے۔ | फ़ोन चलता है, लेकिन उसमें आवाज़ नहीं आती। कल सुबह आपको सफ़र पर जाना है। | phone chalta hai, lekin usmein aawaaz nahin aati. kal subah aapko safar par jaana hai. | It turns on, but there's no sound. You're travelling tomorrow morning.
+> دکاندار | दुकानदार | dukaandaar | The shopkeeper
+= آپ کو مدد کرنی ہے، لیکن کوئی جھوٹا وعدہ نہیں کرنا۔ | आपको मदद करनी है, लेकिन कोई झूठा वादा नहीं करना। | aapko madad karni hai, lekin koi jhootha waada nahin karna. | You want to help, without promising what you can't do.
+1 اس کام میں تین دن لگیں گے۔ تب تک کے لیے آپ کے پاس ایک پرانا فون ہے۔ | इस काम में तीन दिन लगेंगे। तब तक के लिए आपके पास एक पुराना फ़ोन है। | is kaam mein teen din lagenge. tab tak ke liye aapke paas ek puraana phone hai. | It will take three days. You have an old phone to lend until then.
+2 کام چھوٹا ہے، لیکن نیا حصہ کل دوپہر کو آئے گا۔ | काम छोटा है, लेकिन नया हिस्सा कल दोपहर को आएगा। | kaam chhota hai, lekin naya hissa kal dopahar ko aayega. | It's a small job, but the new part comes tomorrow at midday.
+
+# dawa | 2 | health | دوا کی دکان پر | दवा की दुकान पर | dawa ki dukaan par | At the chemist's
+@ دوا کی دکان۔ رات کے نو بجے ہیں۔ | दवा की दुकान। रात के नौ बजे हैं। | dawa ki dukaan. raat ke nau baje hain. | A chemist's shop, at nine in the evening.
+> گاہک | गाहक | gaahak | The customer
+= آپ کے گھر میں کوئی بیمار ہے۔ آپ کو ان کے لیے کچھ چاہیے۔ | आपके घर में कोई बीमार है। आपको उनके लिए कुछ चाहिए। | aapke ghar mein koi beemaar hai. aapko unke liye kuchh chaahiye. | Someone at home is ill. You want something to help them.
+1 آپ کے بچے کو دو دن سے کھانسی ہے۔ بچہ تین سال کا ہے۔ | आपके बच्चे को दो दिन से खाँसी है। बच्चा तीन साल का है। | aapke bachche ko do din se khaansi hai. bachcha teen saal ka hai. | Your child has been coughing for two days. The child is three.
+2 آپ کی ماں کے پیٹ میں درد ہے۔ وہ روز دل کی دوا بھی لیتی ہیں۔ | आपकी माँ के पेट में दर्द है। वे रोज़ दिल की दवा भी लेती हैं। | aapki maan ke pet mein dard hai. we roz dil ki dawa bhi leti hain. | Your mother has a pain in her stomach. She also takes heart medicine every day.
+> دوا والا | दवा वाला | dawa waala | The chemist
+= آپ کو کچھ بھی دینے سے پہلے پوری بات سمجھنی ہے۔ | आपको कुछ भी देने से पहले पूरी बात समझनी है। | aapko kuchh bhi dene se pehle poori baat samajhni hai. | You want to understand everything before you give any medicine.
+1 کھانسی کی دوا ہے، لیکن وہ چھوٹے بچوں کے لیے نہیں ہے۔ | खाँसी की दवा है, लेकिन वह छोटे बच्चों के लिए नहीं है। | khaansi ki dawa hai, lekin woh chhote bachchon ke liye nahin hai. | You have a cough medicine, but it isn't for small children.
+2 پاس میں ایک ڈاکٹر ہیں جو دس بجے تک بیٹھتے ہیں۔ | पास में एक डॉक्टर हैं जो दस बजे तक बैठते हैं। | paas mein ek doctor hain jo das baje tak baithte hain. | There's a doctor nearby who sees people until ten.
+
+# darzi | 2 | tailor | درزی کے پاس | दर्ज़ी के पास | darzi ke paas | At the tailor's
+@ درزی کی دکان۔ شادیوں کے دن ہیں، اور کام بہت ہے۔ | दर्ज़ी की दुकान। शादियों के दिन हैं, और काम बहुत है। | darzi ki dukaan. shaadiyon ke din hain, aur kaam bahut hai. | A tailor's shop. It's the wedding season, and there's a lot of work.
+> گاہک | गाहक | gaahak | The customer
+= آپ کو ایسے کپڑے چاہییں جو ٹھیک آئیں اور وقت پر ملیں۔ | आपको ऐसे कपड़े चाहिएँ जो ठीक आएँ और वक़्त पर मिलें। | aapko aise kapde chaahiyein jo theek aayen aur waqt par milein. | You want clothes that fit well and are ready in time.
+1 شادی پانچ دن بعد ہے۔ آپ کے پاس نیلا کپڑا ہے۔ | शादी पाँच दिन बाद है। आपके पास नीला कपड़ा है। | shaadi paanch din baad hai. aapke paas neela kapda hai. | The wedding is in five days. You've brought blue cloth.
+2 آپ کی پرانی قمیض تنگ ہو گئی ہے۔ وہ آج شام کو پہننی ہے۔ | आपकी पुरानी क़मीज़ तंग हो गई है। वह आज शाम को पहननी है। | aapki puraani qameez tang ho gayi hai. woh aaj shaam ko pehenni hai. | Your old shirt has become tight. You need to wear it this evening.
+> درزی | दर्ज़ी | darzi | The tailor
+= آپ کو یہ کام چاہیے، لیکن جلدی میں خراب کام نہیں کرنا۔ | आपको यह काम चाहिए, लेकिन जल्दी में ख़राब काम नहीं करना। | aapko yeh kaam chaahiye, lekin jaldi mein kharaab kaam nahin karna. | You want this work, but you don't want to do it badly in a hurry.
+1 نئے کپڑوں میں ایک ہفتہ لگتا ہے۔ جلدی کے کام کے پیسے زیادہ ہیں۔ | नए कपड़ों में एक हफ़्ता लगता है। जल्दी के काम के पैसे ज़्यादा हैं। | naye kapdon mein ek hafta lagta hai. jaldi ke kaam ke paise zyaada hain. | New clothes take a week. Quick work costs more.
+2 چھوٹا کام ایک گھنٹے کا ہے، لیکن مشین شام تک خراب ہے۔ | छोटा काम एक घंटे का है, लेकिन मशीन शाम तक ख़राब है। | chhota kaam ek ghante ka hai, lekin machine shaam tak kharaab hai. | A small job takes an hour, but your machine is broken until evening.
+
+# daawat | 2 | food | دوست کے گھر کھانا | दोस्त के घर खाना | dost ke ghar khaana | Dinner at a friend's house
+@ دوست کا گھر۔ کھانا لگ گیا ہے، اور کھانا بہت ہے۔ | दोस्त का घर। खाना लग गया है, और खाना बहुत है। | dost ka ghar. khaana lag gaya hai, aur khaana bahut hai. | A friend's house. Dinner is on the table, and there's a lot of it.
+> مہمان | मेहमान | mehmaan | The guest
+= آپ کو سچ بتانا ہے، لیکن کسی کا دل نہیں دکھانا۔ | आपको सच बताना है, लेकिन किसी का दिल नहीं दुखाना। | aapko sach bataana hai, lekin kisi ka dil nahin dukhaana. | You want to be honest without hurting anyone's feelings.
+1 آپ کے کھانے میں گوشت نہیں ہوتا۔ یہ بات یہاں کسی کو معلوم نہیں۔ | आपके खाने में गोश्त नहीं होता। यह बात यहाँ किसी को मालूम नहीं। | aapke khaane mein gosht nahin hota. yeh baat yahaan kisi ko maaloom nahin. | You don't eat meat. Nobody here knows that.
+2 آپ کا پیٹ بھر گیا ہے، اور آدھے گھنٹے میں آپ کی بس ہے۔ | आपका पेट भर गया है, और आधे घंटे में आपकी बस है। | aapka pet bhar gaya hai, aur aadhe ghante mein aapki bus hai. | You're full, and your bus leaves in half an hour.
+> میزبان | मेज़बान | mezbaan | The host
+= آپ کو مہمان کو خوش دیکھنا ہے۔ مہمان بھوکا نہیں جانا چاہیے۔ | आपको मेहमान को ख़ुश देखना है। मेहमान भूखा नहीं जाना चाहिए। | aapko mehmaan ko khush dekhna hai. mehmaan bhookha nahin jaana chaahiye. | You want to see your guest happy. Nobody should leave hungry.
+1 آج کا خاص کھانا گوشت کا ہے۔ گھر میں دال بھی ہے۔ | आज का ख़ास खाना गोश्त का है। घर में दाल भी है। | aaj ka khaas khaana gosht ka hai. ghar mein daal bhi hai. | Today's special dish is meat. There's also dal in the house.
+2 میٹھا ابھی بن رہا ہے۔ اس میں ایک گھنٹہ اور لگے گا۔ | मीठा अभी बन रहा है। उसमें एक घंटा और लगेगा। | meetha abhi ban raha hai. usmein ek ghanta aur lagega. | The dessert is still cooking. It needs another hour.
+
+# padosi | 2 | si_door_closed | پڑوسی سے کچھ مانگنا | पड़ोसी से कुछ माँगना | padosi se kuchh maangna | Borrowing from a neighbour
+@ پڑوسی کا دروازہ۔ صبح سے بارش ہو رہی ہے۔ | पड़ोसी का दरवाज़ा। सुबह से बारिश हो रही है। | padosi ka darwaaza. subah se baarish ho rahi hai. | A neighbour's door. It has been raining since morning.
+> جو دروازے پر ہے | जो दरवाज़े पर है | jo darwaaze par hai | The one at the door
+= آپ کو ایک چیز تھوڑی دیر کے لیے چاہیے۔ | आपको एक चीज़ थोड़ी देर के लिए चाहिए। | aapko ek cheez thodi der ke liye chaahiye. | You want to borrow something for a little while.
+1 آپ کو شام تک کے لیے چھتری چاہیے۔ دفتر بہت دور ہے۔ | आपको शाम तक के लिए छतरी चाहिए। दफ़्तर बहुत दूर है। | aapko shaam tak ke liye chhatri chaahiye. daftar bahut door hai. | You need an umbrella until this evening. Your office is far away.
+2 آپ کو بالٹی چاہیے۔ گھر کی چھت سے پانی آ رہا ہے۔ | आपको बालटी चाहिए। घर की छत से पानी आ रहा है। | aapko baalti chaahiye. ghar ki chhat se paani aa raha hai. | You need a bucket. Water is coming through your roof.
+> جو گھر میں ہے | जो घर में है | jo ghar mein hai | The one at home
+= آپ کو مدد کرنی ہے، لیکن اپنی چیز واپس بھی چاہیے۔ | आपको मदद करनी है, लेकिन अपनी चीज़ वापस भी चाहिए। | aapko madad karni hai, lekin apni cheez waapas bhi chaahiye. | You want to help, but you also want your things back.
+1 آپ کے پاس ایک ہی چھتری ہے۔ آپ کو چار بجے باہر جانا ہے۔ | आपके पास एक ही छतरी है। आपको चार बजे बाहर जाना है। | aapke paas ek hi chhatri hai. aapko chaar baje baahar jaana hai. | You have only one umbrella. You're going out at four.
+2 آپ کا ایک برتن پچھلے مہینے سے اسی پڑوسی کے پاس ہے۔ | आपका एक बर्तन पिछले महीने से इसी पड़ोसी के पास है। | aapka ek bartan pichhle maheene se isi padosi ke paas hai. | This neighbour has had one of your pots since last month.
+
+# bag | 2 | bus | کھویا ہوا بیگ | खोया हुआ बैग | khoya hua bag | A lost bag
+@ بس اڈے کا دفتر۔ کھوئی ہوئی چیزیں یہاں رکھی جاتی ہیں۔ | बस अड्डे का दफ़्तर। खोई हुई चीज़ें यहाँ रखी जाती हैं। | bus adde ka daftar. khoyi hui cheezein yahaan rakhi jaati hain. | An office at the bus station, where lost things are kept.
+> مسافر | मुसाफ़िर | musaafir | The passenger
+= آپ کو اپنا بیگ واپس چاہیے۔ | आपको अपना बैग वापस चाहिए। | aapko apna bag waapas chaahiye. | You want your bag back.
+1 بیگ چھوٹا اور کالا ہے۔ اس میں چابی اور ایک کتاب ہے۔ | बैग छोटा और काला है। उसमें चाबी और एक किताब है। | bag chhota aur kaala hai. usmein chaabi aur ek kitaab hai. | The bag is small and black. There's a key and a book in it.
+2 بیگ بڑا اور لال ہے۔ وہ صبح کی بس میں رہ گیا تھا۔ | बैग बड़ा और लाल है। वह सुबह की बस में रह गया था। | bag bada aur laal hai. woh subah ki bus mein reh gaya tha. | The bag is big and red. It was left on the morning bus.
+> دفتر والا | दफ़्तर वाला | daftar waala | The person at the desk
+= آپ کو بیگ صرف اس کو دینا ہے جس کا وہ ہے۔ | आपको बैग सिर्फ़ उसको देना है जिसका वह है। | aapko bag sirf usko dena hai jiska woh hai. | You must give a bag only to the person it belongs to.
+1 آپ کے پاس دو چھوٹے کالے بیگ ہیں۔ ایک میں کتاب ہے، دوسرے میں کپڑے۔ | आपके पास दो छोटे काले बैग हैं। एक में किताब है, दूसरे में कपड़े। | aapke paas do chhote kaale bag hain. ek mein kitaab hai, doosre mein kapde. | You have two small black bags. One has a book in it, the other has clothes.
+2 آج کوئی لال بیگ نہیں آیا۔ صبح کی بس چھ بجے لوٹے گی۔ | आज कोई लाल बैग नहीं आया। सुबह की बस छह बजे लौटेगी। | aaj koi laal bag nahin aaya. subah ki bus chhah baje lautegi. | No red bag has come in today. The morning bus will be back at six.
+
+# kamra | 2 | home | کرائے کا کمرہ | किराए का कमरा | kiraaye ka kamra | A room to rent
+@ ایک خالی کمرہ، دوسری منزل پر۔ آپ دونوں اسے دیکھ رہے ہیں۔ | एक ख़ाली कमरा, दूसरी मंज़िल पर। आप दोनों उसे देख रहे हैं। | ek khaali kamra, doosri manzil par. aap donon use dekh rahe hain. | An empty room upstairs. You're both looking at it.
+> کرائے دار | किराएदार | kiraayedaar | The one who needs a room
+= آپ کو کم کرائے میں ایک اچھا کمرہ چاہیے۔ | आपको कम किराए में एक अच्छा कमरा चाहिए। | aapko kam kiraaye mein ek achchha kamra chaahiye. | You want a good room for a low rent.
+1 کرائے کے لیے آپ کے پاس صرف آٹھ ہزار ہیں۔ کمرہ اگلے ہفتے سے چاہیے۔ | किराए के लिए आपके पास सिर्फ़ आठ हज़ार हैं। कमरा अगले हफ़्ते से चाहिए। | kiraaye ke liye aapke paas sirf aath hazaar hain. kamra agle hafte se chaahiye. | You have only 8,000 for the rent. You need the room from next week.
+2 آپ کے پاس ایک بلی ہے، اور کام سے لوٹنے میں رات کے گیارہ بج جاتے ہیں۔ | आपके पास एक बिल्ली है, और काम से लौटने में रात के ग्यारह बज जाते हैं। | aapke paas ek billi hai, aur kaam se lautne mein raat ke gyaarah baj jaate hain. | You have a cat, and you get back from work at eleven at night.
+> مکان مالک | मकान मालिक | makaan maalik | The owner
+= آپ کو ایسا کرائے دار چاہیے جو بہت دن رہے اور شور نہ کرے۔ | आपको ऐसा किराएदार चाहिए जो बहुत दिन रहे और शोर न करे। | aapko aisa kiraayedaar chaahiye jo bahut din rahe aur shor na kare. | You want someone quiet who will stay a long time.
+1 کرایہ دس ہزار ہے۔ پانی صرف صبح آتا ہے۔ | किराया दस हज़ार है। पानी सिर्फ़ सुबह आता है। | kiraaya das hazaar hai. paani sirf subah aata hai. | The rent is 10,000. The water comes only in the morning.
+2 باہر کا دروازہ رات دس بجے بند ہو جاتا ہے۔ آپ کو گھر میں جانور پسند نہیں۔ | बाहर का दरवाज़ा रात दस बजे बंद हो जाता है। आपको घर में जानवर पसंद नहीं। | baahar ka darwaaza raat das baje band ho jaata hai. aapko ghar mein jaanwar pasand nahin. | The front door is locked at ten at night. You don't like animals in the house.
+
+# milna | 2 | friends | ملنے کا وقت | मिलने का वक़्त | milne ka waqt | Making a plan
+@ دو دوست فون پر۔ آج جمعہ ہے۔ | दो दोस्त फ़ोन पर। आज शुक्रवार है। | do dost phone par. aaj shukrawaar hai. | Two friends on the phone. It's Friday.
+> جس نے فون کیا | जिसने फ़ोन किया | jisne phone kiya | The one who called
+= آپ کو ہفتے یا اتوار کو دوست سے ملنا ہے، اور کہیں باہر گھومنا ہے۔ | आपको शनिवार या इतवार को दोस्त से मिलना है, और कहीं बाहर घूमना है। | aapko shaniwaar ya itwaar ko dost se milna hai, aur kahin baahar ghoomna hai. | You want to see your friend on Saturday or Sunday, and to go out somewhere.
+1 ہفتے کو چار بجے تک آپ کو کام ہے۔ | शनिवार को चार बजे तक आपको काम है। | shaniwaar ko chaar baje tak aapko kaam hai. | On Saturday you're working until four.
+2 اس مہینے آپ کے پاس پیسے کم ہیں۔ | इस महीने आपके पास पैसे कम हैं। | is maheene aapke paas paise kam hain. | You're short of money this month.
+> جس نے فون اٹھایا | जिसने फ़ोन उठाया | jisne phone uthaaya | The one who answered
+= آپ کو بھی ملنا ہے، لیکن کہیں بیٹھ کر آرام سے باتیں کرنی ہیں۔ | आपको भी मिलना है, लेकिन कहीं बैठकर आराम से बातें करनी हैं। | aapko bhi milna hai, lekin kahin baithkar aaraam se baatein karni hain. | You want to meet too, but to sit somewhere and talk in peace.
+1 آپ کے پاس ہفتے کی صبح اور اتوار کی شام خالی ہے۔ | आपके पास शनिवार की सुबह और इतवार की शाम ख़ाली है। | aapke paas shaniwaar ki subah aur itwaar ki shaam khaali hai. | You're free on Saturday morning and on Sunday evening.
+2 دونوں دن بارش ہوگی، اور آپ کو زکام ہے۔ | दोनों दिन बारिश होगी, और आपको ज़ुकाम है। | donon din baarish hogi, aur aapko zukaam hai. | It's going to rain on both days, and you have a cold.
+
+# school | 2 | school | اسکول میں بات چیت | स्कूल में बातचीत | school mein baatcheet | A talk at school
+@ اسکول کا ایک کمرہ۔ بچے گھر جا چکے ہیں۔ | स्कूल का एक कमरा। बच्चे घर जा चुके हैं। | school ka ek kamra. bachche ghar ja chuke hain. | A classroom. The children have gone home.
+> بچے کے گھر سے | बच्चे के घर से | bachche ke ghar se | The child's parent
+= آپ کو اپنے بچے کی فکر ہے۔ آپ کو ٹیچر کی مدد چاہیے۔ | आपको अपने बच्चे की फ़िक्र है। आपको टीचर की मदद चाहिए। | aapko apne bachche ki fikr hai. aapko teacher ki madad chaahiye. | You're worried about your child. You want the teacher's help.
+1 بچے کو گھر کے کام میں رات کے گیارہ بج جاتے ہیں۔ | बच्चे को घर के काम में रात के ग्यारह बज जाते हैं। | bachche ko ghar ke kaam mein raat ke gyaarah baj jaate hain. | The child's homework goes on until eleven at night.
+2 آپ کا گھر اس شہر میں نیا ہے۔ بچے کا یہاں کوئی دوست نہیں۔ | आपका घर इस शहर में नया है। बच्चे का यहाँ कोई दोस्त नहीं। | aapka ghar is shehar mein naya hai. bachche ka yahaan koi dost nahin. | You're new in this city. Your child has no friends here.
+> ٹیچر | टीचर | teacher | The teacher
+= آپ کو یہ بچہ پسند ہے، اور آپ کو گھر والوں کا ساتھ چاہیے۔ | आपको यह बच्चा पसंद है, और आपको घर वालों का साथ चाहिए। | aapko yeh bachcha pasand hai, aur aapko ghar waalon ka saath chaahiye. | You like this child, and you want the family to work with you.
+1 بچہ روز دیر سے آتا ہے۔ گھر کا کام صرف آدھے گھنٹے کا ہے۔ | बच्चा रोज़ देर से आता है। घर का काम सिर्फ़ आधे घंटे का है। | bachcha roz der se aata hai. ghar ka kaam sirf aadhe ghante ka hai. | The child comes late every day. The homework should take only half an hour.
+2 بچہ تصویریں بہت اچھی بناتا ہے۔ ہفتے کو بچوں کا ایک کھیل ہے۔ | बच्चा तस्वीरें बहुत अच्छी बनाता है। शनिवार को बच्चों का एक खेल है। | bachcha tasveerein bahut achchhi banaata hai. shaniwaar ko bachchon ka ek khel hai. | The child draws very well. There's a children's game on Saturday.
+
+# cycle | 2 | bike | سائیکل ٹھیک کرانا | साइकिल ठीक कराना | cycle theek karaana | Getting a bicycle repaired
+@ سڑک پر سائیکل ٹھیک کرنے کی چھوٹی سی دکان۔ صبح کا وقت ہے۔ | सड़क पर साइकिल ठीक करने की छोटी सी दुकान। सुबह का वक़्त है। | sadak par cycle theek karne ki chhoti si dukaan. subah ka waqt hai. | A small bicycle repair stall on the street, in the morning.
+> سائیکل والا | साइकिल वाला | cycle waala | The one with the bicycle
+= آپ کو سائیکل پر کم سے کم پیسے خرچ کرنے ہیں۔ | आपको साइकिल पर कम से कम पैसे ख़र्च करने हैं। | aapko cycle par kam se kam paise kharch karne hain. | You want to spend as little as you can on the bicycle.
+1 سائیکل رکتی نہیں ہے۔ نو بجے آپ کو کام پر پہنچنا ہے۔ | साइकिल रुकती नहीं है। नौ बजे आपको काम पर पहुँचना है। | cycle rukti nahin hai. nau baje aapko kaam par pahunchna hai. | The bicycle won't stop when it should. You have to be at work at nine.
+2 آپ کو یہ سائیکل بیچنی ہے۔ وہ دس سال پرانی ہے۔ | आपको यह साइकिल बेचनी है। वह दस साल पुरानी है। | aapko yeh cycle bechni hai. woh das saal puraani hai. | You want to sell this bicycle. It's ten years old.
+> دکاندار | दुकानदार | dukaandaar | The repairer
+= آپ کو اچھا کام کرنا ہے، تاکہ گاہک پھر آئے۔ | आपको अच्छा काम करना है, ताकि गाहक फिर आए। | aapko achchha kaam karna hai, taaki gaahak phir aaye. | You want to do good work, so that the customer comes back.
+1 ایک پہیہ بھی خراب ہے۔ پورا کام دوپہر تک ہوگا۔ | एक पहिया भी ख़राब है। पूरा काम दोपहर तक होगा। | ek pahiya bhi kharaab hai. poora kaam dopahar tak hoga. | One wheel is bad as well. The whole job will take until midday.
+2 آپ کی دکان پرانی سائیکلیں بھی خریدتی ہے، لیکن اس کے دونوں پہیے بدلنے ہوں گے۔ | आपकी दुकान पुरानी साइकिलें भी ख़रीदती है, लेकिन इसके दोनों पहिए बदलने होंगे। | aapki dukaan puraani cyclein bhi khareedti hai, lekin iske donon pahiye badalne honge. | Your shop also buys old bicycles, but both wheels on this one need changing.
+
+# gaadi | 3 | mechanic | گاڑی ٹھیک کرانا | गाड़ी ठीक कराना | gaadi theek karaana | Getting the car repaired
+@ گاڑیاں ٹھیک کرنے کی دکان۔ باہر دو گاڑیاں اور کھڑی ہیں۔ | गाड़ियाँ ठीक करने की दुकान। बाहर दो गाड़ियाँ और खड़ी हैं। | gaadiyaan theek karne ki dukaan. baahar do gaadiyaan aur khadi hain. | A garage. Two other cars are waiting outside.
+> گاڑی والا | गाड़ी वाला | gaadi waala | The one with the car
+= آپ کو گاڑی ٹھیک کرانی ہے، اور پہلے سے جاننا ہے کہ کتنا خرچ ہوگا۔ | आपको गाड़ी ठीक करानी है, और पहले से जानना है कि कितना ख़र्च होगा। | aapko gaadi theek karaani hai, aur pehle se jaanna hai ki kitna kharch hoga. | You want the car repaired, and you want to know beforehand what it will cost.
+1 بریک لگانے پر عجیب سی آواز آتی ہے۔ کل صبح آپ کو دوسرے شہر جانا ہے۔ | ब्रेक लगाने पर अजीब सी आवाज़ आती है। कल सुबह आपको दूसरे शहर जाना है। | brake lagaane par ajeeb si aawaaz aati hai. kal subah aapko doosre shehr jaana hai. | There's a strange noise when you brake. Tomorrow morning you have to go to another city.
+2 گاڑی پچھلے ہفتے یہیں ٹھیک ہوئی تھی، اور آج پھر راستے میں بند ہو گئی۔ | गाड़ी पिछले हफ़्ते यहीं ठीक हुई थी, और आज फिर रास्ते में बंद हो गई। | gaadi pichhle hafte yahin theek hui thi, aur aaj phir raaste mein band ho gayi. | The car was repaired here last week, and today it stopped on the road again.
+> مستری | मिस्त्री | mistri | The mechanic
+= آپ کو پہلے پوری بات سمجھنی ہے، پھر صحیح دام بتانا ہے۔ | आपको पहले पूरी बात समझनी है, फिर सही दाम बताना है। | aapko pehle poori baat samajhni hai, phir sahi daam bataana hai. | First you want to understand the whole problem, and then give a fair price.
+1 ایک پرزہ باہر سے منگوانا پڑے گا۔ وہ پرسوں آئے گا۔ | एक पुर्ज़ा बाहर से मँगवाना पड़ेगा। वह परसों आएगा। | ek purza baahar se mangwaana padega. woh parson aayega. | One part has to be ordered. It will come the day after tomorrow.
+2 اس بار خرابی دوسری ہے۔ بیٹری پرانی ہے، اور اس کے پیسے الگ ہیں۔ | इस बार ख़राबी दूसरी है। बैटरी पुरानी है, और उसके पैसे अलग हैं। | is baar kharaabi doosri hai. battery puraani hai, aur uske paise alag hain. | This time it's a different fault. The battery is old, and it costs extra.
+
+# baal | 3 | barber | بال کٹوانے جانا | बाल कटवाने जाना | baal katwaane jaana | At the hairdresser's
+@ بال کاٹنے کی دکان۔ ایک کرسی خالی ہے۔ | बाल काटने की दुकान। एक कुर्सी ख़ाली है। | baal kaatne ki dukaan. ek kursi khaali hai. | A hairdresser's. One chair is free.
+> گاہک | गाहक | gaahak | The customer
+= آپ کو بال کٹوانے ہیں، لیکن بالکل ویسے جیسے آپ کو پسند ہیں۔ | आपको बाल कटवाने हैं, लेकिन बिल्कुल वैसे जैसे आपको पसंद हैं। | aapko baal katwaane hain, lekin bilkul waise jaise aapko pasand hain. | You want your hair cut, but exactly the way you like it.
+1 شام کو گھر میں شادی ہے۔ بال زیادہ چھوٹے نہیں ہونے چاہییں۔ | शाम को घर में शादी है। बाल ज़्यादा छोटे नहीं होने चाहिए। | shaam ko ghar mein shaadi hai. baal zyaada chhote nahin hone chaahiye. | There's a wedding in the family this evening. Your hair mustn't be too short.
+2 گرمی بہت ہے، اور آپ کو کچھ بالکل نیا چاہیے۔ پچھلی بار کا کٹ آپ کو پسند نہیں آیا تھا۔ | गर्मी बहुत है, और आपको कुछ बिल्कुल नया चाहिए। पिछली बार का कट आपको पसंद नहीं आया था। | garmi bahut hai, aur aapko kuchh bilkul naya chaahiye. pichhli baar ka cut aapko pasand nahin aaya tha. | It's very hot, and you want something quite new. You didn't like the cut you had last time.
+> بال کاٹنے والا | बाल काटने वाला | baal kaatne waala | The hairdresser
+= آپ کو گاہک کو خوش کرنا ہے، اور ساتھ ساتھ باتیں بھی کرنی ہیں۔ | आपको गाहक को ख़ुश करना है, और साथ-साथ बातें भी करनी हैं। | aapko gaahak ko khush karna hai, aur saath-saath baatein bhi karni hain. | You want to please the customer, and chat while you work.
+1 بیس منٹ میں ایک اور گاہک آنے والا ہے۔ | बीस मिनट में एक और गाहक आने वाला है। | bees minute mein ek aur gaahak aane waala hai. | Another customer is coming in twenty minutes.
+2 آپ کے خیال میں گاہک پر لمبے بال اچھے لگتے ہیں۔ | आपके ख़याल में गाहक पर लंबे बाल अच्छे लगते हैं। | aapke khayaal mein gaahak par lambe baal achchhe lagte hain. | You think long hair suits this customer.
+
+# doctor | 3 | doctor | ڈاکٹر سے بات | डॉक्टर से बात | doctor se baat | Talking to a doctor
+@ ڈاکٹر کا کمرہ۔ باہر اور لوگ بیٹھے ہیں۔ | डॉक्टर का कमरा। बाहर और लोग बैठे हैं। | doctor ka kamra. baahar aur log baithe hain. | The doctor's room. Other people are waiting outside.
+> مریض | मरीज़ | mareez | The patient
+= آپ کو بتانا ہے کہ کیا ہوا ہے، اور جاننا ہے کہ اب کیا کرنا ہوگا۔ | आपको बताना है कि क्या हुआ है, और जानना है कि अब क्या करना होगा। | aapko bataana hai ki kya hua hai, aur jaanna hai ki ab kya karna hoga. | You want to say what's wrong, and find out what to do now.
+1 تین دن سے پیٹ میں درد ہے۔ کچھ دواؤں سے آپ کو تکلیف ہوتی ہے۔ | तीन दिन से पेट में दर्द है। कुछ दवाओं से आपको तकलीफ़ होती है। | teen din se pet mein dard hai. kuchh dawaaon se aapko takleef hoti hai. | You've had a stomach ache for three days. Some medicines don't agree with you.
+2 کھانسی دو ہفتے سے ہے، اور رات کو نیند نہیں آتی۔ کام سے چھٹی ملنا مشکل ہے۔ | खाँसी दो हफ़्ते से है, और रात को नींद नहीं आती। काम से छुट्टी मिलना मुश्किल है। | khaansi do hafte se hai, aur raat ko neend nahin aati. kaam se chhutti milna mushkil hai. | You've had a cough for two weeks, and can't sleep at night. It's hard to get time off work.
+> ڈاکٹر | डॉक्टर | doctor | The doctor
+= آپ کو سب کچھ پوچھنا ہے، پھر آسان لفظوں میں سمجھانا ہے۔ | आपको सब कुछ पूछना है, फिर आसान लफ़्ज़ों में समझाना है। | aapko sab kuchh poochhna hai, phir aasaan lafzon mein samjhaana hai. | You want to ask about everything, and then explain in easy words.
+1 پہلے خون کی جانچ ضروری ہے۔ وہ صبح خالی پیٹ ہوتی ہے۔ | पहले ख़ून की जाँच ज़रूरी है। वह सुबह ख़ाली पेट होती है। | pehle khoon ki jaanch zaroori hai. woh subah khaali pet hoti hai. | A blood test is needed first. It's done in the morning, before eating.
+2 کوئی بڑی بات نہیں، لیکن ایک ہفتہ آرام ضروری ہے۔ | कोई बड़ी बात नहीं, लेकिन एक हफ़्ता आराम ज़रूरी है। | koi badi baat nahin, lekin ek hafta aaraam zaroori hai. | It's nothing serious, but a week of rest is needed.
+
+# bank | 3 | bank | بینک میں | बैंक में | bank mein | At the bank
+@ بینک کی کھڑکی۔ بند ہونے میں آدھا گھنٹہ ہے۔ | बैंक की खिड़की। बंद होने में आधा घंटा है। | bank ki khidki. band hone mein aadha ghanta hai. | The counter of a bank, half an hour before it closes.
+> گاہک | गाहक | gaahak | The customer
+= آپ کو یہ کام آج ہی پورا کرنا ہے۔ | आपको यह काम आज ही पूरा करना है। | aapko yeh kaam aaj hi poora karna hai. | You want to get this done today.
+1 آپ کو نیا کھاتا کھلوانا ہے۔ گھر کا پتا ابھی بدلا ہے۔ | आपको नया खाता खुलवाना है। घर का पता अभी बदला है। | aapko naya khaata khulwaana hai. ghar ka pata abhi badla hai. | You want to open an account. Your address has just changed.
+2 کارڈ مشین میں پھنس گیا ہے، اور آپ کے پاس پیسے نہیں ہیں۔ | कार्ड मशीन में फँस गया है, और आपके पास पैसे नहीं हैं। | card machine mein phans gaya hai, aur aapke paas paise nahin hain. | Your card is stuck in the machine, and you have no cash.
+> بینک والا | बैंक वाला | bank waala | The bank clerk
+= آپ کو مدد کرنی ہے، لیکن ہر کاغذ دیکھنا ضروری ہے۔ | आपको मदद करनी है, लेकिन हर काग़ज़ देखना ज़रूरी है। | aapko madad karni hai, lekin har kaaghaz dekhna zaroori hai. | You want to help, but every paper has to be checked.
+1 دو تصویریں اور پتے کا کوئی کاغذ چاہیے۔ | दो तस्वीरें और पते का कोई काग़ज़ चाहिए। | do tasveerein aur pate ka koi kaaghaz chaahiye. | Two photos and something that proves the address are needed.
+2 نیا کارڈ پانچ دن میں آئے گا۔ آج پیسے صرف فارم بھر کر ملیں گے۔ | नया कार्ड पाँच दिन में आएगा। आज पैसे सिर्फ़ फ़ॉर्म भरकर मिलेंगे। | naya card paanch din mein aayega. aaj paise sirf form bharkar milenge. | A new card takes five days. Today money is given only with a form.
+
+# meeting | 3 | office | کام کی میٹنگ | काम की मीटिंग | kaam ki meeting | A meeting at work
+@ دفتر کا ایک کمرہ۔ میٹنگ ابھی شروع ہوئی ہے۔ | दफ़्तर का एक कमरा। मीटिंग अभी शुरू हुई है। | daftar ka ek kamra. meeting abhi shuru hui hai. | A room at the office. The meeting has just begun.
+> ساتھ کام کرنے والا | साथ काम करने वाला | saath kaam karne waala | The colleague
+= آپ کو اپنی بات رکھنی ہے، اور سب کی رائے بھی سننی ہے۔ | आपको अपनी बात रखनी है, और सबकी राय भी सुननी है। | aapko apni baat rakhni hai, aur sabki raay bhi sunni hai. | You want to put your point across, and hear what the others think.
+1 کام ایک ہفتہ پیچھے چل رہا ہے۔ آپ کو ایک اور آدمی کی مدد چاہیے۔ | काम एक हफ़्ता पीछे चल रहा है। आपको एक और आदमी की मदद चाहिए। | kaam ek hafta peechhe chal raha hai. aapko ek aur aadmi ki madad chaahiye. | The work is a week behind. You need one more person to help.
+2 آپ کے پاس کام کا ایک نیا طریقہ ہے۔ اس سے وقت بچے گا، لیکن سب کو سیکھنا پڑے گا۔ | आपके पास काम का एक नया तरीक़ा है। उससे वक़्त बचेगा, लेकिन सबको सीखना पड़ेगा। | aapke paas kaam ka ek naya tareeqa hai. usse waqt bachega, lekin sabko seekhna padega. | You have a new way to do the work. It will save time, but everyone will have to learn it.
+> دفتر کا بڑا | दफ़्तर का बड़ा | daftar ka bada | The boss
+= آپ کو آج ہی طے کرنا ہے کہ اب کون کیا کرے گا۔ | आपको आज ही तय करना है कि अब कौन क्या करेगा। | aapko aaj hi tay karna hai ki ab kaun kya karega. | You want to settle today who does what from now on.
+1 نئے لوگوں کے لیے پیسے نہیں ہیں۔ تاریخ بدلنا ممکن ہے۔ | नए लोगों के लिए पैसे नहीं हैं। तारीख़ बदलना मुमकिन है। | naye logon ke liye paise nahin hain. taareekh badalna mumkin hai. | There's no money for more people. The date can be changed.
+2 پرانا طریقہ آپ کا بنایا ہوا ہے، اور آپ کو وہی پسند ہے۔ | पुराना तरीक़ा आपका बनाया हुआ है, और आपको वही पसंद है। | puraana tareeqa aapka banaaya hua hai, aur aapko wahi pasand hai. | The old way is one you made yourself, and you like it.
+
+# do_lafz | 3 | speaking | خوشی کے موقعے پر دو لفظ | ख़ुशी के मौक़े पर दो लफ़्ज़ | khushi ke mauqe par do lafz | A few words at a celebration
+@ شادی کا گھر۔ کھانا ہو چکا ہے، اور سب بیٹھے ہیں۔ | शादी का घर। खाना हो चुका है, और सब बैठे हैं। | shaadi ka ghar. khaana ho chuka hai, aur sab baithe hain. | A house where there's a wedding. Everyone has eaten and is sitting down.
+> بولنے والا | बोलने वाला | bolne waala | The speaker
+= آپ کو سب کے سامنے دو منٹ کچھ اچھا کہنا ہے۔ | आपको सबके सामने दो मिनट कुछ अच्छा कहना है। | aapko sabke saamne do minute kuchh achchha kehna hai. | You have to say something nice in front of everyone for two minutes.
+1 دلہا آپ کا پرانا دوست ہے۔ ایک بار وہ اپنے ہی امتحان میں سو گیا تھا۔ | दूल्हा आपका पुराना दोस्त है। एक बार वह अपने ही इम्तिहान में सो गया था। | doolha aapka puraana dost hai. ek baar woh apne hi imtihaan mein so gaya tha. | The groom is an old friend of yours. Once he fell asleep in his own exam.
+2 دلہن آپ کے ساتھ کام کرتی ہے۔ باقی لوگ آپ کو نہیں جانتے۔ | दुल्हन आपके साथ काम करती है। बाक़ी लोग आपको नहीं जानते। | dulhan aapke saath kaam karti hai. baaqi log aapko nahin jaante. | The bride works with you. The others don't know you.
+> گھر کا بڑا | घर का बड़ा | ghar ka bada | The head of the family
+= آپ کو مہمان کو بولنے کے لیے بلانا ہے، اور پھر شکریہ ادا کرنا ہے۔ | आपको मेहमान को बोलने के लिए बुलाना है, और फिर शुक्रिया अदा करना है। | aapko mehmaan ko bolne ke liye bulaana hai, aur phir shukriya ada karna hai. | You have to invite the guest to speak, and thank them afterwards.
+1 سب ہنسنے کے موڈ میں ہیں۔ آپ کو مہمان سے ایک قصہ سننا ہے۔ | सब हँसने के मूड में हैं। आपको मेहमान से एक क़िस्सा सुनना है। | sab hansne ke mood mein hain. aapko mehmaan se ek qissa sunna hai. | Everyone wants to laugh. You want to hear a story from the guest.
+2 دادی جان کو کم سنائی دیتا ہے۔ انہیں ہر بات صاف سننی ہے۔ | दादी जान को कम सुनाई देता है। उन्हें हर बात साफ़ सुननी है। | daadi jaan ko kam sunaai deta hai. unhein har baat saaf sunni hai. | Grandmother is hard of hearing. She wants to hear every word clearly.

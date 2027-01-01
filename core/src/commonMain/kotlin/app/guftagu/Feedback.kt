@@ -56,8 +56,9 @@ data class FeedbackNote(
         private val VALID_APPS = setOf("en", "hi", "ur")
         private val VALID_SURFACES = setOf("android", "ios", "web")
         private val PRIVATE_ROUTES = setOf(
-            "nurturer", "pair", "paired", "studio", "tell", "told", "life",
-            "ask", "asking", "video", "videos", "scene", "tell-prompt",
+            "nurturer", "pair", "paired", "studio", "recordings", "tell", "told", "life",
+            "ask", "asking", "lifetalk", AskMore.PAGE, AskMore.ONE, Discussions.PAGE, Discussions.ONE, "video", "videos", "scene", "tell-prompt",
+            LifeLists.PAGE, LifeLists.ONE, Events.STEP, Swaps.ONE, Lists.PAGE, News.PAGE, Behind.PAGE, Behind.ASK, Weeks.PAGE, Weeks.TELL, Sentences.PAGE, Tales.PAGE, Tales.ONE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Week.PAGE, Week.ONE, Week.ROOM, PassOn.PAGE, Writing.PAGE, Writing.ONE, Groups.PAGE, Groups.ONE, Shared.PAGE, Shared.ALBUM, Shared.HEAR, Noticing.PAGE, Noticing.ASK, Retellings.PAGE, Retellings.TELL, GuideStories.PAGE, GuideStories.TELL, ToFriend.PAGE, TenSteps.PAGE, TenSteps.SPEAK, TenSteps.REPLY, LookBack.PAGE, LookBack.MINUTES,
         )
 
         /** Personal recordings, nurturer pairing, and user-private notes never allow remote feedback. */
@@ -73,8 +74,8 @@ data class FeedbackNote(
             if (route.isEmpty()) {
                 val home = when (tab) {
                     0 -> "today"
-                    1 -> "reading"
-                    2 -> "library"
+                    1 -> "library"
+                    2 -> "practise"
                     else -> "progress"
                 }
                 return FeedbackTarget("app", home)
@@ -92,10 +93,12 @@ data class FeedbackNote(
                 "chai", "make" -> FeedbackTarget("make", arg.ifBlank { "chai" })
                 "strip" -> FeedbackTarget("strip", arg.ifBlank { "strip" })
                 "strips" -> FeedbackTarget("strip", "list")
+                Unseen.KIND, Unseen.FIRST -> FeedbackTarget("page", if (arg.isBlank()) Unseen.KIND else "${Unseen.KIND}:$arg")
+                Plots.KIND -> FeedbackTarget("page", "${Plots.KIND}:${arg.substringBefore(':')}")
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })
-                "form" -> FeedbackTarget("page", if (arg.isBlank()) "form" else "form:$arg")
+                "form", "act", Reads.PAGE -> FeedbackTarget("page", if (arg.isBlank()) head else "$head:$arg")
                 else -> FeedbackTarget("page", head.take(40))
             }?.takeIf { !isPrivateTarget(it.kind, it.target) }
         }

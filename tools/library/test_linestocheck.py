@@ -20,10 +20,14 @@ def texts(name, kinds, only=None):
 
 def test_no_talk_or_chai_line_is_missing():
     sheet = c.SHEET.read_text(encoding='utf8')
-    talk, chai = texts('real.txt', '=<', '# talk'), texts('make.txt', '>*=~+!-.')
+    talk, chai = texts('real.txt', '=<', '# talk') + texts('real.txt', '=<', '# act'), texts('make.txt', '>*=~+!-.')
     assert talk and chai
     for ur in set(talk + chai):
         assert sheet.count(f'{ur}\n') + sheet.count(f'| {ur} |') >= (talk + chai).count(ur), ur
+
+
+def test_an_act_says_who_is_speaking_to_whom():
+    assert '- Who: A student, to the head teacher\n' in c.sheet()
 
 
 def test_the_committed_sheet_is_up_to_date():
@@ -99,7 +103,7 @@ def test_the_recordings_check_can_be_run_as_written():
 def test_the_lines_on_who_is_speaking_to_whom_are_to_be_heard():
     sheet = c.sheet()
     assert '(set `you`)' in sheet
-    for id in ('hum', 'mereko'):
+    for id in c.FORMS:
         assert f'(set `{id}`)' in sheet, id
         lines = texts('real.txt', '=', f'# form | {id}')
         assert len(lines) >= 9, id

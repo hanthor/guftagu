@@ -16,7 +16,7 @@ enum class Phase(
         1,
         "Here and now",
         "I'm new, or I only recognize a few greetings and words.",
-        "Visual videos, picture books, and pointing with a helper.",
+        "Visual videos, picture books, and pointing with a guide.",
         350f,
         10f,
     ),

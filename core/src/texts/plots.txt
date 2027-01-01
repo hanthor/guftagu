@@ -1,0 +1,213 @@
+// What happens in each local story of stories.txt and tales.txt, told beforehand in English, a part for each day (docs/spec/phase-3.md, P3-10). Plots.kt has the rules.
+// "# plot" and the story's id, then a line for each part, two to five of them. The last one tells the end: nothing is kept back, since knowing the plot is the point.
+// Written from our own versions of the stories and in our own words. Names are spelt as in the story's English, so that they can be picked out by ear.
+// The familiar stories in bridge.txt have none, because their plots are known already. PlotsTest checks that every other story has one.
+// What was read is kept by story and number of the part: don't change an id, and add a part only at the end.
+
+# plot nawab
+Two noblemen, nawabs, are waiting on the platform at Lucknow. Lucknow is known for its manners, and the two of them have more than anyone. The train comes in. One bows and asks the other to get on first. The other wouldn't dream of it.
+They go on like this, "after you", "no, after you", with the other passengers stuck behind them and too polite to complain. The whistle blows and the train leaves without them. One nawab smiles: at least they haven't missed their manners.
+
+# plot barish
+It is June, just before the monsoon, and the heat is at its worst. The power has been off since morning, so even the fan hangs still. Then black clouds come over and a cool wind starts to blow.
+The first drop falls and the smell of wet earth rises. Children run shouting into the lane. The neighbour calls everyone over, because she is frying pakoras. Nobody thinks about the electricity again that day.
+
+# plot chaay
+Uncle Raheem has a small tea shop on the corner. A student comes every day, drinks his tea and asks for it to be put on his account. Months pass. Uncle Raheem never once asks him for the money.
+Years later a big car stops outside the shop. The student gets out. He is a well-known doctor now, and he has come to settle his account.
+Uncle Raheem opens the old notebook and turns to the page. It is blank. He never wrote anything down. Nobody, he says, keeps accounts of blessings.
+
+# plot bhool
+In Lucknow stands the Bara Imambara, with a famous maze inside it. A nawab had it built during a famine, so that hungry people would have work and wouldn't need to beg.
+The teller and some friends go to see the maze. They decide that they don't need a guide and can find their own way round.
+Half an hour later they are standing at the same door for the third time. In the end a child comes along, laughing at them, and leads them out.
+
+# plot khat
+Arif has moved away for a new job and writes to his mother. He greets her and says that all is well, but that he misses her cooking. His office is a long way from where he lives, so he leaves early every morning.
+At first he felt lost there. Now he has made some friends. If he gets leave at Eid he will come home. He sends his regards to his father, and tells his mother to look after her health.
+
+# plot zaban
+This isn't a story but a few thoughts. Ask a vegetable-seller in Lucknow whether he speaks Hindi or Urdu, and he may just laugh. In everyday talk you can hardly tell the two apart.
+They part when the talk turns learned or literary. Then Urdu leans on Persian and Arabic, and Hindi on Sanskrit. They are written differently too. But the songs, the insults and the words of love are the same. People call this shared way of life Ganga-Jamuni, after two rivers that meet.
+
+# plot banaras
+It is not yet light in Banaras, but the steps down to the Ganga are already awake. The breeze is cool, and temple bells sound from far off. An old boatman lowers his boat into the river, and people sit on the steps with hot tea in clay cups.
+Then the first ray of sun touches the water and the whole city turns gold. A few travellers take photos. Most people only sit and feel the quiet. Soon everyone goes off to the day's work, but a morning like that stays with you.
+
+# plot patr
+Priya has started work in another town and writes to her parents. She hopes they are well. She is fine, but she misses her mother's warm parathas. The work seemed hard at first and is easier now.
+She has made two good friends at the office, and they eat lunch together. At Diwali she gets four days off, and she will come home by train. She asks her parents to take care of themselves.
+
+# plot birbal
+On a cold night the emperor Akbar makes an offer: whoever can stand in icy water until morning will get a prize. A poor man stands in the river all night. At dawn he comes to the palace to collect it.
+Akbar asks how he bore the cold. He says that he kept his eyes on a lamp far away in the palace. Then the lamp kept him warm, say the courtiers, and he is given nothing.
+Birbal, the emperor's clever minister, says nothing about it. The next day he hangs a pot of khichdi, rice and lentils, at the top of a tall bamboo pole, and lights a tiny fire on the ground below.
+Akbar laughs: how can the pot ever cook from so far away? The same way, says Birbal, that the lamp kept the poor man warm. Akbar understands, and gives the man his prize.
+
+# plot haircut
+Once a year Sringeri Srinivas has his long hair cut, and today is the day. He goes to the village barber, but the barber has no time. He asks his wife. She has no time for it either.
+He tries a friend who is a tailor, and then another who is a carpenter. Each says the same: no time today for hair as long as that. It looks as if nobody will cut it.
+He walks into the forest in tears, sits down by a cave and cries aloud. How will he keep his promise to cut his hair today? But a tiger is asleep in that cave, and the noise is getting on its nerves.
+The tiger comes out roaring and waves its paws at him. Sringeri Srinivas is so frightened that all his hair falls out. He runs home, the tiger goes back to sleep, and there will be no need for a haircut for a long time.
+
+# plot kitaben
+Grandpa gives two children some money and sends them off to buy books. They are delighted, and full of questions: now or later, the big market or the small shop, alone or with someone? They decide to go at once, just the two of them, to the small shop.
+The shop is little but full of books, and the man who runs it knows them. Do they want one with pictures, one with stories, a thin one? They can't make up their minds. He smiles, shows them which books are where, and tells them to take what they like.
+They each pick up some books, one on the floor and one on a chair, and read. It's so quiet that two hours go by. After that they know: a fat book of stories for one, and a big book of pictures for the other.
+They run home and climb onto Grandpa's bed. He sits them down beside him, and they go on reading and reading.
+
+# plot shadi
+An uncle is getting married in the village, and the whole family is going there by train. The child who tells the story is first at the station, with Mummy, Papa, a brother and a lot of bags. The train isn't here yet.
+The rest arrive one by one: Grandfather walking slowly with his stick, and Grandmother with a big bag that may be full of food. The children are hungry and thirsty, but Mother says to wait for the train. An aunt and another uncle come too, with a suitcase full of fine clothes.
+The train comes in and everyone pushes to get on. But somebody is missing: the uncle whose wedding it is! Father and Grandfather look for him, and Mother is worried. Only Grandmother is smiling.
+Look over there, she says. The young uncle comes running, calling out that he's sorry. They all sit down, and the train pulls out of the station.
+
+# plot ainak
+Nani, the grandmother, is always losing her glasses, and without them she can't look for them. So her granddaughter Richa is her eyes. Usually they're in the bathroom, on the bed, or up on Nani's own forehead.
+This time they aren't in any of the usual places. Richa decides to work like a detective and find out what Nani has been doing all day.
+Nani says she did nothing special. She only had tea and a long gossip with Veena's mother-in-law, who ate up all the laddoos. But the family knows more: Nani also wrote a letter about her pension, talked for ages on the phone, finished knitting a sweater and went for a walk.
+Now Richa has clues. She finds the glasses on the desk, wrapped in wool, beside the pen and under the phone, and half a laddoo with them. She means to save up and buy Nani a second pair for her birthday.
+
+# plot kabadi
+School is almost over and Cheenu can't sit still. From outside comes a bell, and a voice calling for old paper and scrap. It's Cheenu's father, who buys what people throw away. Cheenu is the only child whose father comes to fetch him, and runs out beaming.
+Cheenu rides on the cart and the two of them call out together. At a block of flats they take empty sacks and go from door to door for newspapers, magazines and bottles. Then they go up in the lift.
+On the fifth floor there are books as well. Cheenu packs the sack so that the books lie on top, where they can be seen, and then helps to push the heavy cart home.
+When everything has been put away, Father calls Cheenu: there's something for you. It is the very book that Cheenu had been looking at all afternoon. That evening Cheenu has to be called three times for dinner.
+
+# plot tara
+Tara is on a slow night train, alone. Another passenger asks whether she has run away from home. No, no, she says. In the morning she gets off and crosses the Ganga in a crowded boat. The boatman asks the same thing. No, she says, I'm going home.
+She comes to a forest, and takes a picture of a deer that is staring at her. She tells it that her family once lived here. As the sun goes down she crosses a swaying rope bridge, and smiles to think of what lies beyond it.
+On the far side she looks at her map, breathes in the smell of the trees, lights a fire and eats. Tomorrow she'll take a bus to the village of her great-grandparents. Now we learn who she is: Tara Prakash, the famous photographer, who will sleep under the stars tonight and dream of home.
+
+# plot jasoos
+Kaushik has bought a torch and a magnifying glass and feels like a real detective. Grandfather says he looks like one. He sets off for the forest near the farm. The grass is wet, so it must have rained: his first clue!
+Then he sees some small red things in the grass. They look like mushrooms. But a detective has to make sure, so he takes out his magnifying glass.
+Under one of them sits a tiny girl. They aren't mushrooms, they're umbrellas! Kaushik's loud voice and his eyes, huge behind the glass, frighten her. So he speaks gently and says that he wants to be friends.
+She asks if it's still raining. It stopped long ago, he tells her. Her name is Lalita. Her family lives in the forest and doesn't know how to build a house, so they sit under umbrellas. Kaushik offers to teach them. That is the end of his dream of being a detective, and the start of a new one: being an architect.
+
+# plot didi
+At the edge of a big city there's a field of rubbish. The children who live beside it don't go to school. All day they search the rubbish for bottles and rags.
+One day a woman with a red scarf sits down there and opens a book. The children call her Didi, big sister. They come closer and closer. Soon she's there every day, and they listen to stories, learn to read, and begin to tell stories themselves. They furnish her corner with things from the rubbish.
+Then one day Didi doesn't come, nor the day after. The children wait. They read the books by themselves and teach others. In one of the books they find her address, and off they go, reading the bus number and the street names on the way.
+They're about to give up when someone sees the red scarf. Didi is in bed, ill and sad, and medicine isn't helping. The children hug her and read to her, and she starts to smile. Now she comes every evening again, and they all laugh and read together.
+
+# plot thoda
+Two rabbit brothers, Tullu and Bullu, live in a strong little house in the forest. One very cold day, as they sit by the fire, there's a knock. It's a big black wolf. He's freezing, he says. If they open the door just a little, he can warm his tail.
+They feel sorry for him and open it a little. Then he wants to warm his back legs, and then his front legs. Each time it's just a little more, and each time he says there's nothing to be afraid of. Meanwhile the brothers have put a pan of water on the fire.
+At last only his nose is left outside. They let him warm that too. The wolf comes right in and leaps at them. But they're ready, and throw the boiling water over him. He runs off howling that he'll be back.
+The brothers climb onto the roof. The wolf returns with his friends, and they break down the door. When they see the rabbits up there, they stand on each other's backs to make a ladder, with the scalded wolf at the bottom.
+Just before they reach the roof, Tullu shouts that more hot water is coming. The wolf at the bottom takes fright and runs, and all the others come tumbling down. They limp away and never return. The brothers mend their door and live happily.
+
+# plot bazaar
+It's Samira's birthday and her mother wants to make halwa, but there's no semolina left. She sends Samira to the shop on the corner for half a kilo. Moochak the dog goes too.
+They get as far as the corner. There Samira runs after a butterfly, Moochak runs after a cat, and Samira runs after Moochak. She picks white flowers for her mother. Moochak finds a bone. They come to a great tree where the ground is red with flowers, and Samira fills her frock.
+Then she looks up and doesn't know where she is. She sits down and cries. Moochak barks, runs up and down and pulls at her frock until she follows, sobbing and dropping flowers. He leads her from lane to lane until they're home.
+Her mother is waiting at the gate, worried. Samira tells her everything, and Moochak gets a big biscuit. There's still no semolina, so there will be kheer, rice pudding, instead. Samira loves it, and Moochak will have a bowl of it as well.
+
+# plot moonchh
+Anu likes a lot of things about Papa: his lanterns, his onion pakoras, his paper tortoises, and how he makes guests laugh. But best of all she likes his moustache. Every morning she sits by him while he trims it, and gives him orders: a little to the left, and don't make it any smaller!
+After his bath she combs it and twirls the ends, and is as proud as he is. She imagines him with a turban, a sword and a horse. In fact she likes every man with a moustache. Her friend Tuti's father has such a fat one that he ought to be a wrestler.
+Saahil's father has one as thin as a pencil line, like a detective on TV. The best of all belongs to the old man who lives nearby. It looks like a white cloud under his nose, and Anu worries about how he eats.
+Why doesn't a moustache grow under her own nose? Every morning she makes herself one out of soap. Hers, she says, is the best: pure white, and so soft.
+
+# plot chitthi
+Grandpa is writing a postcard to Ritu's aunt Pooja. He asks her to send Ritu's cousin Monu to stay with them in Tumkur for the holidays. Ritu can't wait. Grandpa asks her to post the card, all by herself.
+She sets off, proud and a little afraid of a dog on the way. The post office is only four houses along. She isn't sure the card says strongly enough how much she wants Monu to come, so she takes out a pencil and adds "please do". At the next house she stops and adds it again.
+She can't reach the postbox, so she gives the card to Ramesh Uncle at the post office. He smiles and writes something on it too. Then the postman who stamps the letters sees it, smiles, takes the pencil from behind his ear and adds something as well.
+Five days later the answer comes: Monu is on his way! Her aunt says the card made her laugh, for it had "please do" on it twenty times. Ritu can't understand it. She only wrote it once. Well, and then once more.
+
+# plot lunch
+Samira opens her lunch box and makes a face: parathas and aubergine curry. She never likes what her mother gives her. She shuts the box and goes outside, while all the other children eat.
+Everyone she meets asks why she isn't eating, and everyone agrees with her: who on earth eats vegetables! Then they offer her something better. The ants offer the wing of a cockroach. The butterflies tell her to drink from a flower, but she can't find anything in it.
+A crow throws her half a mouse. The sparrows give her hard little seeds, and would gladly bring worms. At the school gate a cow recommends grass, and a flowering bush to go with it.
+By now Samira has had enough of other people's food. She runs back to the classroom and opens her box. How nice parathas and aubergines are! She eats them up in a hurry.
+
+# plot balla
+In the small town of Sangam in Kashmir, Rahmaan chacha makes cricket bats from willow wood. He's a grumpy man, always in a hurry, and never without his stick. His bats are stacked in piles taller than the factory.
+Aamir works for him. After school Aamir's son Ahmad comes along. He is seven, strokes the new bats, and dreams of being a great cricketer. Every evening before closing, Rahmaan chacha counts his bats.
+One morning, as the truck is being loaded, one bat is missing, and it's the biggest and lightest of all. Rahmaan chacha is furious. He makes the men stand in a row and shouts at them. Who could have taken it? Then he asks Aamir why his boy isn't here today. Ahmad is ill, says Aamir, looking at the floor.
+Suddenly the men begin to laugh, one after another. We've found it, they say. Rahmaan chacha is waving it about at that very moment: what he has picked up isn't his stick but the bat! Then he laughs too, louder than anyone knew he could, and they learn that his teeth are false.
+
+# plot raza
+Raza is in his best clothes, because today he will meet the emperor Akbar. His father, Rahmat Khaan, is the royal tailor. They have sewn late into the night, and now they're taking the emperor's summer clothes to the palace at Fatehpur Sikri.
+Guards stop them at the gate. Then Dhani Singh, who looks after the emperor's private rooms, leads them in past gardens and fountains. Raza, a tailor's son, looks at what he is wearing, and above all at his bright red turban with white and yellow dots. It's a pattern from the land of the Rajputs.
+Akbar is kind to Raza and likes his new robes. But he also needs a sash to tie round his waist, and none of those they have brought will do. This one is too pale, that one doesn't suit him. Raza sees that his father is worried. What if the emperor sends everything back?
+Raza speaks up. Would His Majesty like a red one with white and yellow dots? He unwinds the turban from Dhani Singh's head and ties it round the emperor's waist, and holds his breath.
+Akbar likes it, and buys everything. But now, says Raza, Dhani Singh has no turban. Akbar laughs: then give him one of the sashes, the washed-out blue one. The red turban stays with the emperor.
+
+# plot raja
+There's a fat king, and he has a thin dog. They go out for a walk. The dog sees a bird and runs after it, and the king runs after the dog.
+They run and run, for days. At last the fat king catches his thin dog. Only he isn't a fat king any more: now he's thin too!
+
+# plot abhi
+A child wants all sorts of things today. To eat laddoos, to play with friends, to put on the new clothes, to open a pretty box. Grandma, Grandpa, Mummy and Papa all give the same answer: not now, wait until tomorrow. The child goes to bed angry. Why do grown-ups always say that?
+In the morning everything is allowed: the laddoos, a game of cricket, the clothes and the box. Why? Today is the child's birthday!
+
+# plot rani
+It's Rani's first day at school. She walks there holding her mother's hand and feels very grown up. Children are coming from all sides, by bus, car, rickshaw, bicycle and on foot. At the gate her mother lets go: from here on Rani has to go alone.
+There are only strange faces. With every step her mother looks smaller, and Rani runs back and begs her not to go. Soon everyone else is inside. Then the teacher comes out and smiles, and her mother promises to be at this very spot when school is over. Rani lets go of her hand and runs in.
+
+# plot wohwala
+Amma has a day off and is trying to read. Anil has the day off too, and wants to see what is in a blue box high up. He climbs on a stool on top of a chair, and is told to get down before all the boxes fall. He's angry, so Amma takes him to the market to buy him something.
+There he wants one thing after another, always from the bottom of the pile: that orange, that book, that samosa. Each time the shopkeeper says no, or everything will come down. The flower seller won't let him touch anything either. Anil starts to cry loudly.
+Then Amma shouts just like him: I want that one, that black one! Anil stops crying at once. No, Amma, not that one, let's take this brown one. Gently he lifts a brown puppy from a heap of puppies. She would have knocked them all over! Amma smiles, and Anil does too.
+
+# plot gharjana
+School is over and the girl who tells the story is in a great hurry. She has no time to play or to talk. She goes down a narrow lane and comes to a wide road full of cars, trucks, bicycles and rickshaws.
+She gets across, and runs straight into the man who sells roasted gram. He scolds her, she says sorry, and on she runs: past the toy shop, where today she can't stop, past the fish, the cloth, the barber and the paan stall.
+Home at last, and not too late! Her father goes to work in the afternoon, and his bicycle is still outside. He comes out and hugs her. Now she has all the time in the world.
+
+# plot kachhua
+A tortoise lives in a pond and has two geese for friends. They sit together every evening, and the tortoise does most of the talking. He can't keep quiet. One year there's no rain and the pond begins to dry up. The geese are going to move to a lake behind the mountain.
+But the tortoise can't fly. He has an idea: the geese take a stick by its ends, and he holds on in the middle with his mouth. Only, they warn him, don't say a word on the way! He isn't that stupid, he says.
+Off they fly, over fields and a river. In a village people look up, point and laugh at the flying tortoise. He's furious and wants to answer back. He opens his mouth, loses the stick, and falls. So think before you speak.
+
+# plot kuan
+A lion kills so many animals every day that nobody dares to go out. So the animals make him an offer: he needn't hunt, and every day they'll send one of their own for him to eat. The lion agrees, and warns them never to miss a day.
+One day it's the turn of a small hare. He walks slowly, thinking, and passes a deep well on the way. It's evening when he gets to the lion, who is mad with hunger: so small, and so late!
+It isn't my fault, says the hare. Another lion stopped me, and he says that he is king here. The lion wants to see him at once. The hare leads him to the well and says that the other one lives down there.
+The lion looks in and sees an angry lion. It's his own reflection. He roars, and a louder roar comes back. He jumps in and never comes out. That night the whole forest celebrates.
+
+# plot khoonti
+A monkey pokes his nose into everything. He lives in a tree beside a carpenter's workshop, and watches the man work all day. One day the carpenter is splitting a long piece of wood. Halfway along he hammers a peg into the crack to keep it open, and goes home to eat.
+The monkey is down in a moment. It looks easy! He sits on the wood just like the carpenter, with his tail hanging in the crack. He tries the hammer. Then he notices the peg.
+He pulls at it with all his strength. Out it comes, the crack snaps shut, and his tail is caught. He screams until the carpenter comes running, has a good laugh and frees him. Would you like to be a carpenter, he asks. The monkey climbs his tree without a word. Leave a job to those who know it.
+
+# plot bagla
+An old crane is too weak to catch fish any more. One day he stands by the lake and weeps. He has given up eating fish, he tells them. He's crying for them, because he has heard that the lake will soon dry up. The fish are frightened. What can they do?
+Behind the hill there's a deep pond, he says, and he can carry them there one at a time. From then on he flies off every day with a fish in his beak. But there is no pond. He sits down on the hill and eats it.
+Then a crab asks to be taken too. Something new to eat, thinks the crane. The crab rides on his neck, looks down, and sees no pond, only the bones of fish. It understands.
+The crab grips his neck with its claws and makes him turn back. At the lake it tells everyone the truth, and the crane is never seen there again. To this day, someone who only pretends to be good is called a holy crane.
+
+# plot mendhak
+A frog lives by a river, next door to a snake. Each time she has little ones, the snake comes and eats them. She goes crying to her friend the crab. He knows of a mongoose nearby, and mongooses and snakes are old enemies.
+His plan: lay a trail of little fish from the mongoose's home to the snake's hole. The frog is so pleased that she doesn't think any further. That evening she lays the trail and hides behind a stone. The mongoose eats its way along, finds the snake and kills it.
+The frog sleeps in peace for the first time. But the next day the mongoose comes the same way again. There are no fish this time, so it eats her little ones. She got rid of one enemy, and showed another the way to her door.
+
+# plot oont
+A lion has three servants: a crow, a jackal and a wolf. They find a camel who has lost his caravan. You're our guest, says the lion, and nobody here will touch you. That's a promise. The camel eats grass and lives happily among them.
+Then the lion is badly hurt in a fight with an elephant. He can't hunt, and they all go hungry. The crow asks why they're keeping the camel. The lion is annoyed, because he gave his word. But what, asks the crow, if the camel offers himself? The lion says nothing.
+The three of them have a plan. Before the lion, the crow offers himself as food, and is told that he's too small. The jackal offers himself, and then the wolf. Each time one of the others finds a reason why not.
+The trusting camel sees that nothing has happened to anyone, and thinks that he should be polite as well. I'm the biggest, he says, eat me. This time nobody objects. They praise him, and he is never seen again.
+
+# plot chaal
+A crow sees a partridge walking by, with its head high and every step just so. He looks at his own feet. All he does is hop! He makes up his mind to walk like that too.
+From then on he walks behind the partridge and copies everything. In the end the partridge has had enough. I was born like this, he says. Walk your own way, it suits you. The crow won't listen.
+He practises for weeks, and trips over his own feet while the other crows laugh. At last he gives up: he'll just walk as he used to. But he can't remember how! There's still a saying about it, only with a goose in place of the partridge: the crow tried to walk like a goose, and forgot his own walk.
+
+# plot gauraiya
+Two sparrows have a nest in the roof of an old house, with four chicks in it. One day they come back with food. The chicks are gone, and a fat snake is asleep in the nest.
+The mother weeps: they're so small, what can they do to a snake? We're small, says the father, but not stupid. In the evening, when the people of the house light their stove, he takes a burning straw from it.
+He drops it in the nest. Smoke rises, and people come running with water, a ladder and a stick to put out the fire. Out comes the snake, and they kill it. The sparrows build a new nest, this time in a tall tree. Where strength is no use, brains are.
+
+# plot munni
+In a village in Punjab, Munni the sparrow is sitting by her three eggs. Kaka, a crow who bullies everyone, comes to eat them. Munni can't stop him, but she's clever. Of course, she says, but first wash your beak, it's so dirty. Kaka thinks himself very handsome, so off he goes to the stream.
+The stream doesn't want to be dirtied, and tells him to bring a cup. The potter needs clay to make one. To dig the clay Kaka needs a deer's horn, and the deer won't give his. So Kaka asks two dogs to catch the deer. Everywhere he sings the same boastful song, and it gets longer each time.
+The dogs are too weak and need milk first. The buffalo needs green grass to give milk. And to cut the grass he needs a sickle. By now he's terribly hungry. He goes to the blacksmith and sings him the whole long list.
+Like all the others, the blacksmith wants to save the eggs. He asks Kaka to open the door of the furnace. A gust of wind throws Kaka onto the coals and burns his tail. He's too proud to be seen like that. He flies far away, and Munni's eggs are safe.
+
+# plot khargosh
+You know the race that the tortoise won because the hare was lazy. This is what came after. The tortoise doesn't boast and the hare isn't jealous, and both are respected in the forest. One day their king has urgent business with the king of the next forest.
+He calls the two of them. One has to take his message there and bring back the answer within a day. But the way is full of thorns and stones, and there are two rivers to cross. Neither of them can do it in the time.
+They think it over and decide to go together. On land the hare runs with the tortoise on his back. In the water the tortoise swims with the hare on his.
+So they get there quickly, speak with the other king, and are home with his answer before the day is over. Together they did what neither could do alone.

@@ -47,8 +47,10 @@ private class FakePeerTransport(private val lib: FakePrivateLibrary) : PeerTrans
     override var activeNonce by mutableStateOf<String?>(null)
     override var statusNote by mutableStateOf<String?>(null)
     val sentStories = mutableListOf<PrivateStory>()
+    var arrives: (PrivateStory) -> Unit = {}
 
     override fun startListening(role: String, alias: String, script: String, onStoryReceived: (PrivateStory) -> Unit) {
+        arrives = onStoryReceived
         localTicket = "fake_ticket_01"
         activeNonce = "nonce_01"
         if (state == PeerConnectionState.IDLE) state = PeerConnectionState.LISTENING
@@ -221,10 +223,10 @@ class NurturerScreensTest {
         val transport = FakePeerTransport(lib)
         mount(store = store, lib = lib, transport = transport)
 
-        ui.onNodeWithText("Library").performClick()
-        ui.onNodeWithText("Speaking").performClick()
+        ui.onNodeWithText("Practise").performClick()
+        ui.onNodeWithText("Together").performScrollTo().performClick()
         ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
-        ui.onNodeWithText("Pair with a nurturer").performScrollTo().performClick()
+        ui.onNodeWithText("Pair with a guide").performScrollTo().performClick()
         ui.waitForIdle()
 
         ui.onNodeWithText("Copy pairing link").assertExists()
@@ -238,6 +240,34 @@ class NurturerScreensTest {
         ui.onNodeWithText("Direct on Wi-Fi").assertExists()
         assertEquals(1, lib.peers.size)
         assertEquals("Dadi", lib.peers.first().alias)
+    }
+
+    @Test fun storyFromAComputerIsCompletedAndTheCodeReturnsWhenItLeaves() {
+        val store = Store(null, { 100L }) {}.apply { update { it.copy(welcomed = true) } }
+        val lib = FakePrivateLibrary()
+        val transport = FakePeerTransport(lib)
+        mount(store = store, lib = lib, transport = transport)
+        ui.onNodeWithText("Practise").performClick()
+        ui.onNodeWithText("Together").performScrollTo().performClick()
+        ui.onNodeWithText("Practise with someone").performScrollTo().performClick()
+        ui.onNodeWithText("Pair with a guide").performScrollTo().performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("Send them the page").assertExists()
+
+        // The web version sends only what was typed.
+        transport.arrives(PrivateStory("private_1_ab", "Chai", "Nani", StorySource.NURTURER, "/tmp/a.ogg", "ogg", 4f, 1L, "hi", listOf(StoryDraftSegment(0f, 4f, "", "यह चाय बहुत अच्छी है", ""))))
+        ui.waitForIdle()
+        val kept = lib.stories.single()
+        assertTrue("چائے" in kept.segments.single().ur)
+        assertTrue(kept.linkedWords.isNotEmpty())
+
+        // The computer's page is closed, and the phone waits to pair again.
+        ui.runOnIdle { transport.connectWithUri(PairProtocol.formatPairUri(PairProtocol.PairUri("t", "Nani", "nurturer", "hi", "n")), "learner", "Learner", "hi") {} }
+        ui.onNodeWithText("Disconnect").assertExists()
+        ui.runOnIdle { transport.stop() }
+        ui.waitForIdle()
+        assertEquals(PeerConnectionState.LISTENING, transport.state)
+        ui.onNodeWithText("Copy pairing link").assertExists()
     }
 
     @Test fun importedAudioSavesToPersonalLibraryAndIsolatesClipScreen() {

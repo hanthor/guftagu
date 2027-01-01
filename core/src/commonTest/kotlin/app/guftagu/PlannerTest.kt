@@ -28,6 +28,12 @@ class PlannerTest {
     private fun LocalDateTime.plusMinutes(n: Int) = (toInstant(TimeZone.UTC) + n.minutes).toLocalDateTime(TimeZone.UTC)
     private fun LocalDateTime.plusHours(n: Int) = plusMinutes(n * 60)
 
+    @Test fun theUsualSetLeavesWhatThePhoneDoesNotSend() {
+        val restored = Nudges(phrases = 4, message = true, days = setOf(2), from = 10, to = 19)
+        assertEquals(restored.copy(practice = 18 * 60, streak = true, phrases = 2, weekly = true, offered = true), restored.withUsual(Nudge.ON_IPHONE))
+        assertEquals(Nudges.ON.copy(days = setOf(2), from = 10, to = 19), restored.withUsual(Nudge.entries.toSet()))
+    }
+
     @Test fun slotsKeepToTheChosenHoursAndDays() {
         for (n in listOf(usual, usual.copy(phrases = 6, from = 7, to = 11), usual.copy(practice = 23 * 60 + 30))) for (k in Nudge.entries - Nudge.PRACTICE) for (d in 0L..6L)
             Planner.slots(k, n, monday.plusDays(d)).forEach { assertTrue(it in n.from * 60 until n.to * 60, "$k at $it") }

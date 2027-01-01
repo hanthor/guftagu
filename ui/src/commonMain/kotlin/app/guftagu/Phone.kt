@@ -28,7 +28,7 @@ interface Phone {
     /** Offers [text] to other apps. False if nothing could take it. */
     fun share(text: String): Boolean
     fun copy(text: String)
-    /** One of the app's own photographs or book covers, by its path among the assets, or null if it can't be read. */
+    /** One of the app's own photographs or book covers, by its path among the assets, or one of the learner's by its name, or null if it can't be read. */
     fun image(path: String): ImageBitmap? = null
     /** What opens [word] in another app on the phone, or null if none would take it. */
     fun lookUp(word: String): (() -> Unit)?
@@ -40,14 +40,29 @@ interface Phone {
     val voiceButton: String get() = "Install a voice"
     /** Leads to where voices are installed, or as near to it as the phone allows. */
     fun installVoice()
-    /** Sets the reminders anew, after a backup has replaced the settings. */
+    /** What the app says on its own screen before the phone asks for a permission, on a phone that needs that. */
+    val sayFirst: SayFirst? get() = null
+    /** What opens this app's page in the phone's settings, where its language is chosen, if the phone has that. */
+    val appSettings: (() -> Unit)? get() = null
+    /** Sets the reminders anew, after a backup has replaced the settings or added to the practice. */
     fun remind()
+    /** The kinds of reminder this phone sends; the screens promise no others. */
+    val reminds: Set<Nudge> get() = Nudge.entries.toSet()
     /** Whether this phone supports QR + iroh peer-to-peer pairing. */
     val canPair: Boolean get() = false
     /** Whether this phone supports importing local audio files. */
     val canImportAudio: Boolean get() = false
     /** Opens a document picker for an existing audio recording. */
     @Composable fun audioPicker(picked: (AudioImport?, String?) -> Unit): () -> Unit = { {} }
+    /** Whether the learner can choose photos of their own from this phone; see [DayPhotos]. */
+    val canAddPhotos: Boolean get() = false
+    /**
+     * Asks for photos and keeps a small copy of each in the app, where no backup takes it and without where it was taken. [done] gets their names in the order they were taken, for [image] and [dropPhotos], and whether any couldn't be read.
+     * [room] is how many there is a place for. Gives what opens the chooser.
+     */
+    @Composable fun photoPicker(room: Int, done: (List<String>, Boolean) -> Unit): () -> Unit = { {} }
+    /** Deletes the app's copies. The learner's own photos stay where they are. */
+    fun dropPhotos(names: Collection<String>) {}
     /** Renders [text] as a square QR bitmap, or null where unsupported. */
     fun qrBitmap(text: String, sizePx: Int = 512): ImageBitmap? = null
     /** Live camera QR code scanner. */

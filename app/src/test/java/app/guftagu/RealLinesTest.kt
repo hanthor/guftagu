@@ -15,7 +15,7 @@ class RealLinesTest {
     /** Every pack named is one that can be downloaded. */
     @Test fun packsAreInTheCatalogue() {
         val ids = Regex("\"id\":\\s*\"([^\"]+)\"").findAll(File("../library/catalog.json").readText()).map { it.groupValues[1] }.toSet()
-        assertEquals(emptySet<String>(), (real.talk + real.forms).flatMap { it.lines }.map { it.pack }.toSet() - ids)
+        assertEquals(emptySet<String>(), real.recorded.flatMap { it.lines }.map { it.pack }.toSet() - ids)
     }
 
     @Test fun everyLineIsWhereWeSay() {
@@ -23,7 +23,7 @@ class RealLinesTest {
         val packs = Packs(File(zips!!, "installed")).also { it.load() }
         val home = packs.installed.flatMap { p -> p.clips.map { it.id to (p.id to it) } }.toMap()
         val wrong = mutableListOf<String>()
-        for (l in (real.talk + real.forms).flatMap { it.lines }) {
+        for (l in real.recorded.flatMap { it.lines }) {
             val (pack, clip) = home[l.clip] ?: run { wrong += "${l.clip}: no such recording"; null } ?: continue
             if (pack != l.pack) wrong += "${l.clip} is in $pack, not ${l.pack}"
             if (clip.seconds < Content.SHORT) wrong += "${l.clip} is too short to be listed"

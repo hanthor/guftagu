@@ -30,6 +30,8 @@ export async function person(t, how = IPHONE) {
   t.after(async () => { const cookies = await c.cookies(); await c.close(); assert.deepEqual(wrong, []); assert.deepEqual(cookies, []) })
   p.shot = async (name, full = false) => { await fits(p, name); if (SHOTS) await p.screenshot({ path: join(SHOTS, name + '.png'), fullPage: full }) }
   p.tap1 = name => p.getByRole('button', { name, exact: true }).click()
+  // Settings on You are shut until asked for.
+  p.you = async () => { await p.goto(U + '/you'); await p.locator('#settings > summary').click() }
   return p
 }
 /** Gives the browser voices that say a word every [ms] and keep what they were asked to say. Chromium here has none of its own.

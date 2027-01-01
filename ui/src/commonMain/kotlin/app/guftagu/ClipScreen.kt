@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
 const val LEAD = 0.1f
 
 /** [alone] is false where a screen has several: each then minds only its own part. [word] is a moment inside it that can be started from. */
-@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, onEnd: () -> Unit = {}) {
+@Composable fun PlayBar(env: Env, clip: Clip, from: Float = 0f, to: Float = clip.seconds, label: String = "Play", alone: Boolean = true, word: Float? = null, slower: Boolean = true, onEnd: () -> Unit = {}) {
     val p = env.clips
     val mine = if (alone) p.on(clip) else p.on(clip, from) || word != null && p.on(clip, word)
     val playing = mine && p.playing
@@ -32,7 +32,7 @@ const val LEAD = 0.1f
             Icon(if (playing) Icons.Filled.Stop else Icons.Filled.PlayArrow, null); Spacer(Modifier.width(6.dp))
             Text(tr(if (playing) "Stop" else label))
         }
-        TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
+        if (slower) TextButton({ env.speaker.stop(); p.play(clip, from, to, slow = true, onEnd = onEnd) }) { Text(tr("Slower")) }
         if (word != null) TextButton({ env.speaker.stop(); p.play(clip, word, to, onEnd = onEnd) }) { Text(tr("From the word")) }
         Spacer(Modifier.weight(1f))
         Text(clock(to - from), color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false)
@@ -169,17 +169,23 @@ fun help(s: Stop) = when (s) {
                         value = true to withContext(slowly) { env.phone.image(scene.file) }
                     }
                     if (!scene.isRemote || !loaded.first || loaded.second != null) {
-                        Photo(env, scene.file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
-                        if (!scene.isRemote || loaded.second != null) Quiet("Illustrative photo — not the speaker")
+                        Look(1.35f) { Photo(env, scene.file, Modifier.widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
+                            if (!scene.isRemote || loaded.second != null) Box(Modifier.fillMaxWidth()) { Quiet("Illustrative photo — not the speaker") } }
                     }
                 }
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
+                // Where they are, when the recording itself shows it, and a way to others made in the same place.
+                Ways.of(clip)?.let { w -> TextButton({ env.clips.stop(); open(w.key) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Setting: %s", tr(w.label))) } }
                 why?.let { Quiet(tr("Why this one?") + " " + reason(env, it)) }
                 Quiet(if (clip.private) "Kept privately on this phone only." else "A real recording, not a script, so expect restarts and slips.")
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
                 clip.ask?.let { Panel { Quiet("The question they were asked"); Scripts(it, s.settings, big = false) } }
                 PlayBar(env, clip) { heard = true; plays++ }
+                AskHere(env, clip, open)
+                if (clip.private) ListHere(env, clip, open)
+                TalkAbout(env, clip.id, open)
+                InTenSteps(env, clip, open)
                 Text(tr("Listen right through before you look at anything. Who is speaking, about what, and how do they feel about it?"), style = MaterialTheme.typography.bodyLarge)
                 if (!heard) TextButton({ heard = true }) { Text(tr("Skip ahead")) }
                 TextButton({ words = !words; looked = true }) { Text(tr(if (words) "Hide the words" else "Show me the words")) }
@@ -210,6 +216,7 @@ fun help(s: Stop) = when (s) {
                     else -> "Longer pieces now. Hold the thread from start to end."
                 })
                 PlayBar(env, clip, clip.segments[r.first].start, clip.segments[r.last].end)
+                AskHere(env, clip)
                 if (!shown && anchors.isNotEmpty()) {
                     if (!anchorsShown) TextButton({ anchorsShown = true }) { Text(tr("Key words first")) }
                     else Panel {
@@ -290,6 +297,7 @@ fun help(s: Stop) = when (s) {
             else -> {
                 ScriptPicker(s)
                 PlayBar(env, clip, label = "Read along") { plays++ }
+                AskHere(env, clip)
                 Quiet(if (s.settings.urduOnly || clip.file != null) "Tap a line to hear it again." else "Tap a line to hear it again and see its English.")
                 if (clip.file != null) Quiet(if (clip.fromHindi) if (s.settings.roman) "The Urdu script and roman here were made by machine and can be wrong in places." else "The Urdu script here was made by machine and can be wrong in places."
                     else if (s.settings.roman) "The Devanagari and roman here were made by machine and can be wrong in places." else "The Devanagari here was made by machine and can be wrong in places.")
@@ -297,6 +305,7 @@ fun help(s: Stop) = when (s) {
                 clip.segments.forEachIndexed { i, seg ->
                     SegmentText(env, clip, seg, i in opened, onOpen = { if (i !in opened) opened.add(i) }) { if (i !in opened) opened.add(i); env.speaker.stop(); p.play(clip, seg.start, seg.end) }
                 }
+                BehindHere(env, clip, open)
                 if (clip.private) {
                     val savedStory = env.privateLibrary.story(clip.id)
                     savedStory?.sketch?.let { sk ->
@@ -304,6 +313,7 @@ fun help(s: Stop) = when (s) {
                             Text(tr("Story sketch"), style = MaterialTheme.typography.titleMedium)
                             val playingMs = if (p.playing && p.on(clip)) (p.position * 1000f).toLong() else -1L
                             SketchCanvas(sketch = sk, interactive = false, playingMs = playingMs)
+                            if (sk.byGuide && !s.settings.listenOnly) OutlinedButton({ p.stop(); open("${GuideStories.TELL}:${clip.id}") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(tr("Now tell it yourself")) }
                         }
                     }
                     val book = env.book()
@@ -368,20 +378,7 @@ fun help(s: Stop) = when (s) {
             FAULTS.forEach { (f, l) -> TextButton({ s.flag(clip.id, f); env.back() }) { Text(tr(l)) } }
         }
     })
-    if (confirmDelete && clip.private) AlertDialog(
-        onDismissRequest = { confirmDelete = false },
-        confirmButton = {
-            TextButton({
-                confirmDelete = false
-                p.stop()
-                env.privateLibrary.delete(clip.id)
-                env.back()
-            }) { Text(tr("Delete recording")) }
-        },
-        dismissButton = { TextButton({ confirmDelete = false }) { Text(tr("Cancel")) } },
-        title = { Text(tr("Delete recording")) },
-        text = { Text(tr("This private recording will be removed from this phone.")) },
-    )
+    if (confirmDelete && clip.private) DeleteRecording(env, clip.id, { confirmDelete = false }) { env.back() }
 }
 
 /** Offers to play real people saying the least common word of [line] that someone in the recordings says. Shows nothing if no one does. */

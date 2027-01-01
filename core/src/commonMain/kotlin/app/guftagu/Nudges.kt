@@ -9,7 +9,14 @@ import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.plus
 
 /** What may turn up in the notification shade. */
-enum class Nudge { PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY }
+enum class Nudge {
+    PRACTICE, STREAK, PHRASE, MESSAGE, WEEKLY;
+
+    companion object {
+        /** What the iPhone app sends. Lines to answer come with their handling (A3.3), and a restored backup may have them on. */
+        val ON_IPHONE = setOf(PRACTICE, STREAK, PHRASE, WEEKLY)
+    }
+}
 
 /**
  * Which nudges the learner wants. Times are minutes after midnight, days run from 1 (Monday) to 7.
@@ -19,6 +26,13 @@ data class Nudges(val practice: Int = -1, val days: Set<Int> = (1..7).toSet(), v
                   val message: Boolean = false, val weekly: Boolean = false, val from: Int = 9, val to: Int = 21, val offered: Boolean = false) {
     /** Whether any kind is on. */
     val any get() = practice >= 0 || streak || phrases > 0 || message || weekly
+    /** These settings as they work on a phone that sends only [kinds]: the others are off. */
+    fun only(kinds: Set<Nudge>) = copy(practice = if (Nudge.PRACTICE in kinds) practice else -1, streak = streak && Nudge.STREAK in kinds,
+        phrases = if (Nudge.PHRASE in kinds) phrases else 0, message = message && Nudge.MESSAGE in kinds, weekly = weekly && Nudge.WEEKLY in kinds)
+    /** The usual set on a phone that sends only [kinds]. Days and hours stay, and so do the other kinds, which a backup may carry to a phone that does send them. */
+    fun withUsual(kinds: Set<Nudge>) = copy(practice = if (Nudge.PRACTICE in kinds) ON.practice else practice, streak = if (Nudge.STREAK in kinds) ON.streak else streak,
+        phrases = if (Nudge.PHRASE in kinds) ON.phrases else phrases, message = if (Nudge.MESSAGE in kinds) ON.message else message,
+        weekly = if (Nudge.WEEKLY in kinds) ON.weekly else weekly, offered = true)
     companion object { val ON = Nudges(18 * 60, streak = true, phrases = 2, message = true, weekly = true, offered = true) }
 }
 
@@ -37,12 +51,12 @@ enum class NotifyAsk {
     TURN_ON_LATER;
 
     companion object {
-        /** Call it when a practice ends and when reminders are changed. */
-        fun of(store: Store, allowed: Allowed) = when (allowed) {
+        /** Call it when a practice ends and when reminders are changed. Only reminders of the [kinds] the phone sends count. */
+        fun of(store: Store, allowed: Allowed, kinds: Set<Nudge> = Nudge.entries.toSet()) = when (allowed) {
             Allowed.GRANTED -> NOTHING
             Allowed.REFUSED -> TURN_ON_LATER
             // A day can also be logged for time spent looking around, which isn't practice.
-            Allowed.UNASKED -> if (store.settings.nudges.any && store.days.values.any { it.active }) NOW else WAIT
+            Allowed.UNASKED -> if (store.settings.nudges.only(kinds).any && store.days.values.any { it.active }) NOW else WAIT
         }
     }
 }

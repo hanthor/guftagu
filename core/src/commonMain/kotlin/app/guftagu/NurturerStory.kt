@@ -41,7 +41,7 @@ data class PeerInfo(
                 val o = el.jsonObject
                 PeerInfo(
                     id = o["id"]?.jsonPrimitive?.content.orEmpty(),
-                    alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                    alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                     role = o["role"]?.jsonPrimitive?.content ?: "learner",
                     script = o["script"]?.jsonPrimitive?.content ?: "hi",
                     ticket = o["ticket"]?.jsonPrimitive?.content.orEmpty(),
@@ -67,7 +67,7 @@ data class NurturerProfile(
         fun decode(raw: String): NurturerProfile = runCatching {
             val o = Json.parseToJsonElement(raw).jsonObject
             NurturerProfile(
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 audioFirst = o["audioFirst"]?.jsonPrimitive?.booleanOrNull ?: false,
             )
@@ -105,7 +105,10 @@ data class WordClarification(
     val audioExt: String = "m4a",
     val seconds: Float = 0f,
     val sha256: String = "",
-)
+) {
+    /** When it was recorded, in milliseconds since 1970, which its id tells ("wsw_1767000000000_a1b2c3"), or 0. */
+    val made: Long get() = id.split('_').getOrNull(1)?.toLongOrNull() ?: 0L
+}
 
 /** A private personal story (from a paired nurturer or imported by the learner). */
 data class PrivateStory(
@@ -124,9 +127,19 @@ data class PrivateStory(
     val sha256: String = "",
     val clarifications: List<WordClarification> = emptyList(),
     val sketch: SketchData? = null,
+    /** Set when this is one new word from a picture story, not a story. */
+    val newWord: NewWord? = null,
+    /** Set when this is a picture story told in the past, which has its pictures. */
+    val retold: Retold? = null,
+    /** Set when this is a talk about another recording, which plays in it. */
+    val discussion: Discussion? = null,
+    /** The learner's own photos that were looked at while this was told, in order; see [Shared]. */
+    val photos: List<Shown> = emptyList(),
+    /** The id of a story that this tells once more, to somebody who speaks the language; see [ToFriend]. */
+    val friend: String = "",
 ) {
     fun toClip(): Clip {
-        val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Nurturer" else "Personal" }
+        val label = speaker.ifBlank { if (source == StorySource.NURTURER) "Guide" else "Personal" }
         val cleanTitle = title.ifBlank { label }
         return Clip(
             id = id,
@@ -198,6 +211,24 @@ data class PrivateStory(
                     }
                 }))
             }
+            s.newWord?.let { w ->
+                put("newWord", buildJsonObject {
+                    put("set", w.set)
+                    put("number", w.number)
+                    put("mark", NewWords.write(listOf(w.mark)))
+                })
+            }
+            s.retold?.let { r ->
+                put("retold", buildJsonObject {
+                    put("set", r.set)
+                    put("page", r.page)
+                    put("way", r.way.name.lowercase())
+                    put("turns", Retellings.write(r.turns))
+                })
+            }
+            s.discussion?.let { put("discussion", it.json()) }
+            if (s.friend.isNotEmpty()) put("friend", s.friend)
+            if (s.photos.isNotEmpty()) put("photos", Shared.write(s.photos))
             s.sketch?.let { sk -> put("sketch", Json.parseToJsonElement(SketchData.encode(sk))) }
         }.toString()
 
@@ -246,10 +277,22 @@ data class PrivateStory(
                 )
             }
             val sketch = o["sketch"]?.let { el -> SketchData.decode(el.toString()) }
+            val newWord = o["newWord"]?.jsonObject?.let { wo ->
+                val mark = NewWords.read(wo["mark"]?.jsonPrimitive?.content.orEmpty()).firstOrNull()
+                val number = wo["number"]?.jsonPrimitive?.intOrNull
+                if (mark == null || number == null) null else NewWord(wo["set"]?.jsonPrimitive?.content.orEmpty(), number, mark)
+            }
+            val retold = o["retold"]?.jsonObject?.let { ro ->
+                val way = Way.entries.find { it.name.lowercase() == ro["way"]?.jsonPrimitive?.content }
+                val page = ro["page"]?.jsonPrimitive?.content.orEmpty()
+                if (way == null || page.isEmpty()) null else Retold(ro["set"]?.jsonPrimitive?.content.orEmpty(), page, way, Retellings.read(ro["turns"]?.jsonPrimitive?.content.orEmpty()))
+            }
+            val title = o["title"]?.jsonPrimitive?.content.orEmpty(); val speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty()
             return PrivateStory(
                 id = id,
-                title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                // One without a title was called after its speaker.
+                title = if (title == speaker) guideName(title) else title,
+                speaker = guideName(speaker),
                 source = StorySource.fromWire(o["source"]?.jsonPrimitive?.content ?: "nurturer"),
                 audioFile = o["audioFile"]?.jsonPrimitive?.content.orEmpty(),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
@@ -262,6 +305,11 @@ data class PrivateStory(
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
                 clarifications = clars,
                 sketch = sketch,
+                newWord = newWord,
+                retold = retold,
+                discussion = o["discussion"]?.jsonObject?.let(Discussion::of),
+                photos = o["photos"]?.jsonArray?.let(Shared::read).orEmpty(),
+                friend = o["friend"]?.jsonPrimitive?.contentOrNull.orEmpty(),
             )
         }
     }
@@ -385,7 +433,12 @@ object NoStoryTranscriber : StoryTranscriber {
 interface StoryAudioRecorder {
     val available: Boolean
     val recording: Boolean
+    /** How long the recording is so far, without the time it was [held]. */
     val elapsedSeconds: Float
+    /** Whether a recording can be held for a while and then carried on. */
+    val canHold: Boolean get() = false
+    val held: Boolean get() = false
+    fun hold(on: Boolean) {}
     fun start(onError: (String) -> Unit): Boolean
     fun stop(onDone: (Result<AudioImport>) -> Unit)
     fun cancel()

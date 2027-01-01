@@ -56,6 +56,10 @@ class Speaker(private val context: Context, private val languages: () -> List<St
     private val lost = mutableSetOf<String>()
     private val cast = mutableSetOf<String>()
     private var locale: Locale? = null
+    /** What is being read through for the listening shelf, from line [first] of what was asked. */
+    private class Read(val lines: List<Line>, val first: Int, val step: (Int) -> Unit, val over: (Boolean) -> Unit)
+    private var read by mutableStateOf<Read?>(null)
+    override val reading get() = read != null
 
     init { connect() }
 
@@ -80,7 +84,12 @@ class Speaker(private val context: Context, private val languages: () -> List<St
         main.post {
             if (b != batch) return@post
             at = null
-            if (i >= 0) playing = f(i)
+            if (i >= 0) {
+                val r = read
+                playing = f(i)
+                // The last line has no silence after it, so once it has been said all is.
+                if (r != null) if (playing >= 0) r.step(r.first + i) else if (i == r.lines.lastIndex) { read = null; r.over(true) }
+            }
             else if (f(i) != i) { lesson = null; next.also { next = null }?.invoke() }
         }
     }
@@ -88,12 +97,17 @@ class Speaker(private val context: Context, private val languages: () -> List<St
     private fun failed(id: String) {
         main.post {
             if (id.substringBefore(':').toInt() != batch) return@post
+            val r = read; val i = maxOf(playing, id.substringAfter(':').toInt(), 0)
             playing = -1; at = null
             val told = lesson; val then = next; val content = last
             val before = voice
             // A man's or woman's voice may not be downloaded; the usual one still may.
             if (cast.isNotEmpty()) { lost += cast; cast.clear() } else { broken += voice; pick() }
-            if (available) {
+            if (r != null) {
+                // With another voice it goes on from the line that failed.
+                read = null
+                if (available) begin(Read(r.lines.drop(i), r.first + i, r.step, r.over)) else { voice = before; stop(); silent = true; r.over(false) }
+            } else if (available) {
                 if (told != null) teach(told, then)
                 content?.let { (lines, slow) -> sayAll(lines, slow, after = told != null) }
             } else { voice = before; stop(); silent = true; then?.invoke() }
@@ -142,7 +156,7 @@ class Speaker(private val context: Context, private val languages: () -> List<St
     override fun teach(line: Line, then: (() -> Unit)?) {
         val t = tts
         if (t == null || !audible) { then?.invoke(); return }
-        batch++; playing = -1; at = null; last = null; lesson = line; next = then
+        batch++; playing = -1; at = null; last = null; read = null; lesson = line; next = then
         cast.clear(); cast(t, null)
         t.setSpeechRate(0.95f)
         t.speak(face(line), TextToSpeech.QUEUE_FLUSH, null, "$batch:-1")
@@ -152,6 +166,7 @@ class Speaker(private val context: Context, private val languages: () -> List<St
         val t = tts ?: return
         if (!available) return
         val wait = after && lesson != null
+        read = null
         if (!wait) { batch++; lesson = null; next = null; at = null; cast.clear() }
         last = lines to slow
         t.setSpeechRate(if (slow) 0.6f else 0.95f)
@@ -162,7 +177,21 @@ class Speaker(private val context: Context, private val languages: () -> List<St
         }
     }
 
-    override fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; tts?.stop() }
+    override fun read(lines: List<Line>, step: (Int) -> Unit, over: (Boolean) -> Unit): Boolean { stop(); begin(Read(lines, 0, step, over)); return true }
+
+    private fun begin(r: Read) {
+        val t = tts
+        if (t == null || !available || r.lines.isEmpty()) { r.over(false); return }
+        batch++; playing = -1; at = null; lesson = null; next = null; last = r.lines to false; cast.clear(); read = r
+        t.setSpeechRate(0.95f)
+        r.lines.forEachIndexed { i, l ->
+            cast(t, l.man)
+            t.speak(face(l), if (i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, "$batch:$i")
+            if (i < r.lines.lastIndex) t.playSilentUtterance(600, TextToSpeech.QUEUE_ADD, "$batch:$i")
+        }
+    }
+
+    override fun stop() { batch++; playing = -1; at = null; lesson = null; next = null; read = null; tts?.stop() }
 }
 
 /** Speech recognition; orders Hindi and Urdu by [hindiFirst] and falls back if the phone lacks the first. With [pakistan], it tries Pakistan's Urdu before India's. */

@@ -43,15 +43,16 @@ def test_subphase_and_mode_matrices():
     for sp, row in data['by_subphase_mode'].items():
         assert set(row.keys()) == set(data['modes']), f'Missing mode columns in {sp}'
     assert data['by_subphase']['1A'].get('voices', 0) == 0, 'No native clips in 1A'
-    assert data['by_subphase']['1A']['watch'] == 27
-    assert data['by_subphase']['2B']['watch'] == 22
-    assert data['by_subphase']['3B']['watch'] == 15
+    assert data['by_subphase']['1A']['watch'] == 95
+    assert data['by_subphase']['2B']['watch'] == 100
+    assert data['by_subphase']['3B']['watch'] == 112
     assert data['by_subphase']['1A']['books'] == 5
     assert data['by_subphase']['1B']['phonemes'] == 6
-    assert data['by_subphase']['1B']['structured_input'] == 3
+    assert data['by_subphase']['1A']['structured_input'] == 5
+    assert data['by_subphase']['1B']['structured_input'] == 20
     assert data['by_subphase']['2A']['structured_input'] == 2
-    assert data['by_subphase']['2A']['strips'] == 12
-    assert data['by_subphase']['2A']['strips_solo'] == 12
+    assert data['by_subphase']['2A']['strips'] == 57
+    assert data['by_subphase']['2A']['strips_solo'] == 57
     assert data['summary']['rounds_count'] == 61
     assert data['summary']['video_guides_count'] == 0
 
@@ -69,15 +70,16 @@ def test_all_28_archetypes_accounted_for():
         assert a['subphase'] in data['subphases']
     assert by_id['native_massaging_and_words_5']['item_count'] > 0
     assert by_id['input_output_flooding_3a']['item_count'] > 0
-    assert by_id['dirty_dozen']['item_count'] == 48
-    assert by_id['tpr_listen_do']['item_count'] == 32
-    assert by_id['pragmatic_strips']['item_count'] == 24
+    assert by_id['dirty_dozen']['item_count'] == 114
+    assert by_id['tpr_listen_do']['status'] == 'built'
+    assert by_id['tpr_listen_do']['item_count'] == 38
+    assert by_id['pragmatic_strips']['item_count'] == 114
     assert by_id['power_tools_rescue']['status'] == 'built'
     assert by_id['procedural_routines']['status'] == 'built'
     assert by_id['phonemic_acuity']['status'] == 'built'
     assert by_id['phonemic_acuity']['item_count'] == 6
     assert by_id['photos_pronouns_si']['status'] == 'built'
-    assert by_id['photos_pronouns_si']['item_count'] == 5
+    assert by_id['photos_pronouns_si']['item_count'] == 27
     assert by_id['barrier_info_gap']['status'] == 'built'
     assert by_id['bridge_stories_3a']['status'] == 'built'
     assert by_id['bridge_stories_3a']['item_count'] == 8
@@ -175,7 +177,7 @@ def test_cli_modes_run_cleanly():
 def test_metadata_manifest_single_source_of_truth():
     data = ramp_audit.audit()
     md = data['metadata']
-    assert md['entries'] == 251
+    assert md['entries'] == 502
     assert md['stories_total'] == 47
     assert md['stories_with_preview'] == 47
     assert 'Pakistan' in md['by_variety']
@@ -194,3 +196,14 @@ def test_metadata_manifest_single_source_of_truth():
     assert entries['talk:upi_shop']['phase'] == 2
     assert entries['talk:upi_shop']['register'] == range(0, 5)
 
+
+
+def test_show_tables_mirror_the_metadata():
+    _, entries, _ = ramp_audit.parse_metadata()
+    shows = {k.split(':', 1)[1]: v for k, v in entries.items() if k.startswith('show:')}
+    assert shows
+    for sid, meta in shows.items():
+        assert (sid, ramp_audit.show_phase(sid)) == (sid, meta['phase'])
+        # The older shows' registers are only in the metadata.
+        if sid not in ('neelesh', 'teacher', 'lyricist', 'shabana'):
+            assert (sid, ramp_audit.show_register(sid)) == (sid, meta['register'])

@@ -5,15 +5,32 @@ import kotlin.test.*
 /** The lines picked by hand from the recordings. The recordings themselves are checked by RealLinesTest in the app. */
 class RealTest {
     private val real = Content { testFiles.getValue(it) }.real
-    private fun Real.texts() = (talk + forms).flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + proverbs.flatMap { listOf(it.moment, it.line, it.meaning) }
+    private fun Real.texts() = recorded.flatMap { s -> listOf(s.title, s.notice, s.task) + s.lines.flatMap { listOfNotNull(it.said.line, it.before?.line) } } + proverbs.flatMap { listOf(it.moment, it.line, it.meaning) }
 
     @Test fun everythingIsThere() {
-        assertEquals(7, real.talk.size); assertEquals(8, real.forms.size); assertEquals(6, real.proverbs.size)
+        assertEquals(7, real.talk.size); assertEquals(listOf("ask", "yes", "refuse", "sorry", "promise"), real.acts.map { it.id }); assertEquals(14, real.forms.size); assertEquals(6, real.proverbs.size)
         real.talk.forEach { assertTrue(it.lines.size >= 3, it.id); it.lines.forEach { l -> assertNull(l.mark) } }
+        (real.talk + real.forms).flatMap { it.lines }.forEach { assertEquals("", it.who) }
         real.forms.forEach { f -> assertTrue(f.lines.size in 9..10, f.id); assertEquals(f.lines.size, f.lines.map { it.clip to it.said.from }.toSet().size)
             f.lines.forEach { l -> val m = assertNotNull(l.mark, l.said.line.en); assertTrue(m.first >= 0 && m.last < l.said.line.ur.length); assertTrue(l.said.line.ur.substring(m).none { it.isWhitespace() }) } }
         assertEquals("نے", real.forms.first { it.id == "ne" }.lines[0].let { it.said.line.ur.substring(it.mark!!) })
-        (real.talk + real.forms).flatMap { it.lines }.forEach { l -> assertTrue(l.said.from < l.said.to); l.before?.let { assertTrue(it.from < it.to && it.to <= l.said.from + 0.4f && l.said.from - it.to < 4, l.said.line.en) } }
+        real.recorded.flatMap { it.lines }.forEach { l -> assertTrue(l.said.from < l.said.to); l.before?.let { assertTrue(it.from < it.to && it.to <= l.said.from + 0.4f && l.said.from - it.to < 4, l.said.line.en) } }
+    }
+
+    /** The point of these is that who is listening changes the words, so no set may come down to one pair of people. */
+    @Test fun eachActIsSaidByDifferentPeopleToDifferentPeople() {
+        val words = Words(testFiles.getValue("urdu.txt"))
+        real.acts.forEach { a ->
+            assertTrue(a.lines.size >= 7, a.id); assertEquals(a.lines.size, a.lines.map { it.clip to it.said.from }.toSet().size, a.id)
+            a.lines.forEach { l -> assertNull(l.mark); assertTrue(", to " in l.who, l.said.line.en); for (hi in listOf(false, true)) assertNotNull(words.find(l.who, hi), l.who) }
+            assertTrue(a.lines.map { it.who }.toSet().size >= 5, a.id)
+            val listeners = a.lines.map { it.who.substringAfter(", to ") }.toSet()
+            assertTrue(listeners.size >= 3, "${a.id}: $listeners")
+            assertTrue(a.lines.map { it.pack }.toSet().size >= 4, a.id)
+        }
+        // Up, down and level: a student to the head teacher, a teacher to a student, a friend to a friend.
+        val all = real.acts.flatMap { it.lines }.map { it.who }
+        for (w in listOf("A student, to the head teacher", "A teacher, to a student", "A friend, to a friend", "A worker, to the boss")) assertTrue(w in all, w)
     }
 
     @Test fun eachTextIsInItsOwnScript() = real.texts().forEach { l ->

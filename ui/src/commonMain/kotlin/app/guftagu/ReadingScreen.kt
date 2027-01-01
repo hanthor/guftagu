@@ -46,12 +46,11 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
     if (nastaliq) Urdu(text, 20, modifier) else Text(text, modifier, style = MaterialTheme.typography.bodyLarge)
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable fun ReadingTab(env: Env, modifier: Modifier, open: (String) -> Unit) = Tab(modifier) {
+@Composable fun ReadingLessons(env: Env, open: (String) -> Unit) {
     val s = env.store
     val script = env.script
     Teach(env, "reading")
     val lessons = env.content.lessons.getValue(script)
-    Text(tr("Learn to read"), style = MaterialTheme.typography.headlineMedium)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         Script.entries.forEachIndexed { i, x -> SegmentedButton(script == x, { env.script = x }, SegmentedButtonDefaults.itemShape(i, Script.entries.size), Modifier.heightIn(min = 56.dp)) {
             if (x == Script.NASTALIQ) Urdu("نستعلیق", 17) else Text("देवनागरी", fontFamily = Mukta, fontSize = 17.sp) } }
@@ -67,6 +66,7 @@ fun shown(l: Letter) = if (l.sign) "◌${l.glyph}" else l.glyph
         if (hard > 0 || lessons.any { it.id in s.finished }) Entry("Mixed practice", null, if (due > 0) tr("%d words are due again", due) else if (hard > 0) tr("%d tricky words come first", hard) else tr("Words from the lessons you've finished"), false) { open("${script.id}:-1") }
         val ready = Reading.readable(env.content.phrases.values, script, Reading.met(lessons, s.finished)).size >= Reading.LINES
         Entry("Read whole lines", null, tr(if (ready) "Four lines made only of letters you've met" else "Four short lines. After more lessons they'll use only letters you've met."), s.finished["lines:${script.id}"] == s.day()) { open("lines:$script") }
+        ReadsEntry(env, open)
         lessons.forEach { l -> Panel(onClick = { open(l.id) }) { Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("${l.index + 1}. ${tr(l.title)}", style = MaterialTheme.typography.titleMedium)

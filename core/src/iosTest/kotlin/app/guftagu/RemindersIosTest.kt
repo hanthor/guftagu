@@ -58,6 +58,24 @@ class RemindersIosTest {
         assertTrue(practice in centre.waiting && streak in centre.waiting)
     }
 
+    @Test fun onlyTheKindsTheAppHandlesAreSet() {
+        store.update { it.copy(nudges = Nudges.ON.copy(phrases = 4)) }
+        val handled = setOf(Nudge.PRACTICE, Nudge.STREAK, Nudge.WEEKLY)
+        val some = Reminders(content, store, words, { calendar(NSCalendarIdentifierGregorian) }, kinds = handled) { centre }
+        some.replan(morning)
+        assertTrue(centre.waiting.isNotEmpty() && centre.waiting.keys.none { it.startsWith("PHRASE/") }, "a restored backup with phrase cards on")
+        reminders.replan(morning)
+        assertTrue(centre.waiting.keys.any { it.startsWith("PHRASE/") }, "the default still has them")
+    }
+
+    @Test fun turningRemindersOffClearsEverything() {
+        reminders.replan(morning)
+        assertTrue(centre.waiting.isNotEmpty())
+        store.update { it.copy(nudges = Nudges()) }
+        reminders.replan(morning)
+        assertTrue(centre.waiting.isEmpty())
+    }
+
     @Test fun aNewPlanAfterPractisingLeavesNothingOfTheOld() {
         reminders.replan(morning)
         val weekly = Notices.id(Nudge.WEEKLY, monday)

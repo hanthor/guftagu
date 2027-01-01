@@ -1,7 +1,10 @@
 # GPA × ALG Gap Specifications
 
 Implementation-ready specifications for every gap reported by
-`python3 tools/library/ramp_audit.py --gaps` (as of `v1.35`: **17 built / 11 partial / 0 spec / 0 missing**, `error=0, warn=40, info=0`).
+`python3 tools/library/ramp_audit.py --gaps` (as of `v1.35`: **18 built / 10 partial / 0 spec / 0 missing**, `error=0, warn=40, info=0`).
+
+The whole specification, phase by phase, is in [`docs/spec/`](spec/README.md). This page has
+the detail for some of its pieces.
 
 This document complements [`docs/gpa-alg-framework.md`](gpa-alg-framework.md),
 [`docs/phase1-phase2-content.md`](phase1-phase2-content.md), and
@@ -174,6 +177,11 @@ narration (or self-recording) and an information-gap retell.
 2. **Two stalls in the bazaar (`bazaar`):** 4 food/market items with rupee prices across Stall A and Stall B; compare prices aloud to pick the cheaper stall.
 3. **At the railway station (`train`):** 3 city trains with platform numbers (1–6) and departure times; ask partner for missing platform numbers.
 
+**Three More (P1-18), made from `halves.txt` and the boards of `places.txt` by `Halves.kt`:**
+4. **What goes where (`place`):** four things in a room, a market or a town; the other side puts them there.
+5. **Draw what you hear (`draw`):** one side describes a drawing of four things, the other draws it, is told what to change, and compares. Between two paired phones the drawing travels as a `BarrierPick`.
+6. **Find the three differences (`differ`):** each side has its own picture of one board; a colour, a thing and a gap differ.
+
 **State Model:** `core/src/commonMain/kotlin/app/guftagu/Barrier.kt`
 - Deterministic seed exchanged in either Iroh `BarrierStart` or `#hash` fragment so both screens render the exact same board with zero image bytes transferred.
 - Supports both **one-way Helper/Learner** and **two-way symmetric `peerA` / `peerB`** (50/50 complementary known/missing slots).
@@ -251,6 +259,7 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 - Update `ramp_audit.py` so `L08` clears each item that includes a non-empty `preview`.
 
 ### 4.2 Phase 6 Needs Matrix & Stage A→B Sprints — Built (Wave 7B)
+- **Since then:** the two stages to tick off gave way to `Weeks.kt` (P6-03), whose steps open the activities themselves.
 - **Implemented:** `Sprints.kt` (`SprintDomain`, `DomainRating`, `SprintState`, `Sprints`), `Store.sprint` (backwards-compatible optional JSON key in `export()`/`load()`/`merge()`), `SprintScreen.kt`, Web `/sprints`, plus Phase 3A–4 `interviews.txt` (12 structured guides), `Interviews.kt`, `InterviewScreen.kt`, and Web `/interviews`.
 - **Needs Matrix ("What do you need most?"):** Simple interactive card rating 6–10 real-life domains (work meetings, healthcare, family banter, literature, news, bureaucracy, humor) on:
   - `Frequency` (1–5)
@@ -285,7 +294,7 @@ Current bundled offline Phase 1–2 picture-book audio is **9.6 min** (audit tar
 
 ### 6.2 Construction Frame Proceduralization (Phase 3+ Only)
 - **Strict ALG Phase 1–2 gate:** Declarative notices and contrast checks never appear in Phases 1–2 (`StructuredInput.kt` remains purely referential).
-- **`Frames.kt` (8 Hindustani frames):** `ne`, `need`, `can`, `do`, `used`, `if`, `you`, `hum`, each with **4 meaning-forced audio-first discrimination items** (no textbook fill-in-the-blank clozes).
+- **`Frames.kt` and `frames.txt` (8 Hindustani frames):** `ne`, `need`, `can`, `do`, `used`, `if`, `you`, `hum`, each with **4 meaning-forced audio-first discrimination items** (no textbook fill-in-the-blank clozes).
 - **Diagnostic breakdown:** Adds `Stop.FRAME` (*"How the sentence was put"*) in `ClipScreen` (`What stopped you?`), marks `need-frame:<id>` for a `+1.2f` Today boost on `Act.REAL`, and renders a collapsible `"Why this form?"` card on Stage 5 for Phase 3+ learners.
 - **Interleaved contrast in `FormScreen`:** After 10 flooded audio lines, plays 4 mixed audio-first meaning/intent contrast cards before free speaking.
 

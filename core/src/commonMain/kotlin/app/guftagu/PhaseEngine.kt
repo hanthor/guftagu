@@ -24,6 +24,17 @@ data class PhaseStatus(
  */
 object PhaseEngine {
     const val SNOOZE_DAYS = 7L
+    /** Days of practice before a beginner is offered the second level: understanding takes longer than a few books. */
+    const val FIRST_DAYS = 14
+    /** Seconds of listening before the second level is offered. Not shown to the learner (Rule P1). */
+    const val FIRST_LISTENING = 20 * 3600
+
+    /** Videos of the second level that show as much as easy recordings do before the third is offered. */
+    const val SECOND_VIDEOS = 20
+
+    /** Seconds of videos and Keep listening heard. Videos watched before they were counted count once each. */
+    fun listening(content: Content, store: Store): Int =
+        store.listened + maxOf(store.watched, content.watch.filter { "watch:${it.video}" in store.finished }.sumOf { it.minutes * 60 })
 
     /**
      * Computes receptive [Ability] from all meaningful comprehension signals:
@@ -115,18 +126,20 @@ object PhaseEngine {
         val ph1Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 1 && "book:${it.id}" in store.finished }
         val ph2Books = content.books.count { Curriculum.bookPhase(it.id, content.metadata) == 2 && "book:${it.id}" in store.finished }
         val watchL1 = content.watch.count { Curriculum.watchPhase(it, content.metadata) == 1 && "watch:${it.video}" in store.finished }
+        val watchL2 = content.watch.count { Curriculum.watchPhase(it, content.metadata) == 2 && "watch:${it.video}" in store.finished }
         val togetherCount = store.finished.keys.count { it == TOGETHER || it.startsWith("$TOGETHER:") }
         val fablesDone = content.fables.count { "story:${it.id}" in store.finished }
         val ph3Stories = content.allStories.count { Curriculum.storyPhase(it, content.common, content.metadata) == 3 && "story:${it.id}" in store.finished }
         val dialoguesDone = content.dialogues.count { "talk:${it.id}" in store.finished }
         val retellsDone = store.told.values.count { it.first > 0 }
         val roundsDone = store.finished.keys.count { it.startsWith("round:") }
-        val realSetsDone = store.finished.keys.count { it.startsWith("form:") || it.startsWith("keep:") || it.startsWith("say:") || it == "sayings" }
+        val realSetsDone = store.finished.keys.count { it.startsWith("form:") || it.startsWith("keep:") || it.startsWith("act:") || it.startsWith("say:") || it == "sayings" }
         val showsDone = content.shows.count { "show:${it.id}" in store.finished }
 
         return when (current) {
-            1 -> (ph1Books >= 4 && (watchL1 >= 5 || togetherCount >= 3)) || comfClips(2) >= 2
-            2 -> (ph2Books >= 3 || fablesDone >= 3) && comfClips(2) >= 5 && able.words >= 1100f
+            1 -> store.days.values.count { it.active } >= FIRST_DAYS && listening(content, store) >= FIRST_LISTENING && ((ph1Books >= 4 && (watchL1 >= 12 || togetherCount >= 3)) || comfClips(2) >= 5)
+            // Only one easy recording comes with the app, so without downloads the videos of this level say as much. The check before moving up has the last word.
+            2 -> (ph2Books >= 3 || fablesDone >= 3) && (comfClips(2) >= 5 && able.words >= 1100f || watchL2 >= SECOND_VIDEOS)
             3 -> comfClips(3, 20f) >= 10 && ph3Stories >= 3 && able.words >= 2100f &&
                 (listenOnly || dialoguesDone >= 2 || retellsDone >= 1)
             4 -> comfClips(4, 45f) >= 15 && able.words >= 3400f && (roundsDone >= 2 || realSetsDone >= 3)
@@ -146,17 +159,17 @@ object PhaseEngine {
         val readyNow = readyForNext(content, library, store, able)
         val nextNum = (current.number + 1).coerceAtMost(6)
         val readyKey = "ready:$nextNum"
-        val snoozeKey = "snooze-phase:$nextNum"
         val today = store.day()
 
         if (record && readyNow && current.number < 6 && readyKey !in store.passed) {
             store.pass(readyKey)
         }
         val firstReadyDay = store.passed[readyKey]
-        val snoozed = store.passed[snoozeKey]?.let { today - it < SNOOZE_DAYS } == true
+        val snoozed = snoozed(store, nextNum)
         val activeDays = store.days.values.count { it.active }
-        val showOffer = readyNow && current.number < 6 && !store.settings.phasePinned && !snoozed &&
-            firstReadyDay != null && today > firstReadyDay && activeDays >= 2
+        // Sustained practice says so, or everything on the way through this level has been done.
+        val showOffer = current.number < 6 && !store.settings.phasePinned && !snoozed &&
+            (readyNow && firstReadyDay != null && today > firstReadyDay && activeDays >= 2 || Road.finished(Road.of(current.number, Tally(content, library, store))))
 
         val clips = (content.clips + library).associateBy { it.id }
         val booksDone = content.books.count { "book:${it.id}" in store.finished }
@@ -179,6 +192,9 @@ object PhaseEngine {
         }
         return PhaseStatus(current, speak, if (showOffer) Phase.of(nextNum) else null, lines, readyNow, booksDone, watchDone, storiesDone, talksDone, clipsDone, longest)
     }
+
+    /** Whether they put off [nextPhase], or missed its check, in the last [SNOOZE_DAYS] days. */
+    fun snoozed(store: Store, nextPhase: Int) = store.passed["snooze-phase:$nextPhase"]?.let { store.day() - it < SNOOZE_DAYS } == true
 
     /** Snoozes the phase-up suggestion for [SNOOZE_DAYS] days. */
     fun snooze(store: Store, nextPhase: Int) {

@@ -1,0 +1,522 @@
+// Drawings written by hand, as text. art.txt has more, which tools/art/draw.py writes in the same way. "just draw" shows them all.
+//
+// A THING is 120 wide and 80 high, and starts with its name and the colour behind it:
+//   # cup | sky | in 40 72 62
+// Each line after that is a colour, the width of the line (0 fills the shape) and a shape, from the back to the front:
+//   circle x y size     oval x y across down     box left,top width,height rounding     poly x,y x,y x,y     or an SVG path
+// A mark after the colour says more:
+//   *  takes the colour that is asked for: "red cup" paints it        +  takes a darker shade of that colour
+//   ~  is scenery, left out when the thing is put with others         ^  is in front of whatever is inside the thing
+// The ground needs no mark: whatever is as wide as the picture is left out too.
+// A thing with "label left top right bottom" has room for a number, which goes after its name: tag:40, note:100. The digits are things too, from digit_0 to digit_9.
+// After the colour behind it, a thing can say where others go: "on left right floor", "in left right floor", "under left right ceiling floor".
+//
+// A PICTURE is made of things, in words, with the colour behind it after another | if it shouldn't be sky:
+//   = cups_red_3 | 3 red cup
+// The words go in this order, and only the thing is needed: how many (1 to 20), big or small, a colour, the thing.
+// Then it can be on, in, under, beside, left of, right of, between, behind or in front of another: 2 small red cup on blue table
+// " + " puts things side by side: big red ball + small red ball
+// "at" gives the middle, the floor and the height of a thing in the picture, for a scene of many things: tree at 20 70 50 + house at 80 70 40
+// Colours to ask for: red orange yellow green blue purple pink brown black white grey.
+// "number_21..29 | big card:@" makes nine pictures, number_21 to number_29.
+// Any thing here or in art.txt can be used, and a picture's name goes wherever a drawing's name does, such as pointing.txt.
+
+# water | sky
+white 0 M42,20h36l-4,44a4,4 0 0,1 -4,4h-20a4,4 0 0,1 -4,-4Z
+teal 0 M46,36h28l-2.5,27a2,2 0 0,1 -2,2h-19a2,2 0 0,1 -2,-2Z
+navy 2 M42,20h36l-4,44a4,4 0 0,1 -4,4h-20a4,4 0 0,1 -4,-4Z
+# milk | sand
+white 0 M48,24h24v42a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4Z
+sky 0 M50,14h20v10h-20Z
+clay 0 M48,38h24v16h-24Z
+navy 2 M48,24h24v42a4,4 0 0,1 -4,4h-16a4,4 0 0,1 -4,-4Z
+# bread | cream
+gold 0 M28,46a32,20 0 1,1 64,0a32,20 0 1,1 -64,0Z
+wood 0 M42,38a5,3 0 1,1 10,0a5,3 0 1,1 -10,0ZM64,49a6,3.5 0 1,1 12,0a6,3.5 0 1,1 -12,0ZM54,36a3,2 0 1,1 6,0a3,2 0 1,1 -6,0Z
+navy 1.8 M28,46a32,20 0 1,1 64,0a32,20 0 1,1 -64,0Z
+# rice | mint
+clay 0 M24,44h72a36,24 0 0,1 -72,0Z
+white 0 M28,44a32,18 0 0,1 64,0Z
+navy 1.5 M46,36h2M56,31h2M66,37h2M52,40h2M72,41h2M38,40h2
+# fruit | cream
+clay 0 M28,48a14,14 0 1,1 28,0a14,14 0 1,1 -28,0Z
+gold 0 M56,50a14,10 0 1,1 28,0a14,10 0 1,1 -28,0Z
+teal 0 M44,30q6,-10 14,-8q-4,10 -14,8Z
+wood 2 M42,34v-8
+# mango | mint
+gold* 0 M40,36q14,-20 34,-12q16,8 8,28q-8,18 -28,16q-22,-2 -14,-32Z
+clay 0 M68,26q12,4 12,18q-4,-10 -12,-18Z
+wood 2.4 M52,24v-8
+teal 0 M52,18q10,-8 18,0q-8,8 -18,0Z
+# apple | sand
+clay* 0 M60,28C52,20 34,24 36,46C38,64 50,72 60,67C70,72 82,64 84,46C86,24 68,20 60,28Z
+wood 2.6 M60,28V16
+teal 0 M60,18q10,-8 18,-2q-8,10 -18,2Z
+# potato | sky
+wood 0 M28,42a32,20 0 1,1 64,0a32,20 0 1,1 -64,0Z
+sand 0 M42,36a3,2 0 1,1 6,0a3,2 0 1,1 -6,0ZM68,46a3,2 0 1,1 6,0a3,2 0 1,1 -6,0ZM56,50a2,1.5 0 1,1 4,0a2,1.5 0 1,1 -4,0Z
+# onion | cream
+clay 0 M60,20q22,12 22,32a22,18 0 1,1 -44,0q0,-20 22,-32Z
+rose 0 M60,26q14,10 14,26a14,12 0 1,1 -28,0q0,-16 14,-26Z
+wood 2 M60,20v-8
+# egg | sky
+white 0 M60,16q22,0 22,30a22,22 0 1,1 -44,0q0,-30 22,-30Z
+sand 1.8 M60,16q22,0 22,30a22,22 0 1,1 -44,0q0,-30 22,-30Z
+# plate | mint | on 34 86 48
+white* 0 M18,44a42,20 0 1,1 84,0a42,20 0 1,1 -84,0Z
+sand+ 0 M30,44a30,13 0 1,1 60,0a30,13 0 1,1 -60,0Z
+navy 2 M18,44a42,20 0 1,1 84,0a42,20 0 1,1 -84,0Z
+# spoon | sand
+navy* 0 M22,42a16,11 0 1,1 32,0a16,11 0 1,1 -32,0Z
+navy* 4 M52,42h44
+white 0 M28,39a8,4 0 1,1 16,0a8,4 0 1,1 -16,0Z
+# pot | cream
+clay* 0 M32,36h56v24a12,12 0 0,1 -12,12h-32a12,12 0 0,1 -12,-12Z
+navy 0 M28,32h64v5h-64Z
+navy 0 M54,24h12v8h-12Z
+navy 3 M22,42h10M88,42h10
+# table | sky | on 24 96 30 | under 38 82 40 70
+wood* 0 box 28,40 8,30
+wood* 0 box 84,40 8,30
+wood* 0 box 20,30 80,10
+navy 1.6 box 20,30 80,10
+# chair | mint | on 48 80 44 | under 47 73 52 72
+wood* 0 box 38,50 8,22
+wood* 0 box 74,50 8,22
+wood* 0 box 38,14 8,36
+wood* 0 box 38,44 44,8
+navy 1.6 M38,14h8v36h-8ZM38,44h44v8h-44Z
+# bed | sand | on 50 94 42 | under 28 92 58 70
+wood 0 M16,28h8v42h-8ZM96,38h8v32h-8Z
+white 0 M24,42h72v16h-72Z
+teal* 0 M48,42h48v16h-48Z
+gold 0 M26,34h20v10h-20Z
+# bag | cream
+clay* 0 M30,30h60v36a6,6 0 0,1 -6,6h-48a6,6 0 0,1 -6,-6Z
+navy 3 M46,30v-8a14,10 0 0,1 28,0v8
+gold 0 M30,44h60v6h-60Z
+# glasses | sky
+navy* 3 M22,44a14,12 0 1,1 28,0a14,12 0 1,1 -28,0ZM70,44a14,12 0 1,1 28,0a14,12 0 1,1 -28,0ZM50,42h20M22,40L14,28M98,40L106,28
+white 0 M25,44a11,9 0 1,1 22,0a11,9 0 1,1 -22,0ZM73,44a11,9 0 1,1 22,0a11,9 0 1,1 -22,0Z
+# pen | sand
+teal* 0 M28,58L78,18L88,28L38,68Z
+gold 0 M28,58L20,72L38,68Z
+navy 0 M20,72L24,65L28,69Z
+# sun | sky
+gold 0 M44,40a16,16 0 1,1 32,0a16,16 0 1,1 -32,0Z
+gold 3.2 M60,12v10M60,58v10M32,40h10M78,40h10M40,20l7,7M73,53l7,7M80,20l-7,7M47,53l-7,7
+# moon | navy
+gold 0 M68,20a24,24 0 1,0 0,40a18,18 0 1,1 0,-40Z
+white~ 0 M30,24h3v3h-3ZM88,28h3v3h-3ZM26,56h3v3h-3Z
+# bus | sand
+clay* 0 M18,26h84v34h-84Z
+sky 0 M24,32h18v12h-18ZM48,32h18v12h-18ZM72,32h18v12h-18Z
+navy 0 M28,60a8,8 0 1,1 16,0a8,8 0 1,1 -16,0ZM76,60a8,8 0 1,1 16,0a8,8 0 1,1 -16,0Z
+gold 0 M18,48h84v4h-84Z
+# bike | mint
+navy 2.6 M20,54a14,14 0 1,1 28,0a14,14 0 1,1 -28,0ZM72,54a14,14 0 1,1 28,0a14,14 0 1,1 -28,0Z
+clay* 2.8 M34,54L56,36L86,54ZM56,36L50,28M86,54L78,28H68
+# bird | sky
+teal* 0 M36,44q14,-22 34,-10q12,8 8,24q-24,10 -42,-14Z
+gold 0 M76,34L92,38L76,42Z
+white 0 M58,34a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
+navy 1.8 M50,58v12M60,58v12
+# fish | sky
+clay* 0 M30,40q24,-22 48,0q-24,22 -48,0Z
+gold 0 M76,40L96,26V54Z
+navy 0 M42,36a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
+# cat | sand
+wood* 0 M40,34h40v28a8,8 0 0,1 -8,8h-24a8,8 0 0,1 -8,-8Z
+wood* 0 M40,34L44,18L56,30Z
+wood* 0 M80,34L76,18L64,30Z
+white 0 M48,46a3,3 0 1,1 6,0a3,3 0 1,1 -6,0ZM66,46a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
+navy 2 M46,56L28,54M46,59L28,62M74,56L92,54M74,59L92,62
+# cow | mint
+white 0 M30,36h54v22h-54Z
+wood 0 M42,36h18v12h-18ZM66,44h12v14h-12Z
+white 0 M78,28h18v18h-18Z
+navy 2.6 M34,58v14M44,58v14M68,58v14M78,58v14
+rose 0 M88,42h10v6h-10Z
+# river | sand
+teal 0 M0,28h120v20h-120Z
+sky 0 M28,28Q60,54 34,80H84Q92,54 58,28Z
+navy 1.8 M46,44q6,-4 12,0M52,60q6,-4 12,0
+# school | cream
+clay 0 M24,34h72v36h-72Z
+navy 0 M18,34L60,14L102,34Z
+gold 0 M52,50h16v20h-16Z
+sky 0 M32,42h12v12h-12ZM76,42h12v12h-12Z
+navy 1.8 M60,14V4
+gold 0 M60,4L72,8L60,12Z
+
+# cup | mint | in 40 70 58
+white 5 M74,34q18,0 16,14q-2,12 -20,12
+white* 0 oval 56 24 22 6
+navy+ 0 oval 56 24 18 4
+white*^ 0 M34,24a22,6 0 0,0 44,0l-4,38q-1,8 -9,8h-18q-8,0 -9,-8Z
+navy 1.6 M34,24a22,6 0 0,0 44,0a22,6 0 0,0 -44,0l4,38q1,8 9,8h18q8,0 9,-8l4,-38
+
+# box | mint | in 32 88 60
+5A3A26+ 0 box 28,28 64,14
+tan* 0 poly 28,28 14,38 20,44 34,34
+tan* 0 poly 92,28 106,38 100,44 86,34
+tan*^ 0 box 28,38 64,34
+sand^ 0 box 54,38 12,34
+
+# ball | sand
+clay* 0 circle 60 40 26
+white 3 M36,32q24,14 48,0M36,50q24,-14 48,0
+
+# basket | sky | in 34 86 58
+wood+ 3 M32,38Q36,6 60,6Q84,6 88,38
+wood+ 0 oval 60 38 34 7
+tan*^ 0 M26,38a34,7 0 0,0 68,0l-8,30q-1,5 -6,5h-40q-5,0 -6,-5Z
+wood+^ 1.8 M30,52q30,9 60,0M33,62q27,8 54,0M46,46l3,27M60,47v26M74,46l-3,27
+
+# tree | cream
+wood 0 M54,46h12l3,28h-18Z
+teal* 0 M60,6C76,4 84,14 82,22C94,26 94,44 80,46C76,54 44,54 40,46C26,44 26,26 38,22C36,14 44,4 60,6Z
+
+# hat | sand
+clay* 0 M38,52Q36,20 60,20Q84,20 82,52Z
+clay* 0 oval 60 54 42 8
+gold 0 M37.6,44h44.8l.2,7a30,5 0 0,1 -45,0Z
+
+# shirt | cream
+teal* 0 M46,12L24,22L16,42L30,48L34,40V72H86V40L90,48L104,42L96,22L74,12Q60,24 46,12Z
+white 1.8 M60,22V70
+white 0 M58,30h4v4h-4ZM58,42h4v4h-4ZM58,54h4v4h-4Z
+
+# balloon | cream
+navy 1.4 M60,54q-8,8 0,14t0,10
+clay* 0 M60,4C80,4 84,22 80,32C76,44 66,50 60,52C54,50 44,44 40,32C36,22 40,4 60,4Z
+clay* 0 poly 60,50 65,57 55,57
+white 3 M48,24q0,-9 7,-12
+
+# bucket | sand | in 40 80 58
+navy 2.4 M34,28Q36,2 60,2Q84,2 86,28
+teal+ 0 oval 60 28 28 6
+teal*^ 0 M32,28a28,6 0 0,0 56,0l-7,40q-1,6 -7,6h-28q-6,0 -7,-6Z
+
+# umbrella | mint
+wood 3.2 M60,34V68q0,7 -6,7t-6,-6
+navy 2.4 M60,10V4
+clay* 0 M20,42Q24,10 60,10Q96,10 100,42Q93,34 86.6,42Q80,34 73.3,42Q66,34 60,42Q53,34 46.7,42Q40,34 33.3,42Q27,34 20,42Z
+
+// ---- Numbers, and what they are written on.
+# digit_0 | cream
+navy 9 oval 60 40 16 26
+# digit_1 | cream
+navy 9 M48,25L62,14V66
+# digit_2 | cream
+navy 9 M44,30a16,16 0 0,1 32,0c0,13 -24,22 -32,36h34
+# digit_3 | cream
+navy 9 M45,19q6,-5 14,-5a13,12.5 0 0,1 0,25a14,13.5 0 0,1 0,27q-9,0 -15,-6
+# digit_4 | cream
+navy 9 M66,66V14L42,50H78
+# digit_5 | cream
+navy 9 M73,14H49L46,38q6,-5 13,-5a16,16.5 0 0,1 0,33q-9,0 -15,-6
+# digit_6 | cream
+navy 9 M70,14Q44,24 44,50a16,16 0 1,0 32,0a16,16 0 0,0 -32,0
+# digit_7 | cream
+navy 9 M43,14H76L55,66
+# digit_8 | cream
+navy 9 oval 60 27 12.5 13
+navy 9 oval 60 53 15.5 13
+# digit_9 | cream
+navy 9 M50,66Q76,56 76,30a16,16 0 1,0 -32,0a16,16 0 0,0 32,0
+# card | sky | label 24 16 96 64
+white 0 box 14,8 92,64 10
+navy 1.8 box 14,8 92,64 10
+# tag | mint | label 38 24 98 56
+gold* 0 M34,14H102a5,5 0 0,1 5,5V61a5,5 0 0,1 -5,5H34L12,40Z
+navy 1.8 M34,14H102a5,5 0 0,1 5,5V61a5,5 0 0,1 -5,5H34L12,40Z
+white 0 circle 26 40 4.5
+# note | cream | label 38 26 82 54
+teal* 0 box 8,12 104,56 4
+white 1.8 box 13,17 94,46 2
+white 0 box 32,21 56,38 8
+# rupee | sky | label 42 26 78 54
+E08A3C 0 circle 60 40 32
+gold 0 circle 60 40 27
+
+// ---- Colours: things that are otherwise the same.
+
+// Four times of day over the same hills, for asking when (questions.txt). There is no house, since home is a place to go to.
+# morning | FBE3C0
+gold 0 circle 60 52 17
+gold 3 M60,29v-7M43,35l-5,-5M77,35l5,-5M36,49h-7M84,49h7
+navy 1.8 M88,20q4,-5 8,0q4,-5 8,0M18,24q3,-4 6,0q3,-4 6,0
+mint 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+8FBF7F 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# noon | 9FD0EA
+gold 0 circle 60 24 14
+gold 3 M60,6v-4M60,42v5M42,24h-6M78,24h6M47,11l-4,-4M73,37l4,4M73,11l4,-4M47,37l-4,4
+white 0 M90,30a6,6 0 0,1 11,-3a5,5 0 0,1 7,7h-20a4,4 0 0,1 2,-4Z
+8FBF7F 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+5E9E6A 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# evening | E8946A
+C7506A 0 M0,42h120v30h-120Z
+F7C548 0 circle 60 53 16
+F7D9A0 0 M6,36h34v2.5h-34ZM78,30h30v2.5h-30Z
+7A4A5A 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+4A3346 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+# night | navy
+cream 0 M66,10a16,16 0 1,0 9,28a13,13 0 1,1 -9,-28Z
+white 0 M28,14h2.5v2.5h-2.5ZM90,12h2.5v2.5h-2.5ZM104,28h2.5v2.5h-2.5ZM14,32h2.5v2.5h-2.5ZM40,40h2.5v2.5h-2.5ZM94,42h2.5v2.5h-2.5Z
+2B4B60 0 M0,62q30,-14 62,0t58,-6v24h-120Z
+dark 0 M0,72q40,-10 70,0t50,-3v11h-120Z
+// Footprints along a path, for going on foot.
+# on_foot | 8FBF7F
+sand 0 M0,80L34,0H78L112,80Z
+wood 0 oval 42 66 5 8
+wood 0 oval 41 53.5 4 3
+wood 0 oval 70 50 4.5 7
+wood 0 oval 71 39 3.5 2.6
+wood 0 oval 46 33 3.6 5.6
+wood 0 oval 46 24.5 2.8 2
+wood 0 oval 65 19 2.8 4.4
+wood 0 oval 66 12 2.2 1.6
+
+= amount_2..5 | big card:@
+= ball_red | red ball
+= ball_orange | orange ball
+= ball_yellow | yellow ball
+= ball_green | green ball
+= ball_blue | blue ball
+= ball_purple | purple ball
+= ball_pink | pink ball
+= ball_brown | brown ball
+= ball_black | black ball
+= ball_white | white ball
+= ball_grey | grey ball
+= shirt_red | red shirt
+= shirt_orange | orange shirt
+= shirt_yellow | yellow shirt
+= shirt_green | green shirt
+= shirt_blue | blue shirt
+= shirt_purple | purple shirt
+= shirt_pink | pink shirt
+= shirt_brown | brown shirt
+= shirt_black | black shirt
+= shirt_white | white shirt
+= shirt_grey | grey shirt
+
+// ---- Sizes.
+= ball_big | big ball
+= ball_small | small ball
+= box_big | big box
+= box_small | small box
+= cups_big_small | big cup + small cup
+
+// ---- How many.
+= apples_1 | 1 apple
+= apples_2 | 2 apple
+= apples_3 | 3 apple
+= apples_4 | 4 apple
+= apples_5 | 5 apple
+= apples_6 | 6 apple
+= apples_7 | 7 apple
+= apples_8 | 8 apple
+= apples_9 | 9 apple
+= apples_10 | 10 apple
+
+// ---- Where things are.
+= cat_on_table | cat on table
+= cat_in_box | cat in box
+= cat_under_table | cat under table
+= cat_beside_table | cat beside table
+= cat_behind_box | cat behind box
+= cat_front_box | cat in front of box
+= cat_between_box | cat between box
+= ball_in_box | red ball in box
+= ball_on_table | red ball on table
+= ball_under_table | red ball under table
+= ball_beside_box | red ball beside box
+= ball_behind_box | red ball behind box
+= ball_front_box | red ball in front of box
+= apples_on_table_3 | 3 apple on table
+
+// For the packs in pointing.txt.
+= cup_red | red cup
+= cup_yellow | yellow cup
+= cup_green | green cup
+= cup_blue | blue cup
+= cup_black | black cup
+= cup_white | white cup
+= cup_big | big cup
+= cup_small | small cup
+= ball_big_red | big red ball
+= ball_small_red | small red ball
+= ball_big_blue | big blue ball
+= ball_small_blue | small blue ball
+= ball_big_yellow | big yellow ball
+= ball_small_yellow | small yellow ball
+= ball_big_green | big green ball
+= ball_small_green | small green ball
+= eggs_2 | 2 egg
+= eggs_5 | 5 egg
+= books_3 | 3 stories
+= books_6 | 6 stories
+= cups_4 | 4 cup
+= cups_7 | 7 cup
+= birds_2 | 2 bird
+= birds_9 | 9 bird
+= bananas_8 | 8 banana
+= bananas_10 | 10 banana
+= number_11..100 | big card:@
+= coin_1 | big rupee:1
+= coin_5 | big rupee:5
+= note_10 | big orange note:10
+= note_20 | big green note:20
+= note_50 | big blue note:50
+= note_100 | big pink note:100
+= note_500 | big purple note:500
+= rupees_15 | orange note:10 at 40 41 30 + rupee:5 at 84 70 34
+= rupees_30 | orange note:10 at 40 41 30 + green note:20 at 80 74 30
+= rupees_70 | blue note:50 at 40 41 30 + green note:20 at 80 74 30
+= rupees_150 | pink note:100 at 40 41 30 + blue note:50 at 80 74 30
+= chai_10 | chai + big tag:10
+= chai_20 | chai + big tag:20
+= cup_20 | cup + big tag:20
+= cup_60 | cup + big tag:60
+= ball_60 | ball + big tag:60
+= ball_80 | ball + big tag:80
+= book_80 | stories + big tag:80
+= book_150 | stories + big tag:150
+= book_250 | stories + big tag:250
+= umbrella_250 | umbrella + big tag:250
+= umbrella_300 | umbrella + big tag:300
+= shirt_500 | shirt + big tag:500
+= shirt_1000 | shirt + big tag:1000
+// For the role-plays in role_plays.txt.
+# mobile | sand
+navy 0 M44,10h32a5,5 0 0,1 5,5v50a5,5 0 0,1 -5,5h-32a5,5 0 0,1 -5,-5v-50a5,5 0 0,1 5,-5Z
+sky 0 M43,17h34v42h-34Z
+white 0 M57,64.5a3,3 0 1,1 6,0a3,3 0 1,1 -6,0Z
+white 2 M49,31L58,22M49,39L66,22
+= rp_sabzi | 2 potato + 2 tomato | cream
+
+// For the boards in places.txt.
+# car | sand
+clay* 0 poly 40,40 48,24 74,24 86,40
+clay* 0 box 20,38 82,20 6
+sky 0 poly 46,39 51,28 60,28 60,39
+sky 0 poly 64,39 64,28 72,28 79,39
+dark 0 circle 38 58 9
+dark 0 circle 84 58 9
+sand 0 circle 38 58 4
+sand 0 circle 84 58 4
+# house | mint
+cream 0 box 32,36 56,34
+clay* 0 poly 24,38 60,10 96,38
+teal 0 box 53,48 14,22
+navy 0 box 37,44 11,11
+navy 0 box 73,44 11,11
+# barrow | sky
+wood 3 M26,22V46M94,22V46
+clay 0 poly 18,24 24,8 96,8 102,24
+cream 0 poly 38,24 41,8 55,8 54,24
+cream 0 poly 66,24 65,8 79,8 82,24
+tan 0 box 18,44 84,7
+wood 2 box 18,44 84,7
+wood 3 circle 30 62 9
+wood 3 circle 90 62 9
+wood 1.6 M30,53v18M21,62h18M90,53v18M81,62h18
+# low_bridge | mint
+sand 0 M8,30H112V72H96Q96,44 60,44Q24,44 24,72H8Z
+wood 2 M8,30H112M8,72V20M112,72V20
+wood 2 M8,20H112M28,20V30M60,20V30M92,20V30
+# round | cream
+navy 3 circle 60 40 26
+# triangle | cream
+navy 3 poly 60,14 92,66 28,66
+
+// Times of day and the weather, for core/src/texts/when.txt.
+# calendar | mint
+white 0 box 28,16 64,54 5
+clay 0 M33,16h54a5,5 0 0,1 5,5v9h-64v-9a5,5 0 0,1 5,-5Z
+navy 3 M42,11v10M78,11v10
+navy 0 M36,37h8v6h-8ZM50,37h8v6h-8ZM64,37h8v6h-8ZM78,37h8v6h-8ZM36,47h8v6h-8ZM50,47h8v6h-8ZM78,47h8v6h-8ZM36,57h8v6h-8ZM50,57h8v6h-8ZM64,57h8v6h-8Z
+gold 0 box 63,46 10,8
+navy 2 box 28,16 64,54 5
+# day_morning | FBE3B0
+gold 0 circle 84 52 15
+gold 3 M84,27v7M66,34l5,5M102,34l-5,5M58,50h7M103,50h7
+teal 0 M0,54q30,-10 62,0t58,0V80H0Z
+clay 0 M22,44q2,12 14,10l9,-12q2,-8 9,-6q6,2 3,9q0,20 -18,20q-17,0 -17,-21Z
+B23A2E 0 M47,35q0,-5 3,-3q1,-5 4,-2q4,-2 3,4Z
+gold 0 M57,39l6,2l-6,2Z
+gold 2 M36,64v8M42,64v8
+dark 0 circle 53 39 1.2
+# day_noon | sky
+gold 0 circle 60 20 13
+gold 3 M60,1v3M60,36v5M38,20h5M77,20h5M44,4l4,4M76,4l-4,4M44,36l4,-4M76,36l-4,-4
+teal 0 M0,60h120v20h-120Z
+wood 0 box 91,42 5,22
+3E9B4F 0 circle 93 36 13
+dark 0 oval 93 66 12 2.5
+cream 0 box 20,46 26,20
+clay 0 poly 16,47 33,34 50,47
+navy 0 box 30,54 7,12
+# day_evening | F0A05A
+FBE3B0 0 M0,40h120v20h-120Z
+red 0 circle 34 50 13
+purple 0 M0,52q24,-8 48,0t72,-4V80H0Z
+navy 2 M66,16q4,-5 7,0q4,-5 7,0M84,24q3,-4 6,0q3,-4 6,0M50,22q3,-4 6,0q3,-4 6,0
+dark 0 box 78,48 28,22
+dark 0 poly 73,49 92,36 111,49
+gold 0 box 83,54 7,7
+gold 0 box 95,54 7,7
+# day_night | dark
+gold 0 M36,8a16,16 0 1,0 17,24a14,14 0 1,1 -17,-24Z
+white 0 M70,14h2.5v2.5h-2.5ZM96,8h2.5v2.5h-2.5ZM106,30h2.5v2.5h-2.5ZM14,40h2.5v2.5h-2.5ZM82,30h2v2h-2ZM60,40h2v2h-2Z
+navy 0 M0,60h120v20h-120Z
+22262B 0 box 70,46 30,22
+22262B 0 poly 65,47 85,34 105,47
+grey 0 box 75,53 7,7
+grey 0 box 88,53 7,7
+# wx_sunny | sky
+gold 0 circle 60 38 17
+gold 4 M60,6v8M60,62v8M28,38h8M84,38h8M37,15l6,6M77,55l6,6M83,15l-6,6M43,55l-6,6
+# wx_cloudy | 9FB2BC
+grey 0 M20,58a13,13 0 0,1 2,-26a18,18 0 0,1 33,-6a16,16 0 0,1 26,10a11,11 0 0,1 2,22Z
+white 0 M44,68a12,12 0 0,1 2,-24a17,17 0 0,1 31,-5a14,14 0 0,1 24,9a10,10 0 0,1 1,20Z
+# wx_wind | mint
+teal 0 M0,68h120v12h-120Z
+wood 5 M34,70Q36,52 46,42
+3E9B4F 0 M42,48Q30,32 44,22Q64,14 82,22Q96,26 104,20Q100,34 84,38Q66,40 58,46Q50,52 42,48Z
+white 3 M6,20h22q8,0 8,-6t-7,-5M4,34h20M10,48h12M70,54h30q8,0 8,-6t-7,-5M64,62h26
+gold 0 M96,8q6,-4 9,1q-4,5 -9,-1ZM108,58q6,-4 9,1q-4,5 -9,-1Z
+# wx_fog | C3CCD0
+9AA7AD 0 box 74,28 26,40
+9AA7AD 0 poly 69,30 87,14 105,30
+A9B5BA 0 circle 32 34 15
+A9B5BA 0 box 29,44 6,24
+E7ECEE 7 M4,24h52M70,24h44M12,38h70M94,38h22M2,52h40M54,52h62M10,66h88
+# wx_snow | 6F8FA3
+white 0 M0,64q30,-10 60,-2t60,0V80H0Z
+grey 0 M34,32a9,9 0 0,1 1,-18a13,13 0 0,1 24,-4a11,11 0 0,1 18,7a8,8 0 0,1 1,15Z
+white 1.8 M18,46h12M21,40.78l6,10.44M27,40.78l-6,10.44M40,46h12M43,40.78l6,10.44M49,40.78l-6,10.44M64,42h12M67,36.78l6,10.44M73,36.78l-6,10.44M86,50h12M89,44.78l6,10.44M95,44.78l-6,10.44M92,22h12M95,16.78l6,10.44M101,16.78l-6,10.44M8,20h12M11,14.78l6,10.44M17,14.78l-6,10.44
+# wx_storm | D9B36C
+B98B45 0 M0,66h120v14h-120Z
+wood 4 M88,68Q84,50 72,40
+7A6A2E 0 M76,46Q60,46 52,36Q42,30 34,32Q42,20 58,22Q74,20 80,32Q84,42 76,46Z
+B98B45 5 M0,14h44q9,0 9,-6M8,28h20M60,12h50M2,48h34q8,0 8,7t-8,6M96,30h22M64,58h16M100,56h20
+wood 0 M20,38h2.6v2.6h-2.6ZM48,54h2.6v2.6h-2.6ZM104,42h2.6v2.6h-2.6ZM92,18h2.6v2.6h-2.6ZM30,20h2.6v2.6h-2.6ZM66,66h2.6v2.6h-2.6Z
+# wx_hot | F6C28B
+gold 0 circle 24 22 11
+gold 2.6 M24,4v4M24,36v4M6,22h4M38,22h4M11,9l3,3M34,32l3,3M37,9l-3,3M14,32l-3,3
+white 0 M54,16a6,6 0 0,1 12,0v34a11,11 0 1,1 -12,0Z
+red 0 circle 60 59 8
+red 5 M60,58V20
+navy 2.4 M54,16a6,6 0 0,1 12,0v34a11,11 0 1,1 -12,0Z
+navy 1.6 M70,20h6M70,28h6M70,36h6M70,44h6
+red 2.4 M92,66q-6,-7 0,-14t0,-14M104,66q-6,-7 0,-14t0,-14
+# wx_cold | A9D3E2
+white 0 M54,16a6,6 0 0,1 12,0v34a11,11 0 1,1 -12,0Z
+blue 0 circle 60 59 8
+blue 5 M60,58V50
+navy 2.4 M54,16a6,6 0 0,1 12,0v34a11,11 0 1,1 -12,0Z
+navy 1.6 M70,20h6M70,28h6M70,36h6M70,44h6
+white 2.4 M17,28h22M22.5,18.43l11,19.14M33.5,18.43l-11,19.14M86,56h20M91,47.3l10,17.4M101,47.3l-10,17.4M19,62h14M22.5,55.91l7,12.18M29.5,55.91l-7,12.18

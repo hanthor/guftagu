@@ -64,7 +64,7 @@ class TeacherTest {
     }
 
     @Test fun conversationSpeaksOnlyItsLines() {
-        launch(); said(); tap("Library"); tap("Conversations"); tap("An unexpected guest")
+        launch(); said(); tap("Practise"); tap("Conversations"); tap("An unexpected guest")
         val turn = app.content.dialogues[0].turns[0]
         assertEquals(listOf(way("scene"), turn.partner.forSpeaker(false).ur), said())
         tap("I've said it"); assertTrue(said().isEmpty())
@@ -100,7 +100,7 @@ class TeacherTest {
         launch(); said(); tap("Library"); tap("Stories"); tap("The first rain")
         val st = app.content.stories[1]; assertEquals(listOf(way("story")) + st.lines.map { it.ur }, said())
         tap("Now read it"); tap("Check my understanding"); assertEquals(st.questions[0].line.ur, said().last()); back()
-        tap("Reading"); assertEquals(way("reading"), said().last()); tap("देवनागरी"); tap("Hanging from the line"); assertTrue(said().isEmpty())
+        tap("Practise"); tap("Learn to read"); assertEquals(way("reading"), said().last()); tap("देवनागरी"); tap("Hanging from the line"); assertTrue(said().isEmpty())
         tap("Start reading"); assertEquals(way("trace"), said().last()); tap("Skip writing"); assertTrue(way("letter") !in said())
     }
 

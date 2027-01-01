@@ -2,10 +2,6 @@
 نمستے! گفتگو میں آئیے۔ پہلے تھوڑا اپنے بارے میں بتا دیجیے، پھر شروع کرتے ہیں۔ | नमस्ते! गुफ़्तगू में आइए। पहले थोड़ा अपने बारे में बता दीजिए, फिर शुरू करते हैं। | namaste! guftagu mein aaiye. pehle thoda apne baare mein bata deejiye, phir shuru karte hain. | Hello! Welcome to Guftagu. First tell me a little about yourself, then we'll start.
 # today
 نمستے! کیسے ہیں؟ چلیے، آج کی بات چیت شروع کرتے ہیں۔ | नमस्ते! कैसे हैं? चलिए, आज की बातचीत शुरू करते हैं। | namaste! kaise hain? chaliye, aaj ki baatcheet shuru karte hain. | Hello! How are you? Come, let's begin today's practice.
-# unit
-یہ رہا آج کا ٹاپک۔ جہاں سے من کرے، شروع کیجیے۔ | यह रहा आज का टॉपिक। जहाँ से मन करे, शुरू कीजिए। | yeh raha aaj ka topic. jahaan se man kare, shuru keejiye. | Here's your theme. Start wherever you like.
-# course
-یہ پورا کورس ہے۔ لائن سے چلیے، یا جو پسند آئے وہ کھول لیجیے۔ | यह पूरा कोर्स है। लाइन से चलिए, या जो पसंद आए वह खोल लीजिए। | yeh poora course hai. line se chaliye, ya jo pasand aaye woh khol leejiye. | This is the whole course. Go in order, or open whatever you like.
 # library
 یہاں سب کچھ رکھا ہے۔ جو اچھا لگے، چن لیجیے۔ | यहाँ सब कुछ रखा है। जो अच्छा लगे, चुन लीजिए। | yahaan sab kuchh rakha hai. jo achchha lage, chun leejiye. | Everything is here. Pick whatever you fancy.
 # progress

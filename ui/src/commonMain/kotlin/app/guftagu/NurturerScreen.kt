@@ -15,11 +15,11 @@ import androidx.compose.ui.unit.dp
 
 /** Zero-English Nurturer copy; always shown in the nurturer's chosen script ("hi", "ur", or "ro"). */
 private object NurturerCopy {
-    val TITLE = Line("مددگار موڈ", "मददगार मोड", "Madadgaar mode", "Nurturer mode")
+    val TITLE = Line("رہنما موڈ", "रहनुमा मोड", "Rehnuma mode", "Guide mode")
     val SETUP_TITLE = Line("آپ کون سی لکھائی پڑھتے ہیں؟", "आप कौन सी लिखाई पढ़ते हैं?", "Aap kaun si likhaai padhte hain?", "Which script do you read?")
     val BY_EAR = Line("سن کر (بغیر پڑھے)", "सुनकर (बिना पढ़े)", "Sun kar (bina padhe)", "By ear (no reading)")
     val SETUP_INTRO = Line("خوش آمدید! اگر آپ پڑھنا نہیں چاہتے تو سن کر والا بٹن دبائیے، پھر نام لکھے بغیر آگے بڑھیں۔", "नमस्ते! अगर आप पढ़ना नहीं चाहते तो सुनकर वाला बटन दबाइए, फिर बिना नाम लिखे आगे बढ़ें।", "Namaste! Agar aap padhna nahin chaahte to sun kar waala button dabaaiye, phir bina naam likhe aage badhein.", "Welcome! If you'd rather not read, tap By ear, then continue without typing a name.")
-    val DEFAULT_ALIAS = Line("مددگار", "मददगार", "Helper", "Helper")
+    val DEFAULT_ALIAS = Line("رہنما", "रहनुमा", "Guide", "Guide")
     val HOME_GUIDE = Line("یہاں سے کیو آر دکھا کر یا اسکین کر کے دوسرے فون سے جڑیں، دو فون پر مشق شروع کریں، یا اپنی کہانی ریکارڈ کریں۔", "यहाँ से क्यूआर दिखाकर या स्कैन करके दूसरे फ़ोन से जुड़ें, दो फ़ोन पर अभ्यास शुरू करें, या अपनी कहानी रिकॉर्ड करें।", "Yahaan se QR dikha kar doosre phone se judein, do phone par abhyaas shuru karein, ya apni kahaani record karein.", "From here, connect with QR, start a two-phone session, or record a story.")
     val NICK_LABEL = Line("آپ کا مختصر نام", "आपका छोटा नाम", "Aapka chhota naam", "Your short name")
     val SAVE = Line("آگے بڑھیں", "आगे बढ़ें", "Aage badhein", "Continue")
@@ -44,6 +44,7 @@ private object NurturerCopy {
     val CONNECTING = Line("جڑ رہا ہے…", "जुड़ रहा है…", "Jud raha hai…", "Connecting…")
     val PRACTISE_TOGETHER = Line("دو فون کے ساتھ مل کر مشق کریں", "दो फ़ोन के साथ मिलकर अभ्यास करें", "Do phone ke saath milkar abhyaas karein", "Practise together (2 phones)")
     val JOIN_LIVE = Line("جاری سیشن میں شامل ہوں", "चल रहे सत्र में जुड़ें", "Chal rahe session mein judein", "Join live session")
+    val TO_FRIEND = Line("یہی کہانی کسی دوست کو سنائیے", "यही कहानी किसी दोस्त को सुनाइए", "Yahi kahaani kisi dost ko sunaaiye", "Tell this story to a friend too")
     val SKETCH_STORY = Line("خاکہ بنا کر کہانی سنائیے", "ख़ाका बनाकर कहानी सुनाइए", "Khaaka banaa kar kahaani sunaaiye", "Sketch & tell a story")
 
     fun of(line: Line, script: String): String = when (script) {
@@ -59,7 +60,7 @@ private object NurturerCopy {
     val lib = env.privateLibrary
     val transport = env.peerTransport
     val profile = lib.profile
-    var script by rememberSaveable(profile.script) { mutableStateOf(profile.script.ifBlank { if (env.settings.hindiFirst) "hi" else "ur" }) }
+    var script by rememberSaveable(profile.script) { mutableStateOf(env.nurturerScript) }
     var audioFirst by rememberSaveable(profile.audioFirst) { mutableStateOf(profile.audioFirst) }
     var aliasDraft by rememberSaveable(profile.alias) { mutableStateOf(profile.alias) }
     var showPrompts by rememberSaveable { mutableStateOf(false) }
@@ -76,7 +77,7 @@ private object NurturerCopy {
             Text(say(NurturerCopy.SETUP_TITLE), style = MaterialTheme.typography.headlineSmall)
             Hear(env, NurturerCopy.SETUP_INTRO, script)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman").forEach { (k, label) ->
+                listOf("hi" to "हिन्दी", "ur" to "اردو", "ro" to "Roman").filterNot { env.settings.urduOnly && it.first == "ro" }.forEach { (k, label) ->
                     FilterChip(script == k && !audioFirst, { script = k; audioFirst = false }, { Text(label) })
                 }
                 FilterChip(
@@ -104,7 +105,7 @@ private object NurturerCopy {
     val learnerPeer = lib.peers.firstOrNull()
     val connected = transport.state == PeerConnectionState.CONNECTED
     val outbox = lib.outbox()
-    val myStories = lib.stories.filter { it.source == StorySource.NURTURER }
+    val myStories = lib.stories.filter { it.source == StorySource.NURTURER && it.newWord == null && it.retold == null }
 
     Page(say(NurturerCopy.TITLE), env, bottom = {
         OutlinedButton(env.back, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -135,7 +136,7 @@ private object NurturerCopy {
                     Text(say(NurturerCopy.CONNECTING), style = MaterialTheme.typography.bodyMedium)
                 } else {
                     Button({
-                        transport.reconnect(learnerPeer, "nurturer", profile.alias, profile.script) { received ->
+                        transport.reconnect(learnerPeer, "nurturer", profile.alias, script) { received ->
                             lib.saveStory(received)
                         }
                     }) { Text(say(NurturerCopy.RECONNECT)) }
@@ -179,7 +180,7 @@ private object NurturerCopy {
                 Spacer(Modifier.width(8.dp))
                 Text(say(NurturerCopy.FREE_RECORD))
             }
-            OutlinedButton({ open("sketch") }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            OutlinedButton({ open(GuideStories.AWAY) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(say(NurturerCopy.SKETCH_STORY))
             }
             TextButton({ showPrompts = !showPrompts }) {
@@ -224,6 +225,7 @@ private object NurturerCopy {
                             }) { Text(say(NurturerCopy.SEND_NOW)) }
                         }
                     }
+                    if (env.storyRecorder.available && st.friend.isEmpty() && st.discussion == null && ToFriend.tellings(lib.stories, st.id).isEmpty()) TextButton({ open("${ToFriend.key(st.id)}:${ToFriend.AWAY}") }) { Text(say(NurturerCopy.TO_FRIEND)) }
                 }
             }
         } else if (outbox.isEmpty()) {

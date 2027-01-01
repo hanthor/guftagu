@@ -26,7 +26,7 @@ import kotlinx.coroutines.delay
 @Composable fun ReviewScreen(env: Env) {
     val s = env.store
     val queue = remember {
-        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level, kept = s.kept, scenes = s.scenes)) }
+        mutableStateListOf<Card>().apply { addAll(Queue.build(env.content, s.memory, s.playedDialogues(), s.log().fresh, s.settings.newPerDay, s.day(), unit = s.settings.unit, level = s.settings.level, kept = s.kept, scenes = s.scenes, reviews = Guide.reviews(s), reviewed = s.log().let { it.reviews - it.fresh })) }
     }
     var answered by remember { mutableIntStateOf(0) }
     /** A word now known well enough for a sentence of the learner's own. */
@@ -158,7 +158,7 @@ import kotlinx.coroutines.delay
 
 /** A 3:2 watercolor scene illustration card, capped cleanly for wide screens. */
 @Composable private fun SceneBanner(env: Env, file: String) =
-    Photo(env, file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = 480.dp).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
+    Photo(env, file, Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = pictureWidth()).fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(18.dp)))
 
 /** Hear the partner, answer aloud, then weigh three replies. [onDone] gets the first pick. */
 @Composable private fun DialogueTurn(env: Env, d: Dialogue, at: Int, onDone: (Reply) -> Unit) {
@@ -179,9 +179,9 @@ import kotlinx.coroutines.delay
         else Primary(if (at == d.turns.lastIndex) "End the conversation" else "Continue", enabled = ok) { first?.let(onDone) }
     }) {
         if (at == 0) {
-            if (s.settings.scenePics && scene != null) SceneBanner(env, scene.file)
+            if (s.settings.scenePics && scene != null) Look(1.5f) { SceneBanner(env, scene.file) }
             Quiet(d.sub)
-        }
+        } else if (roomy() && s.settings.scenePics && scene != null) Look(1.5f) { SceneBanner(env, scene.file) }
         Bubble(env, turn.partner, false, startHidden = env.speaker.audible)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) {
             Text(tr("Your turn"), style = MaterialTheme.typography.titleMedium)
@@ -229,7 +229,7 @@ import kotlinx.coroutines.delay
 
 // ---------------------------------------------------------------- Stories
 
-@Composable fun StoryScreen(env: Env, st: Story) {
+@Composable fun StoryScreen(env: Env, st: Story, open: (String) -> Unit) {
     val s = env.store
     val voice = env.speaker.available
     val beats = remember(st.id) { env.content.sceneArt.forItem("story", st.id) }
@@ -246,6 +246,21 @@ import kotlinx.coroutines.delay
         if (stage < 2 && env.teaching) env.speaker.sayAll(st.lines, after = true)
     }
     if (stage == 2) LaunchedEffect(answers.size) { st.questions.indices.firstOrNull { it !in answers }?.let { if (env.teaching) env.speaker.say(st.questions[it].line, after = true) } }
+    /** The scene the voice is at, or the story's cover. */
+    val picture: @Composable () -> Unit = { Look(1.25f) {
+        if (showPics) {
+            val activeBeat = if (env.speaker.playing >= 0) env.content.sceneArt.beatIndexAt("story", st.id, env.speaker.playing) else manualBeat.coerceIn(beats.indices)
+            SceneBanner(env, beats[activeBeat].file)
+            if (beats.size > 1) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+                    beats.indices.forEach { idx ->
+                        FilterChip(activeBeat == idx, { manualBeat = idx }, { Text("${idx + 1}") })
+                    }
+                    Quiet(tr("Scene %d of %d", activeBeat + 1, beats.size))
+                }
+            }
+        } else if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
+    } }
     Page(st.title, env, stage / 3f, bottom = {
         when (stage) {
             0 -> Primary("Now read it") { env.speaker.stop(); stage = 1 }
@@ -255,18 +270,7 @@ import kotlinx.coroutines.delay
     }) {
         when (stage) {
             0 -> {
-                if (showPics) {
-                    val activeBeat = if (env.speaker.playing >= 0) env.content.sceneArt.beatIndexAt("story", st.id, env.speaker.playing) else manualBeat.coerceIn(beats.indices)
-                    SceneBanner(env, beats[activeBeat].file)
-                    if (beats.size > 1) {
-                        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-                            beats.indices.forEach { idx ->
-                                FilterChip(activeBeat == idx, { manualBeat = idx }, { Text("${idx + 1}") })
-                            }
-                            Quiet(tr("Scene %d of %d", activeBeat + 1, beats.size))
-                        }
-                    }
-                } else if (st.credit?.old == true) Whole(env, "covers/${st.id}.jpg") else Banner(env, "story:${st.id}")
+                picture()
                 if (s.settings.showUr) Urdu(st.ur, 34, Modifier.fillMaxWidth(), MaterialTheme.colorScheme.primary, TextAlign.Center)
                 Text(tr("Listen first, without the text. Catch the gist; don't stop for every word."), style = MaterialTheme.typography.bodyLarge)
                 if (!s.settings.urduOnly) {
@@ -274,6 +278,8 @@ import kotlinx.coroutines.delay
                     if (preview.isNotBlank()) Panel {
                         Text(tr("Before you listen"), style = MaterialTheme.typography.titleSmall)
                         Text(preview, style = MaterialTheme.typography.bodyMedium)
+                        // Where the plot is known already, as in the familiar stories, there is nothing to read first.
+                        Plots.find(st.id)?.let { p -> if (Plots.known(st.id, s) || "story:${st.id}" !in s.finished) TextButton({ open(p.key) }, contentPadding = PaddingValues(0.dp)) { Text(tr(if (Plots.known(st.id, s)) "Read the plot again" else "Read the whole plot first, a little each day")) } }
                     }
                 }
                 Primary("Play the story", Icons.Filled.PlayArrow) { env.speaker.sayAll(st.lines) }
@@ -283,12 +289,12 @@ import kotlinx.coroutines.delay
             }
             1 -> {
                 // Without a voice this is the first page, and the drawing belongs on it.
-                if (!voice && st.credit?.old == true) Whole(env, "covers/${st.id}.jpg")
+                if (roomy()) picture() else if (!voice && st.credit?.old == true) Whole(env, "covers/${st.id}.jpg")
                 ScriptPicker(s)
                 if (!s.settings.urduOnly) Quiet("Tap a sentence for its English.")
                 if (voice) FilledTonalButton({ env.speaker.sayAll(st.lines) }) { Icon(Icons.Filled.PlayArrow, null); Text(tr("Read along")) }
                 st.lines.forEachIndexed { i, l ->
-                    if (showPics) beats.firstOrNull { it.from == i }?.let { beat -> SceneBanner(env, beat.file) }
+                    if (showPics && !roomy()) beats.firstOrNull { it.from == i }?.let { beat -> SceneBanner(env, beat.file) }
                     Panel(color = if (env.speaker.playing == i) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
                         onClick = { if (i in opened) opened.remove(i) else opened.add(i) }) {
                         Scripts(l, s.settings, big = false, english = i in opened)

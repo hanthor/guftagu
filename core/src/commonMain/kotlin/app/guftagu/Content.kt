@@ -8,7 +8,12 @@ data class Line(val ur: String, val hi: String, val ro: String, val en: String, 
     private companion object { val GENDERED = Regex("\\{([^/}]*)/([^}]*)\\}") }
 }
 
-data class Phrase(val id: String, val deck: String, val line: Line)
+data class Phrase(val id: String, val deck: String, val line: Line) {
+    private var ranked: Pair<Map<String, Int>, Int>? = null
+    /** The place in [common] of its rarest word, as said to a man. Kept, since splitting text into words is slow on an iPhone. */
+    internal fun maxRank(common: Map<String, Int>): Int = ranked?.takeIf { it.first === common }?.second
+        ?: (common.scored(line.forSpeaker(false)).maxOfOrNull { it.second } ?: 0).also { ranked = common to it }
+}
 data class Deck(val id: String, val title: String, val ur: String, val sub: String, val phrases: List<Phrase>)
 data class Reply(val quality: Char, val line: Line)
 data class Turn(val partner: Line, val goal: String, val replies: List<Reply>) {
@@ -19,8 +24,10 @@ data class Dialogue(val id: String, val title: String, val ur: String, val sub: 
 data class Question(val line: Line, val options: List<String>)
 data class Story(val id: String, val title: String, val ur: String, val sub: String,
                  val lines: List<Line>, val questions: List<Question>, val vocab: List<Line>, /** Whose story it is, or null for the app's own. */ val credit: Credit? = null) {
-    /** How much there is to take in: its words, with every different one that isn't common counted four times more. */
-    fun load(common: Map<String, Int>) = lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }
+    private var loaded: Pair<Map<String, Int>, Int>? = null
+    /** How much there is to take in: its words, with every different one that isn't common counted four times more. Kept, as [Phrase.maxRank] is. */
+    fun load(common: Map<String, Int>): Int = loaded?.takeIf { it.first === common }?.second
+        ?: lines.flatMap(common::scored).let { all -> all.size + 4 * all.toSet().count { it.second >= 2000 } }.also { loaded = common to it }
 }
 /** Who wrote a story from Pratham Books, who put it into Hindi and English if that was someone else, where it is on StoryWeaver, and what was changed besides the usual.
  * An [old] tale belongs to nobody: we tell it in our own words, and only its drawing, by [cover], comes from the book at [url]. */
@@ -50,7 +57,10 @@ data class Clip(val id: String, val step: Int, val title: String, val sub: Strin
                 /** A short title of its own, for a downloaded recording; [title] is then only its topic. */ val name: Line? = null, val tags: Set<String> = emptySet(),
                 /** Whether it waits for a person's check before it may be recommended. */ val held: Boolean = false,
                 /** True for private nurturer stories and learner-imported audio kept strictly on this phone. */ val private: Boolean = false,
-                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "") {
+                /** Origin tag for private clips: "nurturer", "import", or empty for public clips. */ val source: String = "",
+                /** The id of the longer recording this one's sound was cut from, as in [Cuts]. */ val cutFrom: String? = null,
+                /** The ids of the stretches cut from this one's sound, as [Cuts.link] finds them. */ val cutInto: List<String> = emptyList(),
+                /** Read by the phone's voice, a segment at a time, with no sound of its own; see [Shelf.spoken]. */ val spoken: Boolean = false) {
     /** What it's about, as tags. */
     val about get() = tags.ifEmpty { Labels.TOPICS[title].orEmpty() }
     /** [need], once worked out. The web version is told it, before it has the text. */
@@ -118,7 +128,7 @@ private fun needIndex(size: Int): Int {
     return (size - 1 - skip).coerceAtLeast(0)
 }
 /** A podcast or programme elsewhere, only linked to. [bank] holds questions that suit any episode of its kind. */
-data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false) {
+data class Show(val id: String, val title: String, val sub: String, val url: String, val bank: List<Line>, /** One video or episode, not a series to choose from. */ val single: Boolean = false, /** How hard it likely is and whether it leans Hindi or Urdu, for levels 3 to 5. */ val notes: List<String> = emptyList()) {
     /** Its video, if it is one on YouTube. */
     val video get() = YouTube.read(url)?.video
     /** Four questions, moving through the bank from day to day so a second episode is asked about differently. */
@@ -161,6 +171,12 @@ class Content(read: (String) -> String) {
     /** Phase 3A-4 structured interviews, walk-of-life tours, and observation guides. Lazy-loaded on Web. */
     var interviews = Interviews.read(tryTaught("interviews.txt")); private set
     fun interviews(text: String) { interviews = Interviews.read(text) }
+    /** Small changes to an ordinary week (P4-13). Lazy-loaded on Web. */
+    var week = Week.read(tryTaught("week.txt")); private set
+    fun week(text: String) { week = Week.read(text) }
+    /** Situations from daily life for two people to act out. The web version fetches them only once someone opens the role-plays. */
+    var rolePlays = RolePlay.readAll(tryTaught("role_plays.txt")); private set
+    fun rolePlays(text: String) { rolePlays = RolePlay.readAll(text) }
     /** Optional watercolor scene illustrations anchored to stories, dialogues, and clips. */
     val sceneArt = SceneArt.read(tryTaught("scenes.txt"))
     val clips = Times.add(clips(read("voices.txt")), read("times.txt"))
@@ -183,10 +199,15 @@ class Content(read: (String) -> String) {
     fun prompts(text: String) { prompts = parsePrompts(text) }
 
     /** Lines picked by hand from the recordings, to practise with. */
-    val real = Real(taught("real.txt"))
+    var real = Real(taught("real.txt")); private set
+    /** Takes in real.txt later. The web version fetches it only once someone opens what is practised with it. */
+    fun real(text: String) { real = Real(text) }
 
-    /** Everyday procedural routines, to do, say and teach. Read when opened: the web version comes without them. */
-    val makes by lazy { Make.readAll(tryTaught("make.txt")) }
+    /** Everyday procedural routines, to do, say and teach. Read when opened. */
+    val makes: List<Make> get() = made ?: Make.readAll(tryTaught("make.txt")).also { made = it }
+    private var made: List<Make>? = null
+    /** Takes in make.txt later. The web version fetches it only once someone opens them. */
+    fun makes(text: String) { made = Make.readAll(text) }
     val make get() = makes.first()
     fun make(id: String) = makes.firstOrNull { it.id == id } ?: makes.first()
     /** Four-panel wordless everyday situations for solo listening and sequencing. */
@@ -197,6 +218,28 @@ class Content(read: (String) -> String) {
     var phonemes = PhonemePack.readAll(tryTaught("phonemes.txt")); private set
     /** Takes in phonemes.txt later. The web version fetches it only once someone opens ear training. */
     fun phonemes(text: String) { phonemes = PhonemePack.readAll(text) }
+    /** How each number up to a hundred is said, and a few round ones above. */
+    var numbers = Numbers.read(tryTaught("numbers.txt")); private set
+    /** Packs of pictures to point at by ear, from the very first day. */
+    var pointing = PointPack.readAll(tryTaught("pointing.txt"), numbers); private set
+    /** Takes in pointing.txt and numbers.txt later. The web version fetches them only once someone opens the packs or the number game. */
+    fun pointing(text: String, numbers: String) { this.numbers = Numbers.read(numbers); pointing = PointPack.readAll(text, this.numbers) }
+    /** Routines of commands to do alone, by ear. */
+    var routines = Routine.readAll(tryTaught("commands.txt")); private set
+    /** Takes in commands.txt later. The web version fetches it only once someone opens them. */
+    fun routines(text: String) { routines = Routine.readAll(text) }
+    /** Boards where things are put by ear. */
+    var boards = Board.readAll(tryTaught("places.txt")); private set
+    /** Takes in places.txt later. The web version fetches it only once someone opens them. */
+    fun boards(text: String) { boards = Board.readAll(text) }
+    /** Maps to find the way on by ear. */
+    var maps = TownMap.readAll(tryTaught("maps.txt")); private set
+    /** Takes in maps.txt later. The web version fetches it only once someone opens them. */
+    fun maps(text: String) { maps = TownMap.readAll(text) }
+    /** What the games with a hidden half are made of. */
+    var halves = Halves(tryTaught("halves.txt"), boards); private set
+    /** Takes in halves.txt later, and places.txt with it. The web version fetches them only once someone opens the games. */
+    fun halves(places: String, text: String) { if (boards.isEmpty()) boards(places); halves = Halves(text, boards) }
     /** Phase 1B-2A structured input sets ("Listen and point"). */
     var structuredInput = StructuredInputSet.readAll(tryTaught("structured_input.txt")); private set
     /** Takes in structured_input.txt later. The web version fetches it only once someone opens Listen and point. */
@@ -206,7 +249,7 @@ class Content(read: (String) -> String) {
     fun meta(kind: String, id: String): ContentMeta? = metadata.of(kind, id)
     fun previewOf(story: Story): String = (metadata.of("story", story.id) ?: metadata.of("tale", story.id))?.preview.orEmpty()
     /** The Library's drawings. */
-    val art by lazy { Art(read("art.txt")) }
+    val art by lazy { Art(read("art.txt"), read("drawings.txt")) }
 
     /** The commonest words in the recordings, each with its place, the commonest being 0. */
     val common: Map<String, Int> = Common(read("common.txt"), runCatching { read("readings.txt") }.getOrDefault(""))
@@ -288,7 +331,7 @@ class Content(read: (String) -> String) {
                 // On a call every text cell starts with "A: " or "B: ".
                 val speaker = if (roles.isEmpty()) -1 else p[2][0] - 'A'
                 Segment(p[0].toFloat(), p[1].toFloat(), speaker, line(p.drop(2).map { if (speaker < 0) it else it.drop(3) }).let { if (it.ro.isEmpty()) it.copy(ro = Roman.of(it.hi)) else it })
-            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") })
+            }, of('?').map { Question(line(it.take(4)), it.drop(4)) }, of('*').map(::line), of('@').firstOrNull()?.let { Line(it[0], it[1], Roman.of(it[1]), "") }, cutFrom = of('<').firstOrNull()?.get(0))
         }
 
         private fun parseDecks(text: String) = blocks(text).map { (h, body) ->
@@ -338,9 +381,17 @@ class Content(read: (String) -> String) {
             Prompt(h[0], line(cells(body.first { it[0] == '=' }.drop(1))), body.filter { it[0] == '@' }.map { Rounds.key(it) }.toSet())
         }
 
+        private val SHOW_HARD = mapOf(
+            "easy" to "Likely easier: read aloud for young children",
+            "read" to "Likely middling: a story told or read aloud",
+            "talk" to "Likely harder: people talking at their own speed",
+            "formal" to "Likely hard: formal or bookish words",
+        )
+        private val SHOW_LEAN = mapOf("hi" to "Leans Hindi", "ur" to "Leans Urdu", "both" to "Both Hindi and Urdu", "?" to "Hindi or Urdu: not checked")
+
         private fun parseShows(text: String): List<Show> = text.lines().filter { it.isNotBlank() }.map { it[0] to cells(it.drop(1)) }.let { rows ->
             val bank = rows.filter { it.first == '?' }.groupBy({ it.second[0] }) { line(it.second.drop(1)) }
-            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one") }
+            rows.filter { it.first == '#' }.map { (_, h) -> Show(h[0], h[1], h[2], h[4], bank.getValue(h[3]), h[3] == "life" || h.getOrNull(5) == "one", listOfNotNull(SHOW_HARD[h.getOrNull(6)], SHOW_LEAN[h.getOrNull(7)])) }
         }
 
         internal fun cells(l: String) = l.split("|").map { it.trim() }

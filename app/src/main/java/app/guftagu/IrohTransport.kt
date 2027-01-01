@@ -173,7 +173,7 @@ class IrohTransport(
         writeFrame(bi.send(), PairProtocol.ControlFrame.HelloAck(accepted = true, role = localRole, alias = localAlias, script = localScript))
         runCatching { bi.send().finish() }
         val existingTicket = library.peers.firstOrNull { it.id == remoteId }?.ticket.orEmpty()
-        val peer = PeerInfo(remoteId, hello.alias.ifBlank { hello.role }, hello.role, hello.script, existingTicket, System.currentTimeMillis())
+        val peer = PeerInfo(remoteId, guideName(hello.alias.ifBlank { hello.role }), hello.role, hello.script, existingTicket, System.currentTimeMillis())
         connection = conn
         val kind = detectPathKind(conn)
         main.post {
@@ -204,7 +204,7 @@ class IrohTransport(
             ?: error("Peer did not respond.")
         if (!ack.accepted) error("Pairing refused: ${ack.reason}")
         val remoteId = conn.remoteId().toString()
-        val peer = PeerInfo(remoteId, ack.alias.ifBlank { ack.role }, ack.role, ack.script, ticket, System.currentTimeMillis())
+        val peer = PeerInfo(remoteId, guideName(ack.alias.ifBlank { ack.role }), ack.role, ack.script, ticket, System.currentTimeMillis())
         connection = conn
         val kind = detectPathKind(conn)
         main.post {
@@ -295,6 +295,10 @@ class IrohTransport(
                             is PairProtocol.ControlFrame.SessionStart,
                             is PairProtocol.ControlFrame.StepAdvance,
                             is PairProtocol.ControlFrame.LearnerTap,
+                            is PairProtocol.ControlFrame.WordMarks,
+                            is PairProtocol.ControlFrame.SmallAsk,
+                            is PairProtocol.ControlFrame.SayWords,
+                            is PairProtocol.ControlFrame.Tried,
                             is PairProtocol.ControlFrame.SessionEnd,
                             is PairProtocol.ControlFrame.BarrierStart,
                             is PairProtocol.ControlFrame.BarrierPick,
@@ -305,6 +309,8 @@ class IrohTransport(
                     }
                 }
             }
+            // The other side has gone: a laptop's page is closed far more often than the app. Unless a new connection took its place, say so.
+            if (connection === conn) stop()
         }
     }
 
@@ -390,20 +396,22 @@ class IrohTransport(
             library.ephemeralAudioFile(safeId, ext)
         }
         writeAtomically(audioFile, audioBytes)
-        val cleanTitle = offer.title.ifBlank { offer.speaker.ifBlank { "Nurturer" } }
+        val cleanTitle = offer.title.ifBlank { offer.speaker.ifBlank { "Guide" } }
         val dur = offer.seconds.coerceAtLeast(1f)
         if (offer.saveToLibrary) {
+            val newWord = NewWords.sent(offer.sessionId, offer.stepId, offer.panelPath)
+            val retold = Retellings.sent(offer.sessionId, offer.stepId, offer.panelPath)
             val savedStory = PrivateStory(
                 id = safeId,
                 title = cleanTitle,
-                speaker = offer.speaker.ifBlank { "Nurturer" },
+                speaker = offer.speaker.ifBlank { "Guide" },
                 source = StorySource.NURTURER,
                 audioFile = audioFile.absolutePath,
                 audioExt = ext,
                 seconds = dur,
                 createdAt = System.currentTimeMillis(),
                 script = offer.script,
-                segments = listOf(
+                segments = if (newWord != null || retold != null) emptyList() else listOf(
                     StoryDraftSegment(
                         start = 0f,
                         end = dur,
@@ -414,6 +422,8 @@ class IrohTransport(
                 ),
                 sent = true,
                 sha256 = sha,
+                newWord = newWord,
+                retold = retold,
             )
             main.post { onStoryReceived(savedStory) }
         }
@@ -422,7 +432,7 @@ class IrohTransport(
             stepId = offer.stepId,
             panelPath = offer.panelPath,
             title = cleanTitle,
-            speaker = offer.speaker.ifBlank { "Nurturer" },
+            speaker = offer.speaker.ifBlank { "Guide" },
             audioPath = audioFile.absolutePath,
             audioExt = ext,
             seconds = dur,

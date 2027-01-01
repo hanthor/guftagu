@@ -135,7 +135,7 @@ class PairedTogetherScreensTest {
     private fun makeEnv(
         lib: LoopbackMemoryLibrary,
         transport: LoopbackPeerTransport,
-        store: Store = Store(null, { 100L }) { }.apply { update { it.copy(welcomed = true, level = 2) } },
+        store: Store = Store(null, { 100L }) { }.apply { update { it.copy(welcomed = true, level = 2, phase = 2) } },
         speaker: Speaking = Mute,
     ): Env {
         val phone = object : Phone {
@@ -209,6 +209,11 @@ class PairedTogetherScreensTest {
         // Switch view to Learner phone: helper prompt MUST NOT appear
         showRole = "learner"
         ui.waitForIdle()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
         ui.onNodeWithText(lStep.helper.hi).assertDoesNotExist()
         ui.onNodeWithText(lStep.learner.en).assertIsDisplayed()
 
@@ -271,7 +276,12 @@ class PairedTogetherScreensTest {
         // Learner sees beamed clip and promotes it to Personal recordings with 1 tap
         showRole = "learner"
         ui.waitForIdle()
-        ui.onNodeWithText("Narration from your nurturer").performScrollTo().assertIsDisplayed()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("Narration from your guide").performScrollTo().assertIsDisplayed()
         ui.onNodeWithText("Save to Personal recordings").performScrollTo().performClick()
         ui.waitForIdle()
         assertEquals(1, learnerLib.stories.size)
@@ -360,6 +370,11 @@ class PairedTogetherScreensTest {
 
         // Learner taps the right picture -> nurturer sees सही तस्वीर
         showRole = "learner"
+        ui.waitForIdle()
+        // Past today and the small talk.
+        ui.onNodeWithText("Next").performClick()
+        ui.waitForIdle()
+        ui.onNodeWithText("Next").performClick()
         ui.waitForIdle()
         val rightIdx = step0.among.indexOf(step0.picture) + 1
         ui.onNodeWithContentDescription("Picture $rightIdx").performScrollTo().performClick()

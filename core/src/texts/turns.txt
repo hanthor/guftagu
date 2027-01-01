@@ -1,0 +1,87 @@
+// Making up a story by turns, a sentence each (ByTurns.kt).
+// Lines go Urdu | Devanagari | roman | English. The phone apps carry this file inside them (core/build.gradle.kts), and the web version fetches it once a page needs it.
+//
+// "turns" has what is said for every story: "ask" when the learner tells all of it alone, "help" and "retell" for the guide, and then, for each stretch of a story
+//   (start, more, twist, end), "<stretch> way" for words to begin a sentence with and "<stretch> ask" for questions that help whoever is stuck.
+// "turns <id>" is a story to begin with: its name, then its first sentence. What a pair made up is kept by the id, so never rename one.
+
+# turns
+ask | اب پوری کہانی شروع سے آپ سنائیے۔ | अब पूरी कहानी शुरू से आप सुनाइए। | ab poori kahaani shuru se aap sunaaiye. | now tell the whole story yourself, from the beginning.
+help | باری باری ایک ایک جملہ کہیے۔ آپ کا جملہ چھوٹا اور آسان ہو، اور کہانی کو ادھر ہی جانے دیجیے جدھر وہ لے جا رہے ہیں۔ | बारी-बारी एक-एक जुमला कहिए। आपका जुमला छोटा और आसान हो, और कहानी को उधर ही जाने दीजिए जिधर वे ले जा रहे हैं। | baari-baari ek-ek jumla kahiye. aapka jumla chhota aur aasaan ho, aur kahaani ko udhar hi jaane deejiye jidhar ve le ja rahe hain. | Say one sentence each, in turn. Keep yours short and easy, and let the story go where they are taking it.
+retell | اب پوری کہانی شروع سے آخر تک آپ سنائیے، اپنے انداز میں۔ جو کچھ آپ دونوں نے جوڑا ہے، سب اس میں آئے۔ | अब पूरी कहानी शुरू से आख़िर तक आप सुनाइए, अपने अंदाज़ में। जो कुछ आप दोनों ने जोड़ा है, सब उसमें आए। | ab poori kahaani shuru se aakhir tak aap sunaaiye, apne andaaz mein. jo kuchh aap donon ne joda hai, sab usmein aaye. | Now tell the whole story from beginning to end, your own way, with everything the two of you put into it.
+start way | اصل میں | असल में | asal mein | the thing is
+start way | اس وقت | उस वक़्त | us waqt | at that moment
+start way | کہتے ہیں کہ | कहते हैं कि | kehte hain ki | they say that
+start ask | یہ کون ہے، اور کیسا انسان ہے؟ | यह कौन है, और कैसा इंसान है? | yeh kaun hai, aur kaisa insaan hai? | Who is this, and what are they like?
+start ask | یہ کہاں کی بات ہے؟ وہاں اور کیا نظر آ رہا ہے؟ | यह कहाँ की बात है? वहाँ और क्या नज़र आ रहा है? | yeh kahaan ki baat hai? vahaan aur kya nazar aa raha hai? | Where is this? What else can you see there?
+start ask | آس پاس اور کون تھا؟ | आसपास और कौन था? | aaspaas aur kaun tha? | Who else was around?
+more way | پھر | फिर | phir | then
+more way | تھوڑی دیر بعد | थोड़ी देर बाद | thodi der baad | a little later
+more way | اسی لیے | इसीलिए | isiliye | that's why
+more way | اس کے بعد | उसके बाद | uske baad | after that
+more ask | پھر کیا ہوا؟ | फिर क्या हुआ? | phir kya hua? | What happened then?
+more ask | یہ دیکھ کر سب نے کیا کہا؟ | यह देखकर सबने क्या कहा? | yeh dekhkar sabne kya kaha? | What did everyone say when they saw it?
+more ask | اب سب سے ضروری کام کیا ہے؟ | अब सबसे ज़रूरी काम क्या है? | ab sabse zaroori kaam kya hai? | What matters most now?
+more ask | دل میں کیا خیال آیا؟ | दिल में क्या ख़याल आया? | dil mein kya khayaal aaya? | What thought came to mind?
+twist way | لیکن اچانک | लेकिन अचानक | lekin achaanak | but suddenly
+twist way | اتنے میں | इतने में | itne mein | just then
+twist way | مشکل یہ تھی کہ | मुश्किल यह थी कि | mushkil yeh thi ki | the trouble was that
+twist way | کسی کو پتا نہیں تھا کہ | किसी को पता नहीं था कि | kisi ko pata nahin tha ki | nobody knew that
+twist ask | کیا گڑبڑ ہو گئی؟ | क्या गड़बड़ हो गई? | kya gadbad ho gayi? | What went wrong?
+twist ask | دروازے پر کون آ گیا؟ | दरवाज़े पर कौन आ गया? | darvaaze par kaun aa gaya? | Who turned up at the door?
+twist ask | ایسی کون سی بات تھی جو کسی کو معلوم نہیں تھی؟ | ऐसी कौन-सी बात थी जो किसी को मालूम नहीं थी? | aisi kaun-si baat thi jo kisi ko maaloom nahin thi? | What was it that nobody knew?
+end way | آخرکار | आख़िरकार | aakhirkaar | in the end
+end way | خوش قسمتی سے | ख़ुशक़िस्मती से | khushqismati se | luckily
+end way | تب جا کر | तब जाकर | tab jaakar | only then
+end way | اس دن کے بعد | उस दिन के बाद | us din ke baad | from that day on
+end ask | مشکل کیسے حل ہوئی؟ | मुश्किल कैसे हल हुई? | mushkil kaise hal hui? | How was the trouble put right?
+end ask | آخر میں کون خوش تھا، اور کون نہیں؟ | आख़िर में कौन ख़ुश था, और कौन नहीं? | aakhir mein kaun khush tha, aur kaun nahin? | Who was happy at the end, and who wasn't?
+end ask | اس کے بعد کیا بدل گیا؟ | इसके बाद क्या बदल गया? | iske baad kya badal gaya? | What was different afterwards?
+
+# turns key
+ایک پرانی چابی | एक पुरानी चाबी | ek puraani chaabi | An old key
+سارہ کو دادی کی الماری میں ایک پرانی چابی ملی۔ | सारा को दादी की अलमारी में एक पुरानी चाबी मिली। | Sara ko daadi ki almaari mein ek puraani chaabi mili. | Sara found an old key in her grandmother's cupboard.
+
+# turns bus
+آخری بس | आख़िरी बस | aakhiri bas | The last bus
+رات کے گیارہ بجے تھے، اور بس سٹاپ پر صرف دو لوگ کھڑے تھے۔ | रात के ग्यारह बजे थे, और बस स्टॉप पर सिर्फ़ दो लोग खड़े थे। | raat ke gyaarah baje the, aur bus stop par sirf do log khade the. | It was eleven at night, and only two people were standing at the bus stop.
+
+# turns parcel
+کسی اور کا پارسل | किसी और का पार्सल | kisi aur ka parcel | Somebody else's parcel
+ڈاکیا ایک بڑا سا ڈبا دے گیا، لیکن اس پر کسی اور کا نام لکھا تھا۔ | डाकिया एक बड़ा-सा डिब्बा दे गया, लेकिन उस पर किसी और का नाम लिखा था। | daakiya ek bada-sa dibba de gaya, lekin us par kisi aur ka naam likha tha. | The postman left a big box, but it had somebody else's name on it.
+
+# turns goat
+دکان میں بکری | दुकान में बकरी | dukaan mein bakri | A goat in the shop
+صبح دکان کھلی تو اندر ایک بکری بیٹھی تھی۔ | सुबह दुकान खुली तो अंदर एक बकरी बैठी थी। | subah dukaan khuli to andar ek bakri baithi thi. | When the shop opened in the morning, there was a goat sitting inside.
+
+# turns weddings
+ایک گلی، دو شادیاں | एक गली, दो शादियाँ | ek gali, do shaadiyaan | One street, two weddings
+ایک ہی شام کو ایک ہی گلی میں دو شادیاں تھیں۔ | एक ही शाम को एक ही गली में दो शादियाँ थीं। | ek hi shaam ko ek hi gali mein do shaadiyaan theen. | There were two weddings in the same street on the same evening.
+
+# turns phone
+ایک بھولا ہوا فون | एक भूला हुआ फ़ोन | ek bhoola hua phone | A forgotten phone
+چائے کی دکان پر کوئی اپنا فون بھول گیا، اور وہ بجنے لگا۔ | चाय की दुकान पर कोई अपना फ़ोन भूल गया, और वह बजने लगा। | chai ki dukaan par koi apna phone bhool gaya, aur voh bajne laga. | Somebody left their phone at the tea stall, and it began to ring.
+
+# turns rain
+تین دن کی بارش | तीन दिन की बारिश | teen din ki baarish | Three days of rain
+تین دن سے بارش ہو رہی تھی، اور آج گھر میں آٹا بھی ختم ہو گیا۔ | तीन दिन से बारिश हो रही थी, और आज घर में आटा भी ख़त्म हो गया। | teen din se baarish ho rahi thi, aur aaj ghar mein aata bhi khatm ho gaya. | It had been raining for three days, and today the flour ran out too.
+
+# turns neighbour
+نیا پڑوسی | नया पड़ोसी | naya padosi | The new neighbour
+سامنے والے گھر میں ایک نیا پڑوسی آیا، لیکن دن میں اسے کبھی کسی نے نہیں دیکھا۔ | सामने वाले घर में एक नया पड़ोसी आया, लेकिन दिन में उसे कभी किसी ने नहीं देखा। | saamne vaale ghar mein ek naya padosi aaya, lekin din mein use kabhi kisi ne nahin dekha. | A new neighbour moved in across the street, but nobody ever saw him in the daytime.
+
+# turns daal
+میٹھی دال | मीठी दाल | meethi daal | Sweet lentils
+مہمان آ چکے تھے جب پتا چلا کہ دال میں نمک کی جگہ چینی ڈل گئی ہے۔ | मेहमान आ चुके थे जब पता चला कि दाल में नमक की जगह चीनी डल गई है। | mehmaan aa chuke the jab pata chala ki daal mein namak ki jagah cheeni dal gayi hai. | The guests had already come when it turned out that there was sugar in the lentils instead of salt.
+
+# turns station
+انجان سٹیشن | अनजान स्टेशन | anjaan station | The unknown station
+ٹرین ایک ایسے سٹیشن پر رکی جس کا نام کسی نے کبھی نہیں سنا تھا۔ | ट्रेन एक ऐसे स्टेशन पर रुकी जिसका नाम किसी ने कभी नहीं सुना था। | train ek aise station par ruki jiska naam kisi ne kabhi nahin suna tha. | The train stopped at a station whose name nobody had ever heard.
+
+# turns king
+بادشاہ جو ہنستا نہیں تھا | बादशाह जो हँसता नहीं था | baadshaah jo hansta nahin tha | The king who never laughed
+ایک بادشاہ تھا جسے کبھی ہنسی نہیں آتی تھی۔ | एक बादशाह था जिसे कभी हँसी नहीं आती थी। | ek baadshaah tha jise kabhi hansi nahin aati thi. | There was once a king who never laughed.
+
+# turns parrot
+طوطے کا راز | तोते का राज़ | tote ka raaz | The parrot's secret
+طوطے نے سب کے سامنے وہ بات کہہ دی جو کسی کو نہیں بتانی تھی۔ | तोते ने सबके सामने वह बात कह दी जो किसी को नहीं बतानी थी। | tote ne sabke saamne voh baat keh di jo kisi ko nahin bataani thi. | In front of everyone, the parrot said the very thing that nobody was supposed to know.

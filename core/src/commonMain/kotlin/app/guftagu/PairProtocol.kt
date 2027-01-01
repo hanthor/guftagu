@@ -46,7 +46,7 @@ object PairProtocol {
         val script = params["s"].orEmpty()
         val nonce = params["c"].orEmpty()
         if (ticket.isBlank() || role !in VALID_ROLES || script !in VALID_SCRIPTS || nonce.isBlank()) return null
-        return PairUri(ticket, alias.ifBlank { role }, role, script, nonce)
+        return PairUri(ticket, guideName(alias.ifBlank { role }), role, script, nonce)
     }
 
     /** Only already-paired peers in [allowlist] or first-time callers holding the active single-use [activeNonce] pass. */
@@ -136,6 +136,8 @@ object PairProtocol {
             val seed: Int = 0,
             val none: Boolean = false,
             val listenOnly: Boolean = false,
+            /** What the learner is to name, when they are the one who starts; see [SayWords]. */
+            val say: List<String> = emptyList(),
         ) : ControlFrame()
 
         data class StepAdvance(
@@ -148,6 +150,33 @@ object PairProtocol {
             val sessionId: String,
             val stepIndex: Int,
             val pictureId: String,
+        ) : ControlFrame()
+
+        /** The new words marked so far in a picture story, all of them each time, as [NewWords.write] has them. Either phone may mark one. */
+        data class WordMarks(
+            val sessionId: String,
+            val marks: String,
+        ) : ControlFrame()
+
+        /** The small talk that opens the session: the id of a question of [SmallTalk], or of today's date, time and weather ([When.Opening]), for the first time or [again]. Blank once it's over. What was answered never leaves the learner's phone. */
+        data class SmallAsk(
+            val sessionId: String,
+            val ask: String,
+            val again: Boolean = false,
+        ) : ControlFrame()
+
+        /** The learner's answer to a session the helper started: the pictures they know from an earlier one, to be named in this one. */
+        data class SayWords(
+            val sessionId: String,
+            val say: List<String>,
+        ) : ControlFrame()
+
+        /** How a try at a word sounded to the helper: [rung] is a [Rung.mark], and [number] counts the tries before it. */
+        data class Tried(
+            val sessionId: String,
+            val stepIndex: Int,
+            val number: Int,
+            val rung: String,
         ) : ControlFrame()
 
         data class PanelRecording(
@@ -272,6 +301,7 @@ object PairProtocol {
             put("seed", frame.seed)
             put("none", frame.none)
             put("listenOnly", frame.listenOnly)
+            put("say", frame.say.joinToString(" "))
         }
         is ControlFrame.StepAdvance -> buildJsonObject {
             put("type", "STEP_ADVANCE")
@@ -284,6 +314,29 @@ object PairProtocol {
             put("sessionId", frame.sessionId)
             put("stepIndex", frame.stepIndex)
             put("pictureId", frame.pictureId)
+        }
+        is ControlFrame.WordMarks -> buildJsonObject {
+            put("type", "WORD_MARKS")
+            put("sessionId", frame.sessionId)
+            put("marks", frame.marks)
+        }
+        is ControlFrame.SmallAsk -> buildJsonObject {
+            put("type", "SMALL_ASK")
+            put("sessionId", frame.sessionId)
+            put("ask", frame.ask)
+            put("again", frame.again)
+        }
+        is ControlFrame.SayWords -> buildJsonObject {
+            put("type", "SAY_WORDS")
+            put("sessionId", frame.sessionId)
+            put("say", frame.say.joinToString(" "))
+        }
+        is ControlFrame.Tried -> buildJsonObject {
+            put("type", "TRIED")
+            put("sessionId", frame.sessionId)
+            put("stepIndex", frame.stepIndex)
+            put("number", frame.number)
+            put("rung", frame.rung)
         }
         is ControlFrame.PanelRecording -> buildJsonObject {
             put("type", "PANEL_RECORDING")
@@ -354,7 +407,7 @@ object PairProtocol {
             "HELLO" -> ControlFrame.Hello(
                 version = o["version"]?.jsonPrimitive?.intOrNull ?: PROTOCOL_VERSION,
                 role = o["role"]?.jsonPrimitive?.content.orEmpty(),
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 nonce = o["nonce"]?.jsonPrimitive?.content.orEmpty(),
                 phase = o["phase"]?.jsonPrimitive?.intOrNull ?: 1,
@@ -364,14 +417,14 @@ object PairProtocol {
                 version = o["version"]?.jsonPrimitive?.intOrNull ?: PROTOCOL_VERSION,
                 accepted = o["accepted"]?.jsonPrimitive?.booleanOrNull ?: false,
                 role = o["role"]?.jsonPrimitive?.content.orEmpty(),
-                alias = o["alias"]?.jsonPrimitive?.content.orEmpty(),
+                alias = guideName(o["alias"]?.jsonPrimitive?.content.orEmpty()),
                 script = o["script"]?.jsonPrimitive?.content ?: "hi",
                 reason = o["reason"]?.jsonPrimitive?.content.orEmpty(),
             )
             "STORY_OFFER" -> ControlFrame.StoryOffer(
                 id = o["id"]?.jsonPrimitive?.content.orEmpty(),
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                speaker = guideName(o["speaker"]?.jsonPrimitive?.content.orEmpty()),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
                 bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),
@@ -399,6 +452,7 @@ object PairProtocol {
                 seed = o["seed"]?.jsonPrimitive?.intOrNull ?: 0,
                 none = o["none"]?.jsonPrimitive?.booleanOrNull ?: false,
                 listenOnly = o["listenOnly"]?.jsonPrimitive?.booleanOrNull ?: false,
+                say = o["say"]?.jsonPrimitive?.contentOrNull.orEmpty().split(' ').filter { it.isNotEmpty() },
             )
             "STEP_ADVANCE" -> ControlFrame.StepAdvance(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
@@ -410,12 +464,31 @@ object PairProtocol {
                 stepIndex = o["stepIndex"]?.jsonPrimitive?.intOrNull ?: -1,
                 pictureId = o["pictureId"]?.jsonPrimitive?.content.orEmpty(),
             )
+            "WORD_MARKS" -> ControlFrame.WordMarks(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                marks = o["marks"]?.jsonPrimitive?.content.orEmpty(),
+            )
+            "SMALL_ASK" -> ControlFrame.SmallAsk(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                ask = o["ask"]?.jsonPrimitive?.content.orEmpty(),
+                again = o["again"]?.jsonPrimitive?.booleanOrNull ?: false,
+            )
+            "SAY_WORDS" -> ControlFrame.SayWords(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                say = o["say"]?.jsonPrimitive?.content.orEmpty().split(' ').filter { it.isNotEmpty() },
+            )
+            "TRIED" -> ControlFrame.Tried(
+                sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
+                stepIndex = o["stepIndex"]?.jsonPrimitive?.intOrNull ?: -1,
+                number = o["number"]?.jsonPrimitive?.intOrNull ?: -1,
+                rung = o["rung"]?.jsonPrimitive?.content.orEmpty(),
+            )
             "PANEL_RECORDING" -> ControlFrame.PanelRecording(
                 sessionId = o["sessionId"]?.jsonPrimitive?.content.orEmpty(),
                 stepId = o["stepId"]?.jsonPrimitive?.content.orEmpty(),
                 panelPath = o["panelPath"]?.jsonPrimitive?.content.orEmpty(),
                 title = o["title"]?.jsonPrimitive?.content.orEmpty(),
-                speaker = o["speaker"]?.jsonPrimitive?.content.orEmpty(),
+                speaker = guideName(o["speaker"]?.jsonPrimitive?.content.orEmpty()),
                 audioExt = o["audioExt"]?.jsonPrimitive?.content ?: "m4a",
                 bytes = o["bytes"]?.jsonPrimitive?.longOrNull ?: 0L,
                 sha256 = o["sha256"]?.jsonPrimitive?.content.orEmpty(),

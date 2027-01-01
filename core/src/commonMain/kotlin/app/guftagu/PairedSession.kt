@@ -18,7 +18,7 @@ data class PanelClip(
     /** Converts to a privacy-isolated [Clip] so PlayBar and ClipPlayer play it directly. */
     fun toClip(): Clip {
         val safeId = if (isPrivateClipId(id)) id else "${PRIVATE_PREFIX}$id"
-        val label = speaker.ifBlank { "Nurturer" }
+        val label = speaker.ifBlank { "Guide" }
         val cleanTitle = title.ifBlank { label }
         val dur = seconds.coerceAtLeast(1f)
         return Clip(
@@ -42,7 +42,7 @@ data class PanelClip(
 
     /** Promotes an ephemeral panel clip into a first-class [PrivateStory] for Personal recordings. */
     fun toPrivateStory(nowMs: Long, randHex: String): PrivateStory {
-        val label = speaker.ifBlank { "Nurturer" }
+        val label = speaker.ifBlank { "Guide" }
         val cleanTitle = title.ifBlank { label }
         val dur = seconds.coerceAtLeast(1f)
         return PrivateStory(
@@ -82,6 +82,12 @@ data class PairedSessionState(
     val panelAudio: Map<String, PanelClip> = emptyMap(),
     val ended: Boolean = false,
     val endReason: String = "",
+    /** The new words marked in the pictures so far. */
+    val marks: List<WordMark> = emptyList(),
+    /** The small talk going on before the first step, if any. */
+    val small: PairProtocol.ControlFrame.SmallAsk? = null,
+    /** What turns the wording of the steps, as the session began with it. */
+    val seed: Int = 0,
 ) {
     val step: TogetherStep? get() = together.step
     val stepIndex: Int get() = together.done
@@ -114,6 +120,7 @@ object PairedSession {
         seed: Int,
         none: Boolean,
         listenOnly: Boolean,
+        say: List<String> = emptyList(),
     ): Together = when (mode) {
         "strip" -> {
             val stripId = if (tale in STRIP_IDS) tale else Together.STRIPS.first().id
@@ -129,7 +136,7 @@ object PairedSession {
                 chosen.take(POINT_COUNT).all { it in THING_IDS } &&
                 chosen.drop(POINT_COUNT).all { it in COMMAND_IDS }
             ) chosen else defaultChosen(seed)
-            Together.plan(validChosen, seed, none = none, listenOnly = listenOnly)
+            Together.plan(validChosen, seed, none = none, listenOnly = listenOnly, say = say)
         }
     }
 
@@ -150,6 +157,7 @@ object PairedSession {
             seed = frame.seed,
             none = frame.none,
             listenOnly = frame.listenOnly,
+            say = frame.say,
         )
         return PairedSessionState(
             sessionId = frame.sessionId,
@@ -159,13 +167,14 @@ object PairedSession {
             none = frame.none,
             listenOnly = frame.listenOnly,
             together = together,
+            seed = frame.seed,
         )
     }
 
     fun apply(state: PairedSessionState, frame: PairProtocol.ControlFrame): PairedSessionState = when (frame) {
         is PairProtocol.ControlFrame.StepAdvance -> {
             if (frame.sessionId != state.sessionId || state.ended || frame.stepIndex != state.together.done) state
-            else state.copy(together = state.together.tap(frame.known), learnerTap = null)
+            else state.copy(together = state.together.tap(frame.known), learnerTap = null, small = null)
         }
         is PairProtocol.ControlFrame.LearnerTap -> {
             val curStep = state.together.step
@@ -177,6 +186,27 @@ object PairedSession {
                 frame.pictureId !in curStep.among
             ) state
             else state.copy(learnerTap = frame.pictureId)
+        }
+        is PairProtocol.ControlFrame.SmallAsk -> {
+            // Only to open with. A question this version doesn't know is left to the learner to ask.
+            if (frame.sessionId != state.sessionId || state.ended || state.stepIndex > 0) state
+            else state.copy(small = frame.takeIf { SmallTalk.question(it.ask) != null || it.ask == AfterChat.ASK || When.Opening.of(it.ask) != null })
+        }
+        is PairProtocol.ControlFrame.SayWords -> {
+            // Only until the naming would begin, so that both phones still have the same steps before them.
+            if (frame.sessionId != state.sessionId || state.ended || state.mode != "point" || state.listenOnly || state.step?.part !in setOf(Doing.MEET, Doing.POINT, Doing.DO)) state
+            else state.copy(together = state.together.saying(frame.say, state.seed))
+        }
+        is PairProtocol.ControlFrame.Tried -> {
+            val rung = Rung.entries.find { "${it.mark}" == frame.rung }
+            // The number keeps a try that comes twice from counting twice.
+            if (rung == null || frame.sessionId != state.sessionId || state.ended || frame.stepIndex != state.stepIndex || frame.number != state.together.tries.rungs.size) state
+            else state.copy(together = state.together.tried(rung))
+        }
+        is PairProtocol.ControlFrame.WordMarks -> {
+            // Only while a picture is being talked about. After that the helper records them, and a number must stay with its word.
+            if (frame.sessionId != state.sessionId || state.ended || state.step?.part != Doing.SEE) state
+            else { val pages = NewWords.pages(state.step!!.pages.first()); state.copy(marks = NewWords.read(frame.marks).filter { it.page in pages }) }
         }
         is PairProtocol.ControlFrame.SessionEnd -> {
             if (frame.sessionId != state.sessionId) state

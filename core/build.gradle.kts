@@ -1,21 +1,26 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.NativeBuildType
+
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-/** Content and test files as Kotlin, because tests on an iPhone simulator can't read them from the project. */
-val testFiles by tasks.registering {
-    val from = files(rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"))
-    val out = layout.buildDirectory.dir("generated/testFiles")
+/** Files as Kotlin: a map called [name] from each one's name to its text. */
+fun TaskContainer.texts(name: String, vararg trees: FileCollection, visible: String = "") = registering {
+    val from = files(trees); val out = layout.buildDirectory.dir("generated/$name")
     inputs.files(from); outputs.dir(out)
     doLast {
         fun quote(s: String) = s.map { if (it.code in 32..126 && it !in "\"\\$") "$it" else "\\u%04x".format(it.code) }.joinToString("", "\"", "\"")
-        out.get().file("TestFiles.kt").asFile.writeText("package app.guftagu\n\nval testFiles: Map<String, String> = mapOf(\n" + from.files.sorted().joinToString(",\n") { f ->
+        out.get().file("${name.replaceFirstChar(Char::uppercase)}.kt").asFile.writeText("package app.guftagu\n\n${visible}val $name: Map<String, String> = mapOf(\n" + from.files.sorted().joinToString(",\n") { f ->
             // A constant may hold at most 64 KB.
             "\"${f.name}\" to listOf<String>(" + f.readText().chunked(8000).joinToString(",\n") { quote(it) } + ").joinToString(\"\")"
         } + ")\n")
     }
 }
+/** Content and test files, because tests on an iPhone simulator can't read them from the project. */
+val testFiles by tasks.texts("testFiles", rootProject.fileTree("app/src/main/assets/languages/ur") { include("*.txt") }, fileTree("src/commonTest/data"), fileTree("src/texts"))
+/** What the phone apps carry inside them and the web version fetches: see HeldTexts.kt. */
+val phoneTexts by tasks.texts("phoneTexts", fileTree("src/texts"), visible = "internal ")
 
 kotlin {
     jvmToolchain(21)
@@ -26,7 +31,8 @@ kotlin {
         binaries.executable()
     }
     iosArm64()
-    iosSimulatorArm64()
+    // Only the tests are optimised: unoptimised, they run so slowly on a simulator that the check on every push runs out of time.
+    iosSimulatorArm64 { binaries.getTest(NativeBuildType.DEBUG).optimized = true }
     // What both phones share but a browser can't do, such as unpacking downloads, goes in phoneMain.
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
     applyDefaultHierarchyTemplate { common { group("phone") { withJvm(); group("ios") { withIos() } } } }
@@ -36,7 +42,7 @@ kotlin {
             api("org.jetbrains.kotlinx:kotlinx-datetime:0.7.1")
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
-        named("phoneMain") { dependencies { api("com.squareup.okio:okio:3.16.4") } }
+        named("phoneMain") { kotlin.srcDir(phoneTexts); dependencies { api("com.squareup.okio:okio:3.16.4") } }
         commonTest { kotlin.srcDir(testFiles); dependencies { implementation(kotlin("test")) } }
     }
 }
