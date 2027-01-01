@@ -244,7 +244,7 @@ data class Together(private val queue: List<TogetherStep>, val knew: List<Line> 
     }
 
     /** Tells [store] what the learner knew, for [Lexicon]. A person beside them saw it, so it counts for more than a guess from a recording. */
-    fun keep(store: Store, common: Map<String, Int>) { knew.forEach { Lexicon.shown(store, common, it, 1f) }; notYet.forEach { Lexicon.shown(store, common, it, -1.5f) }; store.finish(TOGETHER); if (tale.isNotEmpty()) store.finish("$TOGETHER:$tale") }
+    fun keep(store: Store, common: Map<String, Int>) { knew.forEach { Lexicon.shown(store, common, it, 1f) }; notYet.forEach { Lexicon.shown(store, common, it, -1.5f) }; store.finish(TOGETHER); if (tale.isNotEmpty()) store.finish("$TOGETHER:$tale"); LookBack.met(store) }
 }
 /** What a session is called among the things done. */
 const val TOGETHER = "together"

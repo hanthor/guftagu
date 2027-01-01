@@ -186,6 +186,7 @@ val PRACTISE = listOf(
         "together" -> {
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
             SessionsEntry(env, open)
+            LookBackEntry(env, open)
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)

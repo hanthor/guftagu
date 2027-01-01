@@ -34,7 +34,8 @@ private const val SESSIONS = "Forty sessions with a guide"
     val after = Sessions.next(s)
     Page(tr("Session %d of %d", n, Sessions.COUNT), env, if (over) 1f else parts.count { it.id in did }.toFloat() / parts.size, bottom = {
         if (over) {
-            if (after != null && after != n) Primary(tr("Open session %d", after)) { open("${Sessions.ONE}:$after") }
+            val looked = LookBack.done(s); if (!looked) Primary(LOOK_TOGETHER) { open(LookBack.PAGE) }
+            if (after != null && after != n) { if (looked) Primary(tr("Open session %d", after)) { open("${Sessions.ONE}:$after") } else OutlinedButton({ open("${Sessions.ONE}:$after") }, Modifier.fillMaxWidth()) { Text(tr("Open session %d", after)) } }
             TextButton({ Sessions.again(n, s) }, Modifier.fillMaxWidth()) { Text(tr("Hold this session again")) }
         } else if (next != null) {
             Primary(if (did.isEmpty()) "Begin" else "Continue") { open("${Sessions.ONE}:$n:${next.id}") }
@@ -46,7 +47,7 @@ private const val SESSIONS = "Forty sessions with a guide"
             Quiet(if (did.size < parts.size) "What you left out isn't missed. The next session goes by what you did." else "The next session brings some of this back, in other words.")
         } else {
             Quiet("About an hour, with the phone between you. Stop wherever you like, and go on another day.")
-            if (did.isEmpty()) { Told(env, "start"); GuideReads(env, Sessions.guide("start")) }
+            if (did.isEmpty()) { Wanted(env); Told(env, "start"); GuideReads(env, Sessions.guide("start")) }
         }
         if (n >= Sessions.FREE && !over) Entry("Choose what goes in", null, tr("From here on, the two of you decide."), false) { open("${Sessions.ONE}:$n:$CHOOSE") }
         parts.forEach { p -> Panel(color = if (!over && p === next) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLow, onClick = { open("${Sessions.ONE}:$n:${p.id}") }) {

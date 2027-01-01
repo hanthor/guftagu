@@ -5243,3 +5243,23 @@ A school, a clinic, food for those who need it | اسکول، کلینک، ضر�
 The news, old friends, the same table each day | خبریں، پرانے دوست، روز وہی میز | ख़बरें, पुराने दोस्त, रोज़ वही मेज़
 Films, games, cars, cats: whatever it is | فلمیں، کھیل، گاڑیاں، بلیاں: جو بھی ہو | फ़िल्में, खेल, गाड़ियाँ, बिल्लियाँ: जो भी हो
 How was it this time? | اس بار کیسا رہا؟ | इस बार कैसा रहा?
+A short look back | آخر میں دو باتیں | आख़िर में दो बातें
+Look back together | آج کی ملاقات پر دو باتیں | आज की मुलाक़ात पर दो बातें
+After a session: what went well, what next, and now and then a minute of you | ملاقات کے بعد: کیا اچھا رہا، آگے کیا کریں، اور کبھی کبھی آپ کی ایک منٹ کی ریکارڈنگ | मुलाक़ात के बाद: क्या अच्छा रहा, आगे क्या करें, और कभी-कभी आपकी एक मिनट की रिकॉर्डिंग
+Use any language you both know. | جو زبان آپ دونوں جانتے ہوں، اس میں بات کیجیے۔ | जो भाषा आप दोनों जानते हों, उसमें बात कीजिए।
+Five minutes at most. Left: %s | زیادہ سے زیادہ پانچ منٹ۔ باقی: %s | ज़्यादा से ज़्यादा पाँच मिनट। बाक़ी: %s
+That's five minutes. Finish here, or go back to the language. | پانچ منٹ ہو گئے۔ یہیں ختم کیجیے، یا پھر اسی زبان میں بات کیجیے جو آپ سیکھ رہے ہیں۔ | पाँच मिनट हो गए। यहीं ख़त्म कीजिए, या फिर उसी भाषा में बात कीजिए जो आप सीख रहे हैं।
+You'll see it when you next sit down together. | جب آپ دونوں پھر بیٹھیں گے تو یہ سامنے ہوگا۔ | जब आप दोनों फिर बैठेंगे तो यह सामने होगा।
+Your guide says it for you. One or two things are enough. | آپ کے رہنما وہ بات کہہ کر سنائیں گے۔ ایک دو باتیں کافی ہیں۔ | आपके रहनुमा वह बात कहकर सुनाएँगे। एक-दो बातें काफ़ी हैं।
+Last time you wanted to do this next | پچھلی بار آپ نے سوچا تھا کہ اب یہ کریں گے | पिछली बार आपने सोचा था कि अब यह करेंगे
+A minute of you | آپ کا ایک منٹ | आपका एक मिनट
+A minute of you, over the months | آپ کا ایک منٹ، مہینہ بہ مہینہ | आपका एक मिनट, महीना-दर-महीना
+The same question each time, to hear how far you've come | ہر بار وہی سوال، تاکہ سن سکیں کہ آپ کہاں تک پہنچے | हर बार वही सवाल, ताकि सुन सकें कि आप कहाँ तक पहुँचे
+Every few sessions, the same question. Months from now you'll hear how far you've come. | ہر چند ملاقاتوں کے بعد وہی سوال۔ کچھ مہینوں بعد آپ سنیں گے کہ کہاں تک پہنچے۔ | हर कुछ मुलाक़ातों के बाद वही सवाल। कुछ महीनों बाद आप सुनेंगे कि कहाँ तक पहुँचे।
+Record your minute | اپنا ایک منٹ ریکارڈ کیجیے | अपना एक मिनट रिकॉर्ड कीजिए
+The latest | سب سے نئی | सबसे नई
+In between | بیچ کی | बीच की
+Listen closely, or delete it | غور سے سنیے، یا مٹا دیجیے | ग़ौर से सुनिए, या मिटा दीजिए
+Listen for what comes more easily now. No score, just you. | سنیے کہ اب کیا زیادہ آسانی سے آتا ہے۔ کوئی نمبر نہیں، بس آپ۔ | सुनिए कि अब क्या ज़्यादा आसानी से आता है। कोई नंबर नहीं, बस आप।
+After a few more sessions there's another, and you can hear both. | چند اور ملاقاتوں کے بعد ایک اور ہوگی، پھر دونوں سن سکیں گے۔ | कुछ और मुलाक़ातों के बाद एक और होगी, फिर दोनों सुन सकेंगे।
+Nothing here yet. At the end of a session with your guide, you talk for a minute. | ابھی یہاں کچھ نہیں۔ رہنما کے ساتھ ملاقات کے آخر میں آپ ایک منٹ بولیں گے۔ | अभी यहाँ कुछ नहीं। रहनुमा के साथ मुलाक़ात के आख़िर में आप एक मिनट बोलेंगे।

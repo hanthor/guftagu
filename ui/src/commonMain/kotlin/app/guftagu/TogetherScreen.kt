@@ -116,6 +116,7 @@ class TogetherPart(val title: String, val plan: Together, val keep: (Together) -
 
     if (!begun) { Page("Practise with someone", env, bottom = { Primary("Start") { begun = true } }) {
         Text(tr("Sit down with someone who speaks it: a teacher, a friend, a relative. The app tells each of you what to do."), style = MaterialTheme.typography.bodyLarge)
+        Wanted(env)
         Panel { Text(tr("How much do you know?"), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(true to "Nothing yet", false to "Some words").forEach { (v, l) -> FilterChip(none == v, { none = v; if (v) tale = "" }, { Text(tr(l)) }) } } }
         // A story or situation asks for a few words to begin with.
@@ -156,7 +157,10 @@ class TogetherPart(val title: String, val plan: Together, val keep: (Together) -
         if (now.notYet.isNotEmpty()) Panel { Text(tr("To practise again"), style = MaterialTheme.typography.titleMedium); now.notYet.forEach { w -> Scripts(w, set, big = false); Listen(env, w) } }
         if (now.knew.isNotEmpty()) Panel { Text(tr("You knew these"), style = MaterialTheme.typography.titleMedium); now.knew.forEach { Scripts(it, set, big = false) } }
     }; return }
-    if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; Primary("Finish", enabled = free, onClick = env.back); TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (isBusy) tale = busy() else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) } }) {
+    if (step == null) { Page("Practise with someone", env, bottom = { val free = wording == 0; val looked = LookBack.done(s)
+        if (!looked) Primary(LOOK_TOGETHER, enabled = free) { open(LookBack.PAGE) } else Primary("Finish", enabled = free, onClick = env.back)
+        TextButton({ taps = ""; kept = false; if (isStrip) tale = "strip:" + Together.nextStrip(s.finished) else if (isBusy) tale = busy() else if (tale.isNotEmpty()) tale = Together.nextTale(s.finished); round++ }, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Another round")) }
+        if (!looked) TextButton(env.back, Modifier.fillMaxWidth(), enabled = free) { Text(tr("Finish")) } }) {
         Text(tr("Well done, both of you."), style = MaterialTheme.typography.headlineSmall)
         Panel(color = MaterialTheme.colorScheme.primaryContainer) { val thanks = if (tale.isEmpty() || isBusy) Say.THANKS else Say.TOLD; Helper(thanks, reads, false); Hear(env, thanks, reads) }
         if (marks.isNotEmpty()) {

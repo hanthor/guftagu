@@ -85,8 +85,8 @@ class WebMore internal constructor(private val store: Store, private val content
     fun settings(): Array<Any?> = Ways.sorted(clips.values, store.finished.keys).entries.data { (w, l) -> json("id" to w.id, "label" to tr(w.label), "pic" to w.picture, "count" to count(l.size)) }
     fun setting(id: String): dynamic = Ways.setting(id)?.let { w -> val l = Ways.sorted(clips.values, store.finished.keys)[w].orEmpty()
         json("id" to w.id, "label" to tr(w.label), "count" to count(l.size), "notice" to Ways.notice(w).data(), "clips" to l.map { it.id }.toTypedArray()) }
-    /** Where a recording was made, if it shows that. */
-    fun settingOf(id: String): dynamic = clips[id]?.let { Ways.of(it) }?.let { json("id" to it.id, "label" to tr(it.label)) }
+    /** Where a recording was made, if it shows that. [mark] is what came with its text, which saves fetching all of ways.txt for one word. */
+    fun settingOf(id: String, mark: String?): dynamic = clips[id]?.let { c -> Ways.of(c) { mark?.let(Ways::setting) } }?.let { json("id" to it.id, "label" to tr(it.label)) }
 
     // ---- Films and serials outside the app, scene by scene with a helper.
     private fun facts(f: Film) = listOfNotNull(f.year.toString(), tr(f.kind.label), f.length?.let { (text, n) -> tr(text, n) }).joinToString(" · ")
