@@ -102,6 +102,7 @@ object Road {
         RoadItem("P1-24", "Buy and sell aloud", "Ask the price and bargain in your own voice", "bazaar", Market.KEY, "/market", 2, speaks = true) { of(Market.KEY, TradeKind.entries.filter { it.aloud }.map { it.id }) },
         RoadItem("P1-24", "Buy and sell together", "A secret card each, and money on the table. Then you swap.", "friends", "${Market.KEY}:${Market.TWO}", "/market?n=${Market.TWO}", helper = true, speaks = true) { of("${Market.KEY}:${Market.TWO}") },
         sets("P1-25", "Can they or can't they?", POINT, "gr_can_reach", 6, GRAMMAR),
+        RoadItem("P1-26", "Act it out", "One of you acts without a word, and the other says what's happening.", "feel_surprised", Acting.KEY, "/acting", 2, helper = true, speaks = true) { days(Acting.KEY) },
         RoadItem("P1-27", "Forty sessions with a guide", "An hour each, laid out for the two of you", "friends", Sessions.PAGE, "/sessions", 40, helper = true) { of("${Sessions.ONE}:") },
 
         // ---- Level 2
@@ -110,10 +111,12 @@ object Road {
         RoadItem("P2-03", "New words from a picture story", "Hear them again after the story, one at a time.", "words", RECORDED, "/recordings", 6, helper = true) { of("newword:") },
         RoadItem("P2-05", "Three stories from your life", "Tell each one now, and again every three months", "speaking", "stories3", "/life", 3, speaks = true) { told("life-") },
         RoadItem("P2-06", "Real voices", "Short recordings of real people", "voices", "part:voices", "/all", 5) { recordings(2) },
+        RoadItem("P2-07", "Heard first, seen later", "A story for your ears. The pictures come afterwards.", "ear", Unseen.KIND, "/unseen", 4) { of("${Unseen.KIND}:") },
         RoadItem("P2-07", "Picture books", "The pictures tell you what the words mean", "rain", "part:books", "/books", 4) { books(second = true) },
         RoadItem("P2-08", "Old tales", "To hear and to read", "tale", "part:stories", "/stories", 3) { of("story", content.fables.map { it.id }) },
         RoadItem("P2-09", "Routines", "Do it, say it, then teach it", "chai", "routines", "/routines", 4) { of("make:") + of("chai:") },
         RoadItem("P2-10", "Role-plays for two", "Two people, two secret cards, and your own words", "friends", "roles", "/roles", 4, helper = true, speaks = true) { of("${RolePlay.KIND}:") },
+        RoadItem("P2-11", "What you missed comes back", "The sounds and sentences you miss most, until you have them", "ear", Snags.KEY, "/snags", 0),
         RoadItem("P2-12", "Sketch a life story", "Draw scenes, boxes, or a quick map while recording a personal story", "home", "sketch", "/sketches", 1, helper = true, speaks = true) { of("$SKETCH:") },
         RoadItem("P2-14", "Keep the talk going", "Short phrases from real phone calls, for when you'd otherwise fall silent", "calls", "keep", "/calls", 3) { of("keep:") },
 
@@ -154,6 +157,7 @@ object Road {
         RoadItem("P5-05", "Words that shrink away", "Hear them in real lines, and take out each one as it gets easy", "words", "track", "", 3, free = true) { days("track") },
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
+        RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
 
         // ---- Level 6
         RoadItem("P6-02", "Focus sprints & lifestyle", "Rate real-life domains and track two-stage sprints", "world", "sprints", "/sprints", 1) { of("sprint:") + of("un6:") },
@@ -163,10 +167,10 @@ object Road {
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
         "P1-01" to "the drawings", "P1-03" to "how every sentence is made", "P1-04" to "the packs of P1-02",
-        "P2-04" to "opens each session with a guide", "P2-11" to "how the next game is chosen", "P2-13" to "the guide's own page",
+        "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-09" to "marks on recordings so far", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far", "P6-06" to "the week of P4-13 so far",
     )
 

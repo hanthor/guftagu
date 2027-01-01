@@ -3,7 +3,7 @@
 // A line is the number of a session, what is new in it, its sound work, and its everyday situation:
 //   2 | point:table si:pronoun_actions | voiceless_asp | chai_stall
 // What is new is named as the app names its pages: point: a picture pack, do: a routine, si: a set to listen and point, put: a board, when: days and clock, way: a map, busy: a busy picture to talk about.
-// Anything with a place of its own on the way through the level (Road.kt) can go in under its page: yesno, refresh, bingo, questions, youask, market, market:two. And partner: is a game of half the facts each.
+// Anything with a place of its own on the way through the level (Road.kt) can go in under its page: yesno, refresh, bingo, questions, youask, market, market:two, acting. And partner: is a game of half the facts each.
 // With a stroke between them, as in si:hello_namaste/hello_salaam, the first that suits how the learner speaks is taken. Hellos at the start, and what comes back from last time, are in every session and not written here.
 // To fit in something new, add it to a session that comes after whatever it needs. A session can hold four new things. SessionsTest says what is wrong.
 
@@ -22,19 +22,19 @@
 12 | point:colours si:whose_is_it put:room | retro_dental | shoes
 13 | point:body si:mine_yours | urdu_sounds/retro_dental | doctor
 14 | point:doing point:count yesno | length_doubles | lost_key
-15 | point:food si:which_you refresh | voiced_asp | more_food
+15 | point:food point:tastes si:which_you refresh | voiced_asp | more_food
 16 | point:clothes si:done_to do:then | voiceless_asp | compliment
 17 | point:market point:sizes put:market | nasal_vowels | heavy_bag
 18 | point:wearing si:given_to busy:kitchen | retro_dental | birthday
-19 | point:house si:polite_offers | length_doubles | introduce
+19 | point:house point:feelings si:polite_offers | length_doubles | introduce
 20 | point:teens si:me_or_you bingo | urdu_sounds/voiced_asp | wrong_number
 21 | point:road point:places si:question_words | voiced_asp | directions
 22 | point:vegetables point:rupees si:want_to_do | voiceless_asp | hawker
-23 | point:tools do:dont questions | nasal_vowels | broken_phone
+23 | point:tools point:small do:dont questions | nasal_vowels | broken_phone
 24 | point:rooms si:left_out put:town refresh | retro_dental | noise
 25 | point:tens si:can_cannot when:parts | length_doubles | exam
 26 | point:prices way:near market | urdu_sounds/nasal_vowels | change
-27 | point:work si:must_neednt when:days | voiced_asp | barber
+27 | point:work si:must_neednt when:days acting | voiced_asp | barber
 28 | point:outside when:weather si:if_weather | voiceless_asp | washing
 29 | point:shops point:beaks youask | retro_dental | tailor
 30 | point:traffic si:because_why when:hours | nasal_vowels | puncture

@@ -93,6 +93,7 @@ data class FeedbackNote(
                 "chai", "make" -> FeedbackTarget("make", arg.ifBlank { "chai" })
                 "strip" -> FeedbackTarget("strip", arg.ifBlank { "strip" })
                 "strips" -> FeedbackTarget("strip", "list")
+                Unseen.KIND, Unseen.FIRST -> FeedbackTarget("page", if (arg.isBlank()) Unseen.KIND else "${Unseen.KIND}:$arg")
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })

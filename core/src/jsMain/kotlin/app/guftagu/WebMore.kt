@@ -66,12 +66,27 @@ class WebMore internal constructor(private val store: Store, private val content
         json("title" to gist(s.title), "notice" to gist(s.notice), "task" to you(s.task).data(), "round" to if (kind == "form") "form-$id" else "",
             "lines" to here.data { (l, c) -> json("clip" to c.id, "place" to tr(c.sub), "who" to if (l.who.isEmpty()) "" else tr(l.who), "before" to l.before?.data(), "said" to l.said.data(), "mark" to l.mark?.let { marks(l.said.line, it) }) },
             "contrasts" to (if (kind == "form") Frames.of(id)?.contrasts.orEmpty() else emptyList()).mapIndexed { i, x -> val right = gist(x.rightOption); val foil = gist(x.foilOption)
-                json("spoken" to x.spoken.data(), "prompt" to gist(x.prompt), "right" to right, "options" to if ((id.hashCode() + i) and 1 == 0) arrayOf(right, foil) else arrayOf(foil, right)) }.toTypedArray()) }
+                json("key" to Snags.form(id, i), "spoken" to x.spoken.data(), "prompt" to gist(x.prompt), "right" to right, "options" to if ((id.hashCode() + i) and 1 == 0) arrayOf(right, foil) else arrayOf(foil, right)) }.toTypedArray()) }
 
     // ---- Podcasts and programmes to listen to somewhere else, and talk about here.
     fun shows(): Array<Any?> = content.shows.filter { it.video == null }.sortedBy { Curriculum.showPhase(it.id, content.metadata) }.data { json("id" to it.id, "title" to tr(it.title), "sub" to tr(it.sub), "done" to done("show:${it.id}")) }
     fun show(id: String): dynamic = content.shows.find { it.id == id && it.video == null }?.let { s ->
         json("title" to tr(s.title), "sub" to tr(s.sub), "url" to s.url, "single" to s.single, "notes" to s.notes.joinToString(" · ") { tr(it) }, "questions" to s.questions(store.day()).data { it.data() }) }
+
+    // ---- One thing said to four people, and recordings by where they were made.
+    fun moments(): Array<Any?> = Ways.all.data { json("id" to it.id, "title" to gist(it.title), "done" to done(it.key)) }
+    fun nextMoment(): dynamic = Ways.next(store.finished.keys)?.let { json("id" to it.id, "title" to gist(it.title)) }
+    /** One of them, with its four lines in the order to hear them in, which changes with [seed]. */
+    fun moment(id: String, seed: Int): dynamic = Ways.find(id)?.let { m -> val order = m.order(seed)
+        json("key" to m.key, "title" to m.title.data(), "notice" to m.notice.data(), "listenOnly" to set.listenOnly,
+            "people" to Hearer.entries.data { h -> val line = you(m.to(h)); json("label" to tr(h.label), "line" to line.data(), "pic" to h.picture(line), "at" to order.indexOf(h)) }) }
+    private fun count(n: Int) = if (n == 1) tr("1 recording") else tr("%d recordings", n)
+    /** The settings that have recordings here. */
+    fun settings(): Array<Any?> = Ways.sorted(clips.values, store.finished.keys).entries.data { (w, l) -> json("id" to w.id, "label" to tr(w.label), "pic" to w.picture, "count" to count(l.size)) }
+    fun setting(id: String): dynamic = Ways.setting(id)?.let { w -> val l = Ways.sorted(clips.values, store.finished.keys)[w].orEmpty()
+        json("id" to w.id, "label" to tr(w.label), "count" to count(l.size), "notice" to Ways.notice(w).data(), "clips" to l.map { it.id }.toTypedArray()) }
+    /** Where a recording was made, if it shows that. */
+    fun settingOf(id: String): dynamic = clips[id]?.let { Ways.of(it) }?.let { json("id" to it.id, "label" to tr(it.label)) }
 
     // ---- Films and serials outside the app, scene by scene with a helper.
     private fun facts(f: Film) = listOfNotNull(f.year.toString(), tr(f.kind.label), f.length?.let { (text, n) -> tr(text, n) }).joinToString(" · ")

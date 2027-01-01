@@ -117,7 +117,7 @@ export default function pages(kit, { at, entry, list }) {
   }
   function contrast(x) {
     const after = h('div', { role: 'status' }), picks = x.options.map(o => h('button', { type: 'button', class: 'choice', onclick: e => {
-      if (after.children.length) return; for (const [i, b] of picks.entries()) { b.setAttribute('aria-disabled', 'true'); const good = x.options[i] === x.right; if (good || b === e.currentTarget) { b.classList.add(good ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, good ? ' ✓' : ' ✗')) } } after.append(scripts(x.spoken))
+      if (after.children.length) return; for (const [i, b] of picks.entries()) { b.setAttribute('aria-disabled', 'true'); const good = x.options[i] === x.right; if (b === e.currentTarget) kit.web().snag(x.key, good); if (good || b === e.currentTarget) { b.classList.add(good ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, good ? ' ✓' : ' ✗')) } } after.append(scripts(x.spoken))
     } }, o)); return panel(speak(x.spoken), h('b', {}, x.prompt), picks, after)
   }
 
@@ -158,5 +158,47 @@ export default function pages(kit, { at, entry, list }) {
     page({ title: tr('Scene %d', n + 1), back: here, bottom: button(tr('Finished with this scene'), () => over(s.key), 'main') }, small(f.title), panel(...said(s.title)),
       steps.flatMap((step, i) => [h('h2', {}, `${i + 1}. ${step.title}`), small(step.sub), s.steps[i].ask && [quiet('About this scene'), asked(s.steps[i].ask)], quiet('You could say'), s.steps[i].say.map(asked)].flat()), studio())
   }
-  return { cinema, phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
+
+  // ---- One thing said to a child, a friend, an elder and an official, and recordings by where they were made.
+  const WAYS = k('One thing, four ways')
+  async function ways() {
+    const q = at(), mine = location.href; let failed = false; try { await kit.load.ways() } catch { failed = true }
+    if (mine !== location.href) return
+    if (failed) return page({ title: tr(WAYS), back: '/practise/speaking' }, h('p', {}, tr('Check the connection and try again.')), button(tr('Try again'), ways, 'main'))
+    if (q.has('s')) return setting(q.get('s')); if (q.has('n')) return moment(q.get('n'))
+    const next = more().nextMoment(), all = more().settings()
+    page({ title: tr(WAYS), back: '/practise/speaking', bottom: next && link(tr('Next: %s', next.title), `/ways?n=${next.id}`, 'main') },
+      h('p', {}, tr("You wouldn't talk to a child the way you talk to a bank manager. Hear one thing said to four people, work out who is listening, then say it to each of them yourself.")),
+      list(more().moments().map(m => entry(`/ways?n=${m.id}`, m.title, '', m.done))),
+      h('h2', {}, tr('Recordings by setting')), quiet('Real people, grouped by where they are talking. Hear one from each, and compare.'), list(all.map(s => entry(`/ways?s=${s.id}`, s.label, s.count, false, s.pic))),
+      quiet('A recording is marked only when it shows by itself where it is. The rest carry no mark.'), list([entry('/acts', tr('Sorry, please, would you mind'), tr('Real lines from these calls, to bosses, friends and strangers'), false, 'calls')]))
+  }
+  function setting(id) {
+    const s = more().setting(id); if (!s) return lost(); let many = 12
+    const box = h('div', { class: 'part' }), draw = () => box.replaceChildren(...[kit.recordings(s.clips.slice(0, many)), s.clips.length > many && button(tr('Show more'), () => { const first = many; many += 12; draw(); box.querySelectorAll('li a')[first]?.focus() }, 'edge')].filter(Boolean))
+    draw(); page({ title: tr('Recordings by setting'), back: '/ways' }, h('div', { class: 'row' }, more().settings().map(o => h('a', { class: 'chip', href: `/ways?s=${o.id}`, 'aria-current': o.id === id && 'page' }, o.label))),
+      h('h2', {}, s.label), small(s.count), h('h3', {}, tr('What to listen for')), soft(...said(s.notice, false)), box)
+  }
+  /** Who each of four lines is for, all four beside each other, and then the learner's own turn. */
+  function moment(id) {
+    const m = more().moment(id, Math.floor(Math.random() * 2 ** 31)); if (!m) return lost()
+    const [time, to] = timed(), order = [...m.people].sort((a, b) => a.at - b.at), all = order.length, top = { title: tr(WAYS), back: '/ways' }, what = () => soft(scripts(m.title)); kit.leave(time)
+    const who = p => h('div', { class: 'who' }, kit.picture(p.pic), h('b', {}, p.label)), told = (p, big = false) => panel(who(p), ...said(p.line, big)), over = () => { more().finish(m.key); go('/ways') }
+    function hear(n) {
+      const p = order[n], next = button(tr('Next'), () => to(() => n + 1 < all ? hear(n + 1) : compare()), 'main'), foot = h('div', { class: 'play' }), line = h('div', { role: 'status' }, heard(p.line)); let over = false
+      const picks = m.people.map(o => h('button', { type: 'button', class: 'choice', onclick: e => {
+        if (over) return; over = true
+        for (const [i, b] of picks.entries()) { b.setAttribute('aria-disabled', 'true'); const good = m.people[i] === p; if (good || b === e.currentTarget) { b.classList.add(good ? 'right' : 'wrong'); b.append(h('i', { 'aria-hidden': 'true' }, good ? ' ✓' : ' ✗')) } }
+        line.replaceChildren(told(p, true)); foot.append(next)
+      } }, o.label))
+      page({ ...top, progress: 100 * n / (all + 1), bottom: foot }, what(), small(tr('%d of %d', n + 1, all)), h('h2', {}, tr('Who are they talking to?')), line, h('div', { class: 'part' }, picks)); tell(p.line)
+    }
+    const compare = () => page({ ...top, progress: 100 * all / (all + 1), bottom: m.listenOnly ? button(tr('Done'), over, 'main') : button(tr('Now you say it'), () => to(() => say(0)), 'main') }, what(), h('h2', {}, tr('What changed?')), h('div', { class: 'four' }, m.people.map(p => told(p))), soft(scripts(m.notice)))
+    function say(n) {
+      const p = m.people[n], answer = h('div', { role: 'status' }), show = button(tr('Show me one way to say it'), () => { answer.replaceChildren(panel(...said(p.line, false))); show.remove(); tell(p.line) })
+      page({ ...top, progress: 100, bottom: button(tr('Done'), over, 'main') }, what(), h('h2', {}, tr('Say it to each of them')), h('div', { class: 'row' }, m.people.map((o, i) => chip(o.label, i === n, () => to(() => say(i))))), who(p), recorder(kit.signal()), show, answer, quiet('Any way of saying it is fine, as long as it suits the person.'))
+    }
+    hear(0)
+  }
+  return { ways, cinema, phrases, look, sayings, routines, calls: real('calls'), acts: real('acts'), forms: real('forms'), shows }
 }

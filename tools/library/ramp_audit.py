@@ -49,7 +49,7 @@ ARCHETYPES = [
         'subphase': '1A',
         'target_modes': ['solo_input', 'nurturer_1phone', 'nurturer_2phone'],
         'status': 'partial',
-        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (57 packs, 591 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put; maps.txt (3 maps to find the way on), WayScreen, Web /way',
+        'built_in': 'Together.THINGS (48 drawings + nouns), pointing.txt (60 packs, 627 items, with colours, sizes, numbers to a hundred and prices), PointScreen, Web /point; places.txt (3 boards, a room, a market and a town), PlacesScreen, Web /put; maps.txt (3 maps to find the way on), WayScreen, Web /way',
         'gap_note': 'Have a native speaker check the names, and record them.',
     },
     {

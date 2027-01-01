@@ -45,23 +45,19 @@ import kotlin.random.Random
 @Composable fun StructuredInputScreen(env: Env, set: StructuredInputSet) {
     val s = env.store
     val seed = rememberSaveable(set.id) { Random.nextInt() }
-    val rounds = remember(set.id, seed) { set.session(seed) }
+    // Taken once and kept, since every answer changes what was missed.
+    val back = rememberSaveable(set.id) { Snags.back(env.content, s, set).joinToString("\n") }
+    val rounds = remember(set.id, seed) { set.session(seed, back.split("\n"), env.content.structuredInput) }
     var at by rememberSaveable(set.id) { mutableIntStateOf(0) }
     var pick by rememberSaveable(set.id, at) { mutableStateOf(-1) }
     var helperMode by rememberSaveable(set.id) { mutableStateOf(false) }
     var results by rememberSaveable(set.id) { mutableStateOf("") }
     val round = rounds.getOrNull(at)
-    val helperScript = if (env.settings.hindiFirst) "hi" else "ur"
-
-    fun speak(line: Line) {
-        env.clips.stop()
-        env.speaker.say(line)
-    }
 
     LaunchedEffect(set.id) { env.told = null }
     LaunchedEffect(set.id, at, helperMode) {
         if (!env.speaker.audible || round == null || helperMode || pick >= 0) return@LaunchedEffect
-        speak(round.promptLine)
+        env.clips.stop(); env.speaker.say(round.promptLine)
     }
     DisposableEffect(Unit) { onDispose { env.speaker.stop() } }
     CountTime(s, at, 90)
@@ -100,72 +96,78 @@ import kotlin.random.Random
                 FilterChip(!helperMode, { helperMode = false }, { Text(tr("Solo")) })
                 FilterChip(helperMode, { helperMode = true; env.speaker.stop() }, { Text(tr("With a guide")) })
             }
-            Text(tr("Tap the picture that matches what you hear"), style = MaterialTheme.typography.titleLarge)
-            Text(tr("%d of %d", at + 1, rounds.size), style = MaterialTheme.typography.titleMedium)
+            SceneAsk(env, round, pick, helperMode, { Text(tr("%d of %d", at + 1, rounds.size), style = MaterialTheme.typography.titleMedium) }) { pick = it; s.snag(round.key, it == round.answerIndex) }
+        }
+    }
+}
 
-            if (helperMode) {
-                Panel(color = MaterialTheme.colorScheme.primaryContainer) {
-                    Quiet("Say this aloud, then let them tap the picture.")
-                    Text(round.promptLine.read(helperScript), style = MaterialTheme.typography.titleLarge)
-                    FilledTonalButton({ speak(round.promptLine) }) {
-                        Icon(Icons.Filled.PlayArrow, null)
-                        Text(tr("Listen"))
-                    }
-                }
-            } else {
-                FilledTonalButton({ speak(round.promptLine) }) {
-                    Icon(Icons.Filled.PlayArrow, null)
-                    Text(tr("Listen"))
-                }
+/** One sentence and four pictures, and the words once there is a [pick]. With a [guide], the guide says the sentence. [count] goes under the question. */
+@Composable internal fun ColumnScope.SceneAsk(env: Env, round: SiRound, pick: Int, guide: Boolean, count: @Composable () -> Unit, choose: (Int) -> Unit) {
+    val helperScript = if (env.settings.hindiFirst) "hi" else "ur"
+    fun speak(line: Line) { env.clips.stop(); env.speaker.say(line) }
+    Text(tr("Tap the picture that matches what you hear"), style = MaterialTheme.typography.titleLarge)
+    count()
+    if (guide) {
+        Panel(color = MaterialTheme.colorScheme.primaryContainer) {
+            Quiet("Say this aloud, then let them tap the picture.")
+            Text(round.promptLine.read(helperScript), style = MaterialTheme.typography.titleLarge)
+            FilledTonalButton({ speak(round.promptLine) }) {
+                Icon(Icons.Filled.PlayArrow, null)
+                Text(tr("Listen"))
             }
+        }
+    } else {
+        FilledTonalButton({ speak(round.promptLine) }) {
+            Icon(Icons.Filled.PlayArrow, null)
+            Text(tr("Listen"))
+        }
+    }
 
-            Looks(round.choices, 1.5f) { idx, tileId ->
-                val chosen = pick == idx
-                val isRight = idx == round.answerIndex
-                val border = when {
-                    pick >= 0 && isRight -> BorderStroke(3.dp, MaterialTheme.colorScheme.secondary)
-                    pick >= 0 && chosen -> BorderStroke(3.dp, MaterialTheme.colorScheme.error)
-                    else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    Looks(round.choices, 1.5f) { idx, tileId ->
+        val chosen = pick == idx
+        val isRight = idx == round.answerIndex
+        val border = when {
+            pick >= 0 && isRight -> BorderStroke(3.dp, MaterialTheme.colorScheme.secondary)
+            pick >= 0 && chosen -> BorderStroke(3.dp, MaterialTheme.colorScheme.error)
+            else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        }
+        val label = tr("Picture %d", idx + 1)
+        Surface(
+            onClick = {
+                if (pick < 0) {
+                    choose(idx)
+                    if (!isRight && env.speaker.audible) speak(round.promptLine)
                 }
-                val label = tr("Picture %d", idx + 1)
-                Surface(
-                    onClick = {
-                        if (pick < 0) {
-                            pick = idx
-                            if (!isRight && env.speaker.audible) speak(round.promptLine)
-                        }
-                    },
-                    modifier = Modifier.weight(1f).semantics { contentDescription = label },
-                    shape = RoundedCornerShape(16.dp),
-                    border = border,
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                ) {
-                    Box {
-                        Picture(env, tileId, Modifier.fillMaxWidth().aspectRatio(1.5f))
-                        if (pick >= 0 && (isRight || chosen)) {
-                            Icon(
-                                if (isRight) Icons.Filled.Check else Icons.Filled.Close,
-                                null,
-                                Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp),
-                                if (isRight) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (pick >= 0) {
-                Panel {
-                    Text(
-                        tr(if (pick == round.answerIndex) "Correct" else "Not quite"),
-                        style = MaterialTheme.typography.titleMedium,
+            },
+            modifier = Modifier.weight(1f).semantics { contentDescription = label },
+            shape = RoundedCornerShape(16.dp),
+            border = border,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
+        ) {
+            Box {
+                Picture(env, tileId, Modifier.fillMaxWidth().aspectRatio(1.5f))
+                if (pick >= 0 && (isRight || chosen)) {
+                    Icon(
+                        if (isRight) Icons.Filled.Check else Icons.Filled.Close,
+                        null,
+                        Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp),
+                        if (isRight) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error,
                     )
-                    Scripts(round.promptLine, env.settings)
-                    OutlinedButton({ speak(round.promptLine) }) {
-                        Icon(Icons.Filled.PlayArrow, null)
-                        Text(tr("Hear it again"))
-                    }
                 }
+            }
+        }
+    }
+
+    if (pick >= 0) {
+        Panel {
+            Text(
+                tr(if (pick == round.answerIndex) "Correct" else "Not quite"),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Scripts(round.promptLine, env.settings)
+            OutlinedButton({ speak(round.promptLine) }) {
+                Icon(Icons.Filled.PlayArrow, null)
+                Text(tr("Hear it again"))
             }
         }
     }

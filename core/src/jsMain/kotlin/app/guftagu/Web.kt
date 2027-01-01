@@ -8,6 +8,9 @@ private fun Line.data(): dynamic = json("ur" to ur, "hi" to hi, "ro" to ro, "en"
 private fun <T> List<T>.data(f: (T) -> Any?): Array<Any?> = map(f).toTypedArray()
 /** The titles as a table again. The site sends them a column at a time, which packs a fifth smaller. */
 private fun rows(table: String): String { val columns = table.split('\u000c').map { it.split('\n') }; return if (columns.size < 2) table else columns[0].indices.joinToString("\n") { i -> columns.joinToString("|") { it[i] } } }
+/** One question about two sounds, and one sentence with its pictures, as the pages know them. */
+internal fun PhonemeStep.data(line: (Line) -> dynamic): dynamic = json("kind" to kind.name, "first" to line(first), "second" to second?.let(line), "a" to line(pair.a), "b" to line(pair.b), "answer" to answerIndex, "key" to key)
+internal fun SiRound.data(line: (Line) -> dynamic): dynamic = json("line" to line(promptLine), "target" to targetTileId, "choices" to choices.toTypedArray(), "answer" to answerIndex, "key" to key)
 internal fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
 
 /**
@@ -309,25 +312,18 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     fun phonemePack(id: String, seed: Int): dynamic {
         val p = content.phonemes.find { it.id == id } ?: return null
-        val steps = p.session(seed, set.noReading)
+        val steps = p.session(seed, set.noReading, Snags.first(store, p))
         return json(
             "id" to p.id,
             "title" to tongue.say(p.title),
             "cue" to tongue.say(p.cue),
             "sideA" to p.sideA.data(),
             "sideB" to p.sideB.data(),
-            "steps" to steps.data { st ->
-                json(
-                    "kind" to st.kind.name,
-                    "first" to st.first.data(),
-                    "second" to st.second?.data(),
-                    "a" to st.pair.a.data(),
-                    "b" to st.pair.b.data(),
-                    "answer" to st.answerIndex,
-                )
-            },
+            "steps" to steps.data { st -> st.data { it.data() } },
         )
     }
+    /** Keeps how one question of a game about sounds or forms went, by its key, so that what was missed comes back. */
+    fun snag(key: String, ok: Boolean) = store.snag(key, ok)
     fun phonemeDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {
         val p = content.phonemes.first { it.id == id }
         p.keep(store, content.common, aim.words, right.map(::line), wrong.map(::line))
@@ -415,20 +411,13 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     }
     fun siSession(id: String, seed: Int): dynamic {
         val s = content.structuredInput.find { it.id == id } ?: return null
-        val rounds = s.session(seed)
+        val rounds = s.session(seed, Snags.back(content, store, s), content.structuredInput)
         return json(
             "id" to s.id,
             "title" to tongue.say(s.title),
             "sub" to tongue.say(s.sub),
             "category" to s.category.wire,
-            "rounds" to rounds.data { r ->
-                json(
-                    "line" to r.promptLine.data(),
-                    "target" to r.targetTileId,
-                    "choices" to r.choices.toTypedArray(),
-                    "answer" to r.answerIndex,
-                )
-            },
+            "rounds" to rounds.data { r -> r.data { it.data() } },
         )
     }
     fun siDone(id: String, right: Array<dynamic>, wrong: Array<dynamic>) {

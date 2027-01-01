@@ -37,6 +37,8 @@ data class SiRound(
     val choices: List<String>,
     val answerIndex: Int,
     val category: SiCategory,
+    /** What [Store.snag] calls it. */
+    val key: String = "",
 )
 
 /** A Phase 1B-2A structured input set ("Listen and point") with solo and 1-phone helper modes. */
@@ -51,13 +53,19 @@ data class StructuredInputSet(
 ) {
     val cover: String get() = items.first().target
 
-    /** Builds a shuffled list of 4-choice rounds using [seed]. */
-    fun session(seed: Int): List<SiRound> {
-        val luck = Random(seed)
-        return items.shuffled(luck).map { item ->
-            val choices = (listOf(item.target) + item.distractors.take(3)).shuffled(luck)
-            SiRound(item.line, item.target, choices, choices.indexOf(item.target), category)
-        }
+    /** What [Store.snag] calls [item]. */
+    fun key(item: SiItem) = "si:$id:${item.target}"
+
+    fun round(item: SiItem, luck: Random): SiRound {
+        val choices = (listOf(item.target) + item.distractors.take(3)).shuffled(luck)
+        return SiRound(item.line, item.target, choices, choices.indexOf(item.target), category, key(item))
+    }
+
+    /** Builds a shuffled list of 4-choice rounds using [seed]. Those called [back] were missed in others of the sets in [all], and come back among these; see [Snags]. */
+    fun session(seed: Int, back: List<String> = emptyList(), all: List<StructuredInputSet> = emptyList()): List<SiRound> {
+        val luck = Random(seed); val rounds = items.shuffled(luck).map { round(it, luck) }.toMutableList()
+        back.mapNotNull { k -> all.firstNotNullOfOrNull { s -> s.items.find { s.key(it) == k }?.let { s.round(it, luck) } } }.forEachIndexed { n, r -> rounds.add(minOf(APART * (n + 1), rounds.size), r) }
+        return rounds
     }
 
     /** Records comprehension outcomes into the learner's lexicon and marks the set finished. */
@@ -68,6 +76,9 @@ data class StructuredInputSet(
     }
 
     companion object {
+        /** How far apart sentences from other sets come. */
+        private const val APART = 3
+
         fun readAll(text: String): List<StructuredInputSet> = Content.blocks(text).map { (h, body) ->
             val items = body.filter { it.startsWith('=') }.map { raw ->
                 val p = Content.cells(raw.drop(1))

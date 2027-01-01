@@ -1,0 +1,83 @@
+// "Act it out": charades for two (docs/spec/phase-1.md, P1-26). Acting.kt has the rules. No native speaker has checked these lines yet.
+// Each card is its picture, its kind, which sentence it goes into, and the words for that sentence in Urdu, Hindi, Roman and English. @ in the English is "your" or "my".
+// The sentences are under "you", as the one who watches says it, and under "me", as the one who acts would. @ is where the words go. {m/f} depends on whether a man or a woman is acting.
+
+# ask
+happening | بتائیے، کیا ہو رہا ہے؟ | बताइए, क्या हो रहा है? | bataaiye, kya ho raha hai? | Tell me, what's happening?
+
+# you
+ing | آپ @ {رہے/رہی} ہیں۔ | आप @ {रहे/रही} हैं। | aap @ {rahe/rahi} hain. | You're @.
+be | آپ @ ہیں۔ | आप @ हैं। | aap @ hain. | You're @.
+done | آپ @ {گئے/گئی} ہیں۔ | आप @ {गए/गई} हैं। | aap @ {gaye/gayi} hain. | You're @.
+to | آپ کو @ ہے۔ | आपको @ है। | aapko @ hai. | You're @.
+
+# me
+ing | میں @ {رہا/رہی} ہوں۔ | मैं @ {रहा/रही} हूँ। | main @ {raha/rahi} hoon. | I'm @.
+be | میں @ ہوں۔ | मैं @ हूँ। | main @ hoon. | I'm @.
+done | میں @ {گیا/گئی} ہوں۔ | मैं @ {गया/गई} हूँ। | main @ {gaya/gayi} hoon. | I'm @.
+to | مجھے @ ہے۔ | मुझे @ है। | mujhe @ hai. | I'm @.
+
+# guide
+look | یہ کارڈ صرف آپ دیکھیے۔ | यह कार्ड सिर्फ़ आप देखिए। | yeh card sirf aap dekhiye. | Only you look at this card.
+show | کارڈ دکھائیے | कार्ड दिखाइए | card dikhaaiye | Show the card
+hide | چھپائیے اور ناٹک کیجیے | छिपाइए और नाटक कीजिए | chhipaaiye aur naatak keejiye | Hide it and act
+how | بولے بغیر ناٹک کیجیے۔ پاس پڑی کوئی چیز بھی استعمال کر سکتے ہیں، لیکن نمبر کم ملیں گے۔ | बिना बोले नाटक कीजिए। पास पड़ी कोई चीज़ भी इस्तेमाल कर सकते हैं, लेकिन नंबर कम मिलेंगे। | bina bole naatak keejiye. paas pari koi cheez bhi istemaal kar sakte hain, lekin nambar kam milenge. | Act it out without speaking. You can use something nearby too, for fewer points.
+
+# cards
+feel_happy | feeling | be | خوش | ख़ुश | khush | happy
+feel_sad | feeling | be | اداس | उदास | udaas | sad
+feel_angry | feeling | to | غصہ آ رہا | ग़ुस्सा आ रहा | ghussa aa raha | angry
+feel_scared | feeling | to | ڈر لگ رہا | डर लग रहा | dar lag raha | scared
+feel_tired | feeling | done | تھک | थक | thak | tired
+feel_surprised | feeling | be | حیران | हैरान | hairaan | surprised
+feel_hungry | feeling | to | بھوک لگی | भूख लगी | bhook lagi | hungry
+feel_thirsty | feeling | to | پیاس لگی | प्यास लगी | pyaas lagi | thirsty
+feel_cold | feeling | to | سردی لگ رہی | सर्दी लग रही | sardi lag rahi | cold
+feel_hot | feeling | to | گرمی لگ رہی | गर्मी लग रही | garmi lag rahi | hot
+feel_sleepy | feeling | to | نیند آ رہی | नींद आ रही | neend aa rahi | sleepy
+feel_worried | feeling | be | پریشان | परेशान | pareshaan | worried
+feel_shy | feeling | ing | شرما | शरमा | sharma | shy
+feel_bored | feeling | ing | بور ہو | बोर हो | bor ho | bored
+taste_sweet | taste | ing | کچھ میٹھا کھا | कुछ मीठा खा | kuchh meetha kha | eating something sweet
+taste_sour | taste | ing | کچھ کھٹا کھا | कुछ खट्टा खा | kuchh khatta kha | eating something sour
+taste_salty | taste | ing | کچھ نمکین کھا | कुछ नमकीन खा | kuchh namkeen kha | eating something salty
+taste_bitter | taste | ing | کچھ کڑوا کھا | कुछ कड़वा खा | kuchh karwa kha | eating something bitter
+taste_spicy | taste | ing | کچھ تیکھا کھا | कुछ तीखा खा | kuchh teekha kha | eating something spicy
+taste_hot | taste | ing | کچھ گرم پی | कुछ गरम पी | kuchh garam pee | drinking something hot
+taste_cold | taste | ing | کچھ ٹھنڈا پی | कुछ ठंडा पी | kuchh thanda pee | drinking something cold
+cough | small | ing | کھانس | खाँस | khaans | coughing
+sneeze | small | ing | چھینک | छींक | chheenk | sneezing
+yawn | small | ing | جمائی لے | जम्हाई ले | jamhaai le | yawning
+hug | small | ing | کسی کو گلے لگا | किसी को गले लगा | kisi ko gale laga | hugging someone
+whistle | small | ing | سیٹی بجا | सीटी बजा | seeti baja | whistling
+think | small | ing | سوچ | सोच | soch | thinking
+scratch | small | ing | اپنا سر کھجا | अपना सर खुजा | apna sar khuja | scratching @ head
+smell | small | ing | پھول سونگھ | फूल सूँघ | phool soongh | smelling a flower
+stretch | small | ing | انگڑائی لے | अँगड़ाई ले | angraai le | stretching
+whisper | small | ing | کسی کے کان میں کچھ کہہ | किसी के कान में कुछ कह | kisi ke kaan mein kuchh keh | whispering to someone
+shake | small | ing | ہاتھ ملا | हाथ मिला | haath mila | shaking hands
+brush | small | ing | دانت صاف کر | दाँत साफ़ कर | daant saaf kar | brushing @ teeth
+comb_hair | small | ing | کنگھی کر | कंघी कर | kanghi kar | combing @ hair
+balloon_blow | small | ing | غبارہ پھلا | ग़ुब्बारा फुला | ghubbaara phula | blowing up a balloon
+knock | small | ing | دروازہ کھٹکھٹا | दरवाज़ा खटखटा | darwaaza khatkhata | knocking at the door
+run | big | ing | دوڑ | दौड़ | daur | running
+jump | big | ing | کود | कूद | kood | jumping
+dance | big | ing | ناچ | नाच | naach | dancing
+swim | big | ing | تیر | तैर | tair | swimming
+climb | big | ing | پیڑ پر چڑھ | पेड़ पर चढ़ | per par charh | climbing a tree
+wave | big | ing | ہاتھ ہلا | हाथ हिला | haath hila | waving
+push | big | ing | کچھ دھکیل | कुछ धकेल | kuchh dhakel | pushing something
+cook | big | ing | کھانا پکا | खाना पका | khaana paka | cooking
+write | big | ing | لکھ | लिख | likh | writing
+wash | big | ing | کپڑے دھو | कपड़े धो | kapre dho | washing clothes
+sweep | big | ing | جھاڑو لگا | झाड़ू लगा | jhaaroo laga | sweeping
+drive | big | ing | گاڑی چلا | गाड़ी चला | gaari chala | driving a car
+cut | big | ing | ٹماٹر کاٹ | टमाटर काट | tamaatar kaat | cutting tomatoes
+laugh | big | ing | ہنس | हँस | hans | laughing
+cry | big | ing | رو | रो | ro | crying
+sing | big | ing | گا | गा | ga | singing
+phone_talk | big | ing | فون پر بات کر | फ़ोन पर बात कर | fon par baat kar | talking on the phone
+si_boy_eat | big | ing | کھانا کھا | खाना खा | khaana kha | eating
+si_girl_drink | big | ing | چائے پی | चाय पी | chaai pee | drinking tea
+si_girl_read | big | ing | کتاب پڑھ | किताब पढ़ | kitaab parh | reading a book
+si_boy_sleep | big | ing | سو | सो | so | sleeping

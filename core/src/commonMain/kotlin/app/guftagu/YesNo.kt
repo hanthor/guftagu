@@ -18,6 +18,9 @@ class YesNo(packs: List<PointPack>) {
 
     /** Whether [b] can be said of the picture of [a] as something false, and is one thing away from what is true. */
     fun wrong(a: PointItem, b: PointItem): Boolean {
+        // How somebody feels, or what something tastes like, says nothing about a picture of anything else: a boy who runs may be happy.
+        if ((home[a.picture]?.id in MOODS || home[b.picture]?.id in MOODS) && home[a.picture] != home[b.picture]) return false
+        if (home[a.picture]?.id in MOODS) return a.picture != b.picture && b.picture !in SEEN[a.picture].orEmpty()
         if (a.picture == b.picture || a.doing != b.doing || b.picture in GENERAL || b.picture in SEEN[a.picture].orEmpty()) return false
         val x = a.line.hi.split(' '); val y = b.line.hi.split(' ')
         if (a.doing) return when {
@@ -53,7 +56,8 @@ class YesNo(packs: List<PointPack>) {
         private fun List<String>.told() = filter { it != NOT && it != "है" && it != "हैं" }.map { it.trimEnd('ा', 'ी', 'े') }
 
         /** What fits so much that it is hardly ever false: a mango is fruit, and a boy who waves is standing. */
-        private val GENERAL = setOf("people", "family", "food", "fruit", "clothes", "toys", "pot", "city", "blue_sky", "grass", "stand")
+        private val GENERAL = setOf("people", "family", "food", "fruit", "clothes", "toys", "pot", "city", "blue_sky", "grass", "stand", "think")
+        private val MOODS = setOf("feelings", "tastes")
         /** For a picture, what else is in it or could be said of it with some right. Nobody is asked about these. */
         private val SEEN: Map<String, Set<String>> = """
             people: man woman boy girl baby old_man old_woman
@@ -163,6 +167,20 @@ class YesNo(packs: List<PointPack>) {
             drive: laugh listen carry
             listen: laugh
             cut: carry
+            feel_happy: feel_surprised
+            feel_sad: feel_worried feel_tired
+            feel_angry: feel_worried
+            feel_scared: feel_surprised feel_worried feel_cold
+            feel_surprised: feel_scared feel_happy
+            feel_tired: feel_sleepy feel_sad feel_hot
+            feel_hungry: feel_sad
+            feel_thirsty: feel_hot feel_tired
+            feel_cold: feel_scared
+            feel_hot: feel_thirsty feel_tired
+            feel_sleepy: feel_tired feel_bored
+            feel_worried: feel_sad feel_scared
+            feel_shy: feel_happy
+            feel_bored: feel_tired feel_sleepy feel_sad
             si_light_off: si_door_closed
             si_door_closed: si_light_off
         """.trimIndent().lines().associate { l -> l.substringBefore(':') to l.substringAfter(": ").split(' ').toSet() }

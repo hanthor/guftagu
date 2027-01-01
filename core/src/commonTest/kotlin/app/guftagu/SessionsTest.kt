@@ -33,7 +33,7 @@ class SessionsTest {
 
     @Test fun everythingAPairCanDoAtTheFirstLevelHasASession() {
         val all = Sessions.ALL.flatMap { it.new }.toSet(); fun has(k: List<String>) = assertEquals(emptyList(), k.filter { it !in all })
-        has(content.pointing.map { it.key }); has(content.routines.map { it.key }); has(content.boards.map { it.key }); has(When.SETS.map { it.key }); has(content.maps.map { it.key }); has(listOf(Questions.KEY, Questions.GAME, Market.KEY, "${Market.KEY}:${Market.TWO}"))
+        has(content.pointing.map { it.key }); has(content.routines.map { it.key }); has(content.boards.map { it.key }); has(When.SETS.map { it.key }); has(content.maps.map { it.key }); has(listOf(Questions.KEY, Questions.GAME, Market.KEY, "${Market.KEY}:${Market.TWO}", Acting.KEY))
         assertEquals(content.phonemes.map { it.id }.toSet(), Sessions.ALL.flatMap { it.sound.split('/') }.toSet())
     }
 
