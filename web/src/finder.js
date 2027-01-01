@@ -8,7 +8,7 @@ async function start(files, saved) {
 }
 let started, book
 const dictionary = dict => book ??= text(dict).then(t => web.book(t)).catch(e => { book = null; throw e })
-onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry, spectrum, look } }) => {
+onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, entry, spectrum, look, spell, both } }) => {
   try {
     if (files) { started = start(files, saved); await started; return postMessage({ n, got: true }) }
     if (entry) {   // only what a word's sheet needs, the first time one is opened
@@ -17,6 +17,7 @@ onmessage = async ({ data: { n, files, saved, find, told, word, known, dict, ent
       return postMessage({ n, got: web.entry(entry) })
     }
     if (look !== undefined) { await started; await dictionary(dict); return postMessage({ n, got: web.look(look) }) }
+    if (spell || both !== undefined) { await started; await dictionary(dict); return postMessage({ n, got: spell ? web.spell(...spell) : web.bothScripts(both) }) }
     await started
     postMessage({ n, got: told !== undefined ? web.findTold(told) : find !== undefined ? web.find(find[0], find[1]) : web.examples(word, known) })
   } catch (e) { postMessage({ n, failed: String(e) }) }
