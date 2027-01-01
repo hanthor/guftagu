@@ -58,7 +58,7 @@ data class FeedbackNote(
         private val PRIVATE_ROUTES = setOf(
             "nurturer", "pair", "paired", "studio", "recordings", "tell", "told", "life",
             "ask", "asking", "lifetalk", AskMore.PAGE, AskMore.ONE, Discussions.PAGE, Discussions.ONE, "video", "videos", "scene", "tell-prompt",
-            Events.STEP, Swaps.ONE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.ONE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Week.PAGE, Week.ONE, Week.ROOM, Groups.PAGE, Groups.ONE, Retellings.PAGE, Retellings.TELL, LookBack.PAGE, LookBack.MINUTES,
+            Events.STEP, Swaps.ONE, Lists.PAGE, Sentences.PAGE, Tales.PAGE, Tales.ONE, Tales.STRETCH_PAGE, SmallTalk.PAGE, Meeting.PAGE, Meeting.ONE, Week.PAGE, Week.ONE, Week.ROOM, PassOn.PAGE, Groups.PAGE, Groups.ONE, Retellings.PAGE, Retellings.TELL, LookBack.PAGE, LookBack.MINUTES,
         )
 
         /** Personal recordings, nurturer pairing, and user-private notes never allow remote feedback. */
@@ -98,7 +98,7 @@ data class FeedbackNote(
                 "together" -> FeedbackTarget("together", arg.ifBlank { "point" })
                 "review" -> FeedbackTarget("phrase", "review")
                 "unit" -> FeedbackTarget("topic", arg.ifBlank { "unit" })
-                "form", "act" -> FeedbackTarget("page", if (arg.isBlank()) head else "$head:$arg")
+                "form", "act", Reads.PAGE -> FeedbackTarget("page", if (arg.isBlank()) head else "$head:$arg")
                 else -> FeedbackTarget("page", head.take(40))
             }?.takeIf { !isPrivateTarget(it.kind, it.target) }
         }

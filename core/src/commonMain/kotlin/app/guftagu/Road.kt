@@ -149,6 +149,7 @@ object Road {
         RoadItem("P4-06", "Observation & gaps", GUIDES, "bazaar", "interviews", "/interviews", 1, helper = true) { of("interview", listOf("observe_market", "triangulate_topic")) },
         RoadItem("P4-08", "Tell me about your day", "Talk for a minute or two, listen back, and get help from any AI assistant if you like.", "speaking", "tell", "/tell", 4, speaks = true) { store.told.values.count { it.first == 0 } },
         RoadItem("P4-08", "Sentence by sentence", "Hear yourself with a guide, and how they'd say it", "voices", Sentences.PAGE, "/sentences", 1, helper = true, speaks = true) { store.told.values.count { it.said.isNotEmpty() } },
+        RoadItem("P4-09", "Tell it to many people", "The same story gets better with every person you tell", "friends", PassOn.PAGE, "/passon", 3, helper = true, speaks = true) { days(PassOn.PAGE) },
         RoadItem("P4-11", "Sorry, please, would you mind", "Hear how people ask, agree, say no, apologise and promise, and how it changes with who they're talking to", "pl_bump_sorry", "acts", "/acts", 3) { of("act:") },
         RoadItem("P4-12", "Real voices", "People talking about their lives and work", "voices", "part:voices", "/all", 8) { recordings(4) },
         RoadItem("P4-13", "Your week in the language", "Home, work, friends: small changes you choose", "clock", Week.PAGE, "/week", 0),
@@ -162,6 +163,7 @@ object Road {
         RoadItem("P5-07", "A proverb for the moment", "Six moments, and what people say in them", "poetry", "sayings", "/sayings", 4) { of("say:") },
         RoadItem("P5-08", "Talks that stretch you", "Argue for a view, explain your work, give a short talk", "opinion", Tales.STRETCH_PAGE, "/stretch", 3, helper = true, speaks = true) { store.tales.values.count { t -> t.kind.stretch && t.parts.any { it.told } } },
         RoadItem("P5-09", "One thing, four ways", "Say it to a child, a friend, an elder and an official", "people", Ways.PAGE, "/ways", 6) { of("${Ways.ONE}:") },
+        RoadItem("P5-10", "Something to read", "Letters, stories, news and jokes, from easy to hard", "newspaper", Reads.PAGE, "/reads", 5) { of("${Reads.PAGE}:") },
         RoadItem("P5-11", "Join a group", "Find people who do what you like, and become one of them", "people", Groups.PAGE, "/groups", 0),
 
         // ---- Level 6
@@ -176,7 +178,7 @@ object Road {
         "P2-04" to "opens each session with a guide", "P2-13" to "the guide's own page",
         "P3-11" to "how the next recording is chosen", "P3-14" to "the shows of P5-01 so far",
         "P4-07" to "the films of P3-04",
-        "P5-02" to "how each recording is worked through", "P5-10" to "the dictionary so far",
+        "P5-02" to "how each recording is worked through",
         "P6-01" to "a part of P6-02", "P6-03" to "a part of P6-02", "P6-04" to "the check for newcomers so far",
     )
 

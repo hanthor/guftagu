@@ -139,6 +139,7 @@ internal fun question(t: LifeTalk) = Asking.OPENERS.find { it.first == t.ask }?.
                 t.recordings.mapNotNull { lib.story(it)?.toClip() }.forEach { c -> Panel { Text(c.title, style = MaterialTheme.typography.titleMedium); PlayBar(env, c) } }
                 if (t.leftToAsk.isNotEmpty()) { Text(tr("Still to ask about: %d", t.leftToAsk.size), style = MaterialTheme.typography.titleMedium); t.leftToAsk.filter { it.note.isNotBlank() }.forEach { Written(it.note) } }
                 AskMoreEntry(env, open)
+                lib.story(t.story)?.let { st -> Entry("May you pass this on?", null, tr("Tell it to many people"), false) { open("${PassOn.PAGE}:${PassOn.key(st.id)}") } }
             }
         }
         note?.let { Quiet(it) }

@@ -18,7 +18,7 @@ const FEEDBACK_KINDS = new Set([
 const FEEDBACK_APPS = new Set(['en', 'hi', 'ur'])
 const FEEDBACK_SURFACES = new Set(['android', 'ios', 'web'])
 const PRIVATE_SEGS = new Set([
-  'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'smalltalk', 'meeting', 'met', 'week', 'room', 'groups', 'tell', 'told', 'life', 'ask', 'asking', 'lifetalk', 'discuss', 'lookback', 'minutes', 'discussed',
+  'videos', 'video', 'nurturer', 'pair', 'paired', 'studio', 'sketches', 'smalltalk', 'meeting', 'met', 'week', 'room', 'passon', 'groups', 'tell', 'told', 'life', 'ask', 'asking', 'lifetalk', 'discuss', 'lookback', 'minutes', 'discussed',
 ])
 
 export const FEEDBACK_TAGS = [
@@ -67,6 +67,8 @@ export function targetForPath(pathname, search = '') {
     if (q) return q.toLowerCase().includes('private_') ? null : { kind: 'round', target: q.slice(0, MAX_TARGET) }
     return { kind: 'page', target: 'speaking' }
   }
+  // Which text it is about, so that a slip in it can be found.
+  if (head === 'reads') { const n = new URLSearchParams(search || '').get('n'); return { kind: 'page', target: (n ? `reads:${n}` : 'reads').slice(0, MAX_TARGET) } }
   return { kind: 'page', target: head.slice(0, 40) }
 }
 
