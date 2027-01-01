@@ -91,6 +91,10 @@ The rules are in [`LookBack.kt`](../core/src/commonMain/kotlin/app/guftagu/LookB
 
 **A story drawn on the guide's own phone** comes to the learner's phone with its drawing, and waits there to be told back in the same way. What the learner drew about their own life is never on this page.
 
+## The same story, told to a friend
+
+Once the learner knows one of their guide's stories well, the guide is asked to tell it again to somebody who speaks the language, with the learner out of the room. It comes out faster and looser, and knowing the story carries the learner through it. The page keeps both recordings side by side, with questions to ask about what changed. The guide can record it on the learner's phone, or on their own in guide mode and send it, and then it finds its place beside the first by itself. A recording that came some other way can be chosen by hand. Only the second recording knows what it belongs to (`PrivateStory.friend`), so deleting the first leaves it as a recording like any other.
+
 ## Two sides to each step
 
 - **Guide:** what to say and do, in Hindi or Urdu, written and read aloud. No English is needed.

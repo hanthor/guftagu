@@ -159,9 +159,10 @@ Explanations are harder than stories, unless the subject is yours.
 ### P3-15 · The same story told to a friend
 A guide tells an old story again, this time to another speaker. It's faster and looser, and the learner already knows it.
 - Must: a guide is asked to do so, and both recordings are kept side by side.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P2-02, P3-01
+- Have: core/src/commonMain/kotlin/app/guftagu/ToFriend.kt#object ToFriend, ui/src/commonMain/kotlin/app/guftagu/ToFriendScreen.kt#fun BothScreen, ui/src/commonMain/kotlin/app/guftagu/NurturerScreen.kt#TO_FRIEND, core/src/commonTest/kotlin/app/guftagu/ToFriendTest.kt#theSecondTellingStaysBesideTheFirst, ui/src/jvmTest/kotlin/app/guftagu/ToFriendScreensTest.kt#theGuideIsAskedAndBothAreKeptSideBySide, web/src/friend.js, web/test/friend.test.mjs, docs/practise-with-someone.md#told to a friend
 - Source: Phase 3 guide, 3C, stories told between speakers
 
 ### P3-16 · Talking more

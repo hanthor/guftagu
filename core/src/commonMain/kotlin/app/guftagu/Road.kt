@@ -136,6 +136,7 @@ object Road {
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
+        RoadItem("P3-15", ToFriend.TITLE, ToFriend.SUB, "friends", ToFriend.PAGE, "/friend", 1, helper = true) { of("${ToFriend.PAGE}:") },
         RoadItem("P3-16", "Tell it to your guide", "Your stories, your weekend, a long story in parts", "stories", Tales.PAGE, "/tales", 2, helper = true, speaks = true) { store.tales.values.count { t -> !t.kind.stretch && t.kind != TaleKind.TURNS && t.parts.any { it.told } } },
         RoadItem("P3-17", "Learn to read", "A few letters at a time", "poetry", "part:reading", "/reading", 5, free = true) { Script.entries.sumOf { of("${it.id}:") } },
 

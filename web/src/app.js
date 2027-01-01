@@ -84,7 +84,7 @@ function feedbackModal(target, onSent) {
 // ---- The four tabs. Every list has its home in one of them, which its Back button leads to.
 const TABS = [['/', k('Today'), 'today'], ['/library', k('Library'), 'library'], ['/practise', k('Practise'), 'mic'], ['/you', k('You'), 'person']]
 const HOMES = [['/library/videos', /^\/(watching|silent|videos)/], ['/library', /^\/(all|theme|stories|books|strips|phrases|look|shows|shelf|listen)/],
-  ['/recordings', /^\/(sketches|theirs|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|room|passon|groups|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap|lookback|minutes|remember|photos|remembered)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
+  ['/recordings', /^\/(sketches|theirs|studio|told|pair|discuss|discussed)$/], ['/practise/speaking', /^\/(speaking|say|interviews|sprints|tell|topics|life|asking|meeting|met|week|room|passon|groups|askmore|sentences|sayings|routines|calls|acts|forms|ways)(\/|$)/], ['/practise/ear', /^\/(phonemes|si|snags|point|pointed|refresh|yesno|market|questions|youask|unseen|do|put|way)$|^\/when(\/|$)/], ['/practise/together', /^\/(sessions|session)(\/|$)|^\/(together|alone|smalltalk|partner|roles|bingo|acting|race|friend|tales|swaps|cinema|events|known|lists|pictures|newwords|past|recap|lookback|minutes|remember|photos|remembered)$/], ['/practise', /^\/(talks|words|recall|reading)/]]
 const homeOf = p => HOMES.find(([, at]) => at.test(p))?.[0] ?? '/'
 /** The tab a page belongs to, or null where the tabs would be in the way of what's being done. */
 const tabOf = p => TABS.some(([to]) => to === p) ? p : p.startsWith('/library/') ? '/library' : p.startsWith('/practise/') ? '/practise' : null
@@ -285,6 +285,7 @@ const PARTS = {
     ['/lists', k('Lists to draw on'), k('Events, days, places, things and situations for the two of you')], ['/events', k('How a day goes'), k('Buying bread, catching a bus: told step by step by someone who does it')],
     ['/remember', k('Remember when we…'), k('Do something together, and next time tell each other what happened')],
     ['/known', k('Places and things we both know'), k('Your street, the market, a lock and key: talked through by someone who knows them')],
+    ['/friend', k('The same story, told to a friend'), k("Hear your guide tell a story you know the way they'd tell it to anyone")],
     ['/partner', k('Half the facts each'), k('Each person sees half the facts on their own screen')],
     ['/theirs', k("Your guide's story, in drawings"), k('They draw and tell it. Then you tell it back.')],
     ['/roles', k('Role-plays for two'), k('Two people, two secret cards, and your own words')], ['/swaps', k('Be me for a while'), k('Hear what you could say, then say it yourself')],
@@ -310,8 +311,8 @@ async function recordings() {
   try {
     const [studio, sketches] = await Promise.all([import(A.studio), import(A.sketches)]), [stories, drawn] = await Promise.all([studio.listStories(), sketches.listSketches()])
     if (mine !== here()) return
-    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
-    const saved = [...stories.filter(s => !s.about).map(s => [s.talk ? `/discussed?n=${s.id}` : '/studio', s]), ...drawn.map(s => [s.sketch?.byGuide ? `/theirs?n=${s.id}` : '/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
+    web.mine.holds(stories.map(({ id, title, speaker, seconds, createdAt, apart, talk, friend }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk, friend }))); if (web.mine.asks().length) box.before(card('/askmore', k('What to ask more about'), k('Your plan for the weeks ahead, from what people told you'), 'friends'))
+    const saved = [...stories.filter(s => !s.about).map(s => [s.friend && stories.some(f => f.id === s.friend) ? `/friend?n=${s.friend}` : s.talk ? `/discussed?n=${s.id}` : '/studio', s]), ...drawn.map(s => [s.sketch?.byGuide ? `/theirs?n=${s.id}` : '/sketches', s])].sort((a, b) => b[1].createdAt - a[1].createdAt)
     if (saved.length) box.replaceChildren(h('h2', {}, tr('Saved on this device only')), h('ul', { class: 'list' }, saved.map(([to, s]) => h('li', {}, h('a', { class: 'card', href: to }, h('b', { dir: 'auto' }, s.title), s.speaker && h('span', { class: 'quiet', dir: 'auto' }, s.speaker))))))
   } catch { /* A browser that keeps nothing has nothing to list. */ }
 }
@@ -961,7 +962,7 @@ function meetingCard() {
 function passCard() {
   const box = h('section', { class: 'panel soft hide' })
   const draw = t => { if (!t) return; box.append(h('h3', {}, tr('Tell this to someone new')), h('p', { dir: 'auto' }, t.name), h('p', { class: 'quiet' }, t.sub), h('div', { class: 'row' }, link(tr('Open it'), '/passon?n=' + t.key, 'tonal'), button(tr('Not now'), () => { web.mine.passLater(); box.remove() }, 'plain'))); box.classList.remove('hide') }
-  if (web.mine.passTime()) import(A.studio).then(s => s.listStories()).catch(() => []).then(rows => { web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); draw(web.mine.passToday()) })
+  if (web.mine.passTime()) import(A.studio).then(s => s.listStories()).catch(() => []).then(rows => { web.mine.holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk, friend }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk, friend }))); draw(web.mine.passToday()) })
   return box
 }
 /** Who somebody is, and what to ask them next time. [id] is somebody noted before, or 0. */
@@ -2321,7 +2322,7 @@ function route() {
   else if (p === '/videos') return videos()
   else if (p === '/speaking') return speaking()
   else if (p === '/say') return sayAlone()
-  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/room', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/theirs', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting', '/lookback', '/minutes', '/remember', '/photos', '/remembered', '/passon'].includes(p)) return mine(p.slice(1))
+  else if (['/alone', '/tell', '/told', '/topics', '/life', '/asking', '/week', '/room', '/groups', '/askmore', '/sentences', '/discuss', '/discussed', '/theirs', '/friend', '/tales', '/stretch', '/swaps', '/events', '/known', '/lists', '/pictures', '/newwords', '/past', '/recap', '/phrases', '/look', '/sayings', '/routines', '/calls', '/acts', '/forms', '/shows', '/cinema', '/ways', '/reads', '/shelf', '/listen', '/check', '/placement', '/refresh', '/race', '/snags', '/market', '/path', '/questions', '/youask', '/unseen', '/acting', '/lookback', '/minutes', '/remember', '/photos', '/remembered', '/passon'].includes(p)) return mine(p.slice(1))
   else if (p === '/together') return sitting(tr('Practise with someone'), '/', together)
   else if (p === '/smalltalk') return sitting(tr("What you've learned about people"), '/together', smallNotes)
   else if (p === '/meeting') return openMeeting()

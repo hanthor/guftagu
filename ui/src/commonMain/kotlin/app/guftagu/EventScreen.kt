@@ -215,8 +215,8 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
     }
 }
 
-/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. [more] is shown below that, while recording too. With [photos] of it, they go from one to the next instead, and the recording knows when. */
-@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, more: @Composable () -> Unit = {}, photos: List<String> = emptyList(), keep: (PrivateStory) -> Unit) {
+/** A helper tells something from beginning to end, and it is kept as [title] on this phone. [ask] is what to say to them, [cues] are the steps they go through, if any. [without] is for a phone that can't record. [more] is shown below that, while recording too. With [photos] of it, they go from one to the next instead, and the recording knows when. [mark] puts anything else on it before it is kept. */
+@Composable internal fun RecordHelper(env: Env, page: String, title: String, ask: Line, how: String, cues: List<String>, without: () -> Unit, more: @Composable () -> Unit = {}, photos: List<String> = emptyList(), mark: (PrivateStory) -> PrivateStory = { it }, keep: (PrivateStory) -> Unit) {
     val lib = env.privateLibrary
     val recorder = env.storyRecorder
     var staged by remember { mutableStateOf<AudioImport?>(null) }
@@ -239,7 +239,7 @@ private fun hex() = List(6) { "0123456789abcdef"[Random.nextInt(16)] }.joinToStr
                 Primary("Stop recording", Icons.Filled.Stop) { recorder.stop { r -> r.onSuccess { staged = it; problem = null }.onFailure { problem = "Nothing was recorded. Try again, and check that no other app is using the microphone." } } }
             }
             else -> {
-                if (a != null) Primary("Keep this recording") { keep(lib.saveStory(story(a))) }
+                if (a != null) Primary("Keep this recording") { keep(lib.saveStory(mark(story(a)))) }
                 val again = { env.withMic { env.clips.stop(); env.speaker.stop(); starts.clear(); staged = null; problem = null; recorder.start { problem = "Nothing was recorded. Try again, and check that no other app is using the microphone." } } }
                 if (a == null) Primary("Start recording", Icons.Filled.FiberManualRecord, onClick = again)
                 else OutlinedButton(again, Modifier.fillMaxWidth().heightIn(min = 50.dp)) { Text(tr("Record again")) }

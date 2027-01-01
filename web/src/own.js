@@ -176,7 +176,7 @@ export default function pages(kit) {
 
   // ---- Asking somebody about their life.
   /** Has the core know which of other people's recordings are here. */
-  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk }))); return new Map(rows.map(r => [r.id, r])) }
+  async function hold() { let rows = []; try { rows = await (await kit.studio()).listStories() } catch { /* A browser that keeps nothing has none. */ } own().holds(rows.map(({ id, title, speaker, seconds, createdAt, apart, talk, friend }) => ({ id, title, speaker, seconds, createdAt, apart: !!apart, talk, friend }))); return new Map(rows.map(r => [r.id, r])) }
   async function asking() {
     const q = at(), mine = location.href; if (q.get('story')) return story(+q.get('story'))
     if (q.get('q')) return ask(q.get('q'), +q.get('n') || 0)
@@ -359,6 +359,6 @@ export default function pages(kit) {
       button(c.kept ? tr('Remove') : tr('Let it go'), () => { web.weekDrop(id); go('/week') }, 'plain'))
   }
 
-  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, FAILED, NOTHING, FULL })
+  const sitting = helper(kit, { own, at, play, entry, list, surely, written, chips, hold, PRIVATE, talking, talkAbout, pass, FAILED, NOTHING, FULL })
   return { tell, told, topics, life, asking, askmore, week, room, alone, ...questioning(kit), ...charades(kit, { entry, list }), ...grouping(kit, { at, entry, list, typed, surely, ALONE }), ...returning(kit), ...lookingBack(kit, { own, play, entry, list, talking, FAILED, NOTHING, FULL }), ...discussing(kit, { own, at, play, entry, list, surely, hold, says, talking, hearing, spots, talkAbout, FAILED, NOTHING, FULL }), ...beside(kit, { own, at, play, entry, list, written, texts, talking, FAILED, NOTHING, FULL }), ...passing(kit, { own, at, entry, list, hold }), ...more(kit, { at, entry, list }), ...listening(kit), ...market(kit, { at, entry, list }), ...sitting, ...guideStories(kit, { own, at, play, entry, list, surely, says }), ...heardFirst(kit, { own, at, hold, retell: sitting.retell }) }
 }

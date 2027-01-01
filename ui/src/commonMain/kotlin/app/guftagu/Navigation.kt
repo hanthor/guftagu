@@ -189,6 +189,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Retellings.TELL -> Retellings.prompt(arg).let { p -> TellScreen(env, remember { Retellings.last(env.store.told.values, arg) }, go, p) }
                     GuideStories.PAGE -> if (arg.isEmpty()) GuideStoriesScreen(env, go) else GuideStoryScreen(env, arg, go)
                     GuideStories.TELL -> TellScreen(env, remember { GuideStories.last(env.store.told.values, arg) }, go, GuideStories.prompt(arg))
+                    ToFriend.PAGE -> arg.split(':').let { a -> if (arg.isEmpty()) ToFriendScreen(env, go) else if (a.size == 1) BothScreen(env, a[0], go) else ToFriendRecord(env, a[0], a[1] == ToFriend.AWAY) }
                     "sketch" -> SketchScreen(env, arg, go)
                     "roles" -> RolePlaysScreen(env, go)
                     Bingo.KEY -> BingoScreen(env)

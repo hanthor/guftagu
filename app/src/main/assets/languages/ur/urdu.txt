@@ -5414,3 +5414,27 @@ The drawing goes with it. What you told yourself stays. | تصویر بھی سا
 It happened to your guide, so say “they”, not “I”. | یہ رہنما کے ساتھ ہوا تھا، اس لیے «میں» نہیں، «وہ» کہیے۔ | यह रहनुमा के साथ हुआ था, इसलिए “मैं” नहीं, “वे” कहिए।
 Help with the drawing, and ask about what you see. These questions can get a story going. | تصویر بنانے میں مدد کیجیے، اور جو نظر آئے اس کے بارے میں پوچھیے۔ ان سوالوں سے کہانی شروع ہو سکتی ہے۔ | तस्वीर बनाने में मदद कीजिए, और जो दिखे उसके बारे में पूछिए। इन सवालों से कहानी शुरू हो सकती है।
 Give it a title and record the story first. | پہلے عنوان لکھیے اور کہانی ریکارڈ کیجیے۔ | पहले शीर्षक लिखिए और कहानी रिकॉर्ड कीजिए।
+The same story, told to a friend | وہی کہانی، کسی دوست کو | वही कहानी, किसी दोस्त को
+Hear your guide tell a story you know the way they'd tell it to anyone | جو کہانی آپ جانتے ہیں، وہ رہنما سے ویسے سنیے جیسے وہ کسی کو بھی سناتے ہیں | जो कहानी आप जानते हैं, वह रहनुमा से वैसे सुनिए जैसे वे किसी को भी सुनाते हैं
+Ready to hear both ways: %s | دونوں طرح سے سننے کو تیار: %s | दोनों तरह से सुनने को तैयार: %s
+When your guide tells you a story, they go slowly and pick easy words. To a friend they tell it fast and leave things out. You know the story already, so you can keep up. | جب رہنما آپ کو کہانی سناتے ہیں تو آہستہ بولتے ہیں اور آسان لفظ چنتے ہیں۔ دوست کو وہ تیز سناتے ہیں اور کچھ باتیں چھوڑ دیتے ہیں۔ آپ کہانی پہلے سے جانتے ہیں، اس لیے ساتھ چل سکتے ہیں۔ | जब रहनुमा आपको कहानी सुनाते हैं तो धीरे बोलते हैं और आसान लफ़्ज़ चुनते हैं। दोस्त को वे तेज़ सुनाते हैं और कुछ बातें छोड़ देते हैं। आप कहानी पहले से जानते हैं, इसलिए साथ चल सकते हैं।
+Here both ways | دونوں طرح سے موجود | दोनों तरह से मौजूद
+Pick an old story | کوئی پرانی کہانی چنیے | कोई पुरानी कहानी चुनिए
+First you need a story from your guide. Once you know one well, come back here. | پہلے رہنما کی سنائی ہوئی کوئی کہانی چاہیے۔ جب آپ اسے اچھی طرح جان لیں تو یہاں لوٹ آئیے۔ | पहले रहनुमा की सुनाई हुई कोई कहानी चाहिए। जब आप उसे अच्छी तरह जान लें तो यहाँ लौट आइए।
+I can follow it now | اب یہ سمجھ آ جاتی ہے | अब यह समझ आ जाती है
+Listen right through to the second one, even where it gets too fast. Then play both with your guide, and ask. After that, listen again on your own for a few days. | دوسری والی پوری سنیے، چاہے کہیں بہت تیز لگے۔ پھر رہنما کے ساتھ دونوں سنیے اور پوچھیے۔ اس کے بعد کچھ دن خود سنتے رہیے۔ | दूसरी वाली पूरी सुनिए, चाहे कहीं बहुत तेज़ लगे। फिर रहनुमा के साथ दोनों सुनिए और पूछिए। इसके बाद कुछ दिन ख़ुद सुनते रहिए।
+Open this recording | یہ ریکارڈنگ کھولیے | यह रिकॉर्डिंग खोलिए
+Told to you | آپ کو سنائی ہوئی | आपको सुनाई हुई
+Told to a friend | دوست کو سنائی ہوئی | दोस्त को सुनाई हुई
+These two aren't the same story | یہ دونوں ایک ہی کہانی نہیں | ये दोनों एक ही कहानी नहीं
+Delete the telling to a friend | دوست کو سنائی ہوئی ریکارڈنگ مٹائیے | दोस्त को सुनाई हुई रिकॉर्डिंग मिटाइए
+Record it on this phone | اس فون پر ریکارڈ کیجیے | इस फ़ोन पर रिकॉर्ड कीजिए
+Lend them this phone for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ فون دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह फ़ोन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
+If they're far away, they can record it on their own phone and send it to you. | اگر وہ دور ہیں تو اپنے فون پر ریکارڈ کر کے آپ کو بھیج سکتے ہیں۔ | अगर वे दूर हैं तो अपने फ़ोन पर रिकॉर्ड करके आपको भेज सकते हैं।
+It's on this phone already | یہ اس فون پر پہلے سے ہے | यह इस फ़ोन पर पहले से है
+Hear the first one again if you like. Then tell it from memory, without stopping. | چاہیں تو پہلی والی پھر سے سن لیجیے۔ پھر بغیر رکے، یاد سے سنائیے۔ | चाहें तो पहली वाली फिर से सुन लीजिए। फिर बिना रुके, याद से सुनाइए।
+The first telling | پہلی بار سنائی ہوئی | पहली बार सुनाई हुई
+It's in this browser already | یہ اس براؤزر میں پہلے سے ہے | यह इस ब्राउज़र में पहले से है
+Record it here | یہیں ریکارڈ کیجیے | यहीं रिकॉर्ड कीजिए
+Lend them this screen for it. It's best if you aren't there, or they'll go slowly for you again. | اس کے لیے انہیں یہ سکرین دے دیجیے۔ اچھا ہو کہ آپ وہاں نہ ہوں، ورنہ وہ پھر آپ کے لیے آہستہ سنائیں گے۔ | इसके लिए उन्हें यह स्क्रीन दे दीजिए। अच्छा हो कि आप वहाँ न हों, वरना वे फिर आपके लिए धीरे सुनाएँगे।
+If they send you a recording some other way, bring it in under “Recordings and stories” and then choose it here. | اگر وہ کسی اور طرح ریکارڈنگ بھیجیں تو اسے «ریکارڈنگ اور کہانیاں» میں لائیے، پھر یہاں چنیے۔ | अगर वे किसी और तरह रिकॉर्डिंग भेजें तो उसे “रिकॉर्डिंग और कहानियाँ” में लाइए, फिर यहाँ चुनिए।
