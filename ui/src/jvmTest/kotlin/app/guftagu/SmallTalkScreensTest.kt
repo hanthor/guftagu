@@ -27,7 +27,7 @@ class SmallTalkScreensTest {
     private val fonts = Fonts(FontFamily(Font(app.resolve("res/font/noto_nastaliq.ttf"))), FontFamily(Font(app.resolve("res/font/mukta.ttf"))))
     private val packs = Packs(java.nio.file.Files.createTempDirectory("packs").toFile().toOkioPath()) { throw okio.IOException("offline") }
     private var today = 100L
-    private val store = Store(null, { today }) {}.apply { update { it.copy(welcomed = true, level = 2, teacher = false) } }
+    private val store = Store(null, { today }) {}.apply { update { it.copy(welcomed = true, phase = 2, teacher = false) } }
     private var saved = ""
     private val notes = SmallNotes { saved = it }
     private var asked by mutableStateOf<String?>(null)
@@ -74,6 +74,21 @@ class SmallTalkScreensTest {
 
     @Test fun someoneWhoKnowsNothingYetBeginsWithWords() { mount(); go(TOGETHER); tap("Nothing yet"); tap("Start"); assertFalse(shows("गपशप")); assertTrue(shows("दो-तीन बार कहिए")) }
 
+    /** P3-18: a few minutes of chat, and then something to do. Nothing is cut off, and they may chat on. */
+    @Test fun laterOnSomethingToDoComesAfterTheChat() {
+        store.update { it.copy(phase = 3) }; store.list(Lists.idea(ListKind.THINGS, "my kettle", 1, emptyList())!!); ui.mainClock.autoAdvance = false; mount(); fun on(ms: Long = 1000) { ui.mainClock.advanceTimeBy(ms); ui.waitForIdle() }
+        fun press(text: String) { tap(text); on() }
+        go(TOGETHER); on(); press("Start"); press("Next"); assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?")); on(60_000); assertFalse(shows("That's five minutes of chat")); on(AfterChat.CHAT * 1000L); assertTrue(shows("That's five minutes of chat")); shot("long"); assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?"), "they can go on all the same")
+        press("Next"); assertTrue(shows("What shall we do now?")); assertTrue(shows("अब नीचे से कोई एक काम मिलकर चुनिए")); assertTrue(shows("my kettle")); assertTrue(shows("Point, do and name")); shot("after"); press("Other ideas"); assertFalse(shows("my kettle")); shot("others")
+        press("Chat a bit longer"); assertTrue(shows("आपका पसंदीदा रंग कौन सा है?"), "a new question"); assertFalse(shows("That's five minutes of chat")); press("Next")
+        press("Open it"); assertTrue(shows("Say what it's for"), "the first step of what is on the list"); assertEquals(setOf(100L), store.looks.keys, "they sat down together")
+        ui.onNodeWithContentDescription("Back").performSemanticsAction(SemanticsActions.OnClick); on(); assertTrue(shows("What else shall we do?")); assertTrue(shows("Look back together")); shot("back"); press("Point, do and name"); assertTrue(shows("क्या वे समझ गए?"))
+    }
+    @Test fun whatTheyChoseAtTheStartLeads() {
+        store.update { it.copy(phase = 5) }; ui.mainClock.autoAdvance = false; size = 1280 to 800; mount(); fun press(text: String) { tap(text); ui.mainClock.advanceTimeBy(1000); ui.waitForIdle() }
+        go(TOGETHER); ui.mainClock.advanceTimeBy(1000); ui.waitForIdle(); press("Everyday situations"); press("Start"); press("Next"); press("Next"); shot("after-tablet"); press("Open it"); assertFalse(shows("What shall we do now?")); assertFalse(shows("गपशप"))
+    }
+
     /** On two phones the helper reads the question on theirs, and never what the learner notes. */
     @Test fun onTwoPhonesTheHelperSeesOnlyTheQuestion() {
         val sent = mutableListOf<PairProtocol.ControlFrame>()
@@ -88,5 +103,18 @@ class SmallTalkScreensTest {
         tap("Next"); assertEquals("only green tea", notes.all.single().note); assertFalse(sent.any { "green" in PairProtocol.encodeFrame(it).toString() })
         role = "nurturer"; ui.waitForIdle(); assertTrue(shows("आपको चाय ज़्यादा पसंद है या कॉफ़ी?")); assertFalse(shows("green"))
         arrive(); ui.waitForIdle(); assertFalse(shows("गपशप")); assertTrue(shows("दरवाज़े पर मेहमान आया है।"))
+    }
+
+    /** And on two phones the guide's waits while the pair chooses. */
+    @Test fun onTwoPhonesTheGuidesPhoneWaits() {
+        val sent = mutableListOf<PairProtocol.ControlFrame>(); ui.mainClock.autoAdvance = false; store.update { it.copy(phase = 4) }
+        val line = object : PeerTransport by NoPeerTransport { override val state = PeerConnectionState.CONNECTED; override fun sendControl(frame: PairProtocol.ControlFrame, onResult: (Boolean, String?) -> Unit) { sent += frame } }
+        val learner = env(transport = line); val guide = env(notes = SmallNotes(), store = Store(null, { 100L }) {}); val start = PairProtocol.ControlFrame.SessionStart("s1", "learner", "strip", "guest"); learner.startPairedSession(start, "learner"); guide.startPairedSession(start, "nurturer")
+        var role by mutableStateOf("learner"); val opened = mutableListOf<String>()
+        ui.setContent { CompositionLocalProvider(LocalTongue provides Tongue(language.words, false, false, true)) { GuftaguTheme(fonts, false) { key(role) { PairedTogetherScreen(if (role == "learner") learner else guide, role) { opened += it } } } } }
+        fun on() { ui.mainClock.advanceTimeBy(1000); ui.waitForIdle(); sent.forEach { f -> guide.liveSession = PairedSession.apply(guide.liveSession!!, f) }; sent.clear() }
+        on(); tap("Next"); on(); tap("Next"); on(); assertTrue(shows("What shall we do now?")); assertEquals(AfterChat.ASK, guide.liveSession!!.small?.ask); assertFalse(shows("मिलकर तय कीजिए"), "that is for the other phone")
+        tap("Other ideas"); on(); tap("Everyday situations"); on(); assertNull(guide.liveSession!!.small); assertFalse(shows("What shall we do now?")); assertTrue(opened.isEmpty())
+        guide.liveSession = PairedSession.apply(guide.liveSession!!, PairProtocol.ControlFrame.SmallAsk("s1", AfterChat.ASK)); role = "nurturer"; on(); assertTrue(shows("मिलकर तय कीजिए")); assertFalse(shows("What shall"))
     }
 }

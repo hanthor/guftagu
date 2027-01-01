@@ -128,6 +128,7 @@ import kotlin.random.Random
             clarifications = clarifications.toList(),
             sketch = existing?.sketch,
             discussion = existing?.discussion,
+            friend = existing?.friend.orEmpty(),
         )
         val saved = lib.saveStory(draft)
         if (isImport) env.pendingImport = null

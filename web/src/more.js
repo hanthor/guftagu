@@ -124,7 +124,7 @@ export default function pages(kit, { at, entry, list }) {
   // ---- Shows to hear somewhere else.
   async function shows() {
     const id = at().get('n'), mine = location.href; await kit.load.shows(); if (mine !== location.href) return
-    if (!id) return page({ title: tr('Shows and podcasts'), back: '/library' }, quiet('Listen there, come back, and talk about it here.'), list(more().shows().map(s => entry(`/shows?n=${s.id}`, s.title, s.sub, s.done))))
+    if (!id) return page({ title: tr('Shows and podcasts'), back: '/library' }, quiet('Listen there, come back, and talk about it here.'), list([entry('/news', tr('Follow a news story'), tr('The same story for several days, until its words are yours'))]), list(more().shows().map(s => entry(`/shows?n=${s.id}`, s.title, s.sub, s.done))))
     const s = more().show(id); if (!s) return lost(); const [time, to] = timed(), last = s.questions.length + 1; kit.leave(time)
     const step = n => n === 0 ? page({ title: s.title, back: '/shows', bottom: [h('a', { class: 'button main', href: s.url, target: '_blank', rel: 'noopener noreferrer' }, tr('Open it')), button(tr("I've listened. Ask me about it"), () => to(() => step(1)), 'edge')] }, h('h3', {}, s.sub), s.notes && small(s.notes),
         h('p', {}, s.single ? tr("Watch about ten minutes, from the start or wherever you left off. Notice who is speaking, what they tell you about themselves, and one word you didn't know.") : tr("Pick any episode and listen for about ten minutes. Notice who is speaking, what they want to say, and one word you didn't know.")), quiet("It opens outside Guftagu, in another tab. It isn't ours, and nobody here has checked every episode."))

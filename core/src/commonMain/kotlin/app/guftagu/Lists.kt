@@ -7,7 +7,8 @@ enum class ListKind(val wire: String, val label: String, val sub: String, val hi
     PLACES("place", "Places we both know", "A room, a street, the way from one place to another.", "A place or a way", "bazaar"),
     THINGS("thing", "Things around us", "Something you can both hold and use while you talk.", "Something in the room", "lamp"),
     /** Nobody lists the steps of these beforehand: they are acted out, and that is recorded. */
-    SITUATIONS("role", "Situations to act out", "Where you have to talk to get something done.", "A situation you often get into", "speaking", EventStep.RECORD)
+    SITUATIONS("role", "Situations to act out", "Where you have to talk to get something done.", "A situation you often get into", "speaking", EventStep.RECORD),
+    PLOTS("plot", "Plots of films and books", "A film or a book you both know: your guide tells what happens in it.", "Another film or book you both know", "poetry")
 }
 
 /** The words for one step, as they suit what the pair is going through. */
@@ -15,8 +16,19 @@ data class StepWords(val label: String, val sub: String)
 /** What the pages for the first three steps say: about putting down a cue, what the next one is called, how many there must be, how to find what is missing, a place for it, a button for a place, and how to record. */
 data class CueWords(val put: String, val next: String, val fewest: String, val gaps: String, val missing: String, val here: String, val record: String)
 
-/** Something the pair put on a list: in their own [text], or a role-play from the app, whose id is in [play]. [at] is when, and tells two of them apart. */
+/** Something the pair put on a list: in their own [text], or a role-play or a [KnownPlots] title from the app, whose id is in [play]. [at] is when, and tells two of them apart. */
 data class Idea(val id: String, val kind: ListKind, val text: String, val play: String, val at: Long)
+
+/** Titles of films and books whose plot a guide can tell, from core/src/texts/known_plots.txt. Only the titles are ours: what happens is for the guide to say. */
+object KnownPlots {
+    const val TEXTS = "known_plots.txt"
+    /** What the parts of the file are called on the page. */
+    val GROUPS = listOf("here" to "Films in Hindi and Urdu", "world" to "Films from elsewhere", "book" to "Books and stories")
+    private val file by lazy { HeldTexts(TEXTS) }
+    fun of(group: String): List<Pair<String, Line>> = file.of(group).map { it[0] to it.line(1) }
+    /** The title with [id], or null if it's gone, or if the web version hasn't fetched the file yet. */
+    fun find(id: String): Line? = if (holdsText(TEXTS)) GROUPS.firstNotNullOfOrNull { (g, _) -> of(g).find { it.first == id } }?.second else null
+}
 
 /** One line of a list: how far the pair has got with it. [next] is the step to do now, or null when there is none left. */
 data class OnList(val guide: InterviewGuide, val kind: ListKind, val at: Long, val lived: Boolean, val recorded: Boolean, val cleared: Boolean, val told: Boolean, val next: EventStep?) {
@@ -35,6 +47,7 @@ object Lists {
     const val LETTERS = 60
     private const val OWN = "own-"
     private const val PLAY = "play-"
+    private const val PLOT = "plot-"
     private const val OUTING = "shared_outing"
 
     fun own(id: String) = id.startsWith(OWN)
@@ -48,10 +61,20 @@ object Lists {
         return Idea(OWN + generateSequence(at) { it + 1 }.first { n -> all.none { it.id == OWN + n } }, kind, t, "", at)
     }
     fun idea(play: RolePlay, at: Long) = Idea(PLAY + play.id, ListKind.SITUATIONS, "", play.id, at)
+    /** A film or a book from [KnownPlots]. */
+    fun plot(id: String, at: Long) = Idea(PLOT + id, ListKind.PLOTS, "", id, at)
+    /** What the app can put on the list of [kind] with one tap, under what heading, without what is there already. */
+    fun offers(kind: ListKind, content: Content, all: Collection<Idea>): List<Pair<String, List<Pair<Idea, Line>>>> = when (kind) {
+        ListKind.SITUATIONS -> listOf("Tap one to put it on the list" to content.rolePlays.map { idea(it, 0) to it.title })
+        ListKind.PLOTS -> KnownPlots.GROUPS.map { (g, label) -> label to KnownPlots.of(g).map { (id, title) -> plot(id, 0) to title } }
+        else -> emptyList()
+    }.map { (label, l) -> label to l.filter { (i, _) -> all.none { it.id == i.id } } }.filter { it.second.isNotEmpty() }
+    /** The role-play to act out with its cards first, if that is what [idea] is. */
+    fun cards(idea: Idea?) = idea?.takeIf { it.kind == ListKind.SITUATIONS }?.play.orEmpty()
 
     /** The guide to the steps of [idea], or null if its role-play is gone. */
     fun guide(idea: Idea, content: Content): InterviewGuide? {
-        val line = if (idea.play.isEmpty()) idea.text.let { t -> (if (idea.kind == ListKind.DAYS) Shared.idea(t) else null) ?: Line(t, t, t, t) } else content.rolePlays.find { it.id == idea.play }?.title ?: return null
+        val line = if (idea.play.isEmpty()) idea.text.let { t -> (if (idea.kind == ListKind.DAYS) Shared.idea(t) else null) ?: Line(t, t, t, t) } else (if (idea.kind == ListKind.PLOTS) KnownPlots.find(idea.play) else content.rolePlays.find { it.id == idea.play }?.title) ?: return null
         // The app's own questions about a shared day come after those that suit any.
         val more = if (idea.kind == ListKind.DAYS) content.interviews.filter { it.id == OUTING }.flatMap { it.questions + it.probes } else emptyList()
         return InterviewGuide(idea.id, InterviewKind.ROUTINE, 3, line.en, line, QUESTIONS.getValue(idea.kind) + more, emptyList(), list = idea.kind)
@@ -89,6 +112,7 @@ object Lists {
         ListKind.THINGS -> Line("اس سے لوگ کیا کیا کرتے ہیں؟ پہلے بس موٹی موٹی باتیں بتائیے۔", "इससे लोग क्या-क्या करते हैं? पहले बस मोटी-मोटी बातें बताइए।", "isse log kya-kya karte hain? pehle bas moti-moti baatein bataaiye.", "what do people do with it? First just the main things.")
         ListKind.DAYS -> Line("اس دن کیا کیا ہوا تھا؟ پہلے بس موٹی موٹی باتیں بتائیے۔", "उस दिन क्या-क्या हुआ था? पहले बस मोटी-मोटी बातें बताइए।", "us din kya-kya hua tha? pehle bas moti-moti baatein bataaiye.", "what happened that day? First just the main things.")
         ListKind.PLACES -> Line("وہاں کیا کیا ہے؟ پہلے بس بڑی بڑی چیزیں بتائیے۔", "वहाँ क्या-क्या है? पहले बस बड़ी-बड़ी चीज़ें बताइए।", "wahaan kya-kya hai? pehle bas badi-badi cheezein bataaiye.", "what is there? First just the big things.")
+        ListKind.PLOTS -> Line("اس میں کیا ہوتا ہے؟ پہلے بس موٹی موٹی باتیں بتائیے۔", "इसमें क्या होता है? पहले बस मोटी-मोटी बातें बताइए।", "ismein kya hota hai? pehle bas moti-moti baatein bataaiye.", "what happens in it? First just the main things.")
     }
     fun prompt(kind: ListKind) = when (kind) {
         ListKind.EVENTS -> Line("یہ کیسے ہوتا ہے؟ اب آپ شروع سے بتائیے۔", "यह कैसे होता है? अब आप शुरू से बताइए।", "yeh kaise hota hai? ab aap shuru se bataaiye.", "how does it go? Now you tell it, from the beginning.")
@@ -96,12 +120,14 @@ object Lists {
         ListKind.DAYS -> Line("اس دن کیا کیا ہوا تھا؟ اب آپ شروع سے سنائیے۔", "उस दिन क्या-क्या हुआ था? अब आप शुरू से सुनाइए।", "us din kya-kya hua tha? ab aap shuru se sunaaiye.", "what happened that day? Now you tell it, from the beginning.")
         ListKind.PLACES -> Line("وہاں کیا کیا ہے؟ اب آپ بتائیے، جیسے ہم وہاں چل رہے ہوں۔", "वहाँ क्या-क्या है? अब आप बताइए, जैसे हम वहाँ चल रहे हों।", "wahaan kya-kya hai? ab aap bataaiye, jaise hum wahaan chal rahe hon.", "what is there? Now you tell it, as if we were walking there.")
         ListKind.SITUATIONS -> Line("کون کیا چاہتا تھا، اور بات کیسے بنی؟ اب آپ بتائیے۔", "कौन क्या चाहता था, और बात कैसे बनी? अब आप बताइए।", "kaun kya chaahta tha, aur baat kaise bani? ab aap bataaiye.", "who wanted what, and how was it settled? Now you tell it.")
+        ListKind.PLOTS -> Line("اس میں کیا ہوتا ہے؟ اب آپ شروع سے آخر تک سنائیے۔", "इसमें क्या होता है? अब आप शुरू से आख़िर तक सुनाइए।", "ismein kya hota hai? ab aap shuru se aakhir tak sunaaiye.", "what happens in it? Now you tell it, from beginning to end.")
     }
     /** What the helper is asked before the recording. */
     fun whole(kind: ListKind) = when (kind) {
         ListKind.PLACES -> Line("اب شروع سے آخر تک لے چلیے، جیسے ہم دونوں وہاں چل رہے ہوں۔", "अब शुरू से आख़िर तक ले चलिए, जैसे हम दोनों वहाँ चल रहे हों।", "ab shuru se aakhir tak le chaliye, jaise hum donon wahaan chal rahe hon.", "Now take me through it from beginning to end, as if we were both walking there.")
         ListKind.THINGS -> Line("اب اسے ہاتھ میں لے کر سب کچھ بتائیے، اور ساتھ ساتھ کر کے دکھائیے۔", "अब इसे हाथ में लेकर सब कुछ बताइए, और साथ-साथ करके दिखाइए।", "ab ise haath mein lekar sab kuchh bataaiye, aur saath-saath karke dikhaaiye.", "Now take it in your hands and tell me everything, and show me as you go.")
         ListKind.SITUATIONS -> Line("اب شروع سے آخر تک بات کیجیے، جیسے سچ مچ ہو رہی ہو۔", "अब शुरू से आख़िर तक बात कीजिए, जैसे सचमुच हो रही हो।", "ab shuru se aakhir tak baat keejiye, jaise sachmuch ho rahi ho.", "Now act it out from beginning to end, as if it were real.")
+        ListKind.PLOTS -> Line("اب پوری کہانی زبانی سنائیے، جیسے کسی دوست کو سناتے ہیں۔", "अब पूरी कहानी ज़बानी सुनाइए, जैसे किसी दोस्त को सुनाते हैं।", "ab poori kahaani zabaani sunaaiye, jaise kisi dost ko sunaate hain.", "Now tell the whole story from memory, the way you'd tell a friend.")
         ListKind.EVENTS, ListKind.DAYS -> Events.TELL_ALL
     }
     /** What a way from one place to another begins with, and what the learner is asked at the end of it. */
@@ -126,6 +152,10 @@ object Lists {
         ListKind.DAYS to EventStep.EXPAND -> StepWords(step.label, "Remember together what you've left out, until it's all there.")
         ListKind.DAYS to EventStep.RECORD -> StepWords(step.label, "Your guide tells the story of the day.")
         ListKind.SITUATIONS to EventStep.RECORD -> StepWords(step.label, "Act it out together, from beginning to end.")
+        ListKind.PLOTS to EventStep.LIST -> StepWords("What happens, in short", "Your guide tells the plot in a few plain sentences.")
+        ListKind.PLOTS to EventStep.EXPAND -> StepWords(step.label, "Remember the rest together: who wants what, what goes wrong, how it ends.")
+        ListKind.PLOTS to EventStep.RECORD -> StepWords(step.label, "Your guide tells the whole plot from memory.")
+        ListKind.PLOTS to EventStep.TELL -> StepWords(step.label, "Now you tell what happens in it.")
         else -> StepWords(step.label, if (kind != ListKind.EVENTS && step == EventStep.TELL) "Now you tell all of it." else step.sub)
     }
     fun words(kind: ListKind) = when (kind) {
@@ -135,6 +165,9 @@ object Lists {
             "Keep it in your hands. One of you does something with it, and you both talk about what happens. One small thing can fill an hour.", "Something that was missing", "Add something here",
             "Both of you talk this time, and keep using it. Ask straight away about words you don't know: the answers are worth recording too.")
         ListKind.SITUATIONS -> STEPS.copy(record = "Act it out once without recording. Your guide plays you, and you play the other person, so that you hear first what you could say. Then record it.")
+        ListKind.PLOTS -> CueWords("For each thing that happens, put down a word or two that will remind your guide of it, in any script.", "What happens next", "At least %d things.",
+            "Go through it together and ask what else you both remember. If you remember it differently, all the better: talk it over.", "Something that was missing", "Add something here",
+            "Let your guide tell it once without recording. Then record it. Nothing has to be exactly as in the film or the book.")
         ListKind.DAYS -> CueWords("For each thing that happened, put down a word or two that will remind your guide, in any script.", "What happened next", "At least %d things.",
             "Go back over the day together. Who was there, what did somebody say, what went wrong? You were there too, so help each other remember.", "Something you'd forgotten", "Add something here",
             "Let your guide tell it once without recording. Then record it. You were there, so you can put in what they forget.")
@@ -164,5 +197,12 @@ object Lists {
             Line("اسے کون کون استعمال کرتا ہے؟", "इसे कौन-कौन इस्तेमाल करता है?", "ise kaun-kaun istemaal karta hai?", "Who uses it?"),
             Line("یہ نہ ہو تو کیسے کام چلاتے ہیں؟", "यह न हो तो कैसे काम चलाते हैं?", "yeh na ho to kaise kaam chalaate hain?", "How do people manage without one?"),
             Line("اس کے ساتھ اور کیا کیا کر سکتے ہیں؟", "इसके साथ और क्या-क्या कर सकते हैं?", "iske saath aur kya-kya kar sakte hain?", "What else can you do with it?")),
+        ListKind.PLOTS to listOf(
+            Line("یہ کس کی کہانی ہے؟", "यह किसकी कहानी है?", "yeh kiski kahaani hai?", "Whose story is it?"),
+            Line("وہ کیا چاہتے ہیں؟", "वे क्या चाहते हैं?", "woh kya chaahte hain?", "What do they want?"),
+            Line("گڑبڑ کہاں سے شروع ہوتی ہے؟", "गड़बड़ कहाँ से शुरू होती है?", "gadbad kahaan se shuru hoti hai?", "Where does the trouble begin?"),
+            Line("وہ ایسا کیوں کرتے ہیں؟", "वे ऐसा क्यों करते हैं?", "woh aisa kyon karte hain?", "Why do they do that?"),
+            Line("آخر میں کیا ہوتا ہے؟", "आख़िर में क्या होता है?", "aakhir mein kya hota hai?", "What happens in the end?"),
+            Line("آپ کو کون سا حصہ سب سے اچھا لگا؟", "आपको कौन-सा हिस्सा सबसे अच्छा लगा?", "aapko kaun sa hissa sabse achha laga?", "Which part did you like best?")),
         ListKind.SITUATIONS to emptyList())
 }
