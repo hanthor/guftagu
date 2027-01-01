@@ -11,7 +11,7 @@ private fun rows(table: String): String { val columns = table.split('\u000c').ma
 /** One question about two sounds, and one sentence with its pictures, as the pages know them. */
 internal fun PhonemeStep.data(line: (Line) -> dynamic): dynamic = json("kind" to kind.name, "first" to line(first), "second" to second?.let(line), "a" to line(pair.a), "b" to line(pair.b), "answer" to answerIndex, "key" to key)
 internal fun SiRound.data(line: (Line) -> dynamic): dynamic = json("line" to line(promptLine), "target" to targetTileId, "choices" to choices.toTypedArray(), "answer" to answerIndex, "key" to key)
-private fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
+internal fun line(d: dynamic) = Line(d.ur as String, d.hi as String, d.ro as String, (d.en ?: "") as String)
 
 /**
  * What the web version (web/) sees of the shared code: plain values in and out, and no rules of its own.
@@ -242,32 +242,7 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun together(none: Boolean, listenOnly: Boolean, busy: Boolean = false): dynamic {
         val seed = store.helped; if (!busy) store.sitDown()
         val plan = if (busy) Busy.session(Busy.next(store.finished), listenOnly) else Together.plan(Together.choose(store, seed), seed, none, listenOnly, Sayable.things(store, content.pointing, seed))
-        val steps = ArrayList<dynamic>()
-        var cur = plan
-        while (cur.step != null) {
-            val s = cur.step!!
-            steps.add(json(
-                "id" to s.id,
-                "doing" to s.part.name,
-                "checked" to s.part.checked,
-                "helper" to s.helper.data(),
-                "again" to s.again?.helper?.data(),
-                "learner" to s.learner.data(),
-                "word" to s.word.data(),
-                "tries" to if (s.part == Doing.NAME) ladder(s.said) else null,
-                "pic" to (s.picture ?: ""),
-                "meets" to s.named,
-                "among" to s.among.toTypedArray(),
-                "pages" to s.pages.toTypedArray(),
-            ))
-            cur = cur.tap(true)
-        }
-        return json("steps" to steps.toTypedArray(), "rescue" to Together.RESCUE.data { it.data() }, "tale" to plan.tale)
-    }
-    /** The tries at saying [said]: tap() takes the number of a rung, and the rest tells what comes of it. */
-    private fun ladder(said: Line): dynamic { var t = Tries()
-        return json("rungs" to Rung.entries.toList().data { it.label.data() }, "tap" to { rung: Int -> t = t.tried(Rung.entries[rung]) }, "over" to { t.over }, "came" to { t.best > Rung.NOT_YET },
-            "helper" to { t.helper(said)?.data() }, "learner" to { t.learner?.data() })
+        return plan.data()
     }
     /** What to say alone, up to [sayMost] tries each. */
     fun sayAlone(seed: Int) = Sayable.alone(store, content.pointing, seed).data { it.data() }
@@ -336,6 +311,27 @@ class Web(read: (String) -> String, index: String, labels: String, saved: String
     fun weekNote(id: Int, text: String) = week.note(id, text)
     fun weekKeep(id: Int) = week.keep(id)
     fun weekDrop(id: Int) = week.drop(id)
+    // ---- The groups the learner belongs to, which have a place of their own in the browser as well. What to try needs groups.txt.
+    private var groups = MyGroups()
+    fun groups(saved: String?, persist: (String) -> Unit) { groups = MyGroups(saved, persist) }
+    private fun GroupIdea.data(): dynamic = json("id" to id, "todo" to todo.let { if (!set.urduOnly) it.en else if (set.appInHi) it.hi else it.ur }, "say" to say.forSpeaker(set.feminine).data())
+    private fun GroupKind.data(): dynamic = json("id" to id, "label" to label, "about" to about, "pic" to pic)
+    fun groupKinds() = Groups.kinds.data { it.data() }
+    fun groupKind(id: String): dynamic = Groups.kind(id)?.data()
+    /** How to find a group of this kind, or nothing until the learner has said where they live. */
+    fun groupFind(kind: String) = people.living?.let { at -> Groups.kind(kind)?.let { Groups.ways(it, at) } }.orEmpty().data { it.data() }
+    fun groupJoin(kind: String, name: String): Int = groups.join(kind, name, store.day()) ?: 0
+    fun myGroups() = groups.all.data { it.data() }
+    fun myGroup(id: Int): dynamic = groups.all.find { it.id == id }?.data()
+    private fun MyGroup.data(): dynamic = json("id" to id, "name" to name, "label" to (Groups.kind(kind)?.label ?: "Join a group"), "at" to at.wire, "step" to at.label, "about" to at.about, "done" to done.toTypedArray(),
+        "next" to Groups.next(this, set.listenOnly)?.let { json("id" to it.wire, "ask" to it.onward) }, "visits" to visits.data { v -> json("ago" to (store.day() - v.day).toInt(), "step" to v.at.label, "note" to v.note) })
+    fun groupIdeas(id: Int) = groups.all.find { it.id == id }?.let { Groups.ideas(it) }.orEmpty().data { it.data() }
+    fun groupSteps() = Joining.entries.toList().data { json("id" to it.wire, "label" to it.label) }
+    fun groupMove(id: Int, to: String) { groups.move(id, Joining.entries.find { it.wire == to } ?: return) }
+    fun groupTried(id: Int, idea: String) = groups.tried(id, idea)
+    fun groupWent(id: Int, note: String) = groups.went(id, store.day(), note)
+    fun groupUnvisit(id: Int, n: Int) = groups.unvisit(id, n)
+    fun groupLeave(id: Int) = groups.leave(id)
     // ---- Daily phonemic acuity suite (Phase 1B).
     fun hasPhonemes() = content.phonemes.isNotEmpty()
     fun loadPhonemes(file: String) = content.phonemes(file)

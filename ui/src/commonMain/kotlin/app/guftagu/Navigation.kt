@@ -124,7 +124,10 @@ import androidx.compose.ui.unit.LayoutDirection
                     "track" -> TrackScreen(env)
                     "stories3" -> LifeScreen(env, go)
                     "life" -> Life.STORIES.first { it.id == arg }.let { p -> TellScreen(env, remember { Life.last(env.store.told.values, p) }, go, p) }
-                    TOGETHER -> TogetherScreen(env, go)
+                    TOGETHER -> TogetherScreen(env, open = go)
+                    Sessions.PAGE -> if (arg == "all") SessionListScreen(env, go) else SessionScreen(env, null, go)
+                    Sessions.ONE -> arg.substringBefore(':').toIntOrNull()?.takeIf { it in 1..Sessions.COUNT }.let { n -> val part = arg.substringAfter(':', "")
+                        if (n == null || part.isEmpty()) SessionScreen(env, n, go) else if (part == CHOOSE) SessionChoiceScreen(env, n) else SessionPartScreen(env, n, part, go) }
                     "asking" -> AskingScreen(env, go)
                     "ask" -> AskScreen(env, arg.substringBefore(':'), arg.substringAfter(':', "").toIntOrNull() ?: 0, go)
                     "lifetalk" -> LifeTalkScreen(env, arg.toIntOrNull() ?: 0, go)
@@ -209,6 +212,8 @@ import androidx.compose.ui.unit.LayoutDirection
                     Week.PAGE -> WeekPart.entries.find { it.wire == arg }?.let { WeekPartScreen(env, it, go) } ?: WeekScreen(env, go)
                     Week.ROOM -> RoomScreen(env, go)
                     Week.ONE -> env.week.changes.find { it.id == arg.toIntOrNull() }?.let { WeekChangeScreen(env, it) } ?: WeekScreen(env, go)
+                    Groups.PAGE -> Groups.kind(arg)?.let { FindGroupScreen(env, it, go) } ?: GroupsScreen(env, go)
+                    Groups.ONE -> env.groups.all.find { it.id == arg.toIntOrNull() }?.let { GroupScreen(env, it.id, go) } ?: GroupsScreen(env, go)
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
                     "sprints" -> SprintScreen(env, go)

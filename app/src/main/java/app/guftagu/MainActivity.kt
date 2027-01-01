@@ -55,6 +55,8 @@ class GuftaguApp : Application() {
     val people by lazy { apart("people.json") { saved, write -> People(saved, write) } }
     /** What the learner notes about their own week, kept in the same way. */
     val week by lazy { apart("week.json") { saved, write -> MyWeek(saved, write) } }
+    /** The groups the learner belongs to, kept in the same way. */
+    val groups by lazy { apart("groups.json") { saved, write -> MyGroups(saved, write) } }
     /** Something kept in a file of its own that no backup takes: what the file holds, and how to write it. */
     private fun <T> apart(name: String, make: (String?, (String) -> Unit) -> T): T {
         val file = AtomicFile(File(noBackupFilesDir, name))
@@ -125,6 +127,7 @@ class MainActivity : ComponentActivity() {
                     smallNotes = app.smallNotes,
                     people = app.people,
                     week = app.week,
+                    groups = app.groups,
                 ).also { env = it }
             }
         }

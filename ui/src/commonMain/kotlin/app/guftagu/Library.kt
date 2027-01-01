@@ -149,6 +149,7 @@ val PRACTISE = listOf(
         add(4 to { SentencesEntry(env, open) })
         add(4 to { WeekEntry(env, open) })
         add(3 to { MeetingEntry(env, open) })
+        add(5 to { GroupsEntry(env, open) })
         add(3 to { TalesEntry(env, open) })
         add(5 to { StretchEntry(env, open) })
         add(5 to { WaysEntry(env, open) })
@@ -184,6 +185,7 @@ val PRACTISE = listOf(
         "ear" -> { PointEntry(env, open); PictureBookEntry(env, open); RefreshEntry(env, open); YesNoEntry(env, open); MarketEntry(env, open); QuestionsEntry(env, open); UnseenEntry(env, open); CommandEntry(env, open); PlacesEntry(env, open); WayEntry(env, open); WhenEntry(env, open); PhonemesEntry(env, open); StructuredInputEntry(env, open); SnagsEntry(env, open) }
         "together" -> {
             Entry("Practise with someone", null, tr("A teacher, a friend or a relative beside you, and the app between you"), TOGETHER in s.finished, Pic(env, "friends")) { open(TOGETHER) }
+            SessionsEntry(env, open)
             BarrierEntry(env, open)
             RolePlaysEntry(env, open)
             SwapsEntry(env, open)

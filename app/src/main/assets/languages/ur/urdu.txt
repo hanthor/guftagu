@@ -5136,6 +5136,38 @@ Sold for %d | %d میں بکا | %d में बिका
 First price %d, lowest %d | پہلا دام %d، سب سے کم %d | पहला दाम %d, सबसे कम %d
 The two things came to %d. The customer wanted to pay %d at most. | دونوں چیزیں %d کی پڑیں۔ گاہک زیادہ سے زیادہ %d دینا چاہتے تھے۔ | दोनों चीज़ें %d की पड़ीं। गाहक ज़्यादा से ज़्यादा %d देना चाहते थे।
 Talk about what was hard to say. | بات کیجیے کہ کیا کہنا مشکل تھا۔ | बात कीजिए कि क्या कहना मुश्किल था।
+Forty sessions with a guide | رہنما کے ساتھ چالیس ملاقاتیں | रहनुमा के साथ चालीस मुलाक़ातें
+An hour each, laid out for the two of you | ہر ملاقات ایک گھنٹے کی، آپ دونوں کے لیے ترتیب سے | हर मुलाक़ात एक घंटे की, आप दोनों के लिए क्रम से
+Next: session %d of %d | اگلی ملاقات: %d، کل %d | अगली मुलाक़ात: %d, कुल %d
+Session %d of %d | ملاقات %d، کل %d | मुलाक़ात %d, कुल %d
+Session %d | ملاقات %d | मुलाक़ात %d
+Session | ملاقات | मुलाक़ात
+Open session %d | ملاقات %d کھولیے | मुलाक़ात %d खोलिए
+Hold this session again | یہ ملاقات پھر سے کیجیے | यह मुलाक़ात फिर से कीजिए
+Leave the rest and end it here | باقی چھوڑ دیجیے، یہیں ختم کیجیے | बाक़ी छोड़ दीजिए, यहीं ख़त्म कीजिए
+What you left out isn't missed. The next session goes by what you did. | جو رہ گیا، اس کی فکر نہ کیجیے۔ اگلی ملاقات اسی پر چلے گی جو آپ نے کیا۔ | जो रह गया, उसकी फ़िक्र न कीजिए। अगली मुलाक़ात उसी पर चलेगी जो आपने किया।
+The next session brings some of this back, in other words. | اگلی ملاقات میں اس میں سے کچھ دوسرے لفظوں میں پھر آئے گا۔ | अगली मुलाक़ात में इसमें से कुछ दूसरे शब्दों में फिर आएगा।
+About an hour, with the phone between you. Stop wherever you like, and go on another day. | تقریباً ایک گھنٹہ، فون آپ دونوں کے بیچ میں۔ جہاں جی چاہے رک جائیے، اور کسی اور دن آگے بڑھیے۔ | लगभग एक घंटा, फ़ोन आप दोनों के बीच में। जहाँ जी चाहे रुक जाइए, और किसी और दिन आगे बढ़िए।
+Choose what goes in | چنیے کہ اس میں کیا ہو | चुनिए कि इसमें क्या हो
+From here on, the two of you decide. | اب سے آپ دونوں طے کیجیے۔ | अब से आप दोनों तय कीजिए।
+All forty sessions | پوری چالیس ملاقاتیں | पूरी चालीस मुलाक़ातें
+They build on each other, but any order works. One you missed can stay missed, and one you liked can be held again. | ایک ملاقات دوسری پر بنتی ہے، مگر ترتیب کوئی بھی چلے گی۔ جو چھوٹ گئی اسے رہنے دیجیے، اور جو پسند آئی اسے پھر کیجیے۔ | एक मुलाक़ात दूसरी पर बनती है, मगर क्रम कोई भी चलेगा। जो छूट गई उसे रहने दीजिए, और जो पसंद आई उसे फिर कीजिए।
+This isn't in the session any more. | یہ اب اس ملاقات میں نہیں ہے۔ | यह अब इस मुलाक़ात में नहीं है।
+We've done this | یہ ہم کر چکے | यह हम कर चुके
+Back to the session | واپس ملاقات پر | वापस मुलाक़ात पर
+Hellos and something from last time always stay. What you haven't done yet comes first. | سلام دعا اور پچھلی بار کی کچھ باتیں ہمیشہ رہتی ہیں۔ جو ابھی نہیں کیا، وہ پہلے آتا ہے۔ | दुआ-सलाम और पिछली बार की कुछ बातें हमेशा रहती हैं। जो अभी नहीं किया, वह पहले आता है।
+Up to %d | زیادہ سے زیادہ %d | ज़्यादा से ज़्यादा %d
+Say hello | سلام دعا | दुआ-सलाम
+From last time | پچھلی بار سے | पिछली बार से
+New today | آج نیا | आज नया
+Sounds to tell apart | آوازوں کی پہچان | आवाज़ों की पहचान
+An everyday situation | روزمرہ کی ایک صورت حال | रोज़मर्रा की एक स्थिति
+Hello, and your names | سلام، اور آپ کے نام | नमस्ते, और आपके नाम
+The day, and a question | آج کا دن، اور ایک سوال | आज का दिन, और एक सवाल
+What you heard last time | جو پچھلی بار سنا | जो पिछली बार सुना
+What you heard last time, now to say too | جو پچھلی بار سنا، اب کہنا بھی ہے | जो पिछली बार सुना, अब कहना भी है
+Today's once more, in other words | آج کی باتیں ایک بار پھر، دوسرے لفظوں میں | आज की बातें एक बार फिर, दूसरे शब्दों में
+Back to session %d | واپس ملاقات %d پر | वापस मुलाक़ात %d पर
 Heard first, seen later | پہلے سنیے، پھر دیکھیے | पहले सुनिए, फिर देखिए
 A story for your ears. The pictures come afterwards. | کانوں کے لیے ایک کہانی۔ تصویریں بعد میں آئیں گی۔ | कानों के लिए एक कहानी। तस्वीरें बाद में आएँगी।
 Listen without seeing anything. Then find the picture each part belongs to. | کچھ دیکھے بغیر سنیے۔ پھر ہر حصے کی تصویر ڈھونڈیے۔ | कुछ देखे बिना सुनिए। फिर हर हिस्से की तस्वीर ढूँढिए।
@@ -5169,3 +5201,45 @@ A letter | ایک خط | एक ख़त
 The bicycle basket | سائیکل کی ٹوکری | साइकिल की टोकरी
 Two red bags | دو لال بیگ | दो लाल बैग
 Look at the pictures and tell what happened, in your own words. | تصویریں دیکھیے اور بتائیے کہ کیا ہوا، اپنے لفظوں میں۔ | तस्वीरें देखिए और बताइए कि क्या हुआ, अपने शब्दों में।
+Join a group | کسی گروپ میں شامل ہوں | किसी ग्रुप में शामिल हों
+Find people who do what you like, and become one of them | جو آپ کو پسند ہے وہی کرنے والے ڈھونڈیے، اور ان میں شامل ہو جائیے | जो आपको पसंद है वही करनेवाले ढूँढिए, और उनमें शामिल हो जाइए
+Your groups: %d | آپ کے گروپ: %d | आपके ग्रुप: %d
+Your groups | آپ کے گروپ | आपके ग्रुप
+When people do something together, they talk to each other and not to you. That's what you want to hear now, and there's always something to lend a hand with. | جب لوگ مل کر کچھ کرتے ہیں تو آپس میں بات کرتے ہیں، آپ سے نہیں۔ اب آپ کو یہی سننا ہے، اور وہاں ہاتھ بٹانے کو بھی ہمیشہ کچھ ہوتا ہے۔ | जब लोग मिलकर कुछ करते हैं तो आपस में बात करते हैं, आपसे नहीं। अब आपको यही सुनना है, और वहाँ हाथ बँटाने को भी हमेशा कुछ होता है।
+What do you like doing? | آپ کو کیا کرنا پسند ہے؟ | आपको क्या करना पसंद है?
+Sport and exercise | کھیل اور ورزش | खेल और कसरत
+Singing and music | گانا اور موسیقی | गाना और संगीत
+Cooking and eating | کھانا پکانا اور کھانا | खाना पकाना और खाना
+Books and poetry | کتابیں اور شاعری | किताबें और कविता
+Making and mending | چیزیں بنانا اور ٹھیک کرنا | चीज़ें बनाना और ठीक करना
+Gardens and walks | باغ اور سیر | बाग़ और सैर
+Helping others | دوسروں کی مدد | दूसरों की मदद
+Tea and talk | چائے اور گپ شپ | चाय और गपशप
+Something else you like | آپ کی پسند کا کچھ اور | आपकी पसंद का कुछ और
+How to find a group | گروپ کیسے ڈھونڈیں | ग्रुप कैसे ढूँढें
+Have you found one? | کیا کوئی گروپ ملا؟ | क्या कोई ग्रुप मिला?
+What you call it, and when it meets | آپ اسے کیا کہتے ہیں، اور وہ کب ملتا ہے | आप उसे क्या कहते हैं, और वह कब मिलता है
+Keep this group | یہ گروپ رکھ لیجیے | यह ग्रुप रख लीजिए
+Listen first | پہلے سنیے | पहले सुनिए
+Small jobs | چھوٹے چھوٹے کام | छोटे-छोटे काम
+Talking | بات چیت | बातचीत
+Sit with them and listen. They're talking to each other, so you needn't follow it all, and nobody expects you to say much. | ان کے ساتھ بیٹھیے اور سنیے۔ وہ آپس میں بات کر رہے ہیں، اس لیے سب سمجھنا ضروری نہیں، اور کسی کو امید نہیں کہ آپ زیادہ بولیں گے۔ | उनके साथ बैठिए और सुनिए। वे आपस में बात कर रहे हैं, इसलिए सब समझना ज़रूरी नहीं, और किसी को उम्मीद नहीं कि आप ज़्यादा बोलेंगे।
+Take on something small. While you do it together, people tell you things and ask you things. | کوئی چھوٹا سا کام اپنے ذمے لیجیے۔ ساتھ کام کرتے ہوئے لوگ آپ کو باتیں بتاتے بھی ہیں اور پوچھتے بھی۔ | कोई छोटा सा काम अपने ज़िम्मे लीजिए। साथ काम करते हुए लोग आपको बातें बताते भी हैं और पूछते भी।
+They know you now. Say a little more each time: an answer, a story, what you think. | اب وہ آپ کو جانتے ہیں۔ ہر بار تھوڑا اور بولیے: کوئی جواب، کوئی قصہ، اپنی رائے۔ | अब वे आपको जानते हैं। हर बार थोड़ा और बोलिए: कोई जवाब, कोई क़िस्सा, अपनी राय।
+You've been there a few times now. Is there a small job you could do? | آپ وہاں کئی بار جا چکے ہیں۔ کیا کوئی چھوٹا سا کام ہے جو آپ کر سکیں؟ | आप वहाँ कई बार जा चुके हैं। क्या कोई छोटा सा काम है जो आप कर सकें?
+They know you by now. Would you like to talk a little more? | اب تک وہ آپ کو جان گئے ہیں۔ کیا آپ تھوڑا اور بولنا چاہیں گے؟ | अब तक वे आपको जान गए हैं। क्या आप थोड़ा और बोलना चाहेंगे?
+Yes, I'm ready | جی ہاں، میں تیار ہوں | जी हाँ, मैं तैयार हूँ
+To try next time | اگلی بار کے لیے | अगली बार के लिए
+What you heard, what you did, what you didn't follow | آپ نے کیا سنا، کیا کیا، کیا سمجھ میں نہیں آیا | आपने क्या सुना, क्या किया, क्या समझ में नहीं आया
+I was there | آج وہاں جانا ہوا | आज वहाँ जाना हुआ
+I don't go there any more | اب وہاں جانا نہیں ہوتا | अब वहाँ जाना नहीं होता
+Cricket, running, yoga, a gym | کرکٹ، دوڑ، یوگا، جم | क्रिकेट, दौड़, योग, जिम
+A choir, an instrument, evenings of song | گانے والوں کی ٹولی، کوئی ساز، گیتوں کی شام | गानेवालों की टोली, कोई साज़, गीतों की शाम
+Classes, shared meals, food for many | کلاسیں، مل کر کھانا، بہت سے لوگوں کے لیے پکانا | क्लासें, मिलकर खाना, बहुत-से लोगों के लिए पकाना
+Reading together, evenings of poetry | مل کر پڑھنا، شاعری کی محفلیں | मिलकर पढ़ना, कविता की महफ़िलें
+Sewing, woodwork, crafts | سلائی، لکڑی کا کام، دست کاری | सिलाई, लकड़ी का काम, हस्तकला
+Growing things, morning walks, birds | پودے اگانا، صبح کی سیر، پرندے | पौधे उगाना, सुबह की सैर, चिड़ियाँ
+A school, a clinic, food for those who need it | اسکول، کلینک، ضرورت مندوں کا کھانا | स्कूल, क्लिनिक, ज़रूरतमंदों का खाना
+The news, old friends, the same table each day | خبریں، پرانے دوست، روز وہی میز | ख़बरें, पुराने दोस्त, रोज़ वही मेज़
+Films, games, cars, cats: whatever it is | فلمیں، کھیل، گاڑیاں، بلیاں: جو بھی ہو | फ़िल्में, खेल, गाड़ियाँ, बिल्लियाँ: जो भी हो
+How was it this time? | اس بار کیسا رہا؟ | इस बार कैसा रहा?

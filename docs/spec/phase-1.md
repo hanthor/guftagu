@@ -287,9 +287,8 @@ A guide and a learner open one page and have an hour laid out.
 - Must: forty sessions in order, each with something new, something from last time, sound work and a strip.
 - Must: a missed or repeated session does no harm.
 - Must: from session 36 the pair can choose what goes in.
-- Status: missing
+- Status: built
 - Owner: code
 - Needs: P1-04, P1-06, P1-16
-- Have: core/src/commonMain/kotlin/app/guftagu/Together.kt
-- Gap: Guide sessions are a random mix, the same shape on the first day and the fortieth.
+- Have: core/src/commonMain/kotlin/app/guftagu/Sessions.kt#object Sessions, core/src/texts/sessions.txt, core/src/commonTest/kotlin/app/guftagu/SessionsTest.kt#aMissedSessionDoesNoHarm, ui/src/commonMain/kotlin/app/guftagu/SessionsScreen.kt, ui/src/jvmTest/kotlin/app/guftagu/SessionsScreensTest.kt, web/src/sessions.js, web/test/sessions.test.mjs, docs/practise-with-someone.md
 - Source: Phase 1 guide, the forty meeting plans
