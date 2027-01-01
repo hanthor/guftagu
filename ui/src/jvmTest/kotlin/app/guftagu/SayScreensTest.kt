@@ -27,7 +27,7 @@ class SayScreensTest {
     private val fonts = Fonts(FontFamily(Font(app.resolve("res/font/noto_nastaliq.ttf"))), FontFamily(Font(app.resolve("res/font/mukta.ttf"))))
     private val packs = Packs(java.nio.file.Files.createTempDirectory("packs").toFile().toOkioPath()) { throw okio.IOException("offline") }
     private var today = 100L
-    private val store = Store(null, { today }) {}.apply { update { it.copy(welcomed = true, level = 2, teacher = false) } }
+    private val store = Store(null, { today }) {}.apply { update { it.copy(welcomed = true, level = 2, phase = 2, teacher = false) } }
     private var asked by mutableStateOf<String?>(null)
     private var size by mutableStateOf(400 to 860)
     /** What was heard, in order: a recording by its name, and the speaker by the word. */
