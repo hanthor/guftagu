@@ -98,7 +98,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     "about" -> if (env.course) Welcome(env, first = false, done = env.back) else LevelScreen(env)
                     "nudges" -> nudges?.invoke(env)
                     "talk" -> DialogueScreen(env, env.content.dialogues.first { it.id == arg })
-                    "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg })
+                    "story" -> StoryScreen(env, env.content.allStories.first { it.id == arg }, go)
                     "book" -> BookScreen(env, env.content.books.first { it.id == arg }, go)
                     "watching" -> WatchingScreen(env, go)
                     "watch" -> WatchScreen(env, env.content.watch.first { it.video == arg })
@@ -160,6 +160,9 @@ import androidx.compose.ui.unit.LayoutDirection
                     YesNo.KEY -> YesNoScreen(env, go)
                     When.KIND -> if (arg == When.TODAY) TodayScreen(env) else When.find(arg)?.let { WhenScreen(env, it) } ?: WhenListScreen(env, go)
                     Unseen.KIND, Unseen.FIRST -> Unseen.find(arg)?.let { UnseenScreen(env, it, go) } ?: UnseenListScreen(env, go)
+                    Plots.PAGE -> PlotsScreen(env, go)
+                    // Today asks for one part, and its number comes after the story.
+                    Plots.KIND -> arg.substringBefore(':').let { id -> env.content.allStories.find { it.id == id }?.let { st -> Plots.find(id)?.let { if (Plots.on(set)) PlotScreen(env, st, it, go) else StoryScreen(env, st, go) } } } ?: PlotsScreen(env, go)
                     Questions.KEY -> QuestionsScreen(env, go)
                     Questions.GAME -> AskGameScreen(env)
                     Snags.KEY -> SnagsScreen(env, go)

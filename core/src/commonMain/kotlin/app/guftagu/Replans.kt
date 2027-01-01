@@ -1,8 +1,5 @@
 package app.guftagu
 
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.isoDayNumber
-
 /**
  * Decides when an iPhone's waiting notifications are planned again, so that [replan] isn't called for every save. The plan depends on the settings,
  * on today's practice and on the week's minutes, which the weekly summary gives, so only a change in those counts. Planning takes the store's whole record, and the store may only be read on the main thread.
@@ -16,7 +13,7 @@ class Replans(private val store: Store, private val replan: () -> Unit, private 
     private fun basis(): Any {
         val day = store.day()
         // Monday to today, as the coming Sunday's summary adds them up.
-        val minutes = (day + 1 - LocalDate.fromEpochDays(day).dayOfWeek.isoDayNumber..day).sumOf { store.log(it).seconds } / 60
+        val minutes = (day + 1 - isoWeekday(day)..day).sumOf { store.log(it).seconds } / 60
         return store.log(day).let { listOf(store.settings, day, it.reviews, it.fresh, it.done, minutes) }
     }
 
