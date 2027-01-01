@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.LayoutDirection
         LocalLayoutDirection provides if (urduScript) LayoutDirection.Rtl else LayoutDirection.Ltr,
         LocalAsk provides env::ask,
         LocalFeedbackTarget provides FeedbackNote.targetForRoute(route, env.tab),
+        LocalActivity provides if (route.isEmpty() || !env.course) null else Road.at(route)?.id,
     ) { GuftaguTheme(fonts, dark) {
         LaunchedEffect(asked) {
             val to = asked ?: return@LaunchedEffect
@@ -236,6 +237,7 @@ import androidx.compose.ui.unit.LayoutDirection
                     Lists.PAGE -> ListKind.entries.find { it.wire == arg }?.let { ListScreen(env, it, go) } ?: ListsScreen(env, go)
                     News.PAGE -> env.store.news[arg]?.let { key(arg) { NewsStoryScreen(env, it, go) } } ?: NewsScreen(env, go)
                     Events.STEP -> Lists.guide(arg.substringBefore(':'), env.store, env.content)?.let { g -> arg.substringAfter(':', "").toIntOrNull()?.let { EventStepScreen(env, g, EventStep.entries[it], go) } ?: EventScreen(env, g, go) } ?: ListsScreen(env, go)
+                    Ratings.PAGE -> RateScreen(env)
                     "sprints" -> SprintScreen(env, go)
                     "deck" -> DeckScreen(env, env.content.decks.first { it.id == arg })
                 }

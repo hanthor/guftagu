@@ -52,6 +52,8 @@ progress::-webkit-progress-bar { background: var(--track); border-radius: 4px; }
 #settings > .panel { margin-top: .75rem; }
 .panel ol { margin: 0; padding-inline-start: 1.4rem; }
 .panel.soft { background: var(--primary-soft); color: var(--on-primary-soft); } .panel.soft .quiet { color: inherit; }
+.rated { flex-wrap: nowrap; align-items: flex-start; } .rated img { width: 4.5rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; } .ballot { display: flex; flex-direction: column; gap: .5rem; }
+.tally { display: flex; gap: 2px; height: .75rem; } .tally span { border-radius: 4px; min-width: .5rem; } .tally .keep { background: var(--second); } .tally .improve { background: var(--glow); } .tally .drop { background: var(--error); }
 .card { text-decoration: none; color: var(--text); gap: .125rem; } .card b { font-size: 1.0625rem; }
 .card .fit { color: var(--second); font-size: .9375rem; } .card[aria-disabled=true] { opacity: .55; }
 /* A list of thousands: what's out of sight isn't laid out. */

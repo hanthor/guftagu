@@ -14,9 +14,12 @@ class RoadItem(
     val phase get() = entry[1].digitToInt()
     /** Whether the end of the level waits for it. */
     val needed get() = enough > 0 && !helper && !free
+    /** What votes on it go by ([Ratings]). Two steps of one entry that open the same page are one activity. Votes already cast stay with the old name if [entry] or [page] changes. */
+    val id get() = "$entry:${page.trimEnd(':')}"
     /** What its page is called, before any set of it is chosen. */
     internal val start get() = page
     internal val address get() = web
+    internal val sets get() = ids
     val onWeb get() = web.isNotEmpty()
 
     fun page(tally: Tally) = page + next(tally)
@@ -177,6 +180,19 @@ object Road {
         RoadItem("P6-05", "Shows and podcasts", "Listen there, come back, and talk about it here.", "city", "part:world", "/shows", 4) { shows(beyond = true) },
         RoadItem("P6-06", "Making room in the week", "Bigger changes, one at a time: for you, your family or your team", "family", Week.ROOM, "/room", 0),
     )
+
+    /** Each activity that can be voted on, once. */
+    val activities: List<RoadItem> = ALL.distinctBy { it.id }
+    /** How often the activity [id] has been done, all its steps together. */
+    fun done(id: String, tally: Tally) = ALL.filter { it.id == id }.sumOf { it.count(tally) }
+    /** The activity that the app's page [route] belongs to, or the web's page if [web], or null where that isn't plain: some pages serve several. */
+    fun at(route: String, web: Boolean = false): RoadItem? {
+        val parts = route.trim('/').split(if (web) '/' else ':'); val head = ONE[parts[0]] ?: parts[0]
+        val here = activities.filter { (if (web) it.address.trim('/').substringBefore('?') else it.start.trimEnd(':')) == head }
+        return here.singleOrNull() ?: here.singleOrNull { parts.getOrNull(1) in it.sets }
+    }
+    /** What one of something is called, where its list has another name. */
+    private val ONE = mapOf("strip" to "strips", "act" to "acts", "form" to "forms", "silent" to "silents", "chai" to "routines", "make" to "routines", Plots.KIND to Plots.PAGE, Sessions.ONE to Sessions.PAGE, RolePlay.KIND to "roles", Ways.ONE to Ways.PAGE, "topic" to "things", "watch" to "watching", "talk" to "part:talks", Unseen.FIRST to Unseen.KIND)
 
     /** What is built, wholly or in part, and has no step of its own, with the reason. */
     val ASIDE = mapOf(
