@@ -62,7 +62,7 @@ class WhenTest {
         val rows = When.rows(Face.MONTH, day); assertTrue(rows.all { it.size == 7 }); assertEquals("", rows[0][0].id); assertEquals("date_1", rows[0][1].id, "1 December 2026 is a Tuesday"); assertTrue(rows.flatten().single { it.today }.label == "31")
         assertEquals("pehli disambar", items("dates").first().line.ro); assertEquals("1 December", items("dates").first().line.en); assertEquals(9, items("dates").size)
         val february = LocalDate(2027, 2, 10).toEpochDays(); assertEquals(28, When.rows(Face.MONTH, february).flatten().count { it.id.isNotEmpty() }); repeat(30) { s -> assertTrue(items("dates", today = february, seed = s).all { it.picture.substringAfter('_').toInt() <= 28 }) }
-        assertEquals("ikattees disambar", When.date(LocalDate(2026, 12, 31), numbers.mapValues { (n, l) -> if (n == 31) l.copy(ro = "ikattees") else l }).ro)
+        assertEquals("ikattees disambar", When.date(CalendarDay(2026, 12, 31), numbers.mapValues { (n, l) -> if (n == 31) l.copy(ro = "ikattees") else l }).ro)
     }
 
     @Test fun aSessionOpensWithToday() {

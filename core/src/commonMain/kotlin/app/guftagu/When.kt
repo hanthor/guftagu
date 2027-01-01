@@ -1,13 +1,7 @@
 package app.guftagu
 
-import kotlinx.datetime.*
 import kotlin.math.*
 import kotlin.random.Random
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
-
-/** Minutes since midnight, where the learner is. */
-@OptIn(ExperimentalTime::class) fun deviceMinute() = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).let { it.hour * 60 + it.minute }
 
 /** What the things of a [WhenSet] are shown on: drawings, clocks, a week, the days around today, a year, or a month. */
 enum class Face { PICTURES, CLOCKS, WEEK, AROUND, YEAR, MONTH;
@@ -82,10 +76,10 @@ object When {
     /** A day of the week, from Monday as 0. */
     fun weekday(n: Int, hindi: Boolean): Line = TEXT.of("days")[n].line(if (hindi) 4 else 0)
     private fun feminine(n: Int, hindi: Boolean) = !hindi && TEXT.of("days")[n].getOrNull(8) == "f"
-    private fun LocalDate.weekday() = dayOfWeek.isoDayNumber - 1
+    private fun weekday(day: Long) = isoWeekday(day) - 1
     /** A month, from January as 1. */
     fun month(n: Int): Line = TEXT.of("months")[n - 1].line(0)
-    fun date(d: LocalDate, numbers: Map<Int, Line>): Line { val m = month(d.month.number); val n = numbers.getValue(d.day).copy(en = "${d.day}"); return if (d.day == 1) one("today", "first").with(m) else one("today", "date").with(m, n) }
+    fun date(d: CalendarDay, numbers: Map<Int, Line>): Line { val m = month(d.month); val n = numbers.getValue(d.day).copy(en = "${d.day}"); return if (d.day == 1) one("today", "first").with(m) else one("today", "date").with(m, n) }
 
     /** What a clock says [minute] minutes after midnight, or after noon, as people say it: "saarhe teen baje hain". */
     fun clock(minute: Int, numbers: Map<Int, Line>): Line {
@@ -114,12 +108,12 @@ object When {
         "days" -> (0..6).map { n -> val l = weekday(n, hindi); PointItem("day_$n", l, own = own("day", l)) }
         "months" -> (1..12).map { n -> val l = month(n); PointItem("month_$n", l, own = own("month", l)) }
         "near" -> listOf(0, -1, 1, -2, 2).map { by ->
-            val name = TEXT.of("near").first { it[0] == "$by" }.line(1); val n = LocalDate.fromEpochDays(today + by).weekday()
+            val name = TEXT.of("near").first { it[0] == "$by" }.line(1); val n = weekday(today + by)
             val own = own(if (by < 0) "past" else if (by > 0) "ahead" else "now", name, weekday(n, hindi), feminine(n, hindi))
             PointItem("near:$by", own[0].map { it.trimEnd('۔', '।', '.') }, own = own)
         }
-        "dates" -> { val d = LocalDate.fromEpochDays(today); val last = days(d)
-            (listOf(1) + (2..last).shuffled(Random(seed)).take(DATES - 1).sorted()).map { n -> val l = date(LocalDate(d.year, d.month, n), numbers); PointItem("date_$n", l, own = own("date", l)) } }
+        "dates" -> { val d = CalendarDay.of(today); val last = d.monthLength
+            (listOf(1) + (2..last).shuffled(Random(seed)).take(DATES - 1).sorted()).map { n -> val l = date(d.copy(day = n), numbers); PointItem("date_$n", l, own = own("date", l)) } }
         else -> TIMES.getValue(set.id).map { t -> val l = if (set.id == "daytimes") daytime(t, numbers) else clock(t, numbers); PointItem("clock:$t", l, own = own("clock", l)) }
     }
     private fun weather() = TEXT.of("weather").map { PointItem(it[0], it.line(1), doing = true) }
@@ -127,17 +121,16 @@ object When {
     val outside: List<PointItem> by lazy { weather() }
 
     // ---- What it's shown on.
-    private fun days(d: LocalDate) = LocalDate(d.year, d.month, 1).let { it.daysUntil(it.plus(1, DateTimeUnit.MONTH)) }
     /** The rows of the calendar that goes with [face], each week from Monday. */
     fun rows(face: Face, today: Long): List<List<DayCell>> {
-        val d = LocalDate.fromEpochDays(today); val first = today - d.weekday()
+        val d = CalendarDay.of(today); val first = today - weekday(today)
         return when (face) {
             Face.WEEK -> listOf((0..6).map { DayCell("day_$it", SHORT[it], TEXT.of("days")[it][3]) })
             Face.AROUND -> (-1..1).map { w -> (0..6).map { i -> val at = first + w * 7 + i; val by = at - today
-                DayCell(if (by in -2..2) "near:$by" else "", "${LocalDate.fromEpochDays(at).day}", today = by == 0L) } }
+                DayCell(if (by in -2..2) "near:$by" else "", "${CalendarDay.of(at).day}", today = by == 0L) } }
             Face.YEAR -> (1..12).map { DayCell("month_$it", "$it", month(it).en) }.chunked(3)
-            Face.MONTH -> { val before = LocalDate(d.year, d.month, 1).weekday()
-                (List(before) { DayCell("", "") } + (1..days(d)).map { DayCell("date_$it", "$it", today = it == d.day) }).chunked(7).map { w -> w + List(7 - w.size) { DayCell("", "") } } }
+            Face.MONTH -> { val before = weekday(d.copy(day = 1).epoch)
+                (List(before) { DayCell("", "") } + (1..d.monthLength).map { DayCell("date_$it", "$it", today = it == d.day) }).chunked(7).map { w -> w + List(7 - w.size) { DayCell("", "") } } }
             else -> emptyList()
         }
     }
@@ -150,8 +143,8 @@ object When {
     // ---- Today.
     /** What is true on [day] at [minute], and of the weather with the id [outside] if that isn't blank: a line for each. */
     fun facts(day: Long, minute: Int, outside: String, hindi: Boolean, numbers: Map<Int, Line>): List<Line> {
-        val d = LocalDate.fromEpochDays(day)
-        return listOfNotNull(one("today", "day").with(date(d, numbers), weekday(d.weekday(), hindi)), one("today", "time").with(daytime(minute, numbers)), this.outside.find { it.picture == outside }?.let { one("today", "weather").with(it.line) })
+        val d = CalendarDay.of(day)
+        return listOfNotNull(one("today", "day").with(date(d, numbers), weekday(weekday(day), hindi)), one("today", "time").with(daytime(minute, numbers)), this.outside.find { it.picture == outside }?.let { one("today", "weather").with(it.line) })
     }
     /** Whether a session with someone else opens with today: once the learner has met any of this, and from the second level on in any case. */
     fun opens(store: Store) = store.settings.effectivePhase >= 2 || done(store).isNotEmpty()

@@ -128,6 +128,13 @@ class WebPlay internal constructor(private val store: Store, private val content
             "hour" to "${"${minute / 60}".padStart(2, '0')}:${"${minute % 60}".padStart(2, '0')}", "outside" to When.outside.data { json("id" to it.picture, "name" to if (set.urduOnly) "" else it.line.en) })
     }
 
+    // ---- The plot of a story before the story. All but plotsWaiting need plots.txt, stories.txt and tales.txt.
+    fun plotsWaiting() = Plots.waiting(store)
+    private fun plotData(s: Story, p: Plot): dynamic = json("id" to s.id, "title" to s.title, "ur" to if (store.settings.showUr) s.ur else null, "step" to Plots.step(p, store).name.lowercase(), "read" to Plots.read(p, store), "parts" to p.parts.toTypedArray(), "done" to ("story:${s.id}" in store.finished))
+    fun plots(): Array<Any?> = if (!Plots.on(store.settings)) emptyArray() else Plots.order(content, store).mapNotNull { s -> Plots.find(s.id)?.let { s to it } }.data { (s, p) -> plotData(s, p) }
+    fun plot(id: String): dynamic = if (!Plots.on(store.settings)) null else Plots.find(id)?.let { p -> Plots.stories(content).find { it.id == id }?.let { plotData(it, p) } }
+    fun plotRead(id: String) { Plots.find(id)?.let { Plots.finish(it, store) } }
+
     // ---- Stories heard first and seen later. They need unseen.txt.
     fun unseens(): Array<Any?> = Unseen.order(store).data { s -> val done = s.key in store.finished; val begun = s.first in store.finished; json("id" to s.id, "title" to tr(s.title), "done" to done, "begun" to (begun && !done), "cover" to s.pages[0].takeIf { begun || done }) }
     fun unseenBegun(id: String) = Unseen.find(id)?.let { it.first in store.finished } ?: false

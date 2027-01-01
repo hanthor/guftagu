@@ -4,11 +4,11 @@ package app.guftagu
  * One activity on the way through a level. [entry] is what the specification in docs/spec calls it, and [title] and [sub] are what the learner sees.
  * [page] opens it in the app and [web] on the web, where it is "" for what only the app has. For sets of "Listen and point", [ids] are those that belong to it, and both open the next of them.
  * It counts as done after [enough] different ones, or as many days, by [count]. With 0 there is nothing to tick: it's there for whenever it suits.
- * [helper] needs somebody else and [free] is for those who want it, so the end of a level waits for neither. [speaks] is left out while someone only listens.
+ * [helper] needs somebody else and [free] is for those who want it, so the end of a level waits for neither. [speaks] is left out while someone only listens, and [english] for someone who wants to see no English.
  */
 class RoadItem(
     val entry: String, val title: String, val sub: String, val picture: String, private val page: String, private val web: String, val enough: Int = 1,
-    val helper: Boolean = false, val speaks: Boolean = false, val free: Boolean = false, private val ids: List<String> = emptyList(), val count: Tally.() -> Int = { 0 },
+    val helper: Boolean = false, val speaks: Boolean = false, val free: Boolean = false, val english: Boolean = false, private val ids: List<String> = emptyList(), val count: Tally.() -> Int = { 0 },
 ) {
     /** The level it belongs to: "P3-02" is in the third. */
     val phase get() = entry[1].digitToInt()
@@ -49,6 +49,8 @@ class Tally(val content: Content, library: List<Clip>, val store: Store) {
     fun recordings(phase: Int) = done.count { k -> k.startsWith("clip:") && clips[k.substringAfter(':')]?.let { Curriculum.clipPhase(it, content.common, content.pace) == phase } == true }
     /** Scenes of films gone through with a helper. A whole film has a name of its own, without the scene. */
     fun scenes() = done.count { it.startsWith("${Films.PAGE}:") && it.count { c -> c == ':' } == 2 }
+    /** Plots read to the end. A part of one has a name of its own, with its number. */
+    fun plots() = done.count { it.startsWith("${Plots.KIND}:") && it.count { c -> c == ':' } == 1 }
     /** Programmes heard, up to the fifth level or beyond it. */
     fun shows(beyond: Boolean) = done.count { it.startsWith("show:") && (Curriculum.showPhase(it.substringAfter(':'), content.metadata) > 5) == beyond }
 }
@@ -133,6 +135,7 @@ object Road {
         RoadItem("P3-07", "Ten real lines", "Hear one form in lines people really said, then tell something with it", "language", "forms", "/forms", 4) { of("form:") },
         RoadItem("P3-08", "Make up a story by turns", "A sentence each, until it has an ending", "tale", "${Tales.PAGE}:${TaleKind.TURNS.wire}", "/tales?kind=turns", 2, helper = true, speaks = true) { store.tales.values.count { t -> t.kind == TaleKind.TURNS && t.part.told } },
         RoadItem("P3-09", "Lists to draw on", "Events, days, places, things and situations for the two of you", "friends", Lists.PAGE, "/lists", 1, helper = true) { store.ideas.size },
+        RoadItem("P3-10", "Know the plot first", "A little of it each day in English, and then the story itself", "tale", Plots.PAGE, "/plots", 2, free = true, english = true) { plots() },
         RoadItem("P3-10", "Stories", "To hear and to read", "stories", "part:stories", "/stories", 4) { of("story", (content.stories + content.longer).map { it.id }) },
         RoadItem("P3-12", "Meet new people", "A few ideas at a time, for where you live", "welcome", Meeting.PAGE, "/meeting", 0),
         RoadItem("P3-13", "Things to talk about", "A question, and your own answer", "speaking", "things", "/topics", 3, speaks = true) { of("topic:") },
@@ -189,9 +192,9 @@ object Road {
     /** The files with the stories that level [phase] counts, by the names the web knows them by. */
     fun files(phase: Int): List<String> = when (phase) { 2 -> listOf("tales"); 3 -> listOf("bridge", "stories", "tales"); else -> emptyList() }
 
-    /** The activities of level [phase] in order. Speaking is left out for someone who only listens for now, and on the [web] what only the app has. */
+    /** The activities of level [phase] in order. Speaking is left out for someone who only listens for now, English for whoever wants to see none, and on the [web] what only the app has. */
     fun of(phase: Int, tally: Tally, web: Boolean = false): List<RoadMark> =
-        ALL.filter { it.phase == phase && !(it.speaks && tally.store.settings.listenOnly) && (it.onWeb || !web) }.map { RoadMark(it, it.count(tally)) }
+        ALL.filter { it.phase == phase && !(it.speaks && tally.store.settings.listenOnly) && !(it.english && !Plots.on(tally.store.settings)) && (it.onWeb || !web) }.map { RoadMark(it, it.count(tally)) }
 
     /** What to go on with: the first thing not tried yet, or else the first with more to do. Whoever has no helper isn't sent to look for one. */
     fun next(road: List<RoadMark>): RoadMark? = road.filter { it.step.needed && !it.enough }.let { open -> open.firstOrNull { it.n == 0 } ?: open.firstOrNull() }
