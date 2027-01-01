@@ -75,7 +75,7 @@ html:lang(ur) button, html:lang(ur) .button { font-weight: 400; }
 .tonal { background: var(--second-soft); color: var(--on-second-soft); border-radius: 24px; } .edge { border: 1px solid var(--edge); } .danger { color: var(--error); }
 .icon { min-width: 3rem; padding: .5rem; border-radius: 50%; } svg { width: 1.5rem; height: 1.5rem; fill: currentColor; flex: none; } [dir=rtl] .flip { transform: scaleX(-1); }
 .pick { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 18px; flex-direction: column; align-items: flex-start; text-align: start; gap: 0; padding: .75rem 1rem; } .pick span { font-weight: 400; color: var(--quiet); font-size: .9375rem; }
-.chip { border: 1px solid var(--line); border-radius: 10px; padding: .25rem 1rem; color: var(--quiet); } .chip[aria-pressed=true] { background: var(--second-soft); color: var(--on-second-soft); border-color: var(--second); } .chip[aria-pressed=true]::before { content: "✓"; font-family: Mukta, sans-serif; }
+.chip { border: 1px solid var(--line); border-radius: 10px; padding: .25rem 1rem; color: var(--quiet); } .chip[aria-pressed=true], .chip[aria-current=page] { background: var(--second-soft); color: var(--on-second-soft); border-color: var(--second); } a.chip { text-decoration: none; } .chip[aria-pressed=true]::before { content: "✓"; font-family: Mukta, sans-serif; }
 .twins { display: flex; flex-wrap: wrap; gap: .5rem; }
 .twin { display: flex; flex-direction: column; align-items: center; gap: .125rem; min-height: 3rem; padding: .4rem .875rem; border-radius: 12px; border: 1px solid var(--line); background: var(--second-soft); color: var(--on-second-soft); font-weight: 400; text-align: center; }
 .twin .band { font-size: .75rem; font-weight: 700; color: var(--second); line-height: 1.2; }
@@ -105,7 +105,7 @@ mark, .w.said, .say.open [lang=ur] .w.said { background-color: var(--glow); colo
 .tube { position: sticky; top: 0; z-index: 3; background: #000; } .top:has(+ .tube:not(.hide)) { position: static; }
 .tube iframe { display: block; border: 0; margin: 0 auto; height: max(200px, min(56.25vw, 45vh)); width: min(100%, max(200px, min(56.25vw, 45vh)) * 16 / 9); }
 @media (max-height: 30rem) { .tube { position: static; } .tube iframe { height: max(200px, min(56.25vw, 80vh)); width: min(100%, max(200px, min(56.25vw, 80vh)) * 16 / 9); } }
-.part { display: flex; flex-direction: column; gap: .875rem; } label > input[type=text], label > textarea { display: block; margin-top: .25rem; }
+.part { display: flex; flex-direction: column; gap: .875rem; } .who { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; } .who img { width: 5.25rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; } .four { display: grid; gap: .875rem; align-items: start; } @container (min-width: 50rem) { .four { grid-template-columns: 1fr 1fr; } } label > input[type=text], label > textarea { display: block; margin-top: .25rem; }
 input[type=search], input[type=text], textarea { font: inherit; width: 100%; min-height: 3.25rem; padding: .25rem 1rem; color: var(--text); background: var(--card); border: 1px solid var(--edge); border-radius: 12px; }
 label.tick.card { flex-direction: row; } .try { font-size: 1.35rem; }
 label.tick { display: flex; gap: .75rem; align-items: center; min-height: 3rem; cursor: pointer; } label.tick input { width: 1.5rem; height: 1.5rem; accent-color: var(--second); flex: none; }

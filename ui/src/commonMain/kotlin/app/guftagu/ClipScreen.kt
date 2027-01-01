@@ -175,6 +175,8 @@ fun help(s: Stop) = when (s) {
                 }
                 Text(tr(clip.sub), style = MaterialTheme.typography.titleMedium)
                 Quiet(who(clip))
+                // Where they are, when the recording itself shows it, and a way to others made in the same place.
+                Ways.of(clip)?.let { w -> TextButton({ env.clips.stop(); open(w.key) }, contentPadding = PaddingValues(0.dp)) { Text(tr("Setting: %s", tr(w.label))) } }
                 why?.let { Quiet(tr("Why this one?") + " " + reason(env, it)) }
                 Quiet(if (clip.private) "Kept privately on this phone only." else "A real recording, not a script, so expect restarts and slips.")
                 if (last == Felt.HARD) Quiet("This one was hard last time. See how much more you catch now.")
